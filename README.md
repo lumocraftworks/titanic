@@ -11,7 +11,6 @@ The milestone is complete when a visitor can start at seated eye height, stand, 
 ## Project files
 
 - [Source register and first research tasks](docs/sources.md)
-- [Draft request for archive scans](docs/archive-request.md)
 - [Contribution workflow](CONTRIBUTING.md)
 - [Modeling, materials, and browser standards](docs/asset-standards.md)
 - [MIT license](LICENSE) for original project code, models, textures, and documentation. External reference material carries the terms recorded for that item.
