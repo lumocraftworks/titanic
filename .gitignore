@@ -1,0 +1,6 @@
+.DS_Store
+/output/
+/research-local/
+node_modules/
+dist/
+*.blend[0-9]*

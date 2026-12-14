@@ -1,0 +1,25 @@
+# Titanic 1912
+
+An open-source, first-person reconstruction of RMS Titanic in her completed 1912 configuration. The goal is to open a webpage at seated eye height near the bow, stand up, and explore the ship at human scale. The full reconstruction includes passenger cabins and public rooms, crew and service areas, machinery spaces, holds, and spaces documented for inspection. The ship is the subject. The first release can use neutral daylight and an open horizon.
+
+## First milestone
+
+Build the forecastle and one documented route from the opening viewpoint to an adjacent space. Start by establishing the ship's shared reference geometry from the plans, so this section fits when the next deck and compartment arrive. Once the dimensions and passage route have been reviewed, finish a small set of benchmark materials and fittings at walking distance.
+
+The milestone is complete when a visitor can start at seated eye height, stand, and walk the route in a browser. The review covers drawing overlays, close-up materials, lighting, collision, transitions, and the evidence for the modeled details.
+
+## Project files
+
+- [Source register and first research tasks](docs/sources.md)
+- [Draft request for archive scans](docs/archive-request.md)
+- [Contribution workflow](CONTRIBUTING.md)
+- [Modeling, materials, and browser standards](docs/asset-standards.md)
+- [MIT license](LICENSE) for original project code, models, textures, and documentation. External reference material carries the terms recorded for that item.
+
+## Toolchain
+
+Blender LTS is the proposed authoring tool. Editable source scenes will be exported as glTF 2.0 binary files (GLB) for Three.js and WebGL 2. Blender's Python interface will support repeatable exports and validation. [Blender command-line documentation](https://docs.blender.org/manual/en/latest/advanced/command_line/index.html), [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).
+
+The viewer will load nearby compartments by section so the browser can preserve close-up detail as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
+
+Current status is archival research and project standards. The model and viewer are pending.
