@@ -59,6 +59,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     passage(q,routes,area,solid,box,face)
     from service_stair import service,limits
     service(q,routes,area,solid,box)
+    import galley
+    galley.rooms(q,routes,area,box)
     # Remove matching openings from each slab. Do not leave hidden floors across stairs.
     def deck(level,a,b,l,r):
         area(level,a,b,l,r)

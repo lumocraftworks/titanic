@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -199,13 +199,20 @@ def catalog(add,passage,passenger,p,court,bar,second):
     pair(d,u,mid,r,14,'P|First-class reception room wing|f5')
     one(d,u,v,-r,r,'V|No. 2 uptake and fans')
     pair(d,mid,v,r,14,'P|First-class dining entrance|a5')
-    full(d,v,end,'P|First-class dining saloon|a-6|a6')
-    band(d,end,115,-14,(-6,'S|Silver, china and plate stores'),(6,'S|First-class pantry and serving room'),(14,'S|Wine and glass pantries'))
-    band(d,115,124.51,-14,(-5,'S|Port scullery'),(3,'R|Service stair and engine hatch'),(14,'S|First-class washing and pantry'))
-    band(d,124.51,130,-14,(-6,'S|Confectionery and bake ovens'),(6,'S|First and second-class galley'),(14,'S|Vegetable kitchen'))
-    band(d,130,138.23,-14,(-9,'S|Bakehouse'),(-5,'S|Butcher shop'),(6,'S|Galley ranges and preparation'),(10,'S|Grill room'),(14,'S|Fish kitchen'))
-    band(d,138.23,147,-14,(-4,'S|Second-class pantry'),(4,'M|Turbine hatch and emergency dynamos'),(8,'S|Dispensary and surgery'),(14,'S|Ship’s hospital'))
-    band(d,147,154.69,-14,(-5,'S|Second-class scullery'),(4,'R|Second-class service lobby'),(8,'S|Hospital attendants'),(14,'S|Isolation wards and sanitary rooms|p'))
+    full(d,v,end,'P|First-class dining saloon')
+    a,b,c,t=g['bands']
+    L,R=g['lobby']
+    w=g['width']
+    seam=second['service'][0]
+    band(d,end,a,-14,(-w,'S|Silver, china and plate stores'),(w,'S|First-class pantry and serving room'),(14,'S|Wine and glass pantries'))
+    band(d,a,b,-14,(-stair,'S|Port washing and pantry'),(stair,'R|Service stair and engine hatch'),(14,'S|Starboard washing and pantry'))
+    band(d,b,130,-14,(-w,'S|Confectionery and bake ovens'),(w,'S|First and second-class galley'),(14,'S|Vegetable kitchen'))
+    band(d,130,c,-14,(-11,'S|Bakehouse'),(-w,'S|Butcher shop'),(w,'S|Galley ranges and preparation'),(g['washSide'],'S|Starboard galley scullery and stores'),(14,'S|Fish kitchen'))
+    band(d,c,t,-14,(g['turbine'],'S|Second-class pantry passage and stores'),(4,'M|Turbine hatch and emergency dynamos'),(8,'S|Dispensary and surgery'),(14,'S|Ship’s hospital'))
+    one(d,t,154.69,-14,L,'S|Second-class pantry return')
+    one(d,seam,154.69,L,R,'R|Second-class service lobby')
+    band(d,t,154.69,R,(8,'S|Hospital attendants'),(14,'S|Isolation wards and sanitary rooms|p'))
+    # Separate the cross-ship serving room from the lobby without renumbering later D rooms.
     full(d,154.69,157.8,'P|Second-class dining saloon forward')
     pair(d,157.8,164.6,3,14,'P|Second-class dining saloon')
     one(d,157.8,164.6,-3,3,'R|Second-class lift and stair landing')
@@ -217,6 +224,7 @@ def catalog(add,passage,passenger,p,court,bar,second):
     one(d,198.96,209.32,-4.4,4.4,'R|Third-class after stair hall')
     full(d,209.32,217,'S|Third-class after lavatories')
     full(d,217,222,'H|Afterpeak stores')
+    one(d,t,seam,L,R,'S|Second-class pantry')
     d='E'
     full(d,-36,W['A'],'H|Forepeak stores')
     for i in range(3):

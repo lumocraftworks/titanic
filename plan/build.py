@@ -45,7 +45,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1])
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -80,6 +80,9 @@ for o in spaces:
 for d,s,x in [('C',175.9,0),*[('D',s,x) for s in [157.8,164.6] for x in [-7,7]]]:
     room,=locate(d,s-.1,x)
     gate(room,s,x,'a','model','open edge',name='Library recess' if d=='C' else 'Dining aisle')
+for s,x in [(q['galley']['bands'][0],-4.48),(q['galley']['bands'][0],4.48),(130,0)]:
+    room,=locate('D',s-.1,x)
+    gate(room,s,x,'a','model','open edge',name='Pantry aisle' if s<130 else 'Galley aisle')
 # Continuous floors split only to reserve space for the casings.
 split,limit,trunk,back,*_=q['passenger']['serviceB']
 for x in [(split-trunk)/2,(limit+trunk)/2]:

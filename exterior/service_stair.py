@@ -30,7 +30,7 @@ def service(q,routes,area,solid,box):
             if level=='w':
                 for start,end in [(a,s-w/2-.06),(s+w/2+.06,b)]:
                     solid(level,start,end,L-.04,L+.04,z[hi]-z[level])
-            else:solid(level,a,b,L-.04,L+.04,z[hi]-z[level])
+            elif level!="d":solid(level,a,b,L-.04,L+.04,z[hi]-z[level])
     # Prevent a sideways fall onto the stacked flights on the return walks.
     for level in 'dCBA':
         for U in (u,v):

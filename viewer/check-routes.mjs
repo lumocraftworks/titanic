@@ -239,6 +239,20 @@ for(const hand of [-1,1]){
   [0,162.6,'j'],[1.85,162.6,'j'],[1.85,158.7,'o'],[-1.85,158.7,'o'],[-1.85,162.6,'C']])
  roundTrip([[0,163.1,'j'],[hand*4.25,163.1,'j'],[hand*4.25,156,'j'],[-1.8,156,'j'],[-1.8,152.5,'j']])
 }
+// D service walks. Keep the stair, wash-up and passenger approaches distinct.
+{
+const {port,starboard,alley,turn,wash,saloonDoor}=q.galley
+const pantryExit=[[-1.8,turn,'d'],[-1.8,156,'j'],[4.25,156,'j'],[4.25,163.1,'j'],[0,163.1,'j']]
+const aftService=[[alley,136.8,'d'],[alley,turn,'d'],...pantryExit]
+for(const side of [-1,1]){
+ const x=side<0?port:starboard
+ roundTrip([[side*5,69,'d'],[side*5,105,'d'],[side*saloonDoor,105,'d'],
+  [side*saloonDoor,122.9,'d'],[x,122.9,'d'],[x,125.8,'d'],[0,125.8,'d'],[0,136.8,'d'],...aftService])
+}
+roundTrip([...servicePath.slice(0,5),[-4.48,serviceStation+1,'d'],[-4.48,122.9,'d'],
+ [port,122.9,'d'],[port,125.8,'d'],[alley,125.8,'d'],...aftService])
+roundTrip([[starboard,125.8,'d'],[starboard,wash,'d'],[9.6,wash,'d']])
+}
 // Passenger walks. Cross both staircase halls as well as each fitted threshold.
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))

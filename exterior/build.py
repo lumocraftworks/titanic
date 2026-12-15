@@ -60,7 +60,11 @@ for ob in base+bow+well:
 
 # Assemble batches per section and material. Positive s runs aft from the break.
 batches={}
+from dining_profile import height as dining_height
 def face(section,mat,points):
+    if section=='galley':
+        section='shell'
+        points=[(x,s,z+dining_height(cfg,s)-q.levels['d']) for x,s,z in points]
     v,f=batches.setdefault((section,mat),([],[]))
     f.append(tuple(range(len(v),len(v)+len(points))))
     # Carry full sheer and crown through the D landings and their slab undersides.
@@ -68,6 +72,8 @@ def face(section,mat,points):
 def box(sec,m,x,s,z,w,l,h):
     if w>4 and m=='deck':
         n=math.ceil(w/3)
+        # Straddle the centreline with a whole panel to keep the aisle off tile seams.
+        if sec=="galley" and x==0 and n%2==0:n+=1
         for i in range(n):box(sec,m,x-w/2+(i+.5)*w/n,s,z,w/n,l,h)
         return
     if l>4.5:

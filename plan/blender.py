@@ -93,8 +93,8 @@ for area in bpy.context.screen.areas:
         v.region_3d.view_location=(0,-96,-7)
         v.region_3d.view_rotation=Vector((0,0,-1)).to_track_quat('-Z','Y')
         v.region_3d.view_perspective='ORTHO'
-for d,c in decks.items():c.hide_viewport=d!='F'
-scene['Purpose']='Planning envelopes only. Toggle decks in the Outliner. Cubes = model controls, spheres = estimates. See docs/sprint19.md.'
+for d,c in decks.items():c.hide_viewport=d!='D'
+scene['Purpose']='Planning envelopes only. Toggle decks in the Outliner. Cubes = model controls, spheres = estimates. See docs/sprint24.md.'
 dest=str(root/'exterior/Spaces.blend')
 bpy.ops.wm.save_as_mainfile(filepath=dest,compress=True)
 bpy.ops.wm.open_mainfile(filepath=dest)

@@ -99,9 +99,16 @@ export const views=[
  ['Second class · library',3.65,-177.26,-.37,-.1,'C'],
  ['Second class · dining saloon',0,-175.25,0,-.12,'j'],
  ['Second class · after staircase',0,-180.4,aft,-.12,'j'],
- ['Second class · service lobby',-1.8,-152.25,aft,-.12,'j']
+ ['Second class · service lobby',-1.8,-152.25,aft,-.12,'j'],
+ ['First-class pantry · port',-4.48,-108.6,aft,-.16,'d'],
+ ['Stewards’ stair · D landing',-1.9,-116.82,-1.57,-.15,'d'],
+ ['Shared galley · ranges',0,-125.65,aft,-.16,'d'],
+ ['Second-class pantry return',-7.25,-149.3,1.57,-.14,'d'],
+ ['Second-class pantry',-1.8,-150.6,0,-.19,'d'],
+ ['First-class pantry · starboard',4.48,-108.6,aft,-.14,'d'],
+ ['Starboard scullery',9.6,-132.55,aft,-.2,'d']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -167,6 +174,14 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='d'&&s>=q.passenger.dining[1]){
+   const [a,b,c,d]=q.galley.bands
+   if(x>q.galley.width)return 'D Deck · starboard scullery'
+   if(s>=d)return x<q.galley.lobby[0]?'D Deck · pantry return':'D Deck · second-class pantry'
+   if(s>=c)return 'D Deck · pantry passage'
+   if(s>=b)return 'D Deck · shared galley'
+   if(s<a||ax>2.45)return 'D Deck · first-class pantry'
+ }
  if(level==='d'&&s>=48&&s<q.passenger.dining[1]){
    if(s>=q.passenger.dining[0])return 'D Deck · first-class dining saloon'
    if(s>=59.75)return 'D Deck · first-class reception'
@@ -305,6 +320,11 @@ export function clear(x,y,level='W'){
 function step(pos,x,s){
  const level=pos.level??'W'
  let next=level
+ const [seam,door]=q.secondClass.service
+ if((level==='d'||level==='j')&&Math.abs(x-door)<.68-pad){
+   if(level==='d'&&-pos.y<=seam&&s>seam)next='j'
+   if(level==='j'&&-pos.y>=seam&&s<seam)next='d'
+ }
  if(level==='W'&&pos.y<=0&&s<0&&foreDoor(x))next='L'
  if(level==='L'&&s>=0&&foreDoor(x))next='W'
  if(typeof level==='string')for(const [room,X,a,b] of nav.portals){
@@ -396,6 +416,11 @@ export function guidance(pos){
  if(label.includes('second-class smoking'))return 'Forward doors lead to the B Deck stair and promenade'
  if(label.includes('second-class library'))return 'Use either end of the library to reach a staircase'
  if(label.includes('second-class dining'))return 'Centre aisle aft to the after staircase · forward around the lift'
+ if(label.includes('shared galley'))return 'Port passage aft to second class · both forward doors lead to the first-class pantry'
+ if(label.includes('first-class pantry'))return 'Forward to the saloon · aft to the galley · service stair on port side of casing'
+ if(label.includes('scullery'))return 'Port door to the shared galley'
+ if(label.includes('pantry return'))return 'Starboard to the pantry · forward to the galley'
+ if(label.includes('second-class pantry'))return 'Aft through the lobby to the dining saloon · port to the galley passage'
  if(label.includes('second-class service'))return 'Aft through the serving door to the dining saloon'
  if(label.includes('restaurant kitchen'))return 'Starboard into the pantry · aft to the restaurant return'
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'

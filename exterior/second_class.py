@@ -29,7 +29,7 @@ def rooms(q,nav,wall,solid,area,box):
     wall('j',b,-w,w,[(0,1.72,'After saloon lobby')],group=key)
     wall('j',164.6,-3,3,[(0,1.68,'Forward saloon lobby')],group=key)
     deck(low,a,-4.88,3.88)
-    wall('j',low,-4.88,3.88)
+    wall('j',low,*q.galley['lobby'],[(x,1.36,'Pantry to service lobby')],group='serviceD')
     for X in [-4.88,3.88]:wall('j',X,low,a,axis=True)
     box('shell','chalk',-.5,(low+a)/2,z+2.68,8.76,a-low,.09)
     for hand in [-1,1]:
@@ -206,7 +206,7 @@ def furnish(q,nav,batches,deck,register):
             for h,r,H in [(.01,.081,.21),(.22,.054,.68),(.9,.079,.112),(1.015,.049,.097)]:
                 d.rod('deck',(0,0,h),(0,0,h+H),r,True,10)
             d.rod('buff',(0,0,1.105),(0,0,1.149),.055,True,12)
-    # The lobby is for inspection up to the service bulkhead.
+    # Keep the serving lane clear between the dressers.
     for hand in [-1,1]:
         x=-4.39 if hand<0 else 3.39
         d=part('ServiceDresser',x,153.06,'j')

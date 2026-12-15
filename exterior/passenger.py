@@ -100,7 +100,9 @@ def rooms(q,routes,area,solid,box):
         wall('d',sign*width,48,end,axis=True)
         wall('d',mid,*sorted([sign*r,sign*width]),[(sign*p['saloonDoor'],2.38,'Dining saloon')])
     solid('d',a,b,-r,r,3.075)
-    wall('d',end,-width,width)
+    routes['serviceD']=[]
+    wall('d',end,-width,width,[(sign*q.galley['saloonDoor'],1.38,'First-class pantry '+side)
+         for sign,side in [(-1,'port'),(1,'starboard')]],group='serviceD')
     # C deck underside outside the two corridors and landing.
     for l,t in [(-width,-c-w/2),(-c+w/2,c-w/2),(c+w/2,width)]:
         runs=[(59.75,end)] if l*t>0 else [(59.75,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,end)]
@@ -319,7 +321,9 @@ def lining(q,routes,box,batches,deck):
     a,b,r=p['uptake']
     panels('d',-r,a,1,0,2*r,2.97)
     panels('d',r,b,-1,0,2*r,2.97)
-    panels('d',width,end,-1,0,width*2,2.97)
+    t=q.galley['saloonDoor']
+    for u,v in [(-width,-t-.86),(-t+.86,t-.86),(t+.86,width)]:
+        panels('d',v,end,-1,0,v-u,2.97)
     for hand in [-1,1]:
         for u,v in [(a,mid-.06),(mid+.06,b)]:
             panels('d',r*hand,u if hand>0 else v,0,hand,v-u,2.97)
