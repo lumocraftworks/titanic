@@ -1,487 +1,492 @@
 id,deck,name,type,fore_m,aft_m,port_bound_m,starboard_bound_m,nominal_floor_m,basis,linked_access
-Roof001,Roof,Wheelhouse roof,O,24.9,27.04,-2.73,2.73,8.6288,plan envelope,X675
-Roof002,Roof,Officers’ roof and collapsible stations,O,27.04,48,-6.95,6.95,8.6288,plan envelope,X102 X105 X675
+Roof001,Roof,Wheelhouse roof,O,24.9,27.04,-2.73,2.73,8.6288,plan envelope,X703
+Roof002,Roof,Officers’ roof and collapsible stations,O,27.04,48,-6.95,6.95,8.6288,plan envelope,X102 X105 X703
 Roof003,Roof,Reading room roof,O,75.4,80.4,-8.65,-3.3,8.6288,plan envelope,X099
-Roof004,Roof,Lounge roof approach,O,80.4,88.1,-8.65,5.05,8.6288,plan envelope,X676
-Roof005,Roof,Raised lounge roof,O,88.1,105.9,-8.65,8.65,8.6288,plan envelope,X092 X093 X096 X100 X676
+Roof004,Roof,Lounge roof approach,O,80.4,88.1,-8.65,5.05,8.6288,plan envelope,X704
+Roof005,Roof,Raised lounge roof,O,88.1,105.9,-8.65,8.65,8.6288,plan envelope,X092 X093 X096 X100 X704
 Roof006,Roof,Raised smoking room roof,O,136.2,156.3,-8.45,8.45,8.6288,plan envelope,X094 X095 X097 X098
 Roof007,Roof,Docking bridge,O,216.42,219.45,-10,10,8.6288,plan envelope,X032
-Boat001,Boat,Navigation shelter,O,19.8,22.1,-4.2,4.2,5.6388,plan envelope,X677
-Boat002,Boat,Wing cab · port,S,21.94,23.89,-14.11,-12.33,5.6388,estimate,X433
-Boat003,Boat,Wing cab · starboard,S,21.94,23.89,12.33,14.11,5.6388,estimate,X434
-Boat004,Boat,Bridge wing · port,O,22.1,24,-12.33,-4.2,5.6388,plan envelope,X433 X844
-Boat005,Boat,Bridge wing · starboard,O,22.1,24,4.2,12.33,5.6388,plan envelope,X434 X845
-Boat006,Boat,Bridge,R,22.1,24,-4.2,4.2,5.6388,plan envelope,X677 X967
-Boat007,Boat,Wheelhouse,S,24,28.32,-3.04,3.04,5.6388,estimate,X435 X436 X437 X438 X967
-Boat008,Boat,Bridge access · port,O,24,27.04,-13.18,-3.04,5.6388,plan envelope,X102 X435 X844 X860
-Boat009,Boat,Bridge access · starboard,O,24,27.04,3.04,13.18,5.6388,plan envelope,X105 X436 X845 X861
-Boat010,Boat,Officers’ walk and forward boats · port,O,27.04,48,-13.18,-6.95,5.6388,plan envelope,X037 X241 X242 X678 X860 X869
-Boat011,Boat,Officers’ walk and forward boats · starboard,O,27.04,48,6.95,13.18,5.6388,plan envelope,X036 X255 X256 X679 X861 X870
+Boat001,Boat,Navigation shelter,O,19.8,22.1,-4.2,4.2,5.6388,plan envelope,X705
+Boat002,Boat,Wing cab · port,S,21.94,23.89,-14.11,-12.33,5.6388,estimate,X463
+Boat003,Boat,Wing cab · starboard,S,21.94,23.89,12.33,14.11,5.6388,estimate,X464
+Boat004,Boat,Bridge wing · port,O,22.1,24,-12.33,-4.2,5.6388,plan envelope,X463 X872
+Boat005,Boat,Bridge wing · starboard,O,22.1,24,4.2,12.33,5.6388,plan envelope,X464 X873
+Boat006,Boat,Bridge,R,22.1,24,-4.2,4.2,5.6388,plan envelope,X705 X996
+Boat007,Boat,Wheelhouse,S,24,28.32,-3.04,3.04,5.6388,estimate,X465 X466 X467 X468 X996
+Boat008,Boat,Bridge access · port,O,24,27.04,-13.18,-3.04,5.6388,plan envelope,X102 X465 X872 X888
+Boat009,Boat,Bridge access · starboard,O,24,27.04,3.04,13.18,5.6388,plan envelope,X105 X466 X873 X889
+Boat010,Boat,Officers’ walk and forward boats · port,O,27.04,48,-13.18,-6.95,5.6388,plan envelope,X037 X241 X242 X706 X888 X900
+Boat011,Boat,Officers’ walk and forward boats · starboard,O,27.04,48,6.95,13.18,5.6388,plan envelope,X036 X255 X256 X707 X889 X901
 Boat012,Boat,Wheelhouse side shelter · port,S,27.04,28.32,-6.95,-3.04,5.6388,estimate,X102 X241
 Boat013,Boat,Wheelhouse side shelter · starboard,S,27.04,28.32,3.04,6.95,5.6388,estimate,X105 X255
-Boat014,Boat,Watch officers,C,28.32,31.2,-6.95,-3.04,5.6388,estimate,X678
-Boat015,Boat,Pilot room,S,28.32,31.2,-3.04,0,5.6388,estimate,X437
-Boat016,Boat,Chart room,S,28.32,31.2,0,3.04,5.6388,estimate,X438
-Boat017,Boat,Navigating room,S,28.32,31.2,3.04,6.95,5.6388,estimate,X679
-Boat018,Boat,Deck officers,C,31.2,36,-6.95,-3,5.6388,estimate,X680
-Boat019,Boat,Port officers’ passage,R,31.2,36,-3,-2,5.6388,plan envelope,X680 X681 X960
-Boat020,Boat,Officers’ mess,S,31.2,36,-2,2,5.6388,estimate,X681
-Boat021,Boat,Captain’s passage,R,31.2,36,2,3,5.6388,plan envelope,X682 X683 X961
-Boat022,Boat,Captain’s suite,C,31.2,36,3,6.95,5.6388,estimate,X683
-Boat023,Boat,Junior officers,C,36,42,-6.95,-3,5.6388,estimate,X684
-Boat024,Boat,Officers’ alley,R,36,42,-3,-2,5.6388,plan envelope,X296 X684 X960 X962
+Boat014,Boat,Watch officers,C,28.32,31.2,-6.95,-3.04,5.6388,estimate,X706
+Boat015,Boat,Pilot room,S,28.32,31.2,-3.04,0,5.6388,estimate,X467
+Boat016,Boat,Chart room,S,28.32,31.2,0,3.04,5.6388,estimate,X468
+Boat017,Boat,Navigating room,S,28.32,31.2,3.04,6.95,5.6388,estimate,X707
+Boat018,Boat,Deck officers,C,31.2,36,-6.95,-3,5.6388,estimate,X708
+Boat019,Boat,Port officers’ passage,R,31.2,36,-3,-2,5.6388,plan envelope,X708 X709 X989
+Boat020,Boat,Officers’ mess,S,31.2,36,-2,2,5.6388,estimate,X709
+Boat021,Boat,Captain’s passage,R,31.2,36,2,3,5.6388,plan envelope,X710 X711 X990
+Boat022,Boat,Captain’s suite,C,31.2,36,3,6.95,5.6388,estimate,X711
+Boat023,Boat,Junior officers,C,36,42,-6.95,-3,5.6388,estimate,X712
+Boat024,Boat,Officers’ alley,R,36,42,-3,-2,5.6388,plan envelope,X296 X712 X989 X991
 Boat025,Boat,First uptake,V,36,42,-2,2,5.6388,plan envelope,
-Boat026,Boat,Starboard officers’ alley,R,36,42,2,3,5.6388,plan envelope,X299 X682 X961
+Boat026,Boat,Starboard officers’ alley,R,36,42,2,3,5.6388,plan envelope,X299 X710 X990
 Boat027,Boat,Senior officers,C,36,42,3,6.95,5.6388,estimate,X256
 Boat028,Boat,Officers’ sanitary rooms,S,42,48,-6.95,-3,5.6388,estimate,X242
-Boat029,Boat,Wireless passage,R,42,48,-3,-2,5.6388,plan envelope,X685 X686 X962 X963
-Boat030,Boat,Marconi silent room,S,42,48,-2,0,5.6388,estimate,X686
-Boat031,Boat,Wireless operating room,S,42,48,0,2.2,5.6388,estimate,X687
-Boat032,Boat,Officers’ exit,R,42,48,2.2,3.2,5.6388,plan envelope,X687 X688 X964
-Boat033,Boat,Wireless operators,C,42,48,3.2,6.95,5.6388,estimate,X688
-Boat034,Boat,Forward Grand Staircase head,R,48,59.75,-7.714,7.714,5.6388,plan envelope,X062 X063 X439 X440 X685 X689 X963 X964
-Boat035,Boat,Forward first-class promenade · port,O,48,59.75,-13.18,-7.714,5.6388,plan envelope,X439 X869 X871
-Boat036,Boat,Forward first-class promenade · starboard,O,48,59.75,7.714,13.18,5.6388,plan envelope,X440 X870 X872
-Boat037,Boat,First-class crosswalk,O,59.75,62,-14,14,5.6388,plan envelope,X689 X835 X871 X872 X880
-Boat038,Boat,Port first-class deck,O,62,80.4,-13.18,-3.3,5.6388,plan envelope,X099 X302 X835 X882
+Boat029,Boat,Wireless passage,R,42,48,-3,-2,5.6388,plan envelope,X713 X714 X991 X992
+Boat030,Boat,Marconi silent room,S,42,48,-2,0,5.6388,estimate,X714
+Boat031,Boat,Wireless operating room,S,42,48,0,2.2,5.6388,estimate,X715
+Boat032,Boat,Officers’ exit,R,42,48,2.2,3.2,5.6388,plan envelope,X715 X716 X993
+Boat033,Boat,Wireless operators,C,42,48,3.2,6.95,5.6388,estimate,X716
+Boat034,Boat,Forward Grand Staircase head,R,48,59.75,-7.714,7.714,5.6388,plan envelope,X062 X063 X469 X470 X713 X717 X992 X993
+Boat035,Boat,Forward first-class promenade · port,O,48,59.75,-13.18,-7.714,5.6388,plan envelope,X469 X900 X902
+Boat036,Boat,Forward first-class promenade · starboard,O,48,59.75,7.714,13.18,5.6388,plan envelope,X470 X901 X903
+Boat037,Boat,First-class crosswalk,O,59.75,62,-14,14,5.6388,plan envelope,X717 X863 X902 X903 X911
+Boat038,Boat,Port first-class deck,O,62,80.4,-13.18,-3.3,5.6388,plan envelope,X099 X302 X863 X913
 Boat039,Boat,No. 2 funnel casing and fans,V,62,80.4,-3.3,3.3,5.6388,plan envelope,X302 X305
-Boat040,Boat,Gymnasium,P,62,80.4,3.3,8.46,5.6388,plan envelope,X305 X441 X442
-Boat041,Boat,Gymnasium walk,O,62,80.4,8.46,13.18,5.6388,plan envelope,X441 X442 X880 X881
-Boat042,Boat,Port walk · Reading room crown,O,80.4,88.1,-13.18,-8.65,5.6388,plan envelope,X690 X882
+Boat040,Boat,Gymnasium,P,62,80.4,3.3,8.46,5.6388,plan envelope,X305 X471 X472
+Boat041,Boat,Gymnasium walk,O,62,80.4,8.46,13.18,5.6388,plan envelope,X471 X472 X911 X912
+Boat042,Boat,Port walk · Reading room crown,O,80.4,88.1,-13.18,-8.65,5.6388,plan envelope,X718 X913
 Boat043,Boat,Reading room crown,V,80.4,88.1,-8.65,5.05,5.6388,plan envelope,
-Boat044,Boat,Starboard walk · Reading room crown,O,80.4,88.1,5.05,13.18,5.6388,plan envelope,X100 X691 X881
-Boat045,Boat,Port walk · Lounge crown forward,O,88.1,90.9,-13.18,-8.65,5.6388,plan envelope,X690 X906
+Boat044,Boat,Starboard walk · Reading room crown,O,80.4,88.1,5.05,13.18,5.6388,plan envelope,X100 X719 X912
+Boat045,Boat,Port walk · Lounge crown forward,O,88.1,90.9,-13.18,-8.65,5.6388,plan envelope,X718 X937
 Boat046,Boat,Lounge crown forward,V,88.1,90.9,-8.65,8.65,5.6388,plan envelope,
-Boat047,Boat,Starboard walk · Lounge crown forward,O,88.1,90.9,8.65,13.18,5.6388,plan envelope,X691 X907
-Boat048,Boat,Port walk · Lounge bays and compass station,O,90.9,102.65,-13.18,-9.8,5.6388,plan envelope,X692 X906
+Boat047,Boat,Starboard walk · Lounge crown forward,O,88.1,90.9,8.65,13.18,5.6388,plan envelope,X719 X938
+Boat048,Boat,Port walk · Lounge bays and compass station,O,90.9,102.65,-13.18,-9.8,5.6388,plan envelope,X720 X937
 Boat049,Boat,Lounge bays and compass station,V,90.9,102.65,-9.8,9.8,5.6388,plan envelope,
-Boat050,Boat,Starboard walk · Lounge bays and compass station,O,90.9,102.65,9.8,13.18,5.6388,plan envelope,X693 X907
-Boat051,Boat,Port walk · Lounge crown aft,O,102.65,105.9,-13.18,-8.65,5.6388,plan envelope,X093 X692 X883
+Boat050,Boat,Starboard walk · Lounge bays and compass station,O,90.9,102.65,9.8,13.18,5.6388,plan envelope,X721 X938
+Boat051,Boat,Port walk · Lounge crown aft,O,102.65,105.9,-13.18,-8.65,5.6388,plan envelope,X093 X720 X914
 Boat052,Boat,Lounge crown aft,V,102.65,105.9,-8.65,8.65,5.6388,plan envelope,
-Boat053,Boat,Starboard walk · Lounge crown aft,O,102.65,105.9,8.65,13.18,5.6388,plan envelope,X096 X693 X884
-Boat054,Boat,Port stair landing,O,105.9,111.25,-13.18,-5.55,5.6388,plan envelope,X039 X443 X849 X883
-Boat055,Boat,Deck chair store,H,105.9,111.25,-5.55,-3.15,5.6388,plan envelope,X443
+Boat053,Boat,Starboard walk · Lounge crown aft,O,102.65,105.9,8.65,13.18,5.6388,plan envelope,X096 X721 X915
+Boat054,Boat,Port stair landing,O,105.9,111.25,-13.18,-5.55,5.6388,plan envelope,X039 X473 X877 X914
+Boat055,Boat,Deck chair store,H,105.9,111.25,-5.55,-3.15,5.6388,plan envelope,X473
 Boat056,Boat,Third uptake,V,105.9,111.25,-3.15,3.15,5.6388,plan envelope,
-Boat057,Boat,Starboard service room,S,105.9,111.25,3.15,5.55,5.6388,estimate,X694
-Boat058,Boat,Starboard stair landing,O,105.9,111.25,5.55,13.18,5.6388,plan envelope,X038 X694 X850 X884
-Boat059,Boat,Port fidley walk,O,111.25,114.8,-13.18,-3.15,5.6388,plan envelope,X308 X695 X849
+Boat057,Boat,Starboard service room,S,105.9,111.25,3.15,5.55,5.6388,estimate,X722
+Boat058,Boat,Starboard stair landing,O,105.9,111.25,5.55,13.18,5.6388,plan envelope,X038 X722 X878 X915
+Boat059,Boat,Port fidley walk,O,111.25,114.8,-13.18,-3.15,5.6388,plan envelope,X308 X723 X877
 Boat060,Boat,Third funnel casing and fidley,V,111.25,114.8,-3.15,3.15,5.6388,plan envelope,
-Boat061,Boat,Starboard fidley walk,O,111.25,114.8,3.15,13.18,5.6388,plan envelope,X311 X696 X850
-Boat062,Boat,Port stewards’ landing,O,114.8,119,-13.18,-3.15,5.6388,plan envelope,X695 X851
+Boat061,Boat,Starboard fidley walk,O,111.25,114.8,3.15,13.18,5.6388,plan envelope,X311 X724 X878
+Boat062,Boat,Port stewards’ landing,O,114.8,119,-13.18,-3.15,5.6388,plan envelope,X723 X879
 Boat063,Boat,Stewards’ stair cover,R,114.8,119,-3.15,3.15,5.6388,plan envelope,X048
-Boat064,Boat,Starboard stewards’ landing,O,114.8,119,3.15,13.18,5.6388,plan envelope,X696 X852
-Boat065,Boat,Port walk · Engine-room skylight,O,119,130,-13.18,-6.1,5.6388,plan envelope,X314 X697 X851
+Boat064,Boat,Starboard stewards’ landing,O,114.8,119,3.15,13.18,5.6388,plan envelope,X724 X880
+Boat065,Boat,Port walk · Engine-room skylight,O,119,130,-13.18,-6.1,5.6388,plan envelope,X314 X725 X879
 Boat066,Boat,Engine-room skylight,V,119,130,-6.1,6.1,5.6388,plan envelope,X186
-Boat067,Boat,Starboard walk · Engine-room skylight,O,119,130,6.1,13.18,5.6388,plan envelope,X698 X852
-Boat068,Boat,Port walk · After stair skylight,O,130,136.2,-13.18,-2.85,5.6388,plan envelope,X094 X697 X876
+Boat067,Boat,Starboard walk · Engine-room skylight,O,119,130,6.1,13.18,5.6388,plan envelope,X726 X880
+Boat068,Boat,Port walk · After stair skylight,O,130,136.2,-13.18,-2.85,5.6388,plan envelope,X094 X725 X907
 Boat069,Boat,After stair skylight,V,130,136.2,-2.85,2.85,5.6388,plan envelope,
-Boat070,Boat,Starboard walk · After stair skylight,O,130,136.2,2.85,13.18,5.6388,plan envelope,X097 X698 X877
-Boat071,Boat,Port walk · Smoking room crown and fourth uptake,O,136.2,156.3,-13.18,-8.45,5.6388,plan envelope,X315 X699 X876
+Boat070,Boat,Starboard walk · After stair skylight,O,130,136.2,2.85,13.18,5.6388,plan envelope,X097 X726 X908
+Boat071,Boat,Port walk · Smoking room crown and fourth uptake,O,136.2,156.3,-13.18,-8.45,5.6388,plan envelope,X315 X727 X907
 Boat072,Boat,Smoking room crown and fourth uptake,V,136.2,156.3,-8.45,8.45,5.6388,plan envelope,
-Boat073,Boat,Starboard walk · Smoking room crown and fourth uptake,O,136.2,156.3,8.45,13.18,5.6388,plan envelope,X700 X877
-Boat074,Boat,Port walk · Second-class stair and lift head,O,156.3,165.4,-13.18,-3.1,5.6388,plan envelope,X095 X444 X699 X855
-Boat075,Boat,Second-class stair and lift head,R,156.3,165.4,-3.1,3.1,5.6388,plan envelope,X047 X142 X444 X445
-Boat076,Boat,Starboard walk · Second-class stair and lift head,O,156.3,165.4,3.1,13.18,5.6388,plan envelope,X098 X445 X700 X856
-Boat077,Boat,Aft ladder platform,O,165.4,169.6,-9.84,9.84,5.6388,plan envelope,X103 X106 X855 X856
-A001,A,Forward lookout promenade,O,19,22.1,-13.32,13.32,2.7432,plan envelope,X701 X898 X899
-A002,A,First-class promenade 22.1 · port,O,22.1,48,-13.32,-9.53,2.7432,plan envelope,X035 X037 X243 X898 X900
-A003,A,First-class promenade 22.1 · starboard,O,22.1,48,9.53,13.32,2.7432,plan envelope,X034 X036 X257 X899 X901
-A004,A,First-class promenade 48 · port,O,48,59.75,-13.32,-8.6,2.7432,plan envelope,X448 X878 X900
-A005,A,First-class promenade 48 · starboard,O,48,59.75,8.6,13.32,2.7432,plan envelope,X449 X879 X901
-A006,A,First-class promenade 59.75 · port,O,59.75,70,-13.32,-6.8,2.7432,plan envelope,X244 X702 X878
-A007,A,First-class promenade 59.75 · starboard,O,59.75,70,6.8,13.32,2.7432,plan envelope,X258 X859 X879
-A008,A,First-class promenade 70 · port,O,70,75.4,-13.32,-5.05,2.7432,plan envelope,X702 X717
-A009,A,First-class promenade 70 · starboard,O,70,75.4,5.05,13.32,2.7432,plan envelope,X703 X843 X859
-A010,A,First-class promenade 88.1 · port,O,88.1,105.9,-13.32,-9.8,2.7432,plan envelope,X704 X904
-A011,A,First-class promenade 88.1 · starboard,O,88.1,105.9,9.8,13.32,2.7432,plan envelope,X705 X905
-A012,A,First-class promenade 105.9 · port,O,105.9,110,-13.32,-5.35,2.7432,plan envelope,X039 X704 X846
-A013,A,First-class promenade 105.9 · starboard,O,105.9,110,5.35,13.32,2.7432,plan envelope,X038 X705 X707
-A014,A,First-class promenade 110 · port,O,110,120,-13.32,-5,2.7432,plan envelope,X706 X846 X862
-A015,A,First-class promenade 110 · starboard,O,110,120,5,13.32,2.7432,plan envelope,X707 X863
-A016,A,First-class promenade 120 · port,O,120,129,-13.32,-7.2,2.7432,plan envelope,X708 X862 X890
-A017,A,First-class promenade 120 · starboard,O,120,129,7.2,13.32,2.7432,plan envelope,X709 X863 X891
-A018,A,First-class promenade 129 · port,O,129,134.1,-13.32,-9.05,2.7432,plan envelope,X455 X710 X890
-A019,A,First-class promenade 129 · starboard,O,129,134.1,9.05,13.32,2.7432,plan envelope,X456 X711 X891
-A020,A,First-class promenade 134.1 · port,O,134.1,151,-13.32,-9.05,2.7432,plan envelope,X710 X721 X902
-A021,A,First-class promenade 134.1 · starboard,O,134.1,151,9.05,13.32,2.7432,plan envelope,X711 X722 X903
-A022,A,First-class promenade 151 · port,O,151,157.8,-13.32,-9.75,2.7432,plan envelope,X712 X902
-A023,A,First-class promenade 151 · starboard,O,151,157.8,9.75,13.32,2.7432,plan envelope,X713 X903
-A024,A,First-class promenade 157.8 · port,O,157.8,164.6,-13.32,-3.1,2.7432,plan envelope,X459 X712 X833
-A025,A,First-class promenade 157.8 · starboard,O,157.8,164.6,3.1,13.32,2.7432,plan envelope,X461 X713 X834
-A026,A,Longitudinal alley · port,R,22.1,48,-4.95,-3.65,2.7432,plan envelope,X446 X701 X714 X953
-A027,A,Longitudinal alley · starboard,R,22.1,48,3.65,4.95,2.7432,plan envelope,X447 X954
-A028,A,First-class staterooms · port,C,22.1,48,-9.53,-4.95,2.7432,estimate,X446
-A029,A,First-class staterooms · starboard,C,22.1,48,4.95,9.53,2.7432,estimate,X447
-A030,A,Cabin pantry and baths,S,22.1,34,-3.65,3.65,2.7432,estimate,X714
+Boat073,Boat,Starboard walk · Smoking room crown and fourth uptake,O,136.2,156.3,8.45,13.18,5.6388,plan envelope,X728 X908
+Boat074,Boat,Port walk · Second-class stair and lift head,O,156.3,165.4,-13.18,-3.1,5.6388,plan envelope,X095 X474 X727 X883
+Boat075,Boat,Second-class stair and lift head,R,156.3,165.4,-3.1,3.1,5.6388,plan envelope,X047 X142 X474 X475
+Boat076,Boat,Starboard walk · Second-class stair and lift head,O,156.3,165.4,3.1,13.18,5.6388,plan envelope,X098 X475 X728 X884
+Boat077,Boat,Aft ladder platform,O,165.4,169.6,-9.84,9.84,5.6388,plan envelope,X103 X106 X883 X884
+A001,A,Forward lookout promenade,O,19,22.1,-13.32,13.32,2.7432,plan envelope,X729 X929 X930
+A002,A,First-class promenade 22.1 · port,O,22.1,48,-13.32,-9.53,2.7432,plan envelope,X035 X037 X243 X929 X931
+A003,A,First-class promenade 22.1 · starboard,O,22.1,48,9.53,13.32,2.7432,plan envelope,X034 X036 X257 X930 X932
+A004,A,First-class promenade 48 · port,O,48,59.75,-13.32,-8.6,2.7432,plan envelope,X478 X909 X931
+A005,A,First-class promenade 48 · starboard,O,48,59.75,8.6,13.32,2.7432,plan envelope,X479 X910 X932
+A006,A,First-class promenade 59.75 · port,O,59.75,70,-13.32,-6.8,2.7432,plan envelope,X244 X730 X909
+A007,A,First-class promenade 59.75 · starboard,O,59.75,70,6.8,13.32,2.7432,plan envelope,X258 X887 X910
+A008,A,First-class promenade 70 · port,O,70,75.4,-13.32,-5.05,2.7432,plan envelope,X730 X745
+A009,A,First-class promenade 70 · starboard,O,70,75.4,5.05,13.32,2.7432,plan envelope,X731 X871 X887
+A010,A,First-class promenade 88.1 · port,O,88.1,105.9,-13.32,-9.8,2.7432,plan envelope,X732 X935
+A011,A,First-class promenade 88.1 · starboard,O,88.1,105.9,9.8,13.32,2.7432,plan envelope,X733 X936
+A012,A,First-class promenade 105.9 · port,O,105.9,110,-13.32,-5.35,2.7432,plan envelope,X039 X732 X874
+A013,A,First-class promenade 105.9 · starboard,O,105.9,110,5.35,13.32,2.7432,plan envelope,X038 X733 X735
+A014,A,First-class promenade 110 · port,O,110,120,-13.32,-5,2.7432,plan envelope,X734 X874 X890
+A015,A,First-class promenade 110 · starboard,O,110,120,5,13.32,2.7432,plan envelope,X735 X891
+A016,A,First-class promenade 120 · port,O,120,129,-13.32,-7.2,2.7432,plan envelope,X736 X890 X921
+A017,A,First-class promenade 120 · starboard,O,120,129,7.2,13.32,2.7432,plan envelope,X737 X891 X922
+A018,A,First-class promenade 129 · port,O,129,134.1,-13.32,-9.05,2.7432,plan envelope,X485 X738 X921
+A019,A,First-class promenade 129 · starboard,O,129,134.1,9.05,13.32,2.7432,plan envelope,X486 X739 X922
+A020,A,First-class promenade 134.1 · port,O,134.1,151,-13.32,-9.05,2.7432,plan envelope,X738 X749 X933
+A021,A,First-class promenade 134.1 · starboard,O,134.1,151,9.05,13.32,2.7432,plan envelope,X739 X750 X934
+A022,A,First-class promenade 151 · port,O,151,157.8,-13.32,-9.75,2.7432,plan envelope,X740 X933
+A023,A,First-class promenade 151 · starboard,O,151,157.8,9.75,13.32,2.7432,plan envelope,X741 X934
+A024,A,First-class promenade 157.8 · port,O,157.8,164.6,-13.32,-3.1,2.7432,plan envelope,X489 X740 X861
+A025,A,First-class promenade 157.8 · starboard,O,157.8,164.6,3.1,13.32,2.7432,plan envelope,X491 X741 X862
+A026,A,Longitudinal alley · port,R,22.1,48,-4.95,-3.65,2.7432,plan envelope,X476 X729 X742 X982
+A027,A,Longitudinal alley · starboard,R,22.1,48,3.65,4.95,2.7432,plan envelope,X477 X983
+A028,A,First-class staterooms · port,C,22.1,48,-9.53,-4.95,2.7432,estimate,X476
+A029,A,First-class staterooms · starboard,C,22.1,48,4.95,9.53,2.7432,estimate,X477
+A030,A,Cabin pantry and baths,S,22.1,34,-3.65,3.65,2.7432,estimate,X742
 A031,A,First uptake and fan trunk,V,34,45,-3.65,3.65,2.7432,plan envelope,
-A032,A,Pantry and linen,S,45,48,-3.65,3.65,2.7432,estimate,X715
-A033,A,Forward Grand Staircase and lifts,R,48,59.75,-8.6,8.6,2.7432,plan envelope,X059 X060 X061 X062 X063 X129 X133 X137 X448 X449 X715 X897 X953 X954
+A032,A,Pantry and linen,S,45,48,-3.65,3.65,2.7432,estimate,X743
+A033,A,Forward Grand Staircase and lifts,R,48,59.75,-8.6,8.6,2.7432,plan envelope,X059 X060 X061 X062 X063 X129 X133 X137 X478 X479 X743 X928 X982 X983
 A034,A,Writing room vestibule,P,59.75,70,-6.8,-4,2.7432,plan envelope,X244
-A035,A,Stewards’ service and fan trunks,S,59.75,70,-4,3,2.7432,estimate,X716
-A036,A,First-class forward gallery,R,59.75,70,3,6.8,2.7432,plan envelope,X258 X716 X897 X923
+A035,A,Stewards’ service and fan trunks,S,59.75,70,-4,3,2.7432,estimate,X744
+A036,A,First-class forward gallery,R,59.75,70,3,6.8,2.7432,plan envelope,X258 X744 X928 X956
 A037,A,Second uptake,V,70,75.4,-5.05,3.1,2.7432,plan envelope,
-A038,A,Lounge passage forward,R,70,75.4,3.1,5.05,2.7432,plan envelope,X703 X923 X924
-A039,A,Port reading room walk,O,75.4,88.1,-13.32,-8.65,2.7432,plan envelope,X717 X904
-A040,A,Reading and writing room,P,75.4,88.1,-8.65,-2.65,2.7432,plan envelope,X450 X451
-A041,A,Reading room lobby and fans,S,75.4,88.1,-2.65,3.1,2.7432,estimate,X450
-A042,A,Lounge passage aft,R,75.4,88.1,3.1,5.05,2.7432,plan envelope,X452 X718 X924
-A043,A,Starboard open walk,O,75.4,88.1,5.05,13.32,2.7432,plan envelope,X718 X843 X905
-A044,A,First-class lounge,P,88.1,105.9,-9.8,9.8,2.7432,plan envelope,X451 X452 X453 X454
-A045,A,Lounge vestibule and cloakroom,R,105.9,110,-5.35,5.35,2.7432,plan envelope,X453 X454 X892
-A046,A,Lounge pantry,S,110,120,-5,-2,2.7432,estimate,X719
-A047,A,Stewards’ stairs and service lobby,R,110,120,-2,2,2.7432,plan envelope,X048 X091 X719 X720 X892
-A048,A,Deck pantry,S,110,120,2,5,2.7432,estimate,X720
-A049,A,Port after gallery,R,120,129,-7.2,-2.8,2.7432,plan envelope,X706 X708 X885
+A038,A,Lounge passage forward,R,70,75.4,3.1,5.05,2.7432,plan envelope,X731 X956 X957
+A039,A,Port reading room walk,O,75.4,88.1,-13.32,-8.65,2.7432,plan envelope,X745 X935
+A040,A,Reading and writing room,P,75.4,88.1,-8.65,-2.65,2.7432,plan envelope,X480 X481
+A041,A,Reading room lobby and fans,S,75.4,88.1,-2.65,3.1,2.7432,estimate,X480
+A042,A,Lounge passage aft,R,75.4,88.1,3.1,5.05,2.7432,plan envelope,X482 X746 X957
+A043,A,Starboard open walk,O,75.4,88.1,5.05,13.32,2.7432,plan envelope,X746 X871 X936
+A044,A,First-class lounge,P,88.1,105.9,-9.8,9.8,2.7432,plan envelope,X481 X482 X483 X484
+A045,A,Lounge vestibule and cloakroom,R,105.9,110,-5.35,5.35,2.7432,plan envelope,X483 X484 X923
+A046,A,Lounge pantry,S,110,120,-5,-2,2.7432,estimate,X747
+A047,A,Stewards’ stairs and service lobby,R,110,120,-2,2,2.7432,plan envelope,X048 X091 X747 X748 X923
+A048,A,Deck pantry,S,110,120,2,5,2.7432,estimate,X748
+A049,A,Port after gallery,R,120,129,-7.2,-2.8,2.7432,plan envelope,X734 X736 X918
 A050,A,Engine casing,V,120,129,-2.8,2.8,2.7432,plan envelope,
 A051,A,Tank room and gallery,S,120,129,2.8,7.2,2.7432,estimate,X185 X186
-A052,A,After Grand Staircase,R,129,134.1,-9.05,9.05,2.7432,plan envelope,X068 X069 X455 X456 X709 X811 X885
+A052,A,After Grand Staircase,R,129,134.1,-9.05,9.05,2.7432,plan envelope,X068 X069 X485 X486 X737 X839 X918
 A053,A,Smoking room bay · port,V,134.1,136.2,-9.05,-7.95,2.7432,plan envelope,
 A054,A,Smoking room bay · starboard,V,134.1,136.2,7.95,9.05,2.7432,plan envelope,
-A055,A,After entrance return,R,134.1,136.2,-7.95,7.95,2.7432,plan envelope,X457 X458 X811
-A056,A,First-class smoking room forward,P,136.2,142,-9.05,9.05,2.7432,plan envelope,X245 X259 X457 X458
-A057,A,Smoking room port bay,P,142,149,-9.05,-2.8,2.7432,plan envelope,X721
+A055,A,After entrance return,R,134.1,136.2,-7.95,7.95,2.7432,plan envelope,X487 X488 X839
+A056,A,First-class smoking room forward,P,136.2,142,-9.05,9.05,2.7432,plan envelope,X245 X259 X487 X488
+A057,A,Smoking room port bay,P,142,149,-9.05,-2.8,2.7432,plan envelope,X749
 A058,A,Fourth funnel base,V,142,149,-2.8,2.8,2.7432,plan envelope,
-A059,A,Smoking room starboard bay,P,142,149,2.8,9.05,2.7432,plan envelope,X722
-A060,A,Smoking room aft and bar,P,149,151,-9.05,9.05,2.7432,plan envelope,X460 X462
-A061,A,Verandah café and palm court · port,P,151,157.8,-9.75,-3.15,2.7432,plan envelope,X459 X460 X723
-A062,A,Verandah café and palm court · starboard,P,151,157.8,3.15,9.75,2.7432,plan envelope,X461 X462
-A063,A,Café service and pantry,S,151,157.8,-3.15,3.15,2.7432,estimate,X723
+A059,A,Smoking room starboard bay,P,142,149,2.8,9.05,2.7432,plan envelope,X750
+A060,A,Smoking room aft and bar,P,149,151,-9.05,9.05,2.7432,plan envelope,X490 X492
+A061,A,Verandah café and palm court · port,P,151,157.8,-9.75,-3.15,2.7432,plan envelope,X489 X490 X751
+A062,A,Verandah café and palm court · starboard,P,151,157.8,3.15,9.75,2.7432,plan envelope,X491 X492
+A063,A,Café service and pantry,S,151,157.8,-3.15,3.15,2.7432,estimate,X751
 A064,A,Second-class stair bypass · no A exit,V,157.8,164.6,-3.1,3.1,2.7432,plan envelope,X045 X046 X047
-A065,A,Aft promenade 164.6,O,164.6,170.4,-13.32,13.32,2.7432,plan envelope,X103 X106 X724 X833 X834
-A066,A,Aft promenade 170.4,O,170.4,172.7,-11.05,11.05,2.7432,plan envelope,X724 X725
-A067,A,Aft promenade 172.7,O,172.7,176.3,-7.55,7.55,2.7432,plan envelope,X725 X726
-A068,A,Aft promenade 176.3,O,176.3,187.16,-3.16,3.16,2.7432,plan envelope,X726
+A065,A,Aft promenade 164.6,O,164.6,170.4,-13.32,13.32,2.7432,plan envelope,X103 X106 X752 X861 X862
+A066,A,Aft promenade 170.4,O,170.4,172.7,-11.05,11.05,2.7432,plan envelope,X752 X753
+A067,A,Aft promenade 172.7,O,172.7,176.3,-7.55,7.55,2.7432,plan envelope,X753 X754
+A068,A,Aft promenade 176.3,O,176.3,187.16,-3.16,3.16,2.7432,plan envelope,X754
 B001,B,Forecastle and anchor handling,O,-37.3,0,-14,14,0,plan envelope,X101 X104 X117 X292 X327 X332
 B002,B,Forward assembly space,O,15.24,18.12,-14,14,0,plan envelope,X033 X246 X260
 B003,B,Officers’ ladder approach · port,R,18.12,25.9,-13.2,-9.53,0,plan envelope,X035
 B004,B,Officers’ ladder approach · starboard,R,18.12,25.9,9.53,13.2,0,plan envelope,X034
 B005,B,Forward first-class rooms,C,18.12,25.9,-9.53,9.53,0,estimate,X246 X260
-B006,B,Longitudinal alley · port,R,25.9,48,-6.45,-5.15,0,plan envelope,X463 X727 X941
-B007,B,Longitudinal alley · starboard,R,25.9,48,5.15,6.45,0,plan envelope,X464 X942
-B008,B,First-class suites · port,C,25.9,48,-14,-6.45,0,estimate,X463
-B009,B,First-class suites · starboard,C,25.9,48,6.45,14,0,estimate,X464
-B010,B,Cabin service and first uptake,S,25.9,48,-5.15,5.15,0,estimate,X727
-B011,B,Forward Grand Staircase and lifts,R,48,59.75,-8.06,8.06,0,plan envelope,X056 X057 X058 X059 X060 X128 X129 X132 X133 X136 X137 X465 X466 X728 X729 X895 X896 X941 X942
-B012,B,Forward suites · port,C,48,55.92,-13.5,-8.06,0,estimate,X728
-B013,B,Forward suites · starboard,C,48,55.92,8.06,13.5,0,estimate,X729
-B014,B,Boarding lobby · port,R,55.92,64.6,-13.45,-8.06,0,plan envelope,X248 X465 X467 X637 X638 X895
-B015,B,Boarding lobby · starboard,R,55.92,64.6,8.06,13.45,0,plan envelope,X262 X466 X468 X669 X670 X896
+B006,B,Longitudinal alley · port,R,25.9,48,-6.45,-5.15,0,plan envelope,X493 X755 X974
+B007,B,Longitudinal alley · starboard,R,25.9,48,5.15,6.45,0,plan envelope,X494 X975
+B008,B,First-class suites · port,C,25.9,48,-14,-6.45,0,estimate,X493
+B009,B,First-class suites · starboard,C,25.9,48,6.45,14,0,estimate,X494
+B010,B,Cabin service and first uptake,S,25.9,48,-5.15,5.15,0,estimate,X755
+B011,B,Forward Grand Staircase and lifts,R,48,59.75,-8.06,8.06,0,plan envelope,X056 X057 X058 X059 X060 X128 X129 X132 X133 X136 X137 X495 X496 X756 X757 X926 X927 X974 X975
+B012,B,Forward suites · port,C,48,55.92,-13.5,-8.06,0,estimate,X756
+B013,B,Forward suites · starboard,C,48,55.92,8.06,13.5,0,estimate,X757
+B014,B,Boarding lobby · port,R,55.92,64.6,-13.45,-8.06,0,plan envelope,X248 X495 X497 X665 X666 X926
+B015,B,Boarding lobby · starboard,R,55.92,64.6,8.06,13.45,0,plan envelope,X262 X496 X498 X697 X698 X927
 B016,B,Parlour suites forward,C,59.75,64.6,-8.06,8.06,0,estimate,X248 X262
-B017,B,Private promenade · port,P,64.6,79.84,-13.45,-9.63,0,plan envelope,X467 X469 X470
-B018,B,Private promenade · starboard,P,64.6,79.84,9.63,13.45,0,plan envelope,X468 X471 X472 X671
-B019,B,Parlour suites · port,C,64.6,79.84,-9.63,-3.3,0,estimate,X469 X470
-B020,B,Parlour suites · starboard,C,64.6,79.84,3.3,9.63,0,estimate,X471 X472
+B017,B,Private promenade · port,P,64.6,79.84,-13.45,-9.63,0,plan envelope,X497 X499 X500
+B018,B,Private promenade · starboard,P,64.6,79.84,9.63,13.45,0,plan envelope,X498 X501 X502 X699
+B019,B,Parlour suites · port,C,64.6,79.84,-9.63,-3.3,0,estimate,X499 X500
+B020,B,Parlour suites · starboard,C,64.6,79.84,3.3,9.63,0,estimate,X501 X502
 B021,B,Second uptake,V,64.6,79.84,-3.3,3.3,0,plan envelope,
-B022,B,Longitudinal alley · port,R,79.84,129,-6.45,-5.15,0,plan envelope,X473 X730 X731 X943
-B023,B,Longitudinal alley · starboard,R,79.84,129,5.15,6.45,0,plan envelope,X474 X944
-B024,B,First-class rooms and suites · port,C,79.84,129,-14,-6.45,0,estimate,X473
-B025,B,First-class rooms and suites · starboard,C,79.84,129,6.45,14,0,estimate,X474
-B026,B,Suite bathrooms and linen,S,79.84,103,-5.15,5.15,0,estimate,X730
-B027,B,Third uptake and pantry,S,103,114.8,-5.15,5.15,0,estimate,X731
+B022,B,Longitudinal alley · port,R,79.84,129,-6.45,-5.15,0,plan envelope,X503 X758 X759 X976
+B023,B,Longitudinal alley · starboard,R,79.84,129,5.15,6.45,0,plan envelope,X504 X977
+B024,B,First-class rooms and suites · port,C,79.84,129,-14,-6.45,0,estimate,X503
+B025,B,First-class rooms and suites · starboard,C,79.84,129,6.45,14,0,estimate,X504
+B026,B,Suite bathrooms and linen,S,79.84,103,-5.15,5.15,0,estimate,X758
+B027,B,Third uptake and pantry,S,103,114.8,-5.15,5.15,0,estimate,X759
 B028,B,Stewards’ through stair,S,114.8,117.36,-5.15,5.15,0,estimate,X090 X091
 B029,B,Engine casing,S,117.36,129,-5.15,5.15,0,estimate,X184 X185
-B030,B,After first-class rooms · port,C,129,136.2,-13.6,-7.35,0,estimate,X732
-B031,B,After first-class rooms · starboard,C,129,136.2,7.35,13.6,0,estimate,X672 X733
-B032,B,After Grand and restaurant reception,R,129,136.2,-7.35,7.35,0,plan envelope,X065 X066 X067 X068 X069 X357 X732 X733 X734 X943 X944
-B033,B,Restaurant kitchen,S,136.2,143,-14,-4,0,estimate,X475
-B034,B,Restaurant pantry and casing,S,136.2,143,-4,4,0,estimate,X734
-B035,B,Restaurant reception lounge,P,136.2,143,4,14,0,plan envelope,X357 X358 X359
-B036,B,À la carte restaurant,P,143,154.6,-14,8.82,0,plan envelope,X358 X360 X475
-B037,B,Café Parisien,P,143,154.6,8.82,14,0,plan envelope,X359 X360
-B038,B,Second-class promenade · port,O,154.6,175.9,-13.12,-8.82,0,plan envelope,X735 X888
-B039,B,Second-class promenade · starboard,O,154.6,175.9,8.82,13.12,0,plan envelope,X736 X889
-B040,B,Second-class forward entrance and lift,R,154.6,164.6,-8.82,8.82,0,plan envelope,X029 X044 X045 X141 X142 X247 X261 X476 X477 X735 X736
-B041,B,Second-class smoking room,P,164.6,175.9,-8.82,8.82,0,plan envelope,X476 X477
-B042,B,Stores hatches and well approach · port,O,175.9,182.88,-13.12,-3.05,0,plan envelope,X041 X120 X335 X478 X888
-B043,B,Stores hatches and well approach · starboard,O,175.9,182.88,3.05,13.12,0,plan envelope,X040 X121 X336 X479 X889
-B044,B,Second-class after entrance,R,175.9,187.12,-3.05,3.05,0,plan envelope,X031 X478 X479
-B045,B,Poop deck and warping machinery,O,198.96,217.78,-14,14,0,plan envelope,X042 X043 X797
-B046,B,Stern capstans and rail,O,217.78,229.8,-14,14,0,plan envelope,X032 X797
+B030,B,After first-class rooms · port,C,129,136.2,-13.6,-7.35,0,estimate,X760
+B031,B,After first-class rooms · starboard,C,129,136.2,7.35,13.6,0,estimate,X700 X761
+B032,B,After Grand and restaurant reception,R,129,136.2,-7.35,7.35,0,plan envelope,X065 X066 X067 X068 X069 X365 X760 X761 X762 X976 X977
+B033,B,Restaurant kitchen,S,136.2,143,-14,-4,0,estimate,X505
+B034,B,Restaurant pantry and casing,S,136.2,143,-4,4,0,estimate,X762
+B035,B,Restaurant reception lounge,P,136.2,143,4,14,0,plan envelope,X365 X366 X367
+B036,B,À la carte restaurant,P,143,154.6,-14,8.82,0,plan envelope,X366 X368 X505
+B037,B,Café Parisien,P,143,154.6,8.82,14,0,plan envelope,X367 X368
+B038,B,Second-class promenade · port,O,154.6,175.9,-13.12,-8.82,0,plan envelope,X763 X919
+B039,B,Second-class promenade · starboard,O,154.6,175.9,8.82,13.12,0,plan envelope,X764 X920
+B040,B,Second-class forward entrance and lift,R,154.6,164.6,-8.82,8.82,0,plan envelope,X029 X044 X045 X141 X142 X247 X261 X506 X507 X763 X764
+B041,B,Second-class smoking room,P,164.6,175.9,-8.82,8.82,0,plan envelope,X506 X507
+B042,B,Stores hatches and well approach · port,O,175.9,182.88,-13.12,-3.05,0,plan envelope,X041 X120 X335 X508 X919
+B043,B,Stores hatches and well approach · starboard,O,175.9,182.88,3.05,13.12,0,plan envelope,X040 X121 X336 X509 X920
+B044,B,Second-class after entrance,R,175.9,187.12,-3.05,3.05,0,plan envelope,X031 X508 X509
+B045,B,Poop deck and warping machinery,O,198.96,217.78,-14,14,0,plan envelope,X042 X043 X825
+B046,B,Stern capstans and rail,O,217.78,229.8,-14,14,0,plan envelope,X032 X825
 C001,C,Forepeak stores,H,-36.5,-25,-14,14,-2.7432,plan envelope,X205 X292
 C002,C,Anchor chain lockers and handling,S,-25,-9,-14,14,-2.7432,estimate,X117 X327
-C003,C,Seamen’s mess,P,-9,-6.46,-14,-1.8,-2.7432,plan envelope,X737 X738
-C004,C,Crew galley,S,-9,-6.46,-1.8,1.8,-2.7432,estimate,X738
-C005,C,Firemen’s mess,P,-9,-6.46,1.8,14,-2.7432,plan envelope,X739
-C006,C,Lamp room,H,-6.46,0,-14,-8.65,-2.7432,plan envelope,X480
-C007,C,Third-class port entrance,R,-6.46,0,-8.65,-3,-2.7432,plan envelope,X001 X002 X481 X737 X740
-C008,C,Crew mess pantry and hatch trunk,S,-6.46,0,-3,3,-2.7432,estimate,X740
-C009,C,Third-class starboard entrance,R,-6.46,0,3,8.65,-2.7432,plan envelope,X003 X004 X482 X739 X741
-C010,C,Crew washrooms,S,-6.46,0,8.65,14,-2.7432,estimate,X741
-C011,C,Forward well and third-class promenade,O,0,15.24,-14,14,-2.7432,plan envelope,X033 X101 X104 X118 X119 X333 X334 X480 X481 X482
-C012,C,Longitudinal alley · port,R,15.24,48,-6.45,-5.15,-2.7432,plan envelope,X483 X742 X945
-C013,C,Longitudinal alley · starboard,R,15.24,48,5.15,6.45,-2.7432,plan envelope,X484 X946
-C014,C,First-class forward cabins · port,C,15.24,48,-14,-6.45,-2.7432,estimate,X483
-C015,C,First-class forward cabins · starboard,C,15.24,48,6.45,14,-2.7432,estimate,X484
-C016,C,"Crew trunk, first uptake and service",S,15.24,48,-5.15,5.15,-2.7432,estimate,X742
-C017,C,Forward Grand and lifts,R,48,59.75,-9.38,9.38,-2.7432,plan envelope,X053 X054 X055 X056 X057 X127 X128 X131 X132 X135 X136 X339 X340 X345 X346 X349 X350 X945 X946
-C018,C,Bath lobby,S,48,54.2,-14,-9.38,-2.7432,estimate,X345
-C019,C,Purser’s office,S,48,54.2,9.38,14,-2.7432,estimate,X349
-C020,C,Cloakroom,S,54.2,59.75,-14,-9.38,-2.7432,estimate,X346 X639
-C021,C,Enquiry and telegram office,S,54.2,59.75,9.38,14,-2.7432,estimate,X350 X673
-C022,C,First-class cabin alley · port,R,59.75,129,-8.33,-7.03,-2.7432,plan envelope,X339 X341 X343 X344 X361 X362 X363 X364 X365 X366 X367 X368 X369 X370 X371 X372 X373 X374 X375 X376 X377 X378 X379 X380 X381 X382 X383 X384 X385 X386 X387 X388 X389 X390 X391 X392 X393 X394 X395 X396 X918
-C023,C,First-class cabin alley · starboard,R,59.75,129,7.03,8.33,-2.7432,plan envelope,X340 X342 X347 X348 X397 X398 X399 X400 X401 X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414 X415 X416 X417 X418 X419 X420 X421 X422 X423 X424 X425 X426 X427 X428 X429 X430 X431 X432 X919
-C024,C,Forward first-class cabins · port,C,59.75,89,-14,-8.33,-2.7432,estimate,X361 X362 X363 X364 X365 X366 X367 X368
-C025,C,Forward first-class cabins · starboard,C,59.75,89,8.33,14,-2.7432,estimate,X397 X398 X399 X400 X401 X402 X403 X404
-C026,C,Midships first-class cabins · port,C,89,112,-14,-8.33,-2.7432,estimate,X369 X370 X371 X372 X373 X374 X375
-C027,C,Midships first-class cabins · starboard,C,89,112,8.33,14,-2.7432,estimate,X405 X406 X407 X408 X409 X410 X411
-C028,C,After first-class cabins · port,C,112,129,-14,-8.33,-2.7432,estimate,X376 X377 X378 X379
-C029,C,After first-class cabins · starboard,C,112,129,8.33,14,-2.7432,estimate,X412 X413 X414 X415
-C030,C,"Stewards’ station, inside cabins and second casing",S,59.75,87.9,-7.03,7.03,-2.7432,estimate,X380 X381 X382 X383 X384 X385 X386 X387 X416 X417 X418 X419 X420 X421 X422 X423
-C031,C,First-class cross passage,R,87.9,88.9,-7.03,7.03,-2.7432,plan envelope,X343 X347
-C032,C,First-class cross passage,R,95.0,96.0,-7.03,7.03,-2.7432,plan envelope,X344 X348
-C033,C,Inside cabins and bathrooms,C,88.9,95.0,-7.03,7.03,-2.7432,estimate,X388 X389 X424 X425
-C034,C,Inside cabins aft,C,96.0,104,-7.03,7.03,-2.7432,estimate,X390 X391 X426 X427
-C035,C,Inside cabins port,C,104,115,-7.03,-3.3,-2.7432,estimate,X392 X393
+C003,C,Seamen’s mess,P,-9,-6.46,-14,-1.8,-2.7432,plan envelope,X765 X766
+C004,C,Crew galley,S,-9,-6.46,-1.8,1.8,-2.7432,estimate,X766
+C005,C,Firemen’s mess,P,-9,-6.46,1.8,14,-2.7432,plan envelope,X767
+C006,C,Lamp room,H,-6.46,0,-14,-8.65,-2.7432,plan envelope,X510
+C007,C,Third-class port entrance,R,-6.46,0,-8.65,-3,-2.7432,plan envelope,X001 X002 X511 X765 X768
+C008,C,Crew mess pantry and hatch trunk,S,-6.46,0,-3,3,-2.7432,estimate,X768
+C009,C,Third-class starboard entrance,R,-6.46,0,3,8.65,-2.7432,plan envelope,X003 X004 X512 X767 X769
+C010,C,Crew washrooms,S,-6.46,0,8.65,14,-2.7432,estimate,X769
+C011,C,Forward well and third-class promenade,O,0,15.24,-14,14,-2.7432,plan envelope,X033 X101 X104 X118 X119 X333 X334 X510 X511 X512
+C012,C,Longitudinal alley · port,R,15.24,48,-6.45,-5.15,-2.7432,plan envelope,X513 X770 X978
+C013,C,Longitudinal alley · starboard,R,15.24,48,5.15,6.45,-2.7432,plan envelope,X514 X979
+C014,C,First-class forward cabins · port,C,15.24,48,-14,-6.45,-2.7432,estimate,X513
+C015,C,First-class forward cabins · starboard,C,15.24,48,6.45,14,-2.7432,estimate,X514
+C016,C,"Crew trunk, first uptake and service",S,15.24,48,-5.15,5.15,-2.7432,estimate,X770
+C017,C,Forward Grand and lifts,R,48,59.75,-9.38,9.38,-2.7432,plan envelope,X053 X054 X055 X056 X057 X127 X128 X131 X132 X135 X136 X339 X340 X351 X352 X357 X358 X978 X979
+C018,C,Bath lobby,S,48,54.2,-14,-9.38,-2.7432,estimate,X351
+C019,C,Purser’s office,S,48,54.2,9.38,14,-2.7432,estimate,X357
+C020,C,Cloakroom,S,54.2,59.75,-14,-9.38,-2.7432,estimate,X352 X667
+C021,C,Enquiry and telegram office,S,54.2,59.75,9.38,14,-2.7432,estimate,X358 X701
+C022,C,First-class cabin alley · port,R,59.75,129,-8.33,-7.03,-2.7432,plan envelope,X339 X341 X349 X350 X375 X376 X377 X378 X379 X380 X381 X382 X383 X384 X385 X386 X387 X388 X389 X390 X391 X392 X393 X399 X400 X401 X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414 X415 X951
+C023,C,First-class cabin alley · starboard,R,59.75,129,7.03,8.33,-2.7432,plan envelope,X340 X342 X355 X356 X422 X423 X424 X425 X426 X427 X428 X429 X430 X431 X432 X433 X434 X435 X436 X437 X438 X439 X440 X446 X447 X448 X449 X450 X451 X452 X453 X454 X455 X456 X457 X458 X459 X460 X461 X462 X952
+C024,C,Forward first-class cabins · port,C,59.75,89,-14,-8.33,-2.7432,estimate,X375 X376 X377 X378 X379 X380 X381 X382
+C025,C,Forward first-class cabins · starboard,C,59.75,89,8.33,14,-2.7432,estimate,X422 X423 X424 X425 X426 X427 X428 X429
+C026,C,Midships first-class cabins · port,C,89,112,-14,-8.33,-2.7432,estimate,X383 X384 X385 X386 X387 X388 X389
+C027,C,Midships first-class cabins · starboard,C,89,112,8.33,14,-2.7432,estimate,X430 X431 X432 X433 X434 X435 X436
+C028,C,After first-class cabins · port,C,112,129,-14,-8.33,-2.7432,estimate,X390 X391 X392 X393
+C029,C,After first-class cabins · starboard,C,112,129,8.33,14,-2.7432,estimate,X437 X438 X439 X440
+C030,C,"Stewards’ station, inside cabins and second casing",S,59.75,87.9,-7.03,7.03,-2.7432,estimate,X399 X400 X401 X402 X403 X404 X405 X406 X446 X447 X448 X449 X450 X451 X452 X453
+C031,C,First-class cross passage,R,87.9,88.9,-7.03,7.03,-2.7432,plan envelope,X349 X355
+C032,C,First-class cross passage,R,95.0,96.0,-7.03,7.03,-2.7432,plan envelope,X350 X356
+C033,C,Inside cabins and bathrooms,C,88.9,95.0,-7.03,7.03,-2.7432,estimate,X407 X408 X454 X455
+C034,C,Inside cabins aft,C,96.0,104,-7.03,7.03,-2.7432,estimate,X409 X410 X456 X457
+C035,C,Inside cabins port,C,104,115,-7.03,-3.3,-2.7432,estimate,X411 X412
 C036,C,No. 3 casing,V,104,115,-3.3,3.3,-2.7432,plan envelope,
-C037,C,Inside cabins starboard,C,104,115,3.3,7.03,-2.7432,estimate,X428 X429
-C038,C,Service stair landing,R,115,117.36,-7.03,7.03,-2.7432,plan envelope,X089 X090 X918 X919
-C039,C,Barber shop,S,117.36,129,-7.03,-2.8,-2.7432,estimate,X394 X395 X396
+C037,C,Inside cabins starboard,C,104,115,3.3,7.03,-2.7432,estimate,X458 X459
+C038,C,Service stair landing,R,115,117.36,-7.03,7.03,-2.7432,plan envelope,X089 X090 X951 X952
+C039,C,Barber shop,S,117.36,129,-7.03,-2.8,-2.7432,estimate,X413 X414 X415
 C040,C,Engine trunk,V,117.36,129,-2.8,2.8,-2.7432,plan envelope,
-C041,C,Maids’ and valets’ dining saloon,P,117.36,129,2.8,7.03,-2.7432,plan envelope,X183 X184 X430 X431 X432
-C042,C,First-class outer cabins · port,C,129,136.2,-14,-8.85,-2.7432,estimate,X743
-C043,C,First-class outer cabins · starboard,C,129,136.2,8.85,14,-2.7432,estimate,X744
-C044,C,After Grand Staircase,R,129,136.2,-8.85,8.85,-2.7432,plan envelope,X064 X065 X066 X341 X342 X743 X744 X947 X948
-C045,C,Longitudinal alley · port,R,136.2,157.8,-6.45,-5.15,-2.7432,plan envelope,X485 X745 X947 X949
-C046,C,Longitudinal alley · starboard,R,136.2,157.8,5.15,6.45,-2.7432,plan envelope,X486 X948 X950
-C047,C,First-class after cabins · port,C,136.2,157.8,-14,-6.45,-2.7432,estimate,X485 X488
-C048,C,First-class after cabins · starboard,C,136.2,157.8,6.45,14,-2.7432,estimate,X486 X490
-C049,C,Linen and fourth casing,S,136.2,157.8,-5.15,5.15,-2.7432,estimate,X745
-C050,C,Second-class covered promenade · port,O,157.8,182.88,-13.3,-8.91,-2.7432,plan envelope,X249 X487 X488 X491 X493 X607 X608 X886
-C051,C,Second-class covered promenade · starboard,O,157.8,182.88,8.91,13.3,-2.7432,plan envelope,X263 X489 X490 X492 X494 X641 X642 X887
-C052,C,Library forward stair and lift,R,157.8,165.9,-8.91,8.91,-2.7432,plan envelope,X028 X029 X071 X140 X141 X491 X492 X493 X494 X495 X949 X950
-C053,C,Second-class library,P,165.9,176.31,-8.91,8.91,-2.7432,plan envelope,X495 X496
-C054,C,Stores hatch recess · port,R,176.31,182.88,-8.91,-7.25,-2.7432,plan envelope,X120 X497 X857
-C055,C,Stores hatch recess · starboard,R,176.31,182.88,7.25,8.91,-2.7432,plan envelope,X121 X498 X858
-C056,C,After stair approach,R,176.31,182.88,-7.25,7.25,-2.7432,plan envelope,X496 X497 X498 X857 X858 X864
-C057,C,After stair landing,R,182.88,187.2,-3,3,-2.7432,plan envelope,X030 X031 X077 X864
-C058,C,Aft well side walk · port,O,182.88,187.2,-13.4,-3,-2.7432,plan envelope,X041 X487 X831 X886
-C059,C,Aft well side walk · starboard,O,182.88,187.2,3,13.4,-2.7432,plan envelope,X040 X489 X832 X887
-C060,C,Aft well and hatches 5 and 6,O,187.2,198.96,-14,14,-2.7432,plan envelope,X042 X043 X122 X123 X337 X338 X500 X501 X831 X832
-C061,C,Third-class smoking room,P,198.96,209.32,-14,-4.4,-2.7432,plan envelope,X499
-C062,C,Third-class after entrance,R,198.96,209.32,-4.4,4.4,-2.7432,plan envelope,X005 X006 X007 X008 X499 X500 X501 X502 X746 X747 X748
-C063,C,Third-class general room,P,198.96,209.32,4.4,14,-2.7432,plan envelope,X502
-C064,C,Third-class smoke room aft,P,209.32,216,-14,-2,-2.7432,plan envelope,X746
-C065,C,Shared bar and lavatories,S,209.32,216,-2,2,-2.7432,estimate,X747
-C066,C,Third-class general room aft,P,209.32,216,2,14,-2.7432,plan envelope,X748
-C067,C,Steam steering and capstan machinery,M,216,225,-14,14,-2.7432,plan envelope,X201
+C041,C,Maids’ and valets’ dining saloon,P,117.36,129,2.8,7.03,-2.7432,plan envelope,X183 X184 X460 X461 X462
+C042,C,First-class outer cabins · port,C,129,136.2,-14,-8.85,-2.7432,estimate,X771
+C043,C,First-class outer cabins · starboard,C,129,136.2,8.85,14,-2.7432,estimate,X772
+C044,C,After Grand Staircase,R,129,136.2,-8.85,8.85,-2.7432,plan envelope,X064 X065 X066 X341 X342 X343 X344 X771 X772
+C045,C,First-class after cabin alley · port,R,136.2,157.85,-8.33,-7.03,-2.7432,plan envelope,X343 X345 X347 X369 X370 X371 X372 X373 X374 X394 X395 X396 X397 X398
+C046,C,First-class after cabin alley · starboard,R,136.2,157.85,7.03,8.33,-2.7432,plan envelope,X344 X346 X353 X416 X417 X418 X419 X420 X421 X441 X442 X443 X444 X445
+C047,C,First-class after cabins · port,C,136.2,157.8,-14,-8.33,-2.7432,estimate,X369 X370 X371 X372 X373 X374 X516
+C048,C,First-class after cabins · starboard,C,136.2,157.8,8.33,14,-2.7432,estimate,X416 X417 X418 X419 X420 X421 X518
+C049,C,"Linen, inside cabins and fourth casing",S,136.2,154.1,-7.03,7.03,-2.7432,estimate,X394 X395 X396 X397 X398 X441 X442 X443 X444 X445
+C050,C,First-class after cross passage,R,154.1,155.1,-7.03,7.03,-2.7432,plan envelope,X347 X353 X773
+C051,C,Medical and sanitary spaces,S,155.1,157.85,-7.03,7.03,-2.7432,estimate,X773
+C052,C,Second-class covered promenade · port,O,157.8,182.88,-13.3,-8.85,-2.7432,plan envelope,X249 X348 X515 X516 X519 X521 X635 X636 X916
+C053,C,Second-class covered promenade · starboard,O,157.8,182.88,8.85,13.3,-2.7432,plan envelope,X263 X354 X517 X518 X520 X522 X669 X670 X917
+C054,C,Class division lobby · port,R,157.85,160.505,-8.85,-3.06,-2.7432,plan envelope,X345 X348 X898 X942
+C055,C,Class division lobby · starboard,R,157.85,160.505,3.06,8.85,-2.7432,plan envelope,X346 X354 X899 X943
+C056,C,Second-class lift and turn,R,157.85,160.505,-3.06,3.06,-2.7432,plan envelope,X028 X029 X140 X141 X892 X942 X943
+C057,C,Library forward stair and lift,R,160.505,165.9,-8.85,8.85,-2.7432,plan envelope,X028 X071 X519 X520 X521 X522 X523 X892 X898 X899
+C058,C,Second-class library,P,165.9,176.31,-8.85,8.85,-2.7432,plan envelope,X523 X524
+C059,C,Stores hatch recess · port,R,176.31,182.88,-8.85,-7.25,-2.7432,plan envelope,X120 X525 X885
+C060,C,Stores hatch recess · starboard,R,176.31,182.88,7.25,8.85,-2.7432,plan envelope,X121 X526 X886
+C061,C,After stair approach,R,176.31,182.88,-7.25,7.25,-2.7432,plan envelope,X524 X525 X526 X885 X886 X893
+C062,C,After stair landing,R,182.88,187.2,-3,3,-2.7432,plan envelope,X030 X031 X077 X893
+C063,C,Aft well side walk · port,O,182.88,187.2,-13.4,-3,-2.7432,plan envelope,X041 X515 X859 X916
+C064,C,Aft well side walk · starboard,O,182.88,187.2,3,13.4,-2.7432,plan envelope,X040 X517 X860 X917
+C065,C,Aft well and hatches 5 and 6,O,187.2,198.96,-14,14,-2.7432,plan envelope,X042 X043 X122 X123 X337 X338 X528 X529 X859 X860
+C066,C,Third-class smoking room,P,198.96,209.32,-14,-4.4,-2.7432,plan envelope,X527
+C067,C,Third-class after entrance,R,198.96,209.32,-4.4,4.4,-2.7432,plan envelope,X005 X006 X007 X008 X527 X528 X529 X530 X774 X775 X776
+C068,C,Third-class general room,P,198.96,209.32,4.4,14,-2.7432,plan envelope,X530
+C069,C,Third-class smoke room aft,P,209.32,216,-14,-2,-2.7432,plan envelope,X774
+C070,C,Shared bar and lavatories,S,209.32,216,-2,2,-2.7432,estimate,X775
+C071,C,Third-class general room aft,P,209.32,216,2,14,-2.7432,plan envelope,X776
+C072,C,Steam steering and capstan machinery,M,216,225,-14,14,-2.7432,plan envelope,X201
 D001,D,Forepeak store,H,-36,-24,-14,14,-5.9436,plan envelope,X205 X206
 D002,D,Firemen’s watch quarters · port,C,-24,-9,-13,0,-5.9436,estimate,X117 X236
 D003,D,Firemen’s watch quarters · starboard,C,-24,-9,0,13,-5.9436,estimate,X117 X250
-D004,D,Firemen’s lavatory and spiral head · port,S,-9,-6.46,-13,0,-5.9436,estimate,X749
-D005,D,Firemen’s lavatory and spiral head · starboard,S,-9,-6.46,0,13,-5.9436,estimate,X750
-D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X118 X119 X749 X750
-D007,D,Longitudinal alley · port,R,15.24,48,-6.45,-5.15,-5.9436,plan envelope,X503 X751 X951
-D008,D,Longitudinal alley · starboard,R,15.24,48,5.15,6.45,-5.9436,plan envelope,X504 X952
-D009,D,First-class forward rooms · port,C,15.24,48,-14,-6.45,-5.9436,estimate,X503
-D010,D,First-class forward rooms · starboard,C,15.24,48,6.45,14,-5.9436,estimate,X504
-D011,D,Baths and forward fan rooms,S,15.24,48,-5.15,5.15,-5.9436,estimate,X751
-D012,D,Port first-class gangway entrance,R,48,59.75,-14,-7.6,-5.9436,plan envelope,X351 X352 X609 X610
-D013,D,Forward Grand and lift landing,R,48,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X126 X127 X130 X131 X134 X135 X351 X354 X951 X952
-D014,D,Starboard first-class gangway entrance,R,48,59.75,7.6,14,-5.9436,plan envelope,X354 X355 X643 X644
-D015,D,First-class reception room,P,59.75,65.15,-14,14,-5.9436,plan envelope,X352 X355 X505 X506
-D016,D,First-class reception room wing · port,P,65.15,73.2984,-14,-3.05,-5.9436,plan envelope,X353 X505
-D017,D,First-class reception room wing · starboard,P,65.15,73.2984,3.05,14,-5.9436,plan envelope,X356 X506
+D004,D,Firemen’s lavatory and spiral head · port,S,-9,-6.46,-13,0,-5.9436,estimate,X777
+D005,D,Firemen’s lavatory and spiral head · starboard,S,-9,-6.46,0,13,-5.9436,estimate,X778
+D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X118 X119 X777 X778
+D007,D,Longitudinal alley · port,R,15.24,48,-6.45,-5.15,-5.9436,plan envelope,X531 X779 X980
+D008,D,Longitudinal alley · starboard,R,15.24,48,5.15,6.45,-5.9436,plan envelope,X532 X981
+D009,D,First-class forward rooms · port,C,15.24,48,-14,-6.45,-5.9436,estimate,X531
+D010,D,First-class forward rooms · starboard,C,15.24,48,6.45,14,-5.9436,estimate,X532
+D011,D,Baths and forward fan rooms,S,15.24,48,-5.15,5.15,-5.9436,estimate,X779
+D012,D,Port first-class gangway entrance,R,48,59.75,-14,-7.6,-5.9436,plan envelope,X359 X360 X637 X638
+D013,D,Forward Grand and lift landing,R,48,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X126 X127 X130 X131 X134 X135 X359 X362 X980 X981
+D014,D,Starboard first-class gangway entrance,R,48,59.75,7.6,14,-5.9436,plan envelope,X362 X363 X671 X672
+D015,D,First-class reception room,P,59.75,65.15,-14,14,-5.9436,plan envelope,X360 X363 X533 X534
+D016,D,First-class reception room wing · port,P,65.15,73.2984,-14,-3.05,-5.9436,plan envelope,X361 X533
+D017,D,First-class reception room wing · starboard,P,65.15,73.2984,3.05,14,-5.9436,plan envelope,X364 X534
 D018,D,No. 2 uptake and fans,V,65.15,80.15,-3.05,3.05,-5.9436,plan envelope,
-D019,D,First-class dining entrance · port,P,73.2984,80.15,-14,-3.05,-5.9436,plan envelope,X353 X507
-D020,D,First-class dining entrance · starboard,P,73.2984,80.15,3.05,14,-5.9436,plan envelope,X356 X508
-D021,D,First-class dining saloon,P,80.15,107.436,-14,14,-5.9436,plan envelope,X507 X508 X509 X510 X752
-D022,D,"Silver, china and plate stores",S,107.436,115,-14,-6,-5.9436,estimate,X189 X509
-D023,D,First-class pantry and serving room,S,107.436,115,-6,6,-5.9436,estimate,X189 X510
-D024,D,Wine and glass pantries,S,107.436,115,6,14,-5.9436,estimate,X752
-D025,D,Port scullery,S,115,124.51,-14,-5,-5.9436,estimate,X753 X755
-D026,D,Service stair and engine hatch,R,115,124.51,-5,3,-5.9436,plan envelope,X088 X089 X753 X754
-D027,D,First-class washing and pantry,S,115,124.51,3,14,-5.9436,estimate,X754 X756
-D028,D,Confectionery and bake ovens,S,124.51,130,-14,-6,-5.9436,estimate,X755
-D029,D,First and second-class galley,S,124.51,130,-6,6,-5.9436,estimate,X182 X183 X758
-D030,D,Vegetable kitchen,S,124.51,130,6,14,-5.9436,estimate,X756
-D031,D,Bakehouse,S,130,138.23,-14,-9,-5.9436,estimate,X757
-D032,D,Butcher shop,S,130,138.23,-9,-5,-5.9436,estimate,X757 X971
-D033,D,Galley ranges and preparation,S,130,138.23,-5,6,-5.9436,estimate,X758 X759 X971
-D034,D,Grill room,S,130,138.23,6,10,-5.9436,estimate,X759 X760
-D035,D,Fish kitchen,S,130,138.23,10,14,-5.9436,estimate,X760
-D036,D,Second-class pantry,S,138.23,147,-14,-4,-5.9436,estimate,X761
-D037,D,Turbine hatch and emergency dynamos,M,138.23,147,-4,4,-5.9436,plan envelope,X762
-D038,D,Dispensary and surgery,S,138.23,147,4,8,-5.9436,estimate,X763
-D039,D,Ship’s hospital,S,138.23,147,8,14,-5.9436,estimate,X763 X972
-D040,D,Second-class scullery,S,147,154.69,-14,-5,-5.9436,estimate,X764
-D041,D,Second-class service lobby,R,147,154.69,-5,4,-5.9436,plan envelope,X761 X762 X764 X765 X965
-D042,D,Hospital attendants,S,147,154.69,4,8,-5.9436,estimate,X765
-D043,D,Isolation wards and sanitary rooms,S,147,154.69,8,14,-5.9436,estimate,X766 X972
-D044,D,Second-class dining saloon forward,P,154.69,157.8,-14,14,-5.9436,plan envelope,X766 X965 X968
-D045,D,Second-class dining saloon · port,P,157.8,164.6,-14,-3,-5.9436,plan envelope,X767
-D046,D,Second-class dining saloon · starboard,P,157.8,164.6,3,14,-5.9436,plan envelope,X768
-D047,D,Second-class lift and stair landing,R,157.8,164.6,-3,3,-5.9436,plan envelope,X070 X071 X073 X139 X140 X767 X768 X968
-D048,D,Second-class dining saloon aft,P,164.6,176.03,-14,14,-5.9436,plan envelope,X511 X512
-D049,D,Longitudinal alley · port,R,176.03,198.96,-6.45,-5.15,-5.9436,plan envelope,X513 X515 X839
-D050,D,Longitudinal alley · starboard,R,176.03,198.96,5.15,6.45,-5.9436,plan envelope,X514 X516 X840
-D051,D,Second-class after cabins · port,C,176.03,198.96,-14,-6.45,-5.9436,estimate,X120 X513
-D052,D,Second-class after cabins · starboard,C,176.03,198.96,6.45,14,-5.9436,estimate,X121 X514
-D053,D,After second-class staircase and landing,R,176.03,185,-5.15,5.15,-5.9436,plan envelope,X076 X077 X079 X511 X512 X839 X840
-D054,D,"Hatch trunks, baths and lavatories",S,185,198.96,-5.15,5.15,-5.9436,estimate,X122 X123 X515 X516
-D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X769
-D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X770
-D057,D,Third-class after stair hall,R,198.96,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X769 X770 X966
-D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X201 X202 X771 X966
-D059,D,Afterpeak stores,H,217,222,-14,14,-5.9436,plan envelope,X771
+D019,D,First-class dining entrance · port,P,73.2984,80.15,-14,-3.05,-5.9436,plan envelope,X361 X535
+D020,D,First-class dining entrance · starboard,P,73.2984,80.15,3.05,14,-5.9436,plan envelope,X364 X536
+D021,D,First-class dining saloon,P,80.15,107.436,-14,14,-5.9436,plan envelope,X535 X536 X537 X538 X780
+D022,D,"Silver, china and plate stores",S,107.436,115,-14,-6,-5.9436,estimate,X189 X537
+D023,D,First-class pantry and serving room,S,107.436,115,-6,6,-5.9436,estimate,X189 X538
+D024,D,Wine and glass pantries,S,107.436,115,6,14,-5.9436,estimate,X780
+D025,D,Port scullery,S,115,124.51,-14,-5,-5.9436,estimate,X781 X783
+D026,D,Service stair and engine hatch,R,115,124.51,-5,3,-5.9436,plan envelope,X088 X089 X781 X782
+D027,D,First-class washing and pantry,S,115,124.51,3,14,-5.9436,estimate,X782 X784
+D028,D,Confectionery and bake ovens,S,124.51,130,-14,-6,-5.9436,estimate,X783
+D029,D,First and second-class galley,S,124.51,130,-6,6,-5.9436,estimate,X182 X183 X786
+D030,D,Vegetable kitchen,S,124.51,130,6,14,-5.9436,estimate,X784
+D031,D,Bakehouse,S,130,138.23,-14,-9,-5.9436,estimate,X785
+D032,D,Butcher shop,S,130,138.23,-9,-5,-5.9436,estimate,X785 X1000
+D033,D,Galley ranges and preparation,S,130,138.23,-5,6,-5.9436,estimate,X786 X787 X1000
+D034,D,Grill room,S,130,138.23,6,10,-5.9436,estimate,X787 X788
+D035,D,Fish kitchen,S,130,138.23,10,14,-5.9436,estimate,X788
+D036,D,Second-class pantry,S,138.23,147,-14,-4,-5.9436,estimate,X789
+D037,D,Turbine hatch and emergency dynamos,M,138.23,147,-4,4,-5.9436,plan envelope,X790
+D038,D,Dispensary and surgery,S,138.23,147,4,8,-5.9436,estimate,X791
+D039,D,Ship’s hospital,S,138.23,147,8,14,-5.9436,estimate,X791 X1001
+D040,D,Second-class scullery,S,147,154.69,-14,-5,-5.9436,estimate,X792
+D041,D,Second-class service lobby,R,147,154.69,-5,4,-5.9436,plan envelope,X789 X790 X792 X793 X994
+D042,D,Hospital attendants,S,147,154.69,4,8,-5.9436,estimate,X793
+D043,D,Isolation wards and sanitary rooms,S,147,154.69,8,14,-5.9436,estimate,X794 X1001
+D044,D,Second-class dining saloon forward,P,154.69,157.8,-14,14,-5.9436,plan envelope,X794 X994 X997
+D045,D,Second-class dining saloon · port,P,157.8,164.6,-14,-3,-5.9436,plan envelope,X795
+D046,D,Second-class dining saloon · starboard,P,157.8,164.6,3,14,-5.9436,plan envelope,X796
+D047,D,Second-class lift and stair landing,R,157.8,164.6,-3,3,-5.9436,plan envelope,X070 X071 X073 X139 X140 X795 X796 X997
+D048,D,Second-class dining saloon aft,P,164.6,176.03,-14,14,-5.9436,plan envelope,X539 X540
+D049,D,Longitudinal alley · port,R,176.03,198.96,-6.45,-5.15,-5.9436,plan envelope,X541 X543 X867
+D050,D,Longitudinal alley · starboard,R,176.03,198.96,5.15,6.45,-5.9436,plan envelope,X542 X544 X868
+D051,D,Second-class after cabins · port,C,176.03,198.96,-14,-6.45,-5.9436,estimate,X120 X541
+D052,D,Second-class after cabins · starboard,C,176.03,198.96,6.45,14,-5.9436,estimate,X121 X542
+D053,D,After second-class staircase and landing,R,176.03,185,-5.15,5.15,-5.9436,plan envelope,X076 X077 X079 X539 X540 X867 X868
+D054,D,"Hatch trunks, baths and lavatories",S,185,198.96,-5.15,5.15,-5.9436,estimate,X122 X123 X543 X544
+D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X797
+D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X798
+D057,D,Third-class after stair hall,R,198.96,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X797 X798 X995
+D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X201 X202 X799 X995
+D059,D,Afterpeak stores,H,217,222,-14,14,-5.9436,plan envelope,X799
 E001,E,Forepeak stores,H,-36,-22.6292,-14,14,-8.6868,plan envelope,X206 X207
-E002,E,Trimmers’ watch 1,C,-22.6292,-18.0572,-14,14,-8.6868,estimate,X772
-E003,E,Trimmers’ watch 2,C,-18.0572,-13.4852,-14,14,-8.6868,estimate,X117 X772
+E002,E,Trimmers’ watch 1,C,-22.6292,-18.0572,-14,14,-8.6868,estimate,X800
+E003,E,Trimmers’ watch 2,C,-18.0572,-13.4852,-14,14,-8.6868,estimate,X117 X800
 E004,E,Trimmers’ watch 3,C,-13.4852,-8.9132,-14,14,-8.6868,estimate,X236 X237 X250 X251
-E005,E,Seamen’s quarters,C,-8.9132,5,-14,-3,-8.6868,estimate,X320 X517
-E006,E,Firemen’s stair and hatch trunk,R,-8.9132,5,-3,3,-8.6868,plan envelope,X118 X517 X518
-E007,E,Crew washrooms and lavatories,S,-8.9132,5,3,14,-8.6868,estimate,X009 X010 X011 X012 X518
-E008,E,Third-class forward lavatories · port,S,5,12.96,-14,0,-8.6868,estimate,X016 X017 X119 X519
-E009,E,Third-class forward lavatories · starboard,S,5,12.96,0,14,-8.6868,estimate,X119 X520
-E010,E,Forward cross passage and gangways,R,12.96,15.7,-14,14,-8.6868,plan envelope,X014 X015 X018 X019 X519 X520 X640 X674 X841 X913 X925
-E011,E,Working passage 15.7,R,15.7,122.5,-7.0754,-4.4846,-8.6868,plan envelope,X108 X109 X110 X160 X189 X190 X191 X297 X300 X303 X306 X309 X312 X317 X321 X322 X323 X521 X522 X523 X524 X525 X526 X527 X528 X529 X530 X531 X532 X552 X554 X555 X556 X793 X795 X814 X847 X873 X893 X913 X914
-E012,E,Working passage 122.5,R,122.5,125.0908,-9.8354,-4.4846,-8.6868,plan envelope,X533 X909 X911 X914 X931 X955
-E013,E,Working passage 125.09,R,125.0908,146.8,-9.8354,-7.2446,-8.6868,plan envelope,X534 X535 X536 X809 X867 X911 X912
-E014,E,Working passage 146.8,R,146.8,149.3908,-9.8354,-4.4846,-8.6868,plan envelope,X537 X910 X912 X915 X932 X956
-E015,E,Working passage 149.39,R,149.3908,161.95,-7.0754,-4.4846,-8.6868,plan envelope,X167 X196 X324 X538 X539 X540 X817 X915 X916
-E016,E,Starboard passenger alley 15.7,R,15.7,55.9,4.4846,6.4,-8.6868,plan envelope,X177 X541 X542 X543 X794 X848 X925
-E017,E,Starboard passenger alley 55.9,R,55.9,122.5,6.18,7.52,-8.6868,plan envelope,X544 X545 X546 X553 X796 X815 X816 X874 X894 X917 X935
-E018,E,Starboard passenger alley 122.5,R,122.5,123.84,6.18,8.98,-8.6868,plan envelope,X547 X929 X933 X935 X936
-E019,E,Starboard passenger alley 123.84,R,123.84,146.8,7.64,8.98,-8.6868,plan envelope,X548 X549 X810 X868 X936 X937 X957
-E020,E,Starboard passenger alley 146.8,R,146.8,148.14,6.18,8.98,-8.6868,plan envelope,X550 X930 X934 X937 X938
-E021,E,Starboard passenger alley 148.14,R,148.14,161.95,6.18,7.52,-8.6868,plan envelope,X286 X551 X818 X938 X939 X958
-E022,E,Petty officers,C,15.7,26,-14,-7.0754,-8.6868,estimate,X521
-E023,E,Deck crew and mess,C,26,36,-14,-7.0754,-8.6868,estimate,X522 X634
-E024,E,Kitchen staff,C,36,46,-14,-7.0754,-8.6868,estimate,X523
-E025,E,First-class stewards,C,46,56,-14,-7.0754,-8.6868,estimate,X524
-E026,E,Bath and linen stewards,C,56,64,-14,-7.0754,-8.6868,estimate,X525
-E027,E,Stewardesses,C,64,75,-14,-7.0754,-8.6868,estimate,X526
-E028,E,First saloon waiters,C,75,86,-14,-7.0754,-8.6868,estimate,X527
-E029,E,Second saloon waiters,C,86,95,-14,-7.0754,-8.6868,estimate,X528 X635
-E030,E,Third saloon waiters,C,95,104,-14,-7.0754,-8.6868,estimate,X529
-E031,E,Restaurant staff,C,104,112,-14,-7.0754,-8.6868,estimate,X530
-E032,E,Cooks and bakers,C,112,120,-14,-7.0754,-8.6868,estimate,X531
-E033,E,Storekeepers,C,120,122.5,-14,-7.0754,-8.6868,estimate,X532
-E034,E,Storekeepers,C,122.5,125.0908,-14,-9.8354,-8.6868,estimate,X533
-E035,E,Storekeepers,C,125.0908,129,-14,-9.8354,-8.6868,estimate,X534
-E036,E,Engine staff mess,S,129,140,-14,-9.8354,-8.6868,estimate,X535 X636
-E037,E,Engineers’ mess,S,140,146.8,-14,-9.8354,-8.6868,estimate,X536
-E038,E,Engineers’ mess,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X537
-E039,E,Engineers’ mess,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X538
-E040,E,Medical staff and facilities,S,151,157,-14,-7.0754,-8.6868,estimate,X539
-E041,E,Potato store,S,157,161.95,-14,-7.0754,-8.6868,estimate,X540
-E042,E,Third-class permanent rooms,C,15.7,25,6.4,14,-8.6868,estimate,X541
-E043,E,Alternate first and second-class cabins,C,25,48,6.4,14,-8.6868,estimate,X542
-E044,E,First-class cabins,C,48,55.9,6.4,14,-8.6868,estimate,X543
-E045,E,First-class cabins,C,55.9,79,7.52,14,-8.6868,estimate,X544 X667
-E046,E,Second-class forward cabins,C,79,119,7.52,14,-8.6868,estimate,X545 X668
-E047,E,Second-class engine-side cabins,C,119,122.5,7.52,14,-8.6868,estimate,X546
-E048,E,Second-class engine-side cabins,C,122.5,123.84,8.98,14,-8.6868,estimate,X547
-E049,E,Second-class engine-side cabins,C,123.84,141,8.98,14,-8.6868,estimate,X548
-E050,E,Second-class turbine-side cabins,C,141,146.8,8.98,14,-8.6868,estimate,X549
-E051,E,Second-class turbine-side cabins,C,146.8,148.14,8.98,14,-8.6868,estimate,X550
-E052,E,Second-class turbine-side cabins,C,148.14,161.95,7.52,14,-8.6868,estimate,X551
-E053,E,"Forward service, linen and casing",R,15.7,48,-4.4846,4.4846,-8.6868,plan envelope,X212 X216 X291 X793 X794 X841 X842
-E054,E,Forward Grand Staircase and lifts,R,48,55.9,-4.4846,4.4846,-8.6868,plan envelope,X049 X050 X051 X126 X130 X134 X842 X847 X848
-E055,E,Forward Grand Staircase and lifts,R,55.9,59.75,-4.4846,6.18,-8.6868,plan envelope,X107 X114 X178 X552 X553 X820 X893 X894
-E056,E,Baths and second uptake,R,59.75,88,-4.4846,6.18,-8.6868,plan envelope,X220 X224 X795 X796 X820 X821
-E057,E,Dining stair landing,R,88,101,-4.4846,6.18,-8.6868,plan envelope,X084 X085 X086 X087 X109 X110 X228 X554 X555 X816 X821 X822
-E058,E,Third uptake and service,R,101,114.9,-4.4846,6.18,-8.6868,plan envelope,X232 X814 X815 X822 X823
-E059,E,Stewards’ stair foot,R,114.9,117.36,-4.4846,6.18,-8.6868,plan envelope,X088 X108 X556 X823 X824 X917
-E060,E,Reciprocating engine access,R,117.36,122.5,-4.4846,6.18,-8.6868,plan envelope,X161 X773 X824 X825 X873 X874
-E061,E,Reciprocating engine access,R,122.5,123.84,-4.4846,6.18,-8.6868,plan envelope,X773 X825 X826 X931 X933
-E062,E,Reciprocating engine access,R,123.84,125.0908,-4.4846,7.64,-8.6868,plan envelope,X774 X819 X826 X929 X955 X957
-E063,E,Reciprocating engine access,R,125.0908,141,-7.2446,7.64,-8.6868,plan envelope,X182 X192 X283 X774 X809 X810 X819 X909
-E064,E,Turbine access and sanitary rooms,R,141,146.8,-7.2446,7.64,-8.6868,plan envelope,X163 X164 X775 X827 X867 X868 X910 X930
-E065,E,Turbine access and sanitary rooms,R,146.8,148.14,-4.4846,6.18,-8.6868,plan envelope,X775 X827 X828 X932 X934
-E066,E,Turbine access and sanitary rooms,R,148.14,149.3908,-4.4846,6.18,-8.6868,plan envelope,X776 X828 X829 X956 X958
-E067,E,Turbine access and sanitary rooms,R,149.3908,161.95,-4.4846,6.18,-8.6868,plan envelope,X072 X073 X075 X138 X139 X168 X776 X817 X818 X829 X830
-E068,E,"After cross passage, lift and class division",R,161.95,165.1,-14,14,-8.6868,plan envelope,X111 X115 X611 X645 X830 X908 X916 X926 X927 X939 X940
-E069,E,Third-class after cabins · port,C,165.1,198.96,-14,-6.7,-8.6868,estimate,X120 X557 X612
-E070,E,Working passage aft,R,165.1,198.96,-6.7,-4.86,-8.6868,plan envelope,X172 X175 X316 X318 X319 X557 X792 X927 X928
-E071,E,Port stair approach,R,165.1,198.96,-4.86,-2.95,-8.6868,plan envelope,X112 X560 X777 X792 X926 X959
-E072,E,Starboard stair approach,R,165.1,182.68,2.95,6.18,-8.6868,plan envelope,X116 X173 X561 X800 X908
-E073,E,Starboard passenger alley aft,R,165.1,182.68,6.18,7.52,-8.6868,plan envelope,X121 X558 X800 X940
-E074,E,Third-class after cabins · starboard,C,165.1,182.68,7.52,14,-8.6868,estimate,X558 X646
-E075,E,Third-class after cabins · starboard,C,182.68,198.96,2.95,14,-8.6868,estimate,X559
-E076,E,"Linen, sanitary rooms and hatch trunk",S,165.1,179,-2.95,2.95,-8.6868,estimate,X777
-E077,E,After second-class stair lobby,R,179,184,-2.95,2.95,-8.6868,plan envelope,X078 X081 X112 X116 X560 X561
-E078,E,"Hatch trunks, ladders and stores",H,184,198.96,-2.95,2.95,-8.6868,plan envelope,X078 X079 X122 X123 X559
-E079,E,Third-class stern accommodation · port,C,198.96,203.71,-14,-6.7,-8.6868,estimate,X562
-E080,E,Working passage end,R,198.96,203.71,-6.7,-4.86,-8.6868,plan envelope,X562 X875 X928
-E081,E,After landing approach,R,198.96,203.71,-4.86,-3.72,-8.6868,plan envelope,X113 X565 X875 X959
-E082,E,Third-class stern accommodation · port,C,203.71,209.32,-14,-3.72,-8.6868,estimate,X563
-E083,E,Third-class stern accommodation · starboard,C,198.96,209.32,3.72,14,-8.6868,estimate,X564
-E084,E,After third-class landing,R,198.96,209.32,-3.72,3.72,-8.6868,plan envelope,X020 X021 X022 X023 X024 X025 X113 X563 X564 X565 X778
-E085,E,After lavatories,S,209.32,216,-14,14,-8.6868,estimate,X778
+E005,E,Seamen’s quarters,C,-8.9132,5,-14,-3,-8.6868,estimate,X320 X545
+E006,E,Firemen’s stair and hatch trunk,R,-8.9132,5,-3,3,-8.6868,plan envelope,X118 X545 X546
+E007,E,Crew washrooms and lavatories,S,-8.9132,5,3,14,-8.6868,estimate,X009 X010 X011 X012 X546
+E008,E,Third-class forward lavatories · port,S,5,12.96,-14,0,-8.6868,estimate,X016 X017 X119 X547
+E009,E,Third-class forward lavatories · starboard,S,5,12.96,0,14,-8.6868,estimate,X119 X548
+E010,E,Forward cross passage and gangways,R,12.96,15.7,-14,14,-8.6868,plan envelope,X014 X015 X018 X019 X547 X548 X668 X702 X869 X946 X958
+E011,E,Working passage 15.7,R,15.7,122.5,-7.0754,-4.4846,-8.6868,plan envelope,X108 X109 X110 X160 X189 X190 X191 X297 X300 X303 X306 X309 X312 X317 X321 X322 X323 X549 X550 X551 X552 X553 X554 X555 X556 X557 X558 X559 X560 X580 X582 X583 X584 X821 X823 X842 X875 X904 X924 X946 X947
+E012,E,Working passage 122.5,R,122.5,125.0908,-9.8354,-4.4846,-8.6868,plan envelope,X561 X940 X944 X947 X964 X984
+E013,E,Working passage 125.09,R,125.0908,146.8,-9.8354,-7.2446,-8.6868,plan envelope,X562 X563 X564 X837 X896 X944 X945
+E014,E,Working passage 146.8,R,146.8,149.3908,-9.8354,-4.4846,-8.6868,plan envelope,X565 X941 X945 X948 X965 X985
+E015,E,Working passage 149.39,R,149.3908,161.95,-7.0754,-4.4846,-8.6868,plan envelope,X167 X196 X324 X566 X567 X568 X845 X948 X949
+E016,E,Starboard passenger alley 15.7,R,15.7,55.9,4.4846,6.4,-8.6868,plan envelope,X177 X569 X570 X571 X822 X876 X958
+E017,E,Starboard passenger alley 55.9,R,55.9,122.5,6.18,7.52,-8.6868,plan envelope,X572 X573 X574 X581 X824 X843 X844 X905 X925 X950 X968
+E018,E,Starboard passenger alley 122.5,R,122.5,123.84,6.18,8.98,-8.6868,plan envelope,X575 X962 X966 X968 X969
+E019,E,Starboard passenger alley 123.84,R,123.84,146.8,7.64,8.98,-8.6868,plan envelope,X576 X577 X838 X897 X969 X970 X986
+E020,E,Starboard passenger alley 146.8,R,146.8,148.14,6.18,8.98,-8.6868,plan envelope,X578 X963 X967 X970 X971
+E021,E,Starboard passenger alley 148.14,R,148.14,161.95,6.18,7.52,-8.6868,plan envelope,X286 X579 X846 X971 X972 X987
+E022,E,Petty officers,C,15.7,26,-14,-7.0754,-8.6868,estimate,X549
+E023,E,Deck crew and mess,C,26,36,-14,-7.0754,-8.6868,estimate,X550 X662
+E024,E,Kitchen staff,C,36,46,-14,-7.0754,-8.6868,estimate,X551
+E025,E,First-class stewards,C,46,56,-14,-7.0754,-8.6868,estimate,X552
+E026,E,Bath and linen stewards,C,56,64,-14,-7.0754,-8.6868,estimate,X553
+E027,E,Stewardesses,C,64,75,-14,-7.0754,-8.6868,estimate,X554
+E028,E,First saloon waiters,C,75,86,-14,-7.0754,-8.6868,estimate,X555
+E029,E,Second saloon waiters,C,86,95,-14,-7.0754,-8.6868,estimate,X556 X663
+E030,E,Third saloon waiters,C,95,104,-14,-7.0754,-8.6868,estimate,X557
+E031,E,Restaurant staff,C,104,112,-14,-7.0754,-8.6868,estimate,X558
+E032,E,Cooks and bakers,C,112,120,-14,-7.0754,-8.6868,estimate,X559
+E033,E,Storekeepers,C,120,122.5,-14,-7.0754,-8.6868,estimate,X560
+E034,E,Storekeepers,C,122.5,125.0908,-14,-9.8354,-8.6868,estimate,X561
+E035,E,Storekeepers,C,125.0908,129,-14,-9.8354,-8.6868,estimate,X562
+E036,E,Engine staff mess,S,129,140,-14,-9.8354,-8.6868,estimate,X563 X664
+E037,E,Engineers’ mess,S,140,146.8,-14,-9.8354,-8.6868,estimate,X564
+E038,E,Engineers’ mess,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X565
+E039,E,Engineers’ mess,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X566
+E040,E,Medical staff and facilities,S,151,157,-14,-7.0754,-8.6868,estimate,X567
+E041,E,Potato store,S,157,161.95,-14,-7.0754,-8.6868,estimate,X568
+E042,E,Third-class permanent rooms,C,15.7,25,6.4,14,-8.6868,estimate,X569
+E043,E,Alternate first and second-class cabins,C,25,48,6.4,14,-8.6868,estimate,X570
+E044,E,First-class cabins,C,48,55.9,6.4,14,-8.6868,estimate,X571
+E045,E,First-class cabins,C,55.9,79,7.52,14,-8.6868,estimate,X572 X695
+E046,E,Second-class forward cabins,C,79,119,7.52,14,-8.6868,estimate,X573 X696
+E047,E,Second-class engine-side cabins,C,119,122.5,7.52,14,-8.6868,estimate,X574
+E048,E,Second-class engine-side cabins,C,122.5,123.84,8.98,14,-8.6868,estimate,X575
+E049,E,Second-class engine-side cabins,C,123.84,141,8.98,14,-8.6868,estimate,X576
+E050,E,Second-class turbine-side cabins,C,141,146.8,8.98,14,-8.6868,estimate,X577
+E051,E,Second-class turbine-side cabins,C,146.8,148.14,8.98,14,-8.6868,estimate,X578
+E052,E,Second-class turbine-side cabins,C,148.14,161.95,7.52,14,-8.6868,estimate,X579
+E053,E,"Forward service, linen and casing",R,15.7,48,-4.4846,4.4846,-8.6868,plan envelope,X212 X216 X291 X821 X822 X869 X870
+E054,E,Forward Grand Staircase and lifts,R,48,55.9,-4.4846,4.4846,-8.6868,plan envelope,X049 X050 X051 X126 X130 X134 X870 X875 X876
+E055,E,Forward Grand Staircase and lifts,R,55.9,59.75,-4.4846,6.18,-8.6868,plan envelope,X107 X114 X178 X580 X581 X848 X924 X925
+E056,E,Baths and second uptake,R,59.75,88,-4.4846,6.18,-8.6868,plan envelope,X220 X224 X823 X824 X848 X849
+E057,E,Dining stair landing,R,88,101,-4.4846,6.18,-8.6868,plan envelope,X084 X085 X086 X087 X109 X110 X228 X582 X583 X844 X849 X850
+E058,E,Third uptake and service,R,101,114.9,-4.4846,6.18,-8.6868,plan envelope,X232 X842 X843 X850 X851
+E059,E,Stewards’ stair foot,R,114.9,117.36,-4.4846,6.18,-8.6868,plan envelope,X088 X108 X584 X851 X852 X950
+E060,E,Reciprocating engine access,R,117.36,122.5,-4.4846,6.18,-8.6868,plan envelope,X161 X801 X852 X853 X904 X905
+E061,E,Reciprocating engine access,R,122.5,123.84,-4.4846,6.18,-8.6868,plan envelope,X801 X853 X854 X964 X966
+E062,E,Reciprocating engine access,R,123.84,125.0908,-4.4846,7.64,-8.6868,plan envelope,X802 X847 X854 X962 X984 X986
+E063,E,Reciprocating engine access,R,125.0908,141,-7.2446,7.64,-8.6868,plan envelope,X182 X192 X283 X802 X837 X838 X847 X940
+E064,E,Turbine access and sanitary rooms,R,141,146.8,-7.2446,7.64,-8.6868,plan envelope,X163 X164 X803 X855 X896 X897 X941 X963
+E065,E,Turbine access and sanitary rooms,R,146.8,148.14,-4.4846,6.18,-8.6868,plan envelope,X803 X855 X856 X965 X967
+E066,E,Turbine access and sanitary rooms,R,148.14,149.3908,-4.4846,6.18,-8.6868,plan envelope,X804 X856 X857 X985 X987
+E067,E,Turbine access and sanitary rooms,R,149.3908,161.95,-4.4846,6.18,-8.6868,plan envelope,X072 X073 X075 X138 X139 X168 X804 X845 X846 X857 X858
+E068,E,"After cross passage, lift and class division",R,161.95,165.1,-14,14,-8.6868,plan envelope,X111 X115 X639 X673 X858 X939 X949 X959 X960 X972 X973
+E069,E,Third-class after cabins · port,C,165.1,198.96,-14,-6.7,-8.6868,estimate,X120 X585 X640
+E070,E,Working passage aft,R,165.1,198.96,-6.7,-4.86,-8.6868,plan envelope,X172 X175 X316 X318 X319 X585 X820 X960 X961
+E071,E,Port stair approach,R,165.1,198.96,-4.86,-2.95,-8.6868,plan envelope,X112 X588 X805 X820 X959 X988
+E072,E,Starboard stair approach,R,165.1,182.68,2.95,6.18,-8.6868,plan envelope,X116 X173 X589 X828 X939
+E073,E,Starboard passenger alley aft,R,165.1,182.68,6.18,7.52,-8.6868,plan envelope,X121 X586 X828 X973
+E074,E,Third-class after cabins · starboard,C,165.1,182.68,7.52,14,-8.6868,estimate,X586 X674
+E075,E,Third-class after cabins · starboard,C,182.68,198.96,2.95,14,-8.6868,estimate,X587
+E076,E,"Linen, sanitary rooms and hatch trunk",S,165.1,179,-2.95,2.95,-8.6868,estimate,X805
+E077,E,After second-class stair lobby,R,179,184,-2.95,2.95,-8.6868,plan envelope,X078 X081 X112 X116 X588 X589
+E078,E,"Hatch trunks, ladders and stores",H,184,198.96,-2.95,2.95,-8.6868,plan envelope,X078 X079 X122 X123 X587
+E079,E,Third-class stern accommodation · port,C,198.96,203.71,-14,-6.7,-8.6868,estimate,X590
+E080,E,Working passage end,R,198.96,203.71,-6.7,-4.86,-8.6868,plan envelope,X590 X906 X961
+E081,E,After landing approach,R,198.96,203.71,-4.86,-3.72,-8.6868,plan envelope,X113 X593 X906 X988
+E082,E,Third-class stern accommodation · port,C,203.71,209.32,-14,-3.72,-8.6868,estimate,X591
+E083,E,Third-class stern accommodation · starboard,C,198.96,209.32,3.72,14,-8.6868,estimate,X592
+E084,E,After third-class landing,R,198.96,209.32,-3.72,3.72,-8.6868,plan envelope,X020 X021 X022 X023 X024 X025 X113 X591 X592 X593 X806
+E085,E,After lavatories,S,209.32,216,-14,14,-8.6868,estimate,X806
 E086,E,Afterpeak stores,H,216,221,-14,14,-8.6868,plan envelope,X202 X203
 F001,F,Forepeak stores,H,-36,-22.6292,-14,14,-11.2776,plan envelope,X207 X208
 F002,F,Firemen’s third watch,C,-22.6292,-8.9132,-14,14,-11.2776,estimate,X117 X237 X238 X251 X252
-F003,F,Longitudinal alley · port,R,-8.9132,6.63,-4.95,-3.65,-11.2776,plan envelope,X287 X320 X566 X812
-F004,F,Longitudinal alley · starboard,R,-8.9132,6.63,3.65,4.95,-11.2776,plan envelope,X567 X813
-F005,F,Forward third-class cabins · port,C,-8.9132,6.63,-14,-4.95,-11.2776,estimate,X566
-F006,F,Forward third-class cabins · starboard,C,-8.9132,6.63,4.95,14,-11.2776,estimate,X011 X012 X013 X567
-F007,F,Longitudinal alley · port,R,6.63,22.18,-4.95,-3.65,-11.2776,plan envelope,X568 X779 X836 X865
-F008,F,Longitudinal alley · starboard,R,6.63,22.18,3.65,4.95,-11.2776,plan envelope,X180 X569 X837 X866
-F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X143 X145 X568 X613 X614 X615
-F010,F,Third-class open and closed berths · starboard,C,6.63,22.18,4.95,14,-11.2776,estimate,X569 X647 X648 X649
-F011,F,Longitudinal alley · port,R,22.18,38.6356,-4.95,-3.65,-11.2776,plan envelope,X212 X213 X570
-F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X291 X571
-F013,F,Third-class permanent rooms · port,C,22.18,38.6356,-14,-4.95,-11.2776,estimate,X147 X570 X616 X617 X618 X619 X620
-F014,F,Third-class permanent rooms · starboard,C,22.18,38.6356,4.95,14,-11.2776,estimate,X571 X650 X651 X652 X653 X654
-F015,F,Hatches and third-class stair landing,R,-8.9132,12.5,-3.65,3.65,-11.2776,plan envelope,X118 X119 X812 X813 X865 X866
+F003,F,Longitudinal alley · port,R,-8.9132,6.63,-4.95,-3.65,-11.2776,plan envelope,X287 X320 X594 X840
+F004,F,Longitudinal alley · starboard,R,-8.9132,6.63,3.65,4.95,-11.2776,plan envelope,X595 X841
+F005,F,Forward third-class cabins · port,C,-8.9132,6.63,-14,-4.95,-11.2776,estimate,X594
+F006,F,Forward third-class cabins · starboard,C,-8.9132,6.63,4.95,14,-11.2776,estimate,X011 X012 X013 X595
+F007,F,Longitudinal alley · port,R,6.63,22.18,-4.95,-3.65,-11.2776,plan envelope,X596 X807 X864 X894
+F008,F,Longitudinal alley · starboard,R,6.63,22.18,3.65,4.95,-11.2776,plan envelope,X180 X597 X865 X895
+F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X143 X145 X596 X641 X642 X643
+F010,F,Third-class open and closed berths · starboard,C,6.63,22.18,4.95,14,-11.2776,estimate,X597 X675 X676 X677
+F011,F,Longitudinal alley · port,R,22.18,38.6356,-4.95,-3.65,-11.2776,plan envelope,X212 X213 X598
+F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X291 X599
+F013,F,Third-class permanent rooms · port,C,22.18,38.6356,-14,-4.95,-11.2776,estimate,X147 X598 X644 X645 X646 X647 X648
+F014,F,Third-class permanent rooms · starboard,C,22.18,38.6356,4.95,14,-11.2776,estimate,X599 X678 X679 X680 X681 X682
+F015,F,Hatches and third-class stair landing,R,-8.9132,12.5,-3.65,3.65,-11.2776,plan envelope,X118 X119 X840 X841 X894 X895
 F016,F,Squash court upper airspace,V,12.5,21.644,-3.048,3.048,-11.2776,plan envelope,
-F017,F,Racquets gallery · port,R,12.5,21.644,-3.65,-3.048,-11.2776,plan envelope,X779 X836
-F018,F,Racquets gallery · starboard,R,12.5,21.644,3.048,3.65,-11.2776,plan envelope,X179 X837
+F017,F,Racquets gallery · port,R,12.5,21.644,-3.65,-3.048,-11.2776,plan envelope,X807 X864
+F018,F,Racquets gallery · starboard,R,12.5,21.644,3.048,3.65,-11.2776,plan envelope,X179 X865
 F019,F,No. 6 boiler casing,V,21.644,38.6356,-3.65,3.65,-11.2776,plan envelope,
-F020,F,Main linen room,S,38.6356,56.0092,-14,-6,-11.2776,estimate,X191 X621 X622
+F020,F,Main linen room,S,38.6356,56.0092,-14,-6,-11.2776,estimate,X191 X649 X650
 F021,F,Linen service and mending,S,38.6356,56.0092,-6,-4,-11.2776,estimate,X147 X149 X191 X216 X217
 F022,F,No. 5 boiler casing,V,38.6356,56.0092,-4,4,-11.2776,plan envelope,X216 X217
-F023,F,Swimming bath passage,R,38.6356,56.0092,4,7,-11.2776,plan envelope,X150 X177 X572 X574 X780 X838
-F024,F,Swimming bath changing cubicles,S,38.6356,43,7,14,-11.2776,estimate,X780
-F025,F,Swimming bath · basin,P,43,52.144,8,12.2672,-11.2776,plan envelope,X573
-F026,F,Poolside walk,R,43,52.144,7,8,-11.2776,plan envelope,X573 X838
-F027,F,Outboard bath surround,R,43,52.144,12.2672,14,-11.2776,plan envelope,X331 X969
-F028,F,Bath entrance and showers,P,52.144,56.0092,7,14,-11.2776,plan envelope,X574 X655 X969
-F029,F,Stewards’ accommodation,C,56.0092,73.3828,-14,-7,-11.2776,estimate,X623 X624 X625 X781
-F030,F,Electrical stores and bake service,S,56.0092,73.3828,-7,-4,-11.2776,estimate,X149 X152 X220 X221 X321 X781
+F023,F,Swimming bath passage,R,38.6356,56.0092,4,7,-11.2776,plan envelope,X150 X177 X600 X602 X808 X866
+F024,F,Swimming bath changing cubicles,S,38.6356,43,7,14,-11.2776,estimate,X808
+F025,F,Swimming bath · basin,P,43,52.144,8,12.2672,-11.2776,plan envelope,X601
+F026,F,Poolside walk,R,43,52.144,7,8,-11.2776,plan envelope,X601 X866
+F027,F,Outboard bath surround,R,43,52.144,12.2672,14,-11.2776,plan envelope,X331 X998
+F028,F,Bath entrance and showers,P,52.144,56.0092,7,14,-11.2776,plan envelope,X602 X683 X998
+F029,F,Stewards’ accommodation,C,56.0092,73.3828,-14,-7,-11.2776,estimate,X651 X652 X653 X809
+F030,F,Electrical stores and bake service,S,56.0092,73.3828,-7,-4,-11.2776,estimate,X149 X152 X220 X221 X321 X809
 F031,F,No. 4 casing,V,56.0092,73.3828,-4,4,-11.2776,plan envelope,X220 X221
-F032,F,Bath suite access,R,56.0092,73.3828,4,6,-11.2776,plan envelope,X150 X178 X572 X575 X576 X577 X578 X579 X580
-F033,F,"Bath stair, attendant and lobby",P,56.0092,59,6,14,-11.2776,plan envelope,X575 X656
-F034,F,Turkish bath changing rooms,P,59,62,6,14,-11.2776,plan envelope,X576
-F035,F,Turkish cooling room,P,62,67,6,14,-11.2776,plan envelope,X577 X657
-F036,F,Massage and shampoo room,P,67,69,6,14,-11.2776,plan envelope,X578
-F037,F,Warm room,P,69,71,6,14,-11.2776,plan envelope,X579 X658
-F038,F,Hot room and steam bath,P,71,73.3828,6,14,-11.2776,plan envelope,X580
-F039,F,Dining forward service and fans · port,P,73.3828,79.26,-14,-3.38,-11.2776,plan envelope,X152 X224 X225 X581 X626
-F040,F,Dining forward service and fans · starboard,P,73.3828,79.26,3.38,14,-11.2776,plan envelope,X582 X659
-F041,F,Uptake and dining access 73.3828,R,73.3828,79.26,-3.38,3.38,-11.2776,plan envelope,X581 X582 X853
-F042,F,Third-class forward dining saloon · port,P,79.26,94.5,-14,-3.38,-11.2776,plan envelope,X154 X583 X627 X628 X629
-F043,F,Third-class forward dining saloon · starboard,P,79.26,94.5,3.38,14,-11.2776,plan envelope,X155 X584 X660 X661 X662
-F044,F,Uptake and dining access 79.26,R,79.26,94.5,-3.38,3.38,-11.2776,plan envelope,X086 X087 X322 X583 X584 X853 X854
-F045,F,Third-class after dining saloon · port,P,94.5,109.74,-14,-3.38,-11.2776,plan envelope,X157 X228 X229 X585 X630 X631 X632
-F046,F,Third-class after dining saloon · starboard,P,94.5,109.74,3.38,14,-11.2776,plan envelope,X158 X586 X663 X664 X665 X782 X783
-F047,F,Uptake and dining access 94.5,R,94.5,109.74,-3.38,3.38,-11.2776,plan envelope,X084 X085 X323 X585 X586 X854
-F048,F,Third-class stewards,C,109.74,120.0172,-14,-6,-11.2776,estimate,X190 X633
+F032,F,Bath suite access,R,56.0092,73.3828,4,6,-11.2776,plan envelope,X150 X178 X600 X603 X604 X605 X606 X607 X608
+F033,F,"Bath stair, attendant and lobby",P,56.0092,59,6,14,-11.2776,plan envelope,X603 X684
+F034,F,Turkish bath changing rooms,P,59,62,6,14,-11.2776,plan envelope,X604
+F035,F,Turkish cooling room,P,62,67,6,14,-11.2776,plan envelope,X605 X685
+F036,F,Massage and shampoo room,P,67,69,6,14,-11.2776,plan envelope,X606
+F037,F,Warm room,P,69,71,6,14,-11.2776,plan envelope,X607 X686
+F038,F,Hot room and steam bath,P,71,73.3828,6,14,-11.2776,plan envelope,X608
+F039,F,Dining forward service and fans · port,P,73.3828,79.26,-14,-3.38,-11.2776,plan envelope,X152 X224 X225 X609 X654
+F040,F,Dining forward service and fans · starboard,P,73.3828,79.26,3.38,14,-11.2776,plan envelope,X610 X687
+F041,F,Uptake and dining access 73.3828,R,73.3828,79.26,-3.38,3.38,-11.2776,plan envelope,X609 X610 X881
+F042,F,Third-class forward dining saloon · port,P,79.26,94.5,-14,-3.38,-11.2776,plan envelope,X154 X611 X655 X656 X657
+F043,F,Third-class forward dining saloon · starboard,P,79.26,94.5,3.38,14,-11.2776,plan envelope,X155 X612 X688 X689 X690
+F044,F,Uptake and dining access 79.26,R,79.26,94.5,-3.38,3.38,-11.2776,plan envelope,X086 X087 X322 X611 X612 X881 X882
+F045,F,Third-class after dining saloon · port,P,94.5,109.74,-14,-3.38,-11.2776,plan envelope,X157 X228 X229 X613 X658 X659 X660
+F046,F,Third-class after dining saloon · starboard,P,94.5,109.74,3.38,14,-11.2776,plan envelope,X158 X614 X691 X692 X693 X810 X811
+F047,F,Uptake and dining access 94.5,R,94.5,109.74,-3.38,3.38,-11.2776,plan envelope,X084 X085 X323 X613 X614 X882
+F048,F,Third-class stewards,C,109.74,120.0172,-14,-6,-11.2776,estimate,X190 X661
 F049,F,Galley bakery,S,109.74,120.0172,-6,-3,-11.2776,estimate,X190 X232 X233
 F050,F,No. 1 casing,V,109.74,120.0172,-3,3,-11.2776,plan envelope,
-F051,F,Third-class pantry,S,109.74,120.0172,3,6,-11.2776,estimate,X782
-F052,F,Third-class galley,S,109.74,120.0172,6,14,-11.2776,estimate,X666 X783
+F051,F,Third-class pantry,S,109.74,120.0172,3,6,-11.2776,estimate,X810
+F052,F,Third-class galley,S,109.74,120.0172,6,14,-11.2776,estimate,X694 X811
 F053,F,Engineering officers,C,120.0172,141.0484,-14,-6,-11.2776,estimate,X192 X193
 F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,X192 X193
 F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X283 X284
 F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X196 X197 X324
 F057,F,Turbine casing,V,141.0484,158.422,-6,6,-11.2776,plan envelope,X166 X196 X197
 F058,F,Second-class starboard cabins,C,141.0484,158.422,6,14,-11.2776,estimate,X286
-F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X587 X798
-F060,F,Longitudinal alley · starboard,R,158.422,177.6244,2.95,4.25,-11.2776,plan envelope,X588 X799
-F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X120 X166 X171 X587
-F062,F,Second-class forward rooms · starboard,C,158.422,177.6244,4.25,14,-11.2776,estimate,X121 X588
-F063,F,Landing and sanitary spaces 158.4,R,158.422,177.6244,-2.95,2.95,-11.2776,plan envelope,X074 X075 X138 X294 X798 X799
-F064,F,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-11.2776,plan envelope,X589 X805
-F065,F,Longitudinal alley · starboard,R,177.6244,194.0836,2.95,4.25,-11.2776,plan envelope,X590 X806
-F066,F,Second-class after rooms · port,C,177.6244,194.0836,-14,-4.25,-11.2776,estimate,X171 X589
-F067,F,Second-class after rooms · starboard,C,177.6244,194.0836,4.25,14,-11.2776,estimate,X590
-F068,F,Landing and sanitary spaces 177.6,R,177.6244,194.0836,-2.95,2.95,-11.2776,plan envelope,X080 X081 X083 X122 X805 X806
-F069,F,Longitudinal alley · port,R,194.0836,211.4572,-4.25,-2.95,-11.2776,plan envelope,X591 X801
-F070,F,Longitudinal alley · starboard,R,194.0836,211.4572,2.95,4.25,-11.2776,plan envelope,X592 X802
-F071,F,Third-class stern rooms · port,C,194.0836,211.4572,-14,-4.25,-11.2776,estimate,X591
-F072,F,Third-class stern rooms · starboard,C,194.0836,211.4572,4.25,14,-11.2776,estimate,X592
-F073,F,Landing and sanitary spaces 194.1,R,194.0836,211.4572,-2.95,2.95,-11.2776,plan envelope,X024 X025 X026 X027 X123 X801 X802
+F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X615 X826
+F060,F,Longitudinal alley · starboard,R,158.422,177.6244,2.95,4.25,-11.2776,plan envelope,X616 X827
+F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X120 X166 X171 X615
+F062,F,Second-class forward rooms · starboard,C,158.422,177.6244,4.25,14,-11.2776,estimate,X121 X616
+F063,F,Landing and sanitary spaces 158.4,R,158.422,177.6244,-2.95,2.95,-11.2776,plan envelope,X074 X075 X138 X294 X826 X827
+F064,F,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-11.2776,plan envelope,X617 X833
+F065,F,Longitudinal alley · starboard,R,177.6244,194.0836,2.95,4.25,-11.2776,plan envelope,X618 X834
+F066,F,Second-class after rooms · port,C,177.6244,194.0836,-14,-4.25,-11.2776,estimate,X171 X617
+F067,F,Second-class after rooms · starboard,C,177.6244,194.0836,4.25,14,-11.2776,estimate,X618
+F068,F,Landing and sanitary spaces 177.6,R,177.6244,194.0836,-2.95,2.95,-11.2776,plan envelope,X080 X081 X083 X122 X833 X834
+F069,F,Longitudinal alley · port,R,194.0836,211.4572,-4.25,-2.95,-11.2776,plan envelope,X619 X829
+F070,F,Longitudinal alley · starboard,R,194.0836,211.4572,2.95,4.25,-11.2776,plan envelope,X620 X830
+F071,F,Third-class stern rooms · port,C,194.0836,211.4572,-14,-4.25,-11.2776,estimate,X619
+F072,F,Third-class stern rooms · starboard,C,194.0836,211.4572,4.25,14,-11.2776,estimate,X620
+F073,F,Landing and sanitary spaces 194.1,R,194.0836,211.4572,-2.95,2.95,-11.2776,plan envelope,X024 X025 X026 X027 X123 X829 X830
 F074,F,Afterpeak stores,H,211.4572,219,-14,14,-11.2776,plan envelope,X203 X204
 G001,G,Forepeak store and chain space,H,-35,-22.6292,-14,14,-13.4112,plan envelope,X208 X209
 G002,G,Leading firemen and greasers · port,C,-22.6292,-8.9132,-14,0,-13.4112,estimate,X117 X238 X239
@@ -489,23 +494,23 @@ G003,G,Leading firemen and greasers · starboard,C,-22.6292,-8.9132,0,14,-13.411
 G004,G,Third-class enclosed cabins,C,-8.9132,6.6316,-14,-3,-13.4112,estimate,X287
 G005,G,No. 2 hatch trunk,H,-8.9132,6.6316,-3,3,-13.4112,plan envelope,X118
 G006,G,Third-class open berths,C,-8.9132,6.6316,3,14,-13.4112,estimate,X013
-G007,G,First-class baggage,H,6.6316,12.5,-14,-3,-13.4112,plan envelope,X784
-G008,G,Bunker hatch and mail trunk,H,6.6316,12.5,-3,3,-13.4112,plan envelope,X119 X293 X593
-G009,G,Second-class baggage,H,6.6316,12.5,3,14,-13.4112,plan envelope,X181 X593
-G010,G,Squash racquets court,P,12.5,21.644,-3.048,3.048,-13.4112,plan envelope,X594 X785 X970
-G011,G,Third-class rooms by court,C,12.5,22.1764,-14,-3.048,-13.4112,estimate,X784 X970
-G012,G,Court aft landing,R,21.644,22.1764,-3.048,3.048,-13.4112,plan envelope,X785
-G013,G,Mail and racquets passage,R,12.5,22.1764,3.048,4.65,-13.4112,plan envelope,X179 X180 X594 X786
-G014,G,Mail sorting desks,S,12.5,22.1764,4.65,6.2,-13.4112,estimate,X786 X787
-G015,G,Sea post office,S,12.5,22.1764,6.2,14,-13.4112,estimate,X787
+G007,G,First-class baggage,H,6.6316,12.5,-14,-3,-13.4112,plan envelope,X812
+G008,G,Bunker hatch and mail trunk,H,6.6316,12.5,-3,3,-13.4112,plan envelope,X119 X293 X621
+G009,G,Second-class baggage,H,6.6316,12.5,3,14,-13.4112,plan envelope,X181 X621
+G010,G,Squash racquets court,P,12.5,21.644,-3.048,3.048,-13.4112,plan envelope,X622 X813 X999
+G011,G,Third-class rooms by court,C,12.5,22.1764,-14,-3.048,-13.4112,estimate,X812 X999
+G012,G,Court aft landing,R,21.644,22.1764,-3.048,3.048,-13.4112,plan envelope,X813
+G013,G,Mail and racquets passage,R,12.5,22.1764,3.048,4.65,-13.4112,plan envelope,X179 X180 X622 X814
+G014,G,Mail sorting desks,S,12.5,22.1764,4.65,6.2,-13.4112,estimate,X814 X815
+G015,G,Sea post office,S,12.5,22.1764,6.2,14,-13.4112,estimate,X815
 G016,G,Port wing bunker 6,H,22.1764,38.6356,-14,-5,-13.4112,plan envelope,X266
 G017,G,Boiler casing 6,V,22.1764,38.6356,-5,5,-13.4112,plan envelope,X213 X214
 G018,G,Starboard wing bunker 6,H,22.1764,38.6356,5,14,-13.4112,plan envelope,X267
 G019,G,Port wing bunker 5,H,38.6356,56.0092,-14,-5,-13.4112,plan envelope,X269
 G020,G,Boiler casing 5,V,38.6356,56.0092,-5,5,-13.4112,plan envelope,X217 X218
 G021,G,Swimming bath tank below F,V,43,52.144,8,12.2672,-13.4112,plan envelope,
-G022,G,No. 5 inboard bunker,H,38.6356,56.0092,5,8,-13.4112,plan envelope,X270 X329 X788
-G023,G,No. 5 forward coal pocket,H,38.6356,43,8,14,-13.4112,plan envelope,X788
+G022,G,No. 5 inboard bunker,H,38.6356,56.0092,5,8,-13.4112,plan envelope,X270 X329 X816
+G023,G,No. 5 forward coal pocket,H,38.6356,43,8,14,-13.4112,plan envelope,X816
 G024,G,No. 5 after coal pocket,H,52.144,56.0092,8,14,-13.4112,plan envelope,X330
 G025,G,Pool tank inspection clearance,S,43,52.144,12.2672,14,-13.4112,estimate,X331
 G026,G,Port wing bunker 4,H,56.0092,73.3828,-14,-5,-13.4112,plan envelope,X272
@@ -520,36 +525,36 @@ G034,G,Starboard wing bunker 2,H,90.7564,109.0444,5,14,-13.4112,plan envelope,X2
 G035,G,Port wing bunker 1,H,109.0444,120.0172,-14,-5,-13.4112,plan envelope,X281
 G036,G,Boiler casing 1,V,109.0444,120.0172,-5,5,-13.4112,plan envelope,X233 X234
 G037,G,Starboard wing bunker 1,H,109.0444,120.0172,5,14,-13.4112,plan envelope,X282
-G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-8,-13.4112,plan envelope,X789
-G039,G,Engineering passage,S,120.0172,141.0484,-8,-6,-13.4112,estimate,X193 X194 X789
+G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-8,-13.4112,plan envelope,X817
+G039,G,Engineering passage,S,120.0172,141.0484,-8,-6,-13.4112,estimate,X193 X194 X817
 G040,G,Engine-room opening,V,120.0172,141.0484,-6,6,-13.4112,plan envelope,X193 X194
 G041,G,Engineers’ workshop,S,120.0172,141.0484,6,14,-13.4112,estimate,X284
-G042,G,Flour and dry stores,H,141.0484,158.422,-14,-9,-13.4112,plan envelope,X790
-G043,G,Ship’s chandlery,H,141.0484,158.422,-9,-6,-13.4112,plan envelope,X197 X198 X790
+G042,G,Flour and dry stores,H,141.0484,158.422,-14,-9,-13.4112,plan envelope,X818
+G043,G,Ship’s chandlery,H,141.0484,158.422,-9,-6,-13.4112,plan envelope,X197 X198 X818
 G044,G,Turbine opening,V,141.0484,158.422,-6,6,-13.4112,plan envelope,X197 X198
 G045,G,Stewards’ and electrical stores,H,141.0484,158.422,6,14,-13.4112,plan envelope,X285
-G046,G,Potatoes,H,158.422,163,-14,-1,-13.4112,plan envelope,X595
-G047,G,Stores alley 158.4,R,158.422,163,-1,1,-13.4112,plan envelope,X294 X595 X596 X920
-G048,G,Fresh water service,H,158.422,163,1,14,-13.4112,plan envelope,X596
-G049,G,Vegetables,H,163,168,-14,-1,-13.4112,plan envelope,X597
-G050,G,Stores alley 163,R,163,168,-1,1,-13.4112,plan envelope,X295 X325 X597 X598 X920 X921
-G051,G,Fish and poultry,H,163,168,1,14,-13.4112,plan envelope,X598
-G052,G,Butter and milk,H,168,172,-14,-1,-13.4112,plan envelope,X328 X599
-G053,G,Stores alley 168,R,168,172,-1,1,-13.4112,plan envelope,X599 X600 X921 X922
-G054,G,Meat and game,H,168,172,1,14,-13.4112,plan envelope,X200 X600
-G055,G,Ice and ice cream,H,172,177.6244,-14,-1,-13.4112,plan envelope,X120 X601
-G056,G,Stores alley 172,R,172,177.6244,-1,1,-13.4112,plan envelope,X601 X602 X922
-G057,G,Bacon and eggs,H,172,177.6244,1,14,-13.4112,plan envelope,X121 X602
-G058,G,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-13.4112,plan envelope,X603 X807
-G059,G,Longitudinal alley · starboard,R,177.6244,194.0836,2.95,4.25,-13.4112,plan envelope,X604 X808
-G060,G,Forward third-class rooms · port,C,177.6244,194.0836,-14,-4.25,-13.4112,estimate,X603
-G061,G,Forward third-class rooms · starboard,C,177.6244,194.0836,4.25,14,-13.4112,estimate,X604
-G062,G,Forward landing and hatch access,R,177.6244,194.0836,-2.95,2.95,-13.4112,plan envelope,X082 X083 X122 X807 X808
-G063,G,Longitudinal alley · port,R,194.0836,211.4572,-4.25,-2.95,-13.4112,plan envelope,X605 X803
-G064,G,Longitudinal alley · starboard,R,194.0836,211.4572,2.95,4.25,-13.4112,plan envelope,X606 X804
-G065,G,After third-class rooms · port,C,194.0836,211.4572,-14,-4.25,-13.4112,estimate,X605
-G066,G,After third-class rooms · starboard,C,194.0836,211.4572,4.25,14,-13.4112,estimate,X606
-G067,G,After landing and hatch access,R,194.0836,211.4572,-2.95,2.95,-13.4112,plan envelope,X026 X027 X123 X803 X804
+G046,G,Potatoes,H,158.422,163,-14,-1,-13.4112,plan envelope,X623
+G047,G,Stores alley 158.4,R,158.422,163,-1,1,-13.4112,plan envelope,X294 X623 X624 X953
+G048,G,Fresh water service,H,158.422,163,1,14,-13.4112,plan envelope,X624
+G049,G,Vegetables,H,163,168,-14,-1,-13.4112,plan envelope,X625
+G050,G,Stores alley 163,R,163,168,-1,1,-13.4112,plan envelope,X295 X325 X625 X626 X953 X954
+G051,G,Fish and poultry,H,163,168,1,14,-13.4112,plan envelope,X626
+G052,G,Butter and milk,H,168,172,-14,-1,-13.4112,plan envelope,X328 X627
+G053,G,Stores alley 168,R,168,172,-1,1,-13.4112,plan envelope,X627 X628 X954 X955
+G054,G,Meat and game,H,168,172,1,14,-13.4112,plan envelope,X200 X628
+G055,G,Ice and ice cream,H,172,177.6244,-14,-1,-13.4112,plan envelope,X120 X629
+G056,G,Stores alley 172,R,172,177.6244,-1,1,-13.4112,plan envelope,X629 X630 X955
+G057,G,Bacon and eggs,H,172,177.6244,1,14,-13.4112,plan envelope,X121 X630
+G058,G,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-13.4112,plan envelope,X631 X835
+G059,G,Longitudinal alley · starboard,R,177.6244,194.0836,2.95,4.25,-13.4112,plan envelope,X632 X836
+G060,G,Forward third-class rooms · port,C,177.6244,194.0836,-14,-4.25,-13.4112,estimate,X631
+G061,G,Forward third-class rooms · starboard,C,177.6244,194.0836,4.25,14,-13.4112,estimate,X632
+G062,G,Forward landing and hatch access,R,177.6244,194.0836,-2.95,2.95,-13.4112,plan envelope,X082 X083 X122 X835 X836
+G063,G,Longitudinal alley · port,R,194.0836,211.4572,-4.25,-2.95,-13.4112,plan envelope,X633 X831
+G064,G,Longitudinal alley · starboard,R,194.0836,211.4572,2.95,4.25,-13.4112,plan envelope,X634 X832
+G065,G,After third-class rooms · port,C,194.0836,211.4572,-14,-4.25,-13.4112,estimate,X633
+G066,G,After third-class rooms · starboard,C,194.0836,211.4572,4.25,14,-13.4112,estimate,X634
+G067,G,After landing and hatch access,R,194.0836,211.4572,-2.95,2.95,-13.4112,plan envelope,X026 X027 X123 X831 X832
 G068,G,Afterpeak stores,H,211.4572,218,-14,14,-13.4112,plan envelope,X204 X290
 Hold001,Hold,Forepeak trimming tank,M,-31,-22.6292,-14,14,-22.5,plan envelope,X211
 Hold002,Hold,No. 1 cargo hold,H,-22.6292,-8.9132,-14,14,-22.5,plan envelope,X188 X332
@@ -576,8 +581,8 @@ Hold022,Hold,Afterpeak trimming tank,M,211.4572,215,-14,14,-22.5,plan envelope,X
 Orlop001,Orlop,Forepeak stores,H,-31,-22.6292,-14,14,-16,plan envelope,X209 X210
 Orlop002,Orlop,No. 1 cargo orlop,H,-22.6292,-8.9132,-14,14,-16,plan envelope,X117 X187 X239 X240 X253 X254
 Orlop003,Orlop,No. 2 cargo tween deck,H,-8.9132,6.6316,-14,14,-16,plan envelope,X118 X124
-Orlop004,Orlop,Baggage hold,H,6.6316,22.1764,-14,-4,-16,plan envelope,X791
-Orlop005,Orlop,Mail bags and parcels,H,6.6316,22.1764,-4,1,-16,plan envelope,X119 X125 X791
+Orlop004,Orlop,Baggage hold,H,6.6316,22.1764,-14,-4,-16,plan envelope,X819
+Orlop005,Orlop,Mail bags and parcels,H,6.6316,22.1764,-4,1,-16,plan envelope,X119 X125 X819
 Orlop006,Orlop,Specie room,H,6.6316,22.1764,1,4,-16,plan envelope,X181 X293
 Orlop007,Orlop,Mail sorting and handling,H,6.6316,22.1764,4,14,-16,plan envelope,X181
 Orlop008,Orlop,Transverse bunker 6,H,22.1764,24.9196,-14,14,-16,plan envelope,X265 X266 X267

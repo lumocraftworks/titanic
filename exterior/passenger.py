@@ -40,11 +40,22 @@ def rooms(q,routes,area,solid,box):
         floor('C',station-gap/2,station+gap/2,-c+w/2,c-w/2)
         for side in [-1,1]:
             wall('C',station+side*gap/2,-c+w/2,c-w/2)
-    for s,width in [(59.75,front),(129,rear)]:
+    # Beyond the after stair there is a third transverse passage.
+    t=p['afterCross']
+    floor('C',t-gap/2,t+gap/2,-c+w/2,c-w/2)
+    for side in [-1,1]:wall('C',t+side*gap/2,-c+w/2,c-w/2)
+    for s,width in [(59.75,front),(129,rear),(136.2,rear)]:
         wall('C',s,-width,width,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
+    wall('C',157.85,-rear,rear,[(sign*c,1.12,'Class division') for sign in [-1,1]])
     for sign in [-1,1]:
         l,r=sorted([sign*(c-w/2),sign*(c+w/2)])
         floor('C',59.75,129,l,r)
+        floor('C',136.2,157.8,l,r)
+        # The adjacent promenade floor begins at 157.8.
+        area('C',157.8,157.96,l,r)
+        wall('C',sign*(c+w/2),136.25,157.8,axis=True)
+        wall('C',sign*(c-w/2),136.25,157.8,[(t,gap,'After cross passage')],True)
+        wall('C',sign*rear,157.95,160.56,[(p['classDoor'],1.14,'Promenade return')],True)
         wall('C',sign*(c+w/2),59.8,128.95,axis=True)
         wall('C',sign*(c-w/2),59.8,128.95,[(t,gap,'Cross passage') for t in cross],True)
         # Purser and enquiry counters face inboard. Port has the cloakroom.
@@ -117,6 +128,8 @@ def leaves(p):
     c,w=p['alley']
     for sign in [-1,1]:
         for outer in [1,-1]:
+            for s in [137.91,141.53,145.21,149.27,152.46,156.24]:
+                if outer==1 or s<153:yield sign,-sign*outer,s,sign*(c+outer*w/2)
             for j in range(19):
                 s=61.6+j*3.57+(-.23 if j%2 else .23)
                 if outer<0 and (any(abs(s-t)<1.22 for t in p['crossings']) or 110<s<118):continue
@@ -238,8 +251,9 @@ def lining(q,routes,box,batches,deck):
         box('shell','chalk',(l+r)/2,(a+b)/2,q.levels[level]+h,r-l,b-a,.045)
     c,w=p['alley']
     for hand in [-1,1]:
-        ceiling('C',59.75,129,*sorted([hand*(c-w/2-.05),hand*(c+w/2+.05)]),2.537)
-    for s in p['crossings']:
+        for u,v in [(59.75,129),(136.2,157.8)]:
+            ceiling('C',u,v,*sorted([hand*(c-w/2-.05),hand*(c+w/2+.05)]),2.537)
+    for s in p['crossings']+[p['afterCross']]:
         ceiling('C',s-p['crossWidth']/2,s+p['crossWidth']/2,-c+w/2+.05,c-w/2-.05,2.537)
     ceiling('B',136.2,154.6,-13.34,13.34,2.547)
     ceiling('d',59.75,p['dining'][1],-13.34,13.34,2.986)
@@ -303,7 +317,6 @@ def lining(q,routes,box,batches,deck):
         for i in range(6):d.box('deck',0,-.22,1.02+i*.24,2.31,.3,.027,True)
         routes['obstacles'].append(['C',s-1.28,s+1.28,12.47,13.3])
     # Inset ceiling rails and casings, spaced off the cabin doors.
-    for i in range(24):
-        s=60.23+i*2.947
+    for s in [60.23+i*2.947 for i in range(24)]+[137.2+i*2.94 for i in range(7)]:
         for hand in [-1,1]:
             box(zone(s),'chalk',hand*p['alley'][0],s,q.levels['C']+2.435,1.32,.135,.115)

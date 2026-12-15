@@ -22,7 +22,8 @@ const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
  ['D',/reception room|Forward Grand/i,'R1'],['D',/first-class dining (saloon|entrance)/i,'R3'],
  ['B',/After Grand|Restaurant reception/i,'R6'],['B',/À la carte/i,'R7'],['B',/Café Parisien/i,'R8'],
- ['C',/cabin alley|first-class cross passage/i,'R4'],['C',/Enquiry|Purser|Forward Grand/i,'R5']
+ ['C',/class division lobby|after cabin alley|after cross passage/i,'R9'],
+ ['C',/After Grand/i,'R10'],['C',/cabin alley|first-class cross passage/i,'R4'],['C',/Enquiry|Purser|Forward Grand/i,'R5']
 ]
 const fmt=n=>n.toFixed(2)
 $('key').innerHTML=[['Selected','#f9eb55'],...Object.values(categories)].map(([n,c])=>'<span><i style="background:'+c+'"></i>'+n+'</span>').join('')

@@ -20,13 +20,16 @@ def entrance(q,routes,area,solid,box,face,width):
             face('shell','deck',[(width(s)*x/6,s,q.levels['C'])
                  for s,x in [(a,j),(a,j+1),(b,j+1),(b,j)]])
     end=width(157.95)-.04
-    wall('C',157.8,157.95,-end,end)
+    # Passenger doors through the class division are built with the
+    # matching first-class alley walls in passenger.rooms.
+    for hand in [-1,1]:wall('C',157.8,157.95,*sorted([hand*8.85,hand*end]))
     wall('C',165.9,176.31,-8.85,8.85)
     area('M',157.9,159.5,-3,3)
     box('shell','deck',0,158.7,q.levels['M']-.12,6,1.6,.12)
     block('C',157.9,161.29,-3,3)
     for sign in (-1,1):
-        wall('C',157.95,160.56,*sorted([sign*3,sign*8.85]))
+        wall('C',157.95,160.56,*sorted([sign*3,sign*3.12]))
+        wall('C',160.45,160.56,*sorted([sign*3,sign*8.85]))
         wall('C',160.56,161.58,*sorted([sign*3,sign*3.12]))
         left=160.56
         for s in q.libraryDoors:

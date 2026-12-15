@@ -13,6 +13,11 @@ try{
      await page.selectOption('#deck',{label:d})
      assert.equal(await page.locator('polygon').count(),await page.locator('#list button').count())
    }
+   for(const [term,view] of [['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8']]){
+     await page.fill('#search',term)
+     await page.locator('#list button').filter({hasText:term==='after grand staircase'?/^C[0-9]/:term}).first().click({timeout:3000})
+     assert((await page.getAttribute('#item a','href',{timeout:3000})).endsWith('?start='+view))
+   }
    for(const [term,name] of [['gymnasium','Gymnasium'],['cargo hold','No. 1 cargo hold'],['swimming pool','Swimming bath · basin']]){
      await page.fill('#search',term)
      await page.locator('#list button').filter({hasText:name}).first().click()

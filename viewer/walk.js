@@ -73,9 +73,11 @@ export const views=[
  ['C Deck · enquiry office',7.6,-57.1,Math.PI/2,-.11,'C'],
  ['After Grand · restaurant approach',5.7,-135.43,aft,-.06,'B'],
  ['À la carte restaurant',-10.9,-153,1.12,-.10,'B'],
- ['Café Parisien',11,-153.5,0,-.13,'B']
+ ['Café Parisien',11,-153.5,0,-.13,'B'],
+ ['Class division · port to promenade',-7.68,-156.74,aft,-.07,'C'],
+ ['After Grand · foot of the C staircase',.36,-135.65,0,.135,'C']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -144,8 +146,9 @@ export function zone(x,y,level='W'){
    if(x<0)return 'C Deck · cloakroom and baths'
    return s>54.2?'C Deck · enquiry office':'C Deck · purser’s office'
  }
- if(level==='C'&&s>=59.75&&s<=129&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
- if(level==='C'&&q.passenger.crossings.some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
+ if(level==='C'&&((s>=59.75&&s<=129)||(s>=136.2&&s<157.85))&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
+ if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · class division lobby'
+ if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  if(level==='B'&&s>=136.2&&s<154.6){
    if(s<143)return 'B Deck · restaurant reception'
    return x>8.82?'B Deck · Café Parisien':'B Deck · À la carte restaurant'
@@ -319,6 +322,8 @@ export function guidance(pos){
  if(label==='Chart room'||label==='Pilot’s room')return 'Return forward through the doorway to the wheelhouse'
  if(label.startsWith('Crew stair'))return pos.level==='w'?'Cross to starboard to climb · exit port to E passage':'Climb from port · descend from starboard · walk around the aft rail to change sides'
  if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
+ if(label.includes('class division'))return 'Door open for inspection · first class forward · second-class promenade outboard'
+ if(label.includes('cabin alley')&&s>136)return 'Forward to after Grand · class division ahead going aft'
  if(label.includes('cabin alley'))return 'Forward and after Grand Staircases at either end'
  if(pos.level==='d'&&s>=59.75&&s<107.44)return 'Forward to the Grand · pass either side of the uptake'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'

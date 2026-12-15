@@ -111,7 +111,7 @@
     "dining":[73.2984,107.436,13.34],
     "uptake":[65.15,80.15,3.05],
     "alley":[7.68,1.30],"crossings":[88.4,95.5],"crossWidth":1.0,
-    "hallC":[9.38,8.85],
+    "hallC":[9.38,8.85],"afterCross":154.6,"classDoor":159.18,
     "restaurant":[136.2,143,154.6,8.82,13.32],
     "restaurantDoor":5.7,"cafeDoor":149.0,"gangwayDoor":56.95,
     "saloonDoor":5.0,"officeDoor":57.1
