@@ -49,15 +49,19 @@ def catalog(add,passage):
     band(d,31.2,36,-6.95,(-3,'C|Deck officers'),(-2,'R|Port officers’ passage'),(2,'S|Officers’ mess'),(3,'R|Captain’s passage'),(6.95,'C|Captain’s suite'))
     band(d,36,42,-6.95,(-3,'C|Junior officers'),(-2,'R|Officers’ alley'),(2,'V|First uptake'),(3,'R|Starboard officers’ alley'),(6.95,'C|Senior officers'))
     band(d,42,48,-6.95,(-3,'S|Officers’ sanitary rooms'),(-2,'R|Wireless passage'),(0,'S|Marconi silent room'),(2.2,'S|Wireless operating room'),(3.2,'R|Officers’ exit'),(6.95,'C|Wireless operators'))
-    one(d,48,59.75,-7.65,7.65,'R|Forward Grand Staircase head|!p58.23|!s58.23')
-    pair(d,48,59.75,7.65,13.18,'O|Forward first-class promenade')
+    one(d,48,59.75,-7.714,7.714,'R|Forward Grand Staircase head|!p58.23|!s58.23')
+    pair(d,48,59.75,7.714,13.18,'O|Forward first-class promenade')
     full(d,59.75,62,'O|First-class crosswalk')
     band(d,62,80.4,-13.18,(-3.3,'O|Port first-class deck'),(3.3,'V|No. 2 funnel casing and fans'),(8.46,'P|Gymnasium|!s66.8999|!s65.0759'),(13.18,'O|Gymnasium walk'))
     for a,b,l,r,name in [(80.4,88.1,-8.65,5.05,'Reading room crown'),(88.1,90.9,-8.65,8.65,'Lounge crown forward'),(90.9,102.65,-9.8,9.8,'Lounge bays and compass station'),(102.65,105.9,-8.65,8.65,'Lounge crown aft'),(105.9,111.25,-5.55,5.55,'Chair store and third uptake'),(111.25,119,-3.15,3.15,'Stewards’ stair cover'),(119,130,-6.1,6.1,'Engine-room skylight'),(130,136.2,-2.85,2.85,'After stair skylight'),(136.2,156.3,-8.45,8.45,'Smoking room crown and fourth uptake'),(156.3,165.4,-3.1,3.1,'Second-class stair and lift head')]:
+        if a==111.25:
+            band(d,a,114.8,-13.18,(-3.15,'O|Port fidley walk'),(3.15,'V|Third funnel casing and fidley'),(13.18,'O|Starboard fidley walk'))
+            band(d,114.8,b,-13.18,(-3.15,'O|Port stewards’ landing'),(3.15,'R|Stewards’ stair cover'),(13.18,'O|Starboard stewards’ landing'))
+            continue
         if a==105.9:
             band(d,a,b,-13.18,(-5.55,'O|Port stair landing'),(-3.15,'H|Deck chair store|p108'),(3.15,'V|Third uptake'),(5.55,'S|Starboard service room'),(13.18,'O|Starboard stair landing'))
             continue
-        band(d,a,b,-13.18,(l,'O|Port walk · '+name),(r,('R' if a in (111.25,156.3) else 'V')+'|'+name+('|!p162.595|!s162.595' if a==156.3 else '')),(13.18,'O|Starboard walk · '+name))
+        band(d,a,b,-13.18,(l,'O|Port walk · '+name),(r,('R' if a==156.3 else 'V')+'|'+name+('|!p162.595|!s162.595' if a==156.3 else '')),(13.18,'O|Starboard walk · '+name))
     one(d,165.4,169.6,-9.84,9.84,'O|Aft ladder platform')
     d='A'
     one(d,19,22.1,-13.32,13.32,'O|Forward lookout promenade')
@@ -167,7 +171,7 @@ def catalog(add,passage):
     full(d,164.6,176.03,'P|Second-class dining saloon aft|a-5|a5')
     cabins(d,176.03,198.96,'Second-class after cabins')
     one(d,176.03,185,-5.15,5.15,'R|After second-class staircase and landing')
-    one(d,185,198.96,-5.15,5.15,'S|Hatch trunks, baths and lavatories')
+    one(d,185,198.96,-5.15,5.15,'S|Hatch trunks, baths and lavatories|p|s')
     pair(d,198.96,209.32,4.4,14,'C|Third-class after cabins')
     one(d,198.96,209.32,-4.4,4.4,'R|Third-class after stair hall')
     full(d,209.32,217,'S|Third-class after lavatories')
@@ -177,8 +181,8 @@ def catalog(add,passage):
     for i in range(3):
         a,b=[W['A']+(W['B']-W['A'])*k/3 for k in [i,i+1]]
         full(d,a,b,'C|Trimmers’ watch '+str(i+1))
-    band(d,W['B'],5,-14,(-3,'C|Seamen’s quarters'),(3,'R|Firemen’s stair and hatch trunk'),(14,'S|Crew washrooms and lavatories'))
-    pair(d,5,12.96,0,14,'S|Third-class forward lavatories')
+    band(d,W['B'],5,-14,(-3,'C|Seamen’s quarters'),(3,'R|Firemen’s stair and hatch trunk|p|s'),(14,'S|Crew washrooms and lavatories'))
+    pair(d,5,12.96,0,14,'S|Third-class forward lavatories|a8')
     full(d,12.96,15.7,'R|Forward cross passage and gangways')
     # Follow the machinery bypasses in exterior/passage.py. Split adjacent
     # reservations at changes of breadth, keeping each threshold only once.
@@ -285,7 +289,7 @@ def catalog(add,passage):
     band(d,W['K'],W['L'],-14,(-8,'H|Engineers’ stores'),(-6,'S|Engineering passage'),(6,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))
     band(d,W['L'],W['M'],-14,(-9,'H|Flour and dry stores'),(-6,'H|Ship’s chandlery'),(6,'V|Turbine opening'),(14,'H|Stewards’ and electrical stores'))
     for a,b,p,s in [(W['M'],163,'Potatoes','Fresh water service'),(163,168,'Vegetables','Fish and poultry'),(168,172,'Butter and milk','Meat and game'),(172,W['N'],'Ice and ice cream','Bacon and eggs')]:
-        band(d,a,b,-14,(-1,'H|'+p),(1,'R|Stores alley '+str(round(a,1))),(14,'H|'+s))
+        band(d,a,b,-14,(-1,'H|'+p+'|s'),(1,'R|Stores alley '+str(round(a,1))),(14,'H|'+s+'|p'))
     for a,b,name in [(W['N'],W['O'],'Forward'),(W['O'],W['P'],'After')]:
         cabins(d,a,b,name+' third-class rooms',3.6)
         one(d,a,b,-2.95,2.95,'R|'+name+' landing and hatch access')
@@ -314,5 +318,5 @@ def catalog(add,passage):
             full(d,W['N'],W['O'],'H|Refrigerated cargo hold')
             full(d,W['O'],W['P'],'H|Aft cargo hold')
         full(d,W['P'],215,'M|Afterpeak trimming tank')
-    one('Tunnel',-16,W['D'],-.76,.76,'R|Firemen’s watertight passage')
+    one('Tunnel',-16,W['D'],-.76,.76,'R|Firemen’s watertight passage and forward pipe tunnel')
     one('Platform',90.02,91.78,-.90,.90,'O|Standard compass platform')

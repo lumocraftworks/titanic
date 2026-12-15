@@ -41,3 +41,11 @@ for filename,count in [('access',points),('spaces',len(rooms))]:
     with (root/(filename+'.csv')).open() as f:assert len(list(csv.DictReader(f)))==count
 print(len(rooms),'reservations,',len(occupied),'non-void,',len(links),'access records,',points,'points')
 print(Counter(l['grade'] for l in links.values()))
+assert types['escape']==12
+assert all(len(set(map(tuple,l['points'])))==len(l['points']) for l in links.values())
+assert sum('via fidley' in v['name'] for v in links.values())==6
+with (root/'clearances.csv').open() as f:
+    cuts=list(csv.DictReader(f))
+    assert len({row['hatch_id'] for row in cuts})==7
+    assert all(rooms[row['space_id']]['deck']==row['deck'] for row in cuts)
+    print(len(cuts),'hatch / reservation intersections')

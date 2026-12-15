@@ -79,7 +79,7 @@ def connections(q,nav,layout):
             ('A',62.5,6.8,.78,'Gallery door'),('A',141.1,7.95,.78,'Smoking room door'),
             ('B',18.12,3.71,.93,'Forward entrance'),('B',163.095,3.05,2.89,'Second-class landing'),
             ('B',62.74,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
-            link('threshold',role,[level,s,x*hand],[level,s,x*hand],w,'model · opening or closed leaf')
+            link('threshold',role,[level,s,x*hand],None,w,'model · opening or closed leaf')
     link('proposed','Firemen’s tunnel exit',['Tunnel',LIMITS['D'],0],['Hold',LIMITS['D'],0],None,'inferred')
     for letter in 'DEFGHJ':
         s=LIMITS[letter]+1.4
@@ -95,14 +95,34 @@ def connections(q,nav,layout):
         ('G','Orlop',11,2,'Baggage service'),('G','F',162,0,'Stores service stair'),
         ('G','Orlop',166,0,'Dynamo access')]:
         link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
-    for i in 'DEFGHJ':
+    # Wreck Commissioner's report, Decks and accommodation, Crew.
+    # These are endpoints of escape routes, not straight flights or extra
+    # stops on each intervening deck. Fit two rooms to each working funnel.
+    basis='route described · landings inferred'
+    for j,i in enumerate('DEFGHJ'):
         s=LIMITS[i]+5
-        # A continuous service ladder through the casing, including its
-        # intermediate stage landings, not a doorway out into passenger space.
-        link('shaft','Stokehold ladder trunk '+i,['E',s,-4],['Hold',s,-4],None,'inferred')
+        f=q['funnels'][j//2]
+        hand=-1 if j%2==0 else 1
+        x=[2.5,3.3,3.8][j//2]*hand
+        link('escape','Boiler room '+str(6-j)+' via fidley',['Hold',s,-4],['Boat',f,x],None,basis)
+        link('shaft','Stokehold ladder trunk '+i,['E',s,q['passage']['centre']],['Hold',s,-4],None,basis)
         link('chute','Bunker discharge '+i,['Hold',LIMITS[i]+2.60,-3],['Hold',LIMITS[i]+2.84,-3],None,'inferred')
+    for name,s,t,x in [('Reciprocating engine',130,128,-6.55),('Turbine',151,146.8,-8.95)]:
+        link('escape',name+' gratings',['Hold',s,-4],['Boat',t,x],None,basis)
+    for name,d,s,x,t,end in [('Electric engines','Hold',166,0,166,-5.78),
+                            ('Forward pipe tunnel','Tunnel',19,0,19,-5.78),
+                            ('Port shaft tunnel','Hold',184,-3,184,-5.78),
+                            ('Starboard shaft tunnel','Hold',184,3,184,-5.78)]:
+        link('escape',name+' to working passage',[d,s,x],['E',t,end],None,basis)
+    # Allow for local F to E exits independent of the watertight doors.
+    for name,s,x,t in [('Forward cabins',2,-4.3,-5.78),('Stewards',65,-6,-5.78),
+                       ('Forward dining',87,-3,-5.78),('After dining',99,-3,-5.78),
+                       ('Second class port',151,-7,-5.78)]:
+        link('proposed',name+' local ladder',['F',s,x],['E',s,t],None,'inferred')
     link('shaft','Generator access',['G',166,0],['Hold',166,0],None,'inferred')
     link('proposed','Shaft tunnel service',['Hold',LIMITS['N']-.25,0],['Hold',LIMITS['N']+.25,0],None,'inferred')
+    link('proposed','Chain locker inspection',['C',-14,1.7],['B',-14,1.7],None,'inferred')
+    link('proposed','Provisions handling',['G',169,-6],['Orlop',169,-6],None,'inferred')
     link('proposed','Stores manhole',['G',51,6],['Orlop',51,6],None,'inferred')
     link('proposed','Coal pocket access',['G',54,9],['Orlop',54,9],None,'inferred')
     link('hatch','Tank inspection access',['F',48,12.65],['G',48,12.65],None,'inferred')
@@ -110,6 +130,15 @@ def connections(q,nav,layout):
         if l['kind']=='hatch' and l['name'].startswith('No. ') and l['points'][-1][0]=='Orlop':
             _,s,x=l['points'][0]
             l['points'][1:1]=[[d,s,x] for d in ('CDEFG' if l['points'][0][0]=='B' else 'DEFG')]
+    # Proposed human access at the coaming edge, separate from the cargo
+    # path. No implication that intermediate decks all had doors here.
+    for hatch in list(links):
+        if 'length' not in hatch:continue
+        deck,s,x=hatch['points'][0]
+        side=1 if x>=0 else -1
+        offset=x+side*(hatch['width']/2-.32)
+        end='Hold' if hatch['name'] in ('No. 1','No. 2','No. 3') else 'Orlop'
+        link('proposed',hatch['name']+' hold ladder',[deck,s,offset],[end,s,offset],None,'inferred')
     return links
 
 def exterior(q,register):

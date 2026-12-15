@@ -132,3 +132,20 @@ with (out/'access.csv').open('w',newline='') as f:
     for v in links:
         for i,(d,s,x,*l) in enumerate(v['points']):
             w.writerow([v['id'],v['kind'],v['name'],v['grade'],v['width'],' '.join(v['spaces']),i+1,d,round(s,4),round(x,4),*(l or [''])])
+# Keep cut-outs explicit. An overlap means the local reservation must
+# yield to a possible trunk, not that the compartment has a door to it.
+with (out/'clearances.csv').open('w',newline='') as f:
+    w=csv.writer(f,lineterminator='\n')
+    w.writerow(['hatch_id','hatch','deck','space_id','name','fore_m','aft_m','port_m','starboard_m','basis'])
+    for v in links:
+        if not v.get('length'):continue
+        for j,(d,s,x) in enumerate(v['points']):
+            for o in spaces:
+                if o['deck']!=d:continue
+                a,b,l,r=o['box']
+                start,end=max(a,s-v['length']/2),min(b,s+v['length']/2)
+                left,right=max(l,x-v['width']/2),min(r,x+v['width']/2)
+                if end-start>.001 and right-left>.001:
+                    w.writerow([v['id'],v['name'],d,o['id'],o['name'],
+                                *[round(t,4) for t in [start,end,left,right]],
+                                'model mouth' if j==0 else 'estimated vertical projection'])
