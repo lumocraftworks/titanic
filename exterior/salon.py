@@ -22,13 +22,31 @@ def furnish(q,batches,deck,routes):
         for k in range(2*n+1):
             d.box('chalk' if k%2 else 'deck',w*(k/(2*n)-.5),.077,.86,.028 if k%2 else .069,.073,1.42,True)
         d.box('deck',0,.10,.757,w,.20,.048,True)
+    # One sash on each bevel, a pair on the flat. The same parts make
+    # both faces so the narrow projected end lights stay in register.
     for hand in [-1,1]:
-        for outline,base in [(q.loungeBays,8.65),(q.smokeBays,q.smokeBase)]+([(q.readingBay,8.65)] if hand<0 else []):
+        for (a,l),(b,r) in zip(q.smokeBays,q.smokeBays[1:]):
+            if max(l,r)<=q.smokeBase:continue
+            dx,ds=l-r,-hand*(b-a)
+            w=hypot(dx,ds)
+            for shift in ([0] if l!=r else [-.9144,.9144]):
+                X,S=hand*(l+r)/2+dx*shift/w,(a+b)/2+ds*shift/w
+                for sign in [-1,1]:
+                    d=part('PictureWindow',X,S,sign*dx,sign*ds)
+                    d.box('glass',0,.032,.87,1.326,.032,1.395,True)
+                    for h in [.82,1.91,2.265]:
+                        d.box('deck',0,.066,h,1.45,.075,.062,True)
+                    for k in [-1,1]:
+                        d.box('chalk',k*.681,.058,.81,.077,.086,1.54,True)
+                        d.box('deck',k*.218,.063,1.95,.033,.05,.32,True)
+                    d.box('deck',0,.081,.771,1.52,.162,.052,True)
+                    if sign<0:
+                        d.pipe('chalk',[(.68*cos(i*pi/20),.065,2.34+.105*sin(i*pi/20)) for i in range(21)],.029,True)
+        for outline,base in [(q.loungeBays,8.65)]+([(q.readingBay,8.65)] if hand<0 else []):
             for (a,l),(b,r) in zip(outline,outline[1:]):
-                if max(l,r)<=base or (outline is q.smokeBays and b<=smoke):continue
-                if outline is q.smokeBays:a=max(smoke,a)
+                if max(l,r)<=base:continue
                 w=hypot(b-a,r-l)
-                n=ceil(w/.93) if outline is q.smokeBays else max(1,round(w/.86))
+                n=max(1,round(w/.86))
                 window(hand*(l+r)/2,(a+b)/2,l-r,-hand*(b-a),w,n)
         for x,stations,w in [(8.54,[89.6,103.58],.8)]+(
             [(6.69,[60.7,64.36,66.2,68.94],.8),(4.94,[71.7,74.42,77.15,79.9,82.65,85.4],.8)]
@@ -157,6 +175,34 @@ def furnish(q,batches,deck,routes):
     d.box('deck',0,.44,0,1.98,.29,1.018,True)
     d.box('deck',0,.44,1.018,2.08,.54,.074,True)
     block(4.25,109.33,2.08,.54)
+    # The two horns of the settee turn toward the fire. Build the curved
+    # rails, back and seat together and follow the curve with short blockers.
+    H=p['hearth']
+    d=part('HearthReturn',0,H)
+    for hand in [-1,1]:
+        def pt(i,r,z):
+            t=i*pi/24
+            return hand*(1.60+r*cos(t)),.25+r*sin(t),z
+        for m,l,r,a,b in [('deck',.83,1.49,.16,.38),('deck',1.38,1.53,.38,1.03),('chalk',.86,1.38,.38,.51)]:
+            d.sweep(m,[[pt(i,x,y) for x,y in [(l,a),(r,a),(r,b),(l,b)]] for i in range(10)],True)
+        for i in range(10):
+            x,y,_=pt(i,1.18,0)
+            block(x,H-y,.73,.74)
+            if i%3==0:
+                for r in [.95,1.39]:d.rod('deck',pt(i,r,0),pt(i,r,.19),.05,True)
+        for r,z in [(1.47,1.04),(.84,.375)]:
+            d.pipe('buff',[pt(i,r,z) for i in range(10)],.035,True)
+        for x in [1.30,2.00]:
+            d.box('deck',hand*x,.122,0,.154,.14,2.86,True)
+            for z in [.09,.92,2.68]:d.box('buff',hand*x,.144,z,.202,.18,.089,True)
+        d.pipe('deck',[(hand*(1.65+.29*cos(i*pi/16)),.124,2.03+.35*sin(i*pi/16)) for i in range(17)],.039,True)
+        for j in [-1,1]:d.box('deck',hand*(1.65+.29*j),.119,1.07,.078,.084,1.0,True)
+    for X,S,W,L in [(-.81,H+.18,2.84,.238),(2.90,156.17,.24,2.91)]:
+        d=part('ServiceRack',X,S)
+        for z in [1.28,1.65,2.02]:
+            d.box('deck',0,0,z,W,L,.042,True)
+        for k in [-1,1]:
+            d.box('deck',k*(W/2-.02) if W>L else 0,k*(L/2-.02) if W<L else 0,.996,min(W,.24) if W<L else .04,L if W>L else .04,1.08,True)
     seating(part,block,p,routes)
 
 def seating(part,block,p,routes):
@@ -233,10 +279,10 @@ def seating(part,block,p,routes):
             if s==152.98 and hand<0:
                 table(-6.59,s,[0,pi])
             else:
-                table(hand*(6.25 if s==143.18 else 6.01),s,diag)
+                table(hand*6.01,s,diag)
         for s in [139.11,143.18,148.47,152.98]:chair(hand*7.45,s,-hand*pi/2,1.72)
         chair(hand*1.08,146.81,pi+hand*.41,1.71)
-        chair(hand*2.76,152.88,hand*.73)
+
     table(0,95.67,four)
     table(0,148.54,oval=True)
     # Slender flanged posts on either side of the principal ceiling panels.

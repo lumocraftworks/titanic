@@ -82,9 +82,5 @@ def smoking(q,routes,face,box):
                 face('after',m,[(side*(w+offset),s,z+v)
                      for s,w,v in [(a,l,h),(b,r,h),(b,r,H),(a,l,H)]])
             panel('chalk',0,0,2.78)
-            panel('glass',.019,.87,2.265)
-            for h in [.797,1.91,2.265]:panel('deck',.047,h,h+.062)
-            n=ceil(hypot(b-a,r-l)/.93)
-            for i in range(n+1):
-                box('after','chalk',side*(l+(r-l)*i/n+.037),a+(b-a)*i/n,.84+z,.104,.079,1.48)
+            # Sashes and frames share the interior coordinates in salon.py.
             routes['obstacles'].append(['A',a,b,*sorted([side*q.smokeBase,side*max(l,r)])])

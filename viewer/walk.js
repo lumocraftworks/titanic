@@ -85,9 +85,14 @@ export const views=[
  ['After Grand · smoking room approach',-4.24,-134.83,aft,-.08,'A'],
  ['Smoking room · hearth',4.24,-148.5,3.88,-.09,'A'],
  ['Smoking room · across the bays',-5.6,-150.62,1.49,-.09,'A'],
- ['Port verandah · revolving door',-5.6,-q.court[0]-2.2,0,-.08,'A']
+ ['Port verandah · revolving door',-5.6,-q.court[0]-2.2,0,-.08,'A'],
+ ['Smoking room · fireside settee',0,-150.62,aft,-.11,'A'],
+ ['Service · smoking room bar',-2.50,-157.12,.78,-.14,'A'],
+ ['Service · pantry',1.91,-155.46,2.85,-.12,'A'],
+ ['Promenade · smoking room bays',11.85,-137.12,aft+.36,-.03,'A'],
+ ['Boat Deck · bar windows',-1.54,-157.46,0,-.82,'T']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -176,6 +181,7 @@ export function zone(x,y,level='W'){
    if(s>=fore&&s<loungeEnd&&ax<8.65)return 'A Deck · first-class lounge'
    if(s>=loungeEnd&&s<hall&&x< -3.15&&ax<(s<110?5.35:s<120?5:7.2))return 'A Deck · port gallery'
    if(s>=loungeEnd&&s<110&&x>3.15&&x<5.35)return 'A Deck · bar lobby'
+   if(s>=q.publicA.hearth&&s<157.8&&ax<3.15)return x<q.smokeBar.divide?'A Deck · smokeroom bar':'A Deck · smokeroom pantry'
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
  if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
@@ -344,6 +350,7 @@ export function guidance(pos){
  if(label.includes('first-class lounge'))return 'Forward on starboard to the reading room · aft on port to the after Grand'
  if(label.includes('bar lobby'))return 'Return through the lounge for the port gallery'
  if(label.includes('port gallery'))return 'After Grand ahead going aft · forward to the lounge'
+ if(label.includes('smokeroom'))return 'Service access · port side to the smoking room and verandah'
  if(label.includes('smoking room'))return 'Forward on either side to the after Grand · aft on port to the verandah'
  if(label.includes('verandah café')&&pos.x<0)return 'Forward through the drum to the smoking room · aft to the promenade'
  if(label.includes('verandah café'))return 'Return aft through the opening to the promenade and boat deck ladders'

@@ -30,6 +30,11 @@ def shape(o):
     v=[];faces=[]
     for s,l,r,z in o['strip']:
         h=height(d,s)
+        if d=='A' and o['kind']=='P':
+            if 'Smoking room' in o['name'] or 'smoking room' in o['name']:
+                h=q['levels']['S']-q['levels']['A']-.14
+            elif any(k in o['name'].lower() for k in ['lounge','reading']):
+                h=q['levels']['R']-q['levels']['A']-.14
         if d=='Boat' and o['kind']!='O':h=2.79
         if o['kind']=='O':h=.1
         if d=='B' and (s<0 or s>=198.96):h=.09

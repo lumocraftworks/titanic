@@ -9,7 +9,10 @@ def raised(q,routes,area,solid,box,face,rings):
         for X in [l+.04,r-.04]:
             box('shell','chalk',X,(a+b)/2,Z['T']-.13,.08,b-a,Z[level]-Z['T']+.05)
         for s in [a+.04,b-.04]:
-            box('shell','chalk',(l+r)/2,s,Z['T']-.13,r-l,.08,Z[level]-Z['T']+.05)
+            if level=='S' and s>b-.1:
+                bar_ports(q,box,face,s,l,r)
+            else:
+                box('shell','chalk',(l+r)/2,s,Z['T']-.13,r-l,.08,Z[level]-Z['T']+.05)
         box('shell','deck',(l+r)/2,(a+b)/2,Z[level]-.08,r-l,b-a,.08)
     # Break around no. 2 uptake and the gymnasium on starboard.
     for bounds in q.lounge:platform('R',*bounds)
@@ -95,3 +98,29 @@ def raised(q,routes,area,solid,box,face,rings):
             routes['stairs'].append([name,'T','S',sign*4.85,a,b,.83])
     routes['stairs'].extend([['Lounge port','T','R',-4.55,74.35,75.4,.84],
                              ['Lounge starboard','T','R',6.65,87.2,88.1,.84]])
+
+def bar_ports(q,box,face,s,l,r):
+    """Two round lights over the bar. Approximate diameter from Read fig. 8."""
+    from math import cos,sin,pi
+    lo=q.levels['T']-.13
+    hi=q.levels['S']-.08
+    mid=(lo+hi)/2
+    radius=q.smokeBar['radius']
+    def panel(a,b):
+        box('shell','chalk',(a+b)/2,s,lo,b-a,.08,hi-lo)
+    for x in q.smokeBar['lights']:
+        panel(l,x-radius)
+        l=x+radius
+        def point(i,rad=radius,y=s):
+            return (x+rad*cos(i*pi/16),y,mid+rad*sin(i*pi/16))
+        for i in range(32):
+            a,b=point(i),point(i+1)
+            for y in [s-.04,s+.04]:
+                h=hi if i<16 else lo
+                face('shell','chalk',[point(i,y=y),point(i+1,y=y),(b[0],y,h),(a[0],y,h)])
+            face('shell','glass',[(x,s,mid),a,b])
+            face('shell','iron',[point(k,y=y) for k,y in [(i,s-.04),(i+1,s-.04),(i+1,s+.064),(i,s+.064)]])
+            face('after','iron',[point(k,t,s+.064) for k,t in [(i,radius),(i+1,radius),(i+1,radius+.026),(i,radius+.026)]])
+        for j in [-1,0,1]:
+            box('after','iron',x+j*.069,s+.054,mid-.151,.012,.016,.302)
+    panel(l,r)

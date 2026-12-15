@@ -15,7 +15,7 @@ try{
    }
    for(const [term,view] of [['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8'],
        ['reading and writing room','A2'],['first-class lounge','A4'],['port after gallery','A6'],
-       ['smoking room and hearth','A8'],['verandah café and palm court · port','A10']]){
+       ['smoking room and hearth','A11'],['smoking room bar','A12'],['smoking room pantry','A13'],['verandah café and palm court · port','A10']]){
      await page.fill('#search',term)
      await page.locator('#list button').filter({hasText:term==='after grand staircase'?/^C[0-9]/:term}).first().click({timeout:3000})
      assert((await page.getAttribute('#item a','href',{timeout:3000})).endsWith('?start='+view))

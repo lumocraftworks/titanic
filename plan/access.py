@@ -76,7 +76,7 @@ def connections(q,nav,layout):
             ('Boat',27.55,6.95,.788,'Officers’ door'),
             ('Boat',47.89+(909-(1066 if hand>0 else 1043))*.9144/23.57,6.95,.788,'Officers’ door'),
             ('A',27.41,11.925,1.25,'Forward screen'),
-            ('A',62.5,6.8,.78,'Gallery door'),('A',141.1,7.95,.78,'Smoking room door'),
+            ('A',62.5,6.8,.78,'Gallery door'),
             ('B',18.12,3.71,.93,'Forward entrance'),('B',163.095,3.05,2.89,'Second-class landing'),
             ('B',62.74,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
             link('threshold',role,[level,s,x*hand],None,w,'model · opening or closed leaf')
@@ -139,7 +139,7 @@ def connections(q,nav,layout):
         offset=x+side*(hatch['width']/2-.32)
         end='Hold' if hatch['name'] in ('No. 1','No. 2','No. 3') else 'Orlop'
         link('proposed',hatch['name']+' hold ladder',[deck,s,offset],[end,s,offset],None,'inferred')
-    for level,s,x,width,label,axis in nav['passenger']+nav['publicA']:
+    for level,s,x,width,label,axis in nav['passenger']+nav['publicA']+nav['barService']:
         link('threshold',label,[LEVELS.get(level,level),s,x],None,width,'model · position inferred')
     for s,x,face in nav['cabinLeaves']:
         link('door','Cabin alley leaf',['C',s,x],None,.78,'model · closed · position inferred')

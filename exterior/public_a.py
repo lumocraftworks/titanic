@@ -23,8 +23,9 @@ def rooms(q,routes,solid,box,face):
                     (aft,110,-5.35,-3.15),(aft,110,3.15,5.35),(120,hall,-7.2,-3.15)]:
         box('shell','chalk',(l+r)/2,(a+b)/2,z+low-.085,r-l,b-a,.055)
     routes['publicA']=[]
+    routes['barService']=[]
     # Station or transverse coordinate, limits along wall, clear openings.
-    def wall(at,l,r,doors=(),side=False,H=low,mat='chalk'):
+    def wall(at,l,r,doors=(),side=False,H=low,mat='chalk',group='publicA'):
         def piece(a,b):
             if b-a<.001:return
             bounds=(a,b,at-.052,at+.052) if side else (at-.052,at+.052,a,b)
@@ -45,7 +46,7 @@ def rooms(q,routes,solid,box,face):
             trim(centre,w+.22,.182,head-.005,.097,'deck')
             trim(centre,w+.32,.205,head+.101,.048,'deck')
             S,X=(centre,at) if side else (at,centre)
-            routes['publicA'].append(['A',S,X,w,name,'x' if side else 's'])
+            routes[group].append(['A',S,X,w,name,'x' if side else 's'])
             l=b
         piece(l,r)
     def bays(sign,base,a,b,outline):
@@ -115,8 +116,26 @@ def rooms(q,routes,solid,box,face):
     solid('A',smoke+.052,p['ventEnd'],-2.89,2.89,high,'deck')
     for hand in [-1,1]:
         bays(hand,q.smokeBase,smoke,end,q.smokeBays)
-    solid('A',p['hearth'],end,-2.92,2.92,high,'deck')
-    wall(end,-q.smokeBase,q.smokeBase,[(-cafe,1.64,'Port revolving door')],H=high)
+    # Read fig. 9. The revolving door aligns with the raised roof,
+    # while the chimney projects forward and the bar straddles that line.
+    assert abs(end-q.smoking[1])<.001 and abs(smoke-q.smoking[0])<.001
+    h=p['hearth']
+    divide=q.smokeBar['divide']
+    fwd,back=q.smokeBar['service']
+    wall(h,-3.15,3.15,H=high,mat='deck')
+    wall(-3.15,h,end,[(fwd,.89,'Bar to smoking room')],True,high,'deck','barService')
+    wall(-3.15,end,157.8,[(back,.88,'Bar to port verandah')],True,low,'chalk','barService')
+    wall(3.15,h,end,side=True,H=high,mat='deck')
+    wall(3.15,end,157.8,side=True)
+    wall(divide,h,end,side=True,H=high)
+    wall(divide,end,157.8,[(back,.86,'Pantry to bar')],True,low,'chalk','barService')
+    wall(157.76,-3.15,3.15)
+    wall(end,-q.smokeBase,-3.15,[(-cafe,1.64,'Port revolving door')],H=high)
+    wall(end,3.15,q.smokeBase,H=high)
+    # Counter and work surface. Keep the port staff lane clear.
+    for X,S,W,L in [(-.81,h+.33,2.84,.50),(2.76,156.17,.59,2.91)]:
+        solid('A',S-L/2,S+L/2,X-W/2,X+W/2,.935,'deck')
+        box('shell','chalk',X,S,z+.935,W+.07,L+.07,.057)
     # Hold revolving leaves folded for inspection. The two curved side
     # cheeks and their collision segments leave the central lane open.
     r=p['drumRadius']

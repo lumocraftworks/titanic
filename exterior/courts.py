@@ -6,7 +6,7 @@ from joinery import frame,door
 def courts(q,routes,solid,box):
     start,end,x,w=q.court
     z=q.levels['A']
-    solid('A',start,157.8,-3.15,3.15,2.86)
+    # The centre is the bar and pantry, modelled in public_a.py.
     for side in [-1,1]:
         def wall(a,b,l,r,h=2.86):
             solid('A',a,b,*sorted([side*l,side*r]),h)

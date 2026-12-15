@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p):
+def catalog(add,passage,passenger,p,court,bar):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -64,8 +64,9 @@ def catalog(add,passage,passenger,p):
         band(d,a,b,-13.18,(l,'O|Port walk · '+name),(r,('R' if a==156.3 else 'V')+'|'+name+('|!p162.595|!s162.595' if a==156.3 else '')),(13.18,'O|Starboard walk · '+name))
     one(d,165.4,169.6,-9.84,9.84,'O|Aft ladder platform')
     d='A'
+    drum,exitA,cafe,_=court
     one(d,19,22.1,-13.32,13.32,'O|Forward lookout promenade')
-    for a,b,r in [(22.1,48,9.53),(48,59.75,8.6),(59.75,70,6.8),(70,75.4,5.05),(88.1,105.9,9.8),(105.9,110,5.35),(110,120,5),(120,129,7.2),(129,134.1,9.05),(134.1,151,9.05),(151,157.8,9.75),(157.8,164.6,3.1)]:
+    for a,b,r in [(22.1,48,9.53),(48,59.75,8.6),(59.75,70,6.8),(70,75.4,5.05),(88.1,105.9,9.8),(105.9,110,5.35),(110,120,5),(120,129,7.2),(129,134.1,9.05),(134.1,136.2,9.05),(136.2,drum,9.47),(drum,exitA,9.75)]:
         pair(d,a,b,r,13.32,'O|First-class promenade '+str(a))
     cabins(d,22.1,48,'First-class staterooms',4.3,9.53)
     one(d,22.1,34,-3.65,3.65,'S|Cabin pantry and baths')
@@ -91,11 +92,12 @@ def catalog(add,passage,passenger,p):
     one(d,hall,134.1,-9.05,9.05,'R|After Grand Staircase|!p132|!s132')
     pair(d,134.1,smoke,7.95,9.05,'V|Smoking room bay')
     one(d,134.1,smoke,-7.95,7.95,'R|After entrance return')
-    pair(d,smoke,p['ventEnd'],2.89,9.05,'P|Smoking room forward bay')
+    pair(d,smoke,p['ventEnd'],2.89,9.47,'P|Smoking room forward bay')
     one(d,smoke,p['ventEnd'],-2.89,2.89,'V|Fourth funnel base and services')
-    one(d,p['ventEnd'],151,-9.05,9.05,'P|First-class smoking room and hearth')
-    pair(d,151,157.8,3.15,9.75,'P|Verandah café and palm court|!a5.6')
-    one(d,151,157.8,-3.15,3.15,'S|Café service and pantry')
+    one(d,p['ventEnd'],p['hearth'],-9.47,9.47,'P|First-class smoking room and hearth')
+    pair(d,p['hearth'],drum,3.15,9.47,'P|Smoking room after return')
+    band(d,p['hearth'],157.8,-3.15,(bar['divide'],'S|Smoking room bar'),(3.15,'S|Smoking room pantry'))
+    pair(d,drum,exitA,3.15,9.75,'P|Verandah café and palm court|!a'+str(cafe))
     one(d,157.8,164.6,-3.1,3.1,'V|Second-class stair bypass · no A exit')
     for a,b,r in [(164.6,170.4,13.32),(170.4,172.7,11.05),(172.7,176.3,7.55),(176.3,187.16,3.16)]:
         one(d,a,b,-r,r,'O|Aft promenade '+str(a))

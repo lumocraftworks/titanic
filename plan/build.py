@@ -43,7 +43,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'])
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -78,13 +78,15 @@ for o in spaces:
 # Continuous floors split only to reserve space for the casings.
 p=q['publicA']
 for sign in (-1,1):
-    for s,x,name in [(p['bookcase'],4.12,'Lounge'),(p['ventEnd'],p['smokeDoor'],'Smoking room')]:
+    for s,x,name in [(p['hearth'],p['smokeDoor'],'Hearth'),(p['bookcase'],4.12,'Lounge'),(p['ventEnd'],p['smokeDoor'],'Smoking room')]:
         room,=locate('A',s-.1,sign*x)
         gate(room,s,sign*x,'a','model','open edge',name=name+' around casing')
 for o in spaces:
     if o['deck']!='A' or o['kind']!='O':continue
     a,b,l,r=o['box']
-    if 59.75<=a<151:
+    if a==q['court'][1]:
+        for sign in [-1,1]:gate(o,a,sign*11.55,'f','model','open edge')
+    elif 59.75<=a<q['court'][1]:
         gate(o,a,11.55 if l>0 else -11.55,'f','model','open edge')
 for x in [-5,-3.15]:
     room,=locate('A',q['stewards'][3],x-.05)

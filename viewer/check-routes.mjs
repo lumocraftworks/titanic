@@ -274,7 +274,10 @@ publicWalk([[port,93.85],[port,108],[port,128],[port,135.61],
 publicWalk([[g,93.85],[g,108.32]])
 publicWalk([[5.6,165.08],[5.6,q.court[0]+1.36]])
 assert(!clear(5.6,-q.court[0],'A'),'No starboard smoking room door')
-for(const [level,s,x,width,name,axis] of nav.publicA){
+const [barFore,barAft]=q.smokeBar.service
+publicWalk([[-door,150.62],[-door,barFore],[-2.58,barFore],[-2.58,barAft],[1.87,barAft],[1.87,155.37]])
+publicWalk([[-2.58,barAft],[-3.8,barAft],[-3.8,barAft+.26],[-5.6,barAft+.26],[-5.6,165.08]])
+for(const [level,s,x,width,name,axis] of [...nav.publicA,...nav.barService]){
  for(const offset of [-1,0,1]){
    const delta=offset*(width/2-.38)
    publicWalk([-1,1].map(hand=>[x+(axis==='x'?hand*.39:delta),s+(axis==='s'?hand*.39:delta)]))
