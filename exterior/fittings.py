@@ -113,6 +113,20 @@ def crane(d,reach,height,r,small):
     # Read fig. 2 viewed from the operator’s left. Hoist and slew motors
     # and the winding drum remain enclosed in the cylindrical pedestal.
     fine=Parts(d.batches,'Detail.Controls.'+d.name,d.section,d.origin,d.axis[:2])
+    # Bolted lower ring and pedestal inspection jambs. Local mounting
+    # dimensions are provisional. Keep these off the silhouette mesh.
+    for j in range(20):
+        a=(j+.5)*tau/20
+        x,y=(r+.021)*cos(a),(r+.021)*sin(a)
+        fine.rod('port',(x,y,.11),(x,y,.149),.021,True,6)
+    for side in [-1,1]:
+        for k in range(3):
+            y=side*.385*f
+            h=.29+k*(foot-.59)/2
+            fine.box('iron',-r-.109,y,h,.054,.13,.086,True)
+            fine.rod('port',(-r-.169,y,h+.043),(-r-.081,y,h+.043),.017,True,6)
+    fine.pipe('iron',[(.34*f,1.12*f,top+.23*f),(.34*f,.986*f,top+.17*f),
+                      (.34*f,.91*f,top+.058),(.34*f,.91*f,top-.097)],.018,True,6)
     def P(x,y,z):return x*f,y*f,top+z*f
     def bar(m,a,b,r):fine.rod(m,P(*a),P(*b),r*f,True,6)
     def plate(m,x,y,z,w,l,h):fine.box(m,*P(x,y,z),w*f,l*f,h*f,True)
@@ -235,6 +249,13 @@ def services(q,batches,deck):
             for t in [-.17,-.09,.09,.17]:
                 coupler.rod('iron',center+axis*(t-.016),center+axis*(t+.016),radius+.037,True,12)
             coupler.rod('chalk',center-axis*.14,center+axis*.14,radius+.016,True,12)
+            # Studs parallel to the inclined expansion sleeve.
+            normal=V((-axis.y,axis.x,0))
+            for k in range(6):
+                a=tau*k/6
+                C=center+(normal*cos(a)+V((0,0,sin(a))))*(radius+.026)
+                for t in [-1,1]:
+                    coupler.rod('port',C+axis*(t*.064),C+axis*(t*.205),.009,True,6)
             for y in [-10.6,Y+.45]:
                 d.rod('iron',(X,y+.036,z),(X,y-.036,z),radius+.03,True,10)
             # Reinforce the lower bolted flanges where each loop rises.

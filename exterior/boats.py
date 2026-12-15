@@ -84,7 +84,13 @@ def boats(q,nav,batches,deck):
                     width=.515 if shared else .26
                     foot.box('iron',0,0,-.026,1.65,width,.126)
                     foot.box('chalk',0,0,.1,1.48,width-.04,.185)
+                    sole=Parts(batches,'Detail.WelinBed',sec,foot.origin)
                     for i in [-1,1]:
+                        for j in [-1,1]:
+                            a,b=i*.773,j*(width/2-.046)
+                            sole.rod('port',(a,b,.093),(a,b,.114),.036,True,8)
+                            sole.rod('iron',(a,b,.112),(a,b,.145),.024,True,6)
+                        sole.box('port',i*.65,0,.281,.155,width-.065,.038,True)
                         foot.rod('iron',(i*.65,0,.27),(i*.65,0,.62),.073,True)
                     foot.rod('iron',(-.78*side,0,.55),(-.96*side,0,.55),.087,True)
                     foot.rod('port',(-.96*side,0,.55),(-.96*side,0,.76),.026,True)

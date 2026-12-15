@@ -111,3 +111,23 @@ def anchors(batches,p,deck,nav,q):
             d.box('iron',j*w*.277,0,.11,.12,.65,.66)
             for lo,hi,r in [(.01,.24,.27),(.21,.24,.36),(.32,.47,.18),(.46,.5,.25)]:
                 d.rod('iron',(j*w*lo,0,.55),(j*w*hi,0,.55),r,n=16)
+        # Local illustration of a steam admission branch. Underdeck run,
+        # handedness and valve stock are not dimensioned by the general plan.
+        fitting=Parts(batches,'Detail.SteamBranch','bow',d.origin)
+        u=w*.412
+        fitting.pipe('iron',[(u,.45,.073),(u,.45,.75),(u-.042,.45,.813),
+                            (u-.121,.45,.844),(u-.21,.45,.811),(u-.25,.45,.733),
+                            (u-.25,.45,.49)],.041,True,10)
+        for z,r,h in [(.104,.104,.046),(.319,.085,.025),(.357,.085,.025),
+                      (.398,.069,.139),(.553,.083,.029)]:
+            fitting.rod('port',(u,.45,z),(u,.45,z+h),r,True,12)
+        for i in range(6):
+            a=i*tau/6
+            X,Y=u+.068*cos(a),.45+.068*sin(a)
+            fitting.rod('iron',(X,Y,.305),(X,Y,.393),.009,True,6)
+        fitting.rod('buff',(u,.479,.478),(u,.636,.478),.022,True)
+        fitting.pipe('iron',[(u+.122*cos(i*tau/16),.627,.478+.122*sin(i*tau/16))
+                              for i in range(17)],.014,True,6)
+        for i in range(4):
+            a=i*tau/4
+            fitting.rod('iron',(u,.627,.478),(u+.122*cos(a),.627,.478+.122*sin(a)),.012,True,6)

@@ -75,6 +75,15 @@ def roof_machinery(q,batches,nav,deck):
         for i in range(4):
             X=(-.62-i*.116)*f
             d.rod('chalk',(X,0,h),(X-.025*f,0,h),.325*f,True,16)
+        # Sealed cable entry from the enclosed motor to its bed.
+        detail=Parts(batches,'Detail.Motor.'+name,sec,d.origin,(0,1))
+        detail.box('port',-.87*f,-.302*f,h-.052*f,.196*f,.131*f,.19*f,True)
+        detail.pipe('iron',[(-.87*f,-.353*f,h),(-1.03*f,-.419*f,h),
+                      (-1.146*f,-.416*f,h-.117*f),(-1.146*f,-.416*f,.136*f)],.023*f,True,6)
+        for j in [-1,1]:
+            for k in [-1,1]:
+                u,v=(-.36+.714*j)*f,.492*k*f
+                detail.rod('iron',(u,v,.17*f),(u,v,.219*f),.032*f,True,6)
         return d
     def swan(d,entry):
         # Intake opens down. The delivery trunk rises beside the scroll.
@@ -107,6 +116,15 @@ def roof_machinery(q,batches,nav,deck):
         # Quarter bend to a flared, aft-facing cowl.
         d.pipe('chalk',[(0,.25,1.14),(0,.25,1.52),(.055,.25,1.72),(.17,.25,1.85),(.37,.25,1.91)],.265,n=16)
         d.rod('iron',(.37,.25,1.91),(.389,.25,1.91),.236,n=20)
+        # Annular mouth and radial bracing on the small aft cowls.
+        d.pipe('chalk',[(.385,.25+.253*cos(j*tau/24),1.91+.253*sin(j*tau/24))
+                        for j in range(25)],.022,True,6)
+        for j in [-1,1]:
+            for k in range(-3,4):
+                a=k*.049
+                b=(.236**2-a*a)**.5
+                d.rod('chalk',(.392,.25+.707*(a-b),1.91+j*.707*(a+b)),
+                      (.392,.25+.707*(a+b),1.91+j*.707*(a-b)),.006,True,4)
         if q.galleyLights:
             y=-side*.91
             d.box('chalk',.80,y,-.06,.84,1.15,.47)
