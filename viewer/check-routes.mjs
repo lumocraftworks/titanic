@@ -3,6 +3,24 @@ import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[]
+roundTrip([[5.1829,-5.46,'E'],[3.91,-5.46,'E'],[3.91,-1.41,'E'],[5.1829,-1.41,'E'],
+ [5.1829,-5.46,'f'],[3.91,-5.46,'f'],[3.91,-1.41,'f'],[5.1829,-1.41,'f'],[5.1829,-5.46,'g']])
+roundTrip([[-5.7029,14.32,'f'],[-5.7029,9.55,'E'],[-4.43,9.55,'E'],[-4.43,14.32,'E'],
+ [-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.1,'E'],[-5.78,148.1,'E'],[-5.78,164,'E']])
+for(const side of [-1,1]){
+ const x=side*.6371,y=side*3.08
+ roundTrip([[x,207.7,'N'],[y,207.7,'N'],[y,203,'N'],[x,203,'N'],[x,207.7,'h'],
+ [y,207.7,'h'],[y,203,'h'],[x,203,'h'],[x,207.7,'i']])
+}
+for(const aft of [false,true]){
+ const [x,s,t]=aft?[1.85,181.72,185.43]:[-1.85,162.6,158.7]
+ const path=[[x,s,'C']]
+ for(let i=0;i<(aft?4:3);i++){
+   const mid='opqr'[i],low='jkln'[i]
+   path.push([x,t,mid],[-x,t,mid],[-x,s,low],[x,s,low])
+ }
+ roundTrip(path)
+}
 for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
  const fore=name==='forward', levels=fore?['e','d','C','B','A','T']:['C','B','A'], turns=fore?'12345':'67'
  const b=a+landing+run,m=a+landing/2,walk=b+.72

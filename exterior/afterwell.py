@@ -10,6 +10,12 @@ def entrance(q,routes,area,solid,box,face,width):
     area('C',157.85,182.88,-13.02,13.02)
     for i in range(24):
         a,b=[157.8+k*(182.88-157.8)/24 for k in (i,i+1)]
+        if a<161.5:
+            for side in [-1,1]:
+                face('shell','deck',[(side*x,s,q.levels['C']) for x,s in
+                     [(3,a),(width(a),a),(width(b),b),(3,b)]][::side])
+            if b>161.5:box('shell','deck',0,(161.5+b)/2,q.levels['C']-.12,6,b-161.5,.12)
+            continue
         for j in range(-6,6):
             face('shell','deck',[(width(s)*x/6,s,q.levels['C'])
                  for s,x in [(a,j),(a,j+1),(b,j+1),(b,j)]])
@@ -38,7 +44,7 @@ def entrance(q,routes,area,solid,box,face,width):
     area('I',184.70,186.35,-2.85,2.85)
     box('shell','deck',0,185.775,q.levels['I']-.13,5.8,2.15,.13)
     block('C',184.7,187.45,-3,3)
-    block('C',183.18,184.7,.8,3)
+    # Starboard descends, port rises.
     block('C',183.18,184.7,-.85,.85)
     box('shell','deck',0,183.03,-.13,5.96,.30,.13)
     box('shell','deck',0,183.94,-.13,1.64,1.52,.13)

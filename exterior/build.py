@@ -119,7 +119,7 @@ from covered import reveals
 reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
 from grand import wells
 shaftCuts={v for key,a,m,b,w,r in wells(q) for v in (a,b)}
-cuts=sorted(set(stations)|shaftCuts|{157.9,161.5}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+cuts=sorted(set(stations)|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -146,6 +146,7 @@ for s,t in zip(cuts,cuts[1:]):
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
             # Leave the full stairwell open over the C to B half landing.
             start=3 if 157.9<=s<161.5 else 0
+            if 183.18<=s<187.15:start=2.9
             for _,lo,_,hi,span,_ in wells(q):
                 if lo<=s<hi:start=span
             for i in range(6):

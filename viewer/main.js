@@ -310,7 +310,7 @@ async function init(){
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
-   if(e.shiftKey&&/^Digit[3-6]$/.test(e.code))jump(shortcuts.indexOf('G'+(Number(e.code.slice(5))-2)))
+   if(e.shiftKey&&/^Digit[3-9]$/.test(e.code))jump(shortcuts.indexOf('G'+(Number(e.code.slice(5))-2)))
    else if(e.shiftKey&&/^Digit[12]$/.test(e.code))jump(shortcuts.indexOf('B'+e.code.slice(5)))
    else if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
    if(e.code==='KeyR')jump(0)

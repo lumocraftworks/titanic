@@ -11,7 +11,7 @@ def wells(q):
 
 def halls(q,routes,area,solid,box):
     Z=q.levels
-    routes['wells']=[]
+    routes.setdefault('wells',[])
     for key,a,m,b,w,r in wells(q):
         fore=key=='forward'
         levels=['e','d','C','B','A','T'] if fore else ['C','B','A']

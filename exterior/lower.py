@@ -41,14 +41,7 @@ def lower(q,routes,box):
                 x=left+run/2+i*pitch
                 routes['stairs'].append(['Third class to E',low,high,x,v,u,run])
                 holes.append((a,b,x-run/2,x+run/2))
-            # E is limited to the approach, landing and enclosing walls.
-            lo,hi=sorted((u,stop))
-            routes['areas'].append([low,lo+.28,hi-.28,left+.02,right-.02])
-            deck(low,lo,hi,left-.27,right+.27)
-            for x in [left-.23,right+.23]:
-                panel(x,lo,hi,.085,Z[low],Z[high]-Z[low]-.06)
-            for y in [lo,hi]:
-                panel(c,y-.04,y+.04,span+.54,Z[low],Z[high]-Z[low]-.06)
+            lower_bank(q,routes,box,deck,panel,barrier,low,c,n,u,v,stop,run)
             # Guard the closed end only on the unstacked D-to-E flights.
             if u==s:
                 for x in [left,right]:
@@ -139,3 +132,96 @@ def sidelights(batches,register,sheer):
                 d.rod('iron',(hand*r,.038,-.042),(hand*r,.038,.042),.022,True)
                 d.rod('iron',(hand*r,.044,0),(hand*r,.096,0),.016,True)
             d.rod('iron',(-.073,.04,r),(.073,.04,r),.026,True)
+
+def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
+    # A shared stair axis does not mean the same number of lanes below E.
+    pitch=run+.055
+    Z=q.levels
+    aft=level=='N'
+    stack='Nhi' if aft else 'Efg' if u<0 else 'Ef' if c<0 else 'E'
+    lo,hi=sorted((u+(1.4 if u<0 else -1.4),stop))
+    L,R=(c-3.72,c+3.72) if aft else (c-2.53,c+1.49) if c>0 else (c-1.49,c+2.53)
+    for i,l in enumerate(stack):
+        z=Z[l]
+        h=(Z[stack[i-1]] if i else Z['V' if aft else 'U'])-z-.12
+        routes['areas'].append([l,lo+.24,hi-.24,L+.26,R-.26])
+        if i+1<len(stack):
+            lanes=1 if stack[i+1]=='g' else 2
+            centre=c if lanes==2 else c-pitch/2
+            span=run+(lanes-1)*pitch
+            left,right=centre-span/2,centre+span/2
+            a,b=sorted((u,v))
+            routes.setdefault('wells',[]).append([l,a,b,left,right])
+            deck(l,lo,a,L,R)
+            deck(l,b,hi,L,R)
+            deck(l,a,b,L,left)
+            deck(l,a,b,right,R)
+            for k in range(lanes):
+                routes['stairs'].append(['Third class',stack[i+1],l,left+run/2+k*pitch,v,u,run])
+        else:
+            deck(l,lo,hi,L,R)
+            barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
+        for x in [L,R]:panel(x,lo,hi,.08,z,h)
+        for s in [lo,hi]:
+            if c<0 and l=='E' and s==hi:
+                x=q.passage['centre']
+                for y,t in [(L,x-q.passage['width']/2),(x+q.passage['width']/2,R)]:
+                    panel((y+t)/2,s-.04,s+.04,t-y,z,h)
+                routes['areas'].append([l,hi-.31,hi+.1,x-1,x+1])
+            else:panel((L+R)/2,s-.04,s+.04,R-L,z,h)
+
+def second(q,routes,area,solid,box):
+    # Two independent switchback stacks below the library and aft entrance.
+    for aft in [False,True]:
+        entrance,turn,back,front,x,w=(183.18,184.7,187.15,179.65,-1.85,1.68) if aft else (161.5,159.5,157.9,165.9,1.85,1.64)
+        levels='Cjkln' if aft else 'Cjkl'
+        a,b=sorted((front,back))
+        for i,(high,low) in enumerate(zip(levels,levels[1:])):
+            mid='opqr'[i]
+            z=q.levels[low]
+            h=q.levels[high]-z
+            area(mid,*sorted((turn,back)), -2.7,2.7)
+            box('shell','deck',0,(turn+back)/2,q.levels[mid]-.12,5.8,abs(turn-back),.12)
+            routes['stairs'].extend([['Second class',low,mid,x,entrance,turn,w],
+                                     ['Second class',mid,high,-x,turn,entrance,w]])
+            area(low,a+.24,b-.24,-2.64,2.64)
+            box('shell','deck',0,(front+entrance)/2,z-.12,5.8,abs(front-entrance),.12)
+            routes['obstacles'].append([low,*sorted((entrance+(.21 if aft else -.21),back)),-2.92,2.92])
+            for side in [-1,1]:
+                X=side*2.9
+                box('shell','chalk',X,(a+b)/2,z,.22,b-a+.08,h)
+                for s in [entrance,turn]:
+                    box('shell','deck',side*.93,s,z,.082,.082,1.02)
+            for s in [front,back]:box('shell','chalk',0,s,z,5.96,.16,h)
+            # Return the ceiling over the turn to meet the enclosing bulkhead.
+            box('shell','deck',0,back,q.levels[high]-.14,6.02,.19,.14)
+            if low==levels[-1]:
+                box('shell','deck',0,(back+entrance)/2,z-.12,5.8,abs(back-entrance),.12)
+            # Below each half landing the opposing rails frame a central screen.
+            box('shell','chalk',0,(turn+entrance)/2,z,1.72,abs(turn-entrance),h)
+
+def passage(q,routes,area,solid,box):
+    cfg=q.passage
+    t,u=cfg['turns']
+    x,y=cfg['centre'],cfg['outer']
+    w=cfg['width']/2
+    z=q.levels['E']
+    h=q.levels['U']-z-.12
+    rows=[(q.lower['afterPair'][2],t,x-w,x+w),(t,t+2*w,y-w,x+w),
+          (t+2*w,u,y-w,y+w),(u,u+2*w,y-w,x+w),(u+2*w,cfg['end'],x-w,x+w)]
+    for i,(a,b,L,R) in enumerate(rows):
+        area('E',a,b,L,R)
+        for height in [z-.12,z+h]:
+            box('shell','deck',(L+R)/2,(a+b)/2,height,R-L,b-a,.12)
+        for X in [L,R]:
+            solid('E',a,b,X-.04,X+.04,h)
+            for k in range(int((b-a)/3.65)):
+                s=a+(k+.5)*3.65
+                box('shell','chalk',X,s,z,.19,.085,h)
+                box('shell','iron',X,s,z+.93,.26,.09,.06)
+                box('shell','deck',X,s,z+.95,.22,3.65,.056)
+        if i:
+            for j in [2,3]:
+                l,r=sorted([rows[i-1][j],rows[i][j]])
+                if l!=r:solid('E',a-.04,a+.04,l,r,h)
+    solid('E',b-.04,b+.04,L,R,h)

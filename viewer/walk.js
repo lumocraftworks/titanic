@@ -46,9 +46,12 @@ export const views=[
  ['Forward Grand · A Deck',0,-57.63,0,.16,'A'],
  ['Forward Grand · Boat Deck',1.6,-58.52,-.19,-.25,'T'],
  ['After Grand · A Deck',0,-135.65,0,-.19,'A'],
- ['Forward Grand · E Deck',0,-58.7,0,.06,'e']
+ ['Forward Grand · E Deck',0,-58.7,0,.06,'e'],
+ ['Working passage · port',-5.78,-17,aft,-.04,'E'],
+ ['Library · down to D',-1.85,-164.1,0,-.24,'C'],
+ ['Forward · F to G',5.1829,1.37,0,-.27,'f']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -71,10 +74,13 @@ export function floor(x,y,level='W'){
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)
  return base+q.levels.W*t
 }
-const names={E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
+const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G Deck · aft',
+ j:'Second class · D Deck',k:'Second class · E Deck',l:'Second class · F Deck',n:'Second class · G Deck',
+ o:'C–D landing',p:'D–E landing',q:'E–F landing',r:'F–G landing',E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='E'&&-y>=15.24)return 'E Deck · working passage'
  if('1234567'.includes(level))return 'Grand Staircase · half landing'
  if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:7.6,d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:6.7})[level])))
    return (-y<60?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
