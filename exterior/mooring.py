@@ -3,15 +3,16 @@ from math import sin,cos,tau,atan,hypot,ceil
 from fittings import Parts
 
 def mooring(batches,nav,deck,width,q):
-    def block(x,y,w,l):
-        nav['obstacles'].append(['W',-y-l,-y+l,x-w,x+w])
+    def block(x,y,w,l,level="W"):
+        nav['obstacles'].append([level,-y-l,-y+l,x-w,x+w])
     for sign in [-1,1]:
-        for kind,rows in [('Bitts',q.foreBitts),('Rollers',q.foreLeads)]:
+        for kind,rows,level in [('Bitts',q.foreBitts,'W'),('Rollers',q.foreLeads,'W'),
+                                ('Bitts',q.afterBitts,'P'),('Rollers',q.afterLeads,'P')]:
             for y,offset,n in rows:
                 slope=(width(-y-.3)-width(-y+.3))/.6 if offset else 0
                 a=atan(slope)
                 x=sign*(width(-y)-offset if offset else 3.32)
-                d=Parts(batches,kind,'bow',(x,-y,deck(x,-y,'B')),(sign*sin(a),-cos(a)))
+                d=Parts(batches,kind,'bow' if level=='W' else 'stern',(x,-y,deck(x,-y,'B')),(sign*sin(a),-cos(a)))
                 bitt=kind=='Bitts'
                 pitch=1.38 if bitt else 1.01
                 length=(n-1)*pitch+(.86 if bitt else .77)
@@ -19,7 +20,7 @@ def mooring(batches,nav,deck,width,q):
                 w=.41 if bitt else .335
                 d.box('iron',0,0,-.087,length,w*2,.201)
                 d.box('port',0,0,.114,length-.06,w*2-.05,.055,True)
-                block(x,y,abs(sin(a))*length/2+w,cos(a)*length/2+w*abs(sin(a)))
+                block(x,y,abs(sin(a))*length/2+w,cos(a)*length/2+w*abs(sin(a)),level)
                 for i in range(n):
                     t=pitch*(i-(n-1)/2)
                     profile=[(.11,r*1.2),(.23,r*1.2),(.28,r),(.84,r),(.87,r*1.16),(.96,r*1.16),(.98,r)]

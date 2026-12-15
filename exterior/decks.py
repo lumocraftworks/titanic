@@ -35,7 +35,11 @@ def generate(q,box,face,rings,rail,sec,width):
     box('shell','deck',0,218.33,2.30,2*deck_span,1.1,.12)
     for l,r in [(-deck_span,3.92),(4.78,deck_span)]:
         box('shell','deck',(l+r)/2,219.165,2.30,r-l,.57,.12)
-    for s,l,r in [(217.78,-deck_span,deck_span),(219.45,-deck_span,3.92),(219.45,4.78,deck_span)]:
+    area('D',216.42,217.78,-2.32,2.32)
+    box('shell','deck',0,217.1,2.30,4.64,1.36,.12)
+    for side in [-1,1]:
+        rail('stern',side*2.32,216.42,217.78,2.42)
+    for s,l,r in [(216.42,-2.32,2.32),(217.78,-deck_span,-2.32),(217.78,2.32,deck_span),(219.45,-deck_span,3.92),(219.45,4.78,deck_span)]:
         for h in [2.90,3.43]:box('shell','iron',(l+r)/2,s,h,r-l,.06,.06)
         for i in range(math.ceil((r-l)/1.55)):box('shell','chalk',l+i*1.55,s,2.42,.05,.05,1.02)
     for sign in [-1,1]:

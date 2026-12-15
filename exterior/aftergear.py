@@ -84,3 +84,37 @@ def aftergear(batches,nav,deck):
     pole.rod('deck',(0,0,.38),(0,-2.73,6.28),.083,n=12)
     pole.rod('iron',(0,-2.72,6.26),(0,-2.79,6.4),.116,True)
     block(0,228.29,.38,1.16)
+
+def docking(batches,nav,deck):
+    z=deck(0,217.6,'D')
+    d=Parts(batches,'Docking','stern',(0,217.6,z))
+    for side in [-1,1]:
+        x=side*1.81
+        d.rod('iron',(x,.59,-.035),(x,.59,.095),.218)
+        d.rod('chalk',(x,.59,.095),(x,.59,1.09),.114)
+        d.rod('deck',(x-.124,.59,1.173),(x+.124,.59,1.173),.264,n=24)
+        for k in [-1,1]:
+            X=x+k*.13
+            d.rod('chalk',(X,.59,1.173),(X+k*.02,.59,1.173),.213,True,24)
+            d.rod('iron',(X+k*.038,.59,1.173),(X+k*.038,.73,1.53),.019,True)
+            d.rod('deck',(X+k*.038,.73,1.53),(X+k*.116,.73,1.53),.033,True)
+        nav['obstacles'].append(['D',216.73,217.29,x-.215,x+.215])
+        # Bracing under the wings and the forward platform.
+        d.rod('iron',(side*10.03,-1.02,-.11),(side*8.62,-1.02,-2.41),.057)
+        d.rod('iron',(side*1.92,.72,-.12),(side*1.92,.72,-2.48),.06)
+    d.box('iron',0,0,-.03,.46,.41,.85)
+    d.rod('deck',(0,.34,.92),(0,-.33,.92),.108,n=16)
+    d.pipe('deck',[(.532*cos(i*tau/40),-.24,.92+.532*sin(i*tau/40)) for i in range(41)],.036,n=8)
+    for i in range(8):
+        a=i*tau/8
+        d.rod('deck',(0,-.24,.92),(.68*cos(a),-.24,.92+.68*sin(a)),.024)
+        d.rod('deck',(.575*cos(a),-.24,.92+.575*sin(a)),(.702*cos(a),-.24,.92+.702*sin(a)),.042,True)
+    # Kelvin compass and compensation spheres.
+    d.rod('deck',(0,.815,-.04),(0,.815,.94),.169,n=16)
+    d.rod('iron',(0,.815,.94),(0,.815,1.16),.224,n=20)
+    d.rod('chalk',(0,.815,1.16),(0,.815,1.18),.191,True,18)
+    d.rod('iron',(-.37,.815,1),(.37,.815,1),.033,True)
+    for sign in [-1,1]:
+        d.sweep('iron',[[(sign*.355+r*cos(k*tau/12),.815+r*sin(k*tau/12),1+h)
+                for k in range(12)] for h,r in [(-.101,.025),(-.071,.077),(0,.104),(.071,.077),(.101,.025)]],True)
+    nav['obstacles'].append(['D',216.53,217.97,-.7,.7])

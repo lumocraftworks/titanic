@@ -152,8 +152,9 @@ from ground_tackle import ground_tackle
 ground_tackle(batches,routes,deck_z,q,curve)
 from mooring import mooring
 mooring(batches,routes,deck_z,width,q)
-from aftergear import aftergear
+from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
+docking(batches,routes,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
 # below the superstructure. They are shallow geometric markers, not holes.
