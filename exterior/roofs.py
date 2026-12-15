@@ -1,0 +1,77 @@
+"""Boat Deck raised walks and standard compass. See docs/raised-decks.md."""
+def raised(q,routes,area,solid,box,face,rings):
+    Z=q.levels
+    def platform(level,a,b,l,r):
+        area(level,a,b,l,r)
+        routes['obstacles'].append(['T',a,b,l,r])
+        box('shell','chalk',(l+r)/2,(a+b)/2,Z['T']-.02,r-l,b-a,Z[level]-Z['T']-.06)
+        box('shell','deck',(l+r)/2,(a+b)/2,Z[level]-.08,r-l,b-a,.08)
+    # Break around no. 2 uptake and the gymnasium on starboard.
+    for bounds in q.lounge:platform('R',*bounds)
+    platform('S',*q.smoking)
+    # Rounded port reading-room projection and paired faceted lounge bays.
+    # The roof bridges the recess between the two bays. The house below does not.
+    for sign in (-1,1):
+        for outline in ([q.readingBay,q.loungeBays] if sign<0 else [q.loungeBays]):
+            start,end=outline[0][0],outline[-1][0]
+            area('R',start,end,*sorted([sign*8.65,sign*9.8]))
+            for (a,l),(b,r) in zip(outline,outline[1:]):
+                roofL,roofR=l,r
+                if outline is q.loungeBays:
+                    if start<a<end:roofL=9.8
+                    if start<b<end:roofR=9.8
+                def panel(mat,w,v,z,h):
+                    face('shell',mat,[(sign*w,a,z),(sign*v,b,z),(sign*v,b,z+h),(sign*w,a,z+h)][::-sign])
+                panel('chalk',l,r,Z['A'],2.9)
+                if max(l,r)>8.65:
+                    panel('glass',l+.025,r+.025,Z['A']+.87,1.41)
+                    routes['obstacles'].append(['A',a,b,*sorted([sign*8.65,sign*max(l,r)])])
+                panel('chalk',roofL,roofR,Z['T'],Z['R']-Z['T'])
+                panel('glass',roofL+.025,roofR+.025,Z['T']+.12,.33)
+                pts=[(sign*8.65,a,Z['R']),(sign*8.65,b,Z['R']),(sign*roofR,b,Z['R']),(sign*roofL,a,Z['R'])]
+                face('shell','deck',list(dict.fromkeys(pts))[::sign])
+                routes['obstacles'].append(['T',a,b,*sorted([sign*8.65,sign*max(roofL,roofR)])])
+                # Clip the walking area to the sloping outer edge.
+                if roofL!=roofR:
+                    routes.setdefault('edges',[]).append(['R',sign,a,b,roofL,roofR])
+    # The flat lounge roof continues across the center of both projections.
+    # Boiler casings and aft engine house rise through the walks.
+    for level,a,b,l,r in [
+        ('R',75.4,80.4,-3.3,0),('R',99.7,105.9,-3.15,3.15),
+        ('S',136.2,150.85,-3.1,3.1)]:
+        routes['obstacles'].append([level,a,b,l,r])
+    # Curved glazing is unresolved. Keep the two overhead lights low.
+    for level,a,b,r in [('R',94.35,99.05,1.88),('T',129.35,135.25,2.85)]:
+        solid(level,a,b,-r,r,.23)
+        box('shell','glass',0,(a+b)/2,Z[level]+.23,2*r-.12,b-a-.12,.15)
+        for i in range(7):
+            box('shell','chalk',0,a+(b-a)*i/6,Z[level]+.38,2*r,.065,.055)
+    # Four splayed legs beneath a railed compass stage. The aft gap
+    # admits its inclined approach from the dome end of the lounge roof.
+    u=q.compass
+    base,top=Z['R'],Z['Q']
+    area('Q',u-.88,u+.88,-.9,.9)
+    box('shell','deck',0,u,top-.12,1.8,1.76,.12)
+    routes['obstacles'].append(['R',u-2.22,u+.85,-2.2,2.2])
+    for side in (-1,1):
+        for direction in (-1,1):
+            x,s=side*2.07,u+direction*2.07
+            X,S=side*.78,u+direction*.76
+            routes['obstacles'].append(['R',min(s,S)-.08,max(s,S)+.08,min(x,X)-.08,max(x,X)+.08])
+            for dx,ds in [(.095,0),(0,.095)]:
+                face('shell','chalk',[(x-dx,s-ds,base),(x+dx,s+ds,base),(X+dx,S+ds,top),(X-dx,S-ds,top)])
+            box('shell','iron',X,S,top,.055,.055,1)
+        for h in [.5,1]:
+            box('shell','iron',side*.78,u,top+h,.055,1.56,.05)
+            box('shell','iron',0,u-.76,top+h,1.56,.055,.05)
+            box('shell','iron',side*.62,u+.76,top+h,.32,.055,.05)
+    rings('shell','buff',0,u-.38,[(top,.18,.18,0),(top+.85,.15,.15,0),(top+.93,.24,.24,0),(top+1.16,.23,.23,0)])
+    routes['obstacles'].append(['Q',u-.88,u-.15,-.25,.25])
+    routes['stairs'].append(['Compass','R','Q',0,u+2.7,u+.88,.9])
+    # Short transverse flights at the two aft corners of the lounge roof.
+    for sign in (-1,1):
+        routes['stairs'].append(['Lounge side','T','R',104.8,sign*9.55,sign*8.65,.82,'x'])
+        for name,a,b in [('Smoking room forward',135.3,136.2),('Smoking room aft',157.2,156.3)]:
+            routes['stairs'].append([name,'T','S',sign*4.85,a,b,.83])
+    routes['stairs'].extend([['Lounge port','T','R',-4.55,74.35,75.4,.84],
+                             ['Lounge starboard','T','R',6.65,87.2,88.1,.84]])

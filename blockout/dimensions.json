@@ -1,0 +1,15 @@
+{
+  "length": 38.1, "well_length": 15.24, "well_half_width": 13.1,
+  "width_factor": 1.0, "well_drop": 2.75, "bow_rise": 1.15, "crown": 0.22,
+  "stair_offset": 5.25, "stair_width": 1.1, "stair_run": 1.8, "steps": 13,
+  "hatches_y_width_length_height": {
+    "B.No1": [13.75, 4.23, 3.56, 0.85],
+    "C.No2": [-2.3, 6.2, 5.0, 0.85],
+    "C.Bunker": [-9.3, 6.2, 3.65, 0.85]
+  },
+  "capstans_y_offset": [[17.25, 3.8], [25.6, 2.45]],
+  "drum_radius": 0.45, "drum_height": 0.88,
+  "edge_height": 1.05, "aft_wall": 5.5,
+  "seated": 1.15, "standing": 1.65, "lens_mm": 22,
+  "bow_xy": [-0.65, 30.5], "well_xy": [6.8, -12.8]
+}

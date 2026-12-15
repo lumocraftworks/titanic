@@ -17,8 +17,12 @@ The milestone is complete when a visitor can start at seated eye height, stand, 
 
 ## Toolchain
 
-Blender LTS is the proposed authoring tool. Editable source scenes will be exported as glTF 2.0 binary files (GLB) for Three.js and WebGL 2. Blender's Python interface will support repeatable exports and validation. [Blender command-line documentation](https://docs.blender.org/manual/en/latest/advanced/command_line/index.html), [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).
+Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2.0 binary files (GLB) for Three.js and WebGL 2. Blender's Python interface will support repeatable exports and validation. [Blender command-line documentation](https://docs.blender.org/manual/en/latest/advanced/command_line/index.html), [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).
 
 The viewer will load nearby compartments by section so the browser can preserve close-up detail as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
 
-Current status is archival research and project standards. The model and viewer are pending.
+The [raised decks and aft entrance study](docs/raised-decks.md) adds walkable roofs, the compass platform, transverse stairs and the second aft entrance. Use **Viewpoints** to try the individual routes.
+
+The [hull and silhouette study](docs/form.md) compares the three sisters and records the limits of the hull estimates. Press **0**, then **Profile** and **Dry dock**, to inspect the whole hull.
+
+The [first-person exterior study](docs/walkthrough.md) extends from bow to stern. Open the [Blender scene](exterior/RaisedDecks.blend) or follow the walkthrough build instructions. See the [full-ship control measurements](docs/exterior.md) and [forecastle registration](docs/forecastle.md) before adopting any geometry. The [route register](docs/routes.md) explains the 1912 stair evidence, revised deck heights and remaining geometry estimates.

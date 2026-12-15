@@ -1,0 +1,19 @@
+import http from 'node:http'
+import fs from 'node:fs'
+import {sections} from './sections.js'
+const host=process.argv[2]||'127.0.0.1'
+const port=4176
+const files=['index.html','Exterior.html',...['shell',...Object.keys(sections)].map(n=>n+'.glb')]
+http.createServer((req,res)=>{
+ const path=req.url.split('?')[0]
+ const name=path==='/'?'index.html':path.slice(1)
+ if(!files.includes(name)||!['HEAD','GET'].includes(req.method)){
+   res.writeHead(404).end();return
+ }
+ const file='dist/form/'+name
+ if(!fs.existsSync(file)){res.writeHead(404).end();return}
+ res.writeHead(200,{'Content-Type':name.endsWith('.glb')?'model/gltf-binary':'text/html; charset=utf-8',
+   'Cache-Control':'no-cache','Content-Length':fs.statSync(file).size})
+ if(req.method==='HEAD')res.end()
+ else fs.createReadStream(file).pipe(res)
+}).listen(port,host,()=>console.log('Titanic at http://'+host+':'+port))

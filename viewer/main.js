@@ -1,0 +1,337 @@
+import {touchControls} from './touch.js'
+import * as T from 'three'
+import {stream} from './stream.js'
+import {q} from './walk.js'
+import {p,views,floor,zone,walk,clamp,mast,machinery,ladder,guidance,shortcuts} from './walk.js'
+const $=id=>document.getElementById(id)
+async function init(){
+ const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
+ const canvas=renderer.domElement
+ document.body.prepend(canvas)
+ renderer.shadowMap.enabled=true
+ renderer.shadowMap.type=T.PCFShadowMap
+ renderer.shadowMap.autoUpdate=false
+ renderer.shadowMap.needsUpdate=true
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(61,1,.035,3500)
+ camera.rotation.order='YXZ'
+ let scale=Math.min(devicePixelRatio,1.65)
+ function resize(){
+  renderer.setPixelRatio(scale)
+  renderer.setSize(innerWidth,innerHeight)
+  camera.aspect=innerWidth/innerHeight
+  camera.updateProjectionMatrix()
+ }
+ resize(); window.addEventListener('resize',resize)
+ scene.fog=new T.FogExp2(0xc5dde5,.0015)
+ const sky=new T.Mesh(new T.SphereGeometry(2350,48,32),new T.ShaderMaterial({
+ side:T.BackSide,depthWrite:false,
+ vertexShader:`varying vec3 ray;
+ void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec3 ray;
+ void main(){
+ vec3 d=normalize(ray);
+ float h=pow(clamp(d.y,0.,1.),.54);
+ vec3 c=mix(vec3(.86,.91,.9),vec3(.052,.295,.59),min(1.,h*1.4));
+ c+=vec3(.9,.71,.43)*pow(max(0.,dot(d,normalize(vec3(-.85,.74,.65)))),16.);
+ gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`}))
+ scene.add(sky)
+ const sea=new T.Mesh(new T.PlaneGeometry(4200,4200),new T.ShaderMaterial({
+ vertexShader:`varying vec3 pos;
+ void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}`,
+ fragmentShader:`varying vec3 pos;
+ float hash(vec2 a){return fract(sin(dot(mod(a,1000.),vec2(73.47,17.84)))*7821.33);}
+ float noise(vec2 a){vec2 u=fract(a);u=u*u*(3.-2.*u);vec2 b=floor(a);
+ return mix(mix(hash(b),hash(b+vec2(1,0)),u.x),mix(hash(b+vec2(0,1)),hash(b+vec2(1)),u.x),u.y);}
+ void main(){
+ vec3 d=normalize(pos-cameraPosition);float dist=distance(cameraPosition,pos);
+ vec2 q=pos.xz*vec2(.43,1.75);
+ float waves=.55*noise(q)+.3*noise(q*2.5)+.15*noise(q*7.);
+ vec3 c=mix(vec3(.012,.079,.13),vec3(.118,.38,.49),waves);
+ c+=vec3(.85,.89,.92)*smoothstep(.69,.88,waves)*exp(-dist*.006);
+ c=mix(c,vec3(.31,.54,.65),smoothstep(45.,770.,dist));
+ gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`}))
+ sea.rotation.x=-Math.PI/2;sea.position.y=q.water;scene.add(sea)
+ scene.add(new T.HemisphereLight(0xe0f0ff,0xb3a187,1.58))
+ const sun=new T.DirectionalLight(0xffebcf,2.22)
+ sun.position.set(-30,31,32);sun.target.position.z=-10
+ Object.assign(sun.shadow.camera,{left:-30,right:30,top:31,bottom:-31,near:.5,far:110})
+ sun.shadow.camera.updateProjectionMatrix()
+ sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00035
+ sun.castShadow=true;scene.add(sun,sun.target)
+ const manager=await stream(scene,renderer)
+ function add(geo,mat,x,y,z,parent=scene){
+  const obj=new T.Mesh(geo,mat)
+  obj.position.set(x,z,-y);obj.castShadow=obj.receiveShadow=true
+  parent.add(obj);return obj
+ }
+ const paint=color=>new T.MeshStandardMaterial({color,roughness:.85})
+ const iron=paint(0x3b5260),brass=paint(0xba7142),ivory=paint(0xeee6cf)
+ const [mx,my,mr]=mast
+
+ add(new T.CylinderGeometry(.59,.62,.42,24),iron,mx,my,.20)
+ add(new T.CylinderGeometry(1.04,.67,1.25,24),ivory,mx,my-1.05,12)
+ for(const [x,y,w,l,h] of machinery){
+   const z=floor(x,y)
+   add(new T.BoxGeometry(w,h*.6,l),iron,x,y,z+h*.26)
+   for(const s of [-1,1]){
+     add(new T.CylinderGeometry(h*.39,h*.39,w*.39,20),iron,x+s*w*.235,y,z+h*.61).rotation.z=Math.PI/2
+     add(new T.CylinderGeometry(h*.29,h*.29,.06,20),brass,x+s*w*.44,y,z+h*.61).rotation.z=Math.PI/2
+   }
+ }
+ // Simple rigging lines convey vertical scale, without prescribing attachment details.
+ for(const [x,y] of [[-9.9,2],[9.9,2],[0,35],[-9,-14],[9,-14]]){
+   const a=new T.Vector3(0,22,1.92-my),b=new T.Vector3(x,floor(x,y)+.9,-y)
+   const rope=add(new T.CylinderGeometry(.022,.022,a.distanceTo(b),6),iron,0,0,0)
+   rope.position.lerpVectors(a,b,.5)
+   rope.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize())
+ }
+ const people=new T.Group(); scene.add(people)
+ for(const [x,y] of [[-5.9,19],[6.6,7],[-7,-8],[9,-47],[-8,-109],[5,-204]]){
+   const z=floor(x,y,y< -199?"P":y< -20?"T":"W")
+   for(const side of [-1,1]){
+    add(new T.CapsuleGeometry(.09,.76,4,10),iron,x+side*.105,y,z+.47,people)
+    add(new T.CapsuleGeometry(.065,.5,4,10),ivory,x+side*.236,y,z+1.13,people)
+   }
+   add(new T.CylinderGeometry(.22,.165,.64,14),ivory,x,y,z+1.15,people)
+   add(new T.SphereGeometry(.135,16,12),ivory,x,y,z+1.605,people)
+ }
+ function figures(){
+   $('figures').textContent=(people.visible?'Hide':'Show')+' 1.74 m scale figures'
+   renderer.shadowMap.needsUpdate=true
+ }
+ figures()
+ $('figures').onclick=()=>{people.visible=!people.visible;figures()}
+ const pos={},keys=new Set()
+ let climb=null
+ let yaw,pitch,eye,standing,drag,locked=false,overview=false,range=208,shadowAt=-999
+ let start=performance.now(),frames=0,slow=0,fast=0,compact=false
+ function metrics(now){
+   frames++
+   if(now-start<1000)return
+   const ms=(now-start)/frames
+   frames=0;start=now
+   slow=ms>32?slow+1:0;fast=ms<19?fast+1:0
+   if(slow>=3||fast>=8){
+     const before=scale
+     scale=clamp(scale+(slow>=3?-.2:.1),.75,Math.min(devicePixelRatio,1.65))
+     if(before!==scale)resize()
+     compact=scale<1
+     slow=fast=0
+   }
+   const info=renderer.info
+   $('stats').textContent=[
+     Math.round(1000/ms)+' fps   '+ms.toFixed(1)+' ms   '+scale.toFixed(2)+'×',
+     info.render.calls+' draws   '+info.render.triangles.toLocaleString()+' triangles',
+     info.memory.geometries+' geometries   '+info.memory.textures+' textures',
+     (manager.bytes/1048576).toFixed(2)+' MiB processed   '+manager.unloaded+' evictions',
+     'Active · shell '+Array.from(manager.live.keys()).join(' '),
+     manager.pending.size?'Loading · '+Array.from(manager.pending.keys()).join(' '):''
+   ].filter(Boolean).join('\n')
+ }
+ $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
+ canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),20,370);e.preventDefault()}}
+ const dialog=()=>document.querySelector('dialog[open]')
+ function pose(up){
+   standing=up
+   $('stand').textContent=up?'Sit down':'Stand up'
+   $('pose').textContent=(up?'Standing · ':'Seated · ')+(up?p.standing:p.seated).toFixed(2)+' m'
+ }
+ const parallel=new T.OrthographicCamera(-1,1,1,-1,.01,3500)
+ let focus=96,elevation=0,profile=false
+ const angles={
+   Orbit:[.33,.20,180,96,0],
+   Profile:[0,0,168,96,8],
+   Bow:[1.02,.065,60,-15,-2],
+   Stern:[-1.05,.075,61,209,-3],
+   Bridge:[.84,.095,41,28,5],
+   Amidships:[-.36,.91,33,94,5],
+   Aft:[.25,.91,33,149,5],
+   Well:[-.55,.82,25,189,0]
+ }
+ function inspect(name){
+   profile=name==='Profile'
+   ;[yaw,pitch,range,focus,elevation]=angles[name]
+   for(const b of $('inspection').children){
+     if(b.id!=='dry')b.setAttribute('aria-pressed',String(b.textContent===name))
+   }
+ }
+ for(const name of Object.keys(angles)){
+   const b=document.createElement('button')
+   b.textContent=name
+   b.onclick=()=>inspect(name)
+   $('inspection').insertBefore(b,$('dry'))
+ }
+ function dry(enabled){
+   sea.visible=!enabled
+   $('dry').setAttribute('aria-pressed',String(enabled))
+ }
+ $('dry').onclick=()=>dry(sea.visible)
+ const touch=touchControls(canvas,look,k=>range=clamp(range*k,20,370),()=>overview)
+ function jump(i){
+   touch.reset()
+   const [name,x,y,a,b]=views[i]
+   climb=null;Object.assign(pos,{x,y,level:views[i][5]});yaw=a;pitch=b
+   overview=i===9
+   $('overview').textContent=overview?'Back aboard':'Whole ship'
+   $('heading').hidden=overview
+   $('inspection').hidden=!overview
+   dry(false)
+   if(overview)inspect('Orbit')
+   $('stand').hidden=overview
+   $('pad').hidden=overview
+   $('speed').hidden=overview
+   $('hint').hidden=i!==0
+   shadowAt=-999
+   pose(i>1)
+   if(overview)$('pose').textContent=document.body.classList.contains('touch')?'Drag to orbit · Pinch to zoom':'Drag to orbit · Scroll to zoom'
+   eye=standing?p.standing:p.seated
+   keys.clear();dialog()?.close()
+ }
+ views.forEach(([name],i)=>{
+   const button=document.createElement('button')
+   button.innerHTML='<kbd>'+shortcuts[i]+'</kbd>'+name
+   button.onclick=()=>jump(i)
+   $('list').append(button)
+ })
+ const params=new URLSearchParams(location.search)
+ const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view'))
+ const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase())
+ jump(initial?9:Math.max(0,startIndex))
+ if(initial){
+   inspect(initial)
+   dry(params.has('dry'))
+ }
+ $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
+ $('overview').onclick=()=>jump(overview?0:9)
+ $('views').onclick=()=>$('picker').showModal()
+ $('help').onclick=()=>$('guide').showModal()
+ $('resume').onclick=()=>$('guide').close()
+ document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentElement.close())
+ document.querySelectorAll('dialog').forEach(d=>d.onclose=()=>document.activeElement?.blur())
+ function look(dx,dy){yaw+=dx;pitch=clamp(pitch-dy,-1.44,1.44)}
+ canvas.onpointerdown=e=>{
+   if(!locked&&e.pointerType!=='touch'){drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)}
+   $('hint').hidden=true;document.activeElement?.blur()
+ }
+ canvas.onpointermove=e=>{
+   if(e.pointerType==='touch')return
+   if(locked)look(e.movementX*.0022,e.movementY*.0022)
+   else if(drag){
+     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+     if(dx||dy)drag.moved=true
+     look(dx*.004,dy*.004);drag.x=e.clientX;drag.y=e.clientY
+   }
+ }
+ canvas.onpointerup=e=>{
+   if(e.pointerType==='touch')return
+   if(drag&&!drag.moved&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
+   drag=null
+ }
+ document.onpointerlockchange=()=>{
+   locked=document.pointerLockElement===canvas
+   $('dot').hidden=!locked;keys.clear()
+ }
+ window.onblur=()=>{keys.clear();drag=null}
+ function useLadder(){
+   const to=!overview&&!climb&&ladder(pos)
+   if(to){touch.reset();pose(true);climb={from:{...pos},to,t:0}}
+ }
+ $('climb').onclick=useLadder
+ const speeds=[1,3,6]
+ let pace=0
+ $('speed').onclick=()=>{
+   pace=(pace+1)%speeds.length
+   $('speed').textContent='Speed '+speeds[pace]+'×'
+   $('speed').blur()
+ }
+ window.onkeyup=e=>keys.delete(e.code)
+ window.onkeydown=e=>{
+   if(dialog()||e.ctrlKey||e.metaKey||e.altKey)return
+   if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
+   if(e.repeat)return
+   keys.add(e.code)
+   if(e.code==='Space'&&!overview)pose(!standing)
+   if(e.code==='KeyP')$('monitor').click()
+   if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
+   if(e.code==='KeyR')jump(0)
+   if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
+   if(e.code==='KeyE')useLadder()
+   if(e.code==='KeyF')$('figures').click()
+   if(e.code==='KeyH')document.querySelector('.hud').toggleAttribute('hidden')
+   $('hint').hidden=true
+ }
+ const held=code=>Number(keys.has(code))
+ $('notice').hidden=true
+ let last=performance.now()
+ function frame(now){
+   const dt=Math.min(.1,(now-last)/1000);last=now
+   if(dialog()){keys.clear();touch.reset()}
+   look((held('ArrowRight')-held('ArrowLeft'))*dt*1.6,(held('ArrowDown')-held('ArrowUp'))*dt*1.1)
+   const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
+   const detail=overview&&focus!==96
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact)
+   $('notice').hidden=ready
+   if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
+   if(!climb&&!overview&&ready&&(f||s)){
+     if(!standing)pose(true)
+     const boost=held('ShiftLeft')||held('ShiftRight')
+     walk(pos,f,s,yaw,dt,boost?6:speeds[pace])
+   }
+   eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
+   if(overview){
+     pitch=clamp(pitch,sea.visible?0:-1.43,1.45)
+     camera.position.set(range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
+     camera.lookAt(0,elevation,focus)
+
+   }else{
+   if(climb){
+     const {from,to}=climb
+     climb.t=Math.min(1,climb.t+dt/3)
+     const t=climb.t,up=from.level==='A'
+     const mix=(a,b,t)=>a+(b-a)*t
+     const u=up?clamp((t-.84)/.16,0,1):clamp(t/.16,0,1)
+     const v=up?clamp(t/.84,0,1):clamp((t-.16)/.84,0,1)
+     camera.position.set(mix(from.x,to.x,t),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
+     if(t===1){Object.assign(pos,to);climb=null}
+   }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
+   camera.rotation.set(pitch,-yaw,0,'YXZ')
+   }
+   const at=overview?96:-pos.y
+   if(Math.abs(at-shadowAt)>12){
+     shadowAt=at
+     const span=overview?160:36
+     sun.target.position.set(0,0,at);sun.position.set(-30,31,at+42)
+     Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span,far:overview?240:120})
+     sun.shadow.camera.updateProjectionMatrix()
+     renderer.shadowMap.needsUpdate=true
+   }
+   const place=overview?'Whole ship':zone(pos.x,pos.y,pos.level)
+   const canClimb=!overview&&!climb&&!!ladder(pos)
+   $('climb').hidden=!canClimb
+   const mobile=document.body.classList.contains('touch')
+   const tip=overview||climb||mobile&&canClimb?'':guidance(pos).replace('press E',mobile?'tap Climb':'press E')
+   if($('tip').textContent!==tip)$('tip').textContent=tip
+   $('tip').hidden=!tip||!$('hint').hidden
+   if($('zone').textContent!==place)$('zone').textContent=place
+   const dir=['FWD','STBD','AFT','PORT'][(Math.round(yaw/(Math.PI/2))%4+4)%4]
+   if($('direction').textContent!==dir)$('direction').textContent=dir
+   $('needle').style.transform='rotate('+(-yaw)+'rad)'
+   if(overview&&profile){
+     const w=range*.89*Math.max(1,camera.aspect/3.6)
+     Object.assign(parallel,{left:-w,right:w,top:w/camera.aspect,bottom:-w/camera.aspect})
+     parallel.position.copy(camera.position).sub(new T.Vector3(0,elevation,focus)).setLength(260)
+     parallel.position.add(new T.Vector3(0,elevation,focus))
+     parallel.quaternion.copy(camera.quaternion)
+     parallel.updateProjectionMatrix()
+     renderer.render(scene,parallel)
+   }else renderer.render(scene,camera)
+   metrics(now)
+   requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+init().catch(e=>{console.error(e);$('notice').textContent='Unable to load the deck. Open this file in a WebGL 2 browser with graphics acceleration enabled.'})

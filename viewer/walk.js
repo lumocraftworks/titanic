@@ -1,0 +1,172 @@
+import p from '../dist/form/layout.json' with {type:'json'}
+import q from '../exterior/controls.json' with {type:'json'}
+import nav from '../dist/form/routes.json' with {type:'json'}
+export {p,q,nav}
+const aft=Math.PI
+export const views=[
+ ['Bow · looking aft',...p.bow_xy,aft+.035,-.135,'W'],
+ ['Stem · open ocean',0,32.5,0,-.16,'W'],
+ ['Starboard stairs',p.stair_offset,3,aft,-.52,'W'],
+ ['Forward well · to B',-4.05,-9.1,aft,.16,'W'],
+ ['Port stairs',-p.stair_offset,-6,0,.28,'W'],
+ ['Boat Deck · facing aft',8.9,-34,aft,-.10,'T'],
+ ['A Deck · promenade',11.6,-36,aft,-.08,'A'],
+ ['Aft well · to poop',6.85,-191,aft,.12,'C'],
+ ['Poop deck · stern',0,-211,aft,-.10,'P'],
+ ['Whole ship',0,0,0,0,'W'],
+ ['Midships · to Boat Deck',6.12,-110.6,0,.22,'A'],
+ ['Forward crew stairs · B',-10.18,-20,aft,.26,'B'],
+ ['Second class · down to B',-1.85,-163.25,0,-.45,'T'],
+ ['Vertical crew ladder · A',9.35,-170.22,0,.32,'A'],
+ ['Aft B · down to well',10.8,-180,aft,-.38,'B'],
+ ['Docking bridge',4.35,-222.65,0,.25,'P'],
+ ['Lounge roof · port steps',-4.55,-72.5,aft,-.10,'T'],
+ ['Compass platform · stair',0,-94,0,.56,'R'],
+ ['Smoking room roof · aft steps',4.85,-159,0,-.12,'T'],
+ ['Stewards · from A Deck',-5.85,-117.45,Math.PI/2,.15,'A'],
+ ['Aft entrance · B to C',1.85,-182.0,aft,-.66,'B'],
+ ['Aft entrance · C to B',-1.85,-181.5,aft,.18,'C'],
+ ['Lounge roof · side steps',10.95,-104.8,-Math.PI/2,-.14,'T']
+]
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X']
+export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
+const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
+const profile=[[-p.well_length,p.well_half_width],...stations]
+function interp(rows,t){
+ const j=clamp(rows.findIndex(([a])=>a>=t),1,rows.length-1)
+ const [a,b]=rows[j-1],[c,d]=rows[j]
+ return b+(d-b)*(t-a)/(c-a)
+}
+export function sheer(s){return interp(q.sheer,clamp(s,-38.1,q.widths.at(-1)[0]))}
+const stairLane=x=>Math.abs(Math.abs(x)-o)<w/2
+export function floor(x,y,level='W'){
+ const s=-y,base=sheer(s)-q.camber*(2*x/q.beam)**2
+ if(typeof level==='number'){
+   const [,lo,hi,,u,end,,cross]=nav.stairs[level]
+   const fraction=clamp(((cross?x:s)-u)/(end-u),0,1)
+   const h=(1-fraction)*q.levels[lo]+fraction*q.levels[hi]
+   return base+h
+ }
+ if(level!=='W')return base+q.levels[level]
+ const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)
+ return base+q.levels.W*t
+}
+const names={I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
+ H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
+export function zone(x,y,level='W'){
+ if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
+}
+export const machinery=[[0,10.15,2.7,1.5,1.03],[0,1.55,3.5,1.35,.95],
+ ...[-1,1].map(side=>[side*1.4,21.4,1.22,2.4,1.15])]
+export const mast=[0,3.55,.48]
+const boxes=[...machinery]
+for(const [key,[y,b,l]] of Object.entries(p.hatches_y_width_length_height)){
+ const end=key.startsWith('C')?Math.min(0,y+l/2):y+l/2
+ boxes.push([0,(y-l/2+end)/2,b+.05,end-y+l/2])
+}
+const rounds=[mast]
+for(const [y,x] of p.capstans_y_offset)for(const s of [-1,1])rounds.push([s*x,y,p.drum_radius])
+// Deck identity is independent of height or viewpoint. Only crossing a stair
+// mouth from its approach side can change level.
+const pad=.21
+function inside(x,s,[,a,b,l,h],gap){
+ return s>a-gap&&s<b+gap&&x>l-gap&&x<h+gap
+}
+function usable(x,s,level){
+ if(level==='W'){
+   const a=Math.abs(x),d=Math.abs(a-o)
+   if(s>15.24||s<=-p.length+.5||a+.42>interp(profile,-s))return false
+   if(Math.abs(s)<.26&&d>w/2-.26)return false
+   if(s>=-.26&&s<=r+.26&&Math.abs(d-w/2)<.26)return false
+   if(boxes.some(([X,Y,B,L])=>Math.abs(x-X)<B/2+.26&&Math.abs(-s-Y)<L/2+.26)
+     || rounds.some(([X,Y,R])=>Math.hypot(x-X,-s-Y)<R+.26))return false
+ }else{
+   if(!nav.areas.some(row=>row[0]===level&&inside(x,s,row,.0001)))return false
+   if(level==='R'&&nav.edges.some(([deck,side,a,b,l,r])=>
+     level===deck&&s>=a&&s<=b&&side*x>l+(r-l)*(s-a)/(b-a)))return false
+   if((level==='P'||level==='C')&&Math.abs(x)+.43>interp(q.widths,s))return false
+   if(level==='P'&&[215.65,223.9].some((u,i)=>Math.hypot(Math.abs(x)-(i?4.12:6.48),s-u)<.78))return false
+   if(['A','B','C'].includes(level)&&Math.hypot(x,s-q.mainmast)<.95)return false
+   if(level==='C'&&nav.returns.some(([side,a,b,l,r])=>s>=a&&s<=b&&side*x>=3&&side*x<l+(r-l)*(s-a)/(b-a)+pad))return false
+   if(level==='A'&&s>165.4&&Math.abs(x)>10.5)return false
+ }
+ return !nav.obstacles.some(row=>row[0]===level&&inside(x,s,row,pad))
+}
+export function clear(x,y,level='W'){
+ const s=-y
+ if(typeof level==='number'){
+   const [,,,X,a,b,width,cross]=nav.stairs[level]
+   const along=cross?x:s
+   return Math.abs((cross?s:x)-X)<=width/2-pad&&along>=Math.min(a,b)&&along<=Math.max(a,b)
+ }
+ if(!usable(x,s,level))return false
+ return !nav.stairs.some(([,lo,hi,X,u,v,width,cross])=>{
+   const along=cross?x:s
+   return (level===lo||level===hi)&&Math.abs((cross?s:x)-X)<width/2+.055&&along>Math.min(u,v)&&along<Math.max(u,v)
+ })
+}
+function step(pos,x,s){
+ const level=pos.level??'W'
+ let next=level
+ if(typeof level==='number'){
+   const [,lo,hi,,u,v,,cross]=nav.stairs[level]
+   const t=((cross?x:s)-u)/(v-u)
+   if(t<=0)next=lo
+   if(t>=1)next=hi
+ }else{
+   for(const [i,[,lo,hi,X,u,v,width,cross]] of nav.stairs.entries()){
+     if(Math.abs((cross?s:x)-X)>width/2-pad||!([lo,hi].includes(level)))continue
+     const [a,b]=level===lo?[u,v]:[v,u]
+     const current=cross?pos.x:-pos.y,along=cross?x:s
+     if((current-a)*(b-a)<=0&&(along-a)*(b-a)>0){next=i;break}
+   }
+ }
+ if(clear(x,-s,next))Object.assign(pos,{x,y:-s,level:next})
+}
+export function move(pos,dx,dy){
+ const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.035))
+ for(let i=0;i<n;i++){
+   step(pos,pos.x+dx/n,-pos.y)
+   step(pos,pos.x,-pos.y-dy/n)
+ }
+}
+// Limit each advance so a fast frame slows as soon as a stair begins.
+export function walk(pos,forward,right,yaw,seconds,multiplier){
+ const norm=Math.max(1,Math.hypot(forward,right))
+ const dx=(Math.sin(yaw)*forward+Math.cos(yaw)*right)/norm
+ const dy=(Math.cos(yaw)*forward-Math.sin(yaw)*right)/norm
+ const slices=Math.max(1,Math.ceil(seconds*1.4*multiplier/.035))
+ for(let i=0;i<slices;i++){
+   const stairs=typeof pos.level==='number'||zone(pos.x,pos.y,pos.level)==='Stairs'
+   const speed=stairs?.62*Math.min(multiplier,2):1.4*multiplier
+   const step=seconds*speed/slices
+   move(pos,dx*step,dy*step)
+ }
+}
+export function ladder(pos){
+ const [x,s]=q.ladder
+ const top=pos.level==='T'
+ if(!top&&pos.level!=='A')return
+ if(Math.abs(Math.abs(pos.x)-x)>.48||Math.abs(-pos.y-s-(top?-.48:.6))>.72)return
+ return {x:Math.sign(pos.x)*x,y:-(s+(top?.62:-.6)),level:top?'A':'T'}
+}
+export function guidance(pos){
+ const s=-pos.y,a=Math.abs(pos.x)
+ if(pos.level==='I')return 'Cross to the other flight and turn forward'
+ if(pos.level==='C'&&s<183.3)return 'Aft entrance · side doors lead to the covered promenade'
+ if(pos.level==='R')return 'Compass stair · approach from aft between the skylight and platform'
+ if(pos.level==='Q')return 'Compass platform · descend facing aft'
+ if(pos.level==='S')return 'Steps at both ends, either side of the centreline'
+ if(ladder(pos))return 'E · Climb crew ladder '+(pos.level==='T'?'down':'up')
+ if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
+ if(pos.level==='B'&&s<26)return 'Crew stairs · turn outboard, then walk aft beside the cabins'
+ if(pos.level==='A'&&s<27.35)return 'Forward landing · aft to Boat Deck, forward to B'
+ if(pos.level==='A'&&s>165)return 'Crew ladders at the aft edge of the Boat Deck · approach and press E'
+ if(pos.level==='T'&&s>155&&s<165)return 'Second class · enter from either side to descend to B'
+ if(['H','J','K'].includes(pos.level))return 'Turn around the lift · no exit to A Deck'
+ if(pos.level==='B'&&s>155)return 'Follow the side promenades aft to the well stairs'
+ if(pos.level==='P'&&s>212)return 'Docking bridge · stair on the starboard side, facing forward'
+ if(pos.level==='C')return 'Poop deck · walk aft between the cranes and hatches'
+ return ''
+}

@@ -1,0 +1,73 @@
+import {check,results} from './check-mesh.mjs'
+import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
+import assert from 'node:assert/strict'
+for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
+function trace(path,level){
+ const pos={x:path[0][0],y:-path[0][1],level}
+ for(const [x,s,expected] of path){
+  const dx=x-pos.x,dy=-s-pos.y
+  const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.027))
+  for(let i=0;i<n;i++){
+   const h=floor(pos.x,pos.y,pos.level)
+   move(pos,dx/n,dy/n)
+   check(pos)
+   const rise=Math.abs(floor(pos.x,pos.y,pos.level)-h)
+   assert(rise<.095,'Sudden level change '+JSON.stringify({pos,rise}))
+  }
+  assert(Math.hypot(pos.x-x,pos.y+s)<.001&&pos.level===expected,JSON.stringify({pos,x,s,expected}))
+ }
+}
+for(const [name,lo,hi,x,u,v,,cross] of nav.stairs){
+ const d=Math.sign(v-u)*.32
+ const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,u-d,lo],[x,v+d,hi]]
+ trace(path,lo);trace(path.reverse(),hi)
+}
+for(const side of [-1,1]){
+ const x=side*10.18
+ const path=[[-4.05,9,'W'],[-4.05,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,200,'P'],[0,200,'P'],[0,229,'P']]
+ trace(path,'W');trace(path.reverse(),'P')
+ const promenade=[[x,24.55,'A'],[side*11.9,24.55,'A'],[side*11.9,109.7,'A'],[side*6.12,109.7,'A'],[side*6.12,106.45,'T']]
+ trace(promenade,'A');trace(promenade.reverse(),'T')
+ const climb=ladder({x:side*9.35,y:-170.2,level:'A'})
+ assert.equal(climb.level,'T')
+ assert.equal(ladder(climb).level,'A')
+ assert(!clear(side*4.05,-14.45,'B'))
+ assert(!clear(side*9.4,-180,'A'))
+}
+function roundTrip(path){
+ trace(path,path[0][2])
+ trace([...path].reverse(),path.at(-1)[2])
+}
+for(const sign of [-1,1]){
+ roundTrip([[sign*10.8,191,'C'],[sign*10.8,181.2,'B'],[1.85,181.2,'B'],
+            [1.85,185.43,'I'],[-1.85,185.43,'I'],[-1.85,181.72,'C'],
+            [sign*11.95,181.72,'C'],[sign*11.95,191,'C']])
+}
+roundTrip([[-11.7,117.45,'A'],[8.9,117.45,'T']])
+roundTrip([[-4.55,72,'T'],[-4.55,93.98,'R'],[0,93.98,'R'],[0,91.37,'Q']])
+for(const sign of [-1,1]){
+ roundTrip([[sign*11,104.8,'T'],[sign*5,104.8,'R'],[sign*5,93.98,'R'],[0,93.98,'R']])
+ roundTrip([[sign*4.85,133,'T'],[sign*4.85,145,'S'],[sign*4.85,159,'T']])
+}
+roundTrip([[6.65,85,'T'],[6.65,93.98,'R'],[0,93.98,'R']])
+assert(!clear(0,-91,'T')&&!clear(7,-140,'T')&&!clear(0,-117.45,'T'))
+// Sample the true side projections and ensure a level cannot change through the fascia.
+roundTrip([[-5,83.8,'R'],[-9.42,83.8,'R']])
+assert(!clear(-9.42,-81.35,'R')&&!clear(9,-83.8,'R'))
+for(const sign of [-1,1]){
+ roundTrip([[sign*5,96,'R'],[sign*9.48,96,'R']])
+ assert(!clear(sign*9.48,-91,'R'))
+ roundTrip([[sign*p.stair_offset,-3,'W'],[sign*p.stair_offset,5,'W']])
+ const edge={x:sign*11,y:-96,level:'T'}
+ move(edge,-sign*6,0)
+ assert(Math.abs(edge.x)>9.8&&edge.level==='T')
+ const landing=ladder({x:sign*9.35,y:-170.2,level:'A'})
+ check(landing)
+ check(ladder(landing))
+}
+for(const level of ['B','A','T','C','P']){
+ const center=floor(0,-50,level)
+ assert(Math.abs(center-floor(q.beam/2,-50,level)-.0762)<1e-6)
+}
+console.log('All flights, both side routes and promenade connections passed')
+results()

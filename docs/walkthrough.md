@@ -1,0 +1,77 @@
+# Walk the exterior
+
+Use the same-network server for on-demand downloading. The generated `dist/form/Exterior.html` also works directly in a WebGL 2 browser. The offline file contains all seven assets, so it saves graphics memory by loading nearby meshes but cannot reduce the initial download.
+
+| Control | Action |
+| --- | --- |
+| Click, Esc | Capture or release the mouse. Drag and arrow keys also work. |
+| WASD, Space | Walk, sit or stand. Walking automatically stands you up. |
+| 1, 2 | Seated at the bow, looking aft or out to sea |
+| 3, 4, 5 | Starboard stair top, forward well, port stair foot |
+| 6, 7, M | Boat Deck, A Deck promenade, midship stair foot |
+| 8, 9 | Aft well and stern |
+| B, M | Forward crew stairs from B and midship stairs from A |
+| L, E | Visit the starboard aft ladder, then climb up or down |
+| N, V, G | Second-class entrance, aft B stairs and docking bridge approach |
+| U, X, Y | Port and side steps to the lounge roof, aft steps to the smoking room roof |
+| C, J | Compass platform approach and stewards’ stair on A |
+| K, I | Aft entrance from B and C respectively |
+| 0 | Whole ship. Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
+| P, F, H, R | Performance, scale figures, hide controls, return to bow |
+
+## Touch controls
+
+On a phone or tablet, drag the lower-left thumbstick to walk. Push farther to move faster and release to stop. Tap **Speed** beside the sit/stand button to cycle through 1×, 3× and 6×. Hold Shift on a keyboard for a temporary 6× boost. Stairs are capped at twice their normal pace. Swipe elsewhere to look around, even while walking. Tap **Viewpoints** and choose **Starboard stairs** to try walking straight down to the forward well. At a vertical ladder tap **Climb**. In **Whole ship**, drag to orbit and pinch to zoom. Tap **Back aboard** to return to the bow.
+
+Run `node viewer/test-touch.mjs` for Chromium touch emulation or append the LAN URL to test the served build.
+
+## New upper and aft routes
+
+Select **Viewpoints** on touch devices or append `?start=c` to the URL to face the compass stair. Substitute any viewpoint shortcut for c. For an overhead inspection use `?view=amidships`, `?view=aft` or `?view=well`. See [the new routes](raised-decks.md) for the after entrance loop and plan references.
+
+## Suggested walk
+
+Start with 0 for orientation and 1 to sit down. Stand and walk aft through the centre gap between the two winches. Turn toward starboard (left when facing aft) before the second pair of orange drums. Pass outboard of the drums, then follow the hatch side to the end rail opening. Press 3 for a direct start at the stair top. Hold W to reach the well.
+
+From the forward well look aft and find the **single stair on port**, to your right. Press 4 to line up with it and walk up to B. Turn outboard along the front of the house and then aft around the corner. Both side passages have two flights with an A Deck landing between them. Press B to start at the port flight. On the landing, turn outboard through the doorway to enter A Deck or continue straight to the Boat Deck.
+
+On A Deck, M faces one of the inclined stairs just aft of midships. The pair at the far aft end are vertical ladders. L places you at one of them. Press E to climb. The crew stair enclosure and ladders are open for inspection. This does not represent unrestricted passenger access.
+
+To reach the stern, follow the outboard promenade past the lounge roof, then pass inboard of the after boats and enter the second-class house from either side. Press N for the top flight. Walk forward down the port flight, cross behind the lift, and descend aft on the starboard flight. At A height turn around the lift and repeat. **There is no exit to the A promenade from this staircase.** At B Deck exit sideways. Take the outer promenade aft past the smoke room. V faces the stair down to the well. Step inboard between the crane and hatch, then take the stairs up to the poop. Press 8 for this approach. G faces the starboard stair up to the docking bridge.
+
+See [the route register](routes.md) for evidence and limitations. Only the parts of the second-class stair necessary for the exterior walk have been modeled. The viewer uses 1.15 m and 1.65 m eye heights, 1.4 m/s default walking speed and a smoothed ramp over each flight. Press H to hide the display.
+
+## Rebuild on the Mini
+
+Use Blender 4.5 LTS and Node 25 with npm. The [blockout](../blockout/README.md) stays independent. If its settings change, rebuild it first. Run from the repository root. Save manual edits separately because the Blender command overwrites the generated exterior.
+
+```sh
+npm ci
+/Applications/Blender.app/Contents/MacOS/Blender -b blockout/forecastle.blend --python-exit-code 1 -P exterior/build.py
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:4176/ locally. For a trusted LAN pass the Mini's private interface address to `npm start -- <address>`. Anyone who can reach that address can load the viewer and GLBs until the server stops. Only the HTML builds and seven named GLBs are served. No archival scans are included. The previous bow-only build remains a separate local artifact.
+
+Run `npx playwright install chromium` once. Run `npm test` offline and `npm test -- http://127.0.0.1:4176/` for the local server. Use the appropriate interface address for LAN testing. The movement tests walk the Boat Deck route on both sides and branch onto A Deck to check the amidships connections. Browser tests walk the starboard flight, check viewpoints and controls, verify the overview releases detail groups and check network requests on return. They do not constitute a real-time end-to-end walk on the Air.
+
+## How the browser loads geometry
+
+The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with at most three live detail groups and two in-flight loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit and Profile use just the common model and procedural objects. Close inspection views load nearby sections.
+
+The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 04 test record
+
+Blender 4.5.17 saved and reopened RaisedDecks.blend. All seven GLBs passed validation. The route checks covered 28 generated flights in both directions, the two original forecastle flights and ladder endpoints. There were 7,851 floor and headroom probes. The browser reached all seven new destinations and passed the touch walking and ladder tests in Chromium emulation.
+
+### Study 03 test record
+
+See [hull evidence and checks](form.md). Blender saved and reopened Form.blend, seven GLBs passed validation, and the browser inspection tests passed offline and over LAN. Both route directions and 5,719 headroom and floor checks passed. Port 4176 serves this build.
+
+### Study 02 test record
+
+Blender 4.5.17 on the M4 Pro Mini saved and reopened Routes.blend. All seven GLBs passed Khronos validation with zero warnings and errors. The test walked both sides via shared movement code, exercised both directions of each generated stair and cast 5,719 sample rays against the exported meshes. Additional checks cover the original bow stairs and blocked routes. A LAN browser run on Chromium 160 with SwiftShader reached both ends, the midship stairs, ladder, aft well, docking bridge and first second-class turn. The entire return staircase was checked with scripted movement and mesh probes. The tests measure model consistency, not historical certainty or hardware performance on the Air.
+
+Codex generated the viewer, source scripts, test code and trial geometry. No textures or lighting were developed in this revision.

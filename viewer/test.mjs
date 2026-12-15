@@ -1,0 +1,104 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+import {clear,views,move,walk,p,zone,floor} from './walk.js'
+import './check-routes.mjs'
+for(const speed of [1,3,6]){
+ const deck={x:11.6,y:-36,level:'A'}
+ const blocked={x:0,y:18,level:'W'}
+ const stairs={x:p.stair_offset,y:-.2,level:'W'}
+ for(let i=0;i<10;i++)walk(deck,1,0,Math.PI,.1,speed)
+ for(let i=0;i<60;i++)walk(blocked,1,0,Math.PI,.1,speed)
+ walk(stairs,1,0,Math.PI,.1,speed)
+ assert(Math.abs(deck.y+36+1.4*speed)<.001)
+ assert(blocked.y>15.5&&blocked.y<16)
+ assert(Math.abs(stairs.y+.2+.062*Math.min(speed,2))<.001)
+}
+for(const sign of [-1,1]){
+ const pos={x:sign*p.stair_offset,y:3}
+ move(pos,0,-4);assert.equal(zone(pos.x,pos.y),'Stairs')
+ move(pos,sign*2,0);assert(Math.abs(pos.x-sign*p.stair_offset)<.31)
+ move(pos,0,-4);assert.equal(zone(pos.x,pos.y),'Forward well')
+ move(pos,0,8);assert.equal(zone(pos.x,pos.y),'Forecastle')
+ move(pos,sign*30,0);assert(Math.abs(pos.x)<12)
+}
+const center={x:0,y:18}
+move(center,0,-8);assert(center.y>15.5)
+assert(floor(0,-5)<-2.74)
+// Follow a continuous route from the bow, around the windlass, to C Deck.
+const route={x:p.bow_xy[0],y:p.bow_xy[1]}
+for(const [x,y] of [[0,28],[0,19],[p.stair_offset,19],[p.stair_offset,-6]]){
+ move(route,x-route.x,y-route.y)
+ assert(Math.hypot(route.x-x,route.y-y)<.001)
+}
+assert.equal(zone(route.x,route.y),'Forward well')
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+ const page=await browser.newPage({viewport:{width:1200,height:750}})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',m=>{if(m.type()==='error'){console.log(m.text());errors.push(m.text())}})
+ const files=[]
+ page.on('request',r=>{if(r.url().endsWith('.glb'))files.push(r.url().split('/').pop())})
+ await page.goto(process.argv[2]||pathToFileURL('dist/form/Exterior.html').href)
+ await page.locator('#notice').waitFor({state:'hidden',timeout:12000})
+ await page.waitForTimeout(650)
+ await page.screenshot({path:'output/start.png'})
+ await page.keyboard.press('Space')
+ assert.match(await page.locator('#pose').innerText(),/standing/i)
+ await page.click('#views');await page.getByRole('button',{name:/Starboard stairs/}).click()
+ await page.screenshot({path:'output/stairs.png'})
+ await page.keyboard.down('w')
+ await page.locator('#zone',{hasText:'Stairs'}).waitFor({timeout:18000})
+ await page.locator('#zone',{hasText:'Forward well'}).waitFor({timeout:18000})
+ await page.keyboard.up('w')
+ await page.keyboard.press('4')
+ await page.waitForTimeout(450)
+ await page.screenshot({path:'output/well.png'})
+ await page.click('#help')
+ await page.click('#figures')
+ await page.click('#resume')
+ await page.mouse.move(600,350)
+ await page.mouse.down()
+ await page.mouse.move(720,375,{steps:4})
+ await page.mouse.up()
+ await page.keyboard.press('2')
+ await page.waitForTimeout(350)
+ await page.screenshot({path:'output/ocean.png'})
+ await page.keyboard.press('r')
+ assert.match(await page.locator('#pose').innerText(),/seated/i)
+ for(const [key,goal] of [['4','B Deck'],['b','Boat Deck'],['m','Boat Deck'],['n','Second class · turn'],['v','Aft well'],['8','Poop deck'],['g','Docking bridge']]){
+   await page.keyboard.press(key)
+   await page.waitForTimeout(500)
+   await page.screenshot({path:'output/approach-'+key+'.png'})
+   await page.keyboard.down('w')
+   await page.locator('#zone').filter({hasText:goal}).waitFor({timeout:35000})
+   await page.keyboard.up('w')
+   console.log('Reached',goal,'from',key)
+ }
+ await page.keyboard.press('l')
+ await page.keyboard.press('e')
+ await page.locator('#zone').filter({hasText:'Boat Deck'}).waitFor({timeout:16000})
+ await page.keyboard.press('p')
+ for(const i of [6,7,'m',8,9,0,1]){
+   await page.keyboard.press(String(i))
+   await page.waitForTimeout(1550)
+   await page.locator('#notice').waitFor({state:'hidden',timeout:9000})
+   console.log(i,await page.locator('#zone').innerText(),await page.locator('#stats').textContent())
+   if(i===0){
+     await page.waitForFunction(()=>document.querySelector('#stats').textContent.trim().endsWith('Active · shell'))
+     await page.keyboard.press('h')
+     await page.screenshot({path:'output/ship.png'})
+     await page.keyboard.press('h')
+   }
+   await page.screenshot({path:'output/v'+i+'.png'})
+ }
+ if(process.argv[2]){
+   assert(files.includes('amidships.glb')&&files.includes('shell.glb')&&files.includes('stern.glb'))
+   assert(files.filter(f=>f==='bow.glb').length>=2)
+   assert(!files.slice(0,2).includes('stern.glb'))
+ }
+ console.log(files)
+ assert.deepEqual(errors,[])
+ console.log('Passed',browser.version())
+}finally{await browser.close()}

@@ -24,7 +24,7 @@ These records identify drawings to look for in public collections. The catalogue
 | ID | Source | What it can help establish | Access and use |
 | --- | --- | --- | --- |
 | HNW-INDEX | National Museums NI, Harland & Wolff ship plans inventory | Finds builder drawings by accession number and distinguishes Titanic, shared designs, and other configurations. | Public inventory. High-resolution scans are available on request and may incur fees. Scan terms pending. [Archive access](https://www.nationalmuseumsni.org/collections/hw-archive), [inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf). |
-| HNW-LINES | HOYFM.2010.73.12, lines plan | Candidate for hull section geometry. Confirm yard number, revision and applicability before adopting offsets. | Catalogued. Drawing scan needed. [Inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf#page=1). |
+| HNW-LINES | HOYFM.2010.73.12, lines plan | Olympic 400, 15 November 1926 redraw with revised propellers. Use for class comparison pending independent checks against Titanic 401. | Catalogued. Drawing scan needed. See [catalogue notes on page 6](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf#page=6). [Inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf#page=1). |
 | HNW-STRUCTURE | HOYFM.2010.73.2, .3 and .4 | Midship section, framing plan and general arrangement to compare with the lines plan. Confirm the ship and drawing revision for each. | Catalogued. Drawing scans needed. [Inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf#page=1). |
 | HNW-BOW | HOYFM.2010.73.154 and the earlier sheet HOYFM.2010.73.68 cited in its catalogue notes | The forecastle watertight hatch detail and its preceding design. Check which revision was fitted. | Catalogue lead. Request both scans and verify date and revision. [Inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf#page=9). |
 | HNW-RIG | HOYFM.2010.73.190 and HOYFM.2010.73.53 | Titanic rigging sheet and shared Olympic/Titanic working sheet. Candidate references for rigging and upper silhouette. | Catalogued. Verify date and revisions from scans. [Inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf#page=4). |
@@ -45,3 +45,34 @@ Keep registration dimensions, a builder's design dimensions, and overall hull di
 4. Locate finished-ship photographs that show the same area from more than one direction and record what each actually shows. Use Olympic references where the connection to Titanic is documented or the inference is explicit.
 
 For each measurement, record the source ID, page or sheet, revision, frame or grid location, raw value and unit, converted value, measurement method, and unresolved discrepancies. Record whether the value is dimensioned or scaled from an image. Keep a catalogue description at lead status until the underlying drawing has been inspected.
+
+## Full exterior study 01
+
+[Registration, measurements and unresolved geometry](exterior.md) records the NARA profile frame controls, C Deck widths, B and C breaks, A and Boat Deck interpretation, funnel and mast locations, and disagreements with BOT-1912. [Bow detail](forecastle.md) retains the local two-axis calibration and plate comparison.
+
+| ID | Public source and location | Status and reuse |
+| --- | --- | --- |
+| LOA-NMH | [Navesink Maritime Heritage Association, RMS Titanic](https://navesinkmaritime.org/page-1228203), principal dimensions | Secondary. 882 ft 9 in overall. Factual measurement only, link to page. |
+| LOA-AL | [Atlantic Liners, Titanic](https://atlanticliners.com/white_star_home/titanic_home/), length overall | Secondary cross-check, same value. Common underlying source possible. No illustrations copied. |
+| JENSEN-2023 | [Olaf Jensen, S.S. Titanic hull lines, 1:48](https://www.36ft-dream.com/plans/osp_401_hull_lines_0.2.pdf), sheet 1 | Secondary lead. Public indexed preview only. Direct TLS verification failed. No dimensions adopted or artwork redistributed. Copyright Olaf Jensen. |
+
+## Exterior study 02 · deck routes
+
+[Route register](routes.md) maps the individual stair symbols and disagreements to modeled spans, with vertical datums and limitations. The new primary controls come from the issued report and the public court exhibit. Research copies stay in research-local.
+
+| ID | Sheet, passage or image | Use and terms |
+| --- | --- | --- |
+| BOT-LEVELS | [1912 inquiry, description](https://titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php), principal dimensions and D–F waterline table. See also [US printing](https://www.govinfo.gov/content/pkg/SERIALSET-06179_00_00-019-0933-0000/pdf/SERIALSET-06179_00_00-019-0933-0000.pdf#page=11), pp. 11 and 17 | Numeric controls and stair descriptions. Use original measurements, link to the transcription. |
+| NARA-ROUTES | NARA-DECKS exhibit 14, p. 2. Boat, promenade A, bridge B, shelter C and upper profile. Multiple stair symbols and aft platform. | Same source and reuse record as NARA-DECKS. Observations recorded in metres, no scan embedded. |
+| READ-CREW | Bob Read, [Answering the Objections to Inboard Sliding Doors in Titanic’s Forward A Deck Crew Stairway Enclosure](https://titanic-cad-plans.website/wp-content/uploads/2025/03/Crew-Stairway-article.pdf), figs. 1 and 2 and pp. 7–8. The reproduced plan bears a February 1912 annotation. | Secondary argument about doors. Use the plan and elevation to compare enclosure and stair directions. Fitted door mechanics remain unresolved. Link only. |
+| READ-LADDERS | Bob Read, [Iron Ladders to Titanic’s Poop Deck](https://rms-titanic.fr/otb/glossaire/titanic_ladder.pdf), figs. 1–5 and 6–8, undated PDF | Aft A ladder comparison and limits on extrapolating from Olympic. This does not establish a second usable route under the removable stairs on Titanic. Link only. |
+| PERIOD-A | [Günter Bäbler collection A Deck sheet](https://titanicverein.ch/wp-content/uploads/2012/12/planadeck.pdf), aft outline and first-class promenade, 1910–12 group | Individual vessel and revision unverified. Secondary comparison for footprint only. Link only. |
+
+
+## Hull and sisters
+
+The [study 03 register](form.md) links the three comparative lines sheets, Harland & Wolff launch and trial photographs, departure views, disputed dry dock identification, Britannic breadth change, funnel measurements and historical displacement references. It records which observations affected geometry and which may apply only to a sister.
+
+## Raised walks and aft entrance
+
+The [study 04 register](raised-decks.md) compares NARA-ROUTES and BOT-LEVELS across the profile and four deck plans. The [1911 Shipbuilder hull description](https://www.encyclopedia-titanica.org/building-of-the-hulls.html) supplies the three-inch camber. [True Course, figure 6](https://www.encyclopedia-titanica.org/true-course.html) gives a secondary check on compass position. See the register for adopted estimates and conflicting earlier geometry.

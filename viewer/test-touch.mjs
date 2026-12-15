@@ -1,0 +1,52 @@
+import {chromium} from 'playwright'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+ const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto(process.argv[2]||pathToFileURL('dist/form/Exterior.html').href)
+ const el=s=>page.locator('#'+s)
+ const ready=()=>el('notice').waitFor({state:'hidden'})
+ await ready()
+ const session=await page.context().newCDPSession(page)
+ const touch=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints})
+ const choose=async name=>{
+   await el('views').tap()
+   await page.getByRole('button',{name}).tap()
+   await ready()
+ }
+ for(const speed of [3,6]){
+   await el('speed').tap()
+   assert.equal(await el('speed').innerText(),'Speed '+speed+'×')
+ }
+ await choose(/Starboard stairs/)
+ const pad=await el('pad').boundingBox()
+ const point={id:1,x:pad.x+pad.width/2,y:pad.y+pad.height/2}
+ await touch('touchStart',point)
+ const forward={...point,y:point.y-44}
+ await touch('touchMove',forward)
+ await touch('touchStart',forward,{id:2,x:280,y:360})
+ await touch('touchMove',forward,{id:2,x:280,y:410})
+ await page.locator('#zone',{hasText:'Forward well'}).waitFor({timeout:25000})
+ await touch('touchEnd')
+ console.log('Walked down starboard stairs')
+ await page.setViewportSize({width:844,height:390})
+ await choose(/Vertical crew ladder/)
+ await el('climb').tap()
+ await page.locator('#zone',{hasText:'Boat Deck'}).waitFor({timeout:16000})
+ console.log('Climbed to Boat Deck')
+ await el('overview').tap()
+ assert.equal(await el('pad').isVisible(),false)
+ assert.equal(await el('speed').isVisible(),false)
+ await touch('touchStart',{id:1,x:300,y:205},{id:2,x:500,y:205})
+ await touch('touchMove',{id:1,x:180,y:205},{id:2,x:620,y:205})
+ await touch('touchEnd')
+ await el('overview').tap()
+ await el('pad').waitFor()
+ await el('speed').tap()
+ assert.equal(await el('speed').innerText(),'Speed 1×')
+ assert.deepEqual(errors,[])
+ console.log('Touch controls passed')
+}finally{await browser.close()}

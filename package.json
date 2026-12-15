@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.66.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node viewer/build.mjs",
+    "start": "node viewer/serve.mjs",
+    "test": "node viewer/test.mjs"
+  }
+}

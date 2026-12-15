@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RMS Titanic · Deck walk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#123248;color:#fffaf0;font:15px system-ui;overflow:hidden}
+canvas,.hud{position:fixed;inset:0}
+canvas{cursor:grab;touch-action:none}
+.hud{pointer-events:none;background:linear-gradient(#06233880,transparent 24%,transparent 73%,#051d2e9c)}
+header,footer{position:absolute;left:3vw;right:3vw;display:flex;align-items:center;gap:12px}
+header{top:4vh}footer{bottom:4vh}
+.brand{font:normal 32px Georgia,serif;letter-spacing:.3px;text-shadow:0 2px 8px #0d243655}
+small{display:block;font:bold 10px system-ui;letter-spacing:2.5px;text-transform:uppercase;margin-top:6px}
+button,dialog,.hint{border:1px solid #ffffff45;color:inherit;background:#0c283be8;box-shadow:0 4px 18px #00112320;backdrop-filter:blur(12px)}
+button{pointer-events:auto;cursor:pointer;border-radius:30px;padding:12px 18px;font:600 14px system-ui}
+button:hover,button:focus-visible{background:#23495c;outline:1px solid #efce94}
+.right{margin-left:auto}
+.hint{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);padding:13px 20px;border-radius:30px;white-space:nowrap;font-size:13px}
+kbd{font:600 13px system-ui;color:#ffe0aa;margin-right:6px}
+i{font-style:normal;opacity:.45;margin:0 13px}
+#zone{font:25px Georgia}#pose{color:#ffdfac;letter-spacing:1.6px}
+#heading{text-align:center;font:600 12px system-ui;letter-spacing:2px;margin-right:10px}
+#needle{display:block;font:26px Georgia;line-height:30px;color:#ffdfac}
+dialog{border-radius:20px;padding:26px;width:min(395px,94vw);max-height:90vh;overflow:auto}
+dialog::backdrop{background:#051b2d55}
+h2{font:28px Georgia;margin:3px 0 19px}
+dialog button{display:block;width:100%;text-align:left;margin-top:8px;border-radius:10px}
+.close{float:right;width:auto;margin:0;padding:4px 10px;font-size:18px}
+p{line-height:1.6;color:#dee8ec;font-size:14px}
+#stats{position:absolute;left:3vw;top:16vh;background:#092335de;border-radius:12px;padding:12px 18px;line-height:1.65;white-space:pre-wrap} #notice{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#0c283be8;border-radius:12px;padding:12px 20px;text-align:center}
+#dot{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;box-shadow:0 0 3px #111;background:white}
+@media(max-width:930px){.hint{bottom:16vh}.brand{font-size:24px}button{padding:10px}.hud small{font-size:9px;letter-spacing:1px}}
+@media(max-width:570px){#heading,#monitor,.hint{display:none}header{gap:6px}.brand{font-size:21px}}
+#inspection:not([hidden]){position:absolute;top:14vh;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:95%}
+#inspection button{padding:8px 14px}
+#inspection [aria-pressed=true]{background:#ffdfac;color:#102633}
+#pad,#climb,.touchOnly,.touch .keyboard,.touch #hint{display:none}
+.touch .touchOnly{display:block}
+.touch #pad:not([hidden]){
+ position:absolute;left:max(5vw,env(safe-area-inset-left));bottom:max(5vh,env(safe-area-inset-bottom));
+ display:grid;place-items:center;width:clamp(106px,22vmin,142px);aspect-ratio:1;
+ border-radius:50%;border:2px solid #ffffff94;background:#102d4280;box-shadow:inset 0 0 24px #00172870;
+ pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#pad span{width:38%;aspect-ratio:1;background:#fff3daeb;border-radius:50%;box-shadow:0 2px 10px #00172888}
+.touch #climb:not([hidden]){display:block;position:absolute;right:4vw;bottom:calc(5vh + 56px);background:#ffdfac;color:#102633}
+.touch footer{justify-content:flex-end;bottom:5vh;right:4vw}
+.touch footer>div{position:absolute;bottom:0;right:0;text-align:right;max-width:53vw}
+.touch footer:has(#stand:not([hidden]))>div{bottom:60px}
+.touch .hud:has(#climb:not([hidden])) footer>div{bottom:114px}
+.touch #zone{font-size:19px}
+.touch #tip{bottom:auto;top:20vh;white-space:normal;width:max-content;max-width:68vw}
+.touch #inspection{top:max(72px,14vh)}
+.touch button{min-height:44px;touch-action:manipulation}
+.touch #monitor,.touch #heading{display:none}
+.touch header{justify-content:space-between}
+@media(max-width:600px){
+ .touch .brand{display:none}
+ .touch header{gap:3px}
+ .touch header button{padding:8px;font-size:13px}
+}
+#speed{white-space:nowrap}
+.touch footer{gap:6px}
+.touch #speed,.touch #stand{font-size:13px;padding:10px}
+@media(max-width:350px){.touch #speed,.touch #stand{padding:6px;font-size:12px}}
+@media(min-width:931px) and (max-width:1200px){.hint{bottom:15vh}}
+</style>
+<body>
+<div class="hud">
+<header><div class="brand">RMS Titanic<small>April 1912 · Deck routes</small></div>
+<div class="right" id="heading"><span id="needle">↑</span><span id="direction">AFT</span></div>
+<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views">Viewpoints ▾</button><button id="help">Controls</button></header>
+<nav id="inspection" hidden aria-label="Exterior views"><button id="dry">Dry dock</button></nav><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
+<div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
+<button id="climb" hidden>Climb</button>
+<footer><div><div id="zone">Forecastle</div><small id="pose"></small></div>
+<button class="right" id="speed" title="Cycle walking speed · 1×, 3×, 6×">Speed 1×</button>
+<button id="stand">Stand up</button></footer>
+<div class="hint" id="tip" hidden></div><div class="hint" id="hint"><kbd>Click</kbd> Look around<i>·</i><kbd>W A S D</kbd> Walk<i>·</i><kbd>Space</kbd> Stand</div>
+</div>
+<dialog id="picker"><button class="close" aria-label="Close">×</button><h2>Viewpoints</h2><div id="list"></div>
+<p class="touchOnly">Choose Starboard stairs and push the thumbstick forward to walk down. At the vertical crew ladder, tap Climb.</p><p class="keyboard">4, B, M, N and V face a staircase. Hold W to try each flight. Use L then E for a crew ladder.</p></dialog>
+<dialog id="guide"><button class="close" aria-label="Close">×</button><h2>Explore the decks</h2>
+<p class="touchOnly">Drag the lower-left stick to walk. Release to stop. Tap Speed to cycle through 1×, 3× and 6×. Swipe elsewhere to look around. Walk straight onto stairs. Tap Climb beside a ladder. In Whole ship, drag to orbit and pinch to zoom.</p>
+<p class="keyboard"><kbd>Click</kbd> Capture mouse &nbsp; <kbd>Esc</kbd> Release<br>Drag or use the arrow keys to look around.<br>
+<kbd>W A S D</kbd> Walk &nbsp; <kbd>Shift</kbd> Hold for 6×<br> <kbd>Space</kbd> Sit or stand<br><kbd>0–9</kbd> Change viewpoint &nbsp; <kbd>R</kbd> Return to bow<br><kbd>0</kbd> Orbit ship &nbsp; <kbd>P</kbd> Performance<br><kbd>F</kbd> Scale figures &nbsp; <kbd>H</kbd> Hide or show display</p>
+<p>Choose the lounge or smoking room steps to walk on the raised roofs. The compass platform and stewards’ stair are open for crew route inspection.</p>
+<p>Fast travel slows on stairs. Walking stands you up. Take the port stair from the forward well. <span class="keyboard">Use E near the aft vertical ladders.</span> The second-class stairs pass A Deck without an exit.</p>
+<p>Orange drums and dark machinery mark approximate footprints. Stair runs and landings are estimates. Crew access is open for inspection.</p>
+<button id="figures"></button><button id="resume">Back to the deck</button></dialog>
+<script>/*bundle*/</script>
+</body></html>
