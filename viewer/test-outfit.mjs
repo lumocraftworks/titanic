@@ -32,7 +32,7 @@ try{
  for(const name of process.argv.slice(2)){
    if(name.length===1){
      await key(name)
-     const label=({'[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)
+     const label=({';':'PromD',"'":'AftD','`':'ForeD','[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)
      await save(label+'-standing')
      await key('Space')
      await save(label+'-seated')

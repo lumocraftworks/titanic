@@ -72,7 +72,7 @@ try{
  await page.screenshot({path:'output/ocean.png'})
  await page.keyboard.press('r')
  assert.match(await page.locator('#pose').innerText(),/seated/i)
- for(const [key,goal] of [['[','D Deck · forward landing'],[']','D Deck · after landing'],['.','Library stair · turn'],['4','B Deck'],['b','Boat Deck'],['m','Boat Deck'],['n','Second class · turn'],['v','Aft well'],['8','Poop deck'],['g','Docking bridge']]){
+ for(const [key,goal] of [[';','E Deck · forward landing'],["'",'E Deck · after landing'],['[','D Deck · forward landing'],[']','D Deck · after landing'],['.','Library stair · turn'],['4','B Deck'],['b','Boat Deck'],['m','Boat Deck'],['n','Second class · turn'],['v','Aft well'],['8','Poop deck'],['g','Docking bridge']]){
    await page.keyboard.press(key)
    await page.waitForTimeout(500)
    await page.screenshot({path:'output/approach-'+key+'.png'})

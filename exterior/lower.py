@@ -1,0 +1,141 @@
+"""D promenade, after entrance and E landing envelopes. Stations aft in metres."""
+
+from fittings import Parts
+from joinery import door
+
+def lower(q,routes,box):
+    Z=q.levels
+    fore=q.wellStairs['fore']
+    aft=q.wellStairs['aft']
+    cfg=q.lower
+    _,step,foot,start=fore['stations']
+    rear,top,bottom,end=aft['stations']
+    s,t,last=cfg['afterPair']
+    run=fore['width']
+    pitch=run+.055
+    banks=[('E','U',fore['banks'][1][0],2,step,foot,start),
+           ('N','V',0,4,top,bottom,end)]
+    for side in [-1,1]:
+        banks.append(('E','U',side*cfg['offset'],2,s,t,last))
+    def panel(x,a,b,w,z,h,m='chalk'):
+        box('shell',m,x,(a+b)/2,z,w,b-a,h)
+    def barrier(level,l,r,a,b):
+        routes['obstacles'].append([level,a,b,l,r])
+    def deck(level,a,b,l,r):
+        if r-l>.001:panel((l+r)/2,a,b,r-l,Z[level]-.115,.115,'deck')
+    def bulk(level,x,a,b,w):
+        panel(x,a,b,w,Z[level],Z['C']-Z[level]-.02)
+        barrier(level,x-w/2,x+w/2,a,b)
+    # Clip each D floor strip to its actual openings. Side passages remain
+    # usable around the stacked flights. Keep both halves of a bank separate.
+    for level,edges in [('U',[(start,8.65),(0,8.65),(0,9.94),(6,9.94),
+                              (6,11.22),(last,11.22)]),
+                        ('V',[(rear,aft['room']/2),(end,aft['room']/2)])]:
+        holes=[]
+        for low,high,c,n,u,v,stop in banks:
+            if level!=high:continue
+            a,b=sorted((u,v))
+            span=run+(n-1)*pitch
+            left,right=c-span/2,c+span/2
+            for i in range(n):
+                x=left+run/2+i*pitch
+                routes['stairs'].append(['Third class to E',low,high,x,v,u,run])
+                holes.append((a,b,x-run/2,x+run/2))
+            # E is limited to the approach, landing and enclosing walls.
+            lo,hi=sorted((u,stop))
+            routes['areas'].append([low,lo+.28,hi-.28,left+.02,right-.02])
+            deck(low,lo,hi,left-.27,right+.27)
+            for x in [left-.23,right+.23]:
+                panel(x,lo,hi,.085,Z[low],Z[high]-Z[low]-.06)
+            for y in [lo,hi]:
+                panel(c,y-.04,y+.04,span+.54,Z[low],Z[high]-Z[low]-.06)
+            # Guard the closed end only on the unstacked D-to-E flights.
+            if u==s:
+                for x in [left,right]:
+                    for station in [u,(u+v)/2,v]:
+                        panel(x,station-.025,station+.025,.05,Z[high]-.025,1.047,'iron')
+                    for h in [.48,.96]:
+                        panel(x,u,v,.046,Z[high]+h,.046,'iron')
+                for h in [.48,.96]:panel(c,v-.023,v+.023,span,Z[high]+h,.046,'iron')
+            for x in [left,right]:
+                barrier(high,x-.045,x+.045,a,b)
+        for (a,w),(b,W) in zip(edges,edges[1:]):
+            if a==b:
+                for sign in [-1,1]:bulk(level,sign*(w+W)/2,a-.04,a+.04,W-w)
+                continue
+            routes['areas'].append([level,a+.28*(a==edges[0][0]),b-.28*(b==edges[-1][0]),.29-w,w-.29])
+            cuts=sorted({a,b}|{k for hole in holes for k in hole[:2] if a<k<b})
+            for i,j in zip(cuts,cuts[1:]):
+                l=-w
+                for x,y in sorted((x,y) for A,B,x,y in holes if A<(i+j)/2<B)+[(w,w)]:
+                    deck(level,i,j,l,x)
+                    l=y
+            if level=='U':
+                for sign in [-1,1]:bulk(level,sign*w,a,b,.085)
+        if level=='U':
+            for u,w in [edges[0],edges[-1]]:bulk(level,0,u-.04,u+.04,2*w)
+    # Port pair stops on D. Enclose its underside and keep the crew trunk separate.
+    c=fore['banks'][0][0]
+    half=run+.0275
+    barrier('U',c-half,c+half,foot+.22,step)
+    # Close the sides beneath the port stair without filling its headroom.
+    for side in [-1,1]:
+        for i in range(16):
+            a,b=[foot+(step-foot)*j/16 for j in (i,i+1)]
+            panel(c+side*half,a,b,.052,Z['U'],(i+.5)*(Z['L']-Z['U'])/16)
+    bulk('U',0,start,-2.05,5.52)
+    # Close the soffit around the two independently cut C stair wells.
+    room=fore['room']/2
+    x=fore['banks'][1][0]
+    for l,r in [(-8.65,-x-room),(-x+room,x-room),(x+room,8.65)]:
+        deck('L',start,0,l,r)
+    for i in [1,2]:
+        u=q.hatchStations[i]
+        half=(16.5 if i==1 else 12)*.3048/2
+        bulk('U',0,u-half,u+half,20*.3048)
+    # Transverse deck beams and longitudinal side stringers below the well.
+    for i in range(9):
+        u=.47+i*1.8288
+        w=9.94 if u<6 else 11.22
+        for side in [-1,1]:
+            x=side*(w+3.048)/2
+            for z,h,l in [(-.36,.21,.033),(-.38,.024,.128)]:
+                box('well','chalk',x,u,Z['C']+z,w-3.048,l,h)
+
+def finish(q,batches,deck):
+    # Coaming posts, cargo trunk protectors and frame angles.
+    for i in [1,2]:
+        a=q.hatchStations[i]
+        b=(16.5 if i==1 else 12)*.3048/2
+        for side in [-1,1]:
+            for t in [-1,1]:
+                x=side*3.048
+                d=Parts(batches,'HoldCorner','well',(x,a+t*b,deck(x,a+t*b,'U')))
+                d.box('iron',side*.014,-t*.11,0,.044,.25,2.57,True)
+                d.box('iron',-side*.11,-t*.014,0,.25,.044,2.57,True)
+    for side in [-1,1]:
+        for u in [1.37,3.2,5.03,6.86,8.69,10.52,12.35,14.18]:
+            x=side*(9.87 if u<6 else 11.15)
+            d=Parts(batches,'ShelterFrames','well',(x,u,deck(x,u,'U')))
+            d.box('chalk',0,0,0,.14,.067,2.59,True)
+            d.girder('chalk',(0,0,1.97),(-side*.64,0,2.55),.085,.12,True)
+        x=side*3.5
+        door(Parts(batches,'AfterAccess','stern',(x,199.02,deck(x,199.02,'V')),(-1,0)),.84,2.04)
+
+def sidelights(batches,register,sheer):
+    # Reuse each side's individual exterior light centres. The linings sit
+    # inboard of the shell. These are closed ports, with fixed glazing.
+    for side,key in [(1,'starboard'),(-1,'port')]:
+        for s,z,diameter in register[key]['ports']:
+            if not (-6.46<s<15.24 and -5.48<z<-2.74):continue
+            w=8.65 if s<0 else 9.94 if s<6 else 11.22
+            region='bow' if s<0 else 'well'
+            origin=(side*(w-.0425),s,sheer(s)+z)
+            d=Parts(batches,'ShelterLights',region,origin,(0,-side))
+            r=diameter/2
+            for material,a,b,R in [('iron',-.01,.026,r+.03),('port',.025,.072,r),('glass',.071,.076,r-.035)]:
+                d.rod(material,(0,a,0),(0,b,0),R,True,20)
+            for hand in [-1,1]:
+                d.rod('iron',(hand*r,.038,-.042),(hand*r,.038,.042),.022,True)
+                d.rod('iron',(hand*r,.044,0),(hand*r,.096,0),.016,True)
+            d.rod('iron',(-.073,.04,r),(.073,.04,r),.026,True)

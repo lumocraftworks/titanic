@@ -37,9 +37,12 @@ export const views=[
  ['Forward well · down to D',-q.wellStairs.fore.doorX,-3.4,0,-.14,'W'],
  ['Under poop · down to D',1.9113,-200.4,aft,-.34,'C'],
  ['After well · third-class entrance',q.wellStairs.aft.doorX,-194.4,aft,-.10,'C'],
- ['Library stair · C to B',1.85,-165.1,0,.08,'C']
+ ['Library stair · C to B',1.85,-165.1,0,.08,'C'],
+ ['D promenade · aft to E',5.7029,-.82,aft,-.1,'U'],
+ ['D Deck · under poop to E',1.9113,-201.6,aft,-.25,'V'],
+ ['D Deck · forward to E',5.1829,1,0,-.29,'U']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -62,10 +65,11 @@ export function floor(x,y,level='W'){
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)
  return base+q.levels.W*t
 }
-const names={L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
+const names={E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&-y>198.96)return 'Third class · under poop'
  if(level==='C'&&-y<166&&Math.abs(x)<8.85)return 'Second class · library entrance'
  if(level==='C'&&-y<182.82&&Math.abs(x)>7.25)return 'C Deck · covered promenade'
@@ -180,7 +184,9 @@ export function ladder(pos){
 }
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
- if(['U','V'].includes(pos.level))return 'D Deck landing · return upstairs to the well'
+ if(['E','N'].includes(pos.level))return 'E Deck landing · return upstairs to D'
+ if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
+ if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
  if(pos.level==='C'&&s>198.96)return 'Third class · aft down to D, forward to the well'
  if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'

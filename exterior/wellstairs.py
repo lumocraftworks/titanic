@@ -36,8 +36,6 @@ def entrances(q,routes,box,width):
                 if Y>X:
                     box('shell','deck',(X+Y)/2,(a+b)/2,levels[level]-.11,Y-X,abs(a-b),.11)
             routes['areas'].append([high,*sorted([s,step]),l+.27,r-.27])
-            routes['areas'].append([low,*sorted([foot,limit-.3*d]),l+.27,r-.27])
-            slab(low,s,limit,l,r)
             slab(high,s,step,l,r)
             slab(high,step,foot,l,center-span/2)
             slab(high,step,foot,center+span/2,r)
@@ -48,10 +46,10 @@ def entrances(q,routes,box,width):
                 if i:
                     slab(high,step,foot,x-tread/2-.055,x-tread/2)
             for x in [l,r]:
-                box('shell','chalk',x,(s+limit)/2,floor,.09,abs(limit-s),-floor)
-            box('shell','chalk',center,limit,floor,r-l,.096,-floor)
-            box('shell','chalk',center,s,floor,r-l,.096,z-floor)
-            # The model ends at the foot landing. No invented onward exit.
+                base=floor if end=='aft' else z
+                box('shell','chalk',x,(s+limit)/2,base,.09,abs(limit-s),-base)
+            box('shell','chalk',center,limit,base,r-l,.096,-base)
+            if end=='aft':box('shell','chalk',center,s,floor,r-l,.096,z-floor)
             for x in [center-span/2,center+span/2]:
                 for h in [.5,1.0]:
                     box('shell','iron',x,(step+foot)/2,z+h,.045,abs(foot-step),.043)
@@ -59,6 +57,9 @@ def entrances(q,routes,box,width):
                     box('shell','iron',x,u,z,.055,.055,1.02)
             for h in [.5,1.0]:
                 box('shell','iron',center,foot,z+h,span,.045,.043)
+
+    from lower import lower
+    lower(q,routes,box)
 
 def trim(q,batches,deck):
     for name,region in [('fore','well'),('aft','stern')]:

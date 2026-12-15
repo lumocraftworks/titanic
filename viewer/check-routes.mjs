@@ -34,6 +34,16 @@ for(const [end,spec] of Object.entries(q.wellStairs)){
      [x,top-dir*.84,high],[x,bottom+dir*.75,low]])
  }
 }
+// Cross the promenade between the hold trunks, circle the combined
+// stair under the poop and take every bank down to the deck below.
+for(const side of [-1,1]){
+ const x=side*5.1829
+ roundTrip([[x,-5.48,'U'],[side*3.85,-5.48,'U'],[side*3.85,6.22,'U'],
+   [side*5.7029,6.22,'U'],[side*5.7029,14.32,'E']])
+ roundTrip([[side*1.9113,207.66,'V'],[side*3.45,207.66,'V'],
+   [side*3.45,202.6,'V'],[side*1.9113,202.6,'V'],[side*1.9113,207.66,'N']])
+}
+roundTrip([[-4.12,6.22,'U'],[4.12,6.22,'U'],[4.12,-1,'U'],[5.1829,-1,'U'],[5.1829,-5.46,'E']])
 roundTrip([[-3.54,196,'C'],[-3.54,202,'C'],[3.54,202,'C'],[3.54,196,'C']])
 for(const [name,lo,hi,center,u,v,width,cross] of nav.stairs)for(const offset of [0,-.12,.12]){
  const x=center+offset

@@ -63,7 +63,7 @@ def face(section,mat,points):
     v,f=batches.setdefault((section,mat),([],[]))
     f.append(tuple(range(len(v),len(v)+len(points))))
     # Carry full sheer and crown through the D landings and their slab undersides.
-    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+10)/3.8))) for x,s,z in points)
+    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+12)/3.3))) for x,s,z in points)
 def box(sec,m,x,s,z,w,l,h):
     if w>4 and m=='deck':
         n=math.ceil(w/3)
@@ -198,6 +198,9 @@ from structure import structure
 structure(q,batches,deck_z,routes,fore)
 from wellstairs import trim
 trim(q,batches,deck_z)
+from lower import finish,sidelights
+sidelights(batches,register,sheer)
+finish(q,batches,deck_z)
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
     rz=24.5*.3048/2;rx=19*.3048/2

@@ -303,6 +303,8 @@ async function init(){
    if(['BracketLeft','BracketRight','Comma','Period'].includes(e.code)){
      jump(shortcuts.indexOf({BracketLeft:'[',BracketRight:']',Comma:',',Period:'.'}[e.code]))
    }
+   const lowerKey={Semicolon:';',Quote:"'",Backquote:'~'}[e.code]
+   if(lowerKey)jump(shortcuts.indexOf(lowerKey))
    if(e.code==='Slash')jump(shortcuts.indexOf('/'))
    if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
