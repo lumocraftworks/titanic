@@ -283,7 +283,7 @@ async function init(){
    look((held('ArrowRight')-held('ArrowLeft'))*dt*1.6,(held('ArrowDown')-held('ArrowUp'))*dt*1.1)
    const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
    const detail=overview&&focus!==96
-   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact)
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(!climb&&!overview&&ready&&(f||s)){

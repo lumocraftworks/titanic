@@ -1,9 +1,9 @@
 import http from 'node:http'
 import fs from 'node:fs'
-import {sections} from './sections.js'
+import {assets} from './sections.js'
 const host=process.argv[2]||'127.0.0.1'
 const port=4176
-const files=['index.html','Exterior.html',...['shell',...Object.keys(sections)].map(n=>n+'.glb')]
+const files=['index.html','Exterior.html',...assets.map(n=>n+'.glb')]
 http.createServer((req,res)=>{
  const path=req.url.split('?')[0]
  const name=path==='/'?'index.html':path.slice(1)

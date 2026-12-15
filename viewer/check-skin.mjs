@@ -40,14 +40,17 @@ assert(![...surfaces.keys()].some(k=>k.includes('.Rivets.')))
 
 // Exercise actual section loading, near/far hysteresis and eviction offline.
 globalThis.window={bundled:{}}
-for(const key of ['shell','bridge','amidships','after']){
+for(const key of ['shell','bridge','amidships','after','fine-amidships']){
  window.bundled[key]=readFileSync('dist/form/'+key+'.glb','base64')
 }
 const manager=await stream(new Scene(),{shadowMap:{}})
 manager.update(96,false,false)
 for(let i=0;i<100&&manager.pending.size;i++)await new Promise(r=>setTimeout(r,10))
 assert.equal(manager.live.size,1)
-const groups=manager.live.get('amidships').userData.close
+assert.equal(manager.live.get('amidships').userData.close.length,0)
+manager.update(96,false,false,new Vector3(14,0,96))
+for(let i=0;i<100&&manager.pending.size;i++)await new Promise(r=>setTimeout(r,10))
+const groups=manager.live.get('fine-amidships').userData.close.filter(m=>m.userData.range===9)
 assert(groups.length>2)
 const batch=groups[0]
 const eye=batch.geometry.boundingBox.getCenter(new Vector3())

@@ -5,12 +5,16 @@ from fittings import Parts
 def run(batches,section,a,b,point,bars=5,portable=False):
     n=max(1,ceil(abs(b-a)/1.78))
     d=Parts(batches,'Portable' if portable else 'Fixed',section,(0,0,0))
+    detail=Parts(batches,'Detail.Sockets.%d'%int(a),section,(0,0,0))
     path=[]
     for i in range(n+1):
         x,s,z=point(a+(b-a)*i/n)
         path.append((x,-s,z))
         d.rod('chalk',(x,-s,z-.03),(x,-s,z+1.055),.027,n=6)
         d.rod('iron',(x,-s,z),(x,-s,z+.083),.056,True,6)
+        detail.rod('port',(x,-s,z+.08),(x,-s,z+.105),.042,True,6)
+        for h in [.349,.697,1.045]:
+            detail.rod('chalk',(x,-s,z+h-.026),(x,-s,z+h+.026),.035,True,6)
     for i in range(bars):
         h=1.045-.174*i
         d.pipe('deck' if not i else 'chalk',[(x,y,z+h) for x,y,z in path],.022 if not i else .014,i>0,6)

@@ -172,6 +172,8 @@ from joinery import joinery
 joinery(batches,deck_z,register)
 from bridge import instruments
 instruments(batches,routes,deck_z)
+from structure import structure
+structure(q,batches,deck_z,routes)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
@@ -248,8 +250,19 @@ for (section,key,*part),(v,f) in batches.items():
     if '.Rivets.' in name:
         for poly in mesh.polygons:poly.use_smooth=True
     ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob)
+    if '.Rivets.' in name or '.Detail.' in name:
+        assert section!='shell'
+        section='fine-'+section
     sections.setdefault(section,[]).append(ob)
-for name,obs in sections.items():export(name,obs)
+fine={}
+for name,obs in sections.items():
+    export(name,obs)
+    if name.startswith('fine-'):
+        # Browser world axes are starboard, up, aft.
+        fine[name]=[[[round(fn(v[i] for v in ob.bound_box)*sign,3)
+                      for i,sign,fn in [(0,1,a),(2,1,a),(1,-1,b)]]
+                     for a,b in [(min,max),(max,min)]] for ob in obs]
+(out/'fine.json').write_text(json.dumps(fine))
 refs=bpy.data.collections.new('Frame controls | NARA estimates')
 scene.collection.children.link(refs)
 for n,col in q.frames:

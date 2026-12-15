@@ -183,7 +183,7 @@ def generate(q,box,face,rings,rail,sec,width):
         def tread(mat,c,s,z,width,depth,h):
             if axis:box('shell',mat,s,c,z,depth,width,h)
             else:box('shell',mat,c,s,z,width,depth,h)
-        n=math.ceil((Z[hi]-Z[lo])/.207)
+        n=math.ceil((Z[hi]-Z[lo])/q.maxRiser)
         for i in range(n):
             z=Z[lo]+(Z[hi]-Z[lo])*(i+1)/n
             tread('deck',x,u+(v-u)*(i+.5)/n,z-.115,w,abs(v-u)/n,.115)

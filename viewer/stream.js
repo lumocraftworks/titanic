@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {sections} from './sections.js'
+import {sections,fine} from './sections.js'
 
 function release(group){
  const resources=new Set()
@@ -17,6 +17,8 @@ function release(group){
 }
 export async function stream(scene,renderer){
  const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
+ const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
+    new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
  let requested=new Set(),bytes=0,unloaded=0
  async function load(name,signal){
    const data=window.bundled?.[name]
@@ -32,12 +34,14 @@ export async function stream(scene,renderer){
    model.traverse(obj=>{
      if(!obj.isMesh)return
      const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
-     if((obj.userData.name||'').includes('.Rivets.')){
+     if(name.startsWith('fine-')){
+       obj.material.side=T.DoubleSide
        geo.computeBoundingBox()
-       const fasteners=new T.Mesh(geo,obj.material)
-       fasteners.visible=false
-       close.push(fasteners)
-       group.add(fasteners)
+       const detail=new T.Mesh(geo,obj.material)
+       detail.userData.range=obj.userData.name.includes('.Rivets.')?9:16
+       detail.visible=false
+       close.push(detail)
+       group.add(detail)
        return
      }
      if(!groups.has(obj.material))groups.set(obj.material,[])
@@ -53,11 +57,17 @@ export async function stream(scene,renderer){
  }
  const shell=await load('shell')
  scene.add(shell)
- function update(s,overview,compact){
+ function update(s,overview,compact,eye){
    const distance=name=>Math.max(0,sections[name][0]-s,s-sections[name][1])
    const radius=compact?17:28
    const ordered=Object.keys(sections).sort((a,b)=>distance(a)-distance(b))
    requested=new Set(overview?[]:ordered.filter(n=>distance(n)<=radius+(live.has(n)?8:0)).slice(0,3))
+   // Optional detail never blocks entry into the parent walking section.
+   if(eye&&!overview)for(const [name,boxes] of bounds){
+     if(!requested.has(name.slice(5)))continue
+     const limit=live.has(name)?24:compact?17:20
+     if(boxes.some(box=>box.distanceToPoint(eye)<limit))requested.add(name)
+   }
    for(const [n,g] of live)if(!requested.has(n)){
      scene.remove(g);release(g);live.delete(n);unloaded++
      renderer.shadowMap.needsUpdate=true
@@ -83,7 +93,7 @@ export async function stream(scene,renderer){
    for(const group of live.values()){
      for(const mesh of group.userData.close){
        const distance=mesh.geometry.boundingBox.distanceToPoint(position)
-       mesh.visible=distance<(mesh.visible?11:9)
+       mesh.visible=distance<mesh.userData.range+(mesh.visible?2:0)
      }
    }
  }

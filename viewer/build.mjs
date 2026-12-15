@@ -1,10 +1,10 @@
 import {build} from 'esbuild'
 import fs from 'node:fs'
 import validator from 'gltf-validator'
-import {sections} from './sections.js'
+import {assets} from './sections.js'
 const read=f=>fs.readFileSync(f,'utf8')
 const bundled={}
-for(const name of ['shell',...Object.keys(sections)]){
+for(const name of assets){
  const data=fs.readFileSync('dist/form/'+name+'.glb')
  const report=await validator.validateBytes(data)
  if(report.issues.numErrors||report.issues.numWarnings)throw Error(JSON.stringify(report.issues))
