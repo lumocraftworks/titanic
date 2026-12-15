@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic · Twelve camera studies</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:1170px;background:#f6f4ec;color:#19364a;font:16px/1.45 system-ui,sans-serif}header{font-size:12px;letter-spacing:.18em;font-weight:bold}h1{font:normal clamp(28px,4vw,43px) Georgia,serif;margin:10px 0 20px}
+nav,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button,select,label{font:inherit;color:inherit;background:transparent;border:1px solid #95aaa8;border-radius:5px;padding:7px 12px;cursor:pointer}select{max-width:100%;flex:1}button:hover,label:hover{background:#ebe7d9}a{color:#006355;text-underline-offset:4px}main{display:grid;grid-template-columns:3fr 1fr;gap:25px;margin-top:16px}figure{margin:0;position:relative;align-self:start}img{width:100%;display:block}svg,#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}circle{fill:none;stroke:#f54227;stroke-width:1.8;vector-effect:non-scaling-stroke}aside{padding:4px 0}strong{color:#006355}input[type=range]{width:100%;accent-color:#006355}small{display:block;margin:12px 0;color:#415d68}label{display:inline-block}hr{border:none;border-top:1px solid #abc;margin:22px 0} [hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr;gap:10px}body{padding:12px}nav{gap:4px}button,select{font-size:14px;padding:8px}}
+</style>
+<header>RMS TITANIC &nbsp; / &nbsp; GEOMETRY STUDY 16</header>
+<h1>Twelve camera studies</h1>
+<nav><button id="prev" aria-label="Previous view">←</button><select id="pick" aria-label="View"></select><button id="next" aria-label="Next view">→</button><a href="../routes16.svg">Walk map</a></nav>
+<main>
+<figure><img id="scene" alt=""><img id="overlay" alt="" hidden><svg id="marks" aria-hidden="true"></svg></figure>
+<aside>
+<strong id="rating"></strong><p id="note"></p>
+<a id="source" target="_blank" rel="noreferrer">Open historical reference ↗</a>
+<p><button id="points">Hide photo landmarks</button></p>
+<hr>
+<label>Choose local photograph<input type="file" id="file" accept="image/*" hidden></label>
+<p><input id="mix" type="range" aria-label="Photograph opacity" min="0" max="100" value="50" disabled></p>
+<small>Use a matching crop. Fade the photograph over the model with the slider. Your file stays on this device.</small>
+<button id="reset" hidden>Remove overlay</button>
+<p><a id="original">Open full render</a></p>
+</aside></main>
+<script>
+const el=id=>document.getElementById(id)
+const rows=[
+ ['Gym','Starboard gymnasium','Titanic_outdoor_gym.jpg','5.38 px RMS at 340 × 257','Five arches locate the camera. The adjacent group fits equally well. Compare the door, rigging and boat at the far end.',340,257,[[32,71,177],[78,84,153],[112,94,146],[136,101,140],[155,106,136]]],
+ ['Browne','Port A Deck','Titanic%27s_A_Deck_promenade_on_portside.png','1.92 px RMS at 980 × 729','The points mark the coping, beam and higher wire eyes. The lower wire remains provisional. The fit uses the posts only.',980,729,[[824,389,39,174],[676,374,121,220],[595,366,162,244],[544,361,195,263],[507,358,220,276],[479,355,234,282],[458,353,247,288],[441,350,257,293],[427,349,264,297]]],
+ ['AftCourt','After A Deck, looking forward','Aft_A_deck_Titanic.jpg','Visual comparison','Look for the small arched light, seat, canopy post and open café entrance. The post and doorway still overlap differently.'],
+ ['Spedden','Covered after promenade','Passengers_of_the_RMS_Titanic.jpg','Visual comparison','Check the line of posts, clerestory lights and bench. The exact camera direction and bay assignment are uncertain.'],
+ ['WingCab','Starboard bridge wing','https://titanic-cad-plans.website/wp-content/uploads/2024/11/The-Instruments-and-Equipment-of-Titanics-Navigating-Bridge.pdf#page=15','Comparative view · figure 20','Compare the open arch, X stays, lockers and sill. The forward whistle controls follow figure 19.'],
+ ['Gallery','Private promenade','B515355.jpg','Visual comparison','The diamond panes frame the boarding entrance. Furniture and opening positions are approximate.'],
+ ['BowWell','Forward well and forecastle','Titanic_starboard_bow_by_Father_Browne.jpg','Visual comparison','Check the relationship between the break, stair, crane and bulwark. The historical viewpoint is higher and the rigging crosses differently.'],
+ ['Wake','Looking aft toward the poop','Titanic_to_Queenstown.png','Directional study','Compare the rail and stern silhouette. The camera sits further inboard and the original foreground equipment does not align.'],
+ ['Counter','Dry dock stern','View_of_the_stern_and_rudder_of_the_Olympic_in_drydock.png','Sister-ship comparison','Check the gap between the stern frame and rudder. The photograph’s ship identification is disputed.'],
+ ['Departure','Southampton, starboard bow','RMS_Titanic_3.jpg','13.76 px RMS at 1000 × 735','The bridge wing and counter have the largest offsets. These are errors in projection, not surveyed hull offsets.',1000,735,[[933,402],[921,536],[20,449],[689,8],[138,190],[527,226],[401,249],[298,269],[212,288],[488,352]]],
+ ['PortBow','Southampton, port bow','Titanic_leaving_Southampton.png','11.55 px RMS at 1000 × 600','The stem aligns closely. Check the foremast and funnel crowns against the reference points.',1000,600,[[250,334],[255,503],[831,402],[460,4],[769,209],[560,205],[634,233],[690,255],[732,274],[612,318]]],
+ ['Cobh','Leaving Queenstown','Titanic_leaving_Cobh.jpg','5.23 px RMS at 900 × 670','Check the funnel spacing, mastheads and stern. The boat and people in the foreground are outside the reconstruction.',900,670,[[639,214],[637,253],[60,200],[575,96],[197,55],[518,148],[454,141],[381,134],[300,128]]]
+]
+const pick=el('pick'),overlay=el('overlay'),mix=el('mix'),marks=el('marks')
+let blob
+function reset(){
+ if(blob)URL.revokeObjectURL(blob)
+ blob=null
+ overlay.hidden=el('reset').hidden=mix.disabled=true
+ overlay.removeAttribute('src')
+ el('file').value=''
+}
+function show(i){
+ reset()
+ pick.selectedIndex=(i+rows.length)%rows.length
+ const [name,title,src,rating,note,w,h,pts]=rows[pick.selectedIndex]
+ el('original').href=el('scene').src=name+'.png'
+ el('scene').alt=title
+ el('source').href=src.startsWith('https')?src:'https://commons.wikimedia.org/wiki/File:'+src
+ el('note').textContent=note
+ el('rating').textContent=rating
+ marks.innerHTML=''
+ marks.hidden=false
+ marks.style.display='block'
+ el('points').hidden=!pts
+ el('points').textContent='Hide photo landmarks'
+ if(pts){
+   marks.setAttribute('viewBox','0 0 '+w+' '+h)
+   for(const [x,...ys] of pts)for(const y of ys){
+     const c=document.createElementNS('http://www.w3.org/2000/svg','circle')
+     for(const [k,v] of Object.entries({cx:x,cy:y,r:w*.006}))c.setAttribute(k,v)
+     marks.append(c)
+   }
+ }
+}
+rows.forEach((r,i)=>pick.add(new Option(String(i+1).padStart(2,'0')+'  /  '+r[1],r[0])))
+el('points').onclick=()=>{
+ const hide=marks.style.display!=='none'
+ marks.style.display=hide?'none':'block'
+ el('points').textContent=hide?'Show photo landmarks':'Hide photo landmarks'
+}
+el('next').onclick=()=>show(pick.selectedIndex+1)
+el('prev').onclick=()=>show(pick.selectedIndex-1)
+pick.onchange=()=>show(pick.selectedIndex)
+el('reset').onclick=reset
+mix.oninput=()=>overlay.style.opacity=mix.value/100
+el('file').onchange=e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ reset()
+ overlay.src=blob=URL.createObjectURL(file)
+ overlay.hidden=el('reset').hidden=mix.disabled=false
+ mix.oninput()
+}
+show(0)
+</script></html>

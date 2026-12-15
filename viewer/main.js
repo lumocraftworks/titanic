@@ -271,7 +271,7 @@ async function init(){
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
- const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view'))
+ const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view')?.toLowerCase())
  const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase())
  jump(initial?9:Math.max(0,startIndex))
  if(initial){
