@@ -84,6 +84,8 @@ def boats(q,nav,batches,deck):
             d=Parts(batches,'Boat.%02d'%number,sec,(x,u,z),(0,1))
             rim=hull(d,L,B,H,False)
             loose_gear(d,L,B,H,cut)
+            from outfit18 import cover
+            cover(d,L,B,H,shape,cut)
             nav['boats'].append([number,x,u,L,B,H,a,b])
             if not cut:nav['obstacles'].append(['T',u-L/2,u+L/2,x-B/2,x+B/2])
             for sign,s in [(-1,a),(1,b)]:
@@ -115,6 +117,12 @@ def boats(q,nav,batches,deck):
                 for i in [-1,1]:
                     p.girder('chalk',(i*.67,0,.24),(0,0,.94),.078,.103)
                 p.rod('iron',(0,-.112,.87),(0,.112,.87),.12,n=12)
+                # Keepers on the arm-head bearing. The fall lies between them.
+                cheek=Parts(batches,'Detail.ArmHead',sec,p.origin)
+                for j in [-1,1]:
+                    cheek.rod('buff',(reach,j*.127,3),(reach,j*.145,3),.074,True,12)
+                    cheek.rod('port',(reach,j*.145,3),(reach,j*.161,3),.043,True,6)
+                    cheek.girder('iron',(reach,j*.114,2.93),(reach,j*.114,3.11),.02,.049,True)
                 # Retaining heads, washers and through bolts on both cheeks.
                 boss=Parts(batches,'Detail.Quadrant.'+p.name,sec,p.origin)
                 for j in [-1,1]:

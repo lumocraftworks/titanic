@@ -64,7 +64,7 @@ async function init(){
  sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00035
  sun.castShadow=true;scene.add(sun,sun.target)
  const params=new URLSearchParams(location.search)
- const manager=await stream(scene,renderer,{lowerWire:params.get('wires')!=='1'})
+ const manager=await stream(scene,renderer,{lowerWire:params.get('wires')!=='1',covered:params.get('boats')!=='open'})
  function add(geo,mat,x,y,z,parent=scene){
   const obj=new T.Mesh(geo,mat)
   obj.position.set(x,z,-y);obj.castShadow=obj.receiveShadow=true

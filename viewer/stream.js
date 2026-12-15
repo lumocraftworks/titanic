@@ -16,7 +16,7 @@ function release(group){
  })
  for(const resource of resources)resource.dispose()
 }
-export async function stream(scene,renderer,{lowerWire=true}={}){
+export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
  const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
     new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
@@ -34,6 +34,8 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
    group.userData.close=close
    model.traverse(obj=>{
      if(!obj.isMesh)return
+     if(!covered&&obj.userData.name?.includes('.Canvas.'))return
+     if(covered&&obj.userData.name?.includes('.Detail.Oars.'))return
      if(!lowerWire&&obj.userData.name?.includes('.A.Wire.Lower.'))return
      if(obj.userData.name?.startsWith('LifeboatFrames.')){
        frames.push(obj)

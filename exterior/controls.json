@@ -32,6 +32,8 @@
   "anchorCrane": [32.4,4.64,3.5,4.47,1.48],
   "bower": [32.88,-1.72],
   "foldedBed": [0.125, 0.24, 0.15],
+  "entranceLights": {"port":[49.32,51.1,52.88,54.66,56.44],"starboard":[49.32,51.1,52.88,54.66]},
+  "buoyStations": [83.38,102.07,116.82],
   "boatX": 11.55,
   "frameZero": 92.06,
   "davitOffsets": [

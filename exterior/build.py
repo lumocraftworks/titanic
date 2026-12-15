@@ -206,6 +206,8 @@ from joinery import joinery
 joinery(batches,deck_z,register,q)
 from baywork import repeat
 repeat(q,batches,deck_z,curve)
+from outfit18 import outfit
+outfit(q,batches,deck_z)
 from suites import trim as suite_trim,gallery
 gallery(q,batches,deck_z,routes)
 suite_trim(q,batches,deck_z)
@@ -324,7 +326,7 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior and route study. See docs/sprint17.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
+scene['Study']='Exterior and route study. See docs/sprint18.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':

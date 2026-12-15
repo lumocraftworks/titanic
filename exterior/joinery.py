@@ -75,12 +75,8 @@ def joinery(batches,deck,register,q):
         for col in ([1066,1454] if side>0 else [1043,1454]):
             door(part('OfficersDoor',6.95,station(col),'T'),.788,2.049,True)
         if side>0:
-            for col in [149,196,243,290,337,384]:
-                d=part('Gymnasium',8.46,station(col),'T',.61)
-                frame(d,.756,1.62,True,3)
-                d.box('chalk',0,.078,.609,.743,.067,.042,True)
-                for j in [-1,1]:
-                    d.rod('buff',(.25*j,.086,.48),(.25*j,.125,.48),.021,True)
+            from outfit18 import row
+            row(q,batches,deck,side,8.46,[station(col) for col in [384,337,290,243,196,149]],'Gymnasium')
             door(part('GymEntry',8.46,station(419),'T'),.831,2.13)
             door(part('GymService',8.46,station(466),'T'),.83,2.13,True)
             for h in [.14,2.53]:
