@@ -143,6 +143,8 @@ def connections(q,nav,layout):
         link('threshold',label,[LEVELS.get(level,level),s,x],None,width,'model · position inferred')
     for s,x,face in nav['cabinLeaves']:
         link('door','Cabin alley leaf',['C',s,x],None,.78,'model · closed · position inferred')
+    spiral=nav['spiral']
+    link('spiral','Galley to restaurant pantry',['D',spiral['s'],spiral['x']],['B',spiral['s'],spiral['x']],None,'model · comparative route · dimensions inferred')
     return links
 
 def exterior(q,register):

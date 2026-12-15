@@ -56,7 +56,8 @@ def rooms(q,nav,area,box):
     door(b,-w,-r,g['port'],1.32,'Port galley door')
     door(b,r,w,g['starboard'],1.32,'Starboard galley door')
     door(c,-w,g['turbine'],g['alley'],1.18,'Galley to pantry passage')
-    block(g['turbine'],w,c-.05,c+.05)
+    x,r,path=g['spiral']
+    door(c,g['turbine'],w,x-r/2,r,'Restaurant spiral stair')
     block(g['turbine']-.05,g['turbine']+.05,c,d)
     block(g['turbine'],R,d-.05,d+.05)
     door(d,-w,g['turbine'],g['alley'],1.18,'Pantry return')

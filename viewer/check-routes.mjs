@@ -1,8 +1,8 @@
 import {check,results} from './check-mesh.mjs'
-import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
+import {clear,move,nav,ladder,floor,views,p,q,shortcuts,walk} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
-const traces=[]
+const traces=[],spiralSamples=[]
 // Through walks from the exposed wells. E side doors open for inspection.
 const serviceStation=q.stewards[3]
 const servicePath=[[-5.78,serviceStation,'E'],[-1.92,serviceStation,'w']]
@@ -253,6 +253,29 @@ roundTrip([...servicePath.slice(0,5),[-4.48,serviceStation+1,'d'],[-4.48,122.9,'
  [port,122.9,'d'],[port,125.8,'d'],[alley,125.8,'d'],...aftService])
 roundTrip([[starboard,125.8,'d'],[starboard,wash,'d'],[9.6,wash,'d']])
 }
+// Connect each spiral exit to the adjoining through walk.
+const stairX=nav.spiral.x-nav.spiral.path
+roundTrip([[0,136.8,'d'],[stairX,136.8,'d'],[stairX,nav.spiral.s-nav.spiral.r-.42,'d']])
+roundTrip([[stairX,nav.spiral.s+nav.spiral.r+.42,'B'],[stairX,140.7,'B'],[-1.85,140.7,'B'],[-1.85,153,'B']])
+// Exercise the entire guided arc with body, headroom and support rays.
+for(const code of ['K8','K9']){
+ const [,x,y,yaw,,level]=views[shortcuts.indexOf(code)]
+ for(const pace of [1,3,6]){
+   const pos={x,y,level}
+   let trip
+   for(let i=0;i<50&&!trip;i++)trip=walk(pos,1,0,yaw,.05,pace)
+   assert.equal(trip?.to.level,level==='B'?'d':'B')
+   assert(clear(trip.to.x,trip.to.y,trip.to.level))
+   let last
+   for(let i=0;i<=512;i++){
+     const xyz=trip.at(i/512),[u,h,s]=xyz
+     if(last)assert(Math.abs(Math.hypot(...xyz.map((a,j)=>a-last[j]))-trip.length/512)<.002)
+     if(pace===1&&i%32===0)spiralSamples.push([u,s,'spiral',h])
+     check({x:u,y:-s,level:'spiral'},h)
+     last=xyz
+   }
+ }
+}
 // Passenger walks. Cross both staircase halls as well as each fitted threshold.
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))
@@ -315,7 +338,7 @@ for(const [level,s,x,width,name,axis] of [...nav.publicA,...nav.barService]){
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){
- const stations=new Map()
+ const stations=new Map(spiralSamples.map((row,i)=>['spiral/'+i,row]))
  function sample([x,s,level]){
    const key=[level,Math.round(x*10),Math.round(s*10)].join('/')
    stations.set(key,[x,s,level,floor(x,-s,level)])

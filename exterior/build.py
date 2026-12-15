@@ -128,7 +128,10 @@ from grand import wells
 shaftCuts={v for key,a,m,b,w,r in wells(q) for v in (a,b)}
 _,_,_,service_s,_,service_x,service_w,_=q.stewards
 service_a,service_b=service_s-service_w/2,service_s+service_w/2
-cuts=sorted(set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+spiral_x,spiral_r,_=q.galley['spiral']
+spiral_a=q.galley['bands'][2]
+spiral_b=spiral_a+2*spiral_r
+cuts=sorted({spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -159,6 +162,10 @@ for s,t in zip(cuts,cuts[1:]):
             if service_a<=s<service_b:start=service_x
             for _,lo,_,hi,span,_ in wells(q):
                 if lo<=s<hi:start=span
+            if sign==-1 and spiral_a<=s<spiral_b:
+                start=-spiral_x+spiral_r
+                inside=spiral_x+spiral_r
+                face('shell','deck',[(inside,s,z),(inside,t,z),(0,t,z),(0,s,z)])
             for i in range(6):
                 def pt(u,r,k):return sign*(start+(r-start)*k/6),u,z
                 face('shell','deck',[pt(s,w,i),pt(t,v,i),pt(t,v,i+1),pt(s,w,i+1)][::sign])

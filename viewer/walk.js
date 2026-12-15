@@ -101,14 +101,16 @@ export const views=[
  ['Second class · after staircase',0,-180.4,aft,-.12,'j'],
  ['Second class · service lobby',-1.8,-152.25,aft,-.12,'j'],
  ['First-class pantry · port',-4.48,-108.6,aft,-.16,'d'],
- ['Stewards’ stair · D landing',-1.9,-116.82,-1.57,-.15,'d'],
+ ['Stewards’ stair · D landing',-1.9,-116.82,.78,.09,'d'],
  ['Shared galley · ranges',0,-125.65,aft,-.16,'d'],
  ['Second-class pantry return',-7.25,-149.3,1.57,-.14,'d'],
- ['Second-class pantry',-1.8,-150.6,0,-.19,'d'],
+ ['Second-class pantry',-1.8,-148.12,aft,-.13,'d'],
  ['First-class pantry · starboard',4.48,-108.6,aft,-.14,'d'],
- ['Starboard scullery',9.6,-132.55,aft,-.2,'d']
+ ['Starboard scullery',9.18,-130.55,aft-.58,-.37,'d'],
+ ['Restaurant spiral · lower entrance',-2.93,-137,aft,-.17,'d'],
+ ['Restaurant spiral · upper landing',-2.93,-141.55,0,-.5,'B']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -367,6 +369,33 @@ export function ladderTrip(pos,to){
  const length=Math.hypot(to.x-pos.x,to.y-pos.y)+Math.abs(rise)
  return {from:{...pos},to,t:0,length,vertical:Math.abs(rise)/length,up:rise>0}
 }
+// Two tangent approaches and two complete turns. Guided travel keeps the
+// same metres per second through the narrow well without forcing camera yaw.
+export function spiralTrip(pos){
+ const {x,s,r,path,base}=nav.spiral
+ const up=pos.level==='d'
+ const X=x-path
+ const to={x:X,y:-(s+(up?1:-1)*(r+.42)),level:up?'B':'d'}
+ const lead=Math.hypot(pos.x-X,pos.y+s)
+ const arc=Math.hypot(4*Math.PI*path,base)
+ const length=lead+arc+r+.42
+ function at(t){
+   const distance=t*length
+   const mix=(a,b,f)=>a+(b-a)*f
+   if(distance<lead){
+     const f=distance/lead,u=mix(pos.x,X,f),y=mix(pos.y,-s,f)
+     return [u,floor(u,y,pos.level),-y]
+   }
+   if(distance>=lead+arc){
+     const y=mix(-s,to.y,(distance-lead-arc)/(r+.42))
+     return [X,floor(X,y,to.level),-y]
+   }
+   const t0=(distance-lead)/arc,f=up?t0:1-t0
+   const a=f*4*Math.PI,u=x-path*Math.cos(a),v=s+path*Math.sin(a)
+   return [u,floor(u,-v,'B')+base*(1-f),v]
+ }
+ return {length,at,to,t:0}
+}
 export function walk(pos,forward,right,yaw,seconds,multiplier){
  const norm=Math.max(1,Math.hypot(forward,right))
  const dx=(Math.sin(yaw)*forward+Math.cos(yaw)*right)/norm
@@ -374,6 +403,12 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
  const distance=seconds*travelSpeed(multiplier)
  const slices=Math.max(1,Math.ceil(distance/.035)),step=distance/slices
  for(let i=0;i<slices;i++){
+   if(pos.level==='d'||pos.level==='B'){
+     const {x,s,r,path}=nav.spiral,up=pos.level==='d'
+     const gap=(up?1:-1)*(s+pos.y)-r
+     if(gap>=0&&gap<.32&&Math.abs(pos.x-x+path)<.19&&(up?-dy:dy)>.55)
+       return spiralTrip(pos)
+   }
    // Only a deliberate approach into the opening starts a descent.
    if((pos.level==='F'||pos.level==='T')&&Math.abs(dy)>Math.abs(dx)&&step>0){
      const to=ladder(pos)
@@ -416,6 +451,8 @@ export function guidance(pos){
  if(label.includes('second-class smoking'))return 'Forward doors lead to the B Deck stair and promenade'
  if(label.includes('second-class library'))return 'Use either end of the library to reach a staircase'
  if(label.includes('second-class dining'))return 'Centre aisle aft to the after staircase · forward around the lift'
+ if((pos.level==='B'||pos.level==='d')&&Math.abs(pos.x-nav.spiral.x+nav.spiral.path)<.87&&Math.abs(s-nav.spiral.s)<2.9)
+   return pos.level==='B'?'Walk forward into the spiral to descend to D':'Walk aft into the spiral to reach the B Deck restaurant pantry'
  if(label.includes('shared galley'))return 'Port passage aft to second class · both forward doors lead to the first-class pantry'
  if(label.includes('first-class pantry'))return 'Forward to the saloon · aft to the galley · service stair on port side of casing'
  if(label.includes('scullery'))return 'Port door to the shared galley'

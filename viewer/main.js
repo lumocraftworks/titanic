@@ -395,8 +395,9 @@ async function init(){
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(!climb&&!overview&&ready&&(f||s)){
      if(!standing)pose(true)
-     const down=walk(pos,f,s,yaw,dt,paceNow)
-     if(down)useLadder()
+     const transition=walk(pos,f,s,yaw,dt,paceNow)
+     if(transition?.at)climb=transition
+     else if(transition)useLadder()
    }
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
@@ -411,9 +412,14 @@ async function init(){
      const {from,to,up,vertical,length}=climb
      climb.t=Math.min(1,climb.t+dt*travelSpeed(paceNow)/length)
      const t=climb.t,mix=(a,b,t)=>a+(b-a)*t
-     const u=clamp((up?t-vertical:t)/(1-vertical),0,1)
-     const v=clamp((up?t:t-(1-vertical))/vertical,0,1)
-     camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
+     if(climb.at){
+       const [x,h,s]=climb.at(t)
+       camera.position.set(x,h+eye,s)
+     }else{
+       const u=clamp((up?t-vertical:t)/(1-vertical),0,1)
+       const v=clamp((up?t:t-(1-vertical))/vertical,0,1)
+       camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
+     }
      if(t===1){Object.assign(pos,to);climb=null}
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
@@ -430,7 +436,7 @@ async function init(){
      sun.shadow.camera.updateProjectionMatrix()
      renderer.shadowMap.needsUpdate=true
    }
-   const place=overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
+   const place=climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
    const destination=!overview&&!climb&&ladder(pos)
    const canClimb=!!destination
    $('climb').hidden=!canClimb

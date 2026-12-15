@@ -61,6 +61,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     service(q,routes,area,solid,box)
     import galley
     galley.rooms(q,routes,area,box)
+    from spiral import build as spiral
+    spiral(q,routes,box,face)
     # Remove matching openings from each slab. Do not leave hidden floors across stairs.
     def deck(level,a,b,l,r):
         area(level,a,b,l,r)

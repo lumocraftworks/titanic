@@ -16,6 +16,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **K3** · [Shared galley](docs/sprint24.md) | Follow the D Deck pantry passages between the dining saloons. Try **K8** to climb the reconstructed spiral to the B Deck restaurant pantry or **K9** to descend. |
 | **P3** · [Second-class library](docs/sprint23.md) | Walk aft to the after staircase. Descend on the starboard side, turn at the half landing and continue down on port. Walk forward through the D Deck dining saloon to the other staircase. |
 | **R6** · [B Deck reception](docs/sprint22.md) | Enter the À la Carte Restaurant, turn to starboard at the sliding screen, then follow the windows back to reception. Try **R11** to approach the restaurant through the pantry instead. |
 | **R2** · [D Deck reception](docs/sprint19.md) | Climb the forward Grand Staircase and explore the [A Deck public rooms](docs/sprint20.md). Look for the [projecting windows](docs/sprint21.md) at **A14**. |
@@ -25,7 +26,7 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **624 volumes** and the [access register](docs/spaces/access.csv) places **1,328 markers** across 1,011 links as of [Sprint 23](docs/sprint23.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **625 volumes** and the [access register](docs/spaces/access.csv) places **1,336 markers** across 1,018 links as of [Sprint 24](docs/sprint24.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 ## Help reconstruct the ship
 
@@ -33,7 +34,7 @@ Choose **Viewpoints → Explore deck plans and access** and search for the swimm
 
 - **Research a detail.** Can you place the doors on either side of the [second-class library bookcase](docs/plan-23.svg)? The current positions are inferred. Share the ship, date, archive reference, page or figure and the feature you used to align it. Link to scans when redistribution rights are uncertain.
 - **Test a walk.** Try the same doorway in both directions. In a [GitHub issue](https://github.com/lumocraftworks/titanic/issues), include the start code, direction, device, speed and what you expected to happen. A screenshot helps. **Comment** or **Enter** captures the ship view and camera position for the server running your viewer. On GitHub Pages, download the note and attach it to an issue after reviewing it. The default local server saves reports on your machine. [How feedback is stored and shared](docs/community-feedback.md).
-- **Model a connection.** The [second-class service lobby](docs/sprint23.md) ends before the pantry and scullery. Compare the plans with the adjacent spaces, document uncertain measurements and keep them adjustable in the [model controls](exterior/controls.json). Include the editable source, seated and standing views and a walk through the changed opening.
+- **Model a connection.** Can you establish whether the [restaurant spiral](docs/sprint24.md#restaurant-spiral) had a C Deck entrance? Compare the plans with the adjacent spaces, document uncertain measurements and keep them adjustable in the [model controls](exterior/controls.json). Include the editable source, seated and standing views and a walk through the changed opening.
 - **Improve the viewer.** Test [section loading](viewer/sections.js) on a phone. Record the device, browser, route and whether a pause happens on the first crossing or every time. The [transition study](docs/sprint23.md#streaming-check) gives a baseline.
 
 ### How we judge historical accuracy
@@ -61,10 +62,11 @@ npm start
 
 Open [the bow](http://127.0.0.1:4176/) or [the library](http://127.0.0.1:4176/?start=P3). The Three.js viewer loads nearby sections as you move. The build also produces a standalone ship viewer at `dist/form/Exterior.html` and a separate deck atlas at `dist/form/Plan.html`.
 
-After changing [geometry](exterior/build.py), repeat the Blender export and viewer build. For [viewer](viewer/) edits alone, rerun `npm run build` and refresh the page. The build validates the GLB files. Run the following checks for the second-class rooms and shipwide routes.
+After changing [geometry](exterior/build.py), repeat the Blender export and viewer build. For [viewer](viewer/) edits alone, rerun `npm run build` and refresh the page. The build validates the GLB files. Run the following checks for the second-class rooms, dining spaces and shipwide routes.
 
 ```sh
 node viewer/check-23.mjs
+node viewer/check-24.mjs
 node viewer/check-routes.mjs
 ```
 

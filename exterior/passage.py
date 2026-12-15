@@ -60,7 +60,7 @@ def passage(q,routes,area,solid,box,face):
         block('deck',l,r,a,b,-.12,.12)
         # The new D Deck floor carries the walking face here. Keep the
         # passage ceiling below it to avoid coplanar surfaces at the sheer.
-        start,end=48,q.passenger['dining'][1]
+        start,end=48,q.secondClass['saloon'][1]
         for u,v,H in [(a,min(b,start),.12),(max(a,start),min(b,end),.074),(max(a,end),b,.12)]:
             if v>u:block('deck',l,r,u,v,2.6232,H)
     def wall(a,b,l,r):

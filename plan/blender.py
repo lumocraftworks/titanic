@@ -3,7 +3,7 @@ import bpy,sys,json,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'plan'))
-from build import spaces,links,levels,q,floor
+from build import spaces,links,levels,q,floor,interp
 from mathutils import Vector
 scene=bpy.context.scene
 scene.unit_settings.system='METRIC'
@@ -80,7 +80,8 @@ for link in links:
             obj["Projection"]="Vertical allowance only. Check every intervening deck."
         z=floor(d,s)
         if local and local[0] in q['levels'] and local[0] not in ['W','E']:
-            z+=q['levels'][local[0]]-levels[d]
+            # Replace the variable atlas datum for explicit stair levels.
+            z=q['levels'][local[0]]+interp(q['sheer'],s)
         obj.location=point(x,s,z-camber(x,d)+.27)
         obj.show_in_front=True
         obj['AccessID']=link['id'];obj['Basis']=link['grade'];obj['Spaces']=' '.join(link['spaces'])

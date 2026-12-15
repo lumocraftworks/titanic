@@ -42,12 +42,12 @@ function envelope(x,s,h,level){
    }
  }
 }
-export function check(pos){
+export function check(pos,height){
  const {x,y,level}=pos
- const key=[level,Math.round(x*16),Math.round(y*16)].join('/')
+ const key=[level,height===undefined?null:Math.round(height*32),Math.round(x*16),Math.round(y*16)].join('/')
  if(seen.has(key))return
  seen.add(key)
- const h=floor(x,y,level)
+ const h=height??floor(x,y,level)
  envelope(x,-y,h,level)
  ray.origin.set(x,h+1.82,-y)
  let hit
