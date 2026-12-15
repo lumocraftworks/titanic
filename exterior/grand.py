@@ -104,6 +104,7 @@ def halls(q,routes,area,solid,box,face):
                 for sign in [-1,1]:
                     if level=='C' and not fore:solid(level,start,end,sign*width-.06,sign*width+.06,h)
             for s in [start,end]:
+                if level=='A' and (not fore or s==end):continue
                 if (level=='C' and (s==end or not fore)) or (s==end and (level=='d' or (level=='B' and not fore))):continue
                 if level!='e' or s==start:routes['obstacles'].append([level,s-.04,s+.04,-width,width])
             if level in ['T','B','A']:
@@ -126,6 +127,7 @@ def halls(q,routes,area,solid,box,face):
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:
                     if level=='B' and not fore and u==end:continue
+                    if level=='A' and (not fore or u==end):continue
                     span=q.smokeBase if not fore and level=='A' and hand<0 else width
                     n=round(span)
                     for j in range(-n,n):

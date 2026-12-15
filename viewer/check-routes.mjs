@@ -254,6 +254,24 @@ for(const [level,s,x,w,label,axis] of nav.passenger){
  const ds=axis==='s'?.48:0,dx=axis==='x'?.48:0
  roundTrip([[x-dx,s-ds,level],[x+dx,s+ds,level]])
 }
+// From the forward landing, change sides through the lounge. Walk
+// the port gallery past the crew crossing and both ways to the palm court.
+const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
+const {galleryX:g,aftX:port,smokeDoor:door,readingDoor:read}=q.publicA
+publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
+            [-door,132],[-door,146.7],[-5.6,146.7],[-5.6,161]])
+publicWalk([[g,read],[-6,read],[-6,77.4]])
+publicWalk([[port,93.85],[port,108],[port,128],[port,135.61],
+            [door,135.61],[door,146.7],[-door,146.7]])
+publicWalk([[g,93.85],[g,108.32]])
+publicWalk([[5.6,161],[5.6,152.4]])
+assert(!clear(5.6,-151,'A'),'No starboard smoking room door')
+for(const [level,s,x,width,name,axis] of nav.publicA){
+ for(const offset of [-1,0,1]){
+   const delta=offset*(width/2-.38)
+   publicWalk([-1,1].map(hand=>[x+(axis==='x'?hand*.39:delta),s+(axis==='s'?hand*.39:delta)]))
+ }
+}
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

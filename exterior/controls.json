@@ -107,6 +107,13 @@
     "aft":{"stations":[198.96,203.78,206.75,209.32],"doorX":3.54,"doorWidth":0.89,"width":1.2192,"room":8.8,"banks":[[0,4]]}
   },
   "lower": {"offset":6.34,"afterPair":[10.48,13.36,15.24]},
+  "publicA": {
+    "forward":[59.75,70,75.4,80.4,88.1],
+    "galleryX":4.12,"readingDoor":82.35,"alcoveStep":0.108,
+    "loungeEnd":105.9,"bookcase":99.7,"aftX":-4.07,
+    "afterHall":[129,136.2],"smokeDoor":4.24,
+    "ventEnd":143.25,"hearth":149.63,"drumRadius":0.95
+  },
   "passenger": {
     "dining":[73.2984,107.436,13.34],
     "uptake":[65.15,80.15,3.05],

@@ -4,7 +4,12 @@ def raised(q,routes,area,solid,box,face,rings):
     def platform(level,a,b,l,r):
         area(level,a,b,l,r)
         routes['obstacles'].append(['T',a,b,l,r])
-        box('shell','chalk',(l+r)/2,(a+b)/2,Z['T']-.02,r-l,b-a,Z[level]-Z['T']-.06)
+        # Carry the raised roof on perimeter walls. Leave headroom
+        # through the Boat Deck slab for the public rooms below it.
+        for X in [l+.04,r-.04]:
+            box('shell','chalk',X,(a+b)/2,Z['T']-.13,.08,b-a,Z[level]-Z['T']+.05)
+        for s in [a+.04,b-.04]:
+            box('shell','chalk',(l+r)/2,s,Z['T']-.13,r-l,.08,Z[level]-Z['T']+.05)
         box('shell','deck',(l+r)/2,(a+b)/2,Z[level]-.08,r-l,b-a,.08)
     # Break around no. 2 uptake and the gymnasium on starboard.
     for bounds in q.lounge:platform('R',*bounds)

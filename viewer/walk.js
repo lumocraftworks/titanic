@@ -126,6 +126,8 @@ export function floor(x,y,level='W'){
    const h=(1-fraction)*q.levels[lo]+fraction*q.levels[hi]
    return base+h
  }
+ if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
+   return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='E'&&s>=q.passage.profile[0][0])return base+interp(q.passage.profile,Math.min(s,q.passage.end))
  if(level!=='W')return base+q.levels[level]
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)

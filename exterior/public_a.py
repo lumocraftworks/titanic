@@ -1,0 +1,106 @@
+"""A Deck public rooms. Dimensions in ship coordinates. See study 20."""
+from math import pi,sin,cos,ceil
+from service_stair import limits
+from skin import zone
+from fittings import Parts
+
+def rooms(q,routes,solid,box,face):
+    p=q.publicA
+    z=q.levels['A']
+    start,step,alcove,bend,fore=p['forward']
+    aft=p['loungeEnd']
+    hall,smoke=p['afterHall']
+    end,_,cafe,_=q.court
+    g=p['galleryX']
+    x=p['aftX']
+    low=q.levels['T']-z-.115
+    high=q.levels['R']-z-.07
+    routes['publicA']=[]
+    # Station or transverse coordinate, limits along wall, clear openings.
+    def wall(at,l,r,doors=(),side=False,H=low,mat='chalk'):
+        def piece(a,b):
+            if b-a<.001:return
+            bounds=(a,b,at-.052,at+.052) if side else (at-.052,at+.052,a,b)
+            solid('A',*bounds,H,mat)
+        def trim(u,w,d,h,t,m):
+            X,S=(at,u) if side else (u,at)
+            box('shell',m,X,S,z+h,d if side else w,w if side else d,t)
+        for centre,w,name in doors:
+            a,b=centre-w/2,centre+w/2
+            assert a>=l and b<=r,(name,l,r,a,b)
+            piece(l,a)
+            trim(centre,w,.104,2.22,H-2.22,mat)
+            for u in [a,b]:
+                trim(u,.076,.154,0,2.24,'deck')
+                trim(u,.132,.194,0,.188,'deck')
+                trim(u,.141,.179,2.074,.13,'buff')
+            trim(centre,w+.22,.182,2.215,.097,'deck')
+            trim(centre,w+.32,.205,2.321,.048,'deck')
+            S,X=(centre,at) if side else (at,centre)
+            routes['publicA'].append(['A',S,X,w,name,'x' if side else 's'])
+            l=b
+        piece(l,r)
+    # Forward reach, port recess and two sides of the No. 2 casing.
+    wall(start,-8.6,8.6,[(g,1.53,'Forward Grand gallery')])
+    solid('A',start+.052,step,-6.8,3.15,low)
+    solid('A',step,bend,-3.3,3.15,low)
+    wall(6.748,start,step,side=True)
+    wall(step,5.05,6.8)
+    wall(4.998,step,fore,side=True)
+    wall(-4.998,step,alcove,side=True)
+    wall(step,-5.05,-3.3)
+    wall(-3.3,step,alcove,side=True)
+    routes['obstacles'].append(['A',step,alcove,-5.05,-3.3])
+    wall(alcove,-8.65,-3.3,H=high)
+    wall(-8.598,alcove,fore,side=True,H=high)
+    wall(-3.3,alcove,bend,side=True,H=high)
+    wall(bend,-3.3,3.15,H=high)
+    wall(3.15,bend,fore,[(p['readingDoor'],1.26,'Reading and writing room')],True,high)
+    # Raised reading recess, with a short transition under the arch.
+    rise=p['alcoveStep']
+    box('shell','deck',-5.975,(alcove+bend-.42)/2,z,5.35,bend-alcove-.42,rise)
+    face('shell','deck',[(X,S,z+h) for X,S,h in [(-8.65,bend,0),(-3.3,bend,0),(-3.3,bend-.42,rise),(-8.65,bend-.42,rise)]])
+    wall(bend,-8.65,-3.3,[(-6,3.24,'Reading recess')],H=high)
+    # Fig. 80 shows a continuous wall between the rooms, including
+    # the reading-room fireplace. Reach each from the starboard passage.
+    wall(fore,-8.65,8.65,[(g,1.55,'Lounge forward doors')],H=high)
+    for sign in [-1,1]:
+        wall(sign*8.598,fore,aft,side=True,H=high)
+    solid('A',p['bookcase'],aft,-3.15,3.15,high,'deck')
+    wall(aft,-8.65,8.65,[(x,1.45,'Lounge after doors'),(-x,1.44,'Lounge bar lobby')],H=high)
+    # The service stair crosses the gallery at A. Its opening and side
+    # exit are defined in decks.py. Keep both through paths unobstructed.
+    a,b,turn=limits(q)
+    solid('A',aft+.052,a,-3.15,3.15,low)
+    solid('A',b,120,-3.15,3.15,low)
+    wall(-5.298,aft,110,side=True)
+    wall(110,-5.35,-5)
+    wall(-4.948,110,q.stewards[3]-.65,side=True)
+    wall(-4.948,q.stewards[3]+.65,120,side=True)
+    # Starboard bar and darkroom are not a second passenger corridor.
+    solid('A',109.9,110,3.15,5.35,low)
+    solid('A',110,a,3.15,5,low)
+    solid('A',b,120,3.15,5,low)
+    wall(5.298,aft,110,side=True)
+    wall(120,-7.2,-5)
+    wall(-7.148,120,hall,side=True)
+    solid('A',120,hall,-3.15,7.2,low)
+    wall(hall,-9.05,9.05,[(x,1.49,'After Grand gallery')])
+    # Two independent plate-glass doorways to the U-shaped smoking room.
+    wall(smoke,-q.smokeBase,q.smokeBase,[(sign*p['smokeDoor'],1.49,'Smoking room '+name)
+            for sign,name in [(-1,'port'),(1,'starboard')]])
+    solid('A',smoke+.052,p['ventEnd'],-2.89,2.89,high,'deck')
+    for hand in [-1,1]:
+        wall(hand*(q.smokeBase-.052),smoke,end,side=True,H=high)
+    solid('A',p['hearth'],end,-2.92,2.92,high,'deck')
+    wall(end,-q.smokeBase,q.smokeBase,[(-cafe,1.64,'Port revolving door')],H=high)
+    # Hold revolving leaves folded for inspection. The two curved side
+    # cheeks and their collision segments leave the central lane open.
+    r=p['drumRadius']
+    for hand in [-1,1]:
+        for i in range(10):
+            points=[(-cafe+hand*r*cos(t),end+r*sin(t)) for t in [(k-5)*pi/22 for k in (i,i+1)]]
+            (l,u),(m,v)=points
+            routes['obstacles'].append(['A',u,v,min(l,m)-.03,max(l,m)+.03])
+            for mat,h,H in [('deck',0,.43),('glass',.43,2.06),('deck',2.06,2.23)]:
+                face('shell',mat,[(X,S,z+Z) for X,S,Z in [(l,u,h),(m,v,h),(m,v,H),(l,u,H)]])

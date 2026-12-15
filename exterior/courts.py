@@ -10,7 +10,8 @@ def courts(q,routes,solid,box):
     for side in [-1,1]:
         def wall(a,b,l,r,h=2.86):
             solid('A',a,b,*sorted([side*l,side*r]),h)
-        wall(start,start+.11,3.15,9.75)
+        # Port door and its drum are built with the smoking room.
+        wall(start,start+.11,7.95,9.75)
         # The four side lights are open through the wall. Width tapers
         # under the arch. Keep a continuous sill and header.
         wall(start,end,9.63,9.75,.66)
@@ -81,8 +82,6 @@ def furnishings(q,batches,deck):
         for j in [-1,1]:
             d.box('chalk',j*.37,.018,2.298,.696,.074,.444,True)
             d.box('glass',j*.37,.063,2.32,.618,.023,.37,True)
-        # Forward smoking-room connection on port kept closed.
-        if side<0:door(part('SmokingReturn',x,start+.116),.91,2.09,True)
         d=part('CourtCeiling',6.45,end)
         for i in range(6):
             d.box('chalk',0,1.495+i*1.82,2.614,6.5,.051,.148,True)
