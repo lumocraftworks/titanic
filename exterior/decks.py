@@ -233,6 +233,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*(i+.5)/n,z-rise-.025,w,abs(v-u)/n,rise+.025)
                 continue
+            if name.startswith(('Second class','Library ','Aft entrance ')):
+                rise=(Z[hi]-Z[lo])/n
+                tread('deck',x,u+(v-u)*i/n,z-rise-.025,w,.047,rise+.025)
+                tread('buff',x,u+(v-u)*i/n,z-.026,w,.068,.023)
             tread('deck',x,u+(v-u)*(i+.5)/n,z-stock['tread'],w,abs(v-u)/n,stock['tread'])
         for j in [-1,1]:
             X=x+j*w/2

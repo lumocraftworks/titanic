@@ -220,6 +220,8 @@ structure(q,batches,deck_z,routes,fore)
 import passenger
 passenger.furnish(q,batches,deck_z,register)
 passenger.lining(q,routes,box,batches,deck_z)
+import second_class
+second_class.furnish(q,routes,batches,deck_z,register)
 import restaurant
 restaurant.fit(q,routes,batches,deck_z,register)
 import salon
@@ -315,6 +317,7 @@ for (section,key,*part),(v,f) in batches.items():
     sections.setdefault(section,[]).append(ob)
 chairs(q,deck_z,scene,sections['amidships'],materials)
 passenger.seats(deck_z,scene,sections,materials)
+second_class.seats(deck_z,scene,sections['after'],materials)
 from boats import frame_sets
 frame_sets(q,routes,deck_z,scene,sections,materials)
 bpy.context.view_layer.update()

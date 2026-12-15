@@ -57,7 +57,7 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
        frames.push(obj)
        return
      }
-     if(/^(Dining|Cane|Saloon)Chair/.test(obj.userData.name)){
+     if(/^(Dining|Cane|Saloon|Swivel)Chair/.test(obj.userData.name)){
        if(!chairSets.has(obj.geometry))chairSets.set(obj.geometry,[])
        chairSets.get(obj.geometry).push(obj)
        return
