@@ -31,9 +31,10 @@ export const views=[
  ['Funnel 3 · pipework',-7.45,-124,.58,.59,'T'],
  ['After cargo cranes',4.55,-191.9,2.76,.42,'C'],
  ['Wheelhouse · main helm',0,-26.95,0,-.16,'T'],
- ['Port promenade · chairs',-11.32,-88.7,aft,-.07,'A']
+ ['Port promenade · chairs',-11.32,-88.7,aft,-.07,'A'],
+ ['Officers’ roof ladder',q.roofLadder[0],.66-q.roofLadder[1],aft,.37,'T']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -56,7 +57,7 @@ export function floor(x,y,level='W'){
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)
  return base+q.levels.W*t
 }
-const names={I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
+const names={F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
@@ -151,11 +152,15 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
  }
 }
 export function ladder(pos){
- const [x,s]=q.ladder
- const top=pos.level==='T'
- if(!top&&pos.level!=='A')return
- if(Math.abs(Math.abs(pos.x)-x)>.48||Math.abs(-pos.y-s-(top?-.48:.6))>.72)return
- return {x:Math.sign(pos.x)*x,y:-(s+(top?.62:-.6)),level:top?'A':'T'}
+ const fore=-pos.y<65
+ const [x,s]=fore?q.roofLadder:q.ladder
+ const [low,high]=fore?['T','F']:['A','T']
+ const top=pos.level===high
+ if(!top&&pos.level!==low)return
+ const dir=fore?1:-1
+ const approach=s+dir*(top?.6:-.66)
+ if(Math.abs(Math.abs(pos.x)-x)>.38||Math.abs(-pos.y-approach)>.46)return
+ return {x:Math.sign(pos.x)*x,y:-(s+dir*(top?-.66:.6)),level:top?low:high}
 }
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
@@ -164,7 +169,8 @@ export function guidance(pos){
  if(pos.level==='R')return 'Compass stair · approach from aft between the skylight and platform'
  if(pos.level==='Q')return 'Compass platform · descend facing aft'
  if(pos.level==='S')return 'Steps at both ends, either side of the centreline'
- if(ladder(pos))return 'E · Climb crew ladder '+(pos.level==='T'?'down':'up')
+ if(ladder(pos))return 'E · Climb crew ladder '+(ladder(pos).level==='F'||pos.level==='A'?'up':'down')
+ if(pos.level==='F')return 'Crew inspection · return to either forward ladder beside the collapsibles'
  if(pos.level==='W'&&s< -25&&a<1)return 'Pass beside the hook and walk between the windlasses'
  if(pos.level==='W'&&s< -4&&s>= -20)return 'Follow the breakwater outboard and round its end to reach the stairs'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'

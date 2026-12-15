@@ -33,6 +33,12 @@ try{
  await touch('touchEnd')
  console.log('Walked down starboard stairs')
  await page.setViewportSize({width:844,height:390})
+ await choose(/Officers’ roof ladder/)
+ for(const goal of ['Officers’ roof','Boat Deck']){
+   await el('climb').tap()
+   await page.locator('#zone',{hasText:goal}).waitFor({timeout:16000})
+ }
+ console.log('Returned from the officers’ roof')
  await choose(/Vertical crew ladder/)
  await el('climb').tap()
  await page.locator('#zone',{hasText:'Boat Deck'}).waitFor({timeout:16000})

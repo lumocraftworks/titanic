@@ -96,6 +96,14 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                     (136.2,150.85,3.1,2.89)]:
         solid('T',a,b,-r,r,h)
         box('shell','deck',0,(a+b)/2,5.6388+h,2*r+.2,b-a,.12)
+    # Limit inspection to the fore roof, inboard of collapsibles A and B.
+    # The centre passage begins on the wheelhouse roof behind its forward lip.
+    x,s=q.roofLadder
+    area('F',s+.37,34.5,-4,4)
+    routes['obstacles'].append(['F',q.funnels[0]-5.15,q.funnels[0],-.85,.85])
+    area('F',24.9,s+.4,-2.73,2.73)
+    for sign in (-1,1):
+        routes['obstacles'].append(['T',s-.22,s+.03,sign*x-.26,sign*x+.26])
     # Gymnasium to starboard. Deck-chair store to port of the third casing.
     for a,b,l,r in [(62,80.4,3.3,8.46),(105.9,109.75,-5.55,-3.15),
                     (105.9,111.25,3.15,5.55)]:

@@ -8,7 +8,7 @@ export function drawRoutes(traces){
    ['B','B Deck · forward and aft',15.24,183.3],
    ['A','A Deck · promenade',19,187.16],
    ['T','Boat Deck · bridge and officers’ walk',19.8,169.6],
-   ['RSQ','Raised roofs and compass platform',65,165],
+   ['FRSQ','Officers’ roof, raised roofs and compass platform',23,165],
    ['CPD','After well, poop and docking bridge',178,231],
  ]
  const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1790" width="1700" height="1790">
@@ -21,6 +21,7 @@ export function drawRoutes(traces){
  const stairs=nav.stairs.map(([name,l,h,c,u,v,w,axis])=>[name,l,h,axis?c:(u+v)/2,axis?(u+v)/2:c])
  for(const side of [-1,1]){
    stairs.push(['Forecastle steps','W','W',p.stair_run/2,side*p.stair_offset])
+   stairs.push(['Officers’ ladder','T','F',q.roofLadder[1],side*q.roofLadder[0]])
    stairs.push(['Vertical ladder','A','T',q.ladder[1],side*q.ladder[0]])
  }
  for(let i=0;i<panels.length;i++){
@@ -61,9 +62,9 @@ export function drawRoutes(traces){
  svg.push('<text class="h" x="55" y="1404">Connections   /   S starboard, P port, CL centreline</text>')
  stairs.forEach(([name,l,h,s,x],i)=>{
    const side=Math.abs(x)<.01?'CL':x>0?'S':'P'
-   svg.push(`<text class="b" x="${55+410*Math.floor(i/8)}" y="${1439+31*(i%8)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
+   svg.push(`<text class="b" x="${55+410*Math.floor(i/9)}" y="${1439+29*(i%9)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
  })
- svg.push('<text class="b" x="55" y="1714">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   R/S raised roofs   ·   Q compass   ·   I/H/J/K intermediate landings (listed only)</text>',
+ svg.push('<text class="b" x="55" y="1714">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/H/J/K intermediate landings (listed only)</text>',
  '<text class="b" x="55" y="1744">Overlapping roof and stern paths share a panel. The model admits crew access. Historical passenger permissions and enclosed spaces are outside this map.</text></svg>')
  writeFileSync('docs/views/routes10.svg',svg.join('\n'))
 }

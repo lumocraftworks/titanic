@@ -84,7 +84,7 @@ def bridge(box,face,deck,nav,z):
             for s in [21.96,22.01]:
                 face('bridge','chalk',[(side*(11.64+.69*sin(t)),s,z+h)
                     for t,h in [(a,1.054),(b,1.054),(b,1.119+.62*(1-cos(b))),(a,1.119+.62*(1-cos(a)))]])
-        nav['obstacles'].append(['T',26.82,27.07,side*3.83-.26,side*3.83+.26])
+
 
 def instruments(batches,nav,deck):
     # Static bodies. Keep the passage across the aft half of the shelter free.

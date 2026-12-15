@@ -56,7 +56,8 @@ def edges(q,face,box,width,deck,batches):
             d.girder('chalk',(0,0,2.295),(-sign*.442,0,2.73),.063,.068,True)
             d.box('chalk',0,0,.015,.225,.235,.114,True)
         # Side access ladders on the forward face of the officers' house.
-        d=Parts(batches,'RoofLadder','bridge',(sign*3.83,27.04,deck(3.83,27.04,'T')))
+        x,s=q.roofLadder
+        d=Parts(batches,'RoofLadder','bridge',(sign*x,s,deck(x,s,'T')))
         for j in [-1,1]:
             d.pipe('chalk',[(j*.23,.16,.06),(j*.23,.16,3.31),(j*.23,.11,3.43),
                            (j*.23,-.115,3.43),(j*.23,-.16,2.965)],.029)

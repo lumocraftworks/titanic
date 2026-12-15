@@ -285,6 +285,7 @@ async function init(){
    if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
    if(e.code==='KeyR')jump(0)
    if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX','KeyZ','KeyT','KeyO','KeyQ'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
+   if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
    if(e.code==='KeyE')useLadder()
    if(e.code==='KeyF')$('figures').click()
@@ -319,7 +320,7 @@ async function init(){
    if(climb){
      const {from,to}=climb
      climb.t=Math.min(1,climb.t+dt/3)
-     const t=climb.t,up=from.level==='A'
+     const t=climb.t,up=from.level==='A'||to.level==='F'
      const mix=(a,b,t)=>a+(b-a)*t
      const u=up?clamp((t-.84)/.16,0,1):clamp(t/.16,0,1)
      const v=up?clamp(t/.84,0,1):clamp((t-.16)/.84,0,1)

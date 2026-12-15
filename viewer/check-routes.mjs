@@ -84,6 +84,25 @@ for(const sign of [-1,1]){
  check(landing)
  check(ladder(landing))
 }
+for(const sign of [-1,1]){
+ const [x,s]=q.roofLadder
+ const foot={x:x*sign,y:.66-s,level:'T'}
+ const top=ladder(foot)
+ assert.equal(top.level,'F')
+ assert.deepEqual(ladder(top),foot)
+ check(foot)
+ check(top)
+ roundTrip([[sign*5.45,26.38,'T'],[foot.x,-foot.y,'T']])
+ roundTrip([[top.x,-top.y,'F'],[sign*3.83,33.2,'F'],[0,33.2,'F'],[0,25,'F']])
+ assert(!clear(5.48*sign,-30.9,'F'))
+}
+// Sweep the roof region including the edge of the first funnel ladder.
+for(let i=-40;i<=40;i++)for(let j=249;j<=345;j++){
+ const x=i/10,y=-j/10
+ if(clear(x,y,'F'))check({x,y,level:'F'})
+}
+assert(!clear(0,-33.9,'F'))
+roundTrip([[-3.83,29,'F'],[3.83,29,'F']])
 for(const level of ['B','A','T','C','P']){
  const center=floor(0,-50,level)
  assert(Math.abs(center-floor(q.beam/2,-50,level)-.0762)<1e-6)
