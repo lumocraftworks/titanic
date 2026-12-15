@@ -10,7 +10,7 @@ def rooms(q,nav,wall,solid,area,box):
         wall(level,a,-w,w,pair('forward'),group=key)
         wall(level,b,-w,w,pair('aft') if level=='C' else (),group=key)
         for hand in [-1,1]:
-            wall(level,w*hand,a,b,axis=True)
+            wall(level,w*hand,a,b,axis=True,group=key)
             if level=='C':
                 solid('C',175.9,b,*sorted([hand*6,hand*w]),2.71)
         box('shell','chalk',0,(a+b)/2,q.levels[level]+2.55,2*w,b-a,.095)
@@ -86,10 +86,10 @@ def furnish(q,nav,batches,deck,register):
         d=part('Lift',0,161.5,level)
         for i in range(-7,8):
             d.box('deck',i*.11,-.035,0,.032,.05,2.07,True)
+        for i in range(6):
+            for sign in [-1,1]:
+                d.rod('buff',(-sign*.77,-.07,.1+i*.29),(sign*.77,-.07,.1+(i+1)*.29),.013,True)
         for j in [-1,1]:
-            for i in range(6 if j<0 else 0):
-                d.rod('buff',(-.77,-.07,.1+i*.29),(.77,-.07,.1+(i+1)*.29),.013,True)
-                d.rod('buff',(.77,-.07,.1+i*.29),(-.77,-.07,.1+(i+1)*.29),.013,True)
             d.box('deck',j*.84,-.056,0,.12,.14,2.22,True)
             d.rod('buff',(j*.07,-.12,.94),(j*.07,-.12,1.25),.019,True)
         for h in [.09,1.95,2.12]:
@@ -119,7 +119,7 @@ def furnish(q,nav,batches,deck,register):
             a,b,r,_=q.secondClass[room]
             for i in range(6):
                 s=a+1.04+i*1.69
-                d=part('PictureWindow',hand*(r-.056),s,level,(0,-hand))
+                d=part('PictureWindow',hand*(r-.063),s,level,(0,-hand))
                 d.origin.z+=.79
                 frame(d,1.16,1.35,level=='C',3)
             for i in range(7):
@@ -196,6 +196,39 @@ def furnish(q,nav,batches,deck,register):
         for s in [156,163.24,166.09,170.8,175.48]:
             d=part('DiningBeam',side*8,s,'j')
             d.box('deck',0,0,2.55,9.95,.17,.175,True)
+    # Panel the blind return at the after stair, separate from the lift gates.
+    for level in ['j','k','l','n']:
+        panels(level,183.18,-.86,.86,-1)
+    for level in ['B','C','j','k','l','n']:
+        aft=level in ['j','k','l','n']
+        for hand in [-1,1]:
+            d=part('LandingNewel',hand*.94,183.18 if aft else 161.5,level)
+            for h,r,H in [(.01,.081,.21),(.22,.054,.68),(.9,.079,.112),(1.015,.049,.097)]:
+                d.rod('deck',(0,0,h),(0,0,h+H),r,True,10)
+            d.rod('buff',(0,0,1.105),(0,0,1.149),.055,True,12)
+    # The lobby is for inspection up to the service bulkhead.
+    for hand in [-1,1]:
+        x=-4.39 if hand<0 else 3.39
+        d=part('ServiceDresser',x,153.06,'j')
+        block('j',x,153.06,.76,2.28)
+        for h in [.18,.89,1.39,1.88]:
+            d.box('deck',0,0,h,.76,2.28,.059,True)
+            for y in [-.76,-.38,0,.38,.76]:
+                for i in range(4):
+                    H=h+.059+i*.023
+                    d.rod('chalk',(0,y,H),(0,y,H+.022),.135,True,12)
+        for y in [-1.11,1.11]:d.box('deck',0,y,0,.74,.056,2.03,True)
+    panels('j',157.9,-2.92,2.92,-1)
+    for level in ['B','C']:
+        for hand in [-1,1]:
+            x=(q.secondClass['smoke' if level=='B' else 'library'][2]-.35)*hand
+            d=part('Settee',x,170.1,level)
+            block(level,x,170.1,.62,2.75)
+            d.box('deck',0,0,.09,.56,2.7,.29,True)
+            for y in [-.87,0,.87]:
+                d.box('iron',0,y,.38,.56,.848,.116,True)
+                d.box('iron',hand*.22,y,.495,.12,.848,.524,True)
+            for y in [-1.33,1.33]:d.box('deck',0,y,.33,.56,.09,.36,True)
     # Library forward bookcase, clear of the paired door reveals.
     s=q.secondClass['library'][0]+.32
     block('C',0,s,5.16,.54)

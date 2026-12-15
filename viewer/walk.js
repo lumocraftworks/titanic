@@ -176,6 +176,8 @@ export function zone(x,y,level='W'){
  if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · class division lobby'
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  const {smoke,library,saloon}=q.secondClass
+ if(level==='B'&&s>=161.5&&s<164.5&&ax<3)return 'B Deck · second-class forward staircase'
+ if(level==='j'&&s>=176.03&&ax<3)return 'D Deck · second-class after staircase'
  if(level==='B'&&s>smoke[0]&&s<smoke[1]&&ax<smoke[2])return 'B Deck · second-class smoking room'
  if(level==='C'&&s>library[0]&&s<library[1]&&ax<library[2])return 'C Deck · second-class library'
  if(level==='j'&&s<saloon[0])return 'D Deck · second-class service lobby'

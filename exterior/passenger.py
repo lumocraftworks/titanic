@@ -11,6 +11,7 @@ def rooms(q,routes,area,solid,box):
     def wall(level,s,l,r,doors=(),axis=False,group='passenger'):
         # A door in a transverse wall is centred at x. Swap for a side wall.
         h={'d':3.075,'B':2.62,'C':2.72,'j':2.83}[level]
+        half=.06 if group=="secondRooms" else .05
         def piece(a,b):
             if b-a<.001:return
             if axis and level=='B' and s==p['restaurant'][3]:
@@ -24,8 +25,8 @@ def rooms(q,routes,area,solid,box):
                     last=u+.6
                 box('shell','chalk',s,(last+b)/2,.72,.1,b-last,h-.72)
                 box('shell','chalk',s,(a+b)/2,2.32,.1,b-a,h-2.32)
-            elif axis:solid(level,a,b,s-.05,s+.05,h)
-            else:solid(level,s-.05,s+.05,a,b,h)
+            elif axis:solid(level,a,b,s-half,s+half,h)
+            else:solid(level,s-half,s+half,a,b,h)
         def trim(x,w,t,z,H,mat):
             X,S=(s,x) if axis else (x,s)
             box('shell',mat,X,S,Z[level]+z,t if axis else w,w if axis else t,H)
@@ -33,7 +34,7 @@ def rooms(q,routes,area,solid,box):
             a,b=x-w/2,x+w/2
             assert l<=a<b<=r,(label,a,b,l,r)
             piece(l,a)
-            trim(x,w,.1,2.17,h-2.17,'chalk')
+            trim(x,w,2*half,2.17,h-2.17,'chalk')
             for u in [a,b]:
                 trim(u,.095,.18,0,2.2,'deck')
                 trim(u,.15,.2,0,.22,'deck')
