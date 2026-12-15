@@ -47,8 +47,7 @@ def rooms(q,routes,area,solid,box):
         floor('C',59.75,129,l,r)
         wall('C',sign*(c+w/2),59.8,128.95,axis=True)
         wall('C',sign*(c-w/2),59.8,128.95,[(t,gap,'Cross passage') for t in cross],True)
-        # The cross-deck landing runs to the shell, with the enquiry and
-        # purser counters facing inboard. Port has the cloakroom.
+        # Purser and enquiry counters face inboard. Port has the cloakroom.
         floor('C',48,59.75,*sorted([sign*front,sign*13.34]))
         wall('C',sign*13.34,48,59.75,axis=True)
         for s in [48,59.75]:wall('C',s,*sorted([sign*front,sign*13.34]))
@@ -74,7 +73,7 @@ def rooms(q,routes,area,solid,box):
         wall('d',mid,*sorted([sign*r,sign*width]),[(sign*p['saloonDoor'],2.38,'Dining saloon')])
     solid('d',a,b,-r,r,3.075)
     wall('d',end,-width,width)
-    # C ceiling outside the two corridors and landing. Keep seams clear.
+    # C deck underside outside the two corridors and landing.
     for l,t in [(-width,-c-w/2),(-c+w/2,c-w/2),(c+w/2,width)]:
         runs=[(59.75,end)] if l*t>0 else [(59.75,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,end)]
         for u,v in runs:box('shell','chalk',(l+t)/2,(u+v)/2,Z['C']-.12,t-l,v-u,.06)
@@ -231,3 +230,80 @@ def seats(deck,scene,sections,materials):
             ob.rotation_euler.z=theta
             scene.collection.objects.link(ob)
             sections[zone(s)].append(ob)
+
+def lining(q,routes,box,batches,deck):
+    p=q.passenger
+    # Continuous ceilings mask the structural layer above the accommodation.
+    def ceiling(level,a,b,l,r,h):
+        box('shell','chalk',(l+r)/2,(a+b)/2,q.levels[level]+h,r-l,b-a,.045)
+    c,w=p['alley']
+    for hand in [-1,1]:
+        ceiling('C',59.75,129,*sorted([hand*(c-w/2-.05),hand*(c+w/2+.05)]),2.537)
+    for s in p['crossings']:
+        ceiling('C',s-p['crossWidth']/2,s+p['crossWidth']/2,-c+w/2+.05,c-w/2-.05,2.537)
+    ceiling('B',136.2,154.6,-13.34,13.34,2.547)
+    ceiling('d',59.75,p['dining'][1],-13.34,13.34,2.986)
+    # Tie the beams into ceiling girders on either side of the uptake.
+    for s in [63.4,81.2,86.7,92.2,97.7,103.2]:
+        box('amidships','chalk',0,s,q.levels['d']+2.86,6.2,.21,.21)
+    for hand in [-1,1]:
+        for x in [3.03,6.04,10.71]:
+            box('amidships','chalk',hand*x,83.59,q.levels['d']+2.80,.194,47.68,.201)
+            box('amidships','deck',hand*x,83.59,q.levels['d']+2.787,.213,47.68,.023)
+    for hand in [-1,1]:
+        ceiling('C',48,59.75,*sorted([hand*9.38,hand*13.34]),2.537)
+        ceiling('d',48,59.75,*sorted([hand*7.6,hand*13.34]),2.986)
+    # Panel rails and fluted pilasters. Each run is registered against
+    # a visible wall face with its local +Y normal pointing into the room.
+    def panels(level,x,s,dx,ds,length,height,pitch=1.16):
+        count=max(1,round(length/pitch))
+        w=length/count
+        for i in range(count):
+            X=x+dx*w*(i+.5)
+            S=s+ds*w*(i+.5)
+            d=Parts(batches,'PassengerPanels',zone(S),(X,S,deck(X,S,level)),(dx,ds))
+            for z,h,t in [(0,.142,.063),(.728,.058,.073),(.801,.023,.08),(height-.24,.095,.083),(height-.128,.061,.123)]:
+                d.box('chalk',0,.017,z,w+.003,t,h,True)
+            d.box('chalk',-w*.5,.023,.141,.088,.094,height-.27,True)
+            for a,b in [(.218,.65),(.94,height-.352)]:
+                for j in [-1,1]:
+                    d.box('deck',j*(w/2-.12),.029,a,.026,.032,b-a,True)
+                for z in [a,b]:d.box('deck',0,.029,z,w-.215,.032,.023,True)
+    mid,end,width=p['dining']
+    a,b,r=p['uptake']
+    panels('d',-r,a,1,0,2*r,2.97)
+    panels('d',r,b,-1,0,2*r,2.97)
+    panels('d',width,end,-1,0,width*2,2.97)
+    for hand in [-1,1]:
+        for u,v in [(a,mid-.06),(mid+.06,b)]:
+            panels('d',r*hand,u if hand>0 else v,0,hand,v-u,2.97)
+        for face in [-1,1]:
+            panels('d',hand*(6.32 if face==hand else width),mid-.05*face,face,0,width-6.32,2.97)
+    a,b,end,c,width=p['restaurant']
+    panels('B',4,a,0,1,b-a,2.53)
+    panels('B',4,b,-1,0,4+width,2.53)
+    panels('B',-width,end-.05,1,0,width*2,2.53)
+    for i in range(6):
+        s=137.75+i*3.045
+        l=4 if s<b else -width
+        box('after','chalk',(l+width)/2,s,2.397,width-l,.176,.171)
+        box('after','deck',(l+width)/2,s,2.39,width-l,.201,.026)
+    for x in [-10,-6,-2,2,6,8.82,11.85]:
+        start=a if x>4 else b
+        box('after','chalk',x,(start+end)/2,2.422,.12,end-start,.14)
+    # Inset service counters and pigeonholes. Allow the direct passage to
+    # the side partition. Side doors in the hull stay closed.
+    for s in [52,57.1]:
+        x=12.79
+        d=Parts(batches,'Office','bridge',(x,s,deck(x,s,'C')),(0,-1))
+        d.box('deck',0,0,0,2.42,.52,.936,True)
+        d.box('deck',0,0,.936,2.55,.61,.073,True)
+        d.box('deck',0,-.37,1,2.3,.07,1.24,True)
+        for i in range(8):d.box('deck',(i-3.5)*.32,-.221,1,.026,.27,1.24,True)
+        for i in range(6):d.box('deck',0,-.22,1.02+i*.24,2.31,.3,.027,True)
+        routes['obstacles'].append(['C',s-1.28,s+1.28,12.47,13.3])
+    # Inset ceiling rails and casings, spaced off the cabin doors.
+    for i in range(24):
+        s=60.23+i*2.947
+        for hand in [-1,1]:
+            box(zone(s),'chalk',hand*p['alley'][0],s,q.levels['C']+2.435,1.32,.135,.115)

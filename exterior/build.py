@@ -219,6 +219,7 @@ from structure import structure
 structure(q,batches,deck_z,routes,fore)
 import passenger
 passenger.furnish(q,batches,deck_z,register)
+passenger.lining(q,routes,box,batches,deck_z)
 from wellstairs import trim
 trim(q,batches,deck_z)
 from lower import finish,sidelights

@@ -234,6 +234,12 @@ console.log('All flights, both side routes and promenade connections passed')
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))
  const c=q.passenger.alley[0]
+ // One continuous journey with both stairs. No viewpoint reset at the landings.
+ roundTrip([[side*5,69,'d'],[side*5,57.1,'d'],[side*.79,57.1,'d'],
+   [side*.79,51.375,'2'],[side*3.91,51.375,'C'],[side*3.91,57.1,'C'],
+   [side*c,57.1,'C'],[side*c,135.41,'C'],[0,135.41,'C'],
+   [0,130.825,'6'],[side*3.44,130.825,'B'],[side*3.44,135.41,'B'],
+   [5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B']])
  path('C',[[0,57.1],[c,57.1],[c,134.98],[0,134.98]])
  for(const s of q.passenger.crossings)path('C',[[c,s-1],[c,s],[-c,s],[-c,s+1]])
  path('C',[[12,57.1],[c,57.1],[c,52],[12,52]])

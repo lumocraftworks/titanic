@@ -51,8 +51,10 @@ manager.update(96,false,false)
 for(let i=0;i<100&&manager.pending.size;i++)await new Promise(r=>setTimeout(r,10))
 assert.equal(manager.live.size,1)
 const nearby=manager.live.get('amidships').userData.close
-assert.equal(nearby.length,1)
-const seats=nearby[0]
+assert.equal(nearby.length,3)
+assert(nearby.every(m=>m.isInstancedMesh))
+assert.deepEqual(nearby.map(m=>m.count).sort((a,b)=>a-b),[56,402,432])
+const seats=nearby.find(m=>m.userData.range===5)
 assert(seats.isInstancedMesh)
 assert.equal(seats.count,432)
 manager.closeDetail(new Vector3(0,7,94))

@@ -183,6 +183,7 @@ def balustrade(d,point,x,w,rise,n,grip,cap):
 
 def finish(q,batches,deck):
     from skin import zone
+    from grand_trim import crown,dial,relief
     for key,a,m,b,w,r in wells(q):
         fore=key=='forward'
         top='T' if fore else 'A'
@@ -204,6 +205,7 @@ def finish(q,batches,deck):
             roof.pipe('iron',[pt(i,j) for j in range(9)],.018,True)
         for j in [0,2,6]:
             roof.pipe('deck' if j==0 else 'iron',[pt(i,j) for i in range(33)],.089 if j==0 else .022,True)
+        crown(roof,pt)
         roof.rod('buff',(0,0,2.36),(0,0,2.65),.064,True)
         roof.rod('chalk',(0,0,2.29),(0,0,2.38),.22,True,20)
         width=7.65 if fore else 7.95
@@ -261,7 +263,7 @@ def finish(q,batches,deck):
                         d.box('deck',x+sign*(w/8-.098),.074,h,.036,.04,H-h,True)
                     for z in [h,H]:d.box('deck',x,.074,z,w/4-.16,.04,.037,True)
             if turn!='5':continue
-            # Framed clock study. The figure carving remains unresolved.
+            # Clock and relief study, with the decorative field clear of mouldings.
             for sign in [-1,1]:
                 d.box('deck',sign*1.36,.107,.82,.118,.134,1.62,True)
                 for h in [.88,2.28]:
@@ -272,9 +274,8 @@ def finish(q,batches,deck):
                 d.rod('deck',(.54*sin(t),.087,1.56+.54*cos(t)),(.54*sin(t),.133,1.56+.54*cos(t)),.039,True,6)
             for mat,y,rad in [('deck',.08,.56),('buff',.16,.427),('chalk',.189,.37)]:
                 d.rod(mat,(0,.04,1.56),(0,y,1.56),rad,True,40)
-            for i in range(12):
-                t=i*pi/6
-                d.rod('iron',(.305*sin(t),.20,1.56+.305*cos(t)),(.351*sin(t),.20,1.56+.351*cos(t)),.012,True)
+            dial(d)
+            relief(d)
             for x,z in [(.255,.144),(-.15,.104)]:
                 d.rod('iron',(0,.216,1.56),(x,.216,1.56+z),.016,True)
 
