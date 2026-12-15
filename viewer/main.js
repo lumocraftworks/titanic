@@ -122,8 +122,9 @@ async function init(){
    $('pose').textContent=(up?'Standing · ':'Seated · ')+(up?p.standing:p.seated).toFixed(2)+' m'
  }
  const parallel=new T.OrthographicCamera(-1,1,1,-1,.01,3500)
- let targetX=0,focus=96,elevation=0,profile=false
+ let targetX=0,focus=96,elevation=0,profile=false,departure=false
  const angles={
+   Departure:[1.043169,-.058024,299.097563,47.173675,7.461807],
    Screws:[-1.32,-.045,22,215,-20.6],
    Orbit:[.33,.20,180,96,0],
    Profile:[0,0,168,96,8],
@@ -161,7 +162,9 @@ async function init(){
    Cover:[-.285,.095,4.45,117.32,4.95]
  }
  function inspect(name){
+   departure=name==='Departure'
    if(name==='Screws')dry(true)
+   if(departure)dry(false)
    profile=name==='Profile'
    ;[yaw,pitch,range,focus,elevation,targetX=0]=angles[name]
    for(const b of $('inspection').children){
@@ -282,7 +285,7 @@ async function init(){
    if(dialog()){keys.clear();touch.reset()}
    look((held('ArrowRight')-held('ArrowLeft'))*dt*1.6,(held('ArrowDown')-held('ArrowUp'))*dt*1.1)
    const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
-   const detail=overview&&focus!==96
+   const detail=overview&&!departure&&focus!==96
    const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
@@ -293,9 +296,10 @@ async function init(){
    }
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
-     pitch=clamp(pitch,sea.visible?0:-1.43,1.45)
+     pitch=clamp(pitch,sea.visible?(departure?-.058024:0):-1.43,1.45)
      camera.position.set(targetX+range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
+     if(departure)camera.rotateZ(.021109)
 
    }else{
    if(climb){
@@ -310,6 +314,8 @@ async function init(){
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
+   const fov=overview&&departure?2*Math.atan(Math.max(367.5,500/camera.aspect)/2252.324467)*180/Math.PI:61
+   if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
    manager.closeDetail(camera.position)
    const at=overview?96:-pos.y
    if(Math.abs(at-shadowAt)>12){

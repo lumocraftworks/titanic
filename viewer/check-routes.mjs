@@ -2,7 +2,10 @@ import {check,results} from './check-mesh.mjs'
 import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
+const traces=[]
 function trace(path,level){
+ const line=[]
+ if(process.argv.includes('--map'))traces.push(line)
  const pos={x:path[0][0],y:-path[0][1],level}
  for(const [x,s,expected] of path){
   const dx=x-pos.x,dy=-s-pos.y
@@ -10,6 +13,7 @@ function trace(path,level){
   for(let i=0;i<n;i++){
    const h=floor(pos.x,pos.y,pos.level)
    move(pos,dx/n,dy/n)
+   if(traces.length)line.push([pos.x,-pos.y,pos.level])
    check(pos)
    const rise=Math.abs(floor(pos.x,pos.y,pos.level)-h)
    assert(rise<.095,'Sudden level change '+JSON.stringify({pos,rise}))
@@ -80,3 +84,4 @@ for(const level of ['B','A','T','C','P']){
 }
 console.log('All flights, both side routes and promenade connections passed')
 results()
+if(traces.length)(await import('./route-map.mjs')).drawRoutes(traces)
