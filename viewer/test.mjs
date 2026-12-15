@@ -78,6 +78,11 @@ try{
    await page.keyboard.up('w')
    console.log('Reached',goal,'from',key)
  }
+ await page.keyboard.press('=')
+ for(const goal of ['Officers’ roof','Boat Deck']){
+   await page.keyboard.press('e')
+   await page.locator('#zone').filter({hasText:goal}).waitFor({timeout:16000})
+ }
  await page.keyboard.press('l')
  await page.keyboard.press('e')
  await page.locator('#zone').filter({hasText:'Boat Deck'}).waitFor({timeout:16000})
@@ -110,6 +115,11 @@ try{
    await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('caps-bridge'),null,{timeout:15000})
    await page.waitForFunction(()=>document.querySelector('#stats').textContent.split('Loading')[0].includes('caps-bridge'))
    assert(files.includes('caps-bridge.glb'))
+   await page.getByRole('button',{name:'Rudder',exact:true}).click()
+   assert.equal(await page.locator('#dry').getAttribute('aria-pressed'),'true')
+   await page.getByRole('button',{name:'PortBow',exact:true}).click()
+   assert.equal(await page.locator('#dry').getAttribute('aria-pressed'),'false')
+   await page.waitForFunction(()=>document.querySelector('#stats').textContent.trim().endsWith('Active · shell'))
    await page.getByRole('button',{name:'Departure',exact:true}).click()
    await page.waitForFunction(()=>document.querySelector('#stats').textContent.trim().endsWith('Active · shell'))
  }

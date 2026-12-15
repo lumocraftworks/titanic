@@ -4,6 +4,9 @@ import {Vector3,PerspectiveCamera} from 'three'
 import q from '../exterior/controls.json' with {type:'json'}
 import {sheer} from './walk.js'
 const mast=q.water+205*.3048
+// File:Titanic leaving Southampton.png at 1000 x 600, port bow.
+const port=process.argv.includes('--port')
+const half=port?300:367.5
 const marks=[
  ['Stem',0,1.56,-38.1,933,402],
  ['Waterline',0,q.water,-36.65,921,536],
@@ -16,22 +19,28 @@ const marks=[
  }),
  ['Wing',13.22,5.6388+sheer(22)+2.49-.07,22,488,352],
 ]
-const camera=new PerspectiveCamera(50,1000/735,.03,3500)
+if(port){
+ const pixels=[[250,334],[255,503],[831,402],[460,4],[769,209],
+               [560,205],[634,233],[690,255],[732,274],[612,318]]
+ marks.at(-1)[1]*=-1
+ marks.forEach((row,i)=>row.splice(4,2,...pixels[i]))
+}
+const camera=new PerspectiveCamera(50,500/half,.03,3500)
 function residual([yaw,range,s,h,f,roll]){
  const pitch=Math.asin((q.water+4-h)/range)
  camera.position.set(range*Math.cos(yaw)*Math.cos(pitch),h+range*Math.sin(pitch),s-range*Math.sin(yaw)*Math.cos(pitch))
  camera.lookAt(0,h,s)
  camera.rotateZ(roll)
- camera.fov=2*Math.atan(367.5/f)*180/Math.PI
+ camera.fov=2*Math.atan(half/f)*180/Math.PI
  camera.updateProjectionMatrix()
  camera.updateMatrixWorld()
  return marks.flatMap(([,x,y,z,u,v])=>{
    const p=new Vector3(x,y,z).project(camera)
-   return [500*(1+p.x)-u,367.5*(1-p.y)-v]
+   return [500*(1+p.x)-u,half*(1-p.y)-v]
  })
 }
 const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0)
-let p=[.85,240,56,7,1180,0],lambda=.01
+let p=[port?2.65:.85,240,56,7,1180,0],lambda=.01
 for(let k=0;k<80;k++){
  const r=residual(p)
  const J=p.map((x,i)=>residual(p.map((y,j)=>y+(i===j?1e-6:0))).map((v,j)=>(v-r[j])*1e6))

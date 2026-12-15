@@ -122,9 +122,16 @@ async function init(){
    $('pose').textContent=(up?'Standing · ':'Seated · ')+(up?p.standing:p.seated).toFixed(2)+' m'
  }
  const parallel=new T.OrthographicCamera(-1,1,1,-1,.01,3500)
- let targetX=0,focus=96,elevation=0,profile=false,departure=false
+ let targetX=0,focus=96,elevation=0,profile=false,departure=false,portBow=false
  const angles={
    Departure:[1.043169,-.058024,299.097563,47.173675,7.461807],
+   PortBow:[2.008741,-.113802,171.047341,17.90423,9.540349],
+   Rudder:[-.39,-.09,16,223,-16.7],
+   Chains:[.6,.66,3.45,-24.1,1.07,1.27],
+   Treads:[-.86,.1,4.1,.98,-1.33,5.25],
+   Ladder:[-1.34,.095,4.8,169.65,2.9,9.35],
+   Joint:[.36,.08,5.25,47.89,2.74,13.16],
+   Roof:[.93,.5,8.3,29,7.87,3.3],
    Screws:[-1.32,-.045,22,215,-20.6],
    Orbit:[.33,.20,180,96,0],
    Profile:[0,0,168,96,8],
@@ -172,9 +179,10 @@ async function init(){
  }
  let autoDock=false
  function inspect(name){
-   departure=name==='Departure'
+   portBow=name==='PortBow'
+   departure=portBow||name==='Departure'
    if(autoDock)dry(false)
-   autoDock=name==='Screws'&&sea.visible
+   autoDock=['Screws','Rudder'].includes(name)&&sea.visible
    if(autoDock)dry(true)
    if(departure)dry(false)
    profile=name==='Profile'
@@ -311,10 +319,10 @@ async function init(){
    }
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
-     pitch=clamp(pitch,sea.visible?(departure?-.058024:0):-1.43,1.45)
+     pitch=clamp(pitch,sea.visible?(portBow?-.113802:departure?-.058024:0):-1.43,1.45)
      camera.position.set(targetX+range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
-     if(departure)camera.rotateZ(.021109)
+     if(departure)camera.rotateZ(portBow?-.043795:.021109)
 
    }else{
    if(climb){
@@ -329,7 +337,7 @@ async function init(){
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
-   const fov=overview&&departure?2*Math.atan(Math.max(367.5,500/camera.aspect)/2252.324467)*180/Math.PI:61
+   const fov=overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
    manager.closeDetail(camera.position)
    const at=overview?96:-pos.y
