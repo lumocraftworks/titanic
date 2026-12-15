@@ -39,7 +39,7 @@ def export(name,objects):
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
     n=ob.name
-    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
+    if ob.type!='MESH' or n.startswith(('Stair','Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
         bpy.data.objects.remove(ob,do_unlink=True)
     elif n in ('B.Forecastle','C.Well','Break'): base.append(ob)
     elif n.startswith(('C.','Stair','Break.')): well.append(ob)
@@ -136,7 +136,10 @@ for s,t in zip(stations,stations[1:]):
             for i in range(6):
                 a,b=sign*i/6,sign*(i+1)/6
                 face('shell','deck',[(a*w,s,z),(a*v,t,z),(b*v,t,z),(b*w,s,z)][::sign])
-routes=generate(q,box,face,rings,rail,sec,width)
+# W includes both fore decks in walk.js. Keep these physical flights out of
+# the deck switch table while sharing all construction with the other stairs.
+fore=[['Forecastle','W','B',side*p['stair_offset'],p['stair_run'],0,p['stair_width']] for side in (-1,1)]
+routes=generate(q,box,face,rings,rail,sec,width,fore)
 from fittings import install_cranes,covered_stair,services,cargo_winches
 def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
 edges(batches,p,q,width,deck_z)
@@ -175,7 +178,7 @@ joinery(batches,deck_z,register)
 from bridge import instruments
 instruments(batches,routes,deck_z)
 from structure import structure
-structure(q,batches,deck_z,routes)
+structure(q,batches,deck_z,routes,fore)
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
     rz=24.5*.3048/2;rx=19*.3048/2
@@ -274,7 +277,7 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior study only. See docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
+scene['Study']='Exterior study only. See docs/sprint10.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':

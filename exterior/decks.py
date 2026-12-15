@@ -2,7 +2,7 @@
 import math
 from roofs import raised
 from afterwell import entrance
-def generate(q,box,face,rings,rail,sec,width):
+def generate(q,box,face,rings,rail,sec,width,fore):
     Z=q.levels
     routes=dict(areas=[],obstacles=[],stairs=[])
     def area(level,a,b,left,right):
@@ -168,8 +168,6 @@ def generate(q,box,face,rings,rail,sec,width):
     for side in [-1,1]:
         x,s=q.ladder
         routes['obstacles'].append(['A',s+.14,s+.22,side*x-.3,side*x+.3])
-        for i in [-1,1]:box('shell','iron',x*side+i*.265,s+.18,Z['A'],.052,.062,3.81)
-        for j in range(10):box('shell','iron',x*side,s+.18,Z['A']+.25+j*.28,.53,.06,.04)
         for a,b in [(0,8.98),(9.71,9.84)]:
             for h in [.52,1]:box('shell','iron',side*(a+b)/2,s,Z['T']+h,b-a,.065,.065)
     for h in [.5,1.03]:
@@ -183,7 +181,9 @@ def generate(q,box,face,rings,rail,sec,width):
             for z in [.48,1.03]:box('shell','iron',(left+right)/2,s,z,right-left,.06,.06)
             for i in range(math.ceil((right-left)/1.8)):box('shell','chalk',left+1.8*i,s,0,.06,.06,1.04)
             left=next_left
-    for name,lo,hi,x,u,v,w,*axis in routes['stairs']:
+    for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
+        stock=q.stairStock
+        grip=stock['railHeight']
         def point(c,s,z):return (s,c,z) if axis else (c,s,z)
         def tread(mat,c,s,z,width,depth,h):
             if axis:box('shell',mat,s,c,z,depth,width,h)
@@ -191,16 +191,18 @@ def generate(q,box,face,rings,rail,sec,width):
         n=math.ceil((Z[hi]-Z[lo])/q.maxRiser)
         for i in range(n):
             z=Z[lo]+(Z[hi]-Z[lo])*(i+1)/n
-            tread('deck',x,u+(v-u)*(i+.5)/n,z-.115,w,abs(v-u)/n,.115)
+            tread('deck',x,u+(v-u)*(i+.5)/n,z-stock['tread'],w,abs(v-u)/n,stock['tread'])
         for j in [-1,1]:
             X=x+j*w/2
-            for s,z in [(u,Z[lo]),(v,Z[hi])]:tread('iron',X,s,z,.054,.054,.97)
-            for h in [-.12,.93]:
+            for s,z in [(u,Z[lo]),(v,Z[hi])]:tread('iron',X,s,z,.054,.054,grip+.01)
+            for h in [-.08,grip-.029]:
                 # Give the stringers and handrails thickness from the stair axis.
                 c=X-.025
                 d=X+.025
-                height=.12 if h<0 else .058
+                height=stock['stringer'] if h<0 else .058
                 def line(c,z):return [point(c,u,Z[lo]+z),point(c,v,Z[hi]+z)]
                 for delta in [0,height]:face('shell','iron',line(c,h+delta)+line(d,h+delta)[::-1])
+                for a,z in [(u,Z[lo]+h),(v,Z[hi]+h)]:
+                    face('shell','iron',[point(C,a,H) for C,H in [(c,z),(d,z),(d,z+height),(c,z+height)]])
                 for edge in [c,d]:face('shell','iron',line(edge,h)+line(edge,h+height)[::-1])
     return routes
