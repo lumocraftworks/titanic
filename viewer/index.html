@@ -50,7 +50,8 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 .touch .hud:has(#climb:not([hidden])) footer>div{bottom:114px}
 .touch #zone{font-size:19px}
 .touch #tip{bottom:auto;top:20vh;white-space:normal;width:max-content;max-width:68vw}
-.touch #inspection{top:max(72px,14vh)}
+.touch #inspection:not([hidden]){top:max(72px,14vh);flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;touch-action:pan-x;pointer-events:auto;overscroll-behavior-x:contain;padding-bottom:4px}
+.touch #inspection button{flex:none;touch-action:pan-x}
 .touch button{min-height:44px;touch-action:manipulation}
 .touch #monitor,.touch #heading{display:none}
 .touch header{justify-content:space-between}

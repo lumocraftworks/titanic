@@ -5,7 +5,7 @@ from fittings import Parts
 def ventilators(batches,deck):
     def fixture(name,x,s):
         return Parts(batches,name,'amidships',(x,s,deck(x,s,'T')+2.96))
-    fan=fixture('Port.Sirocco',-2.68,123.18)
+    fan=Parts(batches,'Port.Sirocco','amidships',(-5.32,123.18,deck(-5.32,123.18,'T')+2.96),(-1,0))
     fan.box('chalk',0,0,-.08,1.05,1.02,.26)
     # Scroll across the shaft. The discharge bridges the water pipes.
     def scroll(y,r):
@@ -29,12 +29,12 @@ def ventilators(batches,deck):
     # Taper the upper elbow into a vertical roof penetration.
     rows=[]
     for x,z,angle in [
-            (0,1.27,0),(-.66,1.27,0),(-.86,1.24,.31),(-2.27,.82,.31),(-2.57,.54,1.571),(-2.57,-.11,1.571)]:
+            (0,1.27,0),(-.66,1.27,0),(-.86,1.24,.31),(-1.85,.82,.31),(-2.18,.54,1.571),(-2.18,-.11,1.571)]:
         rows.append([(x-j*.26*sin(angle),i*.36,z+j*.26*cos(angle)) for i,j in [(1,1),(-1,1),(-1,-1),(1,-1)]])
     fan.sweep('chalk',rows)
     for row in rows[1:-1]:
         fan.pipe('chalk',row+[row[0]],.024,True,6)
-    for i,(x,s) in enumerate([(3.01,125.96),(5.10,127.1)]):
+    for i,(x,s) in enumerate([(3.32,125.96),(5.10,127.1)]):
         d=fixture('Mushroom.%d'%i,x,s)
         for lo,hi,r,t,m in [(-.08,.08,.38,.38,'chalk'),(.08,.74,.255,.255,'chalk'),
                              (.55,.84,.315,.315,'port'),(.71,.85,.48,.48,'chalk'),

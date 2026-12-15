@@ -145,6 +145,8 @@ services(q,batches,deck_z)
 from ventilation import ventilators,roof_machinery
 ventilators(batches,deck_z)
 roof_machinery(q,batches,routes,deck_z)
+from skylights import glazing
+glazing(batches,deck_z)
 cargo_winches(routes,batches,deck_z)
 from anchor import anchors
 anchors(batches,p,deck_z,routes)

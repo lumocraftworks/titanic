@@ -2,7 +2,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Box3,Vector3} from 'three'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {nav,clear} from './walk.js'
+import {nav,clear,q,floor} from './walk.js'
 
 const bytes=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
@@ -44,3 +44,39 @@ for(const x of [-1,1]){
 }
 assert(!clear(0,34,'W'))
 console.log('Checked 20 hulls, 32 davits, four funnels and forecastle collision limits')
+
+function bounds(name){
+ const mesh=meshes.get('shell.'+name)
+ assert(mesh,name)
+ return new Box3().setFromObject(mesh,true)
+}
+const [crane,reach,post,head]=q.anchorCrane
+const jib=bounds('AnchorCrane.iron')
+assert(head>post&&Math.abs(jib.max.y-floor(0,crane)-head)<.18)
+assert(Math.abs(jib.max.z+crane-reach)<.22)
+assert(!clear(0,30.85)&&clear(-.65,30.85))
+assert(!clear(0,crane-reach))
+const bower=bounds('Bower.iron')
+assert(bower.max.x>3&&Math.abs(bower.max.x+bower.min.x)<.002)
+assert(Math.abs(bounds('Spar.buff').max.y-q.water-205*.3048)<.001)
+assert(Math.abs(bounds('ForeRig.chalk').min.y-q.water-90*.3048+.08)<.001)
+assert(Math.abs(bounds('Docking.deck').min.z-216.615)<.25)
+for(const sign of [-1,1]){
+ assert(!clear(sign*1.81,-217,'D'))
+ assert(!clear(sign*5.12,-213.04,'P'))
+ assert(!clear(sign*2.22,11.81))
+}
+assert(!clear(-4.29,-78.22,'R'))
+assert(clear(-5.66,-78.22,'R'))
+const lights=meshes.get('shell.EngineLight.glass')
+const panes=new Set()
+lights.traverse(o=>{
+ if(!o.isMesh)return
+ const v=o.geometry.attributes.position
+ for(let i=0;i<v.count;i++){
+   const p=new Vector3().fromBufferAttribute(v,i).applyMatrix4(o.matrixWorld)
+   panes.add([Math.round(p.x),Math.round((p.z-120.36)/1.15-.5)].join('/'))
+ }
+})
+assert.equal(panes.size,32)
+console.log('Checked jib, both anchors, mast heights, docking station, roof clearance and 32 engine-room lights')

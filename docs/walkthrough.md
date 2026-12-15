@@ -17,7 +17,7 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | C, J | Compass platform approach and stewards’ stair on A |
 | K, I | Aft entrance from B and C respectively |
 | Z, O, T | Forward cargo crane, after cargo cranes and third funnel |
-| 0 | Whole ship. Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
+| 0 | Whole ship. Swipe the row of views on touch devices. Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
 
 ## Touch controls
@@ -62,6 +62,10 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with at most three live detail groups and two in-flight loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit and Profile use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 07 test record
+
+Blender 4.5.17 saved and reopened Outfit.blend. Seven sections passed glTF validation. The route test sampled 9,202 positions, including the port offset under the anchor jib, both breakwater approaches, the port roof fan bypass and a crossing of the docking bridge. The LAN browser checks exercised the new inspection views and the seated and standing cameras at 1 and 9. Chromium touch emulation covered the landscape inspection strip, selecting Helm, pinching, returning to the deck and changing speed. The physical phone and tablet have not been tested. Run `node viewer/check-outfit.mjs` for equipment checks after export.
 
 ### Study 06 test record
 

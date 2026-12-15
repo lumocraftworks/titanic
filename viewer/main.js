@@ -137,6 +137,7 @@ async function init(){
    Boats:[.20,.25,25,44,5.5],
    Davits:[2.89,.20,4.38,46.207,5.84,12.2],
    Vents:[-1.24,.46,12,124,9],
+   Engine:[-1.13,.61,16,124.1,8.45],
    Reading:[-2.72,.31,7,78,6.32,-4.25],
    Galley:[2.11,.48,9,139.5,8.1],
    Forecastle:[.58,.66,25,-21,1.8],
@@ -153,6 +154,7 @@ async function init(){
    ;[yaw,pitch,range,focus,elevation,targetX=0]=angles[name]
    for(const b of $('inspection').children){
      if(b.id!=='dry')b.setAttribute('aria-pressed',String(b.textContent===name))
+     if(document.body.classList.contains("touch")&&b.textContent===name)b.scrollIntoView({block:"nearest",inline:"center"})
    }
  }
  for(const name of Object.keys(angles)){

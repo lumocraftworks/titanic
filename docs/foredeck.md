@@ -34,6 +34,22 @@ The stern mooring groups use the same trial post and roller profiles as the bow.
 
 ## Spars, cargo boom and lookout
 
-[The Shipbuilder](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html) gives 205 ft over average draught for the mastheads. With the model waterline this gives z 48.6018 m. The 1 in 6 mast rake is a trial fit to the [profile comparison](https://titanic-cad-plans.website/titanic-plans/). [Cargo-gear research](https://www.encyclopedia-titanica.org/titanic-cargo-gear.html) describes one heavy derrick aft of the foremast. It is shown stowed. [Lookout evidence](https://www.encyclopedia-titanica.org/on-titanics-bridge.html) gives about 90 ft above water and a 15-inch bell. This sets the trial lookout floor, subject to uncertainty about which part was measured. [Fleet’s testimony](https://www.titanicinquiry.org/BOTInq/BOTInq15Fleet01.php) estimates about 40 ft above deck. [AWA Review, figure 17](https://www.antiquewireless.org/wp-content/uploads/2002-AWA-Review-Vol.-15.pdf#page=113) supports the four-wire aerial. Sag, spreader sizes, stays, mast bands, crosstree and boom details are provisional. Downleads, signal equipment and running rigging are incomplete.
+[The Shipbuilder](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html) gives 205 ft over average draught for the mastheads. With the model waterline this gives z 48.6008 m. The 1 in 6 mast rake is a trial fit to the [profile comparison](https://titanic-cad-plans.website/titanic-plans/). [Cargo-gear research](https://www.encyclopedia-titanica.org/titanic-cargo-gear.html) describes one heavy derrick aft of the foremast. It is shown stowed. [Lookout evidence](https://www.encyclopedia-titanica.org/on-titanics-bridge.html) gives about 90 ft above water and a 15-inch bell. This sets the trial lookout floor, subject to uncertainty about which part was measured. [Fleet’s testimony](https://www.titanicinquiry.org/BOTInq/BOTInq15Fleet01.php) estimates about 40 ft above deck. [AWA Review, figure 17](https://www.antiquewireless.org/wp-content/uploads/2002-AWA-Review-Vol.-15.pdf#page=113) supports the four-wire aerial. Sag, spreader sizes, stays, mast bands, crosstree and boom details are provisional. Downleads, signal equipment and running rigging are incomplete.
 
 The first new mesh check found the centreline stem viewpoint beneath the jib. Moving it 0.65 m to port and reserving the low part of the jib keeps the approach clear.
+
+## Engine-room light and exhausts
+
+[Read’s Boat Deck sheet 6](https://titanic-cad-plans.website/titanic-plans/) shows the tank-room end elevations, a horizontal skylight cover arrangement and four bays per side with four round lights each. The centre trunk, louvres and bay positions use the current 119–130 m tank-room envelope. Rounds are nominally 436 mm clear in this trial. The aft air intake and second-class fan-room screens use [figures 16 and 19](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Vent-screen-article.pdf#page=9). The duct below the docking bridge uses a different square grille. The port fan body was moved outboard and its duct turned inward to keep the skylight footprint open. Its exact position, intake profile and clearance to the small return pipes need a measured section.
+
+## Open evidence and geometry checks
+
+| Area | What remains unresolved |
+| --- | --- |
+| Bow | Breakwater crossing, auxiliary anchor stowage, well depth, hawse cutouts and chain terminations |
+| Stern | Kedge anchor, aftermost seat length, fairlead plates and rail openings, staff fittings and steering connections |
+| Hull | As-built offsets, plate overlaps, opening schedule, propeller and rudder details |
+| Superstructure | Remaining fan locations, skylight profiles, window subdivisions, doors, pilot house and bridge-wing equipment |
+| Spars and boats | Cross trees, running lines, aerial feeds, deck attachments, falls, securing gear and individual boat interiors |
+
+Use the previous [evidence register](outfit.md) for the other systems. These entries identify unfinished work. A successful walk or GLB check verifies the model’s behaviour, not its historical fidelity.
