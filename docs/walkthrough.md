@@ -17,7 +17,7 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | C, J | Compass platform approach and stewards’ stair on A |
 | K, I | Aft entrance from B and C respectively |
 | Z, O, T | Forward cargo crane, after cargo cranes and third funnel |
-| 0 | Whole ship. Swipe the row of views on touch devices. Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
+| 0 | Whole ship. Swipe the row of views on touch devices. Choose Wings, Shelter, Passage, Sashes, Plating, Rivets, Gangways, Coal, BowName or Liverpool for [study 08](skin.md). Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
 
 ## Touch controls

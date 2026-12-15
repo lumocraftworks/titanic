@@ -21,7 +21,7 @@ Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2
 
 The viewer will load nearby compartments by section so the browser can preserve close-up detail as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
 
-See [forecastle, stern, roof equipment and spars](docs/foredeck.md), [boats, davits, ventilation, guard rails, anchor gear and funnels](docs/outfit.md) and [cargo handling and exposed pipework](docs/fittings.md) for the evidence and inspection views.
+See [shell openings, exterior joinery, bridge and lettering](docs/skin.md), [forecastle, stern, roof equipment and spars](docs/foredeck.md), [boats, davits, ventilation, guard rails, anchor gear and funnels](docs/outfit.md) and [cargo handling and exposed pipework](docs/fittings.md) for the evidence and inspection views.
 
 The [raised decks and aft entrance study](docs/raised-decks.md) adds walkable roofs, the compass platform, transverse stairs and the second aft entrance. Use **Viewpoints** to try the individual routes.
 
