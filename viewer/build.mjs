@@ -11,7 +11,14 @@ for(const name of assets){
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
  bundled[name]=data.toString('base64')
 }
-const result=await build({entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
+// Only the site operator can choose the destination of a captured view.
+const feedback=process.env.TITANIC_COMMENT_URL||'/comments'
+if(feedback!=='/comments'){
+ const u=new URL(feedback)
+ if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/comments'||u.search||u.hash)
+   throw Error('Expected an HTTPS origin with /comments')
+}
+const result=await build({define:{__COMMENT_URL__:JSON.stringify(feedback)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
 const page=read('viewer/index.html').replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'
 fs.writeFileSync('dist/form/index.html',page)
 fs.writeFileSync('dist/form/Exterior.html',page.replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))

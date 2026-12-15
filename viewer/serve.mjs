@@ -4,10 +4,13 @@ import fs from 'node:fs'
 import {assets} from './sections.js'
 const host=process.argv[2]||'127.0.0.1'
 const port=Number(process.argv[3]||4176)
+const viewerOrigin=process.env.TITANIC_VIEWER_ORIGIN
+if(viewerOrigin&&(!viewerOrigin.startsWith('https://')||new URL(viewerOrigin).origin!==viewerOrigin))
+ throw Error('TITANIC_VIEWER_ORIGIN must be an exact HTTPS origin without a trailing slash')
 const files=['Plan.html','index.html','Exterior.html',...assets.map(n=>n+'.glb')]
 http.createServer((req,res)=>{
  const path=req.url.split('?')[0]
- if(path==='/comments'&&req.method==='POST')return receive(req,res,process.env.TITANIC_INBOX||'observations')
+ if(path==='/comments')return receive(req,res,process.env.TITANIC_INBOX||'observations',viewerOrigin)
  const name=path==='/'?'index.html':path.slice(1)
  if(!files.includes(name)||!['HEAD','GET'].includes(req.method)){
    res.writeHead(404).end();return

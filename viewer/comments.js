@@ -3,6 +3,11 @@ export function comments(snapshot){
  const get=id=>document.getElementById(id)
  const modal=get('observation'),field=get('observationText'),status=get('receipt')
  const save=get('saveComment'),download=get('downloadComment')
+ const endpoint=new URL(typeof __COMMENT_URL__==='string'?__COMMENT_URL__:'/comments',location.href)
+ const offline=location.protocol==='file:'
+ get('commentPolicy').textContent=offline?'Download a copy of the note, image and camera position. Nothing is uploaded.':
+   'Send this note, ship image and camera position to the project team at '+endpoint.host+'. Please leave out personal details.'
+ save.textContent=offline?'Prepare download':'Send feedback'
  let view,blob
  function open(){
    if(document.pointerLockElement)document.exitPointerLock()
@@ -25,7 +30,7 @@ export function comments(snapshot){
    blob=URL.createObjectURL(new Blob([data],{type:'application/json'}))
    download.href=blob
    download.hidden=true
-   if(location.protocol==='file:'){
+   if(offline){
      download.hidden=false
      status.textContent='Offline viewer. Download the note and attach it in chat.'
      return
@@ -34,14 +39,19 @@ export function comments(snapshot){
    field.readOnly=true
    status.textContent='Saving…'
    try{
-     const response=await fetch('/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:data,signal:AbortSignal.timeout(10000)})
+     const response=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',method:'POST',headers:{'Content-Type':'application/json'},body:data,signal:AbortSignal.timeout(10000)})
+     if(response.status===429){
+       status.textContent='Too many requests. Try again in a minute or download your note.'
+       download.hidden=false
+       return
+     }
      if(!response.ok)throw Error()
      const {id}=await response.json()
      if(!id)throw Error()
      field.value=''
      modal.close()
      const toast=get('saved')
-     toast.textContent='Saved on Mac mini · '+id
+     toast.textContent='Feedback received · '+id
      toast.hidden=false
      clearTimeout(toast.timer)
      toast.timer=setTimeout(()=>toast.hidden=true,4500)
