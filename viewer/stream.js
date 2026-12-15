@@ -31,6 +31,7 @@ function release(group){
  for(const resource of resources)resource.dispose()
 }
 export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
+ const identity=new T.Matrix4()
  const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
     new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
@@ -62,7 +63,9 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
        chairSets.get(obj.geometry).push(obj)
        return
      }
-     const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
+     // The exported static meshes already use world coordinates. Preserve
+     // their buffers and only bake transforms on non-identity instances.
+     const geo=obj.matrixWorld.equals(identity)?obj.geometry:obj.geometry.clone().applyMatrix4(obj.matrixWorld)
      if(name in fine){
        obj.material.side=T.DoubleSide
        geo.computeBoundingBox()
