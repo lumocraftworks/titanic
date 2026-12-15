@@ -86,7 +86,7 @@ export const views=[
  ['Smoking room · hearth',4.24,-148.5,3.88,-.09,'A'],
  ['Smoking room · across the bays',-5.6,-150.62,1.49,-.09,'A'],
  ['Port verandah · revolving door',-5.6,-q.court[0]-2.2,0,-.08,'A'],
- ['Smoking room · fireside settee',0,-150.62,aft,-.11,'A'],
+ ['Smoking room · fireside settee',0,-149.72,aft,-.11,'A'],
  ['Service · smoking room bar',-2.50,-157.12,.78,-.14,'A'],
  ['Service · pantry',1.91,-155.46,2.85,-.12,'A'],
  ['Promenade · smoking room bays',11.85,-137.12,aft+.36,-.03,'A'],

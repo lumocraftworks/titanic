@@ -56,9 +56,12 @@ def outfit(q,batches,deck):
             def at(s,z,dx):return side*(x+dx),-s,deck(x,s,'T')+z
             d.girder('chalk',at(a,h,.087),at(b,h,.087),.084,.103,True)
             d.rod('port',at(a,h-.052,.104),at(b,h-.052,.104),.015,True,6)
+            # The fourth funnel discharges onto the raised roof, not
+            # through the smoking-room ceiling to Boat Deck height.
+            sill=q.levels['S']-q.levels['T'] if a==q.smoking[0] else 0
             for s in (a+.14,b-.16):
-                d.pipe('chalk',[at(s,h,.084),at(s,.22,.084),at(s,.13,.124),at(s,.11,.19)],.036,True)
-                for z in (.35,1.55,2.63):
+                d.pipe('chalk',[at(s,h,.084),at(s,sill+.22,.084),at(s,sill+.13,.124),at(s,sill+.11,.19)],.036,True)
+                for z in (sill+.35,1.55,2.63):
                     d.rod('iron',at(s,z,.002),at(s,z,.087),.023,True)
                     d.rod('port',at(s,z-.014,.084),at(s,z+.014,.084),.045,True)
         # Projecting instrument bracket and ring rack on the rail, inboard.

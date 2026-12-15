@@ -1,5 +1,5 @@
 """A Deck public interiors. Local +y faces the room. See docs/sprint20.md."""
-from math import sin,cos,pi,hypot,ceil
+from math import sin,cos,pi,hypot
 from skin import zone
 from fittings import Parts
 
@@ -192,6 +192,9 @@ def furnish(q,batches,deck,routes):
                 for r in [.95,1.39]:d.rod('deck',pt(i,r,0),pt(i,r,.19),.05,True)
         for r,z in [(1.47,1.04),(.84,.375)]:
             d.pipe('buff',[pt(i,r,z) for i in range(10)],.035,True)
+        for i in range(9):
+            d.rod('deck',pt(i+.5,1.38,.53),pt(i+.5,1.38,.98),.022,True)
+            d.rod('buff',pt(i+.5,1.33,.75),pt(i+.5,1.39,.75),.023,True)
         for x in [1.30,2.00]:
             d.box('deck',hand*x,.122,0,.154,.14,2.86,True)
             for z in [.09,.92,2.68]:d.box('buff',hand*x,.144,z,.202,.18,.089,True)
@@ -202,8 +205,55 @@ def furnish(q,batches,deck,routes):
         for z in [1.28,1.65,2.02]:
             d.box('deck',0,0,z,W,L,.042,True)
         for k in [-1,1]:
-            d.box('deck',k*(W/2-.02) if W>L else 0,k*(L/2-.02) if W<L else 0,.996,min(W,.24) if W<L else .04,L if W>L else .04,1.08,True)
+            if W>L:d.box('deck',k*(W/2-.02),0,.996,.04,L,1.08,True)
+            else:d.box('deck',0,k*(L/2-.02),.996,W,.04,1.08,True)
+    service_fittings(part,H)
     seating(part,block,p,routes)
+
+def service_fittings(part,hearth):
+    # Indicative inventory. Keep the two geometries on their own racks.
+    def turn(d,material,x,y,profile):
+        d.sweep(material,[[(x+r*cos(i*pi/6),y+r*sin(i*pi/6),z)
+                           for i in range(12)] for z,r in profile],True)
+    def rack(x,s,length,axis,front):
+        d=part('RackHardware',x,s,*axis)
+        for z in [1.28,1.65,2.02]:
+            d.rod('buff',(-length/2,.113,z+.10),(length/2,.113,z+.10),.009,True)
+            for i in range(-2,3):
+                u=i*(length-.04)/4
+                d.rod('buff',(u,.113,z+.04),(u,.113,z+.109),.012,True)
+        for i in range(-2,3):
+            u=i*(length-.14)/5
+            d.box('deck',u,front,.115,(length-.14)/5-.026,.033,.701,True)
+            d.box('deck',u,front,.835,(length-.14)/5-.026,.034,.092,True)
+            d.rod('buff',(u,front+.02,.88),(u,front+.055,.88),.017,True)
+        return d
+    # Local positive y points toward the staff aisle on both counters.
+    d=rack(-.81,hearth+.18,2.84,(-1,0),.41)
+    for row in range(2):
+        z=[1.322,1.692][row]
+        for i in range(16):
+            if (i+row*3)%7==0:continue
+            x=(i-7.5)*.157
+            h=.25+.016*((i+row)%4)
+            turn(d,'glass',x,0,[(z,.044),(z+.016,.051),(z+h-.101,.051),
+               (z+h-.066,.016),(z+h,.016)])
+            turn(d,'buff',x,0,[(z+h-.012,.018),(z+h+.005,.018)])
+            if i%3:turn(d,'chalk',x,0,[(z+.047,.052),(z+.112,.052)])
+    # Footed glasses on a shallow service tray.
+    d.box('iron',.31,.225,.992,.73,.302,.016,True)
+    for i in range(5):
+        x=.06+i*.125
+        turn(d,'glass',x,.217,[(1.008,.038),(1.015,.038),(1.023,.009),
+             (1.072,.007),(1.102,.04),(1.164,.044)])
+    d=rack(2.90,156.17,2.91,(0,-1),.44)
+    for i in range(-4,5):
+        x=i*.283
+        for j in range(2+(i%4)):
+            z=1.322+.029*j
+            turn(d,'chalk',x,0,[(z,.068),(z+.018,.104),(z+.025,.105)])
+        turn(d,'chalk',x,0,[(1.692,.041),(1.785,.058),(1.79,.058)])
+        d.pipe('chalk',[(x+.056+.036*sin(k*pi/8),0,1.74+.034*cos(k*pi/8)) for k in range(9)],.008,True,6)
 
 def seating(part,block,p,routes):
     # Figs 80 and 83 give the arrangement, not as-fitted chair centres.
