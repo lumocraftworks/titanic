@@ -27,7 +27,7 @@ move(center,0,-8);assert(center.y>15.5)
 assert(floor(0,-5)<-2.74)
 // Follow a continuous route from the bow, around the windlass, to C Deck.
 const route={x:p.bow_xy[0],y:p.bow_xy[1]}
-for(const [x,y] of [[0,28],[0,19],[p.stair_offset,19],[p.stair_offset,-6]]){
+for(const [x,y] of [[-.57,28],[-.57,26],[0,19],[p.stair_offset,19],[p.stair_offset,-6]]){
  move(route,x-route.x,y-route.y)
  assert(Math.hypot(route.x-x,route.y-y)<.001)
 }

@@ -17,7 +17,7 @@ function trace(path,level){
   assert(Math.hypot(pos.x-x,pos.y+s)<.001&&pos.level===expected,JSON.stringify({pos,x,s,expected}))
  }
 }
-roundTrip([[0,-30.85,"W"],[0,-19,"W"],[p.stair_offset,-19,"W"],[p.stair_offset,5,"W"]])
+roundTrip([[0,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[0,-19,"W"],[p.stair_offset,-19,"W"],[p.stair_offset,5,"W"]])
 for(const [name,lo,hi,x,u,v,,cross] of nav.stairs){
  const d=Math.sign(v-u)*.32
  const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,u-d,lo],[x,v+d,hi]]

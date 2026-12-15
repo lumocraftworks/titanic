@@ -147,6 +147,8 @@ ventilators(batches,deck_z)
 cargo_winches(routes,batches,deck_z)
 from anchor import anchors
 anchors(batches,p,deck_z,routes)
+from ground_tackle import ground_tackle
+ground_tackle(batches,routes,deck_z,q,curve)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
 # below the superstructure. They are shallow geometric markers, not holes.
@@ -158,7 +160,7 @@ def port(sign,u,z,rx,rz,mat='glass'):
         pts.append((sign*(curve(s)+.018),s,upper(s)+z+rz*math.sin(theta)))
     absolute(mat,pts[::(-sign)])
 for sign in [-1,1]:
-    for a,b,step,z,r in [(-31,-1,2.45,.42,.125),(18,180,1.95,-1.55,.205),(201,227,2.55,.46,.14)]:
+    for a,b,step,z,r in [(18,180,1.95,-1.55,.205),(201,227,2.55,.46,.14)]:
         for i in range(int((b-a)/step)+1):port(sign,a+step*i,z,r,r)
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
