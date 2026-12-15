@@ -26,6 +26,12 @@ def ventilators(batches,deck):
             fan.rod('iron',(x,y,z),(x,y*1.07,z),.023,True,6)
     fan.rod('iron',(0,.47,.79),(0,1.02,.79),.215,n=16)
     fan.box('chalk',0,.8,-.06,.49,.41,.69)
+    # Intake motor terminal box, cable exit and annular casing flange.
+    fan.box('port',0,.812,1.0,.21,.226,.11,True)
+    fan.pipe('iron',[(0,.915,1.045),(.29,.91,1.045),(.36,.855,.93),(.36,.855,.064)],.018,True,6)
+    for i in range(8):
+        y=.52+i*.062
+        fan.rod('port',(0,y,.79),(0,y+.018,.79),.229,True,14)
     # Taper the upper elbow into a vertical roof penetration.
     rows=[]
     for x,z,angle in [
@@ -81,6 +87,11 @@ def roof_machinery(q,batches,nav,deck):
         for row in [rows[3],rows[4],rows[-1]]:
             d.pipe('chalk',row+[row[0]],.032,True,6)
         d.box('port',-.22,0,2.345,.72,.96,.03)
+        for i in range(11):
+            y=(i-5)*.082
+            d.girder('chalk',(-.535,y,2.337),(.095,y,2.337),.029,.026,True)
+        for j in [-1,1]:
+            d.girder('chalk',(-.22+.181*j,-.475,2.323),(-.22+.181*j,.475,2.323),.031,.024,True)
         d.box('chalk',0,.51,.86,.7,.69,1.42)
         d.box('chalk',0,(entry+.22)/2,1.61,.73,entry-.22,.67)
         d.box('chalk',0,entry-.105,1.57,.81,.09,.78,True)

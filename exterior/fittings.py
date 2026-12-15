@@ -99,15 +99,46 @@ def crane(d,reach,height,r,small):
     # One-sided footplate with railing and controller box.
     top=pivot-.02
     box('iron',-.10*f,.77*f,top-.115,1.35*f,1.08*f,.115)
-    box('port',-.41*f,.55*f,top,.48*f,.44*f,.75*f,True)
     posts=[(-.73,.35),(-.73,1.26),(.08,1.26),(.54,1.26),(.54,.38)]
     for x,y in posts:
         rod('iron',(x*f,y*f,top),(x*f,y*f,top+.98*f),.027,True)
     for h in [.51,.98]:d.pipe('iron',[(x*f,y*f,top+h*f) for x,y in posts],.024,True)
-    for j in range(3):
-        x=.03+j*.15*f
-        rod('iron',(x,.55*f,top),(x-.10,.62*f,top+.93*f),.022,True)
-        rod('port',(x-.10,.62*f,top+.93*f),(x-.10,.62*f,top+1.03*f),.038,True)
+    # Read fig. 2 viewed from the operator’s left. Hoist and slew motors
+    # and the winding drum remain enclosed in the cylindrical pedestal.
+    fine=Parts(d.batches,'Detail.Controls.'+d.name,d.section,d.origin,d.axis[:2])
+    def P(x,y,z):return x*f,y*f,top+z*f
+    def bar(m,a,b,r):fine.rod(m,P(*a),P(*b),r*f,True,6)
+    def plate(m,x,y,z,w,l,h):fine.box(m,*P(x,y,z),w*f,l*f,h*f,True)
+    # Direction controller on the outboard pedestal, two adjacent hand levers.
+    bar('iron',(.34,1.12,0),(.34,1.12,.91),.054)
+    bar('port',(.34,1.12,.90),(.34,1.12,.99),.108)
+    bar('iron',(.34,1.12,.99),(.18,1.12,.99),.018)
+    bar('deck',(.18,1.12,.99),(.18,1.12,1.081),.029)
+    for y in [.933,.739]:
+        plate('port',.364,y,.006,.21,.098,.059)
+        bar('iron',(.39,y,.056),(.245,y,.986),.019)
+        bar('deck',(.245,y,.986),(.23,y,1.103),.029)
+    bar('iron',(.357,.568,.03),(.125,.568,.13),.025)
+    plate('port',.131,.568,.12,.152,.112,.022)
+    for i in range(4):
+        plate('iron',.077+i*.035,.568,.142,.009,.104,.009)
+    # Inspection cover, switch and linkage on the near face of the casing.
+    plate('iron',-.028,.407,.041,.43,.115,.424)
+    plate('port',-.028,.469,.066,.39,.025,.368)
+    for j in [-1,1]:
+        bar('iron',(-.21,.489,.24+j*.17),(.151,.489,.24-j*.17),.013)
+        bar('port',(-.31,.398,.85+j*.093),(-.31,.529,.85+j*.093),.022)
+    bar('iron',(-.31,.529,.73),(-.31,.529,1.01),.019)
+    bar('iron',(-.31,.529,.69),(.012,.529,.69),.019)
+    plate('port',-.09,.398,1.055,.25,.126,.32)
+    bar('deck',(-.24,.458,1.176),(-.24,.458,1.316),.023)
+    for j in range(12):
+        for i in [-1,1]:
+            bar('port',(.37*i,.355,.1+j*.077),(.37*i,.39,.1+j*.077),.019)
+    # Casing panels continue above the lower jib housing.
+    box('iron',-.09*f,.298*f,top+.98*f,.61*f,.146*f,.55*f,True)
+    for i in [-1,1]:
+        beam('iron',(-.6*f,.23*f,top-.59*f),(i*.52*f,1.22*f,top-.106*f),.061*f,.064*f,True)
 
 def install_cranes(q,nav,batches,deck):
     for hold,level,s,x,r,reach,high,angle,section in q.cranes:
@@ -186,6 +217,13 @@ def services(q,batches,deck):
                             (X,-10.4,z),(X,Y+.24,z),(X,Y+.065,z-.06),(X,Y,z-.23),(X,Y,-.24)],radius,True,10)
             for y in [-10.6,Y+.45]:
                 d.rod('iron',(X,y+.036,z),(X,y-.036,z),radius+.03,True,10)
+            # Reinforce the lower bolted flanges where each loop rises.
+            for j in range(6):
+                angle=tau*j/6
+                def stud(z):
+                    X,Y,Z=aft(x,z,gap)
+                    return X+(radius+.023)*cos(angle),Y+(radius+.023)*sin(angle),Z
+                d.rod('iron',stud(1.326),stud(1.478),.012,True,6)
     # Roof guard rails, seven posts down each side of the tank room.
     for side in [-1,1]:
         x=side*6.04
