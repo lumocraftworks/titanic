@@ -33,9 +33,13 @@ export const views=[
  ['Wheelhouse · main helm',0,-26.95,0,-.16,'T'],
  ['Port promenade · chairs',-11.32,-88.7,aft,-.07,'A'],
  ['Officers’ roof ladder',q.roofLadder[0],.66-q.roofLadder[1],aft,.37,'T'],
- ['C Deck · covered promenade',11.95,-171.15,aft,-.08,'C']
+ ['C Deck · covered promenade',11.95,-171.15,aft,-.08,'C'],
+ ['Forward well · down to D',-q.wellStairs.fore.doorX,-3.4,0,-.14,'W'],
+ ['Under poop · down to D',1.9113,-200.4,aft,-.34,'C'],
+ ['After well · third-class entrance',q.wellStairs.aft.doorX,-194.4,aft,-.10,'C'],
+ ['Library stair · C to B',1.85,-165.1,0,.08,'C']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -74,7 +78,9 @@ export const mast=[0,3.55,.48]
 const boxes=[...machinery]
 for(const [key,[y,b,l]] of Object.entries(p.hatches_y_width_length_height)){
  const end=key.startsWith('C')?Math.min(0,y+l/2):y+l/2
- boxes.push([0,(y-l/2+end)/2,b+.05,end-y+l/2])
+ // The forecastle brackets and forward deflector extend beyond the coaming.
+ const extra=key==='B.No1'?.48:0
+ boxes.push([0,(y-l/2+end+extra)/2,b+(extra?2*extra:.05),end-y+l/2+extra])
 }
 const rounds=[mast]
 for(const [y,x] of p.capstans_y_offset)for(const s of [-1,1])rounds.push([s*x,y,p.drum_radius])
@@ -191,6 +197,7 @@ export function guidance(pos){
  if(pos.level==='W'&&s< -25&&a<1)return 'Pass beside the hook and walk between the windlasses'
  if(pos.level==='W'&&s< -4&&s>= -20)return 'Follow the breakwater outboard and round its end to reach the stairs'
  if(pos.level==='C'&&s<186&&a>9.8)return 'Third-class well · raised gate to second-class promenade'
+ if(pos.level==='W'&&s>=0&&s<5&&a>5.89&&a<7.15)return 'Third class · through the doorway to D Deck'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
  if(pos.level==='B'&&s<26)return 'Crew stairs · turn outboard, then walk aft beside the cabins'
  if(pos.level==='A'&&s<27.35)return 'Forward landing · aft to Boat Deck, forward to B'

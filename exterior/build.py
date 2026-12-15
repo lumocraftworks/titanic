@@ -15,7 +15,7 @@ rows={}
 for v in bpy.data.objects['B.Forecastle'].data.vertices:
     rows[v.co.y]=max(rows.get(v.co.y,0),v.co.x)
 p['stations']=sorted(rows.items())
-(out/'layout.json').write_text(json.dumps(p))
+
 assert abs(q.length-q.widths[-1][0]-p['length'])<.001
 assert abs(q.widths[0][0]-p['well_length'])<.001
 import sys
@@ -39,7 +39,7 @@ def export(name,objects):
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
     n=ob.name
-    if ob.type!='MESH' or n.startswith(('Break','Stair','Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
+    if ob.type!='MESH' or n.startswith(('B.No1','C.No2','C.Bunker','Break','Stair','Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
         bpy.data.objects.remove(ob,do_unlink=True)
     elif n in ('B.Forecastle','C.Well'): base.append(ob)
     elif n.startswith(('C.','Stair','Break.')): well.append(ob)
@@ -154,6 +154,9 @@ fore=[['Forecastle','W','B',side*p['stair_offset'],p['stair_run'],0,p['stair_wid
 routes=generate(q,box,face,rings,rail,sec,width,fore)
 from fittings import install_cranes,covered_stair,services,cargo_winches
 def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
+from hatches import install_hatches
+install_hatches(q,p,routes,batches,deck_z,box)
+(out/'layout.json').write_text(json.dumps(p))
 edges(batches,p,q,width,deck_z)
 from boats import boats
 boats(q,routes,batches,deck_z)

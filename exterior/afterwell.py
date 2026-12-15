@@ -5,7 +5,8 @@ def entrance(q,routes,area,solid,box,face,width):
     def block(level,a,b,l,r):
         routes['obstacles'].append([level,a,b,l,r])
     def wall(level,a,b,l,r,h=2.75):
-        solid(level,a,b,l,r,h)
+        # Keep the tops of the houses below the walking surface on B.
+        solid(level,a,b,l,r,min(h,-q.levels['C']-.016) if level=='C' else h)
     area('C',157.85,182.88,-13.02,13.02)
     for i in range(24):
         a,b=[157.8+k*(182.88-157.8)/24 for k in (i,i+1)]
@@ -48,9 +49,6 @@ def entrance(q,routes,area,solid,box,face,width):
     box('shell','chalk',0,187.22,-2.80,7.8,.14,2.82)
     for side in (-1,1):
         def limits(l,r):return sorted([side*l,side*r])
-        # Paired No. 4 hatch envelopes and the side passages out of the well.
-        wall('C',176.31,178.92,*limits(7.25,9.56),.78)
-        box('after','deck',side*8.405,177.615,-1.964,2.35,2.65,.06)
         for a,b in [(7.25,11.42),(12.61,width(182.88)-.015)]:
             wall('C',182.82,182.88,*limits(a,b))
         box('shell','chalk',side*12.015,182.85,-.63,1.19,.06,.63)
@@ -67,13 +65,6 @@ def entrance(q,routes,area,solid,box,face,width):
                 face('after','chalk',[(side*x,u,z) for x,z in
                      [(outer,-.24),(outer-.36,-.24),(outer,-.49)]])
             box('after','chalk',side*(outer-.014),s,-.49,.029,.095,.47)
-        # Top of the shelter deck hatch and its transverse bearers.
-        for k in range(8):
-            box('after','deck',side*8.405,176.474+k*.326,-1.906,2.29,.316,.035)
-        for x in [7.29,9.52]:
-            box('after','iron',side*x,177.615,-1.974,.057,2.67,.123)
-        for u in [176.32,178.91]:
-            box('after','iron',side*8.405,u,-1.974,2.31,.055,.123)
         for level,x,a,b,lo,hi in [('C',7.25,178.65,183.36,181.12,182.32),
                                   ('B',3,178.72,187.12,180.48,181.83)]:
             l,r=limits(x-.065,x+.065)
@@ -99,7 +90,4 @@ def entrance(q,routes,area,solid,box,face,width):
     # Block the mouths of the non-walkable well at the two approach decks.
     block('B',183.18,186.6,-2.92,.83)
     # Plan separates No. 5 and No. 6 by a central electric winch.
-    for a,b,w in q.afterHatches:
-        solid('C',a,b,-w,w,.86,'iron','stern')
-        box('stern','deck',0,(a+b)/2,-1.91,2*w+.06,b-a+.06,.07)
     solid('C',191.35,193.34,-.74,.74,.92,'iron','stern')

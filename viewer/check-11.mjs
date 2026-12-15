@@ -44,3 +44,34 @@ for(const side of [-1,1]){
  height(side*11.9,161.9,'C')
 }
 console.log('Checked',count+4,'landing elevations, both forward entrances, overlying stairs and solid walls')
+
+// Check the exported coamings independently of the Python dimension table.
+// The two No. 4 coamings share one mesh, so split them at the centreline.
+const sizes=[[14,12],[20,16.5],[20,12],[9,6.5],[18,12],[18,10]]
+for(const [index,[width,length]] of sizes.entries()){
+ const number=index+1
+ const mesh=scene.children.find(o=>o.userData.name==='shell.Hatch'+number+'.iron')
+ assert(mesh,'Missing coaming '+number)
+ const vertices=mesh.geometry.attributes.position
+ for(const side of number===4?[-1,1]:[0]){
+   const points=[]
+   for(let i=0;i<vertices.count;i++){
+     const v=new Vector3().fromBufferAttribute(vertices,i).applyMatrix4(mesh.matrixWorld)
+     if(!side||Math.sign(v.x)===side)points.push(v)
+   }
+   const bounds=axis=>{
+     const values=points.map(v=>v[axis])
+     return [Math.min(...values),Math.max(...values)]
+   }
+   const [left,right]=bounds('x'),[fore,aft]=bounds('z')
+   assert(Math.abs(right-left-width*.3048)<.001)
+   assert(Math.abs(aft-fore-length*.3048)<.001)
+   const x=(left+right)/2,y=-(fore+aft)/2
+   for(const level of number<4?['W']:side?['B','C']:['C']){
+     assert(!clear(x,y,level),'Open hatch '+number+' on '+level)
+   }
+   if(side)assert(clear(side*10.8,y,'B')&&clear(side*11.95,y,'C'))
+ }
+}
+assert(!clear(2.65,13.75,'W'))
+console.log('Checked seven hatch footprints, twin trunks, forecastle brackets and passing room')
