@@ -10,7 +10,7 @@ def deck_joints(q,batches,deck):
     for side in [-1,1]:
         # Split at both expansion strips, sheer changes and house setbacks.
         cuts=sorted(set(q.walkwayCuts+[48,59.75,70,75.4,81.2,86.4,105.9,110,120,129,
-                      134.1,151,157.8]+[s for s,_ in q.sheer if 27.5<s<165.4]+
+                      134.1,*q.court[:2]]+[s for s,_ in q.sheer if 27.5<s<165.4]+
                       [s+d for s in q.expansion for d in (-.09,.09)]))
         for a,b in zip(cuts,cuts[1:]):
             if b-a<.01 or any(abs((a+b)/2-s)<.09 for s in q.expansion):continue
@@ -24,7 +24,7 @@ def deck_joints(q,batches,deck):
             wall=(9.53 if a<48 else 8.67 if a<59.75 else 6.8 if a<70 else
                   8.65 if side<0 and 75.4<=a<81.2 else 5.05 if a<81.2 else
                   9.82 if a<105.9 else 6.76 if a<110 else 5.1 if a<120 else
-                  7.2 if a<129 else 9.15 if a<151 else 9.78 if a<157.8 else 9.35)
+                  7.2 if a<129 else 9.56 if a<q.court[0] else 9.78 if a<q.court[1] else 9.35)
             for i in range(int((12.91-wall)/pitch)+1):
                 x=12.91-i*pitch
                 strip(x-gap/2,x+gap/2,a,b)
@@ -64,7 +64,7 @@ def lining(q,batches,deck,side,i,s,S):
             for j in [1,2]:
                 v=u+j*(S-s)/12
                 f.rod('port',at(v,.064,h),at(v,.083,h),.011,True,5)
-    if S<157.75:
+    if S<q.court[1]-.05:
         # Riveting along the beam face and the short flange at its end.
         for k in [0,1]:
             t=s+k*(S-s)/2

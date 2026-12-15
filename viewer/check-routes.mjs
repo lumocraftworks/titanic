@@ -149,12 +149,12 @@ for(const side of [-1,1]){
  const x=side*10.18
  const path=[...foredeck(side),[side*p.stair_offset,6.3,'W'],[-4.05,6.3,'W'],[-4.05,9,'W'],[-4.05,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,199.55,'P'],[side*2,199.55,'P'],[side*2,203,'P'],[side*1.25,203,'P'],[side*1.25,215,'P'],[side*1.05,215,'P'],[side*1.05,229,'P']]
  roundTrip(path)
- roundTrip([[side*11.9,109.7,'A'],[side*11.9,164.65,'A'],[side*8.57,164.65,'A'],[side*8.57,170.22,'A'],[side*9.35,170.22,'A']])
+ roundTrip([[side*11.9,109.7,'A'],[side*11.9,165.08,'A'],[side*8.57,165.08,'A'],[side*8.57,170.22,'A'],[side*9.35,170.22,'A']])
  const promenade=[[x,24.55,'A'],[side*11.9,24.55,'A'],[side*11.9,109.7,'A'],[side*6.12,109.7,'A'],[side*6.12,106.45,'T']]
  trace(promenade,'A');trace(promenade.reverse(),'T')
  const centre=side*q.court[2]
  roundTrip([[side*9.35,170.2,'A'],[side*8.57,170.2,'A'],[side*8.57,166.5,'A'],[0,166.5,'A'],[0,173,'A']])
- roundTrip([[side*8.57,164.65,'A'],[centre,164.65,'A'],[centre,152.24,'A'],[side*5.23,152.24,'A']])
+ roundTrip([[side*8.57,165.08,'A'],[centre,165.08,'A'],[centre,q.courtTables[0],'A'],[side*5.23,q.courtTables[0],'A']])
  const climb=ladder({x:side*9.35,y:-170.2,level:'A'})
  assert.equal(climb.level,'T')
  assert.equal(ladder(climb).level,'A')
@@ -259,7 +259,7 @@ for(const [level,s,x,w,label,axis] of nav.passenger){
 const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
 const {galleryX:g,aftX:port,smokeDoor:door,readingDoor:read}=q.publicA
 publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
-            [-door,132],[-door,146.7],[-5.6,146.7],[-5.6,161]])
+            [-door,132],[-door,150.62],[-5.6,150.62],[-5.6,165.08]])
 // Climb from B, change sides through the lounge and descend to B by the
 // other Grand. Carry the same visitor across both half landings.
 function grandApproach([a,run,width,landing],sign,turn){
@@ -270,10 +270,10 @@ roundTrip([...grandApproach(q.grand.forward,1,'4'),[g,56.63,'A'],[g,93.85,'A'],
  [port,93.85,'A'],[port,135.41,'A'],...grandApproach(q.grand.after,-1,'7').reverse()])
 publicWalk([[g,read],[-6,read],[-6,77.4]])
 publicWalk([[port,93.85],[port,108],[port,128],[port,135.61],
-            [door,135.61],[door,146.7],[-door,146.7]])
+            [door,135.61],[door,150.62],[-door,150.62]])
 publicWalk([[g,93.85],[g,108.32]])
-publicWalk([[5.6,161],[5.6,152.4]])
-assert(!clear(5.6,-151,'A'),'No starboard smoking room door')
+publicWalk([[5.6,165.08],[5.6,q.court[0]+1.36]])
+assert(!clear(5.6,-q.court[0],'A'),'No starboard smoking room door')
 for(const [level,s,x,width,name,axis] of nav.publicA){
  for(const offset of [-1,0,1]){
    const delta=offset*(width/2-.38)

@@ -28,7 +28,7 @@ for(const [kind,x,s] of nav.salon)assert(!clear(x,-s,'A'),kind+' at '+x+','+s)
 const queue=[[41,582]],seen=new Set(),reachable=new Set()
 for(let i=0;i<queue.length;i++){
  const [u,v]=queue[i],x=u/10,s=v/10
- if(v<565||v>1560||Math.abs(u)>78||(v>=597&&v<881&&u>50)||(v>=1059&&v<1290&&u< -48)||seen.has(u+':'+v))continue
+ if(v<565||v>1620||Math.abs(u)>78||(v>=597&&v<881&&u>50)||(v>=1059&&v<1290&&u< -48)||seen.has(u+':'+v))continue
  seen.add(u+':'+v)
  if(!clear(x,-s,'A'))continue
  reachable.add(u+':'+v)

@@ -56,7 +56,7 @@ def furnish(q,batches,deck,routes):
     for hand in [-1,1]:
         panels(hand*3.15,(p['bookcase']+aft)/2,0,hand,aft-p['bookcase'])
         panels(hand*2.89,(smoke+p['ventEnd'])/2,0,hand,p['ventEnd']-smoke)
-        panels(hand*7.84,142.61,0,-hand,4.22)
+        panels(hand*7.84,146.41,0,-hand,1.10)
         panels(hand*6.95,aft-.056,1,0,3.14)
         panels(hand*6.43,smoke+.056,-1,0,2.75)
     panels(-.15,bend+.056,-1,0,6.33,light=True)
@@ -116,9 +116,9 @@ def furnish(q,batches,deck,routes):
     # Ceiling panels follow the principal axes, in particular the lateral
     # span across the aft end of the ventilating trunk. Relief only.
     for x,s,w,l in [(-5.975,77.9,4.92,4.51),(-2.55,84.25,11.11,6.97),
-                    (0,93.23,16.61,9.62),(0,146.41,15.14,5.92)]+[
+                    (0,93.23,16.61,9.62),(0,150.14,15.14,8.47)]+[
                     (hand*x,s,w,l) for hand in [-1,1]
-                    for x,s,w,l in [(5.91,101.98,4.87,6.91),(5.41,139.79,4.43,6.31)]]:
+                    for x,s,w,l in [(5.91,101.98,4.87,6.91),(5.41,140.96,4.43,8.85)]]:
         d=part('Plaster',x,s)
         for off in [0,.122]:
             for j in [-1,1]:
@@ -128,7 +128,7 @@ def furnish(q,batches,deck,routes):
             d.pipe('chalk',[(w*.4*r*cos(i*pi/32),l*.4*r*sin(i*pi/32),3.312) for i in range(65)],.041,True)
         for r in [.25,.42]:
             d.rod('chalk',(0,0,3.24+r*.13),(0,0,3.40),r,True,24)
-    for s,w in [(84.3,11.61),(91.60,17.1),(96.69,17.1),(144.62,15.74),(148.64,15.74)]:
+    for s,w in [(84.3,11.61),(91.60,17.1),(96.69,17.1),(147.21,15.74),(153.18,15.74)]:
         d=part('Beam',-2.7 if s<fore else 0,s)
         for z,b,h in [(3.087,.28,.061),(3.148,.21,.15),(3.298,.36,.085)]:
             d.box('chalk',0,0,z,w,b,h,True)
@@ -229,18 +229,18 @@ def seating(part,block,p,routes):
         chair(hand*1.33,92.54,hand*.55)
         chair(hand*2.38,92.48,-hand*.64)
         # Smoking saloon side groups and after cross space.
-        for s in [138.65,142.5,148.39]:
-            if s==148.39 and hand<0:
+        for s in [139.11,143.18,148.47,152.98]:
+            if s==152.98 and hand<0:
                 table(-6.59,s,[0,pi])
             else:
-                table(hand*(6.25 if s==142.5 else 6.01),s,diag)
-        for s in [138,147.87]:chair(hand*7.45,s,-hand*pi/2,1.72)
-        chair(hand*1.08,144.37,pi+hand*.41,1.71)
-        chair(hand*2.76,148.47,hand*.73)
+                table(hand*(6.25 if s==143.18 else 6.01),s,diag)
+        for s in [139.11,143.18,148.47,152.98]:chair(hand*7.45,s,-hand*pi/2,1.72)
+        chair(hand*1.08,146.81,pi+hand*.41,1.71)
+        chair(hand*2.76,152.88,hand*.73)
     table(0,95.67,four)
-    table(0,145.51,oval=True)
+    table(0,148.54,oval=True)
     # Slender flanged posts on either side of the principal ceiling panels.
-    for s,x in [(84.3,-2.38),(91.60,2.93),(96.69,5.15),(144.62,3.23),(148.64,-3.55)]:
+    for s,x in [(84.3,-2.38),(91.60,2.93),(96.69,5.15),(147.21,3.23),(153.18,-3.55)]:
         for X in ([x] if s==84.3 else [-abs(x),abs(x)]):
             d=item('Column',X,s,.297,.297)
             for z,H,r in [(0,.20,.148),(.20,.264,.119),(.264,3.05,.078),(3.05,3.13,.111),(3.13,3.225,.141),(3.225,3.39,.179)]:

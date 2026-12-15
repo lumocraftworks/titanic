@@ -23,7 +23,7 @@ for(const [id,target] of [['S1','Crew stair · D Deck'],['S3','Crew stair · B D
  }
 }
 for(const side of [-1,1]){
- for(const s of [152.53,155.83])for(const x of [4.35,8.17])assert(!clear(side*x,-s,'A'))
+ for(const s of q.courtTables)for(const x of [4.35,8.17])assert(!clear(side*x,-s,'A'))
  assert(clear(side*q.court[2],-q.court[1],'A'))
  assert(!clear(side*9.7,-q.courtLights[0],'A'))
  assert(!clear(side*1.91,-164.84,'A'))

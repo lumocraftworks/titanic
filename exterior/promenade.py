@@ -103,7 +103,7 @@ def promenade(q,batches,deck,nav):
                 # stair opening. Carry the framing across the verandah return.
                 inner=(8.65 if t<105.9 else 5.35 if t<110 else 5 if t<120
                        else 7.2 if t<129 else 9.05 if t<134.1 else q.smokeBase
-                       if t<151 else 9.75 if t<157.8 else 8.04)
+                       if t<q.court[0] else 9.75 if t<q.court[1] else 8.04)
                 for outline in (q.loungeBays,q.smokeBays):
                     for (u,l),(v,r) in zip(outline,outline[1:]):
                         if u<=t<v:inner=l+(r-l)*(t-u)/(v-u)
@@ -113,10 +113,10 @@ def promenade(q,batches,deck,nav):
                 g=Parts(batches,'A.Beam',zone(t),(x,t,deck(x,t,'T')))
                 g.girder('chalk',(0,0,-.184),(-side*width,0,-.15),.032,.148,True)
                 g.girder('chalk',(0,0,-.258),(-side*width,0,-.224),.106,.019,True)
-            if S>157.8:
-                u=max(157.8,s)
+            if S>q.court[1]:
+                u=max(q.court[1],s)
                 d.girder('chalk',pt(u,2.605,5.08),pt(S,2.605,5.08),.129,.152,True)
-            if S>157.75 or 106<S<120:continue
+            if S>q.court[1]-.05 or 106<S<120:continue
             # Keep the innermost run clear of the verandah wall.
             for off,r in [(1.76,.042),(2.90,.073),(3.22,.056)]:
                 a,b=pt(s,2.546,off),pt(S,2.546,off)

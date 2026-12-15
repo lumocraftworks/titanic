@@ -111,8 +111,7 @@ def joinery(batches,deck,register,q):
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
         for s in q.courtLights:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
-        for s,x in [(62.5,6.8),(141.1,q.smokeBase)]:
-            door(part('A.Door',x,s,'A'),.78,2.035,s!=132)
+        door(part('A.Door',6.8,62.5,'A'),.78,2.035,True)
         # Parked behind the jamb so the crew landing remains open.
         slide=part('Sliding',10.785,25.46,'A')
         slide.box('chalk',0,.046,.038,.86,.079,2.015)

@@ -6,7 +6,7 @@ from joinery import frame,door
 def courts(q,routes,solid,box):
     start,end,x,w=q.court
     z=q.levels['A']
-    solid('A',start,end,-3.15,3.15,2.86)
+    solid('A',start,157.8,-3.15,3.15,2.86)
     for side in [-1,1]:
         def wall(a,b,l,r,h=2.86):
             solid('A',a,b,*sorted([side*l,side*r]),h)
@@ -37,7 +37,7 @@ def courts(q,routes,solid,box):
         for X in [2.92,6.94]:
             routes['obstacles'].append(['A',169.37,169.51,side*X-.07,side*X+.07])
         routes['obstacles'].append(['A',164.59,165.17,side*1.91-.962,side*1.91+.962])
-        for s in [152.53,155.83]:
+        for s in q.courtTables:
             for X in [4.35,8.17]:
                 routes['obstacles'].append(['A',s-1.063,s+1.063,side*X-.435,side*X+.435])
 
@@ -83,7 +83,7 @@ def furnishings(q,batches,deck):
             d.box('chalk',j*.37,.018,2.298,.696,.074,.444,True)
             d.box('glass',j*.37,.063,2.32,.618,.023,.37,True)
         d=part('CourtCeiling',6.45,end)
-        for i in range(6):
+        for i in range(3):
             d.box('chalk',0,1.495+i*1.82,2.614,6.5,.051,.148,True)
             d.box('chalk',0,1.495+i*1.82,2.605,6.5,.127,.021,True)
         # Shallow lattice over the forward wall. Clear the smoking-room door.
@@ -93,13 +93,13 @@ def furnishings(q,batches,deck):
                 trellis.box('chalk',(k-4)*.172,0,.222,.021,.034,2.179,True)
             for k in range(13):
                 trellis.box('chalk',0,.014,.233+k*.179,1.4,.026,.023,True)
-        for i in range(5):
+        for i in range(6):
             d.box('chalk',0,-.4-i*1.42,2.61,6.49,.06,.118,True)
         for X in [4.33,8.04]:
             col=part('CanopyPost',X,end+1.495)
             for a,b,r in [(-.02,.11,.091),(.11,2.61,.054),(2.61,2.76,.088)]:
                 col.rod('chalk',(0,0,a),(0,0,b),r,True,10)
-        for s in [152.53,155.83]:
+        for s in q.courtTables:
             for X in [4.35,8.17]:
                 table=part('CourtTable',X,s)
                 table.rod('deck',(0,0,.707),(0,0,.752),.407,True,24)

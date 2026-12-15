@@ -64,8 +64,8 @@ export const views=[
  ['Bridge · port cab',-9.68,-22.915,-Math.PI/2,-.052,'T'],
  ['Wheelhouse · chart room',q.chart[0]*2.1,-26.26,aft,-.09,'T'],
  ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T'],
- ['Port · verandah entrance',-q.court[2],-163.48,0,-.065,'A'],
- ['Starboard · verandah entrance',q.court[2],-163.48,0,-.065,'A'],
+ ['Port · verandah entrance',-q.court[2],-167.2,0,-.065,'A'],
+ ['Starboard · verandah entrance',q.court[2],-167.2,0,-.065,'A'],
  ['Reception · from the D staircase',2.33,-58.76,aft-.61,-.08,'d'],
  ['Reception · looking to the Grand',5,-68,-.21,-.06,'d'],
  ['First class · dining saloon',5,-79.3,aft+.18,-.08,'d'],
@@ -83,9 +83,9 @@ export const views=[
  ['Lounge · fireplace',-4.07,-98.75,.61,-.10,'A'],
  ['Port gallery · after Grand',-4.07,-121.3,aft,-.08,'A'],
  ['After Grand · smoking room approach',-4.24,-134.83,aft,-.08,'A'],
- ['Smoking room · hearth',4.24,-144.4,3.88,-.09,'A'],
- ['Smoking room · across the bays',-5.6,-146.7,1.49,-.09,'A'],
- ['Port verandah · revolving door',-5.6,-153.2,0,-.08,'A']
+ ['Smoking room · hearth',4.24,-148.5,3.88,-.09,'A'],
+ ['Smoking room · across the bays',-5.6,-150.62,1.49,-.09,'A'],
+ ['Port verandah · revolving door',-5.6,-q.court[0]-2.2,0,-.08,'A']
 ]
 export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
