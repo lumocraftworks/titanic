@@ -4,6 +4,9 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 
 | Control | Action |
 | --- | --- |
+| Shift + left or right bracket | Working passage at the Grand door or the after landing (`?start=E1`, `?start=E2`) |
+| Shift + comma or period | Dining stair top or forward dining room (`?start=E3`, `?start=E4`) |
+| Shift + semicolon or apostrophe | After dining room or the E cross passage (`?start=E5`, `?start=E6`) |
 | Shift + 3 to 6 | Forward A and Boat Deck, after A, forward E (`?start=G1` to `?start=G4`) |
 | Shift + 0 | D Deck candelabrum and divided stair (`?start=G8`) |
 | Shift + 7 to 9 | E working passage, C library descent, F forward stair (`?start=G5` to `?start=G7`) |
@@ -93,6 +96,12 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 15 test record
+
+[Six viewpoints and construction notes](sprint15.md) · [Walk map](views/routes15.svg)
+
+Run `node viewer/check-15.mjs` after building. The route suite checks 59,388 floor and headroom positions. The touch-emulated browser descended to the after dining room and entered the forward Grand from the working passage. Use **Viewpoints** on touch devices to repeat the walks.
 
 ### Study 14 test record
 
