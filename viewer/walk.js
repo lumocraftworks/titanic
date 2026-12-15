@@ -101,6 +101,7 @@ export function floor(x,y,level='W'){
    const h=(1-fraction)*q.levels[lo]+fraction*q.levels[hi]
    return base+h
  }
+ if(level==='E'&&s>=q.passage.profile[0][0])return base+interp(q.passage.profile,Math.min(s,q.passage.end))
  if(level!=='W')return base+q.levels[level]
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)
  return base+q.levels.W*t
@@ -111,6 +112,10 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='z')return 'E Deck · dining stairs'
+ if(level==='m')return 'F Deck · dining landing'
+ if(level==='E'&&Math.abs(-y-q.passage.doors[1][1])<1.37)return 'E Deck · cross passage'
+ if(level==='E'&&x>0&&-y>15.24)return 'E Deck · starboard alley'
  if(level==='E'&&-y>=15.24)return 'E Deck · working passage'
  if('1234567'.includes(level))return 'Grand Staircase · half landing'
  if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:7.6,d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:6.7})[level])))
@@ -205,6 +210,12 @@ function step(pos,x,s){
  let next=level
  if(level==='W'&&pos.y<=0&&s<0&&foreDoor(x))next='L'
  if(level==='L'&&s>=0&&foreDoor(x))next='W'
+ if(typeof level==='string')for(const [room,X,a,b] of nav.portals){
+   if((level!=='E'&&level!==room)||s<a+pad||s>b-pad)continue
+   const signed=Math.sign(X)*(x-X),before=Math.sign(X)*(pos.x-X)
+   if(level==='E'&&before>=0&&signed<0)next=room
+   if(level===room&&before<=0&&signed>0)next='E'
+ }
  if(typeof level==='number'){
    const [,lo,hi,,u,v,,cross]=nav.stairs[level]
    const t=flight(level,x,s)
@@ -270,7 +281,15 @@ export function guidance(pos){
    if(pos.level==='n'||(pos.level==='l'&&s<170))return 'Lowest landing · return up the stair'
    return s<170?'Port down · starboard up':'Starboard down · port up'
  }
- if(pos.level==='E'&&s>=15.24)return 'Working passage · follow the offset around the engine room · closed branches'
+ if(pos.level==='z')return 'Port pair down aft · starboard pair down forward'
+ if(pos.level==='m')return 'F dining landing · return up the facing stair'
+ if(pos.level==='E'&&s>=15.24){
+   if(Math.abs(s-163.32)<1.37)return 'Cross passage · second class inboard · gangway closed outboard'
+   if(pos.x>0)return 'Starboard alley · forward Grand and both second-class stairs'
+   if(Math.abs(s-94.5)<5)return 'Inboard to third-class dining stairs'
+   if(s>187)return 'Aft to third-class entrance · forward to second-class stairs'
+   return 'Working passage · forward Grand, dining and second-class doors inboard'
+ }
  if(pos.level==='N'||pos.level==='h')return 'Walk forward beside the stair and turn aft to descend'
  if(pos.level==='E'&&s>0&&pos.x>0)return 'Starboard landing · return to D'
  if(pos.level==='E'&&s>0)return 'Port · aft to the working passage or forward around the stair to descend'

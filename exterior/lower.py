@@ -97,24 +97,8 @@ def lower(q,routes,box):
 
 def finish(q,batches,deck):
     from skin import zone
-    cfg=q.passage
-    t,u=cfg['turns']
-    for a,b,x in [(q.lower['afterPair'][2],t,cfg['centre']),
-                  (t+cfg['width'],u,cfg['outer']),(u+cfg['width'],cfg['end'],cfg['centre'])]:
-        s=a
-        while s<b:
-            end=min(s+3.6576,b)
-            d=Parts(batches,'PassageServices',zone(s),(0,0,0))
-            for r,offset in [(.052,.32),(.036,.53)]:
-                X=x-cfg['width']/2+offset
-                def at(v):return X,-v,deck(X,v,'U')-.31+r
-                d.rod('chalk',at(s),at(end),r,True,8)
-                d.rod('iron',at(s),at(s+.048),r+.025,True,10)
-            s=end
-    # Emergency branches shown shut. Adjacent cabins are outside the study.
-    for u in [57.1,162.55]:
-        x=q.passage['centre']+q.passage['width']/2-.045
-        door(Parts(batches,'PassageLeaf',zone(u),(x,u,deck(x,u,'E')),(0,-1)),.89,2.03)
+    from passage import finish as passage_trim
+    passage_trim(q,batches,deck)
     # Coaming posts, cargo trunk protectors and frame angles.
     for i in [1,2]:
         a=q.hatchStations[i]
@@ -180,7 +164,11 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
         else:
             deck(l,lo,hi,L,R)
             barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
-        for x in [L,R]:panel(x,lo,hi,.08,z,h)
+        for x in [L,R]:
+            if l=='N' and x==L:
+                from passage import openings
+                for start,end in openings(q,l,x,lo,hi):panel(x,start,end,.08,z,h)
+            else:panel(x,lo,hi,.08,z,h)
         for s in [lo,hi]:
             if c<0 and l=='E' and s==hi:
                 x=q.passage['centre']
@@ -208,7 +196,9 @@ def second(q,routes,area,solid,box):
             routes['obstacles'].append([low,*sorted((entrance+(.21 if aft else -.21),back)),-2.92,2.92])
             for side in [-1,1]:
                 X=side*2.9
-                box('shell','chalk',X,(a+b)/2,z,.22,b-a+.08,h)
+                from passage import openings
+                for u,v in openings(q,low,X,a-.04,b+.04):
+                    box('shell','chalk',X,(u+v)/2,z,.22,v-u,h)
                 for s in [entrance,turn]:
                     box('shell','deck',side*.93,s,z,.082,.082,1.02)
             for s in [front,back]:box('shell','chalk',0,s,z,5.96,.16,h)
@@ -218,40 +208,3 @@ def second(q,routes,area,solid,box):
                 box('shell','deck',0,(back+entrance)/2,z-.12,5.8,abs(back-entrance),.12)
             # Below each half landing the opposing rails frame a central screen.
             box('shell','chalk',0,(turn+entrance)/2,z,1.72,abs(turn-entrance),h)
-
-def passage(q,routes,area,solid,box):
-    cfg=q.passage
-    t,u=cfg['turns']
-    x,y=cfg['centre'],cfg['outer']
-    w=cfg['width']/2
-    z=q.levels['E']
-    h=q.levels['U']-z-.12
-    rows=[(q.lower['afterPair'][2],t,x-w,x+w),(t,t+2*w,y-w,x+w),
-          (t+2*w,u,y-w,y+w),(u,u+2*w,y-w,x+w),(u+2*w,cfg['end'],x-w,x+w)]
-    for i,(a,b,L,R) in enumerate(rows):
-        area('E',a,b,L,R)
-        for height in [z-.12,z+h]:
-            box('shell','deck',(L+R)/2,(a+b)/2,height,R-L,b-a,.12)
-        # Stiffened deckhead, skirting and service lines. Keep pipe runs in
-        # individual straight bays, terminated at each transverse bulkhead.
-        if R-L<3:
-            for X in [L,R]:
-                box('shell','iron',X,(a+b)/2,z,.155,b-a,.11)
-            for k in range(int((b-a)/1.8288)):
-                s=a+(k+.5)*1.8288
-                box('shell','chalk',(L+R)/2,s,z+h-.098,R-L,.019,.098)
-                box('shell','chalk',(L+R)/2,s,z+h-.105,R-L,.086,.018)
-                box('shell','iron',L+.42,s,z+h-.213,.452,.037,.019)
-                for X in [L+.21,L+.63]:box('shell','iron',X,s,z+h-.21,.017,.037,.12)
-        for X in [L,R]:
-            solid('E',a,b,X-.04,X+.04,h)
-            for k in range(int((b-a)/3.65)):
-                s=a+(k+.5)*3.65
-                box('shell','chalk',X,s,z,.19,.085,h)
-                box('shell','iron',X,s,z+.93,.26,.09,.06)
-                box('shell','deck',X,s,z+.95,.22,3.65,.056)
-        if i:
-            for j in [2,3]:
-                l,r=sorted([rows[i-1][j],rows[i][j]])
-                if l!=r:solid('E',a-.04,a+.04,l,r,h)
-    solid('E',b-.04,b+.04,L,R,h)

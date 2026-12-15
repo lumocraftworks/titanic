@@ -3,6 +3,27 @@ import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[]
+// Through walks from the exposed wells. E side doors open for inspection.
+const portRun=[[-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.1,'E'],
+ [-5.78,148.1,'E'],[-5.78,203.04,'E'],[-3.08,203.04,'N']]
+roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,
+ [-3.08,207.7,'N'],[-1.9113,207.7,'N'],[-1.9113,202.6,'V']])
+roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[6.85,57.1,'E'],[6.85,123.17,'E'],
+ [8.31,123.17,'E'],[8.31,147.47,'E'],[6.85,147.47,'E'],[6.85,181.42,'E'],
+ [0,181.42,'k'],[-5.78,181.42,'E']])
+roundTrip([[-12.41,163.32,'E'],[0,163.32,'k'],[12.41,163.32,'E']])
+roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[0,51.38,'1'],[3.87,51.38,'d']])
+for(const side of [-1,1]){
+ roundTrip([[side<0?-5.78:6.85,163.32,'E'],[1.85,163.32,'k'],[1.85,158.7,'p'],
+   [-1.85,158.7,'p'],[-1.85,162.6,'j']])
+ roundTrip([[side<0?-5.78:6.85,181.42,'E'],[-1.85,181.42,'k'],[-1.85,185.43,'p'],
+   [1.85,185.43,'p'],[1.85,181.72,'j']])
+ const [c,run,width]=q.passage.dining
+ for(const lane of [.5,1.5]){
+   const x=side*lane*width/4,t=side*(run/2+1.04)
+   roundTrip([[-5.78,c+t,'E'],[x,c+t,'z'],[x,c-t,'m']])
+ }
+}
 // Outer caps project 12 cm into the lane. Check the collision limit on
 // both sides in addition to the continuous walks just inside it.
 for(const i of nav.divided){

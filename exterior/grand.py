@@ -137,9 +137,11 @@ def halls(q,routes,area,solid,box,face):
                         box('bridge','buff',x+(k-4.5)*.134,back-.031,z,.021,.025,2.16)
             if level!='T' and level!='A' and bottom:
                 routes['obstacles'].append([level,a+.21,b-.21,-w+.21,w-.21])
-        # Lower E end is closed until its side passage is laid out.
+        # E side doors connect to the working passage and accommodation alley.
         if fore:
-            for side in [-1,1]:solid('e',start,end,side*4.32-.046,side*4.32+.046,2.745)
+            from passage import openings
+            for x in [-4.32,4.32]:
+                for u,v in openings(q,'e',x,start,end):solid('e',u,v,x-.046,x+.046,2.745)
             solid('e',end,end+.092,-4.32,4.32,2.745)
 
 def balustrade(d,point,x,w,rise,n,grip,cap):

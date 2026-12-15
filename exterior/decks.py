@@ -51,9 +51,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             for s in [218.05,219.24]:solid('P',s-.07,s+.07,sign*x-.07,sign*x+.07,2.35,'iron','stern')
     from grand import halls
     halls(q,routes,area,solid,box,face)
-    from lower import second,passage
+    from lower import second
+    from passage import passage
     second(q,routes,area,solid,box)
-    passage(q,routes,area,solid,box)
+    passage(q,routes,area,solid,box,face)
     # Remove matching openings from each slab. Do not leave hidden floors across stairs.
     def deck(level,a,b,l,r):
         area(level,a,b,l,r)

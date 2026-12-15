@@ -1,0 +1,169 @@
+"""E Deck passages. Metres aft of the forecastle break, port negative."""
+from math import ceil,cos,sin,pi
+from fittings import Parts
+from skin import zone
+
+def height(q,s):
+    rows=q.passage['profile']
+    for (a,h),(b,k) in zip(rows,rows[1:]):
+        if s<=b:return h+(k-h)*max(0,(s-a)/(b-a))
+    return rows[-1][1]
+
+def branches(q):
+    for level,s,r,width in q.passage['doors']:
+        for side in ([-1] if level=='N' else [-1,1]):
+            yield level,side*r,s-width/2,s+width/2
+    c,run,width=q.passage['dining']
+    edge=q.passage['centre']+q.passage['width']/2
+    for sign in [-1,1]:
+        s=c+sign*(run/2+1.04)
+        yield 'z',edge,s-.83,s+.83
+
+def openings(q,level,x,a,b):
+    for l,X,u,v in branches(q):
+        if l==level and abs(X-x)<.001 and a<u<v<b:
+            yield a,u
+            a=v
+    yield a,b
+
+def rows(q):
+    cfg=q.passage
+    a,b=cfg['turns']
+    x,y=cfg['centre'],cfg['outer']
+    w=cfg['width']/2
+    u,r,v=cfg['starboard']
+    r/=2
+    yield [(q.lower['afterPair'][2],a,x-w,x+w),(a,a+2*w,y-w,x+w),
+           (a+2*w,b,y-w,y+w),(b,b+2*w,y-w,x+w),(b+2*w,165.1,x-w,x+w),
+           (165.1,cfg['end'],x-.92,x+.92)]
+    yield [(55.9,a,u-r,u+r),(a,a+2*r,u-r,v+r),(a+2*r,b,v-r,v+r),
+           (b,b+2*r,u-r,v+r),(b+2*r,182.68,u-r,u+r)]
+
+def passage(q,routes,area,solid,box,face):
+    cfg=q.passage
+    # Form a continuous inclined surface between independently measured landings.
+    # Add the crown and sheer once through build.face.
+    def block(mat,l,r,a,b,h,H):
+        if r-l<.00001 or b-a<.00001:return
+        n=ceil((b-a)/3.1)
+        cuts=sorted(set([a+(b-a)*i/n for i in range(n+1)]+[s for s,z in cfg['profile']+q.sheer if a<s<b]))
+        for u,v in zip(cuts,cuts[1:]):
+            A=[(x,s,height(q,s)+h) for x,s in [(l,v),(r,v),(r,u),(l,u)]]
+            B=[(x,s,z+H) for x,s,z in A]
+            face('shell',mat,A[::-1])
+            face('shell',mat,B)
+            for i in range(4):face('shell',mat,[A[i-1],A[i],B[i],B[i-1]])
+    def corridor(a,b,l,r):
+        area('E',a,b,l,r)
+        for h in [-.12,2.6232]:block('deck',l,r,a,b,h,.12)
+    def wall(a,b,l,r):
+        if b-a<.0001 or r-l<.0001:return
+        block('chalk',l,r,a,b,0,2.624)
+        routes['obstacles'].append(['E',a,b,l,r])
+    def lining(x,u,v):
+        if v<=u:return
+        wall(u,v,x-.041,x+.041)
+        for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
+            block(mat,x-w,x+w,u,v,h,H)
+        for i in range(int((v-u)/3.65)):
+            s=u+(i+.5)*3.65
+            box('shell','chalk',x,s,height(q,s),.174,.075,2.624)
+            box('shell','iron',x,s,height(q,s)+.912,.249,.081,.039)
+    routes['portals']=[]
+    for bank,strips in enumerate(rows(q)):
+        for i,(a,b,L,R) in enumerate(strips):
+            corridor(a,b,L,R)
+            gaps={L:[],R:[]}
+            for level,x,u,v in branches(q):
+                if (x>0)!=bool(bank) or not a<u<v<b:continue
+                inside=L if bank else R
+                gaps[inside].append((u,v))
+                # The dining opening shares the passage wall plane.
+                if abs(x-inside)>.001:
+                    l,r=sorted((inside,x))
+                    corridor(u,v,l,r)
+                    for s in [u,v]:wall(s-.04,s+.04,l,r)
+                routes['portals'].append([level,x,u,v])
+                area(level,u+.22,v-.22,x-.32,x+.32)
+                box('shell','chalk',x,(u+v)/2,height(q,u)+2.125,.224,v-u,.51)
+                for s in [u,v]:
+                    box('shell','deck',x,s,height(q,u),.224,.079,2.14)
+                if level=='k' and v-u>2:
+                    outside=R if bank else L
+                    gaps[outside].append((u,v))
+                    end=12.87 if bank else -12.87
+                    l,r=sorted((outside,end))
+                    corridor(u,v,l,r)
+                    for s in [u,v]:wall(s-.04,s+.04,l,r)
+                    wall(u,v,end-.06,end+.06)
+            for X,holes in gaps.items():
+                start=a
+                for u,v in sorted(holes):
+                    lining(X,start,u)
+                    start=v
+                lining(X,start,b)
+            if i:
+                for j in [2,3]:
+                    l,r=sorted([strips[i-1][j],strips[i][j]])
+                    wall(a-.04,a+.04,l,r)
+            elif bank:wall(a-.04,a+.04,L,R)
+            if i==len(strips)-1:wall(b-.04,b+.04,L,R)
+    dining(q,routes,area,solid,box)
+
+def dining(q,routes,area,solid,box):
+    c,run,width=q.passage['dining']
+    a,b=c-run/2,c+run/2
+    l,r=q.passage['centre']+q.passage['width']/2,width/2+.57
+    fore,aft=a-2.04,b+2.04
+    for level in ['z','m']:
+        z=q.levels[level]
+        area(level,fore+.21,aft-.21,l+.23,r-.23)
+        for s in [fore,aft]:solid(level,s-.04,s+.04,l,r,2.59)
+        for X in [l,r]:
+            for u,v in openings(q,level,X,fore,aft):
+                solid(level,u,v,X-.04,X+.04,2.59)
+        def slab(i,j,u,v,h):
+            box('shell','deck',(i+j)/2,(u+v)/2,h-.115,j-i,v-u,.115)
+        if level=='m':
+            slab(l,r,fore,aft,z)
+            for side in [-1,1]:
+                # Guard the backs of the flights.
+                for h in [.46,.97]:
+                    box('shell','iron',side*width/4,b if side>0 else a,z+h,width/2,.052,.054)
+                for x in [0,side*width/2]:
+                    box('shell','iron',x,b if side>0 else a,z,.062,.062,1.02)
+        else:
+            slab(l,r,fore,aft,z+2.7432)
+            slab(l,r,fore,a,z)
+            slab(l,r,b,aft,z)
+            slab(l,-width/2,a,b,z)
+            slab(width/2,r,a,b,z)
+            routes['wells'].append([level,a,b,-width/2,width/2])
+            for side in [-1,1]:
+                bottom,top=(b,a) if side<0 else (a,b)
+                for lane in [.5,1.5]:
+                    routes['stairs'].append(['Dining', 'm','z',side*lane*width/4,bottom,top,width/4])
+                for h in [.46,.97]:
+                    box('shell','iron',side*width/4,bottom,z+h,width/2,.052,.054)
+                for x in [0,side*width/2]:
+                    box('shell','iron',x,bottom,z,.062,.062,1.02)
+
+def finish(q,batches,deck):
+    for bank,strips in enumerate(rows(q)):
+        for a,b,l,r in strips:
+            for i in range(int((b-a)/1.8288)):
+                s=a+(i+.5)*1.8288
+                d=Parts(batches,'PassageBeams',zone(s),(0,s,0))
+                def point(x,h):return x,0,deck(x,s,'E')+height(q,s)-q.levels['E']+h
+                d.girder('chalk',point(l,2.576),point(r,2.576),.022,.094,True)
+                d.girder('chalk',point(l,2.528),point(r,2.528),.081,.018,True)
+            if bank or r-l>3:continue
+            for i in range(ceil((b-a)/3.6576)):
+                s=a+i*3.6576
+                end=min(s+3.6576,b)
+                d=Parts(batches,'PassageServices',zone(s),(0,0,0))
+                for radius,offset in [(.052,.32),(.036,.53)]:
+                    X=l+offset
+                    def at(v):return X,-v,deck(X,v,'E')+height(q,v)-q.levels['E']+2.43+radius
+                    d.rod('chalk',at(s),at(end),radius,True,8)
+                    d.rod('iron',at(s),at(min(s+.048,end)),radius+.025,True,10)
