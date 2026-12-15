@@ -146,6 +146,8 @@ boats(q,routes,batches,deck_z)
 install_cranes(q,routes,batches,deck_z)
 covered_stair(q,routes,batches,deck_z)
 services(q,batches,deck_z)
+from ventilation import ventilators
+ventilators(batches,deck_z)
 cargo_winches(routes,batches,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
