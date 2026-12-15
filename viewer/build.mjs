@@ -15,3 +15,5 @@ const result=await build({entryPoints:['viewer/main.js'],bundle:true,write:false
 const page=read('viewer/index.html').replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'
 fs.writeFileSync('dist/form/index.html',page)
 fs.writeFileSync('dist/form/Exterior.html',page.replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))
+const data=JSON.stringify(JSON.parse(read('docs/spaces/manifest.json'))).replaceAll('<','\\u003c')
+fs.writeFileSync('dist/form/Plan.html',read('viewer/atlas.html').replace('/*data*/',()=>data))

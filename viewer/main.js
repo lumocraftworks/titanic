@@ -334,7 +334,7 @@ async function init(){
    const ratio=Math.min(1,960/Math.max(canvas.width,canvas.height))
    thumb.width=Math.round(canvas.width*ratio);thumb.height=Math.round(canvas.height*ratio)
    thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height)
-   return {zone:$('zone').textContent,mode:overview?'orbit':'walk',study:overview?study:null,
+   return {covered:params.get('boats')!=='open',lowerWire:params.get('wires')!=='1',zone:$('zone').textContent,mode:overview?'orbit':'walk',study:overview?study:null,
      walk:overview?null:{...pos,standing},sea:sea.visible,figures:people.visible,yaw,pitch,position:cam.position.toArray(),
      rotation:cam.quaternion.toArray(),projection:cam.projectionMatrix.toArray(),
      viewport:[canvas.width,canvas.height],image:thumb.toDataURL('image/jpeg',.78)}

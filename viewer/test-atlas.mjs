@@ -1,0 +1,32 @@
+import {chromium} from 'playwright'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch()
+try{
+ for(const width of [390,1280]){
+   const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<500})
+   const errors=[]
+   page.on('pageerror',e=>errors.push(e.message))
+   await page.goto(process.env.VIEWER?new URL('Plan.html',process.env.VIEWER).href:pathToFileURL('dist/form/Plan.html').href)
+   assert.deepEqual(errors,[])
+   for(const d of await page.locator('option').allTextContents()){
+     await page.selectOption('#deck',{label:d})
+     assert.equal(await page.locator('polygon').count(),await page.locator('#list button').count())
+   }
+   for(const [term,name] of [['gymnasium','Gymnasium'],['cargo hold','No. 1 cargo hold'],['swimming pool','Swimming bath · basin']]){
+     await page.fill('#search',term)
+     await page.locator('#list button').filter({hasText:name}).first().click()
+     assert((await page.innerText('#item')).includes(name))
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   }
+   await page.screenshot({path:'output/register'+width+'.png'})
+   await page.locator('summary').first().click()
+   await page.locator('details[open] button').first().click({timeout:3000})
+   assert(await page.locator('h2').innerText().then(t=>!t.includes('basin')))
+   await page.click('#fit')
+   await page.uncheck('#dots')
+   assert.equal(await page.locator('circle').count(),0)
+   assert.deepEqual(errors,[])
+   console.log(width,'passed')
+ }
+}finally{await browser.close()}
