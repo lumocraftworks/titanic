@@ -39,7 +39,7 @@ def export(name,objects):
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
     n=ob.name
-    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit','B.Forecastle.','Break.post','Break.line')):
+    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','Break.post','Break.line')):
         bpy.data.objects.remove(ob,do_unlink=True)
     elif n in ('B.Forecastle','C.Well','Break'): base.append(ob)
     elif n.startswith(('C.','Stair','Break.')): well.append(ob)
@@ -145,6 +145,8 @@ services(q,batches,deck_z)
 from ventilation import ventilators
 ventilators(batches,deck_z)
 cargo_winches(routes,batches,deck_z)
+from anchor import anchors
+anchors(batches,p,deck_z,routes)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
 # below the superstructure. They are shallow geometric markers, not holes.

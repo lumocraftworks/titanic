@@ -2,7 +2,7 @@ import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
 import {q} from './walk.js'
-import {p,views,floor,zone,walk,clamp,mast,machinery,ladder,guidance,shortcuts} from './walk.js'
+import {p,views,floor,zone,walk,clamp,mast,ladder,guidance,shortcuts} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -69,19 +69,11 @@ async function init(){
   parent.add(obj);return obj
  }
  const paint=color=>new T.MeshStandardMaterial({color,roughness:.85})
- const iron=paint(0x3b5260),brass=paint(0xba7142),ivory=paint(0xeee6cf)
+ const iron=paint(0x3b5260),ivory=paint(0xeee6cf)
  const [mx,my,mr]=mast
 
  add(new T.CylinderGeometry(.59,.62,.42,24),iron,mx,my,.20)
  add(new T.CylinderGeometry(1.04,.67,1.25,24),ivory,mx,my-1.05,12)
- for(const [x,y,w,l,h] of machinery){
-   const z=floor(x,y)
-   add(new T.BoxGeometry(w,h*.6,l),iron,x,y,z+h*.26)
-   for(const s of [-1,1]){
-     add(new T.CylinderGeometry(h*.39,h*.39,w*.39,20),iron,x+s*w*.235,y,z+h*.61).rotation.z=Math.PI/2
-     add(new T.CylinderGeometry(h*.29,h*.29,.06,20),brass,x+s*w*.44,y,z+h*.61).rotation.z=Math.PI/2
-   }
- }
  // Simple rigging lines convey vertical scale, without prescribing attachment details.
  for(const [x,y] of [[-9.9,2],[9.9,2],[0,35],[-11.4,-14],[11.4,-14]]){
    const a=new T.Vector3(0,22,1.92-my),b=new T.Vector3(x,floor(x,y)+.9,-y)

@@ -15,3 +15,7 @@ The [1912 inquiry equipment table](https://titanicinquiry.org/BOTInq/BOTReport/b
 ## Guard rails
 
 [Read, figures 1–12](https://rms-titanic.fr/otb/glossaire/titanic_railings_forecastle.pdf) compares the Olympic arrangement with Titanic. On the forecastle the top is 42 inches high, with five bars above a 7½-inch plate and six across the aft break. The six portable runs per side are shown installed. The gap either side of the hatch span has a brace. Edit portable in controls.json to revise tentative limits. The release collars are schematic. Stair mouths stay clear. Other open side runs use the same trial post pitch and five-bar pattern by analogy. Existing short transoms, roof guards, well and poop details still need individual evidence. Only the main rail and posts remain at distance.
+
+## Forecastle gear
+
+[Exhibit 14](https://catalog.archives.gov/id/5722336) uses the [break and stem calibration](forecastle.md). It shows paired fore and aft steam winch bodies by the break, one winch behind No. 1 hatch, two vertical windlasses around 21 m forward of the break, four capstans, two cables leading to deck openings near 32 m and a centre anchor. [Read on anchor handling](https://www.encyclopedia-titanica.org/the-structure-and-function-of-anchor-handling-equipment-aboard-titanic.html) identifies the Napier vertical type. Centre anchor profile, stud pitch, brake shapes, guide heights and deck penetrations are illustrative. The machinery below deck, anchor crane and outboard anchors remain unresolved. The collision envelopes allow passage between the chains.
