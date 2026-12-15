@@ -71,19 +71,39 @@ def boats(q,nav,batches,deck):
             if not cut:nav['obstacles'].append(['T',u-L/2,u+L/2,x-B/2,x+B/2])
             for sign,s in [(-1,a),(1,b)]:
                 # Adjacent arms sit on either side of their shared frame.
-                at=s-sign*.135
+                shared=(index%4>0 if sign<0 else index%4<3)
+                at=s-sign*.135 if shared else s
                 root=side*12.20
                 h=deck(root,at,'T')
                 p=Parts(batches,'Davit.%02d.%d'%(number,sign),sec,(root,at,h))
                 reach=x-root
-                p.box('iron',0,0,0,1.52,.22,.105)
-                p.box('chalk',0,0,.105,1.27,.16,.32)
-                p.rod('iron',(-.72,0,.5),(.72,0,.5),.042,True)
+                if not shared or sign>0:
+                    # One bed and crank for the two juxtaposed quadrants.
+                    foot=Parts(batches,'Welin.Frame',sec,(root,s,deck(root,s,'T')))
+                    width=.515 if shared else .26
+                    foot.box('iron',0,0,-.026,1.65,width,.126)
+                    foot.box('chalk',0,0,.1,1.48,width-.04,.185)
+                    for i in [-1,1]:
+                        foot.rod('iron',(i*.65,0,.27),(i*.65,0,.62),.073,True)
+                    foot.rod('iron',(-.78*side,0,.55),(-.96*side,0,.55),.087,True)
+                    foot.rod('port',(-.96*side,0,.55),(-.96*side,0,.76),.026,True)
+                    foot.rod('deck',(-.96*side,0,.76),(-1.12*side,0,.76),.036,True)
+                p.rod('iron',(-.72,0,.55),(.72,0,.55),.041,True)
                 for i in [-1,1]:
-                    p.girder('chalk',(i*.63,0,.23),(0,0,1.02),.13,.13)
-                p.rod('iron',(0,-.14,.87),(0,.14,.87),.245,True,14)
+                    p.girder('chalk',(i*.67,0,.24),(0,0,.94),.078,.103)
+                p.rod('iron',(0,-.112,.87),(0,.112,.87),.12,n=12)
+                # Annular sector, spokes and a toothed lower rack.
+                def sector(angle,r,y=0):
+                    return side*r*sin(angle),y,.87-r*cos(angle)
+                angles=[-1.03+i*.114 for i in range(17)]
+                p.sweep('iron',[[sector(a,r,y) for r,y in [(.48,-.055),(.56,-.055),(.56,.055),(.48,.055)]]
+                                for a in angles],True)
+                for a in angles[::4]:
+                    p.girder('chalk',(0,0,.87),sector(a,.51),.064,.052,True)
+                for a in angles:
+                    p.girder('iron',sector(a,.55),sector(a,.595),.085,.03,True)
                 # Bent twin cheek plates and head block. The cutter arms lean out.
-                arm=[(0,.8),(.04*side,1.48),(.36*reach,2.31),(.64*reach,2.76),(.9*reach,2.99),(reach,3.03)]
+                arm=[(0,.8),(.12*side,1.48),(.31*reach+.25*side,2.31),(.6*reach+.2*side,2.76),(.85*reach,2.99),(reach,3.03)]
                 for (X,Z),(Y,W) in zip(arm,arm[1:]):
                     p.girder('chalk',(X,0,Z),(Y,0,W),.17,.205)
                 p.rod('iron',(reach,-.13,3),(reach,.13,3),.136,n=10)

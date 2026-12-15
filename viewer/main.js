@@ -125,7 +125,7 @@ async function init(){
    ].filter(Boolean).join('\n')
  }
  $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
- canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),20,370);e.preventDefault()}}
+ canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),targetX?1.4:3,370);e.preventDefault()}}
  const dialog=()=>document.querySelector('dialog[open]')
  function pose(up){
    standing=up
@@ -133,7 +133,7 @@ async function init(){
    $('pose').textContent=(up?'Standing · ':'Seated · ')+(up?p.standing:p.seated).toFixed(2)+' m'
  }
  const parallel=new T.OrthographicCamera(-1,1,1,-1,.01,3500)
- let focus=96,elevation=0,profile=false
+ let targetX=0,focus=96,elevation=0,profile=false
  const angles={
    Orbit:[.33,.20,180,96,0],
    Profile:[0,0,168,96,8],
@@ -146,6 +146,7 @@ async function init(){
    Cranes:[.115,.145,17.8,9.9,1.25],
    Pipes:[-1.33,.22,13.5,116.5,11.6],
    Boats:[.20,.25,25,44,5.5],
+   Davits:[2.89,.20,4.38,46.207,5.84,12.2],
    Vents:[-1.24,.46,12,124,9],
    Forecastle:[.58,.66,25,-21,1.8],
    Funnels:[1.08,.16,17,40,19],
@@ -153,7 +154,7 @@ async function init(){
  }
  function inspect(name){
    profile=name==='Profile'
-   ;[yaw,pitch,range,focus,elevation]=angles[name]
+   ;[yaw,pitch,range,focus,elevation,targetX=0]=angles[name]
    for(const b of $('inspection').children){
      if(b.id!=='dry')b.setAttribute('aria-pressed',String(b.textContent===name))
    }
@@ -169,7 +170,7 @@ async function init(){
    $('dry').setAttribute('aria-pressed',String(enabled))
  }
  $('dry').onclick=()=>dry(sea.visible)
- const touch=touchControls(canvas,look,k=>range=clamp(range*k,20,370),()=>overview)
+ const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,370),()=>overview)
  function jump(i){
    touch.reset()
    const [name,x,y,a,b]=views[i]
@@ -283,8 +284,8 @@ async function init(){
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
      pitch=clamp(pitch,sea.visible?0:-1.43,1.45)
-     camera.position.set(range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
-     camera.lookAt(0,elevation,focus)
+     camera.position.set(targetX+range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
+     camera.lookAt(targetX,elevation,focus)
 
    }else{
    if(climb){

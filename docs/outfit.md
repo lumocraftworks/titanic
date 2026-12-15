@@ -8,6 +8,8 @@ The [1912 inquiry equipment table](https://titanicinquiry.org/BOTInq/BOTReport/b
 
 [Bob Read’s foundation study, pp. 10–11](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Davitplacement-Article.pdf#page=10) gives frame offsets from the iron plan and photographic evidence. Each pair in davitOffsets specifies signed frame number and shift in inches, positive aft. From s 92.06 use the local 36 inch pitch and those offsets. Split adjacent arms either side of their shared base station. [Read’s boat study](https://titanic-cad-plans.website/wp-content/uploads/2024/10/30-ft.-lifeboat-article.pdf) informs the keel, four thwarts and half chocks. The sections, rise, lateral positions, davit cheeks, fall leads and exposed ribs are approximations. Only representative timbers are shown.
 
+[The Shipbuilder, 1911, figure 143](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html) describes the twin frame and single handle shared between adjacent Welin quadrants. Four lines of four boats give twelve twin frames and eight end frames. The sectors, teeth and gear are representative and static. The inspection view targets the shared starboard foundation near frame 50 forward.
+
 ## Tank room ventilation
 
 [Read’s pipe study, figures 15–17](https://www.titanic-cad-plans.website/wp-content/uploads/2023/06/An-Analysis-of-the-Layout-of-Water-Pipes-on-Titanic.pdf#page=11) shows a 30-inch port fan bridging the pipe group, with two mushrooms and one duct to starboard. The port opening targets about 60 inches clear beneath the rising duct. The [screen study](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Vent-screen-article.pdf) distinguishes several intake types. The diagonal grid here is an analogy to exposed fan openings. Exact grille, motor, elbow height, centres and mushroom sizes remain provisional. This covers one roof.
@@ -26,4 +28,4 @@ The [1912 inquiry equipment table](https://titanicinquiry.org/BOTInq/BOTReport/b
 
 ## Inspection
 
-Open the [Blender scene](../exterior/Outfit.blend) or select 0 in the viewer and choose Boats, Vents, Forecastle or Funnels. Use 1 and 6 with Space to compare seated and standing views. The working scene is generated from blockout/forecastle.blend. Changes in the generated file are overwritten on rebuild. Run npm run build after Blender, then node viewer/check-outfit.mjs and npm test.
+Open the [Blender scene](../exterior/Outfit.blend) or select 0 in the viewer and choose Boats, Davits, Vents, Forecastle or Funnels. Use 1 and 6 with Space to compare seated and standing views. The working scene is generated from blockout/forecastle.blend. Changes in the generated file are overwritten on rebuild. Run npm run build after Blender, then node viewer/check-outfit.mjs and npm test.
