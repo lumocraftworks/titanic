@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url'
 import {clear,views,move,walk,p,zone,floor} from './walk.js'
 import './check-routes.mjs'
 import './check-skin.mjs'
+import './check-09.mjs'
 for(const speed of [1,3,6]){
  const deck={x:11.6,y:-36,level:'A'}
  const blocked={x:0,y:18,level:'W'}
@@ -98,6 +99,19 @@ try{
    assert(files.includes('amidships.glb')&&files.includes('shell.glb')&&files.includes('stern.glb'))
    assert(files.filter(f=>f==='bow.glb').length>=2)
    assert(!files.slice(0,2).includes('stern.glb'))
+   assert(files.includes('fine-bow.glb'))
+   await page.keyboard.press('q')
+   await page.locator('#zone').filter({hasText:'Wheelhouse'}).waitFor({timeout:14000})
+   await page.keyboard.press('0')
+   await page.getByRole('button',{name:'Screws',exact:true}).click()
+   assert.equal(await page.locator('#dry').getAttribute('aria-pressed'),'true')
+   await page.getByRole('button',{name:'Bands',exact:true}).click()
+   assert.equal(await page.locator('#dry').getAttribute('aria-pressed'),'false')
+   await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('caps-bridge'),null,{timeout:15000})
+   await page.waitForFunction(()=>document.querySelector('#stats').textContent.split('Loading')[0].includes('caps-bridge'))
+   assert(files.includes('caps-bridge.glb'))
+   await page.getByRole('button',{name:'Departure',exact:true}).click()
+   await page.waitForFunction(()=>document.querySelector('#stats').textContent.trim().endsWith('Active · shell'))
  }
  console.log(files)
  assert.deepEqual(errors,[])

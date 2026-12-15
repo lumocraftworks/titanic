@@ -170,9 +170,12 @@ async function init(){
    Funnels:[1.08,.16,17,40,19],
    Cover:[-.285,.095,4.45,117.32,4.95]
  }
+ let autoDock=false
  function inspect(name){
    departure=name==='Departure'
-   if(name==='Screws')dry(true)
+   if(autoDock)dry(false)
+   autoDock=name==='Screws'&&sea.visible
+   if(autoDock)dry(true)
    if(departure)dry(false)
    profile=name==='Profile'
    ;[yaw,pitch,range,focus,elevation,targetX=0]=angles[name]
@@ -191,7 +194,7 @@ async function init(){
    sea.visible=!enabled
    $('dry').setAttribute('aria-pressed',String(enabled))
  }
- $('dry').onclick=()=>dry(sea.visible)
+ $('dry').onclick=()=>{autoDock=false;dry(sea.visible)}
  const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,370),()=>overview)
  function jump(i){
    touch.reset()
@@ -201,6 +204,7 @@ async function init(){
    $('overview').textContent=overview?'Back aboard':'Whole ship'
    $('heading').hidden=overview
    $('inspection').hidden=!overview
+   autoDock=false
    dry(false)
    if(overview)inspect('Orbit')
    $('stand').hidden=overview
@@ -225,7 +229,7 @@ async function init(){
  jump(initial?9:Math.max(0,startIndex))
  if(initial){
    inspect(initial)
-   dry(params.has('dry')||initial==='Screws')
+   if(params.has('dry')){autoDock=false;dry(true)}
  }
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
