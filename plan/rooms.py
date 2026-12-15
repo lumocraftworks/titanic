@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add):
+def catalog(add,passage):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -53,11 +53,11 @@ def catalog(add):
     pair(d,48,59.75,7.65,13.18,'O|Forward first-class promenade')
     full(d,59.75,62,'O|First-class crosswalk')
     band(d,62,80.4,-13.18,(-3.3,'O|Port first-class deck'),(3.3,'V|No. 2 funnel casing and fans'),(8.46,'P|Gymnasium|!s66.8999|!s65.0759'),(13.18,'O|Gymnasium walk'))
-    for a,b,l,r,name in [(80.4,88.1,-8.65,5.05,'Reading room crown'),(88.1,105.9,-9.8,9.8,'Lounge crown and compass station'),(105.9,111.25,-5.55,5.55,'Chair store and third uptake'),(111.25,119,-3.15,3.15,'Stewards’ stair cover'),(119,130,-6.1,6.1,'Engine-room skylight'),(130,136.2,-2.85,2.85,'After stair skylight'),(136.2,156.3,-8.45,8.45,'Smoking room crown and fourth uptake'),(156.3,165.4,-3.1,3.1,'Second-class stair and lift head')]:
+    for a,b,l,r,name in [(80.4,88.1,-8.65,5.05,'Reading room crown'),(88.1,90.9,-8.65,8.65,'Lounge crown forward'),(90.9,102.65,-9.8,9.8,'Lounge bays and compass station'),(102.65,105.9,-8.65,8.65,'Lounge crown aft'),(105.9,111.25,-5.55,5.55,'Chair store and third uptake'),(111.25,119,-3.15,3.15,'Stewards’ stair cover'),(119,130,-6.1,6.1,'Engine-room skylight'),(130,136.2,-2.85,2.85,'After stair skylight'),(136.2,156.3,-8.45,8.45,'Smoking room crown and fourth uptake'),(156.3,165.4,-3.1,3.1,'Second-class stair and lift head')]:
         if a==105.9:
             band(d,a,b,-13.18,(-5.55,'O|Port stair landing'),(-3.15,'H|Deck chair store|p108'),(3.15,'V|Third uptake'),(5.55,'S|Starboard service room'),(13.18,'O|Starboard stair landing'))
             continue
-        band(d,a,b,-13.18,(l,'O|Port walk · '+name),(r,('R' if a==156.3 else 'V')+'|'+name+('|!p162.595|!s162.595' if a==156.3 else '')),(13.18,'O|Starboard walk · '+name))
+        band(d,a,b,-13.18,(l,'O|Port walk · '+name),(r,('R' if a in (111.25,156.3) else 'V')+'|'+name+('|!p162.595|!s162.595' if a==156.3 else '')),(13.18,'O|Starboard walk · '+name))
     one(d,165.4,169.6,-9.84,9.84,'O|Aft ladder platform')
     d='A'
     one(d,19,22.1,-13.32,13.32,'O|Forward lookout promenade')
@@ -180,21 +180,51 @@ def catalog(add):
     band(d,W['B'],5,-14,(-3,'C|Seamen’s quarters'),(3,'R|Firemen’s stair and hatch trunk'),(14,'S|Crew washrooms and lavatories'))
     pair(d,5,12.96,0,14,'S|Third-class forward lavatories')
     full(d,12.96,15.7,'R|Forward cross passage and gangways')
-    for a,b in [(15.7,48),(48,59.75),(59.75,112),(112,139),(139,161.95)]:
-        one(d,a,b,-7.0754,-4.4846,'R|Working passage '+str(a))
-        one(d,a,b,4.4846,6.4,'R|Starboard passenger alley '+str(a))
+    # Follow the machinery bypasses in exterior/passage.py. Split adjacent
+    # reservations at changes of breadth, keeping each threshold only once.
+    first,last=passage['turns']
+    u,width,v=passage['starboard']
+    center,h=passage['centre'],passage['width']/2
+    outer,r=passage['outer'],width/2
+    port=[(15.7,first,center-h,center+h),(first,first+2*h,outer-h,center+h),
+          (first+2*h,last,outer-h,outer+h),(last,last+2*h,outer-h,center+h),
+          (last+2*h,161.95,center-h,center+h)]
+    stbd=[(15.7,55.9,4.4846,6.4),(55.9,first,u-r,u+r),(first,first+width,u-r,v+r),
+          (first+width,last,v-r,v+r),(last,last+width,u-r,v+r),(last+width,161.95,u-r,u+r)]
+    for label,segments in [('Working passage',port),('Starboard passenger alley',stbd)]:
+        for a,b,l,t in segments:one(d,a,b,l,t,'R|'+label+' '+str(round(a,2)))
+    def flank(a,b,text,zone):
+        cuts=sorted({a,b}|{x for row in port+stbd for x in row[:2] if a<x<b and (zone!=0 or row in port) and (zone!=2 or row in stbd)})
+        kind,name,*doors=text.split('|')
+        for start,end in zip(cuts,cuts[1:]):
+            l,m=next(row[2:] for row in port if row[0]<=start<row[1])
+            n,t=next(row[2:] for row in stbd if row[0]<=start<row[1])
+            bounds=[(-14,l),(m,n),(t,14)][zone]
+            keep=[p for p in doors if len(p)==1 or start<=float(p[2:])<end]
+            one(d,start,end,*bounds,'|'.join([kind,name,*keep]))
     for a,b,name in [(15.7,26,'Petty officers'),(26,36,'Deck crew and mess'),(36,46,'Kitchen staff'),(46,56,'First-class stewards'),(56,64,'Bath and linen stewards'),(64,75,'Stewardesses'),(75,86,'First saloon waiters'),(86,95,'Second saloon waiters'),(95,104,'Third saloon waiters'),(104,112,'Restaurant staff'),(112,120,'Cooks and bakers'),(120,129,'Storekeepers'),(129,140,'Engine staff mess'),(140,151,'Engineers’ mess'),(151,157,'Medical staff and facilities'),(157,161.95,'Potato store')]:
-        one(d,a,b,-14,-7.0754,('S' if a>=129 else 'C')+'|'+name+'|s')
+        flank(a,b,('S' if a>=129 else 'C')+'|'+name+'|s',0)
     for a,b,name in [(15.7,25,'Third-class permanent rooms'),(25,48,'Alternate first and second-class cabins'),(48,79,'First-class cabins'),(79,119,'Second-class forward cabins'),(119,141,'Second-class engine-side cabins'),(141,161.95,'Second-class turbine-side cabins')]:
-        one(d,a,b,6.4,14,'C|'+name+'|p')
+        flank(a,b,'C|'+name+'|p',2)
     for a,b,name in [(15.7,48,'Forward service, linen and casing'),(48,59.75,'Forward Grand Staircase and lifts|!p57.1|!s57.1'),(59.75,88,'Baths and second uptake'),(88,101,'Dining stair landing|!p91.905|!p97.095'),(101,114.9,'Third uptake and service'),(114.9,117.36,'Stewards’ stair foot|!p115.8344'),(117.36,141,'Reciprocating engine access'),(141,161.95,'Turbine access and sanitary rooms')]:
-        one(d,a,b,-4.4846,4.4846,'R|'+name)
-    full(d,161.95,164.69,'R|After cross passage, lift and class division')
-    cabins(d,164.69,198.96,'Third-class after cabins',3.6)
-    one(d,164.69,179,-2.95,2.95,'S|Linen, sanitary rooms and hatch trunk')
+        flank(a,b,'R|'+name,1)
+    full(d,161.95,165.1,'R|After cross passage, lift and class division')
+    for a,b,left,right in [(165.1,198.96,center-.92,center+.92)]:
+        one(d,a,b,-14,left,'C|Third-class after cabins · port|s')
+        one(d,a,b,left,right,'R|Working passage aft')
+        one(d,a,b,right,-2.95,'R|Port stair approach')
+    one(d,165.1,182.68,2.95,u-r,'R|Starboard stair approach')
+    one(d,165.1,182.68,u-r,u+r,'R|Starboard passenger alley aft')
+    one(d,165.1,182.68,u+r,14,'C|Third-class after cabins · starboard|p')
+    one(d,182.68,198.96,2.95,14,'C|Third-class after cabins · starboard|p')
+    one(d,165.1,179,-2.95,2.95,'S|Linen, sanitary rooms and hatch trunk')
     one(d,179,184,-2.95,2.95,'R|After second-class stair lobby|!p181.42|!s181.42')
     one(d,184,198.96,-2.95,2.95,'H|Hatch trunks, ladders and stores')
-    pair(d,198.96,209.32,3.72,14,'C|Third-class stern accommodation')
+    one(d,198.96,passage['end'],-14,center-.92,'C|Third-class stern accommodation · port|s')
+    one(d,198.96,passage['end'],center-.92,center+.92,'R|Working passage end')
+    one(d,198.96,passage['end'],center+.92,-3.72,'R|After landing approach')
+    one(d,passage['end'],209.32,-14,-3.72,'C|Third-class stern accommodation · port|s')
+    one(d,198.96,209.32,3.72,14,'C|Third-class stern accommodation · starboard|p')
     one(d,198.96,209.32,-3.72,3.72,'R|After third-class landing|!p203.04')
     full(d,209.32,216,'S|After lavatories')
     full(d,216,221,'H|Afterpeak stores')

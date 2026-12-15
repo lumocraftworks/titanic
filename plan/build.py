@@ -43,7 +43,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add)
+catalog(add,q['passage'])
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -122,12 +122,12 @@ print('Review',[(l['name'],l['points'][0][0]) for l in links if l['kind']=='revi
 (out/'manifest.json').write_text(json.dumps(dict(levels=levels,bulkheads=LIMITS,spaces=spaces,links=links),ensure_ascii=False,indent=1)+'\n')
 # CSV tables remain useful in a spreadsheet without a viewer or Blender.
 with (out/'spaces.csv').open('w',newline='') as f:
-    w=csv.writer(f)
+    w=csv.writer(f,lineterminator='\n')
     w.writerow(['id','deck','name','type','fore_m','aft_m','port_bound_m','starboard_bound_m','nominal_floor_m','basis','linked_access'])
     for o in spaces:
         w.writerow([o['id'],o['deck'],o['name'],o['kind'],*[round(v,4) for v in o['box']],levels[o['deck']],o['grade'],' '.join(o['access'])])
 with (out/'access.csv').open('w',newline='') as f:
-    w=csv.writer(f)
+    w=csv.writer(f,lineterminator='\n')
     w.writerow(['id','type','name','basis','width_m','spaces','point','deck','station_m','x_m','model_level'])
     for v in links:
         for i,(d,s,x,*l) in enumerate(v['points']):

@@ -68,6 +68,11 @@ for link in links:
         markers[d].objects.link(obj)
         obj.empty_display_type='CUBE' if link['grade'].startswith('model') else 'SPHERE'
         obj.empty_display_size=.23
+        if link.get("length"):
+            obj.empty_display_type="CUBE"
+            obj.empty_display_size=1
+            obj.scale=(link["width"]/2,link["length"]/2,.06)
+            obj["Projection"]="Vertical allowance only. Check every intervening deck."
         z=floor(d,s)
         if local and local[0] in q['levels'] and local[0] not in ['W','E']:
             z+=q['levels'][local[0]]-levels[d]

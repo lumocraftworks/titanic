@@ -19,7 +19,7 @@ LEVELS={**dict.fromkeys('T','Boat'),'A':'A',
 def connections(q,nav,layout):
     links=[]
     def link(kind,name,p,r,w,grade='model'):
-        links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name,points=[p,r],width=w,grade=grade))
+        links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name,points=[p,r] if r else [p],width=w,grade=grade))
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
@@ -38,6 +38,7 @@ def connections(q,nav,layout):
         s+=length*FT/2*(1 if i in (4,5) else -1 if i==6 else 0)
         for x in ([-7.4916,7.4916] if i==4 else [0]):
             link('hatch','No. '+str(i),['B' if i in (1,4) else 'C',s,x],['Orlop',s,x],width*FT,'mouth modeled · lower reach inferred')
+            links[-1]['length']=length*FT
     for i,s in [(2,2.69),(3,9.3)]:
         link('hatch','No. '+str(i)+' lower reach',['Orlop',s,0],['Hold',s,0],None,'inferred')
     for x in [-1.84,0,1.84]:
@@ -50,14 +51,14 @@ def connections(q,nav,layout):
         for d,count in zip(['Hold','Orlop','F','E'],counts):
             for x in {0:[],1:[0 if d in ('Hold','Orlop') else -5.78],2:[-5.78,5.78]}[int(count)]:
                 s=LIMITS[letter]+(9*FT if d=='Hold' and letter in 'EFGHJ' else 0)
-                link('bulkhead',letter+' bulkhead',[d,s,x],[d,s,x],None,'count documented · position inferred')
+                link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
-    link('bulkhead','D second tunnel closure',['Hold',s,0],['Hold',s,0],None,'position inferred')
+    link('bulkhead','D second tunnel closure',['Hold',s,0],None,None,'position inferred')
     for name,s,x,decks in [
-        ('Forward bath stair',55,5.5,'EF'),('Turkish bath lobby',57,5,'EF'),('Court gallery stair',19,3,'FG'),
+        ('Forward bath stair',55,5.5,'EF'),('Turkish bath lobby',57,5,'EF'),('Court gallery stair',19,3.36,'FG'),
         ('Mail stair',14,4,'FG'),('Mail handling',12,4,['G','Orlop']),
         ('Emergency engine access',128,5,['E','D','C','B','A','Boat']),
-        ('Forward cargo access',-14,0,['Orlop','Lower','Hold']),
+        ('Forward cargo access',-13.75,0,['Orlop','Lower','Hold']),
         ('Galley service',114,-6,'DEF'),('Linen service',46,-6,'EF'),
         ('Engineering access',136,-6,['E','F','G','Orlop','Hold']),
         ('Turbine access',151,-6,['E','F','G','Orlop','Hold']),
@@ -108,7 +109,7 @@ def connections(q,nav,layout):
     for l in links:
         if l['kind']=='hatch' and l['name'].startswith('No. ') and l['points'][-1][0]=='Orlop':
             _,s,x=l['points'][0]
-            l['points'][1:1]=[[d,s,x] for d in 'DEFG']
+            l['points'][1:1]=[[d,s,x] for d in ('CDEFG' if l['points'][0][0]=='B' else 'DEFG')]
     return links
 
 def exterior(q,register):
