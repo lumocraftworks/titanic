@@ -1,5 +1,7 @@
 # Source register
 
+[Study 23](sprint23.md) compares the two second-class stair routes, three public room dimensions and seating capacity against the inquiry and the 1911 Shipbuilder account. [Study 22](sprint22.md) records the restaurant and café evidence.
+
 [Study 21](sprint21.md) registers the smoking room to the raised roof and compares the conflicting length figures with a measurement of the exported walls.
 
 [Study 20](sprint20.md) compares A Deck plans, Shipbuilder figures 79–85 and the Titanic smoking-room account. It records where the reconstructed after rooms fall short of published dimensions.
