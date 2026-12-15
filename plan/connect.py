@@ -14,7 +14,7 @@ def propose(spaces,links,gate,boundary):
     fitted=set()
     for l in links:
         merge(l)
-        if l['kind']=='threshold':fitted.add(frozenset(l['spaces']))
+        if l['kind'] in ('threshold','open edge'):fitted.add(frozenset(l['spaces']))
     edges=[]
     for u,v in combinations(spaces,2):
         d=u['deck']

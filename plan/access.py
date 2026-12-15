@@ -139,7 +139,7 @@ def connections(q,nav,layout):
         offset=x+side*(hatch['width']/2-.32)
         end='Hold' if hatch['name'] in ('No. 1','No. 2','No. 3') else 'Orlop'
         link('proposed',hatch['name']+' hold ladder',[deck,s,offset],[end,s,offset],None,'inferred')
-    for level,s,x,width,label,axis in nav['passenger']:
+    for level,s,x,width,label,axis in nav['passenger']+nav['publicA']:
         link('threshold',label,[LEVELS.get(level,level),s,x],None,width,'model · position inferred')
     for s,x,face in nav['cabinLeaves']:
         link('door','Cabin alley leaf',['C',s,x],None,.78,'model · closed · position inferred')

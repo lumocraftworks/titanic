@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger):
+def catalog(add,passage,passenger,p):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -72,20 +72,29 @@ def catalog(add,passage,passenger):
     one(d,34,45,-3.65,3.65,'V|First uptake and fan trunk')
     one(d,45,48,-3.65,3.65,'S|Pantry and linen')
     one(d,48,59.75,-8.6,8.6,'R|Forward Grand Staircase and lifts|!p58.23|!s58.23')
-    band(d,59.75,70,-6.8,(-4,'P|Writing room vestibule'),(3,'S|Stewards’ service and fan trunks'),(6.8,'R|First-class forward gallery'))
-    band(d,70,75.4,-5.05,(3.1,'V|Second uptake'),(5.05,'R|Lounge passage forward'))
-    band(d,75.4,88.1,-13.32,(-8.65,'O|Port reading room walk'),(-2.65,'P|Reading and writing room|s82|a-5'),(3.1,'S|Reading room lobby and fans'),(5.05,'R|Lounge passage aft'),(13.32,'O|Starboard open walk'))
-    one(d,88.1,105.9,-9.8,9.8,'P|First-class lounge|f4|a4|a-4')
-    one(d,105.9,110,-5.35,5.35,'R|Lounge vestibule and cloakroom')
-    band(d,110,120,-5,(-2,'S|Lounge pantry'),(2,'R|Stewards’ stairs and service lobby'),(5,'S|Deck pantry'))
-    band(d,120,129,-7.2,(-2.8,'R|Port after gallery'),(2.8,'V|Engine casing'),(7.2,'S|Tank room and gallery'))
-    one(d,129,134.1,-9.05,9.05,'R|After Grand Staircase|!p132|!s132')
-    pair(d,134.1,136.2,7.95,9.05,'V|Smoking room bay')
-    one(d,134.1,136.2,-7.95,7.95,'R|After entrance return')
-    one(d,136.2,142,-9.05,9.05,'P|First-class smoking room forward|f-5|f5')
-    band(d,142,149,-9.05,(-2.8,'P|Smoking room port bay'),(2.8,'V|Fourth funnel base'),(9.05,'P|Smoking room starboard bay'))
-    one(d,149,151,-9.05,9.05,'P|Smoking room aft and bar')
-    pair(d,151,157.8,3.15,9.75,'P|Verandah café and palm court|!a5.6|f5.6')
+    start,step,alcove,bend,fore=p['forward']
+    aft=p['loungeEnd']
+    hall,smoke=p['afterHall']
+    band(d,start,step,-6.8,(3.15,'S|Stewards’ service and fan trunks'),(6.8,'R|Starboard forward gallery'))
+    band(d,step,alcove,-5.05,(-3.3,'S|Service recess'),(3.15,'V|Second uptake'),(5.05,'R|Starboard gallery by uptake'))
+    one(d,alcove,fore,-13.32,-9.72,'O|Port reading room walk')
+    one(d,alcove,fore,5.05,13.32,'O|Starboard open walk')
+    band(d,alcove,bend,-8.65,(-3.3,'P|Reading room raised recess'),(3.15,'V|Second uptake return'))
+    one(d,bend,fore,-9.72,3.15,'P|Reading and writing room')
+    one(d,alcove,fore,3.15,5.05,'R|Starboard lounge passage')
+    one(d,fore,p['bookcase'],-9.8,9.8,'P|First-class lounge')
+    pair(d,p['bookcase'],aft,3.15,9.8,'P|Lounge after bay')
+    one(d,p['bookcase'],aft,-3.15,3.15,'V|Lounge bookcase and casing')
+    band(d,aft,110,-5.35,(-3.15,'R|Port lounge vestibule'),(3.15,'V|Casing'),(5.35,'R|Lounge bar lobby'))
+    band(d,110,120,-5,(-3.15,'R|Port through gallery'),(3.15,'R|Stewards’ stairs and service lobby'),(5,'S|Darkroom and service'))
+    band(d,120,hall,-7.2,(-3.15,'R|Port after gallery'),(3.15,'V|Engine casing'),(7.2,'S|Tank room and gallery'))
+    one(d,hall,134.1,-9.05,9.05,'R|After Grand Staircase|!p132|!s132')
+    pair(d,134.1,smoke,7.95,9.05,'V|Smoking room bay')
+    one(d,134.1,smoke,-7.95,7.95,'R|After entrance return')
+    pair(d,smoke,p['ventEnd'],2.89,9.05,'P|Smoking room forward bay')
+    one(d,smoke,p['ventEnd'],-2.89,2.89,'V|Fourth funnel base and services')
+    one(d,p['ventEnd'],151,-9.05,9.05,'P|First-class smoking room and hearth')
+    pair(d,151,157.8,3.15,9.75,'P|Verandah café and palm court|!a5.6')
     one(d,151,157.8,-3.15,3.15,'S|Café service and pantry')
     one(d,157.8,164.6,-3.1,3.1,'V|Second-class stair bypass · no A exit')
     for a,b,r in [(164.6,170.4,13.32),(170.4,172.7,11.05),(172.7,176.3,7.55),(176.3,187.16,3.16)]:

@@ -52,6 +52,7 @@ with (root/'clearances.csv').open() as f:
 # Cross-check the rendered scene's actual wall/threshold records, including
 # inferred placements. Closed leaves are never counted as passable portals.
 nav=json.loads((root.parents[1]/'dist/form/routes.json').read_text())
+nav["passenger"]+=nav["publicA"]
 for kind,source in [('threshold','passenger'),('door','cabinLeaves')]:
     rows=[l for l in links.values() if l['kind']==kind and l['grade'].startswith('model') and 'position inferred' in l['grade']]
     assert len(rows)==len(nav[source])>0

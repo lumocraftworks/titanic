@@ -43,7 +43,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'])
+catalog(add,q['passage'],q['passenger'],q['publicA'])
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -75,6 +75,20 @@ for o in spaces:
         x=(l if face=='p' else r) if face in 'ps' else (value if value!=None else (l+r)/2)
         assert a<=s<=b and l<=x<=r,(o['id'],s,x)
         gate(o,s,x,face,'model' if flag else 'inferred')
+# Continuous floors split only to reserve space for the casings.
+p=q['publicA']
+for sign in (-1,1):
+    for s,x,name in [(p['bookcase'],4.12,'Lounge'),(p['ventEnd'],p['smokeDoor'],'Smoking room')]:
+        room,=locate('A',s-.1,sign*x)
+        gate(room,s,sign*x,'a','model','open edge',name=name+' around casing')
+for o in spaces:
+    if o['deck']!='A' or o['kind']!='O':continue
+    a,b,l,r=o['box']
+    if 59.75<=a<151:
+        gate(o,a,11.55 if l>0 else -11.55,'f','model','open edge')
+for x in [-5,-3.15]:
+    room,=locate('A',q['stewards'][3],x-.05)
+    gate(room,q['stewards'][3],x,'s','model','open edge',name='Stewards’ crossing')
 for d,s,sign,name,width,grade in exterior(q,reg):
     opts=[o for o in spaces if o['deck']==d and o['box'][0]<=s<=o['box'][1]]
     if not opts:raise ValueError((name,s))
