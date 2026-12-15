@@ -2,6 +2,8 @@
 
 [Route plan](views/review20/plan.svg) · [Room register](spaces/spaces.csv) · [Access schedule](spaces/access.csv) · [Blender scene](../exterior/Outfit.blend)
 
+[Study 21](sprint21.md) supersedes the after-room dimensions, access schedule and café layout below. The original comparisons remain here for reference.
+
 ## Walking the rooms
 
 Choose **Viewpoints** or append a code such as `?start=A4` to the viewer URL. **Space** changes eye height. The room atlas also links to nearby starts.

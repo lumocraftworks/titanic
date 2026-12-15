@@ -1,5 +1,7 @@
 # Source register
 
+[Study 21](sprint21.md) registers the smoking room to the raised roof and compares the conflicting length figures with a measurement of the exported walls.
+
 [Study 20](sprint20.md) compares A Deck plans, Shipbuilder figures 79–85 and the Titanic smoking-room account. It records where the reconstructed after rooms fall short of published dimensions.
 
 [Study 19](sprint19.md) compares the inquiry dimensions, comparative deck plates, restaurant reception design and staircase descriptions. It identifies which passenger openings remain inferred.
