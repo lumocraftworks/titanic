@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[],spiralSamples=[]
 // Through walks from the exposed wells. E side doors open for inspection.
+const forwardTurn=q.grand.forward[0]+q.grand.forward[3]/2
 const serviceStation=q.stewards[3]
 const servicePath=[[-5.78,serviceStation,'E'],[-1.92,serviceStation,'w']]
 for(const destination of 'dCBA'){
@@ -19,7 +20,7 @@ roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[6.85,57.1,'E'],[6.85,123.17,'E'],
  [8.31,123.17,'E'],[8.31,147.47,'E'],[6.85,147.47,'E'],[6.85,181.42,'E'],
  [0,181.42,'k'],[-5.78,181.42,'E']])
 roundTrip([[-12.41,163.32,'E'],[0,163.32,'k'],[12.41,163.32,'E']])
-roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[0,51.38,'1'],[3.87,51.38,'d']])
+roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[0,forwardTurn,'1'],[3.87,forwardTurn,'d']])
 for(const side of [-1,1]){
  roundTrip([[side<0?-5.78:6.85,163.32,'E'],[1.85,163.32,'k'],[1.85,158.7,'p'],
    [-1.85,158.7,'p'],[-1.85,162.6,'j'],[1.85,162.6,'j'],[1.85,158.7,'o'],
@@ -280,9 +281,13 @@ for(const code of ['K8','K9']){
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))
  const c=q.passenger.alley[0]
+ for(const level of ['e','d','C','B','A']){
+   const x=q.grand.forward[2]+.77
+   path(level,[[x,forwardTurn],[x,48.56],[0,48.56]])
+ }
  // One continuous journey with both stairs. No viewpoint reset at the landings.
  roundTrip([[side*5,69,'d'],[side*5,57.1,'d'],[side*.79,57.1,'d'],
-   [side*.79,51.375,'2'],[side*3.91,51.375,'C'],[side*3.91,57.1,'C'],
+   [side*.79,forwardTurn,'2'],[side*3.91,forwardTurn,'C'],[side*3.91,57.1,'C'],
    [side*c,57.1,'C'],[side*c,135.41,'C'],[0,135.41,'C'],
    [0,130.825,'6'],[side*3.44,130.825,'B'],[side*3.44,135.41,'B'],
    [5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B']])

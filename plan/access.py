@@ -42,9 +42,9 @@ def connections(q,nav,layout):
     for i,s in [(2,2.69),(3,9.3)]:
         link('hatch','No. '+str(i)+' lower reach',['Orlop',s,0],['Hold',s,0],None,'inferred')
     for x in [-1.84,0,1.84]:
-        for a,b in zip('EDCB','DCBA'):link('lift','First class',[a,49.14,x],[b,49.14,x],None,'inferred')
+        for a,b in zip('EDCB','DCBA'):link('lift','First class',[a,q["liftFront"],x],[b,q["liftFront"],x],None,'inferred')
     for a,b in zip('FEDCB',['E','D','C','B','Boat']):
-        link('lift','Second class · no A stop',[a,160.4,0],[b,160.4,0],None,'inferred')
+        link('lift','Second class · no A stop',[a,161.5,0],[b,161.5,0],None,'inferred')
     # A door count does not establish a transverse offset. The engine
     # passages through the bunkers carry their closures at the aft end.
     for letter,counts in DOORS.items():

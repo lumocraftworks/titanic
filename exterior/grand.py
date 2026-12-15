@@ -137,7 +137,7 @@ def halls(q,routes,area,solid,box,face):
             # Panelled architraves on the three gated lifts, E through A.
             # Keep a clear strip between the lift fronts and forward partition.
             # Lift backs and clock partition on the forward face of the turn.
-            back=start+1.14 if fore and level!='T' else start
+            back=q.liftFront if fore and level!='T' else start
             solid(level,back,a,-w,w,h,'deck')
             if back!=start:
                 for j in [-1,0,1]:

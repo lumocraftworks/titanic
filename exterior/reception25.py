@@ -67,6 +67,7 @@ def fit(q,nav,batches,deck):
                 d.box('deck',i*.6,.263,.14,.561,.036,.48,True)
                 d.box('deck',i*.6,.263,.65,.561,.036,.174,True)
                 d.rod('buff',(i*.6,.278,.745),(i*.6,.32,.745),.026,True)
+            d.box('chalk',0,-.19,1.80,1.62,.091,.064,True)
             d.pipe('chalk',[(.79*cos(t*pi/24),-.19,1.84+.79*sin(t*pi/24)) for t in range(25)],.046,True)
             for i in range(1,16):
                 t=i*pi/16
@@ -104,7 +105,7 @@ def fit(q,nav,batches,deck):
             for z in [.23,1,1.9]:d.rod('buff',(-w/4,0,z),(-w/4,0,z+.105),.022,True)
     for level in ['e','d','C','B','A']:
         for j in (-1,0,1):
-            d=part('LiftArch',j*1.84,49.14,level=level)
+            d=part('LiftArch',j*1.84,q.liftFront,level=level)
             d.pipe('deck',[(.71*cos(i*pi/24),.092,1.64+.63*sin(i*pi/24)) for i in range(25)],.043,True)
             d.pipe('buff',([(-.83,.09,2.324),(0,.09,2.537),(.83,.09,2.324)] if j else
                      [(i*.1,.09,2.534-.32*(i*.1)**2) for i in range(-8,9)]),.032,True)

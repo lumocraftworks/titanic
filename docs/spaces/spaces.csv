@@ -263,8 +263,8 @@ C052,C,Second-class covered promenade · port,O,157.8,182.88,-13.3,-8.85,-2.7432
 C053,C,Second-class covered promenade · starboard,O,157.8,182.88,8.85,13.3,-2.7432,plan envelope,X261 X352 X542 X543 X545 X547 X733 X734 X944
 C054,C,Class division lobby · port,R,157.85,160.505,-8.85,-3.06,-2.7432,plan envelope,X343 X346 X925 X960
 C055,C,Class division lobby · starboard,R,157.85,160.505,3.06,8.85,-2.7432,plan envelope,X344 X352 X926 X961
-C056,C,Second-class lift and turn,R,157.85,160.505,-3.06,3.06,-2.7432,plan envelope,X028 X029 X140 X141 X919 X960 X961
-C057,C,Library forward stair and lift,R,160.505,165.9,-8.85,8.85,-2.7432,plan envelope,X028 X071 X385 X386 X544 X545 X546 X547 X919 X925 X926
+C056,C,Second-class lift and turn,R,157.85,160.505,-3.06,3.06,-2.7432,plan envelope,X028 X029 X919 X960 X961
+C057,C,Library forward stair and lift,R,160.505,165.9,-8.85,8.85,-2.7432,plan envelope,X028 X071 X140 X141 X385 X386 X544 X545 X546 X547 X919 X925 X926
 C058,C,Second-class library,P,165.9,175.9,-8.85,8.85,-2.7432,plan envelope,X385 X386 X655
 C059,C,Stores hatch port,V,175.9,178.208,-8.85,-6,-2.7432,plan envelope,X120
 C060,C,Second-class library recess,P,175.9,178.208,-6,6,-2.7432,plan envelope,X387 X388 X655
@@ -401,7 +401,7 @@ E051,E,Second-class turbine-side cabins,C,146.8,148.14,8.98,14,-8.6868,estimate,
 E052,E,Second-class turbine-side cabins,C,148.14,161.95,7.52,14,-8.6868,estimate,X599
 E053,E,"Forward service, linen and casing",R,15.7,48,-4.4846,4.4846,-8.6868,plan envelope,X212 X216 X289 X857 X858 X903 X904
 E054,E,Forward Grand Staircase and lifts,R,48,55.9,-4.4846,4.4846,-8.6868,plan envelope,X049 X050 X051 X126 X130 X134 X904 X907 X908
-E055,E,Forward Grand Staircase and lifts,R,55.9,59.75,-4.4846,6.18,-8.6868,plan envelope,X107 X114 X178 X600 X601 X884 X945 X946
+E055,E,Forward Grand Staircase and lifts,R,55.9,59.75,-4.4846,6.18,-8.6868,plan envelope,X049 X107 X114 X178 X600 X601 X884 X945 X946
 E056,E,Baths and second uptake,R,59.75,88,-4.4846,6.18,-8.6868,plan envelope,X220 X224 X859 X860 X884 X885
 E057,E,Dining stair landing,R,88,101,-4.4846,6.18,-8.6868,plan envelope,X084 X085 X086 X087 X109 X110 X228 X602 X603 X880 X885 X886
 E058,E,Third uptake and service,R,101,114.9,-4.4846,6.18,-8.6868,plan envelope,X232 X878 X879 X886 X887

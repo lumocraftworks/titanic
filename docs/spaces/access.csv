@@ -95,36 +95,36 @@ X047,flight,Second class 4,model,1.64,A072 Boat075,1,A,159.5,-1.85,K
 X047,flight,Second class 4,model,1.64,A072 Boat075,2,Boat,161.5,-1.85,T
 X048,flight,Stewards,model,0.9144,A053 Boat063,1,A,115.8344,-1.2954,A
 X048,flight,Stewards,model,0.9144,A053 Boat063,2,Boat,115.8344,1.2954,T
-X049,flight,Grand forward,model,2.7,E054,1,E,55.49,0,e
-X049,flight,Grand forward,model,2.7,E054,2,E,52.35,0,1
-X050,flight,Grand return,model,1.9500000000000028,E054 D013,1,E,51.375,-1.35,1
-X050,flight,Grand return,model,1.9500000000000028,E054 D013,2,D,51.375,-3.05,d
-X051,flight,Grand return,model,1.9500000000000028,E054 D013,1,E,51.375,1.35,1
-X051,flight,Grand return,model,1.9500000000000028,E054 D013,2,D,51.375,3.05,d
-X052,flight,Grand forward,model,2.7,D013,1,D,55.49,0,d
-X052,flight,Grand forward,model,2.7,D013,2,D,52.35,0,2
-X053,flight,Grand return,model,1.9500000000000028,D013 C017,1,D,51.375,-1.35,2
-X053,flight,Grand return,model,1.9500000000000028,D013 C017,2,C,51.375,-3.05,C
-X054,flight,Grand return,model,1.9500000000000028,D013 C017,1,D,51.375,1.35,2
-X054,flight,Grand return,model,1.9500000000000028,D013 C017,2,C,51.375,3.05,C
-X055,flight,Grand forward,model,2.7,C017,1,C,55.49,0,C
-X055,flight,Grand forward,model,2.7,C017,2,C,52.35,0,3
-X056,flight,Grand return,model,1.9500000000000028,C017 B011,1,C,51.375,-1.35,3
-X056,flight,Grand return,model,1.9500000000000028,C017 B011,2,B,51.375,-3.05,B
-X057,flight,Grand return,model,1.9500000000000028,C017 B011,1,C,51.375,1.35,3
-X057,flight,Grand return,model,1.9500000000000028,C017 B011,2,B,51.375,3.05,B
-X058,flight,Grand forward,model,2.7,B011,1,B,55.49,0,B
-X058,flight,Grand forward,model,2.7,B011,2,B,52.35,0,4
-X059,flight,Grand return,model,1.9500000000000028,B011 A033,1,B,51.375,-1.35,4
-X059,flight,Grand return,model,1.9500000000000028,B011 A033,2,A,51.375,-3.05,A
-X060,flight,Grand return,model,1.9500000000000028,B011 A033,1,B,51.375,1.35,4
-X060,flight,Grand return,model,1.9500000000000028,B011 A033,2,A,51.375,3.05,A
-X061,flight,Grand forward,model,2.7,A033,1,A,55.49,0,A
-X061,flight,Grand forward,model,2.7,A033,2,A,52.35,0,5
-X062,flight,Grand return,model,1.9500000000000028,A033 Boat034,1,A,51.375,-1.35,5
-X062,flight,Grand return,model,1.9500000000000028,A033 Boat034,2,Boat,51.375,-3.05,T
-X063,flight,Grand return,model,1.9500000000000028,A033 Boat034,1,A,51.375,1.35,5
-X063,flight,Grand return,model,1.9500000000000028,A033 Boat034,2,Boat,51.375,3.05,T
+X049,flight,Grand forward,model,2.7,E055 E054,1,E,56.17,0,e
+X049,flight,Grand forward,model,2.7,E055 E054,2,E,53.03,0,1
+X050,flight,Grand return,model,1.9500000000000028,E054 D013,1,E,52.055,-1.35,1
+X050,flight,Grand return,model,1.9500000000000028,E054 D013,2,D,52.055,-3.05,d
+X051,flight,Grand return,model,1.9500000000000028,E054 D013,1,E,52.055,1.35,1
+X051,flight,Grand return,model,1.9500000000000028,E054 D013,2,D,52.055,3.05,d
+X052,flight,Grand forward,model,2.7,D013,1,D,56.17,0,d
+X052,flight,Grand forward,model,2.7,D013,2,D,53.03,0,2
+X053,flight,Grand return,model,1.9500000000000028,D013 C017,1,D,52.055,-1.35,2
+X053,flight,Grand return,model,1.9500000000000028,D013 C017,2,C,52.055,-3.05,C
+X054,flight,Grand return,model,1.9500000000000028,D013 C017,1,D,52.055,1.35,2
+X054,flight,Grand return,model,1.9500000000000028,D013 C017,2,C,52.055,3.05,C
+X055,flight,Grand forward,model,2.7,C017,1,C,56.17,0,C
+X055,flight,Grand forward,model,2.7,C017,2,C,53.03,0,3
+X056,flight,Grand return,model,1.9500000000000028,C017 B011,1,C,52.055,-1.35,3
+X056,flight,Grand return,model,1.9500000000000028,C017 B011,2,B,52.055,-3.05,B
+X057,flight,Grand return,model,1.9500000000000028,C017 B011,1,C,52.055,1.35,3
+X057,flight,Grand return,model,1.9500000000000028,C017 B011,2,B,52.055,3.05,B
+X058,flight,Grand forward,model,2.7,B011,1,B,56.17,0,B
+X058,flight,Grand forward,model,2.7,B011,2,B,53.03,0,4
+X059,flight,Grand return,model,1.9500000000000028,B011 A033,1,B,52.055,-1.35,4
+X059,flight,Grand return,model,1.9500000000000028,B011 A033,2,A,52.055,-3.05,A
+X060,flight,Grand return,model,1.9500000000000028,B011 A033,1,B,52.055,1.35,4
+X060,flight,Grand return,model,1.9500000000000028,B011 A033,2,A,52.055,3.05,A
+X061,flight,Grand forward,model,2.7,A033,1,A,56.17,0,A
+X061,flight,Grand forward,model,2.7,A033,2,A,53.03,0,5
+X062,flight,Grand return,model,1.9500000000000028,A033 Boat034,1,A,52.055,-1.35,5
+X062,flight,Grand return,model,1.9500000000000028,A033 Boat034,2,Boat,52.055,-3.05,T
+X063,flight,Grand return,model,1.9500000000000028,A033 Boat034,1,A,52.055,1.35,5
+X063,flight,Grand return,model,1.9500000000000028,A033 Boat034,2,Boat,52.055,3.05,T
 X064,flight,Grand after,model,2.14,C044,1,C,134.27,0,C
 X064,flight,Grand after,model,2.14,C044,2,C,131.65,0,6
 X065,flight,Grand return,model,1.6500000000000057,C044 B032,1,C,130.825,-1.07,6
@@ -304,16 +304,16 @@ X136,lift,First class,inferred,,C017 B011,1,C,49.14,1.84,
 X136,lift,First class,inferred,,C017 B011,2,B,49.14,1.84,
 X137,lift,First class,inferred,,B011 A033,1,B,49.14,1.84,
 X137,lift,First class,inferred,,B011 A033,2,A,49.14,1.84,
-X138,lift,Second class · no A stop,inferred,,F063 E067,1,F,160.4,0,
-X138,lift,Second class · no A stop,inferred,,F063 E067,2,E,160.4,0,
-X139,lift,Second class · no A stop,inferred,,E067 D047,1,E,160.4,0,
-X139,lift,Second class · no A stop,inferred,,E067 D047,2,D,160.4,0,
-X140,lift,Second class · no A stop,inferred,,D047 C056,1,D,160.4,0,
-X140,lift,Second class · no A stop,inferred,,D047 C056,2,C,160.4,0,
-X141,lift,Second class · no A stop,inferred,,C056 B043,1,C,160.4,0,
-X141,lift,Second class · no A stop,inferred,,C056 B043,2,B,160.4,0,
-X142,lift,Second class · no A stop,inferred,,B043 Boat075,1,B,160.4,0,
-X142,lift,Second class · no A stop,inferred,,B043 Boat075,2,Boat,160.4,0,
+X138,lift,Second class · no A stop,inferred,,F063 E067,1,F,161.5,0,
+X138,lift,Second class · no A stop,inferred,,F063 E067,2,E,161.5,0,
+X139,lift,Second class · no A stop,inferred,,E067 D047,1,E,161.5,0,
+X139,lift,Second class · no A stop,inferred,,E067 D047,2,D,161.5,0,
+X140,lift,Second class · no A stop,inferred,,D047 C057,1,D,161.5,0,
+X140,lift,Second class · no A stop,inferred,,D047 C057,2,C,161.5,0,
+X141,lift,Second class · no A stop,inferred,,C057 B043,1,C,161.5,0,
+X141,lift,Second class · no A stop,inferred,,C057 B043,2,B,161.5,0,
+X142,lift,Second class · no A stop,inferred,,B043 Boat075,1,B,161.5,0,
+X142,lift,Second class · no A stop,inferred,,B043 Boat075,2,Boat,161.5,0,
 X143,bulkhead,C bulkhead,count documented · position inferred,,F009,1,F,6.6316,-5.78,
 X144,bulkhead,D bulkhead,count documented · position inferred,,Hold004 Hold005,1,Hold,22.1764,0,
 X145,bulkhead,D bulkhead,count documented · position inferred,,F009,1,F,22.1764,-5.78,

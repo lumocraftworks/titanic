@@ -32,3 +32,40 @@ for(const [id,x,s,kind,w,l,places] of nav.dining25){
 for(let s=73.4;s<107.4;s+=.05)for(const hand of [-1,1])assert(clear((s>105?q.galley.saloonDoor:5)*hand,-s,'d'),s)
 for(const s of [100,105,110,114])assert(!clear(0,-s,'d'))
 console.log('113 groups, 532 exported positions and seat pans, both dining aisles and closed No. 3 casing passed')
+
+const {walk,views,shortcuts}=await import('./walk.js')
+const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
+const lifts=atlas.links.filter(o=>o.kind==='lift')
+assert.equal(lifts.length,17)
+for(const [station,x,stops] of [[161.5,0,['F','E','D','C','B','Boat']],
+    ...[-1.84,0,1.84].map(x=>[q.liftFront,x,['E','D','C','B','A']])]){
+ const pairs=lifts.filter(o=>o.points[0][1]===station&&o.points[0][2]===x)
+ assert.deepEqual(pairs.map(o=>o.points),stops.slice(1).map((hi,i)=>[[stops[i],station,x],[hi,station,x]]))
+}
+assert(q.grand.forward[0]-q.liftFront>=6*.3048)
+assert(1.84>=(5+4/12)*.3048)
+for(const level of 'edCBA')for(const x of [-1.84,0,1.84]){
+ assert(clear(x,-48.56,level))
+ assert(!clear(x,-49.4,level))
+}
+for(const [x,s] of [[3.48,60.02],[3.48,59.16],[-3.53,67.1],[3.53,70.55],[-3.36,101.9],[3.36,76.7]])assert(!clear(x,-s,'d'))
+for(const key of ['D1','D2','D3','D4']){
+ const [,x,y,,,level]=views[shortcuts.indexOf(key)]
+ assert(clear(x,y,level))
+}
+for(const [level,s,x,w,name,axis] of nav.passenger.filter(row=>row[0]==='d')){
+ const dx=+(axis==='x'),ds=1-dx
+ for(const speed of [1,3,6])for(const dir of [-1,1]){
+   const p={x:x-dx*.45*dir,y:-s+ds*.45*dir,level}
+   for(let i=0;i<10;i++)walk(p,dir,0,dx?Math.PI/2:Math.PI,.1/(1.4*speed),speed)
+   assert(Math.abs((p.x-x)*dx-(p.y+s)*ds-dir*.55)<.002,name)
+ }
+}
+for(const [region,parts] of [['bridge',['Steinway','GangwayDogs','LiftArch']],['amidships',['Sideboard','Settee']]]){
+ const buf=readFileSync('dist/form/'+region+'.glb')
+ const scene=JSON.parse(buf.toString('utf8',20,20+buf.readUInt32LE(12)))
+ for(const part of [...parts,'FoldedLeaf','SaloonLights']){
+   assert(scene.nodes.some(o=>o.name.startsWith(region+'.'+part+'.')),part)
+ }
+}
+console.log('Four lift stacks, fixed gates, D furniture, six openings both ways at three speeds and exported details passed')
