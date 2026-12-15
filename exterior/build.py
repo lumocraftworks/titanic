@@ -221,10 +221,12 @@ for sign in (-1,1):
                (195,5.1,3.75,1.55,2.12),(202,5.65,3.75,1.4,1.63),
                (207,6,3.75,1.03,1.09),(210,6.1,3.75,.86,.86)])
 boss(0,[(207,0,3.75,.63,1.28),(214,0,3.75,.85,1.1),(217,0,3.75,.72,.72)])
-boss(0,[(213,0,.6,.27,.42),(218,0,.6,.28,.4),(221.42,0,.64,.24,.36)])
-# Rudder outline estimated separately from the NARA side elevation.
-profile=[(221.35,-6.8),(222.4,-7.4),(223,-9.4),(225.75,-13.6),
-         (226.05,-16.7),(225.65,-19.9),(224.35,-22.55),(222.15,-23.35),(221.35,-23.38)]
+# Sheet 1, aft elevation. Pixel distances from stock axis in the
+# double-size crop starting at 375,1500 pt. See docs/sprint10.md.
+trace=[(16,0),(27,30),(51,70),(93,132),(118,172),(145,220),(160,263),
+       (169,307),(172,362),(172,405),(168,450),(158,500),(142,539),
+       (119,572),(92,594),(64,606),(34,614),(12,617)]
+profile=[(q.steering['axis']+x/39.37,q.steering['foot']+(617-y)/39.37) for x,y in trace]
 # Scale the traced outline from the leading stock tangent to the trailing extremity.
 from propulsion import rudder
 rudder(q,batches,profile)

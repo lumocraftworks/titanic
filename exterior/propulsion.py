@@ -39,18 +39,39 @@ def propulsion(q,batches):
                     a=phase+.32*cos(k*pi/4)
                     def bolt(r):return (r*sin(a),.44*sin(k*pi/4),r*cos(a))
                     d.rod('iron',bolt(hub*.97),bolt(hub+.077),.055,True,6)
-    # Four bands read off the side elevation. Keep the pin axes concentric.
+    # The stern frame wraps the turbine screw aperture. Use the solid
+    # aperture scantling, with estimated radii at the heel and head.
+    cfg=q.steering
+    frame=Parts(batches,'SternFrame','stern',(0,cfg['axis'],q.keel))
+    depth,beam=[inch*.0254 for inch in cfg['frameIn']]
+    y=.32+depth/2
+    outline=[(8.7,.35),(4.15,.35),(2.4,.40),(1.42,.52),(.88,.72),(y,1.12),
+             (y,6.56),(1.02,6.92),(1.72,7.1),(2.74,7.19),(4.85,7.2)]
+    rows=[]
+    for i,(u,h) in enumerate(outline):
+        a,z=outline[max(0,i-1)]
+        b,H=outline[min(i+1,len(outline)-1)]
+        k=.5*depth/((b-a)**2+(H-z)**2)**.5
+        rows.append([(j*beam/2,u-f*(H-z)*k,h+f*(b-a)*k)
+                     for j,f in [(-1,1),(1,1),(1,-1),(-1,-1)]])
+    frame.sweep('red',rows)
+    frame.box('red',0,y,6.5,beam,.4572,7.4)
+    frame.rod('red',(0,0,.59),(0,0,.93),.32,n=24)
+    frame.box('red',0,.34,.58,.37,.72,.29)
+    # Six bearing stations on a common axis.
+
     d=Parts(batches,'Gudgeons','stern',(0,q.steering['axis'],q.keel))
     for h in q.rudderBands:
+        d.box('red',0,.36,h-.225,.35,.76,.45)
         d.rod('red',(0,0,h-.31),(0,0,h+.31),.404,n=24)
         for j in [-1,1]:
             d.rod('red',(0,0,h+j*.31),(0,0,h+j*.38),.425,True,24)
         # Pin runs through the bearing. Its ends are concealed by the stock.
         d.rod('red',(0,0,h-.45),(0,0,h+.45),q.steering['pintleIn']*.0127,True,16)
         for j in [-1,1]:
-            d.box('red',j*.208,-.57,h-.32,.115,1.17,.64)
-            for k in range(3):
-                d.rod('red',(j*.24,-.45-.27*k,h),(j*.3,-.45-.27*k,h),.058,True,6)
+            d.box('red',j*.174,-.37,h-.25,.085,.74,.5)
+            for k in range(2):
+                d.rod('red',(j*.207,-.44-.18*k,h),(j*.25,-.44-.18*k,h),.041,True,6)
 
 def rudder(q,batches,profile):
     # Stock + five castings. The stock head finishes inside the hull.
