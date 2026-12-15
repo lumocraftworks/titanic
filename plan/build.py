@@ -43,7 +43,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'])
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -75,6 +75,9 @@ for o in spaces:
         x=(l if face=='p' else r) if face in 'ps' else (value if value!=None else (l+r)/2)
         assert a<=s<=b and l<=x<=r,(o['id'],s,x)
         gate(o,s,x,face,'model' if flag else 'inferred')
+for d,s,x in [('C',175.9,0),*[('D',s,x) for s in [157.8,164.6] for x in [-7,7]]]:
+    room,=locate(d,s-.1,x)
+    gate(room,s,x,'a','model','open edge',name='Library recess' if d=='C' else 'Dining aisle')
 # Continuous floors split only to reserve space for the casings.
 split,limit,trunk,back,*_=q['passenger']['serviceB']
 for x in [(split-trunk)/2,(limit+trunk)/2]:

@@ -111,8 +111,8 @@ def repeat(q,batches,deck,curve):
         run('B',13.31,a,c,2.55,doors,-1)
         # C. Tie the existing shelter beams together. Follow the changing
         # shell breadth, and respect both library doors and the aft exit.
-        run('C',8.91,157.95,176.31,2.58,[(t-.59,t+.59) for t in q.libraryDoors])
-        run('C',7.315,176.31,182.82,2.58,[(181.12,182.32)])
+        run('C',8.91,157.95,q.secondClass['library'][1],2.58,[(t-.59,t+.59) for t in q.libraryDoors])
+        run('C',7.315,q.secondClass['library'][1],182.82,2.58,[(181.12,182.32)])
         for s in q.libraryDoors:casing('C',8.85,s,1.18,2.15)
         for i in range(12):
             a=159.58+i*1.84

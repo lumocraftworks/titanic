@@ -93,9 +93,15 @@ export const views=[
  ['Boat Deck · bar windows',-1.54,-157.46,0,-.82,'T'],
  ['Restaurant · kitchen',-5.15,-140.7,-1.4,-.18,'B'],
  ['Restaurant · pantry',-2.3,-140.7,1.51,-.19,'B'],
- ['Restaurant · café screen',5.7,-149,1.57,-.07,'B']
+ ['Restaurant · café screen',5.7,-149,1.57,-.07,'B'],
+ ['Second class · forward staircase',0,-163.7,0,-.12,'B'],
+ ['Second class · smoking room',-4.5,-165.4,2.61,-.12,'B'],
+ ['Second class · library',3.65,-177.26,-.37,-.1,'C'],
+ ['Second class · dining saloon',0,-175.25,0,-.12,'j'],
+ ['Second class · after staircase',0,-180.4,aft,-.12,'j'],
+ ['Second class · service lobby',-1.8,-152.25,aft,-.12,'j']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -169,6 +175,11 @@ export function zone(x,y,level='W'){
  if(level==='C'&&((s>=59.75&&s<=129)||(s>=136.2&&s<157.85))&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
  if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · class division lobby'
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
+ const {smoke,library,saloon}=q.secondClass
+ if(level==='B'&&s>smoke[0]&&s<smoke[1]&&ax<smoke[2])return 'B Deck · second-class smoking room'
+ if(level==='C'&&s>library[0]&&s<library[1]&&ax<library[2])return 'C Deck · second-class library'
+ if(level==='j'&&s<saloon[0])return 'D Deck · second-class service lobby'
+ if(level==='j'&&s>=saloon[0]&&s<saloon[1]&&(s<157.9||s>164.6||ax>3))return 'D Deck · second-class dining saloon'
  if(level==='B'&&s>=136.2&&s<154.6){
    if(s<143&&x<q.passenger.serviceB[0])return 'B Deck · restaurant kitchen'
    if(s<143&&x<4)return 'B Deck · restaurant pantry'
@@ -376,6 +387,10 @@ export function guidance(pos){
  if(label.includes('cabin alley')&&s>136)return 'Forward to after Grand · class division ahead going aft'
  if(label.includes('cabin alley'))return 'Forward and after Grand Staircases at either end'
  if(pos.level==='d'&&s>=59.75&&s<107.44)return 'Forward to the Grand · pass either side of the uptake'
+ if(label.includes('second-class smoking'))return 'Forward doors lead to the B Deck stair and promenade'
+ if(label.includes('second-class library'))return 'Use either end of the library to reach a staircase'
+ if(label.includes('second-class dining'))return 'Centre aisle aft to the after staircase · forward around the lift'
+ if(label.includes('second-class service'))return 'Aft through the serving door to the dining saloon'
  if(label.includes('restaurant kitchen'))return 'Starboard into the pantry · aft to the restaurant return'
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'

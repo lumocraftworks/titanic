@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar):
+def catalog(add,passage,passenger,p,court,bar,second):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -126,11 +126,12 @@ def catalog(add,passage,passenger,p,court,bar):
     one(d,back,143,split,limit,'S|Restaurant pantry')
     one(d,136.2,143,limit,14,'P|Restaurant reception lounge')
     band(d,143,154.6,-14,(8.82,'P|À la carte restaurant'),(14,'P|Café Parisien'))
-    pair(d,154.6,175.9,8.82,13.12,'O|Second-class promenade')
-    one(d,154.6,164.6,-8.82,8.82,'R|Second-class forward entrance and lift')
-    one(d,164.6,175.9,-8.82,8.82,'P|Second-class smoking room|f-4|f4')
-    pair(d,175.9,182.88,3.05,13.12,'O|Stores hatches and well approach')
-    one(d,175.9,187.12,-3.05,3.05,'R|Second-class after entrance|!p181.155|!s181.155')
+    fore,end,w,_=second['smoke']
+    pair(d,154.6,end,w,13.12,'O|Second-class promenade')
+    one(d,154.6,fore,-w,w,'R|Second-class forward entrance and lift')
+    one(d,fore,end,-w,w,'P|Second-class smoking room')
+    pair(d,end,182.88,3.05,13.12,'O|Stores hatches and well approach')
+    one(d,end,187.12,-3.05,3.05,'R|Second-class after entrance|!p181.155|!s181.155')
     full(d,198.96,217.78,'O|Poop deck and warping machinery')
     full(d,217.78,229.8,'O|Stern capstans and rail')
     d='C'
@@ -169,13 +170,15 @@ def catalog(add,passage,passenger,p,court,bar):
     one(d,136.2,aft-t,-edge,edge,'S|Linen, inside cabins and fourth casing')
     one(d,aft-t,aft+t,-edge,edge,'R|First-class after cross passage')
     one(d,aft+t,157.85,-edge,edge,'S|Medical and sanitary spaces')
+    fore,end,w,_=second['library']
     pair(d,157.8,182.88,8.85,13.3,'O|Second-class covered promenade|!a12.015|f11')
     pair(d,157.85,160.505,3.06,8.85,'R|Class division lobby')
     one(d,157.85,160.505,-3.06,3.06,'R|Second-class lift and turn')
     one(d,160.505,165.9,-8.85,8.85,'R|Library forward stair and lift|!p162.6|!s162.6|!p164.76|!s164.76')
-    one(d,165.9,176.31,-8.85,8.85,'P|Second-class library|f0|a0')
-    pair(d,176.31,182.88,7.25,8.85,'R|Stores hatch recess')
-    one(d,176.31,182.88,-7.25,7.25,'R|After stair approach|!p181.72|!s181.72')
+    one(d,fore,175.9,-8.85,8.85,'P|Second-class library')
+    band(d,175.9,end,-8.85,(-6,'V|Stores hatch port'),(6,'P|Second-class library recess'),(8.85,'V|Stores hatch starboard'))
+    pair(d,end,182.88,7.25,8.85,'R|Stores hatch recess')
+    one(d,end,182.88,-7.25,7.25,'R|After stair approach|!p181.72|!s181.72')
     one(d,182.88,187.2,-3,3,'R|After stair landing')
     pair(d,182.88,187.2,3,13.4,'O|Aft well side walk')
     full(d,187.2,198.96,'O|Aft well and hatches 5 and 6')
@@ -202,11 +205,11 @@ def catalog(add,passage,passenger,p,court,bar):
     band(d,124.51,130,-14,(-6,'S|Confectionery and bake ovens'),(6,'S|First and second-class galley'),(14,'S|Vegetable kitchen'))
     band(d,130,138.23,-14,(-9,'S|Bakehouse'),(-5,'S|Butcher shop'),(6,'S|Galley ranges and preparation'),(10,'S|Grill room'),(14,'S|Fish kitchen'))
     band(d,138.23,147,-14,(-4,'S|Second-class pantry'),(4,'M|Turbine hatch and emergency dynamos'),(8,'S|Dispensary and surgery'),(14,'S|Ship’s hospital'))
-    band(d,147,154.69,-14,(-5,'S|Second-class scullery'),(4,'R|Second-class service lobby'),(8,'S|Hospital attendants'),(14,'S|Isolation wards and sanitary rooms'))
+    band(d,147,154.69,-14,(-5,'S|Second-class scullery'),(4,'R|Second-class service lobby'),(8,'S|Hospital attendants'),(14,'S|Isolation wards and sanitary rooms|p'))
     full(d,154.69,157.8,'P|Second-class dining saloon forward')
     pair(d,157.8,164.6,3,14,'P|Second-class dining saloon')
     one(d,157.8,164.6,-3,3,'R|Second-class lift and stair landing')
-    full(d,164.6,176.03,'P|Second-class dining saloon aft|a-5|a5')
+    full(d,164.6,176.03,'P|Second-class dining saloon aft')
     cabins(d,176.03,198.96,'Second-class after cabins')
     one(d,176.03,185,-5.15,5.15,'R|After second-class staircase and landing')
     one(d,185,198.96,-5.15,5.15,'S|Hatch trunks, baths and lavatories|p|s')

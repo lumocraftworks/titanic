@@ -10,7 +10,7 @@ def rooms(q,routes,area,solid,box):
     routes['restaurantService']=[]
     def wall(level,s,l,r,doors=(),axis=False,group='passenger'):
         # A door in a transverse wall is centred at x. Swap for a side wall.
-        h={'d':3.075,'B':2.62,'C':2.74}[level]
+        h={'d':3.075,'B':2.62,'C':2.72,'j':2.83}[level]
         def piece(a,b):
             if b-a<.001:return
             if axis and level=='B' and s==p['restaurant'][3]:
@@ -129,6 +129,8 @@ def rooms(q,routes,area,solid,box):
     for level,x,s,n,style in tables():
         r=radius(n)
         routes['obstacles'].append([level,s-r,s+r,x-r,x+r])
+    from second_class import rooms as second_rooms
+    second_rooms(q,routes,wall,solid,area,box)
     # Raised panelled pilasters, free pillars and beams.
     for sign in (-1,1):
         for s in [63.4,68.65,75.7,81.2,86.7,92.2,97.7,103.2]:

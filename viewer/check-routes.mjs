@@ -230,6 +230,15 @@ for(const level of ['B','A','T','C','P']){
  assert(Math.abs(center-floor(q.beam/2,-50,level)-.0762)<1e-6)
 }
 console.log('All flights, both side routes and promenade connections passed')
+// Follow each second-class door, then change staircases across decks.
+for(const hand of [-1,1]){
+ const bx=hand*4.5,cx=hand*3.65
+ roundTrip([[1.85,162.6,'B'],[bx,162.6,'B'],[bx,170,'B'],[-bx,170,'B']])
+ roundTrip([[1.85,162.6,'C'],[cx,162.6,'C'],[cx,181.72,'C'],[1.85,181.72,'C'],
+  [1.85,185.43,'o'],[-1.85,185.43,'o'],[-1.85,181.72,'j'],[0,181.72,'j'],
+  [0,162.6,'j'],[1.85,162.6,'j'],[1.85,158.7,'o'],[-1.85,158.7,'o'],[-1.85,162.6,'C']])
+ roundTrip([[0,163.1,'j'],[hand*4.25,163.1,'j'],[hand*4.25,156,'j'],[-1.8,156,'j'],[-1.8,152.5,'j']])
+}
 // Passenger walks. Cross both staircase halls as well as each fitted threshold.
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))

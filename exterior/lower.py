@@ -191,17 +191,24 @@ def second(q,routes,area,solid,box):
             box('shell','deck',0,(turn+back)/2,q.levels[mid]-.12,5.8,abs(turn-back),.12)
             routes['stairs'].extend([['Second class',low,mid,x,entrance,turn,w],
                                      ['Second class',mid,high,-x,turn,entrance,w]])
+            if low=='j':
+                # Saloon and passage floors meet these landing edges.
+                front=179.65 if aft else 164.6
+                a,b=sorted((front,back))
+            else:
+                a,b=sorted(((179.65 if aft else 165.9),back))
+                front=a if aft else b
             area(low,a+.24,b-.24,-2.64,2.64)
             box('shell','deck',0,(front+entrance)/2,z-.12,5.8,abs(front-entrance),.12)
             routes['obstacles'].append([low,*sorted((entrance+(.21 if aft else -.21),back)),-2.92,2.92])
             for side in [-1,1]:
                 X=side*2.9
                 from passage import openings
-                for u,v in openings(q,low,X,a-.04,b+.04):
+                for u,v in ([] if low=='j' and not aft else openings(q,low,X,a-.04,b+.04)):
                     box('shell','chalk',X,(u+v)/2,z,.22,v-u,h)
                 for s in [entrance,turn]:
                     box('shell','deck',side*.93,s,z,.082,.082,1.02)
-            for s in [front,back]:box('shell','chalk',0,s,z,5.96,.16,h)
+            for s in ([back] if low=='j' else [front,back]):box('shell','chalk',0,s,z,5.96,.16,h)
             # Return the ceiling over the turn to meet the enclosing bulkhead.
             box('shell','deck',0,back,q.levels[high]-.14,6.02,.19,.14)
             if low==levels[-1]:

@@ -23,7 +23,7 @@ def entrance(q,routes,area,solid,box,face,width):
     # Passenger doors through the class division are built with the
     # matching first-class alley walls in passenger.rooms.
     for hand in [-1,1]:wall('C',157.8,157.95,*sorted([hand*8.85,hand*end]))
-    wall('C',165.9,176.31,-8.85,8.85)
+    library_end=q.secondClass['library'][1]
     area('M',157.9,159.5,-3,3)
     box('shell','deck',0,158.7,q.levels['M']-.12,6,1.6,.12)
     block('C',157.9,161.29,-3,3)
@@ -42,7 +42,7 @@ def entrance(q,routes,area,solid,box,face,width):
             for j in [-1,1]:
                 box('after','iron',sign*(width(s)-.15),s+j*.62,-2.61,.09,.06,1.94)
             box('after','iron',sign*(width(s)-.15),s,-.7,.09,1.31,.08)
-    wall('C',176.31,179.38,-7.25,7.25)
+    # Keep the approach to the after stair open through the library doors.
     area('B',182.88,183.18,-2.89,2.89)
     area('I',184.70,186.35,-2.85,2.85)
     box('shell','deck',0,185.775,q.levels['I']-.13,5.8,2.15,.13)
@@ -66,7 +66,7 @@ def entrance(q,routes,area,solid,box,face,width):
         for i in range(-6,7):
             s=170.62+i*1.84
             # Fit the channel to the changing house and hull breadths.
-            inner=8.84 if s<176.31 else 7.24
+            inner=8.84 if s<library_end else 7.24
             outer=width(s)-.048
             for z,b,h in [(-.24,.019,.249),(-.254,.095,.018),(-.022,.095,.018)]:
                 box('after','chalk',side*(inner+outer)/2,s,z,outer-inner,b,h)
@@ -74,7 +74,7 @@ def entrance(q,routes,area,solid,box,face,width):
                 face('after','chalk',[(side*x,u,z) for x,z in
                      [(outer,-.24),(outer-.36,-.24),(outer,-.49)]])
             box('after','chalk',side*(outer-.014),s,-.49,.029,.095,.47)
-        for level,x,a,b,lo,hi in [('C',7.25,178.65,183.36,181.12,182.32),
+        for level,x,a,b,lo,hi in [('C',7.25,library_end,183.36,181.12,182.32),
                                   ('B',3,178.72,187.12,180.48,181.83)]:
             l,r=limits(x-.065,x+.065)
             for start,end in [(a,lo),(hi,b)]:wall(level,start,end,l,r)
