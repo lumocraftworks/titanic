@@ -93,9 +93,11 @@ def furnish(p,batches,deck):
         else:
             d.sweep('deck',[[(t.w*.5*cos(i*pi/16),t.length*.5*sin(i*pi/16),z)
                              for i in range(32)] for z in (.718,.764)],True)
+        # Pull the settings farther in around the curved shoulders.
+        inset=.43 if t.kind=='oval' else .357
         for x,s,a in t.chairs:
-            X=x-.357*cos(a)
-            Y=-s-.357*sin(a)
+            X=x-inset*cos(a)
+            Y=-s-inset*sin(a)
             for z,r,h in [(.764,.112,.012),(.776,.087,.006)]:
                 d.rod('chalk',(X,Y,z),(X,Y,z+h),r,True,12)
             u,v=X-.14*sin(a),Y+.14*cos(a)

@@ -40,3 +40,24 @@ The [inquiry, Boat and A Decks](https://titanicinquiry.org/BOTInq/BOTReport/botR
 - The forward turn is now at 52.055 m. Keep the 3.14 m centre run and 1.95 m landing, with 2.46 m across the narrow end between caps. See [the width caveat](sprint14.md). The C–B after turn stays at 130.825 m. The [C](https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf) and [B](https://titanicverein.ch/wp-content/uploads/2012/12/planbdeck.pdf) outlines support the approach from the alleys and restaurant reception. Neither justifies making the two staircases identical. Walk from E up to D and from reception via C to the B restaurant with either return. At the old fixed turn coordinate the mesh check struck the relocated panel. Both continuous routes now compute the turn from the landing.
 - X088–091 and X048 carry the stewards’ route E–D–C–B–A–Boat at station 115.8344. Its 0.9144 m width and offsets are model values. X499 is the separate [restaurant spiral](sprint24.md#restaurant-spiral). The [D drawing](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf) and adjacent decks still leave a C gate and any extension above B unconfirmed. Keep only D–B open.
 - The [1911 kitchen description](https://www.encyclopedia-titanica.org/passenger-accommodation.html) mentions a cold-storage hoist. D029/D033 end at 138.23 m and Orlop024 starts at 158.422 m. A straight shaft between those reservations misses by at least 20.192 m. Even including the pantry through 154.69 leaves 3.732 m. Inspect the intervening provision passages and the location of the lower stores before opening a hole. X200 is a lower-level access proposal. The hoist remains an unlocated equipment connection.
+
+## Review and verification
+
+Open **Viewpoints** and enter the code. D2 faces the starboard doorway into the saloon. Walk forward, then reverse to return to reception.
+
+| View | Seated | Standing |
+| --- | --- | --- |
+| D1 · Grand piano | [View](views/review25/D1-seated.png) | [View](views/review25/D1-standing.png) |
+| D2 · Reception to saloon | [View](views/review25/D2-seated.png) | [View](views/review25/D2-standing.png) |
+| D3 · Starboard gangway | [View](views/review25/D3-seated.png) | [View](views/review25/D3-standing.png) |
+| D4 · Aft sideboard | [View](views/review25/D4-seated.png) | [View](views/review25/D4-standing.png) |
+| R3 · Saloon | [View](views/review25/R3-seated.png) | [View](views/review25/R3-standing.png) |
+| G4 · E to D | [View](views/review25/G4-seated.png) | [View](views/review25/G4-standing.png) |
+| R10 · C to B | [View](views/review25/R10-seated.png) | [View](views/review25/R10-standing.png) |
+
+Both Blender scenes reopened in 4.5.17 LTS. The GLB validator passed. The [space register and research guide](spaces/evidence.md) record which elements were reviewed.
+
+- `node viewer/check-routes.mjs --survey` passed 1,028 directed routes with 80,151 floor and headroom probes and 641,208 body probes. `node viewer/survey-18.mjs` flagged none of 4,119 sampled camera positions. These are samples, not a guarantee that every viewpoint is unobstructed.
+- `node viewer/review-25.mjs http://127.0.0.1:4184/` captured seven pairs and crossed the starboard saloon threshold both ways with keyboard and emulated touch at 1×, 3× and 6×. No physical phone was tested. The standalone Chromium regression passed with `npm test`.
+- `node viewer/check-skin.mjs` caught a mismatch between the new DiningSeat names and the loader. The rendered section now batches 532 instances together, hides them at distance and releases the buffer when evicted. The 432 DiningChair instances are a different set.
+- A final tabletop pass found 12 plate rims beyond the oval edges. Increase the offset toward the centre from 357 to 430 mm on ovals. This is a clearance adjustment. `node viewer/check-25.mjs` verifies actual plate, cutlery and glass vertices against the rectangular and 32-sided tops after re-export. The route probes passed again and the saloon captures were refreshed after this adjustment.

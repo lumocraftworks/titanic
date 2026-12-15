@@ -69,3 +69,27 @@ for(const [region,parts] of [['bridge',['Steinway','GangwayDogs','LiftArch']],['
  }
 }
 console.log('Four lift stacks, fixed gates, D furniture, six openings both ways at three speeds and exported details passed')
+
+// Check actual GLB tableware against each top. The curved tops have 32 edges.
+const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
+const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
+for(const material of ['chalk','glass','iron']){
+ const points=scene.getObjectByName('amidshipsDining25'+material).geometry.attributes.position
+ const covered=new Set()
+ for(let i=0;i<points.count;i++){
+   const X=points.getX(i),S=points.getZ(i),H=points.getY(i)
+   const match=nav.dining25.find(([id,x,s,kind,w,l])=>{
+     const u=2*(X-x)/w,v=2*(S-s)/l
+     if(Math.max(Math.abs(u),Math.abs(v))>1.0001)return false
+     if(Math.abs(H-floor(x,-s,'d')-.81)>.06)return false
+     if(kind==='rectangle')return true
+     const step=Math.PI/16
+     const a=(Math.floor(Math.atan2(v,u)/step)+.5)*step
+     return u*Math.cos(a)+v*Math.sin(a)<=Math.cos(step/2)+.0001
+   })
+   assert(match,material+' overhang at '+[X,S])
+   covered.add(match[0])
+ }
+ assert.equal(covered.size,113)
+}
+console.log('Exported plate rims, glasses and cutlery fit all 113 tops')

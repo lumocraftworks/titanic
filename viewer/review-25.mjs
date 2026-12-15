@@ -22,7 +22,7 @@ try{
   }
   await ready()
   if(!touch&&!process.argv.includes('--controls')){
-   for(const key of ['D1','D2','D3','D4','R3']){
+   for(const key of process.argv.includes('--saloon')?['R3']:['D1','D2','D3','D4','R3','G4','R10']){
     await jump(key)
     for(const pose of ['standing','seated']){
      if(pose==='seated'){
