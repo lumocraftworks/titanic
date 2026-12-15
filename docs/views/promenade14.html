@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titanic · A Deck promenade comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f7f5ef;color:#18364b;max-width:890px;padding:24px 16px;font:16px/1.45 system-ui,sans-serif}
+header{font-size:12px;letter-spacing:.15em;font-weight:700}
+h1{font:normal clamp(28px,5vw,40px)/1.1 Georgia,serif;margin:8px 0 18px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{margin-bottom:10px}
+a{color:#006356;text-underline-offset:3px}
+figure{margin:0;position:relative;--split:42%;background:#e0dcd4}
+img{display:block;width:100%;height:auto}
+#left{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+i{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:var(--split);box-shadow:0 0 5px #0007}
+i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;border-radius:50%;width:40px;text-align:center;font:24px/40px system-ui}
+input[type=range]{cursor:ew-resize;touch-action:pan-y;position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+figure:focus-within{outline:3px solid #06766c;outline-offset:3px}
+footer{font-weight:600;font-size:14px;margin:10px 0 22px}
+p{max-width:78ch}
+</style>
+<header>RMS TITANIC &nbsp; / &nbsp; STUDY 14</header>
+<h1>Port promenade, looking aft</h1>
+<nav><label><input id="wire" type="checkbox" checked> Show the proposed lower cable</label>
+<a href="https://commons.wikimedia.org/wiki/File:Titanic%27s_A_Deck_promenade_on_portside.png">Open Browne’s 1912 photograph ↗</a></nav>
+<figure>
+<img id="right" width="980" height="729" src="Browne14.png" alt="Updated deck with curved bracket knees, paired cable spans and folding chairs">
+<img id="left" width="980" height="729" src="Browne13.png" alt="Previous version with heavier brackets and one high cable">
+<i></i>
+<input type="range" value="42" min="0" max="100" aria-label="Portion showing study 13">
+</figure>
+<footer><span>13 &nbsp; Previous geometry</span><span>14 &nbsp; Revised geometry</span></footer>
+<p>Drag across the image or use the arrow keys. Compare the curve where the nearest post meets the beam, the stiffeners below the rail and the folding chair hardware on the left.</p>
+<p>The upper cable follows the visible eyes in Browne’s photograph. The lower cable is an adjustable reconstruction at 1.55 m. Uncheck the box to compare the same framing with only the documented wire.</p>
+<script>
+const slider=document.querySelector('input[type=range]')
+slider.oninput=()=>slider.parentNode.style.setProperty('--split',slider.value+'%')
+document.querySelector('#wire').onchange=event=>{
+ const photo=document.querySelector('#right')
+ photo.src=event.target.checked?'Browne14.png':'Browne-single14.png'
+ photo.alt=event.target.checked?'Revised promenade with two cables':'Revised promenade with the upper cable only'
+}
+</script>
+</html>

@@ -9,7 +9,7 @@ try{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const url=new URL(process.env.VIEWER||pathToFileURL('dist/form/Exterior.html').href)
- url.search='view=boats'
+ url.search='view=boats'+(process.env.ONE_WIRE?'&wires=1':'')
  await page.goto(url.href)
  await page.locator('#inspection').getByText('Boats',{exact:true}).waitFor()
  await page.locator('#notice').waitFor({state:'hidden'})
@@ -39,7 +39,7 @@ try{
      await key('0')
    }else{
      await page.locator('#inspection').getByText(name,{exact:true}).click({timeout:7000})
-     await save(name)
+     await save(name+(process.env.ONE_WIRE?'-single':''))
    }
  }
  assert.deepEqual(errors,[])

@@ -15,7 +15,7 @@ function release(group){
  })
  for(const resource of resources)resource.dispose()
 }
-export async function stream(scene,renderer){
+export async function stream(scene,renderer,{lowerWire=true}={}){
  const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
     new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
@@ -33,6 +33,7 @@ export async function stream(scene,renderer){
    group.userData.close=close
    model.traverse(obj=>{
      if(!obj.isMesh)return
+     if(!lowerWire&&obj.userData.name?.includes('.A.Wire.Lower.'))return
      const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
      if(name in fine){
        obj.material.side=T.DoubleSide

@@ -62,7 +62,8 @@ async function init(){
  sun.shadow.camera.updateProjectionMatrix()
  sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00035
  sun.castShadow=true;scene.add(sun,sun.target)
- const manager=await stream(scene,renderer)
+ const params=new URLSearchParams(location.search)
+ const manager=await stream(scene,renderer,{lowerWire:params.get('wires')!=='1'})
  function add(geo,mat,x,y,z,parent=scene){
   const obj=new T.Mesh(geo,mat)
   obj.position.set(x,z,-y);obj.castShadow=obj.receiveShadow=true
@@ -251,7 +252,6 @@ async function init(){
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
- const params=new URLSearchParams(location.search)
  const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view'))
  const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase())
  jump(initial?9:Math.max(0,startIndex))
