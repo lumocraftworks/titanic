@@ -1,0 +1,36 @@
+import {chromium} from 'playwright'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+mkdirSync('output/outfit',{recursive:true})
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+ const page=await browser.newPage({viewport:{width:1152,height:720}})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const url=new URL(process.env.VIEWER||pathToFileURL('dist/form/Exterior.html').href)
+ url.search='view=boats'
+ await page.goto(url.href)
+ const key=k=>page.keyboard.press(k)
+ const save=async name=>{
+   await page.locator('#notice').waitFor({state:'hidden'})
+   await page.waitForTimeout(700)
+   await key('h')
+   await page.screenshot({path:'output/outfit/'+name+'.png'})
+   await key('h')
+   console.log(name,await page.locator('#zone').innerText())
+ }
+ for(const name of process.argv.slice(2)){
+   if(name.length===1){
+     await key(name)
+     await save(name+'-standing')
+     await key('Space')
+     await save(name+'-seated')
+     await key('0')
+   }else{
+     await page.locator('#inspection').getByText(name,{exact:true}).click({timeout:7000})
+     await save(name)
+   }
+ }
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

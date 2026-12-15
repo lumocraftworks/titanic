@@ -1,0 +1,9 @@
+# Exterior study 06 · deck equipment
+
+[Generator](../exterior/build.py) · [Walking controls](walkthrough.md) · [Previous scene](fittings.md)
+
+## Boats and davits
+
+The [1912 inquiry equipment table](https://titanicinquiry.org/BOTInq/BOTReport/botRepLSApp.php) gives 14 clinker boats 360 × 109 × 48 inches, two cutters 302 × 85 or 86 × 36 inches and four folding craft 329 × 96 inches, 36 inches deep when erected. Cutter 1 takes the wider beam as a working assumption. The 0.43 m folded height is estimated. The cutters hang outboard, with C and D inside and A and B above the officers’ quarters. The [boat account](https://titanicinquiry.org/BOTInq/BOTReport/BOTRepBoats.php) supports odd numbers to starboard. Open interiors show inspection geometry. Covers and loose stores are omitted.
+
+[Bob Read’s foundation study, pp. 10–11](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Davitplacement-Article.pdf#page=10) gives frame offsets from the iron plan and photographic evidence. Each pair in davitOffsets specifies signed frame number and shift in inches, positive aft. From s 92.06 use the local 36 inch pitch and those offsets. Split adjacent arms either side of their shared base station. [Read’s boat study](https://titanic-cad-plans.website/wp-content/uploads/2024/10/30-ft.-lifeboat-article.pdf) informs the keel, four thwarts and half chocks. The sections, rise, lateral positions, davit cheeks, fall leads and exposed ribs are approximations. Only representative timbers are shown.

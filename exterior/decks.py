@@ -172,18 +172,6 @@ def generate(q,box,face,rings,rail,sec,width):
             u=26.7+i*1.98
             box('shell','glass',side*13.46,u,.92,.10,.68,1.12)
             if i%5==1:box('shell','glass',side*13.46,u+.88,.92,.10,.62,1.12)
-        for i,u in enumerate(q.boatCenters):
-            length=7.62 if i==0 else 9.144
-            x=side*(14.35 if i==0 else 11.57)
-            rings('shell','chalk',x,u,[(6.01,.65,length*.36,0),(6.86,1.37,length/2,0),(7.15,1.37,length/2,0)])
-            routes['obstacles'].append(['T',u-length/2,u+length/2,x-1.38,x+1.38])
-            for j in [-1,1]:
-                box(sec(u),'iron',side*12.74,u+j*length*.44,5.6388,.135,.135,2.27)
-                box(sec(u),'chalk',(x+side*12.74)/2,u+j*length*.44,7.8,abs(x-side*12.74)+.18,.15,.15)
-        # Inboard folding boat and the pair above the officers' house.
-        rings('shell','chalk',side*12,29.7,[(5.65,1,4.05,0),(6.34,1.05,4.2,0)])
-        routes['obstacles'].append(['T',25.5,33.9,side*12-1.05,side*12+1.05])
-        rings('shell','chalk',side*5.48,30,[(8.63,1,4,0),(9.09,1.05,4.15,0)])
     # Vertical crew ladders and aft deck edge.
     for side in [-1,1]:
         x,s=q.ladder

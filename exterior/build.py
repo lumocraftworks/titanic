@@ -141,6 +141,8 @@ for s,t in zip(stations,stations[1:]):
 routes=generate(q,box,face,rings,rail,sec,width)
 from fittings import install_cranes,covered_stair,services,cargo_winches
 def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
+from boats import boats
+boats(q,routes,batches,deck_z)
 install_cranes(q,routes,batches,deck_z)
 covered_stair(q,routes,batches,deck_z)
 services(q,batches,deck_z)
@@ -260,13 +262,13 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior study only. See docs/fittings.md for sister-ship evidence and fairing limits.'
+scene['Study']='Exterior study only. See docs/outfit.md for sister-ship evidence and fairing limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
         region=area.spaces.active.region_3d
         region.view_perspective='PERSP';region.view_distance=310;region.view_location=(0,-96,0)
-dest=str(root/'exterior/Fittings.blend')
+dest=str(root/'exterior/Outfit.blend')
 bpy.ops.wm.save_as_mainfile(filepath=dest)
 bpy.ops.wm.open_mainfile(filepath=dest)
 assert 'shell.hull' in bpy.data.objects

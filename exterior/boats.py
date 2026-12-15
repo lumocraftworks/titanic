@@ -1,0 +1,110 @@
+"""April 1912 boat stowage study. See docs/outfit.md."""
+from math import sqrt,sin,cos,pi
+from fittings import Parts
+IN=.0254
+
+def bays(q):
+    # Signed displacement from the nearest frame, positive aft (inches).
+    for shifts in q.davitOffsets:
+        points=[q.frameZero+(frame*36+delta)*IN for frame,delta in shifts]
+        yield from zip(points,points[1:])
+
+def shape(t):
+    return max(.025,(1-abs(t)**2.22)**.76)
+
+def hull(d,L,B,H,fold):
+    # Open section with rising ends. The thin inner return forms the gunwale.
+    def station(t):
+        half=B/2*shape(t)
+        rise=(.06 if fold else .185)*t**4
+        pts=[(.035,.11),(.38,.16),(.76,.4),(.95,.7),(1,1)]
+        if fold:pts=[(.04,.02),(.79,.06),(1,.7),(1,1)]
+        return [(L*t/2,side*a*half,H*(b if fold else (b-.11)/.89)+rise)
+                for side in [-1,1] for a,b in (pts[::-1] if side<0 else pts)]
+    rows=[station(i/10) for i in range(-10,11)]
+    n=len(rows[0])
+    d.add('chalk',[v for row in rows for v in row],
+          [(i,i+1,i+1+n,i+n) for i in range(20*n) if i%n<n-1]+
+          [tuple(range(n)),tuple(range(20*n,21*n))])
+    z=rows[10][0][2]
+    for side in [-1,1]:
+        edge=[row[0 if side<0 else -1] for row in rows]
+        d.pipe('deck',edge,.042,False,6)
+        # Beckets along the outer face.
+        if not fold:
+            for j in range(6):
+                line=[]
+                for k in range(5):
+                    t=(j+k/4)*.29-.87
+                    line.append((L*t/2,side*(B/2*shape(t)+.025),z+.185*t**4-.29*sin(k*pi/4)))
+                d.pipe('iron',line,.014,True,4)
+    if fold:
+        d.add('deck',[row[i] for row in rows for i in [0,-1]],
+              [(j,j+1,j+3,j+2) for j in range(0,40,2)])
+        for i in [-.59,-.19,.19,.59]:
+            d.box('iron',i*L/2,0,z+.06*i**4,.08,B*shape(i),.028,True)
+    else:
+        d.girder('deck',(-L*.45,0,0),(L*.45,0,0),.067,.114)
+        for k in [-.62,-.21,.21,.62]:
+            d.box('deck',k*L/2,0,z-.205,.216,B*shape(k)*.97,.045)
+        for i in range(-8,9):
+            row=rows[i+10]
+            d.pipe('deck',[(x,y*.965,h+.028) for x,y,h in row],.017,True,4)
+        for i in [-1,1]:
+            d.box('deck',i*L*.41,0,z-.16,L*.105,B*.34,.055,True)
+    return z
+
+def boats(q,nav,batches,deck):
+    nav['boats']=[]
+    for side in [-1,1]:
+        for index,(a,b) in enumerate(bays(q)):
+            number=index*2+(1 if side>0 else 2)
+            u=(a+b)/2
+            cut=index==0
+            sec='bridge' if index<4 else 'after'
+            L,B,H=[v*IN for v in ([302,86 if side>0 else 85,36] if cut else [360,109,48])]
+            x=side*(14.53 if cut else q.boatX)
+            z=deck(side*12,u,'T')+(.98 if cut else .47)
+            d=Parts(batches,'Boat.%02d'%number,sec,(x,u,z),(0,1))
+            rim=hull(d,L,B,H,False)
+            nav['boats'].append([number,x,u,L,B,H,a,b])
+            if not cut:nav['obstacles'].append(['T',u-L/2,u+L/2,x-B/2,x+B/2])
+            for sign,s in [(-1,a),(1,b)]:
+                # Adjacent arms sit on either side of their shared frame.
+                at=s-sign*.135
+                root=side*12.20
+                h=deck(root,at,'T')
+                p=Parts(batches,'Davit.%02d.%d'%(number,sign),sec,(root,at,h))
+                reach=x-root
+                p.box('iron',0,0,0,1.52,.22,.105)
+                p.box('chalk',0,0,.105,1.27,.16,.32)
+                p.rod('iron',(-.72,0,.5),(.72,0,.5),.042,True)
+                for i in [-1,1]:
+                    p.girder('chalk',(i*.63,0,.23),(0,0,1.02),.13,.13)
+                p.rod('iron',(0,-.14,.87),(0,.14,.87),.245,True,14)
+                # Bent twin cheek plates and head block. The cutter arms lean out.
+                arm=[(0,.8),(.04*side,1.48),(.36*reach,2.31),(.64*reach,2.76),(.9*reach,2.99),(reach,3.03)]
+                for (X,Z),(Y,W) in zip(arm,arm[1:]):
+                    p.girder('chalk',(X,0,Z),(Y,0,W),.17,.205)
+                p.rod('iron',(reach,-.13,3),(reach,.13,3),.136,n=10)
+                y=at-(u+sign*L*.39)
+                bottom=z+rim-h-.14
+                for j in [-1,1]:
+                    p.rod('iron',(reach+j*.048,0,2.97),(reach+j*.048,y,bottom),.018,n=5)
+                p.rod('port',(reach-.10,y,bottom),(reach+.10,y,bottom),.102,True)
+                p.girder('iron',(reach,y,bottom),(reach,y,z-h+.1),.035,.035,True)
+                if not cut:
+                    t=sign*L*.27
+                    low=deck(x,u+t,'T')-z
+                    d.box('deck',t,0,low,.21,B*.72,-low+.04)
+                    for j in [-1,1]:
+                        d.girder('deck',(t,j*.65,low),(t,j*1.05,.42),.125,.15,True)
+            if cut:
+                for roof,letter in [(False,'C' if side>0 else 'D'),(True,'A' if side>0 else 'B')]:
+                    X=side*(5.48 if roof else 11.93)
+                    Z=deck(X,u,'T')+(3.09 if roof else .13)
+                    length,beam=329*IN,96*IN
+                    craft=Parts(batches,'Boat.'+letter,sec,(X,u,Z),(0,1))
+                    hull(craft,length,beam,.43,True)
+                    nav['boats'].append([letter,X,u,length,beam,.43])
+                    if not roof:nav['obstacles'].append(['T',u-length/2,u+length/2,X-beam/2,X+beam/2])
