@@ -11,7 +11,10 @@ def propose(spaces,links,gate,boundary):
         if link['kind'] in ('shell','bulkhead'):return
         ids=[k for k in link['spaces'] if k in parent]
         for k in ids[1:]:parent[root(k)]=root(ids[0])
-    for l in links:merge(l)
+    fitted=set()
+    for l in links:
+        merge(l)
+        if l['kind']=='threshold':fitted.add(frozenset(l['spaces']))
     edges=[]
     for u,v in combinations(spaces,2):
         d=u['deck']
@@ -31,7 +34,7 @@ def propose(spaces,links,gate,boundary):
             priority=0 if common else 1 if 'R' in kinds else 2 if 'O' in kinds else 3
             edges.append((priority,L-R,u['id'],v['id'],s,x,face,u,v))
     for cost,_,i,j,s,x,face,u,v in sorted(edges,key=lambda t:t[:4]):
-        if root(i)==root(j) and cost>0:continue
+        if frozenset([i,j]) in fitted or (root(i)==root(j) and cost>0):continue
         before=len(links)
         gate(u,s,x,face,'inferred · circulation study','open edge' if cost==0 else 'proposed door',name=u['name']+' ↔ '+v['name'])
         if len(links)>before:merge(links[-1])

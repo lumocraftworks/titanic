@@ -49,3 +49,15 @@ with (root/'clearances.csv').open() as f:
     assert len({row['hatch_id'] for row in cuts})==7
     assert all(rooms[row['space_id']]['deck']==row['deck'] for row in cuts)
     print(len(cuts),'hatch / reservation intersections')
+# Cross-check the rendered scene's actual wall/threshold records, including
+# inferred placements. Closed leaves are never counted as passable portals.
+nav=json.loads((root.parents[1]/'dist/form/routes.json').read_text())
+for kind,source in [('threshold','passenger'),('door','cabinLeaves')]:
+    rows=[l for l in links.values() if l['kind']==kind and l['grade'].startswith('model') and 'position inferred' in l['grade']]
+    assert len(rows)==len(nav[source])>0
+    for l,row in zip(rows,nav[source]):
+        d,s,x=([row[0].upper(),*row[1:3]] if kind=='threshold' else ['C',*row[:2]])
+        assert l['points']==[[d,s,x]] and len(l['spaces'])==2,l
+        if kind=='threshold':
+            assert l['width']==row[3]
+            assert not any(set(j['spaces'])==set(l['spaces']) and j['kind']=='open edge' for j in links.values())

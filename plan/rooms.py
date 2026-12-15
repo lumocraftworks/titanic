@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage):
+def catalog(add,passage,passenger):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -110,7 +110,7 @@ def catalog(add,passage):
     pair(d,129,136.2,7.35,13.6,'C|After first-class rooms')
     one(d,129,136.2,-7.35,7.35,'R|After Grand and restaurant reception')
     band(d,136.2,143,-14,(-4,'S|Restaurant kitchen'),(4,'S|Restaurant pantry and casing'),(14,'P|Restaurant reception lounge'))
-    band(d,143,154.6,-14,(8.82,'P|À la carte restaurant|f-5|s149|f5'),(14,'P|Café Parisien|p149|f11'))
+    band(d,143,154.6,-14,(8.82,'P|À la carte restaurant|f-5'),(14,'P|Café Parisien'))
     pair(d,154.6,175.9,8.82,13.12,'O|Second-class promenade')
     one(d,154.6,164.6,-8.82,8.82,'R|Second-class forward entrance and lift')
     one(d,164.6,175.9,-8.82,8.82,'P|Second-class smoking room|f-4|f4')
@@ -126,16 +126,28 @@ def catalog(add,passage):
     full(d,0,15.24,'O|Forward well and third-class promenade')
     cabins(d,15.24,48,'First-class forward cabins')
     one(d,15.24,48,-5.15,5.15,'S|Crew trunk, first uptake and service')
-    band(d,48,59.75,-14,(-10,'S|Cloakroom and baths'),(-7.6,'R|Port gangway lobby'),(7.6,'R|Forward Grand and lifts|p58|s58'),(10,'R|Starboard gangway lobby'),(12,'S|Purser’s office'),(14,'S|Enquiry and telegram office'))
+    front,rear=passenger['hallC']
+    one(d,48,59.75,-front,front,'R|Forward Grand and lifts')
+    for a,b,port,star in [(48,54.2,'Bath lobby','Purser’s office'),(54.2,59.75,'Cloakroom','Enquiry and telegram office')]:
+        one(d,a,b,-14,-front,'S|'+port)
+        one(d,a,b,front,14,'S|'+star)
+    c,w=passenger['alley']
+    edge=c-w/2
+    pair(d,59.75,129,edge,c+w/2,'R|First-class cabin alley')
     for a,b,name in [(59.75,89,'Forward'),(89,112,'Midships'),(112,129,'After')]:
-        cabins(d,a,b,name+' first-class cabins')
-    one(d,59.75,89,-5.15,5.15,'S|Stewards’ station and second casing')
-    one(d,89,104,-5.15,5.15,'C|Inside cabins and bathrooms')
-    one(d,104,115,-5.15,5.15,'V|No. 3 casing')
-    one(d,115,117.36,-5.15,5.15,'R|Service stair landing')
-    band(d,117.36,129,-5.15,(-2.8,'S|Barber shop'),(2.8,'V|Engine trunk'),(5.15,'P|Maids’ and valets’ dining saloon'))
-    pair(d,129,136.2,6.7,14,'C|First-class outer cabins')
-    one(d,129,136.2,-6.7,6.7,'R|After Grand Staircase')
+        pair(d,a,b,c+w/2,14,'C|'+name+' first-class cabins')
+    u,v=passenger['crossings']
+    t=passenger['crossWidth']/2
+    one(d,59.75,u-t,-edge,edge,'S|Stewards’ station, inside cabins and second casing')
+    for station in [u,v]:
+        one(d,station-t,station+t,-edge,edge,'R|First-class cross passage')
+    one(d,u+t,v-t,-edge,edge,'C|Inside cabins and bathrooms')
+    one(d,v+t,104,-edge,edge,'C|Inside cabins aft')
+    band(d,104,115,-edge,(-3.3,'C|Inside cabins port'),(3.3,'V|No. 3 casing'),(edge,'C|Inside cabins starboard'))
+    one(d,115,117.36,-edge,edge,'R|Service stair landing')
+    band(d,117.36,129,-edge,(-2.8,'S|Barber shop'),(2.8,'V|Engine trunk'),(edge,'P|Maids’ and valets’ dining saloon'))
+    pair(d,129,136.2,rear,14,'C|First-class outer cabins')
+    one(d,129,136.2,-rear,rear,'R|After Grand Staircase')
     cabins(d,136.2,157.8,'First-class after cabins')
     one(d,136.2,157.8,-5.15,5.15,'S|Linen and fourth casing')
     pair(d,157.8,182.88,8.91,13.3,'O|Second-class covered promenade|!a12.015|f11')
@@ -156,10 +168,15 @@ def catalog(add,passage):
     full(d,-6.46,15.24,'P|Third-class enclosed promenade and ladder banks')
     cabins(d,15.24,48,'First-class forward rooms')
     one(d,15.24,48,-5.15,5.15,'S|Baths and forward fan rooms')
-    band(d,48,59.75,-14,(-7.6,'R|Port first-class gangway entrance'),(7.6,'R|Forward Grand and lift landing|p57|s57'),(14,'R|Starboard first-class gangway entrance'))
-    full(d,59.75,73.30,'P|First-class reception room|f-5|f5|a-6|a6')
-    full(d,73.30,107.44,'P|First-class dining saloon|a-6|a6')
-    band(d,107.44,115,-14,(-6,'S|Silver, china and plate stores'),(6,'S|First-class pantry and serving room'),(14,'S|Wine and glass pantries'))
+    band(d,48,59.75,-14,(-7.6,'R|Port first-class gangway entrance'),(7.6,'R|Forward Grand and lift landing'),(14,'R|Starboard first-class gangway entrance'))
+    mid,end,_=passenger['dining']
+    u,v,r=passenger['uptake']
+    full(d,59.75,u,'P|First-class reception room')
+    pair(d,u,mid,r,14,'P|First-class reception room wing|f5')
+    one(d,u,v,-r,r,'V|No. 2 uptake and fans')
+    pair(d,mid,v,r,14,'P|First-class dining entrance|a5')
+    full(d,v,end,'P|First-class dining saloon|a-6|a6')
+    band(d,end,115,-14,(-6,'S|Silver, china and plate stores'),(6,'S|First-class pantry and serving room'),(14,'S|Wine and glass pantries'))
     band(d,115,124.51,-14,(-5,'S|Port scullery'),(3,'R|Service stair and engine hatch'),(14,'S|First-class washing and pantry'))
     band(d,124.51,130,-14,(-6,'S|Confectionery and bake ovens'),(6,'S|First and second-class galley'),(14,'S|Vegetable kitchen'))
     band(d,130,138.23,-14,(-9,'S|Bakehouse'),(-5,'S|Butcher shop'),(6,'S|Galley ranges and preparation'),(10,'S|Grill room'),(14,'S|Fish kitchen'))

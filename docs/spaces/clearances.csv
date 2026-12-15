@@ -35,9 +35,9 @@ X120,No. 4,B,B042,Stores hatches and well approach · port,175.9,177.8812,-8.863
 X120,No. 4,C,C053,Second-class library,175.9,176.31,-8.8632,-6.12,estimated vertical projection
 X120,No. 4,C,C054,Stores hatch recess · port,176.31,177.8812,-8.8632,-7.25,estimated vertical projection
 X120,No. 4,C,C056,After stair approach,176.31,177.8812,-7.25,-6.12,estimated vertical projection
-X120,No. 4,D,D043,Second-class dining saloon aft,175.9,176.03,-8.8632,-6.12,estimated vertical projection
-X120,No. 4,D,D044,Longitudinal alley · port,176.03,177.8812,-6.45,-6.12,estimated vertical projection
-X120,No. 4,D,D046,Second-class after cabins · port,176.03,177.8812,-8.8632,-6.45,estimated vertical projection
+X120,No. 4,D,D048,Second-class dining saloon aft,175.9,176.03,-8.8632,-6.12,estimated vertical projection
+X120,No. 4,D,D049,Longitudinal alley · port,176.03,177.8812,-6.45,-6.12,estimated vertical projection
+X120,No. 4,D,D051,Second-class after cabins · port,176.03,177.8812,-8.8632,-6.45,estimated vertical projection
 X120,No. 4,E,E069,Third-class after cabins · port,175.9,177.8812,-8.8632,-6.7,estimated vertical projection
 X120,No. 4,E,E070,Working passage aft,175.9,177.8812,-6.7,-6.12,estimated vertical projection
 X120,No. 4,F,F061,Second-class forward rooms · port,175.9,177.6244,-8.8632,-6.12,estimated vertical projection
@@ -50,9 +50,9 @@ X121,No. 4,B,B043,Stores hatches and well approach · starboard,175.9,177.8812,6
 X121,No. 4,C,C053,Second-class library,175.9,176.31,6.12,8.8632,estimated vertical projection
 X121,No. 4,C,C055,Stores hatch recess · starboard,176.31,177.8812,7.25,8.8632,estimated vertical projection
 X121,No. 4,C,C056,After stair approach,176.31,177.8812,6.12,7.25,estimated vertical projection
-X121,No. 4,D,D043,Second-class dining saloon aft,175.9,176.03,6.12,8.8632,estimated vertical projection
-X121,No. 4,D,D045,Longitudinal alley · starboard,176.03,177.8812,6.12,6.45,estimated vertical projection
-X121,No. 4,D,D047,Second-class after cabins · starboard,176.03,177.8812,6.45,8.8632,estimated vertical projection
+X121,No. 4,D,D048,Second-class dining saloon aft,175.9,176.03,6.12,8.8632,estimated vertical projection
+X121,No. 4,D,D050,Longitudinal alley · starboard,176.03,177.8812,6.12,6.45,estimated vertical projection
+X121,No. 4,D,D052,Second-class after cabins · starboard,176.03,177.8812,6.45,8.8632,estimated vertical projection
 X121,No. 4,E,E072,Starboard stair approach,175.9,177.8812,6.12,6.18,estimated vertical projection
 X121,No. 4,E,E073,Starboard passenger alley aft,175.9,177.8812,6.18,7.52,estimated vertical projection
 X121,No. 4,E,E074,Third-class after cabins · starboard,175.9,177.8812,7.52,8.8632,estimated vertical projection
@@ -63,13 +63,13 @@ X121,No. 4,G,G061,Forward third-class rooms · starboard,177.6244,177.8812,6.12,
 X121,No. 4,Orlop,Orlop024,Cold stores and refrigerating machinery,175.9,177.6244,6.12,8.8632,estimated vertical projection
 X121,No. 4,Orlop,Orlop025,Refrigerated cargo hold,177.6244,177.8812,6.12,8.8632,estimated vertical projection
 X122,No. 5,C,C060,Aft well and hatches 5 and 6,187.29,190.9476,-2.7432,2.7432,model mouth
-X122,No. 5,D,D049,"Hatch trunks, baths and lavatories",187.29,190.9476,-2.7432,2.7432,estimated vertical projection
+X122,No. 5,D,D054,"Hatch trunks, baths and lavatories",187.29,190.9476,-2.7432,2.7432,estimated vertical projection
 X122,No. 5,E,E078,"Hatch trunks, ladders and stores",187.29,190.9476,-2.7432,2.7432,estimated vertical projection
 X122,No. 5,F,F068,Landing and sanitary spaces 177.6,187.29,190.9476,-2.7432,2.7432,estimated vertical projection
 X122,No. 5,G,G062,Forward landing and hatch access,187.29,190.9476,-2.7432,2.7432,estimated vertical projection
 X122,No. 5,Orlop,Orlop025,Refrigerated cargo hold,187.29,190.9476,-2.7432,2.7432,estimated vertical projection
 X123,No. 6,C,C060,Aft well and hatches 5 and 6,195.912,198.96,-2.7432,2.7432,model mouth
-X123,No. 6,D,D049,"Hatch trunks, baths and lavatories",195.912,198.96,-2.7432,2.7432,estimated vertical projection
+X123,No. 6,D,D054,"Hatch trunks, baths and lavatories",195.912,198.96,-2.7432,2.7432,estimated vertical projection
 X123,No. 6,E,E078,"Hatch trunks, ladders and stores",195.912,198.96,-2.7432,2.7432,estimated vertical projection
 X123,No. 6,F,F073,Landing and sanitary spaces 194.1,195.912,198.96,-2.7432,2.7432,estimated vertical projection
 X123,No. 6,G,G067,After landing and hatch access,195.912,198.96,-2.7432,2.7432,estimated vertical projection

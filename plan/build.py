@@ -43,7 +43,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'])
+catalog(add,q['passage'],q['passenger'])
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -60,7 +60,8 @@ def gate(o,s,x,face,grade,kind='door',width=None,name=''):
     other=next((v for v in locate(d,s+ds*.05,x+dx*.05) if v!=o),None)
     ids=[o['id']]+([other['id']] if other else [])
     for link in links:
-        if link['kind']!=kind or link['points'][0][0]!=d:continue
+        if link['points'][0][0]!=d:continue
+        if link['kind']!=kind and not (link['kind']=='threshold' and grade.startswith('inferred')):continue
         _,u,y=link['points'][0][:3]
         if math.hypot(s-u,x-y)<.07:return
     links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name or o['name'],points=[[d,s,x]],grade=grade,width=width,spaces=ids,face=face))

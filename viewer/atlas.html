@@ -18,7 +18,12 @@ const {spaces,links,levels}=/*data*/
 const $=id=>document.getElementById(id)
 const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Public','#e5bd72'],S:['Service','#d5a394'],C:['Quarters','#b2bed6'],H:['Storage','#cbb792'],M:['Machinery','#ac8871'],V:['Void or casing','#939aa6']}
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
-const model=l=>l.grade.startsWith('model')
+const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
+const walks=[
+ ['D',/reception room|Forward Grand/i,'R1'],['D',/first-class dining (saloon|entrance)/i,'R3'],
+ ['B',/After Grand|Restaurant reception/i,'R6'],['B',/À la carte/i,'R7'],['B',/Café Parisien/i,'R8'],
+ ['C',/cabin alley|first-class cross passage/i,'R4'],['C',/Enquiry|Purser|Forward Grand/i,'R5']
+]
 const fmt=n=>n.toFixed(2)
 $('key').innerHTML=[['Selected','#f9eb55'],...Object.values(categories)].map(([n,c])=>'<span><i style="background:'+c+'"></i>'+n+'</span>').join('')
 $('deck').innerHTML=Object.keys(levels).map(d=>'<option value="'+d+'">'+d+(d.length===1?' Deck':'')+'</option>').join('')
@@ -34,7 +39,9 @@ function show(id,gate='',focus=true){
  const [a,b,l,r]=current.box
  const overlaps=links.filter(v=>v.length&&v.points.some(([level,s,x])=>level===d&&s+v.length/2>a+.001&&s-v.length/2<b-.001&&x+v.width/2>l+.001&&x-v.width/2<r-.001))
  $('title').textContent=$('deck').selectedOptions[0].text+'  /  '+current.name
- $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2><p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
+ const walk=walks.find(([deck,pattern])=>d===deck&&pattern.test(current.name))
+ const start=walk?'<p><a href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+walk[2]+'" target="_blank" rel="noopener">Walk from a nearby viewpoint ↗</a></p>':''
+ $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2>'+start+'<p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
  (overlaps.length?'<p><strong>Hatch clearance</strong> · '+overlaps.map(v=>v.id+' '+v.name).join(', ')+'<br>Keep the outlined area clear pending review of the lower trunk.</p>':'')+
  '<b>Access records ('+current.access.length+')</b>'+
  current.access.map(i=>{
