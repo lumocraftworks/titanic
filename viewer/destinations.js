@@ -16,6 +16,7 @@ export function destinations(views,codes,overview){
      const key=g?'':codes[i]
      const terms=normalize([name,name.replace(/([a-z])([A-Z0-9])/g,'$1 $2'),label,key,aliases[name]||''].join(' '))
      b.dataset.context=label
+     if(g)b.setAttribute('aria-label',name)
      rows.push({b,g,terms})
    }
  }

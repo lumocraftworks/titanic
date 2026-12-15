@@ -13,7 +13,7 @@ try{
      await page.selectOption('#deck',{label:d})
      assert.equal(await page.locator('polygon').count(),await page.locator('#list button').count())
    }
-   for(const [term,view] of [['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8'],['restaurant kitchen','R11'],
+   for(const [term,view] of [['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8'],['restaurant kitchen','R11'],['second-class smoking room','P2'],['second-class library','P3'],['second-class dining saloon','P4'],
        ['reading and writing room','A2'],['first-class lounge','A4'],['port after gallery','A6'],
        ['smoking room and hearth','A11'],['smoking room bar','A12'],['smoking room pantry','A13'],['verandah café and palm court · port','A10']]){
      await page.fill('#search',term)
