@@ -112,9 +112,14 @@ export const views=[
  ['Reception · Steinway grand',1.31,-58.48,aft-.76,-.26,'d'],
  ['Reception · settees and saloon doors',5,-69.9,aft,-.16,'d'],
  ['First class · starboard gangway',10.32,-53.32,1.57,-.14,'d'],
- ['Dining saloon · aft casing and sideboard',5,-99.1,aft+.47,-.19,'d']
+ ['Dining saloon · aft casing and sideboard',5,-99.1,aft+.47,-.19,'d'],
+ ['C-74 · port cabin entrance',-7.65,-91.59,-Math.PI/2,-.08,'C'],
+ ['C-76 · suite bedroom',-10.73,-95.55,-2.26,-.18,'C'],
+ ['C-74 / C-76 · bath passage',-10.7,-93.05,-Math.PI/2,-.31,'C'],
+ ['C-78 · connecting cabin',-10.73,-99,-2.26,-.18,'C'],
+ ['C-80 · port stateroom',-10.73,-102.2,-2.26,-.18,'C']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -192,6 +197,10 @@ export function zone(x,y,level='W'){
    if(s>=q.passenger.dining[0])return 'D Deck · first-class dining saloon'
    if(s>=59.75)return 'D Deck · first-class reception'
    if(ax>7.6)return 'D Deck · first-class entrance'
+ }
+ if(level==='C'&&x< -8.33){
+   const room=nav.suiteRooms.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(room)return 'C Deck · '+room[0]+' · port suite study'
  }
  if(level==='C'&&s>=48&&s<59.75&&ax>q.passenger.hallC[0]){
    if(x<0)return 'C Deck · cloakroom and baths'
@@ -435,6 +444,7 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(label.includes('port suite study'))return 'Inboard to the cabin alley · connecting doors open for inspection'
  if(label.includes('reading'))return 'Leave on the starboard side · turn aft for the lounge'
  if(label.includes('starboard gallery'))return 'Reading room to port · continue aft into the lounge'
  if(label.includes('first-class lounge'))return 'Forward on starboard to the reading room · aft on port to the after Grand'

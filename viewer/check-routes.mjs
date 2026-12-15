@@ -305,6 +305,11 @@ for(const [level,s,x,w,label,axis] of nav.passenger){
  const ds=axis==='s'?.48:0,dx=axis==='x'?.48:0
  roundTrip([[x-dx,s-ds,level],[x+dx,s+ds,level]])
 }
+for(const [,s,x,w,label,axis] of nav.suiteDoors){
+ const ds=axis==='s'?.37:0,dx=axis==='x'?.37:0
+ roundTrip([[x-dx,s-ds,'C'],[x+dx,s+ds,'C']])
+}
+roundTrip([[-7.68,88.4,'C'],[-7.68,91.59,'C'],[-10.705,91.59,'C'],[-10.705,104.03,'C'],[-7.68,104.03,'C']])
 // From the forward landing, change sides through the lounge. Walk
 // the port gallery past the crew crossing and both ways to the palm court.
 const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))

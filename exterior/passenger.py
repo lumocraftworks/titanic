@@ -1,5 +1,5 @@
 """First-class spaces. See study 19 for the limits of the plan fits."""
-import dining25
+import dining25, cabins26
 
 def screen_bays(p):
     mid=p['cafeDoor']
@@ -75,7 +75,8 @@ def rooms(q,routes,area,solid,box):
         wall('C',sign*(c+w/2),136.25,157.8,axis=True)
         wall('C',sign*(c-w/2),136.25,157.8,[(t,gap,'After cross passage')],True)
         wall('C',sign*rear,157.95,160.56,[(p['classDoor'],1.14,'Promenade return')],True)
-        wall('C',sign*(c+w/2),59.8,128.95,axis=True)
+        if sign<0:cabins26.rooms(q,routes,floor,wall,box)
+        else:wall('C',sign*(c+w/2),59.8,128.95,axis=True)
         wall('C',sign*(c-w/2),59.8,128.95,[(t,gap,'Cross passage') for t in cross],True)
         # Purser and enquiry counters face inboard. Port has the cloakroom.
         floor('C',48,59.75,*sorted([sign*front,sign*13.34]))
@@ -173,6 +174,10 @@ def leaves(p):
                 if outer==1 or s<153:yield sign,-sign*outer,s,sign*(c+outer*w/2)
             for j in range(19):
                 s=61.6+j*3.57+(-.23 if j%2 else .23)
+                if outer>0 and sign<0:
+                    a,*_,b=p['cabinBounds']
+                    if a<s<b-.01:continue
+                    if abs(s-b)<.48:s=b+.69
                 if outer<0 and (any(abs(s-t)<1.22 for t in p['crossings']) or 110<s<118):continue
                 yield sign,-sign*outer,s,sign*(c+outer*w/2)
 
@@ -233,6 +238,7 @@ def furnish(q,batches,deck,register):
         for x in [p['alley'][0]-p['alley'][1]/2,p['alley'][0]+p['alley'][1]/2]:
             for i in range(23):
                 s=61.25+i*3
+                if hand<0 and x>7.68 and p['cabinBounds'][0]-1.5<s<p['cabinBounds'][-1]+1.5:continue
                 if x<7.68 and any(abs(s-u)<2.1 for u in p['crossings']):continue
                 d=Parts(batches,'AlleyRails',zone(s),(x*hand,s,deck(x,s,'C')))
                 for z in [.05,.89,2.46]:d.box('deck',0,0,z,.147,3,.077,True)

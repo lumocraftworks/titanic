@@ -39,6 +39,8 @@ record('Hold017 Orlop020 Hold018 Orlop021','machinery reservation','MACH YARD',
        'foundations, platforms, stairs and pipe routes',walk=False)
 record('C024 C025 C026 C027 C028 C029','closed frontage','S19 BONNELL',
        'match numbered cabins to leaves',walk=False)
+record('C076 C077 C078 C079','cabin layout','NARA14B SB101 S26','furniture and shell registration',model='paired beds',capacity='2 per room on plate')
+record('C080 C081 C082 C083 C084','private service spaces','NARA14B S26','inner door swings and fixtures')
 with (folder/'accuracy.csv').open('w',newline='') as f:
     out=csv.writer(f,lineterminator='\n')
     out.writerow('id deck name atlas_basis box_length_m box_breadth_m model_links closed_links lift_links other_links review_scope evidence historical_control modeled_control capacity unresolved geometry_review walk_review'.split())

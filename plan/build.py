@@ -46,6 +46,9 @@ def add(d,a,b,l,r,k,n,*doors):
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
 catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1])
+for label,a,b,l,r in nav['suiteRooms']:
+    add('C',a,b,l,r,'R' if label=='Bath passage' else 'C' if len(label)==4 else 'S',label)
+    spaces[-1]['grade']='Exhibit 14b · fit inferred'
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -145,6 +148,9 @@ for o in spaces:
     if len(links)>before:index(links[-1])
 from connect import propose
 propose(spaces,links,gate,boundary)
+# Keep pre-existing IDs when introducing the internal suite doors.
+links.sort(key=lambda v:v['grade']=='model · court plan · fit inferred' and v['name'] not in ('C-74','C-76','C-78','C-80'))
+for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

@@ -233,7 +233,7 @@ C022,C,First-class cabin alley · port,R,59.75,129,-8.33,-7.03,-2.7432,plan enve
 C023,C,First-class cabin alley · starboard,R,59.75,129,7.03,8.33,-2.7432,plan envelope,X338 X340 X353 X354 X458 X459 X460 X461 X462 X463 X464 X465 X466 X467 X468 X469 X470 X471 X472 X473 X474 X475 X476 X482 X483 X484 X485 X486 X487 X488 X489 X490 X491 X492 X493 X494 X495 X496 X497 X498 X970
 C024,C,Forward first-class cabins · port,C,59.75,89,-14,-8.33,-2.7432,estimate,X411 X412 X413 X414 X415 X416 X417 X418
 C025,C,Forward first-class cabins · starboard,C,59.75,89,8.33,14,-2.7432,estimate,X458 X459 X460 X461 X462 X463 X464 X465
-C026,C,Midships first-class cabins · port,C,89,112,-14,-8.33,-2.7432,estimate,X419 X420 X421 X422 X423 X424 X425
+C026,C,Midships first-class cabins · port,C,104.67,112,-14,-8.33,-2.7432,estimate,X423 X424 X425
 C027,C,Midships first-class cabins · starboard,C,89,112,8.33,14,-2.7432,estimate,X466 X467 X468 X469 X470 X471 X472
 C028,C,After first-class cabins · port,C,112,129,-14,-8.33,-2.7432,estimate,X426 X427 X428 X429
 C029,C,After first-class cabins · starboard,C,112,129,8.33,14,-2.7432,estimate,X473 X474 X475 X476
@@ -628,3 +628,12 @@ Lower001,Lower,Forepeak stores,H,-31,-22.6292,-14,14,-18.45,estimate,X210 X211
 Lower002,Lower,No. 1 cargo lower,H,-22.6292,-8.9132,-14,14,-18.45,estimate,X187 X188
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-16,22.1764,-0.76,0.76,-22.5,estimate,X240 X253 X262 X315
 Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,plan envelope,X092
+C076,C,C-74,C,89,92.23,-13.57,-8.33,-2.7432,Exhibit 14b · fit inferred,X419 X1021 X1022
+C077,C,C-76,C,94.81,98.15,-13.57,-8.33,-2.7432,Exhibit 14b · fit inferred,X420 X1023 X1024 X1025
+C078,C,C-78,C,98.15,101.5,-13.57,-8.33,-2.7432,Exhibit 14b · fit inferred,X421 X1025 X1026
+C079,C,C-80,C,101.5,104.67,-13.57,-8.33,-2.7432,Exhibit 14b · fit inferred,X422 X1026
+C080,C,C-74 wardrobe,S,92.23,93.52,-10.23,-8.33,-2.7432,Exhibit 14b · fit inferred,X1022
+C081,C,C-76 wardrobe,S,93.52,94.81,-10.23,-8.33,-2.7432,Exhibit 14b · fit inferred,X1024
+C082,C,Bath passage,R,92.23,94.81,-11.18,-10.23,-2.7432,Exhibit 14b · fit inferred,X1021 X1023 X1027 X1028
+C083,C,Private bath,S,92.23,93.87,-13.57,-11.18,-2.7432,Exhibit 14b · fit inferred,X1027
+C084,C,Private WC,S,93.87,94.81,-13.57,-11.18,-2.7432,Exhibit 14b · fit inferred,X1028

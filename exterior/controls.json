@@ -123,6 +123,8 @@
     "ventEnd":145.72,"hearth":154.63,"drumRadius":0.95
   },
   "passenger": {
+    "cabinBounds":[89,92.23,94.81,98.15,101.5,104.67],
+    "cabinWidths":[13.57,10.23,11.18],
     "grandPiano":[3.48,60.02,2.0955],
     "dining":[73.2984,107.436,13.34],
     "aftUptake":98.75,

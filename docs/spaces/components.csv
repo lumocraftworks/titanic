@@ -1,6 +1,6 @@
 id,reservations,subject,status,source,control,unknown
-C-74,,C Deck stateroom,number attested,DOBBYN,paired in booking with C-76,location and communicating door
-C-76,,C Deck suite bedroom,number attested,DOBBYN SB101,period room comparison only,partition match and actual outfit
+C-74,C076,C Deck stateroom,modeled,NARA14B DOBBYN,two berths,final occupant and furniture
+C-76,C077,C Deck suite bedroom,modeled,NARA14B DOBBYN SB101,two berths,final occupant and furniture
 C-63,,C Deck suite bedroom,comparative,SB99,three communicating rooms per example suite,Titanic number and group
 B-59,,B Deck suite bedroom,comparative,SB98,three communicating rooms per example suite,Titanic number and group
 TYPE-SUITE-W1,,wardrobe room 1,comparative type,SB98,first of two per example suite,door and depth
@@ -17,3 +17,10 @@ TURBINE,Hold018 Orlop021,low pressure turbine,documented,MACH YARD,centre shaft,
 COND-P,Hold018 Orlop021,port condenser,documented,MACH,port of turbine,dimensions and mounting
 COND-S,Hold018 Orlop021,starboard condenser,documented,MACH,starboard of turbine,dimensions and mounting
 PUMPS,Hold018 Orlop021,circulating and air pumps,documented,MACH,turbine room,positions and connections
+C-78,C078,C-78,modeled,NARA14B,plan footprint,fit and fittings
+C-80,C079,C-80,modeled,NARA14B,plan footprint,fit and fittings
+C-74-wardrobe,C080,C-74 wardrobe,modeled,NARA14B,plan footprint,fit and fittings
+C-76-wardrobe,C081,C-76 wardrobe,modeled,NARA14B,plan footprint,fit and fittings
+Bath-passage,C082,Bath passage,modeled,NARA14B,plan footprint,fit and fittings
+Private-bath,C083,Private bath,modeled,NARA14B,plan footprint,fit and fittings
+Private-WC,C084,Private WC,modeled,NARA14B,plan footprint,fit and fittings

@@ -17116,107 +17116,41 @@
    "name": "Midships first-class cabins · port",
    "kind": "C",
    "box": [
-    89,
+    104.67,
     112,
     -14,
     -8.33
    ],
    "strip": [
     [
-     89.0,
+     104.67,
      -13.9,
      -8.33,
-     -4.5924
+     -4.66
     ],
     [
-     90.4375,
+     106.136,
      -13.9,
      -8.33,
-     -4.6049
+     -4.6657
     ],
     [
-     91.875,
+     107.602,
      -13.9,
      -8.33,
-     -4.6105
+     -4.6714
     ],
     [
-     93.3125,
+     109.068,
      -13.9,
      -8.33,
-     -4.616
+     -4.677
     ],
     [
-     94.75,
+     110.534,
      -13.9,
      -8.33,
-     -4.6216
-    ],
-    [
-     96.1875,
-     -13.9,
-     -8.33,
-     -4.6272
-    ],
-    [
-     97.625,
-     -13.9,
-     -8.33,
-     -4.6327
-    ],
-    [
-     99.0625,
-     -13.9,
-     -8.33,
-     -4.6383
-    ],
-    [
-     100.5,
-     -13.9,
-     -8.33,
-     -4.6439
-    ],
-    [
-     101.9375,
-     -13.9,
-     -8.33,
-     -4.6494
-    ],
-    [
-     103.375,
-     -13.9,
-     -8.33,
-     -4.655
-    ],
-    [
-     104.8125,
-     -13.9,
-     -8.33,
-     -4.6606
-    ],
-    [
-     106.25,
-     -13.9,
-     -8.33,
-     -4.6661
-    ],
-    [
-     107.6875,
-     -13.9,
-     -8.33,
-     -4.6717
-    ],
-    [
-     109.125,
-     -13.9,
-     -8.33,
-     -4.6773
-    ],
-    [
-     110.5625,
-     -13.9,
-     -8.33,
-     -4.6828
+     -4.6827
     ],
     [
      112.0,
@@ -17226,10 +17160,6 @@
     ]
    ],
    "access": [
-    "X419",
-    "X420",
-    "X421",
-    "X422",
     "X423",
     "X424",
     "X425"
@@ -48400,6 +48330,356 @@
    ],
    "grade": "plan envelope",
    "group": "D038"
+  },
+  {
+   "id": "C076",
+   "deck": "C",
+   "name": "C-74",
+   "kind": "C",
+   "box": [
+    89,
+    92.23,
+    -13.57,
+    -8.33
+   ],
+   "strip": [
+    [
+     89.0,
+     -13.57,
+     -8.33,
+     -4.5924
+    ],
+    [
+     90.0767,
+     -13.57,
+     -8.33,
+     -4.6035
+    ],
+    [
+     91.1533,
+     -13.57,
+     -8.33,
+     -4.6077
+    ],
+    [
+     92.23,
+     -13.57,
+     -8.33,
+     -4.6118
+    ]
+   ],
+   "access": [
+    "X419",
+    "X1021",
+    "X1022"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C077",
+   "deck": "C",
+   "name": "C-76",
+   "kind": "C",
+   "box": [
+    94.81,
+    98.15,
+    -13.57,
+    -8.33
+   ],
+   "strip": [
+    [
+     94.81,
+     -13.57,
+     -8.33,
+     -4.6218
+    ],
+    [
+     95.9233,
+     -13.57,
+     -8.33,
+     -4.6261
+    ],
+    [
+     97.0367,
+     -13.57,
+     -8.33,
+     -4.6305
+    ],
+    [
+     98.15,
+     -13.57,
+     -8.33,
+     -4.6348
+    ]
+   ],
+   "access": [
+    "X420",
+    "X1023",
+    "X1024",
+    "X1025"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C078",
+   "deck": "C",
+   "name": "C-78",
+   "kind": "C",
+   "box": [
+    98.15,
+    101.5,
+    -13.57,
+    -8.33
+   ],
+   "strip": [
+    [
+     98.15,
+     -13.57,
+     -8.33,
+     -4.6348
+    ],
+    [
+     99.2667,
+     -13.57,
+     -8.33,
+     -4.6391
+    ],
+    [
+     100.3833,
+     -13.57,
+     -8.33,
+     -4.6434
+    ],
+    [
+     101.5,
+     -13.57,
+     -8.33,
+     -4.6477
+    ]
+   ],
+   "access": [
+    "X421",
+    "X1025",
+    "X1026"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C079",
+   "deck": "C",
+   "name": "C-80",
+   "kind": "C",
+   "box": [
+    101.5,
+    104.67,
+    -13.57,
+    -8.33
+   ],
+   "strip": [
+    [
+     101.5,
+     -13.57,
+     -8.33,
+     -4.6477
+    ],
+    [
+     102.5567,
+     -13.57,
+     -8.33,
+     -4.6518
+    ],
+    [
+     103.6133,
+     -13.57,
+     -8.33,
+     -4.6559
+    ],
+    [
+     104.67,
+     -13.57,
+     -8.33,
+     -4.66
+    ]
+   ],
+   "access": [
+    "X422",
+    "X1026"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C080",
+   "deck": "C",
+   "name": "C-74 wardrobe",
+   "kind": "S",
+   "box": [
+    92.23,
+    93.52000000000001,
+    -10.23,
+    -8.33
+   ],
+   "strip": [
+    [
+     92.23,
+     -10.23,
+     -8.33,
+     -4.6118
+    ],
+    [
+     93.52,
+     -10.23,
+     -8.33,
+     -4.6168
+    ]
+   ],
+   "access": [
+    "X1022"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C081",
+   "deck": "C",
+   "name": "C-76 wardrobe",
+   "kind": "S",
+   "box": [
+    93.52000000000001,
+    94.81,
+    -10.23,
+    -8.33
+   ],
+   "strip": [
+    [
+     93.52,
+     -10.23,
+     -8.33,
+     -4.6168
+    ],
+    [
+     94.81,
+     -10.23,
+     -8.33,
+     -4.6218
+    ]
+   ],
+   "access": [
+    "X1024"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C082",
+   "deck": "C",
+   "name": "Bath passage",
+   "kind": "R",
+   "box": [
+    92.23,
+    94.81,
+    -11.18,
+    -10.23
+   ],
+   "strip": [
+    [
+     92.23,
+     -11.18,
+     -10.23,
+     -4.6118
+    ],
+    [
+     93.52,
+     -11.18,
+     -10.23,
+     -4.6168
+    ],
+    [
+     94.81,
+     -11.18,
+     -10.23,
+     -4.6218
+    ]
+   ],
+   "access": [
+    "X1021",
+    "X1023",
+    "X1027",
+    "X1028"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C083",
+   "deck": "C",
+   "name": "Private bath",
+   "kind": "S",
+   "box": [
+    92.23,
+    93.87,
+    -13.57,
+    -11.18
+   ],
+   "strip": [
+    [
+     92.23,
+     -13.57,
+     -11.18,
+     -4.6118
+    ],
+    [
+     93.05,
+     -13.57,
+     -11.18,
+     -4.615
+    ],
+    [
+     93.87,
+     -13.57,
+     -11.18,
+     -4.6182
+    ]
+   ],
+   "access": [
+    "X1027"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
+  },
+  {
+   "id": "C084",
+   "deck": "C",
+   "name": "Private WC",
+   "kind": "S",
+   "box": [
+    93.87,
+    94.81,
+    -13.57,
+    -11.18
+   ],
+   "strip": [
+    [
+     93.87,
+     -13.57,
+     -11.18,
+     -4.6182
+    ],
+    [
+     94.81,
+     -13.57,
+     -11.18,
+     -4.6218
+    ]
+   ],
+   "access": [
+    "X1028"
+   ],
+   "grade": "Exhibit 14b · fit inferred",
+   "group": "D038"
   }
  ],
  "links": [
@@ -57769,74 +58049,74 @@
   },
   {
    "id": "X419",
-   "kind": "door",
-   "name": "Cabin alley leaf",
+   "kind": "threshold",
+   "name": "C-74",
    "points": [
     [
      "C",
-     90.39,
+     91.59,
      -8.33
     ]
    ],
-   "width": 0.78,
-   "grade": "model · closed · position inferred",
+   "width": 0.84,
+   "grade": "model · court plan · fit inferred",
    "spaces": [
     "C022",
-    "C026"
+    "C076"
    ]
   },
   {
    "id": "X420",
-   "kind": "door",
-   "name": "Cabin alley leaf",
+   "kind": "threshold",
+   "name": "C-76",
    "points": [
     [
      "C",
-     93.49999999999999,
+     95.45,
      -8.33
     ]
    ],
-   "width": 0.78,
-   "grade": "model · closed · position inferred",
+   "width": 0.84,
+   "grade": "model · court plan · fit inferred",
    "spaces": [
     "C022",
-    "C026"
+    "C077"
    ]
   },
   {
    "id": "X421",
-   "kind": "door",
-   "name": "Cabin alley leaf",
+   "kind": "threshold",
+   "name": "C-78",
    "points": [
     [
      "C",
-     97.53,
+     100.86,
      -8.33
     ]
    ],
-   "width": 0.78,
-   "grade": "model · closed · position inferred",
+   "width": 0.84,
+   "grade": "model · court plan · fit inferred",
    "spaces": [
     "C022",
-    "C026"
+    "C078"
    ]
   },
   {
    "id": "X422",
-   "kind": "door",
-   "name": "Cabin alley leaf",
+   "kind": "threshold",
+   "name": "C-80",
    "points": [
     [
      "C",
-     100.64,
+     104.03,
      -8.33
     ]
    ],
-   "width": 0.78,
-   "grade": "model · closed · position inferred",
+   "width": 0.84,
+   "grade": "model · court plan · fit inferred",
    "spaces": [
     "C022",
-    "C026"
+    "C079"
    ]
   },
   {
@@ -57846,7 +58126,7 @@
    "points": [
     [
      "C",
-     104.67,
+     105.36,
      -8.33
     ]
    ],
@@ -69060,6 +69340,150 @@
     "D043"
    ],
    "face": "a"
+  },
+  {
+   "id": "X1021",
+   "kind": "threshold",
+   "name": "Bath passage 74",
+   "points": [
+    [
+     "C",
+     92.23,
+     -10.705
+    ]
+   ],
+   "width": 0.775,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C076",
+    "C082"
+   ]
+  },
+  {
+   "id": "X1022",
+   "kind": "threshold",
+   "name": "Wardrobe 74",
+   "points": [
+    [
+     "C",
+     92.23,
+     -9.45
+    ]
+   ],
+   "width": 0.76,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C076",
+    "C080"
+   ]
+  },
+  {
+   "id": "X1023",
+   "kind": "threshold",
+   "name": "Bath passage 76",
+   "points": [
+    [
+     "C",
+     94.81,
+     -10.705
+    ]
+   ],
+   "width": 0.775,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C077",
+    "C082"
+   ]
+  },
+  {
+   "id": "X1024",
+   "kind": "threshold",
+   "name": "Wardrobe 76",
+   "points": [
+    [
+     "C",
+     94.81,
+     -9.45
+    ]
+   ],
+   "width": 0.76,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C077",
+    "C081"
+   ]
+  },
+  {
+   "id": "X1025",
+   "kind": "threshold",
+   "name": "Communicating C-78",
+   "points": [
+    [
+     "C",
+     98.15,
+     -10.705
+    ]
+   ],
+   "width": 0.8,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C077",
+    "C078"
+   ]
+  },
+  {
+   "id": "X1026",
+   "kind": "threshold",
+   "name": "Communicating C-80",
+   "points": [
+    [
+     "C",
+     101.5,
+     -10.705
+    ]
+   ],
+   "width": 0.8,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C078",
+    "C079"
+   ]
+  },
+  {
+   "id": "X1027",
+   "kind": "threshold",
+   "name": "Private bath",
+   "points": [
+    [
+     "C",
+     93.05000000000001,
+     -11.18
+    ]
+   ],
+   "width": 0.75,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C082",
+    "C083"
+   ]
+  },
+  {
+   "id": "X1028",
+   "kind": "threshold",
+   "name": "Private WC",
+   "points": [
+    [
+     "C",
+     94.34,
+     -11.18
+    ]
+   ],
+   "width": 0.72,
+   "grade": "model · court plan · fit inferred",
+   "spaces": [
+    "C082",
+    "C084"
+   ]
   }
  ]
 }

@@ -11,7 +11,7 @@ for(const [level,s,x,width,name,axis] of nav.passenger){
    assert(clear(x+(axis==='s'?offset:0),-s+(axis==='x'?offset:0),level),name)
  }
 }
-assert.equal(nav.cabinLeaves.length,94)
+assert.equal(nav.cabinLeaves.length,90)
 for(const [s,x,face] of nav.cabinLeaves){
  assert(!clear(x,-s,'C'))
  assert(clear(x+face*.65,-s,'C'))
@@ -50,4 +50,4 @@ for(const region of ['bridge','amidships','after']){
 }
 for(const [[,a,b],n] of tables)assert.equal(n,({152:2,188:4,224:6,236:8,290:12})[Math.round(100*(b-a))])
 assert.equal(count,92+80+12) // Restaurant, reception and café. DiningSeat checked in check-25.
-console.log('30 thresholds, 94 closed leaves, 10 viewpoints,',tables.size,'table groups and',count,'seat placements passed')
+console.log('30 thresholds, 90 closed leaves, 10 viewpoints,',tables.size,'table groups and',count,'seat placements passed')
