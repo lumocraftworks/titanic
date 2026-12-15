@@ -134,8 +134,13 @@ def generate(q,box,face,rings,rail,sec,width):
     routes['obstacles'].append(['A',157.8,164.6,-3.15,3.15])
     # Enclosures with an open side doorway at the A landing.
     for side in [-1,1]:
-        for a,b in [(21.72,24),(25.1,27.35)]:
+        center=24.55
+        front,rear=center-q.crewOpening/2,center+q.crewOpening/2
+        for a,b in [(21.72,front),(rear,27.35)]:
             solid('A',a,b,side*10.73-.055,side*10.73+.055,2.81)
+        box('shell','chalk',side*10.73,center,Z['A']+2.05,.11,q.crewOpening,.76)
+        for u in [front-.036,rear+.036]:
+            box('bridge','chalk',side*10.73,u,Z['A'],.19,.072,2.12)
         box('shell','chalk',side*11.365,27.41,Z['A']+2.16,3.73,.12,.6)
         # Screen crossing is restricted to the opening near the outer side.
 
@@ -186,20 +191,6 @@ def generate(q,box,face,rings,rail,sec,width):
         for j in range(10):box('shell','iron',x*side,s+.18,Z['A']+.25+j*.28,.53,.06,.04)
         for a,b in [(0,8.98),(9.71,9.84)]:
             for h in [.52,1]:box('shell','iron',side*(a+b)/2,s,Z['T']+h,b-a,.065,.065)
-        for u in [14.25,169.24,184.97,202.45]:
-            x=side*(11.36 if u==169.24 else 7.86 if u==184.97 else 8.25 if u<190 else 7.85)
-            level='W' if u<20 else 'A' if u==169.24 else ('C' if u<190 else 'P')
-            z=Z[level]
-            radius=.92 if level=='A' else 1.52 if u==184.97 else 1.25
-            rings('shell','chalk',x,u,[(z,radius,radius,0),(z+3.05,radius,radius,0)])
-            rings('shell','iron',x,u,[(z+3.05,.95,.95,0),(z+4.7,.8,.8,0)])
-            # Profiles give the direction. Jib angle and resting positions are provisional.
-            direction=-1 if u in (14.25,202.45) else 1
-            for j in [-1,1]:
-                X=x+j*.19
-                face('shell','iron',[(X,u,z+4.25),(X,u+direction*5.4,z+7.72),
-                                     (X,u+direction*5.4,z+7.94),(X,u,z+4.7)])
-            routes['obstacles'].append([level,u-radius,u+radius,x-radius,x+radius])
     for h in [.5,1.03]:
         box('shell','iron',0,187.16,Z['A']+h,6.3,.06,.06)
     # Step cuts at the three B/C faces. The fore well has a single port stair.

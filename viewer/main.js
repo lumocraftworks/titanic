@@ -150,7 +150,9 @@ async function init(){
    Bridge:[.84,.095,41,28,5],
    Amidships:[-.36,.91,33,94,5],
    Aft:[.25,.91,33,149,5],
-   Well:[-.55,.82,25,189,0]
+   Well:[-.55,.82,25,189,0],
+   Cranes:[.73,.24,14,10,1.1],
+   Pipes:[-1.31,.13,16,115.8,11.8]
  }
  function inspect(name){
    profile=name==='Profile'
@@ -258,7 +260,7 @@ async function init(){
    if(e.code==='KeyP')$('monitor').click()
    if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
    if(e.code==='KeyR')jump(0)
-   if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
+   if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX','KeyZ','KeyT','KeyO'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
    if(e.code==='KeyE')useLadder()
    if(e.code==='KeyF')$('figures').click()
    if(e.code==='KeyH')document.querySelector('.hud').toggleAttribute('hidden')

@@ -76,3 +76,7 @@ The [study 03 register](form.md) links the three comparative lines sheets, Harla
 ## Raised walks and aft entrance
 
 The [study 04 register](raised-decks.md) compares NARA-ROUTES and BOT-LEVELS across the profile and four deck plans. The [1911 Shipbuilder hull description](https://www.encyclopedia-titanica.org/building-of-the-hulls.html) supplies the three-inch camber. [True Course, figure 6](https://www.encyclopedia-titanica.org/true-course.html) gives a secondary check on compass position. See the register for adopted estimates and conflicting earlier geometry.
+
+## Cargo fittings and yard evidence
+
+See the [fittings register](fittings.md) for working dimensions, source links and limits. The 1911 Shipbuilder electrical chapter, court exhibit and crane study support the eight Stothert & Pitt cargo cranes. HOYFM.2010.73's Olympic anchor crane is a different machine. Reference scans and third-party illustrations are excluded from the project.

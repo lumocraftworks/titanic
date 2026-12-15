@@ -56,7 +56,7 @@ for ob in base+bow+well:
         vert.co=inverse@v
     ob.data.update()
 export('bow',bow)
-export('well',well)
+
 # Assemble batches per section and material. Positive s runs aft from the break.
 batches={}
 def face(section,mat,points):
@@ -139,6 +139,9 @@ for s,t in zip(stations,stations[1:]):
                 u=s+(t-s)*i/count
                 box(sec(u),'chalk',sign*width(u),u,z,.07,.07,1.05)
 routes=generate(q,box,face,rings,rail,sec,width)
+from fittings import install_cranes
+def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
+install_cranes(q,routes,batches,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
 # below the superstructure. They are shallow geometric markers, not holes.
@@ -227,7 +230,7 @@ for x in [-1,1]:
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
         'red':(.31,.08,.05)}
-sections={'shell':base}
+sections={'shell':base,'well':well}
 materials={}
 for key,rgb in colors.items():
     m=bpy.data.materials.new('Study.'+key);m.diffuse_color=(*rgb,1);m.roughness=.85;materials[key]=m
@@ -239,8 +242,8 @@ for poly,(_,below) in zip(m.polygons,loft_f):
     poly.use_smooth=True
 hull=bpy.data.objects.new('Hull | station loft',m)
 scene.collection.objects.link(hull);base.append(hull)
-for (section,key),(v,f) in batches.items():
-    name=section+'.'+key
+for (section,key,*part),(v,f) in batches.items():
+    name='.'.join([section,*part,key])
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()
     mesh.materials.append(materials[key])
     ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob)
@@ -253,13 +256,13 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior study only. See docs/raised-decks.md for sister-ship evidence and fairing limits.'
+scene['Study']='Exterior study only. See docs/fittings.md for sister-ship evidence and fairing limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
         region=area.spaces.active.region_3d
         region.view_perspective='PERSP';region.view_distance=310;region.view_location=(0,-96,0)
-dest=str(root/'exterior/RaisedDecks.blend')
+dest=str(root/'exterior/Fittings.blend')
 bpy.ops.wm.save_as_mainfile(filepath=dest)
 bpy.ops.wm.open_mainfile(filepath=dest)
 assert 'shell.hull' in bpy.data.objects
