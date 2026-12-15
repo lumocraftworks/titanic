@@ -86,7 +86,7 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
 }
 function trace(path,level){
  const line=[]
- if(process.argv.includes('--map'))traces.push(line)
+ if(process.argv.includes('--map')||process.argv.includes('--survey'))traces.push(line)
  const pos={x:path[0][0],y:-path[0][1],level}
  for(const [x,s,expected] of path){
   const dx=x-pos.x,dy=-s-pos.y
@@ -231,4 +231,24 @@ for(const level of ['B','A','T','C','P']){
 }
 console.log('All flights, both side routes and promenade connections passed')
 results()
-if(traces.length)(await import('./route-map.mjs')).drawRoutes(traces)
+if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
+if(process.argv.includes('--survey')){
+ const stations=new Map()
+ function sample([x,s,level]){
+   const key=[level,Math.round(x*10),Math.round(s*10)].join('/')
+   stations.set(key,[x,s,level,floor(x,-s,level)])
+ }
+ for(const line of traces){
+   let dist=5,last
+   for(const row of line){
+     if(last)dist+=Math.hypot(row[0]-last[0],row[1]-last[1])
+     if(dist>=4.96||last?.[2]!==row[2]){sample(row);dist=0}
+     last=row
+   }
+   if(last)sample(last)
+ }
+ for(const [name,x,y,,,level] of views)if(name!=='Whole ship')sample([x,-y,level])
+ const {writeFileSync}=await import('node:fs')
+ writeFileSync('output/stations18.json',JSON.stringify([...stations.values()]))
+ console.log(traces.length,'directed routes',stations.size,'camera stations')
+}
