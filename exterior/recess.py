@@ -48,9 +48,4 @@ def recesses(q,batches,deck):
                        [(.39,.11),(.32,.2),(.244,.2),(.232,-.83)]):
             wall(ring(*a),ring(*b))
         d.add('port',ring(.232,-.83),[tuple(range(24))])
-        # Curving chain down through the mouth to the blind end of the study.
-        for k in range(4):
-            def point(a,b):
-                return x+(b if k%2 else 0),y+(0 if k%2 else b),z-.055-k*.21+a
-            d.pipe('iron',[point(.151*cos(i*tau/12),.084*sin(i*tau/12)) for i in range(13)],.031,True,6)
-            d.rod('iron',point(0,-.084),point(0,.084),.025,True,5)
+        # The continuous cable is laid from the windlass in anchor.py.

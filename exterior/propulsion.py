@@ -40,10 +40,51 @@ def propulsion(q,batches):
                     def bolt(r):return (r*sin(a),.44*sin(k*pi/4),r*cos(a))
                     d.rod('iron',bolt(hub*.97),bolt(hub+.077),.055,True,6)
     # Four bands read off the side elevation. Keep the pin axes concentric.
-    d=Parts(batches,'Gudgeons','stern',(0,221.14,q.keel))
+    d=Parts(batches,'Gudgeons','stern',(0,q.steering['axis'],q.keel))
     for h in q.rudderBands:
-        d.rod('red',(0,0,h-.43),(0,0,h+.43),.404,n=20)
+        d.rod('red',(0,0,h-.31),(0,0,h+.31),.404,n=24)
+        for j in [-1,1]:
+            d.rod('red',(0,0,h+j*.31),(0,0,h+j*.38),.425,True,24)
+        # Pin runs through the bearing. Its ends are concealed by the stock.
+        d.rod('red',(0,0,h-.45),(0,0,h+.45),q.steering['pintleIn']*.0127,True,16)
         for j in [-1,1]:
             d.box('red',j*.208,-.57,h-.32,.115,1.17,.64)
             for k in range(3):
                 d.rod('red',(j*.24,-.45-.27*k,h),(j*.3,-.45-.27*k,h),.058,True,6)
+
+def rudder(q,batches,profile):
+    # Stock + five castings. The stock head finishes inside the hull.
+    cfg=q.steering
+    axis=cfg['axis']
+    rad=.0127*cfg['stockIn']
+    width=cfg['widthIn']*.0254
+    foot=cfg['foot']
+    d=Parts(batches,'Rudder','stern',(0,axis,foot))
+    # Clip inside the counter. The full 78 ft 8 in dimension on this trial
+    # datum would rise through the bench on P. No interior steering engine.
+    d.rod('red',(0,0,0),(0,0,min(cfg['heightIn']*.0254,-5-foot)),rad,n=32)
+    # Piecewise linear aft edge of the old profile, sampled at all corners
+    # as well as the four adjustable section boundaries.
+    scale=(width-rad)/(max(s for s,z in profile)-axis)
+    edge=[(z-foot,(s-axis)*scale) for s,z in reversed(profile)]
+    joints=cfg['jointHeights']
+    def chord(h):
+        for (a,l),(b,r) in zip(edge,edge[1:]):
+            if a<=h<=b:return l+(r-l)*(h-a)/(b-a)
+        raise ValueError(h)
+    for low,high in zip([edge[0][0]]+joints,joints+[edge[-1][0]]):
+        def ring(h):
+            c=chord(h)
+            # Taper the trailing edge and sink the leading edge into the stock.
+            return [(x,-c*f,h) for x,f in [(-.155,0),(-.155,.48),(-.058,1),
+                                             (.058,1),(.155,.48),(.155,0)]]
+        d.sweep('red',[ring(z) for z in [low]+[z for z,_ in edge if low<z<high]+[high]])
+    fittings=Parts(batches,'Detail.RudderJoint','stern',(0,axis,foot))
+    for h in joints:
+        for side in [-1,1]:
+            def point(f,z):return side*(.155-.097*max(0,f-.48)/.52),-f*chord(h),z
+            for a,b in [(.075,.48),(.48,.96)]:
+                fittings.girder('red',point(a,h),point(b,h),.05,.105,True)
+            for k in range(6):
+                x,y,z=point(.12+.16*k,h)
+                fittings.rod('red',(x,y,z),(x+side*.057,y,z),.0254*(3.5-.3*k)/2,True,6)

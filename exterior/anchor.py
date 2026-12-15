@@ -19,6 +19,10 @@ def anchors(batches,p,deck,nav,q):
                       (.36,.285),(.62,.27),(.74,.34),(.78,.445),(.85,.445),(.88,.27),(.93,.21)])
             bolts(d,.42,.085)
             d.rod('port',(0,0,.93),(0,0,.99),.115,True)
+            # Recessed capstan head and paired pawls on the seating ring.
+            for j in [-1,1]:
+                d.box('iron',j*.391,0,.091,.074,.22,.067,True)
+                d.rod('port',(j*.391,-.062,.15),(j*.391,-.062,.184),.027,True,6)
         x=side*1.4
         d=base('Napier',x,21.4)
         d.box('iron',0,0,-.09,1.22,2.4,.19)
@@ -51,18 +55,45 @@ def anchors(batches,p,deck,nav,q):
             c.sweep('deck',[section(a),section(b)])
             for j in [-1,1]:
                 c.girder('port',*[tuple(v+k for v,k in zip(cable(t),(j*.18,0,-.015))) for t in (a,b)],.059,.018,True)
-        for k in range(49):
-            X,Y,Z=cable(k/48)
-            def point(a,b):
-                return X+side*.063*a+(b if k%2 else 0),Y+a,Z+(0 if k%2 else b)
-            c.pipe('iron',[point(.151*cos(i*tau/12),.084*sin(i*tau/12)) for i in range(13)],.031,True,6)
-            c.rod('iron',point(0,-.084),point(0,.084),.025,True,5)
+        # Ordinary stud links, with the long axis tangent to the lead.
+        # Start the quarter circle one bend radius before the pipe centre.
+        from math import hypot, pi
+        d=q.chain['barIn']*.0254
+        pitch=d*q.chain['pitchBars']
+        R=q.chain['bend']
+        straight=hypot(10.31,.65)-R
+        turn=straight+pi*R/2
+        _,_,Z0=cable(straight/(straight+R))
+        def lead(t):
+            if t<=straight:return cable(t/(straight+R))
+            theta=min(pi/2,(t-straight)/R)
+            X,Y,_=cable((straight+R*sin(theta))/(straight+R))
+            return X,Y,Z0-R*(1-cos(theta))-max(0,t-turn)
+        from mathutils import Vector
+        links=Parts(batches,'StudChain','bow',(0,0,0))
+        for k in range(int((turn+.38)/pitch)+1):
+            t=k*pitch
+            mid=Vector(lead(t))
+            along=(Vector(lead(t+.012))-Vector(lead(t-.012))).normalized()
+            across=Vector((1,-side*.65/10.31,0)).normalized()
+            minor=across if k%2 else across.cross(along).normalized()
+            radius=(q.chain['breadthBars']-1)*d/2
+            half=(pitch+d)/2-radius
+            def point(a,b):return mid+a*along+b*minor
+            path=[point(j*(half+radius*cos(a)),j*radius*sin(a))
+                  for j in [1,-1] for a in [(i-4)*pi/8 for i in range(9)]]
+            links.pipe('iron',path+[path[0]],d/2,True,8)
+            links.rod('iron',point(0,-radius),point(0,radius),.39*d,True,8)
         for t in [.25,.74]:
             X,Y,Z=cable(t)
             c.box('iron',X,Y,Z-.35,.51,.71,.13)
             for j in [-1,1]:
                 c.box('port',X+j*.176,Y,Z-.26,.092,.6,.42,True)
-            c.rod('iron',(X-.27,Y,Z+.105),(X+.27,Y,Z+.105),.055,True)
+            # Fork cheeks, pivot collars and a pin seated above the cable.
+            for j in [-1,1]:
+                c.box('port',X+j*.199,Y,Z+.14,.085,.207,.104,True)
+                c.rod('port',(X+j*.24,Y,Z+.211),(X+j*.263,Y,Z+.211),.08,True)
+            c.rod('iron',(X-.27,Y,Z+.211),(X+.27,Y,Z+.211),.048,True)
     # Centre anchor laid flat with the crown aft.
     a=Parts(batches,'CentreAnchor','bow',(0,-34.2,deck(0,-34.2,'B')-q.anchorDrop+.067))
     nav['obstacles'].append(['W',-37.5,-31.36,-1.04,1.04])

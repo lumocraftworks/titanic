@@ -223,11 +223,9 @@ boss(0,[(213,0,.6,.27,.42),(218,0,.6,.28,.4),(221.42,0,.64,.24,.36)])
 # Rudder outline estimated separately from the NARA side elevation.
 profile=[(221.35,-6.8),(222.4,-7.4),(223,-9.4),(225.75,-13.6),
          (226.05,-16.7),(225.65,-19.9),(224.35,-22.55),(222.15,-23.35),(221.35,-23.38)]
-for sign in [-1,1]:absolute('red',[(sign*.16,y,z) for y,z in profile][::sign])
-for i,(y,z) in enumerate(profile):
-    a,b=profile[i-1]
-    absolute('red',[(-.16,a,b),(.16,a,b),(.16,y,z),(-.16,y,z)])
-rings('shell','red',0,221.14,[(-23.55,.27,.32,0),(-6.75,.27,.32,0)],20)
+# Scale the traced outline from the leading stock tangent to the trailing extremity.
+from propulsion import rudder
+rudder(q,batches,profile)
 from propulsion import propulsion
 propulsion(q,batches)
 from spars import spars
