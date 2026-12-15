@@ -5,7 +5,7 @@ export {p,q,nav}
 const aft=Math.PI
 export const views=[
  ['Bow · looking aft',...p.bow_xy,aft+.035,-.135,'W'],
- ['Stem · open ocean',0,30.85,0,-.16,'W'],
+ ['Stem · open ocean',-.65,30.85,0,-.16,'W'],
  ['Starboard stairs',p.stair_offset,3,aft,-.52,'W'],
  ['Forward well · to B',-4.05,-9.1,aft,.16,'W'],
  ['Port stairs',-p.stair_offset,-6,0,.28,'W'],

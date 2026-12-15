@@ -13,6 +13,9 @@ def ground_tackle(batches,nav,deck,q,curve):
         x,y=.478*cos(i*tau/12),.478*sin(i*tau/12)
         d.rod('port',(x,y,.12),(x,y,.176),.034,True,6)
     nav['obstacles'].append(['W',-station-.55,-station+.55,-.55,.55])
+    # Reserve the low end of the sloping member for a standing visitor.
+    low=reach*(1.97-.34)/(head-.34)
+    nav["obstacles"].append(["W",-station,-station+low,-.145,.145])
     # Aft-set jib with a pair of ties. The block is shown without a load.
     end=(0,-reach,head)
     d.girder('iron',(0,0,.34),end,.21,.215)

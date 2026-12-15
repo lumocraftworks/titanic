@@ -1,0 +1,69 @@
+"""Masthead elevations refer to the trial waterplane, independent of sheer."""
+from math import cos,sin,tau
+from fittings import Parts
+
+def spars(q,batches,deck):
+    top=q.water+205*.3048
+    start=-3.55
+    def axis(s,h):
+        return (0,-s-h*q.mastRake,h)
+    for s,sec,base in [(start,'bow',0),(q.mainmast,'after',-3.9)]:
+        d=Parts(batches,'Spar',sec,(0,0,0))
+        d.sweep('buff', [[(r*cos(i*tau/24),axis(s,h)[1]+r*sin(i*tau/24),h)
+                          for i in range(24)] for h,r in [(base,.48),(20,.36),(33,.23),(top,.105)]])
+        for h,r in [(base+.3,.56),(12,.45),(23,.38),(33,.31),(43,.22),(top-.14,.145)]:
+            d.rod('iron',axis(s,h-.068),axis(s,h+.068),r,n=16)
+        # Narrow ladder along the upper heel of the mast.
+        for x in [-.207,.207]:
+            d.rod('iron',(x,axis(s,24)[1]+.36,24),(x,axis(s,33)[1]+.25,33),.023,True)
+        for k in range(30):
+            h=24+k*.30
+            y=axis(s,h)[1]+.36-.11*k/30
+            d.rod('iron',(-.21,y,h),(.21,y,h),.017,True,5)
+    d=Parts(batches,'ForeRig','bow',(0,0,0))
+    d.rod('iron',axis(start,.05),axis(start,.45),.598,n=20)
+    # Single heavy boom shipped upright on the aft face. Heel and mast bands.
+    def boom(z):
+        return (0,axis(start,z)[1]-.79,z)
+    d.rod('buff',boom(1.10),boom(22.91),.151,n=16)
+    for h in [1.3,5.4,13.85,22.6]:
+        d.rod('iron',axis(start,h),boom(h),.091)
+        d.rod('iron',boom(h-.115),boom(h+.115),.192,n=14)
+    for h in [1.13,22.93]:
+        y=boom(h)[1]
+        d.rod('iron',(-.236,y,h),(.236,y,h),.175,n=16)
+    for x in [-.18,.18]:
+        d.rod('iron',(x,boom(1.15)[1]-.18,1.15),(x,boom(22.93)[1]-.18,22.93),.019)
+        d.rod('iron',(x,boom(22.93)[1]-.18,22.93),axis(start,33),.022)
+    # Open lookout station with a forward bulwark, knees and bell.
+    z=q.water+90*.3048
+    Y=axis(start,z)[1]+.72
+    d.rod('deck',(0,Y,z-.105),(0,Y,z),.908,n=28)
+    for x in [-.57,.57]:
+        d.rod('iron',axis(start,z-1.13),(x,Y+.42,z-.06),.052)
+    def arc(h,r):
+        return [(r*cos(i*tau/32),Y+r*sin(i*tau/32),z+h) for i in range(-6,23)]
+    lower=arc(-.08,.91)
+    upper=arc(1.12,.99)
+    n=len(lower)
+    d.add('chalk',lower+upper,[(i,i+1,i+n+1,i+n) for i in range(n-1)])
+    d.pipe('deck',upper,.042)
+    for i in range(0,n,4):
+        d.rod('iron',lower[i],upper[i],.024,True)
+    d.rod('iron',axis(start,z+1.92),(0,Y+.5,z+1.92),.037)
+    d.sweep('buff',[[(r*cos(i*tau/18),Y+.45+r*sin(i*tau/18),z+h) for i in range(18)]
+                    for h,r in [(1.56,.19),(1.6,.18),(1.73,.12),(1.84,.115),(1.9,.042)]])
+    d.rod('iron',(0,Y+.45,z+1.32),(0,Y+.45,z+1.58),.016,True)
+    for x,s in [(-9.9,-2),(9.9,-2),(0,-35),(-11.4,14),(11.4,14)]:
+        d.rod('iron',axis(start,23),(x,-s,deck(x,s,'B' if s<0 else 'W')+.9),.022,n=5)
+    for sign in [-1,1]:
+        for s,x,u,h in [(start,10,26,6),(q.mainmast,8,208,1),(q.mainmast,9.7,167,5.63)]:
+            d.rod('iron',axis(s,33),(x*sign,-u,h),.026,n=5)
+    # Four suspended aerial conductors. Spreader centres and sag are provisional.
+    a,b=axis(start,top-4)[1]-4,axis(q.mainmast,top-4)[1]+4
+    for y,s in [(a,start),(b,q.mainmast)]:
+        d.rod('deck',(-3.05,y,top-4.5),(3.05,y,top-4.5),.059)
+        for x in [-2.95,2.95]:
+            d.rod('iron',axis(s,top-4),(x,y,top-4.5),.021,n=5)
+    for x in [-2.85,-.95,.95,2.85]:
+        d.pipe('iron',[(x,a+(b-a)*i/24,top-4.5-4.4*(i/24)*(1-i/24)) for i in range(25)],.015,n=4)

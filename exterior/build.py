@@ -217,22 +217,8 @@ for i,(y,z) in enumerate(profile):
     a,b=profile[i-1]
     absolute('red',[(-.16,a,b),(.16,a,b),(.16,y,z),(-.16,y,z)])
 rings('shell','red',0,221.14,[(-23.55,.27,.32,0),(-6.75,.27,.32,0)],20)
-rings('shell','buff',0,q.mainmast,[(-2.75,.48,.48,0),(46,.13,.13,4)])
-# Foremast and stays are reference envelopes too. Preserve the local bow station.
-rings('shell','buff',0,-3.55,[(0,.48,.48,0),(47,.14,.14,4.1)])
-def stay(a,b):
-    from mathutils import Vector
-    start,end=Vector(a),Vector(b)
-    direction=(end-start).normalized()
-    u=direction.cross(Vector((0,0,1))).normalized()*.033
-    v=direction.cross(u)
-    for offset in (u,v):
-        face('shell','iron',[start-offset,end-offset,end+offset,start+offset])
-stay((0,.55,46),(0,q.mainmast+4,45))
-for x in [-1,1]:
-    stay((0,q.mainmast+4,45),(x*8,208,1))
-    stay((0,q.mainmast+4,45),(x*9.7,167,5.63))
-    stay((0,.55,46),(x*10,26,6))
+from spars import spars
+spars(q,batches,deck_z)
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
         'red':(.31,.08,.05)}

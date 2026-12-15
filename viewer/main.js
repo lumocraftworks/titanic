@@ -2,7 +2,7 @@ import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
 import {q} from './walk.js'
-import {p,views,floor,zone,walk,clamp,mast,ladder,guidance,shortcuts} from './walk.js'
+import {p,views,floor,zone,walk,clamp,ladder,guidance,shortcuts} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -70,17 +70,6 @@ async function init(){
  }
  const paint=color=>new T.MeshStandardMaterial({color,roughness:.85})
  const iron=paint(0x3b5260),ivory=paint(0xeee6cf)
- const [mx,my,mr]=mast
-
- add(new T.CylinderGeometry(.59,.62,.42,24),iron,mx,my,.20)
- add(new T.CylinderGeometry(1.04,.67,1.25,24),ivory,mx,my-1.05,12)
- // Simple rigging lines convey vertical scale, without prescribing attachment details.
- for(const [x,y] of [[-9.9,2],[9.9,2],[0,35],[-11.4,-14],[11.4,-14]]){
-   const a=new T.Vector3(0,22,1.92-my),b=new T.Vector3(x,floor(x,y)+.9,-y)
-   const rope=add(new T.CylinderGeometry(.022,.022,a.distanceTo(b),6),iron,0,0,0)
-   rope.position.lerpVectors(a,b,.5)
-   rope.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize())
- }
  const people=new T.Group(); scene.add(people)
  for(const [x,y] of [[-5.9,19],[6.6,7],[-7,-8],[9,-47],[-8,-109],[5,-204]]){
    const z=floor(x,y,y< -199?"P":y< -20?"T":"W")
@@ -153,6 +142,7 @@ async function init(){
    Forecastle:[.58,.66,25,-21,1.8],
    Mooring:[.9,.6,11,-23,1.1,5.6],
    Poop:[-.92,.55,27,216,0],
+   Lookout:[.89,.32,6,-2,14.06],
    Helm:[-1.03,.26,4.9,217.66,2.43],
    Anchor:[-.24,.25,14,-32,1.8],
    Funnels:[1.08,.16,17,40,19],
