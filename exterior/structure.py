@@ -35,7 +35,7 @@ def structure(q,batches,deck,nav,fore):
             return X,-S,deck(X,S,lo)+z
         if name.startswith('Grand'):
             from grand import balustrade
-            balustrade(d,point,x,w,rise,n,stock['railHeight'])
+            balustrade(d,point,x,w,rise,n,stock['railHeight'],q.newelRadius)
             continue
         for i in range(n):
             # Nosing strip and a pair of tread-end cleats.

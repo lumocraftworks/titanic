@@ -8,7 +8,8 @@ import {nav,clear,walk,floor,shortcuts,views,q} from './walk.js'
 // Check the actual exported names and spatial groups, including the meshes
 // absent from the shell-only overview.
 const names=new Map()
-const walls=[]
+assert(2*(q.grand.forward[4]-q.newelRadius)>=8*.3048,'Narrow forward centre flight')
+const walls=[],rails=[]
 for(const file of assets){
  const data=readFileSync('dist/form/'+file+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
@@ -16,12 +17,25 @@ for(const file of assets){
  scene.traverse(mesh=>{
    if(!mesh.isMesh)return
    if(mesh.userData.name)names.set(mesh.userData.name,file)
+   if(file==='fine-bridge'&&mesh.userData.name?.includes('.Detail.Stair.')){
+     mesh.material.side=DoubleSide
+     rails.push(mesh)
+   }
    if(file==='shell'){
      mesh.material.side=DoubleSide
      walls.push(mesh)
    }
  })
 }
+const [a,run,,len]=q.grand.forward
+const b=a+len+run
+const width=[1,-1].map(side=>{
+ const axis=new Vector3(side,0,0)
+ const eye=new Vector3(0,floor(0,-b,'A')+1.093,b)
+ return new Raycaster(eye,axis,0,2).intersectObjects(rails)[0].distance
+}).reduce((x,y)=>x+y)
+assert(width>=8*.3048&&width<=2*q.grand.forward[4],'Check newel clearance '+width)
+console.log('A Deck central flight between lower caps',width.toFixed(3),'m')
 for(const part of ['Caulking','Face','Housing','Chairs']){
  assert([...names].some(([n,file])=>n.includes('.Detail.'+part+'.')&&file==='fine-amidships'),part)
 }

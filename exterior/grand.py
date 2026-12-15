@@ -102,7 +102,7 @@ def halls(q,routes,area,solid,box):
             for side in [-1,1]:solid('e',start,end,side*4.32-.046,side*4.32+.046,2.745)
             solid('e',end,end+.092,-4.32,4.32,2.745)
 
-def balustrade(d,point,x,w,rise,n,grip):
+def balustrade(d,point,x,w,rise,n,grip,cap):
     for i in range(n):
         h=rise*(i+1)/n
         d.rod('deck',point(x-w/2,i/n,h),point(x+w/2,i/n,h),.023,True)
@@ -112,7 +112,7 @@ def balustrade(d,point,x,w,rise,n,grip):
         d.rod('deck',p(0,grip+.036),p(1,grip+.036),.055,True)
         d.rod('iron',p(0,.22),p(1,.22),.018,True)
         for t in [0,1]:
-            for l,h,r in [(0,.25,.098),(.25,.84,.076),(.84,1.07,.092),(1.07,1.12,.12),(1.12,1.18,.065)]:
+            for l,h,r in [(0,.25,.098),(.25,.84,.076),(.84,1.07,.092),(1.07,1.12,cap),(1.12,1.18,.065)]:
                 d.rod('deck',p(t,l),p(t,h),r,True,8)
         for i in range(n):
             t=i/n
@@ -160,6 +160,13 @@ def finish(q,batches,deck):
             d=Parts(batches,'Grand.Guard.'+key+level,zone(a),(0,0,0))
             for side in [-1,1]:
                 x=side*w
+                # Moulded timber standards at the aft corners, clear of the returns.
+                h=2.15 if level==top else 3.09 if level=='d' else 2.76 if level=='A' else 2.64
+                X=side*(w+.19)
+                z=deck(X,b,level)
+                for l,u,width in [(0,.17,.36),(.17,.73,.29),(.73,.81,.33),(.81,h-.24,.238),
+                                  (h-.24,h-.12,.288),(h-.12,h,.368)]:
+                    d.box('deck',X,-b,z+l,width,width,u-l,True)
                 for X,S,U,V,n in [(x,m,x,b,8),(side*(0 if level==top else r),b,x,b,7)]:
                     def point(t,z):
                         c,s=X+t*(U-X),S+t*(V-S)
@@ -169,14 +176,30 @@ def finish(q,batches,deck):
                         d.rod('buff',point(k/n,.48),point(k/n,.61),.036,True,6)
                     for t in [0,1]:
                         d.rod('deck',point(t,0),point(t,1.04),.092,True)
-                        d.rod('deck',point(t,1),point(t,1.08),.12,True)
+                        d.rod('deck',point(t,1),point(t,1.08),q.newelRadius,True)
         for turn in ('12345' if fore else '67'):
             d=Parts(batches,'Grand.Panels.'+turn,zone(a),(0,a,deck(0,a,turn)),(-1,0))
             for j in range(-4,5):
                 d.box('deck',j*w/4,.036,0,.105,.082,2.52,True)
             for z in [.1,.79,2.39]:
                 d.box('deck',0,.045,z,w*2,.097,.108,True)
+            for j in range(-4,4):
+                x=(j+.5)*w/4
+                if turn=='5' and abs(j+.5)<2:continue
+                for h,H in [(.28,.71),(1.01,2.28)]:
+                    for sign in [-1,1]:
+                        d.box('deck',x+sign*(w/8-.098),.074,h,.036,.04,H-h,True)
+                    for z in [h,H]:d.box('deck',x,.074,z,w/4-.16,.04,.037,True)
             if turn!='5':continue
+            # Framed clock study. The figure carving remains unresolved.
+            for sign in [-1,1]:
+                d.box('deck',sign*1.36,.107,.82,.118,.134,1.62,True)
+                for h in [.88,2.28]:
+                    d.box('deck',sign*1.36,.14,h,.19,.14,.067,True)
+                d.pipe('deck',[(sign*1.36*k/12,.137,2.38-.21*(k/12)**2) for k in range(13)],.052,True)
+            for k in range(32):
+                t=pi*k/16
+                d.rod('deck',(.54*sin(t),.087,1.56+.54*cos(t)),(.54*sin(t),.133,1.56+.54*cos(t)),.039,True,6)
             for mat,y,rad in [('deck',.08,.56),('buff',.16,.427),('chalk',.189,.37)]:
                 d.rod(mat,(0,.04,1.56),(0,y,1.56),rad,True,40)
             for i in range(12):
