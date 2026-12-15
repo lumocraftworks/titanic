@@ -28,7 +28,14 @@ def mooring(batches,nav,deck,width,q):
                         profile=[(.11,.30),(.22,.30),(.24,r),(.71,r),(.74,.30),(.8,.3),(.81,.12),(.88,.12)]
                     d.sweep('iron', [[(t+R*cos(j*tau/16),R*sin(j*tau/16),z)
                                         for j in range(16)] for z,R in profile])
+                    cap=Parts(batches,'Detail.MooringPlate',d.section,d.origin,d.axis[:2])
+                    if bitt:
+                        cap.rod('port',(t,0,.977),(t,0,.994),.212,True,16)
+                        for k in range(6):
+                            X=t+.154*cos(k*tau/6);Y=.154*sin(k*tau/6)
+                            cap.rod('iron',(X,Y,.993),(X,Y,1.007),.016,True,6)
                     if not bitt:
+                        cap.rod('buff',(t,0,.919),(t,0,.947),.039,True,6)
                         d.rod('port',(t,0,.87),(t,0,.92),.079,True,8)
                     for side in [-1,1]:
                         for k in [-1,1]:

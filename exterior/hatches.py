@@ -106,6 +106,9 @@ def boards(d,f,a,b,count,i,side):
                     u=sign*((b if end else a)+(-delta if inverse else delta))
                     return (t,u,h) if end else (u,t,h)
                 z=H+.28 if inverse else H-.27
+                if not inverse:
+                    f.girder('port',pos(.083,H-.091),pos(.127,H-.032),.066,.067,True)
+                    f.rod('iron',pos(.081,H-.073),pos(.15,H-.073),.016,True,6)
                 f.girder('iron',pos(0,z),pos(.084,z+(-.18 if inverse else .18)),.053,.05,True)
         if i in (2,3):
             for x in [-a*.55,a*.55]:

@@ -41,6 +41,11 @@ def aftergear(batches,nav,deck):
                 d.box('deck',side*(.107-i*.019),0,.54+i*.102,.032,length,.084,True)
             for k in range(n+1):
                 y=(k-n/2)*2.29
+                d.box('port',side*.56,y,-.032,.116,.146,.051,True)
+                for i in range(5):
+                    X=side*(.142+i*.115)
+                    Y=y+(.045 if k==0 else -.045)
+                    d.rod('buff',(X,Y,.478),(X,Y,.486),.013,True,6)
                 d.pipe('iron',[(side*.56,y,-.055),(side*.52,y,.412),(side*.136,y,.412),
                                (side*.025,y,.94)],.038,n=6)
                 d.rod('iron',(side*.52,y,.032),(side*.14,y,.412),.029,True,6)

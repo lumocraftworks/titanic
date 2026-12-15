@@ -62,6 +62,17 @@ def structure(q,batches,deck,nav,fore):
             for k in range(1,ceil(n/5)):
                 t=k/ceil(n/5)
                 d.rod('iron',point(c,t,t*rise),point(c,t,t*rise+stock['railHeight']),.023,True)
+            # Foot plates and paired end bolts, outside the tread walking width.
+            if name.startswith(('Officers','Midships','Well to','Forecastle','Aft promenade','Poop','Lounge','Smoking','Docking')):
+                for t in [0,1]:
+                    z=t*rise
+                    d.box('iron',*point(c,t,z-.016),.144,.144,.026,True)
+                    for k in [-1,1]:
+                        p=point(c+j*.052,t,z+.008)
+                        d.rod('port',(p[0],p[1]+k*.047,p[2]),(p[0],p[1]+k*.047,p[2]+.021),.014,True,6)
+                for t in [.12,.88]:
+                    z=t*rise
+                    d.rod('iron',point(c,t,z),point(c,t,z+.486),.021,True)
             for t in [0,1]:
                 d.rod('iron',point(c,t,t*rise-.018),point(c,t,t*rise+.082),.055,True)
                 d.rod('deck',point(c,t,t*rise+stock['railHeight']-.009),point(c,t,t*rise+stock['railHeight']+.045),.043,True)

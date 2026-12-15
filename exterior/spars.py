@@ -35,6 +35,12 @@ def spars(q,batches,deck,nav):
     for x in [-.18,.18]:
         d.rod('iron',(x,boom(1.15)[1]-.18,1.15),(x,boom(22.93)[1]-.18,22.93),.019)
         d.rod('iron',(x,boom(22.93)[1]-.18,22.93),axis(start,33),.022)
+    # Pin and cheek at each upright boom sheave.
+    for j in [-1,1]:
+        for h in [1.15,22.93]:
+            b=boom(h)
+            d.rod('port',(j*.181,b[1],h),(j*.242,b[1],h),.069,True,10)
+            d.rod('iron',(j*.242,b[1],h),(j*.261,b[1],h),.047,True,6)
     # Open lookout station with a forward bulwark, knees and bell.
     z=q.water+90*.3048
     Y=axis(start,z)[1]+.72

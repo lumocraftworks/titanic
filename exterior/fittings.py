@@ -130,6 +130,18 @@ def crane(d,reach,height,r,small):
     def P(x,y,z):return x*f,y*f,top+z*f
     def bar(m,a,b,r):fine.rod(m,P(*a),P(*b),r*f,True,6)
     def plate(m,x,y,z,w,l,h):fine.box(m,*P(x,y,z),w*f,l*f,h*f,True)
+    # Keepers, axle covers and lock nuts at both ends of the jib.
+    for centre,radius in [(start,.20*f),(end,.27*f)]:
+        for side in [-1,1]:
+            def pin(dx,dy,dz):return centre+V((dx,side*f*dy,dz))
+            fine.rod('buff',pin(0,.221,0),pin(0,.242,0),radius*.36,True,10)
+            fine.rod('port',pin(0,.242,0),pin(0,.273,0),radius*.247,True,6)
+            for k in range(6):
+                X=radius*.58*cos(k*pi/3);Z=radius*.58*sin(k*pi/3)
+                fine.rod('iron',pin(X,.19,Z),pin(X,.201,Z),.016*f,True,6)
+    # Rolled toe board around the operator platform, clear of the entrance.
+    for a,b in zip(posts,posts[1:]):
+        fine.girder('iron',P(*a,.055),P(*b,.055),.021,.113,True)
     # Direction controller on the outboard pedestal, two adjacent hand levers.
     bar('iron',(.34,1.12,0),(.34,1.12,.91),.054)
     bar('port',(.34,1.12,.90),(.34,1.12,.99),.108)
