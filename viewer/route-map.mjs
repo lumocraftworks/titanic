@@ -23,7 +23,7 @@ export function drawRoutes(traces){
  <rect width="100%" height="100%" fill="#f7f5ee"/>
  <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 15</text>
  <text class="b" x="55" y="86">Bow to left   ·   Port above   ·   Stations in metres aft of forecastle break   ·   0.5 m grid samples   ·   Inspection access includes crew routes</text>
- <text class="b" x="55" y="114">Pale blue  Open in movement model      Green  Round trips including bow to stern      Orange  Flights and ladders      Blank  Outside walk area or obstructed</text>`]
+ <text class="b" x="55" y="114">Pale blue  Open in movement model      Green  Round trips including bow to stern      Orange  Flights and ladders      Violet  E Deck thresholds      Blank  Outside walk area or obstructed</text>`]
  const X=s=>Math.round((s+38.1)*5.68+65)
  const stairs=nav.stairs.map(([name,l,h,c,u,v,w,axis])=>[name,l,h,axis?c:(u+v)/2,axis?(u+v)/2:c])
  for(const side of [-1,1]){
@@ -58,6 +58,11 @@ export function drawRoutes(traces){
      if(points)svg.push(`<path fill="none" stroke="#00765b" stroke-width="2.8" d="${points}"/>`)
    }
    const markers=[]
+   if(levels.includes('E'))for(const [,x,u,v] of nav.portals){
+     const cx=X((u+v)/2),cy=Y(x)
+     markers.push([cx,cy])
+     svg.push(`<path fill="#743998" stroke="white" d="M${cx} ${cy-6}l6 6 -6 6 -6 -6Z"/>`)
+   }
    stairs.forEach(([,l,h,s,x],k)=>{
      if(!levels.includes(l)&&!levels.includes(h))return
      let cx=X(s),cy=Y(x)
@@ -71,7 +76,7 @@ export function drawRoutes(traces){
    const side=Math.abs(x)<.01?'CL':x>0?'S':'P'
    svg.push(`<text class="b" x="${55+410*Math.floor(i/rows)}" y="${legend+35+26*(i%rows)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
  })
- svg.push(`<text class="b" x="55" y="${footer}">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V/d/j D Deck · E/N/e/k E Deck</text>`,
- `<text class="b" x="55" y="${footer+28}">f/h/l F Deck · g/i/n G Deck · 1–7 and o–r half landings. Overlapping paths share panels. Follow the numbered connections to change levels. The map includes crew routes and open gates for inspection.</text></svg>`)
+ svg.push(`<text class="b" x="55" y="${footer}">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V/d/j D Deck · E/N/e/k/z E Deck</text>`,
+ `<text class="b" x="55" y="${footer+28}">f/h/l/m F Deck · g/i/n G Deck · 1–7 and o–r half landings. Overlapping paths share panels. Follow the numbered connections to change levels. The map includes crew routes and open gates for inspection.</text></svg>`)
  writeFileSync('docs/views/routes15.svg',svg.join('\n'))
 }
