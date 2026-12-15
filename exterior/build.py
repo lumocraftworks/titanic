@@ -220,6 +220,8 @@ structure(q,batches,deck_z,routes,fore)
 import passenger
 passenger.furnish(q,batches,deck_z,register)
 passenger.lining(q,routes,box,batches,deck_z)
+import restaurant
+restaurant.fit(q,routes,batches,deck_z,register)
 import salon
 salon.furnish(q,batches,deck_z,routes)
 from wellstairs import trim

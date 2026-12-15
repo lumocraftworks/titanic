@@ -1,4 +1,8 @@
 """First-class spaces. See study 19 for the limits of the plan fits."""
+def screen_bays(p):
+    mid=p['cafeDoor']
+    return [mid+off for off in (-4.97,-3.53,-2.09,1.57,3.01,4.45)]
+
 def rooms(q,routes,area,solid,box):
     p=q.passenger
     Z=q.levels
@@ -9,7 +13,18 @@ def rooms(q,routes,area,solid,box):
         h={'d':3.075,'B':2.62,'C':2.74}[level]
         def piece(a,b):
             if b-a<.001:return
-            if axis:solid(level,a,b,s-.05,s+.05,h)
+            if axis and level=='B' and s==p['restaurant'][3]:
+                # Collision follows the sill, with sight lines through the lights.
+                solid(level,a,b,s-.05,s+.05,.72)
+                last=a
+                for u in screen_bays(p):
+                    if not a<u<b:continue
+                    assert last<=u-.6 and u+.6<=b
+                    box('shell','chalk',s,(last+u-.6)/2,.72,.1,u-.6-last,h-.72)
+                    last=u+.6
+                box('shell','chalk',s,(last+b)/2,.72,.1,b-last,h-.72)
+                box('shell','chalk',s,(a+b)/2,2.32,.1,b-a,h-2.32)
+            elif axis:solid(level,a,b,s-.05,s+.05,h)
             else:solid(level,s-.05,s+.05,a,b,h)
         def trim(x,w,t,z,H,mat):
             X,S=(s,x) if axis else (x,s)
@@ -163,6 +178,7 @@ def tables():
     for i in range(7):yield 'd',0,83.43+i*2.95,6,'saloon'
     for x in [-11.65,-8.85,-6.05,-3.25,-.45,2.35]:
         for i in range(3):yield 'B',x,144.68+2.97*i,4 if i!=1 else 6,'restaurant'
+    for s in [145.25,151.52]:yield 'B',7.33,s,4,'restaurant'
     for i in range(4):yield 'B',12.24,144.34+i*2.46,2,'cafe'
     for s in [145.2,151.7]:yield 'B',9.85,s,2,'cafe'
     for x in [7.97,11.7]:yield 'B',x,138.4,4,'reception'
@@ -190,7 +206,7 @@ def furnish(q,batches,deck,register):
     for hand,key in [(-1,'port'),(1,'starboard')]:
         # Interior window reveals track the existing exterior stations.
         for s,w in register[key]['bays']:
-            if (143 if hand<0 else 136.2)+.45<s<154.2:
+            if 136.65<s<154.2 and abs(s-143)>.42:
                 x=hand*13.27
                 frame(Parts(batches,'RestaurantWindow','after',(x,s,deck(x,s,'B')+.96),(0,-hand)),w,.895,False,2)
         for s,h,D in register[key]['ports']:
@@ -206,10 +222,10 @@ def furnish(q,batches,deck,register):
                 if x<7.68 and any(abs(s-u)<2.1 for u in p['crossings']):continue
                 d=Parts(batches,'AlleyRails',zone(s),(x*hand,s,deck(x,s,'C')))
                 for z in [.05,.89,2.46]:d.box('deck',0,0,z,.147,3,.077,True)
-    for s in [144.03,145.47,146.91,150.57,152.01,153.45]:
+    for s in screen_bays(p):
         for face in [-1,1]:
             x=p['restaurant'][3]+face*.05
-            frame(Parts(batches,'CafeScreen','after',(x,s,deck(x,s,'B')+.72),(0,face)),1.2,1.6,True,3)
+            frame(Parts(batches,'CafeScreen','after',(x,s,deck(x,s,'B')+.72),(0,face)),1.2,1.6,True,3,glazed=False)
     for level,x,s,n,style in tables():
         d=Parts(batches,'PassengerTable',zone(s),(x,s,deck(x,s,level)))
         r=radius(n)-.48
@@ -233,6 +249,10 @@ def seats(deck,scene,sections,materials):
                 d.rod('deck',(.16,j*.16,.43),(.235,j*.205,.915),.023,n=6)
                 if cane:
                     d.pipe('deck',[(.215,j*.2,.687),(-.145,j*.22,.638),(-.16,j*.17,.426)],.022,n=6)
+            if cane:
+                for j in range(7):
+                    z=.51+j*.05
+                    d.rod('deck',(.183+j*.009,-.18,z),(.183+j*.009,.18,z),.009,n=5)
             d.box('deck',0,0,.417,.427,.439,.049)
             for j in range(-2,3):
                 y=j*.065

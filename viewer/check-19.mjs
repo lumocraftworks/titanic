@@ -49,5 +49,5 @@ for(const region of ['bridge','amidships','after']){
  }
 }
 for(const [[,a,b],n] of tables)assert.equal(n,({152:2,188:4,224:6})[Math.round(100*(b-a))])
-assert.equal(count,578)
+assert.equal(count,578+8) // Two four-tops along the café screen.
 console.log('30 thresholds, 94 closed leaves, 10 viewpoints,',tables.size,'table groups and',count,'seat placements passed')

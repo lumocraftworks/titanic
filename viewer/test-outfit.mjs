@@ -8,6 +8,7 @@ try{
  const page=await browser.newPage({viewport:process.env.BROWNE?{width:980,height:729}:{width:1152,height:720}})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
+ if(process.env.ORIGINAL)await page.addInitScript(()=>localStorage.setItem('titanic.inspection.v1',JSON.stringify({enabled:false})))
  const url=new URL(process.env.VIEWER||pathToFileURL('dist/form/Exterior.html').href)
  url.search='view=boats'+(process.env.ONE_WIRE?'&wires=1':'')
  await page.goto(url.href)
@@ -21,7 +22,7 @@ try{
    await key('h')
    // A busy software renderer occasionally returns only the canvas clear colour.
    for(let attempt=0;attempt<5;attempt++){
-     const image=await page.screenshot({path:'output/outfit/'+name+'.png'})
+     const image=await page.screenshot({path:'output/outfit/'+(process.env.ORIGINAL?'original-':'')+name+'.png'})
      if(image.length>8000)break
      assert(attempt<4,'Empty render for '+name)
      await page.waitForTimeout(700)

@@ -3,14 +3,14 @@ from math import cos,sin,pi
 from fittings import Parts
 from skin import zone
 
-def frame(d,w,h,arch=False,divisions=1):
+def frame(d,w,h,arch=False,divisions=1,glazed=True):
     # Local y points outboard. The glazing sits behind the proud frame.
     r=w*.5
     shoulder=h-r if arch else h
     border=[(-r,0),(-r,shoulder)]
     if arch:border.extend([(-r*cos(i*pi/12),shoulder+r*sin(i*pi/12)) for i in range(1,12)])
     border.extend([(r,shoulder),(r,0)])
-    d.add('glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    if glazed:d.add('glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
     for a,b in zip(border,border[1:]):
         d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
     d.box('chalk',0,.055,-.049,w+.12,.151,.066,True)
