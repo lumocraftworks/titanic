@@ -74,7 +74,7 @@ export const views=[
  ['After Grand · restaurant approach',5.7,-135.43,aft,-.06,'B'],
  ['À la carte restaurant',-10.9,-153,1.12,-.10,'B'],
  ['Café Parisien',11,-153.5,0,-.13,'B'],
- ['Class division · port to promenade',-7.68,-156.74,aft,-.07,'C'],
+ ['Class division · port to promenade',-6.33,-159.18,-Math.PI/2,-.07,'C'],
  ['After Grand · foot of the C staircase',.36,-135.65,0,.135,'C']
 ]
 export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10']

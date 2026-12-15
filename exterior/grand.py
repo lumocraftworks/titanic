@@ -72,7 +72,7 @@ def halls(q,routes,area,solid,box,face):
             z=Z[level]
             top=level==levels[-1]
             bottom=level==levels[0]
-            h={'T':2.88,'A':Z['T']-z-.125,'B':Z['A']-z-.125,'d':3.2}.get(level,2.745)
+            h={'T':2.88,'A':Z['T']-z-.125,'B':Z['A']-z-.125,'d':Z['C']-z-.035}.get(level,2.705)
             width=({'T':7.65,'A':8.6,'B':8.06,'C':7.6,'d':7.6,'e':4.32} if fore else
                    {'A':9.05,'B':7.35,'C':6.7})[level]
             if level=='C':width=q.passenger['hallC'][0 if fore else 1]
@@ -154,8 +154,8 @@ def halls(q,routes,area,solid,box,face):
         if fore:
             from passage import openings
             for x in [-4.32,4.32]:
-                for u,v in openings(q,'e',x,start,end):solid('e',u,v,x-.046,x+.046,2.745)
-            solid('e',end,end+.092,-4.32,4.32,2.745)
+                for u,v in openings(q,'e',x,start,end):solid('e',u,v,x-.046,x+.046,Z['d']-Z['e']-.035)
+            solid('e',end,end+.092,-4.32,4.32,Z['d']-Z['e']-.035)
 
 def balustrade(d,point,x,w,rise,n,grip,cap):
     for i in range(n):

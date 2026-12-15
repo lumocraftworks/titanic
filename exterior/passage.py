@@ -57,7 +57,12 @@ def passage(q,routes,area,solid,box,face):
             for i in range(4):face('shell',mat,[A[i-1],A[i],B[i],B[i-1]])
     def corridor(a,b,l,r):
         area('E',a,b,l,r)
-        for h in [-.12,2.6232]:block('deck',l,r,a,b,h,.12)
+        block('deck',l,r,a,b,-.12,.12)
+        # The new D Deck floor carries the walking face here. Keep the
+        # passage ceiling below it to avoid coplanar surfaces at the sheer.
+        start,end=48,q.passenger['dining'][1]
+        for u,v,H in [(a,min(b,start),.12),(max(a,start),min(b,end),.074),(max(a,end),b,.12)]:
+            if v>u:block('deck',l,r,u,v,2.6232,H)
     def wall(a,b,l,r):
         if b-a<.0001 or r-l<.0001:return
         block('chalk',l,r,a,b,0,2.624)
@@ -138,7 +143,7 @@ def dining(q,routes,area,solid,box):
                 solid(level,u,v,X-.04,X+.04,2.59)
         def slab(i,j,u,v,h):
             box('shell','deck',(i+j)/2,(u+v)/2,h-.115,j-i,v-u,.115)
-        slab(l,r,fore,aft,z+2.7432)
+        slab(l,r,fore,aft,z+2.6972)
         slab(l,r,fore,a,z)
         slab(l,r,b,aft,z)
         slab(l,-width/2,a,b,z)
