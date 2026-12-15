@@ -51,3 +51,27 @@ The [MCNY chair record](https://collections.mcny.org/Collection/Deck-chair-24UAK
 ## Crane and roof machinery
 
 **A/B** [The Shipbuilder, fig. 129](https://www.encyclopedia-titanica.org/the-electrical-equipment.html) distinguishes the two motor sizes and duties. [Read, crane controls, figs. 1 and 2](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Crane-article.pdf) locates the machinery inside the base. The model shows its external interfaces. It omits the hidden drum, reduction gears and enclosed motors. Each left-hand platform has a direction controller, brake and hoist levers, pedal, release linkage, fuse box and switch. **C** The 1½ ton version uses the same arrangement scaled down. Cover dimensions, platform braces, terminal box, motor ribs, lower pipe flange studs and ventilator grille sections are approximate.
+
+## Shell registration
+
+**B** [Read profiles 1 and 2](https://titanic-cad-plans.website/titanic-plans/) provide an independent check on vertical joints. At the [08 registration](skin.md), straight strokes in the band between stations 70 and 120 m form irregular groups. The paired marks near s 88.2 and 88.9 m, for example, span about 0.7 m. Shared positions are rounded in `centralButts.courses`, ordered down from B Deck. The upper row uses paired edges. The next row is left blank where the readings are ambiguous. The longer pairs across the following two height bands continue through both. A single mark near s 86.98 m between the ash and coal levels appears only on the starboard reading. This is a candidate difference. A symbol interrupting a stroke on the other profile could give the same result.
+
+**C** The 10-frame trial stagger continues outside the sample and in the lower courses. Butt strap widths, seam section, rivet head sizes and exact head counts are estimates. No full expansion plate or image is included. See the [archive request](archive-request.md) for the next evidence needed. The [NMNI digitised inventory](https://cms.nationalmuseumsni.org/sites/default/files/2022-09/Digitised-Olympic-and-Titanic-Ship-Plans.pdf) identifies shared material and later Olympic alterations. Those revisions cannot independently establish the ship as fitted in April 1912. No new original yard offsets were obtained.
+
+## Detail levels and verification
+
+The common shell and six regional models carry the main surfaces, stair flights and chair frames. Six additional regional files supply small fittings and rivets. Three more files carry only funnel heads. An object’s world bounding box sets its distance to the camera. The renderer requests the optional file only for a requested region and a nearby object. The close geometry supplements the main model. Its absence does not block a walk.
+
+| Geometry | Fetch within | Show within | Hide beyond | Release beyond |
+| --- | ---: | ---: | ---: | ---: |
+| Fittings | 20 m, 17 m at reduced resolution | 16 m | 18 m | 24 m |
+| Shell and sash heads | Shared fitting file | 9 m | 11 m | Shared fitting file |
+| Funnel heads | 8 m | 6 m | 8 m | 11 m |
+
+A parent section leaving the active set also releases its optional files. The offline viewer includes every byte up front. Close detail can appear a little later on a slow connection. The visual study uses 8,516 shell and sash heads and 24,875 funnel heads. These counts describe generated geometry. They are not historical totals.
+
+After the [Blender rebuild](walkthrough.md), run `node viewer/check-routes.mjs --map`, `node viewer/check-09.mjs`, `node viewer/register.mjs` and `npm test`. The new checks measure blade tip radii and separation, cut through the forecastle slab with test rays, measure the recess floor, compare every optional mesh with its streaming box, and verify that chair positions block walking while leaving the promenade clear. A metre grid narrows each vertical ray test to triangles crossing the corresponding horizontal cell in all 16 assets. It retains the original 1.82 m origin and 2.13 m ray length. Path samples do not prove universal clearance or historical permission to enter.
+
+## Outstanding evidence
+
+Priorities for a further pass are original body offsets and counter sections, blade sections and shaft centres, as-fitted gangway and plate schedules, detailed steering connections, actual side hawse passages, a sharp photograph of the breakwater crossing, and the 401 stowage and rigging returns. The inspection arrangement leaves boat covers off. Loose equipment, furniture counts and positions remain provisional. The rear rooms, machinery interiors and enclosed spaces elsewhere on the ship are outside this exterior study.

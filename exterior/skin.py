@@ -30,6 +30,20 @@ class Skin:
         self.patch(side,name,m,[pt for row in rows for pt in row],
             [(i,i+1,i+1+n,i+n) for i in range((len(rows)-1)*n) if i%n<n-1],section)
 
+def joints(q,side,j):
+    # Replace the trial spacing only where both profiles give useful readings.
+    l,r=q.centralButts['limits']
+    rows=q.centralButts['courses']
+    if j<len(rows):
+        for s in rows[j]:yield s
+        if side==1 and j==6:yield 86.98
+    step=q.plateFrames*.9144
+    s=q.frameZero+((j*3)%q.plateFrames)*.9144
+    while s>-34:s-=step
+    while s<225:
+        if j>=len(rows) or s<l-1 or s>r+1:yield s
+        s+=step
+
 def plating(q,hull):
     # Height below local B. Measured near midships with narrowing toward the ends.
     # Use the original loft as the inside course. Only the exposed lip is built.
@@ -52,19 +66,18 @@ def plating(q,hull):
                 hull.strip(sign,'Seams',mat,[row(a+(b-a)*i/n) for i in range(n+1)],zone((a+b)/2))
                 a=b
             previous=q.strakes[j-1] if j else 0
-            # Trial stagger, never carry the same joint through adjacent courses.
-            length=q.plateFrames*.9144
-            a=q.frameZero+((j*3)%q.plateFrames)*.9144
-            while a> -34:a-=length
-            while a<end:
-                if a>(15.4 if previous<3 else -34):
-                    lo,hi=seam(a),hull.sheer(a)-previous
+            for a in joints(q,sign,j):
+                if not (15.4 if previous<3 else -34)<a<end:continue
+                lo,hi=seam(a),hull.sheer(a)-(previous or .19)
+                # Upper strap margins visible across adjoining courses.
+                l,r=q.centralButts['limits']
+                span=.346 if l<=a<=r and j in (0,2,3) else 0
+                for delta in ([-span,span] if span else [0]):
                     def butt(t):
                         h=lo+(hi-lo)*t
-                        return [(a+u,h,d) for u,d in [(-.015,-.002),(0,q.lap),(.038,.014),(.062,0)]]
+                        return [(a+delta+u,h,d) for u,d in [(-.015,-.002),(0,q.lap),(.038,.014),(.062,0)]]
                     hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'hull',
                                [butt(i/4) for i in range(5)],zone(a))
-                a+=length
 
 def openings(skin,register):
     """Closed exterior reveals. Coordinates follow the shell, including below C."""
@@ -137,12 +150,13 @@ def fasteners(q,skin,register):
             s=16+i*pitch
             for h in [-.19,-q.strakes[0]-.14]:shell_head(s,h)
         # Each vertical pair terminates at the next course. Match plating stagger.
-        for j,(top,bottom) in enumerate(zip([0]+q.strakes[:3],q.strakes[:4])):
-            for frame in range(-10*q.plateFrames+j*3,101,q.plateFrames):
-                s=q.frameZero+frame*.9144
+        for j,(top,bottom) in enumerate(zip([.19]+q.strakes[:3],q.strakes[:4])):
+            for s in joints(q,sign,j):
                 if not 16<s<182:continue
                 for i in range(int((bottom-top-.15)/pitch)+1):
-                    for shift in [-.066,.085]:
+                    l,u=q.centralButts['limits']
+                    shifts=[-.263,-.086,.086,.263] if l<=s<=u and j in (0,2,3) else [-.066,.085]
+                    for shift in shifts:
                         shell_head(s+shift,-top-.08-i*pitch)
         for s in screen_stations():
             for j in [-1,1]:

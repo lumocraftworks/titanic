@@ -5,26 +5,27 @@ from skin import zone
 
 def chair(d,folded):
     # Local X along the deck, Y outboard. MCNY envelope in inches.
+    frame=Parts(d.batches,'ChairFrames',d.section,d.origin,d.axis[:2])
     w,L,H=[n*.0254 for n in (22.5,54,37.75)]
     for j in [-1,1]:
         x=j*(w/2-.024)
         for a,b in [((.04,H-.025),(.315,.325)),((.315,.325),(.762,.39)),
                     ((.162,.01),(.68,.594)),((.786,.012),(.243,.55)),
                     ((.206,.555),(.731,.594))]:
-            d.girder('deck',(x,*a),(x,*b),.039,.046,True)
+            frame.girder('deck',(x,*a),(x,*b),.039,.046,True)
         d.rod('buff',(x-j*.02,.481,.347),(j*w/2,.481,.347),.027,True,8)
     for i in range(9):
         x=(i-4)*.053
         d.girder('deck',(x,.056,H-.044),(x,.307,.352),.042,.021,True)
     for y,z in [(.035,H-.024),(.283,.408),(.749,.383),(.708,.099)]:
-        d.box('deck',0,y,z-.024,w-.026,.04,.048,True)
+        frame.box('deck',0,y,z-.024,w-.026,.04,.048,True)
     for i in range(7):
         d.box('deck',0,.345+i*.062,.315+i*.009,w-.068,.053,.023,True)
     # Hinged footrest tucked down against the front rail or extended.
     def foot(t):
         return (.77+.074*t,.387-.34*t) if folded else (.77+(L-.794)*t,.387-.145*t)
     for j in [-1,1]:
-        d.girder('deck',(j*.229,*foot(0)),(j*.229,*foot(1)),.035,.042,True)
+        frame.girder('deck',(j*.229,*foot(0)),(j*.229,*foot(1)),.035,.042,True)
     for i in range(7):
         y,h=foot((i+.5)/7)
         d.box('deck',0,y,h,.446,.026 if folded else .058,.032,True)
