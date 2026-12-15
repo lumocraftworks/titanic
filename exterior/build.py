@@ -35,13 +35,13 @@ def export(name,objects):
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',
         use_selection=True,export_apply=True,export_yup=True,export_texcoords=False)
-# Keep the two accurate deck surfaces and the vertical break in the common shell.
+# Keep the two accurate deck surfaces in the common shell.
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
     n=ob.name
-    if ob.type!='MESH' or n.startswith(('Stair','Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
+    if ob.type!='MESH' or n.startswith(('Break','Stair','Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
         bpy.data.objects.remove(ob,do_unlink=True)
-    elif n in ('B.Forecastle','C.Well','Break'): base.append(ob)
+    elif n in ('B.Forecastle','C.Well'): base.append(ob)
     elif n.startswith(('C.','Stair','Break.')): well.append(ob)
     else: bow.append(ob)
 # Remove the earlier local rise and apply the ship-wide curve to the bow.
@@ -62,7 +62,8 @@ batches={}
 def face(section,mat,points):
     v,f=batches.setdefault((section,mat),([],[]))
     f.append(tuple(range(len(v),len(v)+len(points))))
-    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+10)/5))) for x,s,z in points)
+    # Carry full sheer and crown through the D landings and their slab undersides.
+    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+10)/3.8))) for x,s,z in points)
 def box(sec,m,x,s,z,w,l,h):
     if w>4 and m=='deck':
         n=math.ceil(w/3)
@@ -192,6 +193,8 @@ from bridge import instruments
 instruments(batches,routes,deck_z)
 from structure import structure
 structure(q,batches,deck_z,routes,fore)
+from wellstairs import trim
+trim(q,batches,deck_z)
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
     rz=24.5*.3048/2;rx=19*.3048/2

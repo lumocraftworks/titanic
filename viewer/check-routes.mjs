@@ -23,6 +23,18 @@ function trace(path,level){
 }
 roundTrip([[4.35,222.65,"P"],[4.35,218.47,"D"],[0,218.47,"D"],[-4.35,218.47,"D"]])
 function foredeck(side){return [[-.65,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[0,-19,"W"],[side*5.25,-19,"W"],[side*5.25,-13,"W"],[side*8.9,-6.45,"W"],[side*10.42,-5,"W"],[side*10.42,-3,"W"],[side*p.stair_offset,-3,"W"],[side*p.stair_offset,5,"W"]]}
+for(const [end,spec] of Object.entries(q.wellStairs)){
+ const fore=end==='fore',high=fore?'L':'C',low=fore?'U':'V'
+ const [s,top,bottom]=spec.stations
+ const dir=fore?-1:1
+ for(const [center,n] of spec.banks)for(let i=0;i<n;i++){
+   const x=center+(i-(n-1)/2)*(spec.width+.055)
+   const entry=Math.sign(x)*spec.doorX
+   roundTrip([[entry,s-dir*2.9,fore?'W':'C'],[entry,top-dir*.84,high],
+     [x,top-dir*.84,high],[x,bottom+dir*.75,low]])
+ }
+}
+roundTrip([[-3.54,196,'C'],[-3.54,202,'C'],[3.54,202,'C'],[3.54,196,'C']])
 for(const [name,lo,hi,center,u,v,width,cross] of nav.stairs)for(const offset of [0,-.12,.12]){
  const x=center+offset
  const d=Math.sign(v-u)*.32

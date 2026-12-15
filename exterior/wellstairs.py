@@ -1,0 +1,89 @@
+"""Third-class entrances at the two well breaks. See docs/sprint11.md."""
+from joinery import door
+from fittings import Parts
+
+def entrances(q,routes,box,width):
+    # C is a single height, but L distinguishes the enclosed C space from
+    # the walkable forecastle directly above it. U and V are D landings.
+    levels=q.levels
+    for end,low,high in [('fore','U','L'),('aft','V','C')]:
+        spec=q.wellStairs[end]
+        s,step,foot,limit=spec['stations']
+        d=1 if foot>step else -1
+        z=levels[high]
+        floor=levels[low]
+        half=spec['doorWidth']/2
+        doorX=spec['doorX']
+        gaps=[(-doorX-half,-doorX+half),(doorX-half,doorX+half)]
+        def panel(a,b):
+            n=max(1,round((b-a)/2))
+            for i in range(n):
+                w=(b-a)/n
+                box('shell','chalk',a+w*(i+.5),s,z-.045,w,.092,-z+.045)
+            routes['obstacles'].append([high,s-.046,s+.046,a,b])
+        left=-width(s)
+        for a,b in gaps:
+            panel(left,a)
+            box('shell','chalk',(a+b)/2,s,z+2.08,b-a,.092,-z-2.08)
+            left=b
+        panel(left,width(s))
+        for center,count in spec['banks']:
+            tread=spec['width']
+            pitch=tread+.055
+            span=(count-1)*pitch+tread
+            l,r=center-spec['room']/2,center+spec['room']/2
+            def slab(level,a,b,X,Y):
+                if Y>X:
+                    box('shell','deck',(X+Y)/2,(a+b)/2,levels[level]-.11,Y-X,abs(a-b),.11)
+            routes['areas'].append([high,*sorted([s,step]),l+.27,r-.27])
+            routes['areas'].append([low,*sorted([foot,limit-.3*d]),l+.27,r-.27])
+            slab(low,s,limit,l,r)
+            slab(high,s,step,l,r)
+            slab(high,step,foot,l,center-span/2)
+            slab(high,step,foot,center+span/2,r)
+            slab(high,foot,limit, l,r)
+            for i in range(count):
+                x=center+(i-(count-1)/2)*pitch
+                routes['stairs'].append(['Fore third' if d<0 else 'Aft third',low,high,x,foot,step,tread])
+                if i:
+                    slab(high,step,foot,x-tread/2-.055,x-tread/2)
+            for x in [l,r]:
+                box('shell','chalk',x,(s+limit)/2,floor,.09,abs(limit-s),-floor)
+            box('shell','chalk',center,limit,floor,r-l,.096,-floor)
+            box('shell','chalk',center,s,floor,r-l,.096,z-floor)
+            # The model ends at the foot landing. No invented onward exit.
+            for x in [center-span/2,center+span/2]:
+                for h in [.5,1.0]:
+                    box('shell','iron',x,(step+foot)/2,z+h,.045,abs(foot-step),.043)
+                for u in [foot,(step+foot)/2]:
+                    box('shell','iron',x,u,z,.055,.055,1.02)
+            for h in [.5,1.0]:
+                box('shell','iron',center,foot,z+h,span,.045,.043)
+
+def trim(q,batches,deck):
+    for name,region in [('fore','well'),('aft','stern')]:
+        spec=q.wellStairs[name]
+        s,step,foot,limit=spec['stations']
+        w=spec['doorWidth']
+        direction=1 if name=='aft' else -1
+        for side in [-1,1]:
+            x=side*spec['doorX']
+            d=Parts(batches,'Entrance',region,(x,s,deck(x,s,'C')),(direction,0))
+            for j in [-1,1]:
+                d.box('chalk',j*(w/2+.012),0,0,.072,.184,2.1,True)
+                d.box('deck',j*(w/2+.042),.082,0,.074,.045,2.1,True)
+            d.box('iron',0,0,0,w+.135,.21,.047,True)
+            d.box('chalk',0,0,2.049,w+.17,.181,.082,True)
+            # Park the leaf against the outer side of the entrance.
+            j=side*direction
+            d.box('deck',j*(w/2+.032),-w/2,.046,.063,w,1.997,True)
+            for h in [.13,.91,1.94]:
+                d.box('deck',j*w/2,-w/2,h,.046,w-.08,.079,True)
+            for h in [.25,1.04,1.77]:
+                d.rod('iron',(j*w/2,-.083,h),(j*w/2,-.083,h+.123),.022,True)
+            d.rod('iron',(j*w/2,.12-w,1),(j*(w/2-.081),.12-w,1),.021,True)
+            d.rod('iron',(j*(w/2-.081),.12-w,1),(j*(w/2-.081),.26-w,1),.016,True)
+            if name=='aft':
+                # Side doors off the main entrance remain closed.
+                door(Parts(batches,'ThirdSide',region,(side*4.35,201.14,deck(4.35,201.14,'C')),(0,-side)),.84,2.04)
+    door(Parts(batches,'LampRoom','well',(-7.99,0,deck(-7.99,0,'C')),(-1,0)),.83,2.02)

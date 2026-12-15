@@ -4,14 +4,14 @@ import {clear,nav,p,q} from './walk.js'
 // Same horizontal scale throughout. Gaps between panels separate overlapping levels.
 export function drawRoutes(traces){
  const panels=[
-   ['W','Forecastle and forward well',-38.1,15.24],
+   ['WLU','Forecastle and forward well',-38.1,15.24],
    ['B','B Deck · forward and aft',15.24,183.3],
    ['A','A Deck · promenade',19,187.16],
    ['T','Boat Deck · bridge and officers’ walk',19.8,169.6],
    ['FRSQ','Officers’ roof, raised roofs and compass platform',23,165],
-   ['CPD','After well, poop and docking bridge',157,231],
+   ['CPDV','After well, poop and docking bridge',157,231],
  ]
- const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1790" width="1700" height="1790">
+ const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1880" width="1700" height="1880">
  <style>text{font-family:system-ui,sans-serif;fill:#16334b} .h{font-size:20px;font-weight:600} .b{font-size:15px} .n{font-size:12px;fill:white;font-weight:700;text-anchor:middle}</style>
  <rect width="100%" height="100%" fill="#f7f5ee"/>
  <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 11</text>
@@ -62,9 +62,9 @@ export function drawRoutes(traces){
  svg.push('<text class="h" x="55" y="1404">Connections   /   S starboard, P port, CL centreline</text>')
  stairs.forEach(([name,l,h,s,x],i)=>{
    const side=Math.abs(x)<.01?'CL':x>0?'S':'P'
-   svg.push(`<text class="b" x="${55+410*Math.floor(i/9)}" y="${1439+29*(i%9)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
+   svg.push(`<text class="b" x="${55+410*Math.floor(i/11)}" y="${1439+29*(i%11)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
  })
- svg.push('<text class="b" x="55" y="1714">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K intermediate landings (listed only)</text>',
- '<text class="b" x="55" y="1744">Overlapping roof and stern paths share a panel. The model admits crew access. Historical passenger permissions and enclosed spaces are outside this map.</text></svg>')
+ svg.push('<text class="b" x="55" y="1780">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V D landings</text>',
+ '<text class="b" x="55" y="1810">Overlapping roof and stern paths share a panel. The model admits crew access. Historical passenger permissions and enclosed spaces are outside this map.</text></svg>')
  writeFileSync('docs/views/routes11.svg',svg.join('\n'))
 }

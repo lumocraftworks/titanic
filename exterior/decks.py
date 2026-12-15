@@ -23,8 +23,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     solid('B',154.6,157.8,-8.82,8.82,2.7432)
     solid('B',164.6,175.9,-8.86,8.86,2.7432)
     entrance(q,routes,area,solid,box,face,width)
-    for u in [15.24,198.96]:
-        box('shell','chalk',0,u,-2.86,2*width(u),.085,2.86)
+    box('shell','chalk',0,15.24,-2.86,2*width(15.24),.085,2.86)
+    from wellstairs import entrances
+    entrances(q,routes,box,width)
     for name,lo,hi,x,start,end,w in q.flights:
         for X in ([x,-x] if name in ('Officers · lower','Officers · upper','Midships','Aft promenade','Poop') else [x]):
             routes['stairs'].append([name,lo,hi,X,start,end,w])
