@@ -1,46 +1,71 @@
 # Titanic 1912
 
-An open-source, first-person reconstruction of RMS Titanic in her completed 1912 configuration. The goal is to open a webpage at seated eye height near the bow, stand up, and explore the ship at human scale. The full reconstruction includes passenger cabins and public rooms, crew and service areas, machinery spaces, holds, and spaces documented for inspection. The ship is the subject. The first release can use neutral daylight and an open horizon.
+Titanic 1912 is an open-source, full-scale reconstruction of RMS Titanic as she entered service in April 1912. Walk the ship in a browser, sit down to see what a passenger could see, or follow a steward’s route from the kitchen to the dining room.
 
-Use the **sun button** or **Shift+F** for [inspection lighting](docs/inspection.md). See the [Sprint 22 walk and review images](docs/sprint22.md) for the B Deck restaurant and café.
+| [Port bow](docs/form.md) | [Café Parisien · B Deck](docs/sprint22.md) | [Second-class library · C Deck](docs/sprint23.md) |
+| --- | --- | --- |
+| ![The hull and superstructure viewed from the port bow](docs/views/review16/PortBow.png) | ![Standing beside the café windows](docs/views/review22/R8-standing.png) | ![Standing in the second-class library](docs/views/review23/P3-standing.png) |
 
-The viewer starts at **6×**. Tap Speed to switch to 1×, 3× or 6×. Walk toward the top of a crew ladder to descend. Use E or tap Climb to go up. The two-way manual control still works. Search **Viewpoints** with Cmd K or Ctrl K. Try P3 for the library or P4 for the dining saloon. See the [second-class walkthrough](docs/sprint23.md) and [feedback inbox guide](docs/community-feedback.md).
+**The ship is a work in progress.** You can explore the exterior from bow to stern, both Grand Staircases, the second-class stairs and selected passenger and crew spaces. Our goal is to account for every space and how people reached it. We’re concentrating on dimensions, sightlines and connections between decks before textures and finished lighting.
 
-## First milestone
+[Run the viewer](#run-the-viewer) · [Help reconstruct the ship](#help-reconstruct-the-ship) · [Browse the evidence](docs/sources.md)
 
-Build the forecastle and one documented route from the opening viewpoint to an adjacent space. Start by establishing the ship's shared reference geometry from the plans, so this section fits when the next deck and compartment arrive. Once the dimensions and passage route have been reviewed, finish a small set of benchmark materials and fittings at walking distance.
+## Take a first walk
 
-The milestone is complete when a visitor can start at seated eye height, stand, and walk the route in a browser. The review covers drawing overlays, close-up materials, lighting, collision, transitions, and the evidence for the modeled details.
+Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. The links below include plans and review images you can explore without installing anything.
 
-## Project files
+| Start | Walk |
+| --- | --- |
+| **P3** · [Second-class library](docs/sprint23.md) | Walk aft to the after staircase. Descend on the starboard side, turn at the half landing and continue down on port. Walk forward through the D Deck dining saloon to the other staircase. |
+| **R6** · [B Deck reception](docs/sprint22.md) | Enter the À la Carte Restaurant, turn to starboard at the sliding screen, then follow the windows back to reception. Try **R11** to approach the restaurant through the pantry instead. |
+| **R2** · [D Deck reception](docs/sprint19.md) | Climb the forward Grand Staircase and explore the [A Deck public rooms](docs/sprint20.md). Look for the [projecting windows](docs/sprint21.md) at **A14**. |
+| **0** · [Whole ship](docs/form.md) | Inspect the profile and underwater hull, then search for an exterior detail such as the propellers. |
 
-- [Source register and first research tasks](docs/sources.md)
-- [Contribution workflow](CONTRIBUTING.md)
-- [Modeling, materials, and browser standards](docs/asset-standards.md)
-- [MIT license](LICENSE) for original project code, models, textures, and documentation. External reference material carries the terms recorded for that item.
+Use **WASD** to walk and drag to look around, or use the touch controls. **Space** switches between sitting and standing. **Speed** starts at 6×. Try 1× for close inspection. Walk toward the top of a ladder to descend and use **E** or **Climb** to go up. The sun button or **Shift+F** toggles [inspection lighting](docs/inspection.md).
 
-## Toolchain
+### What’s mapped and what’s walkable?
 
-Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2.0 binary files (GLB) for Three.js and WebGL 2. Blender's Python interface will support repeatable exports and validation. [Blender command-line documentation](https://docs.blender.org/manual/en/latest/advanced/command_line/index.html), [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **624 volumes** and the [access register](docs/spaces/access.csv) places **1,328 markers** across 1,011 links as of [Sprint 23](docs/sprint23.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
-The viewer streams nearby exterior geometry by section as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
+## Help reconstruct the ship
 
-[Study 21](docs/sprint21.md) corrects the after rooms on A Deck. Use A11 for the fireside settee, A12 for the bar, or A14 for the projecting windows. See the [revised route plan](docs/views/review21/plan.svg).
+**You can contribute without using Blender.** A source that settles the position of one doorway or a report of a blocked stair can change how an entire route fits together.
 
-[Study 20](docs/sprint20.md) opens the A Deck public rooms. Start at A1 on the forward Grand, A4 in the lounge or A8 in the smoking room. The [route plan](docs/views/review20/plan.svg) shows the change from starboard to port.
+- **Research a detail.** Can you place the doors on either side of the [second-class library bookcase](docs/plan-23.svg)? The current positions are inferred. Share the ship, date, archive reference, page or figure and the feature you used to align it. Link to scans when redistribution rights are uncertain.
+- **Test a walk.** Try the same doorway in both directions. In a [GitHub issue](https://github.com/lumocraftworks/titanic/issues), include the start code, direction, device, speed and what you expected to happen. A screenshot helps. **Comment** or **Enter** captures the ship view and camera position for the server running your viewer. On a local build, reports stay on your machine. [How feedback is stored and shared](docs/community-feedback.md).
+- **Model a connection.** The [second-class service lobby](docs/sprint23.md) ends before the pantry and scullery. Compare the plans with the adjacent spaces, document uncertain measurements and keep them adjustable in the [model controls](exterior/controls.json). Include the editable source, seated and standing views and a walk through the changed opening.
+- **Improve the viewer.** Test [section loading](viewer/sections.js) on a phone. Record the device, browser, route and whether a pause happens on the first crossing or every time. The [transition study](docs/sprint23.md#streaming-check) gives a baseline.
 
-Try [Study 19](docs/sprint19.md) to walk between the Grand Staircases. Start at R2 in D Deck reception, R4 in the C Deck alley or R8 in Café Parisien.
+### How we judge historical accuracy
 
-Open **Viewpoints → Explore deck plans and access** for the [Study 18 register](docs/sprint18.md), or inspect the [room schedule](docs/spaces/spaces.csv) and [access points](docs/spaces/access.csv).
+Start with the [source register](docs/sources.md). Distinguish evidence for Titanic as fitted from design drawings, later revisions and comparisons with Olympic or Britannic. Explain which dimensions come from a source, which you inferred and what evidence could change the model.
 
-Review [study 17, promenade comparisons and local viewer comments](docs/sprint17.md). Choose **Comment** in the viewer or press **Enter** to save an observation with the camera position and ship view.
+For example, the [second-class dining saloon study](docs/sprint23.md#what-the-evidence-supports) compares a 70-foot inquiry measurement with a 71-foot published account. The model uses approximately 70 feet between wall centres. The clear distance depends on the lining thickness, which remains uncertain. Walking the room successfully verifies clearance. It can’t resolve that historical question.
 
-Start with [study 16 on crew access, bridge wings, verandahs and deck fittings](docs/sprint16.md). [Compare twelve views](docs/views/review16/index.html) or [follow 106 mapped connections](docs/views/routes16.svg). See [study 15 on E Deck access and the third-class dining rooms](docs/sprint15.md) and its [102 mapped connections](docs/views/routes15.svg). See [study 14 on promenade fittings and the rounded staircases](docs/sprint14.md), the [interactive comparison](docs/views/promenade14.html) and the [route map](docs/views/routes14.svg). See [study 13 on the promenade and stairs down to G Deck](docs/sprint13.md) and the [98 mapped connections](docs/views/routes13.svg). See [study 12 on the private promenades, D and E routes and winches](docs/sprint12.md) and the [54 mapped connections](docs/views/routes12.svg). Earlier studies cover [well entrances and cargo hatches](docs/sprint11.md) and [exterior stairs and ladders](docs/sprint10.md).
+Read the [contribution guide](CONTRIBUTING.md) and [asset standards](docs/asset-standards.md) before submitting changes. For exterior work, see the studies of the [hull](docs/form.md), [shell openings](docs/skin.md), [boats and davits](docs/outfit.md), [cargo gear and pipework](docs/fittings.md), [promenades](docs/sprint17.md) and [crew access](docs/sprint16.md).
 
-See [shell openings, exterior joinery, bridge and lettering](docs/skin.md), [forecastle, stern, roof equipment and spars](docs/foredeck.md), [boats, davits, ventilation, guard rails, anchor gear and funnels](docs/outfit.md) and [cargo handling and exposed pipework](docs/fittings.md) for the evidence and inspection views.
+## Run the viewer
 
-The [raised decks and aft entrance study](docs/raised-decks.md) adds walkable roofs, the compass platform, transverse stairs and the second aft entrance. Use **Viewpoints** to try the individual routes.
+Use Blender 4.5 LTS, a recent Node.js with npm (tested on 25.9.0) and a WebGL 2 browser. Run these commands from the repository root. On macOS, substitute `/Applications/Blender.app/Contents/MacOS/Blender` for `blender` if it isn’t on your PATH.
 
-The [hull and silhouette study](docs/form.md) compares the three sisters and records the limits of the hull estimates. Press **0**, then **Profile** and **Dry dock**, to inspect the whole hull.
+**Before rebuilding**, save any manual changes to `exterior/Outfit.blend` elsewhere. The Blender script regenerates that tracked scene and exports the geometry and route data needed by the viewer.
 
-The [first-person exterior study](docs/walkthrough.md) extends from bow to stern. Open the [Blender scene](exterior/Outfit.blend) or follow the walkthrough build instructions. See the [full-ship control measurements](docs/exterior.md) and [forecastle registration](docs/forecastle.md) before adopting any geometry. The [route register](docs/routes.md) explains the 1912 stair evidence, revised deck heights and remaining geometry estimates.
+```sh
+npm ci
+blender -b blockout/forecastle.blend --python-exit-code 1 -P exterior/build.py
+npm run build
+npm start
+```
+
+Open [the bow](http://127.0.0.1:4176/) or [the library](http://127.0.0.1:4176/?start=P3). The Three.js viewer loads nearby sections as you move. The build also produces a standalone ship viewer at `dist/form/Exterior.html` and a separate deck atlas at `dist/form/Plan.html`.
+
+After changing [geometry](exterior/build.py), repeat the Blender export and viewer build. For [viewer](viewer/) edits alone, rerun `npm run build` and refresh the page. The build validates the GLB files. Run the following checks for the second-class rooms and shipwide routes.
+
+```sh
+node viewer/check-23.mjs
+node viewer/check-routes.mjs
+```
+
+## License
+
+The [MIT license](LICENSE) covers original project code, models and documentation. External references retain their own terms. See the [source register](docs/sources.md) for provenance.
