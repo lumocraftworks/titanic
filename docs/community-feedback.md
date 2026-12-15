@@ -26,4 +26,6 @@ Use a dedicated private volume with quotas, backup and an agreed deletion schedu
 
 ## Review and triage
 
+Run `node viewer/inbox-review.mjs` to refresh the private review.html in the inbox. Open it locally to filter by location, text or receipt. It is a snapshot, so regenerate it after new submissions or deletions. Keep it out of published files.
+
 Locate the JSON by receipt ID in the private inbox. Inspect its matching JPEG and text. Recreate a trusted report with `node viewer/review-17.mjs --note observations/FILE.json` on the review machine. Group duplicates by deck, view and affected feature. Verify against sources and compare a fresh capture after a fix. Keep any public issue separate from the private record and remove personal data first. A public deployment, automated issue creation and notifications are not enabled.
