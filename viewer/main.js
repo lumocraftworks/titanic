@@ -131,6 +131,10 @@ async function init(){
  let browne=false,gallery=false,study
  // Camera and aim point in browser world space. Last column is vertical field of view.
  const photos={
+   Screen:[-11.9,floor(-11.9,-34,'A')+1.6,34,-11.1,floor(-11.1,-42,'A')+1.38,42,61],
+   Cradles:[-8.9,floor(-8.9,-39,'T')+1.14,39,-11.2,floor(-11.2,-42,'T')+.74,42,61],
+   Collapsible:[8.8,floor(8.8,-28.4,'T')+1.14,28.4,11.93,floor(11.93,-30.89,'T')+.44,30.89,61],
+   AftHall:[11.85,floor(11.85,-127.32,'A')+1.54,127.32,8.4,floor(8.4,-130.5,'A')+1.4,130.5,61],
    AftCourt:[2.82,floor(2.82,-177.1,'A')+1.5,177.1,2.18,floor(2,-164.6,'A')+1.95,164.6,38],
    Spedden:[-5.44,floor(-5.44,-166.5,'A')+1.38,166.5,3.8,floor(2,-166,'A')+1.04,166,42],
    Gym:[11.99262,5.34729,79.9538,9.76086,5.10525,70.20903,46.73041],
@@ -331,7 +335,7 @@ async function init(){
    thumb.width=Math.round(canvas.width*ratio);thumb.height=Math.round(canvas.height*ratio)
    thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height)
    return {zone:$('zone').textContent,mode:overview?'orbit':'walk',study:overview?study:null,
-     walk:overview?null:{...pos,standing},yaw,pitch,position:cam.position.toArray(),
+     walk:overview?null:{...pos,standing},sea:sea.visible,figures:people.visible,yaw,pitch,position:cam.position.toArray(),
      rotation:cam.quaternion.toArray(),projection:cam.projectionMatrix.toArray(),
      viewport:[canvas.width,canvas.height],image:thumb.toDataURL('image/jpeg',.78)}
  })
@@ -378,7 +382,7 @@ async function init(){
    if(dialog()){keys.clear();touch.reset()}
    look((held('ArrowRight')-held('ArrowLeft'))*dt*1.6,(held('ArrowDown')-held('ArrowUp'))*dt*1.1)
    const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
-   const detail=overview&&!departure&&focus!==96
+   const detail=overview&&!departure&&(focus!==96||!!photos[study])
    const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'

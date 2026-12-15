@@ -95,3 +95,31 @@ for(const [kind,x,stations] of [['Cabin',8.6,[51.6,53.43,54.35,56.18]],['Saloon'
  }
 }
 console.log(panes,'Grand Staircase panes clear the exterior walls')
+// Cross the forward streaming seam in compact mode. The pull on each
+// side of the seam must still be ray-pickable at both eye heights.
+const {Scene}=await import('three')
+const {stream}=await import('./stream.js')
+const {assets}=await import('./sections.js')
+globalThis.window={bundled:Object.fromEntries(assets.map(k=>[k,readFileSync('dist/form/'+k+'.glb','base64')]))}
+const world=new Scene()
+const manager=await stream(world,{shadowMap:{}})
+for(const s of [64.9,65.1])for(const sign of [-1,1])for(const h of [1.12,1.68]){
+ const eye=new Vector3(sign*11.9,floor(11.9,-s,'A')+h,s)
+ for(let i=0;i<100;i++){
+   if(manager.update(s,false,true,eye)&&!manager.pending.size)break
+   await new Promise(resolve=>setTimeout(resolve,20))
+ }
+ manager.closeDetail(eye)
+ for(const [file,i] of [['fine-bridge',11],['fine-amidships',12]]){
+   const t=48.87+1.3716*i
+   const p=new Vector3(sign*12.77,floor(13.12,-t,'A')+1.052,t+.32)
+   const ray=new Raycaster(p,new Vector3(sign,0,0),0,.28)
+   const live=manager.live.get(file).userData.close.filter(o=>o.visible&&!o.isInstancedMesh)
+   assert(ray.intersectObjects(live).length,file+' at '+s)
+ }
+}
+manager.update(96,true,true)
+assert.equal(manager.live.size,0)
+assert(world.getObjectByName('shell'))
+delete globalThis.window
+console.log('Compact mode keeps both sets of pulls visible across 65 m, then releases local geometry')
