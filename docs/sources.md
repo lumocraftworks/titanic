@@ -86,3 +86,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Exterior routes and deck fittings
 
 [Study 10](sprint10.md) indexes the photographic comparisons, lift gate testimony, frame 26 opening, aft C lights, expansion joints, anchor cable and stern frame evidence. The [updated map](views/routes10.svg) includes the fore roof and covered promenades.
+
+## Well entrances and cargo openings
+
+[Study 11](sprint11.md) records how Court Exhibit 14, the inquiry accommodation report and a comparative D Deck drawing constrain the library stair and both third-class entrances. It also indexes the hatch dimensions and fittings from Bob Read’s study, including the paired No. 4 openings.

@@ -4,6 +4,10 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 
 | Control | Action |
 | --- | --- |
+| [ | Forward well, facing the doorway to D Deck (`?start=%5B`) |
+| ] | Inside the poop, facing the descent to D Deck (`?start=%5D`) |
+| , | After well, approaching the starboard entrance (`?start=,`) |
+| . | Library stair, C Deck to B Deck (`?start=.`) |
 | =, E | Officers’ roof ladder, climb up or down (`?start=%3D`) |
 | / | Second-class covered promenade, C Deck (`?start=%2F`) |
 | Q | Wheelhouse behind the main wheel (`?start=q`) |
@@ -24,13 +28,17 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | 0 | Whole ship. Swipe the row of views on touch devices. Choose PortBow, Rudder, Gates, ShelterC, Couplings, Chains, Treads, Ladder, Joint or Roof for [study 10](sprint10.md). Choose Departure, Screws, Recess, Controller, Oars, Aerial, Shrouds, Bands, Bearings, Wheelhouse or Chairs for [study 09](sprint09.md). Choose Wings, Shelter, Passage, Sashes, Plating, Rivets, Gangways, Coal, BowName or Liverpool for [study 08](skin.md). Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
 
-On touch devices use **Viewpoints** for the officers’ roof ladder, C Deck covered promenade, wheelhouse and port promenade. To approach the bridge from 6, turn toward the bow and walk to the gap behind the wing bulwark. Turn inboard, then forward around the end of the barrier. See the [route map](views/routes10.svg).
+On touch devices use **Viewpoints** for the officers’ roof ladder, C Deck covered promenade, wheelhouse and port promenade. To approach the bridge from 6, turn toward the bow and walk to the gap behind the wing bulwark. Turn inboard, then forward around the end of the barrier. See the [route map](views/routes11.svg).
 
 ## Touch controls
 
 On a phone or tablet, drag the lower-left thumbstick to walk. Push farther to move faster and release to stop. Tap **Speed** beside the sit/stand button to cycle through 1×, 3× and 6×. Hold Shift on a keyboard for a temporary 6× boost. Stairs are capped at twice their normal pace. Swipe elsewhere to look around, even while walking. Tap **Viewpoints** and choose **Starboard stairs** to try walking straight down to the forward well. At a vertical ladder tap **Climb**. In **Whole ship**, drag to orbit and pinch to zoom. Tap **Back aboard** to return to the bow.
 
 Run `node viewer/test-touch.mjs` for Chromium touch emulation or append the LAN URL to test the served build.
+
+## Well decks and library stair
+
+Choose **Viewpoints** then **Forward well · down to D** or **Under poop · down to D** and walk straight ahead. Turn back at the D landing. From **Library stair · C to B**, go up, turn left across the landing and left again for the second flight. For cargo gear, use **Whole ship** and choose **Hatch1**, **Bunker**, **Stores** or **Hatch6**. The [illustrated walks](sprint11.md) and [map](views/routes11.svg) cover both ends.
 
 ## New upper and aft routes
 
@@ -46,7 +54,7 @@ On A Deck, M faces one of the inclined stairs just aft of midships. The pair at 
 
 To reach the stern, follow the outboard promenade past the lounge roof, then pass inboard of the after boats and enter the second-class house from either side. Press N for the top flight. Walk forward down the port flight, cross behind the lift, and descend aft on the starboard flight. At A height turn around the lift and repeat. **There is no exit to the A promenade from this staircase.** At B Deck exit sideways. Take the outer promenade aft past the smoke room. V faces the stair down to the well. Step inboard between the crane and hatch, then take the stairs up to the poop. Press 8 for this approach. G faces the starboard stair up to the docking bridge.
 
-See [the route register](routes.md) for evidence and limitations. Only the parts of the second-class stair necessary for the exterior walk have been modeled. The viewer uses 1.15 m and 1.65 m eye heights, 1.4 m/s default walking speed and a smoothed ramp over each flight. Press H to hide the display.
+See [the route register](routes.md) for evidence and limitations. The second-class stair by the lift connects C, B and Boat Deck. The viewer uses 1.15 m and 1.65 m eye heights, 1.4 m/s default walking speed and a smoothed ramp over each flight. Press H to hide the display.
 
 ## Rebuild on the Mini
 
@@ -68,6 +76,10 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 11 test record
+
+Blender 4.5.17 LTS saved and reopened Outfit.blend. All 16 GLBs passed validation without errors or warnings. The shell has 216,584 triangles in 9,879,416 bytes. The complete set has 1,137,480 triangles in 50,787,716 bytes. Route tests passed 34,624 floor and headroom samples and 276,992 body probes. Run `node viewer/check-11.mjs` for the landing and hatch checks.
 
 ### Study 10 test record
 
