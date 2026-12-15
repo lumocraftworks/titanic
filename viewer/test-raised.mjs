@@ -27,6 +27,7 @@ try{
  }
  await page.keyboard.press('0')
  for(const name of ['Amidships','Aft','Well']){
+   await page.click('#views')
    await page.locator('#inspection').getByText(name,{exact:true}).click()
    await ready()
    await page.keyboard.press('h')

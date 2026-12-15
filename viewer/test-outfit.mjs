@@ -12,7 +12,7 @@ try{
  const url=new URL(process.env.VIEWER||pathToFileURL('dist/form/Exterior.html').href)
  url.search='view=boats'+(process.env.ONE_WIRE?'&wires=1':'')
  await page.goto(url.href)
- await page.locator('#inspection').getByText('Boats',{exact:true}).waitFor()
+ await page.locator('#views').waitFor()
  await page.locator('#notice').waitFor({state:'hidden'})
  const key=k=>page.keyboard.press(k)
  const save=async name=>{
@@ -40,6 +40,7 @@ try{
    }
    if(/^(P[1-6]|R([1-9]|1[0-3])|A([1-9]|1[0-5]))$/.test(name)){
      await page.click('#views')
+     await page.getByRole('button',{name:'On board',exact:true}).click()
      await page.locator('#list button').filter({has:page.getByText(name,{exact:true})}).click()
      await save(name+'-standing')
      await key('Space')
@@ -52,6 +53,8 @@ try{
      await save(label+'-seated')
      await key('0')
    }else{
+     await page.click('#views')
+     await page.getByRole('button',{name:'Exterior',exact:true}).click()
      await page.locator('#inspection').getByText(name,{exact:true}).click({timeout:7000})
      await save(name+(process.env.ONE_WIRE?'-single':''))
    }

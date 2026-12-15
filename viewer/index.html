@@ -31,8 +31,6 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #dot{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;box-shadow:0 0 3px #111;background:white}
 @media(max-width:930px){.hint{bottom:16vh}.brand{font-size:24px}button{padding:10px}.hud small{font-size:9px;letter-spacing:1px}}
 @media(max-width:570px){#heading,#monitor,.hint{display:none}header{gap:6px}.brand{font-size:21px}}
-#inspection:not([hidden]){position:absolute;top:14vh;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:95%}
-#inspection button{padding:8px 14px}
 #inspection [aria-pressed=true]{background:#ffdfac;color:#102633}
 #pad,#climb,.touchOnly,.touch .keyboard,.touch #hint{display:none}
 .touch .touchOnly{display:block}
@@ -50,8 +48,6 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 .touch .hud:has(#climb:not([hidden])) footer>div{bottom:114px}
 .touch #zone{font-size:19px}
 .touch #tip{bottom:auto;top:20vh;white-space:normal;width:max-content;max-width:68vw}
-.touch #inspection:not([hidden]){top:max(72px,14vh);flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;touch-action:pan-x;pointer-events:auto;overscroll-behavior-x:contain;padding-bottom:4px}
-.touch #inspection button{flex:none;touch-action:pan-x}
 .touch button{min-height:44px;touch-action:manipulation}
 .touch #monitor,.touch #heading{display:none}
 .touch header{justify-content:space-between}
@@ -91,13 +87,34 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 @media(max-width:405px){#lights{width:39px}.touch header button,header button{padding-inline:5px}}
 @media(max-width:365px){header button,.touch header button{padding-inline:3px}#lights{width:34px}}
 @media(max-height:490px){#lightPanel{margin-top:3vh;max-height:94dvh;padding:12px 17px}#lightPanel h2{margin-bottom:0}}
+#dry{position:absolute;left:3vw;bottom:16vh}
+#dry[aria-pressed=true],#categories [aria-pressed=true]{color:#102c40;background:#ffdfac}
+#picker{width:min(570px,94vw);padding:22px;background:#0c2638fa;border:1px solid #83929a;box-shadow:0 25px 90px #00101cca}
+#picker::backdrop{background:#02142180}
+#picker small{color:#ebcf9e;margin:3px 0 8px}
+#picker h2{margin:0 0 16px}
+#destination{font:16px system-ui;color:#132e40;background:#fffaf1;width:100%;padding:12px 14px;border-radius:10px;border:0}
+#destination:focus-visible{outline:2px solid #e8b36b;outline-offset:3px}
+#categories{display:flex;gap:6px;margin:14px 0}
+#categories button{margin:0;text-align:center;background:#203b4e;border:0;font-size:13px;padding:10px}
+#categories button[aria-pressed=true]{background:#ffdfac}
+#matches{color:#b5cfdd;font-size:13px;margin:7px 0}
+#results{overflow-y:auto;overscroll-behavior:contain;max-height:46dvh;scrollbar-color:#617889 transparent}
+#results button[hidden]{display:none}
+#results button{background:transparent;border:0;border-radius:0;border-bottom:1px solid #ffffff24;margin:0;padding:12px 6px;box-shadow:none;backdrop-filter:none;display:flex;align-items:center;gap:10px;font-weight:500}
+#results button:after{content:attr(data-context);font-size:12px;color:#bfd5df;margin-left:auto;white-space:nowrap}
+#results kbd{min-width:32px;text-align:center;background:#213f54;padding:4px;border-radius:5px;margin:0}
+#results button:is(:hover,:focus-visible,[aria-pressed=true]){background:#284b60;outline-offset:-2px;color:#ffe2b3}
+#picker a{display:inline-block;margin-top:16px;font-size:14px;color:#ffe0a5;text-underline-offset:4px}
+@media(max-height:570px){#picker{padding:12px}#picker small,#picker h2{display:none}#destination{width:calc(100% - 58px)}#categories{margin:6px 0}#results{max-height:40dvh}#picker a{margin-top:6px}}
+@media(max-width:570px){#picker{padding:15px}#results button{font-size:13px}#dry{bottom:4vh}}
 </style>
 <body>
 <div class="hud">
 <header><div class="brand">RMS Titanic<small>April 1912 · Deck routes</small></div>
 <div class="right" id="heading"><span id="needle">↑</span><span id="direction">AFT</span></div>
-<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views">Viewpoints ▾</button><button id="comment" disabled title="Comment (Enter)">Comment</button><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help">Controls</button></header>
-<nav id="inspection" hidden aria-label="Exterior views"><button id="dry">Dry dock</button></nav><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
+<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views" aria-controls="picker" aria-haspopup="dialog" title="Find a viewpoint (⌘ K or Ctrl K)">Viewpoints ▾</button><button id="comment" disabled title="Comment (Enter)">Comment</button><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help">Controls</button></header>
+<button id="dry" hidden>Dry dock</button><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
 <div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
 <button id="climb" hidden>Climb</button>
 <footer><div><div id="zone">Forecastle</div><small id="pose"></small></div>
@@ -114,8 +131,14 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <p>The note includes this image and camera position for later review.</p>
 <button id="saveComment">Save comment</button>
 <p id="receipt" role="status"></p><a id="downloadComment" download="titanic-note.json" hidden>Download note</a></form></dialog>
-<dialog id="picker"><button class="close" aria-label="Close">×</button><h2>Viewpoints</h2><p><a style="color:inherit" target="_blank" rel="noopener" href="Plan.html">Explore deck plans and access ↗</a></p><div id="list"></div>
-<p class="touchOnly">Choose Starboard stairs and push the thumbstick forward to walk down. At the vertical crew ladder, tap Climb.</p><p class="keyboard">4, B, M, N and V face a staircase. Hold W to try each flight. Use L then E for a crew ladder.</p></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+<button class="close" aria-label="Close">×</button>
+<small>RMS Titanic &nbsp; / &nbsp; April 1912</small><h2 id="pickerTitle">Find a viewpoint</h2>
+<input type="search" id="destination" aria-label="Search all viewpoints" autocomplete="off" placeholder="Search rooms, decks or ship details">
+<div id="categories" role="group" aria-label="Viewpoint types"><button>On board</button><button>Exterior</button><button>All</button></div>
+<div id="matches" role="status"></div>
+<div id="results"><div id="list"></div><nav id="inspection" aria-label="Exterior views"></nav></div>
+<a href="Plan.html" target="_blank" rel="noopener">Explore the deck plans ↗</a></dialog>
 <dialog id="lightPanel" aria-labelledby="lightTitle">
 <button class="close" aria-label="Close lighting">×</button>
 <h2 id="lightTitle">Inspection lighting</h2>
@@ -133,8 +156,8 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <p class="keyboard"><kbd>Click</kbd> Capture mouse &nbsp; <kbd>Esc</kbd> Release<br>Drag or use the arrow keys to look around.<br>
 <kbd>W A S D</kbd> Walk &nbsp; <kbd>Shift</kbd> Hold for 6×<br> <kbd>Space</kbd> Sit or stand<br><kbd>0–9</kbd> Change viewpoint &nbsp; <kbd>R</kbd> Return to bow<br><kbd>0</kbd> Orbit ship &nbsp; <kbd>P</kbd> Performance<br><kbd>F</kbd> Scale figures &nbsp; <kbd>H</kbd> Hide or show display</p>
 <p>The well entrances lead to third-class D Deck landings. At the library stair on C Deck go up on starboard, cross ahead of the lift and turn aft to reach B. Use the officers’ roof ladder viewpoint and press E or tap Climb to reach the roof beside the collapsibles. Crew routes are open for inspection. Choose the lounge or smoking room steps to walk on the raised roofs. The compass platform and stewards’ stair are open for crew route inspection.</p>
-<p>Travel starts at 6× and keeps the selected pace on stairs and ladders. Walk toward a ladder from above to descend. Walking stands you up. Take the port stair from the forward well. <span class="keyboard">Use E near the aft vertical ladders.</span> The second-class stairs pass A Deck without an exit.</p>
-<p>Select Whole ship and choose Davits to inspect a shared frame. Machinery details are estimates. Stair runs and landings are estimates. Crew access is open for inspection.</p>
+<p>Travel starts at 6× and keeps the selected pace on stairs and ladders. Walk toward a ladder from above to descend. Walking stands you up. Take the port stair from the forward well. <span class="keyboard">Use E near the aft vertical ladders. Press ⌘ K or Ctrl K to search.</span> The second-class stairs pass A Deck without an exit.</p>
+<p>Select Whole ship, then Viewpoints and Davits to inspect a shared frame. Machinery details are estimates. Stair runs and landings are estimates. Crew access is open for inspection.</p>
 <button id="figures"></button><button id="resume">Back to the deck</button></dialog>
 <script>/*bundle*/</script>
 </body></html>

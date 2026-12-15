@@ -1,3 +1,4 @@
+import {destinations} from './destinations.js'
 import {lighting} from './lighting.js'
 import {comments} from './comments.js'
 import {touchControls} from './touch.js'
@@ -235,14 +236,14 @@ async function init(){
    ;[yaw,pitch,range,focus,elevation,targetX=0]=angles[name]
    for(const b of $('inspection').children){
      if(b.id!=='dry')b.setAttribute('aria-pressed',String(b.textContent===name))
-     if(document.body.classList.contains("touch")&&b.textContent===name)b.scrollIntoView({block:"nearest",inline:"center"})
+
    }
  }
  for(const name of Object.keys(angles)){
    const b=document.createElement('button')
    b.textContent=name
-   b.onclick=()=>inspect(name)
-   $('inspection').insertBefore(b,$('dry'))
+   b.onclick=()=>{if(!overview)jump(9);else $('picker').close();inspect(name)}
+   $('inspection').append(b)
  }
  function dry(enabled){
    sea.visible=!enabled
@@ -257,7 +258,7 @@ async function init(){
    overview=i===9
    $('overview').textContent=overview?'Back aboard':'Whole ship'
    $('heading').hidden=overview
-   $('inspection').hidden=!overview
+   $('dry').hidden=!overview
    autoDock=false
    dry(false)
    if(overview)inspect('Orbit')
@@ -288,7 +289,7 @@ async function init(){
  }
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
- $('views').onclick=()=>$('picker').showModal()
+ destinations(views,shortcuts,()=>overview)
  $('help').onclick=()=>$('guide').showModal()
  $('resume').onclick=()=>$('guide').close()
  document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentElement.close())
@@ -344,6 +345,7 @@ async function init(){
  })
  window.onkeyup=e=>keys.delete(e.code)
  window.onkeydown=e=>{
+   if(!dialog()&&(e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();$('views').click();return}
    if(dialog()||e.ctrlKey||e.metaKey||e.altKey)return
    if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
    if(e.repeat)return
@@ -428,7 +430,7 @@ async function init(){
      sun.shadow.camera.updateProjectionMatrix()
      renderer.shadowMap.needsUpdate=true
    }
-   const place=overview?'Whole ship':zone(pos.x,pos.y,pos.level)
+   const place=overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
    const destination=!overview&&!climb&&ladder(pos)
    const canClimb=!!destination
    $('climb').hidden=!canClimb

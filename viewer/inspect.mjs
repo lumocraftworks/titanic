@@ -15,6 +15,7 @@ try{
  await page.keyboard.press('0')
  for(const name of ['Bridge','Orbit','Profile','Bow','Stern']){
    if(name==='Profile')await page.click('#dry')
+   await page.click('#views')
    const b=page.locator('#inspection').getByText(name,{exact:true})
    await b.click()
    assert.equal(await b.getAttribute('aria-pressed'),'true')

@@ -37,6 +37,7 @@ try{
      url.search='view=Gym'
      await page.goto(url.href)
      await ready()
+     await page.click('#views')
      await page.getByRole('button',{name:'Gym',exact:true,pressed:true}).waitFor()
    }
    await page.close()
