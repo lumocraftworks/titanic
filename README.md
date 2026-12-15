@@ -21,6 +21,8 @@ Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2
 
 The viewer streams nearby exterior geometry by section as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
 
+Try [Study 19](docs/sprint19.md) to walk between the Grand Staircases. Start at R2 in D Deck reception, R4 in the C Deck alley or R8 in Café Parisien.
+
 Open **Viewpoints → Explore deck plans and access** for the [Study 18 register](docs/sprint18.md), or inspect the [room schedule](docs/spaces/spaces.csv) and [access points](docs/spaces/access.csv).
 
 Review [study 17, promenade comparisons and local viewer comments](docs/sprint17.md). Choose **Comment** in the viewer or press **Enter** to save an observation with the camera position and ship view.

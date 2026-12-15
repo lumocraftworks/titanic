@@ -1,5 +1,7 @@
 # Source register
 
+[Study 19](sprint19.md) compares the inquiry dimensions, comparative deck plates, restaurant reception design and staircase descriptions. It identifies which passenger openings remain inferred.
+
 [Study 18](sprint18.md) records the inquiry compartment fit, deck reservations, inferred access, hatch allowances and evidence for Boat Deck windows and boat covers.
 
 [Study 17](sprint17.md) records the evidence and inference behind the repeated promenade construction, Grand Staircase walls and collapsible boat supports.
