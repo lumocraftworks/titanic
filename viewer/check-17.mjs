@@ -82,3 +82,16 @@ for(const side of [-1,1]){
  }
 }
 console.log(fittings,'sash pulls and paired wall trims on A, B, C and D passed')
+// A narrow return can occlude all the glass even when its arch is visible.
+let panes=0
+for(const [kind,x,stations] of [['Cabin',8.6,[51.6,53.43,54.35,56.18]],['Saloon',9.05,[130.5,133.5]]]){
+ const glass=meshes.get('shell.'+kind+'.glass')
+ for(const sign of [-1,1])for(const s of stations){
+   const ray=new Raycaster(new Vector3(sign*(x+.35),floor(x,-s,'A')+1.42,s),new Vector3(-sign,0,0),0,.5)
+   const pane=ray.intersectObject(glass)[0],face=ray.intersectObject(wall)[0]
+   assert(pane&&face&&pane.distance<face.distance-.015,kind+' obscured at '+s)
+   if(kind==='Saloon')assert(Math.abs(s-132)>.84+.4+.1)
+   panes++
+ }
+}
+console.log(panes,'Grand Staircase panes clear the exterior walls')
