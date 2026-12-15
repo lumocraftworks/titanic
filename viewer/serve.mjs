@@ -1,11 +1,13 @@
+import {receive} from './inbox.mjs'
 import http from 'node:http'
 import fs from 'node:fs'
 import {assets} from './sections.js'
 const host=process.argv[2]||'127.0.0.1'
-const port=4176
+const port=Number(process.argv[3]||4176)
 const files=['index.html','Exterior.html',...assets.map(n=>n+'.glb')]
 http.createServer((req,res)=>{
  const path=req.url.split('?')[0]
+ if(path==='/comments'&&req.method==='POST')return receive(req,res,process.env.TITANIC_INBOX||'observations')
  const name=path==='/'?'index.html':path.slice(1)
  if(!files.includes(name)||!['HEAD','GET'].includes(req.method)){
    res.writeHead(404).end();return

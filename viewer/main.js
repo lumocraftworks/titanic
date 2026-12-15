@@ -1,3 +1,4 @@
+import {comments} from './comments.js'
 import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
@@ -321,11 +322,25 @@ async function init(){
    $('speed').textContent='Speed '+speeds[pace]+'×'
    $('speed').blur()
  }
+ comments(()=>{
+   keys.clear();touch.reset();drag=null
+   const cam=overview&&profile?parallel:camera
+   renderer.render(scene,cam)
+   const thumb=document.createElement('canvas')
+   const ratio=Math.min(1,960/Math.max(canvas.width,canvas.height))
+   thumb.width=Math.round(canvas.width*ratio);thumb.height=Math.round(canvas.height*ratio)
+   thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height)
+   return {zone:$('zone').textContent,mode:overview?'orbit':'walk',study:overview?study:null,
+     walk:overview?null:{...pos,standing},yaw,pitch,position:cam.position.toArray(),
+     rotation:cam.quaternion.toArray(),projection:cam.projectionMatrix.toArray(),
+     viewport:[canvas.width,canvas.height],image:thumb.toDataURL('image/jpeg',.78)}
+ })
  window.onkeyup=e=>keys.delete(e.code)
  window.onkeydown=e=>{
    if(dialog()||e.ctrlKey||e.metaKey||e.altKey)return
    if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
    if(e.repeat)return
+   if(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();$('comment').click();return}
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
@@ -357,7 +372,6 @@ async function init(){
    $('hint').hidden=true
  }
  const held=code=>Number(keys.has(code))
- $('notice').hidden=true
  let last=performance.now()
  function frame(now){
    const dt=Math.min(.1,(now-last)/1000);last=now
@@ -426,6 +440,7 @@ async function init(){
      parallel.updateProjectionMatrix()
      renderer.render(scene,parallel)
    }else renderer.render(scene,camera)
+   $('comment').disabled=!ready
    metrics(now)
    requestAnimationFrame(frame)
  }

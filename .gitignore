@@ -5,3 +5,4 @@ node_modules/
 dist/
 *.blend[0-9]*
 __pycache__/
+/observations/

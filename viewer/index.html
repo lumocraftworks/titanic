@@ -65,12 +65,21 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 .touch #speed,.touch #stand{font-size:13px;padding:10px}
 @media(max-width:350px){.touch #speed,.touch #stand{padding:6px;font-size:12px}}
 @media(min-width:931px) and (max-width:1200px){.hint{bottom:15vh}}
+#observation textarea{width:100%;font:16px system-ui;padding:10px;border-radius:8px;resize:vertical}
+#preview{width:100%;max-height:21vh;object-fit:contain;background:#061926;border-radius:8px}
+#observation p{margin:8px 0}
+#saveComment{background:#ffdfac;color:#102633;text-align:center}
+#downloadComment{color:#ffdfac}
+#saved{position:fixed;top:27%;left:50%;transform:translateX(-50%);background:#102633;padding:12px;border-radius:10px;width:max-content;max-width:90vw}
+@media(max-width:1060px){#heading{display:none}}
+@media(max-width:740px){.brand,#monitor{display:none}header{gap:3px;flex-wrap:wrap}header button,.touch header button{font-size:12px;padding:6px}}
+@media(max-width:365px){header button,.touch header button{font-size:11px;padding:4px}}
 </style>
 <body>
 <div class="hud">
 <header><div class="brand">RMS Titanic<small>April 1912 · Deck routes</small></div>
 <div class="right" id="heading"><span id="needle">↑</span><span id="direction">AFT</span></div>
-<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views">Viewpoints ▾</button><button id="help">Controls</button></header>
+<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views">Viewpoints ▾</button><button id="comment" disabled title="Comment (Enter)">Comment</button><button id="help">Controls</button></header>
 <nav id="inspection" hidden aria-label="Exterior views"><button id="dry">Dry dock</button></nav><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
 <div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
 <button id="climb" hidden>Climb</button>
@@ -79,6 +88,15 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <button id="stand">Stand up</button></footer>
 <div class="hint" id="tip" hidden></div><div class="hint" id="hint"><kbd>Click</kbd> Look around<i>·</i><kbd>W A S D</kbd> Walk<i>·</i><kbd>Space</kbd> Stand</div>
 </div>
+<div id="saved" role="status" hidden></div>
+<dialog id="observation" aria-labelledby="noteTitle"><button class="close" aria-label="Close">×</button>
+<h2 id="noteTitle">Comment on this view</h2>
+<img id="preview" alt="Captured ship view"><p id="locationLabel"></p>
+<form><label for="observationText">What looks off?</label>
+<textarea id="observationText" maxlength="2000" required rows="3" placeholder="Describe what you see and where…"></textarea>
+<p>The note includes this image and camera position for later review.</p>
+<button id="saveComment">Save comment</button>
+<p id="receipt" role="status"></p><a id="downloadComment" download="titanic-note.json" hidden>Download note</a></form></dialog>
 <dialog id="picker"><button class="close" aria-label="Close">×</button><h2>Viewpoints</h2><div id="list"></div>
 <p class="touchOnly">Choose Starboard stairs and push the thumbstick forward to walk down. At the vertical crew ladder, tap Climb.</p><p class="keyboard">4, B, M, N and V face a staircase. Hold W to try each flight. Use L then E for a crew ladder.</p></dialog>
 <dialog id="guide"><button class="close" aria-label="Close">×</button><h2>Explore the decks</h2>
