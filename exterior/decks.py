@@ -49,10 +49,12 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         solid('P',216,217.25,sign*3.02-.83,sign*3.02+.83,.68,'chalk','stern')
         for x in [1.6,5.45,8.62]:
             for s in [218.05,219.24]:solid('P',s-.07,s+.07,sign*x-.07,sign*x+.07,2.35,'iron','stern')
+    from grand import halls
+    halls(q,routes,area,solid,box)
     # Remove matching openings from each slab. Do not leave hidden floors across stairs.
     def deck(level,a,b,l,r):
         area(level,a,b,l,r)
-        holes=[]
+        holes=[(u,v,x,y) for lev,u,v,x,y in routes['wells'] if lev==level]
         for _,_,top,x,u,v,w,*axis in routes['stairs']:
             if top!=level:continue
             start,end=sorted([u,v])
@@ -79,9 +81,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     centre=q.stewards[3]
     front,rear=centre-.65,centre+.65
     # Stepped plan of the promenade houses. Stern entrance occupies a separate shaft.
-    for a,b,r in [(22.1,49,9.53),(49,57,8.6),(57,70,6.8),(70,75.4,5.05),(75.4,88.1,5.05),
+    for a,b,r in [(22.1,48,9.53),(59.75,70,6.8),(70,75.4,5.05),(75.4,88.1,5.05),
                   (88.1,105.9,8.65),(105.9,110,5.35),(110,front,5),(rear,120,5),(120,129,7.2),
-                  (129,134.1,9.05),(134.1,151,q.smokeBase),(151,157.8,9.75)]:
+                  (136.2,151,q.smokeBase),(151,157.8,9.75)]:
         solid('A',a,b,-r,r,2.765)
     from walkway import smoking
     smoking(q,routes,face,box)
@@ -95,7 +97,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for side in [-1,1]:
         solid('T',27.04,28.32,*sorted([side*3,side*6.95]),2.87)
         box('shell','deck',side*4.98,27.68,8.5088,4.07,1.28,.12)
-    for a,b,r,h in [(28.32,49,6.95,2.87),(49,59,7.65,2.95),(62,80.4,3.3,2.9),
+    for a,b,r,h in [(28.32,48,6.95,2.87),(62,80.4,3.3,2.9),
                     (99.7,front,3.15,2.9),(119,130,6.1,2.84),
                     (136.2,150.85,3.1,2.89)]:
         solid('T',a,b,-r,r,h)
@@ -207,6 +209,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         n=math.ceil((Z[hi]-Z[lo])/q.maxRiser)
         for i in range(n):
             z=Z[lo]+(Z[hi]-Z[lo])*(i+1)/n
+            if name.startswith('Grand'):
+                rise=(Z[hi]-Z[lo])/n
+                tread('deck',x,u+(v-u)*(i+.5)/n,z-rise-.025,w,abs(v-u)/n,rise+.025)
+                continue
             tread('deck',x,u+(v-u)*(i+.5)/n,z-stock['tread'],w,abs(v-u)/n,stock['tread'])
         for j in [-1,1]:
             X=x+j*w/2

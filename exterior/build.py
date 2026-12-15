@@ -63,7 +63,7 @@ def face(section,mat,points):
     v,f=batches.setdefault((section,mat),([],[]))
     f.append(tuple(range(len(v),len(v)+len(points))))
     # Carry full sheer and crown through the D landings and their slab undersides.
-    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+12)/3.3))) for x,s,z in points)
+    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+17)/3.3))) for x,s,z in points)
 def box(sec,m,x,s,z,w,l,h):
     if w>4 and m=='deck':
         n=math.ceil(w/3)
@@ -117,7 +117,9 @@ def upper(s):
 # The eight square lights on each side open to the covered C promenades.
 from covered import reveals
 reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
-cuts=sorted(set(stations)|{157.9,161.5}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+from grand import wells
+shaftCuts={v for key,a,m,b,w,r in wells(q) for v in (a,b)}
+cuts=sorted(set(stations)|shaftCuts|{157.9,161.5}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -144,6 +146,8 @@ for s,t in zip(cuts,cuts[1:]):
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
             # Leave the full stairwell open over the C to B half landing.
             start=3 if 157.9<=s<161.5 else 0
+            for _,lo,_,hi,span,_ in wells(q):
+                if lo<=s<hi:start=span
             for i in range(6):
                 def pt(u,r,k):return sign*(start+(r-start)*k/6),u,z
                 face('shell','deck',[pt(s,w,i),pt(t,v,i),pt(t,v,i+1),pt(s,w,i+1)][::sign])

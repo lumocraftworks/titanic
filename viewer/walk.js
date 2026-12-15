@@ -42,9 +42,13 @@ export const views=[
  ['D Deck · under poop to E',1.9113,-201.6,aft,-.25,'V'],
  ['D Deck · forward to E',5.1829,1,0,-.29,'U'],
  ['B Deck · port boarding entrance',-11.47,-57.7,aft,-.07,'B'],
- ['B Deck · starboard boarding entrance',11.47,-57.7,aft,-.07,'B']
+ ['B Deck · starboard boarding entrance',11.47,-57.7,aft,-.07,'B'],
+ ['Forward Grand · A Deck',0,-57.63,0,.16,'A'],
+ ['Forward Grand · Boat Deck',1.6,-58.52,-.19,-.25,'T'],
+ ['After Grand · A Deck',0,-135.65,0,-.19,'A'],
+ ['Forward Grand · E Deck',0,-58.7,0,.06,'e']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -71,6 +75,9 @@ const names={E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if('1234567'.includes(level))return 'Grand Staircase · half landing'
+ if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:7.6,d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:6.7})[level])))
+   return (-y<60?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&-y>198.96)return 'Third class · under poop'
@@ -119,6 +126,7 @@ function usable(x,s,level){
    if(level==='C'&&nav.returns.some(([side,a,b,l,r])=>s>=a&&s<=b&&side*x>=3&&side*x<l+(r-l)*(s-a)/(b-a)+pad))return false
    if(level==='A'&&s>165.4&&Math.abs(x)>10.5)return false
  }
+ if(nav.wells.some(row=>row[0]===level&&inside(x,s,row,-.00001)))return false
  return !nav.obstacles.some(row=>row[0]===level&&inside(x,s,row,pad))
 }
 export function clear(x,y,level='W'){

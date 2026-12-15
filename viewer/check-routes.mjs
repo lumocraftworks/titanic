@@ -3,6 +3,22 @@ import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[]
+for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
+ const fore=name==='forward', levels=fore?['e','d','C','B','A','T']:['C','B','A'], turns=fore?'12345':'67'
+ const b=a+landing+run,m=a+landing/2,walk=b+.72
+ for(const side of [-1,1]){
+   const x=side*(w+.86),path=[[0,walk,levels[0]]]
+   for(let i=0;i<turns.length;i++){
+     const hi=levels[i+1]
+     path.push([0,m,turns[i]],[x,m,hi],[x,walk,hi])
+     if(i+1<turns.length)path.push([0,walk,hi])
+   }
+   const door=fore?58.23:132,top=levels.at(-1)
+   path.push([x,door,top],[side*(fore?8.15:11.88),door,top])
+   roundTrip(path)
+   if(fore)for(const l of ['A','B'])roundTrip([[0,walk,l],[0,door,l],[side*11.47,door,l]])
+ }
+}
 function trace(path,level){
  const line=[]
  if(process.argv.includes('--map'))traces.push(line)

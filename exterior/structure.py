@@ -33,6 +33,10 @@ def structure(q,batches,deck,nav,fore):
             a=u+(v-u)*t
             X,S=(a,c) if axis else (c,a)
             return X,-S,deck(X,S,lo)+z
+        if name.startswith('Grand'):
+            from grand import balustrade
+            balustrade(d,point,x,w,rise,n,stock['railHeight'])
+            continue
         for i in range(n):
             # Nosing strip and a pair of tread-end cleats.
             z=rise*(i+1)/n
@@ -56,6 +60,8 @@ def structure(q,batches,deck,nav,fore):
             for t in [0,1]:
                 d.rod('iron',point(c,t,t*rise-.018),point(c,t,t*rise+.082),.055,True)
                 d.rod('deck',point(c,t,t*rise+stock['railHeight']-.009),point(c,t,t*rise+stock['railHeight']+.045),.043,True)
+    from grand import finish
+    finish(q,batches,deck)
     access(q,batches,deck,nav)
     from promenade import promenade
     promenade(q,batches,deck,nav)

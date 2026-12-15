@@ -5,9 +5,13 @@ from skin import zone
 
 def suites(q,routes,area,solid,box):
     a,b,c,inner,lobby,opening=q.privateB
-    solid('B',25.9,a,-13.45,13.45,2.62)
-    solid('B',c,154.6,-13.45,13.45,2.62)
-    solid('B',a,b,-lobby,lobby,2.62)
+    solid('B',25.9,48,-13.45,13.45,2.62)
+    for side in [-1,1]:
+        solid('B',48,a,*sorted([side*lobby,side*13.45]),2.62)
+        solid('B',129,136.2,*sorted([side*7.35,side*13.45]),2.62)
+    solid('B',c,129,-13.45,13.45,2.62)
+    solid('B',136.2,154.6,-13.45,13.45,2.62)
+    solid('B',59.75,b,-lobby,lobby,2.62)
     solid('B',b,c,-inner,inner,2.62)
     for side in [-1,1]:
         def wall(u,v,l,r):
@@ -64,7 +68,7 @@ def trim(q,batches,deck):
             light=at('SuiteLight',inner,s,1)
             light.origin.z+=.82
             frame(light,.72,1.36,False,2)
-        for u in [58.23,62.74]:
+        for u in [62.74]:
             for k in [-1,1]:door(at('LobbyLeaf',lobby,u+k*.445,1),.86,2.081,True)
         d=Parts(batches,'BPartition','bridge',(sign*opening,b,deck(opening,b,'B')))
         for k in [-1,1]:
