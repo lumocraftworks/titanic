@@ -65,3 +65,44 @@ def plating(q,hull):
                     hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'hull',
                                [butt(i/4) for i in range(5)],zone(a))
                 a+=length
+
+def openings(skin,register):
+    """Closed exterior reveals. Coordinates follow the shell, including below C."""
+    for side,key in [(1,'starboard'),(-1,'port')]:
+        data=register[key]
+        doors=[]
+        def hatch(s,z,w,h,kind,windows=False):
+            y=skin.sheer(s)+z
+            sec=zone(s)
+            doors.append((s,z,w,h))
+            def panel(name,m,u,v,b,l,d,near=True):
+                points=[(u+i*b/2,v+j*l/2,d) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+                skin.patch(side,name,m,points,[(0,1,2,3)],sec if near else 'shell')
+            panel(kind,'port',s,y,w,h,.032,False)
+            panel(kind,'hull',s,y,w-.065,h-.065,.044,False)
+            for sign in [-1,1]:
+                panel(kind,'iron',s+sign*(w/2-.018),y,.034,h,.055)
+                panel(kind,'iron',s,y+sign*(h/2-.018),w,.034,.055)
+                panel(kind,'port',s-w/2,y+sign*h*.31,.145,.056,.075)
+                if windows:panel('DoorLights','glass',s+sign*w*.21,y+h*.19,w*.215,h*.305,.063,False)
+            panel(kind,'port',s+w*.35,y,.072,.094,.06)
+        for s in data['coal']:hatch(s,-9.53,.56,.715,'Coal')
+        for s in data['ash']:hatch(s,-7.59,.85,1.65,'Ash')
+        for s in [51.5,55.1]:hatch(s,-4.65,1.42,1.67,'Landing',True)
+        for s in [163.7,175.6]:hatch(s,-7.37,1.56,1.78,'Cargo')
+        for s in [166.7,169.4]:hatch(s,-1.53,1.31,1.94,'Landing')
+        for s,z,diameter in data['ports']:
+            r=diameter/2
+            if any(abs(s-u)<w/2+r and abs(z-v)<h/2+r for u,v,w,h in doors):continue
+            y=skin.sheer(s)+z
+            # Sizes on the drawing include the frame. The largest symbols have flats.
+            n=12 if diameter<.54 else 16
+            def rim(i,R,d):
+                angle=i*tau/n
+                x=cos(angle)
+                if diameter>.6:x=max(-.83,min(.83,x))
+                return s+R*x,y+R*sin(angle),d
+            skin.patch(side,'Lights','glass',[rim(i,r*.85,.032) for i in range(n)],
+                       [tuple(range(n))],'shell')
+            skin.strip(side,'Scuttles','port',[[rim(i,R,d) for R,d in [(r+.012,.002),(r,.066),(r*.82,.066),(r*.82,.031)]]
+                       for i in range(n+1)],zone(s))

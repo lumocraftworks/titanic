@@ -161,18 +161,8 @@ from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
-# Dated departure views show round ports along the upper hull and breaks
-# below the superstructure. They are shallow geometric markers, not holes.
-def port(sign,u,z,rx,rz,mat='glass'):
-    pts=[]
-    for i in range(12):
-        theta=math.tau*i/12
-        s=u+rx*math.cos(theta)
-        pts.append((sign*(curve(s)+.018),s,upper(s)+z+rz*math.sin(theta)))
-    absolute(mat,pts[::(-sign)])
-for sign in [-1,1]:
-    for a,b,step,z,r in [(18,180,1.95,-1.55,.205)]:
-        for i in range(int((b-a)/step)+1):port(sign,a+step*i,z,r,r)
+from skin import openings
+openings(skin,json.loads((root/'exterior/openings.json').read_text()))
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
     rz=24.5*.3048/2;rx=19*.3048/2
