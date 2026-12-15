@@ -62,3 +62,23 @@ for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B
  }
 }
 console.log(contact,'bearing checks and',ends,'wall probes passed. Side entrances open.')
+// Check that the material batches really contain the corresponding hardware
+// on both sides, including the section change at 65 m.
+for(const file of ['bridge','fine-bridge','amidships','fine-amidships','after','well','stern','bow'])await load(file)
+let fittings=0
+for(const side of [-1,1]){
+ for(const [first,n] of [[30.1,13],[48.87,29]])for(let i=0;i<n;i++){
+   const s=first+i*1.3716
+   const part=(s<65?'bridge':'amidships')+'.Detail.SashHardware.'+Math.floor(s/6)+'.buff'
+   const p=new Vector3(side*12.77,floor(13.12,-s,'A')+1.052,s+.32)
+   assert(new Raycaster(p,new Vector3(side,0,0),0,.28).intersectObject(meshes.get(part)).length,part)
+   fittings++
+ }
+ for(const [level,x,s] of [['A',9.53,39],['B',9.63,72],['C',8.91,171],['U',9.8975,4],['V',4.355,201]]){
+   const section=s<15?'well':s<65?'bridge':s<128?'amidships':s<184?'after':'stern'
+   const part=section+'.Returns.'+level+'.port'
+   const p=new Vector3(side*(x-.14),floor(x,-s,level)+.074,s)
+   assert(new Raycaster(p,new Vector3(side,0,0),0,.28).intersectObject(meshes.get(part)).length,part)
+ }
+}
+console.log(fittings,'sash pulls and paired wall trims on A, B, C and D passed')

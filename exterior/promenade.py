@@ -97,14 +97,26 @@ def promenade(q,batches,deck,nav):
             detail=Parts(batches,'Detail.Bay',zone(s),(0,0,0))
             lining(q,batches,deck,side,i,s,S)
             # Two beams per full bay. A shallow box and three longitudinal runs.
-            if S>157.75:continue
             for k in range(2):
                 t=s+(S-s)*k/2
-                width=4.38 if t<105.9 else 5.72 if t<129 else 4 if t<151 else 3.3
+                # Land on the actual house, or the outboard carling at a
+                # stair opening. Carry the framing across the verandah return.
+                inner=(8.65 if t<105.9 else 5.35 if t<110 else 5 if t<120
+                       else 7.2 if t<129 else 9.05 if t<134.1 else q.smokeBase
+                       if t<151 else 9.75 if t<157.8 else 8.04)
+                for outline in (q.loungeBays,q.smokeBays):
+                    for (u,l),(v,r) in zip(outline,outline[1:]):
+                        if u<=t<v:inner=l+(r-l)*(t-u)/(v-u)
+                if 106.94<t<109.36:inner=6.76
+                if q.stewards[3]-.55<t<q.stewards[3]+.55:inner=5.1
+                width=13.12-inner+.015
                 g=Parts(batches,'A.Beam',zone(t),(x,t,deck(x,t,'T')))
                 g.girder('chalk',(0,0,-.184),(-side*width,0,-.15),.032,.148,True)
                 g.girder('chalk',(0,0,-.258),(-side*width,0,-.224),.106,.019,True)
-            if 106<S<120:continue
+            if S>157.8:
+                u=max(157.8,s)
+                d.girder('chalk',pt(u,2.605,5.08),pt(S,2.605,5.08),.129,.152,True)
+            if S>157.75 or 106<S<120:continue
             # Keep the innermost run clear of the verandah wall.
             for off,r in [(1.76,.042),(2.90,.073),(3.22,.056)]:
                 a,b=pt(s,2.546,off),pt(S,2.546,off)

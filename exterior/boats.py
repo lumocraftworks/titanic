@@ -221,7 +221,7 @@ def loose_gear(d,L,B,H,cut):
                 for a in [-1,1]:
                     gear.rod('iron',(t+a*.046,Y,H-.19),(t+a*.046,Y,H-.04),.011,True,5)
                     gear.rod('iron',(t-.046,Y,H-.115+a*.075),(t+.046,Y,H-.115+a*.075),.011,True,5)
-                gear.girder('iron',(t,j*(w+.04),-.23),(t,j*.65,-.39),.05,.047,True)
+                gear.girder('iron',(t,j*(w+.04),-.23),(t,j*.91,-.10),.05,.047,True)
 
 def frame_sets(q,nav,deck,scene,sections,materials):
     """Board of Trade scantlings via Read, 30 ft article p. 2.
@@ -236,8 +236,15 @@ def frame_sets(q,nav,deck,scene,sections,materials):
     # normals of the original sectional polygon, including the turn of bilge.
     for i in range(-19,20):
         t=2*i*pitch/L
-        half=B/2*shape(t)
-        rise=.185*t**4
+        # The rendered shell is made from 21 polygonal sections. The smooth
+        # breadth evaluated between stations lies OUTSIDE their chord, most
+        # visibly towards the ends. Fit both edges to the narrower station
+        # and allow for the sloping skin under the inboard face of the timber.
+        outer=abs(t)+.875*IN*2/L
+        a=int(outer*10)/10
+        f=(outer-a)*10
+        half=B/2*((1-f)*shape(a)+f*shape(a+.1))-.009
+        rise=.185*((1-f)*a**4+f*(a+.1)**4)+.009
         section=[(sign*f*half,H*(h-.11)/.89+rise)
                  for sign in [-1,1] for f,h in
                  [(.035,.11),(.38,.16),(.76,.4),(.95,.7),(1,1)][::sign]]
@@ -250,7 +257,7 @@ def frame_sets(q,nav,deck,scene,sections,materials):
                           for dx,v in [(-.875,0),(.875,0),(.875,.875),(-.875,.875)]])
         d.sweep('deck',rings,True)
         if abs(i)<18:
-            d.box('deck',i*pitch,0,rise+.024,1.75*IN,.74*half,3*IN,True)
+            d.box('deck',i*pitch,0,rise+.074,1.75*IN,.74*half,3*IN,True)
     d.box('deck',0,0,.093,L*.76,3.5*IN,5*IN,True)
     for sign in (-1,1):
         # Clamps and the rubbing strake follow the sheer of the gunwale.

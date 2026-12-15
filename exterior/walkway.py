@@ -8,20 +8,31 @@ def deck_joints(q,batches,deck):
     # ship, stopping at the expansion gap. Stagger end butts over four runs.
     pitch,gap,length=q.boardStock
     for side in [-1,1]:
-        for a,b in zip(q.walkwayCuts,q.walkwayCuts[1:]):
-            if b-a<.01 or a==117.27:continue
+        # Split at both expansion strips, sheer changes and house setbacks.
+        cuts=sorted(set(q.walkwayCuts+[48,59.75,70,75.4,81.2,86.4,105.9,110,120,129,
+                      134.1,151,157.8]+[s for s,_ in q.sheer if 27.5<s<165.4]+
+                      [s+d for s in q.expansion for d in (-.09,.09)]))
+        for a,b in zip(cuts,cuts[1:]):
+            if b-a<.01 or any(abs((a+b)/2-s)<.09 for s in q.expansion):continue
             region=zone((a+b)/2)
             d=Parts(batches,'Detail.Caulking.%d'%int(a//8),region,(0,0,0))
             def strip(l,r,u,v):
                 if v-u<.001:return
                 d.add('port',[(side*x,-s,deck(x,s,'A')+.004)
                             for x,s in [(l,u),(r,u),(r,v),(l,v)]],[(0,1,2,3)],True)
-            for i in range(ceil((12.91-9.82)/pitch)+1):
+            # Do not draw joints through the midships stair or across a lobby.
+            wall=(9.53 if a<48 else 8.67 if a<59.75 else 6.8 if a<70 else
+                  8.65 if side<0 and 75.4<=a<81.2 else 5.05 if a<81.2 else
+                  9.82 if a<105.9 else 6.76 if a<110 else 5.1 if a<120 else
+                  7.2 if a<129 else 9.15 if a<151 else 9.78 if a<157.8 else 9.35)
+            for i in range(int((12.91-wall)/pitch)+1):
                 x=12.91-i*pitch
                 strip(x-gap/2,x+gap/2,a,b)
                 joint=87.9616+length*((i%4)/4)
                 joint+=ceil((a-joint)/length)*length
-                if i and joint<b:strip(x+gap/2,x+pitch-gap/2,joint,joint+gap)
+                while i and joint<b:
+                    strip(x+gap/2,x+pitch-gap/2,joint,min(b,joint+gap))
+                    joint+=length
             strip(12.93,12.949,a,b)
 
 def lining(q,batches,deck,side,i,s,S):

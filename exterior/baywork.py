@@ -40,7 +40,7 @@ def repeat(q,batches,deck,curve):
             for h,w,H in [(0,.105,.017),(.076,.021,.142),(.15,.111,.02)]:
                 d.girder('chalk',P(l,h),P(r,h),w,H,True)
             for x,k in [(l,1),(r,-1)]:
-                d.sweep('chalk',[[tuple([side*u,-s+delta,P(u,h)[2]]) for u,h in
+                d.sweep('chalk',[[(side*u,-s+delta,P(u,h)[2]) for u,h in
                        [(x,.151),(x+k*.28,.151),(x,.38)]] for delta in [-.012,.012]],True)
                 for h in [.185,.263]:
                     a,z,t=P(x+k*.052,h)
@@ -73,6 +73,13 @@ def repeat(q,batches,deck,curve):
             wall=9.53 if a<48 else 8.6 if a<59.75 else 6.8 if a<70 else 5.05
             if side<0 and a>=75.4:wall=9.8 if 81.2<a<86.4 else 8.65
             beam('A','T',a,wall,13.055,.13)
+            if i%2==0:
+                clamp=part('PipeClip',a,True)
+                for x in [10.22,11.36]:
+                    for k in [-1,1]:
+                        p=x+k*.048
+                        clamp.rod('iron',pt('A',p,a,2.486),pt('A',p,a,2.63),.008,True,6)
+                    clamp.rod('iron',pt('A',x-.056,a,2.486),pt('A',x+.056,a,2.486),.008,True,6)
             detail=part('ScreenAngle',a,True)
             for x,w,L in [(13.011,.074,.015),(12.978,.016,.066)]:
                 detail.girder('chalk',pt('A',x,a,.16),pt('A',x,a,2.61),w,L,True)
@@ -112,7 +119,10 @@ def repeat(q,batches,deck,curve):
             b=a+1.84
             d=part('ShelterStringer',a)
             for h,offset in [(.125,.14),(1.18,.14),(2.42,.35)]:
-                d.girder('chalk',pt('C',curve(a)-offset,a,h),pt('C',curve(b)-offset,b,h),.09,.066,True)
+                cuts=sorted([a,b]+[s+v for s in (166.7,169.4) for v in (-.7,.7) if a<s+v<b])
+                for l,r in zip(cuts,cuts[1:]):
+                    if h<2 and any(abs((l+r)/2-t)<.7 for t in (166.7,169.4)):continue
+                    d.girder('chalk',pt('C',curve(l)-offset,l,h),pt('C',curve(r)-offset,r,h),.09,.066,True)
         # D. Continue the existing hold framing at the beam stations. No
         # services across stair apertures or the centre of the cargo trunks.
         for a,b,x in [(-6.46,0,8.6075),(0,6,9.8975),(6,15.24,11.1775)]:
