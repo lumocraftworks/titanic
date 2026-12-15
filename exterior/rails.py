@@ -50,6 +50,17 @@ def edges(batches,p,q,width,deck):
                 x=sign*(width(s)-.07)
                 return x,s,deck(x,s,level)
             run(batches,section,a,b,edge)
+    # Frame 85A looking forward and Browne's after promenade views.
+    # Carry posts and coping round the shoulders of the stepped outline.
+    def across(level,s,l,r):
+        run(batches,'after',l,r,lambda x:(x,s,deck(x,s,level)))
+    across('A',187.16,-3.06,3.06)
+    across('T',q.ladder[1],-8.98,8.98)
+    for sign in (-1,1):
+        across('T',q.ladder[1],sign*9.71,sign*9.74)
+        across('T',165.4,sign*9.74,sign*13.08)
+        for s,l,r in [(170.4,10.95,13.12),(172.7,7.45,10.95),(176.3,3.06,7.45)]:
+            across('A',s,sign*l,sign*r)
     a=p['stair_offset']-p['stair_width']/2
     b=a+p['stair_width']
     w=width(0)-.07

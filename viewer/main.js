@@ -130,11 +130,11 @@ async function init(){
  let browne=false,gallery=false,study
  // Camera and aim point in browser world space. Last column is vertical field of view.
  const photos={
-   AftCourt:[5.67,floor(5.67,-166.7,'A')+1.42,166.7,5.2,floor(6,-157.8,'A')+1.26,157.8,40],
-   Spedden:[-9.5,floor(-9.5,-160.88,'A')+1.34,160.88,1.8,floor(2,-160,'A')+1.04,160,46],
-   Gym:[10.18,floor(10.18,-76.7,'T')+1.52,76.7,9.44,floor(9.44,-66.9,'T')+1.27,66.9,43],
-   WingCab:[8.82,floor(8.82,-22.915,'T')+1.39,22.915,13.22,floor(13.22,-22.915,'T')+1.21,22.915,37],
-   BowWell:[12.21,floor(12.21,-16.65,'B')+1.56,16.65,9.38,floor(9.38,1,'W')-.63,-1,49],
+   AftCourt:[2.82,floor(2.82,-177.1,'A')+1.5,177.1,2.18,floor(2,-164.6,'A')+1.95,164.6,38],
+   Spedden:[-5.44,floor(-5.44,-166.5,'A')+1.38,166.5,3.8,floor(2,-166,'A')+1.04,166,42],
+   Gym:[11.99262,5.34729,79.9538,9.76086,5.10525,70.20903,46.73041],
+   WingCab:[8.82,floor(8.82,-22.915,'T')+1.39,22.915,13.22,floor(13.22,-22.915,'T')+1.21,22.915,45],
+   BowWell:[11.94,floor(11.94,-19.85,'A')+1.6,19.85,10.6,floor(10.6,1,'W')-1.45,-1,42],
    Counter:[-34,-14,238,0,-13.84,221,42],
    Wake:[1.34,floor(1.34,-181.4,'A')+1.55,181.4,1.38,1.24,208.4,35],
  }
@@ -375,7 +375,7 @@ async function init(){
    }
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
-     pitch=clamp(pitch,sea.visible?(portBow?-.113802:departure?-.058024:0):-1.43,1.45)
+     pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.113802:departure?-.058024:0):-1.43,1.45)
      camera.position.set(targetX+range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
      if(browne)camera.rotateZ(bank)

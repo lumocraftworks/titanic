@@ -29,7 +29,14 @@ try{
    await key('h')
    console.log(name,await page.locator('#zone').innerText())
  }
+ const format={Browne:[980,729],Cobh:[900,670],Gallery:[980,764],Gym:[1020,771],
+   Departure:[1000,735],PortBow:[1000,600],Counter:[700,898],WingCab:[960,720],
+   AftCourt:[960,718],Spedden:[960,721],BowWell:[960,738],Wake:[946,792]}
  for(const name of process.argv.slice(2)){
+   if(process.env.MATCH){
+     const [width,height]=format[name]||[980,729]
+     await page.setViewportSize({width,height})
+   }
    if(name.length===1||/^[BGES][1-9]$/.test(name)){
      await key(name.length===1?name:'Shift+'+(name[0]==='S'?'zxcvbnmas'[name[1]-1]:name[0]==='E'?"[],.;'"[name[1]-1]:name[0]==='G'?(Number(name[1])+2)%10:name[1]))
      const label=({';':'PromD',"'":'AftD','`':'ForeD','[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)

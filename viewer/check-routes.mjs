@@ -153,6 +153,7 @@ for(const side of [-1,1]){
  const promenade=[[x,24.55,'A'],[side*11.9,24.55,'A'],[side*11.9,109.7,'A'],[side*6.12,109.7,'A'],[side*6.12,106.45,'T']]
  trace(promenade,'A');trace(promenade.reverse(),'T')
  const centre=side*q.court[2]
+ roundTrip([[side*9.35,170.2,'A'],[side*8.57,170.2,'A'],[side*8.57,166.5,'A'],[0,166.5,'A'],[0,173,'A']])
  roundTrip([[side*8.57,164.65,'A'],[centre,164.65,'A'],[centre,152.24,'A'],[side*5.23,152.24,'A']])
  const climb=ladder({x:side*9.35,y:-170.2,level:'A'})
  assert.equal(climb.level,'T')

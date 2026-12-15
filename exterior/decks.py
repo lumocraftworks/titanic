@@ -201,10 +201,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for side in [-1,1]:
         x,s=q.ladder
         routes['obstacles'].append(['A',s+.14,s+.22,side*x-.3,side*x+.3])
-        for a,b in [(0,8.98),(9.71,9.84)]:
-            for h in [.52,1]:box('shell','iron',side*(a+b)/2,s,Z['T']+h,b-a,.065,.065)
-    for h in [.5,1.03]:
-        box('shell','iron',0,187.16,Z['A']+h,6.3,.06,.06)
+        # Transverse runs are added with the same sockets and post spacing
+        # as the longitudinal rails. Keep the two ladder mouths open.
     # Step cuts at the three B/C faces. The fore well has a single port stair.
     for s,level in [(15.24,'B'),(182.88,'B'),(198.96,'P')]:
         gaps=sorted((x-w/2,x+w/2) for _,_,top,x,_,end,w,*axis in routes['stairs'] if end==s and top==level)

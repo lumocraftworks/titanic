@@ -33,23 +33,49 @@ def courts(q,routes,solid,box):
         # Leading edge of the canopy and independent supports in the photograph.
         for X in [4.33,8.04]:
             routes['obstacles'].append(['A',end+1.45,end+1.54,side*X-.055,side*X+.055])
+        for X in [2.92,6.94]:
+            routes['obstacles'].append(['A',169.37,169.51,side*X-.07,side*X+.07])
+        routes['obstacles'].append(['A',164.59,165.17,side*1.91-.962,side*1.91+.962])
         for s in [152.53,155.83]:
             for X in [4.35,8.17]:
                 routes['obstacles'].append(['A',s-1.063,s+1.063,side*X-.435,side*X+.435])
 
 def furnishings(q,batches,deck):
     start,end,x,w=q.court
+    # Sheet 6, frame 85A looking forward. The central door is shut.
+    door(Parts(batches,'ParkDoor','after',(0,164.61,deck(0,164.61,'A')+.209),(-1,0)),.69,1.851)
     for side in [-1,1]:
         def part(name,X,s,axis=(-1,0),h=0):
             return Parts(batches,name,'after',(side*X,s,deck(X,s,'A')+h),axis)
+        frame(part('ParkLight',2.29,164.607,h=1.1),.51,.944,True)
+        frame(part('ParkVent',1.193,164.607,h=2.071),1.467,.509,False,2)
+        frame(part('ParkLight',9.21,end+.005,h=.305),.837,1.897,True,2)
+        for X in [2.92,6.94]:
+            post=part('DeckPost',X,169.44)
+            for a,b,r in [(0,.091,.085),(.091,2.65,.047),(2.65,2.79,.079)]:
+                post.rod('chalk',(0,0,a),(0,0,b),r,True,10)
+        # Slatted seats and curled end irons from the after promenade views.
+        bench=part('ParkBench',1.91,164.903)
+        for i in range(5):
+            bench.box('deck',0,.22-i*.104,.42,1.91,.084,.043,True)
+        for i in range(4):bench.box('deck',0,-.211-i*.017,.55+.092*i,1.91,.031,.074,True)
+        for hand in [-1,1]:
+            X=hand*.872
+            bench.pipe('iron',[(X,.217,0),(X,.167,.423),(X,-.209,.423),(X,-.27,.911)],.025,True)
+            bench.pipe('iron',[(X,-.229,0),(X,-.181,.421),(X,.111,.641),
+                               (X,.208,.641),(X,.246,.571),(X,.202,.51),(X,.148,.559)],.019,True)
         d=part('CourtEntry',x,end)
         d.box('deck',0,0,0,w,.224,.03,True)
         d.box('chalk',0,0,2.149,w+.16,.19,.102,True)
         for j in [-1,1]:
             edge=j*w/2
             d.box('deck',edge,0,.013,.076,.154,2.16,True)
-            d.box('chalk',edge+j*.386,.03,.04,.743,.063,2.064,True)
-            frame(part('CourtArch',x+j*1.19,end+.083,h=.841),.61,1.23,True,2)
+            # Leave both paired leaves parked beside the opening.
+            pane=part('CourtArch',x+j*(w*.75),end+.059,h=.345)
+            frame(pane,w/2-.105,1.79,False,2)
+            pane.box('deck',0,.043,-.306,w/2-.024,.084,.306,True)
+            d.pipe('chalk',[(j*(w/2-.29+.29*cos(k*pi/24)),.035,1.877+.29*sin(k*pi/24))
+                            for k in range(13)],.041,True,8)
             for y in [.085,.121]:
                 d.rod('iron',(edge+j*.086,y,.88),(edge+j*.086,y,1.22),.018,True,6)
         for j in [-1,1]:
@@ -58,6 +84,16 @@ def furnishings(q,batches,deck):
         # Forward smoking-room connection on port kept closed.
         if side<0:door(part('SmokingReturn',x,start+.116),.91,2.09,True)
         d=part('CourtCeiling',6.45,end)
+        for i in range(6):
+            d.box('chalk',0,1.495+i*1.82,2.614,6.5,.051,.148,True)
+            d.box('chalk',0,1.495+i*1.82,2.605,6.5,.127,.021,True)
+        # Shallow lattice over the forward wall. Clear the smoking-room door.
+        for X in (4.04,7.871):
+            trellis=part('Detail.Trellis',X,start+.148)
+            for k in range(9):
+                trellis.box('chalk',(k-4)*.172,0,.222,.021,.034,2.179,True)
+            for k in range(13):
+                trellis.box('chalk',0,.014,.233+k*.179,1.4,.026,.023,True)
         for i in range(5):
             d.box('chalk',0,-.4-i*1.42,2.61,6.49,.06,.118,True)
         for X in [4.33,8.04]:
