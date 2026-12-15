@@ -41,7 +41,7 @@ def edges(batches,p,q,width,deck):
         for (s,w),(t,v) in zip(q.widths,q.widths[1:]):
             if s<226:continue
             run(batches,'stern',w,v,lambda b:aft(s+(w-b)*(t-s)/(w-v)))
-        for a,b,section,level in [(15.24,25.9,'bridge','B'),(154.6,182.88,'after','B'),(182.88,198.96,'stern','W')]:
+        for a,b,section,level in [(15.24,25.9,'bridge','B'),(154.6,182.88,'after','B')]:
             def edge(s):
                 x=sign*(width(s)-.07)
                 return x,s,deck(x,s,level)

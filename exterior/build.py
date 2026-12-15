@@ -39,7 +39,7 @@ def export(name,objects):
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
     n=ob.name
-    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','Break.post','Break.line')):
+    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit','Capstan.','B.Forecastle.','C.Well.','Break.post','Break.line')):
         bpy.data.objects.remove(ob,do_unlink=True)
     elif n in ('B.Forecastle','C.Well','Break'): base.append(ob)
     elif n.startswith(('C.','Stair','Break.')): well.append(ob)
@@ -164,6 +164,10 @@ docking(batches,routes,deck_z)
 from skin import openings
 register=json.loads((root/'exterior/openings.json').read_text())
 openings(skin,register)
+from names import lettering
+lettering(skin)
+from edges import edges as deck_edges
+deck_edges(q,face,box,width,deck_z,batches)
 from joinery import joinery
 joinery(batches,deck_z,register)
 from bridge import instruments
