@@ -1,3 +1,4 @@
+import {lighting} from './lighting.js'
 import {comments} from './comments.js'
 import {touchControls} from './touch.js'
 import * as T from 'three'
@@ -56,13 +57,15 @@ async function init(){
  #include <colorspace_fragment>
  }`}))
  sea.rotation.x=-Math.PI/2;sea.position.y=q.water;scene.add(sea)
- scene.add(new T.HemisphereLight(0xe0f0ff,0xb3a187,1.58))
+ const skyLight=new T.HemisphereLight(0xe0f0ff,0xb3a187,1.58)
+ scene.add(skyLight)
  const sun=new T.DirectionalLight(0xffebcf,2.22)
  sun.position.set(-30,31,32);sun.target.position.z=-10
  Object.assign(sun.shadow.camera,{left:-30,right:30,top:31,bottom:-31,near:.5,far:110})
  sun.shadow.camera.updateProjectionMatrix()
  sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00035
  sun.castShadow=true;scene.add(sun,sun.target)
+ const lights=lighting(scene,renderer,skyLight,sun)
  const params=new URLSearchParams(location.search)
  const manager=await stream(scene,renderer,{lowerWire:params.get('wires')!=='1',covered:params.get('boats')!=='open'})
  function add(geo,mat,x,y,z,parent=scene){
@@ -329,7 +332,7 @@ async function init(){
  comments(()=>{
    keys.clear();touch.reset();drag=null
    const cam=overview&&profile?parallel:camera
-   renderer.render(scene,cam)
+   lights.render(cam,compact)
    const thumb=document.createElement('canvas')
    const ratio=Math.min(1,960/Math.max(canvas.width,canvas.height))
    thumb.width=Math.round(canvas.width*ratio);thumb.height=Math.round(canvas.height*ratio)
@@ -371,7 +374,7 @@ async function init(){
    if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
    if(e.code==='KeyE')useLadder()
-   if(e.code==='KeyF')$('figures').click()
+   if(e.code==='KeyF'){if(e.shiftKey)lights.flip();else $('figures').click()}
    if(e.code==='KeyH')document.querySelector('.hud').toggleAttribute('hidden')
    $('hint').hidden=true
  }
@@ -442,8 +445,8 @@ async function init(){
      parallel.position.add(new T.Vector3(0,elevation,focus))
      parallel.quaternion.copy(camera.quaternion)
      parallel.updateProjectionMatrix()
-     renderer.render(scene,parallel)
-   }else renderer.render(scene,camera)
+     lights.render(parallel,compact)
+   }else lights.render(camera,compact)
    $('comment').disabled=!ready
    metrics(now)
    requestAnimationFrame(frame)
