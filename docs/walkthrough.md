@@ -5,6 +5,7 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | Control | Action |
 | --- | --- |
 | Shift + 3 to 6 | Forward A and Boat Deck, after A, forward E (`?start=G1` to `?start=G4`) |
+| Shift + 0 | D Deck candelabrum and divided stair (`?start=G8`) |
 | Shift + 7 to 9 | E working passage, C library descent, F forward stair (`?start=G5` to `?start=G7`) |
 | Shift + 1, Shift + 2 | B Deck boarding entrances on port and starboard (`?start=B1`, `?start=B2`) |
 | Semicolon | Forward D promenade, looking aft toward E stairs (`?start=%3B`) |
@@ -41,6 +42,10 @@ On touch devices use **Viewpoints** for the officers’ roof ladder, C Deck cove
 On a phone or tablet, drag the lower-left thumbstick to walk. Push farther to move faster and release to stop. Tap **Speed** beside the sit/stand button to cycle through 1×, 3× and 6×. Hold Shift on a keyboard for a temporary 6× boost. Stairs are capped at twice their normal pace. Swipe elsewhere to look around, even while walking. Tap **Viewpoints** and choose **Starboard stairs** to try walking straight down to the forward well. At a vertical ladder tap **Climb**. In **Whole ship**, drag to orbit and pinch to zoom. Tap **Back aboard** to return to the bow.
 
 Run `node viewer/test-touch.mjs` for Chromium touch emulation or append the LAN URL to test the served build.
+
+## Rounded stairs and open promenade
+
+Choose **Forward Grand · A Deck** or **Forward Grand · D Deck lamps**. Keep to either side of the centre newel as you climb, then turn outboard to the next deck. Compare the [two stair profiles](views/grand14.svg). In **Whole ship** choose **Browne** for the revised paired cables. Open `?view=browne&wires=1` for the upper wire alone. The [comparison slider](views/promenade14.html) works locally with the neighbouring PNGs.
 
 ## Private promenades and D to E
 
@@ -88,6 +93,10 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 14 test record
+
+[Study 14](sprint14.md) records the promenade and stair checks. Run `node viewer/check-14.mjs` after the build. Desktop Chromium and touch emulation passed, including both lamp approaches in the touch run.
 
 ### Study 13 test record
 

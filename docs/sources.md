@@ -1,5 +1,7 @@
 # Source register
 
+[Study 14](sprint14.md) compares the open promenade and private promenade photographs with [Bob Read’s underside study](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Boat-Deck-Underside.pdf), the [private promenade inventory](https://www.rmstitanicdesign.co.uk/articles/the-private-promenade) and [Grand Staircase descriptions](https://www.encyclopedia-titanica.org/titanic/grand-staircase/). Only the upper cable is established in the Browne comparison.
+
 [Study 13](sprint13.md) compares the upper stair openings and promenade bays in Court Exhibit 14 with the [inquiry accommodation report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php), the [Bäbler collection](https://titanicverein.ch/titanic/bauplane-olympic-titanic/) and [Olympic stair moulding](https://www.titanicmuseum.org/artefacts/rms-olympic-grand-staircase-oak-moulding/). The study separates route evidence from estimated detail.
 
 ## Target configuration
