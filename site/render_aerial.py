@@ -25,7 +25,7 @@ for material in bpy.data.materials:
         0.23 if material.name == "Study.glass" else 0.56
     )
 
-bpy.ops.mesh.primitive_plane_add(size=2500, location=(0, -90, waterline))
+bpy.ops.mesh.primitive_plane_add(size=10000, location=(0, -90, waterline))
 ocean = bpy.context.object
 ocean.name = "Open water"
 material = bpy.data.materials.new("Atlantic water")
@@ -75,13 +75,12 @@ scene.collection.objects.link(light)
 light.rotation_euler = Vector((-0.64, -0.45, -0.75)).to_track_quat("-Z", "Y").to_euler()
 
 camera = bpy.data.cameras.new("Aerial")
-camera.type = "ORTHO"
-camera.ortho_scale = 292
-camera.clip_end = 2000
+camera.lens = 52
+camera.clip_end = 12000
 rig = bpy.data.objects.new(camera.name, camera)
 scene.collection.objects.link(rig)
-rig.location = (245, 70, 180)
-rig.rotation_euler = (Vector((0, -93, 0)) - rig.location).to_track_quat("-Z", "Y").to_euler()
+rig.location = (465, -20, 123)
+rig.rotation_euler = (Vector((0, -94, 2)) - rig.location).to_track_quat("-Z", "Y").to_euler()
 scene.camera = rig
 
 scene.render.engine = "CYCLES"
@@ -90,7 +89,7 @@ scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.render.resolution_x = 1920
-scene.render.resolution_y = 1020
+scene.render.resolution_y = 900
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "WEBP"
 scene.render.image_settings.quality = 88

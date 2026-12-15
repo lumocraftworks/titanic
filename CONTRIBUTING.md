@@ -34,6 +34,8 @@ Commit with your name and an email linked to your GitHub account. Use your GitHu
 
 For work contributed by Lumo Craftworks LLC, add `Contributed-by: Lumo Craftworks LLC` to the commit message alongside the individual author credit. Note substantive AI assistance in the commit or pull request. Record archival and asset credits in the source register or related research notes, where they stay with the material.
 
+GitHub can also display an organization badge on signed commits using an `on-behalf-of:` trailer. GitHub requires organization membership and commit and organization email addresses in a domain verified by the organization. [GitHub organization attribution](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors#creating-a-commit-on-behalf-of-an-organization).
+
 ## Preparing a contribution
 
 1. Define the scope by deck, frame range, and compartment or object. In an issue or pull request, link nearby sections and state which boundaries, stairs, and openings need to align.
