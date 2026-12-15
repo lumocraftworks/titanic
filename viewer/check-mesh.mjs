@@ -28,12 +28,27 @@ for(const n of assets){
 }
 const ray=new Ray(new Vector3(),new Vector3(0,-1,0)),point=new Vector3()
 const seen=new Set(),faults=new Map()
+// Eight perimeter samples around a 420 mm wide walking envelope. Use the
+// centre floor even beside an opening or step. This tests torso to shoulder.
+function envelope(x,s,h,level){
+ for(let k=0;k<8;k++){
+   const X=x+.21*Math.cos(k*Math.PI/4),S=s+.21*Math.sin(k*Math.PI/4)
+   ray.origin.set(X,h+1.65,S)
+   const cell=grid.get(Math.floor(X)*1024+Math.floor(S))??[]
+   for(let i=0;i<cell.length;i+=4){
+     if(!ray.intersectTriangle(cell[i],cell[i+1],cell[i+2],false,point)||point.y<h+.65)continue
+     const id=level+' body '+cell[i+3]
+     if(!faults.has(id))faults.set(id,[x.toFixed(2),s.toFixed(2),X.toFixed(2),S.toFixed(2),point.y-h])
+   }
+ }
+}
 export function check(pos){
  const {x,y,level}=pos
- const key=[level,Math.round(x*8),Math.round(y*8)].join('/')
+ const key=[level,Math.round(x*16),Math.round(y*16)].join('/')
  if(seen.has(key))return
  seen.add(key)
  const h=floor(x,y,level)
+ envelope(x,-y,h,level)
  ray.origin.set(x,h+1.82,-y)
  let hit
  const cell=grid.get(Math.floor(x)*1024+Math.floor(-y))??[]
@@ -48,6 +63,6 @@ export function check(pos){
  }
 }
 export function results(){
- console.log(seen.size,'sampled floor and headroom probes')
+ console.log(seen.size,'sampled floor and headroom probes and',seen.size*8,'body probes')
  if(faults.size)throw Error(JSON.stringify([...faults]))
 }

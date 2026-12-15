@@ -22,8 +22,9 @@ function trace(path,level){
  }
 }
 roundTrip([[4.35,222.65,"P"],[4.35,218.47,"D"],[0,218.47,"D"],[-4.35,218.47,"D"]])
-for(const side of [-1,1])roundTrip([[-.65,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[0,-19,"W"],[side*5.25,-19,"W"],[side*5.25,-13,"W"],[side*8.9,-6.45,"W"],[side*10.42,-5,"W"],[side*10.42,-3,"W"],[side*p.stair_offset,-3,"W"],[side*p.stair_offset,5,"W"]])
-for(const [name,lo,hi,x,u,v,,cross] of nav.stairs){
+function foredeck(side){return [[-.65,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[0,-19,"W"],[side*5.25,-19,"W"],[side*5.25,-13,"W"],[side*8.9,-6.45,"W"],[side*10.42,-5,"W"],[side*10.42,-3,"W"],[side*p.stair_offset,-3,"W"],[side*p.stair_offset,5,"W"]]}
+for(const [name,lo,hi,center,u,v,width,cross] of nav.stairs)for(const offset of [0,-.12,.12]){
+ const x=center+offset
  const d=Math.sign(v-u)*.32
  const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,u-d,lo],[x,v+d,hi]]
  trace(path,lo);trace(path.reverse(),hi)
@@ -35,8 +36,8 @@ roundTrip([[-8.9,28.3,'T'],[-8.9,26.38,'T'],[-5.45,26.38,'T'],[-5.45,22.89,'T'],
            [5.45,22.89,'T'],[5.45,26.38,'T'],[8.9,26.38,'T'],[8.9,28.3,'T']])
 for(const side of [-1,1]){
  const x=side*10.18
- const path=[[-4.05,9,'W'],[-4.05,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,199.55,'P'],[side*2,199.55,'P'],[side*2,203,'P'],[side*1.25,203,'P'],[side*1.25,215,'P'],[side*1.05,215,'P'],[side*1.05,229,'P']]
- trace(path,'W');trace(path.reverse(),'P')
+ const path=[...foredeck(side),[side*p.stair_offset,6.3,'W'],[-4.05,6.3,'W'],[-4.05,9,'W'],[-4.05,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,199.55,'P'],[side*2,199.55,'P'],[side*2,203,'P'],[side*1.25,203,'P'],[side*1.25,215,'P'],[side*1.05,215,'P'],[side*1.05,229,'P']]
+ roundTrip(path)
  roundTrip([[side*11.9,109.7,'A'],[side*11.9,164.65,'A'],[side*8.57,164.65,'A'],[side*8.57,170.22,'A'],[side*9.35,170.22,'A']])
  const promenade=[[x,24.55,'A'],[side*11.9,24.55,'A'],[side*11.9,109.7,'A'],[side*6.12,109.7,'A'],[side*6.12,106.45,'T']]
  trace(promenade,'A');trace(promenade.reverse(),'T')
