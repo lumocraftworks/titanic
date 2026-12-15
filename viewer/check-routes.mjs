@@ -28,6 +28,8 @@ for(const [name,lo,hi,x,u,v,,cross] of nav.stairs){
  const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,u-d,lo],[x,v+d,hi]]
  trace(path,lo);trace(path.reverse(),hi)
 }
+roundTrip([[-4.65,22.45,'T'],[-4.65,25.425,'T'],[-1.24,25.425,'T'],[-1.24,26.65,'T'],
+           [1.24,26.65,'T'],[1.24,25.425,'T'],[4.65,25.425,'T'],[4.65,22.45,'T']])
 roundTrip([[-8.9,28.3,"T"],[-8.9,22.45,"T"],[8.9,22.45,"T"],[8.9,28.3,"T"]])
 for(const side of [-1,1]){
  const x=side*10.18

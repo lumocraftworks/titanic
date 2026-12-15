@@ -32,7 +32,9 @@ for(const [side,sign] of [['port',-1],['starboard',1]]){
  assert.equal(triangles('Cargo.port',sign),4)
  assert(triangles('Name.chalk',sign)>0)
  assert(triangles('Registry.chalk',sign)>0)
- assert(!clear(sign*5.61,-23.85,'T'))
+ assert(!clear(sign*3.83,-26.89,'T'))
+ assert(clear(sign*2.99,-25.425,'T'))
+ assert(!clear(sign*2.99,-26.65,'T'))
 }
 assert(clear(0,-22.45,'T')&&!clear(0,-20.64,'T'))
 for(const x of [-3.58,-2.64,-1.64,1.64,2.64,3.58])assert(!clear(x,-20.37,'T'))

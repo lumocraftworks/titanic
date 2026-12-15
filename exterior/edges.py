@@ -66,7 +66,7 @@ def edges(q,face,box,width,deck,batches):
                 h=-2.4+i*1.13
                 d.rod('iron',(X,-.18,h),(X,.025,h),.029,True)
         # Side access ladders on the forward face of the officers' house.
-        d=Parts(batches,'RoofLadder','bridge',(sign*5.61,24,deck(5.61,24,'T')))
+        d=Parts(batches,'RoofLadder','bridge',(sign*3.83,27.04,deck(3.83,27.04,'T')))
         for j in [-1,1]:
             d.pipe('chalk',[(j*.23,.16,.06),(j*.23,.16,3.31),(j*.23,.11,3.43),
                            (j*.23,-.115,3.43),(j*.23,-.16,2.965)],.029)

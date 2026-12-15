@@ -11,13 +11,29 @@ def bridge(box,face,deck,nav,z):
     for i in range(10):
         box('shell','chalk',(i-4.5)*.925,19.815,z+1.13,.079,.155,1.08)
     nav['obstacles'].append(['T',19.74,20,-4.2,4.2])
-    # Wheelhouse windows face into the shelter.
-    box('shell','chalk',0,24,z,6.07,.117,2.69)
+    # Exhibit 14. The front projects about 3 m beyond the officers’ rooms.
+    box('shell','deck',0,26.16,z+2.87,6.18,4.34,.12)
+    box('shell','chalk',0,24,z,6.07,.117,1.12)
+    box('shell','chalk',0,24,z+2.17,6.07,.117,.7)
     nav['obstacles'].append(['T',23.93,24.1,-3.04,3.04])
     for i in range(-2,3):
-        box('shell','glass',i*.93,23.922,z+1.166,.798,.049,.965)
-        box('bridge','chalk',i*.93,23.873,z+1.12,.88,.125,.062)
+        box('bridge','deck',i*.93,24,z+1.11,.91,.222,.061)
+        box('bridge','deck',i*.93,24,z+2.12,.91,.185,.057)
+        for j in [-1,1]:
+            box('bridge','deck',i*.93+j*.427,24,z+1.15,.066,.16,.99)
+    for i in range(6):
+        box('shell','chalk',(i-2.5)*.93,24,z+1.11,.057,.12,1.06)
     for side in [-1,1]:
+        box('shell','chalk',2.67*side,24,z+1.11,.72,.12,1.06)
+        x=side*2.99
+        for a,b in [(24,24.93),(25.92,28.32)]:
+            box('shell','chalk',x,(a+b)/2,z,.105,b-a,2.87)
+            nav['obstacles'].append(['T',a,b,x-.053,x+.053])
+        box('shell','chalk',x,25.425,z+2.07,.11,.99,.80)
+        for s in [24.90,25.95]:
+            box('bridge','deck',x,s,z,.16,.084,2.1)
+        box('bridge','deck',x,25.425,z+2.04,.164,1.11,.09)
+        box('bridge','iron',x,25.425,z,.17,.99,.028)
         for x in [3.98,3.19]:
             box('shell','chalk',x*side,22.98,z,.097,.115,2.72)
             nav['obstacles'].append(['T',22.91,23.05,x*side-.05,x*side+.05])
@@ -58,7 +74,7 @@ def bridge(box,face,deck,nav,z):
             for s in [21.96,22.01]:
                 face('bridge','chalk',[(side*(11.64+.69*sin(t)),s,z+h)
                     for t,h in [(a,1.054),(b,1.054),(b,1.119+.62*(1-cos(b))),(a,1.119+.62*(1-cos(a)))]])
-        nav['obstacles'].append(['T',23.79,24.03,side*5.61-.26,side*5.61+.26])
+        nav['obstacles'].append(['T',26.82,27.07,side*3.83-.26,side*3.83+.26])
 
 def instruments(batches,nav,deck):
     # Static bodies. Keep the passage across the aft half of the shelter free.
@@ -72,11 +88,42 @@ def instruments(batches,nav,deck):
             d.rod('chalk',(j*.115,0,1.21),(j*.132,0,1.21),.204,True,16)
             d.rod('iron',(j*.14,0,1.21),(j*.14,.094,1.56),.021,True)
             d.rod('deck',(j*.14,.094,1.56),(j*.22,.094,1.56),.036,True)
+            detail=Parts(batches,'Detail.Dials','bridge',(x,s,deck(x,s,'T')))
+            for i in range(15):
+                a=(i-7)*pi/9
+                def mark(r):return (j*.134,r*sin(a),1.21+r*cos(a))
+                detail.rod('iron',mark(.127),mark(.19),.006,True,5)
+            detail.rod('deck',(j*.135,0,1.21),(j*.14,.096,1.315),.012,True)
+            detail.rod('iron',(j*.133,0,1.21),(j*.159,0,1.21),.042,True)
         nav['obstacles'].append(['T',s-.25,s+.25,x-.23,x+.23])
-    d=Parts(batches,'BridgeWheel','bridge',(0,20.64,deck(0,20.64,'T')))
-    d.box('deck',0,0,-.03,.48,.45,1.04)
-    d.rod('iron',(0,-.4,1),(0,.25,1),.111,n=12)
-    d.pipe('deck',[(.49*cos(pi*i/16),-.32,1+.49*sin(pi*i/16)) for i in range(33)],.033)
-    for i in range(8):
-        d.rod('deck',(0,-.32,1),(.624*cos(pi*i/4),-.32,1+.624*sin(pi*i/4)),.025)
-    nav['obstacles'].append(['T',20.13,21.08,-.65,.65])
+    from joinery import door
+    for side in [-1,1]:
+        door(Parts(batches,'ChartDoor','bridge',(side*2.19,28.31,deck(2.19,28.31,'T'))),.82,2.01)
+        # Clock dials above the after bulkhead, hands omitted for an undated study.
+        c=Parts(batches,'Clocks','bridge',(side*.59,28.31,deck(.59,28.31,'T')+2.15))
+        c.rod('deck',(0,0,0),(0,.102,0),.207,True,24)
+        c.rod('chalk',(0,.1,0),(0,.114,0),.18,True,24)
+        for i in range(12):
+            a=i*pi/6
+            c.rod('iron',(.134*cos(a),.116,.134*sin(a)),(.166*cos(a),.116,.166*sin(a)),.007,True,5)
+    for name,s in [('BridgeWheel',20.72),('MainWheel',25.28)]:
+        d=Parts(batches,name,'bridge',(0,s,deck(0,s,'T')))
+        d.box('deck',0,0,-.03,.48,.45,1.04)
+        d.rod('iron',(0,-.4,1),(0,.25,1),.111,n=12)
+        d.pipe('deck',[(.49*cos(pi*i/16),-.32,1+.49*sin(pi*i/16)) for i in range(33)],.033)
+        for i in range(8):
+            a=pi*i/4
+            def spoke(r):return (r*cos(a),-.32,1+r*sin(a))
+            d.rod('deck',spoke(0),spoke(.64),.025)
+            d.rod('buff',spoke(.45),spoke(.53),.035,True)
+            d.rod('deck',spoke(.555),spoke(.658),.034,True)
+        d.rod('buff',(0,-.4,1),(0,-.424,1),.137,True,16)
+        # A compass immediately forward of each wheel.
+        for a,b,r,m in [(0,.11,.241,'iron'),(.1,.94,.145,'deck'),(.92,1.06,.235,'buff'),
+                        (1.06,1.115,.207,'iron'),(1.115,1.13,.176,'chalk')]:
+            d.rod(m,(0,.535,a),(0,.535,b),r,n=20)
+        d.pipe('buff',[(.217*cos(i*pi/12),.535+.217*sin(i*pi/12),1.126) for i in range(25)],.023,True)
+        for i in range(16):
+            a=i*pi/8
+            d.rod('iron',(.155*cos(a),.535+.155*sin(a),1.131),(.117*cos(a),.535+.117*sin(a),1.131),.005,True,5)
+        nav['obstacles'].append(['T',s-.775,s+.43,-.66,.66])

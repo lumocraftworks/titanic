@@ -29,9 +29,10 @@ export const views=[
  ['Lounge roof · side steps',10.95,-104.8,-Math.PI/2,-.14,'T'],
  ['Forward cargo crane',4.24,-5.45,2.66,.47,'W'],
  ['Funnel 3 · pipework',-7.45,-124,.58,.59,'T'],
- ['After cargo cranes',4.55,-191.9,2.76,.42,'C']
+ ['After cargo cranes',4.55,-191.9,2.76,.42,'C'],
+ ['Wheelhouse · main helm',0,-26.95,0,-.16,'T']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -58,6 +59,7 @@ const names={I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'C
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
 }
 export const machinery=[[0,10.15,2.7,1.5,1.03],[0,1.55,3.5,1.35,.95],
