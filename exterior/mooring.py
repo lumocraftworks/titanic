@@ -33,7 +33,9 @@ def mooring(batches,nav,deck,width,q):
                     for side in [-1,1]:
                         for k in [-1,1]:
                             X,Y=t+side*r,k*(w-.068)
+                            d.rod('port',(X,Y,.16),(X,Y,.183),.054,True,8)
                             d.rod('iron',(X,Y,.16),(X,Y,.215),.036,True,6)
+                            d.rod('port',(X,Y,.214),(X,Y,.235),.019,True,6)
         # Aft-swept breakwater. Follow deck camber and reserve the outer passage.
         wall=Parts(batches,'Breakwater','bow',(0,0,0))
         x0,y0,x1,y1,height=q.breakwater
@@ -50,6 +52,24 @@ def mooring(batches,nav,deck,width,q):
         wall.pipe('iron',[point(i/10,height) for i in range(11)],.042)
         for i in range(9):
             t=i/8
-            wall.girder('chalk',point(t,.01,-.44),point(t,height-.08,-.06),.079,.084,True)
+            # Flanged triangular knees on the dry side. Preserve the two
+            # outboard passages while the end returns remain uncertain.
+            web=Parts(batches,'Detail.BreakKnee','bow',(0,0,0))
+            web.sweep('chalk',[[point(T,h,dy) for h,dy in
+                [(0,-.071),(0,-.455),(.094,-.455),(height-.062,-.111),(height-.062,-.071)]]
+                for T in (t-.0011,t+.0011)],True)
+            wall.girder('chalk',point(t,.076,-.446),point(t,height-.053,-.103),.067,.021,True)
+            web.girder('iron',point(t,.018,-.472),point(t,.018,-.052),.136,.031,True)
+            for delta in [-.004,.004]:
+                for dy in [-.39,-.156]:
+                    web.rod('port',point(t+delta,.028,dy),point(t+delta,.054,dy),.018,True,6)
+            if i<8:
+                wall.girder('chalk',point(t,.031,.074),point(t+.125,.031,.074),.076,.055,True)
+            if 0<i<8 and i%2==0:
+                web.sweep('chalk',[[point(T,h,.068) for T in (t-.006,t+.006)] +
+                    [point(T,h,.08) for T in (t+.006,t-.006)] for h in (.06,height-.03)],True)
+                for j in range(6):
+                    h=.104+j*.14
+                    web.rod('chalk',point(t,h,.079),point(t,h,.102),.016,True,6)
             x,y,_=point(t,0,-.26)
             block(x,y,.056,.19)

@@ -27,6 +27,14 @@ def ground_tackle(batches,nav,deck,q,curve):
         d.rod('iron',(-.16,-reach,h),(.16,-reach,h),.14,n=16)
         for i in [-1,1]:
             d.rod('port',(i*.16,-reach,h),(i*.19,-reach,h),.055,True)
+        # Side plates, trunnion retainers and rim around each sheave.
+        detail=Parts(batches,'Detail.JibBlock','bow',d.origin)
+        for sign in [-1,1]:
+            X=sign*.151
+            detail.box('port',X,-reach,h-.155,.023,.177,.31,True)
+            detail.rod('iron',(X,-reach,h),(X+sign*.05,-reach,h),.043,True,6)
+            detail.pipe('iron',[(sign*.094,-reach+.14*cos(tau*j/16),h+.14*sin(tau*j/16))
+                              for j in range(17)],.016,True,6)
     d.rod('iron',end,(0,-reach,head-.48),.032)
     for side in [-1,1]:
         for k in [-1,1]:

@@ -14,7 +14,7 @@ for(const [i,[,lo,hi,...dimensions]] of service.entries()){
  assert(!clear(0,-q.stewards[3],hi))
 }
 for(const [id,target] of [['S1','Crew stair · D Deck'],['S3','Crew stair · B Deck'],
-  ['S4','Boat Deck · wing cab'],['S5','Boat Deck · wing cab'],['S6','Chart room']]){
+  ['S4','Boat Deck · wing cab'],['S5','Boat Deck · wing cab'],['S6','Chart room'],['S8','A Deck · verandah café'],['S9','A Deck · verandah café']]){
  const [,x,y,yaw,,level]=views[shortcuts.indexOf(id)]
  for(const speed of [1,3,6]){
    const p={x,y,level}
@@ -63,4 +63,4 @@ for(const [section,id] of [['bridge',3],['after',11]]){
  assert(freed)
 }
 delete globalThis.window
-console.log('Service stair, both cab entries, 15 walks, 14 linked frame sets, pitch, culling and eviction passed')
+console.log('Service stair, both cab entries, 21 walks, 14 linked frame sets, pitch, culling and eviction passed')

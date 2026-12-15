@@ -58,6 +58,34 @@ def joinery(batches,deck,register,q):
     for side,key in [(1,'starboard'),(-1,'port')]:
         def part(name,x,s,level,h=0):
             return Parts(batches,name,zone(s),(side*x,s,deck(x,s,level)+h),(0,side))
+        # Sheet 6, registered to the forward expansion strip. Elevations
+        # above and below the plan show different openings on the two sides.
+        def station(pixel):
+            # Register the forwardmost door to the actual house corner.
+            if pixel==1454:return q.roofLadder[1]+.51
+            if pixel==1419:return q.roofLadder[1]+1.51
+            return q.expansion[0]+(909-pixel)*.9144/23.57
+        pixels=([923,949,1019,1113,1160,1231,1301,1348,1419] if side>0 else
+                [925,949,1019,1089,1160,1231,1278,1325,1372,1419])
+        for col in pixels:
+            d=part('Officers',6.95,station(col),'T',.994)
+            frame(d,.526,.936)
+            d.box('deck',0,.079,.234,.571,.058,.058,True)
+            d.box('chalk',0,.055,.946,.7,.186,.066,True)
+        for col in ([1066,1454] if side>0 else [1043,1454]):
+            door(part('OfficersDoor',6.95,station(col),'T'),.788,2.049,True)
+        if side>0:
+            for col in [149,196,243,290,337,384]:
+                d=part('Gymnasium',8.46,station(col),'T',.61)
+                frame(d,.756,1.62,True,3)
+                d.box('chalk',0,.078,.609,.743,.067,.042,True)
+                for j in [-1,1]:
+                    d.rod('buff',(.25*j,.086,.48),(.25*j,.125,.48),.021,True)
+            door(part('GymEntry',8.46,station(419),'T'),.831,2.13)
+            door(part('GymService',8.46,station(466),'T'),.83,2.13,True)
+            for h in [.14,2.53]:
+                d=part('GymStringer',8.46,71.2,'T',h)
+                d.box('chalk',0,.043,0,18.36,.09,.077,True)
         service=[134.8] if side==1 else []
         for s,w in register[key]['bays']:
             if q.privateB[0]<s<q.privateB[2]:continue
@@ -83,7 +111,7 @@ def joinery(batches,deck,register,q):
         for s in [111.5,113.6,115.6,121.2,123.35,125.45,127.5]:
             if side<0 and abs(s-q.stewards[3])<1.3:continue
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
-        for s in [151.9,153.65,155.45,157.1]:
+        for s in q.courtLights:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
         for s,x in [(62.5,6.8),(141.1,q.smokeBase)]:
             door(part('A.Door',x,s,'A'),.78,2.035,s!=132)

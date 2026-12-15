@@ -88,14 +88,32 @@ def aftergear(batches,nav,deck):
 def docking(batches,nav,deck):
     z=deck(0,217.6,'D')
     d=Parts(batches,'Docking','stern',(0,217.6,z))
+    fine=Parts(batches,'Detail.DockGear','stern',(0,217.6,z))
     for side in [-1,1]:
         x=side*1.81
+        for i in range(8):
+            a=tau*i/8
+            X,Y=x+.178*cos(a),.59+.178*sin(a)
+            fine.rod('iron',(X,Y,.084),(X,Y,.129),.021,True,6)
+        for X in [1.6,5.45,8.62]:
+            for S in [-.45,-1.64]:
+                # Curved knee returns terminate under the docking platform.
+                for j in [-1,1]:
+                    fine.pipe('iron',[(side*X+j*.48*(1-cos(k*tau/40)),S,
+                              -.64+.49*sin(k*tau/40)) for k in range(11)],.032,True,6)
+                fine.box('iron',side*X,S,-.214,.74,.127,.074,True)
         d.rod('iron',(x,.59,-.035),(x,.59,.095),.218)
         d.rod('chalk',(x,.59,.095),(x,.59,1.09),.114)
         d.rod('deck',(x-.124,.59,1.173),(x+.124,.59,1.173),.264,n=24)
         for k in [-1,1]:
             X=x+k*.13
             d.rod('chalk',(X,.59,1.173),(X+k*.02,.59,1.173),.213,True,24)
+            for i in range(-6,7):
+                a=i*tau/16
+                def tick(r):return X+k*.022,.59+r*sin(a),1.173+r*cos(a)
+                fine.rod('iron',tick(.126),tick(.192),.006,True,5)
+            fine.rod('iron',tick(0),(X+k*.022,.674,1.279),.011,True,6)
+            fine.rod('buff',(X+k*.02,.59,1.173),(X+k*.055,.59,1.173),.039,True,10)
             d.rod('iron',(X+k*.038,.59,1.173),(X+k*.038,.73,1.53),.019,True)
             d.rod('deck',(X+k*.038,.73,1.53),(X+k*.116,.73,1.53),.033,True)
         nav['obstacles'].append(['D',216.73,217.29,x-.215,x+.215])
@@ -113,6 +131,11 @@ def docking(batches,nav,deck):
     d.rod('deck',(0,.815,-.04),(0,.815,.94),.169,n=16)
     d.rod('iron',(0,.815,.94),(0,.815,1.16),.224,n=20)
     d.rod('chalk',(0,.815,1.16),(0,.815,1.18),.191,True,18)
+    fine.pipe('buff',[(.201*cos(i*tau/32),.815+.201*sin(i*tau/32),1.181) for i in range(33)],.016,True)
+    for i in range(32):
+        a=tau*i/32
+        fine.rod('iron',(.17*cos(a),.815+.17*sin(a),1.184),
+                 (.122*cos(a),.815+.122*sin(a),1.184),.004 if i%4 else .008,True,5)
     d.rod('iron',(-.37,.815,1),(.37,.815,1),.033,True)
     for sign in [-1,1]:
         d.sweep('iron',[[(sign*.355+r*cos(k*tau/12),.815+r*sin(k*tau/12),1+h)

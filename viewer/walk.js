@@ -63,9 +63,11 @@ export const views=[
  ['Bridge · starboard cab',9.68,-22.915,Math.PI/2,-.052,'T'],
  ['Bridge · port cab',-9.68,-22.915,-Math.PI/2,-.052,'T'],
  ['Wheelhouse · chart room',q.chart[0]*2.1,-26.26,aft,-.09,'T'],
- ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T']
+ ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T'],
+ ['Port · verandah entrance',-q.court[2],-163.48,0,-.065,'A'],
+ ['Starboard · verandah entrance',q.court[2],-163.48,0,-.065,'A']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -128,6 +130,7 @@ export function zone(x,y,level='W'){
  if('wdCBA'.includes(level)&&Math.abs(y+q.stewards[3])<1.7&&Math.abs(x)<4.5)
    return 'Crew stair · '+(level==='w'?'E':level.toUpperCase())+' Deck'
  if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
+ if(level==='A'&&Math.abs(x)>3.15&&Math.abs(x)<9.75&&-y>q.court[0]&&-y<q.court[1])return 'A Deck · verandah café'
  if(level==='z')return 'E Deck · dining stairs'
  if(level==='m')return -y<q.passage.dining[0]?'F Deck · forward dining':'F Deck · after dining'
  if(level==='E'&&Math.abs(-y-q.passage.doors[1][1])<1.37)return 'E Deck · cross passage'
@@ -287,6 +290,9 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(label.includes('verandah café'))return 'Return aft through the opening to the promenade and boat deck ladders'
+ if(label==='Boat Deck · wing cab')return 'Return inboard along the bridge wing to the wheelhouse'
+ if(label==='Chart room'||label==='Pilot’s room')return 'Return forward through the doorway to the wheelhouse'
  if(label.startsWith('Crew stair'))return pos.level==='w'?'Cross to starboard to climb · exit port to E passage':'Climb from port · descend from starboard · walk around the aft rail to change sides'
  if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
  if(label.includes(' Grand · ')){

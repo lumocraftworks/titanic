@@ -79,6 +79,8 @@
   "lowerWire": 1.55,
   "kneeRadii": [0.205,0.19],
   "postLegs": [0.094,0.065,0.012],
+  "court": [151,157.8,6.21,1.62],
+  "courtLights": [151.9,153.65,155.45,157.1],
   "chairPitch": 0.673,
   "foldReach": 0.171,
   "boardStock": [0.1397,0.006,6.4],

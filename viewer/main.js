@@ -115,7 +115,7 @@ async function init(){
    ].filter(Boolean).join('\n')
  }
  $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
- canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),targetX?1.4:3,370);e.preventDefault()}}
+ canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),targetX?1.4:3,520);e.preventDefault()}}
  const dialog=()=>document.querySelector('dialog[open]')
  function pose(up){
    standing=up
@@ -127,8 +127,24 @@ async function init(){
  // Browne comparison centred on the calibrated optical axis.
  const [bx,bs,eyeOffset,az,tilt,bank,lens]=q.browne
  const distance=7
- let browne=false,gallery=false
+ let browne=false,gallery=false,study
+ // Camera and aim point in browser world space. Last column is vertical field of view.
+ const photos={
+   AftCourt:[5.67,floor(5.67,-166.7,'A')+1.42,166.7,5.2,floor(6,-157.8,'A')+1.26,157.8,40],
+   Spedden:[-9.5,floor(-9.5,-160.88,'A')+1.34,160.88,1.8,floor(2,-160,'A')+1.04,160,46],
+   Gym:[10.18,floor(10.18,-76.7,'T')+1.52,76.7,9.44,floor(9.44,-66.9,'T')+1.27,66.9,43],
+   WingCab:[8.82,floor(8.82,-22.915,'T')+1.39,22.915,13.22,floor(13.22,-22.915,'T')+1.21,22.915,37],
+   BowWell:[12.21,floor(12.21,-16.65,'B')+1.56,16.65,9.38,floor(9.38,1,'W')-.63,-1,49],
+   Counter:[-34,-14,238,0,-13.84,221,42],
+   Wake:[1.34,floor(1.34,-181.4,'A')+1.55,181.4,1.38,1.24,208.4,35],
+ }
+ function orbit([x,y,z,X,Y,Z]){
+   const r=Math.hypot(x-X,y-Y,z-Z)
+   return [Math.atan2(Z-z,x-X),Math.asin((y-Y)/r),r,Z,Y,X]
+ }
  const angles={
+   ...Object.fromEntries(Object.entries(photos).map(([k,v])=>[k,orbit(v)])),
+   Cobh:[-.751145,.085561,423.469173,79.008262,-47.671643],
    Browne:[-Math.PI/2-az,-tilt,distance,bs-distance*Math.cos(az)*Math.cos(tilt),
            floor(bx,-bs,'A')+eyeOffset+distance*Math.sin(tilt),bx+distance*Math.sin(az)*Math.cos(tilt)],
    Departure:[1.043169,-.058024,299.097563,47.173675,7.461807],
@@ -198,12 +214,13 @@ async function init(){
  }
  let autoDock=false
  function inspect(name){
+   study=name
    gallery=name==='Gallery'
    browne=name==='Browne'
    portBow=name==='PortBow'
-   departure=portBow||name==='Departure'
+   departure=portBow||name==='Departure'||name==='Cobh'
    if(autoDock)dry(false)
-   autoDock=['Screws','Rudder'].includes(name)&&sea.visible
+   autoDock=['Screws','Rudder','Counter'].includes(name)&&sea.visible
    if(autoDock)dry(true)
    if(departure)dry(false)
    profile=name==='Profile'
@@ -224,7 +241,7 @@ async function init(){
    $('dry').setAttribute('aria-pressed',String(enabled))
  }
  $('dry').onclick=()=>{autoDock=false;dry(sea.visible)}
- const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,370),()=>overview)
+ const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,520),()=>overview)
  function jump(i){
    touch.reset()
    const [name,x,y,a,b]=views[i]
@@ -246,11 +263,11 @@ async function init(){
    eye=standing?p.standing:p.seated
    keys.clear();dialog()?.close()
  }
- const serviceKeys=['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM']
+ const serviceKeys=['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','KeyA','KeyS']
  const linkKeys=['BracketLeft','BracketRight','Comma','Period','Semicolon','Quote']
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i].replace(/^S([1-7])$/,(_,n)=>'⇧'+'ZXCVBNM'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^S([1-9])$/,(_,n)=>'⇧'+'ZXCVBNMAS'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
@@ -362,7 +379,7 @@ async function init(){
      camera.position.set(targetX+range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
      if(browne)camera.rotateZ(bank)
-     if(departure)camera.rotateZ(portBow?-.043795:.021109)
+     if(departure)camera.rotateZ(study==='Cobh'?.004536:portBow?-.043795:.021109)
 
    }else{
    if(climb){
@@ -377,7 +394,7 @@ async function init(){
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
-   const fov=overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
+   const fov=overview&&photos[study]?photos[study][6]:overview&&study==='Cobh'?2*Math.atan(Math.max(335,450/camera.aspect)/1098.300953)*180/Math.PI:overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
    manager.closeDetail(camera.position)
    const at=overview?96:-pos.y

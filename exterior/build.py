@@ -170,6 +170,8 @@ install_hatches(q,p,routes,batches,deck_z,box)
 edges(batches,p,q,width,deck_z)
 from officers import fit as fit_officers
 fit_officers(q,batches,deck_z)
+from courts import furnishings
+furnishings(q,batches,deck_z)
 from boats import boats
 boats(q,routes,batches,deck_z)
 install_cranes(q,routes,batches,deck_z)
