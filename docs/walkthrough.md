@@ -32,7 +32,7 @@ Select **Viewpoints** on touch devices or append `?start=c` to the URL to face t
 
 ## Suggested walk
 
-Start with 0 for orientation and 1 to sit down. Stand and walk aft through the centre gap between the two windlasses. Turn toward starboard (left when facing aft) before the second pair of orange drums. Pass outboard of the drums, then follow the hatch side to the end rail opening. Press 3 for a direct start at the stair top. Hold W to reach the well.
+Start with 0 for orientation and 1 to sit down. Stand and pass to port of the hanging hook. Walk aft between the windlasses, then turn outboard before the hatch. Follow the sloping breakwater out toward the rail. Round its outer end and turn back in toward the stair opening. Press 3 for a direct start at the stair top. Hold W to reach the well.
 
 From the forward well look aft and find the **single stair on port**, to your right. Press 4 to line up with it and walk up to B. Turn outboard along the front of the house and then aft around the corner. Both side passages have two flights with an A Deck landing between them. Press B to start at the port flight. On the landing, turn outboard through the doorway to enter A Deck or continue straight to the Boat Deck.
 

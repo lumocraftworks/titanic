@@ -162,6 +162,8 @@ export function guidance(pos){
  if(pos.level==='Q')return 'Compass platform · descend facing aft'
  if(pos.level==='S')return 'Steps at both ends, either side of the centreline'
  if(ladder(pos))return 'E · Climb crew ladder '+(pos.level==='T'?'down':'up')
+ if(pos.level==='W'&&s< -25&&a<1)return 'Pass beside the hook and walk between the windlasses'
+ if(pos.level==='W'&&s< -4&&s>= -20)return 'Follow the breakwater outboard and round its end to reach the stairs'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
  if(pos.level==='B'&&s<26)return 'Crew stairs · turn outboard, then walk aft beside the cabins'
  if(pos.level==='A'&&s<27.35)return 'Forward landing · aft to Boat Deck, forward to B'

@@ -44,6 +44,15 @@ def anchors(batches,p,deck,nav):
             X,Y,_=cable((i+.5)/5)
             nav['obstacles'].append(['W',-Y-1.05,-Y+1.05,X-.245,X+.245])
         nav['obstacles'].append(['W',-32.13,-31.33,side*1.62-.39,side*1.62+.39])
+        # Raised lined troughs under the straight lengths between stoppers.
+        for a,b in [(.058,.214),(.286,.704),(.776,.926)]:
+            def section(t):
+                X,Y,Z=cable(t)
+                return [(X+i,Y,Z+h) for i,h in [(-.206,-.33),(.206,-.33),(.206,-.016),(.155,-.016),
+                                               (.155,-.116),(-.155,-.116),(-.155,-.016),(-.206,-.016)]]
+            c.sweep('deck',[section(a),section(b)])
+            for j in [-1,1]:
+                c.girder('port',*[tuple(v+k for v,k in zip(cable(t),(j*.18,0,-.015))) for t in (a,b)],.059,.018,True)
         for k in range(49):
             X,Y,Z=cable(k/48)
             def point(a,b):
