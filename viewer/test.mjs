@@ -2,6 +2,7 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import {clear,views,move,walk,p,zone,floor} from './walk.js'
+import './check-travel.mjs'
 import './check-routes.mjs'
 import './check-skin.mjs'
 import './check-09.mjs'
@@ -17,7 +18,7 @@ for(const speed of [1,3,6]){
  // Cover centre + six feet + deflector projection + walker radius.
  const stop=13.75+6*.3048+.48+.26
  assert(blocked.y>=stop&&blocked.y<stop+.05)
- assert(Math.abs(stairs.y+.2+.062*Math.min(speed,2))<.001)
+ assert(Math.abs(stairs.y+.2+.14*speed)<.001)
 }
 for(const sign of [-1,1]){
  const pos={x:sign*p.stair_offset,y:3}
@@ -47,6 +48,7 @@ try{
  page.on('request',r=>{if(r.url().endsWith('.glb'))files.push(r.url().split('/').pop())})
  await page.goto(process.argv[2]||pathToFileURL('dist/form/Exterior.html').href)
  await page.locator('#notice').waitFor({state:'hidden',timeout:12000})
+ assert.equal(await page.innerText('#speed'),'Speed 6×')
  await page.waitForTimeout(650)
  await page.screenshot({path:'output/start.png'})
  await page.keyboard.press('Space')

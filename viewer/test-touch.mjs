@@ -17,7 +17,8 @@ try{
    await page.getByRole('button',{name}).tap()
    await ready()
  }
- for(const speed of [3,6]){
+ assert.equal(await el('speed').innerText(),'Speed 6×')
+ for(const speed of [1,3,6]){
    await el('speed').tap()
    assert.equal(await el('speed').innerText(),'Speed '+speed+'×')
  }
@@ -45,10 +46,14 @@ try{
  console.log('Walked down starboard stairs')
  await page.setViewportSize({width:844,height:390})
  await choose(/Officers’ roof ladder/)
- for(const goal of ['Officers’ roof','Boat Deck']){
-   await el('climb').tap()
-   await page.locator('#zone',{hasText:goal}).waitFor({timeout:16000})
- }
+ await el('climb').tap()
+ await page.locator('#zone',{hasText:'Officers’ roof'}).waitFor({timeout:16000})
+ const roofPad=await el('pad').boundingBox()
+ const roofStick={id:1,x:roofPad.x+roofPad.width/2,y:roofPad.y+roofPad.height/2}
+ await touch('touchStart',roofStick)
+ await touch('touchMove',{...roofStick,y:roofStick.y+44})
+ await page.locator('#zone',{hasText:'Boat Deck'}).waitFor({timeout:16000})
+ await touch('touchEnd')
  console.log('Returned from the officers’ roof')
  await choose(/Vertical crew ladder/)
  await el('climb').tap()

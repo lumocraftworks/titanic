@@ -3,6 +3,20 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {sections,fine} from './sections.js'
 
+// Budget up to six seconds for the region ahead. Keep the immediate
+// neighbourhood on both sides for turns, with at most three regions live.
+export function regionPlan(s,compact,velocity,retained){
+ const radius=compact?17:28
+ const ahead=Math.abs(velocity)*(compact?5:6)+2
+ const distance=n=>Math.max(0,sections[n][0]-s,s-sections[n][1])
+ const toward=n=>velocity>0?sections[n][0]>s:velocity<0&&sections[n][1]<s
+ const ordered=Object.keys(sections).sort((a,b)=>distance(a)-distance(b))
+ const required=ordered.filter(n=>distance(n)<2)
+ const wanted=ordered.filter(n=>distance(n)<=Math.max(radius+(retained(n)?8:0),toward(n)?ahead:0))
+ const next=wanted.find(toward)
+ return {required,wanted:[...new Set([...required,...(next?[next]:[]),...wanted])].slice(0,3)}
+}
+
 function release(group){
  const resources=new Set()
  group.traverse(o=>{
@@ -20,10 +34,10 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
  const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
     new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
- let requested=new Set(),bytes=0,unloaded=0
+ let requested=new Set(),bytes=0,unloaded=0,lastMotion=0,heading=0
  async function load(name,signal){
    const data=window.bundled?.[name]
-   const buf=data?Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer:
+   const buf=data?(Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),c=>c.charCodeAt(0))).buffer:
      await fetch(name+'.glb',{signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
    bytes+=buf.byteLength
    const model=(await loader.parseAsync(buf,'')).scene
@@ -32,7 +46,9 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
    group.name=name
    const close=[],chairSets=new Map(),frames=[]
    group.userData.close=close
-   model.traverse(obj=>{
+   // Give navigation a turn between CPU-heavy mesh batches.
+   let deadline=performance.now()+5
+   function collect(obj){
      if(!obj.isMesh)return
      if(!covered&&obj.userData.name?.includes('.Canvas.'))return
      if(covered&&obj.userData.name?.includes('.Detail.Oars.'))return
@@ -59,7 +75,18 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
      }
      if(!groups.has(obj.material))groups.set(obj.material,[])
      groups.get(obj.material).push(geo)
-   })
+   }
+   const objects=[]
+   model.traverse(obj=>{if(obj.isMesh)objects.push(obj)})
+   const pause=()=>new Promise(resolve=>setTimeout(resolve,0))
+   for(const obj of objects){
+     collect(obj)
+     if(signal&&performance.now()>deadline){
+       await pause()
+       signal.throwIfAborted()
+       deadline=performance.now()+5
+     }
+   }
    if(frames.length){
      // Split visibility by individual boat while retaining one regional draw.
      const {geometry,material}=frames[0]
@@ -88,7 +115,12 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
    }
    for(const [mat,parts] of groups){
      mat.side=T.DoubleSide
-     const obj=new T.Mesh(mergeGeometries(parts),mat)
+     if(signal&&performance.now()>deadline){
+       await pause()
+       signal.throwIfAborted()
+       deadline=performance.now()+5
+     }
+     const obj=new T.Mesh(parts.length===1?parts[0]:mergeGeometries(parts),mat)
      obj.castShadow=obj.receiveShadow=true
      group.add(obj)
    }
@@ -96,22 +128,31 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
  }
  const shell=await load('shell')
  scene.add(shell)
- function update(s,overview,compact,eye){
-   const distance=name=>Math.max(0,sections[name][0]-s,s-sections[name][1])
-   const radius=compact?17:28
-   const ordered=Object.keys(sections).sort((a,b)=>distance(a)-distance(b))
-   requested=new Set(overview?[]:ordered.filter(n=>distance(n)<=radius+(live.has(n)?8:0)).slice(0,3))
+ function update(s,overview,compact,eye,velocity=0){
+   const now=performance.now()
+   if(overview)heading=0
+   else if(Math.abs(velocity)>.1){heading=velocity;lastMotion=now}
+   else if(now-lastMotion>1500)heading=0
+   const {required,wanted}=regionPlan(s,compact,heading,n=>live.has(n)||pending.has(n))
+   requested=new Set(overview?[]:wanted)
+   const projected=eye&&eye.clone()
+   if(projected)projected.z=s+heading*1.5
    // Optional detail never blocks entry into the parent walking section.
    if(eye&&!overview)for(const [name,boxes] of bounds){
      if(!requested.has(name.slice(5)))continue
      const limit=name.startsWith('caps-')?(live.has(name)?11:8):(live.has(name)?24:compact?17:20)
-     if(boxes.some(box=>box.distanceToPoint(eye)<limit))requested.add(name)
+     if(boxes.some(box=>box.distanceToPoint(eye)<limit||box.distanceToPoint(projected)<limit))requested.add(name)
    }
    for(const [n,g] of live)if(!requested.has(n)){
      scene.remove(g);release(g);live.delete(n);unloaded++
      renderer.shadowMap.needsUpdate=true
    }
    for(const [n,controller] of pending)if(!requested.has(n))controller.abort()
+   // Give a missing walking surface a slot ahead of speculative detail.
+   if(!overview&&pending.size>=2&&required.some(n=>!live.has(n)&&!pending.has(n))){
+     const optional=[...pending.keys()].reverse().find(n=>!required.includes(n))
+     if(optional)pending.get(optional).abort()
+   }
    for(const name of requested){
      if(live.has(name)||pending.has(name)||performance.now()<retry.get(name)||pending.size>=2)continue
      const ctrl=new AbortController()
@@ -126,7 +167,7 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
      }).finally(()=>pending.delete(name))
    }
    // Never let the player enter an unloaded collision zone.
-   return overview||ordered.filter(n=>distance(n)<2).every(n=>live.has(n))
+   return overview||required.every(n=>live.has(n))
  }
  function closeDetail(position){
    for(const group of live.values()){

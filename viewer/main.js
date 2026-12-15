@@ -4,7 +4,7 @@ import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
 import {q} from './walk.js'
-import {p,views,floor,zone,walk,clamp,ladder,guidance,shortcuts} from './walk.js'
+import {p,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -319,11 +319,11 @@ async function init(){
  window.onblur=()=>{keys.clear();drag=null}
  function useLadder(){
    const to=!overview&&!climb&&ladder(pos)
-   if(to){touch.reset();pose(true);climb={from:{...pos},to,t:0}}
+   if(to){touch.reset();pose(true);climb=ladderTrip(pos,to)}
  }
  $('climb').onclick=useLadder
  const speeds=[1,3,6]
- let pace=0
+ let pace=speeds.indexOf(6)
  $('speed').onclick=()=>{
    pace=(pace+1)%speeds.length
    $('speed').textContent='Speed '+speeds[pace]+'×'
@@ -386,13 +386,15 @@ async function init(){
    look((held('ArrowRight')-held('ArrowLeft'))*dt*1.6,(held('ArrowDown')-held('ArrowUp'))*dt*1.1)
    const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
    const detail=overview&&!departure&&(focus!==96||!!photos[study])
-   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position)
+   const paceNow=held('ShiftLeft')||held('ShiftRight')?6:speeds[pace]
+   const velocity=overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(!climb&&!overview&&ready&&(f||s)){
      if(!standing)pose(true)
-     const boost=held('ShiftLeft')||held('ShiftRight')
-     walk(pos,f,s,yaw,dt,boost?6:speeds[pace])
+     const down=walk(pos,f,s,yaw,dt,paceNow)
+     if(down)useLadder()
    }
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
@@ -404,13 +406,12 @@ async function init(){
 
    }else{
    if(climb){
-     const {from,to}=climb
-     climb.t=Math.min(1,climb.t+dt/3)
-     const t=climb.t,up=from.level==='A'||to.level==='F'
-     const mix=(a,b,t)=>a+(b-a)*t
-     const u=up?clamp((t-.84)/.16,0,1):clamp(t/.16,0,1)
-     const v=up?clamp(t/.84,0,1):clamp((t-.16)/.84,0,1)
-     camera.position.set(mix(from.x,to.x,t),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
+     const {from,to,up,vertical,length}=climb
+     climb.t=Math.min(1,climb.t+dt*travelSpeed(paceNow)/length)
+     const t=climb.t,mix=(a,b,t)=>a+(b-a)*t
+     const u=clamp((up?t-vertical:t)/(1-vertical),0,1)
+     const v=clamp((up?t:t-(1-vertical))/vertical,0,1)
+     camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
      if(t===1){Object.assign(pos,to);climb=null}
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
@@ -428,10 +429,13 @@ async function init(){
      renderer.shadowMap.needsUpdate=true
    }
    const place=overview?'Whole ship':zone(pos.x,pos.y,pos.level)
-   const canClimb=!overview&&!climb&&!!ladder(pos)
+   const destination=!overview&&!climb&&ladder(pos)
+   const canClimb=!!destination
    $('climb').hidden=!canClimb
    const mobile=document.body.classList.contains('touch')
-   const tip=overview||climb||mobile&&canClimb?'':guidance(pos).replace('press E',mobile?'tap Climb':'press E')
+   let tip=overview||climb?'':guidance(pos)
+   if(mobile&&canClimb)tip=destination.level==='F'||pos.level==='A'?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
+   else if(mobile)tip=tip.replace('press E','tap Climb')
    if($('tip').textContent!==tip)$('tip').textContent=tip
    $('tip').hidden=!tip||!$('hint').hidden
    if($('zone').textContent!==place)$('zone').textContent=place

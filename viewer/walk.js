@@ -323,16 +323,25 @@ export function move(pos,dx,dy){
    step(pos,pos.x,-pos.y-dy/n)
  }
 }
-// Limit each advance so a fast frame slows as soon as a stair begins.
+// Keep collision steps short at every pace, including stair transitions.
+export const travelSpeed=multiplier=>1.4*multiplier
+export function ladderTrip(pos,to){
+ const rise=floor(to.x,to.y,to.level)-floor(pos.x,pos.y,pos.level)
+ const length=Math.hypot(to.x-pos.x,to.y-pos.y)+Math.abs(rise)
+ return {from:{...pos},to,t:0,length,vertical:Math.abs(rise)/length,up:rise>0}
+}
 export function walk(pos,forward,right,yaw,seconds,multiplier){
  const norm=Math.max(1,Math.hypot(forward,right))
  const dx=(Math.sin(yaw)*forward+Math.cos(yaw)*right)/norm
  const dy=(Math.cos(yaw)*forward-Math.sin(yaw)*right)/norm
- const slices=Math.max(1,Math.ceil(seconds*1.4*multiplier/.035))
+ const distance=seconds*travelSpeed(multiplier)
+ const slices=Math.max(1,Math.ceil(distance/.035)),step=distance/slices
  for(let i=0;i<slices;i++){
-   const stairs=typeof pos.level==='number'||zone(pos.x,pos.y,pos.level)==='Stairs'
-   const speed=stairs?.62*Math.min(multiplier,2):1.4*multiplier
-   const step=seconds*speed/slices
+   // Only a deliberate approach into the opening starts a descent.
+   if((pos.level==='F'||pos.level==='T')&&Math.abs(dy)>Math.abs(dx)&&step>0){
+     const to=ladder(pos)
+     if(to&&(to.y-pos.y)*dy>0&&floor(to.x,to.y,to.level)<floor(pos.x,pos.y,pos.level))return to
+   }
    move(pos,dx*step,dy*step)
  }
 }
@@ -414,7 +423,7 @@ export function guidance(pos){
  if(pos.level==='R')return 'Compass stair · approach from aft between the skylight and platform'
  if(pos.level==='Q')return 'Compass platform · descend facing aft'
  if(pos.level==='S')return 'Steps at both ends, either side of the centreline'
- if(ladder(pos))return 'E · Climb crew ladder '+(ladder(pos).level==='F'||pos.level==='A'?'up':'down')
+ if(ladder(pos))return ladder(pos).level==='F'||pos.level==='A'?'E · Climb crew ladder':'Walk toward the ladder to descend · E also works'
  if(pos.level==='F')return 'Crew inspection · return to either forward ladder beside the collapsibles'
  if(pos.level==='W'&&s< -25&&a<1)return 'Pass beside the hook and walk between the windlasses'
  if(pos.level==='W'&&s< -4&&s>= -20)return 'Follow the breakwater outboard and round its end to reach the stairs'
