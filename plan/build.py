@@ -8,6 +8,7 @@ from rooms import catalog
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'exterior'))
 from loft import ROWS
+from dining_profile import height as dining_height
 out=root/'docs/spaces'
 out.mkdir(exist_ok=True)
 def read(file):return json.loads((root/file).read_text())
@@ -20,6 +21,7 @@ def interp(rows,s):
 def floor(d,s):
     h=levels[d]
     if d=='Roof':h=2.42 if s>200 else 6.2484 if s>50 else 8.6288
+    if d=='D':h=dining_height(q,s)
     if d=='E':h=interp(q['passage']['profile'],s)
     if d in ('Hold','Lower','Orlop','Tunnel'):return h
     return h+interp(q['sheer'],s)

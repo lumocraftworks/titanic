@@ -1,5 +1,7 @@
 # Source register
 
+
+[Study 24](sprint24.md) follows the D Deck taper, dining saloons and service routes.
 [Study 23](sprint23.md) compares the two second-class stair routes, three public room dimensions and seating capacity against the inquiry and the 1911 Shipbuilder account. [Study 22](sprint22.md) records the restaurant and café evidence.
 
 [Study 21](sprint21.md) registers the smoking room to the raised roof and compares the conflicting length figures with a measurement of the exported walls.
