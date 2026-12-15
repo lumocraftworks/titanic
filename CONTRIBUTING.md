@@ -2,6 +2,34 @@
 
 Research, archival transcription, 3D modeling, materials, viewer code, and review are all welcome. Human and AI-assisted contributions follow the same evidence and review requirements.
 
+## Evidence belongs with each commit
+
+Every commit that changes a historical claim, geometry or access route must carry its evidence. Put a short record in the commit body or link from the body to a specific section of a tracked research note available at that commit. Include new evidence in the same commit as the change. Several commits may cite the same study if each identifies the relevant finding. Keep the references when squashing.
+
+| Include | What a reviewer needs |
+| --- | --- |
+| Change | Deck, side, room or access ID, what changed and the previous and revised dimensions where applicable. |
+| Source | Ship, date or revision, archive ID or stable link and exact sheet, figure, page or photograph detail. Identify the feature used to align the source with the model. |
+| Confidence | Label each claim **documented**, **comparative** (another ship or configuration) or **inferred**. Explain conflicts, assumptions and what could disprove the choice. Keep inferred dimensions adjustable. |
+| Verification | Show the source-to-model comparison, commands and results. For a route, give a reproducible start, both directions, adjacent boundaries and any checks still missing. |
+
+For example, a commit revising the second-class dining saloon could include this body using the [Sprint 23 study](docs/sprint23.md#what-the-evidence-supports).
+
+```text
+D Deck, D044–D046 and D048. Set wall centres at 154.69 and 176.03 m aft
+of the forecastle break. Model span 21.34 m.
+
+Evidence: docs/sprint23.md, “What the evidence supports”, D saloon row.
+Documented: Titanic inquiry gives 70 ft (21.336 m).
+Comparative: 1911 Shipbuilder account gives 71 ft.
+Inferred: wall-centre interpretation and absolute position. Lining thickness open.
+Checked: node viewer/check-23.mjs passed. See P4 seated and standing views.
+```
+
+For viewer-only changes, include reproduction steps and test results. For documentation or tooling, give the relevant source or check. Reviewers should request missing evidence before merging. A passing collision test establishes that a route works in the model. Historical access needs its own evidence.
+
+## Preparing a contribution
+
 1. Define the scope by deck, frame range, and compartment or object. In an issue or pull request, link nearby sections and state which boundaries, stairs, and openings need to align.
 2. Register sources before committing to geometry. Record the ship, date and revision where known, archival identifier, and the location of the relevant detail within the source. Record discrepancies and missing evidence as they arise.
 3. Submit the editable Blender source, the material inputs, and instructions for reproducing the web export. Include an annotated drawing comparison or a written mapping to the relevant dimensions, plus views from normal visitor eye height. Follow the [asset standards](docs/asset-standards.md).
