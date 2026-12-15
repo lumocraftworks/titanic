@@ -15,6 +15,8 @@ def branches(q):
             yield level,side*r,s-width/2,s+width/2
     c,run,width=q.passage['dining']
     edge=q.passage['centre']+q.passage['width']/2
+    _,_,_,station,_,_,width,_=q.stewards
+    yield 'w',edge,station-width/2-.06,station+width/2+.06
     for sign in [-1,1]:
         s=c+sign*(run/2+1.04)
         yield 'z',edge,s-.83,s+.83

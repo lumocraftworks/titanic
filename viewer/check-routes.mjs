@@ -4,6 +4,13 @@ import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[]
 // Through walks from the exposed wells. E side doors open for inspection.
+const serviceStation=q.stewards[3]
+const servicePath=[[-5.78,serviceStation,'E'],[-1.92,serviceStation,'w']]
+for(const destination of 'dCBA'){
+ servicePath.push([1.92,serviceStation,destination],[1.92,serviceStation+1,destination],
+   [-1.92,serviceStation+1,destination],[-1.92,serviceStation,destination])
+}
+roundTrip([...servicePath,[8.9,serviceStation,'T']])
 const portRun=[[-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.1,'E'],
  [-5.78,148.1,'E'],[-5.78,203.04,'E'],[-3.08,203.04,'N']]
 roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,

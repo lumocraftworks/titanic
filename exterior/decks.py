@@ -55,6 +55,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     from passage import passage
     second(q,routes,area,solid,box)
     passage(q,routes,area,solid,box,face)
+    from service_stair import service,limits
+    service(q,routes,area,solid,box)
     # Remove matching openings from each slab. Do not leave hidden floors across stairs.
     def deck(level,a,b,l,r):
         area(level,a,b,l,r)
@@ -83,7 +85,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         for a,b in ([(-w/2,-4.68),(-3.42,w/2)] if z==0 else [(-w/2,w/2)]):
             box('shell','chalk',(a+b)/2,u,z-.18,b-a,.14,1.22)
     centre=q.stewards[3]
-    front,rear=centre-.65,centre+.65
+    front,rear,turn=limits(q)
     # Stepped plan of the promenade houses. Stern entrance occupies a separate shaft.
     for a,b,r in [(22.1,48,9.53),(59.75,70,6.8),(70,75.4,5.05),(75.4,88.1,5.05),
                   (88.1,105.9,8.65),(105.9,110,5.35),(110,front,5),(rear,120,5),(120,129,7.2),
@@ -94,7 +96,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     # Reading & Writing Room occupies the port side alone.
     solid('A',75.4,88.1,-8.65,-5.05,2.765)
     # A-side access from the port promenade. Leave the service door open.
-    solid('A',front,rear,1.61,5,2.765)
+    solid('A',front,rear,turn,5,2.765)
+    solid('A',centre+.65,rear,-5,-turn,2.765)
     for u in (front,rear):
         box('shell','chalk',-4.98,u,2.7432,.18,.14,2.28)
     box('shell','chalk',-4.98,centre,4.94,.18,1.3,.55)

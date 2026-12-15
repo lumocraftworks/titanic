@@ -11,7 +11,7 @@ for(const [,lo,hi,x,bottom,top,w] of flights){
  assert.equal(top,c+Math.sign(x)*run/2)
 }
 // Check both sides of each shared threshold against the same datum.
-assert.equal(nav.portals.length,9)
+assert.equal(nav.portals.filter(([room])=>room!=='w').length,9)
 for(const [room,x,a,b] of nav.portals){
  // A parked leaf occupies 128 mm of the reveal, plus body clearance.
  if(room!=='z')assert(!clear(x+Math.sign(x)*.31,-a-.26,'E'))
@@ -31,7 +31,7 @@ for(const [id,target] of [['E1','e'],['E2','N'],['E3','m'],['E6','k']]){
    if(id==='E3')assert(-pos.y>c+run/2)
  }
 }
-console.log('Verified nine flush thresholds, opposed dining flights, F bulkhead and twelve approach walks')
+console.log('Verified flush thresholds, opposed dining flights, F bulkhead and twelve approach walks')
 
 // Shared-mesh draw batching assumes that the GLB contains one chair design.
 // Verify each place faces its own table and rests on the curved deck.

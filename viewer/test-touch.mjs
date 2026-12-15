@@ -70,7 +70,7 @@ try{
  await page.locator('#zone',{hasText:'D Deck · forward landing'}).waitFor({timeout:30000})
  await touch('touchEnd')
  console.log('Reached D Deck from the forward well')
- for(const [view,goal] of [[/E Deck · dining descent/,'F Deck · after dining'],[/Working passage · Grand door/,'Forward Grand · E Deck'],[/Forward Grand · D Deck lamps/,'Grand Staircase · half landing'],[/Forward Grand · A Deck/,'Grand Staircase · half landing'],[/Forward · F to G/,'G Deck · forward'],[/D Deck · under poop to E/,'E Deck · after landing'],[/starboard boarding entrance/,'B Deck · private promenade']]){
+ for(const [view,goal] of [[/Working passage · crew ascent/,'Crew stair · D Deck'],[/E Deck · dining descent/,'F Deck · after dining'],[/Working passage · Grand door/,'Forward Grand · E Deck'],[/Forward Grand · D Deck lamps/,'Grand Staircase · half landing'],[/Forward Grand · A Deck/,'Grand Staircase · half landing'],[/Forward · F to G/,'G Deck · forward'],[/D Deck · under poop to E/,'E Deck · after landing'],[/starboard boarding entrance/,'B Deck · private promenade']]){
    await choose(view)
    await touch('touchStart',thumb)
    await touch('touchMove',{...thumb,y:thumb.y-44})

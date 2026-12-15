@@ -1,0 +1,40 @@
+"""Return passage beside the transverse service stair, aft of uptake 3."""
+def limits(q):
+    _,_,_,s,l,r,w,_=q.stewards
+    turn,space=q.serviceReturn
+    return s-w/2-.14,s+w/2+turn,r+space
+
+def service(q,routes,area,solid,box):
+    _,_,_,s,l,r,w,_=q.stewards
+    a,b,x=limits(q)
+    z=q.levels
+    u,v=s-w/2,s+w/2
+    # A and B floor apertures are cut in the general deck meshes.
+    for level,hi in zip('wdCB','dCBA'):
+        routes['stairs'].append(['Service',level,hi,s,l,r,w,'x'])
+        L=q.passage['centre']+q.passage['width']/2 if level=='w' else -x
+        area(level,a,b,L,x)
+        if level in 'wdC':
+            def slab(lo,end,left,right):
+                box('shell','deck',(left+right)/2,(lo+end)/2,z[level]-.125,right-left,end-lo,.125)
+            if level=='w':slab(a,b,L,x)
+            else:
+                slab(a,u,L,x)
+                slab(v,b,L,x)
+                slab(u,v,L,l)
+                slab(u,v,r,x)
+        if level!='B':
+            for station in (a,b):
+                solid(level,station-.04,station+.04,L,x,z[hi]-z[level])
+            solid(level,a,b,x-.04,x+.04,z[hi]-z[level])
+            if level=='w':
+                for start,end in [(a,s-w/2-.06),(s+w/2+.06,b)]:
+                    solid(level,start,end,L-.04,L+.04,z[hi]-z[level])
+            else:solid(level,a,b,L-.04,L+.04,z[hi]-z[level])
+    # Prevent a sideways fall onto the stacked flights on the return walks.
+    for level in 'dCBA':
+        for U in (u,v):
+            routes['obstacles'].append([level,U-.035,U+.035,l,r])
+            for h in [.46,.93]:
+                box('shell','iron',0,U,z[level]+h,r-l,.04,.044)
+            for X in [l,0,r]:box('shell','iron',X,U,z[level],.043,.043,.97)

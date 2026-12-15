@@ -246,10 +246,11 @@ async function init(){
    eye=standing?p.standing:p.seated
    keys.clear();dialog()?.close()
  }
+ const serviceKeys=['KeyZ','KeyX','KeyC']
  const linkKeys=['BracketLeft','BracketRight','Comma','Period','Semicolon','Quote']
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i].replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^S([1-3])$/,(_,n)=>'⇧'+'ZXC'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
@@ -311,6 +312,10 @@ async function init(){
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
+   if(e.shiftKey&&serviceKeys.includes(e.code)){
+     jump(shortcuts.indexOf('S'+(1+serviceKeys.indexOf(e.code))))
+     return
+   }
    if(e.shiftKey&&linkKeys.includes(e.code)){
      jump(shortcuts.indexOf('E'+(1+linkKeys.indexOf(e.code))))
      return

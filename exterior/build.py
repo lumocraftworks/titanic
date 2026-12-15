@@ -119,7 +119,9 @@ from covered import reveals
 reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
 from grand import wells
 shaftCuts={v for key,a,m,b,w,r in wells(q) for v in (a,b)}
-cuts=sorted(set(stations)|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+_,_,_,service_s,_,service_x,service_w,_=q.stewards
+service_a,service_b=service_s-service_w/2,service_s+service_w/2
+cuts=sorted(set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -147,6 +149,7 @@ for s,t in zip(cuts,cuts[1:]):
             # Leave the full stairwell open over the C to B half landing.
             start=3 if 157.9<=s<161.5 else 0
             if 183.18<=s<187.15:start=2.9
+            if service_a<=s<service_b:start=service_x
             for _,lo,_,hi,span,_ in wells(q):
                 if lo<=s<hi:start=span
             for i in range(6):
@@ -311,7 +314,7 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior and route study. See docs/sprint15.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
+scene['Study']='Exterior and route study. See docs/sprint16.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
