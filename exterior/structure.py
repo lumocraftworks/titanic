@@ -41,17 +41,3 @@ def structure(q,batches,deck,nav):
             d.girder('chalk',(0,0,-.17),(-side*length,0,-.13),.042,.19,True)
             d.girder('chalk',(0,0,-.264),(-side*length,0,-.224),.143,.026,True)
             d.box('chalk',-side*.07,0,-.33,.215,.202,.095,True)
-    for side in [-1,1]:
-        # Seat and arm brackets on the existing aft bench groups are separate.
-        for i in range(2):
-            s=90.2+i*2.28
-            x=side*13.02
-            d=Parts(batches,'Detail.Buoy',zone(s),(x,s,deck(x,s,'A')+1.4),(0,side))
-            ring=lambda r,y:[(r*cos(j*pi/16),y,r*sin(j*pi/16)) for j in range(33)]
-            d.pipe('chalk',ring(.31,-.09),.078,True)
-            d.pipe('deck',ring(.435,-.09),.012,True,5)
-            for j in range(4):
-                a=j*pi/2+pi/4
-                d.rod('deck',(.24*cos(a),-.09,.24*sin(a)),(.44*cos(a),-.09,.44*sin(a)),.019,True)
-            for j in [-1,1]:
-                d.pipe('iron',[(0,.1,-.14),(j*.23,-.07,-.345),(j*.23,-.19,-.255)],.018,True)

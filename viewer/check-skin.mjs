@@ -37,7 +37,8 @@ for(const [side,sign] of [['port',-1],['starboard',1]]){
  assert(!clear(sign*2.99,-26.65,'T'))
 }
 assert(clear(0,-22.45,'T')&&!clear(0,-20.64,'T'))
-for(const x of [-3.58,-2.64,-1.64,1.64,2.64,3.58])assert(!clear(x,-20.37,'T'))
+for(const [x,s] of [[-3.71,20.99],[-2.75,20.58],[-1.70,20.58],[2.56,20.58],[3.71,20.99]])assert(!clear(x,-s,'T'))
+assert(clear(1.64,-20.58,'T'))
 assert(![...surfaces.keys()].some(k=>k.includes('.Rivets.')))
 
 // Exercise actual section loading, near/far hysteresis and eviction offline.

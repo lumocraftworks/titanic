@@ -34,9 +34,19 @@ def bridge(box,face,deck,nav,z):
             box('bridge','deck',x,s,z,.16,.084,2.1)
         box('bridge','deck',x,25.425,z+2.04,.164,1.11,.09)
         box('bridge','iron',x,25.425,z,.17,.99,.028)
-        for x in [3.98,3.19]:
-            box('shell','chalk',x*side,22.98,z,.097,.115,2.72)
-            nav['obstacles'].append(['T',22.91,23.05,x*side-.05,x*side+.05])
+        # Aft steel bulwark with inboard return and passage beside the house.
+        box('shell','chalk',side*10.15,24.32,z,7.5,.094,1.12)
+        box('shell','deck',side*10.15,24.32,z+1.12,7.5,.14,.051)
+        box('shell','chalk',side*6.45,25.01,z,.1,1.47,1.12)
+        box('shell','deck',side*6.45,25.01,z+1.12,.14,1.47,.051)
+        nav['obstacles'].append(['T',24.26,24.38,*sorted([side*6.4,side*13.9])])
+        nav['obstacles'].append(['T',24.26,25.75,side*6.45-.06,side*6.45+.06])
+        box('shell','chalk',side*4.16,21.08,z,.084,2.52,1.12)
+        box('bridge','deck',side*4.16,21.08,z+1.12,.125,2.52,.051)
+        nav['obstacles'].append(['T',19.82,22.34,side*4.16-.06,side*4.16+.06])
+        for x in [4.16]:
+            box('shell','chalk',x*side,22.29,z,.097,.115,2.72)
+            nav['obstacles'].append(['T',22.23,22.35,x*side-.05,x*side+.05])
         # Curve the windbreak in plan and sweep the little deck extension under it.
         for i in range(18):
             a,b=i/18,(i+1)/18
@@ -78,8 +88,8 @@ def bridge(box,face,deck,nav,z):
 
 def instruments(batches,nav,deck):
     # Static bodies. Keep the passage across the aft half of the shelter free.
-    for x in [-3.58,-2.64,-1.64,1.64,2.64,3.58]:
-        s=20.37
+    wing_equipment(batches,nav,deck)
+    for x,s in [(-3.71,20.99),(-2.75,20.58),(-1.70,20.58),(2.56,20.58),(3.71,20.99)]:
         d=Parts(batches,'Telegraph','bridge',(x,s,deck(x,s,'T')))
         d.rod('iron',(0,0,-.027),(0,0,.095),.218)
         d.rod('chalk',(0,0,.09),(0,0,1.17),.099)
@@ -106,7 +116,7 @@ def instruments(batches,nav,deck):
         for i in range(12):
             a=i*pi/6
             c.rod('iron',(.134*cos(a),.116,.134*sin(a)),(.166*cos(a),.116,.166*sin(a)),.007,True,5)
-    for name,s in [('BridgeWheel',20.72),('MainWheel',25.28)]:
+    for name,s in [('BridgeWheel',20.89),('MainWheel',25.28)]:
         d=Parts(batches,name,'bridge',(0,s,deck(0,s,'T')))
         d.box('deck',0,0,-.03,.48,.45,1.04)
         d.rod('iron',(0,-.4,1),(0,.25,1),.111,n=12)
@@ -127,3 +137,56 @@ def instruments(batches,nav,deck):
             a=i*pi/8
             d.rod('iron',(.155*cos(a),.535+.155*sin(a),1.131),(.117*cos(a),.535+.117*sin(a),1.131),.005,True,5)
         nav['obstacles'].append(['T',s-.775,s+.43,-.66,.66])
+
+def wing_equipment(batches,nav,deck):
+    def item(name,x,s):
+        return Parts(batches,name,'bridge',(x,s,deck(x,s,'T')))
+    for side in [-1,1]:
+        # Signal lamp body and cage only.
+        lamp=item('Signal',side*13.22,22.915)
+        for r,a,b,m in [(.142,2.465,2.55,'iron'),(.038,2.54,2.91,'iron'),(.155,2.9,2.96,'iron'),
+                        (.127,2.96,3.18,'glass'),(.152,3.18,3.24,'iron'),(.068,3.24,3.31,'iron')]:
+            lamp.rod(m,(0,0,a),(0,0,b),r,n=12)
+        for k in range(4):
+            x,y=.127*cos(k*pi/2),.127*sin(k*pi/2)
+            lamp.rod('iron',(x,y,2.96),(x,y,3.18),.013,True)
+        d=item('Pelorus',side*5.02,20.92)
+        for a,b,r,m in [(0,.103,.196,'iron'),(.1,1.12,.081,'chalk'),(1.1,1.18,.178,'deck'),
+                        (1.18,1.215,.153,'buff')]:
+            d.rod(m,(0,0,a),(0,0,b),r,n=16)
+        d.box('iron',0,0,1.22,.276,.025,.03,True)
+        for j in [-1,1]:d.box('iron',.127*j,0,1.24,.022,.025,.097,True)
+        nav['obstacles'].append(['T',20.7,21.14,side*5.02-.21,side*5.02+.21])
+        ring=Parts(batches,'Buoy','bridge',(side*6.45,25.02,deck(6.45,25.02,'T')+.61),(0,side))
+        for m,r,t in [('chalk',.31,.078),('deck',.432,.013)]:
+            ring.pipe(m,[(r*cos(j*pi/16),-.142,r*sin(j*pi/16)) for j in range(33)],t,n=8)
+        for i in range(4):
+            a=i*pi/2+pi/4
+            ring.rod('deck',(.245*cos(a),-.142,.245*sin(a)),(.44*cos(a),-.142,.44*sin(a)),.024,True)
+        for j in [-1,1]:
+            ring.pipe('iron',[(j*.22,0,-.16),(j*.22,-.146,-.332),(j*.22,-.248,-.226)],.019,True)
+        ring.box('iron',0,-.105,.43,.38,.052,.054,True)
+        ring.box('iron',0,-.054,.43,.113,.123,.052,True)
+        t=item('Table',side*4.16,21.95)
+        t.box('deck',-side*.242,0,.81,.48,.656,.039,True)
+        for j in [-1,1]:
+            t.girder('iron',(0,j*.233,.44),(-side*.396,j*.233,.811),.037,.04,True)
+        nav['obstacles'].append(['T',21.61,22.29,*sorted([side*3.66,side*4.2])])
+    f=item('Detail.Instruments',0,19.82)
+    for i in [-4,-3,-2,-1,2,3,4]:
+        x=i*.925
+        f.rod('deck',(x,-.07,.635),(x,-.117,.635),.153,True,16)
+        f.rod('chalk',(x,-.108,.635),(x,-.131,.635),.132,True,16)
+        for j in [-1,1]:f.box('iron',x+j*.091,-.128,.51,.028,.044,.091,True)
+    for h in [.88,1.145]:
+        f.rod('deck',(-.463,-.06,h),(-.463,-.132,h),.084,True,12)
+        f.rod('iron',(-.463,-.156,h),(-.463,-.156,h+.075),.018,True)
+    f.box('deck',.91,-.126,.948,.372,.115,.273,True)
+    f.box('iron',.463,-.127,.942,.184,.126,.273,True)
+    f.box('deck',.463,-.108,1.395,.3,.087,.125,True)
+    f.rod('deck',(.463,-.06,2.23),(.463,-.165,2.23),.151,True,16)
+    f.rod('chalk',(.463,-.161,2.23),(.463,-.179,2.23),.124,True,16)
+    grate=item('Grating',0,21.43)
+    for k in range(11):
+        grate.box('deck',.077*(k-5),0,.013,.046,.42,.029,True)
+    for j in [-1,1]:grate.box('deck',0,.146*j,0,.84,.054,.023,True)
