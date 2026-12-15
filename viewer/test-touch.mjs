@@ -70,6 +70,14 @@ try{
  await page.locator('#zone',{hasText:'D Deck · forward landing'}).waitFor({timeout:30000})
  await touch('touchEnd')
  console.log('Reached D Deck from the forward well')
+ for(const [view,goal] of [[/D Deck · under poop to E/,'E Deck · after landing'],[/starboard boarding entrance/,'B Deck · private promenade']]){
+   await choose(view)
+   await touch('touchStart',thumb)
+   await touch('touchMove',{...thumb,y:thumb.y-44})
+   await page.locator('#zone',{hasText:goal}).waitFor({timeout:40000})
+   await touch('touchEnd')
+   console.log('Reached',goal)
+ }
  await choose(/Port promenade · chairs/)
  await page.locator('#zone',{hasText:'A Deck promenade'}).waitFor({timeout:12000})
  assert.deepEqual(errors,[])

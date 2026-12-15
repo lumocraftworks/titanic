@@ -42,6 +42,11 @@ def door(d,w,h,light=False):
         trim.box('iron',-w/2+.061,.095,z+.009,.129,.012,.087,True)
         for x in [.041,.102]:
             trim.rod('port',(x-w/2,.105,z+.05),(x-w/2,.114,z+.05),.009,True,6)
+    trim.box('port',0,.076,.165,w-.179,.014,.117,True)
+    for sign in [-1,1]:
+        trim.box('iron',sign*(w*.5-.011),.071,.065,.018,.028,h-.096,True)
+        for z in [.13,.196]:
+            trim.rod('iron',(sign*(w*.5-.117),.08,z),(sign*(w*.5-.117),.092,z),.008,True,6)
     trim.box('iron',w*.35,.075,.829,.079,.02,.251,True)
     trim.rod('port',(w*.35,.094,.912),(w*.35,.11,.912),.016,True)
     if light:
@@ -53,8 +58,9 @@ def joinery(batches,deck,register,q):
     for side,key in [(1,'starboard'),(-1,'port')]:
         def part(name,x,s,level,h=0):
             return Parts(batches,name,zone(s),(side*x,s,deck(x,s,level)+h),(0,side))
-        service=[58.5,61.2]+([77.7,134.8] if side==1 else [])
+        service=[134.8] if side==1 else []
         for s,w in register[key]['bays']:
+            if q.privateB[0]<s<q.privateB[2]:continue
             if all(abs(s-u)>.95 for u in service):
                 frame(part('B.Window',13.45,s,'B',.96),w,.895)
         for s in service:

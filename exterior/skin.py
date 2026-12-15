@@ -44,10 +44,21 @@ def joints(q,side,j):
         if j>=len(rows) or s<l-1 or s>r+1:yield s
         s+=step
 
-def plating(q,hull):
+def intervals(a,b,cuts):
+    for l,r in sorted(cuts):
+        if l>=b:break
+        if r<=a:continue
+        if l-a>.002:yield a,l
+        a=max(a,r)
+    if b-a>.002:yield a,b
+
+def plating(q,hull,register):
     # Height below local B. Measured near midships with narrowing toward the ends.
     # Use the original loft as the inside course. Only the exposed lip is built.
     for sign in [-1,1]:
+        ports=register['starboard' if sign>0 else 'port']['ports']
+        doors=hull.doors[sign]
+        # Clip the exposed lap to the door edges and circular light rings.
         for j,depth in enumerate(q.strakes):
             def seam(s):
                 return hull.sheer(s)-depth+max(0,depth-8)*max(0,abs(s-95)-70)*.001
@@ -59,12 +70,20 @@ def plating(q,hull):
             a=-35.4
             end=224 if depth<5.5 else 219 if depth<10 else 214
             if depth<3:a=15.24;end=182.88
-            while a<end-.001:
-                b=min(end,a+6)
-                n=ceil((b-a)/(.36 if a<12 or a>186 else 1.4))
-                mat='red' if seam((a+b)/2)<q.water else 'hull'
-                hull.strip(sign,'Seams',mat,[row(a+(b-a)*i/n) for i in range(n+1)],zone((a+b)/2))
-                a=b
+            cuts=[(s-w/2,s+w/2) for s,z,w,h in doors
+                  if abs(seam(s)-hull.sheer(s)-z)<h/2+.043]
+            for s,z,d in ports:
+                dh=max(0,abs(seam(s)-hull.sheer(s)-z)-.049)
+                if dh<d/2+.008:
+                    span=((d/2+.008)**2-dh**2)**.5
+                    cuts.append((s-span,s+span))
+            for left,right in intervals(a,end,cuts):
+                while left<right-.002:
+                    b=min(right,left+6)
+                    n=ceil((b-left)/(.36 if left<12 or left>186 else 1.4))
+                    mat='red' if seam((left+b)/2)<q.water else 'hull'
+                    hull.strip(sign,'Seams',mat,[row(left+(b-left)*i/n) for i in range(n+1)],zone((left+b)/2))
+                    left=b
             previous=q.strakes[j-1] if j else 0
             for a in joints(q,sign,j):
                 if not (15.4 if previous<3 else -34)<a<end:continue
@@ -77,8 +96,16 @@ def plating(q,hull):
                     def butt(t):
                         h=lo+(hi-lo)*t
                         return [(a+delta+u,h,d) for u,d in [(-.015,-.002),(0,q.lap),(.038,.014),(.062,0)]]
-                    hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'hull',
-                               [butt(i/4) for i in range(5)],zone(a))
+                    cuts=[(z-h/2,z+h/2) for s,z,w,h in doors if abs(a+delta-s)<w/2+.04]
+                    for s,z,d in ports:
+                        dx=max(0,abs(a+delta-s)-.034)
+                        if dx<d/2+.008:
+                            extent=((d/2+.008)**2-dx**2)**.5
+                            cuts.append((z-extent,z+extent))
+                    base=hull.sheer(a)
+                    for bot,top in intervals(lo-base,hi-base,cuts):
+                        hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'hull',
+                               [butt((base+bot-lo+(top-bot)*i/4)/(hi-lo)) for i in range(5)],zone(a))
 
 def openings(skin,register):
     """Closed exterior reveals. Coordinates follow the shell, including below C."""
@@ -93,6 +120,15 @@ def openings(skin,register):
             def panel(name,m,u,v,b,l,d,near=True):
                 points=[(u+i*b/2,v+j*l/2,d) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
                 skin.patch(side,name,m,points,[(0,1,2,3)],sec if near else 'shell')
+            # Turn the surround back into the shell and box the hinge straps.
+            corners=[(s+i*w/2,y+j*h/2) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1),(-1,-1)]]
+            skin.strip(side,'DoorReturn','iron',[[(u,v,-.008),(u,v,.045)] for u,v in corners],sec)
+            for k in [-1,1]:
+                v=y+k*h*.31
+                for d in [-.009,.009]:
+                    panel('DoorStrap','port',s-w*.38,v+d,w*.23,.025,.073)
+                skin.strip(side,'DoorPin','iron',[[(s-w/2+.027*cos(j*tau/10),v+i,.079+.027*sin(j*tau/10))
+                           for i in [-.069,.069]] for j in range(11)],sec)
             panel(kind,'port',s,y,w,h,.032,False)
             panel(kind,'hull',s,y,w-.065,h-.065,.044,False)
             for sign in [-1,1]:

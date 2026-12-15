@@ -19,7 +19,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     area('P',198.96,q.widths[-1][0],-13,13)
     area('W',0,15.24,-13.1,13.1)
     solid('B',18.12,25.9,-9.53,9.53,2.7432)
-    solid('B',25.9,154.6,-13.45,13.45,2.7432)
+    from suites import suites
+    suites(q,routes,area,solid,box)
     solid('B',154.6,157.8,-8.82,8.82,2.7432)
     solid('B',164.6,175.9,-8.86,8.86,2.7432)
     entrance(q,routes,area,solid,box,face,width)

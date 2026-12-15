@@ -40,9 +40,11 @@ export const views=[
  ['Library stair · C to B',1.85,-165.1,0,.08,'C'],
  ['D promenade · aft to E',5.7029,-.82,aft,-.1,'U'],
  ['D Deck · under poop to E',1.9113,-201.6,aft,-.25,'V'],
- ['D Deck · forward to E',5.1829,1,0,-.29,'U']
+ ['D Deck · forward to E',5.1829,1,0,-.29,'U'],
+ ['B Deck · port boarding entrance',-11.47,-57.7,aft,-.07,'B'],
+ ['B Deck · starboard boarding entrance',11.47,-57.7,aft,-.07,'B']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -69,6 +71,7 @@ const names={E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&-y>198.96)return 'Third class · under poop'
  if(level==='C'&&-y<166&&Math.abs(x)<8.85)return 'Second class · library entrance'
@@ -184,6 +187,7 @@ export function ladder(pos){
 }
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
+ if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
  if(['E','N'].includes(pos.level))return 'E Deck landing · return upstairs to D'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'

@@ -106,7 +106,6 @@ loft_v,loft_f,stations,curve=build_form(q,widths,sheer)
 print('Hydrostatics',hydro())
 from skin import Skin,plating
 skin=Skin(batches,loft_v,loft_f,curve,sheer)
-plating(q,skin)
 def absolute(m,pts,section='shell'):
     # face() applies deck rise. These coordinates already include it.
     v,f=batches.setdefault((section,m),([],[]))
@@ -151,6 +150,8 @@ for s,t in zip(cuts,cuts[1:]):
 # W includes both fore decks in walk.js. Keep these physical flights out of
 # the deck switch table while sharing all construction with the other stairs.
 fore=[['Forecastle','W','B',side*p['stair_offset'],p['stair_run'],0,p['stair_width']] for side in (-1,1)]
+register=json.loads((root/'exterior/openings.json').read_text())
+q.bSide={1:register['starboard']['bays'],-1:register['port']['bays']}
 routes=generate(q,box,face,rings,rail,sec,width,fore)
 from fittings import install_cranes,covered_stair,services,cargo_winches
 def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
@@ -181,8 +182,8 @@ from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
 from skin import openings,fasteners
-register=json.loads((root/'exterior/openings.json').read_text())
 openings(skin,register)
+plating(q,skin,register)
 fasteners(q,skin,register)
 from names import lettering
 lettering(skin)
@@ -190,6 +191,9 @@ from edges import edges as deck_edges
 deck_edges(q,face,box,width,deck_z,batches)
 from joinery import joinery
 joinery(batches,deck_z,register,q)
+from suites import trim as suite_trim,gallery
+gallery(q,batches,deck_z,routes)
+suite_trim(q,batches,deck_z)
 from expansion import expansion
 expansion(q,batches,deck_z)
 from bridge import instruments

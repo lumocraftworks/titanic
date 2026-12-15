@@ -126,7 +126,7 @@ async function init(){
  // Browne comparison centred on the calibrated optical axis.
  const [bx,bs,eyeOffset,az,tilt,bank,lens]=q.browne
  const distance=7
- let browne=false
+ let browne=false,gallery=false
  const angles={
    Browne:[-Math.PI/2-az,-tilt,distance,bs-distance*Math.cos(az)*Math.cos(tilt),
            floor(bx,-bs,'A')+eyeOffset+distance*Math.sin(tilt),bx+distance*Math.sin(az)*Math.cos(tilt)],
@@ -155,6 +155,7 @@ async function init(){
    Aft:[.25,.91,33,149,5],
    Well:[-.55,.82,25,189,0],
    Controller:[2.61,.22,3.15,12.95,-.27,7.04],
+   Gallery:[Math.PI/2,.071,3.39,64.60,-.61,-11.47],
    Winch:[3.36,.21,3.24,192.345,-3.51],
    Drains:[3.36,.23,2.75,5.65,-2.53,12.89],
    Cranes:[.115,.145,17.8,9.9,1.25],
@@ -194,6 +195,7 @@ async function init(){
  }
  let autoDock=false
  function inspect(name){
+   gallery=name==='Gallery'
    browne=name==='Browne'
    portBow=name==='PortBow'
    departure=portBow||name==='Departure'
@@ -243,7 +245,7 @@ async function init(){
  }
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i]+'</kbd>'+name
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^B([12])$/,'⇧$1')+'</kbd>'+name
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
@@ -306,7 +308,8 @@ async function init(){
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
-   if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
+   if(e.shiftKey&&/^Digit[12]$/.test(e.code))jump(shortcuts.indexOf('B'+e.code.slice(5)))
+   else if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
    if(e.code==='KeyR')jump(0)
    if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX','KeyZ','KeyT','KeyO','KeyQ'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
    if(['BracketLeft','BracketRight','Comma','Period'].includes(e.code)){
@@ -360,7 +363,7 @@ async function init(){
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
-   const fov=overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
+   const fov=overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
    manager.closeDetail(camera.position)
    const at=overview?96:-pos.y

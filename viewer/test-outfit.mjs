@@ -30,8 +30,8 @@ try{
    console.log(name,await page.locator('#zone').innerText())
  }
  for(const name of process.argv.slice(2)){
-   if(name.length===1){
-     await key(name)
+   if(name.length===1||/^B[12]$/.test(name)){
+     await key(name.length===1?name:'Shift+'+name[1])
      const label=({';':'PromD',"'":'AftD','`':'ForeD','[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)
      await save(label+'-standing')
      await key('Space')

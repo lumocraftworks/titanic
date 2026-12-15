@@ -29,8 +29,21 @@ def edges(q,face,box,width,deck,batches):
                 for u in [a,b]:
                     face(section,'chalk',[p(u,0),p(u,.355),p(u,.355,-.082),p(u,0,-.082)])
                 face(section,'iron',[p(a,.355),p(b,.355),p(b,.355,-.082),p(a,.355,-.082)])
-                for h in [.12,.241]:
-                    face(section,'iron',[p(a,h),p(b,h),p(b,h+.026),p(a,h+.026)])
+                # Riveted perimeter angles and round bar ends. Keep the drain clear.
+                d=Parts(batches,'Detail.DrainFrame',section,(0,0,0))
+                def at(u,h,inset=.035):
+                    x=sign*(width(u)-.074-inset)
+                    return x,-u,deck(x,u,level)+h
+                for u in [a-.032,b+.032]:
+                    d.girder('chalk',at(u,0),at(u,.415),.063,.068,True)
+                    for h in [.06,.173,.29,.387]:
+                        d.rod('port',at(u,h,.061),at(u,h,.083),.014,True,6)
+                for h in [.133,.254]:
+                    d.rod('iron',at(a,h),at(b,h),.016,True,8)
+                d.girder('chalk',at(a,.387),at(b,.387),.062,.061,True)
+                for j in range(7):
+                    u=s+(j-3)*.143
+                    d.rod('port',at(u,.387,.06),at(u,.387,.082),.014,True,6)
                 last=b
             panel(last,end,0,1.06)
             n=16
