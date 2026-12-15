@@ -197,7 +197,7 @@ def funnel(u,inner):
     attachments(batches,sec(u),q.funnels.index(u)+1,u,bottom,center,band,pt)
 for i,u in enumerate(q.funnels):funnel(u,i in (1,2))
 # Estimated transverse sections of the bossings and stern frame.
-# The inner half of each fairing penetrates the shell. No blades are inferred.
+# The inner half of each fairing penetrates the shell.
 def boss(x,sections):
     prev=None
     for u,c,z,rx,rz in sections:
@@ -222,6 +222,8 @@ for i,(y,z) in enumerate(profile):
     a,b=profile[i-1]
     absolute('red',[(-.16,a,b),(.16,a,b),(.16,y,z),(-.16,y,z)])
 rings('shell','red',0,221.14,[(-23.55,.27,.32,0),(-6.75,.27,.32,0)],20)
+from propulsion import propulsion
+propulsion(q,batches)
 from spars import spars
 spars(q,batches,deck_z)
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),

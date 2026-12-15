@@ -124,6 +124,7 @@ async function init(){
  const parallel=new T.OrthographicCamera(-1,1,1,-1,.01,3500)
  let targetX=0,focus=96,elevation=0,profile=false
  const angles={
+   Screws:[-1.32,-.045,22,215,-20.6],
    Orbit:[.33,.20,180,96,0],
    Profile:[0,0,168,96,8],
    Bow:[1.02,.065,60,-15,-2],
@@ -160,6 +161,7 @@ async function init(){
    Cover:[-.285,.095,4.45,117.32,4.95]
  }
  function inspect(name){
+   if(name==='Screws')dry(true)
    profile=name==='Profile'
    ;[yaw,pitch,range,focus,elevation,targetX=0]=angles[name]
    for(const b of $('inspection').children){
@@ -211,7 +213,7 @@ async function init(){
  jump(initial?9:Math.max(0,startIndex))
  if(initial){
    inspect(initial)
-   dry(params.has('dry'))
+   dry(params.has('dry')||initial==='Screws')
  }
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
