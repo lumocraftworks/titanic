@@ -1,5 +1,7 @@
 # Source register
 
+[Study 17](sprint17.md) records the evidence and inference behind the repeated promenade construction, Grand Staircase walls and collapsible boat supports.
+
 [Study 16](sprint16.md) records evidence grades for the service stair, deckhouses, [wing cabs](https://titanic-cad-plans.website/wp-content/uploads/2024/11/The-Instruments-and-Equipment-of-Titanics-Navigating-Bridge.pdf#page=14), [chart-room lights](https://rms-titanic.fr/otb/glossaire/titanic_chart_room_windows.pdf), [30 ft boat frames](https://titanic-cad-plans.website/wp-content/uploads/2024/10/30-ft.-lifeboat-article.pdf#page=2) and deck equipment. The [comparison gallery](views/review16/index.html) links each reference and records which views have surveyed image points.
 
 [Study 15](sprint15.md) compares the [1912 inquiry on access](https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) with the [E](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) drawings. The [1911 passenger accommodation study](https://www.ggarchives.com/OT/Titanic/25-ImageLibrary/TheShipbuilder-06-PassengerAccommodation.html) informs the furniture. Seating capacity and exact door locations remain open questions.

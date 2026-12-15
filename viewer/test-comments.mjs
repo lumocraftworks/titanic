@@ -1,4 +1,5 @@
 import {chromium} from 'playwright'
+import {pathToFileURL} from 'node:url'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import assert from 'node:assert/strict'
@@ -14,9 +15,12 @@ try{
    page.on('pageerror',console.error)
    await page.goto(url+(touch?'?view=Gym':'?start=S4'))
    await page.waitForSelector('#notice',{state:'hidden'})
+   const button=await page.locator('#comment').boundingBox()
+   assert(button.x>=0&&button.x+button.width<=page.viewportSize().width)
    if(touch)await page.tap('#comment')
    else await page.keyboard.press('Enter')
    await page.waitForSelector('#observationText')
+   if(touch)await page.screenshot({path:'output/comment-touch17.png'})
    await page.keyboard.type('Check W and D.')
    await page.click('#saveComment')
    await page.waitForSelector('#saved',{timeout:10000})
@@ -38,4 +42,16 @@ try{
    console.log(note.mode,note.zone,stem)
    await page.close()
  }
+ const offline=await browser.newPage()
+ await offline.goto(pathToFileURL('dist/form/Exterior.html').href,{timeout:60000})
+ await offline.click('#comment')
+ await offline.fill('#observationText','Offline observation')
+ await offline.click('#saveComment')
+ const downloading=offline.waitForEvent('download')
+ await offline.click('#downloadComment')
+ const saved=await downloading
+ const exported=JSON.parse(fs.readFileSync(await saved.path(),'utf8'))
+ assert.equal(exported.text,'Offline observation')
+ assert(exported.image.startsWith('data:image/jpeg;base64,'))
+ console.log('Standalone export passed')
 }finally{await browser?.close();server.kill()}
