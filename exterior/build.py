@@ -228,6 +228,8 @@ passenger.furnish(q,batches,deck_z,register)
 passenger.lining(q,routes,box,batches,deck_z)
 import second_class
 second_class.furnish(q,routes,batches,deck_z,register)
+import galley
+galley.fit(q,routes,batches,deck_z)
 import restaurant
 restaurant.fit(q,routes,batches,deck_z,register)
 import salon

@@ -132,6 +132,9 @@ def rooms(q,routes,area,solid,box):
     for level,x,s,n,style in tables():
         r=radius(n)
         routes['obstacles'].append([level,s-r,s+r,x-r,x+r])
+    for sign in [-1,1]:
+        for s in [86.88,93.7]:
+            routes['obstacles'].append(['d',s-.145,s+.145,*sorted([sign*9.38,sign*13.3])])
     from second_class import rooms as second_rooms
     second_rooms(q,routes,wall,solid,area,box)
     # Raised panelled pilasters, free pillars and beams.
@@ -165,22 +168,26 @@ def leaves(p):
                 yield sign,-sign*outer,s,sign*(c+outer*w/2)
 
 def radius(n):
-    return {2:.76,4:.94,6:1.12}[n]
+    return {2:.76,4:.94,6:1.12,8:1.18,12:1.45}[n]
 
 def tables():
-    # Comparative Fig. 76 furniture islands. Preserve the longitudinal
-    # aisles and the transverse approach at each end.
+    # Trace the three longitudinal bands either side of the two casings.
+    # Seat counts are a comparative pattern, not a passenger manifest.
     for sign in [-1,1]:
-        for x in [7.46,9.67,11.89]:
-            for i in range(11):
-                yield 'd',sign*x,75.25+i*2.75,6 if x!=9.67 and i%3==1 else 4,'saloon'
-        for i in range(8):
-            yield 'd',sign*2.25,81.96+i*2.95,4,'saloon'
+        for x,stations,places in [
+            (12.02,[74.65,76.87,79.24,81.78,84.06,85.94,87.82,90.28,92.78,94.66,96.54,98.82,101.19,103.67,106],[4,6,6,6,4,2,4,6,4,2,4,6,6,6,4]),
+            (9.67,[77.16,80.72,90.28,99.86,103.42],[8]*5),
+            (7.43,[75.12,77.59,79.53,81.85,84.62,87.52,90.28,93.04,95.94,98.71,101.03,102.97,105.44],[8,4,4,8,6,8,4,8,6,8,4,4,8]),
+            (2.56,[82.16,85.33,88.33,91.82,94.82,97.99],[4,6,4,4,6,4])]:
+            assert len(stations)==len(places)
+            for s,n in zip(stations,places):
+                yield 'd',sign*x,s,n,'saloon'
         for x in [7.7,11.91]:
             for s in [63.35,66,68.65,71.15]:
                 yield 'd',x*sign,s,4,'reception'
         for s in [65.95,71.15]:yield 'd',9.76*sign,s,2,'reception'
-    for i in range(7):yield 'd',0,83.43+i*2.95,6,'saloon'
+    for s,n in [(83.1,6),(86.52,6),(90.28,12),(94.04,6),(97.46,6)]:
+        yield 'd',0,s,n,'saloon'
     for x in [-11.65,-8.85,-6.05,-3.25,-.45,2.35]:
         for i in range(3):yield 'B',x,144.68+2.97*i,4 if i!=1 else 6,'restaurant'
     for s in [145.25,151.52]:yield 'B',7.33,s,4,'restaurant'
@@ -237,6 +244,28 @@ def furnish(q,batches,deck,register):
         for z,t,R in [(0,.055,.254),(.054,.106,.117),(.14,.513,.065),(.64,.084,r*.67),(.718,.045,r)]:
             d.rod('deck',(0,0,z),(0,0,z+t),R,True,20 if R>.3 else 10)
 
+        if style=='saloon':
+            for i in range(n):
+                a=chair_angle(n,i)
+                X,Y=(r-.145)*cos(a),(r-.145)*sin(a)
+                d.rod('chalk',(X,Y,.764),(X,Y,.78),.115,True,12)
+                d.rod('chalk',(X,Y,.78),(X,Y,.788),.088,True,12)
+                X,Y=X-.131*sin(a),Y+.131*cos(a)
+                d.rod('glass',(X,Y,.766),(X,Y,.864),.029,True)
+    # Two pairs of transverse screens form recessed side bays on the plate.
+    for side in [-1,1]:
+        for s in [86.88,93.7]:
+            x=side*11.37
+            d=Parts(batches,'SaloonBay',zone(s),(x,s,deck(x,s,'d')))
+            d.box('chalk',0,0,-.02,3.84,.085,2.84,True)
+            for z in [.082,.76,2.41,2.65]:d.box('chalk',0,0,z,3.87,.16,.103,True)
+            for i in range(5):
+                d.box('chalk',-.01+(i-2)*.921,0,0,.089,.149,2.77,True)
+            d.box('deck',-side*1.89,0,0,.18,.29,2.78,True)
+
+def chair_angle(n,i):
+    return 2*pi*i/n+(pi/4 if n==4 else pi/2)
+
 def seats(deck,scene,sections,materials):
     # One shared chair mesh per frame type. Local back is +X.
     import bpy
@@ -269,7 +298,7 @@ def seats(deck,scene,sections,materials):
             mesh.materials.append(materials['deck'])
             meshes[name]=mesh
         for i in range(n):
-            theta=2*pi*i/n+(pi/4 if n==4 else pi/2)
+            theta=chair_angle(n,i)
             X=x+(radius(n)-.265)*cos(theta)
             S=s-(radius(n)-.265)*sin(theta)
             ob=bpy.data.objects.new(name,meshes[name])

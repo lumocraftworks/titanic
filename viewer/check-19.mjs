@@ -39,7 +39,7 @@ for(const region of ['bridge','amidships','after']){
      assert(!clear(x,-s,level))
      const theta=2*Math.atan2(o.rotation?.[1]??0,o.rotation?.[3]??1)
      const row=nav.obstacles.find(([l,a,b,u,v])=>l===level&&s>a&&s<b&&x>u&&x<v&&
-       Math.abs((b-a)-(v-u))<.001&&b-a>1.5&&b-a<2.3)
+       Math.abs((b-a)-(v-u))<.001&&b-a>1.5&&b-a<3.0)
      assert(row,o.name)
      const [,a,b,u,v]=row,r=(b-a)/2-.265
      assert(Math.hypot(x-(u+v)/2-r*Math.cos(theta),s-(a+b)/2+r*Math.sin(theta))<.001,o.name)
@@ -48,6 +48,6 @@ for(const region of ['bridge','amidships','after']){
    }
  }
 }
-for(const [[,a,b],n] of tables)assert.equal(n,({152:2,188:4,224:6})[Math.round(100*(b-a))])
-assert.equal(count,578+8) // Two four-tops along the café screen.
+for(const [[,a,b],n] of tables)assert.equal(n,({152:2,188:4,224:6,236:8,290:12})[Math.round(100*(b-a))])
+assert.equal(count,472+92+80+12) // Saloon, restaurant, reception and café.
 console.log('30 thresholds, 94 closed leaves, 10 viewpoints,',tables.size,'table groups and',count,'seat placements passed')
