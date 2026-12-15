@@ -16,7 +16,8 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | U, X, Y | Port and side steps to the lounge roof, aft steps to the smoking room roof |
 | C, J | Compass platform approach and stewards’ stair on A |
 | K, I | Aft entrance from B and C respectively |
-| 0 | Whole ship. Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
+| Z, O, T | Forward cargo crane, after cargo cranes and third funnel |
+| 0 | Whole ship. Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
 
 ## Touch controls

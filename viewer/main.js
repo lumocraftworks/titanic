@@ -83,7 +83,7 @@ async function init(){
    }
  }
  // Simple rigging lines convey vertical scale, without prescribing attachment details.
- for(const [x,y] of [[-9.9,2],[9.9,2],[0,35],[-9,-14],[9,-14]]){
+ for(const [x,y] of [[-9.9,2],[9.9,2],[0,35],[-11.4,-14],[11.4,-14]]){
    const a=new T.Vector3(0,22,1.92-my),b=new T.Vector3(x,floor(x,y)+.9,-y)
    const rope=add(new T.CylinderGeometry(.022,.022,a.distanceTo(b),6),iron,0,0,0)
    rope.position.lerpVectors(a,b,.5)
@@ -151,8 +151,9 @@ async function init(){
    Amidships:[-.36,.91,33,94,5],
    Aft:[.25,.91,33,149,5],
    Well:[-.55,.82,25,189,0],
-   Cranes:[.73,.24,14,10,1.1],
-   Pipes:[-1.31,.13,16,115.8,11.8]
+   Cranes:[.115,.145,17.8,9.9,1.25],
+   Pipes:[-1.33,.22,13.5,116.5,11.6],
+   Cover:[-.285,.095,4.45,117.32,4.95]
  }
  function inspect(name){
    profile=name==='Profile'

@@ -139,9 +139,12 @@ for s,t in zip(stations,stations[1:]):
                 u=s+(t-s)*i/count
                 box(sec(u),'chalk',sign*width(u),u,z,.07,.07,1.05)
 routes=generate(q,box,face,rings,rail,sec,width)
-from fittings import install_cranes
+from fittings import install_cranes,covered_stair,services,cargo_winches
 def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
 install_cranes(q,routes,batches,deck_z)
+covered_stair(q,routes,batches,deck_z)
+services(q,batches,deck_z)
+cargo_winches(routes,batches,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
 # below the superstructure. They are shallow geometric markers, not holes.
@@ -174,6 +177,7 @@ def funnel(u,inner):
         absolute('iron',[pt(l,center),pt(r,center),pt(r,center,.955),pt(l,center,.955)])
         absolute('iron',[pt(l,center,.955),pt(r,center,.955),pt(r,center-5,.955),pt(l,center-5,.955)])
     absolute('iron',[pt(i*math.tau/48,center-5,.955) for i in range(48)])
+    if u==q.funnels[2]:return
     for sign in [-1,1]:
         x=sign*(rx+.09)
         rings(sec(u),'iron',x,u,[(8.15,.14,.14,0),(center-5-sheer(u),.14,.14,(center-5-bottom)/6)],12)

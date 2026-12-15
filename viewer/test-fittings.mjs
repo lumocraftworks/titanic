@@ -26,7 +26,7 @@ try{
  await key('o')
  await save('aft')
  await key('0')
- for(const name of ['Cranes','Pipes','Well']){
+ for(const name of ['Cranes','Pipes','Cover','Well']){
    await page.locator('#inspection').getByText(name,{exact:true}).click()
    await save(name)
  }
