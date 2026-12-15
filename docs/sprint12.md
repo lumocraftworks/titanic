@@ -1,5 +1,7 @@
 # Study 12 · The promenade behind the windows
 
+[Study 13](sprint13.md) continues the walks below E and revisits the A Deck photograph.
+
 [Walking controls](walkthrough.md) · [54 connections](views/routes12.svg) · [Blender study](../exterior/Outfit.blend) · [Dimensions](../exterior/controls.json)
 
 ![Port B boarding entrance looking aft through the open partition](views/Gallery12.png)

@@ -1,5 +1,7 @@
 # Source register
 
+[Study 13](sprint13.md) compares the upper stair openings and promenade bays in Court Exhibit 14 with the [inquiry accommodation report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php), the [Bäbler collection](https://titanicverein.ch/titanic/bauplane-olympic-titanic/) and [Olympic stair moulding](https://www.titanicmuseum.org/artefacts/rms-olympic-grand-staircase-oak-moulding/). The study separates route evidence from estimated detail.
+
 ## Target configuration
 
 The working target is Titanic, Harland & Wolff yard no. 401, completed and fitted for her maiden voyage in April 1912. A specific port, hour, weather condition, or arrangement of loose items is outside the first milestone. Record any choices that depend on a precise date. The museum's dated shipyard photo records identify yard no. 401 and record delivery on 2 April 1912. [National Museums NI, HOYFM.HW.H1713](https://collections.nationalmuseumsni.org/object-hoyfm-hw-h1713).

@@ -4,6 +4,8 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 
 | Control | Action |
 | --- | --- |
+| Shift + 3 to 6 | Forward A and Boat Deck, after A, forward E (`?start=G1` to `?start=G4`) |
+| Shift + 7 to 9 | E working passage, C library descent, F forward stair (`?start=G5` to `?start=G7`) |
 | Shift + 1, Shift + 2 | B Deck boarding entrances on port and starboard (`?start=B1`, `?start=B2`) |
 | Semicolon | Forward D promenade, looking aft toward E stairs (`?start=%3B`) |
 | Apostrophe | D below the poop, looking aft down to E (`?start=%27`) |
@@ -44,7 +46,7 @@ Run `node viewer/test-touch.mjs` for Chromium touch emulation or append the LAN 
 
 Choose **Viewpoints** and either **B Deck** boarding entrance. Go through the open partition, staying between the chairs. The doors through the ship’s side remain closed. For the photo comparisons choose **Whole ship**, then **Gallery** or **Browne**. Other inspection views include **Steam**, **Cowls**, **Winch** and **Drains**.
 
-On **D promenade · aft to E**, walk straight past both hold trunks and down to E Deck. **D Deck · forward to E** and **D Deck · under poop to E** start under the upper flights. Turn back at the bottom. See [the illustrated walks](sprint12.md) and [separate D and E panels](views/routes12.svg).
+On **D promenade · aft to E**, walk straight past both hold trunks and down to E Deck. **D Deck · forward to E** and **D Deck · under poop to E** start under the upper flights. Continue around the stair to descend where available. See [the lower continuations](sprint13.md), [all 98 connections](views/routes13.svg), [the illustrated walks](sprint12.md) and [separate D and E panels](views/routes12.svg).
 
 ## Well decks and library stair
 
@@ -86,6 +88,10 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 13 test record
+
+See [the photo comparison, seated and standing views and route tests](sprint13.md). Run `node viewer/check-13.mjs` after the build to verify the trim, stair clearances and approaches.
 
 ### Study 12 test record
 
