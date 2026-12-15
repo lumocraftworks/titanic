@@ -92,7 +92,142 @@ def rooms(q,routes,area,solid,box):
     wall('B',width,a,end,axis=True)
     wall('B',-width,b,end,axis=True)
     wall('B',c,b,end,[(p['cafeDoor'],1.7,'Café crossover')],True)
-    fittings(q,routes,solid,box)
+    for level,x,s,n,style in tables():
+        r=radius(n)
+        routes['obstacles'].append([level,s-r,s+r,x-r,x+r])
+    # Raised panelled pilasters, free pillars and beams.
+    for sign in (-1,1):
+        for s in [63.4,68.65,75.7,81.2,86.7,92.2,97.7,103.2]:
+            for x in [6.04,10.71]:
+                if s>73 and x>10:continue
+                x*=sign
+                solid('d',s-.13,s+.13,x-.13,x+.13,3.07)
+                for z,w,h in [(0,.36,.26),(.26,.32,.054),(2.61,.32,.16),(2.77,.51,.09)]:
+                    box('amidships','chalk',x,s,Z['d']+z,w,w,h)
+            box('amidships','chalk',sign*8.21,s,Z['d']+2.86,10.22,.21,.21)
+        for s in [51.5,55.1]:
+            box('bridge','deck',sign*13.278,s,Z['d'],.073,1.42,2.17)
+            for y in [-.67,0,.67]:box('bridge','buff',sign*13.23,s+y,Z['d'],.042,.043,2.17)
+    for sign,face,station,x in leaves(p):
+        routes.setdefault('cabinLeaves',[]).append([station,x,face])
+        routes['obstacles'].append(['C',station-.47,station+.47,x-.125,x+.125])
 
-def fittings(q,routes,solid,box):
-    pass
+def leaves(p):
+    # Approximate exposed leaves on the comparative C plate. The two
+    # transverse corridors and the casing break the inner rhythm.
+    c,w=p['alley']
+    for sign in [-1,1]:
+        for outer in [1,-1]:
+            for j in range(19):
+                s=61.6+j*3.57+(-.23 if j%2 else .23)
+                if outer<0 and (any(abs(s-t)<1.22 for t in p['crossings']) or 110<s<118):continue
+                yield sign,-sign*outer,s,sign*(c+outer*w/2)
+
+def radius(n):
+    return {2:.76,4:.94,6:1.12}[n]
+
+def tables():
+    # Comparative Fig. 76 furniture islands. Preserve the longitudinal
+    # aisles and the transverse approach at each end.
+    for sign in [-1,1]:
+        for x in [7.46,9.67,11.89]:
+            for i in range(11):
+                yield 'd',sign*x,75.25+i*2.75,6 if x!=9.67 and i%3==1 else 4,'saloon'
+        for i in range(8):
+            yield 'd',sign*2.25,81.96+i*2.95,4,'saloon'
+        for x in [7.7,11.91]:
+            for s in [63.35,66,68.65,71.15]:
+                yield 'd',x*sign,s,4,'reception'
+        for s in [65.95,71.15]:yield 'd',9.76*sign,s,2,'reception'
+    for i in range(7):yield 'd',0,83.43+i*2.95,6,'saloon'
+    for x in [-11.65,-8.85,-6.05,-3.25,-.45,2.35]:
+        for i in range(3):yield 'B',x,144.68+2.97*i,4 if i!=1 else 6,'restaurant'
+    for i in range(4):yield 'B',12.24,144.34+i*2.46,2,'cafe'
+    for s in [145.2,151.7]:yield 'B',9.85,s,2,'cafe'
+    for x in [7.97,11.7]:yield 'B',x,138.4,4,'reception'
+
+
+from math import pi,sin,cos
+from fittings import Parts
+from skin import zone
+
+def furnish(q,batches,deck,register):
+    from joinery import frame
+    p=q.passenger
+    for _,face,s,x in leaves(p):
+        d=Parts(batches,'CabinLeaf',zone(s),(x+face*.05,s,deck(x,s,'C')),(0,face))
+        d.box('deck',0,.015,.013,.78,.036,2.02,True)
+        for j in [-1,1]:
+            d.box('chalk',j*.415,.042,0,.062,.091,2.1,True)
+            d.box('deck',j*.325,.051,.13,.04,.035,1.79,True)
+        for z in [.119,.81,1.87,2.05]:
+            d.box('deck',0,.054,z,.73 if z<2 else .91,.051,.066,True)
+        d.box('buff',.26,.062,.86,.083,.035,.22,True)
+        d.rod('buff',(.26,.069,.97),(.26,.135,.97),.023,True)
+        d.rod('buff',(.26,.132,.97),(.14,.132,.97),.015,True)
+        d.box('port',0,.05,1.56,.17,.026,.068,True)
+    for hand,key in [(-1,'port'),(1,'starboard')]:
+        # Interior window reveals track the existing exterior stations.
+        for s,w in register[key]['bays']:
+            if (143 if hand<0 else 136.2)+.45<s<154.2:
+                x=hand*13.27
+                frame(Parts(batches,'RestaurantWindow','after',(x,s,deck(x,s,'B')+.96),(0,-hand)),w,.895,False,2)
+        for s,h,D in register[key]['ports']:
+            if not (60<s<107 and -4.7<h<-4.05):continue
+            x=hand*13.29
+            d=Parts(batches,'SaloonLights',zone(s),(x,s,deck(x,s,'d')+.94),(0,-hand))
+            frame(d,.93,1.54,False,3)
+            for j in range(1,5):d.box('chalk',0,.058,.3*j,.93,.03,.022,True)
+            d.box('chalk',0,.09,1.57,1.17,.21,.085,True)
+        for x in [p['alley'][0]-p['alley'][1]/2,p['alley'][0]+p['alley'][1]/2]:
+            for i in range(23):
+                s=61.25+i*3
+                if x<7.68 and any(abs(s-u)<2.1 for u in p['crossings']):continue
+                d=Parts(batches,'AlleyRails',zone(s),(x*hand,s,deck(x,s,'C')))
+                for z in [.05,.89,2.46]:d.box('deck',0,0,z,.147,3,.077,True)
+    for s in [144.03,145.47,146.91,150.57,152.01,153.45]:
+        for face in [-1,1]:
+            x=p['restaurant'][3]+face*.05
+            frame(Parts(batches,'CafeScreen','after',(x,s,deck(x,s,'B')+.72),(0,face)),1.2,1.6,True,3)
+    for level,x,s,n,style in tables():
+        d=Parts(batches,'PassengerTable',zone(s),(x,s,deck(x,s,level)))
+        r=radius(n)-.48
+        for z,t,R in [(0,.055,.254),(.054,.106,.117),(.14,.513,.065),(.64,.084,r*.67),(.718,.045,r)]:
+            d.rod('deck',(0,0,z),(0,0,z+t),R,True,20 if R>.3 else 10)
+
+def seats(deck,scene,sections,materials):
+    # One shared chair mesh per frame type. Local back is +X.
+    import bpy
+    meshes={}
+    for level,x,s,n,style in tables():
+        cane=style in ['reception','cafe']
+        name='CaneChair' if cane else 'SaloonChair'
+        if name not in meshes:
+            data={}
+            d=Parts(data,name,'shell',(0,0,0))
+            for j in [-1,1]:
+                for k in [-1,1]:
+                    d.rod('deck',(j*.194,k*.194,-.005),(j*.16,k*.16,.435),.021,n=6)
+                d.rod('deck',(-.17,j*.18,.21),(.17,j*.18,.21),.014,n=5)
+                d.rod('deck',(.16,j*.16,.43),(.235,j*.205,.915),.023,n=6)
+                if cane:
+                    d.pipe('deck',[(.215,j*.2,.687),(-.145,j*.22,.638),(-.16,j*.17,.426)],.022,n=6)
+            d.box('deck',0,0,.417,.427,.439,.049)
+            for j in range(-2,3):
+                y=j*.065
+                d.rod('deck',(.178,y,.455),(.254,y,.866),.011 if cane else .019,n=5)
+            d.pipe('deck',[(.235+.023*(1-u*u),.213*u,.894+.032*(1-u*u)) for u in [-1,-.5,0,.5,1]],.034,n=7)
+            mesh=bpy.data.meshes.new(name)
+            mesh.from_pydata(data[('shell','deck',name)][0],[],data[('shell','deck',name)][1])
+            mesh.update()
+            mesh.materials.append(materials['deck'])
+            meshes[name]=mesh
+        for i in range(n):
+            theta=2*pi*i/n+(pi/4 if n==4 else pi/2)
+            X=x+(radius(n)-.265)*cos(theta)
+            S=s-(radius(n)-.265)*sin(theta)
+            ob=bpy.data.objects.new(name,meshes[name])
+            ob.location=(X,-S,deck(X,S,level))
+            ob.rotation_euler.z=theta
+            scene.collection.objects.link(ob)
+            sections[zone(s)].append(ob)

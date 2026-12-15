@@ -30,7 +30,7 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
    group.name=name
-   const close=[],chairs=[],frames=[]
+   const close=[],chairSets=new Map(),frames=[]
    group.userData.close=close
    model.traverse(obj=>{
      if(!obj.isMesh)return
@@ -41,8 +41,9 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
        frames.push(obj)
        return
      }
-     if(obj.userData.name?.startsWith('DiningChair')){
-       chairs.push(obj)
+     if(/^(Dining|Cane|Saloon)Chair/.test(obj.userData.name)){
+       if(!chairSets.has(obj.geometry))chairSets.set(obj.geometry,[])
+       chairSets.get(obj.geometry).push(obj)
        return
      }
      const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
@@ -73,14 +74,14 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
      close.push(batch)
      group.add(batch)
    }
-   if(chairs.length){
+   for(const chairs of chairSets.values()){
      const {geometry,material}=chairs[0]
      material.side=T.DoubleSide
      const seats=new T.InstancedMesh(geometry,material,chairs.length)
      chairs.forEach((o,i)=>seats.setMatrixAt(i,o.matrixWorld))
      seats.computeBoundingBox()
      seats.name='Dining chairs'
-     seats.userData.range=5
+     seats.userData.range=chairs[0].userData.name.startsWith('DiningChair')?5:16
      seats.visible=false
      close.push(seats)
      group.add(seats)

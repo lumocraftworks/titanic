@@ -35,7 +35,7 @@ def export(name,objects):
     for ob in objects:
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',
-        use_selection=True,export_apply=name not in ('amidships','fine-bridge','fine-after'),export_yup=True,export_texcoords=False)
+        use_selection=True,export_apply=name not in ('bridge','after','amidships','fine-bridge','fine-after'),export_yup=True,export_texcoords=False)
 # Keep the two accurate deck surfaces in the common shell.
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
@@ -217,6 +217,8 @@ from bridge import instruments
 instruments(batches,routes,deck_z)
 from structure import structure
 structure(q,batches,deck_z,routes,fore)
+import passenger
+passenger.furnish(q,batches,deck_z,register)
 from wellstairs import trim
 trim(q,batches,deck_z)
 from lower import finish,sidelights
@@ -307,6 +309,7 @@ for (section,key,*part),(v,f) in batches.items():
         section='fine-'+section
     sections.setdefault(section,[]).append(ob)
 chairs(q,deck_z,scene,sections['amidships'],materials)
+passenger.seats(deck_z,scene,sections,materials)
 from boats import frame_sets
 frame_sets(q,routes,deck_z,scene,sections,materials)
 bpy.context.view_layer.update()

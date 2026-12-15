@@ -37,7 +37,13 @@ try{
      const [width,height]=format[name]||[980,729]
      await page.setViewportSize({width,height})
    }
-   if(name.length===1||/^[BGES][1-9]$/.test(name)){
+   if(/^R[1-8]$/.test(name)){
+     await page.click('#views')
+     await page.locator('#list button').filter({has:page.getByText(name,{exact:true})}).click()
+     await save(name+'-standing')
+     await key('Space')
+     await save(name+'-seated')
+   }else if(name.length===1||/^[BGES][1-9]$/.test(name)){
      await key(name.length===1?name:'Shift+'+(name[0]==='S'?'zxcvbnmas'[name[1]-1]:name[0]==='E'?"[],.;'"[name[1]-1]:name[0]==='G'?(Number(name[1])+2)%10:name[1]))
      const label=({';':'PromD',"'":'AftD','`':'ForeD','[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)
      await save(label+'-standing')
