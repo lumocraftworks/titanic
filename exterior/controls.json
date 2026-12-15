@@ -31,6 +31,7 @@
   "galleyLights": true,
   "anchorCrane": [32.4,4.64,3.5,4.47,1.48],
   "bower": [32.88,-1.72],
+  "foldedBed": [0.125, 0.24, 0.15],
   "boatX": 11.55,
   "frameZero": 92.06,
   "davitOffsets": [

@@ -72,7 +72,7 @@ def halls(q,routes,area,solid,box,face):
             z=Z[level]
             top=level==levels[-1]
             bottom=level==levels[0]
-            h=2.88 if level=='T' else 3.2 if level=='d' else 2.745
+            h={'T':2.88,'A':Z['T']-z-.125,'B':Z['A']-z-.125,'d':3.2}.get(level,2.745)
             width=({'T':7.65,'A':8.6,'B':8.06,'C':7.6,'d':7.6,'e':4.32} if fore else
                    {'A':9.05,'B':7.35,'C':6.7})[level]
             area(level,start,end,-width,width)
@@ -121,11 +121,15 @@ def halls(q,routes,area,solid,box,face):
                         box('shell','chalk',x,door,z+2.17,.135,1.68,h-2.17)
                         for k in [-1,1]:
                             box('shell','deck',x,door+k*.823,z,.203,.085,2.17)
+                # Return the side walls across both blocked boundaries. At the
+                # aft A landing the shell steps in before meeting the smoking room.
+                for u,hand in [(start,1),(end,-1)]:
+                    span=q.smokeBase if not fore and level=='A' and hand<0 else width
+                    n=round(span)
+                    for j in range(-n,n):
+                        box('shell','chalk',(j+.5)*span/n,u+hand*.044,z-.012,span/n,.096,h+.012)
                 if level=='T':
-                    for u in [start,end]:box('shell','chalk',0,u,z,width*2,.12,h)
                     box('shell','deck',0,(start+end)/2,z+h,width*2+.22,end-start,.123)
-                elif level=='B' and fore:
-                    box('shell','chalk',0,end,z,2*width,.115,h)
             # Lift backs and clock partition on the forward face of the turn.
             back=start+1.14 if fore and level!='T' else start
             solid(level,back,a,-w,w,h,'deck')

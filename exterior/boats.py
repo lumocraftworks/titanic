@@ -54,6 +54,22 @@ def hull(d,L,B,H,fold):
             d.box('deck',i*L*.41,0,z-.16,L*.105,B*.34,.055,True)
     return z
 
+def cradle(batches,sec,deck,key,x,s,z,t,span,level,height):
+    # Rigid boats sit on two transverse timbers. Scribe the underside of
+    # each to the local sheer and crown. Keep them in the persistent shell.
+    d=Parts(batches,'Cradle.'+key,sec,(x,s,z),(0,1))
+    rows=[]
+    for du in [-.087,.087]:
+        ends=[-span,span]
+        feet=[(t+du,y,deck(x+y,s+t+du,level)-z-.003) for y in ends]
+        assert max(v[2] for v in feet)<height-.04
+        rows.append(feet+[(t+du,y,height) for y in ends[::-1]])
+    d.sweep('deck',rows)
+    for j in [-1,1]:
+        y=j*(span-.065)
+        d.rod('iron',(t,y,height),(t,y,height+.014),.021,True,8)
+    return d
+
 def boats(q,nav,batches,deck):
     nav['boats']=[]
     for side in [-1,1]:
@@ -142,17 +158,36 @@ def boats(q,nav,batches,deck):
                 p.girder('iron',(reach,y,bottom),(reach,y,z-h+.1),.035,.035,True)
                 if not cut:
                     t=sign*L*.27
-                    low=deck(x,u+t,'T')-z
-                    d.box('deck',t,0,low,.21,B*.72,-low+.04)
+                    bed=cradle(batches,sec,deck,'%02d'%number,x,u,z,t,B*.36,'T',-2.5*IN)
+                    # Half-breadths and heights interpolate the two hull sections
+                    # bracketing 0.54 of half length. Keep chocks outside the skin.
+                    radius=B/2*(.6*shape(.5)+.4*shape(.6))
                     for j in [-1,1]:
-                        d.girder('deck',(t,j*.65,low),(t,j*1.05,.42),.125,.15,True)
+                        bed.sweep('deck',[[(t+du,j*y,h) for y,h in
+                            [(.17,-2.5*IN),(.38*radius,.05/.89*H+.013),
+                             (.76*radius,.29/.89*H+.013),(.95,.41),(.95,-2.5*IN)]]
+                            for du in [-.072,.072]])
             if cut:
                 for roof,letter in [(False,'C' if side>0 else 'D'),(True,'A' if side>0 else 'B')]:
                     X=side*(5.48 if roof else 11.93)
-                    Z=deck(X,u,'T')+(3.09 if roof else .13)
                     length,beam=329*IN,96*IN
+                    level='F' if roof else 'T'
+                    clearance,offset,strap=q.foldedBed
+                    Z=max(deck(X-side*beam/2,u+k*length/2,level) for k in [-1,1])+clearance
+                    for j in [-1,1]:
+                        t=j*offset*length
+                        top=.43*.02+.06*(2*offset)**4
+                        bed=cradle(batches,sec,deck,letter,X,u,Z,t,.92,level,top)
+                        for hand in [-1,1]:
+                            bed.box('deck',t,hand*.26,top,strap,.417,.009)
+                    # Folded canvas perimeter and transverse keepers follow the
+                    # sheer of the gunwale. No full-height deployed canvas sides.
                     craft=Parts(batches,'Boat.'+letter,sec,(X,u,Z),(0,1))
                     hull(craft,length,beam,.43,True)
+                    for hand in [-1,1]:
+                        for h in [.341,.386]:
+                            craft.pipe('deck',[(t*length/2,hand*(beam/2*shape(t)+.008),h+.06*t**4)
+                                        for t in [k/10 for k in range(-10,11)]],.018,True,6)
                     nav['boats'].append([letter,X,u,length,beam,.43])
                     if not roof:nav['obstacles'].append(['T',u-length/2,u+length/2,X-beam/2,X+beam/2])
 
