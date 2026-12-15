@@ -56,11 +56,11 @@ def structure(q,batches,deck,nav,fore):
             for t in [0,1]:
                 d.rod('iron',point(c,t,t*rise-.018),point(c,t,t*rise+.082),.055,True)
                 d.rod('deck',point(c,t,t*rise+stock['railHeight']-.009),point(c,t,t*rise+stock['railHeight']+.045),.043,True)
-    access(batches,deck,nav)
+    access(q,batches,deck,nav)
     from promenade import promenade
     promenade(q,batches,deck,nav)
 
-def access(batches,deck,nav):
+def access(q,batches,deck,nav):
     # Wilding 19932–36. A raised rail on the B landing, no lock.
     for name,low,high,x,u,s,w,*axis in nav['stairs']:
         if name!='Aft promenade':continue
@@ -85,7 +85,8 @@ def access(batches,deck,nav):
             X=x+a*j
             nav['obstacles'].append(['B',s-.056,s+.056,X-.04,X+.04])
     # Jambs and low sills follow existing openings, never cut a new exit at J.
-    for level,x,a,b,height in [('C',7.25,181.12,182.32,2.16),
+    for level,x,a,b,height in [*(('C',8.85,s-.59,s+.59,2.1532) for s in q.libraryDoors),
+                                ('C',7.25,181.12,182.32,2.16),
                                 ('B',3,180.48,181.83,2.16),
                                 ('B',3.05,161.65,164.54,2.32),
                                 ('T',3.05,161.65,163.54,2.0412)]:

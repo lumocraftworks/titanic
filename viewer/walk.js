@@ -58,10 +58,11 @@ export function floor(x,y,level='W'){
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0)
  return base+q.levels.W*t
 }
-const names={F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
+const names={M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='C'&&-y<166&&Math.abs(x)<8.85)return 'Second class · library entrance'
  if(level==='C'&&-y<182.82&&Math.abs(x)>7.25)return 'C Deck · covered promenade'
  if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
@@ -166,6 +167,9 @@ export function ladder(pos){
 }
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
+ if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'
+ if(pos.level==='C'&&s<166&&a<8.85)return 'Starboard stair to B · side doors to both promenades'
+ if(pos.level==='B'&&s<164.6&&s>161.4&&a<3)return 'Port down to C · starboard up to Boat Deck'
  if(pos.level==='I')return 'Cross to the other flight and turn forward'
  if(pos.level==='C'&&s<182.82&&a>7.25)return 'Second class · aft to the well or inboard to the B Deck stair'
  if(pos.level==='C'&&s<183.3)return 'Aft entrance · side doors lead to the covered promenade'

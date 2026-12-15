@@ -52,6 +52,12 @@ function roundTrip(path){
  trace([...path].reverse(),path.at(-1)[2])
 }
 for(const sign of [-1,1]){
+ for(const s of q.libraryDoors){
+   roundTrip([[sign*11.95,191,'C'],[sign*11.95,s,'C'],[1.85,s,'C'],[1.85,158.7,'M'],
+              [-1.85,158.7,'M'],[-1.85,162.6,'B'],[sign*10.8,162.6,'B'],
+              [sign*10.8,191,'C'],[sign*11.95,191,'C']])
+ }
+ assert(!clear(sign*8.85,-163.7,'C'))
  roundTrip([[sign*11.95,170.6,'C'],[sign*11.95,191,'C']])
  assert(!clear(sign*10.1,-182.86,'C'))
  roundTrip([[sign*10.8,191,'C'],[sign*10.8,181.2,'B'],[1.85,181.2,'B'],

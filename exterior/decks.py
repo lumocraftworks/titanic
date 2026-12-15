@@ -123,7 +123,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for level in ['B','T']:
         for u in [157.84,164.54]:routes['obstacles'].append([level,u-.06,u+.06,-3.1,3.1])
         routes['obstacles'].append([level,157.84,161.29,-3,3])
-    box('shell','iron',0,160.5,0,1.8,2,8.22)
+    box('shell','iron',0,160.5,Z['C'],1.8,2,8.22-Z['C'])
     box('shell','deck',0,161.2,8.32,6.35,6.95,.12)
     routes['obstacles'].append(['A',157.8,164.6,-3.15,3.15])
     # Enclosures with an open side doorway at the A landing.

@@ -117,7 +117,7 @@ def upper(s):
 # The eight square lights on each side open to the covered C promenades.
 from covered import reveals
 reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
-cuts=sorted(set(stations)|{u+k for u in q.coveredLights for k in (-.39,.39)})
+cuts=sorted(set(stations)|{157.9,161.5}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -142,9 +142,11 @@ for s,t in zip(cuts,cuts[1:]):
                 absolute('chalk',[a[2],(*a[2][:2],a[2][2]+lip),(*b[2][:2],b[2][2]+lip),b[2]][::sign])
         if s>=15.24:
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
+            # Leave the full stairwell open over the C to B half landing.
+            start=3 if 157.9<=s<161.5 else 0
             for i in range(6):
-                a,b=sign*i/6,sign*(i+1)/6
-                face('shell','deck',[(a*w,s,z),(a*v,t,z),(b*v,t,z),(b*w,s,z)][::sign])
+                def pt(u,r,k):return sign*(start+(r-start)*k/6),u,z
+                face('shell','deck',[pt(s,w,i),pt(t,v,i),pt(t,v,i+1),pt(s,w,i+1)][::sign])
 # W includes both fore decks in walk.js. Keep these physical flights out of
 # the deck switch table while sharing all construction with the other stairs.
 fore=[['Forecastle','W','B',side*p['stair_offset'],p['stair_run'],0,p['stair_width']] for side in (-1,1)]
@@ -231,7 +233,7 @@ for sign in (-1,1):
                (207,6,3.75,1.03,1.09),(210,6.1,3.75,.86,.86)])
 boss(0,[(207,0,3.75,.63,1.28),(214,0,3.75,.85,1.1),(217,0,3.75,.72,.72)])
 # Sheet 1, aft elevation. Pixel distances from stock axis in the
-# double-size crop starting at 375,1500 pt. See docs/sprint10.md.
+# double-size crop starting at 375,1500 pt. See docs/sprint11.md.
 trace=[(16,0),(27,30),(51,70),(93,132),(118,172),(145,220),(160,263),
        (169,307),(172,362),(172,405),(168,450),(158,500),(142,539),
        (119,572),(92,594),(64,606),(34,614),(12,617)]
@@ -288,7 +290,7 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior study only. See docs/sprint10.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
+scene['Study']='Exterior study only. See docs/sprint11.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':

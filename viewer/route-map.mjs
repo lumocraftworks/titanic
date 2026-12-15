@@ -9,12 +9,12 @@ export function drawRoutes(traces){
    ['A','A Deck · promenade',19,187.16],
    ['T','Boat Deck · bridge and officers’ walk',19.8,169.6],
    ['FRSQ','Officers’ roof, raised roofs and compass platform',23,165],
-   ['CPD','After well, poop and docking bridge',169,231],
+   ['CPD','After well, poop and docking bridge',157,231],
  ]
  const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1790" width="1700" height="1790">
  <style>text{font-family:system-ui,sans-serif;fill:#16334b} .h{font-size:20px;font-weight:600} .b{font-size:15px} .n{font-size:12px;fill:white;font-weight:700;text-anchor:middle}</style>
  <rect width="100%" height="100%" fill="#f7f5ee"/>
- <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 10</text>
+ <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 11</text>
  <text class="b" x="55" y="86">Bow to left   ·   Port above   ·   Stations in metres aft of forecastle break   ·   0.5 m grid samples   ·   Inspection access includes crew routes</text>
  <text class="b" x="55" y="114">Pale blue  Open in movement model      Green  Round trips including bow to stern      Orange  Flights and ladders      Blank  Outside walk area or obstructed</text>`]
  const X=s=>Math.round((s+38.1)*5.68+65)
@@ -64,7 +64,7 @@ export function drawRoutes(traces){
    const side=Math.abs(x)<.01?'CL':x>0?'S':'P'
    svg.push(`<text class="b" x="${55+410*Math.floor(i/9)}" y="${1439+29*(i%9)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
  })
- svg.push('<text class="b" x="55" y="1714">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/H/J/K intermediate landings (listed only)</text>',
+ svg.push('<text class="b" x="55" y="1714">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K intermediate landings (listed only)</text>',
  '<text class="b" x="55" y="1744">Overlapping roof and stern paths share a panel. The model admits crew access. Historical passenger permissions and enclosed spaces are outside this map.</text></svg>')
- writeFileSync('docs/views/routes10.svg',svg.join('\n'))
+ writeFileSync('docs/views/routes11.svg',svg.join('\n'))
 }

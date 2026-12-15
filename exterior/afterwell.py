@@ -1,20 +1,37 @@
 """Return stair in the second-class entrance at the forward end of the aft well."""
 def entrance(q,routes,area,solid,box,face,width):
     # The B deck ends at the outer stairs, but runs on over the C entrance.
-    # End the exterior study at the forward end of the eight-light run.
+    # Carry the covered walks round the library to the lift stair.
     def block(level,a,b,l,r):
         routes['obstacles'].append([level,a,b,l,r])
     def wall(level,a,b,l,r,h=2.75):
         solid(level,a,b,l,r,h)
-    area('C',170.25,182.88,-13.02,13.02)
-    for i in range(12):
-        a,b=[170.05+k*(182.88-170.05)/12 for k in (i,i+1)]
+    area('C',157.85,182.88,-13.02,13.02)
+    for i in range(24):
+        a,b=[157.8+k*(182.88-157.8)/24 for k in (i,i+1)]
         for j in range(-6,6):
             face('shell','deck',[(width(s)*x/6,s,q.levels['C'])
                  for s,x in [(a,j),(a,j+1),(b,j+1),(b,j)]])
-    end=width(170.22)-.025
-    wall('C',170.05,170.22,-end,end)
-    wall('C',170.05,176.31,-8.85,8.85)
+    end=width(157.95)-.04
+    wall('C',157.8,157.95,-end,end)
+    wall('C',165.9,176.31,-8.85,8.85)
+    area('M',157.9,159.5,-3,3)
+    box('shell','deck',0,158.7,q.levels['M']-.12,6,1.6,.12)
+    block('C',157.9,161.29,-3,3)
+    for sign in (-1,1):
+        wall('C',157.95,160.56,*sorted([sign*3,sign*8.85]))
+        wall('C',160.56,161.58,*sorted([sign*3,sign*3.12]))
+        left=160.56
+        for s in q.libraryDoors:
+            wall('C',left,s-.59,sign*8.85-.06,sign*8.85+.06)
+            box('shell','chalk',sign*8.85,s,-.59,.12,1.18,.59)
+            left=s+.59
+        wall('C',left,165.9,sign*8.85-.06,sign*8.85+.06)
+        for s in [166.7,169.4]:
+            box('after','chalk',sign*(width(s)-.1),s,-2.61,.07,1.31,1.94)
+            for j in [-1,1]:
+                box('after','iron',sign*(width(s)-.15),s+j*.62,-2.61,.09,.06,1.94)
+            box('after','iron',sign*(width(s)-.15),s,-.7,.09,1.31,.08)
     wall('C',176.31,179.38,-7.25,7.25)
     area('B',182.88,183.18,-2.89,2.89)
     area('I',184.70,186.35,-2.85,2.85)
@@ -39,7 +56,7 @@ def entrance(q,routes,area,solid,box,face,width):
         box('shell','chalk',side*12.015,182.85,-.63,1.19,.06,.63)
         for x in [11.42,12.61]:
             box('after','chalk',side*x,182.85,-2.7432,.076,.18,2.15)
-        for i in range(7):
+        for i in range(-6,7):
             s=170.62+i*1.84
             # Fit the channel to the changing house and hull breadths.
             inner=8.84 if s<176.31 else 7.24
