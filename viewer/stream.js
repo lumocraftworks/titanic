@@ -34,11 +34,11 @@ export async function stream(scene,renderer){
    model.traverse(obj=>{
      if(!obj.isMesh)return
      const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
-     if(name.startsWith('fine-')){
+     if(name in fine){
        obj.material.side=T.DoubleSide
        geo.computeBoundingBox()
        const detail=new T.Mesh(geo,obj.material)
-       detail.userData.range=obj.userData.name.includes('.Rivets.')?9:16
+       detail.userData.range=name.startsWith('caps-')?6:obj.userData.name.includes('.Rivets.')?9:16
        detail.visible=false
        close.push(detail)
        group.add(detail)
@@ -65,7 +65,7 @@ export async function stream(scene,renderer){
    // Optional detail never blocks entry into the parent walking section.
    if(eye&&!overview)for(const [name,boxes] of bounds){
      if(!requested.has(name.slice(5)))continue
-     const limit=live.has(name)?24:compact?17:20
+     const limit=name.startsWith('caps-')?(live.has(name)?11:8):(live.has(name)?24:compact?17:20)
      if(boxes.some(box=>box.distanceToPoint(eye)<limit))requested.add(name)
    }
    for(const [n,g] of live)if(!requested.has(n)){

@@ -176,7 +176,6 @@ from bridge import instruments
 instruments(batches,routes,deck_z)
 from structure import structure
 structure(q,batches,deck_z,routes)
-(out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
     rz=24.5*.3048/2;rx=19*.3048/2
@@ -198,7 +197,7 @@ def funnel(u,inner):
         absolute('iron',[pt(l,center,.955),pt(r,center,.955),pt(r,center-5,.955),pt(l,center-5,.955)])
     absolute('iron',[pt(i*math.tau/48,center-5,.955) for i in range(48)])
     from funnels import attachments
-    attachments(batches,sec(u),q.funnels.index(u)+1,u,bottom,center,band,pt)
+    attachments(batches,sec(u),q.funnels.index(u)+1,u,bottom,center,band,pt,q,deck_z,routes)
 for i,u in enumerate(q.funnels):funnel(u,i in (1,2))
 # Estimated transverse sections of the bossings and stern frame.
 # The inner half of each fairing penetrates the shell.
@@ -229,7 +228,8 @@ rings('shell','red',0,221.14,[(-23.55,.27,.32,0),(-6.75,.27,.32,0)],20)
 from propulsion import propulsion
 propulsion(q,batches)
 from spars import spars
-spars(q,batches,deck_z)
+spars(q,batches,deck_z,routes)
+(out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
         'red':(.31,.08,.05)}
@@ -249,17 +249,19 @@ for (section,key,*part),(v,f) in batches.items():
     name='.'.join([section,*part,key])
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()
     mesh.materials.append(materials[key])
-    if '.Rivets.' in name:
+    if '.Rivets.' in name or '.FunnelStuds.' in name:
         for poly in mesh.polygons:poly.use_smooth=True
     ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob)
-    if '.Rivets.' in name or '.Detail.' in name:
+    if '.FunnelStuds.' in name:
+        section='caps-'+section
+    elif '.Rivets.' in name or '.Detail.' in name:
         assert section!='shell'
         section='fine-'+section
     sections.setdefault(section,[]).append(ob)
 fine={}
 for name,obs in sections.items():
     export(name,obs)
-    if name.startswith('fine-'):
+    if name.startswith(('fine-','caps-')):
         # Browser world axes are starboard, up, aft.
         fine[name]=[[[round(fn(v[i] for v in ob.bound_box)*sign,3)
                       for i,sign,fn in [(0,1,a),(2,1,a),(1,-1,b)]]

@@ -1,22 +1,30 @@
 """Exterior attachments on the raked funnel shells."""
-from math import sin,cos,tau,sqrt,pi
+from math import sin,cos,tau,sqrt,pi,atan2,hypot
 from fittings import Parts
 
-def attachments(batches,section,no,u,bottom,center,band,pt):
+def attachments(batches,section,no,u,bottom,center,band,pt,q,deck,nav):
     d=Parts(batches,'Funnel.%d'%no,section,(0,u,bottom))
     def ring(theta,z,f):
         x,s,h=pt(theta,z,f)
         return x,u-s,h-bottom
     for z,r in [(center-.087,.091),(band,.068),(bottom+.27,.095)]:
         d.pipe('iron' if z>bottom+1 else 'buff',[ring(tau*i/48,z,1.01) for i in range(49)],r,n=6)
-    # Use actual band coordinates for the upper ends of the trial stays.
-    fore,aft,half=[(29,48,6.75),(63,79.85,3.12),(100.3,116.25,3),(136.7,150.4,2.98)][no-1]
     for side in [-1,1]:
-        for end,angle in [(fore,2.12),(aft,1.02)]:
-            a=side*angle
-            eye=ring(a,band,1.065)
-            d.rod('iron',ring(a,band,1),eye,.092)
-            d.rod('iron',eye,(side*half,u-end,.12),.028,n=5)
+        for (end,half,*roof),angle in zip(q.shroudFeet[no-1],[2.84,2.38,1.92,1.45,.98,.52],strict=True):
+            x=side*half
+            eye=ring(side*angle,band,1.065)
+            d.rod('iron',ring(side*angle,band,1),eye,.092)
+            base=deck(x,end,'T')+sum(roof)-bottom
+            lower=(x,u-end,base+.29)
+            def line(t):return tuple(a+t*(b-a) for a,b in zip(lower,eye))
+            d.rod('iron',eye,lower,.017,n=5)
+            d.box('iron',x,u-end,base-.03,.22,.38,.105,True)
+            d.rod('iron',(x,u-end,base),lower,.058,True)
+            d.rod('port',line(.009),line(.049),.043,True)
+            for t in [.009,.045,.978]:
+                d.rod('iron',line(t),line(t+.006),.064,True,6)
+            if not roof:nav['obstacles'].append(['T',end-.205,end+.205,x-.135,x+.135])
+    seams(batches,section,no,ring,bottom,center,band,d.origin)
     for side in [-1,1]:
         for i in range(5):
             a=side*(.45+.56*i)
@@ -63,3 +71,37 @@ def attachments(batches,section,no,u,bottom,center,band,pt):
                 d.rod('iron',pos(x,h-.36,.55),pos(x,h-.19,.55),.115,True,12)
                 for z in [2,5,h-.44]:
                     d.rod('port',pos(x,z,-.035),pos(x,z,.57),.025,True)
+
+def seams(batches,section,no,ring,bottom,center,band,origin):
+    # Equal radial sectors in plan. Parametric ellipse angles are unequal.
+    pitch=.0762
+    def at(a,z,f=1):
+        # Rest the head against the actual 48-sided shell.
+        step=tau/48
+        return ring(a,z,f*cos(step/2)/cos(a%step-step/2))
+    d=Parts(batches,'Courses.%d'%no,section,origin)
+    def head(a,z):
+        m='iron' if z>=band else 'buff'
+        v,faces=batches.setdefault((section,m,'FunnelStuds.%d'%no),([],[]))
+        n=len(v)
+        for da,h,f in [(0,0,1.005),(-.0055,0,.9996),(0,.017,.9996),(.0055,0,.9996),(0,-.017,.9996)]:
+            x,y,H=at(a+da,z+h,f)
+            v.append((x,y-origin.y,H+origin.z))
+        faces.extend((n,n+i,n+i%4+1) for i in range(1,5))
+    levels=[center-(center-bottom)*j/5 for j in range(1,6)]
+    for i in range(15):
+        t=tau*i/15
+        a=atan2(24.5*sin(t),19*cos(t))
+        for lo,hi,m in [(bottom,band,'buff'),(band,center,'iron')]:
+            d.rod(m,at(a,lo),at(a,hi),.008,True,5)
+        for k in range(int((center-bottom)/pitch)):
+            z=bottom+pitch*k
+            if all(abs(z-h)>.063 for h in levels) and abs(z-band)>.095:head(a,z)
+    # Arc-length stepping around each elliptical band.
+    for z in levels:
+        m='iron' if z>=band else 'buff'
+        d.pipe(m,[at(tau*i/48,z) for i in range(49)],.013,True,5)
+        a=0
+        while a<tau-.01:
+            for h in [-.034,.034]:head(a,z+h)
+            a+=pitch/hypot(2.8956*cos(a),3.7338*sin(a))

@@ -2,7 +2,7 @@
 from math import cos,sin,tau
 from fittings import Parts
 
-def spars(q,batches,deck):
+def spars(q,batches,deck,nav):
     top=q.water+205*.3048
     start=-3.55
     def axis(s,h):
@@ -54,11 +54,26 @@ def spars(q,batches,deck):
     d.sweep('buff',[[(r*cos(i*tau/18),Y+.45+r*sin(i*tau/18),z+h) for i in range(18)]
                     for h,r in [(1.56,.19),(1.6,.18),(1.73,.12),(1.84,.115),(1.9,.042)]])
     d.rod('iron',(0,Y+.45,z+1.32),(0,Y+.45,z+1.58),.016,True)
+    def stay(high,x,u,level,section):
+        attach=Parts(batches,'StayFeet',section,(x,u,deck(x,u,level)))
+        nav['obstacles'].append(['W' if u<0 else level,u-.14,u+.14,x-.098,x+.098])
+        attach.box('iron',0,0,-.015,.196,.282,.083)
+        attach.rod('iron',(0,0,.043),(0,0,.229),.048,n=6)
+        low=(x,-u,attach.origin.z+.207)
+        d.rod('iron',high,low,.022,n=5)
+        def point(t):return tuple((a-b)*t for a,b in zip(high,low))
+        def collar(t):
+            a,b,c=point(t)
+            return a,b,c+.207
+        attach.rod('port',collar(.004),collar(.032),.053,True)
     for x,s in [(-9.9,-2),(9.9,-2),(0,-35),(-11.4,14),(11.4,14)]:
-        d.rod('iron',axis(start,23),(x,-s,deck(x,s,'B' if s<0 else 'W')+.9),.022,n=5)
+        if s==-35:
+            # Take the forestay beyond the centre well.
+            s=-37.22
+        stay(axis(start,23),x,s,'B' if s<0 else 'W','bow' if s<0 else 'well')
     for sign in [-1,1]:
-        for s,x,u,h in [(start,10,26,6),(q.mainmast,8,208,1),(q.mainmast,9.7,167,5.63)]:
-            d.rod('iron',axis(s,33),(x*sign,-u,h),.026,n=5)
+        for s,x,u,level,section in [(start,9.42,25.55,'T','bridge'),(q.mainmast,8,208,'P','stern'),(q.mainmast,9.7,167,'T','after')]:
+            stay(axis(s,33),x*sign,u,level,section)
     # Four suspended aerial conductors. Spreader centres and sag are provisional.
     a,b=axis(start,top-4)[1]-4,axis(q.mainmast,top-4)[1]+4
     for y,s in [(a,start),(b,q.mainmast)]:
