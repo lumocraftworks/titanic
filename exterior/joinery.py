@@ -1,0 +1,98 @@
+"""A and B deck fenestration and the exterior faces of closed doors."""
+from math import cos,sin,pi
+from fittings import Parts
+from skin import zone
+
+def frame(d,w,h,arch=False,divisions=1):
+    # Local y points outboard. The glazing sits behind the proud frame.
+    r=w*.5
+    shoulder=h-r if arch else h
+    border=[(-r,0),(-r,shoulder)]
+    if arch:border.extend([(-r*cos(i*pi/12),shoulder+r*sin(i*pi/12)) for i in range(1,12)])
+    border.extend([(r,shoulder),(r,0)])
+    d.add('glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    for a,b in zip(border,border[1:]):
+        d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
+    d.box('chalk',0,.055,-.049,w+.12,.151,.066,True)
+    for i in range(1,divisions):
+        d.box('chalk',w*(i/divisions-.5),.046,0,.032,.04,shoulder,True)
+    if divisions>1:
+        d.box('chalk',0,.046,shoulder*(.55 if arch else .76),w,.042,.035,True)
+    if arch:
+        d.box('chalk',0,.048,shoulder,w,.045,.037,True)
+        for i in [1,2,3]:
+            d.girder('chalk',(0,.05,shoulder),(r*cos(i*pi/4),.05,shoulder+r*sin(i*pi/4)),.036,.028,True)
+
+def door(d,w,h,light=False):
+    d.box('deck',0,.035,.015,w,.065,h)
+    d.box('iron',0,.075,0,w+.16,.18,.035,True)
+    for j in [-1,1]:
+        d.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
+        d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
+    d.box('chalk',0,.064,h,w+.14,.162,.079,True)
+    for z in [.066,.87,h-.118]:
+        d.box('deck',0,.079,z,w-.09,.04,.058,True)
+    for z in [.28,1.04,h-.26]:
+        d.rod('iron',(-w*.5,.105,z),(-w*.5,.105,z+.105),.017,True,6)
+    d.rod('iron',(w*.35,.081,1),(w*.35,.154,1),.026,True)
+    d.rod('iron',(w*.35,.153,1),(w*.35-.13,.153,1),.021,True)
+    if light:
+        d.rod('iron',(0,.067,h-.43),(0,.097,h-.43),.176,n=16)
+        d.rod('glass',(0,.097,h-.43),(0,.105,h-.43),.137,n=16)
+
+def joinery(batches,deck,register):
+    # Grouped elevation positions in metres aft of the foredeck break.
+    for side,key in [(1,'starboard'),(-1,'port')]:
+        def part(name,x,s,level,h=0):
+            return Parts(batches,name,zone(s),(side*x,s,deck(x,s,level)+h),(0,side))
+        service=[58.5,61.2]+([77.7,134.8] if side==1 else [])
+        for s,w in register[key]['bays']:
+            if all(abs(s-u)>.95 for u in service):
+                frame(part('B.Window',13.45,s,'B',.96),w,.895)
+        for s in service:
+            door(part('B.Gangway',13.45,s,'B'),1.36,1.91)
+        # Recessed cabin sashes and the arched public room lights.
+        for x,stations in [(9.53,[28.75,29.65,31.5,33.33,35.16,36.1,37,38.83,40.65,42.48,43.4,44.31,46.14,47.97]),
+                           (8.6,[51.6,53.43,54.35,56.18])]:
+            for s in stations:frame(part('Cabin',x,s,'A',1.005),.64,.993,False,2)
+        for x,start,end,stations in [(6.8,57,70,[58.9,60.7,64.36,66.2,68.94]),
+                  (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),
+                  (9.05,129,151,[130.5,133.2,135.9,138.6,143.1,145.8,148.5])]:
+            for s in stations:
+                assert start<s<end
+                frame(part('Saloon',x,s,'A',.765),.80,1.56,True,3)
+        if side<0:
+            for s in [77.1,80.1,82.6,85.7]:frame(part('Reading',8.65,s,'A',.78),1.17,1.53,False,4)
+        else:
+            for s in [77.15,79.9,82.65,85.4]:frame(part('Saloon',5.05,s,'A',.765),.8,1.56,True,3)
+        for s in [111.5,113.6,115.6,121.2,123.35,125.45,127.5]:
+            frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
+        for s in [151.9,153.65,155.45,157.1]:
+            frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
+        for s,x in [(62.5,6.8),(132,9.05),(141.1,9.05)]:
+            door(part('A.Door',x,s,'A'),.78,2.035,s!=132)
+        # Parked behind the jamb so the crew landing remains open.
+        slide=part('Sliding',10.785,25.46,'A')
+        slide.box('chalk',0,.046,.038,.86,.079,2.015)
+        slide.box('iron',-.40*side,.107,.89,.035,.055,.25,True)
+        slide.box('iron',-.45*side,.085,2.088,1.91,.088,.05,True)
+        # Three-part guides on the lowered promenade sashes.
+        for s in screen_stations():
+            d=part('Sash',13.12,s,'A',1.01)
+            for j in [-1,1]:
+                d.box('chalk',.48*j,0,0,.052,.195,1.167,True)
+                d.box('port',.446*j,0,0,.021,.09,1.167,True)
+            d.box('deck',0,0,0,1.02,.202,.055,True)
+            d.box('chalk',0,0,1.12,1.03,.207,.064,True)
+
+        def front(name,x,s,level,h):
+            return Parts(batches,name,'bridge',(side*x,s,deck(x,s,level)+h))
+        for x in [1.13,2.68,3.56,5.99,7.58]:
+            frame(front('A.Front',x,22.1,'A',1.21),.63,1.036,False,2)
+        for x in [1.94,5.18,8.01]:
+            frame(front('B.Front',x,18.12,'B',1.19),.5,.9)
+        door(front('B.FrontDoor',3.71,18.12,'B',0),.93,2.006,True)
+
+def screen_stations():
+    # The first and second groups have a wider division at the crew passage.
+    return [30.1+i*1.3716 for i in range(13)]+[48.87+i*1.3716 for i in range(29)]

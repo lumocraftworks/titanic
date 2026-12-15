@@ -68,27 +68,8 @@ def generate(q,box,face,rings,rail,sec,width):
     deck('A',176.3,187.16,-3.16,3.16)
     deck('T',22.1,165.4,-13.18,13.18)
     deck('T',165.4,169.6,-9.84,9.84)
-    # Bridge wings and forward wheelhouse. The front face projects beyond the wings.
-    deck('T',19.8,22.1,-4.2,4.2)
-    for side in [-1,1]:
-        l,r=sorted([side*4.2,side*14.7])
-        deck('T',20.8,22.1,l,r)
-        box('shell','chalk',side*13.5,21.46,5.64,2.4,1.3,2.53)
-        box('shell','glass',side*13.5,20.79,6.8,2.28,.07,1.10)
-        routes['obstacles'].append(['T',20.8,22.11,side*13.5-1.2,side*13.5+1.2])
-        box('shell','chalk',side*8.26,20.8,5.64,8.12,.10,1.05)
-        box('shell','chalk',side*8.26,20.8,7.9,8.12,.10,.34)
-        # Open wings with solid windbreaks and projecting lookout cabs.
-        box('shell','chalk',side*8.25,20.77,5.42,8.14,.22,.4)
-        box('shell','glass',side*14.71,21.46,6.8,.06,1.12,1.10)
-        for i in [-1,1]:
-            box('shell','chalk',side*13.5+i*.39,20.735,6.8,.09,.09,1.10)
-    solid('T',19.8,24,-4.2,4.2,2.89)
-    box('shell','glass',0,19.76,6.75,8.36,.12,1.21)
-    for i in range(-4,5):box('shell','chalk',i,19.68,6.75,.084,.09,1.22)
-    box('shell','deck',0,21.8,8.46,29.6,2.25,.14)
-    box('shell','chalk',0,20.2,8.46,8.63,1.25,.14)
-    box('shell','chalk',0,19.69,5.38,8.48,.24,1.35)
+    from bridge import bridge
+    bridge(box,face,deck,routes,Z['T'])
     # Front coamings and transverse fascia beneath the bridge.
     for u,z,w in [(19,Z['A'],26.65),(15.24,0,26.2)]:
         for a,b in ([(-w/2,-4.68),(-3.42,w/2)] if z==0 else [(-w/2,w/2)]):
@@ -98,12 +79,8 @@ def generate(q,box,face,rings,rail,sec,width):
                   (88.1,105.9,8.65),(105.9,110,5.35),(110,116.8,5),(118.1,120,5),(120,129,7.2),
                   (129,151,9.05),(151,157.8,9.75)]:
         solid('A',a,b,-r,r,2.765)
-        for x in [-r,r]:
-            for j in range(int((b-a)/2.3)):
-                box(sec(a),'glass',x,a+1.15+2.3*j,3.72,.095,1.12,1.18)
     # Reading & Writing Room occupies the port side alone.
     solid('A',75.4,88.1,-8.65,-5.05,2.765)
-    for i in range(5):box('amidships','glass',-8.65,76.6+i*2.52,3.72,.09,1.15,1.18)
     # A-side access from the port promenade. Leave the service door open.
     solid('A',116.8,118.1,1.61,5,2.765)
     for u in (116.8,118.1):
@@ -150,18 +127,23 @@ def generate(q,box,face,rings,rail,sec,width):
 
         for l,r in [(9.5,11.3),(12.55,13.23)]:
             solid('A',27.35,27.47,*sorted([side*l,side*r]),2.16)
-        for a,b in [(85.8716,170.4),(170.4,172.7),(172.7,176.3),(176.3,187.16)]:
-            x=side*{85.8716:13.22,170.4:10.95,172.7:7.45,176.3:3.06}[a]
+        for a,b in [(87.9616,170.4),(170.4,172.7),(172.7,176.3),(176.3,187.16)]:
+            x=side*{87.9616:13.22,170.4:10.95,172.7:7.45,176.3:3.06}[a]
             rail(sec(a),x,a,b,Z['A'])
         for a,b,x in [(22.1,165.4,13.08),(165.4,169.6,9.74)]:
             rail('shell',side*x,a,b,Z['T'])
-        # 192 ft screen on the forward A promenade, then open stanchions.
-        for a,b,n in [(27.35,85.8716,39),(85.8716,165.4,34)]:
-            for i in range(n):
-                box('shell','chalk',side*13.12,a+i*(b-a)/n,Z['A'],.14,.52 if a==27.35 else .14,2.81)
-            if a==27.35:
-                for z,h in [(Z['A'],1.01),(4.92,.6)]:
-                    box('shell','chalk',side*13.12,(a+b)/2,z,.12,b-a,h)
+        from joinery import screen_stations
+        a,b=27.35,87.9616
+        end=a
+        for u in screen_stations():
+            gap=u-.49-end
+            box('shell','chalk',side*13.12,end+gap/2,Z['A'],.14,gap,2.81)
+            end=u+.49
+        box('shell','chalk',side*13.12,(end+b)/2,Z['A'],.14,b-end,2.81)
+        for z,h in [(Z['A'],1.01),(4.92,.6)]:
+            box('shell','chalk',side*13.12,(a+b)/2,z,.12,b-a,h)
+        for i in range(34):
+            box('shell','chalk',side*13.12,b+i*(165.4-b)/34,Z['A'],.14,.14,2.81)
         # Curved forward returns at the two open decks, as seen from Pier 44.
         for x,start,end,z in [(13.12,19,27.35,Z['A']),(13.21,15.24,25.9,0)]:
             box('shell','chalk',side*x,(start+end)/2,z,.14,end-start,1.01)
@@ -172,10 +154,6 @@ def generate(q,box,face,rings,rail,sec,width):
                 d=1.55*(1-math.sin(t))
                 box('shell','chalk',side*x,end-d/2,z+1+h,.14,d,.88*(math.cos(t)-math.cos(t+math.pi/24))+.01)
             for i in range(1,4):box('shell','chalk',side*x,start+(end-start)*i/4,z+1,.095,.105,1.45)
-        for i in range(65):
-            u=26.7+i*1.98
-            box('shell','glass',side*13.46,u,.92,.10,.68,1.12)
-            if i%5==1:box('shell','glass',side*13.46,u+.88,.92,.10,.62,1.12)
     # Vertical crew ladders and aft deck edge.
     for side in [-1,1]:
         x,s=q.ladder
