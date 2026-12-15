@@ -4,6 +4,8 @@ An open-source, first-person reconstruction of RMS Titanic in her completed 1912
 
 Use the **sun button** or **Shift+F** for [inspection lighting](docs/inspection.md). See the [Sprint 22 walk and review images](docs/sprint22.md) for the B Deck restaurant and café.
 
+The viewer starts at **6×**. Tap Speed to switch to 1×, 3× or 6×. Walk toward the top of a crew ladder to descend. Use E or tap Climb to go up. The two-way manual control still works. See the [Sprint 23 proposal](docs/sprint23-plan.md) for the second-class route study.
+
 ## First milestone
 
 Build the forecastle and one documented route from the opening viewpoint to an adjacent space. Start by establishing the ship's shared reference geometry from the plans, so this section fits when the next deck and compartment arrive. Once the dimensions and passage route have been reviewed, finish a small set of benchmark materials and fittings at walking distance.
