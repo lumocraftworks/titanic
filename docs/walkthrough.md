@@ -1,9 +1,11 @@
 # Walk the exterior
 
-Use the same-network server for on-demand downloading. The generated `dist/form/Exterior.html` also works directly in a WebGL 2 browser. The offline file contains all seven assets, so it saves graphics memory by loading nearby meshes but cannot reduce the initial download.
+Use the same-network server for on-demand downloading. The generated `dist/form/Exterior.html` also works directly in a WebGL 2 browser. The offline file contains all 16 assets, so it saves graphics memory by loading nearby meshes but cannot reduce the initial download.
 
 | Control | Action |
 | --- | --- |
+| Q | Wheelhouse behind the main wheel (`?start=q`) |
+| − (minus) | Port A Deck looking aft (`?start=-`) |
 | Click, Esc | Capture or release the mouse. Drag and arrow keys also work. |
 | WASD, Space | Walk, sit or stand. Walking automatically stands you up. |
 | 1, 2 | Seated at the bow, looking aft or out to sea |
@@ -17,8 +19,10 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | C, J | Compass platform approach and stewards’ stair on A |
 | K, I | Aft entrance from B and C respectively |
 | Z, O, T | Forward cargo crane, after cargo cranes and third funnel |
-| 0 | Whole ship. Swipe the row of views on touch devices. Choose Wings, Shelter, Passage, Sashes, Plating, Rivets, Gangways, Coal, BowName or Liverpool for [study 08](skin.md). Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
+| 0 | Whole ship. Swipe the row of views on touch devices. Choose Departure, Screws, Recess, Controller, Oars, Aerial, Shrouds, Bands, Bearings, Wheelhouse or Chairs for [study 09](sprint09.md). Choose Wings, Shelter, Passage, Sashes, Plating, Rivets, Gangways, Coal, BowName or Liverpool for [study 08](skin.md). Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
+
+On touch devices use **Viewpoints** for the wheelhouse and port promenade. To approach the bridge from 6, turn toward the bow and walk to the gap behind the wing bulwark. Turn inboard, then forward around the end of the barrier. See the [route map](views/routes09.svg).
 
 ## Touch controls
 
@@ -53,15 +57,21 @@ npm run build
 npm start
 ```
 
-Open http://127.0.0.1:4176/ locally. For a trusted LAN pass the Mini's private interface address to `npm start -- <address>`. Anyone who can reach that address can load the viewer and GLBs until the server stops. Only the HTML builds and seven named GLBs are served. No archival scans are included. The previous bow-only build remains a separate local artifact.
+Open http://127.0.0.1:4176/ locally. For a trusted LAN pass the Mini's private interface address to `npm start -- <address>`. Anyone who can reach that address can load the viewer and GLBs until the server stops. Only the HTML builds and 16 named GLBs are served. No archival scans are included. The previous bow-only build remains a separate local artifact.
 
 Run `npx playwright install chromium` once. Run `npm test` offline and `npm test -- http://127.0.0.1:4176/` for the local server. Use the appropriate interface address for LAN testing. The movement tests walk the Boat Deck route on both sides and branch onto A Deck to check the amidships connections. Browser tests walk the starboard flight, check viewpoints and controls, verify the overview releases detail groups and check network requests on return. They do not constitute a real-time end-to-end walk on the Air.
 
 ## How the browser loads geometry
 
-The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with at most three live detail groups and two in-flight loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit and Profile use just the common model and procedural objects. Close inspection views load nearby sections.
+The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 09 test record
+
+Blender 4.5.17 LTS saved and reopened Outfit.blend. All 16 GLBs passed Khronos validation with zero errors or warnings. The shell is 9,348,824 bytes and 206,586 triangles. The full set is 44,970,296 bytes and 1,022,314 triangles. Chair frames travel with the deck so obstacles remain visible while smaller parts download.
+
+The [route checks](../viewer/check-routes.mjs) passed 10,598 floor and headroom samples, including both wheelhouse entrances and the promenade routes around the chairs. Run `node viewer/check-09.mjs` after export to check the new assemblies. LAN tests use Chromium with software rendering and emulated touch. They do not establish physical device performance or historical passenger access.
 
 ### Study 07 test record
 

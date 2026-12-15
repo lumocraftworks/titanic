@@ -1,5 +1,7 @@
 # Exterior study 09 · aboard and in dry dock
 
+[Walking routes](views/routes09.svg) · [Wheelhouse](views/Wheelhouse09.png) · [Port promenade](views/Promenade09.png) · [Departure](views/Departure09.png) · [Controls](walkthrough.md)
+
 Evidence grades apply to individual features. **A** is a contemporary measurement or visible Titanic feature. **B** is a registered plan estimate, a later reconstruction or a comparison with a dated sister ship. **C** is a working geometric assumption. A grade for one dimension does not establish the shape of an entire assembly. Target configuration remains April 1912.
 
 ## Stern

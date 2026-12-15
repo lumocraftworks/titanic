@@ -19,7 +19,9 @@ The milestone is complete when a visitor can start at seated eye height, stand, 
 
 Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2.0 binary files (GLB) for Three.js and WebGL 2. Blender's Python interface will support repeatable exports and validation. [Blender command-line documentation](https://docs.blender.org/manual/en/latest/advanced/command_line/index.html), [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).
 
-The viewer will load nearby compartments by section so the browser can preserve close-up detail as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
+The viewer streams nearby exterior geometry by section as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
+
+Start with [study 09 and its review views](docs/sprint09.md) and the [annotated walking routes](docs/views/routes09.svg).
 
 See [shell openings, exterior joinery, bridge and lettering](docs/skin.md), [forecastle, stern, roof equipment and spars](docs/foredeck.md), [boats, davits, ventilation, guard rails, anchor gear and funnels](docs/outfit.md) and [cargo handling and exposed pipework](docs/fittings.md) for the evidence and inspection views.
 

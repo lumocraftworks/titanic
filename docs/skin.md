@@ -1,5 +1,7 @@
 # Sprint 08 · exterior openings and construction
 
+[Study 09](sprint09.md) updates the wheelhouse entrances, wing approach, instrument count, central shell joints and fastener streaming described here.
+
 ## Registration
 
 [Profile sheets 1 and 2 and expansion sheet 9](https://titanic-cad-plans.website/titanic-plans/) are Bob Read’s modern comparisons, not original yard offsets. No drawing artwork is bundled. Read the 1:144 profile sheets at 72 points per inch, giving 19.685 points per metre. The adjacent frame 1 labels bracket midships at about 3060.5 points on starboard and 2889 on port. Use s = 92.06 m there, increasing aft. Keel reference is about 1826.6 points down. Estimated locations are for modelling only.
