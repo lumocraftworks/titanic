@@ -1,0 +1,54 @@
+"""Wheelhouse after bulkhead and two blind rooms. Read, figs 1 and 6."""
+from fittings import Parts
+from joinery import door, frame
+
+def rooms(q,solid,box):
+    hand,depth=q.chart
+    a,b=28.32,28.32+depth
+    for l,r in [(-3.04,-2.61),(-1.77,1.77),(2.61,3.04)]:
+        solid('T',a-.052,a+.052,l,r,2.87)
+    for side in [-1,1]:
+        box('shell','chalk',side*2.19,a,q.levels['T']+2.04,.84,.104,.83)
+        solid('T',a,b,*sorted([side*3.04,side*6.95]),2.87)
+    solid('T',a,b,-.045,.045,2.87)
+    solid('T',a,b,*sorted([-.61*hand,-.04*hand]),2.87)
+    solid('T',b,48,-6.95,6.95,2.87)
+    # Chart table, shallow locker and pilot berth share their walking footprints.
+    for sign,l,r,start,end,h in [(hand,.07,1.77,b-.626,b,.92),
+            (hand,1.82,3.02,b-.54,b,2.23),(-hand,2.38,3.02,a+.063,b,.49),
+            (-hand,.86,1.39,b-.49,b,.86)]:
+        solid('T',start,end,*sorted((sign*l,sign*r)),h,'deck','bridge')
+
+def fit(q,batches,deck):
+    hand,depth=q.chart
+    a,b=28.32,28.32+depth
+    def part(name,x,s,z=0,axis=(1,0)):
+        return Parts(batches,name,'bridge',(x,s,deck(x,s,'T')+z),axis)
+    for side in (-1,1):
+        jamb=part('WheelDoor',side*2.19,a)
+        jamb.box('iron',0,0,0,.93,.168,.03,True)
+        jamb.box('deck',0,0,2.036,.98,.169,.075,True)
+        for j in (-1,1):
+            jamb.box('deck',j*.432,0,0,.061,.169,2.075,True)
+        # Leaves in the open inspection position inside the rooms.
+        leaf=part('ChartDoor',side*(2.19-.36),a+.47,0,(0,-side))
+        door(leaf,.792,2.01)
+    # Fan trunk lights, two in chart room and one in pilot's cabin.
+    for offset in [1.524,.3048,-.9144]:
+        x=hand*offset
+        light=part('FanLight',x,b,1.10)
+        frame(light,.48,.735,False,1)
+        light.box('deck',.068,.055,.03,.041,.055,.687,True)
+        light.rod('buff',(-.14,.072,.078),(-.14,.139,.078),.016,True)
+    table=part('ChartTable',hand*.921,b-.33)
+    table.box('deck',0,0,.92,1.78,.717,.051,True)
+    for dy in [-.33,.33]:table.box('deck',0,dy,.965,1.78,.032,.029,True)
+    for i in range(4):
+        table.box('deck',0,.31,.303+i*.146,1.578,.049,.134,True)
+        for x in [-.52,.52]:
+            table.rod('buff',(x,.327,.367+i*.146),(x,.373,.367+i*.146),.023,True)
+    for t in (2.13,2.71):door(part('ChartLocker',hand*t,b-.54),.51,2.095)
+    bed=part('PilotBerth',-hand*2.7,(a+b)/2)
+    bed.box('chalk',0,0,.49,.59,depth-.16,.132,True)
+    bed.box('chalk',0,-.725,.622,.465,.369,.092,True)
+    for j in [-1,1]:bed.box('deck',0,j*(depth/2-.1),.49,.625,.054,.261,True)

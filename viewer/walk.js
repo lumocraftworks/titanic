@@ -59,9 +59,13 @@ export const views=[
  ['E Deck · gangway passage',-11.78,-163.32,Math.PI/2,-.08,'E'],
  ['Working passage · crew ascent',-5.85,-q.stewards[3],Math.PI/2,.17,'E'],
  ['Service stair · return on D',1.95,-q.stewards[3]-1,-Math.PI/2,-.08,'d'],
- ['Service stair · down from A',1.95,-q.stewards[3],-Math.PI/2,-.56,'A']
+ ['Service stair · down from A',1.95,-q.stewards[3],-Math.PI/2,-.56,'A'],
+ ['Bridge · starboard cab',9.68,-22.915,Math.PI/2,-.052,'T'],
+ ['Bridge · port cab',-9.68,-22.915,-Math.PI/2,-.052,'T'],
+ ['Wheelhouse · chart room',q.chart[0]*2.1,-26.26,aft,-.09,'T'],
+ ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -123,6 +127,7 @@ export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
  if('wdCBA'.includes(level)&&Math.abs(y+q.stewards[3])<1.7&&Math.abs(x)<4.5)
    return 'Crew stair · '+(level==='w'?'E':level.toUpperCase())+' Deck'
+ if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
  if(level==='z')return 'E Deck · dining stairs'
  if(level==='m')return -y<q.passage.dining[0]?'F Deck · forward dining':'F Deck · after dining'
  if(level==='E'&&Math.abs(-y-q.passage.doors[1][1])<1.37)return 'E Deck · cross passage'
@@ -136,6 +141,7 @@ export function zone(x,y,level='W'){
  if(level==='C'&&-y>198.96)return 'Third class · under poop'
  if(level==='C'&&-y<166&&Math.abs(x)<8.85)return 'Second class · library entrance'
  if(level==='C'&&-y<182.82&&Math.abs(x)>7.25)return 'C Deck · covered promenade'
+ if(level==='T'&&Math.abs(x)<3&&-y>28.32&&-y<28.32+q.chart[1])return x*q.chart[0]>0?'Chart room':'Pilot’s room'
  if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
 }

@@ -104,7 +104,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for side in [-1,1]:
         solid('T',27.04,28.32,*sorted([side*3,side*6.95]),2.87)
         box('shell','deck',side*4.98,27.68,8.5088,4.07,1.28,.12)
-    for a,b,r,h in [(28.32,48,6.95,2.87),(62,80.4,3.3,2.9),
+    from officers import rooms
+    rooms(q,solid,box)
+    box('shell','deck',0,38.16,Z['T']+2.87,14.1,19.68,.12)
+    for a,b,r,h in [(62,80.4,3.3,2.9),
                     (99.7,front,3.15,2.9),(119,130,6.1,2.84),
                     (136.2,150.85,3.1,2.89)]:
         solid('T',a,b,-r,r,h)
@@ -156,7 +159,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         for a,b in [(170.4,172.7),(172.7,176.3),(176.3,187.16)]:
             x=side*{170.4:10.95,172.7:7.45,176.3:3.06}[a]
             rail(sec(a),x,a,b,Z['A'])
-        for a,b,x in [(22.1,165.4,13.08),(165.4,169.6,9.74)]:
+        for a,b,x in [(24.32,165.4,13.08),(165.4,169.6,9.74)]:
             rail('shell',side*x,a,b,Z['T'])
         from joinery import screen_stations
         a,b=27.35,87.9616

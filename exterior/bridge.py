@@ -66,17 +66,36 @@ def bridge(box,face,deck,nav,z):
         # Nine shelter openings and one forward light per cab on sheets 3 and 6.
         x=side*13.22
         deck('T',21.94,23.89,*sorted([side*12.33,side*14.11]))
-        nav['obstacles'].append(['T',21.94,23.89,x-.89,x+.89])
-        box('shell','chalk',x,22.915,z-.36,1.81,2.00,2.76)
+        # The inboard face is an open arch, not a fourth window (Read figs 19–20).
+        box('shell','chalk',x,22.915,z-.36,1.81,2,.225)
         box('shell','deck',x,22.915,z+2.4,1.91,2.11,.09)
+        for X,S,across in [(x,21.955,True),(x,23.875,True),(side*14.08,22.915,False)]:
+            def panel(mat,off,h,length,height,depth=.084):
+                w,l=(length,depth) if across else (depth,length)
+                box('shell' if mat=='chalk' else 'bridge',mat,X+(off if across else 0),
+                    S+(0 if across else off),z+h,w,l,height)
+            half=.905 if across else .92
+            panel('chalk',0,0,half*2,1.18)
+            panel('chalk',0,2.15,half*2,.25)
+            for j in [-1,1]:
+                panel('chalk',j*(half+.425)/2,1.18,half-.425,.97)
+                panel('deck',j*.414,1.18,.045,.97,.121)
+            for h in [1.179,2.103]:panel('deck',0,h,.87,.047,.149)
+            w,l=(half,.042) if across else (.042,half)
+            nav['obstacles'].append(['T',S-l,S+l,X-w,X+w])
         for j in [-1,1]:
-            for X,S,w,l in [(x,22.915+j*1.005,.786,.038),(x+j*.911,22.915,.038,.786)]:
-                box('shell','glass',X,S,z+1.24,w,l,.864)
-                for h in [1.208,2.104]:
-                    box('bridge','chalk',X,S,z+h,w+.052,l+.052,.034)
-                for k in [-1,1]:
-                    box('bridge','chalk',X+(k*.406 if w>l else 0),S+(k*.406 if l>w else 0),
-                        z+1.22,.042,.042,.902)
+            S=22.915+j*.88
+            box('shell','chalk',side*12.36,S,z,.094,.18,2.4)
+            nav['obstacles'].append(['T',S-.09,S+.09,side*12.36-.047,side*12.36+.047])
+            # Swept upper corners of the clear opening.
+            for i in range(12):
+                def corner(k,dx,upper):
+                    t=k*pi/24
+                    return side*12.36+dx,22.915+j*(.52+.27*sin(t)),z+(2.4 if upper else 1.93+.27*cos(t))
+                for dx in [-.047,.047]:
+                    face('bridge','chalk',[corner(k,dx,h) for k,h in [(i,0),(i+1,0),(i+1,1),(i,1)]])
+                face('bridge','chalk',[corner(k,dx,0) for k,dx in [(i,-.047),(i+1,-.047),(i+1,.047),(i,.047)]])
+        box('shell','chalk',side*12.36,22.915,z+2.2,.094,1.04,.2)
         box('shell','chalk',side*13.61,23.98,z-.29,1.02,.14,1.38)
         # Radiused transition into the wing and the covered side opening below.
         for i in range(8):
@@ -106,9 +125,7 @@ def instruments(batches,nav,deck):
             detail.rod('deck',(j*.135,0,1.21),(j*.14,.096,1.315),.012,True)
             detail.rod('iron',(j*.133,0,1.21),(j*.159,0,1.21),.042,True)
         nav['obstacles'].append(['T',s-.25,s+.25,x-.23,x+.23])
-    from joinery import door
     for side in [-1,1]:
-        door(Parts(batches,'ChartDoor','bridge',(side*2.19,28.31,deck(2.19,28.31,'T'))),.82,2.01)
         # Clock dials above the after bulkhead, hands omitted for an undated study.
         c=Parts(batches,'Clocks','bridge',(side*.59,28.31,deck(.59,28.31,'T')+2.15))
         c.rod('deck',(0,0,0),(0,.102,0),.207,True,24)
@@ -142,6 +159,33 @@ def wing_equipment(batches,nav,deck):
     def item(name,x,s):
         return Parts(batches,name,'bridge',(x,s,deck(x,s,'T')))
     for side in [-1,1]:
+        # Whistle handles on the port jamb of each forward light.
+        d=item('Detail.WingCab',side*13.22,22.915)
+        for X in [-.65,-.52]:
+            d.rod('iron',(X,.863,.18),(X,.863,2.34),.014,True)
+            for h in [.23,1.25,2.08]:
+                d.rod('buff',(X,.865,h),(X,.925,h),.031,True)
+            d.box('iron',X,.816,1.01,.089,.096,.19,True)
+            d.rod('buff',(X,.807,1.104),(X,.64,1.01),.018,True)
+            d.rod('deck',(X,.66,1.02),(X,.566,.967),.027,True,10)
+        for j in [-1,1]:
+            # Double sash stays and fasteners at the outboard light.
+            for h in [1.26,2.04]:
+                d.rod('buff',(side*.768,j*.357,h),(side*.811,j*.357,h),.019,True)
+            d.rod('iron',(side*.778,j*.357,1.26),(side*.778,-j*.357,2.04),.008,True)
+        for j in [-1,1]:
+            for i in range(12):
+                h=.08+i*.181
+                d.rod('chalk',(-side*.902,j*.844,h),(-side*.923,j*.844,h),.013,True,6)
+        for X,W,H in [(11.86,.361,.32),(12.194,.211,.245)]:
+            c=item('WingLockers',side*X,22.103)
+            c.box('deck',0,0,.721,W,.19,H,True)
+            c.box('deck',0,0,.721+H,W+.035,.22,.036,True)
+            for j in [-1,1]:
+                c.box('buff',j*W*.31,.099,.722+H-.07,.032,.018,.09,True)
+                c.rod('buff',(j*W*.31-.022,.112,.72+H),(j*W*.31+.022,.112,.72+H),.012,True)
+            c.box('iron',0,-.102,.72+H-.062,.044,.014,.089,True)
+            nav['obstacles'].append(['T',22,22.21,side*X-W/2,side*X+W/2])
         # Signal lamp body and cage only.
         lamp=item('Signal',side*13.22,22.915)
         for r,a,b,m in [(.142,2.465,2.55,'iron'),(.038,2.54,2.91,'iron'),(.155,2.9,2.96,'iron'),

@@ -246,11 +246,11 @@ async function init(){
    eye=standing?p.standing:p.seated
    keys.clear();dialog()?.close()
  }
- const serviceKeys=['KeyZ','KeyX','KeyC']
+ const serviceKeys=['KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM']
  const linkKeys=['BracketLeft','BracketRight','Comma','Period','Semicolon','Quote']
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i].replace(/^S([1-3])$/,(_,n)=>'⇧'+'ZXC'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^S([1-7])$/,(_,n)=>'⇧'+'ZXCVBNM'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
    button.onclick=()=>jump(i)
    $('list').append(button)
  })

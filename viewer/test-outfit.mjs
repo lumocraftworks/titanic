@@ -31,7 +31,7 @@ try{
  }
  for(const name of process.argv.slice(2)){
    if(name.length===1||/^[BGES][1-8]$/.test(name)){
-     await key(name.length===1?name:'Shift+'+(name[0]==='S'?'zxc'[name[1]-1]:name[0]==='E'?"[],.;'"[name[1]-1]:name[0]==='G'?(Number(name[1])+2)%10:name[1]))
+     await key(name.length===1?name:'Shift+'+(name[0]==='S'?'zxcvbnm'[name[1]-1]:name[0]==='E'?"[],.;'"[name[1]-1]:name[0]==='G'?(Number(name[1])+2)%10:name[1]))
      const label=({';':'PromD',"'":'AftD','`':'ForeD','[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)
      await save(label+'-standing')
      await key('Space')
