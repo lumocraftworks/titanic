@@ -39,21 +39,8 @@ function residual([yaw,range,s,h,f,roll]){
    return [500*(1+p.x)-u,half*(1-p.y)-v]
  })
 }
-const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0)
-let p=[port?2.65:.85,240,56,7,1180,0],lambda=.01
-for(let k=0;k<80;k++){
- const r=residual(p)
- const J=p.map((x,i)=>residual(p.map((y,j)=>y+(i===j?1e-6:0))).map((v,j)=>(v-r[j])*1e6))
- const M=J.map((a,i)=>[...J.map((b,j)=>dot(a,b)*(1+(i===j?lambda:0))),-dot(a,r)])
- for(let i=0;i<M.length;i++){
-   const denom=M[i][i]
-   M[i]=M[i].map(v=>v/denom)
-   for(let j=0;j<M.length;j++)if(j!==i)M[j]=M[j].map((v,t)=>v-M[j][i]*M[i][t])
- }
- const next=p.map((x,i)=>x+M[i].at(-1)),e=residual(next)
- if(dot(e,e)<dot(r,r)){p=next;lambda*=.4}else lambda*=4
-}
-const r=residual(p)
+import {fit} from './fit.mjs'
+const {p,r,rms}=fit([port?2.65:.85,240,56,7,1180,0],residual)
 p.splice(1,0,Math.asin((q.water+4-p[3])/p[1]))
-console.log(p.map(x=>+x.toFixed(6)),Math.sqrt(dot(r,r)/marks.length),'px RMS')
+console.log(p.map(x=>+x.toFixed(6)),rms,'px RMS')
 marks.forEach(([name],i)=>console.log(name,...r.slice(i*2,i*2+2).map(v=>v.toFixed(1))))

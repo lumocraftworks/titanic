@@ -1,4 +1,5 @@
 """Guarding, freeing ports and landing details."""
+from math import sin,cos,pi
 from fittings import Parts
 from skin import zone
 
@@ -54,7 +55,10 @@ def edges(q,face,box,width,deck,batches):
             s=87.9616+i*(165.4-87.9616)/q.promenadeBays
             if abs(s-q.expansion[1])<.4:s=q.expansion[1]
             d=Parts(batches,'Knee',zone(s),(sign*13.12,s,deck(13.12,s,'A')))
-            d.girder('chalk',(0,0,2.295),(-sign*.442,0,2.73),.063,.068,True)
+            # Profile sweeps smoothly from post into the deck beam.
+            outline=[(0,2.26),(0,2.72),(.448,2.72)]
+            outline += [(.414-.36*sin(k*pi/18),2.277+.36*cos(k*pi/18)) for k in range(10)]
+            d.sweep('chalk',[[(-sign*u,y,h) for u,h in outline] for y in [.046*sign,-.046*sign]],True)
             d.box('chalk',0,0,.015,.225,.235,.114,True)
         # Side access ladders on the forward face of the officers' house.
         x,s=q.roofLadder

@@ -5,7 +5,7 @@ import {mkdirSync} from 'node:fs'
 mkdirSync('output/outfit',{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
- const page=await browser.newPage({viewport:{width:1152,height:720}})
+ const page=await browser.newPage({viewport:process.env.BROWNE?{width:980,height:729}:{width:1152,height:720}})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const url=new URL(process.env.VIEWER||pathToFileURL('dist/form/Exterior.html').href)

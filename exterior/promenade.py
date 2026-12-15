@@ -52,10 +52,20 @@ def promenade(q,batches,deck,nav):
             x=side*13.12
             d=Parts(batches,'A.Edge',zone(s),(0,0,0))
             def pt(u,h,offset=0):return x-side*offset,-u,deck(x,u,'A')+h
-            d.rod('iron',pt(s,1.712),pt(S,1.712),.009,True,5)
+            # Post centres and overhead returns from the Browne comparison.
+            wire=q.wireHeight
+            detail=Parts(batches,'Detail.Bay',zone(s),(0,0,0))
+            d.pipe('iron',[pt(s,wire),pt((s+S)/2,wire-.018),pt(S,wire)],.009,True,5)
+            for hand in [-1,1]:
+                eye=s+.098*hand
+                detail.rod('iron',pt(s,wire),pt(eye,wire),.013,True,6)
+                detail.pipe('iron',[pt(eye+.024*cos(k*pi/5),wire+.024*sin(k*pi/5))
+                            for k in range(11)],.007,True,5)
             d.rod('deck',pt(s,1.059),pt(S,1.059),.045,True,8)
-            for k in range(2):
-                u=s+(S-s)*k/2
+            for k in range(4):
+                u=s+(S-s)*k/4
+                for h in [.12,.94]:
+                    detail.rod('port',pt(u,h,.119),pt(u,h,.145),.014,True,6)
                 d.girder('chalk',pt(u,.03,.091),pt(u,1.035,.091),.069,.096,True)
                 d.girder('chalk',pt(u,.86,.091),pt(u,1.02,.176),.064,.068,True)
             # Two beams per full bay. A shallow box and three longitudinal runs.
@@ -67,13 +77,24 @@ def promenade(q,batches,deck,nav):
                 g.girder('chalk',(0,0,-.184),(-side*width,0,-.15),.032,.148,True)
                 g.girder('chalk',(0,0,-.258),(-side*width,0,-.224),.106,.019,True)
             if 106<S<120:continue
-            for off,r in [(1.43,.042),(2.39,.073),(2.65,.056)]:
+            # Keep the innermost run clear of the verandah wall.
+            for off,r in [(1.76,.042),(2.90,.073),(3.22,.056)]:
                 a,b=pt(s,2.546,off),pt(S,2.546,off)
                 d.rod('chalk',a,b,r,True,8)
                 if i%2==0:
                     d.rod('chalk',a,pt(s+.118,2.546,off),r+.017,True,8)
-                    d.rod('iron',pt(s+.06,2.58,off),pt(s+.06,2.79,off),.017,True,5)
-            d.girder('chalk',pt(s,2.605,2.031),pt(S,2.605,2.031),.129,.152,True)
+                    for j in [-1,1]:
+                        delta=off+j*(r+.025)
+                        detail.rod('iron',pt(s+.06,2.546,delta),pt(s+.06,2.824,delta),.011,True,6)
+                        detail.rod('iron',pt(s+.06,2.79,delta),pt(s+.06,2.836,delta),.024,True,6)
+                    detail.pipe('iron',[pt(s+.06,2.546-(r+.025)*sin(k*pi/8),off+(r+.025)*cos(k*pi/8))
+                                        for k in range(9)],.011,True,6)
+                # Return the cut ends into the overhead at the landing breaks.
+                for u,sign in [(s,1),(S,-1)]:
+                    if (sign==1 and (i==0 or s<120<=S)) or (sign==-1 and (S<=106<S+S-s or S<=157.75<S+S-s)):
+                        d.pipe('chalk',[pt(u+sign*.13,2.546,off),pt(u,2.546,off),
+                                        pt(u-sign*.09,2.622,off),pt(u-sign*.09,2.80,off)],r,True,10)
+            d.girder('chalk',pt(s,2.605,2.59),pt(S,2.605,2.59),.129,.152,True)
             if i%3==1:
                 light=Parts(batches,'Detail.Housing',zone(s),(x-side*1.77,s+.39,deck(x,s+.39,'T')))
                 for h,H,r,m in [(-.177,-.117,.138,'iron'),(-.234,-.17,.103,'glass'),(-.254,-.231,.071,'chalk')]:
