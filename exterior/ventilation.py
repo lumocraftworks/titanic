@@ -49,3 +49,76 @@ def ventilators(batches,deck):
     vent.box('port',0,.55,.59,.78,.04,.45)
     for j in range(6):
         vent.box('chalk',0,.6,.6+.078*j,.81,.15,.019,True)
+
+def roof_machinery(q,batches,nav,deck):
+    """Local x aft and y to starboard for the powered units."""
+    def unit(name,sec,x,s,level,base,inches):
+        d=Parts(batches,name,sec,(x,s,deck(x,s,level)+base),(0,1))
+        f=inches/35
+        h=.83*f
+        d.box('chalk',-.36*f,0,-.055,1.65*f,1.13*f,.24*f)
+        for a,b,r,m in [(-1.1,-.46,.305,'port'),(-.48,-.39,.51,'chalk'),
+                          (-.39,.39,.695,'chalk'),(.39,.46,.515,'chalk')]:
+            d.rod(m,(a*f,0,h),(b*f,0,h),r*f,n=24)
+        d.box('chalk',-.805*f,0,.14*f,.5*f,.44*f,.57*f)
+        for i in range(12):
+            y,z=.595*f*cos(i*tau/12),h+.595*f*sin(i*tau/12)
+            d.rod('iron',(-.39*f,y,z),(-.43*f,y,z),.024*f,True,6)
+            d.rod('iron',(-1.1*f,.24*y/.595,h+.24*(z-h)/.595),
+                  (-1.14*f,.24*y/.595,h+.24*(z-h)/.595),.018*f,True,6)
+        for i in range(4):
+            X=(-.62-i*.116)*f
+            d.rod('chalk',(X,0,h),(X-.025*f,0,h),.325*f,True,16)
+        return d
+    def swan(d,entry):
+        # Intake opens down. The delivery trunk rises beside the scroll.
+        rows=[]
+        for a,z,theta in [(.42,.83,0),(.68,.83,0),(.91,.99,.79),(.98,1.25,1.571),
+                          (.98,2.65,1.571)]+[(.38+.60*cos(i*tau/24),2.65+.6*sin(i*tau/24),tau/4+i*tau/24) for i in range(1,13)]+[(-.22,2.37,3*tau/4)]:
+            rows.append([(a-j*.39*sin(theta),i*.51,z+j*.39*cos(theta))
+                        for i,j in [(1,1),(-1,1),(-1,-1),(1,-1)]])
+        d.sweep('chalk',rows)
+        for row in [rows[3],rows[4],rows[-1]]:
+            d.pipe('chalk',row+[row[0]],.032,True,6)
+        d.box('port',-.22,0,2.345,.72,.96,.03)
+        d.box('chalk',0,.51,.86,.7,.69,1.42)
+        d.box('chalk',0,(entry+.22)/2,1.61,.73,entry-.22,.67)
+        d.box('chalk',0,entry-.105,1.57,.81,.09,.78,True)
+    fan=unit('Reading.Sirocco','amidships',-4.29,78.22,'R',0,35)
+    swan(fan,1.06)
+    nav['obstacles'].append(['R',77.08,79.62,-4.99,-3.3])
+    # Fourth casing. Plan faces forward to the right. Smaller motors face forward.
+    for side in [-1,1]:
+        x=side*1.96
+        d=unit('Galley.Suction','after',x,139.12,'T',3.01,20)
+        d.pipe('chalk',[(.22,0,.475),(.54,0,.475),(.72,0,.40),(.80,0,.29),(.80,0,-.07)],.24,n=16)
+        d.box('chalk',0,.25,.45,.39,.48,.75)
+        # Quarter bend to a flared, aft-facing cowl.
+        d.pipe('chalk',[(0,.25,1.14),(0,.25,1.52),(.055,.25,1.72),(.17,.25,1.85),(.37,.25,1.91)],.265,n=16)
+        d.rod('iron',(.37,.25,1.91),(.389,.25,1.91),.236,n=20)
+        if q.galleyLights:
+            y=-side*.91
+            d.box('chalk',.80,y,-.06,.84,1.15,.47)
+            d.box('chalk',.80,-side*.25,-.02,.52,.48,.41)
+            for dy in [-.265,.265]:
+                d.box('glass',.80,y+dy,.41,.65,.445,.028)
+    d=unit('Galley.Delivery','after',-.58,138.29,'T',3.01,35)
+    # Central rectangular intake, forward of the two disputed lights.
+    d.box('chalk',.79,0,-.06,.84,1.01,1.36)
+    d.box('chalk',0,.68,.49,.76,.89,1.08)
+    d.box('port',0,1.13,.67,.65,.035,.76)
+    for i in range(8):
+        d.box('chalk',0,1.16,.68+i*.1,.69,.056,.015,True)
+    # Paired grates either side of each steam pipe on the first three casings.
+    for n,(s,rise) in enumerate(zip(q.funnels,[2.99,3.02,3.02])):
+        for end in [-1,1]:
+            u=s+end*(4.45 if end<0 else 4.66)
+            for side in [-1,1]:
+                x=side*1.77
+                g=Parts(batches,'Fidley.%d'%(n+1),'bridge' if n==0 else 'amidships',
+                        (x,u,deck(x,u,'T')+rise))
+                g.box('iron',0,0,-.03,2.24,1.04,.127)
+                for j in range(23):
+                    g.box('port',-1.06+.096*j,0,.093,.036,1.04,.046,True)
+                for j in [-1,0,1]:
+                    g.box('chalk',j*1.11,0,.089,.043,1.08,.076,True)

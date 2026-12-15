@@ -142,8 +142,9 @@ boats(q,routes,batches,deck_z)
 install_cranes(q,routes,batches,deck_z)
 covered_stair(q,routes,batches,deck_z)
 services(q,batches,deck_z)
-from ventilation import ventilators
+from ventilation import ventilators,roof_machinery
 ventilators(batches,deck_z)
+roof_machinery(q,batches,routes,deck_z)
 cargo_winches(routes,batches,deck_z)
 from anchor import anchors
 anchors(batches,p,deck_z,routes)
