@@ -108,9 +108,13 @@ export const views=[
  ['First-class pantry · starboard',4.48,-108.6,aft,-.14,'d'],
  ['Starboard scullery',9.18,-130.55,aft-.58,-.37,'d'],
  ['Restaurant spiral · lower entrance',-2.93,-137,aft,-.17,'d'],
- ['Restaurant spiral · upper landing',-2.93,-141.55,0,-.5,'B']
+ ['Restaurant spiral · upper landing',-2.93,-141.55,0,-.5,'B'],
+ ['Reception · Steinway grand',1.31,-58.48,aft-.76,-.26,'d'],
+ ['Reception · settees and saloon doors',5,-69.9,aft,-.16,'d'],
+ ['First class · starboard gangway',10.32,-53.32,1.57,-.14,'d'],
+ ['Dining saloon · aft casing and sideboard',5,-99.1,aft+.47,-.19,'d']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]

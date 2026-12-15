@@ -223,6 +223,11 @@ def furnish(q,batches,deck,register):
             x=hand*13.29
             d=Parts(batches,'SaloonLights',zone(s),(x,s,deck(x,s,'d')+.94),(0,-hand))
             frame(d,.93,1.54,False,3)
+            for i in [-1,0,1]:
+                for k in range(5):
+                    u,z=i*.31,.15+k*.3
+                    d.pipe('iron',[(u+dx,.064,z+dz) for dx,dz in
+                           [(0,-.14),(.132,0),(0,.14),(-.132,0),(0,-.14)]],.008,True,4)
             for j in range(1,5):d.box('chalk',0,.058,.3*j,.93,.03,.022,True)
             d.box('chalk',0,.09,1.57,1.17,.21,.085,True)
         for x in [p['alley'][0]-p['alley'][1]/2,p['alley'][0]+p['alley'][1]/2]:

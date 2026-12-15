@@ -232,6 +232,8 @@ from structure import structure
 structure(q,batches,deck_z,routes,fore)
 import passenger
 passenger.furnish(q,batches,deck_z,register)
+import reception25
+reception25.fit(q,routes,batches,deck_z)
 passenger.lining(q,routes,box,batches,deck_z)
 import second_class
 second_class.furnish(q,routes,batches,deck_z,register)

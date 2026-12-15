@@ -123,6 +123,7 @@
     "ventEnd":145.72,"hearth":154.63,"drumRadius":0.95
   },
   "passenger": {
+    "grandPiano":[3.48,60.02,2.0955],
     "dining":[73.2984,107.436,13.34],
     "aftUptake":98.75,
     "uptake":[65.15,80.15,3.05],
