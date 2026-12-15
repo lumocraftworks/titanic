@@ -1,0 +1,288 @@
+"""Plan bands. Bounds are metres in the ship frame, never pixels. Each
+band lists consecutive starboard limits, from its port edge to starboard.
+Codes O open, R circulation, P public, S service, C accommodation group,
+M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
+"""
+from access import LIMITS as W,FT
+
+def catalog(add):
+    def band(d,a,b,l,*rooms):
+        for r,text in rooms:
+            kind,name,*doors=text.split('|')
+            add(d,a,b,l,r,kind,name,*doors)
+            l=r
+    def one(d,a,b,l,r,text):band(d,a,b,l,(r,text))
+    def pair(d,a,b,l,r,text):
+        for sign in [-1,1]:
+            parts=text.split('|')
+            parts[1]+=' · '+('port' if sign<0 else 'starboard')
+            if sign<0:
+                for i in range(2,len(parts)):
+                    p=parts[i].translate(str.maketrans('ps','sp'))
+                    if p.strip('!')[0] in 'fa':p=p.replace('a','a-').replace('f','f-')
+                    parts[i]=p
+            one(d,a,b,*sorted([sign*l,sign*r]),'|'.join(parts))
+    def full(d,a,b,text):one(d,a,b,-14,14,text)
+    def aisle(d,a,b,w=5.8):
+        pair(d,a,b,w-.65,w+.65,'R|Longitudinal alley')
+    def cabins(d,a,b,text,w=5.8,outer=14):
+        aisle(d,a,b,w)
+        pair(d,a,b,w+.65,outer,'C|'+text+'|p')
+    d='Roof'
+    one(d,24.9,27.04,-2.73,2.73,'O|Wheelhouse roof')
+    one(d,27.04,48,-6.95,6.95,'O|Officers’ roof and collapsible stations')
+    one(d,75.4,80.4,-8.65,-3.3,'O|Reading room roof')
+    one(d,80.4,88.1,-8.65,5.05,'O|Lounge roof approach')
+    one(d,88.1,105.9,-8.65,8.65,'O|Raised lounge roof')
+    one(d,136.2,156.3,-8.45,8.45,'O|Raised smoking room roof')
+    one(d,216.42,219.45,-10,10,'O|Docking bridge')
+    d='Boat'
+    one(d,19.8,22.1,-4.2,4.2,'O|Navigation shelter')
+    pair(d,21.94,23.89,12.33,14.11,'S|Wing cab|!p22.915')
+    pair(d,22.1,24,4.2,12.33,'O|Bridge wing')
+    one(d,22.1,24,-4.2,4.2,'R|Bridge')
+    one(d,24,28.32,-3.04,3.04,'S|Wheelhouse|!p26.26|!s26.26')
+    pair(d,24,27.04,3.04,13.18,'O|Bridge access')
+    pair(d,27.04,48,6.95,13.18,'O|Officers’ walk and forward boats')
+    pair(d,27.04,28.32,3.04,6.95,'S|Wheelhouse side shelter')
+    band(d,28.32,31.2,-6.95,(-3.04,'C|Watch officers'),(0,'S|Pilot room|!f-2.19'),(3.04,'S|Chart room|!f2.19'),(6.95,'S|Navigating room'))
+    band(d,31.2,36,-6.95,(-3,'C|Deck officers'),(-2,'R|Port officers’ passage'),(2,'S|Officers’ mess'),(3,'R|Captain’s passage'),(6.95,'C|Captain’s suite'))
+    band(d,36,42,-6.95,(-3,'C|Junior officers'),(-2,'R|Officers’ alley'),(2,'V|First uptake'),(3,'R|Starboard officers’ alley'),(6.95,'C|Senior officers'))
+    band(d,42,48,-6.95,(-3,'S|Officers’ sanitary rooms'),(-2,'R|Wireless passage'),(0,'S|Marconi silent room'),(2.2,'S|Wireless operating room'),(3.2,'R|Officers’ exit'),(6.95,'C|Wireless operators'))
+    one(d,48,59.75,-7.65,7.65,'R|Forward Grand Staircase head|!p58.23|!s58.23')
+    pair(d,48,59.75,7.65,13.18,'O|Forward first-class promenade')
+    full(d,59.75,62,'O|First-class crosswalk')
+    band(d,62,80.4,-13.18,(-3.3,'O|Port first-class deck'),(3.3,'V|No. 2 funnel casing and fans'),(8.46,'P|Gymnasium|!s66.8999|!s65.0759'),(13.18,'O|Gymnasium walk'))
+    for a,b,l,r,name in [(80.4,88.1,-8.65,5.05,'Reading room crown'),(88.1,105.9,-9.8,9.8,'Lounge crown and compass station'),(105.9,111.25,-5.55,5.55,'Chair store and third uptake'),(111.25,119,-3.15,3.15,'Stewards’ stair cover'),(119,130,-6.1,6.1,'Engine-room skylight'),(130,136.2,-2.85,2.85,'After stair skylight'),(136.2,156.3,-8.45,8.45,'Smoking room crown and fourth uptake'),(156.3,165.4,-3.1,3.1,'Second-class stair and lift head')]:
+        if a==105.9:
+            band(d,a,b,-13.18,(-5.55,'O|Port stair landing'),(-3.15,'H|Deck chair store|p108'),(3.15,'V|Third uptake'),(5.55,'S|Starboard service room'),(13.18,'O|Starboard stair landing'))
+            continue
+        band(d,a,b,-13.18,(l,'O|Port walk · '+name),(r,('R' if a==156.3 else 'V')+'|'+name+('|!p162.595|!s162.595' if a==156.3 else '')),(13.18,'O|Starboard walk · '+name))
+    one(d,165.4,169.6,-9.84,9.84,'O|Aft ladder platform')
+    d='A'
+    one(d,19,22.1,-13.32,13.32,'O|Forward lookout promenade')
+    for a,b,r in [(22.1,48,9.53),(48,59.75,8.6),(59.75,70,6.8),(70,75.4,5.05),(88.1,105.9,9.8),(105.9,110,5.35),(110,120,5),(120,129,7.2),(129,134.1,9.05),(134.1,151,9.05),(151,157.8,9.75),(157.8,164.6,3.1)]:
+        pair(d,a,b,r,13.32,'O|First-class promenade '+str(a))
+    cabins(d,22.1,48,'First-class staterooms',4.3,9.53)
+    one(d,22.1,34,-3.65,3.65,'S|Cabin pantry and baths')
+    one(d,34,45,-3.65,3.65,'V|First uptake and fan trunk')
+    one(d,45,48,-3.65,3.65,'S|Pantry and linen')
+    one(d,48,59.75,-8.6,8.6,'R|Forward Grand Staircase and lifts|!p58.23|!s58.23')
+    band(d,59.75,70,-6.8,(-4,'P|Writing room vestibule'),(3,'S|Stewards’ service and fan trunks'),(6.8,'R|First-class forward gallery'))
+    band(d,70,75.4,-5.05,(3.1,'V|Second uptake'),(5.05,'R|Lounge passage forward'))
+    band(d,75.4,88.1,-13.32,(-8.65,'O|Port reading room walk'),(-2.65,'P|Reading and writing room|s82|a-5'),(3.1,'S|Reading room lobby and fans'),(5.05,'R|Lounge passage aft'),(13.32,'O|Starboard open walk'))
+    one(d,88.1,105.9,-9.8,9.8,'P|First-class lounge|f4|a4|a-4')
+    one(d,105.9,110,-5.35,5.35,'R|Lounge vestibule and cloakroom')
+    band(d,110,120,-5,(-2,'S|Lounge pantry'),(2,'R|Stewards’ stairs and service lobby'),(5,'S|Deck pantry'))
+    band(d,120,129,-7.2,(-2.8,'R|Port after gallery'),(2.8,'V|Engine casing'),(7.2,'S|Tank room and gallery'))
+    one(d,129,134.1,-9.05,9.05,'R|After Grand Staircase|!p132|!s132')
+    pair(d,134.1,136.2,7.95,9.05,'V|Smoking room bay')
+    one(d,134.1,136.2,-7.95,7.95,'R|After entrance return')
+    one(d,136.2,142,-9.05,9.05,'P|First-class smoking room forward|f-5|f5')
+    band(d,142,149,-9.05,(-2.8,'P|Smoking room port bay'),(2.8,'V|Fourth funnel base'),(9.05,'P|Smoking room starboard bay'))
+    one(d,149,151,-9.05,9.05,'P|Smoking room aft and bar')
+    pair(d,151,157.8,3.15,9.75,'P|Verandah café and palm court|!a5.6|f5.6')
+    one(d,151,157.8,-3.15,3.15,'S|Café service and pantry')
+    one(d,157.8,164.6,-3.1,3.1,'V|Second-class stair bypass · no A exit')
+    for a,b,r in [(164.6,170.4,13.32),(170.4,172.7,11.05),(172.7,176.3,7.55),(176.3,187.16,3.16)]:
+        one(d,a,b,-r,r,'O|Aft promenade '+str(a))
+    d='B'
+    full(d,-37.3,0,'O|Forecastle and anchor handling')
+    full(d,15.24,18.12,'O|Forward assembly space')
+    pair(d,18.12,25.9,9.53,13.2,'R|Officers’ ladder approach')
+    one(d,18.12,25.9,-9.53,9.53,'C|Forward first-class rooms')
+    cabins(d,25.9,48,'First-class suites')
+    one(d,25.9,48,-5.15,5.15,'S|Cabin service and first uptake')
+    one(d,48,59.75,-8.06,8.06,'R|Forward Grand Staircase and lifts|!p58.23|!s58.23')
+    pair(d,48,55.92,8.06,13.5,'C|Forward suites')
+    pair(d,55.92,64.6,8.06,13.45,'R|Boarding lobby|!a11.47')
+    one(d,59.75,64.6,-8.06,8.06,'C|Parlour suites forward')
+    pair(d,64.6,79.84,9.63,13.45,'P|Private promenade|p66.8|p77.45')
+    pair(d,64.6,79.84,3.3,9.63,'C|Parlour suites')
+    one(d,64.6,79.84,-3.3,3.3,'V|Second uptake')
+    cabins(d,79.84,129,'First-class rooms and suites')
+    for a,b,n in [(79.84,103,'Suite bathrooms and linen'),(103,114.8,'Third uptake and pantry'),(114.8,117.36,'Stewards’ through stair'),(117.36,129,'Engine casing')]:
+        one(d,a,b,-5.15,5.15,'S|'+n)
+    pair(d,129,136.2,7.35,13.6,'C|After first-class rooms')
+    one(d,129,136.2,-7.35,7.35,'R|After Grand and restaurant reception')
+    band(d,136.2,143,-14,(-4,'S|Restaurant kitchen'),(4,'S|Restaurant pantry and casing'),(14,'P|Restaurant reception lounge'))
+    band(d,143,154.6,-14,(8.82,'P|À la carte restaurant|f-5|s149|f5'),(14,'P|Café Parisien|p149|f11'))
+    pair(d,154.6,175.9,8.82,13.12,'O|Second-class promenade')
+    one(d,154.6,164.6,-8.82,8.82,'R|Second-class forward entrance and lift')
+    one(d,164.6,175.9,-8.82,8.82,'P|Second-class smoking room|f-4|f4')
+    pair(d,175.9,182.88,3.05,13.12,'O|Stores hatches and well approach')
+    one(d,175.9,187.12,-3.05,3.05,'R|Second-class after entrance|!p181.155|!s181.155')
+    full(d,198.96,217.78,'O|Poop deck and warping machinery')
+    full(d,217.78,229.8,'O|Stern capstans and rail')
+    d='C'
+    full(d,-36.5,-25,'H|Forepeak stores')
+    full(d,-25,-9,'S|Anchor chain lockers and handling')
+    band(d,-9,-6.46,-14,(-1.8,'P|Seamen’s mess'),(1.8,'S|Crew galley'),(14,'P|Firemen’s mess'))
+    band(d,-6.46,0,-14,(-8.65,'H|Lamp room|a-9'),(-3,'R|Third-class port entrance|!a-6.46'),(3,'S|Crew mess pantry and hatch trunk'),(8.65,'R|Third-class starboard entrance|!a6.46'),(14,'S|Crew washrooms'))
+    full(d,0,15.24,'O|Forward well and third-class promenade')
+    cabins(d,15.24,48,'First-class forward cabins')
+    one(d,15.24,48,-5.15,5.15,'S|Crew trunk, first uptake and service')
+    band(d,48,59.75,-14,(-10,'S|Cloakroom and baths'),(-7.6,'R|Port gangway lobby'),(7.6,'R|Forward Grand and lifts|p58|s58'),(10,'R|Starboard gangway lobby'),(12,'S|Purser’s office'),(14,'S|Enquiry and telegram office'))
+    for a,b,name in [(59.75,89,'Forward'),(89,112,'Midships'),(112,129,'After')]:
+        cabins(d,a,b,name+' first-class cabins')
+    one(d,59.75,89,-5.15,5.15,'S|Stewards’ station and second casing')
+    one(d,89,104,-5.15,5.15,'C|Inside cabins and bathrooms')
+    one(d,104,115,-5.15,5.15,'V|No. 3 casing')
+    one(d,115,117.36,-5.15,5.15,'R|Service stair landing')
+    band(d,117.36,129,-5.15,(-2.8,'S|Barber shop'),(2.8,'V|Engine trunk'),(5.15,'P|Maids’ and valets’ dining saloon'))
+    pair(d,129,136.2,6.7,14,'C|First-class outer cabins')
+    one(d,129,136.2,-6.7,6.7,'R|After Grand Staircase')
+    cabins(d,136.2,157.8,'First-class after cabins')
+    one(d,136.2,157.8,-5.15,5.15,'S|Linen and fourth casing')
+    pair(d,157.8,182.88,8.91,13.3,'O|Second-class covered promenade|!a12.015|f11')
+    one(d,157.8,165.9,-8.91,8.91,'R|Library forward stair and lift|!p162.6|!s162.6|!p164.76|!s164.76')
+    one(d,165.9,176.31,-8.91,8.91,'P|Second-class library|f0|a0')
+    pair(d,176.31,182.88,7.25,8.91,'R|Stores hatch recess')
+    one(d,176.31,182.88,-7.25,7.25,'R|After stair approach|!p181.72|!s181.72')
+    one(d,182.88,187.2,-3,3,'R|After stair landing')
+    pair(d,182.88,187.2,3,13.4,'O|Aft well side walk')
+    full(d,187.2,198.96,'O|Aft well and hatches 5 and 6')
+    band(d,198.96,209.32,-14,(-4.4,'P|Third-class smoking room|s202'),(4.4,'R|Third-class after entrance|!f-3.54|!f3.54'),(14,'P|Third-class general room|p202'))
+    band(d,209.32,216,-14,(-2,'P|Third-class smoke room aft'),(2,'S|Shared bar and lavatories'),(14,'P|Third-class general room aft'))
+    full(d,216,225,'M|Steam steering and capstan machinery')
+    d='D'
+    full(d,-36,-24,'H|Forepeak store')
+    pair(d,-24,-9,0,13,'C|Firemen’s watch quarters')
+    pair(d,-9,-6.46,0,13,'S|Firemen’s lavatory and spiral head')
+    full(d,-6.46,15.24,'P|Third-class enclosed promenade and ladder banks')
+    cabins(d,15.24,48,'First-class forward rooms')
+    one(d,15.24,48,-5.15,5.15,'S|Baths and forward fan rooms')
+    band(d,48,59.75,-14,(-7.6,'R|Port first-class gangway entrance'),(7.6,'R|Forward Grand and lift landing|p57|s57'),(14,'R|Starboard first-class gangway entrance'))
+    full(d,59.75,73.30,'P|First-class reception room|f-5|f5|a-6|a6')
+    full(d,73.30,107.44,'P|First-class dining saloon|a-6|a6')
+    band(d,107.44,115,-14,(-6,'S|Silver, china and plate stores'),(6,'S|First-class pantry and serving room'),(14,'S|Wine and glass pantries'))
+    band(d,115,124.51,-14,(-5,'S|Port scullery'),(3,'R|Service stair and engine hatch'),(14,'S|First-class washing and pantry'))
+    band(d,124.51,130,-14,(-6,'S|Confectionery and bake ovens'),(6,'S|First and second-class galley'),(14,'S|Vegetable kitchen'))
+    band(d,130,138.23,-14,(-9,'S|Bakehouse'),(-5,'S|Butcher shop'),(6,'S|Galley ranges and preparation'),(10,'S|Grill room'),(14,'S|Fish kitchen'))
+    band(d,138.23,147,-14,(-4,'S|Second-class pantry'),(4,'M|Turbine hatch and emergency dynamos'),(8,'S|Dispensary and surgery'),(14,'S|Ship’s hospital'))
+    band(d,147,154.69,-14,(-5,'S|Second-class scullery'),(4,'R|Second-class service lobby'),(8,'S|Hospital attendants'),(14,'S|Isolation wards and sanitary rooms'))
+    full(d,154.69,157.8,'P|Second-class dining saloon forward')
+    pair(d,157.8,164.6,3,14,'P|Second-class dining saloon')
+    one(d,157.8,164.6,-3,3,'R|Second-class lift and stair landing')
+    full(d,164.6,176.03,'P|Second-class dining saloon aft|a-5|a5')
+    cabins(d,176.03,198.96,'Second-class after cabins')
+    one(d,176.03,185,-5.15,5.15,'R|After second-class staircase and landing')
+    one(d,185,198.96,-5.15,5.15,'S|Hatch trunks, baths and lavatories')
+    pair(d,198.96,209.32,4.4,14,'C|Third-class after cabins')
+    one(d,198.96,209.32,-4.4,4.4,'R|Third-class after stair hall')
+    full(d,209.32,217,'S|Third-class after lavatories')
+    full(d,217,222,'H|Afterpeak stores')
+    d='E'
+    full(d,-36,W['A'],'H|Forepeak stores')
+    for i in range(3):
+        a,b=[W['A']+(W['B']-W['A'])*k/3 for k in [i,i+1]]
+        full(d,a,b,'C|Trimmers’ watch '+str(i+1))
+    band(d,W['B'],5,-14,(-3,'C|Seamen’s quarters'),(3,'R|Firemen’s stair and hatch trunk'),(14,'S|Crew washrooms and lavatories'))
+    pair(d,5,12.96,0,14,'S|Third-class forward lavatories')
+    full(d,12.96,15.7,'R|Forward cross passage and gangways')
+    for a,b in [(15.7,48),(48,59.75),(59.75,112),(112,139),(139,161.95)]:
+        one(d,a,b,-7.0754,-4.4846,'R|Working passage '+str(a))
+        one(d,a,b,4.4846,6.4,'R|Starboard passenger alley '+str(a))
+    for a,b,name in [(15.7,26,'Petty officers'),(26,36,'Deck crew and mess'),(36,46,'Kitchen staff'),(46,56,'First-class stewards'),(56,64,'Bath and linen stewards'),(64,75,'Stewardesses'),(75,86,'First saloon waiters'),(86,95,'Second saloon waiters'),(95,104,'Third saloon waiters'),(104,112,'Restaurant staff'),(112,120,'Cooks and bakers'),(120,129,'Storekeepers'),(129,140,'Engine staff mess'),(140,151,'Engineers’ mess'),(151,157,'Medical staff and facilities'),(157,161.95,'Potato store')]:
+        one(d,a,b,-14,-7.0754,('S' if a>=129 else 'C')+'|'+name+'|s')
+    for a,b,name in [(15.7,25,'Third-class permanent rooms'),(25,48,'Alternate first and second-class cabins'),(48,79,'First-class cabins'),(79,119,'Second-class forward cabins'),(119,141,'Second-class engine-side cabins'),(141,161.95,'Second-class turbine-side cabins')]:
+        one(d,a,b,6.4,14,'C|'+name+'|p')
+    for a,b,name in [(15.7,48,'Forward service, linen and casing'),(48,59.75,'Forward Grand Staircase and lifts|!p57.1|!s57.1'),(59.75,88,'Baths and second uptake'),(88,101,'Dining stair landing|!p91.905|!p97.095'),(101,114.9,'Third uptake and service'),(114.9,117.36,'Stewards’ stair foot|!p115.8344'),(117.36,141,'Reciprocating engine access'),(141,161.95,'Turbine access and sanitary rooms')]:
+        one(d,a,b,-4.4846,4.4846,'R|'+name)
+    full(d,161.95,164.69,'R|After cross passage, lift and class division')
+    cabins(d,164.69,198.96,'Third-class after cabins',3.6)
+    one(d,164.69,179,-2.95,2.95,'S|Linen, sanitary rooms and hatch trunk')
+    one(d,179,184,-2.95,2.95,'R|After second-class stair lobby|!p181.42|!s181.42')
+    one(d,184,198.96,-2.95,2.95,'H|Hatch trunks, ladders and stores')
+    pair(d,198.96,209.32,3.72,14,'C|Third-class stern accommodation')
+    one(d,198.96,209.32,-3.72,3.72,'R|After third-class landing|!p203.04')
+    full(d,209.32,216,'S|After lavatories')
+    full(d,216,221,'H|Afterpeak stores')
+    pool=(43,43+30*FT,8,8+14*FT)
+    court=(12.5,12.5+30*FT,-10*FT,10*FT)
+    d='F'
+    full(d,-36,W['A'],'H|Forepeak stores')
+    full(d,W['A'],W['B'],'C|Firemen’s third watch')
+    for a,b,name in [(W['B'],6.63,'Forward third-class cabins'),(6.63,22.18,'Third-class open and closed berths'),(22.18,W['E'],'Third-class permanent rooms')]:
+        cabins(d,a,b,name,4.3)
+    one(d,W['B'],12.5,-3.65,3.65,'R|Hatches and third-class stair landing')
+    one(d,*court,'V|Squash court upper airspace')
+    pair(d,court[0],court[1],court[3],3.65,'R|Racquets gallery')
+    one(d,court[1],W['E'],-3.65,3.65,'V|No. 6 boiler casing')
+    one(d,W['E'],W['F'],-14,-6,'S|Main linen room')
+    one(d,W['E'],W['F'],-6,-4,'S|Linen service and mending')
+    one(d,W['E'],W['F'],-4,4,'V|No. 5 boiler casing')
+    one(d,W['E'],W['F'],4,7,'R|Swimming bath passage|a5')
+    one(d,W['E'],pool[0],7,14,'S|Swimming bath changing cubicles')
+    one(d,*pool,'P|Swimming bath · basin|p47.5')
+    pool_edge=pool[3]
+    one(d,pool[0],pool[1],7,8,'R|Poolside walk')
+    one(d,pool[0],pool[1],pool_edge,14,'R|Outboard bath surround')
+    one(d,pool[1],W['F'],7,14,'P|Bath entrance and showers|p54')
+    band(d,W['F'],W['G'],-14,(-7,'C|Stewards’ accommodation'),(-4,'S|Electrical stores and bake service'),(4,'V|No. 4 casing'),(6,'R|Bath suite access'))
+    for a,b,name in [(W['F'],59,'Bath stair, attendant and lobby'),(59,62,'Turkish bath changing rooms'),(62,67,'Turkish cooling room'),(67,69,'Massage and shampoo room'),(69,71,'Warm room'),(71,W['G'],'Hot room and steam bath')]:
+        one(d,a,b,6,14,'P|'+name+'|p')
+    for a,b,name in [(W['G'],79.26,'Dining forward service and fans'),(79.26,94.5,'Third-class forward dining saloon'),(94.5,109.74,'Third-class after dining saloon')]:
+        pair(d,a,b,3.38,14,'P|'+name+'|p')
+        one(d,a,b,-3.38,3.38,'R|Uptake and dining access '+str(a))
+    band(d,109.74,W['K'],-14,(-6,'C|Third-class stewards'),(-3,'S|Galley bakery'),(3,'V|No. 1 casing'),(6,'S|Third-class pantry'),(14,'S|Third-class galley'))
+    band(d,W['K'],W['L'],-14,(-6,'C|Engineering officers'),(6,'V|Reciprocating engine casing'),(14,'C|Assistant engineers'))
+    band(d,W['L'],W['M'],-14,(-6,'C|Second-class port cabins'),(6,'V|Turbine casing'),(14,'C|Second-class starboard cabins'))
+    for a,b,name in [(W['M'],W['N'],'Second-class forward rooms'),(W['N'],W['O'],'Second-class after rooms'),(W['O'],W['P'],'Third-class stern rooms')]:
+        cabins(d,a,b,name,3.6)
+        one(d,a,b,-2.95,2.95,'R|Landing and sanitary spaces '+str(round(a,1)))
+    full(d,W['P'],219,'H|Afterpeak stores')
+    d='G'
+    full(d,-35,W['A'],'H|Forepeak store and chain space')
+    pair(d,W['A'],W['B'],0,14,'C|Leading firemen and greasers')
+    band(d,W['B'],W['C'],-14,(-3,'C|Third-class enclosed cabins'),(3,'H|No. 2 hatch trunk'),(14,'C|Third-class open berths'))
+    band(d,W['C'],12.5,-14,(-3,'H|First-class baggage'),(3,'H|Bunker hatch and mail trunk'),(14,'H|Second-class baggage|p10'))
+    one(d,*court,'P|Squash racquets court|s17')
+    one(d,12.5,W['D'],-14,-court[3],'C|Third-class rooms by court')
+    one(d,court[1],W['D'],court[2],court[3],'R|Court aft landing')
+    band(d,12.5,W['D'],court[3],(4.65,'R|Mail and racquets passage'),(6.2,'S|Mail sorting desks'),(14,'S|Sea post office'))
+    for letter,nextletter,n in zip('DEFGHJ','EFGHJK',range(6,0,-1)):
+        a,b=W[letter],W[nextletter]
+        one(d,a,b,-14,-5,'H|Port wing bunker '+str(n))
+        one(d,a,b,-5,5,'V|Boiler casing '+str(n))
+        if n==5:
+            one(d,*pool,'V|Swimming bath tank below F')
+            one(d,a,b,5,8,'H|No. 5 inboard bunker')
+            one(d,a,pool[0],8,14,'H|No. 5 forward coal pocket')
+            one(d,pool[1],b,8,14,'H|No. 5 after coal pocket')
+            one(d,pool[0],pool[1],pool[3],14,'S|Pool tank inspection clearance')
+        else:one(d,a,b,5,14,'H|Starboard wing bunker '+str(n))
+    band(d,W['K'],W['L'],-14,(-8,'H|Engineers’ stores'),(-6,'S|Engineering passage'),(6,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))
+    band(d,W['L'],W['M'],-14,(-9,'H|Flour and dry stores'),(-6,'H|Ship’s chandlery'),(6,'V|Turbine opening'),(14,'H|Stewards’ and electrical stores'))
+    for a,b,p,s in [(W['M'],163,'Potatoes','Fresh water service'),(163,168,'Vegetables','Fish and poultry'),(168,172,'Butter and milk','Meat and game'),(172,W['N'],'Ice and ice cream','Bacon and eggs')]:
+        band(d,a,b,-14,(-1,'H|'+p),(1,'R|Stores alley '+str(round(a,1))),(14,'H|'+s))
+    for a,b,name in [(W['N'],W['O'],'Forward'),(W['O'],W['P'],'After')]:
+        cabins(d,a,b,name+' third-class rooms',3.6)
+        one(d,a,b,-2.95,2.95,'R|'+name+' landing and hatch access')
+    full(d,W['P'],218,'H|Afterpeak stores')
+    for d in ['Hold','Orlop','Lower']:
+        full(d,-31,W['A'],('M|Forepeak trimming tank' if d=='Hold' else 'H|Forepeak stores'))
+        full(d,W['A'],W['B'],'H|No. 1 cargo '+d.lower())
+        if d=='Lower':continue
+        if d=='Hold':
+            full(d,W['B'],W['C'],'H|No. 2 cargo hold')
+            full(d,W['C'],W['D'],'H|No. 3 cargo or coal hold')
+        else:
+            full(d,W['B'],W['C'],'H|No. 2 cargo tween deck')
+            band(d,W['C'],W['D'],-14,(-4,'H|Baggage hold'),(1,'H|Mail bags and parcels'),(4,'H|Specie room'),(14,'H|Mail sorting and handling'))
+        for letter,nxt,n in zip('DEFGHJ','EFGHJK',range(6,0,-1)):
+            a,b=W[letter],W[nxt]
+            full(d,a,a+9*FT,'H|Transverse bunker '+str(n))
+            full(d,a+9*FT,b,'M|Boiler room '+str(n)+' and stokehold'+(' upper space' if d=='Orlop' else ''))
+        for letter,nxt,name in [('K','L','Reciprocating engine room'),('L','M','Turbine room and condensers')]:
+            full(d,W[letter],W[nxt],'M|'+name+(' upper space' if d=='Orlop' else ''))
+        if d=='Hold':
+            full(d,W['M'],W['N'],'M|Electrical generating room')
+            pair(d,W['N'],W['P'],0,14,'M|Shaft tunnel')
+        else:
+            band(d,W['M'],W['N'],-14,(-4,'H|Provisions'),(4,'V|Dynamo casing'),(14,'H|Cold stores and refrigerating machinery'))
+            full(d,W['N'],W['O'],'H|Refrigerated cargo hold')
+            full(d,W['O'],W['P'],'H|Aft cargo hold')
+        full(d,W['P'],215,'M|Afterpeak trimming tank')
+    one('Tunnel',-16,W['D'],-.76,.76,'R|Firemen’s watertight passage')
+    one('Platform',90.02,91.78,-.90,.90,'O|Standard compass platform')

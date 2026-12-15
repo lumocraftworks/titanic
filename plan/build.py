@@ -1,0 +1,134 @@
+"""Compile the editable band schedule into the atlas, CSVs and Blender input."""
+import csv,json,sys,math
+from pathlib import Path
+from itertools import combinations
+from collections import Counter,defaultdict
+from access import connections,exterior,LIMITS
+from rooms import catalog
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/'exterior'))
+from loft import ROWS
+out=root/'docs/spaces'
+out.mkdir(exist_ok=True)
+def read(file):return json.loads((root/file).read_text())
+q,nav,layout,reg=map(read,['exterior/controls.json','dist/form/routes.json','dist/form/layout.json','exterior/openings.json'])
+levels={'Platform':9.2964,'Roof':8.6288,'Boat':5.6388,'A':2.7432,'B':0,'C':-2.7432,'D':-5.9436,'E':-8.6868,'F':-11.2776,'G':-13.4112,'Orlop':-16,'Lower':-18.45,'Tunnel':-22.5,'Hold':-22.5}
+def interp(rows,s):
+    for (a,h),(b,k) in zip(rows,rows[1:]):
+        if s<=b:return h+(k-h)*max(0,(s-a)/(b-a))
+    return rows[-1][1]
+def floor(d,s):
+    h=levels[d]
+    if d=='Roof':h=2.42 if s>200 else 6.2484 if s>50 else 8.6288
+    if d=='E':h=interp(q['passage']['profile'],s)
+    if d in ('Hold','Lower','Orlop','Tunnel'):return h
+    return h+interp(q['sheer'],s)
+def breadth(d,s):
+    if d not in ('C','D','E','F','G','Hold','Orlop','Lower','B','Tunnel'):return 14.2
+    z=floor(d,s)-q['keel']
+    if z>=19.1:
+        return interp([[-38.1,.2],[-32,2.65],[-25,5.8],[-14,8.6],[0,11.9]]+q['widths'],s)
+    return interp([(h,max(0,f(s)) if a<s<b else 0) for h,a,b,f in ROWS],z)
+def boundary(d,s):return max(.05,breadth(d,s)-.12)
+spaces=[]
+def add(d,a,b,l,r,k,n,*doors):
+    assert b>a and r>l
+    count=max(1,math.ceil((b-a)/1.5))
+    strip=[]
+    for i in range(count+1):
+        s=a+i*(b-a)/count
+        w=boundary(d,s)
+        if min(w,r)-max(-w,l)>.02:
+            strip.append([round(t,4) for t in [s,max(-w,l),min(w,r),floor(d,s)]])
+    assert len(strip)>1,n
+    spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
+      kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
+catalog(add)
+for u,v in combinations(spaces,2):
+    if u['deck']!=v['deck']:continue
+    a,b,l,r=u['box'];c,e,m,n=v['box']
+    assert min(b,e)-max(a,c)<.001 or min(r,n)-max(l,m)<.001,(u['id'],v['id'])
+byid={o['id']:o for o in spaces}
+links=connections(q,nav,layout)
+def locate(d,s,x):
+    return [o for o in spaces if o['deck']==d and o['box'][0]-.001<=s<=o['box'][1]+.001 and o['box'][2]-.001<=x<=o['box'][3]+.001]
+def gate(o,s,x,face,grade,kind='door',width=None,name=''):
+    d=o['deck']
+    dx,ds={'p':(-1,0),'s':(1,0),'f':(0,-1),'a':(0,1),'v':(0,0)}[face]
+    w=boundary(d,s)
+    x=min(w,max(x,-w))
+    other=next((v for v in locate(d,s+ds*.05,x+dx*.05) if v!=o),None)
+    ids=[o['id']]+([other['id']] if other else [])
+    for link in links:
+        if link['kind']!=kind or link['points'][0][0]!=d:continue
+        _,u,y=link['points'][0][:3]
+        if math.hypot(s-u,x-y)<.07:return
+    links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name or o['name'],points=[[d,s,x]],grade=grade,width=width,spaces=ids,face=face))
+for o in spaces:
+    a,b,l,r=o['box']
+    for code in o.pop('doors'):
+        flag=code.startswith('!')
+        code=code.strip('!');face=code[0]
+        value=float(code[1:]) if len(code)>1 else None
+        s=(value if value!=None else (a+b)/2) if face in 'ps' else (a if face=='f' else b)
+        x=(l if face=='p' else r) if face in 'ps' else (value if value!=None else (l+r)/2)
+        assert a<=s<=b and l<=x<=r,(o['id'],s,x)
+        gate(o,s,x,face,'model' if flag else 'inferred')
+for d,s,sign,name,width,grade in exterior(q,reg):
+    opts=[o for o in spaces if o['deck']==d and o['box'][0]<=s<=o['box'][1]]
+    if not opts:raise ValueError((name,s))
+    o=max(opts,key=lambda v:sign*v['box'][3 if sign==1 else 2])
+    gate(o,s,sign*min(boundary(d,s),abs(o['box'][3 if sign>0 else 2])),'p' if sign<0 else 's',grade,'shell',width,name)
+def index(link):
+    if 'spaces' not in link:
+        link['spaces']=list(dict.fromkeys(o['id'] for d,s,x,*_ in link['points'] for o in locate(d,s,x)))
+    for ident in link['spaces']:byid[ident]['access'].append(link['id'])
+for link in links:index(link)
+# Prefer a shared edge with a circulation space to a speculative opening
+# through another room. Never add a passenger doorway to a vertical void.
+for o in spaces:
+    if o['kind']=='V' or any(links[int(i[1:])-1]['kind'] in ['door','flight','ladder','threshold','proposed','hatch','open edge','lift'] for i in o['access']):continue
+    d=o['deck'];a,b,l,r=o['box']
+    candidates=[]
+    for other in spaces:
+        if d!=other['deck'] or other==o or other['kind']=='V':continue
+        c,e,m,n=other['box']
+        for face,delta,L,R in [('f',a-e,max(l,m),min(r,n)),('a',b-c,max(l,m),min(r,n)),('s',r-m,max(a,c),min(b,e)),('p',l-n,max(a,c),min(b,e))]:
+            if abs(delta)>.002 or R-L<.85:continue
+            s=(L+R)/2 if face in 'ps' else a if face=='f' else b
+            x=(L+R)/2 if face in 'fa' else l if face=='p' else r
+            if abs(x)>boundary(d,s)-.2:continue
+            if d in ['Hold','Orlop','Lower'] and face in 'fa':continue
+            if d in 'EFG' and face in 'fa' and any(abs(s-u)<.1 for u in LIMITS.values()):continue
+            if other['kind'] in 'MH' and o['kind'] not in 'MH':continue
+            candidates.append(('ROPSCHM'.index(other['kind']),L-R,face,s,x))
+    before=len(links)
+    if candidates:
+        _,_,face,s,x=min(candidates)
+        gate(o,s,x,face,'inferred',('open edge' if o['kind']=='O' else 'door'))
+    else:
+        s,l,r,_=o['strip'][len(o['strip'])//2]
+        gate(o,s,(l+r)/2,'v','unknown · suggested inspection point','review')
+    if len(links)>before:index(links[-1])
+from connect import propose
+propose(spaces,links,gate,boundary)
+for o in spaces:o['access']=[]
+for link in links:index(link)
+for o in spaces:
+    assert o['access'] or o['kind']=='V',o
+print(Counter(v['deck'] for v in spaces),Counter(v['kind'] for v in links))
+print('Unassigned links',[(l['name'],l['points'][0]) for l in links if not l['spaces']][:10])
+print('Review',[(l['name'],l['points'][0][0]) for l in links if l['kind']=='review'][:25])
+(out/'manifest.json').write_text(json.dumps(dict(levels=levels,bulkheads=LIMITS,spaces=spaces,links=links),ensure_ascii=False,indent=1)+'\n')
+# CSV tables remain useful in a spreadsheet without a viewer or Blender.
+with (out/'spaces.csv').open('w',newline='') as f:
+    w=csv.writer(f)
+    w.writerow(['id','deck','name','type','fore_m','aft_m','port_bound_m','starboard_bound_m','nominal_floor_m','basis','linked_access'])
+    for o in spaces:
+        w.writerow([o['id'],o['deck'],o['name'],o['kind'],*[round(v,4) for v in o['box']],levels[o['deck']],o['grade'],' '.join(o['access'])])
+with (out/'access.csv').open('w',newline='') as f:
+    w=csv.writer(f)
+    w.writerow(['id','type','name','basis','width_m','spaces','point','deck','station_m','x_m','model_level'])
+    for v in links:
+        for i,(d,s,x,*l) in enumerate(v['points']):
+            w.writerow([v['id'],v['kind'],v['name'],v['grade'],v['width'],' '.join(v['spaces']),i+1,d,round(s,4),round(x,4),*(l or [''])])

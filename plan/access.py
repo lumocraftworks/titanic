@@ -14,7 +14,7 @@ LEVELS={**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
         **dict.fromkeys('EewkNz','E'),**dict.fromkeys('fhlm','F'),**dict.fromkeys('gin','G'),
         **dict(zip('1234567','EDCBACB')),
-        'j':'D','B':'B','P':'B','R':'Roof','S':'Roof','Q':'Roof','D':'Roof','F':'Roof',
+        'j':'D','B':'B','P':'B','R':'Roof','S':'Roof','Q':'Platform','D':'Roof','F':'Roof',
         'H':'B','J':'A','K':'A','I':'C','M':'C','o':'D','p':'E','q':'F','r':'G'}
 def connections(q,nav,layout):
     links=[]
@@ -38,6 +38,8 @@ def connections(q,nav,layout):
         s+=length*FT/2*(1 if i in (4,5) else -1 if i==6 else 0)
         for x in ([-7.4916,7.4916] if i==4 else [0]):
             link('hatch','No. '+str(i),['B' if i in (1,4) else 'C',s,x],['Orlop',s,x],width*FT,'mouth modeled · lower reach inferred')
+    for i,s in [(2,2.69),(3,9.3)]:
+        link('hatch','No. '+str(i)+' lower reach',['Orlop',s,0],['Hold',s,0],None,'inferred')
     for x in [-1.84,0,1.84]:
         for a,b in zip('EDCB','DCBA'):link('lift','First class',[a,49.14,x],[b,49.14,x],None,'inferred')
     for a,b in zip('FEDCB',['E','D','C','B','Boat']):
@@ -52,18 +54,71 @@ def connections(q,nav,layout):
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0],['Hold',s,0],None,'position inferred')
     for name,s,x,decks in [
-        ('Forward bath stair',57,4.5,'EF'),('Court gallery stair',19,3,'FG'),
+        ('Forward bath stair',55,5.5,'EF'),('Turkish bath lobby',57,5,'EF'),('Court gallery stair',19,3,'FG'),
         ('Mail stair',14,4,'FG'),('Mail handling',12,4,['G','Orlop']),
         ('Emergency engine access',128,5,['E','D','C','B','A','Boat']),
-        ('Firemen’s passage',-16,0,['G','Orlop','Lower','Hold']),
+        ('Forward cargo access',-14,0,['Orlop','Lower','Hold']),
         ('Galley service',114,-6,'DEF'),('Linen service',46,-6,'EF'),
         ('Engineering access',136,-6,['E','F','G','Orlop','Hold']),
         ('Turbine access',151,-6,['E','F','G','Orlop','Hold']),
-        ('Cold stores',170,5,['G','Orlop']),('Steering access',220,0,['C','D','E','F','G']),
+        ('Cold stores',170,5,['G','Orlop']),('Steering access',216.5,0,['C','D','E','F','G']),
         ('Forepeak access',-27,0,['C','D','E','F','G','Orlop','Lower','Hold'])]:
         for a,b in zip(decks,decks[1:]):link('proposed',name,[a,s,x],[b,s,x],None,'inferred')
     for letter in 'DEFGHJ':
         s=LIMITS[letter]+5
         for a,b in zip(['E','F','G','Orlop'],['F','G','Orlop','Hold']):
             link('proposed','Stokehold access '+letter,[a,s,-4],[b,s,-4],None,'inferred')
+    for hand in [-1,1]:
+        for a,b in zip(['D','E','F','G','Orlop'],['E','F','G','Orlop','Tunnel']):
+            link('proposed','Firemen’s spiral', [a,-10,hand*1.5],[b,-10,hand*(.48 if b=='Tunnel' else 1.5)],None,'inferred')
+        for level,s,x,w,role in [
+            ('Boat',27.55,6.95,.788,'Officers’ door'),
+            ('Boat',47.89+(909-(1066 if hand>0 else 1043))*.9144/23.57,6.95,.788,'Officers’ door'),
+            ('A',27.41,11.925,1.25,'Forward screen'),
+            ('A',62.5,6.8,.78,'Gallery door'),('A',141.1,7.95,.78,'Smoking room door'),
+            ('B',18.12,3.71,.93,'Forward entrance'),('B',163.095,3.05,2.89,'Second-class landing'),
+            ('B',62.74,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
+            link('threshold',role,[level,s,x*hand],[level,s,x*hand],w,'model · opening or closed leaf')
+    link('proposed','Firemen’s tunnel exit',['Tunnel',LIMITS['D'],0],['Hold',LIMITS['D'],0],None,'inferred')
+    for letter in 'DEFGHJ':
+        s=LIMITS[letter]+1.4
+        link('proposed','Bunker service opening '+letter,['Orlop',s,2],['Hold',s,2],None,'inferred')
+        for hand in [-1,1]:
+            link('proposed','Wing bunker chute '+letter,['G',s,hand*7],['Orlop',s,hand*7],None,'inferred')
+    for a,b,s,x,n in [('E','F',130,7,'Engineers’ stair'),('F','G',130,7,'Workshop'),
+        ('G','Orlop',149,9,'Stores'),('E','F',152,7,'Second-class stair'),
+        ('F','G',0,-4,'Forward accommodation'),('Orlop','Hold',164,0,'Generator room'),
+        ('Orlop','Hold',213,0,'Tank inspection'),('G','Orlop',213,0,'Afterpeak inspection')]:
+        link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
+    for a,b,s,x,n in [('E','F',30,4.3,'Forward accommodation stair'),('C','B',-27,0,'Forepeak stores hatch'),
+        ('G','Orlop',11,2,'Baggage service'),('G','F',162,0,'Stores service stair'),
+        ('G','Orlop',166,0,'Dynamo access')]:
+        link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
+    for i in 'DEFGHJ':
+        s=LIMITS[i]+5
+        # A continuous service ladder through the casing, including its
+        # intermediate stage landings, not a doorway out into passenger space.
+        link('shaft','Stokehold ladder trunk '+i,['E',s,-4],['Hold',s,-4],None,'inferred')
+        link('chute','Bunker discharge '+i,['Hold',LIMITS[i]+2.60,-3],['Hold',LIMITS[i]+2.84,-3],None,'inferred')
+    link('shaft','Generator access',['G',166,0],['Hold',166,0],None,'inferred')
+    link('proposed','Shaft tunnel service',['Hold',LIMITS['N']-.25,0],['Hold',LIMITS['N']+.25,0],None,'inferred')
+    link('proposed','Stores manhole',['G',51,6],['Orlop',51,6],None,'inferred')
+    link('proposed','Coal pocket access',['G',54,9],['Orlop',54,9],None,'inferred')
+    link('hatch','Tank inspection access',['F',48,12.65],['G',48,12.65],None,'inferred')
+    for l in links:
+        if l['kind']=='hatch' and l['name'].startswith('No. ') and l['points'][-1][0]=='Orlop':
+            _,s,x=l['points'][0]
+            l['points'][1:1]=[[d,s,x] for d in 'DEFG']
     return links
+
+def exterior(q,register):
+    """Reference each modeled shell/stores opening independently of passability."""
+    for sign,key in [(-1,'port'),(1,'starboard')]:
+        for d,name,stations,width in [
+          ('C','Landing',[166.7,169.4],1.31),('D','Gangway',[51.5,55.1],1.42),
+          ('E','Cargo',[q['passage']['gangway'][0],175.6],1.56),
+          ('F','Coal',register[key]['coal'],.56),('E','Ash',register[key]['ash'],.85),
+          ('B','Boarding',[58.5,61.2],1.36),('B','Service',[77.7,134.8] if sign>0 else [],.78)]:
+            for s in stations:yield d,s,sign,name+' · '+key,width,'model · closed'
+        for d,s in [('C',57.1),('E',14.32)]:
+            yield d,s,sign,'Gangway · '+key,None,'inferred'
