@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titanic • Inspection lighting comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c2332;color:#faf7ee;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:4vh auto}
+h1{font:normal clamp(25px,4vw,39px) Georgia,serif;margin:0}
+p{margin:8px 0 18px;color:#cee1e7}
+figure{margin:0;position:relative;isolation:isolate;--split:50%;overflow:hidden;border-radius:9px}
+img{width:100%;display:block}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+select{font:inherit;border:1px solid #63808f;background:#173848;color:#fff;border-radius:6px;padding:8px}
+input{width:100%;margin:6px 0;accent-color:#ffda9c;height:36px;cursor:ew-resize}
+figcaption{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between}
+span{font-weight:600;font-size:13px;background:#0c2332eb;padding:4px 10px;border-radius:6px}
+figure:after{content:"";position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#ffda9c}
+</style>
+<main>
+<h1>A Deck · Smoking room</h1>
+<p>Move the divider to compare the same view of the hearth at standing height.</p>
+<figure>
+<img id="after" src="detailed.png" alt="Inspection light reveals the relief around the mantel, chairs and doors">
+<img id="before" src="original.png" alt="Original lighting with the hearth in shadow">
+<figcaption><span>Original</span><span id="mode">Detailed</span></figcaption>
+</figure>
+<input type="range" aria-label="Original lighting visible on the left" value="50" min="0" max="100">
+<label>Inspection mode
+<select><option value="detailed">Detailed</option><option value="lightweight">Lightweight</option></select>
+</label>
+</main>
+<script>
+const slider=document.querySelector('input'),picker=document.querySelector('select')
+function update(){
+ document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+ document.getElementById('mode').textContent=picker.selectedOptions[0].textContent
+ document.getElementById('after').src=picker.value+'.png'
+}
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--split',slider.value+'%')
+picker.onchange=update
+update()
+</script>
+</html>

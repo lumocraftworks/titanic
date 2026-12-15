@@ -2,6 +2,8 @@
 
 An open-source, first-person reconstruction of RMS Titanic in her completed 1912 configuration. The goal is to open a webpage at seated eye height near the bow, stand up, and explore the ship at human scale. The full reconstruction includes passenger cabins and public rooms, crew and service areas, machinery spaces, holds, and spaces documented for inspection. The ship is the subject. The first release can use neutral daylight and an open horizon.
 
+Use the **sun button** or **Shift+F** for [inspection lighting](docs/inspection.md). See the [proposed Sprint 22 plan](docs/sprint22-plan.md) for the B Deck restaurant and café.
+
 ## First milestone
 
 Build the forecastle and one documented route from the opening viewpoint to an adjacent space. Start by establishing the ship's shared reference geometry from the plans, so this section fits when the next deck and compartment arrive. Once the dimensions and passage route have been reviewed, finish a small set of benchmark materials and fittings at walking distance.

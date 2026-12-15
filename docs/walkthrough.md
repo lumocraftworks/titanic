@@ -4,6 +4,7 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 
 | Control | Action |
 | --- | --- |
+| Sun button or Shift + F | Adjust [inspection lighting](inspection.md) or toggle it with the shortcut |
 | Comment or Enter | Describe a concern and save the current view on the Mac mini. [Review and replay instructions](sprint17.md) |
 | Shift + Z, X, C | Service stair from E, D landing, A descent (`?start=S1` to `?start=S3`) |
 | Shift + V, B | Starboard and port wing cabins (`?start=S4`, `?start=S5`) |
