@@ -170,7 +170,8 @@ def funnel(u,inner):
     def pt(theta,z,f=1):
         along=f*rz*math.cos(theta)
         return (rx*f*math.sin(theta),u+(z-bottom)/6+along*math.cos(tilt),z-along*math.sin(tilt))
-    for mat,a,b in [('buff',bottom-.85,center-5.1),('iron',center-5.1,center)]:
+    band=center-18.5*.3048*math.cos(tilt)
+    for mat,a,b in [('buff',bottom-.85,band),('iron',band,center)]:
         for i in range(48):
             l=i*math.tau/48;r=(i+1)*math.tau/48
             absolute(mat,[pt(l,a),pt(r,a),pt(r,b),pt(l,b)])
@@ -179,10 +180,8 @@ def funnel(u,inner):
         absolute('iron',[pt(l,center),pt(r,center),pt(r,center,.955),pt(l,center,.955)])
         absolute('iron',[pt(l,center,.955),pt(r,center,.955),pt(r,center-5,.955),pt(l,center-5,.955)])
     absolute('iron',[pt(i*math.tau/48,center-5,.955) for i in range(48)])
-    if u==q.funnels[2]:return
-    for sign in [-1,1]:
-        x=sign*(rx+.09)
-        rings(sec(u),'iron',x,u,[(8.15,.14,.14,0),(center-5-sheer(u),.14,.14,(center-5-bottom)/6)],12)
+    from funnels import attachments
+    attachments(batches,sec(u),q.funnels.index(u)+1,u,bottom,center,band,pt)
 for i,u in enumerate(q.funnels):funnel(u,i in (1,2))
 # Estimated transverse sections of the bossings and stern frame.
 # The inner half of each fairing penetrates the shell. No blades are inferred.
@@ -229,10 +228,6 @@ for x in [-1,1]:
     stay((0,q.mainmast+4,45),(x*8,208,1))
     stay((0,q.mainmast+4,45),(x*9.7,167,5.63))
     stay((0,.55,46),(x*10,26,6))
-    # Anchor the provisional stays on the casings, clear of step approaches.
-    for u,(fore,aft),half in zip(q.funnels,[(29,48),(63,79.85),(100.3,116.25),(136.7,150.4)],[6.75,3.12,3,2.98]):
-        for end in [fore,aft]:
-            stay((x*2.65,u+2.08,21.8),(x*half,end,8.36))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
         'red':(.31,.08,.05)}

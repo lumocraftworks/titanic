@@ -157,12 +157,6 @@ def services(q,batches,deck):
     def aft(x,z,gap=.19):
         # Elliptic cone section in a horizontal plane including 1:6 rake.
         return (x,-(3.785*sqrt(max(0,1-(x/2.896)**2))+.065+z/6+gap),z)
-    # Central steam escape follows the aft centreline clear of the water loops.
-    d.rod('buff',aft(0,-.25,.37),aft(0,16.5,.37),.1905,n=16)
-    d.rod('iron',aft(0,16.5,.37),aft(0,18.32,.37),.1905,n=16)
-    for z in [1.2,4.4,7.6,10.8,14,17]:
-        d.rod('iron',aft(0,z-.05,.37),aft(0,z+.05,.37),.225,True,14)
-        d.rod('iron',aft(0,z,-.05),aft(0,z,.37),.06,True)
     # Local x to starboard and local y forward. Twin loops each side.
     # Nominal lagged outside diameters in inches, retained as editable inputs.
     for index,(c,bend,h,diameter,gap) in enumerate(q.waterLoops):

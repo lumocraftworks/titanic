@@ -148,6 +148,7 @@ async function init(){
    Boats:[.20,.25,25,44,5.5],
    Vents:[-1.24,.46,12,124,9],
    Forecastle:[.58,.66,25,-21,1.8],
+   Funnels:[1.08,.16,17,40,19],
    Cover:[-.285,.095,4.45,117.32,4.95]
  }
  function inspect(name){
