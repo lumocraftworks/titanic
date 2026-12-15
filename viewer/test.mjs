@@ -5,6 +5,7 @@ import {clear,views,move,walk,p,zone,floor} from './walk.js'
 import './check-routes.mjs'
 import './check-skin.mjs'
 import './check-09.mjs'
+import './check-11.mjs'
 for(const speed of [1,3,6]){
  const deck={x:11.6,y:-36,level:'A'}
  const blocked={x:0,y:18,level:'W'}
@@ -13,7 +14,9 @@ for(const speed of [1,3,6]){
  for(let i=0;i<60;i++)walk(blocked,1,0,Math.PI,.1,speed)
  walk(stairs,1,0,Math.PI,.1,speed)
  assert(Math.abs(deck.y+36+1.4*speed)<.001)
- assert(blocked.y>15.5&&blocked.y<16)
+ // Cover centre + six feet + deflector projection + walker radius.
+ const stop=13.75+6*.3048+.48+.26
+ assert(blocked.y>=stop&&blocked.y<stop+.05)
  assert(Math.abs(stairs.y+.2+.062*Math.min(speed,2))<.001)
 }
 for(const sign of [-1,1]){
@@ -69,7 +72,7 @@ try{
  await page.screenshot({path:'output/ocean.png'})
  await page.keyboard.press('r')
  assert.match(await page.locator('#pose').innerText(),/seated/i)
- for(const [key,goal] of [['4','B Deck'],['b','Boat Deck'],['m','Boat Deck'],['n','Second class · turn'],['v','Aft well'],['8','Poop deck'],['g','Docking bridge']]){
+ for(const [key,goal] of [['[','D Deck · forward landing'],[']','D Deck · after landing'],['.','Library stair · turn'],['4','B Deck'],['b','Boat Deck'],['m','Boat Deck'],['n','Second class · turn'],['v','Aft well'],['8','Poop deck'],['g','Docking bridge']]){
    await page.keyboard.press(key)
    await page.waitForTimeout(500)
    await page.screenshot({path:'output/approach-'+key+'.png'})

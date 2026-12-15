@@ -11,6 +11,8 @@ try{
  const url=new URL(process.env.VIEWER||pathToFileURL('dist/form/Exterior.html').href)
  url.search='view=boats'
  await page.goto(url.href)
+ await page.locator('#inspection').getByText('Boats',{exact:true}).waitFor()
+ await page.locator('#notice').waitFor({state:'hidden'})
  const key=k=>page.keyboard.press(k)
  const save=async name=>{
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
@@ -30,7 +32,7 @@ try{
  for(const name of process.argv.slice(2)){
    if(name.length===1){
      await key(name)
-     const label=name==='/'?'Covered':name==='-'?'Promenade':name
+     const label=({'[':'Forward',']':'PoopStair',',':'Entrance','.':'Library'})[name]??(name==='/'?'Covered':name==='-'?'Promenade':name)
      await save(label+'-standing')
      await key('Space')
      await save(label+'-seated')

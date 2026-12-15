@@ -5,11 +5,11 @@ import {clear,nav,p,q} from './walk.js'
 export function drawRoutes(traces){
  const panels=[
    ['WLU','Forecastle and forward well',-38.1,15.24],
-   ['B','B Deck · forward and aft',15.24,183.3],
+   ['BHJK','B Deck and second-class stair turns',15.24,183.3],
    ['A','A Deck · promenade',19,187.16],
    ['T','Boat Deck · bridge and officers’ walk',19.8,169.6],
    ['FRSQ','Officers’ roof, raised roofs and compass platform',23,165],
-   ['CPDV','After well, poop and docking bridge',157,231],
+   ['CPDVMI','Covered C walks, after well, poop and docking bridge',157,231],
  ]
  const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1880" width="1700" height="1880">
  <style>text{font-family:system-ui,sans-serif;fill:#16334b} .h{font-size:20px;font-weight:600} .b{font-size:15px} .n{font-size:12px;fill:white;font-weight:700;text-anchor:middle}</style>
@@ -65,6 +65,6 @@ export function drawRoutes(traces){
    svg.push(`<text class="b" x="${55+410*Math.floor(i/11)}" y="${1439+29*(i%11)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
  })
  svg.push('<text class="b" x="55" y="1780">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V D landings</text>',
- '<text class="b" x="55" y="1810">Overlapping roof and stern paths share a panel. The model admits crew access. Historical passenger permissions and enclosed spaces are outside this map.</text></svg>')
+ '<text class="b" x="55" y="1810">Overlapping paths share panels. Follow the numbered connections to change levels. The map includes crew routes and open gates for inspection.</text></svg>')
  writeFileSync('docs/views/routes11.svg',svg.join('\n'))
 }
