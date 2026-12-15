@@ -124,6 +124,7 @@
   },
   "passenger": {
     "dining":[73.2984,107.436,13.34],
+    "aftUptake":98.75,
     "uptake":[65.15,80.15,3.05],
     "alley":[7.68,1.30],"crossings":[88.4,95.5],"crossWidth":1.0,
     "hallC":[9.38,8.85],"afterCross":154.6,"classDoor":159.18,

@@ -1,4 +1,6 @@
 """First-class spaces. See study 19 for the limits of the plan fits."""
+import dining25
+
 def screen_bays(p):
     mid=p['cafeDoor']
     return [mid+off for off in (-4.97,-3.53,-2.09,1.57,3.01,4.45)]
@@ -100,6 +102,7 @@ def rooms(q,routes,area,solid,box):
         wall('d',sign*width,48,end,axis=True)
         wall('d',mid,*sorted([sign*r,sign*width]),[(sign*p['saloonDoor'],2.38,'Dining saloon')])
     solid('d',a,b,-r,r,3.075)
+    solid('d',p['aftUptake'],q.galley['bands'][0],-r,r,3.075)
     routes['serviceD']=[]
     wall('d',end,-width,width,[(sign*q.galley['saloonDoor'],1.38,'First-class pantry '+side)
          for sign,side in [(-1,'port'),(1,'starboard')]],group='serviceD')
@@ -133,8 +136,14 @@ def rooms(q,routes,area,solid,box):
         r=radius(n)
         routes['obstacles'].append([level,s-r,s+r,x-r,x+r])
     for sign in [-1,1]:
-        for s in [86.88,93.7]:
+        for s in dining25.dividers(p):
             routes['obstacles'].append(['d',s-.145,s+.145,*sorted([sign*9.38,sign*13.3])])
+            routes['obstacles'].append(['d',s-2.62,s+2.62,sign*9.4-.08,sign*9.4+.08])
+    routes['dining25']=[]
+    for t in dining25.schedule(p):
+        bounds=t.bounds()
+        routes['obstacles'].append(['d',*bounds])
+        routes['dining25'].append([t.key,t.x,t.s,t.kind,t.w,t.length,t.chairs])
     from second_class import rooms as second_rooms
     second_rooms(q,routes,wall,solid,area,box)
     # Raised panelled pilasters, free pillars and beams.
@@ -171,23 +180,11 @@ def radius(n):
     return {2:.76,4:.94,6:1.12,8:1.18,12:1.45}[n]
 
 def tables():
-    # Trace the three longitudinal bands either side of the two casings.
-    # Seat counts are a comparative pattern, not a passenger manifest.
     for sign in [-1,1]:
-        for x,stations,places in [
-            (12.02,[74.65,76.87,79.24,81.78,84.06,85.94,87.82,90.28,92.78,94.66,96.54,98.82,101.19,103.67,106],[4,6,6,6,4,2,4,6,4,2,4,6,6,6,4]),
-            (9.67,[77.16,80.72,90.28,99.86,103.42],[8]*5),
-            (7.43,[75.12,77.59,79.53,81.85,84.62,87.52,90.28,93.04,95.94,98.71,101.03,102.97,105.44],[8,4,4,8,6,8,4,8,6,8,4,4,8]),
-            (2.56,[82.16,85.33,88.33,91.82,94.82,97.99],[4,6,4,4,6,4])]:
-            assert len(stations)==len(places)
-            for s,n in zip(stations,places):
-                yield 'd',sign*x,s,n,'saloon'
         for x in [7.7,11.91]:
             for s in [63.35,66,68.65,71.15]:
                 yield 'd',x*sign,s,4,'reception'
         for s in [65.95,71.15]:yield 'd',9.76*sign,s,2,'reception'
-    for s,n in [(83.1,6),(86.52,6),(90.28,12),(94.04,6),(97.46,6)]:
-        yield 'd',0,s,n,'saloon'
     for x in [-11.65,-8.85,-6.05,-3.25,-.45,2.35]:
         for i in range(3):yield 'B',x,144.68+2.97*i,4 if i!=1 else 6,'restaurant'
     for s in [145.25,151.52]:yield 'B',7.33,s,4,'restaurant'
@@ -244,17 +241,10 @@ def furnish(q,batches,deck,register):
         for z,t,R in [(0,.055,.254),(.054,.106,.117),(.14,.513,.065),(.64,.084,r*.67),(.718,.045,r)]:
             d.rod('deck',(0,0,z),(0,0,z+t),R,True,20 if R>.3 else 10)
 
-        if style=='saloon':
-            for i in range(n):
-                a=chair_angle(n,i)
-                X,Y=(r-.145)*cos(a),(r-.145)*sin(a)
-                d.rod('chalk',(X,Y,.764),(X,Y,.78),.115,True,12)
-                d.rod('chalk',(X,Y,.78),(X,Y,.788),.088,True,12)
-                X,Y=X-.131*sin(a),Y+.131*cos(a)
-                d.rod('glass',(X,Y,.766),(X,Y,.864),.029,True)
+    dining25.furnish(p,batches,deck)
     # Two pairs of transverse screens form recessed side bays on the plate.
     for side in [-1,1]:
-        for s in [86.88,93.7]:
+        for s in dining25.dividers(p):
             x=side*11.37
             d=Parts(batches,'SaloonBay',zone(s),(x,s,deck(x,s,'d')))
             d.box('chalk',0,0,-.02,3.84,.085,2.84,True)
@@ -266,11 +256,14 @@ def furnish(q,batches,deck,register):
 def chair_angle(n,i):
     return 2*pi*i/n+(pi/4 if n==4 else pi/2)
 
-def seats(deck,scene,sections,materials):
+def seats(deck,scene,sections,materials,p):
     # One shared chair mesh per frame type. Local back is +X.
     import bpy
     meshes={}
-    for level,x,s,n,style in tables():
+    ordinary=((level,x,s,style,[(r*cos(a),-r*sin(a),a) for a in (chair_angle(n,i) for i in range(n))])
+              for level,x,s,n,style in tables() for r in [radius(n)-.265])
+    from itertools import chain
+    for level,x,s,style,places in chain(ordinary,(('d',t.x,t.s,t.key,t.chairs) for t in dining25.schedule(p))):
         cane=style in ['reception','cafe']
         name='CaneChair' if cane else 'SaloonChair'
         if name not in meshes:
@@ -297,11 +290,10 @@ def seats(deck,scene,sections,materials):
             mesh.update()
             mesh.materials.append(materials['deck'])
             meshes[name]=mesh
-        for i in range(n):
-            theta=chair_angle(n,i)
-            X=x+(radius(n)-.265)*cos(theta)
-            S=s-(radius(n)-.265)*sin(theta)
-            ob=bpy.data.objects.new(name,meshes[name])
+        for i,(dx,ds,theta) in enumerate(places):
+            X,S=x+dx,s+ds
+            label=f'DiningSeat.{style}.{i+1}' if level=='d' and not cane else name
+            ob=bpy.data.objects.new(label,meshes[name])
             ob.location=(X,-S,deck(X,S,level))
             ob.rotation_euler.z=theta
             scene.collection.objects.link(ob)
@@ -350,6 +342,9 @@ def lining(q,routes,box,batches,deck):
     a,b,r=p['uptake']
     panels('d',-r,a,1,0,2*r,2.97)
     panels('d',r,b,-1,0,2*r,2.97)
+    panels('d',-r,p['aftUptake'],1,0,2*r,2.97)
+    for hand in [-1,1]:
+        panels('d',hand*r,p['aftUptake'] if hand>0 else end,0,hand,end-p['aftUptake'],2.97)
     t=q.galley['saloonDoor']
     for u,v in [(-width,-t-.86),(-t+.86,t-.86),(t+.86,width)]:
         panels('d',v,end,-1,0,v-u,2.97)

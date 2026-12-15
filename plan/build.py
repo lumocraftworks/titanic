@@ -80,6 +80,10 @@ for o in spaces:
 for d,s,x in [('C',175.9,0),*[('D',s,x) for s in [157.8,164.6] for x in [-7,7]]]:
     room,=locate(d,s-.1,x)
     gate(room,s,x,'a','model','open edge',name='Library recess' if d=='C' else 'Dining aisle')
+for x in [-5,5]:
+    s=q['passenger']['aftUptake']
+    room,=locate('D',s-.1,x)
+    gate(room,s,x,'a','model','open edge',name='No. 3 uptake side aisle')
 for s,x in [(q['galley']['bands'][0],-4.48),(q['galley']['bands'][0],4.48),(130,0)]:
     room,=locate('D',s-.1,x)
     gate(room,s,x,'a','model','open edge',name='Pantry aisle' if s<130 else 'Galley aisle')

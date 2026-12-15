@@ -331,7 +331,7 @@ for (section,key,*part),(v,f) in batches.items():
         section='fine-'+section
     sections.setdefault(section,[]).append(ob)
 chairs(q,deck_z,scene,sections['amidships'],materials)
-passenger.seats(deck_z,scene,sections,materials)
+passenger.seats(deck_z,scene,sections,materials,q.passenger)
 second_class.seats(deck_z,scene,sections['after'],materials)
 from boats import frame_sets
 frame_sets(q,routes,deck_z,scene,sections,materials)

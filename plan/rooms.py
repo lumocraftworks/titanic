@@ -199,12 +199,14 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     pair(d,u,mid,r,14,'P|First-class reception room wing|f5')
     one(d,u,v,-r,r,'V|No. 2 uptake and fans')
     pair(d,mid,v,r,14,'P|First-class dining entrance|a5')
-    full(d,v,end,'P|First-class dining saloon')
+    full(d,v,passenger['aftUptake'],'P|First-class dining saloon')
     a,b,c,t=g['bands']
     L,R=g['lobby']
     w=g['width']
     seam=second['service'][0]
-    band(d,end,a,-14,(-w,'S|Silver, china and plate stores'),(w,'S|First-class pantry and serving room'),(14,'S|Wine and glass pantries'))
+    one(d,end,a,-14,-w,'S|Silver, china and plate stores')
+    one(d,end,a,-w,-r,'S|First-class pantry and serving room · port')
+    one(d,end,a,w,14,'S|Wine and glass pantries')
     band(d,a,b,-14,(-stair,'S|Port washing and pantry'),(stair,'R|Service stair and engine hatch'),(14,'S|Starboard washing and pantry'))
     band(d,b,130,-14,(-w,'S|Confectionery and bake ovens'),(w,'S|First and second-class galley'),(14,'S|Vegetable kitchen'))
     band(d,130,c,-14,(-11,'S|Bakehouse'),(-w,'S|Butcher shop'),(w,'S|Galley ranges and preparation'),(g['washSide'],'S|Starboard galley scullery and stores'),(14,'S|Fish kitchen'))
@@ -225,6 +227,9 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     full(d,209.32,217,'S|Third-class after lavatories')
     full(d,217,222,'H|Afterpeak stores')
     one(d,t,seam,L,R,'S|Second-class pantry')
+    pair(d,passenger['aftUptake'],end,r,14,'P|First-class dining saloon aft')
+    one(d,passenger['aftUptake'],a,-r,r,'V|No. 3 uptake and fans')
+    one(d,end,a,r,w,'S|First-class pantry and serving room · starboard')
     d='E'
     full(d,-36,W['A'],'H|Forepeak stores')
     for i in range(3):
