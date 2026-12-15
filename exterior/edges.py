@@ -76,8 +76,8 @@ def edges(q,face,box,width,deck,batches):
             d.sweep('chalk',[[(-sign*u,y,h) for u,h in contour] for y in [.012*sign,-.012*sign]],True)
             for (u,h),(v,H) in zip(arc,arc[1:]):
                 d.girder('chalk',(-sign*u,0,h),(-sign*v,0,H),.092,.015,True)
-            d.box('chalk',-sign*.06,0,1.051,.014,.092,1.59-rz,True)
-            for u in [.105,.179,.253]:
+            d.box('chalk',-sign*.06,0,1.051,.012,.056,1.59-rz,True)
+            for u in [.095,.156,.217]:
                 d.rod('port',(-sign*u,-.021,2.679),(-sign*u,.021,2.679),.009,True,6)
             d.box('chalk',0,0,.015,.225,.235,.114,True)
         # Read fig. 4. Fit the carlings to the existing frame offsets.

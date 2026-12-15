@@ -48,7 +48,7 @@ def lining(q,batches,deck,side,i,s,S):
         for h in [.174,.391,.607,.823,.939]:
             f.rod('port',at(u-.046,.063,h),at(u-.046,.083,h),.010,True,6)
         if k==0:
-            f.girder('chalk',at(u,.079,1.084),at(u,.079,2.598),.085,.027,True)
+            f.girder('chalk',at(u,.066,1.084),at(u,.066,2.598),.054,.012,True)
         for h in [.937,.154]:
             for j in [1,2]:
                 v=u+j*(S-s)/12

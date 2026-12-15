@@ -3,7 +3,7 @@ from math import cos,sin,pi
 from fittings import Parts
 from skin import zone
 
-def chair(d,folded):
+def chair(d,folded,q):
     # Local X along the deck, Y outboard. MCNY envelope in inches.
     frame=Parts(d.batches,'ChairFrames',d.section,d.origin,d.axis[:2])
     w,L,H=[n*.0254 for n in (22.5,54,37.75)]
@@ -38,7 +38,7 @@ def chair(d,folded):
         d.box('deck',0,.345+i*.062,.315+i*.009,w-.068,.053,.023,True)
     # Hinged footrest tucked down against the front rail or extended.
     def foot(t):
-        return (.77+.074*t,.387-.34*t) if folded else (.77+(L-.794)*t,.387-.145*t)
+        return (.77+q.foldReach*t,.387-.318*t) if folded else (.77+(L-.794)*t,.387-.145*t)
     for j in [-1,1]:
         frame.girder('deck',(j*.229,*foot(0)),(j*.229,*foot(1)),.035,.042,True)
     for j in [-1,1]:
@@ -46,8 +46,18 @@ def chair(d,folded):
     for j in [-1,1]:
         d.rod('buff',(j*.207,.77,.387),(j*.262,.77,.387),.021,True,8)
     for i in range(7):
-        y,h=foot((i+.5)/7)
-        d.box('deck',0,y,h,.446,.026 if folded else .058,.032,True)
+        # Follow the hinge angle. Each board spans the width of the footrest.
+        y0,h0=foot((i+.09)/7)
+        y1,h1=foot((i+.91)/7)
+        dy,dh=y1-y0,h1-h0
+        scale=.0095/(dy*dy+dh*dh)**.5
+        d.sweep('deck',[[(x,y-k*dh*scale,z+k*dy*scale)
+                         for x,k in [(-.223,-1),(.223,-1),(.223,1),(-.223,1)]]
+                        for y,z in [(y0,h0),(y1,h1)]],True)
+    for j in [-1,1]:
+        x=j*.228
+        d.girder('buff',(x,.708,.375),(x,*foot(.16)),.017,.012,True)
+        d.rod('port',(x,.724,.382),(x+j*.021,.724,.382),.011,True,6)
 
 def promenade(q,batches,deck,nav):
     from walkway import deck_joints,lining
@@ -55,15 +65,15 @@ def promenade(q,batches,deck,nav):
     for side in [-1,1]:
         for start,count,wall,folded in q.chairRuns:
             for i in range(count):
-                s=start+.7315*i
+                s=start+q.chairPitch*i
                 x=side*(wall+.13)
                 d=Parts(batches,'Detail.Chairs.%d'%int(start),zone(s),(x,s,deck(x,s,'A')),(0,side))
                 # Never bury furniture inside the lounge projections.
                 a,b=s-.286,s+.286
-                l,r=sorted([x,x+side*(.87 if folded else 1.372)])
+                l,r=sorted([x,x+side*(.805+q.foldReach if folded else 1.372)])
                 assert not any(level=='A' and a<end and b>start and l<right and r>left
                                for level,start,end,left,right in nav['obstacles']), (s,x)
-                chair(d,folded)
+                chair(d,folded,q)
                 nav['obstacles'].append(['A',a,b,l,r])
         nav['obstacles'].append(['A',27.35,165.4,*sorted([side*13.05,side*13.34])])
         # Sockets and a light wire through the open bays above the handrail.
@@ -99,6 +109,10 @@ def promenade(q,batches,deck,nav):
             for off,r in [(1.76,.042),(2.90,.073),(3.22,.056)]:
                 a,b=pt(s,2.546,off),pt(S,2.546,off)
                 d.rod('chalk',a,b,r,True,8)
+                # Flanged joints and U straps read separately in the Browne view.
+                joint=s+.29
+                for shift in (-.027,.009):
+                    detail.rod('chalk',pt(joint+shift,2.546,off),pt(joint+shift+.018,2.546,off),r+.016,True,12)
                 if i%2==0:
                     d.rod('chalk',a,pt(s+.118,2.546,off),r+.017,True,8)
                     for j in [-1,1]:
@@ -113,7 +127,7 @@ def promenade(q,batches,deck,nav):
                         d.pipe('chalk',[pt(u+sign*.13,2.546,off),pt(u,2.546,off),
                                         pt(u-sign*.09,2.622,off),pt(u-sign*.09,2.80,off)],r,True,10)
             d.girder('chalk',pt(s,2.605,2.59),pt(S,2.605,2.59),.129,.152,True)
-            if i%3==1:
+            if i%3==0:
                 light=Parts(batches,'Detail.Housing',zone(s),(x-side*2.14,s+.39,deck(x,s+.39,'T')))
                 for h,H,r,m in [(-.177,-.117,.138,'iron'),(-.234,-.17,.103,'glass'),(-.254,-.231,.071,'chalk')]:
                     light.rod(m,(0,0,h),(0,0,H),r,True,12)

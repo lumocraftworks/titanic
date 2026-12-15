@@ -170,8 +170,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             station=b+i*(165.4-b)/q.promenadeBays
             if abs(station-q.expansion[1])<.4:continue
             # Two legs of the rolled angle, bearing on the bulwark cap.
-            box('shell','chalk',side*13.12,station, Z['A']+1.05,.132,.017,1.76)
-            box('shell','chalk',side*13.177,station+.047,Z['A']+1.05,.018,.095,1.76)
+            web,flange,g=q.postLegs
+            box('shell','chalk',side*(13.06+web/2),station,Z['A']+1.05,web,g,1.76)
+            box('shell','chalk',side*(13.06+web-g/2),station+(flange-g)/2,Z['A']+1.05,g,flange,1.76)
         # The forward elevation shows spandrels over the A and B side openings.
         for u,z,r in [(19,Z['A'],13.12),(15.24,0,13.21)]:
             box('shell','chalk',side*(r-.96),u,z+2.4,2,.135,.34)
