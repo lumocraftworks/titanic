@@ -51,14 +51,14 @@ def plating(q,hull):
                 mat='red' if seam((a+b)/2)<q.water else 'hull'
                 hull.strip(sign,'Seams',mat,[row(a+(b-a)*i/n) for i in range(n+1)],zone((a+b)/2))
                 a=b
-            if j==0:continue
+            previous=q.strakes[j-1] if j else 0
             # Trial stagger, never carry the same joint through adjacent courses.
             length=q.plateFrames*.9144
             a=q.frameZero+((j*3)%q.plateFrames)*.9144
             while a> -34:a-=length
             while a<end:
-                if a>(15.4 if q.strakes[j-1]<3 else -34):
-                    lo,hi=seam(a),hull.sheer(a)-q.strakes[j-1]
+                if a>(15.4 if previous<3 else -34):
+                    lo,hi=seam(a),hull.sheer(a)-previous
                     def butt(t):
                         h=lo+(hi-lo)*t
                         return [(a+u,h,d) for u,d in [(-.015,-.002),(0,q.lap),(.038,.014),(.062,0)]]
@@ -68,9 +68,10 @@ def plating(q,hull):
 
 def openings(skin,register):
     """Closed exterior reveals. Coordinates follow the shell, including below C."""
+    skin.doors={}
     for side,key in [(1,'starboard'),(-1,'port')]:
         data=register[key]
-        doors=[]
+        doors=skin.doors[side]=[]
         def hatch(s,z,w,h,kind,windows=False):
             y=skin.sheer(s)+z
             sec=zone(s)
@@ -106,3 +107,44 @@ def openings(skin,register):
                        [tuple(range(n))],'shell')
             skin.strip(side,'Scuttles','port',[[rim(i,R,d) for R,d in [(r+.012,.002),(r,.066),(r*.82,.066),(r*.82,.031)]]
                        for i in range(n+1)],zone(s))
+
+def fasteners(q,skin,register):
+    # Eight metre groups are culled independently of the containing deck section.
+    from joinery import screen_stations
+    r,pitch=q.rivets
+    for sign,key in [(1,'starboard'),(-1,'port')]:
+        def head(s,z,x=None,m='hull'):
+            if x is None:x=skin.x(s,z)
+            if not x:return
+            key=(zone(s),m,'Rivets.%s.%d'%('P' if sign<0 else 'S',s//8))
+            v,f=skin.batches.setdefault(key,([],[]))
+            k=len(v)
+            for scale,offset in [(1,-.004),(.68,.013)]:
+                for i in range(6):
+                    a=tau*i/6
+                    v.append((sign*(x+offset),-s+r*scale*cos(a),z+r*scale*sin(a)))
+            v.append((sign*(x+.017),-s,z))
+            for i in range(6):
+                a,b=k+i,k+(i+1)%6
+                f.extend([(a,b,b+6,a+6)[::sign],(a+6,b+6,k+12)[::sign]])
+        # Suppress heads in the clear openings, including the coaming margin.
+        ports=register[key]['ports']
+        def shell_head(s,h):
+            if any(abs(s-u)<w/2+r+.04 and abs(h-v)<l/2+r+.04 for u,v,w,l in skin.doors[sign]):return
+            if any(abs(s-u)<r+d/2+.045 and abs(h-v)<r+d/2+.045 for u,v,d in ports):return
+            head(s,skin.sheer(s)+h)
+        for i in range(int(166/pitch)):
+            s=16+i*pitch
+            for h in [-.19,-q.strakes[0]-.14]:shell_head(s,h)
+        # Each vertical pair terminates at the next course. Match plating stagger.
+        for j,(top,bottom) in enumerate(zip([0]+q.strakes[:3],q.strakes[:4])):
+            for frame in range(-10*q.plateFrames+j*3,101,q.plateFrames):
+                s=q.frameZero+frame*.9144
+                if not 16<s<182:continue
+                for i in range(int((bottom-top-.15)/pitch)+1):
+                    for shift in [-.066,.085]:
+                        shell_head(s+shift,-top-.08-i*pitch)
+        for s in screen_stations():
+            for j in [-1,1]:
+                for i in range(8):
+                    head(s+j*.552,skin.sheer(s)+3.76-q.camber*(26.24/q.beam)**2+i*.148,13.19,'chalk')

@@ -147,6 +147,7 @@ async function init(){
    Helm:[-1.03,.26,4.9,217.66,2.43],
    Anchor:[-.24,.25,14,-32,1.8],
    Plating:[.44,.08,12,74,-8,14],
+   Rivets:[.55,.16,2.7,74,-2.72,14],
    Gangways:[.32,.14,12,53.5,-5.35,14],
    BowName:[.47,.05,9,-23.2,-.96,7.66],
    Liverpool:[-1.5708,.025,8,230.8,-1.93],
@@ -307,6 +308,7 @@ async function init(){
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
+   manager.closeDetail(camera.position)
    const at=overview?96:-pos.y
    if(Math.abs(at-shadowAt)>12){
      shadowAt=at

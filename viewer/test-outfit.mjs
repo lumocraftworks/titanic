@@ -13,8 +13,9 @@ try{
  await page.goto(url.href)
  const key=k=>page.keyboard.press(k)
  const save=async name=>{
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
    await page.locator('#notice').waitFor({state:'hidden'})
-   await page.waitForTimeout(700)
+   await page.waitForTimeout(1400)
    await key('h')
    await page.screenshot({path:'output/outfit/'+name+'.png'})
    await key('h')

@@ -27,9 +27,19 @@ export async function stream(scene,renderer){
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
    group.name=name
+   const close=[]
+   group.userData.close=close
    model.traverse(obj=>{
      if(!obj.isMesh)return
      const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
+     if((obj.userData.name||'').includes('.Rivets.')){
+       geo.computeBoundingBox()
+       const fasteners=new T.Mesh(geo,obj.material)
+       fasteners.visible=false
+       close.push(fasteners)
+       group.add(fasteners)
+       return
+     }
      if(!groups.has(obj.material))groups.set(obj.material,[])
      groups.get(obj.material).push(geo)
    })
@@ -69,5 +79,13 @@ export async function stream(scene,renderer){
    // Never let the player enter an unloaded collision zone.
    return overview||ordered.filter(n=>distance(n)<2).every(n=>live.has(n))
  }
- return {update,live,pending,retry,get bytes(){return bytes},get unloaded(){return unloaded}}
+ function closeDetail(position){
+   for(const group of live.values()){
+     for(const mesh of group.userData.close){
+       const distance=mesh.geometry.boundingBox.distanceToPoint(position)
+       mesh.visible=distance<(mesh.visible?11:9)
+     }
+   }
+ }
+ return {update,closeDetail,live,pending,retry,get bytes(){return bytes},get unloaded(){return unloaded}}
 }

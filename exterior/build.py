@@ -161,9 +161,10 @@ from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
-from skin import openings
+from skin import openings,fasteners
 register=json.loads((root/'exterior/openings.json').read_text())
 openings(skin,register)
+fasteners(q,skin,register)
 from names import lettering
 lettering(skin)
 from edges import edges as deck_edges
@@ -242,6 +243,8 @@ for (section,key,*part),(v,f) in batches.items():
     name='.'.join([section,*part,key])
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()
     mesh.materials.append(materials[key])
+    if '.Rivets.' in name:
+        for poly in mesh.polygons:poly.use_smooth=True
     ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob)
     sections.setdefault(section,[]).append(ob)
 for name,obs in sections.items():export(name,obs)
@@ -252,7 +255,7 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior study only. See docs/outfit.md for sister-ship evidence and fairing limits.'
+scene['Study']='Exterior study only. See docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
