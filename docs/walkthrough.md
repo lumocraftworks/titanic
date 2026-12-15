@@ -4,6 +4,10 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 
 | Control | Action |
 | --- | --- |
+| Shift + Z, X, C | Service stair from E, D landing, A descent (`?start=S1` to `?start=S3`) |
+| Shift + V, B | Starboard and port wing cabins (`?start=S4`, `?start=S5`) |
+| Shift + N, M | Wheelhouse and chart table (`?start=S6`, `?start=S7`) |
+| Shift + A, S | Port and starboard verandah entrances (`?start=S8`, `?start=S9`) |
 | Shift + left or right bracket | Working passage at the Grand door or the after landing (`?start=E1`, `?start=E2`) |
 | Shift + comma or period | Dining stair top or forward dining room (`?start=E3`, `?start=E4`) |
 | Shift + semicolon or apostrophe | After dining room or the E cross passage (`?start=E5`, `?start=E6`) |
@@ -96,6 +100,12 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 16 walks
+
+[Three guided walks and nine pairs of eye-level views](sprint16.md) · [106 mapped connections](views/routes16.svg) · [Photo comparisons](views/review16/index.html)
+
+Choose **Working passage · crew ascent** in Viewpoints to start on E Deck. Climb from port toward starboard. Take the aft return around each flight to get back to port and climb again. Descend from the starboard side. On the after promenade, enter either café from aft. To compare photographs in the viewer, select **Whole ship** and choose Gym, Browne, AftCourt, Spedden, WingCab, Gallery, BowWell, Wake, Counter, Departure, PortBow or Cobh. Direct links such as `?view=Gym` accept either case.
 
 ### Study 15 test record
 
