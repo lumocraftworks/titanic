@@ -174,7 +174,9 @@ lettering(skin)
 from edges import edges as deck_edges
 deck_edges(q,face,box,width,deck_z,batches)
 from joinery import joinery
-joinery(batches,deck_z,register)
+joinery(batches,deck_z,register,q)
+from expansion import expansion
+expansion(q,batches,deck_z)
 from bridge import instruments
 instruments(batches,routes,deck_z)
 from structure import structure

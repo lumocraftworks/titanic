@@ -55,16 +55,6 @@ def edges(q,face,box,width,deck,batches):
             d=Parts(batches,'Knee',zone(s),(sign*13.12,s,deck(13.12,s,'A')))
             d.girder('chalk',(0,0,2.295),(-sign*.442,0,2.73),.063,.068,True)
             d.box('chalk',0,0,.015,.225,.235,.114,True)
-        # Extend ladder stiles into paired handholds at the landing.
-        x,s=q.ladder
-        d=Parts(batches,'Handhold','after',(sign*x,s,deck(x,s,'T')))
-        for j in [-1,1]:
-            X=j*.265
-            d.pipe('iron',[(X,-.18,.81),(X,-.174,.94),(X,-.091,1.012),
-                           (X,.135,1.012),(X,.21,.93),(X,.21,-.02)],.029,True)
-            for i in range(3):
-                h=-2.4+i*1.13
-                d.rod('iron',(X,-.18,h),(X,.025,h),.029,True)
         # Side access ladders on the forward face of the officers' house.
         d=Parts(batches,'RoofLadder','bridge',(sign*3.83,27.04,deck(3.83,27.04,'T')))
         for j in [-1,1]:

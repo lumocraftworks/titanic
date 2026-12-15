@@ -23,7 +23,7 @@ export const views=[
  ['Lounge roof · port steps',-4.55,-72.5,aft,-.10,'T'],
  ['Compass platform · stair',0,-94,0,.56,'R'],
  ['Smoking room roof · aft steps',4.85,-159,0,-.12,'T'],
- ['Stewards · from A Deck',-5.85,-117.45,Math.PI/2,.15,'A'],
+ ['Stewards · from A Deck',-5.85,-q.stewards[3],Math.PI/2,.15,'A'],
  ['Aft entrance · B to C',1.85,-182.0,aft,-.66,'B'],
  ['Aft entrance · C to B',-1.85,-181.5,aft,.18,'C'],
  ['Lounge roof · side steps',10.95,-104.8,-Math.PI/2,-.14,'T'],

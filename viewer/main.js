@@ -168,7 +168,7 @@ async function init(){
    Bands:[.54,.12,1.5,40.9,17.40,2.77],
    Shrouds:[.26,.12,5.4,41,18.8,2.9],
    Funnels:[1.08,.16,17,40,19],
-   Cover:[-.285,.095,4.45,117.32,4.95]
+   Cover:[-.285,.095,4.45,q.stewards[3]-.13,4.95]
  }
  let autoDock=false
  function inspect(name){

@@ -74,23 +74,25 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for u,z,w in [(19,Z['A'],26.65),(15.24,0,26.2)]:
         for a,b in ([(-w/2,-4.68),(-3.42,w/2)] if z==0 else [(-w/2,w/2)]):
             box('shell','chalk',(a+b)/2,u,z-.18,b-a,.14,1.22)
+    centre=q.stewards[3]
+    front,rear=centre-.65,centre+.65
     # Stepped plan of the promenade houses. Stern entrance occupies a separate shaft.
     for a,b,r in [(22.1,49,9.53),(49,57,8.6),(57,70,6.8),(70,75.4,5.05),(75.4,88.1,5.05),
-                  (88.1,105.9,8.65),(105.9,110,5.35),(110,116.8,5),(118.1,120,5),(120,129,7.2),
+                  (88.1,105.9,8.65),(105.9,110,5.35),(110,front,5),(rear,120,5),(120,129,7.2),
                   (129,151,9.05),(151,157.8,9.75)]:
         solid('A',a,b,-r,r,2.765)
     # Reading & Writing Room occupies the port side alone.
     solid('A',75.4,88.1,-8.65,-5.05,2.765)
     # A-side access from the port promenade. Leave the service door open.
-    solid('A',116.8,118.1,1.61,5,2.765)
-    for u in (116.8,118.1):
+    solid('A',front,rear,1.61,5,2.765)
+    for u in (front,rear):
         box('shell','chalk',-4.98,u,2.7432,.18,.14,2.28)
-    box('shell','chalk',-4.98,117.45,4.94,.18,1.3,.55)
+    box('shell','chalk',-4.98,centre,4.94,.18,1.3,.55)
     for side in [-1,1]:
         solid('T',27.04,28.32,*sorted([side*3,side*6.95]),2.87)
         box('shell','deck',side*4.98,27.68,8.5088,4.07,1.28,.12)
     for a,b,r,h in [(28.32,49,6.95,2.87),(49,59,7.65,2.95),(62,80.4,3.3,2.9),
-                    (99.7,116.8,3.15,2.9),(119,130,6.1,2.84),
+                    (99.7,front,3.15,2.9),(119,130,6.1,2.84),
                     (136.2,150.85,3.1,2.89)]:
         solid('T',a,b,-r,r,h)
         box('shell','deck',0,(a+b)/2,5.6388+h,2*r+.2,b-a,.12)
@@ -147,7 +149,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             box('shell','chalk',side*13.12,(a+b)/2,z,.12,b-a,h)
         box('shell','chalk',side*13.12,(b+170.4)/2,Z['A'],.128,170.4-b,1.051)
         for i in range(q.promenadeBays+1):
-            box('shell','chalk',side*13.12,b+i*(165.4-b)/q.promenadeBays,Z['A'],.112,.095,2.81)
+            station=b+i*(165.4-b)/q.promenadeBays
+            if abs(station-q.expansion[1])<.4:continue
+            box('shell','chalk',side*13.12,station,Z['A'],.112,.095,2.81)
         # The forward elevation shows spandrels over the A and B side openings.
         for u,z,r in [(19,Z['A'],13.12),(15.24,0,13.21)]:
             box('shell','chalk',side*(r-.96),u,z+2.4,2,.135,.34)

@@ -56,7 +56,7 @@ for(const sign of [-1,1]){
             [1.85,185.43,'I'],[-1.85,185.43,'I'],[-1.85,181.72,'C'],
             [sign*11.95,181.72,'C'],[sign*11.95,191,'C']])
 }
-for(const s of [117.25,117.45,117.65])roundTrip([[-11.7,s,'A'],[8.9,s,'T']])
+for(const s of [-.2,0,.2].map(d=>q.stewards[3]+d))roundTrip([[-11.7,s,'A'],[8.9,s,'T']])
 for(const side of [-1,1]){
  roundTrip([[side*5.25,4,'W'],[side*4.05,6,'W'],[side*4.05,13,'W']])
  assert(!clear(side*7.04,-12.95,'W')&&!clear(side*1.11,-12.87,'W'))
@@ -69,7 +69,7 @@ for(const sign of [-1,1]){
  roundTrip([[sign*4.85,133,'T'],[sign*4.85,145,'S'],[sign*4.85,159,'T']])
 }
 roundTrip([[6.65,85,'T'],[6.65,93.98,'R'],[0,93.98,'R']])
-assert(!clear(0,-91,'T')&&!clear(7,-140,'T')&&!clear(0,-117.45,'T'))
+assert(!clear(0,-91,'T')&&!clear(7,-140,'T')&&!clear(0,-q.stewards[3],'T'))
 // Sample the true side projections and ensure a level cannot change through the fascia.
 roundTrip([[-5,83.8,'R'],[-9.42,83.8,'R']])
 assert(!clear(-9.42,-81.35,'R')&&!clear(9,-83.8,'R'))

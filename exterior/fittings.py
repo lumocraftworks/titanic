@@ -170,7 +170,7 @@ def covered_stair(q,nav,batches,deck):
     for side in [-1,1]:
         d.rod('chalk',(r,side*half,0),(r,side*half,2.12),.045)
     # Recessed ventilation area and raised access panel for hoist machinery.
-    y=s-116.8-.022
+    y=.65-.022
     for a,b,h in [(-1.62,-.37,1.45),(-.37,.40,1.96),(.4,1.60,2.23)]:
         d.box('port',(a+b)/2,y,h,b-a,.04,2.60-h)
         for i in range(1,7):
@@ -234,8 +234,8 @@ def services(q,batches,deck):
     # A short protective rail on the casing above the vent.
     for j in range(5):
         x=(j-2)*1.54
-        d.rod('chalk',(x,s-116.73,-.06),(x,s-116.73,.97),.026,True)
-    for h in [.47,.95]:d.rod('iron',(-3.08,s-116.73,h),(3.08,s-116.73,h),.022,True)
+        d.rod('chalk',(x,s-q.stewards[3]+.72,-.06),(x,s-q.stewards[3]+.72,.97),.026,True)
+    for h in [.47,.95]:d.rod('iron',(-3.08,s-q.stewards[3]+.72,h),(3.08,s-q.stewards[3]+.72,h),.022,True)
 
 def cargo_winches(nav,batches,deck):
     # Court exhibit C pair beside the bunker hatch and B centreline on the poop.

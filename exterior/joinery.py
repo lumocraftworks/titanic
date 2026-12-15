@@ -40,7 +40,7 @@ def door(d,w,h,light=False):
         d.rod('iron',(0,.067,h-.43),(0,.097,h-.43),.176,n=16)
         d.rod('glass',(0,.097,h-.43),(0,.105,h-.43),.137,n=16)
 
-def joinery(batches,deck,register):
+def joinery(batches,deck,register,q):
     # Grouped elevation positions in metres aft of the foredeck break.
     for side,key in [(1,'starboard'),(-1,'port')]:
         def part(name,x,s,level,h=0):
@@ -67,6 +67,7 @@ def joinery(batches,deck,register):
         else:
             for s in [77.15,79.9,82.65,85.4]:frame(part('Saloon',5.05,s,'A',.765),.8,1.56,True,3)
         for s in [111.5,113.6,115.6,121.2,123.35,125.45,127.5]:
+            if side<0 and abs(s-q.stewards[3])<1.3:continue
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
         for s in [151.9,153.65,155.45,157.1]:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
