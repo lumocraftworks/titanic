@@ -3,6 +3,8 @@ export function comments(snapshot){
  const get=id=>document.getElementById(id)
  const modal=get('observation'),field=get('observationText'),status=get('receipt')
  const save=get('saveComment'),download=get('downloadComment')
+ const staticSite=document.documentElement.hasAttribute('data-static')
+ if(staticSite)save.textContent='Prepare note'
  let view,blob
  function open(){
    if(document.pointerLockElement)document.exitPointerLock()
@@ -25,9 +27,9 @@ export function comments(snapshot){
    blob=URL.createObjectURL(new Blob([data],{type:'application/json'}))
    download.href=blob
    download.hidden=true
-   if(location.protocol==='file:'){
+   if(staticSite||location.protocol==='file:'){
      download.hidden=false
-     status.textContent='Offline viewer. Download the note and attach it in chat.'
+     status.textContent=staticSite?'Download the note to share it.':'Offline viewer. Download the note and attach it in chat.'
      return
    }
    buttons.forEach(b=>b.disabled=true)

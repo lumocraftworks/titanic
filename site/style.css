@@ -48,6 +48,7 @@ h1 {
 
 nav {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
 }
@@ -59,4 +60,18 @@ a {
 
 a:hover {
   color: #fff4d5;
+}
+
+.explore {
+  padding: 0.6rem 1rem;
+  border-radius: 0.25rem;
+  background: #f0d8a3;
+  color: #101a20;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.explore:hover {
+  background: #fff4d5;
+  color: #101a20;
 }

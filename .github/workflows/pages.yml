@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'viewer/**'
+      - 'exterior/**'
+      - 'blockout/**'
+      - 'docs/spaces/manifest.json'
+      - 'package*.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -22,9 +27,31 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '25'
+          cache: npm
+      - name: Install viewer dependencies
+        run: npm ci
+      - name: Export the ship in Blender
+        run: |
+          archive=blender-4.5.17-linux-x64.tar.xz
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$RUNNER_TEMP/$archive" \
+            "https://download.blender.org/release/Blender4.5/$archive"
+          echo "b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/blender-4.5.17-linux-x64/blender" \
+            -b blockout/forecastle.blend --python-exit-code 1 -P exterior/build.py
+      - name: Build the hosted explorer
+        run: |
+          npm run build -- --static
+          mkdir -p dist/pages/explore
+          cp site/index.html site/style.css dist/pages/
+          cp dist/form/index.html dist/form/Plan.html dist/form/*.glb dist/pages/explore/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: dist/pages
 
   deploy:
     needs: upload
