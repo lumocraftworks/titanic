@@ -1,0 +1,45 @@
+"""Deck edge runs. Points are (starboard, aft, height) in ship metres."""
+from math import ceil
+from fittings import Parts
+
+def run(batches,section,a,b,point,bars=5,portable=False):
+    n=max(1,ceil(abs(b-a)/1.78))
+    d=Parts(batches,'Portable' if portable else 'Fixed',section,(0,0,0))
+    path=[]
+    for i in range(n+1):
+        x,s,z=point(a+(b-a)*i/n)
+        path.append((x,-s,z))
+        d.rod('chalk',(x,-s,z-.03),(x,-s,z+1.055),.027,n=6)
+        d.rod('iron',(x,-s,z),(x,-s,z+.083),.056,True,6)
+    for i in range(bars):
+        h=1.045-.174*i
+        d.pipe('deck' if not i else 'chalk',[(x,y,z+h) for x,y,z in path],.022 if not i else .014,i>0,6)
+        if portable:
+            for x,y,z in [path[0],path[-1]]:
+                d.rod('iron',(x,y,z+h-.034),(x,y,z+h+.034),.047,True,6)
+
+def edges(batches,p,q,width,deck):
+    for sign in [-1,1]:
+        def side(s):
+            x=sign*max(0,width(s)-.07)
+            return x,s,deck(x,s,'B')
+        start=-p['length']
+        for l,r in q.portable:
+            run(batches,'bow',start,l-.036,side)
+            run(batches,'bow',l+.036,r-.036,side,portable=True)
+            start=r+.036
+        run(batches,'bow',start,0,side)
+        brace=Parts(batches,'HatchBraces','bow',(0,0,0))
+        for i,s in enumerate(q.portable[-2]):
+            x,s,z=side(s+(.036 if i else -.036))
+            brace.rod('chalk',(x,-s,z+1.025),(x-sign*.54,-s,z),.028,True)
+        for a,b,section,level in [(15.24,25.9,'bridge','B'),(154.6,182.88,'after','B'),(182.88,198.96,'stern','W')]:
+            def edge(s):
+                x=sign*(width(s)-.07)
+                return x,s,deck(x,s,level)
+            run(batches,section,a,b,edge)
+    a=p['stair_offset']-p['stair_width']/2
+    b=a+p['stair_width']
+    w=width(0)-.07
+    for l,r in [(-w,-b),(-a,a),(b,w)]:
+        run(batches,'bow',l,r,lambda x:(x,0,deck(x,0,'B')),6)

@@ -39,7 +39,7 @@ def export(name,objects):
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
     n=ob.name
-    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit')):
+    if ob.type!='MESH' or n.startswith(('Sea proxy','Section skirt','Aft limit','B.Forecastle.','Break.post','Break.line')):
         bpy.data.objects.remove(ob,do_unlink=True)
     elif n in ('B.Forecastle','C.Well','Break'): base.append(ob)
     elif n.startswith(('C.','Stair','Break.')): well.append(ob)
@@ -55,7 +55,7 @@ for ob in base+bow+well:
         if ob.name.startswith('C.'):v.z+=p['well_drop']+q.levels['W']
         vert.co=inverse@v
     ob.data.update()
-export('bow',bow)
+
 
 # Assemble batches per section and material. Positive s runs aft from the break.
 batches={}
@@ -93,10 +93,11 @@ end=q.widths[-1][0]
 widths=[[-y,w] for y,w in reversed(p['stations'])]+q.widths
 def width(s):return interp(widths,s)
 def sec(s):return 'bridge' if s<65 else 'amidships' if s<128 else 'after' if s<184 else 'stern'
+from rails import edges,run
 def rail(section,x,s,e,z):
-    count=max(1,math.ceil((e-s)/2))
-    for i in range(count+1):box(section,'chalk',x,s+(e-s)*i/count,z,.065,.065,1.03)
-    for h in [.5,1.03]:box(section,'iron',x,(s+e)/2,z+h,.065,e-s,.065)
+    stops=[s]+[k for k in (65,128,184) if s<k<e]+[e]
+    for a,b in zip(stops,stops[1:]):
+        run(batches,sec(a),a,b,lambda u:(x,u,z+sheer(u)-camber(x)))
 # A common lower shell meets separate upper sides at the well breaks.
 extra=[(u,width(u)) for u,z in q.sheer if all(abs(u-a)>.001 for a,b in widths)]
 widths=sorted(widths+extra,key=lambda pt:pt[0])
@@ -125,22 +126,17 @@ for s,t in zip(stations,stations[1:]):
         absolute('buff',[a[1],a[2],b[2],b[1]][::sign])
         if s>=15.24 or t<=0:
             if not wellface and (t<=0 or s>=198.96):
-                absolute('chalk',[a[2],(*a[2][:2],a[2][2]+.94),(*b[2][:2],b[2][2]+.94),b[2]][::sign])
+                lip=.1905 if t<=0 else .94
+                absolute('chalk',[a[2],(*a[2][:2],a[2][2]+lip),(*b[2][:2],b[2][2]+lip),b[2]][::sign])
         if s>=15.24:
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
             for i in range(6):
                 a,b=sign*i/6,sign*(i+1)/6
                 face('shell','deck',[(a*w,s,z),(a*v,t,z),(b*v,t,z),(b*w,s,z)][::sign])
-            for h in [.48,1]:
-                face(sec(s),'iron',[(sign*w,s,z+h),(sign*v,t,z+h),(sign*v,t,z+h+.07),(sign*w,s,z+h+.07)])
-            if s<198.96 and not wellface:continue
-            count=math.ceil((t-s)/2)
-            for i in range(count):
-                u=s+(t-s)*i/count
-                box(sec(u),'chalk',sign*width(u),u,z,.07,.07,1.05)
 routes=generate(q,box,face,rings,rail,sec,width)
 from fittings import install_cranes,covered_stair,services,cargo_winches
 def deck_z(x,s,level):return q.levels[level]+sheer(s)-camber(x)
+edges(batches,p,q,width,deck_z)
 from boats import boats
 boats(q,routes,batches,deck_z)
 install_cranes(q,routes,batches,deck_z)
@@ -238,7 +234,7 @@ for x in [-1,1]:
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
         'red':(.31,.08,.05)}
-sections={'shell':base,'well':well}
+sections={'bow':bow,'shell':base,'well':well}
 materials={}
 for key,rgb in colors.items():
     m=bpy.data.materials.new('Study.'+key);m.diffuse_color=(*rgb,1);m.roughness=.85;materials[key]=m

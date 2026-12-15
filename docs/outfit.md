@@ -11,3 +11,7 @@ The [1912 inquiry equipment table](https://titanicinquiry.org/BOTInq/BOTReport/b
 ## Tank room ventilation
 
 [Read’s pipe study, figures 15–17](https://www.titanic-cad-plans.website/wp-content/uploads/2023/06/An-Analysis-of-the-Layout-of-Water-Pipes-on-Titanic.pdf#page=11) shows a 30-inch port fan bridging the pipe group, with two mushrooms and one duct to starboard. The port opening targets about 60 inches clear beneath the rising duct. The [screen study](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Vent-screen-article.pdf) distinguishes several intake types. The diagonal grid here is an analogy to exposed fan openings. Exact grille, motor, elbow height, centres and mushroom sizes remain provisional. This covers one roof.
+
+## Guard rails
+
+[Read, figures 1–12](https://rms-titanic.fr/otb/glossaire/titanic_railings_forecastle.pdf) compares the Olympic arrangement with Titanic. On the forecastle the top is 42 inches high, with five bars above a 7½-inch plate and six across the aft break. The six portable runs per side are shown installed. The gap either side of the hatch span has a brace. Edit portable in controls.json to revise tentative limits. The release collars are schematic. Stair mouths stay clear. Other open side runs use the same trial post pitch and five-bar pattern by analogy. Existing short transoms, roof guards, well and poop details still need individual evidence. Only the main rail and posts remain at distance.
