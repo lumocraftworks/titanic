@@ -33,9 +33,11 @@ float contact(){
  // Limit occlusion to nearby geometry. Reject remote silhouettes,
  // grazing angles on flat surfaces and samples outside the viewport.
  float reach=clamp(.36/max(abs(dx.x),.00001),3.,54.);
+ // Interleave the taps to avoid visible rings along straight mouldings.
+ float offset=6.283185*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
  float sum=0.;
  for(int i=0;i<16;i++){
-   float angle=float(i)*2.399963;
+   float angle=float(i)*2.399963+offset;
    float r=(float(i)+1.)/16.;
    vec2 uv=at+vec2(cos(angle),sin(angle))*pixel*max(1.,reach*r*r);
    if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))continue;
@@ -44,7 +46,7 @@ float contact(){
    float elevation=max(0.,(dot(n,v)-.0015)/d-.06);
    sum+=elevation*(1.-smoothstep(.045,.42,d));
  }
- return min(.46,sum*.155)*(1.-smoothstep(18.,45.,-p.z));
+ return min(.46,sum*.135)*(1.-smoothstep(18.,45.,-p.z));
 }
 void main(){
  vec4 c=texture2D(frameColor,at);
