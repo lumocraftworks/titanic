@@ -339,6 +339,6 @@ for area in bpy.context.screen.areas:
         region=area.spaces.active.region_3d
         region.view_perspective='PERSP';region.view_distance=310;region.view_location=(0,-96,0)
 dest=str(root/'exterior/Outfit.blend')
-bpy.ops.wm.save_as_mainfile(filepath=dest)
+bpy.ops.wm.save_as_mainfile(filepath=dest,compress=True)
 bpy.ops.wm.open_mainfile(filepath=dest)
 assert 'shell.hull' in bpy.data.objects
