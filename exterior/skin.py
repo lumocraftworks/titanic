@@ -155,6 +155,11 @@ def openings(skin,register):
                 return s+R*x,y+R*sin(angle),d
             skin.patch(side,'Lights','glass',[rim(i,r*.85,.032) for i in range(n)],
                        [tuple(range(n))],'shell')
+            # Reveal and inner retaining bead follow the same local projection
+            # as the surrounding frame, including the large flat-sided lights.
+            skin.strip(side,'Detail.Retainers','iron',
+                       [[rim(i,R,d) for R,d in [(r*.83,.053),(r*.792,.054),(r*.792,.03)]]
+                        for i in range(n+1)],zone(s))
             skin.strip(side,'Scuttles','port',[[rim(i,R,d) for R,d in [(r+.012,.002),(r,.066),(r*.82,.066),(r*.82,.031)]]
                        for i in range(n+1)],zone(s))
 

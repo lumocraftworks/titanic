@@ -73,6 +73,11 @@ def spars(q,batches,deck,nav):
         attach.rod('port',pin-sideways*.086,pin+sideways*.086,.033,True)
         for j in [-1,1]:
             attach.rod('iron',pin+sideways*.058*j,pin+direction*.19,.022,True)
+            tip=pin+sideways*.086*j
+            attach.rod('iron',tip,tip+sideways*.016*j,.048,True,8)
+            attach.rod('port',tip+sideways*.016*j,tip+sideways*.035*j,.041,True,6)
+            for k in [-1,1]:
+                attach.rod('port',(.065*j,.103*k,.061),(.065*j,.103*k,.09),.021,True,6)
         for a,b,r in [(.16,.33,.031),(.33,.42,.055),(.42,.83,.043),(.83,.91,.055)]:
             attach.rod('port',pin+a*direction,pin+b*direction,r,True,6)
     for x,s in [(-9.9,-2),(9.9,-2),(0,-35),(-11.4,14),(11.4,14)]:

@@ -99,6 +99,11 @@ def boats(q,nav,batches,deck):
                 for i in [-1,1]:
                     p.girder('chalk',(i*.67,0,.24),(0,0,.94),.078,.103)
                 p.rod('iron',(0,-.112,.87),(0,.112,.87),.12,n=12)
+                # Retaining heads, washers and through bolts on both cheeks.
+                boss=Parts(batches,'Detail.Quadrant.'+p.name,sec,p.origin)
+                for j in [-1,1]:
+                    boss.rod('port',(0,j*.109,.87),(0,j*.12,.87),.10,True,12)
+                    boss.rod('iron',(0,j*.12,.87),(0,j*.133,.87),.064,True,6)
                 # Annular sector, spokes and a toothed lower rack.
                 def sector(angle,r,y=0):
                     return side*r*sin(angle),y,.87-r*cos(angle)
@@ -106,6 +111,7 @@ def boats(q,nav,batches,deck):
                 p.sweep('iron',[[sector(a,r,y) for r,y in [(.48,-.055),(.56,-.055),(.56,.055),(.48,.055)]]
                                 for a in angles],True)
                 for a in angles[::4]:
+                    boss.rod('port',sector(a,.516,-.066),sector(a,.516,.066),.019,True,6)
                     p.girder('chalk',(0,0,.87),sector(a,.51),.064,.052,True)
                 for a in angles:
                     p.girder('iron',sector(a,.55),sector(a,.595),.085,.03,True)
@@ -113,6 +119,9 @@ def boats(q,nav,batches,deck):
                 arm=[(0,.8),(.12*side,1.48),(.31*reach+.25*side,2.31),(.6*reach+.2*side,2.76),(.85*reach,2.99),(reach,3.03)]
                 for (X,Z),(Y,W) in zip(arm,arm[1:]):
                     p.girder('chalk',(X,0,Z),(Y,0,W),.17,.205)
+                    for j in [-1,1]:
+                        boss.girder('chalk',(X,j*.085,Z),(Y,j*.085,W),.023,.138,True)
+                    boss.rod('port',(Y,-.107,W),(Y,.107,W),.026,True,6)
                 p.rod('iron',(reach,-.13,3),(reach,.13,3),.136,n=10)
                 y=at-(u+sign*L*.39)
                 bottom=z+rim-h-.14
@@ -168,4 +177,9 @@ def loose_gear(d,L,B,H,cut):
             w=B*.5*shape(.54)
             gear.pipe('port',[(t,-w-.04,-.23),(t,-w-.04,H+.068),(t,w+.04,H+.068),(t,w+.04,-.23)],.023,True,5)
             for j in [-1,1]:
+                # Buckle and keeper where the gripe turns over the gunwale.
+                Y=j*(w+.04)
+                for a in [-1,1]:
+                    gear.rod('iron',(t+a*.046,Y,H-.19),(t+a*.046,Y,H-.04),.011,True,5)
+                    gear.rod('iron',(t-.046,Y,H-.115+a*.075),(t+.046,Y,H-.115+a*.075),.011,True,5)
                 gear.girder('iron',(t,j*(w+.04),-.23),(t,j*.65,-.39),.05,.047,True)

@@ -85,6 +85,11 @@ def trim(q,batches,deck):
                     for h in [-1,1]:
                         d.girder('deck',(x+j*.171,y,1.473),(x,y,1.473+h*.346),.043,.061,True)
                     d.box('deck',x+j*.197,y,1.451,.121,.043,.05,True)
+                for z in [.2,.91,1.768]:
+                    d.rod('buff',(k*1.365,y,.013+z),(k*1.365,y,z+.113),.021,True,6)
+                for z in [.135,.89,.967,1.953]:
+                    d.box('deck',x,y,z,.531,.043,.032,True)
+                d.box('buff',k*.813,y,.862,.062,.038,.162,True)
                 d.rod('buff',(k*.813,y,.94),(k*.813,y+.069*face,.94),.032,True)
         d.box('deck',0,0,2.076,1.53,.236,.074,True)
         d.box('iron',0,0,0,1.4,.236,.026,True)

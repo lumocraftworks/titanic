@@ -201,18 +201,35 @@ export function ladder(pos){
 }
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
+ const label=zone(pos.x,pos.y,pos.level)
+ if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
+ if(label.includes(' Grand · ')){
+   if(pos.level==='T'||(pos.level==='A'&&s>120))return 'Walk alongside the opening and turn inboard to descend'
+   if(pos.level==='e'||(pos.level==='C'&&s>120))return 'Face forward and climb the broad centre stair'
+   return 'Centre flight up · side flights down'
+ }
+ if(['o','p','q','r'].includes(pos.level))return 'Cross to the opposite flight and turn back'
+ if(['j','k','l','n'].includes(pos.level)){
+   if(pos.level==='n'||(pos.level==='l'&&s<170))return 'Lowest landing · return up the stair'
+   return s<170?'Port down · starboard up':'Starboard down · port up'
+ }
+ if(pos.level==='E'&&s>=15.24)return 'Working passage · follow the offset around the engine room · closed branches'
+ if(pos.level==='N'||pos.level==='h')return 'Walk forward beside the stair and turn aft to descend'
+ if(pos.level==='E'&&s>0&&pos.x>0)return 'Starboard landing · return to D'
+ if(pos.level==='E'&&s>0)return 'Port · aft to the working passage or forward around the stair to descend'
+ if(pos.level==='E'||(pos.level==='f'&&s<0))return 'Pass inboard of the stair and face forward to descend'
+ if(['f','g','i'].includes(pos.level))return 'Lowest landing · return up the stair'
  if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
- if(['E','N'].includes(pos.level))return 'E Deck landing · return upstairs to D'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
  if(pos.level==='C'&&s>198.96)return 'Third class · aft down to D, forward to the well'
  if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'
- if(pos.level==='C'&&s<166&&a<8.85)return 'Starboard stair to B · side doors to both promenades'
+ if(pos.level==='C'&&s<166&&a<8.85)return 'Port down to D · starboard up to B · side doors to promenades'
  if(pos.level==='B'&&s<164.6&&s>161.4&&a<3)return 'Port down to C · starboard up to Boat Deck'
  if(pos.level==='I')return 'Cross to the other flight and turn forward'
  if(pos.level==='C'&&s<182.82&&a>7.25)return 'Second class · aft to the well or inboard to the B Deck stair'
- if(pos.level==='C'&&s<183.3)return 'Aft entrance · side doors lead to the covered promenade'
+ if(pos.level==='C'&&s<183.3)return 'Aft entrance · port up to B · starboard down to D'
  if(pos.level==='R')return 'Compass stair · approach from aft between the skylight and platform'
  if(pos.level==='Q')return 'Compass platform · descend facing aft'
  if(pos.level==='S')return 'Steps at both ends, either side of the centreline'

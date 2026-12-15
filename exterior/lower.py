@@ -96,6 +96,25 @@ def lower(q,routes,box):
                 box('well','chalk',x,u,Z['C']+z,w-3.048,l,h)
 
 def finish(q,batches,deck):
+    from skin import zone
+    cfg=q.passage
+    t,u=cfg['turns']
+    for a,b,x in [(q.lower['afterPair'][2],t,cfg['centre']),
+                  (t+cfg['width'],u,cfg['outer']),(u+cfg['width'],cfg['end'],cfg['centre'])]:
+        s=a
+        while s<b:
+            end=min(s+3.6576,b)
+            d=Parts(batches,'PassageServices',zone(s),(0,0,0))
+            for r,offset in [(.052,.32),(.036,.53)]:
+                X=x-cfg['width']/2+offset
+                def at(v):return X,-v,deck(X,v,'U')-.31+r
+                d.rod('chalk',at(s),at(end),r,True,8)
+                d.rod('iron',at(s),at(s+.048),r+.025,True,10)
+            s=end
+    # Emergency branches shown shut. Adjacent cabins are outside the study.
+    for u in [57.1,162.55]:
+        x=q.passage['centre']+q.passage['width']/2-.045
+        door(Parts(batches,'PassageLeaf',zone(u),(x,u,deck(x,u,'E')),(0,-1)),.89,2.03)
     # Coaming posts, cargo trunk protectors and frame angles.
     for i in [1,2]:
         a=q.hatchStations[i]
@@ -213,6 +232,17 @@ def passage(q,routes,area,solid,box):
         area('E',a,b,L,R)
         for height in [z-.12,z+h]:
             box('shell','deck',(L+R)/2,(a+b)/2,height,R-L,b-a,.12)
+        # Stiffened deckhead, skirting and service lines. Keep pipe runs in
+        # individual straight bays, terminated at each transverse bulkhead.
+        if R-L<3:
+            for X in [L,R]:
+                box('shell','iron',X,(a+b)/2,z,.155,b-a,.11)
+            for k in range(int((b-a)/1.8288)):
+                s=a+(k+.5)*1.8288
+                box('shell','chalk',(L+R)/2,s,z+h-.098,R-L,.019,.098)
+                box('shell','chalk',(L+R)/2,s,z+h-.105,R-L,.086,.018)
+                box('shell','iron',L+.42,s,z+h-.213,.452,.037,.019)
+                for X in [L+.21,L+.63]:box('shell','iron',X,s,z+h-.21,.017,.037,.12)
         for X in [L,R]:
             solid('E',a,b,X-.04,X+.04,h)
             for k in range(int((b-a)/3.65)):
