@@ -1,0 +1,79 @@
+"""Browne promenade details and the two faceted returns of the smoking room."""
+from math import ceil,cos,sin,pi,hypot
+from fittings import Parts
+from skin import zone
+
+def deck_joints(q,batches,deck):
+    # Lay flush strips in the actual deck planes. Carry the joints along the
+    # ship, stopping at the expansion gap. Stagger end butts over four runs.
+    pitch,gap,length=q.boardStock
+    for side in [-1,1]:
+        for a,b in zip(q.walkwayCuts,q.walkwayCuts[1:]):
+            if b-a<.01 or a==117.27:continue
+            region=zone((a+b)/2)
+            d=Parts(batches,'Detail.Caulking.%d'%int(a//8),region,(0,0,0))
+            def strip(l,r,u,v):
+                if v-u<.001:return
+                d.add('port',[(side*x,-s,deck(x,s,'A')+.004)
+                            for x,s in [(l,u),(r,u),(r,v),(l,v)]],[(0,1,2,3)],True)
+            for i in range(ceil((12.91-9.82)/pitch)+1):
+                x=12.91-i*pitch
+                strip(x-gap/2,x+gap/2,a,b)
+                joint=87.9616+length*((i%4)/4)
+                joint+=ceil((a-joint)/length)*length
+                if i and joint<b:strip(x+gap/2,x+pitch-gap/2,joint,joint+gap)
+            strip(12.93,12.949,a,b)
+
+def lining(q,batches,deck,side,i,s,S):
+    region=zone(s)
+    d=Parts(batches,'Spandrel',region,(0,0,0))
+    f=Parts(batches,'Detail.Face.%d'%(i//5),region,(0,0,0))
+    def at(u,r,h):
+        x=side*(13.12-r)
+        return x,-u,deck(13.12,u,'A')+h
+    # Recess between raised angles, with a continuous foot and sill return.
+    for h,r,w,b,m in [(.079,.119,.102,.131,'port'),(.97,.112,.09,.068,'chalk'),
+                        (1.035,.1,.2,.054,'deck'),(1.075,.138,.109,.04,'deck')]:
+        d.girder(m,at(s,r,h),at(S,r,h),w,b,True)
+    for k in range(4):
+        u=s+(S-s)*k/4
+        # A tapered web with a rolled inboard flange, visible edge-on
+        # even where the white face of the bulwark is in full daylight.
+        rows=[(.131,.202),(.23,.177),(.827,.177),(.913,.2),(.998,.223)]
+        d.sweep('chalk',[[at(u+du,r,h) for du,r in
+                [(-.02,.061),(.02,.061),(.02,R),(-.02,R)][::side]] for h,R in rows],True)
+        for (h,r),(H,R) in zip(rows,rows[1:]):
+            d.girder('chalk',at(u,r,h),at(u,R,H),.066,.021,True)
+        f.girder('iron',at(u+.034,.132,.139),at(u+.034,.132,.954),.019,.015,True)
+        for h in [.174,.391,.607,.823,.939]:
+            f.rod('port',at(u-.046,.063,h),at(u-.046,.083,h),.010,True,6)
+        if k==0:
+            f.girder('chalk',at(u,.079,1.084),at(u,.079,2.598),.085,.027,True)
+        for h in [.937,.154]:
+            for j in [1,2]:
+                v=u+j*(S-s)/12
+                f.rod('port',at(v,.064,h),at(v,.083,h),.011,True,5)
+    if S<157.75:
+        # Riveting along the beam face and the short flange at its end.
+        for k in [0,1]:
+            t=s+k*(S-s)/2
+            for j in range(20):
+                r=.25+j*.15
+                c=deck(13.12,t,'T')-deck(13.12,t,'A')-.18+r*.007
+                f.rod('port',at(t-.025,r,c),at(t-.014,r,c),.008,True,5)
+
+def smoking(q,routes,face,box):
+    z=q.levels['A']
+    for side in [-1,1]:
+        for (a,l),(b,r) in zip(q.smokeBays,q.smokeBays[1:]):
+            if max(l,r)<=q.smokeBase:continue
+            def panel(m,offset,h,H):
+                face('after',m,[(side*(w+offset),s,z+v)
+                     for s,w,v in [(a,l,h),(b,r,h),(b,r,H),(a,l,H)]])
+            panel('chalk',0,0,2.78)
+            panel('glass',.019,.87,2.265)
+            for h in [.797,1.91,2.265]:panel('deck',.047,h,h+.062)
+            n=ceil(hypot(b-a,r-l)/.93)
+            for i in range(n+1):
+                box('after','chalk',side*(l+(r-l)*i/n+.037),a+(b-a)*i/n,.84+z,.104,.079,1.48)
+            routes['obstacles'].append(['A',a,b,*sorted([side*q.smokeBase,side*max(l,r)])])

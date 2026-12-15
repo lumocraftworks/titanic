@@ -25,12 +25,21 @@ def raised(q,routes,area,solid,box,face,rings):
                 panel('chalk',l,r,Z['A'],2.9)
                 if max(l,r)>8.65:
                     panel('glass',l+.025,r+.025,Z['A']+.87,1.41)
+                    # Glazing is set behind a continuous raised sill and hood.
+                    for h in [.781,2.333]:
+                        p=[(sign*(w+offset),s,Z['A']+h) for w,s,offset in
+                           [(l,a,.015),(r,b,.015),(r,b,.147),(l,a,.147)]]
+                        face('amidships','deck',p)
+                        face('amidships','deck',[p[2],p[3],(p[3][0],a,p[3][2]-.041),(p[2][0],b,p[2][2]-.041)])
                     for h in [.835,1.892,2.28]:
                         panel('chalk',l+.056,r+.056,Z['A']+h,.051)
                     count=max(1,round(((b-a)**2+(r-l)**2)**.5/.86))
                     for k in range(count+1):
                         t=k/count
                         box('amidships','chalk',sign*(l+(r-l)*t+.053),a+(b-a)*t,Z['A']+.85,.083,.072,1.47)
+                        if k<count:
+                            m=(k+.5)/count
+                            box('amidships','chalk',sign*(l+(r-l)*m+.039),a+(b-a)*m,Z['A']+.85,.048,.034,1.47)
                     routes['obstacles'].append(['A',a,b,*sorted([sign*8.65,sign*max(l,r)])])
                 panel('chalk',roofL,roofR,Z['T'],Z['R']-Z['T'])
                 panel('glass',roofL+.025,roofR+.025,Z['T']+.12,.33)

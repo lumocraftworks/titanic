@@ -71,7 +71,7 @@ def joinery(batches,deck,register,q):
             for s in stations:frame(part('Cabin',x,s,'A',1.005),.64,.993,False,2)
         for x,start,end,stations in [(6.8,57,70,[58.9,60.7,64.36,66.2,68.94]),
                   (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),
-                  (9.05,129,151,[130.5,133.2,135.9,138.6,143.1,145.8,148.5])]:
+                  (9.05,129,134.1,[130.5,133.2])]:
             for s in stations:
                 if any(a<=s<=b for a,b in [(90.9,96),(97.4,102.65)]):continue
                 assert start<s<end
@@ -85,7 +85,7 @@ def joinery(batches,deck,register,q):
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
         for s in [151.9,153.65,155.45,157.1]:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
-        for s,x in [(62.5,6.8),(132,9.05),(141.1,9.05)]:
+        for s,x in [(62.5,6.8),(132,9.05),(141.1,q.smokeBase)]:
             door(part('A.Door',x,s,'A'),.78,2.035,s!=132)
         # Parked behind the jamb so the crew landing remains open.
         slide=part('Sliding',10.785,25.46,'A')

@@ -81,8 +81,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     # Stepped plan of the promenade houses. Stern entrance occupies a separate shaft.
     for a,b,r in [(22.1,49,9.53),(49,57,8.6),(57,70,6.8),(70,75.4,5.05),(75.4,88.1,5.05),
                   (88.1,105.9,8.65),(105.9,110,5.35),(110,front,5),(rear,120,5),(120,129,7.2),
-                  (129,151,9.05),(151,157.8,9.75)]:
+                  (129,134.1,9.05),(134.1,151,q.smokeBase),(151,157.8,9.75)]:
         solid('A',a,b,-r,r,2.765)
+    from walkway import smoking
+    smoking(q,routes,face,box)
     # Reading & Writing Room occupies the port side alone.
     solid('A',75.4,88.1,-8.65,-5.05,2.765)
     # A-side access from the port promenade. Leave the service door open.

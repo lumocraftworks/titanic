@@ -14,6 +14,14 @@ def chair(d,folded):
                     ((.206,.555),(.731,.594))]:
             frame.girder('deck',(x,*a),(x,*b),.039,.046,True)
         d.rod('buff',(x-j*.02,.481,.347),(j*w/2,.481,.347),.027,True,8)
+    # Rounded upper rail, side pivots and slatted folding footboard.
+    frame.pipe('deck',[(-.28,.039,.849),(-.28,.032,.917),(-.249,.029,.952),
+                       (.249,.029,.952),(.28,.032,.917),(.28,.039,.849)],.022,True,6)
+    for j in [-1,1]:
+        for y,z in [(.231,.549),(.689,.583),(.752,.389)]:
+            d.rod('port',(j*.265,y,z),(j*.294,y,z),.021,True,6)
+        frame.girder('deck',(j*.252,.021,.244),(j*.252,.172,.012),.035,.038,True)
+        frame.girder('deck',(j*.252,.021,.244),(j*.252,.283,.408),.035,.038,True)
     for i in range(9):
         x=(i-4)*.053
         d.girder('deck',(x,.056,H-.044),(x,.307,.352),.042,.021,True)
@@ -26,11 +34,15 @@ def chair(d,folded):
         return (.77+.074*t,.387-.34*t) if folded else (.77+(L-.794)*t,.387-.145*t)
     for j in [-1,1]:
         frame.girder('deck',(j*.229,*foot(0)),(j*.229,*foot(1)),.035,.042,True)
+    for j in [-1,1]:
+        frame.girder('deck',(j*.228,*foot(1)),(j*.219,.697,.029),.026,.029,True)
     for i in range(7):
         y,h=foot((i+.5)/7)
         d.box('deck',0,y,h,.446,.026 if folded else .058,.032,True)
 
 def promenade(q,batches,deck,nav):
+    from walkway import deck_joints,lining
+    deck_joints(q,batches,deck)
     for side in [-1,1]:
         for start,count,wall,folded in q.chairRuns:
             for i in range(count):
@@ -61,13 +73,7 @@ def promenade(q,batches,deck,nav):
                 detail.rod('iron',pt(s,wire),pt(eye,wire),.013,True,6)
                 detail.pipe('iron',[pt(eye+.024*cos(k*pi/5),wire+.024*sin(k*pi/5))
                             for k in range(11)],.007,True,5)
-            d.rod('deck',pt(s,1.059),pt(S,1.059),.045,True,8)
-            for k in range(4):
-                u=s+(S-s)*k/4
-                for h in [.12,.94]:
-                    detail.rod('port',pt(u,h,.119),pt(u,h,.145),.014,True,6)
-                d.girder('chalk',pt(u,.03,.091),pt(u,1.035,.091),.069,.096,True)
-                d.girder('chalk',pt(u,.86,.091),pt(u,1.02,.176),.064,.068,True)
+            lining(q,batches,deck,side,i,s,S)
             # Two beams per full bay. A shallow box and three longitudinal runs.
             if S>157.75:continue
             for k in range(2):
@@ -96,6 +102,6 @@ def promenade(q,batches,deck,nav):
                                         pt(u-sign*.09,2.622,off),pt(u-sign*.09,2.80,off)],r,True,10)
             d.girder('chalk',pt(s,2.605,2.59),pt(S,2.605,2.59),.129,.152,True)
             if i%3==1:
-                light=Parts(batches,'Detail.Housing',zone(s),(x-side*1.77,s+.39,deck(x,s+.39,'T')))
+                light=Parts(batches,'Detail.Housing',zone(s),(x-side*2.14,s+.39,deck(x,s+.39,'T')))
                 for h,H,r,m in [(-.177,-.117,.138,'iron'),(-.234,-.17,.103,'glass'),(-.254,-.231,.071,'chalk')]:
                     light.rod(m,(0,0,h),(0,0,H),r,True,12)
