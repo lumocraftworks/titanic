@@ -33,19 +33,32 @@ def rooms(q,routes,area,solid,box):
     # C deck runs between both stairs. Preserve the service shaft as a
     # separate circulation system. No speculative shortcut through the casing.
     c,w=p['alley']
-    for s,width in [(59.75,7.6),(129,6.7)]:
+    front,rear=p['hallC']
+    cross=p['crossings']
+    gap=p['crossWidth']
+    for station in cross:
+        floor('C',station-gap/2,station+gap/2,-c+w/2,c-w/2)
+        for side in [-1,1]:
+            wall('C',station+side*gap/2,-c+w/2,c-w/2)
+    for s,width in [(59.75,front),(129,rear)]:
         wall('C',s,-width,width,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
     for sign in [-1,1]:
         l,r=sorted([sign*(c-w/2),sign*(c+w/2)])
         floor('C',59.75,129,l,r)
-        for x in [l,r]:wall('C',x,59.8,128.95,axis=True)
-        # A lobby to each shell door. Offices face the starboard lobby.
-        floor('C',48,59.75,*sorted([sign*7.6,sign*13.34]))
-        wall('C',sign*7.6,48,59.75,[(p['officeDoor'],1.85,'C entrance')],True)
+        wall('C',sign*(c+w/2),59.8,128.95,axis=True)
+        wall('C',sign*(c-w/2),59.8,128.95,[(t,gap,'Cross passage') for t in cross],True)
+        # The cross-deck landing runs to the shell, with the enquiry and
+        # purser counters facing inboard. Port has the cloakroom.
+        floor('C',48,59.75,*sorted([sign*front,sign*13.34]))
         wall('C',sign*13.34,48,59.75,axis=True)
-        for s in [48,59.75]:wall('C',s,*sorted([sign*7.6,sign*13.34]))
-        wall('C',55.25,*sorted([sign*7.6,sign*13.34]),[(sign*9,.98,'Purser' if sign>0 else 'Cloakroom')])
-        wall('C',sign*10.6,48,55.25,[(52,.94,'Enquiry' if sign>0 else 'Bath lobby')],True)
+        for s in [48,59.75]:wall('C',s,*sorted([sign*front,sign*13.34]))
+        if sign==1:
+            wall('C',54.2,front,13.34)
+            openings=[(52,.97,'Purser'),(57.1,1.1,'Enquiry')]
+        else:
+            wall('C',54.2,-13.34,-front)
+            openings=[(52,.97,'Bath lobby'),(57.1,1.1,'Cloakroom')]
+        wall('C',sign*front,48,59.75,openings,True)
     # D Deck. The centre is open around the foot of the stairs. Two
     # entrance halls flank the landing and lead aft to the reception room.
     mid,end,width=p['dining']
@@ -63,7 +76,8 @@ def rooms(q,routes,area,solid,box):
     wall('d',end,-width,width)
     # C ceiling outside the two corridors and landing. Keep seams clear.
     for l,t in [(-width,-c-w/2),(-c+w/2,c-w/2),(c+w/2,width)]:
-        box('shell','chalk',(l+t)/2,(59.75+end)/2,Z['C']-.12,t-l,end-59.75,.06)
+        runs=[(59.75,end)] if l*t>0 else [(59.75,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,end)]
+        for u,v in runs:box('shell','chalk',(l+t)/2,(u+v)/2,Z['C']-.12,t-l,v-u,.06)
     # B after landing. Service rooms occupy the port side forward of
     # the restaurant. The café is to starboard, behind a glazed screen.
     a,b,end,c,width=p['restaurant']

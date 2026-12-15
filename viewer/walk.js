@@ -69,8 +69,8 @@ export const views=[
  ['Reception · from the D staircase',.97,-58.76,aft-.18,-.08,'d'],
  ['Reception · looking to the Grand',5,-71.7,-.27,-.06,'d'],
  ['First class · dining saloon',5,-79.3,aft+.18,-.08,'d'],
- ['C Deck · first-class cabin alley',-5.8,-60.6,aft,-.05,'C'],
- ['C Deck · enquiry office',9,-57.8,0,-.11,'C'],
+ ['C Deck · first-class cabin alley',-7.68,-60.6,aft,-.05,'C'],
+ ['C Deck · enquiry office',7.6,-57.1,Math.PI/2,-.11,'C'],
  ['After Grand · restaurant approach',5.7,-135.43,aft,-.06,'B'],
  ['À la carte restaurant',-10.9,-153,1.12,-.10,'B'],
  ['Café Parisien',11,-153.5,0,-.13,'B']
@@ -140,12 +140,12 @@ export function zone(x,y,level='W'){
    if(s>=59.75)return 'D Deck · first-class reception'
    if(ax>7.6)return 'D Deck · first-class entrance'
  }
- if(level==='C'&&s>=48&&s<59.75&&ax>7.6){
-   if(s>55.25)return 'C Deck · first-class entrance'
+ if(level==='C'&&s>=48&&s<59.75&&ax>q.passenger.hallC[0]){
    if(x<0)return 'C Deck · cloakroom and baths'
-   return x>10.6?'C Deck · enquiry office':'C Deck · purser’s office'
+   return s>54.2?'C Deck · enquiry office':'C Deck · purser’s office'
  }
- if(level==='C'&&s>=59.75&&s<=129&&ax>5.1&&ax<6.5)return 'C Deck · first-class cabin alley'
+ if(level==='C'&&s>=59.75&&s<=129&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
+ if(level==='C'&&q.passenger.crossings.some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  if(level==='B'&&s>=136.2&&s<154.6){
    if(s<143)return 'B Deck · restaurant reception'
    return x>8.82?'B Deck · Café Parisien':'B Deck · À la carte restaurant'
@@ -161,7 +161,7 @@ export function zone(x,y,level='W'){
  if(level==='E'&&x>0&&-y>15.24)return 'E Deck · starboard alley'
  if(level==='E'&&-y>=15.24)return 'E Deck · working passage'
  if('1234567'.includes(level))return 'Grand Staircase · half landing'
- if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:7.6,d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:6.7})[level])))
+ if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
    return (-y<60?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'

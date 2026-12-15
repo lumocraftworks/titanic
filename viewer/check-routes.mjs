@@ -233,8 +233,10 @@ console.log('All flights, both side routes and promenade connections passed')
 // Passenger walks. Cross both staircase halls as well as each fitted threshold.
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))
- path('C',[[0,57.1],[5.8,57.1],[5.8,134.98],[0,134.98]])
- path('C',[[5.8,57.1],[9,57.1],[9,52],[12,52]])
+ const c=q.passenger.alley[0]
+ path('C',[[0,57.1],[c,57.1],[c,134.98],[0,134.98]])
+ for(const s of q.passenger.crossings)path('C',[[c,s-1],[c,s],[-c,s],[-c,s+1]])
+ path('C',[[12,57.1],[c,57.1],[c,52],[12,52]])
  path('d',[[.88,56.95],[9.4,56.95],[9.4,61],[5,61],[5,105],[0,105]])
  path('d',[[9.4,56.95],[11.9,56.95],[11.9,51.5]])
  path('d',[[.92,57.4],[.92,62],[5,62]])
