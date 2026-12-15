@@ -67,6 +67,7 @@ def boats(q,nav,batches,deck):
             z=deck(side*12,u,'T')+(.98 if cut else .47)
             d=Parts(batches,'Boat.%02d'%number,sec,(x,u,z),(0,1))
             rim=hull(d,L,B,H,False)
+            loose_gear(d,L,B,H,cut)
             nav['boats'].append([number,x,u,L,B,H,a,b])
             if not cut:nav['obstacles'].append(['T',u-L/2,u+L/2,x-B/2,x+B/2])
             for sign,s in [(-1,a),(1,b)]:
@@ -112,6 +113,13 @@ def boats(q,nav,batches,deck):
                 for j in [-1,1]:
                     p.rod('iron',(reach+j*.048,0,2.97),(reach+j*.048,y,bottom),.018,n=5)
                 p.rod('port',(reach-.10,y,bottom),(reach+.10,y,bottom),.102,True)
+                tackle=Parts(batches,'Detail.Tackle.'+p.name,sec,(root,at,h))
+                for j in [-1,1]:
+                    for Y,H in [(0,3),(y,bottom)]:
+                        X=reach+j*.104
+                        tackle.box('iron',X,Y,H-.129,.032,.175,.258,True)
+                        tackle.rod('port',(X,Y,H),(X+j*.047,Y,H),.041,True,8)
+                    tackle.rod('deck',(reach+j*.042,.074,2.97),(reach+j*.042,y+.074,bottom),.013,True,5)
                 p.girder('iron',(reach,y,bottom),(reach,y,z-h+.1),.035,.035,True)
                 if not cut:
                     t=sign*L*.27
@@ -128,3 +136,30 @@ def boats(q,nav,batches,deck):
                     hull(craft,length,beam,.43,True)
                     nav['boats'].append([letter,X,u,length,beam,.43])
                     if not roof:nav['obstacles'].append(['T',u-length/2,u+length/2,X-beam/2,X+beam/2])
+
+def loose_gear(d,L,B,H,cut):
+    gear=Parts(d.batches,'Detail.Oars.'+d.name,d.section,d.origin[:],(0,1))
+    # Split the inspection set into two stacks. Handles alternate fore and aft.
+    count=5 if cut else 7
+    for side in [-1,1]:
+        for j in range(count):
+            x=L*.25*(-1 if j%2 else 1)
+            y=side*(.126+j*.143)
+            z=H-.126
+            gear.rod('deck',(-x,y,z),(.64*x,y,z),.032,True,6)
+            gear.rod('deck',(-1.045*x,y,z),(-.89*x,y,z),.024,True,6)
+            gear.rod('port',(-.29*x,y,z),(-.18*x,y,z),.037,True,6)
+            gear.sweep('deck',[[(x*t,y+w*a,z+h*b) for a,b in [(-1,-1),(-1,1),(1,1),(1,-1)]]
+                               for t,w,h in [(.61,.027,.028),(.79,.062,.021),(.98,.064,.013),(1,.05,.011)]],True)
+        for k in [-.62,-.21,.21,.62]:
+            t=k*L/2
+            y=side*B*.49*shape(k)
+            gear.rod('iron',(t,y,H-.046),(t,y,H+.068),.026,True,6)
+            gear.pipe('iron',[(t-.058,y,H+.14),(t-.044,y,H+.061),(t+.044,y,H+.061),(t+.058,y,H+.14)],.014,True,5)
+        # Folded gripes at the cradle stations on the inboard boats.
+        if not cut:
+            t=side*L*.27
+            w=B*.5*shape(.54)
+            gear.pipe('port',[(t,-w-.04,-.23),(t,-w-.04,H+.068),(t,w+.04,H+.068),(t,w+.04,-.23)],.023,True,5)
+            for j in [-1,1]:
+                gear.girder('iron',(t,j*(w+.04),-.23),(t,j*.65,-.39),.05,.047,True)

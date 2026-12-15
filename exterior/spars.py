@@ -62,8 +62,32 @@ def spars(q,batches,deck):
     # Four suspended aerial conductors. Spreader centres and sag are provisional.
     a,b=axis(start,top-4)[1]-4,axis(q.mainmast,top-4)[1]+4
     for y,s in [(a,start),(b,q.mainmast)]:
-        d.rod('deck',(-3.05,y,top-4.5),(3.05,y,top-4.5),.059)
+        d.rod('deck',(-3.048,y,top-4.5),(3.048,y,top-4.5),.059)
         for x in [-2.95,2.95]:
             d.rod('iron',axis(s,top-4),(x,y,top-4.5),.021,n=5)
-    for x in [-2.85,-.95,.95,2.85]:
-        d.pipe('iron',[(x,a+(b-a)*i/24,top-4.5-4.4*(i/24)*(1-i/24)) for i in range(25)],.015,n=4)
+        # Halyard block and cheeks at the mast attachment.
+        P=axis(s,top-4)
+        d.rod('iron',(-.12,P[1],P[2]),(.12,P[1],P[2]),.17,n=12)
+        for sign in [-1,1]:
+            d.rod('iron',(sign*.11,P[1],P[2]),(sign*.145,P[1],P[2]),.203,n=12)
+    end,feed,sag=q.aerial
+    def height(y):
+        t=(y-a)/(b-a)
+        return top-4.5-4*sag*t*(1-t)
+    tap=(a-1.524-end)/2
+    feed_z=deck(0,feed,'T')+3.07
+    lead=Parts(batches,'Wireless','bridge',(0,0,0))
+    lead.rod('iron',(0,-feed,feed_z-.05),(0,-feed,feed_z+.47),.108,n=12)
+    for i in range(4):
+        h=feed_z+.14+.079*i
+        lead.rod('chalk',(0,-feed,h),(0,-feed,h+.042),.152,True,12)
+    for x in [-3.048,-1.2192,1.2192,3.048]:
+        # Split at the actual T and the after insulator, with a supporting tail.
+        for u,v in [(a-1.524,tap),(tap,-end),(-end-1.524,b)]:
+            d.pipe('iron',[(x,y,height(y)) for y in [u+(v-u)*i/12 for i in range(13)]],.015,n=4)
+        for y in [a,-end]:
+            d.rod('iron',(x,y,height(y)),(x,y-1.524,height(y-1.524)),.034,n=6)
+            for shift in [.09,1.43]:
+                u=y-shift
+                d.rod('port',(x,u,height(u)),(x,u-.105,height(u-.105)),.069,n=8)
+        d.rod('iron',(x,tap,height(tap)),(0,-feed,feed_z+.46),.013,n=5)

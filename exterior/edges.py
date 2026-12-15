@@ -12,6 +12,14 @@ def edges(q,face,box,width,deck,batches):
                 return x+sign*d,s,q.levels[level]+h
             def panel(a,b,h,H):
                 face('shell','chalk',[p(a,h),p(b,h),p(b,H),p(a,H)])
+            # A short curved transition into the raised deck on each end.
+            for u,sign_s in [(start,1),(end,-1)]:
+                for i in range(8):
+                    t,T=i/8,(i+1)/8
+                    a,b=u+sign_s*t*1.28,u+sign_s*T*1.28
+                    h,H=[1.06+1.6832*(1-(1-(1-k)**2)**.5) for k in (t,T)]
+                    face('shell','chalk',[p(a,1.06),p(a,h),p(b,H),p(b,1.06)][:3 if i==7 else 4])
+                    face(section,'deck',[p(a,h,-.11),p(a,h,.038),p(b,H,.038),p(b,H,-.11)])
             last=start
             for s in holes:
                 a,b=s-.495,s+.495

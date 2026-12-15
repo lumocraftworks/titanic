@@ -2,7 +2,7 @@
 from math import sin,cos,tau
 from fittings import Parts
 
-def anchors(batches,p,deck,nav):
+def anchors(batches,p,deck,nav,q):
     def base(name,x,y):
         return Parts(batches,name,'bow',(x,-y,deck(x,-y,'B')))
     def turned(d,profile,m='iron'):
@@ -33,9 +33,6 @@ def anchors(batches,p,deck,nav):
             d.rod('iron',(0,.87,.87),(.23*cos(a),.87+.23*sin(a),.87),.016,True)
             d.rod('port',(.4*cos(a),.4*sin(a),.18),(.4*cos(a),.4*sin(a),.48),.083,True)
         # Stud links alternate on the rising deck, outboard tangent to the wheel.
-        h=base('Hawse',side*1.62,31.73)
-        turned(h,[(-.06,.39),(.11,.39),(.2,.32),(.2,.245),(.06,.245)])
-        h.rod('port',(0,0,.05),(0,0,.075),.25)
         def cable(t):
             X=side*(.97+.65*t)
             y=21.42+10.31*t
@@ -67,9 +64,9 @@ def anchors(batches,p,deck,nav):
                 c.box('port',X+j*.176,Y,Z-.26,.092,.6,.42,True)
             c.rod('iron',(X-.27,Y,Z+.105),(X+.27,Y,Z+.105),.055,True)
     # Centre anchor laid flat with the crown aft.
-    a=base('CentreAnchor',0,34.2)
+    a=Parts(batches,'CentreAnchor','bow',(0,-34.2,deck(0,-34.2,'B')-q.anchorDrop+.067))
     nav['obstacles'].append(['W',-37.5,-31.36,-1.04,1.04])
-    a.girder('iron',(0,-1.5,.24),(0,2.77,.3),.23,.21)
+    a.girder('iron',(0,-1.5,.24),(0,2.58,.3),.23,.21)
     a.rod('port',(-.87,-.87,.23),(.87,-.87,.23),.195)
     for j in [-1,1]:
         a.pipe('iron',[(0,-1.39,.2),(j*.62,-1.21,.21),(j*.86,-.86,.24),(j*.86,-.28,.32),(j*.67,.18,.38)],.14,n=12)

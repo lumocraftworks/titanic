@@ -152,7 +152,9 @@ from skylights import glazing
 glazing(batches,deck_z)
 cargo_winches(routes,batches,deck_z)
 from anchor import anchors
-anchors(batches,p,deck_z,routes)
+from recess import recesses
+recesses(q,batches,deck_z)
+anchors(batches,p,deck_z,routes,q)
 from ground_tackle import ground_tackle
 ground_tackle(batches,routes,deck_z,q,curve)
 from mooring import mooring
