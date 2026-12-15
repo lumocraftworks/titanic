@@ -16,7 +16,6 @@ def suites(q,routes,area,solid,box):
     solid('B',aft,129,-13.45,13.45,2.74)
     for sign in [-1,1]:
         solid('B',fore,aft,*sorted([sign*turn,sign*13.45]),2.74)
-    solid('B',136.2,154.6,-13.45,13.45,2.62)
     solid('B',59.75,b,-lobby,lobby,2.62)
     solid('B',b,c,-inner,inner,2.62)
     for side in [-1,1]:

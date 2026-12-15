@@ -51,6 +51,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             for s in [218.05,219.24]:solid('P',s-.07,s+.07,sign*x-.07,sign*x+.07,2.35,'iron','stern')
     from grand import halls
     halls(q,routes,area,solid,box,face)
+    from passenger import rooms
+    rooms(q,routes,area,solid,box)
     from lower import second
     from passage import passage
     second(q,routes,area,solid,box)

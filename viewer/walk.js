@@ -65,9 +65,17 @@ export const views=[
  ['Wheelhouse · chart room',q.chart[0]*2.1,-26.26,aft,-.09,'T'],
  ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T'],
  ['Port · verandah entrance',-q.court[2],-163.48,0,-.065,'A'],
- ['Starboard · verandah entrance',q.court[2],-163.48,0,-.065,'A']
+ ['Starboard · verandah entrance',q.court[2],-163.48,0,-.065,'A'],
+ ['Reception · from the D staircase',.97,-58.76,aft-.18,-.08,'d'],
+ ['Reception · looking to the Grand',5,-71.7,-.27,-.06,'d'],
+ ['First class · dining saloon',5,-79.3,aft+.18,-.08,'d'],
+ ['C Deck · first-class cabin alley',-5.8,-60.6,aft,-.05,'C'],
+ ['C Deck · enquiry office',9,-57.8,0,-.11,'C'],
+ ['After Grand · restaurant approach',5.7,-135.43,aft,-.06,'B'],
+ ['À la carte restaurant',-10.9,-153,1.12,-.10,'B'],
+ ['Café Parisien',11,-153.5,0,-.13,'B']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -126,6 +134,22 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  o:'C–D landing',p:'D–E landing',q:'E–F landing',r:'F–G landing',E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
+ const s=-y,ax=Math.abs(x)
+ if(level==='d'&&s>=48&&s<q.passenger.dining[1]){
+   if(s>=q.passenger.dining[0])return 'D Deck · first-class dining saloon'
+   if(s>=59.75)return 'D Deck · first-class reception'
+   if(ax>7.6)return 'D Deck · first-class entrance'
+ }
+ if(level==='C'&&s>=48&&s<59.75&&ax>7.6){
+   if(s>55.25)return 'C Deck · first-class entrance'
+   if(x<0)return 'C Deck · cloakroom and baths'
+   return x>10.6?'C Deck · enquiry office':'C Deck · purser’s office'
+ }
+ if(level==='C'&&s>=59.75&&s<=129&&ax>5.1&&ax<6.5)return 'C Deck · first-class cabin alley'
+ if(level==='B'&&s>=136.2&&s<154.6){
+   if(s<143)return 'B Deck · restaurant reception'
+   return x>8.82?'B Deck · Café Parisien':'B Deck · À la carte restaurant'
+ }
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
  if('wdCBA'.includes(level)&&Math.abs(y+q.stewards[3])<1.7&&Math.abs(x)<4.5)
    return 'Crew stair · '+(level==='w'?'E':level.toUpperCase())+' Deck'
@@ -295,7 +319,13 @@ export function guidance(pos){
  if(label==='Chart room'||label==='Pilot’s room')return 'Return forward through the doorway to the wheelhouse'
  if(label.startsWith('Crew stair'))return pos.level==='w'?'Cross to starboard to climb · exit port to E passage':'Climb from port · descend from starboard · walk around the aft rail to change sides'
  if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
+ if(label.includes('cabin alley'))return 'Forward and after Grand Staircases at either end'
+ if(pos.level==='d'&&s>=59.75&&s<107.44)return 'Forward to the Grand · pass either side of the uptake'
+ if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'
  if(label.includes(' Grand · ')){
+   if(pos.level==='B'&&s>120)return 'Starboard opening aft to restaurant and café'
+   if(pos.level==='d')return 'Aft to reception and dining · side flights down to E'
+   if(pos.level==='C'&&s<60)return 'Aft via either alley to the after Grand · offices to starboard'
    if(pos.level==='T'||(pos.level==='A'&&s>120))return 'Walk alongside the opening and turn inboard to descend'
    if(pos.level==='e')return 'Centre stair up · port to working passage · starboard to accommodation alley'
    if(pos.level==='C'&&s>120)return 'Face forward and climb the broad centre stair'

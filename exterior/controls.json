@@ -107,6 +107,14 @@
     "aft":{"stations":[198.96,203.78,206.75,209.32],"doorX":3.54,"doorWidth":0.89,"width":1.2192,"room":8.8,"banks":[[0,4]]}
   },
   "lower": {"offset":6.34,"afterPair":[10.48,13.36,15.24]},
+  "passenger": {
+    "dining":[73.2984,107.436,13.34],
+    "uptake":[65.15,80.15,3.05],
+    "alley":[5.8,1.30],
+    "restaurant":[136.2,143,154.6,8.82,13.32],
+    "restaurantDoor":5.7,"cafeDoor":149.0,"gangwayDoor":56.95,
+    "saloonDoor":5.0,"officeDoor":57.1
+  },
   "grandCurves": {
     "forward":{"flare":0.88,"bow":0.28,"apron":1.46,"power":1.0},
     "after":{"flare":0.72,"bow":0.18,"apron":0.86,"power":0.63}

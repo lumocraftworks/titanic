@@ -230,6 +230,21 @@ for(const level of ['B','A','T','C','P']){
  assert(Math.abs(center-floor(q.beam/2,-50,level)-.0762)<1e-6)
 }
 console.log('All flights, both side routes and promenade connections passed')
+// Passenger walks. Cross both staircase halls as well as each fitted threshold.
+for(const side of [-1,1]){
+ const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))
+ path('C',[[0,57.1],[5.8,57.1],[5.8,134.98],[0,134.98]])
+ path('C',[[5.8,57.1],[9,57.1],[9,52],[12,52]])
+ path('d',[[.88,56.95],[9.4,56.95],[9.4,61],[5,61],[5,105],[0,105]])
+ path('d',[[9.4,56.95],[11.9,56.95],[11.9,51.5]])
+ path('d',[[.92,57.4],[.92,62],[5,62]])
+}
+roundTrip([[0,135.41,'B'],[5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B'],[11,141,'B'],[5.7,141,'B']])
+roundTrip([[5.7,149,'B'],[5.7,153,'B'],[-11,153,'B']])
+for(const [level,s,x,w,label,axis] of nav.passenger){
+ const ds=axis==='s'?.48:0,dx=axis==='x'?.48:0
+ roundTrip([[x-dx,s-ds,level],[x+dx,s+ds,level]])
+}
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

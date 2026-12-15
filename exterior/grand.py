@@ -99,11 +99,12 @@ def halls(q,routes,area,solid,box,face):
                             face('shell','deck',pts)
                         face('shell','deck',[P(x,u),P(y,v),P(y,v,-.12),P(x,u,-.12)])
             if level in ('C','d','e'):
-                box('shell','chalk',0,start,z,2*width,.105,h)
-                if level!='e':box('shell','chalk',0,end,z,2*width,.105,h)
+                if level!='C' or fore:box('shell','chalk',0,start,z,2*width,.105,h)
+                if level=='C' and not fore:box('shell','chalk',0,end,z,2*width,.105,h)
                 for sign in [-1,1]:
-                    if level!='e':solid(level,start,end,sign*width-.06,sign*width+.06,h)
+                    if level=='C' and not fore:solid(level,start,end,sign*width-.06,sign*width+.06,h)
             for s in [start,end]:
+                if (level=='C' and (s==end)==fore) or (s==end and (level=='d' or (level=='B' and not fore))):continue
                 if level!='e' or s==start:routes['obstacles'].append([level,s-.04,s+.04,-width,width])
             if level in ['T','B','A']:
                 # Side entrance. Forward B connects to the existing boarding lobby.
@@ -124,12 +125,15 @@ def halls(q,routes,area,solid,box,face):
                 # Return the side walls across both blocked boundaries. At the
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:
+                    if level=='B' and not fore and u==end:continue
                     span=q.smokeBase if not fore and level=='A' and hand<0 else width
                     n=round(span)
                     for j in range(-n,n):
                         box('shell','chalk',(j+.5)*span/n,u+hand*.044,z-.012,span/n,.096,h+.012)
                 if level=='T':
                     box('shell','deck',0,(start+end)/2,z+h,width*2+.22,end-start,.123)
+            # Panelled architraves on the three gated lifts, E through A.
+            # Keep a clear strip between the lift fronts and forward partition.
             # Lift backs and clock partition on the forward face of the turn.
             back=start+1.14 if fore and level!='T' else start
             solid(level,back,a,-w,w,h,'deck')
@@ -137,6 +141,11 @@ def halls(q,routes,area,solid,box,face):
                 for j in [-1,0,1]:
                     x=j*1.84
                     box('shell','iron',x,back-.014,z,1.46,.025,2.24)
+                    for sign in [-1,1]:
+                        box('bridge','deck',x+sign*.765,back-.05,z,.092,.105,2.36)
+                        box('bridge','buff',x+sign*.765,back-.06,z+2.17,.141,.12,.09)
+                    for t in [.1,1.01,2.12,2.29]:
+                        box('bridge','deck',x,back-.055,z+t,1.52,.072,.062)
                     for k in range(10):
                         box('bridge','buff',x+(k-4.5)*.134,back-.031,z,.021,.025,2.16)
             if level!='T' and level!='A' and bottom:
