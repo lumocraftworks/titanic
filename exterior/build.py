@@ -103,6 +103,9 @@ extra=[(u,width(u)) for u,z in q.sheer if all(abs(u-a)>.001 for a,b in widths)]
 widths=sorted(widths+extra,key=lambda pt:pt[0])
 loft_v,loft_f,stations,curve=build_form(q,widths,sheer)
 print('Hydrostatics',hydro())
+from skin import Skin,plating
+skin=Skin(batches,loft_v,loft_f,curve,sheer)
+plating(q,skin)
 def absolute(m,pts,section='shell'):
     # face() applies deck rise. These coordinates already include it.
     v,f=batches.setdefault((section,m),([],[]))
