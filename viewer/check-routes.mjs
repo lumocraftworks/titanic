@@ -260,6 +260,14 @@ const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
 const {galleryX:g,aftX:port,smokeDoor:door,readingDoor:read}=q.publicA
 publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
             [-door,132],[-door,146.7],[-5.6,146.7],[-5.6,161]])
+// Climb from B, change sides through the lounge and descend to B by the
+// other Grand. Carry the same visitor across both half landings.
+function grandApproach([a,run,width,landing],sign,turn){
+ const foot=a+run+landing+1.14,mid=a+landing/2,x=sign*(width+.86)
+ return [[0,foot,'B'],[0,mid,turn],[x,mid,'A'],[x,foot,'A']]
+}
+roundTrip([...grandApproach(q.grand.forward,1,'4'),[g,56.63,'A'],[g,93.85,'A'],
+ [port,93.85,'A'],[port,135.41,'A'],...grandApproach(q.grand.after,-1,'7').reverse()])
 publicWalk([[g,read],[-6,read],[-6,77.4]])
 publicWalk([[port,93.85],[port,108],[port,128],[port,135.61],
             [door,135.61],[door,146.7],[-door,146.7]])

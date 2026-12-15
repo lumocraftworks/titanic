@@ -113,6 +113,50 @@ def furnish(q,batches,deck,routes):
     for h,b,m in [(0,.44,'deck'),(.44,1.56,'glass'),(2,.2,'deck')]:
         d.box(m,-.73,0,h,.085,.85,b,True)
     d.rod('deck',(-.73,0,0),(-.73,0,2.23),.061,True)
+    # Ceiling panels follow the principal axes, in particular the lateral
+    # span across the aft end of the ventilating trunk. Relief only.
+    for x,s,w,l in [(-5.975,77.9,4.92,4.51),(-2.55,84.25,11.11,6.97),
+                    (0,93.23,16.61,9.62),(0,146.41,15.14,5.92)]+[
+                    (hand*x,s,w,l) for hand in [-1,1]
+                    for x,s,w,l in [(5.91,101.98,4.87,6.91),(5.41,139.79,4.43,6.31)]]:
+        d=part('Plaster',x,s)
+        for off in [0,.122]:
+            for j in [-1,1]:
+                d.box('chalk',j*(w/2-off),0,3.266,.064,l-2*off,.101,True)
+                d.box('chalk',0,j*(l/2-off),3.266,w-2*off,.064,.101,True)
+        for r in [.27,.315,.92]:
+            d.pipe('chalk',[(w*.4*r*cos(i*pi/32),l*.4*r*sin(i*pi/32),3.312) for i in range(65)],.041,True)
+        for r in [.25,.42]:
+            d.rod('chalk',(0,0,3.24+r*.13),(0,0,3.40),r,True,24)
+    for s,w in [(84.3,11.61),(91.60,17.1),(96.69,17.1),(144.62,15.74),(148.64,15.74)]:
+        d=part('Beam',-2.7 if s<fore else 0,s)
+        for z,b,h in [(3.087,.28,.061),(3.148,.21,.15),(3.298,.36,.085)]:
+            d.box('chalk',0,0,z,w,b,h,True)
+    # Port glazed screen and corresponding starboard pair. Leaves fully
+    # open against the returns, leaving both landing routes available.
+    for side in [-1,1]:
+        for hand in [-1,1]:
+            d=part('DoorLeaf',side*p['smokeDoor']+hand*.71,smoke+.43,0,hand)
+            d.box('deck',0,0,.025,.72,.072,.53,True)
+            d.box('glass',0,0,.55,.72,.030,1.56,True)
+            for u in [-.328,.328]:d.box('deck',u,0,.54,.065,.078,1.67,True)
+            for h in [.47,1.89,2.108]:d.box('deck',0,0,h,.72,.084,.087,True)
+            d.rod('buff',(.246,0,.925),(.246,.097,.925),.043,True)
+            block(side*p['smokeDoor']+hand*.71,smoke+.43,.08,.72)
+    for x,s,hand in [(0,p['hearth'],1),(1.08,fore+.14,-1),(-2.48,fore-.14,1)]:
+        d=part('Overmantel',x,s,hand)
+        d.box('chalk',0,.084,1.49,1.60,.08,1.11,True)
+        for k in [-1,1]:
+            d.box('buff',k*.818,.138,1.455,.066,.08,1.186,True)
+            d.box('buff',0,.138,2.03+k*.563,1.66,.08,.066,True)
+        if s<fore:
+            d.pipe('deck',[(.41*cos(k*pi/24),.17,2.03+.475*sin(k*pi/24)) for k in range(49)],.032,True)
+    # Shallow bar counter and back fittings at the starboard dead end.
+    d=part('Bar',4.25,109.77)
+    for z in [1.12,1.51,1.90,2.29]:d.box('deck',0,.08,z,1.98,.213,.062,True)
+    d.box('deck',0,.44,0,1.98,.29,1.018,True)
+    d.box('deck',0,.44,1.018,2.08,.54,.074,True)
+    block(4.25,109.33,2.08,.54)
     seating(part,block,p,routes)
 
 def seating(part,block,p,routes):
@@ -166,12 +210,12 @@ def seating(part,block,p,routes):
     for sign in [-1,1]:
         desk(-6+sign*1.97,77.39,-sign*pi/2,rise)
     table(-6,76.17,[-pi/2,pi/2],h=rise)
-    table(-7,85.49,diag)
+    table(-7,85.58,diag)
     table(.51,85.33,four)
     chair(-5.10,87.52,0,1.71)
     chair(1.28,81.06,pi,1.83)
     chair(-2.02,81.06,pi,1.78)
-    desk(-8.05,83.79,pi/2)
+    desk(-8.05,83.71,pi/2)
     # Paired window groups with transverse settees and the after alcoves.
     for hand in [-1,1]:
         for s in [93.46,100.04]:
@@ -196,7 +240,7 @@ def seating(part,block,p,routes):
     table(0,95.67,four)
     table(0,145.51,oval=True)
     # Slender flanged posts on either side of the principal ceiling panels.
-    for s,x in [(84.3,-2.38),(91.60,3.16),(96.69,5.15),(144.62,3.23),(148.64,-3.55)]:
+    for s,x in [(84.3,-2.38),(91.60,2.93),(96.69,5.15),(144.62,3.23),(148.64,-3.55)]:
         for X in ([x] if s==84.3 else [-abs(x),abs(x)]):
             d=item('Column',X,s,.297,.297)
             for z,H,r in [(0,.20,.148),(.20,.264,.119),(.264,3.05,.078),(3.05,3.13,.111),(3.13,3.225,.141),(3.225,3.39,.179)]:

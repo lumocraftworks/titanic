@@ -112,7 +112,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for a,b,r,h in [(62,80.4,3.3,2.9),
                     (99.7,front,3.15,2.9),(119,130,6.1,2.84),
                     (136.2,150.85,3.1,2.89)]:
-        solid('T',a,b,-r,r,h)
+        # The ventilator trunk above the smoking room sits on its raised
+        # roof. Starting at Boat Deck leaves a box hanging over the hearth.
+        offset=Z['S']-Z['T'] if a==q.smoking[0] else 0
+        solid('T',a,b,-r,r,h-offset,offset=offset)
         box('shell','deck',0,(a+b)/2,5.6388+h,2*r+.2,b-a,.12)
     # Limit inspection to the fore roof, inboard of collapsibles A and B.
     # The centre passage begins on the wheelhouse roof behind its forward lip.

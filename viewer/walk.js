@@ -79,7 +79,7 @@ export const views=[
  ['Forward Grand · public rooms',4.12,-58.23,aft,-.08,'A'],
  ['Reading and writing room',2.64,-82.35,-1.88,-.09,'A'],
  ['Raised reading recess',-6,-78.3,2.7,-.07,'A'],
- ['Lounge · library end',4.12,-90.1,3.69,-.09,'A'],
+ ['Lounge · library end',4.12,-93.85,3.81,-.09,'A'],
  ['Lounge · fireplace',-4.07,-98.75,.61,-.10,'A'],
  ['Port gallery · after Grand',-4.07,-121.3,aft,-.08,'A'],
  ['After Grand · smoking room approach',-4.24,-134.83,aft,-.08,'A'],

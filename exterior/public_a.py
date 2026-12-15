@@ -1,5 +1,5 @@
 """A Deck public rooms. Dimensions in ship coordinates. See study 20."""
-from math import pi,sin,cos,ceil,hypot
+from math import pi,sin,cos
 from service_stair import limits
 from skin import zone
 from fittings import Parts
@@ -15,6 +15,13 @@ def rooms(q,routes,solid,box,face):
     x=p['aftX']
     low=q.levels['T']-z-.115
     high=q.levels['R']-z-.07
+    # Keep ceiling liners close to the roof soffit. The two galleries
+    # stop before the service stair opening.
+    for a,b,l,r in q.lounge+[(smoke,end,-q.smokeBase,q.smokeBase)]:
+        box('shell','chalk',(l+r)/2,(a+b)/2,z+high-.061,r-l,b-a,.046)
+    for a,b,l,r in [(start,step,3.15,6.8),(step,fore,3.15,5.05),
+                    (aft,110,-5.35,-3.15),(aft,110,3.15,5.35),(120,hall,-7.2,-3.15)]:
+        box('shell','chalk',(l+r)/2,(a+b)/2,z+low-.085,r-l,b-a,.055)
     routes['publicA']=[]
     # Station or transverse coordinate, limits along wall, clear openings.
     def wall(at,l,r,doors=(),side=False,H=low,mat='chalk'):
@@ -104,7 +111,7 @@ def rooms(q,routes,solid,box,face):
     wall(hall,-9.05,9.05,[(x,1.49,'After Grand gallery')])
     # Two independent plate-glass doorways to the U-shaped smoking room.
     wall(smoke,-q.smokeBase,q.smokeBase,[(sign*p['smokeDoor'],1.49,'Smoking room '+name)
-            for sign,name in [(-1,'port'),(1,'starboard')]])
+            for sign,name in [(-1,'port'),(1,'starboard')]],H=high)
     solid('A',smoke+.052,p['ventEnd'],-2.89,2.89,high,'deck')
     for hand in [-1,1]:
         bays(hand,q.smokeBase,smoke,end,q.smokeBays)
