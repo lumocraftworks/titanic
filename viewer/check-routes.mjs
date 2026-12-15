@@ -3,6 +3,16 @@ import {clear,move,nav,ladder,floor,views,p,q} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[]
+// Outer caps project 12 cm into the lane. Check the collision limit on
+// both sides in addition to the continuous walks just inside it.
+for(const i of nav.divided){
+ const [,,turn,,,s]=nav.stairs[i]
+ for(const sign of [-1,1]){
+   assert(!clear(sign*1.04,-s-.025,i))
+   assert(!clear(sign*1.04,-s+.025,turn))
+   assert(!clear(0,-s-.5,i))
+ }
+}
 roundTrip([[5.1829,-5.46,'E'],[3.91,-5.46,'E'],[3.91,-1.41,'E'],[5.1829,-1.41,'E'],
  [5.1829,-5.46,'f'],[3.91,-5.46,'f'],[3.91,-1.41,'f'],[5.1829,-1.41,'f'],[5.1829,-5.46,'g']])
 roundTrip([[-5.7029,14.32,'f'],[-5.7029,9.55,'E'],[-4.43,9.55,'E'],[-4.43,14.32,'E'],
@@ -23,12 +33,14 @@ for(const aft of [false,true]){
 }
 for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
  const fore=name==='forward', levels=fore?['e','d','C','B','A','T']:['C','B','A'], turns=fore?'12345':'67'
- const b=a+landing+run,m=a+landing/2,walk=b+.72
+ const b=a+landing+run,m=a+landing/2,walk=b+1.14
  for(const side of [-1,1]){
    const x=side*(w+.86),path=[[0,walk,levels[0]]]
    for(let i=0;i<turns.length;i++){
      const hi=levels[i+1]
-     path.push([0,m,turns[i]],[x,m,hi],[x,walk,hi])
+     const lane=fore&&[1,4].includes(i)?side*.79:0
+     if(lane)path.push([lane,walk,levels[i]])
+     path.push([lane,m,turns[i]],[x,m,hi],[x,walk,hi])
      if(i+1<turns.length)path.push([0,walk,hi])
    }
    const door=fore?58.23:132,top=levels.at(-1)
@@ -82,7 +94,8 @@ for(const side of [-1,1]){
 }
 roundTrip([[-4.12,6.22,'U'],[4.12,6.22,'U'],[4.12,-1,'U'],[5.1829,-1,'U'],[5.1829,-5.46,'E']])
 roundTrip([[-3.54,196,'C'],[-3.54,202,'C'],[3.54,202,'C'],[3.54,196,'C']])
-for(const [name,lo,hi,center,u,v,width,cross] of nav.stairs)for(const offset of [0,-.12,.12]){
+for(const [idx,[name,lo,hi,center,u,v,width,cross]] of nav.stairs.entries())
+for(const offset of (nav.divided.includes(idx)?[-1,-.8,.8,1]:[0,-.12,.12])){
  const x=center+offset
  const d=Math.sign(v-u)*.32
  const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,u-d,lo],[x,v+d,hi]]

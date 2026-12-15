@@ -43,15 +43,16 @@ export const views=[
  ['D Deck · forward to E',5.1829,1,0,-.29,'U'],
  ['B Deck · port boarding entrance',-11.47,-57.7,aft,-.07,'B'],
  ['B Deck · starboard boarding entrance',11.47,-57.7,aft,-.07,'B'],
- ['Forward Grand · A Deck',0,-57.63,0,.16,'A'],
- ['Forward Grand · Boat Deck',1.6,-58.52,-.19,-.25,'T'],
- ['After Grand · A Deck',0,-135.65,0,-.19,'A'],
+ ['Forward Grand · A Deck',-.79,-58.16,0,.14,'A'],
+ ['Forward Grand · Boat Deck',2.27,-59.13,-.36,-.28,'T'],
+ ['After Grand · A Deck',-1.86,-135.78,.51,-.53,'A'],
  ['Forward Grand · E Deck',0,-58.7,0,.06,'e'],
  ['Working passage · port',-5.78,-17,aft,-.04,'E'],
  ['Library · down to D',-1.85,-164.1,0,-.24,'C'],
- ['Forward · F to G',5.1829,1.37,0,-.27,'f']
+ ['Forward · F to G',5.1829,1.37,0,-.27,'f'],
+ ['Forward Grand · D Deck lamps',-.92,-58.93,0,.066,'d']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -62,11 +63,41 @@ function interp(rows,t){
 }
 export function sheer(s){return interp(q.sheer,clamp(s,-38.1,q.widths.at(-1)[0]))}
 const stairLane=x=>Math.abs(Math.abs(x)-o)<w/2
+// A flared flight has a curved first riser. Invert the same parameterisation
+// used to generate the steps, so the eye follows them even off centre.
+const fans=nav.stairs.map(([name,,,,,,width,axis])=>
+ !axis&&name.startsWith('Grand ')?{...q.grandCurves[name.split(' ')[1]],r:width/2}:null)
+function flight(i,x,s){
+ const [,,,,u,v,,axis]=nav.stairs[i],fan=fans[i]
+ if(!fan)return ((axis?x:s)-u)/(v-u)
+ let t=(s-u)/(v-u)
+ for(let k=0;k<4;k++){
+   const f=x/(fan.r+fan.flare*(1-clamp(t,0,1))**1.55)
+   const edge=u+fan.bow*Math.max(0,1-f*f)
+   t=(s-edge)/(v-edge)
+ }
+ return t
+}
+function span(i,t){
+ const fan=fans[i]
+ return fan?fan.r+fan.flare*(1-clamp(t,0,1))**1.55:nav.stairs[i][6]/2
+}
+function inWell(x,s,row){
+ const arc=row[5]
+ if(!arc)return inside(x,s,row,-.00001)
+ const X=Math.abs(x)
+ if(s<=row[1]||X>=row[4]||s>row[2]+pad)return false
+ if(X<arc[0][0])return s<row[2]
+ const i=arc.findIndex(([u])=>u>=X)
+ if(i<=0)return s<row[2]+pad
+ const [u,v]=arc[i-1],[U,V]=arc[i]
+ return s<v+(V-v)*(X-u)/(U-u)+pad
+}
 export function floor(x,y,level='W'){
  const s=-y,base=sheer(s)-q.camber*(2*x/q.beam)**2
  if(typeof level==='number'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
-   const fraction=clamp(((cross?x:s)-u)/(end-u),0,1)
+   const fraction=clamp(flight(level,x,s),0,1)
    const h=(1-fraction)*q.levels[lo]+fraction*q.levels[hi]
    return base+h
  }
@@ -132,20 +163,41 @@ function usable(x,s,level){
    if(level==='C'&&nav.returns.some(([side,a,b,l,r])=>s>=a&&s<=b&&side*x>=3&&side*x<l+(r-l)*(s-a)/(b-a)+pad))return false
    if(level==='A'&&s>165.4&&Math.abs(x)>10.5)return false
  }
- if(nav.wells.some(row=>row[0]===level&&inside(x,s,row,-.00001)))return false
+ if(['1','2','3','4','5','6','7'].includes(level)){
+   const [a,,,len,r]=q.grand[level<'6'?'forward':'after']
+   if(Math.hypot(Math.abs(x)-r,s-a-len)<pad+q.newelRadius)return false
+ }
+ // Timber standards flank each well on the upper storeys.
+ if(nav.wells.some(row=>{
+   if(row[0]!==level||!row[5])return false
+   const [a,run,w,len]=q.grand[row[1]<100?'forward':'after']
+   return Math.abs(Math.abs(x)-w-.19)<pad+.18&&Math.abs(s-a-len-run)<pad+.18
+ }))return false
+ if(nav.wells.some(row=>row[0]===level&&inWell(x,s,row)))return false
  return !nav.obstacles.some(row=>row[0]===level&&inside(x,s,row,pad))
 }
 export function clear(x,y,level='W'){
  const s=-y
  if(typeof level==='number'){
    const [,,,X,a,b,width,cross]=nav.stairs[level]
-   const along=cross?x:s
-   return Math.abs((cross?s:x)-X)<=width/2-pad&&along>=Math.min(a,b)&&along<=Math.max(a,b)
+   const t=flight(level,x,s)
+   if(fans[level]){
+     const cap=q.newelRadius
+     if(Math.hypot(Math.abs(x)-fans[level].r,s-b)<pad+cap)return false
+     if(Math.hypot(Math.abs(x)-span(level,0),s-a)<pad+cap)return false
+     if(Math.abs(x)>span(level,t)-pad-.055)return false
+   }
+   if(nav.divided.includes(level)){
+     const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
+     if(Math.abs(x)<pad+radius)return false
+   }
+   return Math.abs((cross?s:x)-X)<=span(level,t)-pad&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
- return !nav.stairs.some(([,lo,hi,X,u,v,width,cross])=>{
-   const along=cross?x:s
-   return (level===lo||level===hi)&&Math.abs((cross?s:x)-X)<width/2+.055&&along>Math.min(u,v)&&along<Math.max(u,v)
+ return !nav.stairs.some(([,lo,hi,X,u,v,width,cross],i)=>{
+   if(level!==lo&&level!==hi)return false
+   const t=flight(i,x,s)
+   return Math.abs((cross?s:x)-X)<span(i,t)+.055&&t>0&&t<1
  })
 }
 function step(pos,x,s){
@@ -155,12 +207,17 @@ function step(pos,x,s){
  if(level==='L'&&s>=0&&foreDoor(x))next='W'
  if(typeof level==='number'){
    const [,lo,hi,,u,v,,cross]=nav.stairs[level]
-   const t=((cross?x:s)-u)/(v-u)
+   const t=flight(level,x,s)
    if(t<=0)next=lo
    if(t>=1)next=hi
  }else{
    for(const [i,[,lo,hi,X,u,v,width,cross]] of nav.stairs.entries()){
-     if(Math.abs((cross?s:x)-X)>width/2-pad||!([lo,hi].includes(level)))continue
+     if(![lo,hi].includes(level)||Math.abs((cross?s:x)-X)>span(i,level===lo?0:1)-pad)continue
+     if(fans[i]){
+       const from=flight(i,pos.x,-pos.y),to=flight(i,x,s)
+       if(level===lo?from<=0&&to>0:from>=1&&to<1){next=i;break}
+       continue
+     }
      const [a,b]=level===lo?[u,v]:[v,u]
      const current=cross?pos.x:-pos.y,along=cross?x:s
      if((current-a)*(b-a)<=0&&(along-a)*(b-a)>0){next=i;break}

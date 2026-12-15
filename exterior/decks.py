@@ -50,14 +50,14 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         for x in [1.6,5.45,8.62]:
             for s in [218.05,219.24]:solid('P',s-.07,s+.07,sign*x-.07,sign*x+.07,2.35,'iron','stern')
     from grand import halls
-    halls(q,routes,area,solid,box)
+    halls(q,routes,area,solid,box,face)
     from lower import second,passage
     second(q,routes,area,solid,box)
     passage(q,routes,area,solid,box)
     # Remove matching openings from each slab. Do not leave hidden floors across stairs.
     def deck(level,a,b,l,r):
         area(level,a,b,l,r)
-        holes=[(u,v,x,y) for lev,u,v,x,y in routes['wells'] if lev==level]
+        holes=[(u,v,x,y) for lev,u,v,x,y,*_ in routes['wells'] if lev==level]
         for _,_,top,x,u,v,w,*axis in routes['stairs']:
             if top!=level:continue
             start,end=sorted([u,v])
@@ -212,6 +212,10 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             if axis:box('shell',mat,s,c,z,depth,width,h)
             else:box('shell',mat,c,s,z,width,depth,h)
         n=math.ceil((Z[hi]-Z[lo])/q.maxRiser)
+        if name.startswith('Grand ') and not axis:
+            from grand import treads
+            treads(q,face,name.split()[1],lo,hi,u,v,w,n)
+            continue
         for i in range(n):
             z=Z[lo]+(Z[hi]-Z[lo])*(i+1)/n
             if name.startswith('Grand'):

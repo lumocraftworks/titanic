@@ -32,9 +32,14 @@ def structure(q,batches,deck,nav,fore):
         def point(c,t,z):
             a=u+(v-u)*t
             X,S=(a,c) if axis else (c,a)
+            if not axis and name.startswith('Grand '):
+                from grand import fan
+                X,S=fan(q.grandCurves[name.split()[1]],w,u,v,t,c*2/w)
             return X,-S,deck(X,S,lo)+z
         if name.startswith('Grand'):
-            from grand import balustrade
+            from grand import balustrade,divider
+            if num in nav['divided']:
+                divider(batches,lo,point,rise,n)
             balustrade(d,point,x,w,rise,n,stock['railHeight'],q.newelRadius)
             continue
         for i in range(n):

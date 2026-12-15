@@ -31,10 +31,10 @@ const [a,run,,len]=q.grand.forward
 const b=a+len+run
 const width=[1,-1].map(side=>{
  const axis=new Vector3(side,0,0)
- const eye=new Vector3(0,floor(0,-b,'A')+1.093,b)
- return new Raycaster(eye,axis,0,2).intersectObjects(rails)[0].distance
+ const eye=new Vector3(side*.45,floor(0,-b,'A')+1.093,b)
+ return new Raycaster(eye,axis,0,3).intersectObjects(rails)[0].distance+.45
 }).reduce((x,y)=>x+y)
-assert(width>=8*.3048&&width<=2*q.grand.forward[4],'Check newel clearance '+width)
+assert(width>=8*.3048&&Math.abs(width-2*(q.grand.forward[4]+q.grandCurves.forward.flare-q.newelRadius))<.01,'Check newel clearance '+width)
 console.log('A Deck central flight between lower caps',width.toFixed(3),'m')
 for(const part of ['Caulking','Face','Housing','Chairs']){
  assert([...names].some(([n,file])=>n.includes('.Detail.'+part+'.')&&file==='fine-amidships'),part)

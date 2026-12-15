@@ -9,7 +9,42 @@ def wells(q):
         a,run,width,landing,half=data
         yield key,a,a+landing,a+landing+run,width,half
 
-def halls(q,routes,area,solid,box):
+def fan(curve,w,u,v,t,f):
+    # t runs up the flight, f goes from port (-1) to starboard (+1).
+    return (f*(w/2+curve['flare']*(1-t)**1.55),
+            u+(v-u)*t+curve['bow']*(1-t)*(1-f*f))
+
+def treads(q,face,key,lo,hi,u,v,w,n):
+    z=q.levels[lo]
+    rise=(q.levels[hi]-z)/n
+    def point(i,j,h):
+        return (*fan(q.grandCurves[key],w,u,v,i/n,j/10),z+h)
+    for i in range(n):
+        h=(i+1)*rise
+        for j in range(-10,10):
+            a,b,c,d=[point(k,l,h) for k,l in [(i,j),(i,j+1),(i+1,j+1),(i+1,j)]]
+            face('shell','deck',[a,b,c,d])
+            face('shell','deck',[b,a,point(i,j,h-rise),point(i,j+1,h-rise)])
+            face('shell','deck',[point(k,l,k*rise-.092) for k,l in
+                  [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]])
+        for j in [-10,10]:
+            face('shell','deck',[point(i,j,h),point(i+1,j,h),
+                point(i+1,j,h-.092),point(i,j,h-rise-.092)])
+
+def outline(q,key,m,b,w,r,top):
+    curve=q.grandCurves[key]
+    # Half of the guard in plan, running out from the mouth to the side.
+    mouth=0 if top else r+curve['flare']
+    end=b+curve['apron'] if top else b
+    corner=b-(.48 if top else .44)
+    p=curve['power'] if top else 1
+    arc=[]
+    for i in range(25):
+        t=i*pi/48
+        arc.append((mouth+(w-mouth)*sin(t)**p,corner+(end-corner)*cos(t)**p))
+    return arc
+
+def halls(q,routes,area,solid,box,face):
     Z=q.levels
     routes.setdefault('wells',[])
     for key,a,m,b,w,r in wells(q):
@@ -24,6 +59,12 @@ def halls(q,routes,area,solid,box):
             assert abs(mid-Z[turn])<.0001
             area(turn,a+.21,m,-r,r)
             box('shell','deck',0,(a+m)/2,mid-.106,2*r,m-a,.106)
+            if fore and low in ('A','d'):
+                routes.setdefault('divided',[]).append(len(routes['stairs']))
+                endpost=b+q.grandCurves[key]['bow']
+                envelope=.53 if low=='d' else .15
+                routes['obstacles'].extend([[low,endpost-envelope,endpost+envelope,-envelope,envelope],
+                                            [turn,m-.095,m+.095,-.095,.095]])
             routes['stairs'].append(['Grand '+key,low,turn,0,b,m,2*r])
             for side in [-1,1]:
                 routes['stairs'].append(['Grand return',turn,high,(a+m)/2,side*r,side*w,m-a,'x'])
@@ -45,19 +86,18 @@ def halls(q,routes,area,solid,box):
                     slab(-width,width,b,end)
                     for sign in [-1,1]:slab(*sorted([sign*w,sign*width]),a,b)
             if not bottom:
-                routes['wells'].append([level,a,b,-w,w])
-                # U-shaped guard stops at the upper mouths. The approach to
-                # the centre flight stays clear on every intermediate storey.
-                for side in [-1,1]:
-                    runs=[(side*w,m,b)]
-                    for x,u,v in runs:
-                        for H in [.12,.924]:box('shell','deck',x,(u+v)/2,z+H,.092,v-u,.075)
-                        for i in range(9):
-                            box('shell','iron',x,u+(v-u)*i/8,z,.032,.032,.944)
-                    l,t=sorted([side*w,side*(0 if top else r)])
-                    for H in [.12,.924]:box('shell','deck',(l+t)/2,b,z+H,t-l,.087,.076)
-                    for i in range(8):
-                        box('shell','iron',l+(t-l)*i/7,b,z,.034,.034,.942)
+                arc=outline(q,key,m,b,w,r,top)
+                stop=arc[0][1]
+                routes['wells'].append([level,a,stop,-w,w,arc])
+                # Lay back the two corner spandrels inside the rectangular cut.
+                for sign in [-1,1]:
+                    for (x,u),(y,v) in zip(arc,arc[1:]):
+                        def P(t,s,h=0):return (sign*t,s,z+h)
+                        for dz in [0,-.12]:
+                            pts=[P(x,u,dz),P(y,v,dz),P(y,stop,dz)]
+                            if u<stop:pts.append(P(x,stop,dz))
+                            face('shell','deck',pts)
+                        face('shell','deck',[P(x,u),P(y,v),P(y,v,-.12),P(x,u,-.12)])
             if level in ('C','d','e'):
                 box('shell','chalk',0,start,z,2*width,.105,h)
                 if level!='e':box('shell','chalk',0,end,z,2*width,.105,h)
@@ -105,12 +145,12 @@ def halls(q,routes,area,solid,box):
 def balustrade(d,point,x,w,rise,n,grip,cap):
     for i in range(n):
         h=rise*(i+1)/n
-        d.rod('deck',point(x-w/2,i/n,h),point(x+w/2,i/n,h),.023,True)
+        d.pipe('deck',[point(x+w*j/20,i/n,h) for j in range(-10,11)],.023,True,6)
     for sign in [-1,1]:
         c=x+sign*w/2
         def p(t,z):return point(c,t,t*rise+z)
-        d.rod('deck',p(0,grip+.036),p(1,grip+.036),.055,True)
-        d.rod('iron',p(0,.22),p(1,.22),.018,True)
+        d.pipe('deck',[p(k/n,grip+.036) for k in range(n+1)],.055,True)
+        d.pipe('iron',[p(k/n,.22) for k in range(n+1)],.018,True)
         for t in [0,1]:
             for l,h,r in [(0,.25,.098),(.25,.84,.076),(.84,1.07,.092),(1.07,1.12,cap),(1.12,1.18,.065)]:
                 d.rod('deck',p(t,l),p(t,h),r,True,8)
@@ -167,16 +207,30 @@ def finish(q,batches,deck):
                 for l,u,width in [(0,.17,.36),(.17,.73,.29),(.73,.81,.33),(.81,h-.24,.238),
                                   (h-.24,h-.12,.288),(h-.12,h,.368)]:
                     d.box('deck',X,-b,z+l,width,width,u-l,True)
-                for X,S,U,V,n in [(x,m,x,b,8),(side*(0 if level==top else r),b,x,b,7)]:
-                    def point(t,z):
-                        c,s=X+t*(U-X),S+t*(V-S)
-                        return c,-s,deck(c,s,level)+z
-                    for k in range(n):
-                        d.pipe('iron',[point((k+.5+.48*cos(j*pi/6))/n,.55+.33*sin(j*pi/6)) for j in range(13)],.013,True,5)
-                        d.rod('buff',point(k/n,.48),point(k/n,.61),.036,True,6)
-                    for t in [0,1]:
-                        d.rod('deck',point(t,0),point(t,1.04),.092,True)
-                        d.rod('deck',point(t,1),point(t,1.08),q.newelRadius,True)
+                arc=outline(q,key,m,b,w,r,level==top)
+                path=arc+[(w,arc[-1][1]+(m-arc[-1][1])*i/12) for i in range(1,13)]
+                def at(i,z):
+                    X,S=path[i]
+                    return side*X,-S,deck(X,S,level)+z
+                for h,R in [(.139,.043),(.951,.054)]:
+                    d.pipe('deck',[at(i,h) for i in range(len(path))],R)
+                # Place the scroll panels by chord length to avoid bunching at corners.
+                dist=[0]
+                for (X,S),(U,V) in zip(path,path[1:]):
+                    dist.append(dist[-1]+((U-X)**2+(V-S)**2)**.5)
+                def point(t,z):
+                    delta=t*dist[-1]
+                    i=next((i for i in range(1,len(path)) if dist[i]>=delta),len(path)-1)
+                    f=(delta-dist[i-1])/(dist[i]-dist[i-1])
+                    return tuple(l+(u-l)*f for l,u in zip(at(i-1,z),at(i,z)))
+                n=round(dist[-1]/.327)
+                for k in range(n):
+                    d.rod('iron',point(k/n,.125),point(k/n,.956),.018)
+                    d.pipe('iron',[point((k+.5+.48*cos(j*pi/6))/n,.55+.33*sin(j*pi/6)) for j in range(13)],.013,True,5)
+                    d.rod('buff',point(k/n,.48),point(k/n,.61),.036,True,6)
+                for t in ([1] if level==top else [0,1]):
+                    d.rod('deck',point(t,0),point(t,1.04),.092,True)
+                    d.rod('deck',point(t,1),point(t,1.08),q.newelRadius,True)
         for turn in ('12345' if fore else '67'):
             d=Parts(batches,'Grand.Panels.'+turn,zone(a),(0,a,deck(0,a,turn)),(-1,0))
             for j in range(-4,5):
@@ -207,3 +261,48 @@ def finish(q,batches,deck):
                 d.rod('iron',(.305*sin(t),.20,1.56+.305*cos(t)),(.351*sin(t),.20,1.56+.351*cos(t)),.012,True)
             for x,z in [(.255,.144),(-.15,.104)]:
                 d.rod('iron',(0,.216,1.56),(x,.216,1.56+z),.016,True)
+
+def divider(batches,level,point,rise,n):
+    """Central newel and lamp studies. All profiles are physical mesh."""
+    d=Parts(batches,'Grand.Centre.'+level,'bridge',(0,0,0))
+    def p(t,h):return point(0,t,rise*t+h)
+    for h,r,m in [(.23,.023,'iron'),(.99,.052,'deck')]:
+        d.pipe(m,[p(k/n,h) for k in range(n+1)],r)
+    for k in range(n):
+        t=k/n
+        d.rod('iron',p(t,.17),p(t,.99),.022)
+        d.rod('buff',p(t,.514),p(t,.62),.041,True)
+        d.pipe('iron',[p(t+(.5+.471*cos(i*pi/8))/n,.59+.312*sin(i*pi/8)) for i in range(17)],.014,True,6)
+    d.rod('deck',p(1,0),p(1,1.12),.09)
+    x,y,z=p(0,0)
+    f=Parts(batches,'Grand.Lamp.'+level,'bridge',(x,-y,z))
+    def turn(m,X,Y,rows):
+        f.sweep(m,[[(X+r*cos(i*pi/8),Y+r*sin(i*pi/8),h) for i in range(16)] for h,r in rows],True)
+    turn('deck',0,0,[(0,.143),(.27,.143),(.315,.117),(.79,.117),(.833,.143),
+                     (.88,.124),(.98,.124),(1.02,.158),(1.09,.158)])
+    turn('buff',0,0,[(1.09,.13),(1.14,.118),(1.155,.098)])
+    if level=='d':
+        turn('buff',0,0,[(1.15,.096),(1.29,.061),(1.34,.09),(1.49,.048),(2.08,.027)])
+        for n,r,H in [(12,.47,1.92),(8,.285,2.095),(1,0,2.27)]:
+            for k in range(n):
+                a=k*2*pi/n
+                X,Y=r*cos(a),r*sin(a)
+                if r:
+                    f.pipe('buff',[(0,0,H-.32),(.48*X,.48*Y,H-.35),(.85*X,.85*Y,H-.29),
+                                   (X,Y,H-.18),(X,Y,H-.14)],.014,True)
+                turn('buff',X,Y,[(H-.19,.023),(H-.145,.052),(H-.13,.028)])
+                turn('chalk',X,Y,[(H-.13,.015),(H,.015),(H+.046,.023),(H+.08,.004)])
+        return
+    # Small draped torchbearer massing. The casting is not a measured replica.
+    turn('buff',0,0,[(1.15,.093),(1.174,.109),(1.202,.085)])
+    for j in [-1,1]:
+        f.pipe('buff',[(j*.047,0,1.18),(j*.062,-j*.048,1.305),(j*.041,0,1.416)],.032,True)
+        f.rod('buff',(j*.047,0,1.195),(j*.052,-.069,1.195),.024,True)
+        f.sweep('buff',[[(j*(u+.049*cos(i*pi/5)),v+.021*sin(i*pi/5),h) for i in range(10)]
+              for u,v,h in [(.058,.02,1.47),(.119,.073,1.57),(.148,.114,1.649)]],True)
+    turn('buff',0,0,[(1.314,.095),(1.417,.083),(1.471,.061),(1.555,.089),(1.595,.041),
+                     (1.611,.037),(1.655,.079),(1.727,.076),(1.763,.027)])
+    f.pipe('buff',[(-.072,0,1.553),(-.133,-.022,1.472),(-.157,-.086,1.397)],.024,True)
+    f.pipe('buff',[(.072,0,1.553),(.145,-.04,1.655),(.151,-.082,1.799)],.026,True)
+    turn('buff',.151,-.082,[(1.74,.016),(1.866,.018),(1.908,.057)])
+    turn('chalk',.151,-.082,[(1.908,.051),(1.981,.067),(2.048,.015)])

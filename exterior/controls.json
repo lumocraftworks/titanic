@@ -99,6 +99,10 @@
     "aft":{"stations":[198.96,203.78,206.75,209.32],"doorX":3.54,"doorWidth":0.89,"width":1.2192,"room":8.8,"banks":[[0,4]]}
   },
   "lower": {"offset":6.34,"afterPair":[10.48,13.36,15.24]},
+  "grandCurves": {
+    "forward":{"flare":0.88,"bow":0.28,"apron":1.46,"power":1.0},
+    "after":{"flare":0.72,"bow":0.18,"apron":0.86,"power":0.63}
+  },
   "newelRadius": 0.12,
   "grand": {"forward":[50.4,3.14,3.05,1.95,1.35],"after":[130,2.62,2.58,1.65,1.07]},
   "passage": {"width":2.5908,"centre":-5.78,"outer":-8.54,"turns":[122.5,146.8],"end":164.8},

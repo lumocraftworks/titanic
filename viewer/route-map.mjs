@@ -21,7 +21,7 @@ export function drawRoutes(traces){
  const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 ${footer+90}" width="1700" height="${footer+90}">
  <style>text{font-family:system-ui,sans-serif;fill:#16334b} .h{font-size:20px;font-weight:600} .b{font-size:15px} .n{font-size:12px;fill:white;font-weight:700;text-anchor:middle}</style>
  <rect width="100%" height="100%" fill="#f7f5ee"/>
- <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 13</text>
+ <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 14</text>
  <text class="b" x="55" y="86">Bow to left   ·   Port above   ·   Stations in metres aft of forecastle break   ·   0.5 m grid samples   ·   Inspection access includes crew routes</text>
  <text class="b" x="55" y="114">Pale blue  Open in movement model      Green  Round trips including bow to stern      Orange  Flights and ladders      Blank  Outside walk area or obstructed</text>`]
  const X=s=>Math.round((s+38.1)*5.68+65)
@@ -73,5 +73,5 @@ export function drawRoutes(traces){
  })
  svg.push(`<text class="b" x="55" y="${footer}">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V/d/j D Deck · E/N/e/k E Deck</text>`,
  `<text class="b" x="55" y="${footer+28}">f/h/l F Deck · g/i/n G Deck · 1–7 and o–r half landings. Overlapping paths share panels. Follow the numbered connections to change levels. The map includes crew routes and open gates for inspection.</text></svg>`)
- writeFileSync('docs/views/routes13.svg',svg.join('\n'))
+ writeFileSync('docs/views/routes14.svg',svg.join('\n'))
 }
