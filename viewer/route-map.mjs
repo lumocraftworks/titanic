@@ -5,14 +5,15 @@ import {clear,nav,p,q} from './walk.js'
 export function drawRoutes(traces){
  const panels=[
    ['WL','Forecastle and forward well',-38.1,15.24],
-   ['BHJK','B Deck and second-class stair turns',15.24,183.3],
+   ['BHJK','B Deck · private walks and second-class stair turns',15.24,183.3],
    ['A','A Deck · promenade',19,187.16],
    ['T','Boat Deck · bridge and officers’ walk',19.8,169.6],
    ['FRSQ','Officers’ roof, raised roofs and compass platform',23,165],
-   ['UVEN','D promenades and E landings',-7,210],
+   ['UV','D Deck · covered promenade and after entrance',-7,210],
+   ['EN','E Deck · landings only',-7,210],
    ['CPDMI','Covered C walks, after well, poop and docking bridge',157,231],
  ]
- const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 2100" width="1700" height="2100">
+ const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 2310" width="1700" height="2310">
  <style>text{font-family:system-ui,sans-serif;fill:#16334b} .h{font-size:20px;font-weight:600} .b{font-size:15px} .n{font-size:12px;fill:white;font-weight:700;text-anchor:middle}</style>
  <rect width="100%" height="100%" fill="#f7f5ee"/>
  <text x="54" y="55" font-size="31" font-weight="700">Titanic   /   Exterior access study 12</text>
@@ -60,12 +61,12 @@ export function drawRoutes(traces){
      svg.push(`<path stroke="#ad4b14" d="M${X(s)} ${Y(x)}H${cx}"/><circle cx="${cx}" cy="${cy}" r="10.5" fill="#ad4b14"/><text class="n" x="${cx}" y="${cy+4}">${k+1}</text>`)
    })
  }
- svg.push('<text class="h" x="55" y="1611">Connections   /   S starboard, P port, CL centreline</text>')
+ svg.push('<text class="h" x="55" y="1818">Connections   /   S starboard, P port, CL centreline</text>')
  stairs.forEach(([name,l,h,s,x],i)=>{
    const side=Math.abs(x)<.01?'CL':x>0?'S':'P'
-   svg.push(`<text class="b" x="${55+410*Math.floor(i/14)}" y="${1646+26*(i%14)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
+   svg.push(`<text class="b" x="${55+410*Math.floor(i/14)}" y="${1853+26*(i%14)}">${i+1}   ${name} · ${side} · ${s.toFixed(1)} m · ${l}–${h}</text>`)
  })
- svg.push('<text class="b" x="55" y="2020">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V D · E/N E</text>',
- '<text class="b" x="55" y="2050">Overlapping paths share panels. Follow the numbered connections to change levels. The map includes crew routes and open gates for inspection.</text></svg>')
+ svg.push('<text class="b" x="55" y="2227">T Boat   ·   W fore decks   ·   C after well   ·   P poop   ·   D docking bridge   ·   F/R/S roofs   ·   Q compass   ·   I/M/H/J/K turns · L forward C · U/V D Deck · E/N E Deck</text>',
+ '<text class="b" x="55" y="2257">Overlapping paths share panels. Follow the numbered connections to change levels. The map includes crew routes and open gates for inspection.</text></svg>')
  writeFileSync('docs/views/routes12.svg',svg.join('\n'))
 }

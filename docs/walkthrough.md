@@ -4,6 +4,10 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 
 | Control | Action |
 | --- | --- |
+| Shift + 1, Shift + 2 | B Deck boarding entrances on port and starboard (`?start=B1`, `?start=B2`) |
+| Semicolon | Forward D promenade, looking aft toward E stairs (`?start=%3B`) |
+| Apostrophe | D below the poop, looking aft down to E (`?start=%27`) |
+| Backquote | Starboard D, looking forward down to E (`?start=~`) |
 | [ | Forward well, facing the doorway to D Deck (`?start=%5B`) |
 | ] | Inside the poop, facing the descent to D Deck (`?start=%5D`) |
 | , | After well, approaching the starboard entrance (`?start=,`) |
@@ -28,7 +32,7 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | 0 | Whole ship. Swipe the row of views on touch devices. Choose PortBow, Rudder, Gates, ShelterC, Couplings, Chains, Treads, Ladder, Joint or Roof for [study 10](sprint10.md). Choose Departure, Screws, Recess, Controller, Oars, Aerial, Shrouds, Bands, Bearings, Wheelhouse or Chairs for [study 09](sprint09.md). Choose Wings, Shelter, Passage, Sashes, Plating, Rivets, Gangways, Coal, BowName or Liverpool for [study 08](skin.md). Choose Anchor, Mooring, Reading, Galley, Engine, Lookout, Helm or Poop for [study 07](foredeck.md). Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
 
-On touch devices use **Viewpoints** for the officers’ roof ladder, C Deck covered promenade, wheelhouse and port promenade. To approach the bridge from 6, turn toward the bow and walk to the gap behind the wing bulwark. Turn inboard, then forward around the end of the barrier. See the [route map](views/routes11.svg).
+On touch devices use **Viewpoints** for the officers’ roof ladder, C Deck covered promenade, wheelhouse and port promenade. To approach the bridge from 6, turn toward the bow and walk to the gap behind the wing bulwark. Turn inboard, then forward around the end of the barrier. See the [route map](views/routes12.svg).
 
 ## Touch controls
 
@@ -36,9 +40,15 @@ On a phone or tablet, drag the lower-left thumbstick to walk. Push farther to mo
 
 Run `node viewer/test-touch.mjs` for Chromium touch emulation or append the LAN URL to test the served build.
 
+## Private promenades and D to E
+
+Choose **Viewpoints** and either **B Deck** boarding entrance. Go through the open partition, staying between the chairs. The doors through the ship’s side remain closed. For the photo comparisons choose **Whole ship**, then **Gallery** or **Browne**. Other inspection views include **Steam**, **Cowls**, **Winch** and **Drains**.
+
+On **D promenade · aft to E**, walk straight past both hold trunks and down to E Deck. **D Deck · forward to E** and **D Deck · under poop to E** start under the upper flights. Turn back at the bottom. See [the illustrated walks](sprint12.md) and [separate D and E panels](views/routes12.svg).
+
 ## Well decks and library stair
 
-Choose **Viewpoints** then **Forward well · down to D** or **Under poop · down to D** and walk straight ahead. Turn back at the D landing. From **Library stair · C to B**, go up, turn left across the landing and left again for the second flight. For cargo gear, use **Whole ship** and choose **Hatch1**, **Bunker**, **Stores** or **Hatch6**. The [illustrated walks](sprint11.md) and [map](views/routes11.svg) cover both ends.
+Choose **Viewpoints** then **Forward well · down to D** or **Under poop · down to D** and walk straight ahead. Go around the stair to continue across D Deck. From **Library stair · C to B**, go up, turn left across the landing and left again for the second flight. For cargo gear, use **Whole ship** and choose **Hatch1**, **Bunker**, **Stores** or **Hatch6**. The [illustrated walks](sprint11.md) and [map](views/routes12.svg) cover both ends.
 
 ## New upper and aft routes
 
@@ -76,6 +86,12 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with up to three ordinary regional groups plus optional fitting and funnel assets and two concurrent loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit, Profile and Departure use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 12 test record
+
+Blender 4.5.17 LTS saved and reopened Outfit.blend. All 16 GLBs passed validation without errors or warnings. The shell has 223,670 triangles in 10,258,436 bytes. The complete set has 1,305,042 triangles in 59,197,624 bytes. Walks passed 38,686 floor and headroom samples and 309,488 body probes. The [additional checks](../viewer/check-12.mjs) compare 60 D and E elevations with the exported mesh.
+
+Desktop and touch-emulated Chromium 160 passed over the LAN using SwiftShader. Both E ends were reached on desktop. Touch reached the after E landing and the starboard private promenade. The desktop test verified shell-only overview, loading, eviction and subsequent detail requests. Physical phone performance remains untested.
 
 ### Study 11 test record
 
