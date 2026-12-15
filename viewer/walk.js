@@ -75,9 +75,19 @@ export const views=[
  ['À la carte restaurant',-10.9,-153,1.12,-.10,'B'],
  ['Café Parisien',11,-153.5,0,-.13,'B'],
  ['Class division · port to promenade',-6.33,-159.18,-Math.PI/2,-.07,'C'],
- ['After Grand · foot of the C staircase',.36,-135.65,0,.135,'C']
+ ['After Grand · foot of the C staircase',.36,-135.65,0,.135,'C'],
+ ['Forward Grand · public rooms',4.12,-58.23,aft,-.08,'A'],
+ ['Reading and writing room',2.64,-82.35,-1.88,-.09,'A'],
+ ['Raised reading recess',-6,-78.3,2.7,-.07,'A'],
+ ['Lounge · library end',4.12,-90.1,3.69,-.09,'A'],
+ ['Lounge · fireplace',-4.07,-98.75,.61,-.10,'A'],
+ ['Port gallery · after Grand',-4.07,-121.3,aft,-.08,'A'],
+ ['After Grand · smoking room approach',-4.24,-134.83,aft,-.08,'A'],
+ ['Smoking room · hearth',4.24,-144.4,3.88,-.09,'A'],
+ ['Smoking room · across the bays',-5.6,-146.7,1.49,-.09,'A'],
+ ['Port verandah · revolving door',-5.6,-153.2,0,-.08,'A']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -158,6 +168,16 @@ export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
  if('wdCBA'.includes(level)&&Math.abs(y+q.stewards[3])<1.7&&Math.abs(x)<4.5)
    return 'Crew stair · '+(level==='w'?'E':level.toUpperCase())+' Deck'
+ if(level==='A'){
+   const {forward:[start,step,alcove,bend,fore],loungeEnd,afterHall:[hall,smoke]}=q.publicA
+   if(s>=alcove&&s<fore&&x<3.15&&x>-8.65&&(s>=bend||x< -3.3))
+     return s<bend?'A Deck · reading recess':'A Deck · reading and writing room'
+   if(s>=start&&s<fore&&x>3.15&&x<(s<step?6.8:5.05))return 'A Deck · starboard gallery'
+   if(s>=fore&&s<loungeEnd&&ax<8.65)return 'A Deck · first-class lounge'
+   if(s>=loungeEnd&&s<hall&&x< -3.15&&ax<(s<110?5.35:s<120?5:7.2))return 'A Deck · port gallery'
+   if(s>=loungeEnd&&s<110&&x>3.15&&x<5.35)return 'A Deck · bar lobby'
+   if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
+ }
  if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
  if(level==='A'&&Math.abs(x)>3.15&&Math.abs(x)<9.75&&-y>q.court[0]&&-y<q.court[1])return 'A Deck · verandah café'
  if(level==='z')return 'E Deck · dining stairs'
@@ -319,6 +339,13 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(label.includes('reading'))return 'Leave on the starboard side · turn aft for the lounge'
+ if(label.includes('starboard gallery'))return 'Reading room to port · continue aft into the lounge'
+ if(label.includes('first-class lounge'))return 'Forward on starboard to the reading room · aft on port to the after Grand'
+ if(label.includes('bar lobby'))return 'Return through the lounge for the port gallery'
+ if(label.includes('port gallery'))return 'After Grand ahead going aft · forward to the lounge'
+ if(label.includes('smoking room'))return 'Forward on either side to the after Grand · aft on port to the verandah'
+ if(label.includes('verandah café')&&pos.x<0)return 'Forward through the drum to the smoking room · aft to the promenade'
  if(label.includes('verandah café'))return 'Return aft through the opening to the promenade and boat deck ladders'
  if(label==='Boat Deck · wing cab')return 'Return inboard along the bridge wing to the wheelhouse'
  if(label==='Chart room'||label==='Pilot’s room')return 'Return forward through the doorway to the wheelhouse'
@@ -333,7 +360,8 @@ export function guidance(pos){
    if(pos.level==='B'&&s>120)return 'Starboard opening aft to restaurant and café'
    if(pos.level==='d')return 'Aft to reception and dining · side flights down to E'
    if(pos.level==='C'&&s<60)return 'Aft via either alley to the after Grand · offices to starboard'
-   if(pos.level==='T'||(pos.level==='A'&&s>120))return 'Walk alongside the opening and turn inboard to descend'
+   if(pos.level==='A')return s<60?'Starboard passage aft to reading room and lounge':'Port gallery forward to lounge · smoking room on both sides aft'
+   if(pos.level==='T')return 'Walk alongside the opening and turn inboard to descend'
    if(pos.level==='e')return 'Centre stair up · port to working passage · starboard to accommodation alley'
    if(pos.level==='C'&&s>120)return 'Face forward and climb the broad centre stair'
    return 'Centre flight up · side flights down'

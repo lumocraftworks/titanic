@@ -20,6 +20,12 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['A',/Forward Grand|starboard.*gallery|starboard lounge passage/i,'A1'],
+ ['A',/reading room raised/i,'A3'],['A',/reading and writing/i,'A2'],
+ ['A',/first-class lounge|lounge after bay|bar lobby/i,'A4'],
+ ['A',/Port (through gallery|after gallery|lounge vestibule)/i,'A6'],
+ ['A',/After Grand|After entrance/i,'A7'],['A',/smoking room/i,'A8'],
+ ['A',/verandah.*port/i,'A10'],['A',/verandah.*starboard/i,'S9'],
  ['D',/reception room|Forward Grand/i,'R1'],['D',/first-class dining (saloon|entrance)/i,'R3'],
  ['B',/After Grand|Restaurant reception/i,'R6'],['B',/À la carte/i,'R7'],['B',/Café Parisien/i,'R8'],
  ['C',/class division lobby|after cabin alley|after cross passage/i,'R9'],

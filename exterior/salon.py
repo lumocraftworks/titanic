@@ -1,0 +1,203 @@
+"""A Deck public interiors. Local +y faces the room. See docs/sprint20.md."""
+from math import sin,cos,pi,hypot,ceil
+from skin import zone
+from fittings import Parts
+
+def furnish(q,batches,deck,routes):
+    p=q.publicA
+    start,step,alcove,bend,fore=p['forward']
+    aft=p['loungeEnd']
+    hall,smoke=p['afterHall']
+    end,_,cafe,_=q.court
+    high=q.levels['R']-q.levels['A']-.10
+    def part(name,x,s,dx=1,ds=0,h=0):
+        return Parts(batches,'Salon.'+name,zone(s),(x,s,deck(x,s,'A')+h),(dx,ds))
+    def block(x,s,w,l):
+        routes['obstacles'].append(['A',s-l/2,s+l/2,x-w/2,x+w/2])
+    def window(x,s,dx,ds,w,n):
+        d=part('Sash',x,s,dx,ds)
+        d.box('glass',0,.041,.855,w,.025,1.42,True)
+        for h,b in [(.79,.085),(1.91,.046),(2.27,.073)]:
+            d.box('deck',0,.077,h,w,.09,b,True)
+        for k in range(2*n+1):
+            d.box('chalk' if k%2 else 'deck',w*(k/(2*n)-.5),.077,.86,.028 if k%2 else .069,.073,1.42,True)
+        d.box('deck',0,.10,.757,w,.20,.048,True)
+    for hand in [-1,1]:
+        for outline,base in [(q.loungeBays,8.65),(q.smokeBays,q.smokeBase)]+([(q.readingBay,8.65)] if hand<0 else []):
+            for (a,l),(b,r) in zip(outline,outline[1:]):
+                if max(l,r)<=base or (outline is q.smokeBays and b<=smoke):continue
+                if outline is q.smokeBays:a=max(smoke,a)
+                w=hypot(b-a,r-l)
+                n=ceil(w/.93) if outline is q.smokeBays else max(1,round(w/.86))
+                window(hand*(l+r)/2,(a+b)/2,l-r,-hand*(b-a),w,n)
+        for x,stations,w in [(8.54,[89.6,103.58],.8)]+(
+            [(6.69,[60.7,64.36,66.2,68.94],.8),(4.94,[71.7,74.42,77.15,79.9,82.65,85.4],.8)]
+            if hand>0 else [(8.54,[77.1,80.1],1.17),(4.89,[111.5,113.6],1.19),(7.09,[121.2,123.35,125.45,127.5],1.19)]):
+            for s in stations:window(hand*x,s,0,-hand,w,2)
+    def panels(x,s,dx,ds,w,H=high,light=False):
+        d=part('Panelling',x,s,dx,ds)
+        m='chalk' if light else 'deck'
+        d.box(m,0,.017,0,w,.034,H,True)
+        for h,t,b in [(.01,.09,.14),(.82,.07,.055),(H-.29,.08,.105),(H-.18,.14,.07),(H-.115,.21,.115)]:
+            d.box(m,0,t/2,h,w,t,b,True)
+        n=max(1,round(w/1.24))
+        for i in range(n):
+            X=w*((i+.5)/n-.5)
+            W=w/n-.16
+            for a,b in [(.21,.74),(.995,H-.425)]:
+                for k in [-1,1]:
+                    d.box(m,X+k*W/2,.053,a,.036,.044,b-a,True)
+                for h in [a,b]:d.box(m,X,.053,h,W+.036,.044,.036,True)
+            if i:
+                d.box(m,X-w/n/2,.06,.86,.084,.07,H-1.14,True)
+    # Gallery linings stop short of the service opening and the two halls.
+    for x,a,b,hand in [(3.15,start,bend,1),(-3.15,aft,110,-1),(-3.15,120,hall,-1)]:
+        panels(x,(a+b)/2,0,hand,b-a,2.73,True)
+    for hand in [-1,1]:
+        panels(hand*3.15,(p['bookcase']+aft)/2,0,hand,aft-p['bookcase'])
+        panels(hand*2.89,(smoke+p['ventEnd'])/2,0,hand,p['ventEnd']-smoke)
+        panels(hand*7.84,142.61,0,-hand,4.22)
+        panels(hand*6.95,aft-.056,1,0,3.14)
+        panels(hand*6.43,smoke+.056,-1,0,2.75)
+    panels(-.15,bend+.056,-1,0,6.33,light=True)
+    panels(-5.975,alcove+.056,-1,0,5.17,light=True)
+    panels(-2.7,fore-.056,1,0,11.56,light=True)
+    panels(-2.65,fore+.056,-1,0,11.65)
+    panels(6.78,fore+.056,-1,0,3.44)
+    panels(0,p['ventEnd'],1,0,5.78)
+    panels(5.35,end-.056,1,0,4.81)
+    # Elliptical head to the raised alcove and jambs below it.
+    d=part('Arch',-6,bend)
+    for side in [-1,1]:
+        d.box('chalk',1.59*side,0,.108,.164,.29,2.10,True)
+        d.box('chalk',1.59*side,0,2.045,.28,.34,.129,True)
+    for y in [-.13,.13]:
+        d.pipe('chalk',[(1.57*cos(i*pi/28),y,2.125+.69*sin(i*pi/28)) for i in range(29)],.077,True)
+    # Infill between curved soffit and ceiling above the arch.
+    d.sweep('chalk',[[(x,y,h) for y,h in [(-.095,z),(.095,z),(.095,high),(-.095,high)]]
+              for i in range(29) for x,z in [(1.57*cos(i*pi/28),2.125+.69*sin(i*pi/28))]],True)
+    for x,s,w,hand in [(-2.48,fore-.14,2.03,1),(1.08,fore+.14,2.46,-1),(0,p['hearth'],2.38,1)]:
+        d=part('Mantel',x,s,hand)
+        block(x,s-hand*.20,w,.43)
+        d.box('chalk',0,.09,0,w,.21,1.37,True)
+        d.box('iron',0,.21,.065,w*.62,.055,1.015,True)
+        d.box('deck',0,.31,.012,w+.12,.64,.074,True)
+        for side in [-1,1]:
+            for h,t,b in [(.06,.31,.19),(.25,.205,.88),(1.13,.31,.13)]:
+                d.box('chalk',side*w*.399,.24,h,t,.26,b,True)
+            d.box('deck',side*w*.41,.084,1.43,.084,.11,1.27,True)
+        for h,t,b in [(1.22,.36,.13),(1.35,.43,.078),(2.7,.18,.079)]:
+            d.box('chalk',0,t/2,h,w+.10,t,b,True)
+        for j in range(8):
+            u=(j-3.5)*.128
+            d.rod('iron',(u,.404,.10),(u,.404,.41),.017,True)
+        for h in [.16,.34]:d.box('deck',0,.405,h,1.06,.04,.038,True)
+    # Polygonal library front, with each panel normal to its local tangent.
+    curve=[(3.15*sin(i*pi/24),p['bookcase']-1.08*cos(i*pi/24)) for i in range(-12,13)]
+    for i,((a,u),(b,v)) in enumerate(zip(curve,curve[1:])):
+        w=hypot(b-a,v-u)
+        d=part('Library',(a+b)/2,(u+v)/2,b-a,v-u)
+        routes['obstacles'].append(['A',min(u,v)-.21,p['bookcase'],a-.07,b+.07])
+        d.box('deck',0,0,0,w+.01,.09,3.13,True)
+        for h in [.08,.76,1.12,1.48,1.84,2.20,2.56,2.92,3.07]:
+            d.box('deck',0,.072,h,w+.029,.22,.055,True)
+        if i%3==0:d.box('deck',-w/2,.084,0,.07,.22,3.12,True)
+        if 2<=i<22:
+            for j in range(6):
+                for k in range(4):
+                    d.box(('deck','iron','port','deck','chalk')[(i*13+j*3+k)%5],w*((k+.5)/4-.5),.082,.815+j*.36,w*.237,.111,.22+.017*((i+j+k)%5),True)
+    # A folded leaf at the port cheek and a curved head above the drum.
+    d=part('Drum',-cafe,end)
+    for h,r in [(2.22,.066),(2.33,.048)]:
+        d.pipe('deck',[(p['drumRadius']*cos(i*pi/24),p['drumRadius']*sin(i*pi/24),h) for i in range(49)],r,True)
+    for h,b,m in [(0,.44,'deck'),(.44,1.56,'glass'),(2,.2,'deck')]:
+        d.box(m,-.73,0,h,.085,.85,b,True)
+    d.rod('deck',(-.73,0,0),(-.73,0,2.23),.061,True)
+    seating(part,block,p,routes)
+
+def seating(part,block,p,routes):
+    # Figs 80 and 83 give the arrangement, not as-fitted chair centres.
+    routes['salon']=[]
+    def item(kind,x,s,w,l,angle=0,h=0):
+        u,v=cos(angle),sin(angle)
+        block(x,s,abs(u)*w+abs(v)*l,abs(v)*w+abs(u)*l)
+        routes['salon'].append([kind,x,s,angle])
+        return part(kind,x,s,u,v,h)
+    def chair(x,s,angle,width=.66,h=0):
+        sofa=width>1
+        d=item('Settee' if sofa else 'Armchair',x,s,width,.665,angle,h)
+        r=width/2-.046
+        for i in [-1,1]:
+            for j in [-1,1]:
+                d.rod('deck',(i*r,j*.27,-.012),(i*(r-.041),j*.215,.39),.034,True,6)
+            d.rod('deck',(i*r,.17,.36),(i*r,.206,.642),.033,True)
+            d.rod('deck',(i*r,-.14,.645),(i*r,.24,.645),.047,True)
+        d.box('deck',0,0,.307,width-.055,.565,.09,True)
+        d.box('chalk',0,0,.384,width-.065,.565,.092,True)
+        # Rolled arms rising into a bowed back with a continuous crest.
+        path=[(r*cos(pi*i/12),-.27*sin(pi*i/12),.65+.295*sin(pi*i/12)) for i in range(13)]
+        d.sweep('deck',[[((a+t)*x,(a+t)*y,z) for a,t,z in [(1,-.108,.36),(1,.108,.36),(1.12,.108,b),(1.12,-.108,b)]] for x,y,b in path],True)
+        d.pipe('buff',[(1.12*x,1.12*y,b) for x,y,b in path],.024,True,6)
+    def table(x,s,angles=(),oval=False,h=0):
+        r=.56 if oval else .398
+        d=item('Occasional',x,s,2*r,.796,h=h)
+        for z,H,R in [(.03,.112,.16),(.112,.647,.071),(.54,.626,.125)]:
+            d.rod('deck',(0,0,z),(0,0,H),R,True)
+        for i in range(4):
+            t=i*pi/2
+            d.girder('deck',(0,0,.17),(.31*cos(t),.31*sin(t),0),.06,.061,True)
+        d.sweep('deck',[[(a*r*cos(i*pi/12),a*.398*sin(i*pi/12),z) for i in range(24)] for z,a in [(.61,.88),(.656,1),(.691,1)]],True)
+        for t in angles:
+            chair(x-.84*sin(t),s+.84*cos(t),t,h=h)
+    def desk(x,s,t,h=0):
+        d=item('WritingDesk',x,s,1.32,.63,t,h)
+        for i in (-1,1):
+            for j in (-1,1):
+                d.rod('deck',(.57*i,.23*j,-.012),(.57*i,.23*j,.703),.038,True)
+            d.box('deck',i*.47,0,.553,.352,.59,.17,True)
+            d.rod('buff',(i*.47,.29,.626),(i*.47,.34,.626),.028,True)
+        d.box('deck',0,0,.7,1.32,.63,.056,True)
+        for i in range(7):d.box('deck',(i-3)*.21,-.20,.756,.021,.21,.182,True)
+        d.box('deck',0,-.2,.938,1.3,.21,.037,True)
+        chair(x+.71*sin(t),s-.71*cos(t),t+pi,h=h)
+    four=[0,pi/2,pi,-pi/2]
+    diag=[a+pi/4 for a in four]
+    rise=p['alcoveStep']
+    for sign in [-1,1]:
+        desk(-6+sign*1.97,77.39,-sign*pi/2,rise)
+    table(-6,76.17,[-pi/2,pi/2],h=rise)
+    table(-7,85.49,diag)
+    table(.51,85.33,four)
+    chair(-5.10,87.52,0,1.71)
+    chair(1.28,81.06,pi,1.83)
+    chair(-2.02,81.06,pi,1.78)
+    desk(-8.05,83.79,pi/2)
+    # Paired window groups with transverse settees and the after alcoves.
+    for hand in [-1,1]:
+        for s in [93.46,100.04]:
+            table(hand*6.12,s,[0,pi])
+            desk(hand*8.08,s,-hand*pi/2)
+            for j in [-1,1]:chair(hand*7.04,s+j*2.24,pi if j<0 else 0,1.81)
+        table(hand*6.7,89.64,diag)
+        table(hand*6.67,104.42,diag)
+        table(hand*2.65,96.78,diag)
+        chair(hand*2.30,90.51,pi+hand*.49,1.79)
+        chair(hand*1.33,92.54,hand*.55)
+        chair(hand*2.38,92.48,-hand*.64)
+        # Smoking saloon side groups and after cross space.
+        for s in [138.65,142.5,148.39]:
+            if s==148.39 and hand<0:
+                table(-6.59,s,[0,pi])
+            else:
+                table(hand*(6.25 if s==142.5 else 6.01),s,diag)
+        for s in [138,147.87]:chair(hand*7.45,s,-hand*pi/2,1.72)
+        chair(hand*1.08,144.37,pi+hand*.41,1.71)
+        chair(hand*2.76,148.47,hand*.73)
+    table(0,95.67,four)
+    table(0,145.51,oval=True)
+    # Slender flanged posts on either side of the principal ceiling panels.
+    for s,x in [(84.3,-2.38),(91.60,3.16),(96.69,5.15),(144.62,3.23),(148.64,-3.55)]:
+        for X in ([x] if s==84.3 else [-abs(x),abs(x)]):
+            d=item('Column',X,s,.297,.297)
+            for z,H,r in [(0,.20,.148),(.20,.264,.119),(.264,3.05,.078),(3.05,3.13,.111),(3.13,3.225,.141),(3.225,3.39,.179)]:
+                d.rod('chalk' if s==84.3 else 'deck',(0,0,z),(0,0,H),r,True,12)

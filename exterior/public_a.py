@@ -1,5 +1,5 @@
 """A Deck public rooms. Dimensions in ship coordinates. See study 20."""
-from math import pi,sin,cos,ceil
+from math import pi,sin,cos,ceil,hypot
 from service_stair import limits
 from skin import zone
 from fittings import Parts
@@ -29,17 +29,33 @@ def rooms(q,routes,solid,box,face):
             a,b=centre-w/2,centre+w/2
             assert a>=l and b<=r,(name,l,r,a,b)
             piece(l,a)
-            trim(centre,w,.104,2.22,H-2.22,mat)
+            head=2.92 if name=='Reading recess' else 2.22
+            trim(centre,w,.104,head,H-head,mat)
             for u in [a,b]:
                 trim(u,.076,.154,0,2.24,'deck')
                 trim(u,.132,.194,0,.188,'deck')
                 trim(u,.141,.179,2.074,.13,'buff')
-            trim(centre,w+.22,.182,2.215,.097,'deck')
-            trim(centre,w+.32,.205,2.321,.048,'deck')
+            trim(centre,w+.22,.182,head-.005,.097,'deck')
+            trim(centre,w+.32,.205,head+.101,.048,'deck')
             S,X=(centre,at) if side else (at,centre)
             routes['publicA'].append(['A',S,X,w,name,'x' if side else 's'])
             l=b
         piece(l,r)
+    def bays(sign,base,a,b,outline):
+        # Cut through the original flat wall to the inside of each bay.
+        # Retain a continuous low seat wall and a deep head reveal.
+        last=a
+        for (u,l),(v,r) in zip(outline,outline[1:]):
+            if v<=a or max(l,r)<=base:continue
+            u=max(a,u)
+            if u>last:wall(sign*(base-.052),last,u,side=True,H=high)
+            for h,H in [(0,.64),(2.47,high)]:
+                box('shell','deck',sign*(base-.052),(u+v)/2,z+h,.104,v-u,H-h)
+            for h in [.64,2.47]:
+                pts=[(sign*x,s,z+h) for x,s in [(base-.16,u),(l,u),(r,v),(base-.16,v)]]
+                face('shell','deck',pts)
+            last=v
+        if last<b:wall(sign*(base-.052),last,b,side=True,H=high)
     # Forward reach, port recess and two sides of the No. 2 casing.
     wall(start,-8.6,8.6,[(g,1.53,'Forward Grand gallery')])
     solid('A',start+.052,step,-6.8,3.15,low)
@@ -52,7 +68,7 @@ def rooms(q,routes,solid,box,face):
     wall(-3.3,step,alcove,side=True)
     routes['obstacles'].append(['A',step,alcove,-5.05,-3.3])
     wall(alcove,-8.65,-3.3,H=high)
-    wall(-8.598,alcove,fore,side=True,H=high)
+    bays(-1,8.65,alcove,fore,q.readingBay)
     wall(-3.3,alcove,bend,side=True,H=high)
     wall(bend,-3.3,3.15,H=high)
     wall(3.15,bend,fore,[(p['readingDoor'],1.26,'Reading and writing room')],True,high)
@@ -65,7 +81,7 @@ def rooms(q,routes,solid,box,face):
     # the reading-room fireplace. Reach each from the starboard passage.
     wall(fore,-8.65,8.65,[(g,1.55,'Lounge forward doors')],H=high)
     for sign in [-1,1]:
-        wall(sign*8.598,fore,aft,side=True,H=high)
+        bays(sign,8.65,fore,aft,q.loungeBays)
     solid('A',p['bookcase'],aft,-3.15,3.15,high,'deck')
     wall(aft,-8.65,8.65,[(x,1.45,'Lounge after doors'),(-x,1.44,'Lounge bar lobby')],H=high)
     # The service stair crosses the gallery at A. Its opening and side
@@ -91,7 +107,7 @@ def rooms(q,routes,solid,box,face):
             for sign,name in [(-1,'port'),(1,'starboard')]])
     solid('A',smoke+.052,p['ventEnd'],-2.89,2.89,high,'deck')
     for hand in [-1,1]:
-        wall(hand*(q.smokeBase-.052),smoke,end,side=True,H=high)
+        bays(hand,q.smokeBase,smoke,end,q.smokeBays)
     solid('A',p['hearth'],end,-2.92,2.92,high,'deck')
     wall(end,-q.smokeBase,q.smokeBase,[(-cafe,1.64,'Port revolving door')],H=high)
     # Hold revolving leaves folded for inspection. The two curved side

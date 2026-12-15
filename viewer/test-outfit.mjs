@@ -37,7 +37,7 @@ try{
      const [width,height]=format[name]||[980,729]
      await page.setViewportSize({width,height})
    }
-   if(/^R([1-9]|10)$/.test(name)){
+   if(/^[RA]([1-9]|10)$/.test(name)){
      await page.click('#views')
      await page.locator('#list button').filter({has:page.getByText(name,{exact:true})}).click()
      await save(name+'-standing')
