@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 import {clear,views,move,walk,p,zone,floor} from './walk.js'
 import './check-routes.mjs'
+import './check-skin.mjs'
 for(const speed of [1,3,6]){
  const deck={x:11.6,y:-36,level:'A'}
  const blocked={x:0,y:18,level:'W'}

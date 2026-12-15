@@ -144,10 +144,16 @@ def generate(q,box,face,rings,rail,sec,width):
             box('shell','chalk',side*13.12,(a+b)/2,z,.12,b-a,h)
         for i in range(34):
             box('shell','chalk',side*13.12,b+i*(165.4-b)/34,Z['A'],.14,.14,2.81)
+        # The forward elevation shows spandrels over the A and B side openings.
+        for u,z,r in [(19,Z['A'],13.12),(15.24,0,13.21)]:
+            box('shell','chalk',side*(r-.96),u,z+2.4,2,.135,.34)
+        for s in [22.06,23.82]:
+            box('shell','chalk',side*13.12,s,Z['A'],.145,.12,2.77)
         # Curved forward returns at the two open decks, as seen from Pier 44.
         for x,start,end,z in [(13.12,19,27.35,Z['A']),(13.21,15.24,25.9,0)]:
             box('shell','chalk',side*x,(start+end)/2,z,.14,end-start,1.01)
             box('shell','chalk',side*x,(start+end)/2,z+2.4,.14,end-start,.34)
+            box('shell','chalk',side*x,start+.055,z+1,.13,.11,1.44)
             for i in range(12):
                 t=i*math.pi/24
                 h=.88*(1-math.cos(t))

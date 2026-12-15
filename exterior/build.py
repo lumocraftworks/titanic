@@ -160,7 +160,6 @@ mooring(batches,routes,deck_z,width,q)
 from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
-(out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 from skin import openings,fasteners
 register=json.loads((root/'exterior/openings.json').read_text())
 openings(skin,register)
@@ -173,6 +172,7 @@ from joinery import joinery
 joinery(batches,deck_z,register)
 from bridge import instruments
 instruments(batches,routes,deck_z)
+(out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
     rz=24.5*.3048/2;rx=19*.3048/2

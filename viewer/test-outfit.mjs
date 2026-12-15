@@ -17,7 +17,13 @@ try{
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.waitForTimeout(1400)
    await key('h')
-   await page.screenshot({path:'output/outfit/'+name+'.png'})
+   // A busy software renderer occasionally returns only the canvas clear colour.
+   for(let attempt=0;attempt<5;attempt++){
+     const image=await page.screenshot({path:'output/outfit/'+name+'.png'})
+     if(image.length>8000)break
+     assert(attempt<4,'Empty render for '+name)
+     await page.waitForTimeout(700)
+   }
    await key('h')
    console.log(name,await page.locator('#zone').innerText())
  }

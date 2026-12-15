@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {Scene,Vector3} from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {stream} from './stream.js'
+import {clear} from './walk.js'
+
+const schedule=JSON.parse(readFileSync('exterior/openings.json'))
+const bytes=readFileSync('dist/form/shell.glb')
+const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
+scene.updateMatrixWorld(true)
+const surfaces=new Map(scene.children.map(o=>[o.userData.name,o]))
+function triangles(name,sign){
+ const o=surfaces.get('shell.'+name)
+ const {index,attributes}=o.geometry
+ let count=0
+ for(let i=0;i<index.count;i+=3){
+   const p=new Vector3().fromBufferAttribute(attributes.position,index.getX(i)).applyMatrix4(o.matrixWorld)
+   if(p.x*sign>0)count++
+ }
+ return count
+}
+for(const [side,sign] of [['port',-1],['starboard',1]]){
+ const {ports,coal,ash}=schedule[side]
+ const lights=ports.filter(([s,z])=>!(s===55.7&&z===-5.39))
+ assert.equal(lights.length,sign>0?601:607)
+ assert.equal(triangles('Lights.glass',sign),lights.reduce((n,[s,z,d])=>n+(d<.54?10:14),0))
+ assert.equal(coal.length,sign>0?20:21)
+ assert.equal(triangles('Coal.port',sign),coal.length*2)
+ assert.equal(triangles('Ash.port',sign),ash.length*2)
+ assert.equal(triangles('Landing.port',sign),8)
+ assert.equal(triangles('Cargo.port',sign),4)
+ assert(triangles('Name.chalk',sign)>0)
+ assert(triangles('Registry.chalk',sign)>0)
+ assert(!clear(sign*5.61,-23.85,'T'))
+}
+assert(clear(0,-22.45,'T')&&!clear(0,-20.64,'T'))
+for(const x of [-3.58,-2.64,-1.64,1.64,2.64,3.58])assert(!clear(x,-20.37,'T'))
+assert(![...surfaces.keys()].some(k=>k.includes('.Rivets.')))
+
+// Exercise actual section loading, near/far hysteresis and eviction offline.
+globalThis.window={bundled:{}}
+for(const key of ['shell','bridge','amidships','after']){
+ window.bundled[key]=readFileSync('dist/form/'+key+'.glb','base64')
+}
+const manager=await stream(new Scene(),{shadowMap:{}})
+manager.update(96,false,false)
+for(let i=0;i<100&&manager.pending.size;i++)await new Promise(r=>setTimeout(r,10))
+assert.equal(manager.live.size,1)
+const groups=manager.live.get('amidships').userData.close
+assert(groups.length>2)
+const batch=groups[0]
+const eye=batch.geometry.boundingBox.getCenter(new Vector3())
+function distance(d,visible){
+ eye.y=batch.geometry.boundingBox.max.y+d
+ manager.closeDetail(eye)
+ assert.equal(batch.visible,visible)
+}
+distance(10,false)
+distance(8,true)
+distance(10,true)
+distance(12,false)
+manager.update(96,true,false)
+assert.equal(manager.live.size,0)
+delete globalThis.window
+console.log('Checked shell light and door counts by side, lettering, bridge clearance, fastener visibility and eviction')

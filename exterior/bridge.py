@@ -8,8 +8,8 @@ def bridge(box,face,deck,nav,z):
     box('shell','chalk',0,19.82,z-.26,8.52,.15,1.4)
     box('shell','chalk',0,19.82,z+2.19,8.52,.15,.51)
     box('shell','deck',0,22.11,z+2.69,8.63,4.87,.155)
-    for i in range(11):
-        box('shell','chalk',(i-5)*.834,19.815,z+1.13,.079,.155,1.08)
+    for i in range(10):
+        box('shell','chalk',(i-4.5)*.925,19.815,z+1.13,.079,.155,1.08)
     nav['obstacles'].append(['T',19.74,20,-4.2,4.2])
     # Wheelhouse windows face into the shelter.
     box('shell','chalk',0,24,z,6.07,.117,2.69)
@@ -37,18 +37,28 @@ def bridge(box,face,deck,nav,z):
             if i%2==0:
                 box('bridge','chalk',x,u+.045,z,.066,.15,1.08)
         # Projecting cab with a cap, structural apron, windows and corner posts.
-        x=side*13.48
-        deck('T',21.94,23.89,*sorted([side*12.33,side*14.65]))
-        nav['obstacles'].append(['T',21.94,23.89,x-1.16,x+1.16])
-        for h,w,l,t,m in [(-.36,2.38,2.02,1.43,'chalk'),(1.07,2.19,1.84,1.12,'glass'),
-                          (2.19,2.36,1.99,.24,'chalk'),(2.43,2.46,2.08,.09,'deck')]:
-            box('shell',m,x,22.915,z+h,w,l,t)
+        # Nine shelter openings and one forward light per cab on sheets 3 and 6.
+        x=side*13.22
+        deck('T',21.94,23.89,*sorted([side*12.33,side*14.11]))
+        nav['obstacles'].append(['T',21.94,23.89,x-.89,x+.89])
+        box('shell','chalk',x,22.915,z-.36,1.81,2.00,2.76)
+        box('shell','deck',x,22.915,z+2.4,1.91,2.11,.09)
         for j in [-1,1]:
-            for k in [-1,1]:
-                box('shell','chalk',x+j*1.08,22.915+k*.91,z+1.05,.121,.123,1.16)
-                box('bridge','chalk',x+j*.37,22.915+k*.931,z+1.05,.06,.102,1.16)
-            box('bridge','chalk',x+j*1.105,22.915,z+1.05,.122,.062,1.16)
-        box('shell','chalk',side*13.91,23.98,z-.29,1.53,.14,1.38)
+            for X,S,w,l in [(x,22.915+j*1.005,.786,.038),(x+j*.911,22.915,.038,.786)]:
+                box('shell','glass',X,S,z+1.24,w,l,.864)
+                for h in [1.208,2.104]:
+                    box('bridge','chalk',X,S,z+h,w+.052,l+.052,.034)
+                for k in [-1,1]:
+                    box('bridge','chalk',X+(k*.406 if w>l else 0),S+(k*.406 if l>w else 0),
+                        z+1.22,.042,.042,.902)
+        box('shell','chalk',side*13.61,23.98,z-.29,1.02,.14,1.38)
+        # Radiused transition into the wing and the covered side opening below.
+        for i in range(8):
+            a,b=i*pi/16,(i+1)*pi/16
+            for s in [21.96,22.01]:
+                face('bridge','chalk',[(side*(11.64+.69*sin(t)),s,z+h)
+                    for t,h in [(a,1.054),(b,1.054),(b,1.119+.62*(1-cos(b))),(a,1.119+.62*(1-cos(a)))]])
+        nav['obstacles'].append(['T',23.79,24.03,side*5.61-.26,side*5.61+.26])
 
 def instruments(batches,nav,deck):
     # Static bodies. Keep the passage across the aft half of the shelter free.
