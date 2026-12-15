@@ -55,3 +55,15 @@ def edges(batches,p,q,width,deck):
     w=width(0)-.07
     for l,r in [(-w,-b),(-a,a),(b,w)]:
         run(batches,'bow',l,r,lambda x:(x,0,deck(x,0,'B')),6)
+        # The low break plating ends at the two stair mouths.
+        base=Parts(batches,'BreakPalm','bow',(0,0,0))
+        n=ceil((r-l)/1.78)
+        for i in range(n+1):
+            x=l+(r-l)*i/n
+            z=deck(x,0,'B')
+            base.box('chalk',x,-.023,z-.014,.126,.024,.103,True)
+            for j in [-1,1]:
+                base.rod('port',(x+j*.043,-.035,z+.042),(x+j*.043,-.052,z+.042),.013,True,6)
+            if i:
+                base.girder('chalk',prev,(x,0,z+.04445),.017,.0889,True)
+            prev=(x,0,z+.04445)

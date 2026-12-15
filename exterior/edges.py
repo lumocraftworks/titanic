@@ -52,6 +52,7 @@ def edges(q,face,box,width,deck,batches):
         # Bracket knees beneath the open Boat Deck overhang.
         for i in range(q.promenadeBays):
             s=87.9616+i*(165.4-87.9616)/q.promenadeBays
+            if abs(s-q.expansion[1])<.4:s=q.expansion[1]
             d=Parts(batches,'Knee',zone(s),(sign*13.12,s,deck(13.12,s,'A')))
             d.girder('chalk',(0,0,2.295),(-sign*.442,0,2.73),.063,.068,True)
             d.box('chalk',0,0,.015,.225,.235,.114,True)

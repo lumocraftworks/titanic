@@ -83,8 +83,15 @@ def crane(d,reach,height,r,small):
         rod('port',(x,-.19*f,z),(x,.19*f,z),rad*.75,True,18)
         rod('iron',(x,-.225*f,z),(x,.225*f,z),rad*.29,True,12)
     line=reach+.27*f
-    d.pipe('iron',[(.1,0,pivot),(-.115*f,0,head),(.02,0,head+.215*f),
-                   (reach,0,height+.27*f),(line,0,height),(line,0,height-1.18*f)],.021*f)
+    # Follow the pitch circles of the two sheaves between tangent points.
+    from math import atan2,asin
+    dx,dz=reach-.1,height-head
+    theta=atan2(dz,dx)+asin(.055*f/sqrt(dx*dx+dz*dz))
+    tangent=pi/2+theta
+    def arc(x,z,r,a,b):
+        return [(x+r*f*cos(t),0,z+r*f*sin(t)) for t in [a+(b-a)*i/8 for i in range(9)]]
+    d.pipe('iron',[(.1-.215*f,0,pivot)]+arc(.1,head,.215,pi,tangent)+
+           arc(reach,height,.27,tangent,0)+[(line,0,height-1.18*f)],.021*f)
     bottom=height-1.18*f
     rod('iron',(line,0,bottom),(line,0,bottom+.48*f),.09*f,n=12)
     d.pipe('iron',[(line,0,bottom+.04)]+[(line+f*.14*cos(t*pi/8),0,bottom-.21*f+f*.14*sin(t*pi/8)) for t in range(4,17)],.035*f)
@@ -208,13 +215,26 @@ def services(q,batches,deck):
             # Return to the casing or run aft to the tank room over the covered stair.
             start=pts[0 if not i else -1]
             if i==int(side>0):
-                d.rod('buff',start,aft(x,-.1,gap),radius,True,12)
+                # Turn inside the casing edge before penetrating the roof.
+                limit=s-q.stewards[3]+.65+radius+.035
+                y=max(start[1],limit)
+                d.pipe('buff',[start,(x,start[1],.224),(x,y,.072),(x,y,-.14)],radius,True,12)
                 continue
             X=side*(abs(x)+2.87)
             Y=-(124.1+(.75*(index%3))-s)
             z=.29+.18*(index%2)
             d.pipe('chalk',[start,(x,start[1]-.3,z),(X*.85,-8.7,z),
                             (X,-10.4,z),(X,Y+.24,z),(X,Y+.065,z-.06),(X,Y,z-.23),(X,Y,-.24)],radius,True,10)
+            # Expansion coupling on the sloping run above the cover (Read, fig. 27).
+            # Align both flanges and gland with the actual centreline of this pipe.
+            a=V((x,start[1]-.3,z))
+            b=V((X*.85,-8.7,z))
+            axis=(b-a).normalized()
+            center=a+axis*((s-q.expansion[1]-a.y)/axis.y)
+            coupler=Parts(batches,'Detail.PipeJoints','amidships',d.origin)
+            for t in [-.17,-.09,.09,.17]:
+                coupler.rod('iron',center+axis*(t-.016),center+axis*(t+.016),radius+.037,True,12)
+            coupler.rod('chalk',center-axis*.14,center+axis*.14,radius+.016,True,12)
             for y in [-10.6,Y+.45]:
                 d.rod('iron',(X,y+.036,z),(X,y-.036,z),radius+.03,True,10)
             # Reinforce the lower bolted flanges where each loop rises.

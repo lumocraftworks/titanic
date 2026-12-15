@@ -36,6 +36,14 @@ def door(d,w,h,light=False):
         d.rod('iron',(-w*.5,.105,z),(-w*.5,.105,z+.105),.017,True,6)
     d.rod('iron',(w*.35,.081,1),(w*.35,.154,1),.026,True)
     d.rod('iron',(w*.35,.153,1),(w*.35-.13,.153,1),.021,True)
+    # Hardware on the existing closed leaf. Keep it in the local detail file.
+    trim=Parts(d.batches,'Detail.DoorTrim.'+d.name,d.section,d.origin,d.axis[:2])
+    for z in [.28,1.04,h-.26]:
+        trim.box('iron',-w/2+.061,.095,z+.009,.129,.012,.087,True)
+        for x in [.041,.102]:
+            trim.rod('port',(x-w/2,.105,z+.05),(x-w/2,.114,z+.05),.009,True,6)
+    trim.box('iron',w*.35,.075,.829,.079,.02,.251,True)
+    trim.rod('port',(w*.35,.094,.912),(w*.35,.11,.912),.016,True)
     if light:
         d.rod('iron',(0,.067,h-.43),(0,.097,h-.43),.176,n=16)
         d.rod('glass',(0,.097,h-.43),(0,.105,h-.43),.137,n=16)
@@ -78,6 +86,10 @@ def joinery(batches,deck,register,q):
         slide.box('chalk',0,.046,.038,.86,.079,2.015)
         slide.box('iron',-.40*side,.107,.89,.035,.055,.25,True)
         slide.box('iron',-.45*side,.085,2.088,1.91,.088,.05,True)
+        for t in [.31,-.31]:
+            slide.rod('iron',(t,.071,2.067),(t,.169,2.067),.043,True)
+            slide.box('iron',t,.088,1.963,.051,.036,.124,True)
+        slide.box('port',-.45*side,.064,0,1.91,.095,.022,True)
         # Three-part guides on the lowered promenade sashes.
         for s in screen_stations():
             d=part('Sash',13.12,s,'A',1.01)

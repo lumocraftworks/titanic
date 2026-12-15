@@ -123,6 +123,9 @@ def roof_machinery(q,batches,nav,deck):
     # Paired grates either side of each steam pipe on the first three casings.
     for n,(s,rise) in enumerate(zip(q.funnels,[2.99,3.02,3.02])):
         for end in [-1,1]:
+            # The covered stair occupies the space aft of casing 3. The
+            # repeated grilles would hang in free space above the opening.
+            if n==2 and end==1:continue
             u=s+end*(4.45 if end<0 else 4.66)
             for side in [-1,1]:
                 x=side*1.77

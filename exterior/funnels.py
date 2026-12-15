@@ -20,6 +20,12 @@ def attachments(batches,section,no,u,bottom,center,band,pt,q,deck,nav):
             d.rod('iron',eye,lower,.017,n=5)
             d.box('iron',x,u-end,base-.03,.22,.38,.105,True)
             d.rod('iron',(x,u-end,base),lower,.058,True)
+            fit=Parts(batches,'Detail.StayPins.%d'%no,section,d.origin)
+            fit.rod('iron',(x-.097,u-end,base+.253),(x+.097,u-end,base+.253),.024,True,8)
+            for j in [-1,1]:
+                for k in [-1,1]:
+                    X,Y=x+.074*j,u-end+.142*k
+                    fit.rod('port',(X,Y,base+.069),(X,Y,base+.101),.018,True,6)
             d.rod('port',line(.009),line(.049),.043,True)
             for t in [.009,.045,.978]:
                 d.rod('iron',line(t),line(t+.006),.064,True,6)

@@ -65,7 +65,16 @@ def spars(q,batches,deck,nav):
         def collar(t):
             a,b,c=point(t)
             return a,b,c+.207
-        attach.rod('port',collar(.004),collar(.032),.053,True)
+        # Fork and pin align with the actual stay, independent of stay length.
+        from mathutils import Vector
+        direction=Vector(point(1)).normalized()
+        sideways=direction.cross(Vector((0,0,1))).normalized()
+        pin=Vector(collar(0))
+        attach.rod('port',pin-sideways*.086,pin+sideways*.086,.033,True)
+        for j in [-1,1]:
+            attach.rod('iron',pin+sideways*.058*j,pin+direction*.19,.022,True)
+        for a,b,r in [(.16,.33,.031),(.33,.42,.055),(.42,.83,.043),(.83,.91,.055)]:
+            attach.rod('port',pin+a*direction,pin+b*direction,r,True,6)
     for x,s in [(-9.9,-2),(9.9,-2),(0,-35),(-11.4,14),(11.4,14)]:
         if s==-35:
             # Take the forestay beyond the centre well.

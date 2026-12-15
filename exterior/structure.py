@@ -56,5 +56,48 @@ def structure(q,batches,deck,nav,fore):
             for t in [0,1]:
                 d.rod('iron',point(c,t,t*rise-.018),point(c,t,t*rise+.082),.055,True)
                 d.rod('deck',point(c,t,t*rise+stock['railHeight']-.009),point(c,t,t*rise+stock['railHeight']+.045),.043,True)
+    access(batches,deck,nav)
     from promenade import promenade
     promenade(q,batches,deck,nav)
+
+def access(batches,deck,nav):
+    # Wilding 19932–36. A raised rail on the B landing, no lock.
+    for name,low,high,x,u,s,w,*axis in nav['stairs']:
+        if name!='Aft promenade':continue
+        side=1 if x>0 else -1
+        gate=Parts(batches,'LiftGate','after',(x,s,deck(x,s,high)))
+        for j in [-1,1]:
+            a=j*(w/2+.048)
+            gate.box('iron',a,0,-.015,.075,.091,1.06,True)
+            gate.box('iron',a,0,0,.12,.15,.064,True)
+        a=side*(w/2+.048)
+        gate.rod('iron',(a,-.088,1.01),(a,.088,1.01),.043,True)
+        for j in [-1,1]:
+            gate.box('port',a,j*.054,.99,.103,.018,.173,True)
+            gate.rod('port',(a,j*.08,1.01),(a,j*.10,1.01),.027,True,6)
+            gate.box('iron',-a,j*.054,1.02,.091,.018,.11,True)
+        gate.box('iron',-a,0,1.018,.091,.126,.022,True)
+        gate.girder('deck',(a,0,1.01),(a+side*.095,0,1.01+w+.096),.077,.065,True)
+        for h in [.054,w+.01]:
+            gate.box('iron',a+side*.095*h/(w+.096),0,1.01+h,.087,.09,.043,True)
+        # Keep the landing approach clear in the raised inspection state.
+        for j in [-1,1]:
+            X=x+a*j
+            nav['obstacles'].append(['B',s-.056,s+.056,X-.04,X+.04])
+    # Jambs and low sills follow existing openings, never cut a new exit at J.
+    for level,x,a,b,height in [('C',7.25,181.12,182.32,2.16),
+                                ('B',3,180.48,181.83,2.16),
+                                ('B',3.05,161.65,164.54,2.32),
+                                ('T',3.05,161.65,163.54,2.0412)]:
+        for side in [-1,1]:
+            y=(a+b)/2
+            d=Parts(batches,'LandingTrim',zone(y),(side*x,y,deck(x,y,level)),(0,side))
+            width=b-a
+            for j in [-1,1]:
+                t=j*(width/2+.01)
+                d.box('deck',t,0,0,.086,.203,height,True)
+                d.box('chalk',t,0,0,.056,.234,height,True)
+                for h in [.23,height-.37]:
+                    d.rod('iron',(t,.119,h),(t,.119,h+.118),.017,True,6)
+            d.box('deck',0,0,height-.04,width+.16,.207,.081,True)
+            d.box('iron',0,0,0,width+.12,.234,.029,True)
