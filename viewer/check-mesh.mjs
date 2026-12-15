@@ -8,7 +8,7 @@ for(const n of ['shell',...Object.keys(sections)]){
  const file=readFileSync('dist/form/'+n+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength),'')
  scene.updateMatrixWorld(true)
- scene.traverse(o=>{if(o.isMesh){o.material.side=DoubleSide;meshes.push(o)}})
+ scene.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();o.material.side=DoubleSide;meshes.push(o)}})
 }
 const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0),0,2.13)
 const seen=new Set(),faults=new Map()

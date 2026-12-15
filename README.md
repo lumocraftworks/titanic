@@ -21,10 +21,10 @@ Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2
 
 The viewer will load nearby compartments by section so the browser can preserve close-up detail as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
 
-See [cargo handling and exposed pipework](docs/fittings.md) for the current fixture evidence and inspection views.
+See [boats, davits, ventilation, guard rails, anchor gear and funnels](docs/outfit.md) and [cargo handling and exposed pipework](docs/fittings.md) for the evidence and inspection views.
 
 The [raised decks and aft entrance study](docs/raised-decks.md) adds walkable roofs, the compass platform, transverse stairs and the second aft entrance. Use **Viewpoints** to try the individual routes.
 
 The [hull and silhouette study](docs/form.md) compares the three sisters and records the limits of the hull estimates. Press **0**, then **Profile** and **Dry dock**, to inspect the whole hull.
 
-The [first-person exterior study](docs/walkthrough.md) extends from bow to stern. Open the [Blender scene](exterior/Fittings.blend) or follow the walkthrough build instructions. See the [full-ship control measurements](docs/exterior.md) and [forecastle registration](docs/forecastle.md) before adopting any geometry. The [route register](docs/routes.md) explains the 1912 stair evidence, revised deck heights and remaining geometry estimates.
+The [first-person exterior study](docs/walkthrough.md) extends from bow to stern. Open the [Blender scene](exterior/Outfit.blend) or follow the walkthrough build instructions. See the [full-ship control measurements](docs/exterior.md) and [forecastle registration](docs/forecastle.md) before adopting any geometry. The [route register](docs/routes.md) explains the 1912 stair evidence, revised deck heights and remaining geometry estimates.

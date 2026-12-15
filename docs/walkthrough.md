@@ -17,7 +17,7 @@ Use the same-network server for on-demand downloading. The generated `dist/form/
 | C, J | Compass platform approach and stewards’ stair on A |
 | K, I | Aft entrance from B and C respectively |
 | Z, O, T | Forward cargo crane, after cargo cranes and third funnel |
-| 0 | Whole ship. Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
+| 0 | Whole ship. Choose Boats, Davits, Vents, Forecastle or Funnels for [deck equipment](outfit.md). Choose Cranes, Pipes or Cover for [fixture inspection](fittings.md). Select Profile, Bow, Stern, Bridge, Amidships, Aft or Well. Dry dock hides the sea. Drag to orbit and scroll to zoom. |
 | P, F, H, R | Performance, scale figures, hide controls, return to bow |
 
 ## Touch controls
@@ -32,7 +32,7 @@ Select **Viewpoints** on touch devices or append `?start=c` to the URL to face t
 
 ## Suggested walk
 
-Start with 0 for orientation and 1 to sit down. Stand and walk aft through the centre gap between the two winches. Turn toward starboard (left when facing aft) before the second pair of orange drums. Pass outboard of the drums, then follow the hatch side to the end rail opening. Press 3 for a direct start at the stair top. Hold W to reach the well.
+Start with 0 for orientation and 1 to sit down. Stand and walk aft through the centre gap between the two windlasses. Turn toward starboard (left when facing aft) before the second pair of orange drums. Pass outboard of the drums, then follow the hatch side to the end rail opening. Press 3 for a direct start at the stair top. Hold W to reach the well.
 
 From the forward well look aft and find the **single stair on port**, to your right. Press 4 to line up with it and walk up to B. Turn outboard along the front of the house and then aft around the corner. Both side passages have two flights with an A Deck landing between them. Press B to start at the port flight. On the landing, turn outboard through the doorway to enter A Deck or continue straight to the Boat Deck.
 
@@ -62,6 +62,10 @@ Run `npx playwright install chromium` once. Run `npm test` offline and `npm test
 The viewer always keeps the shell, including the deck surfaces, deckhouses, simplified lifeboats, masts and funnels. Small procedural objects at the bow and scale figures are also resident. Collision stays active independently. Detail batches merge by material **inside each section**. [Section ranges](../viewer/sections.js) use metres aft of the forecastle break. [Streaming code](../viewer/stream.js) prioritises the current interval and its neighbours within 28 m. It retains them 8 m farther to reduce cycling, with at most three live detail groups and two in-flight loads. At a missing boundary the visitor waits within 2 m until the section loads. Fetches are cancelled on long jumps and temporary failures retry after three seconds. Released groups dispose of their geometry and materials. Orbit and Profile use just the common model and procedural objects. Close inspection views load nearby sections.
 
 The renderer samples frame times each second. Three consecutive intervals over 32 ms lower the pixel ratio by 0.2, down to 0.75. Eight intervals under 19 ms restore 0.1 up to the initial cap of 1.65 or device pixel ratio. Below 1.0 the prefetch distance shrinks to 17 m. Press P for frame time, pixel ratio, draw counts, submitted triangles, geometry and texture counts, processed GLB bytes and evictions. These are renderer counters, not VRAM measurements. The prototype has no image textures, shared texture cache or texture-resolution streaming.
+
+### Study 06 test record
+
+Blender 4.5.17 saved and reopened Outfit.blend. Seven exports passed glTF validation. Run `node viewer/check-outfit.mjs` to check exported boat dimensions, davit and funnel counts and anchor collisions. Both sides and the added bow passage passed 8,595 sampled route checks. The LAN viewer passed streamed close views, seated and standing checks at 1 and 6, and Chromium touch emulation. See [deck equipment](outfit.md) for outstanding assumptions.
 
 ### Study 04 test record
 
