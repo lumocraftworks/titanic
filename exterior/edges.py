@@ -68,11 +68,33 @@ def edges(q,face,box,width,deck,batches):
             s=87.9616+i*(165.4-87.9616)/q.promenadeBays
             if abs(s-q.expansion[1])<.4:s=q.expansion[1]
             d=Parts(batches,'Knee',zone(s),(sign*13.12,s,deck(13.12,s,'A')))
-            # Profile sweeps smoothly from post into the deck beam.
-            outline=[(0,2.26),(0,2.72),(.448,2.72)]
-            outline += [(.414-.36*sin(k*pi/18),2.277+.36*cos(k*pi/18)) for k in range(10)]
-            d.sweep('chalk',[[(-sign*u,y,h) for u,h in outline] for y in [.046*sign,-.046*sign]],True)
+            # Thin angle return. The inside radius is tangent to both the
+            # stanchion face and lower edge of the transverse beam.
+            rx,rz=q.kneeRadii
+            arc=[(.064+rx*(1-cos(k*pi/24)),2.64-rz*(1-sin(k*pi/24))) for k in range(13)]
+            contour=[(.041,2.64-rz),(.041,2.76),(.064+rx,2.76)]+arc[::-1]
+            d.sweep('chalk',[[(-sign*u,y,h) for u,h in contour] for y in [.012*sign,-.012*sign]],True)
+            for (u,h),(v,H) in zip(arc,arc[1:]):
+                d.girder('chalk',(-sign*u,0,h),(-sign*v,0,H),.092,.015,True)
+            d.box('chalk',-sign*.06,0,1.051,.014,.092,1.59-rz,True)
+            for u in [.105,.179,.253]:
+                d.rod('port',(-sign*u,-.021,2.679),(-sign*u,.021,2.679),.009,True,6)
             d.box('chalk',0,0,.015,.225,.235,.114,True)
+        # Read fig. 4. Fit the carlings to the existing frame offsets.
+        for group in q.davitOffsets:
+            for frame,shift in group:
+                s=q.frameZero+frame*.9144
+                step=.9144 if shift>0 else -.9144
+                if s>165.4:continue
+                d=Parts(batches,'Detail.Carling',zone(s),(sign*12.2,s,deck(12.2,s,'T')))
+                for x in ([0] if frame in [-72,-61,79] else [-.151,.151]):
+                    d.box('chalk',x,-step/2,-.246,.016,.9144,.124,True)
+                    d.box('chalk',x,-step/2,-.247,.105,.9144,.016,True)
+                    for f in [.14,.44,.81]:
+                        d.rod('iron',(x,-f*step,-.242),(x,-f*step,-.272),.022,True,6)
+                d.pipe('chalk',[(0,-step*.74,-.141),(0,-step*.74,-.291),
+                                (-sign*.067,-step*.74,-.346),(-sign*.84,-step*.74,-.346),
+                                (-sign*.915,-step*.74,-.27),(-sign*.915,-step*.74,-.121)],.035,True)
         # Side access ladders on the forward face of the officers' house.
         x,s=q.roofLadder
         d=Parts(batches,'RoofLadder','bridge',(sign*x,s,deck(x,s,'T')))

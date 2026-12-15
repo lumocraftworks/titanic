@@ -22,6 +22,13 @@ def chair(d,folded):
             d.rod('port',(j*.265,y,z),(j*.294,y,z),.021,True,6)
         frame.girder('deck',(j*.252,.021,.244),(j*.252,.172,.012),.035,.038,True)
         frame.girder('deck',(j*.252,.021,.244),(j*.252,.283,.408),.035,.038,True)
+    for j in [-1,1]:
+        # Arm caps and pinned folding braces. Broader bearing surface at hand.
+        x=j*(w/2-.024)
+        d.girder('deck',(x,.205,.586),(x,.73,.623),.066,.023,True)
+        d.rod('deck',(x,.73,.607),(x,.73,.635),.033,True,10)
+        d.girder('port',(x,.52,.37),(x,.68,.571),.016,.022,True)
+        d.rod('buff',(x,.521,.371),(x+j*.029,.521,.371),.014,True,8)
     for i in range(9):
         x=(i-4)*.053
         d.girder('deck',(x,.056,H-.044),(x,.307,.352),.042,.021,True)
@@ -36,6 +43,8 @@ def chair(d,folded):
         frame.girder('deck',(j*.229,*foot(0)),(j*.229,*foot(1)),.035,.042,True)
     for j in [-1,1]:
         frame.girder('deck',(j*.228,*foot(1)),(j*.219,.697,.029),.026,.029,True)
+    for j in [-1,1]:
+        d.rod('buff',(j*.207,.77,.387),(j*.262,.77,.387),.021,True,8)
     for i in range(7):
         y,h=foot((i+.5)/7)
         d.box('deck',0,y,h,.446,.026 if folded else .058,.032,True)
@@ -65,14 +74,17 @@ def promenade(q,batches,deck,nav):
             d=Parts(batches,'A.Edge',zone(s),(0,0,0))
             def pt(u,h,offset=0):return x-side*offset,-u,deck(x,u,'A')+h
             # Post centres and overhead returns from the Browne comparison.
-            wire=q.wireHeight
+            for name,wire in [('Upper',q.wireHeight),('Lower',q.lowerWire)]:
+                if not wire:continue
+                line=Parts(batches,'A.Wire.'+name,zone(s),(0,0,0))
+                # Tensioned spans end at eyes on the two opposing posts.
+                for u,hand in [(s,1),(S,-1)]:
+                    eye=u+.104*hand
+                    line.rod('iron',pt(u,wire),pt(eye-.022*hand,wire),.012,True,6)
+                    line.pipe('iron',[pt(eye+.023*cos(k*pi/5),wire+.023*sin(k*pi/5))
+                                      for k in range(11)],.006,True,5)
+                line.pipe('iron',[pt(s+.104+(S-s-.208)*k/6,wire-.017*k*(6-k)/9) for k in range(7)],.007,True,6)
             detail=Parts(batches,'Detail.Bay',zone(s),(0,0,0))
-            d.pipe('iron',[pt(s,wire),pt((s+S)/2,wire-.018),pt(S,wire)],.009,True,5)
-            for hand in [-1,1]:
-                eye=s+.098*hand
-                detail.rod('iron',pt(s,wire),pt(eye,wire),.013,True,6)
-                detail.pipe('iron',[pt(eye+.024*cos(k*pi/5),wire+.024*sin(k*pi/5))
-                            for k in range(11)],.007,True,5)
             lining(q,batches,deck,side,i,s,S)
             # Two beams per full bay. A shallow box and three longitudinal runs.
             if S>157.75:continue
@@ -105,3 +117,7 @@ def promenade(q,batches,deck,nav):
                 light=Parts(batches,'Detail.Housing',zone(s),(x-side*2.14,s+.39,deck(x,s+.39,'T')))
                 for h,H,r,m in [(-.177,-.117,.138,'iron'),(-.234,-.17,.103,'glass'),(-.254,-.231,.071,'chalk')]:
                     light.rod(m,(0,0,h),(0,0,H),r,True,12)
+                light.pipe('iron',[(.104*cos(k*pi/10),.104*sin(k*pi/10),-.215) for k in range(21)],.009,True,6)
+                for k in range(4):
+                    x,y=.109*cos(k*pi/2),.109*sin(k*pi/2)
+                    light.rod('iron',(x,y,-.163),(.57*x,.57*y,-.251),.008,True,5)

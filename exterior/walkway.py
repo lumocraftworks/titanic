@@ -39,12 +39,12 @@ def lining(q,batches,deck,side,i,s,S):
         u=s+(S-s)*k/4
         # A tapered web with a rolled inboard flange, visible edge-on
         # even where the white face of the bulwark is in full daylight.
-        rows=[(.131,.202),(.23,.177),(.827,.177),(.913,.2),(.998,.223)]
+        rows=[(.113,.208),(.198,.176),(.39,.151),(.761,.151),(.852,.146),(.913,.126),(.965,.088)]
         d.sweep('chalk',[[at(u+du,r,h) for du,r in
-                [(-.02,.061),(.02,.061),(.02,R),(-.02,R)][::side]] for h,R in rows],True)
+                [(-.008,.061),(.008,.061),(.008,R),(-.008,R)][::side]] for h,R in rows],True)
         for (h,r),(H,R) in zip(rows,rows[1:]):
-            d.girder('chalk',at(u,r,h),at(u,R,H),.066,.021,True)
-        f.girder('iron',at(u+.034,.132,.139),at(u+.034,.132,.954),.019,.015,True)
+            d.girder('chalk',at(u,r,h),at(u,R,H),.052,.014,True)
+        f.girder('chalk',at(u+.023,.068,.139),at(u+.023,.068,.954),.049,.014,True)
         for h in [.174,.391,.607,.823,.939]:
             f.rod('port',at(u-.046,.063,h),at(u-.046,.083,h),.010,True,6)
         if k==0:

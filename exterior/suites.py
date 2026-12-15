@@ -1,5 +1,6 @@
 """B Deck boarding lobbies and private promenades. See study 12."""
 from fittings import Parts
+from math import sin,cos,pi
 from joinery import door,frame
 from skin import zone
 
@@ -111,7 +112,9 @@ def gallery(q,batches,deck,routes):
                     d.box('deck',x,-.64,.014,.117,1.29,.128,True)
                 # Socket geometry only, with no light sources.
                 d.rod('buff',(.83*sign,0,2.46),(.83*sign,0,2.364),.048,True)
-                d.rod('glass',(.83*sign,0,2.365),(.83*sign,0,2.283),.041,True)
+                d.rod('buff',(.83*sign,0,2.435),(.83*sign,0,2.45),.079,True,12)
+                d.sweep('glass',[[(.83*sign+r*cos(k*pi/6),r*sin(k*pi/6),z) for k in range(12)]
+                        for z,r in [(2.245,.012),(2.267,.045),(2.31,.052),(2.366,.025)]],True)
         # High framed panels on the blind end, not additional hull openings.
         for x in [10.34,11.46,12.58]:
             d=part(x,end-.073)
@@ -126,6 +129,10 @@ def gallery(q,batches,deck,routes):
         for s in [68.32,72.08,75.92]:
             table=furniture(10.58,s,.762,.762)
             table.box('deck',0,0,.705,.762,.762,.047,True)
+            for j in [-1,1]:
+                table.box('deck',j*.312,0,.626,.027,.633,.082,True)
+                table.box('deck',0,j*.312,.626,.633,.027,.082,True)
+                table.girder('deck',(j*.326,-.31,.165),(j*.326,.31,.165),.031,.034,True)
             for k in [-1,1]:
                 table.girder('deck',(-.31,k*.31,.165),(.31,k*.31,.165),.031,.034,True)
                 for j in [-1,1]:
@@ -144,12 +151,56 @@ def gallery(q,batches,deck,routes):
             d.box('deck',0,0,.375,.568,2*h,.062,True)
             for u,z in [(-tilt,.938),(-.205,.421),(.255,.384)]:
                 d.rod('deck',at(u,-h,z),at(u,h,z),.031,True)
+            # Cane ribs and horizontal bindings follow the inclined back.
+            cane=part(x,s,'Detail.Wicker')
+            for k in range(1,10):
+                t=k/10
+                u=-.205*(1-t)-tilt*t+.018
+                cane.rod('deck',at(u,-h,.421+.517*t),at(u,h,.421+.517*t),.009,True,5)
+            for j in [-1,1]:
+                cane.rod('deck',at(-.253,j*h,.193),at(.285,j*h,.193),.016,True,6)
+                for z in [.176,.201,.362,.39]:
+                    u=.324-(z-.01)*.077/.401
+                    cane.rod('deck',at(u,j*h,z),at(u,j*h,z+.012),.035,True,6)
             n=round(2*h/.061)
             for j in range(n):
                 y=h*((j+.5)*2/n-1)
                 d.girder('deck',at(-.205,y,.432),at(-tilt,y,.928),.019,.039,True)
+        # Pierced brass radiator fronts against the inboard wall.
+        for s in [67.31,76.42]:
+            d=part(wall+.09,s,'Detail.Heater')
+            d.box('iron',0,0,.141,.115,.644,.511,True)
+            for j in [-1,1]:
+                d.box('buff',sign*.066,j*.31,.124,.039,.047,.56,True)
+                d.box('buff',sign*.066,0,.39+j*.253,.038,.646,.053,True)
+            for i in range(-8,9):
+                d.box('buff',sign*.075,i*.033,.151,.018,.016,.481,True)
+            for i in range(9):d.box('buff',sign*.075,0,.18+i*.051,.017,.589,.014,True)
+            routes['obstacles'].append(['B',s-.33,s+.33,*sorted([sign*wall,sign*(wall+.18)])])
         for s in [69.91,74.11]:seat(12.59,s,1.9812,-sign,True,.247)
         for i,s in enumerate([65.52,66.08,67.65,69,70.6,71.32,72.88,73.64,74.44,75.19]):
             seat(10.13,s,.526,sign,i%2==0,.257)
         for s in [66.32,67.17,76.43 if sign>0 else 77.55]:
             seat(12.45,s,.657,-sign,True,.371)
+        # Corner plant holders identified in the private promenade inventory.
+        for X in [10.014,12.98]:
+            for s in [65.01,79.41]:
+                pot=part(X,s,'Detail.Planter')
+                routes['obstacles'].append(['B',s-.185,s+.185,sign*X-.185,sign*X+.185])
+                pot.sweep('deck',[[(r*cos(k*pi/6),r*sin(k*pi/6),z) for k in range(12)]
+                           for r,z in [(.123,0),(.163,.344),(.18,.35),(.18,.386),(.148,.392)]],True)
+                pot.rod('deck',(0,0,.38),(0,0,1.84),.023,True,7)
+                for i in range(23):
+                    t=i*2.39996
+                    z=.86+.043*i
+                    w=.27-.005*i
+                    p=(w*cos(t),w*sin(t),z+.23)
+                    pot.rod('deck',(0,0,z),p,.009,True,5)
+                    for j in [-1,1]:
+                        u=t+.82*j
+                        x,y,h=p
+                        pot.add('deck',[p,(x+.083*cos(u)-.039*sin(u),y+.083*sin(u)+.039*cos(u),h+.025),
+                                      (x+.157*cos(u),y+.157*sin(u),h-.038),
+                                      (x+.083*cos(u)+.039*sin(u),y+.083*sin(u)-.039*cos(u),h+.025),
+                                      (x+.078*cos(u),y+.078*sin(u),h+.052)],
+                                [(k,(k+1)%4,4) for k in range(4)],True)
