@@ -18,7 +18,7 @@ TITANIC_INBOX=/srv/titanic/private-notes \
 node viewer/serve.mjs 127.0.0.1 4176
 ```
 
-Publish dist/form/index.html, Plan.html and the GLBs together. For a single HTTPS host leave TITANIC_COMMENT_URL unset and set TITANIC_VIEWER_ORIGIN to the viewer origin on the server. A page path such as /titanic/ is excluded from that origin. The current Pages workflow publishes site/ only. The endpoint cannot be changed by a viewer URL parameter.
+Publish dist/form/index.html, Plan.html and the GLBs together. For a single HTTPS host leave TITANIC_COMMENT_URL unset and set TITANIC_VIEWER_ORIGIN to the viewer origin on the server. A page path such as /titanic/ is excluded from that origin. The Pages workflow builds the explorer with `--static`, which always prepares a download and sends nothing. Use the regular build above for a hosted inbox. The endpoint cannot be changed by a viewer URL parameter.
 
 ## Before accepting public traffic
 

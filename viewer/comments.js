@@ -3,8 +3,9 @@ export function comments(snapshot){
  const get=id=>document.getElementById(id)
  const modal=get('observation'),field=get('observationText'),status=get('receipt')
  const save=get('saveComment'),download=get('downloadComment')
+ const staticSite=document.documentElement.hasAttribute('data-static')
  const endpoint=new URL(typeof __COMMENT_URL__==='string'?__COMMENT_URL__:'/comments',location.href)
- const offline=location.protocol==='file:'
+ const offline=staticSite||location.protocol==='file:'
  get('commentPolicy').textContent=offline?'Download a copy of the note, image and camera position. Nothing is uploaded.':
    'Send this note, ship image and camera position to the project team at '+endpoint.host+'. Please leave out personal details.'
  save.textContent=offline?'Prepare download':'Send feedback'
@@ -32,7 +33,7 @@ export function comments(snapshot){
    download.hidden=true
    if(offline){
      download.hidden=false
-     status.textContent='Offline viewer. Download the note and attach it in chat.'
+     status.textContent=staticSite?'Download the note to share it.':'Offline viewer. Download the note and attach it in chat.'
      return
    }
    buttons.forEach(b=>b.disabled=true)
