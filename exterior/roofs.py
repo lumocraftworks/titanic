@@ -25,6 +25,12 @@ def raised(q,routes,area,solid,box,face,rings):
                 panel('chalk',l,r,Z['A'],2.9)
                 if max(l,r)>8.65:
                     panel('glass',l+.025,r+.025,Z['A']+.87,1.41)
+                    for h in [.835,1.892,2.28]:
+                        panel('chalk',l+.056,r+.056,Z['A']+h,.051)
+                    count=max(1,round(((b-a)**2+(r-l)**2)**.5/.86))
+                    for k in range(count+1):
+                        t=k/count
+                        box('amidships','chalk',sign*(l+(r-l)*t+.053),a+(b-a)*t,Z['A']+.85,.083,.072,1.47)
                     routes['obstacles'].append(['A',a,b,*sorted([sign*8.65,sign*max(l,r)])])
                 panel('chalk',roofL,roofR,Z['T'],Z['R']-Z['T'])
                 panel('glass',roofL+.025,roofR+.025,Z['T']+.12,.33)

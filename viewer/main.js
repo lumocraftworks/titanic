@@ -158,6 +158,7 @@ async function init(){
    Liverpool:[-1.5708,.025,8,230.8,-1.93],
    Sashes:[.41,.075,10,53,2,13],
    Wings:[1.24,.17,25,22,6.1],
+   Chairs:[2.53,.137,2.84,93.6,1.67,-10.18],
    Bearings:[-.69,.23,3.45,21,5.92,5.02],
    Wheelhouse:[-1.57,.08,1.83,25.25,5.98],
    Shelter:[-.94,.04,2.35,20.6,5.97,0],
@@ -277,6 +278,7 @@ async function init(){
    if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
    if(e.code==='KeyR')jump(0)
    if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX','KeyZ','KeyT','KeyO','KeyQ'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
+   if(e.code==='Minus')jump(shortcuts.indexOf('-'))
    if(e.code==='KeyE')useLadder()
    if(e.code==='KeyF')$('figures').click()
    if(e.code==='KeyH')document.querySelector('.hud').toggleAttribute('hidden')

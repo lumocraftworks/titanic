@@ -59,10 +59,11 @@ def joinery(batches,deck,register):
                   (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),
                   (9.05,129,151,[130.5,133.2,135.9,138.6,143.1,145.8,148.5])]:
             for s in stations:
+                if any(a<=s<=b for a,b in [(90.9,96),(97.4,102.65)]):continue
                 assert start<s<end
                 frame(part('Saloon',x,s,'A',.765),.80,1.56,True,3)
         if side<0:
-            for s in [77.1,80.1,82.6,85.7]:frame(part('Reading',8.65,s,'A',.78),1.17,1.53,False,4)
+            for s in [77.1,80.1]:frame(part('Reading',8.65,s,'A',.78),1.17,1.53,False,4)
         else:
             for s in [77.15,79.9,82.65,85.4]:frame(part('Saloon',5.05,s,'A',.765),.8,1.56,True,3)
         for s in [111.5,113.6,115.6,121.2,123.35,125.45,127.5]:

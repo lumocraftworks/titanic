@@ -30,9 +30,10 @@ export const views=[
  ['Forward cargo crane',4.24,-5.45,2.66,.47,'W'],
  ['Funnel 3 · pipework',-7.45,-124,.58,.59,'T'],
  ['After cargo cranes',4.55,-191.9,2.76,.42,'C'],
- ['Wheelhouse · main helm',0,-26.95,0,-.16,'T']
+ ['Wheelhouse · main helm',0,-26.95,0,-.16,'T'],
+ ['Port promenade · chairs',-11.32,-88.7,aft,-.07,'A']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]

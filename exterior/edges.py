@@ -50,8 +50,8 @@ def edges(q,face,box,width,deck,batches):
                     for j in range(-2,3):
                         box(part,'iron',sign*(x-.163),u+j*.037,q.levels[level]+.016,.112,.018,.009)
         # Bracket knees beneath the open Boat Deck overhang.
-        for i in range(34):
-            s=87.9616+i*(165.4-87.9616)/34
+        for i in range(q.promenadeBays):
+            s=87.9616+i*(165.4-87.9616)/q.promenadeBays
             d=Parts(batches,'Knee',zone(s),(sign*13.12,s,deck(13.12,s,'A')))
             d.girder('chalk',(0,0,2.295),(-sign*.442,0,2.73),.063,.068,True)
             d.box('chalk',0,0,.015,.225,.235,.114,True)

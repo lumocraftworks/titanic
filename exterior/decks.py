@@ -130,8 +130,8 @@ def generate(q,box,face,rings,rail,sec,width):
 
         for l,r in [(9.5,11.3),(12.55,13.23)]:
             solid('A',27.35,27.47,*sorted([side*l,side*r]),2.16)
-        for a,b in [(87.9616,170.4),(170.4,172.7),(172.7,176.3),(176.3,187.16)]:
-            x=side*{87.9616:13.22,170.4:10.95,172.7:7.45,176.3:3.06}[a]
+        for a,b in [(170.4,172.7),(172.7,176.3),(176.3,187.16)]:
+            x=side*{170.4:10.95,172.7:7.45,176.3:3.06}[a]
             rail(sec(a),x,a,b,Z['A'])
         for a,b,x in [(22.1,165.4,13.08),(165.4,169.6,9.74)]:
             rail('shell',side*x,a,b,Z['T'])
@@ -145,8 +145,9 @@ def generate(q,box,face,rings,rail,sec,width):
         box('shell','chalk',side*13.12,(end+b)/2,Z['A'],.14,b-end,2.81)
         for z,h in [(Z['A'],1.01),(4.92,.6)]:
             box('shell','chalk',side*13.12,(a+b)/2,z,.12,b-a,h)
-        for i in range(34):
-            box('shell','chalk',side*13.12,b+i*(165.4-b)/34,Z['A'],.14,.14,2.81)
+        box('shell','chalk',side*13.12,(b+170.4)/2,Z['A'],.128,170.4-b,1.051)
+        for i in range(q.promenadeBays+1):
+            box('shell','chalk',side*13.12,b+i*(165.4-b)/q.promenadeBays,Z['A'],.112,.095,2.81)
         # The forward elevation shows spandrels over the A and B side openings.
         for u,z,r in [(19,Z['A'],13.12),(15.24,0,13.21)]:
             box('shell','chalk',side*(r-.96),u,z+2.4,2,.135,.34)
@@ -166,6 +167,7 @@ def generate(q,box,face,rings,rail,sec,width):
     # Vertical crew ladders and aft deck edge.
     for side in [-1,1]:
         x,s=q.ladder
+        routes['obstacles'].append(['A',s+.14,s+.22,side*x-.3,side*x+.3])
         for i in [-1,1]:box('shell','iron',x*side+i*.265,s+.18,Z['A'],.052,.062,3.81)
         for j in range(10):box('shell','iron',x*side,s+.18,Z['A']+.25+j*.28,.53,.06,.04)
         for a,b in [(0,8.98),(9.71,9.84)]:

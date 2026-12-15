@@ -30,14 +30,5 @@ def structure(q,batches,deck,nav):
             for t in [0,1]:
                 d.rod('iron',point(c,t,t*rise-.018),point(c,t,t*rise+.082),.055,True)
                 d.rod('deck',point(c,t,t*rise+.951),point(c,t,t*rise+1.005),.043,True)
-    # Underside of Boat Deck on the open promenades. Stay clear of landings.
-    for side in [-1,1]:
-        for i in range(34):
-            s=87.9616+i*(165.4-87.9616)/34
-            if s>157.7:continue
-            x=side*13.12
-            d=Parts(batches,'Beam',zone(s),(x,s,deck(x,s,'T')))
-            length=3.3
-            d.girder('chalk',(0,0,-.17),(-side*length,0,-.13),.042,.19,True)
-            d.girder('chalk',(0,0,-.264),(-side*length,0,-.224),.143,.026,True)
-            d.box('chalk',-side*.07,0,-.33,.215,.202,.095,True)
+    from promenade import promenade
+    promenade(q,batches,deck,nav)

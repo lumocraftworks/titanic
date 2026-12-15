@@ -30,9 +30,10 @@ try{
  for(const name of process.argv.slice(2)){
    if(name.length===1){
      await key(name)
-     await save(name+'-standing')
+     const label=name==='-'?'Promenade':name
+     await save(label+'-standing')
      await key('Space')
-     await save(name+'-seated')
+     await save(label+'-seated')
      await key('0')
    }else{
      await page.locator('#inspection').getByText(name,{exact:true}).click({timeout:7000})
