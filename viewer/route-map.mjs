@@ -9,7 +9,7 @@ export function drawRoutes(traces){
    ['A','A Deck · promenade',19,187.16],
    ['T','Boat Deck · bridge and officers’ walk',19.8,169.6],
    ['FRSQ','Officers’ roof, raised roofs and compass platform',23,165],
-   ['CPD','After well, poop and docking bridge',178,231],
+   ['CPD','After well, poop and docking bridge',169,231],
  ]
  const svg=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1790" width="1700" height="1790">
  <style>text{font-family:system-ui,sans-serif;fill:#16334b} .h{font-size:20px;font-weight:600} .b{font-size:15px} .n{font-size:12px;fill:white;font-weight:700;text-anchor:middle}</style>

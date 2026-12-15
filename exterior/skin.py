@@ -68,6 +68,7 @@ def plating(q,hull):
             previous=q.strakes[j-1] if j else 0
             for a in joints(q,sign,j):
                 if not (15.4 if previous<3 else -34)<a<end:continue
+                if j==0 and any(abs(a-u)<.5 for u in q.coveredLights):continue
                 lo,hi=seam(a),hull.sheer(a)-(previous or .19)
                 # Upper strap margins visible across adjoining courses.
                 l,r=q.centralButts['limits']
@@ -143,6 +144,7 @@ def fasteners(q,skin,register):
         # Suppress heads in the clear openings, including the coaming margin.
         ports=register[key]['ports']
         def shell_head(s,h):
+            if -1.6<h<-.5 and any(abs(s-u)<.5 for u in q.coveredLights):return
             if any(abs(s-u)<w/2+r+.04 and abs(h-v)<l/2+r+.04 for u,v,w,l in skin.doors[sign]):return
             if any(abs(s-u)<r+d/2+.045 and abs(h-v)<r+d/2+.045 for u,v,d in ports):return
             head(s,skin.sheer(s)+h)

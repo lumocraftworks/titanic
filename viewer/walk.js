@@ -32,9 +32,10 @@ export const views=[
  ['After cargo cranes',4.55,-191.9,2.76,.42,'C'],
  ['Wheelhouse · main helm',0,-26.95,0,-.16,'T'],
  ['Port promenade · chairs',-11.32,-88.7,aft,-.07,'A'],
- ['Officers’ roof ladder',q.roofLadder[0],.66-q.roofLadder[1],aft,.37,'T']
+ ['Officers’ roof ladder',q.roofLadder[0],.66-q.roofLadder[1],aft,.37,'T'],
+ ['C Deck · covered promenade',11.95,-171.15,aft,-.08,'C']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -61,6 +62,7 @@ const names={F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Sm
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
+ if(level==='C'&&-y<182.82&&Math.abs(x)>7.25)return 'C Deck · covered promenade'
  if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
 }
@@ -165,6 +167,7 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  if(pos.level==='I')return 'Cross to the other flight and turn forward'
+ if(pos.level==='C'&&s<182.82&&a>7.25)return 'Second class · aft to the well or inboard to the B Deck stair'
  if(pos.level==='C'&&s<183.3)return 'Aft entrance · side doors lead to the covered promenade'
  if(pos.level==='R')return 'Compass stair · approach from aft between the skylight and platform'
  if(pos.level==='Q')return 'Compass platform · descend facing aft'

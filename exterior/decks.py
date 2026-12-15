@@ -22,7 +22,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     solid('B',25.9,154.6,-13.45,13.45,2.7432)
     solid('B',154.6,157.8,-8.82,8.82,2.7432)
     solid('B',164.6,175.9,-8.86,8.86,2.7432)
-    entrance(q,routes,area,solid,box,face)
+    entrance(q,routes,area,solid,box,face,width)
     for u in [15.24,198.96]:
         box('shell','chalk',0,u,-2.86,2*width(u),.085,2.86)
     for name,lo,hi,x,start,end,w in q.flights:

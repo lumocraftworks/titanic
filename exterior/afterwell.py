@@ -1,16 +1,21 @@
 """Return stair in the second-class entrance at the forward end of the aft well."""
-def entrance(q,routes,area,solid,box,face):
+def entrance(q,routes,area,solid,box,face,width):
     # The B deck ends at the outer stairs, but runs on over the C entrance.
-    # Limit the working C promenade to the aft bay next to the library.
+    # End the exterior study at the forward end of the eight-light run.
     def block(level,a,b,l,r):
         routes['obstacles'].append([level,a,b,l,r])
     def wall(level,a,b,l,r,h=2.75):
         solid(level,a,b,l,r,h)
-    area('C',178.65,182.88,-13.15,13.15)
-    for x in range(-6,6):
-        box('shell','deck',(x+.5)*2.22,180.765,-2.8732,2.22,4.23,.13)
-    # Forward boundary of the limited C model. Library and No. 4 hatch envelopes.
-    wall('C',178.65,179.38,-7.25,7.25)
+    area('C',170.25,182.88,-13.02,13.02)
+    for i in range(12):
+        a,b=[170.05+k*(182.88-170.05)/12 for k in (i,i+1)]
+        for j in range(-6,6):
+            face('shell','deck',[(width(s)*x/6,s,q.levels['C'])
+                 for s,x in [(a,j),(a,j+1),(b,j+1),(b,j)]])
+    end=width(170.22)-.025
+    wall('C',170.05,170.22,-end,end)
+    wall('C',170.05,176.31,-8.85,8.85)
+    wall('C',176.31,179.38,-7.25,7.25)
     area('B',182.88,183.18,-2.89,2.89)
     area('I',184.70,186.35,-2.85,2.85)
     box('shell','deck',0,185.775,q.levels['I']-.13,5.8,2.15,.13)
@@ -26,7 +31,32 @@ def entrance(q,routes,area,solid,box,face):
     box('shell','chalk',0,187.22,-2.80,7.8,.14,2.82)
     for side in (-1,1):
         def limits(l,r):return sorted([side*l,side*r])
-        wall('C',178.65,179.98,*limits(7.25,9.86),.74)
+        # Paired No. 4 hatch envelopes and the side passages out of the well.
+        wall('C',176.31,178.92,*limits(7.25,9.56),.78)
+        box('after','deck',side*8.405,177.615,-1.964,2.35,2.65,.06)
+        for a,b in [(7.25,11.42),(12.61,width(182.88)-.015)]:
+            wall('C',182.82,182.88,*limits(a,b))
+        box('shell','chalk',side*12.015,182.85,-.63,1.19,.06,.63)
+        for x in [11.42,12.61]:
+            box('after','chalk',side*x,182.85,-2.7432,.076,.18,2.15)
+        for i in range(7):
+            s=170.62+i*1.84
+            # Fit the channel to the changing house and hull breadths.
+            inner=8.84 if s<176.31 else 7.24
+            outer=width(s)-.048
+            for z,b,h in [(-.24,.019,.249),(-.254,.095,.018),(-.022,.095,.018)]:
+                box('after','chalk',side*(inner+outer)/2,s,z,outer-inner,b,h)
+            for u in [s-.027,s+.027]:
+                face('after','chalk',[(side*x,u,z) for x,z in
+                     [(outer,-.24),(outer-.36,-.24),(outer,-.49)]])
+            box('after','chalk',side*(outer-.014),s,-.49,.029,.095,.47)
+        # Top of the shelter deck hatch and its transverse bearers.
+        for k in range(8):
+            box('after','deck',side*8.405,176.474+k*.326,-1.906,2.29,.316,.035)
+        for x in [7.29,9.52]:
+            box('after','iron',side*x,177.615,-1.974,.057,2.67,.123)
+        for u in [176.32,178.91]:
+            box('after','iron',side*8.405,u,-1.974,2.31,.055,.123)
         for level,x,a,b,lo,hi in [('C',7.25,178.65,183.36,181.12,182.32),
                                   ('B',3,178.72,187.12,180.48,181.83)]:
             l,r=limits(x-.065,x+.065)

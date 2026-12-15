@@ -114,7 +114,11 @@ def absolute(m,pts,section='shell'):
 def upper(s):
     # Match the original foredeck camber at the sheer strake.
     return sheer(s)-camber(curve(s))
-for s,t in zip(stations,stations[1:]):
+# The eight square lights on each side open to the covered C promenades.
+from covered import reveals
+reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
+cuts=sorted(set(stations)|{u+k for u in q.coveredLights for k in (-.39,.39)})
+for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
     for sign in (-1,1):
@@ -125,7 +129,12 @@ for s,t in zip(stations,stations[1:]):
             return [(sign*curve(u),u,k) for k in (base,max(base,high-.085),high)]
         a,b=side(s),side(t)
         # Close small steps at the breaks and keep empty well decks unobstructed.
-        absolute('hull',[a[0],a[1],b[1],b[0]][::sign])
+        if any(abs((s+t)/2-u)<.39 for u in q.coveredLights):
+            def sill(row,h):
+                return (*row[2][:2],row[2][2]+q.levels['C']+h)
+            absolute('hull',[a[0],sill(a,1.33),sill(b,1.33),b[0]][::sign])
+            absolute('hull',[sill(a,2.19),a[1],b[1],sill(b,2.19)][::sign])
+        else:absolute('hull',[a[0],a[1],b[1],b[0]][::sign])
         absolute('buff',[a[1],a[2],b[2],b[1]][::sign])
         if s>=15.24 or t<=0:
             if not wellface and (t<=0 or s>=198.96):

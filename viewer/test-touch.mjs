@@ -60,6 +60,8 @@ try{
  assert.equal(await el('speed').innerText(),'Speed 1×')
  await choose(/Wheelhouse · main helm/)
  await page.locator('#zone',{hasText:'Wheelhouse'}).waitFor({timeout:12000})
+ await choose(/C Deck · covered promenade/)
+ await page.locator('#zone',{hasText:'C Deck · covered promenade'}).waitFor({timeout:12000})
  await choose(/Port promenade · chairs/)
  await page.locator('#zone',{hasText:'A Deck promenade'}).waitFor({timeout:12000})
  assert.deepEqual(errors,[])

@@ -52,6 +52,8 @@ function roundTrip(path){
  trace([...path].reverse(),path.at(-1)[2])
 }
 for(const sign of [-1,1]){
+ roundTrip([[sign*11.95,170.6,'C'],[sign*11.95,191,'C']])
+ assert(!clear(sign*10.1,-182.86,'C'))
  roundTrip([[sign*10.8,191,'C'],[sign*10.8,181.2,'B'],[1.85,181.2,'B'],
             [1.85,185.43,'I'],[-1.85,185.43,'I'],[-1.85,181.72,'C'],
             [sign*11.95,181.72,'C'],[sign*11.95,191,'C']])

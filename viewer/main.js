@@ -127,6 +127,7 @@ async function init(){
    Departure:[1.043169,-.058024,299.097563,47.173675,7.461807],
    PortBow:[2.008741,-.113802,171.047341,17.90423,9.540349],
    Rudder:[-.39,-.09,16,223,-16.7],
+   ShelterC:[.15,.04,9,175.6,-2.68,13.55],
    Gates:[-1.23,.22,4.4,182.88,-.52,10.8],
    Couplings:[-.56,.48,3.9,117.36,7.08,3.08],
    Chains:[.6,.66,3.45,-24.1,1.07,1.27],
@@ -295,6 +296,7 @@ async function init(){
    if(/^Digit[0-9]$/.test(e.code))jump((Number(e.code.slice(5))+9)%10)
    if(e.code==='KeyR')jump(0)
    if(['KeyM','KeyB','KeyN','KeyL','KeyV','KeyG','KeyU','KeyC','KeyY','KeyJ','KeyK','KeyI','KeyX','KeyZ','KeyT','KeyO','KeyQ'].includes(e.code))jump(shortcuts.indexOf(e.code.slice(3)))
+   if(e.code==='Slash')jump(shortcuts.indexOf('/'))
    if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
    if(e.code==='KeyE')useLadder()
