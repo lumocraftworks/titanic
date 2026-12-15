@@ -7,6 +7,7 @@ function release(group){
  const resources=new Set()
  group.traverse(o=>{
    if(!o.isMesh)return
+   if(o.isInstancedMesh)resources.add(o)
    resources.add(o.geometry)
    for(const m of [o.material].flat()){
      resources.add(m)
@@ -29,11 +30,15 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
    group.name=name
-   const close=[]
+   const close=[],chairs=[]
    group.userData.close=close
    model.traverse(obj=>{
      if(!obj.isMesh)return
      if(!lowerWire&&obj.userData.name?.includes('.A.Wire.Lower.'))return
+     if(obj.userData.name?.startsWith('DiningChair')){
+       chairs.push(obj)
+       return
+     }
      const geo=obj.geometry.clone().applyMatrix4(obj.matrixWorld)
      if(name in fine){
        obj.material.side=T.DoubleSide
@@ -48,6 +53,18 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
      if(!groups.has(obj.material))groups.set(obj.material,[])
      groups.get(obj.material).push(geo)
    })
+   if(chairs.length){
+     const {geometry,material}=chairs[0]
+     material.side=T.DoubleSide
+     const seats=new T.InstancedMesh(geometry,material,chairs.length)
+     chairs.forEach((o,i)=>seats.setMatrixAt(i,o.matrixWorld))
+     seats.computeBoundingBox()
+     seats.name='Dining chairs'
+     seats.userData.range=5
+     seats.visible=false
+     close.push(seats)
+     group.add(seats)
+   }
    for(const [mat,parts] of groups){
      mat.side=T.DoubleSide
      const obj=new T.Mesh(mergeGeometries(parts),mat)
@@ -93,7 +110,7 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
  function closeDetail(position){
    for(const group of live.values()){
      for(const mesh of group.userData.close){
-       const distance=mesh.geometry.boundingBox.distanceToPoint(position)
+       const distance=(mesh.isInstancedMesh?mesh.boundingBox:mesh.geometry.boundingBox).distanceToPoint(position)
        mesh.visible=distance<mesh.userData.range+(mesh.visible?2:0)
      }
    }

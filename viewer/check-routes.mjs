@@ -15,13 +15,19 @@ roundTrip([[-12.41,163.32,'E'],[0,163.32,'k'],[12.41,163.32,'E']])
 roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[0,51.38,'1'],[3.87,51.38,'d']])
 for(const side of [-1,1]){
  roundTrip([[side<0?-5.78:6.85,163.32,'E'],[1.85,163.32,'k'],[1.85,158.7,'p'],
-   [-1.85,158.7,'p'],[-1.85,162.6,'j']])
+   [-1.85,158.7,'p'],[-1.85,162.6,'j'],[1.85,162.6,'j'],[1.85,158.7,'o'],
+   [-1.85,158.7,'o'],[-1.85,162.6,'C'],[1.85,162.6,'C'],[1.85,158.7,'M'],
+   [-1.85,158.7,'M'],[-1.85,162.6,'B'],[1.85,162.6,'B'],[1.85,158.7,'H'],
+   [-1.85,158.7,'H'],[-1.85,162.6,'J'],[1.85,162.6,'J'],[1.85,158.7,'K'],
+   [-1.85,158.7,'K'],[-1.85,162.6,'T']])
  roundTrip([[side<0?-5.78:6.85,181.42,'E'],[-1.85,181.42,'k'],[-1.85,185.43,'p'],
    [1.85,185.43,'p'],[1.85,181.72,'j']])
  const [c,run,width]=q.passage.dining
  for(const lane of [.5,1.5]){
    const x=side*lane*width/4,t=side*(run/2+1.04)
-   roundTrip([[-5.78,c+t,'E'],[x,c+t,'z'],[x,c-t,'m']])
+   roundTrip([[-5.78,c+t,'E'],[x,c+t,'z'],[x,c-t,'m'],
+     [side*12.34,c-t,'m'],[side*12.34,c-side*14.62,'m'],
+     [side*6.91,c-side*14.62,'m'],[side*6.91,c-t,'m'],[-side*12.34,c-t,'m']])
  }
 }
 // Outer caps project 12 cm into the lane. Check the collision limit on
@@ -57,6 +63,7 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
  const b=a+landing+run,m=a+landing/2,walk=b+1.14
  for(const side of [-1,1]){
    const x=side*(w+.86),path=[[0,walk,levels[0]]]
+   if(fore)path.unshift([side<0?-5.78:6.85,57.1,'E'],[0,57.1,'e'])
    for(let i=0;i<turns.length;i++){
      const hi=levels[i+1]
      const lane=fore&&[1,4].includes(i)?side*.79:0

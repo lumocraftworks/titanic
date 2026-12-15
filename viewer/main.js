@@ -246,9 +246,10 @@ async function init(){
    eye=standing?p.standing:p.seated
    keys.clear();dialog()?.close()
  }
+ const linkKeys=['BracketLeft','BracketRight','Comma','Period','Semicolon','Quote']
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i].replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
@@ -310,6 +311,10 @@ async function init(){
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
+   if(e.shiftKey&&linkKeys.includes(e.code)){
+     jump(shortcuts.indexOf('E'+(1+linkKeys.indexOf(e.code))))
+     return
+   }
    if(e.shiftKey&&e.code==='Digit0')jump(shortcuts.indexOf('G8'))
    else if(e.shiftKey&&/^Digit[3-9]$/.test(e.code))jump(shortcuts.indexOf('G'+(Number(e.code.slice(5))-2)))
    else if(e.shiftKey&&/^Digit[12]$/.test(e.code))jump(shortcuts.indexOf('B'+e.code.slice(5)))

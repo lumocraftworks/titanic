@@ -107,7 +107,7 @@ def plating(q,hull,register):
                         hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'hull',
                                [butt((base+bot-lo+(top-bot)*i/4)/(hi-lo)) for i in range(5)],zone(a))
 
-def openings(skin,register):
+def openings(skin,register,q):
     """Closed exterior reveals. Coordinates follow the shell, including below C."""
     skin.doors={}
     for side,key in [(1,'starboard'),(-1,'port')]:
@@ -140,7 +140,8 @@ def openings(skin,register):
         for s in data['coal']:hatch(s,-9.53,.56,.715,'Coal')
         for s in data['ash']:hatch(s,-7.59,.85,1.65,'Ash')
         for s in [51.5,55.1]:hatch(s,-4.65,1.42,1.67,'Landing',True)
-        for s in [163.7,175.6]:hatch(s,-7.37,1.56,1.78,'Cargo')
+        landing,w,h,_=q.passage['gangway']
+        for s in [landing,175.6]:hatch(s,-7.37,w,h,'Cargo')
         for s in [166.7,169.4]:hatch(s,-1.53,1.31,1.94,'Landing')
         for s,z,diameter in data['ports']:
             r=diameter/2

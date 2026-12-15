@@ -50,9 +50,15 @@ export const views=[
  ['Working passage · port',-5.78,-17,aft,-.04,'E'],
  ['Library · down to D',-1.85,-164.1,0,-.24,'C'],
  ['Forward · F to G',5.1829,1.37,0,-.27,'f'],
- ['Forward Grand · D Deck lamps',-.92,-58.93,0,.066,'d']
+ ['Forward Grand · D Deck lamps',-.92,-58.93,0,.066,'d'],
+ ['Working passage · Grand door',-6.46,-57.1,Math.PI/2,-.06,'E'],
+ ['Working passage · aft entrance',-6.2,-203.04,Math.PI/2,-.06,'E'],
+ ['E Deck · dining descent',-2.286,-91.65,aft,-.41,'z'],
+ ['Third class · forward dining',-12.35,-91.98,.99,-.08,'m'],
+ ['Third class · after dining',9.66,-109.12,.38,-.11,'m'],
+ ['E Deck · gangway passage',-11.78,-163.32,Math.PI/2,-.08,'E']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -113,7 +119,7 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
 export function zone(x,y,level='W'){
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
  if(level==='z')return 'E Deck · dining stairs'
- if(level==='m')return 'F Deck · dining landing'
+ if(level==='m')return -y<q.passage.dining[0]?'F Deck · forward dining':'F Deck · after dining'
  if(level==='E'&&Math.abs(-y-q.passage.doors[1][1])<1.37)return 'E Deck · cross passage'
  if(level==='E'&&x>0&&-y>15.24)return 'E Deck · starboard alley'
  if(level==='E'&&-y>=15.24)return 'E Deck · working passage'
@@ -273,7 +279,8 @@ export function guidance(pos){
  if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
  if(label.includes(' Grand · ')){
    if(pos.level==='T'||(pos.level==='A'&&s>120))return 'Walk alongside the opening and turn inboard to descend'
-   if(pos.level==='e'||(pos.level==='C'&&s>120))return 'Face forward and climb the broad centre stair'
+   if(pos.level==='e')return 'Centre stair up · port to working passage · starboard to accommodation alley'
+   if(pos.level==='C'&&s>120)return 'Face forward and climb the broad centre stair'
    return 'Centre flight up · side flights down'
  }
  if(['o','p','q','r'].includes(pos.level))return 'Cross to the opposite flight and turn back'
@@ -282,7 +289,7 @@ export function guidance(pos){
    return s<170?'Port down · starboard up':'Starboard down · port up'
  }
  if(pos.level==='z')return 'Port pair down aft · starboard pair down forward'
- if(pos.level==='m')return 'F dining landing · return up the facing stair'
+ if(pos.level==='m')return s<q.passage.dining[0]?'Starboard pair up to E · return by the stair to change rooms':'Port pair up to E · return by the stair to change rooms'
  if(pos.level==='E'&&s>=15.24){
    if(Math.abs(s-163.32)<1.37)return 'Cross passage · second class inboard · gangway closed outboard'
    if(pos.x>0)return 'Starboard alley · forward Grand and both second-class stairs'
@@ -290,6 +297,7 @@ export function guidance(pos){
    if(s>187)return 'Aft to third-class entrance · forward to second-class stairs'
    return 'Working passage · forward Grand, dining and second-class doors inboard'
  }
+ if(pos.level==='N'&&s<203.65)return 'Port doorway to the working passage · face aft to descend'
  if(pos.level==='N'||pos.level==='h')return 'Walk forward beside the stair and turn aft to descend'
  if(pos.level==='E'&&s>0&&pos.x>0)return 'Starboard landing · return to D'
  if(pos.level==='E'&&s>0)return 'Port · aft to the working passage or forward around the stair to descend'

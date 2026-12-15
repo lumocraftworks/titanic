@@ -91,7 +91,7 @@ def passage(q,routes,area,solid,box,face):
                 if level=='k' and v-u>2:
                     outside=R if bank else L
                     gaps[outside].append((u,v))
-                    end=12.87 if bank else -12.87
+                    end=cfg['gangway'][3]*(1 if bank else -1)
                     l,r=sorted((outside,end))
                     corridor(u,v,l,r)
                     for s in [u,v]:wall(s-.04,s+.04,l,r)
@@ -109,6 +109,14 @@ def passage(q,routes,area,solid,box,face):
             elif bank:wall(a-.04,a+.04,L,R)
             if i==len(strips)-1:wall(b-.04,b+.04,L,R)
     dining(q,routes,area,solid,box)
+    # Open inspection doors. Leaves are parked against the passage reveals.
+    for level,x,u,v in branches(q):
+        if level=='z':continue
+        side=1 if x>0 else -1
+        width=min(1.09,(v-u)-.13)
+        for s in ([u+.085,v-.085] if v-u>2 else [u+.085]):
+            routes['obstacles'].append(['E',s-.043,s+.043,*sorted((x,x+side*width))])
+
 
 def dining(q,routes,area,solid,box):
     c,run,width=q.passage['dining']
@@ -117,6 +125,10 @@ def dining(q,routes,area,solid,box):
     fore,aft=a-2.04,b+2.04
     for level in ['z','m']:
         z=q.levels[level]
+        if level=='m':
+            from saloon import rooms
+            rooms(q,routes,area,solid,box)
+            continue
         area(level,fore+.21,aft-.21,l+.23,r-.23)
         for s in [fore,aft]:solid(level,s-.04,s+.04,l,r,2.59)
         for X in [l,r]:
@@ -124,31 +136,23 @@ def dining(q,routes,area,solid,box):
                 solid(level,u,v,X-.04,X+.04,2.59)
         def slab(i,j,u,v,h):
             box('shell','deck',(i+j)/2,(u+v)/2,h-.115,j-i,v-u,.115)
-        if level=='m':
-            slab(l,r,fore,aft,z)
-            for side in [-1,1]:
-                # Guard the backs of the flights.
-                for h in [.46,.97]:
-                    box('shell','iron',side*width/4,b if side>0 else a,z+h,width/2,.052,.054)
-                for x in [0,side*width/2]:
-                    box('shell','iron',x,b if side>0 else a,z,.062,.062,1.02)
-        else:
-            slab(l,r,fore,aft,z+2.7432)
-            slab(l,r,fore,a,z)
-            slab(l,r,b,aft,z)
-            slab(l,-width/2,a,b,z)
-            slab(width/2,r,a,b,z)
-            routes['wells'].append([level,a,b,-width/2,width/2])
-            for side in [-1,1]:
-                bottom,top=(b,a) if side<0 else (a,b)
-                for lane in [.5,1.5]:
-                    routes['stairs'].append(['Dining', 'm','z',side*lane*width/4,bottom,top,width/4])
-                for h in [.46,.97]:
-                    box('shell','iron',side*width/4,bottom,z+h,width/2,.052,.054)
-                for x in [0,side*width/2]:
-                    box('shell','iron',x,bottom,z,.062,.062,1.02)
+        slab(l,r,fore,aft,z+2.7432)
+        slab(l,r,fore,a,z)
+        slab(l,r,b,aft,z)
+        slab(l,-width/2,a,b,z)
+        slab(width/2,r,a,b,z)
+        routes['wells'].append([level,a,b,-width/2,width/2])
+        for side in [-1,1]:
+            bottom,top=(b,a) if side<0 else (a,b)
+            for lane in [.5,1.5]:
+                routes['stairs'].append(['Dining', 'm','z',side*lane*width/4,bottom,top,width/4])
+            for h in [.46,.97]:
+                box('shell','iron',side*width/4,bottom,z+h,width/2,.052,.054)
+            for x in [0,side*width/2]:
+                box('shell','iron',x,bottom,z,.062,.062,1.02)
 
 def finish(q,batches,deck):
+    thresholds(q,batches,deck)
     for bank,strips in enumerate(rows(q)):
         for a,b,l,r in strips:
             for i in range(int((b-a)/1.8288)):
@@ -167,3 +171,47 @@ def finish(q,batches,deck):
                     def at(v):return X,-v,deck(X,v,'E')+height(q,v)-q.levels['E']+2.43+radius
                     d.rod('chalk',at(s),at(end),radius,True,8)
                     d.rod('iron',at(s),at(min(s+.048,end)),radius+.025,True,10)
+
+def thresholds(q,batches,deck):
+    for level,x,u,v in branches(q):
+        side=1 if x>0 else -1
+        s=(u+v)/2
+        z=deck(x,s,level)
+        d=Parts(batches,'PassageFrame',zone(s),(x,s,z))
+        # Face mouldings, protective corners and a low threshold strip.
+        d.box('iron',0,0,.003,.27,v-u,.019,True)
+        for hand in [-1,1]:
+            Y=hand*((v-u)/2-.024)
+            for X in [-.124,.124]:
+                d.box('chalk',X,Y,.022,.034,.079,2.12,True)
+                d.box('iron',X,Y,.024,.043,.083,.186,True)
+                d.box('deck',X,0,2.104,.044,v-u+.13,.067,True)
+        if level=='z':continue
+        w=min(1.09,v-u-.13)
+        for Y in ([(v-u)/2-.085,.085-(v-u)/2] if v-u>2 else [(v-u)/2-.085]):
+            direction=-1 if Y>0 else 1
+            d.box('deck',side*w/2,Y,.034,w,.057,2.045,True)
+            for h in [.121,.86,1.96]:d.box('deck',side*w/2,Y,h,w,.097,.076,True)
+            for X in [side*.073,side*(w-.073)]:d.box('deck',X,Y,.03,.09,.097,2.04,True)
+            for h in [.21,1.03,1.764]:
+                d.rod('iron',(0,Y,h),(0,Y,h+.118),.025,True)
+                d.box('buff',side*.05,Y+.048*direction,h,.101,.014,.09,True)
+            X=side*(w-.119)
+            d.box('buff',X,Y+.05*direction,.918,.069,.019,.16,True)
+            d.rod('buff',(X,Y,.99),(X,Y+.129*direction,.99),.021,True)
+            d.rod('buff',(X,Y+.129*direction,.99),(X-side*.134,Y+.129*direction,.99),.017,True)
+    # Match both shell entries in station and width. Keep the hull closed.
+    s,w,h,limit=q.passage['gangway']
+    for side in [-1,1]:
+        x=side*(limit-.067)
+        d=Parts(batches,'GangwayInside','after',(x,s,deck(x,s,'k')),(0,-side))
+        d.box('port',0,.029,.12,w,.061,h,True)
+        for j in [-1,1]:
+            d.box('chalk',j*w/2,.06,.081,.098,.141,h+.136,True)
+            d.box('chalk',0,.06,h/2+.124+j*h/2,w,.127,.081,True)
+            d.box('iron',0,.065,h/2+.132+j*.465,w-.04,.058,.082,True)
+            for k in [-1,1]:
+                d.rod('iron',(k*.683,.099,.94+j*.512),(k*.683,.099,1.12+j*.512),.036,True)
+                d.rod('buff',(k*.683,.094,1.05+j*.512),(k*.683,.16,1.05+j*.512),.022,True)
+        d.rod('deck',(-.46,.124,1.04),(.46,.124,1.04),.036,True)
+        for X in [-.44,.44]:d.rod('iron',(X,.052,1.04),(X,.126,1.04),.043,True)

@@ -34,7 +34,7 @@ def export(name,objects):
     for ob in objects:
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',
-        use_selection=True,export_apply=True,export_yup=True,export_texcoords=False)
+        use_selection=True,export_apply=name!='amidships',export_yup=True,export_texcoords=False)
 # Keep the two accurate deck surfaces in the common shell.
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
@@ -187,7 +187,7 @@ from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
 from skin import openings,fasteners
-openings(skin,register)
+openings(skin,register,q)
 plating(q,skin,register)
 fasteners(q,skin,register)
 from names import lettering
@@ -209,6 +209,8 @@ from wellstairs import trim
 trim(q,batches,deck_z)
 from lower import finish,sidelights
 sidelights(batches,register,sheer)
+from saloon import furnish,chairs
+furnish(q,batches,deck_z,register,sheer)
 finish(q,batches,deck_z)
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
@@ -292,6 +294,7 @@ for (section,key,*part),(v,f) in batches.items():
         assert section!='shell'
         section='fine-'+section
     sections.setdefault(section,[]).append(ob)
+chairs(q,deck_z,scene,sections['amidships'],materials)
 fine={}
 for name,obs in sections.items():
     export(name,obs)
@@ -308,7 +311,7 @@ for n,col in q.frames:
     ob.location=(0,38.1+(col-12120)*259.08/(12096-1566),q.keel)
     ob.empty_display_size=.8;refs.objects.link(ob)
 bpy.data.texts.load(str(root/'exterior/controls.json'))
-scene['Study']='Exterior study only. See docs/sprint11.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
+scene['Study']='Exterior and route study. See docs/sprint15.md, docs/skin.md, docs/outfit.md and docs/form.md for evidence and limits.'
 bpy.ops.object.select_all(action='DESELECT')
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
