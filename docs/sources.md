@@ -1,5 +1,7 @@
 # Source register
 
+[Study 18](sprint18.md) records the inquiry compartment fit, deck reservations, inferred access, hatch allowances and evidence for Boat Deck windows and boat covers.
+
 [Study 17](sprint17.md) records the evidence and inference behind the repeated promenade construction, Grand Staircase walls and collapsible boat supports.
 
 [Study 16](sprint16.md) records evidence grades for the service stair, deckhouses, [wing cabs](https://titanic-cad-plans.website/wp-content/uploads/2024/11/The-Instruments-and-Equipment-of-Titanics-Navigating-Bridge.pdf#page=14), [chart-room lights](https://rms-titanic.fr/otb/glossaire/titanic_chart_room_windows.pdf), [30 ft boat frames](https://titanic-cad-plans.website/wp-content/uploads/2024/10/30-ft.-lifeboat-article.pdf#page=2) and deck equipment. The [comparison gallery](views/review16/index.html) links each reference and records which views have surveyed image points.
