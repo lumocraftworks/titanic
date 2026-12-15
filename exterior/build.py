@@ -1,6 +1,7 @@
 """Build section assets from the reopened review scene. Axes match blockout/build.py."""
 from pathlib import Path
 from types import SimpleNamespace
+from mathutils import Vector
 import bpy, json, math
 root=Path(__file__).resolve().parents[1]
 out=root/'dist/form'
@@ -34,7 +35,7 @@ def export(name,objects):
     for ob in objects:
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',
-        use_selection=True,export_apply=name!='amidships',export_yup=True,export_texcoords=False)
+        use_selection=True,export_apply=name not in ('amidships','fine-bridge','fine-after'),export_yup=True,export_texcoords=False)
 # Keep the two accurate deck surfaces in the common shell.
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
@@ -300,12 +301,15 @@ for (section,key,*part),(v,f) in batches.items():
         section='fine-'+section
     sections.setdefault(section,[]).append(ob)
 chairs(q,deck_z,scene,sections['amidships'],materials)
+from boats import frame_sets
+frame_sets(q,routes,deck_z,scene,sections,materials)
+bpy.context.view_layer.update()
 fine={}
 for name,obs in sections.items():
     export(name,obs)
     if name.startswith(('fine-','caps-')):
         # Browser world axes are starboard, up, aft.
-        fine[name]=[[[round(fn(v[i] for v in ob.bound_box)*sign,3)
+        fine[name]=[[[round(fn(v[i] for v in [(ob.matrix_world @ Vector(corner)) for corner in ob.bound_box])*sign,3)
                       for i,sign,fn in [(0,1,a),(2,1,a),(1,-1,b)]]
                      for a,b in [(min,max),(max,min)]] for ob in obs]
 (out/'fine.json').write_text(json.dumps(fine))

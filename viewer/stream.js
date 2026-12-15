@@ -30,11 +30,15 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
    group.name=name
-   const close=[],chairs=[]
+   const close=[],chairs=[],frames=[]
    group.userData.close=close
    model.traverse(obj=>{
      if(!obj.isMesh)return
      if(!lowerWire&&obj.userData.name?.includes('.A.Wire.Lower.'))return
+     if(obj.userData.name?.startsWith('LifeboatFrames.')){
+       frames.push(obj)
+       return
+     }
      if(obj.userData.name?.startsWith('DiningChair')){
        chairs.push(obj)
        return
@@ -53,6 +57,20 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
      if(!groups.has(obj.material))groups.set(obj.material,[])
      groups.get(obj.material).push(geo)
    })
+   if(frames.length){
+     // Split visibility by individual boat while retaining one regional draw.
+     const {geometry,material}=frames[0]
+     material.side=T.DoubleSide
+     geometry.computeBoundingBox()
+     const batch=new T.InstancedMesh(geometry,material,frames.length)
+     batch.name='30 ft frames'
+     batch.userData.boats=frames.map(o=>({matrix:o.matrixWorld.clone(),visible:false,
+       box:geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)}))
+     batch.visible=false
+     batch.frustumCulled=false
+     close.push(batch)
+     group.add(batch)
+   }
    if(chairs.length){
      const {geometry,material}=chairs[0]
      material.side=T.DoubleSide
@@ -110,6 +128,21 @@ export async function stream(scene,renderer,{lowerWire=true}={}){
  function closeDetail(position){
    for(const group of live.values()){
      for(const mesh of group.userData.close){
+       if(mesh.userData.boats){
+         let changed=false
+         for(const boat of mesh.userData.boats){
+           const visible=boat.box.distanceToPoint(position)<(boat.visible?15:13)
+           if(visible!==boat.visible)changed=true
+           boat.visible=visible
+         }
+         if(changed){
+           mesh.count=0
+           for(const boat of mesh.userData.boats)if(boat.visible)mesh.setMatrixAt(mesh.count++,boat.matrix)
+           mesh.instanceMatrix.needsUpdate=true
+           mesh.visible=mesh.count>0
+         }
+         continue
+       }
        const distance=(mesh.isInstancedMesh?mesh.boundingBox:mesh.geometry.boundingBox).distanceToPoint(position)
        mesh.visible=distance<mesh.userData.range+(mesh.visible?2:0)
      }

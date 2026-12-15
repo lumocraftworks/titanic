@@ -44,10 +44,10 @@ def hull(d,L,B,H,fold):
         for i in [-.59,-.19,.19,.59]:
             d.box('iron',i*L/2,0,z+.06*i**4,.08,B*shape(i),.028,True)
     else:
-        d.girder('deck',(-L*.45,0,0),(L*.45,0,0),.067,.114)
+        d.girder('deck',(-L*.45,0,0),(L*.45,0,0),2.5*IN,5*IN)
         for k in [-.62,-.21,.21,.62]:
             d.box('deck',k*L/2,0,z-.205,.216,B*shape(k)*.97,.045)
-        for i in range(-8,9):
+        for i in (range(-8,9) if L<30*12*IN else []):
             row=rows[i+10]
             d.pipe('deck',[(x,y*.965,h+.028) for x,y,h in row],.017,True,4)
         for i in [-1,1]:
@@ -131,7 +131,11 @@ def boats(q,nav,batches,deck):
                 tackle=Parts(batches,'Detail.Tackle.'+p.name,sec,(root,at,h))
                 for j in [-1,1]:
                     for Y,H in [(0,3),(y,bottom)]:
+                        # Retaining collars at the two block pins.
                         X=reach+j*.104
+                        tackle.rod('buff',(X+j*.013,Y,H),(X+j*.026,Y,H),.064,True,10)
+                        for k in [-1,1]:
+                            tackle.rod('port',(X,Y,H+k*.094),(X+j*.025,Y,H+k*.094),.017,True,6)
                         tackle.box('iron',X,Y,H-.129,.032,.175,.258,True)
                         tackle.rod('port',(X,Y,H),(X+j*.047,Y,H),.041,True,8)
                     tackle.rod('deck',(reach+j*.042,.074,2.97),(reach+j*.042,y+.074,bottom),.013,True,5)
@@ -183,3 +187,51 @@ def loose_gear(d,L,B,H,cut):
                     gear.rod('iron',(t+a*.046,Y,H-.19),(t+a*.046,Y,H-.04),.011,True,5)
                     gear.rod('iron',(t-.046,Y,H-.115+a*.075),(t+.046,Y,H-.115+a*.075),.011,True,5)
                 gear.girder('iron',(t,j*(w+.04),-.23),(t,j*.65,-.39),.05,.047,True)
+
+def frame_sets(q,nav,deck,scene,sections,materials):
+    """Board of Trade scantlings via Read, 30 ft article p. 2.
+    One linked mesh, positioned independently in each 30 ft boat.
+    """
+    import bpy
+    L,B,H=360*IN,109*IN,48*IN
+    data={}
+    d=Parts(data,'Ribs','bridge',(0,0,0),(0,1))
+    pitch=9*IN
+    # Leave the end station at each stem. The half-moulding follows the
+    # normals of the original sectional polygon, including the turn of bilge.
+    for i in range(-19,20):
+        t=2*i*pitch/L
+        half=B/2*shape(t)
+        rise=.185*t**4
+        section=[(sign*f*half,H*(h-.11)/.89+rise)
+                 for sign in [-1,1] for f,h in
+                 [(.035,.11),(.38,.16),(.76,.4),(.95,.7),(1,1)][::sign]]
+        rings=[]
+        for k,(y,z) in enumerate(section):
+            a,b=section[max(0,k-1)]
+            c,e=section[min(len(section)-1,k+1)]
+            norm=((e-b)**2+(c-a)**2)**.5
+            rings.append([(i*pitch+dx*IN,y-(e-b)*v*IN/norm,z+(c-a)*v*IN/norm)
+                          for dx,v in [(-.875,0),(.875,0),(.875,.875),(-.875,.875)]])
+        d.sweep('deck',rings,True)
+        if abs(i)<18:
+            d.box('deck',i*pitch,0,rise+.024,1.75*IN,.74*half,3*IN,True)
+    d.box('deck',0,0,.093,L*.76,3.5*IN,5*IN,True)
+    for sign in (-1,1):
+        # Clamps and the rubbing strake follow the sheer of the gunwale.
+        for inset,down,width,height in [(2.1,8.7,2,2.25),(-.5,3.75,1.5,1.5)]:
+            d.sweep('deck',[[(t*L/2,sign*(B/2*shape(t)+IN*(j*width/2-inset)),
+                  H+.185*t**4+IN*(k*height/2-down)) for j,k in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+                  for t in [i/10 for i in range(-9,10)]],True)
+    vertices,faces=next(iter(data.values()))
+    mesh=bpy.data.meshes.new('30 ft boat framing')
+    mesh.from_pydata(vertices,[],faces)
+    mesh.update()
+    mesh.materials.append(materials['deck'])
+    for number,x,s,*_ in nav['boats']:
+        if not isinstance(number,int) or number<=2:continue
+        region='fine-bridge' if number<=8 else 'fine-after'
+        ob=bpy.data.objects.new('LifeboatFrames.%02d'%number,mesh)
+        ob.location=(x,-s,deck(12,s,'T')+.47)
+        scene.collection.objects.link(ob)
+        sections[region].append(ob)
