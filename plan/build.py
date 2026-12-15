@@ -76,6 +76,10 @@ for o in spaces:
         assert a<=s<=b and l<=x<=r,(o['id'],s,x)
         gate(o,s,x,face,'model' if flag else 'inferred')
 # Continuous floors split only to reserve space for the casings.
+split,limit,trunk,back,*_=q['passenger']['serviceB']
+for x in [(split-trunk)/2,(limit+trunk)/2]:
+    room,=locate('B',back-.1,x)
+    gate(room,back,x,'a','model','open edge',name='Pantry around casing')
 p=q['publicA']
 for sign in (-1,1):
     for s,x,name in [(p['hearth'],p['smokeDoor'],'Hearth'),(p['bookcase'],4.12,'Lounge'),(p['ventEnd'],p['smokeDoor'],'Smoking room')]:

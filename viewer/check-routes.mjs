@@ -262,6 +262,12 @@ publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
             [-door,132],[-door,150.62],[-5.6,150.62],[-5.6,165.08]])
 // Climb from B, change sides through the lounge and descend to B by the
 // other Grand. Carry the same visitor across both half landings.
+// Cross the after Grand from A to B, visit both rooms and continue to C.
+roundTrip([...grandApproach(q.grand.after,1,'7').reverse(),[0,135.41,'B'],
+ [5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B'],[11,141,'B'],
+ [5.7,141,'B'],[5.7,135.41,'B'],[3.44,135.41,'B'],[3.44,130.825,'B'],
+ [0,130.825,'6'],[0,135.41,'C']])
+roundTrip([[-7.45,153],[-7.45,140.7],[-1.85,140.7],[-1.85,153],[5.7,153]].map(([x,s])=>[x,s,'B']))
 function grandApproach([a,run,width,landing],sign,turn){
  const foot=a+run+landing+1.14,mid=a+landing/2,x=sign*(width+.86)
  return [[0,foot,'B'],[0,mid,turn],[x,mid,'A'],[x,foot,'A']]

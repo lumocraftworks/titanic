@@ -3,7 +3,8 @@ def rooms(q,routes,area,solid,box):
     p=q.passenger
     Z=q.levels
     routes['passenger']=[]
-    def wall(level,s,l,r,doors=(),axis=False):
+    routes['restaurantService']=[]
+    def wall(level,s,l,r,doors=(),axis=False,group='passenger'):
         # A door in a transverse wall is centred at x. Swap for a side wall.
         h={'d':3.075,'B':2.62,'C':2.74}[level]
         def piece(a,b):
@@ -24,7 +25,7 @@ def rooms(q,routes,area,solid,box):
                 trim(u,.16,.2,2.05,.13,'buff')
             trim(x,w+.24,.18,2.18,.112,'deck')
             trim(x,w+.34,.205,2.29,.043,'deck')
-            routes['passenger'].append([level,x if axis else s,s if axis else x,w,label,'x' if axis else 's'])
+            routes[group].append([level,x if axis else s,s if axis else x,w,label,'x' if axis else 's'])
             l=b
         piece(l,r)
     def floor(level,a,b,l,r):
@@ -95,7 +96,15 @@ def rooms(q,routes,area,solid,box):
     wall('B',a,-7.35,7.35,[(door,2.08,'Restaurant reception')])
     floor('B',a,b,4,width)
     floor('B',b,end,-width,width)
-    solid('B',a,b,-width,4,2.62)
+    floor('B',a,b,-width,4)
+    split,limit,trunk,back,passage,ret,serve=p['serviceB']
+    group='restaurantService'
+    wall('B',a,-width,-7.35)
+    wall('B',-width,a,b,axis=True)
+    wall('B',limit,a,b,axis=True)
+    wall('B',split,a,b,[(passage,1.34,'Kitchen to pantry')],True,group)
+    solid('B',a,back,-trunk,trunk,2.62)
+    wall('B',b,-width,limit,[(ret,1.22,'Kitchen return'),(serve,1.26,'Waiters’ pantry')],group=group)
     wall('B',a,7.35,width)
     wall('B',b,4,width,[(door,1.94,'Restaurant'),(11,1.68,'Café entrance')])
     wall('B',end,-width,width)
@@ -295,7 +304,9 @@ def lining(q,routes,box,batches,deck):
             panels('d',hand*(6.32 if face==hand else width),mid-.05*face,face,0,width-6.32,2.97)
     a,b,end,c,width=p['restaurant']
     panels('B',4,a,0,1,b-a,2.53)
-    panels('B',4,b,-1,0,4+width,2.53)
+    _,limit,_,_,_,ret,serve=p['serviceB']
+    for left,right in [(-width,ret-.76),(ret+.76,serve-.78),(serve+.78,limit)]:
+        panels('B',right,b+.05,-1,0,right-left,2.53)
     panels('B',-width,end-.05,1,0,width*2,2.53)
     for i in range(6):
         s=137.75+i*3.045
