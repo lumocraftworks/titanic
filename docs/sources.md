@@ -1,7 +1,6 @@
 # Source register
 
-[Study 25](sprint25.md) transcribes the 1911 first-class dining plan and tracks the remaining gap to April 1912.
-
+[Study 25](sprint25.md) transcribes the 1911 first-class dining plan and tracks the remaining gap to April 1912. The [space evidence guide](spaces/evidence.md) lists cabin and machinery sources and the shipyard drawings to request.
 
 [Study 24](sprint24.md) follows the D Deck taper, dining saloons and service routes.
 [Study 23](sprint23.md) compares the two second-class stair routes, three public room dimensions and seating capacity against the inquiry and the 1911 Shipbuilder account. [Study 22](sprint22.md) records the restaurant and café evidence.

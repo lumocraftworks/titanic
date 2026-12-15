@@ -1,0 +1,19 @@
+id,reservations,subject,status,source,control,unknown
+C-74,,C Deck stateroom,number attested,DOBBYN,paired in booking with C-76,location and communicating door
+C-76,,C Deck suite bedroom,number attested,DOBBYN SB101,period room comparison only,partition match and actual outfit
+C-63,,C Deck suite bedroom,comparative,SB99,three communicating rooms per example suite,Titanic number and group
+B-59,,B Deck suite bedroom,comparative,SB98,three communicating rooms per example suite,Titanic number and group
+TYPE-SUITE-W1,,wardrobe room 1,comparative type,SB98,first of two per example suite,door and depth
+TYPE-SUITE-W2,,wardrobe room 2,comparative type,SB98,second of two per example suite,door and depth
+TYPE-SUITE-BATH,,private bath,comparative type,SB98,associated with suite,partition and fixtures
+TYPE-SUITE-LAV,,lavatory,comparative type,SB98,associated with suite,separate enclosure and entry
+TYPE-SPECIAL,,special stateroom,comparative type,SB102,approx 11 by 18 ft for room family,individual dimensions
+TYPE-WARDROBE,,built-in wardrobe,comparative type,SB102,where separate wardrobe room absent,which rooms and door swing
+SERVICE-HOIST,D029 D033 Orlop024,provisions hoist,unlocated,SB,galley to cold stores,shaft and intervening passage
+ENG-P,Hold017 Orlop020,port reciprocating engine,documented,MACH,4 cylinders per set with 75 in stroke,bedplate and shaft offset
+ENG-S,Hold017 Orlop020,starboard reciprocating engine,documented,MACH,4 cylinders per set with 75 in stroke,bedplate and shaft offset
+ENG-BORES,Hold017 Orlop020,cylinder bores per engine,documented,MACH,54 + 84 + 97 + 97 in,outer castings and spacing
+TURBINE,Hold018 Orlop021,low pressure turbine,documented,MACH YARD,centre shaft,foundation and casing
+COND-P,Hold018 Orlop021,port condenser,documented,MACH,port of turbine,dimensions and mounting
+COND-S,Hold018 Orlop021,starboard condenser,documented,MACH,starboard of turbine,dimensions and mounting
+PUMPS,Hold018 Orlop021,circulating and air pumps,documented,MACH,turbine room,positions and connections

@@ -1,0 +1,63 @@
+"""Join the reservation atlas to the scoped review notes. Run after plan/build.py."""
+import csv
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+folder = root / 'docs/spaces'
+atlas = json.loads((folder / 'manifest.json').read_text())
+spaces = {o['id']:o for o in atlas['spaces']}
+links = {o['id']:o for o in atlas['links']}
+assert len(spaces) == len(atlas['spaces']) and len(links) == len(atlas['links'])
+reviews = {}
+# Dates record a human review of the specified fit. Rebuilding this CSV cannot advance them.
+def record(ids, scope, source, gap, historic='', model='', capacity='', walk=True):
+    for key in ids.split():
+        assert key in spaces and key not in reviews, key
+        reviews[key] = [scope,source,historic,model,capacity,gap,'2026-12-15',
+                        '2026-12-15' if walk else '']
+
+record('D019 D020 D021 D061 D062','dining group','INQ SB76 S25',
+       '1912 chair groups and screen spacing','112 ft combined length','34.1376 m combined',
+       'group total 532 comparative / 554 secondary')
+record('D012 D014','gangway hall','INQ S19 S25','shell doors closed, fittings inferred')
+record('D015 D016 D017','reception','INQ SB77 PIANO S25','furniture offsets and orientation',
+       '83 ft incl stair','25.2984 m incl stair')
+record('D018 D063','uptake boundary','SB76 S25','fan partitions and aft continuation',
+       model='6.10 m assumed breadth',walk=False)
+record('Boat034 A033 B011 C017 D013 E054 E055','forward Grand','INQ SB74 S25',
+       'well offset, shaft clearance, fixed gates E to A','8 ft minimum effective stair width',
+       '2.46 m between caps before subdivision')
+record('C044 B032 A058','after Grand','S14 S19 S25','return profile and openings')
+record('Boat063 A053 B028 C038 D026 E059','service stair','INQ S24 S25',
+       'landing offsets',model='0.9144 m flight')
+record('D037 B034','spiral only','S24 S25','C mouth and continuation above B unknown',
+       model='1.88 m well')
+record('D029 D033','galley passage','SB S24 S25','cold store hoist unlocated')
+record('Orlop024','store reservation','SB S25','hoist and passage unknown',walk=False)
+record('Hold017 Orlop020 Hold018 Orlop021','machinery reservation','MACH YARD',
+       'foundations, platforms, stairs and pipe routes',walk=False)
+record('C024 C025 C026 C027 C028 C029','closed frontage','S19 BONNELL',
+       'match numbered cabins to leaves',walk=False)
+with (folder/'accuracy.csv').open('w',newline='') as f:
+    out=csv.writer(f,lineterminator='\n')
+    out.writerow('id deck name atlas_basis box_length_m box_breadth_m model_links closed_links lift_links other_links review_scope evidence historical_control modeled_control capacity unresolved geometry_review walk_review'.split())
+    for key,o in spaces.items():
+        a,b,l,r=o['box']
+        groups=[[],[],[],[]]
+        for lid in o['access']:
+            edge=links[lid]
+            assert key in edge['spaces']
+            grade=edge['grade']
+            i=2 if edge['kind']=='lift' else 1 if grade.startswith('model · closed') else 0 if grade.startswith('model') else 3
+            groups[i].append(lid)
+        default=['unreviewed','S18','','','','individual boundaries and access','','']
+        out.writerow([key,o['deck'],o['name'],o['grade'],round(b-a,4),round(r-l,4),
+                      *(' '.join(g) for g in groups),*reviews.get(key,default)])
+with (folder/'components.csv').open() as f:
+    items=list(csv.DictReader(f))
+    assert len({i['id'] for i in items})==len(items)
+    for i in items:
+        assert i['source'] and i['unknown'] and i['status']
+        assert all(k in spaces for k in i['reservations'].split())
+print(len(spaces),'reservations,',len(reviews),'scoped reviews,',len(items),'component records')
