@@ -3,16 +3,26 @@
   background: #0a171f;
   color: #f6eee0;
   font: 100%/1.5 system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
 }
 
 body {
   margin: 0;
 }
 
-main {
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-block-size: clamp(34rem, 88svh, 52rem);
+  background: #142d36;
+}
+
+.intro,
+footer {
+  box-sizing: border-box;
   max-inline-size: 100rem;
   margin-inline: auto;
-  padding: clamp(1.25rem, 4vw, 4rem);
+  padding-inline: var(--gutter);
 }
 
 .intro {
@@ -20,7 +30,7 @@ main {
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 26rem);
   align-items: end;
   gap: 1.5rem 3rem;
-  margin-block-end: clamp(1.5rem, 3vw, 2.75rem);
+  padding-block-start: clamp(1.5rem, 4vw, 4rem);
 }
 
 .year {
@@ -70,23 +80,32 @@ a:hover {
 }
 
 .aerial {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   margin: 0;
-  background: #163840;
+}
+
+.aerial::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, #0a171fee, #0a171f22 38%, transparent 55%, #0a171f 100%);
 }
 
 .aerial img {
   display: block;
   inline-size: 100%;
-  block-size: auto;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .aerial figcaption {
   position: absolute;
-  inset-inline-start: 0;
-  inset-block-end: 0;
-  padding: 0.4rem 0.75rem;
-  background: #0a171f;
+  z-index: 1;
+  inset-inline-start: var(--gutter);
+  inset-block-end: 0.35rem;
   color: #e2e9e8;
   font-size: 0.75rem;
 }
@@ -97,7 +116,7 @@ footer {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.6rem 2rem;
-  padding-block-start: 1rem;
+  padding-block: 1rem 1.75rem;
   color: #b8c7c9;
   font-size: 0.9rem;
 }
@@ -112,12 +131,31 @@ nav {
   gap: 0.65rem 1.25rem;
 }
 
+@media (max-aspect-ratio: 3/2) {
+  .hero {
+    min-block-size: 0;
+    background: linear-gradient(#0a171f, #142d36 55%, #0a171f);
+  }
+
+  .intro {
+    padding-block-end: calc(47vw + 1.5rem);
+  }
+
+  .aerial {
+    inset-block-start: auto;
+  }
+
+  .aerial img {
+    block-size: auto;
+  }
+
+  .aerial::after {
+    background: linear-gradient(180deg, #142d36, transparent 20%, transparent 73%, #0a171f);
+  }
+}
+
 @media (max-width: 43rem) {
   .intro {
     grid-template-columns: 1fr;
-  }
-
-  .aerial figcaption {
-    position: static;
   }
 }
