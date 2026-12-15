@@ -1,5 +1,7 @@
 # Exterior study 04 · raised decks and aft entrance
 
+[Study 10](sprint10.md) updates the stewards’ stair station, officers’ roof access, covered C promenades and stern frame.
+
 [Blender scene](../exterior/RaisedDecks.blend) · [Walkthrough](walkthrough.md) · [Original route register](routes.md) · [Hull study](form.md)
 
 Start at **Whole ship → Amidships**. The two cutouts on the right and left aft corners of the lounge roof correspond to short sideways steps. Select **Viewpoints → Lounge roof · side steps** and push forward to climb. At **Compass platform · stair**, walk forward, then back down or turn around to descend. Select **Aft entrance · B to C** to go down the starboard flight, cross the landing to port, then turn toward the bow to descend to C. Side doors open into the covered promenades. Walk aft into the well and return to B by either outboard stair.

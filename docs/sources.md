@@ -82,3 +82,7 @@ The [study 04 register](raised-decks.md) compares NARA-ROUTES and BOT-LEVELS acr
 See the [fittings register](fittings.md) for working dimensions, source links and limits. The 1911 Shipbuilder electrical chapter, court exhibit and crane study support the eight Stothert & Pitt cargo cranes. The Olympic anchor crane HOYFM.2010.73.104 is a different machine. Reference scans and third-party illustrations are excluded from the project.
 
 The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cover the Boat Deck iron plan marked 401, the amended Boat Deck scan, both pumping schematics and the 1913 Olympic comparison.
+
+## Exterior routes and deck fittings
+
+[Study 10](sprint10.md) indexes the photographic comparisons, lift gate testimony, frame 26 opening, aft C lights, expansion joints, anchor cable and stern frame evidence. The [updated map](views/routes10.svg) includes the fore roof and covered promenades.

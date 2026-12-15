@@ -1,5 +1,7 @@
 # Exterior study 05 · cargo handling and exposed services
 
+[Study 10](sprint10.md) updates the stewards’ stair station, officers’ roof access, covered C promenades and stern frame.
+
 [Editable scene](../exterior/Fittings.blend) · [Generator](../exterior/fittings.py) · [Route study](raised-decks.md) · [Viewer](walkthrough.md)
 
 ## Crane evidence and placement

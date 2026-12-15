@@ -1,5 +1,7 @@
 # Sprint 08 · exterior openings and construction
 
+[Study 10](sprint10.md) updates the stewards’ stair station, officers’ roof access, covered C promenades and stern frame.
+
 [Study 09](sprint09.md) updates the wheelhouse entrances, wing approach, instrument count, central shell joints and fastener streaming described here.
 
 ## Registration

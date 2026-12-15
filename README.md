@@ -21,7 +21,7 @@ Blender LTS is the authoring tool. Editable source scenes are exported as glTF 2
 
 The viewer streams nearby exterior geometry by section as visitors move through the ship. The first test target is a desktop browser with keyboard and mouse. A compartment inventory will track the geometry, sources, and access route for every space. Spaces that cannot be reached by a human walk can be inspected through a separate viewpoint reached from the relevant area.
 
-Start with [study 09 and its review views](docs/sprint09.md) and the [annotated walking routes](docs/views/routes09.svg).
+Start with [study 10 and its review views](docs/sprint10.md) and the [annotated walking routes](docs/views/routes10.svg).
 
 See [shell openings, exterior joinery, bridge and lettering](docs/skin.md), [forecastle, stern, roof equipment and spars](docs/foredeck.md), [boats, davits, ventilation, guard rails, anchor gear and funnels](docs/outfit.md) and [cargo handling and exposed pipework](docs/fittings.md) for the evidence and inspection views.
 
