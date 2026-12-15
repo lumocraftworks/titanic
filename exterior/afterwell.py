@@ -89,5 +89,3 @@ def entrance(q,routes,area,solid,box,face,width):
         for u in [183.18,184.7]:box('shell','iron',side*.83,u,0,.06,.06,1)
     # Block the mouths of the non-walkable well at the two approach decks.
     block('B',183.18,186.6,-2.92,.83)
-    # Plan separates No. 5 and No. 6 by a central electric winch.
-    solid('C',191.35,193.34,-.74,.74,.92,'iron','stern')

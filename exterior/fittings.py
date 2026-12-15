@@ -258,18 +258,71 @@ def services(q,batches,deck):
     for h in [.47,.95]:d.rod('iron',(-3.08,s-q.stewards[3]+.72,h),(3.08,s-q.stewards[3]+.72,h),.022,True)
 
 def cargo_winches(nav,batches,deck):
-    # Court exhibit C pair beside the bunker hatch and B centreline on the poop.
-    for level,x,s,part in [('W',-1.11,12.87,'well'),('W',1.11,12.87,'well'),('P',0,200.55,'stern')]:
-        w=Parts(batches,'Winch.'+str(x),part,(x,s,deck(x,s,level)),(0,-1))
-        w.box('iron',0,0,-.065,2.15,1.14,.18)
-        w.box('port',-.51,0,.11,.88,.95,.67)
-        w.box('iron',-.48,0,.77,.94,.99,.065,True)
-        w.rod('iron',(-.72,0,.47),(.36,0,.47),.32,n=20)
-        w.rod('iron',(.42,-.75,.53),(.42,.75,.53),.115)
-        for sign in [-1,1]:
-            w.box('port',.42,sign*.31,.1,.62,.14,.65)
-            for y,dy,r in [(.37,.31,.225),(.37,.05,.294),(.65,.05,.29)]:
-                w.rod('iron',(.42,sign*y,.53),(.42,sign*(y+dy),.53),r,n=18)
-            for k in range(4):
-                w.rod('port',(-.82+.2*k,sign*.36,.82),(-.82+.2*k,sign*.36,.88),.037,True,6)
+    """Sunderland Forge three-ton units. Shipbuilder 1911, fig. 130."""
+    for number,(level,x,s,part) in enumerate([
+        ('W',-1.11,12.87,'well'),('W',1.11,12.87,'well'),
+        ('C',0,192.345,'stern'),('P',0,200.55,'stern')],1):
+        origin=(x,s,deck(x,s,level))
+        w=Parts(batches,f'Winch.{number}',part,origin,(0,-1))
+        f=Parts(batches,f'Detail.Brake.{number}',part,origin,(0,-1))
         nav['obstacles'].append([level,s-1.08,s+1.08,x-.76,x+.76])
+        w.box('iron',0,0,-.074,2.15,.97,.208)
+        w.box('chalk',0,0,.125,2.11,.94,.087)
+        w.box('chalk',.59,0,.21,.89,.94,.199)
+        w.box('chalk',.59,0,.387,.93,.96,.047,True)
+        # Gear case and feet flaring into the bedplate.
+        w.rod('chalk',(.574,-.31,.965),(.574,.31,.965),.494,n=32)
+        for sign in [-1,1]:
+            w.girder('chalk',(.574+sign*.302,0,.414),(.574+sign*.205,0,.939),.56,.082)
+            y=.295*sign
+            w.rod('chalk',(.574,y,.965),(.574,sign*.349,.965),.419,True,24)
+            w.rod('iron',(.574,sign*.346,.965),(.574,sign*.376,.965),.29,True,24)
+            # Hollow flared drum with a returned lip. Keep both ends open.
+            ring=[(.337,.326),(.44,.299),(.574,.286),(.68,.323),(.691,.302),
+                  (.58,.257),(.44,.263),(.337,.287),(.337,.326)]
+            rows=[[(.574+r*cos(i*tau/24),sign*v,.965+r*sin(i*tau/24))
+                   for i in range(24)] for v,r in ring]
+            pts=[p for row in rows for p in row]
+            faces=[]
+            for i in range(len(rows)-1):
+                for j in range(24):
+                    a=i*24+j
+                    b=i*24+(j+1)%24
+                    faces.append((a,a+24,b+24,b)[::sign])
+            w.add('chalk',pts,faces,True)
+            w.rod('chalk',(.574,.37*sign,.965),(.574,.565*sign,.965),.089,True,16)
+            for j in range(4):
+                angle=pi/4+j*pi/2
+                w.girder('chalk',(.574,.48*sign,.965),
+                         (.574+.286*cos(angle),.48*sign,.965+.286*sin(angle)),.055,.031,True)
+            f.rod('port',(.574,.564*sign,.965),(.574,.589*sign,.965),.049,True,6)
+            for j in range(12):
+                a=j*tau/12
+                u,h=.574+.46*cos(a),.965+.46*sin(a)
+                f.rod('iron',(u,y,h),(u,.329*sign,h),.019,True,6)
+            for i in range(7):
+                u=-.96+i*.32
+                f.rod('port',(u,.451*sign,.104),(u,.451*sign,.151),.022,True,6)
+        # Enclosed motor, controller and coupling.
+        w.rod('chalk',(-.93,0,.548),(-.292,0,.548),.338,n=24)
+        w.box('chalk',-.612,0,.546,.718,.622,.646)
+        w.box('iron',-.612,0,1.154,.762,.664,.034,True)
+        w.box('chalk',-.612,0,1.187,.766,.669,.129)
+        w.rod('iron',(-.32,0,.55),(.38,0,.55),.086,True)
+        for u,r in [(-.285,.242),(-.17,.168),(-.09,.224),(.002,.223),(.169,.159)]:
+            w.rod('port',(u,0,.55),(u+.064,0,.55),r,True,18)
+        # Foot brake, linkage and paired return springs visible beside the case.
+        f.rod('iron',(-.692,.408,.3),(.163,.408,.3),.031,True)
+        for u in [-.676,.152]:
+            f.rod('chalk',(u,.25,.3),(u,.457,.3),.069,True)
+        f.girder('chalk',(-.682,.411,.307),(-.932,.464,.432),.047,.057,True)
+        f.box('iron',-.948,.44,.415,.197,.248,.036,True)
+        f.rod('chalk',(-.183,.396,.3),(-.183,.396,.918),.036,True)
+        f.rod('iron',(-.183,.396,.918),(.121,.396,.918),.027,True)
+        for h in [.385,.652]:
+            f.rod('chalk',(.07,.395,h-.048),(.07,.395,h+.24),.029,True)
+            f.pipe('iron',[(.07+.055*cos(j*pi/4),.395+.055*sin(j*pi/4),h+j*.005)
+                           for j in range(41)],.009,True,5)
+        f.girder('chalk',(.07,.395,.885),(.07,0,.74),.044,.054,True)
+        f.pipe('iron',[(-.782,-.288,1.02),(-.782,-.394,.978),(-.782,-.414,.42),
+                       (-.92,-.42,.235),(-.99,-.42,.18)],.023,True)
