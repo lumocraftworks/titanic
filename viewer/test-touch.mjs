@@ -21,6 +21,17 @@ try{
    await el('speed').tap()
    assert.equal(await el('speed').innerText(),'Speed '+speed+'×')
  }
+ for(const [start,goal] of [[/Restaurant · café screen/,'B Deck · Café Parisien'],[/Restaurant · pantry/,'B Deck · restaurant kitchen'],[/After Grand · restaurant approach/,'B Deck · À la carte restaurant']]){
+   await choose(start)
+   const pad=await el('pad').boundingBox()
+   const point={id:1,x:pad.x+pad.width/2,y:pad.y+pad.height/2}
+   await touch('touchStart',point)
+   await touch('touchMove',{...point,y:point.y+(goal.endsWith('kitchen')?44:-44)})
+   await page.locator('#zone',{hasText:goal}).waitFor({timeout:40000})
+   await touch('touchEnd')
+   console.log('Reached',goal)
+ }
+ if(!process.env.B_ONLY){
  await choose(/Starboard stairs/)
  const pad=await el('pad').boundingBox()
  const point={id:1,x:pad.x+pad.width/2,y:pad.y+pad.height/2}
@@ -84,6 +95,7 @@ try{
  }
  await choose(/Port promenade · chairs/)
  await page.locator('#zone',{hasText:'A Deck promenade'}).waitFor({timeout:12000})
+ }
  assert.deepEqual(errors,[])
  console.log('Touch controls passed')
 }finally{await browser.close()}
