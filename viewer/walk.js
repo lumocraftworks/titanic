@@ -12,7 +12,7 @@ export const views=[
  ['Boat Deck · facing aft',8.9,-34,aft,-.10,'T'],
  ['A Deck · promenade',11.6,-36,aft,-.08,'A'],
  ['Aft well · to poop',6.85,-191,aft,.12,'C'],
- ['Poop deck · stern',0,-211,aft,-.10,'P'],
+ ['Poop deck · stern',1.22,-211,aft,-.10,'P'],
  ['Whole ship',0,0,0,0,'W'],
  ['Midships · to Boat Deck',6.12,-110.6,0,.22,'A'],
  ['Forward crew stairs · B',-10.18,-20,aft,.26,'B'],

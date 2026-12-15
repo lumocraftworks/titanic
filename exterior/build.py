@@ -126,7 +126,7 @@ for s,t in zip(stations,stations[1:]):
         absolute('buff',[a[1],a[2],b[2],b[1]][::sign])
         if s>=15.24 or t<=0:
             if not wellface and (t<=0 or s>=198.96):
-                lip=.1905 if t<=0 else .94
+                lip=.1905
                 absolute('chalk',[a[2],(*a[2][:2],a[2][2]+lip),(*b[2][:2],b[2][2]+lip),b[2]][::sign])
         if s>=15.24:
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
@@ -152,6 +152,8 @@ from ground_tackle import ground_tackle
 ground_tackle(batches,routes,deck_z,q,curve)
 from mooring import mooring
 mooring(batches,routes,deck_z,width,q)
+from aftergear import aftergear
+aftergear(batches,routes,deck_z)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 # Dated departure views show round ports along the upper hull and breaks
 # below the superstructure. They are shallow geometric markers, not holes.
@@ -163,7 +165,7 @@ def port(sign,u,z,rx,rz,mat='glass'):
         pts.append((sign*(curve(s)+.018),s,upper(s)+z+rz*math.sin(theta)))
     absolute(mat,pts[::(-sign)])
 for sign in [-1,1]:
-    for a,b,step,z,r in [(18,180,1.95,-1.55,.205),(201,227,2.55,.46,.14)]:
+    for a,b,step,z,r in [(18,180,1.95,-1.55,.205)]:
         for i in range(int((b-a)/step)+1):port(sign,a+step*i,z,r,r)
 # Rigging-plan rake is referenced to the keel, independent of local sheer.
 def funnel(u,inner):
@@ -215,9 +217,6 @@ for i,(y,z) in enumerate(profile):
     absolute('red',[(-.16,a,b),(.16,a,b),(.16,y,z),(-.16,y,z)])
 rings('shell','red',0,221.14,[(-23.55,.27,.32,0),(-6.75,.27,.32,0)],20)
 rings('shell','buff',0,q.mainmast,[(-2.75,.48,.48,0),(46,.13,.13,4)])
-for x in [-1,1]:
-    for u,offset in [(215.65,6.48),(223.9,4.12)]:
-        rings('stern','iron',x*offset,u,[(0,.52,.52,0),(.92,.52,.52,0)])
 # Foremast and stays are reference envelopes too. Preserve the local bow station.
 rings('shell','buff',0,-3.55,[(0,.48,.48,0),(47,.14,.14,4.1)])
 def stay(a,b):

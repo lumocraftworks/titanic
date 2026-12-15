@@ -12,8 +12,9 @@ def anchors(batches,p,deck,nav):
             x,y=r*cos(k*tau/12),r*sin(k*tau/12)
             d.rod('port',(x,y,z),(x,y,z+.054),.031,True,6)
     for side in [-1,1]:
-        for y,x in p['capstans_y_offset']:
-            d=base('Capstan',side*x,y)
+        for y,x in p['capstans_y_offset']+[(-215.65,6.48),(-223.9,4.12)]:
+            d=base('Capstan',side*x,y) if y>0 else Parts(batches,'SternCapstan','stern',
+                    (side*x,-y,deck(side*x,-y,'P')))
             turned(d,[(-.08,.49),(.085,.49),(.085,.33),(.16,.42),(.24,.36),
                       (.36,.285),(.62,.27),(.74,.34),(.78,.445),(.85,.445),(.88,.27),(.93,.21)])
             bolts(d,.42,.085)
