@@ -147,11 +147,9 @@ def connections(q,nav,layout):
     def cabin(row):
         level,s,x,width,label,axis=row
         link('threshold',label,['C',s,x],None,width,'model · court plan · fit inferred')
-    for i,(s,x,face) in enumerate(nav['cabinLeaves']):
-        # Replace the four placeholder IDs in situ. Keep X499 for the spiral.
-        if i==14:
-            for row in nav['suiteDoors'][:4]:cabin(row)
-        link('door','Cabin alley leaf',['C',s,x],None,.78,'model · closed · position inferred')
+    for row in nav['suiteDoors'][:4]:cabin(row)
+    for _,s,x,width,label,axis in nav['roomDoors']:
+        link('threshold',label,['C',s,x],None,width,'model · 14b · inferred')
     spiral=nav['spiral']
     link('spiral','Galley to restaurant pantry',['D',spiral['s'],spiral['x']],['B',spiral['s'],spiral['x']],None,'model · comparative route · dimensions inferred')
     for row in nav['suiteDoors'][4:]:cabin(row)

@@ -145,7 +145,7 @@ def openings(skin,register,q):
         for s in [landing,175.6]:hatch(s,-7.37,w,h,'Cargo')
         for s in [166.7,169.4]:hatch(s,-1.53,1.31,1.94,'Landing')
         for s,z,diameter in data['ports']:
-            if side<0 and z>-2 and s in skin.cabins:continue
+            if -2.7<z<0 and (side,s) in skin.cabins:continue
             r=diameter/2
             if any(abs(s-u)<w/2+r and abs(z-v)<h/2+r for u,v,w,h in doors):continue
             y=skin.sheer(s)+z

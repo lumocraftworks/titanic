@@ -294,7 +294,7 @@ for(const side of [-1,1]){
  path('C',[[0,57.1],[c,57.1],[c,134.98],[0,134.98]])
  path('C',[[0,135.41],[c,135.41],[c,159.18],[11.95,159.18],[11.95,191]])
  for(const s of [...q.passenger.crossings,q.passenger.afterCross])path('C',[[c,s-1],[c,s],[-c,s],[-c,s+1]])
- path('C',[[12,57.1],[c,57.1],[c,52],[12,52]])
+ path('C',[[12,57.1],[c,57.1],[c,side<0?50.97:53.39],[12,side<0?50.97:53.39]])
  path('d',[[.88,56.95],[9.4,56.95],[9.4,61],[5,61],[5,97.97],[0,97.97]])
  path('d',[[9.4,56.95],[11.9,56.95],[11.9,51.5]])
  path('d',[[.92,57.4],[.92,62],[5,62]])
@@ -305,7 +305,7 @@ for(const [level,s,x,w,label,axis] of nav.passenger){
  const ds=axis==='s'?.48:0,dx=axis==='x'?.48:0
  roundTrip([[x-dx,s-ds,level],[x+dx,s+ds,level]])
 }
-for(const [,s,x,w,label,axis] of nav.suiteDoors){
+for(const [,s,x,w,label,axis] of [...nav.suiteDoors,...nav.roomDoors]){
  const ds=axis==='s'?.37:0,dx=axis==='x'?.37:0
  roundTrip([[x-dx,s-ds,'C'],[x+dx,s+ds,'C']])
 }

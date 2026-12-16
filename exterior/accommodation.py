@@ -1,0 +1,193 @@
+"""Shelter Deck. Local readings of exhibit 14b. See docs/sprint28.md."""
+from collections import defaultdict
+
+def layout(p):
+    rooms=[]
+    doors=[]
+    def cell(name,a,b,l,r,kind='S'):
+        assert a<b and l<r,(name,a,b,l,r)
+        rooms.append([name,round(a,5),round(b,5),round(l,5),round(r,5),kind])
+    def door(s,x,axis,name,w=.86):
+        doors.append(['C',round(s,5),round(x,5),w,name,axis])
+    def side(k,a,b,l,r,name,entry=None,kind=None):
+        if isinstance(name,int):
+            name='C-'+str(name)
+            kind='C'
+        else:name=('Port ' if k<0 else 'Starboard ')+name
+        cell(name,a,b,*sorted([k*l,k*r]),kind or 'S')
+        if entry:
+            face,at=entry
+            if face in 'io':door(at,k*(l if face=='i' else r),'x',name)
+            else:door(a if face=='f' else b,k*at,'s',name)
+    def row(k,a,b,l,r,names,face):
+        for i,n in enumerate(names):
+            u=a+(b-a)*i/len(names)
+            v=a+(b-a)*(i+1)/len(names)
+            side(k,u,v,l,r,n,(face,u+.62 if i%2==0 else v-.62))
+    # Fore end, four transverse rooms on either hand. Five pairs of
+    # outboard rooms per side share short branches from the fore alleys.
+    cell('Forward transverse passage',18.45,19.53,-12.65,12.65,'R')
+    for k in [-1,1]:
+        for i in range(4):
+            side(k,15.24,18.45,i*3.1625,(i+1)*3.1625,2*i+(2 if k<0 else 1),('a',i*3.1625+1.35))
+        side(k,19.53,48,5.15,6.45,'forward alley',('f',5.8),'R')
+        door(48,k*5.8,'s','Forward alley to Grand',1.26)
+        # The berth beside C-17 has an ambiguous numeral on the court scan.
+        groups=([10,12,14],[16,18,20],[22,24,26],[28,30,32],[34,36,38]) if k<0 else (
+            [9,11,15],[17,19,21],[23,25,27],[29,31,33],[35,37,39])
+        bounds=[19.53,26.96,34.25,41.80,48,54.2]
+        for i,(inner,n,m) in enumerate(groups):
+            a,b=bounds[i:i+2]
+            # The last group flanks the Grand rather than the forward alley.
+            if i==4 and k>0:continue
+            edge=6.45 if i<4 else 9.38
+            top=12.65 if i<2 else 13.24
+            mid=[23.48,30.85,38.15,45.49,50.97][i]
+            low=mid-.52
+            high=mid+.52
+            cut=9.38 if i<4 else 11.33
+            side(k,47.35 if i==4 else a,low,edge,cut,inner,('a',(edge+cut)/2))
+            side(k,high,b,edge,cut,'bath and WC '+str(m),('f',(edge+cut)/2))
+            side(k,47.35 if i==4 else a,low,cut,top,n,('a',cut+.75))
+            side(k,high,47.35 if i==3 else b,cut,top,m,('f',cut+.75))
+            side(k,low,high,edge,top,'branch '+str(n),('i',mid),'R')
+        side(k,19.53,22.2,0,1.85,41 if k<0 else 'store',('f',.93))
+        side(k,19.53,22.2,1.85,5.15,48 if k<0 else 43,('f',3.5))
+        side(k,22.2,23.3,0,5.15,'wash passage',('o',22.75),'R')
+        side(k,23.3,26.28,0,2.8,'lavatory',('f',1.4))
+        row(k,26.28,43.6,2.8,5.15,[52,54,56,58,60] if k<0 else [45,47,49,51,53],'o')
+        side(k,23.3,26.28,2.8,5.15,50 if k<0 else 'linen',('o',24.05))
+        side(k,43.6,48,2.8,5.15,'steward' if k<0 else 'purser',('o',45.6))
+        side(k,43.6,48,0,2.8,'forward pantry' if k>0 else 'service',('o',46.7))
+    cell('First uptake and fans',26.28,43.6,-2.8,2.8,'V')
+    # Two outboard singles and two inner singles off a branch.
+    for n,a,b in [(40,54.2,56.66),(44,57.88,59.75)]:
+        for j in range(2):
+            side(-1,a,b,9.38+j*1.93,11.31+j*1.93,n+2*j,('a' if n==40 else 'f',10.31+j*1.93))
+    side(-1,56.66,57.88,9.38,13.24,'single cabin passage',('i',57.1),'R')
+    # Retain the starboard offices. Three rooms around the forward hall
+    # occupy the short frontage ahead of the purser.
+    side(1,47.35,49.25,9.38,13.24,37,('i',48.64))
+    side(1,49.25,52.62,9.38,11.25,35,('i',51.15))
+    side(1,49.25,52.62,11.25,13.24,39,('i',51.15))
+    # Outer cabins in pairs or threes between the small round service lights.
+    for k in [-1,1]:
+        def outer(a,b,num,at=None):
+            side(k,a,b,8.85 if a>=129 and b<=136.2 else 8.33,13.57,num,('i',at or a+.68))
+        def services(a,b,n,ward=True):
+            t={82.50:83.4,95.51:97.04}.get(a,(a+b)/2)
+            if ward:
+                for u,v,f,label in [(a,t,'f','fore'),(t,b,'a','aft')]:
+                    side(k,u,v,8.33,10.1,'wardrobe '+str(n)+' '+label,(f,9.56 if n==80 else 9.36))
+                side(k,a,b,10.1,11.18,'bath lobby '+str(n),('f',10.64),'R')
+                door(b,k*10.64,'s','Bath return '+str(n))
+                inner=11.18
+            else:inner=8.85 if 129<=a<136.2 else 8.33
+            for u,v,label in [(a,t,'WC'),(t,b,'bath')]:
+                side(k,u,v,inner,13.57,label+' '+str(n),('i',(u+v)/2))
+        even=k<0
+        start=62 if even else 55
+        outer(59.75,64.66,start)
+        door(64.66,k*10.65,'s','Sitting room '+str(start))
+        outer(64.66,73.19,start+2,72.51)
+        services(73.19,75.65,start+2)
+        outer(75.65,79.3,start+4,78.62)
+        outer(79.3,82.50,start+6)
+        services(82.50,85.05,start+6)
+        outer(85.05,88.45,start+8,87.77)
+        outer(88.45,92.06,start+10)
+        if not even:
+            outer(92.06,95.51,67,94.87)
+            services(95.51,97.98,67)
+            outer(97.98,101.15,69)
+            outer(101.15,104.8,71,104.16)
+            outer(104.8,108.04,73,107.4)
+        services(108.04,110.27,80 if even else 73)
+        for i,(a,b) in enumerate(zip([110.27,113.93,117.55],[113.93,117.55,120.79])):
+            outer(a,b,(82 if even else 75)+2*i)
+        services(120.79,123.56,86 if even else 79,False)
+        outer(123.56,126.78,88 if even else 81)
+        outer(126.78,129,90 if even else 83)
+        # The after hall flanks have their own entries.
+        services(129,132.72,90 if even else 83,False)
+        outer(132.72,136.2,92 if even else 85)
+        outer(136.2,139.54,94 if even else 87)
+        outer(139.54,142.76,96 if even else 89)
+        services(142.76,145.5,96 if even else 89,False)
+        outer(145.5,148.69,98 if even else 91)
+        outer(148.69,151.92,100 if even else 93)
+        outer(151.92,157.8,102 if even else 'surgery')
+    u,v,w=p['crossings']
+    g=p['crossWidth']/2
+    for k in (-1,1):
+        port=k<0
+        row(k,59.75,u-g,3.05,7.03,[104,106,108,110,112,'steward station'] if port else [95,97,99,101,103,105],'o')
+        side(k,80.15,u-g,0,3.05,'ladies lavatory' if not port else 'bath service',('a',1.65))
+        for i,(a,b) in enumerate([(u+g,v-g),(v+g,w-g)]):
+            n=114 if port else 107
+            if i==0:
+                row(k,a,b,3.05,7.03,[n,n+2],'o')
+                side(k,a,a+1.95,0,3.05,'private bath '+str(n),('o',a+.89))
+                side(k,a+1.95,b,0,3.05,n+4,('a',1.62))
+            else:
+                side(k,a,b-1.6,0,3.05,n+6,('f',1.62))
+                side(k,a,b-1.6,3.05,7.03,n+8,('o',a+.62))
+                side(k,b-1.6,b,0,3.05,'private bath '+str(n+6),('f',1.62))
+                side(k,b-1.6,b,3.05,7.03,124 if port else 'linen press',('o',b-.81))
+        side(k,w+g,104,0,3.3,'shared washroom',('f',1.54))
+        row(k,w+g,115,3.3,7.03,[126,128,130,132,134,136] if port else ['pantry','service',117,119,121,'Marconi and postal staff'],'o')
+        side(k,115,117.36,2.8,7.03,'maids and valets station',('o',116.17))
+        if port:
+            row(k,117.36,129,2.8,7.03,[138,140,'barber shop'],'o')
+        else:side(k,117.36,129,2.8,7.03,'maids and valets saloon',('o',123),'P')
+        aft=p['afterCross']
+        row(k,136.2,149.2,3.18,7.03,[142,144,146,148] if port else [123,125,127,'steward'],'o')
+        side(k,149.2,aft-g,3.18,7.03,'bathroom',('o',150.2))
+        side(k,149.2,aft-g,0,3.18,'sanitary lobby',('a',1.5))
+        side(k,aft+g,157.85,0,3.18,'service closet' if port else 'linen locker',('f',1.56))
+        row(k,aft+g,157.85,3.18,7.03,['restaurant manager','chief steward'] if port else ['assistant doctor','doctor'],'o')
+    cell('Second uptake and fans',59.75,80.15,-3.05,3.05,'V')
+    cell('Fourth casing and tanks',136.2,149.2,-3.18,3.18,'V')
+    return rooms,doors
+
+def build(q,nav,floor,wall,box):
+    rooms,doors=layout(q.passenger)
+    nav['accommodation']=rooms
+    nav['roomDoors']=[]
+    edges=defaultdict(list)
+    portals=defaultdict(list)
+    def edge(axis,c,a,b):edges[axis,c].append((a,b))
+    for name,a,b,l,r,kind in rooms:
+        if kind!='V':
+            floor('C',a,b,l,r)
+            box('shell','chalk',(l+r)/2,(a+b)/2,q.levels['C']+2.537,r-l,b-a,.05)
+        for s in (a,b):edge('s',s,l,r)
+        for x in (l,r):
+            if abs(x)>=12.65:
+                nav['obstacles'].append(['C',a,b,x-.05,x+.05])
+            else:edge('x',x,a,b)
+    # Close the rest of the uptake and stair envelopes along both alleys.
+    for k in (-1,1):
+        for a,b in [(59.75,129),(136.2,157.85)]:
+            edge('x',k*7.03,a,b)
+            for s in q.passenger['crossings']+[q.passenger['afterCross']]:
+                if a<s<b:doors.append(['C',s,k*7.03,q.passenger['crossWidth'],'Cross passage','x'])
+        edge('x',k*8.33,59.75,129)
+        edge('x',k*8.33,136.2,157.8)
+        # Narrow strip beside the after hall bulkhead.
+        edge('x',k*8.85,129,136.2)
+    for s in q.passenger['crossings']+[q.passenger['afterCross']]:
+        for k in (-1,1):edge('s',round(s+k*q.passenger['crossWidth']/2,5),-7.03,7.03)
+    for _,s,x,width,label,axis in doors+nav['suiteDoors'][:4]:
+        c,t=(x,s) if axis=='x' else (s,x)
+        portals[axis,c].append((t,width,label))
+    for (axis,c),runs in edges.items():
+        merged=[]
+        for a,b in sorted(runs):
+            if merged and merged[-1][1]>=a-.001:merged[-1][1]=max(b,merged[-1][1])
+            else:merged.append([a,b])
+        for a,b in merged:
+            cuts=sorted(d for d in portals[axis,c] if a<d[0]<b)
+            wall('C',c,a,b,cuts,axis=='x','roomDoors')
+    nav['roomDoors']=[r for r in nav['roomDoors'] if r not in nav['suiteDoors']]
+    assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

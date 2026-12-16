@@ -140,44 +140,26 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     band(d,-9,-6.46,-14,(-1.8,'P|Seamen’s mess'),(1.8,'S|Crew galley'),(14,'P|Firemen’s mess'))
     band(d,-6.46,0,-14,(-8.65,'H|Lamp room|a-9'),(-3,'R|Third-class port entrance|!a-6.46'),(3,'S|Crew mess pantry and hatch trunk'),(8.65,'R|Third-class starboard entrance|!a6.46'),(14,'S|Crew washrooms'))
     full(d,0,15.24,'O|Forward well and third-class promenade')
-    cabins(d,15.24,48,'First-class forward cabins')
-    one(d,15.24,48,-5.15,5.15,'S|Crew trunk, first uptake and service')
+    # Replaced broad cabin reservations are retired. build.py maps retained IDs.
     front,rear=passenger['hallC']
     one(d,48,59.75,-front,front,'R|Forward Grand and lifts')
-    for a,b,port,star in [(48,54.2,'Bath lobby','Purser’s office'),(54.2,59.75,'Cloakroom','Enquiry and telegram office')]:
-        one(d,a,b,-14,-front,'S|'+port)
-        one(d,a,b,front,14,'S|'+star)
+    one(d,52.62,54.2,front,13.24,'S|Purser’s office')
+    one(d,54.2,59.75,front,13.24,'S|Enquiry and telegram office')
     c,w=passenger['alley']
     edge=c-w/2
     pair(d,59.75,129,edge,c+w/2,'R|First-class cabin alley')
-    for a,b,name in [(59.75,89,'Forward'),(89,112,'Midships'),(112,129,'After')]:
-        if b==89:
-            one(d,a,passenger['cabinBounds'][0],-14,-c-w/2,'C|Forward first-class cabins · port')
-            one(d,a,b,c+w/2,14,'C|Forward first-class cabins · starboard')
-        elif a==89:
-            one(d,passenger['cabinBounds'][-1],b,-14,-c-w/2,'C|Midships first-class cabins · port')
-            one(d,a,b,c+w/2,14,'C|Midships first-class cabins · starboard')
-        else:pair(d,a,b,c+w/2,14,'C|'+name+' first-class cabins')
-    u,v=passenger['crossings']
     t=passenger['crossWidth']/2
-    one(d,59.75,u-t,-edge,edge,'S|Stewards’ station, inside cabins and second casing')
-    for station in [u,v]:
+    for station in passenger['crossings']:
         one(d,station-t,station+t,-edge,edge,'R|First-class cross passage')
-    one(d,u+t,v-t,-edge,edge,'C|Inside cabins and bathrooms')
-    one(d,v+t,104,-edge,edge,'C|Inside cabins aft')
-    band(d,104,115,-edge,(-3.3,'C|Inside cabins port'),(3.3,'V|No. 3 casing'),(edge,'C|Inside cabins starboard'))
-    one(d,115,117.36,-edge,edge,'R|Service stair landing')
-    band(d,117.36,129,-edge,(-2.8,'S|Barber shop'),(2.8,'V|Engine trunk'),(edge,'P|Maids’ and valets’ dining saloon'))
-    pair(d,129,136.2,rear,14,'C|First-class outer cabins')
+    one(d,104,115,-3.3,3.3,'V|No. 3 casing')
+    one(d,115,117.36,-2.8,2.8,'R|Service stair landing')
+    one(d,117.36,129,-2.8,2.8,'V|Engine trunk')
     one(d,129,136.2,-rear,rear,'R|After Grand Staircase')
-    aft=passenger['afterCross']
     pair(d,136.2,157.85,edge,c+w/2,'R|First-class after cabin alley')
-    pair(d,136.2,157.8,c+w/2,14,'C|First-class after cabins')
-    one(d,136.2,aft-t,-edge,edge,'S|Linen, inside cabins and fourth casing')
+    aft=passenger['afterCross']
     one(d,aft-t,aft+t,-edge,edge,'R|First-class after cross passage')
-    one(d,aft+t,157.85,-edge,edge,'S|Medical and sanitary spaces')
     fore,end,w,_=second['library']
-    pair(d,157.8,182.88,8.85,13.3,'O|Second-class covered promenade|!a12.015|f11')
+    pair(d,157.8,182.88,8.85,13.3,'O|Second-class covered promenade|!a12.015')
     pair(d,157.85,160.505,3.06,8.85,'R|Class division lobby')
     one(d,157.85,160.505,-3.06,3.06,'R|Second-class lift and turn')
     one(d,160.505,165.9,-8.85,8.85,'R|Library forward stair and lift|!p162.6|!s162.6|!p164.76|!s164.76')

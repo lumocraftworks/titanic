@@ -49,6 +49,14 @@ catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q[
 for label,a,b,l,r in nav['suiteRooms']:
     add('C',a,b,l,r,'R' if label=='Bath passage' else 'C' if len(label)==4 else 'S',label)
     spaces[-1]['grade']='Exhibit 14b · fit inferred'
+# Keep old references to the halls, pilot suite and second-class spaces.
+retained=[*range(1,12),17,19,21,22,23,85,31,32,36,38,40,44,45,46,50,*range(52,85)]
+assert sum(o['deck']=='C' for o in spaces)==len(retained)
+for o,i in zip((o for o in spaces if o['deck']=='C'),retained):
+    o['id']=f'C{i:03}'
+for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
+    add('C',a,b,l,r,k,label)
+    spaces[-1].update(id=f'C{i:03}',grade='14b · arrangement inferred')
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']

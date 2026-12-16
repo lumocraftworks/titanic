@@ -39,8 +39,9 @@ record('Hold017 Hold018','engine and turbine inspection','MACH SB51 SB53 S26',
        'foundation offsets, pipe routes, gallery and exits','K–L 69 ft / L–M 57 ft','21.0312 / 17.3736 m')
 record('Orlop020 Orlop021','upper machinery envelope','MACH SB51 SB53 S26',
        'outboard services and upper access',walk=False)
-record('C024 C025 C026 C027 C028 C029','closed frontage','S19 BONNELL',
-       'match numbered cabins to leaves',walk=False)
+for o in spaces.values():
+    if o['grade']=='14b · arrangement inferred':
+        record(o['id'],'C accommodation','NARA14B S28','fit and individual fittings',walk=o['kind']!='V')
 record('C076 C077 C078 C079','cabin layout','NARA14B SB101 S26 S27','absolute frame and cross passages',model='paired beds',capacity='2 per room on plate')
 record('C080 C081 C082 C083 C084','private service spaces','NARA14B S26 S27','small light sizes and door swings')
 with (folder/'accuracy.csv').open('w',newline='') as f:

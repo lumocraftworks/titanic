@@ -100,12 +100,10 @@ def halls(q,routes,area,solid,box,face):
                             face('shell','deck',pts)
                         face('shell','deck',[P(x,u),P(y,v),P(y,v,-.12),P(x,u,-.12)])
             if level in ('C','d','e'):
-                if level!='C' or fore:box('shell','chalk',0,start,z,2*width,.105,h)
-                for sign in [-1,1]:
-                    if level=='C' and not fore:solid(level,start,end,sign*width-.06,sign*width+.06,h)
+                if level!='C':box('shell','chalk',0,start,z,2*width,.105,h)
             for s in [start,end]:
                 if level=='A' and (not fore or s==end):continue
-                if (level=='C' and (s==end or not fore)) or (s==end and (level=='d' or (level=='B' and not fore))):continue
+                if (level=='C') or (s==end and (level=='d' or (level=='B' and not fore))):continue
                 if level!='e' or s==start:routes['obstacles'].append([level,s-.04,s+.04,-width,width])
             if level in ['T','B','A']:
                 # Side entrance. Forward B connects to the existing boarding lobby.

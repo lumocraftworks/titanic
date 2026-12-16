@@ -207,6 +207,10 @@ export function zone(x,y,level='W'){
    if(s>=59.75)return 'D Deck · first-class reception'
    if(ax>7.6)return 'D Deck · first-class entrance'
  }
+ if(level==='C'){
+   const room=nav.accommodation.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(room)return 'C Deck · '+room[0]
+ }
  if(level==='C'&&x< -8.33){
    const room=nav.suiteRooms.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[0]+' · port suite study'

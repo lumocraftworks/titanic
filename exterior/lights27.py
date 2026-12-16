@@ -5,33 +5,42 @@ from fittings import Parts
 STATEROOM=(17*.0254,22*.0254)
 
 def apertures(q,register,sheer):
+    from accommodation import layout
     a,b,c,d,e,f=q.passenger['cabinBounds']
-    rooms=[('C-74',a,b),('Bath',b,c-.94),('WC',c-.94,c),('C-76',c,d),('C-78',d,e),('C-80',e,f)]
+    rooms=layout(q.passenger)[0]+[
+        [name,u,v,-13.57,-8.33,'C'] for name,u,v in
+        [('C-74',a,b),('Bath',b,c-.94),('WC',c-.94,c),('C-76',c,d),('C-78',d,e),('C-80',e,f)]]
+    rooms.extend([['Purser',52.62,54.2,9.38,13.24,'S'],['Enquiry',54.2,59.75,9.38,13.24,'S']])
     lights=[]
-    for name,start,end in rooms:
-        small=name in ['Bath','WC']
-        rows=[(s,h,D) for s,h,D in register['port']['ports'] if start<s<end and -2<h<0]
-        assert len(rows)==(1 if small else 2),name
-        for s,h,D in rows:
-            assert (D<.3)==small
-            width,height=(D*.78,D*.78) if small else STATEROOM
+    for hand,key in [(-1,'port'),(1,'starboard')]:
+        for s,h,D in register[key]['ports']:
+            if not 15.24<s<157.8 or not -2.7<h<0:continue
+            band=next((u,v,x) for u,v,x in BANDS if u<s<v)
+            owners=[(name,start,end) for name,start,end,l,r,_ in rooms if start<s<end and (l if hand<0 else r)==hand*band[2]]
+            assert len(owners)==1,(key,s,owners)
+            name,start,end=owners[0]
+            width,height=STATEROOM if D>.6 else (D*.78,D*.78)
             w,H=width/2+.059,height/2+.061
-            assert start+.05<s-w<s+w<end-.05,(name,s)
-            lights.append(dict(room=name,s=s,z=sheer(s)+h,diameter=D,w=w,h=H,width=width,height=height))
+            assert start+.05<s-w<s+w<end-.05,(name,start,s,end)
+            lights.append(dict(room=name,s=s,z=sheer(s)+h,diameter=D,w=w,h=H,width=width,height=height,hand=hand))
     return lights
 
+BANDS=[(15.24,34.25,12.65),(34.25,59.75,13.24),(59.75,157.8,13.57)]
+
 def fit(q,batches,lights,deck,curve):
-    # The opening rectangles in the loft and the inner lining follow the same
-    # datum. Closed cheeks bridge the lining to the flat-sided clear opening.
-    inner=q.passenger['cabinWidths'][0]-.05
-    lo,hi=q.passenger['cabinBounds'][::5]
+    for hand in [-1,1]:
+        for a,b,r in BANDS:
+            group=sorted([o for o in lights if o['hand']==hand and a<o['s']<b],key=lambda o:o['s'])
+            lining(batches,group,deck,curve,hand,a,b,r-.05)
+
+def lining(batches,lights,deck,curve,hand,lo,hi,inner):
     def panel(a,b,l=None,r=None):
-        t=Parts(batches,'CabinLining','shell',(-inner,0,0))
+        t=Parts(batches,'CabinLining','shell',(hand*inner,0,0))
         def row(s):
             h=deck(inner,s,'C')
             low=h-.015 if l is None else l
             high=h+2.565 if r is None else r
-            return [(0,-s,low),(0,-s,high),(-.06,-s,high),(-.06,-s,low)]
+            return [(0,-s,low),(0,-s,high),(.06*hand,-s,high),(.06*hand,-s,low)]
         t.sweep('chalk',[row(a),row(b)],True)
     for light in lights:
         s,z,w,h,W,H=(light[k] for k in ['s','z','w','h','width','height'])
@@ -41,8 +50,8 @@ def fit(q,batches,lights,deck,curve):
         lo=s+w
         x=curve(s)
         depth=x-inner
-        assert .24<depth<.72
-        t=Parts(batches,'CabinReveal','shell',(-inner,s,z),(0,1))
+        assert .21<depth<1.45,(s,depth)
+        t=Parts(batches,'CabinReveal','shell',(hand*inner,s,z),(0,-hand))
         n=48
         def ring(y,k=1,rect=False):
             pts=[]
@@ -56,7 +65,7 @@ def fit(q,batches,lights,deck,curve):
         def join(m,*rows):
             for A,B in zip(rows,rows[1:]):
                 for j in range(n):t.add(m,[A[j-1],A[j],B[j],B[j-1]],[(0,1,2,3)],True)
-        # Local +Y faces inboard on the port side.
+        # Local +Y faces inboard on both sides.
         join('chalk',ring(.002,1.012,True),ring(.002,1.1),ring(-.065,1.078),ring(.085-depth,1.048))
         join('port',ring(.085-depth,1.048),ring(.086-depth),ring(-depth-.023),ring(-depth-.023,1.19),ring(-depth,1.19))
         join('hull',ring(-depth,1.19),ring(-depth-.001,1.012,True))

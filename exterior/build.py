@@ -134,7 +134,7 @@ spiral_b=spiral_a+2*spiral_r
 import lights27
 register=json.loads((root/'exterior/openings.json').read_text())
 lights=lights27.apertures(q,register,sheer)
-skin.cabins={o['s'] for o in lights}
+skin.cabins={(o['hand'],o['s']) for o in lights}
 cuts=sorted({o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
@@ -147,7 +147,7 @@ for s,t in zip(cuts,cuts[1:]):
             return [(sign*curve(u),u,k) for k in (base,max(base,high-.085),high)]
         a,b=side(s),side(t)
         # Close small steps at the breaks and keep empty well decks unobstructed.
-        light=next((o for o in lights if abs((s+t)/2-o['s'])<o['w']),None) if sign<0 else None
+        light=next((o for o in lights if o['hand']==sign and abs((s+t)/2-o['s'])<o['w']),None)
         if light:
             def tip(row,k):return (*row[0][:2],light['z']+k*light['h'])
             absolute('hull',[a[0],tip(a,-1),tip(b,-1),b[0]][::sign])

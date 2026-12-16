@@ -1,5 +1,5 @@
 """First-class spaces. See study 19 for the limits of the plan fits."""
-import dining25, cabins26
+import dining25, cabins26, accommodation
 
 def screen_bays(p):
     mid=p['cafeDoor']
@@ -57,12 +57,9 @@ def rooms(q,routes,area,solid,box):
     gap=p['crossWidth']
     for station in cross:
         floor('C',station-gap/2,station+gap/2,-c+w/2,c-w/2)
-        for side in [-1,1]:
-            wall('C',station+side*gap/2,-c+w/2,c-w/2)
     # Beyond the after stair there is a third transverse passage.
     t=p['afterCross']
     floor('C',t-gap/2,t+gap/2,-c+w/2,c-w/2)
-    for side in [-1,1]:wall('C',t+side*gap/2,-c+w/2,c-w/2)
     for s,width in [(59.75,front),(129,rear),(136.2,rear)]:
         wall('C',s,-width,width,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
     wall('C',157.85,-rear,rear,[(sign*c,1.12,'Class division') for sign in [-1,1]])
@@ -72,23 +69,16 @@ def rooms(q,routes,area,solid,box):
         floor('C',136.2,157.8,l,r)
         # The adjacent promenade floor begins at 157.8.
         area('C',157.8,157.96,l,r)
-        wall('C',sign*(c+w/2),136.25,157.8,axis=True)
-        wall('C',sign*(c-w/2),136.25,157.8,[(t,gap,'After cross passage')],True)
         wall('C',sign*rear,157.95,160.56,[(p['classDoor'],1.14,'Promenade return')],True)
-        if sign<0:cabins26.rooms(q,routes,floor,wall,box)
-        else:wall('C',sign*(c+w/2),59.8,128.95,axis=True)
-        wall('C',sign*(c-w/2),59.8,128.95,[(t,gap,'Cross passage') for t in cross],True)
-        # Purser and enquiry counters face inboard. Port has the cloakroom.
-        floor('C',48,59.75,*sorted([sign*front,sign*13.34]))
-        wall('C',sign*13.34,48,59.75,axis=True)
-        for s in [48,59.75]:wall('C',s,*sorted([sign*front,sign*13.34]))
-        if sign==1:
-            wall('C',54.2,front,13.34)
-            openings=[(52,.97,'Purser'),(57.1,1.1,'Enquiry')]
-        else:
-            wall('C',54.2,-13.34,-front)
-            openings=[(52,.97,'Bath lobby'),(57.1,1.1,'Cloakroom')]
-        wall('C',sign*front,48,59.75,openings,True)
+    cabins26.rooms(q,routes,floor,wall,box)
+    accommodation.build(q,routes,floor,wall,box)
+    floor('C',52.62,59.75,front,13.24)
+    wall('C',54.2,front,13.24)
+    wall('C',front,52.62,59.75,[(53.39,.95,'Purser'),(57.1,1.1,'Enquiry')],True)
+    for s in [34.25,59.75]:
+        for k in [-1,1]:
+            l,r=(12.65,13.24) if s==34.25 else (13.24,13.57)
+            wall('C',s,*sorted([l*k,r*k]))
     # D Deck. The centre is open around the foot of the stairs. Two
     # entrance halls flank the landing and lead aft to the reception room.
     mid,end,width=p['dining']
@@ -109,7 +99,7 @@ def rooms(q,routes,area,solid,box):
          for sign,side in [(-1,'port'),(1,'starboard')]],group='serviceD')
     # C deck underside outside the two corridors and landing.
     for l,t in [(-width,-c-w/2),(-c+w/2,c-w/2),(c+w/2,width)]:
-        runs=[(59.75,end)] if l*t>0 else [(59.75,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,end)]
+        runs=[(59.75,end)] if l*t>0 else [(59.75,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,cross[2]-gap/2),(cross[2]+gap/2,end)]
         for u,v in runs:box('shell','chalk',(l+t)/2,(u+v)/2,Z['C']-.12,t-l,v-u,.06)
     # B after landing. Service rooms occupy the port side forward of
     # the restaurant. The café is to starboard, behind a glazed screen.
@@ -160,26 +150,7 @@ def rooms(q,routes,area,solid,box):
         for s in [51.5,55.1]:
             box('bridge','deck',sign*13.278,s,Z['d'],.073,1.42,2.17)
             for y in [-.67,0,.67]:box('bridge','buff',sign*13.23,s+y,Z['d'],.042,.043,2.17)
-    for sign,face,station,x in leaves(p):
-        routes.setdefault('cabinLeaves',[]).append([station,x,face])
-        routes['obstacles'].append(['C',station-.47,station+.47,x-.125,x+.125])
-
-def leaves(p):
-    # Approximate exposed leaves on the comparative C plate. The two
-    # transverse corridors and the casing break the inner rhythm.
-    c,w=p['alley']
-    for sign in [-1,1]:
-        for outer in [1,-1]:
-            for s in [137.91,141.53,145.21,149.27,152.46,156.24]:
-                if outer==1 or s<153:yield sign,-sign*outer,s,sign*(c+outer*w/2)
-            for j in range(19):
-                s=61.6+j*3.57+(-.23 if j%2 else .23)
-                if outer>0 and sign<0:
-                    a,*_,b=p['cabinBounds']
-                    if abs(s-b)<.48:s=b+.69
-                    elif a<s<b:continue
-                if outer<0 and (any(abs(s-t)<1.22 for t in p['crossings']) or 110<s<118):continue
-                yield sign,-sign*outer,s,sign*(c+outer*w/2)
+    routes['cabinLeaves']=[]
 
 def radius(n):
     return {2:.76,4:.94,6:1.12,8:1.18,12:1.45}[n]
@@ -205,18 +176,6 @@ from skin import zone
 def furnish(q,batches,deck,register,sheer):
     from joinery import frame
     p=q.passenger
-    for _,face,s,x in leaves(p):
-        d=Parts(batches,'CabinLeaf',zone(s),(x+face*.05,s,deck(x,s,'C')),(0,face))
-        d.box('deck',0,.015,.013,.78,.036,2.02,True)
-        for j in [-1,1]:
-            d.box('chalk',j*.415,.042,0,.062,.091,2.1,True)
-            d.box('deck',j*.325,.051,.13,.04,.035,1.79,True)
-        for z in [.119,.81,1.87,2.05]:
-            d.box('deck',0,.054,z,.73 if z<2 else .91,.051,.066,True)
-        d.box('buff',.26,.062,.86,.083,.035,.22,True)
-        d.rod('buff',(.26,.069,.97),(.26,.135,.97),.023,True)
-        d.rod('buff',(.26,.132,.97),(.14,.132,.97),.015,True)
-        d.box('port',0,.05,1.56,.17,.026,.068,True)
     for hand,key in [(-1,'port'),(1,'starboard')]:
         # Interior window reveals track the existing exterior stations.
         for s,w in register[key]['bays']:
@@ -243,13 +202,6 @@ def furnish(q,batches,deck,register,sheer):
                            [(0,-.14),(w*.141,0),(0,.14),(-w*.141,0),(0,-.14)]],.008,True,4)
             for j in range(1,5):d.box('chalk',0,.058,.3*j,w,.03,.022,True)
             d.box('chalk',0,.09,1.57,w+.12,.21,.085,True)
-        for x in [p['alley'][0]-p['alley'][1]/2,p['alley'][0]+p['alley'][1]/2]:
-            for i in range(23):
-                s=61.25+i*3
-                if hand<0 and x>7.68 and p['cabinBounds'][0]-1.5<s<p['cabinBounds'][-1]+1.5:continue
-                if x<7.68 and any(abs(s-u)<2.1 for u in p['crossings']):continue
-                d=Parts(batches,'AlleyRails',zone(s),(x*hand,s,deck(x,s,'C')))
-                for z in [.05,.89,2.46]:d.box('deck',0,0,z,.147,3,.077,True)
     for s in screen_bays(p):
         for face in [-1,1]:
             x=p['restaurant'][3]+face*.05
@@ -340,7 +292,7 @@ def lining(q,routes,box,batches,deck):
             box('amidships','chalk',hand*x,83.59,q.levels['d']+2.80,.194,47.68,.201)
             box('amidships','deck',hand*x,83.59,q.levels['d']+2.787,.213,47.68,.023)
     for hand in [-1,1]:
-        ceiling('C',48,59.75,*sorted([hand*9.38,hand*13.34]),2.537)
+        if hand>0:ceiling('C',52.62,59.75,9.38,13.24,2.537)
         ceiling('d',48,59.75,*sorted([hand*7.6,hand*13.34]),2.986)
     # Panel rails and fluted pilasters. Each run is registered against
     # a visible wall face with its local +Y normal pointing into the room.
@@ -389,15 +341,19 @@ def lining(q,routes,box,batches,deck):
         box('after','chalk',x,(start+end)/2,2.422,.12,end-start,.14)
     # Inset service counters and pigeonholes. Allow the direct passage to
     # the side partition. Side doors in the hull stay closed.
-    for s in [52,57.1]:
-        x=12.79
+    for s in [53.39,57.1]:
+        x=12.65
         d=Parts(batches,'Office','bridge',(x,s,deck(x,s,'C')),(0,-1))
-        d.box('deck',0,0,0,2.42,.52,.936,True)
-        d.box('deck',0,0,.936,2.55,.61,.073,True)
-        d.box('deck',0,-.37,1,2.3,.07,1.24,True)
-        for i in range(8):d.box('deck',(i-3.5)*.32,-.221,1,.026,.27,1.24,True)
-        for i in range(6):d.box('deck',0,-.22,1.02+i*.24,2.31,.3,.027,True)
-        routes['obstacles'].append(['C',s-1.28,s+1.28,12.47,13.3])
+        d.box('deck',0,0,0,1.36,.52,.936,True)
+        d.box('deck',0,0,.936,1.38,.61,.073,True)
+        # Store trays against the transverse partition, clear of both lights.
+        t=53.73 if s<54 else 59.27
+        d=Parts(batches,'Office','bridge',(10.94,t,deck(10.94,t,'C')))
+        routes['obstacles'].append(['C',t+.07,t+.41,10.25,11.63])
+        d.box('deck',0,-.37,1,1.37,.07,1.24,True)
+        for i in range(8):d.box('deck',(i-3.5)*.17,-.221,1,.026,.27,1.24,True)
+        for i in range(6):d.box('deck',0,-.22,1.02+i*.24,1.37,.3,.027,True)
+        routes['obstacles'].append(['C',s-.7,s+.7,12.34,12.97])
     # Inset ceiling rails and casings, spaced off the cabin doors.
     for s in [60.23+i*2.947 for i in range(24)]+[137.2+i*2.94 for i in range(7)]:
         for hand in [-1,1]:

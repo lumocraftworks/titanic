@@ -4,14 +4,14 @@ import {clear,floor,nav,q,shortcuts,views,zone} from './walk.js'
 const p=q.passenger
 assert(Math.abs(p.dining[0]-48-83*.3048)<.0001)
 assert(Math.abs(p.dining[1]-p.dining[0]-112*.3048)<.0001)
-assert.equal(nav.passenger.length,30)
+assert.equal(nav.passenger.length,22)
 for(const [level,s,x,width,name,axis] of nav.passenger){
  for(const t of [-1,0,1]){
    const offset=t*(width/2-.35)
    assert(clear(x+(axis==='s'?offset:0),-s+(axis==='x'?offset:0),level),name)
  }
 }
-assert.equal(nav.cabinLeaves.length,90)
+assert.equal(nav.cabinLeaves.length,0)
 for(const [s,x,face] of nav.cabinLeaves){
  assert(!clear(x,-s,'C'))
  assert(clear(x+face*.65,-s,'C'))
@@ -50,4 +50,4 @@ for(const region of ['bridge','amidships','after']){
 }
 for(const [[,a,b],n] of tables)assert.equal(n,({152:2,188:4,224:6,236:8,290:12})[Math.round(100*(b-a))])
 assert.equal(count,92+80+12) // Restaurant, reception and café. DiningSeat checked in check-25.
-console.log('30 thresholds, 90 closed leaves, 10 viewpoints,',tables.size,'table groups and',count,'seat placements passed')
+console.log('22 thresholds plus separate cabin register, 10 viewpoints,',tables.size,'table groups and',count,'seat placements passed')

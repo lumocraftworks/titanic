@@ -6,13 +6,12 @@ import {Box3,Vector3,Raycaster,DoubleSide} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {q,sheer} from './walk.js'
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
-const rows=[],retainers=[]
+const rows=[]
 let wall,skin,portsMesh
 const add=(group,x,s,z,w,h,status)=>rows.push({group,x,s,z,w,h,status})
 // Weld coincident triangle corners across normal splits before finding components.
 function inspect(o){
  const group=o.userData.name
- if(group?.includes('.Detail.Retainers.'))retainers.push(o)
  if(group==="shell.chalk")wall=o
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
@@ -140,7 +139,7 @@ for(const r of rows.filter(r=>r.group.endsWith('.Salon.Sash.glass'))){
   r.status='A bevel or flat'
  }
 }
-for(const mesh of [skin,portsMesh,...retainers]){
+for(const mesh of [skin,portsMesh]){
  mesh.material.side=DoubleSide
  mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
  mesh.raycast=acceleratedRaycast
@@ -155,19 +154,10 @@ for(const r of rows.filter(o=>o.status==='surface')){
  }
  assert.equal(r.probes,5,'steel at '+r.s)
 }
-// Glass overlaps the bead by 3 mm. Locate the actual inside edge
-// independently in the fine geometry, at each of the four cardinal points.
-const staterooms=rows.filter(r=>r.status==='surface'&&r.mark>.6&&r.z-sheer(r.s)>-2)
-assert.equal(staterooms.length,123)
-for(const r of staterooms){
- const k=Math.sign(r.x)
- for(const [ds,dz] of [[.2159,0],[-.2159,0],[0,.2794],[0,-.2794]]){
-  for(const f of [.99,1.01]){
-   const ray=new Raycaster(new Vector3(18*k,r.z+dz*f,r.s+ds*f),new Vector3(-k,0,0),0,18)
-   assert.equal(ray.intersectObjects(retainers,false).length>0,f>1,'bead at '+r.s)
-  }
- }
-}
+// All large stateroom lights now have through cuts.
+const fitted=rows.filter(r=>r.status==='through'&&r.mark>.6)
+assert.equal(fitted.length,131)
+for(const r of fitted)assert(near(r.w,.4318)&&near(r.h,.5588))
 const smoke=rows.filter(r=>r.group.endsWith('.Salon.PictureWindow.glass'))
 assert.equal(smoke.length,32)
 for(const r of smoke){
@@ -177,8 +167,8 @@ for(const r of smoke){
 }
 const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).map(([g,a])=>[g,a.length]))
 console.log(tally)
-assert.equal(tally.through,10)
-assert.equal(tally.surface,1198)
+assert.equal(tally.through,170)
+assert.equal(tally.surface,1038)
 assert.equal(tally['B bay'],140)
 assert.equal(tally['single aligned'],75)
 assert.equal(tally['A inner'],22)
@@ -195,7 +185,7 @@ for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
  lines.push([band,side,fmt(s),fmt(x),fmt(z),fmt(w),fmt(h),fmt(mark),group,status,probes].join(','))
 }
-const csv=lines.join('\n')+'\n',path='docs/spaces/windows27.csv'
+const csv=lines.join('\n')+'\n',path='docs/spaces/windows28.csv'
 console.log(lines.length-1,'audit rows')
 if(process.argv.includes('--write'))writeFileSync(path,csv)
 else assert(readFileSync(path,'utf8')===csv,'Regenerate and review windows27.csv')

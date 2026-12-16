@@ -23,11 +23,10 @@ def rooms(q,nav,floor,wall,box):
     box('shell','chalk',-(shell+alley)/2,(a+f)/2,q.levels['C']+2.537,shell-alley,f-a,.055)
     def run(x,l,r,doors=(),axis=False):
         wall('C',x,l,r,doors,axis,'suiteDoors')
-    run(-alley,59.8,128.95,[(b-.64,.84,'C-74'),(c+.64,.84,'C-76'),
-                            (e-.64,.84,'C-78'),(f-.64,.84,'C-80')],True)
+    nav['suiteDoors']=[['C',round(s,5),-alley,.84,'C-'+str(n),'x'] for n,s in
+                       [(74,b-.64),(76,c+.64),(78,e-.64),(80,f-.64)]]
     # The perforated lining is emitted by lights27. Keep the collision plane.
     nav['obstacles'].append(['C',a,f,-shell-.05,-shell+.05])
-    for u in (a,f):run(u,-shell,-alley)
     for u,n in [(b,74),(c,76)]:
         run(u,-shell,-alley,[(-hall,.775,'Bath passage '+str(n)),(-9.45,.76,'Wardrobe '+str(n))])
     for u,n in [(d,78),(e,80)]:run(u,-shell,-alley,[(-hall,.8,'Communicating C-'+str(n))])
