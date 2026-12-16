@@ -1,5 +1,7 @@
 # Source register
 
+[Study 56](sprint56.md) compares the stern lights, bow marks, hull silhouette, promenade and after canopy with period photographs and reconstructed elevations.
+
 [Study 35](sprint35.md) records the eleven viewer investigations, the fit of the after D compartments against No. 6 hatch, and the limits of the shipwide route survey.
 
 [Study 34](sprint34.md) compares the forward stairs and lifts with period illustrations, registers the after C rooms to exhibit 14b and records the assumptions behind repeated cabin and deck fittings.

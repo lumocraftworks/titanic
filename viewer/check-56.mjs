@@ -35,3 +35,30 @@ for(const sign of [-1,1]){
 }
 assert(checked>300000)
 console.log(checked,'lower shell samples free of interior panels')
+
+// The two transverse support lines and all eight capitals should meet.
+const after=readFileSync('dist/form/after.glb')
+const aft=(await new GLTFLoader().parseAsync(after.buffer.slice(after.byteOffset,after.byteOffset+after.length),'')).scene
+aft.updateMatrixWorld(true)
+function surface(name){
+ const m=aft.children.find(o=>o.userData.name==='after.'+name+'.chalk')
+ assert(m,name)
+ m.material.side=DoubleSide
+ return m
+}
+const beams=surface('CourtCeiling'),lamps=surface('CourtLamp')
+for(const sign of [-1,1]){
+ for(const [s,name,xs] of [[166.095,'CanopyPost',[4.33,8.04]],[169.44,'DeckPost',[2.92,6.94]]]){
+  const post=surface(name)
+  for(const x of xs){
+   const start=new Vector3(sign*x,5,s)
+   const cap=new Raycaster(start,new Vector3(0,-1,0)).intersectObject(post)[0]
+   start.y=3
+   const flange=new Raycaster(start,new Vector3(0,1,0)).intersectObject(beams)[0]
+   assert(cap&&flange&&Math.abs(cap.point.y-flange.point.y)<.02,'beam seating '+x)
+  }
+ }
+ const ray=new Raycaster(new Vector3(sign*4.33,3,165.43),new Vector3(0,1,0))
+ assert(ray.intersectObject(lamps).length,'missing overhead fitting')
+}
+console.log('Eight after beam seats and two fixture bodies passed')

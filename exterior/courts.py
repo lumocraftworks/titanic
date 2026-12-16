@@ -45,6 +45,16 @@ def furnishings(q,batches,deck):
     start,end,x,w=q.court
     # Sheet 6, frame 85A looking forward. The central door is shut.
     door(Parts(batches,'ParkDoor','after',(0,164.61,deck(0,164.61,'A')+.209),(-1,0)),.69,1.851)
+    # Carry the exposed beams across the centre aisle. Follow the underside
+    # of the Boat Deck with short chords to accommodate its transverse camber.
+    beams=Parts(batches,'CourtCeiling','after',(0,0,0))
+    for s in (end+1.495,end+3.315,169.44):
+        for i in range(-5,5):
+            for w,h,depth in [(.051,.16,.07),(.127,.021,.151)]:
+                def pt(j):
+                    x=j*1.94
+                    return x,-s,deck(x,s,'T')-.13-depth
+                beams.girder('chalk',pt(i),pt(i+1),w,h,True)
     for side in [-1,1]:
         def part(name,X,s,axis=(-1,0),h=0):
             return Parts(batches,name,'after',(side*X,s,deck(X,s,'A')+h),axis)
@@ -53,7 +63,7 @@ def furnishings(q,batches,deck):
         frame(part('ParkLight',9.21,end+.005,h=.305),.837,1.897,True,2)
         for X in [2.92,6.94]:
             post=part('DeckPost',X,169.44)
-            for a,b,r in [(0,.091,.085),(.091,2.65,.047),(2.65,2.79,.079)]:
+            for a,b,r in [(0,.091,.085),(.091,2.495,.047),(2.495,2.617,.079)]:
                 post.rod('chalk',(0,0,a),(0,0,b),r,True,10)
         # Slatted seats and curled end irons from the after promenade views.
         bench=part('ParkBench',1.91,164.903)
@@ -77,9 +87,17 @@ def furnishings(q,batches,deck):
             d.box('chalk',j*.37,.018,2.298,.696,.074,.444,True)
             d.box('glass',j*.37,.063,2.32,.618,.023,.37,True)
         d=part('CourtCeiling',6.45,end)
-        for i in range(3):
-            d.box('chalk',0,1.495+i*1.82,2.614,6.5,.051,.148,True)
-            d.box('chalk',0,1.495+i*1.82,2.605,6.5,.127,.021,True)
+        # Spedden photograph. Shallow overhead fittings in line along
+        # the covered walk. The spacing and mirrored placement are estimates.
+        s=end+.83
+        light=part('CourtLamp',4.33,s,h=deck(4.33,s,'T')-deck(4.33,s,'A')-.13)
+        for m,a,b,r in [('iron',-.023,.009,.108),('chalk',-.062,-.023,.083),
+                        ('iron',-.079,-.062,.124),('chalk',-.10,-.079,.079)]:
+            light.rod(m,(0,0,a),(0,0,b),r,True,24)
+        light.sweep('chalk',[[(r*cos(i*pi/12),r*sin(i*pi/12),z) for i in range(24)]
+                             for r,z in [(.01,-.153),(.051,-.139),(.078,-.10)]],True)
+        for j in [-1,1]:
+            light.pipe('iron',[(j*.088,0,-.076),(j*.066,0,-.144),(0,0,-.165)],.005,True)
         # Shallow lattice over the forward wall. Clear the smoking-room door.
         for X in (4.04,7.871):
             trellis=part('Detail.Trellis',X,start+.148)
@@ -91,7 +109,7 @@ def furnishings(q,batches,deck):
             d.box('chalk',0,-.4-i*1.42,2.61,6.49,.06,.118,True)
         for X in [4.33,8.04]:
             col=part('CanopyPost',X,end+1.495)
-            for a,b,r in [(-.02,.11,.091),(.11,2.61,.054),(2.61,2.76,.088)]:
+            for a,b,r in [(-.02,.11,.091),(.11,2.49,.054),(2.49,2.617,.088)]:
                 col.rod('chalk',(0,0,a),(0,0,b),r,True,10)
         for s in q.courtTables:
             for X in [4.35,8.17]:
