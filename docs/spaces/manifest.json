@@ -11949,7 +11949,9 @@
     "X1381",
     "X1382",
     "X1383",
-    "X1384"
+    "X1384",
+    "X1400",
+    "X1401"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -12189,7 +12191,10 @@
     "X1390",
     "X1391",
     "X1392",
-    "X1393"
+    "X1393",
+    "X1423",
+    "X1424",
+    "X1425"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -12441,7 +12446,19 @@
     "X1381",
     "X1382",
     "X1383",
-    "X1384"
+    "X1384",
+    "X1404",
+    "X1405",
+    "X1406",
+    "X1407",
+    "X1408",
+    "X1409",
+    "X1410",
+    "X1411",
+    "X1412",
+    "X1413",
+    "X1414",
+    "X1415"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -12693,7 +12710,19 @@
     "X1390",
     "X1391",
     "X1392",
-    "X1393"
+    "X1393",
+    "X1428",
+    "X1429",
+    "X1430",
+    "X1431",
+    "X1432",
+    "X1433",
+    "X1434",
+    "X1435",
+    "X1436",
+    "X1437",
+    "X1438",
+    "X1439"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -12823,7 +12852,16 @@
     "X1378",
     "X1385",
     "X1386",
-    "X1387"
+    "X1387",
+    "X1400",
+    "X1401",
+    "X1402",
+    "X1403",
+    "X1423",
+    "X1424",
+    "X1425",
+    "X1426",
+    "X1427"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -13247,7 +13285,12 @@
    ],
    "access": [
     "X373",
-    "X374"
+    "X374",
+    "X1416",
+    "X1417",
+    "X1418",
+    "X1419",
+    "X1420"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -13374,7 +13417,9 @@
     ]
    ],
    "access": [
-    "X915"
+    "X915",
+    "X1440",
+    "X1441"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -13420,7 +13465,9 @@
     "X373",
     "X375",
     "X914",
-    "X915"
+    "X915",
+    "X1442",
+    "X1443"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -13743,7 +13790,8 @@
    ],
    "access": [
     "X1047",
-    "X1183"
+    "X1183",
+    "X1446"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -13859,7 +13907,8 @@
    ],
    "access": [
     "X1048",
-    "X1184"
+    "X1184",
+    "X1447"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -13936,7 +13985,11 @@
     "X376",
     "X377",
     "X1047",
-    "X1048"
+    "X1048",
+    "X1422",
+    "X1445",
+    "X1446",
+    "X1447"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -14010,7 +14063,9 @@
    ],
    "access": [
     "X376",
-    "X377"
+    "X377",
+    "X1421",
+    "X1444"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -14069,7 +14124,8 @@
     "X124",
     "X334",
     "X798",
-    "X1183"
+    "X1183",
+    "X1421"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -14128,7 +14184,8 @@
     "X125",
     "X335",
     "X799",
-    "X1184"
+    "X1184",
+    "X1444"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -79251,12 +79308,13 @@
    "points": [
     [
      "B",
-     159.6,
-     -9.509
+     162.6,
+     -9.509,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "width": 1.1,
    "spaces": [
     "B041",
     "B043"
@@ -79270,12 +79328,13 @@
    "points": [
     [
      "B",
-     159.6,
-     9.509
+     162.6,
+     9.509,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "width": 1.1,
    "spaces": [
     "B042",
     "B043"
@@ -85872,6 +85931,879 @@
    "id": "X1399",
    "spaces": [
     "B031"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Steward station",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     80.55,
+     -3.3,
+     "B"
+    ]
+   ],
+   "id": "X1400",
+   "spaces": [
+    "B022",
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Gentlemen’s lavatory amidships",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     94.96,
+     -3.3,
+     "B"
+    ]
+   ],
+   "id": "X1401",
+   "spaces": [
+    "B022",
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bath 100",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     83.65,
+     -2.48,
+     "B"
+    ]
+   ],
+   "id": "X1402",
+   "spaces": [
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bath 102",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     93.15,
+     -2.48,
+     "B"
+    ]
+   ],
+   "id": "X1403",
+   "spaces": [
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-58",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     81.33,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1404",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-60",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     86.06,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1405",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-64",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     89.04,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1406",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-66",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     93.77,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1407",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-70",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     96.75,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1408",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-72",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     101.48,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1409",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-76",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     104.46,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1410",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-78",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     109.19,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1411",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-82",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     112.17,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1412",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-84",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     116.9,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1413",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-88",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     119.88,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1414",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-90",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     127.51,
+     -8.14,
+     "B"
+    ]
+   ],
+   "id": "X1415",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Fish store",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     136.815,
+     -9.49,
+     "B"
+    ]
+   ],
+   "id": "X1416",
+   "spaces": [
+    "B033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Galley larder",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     138.085,
+     -9.49,
+     "B"
+    ]
+   ],
+   "id": "X1417",
+   "spaces": [
+    "B033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Chef’s office",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     139.425,
+     -9.49,
+     "B"
+    ]
+   ],
+   "id": "X1418",
+   "spaces": [
+    "B033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Confectionery",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     140.77,
+     -9.49,
+     "B"
+    ]
+   ],
+   "id": "X1419",
+   "spaces": [
+    "B033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Scullery",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     142.215,
+     -9.49,
+     "B"
+    ]
+   ],
+   "id": "X1420",
+   "spaces": [
+    "B033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Smoking-room bar",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     175.6928,
+     -4.5,
+     "B"
+    ]
+   ],
+   "id": "X1421",
+   "spaces": [
+    "B044",
+    "B045"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Second-class vestibule · port",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     163.88,
+     -7.43,
+     "B"
+    ]
+   ],
+   "id": "X1422",
+   "spaces": [
+    "B043"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Ladies’ lavatory amidships",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     80.55,
+     3.3,
+     "B"
+    ]
+   ],
+   "id": "X1423",
+   "spaces": [
+    "B023",
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Stewards’ pantry",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     95.0,
+     3.3,
+     "B"
+    ]
+   ],
+   "id": "X1424",
+   "spaces": [
+    "B023",
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Service WC",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     97.49,
+     3.3,
+     "B"
+    ]
+   ],
+   "id": "X1425",
+   "spaces": [
+    "B023",
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bath 99",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     83.65,
+     2.48,
+     "B"
+    ]
+   ],
+   "id": "X1426",
+   "spaces": [
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bath 101",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     93.15,
+     2.48,
+     "B"
+    ]
+   ],
+   "id": "X1427",
+   "spaces": [
+    "B026"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-57",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     81.33,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1428",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-59",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     86.06,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1429",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-63",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     89.04,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1430",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-65",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     93.77,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1431",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-69",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     96.75,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1432",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-71",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     101.48,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1433",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-75",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     104.46,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1434",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-77",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     109.19,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1435",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-81",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     112.17,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1436",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-83",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     116.9,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1437",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-87",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     119.88,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1438",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe B-89",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     127.51,
+     8.14,
+     "B"
+    ]
+   ],
+   "id": "X1439",
+   "spaces": [
+    "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Chef’s larder",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     138.56,
+     1.89,
+     "B"
+    ]
+   ],
+   "id": "X1440",
+   "spaces": [
+    "B036"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Fruit and flowers",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     138.56,
+     3.28,
+     "B"
+    ]
+   ],
+   "id": "X1441",
+   "spaces": [
+    "B036"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wine room",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     141.1,
+     1.15,
+     "B"
+    ]
+   ],
+   "id": "X1442",
+   "spaces": [
+    "B037"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Company office",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     141.1,
+     3.06,
+     "B"
+    ]
+   ],
+   "id": "X1443",
+   "spaces": [
+    "B037"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Smoking-room lavatory",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     175.6928,
+     4.5,
+     "B"
+    ]
+   ],
+   "id": "X1444",
+   "spaces": [
+    "B044",
+    "B046"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Second-class vestibule · starboard",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     163.88,
+     7.43,
+     "B"
+    ]
+   ],
+   "id": "X1445",
+   "spaces": [
+    "B043"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class promenade · port via vestibule",
+   "width": 1.0,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     163.88,
+     -9.509,
+     "B"
+    ]
+   ],
+   "id": "X1446",
+   "spaces": [
+    "B041",
+    "B043"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class promenade · starboard via vestibule",
+   "width": 1.0,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     163.88,
+     9.509,
+     "B"
+    ]
+   ],
+   "id": "X1447",
+   "spaces": [
+    "B042",
+    "B043"
    ]
   }
  ]

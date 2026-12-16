@@ -1364,8 +1364,8 @@ X1043,open edge,Inner cross passage,model · B Deck exhibit 14b · fit inferred,
 X1044,review,Third uptake · closed boundary,unconfirmed · no passage through casing,,B027 B022,1,B,108.9,-3.3,
 X1045,open edge,After cabin passage · port,model · B Deck exhibit 14b · fit inferred,1.2,B030 B032,1,B,129.84,-7.35,B
 X1046,open edge,After cabin passage · starboard,model · B Deck exhibit 14b · fit inferred,1.2,B031 B032,1,B,129.84,7.35,B
-X1047,open edge,Second-class promenade · port,inferred,,B041 B043,1,B,159.6,-9.509,
-X1048,open edge,Second-class promenade · starboard,inferred,,B042 B043,1,B,159.6,9.509,
+X1047,open edge,Second-class promenade · port,model · B Deck exhibit 14b · fit inferred,1.1,B041 B043,1,B,162.6,-9.509,B
+X1048,open edge,Second-class promenade · starboard,model · B Deck exhibit 14b · fit inferred,1.1,B042 B043,1,B,162.6,9.509,B
 X1049,door,Seamen’s mess,inferred,,C003 C007,1,C,-6.46,-5.1625,
 X1050,door,Crew galley,inferred,,C004 C003,1,C,-7.73,-1.8,
 X1051,door,Firemen’s mess,inferred,,C005 C009,1,C,-6.46,5.825,
@@ -1720,3 +1720,51 @@ X1396,door,B-98,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,133.8
 X1397,door,B-93,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,130.2,8.66,B
 X1398,door,B-95,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,132.6,8.66,B
 X1399,door,B-97,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,133.8,8.005,B
+X1400,door,Steward station,model · B Deck exhibit 14b · fit inferred,0.824,B022 B026,1,B,80.55,-3.3,B
+X1401,door,Gentlemen’s lavatory amidships,model · B Deck exhibit 14b · fit inferred,0.824,B022 B026,1,B,94.96,-3.3,B
+X1402,door,Bath 100,model · B Deck exhibit 14b · fit inferred,0.824,B026,1,B,83.65,-2.48,B
+X1403,door,Bath 102,model · B Deck exhibit 14b · fit inferred,0.824,B026,1,B,93.15,-2.48,B
+X1404,door,Wardrobe B-58,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,81.33,-8.14,B
+X1405,door,Wardrobe B-60,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,86.06,-8.14,B
+X1406,door,Wardrobe B-64,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,89.04,-8.14,B
+X1407,door,Wardrobe B-66,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,93.77,-8.14,B
+X1408,door,Wardrobe B-70,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,96.75,-8.14,B
+X1409,door,Wardrobe B-72,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,101.48,-8.14,B
+X1410,door,Wardrobe B-76,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,104.46,-8.14,B
+X1411,door,Wardrobe B-78,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,109.19,-8.14,B
+X1412,door,Wardrobe B-82,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,112.17,-8.14,B
+X1413,door,Wardrobe B-84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,116.9,-8.14,B
+X1414,door,Wardrobe B-88,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,119.88,-8.14,B
+X1415,door,Wardrobe B-90,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,127.51,-8.14,B
+X1416,door,Fish store,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,136.815,-9.49,B
+X1417,door,Galley larder,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,138.085,-9.49,B
+X1418,door,Chef’s office,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,139.425,-9.49,B
+X1419,door,Confectionery,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,140.77,-9.49,B
+X1420,door,Scullery,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,142.215,-9.49,B
+X1421,door,Smoking-room bar,model · B Deck exhibit 14b · fit inferred,0.824,B044 B045,1,B,175.6928,-4.5,B
+X1422,door,Second-class vestibule · port,model · B Deck exhibit 14b · fit inferred,0.824,B043,1,B,163.88,-7.43,B
+X1423,door,Ladies’ lavatory amidships,model · B Deck exhibit 14b · fit inferred,0.824,B023 B026,1,B,80.55,3.3,B
+X1424,door,Stewards’ pantry,model · B Deck exhibit 14b · fit inferred,0.824,B023 B026,1,B,95.0,3.3,B
+X1425,door,Service WC,model · B Deck exhibit 14b · fit inferred,0.824,B023 B026,1,B,97.49,3.3,B
+X1426,door,Bath 99,model · B Deck exhibit 14b · fit inferred,0.824,B026,1,B,83.65,2.48,B
+X1427,door,Bath 101,model · B Deck exhibit 14b · fit inferred,0.824,B026,1,B,93.15,2.48,B
+X1428,door,Wardrobe B-57,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,81.33,8.14,B
+X1429,door,Wardrobe B-59,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,86.06,8.14,B
+X1430,door,Wardrobe B-63,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,89.04,8.14,B
+X1431,door,Wardrobe B-65,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,93.77,8.14,B
+X1432,door,Wardrobe B-69,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,96.75,8.14,B
+X1433,door,Wardrobe B-71,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,101.48,8.14,B
+X1434,door,Wardrobe B-75,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,104.46,8.14,B
+X1435,door,Wardrobe B-77,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,109.19,8.14,B
+X1436,door,Wardrobe B-81,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,112.17,8.14,B
+X1437,door,Wardrobe B-83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,116.9,8.14,B
+X1438,door,Wardrobe B-87,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,119.88,8.14,B
+X1439,door,Wardrobe B-89,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,127.51,8.14,B
+X1440,door,Chef’s larder,model · B Deck exhibit 14b · fit inferred,0.824,B036,1,B,138.56,1.89,B
+X1441,door,Fruit and flowers,model · B Deck exhibit 14b · fit inferred,0.824,B036,1,B,138.56,3.28,B
+X1442,door,Wine room,model · B Deck exhibit 14b · fit inferred,0.824,B037,1,B,141.1,1.15,B
+X1443,door,Company office,model · B Deck exhibit 14b · fit inferred,0.824,B037,1,B,141.1,3.06,B
+X1444,door,Smoking-room lavatory,model · B Deck exhibit 14b · fit inferred,0.824,B044 B046,1,B,175.6928,4.5,B
+X1445,door,Second-class vestibule · starboard,model · B Deck exhibit 14b · fit inferred,0.824,B043,1,B,163.88,7.43,B
+X1446,open edge,Second-class promenade · port via vestibule,model · B Deck exhibit 14b · fit inferred,1.0,B041 B043,1,B,163.88,-9.509,B
+X1447,open edge,Second-class promenade · starboard via vestibule,model · B Deck exhibit 14b · fit inferred,1.0,B042 B043,1,B,163.88,9.509,B

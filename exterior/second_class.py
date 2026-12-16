@@ -8,7 +8,12 @@ def rooms(q,nav,wall,solid,area,box):
         def pair(end):
             return [(hand*door,1.48,title+' '+end+(' port' if hand<0 else ' starboard')) for hand in [-1,1]]
         wall(level,a,-w,w,pair('forward'),group=key)
-        wall(level,b,-w,w,pair('aft') if level=='C' else (),group=key)
+        if level=='C':wall(level,b,-w,w,pair('aft'),group=key)
+        else:
+            # Separate working doors serve the bar and lavatory beside hatch 4.
+            for l,r in [(-w,-door-.43),(-door+.43,door-.43),(door+.43,w)]:
+                wall(level,b,l,r,group=key)
+            for hand in (-1,1):box('shell','chalk',hand*door,b,2.12,.86,.12,.50)
         for hand in [-1,1]:
             wall(level,w*hand,a,b,axis=True,group=key)
             if level=='C':
@@ -182,7 +187,7 @@ def furnish(q,nav,batches,deck,register,sheer):
         for s,facing in [(a,1),(b,-1)]:
             edge=6 if level=='C' and s==b else r
             intervals=[(-edge,-x-.88),(-x+.88,x-.88),(x+.88,edge)]
-            if level=='B' and s==b:intervals=[(-edge,edge)]
+            if level=='B' and s==b:intervals=[(-edge,-x-.48),(-x+.48,x-.48),(x+.48,edge)]
             for l,u in intervals:panels(level,s,l,u,facing)
         for i in range(4):
             s=a+1.06+2.78*i

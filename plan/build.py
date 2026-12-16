@@ -351,10 +351,17 @@ for side,key in [(-1,1045),(1,1046)]:
     assert v['spaces'][0]==('B030' if side<0 else 'B031')
     v.update(kind='open edge',points=[['B',129.84,side*7.35,'B']],width=1.2,
              grade=basis,name='After cabin passage · '+('port' if side<0 else 'starboard'))
-for d in nav['leaves']:
+# Retain the first six branch IDs when the inboard rooms are added.
+for d in sorted(nav['leaves'],key=lambda d:d['label'] not in {f'B-{n}' for n in range(93,99)}):
     if d.get('study')==43:
         links.append(dict(kind='door',name=d['label'],width=d['w'],grade=basis,
                           points=[['B',round(d['s'],4),round(d['x'],4),'B']]))
+for side,key in [(-1,1047),(1,1048)]:
+    entry=links[key-1]
+    assert entry['name'].startswith('Second-class promenade')
+    entry.update(points=[['B',162.60,side*9.509,'B']],width=1.1,grade=basis)
+    links.append(dict(kind='open edge',name=entry['name']+' via vestibule',width=1.,grade=basis,
+                      points=[['B',163.88,side*9.509,'B']]))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

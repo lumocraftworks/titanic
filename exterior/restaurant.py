@@ -9,10 +9,8 @@ def fit(q,nav,batches,deck,register):
         if w:nav['obstacles'].append(['B',s-l/2,s+l/2,x-w/2,x+w/2])
         return Parts(batches,name,'after',(x,s,deck(x,s,'B')))
     # Work island, cooking bank, overhead pot rail, scullery and dressers.
-    for x,s,w,l,kind in [(-9.52,137.03,5.8,1.04,'Range'),(-10.4,139.91,3.48,1.14,'Prep'),
-                          (-10.53,142.39,3.9,.85,'Sink'),(-5.32,137.08,2,.85,'Dresser'),
-                          (2.61,142.4,2.4,.83,'Dresser'),(2.62,137.05,2.15,.98,'Prep'),
-                          (-2.63,136.93,2.05,.81,'Dresser')]:
+    for x,s,w,l,kind in [(-6.27,137.03,3.92,1.04,'Range'),(-5.55,138.93,2.31,.86,'Prep'),
+                          (-12.72,142.215,.67,1.16,'Sink'),(-2.63,136.93,2.05,.81,'Dresser')]:
         d=unit('Kitchen'+kind,x,s,w,l)
         d.box('iron',0,0,.842,w,l,.055,True)
         for j in [-1,1]:
@@ -25,9 +23,9 @@ def fit(q,nav,batches,deck,register):
             d.box('iron',0,0,2.2,w*.84,l*.76,.37,True)
             for z in [.77,1.86]:
                 d.rod('buff',(-w/2,-.6,z),(w/2,-.6,z),.023,True)
-                for u in [-2.7,0,2.7]:d.rod('iron',(u,-.6,z),(u,-.44,z+.16),.023,True)
-            for j in range(8):
-                u=(j-3.5)*.7
+                for u in [-1.84,0,1.84]:d.rod('iron',(u,-.6,z),(u,-.44,z+.16),.023,True)
+            for j in range(5):
+                u=(j-2)*.74
                 d.box('deck',u,-.513,.21,.61,.036,.425,True)
                 d.rod('buff',(u-.17,-.565,.55),(u+.17,-.565,.55),.021,True)
                 d.rod('iron',(u,0,.896),(u,0,.926),.251,True,16)
@@ -37,10 +35,9 @@ def fit(q,nav,batches,deck,register):
                     d.rod('iron',(u,-.13,1.1),(u,-.42,1.14),.023,True)
                 d.pipe('iron',[(u,-.57,1.89),(u,-.64,1.85),(u,-.64,1.7),(u,-.58,1.68),(u,-.55,1.73)],.011,True)
         elif kind=='Sink':
-            for u in [-.96,.96]:
-                d.box('iron',u,0,.897,1.8,.73,.127,True)
-                d.box('glass',u,0,1.024,1.7,.63,.009,True)
-                d.pipe('buff',[(u,-.39,.9),(u,-.39,1.34),(u,-.32,1.41),(u,0,1.41),(u,0,1.31)],.022,True)
+            d.box('iron',0,0,.897,.64,1.09,.127,True)
+            d.box('glass',0,0,1.024,.56,.98,.009,True)
+            d.pipe('buff',[(-.29,0,.9),(-.29,0,1.34),(-.24,0,1.41),(0,0,1.41),(0,0,1.31)],.022,True)
         else:
             if kind=='Dresser':
                 for sign in [-1,1]:d.box('deck',sign*(w/2-.06),0,.895,.075,.47,1.1,True)

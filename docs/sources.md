@@ -145,3 +145,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Between the Grand Staircases
 
 [Study 42](sprint42.md) follows the port and starboard B Deck passages in [court exhibit 14b](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg) from the private promenade suites to the after hall. Cabin stations, door swings and furniture positions remain adjustable.
+
+## B Deck after cabins and service spaces
+
+[Study 43](sprint43.md) uses the B Deck strip of [exhibit 14b](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg) and the [plan key](https://www.encyclopedia-titanica.org/deck-plan-key.html) for B-93 through B-98, W.R. compartments, end baths, restaurant service rooms and second-class entrances. The study records the fitted dimensions and uncertainties.

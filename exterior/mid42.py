@@ -51,8 +51,7 @@ def build(q,nav,box,batches,deck):
             leaf(title+' baize door · '+tag,LANE,s,'s',swing,1.14)
         # Centreline trunks leave three transverse passages around B-99–102.
         x1,x2,x3=CROSSES
-        block(start,x1-.55,0,CORE)
-        block(x3+.55,fore,0,CORE)
+        block(98.15,fore,0,CORE)
         block(aft,HALL,0,CORE)
         block(fore,aft-1.14,turn,CORE)
         for s in CROSSES:
@@ -67,7 +66,7 @@ def build(q,nav,box,batches,deck):
         wall('x',13.36,start,HALL)
         for s in [81,85,89,93,97,101,105,109,113,117,121,125,128]:
             box('amidships','chalk',side*LANE,s,2.39,ALLEY-CORE,.09,.15)
-        for lo,hi in [(95.1,fore-.2),(aft+.25,HALL-.3)]:
+        for lo,hi in [(98.4,fore-.2),(aft+.25,HALL-.3)]:
             length=hi-lo
             d=Parts(batches,'AlleyRail',zone(lo),(side*CORE,(lo+hi)/2,deck(side*CORE,(lo+hi)/2,'B')),(0,side))
             h=length/2
@@ -85,6 +84,8 @@ def build(q,nav,box,batches,deck):
             assert name==label and a<s-h/2<s+h/2<b and l<side*x-w/2<side*x+w/2<r,(name,style)
             nav['obstacles'].append(['B',s-h/2,s+h/2,*edges(x-w/2,x+w/2)])
             fit.append([label,style,side*x,s,w,h,sign,w>=h])
+        from service43 import central,wardrobe
+        central(side,CORE,approach,wall,room,item,box)
         # Four three-berth cabins inboard. Doors face one another across
         # the middle cross passage. Fold the upper against the centre wall.
         for direction,n,edge in [(-1,100,x1+.55),(1,102,x3-.55)]:
@@ -93,13 +94,24 @@ def build(q,nav,box,batches,deck):
             lo,hi=sorted((edge,t))
             if side<0:wall('x',0,lo,hi)
             wall('x',CORE,lo,hi)
+            # End baths open into the cross passages, independently of the cabins.
+            bath='Bath '+name[2:]
+            entrance=edge+direction*.55
+            wall('s',edge,0,CORE,(2.48,.86))
+            stop=edge-direction*1.22
+            room(bath,*sorted((edge,stop)),0,CORE,2.48,edge,'s',direction,
+                 approach(entrance)+[(2.48,entrance),(2.48,edge-direction*.64)])
+            leaves[-1]['study']=43
+            item(bath,'Bath',1.02,edge-direction*.59,1.68,.73)
+            edge=stop
+            lo,hi=sorted((edge,t))
             wall('s',edge,0,CORE)
             wall('s',t,0,CORE,(1.63,.86))
             room(name,lo,hi,0,CORE,1.63,t,'s',-direction,
                  approach(x2)+[(1.63,x2),(1.63,t+direction*1.46)])
             station=edge-direction*1.19
             for x in (.58,2.72):item(name,'Bed',x,station,.82,1.97)
-            item(name,'Basin',2.88,t+direction*.65,.55,.74,-side)
+            item(name,'Basin',2.88,t+direction*.41,.55,.55,-direction)
             d=Parts(batches,'FoldedMid',zone(station),(side*.154,station,deck(side*.154,station,'B')),(0,side))
             d.box('deck',0,0,1.22,1.98,.1,.77,True)
             d.box('chalk',0,.056,1.28,1.86,.03,.63,True)
@@ -108,7 +120,7 @@ def build(q,nav,box,batches,deck):
                 d.box('buff',j*.82,.081,1.28,.047,.024,.67,True)
         # Each numbered group has two outboard bedrooms, one inner room,
         # a shared vestibule and a bath. The plan marks W.R. by the outer
-        # bedrooms. Leave individual closet subdivisions for a closer survey.
+        # bedrooms. Retain the entrance lane between the wardrobe and vestibule.
         for i,(a,b) in enumerate(zip(BANKS,BANKS[1:])):
             base=57+6*i+(side<0)
             m=(a+b)/2
@@ -127,10 +139,9 @@ def build(q,nav,box,batches,deck):
                 # Twin beds perpendicular to the glazing. Leave the entrance
                 # lane and a full-height strip beside the outer wall clear.
                 for s in [lo+.58,hi-.58]:item(name,'Bed',11.99,s,1.97,.85)
-                item(name,'Basin',9.67,edge-direction*.39,.78,.53,direction)
-                item(name,'Desk',8.39,edge-direction*.43,1.31,.58,direction)
-                for z in [1.24,1.64]:
-                    box(zone(edge),'deck',side*8.39,edge-direction*.23,z,1.35,.31,.045)
+                item(name,'Basin',10.43,edge-direction*.39,.66,.53,direction)
+                item(name,'Desk',9.54,edge-direction*.43,.91,.58,direction)
+                wardrobe(name,edge,direction,side,p,wall,room,item,batches,deck)
             wall('s',m,8.85,13.36)
             # Close the end of the shared recess without closing the doors.
             wall('x',8.85,m-.56,m+.56)
@@ -152,6 +163,10 @@ def build(q,nav,box,batches,deck):
         from after43 import branches
         first=len(leaves)
         branches(side,nav,box,batches,deck,wall,room,item)
+        from service43 import restaurant,smoking,vestibule
+        restaurant(side,wall,room,item,box,nav)
+        smoking(side,wall,room,item,box,q)
+        vestibule(side,wall,room,item,box,route)
         for d in leaves[first:]:d['study']=43
     from fit28 import loose
     loose(nav,batches,deck,fit,'B')

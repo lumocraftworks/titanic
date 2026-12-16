@@ -237,6 +237,14 @@ for(const [code,name,x,s,yaw,pitch,level] of [
 // Keep the two short access lobbies out of adjacent rooms.
 export function forwardOutline([name,a,b,l,r]){
  const side=l<0?-1:1
+ const closet=nav.midRooms.find(([label])=>label==='Wardrobe '+name)
+ if(closet){
+   const [,start,end,x,y]=closet
+   const inside=Math.max(Math.abs(x),Math.abs(y))*side
+   const outer=side<0?l:r,inner=side<0?r:l
+   return start===a?[[a,inside],[a,outer],[b,outer],[b,inner],[end,inner],[end,inside]]:
+     [[a,inner],[a,outer],[b,outer],[b,inside],[start,inside],[start,inner]]
+ }
  const pts=['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
  return pts?pts.map(([s,x])=>[s,x*side]):[[a,l],[a,r],[b,r],[b,l]]
 }
@@ -256,10 +264,16 @@ export function forwardRoom(x,s){
  })
 }
 export function forwardCode(name){
+ if(name.startsWith('Wardrobe B-'))return 'WR'+name.slice(11)
+ const services={'Fish store':'BFISH','Galley larder':'BLARDER','Chef’s office':'BCHEF','Confectionery':'BSWEET',
+   'Scullery':'BSCULL','Chef’s larder':'BCOLD','Fruit and flowers':'BFRUIT','Wine room':'BWINE','Company office':'BOFFICE',
+   'Smoking-room bar':'BBAR','Smoking-room lavatory':'BSMOKEWC','Gentlemen’s lavatory amidships':'BMEN','Ladies’ lavatory amidships':'BLADIES',
+   'Steward station':'BSTEWARD','Stewards’ pantry':'BPANTRY','Service WC':'BSWC'}
+ if(services[name])return services[name]
  if(name.startsWith('Bath '))return 'BT'+name.split(' ')[1]
  if(name.startsWith('B-'))return 'B'+name.slice(2).padStart(2,'0')
  const [room,side]=name.split(' · ')
- const code={'Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
+ const code={'Second-class vestibule':'BVEST','Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
    'Gentlemen’s lavatory':'BWC','Ladies’ lavatory':'BWC',Pantry:'BPAN'}[room]
  if(!code)throw Error('Missing B Deck shortcut for '+name)
  return code+(side==='port'?'P':'S')
@@ -748,8 +762,11 @@ export function guidance(pos){
  if(label.includes('second-class service'))return 'Aft through the serving door to the dining saloon'
  if(label.includes('restaurant kitchen'))return 'Starboard into the pantry · aft to the restaurant return'
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'
+ if(pos.level==='B'&&label.endsWith(' · inferred')&&s>175)return 'Return forward through the smoking room for the second-class staircase'
+ if(pos.level==='B'&&label.endsWith(' · inferred')&&s>=136.2)return 'Return to the service aisle · aft for the restaurant'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'
  if(pos.level==='B'&&s>=129&&s<136.2&&a>=7.35)return 'Follow the short passage forward and turn inboard to the after Grand'
+ if(pos.level==='B'&&label.includes('Wardrobe B-'))return 'Exit through the bedroom and follow the vestibule inboard'
  if(pos.level==='B'&&s>=79.84&&s<129&&label.endsWith(' · inferred'))
    return 'Return to the passage · forward and after Grand Staircases at opposite ends'
  if(pos.level==='B'&&s>=79.84&&s<129&&a>=4.62)return 'Go inboard for the passage between the two Grand Staircases'
