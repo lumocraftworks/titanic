@@ -285,22 +285,22 @@ D024,D,Starboard pantry return,S,107.436,115,8.4,13.34,-5.9436,inquiry · compar
 D025,D,Port washing and pantry,S,115,124.51,-8.4,-2.4454,-5.9436,inquiry · comparative D plan · fit inferred,X390 X392 X911 X1489
 D026,D,Service stair and engine hatch,R,115,124.51,-2.4454,2.4454,-5.9436,plan envelope,X088 X089 X390
 D027,D,Starboard washing and pantry,S,115,124.51,2.4454,8.4,-5.9436,inquiry · comparative D plan · fit inferred,X393 X912 X1491
-D028,D,Confectionery and bake ovens,S,124.51,130,-14,-8.4,-5.9436,estimate,X1059
-D029,D,First and second-class galley,S,124.51,130,-8.4,8.4,-5.9436,estimate,X183 X184 X392 X393 X913
-D030,D,Vegetable kitchen,S,124.51,130,8.4,14,-5.9436,estimate,X1060
-D031,D,Bakehouse,S,130,138.23,-14,-11,-5.9436,estimate,X1061
-D032,D,Butcher shop,S,130,138.23,-11,-8.4,-5.9436,estimate,X1061 X1239
-D033,D,Galley ranges and preparation,S,130,138.23,-8.4,8.4,-5.9436,estimate,X391 X394 X395 X913 X1239
-D034,D,Starboard galley scullery and stores,S,130,138.23,8.4,11,-5.9436,estimate,X391 X1062
-D035,D,Fish kitchen,S,130,138.23,11,14,-5.9436,estimate,X1062
-D036,D,Second-class pantry passage and stores,S,138.23,147,-14,-6,-5.9436,estimate,X394 X396
+D028,D,Pantry scullery,S,124.51,129.3,-13.3,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1059
+D029,D,First and second-class galley,S,124.51,130,-8.4,8.4,-5.9436,estimate,X183 X184 X392 X393 X913 X1059 X1062
+D030,D,Vegetable preparation,S,134.8,138.23,8.4,13.3,-5.9436,inquiry · comparative D plan · fit inferred,X1060
+D031,D,Bakehouse and bakers’ shop,S,138.23,144.35,-13.3,-9.94,-5.9436,inquiry · comparative D plan · fit inferred,X1061
+D032,D,Butcher shop,S,144.35,151.6,-13.3,-9.94,-5.9436,inquiry · comparative D plan · fit inferred,X1239
+D033,D,Galley ranges and preparation,S,130,138.23,-8.4,8.4,-5.9436,estimate,X391 X394 X395 X913 X1060 X1496
+D034,D,Starboard galley scullery and stores,S,130,134.8,8.4,11,-5.9436,inquiry · comparative D plan · fit inferred,X391
+D035,D,Larder,S,124.51,130,8.4,13.3,-5.9436,inquiry · comparative D plan · fit inferred,X1062
+D036,D,Second-class pantry passage and stores,S,138.23,147,-8.4,-6,-5.9436,inquiry · comparative D plan · fit inferred,X394 X396 X1497
 D037,D,Turbine hatch and emergency dynamos,M,138.23,147,-6,4,-5.9436,plan envelope,X395 X688
-D038,D,Dispensary and surgery,S,138.23,147,4,8,-5.9436,estimate,X1063
-D039,D,Ship’s hospital,S,138.23,147,8,14,-5.9436,estimate,X1063 X1240
-D040,D,Second-class pantry return,S,147,154.69,-14,-4.88,-5.9436,estimate,X396 X397
+D038,D,Dispensary and surgery,S,138.23,147,4,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1063
+D039,D,Ship’s hospital,S,138.23,146.25,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1240
+D040,D,Second-class pantry return,S,147,151.6,-8.4,-4.88,-5.9436,inquiry · comparative D plan · fit inferred,X396 X397 X1498
 D041,D,Second-class service lobby,R,151.6,154.69,-4.88,3.88,-5.9436,plan envelope,X382 X389 X1237
-D042,D,Hospital attendants,S,147,154.69,3.88,8,-5.9436,estimate,X819 X1237
-D043,D,Isolation wards and sanitary rooms,S,147,154.69,8,14,-5.9436,estimate,X819 X1240
+D042,D,Hospital attendants,S,147,151.6,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1493
+D043,D,Isolation ward,S,150.55,154.69,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X819
 D044,D,Second-class dining saloon forward,P,154.69,157.8,-14,14,-5.9436,plan envelope,X382 X905 X906
 D045,D,Second-class dining saloon · port,P,157.8,164.6,-14,-3,-5.9436,plan envelope,X385 X905 X907
 D046,D,Second-class dining saloon · starboard,P,157.8,164.6,3,14,-5.9436,plan envelope,X386 X906 X908
@@ -948,5 +948,10 @@ D073,D,Wine steward,S,107.436,110.65,-13.34,-10.62,-5.9436,inquiry · comparativ
 D074,D,First-class saloon bar,S,107.436,112.74,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1486
 D075,D,Salad pantry,S,122.67,124.51,-13.34,-10.62,-5.9436,inquiry · comparative D plan · fit inferred,X1487
 D076,D,Glass pantry,S,121.63,124.51,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488
-D077,D,Port pantry return aft,S,115,124.51,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1059 X1487 X1489 X1490
-D078,D,Starboard pantry return aft,S,115,124.51,8.4,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1060 X1488 X1491 X1492
+D077,D,Port pantry return aft,S,115,124.51,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1487 X1489 X1490
+D078,D,Starboard pantry return aft,S,115,124.51,8.4,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488 X1491 X1492
+D079,D,Stores passage,R,138.23,151.6,-9.94,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1061 X1239 X1497 X1498
+D080,D,Medical passage,R,138.23,154.69,6.52,8.16,-5.9436,inquiry · comparative D plan · fit inferred,X819 X1063 X1240 X1493 X1494 X1495
+D081,D,Hospital side ward,S,146.25,150.55,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494
+D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1496
+D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495

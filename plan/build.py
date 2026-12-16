@@ -473,6 +473,26 @@ for i,hand in enumerate((-1,1)):
     pantry_link(hand*9.51,mid,1.35,side+' outer serving aisle',wing,aft)
     links[1058+i]['spaces']=[f'D{aft:03}' if t==room['id'] else t for t in links[1058+i]['spaces']]
     links[1058+i].update(kind='proposed',grade='inferred · closed at galley boundary')
+# Keep earlier access numbers stable while replacing estimated room pairs.
+fitted_d_space(34,'Starboard galley scullery and stores','S',130,134.8,8.4,11)
+fitted_d_space(36,'Second-class pantry passage and stores','S',138.23,147,-8.4,-6)
+fitted_d_space(40,'Second-class pantry return','S',147,151.6,-8.4,-4.88)
+fitted_d_space(79,'Stores passage','R',138.23,151.6,-9.94,-8.4)
+fitted_d_space(80,'Medical passage','R',138.23,154.69,6.52,8.16)
+def service_link(x,s,name,src,dst,old=0,kind='open edge'):
+    pantry_link(x,s,.94,name,src,dst,old)
+    links[old-1].update(kind=kind,grade='model · comparative service fit inferred')
+for num,name,a,b,l,r,x,s,src,old in nav['service48']:
+    fitted_d_space(num,name,'S',a,b,l,r)
+    service_link(x,s,name,src,num,old,'door')
+fitted_d_space(82,'Galley return','S',129.3,138.23,-13.3,-8.4)
+fitted_d_space(83,'Medical lobby return','R',151.6,154.69,3.88,6.52)
+service_link(3.88,153.14,'Medical lobby return',41,83,1237)
+service_link(6.52,153.14,'Medical passage',83,80)
+service_link(-8.4,136.8,'Galley return',33,82)
+service_link(-8.4,140.4,'Stores passage forward',36,79)
+service_link(-8.4,149.3,'Stores passage aft',40,79)
+
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

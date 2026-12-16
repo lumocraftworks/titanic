@@ -180,6 +180,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['WARP','C Deck · After capstan gear',-3.1,226.66,-.42,-.28,'C'],
  ...nav.boilerBanks.map(([n,a])=>['BOILER'+n,'Boiler room '+n+' · firing floor',0,a+(n===6?3:1.06),2.82,.08,'ER']),
  ['DYNAMO','Electrical generating room',0,160.12,2.61,.03,'ER'],
+ ...nav.service48.map(([num,name,a,b,l,r,x,s])=>[
+   ({28:'SCULLERY',35:'LARDER',30:'VEG',31:'BAKERS',32:'BUTCHER',38:'SURGERY',42:'ATTENDANT',39:'HOSPITAL',81:'WARD',43:'ISOLATION'})[num],
+   'D Deck · '+name,...(num===31?[-10.76,143.32,-.62]:[x+(x===l?1.28:-1.28),s,x===l?1.26:-1.26]),-.28,'d']),
  ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
@@ -439,6 +442,12 @@ export function zone(x,y,level='W'){
  if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
  if(level==='EP')return 'Engine gallery · inspection platform'
+ if(level==='d'&&s>=124.51){
+   const room=nav.service48.find(([,,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(room)return 'D Deck · '+room[1]
+   if(s>=138.23&&x>=3.88)return 'D Deck · Medical passage'
+   if(x< -8.4)return s>=138.23?'D Deck · Stores passage':'D Deck · Galley return'
+ }
  if(level==='d'&&s>=q.passenger.dining[1]){
    const [a,b,c,d]=q.galley.bands
    if(ax>q.galley.width&&s<b){
@@ -646,6 +655,10 @@ function step(pos,x,s){
  let next=level
  if(level==='Pipe'&&s>nav.plantSeam)next='ER'
  if(level==='ER'&&s<=nav.plantSeam)next='Pipe'
+ if(Math.abs(s-153.14)<.47-pad){
+   if(level==='j'&&pos.x<=3.88&&x>3.88)next='d'
+   if(level==='d'&&pos.x>=3.88&&x<3.88)next='j'
+ }
  const [seam,door]=q.secondClass.service
  if((level==='d'||level==='j')&&Math.abs(x-door)<.68-pad){
    if(level==='d'&&-pos.y<=seam&&s>seam)next='j'
@@ -844,6 +857,9 @@ export function guidance(pos){
    return pos.level==='B'?'Walk forward into the spiral to descend to D':'Walk aft into the spiral to reach the B Deck restaurant pantry'
  if(pos.level==='d'&&a>8.4&&s>=107.436&&s<124.51)
    return 'Inboard to the first-class pantry · cross beside either end of the forward dresser'
+ if(label.includes('Medical passage'))return 'Aft then port to the second-class service lobby'
+ if(label.includes('Stores passage'))return 'Inboard to the pantry passage'
+ if(nav.service48.some(([,name])=>label==='D Deck · '+name))return 'Return through the door to the service passage'
  if(label.includes('shared galley'))return 'Port passage aft to second class · both forward doors lead to the first-class pantry'
  if(label.includes('first-class pantry'))return 'Forward to the saloon · aft to the galley · service stair on port side of casing'
  if(label.includes('scullery'))return 'Port door to the shared galley'

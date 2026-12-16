@@ -1136,7 +1136,7 @@ X815,door,First-class reception room wing · port,inferred,,D016 D015,1,D,65.15,
 X816,door,First-class reception room wing · starboard,inferred,,D017 D015,1,D,65.15,5.0,
 X817,door,First-class dining entrance · port,inferred,,D019 D021,1,D,80.15,-5.0,
 X818,door,First-class dining entrance · starboard,inferred,,D020 D021,1,D,80.15,5.0,
-X819,door,Isolation wards and sanitary rooms,inferred,,D043 D042,1,D,150.845,8,
+X819,door,Isolation ward,model · comparative service fit inferred,0.94,D080 D043,1,D,152.72,8.16,d
 X820,door,Second-class after cabins · port,inferred,,D051 D049,1,D,187.495,-6.45,
 X821,door,Second-class after cabins · starboard,inferred,,D052 D050,1,D,187.495,6.45,
 X822,door,"Hatch trunks, baths and lavatories",inferred,,D054 D049,1,D,191.98,-5.15,
@@ -1376,11 +1376,11 @@ X1055,door,Starboard crew washroom,model · comparative D plan · fit inferred,0
 X1056,door,Baths and forward fan rooms,inferred,,D011 D007,1,D,34.71,-5.15,
 X1057,open edge,Port forward pantry opening,model · comparative pantry fit inferred,1.36,D023 D022,1,D,109.0,-8.4,d
 X1058,open edge,Starboard forward pantry opening,model · comparative pantry fit inferred,1.36,D064 D024,1,D,109.0,8.4,d
-X1059,proposed,Confectionery and bake ovens,inferred · closed at galley boundary,,D028 D077,1,D,124.51,-11.2,
-X1060,proposed,Vegetable kitchen,inferred · closed at galley boundary,,D030 D078,1,D,124.51,11.2,
-X1061,door,Bakehouse,inferred,,D031 D032,1,D,134.115,-11,
-X1062,door,Fish kitchen,inferred,,D035 D034,1,D,134.115,11,
-X1063,door,Dispensary and surgery,inferred,,D038 D039,1,D,142.615,8,
+X1059,door,Pantry scullery,model · comparative service fit inferred,0.94,D029 D028,1,D,126.11,-8.4,d
+X1060,door,Vegetable preparation,model · comparative service fit inferred,0.94,D033 D030,1,D,136.8,8.4,d
+X1061,door,Bakehouse and bakers’ shop,model · comparative service fit inferred,0.94,D079 D031,1,D,140.4,-9.94,d
+X1062,door,Larder,model · comparative service fit inferred,0.94,D029 D035,1,D,126.11,8.4,d
+X1063,door,Dispensary and surgery,model · comparative service fit inferred,0.94,D080 D038,1,D,143,6.52,d
 X1064,door,Third-class after cabins · port,inferred,,D055 D057,1,D,205.28,-4.4,
 X1065,door,Third-class after cabins · starboard,inferred,,D056 D057,1,D,205.28,4.4,
 X1066,door,Afterpeak stores,inferred,,D059 D058,1,D,217,0.0,
@@ -1554,10 +1554,10 @@ X1233,open edge,Port stair approach ↔ After landing approach,inferred · circu
 X1234,open edge,Port wash passage ↔ Starboard wash passage,inferred · circulation study,,C119 C156,1,C,22.75,0,
 X1235,proposed door,Third-class after stair hall ↔ Third-class after lavatories,inferred · circulation study,,D057 D058,1,D,209.32,0.0,
 X1236,proposed door,Bridge ↔ Wheelhouse,inferred · circulation study,,Boat006 Boat007,1,Boat,24,0.0,
-X1237,proposed door,Second-class service lobby ↔ Hospital attendants,inferred · circulation study,,D041 D042,1,D,153.145,3.88,
+X1237,open edge,Medical lobby return,model · comparative service fit inferred,0.94,D041 D083,1,D,153.14,3.88,d
 X1238,proposed door,Third-class rooms by court ↔ Court aft landing,inferred · circulation study,,G011 G012,1,G,21.4502,-3.048,
-X1239,proposed door,Butcher shop ↔ Galley ranges and preparation,inferred · circulation study,,D032 D033,1,D,134.115,-8.4,
-X1240,proposed door,Ship’s hospital ↔ Isolation wards and sanitary rooms,inferred · circulation study,,D039 D043,1,D,147,11.0,
+X1239,door,Butcher shop,model · comparative service fit inferred,0.94,D079 D032,1,D,148.36,-9.94,d
+X1240,door,Ship’s hospital,model · comparative service fit inferred,0.94,D080 D039,1,D,143.68,8.16,d
 X1241,threshold,Bath passage 74,model · court plan · fit inferred,0.775,C076 C082,1,C,95.51,-10.705,
 X1242,threshold,Wardrobe 74,model · court plan · fit inferred,0.76,C076 C080,1,C,95.51,-9.45,
 X1243,threshold,Bath passage 76,model · court plan · fit inferred,0.775,C077 C082,1,C,97.98,-10.705,
@@ -1815,3 +1815,9 @@ X1489,open edge,Port after pantry opening,model · comparative pantry fit inferr
 X1490,open edge,Port outer serving aisle,model · comparative pantry fit inferred,1.35,D022 D077,1,D,115,-9.51,d
 X1491,open edge,Starboard after pantry opening,model · comparative pantry fit inferred,1.36,D027 D078,1,D,116.25,8.4,d
 X1492,open edge,Starboard outer serving aisle,model · comparative pantry fit inferred,1.35,D024 D078,1,D,115,9.51,d
+X1493,door,Hospital attendants,model · comparative service fit inferred,0.94,D080 D042,1,D,149.5,6.52,d
+X1494,door,Hospital side ward,model · comparative service fit inferred,0.94,D080 D081,1,D,148.24,8.16,d
+X1495,open edge,Medical passage,model · comparative service fit inferred,0.94,D083 D080,1,D,153.14,6.52,d
+X1496,open edge,Galley return,model · comparative service fit inferred,0.94,D033 D082,1,D,136.8,-8.4,d
+X1497,open edge,Stores passage forward,model · comparative service fit inferred,0.94,D036 D079,1,D,140.4,-8.4,d
+X1498,open edge,Stores passage aft,model · comparative service fit inferred,0.94,D040 D079,1,D,149.3,-8.4,d

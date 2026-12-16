@@ -422,6 +422,9 @@ for(const path of nav.crewWalks)roundTrip(path)
 for(const path of nav.endWalks)roundTrip(path)
 for(const path of nav.watchWalks)roundTrip(path)
 for(const path of nav.pantryWalks)roundTrip(path)
+for(const path of nav.serviceWalks)roundTrip(path)
+// Sample the short turn between surgery and the ward so rounding cannot skip its junction.
+roundTrip([[7.34,143,"d"],[7.34,143.68,"d"],[9.44,143.68,"d"]])
 for(const path of cDeckPaths(nav,q))roundTrip(path)
 for(const path of nav.forwardWalks)roundTrip(path)
 for(const path of nav.midWalks){

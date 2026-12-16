@@ -285,22 +285,22 @@ D024,D,Starboard pantry return,sampled,d,8.649,109.0
 D025,D,Port washing and pantry,sampled,d,-4.48,115.205
 D026,D,Service stair and engine hatch,sampled,d,1.329,115.834
 D027,D,Starboard washing and pantry,sampled,d,4.48,115.205
-D028,D,Confectionery and bake ovens,unconfirmed,,,
+D028,D,Pantry scullery,sampled,d,-8.589,126.11
 D029,D,First and second-class galley,sampled,d,-5.9,124.672
-D030,D,Vegetable kitchen,unconfirmed,,,
-D031,D,Bakehouse,unconfirmed,,,
-D032,D,Butcher shop,unconfirmed,,,
+D030,D,Vegetable preparation,sampled,d,8.621,136.8
+D031,D,Bakehouse and bakers’ shop,sampled,d,-10.132,140.4
+D032,D,Butcher shop,sampled,d,-10.132,148.36
 D033,D,Galley ranges and preparation,sampled,d,-0.0,130.195
 D034,D,Starboard galley scullery and stores,sampled,d,8.602,132.55
-D035,D,Fish kitchen,unconfirmed,,,
+D035,D,Larder,sampled,d,8.562,126.11
 D036,D,Second-class pantry passage and stores,sampled,d,-7.25,138.474
 D037,D,Turbine hatch and emergency dynamos,unconfirmed,,,
-D038,D,Dispensary and surgery,unconfirmed,,,
-D039,D,Ship’s hospital,unconfirmed,,,
+D038,D,Dispensary and surgery,sampled,d,6.263,143
+D039,D,Ship’s hospital,sampled,d,8.417,143.68
 D040,D,Second-class pantry return,sampled,d,-7.25,147.221
 D041,D,Second-class service lobby,sampled,j,-1.8,154.492
-D042,D,Hospital attendants,unconfirmed,,,
-D043,D,Isolation wards and sanitary rooms,unconfirmed,,,
+D042,D,Hospital attendants,sampled,d,6.263,149.5
+D043,D,Isolation ward,sampled,d,8.417,152.72
 D044,D,Second-class dining saloon forward,sampled,j,-4.25,157.647
 D045,D,Second-class dining saloon · port,sampled,j,-3.228,163.1
 D046,D,Second-class dining saloon · starboard,sampled,j,3.228,163.1
@@ -950,3 +950,8 @@ D075,D,Salad pantry,sampled,d,-10.796,123.55
 D076,D,Glass pantry,sampled,d,10.796,123.05
 D077,D,Port pantry return aft,sampled,d,-8.649,116.25
 D078,D,Starboard pantry return aft,sampled,d,8.649,116.25
+D079,D,Stores passage,sampled,d,-8.637,140.4
+D080,D,Medical passage,sampled,d,6.696,153.14
+D081,D,Hospital side ward,sampled,d,8.417,148.24
+D082,D,Galley return,sampled,d,-8.648,136.8
+D083,D,Medical lobby return,sampled,d,4.118,153.14

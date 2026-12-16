@@ -169,3 +169,5 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Aft well and engineering circulation
 
 [Study 48](sprint48.md) records the C068 replay, the [inquiry machinery dimensions](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMach.php) and the [lower door offsets](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html). The modeled door heights are raised for standing inspection.
+
+[Study 48 · D Deck shops and hospital](sprint48.md#d-deck-shops-and-hospital) extends the [comparative plate](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf) registration to the port shops and starboard medical passage. Individual doors and equipment remain inferred.

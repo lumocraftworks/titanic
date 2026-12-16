@@ -1,6 +1,6 @@
 """D Deck service spaces. Stations and uncertainties in docs/sprint24.md."""
 from service_stair import limits
-import pantry47
+import pantry47,service48
 
 def rooms(q,nav,area,box):
     g=q.galley
@@ -47,10 +47,8 @@ def rooms(q,nav,area,box):
     slab(c,d,-w,g['turbine'])
     slab(d,end,-w,R)
     pantry47.rooms(q,nav,slab,block)
-    block(-w-.05,-w+.05,b,end)
+    service48.rooms(nav,slab,block)
     t,H=g['washEnd'],g['washSide']
-    block(w-.05,w+.05,b,130)
-    block(w-.05,w+.05,t,c)
     slab(130,t,w,H)
     door(w,130,t,g['wash'],1.24,'Galley wash-up',True)
     for s in [130,t]:block(w,H,s-.05,s+.05)
@@ -88,6 +86,7 @@ def fit(q,nav,batches,deck):
         p.box('chalk',0,0,.84,w,l,.064,True)
         return p
     pantry47.fit(nav,part,table)
+    service48.fit(part,table)
     # Comparative total frontage, divided over four working faces.
     length=g['frontageFt']*.3048/4
     for sign,x in [(-1,-2.23),(1,2.23)]:

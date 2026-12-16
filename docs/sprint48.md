@@ -23,3 +23,13 @@ Start at **WATCH**. Follow [the paired spirals](sprint37.md) to **PIPE**. Open b
 **Inferred.** Shell spacing, supports, generator layout, uptake runs, switchboards, plate guides, raised floor and overhead clearances are fitted. Compare an original machinery general arrangement and longitudinal sections before adding individual pipe runs, auxiliary pumps or upper escape ladders. The passage through each bunker is isolated from the coal volume. A sampled crossing does not establish access to the coal itself. Missing intermediate platforms, the E Deck connections and the shaft tunnels need separate evidence.
 
 Run `node viewer/check-48.mjs` for door targets, dimensions, walks, and the nine destinations in the route graph. Run `node viewer/check-routes.mjs --survey` after building the outfit to probe the actual mesh, including the G Deck stores above. Regenerate the planning layer, route graph and access audit before checking the viewer.
+
+## D Deck shops and hospital
+
+From the galley, use **SCULLERY** on the port side and **LARDER** and **VEG** on the starboard side. The port passage beside the casing has two openings onto a parallel lane serving **BAKERS** and **BUTCHER**. From the second-class service lobby turn starboard and then forward. **ISOLATION**, **WARD** and **HOSPITAL** are outboard. **ATTENDANT** and **SURGERY** are inboard. The connection goes around the casing.
+
+The [D Deck plate](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf) uses the [Study 24 alignment](sprint24.md), bow right with port above. The pantry, galley, casing and second-class saloon breaks at 107.436, 124.51, 138.23 and 154.69 m anchor the fit. Compare the [inquiry accommodation account](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) for the starboard hospital. This moves the bakehouse and butcher aft of the galley. The old D028 confectionery and D035 fish kitchen estimates are superseded by a scullery and larder. Separate confectionery, fish preparation and sanitary subdivisions remain unresolved.
+
+The passage widths of 1.54 and 1.64 m, 0.94 m openings, internal subdivisions, hinges and furniture are inferred. The oven fronts, blocks, sink, shelves and ward beds illustrate function. Bed count and equipment detail require inventories or photographs. D079–083 cover the lanes, side ward and returns. Existing access IDs were retained where possible. Use the build ID when comparing older markers.
+
+Run `node viewer/check-service48.mjs` after rebuilding the route graph. It tests the ten entrances from both sides and walks the thirteen paths in both directions at 1×, 3× and 6×.

@@ -9,7 +9,8 @@ for(let i=1;i<=9;i++){
  const [,x,y,,,level]=views[shortcuts.indexOf('K'+i)]
  assert(clear(x,y,level))
 }
-for(const [x,s] of [[0,120],[0,142],[4.2,150],[5,144],[-6.05,142]])assert(!clear(x,-s,'d'))
+for(const [x,s] of [[0,120],[0,142],[3.88,150],[5,144],[-6.05,142]])assert(!clear(x,-s,'d'))
+assert(clear(4.2,-150,'d')) // Attendants’ room beyond the new partition.
 assert(!clear(4,-153,'j'))
 assert.equal(nav.serviceD.length,11)
 for(const [level,s,x,w,name,axis] of nav.serviceD){
