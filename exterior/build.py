@@ -35,7 +35,7 @@ def export(name,objects):
     for ob in objects:
         ob.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',
-        use_selection=True,export_apply=name not in ('bridge','after','amidships','fine-bridge','fine-after'),export_yup=True,export_texcoords=False)
+        use_selection=True,export_apply=name.split('-deck-')[0] not in ('bridge','after','amidships','fine-bridge','fine-after'),export_yup=True,export_texcoords=False)
 # Keep the two accurate deck surfaces in the common shell.
 base=[]; bow=[]; well=[]
 for ob in list(scene.objects):
@@ -409,6 +409,29 @@ second_class.seats(deck_z,scene,sections['after'],materials)
 from boats import frame_sets
 frame_sets(q,routes,deck_z,scene,sections,materials)
 bpy.context.view_layer.update()
+# Keep complete regional exports for offline files and geometry audits.
+# For the hosted viewer, partition whole objects in world coordinates.
+# Batches spanning multiple levels stay in the always-visible structure.
+decks={}
+for region in ('bridge','amidships','after'):
+    parts={key:[] for key in ('main','upper','cabins','lower','hold')}
+    for ob in sections[region]:
+        heights=[(ob.matrix_world @ Vector(corner)).z for corner in ob.bound_box]
+        lo,hi=min(heights),max(heights)
+        key='main'
+        for label,bottom,top in [('hold',-30,-12),('lower',-17,-6),('cabins',-10,-1),('upper',-5,2)]:
+            if bottom<=lo and hi<=top:
+                key=label
+                break
+        parts[key].append(ob)
+    decks[region]={}
+    for key,objects in parts.items():
+        if not objects: continue
+        name=region+'-deck-'+key
+        export(name,objects)
+        heights=[(ob.matrix_world @ Vector(corner)).z for ob in objects for corner in ob.bound_box]
+        decks[region][name]=[min(heights),max(heights)]
+(out/'decks.json').write_text(json.dumps(decks))
 fine={}
 for name,obs in sections.items():
     export(name,obs)

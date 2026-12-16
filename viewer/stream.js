@@ -1,13 +1,18 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {sections,fine} from './sections.js'
+import {sections,fine,deckPieces} from './sections.js'
 
-// Budget up to six seconds for the region ahead. Keep the immediate
-// neighbourhood on both sides for turns, with at most three regions live.
+function brotliAvailable(){
+ try{new DecompressionStream('brotli');return true}
+ catch{return false}
+}
+
+// Give the next walkable section time to download and prepare at running
+// speed. Limit the visible neighbourhood to three sections.
 export function regionPlan(s,compact,velocity,retained){
- const radius=compact?17:28
- const ahead=Math.abs(velocity)*(compact?5:6)+2
+ const radius=compact?30:42
+ const ahead=Math.abs(velocity)*12+2
  const distance=n=>Math.max(0,sections[n][0]-s,s-sections[n][1])
  const toward=n=>velocity>0?sections[n][0]>s:velocity<0&&sections[n][1]<s
  const ordered=Object.keys(sections).sort((a,b)=>distance(a)-distance(b))
@@ -32,14 +37,35 @@ function release(group){
 }
 export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}={}){
  const identity=new T.Matrix4()
- const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
+ const loader=new GLTFLoader(),live=new Map(),parked=new Map(),pending=new Map(),retry=new Map()
+ const decks=typeof __DECKS__==='undefined'?{}:__DECKS__
+ const compressed=globalThis.document?.documentElement.hasAttribute('data-static')&&brotliAvailable()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
     new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
  let requested=new Set(),bytes=0,unloaded=0,lastMotion=0,heading=0
+ async function download(name,signal){
+   const url=name+'.glb'
+   const options={signal,priority:name in fine?'low':'high'}
+   if(compressed&&!(name in fine)){
+     try{
+       const response=await fetch(url+'.br',options)
+       if(response.ok&&response.body){
+         const body=response.body.pipeThrough(new DecompressionStream('brotli'))
+         return await new Response(body).arrayBuffer()
+       }
+       await response.body?.cancel()
+     }catch(e){
+       if(signal?.aborted)throw e
+     }
+   }
+   const response=await fetch(url,options)
+   if(!response.ok)throw Error(response.status)
+   return response.arrayBuffer()
+ }
  async function load(name,signal){
    const data=window.bundled?.[name]
    const buf=data?(Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),c=>c.charCodeAt(0))).buffer:
-     await fetch(name+'.glb',{signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
+     await download(name,signal)
    bytes+=buf.byteLength
    const model=(await loader.parseAsync(buf,'')).scene
    model.updateMatrixWorld(true)
@@ -133,18 +159,36 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
  }
  const shell=await load('shell')
  scene.add(shell)
- function update(s,overview,compact,eye,velocity=0,section=null){
+ // Preload adjacent levels and keep them longer during stair reversals.
+ const preloadMargin=name=>live.has(name)?6:4
+ const pieces=(region,height,preload=false)=>
+   deckPieces(decks,region,height,preload?preloadMargin:undefined)
+ function update(s,overview,compact,eye,velocity=0,section=null,height=eye?.y){
    const now=performance.now()
    if(overview)heading=0
    else if(Math.abs(velocity)>.1){heading=velocity;lastMotion=now}
    else if(now-lastMotion>1500)heading=0
-   const {required,wanted}=regionPlan(s,compact,heading,n=>live.has(n)||pending.has(n))
-   if(section&&!required.includes(section))required.push(section)
-   requested=new Set(overview?[]:required)
+   const {required:regions,wanted}=regionPlan(s,compact,heading,region=>{
+     const key=decks[region]?region+'-deck-main':region
+     return live.has(key)||pending.has(key)
+   })
+   if(section&&!regions.includes(section))regions.push(section)
+   const walking=overview?[]:[...new Set([...regions,...wanted])].slice(0,3)
+   const neighbours=walking.filter(n=>!regions.includes(n))
+   const required=overview?[]:regions.flatMap(n=>pieces(n,height))
+   const ahead=neighbours.filter(region=>{
+     const [start,end]=sections[region]
+     return heading>0?start>s:heading<0&&end<s
+   })
+   const upcoming=(ahead.length?ahead:neighbours.slice(0,1)).flatMap(n=>pieces(n,height))
+   requested=new Set([...required,...upcoming])
+   if(!overview)for(const region of regions){
+     for(const name of pieces(region,height,true))requested.add(name)
+   }
    const projected=eye&&eye.clone()
    if(projected)projected.z=s+heading*1.5
-   // Request nearby cabin fittings before distant regions. Keep them
-   // through turns, but release them when we leave passenger decks.
+   // Keep nearby cabins responsive while reserving priority for the next
+   // walking section.
    if(eye&&!overview){
      const rooms=[]
      for(const [name,boxes] of bounds){
@@ -155,16 +199,35 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      }
      for(const [name] of rooms.sort((a,b)=>a[1]-b[1]))requested.add(name)
    }
-   if(!overview)for(const name of wanted)requested.add(name)
+   for(const region of neighbours)for(const name of pieces(region,height))requested.add(name)
    // Optional detail never blocks entry into the parent walking section.
    if(eye&&!overview)for(const [name,boxes] of bounds){
-     if(name.startsWith('room-')||!requested.has(name.slice(5)))continue
+     if(name.startsWith('room-')||!walking.includes(name.slice(5)))continue
      const limit=name.startsWith('caps-')?(live.has(name)?11:8):(live.has(name)?24:compact?17:20)
      if(boxes.some(box=>box.distanceToPoint(eye)<limit||box.distanceToPoint(projected)<limit))requested.add(name)
    }
    for(const [n,g] of live)if(!requested.has(n)){
-     scene.remove(g);release(g);live.delete(n);unloaded++
+     scene.remove(g)
+     live.delete(n)
+     if(!overview&&!(n in fine))parked.set(n,g)
+     else{release(g);unloaded++}
      renderer.shadowMap.needsUpdate=true
+   }
+   for(const n of requested)if(parked.has(n)){
+     const group=parked.get(n)
+     parked.delete(n)
+     live.set(n,group)
+     scene.add(group)
+     renderer.shadowMap.needsUpdate=true
+   }
+   // One warm asset handles turnarounds without reprocessing the GLB.
+   // Compact mode shares its three-section budget with the warm cache.
+   const warmLimit=overview?0:compact?Math.max(0,3-walking.length):1
+   while(parked.size>Math.min(1,warmLimit)){
+     const [name,group]=parked.entries().next().value
+     parked.delete(name)
+     release(group)
+     unloaded++
    }
    for(const [n,controller] of pending)if(!requested.has(n))controller.abort()
    // Give a missing walking surface a slot ahead of speculative detail.
@@ -172,8 +235,21 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      const optional=[...pending.keys()].reverse().find(n=>!required.includes(n))
      if(optional)pending.get(optional).abort()
    }
+   const needStructure=required.some(n=>!live.has(n))
+   // At running speed the short forward well can be crossed before the
+   // bridge finishes downloading. Load both upcoming sections first.
+   // Inside the boundary guard the next region is already required.
+   // Wait for the new lookahead before starting a large detail transfer.
+   const crossing=regions.length>1
+   const waitingAhead=upcoming.some(n=>!live.has(n)&&!retry.has(n))
+   const prioritizeRoute=Math.abs(velocity)>3&&(crossing||waitingAhead)
    for(const name of requested){
      if(live.has(name)||pending.has(name)||performance.now()<retry.get(name)||pending.size>=2)continue
+     if(needStructure&&!required.includes(name))continue
+     if(prioritizeRoute&&!upcoming.includes(name)&&!required.includes(name))continue
+     // Leave one slot free for a newly predicted walking section when
+     // only optional geometry remains in the queue.
+     if(name in fine&&[...pending.keys()].some(n=>n in fine))continue
      const ctrl=new AbortController()
      pending.set(name,ctrl)
      load(name,ctrl.signal).then(group=>{

@@ -60,7 +60,10 @@ try{
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error'){console.log(m.text());errors.push(m.text())}})
  const files=[]
- page.on('request',r=>{if(r.url().endsWith('.glb'))files.push(r.url().split('/').pop())})
+ page.on('response',r=>{
+   const name=new URL(r.url()).pathname.split('/').pop()
+   if(r.ok()&&/\.glb(?:\.br)?$/.test(name))files.push(name.replace(/\.br$/,''))
+ })
  await page.goto(process.argv[2]||pathToFileURL('dist/form/Exterior.html').href)
  await page.locator('#notice').waitFor({state:'hidden',timeout:12000})
  assert.equal(await page.innerText('#speed'),'Speed 6×')
@@ -121,7 +124,15 @@ try{
    await page.screenshot({path:'output/v'+i+'.png'})
  }
  if(process.argv[2]){
-   assert(files.includes('amidships.glb')&&files.includes('shell.glb')&&files.includes('stern.glb'))
+   const hosted=await page.locator('html').evaluate(el=>el.hasAttribute('data-static'))
+   assert(files.includes('shell.glb')&&files.includes('stern.glb'))
+   if(hosted){
+     for(const region of ['bridge','amidships','after']){
+       assert(files.includes(region+'-deck-main.glb'))
+       assert(!files.includes(region+'.glb'))
+     }
+     assert(files.some(name=>name.endsWith('-deck-lower.glb')))
+   }else assert(files.includes('amidships.glb'))
    assert(files.filter(f=>f==='bow.glb').length>=2)
    assert(!files.slice(0,2).includes('stern.glb'))
    assert(files.includes('fine-bow.glb'))
