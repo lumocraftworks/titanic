@@ -28,6 +28,9 @@ def structure(q,batches,deck,nav,fore):
         s=x if axis else (u+v)/2
         d=Parts(batches,'Detail.Stair.%02d'%num,zone(s),(0,0,0))
         rise=q.levels['k' if name=='Provisions upper' else hi]-q.levels[lo]
+        if name.startswith('Engineers '):
+            from passage import height
+            rise=height(q,x if axis else v)-q.levels[lo]
         n=ceil(rise/q.maxRiser)
         def point(c,t,z):
             a=u+(v-u)*t

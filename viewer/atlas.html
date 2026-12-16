@@ -39,6 +39,9 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['Lower',/No. 1 cargo/i,'HOLD1'],['Hold',/No. 2 cargo/i,'HOLD2'],['Hold',/No. 3 cargo/i,'HOLD3'],
+ ['Orlop',/^Provisions$/i,'HOLD4P'],['Orlop',/Cold stores/i,'HOLD4S'],
+ ['Orlop',/Refrigerated cargo/i,'HOLD5'],['Orlop',/Aft cargo/i,'HOLD6'],
  ['Tunnel',/Firemen/i,'PIPE'],['D',/Firemen’s watch/i,'WATCH'],
  ['Hold',/Boiler room 6/i,'STOKE'],['E',/Potato store/i,'STORES'],
  ['E',/Trimmers/,'TRIMMERS'],['E',/Seamen|Crew wash|forward lavatories|Forward cross passage/,'ECROSS'],

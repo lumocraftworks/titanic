@@ -241,8 +241,12 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     a,b,low,high,width=q.provisions37
     routes['stairs'].extend([['Provisions upper','l','E',-high,b,a,width],
                              ['Provisions lower','i','l',-low,a,b,width]])
+    routes['stairs'].extend(q.engineering37)
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
         Z={**q.levels,'E':q.levels['k']} if name=='Provisions upper' else q.levels
+        if name.startswith('Engineers '):
+            from passage import height
+            Z={**Z,'E':height(q,x if axis else v)}
         stock=q.stairStock
         grip=stock['railHeight']
         def point(c,s,z):return (s,c,z) if axis else (c,s,z)
@@ -260,7 +264,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*(i+.5)/n,z-rise-.025,w,abs(v-u)/n,rise+.025)
                 continue
-            if name.startswith(('Provisions','Court return','Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
+            if name.startswith(('Engineers ','Provisions','Court return','Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*i/n,z-rise-.025,w,.047,rise+.025)
                 tread('buff',x,u+(v-u)*i/n,z-.026,w,.068,.023)

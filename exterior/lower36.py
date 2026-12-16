@@ -153,6 +153,10 @@ def build(q,nav,box,batches,deck,face):
     crew(ctx)
     from provisions37 import build as provisions
     provisions(ctx)
+    from engineering37 import build as engineAccess
+    engineAccess(ctx)
+    from cargo37 import build as cargo
+    cargo(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
@@ -164,7 +168,7 @@ def e_banks():
         (75.08,86,13.5,2,'First saloon waiters'),(86.08,95,13.5,2,'Second saloon waiters'),
         (95.08,104,13.5,2,'Third saloon waiters'),(104.08,112,13.5,2,'Restaurant staff'),
         (112.08,120,13.5,2,'Cooks and bakers'),(120.08,122.39,13.5,1,'Storekeepers'),
-        (122.61,128.96,13.5,2,'Storekeepers'),(129.04,140,13.5,1,'Engine staff mess'),
+        (122.61,128.96,13.5,2,'Storekeepers'),(129.04,135.94,13.5,1,'Engine staff mess'),
         (140.08,146.71,13.5,1,'Engineers’ mess'),(146.88,151,13.5,1,'Engineers’ mess return'),
         (151.08,157,13.5,2,'Medical service'),(159.59,161.82,8.58,1,'Potato store'),
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,189.21,10.6,4,'Third-class after cabin'),
@@ -180,12 +184,14 @@ def e_banks():
         (25,47.92,12.35,8,'Alternate first or second class'),
         (48,55.82,13.22,1,'First class'),(56,78.92,13.35,3,'First class'),
         (79,118.92,13.5,10,'Second class'),(119,122.38,13.5,1,'Second class'),
-        (122.63,140.94,13.5,4,'Second class'),(141.05,148.05,13.5,1,'Second class'),
+        (122.63,139.36,13.5,4,'Second class'),(141.05,148.05,13.5,1,'Second class'),
         (148.26,161.82,13.32,3,'Second class'),
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,182.56,11.4,2,'Third-class after cabin')]:
         yield 1,a,b,(8.98 if 122.5<a<146.8 else 7.52),r,n,name
 
 def e_openings(x,start,end):
+    if abs(x+9.8354)<.001 and start<139 and end>140:yield 139.02,139.98
+    if abs(x-8.98)<.001 and start<139.47 and end>140.69:yield 139.47,140.69
     if abs(x+7.0754)<.001 and start<158.12 and end>159.16:yield 158.12,159.16
     for hand,a,b,l,r,count,name in e_banks():
         if abs(x-hand*l)>.0001:continue
@@ -206,7 +212,7 @@ def working(ctx):
 
     # Trace the ends of the jogged rooms as well as their thresholds.
     w=Wing(ctx,'E',1,2.39)
-    for a,b in [(124.91875,123.21),(144.55,147.44)]:w.path([(8.31,a),(10.13,a),(10.13,b)])
+    for a,b in [(124.72125,123.21),(144.55,147.44)]:w.path([(8.31,a),(10.13,a),(10.13,b)])
     Wing(ctx,'E',-1,2.39).path([(8.54,148.895),(10.99,148.895),(10.99,150.21)])
 
 def service(ctx):
@@ -360,9 +366,11 @@ def stores(ctx):
            ('i',2.18,10.51,141.34,158.12,['Flour store','Chandlery'] if hand<0 else ['Electrical store','Stewards’ store']),
            ('l',2.27,10.51,120.36,140.7,['Engineering officers' if hand<0 else 'Assistant engineers']*5)]:
             side=Wing(ctx,k,hand,head)
+            if k=='l':b=136.1 if hand<0 else 137.89
             side.slab(a,b,inner,11.71)
             side.side(inner,a,b)
-            for s in (a,b):side.end(s,inner,11.71)
+            side.end(a,inner,11.71)
+            if k!='l':side.end(b,inner,11.71)
             step=(b-a)/len(labels)
             for j,label in enumerate(labels):
                 u=a+step*j

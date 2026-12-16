@@ -38,6 +38,8 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **ENG** · [Machinery spaces](docs/sprint26.md#machinery-spaces) | Follow the central passage aft to the turbine. **EST** faces the gallery stair. This inspection area is separate from the passenger routes. |
 | **D1** · [Reception and dining saloon](docs/sprint25.md) | Inspect the Steinway at the stair foot. At **D2** walk straight ahead to enter the saloon. Use **D4** to see the aft casing. |
 | **WATCH** · [Crew spirals](docs/sprint37.md) | Face aft and walk into the outer half of a stair to descend. Cross the landing to the inner half to climb back. Try **PIPE** for the tunnel and **STOKE** for the double doors. |
+| **ENGPORT** · [Engineering accommodation](docs/sprint37.md) | Descend to the F Deck officers’ alley. Try **ENGSTBD** for the transverse stair on the other side. |
+| **HOLD3** · [Cargo inspections](docs/sprint37.md) | Use **HOLD1**, **HOLD2**, **HOLD3**, **HOLD4P**, **HOLD4S**, **HOLD5** or **HOLD6** to inspect individual spaces. Access ladders remain unresolved. |
 | **MAIL** · [Lower decks](docs/sprint36.md) | Descend to the post office. Try **FROOMS** for second-class cabins or **GSTORES** for the cold stores. **STORES** starts at their E Deck approach. |
 | **K3** · [Shared galley](docs/sprint24.md) | Follow the D Deck pantry passages between the dining saloons. Try **K8** to climb the reconstructed spiral to the B Deck restaurant pantry or **K9** to descend. |
 | **P3** · [Second-class library](docs/sprint23.md) | Walk aft to the after staircase. Descend on the starboard side, turn at the half landing and continue down on port. Walk forward through the D Deck dining saloon to the other staircase. |

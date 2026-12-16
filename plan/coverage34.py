@@ -18,6 +18,7 @@ for line in routes:
         if not isinstance(level,str) or level.isdigit():continue
         deck={'ER':'Hold','EP':'Hold'}.get(level,LEVELS.get(level,level))
         if level=='W' and s<0:deck='B'
+        if level=='Pipe' and s>atlas['bulkheads']['D']:deck='Hold'
         for o in grid[deck,int(s)]:
             a,b,l,r=o['box']
             if a+.15<s<b-.15 and l+.15<x<r-.15:

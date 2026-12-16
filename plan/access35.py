@@ -23,6 +23,7 @@ for i,line in enumerate(routes):
     for x,s,k in line:
         if not isinstance(k,str) or k.isdigit():continue
         d='B' if k=='W' and s<0 else levels[k]
+        if k=='Pipe' and s>atlas['bulkheads']['D']:d='Hold'
         cell=k,round(x*10),round(s*10)
         other=cells.setdefault(cell,i)
         if other!=i:parent[find(i)]=find(other)

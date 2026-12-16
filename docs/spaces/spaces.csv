@@ -357,7 +357,7 @@ E032,E,Cooks and bakers,C,112,120,-14,-7.0754,-8.6868,estimate,X838
 E033,E,Storekeepers,C,120,122.5,-14,-7.0754,-8.6868,estimate,X839
 E034,E,Storekeepers,C,122.5,125.0908,-14,-9.8354,-8.6868,estimate,X840
 E035,E,Storekeepers,C,125.0908,129,-14,-9.8354,-8.6868,estimate,X841
-E036,E,Engine staff mess,S,129,140,-14,-9.8354,-8.6868,estimate,X842 X977
+E036,E,Engine staff mess,S,129,140,-14,-9.8354,-8.6868,estimate,X193 X842 X977
 E037,E,Engineers’ mess,S,140,146.8,-14,-9.8354,-8.6868,estimate,X843
 E038,E,Engineers’ mess,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X844
 E039,E,Engineers’ mess,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X845
@@ -370,7 +370,7 @@ E045,E,First-class cabins,C,55.9,79,7.52,14,-8.6868,estimate,X850 X1008
 E046,E,Second-class forward cabins,C,79,119,7.52,14,-8.6868,estimate,X851 X1009
 E047,E,Second-class engine-side cabins,C,119,122.5,7.52,14,-8.6868,estimate,X852
 E048,E,Second-class engine-side cabins,C,122.5,123.84,8.98,14,-8.6868,estimate,X853
-E049,E,Second-class engine-side cabins,C,123.84,141,8.98,14,-8.6868,estimate,X854
+E049,E,Second-class engine-side cabins,C,123.84,141,8.98,14,-8.6868,estimate,X282 X854
 E050,E,Second-class turbine-side cabins,C,141,146.8,8.98,14,-8.6868,estimate,X855
 E051,E,Second-class turbine-side cabins,C,146.8,148.14,8.98,14,-8.6868,estimate,X856
 E052,E,Second-class turbine-side cabins,C,148.14,161.95,7.52,14,-8.6868,estimate,X857
@@ -384,7 +384,7 @@ E059,E,Stewards’ stair foot,R,114.9,117.36,-4.4846,6.18,-8.6868,plan envelope,
 E060,E,Reciprocating engine access,R,117.36,122.5,-4.4846,6.18,-8.6868,plan envelope,X165 X1069 X1122 X1123 X1159 X1160
 E061,E,Reciprocating engine access,R,122.5,123.84,-4.4846,6.18,-8.6868,plan envelope,X1069 X1123 X1124 X1212 X1214
 E062,E,Reciprocating engine access,R,123.84,125.0908,-4.4846,7.64,-8.6868,plan envelope,X1070 X1116 X1124 X1209 X1229 X1231
-E063,E,Reciprocating engine access,R,125.0908,141,-7.2446,7.64,-8.6868,plan envelope,X183 X193 X282 X1070 X1106 X1107 X1116 X1188
+E063,E,Reciprocating engine access,R,125.0908,141,-7.2446,7.64,-8.6868,plan envelope,X183 X1070 X1106 X1107 X1116 X1188
 E064,E,Turbine access and sanitary rooms,R,141,146.8,-7.2446,7.64,-8.6868,plan envelope,X167 X168 X1071 X1125 X1151 X1152 X1189 X1210
 E065,E,Turbine access and sanitary rooms,R,146.8,148.14,-4.4846,6.18,-8.6868,plan envelope,X1071 X1125 X1126 X1213 X1215
 E066,E,Turbine access and sanitary rooms,R,148.14,149.3908,-4.4846,6.18,-8.6868,plan envelope,X1072 X1126 X1127 X1230 X1232
@@ -461,7 +461,7 @@ F050,F,No. 1 casing,V,109.74,120.0172,-3,3,-11.2776,plan envelope,
 F051,F,Galley and bakery approach,S,109.74,120.0172,3,6,-11.2776,estimate,X1077
 F052,F,Third-class galley,S,109.74,120.0172,6,14,-11.2776,estimate,X1007 X1078
 F053,F,Engineering officers,C,120.0172,141.0484,-14,-6,-11.2776,estimate,X193 X194
-F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,X193 X194
+F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,X194
 F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X282 X283
 F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X197 X198 X323
 F057,F,Turbine casing,V,141.0484,158.422,-6,6,-11.2776,plan envelope,X170 X197 X198
@@ -601,7 +601,7 @@ Orlop026,Orlop,Aft cargo hold,H,194.0836,211.4572,-14,14,-16,plan envelope,X127 
 Orlop027,Orlop,Afterpeak trimming tank,M,211.4572,215,-14,14,-16,plan envelope,X288 X289
 Lower001,Lower,Forepeak stores,H,-31,-22.6292,-14,14,-18.45,estimate,X211 X212
 Lower002,Lower,No. 1 cargo lower,H,-22.6292,-8.9132,-14,14,-18.45,estimate,X188 X189
-Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-16,22.1764,-0.76,0.76,-21.35,estimate,X241 X254 X263 X316
+Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-11.73,22.1764,-0.76,0.76,-21.35,estimate,X241 X254 X263 X316
 Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,plan envelope,X092
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X720 X722 X724
 F076,F,Swimming bath showers,S,51.71,56.0092,5.48,6.85,-11.2776,estimate,X154 X718 X719 X726

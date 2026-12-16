@@ -30,6 +30,7 @@ def shape(o):
     v=[];faces=[]
     for s,l,r,z in o['strip']:
         h=height(d,s)
+        if d=='Tunnel':h=q['crew37']['height']
         if d=='A' and o['kind']=='P':
             if 'Smoking room' in o['name'] or 'smoking room' in o['name']:
                 h=q['levels']['S']-q['levels']['A']-.14
@@ -44,8 +45,10 @@ def shape(o):
         # Leave the firemen's passage clear through the forward holds.
         cut=d=='Hold' and o['id'] in ['Hold002','Hold003','Hold004']
         if cut:
-            w=min(.80,r*.8)
-            pts=[(l,0),(-w,0),(-w,1.83),(w,1.83),(w,0),(r,0),(r,h),(l,h)]
+            w=min(.80,r*.8) if s>-13 else .02
+            top=min(h-.01,q['levels']['Pipe']+q['crew37']['height']-z) if s>-13 else .02
+            assert 0<top<h
+            pts=[(l,0),(-w,0),(-w,top),(w,top),(w,0),(r,0),(r,h),(l,h)]
         else:pts=[(l,0),(r,0),(r,h),(l,h)]
         n=len(pts)
         v.extend(point(x,s,z+t-camber(x,d)) for x,t in pts)

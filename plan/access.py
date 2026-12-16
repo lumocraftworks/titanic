@@ -10,7 +10,7 @@ LIMITS=dict(zip('^ABCDEFGHJKLMNOP$', [START]+[round(START+v*FT,4) for v in accum
 # Hold, Orlop, F and E door counts. The additional D tunnel door is separate.
 DOORS={'C':'0010','D':'1010','E':'1010','F':'1020','G':'1010',
        'H':'1020','J':'1020','K':'1002','L':'1002','M':'1012','N':'1112','O':'1001'}
-LEVELS={'Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
+LEVELS={'ForeLower':'Lower','Cargo':'Hold','AftStore':'Orlop','Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
         **dict.fromkeys('EewkNz','E'),**dict.fromkeys('fhlm','F'),**dict.fromkeys('gin','G'),
         **dict(zip('1234567','EDCBACB')),
@@ -23,7 +23,7 @@ def connections(q,nav,layout):
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
-        if low=='ER' or name.startswith('Provisions') or name in ('Mail stair','Court return'):continue
+        if low=='ER' or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Court return'):continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
         link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:
@@ -79,7 +79,11 @@ def connections(q,nav,layout):
         def endpoint(d):
             offset=-11.09 if d=='G' and name in ('Engineering access','Turbine access') else x
             return [d,s,offset]
-        for a,b in zip(decks,decks[1:]):link('proposed',name,endpoint(a),endpoint(b),None,'inferred')
+        for a,b in zip(decks,decks[1:]):
+            if name=='Engineering access' and a=='E':
+                label,lo,hi,X,u,v,width=q['engineering37'][0]
+                link('flight',label,point(hi,v,X),point(lo,u,X),width,'model · comparative stair · fit inferred')
+            else:link('proposed',name,endpoint(a),endpoint(b),None,'inferred')
     for letter in 'DEFGHJ':
         s=LIMITS[letter]+5
         for a,b in zip(['E','F','G','Orlop'],['F','G','Orlop','Hold']):
@@ -108,7 +112,10 @@ def connections(q,nav,layout):
         ('G','Orlop',149,11.09,'Stores'),('E','F',152,7,'Second-class stair'),
         ('F','G',0,-4,'Forward accommodation'),('Orlop','Hold',164,0,'Generator room'),
         ('Orlop','Hold',213,0,'Tank inspection'),('G','Orlop',213,0,'Afterpeak inspection')]:
-        link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
+        if n=='Engineers’ stair':
+            label,lo,hi,S,u,v,width,_=q['engineering37'][1]
+            link('flight',label,point(hi,S,v),point(lo,S,u),width,'model · comparative stair · fit inferred')
+        else:link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
     for a,b,s,x,n in [('E','F',30,4.3,'Forward accommodation stair'),('C','B',-27,0,'Forepeak stores hatch'),
         ('G','Orlop',11,2,'Baggage service'),('G','F',162,-3.95,'Stores service stair'),
         ('G','Orlop',166,0,'Dynamo access')]:

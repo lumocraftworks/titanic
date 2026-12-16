@@ -206,6 +206,10 @@ for link in links:index(link)
 # Prefer a shared edge with a circulation space to a speculative opening
 # through another room. Never add a passenger doorway to a vertical void.
 for o in spaces:
+    if o['id']=='G007':
+        gate(o,11.58,-3.91,'a','model · baggage approach inferred','open edge',1.34,'Port baggage approach')
+        index(links[-1])
+        continue
     # Approach the forward watch clear of the projected hatch.
     if o['id']=='E002':
         gate(o,-16.35,-2.97,'a','inferred')

@@ -162,6 +162,13 @@ views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
  ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
+ ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
+ ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
+ ['HOLD3','No. 3 · Reserve bunker inspection',1.63,20.91,0,.13,'Cargo'],
+ ['HOLD4P','No. 4 · Port provisions',-5.46,159.31,Math.PI,-.08,'AftStore'],
+ ['HOLD4S','No. 4 · Refrigerating stores',5.46,159.31,Math.PI,-.08,'AftStore'],
+ ['HOLD5','No. 5 · Refrigerated cargo',1.8,178.92,Math.PI,-.08,'AftStore'],
+ ['HOLD6','No. 6 · After cargo',.72,209,0,-.08,'AftStore'],
  ['WATCH','D Deck · Firemen’s spiral',-1.62,-11.29,Math.PI,-.85,'U'],
  ['PIPE','Firemen’s passage and pipe tunnel',0,-8,Math.PI,-.1,'Pipe'],
  ['TRIMMERS','E Deck · Trimmers’ inspection',0,-11.29,-.91,-.1,'E'],
@@ -180,8 +187,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FPERM','F Deck · Starboard permanent rooms inspection',4.43,23.1,Math.PI,-.1,'f'],
  ['LINEN','F Deck · Linen room',-5.15,39.58,Math.PI,-.14,'f'],
  ['FSTAFF','F Deck · Stewards’ quarters',-5.65,56.94,Math.PI,-.14,'f'],
- ['ENGINEP','F Deck · Engineering officers inspection',-11.09,121.05,Math.PI,-.14,'l'],
- ['ENGINES','F Deck · Assistant engineers inspection',11.09,121.05,Math.PI,-.14,'l'],
+ ['ENGPORT','E Deck · Port engineers’ stair',-11.09,139.52,0,-.56,'E'],
+ ['ENGSTBD','E Deck · Starboard engineers’ stair',9.39,140.08,Math.PI/2,-.6,'E'],
+ ['ENGINEP','F Deck · Engineering officers',-11.09,121.05,Math.PI,-.14,'l'],
+ ['ENGINES','F Deck · Assistant engineers',11.09,121.05,Math.PI,-.14,'l'],
  ['MAIL','F Deck · Mail stair to G',6,13.21,Math.PI,-.58,'f'],
  ['POST','G Deck · Sea post office',5.93,19.98,Math.PI/2,-.14,'g'],
  ['GROOMS','G Deck · Third-class cabin branches',-3.55,181.42,Math.PI,-.1,'n'],
@@ -258,10 +267,13 @@ export function floor(x,y,level='W'){
  if(typeof level==='number'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
    const fraction=clamp(flight(level,x,s),0,1)
-   const h=(1-fraction)*q.levels[lo]+fraction*q.levels[nav.stairs[level][0]==='Provisions upper'?'k':hi]
+   const name=nav.stairs[level][0]
+   const top=name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
+     :q.levels[name==='Provisions upper'?'k':hi]
+   const h=(1-fraction)*q.levels[lo]+fraction*top
    return lo==='ER'?h:base+h
  }
- if(level==='ER'||level==='EP'||level==='Pipe')return q.levels[level]
+ if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='d'){
@@ -285,9 +297,12 @@ export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='Pipe')return s>24.92?'No. 6 · Forward stokehold landing':s>22.1764?'Bunker passage · Double doors':'Tank top · Firemen’s passage'
  if(['U','E','f','g'].includes(level)&&s< -9)return ({U:'D',E:'E',f:'F',g:'G'})[level]+' Deck · Crew quarters'
  if(level==='E'&&s>13.6&&s<15.19&&ax<3.81)return 'E Deck · Forward cross passage'
+ if(level==='E'&&x< -9.8354&&s>=139&&s<140)return 'E Deck · Port engineers’ stair'
+ if(level==='E'&&x>8.98&&Math.abs(s-140.08)<.61)return 'E Deck · Starboard engineers’ stair'
  if(level==='l'&&x< -8.4&&s>161.81&&s<163.07)return 'F Deck · Stores stair'
  if(level==='i'&&s<178)return s>158.5?'G Deck · Provisions alley':'G Deck · Engineering and stores'
  if(level==='l'&&s<141)return 'F Deck · Engineering officers'
@@ -598,13 +613,17 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
  if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
  if(['U','E','f','g'].includes(pos.level)&&s< -9&&s> -11.74)return pos.level==='U'?'Face aft at the outer half of either spiral to descend':'Face aft into either spiral · outer half down · inner half up'
  if(pos.level==='g'&&s>6.6&&pos.x<0)return 'Port return beside the court · at station 14 turn outboard and face forward to climb to F'
+ if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
+ if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
+ if(pos.level==='l'&&s<141)return pos.x<0?'Walk aft to climb to the mess on E':'Walk aft, turn outboard and climb inboard to E'
  if(pos.level==='l'&&pos.x< -8.4&&s>161.81&&s<163.07)return 'Face forward · outboard to E · inboard to G'
  if(pos.level==='i'&&s>158.5&&s<176)return 'Forward end of alley · turn to port and face aft to climb to F'
  if(pos.level==='E'&&s>157.9&&s<159.51&&pos.x< -5)return 'Through the port opening · face aft for the provisions stairs'
- if(pos.level==='i'&&s<178||pos.level==='l'&&s<141||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
+ if(pos.level==='i'&&s<178||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
  if(label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'

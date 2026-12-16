@@ -378,5 +378,5 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
             full(d,W['N'],W['O'],'H|Refrigerated cargo hold')
             full(d,W['O'],W['P'],'H|Aft cargo hold')
         full(d,W['P'],215,'M|Afterpeak trimming tank')
-    one('Tunnel',-16,W['D'],-.76,.76,'R|Firemen’s watertight passage and forward pipe tunnel')
+    one('Tunnel',-11.73,W['D'],-.76,.76,'R|Firemen’s watertight passage and forward pipe tunnel')
     one('Platform',90.02,91.78,-.90,.90,'O|Standard compass platform')

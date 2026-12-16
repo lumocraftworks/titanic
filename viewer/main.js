@@ -352,12 +352,12 @@ async function init(){
  }
  // Choose the smallest containing register envelope. Overlaps are estimates.
  const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
-   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',
+   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',ForeLower:'Lower',Cargo:'Hold',AftStore:'Orlop',
    o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
  // Keep the inspection pose in the URL fragment, local to the atlas tab.
  $('views').addEventListener('click',()=>{
    const {level,x,y}=pos
-   const deck=level==='W'?(y>0?'B':'C'):decks[level]||level
+   const deck=level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
    const pose=new URLSearchParams({deck,level,x:x.toFixed(3),s:(-y).toFixed(3),yaw:yaw.toFixed(4)})
    const onFloor=!overview&&!climb&&typeof level==='string'
    $('planLink').href='Plan.html'+(onFloor?'#?'+pose:'')
@@ -372,7 +372,7 @@ async function init(){
    scene.traverseVisible(o=>{if(o.isMesh&&o!==sky&&o!==sea)meshes.push(o)})
    const hit=ray.intersectObjects(meshes,false)[0]
    const {x,y,level}=pos
-   const deck=overview||typeof level==='number'?null:level==='W'?(y>0?'B':'C'):decks[level]||level
+   const deck=overview||typeof level==='number'?null:level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
    const area=([,,,a,b,l,r])=>(b-a)*(r-l)
    const room=__ROOMS__.filter(([,d,,a,b,l,r])=>deck===d&&a<=-y&&-y<=b&&l<=x&&x<=r).sort((a,b)=>area(a)-area(b))[0]
    const fitted=overview?-1:nav.lowerRooms.findIndex(([k,a,b,l,r])=>k===level&&a<=-y&&-y<=b&&l<=x&&x<=r)
