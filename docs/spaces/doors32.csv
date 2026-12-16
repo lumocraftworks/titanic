@@ -74,14 +74,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 73,BoardingDoor,BoardingDoor,-13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 74,BoardingDoor,BoardingDoor,-13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
 75,SuiteLeaf,B-52 promenade,-9.630,66.800,-1.645,X681,B017 B019,Complete,Clear centre line and fitted adjoining space
-76,LobbyLeaf,Boarding lobby,-8.060,62.295,-1.565,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
-77,LobbyLeaf,Boarding lobby,-8.060,63.185,-1.582,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+76,LobbyLeaf,Boarding lobby,-8.060,62.302,-1.574,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+77,LobbyLeaf,Boarding lobby,-8.060,63.178,-1.574,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
 78,BoardingDoor,BoardingDoor,13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 79,BoardingDoor,BoardingDoor,13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
 80,BoardingDoor,BoardingDoor,13.450,77.700,-1.797,,,Unresolved,"Hull closure, not a passenger walk"
 81,SuiteLeaf,B-51 promenade,9.630,66.800,-1.645,X685,B018 B020,Complete,Clear centre line and fitted adjoining space
-82,LobbyLeaf,Boarding lobby,8.060,62.295,-1.565,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
-83,LobbyLeaf,Boarding lobby,8.060,63.185,-1.582,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+82,LobbyLeaf,Boarding lobby,8.060,62.302,-1.574,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+83,LobbyLeaf,Boarding lobby,8.060,63.178,-1.574,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
 84,PressLeaf,C-2 wardrobe,-2.623,17.761,-3.144,,,Complete,"Storage only, shelves behind paired panels"
 85,PressLeaf,C-2 wardrobe,-2.623,18.149,-3.144,,,Complete,"Storage only, shelves behind paired panels"
 86,PressLeaf,C-4 wardrobe,-5.786,17.761,-3.155,,,Complete,"Storage only, shelves behind paired panels"

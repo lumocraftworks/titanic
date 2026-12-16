@@ -35,3 +35,11 @@ The [1911 Shipbuilder machinery description](https://www.encyclopedia-titanica.o
 | Ash ejectors | 10 | The 1911 description gives two per large boiler room. The inquiry refers to one per large room in a passage also describing driving pumps. The paired hoppers follow the 1911 arrangement with lower confidence. Their driving pumps remain unresolved. |
 
 The 46 positions include the four refined filter bodies. `viewer/check-49.mjs` checks nominal dimensions, quantity, blocking, equipment footprint separation and search starts. The route survey tests walking clearances against the exported triangles. These tests cannot establish historical placement or validate a complete pipe network. Only local pipe sections are represented. Compare original plates VI–VIII and Titanic revisions before extending the runs. Still outstanding are the distilling plant, auxiliary condenser, oil circulation and cooling, heaters, remote connections, intermediate machinery platforms, escape ladders and shaft tunnels.
+
+## B016 boarding lobby correction
+
+Open **B016** to replay the port observation from f90c910 at x −5.246213, station 62.663842 m, facing port. The report hit shell.LobbyLeaf.deck near station 62.6494. Compare X248 and its starboard counterpart X261 with [the B Deck study](sprint12.md) and [the door schedule](spaces/doors32.csv).
+
+Both pivots already opened from the outside edges. The built hardware had the same handedness on both panels. Reflect one panel's complete assembly, including the grip on the inner face, hinge barrels, fixed jamb and streamed trim. Keep the opening free of a fixed centre post. The two panels now share one sill datum across the local sheer. The 1.75 m modeled opening carries two 872 mm leaves, with 1 mm at each jamb and 4 mm between them. These clearances and the hardware are inferred. The exhibit informs the entrance arrangement but cannot resolve these details.
+
+Run `node viewer/check-29.mjs` to check the grip and hinge vertices on all four exported leaves. Run `node viewer/check-30.mjs` to test the centre gap, head alignment, paired motion and passage. The C Deck recess uses the same reflection helper and is covered by `node viewer/check-34.mjs`.

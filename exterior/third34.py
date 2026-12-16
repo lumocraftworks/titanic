@@ -7,20 +7,9 @@ from baths33 import bench
 from craft34 import panel
 
 def entrance(batches,deck,name,x,s,axis,width,mirror):
-    # Mirror the hinge across the opening without turning the finished face
-    # inward. Include fixed trim and reverse the reflected polygon winding.
-    local={}
-    d=Parts(local,name,'stern',(x,s,deck(x,s,'C')),axis)
-    door(d,width,2.02)
-    if mirror:
-        leaves[-1].update(ux=-axis[0],us=-axis[1])
-    for key,(pts,faces) in local.items():
-        v,f=batches.setdefault(key,([],[]))
-        base=len(v)
-        for u,y,z in pts:
-            a=((u-x)*axis[0]+(-y-s)*axis[1])*2 if mirror else 0
-            v.append((u-a*axis[0],y+a*axis[1],z))
-        for face in faces:f.append(tuple(base+i for i in (face[::-1] if mirror else face)))
+    from joinery import paired_door
+    d=Parts(batches,name,'stern',(x,s,deck(x,s,'C')),axis)
+    paired_door(d,width,2.02,mirror)
 
 def build(q,nav,box,width):
     z=q.levels['C']

@@ -21,6 +21,7 @@ for(const d of rooms){
 }
 for(const [label,x,y,,,level] of views)if(level==='C')assert(clear(x,y,level),label)
 const bound=new Set()
+const lobbyGrips=new Set(),lobbyHinges=new Set()
 for(const file of assets){
  const buf=readFileSync('dist/form/'+file+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength),'')
@@ -36,6 +37,20 @@ for(const file of assets){
    for(const {leaf:d,start,end} of ranges){
      bound.add(d)
      for(let i=start;i<end;i+=3){
+       if(d.family==='LobbyLeaf'){
+         const depth=(original[i]-d.x)*Math.sign(d.x)
+         const along=(original[i+2]-d.s)*d.us
+         const h=original[i+1]-d.z
+         // Inspect actual exported hardware, independent of the animated pivot.
+         if(depth<-.06&&h>.97&&h<1.03){
+           assert(along>.14,'Reverse grip on hinge edge')
+           lobbyGrips.add(d)
+         }
+         if(depth>.1&&h>.27&&h<.39&&Math.abs(along)>.39){
+           assert(along<0,'Hinge barrel at meeting edge')
+           lobbyHinges.add(d)
+         }
+       }
        const radius=a=>Math.hypot(a[i]-d.hx,a[i+2]-d.hs)
        assert(Math.abs(radius(p)-radius(original))<.00003,d.label)
        assert(Math.abs(p[i+1]-original[i+1]-(d.lift||0))<.00001)
@@ -48,6 +63,8 @@ for(const file of assets){
  sync(group)
  for(const {p,original} of group.userData.doors??[])assert(p.every((x,i)=>Math.abs(x-original[i])<.00001))
 }
+assert.equal(lobbyGrips.size,4)
+assert.equal(lobbyHinges.size,4)
 assert.deepEqual(leaves.filter(d=>!bound.has(d)).map(d=>d.label),[])
 console.log(bound.size,'registered leaves recovered from GLBs, moved rigidly and restored')
 for(const d of rooms){

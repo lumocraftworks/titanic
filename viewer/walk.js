@@ -262,6 +262,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['CSTBD','C Deck · starboard passage from after Grand Staircase',7.68,133.8,0,-.13,'C'],
  ['CAFT','C Deck · after Grand to doctors and staff',7.68,135.41,Math.PI,-.13,'C'],
  ['BAFT','B Deck · aft cabin branches',3.96,129.84,Math.PI/2,-.15,'B'],
+ ['B016','B Deck · port boarding lobby doors',-5.246213,62.663842,-1.565657,-.177281,'B'],
  ['BPORT','B Deck · port to after Grand Staircase',-3.96,62.74,Math.PI,-.13,'B'],
  ['BSTBD','B Deck · starboard to forward Grand Staircase',3.96,130.58,0,-.13,'B'],
  ['BMID','B Deck · cabin cross passage',-3.96,88.4,Math.PI/2,-.17,'B'],

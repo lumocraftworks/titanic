@@ -1,7 +1,7 @@
 """B Deck boarding lobbies and private promenades. See study 12."""
 from fittings import Parts
 from math import sin,cos,pi
-from joinery import door,frame
+from joinery import door,frame,paired_door
 from skin import zone
 
 def suites(q,routes,area,solid,box):
@@ -72,8 +72,13 @@ def trim(q,batches,deck):
             for j in [-1,1]:
                 light.box('deck',.36*j,-.06,-.04,.058,.056,1.44,True)
             for z in [-.045,1.35]:light.box('deck',0,-.068,z,.78,.08,.054,True)
-        for u in [62.74]:
-            for k in [-1,1]:door(at('LobbyLeaf',lobby,u+k*.445,1),.86,2.081,True)
+        # Use one level head over the 1.75 m opening despite the deck sheer.
+        # Retain 1 mm at each jamb and 4 mm between the meeting edges.
+        sill=deck(lobby,62.74,'B')
+        for k in [-1,1]:
+            d=at('LobbyLeaf',lobby,62.74+k*.438,1)
+            d.origin.z=sill
+            paired_door(d,.872,2.081,k==sign,light=True)
         d=Parts(batches,'BPartition','bridge',(sign*opening,b,deck(opening,b,'B')))
         for k in [-1,1]:
             d.box('deck',k*.716,0,0,.087,.237,2.135,True)

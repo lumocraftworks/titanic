@@ -36,6 +36,11 @@ for(const d of leaves){
 for(const side of [-1,1]){
  const pair=leaves.filter(o=>o.family==='LobbyLeaf'&&side*o.x>0)
  assert.equal(pair.length,2)
+ const [fore,aft]=pair
+ assert.equal(fore.z,aft.z)
+ assert.equal(fore.us,1)
+ assert.equal(aft.us,-1)
+ assert(Math.abs(aft.s-fore.s-(fore.w+aft.w)/2-.004)<.00001)
  system.set(pair[0],true)
  assert(pair[1].open)
  assert.equal(system.set(pair[0],false,{x:pair[1].x,z:pair[1].s}),false)

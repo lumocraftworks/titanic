@@ -23,10 +23,28 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True):
         for i in [1,2,3]:
             d.girder('chalk',(0,.05,shoulder),(r*cos(i*pi/4),.05,shoulder+r*sin(i*pi/4)),.036,.028,True)
 
-def door(d,w,h,light=False):
+def paired_door(d,w,h,mirror,light=False):
+    # Mirror the hardware and jamb across the panel centre without reversing
+    # the finished face. Reflect winding too, including streamed detail.
+    if not mirror:
+        door(d,w,h,light)
+        return
+    local={}
+    ux,us=d.axis[:2]
+    x,s,z=d.origin
+    door(Parts(local,d.name,d.section,d.origin,(ux,us)),w,h,light,reverse=True)
+    for key,(pts,faces) in local.items():
+        v,f=d.batches.setdefault(key,([],[]))
+        base=len(v)
+        for X,Y,Z in pts:
+            a=2*((X-x)*ux+(-Y-s)*us)
+            v.append((X-a*ux,Y+a*us,Z))
+        for face in faces:f.append(tuple(base+i for i in face[::-1]))
+
+def door(d,w,h,light=False,*,reverse=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
-        record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
+        record(d,w,h,reverse=reverse)
         if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf'):
             from doors29 import leaves
             leaf=leaves[-1]
@@ -41,7 +59,7 @@ def door(d,w,h,light=False):
     d.box('deck',0,.035,.015,w,.065,h)
     fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
     for j in [-1,1]:
-        if d.name not in ('ThirdSide','GrandEntry') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
+        if d.name not in ('ThirdSide','GrandEntry','LobbyLeaf') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
     fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
     for z in [.066,.75,h-.118]:
@@ -64,7 +82,7 @@ def door(d,w,h,light=False):
             trim.rod('iron',(sign*(w*.5-.117),.08,z),(sign*(w*.5-.117),.092,z),.008,True,6)
     trim.box('iron',w*.35,.081,.829,.079,.02,.251,True)
     trim.rod('port',(w*.35,.094,.912),(w*.35,.11,.912),.016,True)
-    if d.name=='GrandEntry':
+    if d.name in ('GrandEntry','LobbyLeaf'):
         # Both sides are exposed to visitors. Give the reverse face its
         # own mouldings and escutcheon, including the inner light rim.
         for j in [-1,1]:
