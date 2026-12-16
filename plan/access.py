@@ -10,7 +10,7 @@ LIMITS=dict(zip('^ABCDEFGHJKLMNOP$', [START]+[round(START+v*FT,4) for v in accum
 # Hold, Orlop, F and E door counts. The additional D tunnel door is separate.
 DOORS={'C':'0010','D':'1010','E':'1010','F':'1020','G':'1010',
        'H':'1020','J':'1020','K':'1002','L':'1002','M':'1012','N':'1112','O':'1001'}
-LEVELS={'Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
+LEVELS={'CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
         **dict.fromkeys('EewkNz','E'),**dict.fromkeys('fhlm','F'),**dict.fromkeys('gin','G'),
         **dict(zip('1234567','EDCBACB')),
@@ -25,14 +25,14 @@ def connections(q,nav,layout):
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
         if low=='ER':continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
-        link('flight',name,end(low,a),end(high,b),w)
+        link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:
         x=sign*layout['stair_offset']
         link('flight','Forecastle',point('W',layout['stair_run'],x),point('B',0,x),layout['stair_width'])
         for lo,hi,key in [('T','F','roofLadder'),('A','T','ladder')]:
             x,s=q[key]
             link('ladder',key,point(lo,s,sign*x),point(hi,s,sign*x),None)
-    assert len(links)==106+sum(o['name'] in ['Baths','Racquets D','Racquets E','Racquets F'] for o in links)
+    assert len(links)==110
     for l,x,a,b in nav['portals']:
         link('threshold','Passage transfer',point(l,(a+b)/2,x-.05),point(l,(a+b)/2,x+.05),b-a)
     for i,(s,length,width) in enumerate(zip(q['hatchStations'],[12,16.5,12,6.5,12,10],[14,20,20,9,18,18]),1):
@@ -58,7 +58,6 @@ def connections(q,nav,layout):
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0],None,None,'position inferred')
     for name,s,x,decks in [
-        ('Court gallery stair',19,3.36,'FG'),
         ('Mail stair',14,4,'FG'),('Mail handling',12,4,['G','Orlop']),
         ('Emergency engine access',128,5,['E','D','C','B','A','Boat']),
         ('Forward cargo access',-13.75,0,['Orlop','Lower','Hold']),

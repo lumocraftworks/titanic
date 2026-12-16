@@ -45,10 +45,16 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'])
-add('F',38.6356,q['basin'][0],6.85,14,'R','Forward bath surround','!a7.52','!a12.705')
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'],q['racquets'])
+add('F',38.6356,q['basin'][0],6.85,14,'R','Forward bath surround')
 add('F',51.71,56.0092,5.48,6.85,'S','Swimming bath showers')
 add('F',70.52,73.3828,11.16,14,'P','Steam room')
+# Append new landing IDs without displacing reviewed records.
+add('D',15.24,21.42,-5.15,3.32,'S','Forward fan room return')
+add('D',15.24,21.42,3.32,5.15,'R','Racquets stair head')
+add('E',15.7,21.42,-4.4846,3.32,'S','Forward service return')
+add('E',15.7,21.42,3.32,6.4,'R','Racquets return landing')
+add('F',15.4,22.1764,q['racquets'][2],5.29,'R','Starboard racquets landing')
 gym=nav['gym']
 add('Boat',62,gym['start'],3.3,8.46,'S','Forward gym compartment',f"!s{gym['service']:.4f}")
 for i,name,k,a,b,l,r in sorted(nav['quarters']):
@@ -101,6 +107,19 @@ def gate(o,s,x,face,grade,kind='door',width=None,name=''):
         _,u,y=link['points'][0][:3]
         if math.hypot(s-u,x-y)<.07:return
     links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name or o['name'],points=[[d,s,x]],grade=grade,width=width,spaces=ids,face=face))
+for key,s,x,face,w in [('D008',48,5.8,'a',1.22),('D066',20.68,5.15,'s',1.5),
+                         ('F017',20.12,3.048,'s',1.15),('F018',21.45,3.048,'s',1.06),
+                         ('F017',20.724,2.21,'a',1.55),('F038',71.89,11.16,'s',.96)]:
+    gate(byid[key],s,x,face,'model · fit inferred','open edge',w,'Leisure passage')
+for i in range(13):
+    gate(byid['F024'],39.685+i*.97,6.85,'s','model · fit inferred','open edge',.64,'Cubicle '+str(i+1))
+for s in [52.705,53.795]:
+    gate(byid['F076'],s,6.85,'s','model · fit inferred','open edge',1,'Shower')
+for key,x in [('F026',7.48),('F027',12.705)]:
+    for face,s in zip('fa',q['basin'][:2]):
+        gate(byid[key],s,x,face,'model · fit inferred','open edge',name='Bath surround')
+for face,s in zip('fa',q['basin'][:2]):
+    gate(byid['F025'],s,q['basin'][3]-.61,face,'model · fit inferred','inspection',.53,'Basin steps · inspection only')
 for level,x,s,w,name in nav['leisureDoors']:
     d={'Bath':'F','Racquet':'G'}[level]
     room,=locate(d,s-.05,x)
@@ -166,7 +185,7 @@ for link in links:index(link)
 # Prefer a shared edge with a circulation space to a speculative opening
 # through another room. Never add a passenger doorway to a vertical void.
 for o in spaces:
-    if o['kind']=='V' or any(links[int(i[1:])-1]['kind'] in ['door','flight','ladder','threshold','proposed','hatch','open edge','lift'] for i in o['access']):continue
+    if o['kind']=='V' or any(links[int(i[1:])-1]['kind'] in ['door','flight','ladder','inspection','threshold','proposed','hatch','open edge','lift'] for i in o['access']):continue
     d=o['deck'];a,b,l,r=o['box']
     candidates=[]
     for other in spaces:

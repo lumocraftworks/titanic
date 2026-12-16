@@ -90,7 +90,7 @@ def fit(q,nav,batches,deck):
     for level,x,s,w,label in nav['leisureDoors']:
         if not label:continue
         d=Parts(batches,'LeisureLeaf','bridge' if s<65 else 'amidships',(x,s,deck(x,s,level)))
-        door(d,w-.032,2.04)
+        door(d,w-.032,1.975 if level=='Racquet' else 2.04)
         leaves[-1].update(label=label,kind='leisure',level=level,turn=1 if s<60 else -1)
     def piece(name,x,s,L,D,axis=False):
         w,h=(D,L) if axis else (L,D)
@@ -155,12 +155,29 @@ def fit(q,nav,batches,deck):
         for sign in [-1,1]:
             d.box('deck',sign*.702,0,.68,.064,.091,1.63,True)
         for z in [.68,2.24]:
-                d.box('deck',0,0,z,1.45,.09,.072,True)
-                d.rod('buff',(-.69,.056,z+.036),(.69,.056,z+.036),.013,True)
+            d.box('deck',0,0,z,1.45,.09,.072,True)
+            d.rod('buff',(-.69,.056,z+.036),(.69,.056,z+.036),.013,True)
         for j in range(6):
             for k in range(6):
                 u,z=(j-2.5)*.224,.84+.254*k
                 d.pipe('deck',[(u+du,.015,z+dz) for du,dz in [(0,.127),(.112,0),(0,-.127),(-.112,0),(0,.127)]],.012,True,6)
+    # Dressing table, framed mirror and a small valuables locker.
+    d=piece('Dressing table',11.6,66.8,1.38,.55)
+    seat(d,'deck',0,0,.78,1.38,.55,.065,.054,.015)
+    for j in [-1,1]:
+        for k in [-1,1]:
+            turn(d,'deck',j*.59,k*.206,[(0,.038),(.06,.046),(.12,.023),(.59,.039),(.64,.057),(.78,.052)],12)
+        d.box('deck',j*.57,-.205,.845,.056,.079,1.23,True)
+        d.box('deck',j*.31,.016,.633,.602,.42,.142,True)
+        turn(d,'buff',j*.31,.256,[(.665,.022),(.696,.034),(.726,.022)])
+    for z in [.94,2.018]:
+        d.box('deck',0,-.204,z,1.14,.08,.056,True)
+    d.box('iron',0,-.208,.98,1.1,.028,1.04,True)
+    d=piece('Locker',10.42,66.87,.65,.48)
+    d.box('deck',0,0,.05,.65,.48,1.24,True)
+    for i in range(3):
+        d.box('deck',0,.249,.103+.38*i,.58,.026,.349,True)
+        d.rod('buff',(.205,.254,.27+.38*i),(.205,.306,.27+.38*i),.021,True)
     for s in [64.05,65.95]:
         d=part('Pierced shade',9.99,s)
         turn(d,'buff',0,0,[(1.92,.036),(2,.111),(2.19,.145),(2.31,.067),(2.324,.12),(2.35,.102),(2.37,.02),(2.45,.02)])

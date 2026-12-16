@@ -129,3 +129,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Officers and wireless
 
 [Study 32](sprint32.md) records the crop coordinates and register for the Boat Deck strip of Exhibit 14b, the conflicting chart-house orientation, the captain’s rooms, and the distinction between wireless equipment evidence and inferred furniture. It supersedes the chart-room side in study 16.
+
+## Lamp room, baths and racquets
+
+[Study 33](sprint33.md) registers the lamp-room opening against Exhibit 14b and compares the D–G plates with The Shipbuilder, figures 87–89, and Joseph Wheat’s inquiry testimony. It distinguishes documented dimensions from fitted stair runs, thresholds, screening and furniture.

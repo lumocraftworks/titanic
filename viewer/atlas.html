@@ -20,6 +20,11 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['C',/^Lamp room/i,'LAMP'],['D',/Racquets stair/i,'RACKETS'],['E',/Racquets return/i,'RACKETS'],
+ ['F',/Racquets|Squash court/i,'GALLERY'],['G',/^Squash|Court aft landing/i,'COURT'],
+ ['F',/Swimming bath|Poolside|bath surround|Bath entrance/i,'POOL'],
+ ['F',/Hot room|Steam room|Temperate/i,'STEAM'],
+ ['F',/Turkish|Bath stair|shampoo/i,'BATHS'],
  ['A',/Forward Grand|starboard.*gallery|starboard lounge passage/i,'A1'],
  ['A',/reading room raised/i,'A3'],['A',/reading and writing/i,'A2'],
  ['A',/first-class lounge|lounge after bay|bar lobby/i,'A4'],

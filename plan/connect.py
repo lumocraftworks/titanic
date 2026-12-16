@@ -34,6 +34,8 @@ def propose(spaces,links,gate,boundary):
             priority=0 if common else 1 if 'R' in kinds else 2 if 'O' in kinds else 3
             edges.append((priority,L-R,u['id'],v['id'],s,x,face,u,v))
     for cost,_,i,j,s,x,face,u,v in sorted(edges,key=lambda t:t[:4]):
+        # Do not join the enclosed racquets stairs through the surrounding walls.
+        if {i,j} & {'E088','D066','F078'} or {i,j}=={'F032','F033'}:continue
         if {i,j}=={'Boat034','Boat087'}:continue # Only the starboard through route is fitted.
         if frozenset([i,j]) in fitted or (root(i)==root(j) and cost>0):continue
         before=len(links)

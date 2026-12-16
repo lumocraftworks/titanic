@@ -1,6 +1,6 @@
 // Shared destination picker for orbital studies and walking starts.
 const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
-const aliases={Screws:'propellers',Boats:'lifeboats',Helm:'steering wheel',Gym:'gymnasium',PortBow:'port bow',ShelterC:'C Deck shelter',Davits:'lifeboat launch'}
+const aliases={'Swimming bath':'swimming pool showers cubicles','Turkish baths · cooling room':'shampoo massage changing room','Racquets stair entrance':'squash court stairs',Screws:'propellers',Boats:'lifeboats',Helm:'steering wheel',Gym:'gymnasium',PortBow:'port bow',ShelterC:'C Deck shelter',Davits:'lifeboat launch'}
 const decks={Bath:"F",Gallery:"F",CourtE:"E",Racquet:"G",ER:'Engine room',EP:'Engine gallery',T:'Boat',W:'Forecastle',P:'Poop',j:'D',k:'E',l:'F',n:'G',d:'D',w:'E',e:'E',U:'D',V:'D',N:'E',F:'Roof',D:'Docking bridge'}
 export function destinations(views,codes,overview){
  const get=id=>document.getElementById(id)

@@ -18,6 +18,8 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **POOL** · [Swimming bath and Turkish suite](docs/sprint33.md) | Walk past the changing stalls, then turn aft through **BATHS** to **STEAM**. Try **FOUNTAIN** for the dressing table and screen. |
+| **RACKETS** · [Squash court](docs/sprint33.md#squash-court) | Descend from D Deck to the **GALLERY**, then take the cross stair down to **COURT**. |
 | **CAPT** · [Officers’ house](docs/sprint32.md) | Walk from the captain’s sitting room to the wireless passage. Try **RADIO**, **SILENT** and **BUNKS** for the three Marconi rooms. |
 | **C39** · [Starboard cabins and gymnasium](docs/sprint31.md) | Follow the branch to C-37, then try **FIT** for the gymnasium and **CYCLE** for the paired machines. |
 | **B51** · [Parlour suites and triple cabins](docs/sprint30.md) | Enter the private promenade through the sitting room. Try **B54** for the port bedroom or **C32** for a three-berth room. |
@@ -37,9 +39,9 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **893 volumes** and the [access register](docs/spaces/access.csv) places **1,543 markers** across 1,224 links as of [Sprint 32](docs/sprint32.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **902 volumes** and the [access register](docs/spaces/access.csv) places **1,564 markers** across 1,244 links as of [Sprint 33](docs/sprint33.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
-The [door audit](docs/spaces/doors32.csv) tracks 688 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+The [door audit](docs/spaces/doors32.csv) tracks 693 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 

@@ -106,10 +106,15 @@ def halls(q,routes,area,solid,box,face):
                             face('shell','deck',pts)
                         face('shell','deck',[P(x,u),P(y,v),P(y,v,-.12),P(x,u,-.12)])
             if level in ('C','d','e'):
-                if level!='C':box('shell','chalk',0,start,z,2*width,.105,h)
+                if level=='d':
+                    for left,right in [(-width,5.19),(6.41,width)]:
+                        box('shell','chalk',(left+right)/2,start,z,right-left,.105,h)
+                        routes['obstacles'].append([level,start-.04,start+.04,left,right])
+                    box('shell','chalk',5.8,start,z+2.18,1.22,.105,h-2.18)
+                elif level=='e':box('shell','chalk',0,start,z,2*width,.105,h)
             for s in [start,end]:
                 if level=='A' and (not fore or s==end):continue
-                if level=='C' or (s==end and level in ('d','B')):continue
+                if level in ('C','d') or (s==end and level in ('d','B')):continue
                 if level=='T' and s==start:continue # Officers’ house return in quarters32
                 if level!='e' or s==start:routes['obstacles'].append([level,s-.04,s+.04,-width,width])
             if level in ['T','B','A']:

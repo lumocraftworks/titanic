@@ -160,7 +160,11 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
+ ['GALLERY','Spectators · squash gallery',-1.36,19.89,.28,-.46,'Gallery'],
+ ['RACKETS','Racquets stair entrance',5.82,21.28,-.95,-.24,'d'],
  ['POOL','Swimming bath',10.1,52.1,0,-.27,'Bath'],
+ ['FOUNTAIN','Cooling room · fountain and dressing table',9.7,63.66,Math.PI,-.17,'Bath'],
  ['BATHS','Turkish baths · cooling room',9.85,66.55,0,-.1,'Bath'],
  ['STEAM','Hot and steam rooms',9.56,71.51,1.81,-.22,'Bath']
 ]){
@@ -233,6 +237,10 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
+ if(level==='CourtE')return 'E Deck · Racquets landing'
+ if(level==='Gallery')return 'F Deck · Squash gallery'
+ if(level==='d'&&s<48)return 'D Deck · Racquets passage'
  if(level==='Bath')return 'F Deck · '+(s<56.0092?'Swimming bath':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
  if(level==='EP')return 'Engine gallery · inspection platform'
@@ -515,6 +523,10 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
+ if(pos.level==='d'&&-pos.y<48)return 'Aft to Grand Staircase · turn inboard near forward end for racquets stair'
+ if(pos.level==='CourtE')return 'Forward end up to D · aft end down to spectators'
+ if(pos.level==='Gallery')return 'Across to port for gallery · down behind gallery to court · forward to climb'
+ if(pos.level==='Racquet')return 'Aft door on port side · climb to starboard for spectators'
  if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
  if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
  if(pos.level==='EP')return 'Forward down the port stair to the engines'

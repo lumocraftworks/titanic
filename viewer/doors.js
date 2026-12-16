@@ -3,7 +3,7 @@ import * as T from 'three'
 // Keep transforms independent of the lifetime of individual GLB sections.
 // Coordinates in the exported model are starboard, elevation, station aft.
 export function doorSystem(schedule,spaces=[],obstacles=[]){
- const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B'||level==='T'||level==='Bath')&&Math.min(b-a,r-l)<.16)
+ const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B'||level==='T'||level==='Bath'||level==='Racquet')&&Math.min(b-a,r-l)<.16)
  function behindWall(level,eye,dx,ds){
    for(const [deck,a,b,l,r] of partitions){
      if(deck!==level)continue

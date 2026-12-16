@@ -19,6 +19,8 @@ def record(ids, scope, source, gap, historic='', model='', capacity='', walk=Tru
 
 record(' '.join('Boat%03d'%i for i in [*range(12,25),*range(26,34),*range(80,95)]),
        'officers’ house','14b S16 S32','partition offsets, swings and furnishings inferred')
+record('D008 D066 E088 F078 F017 F018 G012','racquets route','WHEAT SB89 S33','offsets, landing turns and gallery overhang inferred')
+record('G010','squash court','SB89 S33','court lines and rear doorway inferred','30 × 20 ft','9.144 × 6.096 m')
 record('F024 F026 F027 F028 F032 F033 F034 F035 F036 F037 F038 F075 F076 F077','bathing suite','SB87–89 S33','door positions, furniture and stair run inferred')
 record('F025','basin','SB87–89 S33','depth and ladder positions inferred','30 × 14 ft','9.144 × 4.2672 m',walk=False)
 record('C006','lamp room','14b S11 S33','outboard lining and lamp inventory inferred')

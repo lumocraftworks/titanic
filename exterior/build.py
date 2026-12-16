@@ -325,6 +325,8 @@ import gym31
 gym31.fit(routes,batches,deck_z)
 import baths33
 baths33.fit(q,routes,batches,deck_z)
+import racquets33
+racquets33.fit(q,batches,deck_z)
 import quarters32
 quarters32.joinery(routes,batches,deck_z)
 from furniture32 import furnish as furnish_quarters

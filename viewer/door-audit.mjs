@@ -13,7 +13,7 @@ const lamp=atlas.spaces.find(o=>o.id==='C006')
 const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
- const deck=level==='Bath'?'F':level==='T'?'Boat':level==='L'?'C':level
+ const deck=level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='L'?'C':level
  const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(d.family==="LobbyLeaf"?.47:.055)))
  return {d,level,closed,gate}
 })

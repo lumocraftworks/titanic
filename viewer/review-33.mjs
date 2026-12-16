@@ -31,10 +31,10 @@ try{
     console.log(name,await el('zone').textContent(),await el('doorAction').textContent())
   }
   const codes=process.argv.slice(2).filter(s=>!s.startsWith('http'))
-  for(const code of codes.length?codes:['POOL','BATHS','STEAM','LAMP','COURT','GALLERY']){
+  for(const code of codes.length?codes:['POOL','BATHS','FOUNTAIN','STEAM','LAMP','RACKETS','COURT','GALLERY']){
     await visit(code)
     await shot(code,true)
-    assert((await el('zone').textContent()).includes((({LAMP:'C',COURT:'G'})[code]||'F')+' Deck'))
+    assert((await el('zone').textContent()).includes((({LAMP:'C',COURT:'G',RACKETS:'D'})[code]||'F')+' Deck'))
   }
   assert.deepEqual(errors,[])
 }finally{await browser.close()}
