@@ -1,6 +1,6 @@
 hatch_id,hatch,deck,space_id,name,fore_m,aft_m,port_m,starboard_m,basis
 X121,No. 1,B,B001,Forecastle and anchor handling,-15.5788,-11.9212,-2.1336,2.1336,model mouth
-X121,No. 1,C,C002,Anchor chain lockers and handling,-15.5788,-11.9212,-2.1336,2.1336,estimated vertical projection
+X121,No. 1,C,C360,No. 1 hatch trunk,-15.5788,-11.9212,-2.1336,2.1336,estimated vertical projection
 X121,No. 1,D,D002,Firemen’s watch quarters · port,-15.5788,-11.9212,-2.1336,0,estimated vertical projection
 X121,No. 1,D,D003,Firemen’s watch quarters · starboard,-15.5788,-11.9212,0,2.1336,estimated vertical projection
 X121,No. 1,E,E003,Trimmers’ watch · port,-15.5788,-11.9212,-2.1336,0,estimated vertical projection

@@ -249,6 +249,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     routes['stairs'].extend([['Provisions upper','l','E',-high,b,a,width],
                              ['Provisions lower','i','l',-low,a,b,width]])
     routes['stairs'].extend(q.engineering37)
+    from crew45 import stairs
+    stairs(routes)
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
         Z={**q.levels,'E':q.levels['k']} if name=='Provisions upper' else q.levels
         if name.startswith('Engineers '):

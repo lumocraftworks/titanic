@@ -43,7 +43,7 @@ def build(ctx):
     for hand in [-1,1]:
         block(hand*2.16,s,low,.05,2*r,z['U']-low+2.48)
         block(hand*2.16,landing,low,.05,.86,z['g']-low)
-        block(hand*2.16,landing,z['U'],.05,.86,2.48)
+        # The D cross landing opens to the mess stair on either side.
         block(hand*(2.16+w)/2,s+r,low,2.16-w,.06,z['g']-low)
         block(hand*w,(end-9.18)/2,low,.05,end+9.18,H)
         # Longitudinal runs, flanged joints, clips and transverse frame angles.

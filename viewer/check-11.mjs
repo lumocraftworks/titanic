@@ -15,7 +15,7 @@ function height(x,s,level){
 }
 let count=0
 for(const [lo,hi] of [['U','L'],['V','C']]){
- const group=nav.stairs.filter(([,a])=>a===lo)
+ const group=nav.stairs.filter(([name,a])=>a===lo&&name===(lo==='U'?'Fore third':'Aft third'))
  assert.equal(group.length,4)
  for(const [,a,z,x,u,v,w] of group){
    assert.equal(hi,z)

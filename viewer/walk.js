@@ -160,6 +160,19 @@ for(const [code,name,x,s,yaw,pitch] of [
 }
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
+for(const [code,id,x,s,yaw] of [
+ ['CREWPORT',361,-3.35,-1,0],['CREWSTBD',362,3.35,-1,0],
+ ['SEAMEN',3,-5.12,-11.49,-.8],['FIREMESS',5,8.16,-7.3,-.4],
+ ['GREASEMESS',370,5.35,-14.45,1.64],['COOK',4,-7.92,-7.28,-2.48],
+ ['MEDPORT',363,-1.32,-1.5,.94],['MEDSTBD',364,1.32,-1.5,-.94],
+ ['CREWSURGERY',365,1.35,-3.82,-1.1],['CARPENTER',368,-1.18,-10.52,1.59],
+ ['DSTORE',8,-1.36,-3.65,1.52],['DECKHANDS',369,-5.22,-17.26,-1.21],
+ ['TRIMMER',371,5.22,-17.26,1.21],['HATCH1',372,0,-16.45,Math.PI/2]
+]){
+ const name=nav.crew45.find(r=>r[0]===id)[2]
+ views.push(['C Deck · '+name,x,-s,yaw,-.33,'L'])
+ shortcuts.push(code)
+}
 for(const [code,name,x,s,yaw,pitch,level] of [
  ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
@@ -464,6 +477,10 @@ export function zone(x,y,level='W'){
    if(s>=q.publicA.hearth&&s<157.8&&ax<3.15)return x<q.smokeBar.divide?'A Deck · smokeroom bar':'A Deck · smokeroom pantry'
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
+ if(level==='L'){
+   const room=nav.crew45.find(([id,,,a,b,l,r])=>![2,7,9].includes(id)&&s>=a&&s<=b&&x>=l&&x<=r)
+   if(room)return 'C Deck · '+room[2]
+ }
  if(level==='L'&&x<q.lamp[2])return 'C Deck · Lamp room'
  if(level==='T'&&s>=27.04&&s<48&&ax<6.95){
    const space=nav.quarters.find(([id,,,a,b,l,r])=>id!==15&&id!==16&&s>=a&&s<b&&x>=l&&x<r)
@@ -524,7 +541,7 @@ function inside(x,s,[,a,b,l,h],gap){
 }
 function foreDoor(x){
  const {doorX,doorWidth}=q.wellStairs.fore
- return Math.abs(Math.abs(x)-doorX)<doorWidth/2-pad||Math.abs(x-q.lamp[3])<q.lamp[4]/2-pad
+ return Math.abs(Math.abs(x)-nav.crewEntry)<.45-pad||Math.abs(Math.abs(x)-doorX)<doorWidth/2-pad||Math.abs(x-q.lamp[3])<q.lamp[4]/2-pad
 }
 let doorBlocks
 export function useDoorCollision(fn){doorBlocks=fn}
@@ -832,6 +849,9 @@ export function guidance(pos){
  if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
+ if(pos.level==='U'&&s< -9&&a>2.12)return 'Inboard for the spirals · turn aft at the outer end to climb to the messes'
+ if(pos.level==='L'&&Math.abs(s+7.27)<.8&&a>4.315&&a<8.4)return 'Face forward at the inboard stair for D Deck · crew passage aft to the well'
+ if(pos.level==='L'&&label.startsWith('C Deck · '))return 'Crew passage aft to the forward well · keep clear of No. 1 hatch'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
  if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'
  if(pos.level==='C'&&s<166&&a<8.85)return 'Port down to D · starboard up to B · side doors to promenades'

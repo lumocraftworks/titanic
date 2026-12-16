@@ -209,16 +209,16 @@ B047,B,Second-class after entrance,R,175.6928,187.12,-3.05,3.05,0,plan envelope,
 B048,B,Poop deck and warping machinery,O,198.96,217.78,-14,14,0,plan envelope,X042 X043 X1092
 B049,B,Stern capstans and rail,O,217.78,229.8,-14,14,0,plan envelope,X032 X1092
 C001,C,Forepeak stores,H,-36.5,-25,-14,14,-2.7432,plan envelope,X206 X291
-C002,C,Anchor chain lockers and handling,S,-25,-9,-14,14,-2.7432,estimate,X121 X326
-C003,C,Seamen’s mess,P,-9,-6.46,-14,-1.8,-2.7432,plan envelope,X1049 X1050
-C004,C,Crew galley,S,-9,-6.46,-1.8,1.8,-2.7432,estimate,X1050
-C005,C,Firemen’s mess,P,-9,-6.46,1.8,14,-2.7432,plan envelope,X1051
+C002,C,Chain handling and forepeak return,S,-25,-18.55,-14,14,-2.7432,14b · crew arrangement inferred,X326
+C003,C,Seamen’s mess,P,-15.65,-8.55,-9.16,-4.315,-2.7432,14b · crew arrangement inferred,X1049
+C004,C,Crew galley,S,-8.55,-6.46,-10.05,-4.315,-2.7432,14b · crew arrangement inferred,X1050 X1088 X1478
+C005,C,Firemen’s mess,P,-13.55,-6.46,4.315,9.55,-2.7432,14b · crew arrangement inferred,X1051 X1477 X1479
 C006,C,Lamp room,H,-2.55,0,-14,-7.325,-2.7432,plan envelope,X800
-C007,C,Third-class port entrance,R,-6.46,0,-7.325,-3,-2.7432,plan envelope,X001 X002 X801 X1049 X1052 X1088
-C008,C,Crew mess pantry and hatch trunk,S,-6.46,0,-3,3,-2.7432,estimate,X1052
-C009,C,Third-class starboard entrance,R,-6.46,0,3,8.65,-2.7432,plan envelope,X003 X004 X802 X1051 X1053
-C010,C,Crew washrooms,S,-6.46,0,8.65,14,-2.7432,estimate,X1053
-C011,C,Forward well and third-class promenade,O,0,15.24,-14,14,-2.7432,plan envelope,X033 X105 X108 X122 X123 X332 X333 X800 X801 X802
+C007,C,Third-class port entrance,R,-6.46,0,-7.325,-4.315,-2.7432,14b · crew arrangement inferred,X001 X002 X801
+C008,C,Galley store,S,-4.84,-2.62,-2.32,0,-2.7432,14b · crew arrangement inferred,X1052
+C009,C,Third-class starboard entrance,R,-6.46,0,4.315,7.325,-2.7432,14b · crew arrangement inferred,X003 X004 X802
+C010,C,Firemen’s mess return,P,-6.46,0,7.325,9.55,-2.7432,14b · crew arrangement inferred,X1477
+C011,C,Forward well and third-class promenade,O,0,15.24,-14,14,-2.7432,plan envelope,X033 X105 X108 X122 X123 X332 X333 X800 X801 X802 X1467 X1472
 C017,C,Forward Grand and lifts,R,48,59.75,-9.38,6.45,-2.7432,plan envelope,X053 X054 X055 X056 X057 X131 X132 X135 X136 X139 X140 X338 X416 X417 X434 X435 X484 X485 X1140
 C019,C,Purser’s office,S,52.62,54.2,9.38,13.24,-2.7432,estimate,X348
 C021,C,Enquiry and telegram office,S,54.2,59.75,9.38,13.24,-2.7432,estimate,X349 X1014
@@ -259,8 +259,8 @@ C073,C,Third-class bar,S,201.53,203.62,-14,-8.36,-2.7432,estimate,X697
 C074,C,Third-class general room aft,P,206.75,214.48,0,14,-2.7432,plan envelope,X695 X696
 C075,C,Steam steering and capstan machinery,M,214.48,225,-14,14,-2.7432,plan envelope,X202
 D001,D,Forepeak store,H,-36,-24,-14,14,-5.9436,plan envelope,X206 X207
-D002,D,Firemen’s watch quarters · port,C,-24,-9,-13,0,-5.9436,estimate,X121 X237
-D003,D,Firemen’s watch quarters · starboard,C,-24,-9,0,13,-5.9436,estimate,X121 X250
+D002,D,Firemen’s watch quarters · port,C,-24,-9,-13,0,-5.9436,estimate,X121 X237 X1478
+D003,D,Firemen’s watch quarters · starboard,C,-24,-9,0,13,-5.9436,estimate,X121 X250 X1479
 D004,D,Firemen’s lavatory and spiral head · port,S,-9,-6.46,-13,0,-5.9436,estimate,X1054
 D005,D,Firemen’s lavatory and spiral head · starboard,S,-9,-6.46,0,13,-5.9436,estimate,X1055
 D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123 X1054 X1055
@@ -907,7 +907,7 @@ C357,C,Starboard ladies WC 2,S,80.15,82.12,0.7625,1.525,-2.7432,14b · arrangeme
 C358,C,Starboard ladies WC 3,S,80.15,82.12,1.525,2.2875,-2.7432,14b · arrangement inferred,X1464
 C359,C,Starboard ladies WC 4,S,80.15,82.12,2.2875,3.05,-2.7432,14b · arrangement inferred,X1465
 C334,C,Starboard Grand return,R,52.62,59.75,6.45,9.38,-2.7432,plan envelope,X339 X348 X349 X494 X1140
-C335,C,Crew galley return,S,-6.46,-2.55,-14,-7.325,-2.7432,estimate,X1088
+C335,C,Crew galley return,S,-6.46,-2.55,-10.05,-7.325,-2.7432,14b · crew arrangement inferred,X1088
 C336,C,Covered well recess port,O,198.96,203.62,-8.36,-4.4,-2.7432,plan envelope,X689 X690 X697 X698
 C337,C,Covered well recess starboard,O,198.96,203.62,4.4,14,-2.7432,plan envelope,X693 X694
 C338,C,Covered well recess port,O,198.96,201.53,-14,-8.36,-2.7432,plan envelope,X698
@@ -929,3 +929,16 @@ D067,D,After compartment · port · use unknown,S,198.96,201.24,-2.74,0,-5.9436,
 D068,D,After stair side return · port,R,198.96,201.24,-4.4,-2.74,-5.9436,comparative D plan · extent inferred,X1251
 D069,D,After compartment · starboard · use unknown,S,198.96,201.24,0,2.74,-5.9436,comparative D plan · use uncertain,X1252
 D070,D,After stair side return · starboard,R,198.96,201.24,2.74,4.4,-5.9436,comparative D plan · extent inferred,X1253
+C360,C,No. 1 hatch trunk,V,-15.65,-11.85,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X121
+C361,C,Port crew passage,R,-18.55,0,-4.315,-2.32,-2.7432,14b · crew arrangement inferred,X1049 X1050 X1052 X1467 X1468 X1469 X1470 X1471
+C362,C,Starboard crew passage,R,-18.55,0,2.32,4.315,-2.7432,14b · crew arrangement inferred,X1051 X1053 X1472 X1473 X1474 X1475 X1476
+C363,C,Port crew hospital,S,-2.62,0,-2.32,0,-2.7432,14b · crew arrangement inferred,X1469
+C364,C,Starboard crew hospital,S,-2.62,0,0,2.32,-2.7432,14b · crew arrangement inferred,X1053
+C365,C,Crew surgery,S,-6.48,-2.62,0,2.32,-2.7432,14b · crew arrangement inferred,X1474
+C366,C,Crew stair enclosure,V,-6.48,-4.84,-2.32,0,-2.7432,14b · crew arrangement inferred,
+C367,C,Forward fan casing,V,-9.42,-6.48,-2.32,2.32,-2.7432,14b · crew arrangement inferred,
+C368,C,Carpenter’s shop,S,-11.85,-9.42,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1470
+C369,C,Deck hands’ cabin,C,-18.55,-15.65,-8.33,-4.315,-2.7432,14b · crew arrangement inferred,X1471
+C370,C,Greasers’ mess,P,-15.65,-13.55,4.315,9.16,-2.7432,14b · crew arrangement inferred,X1475
+C371,C,Lamp trimmer and storekeeper,C,-18.55,-15.65,4.315,8.33,-2.7432,14b · crew arrangement inferred,X1476
+C372,C,Crew passage around No. 1,R,-18.55,-15.65,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1468 X1473

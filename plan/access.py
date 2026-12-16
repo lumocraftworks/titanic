@@ -23,7 +23,7 @@ def connections(q,nav,layout):
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
-        if low=='ER' or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Court return'):continue
+        if low=='ER' or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Court return','Crew mess stair'):continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
         link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:

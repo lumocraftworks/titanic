@@ -239,13 +239,13 @@ X119,threshold,Passage transfer,model,2.7432000000000016,E068,1,E,163.32,2.85,k
 X119,threshold,Passage transfer,model,2.7432000000000016,E068,2,E,163.32,2.95,k
 X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,1,E,181.42,2.85,k
 X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,2,E,181.42,2.95,k
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,1,B,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,2,C,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,3,D,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,4,E,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,5,F,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,6,G,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C002 D002 D003 E003 E004 F002 G002 G003 Orlop002,7,Orlop,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,1,B,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,2,C,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,3,D,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,4,E,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,5,F,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,6,G,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,7,Orlop,-13.75,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,1,C,2.69,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,2,D,2.69,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,3,E,2.69,0,
@@ -630,8 +630,8 @@ X324,shaft,Generator access,inferred,,G051 Hold019,1,G,166,0,
 X324,shaft,Generator access,inferred,,G051 Hold019,2,Hold,166,0,
 X325,proposed,Shaft tunnel service,inferred,,Hold019 Hold020 Hold021,1,Hold,177.3744,0,
 X325,proposed,Shaft tunnel service,inferred,,Hold019 Hold020 Hold021,2,Hold,177.8744,0,
-X326,proposed,Chain locker inspection,inferred,,C002 B001,1,C,-14,1.7,
-X326,proposed,Chain locker inspection,inferred,,C002 B001,2,B,-14,1.7,
+X326,proposed,Chain locker inspection,inferred,,C002 B001,1,C,-20,1.7,
+X326,proposed,Chain locker inspection,inferred,,C002 B001,2,B,-20,1.7,
 X327,proposed,Provisions handling,inferred,,G052 Orlop022,1,G,169,-6,
 X327,proposed,Provisions handling,inferred,,G052 Orlop022,2,Orlop,169,-6,
 X328,proposed,Stores manhole,inferred,,G022 Orlop011,1,G,51,6,
@@ -1366,11 +1366,11 @@ X1045,open edge,After cabin passage · port,model · B Deck exhibit 14b · fit i
 X1046,open edge,After cabin passage · starboard,model · B Deck exhibit 14b · fit inferred,1.2,B031 B032,1,B,129.84,7.35,B
 X1047,open edge,Second-class promenade · port,model · B Deck exhibit 14b · fit inferred,1.1,B041 B043,1,B,162.6,-9.509,B
 X1048,open edge,Second-class promenade · starboard,model · B Deck exhibit 14b · fit inferred,1.1,B042 B043,1,B,162.6,9.509,B
-X1049,door,Seamen’s mess,inferred,,C003 C007,1,C,-6.46,-5.1625,
-X1050,door,Crew galley,inferred,,C004 C003,1,C,-7.73,-1.8,
-X1051,door,Firemen’s mess,inferred,,C005 C009,1,C,-6.46,5.825,
-X1052,door,Crew mess pantry and hatch trunk,inferred,,C008 C007,1,C,-3.23,-3,
-X1053,door,Crew washrooms,inferred,,C010 C009,1,C,-3.23,8.65,
+X1049,door,Seamen’s mess,model · 14b crew fit inferred,0.9,C361 C003,1,C,-11.42,-4.315,L
+X1050,door,Crew galley,model · 14b crew fit inferred,0.9,C361 C004,1,C,-7.27,-4.315,L
+X1051,door,Firemen’s mess,model · 14b crew fit inferred,0.9,C362 C005,1,C,-7.27,4.315,L
+X1052,door,Galley store,model · 14b crew fit inferred,0.9,C361 C008,1,C,-3.65,-2.32,L
+X1053,door,Starboard crew hospital,model · 14b crew fit inferred,0.9,C362 C364,1,C,-1.5,2.32,L
 X1054,door,Firemen’s lavatory and spiral head · port,inferred,,D004 D006,1,D,-6.46,-6.5,
 X1055,door,Firemen’s lavatory and spiral head · starboard,inferred,,D005 D006,1,D,-6.46,6.5,
 X1056,door,Baths and forward fan rooms,inferred,,D011 D007,1,D,34.71,-5.15,
@@ -1405,7 +1405,7 @@ X1084,door,Dry stores,model · G plate · opening inferred,0.825,G042 G043,1,G,1
 X1085,door,Baggage hold,inferred,,Orlop004 Orlop005,1,Orlop,14.404,-4,
 X1086,door,Forward fan room return,inferred,,D065 D007,1,D,18.33,-5.15,
 X1087,door,Forward service return,inferred,,E087 E053,1,E,21.42,-0.5823,
-X1088,door,Crew galley return,inferred,,C335 C007,1,C,-4.505,-7.325,
+X1088,open edge,Crew galley return,model · 14b crew fit inferred,2.725,C004 C335,1,C,-6.46,-8.14,L
 X1089,open edge,Working passage aft ↔ Port stair approach,inferred · circulation study,,E070 E071,1,E,182.03,-4.86,
 X1090,open edge,Working passage 15.7 ↔ Baths and second uptake,inferred · circulation study,,E011 E056,1,E,73.875,-4.4846,
 X1091,open edge,Starboard passenger alley 55.9 ↔ Baths and second uptake,inferred · circulation study,,E017 E056,1,E,73.875,6.18,
@@ -1787,3 +1787,18 @@ X1463,threshold,Starboard ladies WC 2,model · 14b · inferred,0.65,C301 C357,1,
 X1464,threshold,Starboard ladies WC 3,model · 14b · inferred,0.65,C301 C358,1,C,82.12,1.9062,
 X1465,threshold,Starboard ladies WC 4,model · 14b · inferred,0.65,C301 C359,1,C,82.12,2.6688,
 X1466,threshold,Starboard doctor bedroom,model · 14b · inferred,0.86,C327 C348,1,C,156.96,5.08,
+X1467,door,Port crew passage,model · 14b crew fit inferred,0.9,C361 C011,1,C,0,-3.59,L
+X1468,open edge,Crew passage around No. 1,model · 14b crew fit inferred,2.9,C361 C372,1,C,-16.38,-2.32,L
+X1469,door,Port crew hospital,model · 14b crew fit inferred,0.9,C361 C363,1,C,-1.5,-2.32,L
+X1470,door,Carpenter’s shop,model · 14b crew fit inferred,0.9,C361 C368,1,C,-10.52,-2.32,L
+X1471,door,Deck hands’ cabin,model · 14b crew fit inferred,0.9,C361 C369,1,C,-17.26,-4.315,L
+X1472,door,Starboard crew passage,model · 14b crew fit inferred,0.9,C362 C011,1,C,0,3.59,L
+X1473,open edge,Crew passage around No. 1,model · 14b crew fit inferred,2.9,C362 C372,1,C,-16.38,2.32,L
+X1474,door,Crew surgery,model · 14b crew fit inferred,0.9,C362 C365,1,C,-3.82,2.32,L
+X1475,door,Greasers’ mess,model · 14b crew fit inferred,0.9,C362 C370,1,C,-14.45,4.315,L
+X1476,door,Lamp trimmer and storekeeper,model · 14b crew fit inferred,0.9,C362 C371,1,C,-17.26,4.315,L
+X1477,open edge,Firemen’s mess return,model · 14b crew fit inferred,2.225,C005 C010,1,C,-6.46,8.17,L
+X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D002 C004,1,D,-10.57,-5.1,U
+X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D002 C004,2,C,-8.24,-5.1,L
+X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D003 C005,1,D,-10.57,5.1,U
+X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D003 C005,2,C,-8.24,5.1,L

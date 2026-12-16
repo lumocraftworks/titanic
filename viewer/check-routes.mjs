@@ -413,6 +413,11 @@ roundTrip([[6,13.21,'f'],[6,18.65,'g']])
 roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.
 roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
+// Trace the turn from each forecastle stair across the full crew approach.
+// Without the overlap a decimetre rounding tie can isolate the entire mess circuit.
+for(const hand of [-1,1])roundTrip([[hand*p.stair_offset,6.3,'W'],
+ [hand*nav.crewEntry,6.3,'W'],[hand*nav.crewEntry,4,'W']])
+for(const path of nav.crewWalks)roundTrip(path)
 for(const path of cDeckPaths(nav,q))roundTrip(path)
 for(const path of nav.forwardWalks)roundTrip(path)
 for(const path of nav.midWalks){

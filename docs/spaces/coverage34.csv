@@ -209,15 +209,15 @@ B047,B,Second-class after entrance,sampled,B,1.85,183.076
 B048,B,Poop deck and warping machinery,sampled,P,6.85,199.172
 B049,B,Stern capstans and rail,sampled,P,4.35,222.65
 C001,C,Forepeak stores,unconfirmed,,,
-C002,C,Anchor chain lockers and handling,unconfirmed,,,
-C003,C,Seamen’s mess,unconfirmed,,,
-C004,C,Crew galley,unconfirmed,,,
-C005,C,Firemen’s mess,unconfirmed,,,
+C002,C,Chain handling and forepeak return,unconfirmed,,,
+C003,C,Seamen’s mess,sampled,L,-4.546,-11.42
+C004,C,Crew galley,sampled,L,-5.1,-8.214
+C005,C,Firemen’s mess,sampled,L,5.1,-8.214
 C006,C,Lamp room,sampled,L,-7.99,-0.152
 C007,C,Third-class port entrance,sampled,L,-6.46,-0.213
-C008,C,Crew mess pantry and hatch trunk,unconfirmed,,,
+C008,C,Galley store,sampled,L,-2.08,-3.65
 C009,C,Third-class starboard entrance,sampled,L,6.46,-0.213
-C010,C,Crew washrooms,unconfirmed,,,
+C010,C,Firemen’s mess return,sampled,L,8.16,-6.302
 C011,C,Forward well and third-class promenade,sampled,W,-6.46,2.9
 C017,C,Forward Grand and lifts,sampled,C,-3.157,52.055
 C019,C,Purser’s office,sampled,C,9.558,53.39
@@ -259,8 +259,8 @@ C073,C,Third-class bar,sampled,C,-8.549,202.13
 C074,C,Third-class general room aft,sampled,C,3.51,206.916
 C075,C,Steam steering and capstan machinery,unconfirmed,,,
 D001,D,Forepeak store,unconfirmed,,,
-D002,D,Firemen’s watch quarters · port,sampled,U,-0.216,-11.29
-D003,D,Firemen’s watch quarters · starboard,sampled,U,0.216,-11.29
+D002,D,Firemen’s watch quarters · port,sampled,U,-5.1,-10.89
+D003,D,Firemen’s watch quarters · starboard,sampled,U,5.1,-10.89
 D004,D,Firemen’s lavatory and spiral head · port,unconfirmed,,,
 D005,D,Firemen’s lavatory and spiral head · starboard,unconfirmed,,,
 D006,D,Third-class enclosed promenade and ladder banks,sampled,U,-5.703,6.22
@@ -907,7 +907,7 @@ C357,C,Starboard ladies WC 2,sampled,C,1.144,81.75
 C358,C,Starboard ladies WC 3,sampled,C,1.906,81.75
 C359,C,Starboard ladies WC 4,sampled,C,2.669,81.75
 C334,C,Starboard Grand return,sampled,C,6.63,57.1
-C335,C,Crew galley return,unconfirmed,,,
+C335,C,Crew galley return,sampled,L,-8.12,-6.274
 C336,C,Covered well recess port,sampled,C,-6,199.196
 C337,C,Covered well recess starboard,sampled,C,6,199.196
 C338,C,Covered well recess port,sampled,C,-9.2,199.177
@@ -929,3 +929,16 @@ D067,D,After compartment · port · use unknown,sampled,V,-1.98,201.069
 D068,D,After stair side return · port,sampled,V,-3.45,201.015
 D069,D,After compartment · starboard · use unknown,sampled,V,1.98,201.069
 D070,D,After stair side return · starboard,sampled,V,3.45,201.015
+C360,C,No. 1 hatch trunk,void,,,
+C361,C,Port crew passage,sampled,L,-3.59,-0.253
+C362,C,Starboard crew passage,sampled,L,3.59,-0.253
+C363,C,Port crew hospital,sampled,L,-2.08,-1.5
+C364,C,Starboard crew hospital,sampled,L,2.08,-1.5
+C365,C,Crew surgery,sampled,L,2.08,-3.82
+C366,C,Crew stair enclosure,void,,,
+C367,C,Forward fan casing,void,,,
+C368,C,Carpenter’s shop,sampled,L,-2.08,-10.52
+C369,C,Deck hands’ cabin,sampled,L,-4.546,-17.26
+C370,C,Greasers’ mess,sampled,L,4.546,-14.45
+C371,C,Lamp trimmer and storekeeper,sampled,L,4.546,-17.26
+C372,C,Crew passage around No. 1,sampled,L,-2.15,-16.38

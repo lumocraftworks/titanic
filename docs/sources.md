@@ -153,3 +153,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## C Deck staff and sanitary spaces
 
 [Study 44](sprint44.md) registers the WC banks, paired baths, staff quarters, wash spaces and fan trunks on the Shelter Deck strip of [court exhibit 14b](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg). See the study for plate locations, uncertain door arrangements and inferred fittings.
+
+## Crew passages under the forecastle
+
+[Study 45](sprint45.md) aligns [exhibit 14b, Shelter Deck](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg) with the [comparative D Deck plan](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf). The doors, equipment and incline of the two stair runs to the crew spiral landing remain adjustable.

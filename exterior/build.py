@@ -269,6 +269,8 @@ import salon
 salon.furnish(q,batches,deck_z,routes)
 from wellstairs import trim
 trim(q,batches,deck_z)
+import crew45
+crew45.build(q,routes,batches,deck_z,box)
 from lower import finish,sidelights
 sidelights(batches,register,sheer)
 from saloon import furnish,chairs

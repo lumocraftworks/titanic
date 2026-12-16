@@ -20,6 +20,10 @@ def entrances(q,routes,box,width):
             lamp_room(q,routes,box)
             x,w=q.lamp[-2:]
             gaps.insert(0,(x-w/2,x+w/2))
+            from crew45 import ENTRY
+            gaps.extend((u-.45,u+.45) for u in (-ENTRY,ENTRY))
+            gaps.sort()
+            routes['crewEntry']=ENTRY
         def panel(a,b):
             n=max(1,round((b-a)/2))
             for i in range(n):

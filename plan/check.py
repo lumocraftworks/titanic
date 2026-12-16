@@ -35,7 +35,7 @@ while True:
     if previous==len(seen):break
 assert seen==occupied,occupied-seen
 types=Counter(l['kind'] for l in links.values())
-assert types['bulkhead']==34 and types['flight']==113 and types['ladder']==4
+assert types['bulkhead']==34 and types['flight']==115 and types['ladder']==4
 points=sum(len(v['points']) for v in links.values())
 for filename,count in [('access',points),('spaces',len(rooms))]:
     with (root/(filename+'.csv')).open() as f:assert len(list(csv.DictReader(f)))==count

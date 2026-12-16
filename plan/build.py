@@ -376,6 +376,32 @@ for side,key in [(-1,1047),(1,1048)]:
     links.append(dict(kind='open edge',name=entry['name']+' via vestibule',width=1.,grade=basis,
                       points=[['B',163.88,side*9.509,'B']]))
 links.extend(service44)
+# Replace the original under-forecastle estimates only after allocating
+# historical X numbers. Both crew entries bypass the third-class landings.
+for key,k,label,a,b,l,r in nav['crew45']:
+    ident=f'C{key:03}'
+    add('C',a,b,l,r,k,label)
+    room=spaces[-1]
+    room.update(id=ident,grade='14b · crew arrangement inferred')
+    if ident in byid:
+        spaces.pop()
+        spaces[spaces.index(byid[ident])]=room
+    byid[ident]=room
+assert links[120]['name']=='No. 1'
+links[120]['spaces']=['C360' if i=='C002' else i for i in links[120]['spaces']]
+assert links[325]['name']=='Chain locker inspection'
+links[325]['points']=[ [d,-20,x] for d,s,x in links[325]['points'] ]
+for old,src,dst,s,x,width in nav['crewLinks']:
+    ids=[f'C{i:03}' for i in (src,dst)]
+    gate45=dict(name=byid[ids[0 if dst==11 else 1]]['name'],width=width,
+                kind='door' if width<1 else 'open edge',grade='model · 14b crew fit inferred',
+                points=[['C',s,x,'L']],spaces=ids)
+    if old:links[old-1]=gate45
+    else:links.append(gate45)
+for name,lo,hi,x,a,b,w,*_ in nav['stairs']:
+    if name=='Crew mess stair':
+        links.append(dict(kind='flight',name=name,points=[['D',a,x,lo],['C',b,x,hi]],
+                          width=w,grade='model · comparative crew stair inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)
