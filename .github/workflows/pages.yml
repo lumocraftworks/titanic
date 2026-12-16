@@ -47,7 +47,7 @@ jobs:
           npm run build -- --static
           node viewer/door-audit.mjs
           mkdir -p dist/pages/explore
-          cp dist/form/index.html dist/form/Plan.html dist/form/*.glb dist/pages/explore/
+          cp dist/form/index.html dist/form/Plan.html dist/form/*.glb dist/form/*.glb.br dist/pages/explore/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/pages

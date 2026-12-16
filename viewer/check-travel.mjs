@@ -30,10 +30,9 @@ for(const speed of [1,3,6]){
 }
 const cold=()=>false
 for(const compact of [true,false]){
- const d=compact?43:51
  for(const sign of [-1,1]){
-   const {wanted,required}=regionPlan(128-sign*d,compact,sign*8.4,cold)
-   assert(wanted.includes(sign>0?'after':'amidships'))
+   const {wanted,required}=regionPlan(128-sign*54,compact,sign*8.4,cold)
+   assert.equal(wanted.find(n=>!required.includes(n)),sign>0?'after':'amidships')
    assert(!required.includes(sign>0?'after':'amidships'))
    for(let s=-38;s<=231;s+=.25){
      const plan=regionPlan(s,compact,sign*8.4,cold)

@@ -2,18 +2,31 @@ import {forwardCode,forwardOutline} from './walk.js'
 import {execFileSync} from 'node:child_process'
 import {build} from 'esbuild'
 import fs from 'node:fs'
+import {brotliCompressSync,constants} from 'node:zlib'
 import validator from 'gltf-validator'
-import {assets} from './sections.js'
+import {measureAsset,checkRegions} from './stream-budget.mjs'
+import {assets,sections} from './sections.js'
 const read=f=>fs.readFileSync(f,'utf8')
 const staticSite=process.argv.includes('--static')
 const bundled={}
-for(const name of assets){
+const decks=staticSite?JSON.parse(read('dist/form/decks.json')):{}
+const pieces=Object.values(decks).flatMap(Object.keys)
+const files=[...assets.filter(name=>!decks[name]),...pieces]
+const measurements=new Map()
+for(const name of files){
  const data=fs.readFileSync('dist/form/'+name+'.glb')
  const report=await validator.validateBytes(data)
  if(report.issues.numErrors||report.issues.numWarnings)throw Error(JSON.stringify(report.issues))
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
- if(!staticSite)bundled[name]=data.toString('base64')
+ if(staticSite)measurements.set(name,measureAsset(name,data,report.info.totalTriangleCount))
+ else bundled[name]=data.toString('base64')
+ if(staticSite&&(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name))){
+   const compressed=brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}})
+   fs.writeFileSync('dist/form/'+name+'.glb.br',compressed)
+   console.log(name,compressed.length,'bytes (Brotli)')
+ }
 }
+if(staticSite)checkRegions(decks,measurements)
 const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 const rooms=atlas.spaces.filter(r=>r.kind!=='V').map(({id,deck,name,box})=>[id,deck,name,...box])
 const nav=JSON.parse(read('dist/form/routes.json'))
@@ -29,7 +42,7 @@ for(const [name,...box] of [...nav.forwardCabins,...nav.midRooms]){
 }
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
-const result=await build({define:{__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
+const result=await build({define:{__DECKS__:JSON.stringify(decks),__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
 const template=read('viewer/index.html')
 const page=(staticSite?template.replace('<html lang="en">','<html lang="en" data-static>'):template)
  .replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'

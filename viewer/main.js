@@ -543,7 +543,9 @@ async function init(){
    const velocity=guiding?-Math.cos(yaw)*travelSpeed(paceNow):overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
    // The engine floor starts 8 m before the rest of the after section.
    const plant=(pos.level==='ER'&&-pos.y>=116)||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
-   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null)
+   // A jump changes the walking position before this frame updates the camera.
+   const height=overview?null:climb?camera.position.y:floor(pos.x,pos.y,pos.level)+eye
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null,height)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(guiding&&ready)guide(dt,paceNow)

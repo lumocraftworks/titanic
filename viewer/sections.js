@@ -3,3 +3,15 @@ export const sections={bow:[-38.1,0],well:[0,15.24],bridge:[15.24,65],amidships:
 import bounds from '../dist/form/fine.json' with {type:'json'}
 export const fine=bounds
 export const assets=['shell',...Object.keys(sections),...Object.keys(fine)]
+
+// Cover standing eye height and use the same boundaries in the build budget.
+export const deckMargin=2
+export function deckPieces(decks,region,height,margin=()=>deckMargin){
+ if(!decks[region])return [region]
+ return Object.keys(decks[region]).filter(name=>{
+   if(height==null||name.endsWith('-main'))return true
+   const [bottom,top]=decks[region][name]
+   const distance=margin(name)
+   return height>=bottom-distance&&height<=top+distance
+ })
+}

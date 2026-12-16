@@ -46,6 +46,20 @@ For work contributed by Lumo Craftworks LLC, add `Contributed-by: Lumo Craftwork
 
 GitHub can also display an organization badge on signed commits using an `on-behalf-of:` trailer. GitHub requires organization membership and commit and organization email addresses in a domain verified by the organization. [GitHub organization attribution](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors#creating-a-commit-on-behalf-of-an-organization).
 
+## Keep walking routes responsive
+
+After exporting from Blender, run `npm run build -- --static` before pushing geometry changes. The Pages build runs the same check. It warns at 90% of each limit and stops publication above the limit.
+
+| Geometry | Decoded MiB | Estimated gzip MiB | Triangles |
+| --- | ---: | ---: | ---: |
+| One streamed file | 24 | 5 | 500,000 |
+| Required pieces in one region at any walking height | 52 | 10 | 1,050,000 |
+| Shared ship shell | 48 | 9 | 900,000 |
+
+Keep batches local to a deck and region. Blender automatically assigns whole objects in the bridge, amidships and after regions by elevation. A batch spanning many decks loads at every height. Separate those batches at the source and keep moving assemblies intact. Put small decorative fittings in room or close-detail groups. Reserve the shared shell for shipwide geometry.
+
+If a check fails, use the reported file or region to find the expensive geometry. Check the affected route at 1× and 6× in both directions with an empty browser cache, including adjacent stairs. Record loading stops and visible gaps with the contribution. Changes to limits should include before-and-after measurements in Chrome and Safari or WebKit.
+
 ## Preparing a contribution
 
 1. Define the scope by deck, frame range, and compartment or object. In an issue or pull request, link nearby sections and state which boundaries, stairs, and openings need to align.
