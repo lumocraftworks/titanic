@@ -189,6 +189,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,.53,'ER'],
  ['FEEDPUMP','Reciprocating room · main feed pumps',-.33,126.42,2.28,-.19,'ER'],
  ['ASH','No. 5 · ash ejector',-4.3,54.13,-2.42,-.22,'ER'],
+ ...nav.services52.map(([label,x,t],i)=>[['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79'][i],label+' · inferred',x,t,0,-.25,'E']),
+ ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
+ ['TANK','Pool tank inspection · inferred',12.77,49,0,-.15,'Bunker'],
+ ...nav.lifts52.map(([name,k,h,x,s,u])=>[name.replace(' ','').toUpperCase(),name+' · inferred ladder',u,s,x>u?Math.PI/2:-Math.PI/2,-.73,h]),
  ['ENGINEEXIT','Engine room · E Deck ladder (inferred)',nav.escape51[0],nav.escape51[2],Math.PI/2,-.31,'ER'],
  ['HALL','Port refrigeration engines',-7.33,122.57,0,-.41,'ER'],
  ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
@@ -432,6 +436,9 @@ export function zone(x,y,level='W'){
  if(bay)return bay[5]+' · inferred'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'
+ const peak=nav.lifts52.find(([,k,,u,t])=>level===k&&Math.abs(s-t)<2.4&&Math.abs(x)<2)
+ if(peak)return peak[0]+' · inferred store'
+ if(level==='Bunker'&&s>39&&s<53&&x>12)return 'G Deck · Pool inspection flat (inferred)'
  if(level==='Bunker')return 'G Deck · inferred bunker landing'
  if(level==='Pipe')return s>24.92?'No. 6 · Forward stokehold landing':s>22.1764?'Bunker passage · Double doors':'Tank top · Firemen’s passage'
  if(level==='U'&&s< -6.46){
@@ -728,12 +735,13 @@ export const travelSpeed=multiplier=>1.4*multiplier
 export function ladderTrip(pos,to){
  // Approach the centre between the uprights before climbing. A sideways
  // approach at full speed must not carry the camera through a ladder rail.
- if(pos.level==='ER'||to.level==='ER'){
-   const up=pos.level==='ER',low=up?pos:to,high=up?to:pos
+ const store=storeStep(pos)
+ if(store||pos.level==='ER'||to.level==='ER'){
+   const up=store?floor(to.x,to.y,to.level)>floor(pos.x,pos.y,pos.level):pos.level==='ER',low=up?pos:to,high=up?to:pos
    const [foot,,station]=nav.escape51
-   const [x,s]=high.level==='E'?[foot,station]:nav.ladders51
+   const [x,s]=store?nav.lifts52.find(([,k,h])=>k===low.level&&h===high.level).slice(3,5):high.level==='E'?[foot,station]:nav.ladders51
      .find(([,u,,v])=>Math.abs(u-high.x)<.5&&Math.abs(v+high.y)<.5).slice(1,3)
-   const base=floor(x,-s,'ER'),top=floor(high.x,high.y,high.level)
+   const base=floor(x,-s,low.level),top=floor(high.x,high.y,high.level)
    const lead=Math.hypot(low.x-x,low.y+s),rise=top-base
    const exit=Math.hypot(high.x-x,high.y+s),length=lead+rise+exit
    const at=t=>{
@@ -791,6 +799,9 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
      if(gap>=0&&gap<.32&&Math.abs(pos.x-x+path)<.19&&(up?-dy:dy)>.55)
        return spiralTrip(pos)
    }
+   const store=storeStep(pos)
+   if(store&&dx*(store.x-pos.x)>0&&Math.abs(dx)>Math.abs(dy)&&step>0&&
+      floor(pos.x,pos.y,pos.level)>floor(store.x,store.y,store.level))return store
    // Only a deliberate approach into the opening starts a descent.
    if(pos.level==='E'&&dx>Math.abs(dy)&&step>0&&pos.x>nav.escape51[1]+.045){
      const to=ladder(pos)
@@ -803,7 +814,16 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
    move(pos,dx*step,dy*step)
  }
 }
+function storeStep(pos){
+ for(const [,lo,hi,x,s,u] of nav.lifts52){
+   if(Math.abs(pos.y+s)>.22)continue
+   if(pos.level===lo&&Math.abs(pos.x-x)<.26)return {x:u,y:-s,level:hi}
+   if(pos.level===hi&&Math.abs(pos.x-u)<.32)return {x,y:-s,level:lo}
+ }
+}
 export function ladder(pos){
+ const store=storeStep(pos)
+ if(store)return store
  const [foot,head,station]=nav.escape51
  if(Math.abs(pos.y+station)<.28){
    if(pos.level==='E'&&Math.abs(pos.x-head)<.32)return {x:foot,y:-station,level:'ER'}
@@ -831,6 +851,7 @@ export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
+ if(storeStep(pos))return 'Peak stores · E to use ladder · inferred'
  if(pos.level==='E'&&ladder(pos))return 'Walk toward the opening to descend'
  if(pos.level==='ER'&&ladder(pos)?.level==='E')return 'Press E to climb to the port landing on E Deck · inferred route'
  if(pos.level==='Bunker')return 'Inspection landing only · walk back toward the ladder to descend'

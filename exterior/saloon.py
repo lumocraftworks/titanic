@@ -24,7 +24,10 @@ def rooms(q,routes,area,solid,box):
         x=sign*wall
         solid('m',c-half,c+half,x-.065,x+.065,2.59)
         s=c+sign*half
-        if sign<0:solid('m',s-.048,s+.048,-wall,wall,2.59)
+        if sign<0:
+            for l,r in [(-wall,-7.46),(-6.36,6.36),(7.46,wall)]:
+                solid('m',s-.048,s+.048,l,r,2.59)
+            for side in (-1,1):box('shell','chalk',side*6.91,s,z+2.07,1.1,.096,.52)
         else:
             solid('m',s-.048,s+.048,-3.74,3.74,2.59)
             for hand in [-1,1]:

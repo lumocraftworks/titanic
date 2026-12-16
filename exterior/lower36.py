@@ -10,7 +10,7 @@ class Wing:
     def __init__(self,ctx,level,hand,head):
         self.q,self.nav,self.box,self.batches,self.deck,self.navface=ctx
         self.k,self.hand,self.head=level,hand,head
-        self.d={'h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
+        self.d={'Bath':'F','h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
     def x(self,u):return self.hand*u
     def bounds(self,l,r):return sorted((self.x(l),self.x(r)))
     def z(self,s):
@@ -159,6 +159,8 @@ def build(q,nav,box,batches,deck,face):
     cargo(ctx)
     from casing50 import fit as casing_fit
     casing_fit(ctx)
+    from service52 import fit
+    fit(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
@@ -289,7 +291,9 @@ def forward(ctx):
     w=Wing(ctx,'f',-1,2.21)
     for a,b,s,start in [(-.62,9.08,9.55,[(4.43,9.55)]),(15.24,22.08,14.32,[(4.43,14.32)])]:
         w.slab(a,b,3.65,5.05)
-        w.side(3.65,a,b)
+        if a<0:
+            w.side(3.65,a,5.42);w.side(3.65,7.13,b)
+        else:w.side(3.65,a,b)
         w.area(b if s>b else s,s if s>b else a,4.06,4.92)
         if s>b:
             w.end(a,3.65,5.05)
@@ -323,7 +327,7 @@ def fore_cross(ctx):
         w.slab(13.62,15.19,0,3.81)
         w.end(13.62,0,3.81);w.end(15.19,0,3.81)
         w.slab(-.78,9.08,3.42,4.92)
-        w.side(3.42,-.78,5.38);w.side(3.42,7.21,9.08)
+        w.side(3.42,.115 if hand<0 else -.78,5.38);w.side(3.42,7.21,9.08)
         w.slab(5.38,7.21,0,3.42)
         w.end(5.38,0,3.42);w.end(7.21,0,3.42)
         w.area(8.97,9.52,4.11,4.85)
@@ -381,7 +385,7 @@ def stores(ctx):
         w=Wing(ctx,'g',hand,2.2)
         # Stowage each side of the bunker hatch. Keep the mail division.
         w.slab(6.72,11.45,3.19,4.53)
-        w.side(3.19,6.72,11.45)
+        w.side(3.19,7.435 if hand<0 else 6.72,11.45)
         w.end(6.72,3.19,4.53)
         if hand<0:
             w.slab(11.45,11.66,3.19,4.53)

@@ -1863,3 +1863,22 @@ X1526,ladder,No. 1 starboard inspection landing,model · partial escape · landi
 X1526,ladder,No. 1 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold016 G037,2,G,113.9176,7.04,Bunker
 X1527,ladder,Port engine inspection landing,model · inspection connection inferred,0.68,Hold017 E063,1,Hold,139.55,-0.99,ER
 X1527,ladder,Port engine inspection landing,model · inspection connection inferred,0.68,Hold017 E063,2,E,139.55,-2.05,E
+X1528,door,E Deck · Forward service return,model · service space inferred,0.885,E011 E087,1,E,18.1,-4.4846,E
+X1529,door,E Deck · Linen by first casing,model · service space inferred,0.885,E011 E053,1,E,32,-4.4846,E
+X1530,door,E Deck · Second casing service,model · service space inferred,0.885,E011 E056,1,E,70.6,-4.4846,E
+X1531,door,E Deck · Third casing service,model · service space inferred,0.885,E011 E058,1,E,104.6,-4.4846,E
+X1532,door,E Deck · Forward engine access,model · service space inferred,0.885,E012 E061,1,E,123.8,-4.4846,E
+X1533,door,E Deck · After linen room,model · service space inferred,0.885,E070 E071,1,E,170,-4.86,E
+X1534,door,E Deck · Port stern accommodation,model · service space inferred,0.885,E079 E080,1,E,201.56,-6.7,E
+X1535,ladder,Forepeak E,model · inferred peak access,0.68,E001 C001,1,E,-27.58,-1.22,E
+X1535,ladder,Forepeak E,model · inferred peak access,0.68,E001 C001,2,C,-27.58,-0.21,L
+X1536,ladder,Forepeak F,model · inferred peak access,0.68,F001 E001,1,F,-26,-1.22,f
+X1536,ladder,Forepeak F,model · inferred peak access,0.68,F001 E001,2,E,-26,-0.21,E
+X1537,ladder,Forepeak G,model · inferred peak access,0.68,G001 F001,1,G,-24.42,-1.22,g
+X1537,ladder,Forepeak G,model · inferred peak access,0.68,G001 F001,2,F,-24.42,-0.21,f
+X1538,ladder,Afterpeak E,model · inferred peak access,0.68,E086 C075,1,E,216.6,0.49,N
+X1538,ladder,Afterpeak E,model · inferred peak access,0.68,E086 C075,2,C,216.6,-0.55,C
+X1539,ladder,Afterpeak F,model · inferred peak access,0.68,F074 E085,1,F,215.04,0.49,h
+X1539,ladder,Afterpeak F,model · inferred peak access,0.68,F074 E085,2,E,215.04,-0.55,N
+X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,1,G,213.48,0.49,i
+X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,2,F,213.48,-0.55,h

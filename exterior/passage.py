@@ -116,6 +116,10 @@ def passage(q,routes,area,solid,box,face):
             from lower36 import e_openings
             outside=R if bank else L
             gaps[outside].extend(e_openings(outside,a,b))
+            from service52 import BAYS as service
+            for _,hand,_,_,_,r,s,out in service:
+                X=outside if out else inside
+                if abs(X-hand*r)<.001 and a<s<b:gaps[X].append((s-.46,s+.46))
             for X,holes in gaps.items():
                 holes.sort()
                 start=a

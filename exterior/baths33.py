@@ -47,7 +47,7 @@ def build(q,nav,area,solid,box):
     wall(edge,u,v,along=True)
     edge=outer
     wall(edge,v,73.3828,along=True)
-    wall(5.48,u,v,along=True)
+    wall(5.48,u,54.47,along=True);wall(5.48,55.96,v,along=True)
     wall(u,5.48,edge)
     wall(v,1.55,edge,[(5.98,.88,'Swimming bath')])
     wall(1.55,v,s-w/2,along=True)

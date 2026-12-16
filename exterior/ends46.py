@@ -71,8 +71,11 @@ def build(q,p,nav,batches,deck,box,width):
             nav['areas'].append([k,a,t,-w+.29,w-.29])
             # An odd count keeps the centreline off longitudinal mesh seams.
             n=2*int(w/3)+1
-            for i in range(n):
-                box('shell','deck',(2*i+1-n)*w/n,(a+t)/2,q.levels[k]-.11,2*w/n,t-a,.11)
+            from peaks52 import ENDS,panels
+            x,_,stations,*_=ENDS[k]
+            for u,v,l,r in panels(a,t,-w,w,x,stations[0]):
+                for i in range(n):
+                    box('shell','deck',l+(i+.5)*(r-l)/n,(u+v)/2,q.levels[k]-.11,(r-l)/n,v-u,.11)
             for hand in (-1,1):
                 box('shell','chalk',hand*w,(a+t)/2,q.levels[k],.06,t-a,2.7)
                 if last is not None:

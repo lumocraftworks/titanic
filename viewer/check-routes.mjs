@@ -365,7 +365,18 @@ for(const sign of [-1,1]){
  roundTrip([[.45,121,'ER'],[.45,139.6,'ER'],[nav.plantGates[6][1],139.6,'ER'],[nav.plantGates[6][1],142.6,'ER'],
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])
 }
-for(const path of nav.plantWalks)roundTrip(path)
+for(const path of nav.plantWalks.concat(nav.paths52))roundTrip(path)
+for(const [name,k,h,x,s,u] of nav.lifts52){
+ const foot={x,y:-s,level:k},head={x:u,y:-s,level:h}
+ assert.deepEqual(ladder(foot),head)
+ assert.deepEqual(ladder(head),foot)
+ const a=floor(x,-s,k),b=floor(u,-s,h)
+ for(let i=0;i<=160;i++){
+   envelope(x,s,a+(b-a)*i/160,name)
+   envelope(x+(u-x)*i/160,s,b,name)
+ }
+ if(traces.length)traces.push([[x,s,k],[u,s,h]])
+}
 {
  const [x,u,s]=nav.escape51
  const foot={x,y:-s,level:'ER'},head={x:u,y:-s,level:'E'}
@@ -450,6 +461,8 @@ roundTrip([[4.23,5.93,'g'],[-4.22,5.93,'g']])
 roundTrip([[6,13.21,'f'],[6,18.65,'g']])
 roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.
+// Link the port fan gangway back through the forward dining aisle.
+roundTrip([[-6.91,79.88,"m"],[-6.91,91.905,"m"]])
 roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
 // Trace the turn from each forecastle stair across the full crew approach.
 // Without the overlap a decimetre rounding tie can isolate the entire mess circuit.

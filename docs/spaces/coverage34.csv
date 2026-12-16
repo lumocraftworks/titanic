@@ -208,7 +208,7 @@ B046,B,Stores hatches and well approach · starboard,sampled,B,10.8,182.641
 B047,B,Second-class after entrance,sampled,B,1.85,183.076
 B048,B,Poop deck and warping machinery,sampled,P,6.85,199.172
 B049,B,Stern capstans and rail,sampled,P,4.35,222.65
-C001,C,Forepeak stores,sampled,L,1.28,-27.035
+C001,C,Forepeak stores,sampled,L,1.28,-27.945
 C002,C,Chain handling and forepeak return,sampled,L,0,-18.748
 C003,C,Seamen’s mess,sampled,L,-4.546,-11.42
 C004,C,Crew galley,sampled,L,-5.1,-8.214
@@ -257,7 +257,7 @@ C071,C,Third-class general room,sampled,C,6.7,206.565
 C072,C,Third-class smoke room aft,sampled,C,-3.51,206.916
 C073,C,Third-class bar,sampled,C,-8.549,202.13
 C074,C,Third-class general room aft,sampled,C,3.51,206.916
-C075,C,Steam steering and capstan machinery,sampled,C,0.66,214.729
+C075,C,Steam steering and capstan machinery,sampled,C,-0.55,215.78
 D001,D,Forepeak store,unconfirmed,,,
 D002,D,Firemen’s watch quarters · port,sampled,U,-3.36,-11.905
 D003,D,Firemen’s watch quarters · starboard,sampled,U,3.36,-11.905
@@ -322,12 +322,12 @@ D061,D,First-class dining saloon aft · port,sampled,d,-5,98.901
 D062,D,First-class dining saloon aft · starboard,sampled,d,5,98.901
 D063,D,No. 3 uptake and fans,void,,,
 D064,D,First-class pantry and serving room · starboard,sampled,d,4.48,107.646
-E001,E,Forepeak stores,unconfirmed,,,
+E001,E,Forepeak stores,sampled,E,-1.22,-27.58
 E002,E,Trimmers’ watch · forward,sampled,E,-2.93,-16.579
 E003,E,Trimmers’ watch · port,sampled,E,-0.215,-11.29
 E004,E,Trimmers’ watch · starboard,sampled,E,0.215,-11.29
 E005,E,Seamen’s quarters,sampled,E,-4.43,4.806
-E006,E,Firemen’s stair and hatch trunk,unconfirmed,,,
+E006,E,Firemen’s stair and hatch trunk,sampled,E,-2.745,-0.32
 E007,E,Crew washrooms and lavatories,sampled,E,5.183,-5.46
 E008,E,Third-class forward lavatories · port,sampled,E,-5.703,10.439
 E009,E,Third-class forward lavatories · starboard,sampled,E,4.43,12.703
@@ -374,16 +374,16 @@ E049,E,Second-class engine-side cabins,sampled,E,9.875,140.08
 E050,E,Second-class turbine-side cabins,sampled,E,9.166,144.55
 E051,E,Second-class turbine-side cabins,sampled,E,10.13,147.012
 E052,E,Second-class turbine-side cabins,sampled,E,7.68,150.52
-E053,E,"Forward service, linen and casing",unconfirmed,,,
+E053,E,"Forward service, linen and casing",sampled,E,-4.255,32.0
 E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,55.645
 E055,E,Forward Grand Staircase and lifts,sampled,e,-4.275,57.1
-E056,E,Baths and second uptake,unconfirmed,,,
+E056,E,Baths and second uptake,sampled,E,-4.309,70.6
 E057,E,Dining stair landing,sampled,z,-4.269,91.905
-E058,E,Third uptake and service,unconfirmed,,,
+E058,E,Third uptake and service,sampled,E,-4.282,104.6
 E059,E,Stewards’ stair foot,sampled,w,-4.268,115.834
 E060,E,Reciprocating engine access,sampled,E,5.997,118.72
-E061,E,Reciprocating engine access,unconfirmed,,,
-E062,E,Reciprocating engine access,unconfirmed,,,
+E061,E,Reciprocating engine access,sampled,E,-3.342,123.589
+E062,E,Reciprocating engine access,sampled,E,-3.342,124.071
 E063,E,Reciprocating engine access,sampled,E,-2.05,139.55
 E064,E,Turbine access and sanitary rooms,sampled,E,-7.093,142.58
 E065,E,Turbine access and sanitary rooms,sampled,E,-4.306,147.98
@@ -397,18 +397,18 @@ E072,E,Starboard stair approach,sampled,E,6.014,181.42
 E073,E,Starboard passenger alley aft,sampled,E,6.85,165.309
 E074,E,Third-class after cabins · starboard,sampled,E,7.76,166.575
 E075,E,Third-class after cabins · starboard,sampled,N,4.27,198.767
-E076,E,"Linen, sanitary rooms and hatch trunk",unconfirmed,,,
+E076,E,"Linen, sanitary rooms and hatch trunk",sampled,E,-2.754,170.0
 E077,E,After second-class stair lobby,sampled,k,2.778,181.42
 E078,E,"Hatch trunks, ladders and stores",sampled,p,-1.85,184.703
-E079,E,Third-class stern accommodation · port,unconfirmed,,,
+E079,E,Third-class stern accommodation · port,sampled,E,-6.898,201.56
 E080,E,Working passage end,sampled,E,-5.78,199.152
 E081,E,After landing approach,sampled,E,-4.604,203.04
 E082,E,Third-class stern accommodation · port,sampled,N,-3.9,205.1
 E083,E,Third-class stern accommodation · starboard,sampled,N,3.9,205.1
 E084,E,After third-class landing,sampled,N,-3.534,203.04
-E085,E,After lavatories,sampled,N,-3.08,209.523
-E086,E,Afterpeak stores,unconfirmed,,,
-F001,F,Forepeak stores,unconfirmed,,,
+E085,E,After lavatories,sampled,N,-0.55,215.82
+E086,E,Afterpeak stores,sampled,N,0.49,216.6
+F001,F,Forepeak stores,sampled,f,-1.22,-26
 F002,F,Firemen’s third watch,sampled,f,0,-11.29
 F003,F,Longitudinal alley · port,sampled,f,-4.43,6.422
 F004,F,Longitudinal alley · starboard,sampled,f,4.785,-5.46
@@ -422,7 +422,7 @@ F011,F,Longitudinal alley · port,sampled,f,-4.43,23.1
 F012,F,Longitudinal alley · starboard,sampled,f,3.811,23.57
 F013,F,Third-class permanent rooms · port,sampled,f,-5.185,24.92
 F014,F,Third-class permanent rooms · starboard,sampled,f,5.185,24.92
-F015,F,Hatches and third-class stair landing,unconfirmed,,,
+F015,F,Hatches and third-class stair landing,sampled,f,-3.494,6.29
 F016,F,Squash court upper airspace,void,,,
 F017,F,Racquets gallery,sampled,Gallery,2.862,20.32
 F018,F,Racquets stair,sampled,Gallery,1.43,21.45
@@ -430,7 +430,7 @@ F019,F,No. 6 boiler casing,void,,,
 F020,F,Main linen room,sampled,f,-6.179,43.085
 F021,F,Linen service and mending,sampled,f,-5.155,39.58
 F022,F,No. 5 boiler casing,void,,,
-F023,F,Bath service strip,unconfirmed,,,
+F023,F,Bath service strip,sampled,Bath,5.252,54.89
 F024,F,Swimming bath changing cubicles,sampled,Bath,6.619,39.685
 F025,F,Swimming bath · basin,unconfirmed,,,
 F026,F,Poolside walk,sampled,Bath,7.48,50.05
@@ -446,9 +446,9 @@ F035,F,Turkish cooling room,sampled,Bath,7.36,61.2
 F036,F,Massage and shampoo room,sampled,Bath,10.98,58.579
 F037,F,Temperate room,sampled,Bath,9.3,67.416
 F038,F,Hot room,sampled,Bath,9.3,70.758
-F039,F,Dining forward service and fans · port,unconfirmed,,,
-F040,F,Dining forward service and fans · starboard,unconfirmed,,,
-F041,F,Uptake and dining access 73.3828,unconfirmed,,,
+F039,F,Dining forward service and fans · port,sampled,m,-6.91,79.024
+F040,F,Dining forward service and fans · starboard,sampled,m,6.91,79.024
+F041,F,Uptake and dining access 73.3828,sampled,m,-3.229,77.66
 F042,F,Third-class forward dining saloon · port,sampled,m,-3.592,91.905
 F043,F,Third-class forward dining saloon · starboard,sampled,m,3.569,91.905
 F044,F,Uptake and dining access 79.26,sampled,m,0.762,92.873
@@ -481,15 +481,15 @@ F070,F,Longitudinal alley · starboard,sampled,h,3.149,207.7
 F071,F,Third-class stern rooms · port,sampled,h,-4.423,195.26
 F072,F,Third-class stern rooms · starboard,sampled,h,4.423,195.26
 F073,F,Landing and sanitary spaces 194.1,sampled,h,-0.637,206.841
-F074,F,Afterpeak stores,unconfirmed,,,
-G001,G,Forepeak store and chain space,unconfirmed,,,
+F074,F,Afterpeak stores,sampled,h,0.49,215.04
+G001,G,Forepeak store and chain space,sampled,g,-1.22,-24.42
 G002,G,Leading firemen · port,sampled,g,-0.215,-11.29
 G003,G,Greasers · starboard,sampled,g,0.215,-11.29
 G004,G,Third-class enclosed cabins,sampled,g,-3.221,5.93
 G005,G,No. 2 hatch trunk,sampled,g,2.826,5.93
 G006,G,Third-class accommodation · berth divisions uncertain,sampled,g,5.183,-4.758
 G007,G,First-class baggage · port,sampled,g,-3.91,7.41
-G008,G,Bunker hatch and mail trunk,unconfirmed,,,
+G008,G,Bunker hatch and mail trunk,sampled,g,-2.832,7.09
 G009,G,First-class baggage · starboard,sampled,g,3.91,7.41
 G010,G,Squash racquets court,sampled,Racquet,-2.48,20.48
 G011,G,Third-class rooms by court,sampled,g,-5.703,13.68
@@ -504,9 +504,9 @@ G019,G,Port wing bunker 5,sampled,Bunker,-7.04,43.509
 G020,G,Boiler casing 5,void,,,
 G021,G,Swimming bath tank below F,void,,,
 G022,G,No. 5 inboard bunker,sampled,Bunker,7.04,43.509
-G023,G,No. 5 forward coal pocket,unconfirmed,,,
-G024,G,No. 5 after coal pocket,unconfirmed,,,
-G025,G,Pool tank inspection clearance,unconfirmed,,,
+G023,G,No. 5 forward coal pocket,sampled,Bunker,8.15,40.09
+G024,G,No. 5 after coal pocket,sampled,Bunker,8.195,51.84
+G025,G,Pool tank inspection clearance,sampled,Bunker,12.77,50.067
 G026,G,Port wing bunker 4,sampled,Bunker,-7.04,60.882
 G027,G,Boiler casing 4,void,,,
 G028,G,Starboard wing bunker 4,sampled,Bunker,7.04,60.882
@@ -549,7 +549,7 @@ G064,G,Longitudinal alley · starboard,sampled,i,3.149,207.7
 G065,G,After third-class rooms · port,sampled,i,-4.428,195.26
 G066,G,After third-class rooms · starboard,sampled,i,4.428,195.26
 G067,G,After landing and hatch access,sampled,i,-0.637,206.841
-G068,G,Afterpeak stores,unconfirmed,,,
+G068,G,Afterpeak stores,sampled,i,0.49,213.48
 Hold001,Hold,Forepeak trimming tank,unconfirmed,,,
 Hold002,Hold,No. 1 cargo hold,unconfirmed,,,
 Hold003,Hold,No. 2 cargo hold,sampled,Cargo,-1.63,-8.3
@@ -608,7 +608,7 @@ F076,F,Swimming bath showers,sampled,Bath,5.98,55.764
 F077,F,Steam room,sampled,Bath,11.398,71.89
 D065,D,Forward fan room return,unconfirmed,,,
 D066,D,Racquets stair head,sampled,d,3.98,19.997
-E087,E,Forward service return,unconfirmed,,,
+E087,E,Forward service return,sampled,E,-4.313,18.1
 E088,E,Racquets return landing,sampled,CourtE,3.98,16.33
 F078,F,Starboard racquets landing,sampled,Gallery,3.98,16.33
 Boat078,Boat,Forward gym compartment,sampled,T,8.304,65.076

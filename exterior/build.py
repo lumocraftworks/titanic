@@ -364,6 +364,8 @@ import cabins40
 cabins40.fit(routes,box,batches,deck_z)
 import mid42
 mid42.build(q,routes,box,batches,deck_z)
+import peaks52
+peaks52.build(q,routes,box,batches,deck_z,face)
 # Retain the published assembly numbers when adding machinery doors.
 routes['leaves']=sorted(doors29.leaves,key=lambda d:2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

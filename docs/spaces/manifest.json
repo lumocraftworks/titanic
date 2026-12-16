@@ -14514,7 +14514,8 @@
    "access": [
     "X206",
     "X291",
-    "X1481"
+    "X1481",
+    "X1535"
    ],
    "grade": "14b · machinery envelope inferred",
    "group": "D038"
@@ -18011,7 +18012,8 @@
    ],
    "access": [
     "X202",
-    "X1482"
+    "X1482",
+    "X1538"
    ],
    "grade": "14b · machinery envelope inferred",
    "group": "D038"
@@ -22890,7 +22892,9 @@
    ],
    "access": [
     "X207",
-    "X208"
+    "X208",
+    "X1535",
+    "X1536"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -23991,7 +23995,11 @@
     "X1159",
     "X1175",
     "X1194",
-    "X1195"
+    "X1195",
+    "X1528",
+    "X1529",
+    "X1530",
+    "X1531"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -24033,7 +24041,8 @@
     "X1192",
     "X1195",
     "X1212",
-    "X1229"
+    "X1229",
+    "X1532"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -27219,7 +27228,8 @@
     "X1087",
     "X1093",
     "X1094",
-    "X1117"
+    "X1117",
+    "X1529"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -27483,7 +27493,8 @@
     "X1090",
     "X1091",
     "X1118",
-    "X1119"
+    "X1119",
+    "X1530"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -27662,7 +27673,8 @@
     "X1111",
     "X1112",
     "X1120",
-    "X1121"
+    "X1121",
+    "X1531"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -27793,7 +27805,8 @@
     "X1123",
     "X1124",
     "X1212",
-    "X1214"
+    "X1214",
+    "X1532"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -28532,7 +28545,8 @@
     "X863",
     "X1089",
     "X1204",
-    "X1205"
+    "X1205",
+    "X1533"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -28700,7 +28714,8 @@
     "X1073",
     "X1089",
     "X1199",
-    "X1233"
+    "X1233",
+    "X1533"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -29367,7 +29382,8 @@
     ]
    ],
    "access": [
-    "X868"
+    "X868",
+    "X1534"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -29418,7 +29434,8 @@
    "access": [
     "X868",
     "X1163",
-    "X1205"
+    "X1205",
+    "X1534"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -29718,7 +29735,8 @@
     ]
    ],
    "access": [
-    "X1074"
+    "X1074",
+    "X1539"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -29768,7 +29786,8 @@
    ],
    "access": [
     "X203",
-    "X204"
+    "X204",
+    "X1538"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -29848,7 +29867,9 @@
    ],
    "access": [
     "X208",
-    "X209"
+    "X209",
+    "X1536",
+    "X1537"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -35937,7 +35958,9 @@
    ],
    "access": [
     "X204",
-    "X205"
+    "X205",
+    "X1539",
+    "X1540"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -36017,7 +36040,8 @@
    ],
    "access": [
     "X209",
-    "X210"
+    "X210",
+    "X1537"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -41310,7 +41334,8 @@
    ],
    "access": [
     "X205",
-    "X289"
+    "X289",
+    "X1540"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -45865,7 +45890,8 @@
     ]
    ],
    "access": [
-    "X1087"
+    "X1087",
+    "X1528"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -90587,6 +90613,289 @@
    "spaces": [
     "Hold017",
     "E063"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · Forward service return",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     18.1,
+     -4.4846,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1528",
+   "spaces": [
+    "E011",
+    "E087"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · Linen by first casing",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     32,
+     -4.4846,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1529",
+   "spaces": [
+    "E011",
+    "E053"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · Second casing service",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     70.6,
+     -4.4846,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1530",
+   "spaces": [
+    "E011",
+    "E056"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · Third casing service",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     104.6,
+     -4.4846,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1531",
+   "spaces": [
+    "E011",
+    "E058"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · Forward engine access",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     123.8,
+     -4.4846,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1532",
+   "spaces": [
+    "E012",
+    "E061"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · After linen room",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     170,
+     -4.86,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1533",
+   "spaces": [
+    "E070",
+    "E071"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "E Deck · Port stern accommodation",
+   "width": 0.885,
+   "points": [
+    [
+     "E",
+     201.56,
+     -6.7,
+     "E"
+    ]
+   ],
+   "grade": "model · service space inferred",
+   "id": "X1534",
+   "spaces": [
+    "E079",
+    "E080"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Forepeak E",
+   "width": 0.68,
+   "points": [
+    [
+     "E",
+     -27.58,
+     -1.22,
+     "E"
+    ],
+    [
+     "C",
+     -27.58,
+     -0.21,
+     "L"
+    ]
+   ],
+   "grade": "model · inferred peak access",
+   "id": "X1535",
+   "spaces": [
+    "E001",
+    "C001"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Forepeak F",
+   "width": 0.68,
+   "points": [
+    [
+     "F",
+     -26,
+     -1.22,
+     "f"
+    ],
+    [
+     "E",
+     -26,
+     -0.21,
+     "E"
+    ]
+   ],
+   "grade": "model · inferred peak access",
+   "id": "X1536",
+   "spaces": [
+    "F001",
+    "E001"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Forepeak G",
+   "width": 0.68,
+   "points": [
+    [
+     "G",
+     -24.42,
+     -1.22,
+     "g"
+    ],
+    [
+     "F",
+     -24.42,
+     -0.21,
+     "f"
+    ]
+   ],
+   "grade": "model · inferred peak access",
+   "id": "X1537",
+   "spaces": [
+    "G001",
+    "F001"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Afterpeak E",
+   "width": 0.68,
+   "points": [
+    [
+     "E",
+     216.6,
+     0.49,
+     "N"
+    ],
+    [
+     "C",
+     216.6,
+     -0.55,
+     "C"
+    ]
+   ],
+   "grade": "model · inferred peak access",
+   "id": "X1538",
+   "spaces": [
+    "E086",
+    "C075"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Afterpeak F",
+   "width": 0.68,
+   "points": [
+    [
+     "F",
+     215.04,
+     0.49,
+     "h"
+    ],
+    [
+     "E",
+     215.04,
+     -0.55,
+     "N"
+    ]
+   ],
+   "grade": "model · inferred peak access",
+   "id": "X1539",
+   "spaces": [
+    "F074",
+    "E085"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Afterpeak G",
+   "width": 0.68,
+   "points": [
+    [
+     "G",
+     213.48,
+     0.49,
+     "i"
+    ],
+    [
+     "F",
+     213.48,
+     -0.55,
+     "h"
+    ]
+   ],
+   "grade": "model · inferred peak access",
+   "id": "X1540",
+   "spaces": [
+    "G068",
+    "F074"
    ]
   }
  ]

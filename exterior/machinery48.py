@@ -134,6 +134,8 @@ def build(q,nav,batches):
         line=b-1.12 if not i else a+1.06
         paths.append([[-7.9,line,'ER'],[lane,line,'ER'],[7.9,line,'ER']])
     ladders(q,nav,batches)
+    from bunker51 import pool_access
+    pool_access(q,nav,batches)
     K,L,M=q.plant['limits']
     path.extend([[OFFSETS[5],121,'ER'],[.45,121,'ER'],[.45,139.6,'ER'],
                  [OFFSETS[6],139.6,'ER'],[OFFSETS[6],142.6,'ER'],[4.08,142.6,'ER'],

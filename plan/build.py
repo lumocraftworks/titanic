@@ -545,6 +545,11 @@ foot,head,station=nav['escape51']
 links.append(dict(kind='ladder',name='Port engine inspection landing',width=.68,
                   points=[['Hold',station,foot,'ER'],['E',station,head,'E']],
                   grade='model · inspection connection inferred'))
+for label,x,t,u,s in nav['services52']:
+    links.append(dict(kind='door',name=label,width=.885,points=[['E',s,u,'E']],grade='model · service space inferred'))
+for label,k,h,x,s,u in nav['lifts52']:
+    d=dict(zip('LEfgCNhi','CEFGCEFG'))
+    links.append(dict(kind='ladder',name=label,width=.68,points=[[d[k],s,x,k],[d[h],s,u,h]],grade='model · inferred peak access'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)
