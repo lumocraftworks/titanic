@@ -12,7 +12,17 @@ def edges(q,face,box,width,deck,batches):
                 x=sign*(width(s)-.074)
                 return x+sign*d,s,q.levels[level]+h
             def panel(a,b,h,H):
-                face('shell','chalk',[p(a,h),p(b,h),p(b,H),p(a,H)])
+                top=-q.levels[level]-dict(q.paint56['edgeDepth'])[start]
+                bottom=top-q.paint56['stripe']
+                face('shell','chalk',[p(a,top),p(b,top),p(b,H),p(a,H)])
+                face('shell','hull',[p(a,h),p(b,h),p(b,bottom),p(a,bottom)])
+                # Preserve the open drains. Turn the yellow line across the
+                # top of the low bulwark, below the white curved returns.
+                v,f=batches.setdefault(('shell','yellow','Sheer'),([],[]))
+                f.append(tuple(range(len(v),len(v)+4))[::sign])
+                for u,k in [(a,bottom),(a,top),(b,top),(b,bottom)]:
+                    x,s,_=p(u,k)
+                    v.append((x,-s,deck(x,s,level)+k))
             # A short curved transition into the raised deck on each end.
             for u,sign_s in [(start,1),(end,-1)]:
                 for i in range(24):

@@ -8,13 +8,14 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {nav,q,sheer} from './walk.js'
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
 const rows=[]
-let wall,skin,upperSkin,portsMesh
+let wall,skin,portsMesh
+const upperSkin=[]
 const add=(group,x,s,z,w,h,status)=>rows.push({group,x,s,z,w,h,status})
 // Weld coincident triangle corners across normal splits before finding components.
 function inspect(o){
  const group=o.userData.name
  if(group==="shell.chalk")wall=o
- if(group==="shell.UpperSide.chalk")upperSkin=o
+ if(["shell.UpperSide.chalk","shell.UpperSide.hull","shell.Sheer.yellow"].includes(group))upperSkin.push(o)
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
  if(!o.isMesh||!/[.](glass|pane)$/.test(group))return
@@ -142,7 +143,7 @@ for(const r of rows.filter(r=>r.group.endsWith('.Salon.Sash.glass'))){
   r.status='A bevel or flat'
  }
 }
-for(const mesh of [skin,upperSkin,portsMesh]){
+for(const mesh of [skin,...upperSkin,portsMesh]){
  mesh.material.side=DoubleSide
  mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
  mesh.raycast=acceleratedRaycast
@@ -152,7 +153,7 @@ for(const r of rows.filter(o=>o.status==='surface')){
  r.probes=0
  for(const [u,v] of [[0,0],[.25,0],[-.25,0],[0,.25],[0,-.25]]){
   const ray=new Raycaster(new Vector3(18*k,r.z+v*r.h,r.s+u*r.w),new Vector3(-k,0,0),0,18)
-  const glass=ray.intersectObject(portsMesh)[0],steel=ray.intersectObjects([skin,upperSkin])[0]
+  const glass=ray.intersectObject(portsMesh)[0],steel=ray.intersectObjects([skin,...upperSkin])[0]
   if(glass&&(!steel||steel.distance>glass.distance))r.probes++
  }
  assert.equal(r.probes,5,'steel at '+r.s)

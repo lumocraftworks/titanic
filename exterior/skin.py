@@ -54,6 +54,12 @@ def intervals(a,b,cuts):
         a=max(a,r)
     if b-a>.002:yield a,b
 
+def paint_top(q,hull,s):
+    for (a,b),(c,d) in zip(q.paint56['edgeDepth'],q.paint56['edgeDepth'][1:]):
+        if s<=c:
+            return -q.camber*(2*hull.curve(s)/q.beam)**2-b-(s-a)*(d-b)/(c-a)
+    raise ValueError(s)
+
 def plating(q,hull,register):
     # Height below local B. Measured near midships with narrowing toward the ends.
     # Use the original loft as the inside course. Only the exposed lip is built.
@@ -105,8 +111,9 @@ def plating(q,hull,register):
                             extent=((d/2+.008)**2-dx**2)**.5
                             cuts.append((z-extent,z+extent))
                     base=hull.sheer(a)
-                    for bot,top in intervals(lo-base,hi-base,cuts+[(-2.91,-2.74)]):
-                        hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'chalk' if bot>=-2.74 else 'hull',
+                    edge=paint_top(q,hull,a+delta)
+                    for bot,top in intervals(lo-base,hi-base,cuts+[(edge-q.paint56['stripe']-.01,edge+.01)]):
+                        hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'chalk' if bot>=edge else 'hull',
                                [butt((base+bot-lo+(top-bot)*i/4)/(hi-lo)) for i in range(5)],zone(a))
 
 def openings(skin,register,q):
@@ -135,7 +142,11 @@ def openings(skin,register,q):
                 skin.strip(side,'DoorPin','iron',[[(s-w/2+.027*cos(j*tau/10),v+i,.079+.027*sin(j*tau/10))
                            for i in [-.069,.069]] for j in range(11)],sec)
             panel(kind,'port',s,y,w,h,.032,False)
-            panel(kind,'chalk' if z>-2.74 else 'hull',s,y,w-.065,h-.065,.044,False)
+            edge=skin.sheer(s)+paint_top(q,skin,s)
+            low=edge-q.paint56['stripe']
+            bottom,top=y-(h-.065)/2,y+(h-.065)/2
+            for m,l,r in [('hull',bottom,min(low,top)),('yellow',max(bottom,low),min(edge,top)),('chalk',max(bottom,edge),top)]:
+                if r>l:panel(kind,m,s,(l+r)/2,w-.065,r-l,.044,False)
             for sign in [-1,1]:
                 panel(kind,'iron',s+sign*(w/2-.018),y,.034,h,.055)
                 panel(kind,'iron',s,y+sign*(h/2-.018),w,.034,.055)

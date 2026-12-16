@@ -4,7 +4,7 @@ import {Scene,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {assets} from './sections.js'
 import {stream} from './stream.js'
-import {clear} from './walk.js'
+import {clear,q,sheer} from './walk.js'
 
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
 const bytes=readFileSync('dist/form/shell.glb')
@@ -110,17 +110,37 @@ assert(released&&saloonReleased)
 delete globalThis.window
 console.log('Checked shell light and door counts by side, lettering, bridge clearance, fastener visibility and eviction')
 
-// Both ends have a full white C strake. The stripe continues below both wells.
-for(const sign of [-1,1]){
- for(const [name,depth,stations] of [['UpperSide.chalk',2.7432,[-25,213]],['Sheer.yellow',.085,[-25,5,95,189,213]]]){
-  const o=surfaces.get('shell.'+name),p=o.geometry.attributes.position
-  for(const s of stations){
-   const points=[]
-   for(let i=0;i<p.count;i++){
-    const v=new Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld)
-    if(v.x*sign>0&&Math.abs(v.z-s)<3)points.push(v)
-   }
-   assert(points.some(v=>points.some(w=>v.z===w.z&&Math.abs(v.y-w.y-depth)<.001)),name+' at '+s)
-  }
- }
+// Measure the exported faces in ship coordinates, independent of camera angle.
+function vertices(name){
+ const o=surfaces.get('shell.'+name),p=o.geometry.attributes.position
+ return Array.from({length:p.count},(_,i)=>new Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld))
 }
+const stripe=vertices('Sheer.yellow'),bow=vertices('Name.yellow'),aft=vertices('Registry.yellow')
+const edge=v=>sheer(v.z)-q.camber*(2*v.x/q.beam)**2
+function near(a,b,t=.001){assert(Math.abs(a-b)<t,`${a} differs from ${b}`)}
+function ink(points,depth,centre,height){
+ const values=points.map(depth)
+ near(Math.min(...values),centre-height/2)
+ near(Math.max(...values),centre+height/2)
+}
+for(const sign of [-1,1]){
+ // From cap to the lower paint boundary on the port profile, in metres.
+ for(const [s,drop] of [[-23.21,1.778],[213,1.78],[221.4,1.57],[230.9622,1.30]]){
+  const points=stripe.filter(v=>v.x*sign>=0&&Math.abs(v.z-s)<.0001)
+  const depths=points.map(v=>edge(v)+.1905-v.y)
+  near(Math.max(...depths),drop,.015)
+  near(Math.max(...depths)-Math.min(...depths),.127)
+ }
+ for(const s of [5,95,189]){
+  const points=stripe.filter(v=>v.x*sign>0&&Math.abs(v.z-s)<3)
+  assert(points.some(v=>points.some(w=>v.z===w.z&&Math.abs(v.y-w.y-.127)<.001)))
+ }
+ const name=bow.filter(v=>v.x*sign>0)
+ near((Math.min(...name.map(v=>v.z))+Math.max(...name.map(v=>v.z)))/2,-23.21,.05)
+ ink(name,v=>sheer(v.z)-v.y,2.07,18*.0254)
+}
+// Counter faces sit 12 mm clear of the last chord.
+const drop=v=>sheer(v.z-.012)-q.camber*(2*v.x/q.beam)**2-.98-(230.9622-v.z+.012)*.12/4.9622-v.y
+ink(aft.filter(v=>drop(v)<1.2),drop,.55,18*.0254)
+ink(aft.filter(v=>drop(v)>1.2),drop,1.96,12*.0254)
+console.log('Checked sheer stripe, bow registration and both counter inscriptions')

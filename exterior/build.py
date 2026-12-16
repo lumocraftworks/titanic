@@ -139,24 +139,40 @@ import lights27
 register=json.loads((root/'exterior/openings.json').read_text())
 lights=lights27.apertures(q,register,sheer)
 skin.cabins={(o['hand'],o['s']) for o in lights}
-cuts=sorted({o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+paint=q.paint56
+cuts=sorted({s for s,_ in paint['edgeDepth']}|{o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
     for sign in (-1,1):
+        # Paint and deck cuts have separate datums. The stripe follows the
+        # elevation through the white strake, crossing neither deck nor sill.
         def side(u):
             z=upper(u)
             base=side_seam(sheer(u))
-            high=z+q.levels['C']
-            assert base<high-.085
-            return [(sign*curve(u),u,k) for k in (base,max(base,high-.085),high)]
-        a,b=side(s),side(t)
-        # Close small steps at the breaks and keep empty well decks unobstructed.
-        absolute('hull',[a[0],a[1],b[1],b[0]][::sign])
-        absolute('yellow',[a[1],a[2],b[2],b[1]][::sign],part='Sheer')
+            low=z+q.levels['C']
+            assert base<low
+            return [(sign*curve(u),u,k) for k in (base,low,z)]
+        left,right=side(s),side(t)
+        absolute('hull',[left[0],left[1],right[1],right[0]][::sign])
+        a,b=left[1:],right[1:]
         def upper_side(points):
-            absolute('chalk',points[::sign],part='UpperSide')
-        a,b=[(row[2],(*row[2][:2],upper(row[2][1]))) for row in (a,b)]
+            # Split each remaining rectangle above or below an aperture.
+            # The isolated low ports at the well ends lie below the stripe.
+            l,h,H,L=points
+            y,Y=[upper(u)-interp(paint['edgeDepth'],u) for u in (s,t)]
+            w=paint['stripe']
+            if h[2]<=y-w and H[2]<=Y-w:
+                absolute('hull',points[::sign],part='UpperSide')
+            elif l[2]>=y and L[2]>=Y:
+                absolute('chalk',points[::sign],part='UpperSide')
+            else:
+                assert l[2]<y-w<y<h[2] and L[2]<Y-w<Y<H[2], (s,t,points,y,Y)
+                p0,p1=(*l[:2],y-w),(*l[:2],y)
+                r0,r1=(*L[:2],Y-w),(*L[:2],Y)
+                absolute('hull',[l,p0,r0,L][::sign],part='UpperSide')
+                absolute('yellow',[p0,p1,r1,r0][::sign],part='Sheer')
+                absolute('chalk',[p1,h,H,r1][::sign],part='UpperSide')
         light=next((o for o in lights if o['hand']==sign and abs((s+t)/2-o['s'])<o['w']),None)
         if light:
             def tip(row,k):return (*row[0][:2],light['z']+k*light['h'])
@@ -170,7 +186,7 @@ for s,t in zip(cuts,cuts[1:]):
         elif not wellface:upper_side([a[0],a[1],b[1],b[0]])
         if s>=15.24 or t<=0:
             if not wellface and (t<=0 or s>=198.96):
-                lip=.1905
+                lip=paint['lip']
                 # Return the white edge over the deck, including at the
                 # fine ends. Keep its depth independent of the buff band.
                 def cap(row,inset):
@@ -235,7 +251,7 @@ openings(skin,register,q)
 plating(q,skin,register)
 fasteners(q,skin,register)
 from names import lettering
-lettering(skin)
+lettering(skin,paint,cuts,upper)
 from edges import edges as deck_edges
 deck_edges(q,face,box,width,deck_z,batches)
 from joinery import joinery
