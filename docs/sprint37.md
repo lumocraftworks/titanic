@@ -23,3 +23,9 @@ X148 and X180 at 22.1764 and 24.9196 use the existing transverse bunker reservat
 **Working passage.** Extended the after mess return from 149.29 to 150.91 and the turbine-side room end from 146.72 to 148.05 in the outboard strips. Walks now extend into E039, E048 and E051 instead of stopping at the centres of the grouped rooms. These are inferred fits to the turns in the registered passage.
 
 The revised export passed 2,572 directed mesh routes, including 121,042 floor and headroom checks and 968,336 body probes. The 2,058 lower traversals exercise open thresholds at 1×, 3× and 6×. E–G reservations awaiting review fell from 75 to 58. See the [current register](spaces/gaps36.csv). The survey measures positions within plan rectangles. It cannot establish the historical purpose of an opening or general passenger access.
+
+## Walking routes in the atlas
+
+Use Viewpoints while standing aboard. The plan link puts the position and yaw into the fragment of the URL. The blue arrow is a snapshot. No camera coordinates are sent to a feedback endpoint. A viewer start must be within 1.25 m of a sample on the same walking level and in the same reservation. The short gap to that sample is not route-tested.
+
+Run `python3 plan/paths37.py` after the route survey. This joins consecutive trace samples, merging only common decimetre cells on the same walking level. It retains branches and deck changes and reduces straight runs. The atlas searches this graph between sampled positions in two broad areas. It shows one path and its sequence of decks. It does not optimize travel time or model access rights. Intervening stair levels appear as transfers. Routes that depend on unsampled links or the separate C Deck grid may be absent. Selecting a fitted ID targets its parent area. Test with `node viewer/test-atlas.mjs` after building.

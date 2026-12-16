@@ -354,6 +354,15 @@ async function init(){
  const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
    CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',
    o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
+ // Keep the inspection pose in the URL fragment, local to the atlas tab.
+ $('views').addEventListener('click',()=>{
+   const {level,x,y}=pos
+   const deck=level==='W'?(y>0?'B':'C'):decks[level]||level
+   const pose=new URLSearchParams({deck,level,x:x.toFixed(3),s:(-y).toFixed(3),yaw:yaw.toFixed(4)})
+   const onFloor=!overview&&!climb&&typeof level==='string'
+   $('planLink').href='Plan.html'+(onFloor?'#?'+pose:'')
+   $('planLink').textContent=onFloor?'My position & walking routes ↗':'Explore deck plans & walking routes ↗'
+ })
  const activeCamera=()=>overview&&profile?parallel:camera
  comments(()=>{
    keys.clear();touch.reset();drag=null

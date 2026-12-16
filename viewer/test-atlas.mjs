@@ -53,6 +53,30 @@ try{
    await page.uncheck('#dots')
    assert.equal(await page.locator('circle').count(),0)
    assert.deepEqual(errors,[])
+   const atlas=page.url().split('#')[0]
+   await page.goto(atlas+'#?deck=E&level=E&x=-10.28&s=158.64&yaw=3.1416')
+   await page.reload()
+   await page.waitForSelector('#you',{timeout:3000})
+   assert.equal(await page.inputValue('#deck'),'E')
+   async function select(id){
+     await page.fill('#search',id)
+     await page.locator('#list button').first().click()
+     await page.click('#findRoute')
+   }
+   await select('G047')
+   assert.deepEqual(await page.locator('#stops button').allTextContents(),['E Deck','F Deck','G Deck'])
+   assert(await page.locator('.walk37').count()>0)
+   await page.locator('#stops button').nth(1).click()
+   assert.equal(await page.inputValue('#deck'),'F')
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await select('G002')
+   assert.match(await page.innerText('#routeStatus'),/No continuous/)
+   await page.click('#setStart')
+   await select('Tunnel001')
+   assert.deepEqual(await page.locator('#stops button').allTextContents(),['G Deck','Tunnel'])
+   await page.click('#resetRoute')
+   assert.equal(await page.locator('.walk37').count(),0)
+   assert.deepEqual(errors,[])
    console.log(width,'passed')
  }
 }finally{await browser.close()}

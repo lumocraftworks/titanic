@@ -63,4 +63,5 @@ for(const link of atlas.links){
 }
 if(marker!==markers.length||survey.length!==atlas.spaces.length)throw Error('Stale access audit')
 const data=JSON.stringify(atlas).replaceAll('<','\\u003c')
-fs.writeFileSync('dist/form/Plan.html',read('viewer/atlas.html').replace('/*data*/',()=>data))
+fs.writeFileSync('dist/form/Plan.html',read('viewer/atlas.html').replace('/*data*/',()=>data)
+ .replace('/*route*/',()=>read('viewer/atlas-route.js').replace('/*graph*/[]',()=>read('docs/spaces/paths37.json').trim())))
