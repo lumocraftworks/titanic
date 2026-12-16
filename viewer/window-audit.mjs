@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {Box3,Vector3,Raycaster,DoubleSide} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {q,sheer} from './walk.js'
+import {nav,q,sheer} from './walk.js'
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
 const rows=[]
 let wall,skin,portsMesh
@@ -184,6 +184,7 @@ const families=[
  [/Galley[.]Suction/,'sprint24','disputed galley light'],
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
  [/Gym/,'sprint31','gymnasium'],
+ [/GrandEntry/,'sprint35','paired entrance · light face'],
  [/GrandEntrance/,'sprint18','entrance or gym'],
  [/Second[.]PictureWindow/,'sprint23','second class sash'],
  [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint30','suite joinery'],
@@ -195,7 +196,12 @@ const families=[
 ]
 assert.equal(rows.filter(o=>o.group==='shell.SuiteLight.pane'&&o.probes===4).length,14)
 assert.equal(rows.filter(o=>o.group==='shell.Officers.pane'&&o.probes===4).length,19)
-assert.equal(tally.component,304)
+// Four new leaves, with a separately modeled inner and outer glass face.
+const gateFaces=rows.filter(r=>r.group==='shell.GrandEntry.glass')
+assert.equal(gateFaces.length,8)
+for(const d of nav.leaves.filter(d=>d.family==='GrandEntry'))
+ assert.equal(gateFaces.filter(r=>Math.hypot(d.s-r.s,d.x-r.x)<.25).length,2)
+assert.equal(tally.component,304+gateFaces.length)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

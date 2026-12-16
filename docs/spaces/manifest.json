@@ -22122,53 +22122,47 @@
    "name": "Third-class after stair hall",
    "kind": "R",
    "box": [
-    198.96,
+    201.24,
     209.32,
     -4.4,
     4.4
    ],
    "strip": [
     [
-     198.96,
+     201.24,
      -4.4,
      4.4,
-     -6.9393
+     -6.9011
     ],
     [
-     200.44,
+     202.5867,
      -4.4,
      4.4,
-     -6.9145
+     -6.8784
     ],
     [
-     201.92,
+     203.9333,
      -4.4,
      4.4,
-     -6.8896
+     -6.8557
     ],
     [
-     203.4,
+     205.28,
      -4.4,
      4.4,
-     -6.8647
+     -6.833
     ],
     [
-     204.88,
+     206.6267,
      -4.4,
      4.4,
-     -6.8398
+     -6.8104
     ],
     [
-     206.36,
+     207.9733,
      -4.4,
      4.4,
-     -6.8148
-    ],
-    [
-     207.84,
-     -4.4,
-     4.4,
-     -6.7899
+     -6.7877
     ],
     [
      209.32,
@@ -22188,7 +22182,11 @@
     "X023",
     "X1064",
     "X1065",
-    "X1235"
+    "X1235",
+    "X1250",
+    "X1251",
+    "X1252",
+    "X1253"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -57911,6 +57909,154 @@
    ],
    "grade": "Exhibit 14 B · fit inferred",
    "group": "D038"
+  },
+  {
+   "id": "D067",
+   "deck": "D",
+   "name": "After compartment · port · use unknown",
+   "kind": "S",
+   "box": [
+    198.96,
+    201.24,
+    -2.74,
+    0
+   ],
+   "strip": [
+    [
+     198.96,
+     -2.74,
+     0,
+     -6.9393
+    ],
+    [
+     200.1,
+     -2.74,
+     0,
+     -6.9203
+    ],
+    [
+     201.24,
+     -2.74,
+     0,
+     -6.9011
+    ]
+   ],
+   "access": [
+    "X1250"
+   ],
+   "grade": "comparative D plan · use uncertain",
+   "group": "D038"
+  },
+  {
+   "id": "D068",
+   "deck": "D",
+   "name": "After stair side return · port",
+   "kind": "R",
+   "box": [
+    198.96,
+    201.24,
+    -4.4,
+    -2.74
+   ],
+   "strip": [
+    [
+     198.96,
+     -4.4,
+     -2.74,
+     -6.9393
+    ],
+    [
+     200.1,
+     -4.4,
+     -2.74,
+     -6.9203
+    ],
+    [
+     201.24,
+     -4.4,
+     -2.74,
+     -6.9011
+    ]
+   ],
+   "access": [
+    "X1251"
+   ],
+   "grade": "comparative D plan · extent inferred",
+   "group": "D038"
+  },
+  {
+   "id": "D069",
+   "deck": "D",
+   "name": "After compartment · starboard · use unknown",
+   "kind": "S",
+   "box": [
+    198.96,
+    201.24,
+    0,
+    2.74
+   ],
+   "strip": [
+    [
+     198.96,
+     0,
+     2.74,
+     -6.9393
+    ],
+    [
+     200.1,
+     0,
+     2.74,
+     -6.9203
+    ],
+    [
+     201.24,
+     0,
+     2.74,
+     -6.9011
+    ]
+   ],
+   "access": [
+    "X1252"
+   ],
+   "grade": "comparative D plan · use uncertain",
+   "group": "D038"
+  },
+  {
+   "id": "D070",
+   "deck": "D",
+   "name": "After stair side return · starboard",
+   "kind": "R",
+   "box": [
+    198.96,
+    201.24,
+    2.74,
+    4.4
+   ],
+   "strip": [
+    [
+     198.96,
+     2.74,
+     4.4,
+     -6.9393
+    ],
+    [
+     200.1,
+     2.74,
+     4.4,
+     -6.9203
+    ],
+    [
+     201.24,
+     2.74,
+     4.4,
+     -6.9011
+    ]
+   ],
+   "access": [
+    "X1253"
+   ],
+   "grade": "comparative D plan · extent inferred",
+   "group": "D038"
   }
  ],
  "links": [
@@ -79222,7 +79368,7 @@
    "points": [
     [
      "D",
-     204.14,
+     205.28,
      -4.4
     ]
    ],
@@ -79241,7 +79387,7 @@
    "points": [
     [
      "D",
-     204.14,
+     205.28,
      4.4
     ]
    ],
@@ -82745,6 +82891,82 @@
    "spaces": [
     "Hold017"
    ]
+  },
+  {
+   "id": "X1250",
+   "kind": "threshold",
+   "name": "After stair threshold",
+   "points": [
+    [
+     "D",
+     201.24,
+     -1.98
+    ]
+   ],
+   "grade": "model · D plan · extent inferred",
+   "width": 0.9,
+   "spaces": [
+    "D057",
+    "D067"
+   ],
+   "face": "f"
+  },
+  {
+   "id": "X1251",
+   "kind": "open edge",
+   "name": "After stair open edge",
+   "points": [
+    [
+     "D",
+     201.24,
+     -3.5700000000000003
+    ]
+   ],
+   "grade": "model · D plan · extent inferred",
+   "width": 1.6600000000000001,
+   "spaces": [
+    "D057",
+    "D068"
+   ],
+   "face": "f"
+  },
+  {
+   "id": "X1252",
+   "kind": "threshold",
+   "name": "After stair threshold",
+   "points": [
+    [
+     "D",
+     201.24,
+     1.98
+    ]
+   ],
+   "grade": "model · D plan · extent inferred",
+   "width": 0.9,
+   "spaces": [
+    "D057",
+    "D069"
+   ],
+   "face": "f"
+  },
+  {
+   "id": "X1253",
+   "kind": "open edge",
+   "name": "After stair open edge",
+   "points": [
+    [
+     "D",
+     201.24,
+     3.5700000000000003
+    ]
+   ],
+   "grade": "model · D plan · extent inferred",
+   "width": 1.6600000000000001,
+   "spaces": [
+    "D057",
+    "D070"
+   ],
+   "face": "f"
   }
  ]
 }

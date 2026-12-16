@@ -30,6 +30,24 @@ for(const hand of [-1,1]){
  system.advance(1)
  assert(!clear(hand*7.65,-58.23,'T'))
 }
+const after=system.leaves.filter(d=>d.family==='AfterAccess')
+assert.equal(after.length,2)
+for(const d of after){
+ assert(!clear(d.x,-d.s,'V'))
+ for(const dir of [-1,1]){
+   const eye={x:d.x,z:d.s-dir*.56,y:d.z+1.55}
+   assert.equal(system.target(eye,{x:0,z:dir},'V'),d)
+ }
+ system.set(d,true)
+ system.advance(1)
+ for(const dir of [-1,1])for(const speed of [1,3,6]){
+   const pos={level:'V',x:d.x,y:-d.s+dir}
+   for(let i=0;i<100;i++)walk(pos,1,0,dir>0?Math.PI:0,.02/(1.4*speed),speed)
+   assert(Math.abs(pos.y+d.s+dir)<.01)
+ }
+ system.set(d,false)
+ system.advance(1)
+}
 const meshes=new Map()
 for(const key of ['shell','after','fine-bridge']){
  const b=readFileSync('dist/form/'+key+'.glb')

@@ -476,8 +476,8 @@ F065,F,Longitudinal alley · starboard,unconfirmed,,,
 F066,F,Second-class after rooms · port,unconfirmed,,,
 F067,F,Second-class after rooms · starboard,unconfirmed,,,
 F068,F,Landing and sanitary spaces 177.6,sampled,q,1.85,184.731
-F069,F,Longitudinal alley · port,unconfirmed,,,
-F070,F,Longitudinal alley · starboard,unconfirmed,,,
+F069,F,Longitudinal alley · port,sampled,h,-3.23,203
+F070,F,Longitudinal alley · starboard,sampled,h,3.149,207.7
 F071,F,Third-class stern rooms · port,unconfirmed,,,
 F072,F,Third-class stern rooms · starboard,unconfirmed,,,
 F073,F,Landing and sanitary spaces 194.1,sampled,h,-0.637,206.841
@@ -544,8 +544,8 @@ G059,G,Longitudinal alley · starboard,unconfirmed,,,
 G060,G,Forward third-class rooms · port,unconfirmed,,,
 G061,G,Forward third-class rooms · starboard,unconfirmed,,,
 G062,G,Forward landing and hatch access,sampled,r,1.85,184.731
-G063,G,Longitudinal alley · port,unconfirmed,,,
-G064,G,Longitudinal alley · starboard,unconfirmed,,,
+G063,G,Longitudinal alley · port,sampled,i,-3.23,203
+G064,G,Longitudinal alley · starboard,sampled,i,3.149,207.7
 G065,G,After third-class rooms · port,unconfirmed,,,
 G066,G,After third-class rooms · starboard,unconfirmed,,,
 G067,G,After landing and hatch access,sampled,i,-0.637,206.841
@@ -904,3 +904,7 @@ B060,B,starboard suite bath,sampled,B,6.204,73.54
 B061,B,starboard dressing passage,sampled,B,7.05,75.018
 B062,B,B-53 wardrobe,sampled,B,7.91,72.77
 B063,B,B-55 wardrobe,sampled,B,7.91,74.37
+D067,D,After compartment · port · use unknown,sampled,V,-1.98,201.069
+D068,D,After stair side return · port,sampled,V,-3.45,201.015
+D069,D,After compartment · starboard · use unknown,sampled,V,1.98,201.069
+D070,D,After stair side return · starboard,sampled,V,3.45,201.015

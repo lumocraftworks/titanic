@@ -62,6 +62,12 @@ for(const side of [-1,1]){
  roundTrip([[x,207.7,'N'],[y,207.7,'N'],[y,203,'N'],[x,203,'N'],[x,207.7,'h'],
  [y,207.7,'h'],[y,203,'h'],[x,203,'h'],[x,207.7,'i']])
 }
+// Cross between the banks on actual landing floors. Exercise the
+// outboard returns on F and G without suggesting a route into cabins.
+roundTrip([[-3.45,202.6,'V'],[3.45,202.6,'V']])
+for(const l of ['N','h','i']){
+ roundTrip([[-3.23,203,l],[-3.23,207.7,l],[3.23,207.7,l],[3.23,203,l]])
+}
 for(const aft of [false,true]){
  const [x,s,t]=aft?[1.85,181.72,185.43]:[-1.85,162.6,158.7]
  const path=[[x,s,'C']]
@@ -124,6 +130,9 @@ for(const [end,spec] of Object.entries(q.wellStairs)){
 // Cross the promenade between the hold trunks, circle the combined
 // stair under the poop and take every bank down to the deck below.
 for(const side of [-1,1]){
+ const [partition,,centre]=q.lower.aftRooms
+ for(const x of [side*centre,side*3.45])roundTrip([[side*1.9113,207.66,'N'],[side*1.9113,202.6,'V'],
+   [x,202.6,'V'],[x,partition-1.46,'V']])
  for(const path of suitePaths(side))roundTrip(path)
  const X=side*q.privateB[5]
  roundTrip([[X,57.7,'B'],[X,78.98,'B'],[side*11.66,78.98,'B'],[side*11.66,65.44,'B']])

@@ -23,6 +23,7 @@ record('D008 D066 E088 F078 F017 F018 G012','racquets route','WHEAT SB89 S33','o
 record('G010','squash court','SB89 S33','court lines and rear doorway inferred','30 × 20 ft','9.144 × 6.096 m')
 record('F024 F026 F027 F028 F032 F033 F034 F035 F036 F037 F038 F075 F076 F077','bathing suite','SB87–89 S33','door positions, furniture and stair run inferred')
 record('F025','basin','SB87–89 S33','depth and ladder positions inferred','30 × 14 ft','9.144 × 4.2672 m',walk=False)
+record('D057 D067 D068 D069 D070','third-class after landing','D plate S35','room functions, fittings and door swings unconfirmed',walk=False)
 record('C069 C070 C071 C072 C073 C074 C336 C337 C338','third-class public rooms and entrances','14b S34','stair return dimensions, furniture and swings inferred')
 record('C006','lamp room','14b S11 S33','outboard lining and lamp inventory inferred')
 record('Boat040','gym opening and apparatus study','SB90 S16 S18 S31',

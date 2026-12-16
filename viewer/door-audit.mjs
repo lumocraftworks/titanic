@@ -13,7 +13,7 @@ const lamp=atlas.spaces.find(o=>o.id==='C006')
 const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
- const deck=level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='L'?'C':level
+ const deck=level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='V'?'D':level==='L'?'C':level
  const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
@@ -41,7 +41,7 @@ for(const {d,level,closed,gate} of rows){
    const fitted=rooms.some(o=>{
      const [a,b,l,r]=o.box
      const inRoom=([,,x,s])=>s>a&&s<b&&x>l&&x<r
-     if(d.kind==='public')return nav.thirdFit.some(inRoom)
+     if(d.kind==='public')return level==='C'&&nav.thirdFit.some(inRoom)
      if(d.kind==='leisure')return nav.leisureFit.some(item=>item[0]===level&&inRoom(item))
      if(level==='C')return pilotFurniture.has(o.id)||nav.fit28.some(inRoom)
      if(level==='B')return nav.bFixtures.some(([,x,s])=>inRoom([,,x,s]))
@@ -61,6 +61,9 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.family==='GrandEntry'&&gate.spaces.includes('Boat034')&&gate.spaces.includes(d.x<0?'Boat035':'Boat036')){
      status='Complete'
      basis='Paired exterior opening to forward Grand Staircase'
+   }else if(d.family==='AfterAccess'){
+     status='Partial'
+     basis='Open passage, compartment purpose and fittings unknown'
    }else if(fitted){
      status='Complete'
      basis='Clear centre line and fitted adjoining space'

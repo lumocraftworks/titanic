@@ -45,7 +45,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'],q['racquets'],q['thirdPublic'],q['wellStairs']['aft']['stations'][2])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'],q['racquets'],q['thirdPublic'],q['wellStairs']['aft']['stations'][2],q['lower']['aftRooms'])
 add('F',38.6356,q['basin'][0],6.85,14,'R','Forward bath surround')
 add('F',51.71,56.0092,5.48,6.85,'S','Swimming bath showers')
 add('F',70.52,73.3828,11.16,14,'P','Steam room')
@@ -91,6 +91,12 @@ for label,a,b,l,r,k in nav['parlours']:
         add('B',a,b,l,r,k,label)
         o=spaces[-1]
     o['grade']='Exhibit 14 B · fit inferred'
+partition,span,offset,gap=q['lower']['aftRooms']
+for sign,side in [(-1,'port'),(1,'starboard')]:
+    add('D',198.96,partition,*sorted([0,sign*span]),'S','After compartment · '+side+' · use unknown')
+    spaces[-1]['grade']='comparative D plan · use uncertain'
+    add('D',198.96,partition,*sorted([sign*span,sign*4.4]),'R','After stair side return · '+side)
+    spaces[-1]['grade']='comparative D plan · extent inferred'
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']
@@ -117,6 +123,9 @@ for sign,key,wing in [(-1,'C336','C069'),(1,'C337','C071')]:
     gate(byid['C070'],sideDoor,sign*4.4,'p' if sign<0 else 's','model · 14b · fit inferred','threshold',1.62,'Recess pair')
     gate(byid['C070'],foot,sign*gateX,'a','model · 14b · fit inferred','threshold',.93,'Public room entrance')
     gate(byid[wing],foot,sign*6,'a','model · extent inferred','open edge',name='Public room return')
+for sign in [-1,1]:
+    for x,kind,w in [(offset,'threshold',gap),((span+4.4)/2,'open edge',4.4-span)]:
+        gate(byid['D057'],partition,sign*x,'f','model · D plan · extent inferred',kind,w,'After stair '+kind)
 gate(byid['C073'],202.16,-8.36,'s','model · fit inferred','open edge',1.1,'Bar service')
 gate(byid['C338'],200,-8.36,'s','model · extent inferred','open edge',name='Port recess')
 for key,s,x,face,w in [('D008',48,5.8,'a',1.22),('D066',20.68,5.15,'s',1.5),
@@ -224,6 +233,7 @@ from connect import propose
 propose(spaces,links,gate,boundary)
 # Keep pre-existing IDs when introducing the internal suite doors.
 def additions(v):
+    if v['grade']=='model · D plan · extent inferred':return 3
     if v['name']=='Engine gallery':return 2
     return int(v['grade']=='model · court plan · fit inferred' and v['name'] not in ('C-74','C-76','C-78','C-80'))
 links.sort(key=additions)

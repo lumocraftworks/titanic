@@ -314,7 +314,7 @@ D053,D,After second-class staircase and landing,R,176.03,185,-5.15,5.15,-5.9436,
 D054,D,"Hatch trunks, baths and lavatories",S,185,198.96,-5.15,5.15,-5.9436,estimate,X126 X127 X822 X823
 D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X1064
 D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X1065
-D057,D,Third-class after stair hall,R,198.96,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X1064 X1065 X1235
+D057,D,Third-class after stair hall,R,201.24,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X1064 X1065 X1235 X1250 X1251 X1252 X1253
 D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X202 X203 X1066 X1235
 D059,D,Afterpeak stores,H,217,222,-14,14,-5.9436,plan envelope,X1066
 D060,D,Second-class pantry,S,147,151.6,-4.88,3.88,-5.9436,estimate,X389 X397
@@ -904,3 +904,7 @@ B060,B,starboard suite bath,S,71.97,75.18,4.62,6.37,0,Exhibit 14 B · fit inferr
 B061,B,starboard dressing passage,R,71.97,75.18,6.37,7.73,0,Exhibit 14 B · fit inferred,X677 X678 X679 X686 X687
 B062,B,B-53 wardrobe,S,71.97,73.575,7.73,9.63,0,Exhibit 14 B · fit inferred,X678
 B063,B,B-55 wardrobe,S,73.575,75.18,7.73,9.63,0,Exhibit 14 B · fit inferred,X679
+D067,D,After compartment · port · use unknown,S,198.96,201.24,-2.74,0,-5.9436,comparative D plan · use uncertain,X1250
+D068,D,After stair side return · port,R,198.96,201.24,-4.4,-2.74,-5.9436,comparative D plan · extent inferred,X1251
+D069,D,After compartment · starboard · use unknown,S,198.96,201.24,0,2.74,-5.9436,comparative D plan · use uncertain,X1252
+D070,D,After stair side return · starboard,R,198.96,201.24,2.74,4.4,-5.9436,comparative D plan · extent inferred,X1253

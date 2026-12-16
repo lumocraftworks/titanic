@@ -67,6 +67,20 @@ def lower(q,routes,box):
                 for sign in [-1,1]:bulk(level,sign*w,a,b,.085)
         if level=='U':
             for u,w in [edges[0],edges[-1]]:bulk(level,0,u-.04,u+.04,2*w)
+    # Paired compartments on the after side of No. 6 hatch. Keep the two
+    # side returns separate from the second-class accommodation forward.
+    t,w,x,gap=cfg['aftRooms']
+    height=Z['C']-Z['V']-.02
+    for edge in (-w,0,w):
+        bulk('V',edge,rear,t,.074)
+    for sign in (-1,1):
+        for a,b in [(0,x-gap/2),(x+gap/2,w)]:
+            bulk('V',sign*(a+b)/2,t-.04,t+.04,b-a)
+        panel(sign*x,t-.04,t+.04,gap,Z['V']+2.12,height-2.12)
+        for edge in (.08,w-.08):
+            panel(sign*edge,rear+.05,t-.04,.055,Z['V'],.116,'deck')
+        for u in [rear+.63,t-.65]:
+            panel(sign*w/2,u-.042,u+.042,w-.08,Z['V']+height-.135,.135)
     # Port pair stops on D. Enclose its underside and keep the crew trunk separate.
     c=fore['banks'][0][0]
     half=run+.0275
@@ -115,8 +129,11 @@ def finish(q,batches,deck):
             d=Parts(batches,'ShelterFrames','well',(x,u,deck(x,u,'U')))
             d.box('chalk',0,0,0,.14,.067,2.59,True)
             d.girder('chalk',(0,0,1.97),(-side*.64,0,2.55),.085,.12,True)
-        x=side*3.5
-        door(Parts(batches,'AfterAccess','stern',(x,199.02,deck(x,199.02,'V')),(-1,0)),.84,2.04)
+        from doors29 import leaves
+        s,w,offset,gap=q.lower['aftRooms']
+        x=side*offset
+        door(Parts(batches,'AfterAccess','stern',(x,s,deck(x,s,'V')),(-side,0)),gap-.06,2.04)
+        leaves[-1].update(kind='public',label='After compartment',level='V',turn=-side)
 
 def sidelights(batches,register,sheer):
     # Reuse each side's individual exterior light centres. The linings sit

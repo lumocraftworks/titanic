@@ -615,6 +615,10 @@ B,port,57.100,-13.380,0.008,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,57.100,13.380,0.008,0.780,1.104,,shell.Utley.glass,B bay,,,
 C,port,57.350,-14.000,-2.489,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 C,starboard,57.400,14.000,-2.490,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
+T+,port,57.810,-7.710,5.818,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
+T+,port,57.810,-7.584,5.818,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
+T+,starboard,57.810,7.590,5.818,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
+T+,starboard,57.810,7.716,5.818,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
 F,port,58.250,-13.973,-11.076,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 E,port,58.300,-14.014,-8.267,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 F,starboard,58.300,13.973,-11.077,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
@@ -622,6 +626,10 @@ C,starboard,58.300,14.000,-2.507,0.432,0.559,0.700,shell.CabinReveal.pane,throug
 E,starboard,58.300,14.014,-8.267,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 A,port,58.471,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,58.471,13.120,,0.960,1.120,,A.Sash,lowered,,,
+T+,port,58.650,-7.716,5.803,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
+T+,port,58.650,-7.590,5.803,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
+T+,starboard,58.650,7.584,5.803,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
+T+,starboard,58.650,7.710,5.803,0.274,0.274,,shell.GrandEntry.glass,component,,sprint35,paired entrance · light face
 E,port,59.200,-14.020,-8.293,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,port,59.200,-13.983,-11.093,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 D,port,59.200,-14.036,-5.133,0.374,0.374,0.440,shell.Lights.glass,surface,5,,

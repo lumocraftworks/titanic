@@ -160,6 +160,8 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['AFTERD','D Deck · After compartment doors',1.98,202.92,0,-.21,'V'],
+ ['ENTRY35','Boat Deck · Forward Grand doors',9.36,58.23,-Math.PI/2,-.2,'T'],
  ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],
  ['GENERAL','Third class · general room',3.56,208.07,1.94,-.18,'C'],
  ['PIANO','Third class · upright piano',6.8,206.77,.14,-.27,'C'],
@@ -328,6 +330,7 @@ export function zone(x,y,level='W'){
  if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
    return (-y<60?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
+ if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&s>198.96){
    if(s>=q.wellStairs.aft.stations[2]||ax>4.4&&s>=q.thirdPublic[0])return x>0?'C Deck · Third-class general room':'C Deck · Third-class smoking room'
@@ -614,6 +617,7 @@ export function guidance(pos){
  if(pos.level==='B'&&s>=64.6&&s<79.84&&Math.abs(pos.x)<9.63)return 'Suite alley inboard · private promenade through the sitting room'
  if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
+ if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'

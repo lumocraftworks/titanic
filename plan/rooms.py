@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,basin,racquets,third,foot):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,basin,racquets,third,foot,aftRooms):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -217,7 +217,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,176.03,185,-5.15,5.15,'R|After second-class staircase and landing')
     one(d,185,198.96,-5.15,5.15,'S|Hatch trunks, baths and lavatories|p|s')
     pair(d,198.96,209.32,4.4,14,'C|Third-class after cabins')
-    one(d,198.96,209.32,-4.4,4.4,'R|Third-class after stair hall')
+    one(d,aftRooms[0],209.32,-4.4,4.4,'R|Third-class after stair hall')
     full(d,209.32,217,'S|Third-class after lavatories')
     full(d,217,222,'H|Afterpeak stores')
     one(d,t,seam,L,R,'S|Second-class pantry')

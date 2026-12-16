@@ -395,8 +395,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 394,GangwayDogs,D entrance shell door,13.210,51.500,-7.353,,,Unresolved,"Hull closure, not a passenger walk"
 395,GangwayDogs,D entrance shell door,13.210,55.100,-7.419,,,Unresolved,"Hull closure, not a passenger walk"
 396,LampRoom,Lamp room,-7.990,0.000,-2.768,X800,C006 C011,Complete,Lamp room racks and two-sided threshold
-397,AfterAccess,AfterAccess,-3.500,199.020,-6.943,,,Reserved,Nearby plan envelopes D057 require threshold review
-398,AfterAccess,AfterAccess,3.500,199.020,-6.943,,,Reserved,Nearby plan envelopes D057 require threshold review
+397,AfterAccess,After compartment,-1.980,201.240,-6.903,X1250,D057 D067,Partial,"Open passage, compartment purpose and fittings unknown"
+398,AfterAccess,After compartment,1.980,201.240,-6.903,X1252,D057 D069,Partial,"Open passage, compartment purpose and fittings unknown"
 399,LeisureLeaf,Swimming bath,5.980,56.009,-12.716,X726,F076 F033,Complete,Clear centre line and fitted adjoining space
 400,LeisureLeaf,Changing room,10.100,60.980,-12.833,X728,F034 F035,Complete,Clear centre line and fitted adjoining space
 401,LeisureLeaf,Hot room,9.300,70.520,-12.961,X730,F037 F038,Complete,Clear centre line and fitted adjoining space
