@@ -117,6 +117,6 @@ def build_form(q,stations,sheer):
                 for j in range(len(r)-1):
                     quad=[previous[j],previous[j+1],current[j+1],current[j]]
                     poly=tuple(dict.fromkeys(quad[::sign]))
-                    if len(poly)>2:faces.append((poly,levels[j]<10.54))
+                    if len(poly)>2:faces.append((poly,r[j+1][2]<=q.water+1e-6))
             previous=current
     return vertices,faces,ss,top

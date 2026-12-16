@@ -2,6 +2,34 @@
 from math import cos,sin,atan2,tau,pi
 from fittings import Parts
 
+class SteeringParts(Parts):
+    """Continue the shell paint line through the exposed steering assembly."""
+    def __init__(self,q,batches,name,origin):
+        super().__init__(batches,name,'stern',origin)
+        self.line=q.water-origin[2]
+
+    def add(self,m,points,faces,near=False):
+        # Clip crossing faces at the exact draft without capping the paint
+        # boundary. Preserve the original winding and the fitting's LOD.
+        lo=min(p[2] for p in points)
+        hi=max(p[2] for p in points)
+        if hi<=self.line or lo>=self.line:
+            return super().add('red' if hi<=self.line else 'hull',points,faces,near)
+        for face in faces:
+            for paint,sign in [('red',-1),('hull',1)]:
+                poly=[]
+                a=points[face[-1]]
+                for i in face:
+                    b=points[i]
+                    if (a[2]-self.line)*(b[2]-self.line)<0:
+                        t=(self.line-a[2])/(b[2]-a[2])
+                        poly.append(tuple(u+t*(v-u) for u,v in zip(a,b)))
+                    if sign*(b[2]-self.line)>=0:
+                        poly.append(b)
+                    a=b
+                if len(poly)>=3:
+                    super().add(paint,poly,[range(len(poly))],near)
+
 def propulsion(q,batches):
     for sign in [-1,0,1]:
         station,offset,rise,diameter,pitch,area,hand=q.screws['wing' if sign else 'centre']
@@ -42,7 +70,7 @@ def propulsion(q,batches):
     # The stern frame wraps the turbine screw aperture. Use the solid
     # aperture scantling, with estimated radii at the heel and head.
     cfg=q.steering
-    frame=Parts(batches,'SternFrame','stern',(0,cfg['axis'],q.keel))
+    frame=SteeringParts(q,batches,'SternFrame',(0,cfg['axis'],q.keel))
     depth,beam=[inch*.0254 for inch in cfg['frameIn']]
     y=.32+depth/2
     outline=[(8.7,.35),(4.15,.35),(2.4,.40),(1.42,.52),(.88,.72),(y,1.12),
@@ -60,7 +88,7 @@ def propulsion(q,batches):
     frame.box('red',0,.34,.58,.37,.72,.29)
     # Six bearing stations on a common axis.
 
-    d=Parts(batches,'Gudgeons','stern',(0,q.steering['axis'],q.keel))
+    d=SteeringParts(q,batches,'Gudgeons',(0,q.steering['axis'],q.keel))
     for h in q.rudderBands:
         d.box('red',0,.36,h-.225,.35,.76,.45)
         d.rod('red',(0,0,h-.31),(0,0,h+.31),.404,n=24)
@@ -80,7 +108,7 @@ def rudder(q,batches,profile):
     rad=.0127*cfg['stockIn']
     width=cfg['widthIn']*.0254
     foot=cfg['foot']
-    d=Parts(batches,'Rudder','stern',(0,axis,foot))
+    d=SteeringParts(q,batches,'Rudder',(0,axis,foot))
     # Clip inside the counter. The full 78 ft 8 in dimension on this trial
     # datum would rise through the bench on P. No interior steering engine.
     d.rod('red',(0,0,0),(0,0,min(cfg['heightIn']*.0254,-5-foot)),rad,n=32)
@@ -100,7 +128,7 @@ def rudder(q,batches,profile):
             return [(x,-c*f,h) for x,f in [(-.155,0),(-.155,.48),(-.058,1),
                                              (.058,1),(.155,.48),(.155,0)]]
         d.sweep('red',[ring(z) for z in [low]+[z for z,_ in edge if low<z<high]+[high]])
-    fittings=Parts(batches,'Detail.RudderJoint','stern',(0,axis,foot))
+    fittings=SteeringParts(q,batches,'Detail.RudderJoint',(0,axis,foot))
     for h in joints:
         for side in [-1,1]:
             def point(f,z):return side*(.155-.097*max(0,f-.48)/.52),-f*chord(h),z

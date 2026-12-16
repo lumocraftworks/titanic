@@ -25,18 +25,30 @@ function part(name,asset){
 }
 const box=mesh=>new Box3().setFromObject(mesh,true)
 const gate=part('after.LiftGate.deck','after')
-const body=box(part('shell.Rudder.red','shell'))
+// The blade, stock and fixed frame cross the same paint plane as the hull.
+function painted(name,asset='shell',continuous=false){
+ const red=box(part(name+'.red',asset)),black=box(part(name+'.hull',asset))
+ assert(red.max.y<=q.water+.0001 && black.min.y>=q.water-.0001,name)
+ if(continuous){
+   assert(Math.abs(red.max.y-q.water)<.0001,name)
+   assert(Math.abs(black.min.y-q.water)<.0001,name)
+ }
+ return red.union(black)
+}
+const body=painted('shell.Rudder','shell',true)
 const width=body.max.z-body.min.z
 assert(Math.abs(width-183*.0254)<.003,width)
 assert(body.max.y<-3,'Exposed rudder stock must terminate below the poop')
 assert.equal(q.rudderBands.length,6)
-const frame=box(part('shell.SternFrame.red','shell'))
+painted('shell.Gudgeons')
+painted('stern.Gudgeons','stern')
+painted('stern.Detail.RudderJoint','fine-stern')
+const frame=painted('shell.SternFrame','shell',true)
 assert(frame.max.y>q.keel+q.rudderBands.at(-1))
 assert(frame.min.y>=q.keel)
 assert.equal(q.chain.barIn,3.375)
 assert(box(part('bow.StudChain.iron','bow')).min.z< -31.7)
 part('amidships.Detail.PipeJoints.iron','fine-amidships')
-part('stern.Detail.RudderJoint.red','fine-stern')
 assert(box(part('shell.Fidley.3.iron','shell')).max.z<q.stewards[3]-.65)
 assert(Math.abs(q.stewards[3]-q.frameZero-26*.9144)<.001)
 assert.deepEqual(nav.stairs.find(([n])=>n==='Stewards'),q.stewards)

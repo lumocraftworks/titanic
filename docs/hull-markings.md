@@ -25,3 +25,11 @@ Use Bob Read’s [Titanic Plans, sheets 1–3](https://titanic-cad-plans.website
 The 127 mm stripe is a working estimate from figure 3, roughly nine pixels against a 32-pixel letter. Perspective, print contrast and counter curvature limit the photographic comparison. No dimensioned yard offset for either word or stripe width was established. The [colour guide](https://titanic-plan.de/downloads/color-guide.pdf#page=6) informs the colour separation. The counter still lacks the upper lights visible in figure 4. No opening coordinates changed.
 
 Rebuild with exterior/build.py. Run viewer/check-skin.mjs against the GLB for both sides, letter heights and boundary drops. Run viewer/check-form.mjs, viewer/check-27.mjs and viewer/window-audit.mjs for hull and sightline checks.
+
+## Rudder and stern frame
+
+The [colour guide, pp. 3–4](https://titanic-plan.de/downloads/color-guide.pdf#page=3) distinguishes the lower red antifouling from the black topsides. See also [Application of Paint to Titanic’s Hull](https://www.encyclopedia-titanica.org/application-of-paint-to-titanics-hull.html) and the [stern profile measurements](sprint10.md). Extending the hull boundary across the rudder is a reconstruction inference. No separate yard paint dimension for the stock or bearings was located.
+
+Use the existing model draft of 10.541 m above keel for both colours. The fixed frame, stock, blade, bearings and close-up hardware share that plane. The water visibility toggle has no effect on paint. Run viewer/check-10.mjs to check the exported heights and maximum width. The inspection image shows the base shell with the sea hidden.
+
+![Port rudder in dry dock](views/markings/rudder.png)
