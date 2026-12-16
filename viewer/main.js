@@ -5,7 +5,7 @@ import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
-import {useDoorCollision,q} from './walk.js'
+import {clear,useDoorCollision,q} from './walk.js'
 import {p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
@@ -294,7 +294,7 @@ async function init(){
  const linkKeys=['BracketLeft','BracketRight','Comma','Period','Semicolon','Quote']
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i].replace(/^S([1-9])$/,(_,n)=>'⇧'+'ZXCVBNMAS'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^K$/,'⇧K').replace(/^S([1-9])$/,(_,n)=>'⇧'+'ZXCVBNMAS'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
@@ -349,18 +349,53 @@ async function init(){
    $('speed').textContent='Speed '+speeds[pace]+'×'
    $('speed').blur()
  }
+ // Choose the smallest containing register envelope. Overlaps are estimates.
+ const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
+   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',
+   o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
+ const activeCamera=()=>overview&&profile?parallel:camera
  comments(()=>{
    keys.clear();touch.reset();drag=null
-   const cam=overview&&profile?parallel:camera
+   const cam=activeCamera(),ray=new T.Raycaster()
+   ray.setFromCamera({x:0,y:0},cam)
+   const meshes=[]
+   scene.traverseVisible(o=>{if(o.isMesh&&o!==sky&&o!==sea)meshes.push(o)})
+   const hit=ray.intersectObjects(meshes,false)[0]
+   const {x,y,level}=pos
+   const deck=overview||typeof level==='number'?null:level==='W'?(y>0?'B':'C'):decks[level]||level
+   const area=([,,,a,b,l,r])=>(b-a)*(r-l)
+   const room=__ROOMS__.filter(([,d,,a,b,l,r])=>deck===d&&a<=-y&&-y<=b&&l<=x&&x<=r).sort((a,b)=>area(a)-area(b))[0]
+   return {build:__BUILD__,deck,room:room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
+     direction:cam.getWorldDirection(new T.Vector3()).toArray(),hit:hit?{point:hit.point.toArray(),object:hit.object.name||hit.object.parent?.name,face:hit.faceIndex}:null,
+     covered:params.get('boats')!=='open',lowerWire:params.get('wires')!=='1',zone:$('zone').textContent,mode:overview?'orbit':'walk',
+     study:overview?study:null,orbit:overview?[range,focus,elevation,targetX]:null,walk:overview?null:{x,y,level,standing},
+     sea:sea.visible,figures:people.visible,yaw,pitch,position:cam.position.toArray(),rotation:cam.quaternion.toArray(),
+     projection:cam.projectionMatrix.toArray(),viewport:[canvas.width,canvas.height]}
+ },n=>{
+   const bounded=v=>Number.isFinite(v)&&Math.abs(v)<10000
+   if(![n.pitch,n.yaw].every(bounded))return false
+   if(n.mode==='orbit'){
+     if(!Object.hasOwn(angles,n.study)||!Array.isArray(n.orbit)||n.orbit.length!==4||!n.orbit.every(bounded)||n.orbit[0]<=0)return false
+     jump(9);inspect(n.study)
+     ;[range,focus,elevation,targetX]=n.orbit
+   }else{
+     const {x,y,level,standing}=n.walk||{}
+     if(![x,y].every(bounded)||!(typeof level==='string'&&Object.hasOwn(q.levels,level)||Number.isInteger(level)&&nav.stairs[level])||
+       !clear(x,y,level)||!Number.isFinite(floor(x,y,level)))return false
+     jump(0);Object.assign(pos,{x,y,level});pose(!!standing);eye=standing?p.standing:p.seated
+     $('hint').hidden=true
+   }
+   dry(!n.sea);people.visible=!!n.figures;figures()
+   yaw=n.yaw;pitch=n.pitch
+   return true
+ },()=>{
+   const cam=activeCamera()
    lights.render(cam,compact)
    const thumb=document.createElement('canvas')
    const ratio=Math.min(1,960/Math.max(canvas.width,canvas.height))
    thumb.width=Math.round(canvas.width*ratio);thumb.height=Math.round(canvas.height*ratio)
    thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height)
-   return {covered:params.get('boats')!=='open',lowerWire:params.get('wires')!=='1',zone:$('zone').textContent,mode:overview?'orbit':'walk',study:overview?study:null,
-     walk:overview?null:{...pos,standing},sea:sea.visible,figures:people.visible,yaw,pitch,position:cam.position.toArray(),
-     rotation:cam.quaternion.toArray(),projection:cam.projectionMatrix.toArray(),
-     viewport:[canvas.width,canvas.height],image:thumb.toDataURL('image/jpeg',.78)}
+   return thumb.toDataURL('image/jpeg',.78)
  })
  window.onkeyup=e=>keys.delete(e.code)
  window.onkeydown=e=>{
@@ -368,7 +403,7 @@ async function init(){
    if(dialog()||e.ctrlKey||e.metaKey||e.altKey)return
    if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
    if(e.repeat)return
-   if(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();$('comment').click();return}
+   if((e.code==='KeyK'&&!e.shiftKey)||(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();$('comment').click();return}
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
@@ -490,7 +525,7 @@ async function init(){
      parallel.updateProjectionMatrix()
      lights.render(parallel,compact)
    }else lights.render(camera,compact)
-   $('comment').disabled=!ready
+   $('comment').disabled=!ready||!!climb
    metrics(now)
    requestAnimationFrame(frame)
  }

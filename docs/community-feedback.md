@@ -1,6 +1,12 @@
 # Community feedback
 
-**Comment** captures the ship canvas, viewpoint, camera transform, projection, viewport size and viewer settings. It excludes the rest of the screen. A receipt appears only after the server saves a JPEG and a JSON record. The sender can download the note when offline or after a failed request. A screenshot and position are included in that file too.
+Press **K** or **Enter** or tap **Comment**. Type a note and press Enter to save and copy it. Shift + Enter adds a line. Paste into chat or a reviewed issue. If clipboard access is blocked, copy the selected text manually. The normal flow sends nothing and captures no image.
+
+Open **Notebook** inside Comment to revisit, copy, resolve or reopen an observation. Copy open notes skips resolved entries. Export all as JSON before clearing browser data or moving devices. Import merges by creation timestamp and preserves local resolutions. Notes are private to this browser profile and origin, subject to storage quotas. Review exports for personal information.
+
+A note contains the build revision, camera and walking or orbit state. Room labels estimate the smallest containing plan envelope. The centre ray records the nearest visible ship mesh when available, which may be a combined batch. Coordinates use Three.js metres (starboard, elevation, station aft). Revisit restores the pose in the current model, subject to collision checks. Open doors first. Door state, lighting and viewport are not restored. Shift + K now opens the aft entrance and Ctrl/Command + K still opens search.
+
+**Include a ship image** offers a separate JSON download or, on an inbox-enabled host, an explicit send. Only these actions capture the ship canvas. A server receipt appears only after the server saves both JPEG and JSON. These actions do not add notebook entries.
 
 ## Running the inbox
 
@@ -18,7 +24,7 @@ TITANIC_INBOX=/srv/titanic/private-notes \
 node viewer/serve.mjs 127.0.0.1 4176
 ```
 
-Publish dist/form/index.html, Plan.html and the GLBs together. For a single HTTPS host leave TITANIC_COMMENT_URL unset and set TITANIC_VIEWER_ORIGIN to the viewer origin on the server. A page path such as /titanic/ is excluded from that origin. The Pages workflow builds the explorer with `--static`, which always prepares a download and sends nothing. Use the regular build above for a hosted inbox. The endpoint cannot be changed by a viewer URL parameter.
+Publish dist/form/index.html, Plan.html and the GLBs together. For a single HTTPS host leave TITANIC_COMMENT_URL unset and set TITANIC_VIEWER_ORIGIN to the viewer origin on the server. A page path such as /titanic/ is excluded from that origin. The Pages workflow builds the explorer with `--static`, which offers local notes and downloads and sends nothing. Use the regular build above for a hosted inbox. The endpoint cannot be changed by a viewer URL parameter.
 
 ## Before accepting public traffic
 

@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process'
 import {build} from 'esbuild'
 import fs from 'node:fs'
 import validator from 'gltf-validator'
@@ -19,13 +20,16 @@ if(feedback!=='/comments'){
  if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/comments'||u.search||u.hash)
    throw Error('Expected an HTTPS origin with /comments')
 }
-const result=await build({define:{__COMMENT_URL__:JSON.stringify(feedback)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
+const atlas=JSON.parse(read('docs/spaces/manifest.json'))
+const rooms=atlas.spaces.filter(r=>r.kind!=='V').map(({id,deck,name,box})=>[id,deck,name,...box])
+let revision='local'
+try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
+const result=await build({define:{__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision),__COMMENT_URL__:JSON.stringify(feedback)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
 const template=read('viewer/index.html')
 const page=(staticSite?template.replace('<html lang="en">','<html lang="en" data-static>'):template)
  .replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'
 fs.writeFileSync('dist/form/index.html',page)
 if(!staticSite)fs.writeFileSync('dist/form/Exterior.html',page.replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))
-const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 // The survey is a separate snapshot. Fail if the register has changed underneath it.
 const coverage=read('docs/spaces/coverage34.csv').trimEnd().split('\n').slice(1)
 if(coverage.length!==atlas.spaces.length)throw Error('Refresh the walking survey and plan/coverage34.py')

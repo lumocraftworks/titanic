@@ -65,7 +65,12 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #preview{width:100%;max-height:21vh;object-fit:contain;background:#061926;border-radius:8px}
 #observation p{margin:8px 0}
 #saveComment{background:#ffdfac;color:#102633;text-align:center}
-#downloadComment{color:#ffdfac}
+#observation [hidden]{display:none}
+#observation summary{cursor:pointer;padding:12px 0;color:#ffdfac}
+#observation article{border-top:1px solid #ffffff40;padding:12px 0;overflow-wrap:anywhere}
+#observation article button{display:inline-block;width:auto;padding:9px}
+#observation small,#locationLabel{color:#bddbe8}
+#observation input{max-width:100%}
 #saved{position:fixed;top:27%;left:50%;transform:translateX(-50%);background:#102633;padding:12px;border-radius:10px;width:max-content;max-width:90vw}
 @media(max-width:1060px){#heading{display:none}}
 @media(max-width:740px){.brand,#monitor{display:none}header{gap:3px;flex-wrap:wrap}header button,.touch header button{font-size:12px;padding:6px}}
@@ -117,7 +122,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <div class="hud">
 <header><div class="brand">RMS Titanic<small>April 1912 · Deck routes</small></div>
 <div class="right" id="heading"><span id="needle">↑</span><span id="direction">AFT</span></div>
-<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views" aria-controls="picker" aria-haspopup="dialog" title="Find a viewpoint (⌘ K or Ctrl K)">Viewpoints ▾</button><button id="comment" disabled title="Comment (Enter)">Comment</button><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help">Controls</button></header>
+<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views" aria-controls="picker" aria-haspopup="dialog" title="Find a viewpoint (⌘ K or Ctrl K)">Viewpoints ▾</button><button id="comment" disabled title="Comment (K or Enter)">Comment</button><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help">Controls</button></header>
 <button id="doorAction" hidden></button><button id="dry" hidden>Dry dock</button><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
 <div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
 <button id="climb" hidden>Climb</button>
@@ -129,12 +134,18 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <div id="saved" role="status" hidden></div>
 <dialog id="observation" aria-labelledby="noteTitle"><button class="close" aria-label="Close">×</button>
 <h2 id="noteTitle">Comment on this view</h2>
-<img id="preview" alt="Captured ship view"><p id="locationLabel"></p>
+<p id="locationLabel"></p>
 <form><label for="observationText">What looks off?</label>
 <textarea id="observationText" maxlength="2000" required rows="3" placeholder="Describe what you see and where…"></textarea>
-<p id="commentPolicy"></p>
-<button id="saveComment">Save comment</button>
-<p id="receipt" role="status"></p><a id="downloadComment" download="titanic-note.json" hidden>Download note</a></form></dialog>
+<button id="saveComment">Save &amp; copy ↵</button>
+<small>Shift + Enter adds a line. Notes stay in this browser until you share them.</small>
+<details><summary>Include a ship image</summary>
+<button id="downloadComment">Download note with image</button><button hidden id="sendNote"></button></details></form>
+<p id="receipt" role="status"></p><textarea id="manualCopy" aria-label="Copy manually" readonly hidden></textarea>
+<details id="book"><summary id="count">Notebook</summary>
+<button id="copyAll">Copy open notes</button><button id="exportNotes">Export all as JSON</button>
+<label>Import JSON <input id="importNotes" type="file" accept=".json"></label>
+<div id="notes"></div></details></dialog>
 <dialog id="picker" aria-labelledby="pickerTitle">
 <button class="close" aria-label="Close">×</button>
 <small>RMS Titanic &nbsp; / &nbsp; April 1912</small><h2 id="pickerTitle">Find a viewpoint</h2>
@@ -156,7 +167,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <dialog id="guide"><button class="close" aria-label="Close">×</button><h2>Explore the decks</h2>
 <p>Face a door and tap Open or press E. Look back at the opening to close it. Step clear first. In Whole ship you can open or close every registered door together. Inspection doors show exterior fittings only. Search for DOOR to try C-69.</p>
 <p>Open the sun button to adjust inspection lighting. Switch it off to see the original lighting. <span class="keyboard">Press Shift+F to compare.</span></p>
-<p>Choose Comment or press Enter to record a concern with the current ship view. Saved notes stay on the Mac mini for later review. The standalone file offers a download.</p>
+<p>Press K or Enter, or tap Comment. Enter saves locally and copies the note. Open Notebook to revisit or export notes. Shift + K goes to the aft entrance.</p>
 <p class="touchOnly">Drag the lower-left stick to walk. Release to stop. Tap Speed to cycle through 1×, 3× and 6×. Swipe elsewhere to look around. Walk straight onto stairs. Walk toward the ladder to descend. Tap Climb to go up. In Whole ship, drag to orbit and pinch to zoom.</p>
 <p class="keyboard"><kbd>Click</kbd> Capture mouse &nbsp; <kbd>Esc</kbd> Release<br>Drag or use the arrow keys to look around.<br>
 <kbd>W A S D</kbd> Walk &nbsp; <kbd>Shift</kbd> Hold for 6×<br> <kbd>Space</kbd> Sit or stand<br><kbd>0–9</kbd> Change viewpoint &nbsp; <kbd>R</kbd> Return to bow<br><kbd>0</kbd> Orbit ship &nbsp; <kbd>P</kbd> Performance<br><kbd>F</kbd> Scale figures &nbsp; <kbd>H</kbd> Hide or show display</p>
