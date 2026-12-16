@@ -214,11 +214,9 @@ def install(q,nav,batches):
         for k in [-1,1]:
             t.pipe('port',[(hand*1.9,-s+k*1.67,6),(hand*3.13,-s+k*1.67,7.18),
                            (hand*3.85,-s+k*1.67,9.66),(x,-s+k*1.67,9.66)],.72,True,20)
-            for v in [s+k*2.9,s+k*4.3]:
-                shaft(t,x,v,3.35,1.74,.594,'port')
-                shaft(t,x,v-.81,3.35,.144,.679,'iron')
             t.box('port',x,-s+k*2.95,floor,1.7,.293,2.55,True)
-        t.pipe('buff',[(x,-s+4.6,3.35),(x,-s+5.17,3.35),(x,-s+5.17,6.64),(x,-s+3.67,6.64)],.139,True)
+    from aux49 import build as auxiliaries
+    auxiliaries(q,nav,batches)
     for u,R,length in [(0,2.48,7.76),(-4.166,1.6,.85),(4.166,1.6,.85),(-4.82,.88,.78),(4.82,.88,.78)]:
         shaft(t,0,s+u,z,length,R,'port',32)
         for j in [-1,1]:shaft(t,0,s+u+j*(length/2-.06),z,.124,R+.098,'iron',32)

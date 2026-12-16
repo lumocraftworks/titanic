@@ -366,6 +366,16 @@ for(const sign of [-1,1]){
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])
 }
 for(const path of nav.plantWalks)roundTrip(path)
+// Tie the auxiliary viewpoints to a tested aisle, including the turn
+// across No. 5's after stokehold.
+for(const [key,from] of [
+ ['ASH',[[nav.plantGates[0][1],42.4388],[nav.plantGates[0][1],54.13]]],
+ ['CIRCULATOR',[[4.08,142.6]]],['AIRPUMP',[[4.08,142.6],[4.08,149.3]]],
+ ['FEEDPUMP',[[.45,121],[.45,126.42]]]
+]){
+ const [,x,y]=views[shortcuts.indexOf(key)]
+ roundTrip([...from,[x,-y]].map(([u,s])=>[u,s,'ER']))
+}
 roundTrip([[-1.365,121,'ER'],[-1.365,127,'EP'],[1.45,127,'EP'],[1.45,137.5,'EP']])
 // From the forward landing, change sides through the lounge. Walk
 // the port gallery past the crew crossing and both ways to the palm court.

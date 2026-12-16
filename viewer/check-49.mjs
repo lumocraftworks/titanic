@@ -27,3 +27,32 @@ for(const id of ['X194','X283','X890','X1499','X1500']){
 assert(!clear(0,-25,'f'))
 assert(!clear(4.43,-22.1764,'f'))
 console.log('Both G workshops, baggage, starboard berths and five access records joined to E')
+
+// Verify exported inspection inventory independently of the provenance notes.
+// Bores and strokes are nominal inches, positions and footprints are metres.
+const counts={}
+for(const [i,[name,x,s,w,h,d]] of nav.aux49.entries()){
+ counts[name]=(counts[name]??0)+1
+ assert(!clear(x,-s,'ER'),name+' can be walked through')
+ for(const [other,u,v,W,H] of nav.aux49.slice(i+1)){
+   assert(Math.abs(x-u)>=(w+W)/2||Math.abs(s-v)>=(h+H)/2,name+' overlaps '+other)
+ }
+ if(name==='Circulator')assert.deepEqual(d,{impeller:63,bore:29})
+ if(name==='DualAir')assert.deepEqual(d,{bore:36,stroke:21})
+ if(name==='MainFeed')assert.deepEqual(d,{bore:14,stroke:28,steam:19})
+ if(name==='Hotwell')assert.deepEqual(d,{bore:14,stroke:24,steam:14})
+}
+assert.deepEqual(counts,{MainFeed:8,Hotwell:4,FeedFilter:4,ControlTank:2,FeedTank:2,
+ Circulator:4,DualAir:4,BallastBilge:5,Bilge:3,AshEjector:10})
+for(const side of [-1,1]){
+ for(const label of ['DualAir','Circulator'])
+   assert.equal(nav.aux49.filter(([n,x])=>n===label&&Math.sign(x)===side).length,2)
+}
+for(const [n,a,b] of nav.boilerBanks)
+ assert.equal(nav.aux49.filter(([name,,s])=>name==='AshEjector'&&a<s&&s<b).length,n===1?0:2)
+for(const key of ['CIRCULATOR','AIRPUMP','FEEDPUMP','ASH']){
+ const [,x,y,,,k]=views[shortcuts.indexOf(key)]
+ assert(clear(x,y,k),key)
+ reaches(x,-y,k,key)
+}
+console.log('46 auxiliary equipment positions and four inspection viewpoints passed')

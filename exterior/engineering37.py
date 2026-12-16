@@ -55,7 +55,11 @@ def shop_landing(w,a,b):
     w.side(9.08,fore,aft)
     if low:
         w.piece(aft-.037,aft+.037,9.08,10.51,0,w.q.levels["l"]-w.z(u))
-        w.piece(fore,aft,9.04,9.12,w.head,w.q.levels['l']-w.z(u)-w.head)
+        gap=w.q.levels['l']-w.z(u)-w.head
+        w.piece(fore,aft,9.04,9.12,w.head,gap)
+        w.piece(u,aft,10.473,10.547,w.head,gap)
+        # Close the pocket over the G landing without lowering stair headroom.
+        w.piece(u-.04,u,9.08,10.51,w.head,gap+2.27)
         X=w.x(x)
         lane=w.x(11.09)
         w.nav['lowerPaths'].append([[lane,121.05,'l'],[lane,v+.63,'l'],[X,v+.63,'l'],

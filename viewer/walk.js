@@ -179,6 +179,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['STEERING','C Deck · Steering engines',4.8,219.74,-1.05,-.26,'C'],
  ['WARP','C Deck · After capstan gear',-3.1,226.66,-.42,-.28,'C'],
  ...nav.boilerBanks.map(([n,a])=>['BOILER'+n,'Boiler room '+n+' · firing floor',0,a+(n===6?3:1.06),2.82,.08,'ER']),
+ ['CIRCULATOR','Turbine room · circulating pump and drive',4.06,143.14,2.27,-.13,'ER'],
+ ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,-.24,'ER'],
+ ['FEEDPUMP','Reciprocating room · main feed pumps',-.33,126.42,2.28,-.19,'ER'],
+ ['ASH','No. 5 · ash ejector',-4.3,54.13,-2.42,-.22,'ER'],
  ['DYNAMO','Electrical generating room',0,160.12,2.61,.03,'ER'],
  ...nav.service48.map(([num,name,a,b,l,r,x,s])=>[
    ({28:'SCULLERY',35:'LARDER',30:'VEG',31:'BAKERS',32:'BUTCHER',38:'SURGERY',42:'ATTENDANT',39:'HOSPITAL',81:'WARD',43:'ISOLATION'})[num],
@@ -425,6 +429,8 @@ export function zone(x,y,level='W'){
  if(level==='E'&&x>8.98&&Math.abs(s-140.08)<.61)return 'E Deck · Starboard engineers’ stair'
  if(level==='l'&&x< -8.4&&s>161.81&&s<163.07)return 'F Deck · Stores stair'
  if(level==='i'&&s<178)return s>158.5?'G Deck · Provisions alley':'G Deck · Engineering and stores'
+ if(level==='l'&&Math.abs(s-q.shop49[2]-.63)<.64&&ax<10.51)
+   return 'F Deck · '+(x<0?'Oil stores':'Workshop')+' descent (inferred)'
  if(level==='l'&&s<141)return 'F Deck · Engineering officers'
  if(level==='g'&&s>6.6&&s<11.5)return 'G Deck · Baggage'
  if(level==='g'&&s>11.5&&x<0)return 'G Deck · Port alley beside court'
@@ -786,7 +792,7 @@ export function guidance(pos){
  if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
  if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
  if(pos.level==='i'&&s<141)return a>11.71?'Return inboard through the forward door':'At the inboard opening near 129 m turn aft to climb to F'
- if(pos.level==='l'&&Math.abs(s-q.shop49[2]-.63)<1.2)return 'Turn inboard and face forward to descend to G'
+ if(pos.level==='l'&&Math.abs(s-q.shop49[2]-.63)<1.2)return a<10.51?'Walk forward down to G Deck':'Turn inboard and face forward to descend to G'
  if(pos.level==='l'&&s<141)return pos.x<0?'Walk aft to climb to the mess on E':'Walk aft, turn outboard and climb inboard to E'
  if(pos.level==='l'&&pos.x< -8.4&&s>161.81&&s<163.07)return 'Face forward · outboard to E · inboard to G'
  if(pos.level==='i'&&s>145.7&&s<=158.5)return a>11.71?'Exit inboard, then follow the alley aft to the provisions stair':'Open the division door aft and turn inboard for the provisions stair'

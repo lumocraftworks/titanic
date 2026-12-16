@@ -1,0 +1,126 @@
+"""Stationary auxiliaries. Nominal dimensions and uncertainties in study 49."""
+from math import sin,cos,tau
+from fittings import Parts
+from skin import zone
+
+IN=.0254
+
+def build(q,nav,batches):
+    K,L,M=q.plant['limits']
+    centre=q.plant['turbine']
+    inventory=nav['aux49']=[]
+    def item(name,x,s,w,length,**dims):
+        inventory.append([name,x,s,w,length,dims])
+        nav['obstacles'].append(['ER',s-length/2,s+length/2,x-w/2,x+w/2])
+        return Parts(batches,name,zone(s),(x,s,q.levels['ER']))
+    def drum(d,x,y,z,h,r):
+        d.rod('iron',(x,y,z),(x,y,z+h),r,True,18)
+        for H in [z,z+h-.05]:
+            d.rod('port',(x,y,H),(x,y,H+.05),r+.036,True,20)
+            for j in range(8):
+                a=j*tau/8
+                u=x+(r+.011)*cos(a)
+                v=y+(r+.011)*sin(a)
+                d.rod('buff',(u,v,H+.05),(u,v,H+.078),.014,True,6)
+    def direct(name,x,s,bore,stroke,steam):
+        d=item(name,x,s,.82,.82,bore=bore,stroke=stroke,steam=steam)
+        d.box('port',0,0,0,.8,.8,.13,True)
+        barrel=stroke*IN+.14
+        drum(d,0,0,.13,barrel,bore*IN/2+.035)
+        drum(d,0,0,barrel+.89,barrel,steam*IN/2+.04)
+        for j in [-1,0,1]:
+            u=j*.254
+            d.rod('buff' if not j else 'iron',(u,0,.13+barrel),(u,0,.89+barrel),.054 if not j else .03,True,12)
+        d.pipe('buff',[(0,.12,barrel+1.07),(0,.36,barrel+1.07),(0,.36,.38),(0,.16,.38)],.044,True)
+        d.rod('iron',(.12,0,.42),(.34,0,.42),.082,True,12)
+        for j in (-1,1):
+            d.rod('iron',(.34,0,.42),(.34,0,.42+j*.29),.082,True,12)
+        d.rod('port',(.34,0,-.06),(.34,0,.14),.098,True,14)
+        d.rod('buff',(.34,0,.64),(.34,0,.74),.109,True,14)
+
+    for hand in (-1,1):
+        for s in [127.27,128.25,131,131.98]:
+            direct('MainFeed',hand*1.84,s,14,28,19)
+        for s in [135.16,136.17]:
+            direct('Hotwell',hand*1.84,s,14,24,14)
+        # The existing four cylindrical fittings at K become the filter bodies.
+        for u in [3.47,4.51]:
+            d=item('FeedFilter',hand*u,K+.69,.94,.94)
+            for j in range(12):
+                angle=j*tau/12
+                x,y=.443*cos(angle),.443*sin(angle)
+                d.rod('iron',(x,y,2.39),(x,y,2.45),.022,True,6)
+            d.pipe('buff',[(0,0,2.36),(0,0,2.7),(-hand*.52,0,2.7)],.079,True)
+        for s,name in [(L-.92,'ControlTank'),(L+.94,'FeedTank')]:
+            d=item(name,hand*6.42,s,2.64,1.25)
+            d.box('iron',0,0,0,2.6,1.21,1.86,True)
+            for j in [-1,0,1]:
+                d.box('port',j*1.16,0,0,.055,1.25,1.9,True)
+            drum(d,0,0,1.86,.09,.32)
+        for sign in (-1,1):
+            # Pump and compound drive share a transverse shaft.
+            s=centre+sign*5.14
+            d=item('Circulator',hand*7.13,s,4.42,2.13,impeller=63,bore=29)
+            d.box('iron',0,0,0,4.4,2.07,.16,True)
+            x=-hand*1.27
+            def axle(u,v,r,mat):
+                d.rod(mat,(u,0,1.1),(v,0,1.1),r,True,28)
+            axle(x,hand*1.97,.108,'buff')
+            R=63*IN/2+.092
+            axle(x-.41,x+.41,R,'buff')
+            for j in [-1,1]:
+                axle(x+j*.38,x+j*.45,R+.044,'iron')
+                for i in range(16):
+                    a=i*tau/16
+                    y,h=.867*cos(a),1.1+.867*sin(a)
+                    d.rod('port',(x+j*.45,y,h),(x+j*.492,y,h),.036,True,6)
+            for u,r in [(.58,.22),(1.55,.342)]:
+                X=u*hand
+                drum(d,X,0,1.92,.67,r)
+                for j in [-1,1]:
+                    d.girder('iron',(X,j*.55,.16),(X,j*.18,1.92),.1,.12,True)
+                d.rod('buff',(X,0,1.1),(X,0,1.92),.065,True,14)
+            pipe=29*IN/2+.026
+            # Return below the inspection floor inside the outboard obstacle.
+            d.pipe('iron',[(x-hand*.44,0,1.1),(x-hand*.79,0,1.1),
+                           (x-hand*.86,0,.78),(x-hand*.86,0,-.12)],pipe,True,20)
+            axle(x-hand*.75,x-hand*.83,pipe+.05,'port')
+            d.pipe('iron',[(x,0,1.5),(x,0,2.48),(x+hand*.57,0,2.94),
+                           (x+hand*1.45,0,2.94),(x+hand*1.45,sign*1.67,2.94)],pipe,True,20)
+            for h in [2.04,2.17]:d.rod('port',(x,0,h),(x,0,h+.068),pipe+.067,True,20)
+            # Inboard pair of barrels under each condenser shoulder.
+            d=item('DualAir',hand*5.29,centre+sign*1.62,1.12,2.32,bore=36,stroke=21)
+            d.box('port',0,0,0,1.12,2.31,.15,True)
+            for j in [-1,1]:
+                y=j*.568
+                drum(d,0,y,.15,.91,18*IN+.034)
+                d.rod('buff',(0,y,1.06),(0,y,1.81),.069,True,12)
+                drum(d,0,y,1.81,.72,.247)
+                for u in [-.27,.27]:
+                    d.rod('iron',(u,y,1.04),(u,y,1.84),.034,True)
+            for j in [-1,1]:
+                d.pipe('iron',[(hand*.32,j*.57,.64),(hand*.86,j*.57,.64),
+                               (hand*1.47,j*.57,1.52)],.095,True,12)
+            d.pipe('buff',[(0,-.57,2.37),(0,-.57,2.74),(0,.57,2.74),(0,.57,2.37)],.047,True)
+        # Bilge and ballast allocations within the two engine compartments.
+        direct('BallastBilge',hand*2.02,139.17,12,18,14)
+        direct('Bilge',hand*2.02,140.19,10,16,12)
+    direct('Bilge',-5.28,157.63,10,16,12)
+
+    # The large boiler rooms each have a pair of See's ash ejectors in
+    # the 1911 description. The inquiry distinguishes their driving pumps.
+    for number,a,b,mid,length,xs in nav['boilerBanks']:
+        if number==1:continue
+        s=b-(2.17 if number==6 else .72)
+        for hand in (-1,1):
+            d=item('AshEjector',hand*5.86,s,.94,1.02)
+            d.box('iron',0,0,0,.84,.84,.12,True)
+            drum(d,0,0,.12,.49,.225)
+            d.sweep('port',[[(r*cos(j*tau/16),r*sin(j*tau/16),h) for j in range(16)]
+                            for h,r in [(.55,.17),(.93,.42),(1.02,.42),(1.02,.37),(.57,.125)]],True)
+            d.pipe('iron',[(0,0,.34),(0,-.39,.34),(0,-.39,2.63),
+                           (0,-.39,3.28),(hand*1.15,-.39,4.32)],.102,True,12)
+            for z in [1.27,2.5]:
+                d.rod('buff',(0,-.39,z),(0,-.39,z+.067),.15,True,16)
+        if number in [2,4,6]:
+            direct('BallastBilge',-3.66,s,12,18,14)

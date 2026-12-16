@@ -51,6 +51,9 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **WATCHPORT** · [D Deck watches](docs/sprint47.md) | Try **WATCHSTBD** for the other side. Turn outboard at the aft end for **WASHPORT** or **WASHSTBD**. |
 | **BOILER6** · [Machinery walk](docs/sprint48.md#watch-landing-to-generating-room) | Follow the starboard openings aft to **ENG**, **TUR** and **DYNAMO**. Use E or Open at each plate. |
 | **WATCH** · [Crew spirals](docs/sprint37.md) | Face aft and walk into the outer half of a stair to descend. Cross the landing to the inner half to climb back. Try **PIPE** for the tunnel and **STOKE** for the double doors. |
+| **SHOPSTAIR** · [Engineering stores](docs/sprint49.md) | Descend to the starboard workshop. Try **OILSTAIR** for the port stores. Both stair positions are inferred. |
+| **CIRCULATOR** · [Pumps and tanks](docs/sprint49.md#engineering-auxiliaries) | Inspect the turbine-room drive and **AIRPUMP**, then try **FEEDPUMP** and **ASH**. |
+| **BAGS** · [Baggage and berths](docs/sprint49.md#closing-the-remaining-separate-f-and-g-walks) | Walk aft to the mail stair. From **FPERM**, cross to port ahead of the fans. |
 | **ENGPORT** · [Engineering accommodation](docs/sprint37.md) | Descend to the F Deck officers’ alley. Try **ENGSTBD** for the transverse stair on the other side. |
 | **HOLD3** · [Cargo inspections](docs/sprint37.md) | Use **HOLD1**, **HOLD2**, **HOLD3**, **HOLD4P**, **HOLD4S**, **HOLD5** or **HOLD6** to inspect individual spaces. Access ladders remain unresolved. |
 | **MAIL** · [Lower decks](docs/sprint36.md) | Descend to the post office. Try **FROOMS** for second-class cabins or **GSTORES** for the cold stores. **STORES** starts at their E Deck approach. |
