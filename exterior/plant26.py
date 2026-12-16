@@ -88,7 +88,8 @@ def install(q,nav,batches):
         start=first if hand<0 else 122.94
         block(hand*6.11,(start+L)/2,7.1,L-start)
         if hand>0:block(7.11,(K+1.55+start)/2,5.1,start-K-1.55)
-        block(hand*6.52,K+.775,6.98,1.55)
+        # The port flat has individual bed collisions and a service lane.
+        if hand>0:block(hand*6.52,K+.775,6.98,1.55)
         plate(e,X,first,last,floor,5.64,.24)
         plate(e,X,first,last,z-.42,5.55,.33)
         for j in [-1,1]:

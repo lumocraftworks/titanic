@@ -22,7 +22,7 @@ function inspect(o){
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
  if(!o.isMesh||!/[.](glass|pane)$/.test(group))return
- const nonWindow=/BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery(?!55)/.test(group)
+ const nonWindow=/ThirdWash59|BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery(?!55)/.test(group)
  const {index,attributes:{position:p}}=o.geometry
  const parent=new Map(),points=[]
  const find=i=>parent.get(i)===i?i:find(parent.get(i))
@@ -213,6 +213,7 @@ for(const r of smoke){
 }
 const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).map(([g,a])=>[g,a.length]))
 console.log(tally)
+assert.equal(rows.filter(r=>r.group.includes('ThirdWash59')&&r.status==='other glass').length,nav.thirdWash59.length)
 assert.equal(tally.through,170)
 assert.equal(tally.surface,1040)
 assert.equal(tally['counter recess'],8)

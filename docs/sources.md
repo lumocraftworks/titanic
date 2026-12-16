@@ -1,5 +1,13 @@
 # Source register
 
+[Study 61](sprint61.md) explains the research archive, its retrospective index and its limits.
+
+[Study 60](sprint60.md) distinguishes the Hall refrigeration equipment from the fitted service lane.
+
+[Study 59](sprint59.md) compares third-class berths and washstands to a contemporary brochure.
+
+[Study 58](sprint58.md) records the stem casting, forward shell measurements and revised watch quarters.
+
 [Study 57](sprint57.md) registers both masts and bridge wings against the profile sheets and three departure photographs.
 
 [Study 56](sprint56.md) compares the stern lights, bow marks, hull silhouette, promenade and after canopy with period photographs and reconstructed elevations.

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research archive · RMS Titanic</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.news li:not([hidden]){grid-template-columns:1fr}
+.news li h2{border:0;margin:.25rem 0;padding:0;font-size:1.5rem}
+.news li p{color:#cad9de}
+summary{cursor:pointer;padding:.5rem 0;color:#efcf97}
+details a{display:block;padding:.4rem 0}
+mark{background:#f1d8a7;color:#112832}
+</style>
+</head>
+<body class="news" id="top">
+<header class="mast"><a href="../">RMS Titanic</a><a href="../whats-new/">What’s New</a><a href="../explore/">Open the explorer ↗</a></header>
+<main>
+<div class="banner"><p class="year">Plans, photographs and findings</p><h1>Research archive</h1></div>
+<form role="search">
+<label>Search studies and sources<input type="search" placeholder="Try mast, C-39 or B Deck" autocomplete="off"></label>
+<label>Study<select><option value="">All studies</option><option value="0">Source register</option></select></label>
+<button type="reset">Clear</button>
+</form>
+<div class="summary"><strong role="status"></strong><a href="?s=0">Browse source register</a></div>
+<p id="empty" hidden>No results. Try fewer words or clear the filters.</p>
+<ul></ul><a class="back" href="#top">Back to top ↑</a>
+</main>
+<script>
+const studies=/*studies*/
+const repo='https://github.com/lumocraftworks/titanic'
+const form=document.querySelector('form'),input=form.querySelector('input'),select=form.querySelector('select')
+const list=document.querySelector('ul'),params=new URLSearchParams(location.search)
+const numbers=new Set(studies.filter(s=>s.sprint&&!s.slug.endsWith('-plan')).map(s=>s.sprint))
+for(let i=Math.max(...numbers);i>0;i--)select.add(new Option('Sprint '+i+(numbers.has(i)?'':' · missing'),String(i)))
+select.value=params.get('s')||''
+input.value=params.get('q')||''
+const compact=t=>t.toLowerCase().normalize('NFD').replace(/\p{Mark}/gu,'')
+for(const s of studies){
+ s.label=s.sprint?'Sprint '+s.sprint+(s.sprint<=8?' · retrospective index':'')+(s.slug.endsWith('-plan')?' · plan':''):'Register'
+ s.text=compact([s.label,s.title,...s.paragraphs,...s.sources,...s.revisions].join(' '))
+}
+function add(parent,tag,text,href){
+ const el=document.createElement(tag)
+ el.textContent=text
+ if(href)el.href=href
+ parent.append(el)
+ return el
+}
+function show(s,terms){
+ const row=add(list,'li','')
+ add(row,'span',s.label).className='topic'
+ add(row,'h2',s.title)
+ const sections=s.paragraphs.slice(1)
+ const match=sections.find(p=>terms.length&&terms.every(t=>compact(p).includes(t)))||
+   sections.find(p=>terms.some(t=>compact(p).includes(t)))||
+   sections.find(p=>p.length>90)||''
+ const at=terms.some(t=>compact(match).includes(t))?Math.max(0,Math.min(...terms.map(t=>compact(match).indexOf(t)).filter(i=>i>=0),match.length)-90):0
+ const p=add(row,'p',at?'…':'')
+ const snippet=match.slice(at,at+320)
+ const term=terms.find(t=>compact(snippet).includes(t))
+ if(term){
+   const i=compact(snippet).indexOf(term)
+   p.append(snippet.slice(0,i))
+   add(p,'mark',snippet.slice(i,i+term.length))
+   p.append(snippet.slice(i+term.length))
+ }else p.append(snippet)
+ if(at+320<match.length)p.append('…')
+ const qualifier=match.match(/\b(?:documented|inferred|comparative|estimated|provisional|uncertain|unresolved)\b/i)
+ if(qualifier)add(row,'small','Wording in this passage · '+qualifier[0].toLowerCase())
+ const refs=add(row,'div','')
+ refs.className='refs'
+ const filepath='/docs/'+s.slug+'.md'
+ add(refs,'a','Read study',repo+'/blob/'+s.revisions[0]+filepath)
+ if(s.view)add(refs,'a','View aboard ↗','../explore/?'+s.view)
+ for(const n of s.links)if(numbers.has(n))add(refs,'a','Later study '+n,'?s='+n)
+ const details=add(row,'details','')
+ add(details,'summary',s.sources.length+' source links · '+s.revisions.length+' revisions')
+ if(s.sprint<=8&&s.sprint)add(details,'p','Grouped by early study titles. The first four share a checkpoint, so individual sprint boundaries remain uncertain.')
+ if(!s.sources.length)add(details,'p','No direct source URL indexed. Check the study for references to other notes.')
+ add(details,'a','Original study',repo+'/blob/'+s.revisions.at(-1)+filepath)
+ add(details,'a','Latest revision on main',repo+'/blob/main'+filepath)
+ details.addEventListener('toggle',()=>{
+
+ for(const id of s.revisions)add(details,'a','Commit '+id.slice(0,8),repo+'/commit/'+id)
+ for(const url of s.sources)add(details,'a',url,url)
+ },{once:true})
+}
+function filter(){
+ const q=input.value.trim(),terms=compact(q).split(/\s+/).filter(Boolean)
+ const search=new URLSearchParams()
+ if(q)search.set('q',q)
+ if(select.value)search.set('s',select.value)
+ if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(search.size?'?'+search:''))
+ list.replaceChildren()
+ const matches=studies.filter(s=>(!select.value||String(s.sprint)===select.value)&&terms.every(t=>s.text.includes(t)))
+ for(const study of matches)show(study,terms)
+ document.querySelector('[role=status]').textContent=matches.length+(matches.length===1?' study':' studies')
+ const empty=document.querySelector('#empty')
+ empty.hidden=matches.length!==0
+ empty.textContent=select.value>0&&!numbers.has(+select.value)?'No completed study is indexed for this sprint.':'No results. Try fewer words or clear the filters.'
+}
+form.onsubmit=e=>e.preventDefault()
+form.onreset=()=>setTimeout(()=>{filter();input.focus()},0)
+form.oninput=filter
+filter()
+</script>
+</body>
+</html>

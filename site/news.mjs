@@ -5,6 +5,7 @@ import {sources,verify} from '../tools/evidence.mjs'
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trimEnd()
 if(git('rev-parse','--is-shallow-repository')==='true')throw Error('What’s New requires full Git history')
 verify()
+await import('./research.mjs')
 const repo='https://github.com/lumocraftworks/titanic'
 const topics={R:'Rooms',A:'Routes',E:'Exterior',V:'Explorer',H:'Research',P:'Project'}
 const archive=new Map(readFileSync('site/archive.txt','utf8').trim().split('\n').map(line=>{

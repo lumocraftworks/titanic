@@ -369,6 +369,8 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
  views.push([name,x,-s,Math.atan2(u-x,s-target),-.38,'B'])
  shortcuts.push(code)
 }
+views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
+shortcuts.push('BERTH59')
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]

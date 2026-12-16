@@ -69,6 +69,8 @@ class Counter:
         self.q,self.top,self.sheer=q,top,sheer
         cfg=q.counterForm
         self.joints={}
+        self.bow={}
+        self.stripe=q.paint56['edgeDepth']
         self.run=Curve(cfg['setback'])
         self.depth=cfg['knuckleDepth']
         self.section=Curve([(s,x) for s,x,u in cfg['run60']])
@@ -84,7 +86,22 @@ class Counter:
                 return self.run(s)/(self.depth-stripe)
         raise ValueError(s)
 
+    def flare(self,x,s,z,original=None):
+        # Carry the 19.1 m line to the underside of the stripe. Interpolate
+        # station too, so the stem keeps its rake across the shell joint.
+        a,b=self.q.bowFairing
+        if s>=b or s not in self.bow:return x,s,z
+        X,U,Z=self.bow[s]
+        depth=next(l+(r-l)*(s-u)/(v-u) for (u,l),(v,r) in zip(self.stripe,self.stripe[1:]) if s<=v)
+        stop=self.edge(s)-depth-self.q.paint56['stripe']
+        t=min(1,(b-s)/(b-a))
+        k=max(0,min(1,(stop-z)/(stop-Z)))
+        a,u,_=original or (x,s,z)
+        t=t*t*(3-2*t)
+        return a+t*(x+k*(math.copysign(X,x)-x)-a),u+t*(s+k*(U-s)-u),z
+
     def surface(self,x,s,z):
+        if s<self.q.bowFairing[1]:return self.flare(x,s,z)
         if s<=self.run.x[0]:return x,s,z
         above=z-self.edge(s)+self.depth
         return x,s-max(0,self.run(s)-above*self.slope(s)),z
@@ -124,7 +141,7 @@ def build_form(q,stations,sheer):
         count=max(1,math.ceil((c-a)/(.64 if c<15 or a>185 else 2.4)))
         ss.extend(a+(c-a)*i/count for i in range(1,count))
         ss.append(c)
-    ss=sorted(set(ss)|{s for s,_ in q.paint56['edgeDepth'] if s>206})
+    ss=sorted(set(ss)|{s for s,_ in q.paint56['edgeDepth'] if s>206 or stem<s<q.bowFairing[1]})
     vertices=[];faces=[];indices={}
     def index(pt):
         key=tuple(round(v,6) for v in pt)
@@ -164,6 +181,9 @@ def build_form(q,stations,sheer):
         row=[(x,u,h if h<=low else low+(h-low)*(z-.18-low)/1.95) for x,u,h in row]
         assert all(a[2]<b[2] for a,b in zip(row,row[1:]))
         row.append((top(s),s,z))
+        if s<q.bowFairing[1]:
+            counter.bow[s]=next(p for p in row if abs(p[2]-low)<1e-6)
+            row=[p if p[2]<=low else counter.flare(top(s),s,p[2],p) for p in row]
         rows.append(counter.shape(s,row))
         counter.joints[s]=rows[-1][-1]
     for sign in [-1,1]:
