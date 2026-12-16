@@ -102,11 +102,11 @@ wall.geometry.boundsTree=new MeshBVH(wall.geometry)
 wall.raycast=acceleratedRaycast
 for(const r of rows){
  const {x,s,z,w,h,group}=r
- if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow|Gymnasium|Officers|SuiteLight)\.glass$/.test(group))continue
+ if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow|Gymnasium|Officers)\.glass$|^shell\.SuiteLight\.pane$/.test(group))continue
  const dir=Math.sign(x)*(/RestaurantWindow|SaloonLights|Second\./.test(group)?1:-1)
  let visible=0
  for(const u of [-.24,.24])for(const v of [-.2,.2]){
-  const ray=new Raycaster(new Vector3(x-dir*.20,z+v*h,s+u*w),new Vector3(dir,0,0),0,.199)
+  const ray=new Raycaster(new Vector3(x-dir*.20,z+v*h,s+u*w),new Vector3(dir,0,0),0,group==='shell.SuiteLight.pane'?.4:.199)
   if(!ray.intersectObject(wall).length)visible++
  }
  r.probes=visible
@@ -183,13 +183,14 @@ const families=[
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
  [/Gym|GrandEntrance/,'sprint18','entrance or gym'],
  [/Second[.]PictureWindow/,'sprint23','second class sash'],
- [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint12','suite joinery'],
+ [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint30','suite joinery'],
  [/Salon[.]DoorLeaf|Salon[.]Drum/,'sprint20','public room screen'],
  [/Lounge|Saloon|Reading/,'sprint20','A frontage'],
  [/Officers|Front|Cabin|DoorLights|A[.]Door/,'skin','elevation treatment'],
  [/^shell[.]glass$/,'raised-decks','mixed raised glazing']
 ]
-assert.equal(tally.component,306)
+assert.equal(rows.filter(o=>o.group==='shell.SuiteLight.pane'&&o.probes===4).length,14)
+assert.equal(tally.component,304)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

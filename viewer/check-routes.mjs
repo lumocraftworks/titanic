@@ -1,3 +1,4 @@
+import {suitePaths} from './suites30.js'
 import {check,results} from './check-mesh.mjs'
 import {clear,move,nav,ladder,floor,views,p,q,shortcuts,walk} from './walk.js'
 import assert from 'node:assert/strict'
@@ -119,6 +120,7 @@ for(const [end,spec] of Object.entries(q.wellStairs)){
 // Cross the promenade between the hold trunks, circle the combined
 // stair under the poop and take every bank down to the deck below.
 for(const side of [-1,1]){
+ for(const path of suitePaths(side))roundTrip(path)
  const X=side*q.privateB[5]
  roundTrip([[X,57.7,'B'],[X,78.98,'B'],[side*11.66,78.98,'B'],[side*11.66,65.44,'B']])
  for(const s of [58.5,61.2,77.7])assert(!clear(side*13.2,-s,'B'))

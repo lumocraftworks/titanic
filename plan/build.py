@@ -57,6 +57,15 @@ for o,i in zip((o for o in spaces if o['deck']=='C'),retained):
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     add('C',a,b,l,r,k,label)
     spaces[-1].update(id=f'C{i:03}',grade='14b · arrangement inferred')
+for label,a,b,l,r,k in nav['parlours']:
+    if 'sitting room' in label:
+        o=next(o for o in spaces if o['id']==('B019' if l<0 else 'B020'))
+        assert o['box']==[a,b,l,r]
+        o['name']=label
+    else:
+        add('B',a,b,l,r,k,label)
+        o=spaces[-1]
+    o['grade']='Exhibit 14 B · fit inferred'
 for u,v in combinations(spaces,2):
     if u['deck']!=v['deck']:continue
     a,b,l,r=u['box'];c,e,m,n=v['box']

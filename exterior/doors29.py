@@ -12,14 +12,17 @@ def record(d,w,h,label='',kind='front',reverse=False):
 
 def accommodation(routes,batches,deck):
     from skin import zone
-    for _,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']:
+    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']:
         if any(t in label.lower() for t in ['cross passage','branch','alley','wash passage','single cabin passage']):continue
         w=width-.032
         # Keep the approaches to the perpendicular C-67 and C-73 wardrobes clear.
         hand=-1 if label in ('C-69','C-75') else 1
-        t=Parts(batches,'RoomLeaf',zone(s),(x,s,deck(x,s,'C')),(0,hand) if axis=='x' else (1,0))
+        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (1,0))
         # Keep a single moving assembly in the regional file, including both handles.
-        record(t,w,2.04,label,'room')
+        record(t,w,2.04,label,'room' if level=='C' else 'suite')
+        if level=='B':
+            leaves[-1]['turn']=1 if axis=='s' else (1 if x>0 else -1)*(-1 if 'bath' in label else 1)
+            for j in [-1,1]:t.box('deck',j*(w/2-.03),0,.08,.055,.056,1.92,True)
         t.box('deck',0,0,.026,w,.04,2.014,True)
         for face in (-1,1):
             for z,h in [(.14,.41),(.69,.42),(1.24,.67)]:

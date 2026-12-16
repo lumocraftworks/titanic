@@ -18,6 +18,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **B51** · [Parlour suites and triple cabins](docs/sprint30.md) | Enter the private promenade through the sitting room. Try **B54** for the port bedroom or **C32** for a three-berth room. |
 | **DOOR** · [Working doors and furniture](docs/sprint29.md) | Face C-69 and press **E** or tap **Open**. Step through and look back to close it. **Whole ship** can operate all registered doors at once. |
 | **C69** · [C Deck accommodation](docs/sprint28.md) | Search for a number such as **C-69** or **C56**. The [room register](docs/spaces/cabins28.csv) distinguishes regular places from optional upper berths. |
 | **W27** · [C-76 window](docs/sprint27.md) | Look through a port sidelight at standing and seated height. Compare the [shipwide glazing audit](docs/spaces/windows28.csv). |
@@ -34,7 +35,7 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **857 volumes** and the [access register](docs/spaces/access.csv) places **1,498 markers** across 1,179 links as of [Sprint 28](docs/sprint28.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **873 volumes** and the [access register](docs/spaces/access.csv) places **1,519 markers** across 1,200 links as of [Sprint 30](docs/sprint30.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 

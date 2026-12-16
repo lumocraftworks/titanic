@@ -654,8 +654,8 @@ E,port,61.950,-14.032,-8.334,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 C,port,61.950,-14.000,-2.574,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 C,starboard,61.950,14.000,-2.574,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 E,starboard,61.950,14.032,-8.334,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-B,port,62.295,-8.161,0.086,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint12,suite joinery
-B,starboard,62.295,8.161,0.086,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint12,suite joinery
+B,port,62.295,-8.161,0.086,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint30,suite joinery
+B,starboard,62.295,8.161,0.086,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint30,suite joinery
 A,port,62.500,-6.901,2.786,0.274,0.274,,shell.A.Door.glass,component,,skin,elevation treatment
 A,starboard,62.500,6.901,2.786,0.274,0.274,,shell.A.Door.glass,component,,skin,elevation treatment
 A,port,62.586,-13.120,,0.960,1.120,,A.Sash,lowered,,,
@@ -671,8 +671,8 @@ E,port,62.850,-14.034,-8.350,0.332,0.331,0.390,shell.Lights.glass,surface,5,,
 F,port,62.850,-14.006,-11.150,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,starboard,62.850,14.006,-11.150,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 D,starboard,62.850,14.038,-5.920,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
-B,port,63.185,-8.161,0.069,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint12,suite joinery
-B,starboard,63.185,8.161,0.069,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint12,suite joinery
+B,port,63.185,-8.161,0.069,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint30,suite joinery
+B,starboard,63.185,8.161,0.069,0.274,0.274,,shell.LobbyLeaf.glass,component,,sprint30,suite joinery
 C,port,63.750,-14.000,-2.607,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 E,starboard,63.750,14.036,-8.367,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 C,starboard,63.800,14.000,-2.608,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
@@ -683,14 +683,14 @@ A,starboard,63.958,13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,port,64.360,-6.821,2.692,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 A,starboard,64.360,6.649,2.713,0.800,1.420,,bridge.Salon.Sash.glass,A inner,,,
 A,starboard,64.360,6.821,2.692,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
-B,port,64.473,-12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,port,64.473,-10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,starboard,64.473,10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,starboard,64.473,12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,port,64.539,-12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,port,64.539,-10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,starboard,64.539,10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
-B,starboard,64.539,12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint12,suite joinery
+B,port,64.473,-12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,port,64.473,-10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,starboard,64.473,10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,starboard,64.473,12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,port,64.539,-12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,port,64.539,-10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,starboard,64.539,10.416,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
+B,starboard,64.539,12.524,-0.166,0.473,0.901,,bridge.BPartition.glass,component,,sprint30,suite joinery
 D,port,64.650,-14.043,-5.224,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
 D,port,64.650,-14.041,-5.944,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 E,port,64.650,-14.037,-8.384,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
@@ -706,8 +706,8 @@ B,port,65.300,-13.380,-0.141,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,65.300,13.380,-0.141,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,65.329,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,65.329,13.120,,0.960,1.120,,A.Sash,lowered,,,
-B,port,65.470,-9.651,-0.131,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,65.470,9.651,-0.131,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
+B,port,65.470,-9.630,-0.131,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,65.470,9.630,-0.131,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 C,port,65.600,-14.000,-2.636,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 A,port,66.200,-6.821,2.667,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 A,starboard,66.200,6.649,2.688,0.800,1.420,,amidships.Salon.Sash.glass,A inner,,,
@@ -721,21 +721,21 @@ B,port,66.700,-13.380,-0.156,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,66.700,13.380,-0.156,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,66.701,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,66.701,13.120,,0.960,1.120,,A.Sash,lowered,,,
-B,port,66.800,-9.731,-0.015,0.274,0.274,,shell.SuiteLeaf.glass,component,,sprint12,suite joinery
-B,starboard,66.800,9.731,-0.015,0.274,0.274,,shell.SuiteLeaf.glass,component,,sprint12,suite joinery
+B,port,66.800,-9.731,-0.015,0.274,0.274,,shell.SuiteLeaf.glass,component,,sprint30,suite joinery
+B,starboard,66.800,9.731,-0.015,0.274,0.274,,shell.SuiteLeaf.glass,component,,sprint30,suite joinery
 D,port,67.400,-14.046,-5.266,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
 D,port,67.400,-14.044,-5.986,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 D,port,67.400,-13.269,-5.626,0.930,1.540,,shell.SaloonLights.glass,stacked pair,4,,
 D,starboard,67.450,13.269,-5.626,0.930,1.540,,shell.SaloonLights.glass,stacked pair,4,,
 D,starboard,67.450,14.044,-5.986,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 D,starboard,67.450,14.046,-5.266,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
+B,port,67.990,-9.630,-0.158,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,67.990,9.630,-0.158,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 B,port,68.000,-13.380,-0.170,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,68.072,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,68.072,13.120,,0.960,1.120,,A.Sash,lowered,,,
 B,starboard,68.100,13.380,-0.171,0.780,1.104,,shell.Utley.glass,B bay,,,
 T+,starboard,68.257,8.481,5.459,0.762,1.626,,shell.Gymnasium.glass,component,4,sprint18,entrance or gym
-B,port,68.280,-9.651,-0.161,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,68.280,9.651,-0.161,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
 E,port,68.350,-14.044,-8.436,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 F,port,68.350,-14.029,-11.256,0.298,0.297,0.350,shell.Lights.glass,surface,5,,
 E,starboard,68.350,14.044,-8.436,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
@@ -754,8 +754,8 @@ B,port,69.400,-13.380,-0.185,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,69.400,13.380,-0.185,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,69.444,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,69.444,13.120,,0.960,1.120,,A.Sash,lowered,,,
-B,port,69.540,-9.651,-0.175,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,69.540,9.651,-0.175,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
+B,port,69.540,-9.630,-0.175,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,69.540,9.630,-0.175,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 T+,starboard,70.081,8.481,5.439,0.762,1.626,,shell.Gymnasium.glass,component,4,sprint18,entrance or gym
 E,port,70.150,-14.046,-8.466,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 C,port,70.150,-14.000,-2.696,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
@@ -784,8 +784,8 @@ A,port,72.187,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,72.187,13.120,,0.960,1.120,,A.Sash,lowered,,,
 B,port,72.200,-13.380,-0.215,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,72.200,13.380,-0.215,0.780,1.104,,shell.Utley.glass,B bay,,,
-B,port,72.670,-9.651,-0.209,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,72.670,9.651,-0.209,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
+B,port,72.670,-9.630,-0.209,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,72.670,9.630,-0.209,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 T+,starboard,72.816,8.566,5.938,0.156,0.156,,amidships.Gymnasium.glass,component,,sprint18,entrance or gym
 D,port,72.900,-14.050,-5.345,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
 D,starboard,72.900,14.050,-5.345,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
@@ -802,8 +802,8 @@ A,starboard,73.559,13.120,,0.960,1.120,,A.Sash,lowered,,,
 T+,starboard,73.728,8.481,5.400,0.762,1.626,,shell.Gymnasium.glass,component,4,sprint18,entrance or gym
 C,port,73.800,-14.000,-2.745,0.203,0.203,0.260,shell.CabinReveal.pane,through,,,
 C,starboard,73.850,14.000,-2.746,0.195,0.195,0.250,shell.CabinReveal.pane,through,,,
-B,port,74.080,-9.651,-0.224,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,74.080,9.651,-0.224,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
+B,port,74.080,-9.630,-0.224,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,74.080,9.630,-0.224,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 A,port,74.420,-5.071,2.587,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 A,starboard,74.420,4.899,2.607,0.800,1.420,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,74.420,5.071,2.587,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
@@ -817,13 +817,13 @@ B,port,74.900,-13.380,-0.244,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,74.900,13.380,-0.244,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,74.930,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,74.930,13.120,,0.960,1.120,,A.Sash,lowered,,,
-B,port,75.490,-9.651,-0.239,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,75.490,9.651,-0.239,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
 T+,starboard,75.551,8.481,5.380,0.762,1.626,,shell.Gymnasium.glass,component,4,sprint18,entrance or gym
 D,port,75.650,-14.051,-5.385,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
 D,starboard,75.650,14.051,-5.385,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
 D,port,75.650,-14.051,-6.105,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 D,port,75.650,-13.269,-5.745,0.760,1.540,,shell.SaloonLights.glass,stacked pair,4,,
+B,port,75.650,-9.630,-0.241,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,75.650,9.630,-0.241,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 D,starboard,75.650,13.269,-5.745,0.810,1.540,,shell.SaloonLights.glass,stacked pair,4,,
 D,starboard,75.650,14.051,-6.105,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 B,port,76.300,-13.380,-0.259,0.780,1.104,,shell.Utley.glass,B bay,,,
@@ -847,8 +847,6 @@ A,port,77.100,-8.499,2.559,1.170,1.420,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,77.150,4.899,2.578,0.800,1.420,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,77.150,5.071,2.557,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 T+,starboard,77.374,8.481,5.360,0.762,1.626,,shell.Gymnasium.glass,component,4,sprint18,entrance or gym
-B,port,77.450,-9.731,-0.130,0.274,0.274,,shell.SuiteLeaf.glass,component,,sprint12,suite joinery
-B,starboard,77.450,9.731,-0.130,0.274,0.274,,shell.SuiteLeaf.glass,component,,sprint12,suite joinery
 B,port,77.600,-13.380,-0.273,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,77.674,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,77.674,13.120,,0.960,1.120,,A.Sash,lowered,,,
@@ -858,8 +856,8 @@ C,port,78.400,-14.000,-2.815,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 C,starboard,78.400,14.000,-2.815,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 F,starboard,78.400,14.051,-11.375,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
 E,starboard,78.400,14.052,-8.575,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-B,port,78.840,-9.651,-0.275,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
-B,starboard,78.840,9.651,-0.275,0.720,1.360,,shell.SuiteLight.glass,component,4,sprint12,suite joinery
+B,port,78.840,-9.630,-0.275,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
+B,starboard,78.840,9.630,-0.275,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 B,port,79.000,-13.380,-0.289,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,79.000,13.380,-0.289,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,79.045,-13.120,,0.960,1.120,,A.Sash,lowered,,,

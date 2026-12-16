@@ -9,7 +9,7 @@ const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
 assert.equal(rooms.length,249)
-assert.equal(leaves.length,651)
+assert.equal(leaves.length,663)
 useDoorCollision(blocks)
 for(const d of rooms){
  assert(blocks(d.x,d.s,'C'),d.label)

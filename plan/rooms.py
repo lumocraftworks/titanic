@@ -111,9 +111,10 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     one(d,48,59.75,-8.06,8.06,'R|Forward Grand Staircase and lifts|!p58.23|!s58.23')
     pair(d,48,55.92,8.06,13.5,'C|Forward suites')
     pair(d,55.92,64.6,8.06,13.45,'R|Boarding lobby|!a11.47')
-    one(d,59.75,64.6,-8.06,8.06,'C|Parlour suites forward')
-    pair(d,64.6,79.84,9.63,13.45,'P|Private promenade|p66.8|p77.45')
-    pair(d,64.6,79.84,3.3,9.63,'C|Parlour suites')
+    one(d,59.75,64.6,-8.06,8.06,'R|Forward entrance return')
+    pair(d,64.6,79.84,9.63,13.45,'P|Private promenade')
+    # B019–20 assigned to the sitting rooms in build.py.
+    pair(d,64.6,68.45,4.62,9.63,'P|Parlour suites')
     one(d,64.6,79.84,-3.3,3.3,'V|Second uptake')
     cabins(d,79.84,129,'First-class rooms and suites')
     for a,b,n in [(79.84,103,'Suite bathrooms and linen'),(103,114.8,'Third uptake and pantry'),(114.8,117.36,'Stewards’ through stair'),(117.36,129,'Engine casing')]:

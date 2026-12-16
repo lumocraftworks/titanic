@@ -50,7 +50,9 @@ for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B
      const x=sign*((s===136.2&&level==='A'?q.smokeBase:width)-.42)
      const dir=s===a?-1:1
      const ray=new Raycaster(new Vector3(x,floor(x,-s,level)+h,s-dir*.22),new Vector3(0,0,dir),0,.19)
-     assert(ray.intersectObject(wall).length,[s,x,h,level].join())
+     // B now continues directly into the forward entrance return.
+     const open=level==='B'&&s===59.75
+     assert.equal(ray.intersectObject(wall).length===0,open,[s,x,h,level].join())
      ends++
    }
    if(a===129&&level==='B')continue

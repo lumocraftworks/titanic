@@ -119,3 +119,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Private promenades, D and E routes and cargo winches
 
 [Study 12](sprint12.md) compares the inquiry and D/E plans with the shell register, locates the private promenades on the B plan, measures Father Browne’s A Deck photograph and registers the four three-ton cargo winches against Shipbuilder figure 130. It records the conflicting dimensions, camera assumptions and remaining archive leads.
+
+## First-class cabin and suite interiors
+
+[Study 30](sprint30.md) registers the B Deck private promenades and C Deck triple cabins against the respective strips of Court Exhibit 14. It compares the fitted berth counts with the June 1911 Shipbuilder examples and records where the wardrobe, bath, window and passage arrangements remain inferred. The [C Deck inventory](spaces/cabins28.csv) records the current model fit. See [study 29](sprint29.md) for the Olympic furniture comparison.

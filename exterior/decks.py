@@ -112,6 +112,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         box('shell','deck',side*4.98,27.68,8.5088,4.07,1.28,.12)
     from officers import rooms
     rooms(q,solid,box)
+    hand,depth=q.chart
+    routes['obstacles'].append(['T',28.32+depth-.54,28.32+depth,*sorted([hand*1.82,hand*3.02])])
     box('shell','deck',0,38.16,Z['T']+2.87,14.1,19.68,.12)
     for a,b,r,h in [(62,80.4,3.3,2.9),
                     (99.7,front,3.15,2.9),(119,130,6.1,2.84),

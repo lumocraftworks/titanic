@@ -15,7 +15,7 @@ def rooms(q,solid,box):
     solid('T',b,48,-6.95,6.95,2.87)
     # Chart table, shallow locker and pilot berth share their walking footprints.
     for sign,l,r,start,end,h in [(hand,.07,1.77,b-.626,b,.92),
-            (hand,1.82,3.02,b-.54,b,2.23),(-hand,2.38,3.02,a+.063,b,.49),
+            (-hand,2.38,3.02,a+.063,b,.49),
             (-hand,.86,1.39,b-.49,b,.86)]:
         solid('T',start,end,*sorted((sign*l,sign*r)),h,'deck','bridge')
 
@@ -47,6 +47,14 @@ def fit(q,batches,deck):
         table.box('deck',0,.31,.303+i*.146,1.578,.049,.134,True)
         for x in [-.52,.52]:
             table.rod('buff',(x,.327,.367+i*.146),(x,.373,.367+i*.146),.023,True)
+    # Shallow case at the old solid footprint, with open shelving.
+    for x in [1.865,2.42,2.975]:
+        case=part('ChartCase',hand*x,b-.265)
+        case.box('deck',0,0,0,.046,.53,2.17,True)
+    case=part('ChartCase',hand*2.42,b-.265)
+    for z in [.04,.44,.87,1.3,1.73,2.13]:
+        case.box('deck',0,0,z,1.16,.49,.041,True)
+        case.box('deck',0,.241,z,1.16,.023,.067,True)
     for t in (2.13,2.71):door(part('ChartLocker',hand*t,b-.54),.51,2.095)
     bed=part('PilotBerth',-hand*2.7,(a+b)/2)
     bed.box('chalk',0,0,.49,.59,depth-.16,.132,True)

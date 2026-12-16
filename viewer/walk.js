@@ -128,11 +128,19 @@ export const views=[
 export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80','ENG','CYL','TUR','EST','W27']
 for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0].slice(2))){
  const use=['C-55','C-62'].includes(name)?'sitting room':'cabin'
- views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,yaw,-.26,'C'])
+ // Include the folded upper in the first view of the compact triples.
+ const angle={'C-7':-.93,'C-32':2.12,'C-33':-2.12,'C-38':2.23,'C-39':.62}[name]
+ views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,angle??yaw,angle?-.36:-.26,'C'])
  shortcuts.push(name.replace('-',''))
 }
 views.push(['C-69 · cabin door',7.6,-98.66,Math.PI/2,-.23,'C'])
 shortcuts.push('DOOR')
+for(const [name,a,b,l,r,kind] of nav.parlours){
+ if(kind!=='P'&&kind!=='C')continue
+ const hand=Math.sign(l),sit=kind==='P'
+ views.push([name,hand*(sit?6.43:6.18),-(sit?67.09:(a+b)/2),hand*(sit?.57:1.64),-.24,'B'])
+ shortcuts.push(name.slice(0,4).replace('-',''))
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -230,6 +238,10 @@ export function zone(x,y,level='W'){
  if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · class division lobby'
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  const {smoke,library,saloon}=q.secondClass
+ if(level==='B'){
+   const room=nav.parlours.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(room)return 'B Deck · '+room[0]
+ }
  if(level==='B'&&s>=161.5&&s<164.5&&ax<3)return 'B Deck · second-class forward staircase'
  if(level==='j'&&s>=176.03&&ax<3)return 'D Deck · second-class after staircase'
  if(level==='B'&&s>smoke[0]&&s<smoke[1]&&ax<smoke[2])return 'B Deck · second-class smoking room'
@@ -531,6 +543,7 @@ export function guidance(pos){
  if(pos.level==='E'&&s>0)return 'Port · aft to the working passage or forward around the stair to descend'
  if(pos.level==='E'||(pos.level==='f'&&s<0))return 'Pass inboard of the stair and face forward to descend'
  if(['f','g','i'].includes(pos.level))return 'Lowest landing · return up the stair'
+ if(pos.level==='B'&&s>=64.6&&s<79.84&&Math.abs(pos.x)<9.63)return 'Suite alley inboard · private promenade through the sitting room'
  if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'

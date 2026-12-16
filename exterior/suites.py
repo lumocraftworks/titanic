@@ -16,8 +16,8 @@ def suites(q,routes,area,solid,box):
     solid('B',aft,129,-13.45,13.45,2.74)
     for sign in [-1,1]:
         solid('B',fore,aft,*sorted([sign*turn,sign*13.45]),2.74)
-    solid('B',59.75,b,-lobby,lobby,2.62)
-    solid('B',b,c,-inner,inner,2.62)
+    import parlour30
+    parlour30.rooms(q,routes,area,solid,box)
     for side in [-1,1]:
         def wall(u,v,l,r):
             solid('B',u,v,*sorted([l*side,r*side]),2.62)
@@ -65,14 +65,19 @@ def trim(q,batches,deck):
             for h in [.957,2.082]:d.box('deck',0,0,h-.024,w+.11,.223,.052,True)
             d.box('port',0,.066,1.014,.178,.032,.026,True)
             d.box('chalk',0,.071,.861,w+.14,.083,.068,True)
-        # Inboard frontage stays closed. The paired partition leaves are
+        # Only the sitting room opens onto the gallery. The partition leaves are
         # parked against the screen for an inspection walk in each direction.
-        for u in [66.8,77.45]:
+        for u in [66.8]:
             door(at('SuiteLeaf',inner,u,1),.862,2.06,True)
-        for s in [65.47,68.28,69.54,72.67,74.08,75.49,78.84]:
+        from parlour30 import LIGHTS
+        for s in LIGHTS:
             light=at('SuiteLight',inner,s,1)
             light.origin.z+=.82
-            frame(light,.72,1.36,False,2)
+            frame(light,.72,1.36,False,2,glazed=False)
+            light.box('pane',0,0,0,.72,.009,1.36)
+            for j in [-1,1]:
+                light.box('deck',.36*j,-.06,-.04,.058,.056,1.44,True)
+            for z in [-.045,1.35]:light.box('deck',0,-.068,z,.78,.08,.054,True)
         for u in [62.74]:
             for k in [-1,1]:door(at('LobbyLeaf',lobby,u+k*.445,1),.86,2.081,True)
         d=Parts(batches,'BPartition','bridge',(sign*opening,b,deck(opening,b,'B')))
@@ -100,7 +105,7 @@ def trim(q,batches,deck):
         d.box('iron',0,0,0,1.4,.236,.026,True)
 
 def gallery(q,batches,deck,routes):
-    """Frame rhythm and furnishings are estimates. Cupboard and cabin doors stay shut."""
+    """Frame rhythm and furnishings are estimates. See study 30 for suite access."""
     _,start,end,wall,_,axis=q.privateB
     for sign in [-1,1]:
         def part(x,s,name='Gallery'):
@@ -171,7 +176,7 @@ def gallery(q,batches,deck,routes):
                 y=h*((j+.5)*2/n-1)
                 d.girder('deck',at(-.205,y,.432),at(-tilt,y,.928),.019,.039,True)
         # Pierced brass radiator fronts against the inboard wall.
-        for s in [67.31,76.42]:
+        for s in [75.95,76.74]:
             d=part(wall+.09,s,'Detail.Heater')
             d.box('iron',0,0,.141,.115,.644,.511,True)
             for j in [-1,1]:
@@ -182,7 +187,7 @@ def gallery(q,batches,deck,routes):
             for i in range(9):d.box('buff',sign*.075,0,.18+i*.051,.017,.589,.014,True)
             routes['obstacles'].append(['B',s-.33,s+.33,*sorted([sign*wall,sign*(wall+.18)])])
         for s in [69.91,74.11]:seat(12.59,s,1.9812,-sign,True,.247)
-        for i,s in enumerate([65.52,66.08,67.65,69,70.6,71.32,72.88,73.64,74.44,75.19]):
+        for i,s in enumerate([65.52,65.98,67.75,69,70.6,71.32,72.88,73.64,74.44,75.19]):
             seat(10.13,s,.526,sign,i%2==0,.257)
         for s in [66.32,67.17,76.43 if sign>0 else 77.55]:
             seat(12.45,s,.657,-sign,True,.371)

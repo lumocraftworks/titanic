@@ -3,9 +3,10 @@ import * as T from 'three'
 // Keep transforms independent of the lifetime of individual GLB sections.
 // Coordinates in the exported model are starboard, elevation, station aft.
 export function doorSystem(schedule,spaces=[],obstacles=[]){
- const partitions=obstacles.filter(([level,a,b,l,r])=>level==='C'&&Math.min(b-a,r-l)<.16)
- function behindWall(eye,dx,ds){
-   for(const [,a,b,l,r] of partitions){
+ const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B')&&Math.min(b-a,r-l)<.16)
+ function behindWall(level,eye,dx,ds){
+   for(const [deck,a,b,l,r] of partitions){
+     if(deck!==level)continue
      const x1=(l-eye.x)/(dx||1e-9),x2=(r-eye.x)/(dx||1e-9)
      const s1=(a-eye.z)/(ds||1e-9),s2=(b-eye.z)/(ds||1e-9)
      if(Math.max(0,Math.min(x1,x2),Math.min(s1,s2))<Math.min(.98,Math.max(x1,x2),Math.max(s1,s2)))return true
@@ -43,11 +44,17 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    if(!presses.has(d.label))presses.set(d.label,[])
    presses.get(d.label).push(d)
  }
+ function partners(d){
+   if(d.kind==='press')return presses.get(d.label)
+   if(d.family==='LobbyLeaf')return families.get(d.family).filter(o=>o.x===d.x)
+   return [d]
+ }
  const moving=new Set()
  let revision=0
  function set(d,open,eye){
-   if(!open&&eye&&d.kind==='room'&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)return false
-   for(const leaf of d.kind==='press'?presses.get(d.label):[d]){
+   const group=partners(d)
+   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite')&&distance(o,eye.x,eye.z,o.ux,o.us)<.26))return false
+   for(const leaf of group){
      leaf.open=open
      moving.add(leaf)
    }
@@ -57,7 +64,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    if(!moving.size)return false
    revision++
    for(const d of moving){
-     if(!d.open&&d.kind==='room'&&eye&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)d.open=true
+     if(!d.open&&(d.kind==='room'||d.kind==='suite')&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
      const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
      d.angle=d.turn*t*t*(3-2*t)*Math.PI/2
      const c=Math.cos(d.angle),s=Math.sin(d.angle)
@@ -72,9 +79,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    const t=Math.max(0,Math.min(d.w,x*dx+s*ds))
    return Math.hypot(x-t*dx,s-t*ds)
  }
- const rooms=leaves.filter(d=>d.kind==='room')
+ const rooms={C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
  function blocks(x,s,level){
-   return level==='C'&&rooms.some(d=>Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
+   return rooms[level]?.some(d=>Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.
@@ -142,6 +149,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    for(const d of leaves){
      if(Math.abs(eye.z-d.s)>3||Math.abs(eye.x-d.x)>3||eye.y<d.z||eye.y>d.z+d.h+.15)continue
      if((d.kind==='room'||d.kind==='press')&&level!=='C')continue
+     if(d.kind==='suite'&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
      if(d.kind==='press'&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
      // Aim at the leaf or the original opening to shut it from either side.
@@ -151,7 +159,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
        const along=a*dir.x+b*dir.z,lateral=Math.abs(a*dir.z-b*dir.x)
        if(r>.26&&(along<=0||lateral>d.w*.48+along*.23))continue
        const score=r+2*lateral
-       if(score>=best||level==='C'&&behindWall(eye,a,b))continue
+       if(score>=best||(level==='C'||d.kind==='suite')&&behindWall(level,eye,a,b))continue
        best=score
        result=d
      }

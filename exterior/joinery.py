@@ -27,6 +27,15 @@ def door(d,w,h,light=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
+        if d.name in ('SuiteLeaf','LobbyLeaf'):
+            from doors29 import leaves
+            leaf=leaves[-1]
+            leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
+            leaf['turn']*=-1
+            # The room side now needs a grip as well as the gallery face.
+            d.box('iron',w*.35,0,.87,.068,.022,.213,True)
+            d.rod('iron',(w*.35,0,1),(w*.35,-.085,1),.024,True)
+            d.rod('iron',(w*.35,-.085,1),(w*.35-.13,-.085,1),.019,True)
     fixed=Parts(d.batches,'FixedJamb.'+d.name,d.section,d.origin,d.axis[:2])
     d.box('deck',0,.035,.015,w,.065,h)
     fixed.box('iron',0,.075,0,w+.16,.18,.035,True)

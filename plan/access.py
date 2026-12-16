@@ -150,6 +150,9 @@ def connections(q,nav,layout):
     for row in nav['suiteDoors'][:4]:cabin(row)
     for _,s,x,width,label,axis in nav['roomDoors']:
         link('threshold',label,['C',s,x],None,width,'model · 14b · inferred')
+    link('open edge','Forward Grand entrance return',['B',59.75,0],None,16.12,'model · B suite fit inferred')
+    for level,s,x,w,label,axis in nav['bDoors']+nav['bOpen']:
+        link('threshold',label,[level,s,x],None,w,'model · B suite fit inferred')
     spiral=nav['spiral']
     link('spiral','Galley to restaurant pantry',['D',spiral['s'],spiral['x']],['B',spiral['s'],spiral['x']],None,'model · comparative route · dimensions inferred')
     for row in nav['suiteDoors'][4:]:cabin(row)
