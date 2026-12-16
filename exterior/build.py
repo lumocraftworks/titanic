@@ -159,7 +159,7 @@ for s,t in zip(cuts,cuts[1:]):
         left,right=side(s),side(t)
         def joint(row):
             u=row[0][1]
-            if u<=206:return row[0]
+            if u<=206:return counter_form.surface(*row[0])
             X,S,Z=counter_form.joints[u]
             return sign*X,S,Z
         absolute('hull',[joint(left),counter_form.surface(*left[1]),
@@ -172,7 +172,7 @@ for s,t in zip(cuts,cuts[1:]):
             y,Y=[upper(u)-interp(paint['edgeDepth'],u) for u in (s,t)]
             w=paint['stripe']
             if h[2]<=y-w and H[2]<=Y-w:
-                absolute('hull',points[::sign],part='UpperSide')
+                counter_panel('hull',points,sign)
             elif l[2]>=y and L[2]>=Y:
                 absolute('chalk',points[::sign],part='UpperSide')
             else:
@@ -249,14 +249,14 @@ from recess import recesses
 recesses(q,batches,deck_z)
 anchors(batches,p,deck_z,routes,q)
 from ground_tackle import ground_tackle
-ground_tackle(batches,routes,deck_z,q,curve)
 from mooring import mooring
 mooring(batches,routes,deck_z,width,q)
 from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
 from skin import openings,fasteners
-skin.register_counter(counter_form.run.x[0])
+skin.register_counter(counter_form.run.x[0],q.bowFairing[1])
+ground_tackle(batches,routes,deck_z,q,skin)
 openings(skin,register,q)
 plating(q,skin,register)
 fasteners(q,skin,register)

@@ -9,8 +9,9 @@ FORE=-26.8
 ENTRY=3.36
 WASH=6.63
 # Inside the measured D shell, stepping down toward the bow.
-BANDS=[(BACK,7.99),(-12.7,7.60),(-14.4,7.12),(-16.6,6.65),
-       (-18.8,6.14),(-20.95,5.54),(-23.1,5.09),(-24.65,4.68),(-25.84,4.37)]
+BANDS=[(BACK,7.99),(-12.55,7.48),(-14.4,6.98),(-16.6,6.32),
+       (-19.1,5.77),(-21.1,5.12),(-23.1,4.65),(-24.65,4.22),
+       (-25.84,4.04),(-26.32,3.87)]
 def build(q,nav,batches,deck,box):
     z=q.levels['U']
     walks=nav['watchWalks']=[]
@@ -43,7 +44,7 @@ def build(q,nav,batches,deck,box):
             d.box('chalk',.67,0,h+.144,.38,.49,.086,True)
             d.box('deck',-.59,0,h+.144,.61,.63,.045,True)
         for j in range(5):d.rod('iron',(-.945,-.33,.23+j*.26),(-.945,.33,.23+j*.26),.018,True)
-    solid(0,FORE,8.74,.07)
+    solid(0,FORE,2*BANDS[-1][1],.07)
     solid(0,(FORE-15.65)/2,.09,-15.65-FORE)
     solid(0,(BACK-15.65)/2,4.64,BACK+15.65)
     for side,hand in enumerate((-1,1)):
@@ -68,10 +69,12 @@ def build(q,nav,batches,deck,box):
             if i:wall(w,BANDS[i-1][1],b)
         # Paired transverse bays and four longitudinal racks under the outboard frames.
         for j in range(10):rack(hand*1.06,-16.18-2.04*(j//2)-.77*(j%2))
-        for j in range(13):
+        for j in range(12):
             s=-13.47-1.98*(j//2)-.77*(j%2)
-            rack(hand*(4.14 if s> -17 else 3.85 if s> -24 else 3.64),s)
-        for x,s in [(6.61,-14.12),(6.17,-16.10),(5.88,-18.08),(5.65,-20.06)]:
+            rack(hand*(4.14 if s> -17 else 3.85 if s> -23 else 3.64),s)
+        # Follow the narrowing bow without shortening the last pair of beds.
+        rack(hand*3.38,-25.63,True)
+        for x,s in [(6.61,-14.12),(6.17,-16.10),(5.88,-18.08),(5.27,-20.06)]:
             rack(hand*x,s,True)
         nav['areas'].append(['U',BACK,-6.46,*span(5.94,7.99)])
         box('shell','deck',hand*6.965,(BACK-6.46)/2,z-.085,2.05,-6.46-BACK,.085)

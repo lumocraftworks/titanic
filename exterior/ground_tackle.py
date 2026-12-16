@@ -2,7 +2,7 @@
 from math import sin,cos,tau
 from fittings import Parts
 
-def ground_tackle(batches,nav,deck,q,curve):
+def ground_tackle(batches,nav,deck,q,skin):
     station,reach,post,head,hook=q.anchorCrane
     z=deck(0,-station,'B')
     d=Parts(batches,'AnchorCrane','bow',(0,-station,z))
@@ -52,12 +52,25 @@ def ground_tackle(batches,nav,deck,q,curve):
         lip.girder('iron',(x,a,deck(x,-a,'B')+.072),(X,b,deck(X,-b,'B')+.072),.092,.19)
     nav['obstacles'].append(['W',-34.15,-32.6,-1.88,1.88])
     # Locate the cheek of each hawse against the actual fairing surface.
+    # Cast-steel centre hawse. The cheeks wrap aft into the converging
+    # sides. Keep a blind throat pending a section through the internal run.
+    h,w,r,lip=q.stemCasting
+    cast=Parts(batches,'StemHawse','bow',(0,q.paint56['edgeDepth'][0][0],h))
+    def oval(a,b,d,wrap):
+        return [(a*cos(tau*i/48),d-wrap*abs(cos(tau*i/48))+.09*b*sin(tau*i/48),
+                 b*sin(tau*i/48)) for i in range(48)]
+    rings=[oval(w*1.12,r,-.16,.98),oval(w,r,lip*.6,.36),
+           oval(w*.82,r*.89,lip,.17),oval(w*.54,r*.65,lip,.07),
+           oval(w*.45,r*.59,-.13,0)]
+    for a,b in zip(rings,rings[1:]):
+        cast.add('iron',a+b,[(i,(i+1)%48,(i+1)%48+48,i+48) for i in range(48)])
+    cast.add('hull',rings[-1],[tuple(range(48))])
     y,h=q.bower
     for side in [-1,1]:
-        d=Parts(batches,'Bower','bow',(side*curve(-y),-y,h))
+        d=Parts(batches,'Bower','bow',(side*skin.x(-y,h),-y,h))
         def point(a,b,r):
             # Tangential axis runs forward. The hull narrows below the hawse.
-            return side*(r-.48*a+.08*b),a+.41*r,b-.31*r
+            return side*(r-.37*a+.26*b),a+.41*r,b-.31*r
         d.rod('iron',point(0,0,-.32),point(0,0,.19),.62,n=28)
         d.rod('port',point(0,0,.18),point(0,0,.205),.45,n=28)
         d.pipe('iron',[point(.53*cos(tau*i/32),.53*sin(tau*i/32),.21) for i in range(33)],.089,n=10)

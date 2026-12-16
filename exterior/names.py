@@ -25,10 +25,6 @@ def lettering(skin,paint,cuts,upper,form):
         i=bisect_right(breadth,abs(x))
         a,b=counter[i-1:i+1]
         return a+(b-a)*(abs(x)-breadth[i-1])/(breadth[i]-breadth[i-1])
-    def station(s):
-        i=bisect_right(cuts,s)
-        a,b=cuts[i-1:i+1]
-        return skin.curve(a)+(skin.curve(b)-skin.curve(a))*(s-a)/(b-a)
     def word(text,side,height,pitch,depth):
         v,f=skin.batches.setdefault(('shell','yellow','Name' if side else 'Registry'),([],[]))
         def pt(x,y):
@@ -37,7 +33,8 @@ def lettering(skin,paint,cuts,upper,form):
                 u=paint['bowStation']-side*x
                 slope=(skin.sheer(u+.1)-skin.sheer(u-.1))/.2
                 s=u+slope*y
-                return side*(station(s)+.012),-s,skin.sheer(s)-depth+y
+                z=skin.sheer(s)-depth+y
+                return side*(skin.x(s,z)+.012),-s,z
             s=end(x)
             a,b=paint['edgeDepth'][-2:]
             boundary=upper(s)-a[1]-(b[1]-a[1])*(s-a[0])/(b[0]-a[0])
