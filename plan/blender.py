@@ -81,7 +81,7 @@ for link in links:
         z=floor(d,s)
         if local and local[0] in q['levels'] and local[0] not in ['W','E']:
             # Replace the variable atlas datum for explicit stair levels.
-            z=q['levels'][local[0]]+interp(q['sheer'],s)
+            z=q['levels'][local[0]]+(0 if d=='Hold' else interp(q['sheer'],s))
         obj.location=point(x,s,z-camber(x,d)+.27)
         obj.show_in_front=True
         obj['AccessID']=link['id'];obj['Basis']=link['grade'];obj['Spaces']=' '.join(link['spaces'])

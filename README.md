@@ -16,6 +16,8 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **C74** · [Port cabins](docs/sprint26.md) | Walk from the C Deck alley through the bedroom and bath passage to **C76**. Continue through C-78 and C-80. |
+| **ENG** · [Machinery spaces](docs/sprint26.md#machinery-spaces) | Follow the central passage aft to the turbine. **EST** faces the gallery stair. This inspection area is separate from the passenger routes. |
 | **D1** · [Reception and dining saloon](docs/sprint25.md) | Inspect the Steinway at the stair foot. At **D2** walk straight ahead to enter the saloon. Use **D4** to see the aft casing. |
 | **K3** · [Shared galley](docs/sprint24.md) | Follow the D Deck pantry passages between the dining saloons. Try **K8** to climb the reconstructed spiral to the B Deck restaurant pantry or **K9** to descend. |
 | **P3** · [Second-class library](docs/sprint23.md) | Walk aft to the after staircase. Descend on the starboard side, turn at the half landing and continue down on port. Walk forward through the D Deck dining saloon to the other staircase. |
@@ -27,7 +29,7 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **629 volumes** and the [access register](docs/spaces/access.csv) places **1,338 markers** across 1,020 links as of [Sprint 25](docs/sprint25.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **638 volumes** and the [access register](docs/spaces/access.csv) places **1,348 markers** across 1,029 links as of [Sprint 26](docs/sprint26.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 
@@ -71,6 +73,7 @@ After changing [geometry](exterior/build.py), repeat the Blender export and view
 node viewer/check-23.mjs
 node viewer/check-24.mjs
 node viewer/check-25.mjs
+node viewer/check-26.mjs
 python3 plan/audit.py
 node viewer/check-routes.mjs
 ```

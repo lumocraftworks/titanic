@@ -5,7 +5,7 @@ import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
 import {q} from './walk.js'
-import {p,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts} from './walk.js'
+import {p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -260,7 +260,7 @@ async function init(){
    $('heading').hidden=overview
    $('dry').hidden=!overview
    autoDock=false
-   dry(false)
+   dry(['ER','EP'].includes(pos.level))
    if(overview)inspect('Orbit')
    $('stand').hidden=overview
    $('pad').hidden=overview
@@ -390,7 +390,9 @@ async function init(){
    const detail=overview&&!departure&&(focus!==96||!!photos[study])
    const paceNow=held('ShiftLeft')||held('ShiftRight')?6:speeds[pace]
    const velocity=overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
-   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity)
+   // The engine floor starts 8 m before the rest of the after section.
+   const plant=pos.level==='ER'||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(!climb&&!overview&&ready&&(f||s)){

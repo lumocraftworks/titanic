@@ -35,8 +35,10 @@ record('D037 B034','spiral only','S24 S25','C mouth and continuation above B unk
        model='1.88 m well')
 record('D029 D033','galley passage','SB S24 S25','cold store hoist unlocated')
 record('Orlop024','store reservation','SB S25','hoist and passage unknown',walk=False)
-record('Hold017 Orlop020 Hold018 Orlop021','machinery reservation','MACH YARD',
-       'foundations, platforms, stairs and pipe routes',walk=False)
+record('Hold017 Hold018','engine and turbine inspection','MACH SB51 SB53 S26',
+       'foundation offsets, pipe routes, gallery and exits','K–L 69 ft / L–M 57 ft','21.0312 / 17.3736 m')
+record('Orlop020 Orlop021','upper machinery envelope','MACH SB51 SB53 S26',
+       'outboard services and upper access',walk=False)
 record('C024 C025 C026 C027 C028 C029','closed frontage','S19 BONNELL',
        'match numbered cabins to leaves',walk=False)
 record('C076 C077 C078 C079','cabin layout','NARA14B SB101 S26','furniture and shell registration',model='paired beds',capacity='2 per room on plate')

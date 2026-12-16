@@ -1,7 +1,7 @@
 // Shared destination picker for orbital studies and walking starts.
 const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const aliases={Screws:'propellers',Boats:'lifeboats',Helm:'steering wheel',Gym:'gymnasium',PortBow:'port bow',ShelterC:'C Deck shelter',Davits:'lifeboat launch'}
-const decks={T:'Boat',W:'Forecastle',P:'Poop',j:'D',k:'E',l:'F',n:'G',d:'D',w:'E',e:'E',U:'D',V:'D',N:'E',F:'Roof',D:'Docking bridge'}
+const decks={ER:'Engine room',EP:'Engine gallery',T:'Boat',W:'Forecastle',P:'Poop',j:'D',k:'E',l:'F',n:'G',d:'D',w:'E',e:'E',U:'D',V:'D',N:'E',F:'Roof',D:'Docking bridge'}
 export function destinations(views,codes,overview){
  const get=id=>document.getElementById(id)
  const picker=get('picker'),field=get('destination'),results=get('results')
@@ -17,7 +17,7 @@ export function destinations(views,codes,overview){
      const terms=normalize([name,name.replace(/([a-z])([A-Z0-9])/g,'$1 $2'),label,key,aliases[name]||''].join(' '))
      b.dataset.context=label
      if(g)b.setAttribute('aria-label',name)
-     rows.push({b,g,terms})
+     rows.push({b,g,terms,key})
    }
  }
  let mode=0
@@ -38,7 +38,12 @@ export function destinations(views,codes,overview){
  picker.onkeydown=e=>{
    const options=rows.filter(r=>!r.b.hidden).map(r=>r.b)
    const i=options.indexOf(document.activeElement)
-   if(e.key==='Enter'&&e.target===field){e.preventDefault();options[0]?.click()}
+   if(e.key==='Enter'&&e.target===field){
+     e.preventDefault()
+     const exact=rows.find(r=>!r.b.hidden&&r.key&&r.key.toLowerCase()===field.value.trim().toLowerCase())
+     const target=exact?.b??options[0]
+     target?.click()
+   }
    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
      e.preventDefault()
      if(i<=0&&e.key==='ArrowUp')field.focus()

@@ -117,9 +117,13 @@ export const views=[
  ['C-76 · suite bedroom',-10.73,-95.55,-2.26,-.18,'C'],
  ['C-74 / C-76 · bath passage',-10.7,-93.05,-Math.PI/2,-.31,'C'],
  ['C-78 · connecting cabin',-10.73,-99,-2.26,-.18,'C'],
- ['C-80 · port stateroom',-10.73,-102.2,-2.26,-.18,'C']
+ ['C-80 · port stateroom',-10.73,-102.2,-2.26,-.18,'C'],
+ ['Reciprocating engines · tank top',.44,-121.44,aft-.31,.38,'ER'],
+ ['Engine gallery · cylinders',-.5,-126.89,aft-.75,.31,'EP'],
+ ['Parsons turbine · condensers',-2.94,-142.04,aft-.556,.32,'ER'],
+ ['Engine room · gallery stair',-1.365,-120.99,aft,.39,'ER']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80','ENG','CYL','TUR','EST']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -166,8 +170,9 @@ export function floor(x,y,level='W'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
    const fraction=clamp(flight(level,x,s),0,1)
    const h=(1-fraction)*q.levels[lo]+fraction*q.levels[hi]
-   return base+h
+   return lo==='ER'?h:base+h
  }
+ if(level==='ER'||level==='EP')return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='d'){
@@ -185,6 +190,8 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
+ if(level==='EP')return 'Engine gallery · inspection platform'
  if(level==='d'&&s>=q.passenger.dining[1]){
    const [a,b,c,d]=q.galley.bands
    if(x>q.galley.width)return 'D Deck · starboard scullery'
@@ -444,6 +451,8 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
+ if(pos.level==='EP')return 'Forward down the port stair to the engines'
  if(label.includes('port suite study'))return 'Inboard to the cabin alley · connecting doors open for inspection'
  if(label.includes('reading'))return 'Leave on the starboard side · turn aft for the lounge'
  if(label.includes('starboard gallery'))return 'Reading room to port · continue aft into the lounge'

@@ -591,7 +591,7 @@ Hold013,Hold,Transverse bunker 2,H,90.7564,93.4996,-14,14,-22.5,plan envelope,X1
 Hold014,Hold,Boiler room 2 and stokehold,M,93.4996,109.0444,-14,14,-22.5,plan envelope,X153 X231 X306 X307 X308
 Hold015,Hold,Transverse bunker 1,H,109.0444,111.7876,-14,14,-22.5,plan envelope,X156 X278 X311
 Hold016,Hold,Boiler room 1 and stokehold,M,111.7876,120.0172,-14,14,-22.5,plan envelope,X156 X159 X235 X309 X310 X311
-Hold017,Hold,Reciprocating engine room,M,120.0172,141.0484,-14,14,-22.5,plan envelope,X159 X162 X195 X312
+Hold017,Hold,Reciprocating engine room,M,120.0172,141.0484,-14,14,-22.5,plan envelope,X159 X162 X195 X312 X1029
 Hold018,Hold,Turbine room and condensers,M,141.0484,158.422,-14,14,-22.5,plan envelope,X162 X165 X199 X313
 Hold019,Hold,Electrical generating room,M,158.422,177.6244,-14,14,-22.5,plan envelope,X165 X169 X286 X314 X323 X324
 Hold020,Hold,Shaft tunnel · port,M,177.6244,211.4572,-14,0,-22.5,plan envelope,X169 X174 X316 X324

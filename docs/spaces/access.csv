@@ -333,7 +333,7 @@ X158,bulkhead,J bulkhead,count documented · position inferred,,F046,1,F,109.044
 X159,bulkhead,K bulkhead,count documented · position inferred,,Hold016 Hold017,1,Hold,120.0172,0,
 X160,bulkhead,K bulkhead,count documented · position inferred,,E011,1,E,120.0172,-5.78,
 X161,bulkhead,K bulkhead,count documented · position inferred,,E060,1,E,120.0172,5.78,
-X162,bulkhead,L bulkhead,count documented · position inferred,,Hold017 Hold018,1,Hold,141.0484,0,
+X162,bulkhead,L bulkhead,model · count documented · position inferred,1.44,Hold017 Hold018,1,Hold,141.0484,0,ER
 X163,bulkhead,L bulkhead,count documented · position inferred,,E064,1,E,141.0484,-5.78,
 X164,bulkhead,L bulkhead,count documented · position inferred,,E064,1,E,141.0484,5.78,
 X165,bulkhead,M bulkhead,count documented · position inferred,,Hold018 Hold019,1,Hold,158.422,0,
@@ -1345,3 +1345,5 @@ X1025,threshold,Communicating C-78,model · court plan · fit inferred,0.8,C077 
 X1026,threshold,Communicating C-80,model · court plan · fit inferred,0.8,C078 C079,1,C,101.5,-10.705,
 X1027,threshold,Private bath,model · court plan · fit inferred,0.75,C082 C083,1,C,93.05,-11.18,
 X1028,threshold,Private WC,model · court plan · fit inferred,0.72,C082 C084,1,C,94.34,-11.18,
+X1029,flight,Engine gallery,model · inspection route inferred,1.14,Hold017,1,Hold,122,-1.365,ER
+X1029,flight,Engine gallery,model · inspection route inferred,1.14,Hold017,2,Hold,125.78,-1.365,EP

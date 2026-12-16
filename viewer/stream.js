@@ -131,13 +131,14 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
  }
  const shell=await load('shell')
  scene.add(shell)
- function update(s,overview,compact,eye,velocity=0){
+ function update(s,overview,compact,eye,velocity=0,section=null){
    const now=performance.now()
    if(overview)heading=0
    else if(Math.abs(velocity)>.1){heading=velocity;lastMotion=now}
    else if(now-lastMotion>1500)heading=0
    const {required,wanted}=regionPlan(s,compact,heading,n=>live.has(n)||pending.has(n))
-   requested=new Set(overview?[]:wanted)
+   if(section&&!required.includes(section))required.push(section)
+   requested=new Set(overview?[]:[...required,...wanted])
    const projected=eye&&eye.clone()
    if(projected)projected.z=s+heading*1.5
    // Optional detail never blocks entry into the parent walking section.

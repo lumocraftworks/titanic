@@ -1,0 +1,267 @@
+"""Static machinery study. Rigid heights above keel, positive stations aft."""
+from math import cos,sin,tau
+from fittings import Parts
+
+def install(q,nav,batches):
+    cfg=q.plant
+    K,L,M=cfg['limits']
+    base=q.keel
+    bottom=q.levels['ER']-base
+    top=q.levels['EP']-base
+    floor=cfg['tank']
+    def part(name):
+        return Parts(batches,'Plant'+name,'after',(0,0,base))
+    def block(x,s,w,l,level='ER'):
+        nav['obstacles'].append([level,s-l/2,s+l/2,x-w/2,x+w/2])
+    def plate(t,x,a,b,z,w,h,m='port'):
+        t.box(m,x,-(a+b)/2,z,w,b-a,h,True)
+    def shaft(t,x,s,z,length,r,m='iron',n=20):
+        t.rod(m,(x,-s+length/2,z),(x,-s-length/2,z),r,True,n)
+    def rail(t,x,a,b,z):
+        count=max(1,round(abs(b-a)/1.18))
+        for i in range(count+1):
+            y=-a-(b-a)*i/count
+            t.rod('iron',(x,y,z),(x,y,z+1.04),.023,True)
+        for h in [.51,1.025]:t.rod('buff',(x,-a,z+h),(x,-b,z+h),.025,True)
+        plate(t,x,min(a,b),max(a,b),z,.043,.103)
+    t=part('Frames')
+    nav['plant']={'bores':[],'shaftLines':[]}
+    nav['areas'].append(['ER',K+.35,M-.35,-9.6,9.6])
+    # Recess the top beneath the adjacent second-class F stair landing.
+    plate(t,0,K,K+.14,floor,21,11.62,'chalk')
+    plate(t,0,M-.14,M,floor,21,9.29,'chalk')
+    plate(t,0,157.72,M,11.21,21,.09,'chalk')
+    plate(t,0,157.63,157.72,11.21,21,2.46,'chalk')
+    # L has a single inferred central tank-top passage. K and M stay closed.
+    for hand in (-1,1):
+        plate(t,hand*5.61,L-.08,L+.08,floor,9.78,11.82,'chalk')
+        block(hand*5.61,L,9.78,.18)
+        for s in [K,L,M]:
+            for k in range(1,8):
+                plate(t,hand*k*1.31,s-.22 if s==M else s-.16,s if s==M else s+.16,floor,.12,9.29 if s==M else 11.65)
+    plate(t,0,L-.08,L+.08,bottom+2.24,1.44,13.7-bottom-2.24,'chalk')
+    for x in [-.72,.72]:
+        t.box('iron',x,-L,bottom,.095,.28,2.31,True)
+    t.box('iron',0,-L,bottom+2.19,1.52,.3,.103,True)
+    for a,b,pitch in [(K,L,6*.3048),(L,M,9*.3048)]:
+        plate(t,0,a,b,floor-.12,20.8,.12)
+        plate(t,0,a,min(b,157.72),13.55,21,.11,'chalk')
+        for hand in [-1,1]:
+            plate(t,hand*10.25,a,b,floor,.13,11.82,'chalk')
+            for i in range(1,int((b-a)/pitch)+1):
+                u=a+i*pitch
+                t.box('port',hand*9.94,-u,floor,.63,.164,11.73,True)
+                t.box('port',hand*9.63,-u,floor,.095,.32,11.73,True)
+                t.box('port',hand*5.05,-u,13.28,10.16,.18,.28,True)
+    # Engine feet, columns and visible cylinder covers.
+    e=part('Main')
+    r=cfg['stroke']/2
+    span=cfg['centres']
+    first,last=span[0]-1.89,span[-1]+1.89
+    plating=part('Platforms')
+    plate(plating,0,K,M,bottom-.115,5.32,.115)
+    for hand in (-1,1):
+        X=hand*cfg['wing']
+        z=q.screws['wing'][2]
+        block(X,(first+last)/2,5.72,last-first)
+        block(hand*6.11,(K+L)/2,7.1,L-K)
+        plate(e,X,first,last,floor,5.64,.24)
+        plate(e,X,first,last,z-.42,5.55,.33)
+        for j in [-1,1]:
+            plate(e,X+j*2.37,first,last,floor+.24,.39,z-.66-floor)
+            plate(e,X+j*2.07,first,last,9.68,.58,.29)
+        # Straight line from last crank to current project screw centre.
+        end,off,rise=q.screws['wing'][:3]
+        X2=X+(hand*off-X)*(M-last)/(end-last)
+        nav['plant']['shaftLines'].append([X,last,z,X2,M,rise])
+        e.rod('iron',(X,-last,z),(X2,-M,z),.305,True,20)
+        for s in [last+.38,L,144,153,M-.45]:
+            x=X+(X2-X)*(s-last)/(M-last)
+            shaft(e,x,s,z,.29,.49,'port')
+            t.box('port',x,-s,floor,.89,.58,z-floor-.28,True)
+        for i,(s,inches) in enumerate(zip(span,[97,54,84,97])):
+            bore=inches*.0254
+            nav['plant']['bores'].append([X,s,inches])
+            radius=bore/2+.231
+            # Outer casting and separate flanged covers.
+            for h,H,R,m in [(9.77,.25,radius+.11,'port'),(10.02,2.91,radius,'port'),
+                            (12.93,.113,radius+.081,'iron'),(13.043,.105,radius,'port'),
+                            (13.148,.094,radius*.78,'port'),(13.242,.092,.25,'buff')]:
+                e.rod(m,(X,-s,h),(X,-s,h+H),R,True,24)
+            for k in range(18):
+                a=k*tau/18
+                x=X+radius*cos(a);y=-s+radius*sin(a)
+                e.rod('buff',(x,y,13.031),(x,y,13.13),.042,True,6)
+            e.box('port',X,-s,9.618,4.51,1.58,.211,True)
+            for j in [-1,1]:
+                for k in range(5):
+                    e.box('iron',X+j*1.86,-s+(k-2)*.31,9.732,.095,.087,.34,True)
+            # Split support columns around the guide and crosshead.
+            for j in [-1,1]:
+                x=X+j*2.17
+                for k in [-1,1]:
+                    e.girder('port',(x,-s+k*1.31,z-.13),(X+j*1.54,-s+k*.21,9.807),.396,.447,True)
+                    t.box('iron',x,-s+k*1.31,z-.26,.71,.75,.24,True)
+                e.girder('chalk',(X+j*.61,-s,5.59),(X+j*.61,-s,9.7),.15,.32,True)
+                e.box('port',X+j*.61,-s,5.54,.24,.71,.17,True)
+            # Static crank phases are illustrative. The throw is half the stroke.
+            a=(0,1,3,2)[i]*tau/4*hand
+            pin=X+r*cos(a);height=z+r*sin(a)
+            shaft(e,pin,s,height,1.06,.254,'buff')
+            for j,stop in [(-1,first if i==0 else (span[i-1]+s)/2),
+                           (1,last if i==3 else (span[i+1]+s)/2)]:
+                y=-s-j*.53
+                e.girder('iron',(X,y,z),(pin,y,height),.52,.23,True)
+                shaft(e,X,(s+j*.53+stop)/2,z,abs(stop-s)-.53,.309)
+                shaft(e,X,s+j*1.28,z,.54,.527,'port')
+            h=height+(3.78**2-(pin-X)**2)**.5
+            e.rod('chalk',(pin,-s,height),(X,-s,h),.133,True,12)
+            e.box('iron',X,-s,h-.24,1.21,.53,.48,True)
+            e.rod('buff',(X,-s,h),(X,-s,9.92),.106,True,12)
+            shaft(e,pin,s,height,.42,.42,'port')
+            x=X-hand*2.336
+            shaft(e,x,s,11.46,2.65,.564,'iron')
+            for j in [-1,1]:shaft(e,x,s+j*1.18,11.46,.115,.673,'buff')
+            e.rod('port',(X,-s,11.75),(x,-s,11.75),.278,True)
+        for u,v in zip(span,span[1:]):
+            shaft(e,X-hand*2.336,(u+v)/2,11.46,v-u-2.41,.428,'port')
+        for h in [3.91,4.89]:
+            e.rod('buff',(X+hand*2.57,-first,h),(X+hand*2.57,-last,h),.136,True)
+        for i in range(2):
+            x=hand*(3.47+i*1.04)
+            t.rod('port',(x,-K-.69,bottom),(x,-K-.69,bottom+2.37),.424,True,16)
+            for h in [bottom,bottom+2.27]:
+                t.rod('buff',(x,-K-.69,h),(x,-K-.69,h+.126),.468,True,16)
+    # Mid-level working gallery with a single provisional stair.
+    x,a,b,w=cfg['stair']
+    end=last+.5
+    nav['stairs'].append(['Engine gallery','ER','EP',x,a,b,w])
+    nav['areas'].append(['EP',b,end-.26,-2.14,2.14])
+    plate(plating,0,b,end,top-.133,4.64,.133)
+    for sign in [-1,1]:
+        plate(plating,sign*2.09,b,end,top-.367,.176,.266,'iron')
+        for u in [b+.29,129.42,133.49,end-.29]:
+            X=sign*2.09
+            plating.box('port',X,-u,bottom,.155,.194,top-bottom-.216,True)
+            plating.box('iron',X,-u,bottom,.34,.32,.14,True)
+            block(X,u,.348,.324)
+            for k in [-1,1]:
+                if b<u+k*1.04<end:
+                    plating.girder('port',(X,-u,top-1.34),(X,-u-k*1.04,top-.28),.116,.112,True)
+            if sign==1:plating.box('port',0,-u,top-.31,4.36,.157,.213,True)
+        rail(plating,sign*2.25,b,end,top)
+        rail(plating,x+sign*w/2,a-.42,a,bottom)
+        for j in [.5,1.027]:
+            plating.rod('buff',(x+sign*w/2,-a,bottom+j),(x+sign*w/2,-b,top+j),.029,True)
+        plating.girder('iron',(x+sign*w/2,-a,bottom),(x+sign*w/2,-b,top),.122,.169,True)
+        block(x+sign*w/2,(a+b-.42)/2,.081,b-a+.42)
+    for u,lo,hi in [(b,-2.28,x-w/2),(b,x+w/2,2.28),(end,-2.28,2.28)]:
+        for h in [.51,1.02]:plating.rod('buff',(lo,-u,top+h),(hi,-u,top+h),.026,True)
+        for X in [lo,hi,(lo+hi)/2]:plating.rod('iron',(X,-u,top),(X,-u,top+1.05),.024,True)
+    for i in range(18):
+        h=bottom+(top-bottom)*(i+1)/18
+        s=a+(b-a)*(i+.5)/18
+        plating.box('port',x,-s,h-.055,w,(b-a)/18+.01,.055,True)
+        if i%4==0:
+            for j in [-1,1]:plating.rod('iron',(x+j*w/2,-s,h-.148),(x+j*w/2,-s,h+.99),.019,True)
+    # Separate low pressure turbine, pear-shaped condensers and pump groups.
+    t=part('Turbine')
+    s=cfg['turbine']
+    z=cfg['centreRise']
+    end=q.screws['centre'][0]
+    rear=z+(q.screws['centre'][2]-z)*(M-s)/(end-s)
+    nav['plant']['shaftLines'].append([0,s,z,0,M,rear])
+    t.rod('iron',(0,-s,z),(0,-M,rear),.343,True,24)
+    plate(plating,0,L,M,bottom-.11,9.48,.11)
+    block(0,(s-5.64+M)/2,7.12,M-s+5.64)
+    for hand in [-1,1]:
+        block(hand*7.23,(L+M)/2,5.18,M-L)
+        plate(t,hand*1.62,s-4.32,s+4.32,floor,.41,1.32)
+        for k in range(-3,4):
+            t.girder('port',(hand*2.81,-s+k*1.23,floor),(hand*1.62,-s+k*1.23,3.35),.227,.269,True)
+        plate(t,hand*2.51,s-3.92,s+3.92,z,.168,.208,'iron')
+        for k in range(-13,14):
+            t.rod('buff',(hand*2.51,-s+k*.28,z+.18),(hand*2.51,-s+k*.28,z+.31),.046,True,6)
+        x=hand*7.31
+        # Sections follow fig. 51. Outline points in height bands.
+        rows=[(4.114,.63),(4.83,1.147),(6.15,1.86),(8.25,2.08),(9.4,1.83),(10.27,.85),(10.38,.15)]
+        contour=rows+[(h,-r) for h,r in reversed(rows)]
+        t.sweep('port',[[(x+dx,-s+u,h) for h,dx in contour] for u in [-3.66,3.66]],True)
+        for u in [-3.64,0,3.64]:
+            t.pipe('iron',[(x+dx,-s+u,h) for h,dx in contour+contour[:1]],.08,True)
+        for k in range(-2,3):
+            for j in range(-1,2):
+                a=x+j*.57
+                h=7.4+k*.766
+                shaft(t,a,s-3.68,h,.145,.203,'iron',12)
+                shaft(t,a,s-3.76,h,.087,.133,'buff',12)
+        for k in [-1,1]:
+            t.pipe('port',[(hand*1.9,-s+k*1.67,6),(hand*3.13,-s+k*1.67,7.18),
+                           (hand*3.85,-s+k*1.67,9.66),(x,-s+k*1.67,9.66)],.72,True,20)
+            for v in [s+k*2.9,s+k*4.3]:
+                shaft(t,x,v,3.35,1.74,.594,'port')
+                shaft(t,x,v-.81,3.35,.144,.679,'iron')
+            t.box('port',x,-s+k*2.95,floor,1.7,.293,2.55,True)
+        t.pipe('buff',[(x,-s+4.6,3.35),(x,-s+5.17,3.35),(x,-s+5.17,6.64),(x,-s+3.67,6.64)],.139,True)
+    for u,R,length in [(0,2.48,7.76),(-4.166,1.6,.85),(4.166,1.6,.85),(-4.82,.88,.78),(4.82,.88,.78)]:
+        shaft(t,0,s+u,z,length,R,'port',32)
+        for j in [-1,1]:shaft(t,0,s+u+j*(length/2-.06),z,.124,R+.098,'iron',32)
+    # Workshop views 54 and 58. Casing ribs and the valve chest are external.
+    for j in [-1,1]:
+        for u in [1.04,2.02,2.86,3.58]:
+            shaft(t,0,s+j*u,z,.091,2.542,'port',32)
+        for u,radius in [(3.917,2.31),(4.636,1.435),(5.255,.75)]:
+            for k in range(24):
+                a=k*tau/24
+                shaft(t,radius*cos(a),s+j*u,z+radius*sin(a),.132,.052,'buff',6)
+        for k in range(12):
+            a=k*tau/12
+            t.girder('port',(.71*cos(a),-s-j*5.22,z+.71*sin(a)),
+                     (1.445*cos(a),-s-j*4.51,z+1.445*sin(a)),.092,.135,True)
+        shaft(t,0,s+j*5.236,z,.164,.5,'port')
+    # Bearing housing and capped fore journal.
+    shaft(t,0,s-5.397,z,.208,.329,'iron')
+    shaft(t,0,s-5.521,z,.057,.244,'buff')
+    t.box('port',0,-s+5.338,floor,1.072,.56,z-floor-.29,True)
+    for hand in [-1,1]:
+        x=hand*1.32
+        t.box('port',x,-s+3.72,z+.75,.702,.61,1.6,True)
+        t.pipe('port',[(x,-s+3.42,z+1.23),(x,-s+4.254,z+1.91),
+                       (x,-s+4.254,z+2.59),(x,-s+4.254,9.46),
+                       (x,-s+2.68,10.19),(hand*2.89,-s+2.68,10.19),(hand*2.89,-L,10.19)],.433,True,20)
+        for h in [z+2.98,9.06]:
+            t.rod('iron',(x,-s+4.254,h),(x,-s+4.254,h+.131),.565,True,20)
+        for i in range(3):
+            t.pipe('buff',[(hand*(.17+i*.12),-s+5.368,z+.29),
+                        (hand*(.17+i*.12),-s+5.368,z+1.49+i*.114),
+                        (x,-s+4.71,z+1.49+i*.114)],.029,True)
+        # Split cylinder barrel seams, guide fastenings and forward turning wheels.
+        X=hand*cfg['wing']
+        for u,inches in zip(span,[97,54,84,97]):
+            R=inches*.0127+.266
+            e.rod('iron',(X,-u,11.3),(X,-u,11.377),R,True,24)
+            for k in [-1,1]:
+                for h in [5.84,7.12,8.45,9.49]:
+                    shaft(e,X+k*.61,u-.178,h,.084,.062,'buff',6)
+        h=q.screws['wing'][2]
+        shaft(e,X,first,h,.37,.413,'iron')
+        for k in range(8):
+            a=k*tau/8
+            e.rod('port',(X,-first+.14,h),(X+1.387*cos(a),-first+.14,h+1.387*sin(a)),.083,True)
+        e.pipe('iron',[(X+1.371*cos(k*tau/48),-first+.14,h+1.371*sin(k*tau/48)) for k in range(49)],.099,True)
+        for k in range(72):
+            a=k*tau/72
+            e.girder('port',(X+1.387*cos(a),-first+.14,h+1.387*sin(a)),
+                     (X+1.521*cos(a),-first+.14,h+1.521*sin(a)),.065,.116,True)
+    t.rod('port',(-1.32,-s+4.254,z+2.59),(1.32,-s+4.254,z+2.59),.418,True,20)
+    for k in range(-2,3):
+        x=k*.433
+        t.rod('iron',(x-.046,-s+4.254,z+2.59),(x+.046,-s+4.254,z+2.59),.48,True,16)
+    # Handwheel at the forward starboard pedestal. Fitting count is approximate.
+    x=2.247
+    u=s-4.713
+    t.box('port',x,-u,bottom,.47,.65,1.24,True)
+    shaft(t,x,u,4.25,.97,.079,'iron')
+    t.pipe('buff',[(x+.43*cos(k*tau/32),-u+.48,4.25+.43*sin(k*tau/32)) for k in range(33)],.035,True)
+    for k in range(6):
+        t.rod('iron',(x,-u+.48,4.25),(x+.43*cos(k*tau/6),-u+.48,4.25+.43*sin(k*tau/6)),.021,True)

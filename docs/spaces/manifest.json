@@ -45265,7 +45265,8 @@
     "X159",
     "X162",
     "X195",
-    "X312"
+    "X312",
+    "X1029"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -52702,11 +52703,12 @@
     [
      "Hold",
      141.0484,
-     0
+     0,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 1.44,
+   "grade": "model · count documented · position inferred",
    "spaces": [
     "Hold017",
     "Hold018"
@@ -69483,6 +69485,30 @@
    "spaces": [
     "C082",
     "C084"
+   ]
+  },
+  {
+   "id": "X1029",
+   "kind": "flight",
+   "name": "Engine gallery",
+   "points": [
+    [
+     "Hold",
+     122,
+     -1.365,
+     "ER"
+    ],
+    [
+     "Hold",
+     125.78,
+     -1.365,
+     "EP"
+    ]
+   ],
+   "width": 1.14,
+   "grade": "model · inspection route inferred",
+   "spaces": [
+    "Hold017"
    ]
   }
  ]

@@ -303,6 +303,8 @@ from propulsion import rudder
 rudder(q,batches,profile)
 from propulsion import propulsion
 propulsion(q,batches)
+import plant26
+plant26.install(q,routes,batches)
 from spars import spars
 spars(q,batches,deck_z,routes)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

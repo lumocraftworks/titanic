@@ -23,6 +23,7 @@ def connections(q,nav,layout):
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
+        if low=='ER':continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
         link('flight',name,end(low,a),end(high,b),w)
     for sign in [-1,1]:
@@ -51,7 +52,9 @@ def connections(q,nav,layout):
         for d,count in zip(['Hold','Orlop','F','E'],counts):
             for x in {0:[],1:[0 if d in ('Hold','Orlop') else -5.78],2:[-5.78,5.78]}[int(count)]:
                 s=LIMITS[letter]+(9*FT if d=='Hold' and letter in 'EFGHJ' else 0)
-                link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
+                if letter=='L' and d=='Hold':
+                    link('bulkhead','L bulkhead',[d,s,x,'ER'],None,1.44,'model · count documented · position inferred')
+                else:link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0],None,None,'position inferred')
     for name,s,x,decks in [
@@ -152,6 +155,9 @@ def connections(q,nav,layout):
     spiral=nav['spiral']
     link('spiral','Galley to restaurant pantry',['D',spiral['s'],spiral['x']],['B',spiral['s'],spiral['x']],None,'model · comparative route · dimensions inferred')
     for row in nav['suiteDoors'][4:]:cabin(row)
+    for name,lo,hi,x,a,b,w,*axis in nav['stairs']:
+        if lo=='ER':
+            link('flight',name,['Hold',a,x,lo],['Hold',b,x,hi],w,'model · inspection route inferred')
     return links
 
 def exterior(q,register):

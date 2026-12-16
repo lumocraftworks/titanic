@@ -149,7 +149,10 @@ for o in spaces:
 from connect import propose
 propose(spaces,links,gate,boundary)
 # Keep pre-existing IDs when introducing the internal suite doors.
-links.sort(key=lambda v:v['grade']=='model · court plan · fit inferred' and v['name'] not in ('C-74','C-76','C-78','C-80'))
+def additions(v):
+    if v['name']=='Engine gallery':return 2
+    return int(v['grade']=='model · court plan · fit inferred' and v['name'] not in ('C-74','C-76','C-78','C-80'))
+links.sort(key=additions)
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -10,13 +10,13 @@ TYPE-SUITE-LAV,,lavatory,comparative type,SB98,associated with suite,separate en
 TYPE-SPECIAL,,special stateroom,comparative type,SB102,approx 11 by 18 ft for room family,individual dimensions
 TYPE-WARDROBE,,built-in wardrobe,comparative type,SB102,where separate wardrobe room absent,which rooms and door swing
 SERVICE-HOIST,D029 D033 Orlop024,provisions hoist,unlocated,SB,galley to cold stores,shaft and intervening passage
-ENG-P,Hold017 Orlop020,port reciprocating engine,documented,MACH,4 cylinders per set with 75 in stroke,bedplate and shaft offset
-ENG-S,Hold017 Orlop020,starboard reciprocating engine,documented,MACH,4 cylinders per set with 75 in stroke,bedplate and shaft offset
+ENG-P,Hold017 Orlop020,port reciprocating engine,modeled study,MACH SB53 SB54,4 cylinders per set with 75 in stroke,bedplate and shaft offset
+ENG-S,Hold017 Orlop020,starboard reciprocating engine,modeled study,MACH SB53 SB54,4 cylinders per set with 75 in stroke,bedplate and shaft offset
 ENG-BORES,Hold017 Orlop020,cylinder bores per engine,documented,MACH,54 + 84 + 97 + 97 in,outer castings and spacing
-TURBINE,Hold018 Orlop021,low pressure turbine,documented,MACH YARD,centre shaft,foundation and casing
-COND-P,Hold018 Orlop021,port condenser,documented,MACH,port of turbine,dimensions and mounting
-COND-S,Hold018 Orlop021,starboard condenser,documented,MACH,starboard of turbine,dimensions and mounting
-PUMPS,Hold018 Orlop021,circulating and air pumps,documented,MACH,turbine room,positions and connections
+TURBINE,Hold018 Orlop021,low pressure turbine,modeled study,MACH SB51 SB58,centre shaft,foundation and casing
+COND-P,Hold018 Orlop021,port condenser,modeled study,MACH SB51,port of turbine,dimensions and mounting
+COND-S,Hold018 Orlop021,starboard condenser,modeled study,MACH SB51,starboard of turbine,dimensions and mounting
+PUMPS,Hold018 Orlop021,circulating and air pumps,partial study,MACH SB51,turbine room,positions and connections
 C-78,C078,C-78,modeled,NARA14B,plan footprint,fit and fittings
 C-80,C079,C-80,modeled,NARA14B,plan footprint,fit and fittings
 C-74-wardrobe,C080,C-74 wardrobe,modeled,NARA14B,plan footprint,fit and fittings
@@ -24,3 +24,4 @@ C-76-wardrobe,C081,C-76 wardrobe,modeled,NARA14B,plan footprint,fit and fittings
 Bath-passage,C082,Bath passage,modeled,NARA14B,plan footprint,fit and fittings
 Private-bath,C083,Private bath,modeled,NARA14B,plan footprint,fit and fittings
 Private-WC,C084,Private WC,modeled,NARA14B,plan footprint,fit and fittings
+ENG-GALLERY,Hold017,engine gallery and stair,inspection fit,S26,18 treads,position and historic platform levels
