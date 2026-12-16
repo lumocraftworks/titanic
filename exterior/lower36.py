@@ -10,14 +10,21 @@ class Wing:
     def __init__(self,ctx,level,hand,head):
         self.q,self.nav,self.box,self.batches,self.deck,self.navface=ctx
         self.k,self.hand,self.head=level,hand,head
-        self.d={'h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E'}[level]
+        self.d={'h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
     def x(self,u):return self.hand*u
     def bounds(self,l,r):return sorted((self.x(l),self.x(r)))
-    def z(self,s):return height(self.q,s) if self.k=='E' else self.q.levels[self.k]
+    def z(self,s):
+        if self.k=='E':return height(self.q,s)
+        if self.k=='f':
+            a,b=self.q.forwardGrade
+            t=max(0,min(1,(s-a)/(b-a)))
+            return self.q.levels['f']*(1-t)+self.q.levels['m']*t
+        return self.q.levels[self.k]
     def piece(self,a,b,l,r,z,h,mat='chalk'):
         if b-a<.00001 or r-l<.00001:return
         # E's port and starboard passage grades follow the same frame breaks.
         cuts=[a]+([s for s,_ in self.q.passage['profile'] if a<s<b] if self.k=='E' else [])+[b]
+        if self.k=='f':cuts=sorted(cuts+[s for s in self.q.forwardGrade if a<s<b])
         for u,v in zip(cuts,cuts[1:]):
             if self.z(u)==self.z(v):
                 self.box('shell',mat,self.x((l+r)/2),(u+v)/2,self.z(u)+z,r-l,v-u,h)
@@ -102,9 +109,9 @@ def build(q,nav,box,batches,deck,face):
             # Retain the hatch trunk and the O division. Open towards the
             # forward end of the return, never through the passenger division.
             w.area(b-.05,202.83,2.59,3.48)
-            w.slab(a,b,2.49,3.73)
-            w.side(2.49,a,b)
-            w.end(a,2.49,3.73)
+            w.slab(a,b,2.80,3.73)
+            w.side(2.80,a,b)
+            w.end(a,2.80,3.73)
             start=[(3.08,207.7),(3.08,203)]
             w.path(start+[(3.08,a+.46)])
             w.row(a,198.32,3.73,limit+.93,2,'After third-class room',start,3.08)
@@ -121,8 +128,9 @@ def build(q,nav,box,batches,deck,face):
         for s in [177.56,177.70,193.94]:w.end(s,2.9,4.33)
         fore=[(1.85,162.6),(1.85,163.32)]
         aft=[(1.85,181.72),(1.85,181.42)]
-        w.branches(160.04,177.56,4.33,11.82,3,2,'Second-class room',fore+[(3.58,163.32)],3.58)
-        w.branches(177.7,187.98,4.33,9.73,2,2,'Second-class room',aft+[(3.58,181.42)],3.58)
+        w.side(4.33,175.78,177.56);w.side(4.33,177.70,178.01)
+        w.branches(160.04,175.78,4.33,11.82,3,2,'Second-class room',fore+[(3.58,163.32)],3.58)
+        w.branches(178.01,187.98,4.33,9.73,2,2,'Second-class room',aft+[(3.58,181.42)],3.58)
         w.side(4.33,187.98,188.06)
         w.row(188.06,193.94,4.33,8.32,2,'Sanitary compartment',aft+[(3.58,181.42)],3.58)
         w.slab(158.43,160.04,4.33,7.5)
@@ -135,6 +143,10 @@ def build(q,nav,box,batches,deck,face):
     service(ctx)
     forward(ctx)
     after_g(ctx)
+    fore_cross(ctx)
+    stores(ctx)
+    stern_e(ctx)
+    watches(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
@@ -149,7 +161,7 @@ def e_banks():
         (122.61,128.96,13.5,2,'Storekeepers'),(129.04,140,13.5,1,'Engine staff mess'),
         (140.08,146.71,13.5,1,'Engineers’ mess'),(146.88,151,13.5,1,'Engineers’ mess return'),
         (151.08,157,13.5,2,'Medical service'),(157.08,161.82,13.3,1,'Potato store'),
-        (165.26,177.5,12.18,4,'Third-class after cabin'),(177.74,189.21,10.6,4,'Third-class after cabin'),
+        (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,189.21,10.6,4,'Third-class after cabin'),
         (189.3,198.87,8.62,3,'Third-class after cabin')]:
         l=7.0754 if a<122.5 or 146.8<a<165 else 9.8354 if a<146.8 else 6.7
         # The outer lining remains outboard across the entire turn.
@@ -164,7 +176,7 @@ def e_banks():
         (79,118.92,13.5,10,'Second class'),(119,122.38,13.5,1,'Second class'),
         (122.63,140.94,13.5,4,'Second class'),(141.05,146.72,13.5,1,'Second class'),
         (148.26,161.82,13.32,3,'Second class'),
-        (165.26,177.5,12.18,4,'Third-class after cabin'),(177.74,182.56,11.4,2,'Third-class after cabin')]:
+        (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,182.56,11.4,2,'Third-class after cabin')]:
         yield 1,a,b,(8.98 if 122.5<a<146.8 else 7.52),r,n,name
 
 def e_openings(x,start,end):
@@ -210,7 +222,7 @@ def forward(ctx):
         a,b=-.78,6.56
         w.slab(a,b,3.52,4.95)
         w.area(-1.17,a+.1,3.7,4.86)
-        w.side(3.52,a,b)
+        w.side(3.52,a,5.32 if k=='g' else b)
         start=[(3.91,-1.41),(4.23,-1.41)]
         w.row(a,b,4.95,7.68,3,'Forward third-class cabin',start,4.23)
         if k=='g':
@@ -263,7 +275,7 @@ def forward(ctx):
             w.row(6.60,b,5.05,9.56,1,'Third-class forward berths',start,4.43)
             w.side(5.05,6.52,6.60)
         else:
-            w.end(b,3.65,5.05)
+            # The D threshold closes this end of the alley.
             w.row(a,b,5.05,10.93,3,'Third-class forward berths',start,4.43)
 
 def after_g(ctx):
@@ -274,7 +286,183 @@ def after_g(ctx):
         w.side(2.9,177.78,179.65);w.side(2.9,187.15,193.91)
         w.end(177.78,2.9,4.23);w.end(193.91,2.9,4.23)
         start=[(1.85,181.72),(1.85,181.42),(3.55,181.42)]
-        w.branches(177.78,183.47,4.23,10.02,1,2,'Third-class cabin',start,3.55)
+        w.side(4.23,177.78,178.01)
+        w.branches(178.01,183.47,4.23,10.02,1,2,'Third-class cabin',start,3.55)
         w.branches(183.55,188.82,4.23,8.53,1,2,'Third-class cabin',start,3.55)
         w.row(188.90,193.91,4.23,7.37,2,'Third-class cabin',start,3.55)
         for s in (183.47,188.82):w.side(4.23,s,s+.08)
+
+def fore_cross(ctx):
+    # No. 2 hatch ends at 5.205 m. Cross abaft the coaming and forward
+    # of the bunker trunk. The port and starboard runs remain separate on F.
+    for hand in (-1,1):
+        w=Wing(ctx,'E',hand,2.38)
+        w.area(13.92,14.83,3.17,4.21)
+        w.slab(13.62,15.19,0,3.81)
+        w.end(13.62,0,3.81);w.end(15.19,0,3.81)
+        w.slab(-.78,9.08,3.42,4.92)
+        w.side(3.42,-.78,5.38);w.side(3.42,7.21,9.08)
+        w.slab(5.38,7.21,0,3.42)
+        w.end(5.38,0,3.42);w.end(7.21,0,3.42)
+        w.area(8.97,9.52,4.11,4.85)
+        start=[(4.43,9.55)]
+        w.path(start+[(4.43,6.29),(0,6.29)])
+        w.row(-.78,5.27,4.92,8.68,1,'Seamen’s quarters' if hand<0 else 'Crew washrooms',start,4.43)
+        w.row(5.35,9.08,4.92,9.94,2,'Forward lavatories',start,4.43)
+        w.side(4.92,5.27,5.35)
+        if hand<0:w.end(-.78,3.42,4.92)
+        else:w.area(-1.21,-.72,3.77,4.79)
+    w=Wing(ctx,'g',-1,2.21)
+    w.slab(-.78,6.56,3.52,4.95)
+    w.end(-.78,3.52,4.95)
+    w.end(6.56,3.52,4.95)
+    w.side(3.52,-.78,5.32)
+    w.slab(5.32,6.56,-3.52,3.52)
+    w.end(5.32,-3.52,3.52);w.end(6.56,-3.52,3.52)
+    w.row(-.78,6.56,4.95,7.68,3,'Forward third-class cabin',[(4.22,5.93)],4.22)
+
+def stores(ctx):
+    # Keep controlled spaces off passenger routes. These walks begin
+    # inside the compartments pending evidence for the access ladders.
+    for hand in [-1,1]:
+        w=Wing(ctx,'i',hand,2.19)
+        # Cross-ship reserve at M and a port-of-centre cold stores alley.
+        lane=-3.95*hand
+        inner=lane+.86
+        w.slab(158.71,175.76,lane,inner)
+        for s in (158.71,175.76):w.end(s,lane,inner)
+        groups=([(158.71,161.83,'Ice machinery'),(161.91,164.92,'Ice and ice cream'),
+                 (165,167.96,'Eggs'),(168.04,171.62,'Milk and butter'),(171.70,175.76,'Fruit')]
+                if hand<0 else [(158.71,164.92,'Vegetables'),(165,170.04,'Fish and poultry'),
+                                (170.12,175.76,'Bacon and cheese')])
+        for a,b,label in groups:
+            # A return wall divides the deep starboard cold stores.
+            r=11.49 if hand<0 else 2.1
+            w.row(a,b,inner,r,1,label,[(lane,159.41)],lane)
+            if b<175.76:w.side(inner,b,b+.08)
+        w.path([(lane,159.41),(lane,175.2)])
+        # Outside the machinery side frames. The inspection alleys do not
+        # penetrate either watertight bulkhead or the live machinery volume.
+        for k,head,inner,a,b,labels in [
+           ('i',2.18,10.51,120.36,140.7,['Engineer store','Oil and paint stores' if hand<0 else 'Workshop']),
+           ('i',2.18,10.51,141.34,158.12,['Flour store','Chandlery'] if hand<0 else ['Electrical store','Stewards’ store']),
+           ('l',2.27,10.51,120.36,140.7,['Engineering officers' if hand<0 else 'Assistant engineers']*5)]:
+            side=Wing(ctx,k,hand,head)
+            side.slab(a,b,inner,11.71)
+            side.side(inner,a,b)
+            for s in (a,b):side.end(s,inner,11.71)
+            step=(b-a)/len(labels)
+            for j,label in enumerate(labels):
+                u=a+step*j
+                v=u+step
+                side.row(u+.04,v-.04,11.71,13.44,1,label,[(11.09,a+.69)],11.09)
+                if j:side.side(11.71,u-.04,u+.04)
+        w=Wing(ctx,'g',hand,2.2)
+        # Stowage each side of the bunker hatch. Keep the mail division.
+        w.slab(6.72,11.45,3.19,4.53)
+        w.side(3.19,6.72,11.45)
+        for s in (6.72,11.45):w.end(s,3.19,4.53)
+        w.row(6.72,11.45,4.53,9.02,1,'First-class baggage',[(3.91,7.41)],3.91)
+    w=Wing(ctx,'g',-1,2.21)
+    w.slab(11.66,22.06,3.19,4.53)
+    w.side(3.19,11.66,22.06)
+    w.end(11.66,3.19,4.53);w.end(22.06,3.19,4.53)
+    w.branches(11.66,16.81,4.53,9.71,1,2,'Third-class room by court',[(3.9,12.32)],3.9)
+    w.side(4.53,16.81,16.89)
+    w.row(16.89,22.06,4.53,10.41,3,'Third-class room by court',[(3.9,12.32)],3.9)
+    # Linen and crew bays flank closed uptake casings.
+    for a,b,l,r,n,name in [(38.82,55.88,4.31,6,2,'Linen and mending'),
+                            (56.18,73.21,4.31,7,3,'Stewards’ accommodation')]:
+        w=Wing(ctx,'f',-1,2.29)
+        w.slab(a,b,l,r);w.side(l,a,b)
+        if b>70:w.end(b,l,r)
+        w.row(a,b,r,13.1,n,name,[((l+r)/2,a+.76)],(l+r)/2)
+    # One port opening per D and E division, and the port one of the two
+    # F openings. Locations and leaf styles remain provisional.
+    for hand in [-1,1]:
+        w=Wing(ctx,'f',hand,2.19)
+        a,b=22.1764,38.6356
+        w.slab(a,b,3.73,5.75)
+        w.side(3.73,a,b)
+        w.branches(a,b,5.75,11.47,3,2,'Third-class permanent room',[(4.43,23.1)],4.43)
+        if hand>0:
+            w.end(a,3.73,5.75);w.end(b,3.73,5.75)
+            continue
+        for s,x,l,r in [(a,4.43,3.65,5.75),(b,5.03,3.73,6),(56.0092,5.23,4.31,7)]:
+            w.end(s,l,x-.46);w.end(s,x+.46,r)
+            w.opening(s,x,False,1,'F Deck · Service division',.92)
+        for a,b,l,r in [(22.08,22.1764,3.65,5.05),(38.6356,38.82,4.31,6),
+                        (55.88,56.0092,4.31,6),(56.0092,56.18,4.31,7)]:
+            w.slab(a,b,l,r);w.side(l,a,b);w.side(r,a,b)
+        w.path([(4.43,14.32),(4.43,23.1),(4.43,37.91),(5.03,37.91),(5.03,39.58),
+                (5.155,39.58),(5.155,55.2),(5.23,55.2),(5.23,56.94),(5.655,56.94),(5.655,72.65)])
+
+def stern_e(ctx):
+    for hand in (-1,1):
+        w=Wing(ctx,'N',hand,2.42)
+        w.area(209,209.44,2.55,3.49)
+        w.slab(209.32,212.66,2.32,3.72)
+        w.end(212.66,2.32,3.72);w.side(3.72,209.32,212.66)
+        # Lavatory blocks inboard of the return. Keep a centre partition.
+        w.slab(209.32,212.66,.05,2.32)
+        w.side(.05,209.32,212.66)
+        for s in [209.32,212.66]:w.end(s,.05,2.32)
+        w.side(2.32,209.32,210.54);w.side(2.32,211.4,212.66)
+        name=w.room(209.32,212.66,.05,2.32,'After lavatory',[(3.08,207.7),(3.08,210.97),(1.32,210.97)])
+        w.opening(210.97,2.32,True,-1,name)
+        w.area(204.63,205.57,3.36,3.98)
+        w.slab(203.82,208.82,3.72,4.82)
+        w.end(208.82,3.72,4.82)
+        w.row(203.82,208.82,4.82,5.71,2,'Linen locker',[(3.08,207.7),(3.08,205.1),(4.27,205.1)],4.27)
+        if hand<0:
+            w.end(203.82,3.72,4.82)
+            continue
+        w.slab(194.29,203.82,3.72,4.82)
+        w.side(3.72,194.29,202.38)
+        w.end(194.29,3.72,4.82)
+        w.row(194.29,198.94,4.82,8.37,2,'After third-class room',[(3.08,205.1),(4.27,205.1)],4.27)
+        w.row(199.02,203.74,4.82,7.07,2,'After third-class room',[(3.08,205.1),(4.27,205.1)],4.27)
+        for u in (198.94,203.74):w.side(4.82,u,u+.08)
+
+def watches(ctx):
+    # Fore crew inspection. Keep a 4.5 m wide clearance for No. 1, wider
+    # than its 14 ft mouth. The spiral stairs have no verified transfer.
+    for k,head in [('E',2.42),('f',2.22),('g',2.21)]:
+        for hand in (-1,1):
+            w=Wing(ctx,k,hand,head)
+            w.slab(-11.73,-9.12,0,3.69)
+            w.end(-9.12,0,3.69)
+            w.end(-11.73,0,2.25)
+            w.slab(-16.27,-11.73,2.25,3.69)
+            w.side(2.25,-16.27,-11.73)
+            w.path([(0,-10.69),(2.93,-10.69),(2.93,-15.81)])
+            if k=='E':
+                w.row(-16.27,-9.12,3.69,5.93,1,'Trimmers’ watch',[(2.93,-10.69)],2.93)
+                if hand>0:w.end(-16.27,2.25,3.69)
+            else:
+                # Wings beside the trunk and the larger sleeping space ahead.
+                w.slab(-16.27,-9.12,3.69,4.67)
+                w.side(4.67,-16.27,-9.12)
+                w.end(-9.12,3.69,4.67);w.end(-16.27,3.69,4.67)
+                if hand>0 and k=='f':w.end(-16.27,2.25,3.69)
+        if k=='g':
+            for hand in (-1,1):
+                r=3.39
+                w=Wing(ctx,k,hand,head)
+                w.slab(-21.94,-16.27,.04,r)
+                w.side(.04,-21.94,-16.27);w.side(r,-21.94,-16.27)
+                w.end(-21.94,.04,r)
+                w.end(-16.27,.04,2.42);w.end(-16.27,3.28,3.69)
+                label=w.room(-21.94,-16.27,.04,r,'Leading firemen' if hand<0 else 'Greasers',
+                             [(2.93,-10.69),(2.93,-15.56),(2.85,-15.56),(2.85,-17.55),(1.41,-17.55)])
+                w.opening(-16.27,2.85,False,-1,label)
+        else:
+            w=Wing(ctx,k,-1,head)
+            r=3.88 if k=='f' else 4.11
+            w.slab(-21.94,-16.27,-r,r)
+            for x in (-r,r):w.side(x,-21.94,-16.27)
+            w.end(-21.94,-r,r)
+            w.end(-16.27,-r,2.50);w.end(-16.27,3.36,r)
+            label=w.room(-21.94,-16.27,-r,r,'Firemen’s third watch' if k=='f' else 'Trimmers’ forward watch',
+                         [(2.93,-10.69),(2.93,-17.55),(0,-17.55)])
+            w.opening(-16.27,2.93,False,-1,label)

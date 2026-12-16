@@ -11,20 +11,30 @@ body.searching #item{display:none}body.searching #list{max-height:58vh}}
 </style>
 <header><h1>RMS Titanic &nbsp; / &nbsp; Space register</h1><select id="deck" aria-label="Deck"></select><input type="search" id="search" placeholder="Find a space on any deck" aria-label="Search all decks"></header>
 <main>
-<nav><b id="title"></b><span>Port above &nbsp; · &nbsp; Bow →</span><label><input id="dots" type="checkbox" checked style="width:auto"> Access</label><button id="gaps" aria-pressed="false">Highlight gaps</button><button id="fit">Whole deck</button></nav>
+<nav><b id="title"></b><span>Port above &nbsp; · &nbsp; Bow →</span><label><input id="dots" type="checkbox" checked style="width:auto"> Access</label><label id="fitToggle"><input id="outlines" type="checkbox" checked style="width:auto"> Room outlines</label><button id="gaps"  aria-pressed="false">Highlight gaps</button><button id="fit">Whole deck</button></nav>
 <svg id="plan" aria-label="Deck reservations in metres"></svg>
 <footer id="key"><span>Selected</span></footer>
-<p id="gapkey" hidden>Rust marks areas without a tested walk or with only a landing overlap. Grey areas include partial walks and voids. Yellow marks the selection.</p>
-<p><small>Planning envelopes only. Blue markers come from the model. <strong>Orange markers are estimates.</strong> Dashed outlines project hatch clearances. A nearby route does not prove a crossing. Access includes closed doors, trunks and proposed connections. Selecting a room magnifies its surroundings.</small></p>
+<p id="gapkey" hidden>Rust marks missing walks, separate routes and unconfirmed landing overlaps. Grey areas include partial walks and voids. Yellow marks the selection.</p>
+<p><small>Planning envelopes only. On E, F and G, thin outlines show inferred rooms and teal squares mark their doors. Blue markers come from the model. <strong>Orange markers are estimates.</strong> Dashed outlines project hatch clearances. A nearby route does not prove a crossing. Access includes closed doors, trunks and proposed connections. Selecting a room magnifies its surroundings.</small></p>
 <article><section><b id="count"></b><div id="list"></div></section><section id="item"></section></article>
 </main>
 <script>
-const {spaces,links,levels}=/*data*/
+const {spaces,links,levels,fitted}=/*data*/
 const $=id=>document.getElementById(id)
 const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Public','#e5bd72'],S:['Service','#d5a394'],C:['Quarters','#b2bed6'],H:['Storage','#cbb792'],M:['Machinery','#ac8871'],V:['Void or casing','#939aa6']}
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['E',/Trimmers/,'TRIMMERS'],['E',/Seamen|Crew wash|forward lavatories|Forward cross passage/,'ECROSS'],
+ ['F',/Firemen/,'FIREMEN'],['G',/Leading firemen|Greasers/,'GREASERS'],
+ ['F',/Engineering officers/,'ENGINEP'],['F',/Assistant engineers/,'ENGINES'],
+ ['F',/Stewards’ accommodation/,'FSTAFF'],['F',/linen/i,'LINEN'],
+ ['F',/permanent rooms · starboard/,'FPERM'],
+ ['G',/baggage · port/,'BAGP'],['G',/baggage · starboard/,'BAGS'],
+ ['G',/rooms by court/,'COURT7'],['G',/workshop/,'WORKSHOP'],
+ ['G',/Engineers’ stores|Engineering passage/,'OILSTORE'],
+ ['G',/Flour|chandlery/,'FLOUR'],['G',/electrical stores/,'ELECTRIC'],
+ ['G',/Stores alley|Ice |Milk|Butter|Fruit|Vegetables|Fish|Meat|Bacon/,'GSTORES'],
  ['G',/Mail and racquets|Mail sorting|Sea post/,'POST'],
  ['G',/Forward third-class rooms/,'GROOMS'],
  ['F',/open and closed berths · starboard/,'MAIL'],
@@ -68,7 +78,7 @@ $('key').innerHTML=[['Selected','#f9eb55'],...Object.values(categories)].map(([n
 $('deck').innerHTML=Object.keys(levels).map(d=>'<option value="'+d+'">'+d+(d.length===1?' Deck':'')+'</option>').join('')
 let current,focusGate,zoom
 const statusText={sampled:'Route sampled',unconfirmed:'Access unconfirmed',void:'Void'}
-const gaps=o=>(o.coverage==='unconfirmed'&&!['Pool basin','Flight sampled'].includes(o.audit))||o.audit==='Landing overlap'
+const gaps=o=>o.audit==='Separate route sample'||(o.coverage==='unconfirmed'&&!['Pool basin','Flight sampled'].includes(o.audit))||o.audit==='Landing overlap'
 const reasons={
  'Pool basin':'Recessed pool. Inspect from the surrounding walk.',
  'Flight sampled':'The E–F bath staircase is tested as a sloping flight between two landing levels.',
@@ -81,7 +91,14 @@ const reasons={
  'No walking level':'This deck has no registered walking level.',
  'Void':'Reserved for an opening or casing.'
 }
-const search=o=>(o.audit+' '+statusText[o.coverage]+' '+o.id+' '+o.name+' '+o.deck+' '+categories[o.kind][0]+(/swimming bath/i.test(o.name)?' swimming pool':'')+(/racquets/i.test(o.name)?' squash':'')+' '+o.access.join(' ')).toLowerCase()
+for(const o of spaces){
+ const [a,b,l,r]=o.box
+ o.fits=fitted.filter(v=>{
+   const [u,w,x,y]=v.box
+   return o.deck===v.deck&&a<=(u+w)/2&&(u+w)/2<b&&l<=(x+y)/2&&(x+y)/2<r
+ })
+}
+const search=o=>(o.fits.map(v=>v.id+' '+v.name).join(' ')+' '+o.audit+' '+statusText[o.coverage]+' '+o.id+' '+o.name+' '+o.deck+' '+categories[o.kind][0]+(/swimming bath/i.test(o.name)?' swimming pool':'')+(/racquets/i.test(o.name)?' squash':'')+' '+o.access.join(' ')).toLowerCase()
 function show(id,gate='',focus=true){
  current=rooms.get(id)
  const d=current.deck
@@ -97,6 +114,7 @@ function show(id,gate='',focus=true){
  const start=walk?'<p><a href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+walk[2]+'" target="_blank" rel="noopener">Walk from a nearby viewpoint ↗</a></p>':''
  $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2>'+badge+start+'<p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
  (overlaps.length?'<p><strong>Hatch clearance</strong> · '+overlaps.map(v=>v.id+' '+v.name).join(', ')+'<br>Keep the outlined area clear pending review of the lower trunk.</p>':'')+
+ (current.fits.length?'<details><summary>Inferred rooms centred here ('+current.fits.length+')</summary>'+current.fits.map(v=>'<p><strong>'+v.id+'</strong> · '+v.name+'<br><small>Door at station '+fmt(v.door[0])+' m, x '+fmt(v.door[1])+' m</small></p>').join('')+'</details>':'')+
  '<b>Access records ('+current.access.length+')</b>'+
  current.access.map(i=>{
    const v=gates.get(i)
@@ -126,6 +144,13 @@ function draw(){
    const pts=o.strip.map(([s,l])=>[-s,l]).concat(o.strip.slice().reverse().map(([s,l,r])=>[-s,r]))
    return '<polygon data-room="'+o.id+'" points="'+pts.join(' ')+'" fill="'+(o===current?'#f9eb55':highlight?(gaps(o)?'#cd8059':'#d3dbd6'):categories[o.kind][1])+'"><title>'+o.id+' · '+o.name+'</title></polygon>'
  }).join('')
+ $('fitToggle').hidden=!['E','F','G'].includes(deck)
+ if($('outlines').checked)for(const v of fitted){
+   if(v.deck!==deck)continue
+   const [a,b,l,r]=v.box,[s,x]=v.door
+   html+='<rect class="fit36" pointer-events="none" x="'+(-b)+'" y="'+l+'" width="'+(b-a)+'" height="'+(r-l)+'" stroke="#244957" stroke-width=".064" fill="none"/>'
+   if(zoom&&$('dots').checked)html+='<rect pointer-events="none" x="'+(-s-.14)+'" y="'+(x-.14)+'" width=".28" height=".28" fill="#015951"/>'
+ }
  if($('dots').checked)for(const v of links)for(const [d,s,x] of v.points){
    if(d!==deck)continue
    if(v.length)html+='<rect x="'+(-s-v.length/2)+'" y="'+(x-v.width/2)+'" width="'+v.length+'" height="'+v.width+'" fill="none" stroke="#8f390d" stroke-width=".15" stroke-dasharray=".3 .22"/>'
@@ -160,6 +185,7 @@ $('gaps').onclick=()=>{
  $('gapkey').hidden=!highlight
  draw()
 }
+$('outlines').onchange=draw
 $('dots').onchange=draw
 $('fit').onclick=()=>{zoom=!zoom;draw()}
 $('deck').onchange=()=>{$('search').value='';show(spaces.find(o=>o.deck===$('deck').value).id,'',false)}

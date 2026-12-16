@@ -110,6 +110,10 @@ def rail(section,x,s,e,z):
 extra=[(u,width(u)) for u,z in q.sheer if all(abs(u-a)>.001 for a,b in widths)]
 widths=sorted(widths+extra,key=lambda pt:pt[0])
 loft_v,loft_f,stations,curve=build_form(q,widths,sheer)
+# Share the exact trial waterline ring with the viewer's ocean cutout.
+p['waterline']=[[x,y] for x,y,z in loft_v if x>=0 and abs(z-q.water)<1e-5]
+p['waterline'].sort(key=lambda pt:pt[1])
+assert len(p['waterline'])==len(stations) and p['waterline'][0][0]==p['waterline'][-1][0]==0
 print('Hydrostatics',hydro())
 from skin import Skin,plating
 skin=Skin(batches,loft_v,loft_f,curve,sheer)

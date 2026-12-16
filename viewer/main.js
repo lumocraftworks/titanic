@@ -41,7 +41,11 @@ async function init(){
  #include <colorspace_fragment>
  }`}))
  scene.add(sky)
- const sea=new T.Mesh(new T.PlaneGeometry(4200,4200),new T.ShaderMaterial({
+ // The ocean ends at the shell. Local shape Y becomes negative station after rotation.
+ const ocean=new T.Shape([[-2100,-2100],[-2100,2100],[2100,2100],[2100,-2100]].map(([x,y])=>new T.Vector2(x,y)))
+ const ring=p.waterline.map(([x,y])=>new T.Vector2(x,y))
+ ocean.holes.push(new T.Path([...ring,...ring.slice(1,-1).reverse().map(v=>new T.Vector2(-v.x,v.y))]))
+ const sea=new T.Mesh(new T.ShapeGeometry(ocean),new T.ShaderMaterial({
  vertexShader:`varying vec3 pos;
  void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}`,
  fragmentShader:`varying vec3 pos;
@@ -49,9 +53,6 @@ async function init(){
  float noise(vec2 a){vec2 u=fract(a);u=u*u*(3.-2.*u);vec2 b=floor(a);
  return mix(mix(hash(b),hash(b+vec2(1,0)),u.x),mix(hash(b+vec2(0,1)),hash(b+vec2(1)),u.x),u.y);}
  void main(){
- // The exterior sea plane intersects the empty swimming bath and G court.
- if((pos.z>38.6 && pos.z<56.1 && pos.x>5.48 && pos.x<12.9) ||
-    (pos.z>11.4 && pos.z<22.3 && abs(pos.x)<3.3))discard;
  vec3 d=normalize(pos-cameraPosition);float dist=distance(cameraPosition,pos);
  vec2 q=pos.xz*vec2(.43,1.75);
  float waves=.55*noise(q)+.3*noise(q*2.5)+.15*noise(q*7.);
@@ -365,7 +366,8 @@ async function init(){
    const deck=overview||typeof level==='number'?null:level==='W'?(y>0?'B':'C'):decks[level]||level
    const area=([,,,a,b,l,r])=>(b-a)*(r-l)
    const room=__ROOMS__.filter(([,d,,a,b,l,r])=>deck===d&&a<=-y&&-y<=b&&l<=x&&x<=r).sort((a,b)=>area(a)-area(b))[0]
-   return {build:__BUILD__,deck,room:room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
+   const fitted=overview?-1:nav.lowerRooms.findIndex(([k,a,b,l,r])=>k===level&&a<=-y&&-y<=b&&l<=x&&x<=r)
+   return {build:__BUILD__,deck,room:fitted>=0?'R36-'+String(fitted+1).padStart(3,'0'):room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
      direction:cam.getWorldDirection(new T.Vector3()).toArray(),hit:hit?{point:hit.point.toArray(),object:hit.object.name||hit.object.parent?.name,face:hit.faceIndex}:null,
      covered:params.get('boats')!=='open',lowerWire:params.get('wires')!=='1',zone:$('zone').textContent,mode:overview?'orbit':'walk',
      study:overview?study:null,orbit:overview?[range,focus,elevation,targetX]:null,walk:overview?null:{x,y,level,standing},

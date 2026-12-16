@@ -182,15 +182,24 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
             deck(l,lo,hi,L,R)
             barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
         for x in [L,R]:
-            if l=='N' and x==L:
+            if l=='E' and u>0 and abs(x)<4:
+                panel(x,lo,13.80,.08,z,h)
+                panel(x,14.99,hi,.08,z,h)
+                panel(x,13.8,14.99,.08,z+2.09,h-2.09)
+            elif l=='N':
                 from passage import openings
-                for start,end in openings(q,l,x,lo,hi):panel(x,start,end,.08,z,h)
+                for start,end in openings(q,l,x,lo,204.56):panel(x,start,end,.08,z,h)
+                panel(x,205.64,hi,.08,z,h)
+                panel(x,204.56,205.64,.08,z+2.06,h-2.06)
             else:panel(x,lo,hi,.08,z,h)
         for s in [lo,hi]:
-            if (l in ('f','g') and u<0 and s==hi) or (l=='f' and u>0):
-                x=4.27 if u<0 else -4.43
+            if (l in ('E','f','g') and u<0 and s==hi) or (u>0 and (l=='f' or l=='E' and s==lo)):
+                x=4.27 if u<0 else (4.43 if c>0 else -4.43)
                 for y,t in [(L,x-.54),(x+.54,R)]:panel((y+t)/2,s-.04,s+.04,t-y,z,h)
                 panel(x,s-.04,s+.04,1.08,z+2.05,h-2.05)
+            elif l=='N' and s==hi:
+                panel(0,s-.04,s+.04,4.86,z,h)
+                panel(0,s-.04,s+.04,R-L,z+2.06,h-2.06)
             elif l in ('h','i') and s==lo:
                 panel(0,s-.04,s+.04,4.98,z,h)
                 panel(0,s-.04,s+.04,R-L,z+2.065,h-2.065)

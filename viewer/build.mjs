@@ -22,6 +22,13 @@ if(feedback!=='/comments'){
 }
 const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 const rooms=atlas.spaces.filter(r=>r.kind!=='V').map(({id,deck,name,box})=>[id,deck,name,...box])
+const nav=JSON.parse(read('dist/form/routes.json'))
+const moving=nav.leaves.filter(d=>d.family==='LowerLeaf'&&!d.label.endsWith('Service division'))
+atlas.fitted=nav.lowerRooms.map(([k,a,b,l,r,label],i)=>{
+ const door=moving[i]
+ if(door.level!==k||door.label!==label)throw Error('Stale room schedule at '+i)
+ return {id:'R36-'+String(i+1).padStart(3,'0'),deck:label[0],name:label.split(' · ').at(-1),box:[a,b,l,r],door:[door.s,door.x]}
+})
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
 const result=await build({define:{__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision),__COMMENT_URL__:JSON.stringify(feedback)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})

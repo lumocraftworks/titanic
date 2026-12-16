@@ -118,6 +118,7 @@
     "fore":{"stations":[0,-2.18,-4.67,-6.46],"doorX":6.46,"doorWidth":0.91,"width":1.2192,"room":3.01,"banks":[[-5.82,2],[5.82,2]]},
     "aft":{"stations":[198.96,203.78,206.75,209.32],"doorX":3.54,"doorWidth":0.89,"width":1.2192,"room":8.8,"banks":[[0,4]]}
   },
+  "forwardGrade":[22.1764,38.6356],
   "lower": {"aftRooms":[201.24,2.74,1.98,0.9],"offset":6.34,"afterPair":[10.48,13.36,15.24]},
   "publicA": {
     "forward":[59.75,70,75.4,80.4,88.1],

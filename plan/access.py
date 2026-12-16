@@ -54,6 +54,9 @@ def connections(q,nav,layout):
                 s=LIMITS[letter]+(9*FT if d=='Hold' and letter in 'EFGHJ' else 0)
                 if letter=='L' and d=='Hold':
                     link('bulkhead','L bulkhead',[d,s,x,'ER'],None,1.44,'model · count documented · position inferred')
+                elif d=='F' and x<0 and letter in 'DEF':
+                    leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
+                    link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,'model · count documented · position inferred')
                 else:link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0],None,None,'position inferred')
@@ -71,7 +74,10 @@ def connections(q,nav,layout):
             _,lo,hi,X,u,v,width=next(row for row in nav['stairs'] if row[0]==name)
             link('flight',name,point(hi,v,X),point(lo,u,X),width,'model · comparative plate · fit inferred')
             continue
-        for a,b in zip(decks,decks[1:]):link('proposed',name,[a,s,x],[b,s,x],None,'inferred')
+        def endpoint(d):
+            offset=-11.09 if d=='G' and name in ('Engineering access','Turbine access') else x
+            return [d,s,offset]
+        for a,b in zip(decks,decks[1:]):link('proposed',name,endpoint(a),endpoint(b),None,'inferred')
     for letter in 'DEFGHJ':
         s=LIMITS[letter]+5
         for a,b in zip(['E','F','G','Orlop'],['F','G','Orlop','Hold']):
@@ -93,13 +99,13 @@ def connections(q,nav,layout):
         link('proposed','Bunker service opening '+letter,['Orlop',s,2],['Hold',s,2],None,'inferred')
         for hand in [-1,1]:
             link('proposed','Wing bunker chute '+letter,['G',s,hand*7],['Orlop',s,hand*7],None,'inferred')
-    for a,b,s,x,n in [('E','F',130,7,'Engineers’ stair'),('F','G',130,7,'Workshop'),
-        ('G','Orlop',149,9,'Stores'),('E','F',152,7,'Second-class stair'),
+    for a,b,s,x,n in [('E','F',130,7,'Engineers’ stair'),('F','G',130,11.09,'Workshop'),
+        ('G','Orlop',149,11.09,'Stores'),('E','F',152,7,'Second-class stair'),
         ('F','G',0,-4,'Forward accommodation'),('Orlop','Hold',164,0,'Generator room'),
         ('Orlop','Hold',213,0,'Tank inspection'),('G','Orlop',213,0,'Afterpeak inspection')]:
         link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
     for a,b,s,x,n in [('E','F',30,4.3,'Forward accommodation stair'),('C','B',-27,0,'Forepeak stores hatch'),
-        ('G','Orlop',11,2,'Baggage service'),('G','F',162,0,'Stores service stair'),
+        ('G','Orlop',11,2,'Baggage service'),('G','F',162,-3.95,'Stores service stair'),
         ('G','Orlop',166,0,'Dynamo access')]:
         link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
     # Wreck Commissioner's report, Decks and accommodation, Crew.

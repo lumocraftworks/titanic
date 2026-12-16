@@ -3,7 +3,7 @@ import bpy,sys,json,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'plan'))
-from build import spaces,links,levels,q,floor,interp
+from build import spaces,links,levels,q,floor,interp,nav
 from mathutils import Vector
 scene=bpy.context.scene
 scene.unit_settings.system='METRIC'
@@ -66,6 +66,31 @@ def shape(o):
     obj.color=tuple((v/255)**2.2 for v in bytes.fromhex(colors[o['kind']]))+(1,)
     obj.hide_render=True
 for o in spaces:shape(o)
+# Wire overlays can be shown independently of the broad room envelopes.
+from access import LEVELS
+fits={d:collection('Inferred subdivisions · '+d,decks[d]) for d in 'EFG'}
+for i,(k,a,b,l,r,name) in enumerate(nav['lowerRooms'],1):
+    d=LEVELS[k]
+    verts=[]
+    for h in (0,2.02):
+        for x,s in ((l,a),(r,a),(r,b),(l,b)):
+            z=floor(d,s)
+            if d!='E':
+                z+=q['levels'][k]-levels[d]
+                if k=='f':
+                    u,v=q['forwardGrade']
+                    z+=(q['levels']['m']-q['levels']['f'])*max(0,min(1,(s-u)/(v-u)))
+            verts.append(point(x,s,z-camber(x,d)+h))
+    ident=f'R36-{i:03}'
+    mesh=bpy.data.meshes.new(ident)
+    mesh.from_pydata(verts,[(j+t,(j+1)%4+t) for t in (0,4) for j in range(4)]+[(j,j+4) for j in range(4)],[])
+    obj=bpy.data.objects.new(ident+' · '+name,mesh)
+    fits[d].objects.link(obj)
+    obj.hide_render=True
+    obj.show_in_front=True
+    obj['FitID']=ident
+    obj['Basis']='Inferred outline. Wire height is a display aid.'
+
 n=0
 for link in links:
     for i,(d,s,x,*local) in enumerate(link['points']):
@@ -94,11 +119,12 @@ for area in bpy.context.screen.areas:
         v.region_3d.view_location=(0,-96,-7)
         v.region_3d.view_rotation=Vector((0,0,-1)).to_track_quat('-Z','Y')
         v.region_3d.view_perspective='ORTHO'
-for d,c in decks.items():c.hide_viewport=d!='D'
+for d,c in decks.items():c.hide_viewport=d!='F'
 scene['Purpose']='Planning envelopes only. Toggle decks in the Outliner. Cubes = model controls, spheres = estimates. See docs/sprint24.md.'
 dest=str(root/'exterior/Spaces.blend')
 bpy.ops.wm.save_as_mainfile(filepath=dest,compress=True)
 bpy.ops.wm.open_mainfile(filepath=dest)
+assert sum('FitID' in o for o in bpy.data.objects)==len(nav['lowerRooms'])
 assert sum('PlanID' in o for o in bpy.data.objects)==len(spaces)
 assert sum('AccessID' in o for o in bpy.data.objects)==n
 print('Reopened',len(spaces),'envelopes and',n,'access markers')

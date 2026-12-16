@@ -226,9 +226,8 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,end,a,r,w,'S|First-class pantry and serving room · starboard')
     d='E'
     full(d,-36,W['A'],'H|Forepeak stores')
-    for i in range(3):
-        a,b=[W['A']+(W['B']-W['A'])*k/3 for k in [i,i+1]]
-        full(d,a,b,'C|Trimmers’ watch '+str(i+1))
+    full(d,W['A'],-16.35,'C|Trimmers’ watch · forward')
+    pair(d,-16.35,W['B'],0,14,'C|Trimmers’ watch')
     band(d,W['B'],5,-14,(-3,'C|Seamen’s quarters'),(3,'R|Firemen’s stair and hatch trunk|p|s'),(14,'S|Crew washrooms and lavatories'))
     pair(d,5,12.96,0,14,'S|Third-class forward lavatories|a8')
     full(d,12.96,15.7,'R|Forward cross passage and gangways')
@@ -329,7 +328,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     full(d,W['P'],219,'H|Afterpeak stores')
     d='G'
     full(d,-35,W['A'],'H|Forepeak store and chain space')
-    pair(d,W['A'],W['B'],0,14,'C|Leading firemen and greasers')
+    band(d,W['A'],W['B'],-14,(0,'C|Leading firemen · port'),(14,'C|Greasers · starboard'))
     band(d,W['B'],W['C'],-14,(-3,'C|Third-class enclosed cabins'),(3,'H|No. 2 hatch trunk'),(14,'C|Third-class accommodation · berth divisions uncertain'))
     band(d,W['C'],fore,-14,(-3,'H|First-class baggage · port'),(3,'H|Bunker hatch and mail trunk'),(14,'H|First-class baggage · starboard|p10'))
     one(d,*court,'P|Squash racquets court')
@@ -347,10 +346,10 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
             one(d,pool[1],b,pool[2],14,'H|No. 5 after coal pocket')
             one(d,pool[0],pool[1],pool[3],14,'S|Pool tank inspection clearance')
         else:one(d,a,b,5,14,'H|Starboard wing bunker '+str(n))
-    band(d,W['K'],W['L'],-14,(-8,'H|Engineers’ stores'),(-6,'S|Engineering passage'),(6,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))
-    band(d,W['L'],W['M'],-14,(-9,'H|Flour and dry stores'),(-6,'H|Ship’s chandlery'),(6,'V|Turbine opening'),(14,'H|Stewards’ and electrical stores'))
-    for a,b,p,s in [(W['M'],163,'Potatoes','Fresh water service'),(163,168,'Vegetables','Fish and poultry'),(168,172,'Butter and milk','Meat and game'),(172,W['N'],'Ice and ice cream','Bacon and eggs')]:
-        band(d,a,b,-14,(-1,'H|'+p+'|s'),(1,'R|Stores alley '+str(round(a,1))),(14,'H|'+s+'|p'))
+    band(d,W['K'],W['L'],-14,(-11.71,'H|Engineers’ stores'),(-10.51,'S|Engineering passage'),(10.51,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))
+    band(d,W['L'],W['M'],-14,(-11.71,'H|Flour and dry stores'),(-10.51,'R|Stores passage by chandlery'),(10.51,'V|Turbine opening'),(14,'H|Stewards’ and electrical stores'))
+    for a,b,p,s in [(W['M'],163,'Ice machinery and ice','Vegetables and poultry'),(163,168,'Ice and eggs','Fish and poultry'),(168,172,'Butter and milk','Meat, fish and bacon'),(172,W['N'],'Fruit','Bacon and cheese')]:
+        band(d,a,b,-14,(-4.81,'H|'+p+'|s'),(-3.09,'R|Stores alley '+str(round(a,1))),(14,'H|'+s+'|p'))
     for a,b,name in [(W['N'],W['O'],'Forward'),(W['O'],W['P'],'After')]:
         cabins(d,a,b,name+' third-class rooms',3.6)
         one(d,a,b,-2.95,2.95,'R|'+name+' landing and hatch access')

@@ -3,11 +3,11 @@ X121,No. 1,B,B001,Forecastle and anchor handling,-15.5788,-11.9212,-2.1336,2.133
 X121,No. 1,C,C002,Anchor chain lockers and handling,-15.5788,-11.9212,-2.1336,2.1336,estimated vertical projection
 X121,No. 1,D,D002,Firemen’s watch quarters · port,-15.5788,-11.9212,-2.1336,0,estimated vertical projection
 X121,No. 1,D,D003,Firemen’s watch quarters · starboard,-15.5788,-11.9212,0,2.1336,estimated vertical projection
-X121,No. 1,E,E003,Trimmers’ watch 2,-15.5788,-13.4852,-2.1336,2.1336,estimated vertical projection
-X121,No. 1,E,E004,Trimmers’ watch 3,-13.4852,-11.9212,-2.1336,2.1336,estimated vertical projection
+X121,No. 1,E,E003,Trimmers’ watch · port,-15.5788,-11.9212,-2.1336,0,estimated vertical projection
+X121,No. 1,E,E004,Trimmers’ watch · starboard,-15.5788,-11.9212,0,2.1336,estimated vertical projection
 X121,No. 1,F,F002,Firemen’s third watch,-15.5788,-11.9212,-2.1336,2.1336,estimated vertical projection
-X121,No. 1,G,G002,Leading firemen and greasers · port,-15.5788,-11.9212,-2.1336,0,estimated vertical projection
-X121,No. 1,G,G003,Leading firemen and greasers · starboard,-15.5788,-11.9212,0,2.1336,estimated vertical projection
+X121,No. 1,G,G002,Leading firemen · port,-15.5788,-11.9212,-2.1336,0,estimated vertical projection
+X121,No. 1,G,G003,Greasers · starboard,-15.5788,-11.9212,0,2.1336,estimated vertical projection
 X121,No. 1,Orlop,Orlop002,No. 1 cargo orlop,-15.5788,-11.9212,-2.1336,2.1336,estimated vertical projection
 X122,No. 2,C,C011,Forward well and third-class promenade,0.1754,5.2046,-3.048,3.048,model mouth
 X122,No. 2,D,D006,Third-class enclosed promenade and ladder banks,0.1754,5.2046,-3.048,3.048,estimated vertical projection
@@ -41,7 +41,7 @@ X124,No. 4,E,E069,Third-class after cabins · port,175.9,177.8812,-8.8632,-6.7,e
 X124,No. 4,E,E070,Working passage aft,175.9,177.8812,-6.7,-6.12,estimated vertical projection
 X124,No. 4,F,F061,Second-class forward rooms · port,175.9,177.6244,-8.8632,-6.12,estimated vertical projection
 X124,No. 4,F,F066,Second-class after rooms · port,177.6244,177.8812,-8.8632,-6.12,estimated vertical projection
-X124,No. 4,G,G055,Ice and ice cream,175.9,177.6244,-8.8632,-6.12,estimated vertical projection
+X124,No. 4,G,G055,Fruit,175.9,177.6244,-8.8632,-6.12,estimated vertical projection
 X124,No. 4,G,G060,Forward third-class rooms · port,177.6244,177.8812,-8.8632,-6.12,estimated vertical projection
 X124,No. 4,Orlop,Orlop022,Provisions,175.9,177.6244,-8.8632,-6.12,estimated vertical projection
 X124,No. 4,Orlop,Orlop025,Refrigerated cargo hold,177.6244,177.8812,-8.8632,-6.12,estimated vertical projection
@@ -56,7 +56,7 @@ X125,No. 4,E,E073,Starboard passenger alley aft,175.9,177.8812,6.18,7.52,estimat
 X125,No. 4,E,E074,Third-class after cabins · starboard,175.9,177.8812,7.52,8.8632,estimated vertical projection
 X125,No. 4,F,F062,Second-class forward rooms · starboard,175.9,177.6244,6.12,8.8632,estimated vertical projection
 X125,No. 4,F,F067,Second-class after rooms · starboard,177.6244,177.8812,6.12,8.8632,estimated vertical projection
-X125,No. 4,G,G057,Bacon and eggs,175.9,177.6244,6.12,8.8632,estimated vertical projection
+X125,No. 4,G,G057,Bacon and cheese,175.9,177.6244,6.12,8.8632,estimated vertical projection
 X125,No. 4,G,G061,Forward third-class rooms · starboard,177.6244,177.8812,6.12,8.8632,estimated vertical projection
 X125,No. 4,Orlop,Orlop024,Cold stores and refrigerating machinery,175.9,177.6244,6.12,8.8632,estimated vertical projection
 X125,No. 4,Orlop,Orlop025,Refrigerated cargo hold,177.6244,177.8812,6.12,8.8632,estimated vertical projection

@@ -1,0 +1,33 @@
+"""Check the actual fitted schedule separately from the broad plan envelopes."""
+import csv
+from itertools import combinations
+from build import boundary,nav,out
+from access import LEVELS
+
+rooms=nav['lowerRooms']
+doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d['label'].endswith('Service division')]
+assert len(doors)==len(rooms)
+def overlap(A,B):
+    a,b,l,r=A
+    c,d,L,R=B
+    return min(b,d)-max(a,c)>.001 and min(r,R)-max(l,L)>.001
+for A,B in combinations(rooms,2):
+    if A[5][0]==B[5][0]:assert not overlap(A[1:5],B[1:5]),(A,B)
+with (out/'clearances.csv').open() as f:hatches=list(csv.DictReader(f))
+rows=[]
+for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
+    deck=LEVELS[level]
+    assert deck==label[0] and level==door['level'] and label==door['label']
+    s,x=door['s'],door['x']
+    assert a-.001<=s<=b+.001 and l-.001<=x<=r+.001 and min(abs(a-s),abs(b-s),abs(l-x),abs(r-x))<.001
+    for hatch in hatches:
+        if hatch['deck']==deck:
+            assert not overlap([a,b,l,r],[float(hatch[k]) for k in ('fore_m','aft_m','port_m','starboard_m')]),(label,hatch)
+    clearance=min(boundary(deck,a+(b-a)*j/12)-max(-l,r) for j in range(13))
+    assert clearance>=0,(label,a,b,l,r,clearance)
+    rows.append([f'R36-{i:03}',deck,level,label.split(' · ')[-1],*[round(v,4) for v in (a,b,l,r,s,x,door['w'],clearance)],'inferred'])
+with (out/'rooms36.csv').open('w',newline='') as f:
+    writer=csv.writer(f,lineterminator='\n')
+    writer.writerow(['id','deck','level','use','fore_m','aft_m','port_m','starboard_m','door_station_m','door_x_m','leaf_width_m','min_plan_hull_margin_m','basis'])
+    writer.writerows(rows)
+print(len(rows),'distinct fitted rooms with doors. Minimum plan margin',min(row[-2] for row in rows))

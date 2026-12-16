@@ -160,6 +160,23 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['TRIMMERS','E Deck · Trimmers’ inspection',0,-10.69,-.91,-.1,'E'],
+ ['FIREMEN','F Deck · Firemen’s inspection',0,-10.69,-.91,-.1,'f'],
+ ['GREASERS','G Deck · Greasers’ inspection',0,-10.69,.91,-.1,'g'],
+ ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
+ ['GSTORES','G Deck · Cold stores inspection',-3.95,159.41,Math.PI,-.1,'i'],
+ ['WORKSHOP','G Deck · Engineers’ workshop inspection',11.09,121.05,Math.PI,-.14,'i'],
+ ['OILSTORE','G Deck · Engineers’ stores inspection',-11.09,121.05,Math.PI,-.14,'i'],
+ ['FLOUR','G Deck · Flour store inspection',-11.09,142.03,Math.PI,-.14,'i'],
+ ['ELECTRIC','G Deck · Electrical stores inspection',11.09,142.03,Math.PI,-.14,'i'],
+ ['BAGP','G Deck · Port baggage inspection',-3.91,7.41,Math.PI,-.14,'g'],
+ ['BAGS','G Deck · Starboard baggage inspection',3.91,7.41,Math.PI,-.14,'g'],
+ ['COURT7','G Deck · Third-class rooms by court',-3.9,12.32,Math.PI,-.12,'g'],
+ ['FPERM','F Deck · Starboard permanent rooms inspection',4.43,23.1,Math.PI,-.1,'f'],
+ ['LINEN','F Deck · Linen room',-5.15,39.58,Math.PI,-.14,'f'],
+ ['FSTAFF','F Deck · Stewards’ quarters',-5.65,56.94,Math.PI,-.14,'f'],
+ ['ENGINEP','F Deck · Engineering officers inspection',-11.09,121.05,Math.PI,-.14,'l'],
+ ['ENGINES','F Deck · Assistant engineers inspection',11.09,121.05,Math.PI,-.14,'l'],
  ['MAIL','F Deck · Mail stair to G',6,13.21,Math.PI,-.58,'f'],
  ['POST','G Deck · Sea post office',5.93,19.98,Math.PI/2,-.14,'g'],
  ['GROOMS','G Deck · Third-class cabin branches',-3.55,181.42,Math.PI,-.1,'n'],
@@ -246,6 +263,10 @@ export function floor(x,y,level='W'){
    const [a,b]=q.diningTaper
    return base+q.levels.d+(q.levels.j-q.levels.d)*clamp((s-a)/(b-a),0,1)
  }
+ if(level==='f'&&s>q.forwardGrade[0]){
+   const [a,b]=q.forwardGrade
+   return base+q.levels.f+(q.levels.m-q.levels.f)*Math.min(1,(s-a)/(b-a))
+ }
  if(level==='E'&&s>=q.passage.profile[0][0])return base+interp(q.passage.profile,Math.min(s,q.passage.end))
  if(level!=='W')return base+q.levels[level]
  const t=stairLane(x)?clamp(s/r,0,1):Number(s>0||s===0&&foreDoor(x))
@@ -259,8 +280,15 @@ export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(['E','f','g'].includes(level)&&s< -9)return 'Forward crew quarters · inspection'
+ if(level==='E'&&s>13.6&&s<15.19&&ax<3.81)return 'E Deck · Forward cross passage'
+ if(level==='i'&&s<178)return s>158.5?'G Deck · Provisions alley':'G Deck · Engineering and stores'
+ if(level==='l'&&s<141)return 'F Deck · Engineering officers'
+ if(level==='g'&&s>6.6&&s<11.5)return 'G Deck · Baggage'
+ if(level==='g'&&s>11.5&&x<0)return 'G Deck · Port alley beside court'
+ if(level==='f'&&s>38.6356)return s<56?'F Deck · Linen service':'F Deck · Stewards'
  if(level==='g'&&s>11)return 'G Deck · Mail passage'
- if(level==='f'&&x>5&&s>12.46)return 'F Deck · Mail landing'
+ if(level==='f'&&x>5&&s>12.46&&s<18)return 'F Deck · Mail landing'
  if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'
@@ -559,6 +587,8 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(['E','f','g'].includes(pos.level)&&s< -9||pos.level==='i'&&s<178||pos.level==='l'&&s<141||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
+   return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
  if(label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'
  if(pos.level==='f'&&s>0&&pos.x>0)return 'Aft to the mail stair · forward to the third-class stair'
@@ -626,7 +656,8 @@ export function guidance(pos){
  }
  if(['o','p','q','r'].includes(pos.level))return 'Cross to the opposite flight and turn back'
  if(['j','k','l','n'].includes(pos.level)){
-   if(pos.level==='n'||(pos.level==='l'&&s<170))return 'Lowest landing · return up the stair'
+   if(pos.level==='l'&&s<170)return 'Second-class cabins · follow the alley to the forward second-class stair'
+   if(pos.level==='n')return 'Lowest landing · return up the stair'
    return s<170?'Port down · starboard up':'Starboard down · port up'
  }
  if(pos.level==='z')return 'Port pair down aft · starboard pair down forward'
