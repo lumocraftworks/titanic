@@ -157,6 +157,8 @@ def build(q,nav,box,batches,deck,face):
     engineAccess(ctx)
     from cargo37 import build as cargo
     cargo(ctx)
+    from casing50 import fit as casing_fit
+    casing_fit(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.

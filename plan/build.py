@@ -522,6 +522,17 @@ for x,room in [(-3.73,'F011'),(3.73,'F012')]:
 links[889].update(face='a',name='Baggage service',points=[['G',11.58,3.91,'g']],spaces=['G009','G013'],
                   width=.885,grade='model · G plate · opening inferred')
 
+# Update the old casing markers in place and append the second doors.
+for name,hand,a,b,l,r,s,old in nav['casing50']:
+    rooms=links[old-1]['spaces'] if old else ['E013' if hand<0 else 'E019','E064']
+    gate50=dict(name=name,kind='door',spaces=rooms,points=[['E',s,hand*r,'E']],
+                width=.885,grade='model · comparative E plate · fit inferred')
+    if old:links[old-1]=gate50
+    else:links.append(gate50)
+for n in (1069,1070,1071,1123,1124,1125,1107,1212,1214,1209,1229,1231,1116,1122,1127,1159,1188,1189,1210,1215,1230,1232,1072):
+    links[n-1].update(kind='review',grade='casing overlap · no through route established')
+links[1125].update(name='Service store interior',grade='model · continuous room inferred')
+
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

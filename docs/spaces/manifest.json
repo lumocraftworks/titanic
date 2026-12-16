@@ -24154,7 +24154,8 @@
     "X1106",
     "X1151",
     "X1192",
-    "X1193"
+    "X1193",
+    "X1501"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -24916,7 +24917,8 @@
     "X1152",
     "X1217",
     "X1218",
-    "X1231"
+    "X1231",
+    "X1502"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -27979,7 +27981,9 @@
     "X1151",
     "X1152",
     "X1189",
-    "X1210"
+    "X1210",
+    "X1501",
+    "X1502"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -81887,7 +81891,7 @@
   },
   {
    "id": "X1069",
-   "kind": "door",
+   "kind": "review",
    "name": "Reciprocating engine access",
    "points": [
     [
@@ -81896,7 +81900,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E060",
@@ -81906,7 +81910,7 @@
   },
   {
    "id": "X1070",
-   "kind": "door",
+   "kind": "review",
    "name": "Reciprocating engine access",
    "points": [
     [
@@ -81915,7 +81919,7 @@
      1.5777
     ]
    ],
-   "grade": "inferred",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E062",
@@ -81925,7 +81929,7 @@
   },
   {
    "id": "X1071",
-   "kind": "door",
+   "kind": "review",
    "name": "Turbine access and sanitary rooms",
    "points": [
     [
@@ -81934,7 +81938,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E064",
@@ -81944,7 +81948,7 @@
   },
   {
    "id": "X1072",
-   "kind": "door",
+   "kind": "review",
    "name": "Turbine access and sanitary rooms",
    "points": [
     [
@@ -81953,7 +81957,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E066",
@@ -82591,27 +82595,27 @@
    "face": "p"
   },
   {
-   "id": "X1106",
-   "kind": "open edge",
-   "name": "Working passage 125.09 ↔ Reciprocating engine access",
-   "points": [
-    [
-     "E",
-     133.0454,
-     -7.244599999999999
-    ]
-   ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "name": "Engine inspection landing",
+   "kind": "door",
    "spaces": [
     "E013",
     "E063"
    ],
-   "face": "s"
+   "points": [
+    [
+     "E",
+     139.55,
+     -7.2446,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1106"
   },
   {
    "id": "X1107",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 123.84 ↔ Reciprocating engine access",
    "points": [
     [
@@ -82620,7 +82624,7 @@
      7.640000000000001
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E019",
@@ -82782,7 +82786,7 @@
   },
   {
    "id": "X1116",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Reciprocating engine access ↔ Reciprocating engine access",
    "points": [
     [
@@ -82791,7 +82795,7 @@
      1.5777
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E062",
@@ -82896,7 +82900,7 @@
   },
   {
    "id": "X1122",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Stewards’ stair foot ↔ Reciprocating engine access",
    "points": [
     [
@@ -82905,7 +82909,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E059",
@@ -82915,7 +82919,7 @@
   },
   {
    "id": "X1123",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Reciprocating engine access ↔ Reciprocating engine access",
    "points": [
     [
@@ -82924,7 +82928,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E060",
@@ -82934,7 +82938,7 @@
   },
   {
    "id": "X1124",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Reciprocating engine access ↔ Reciprocating engine access",
    "points": [
     [
@@ -82943,7 +82947,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E061",
@@ -82953,7 +82957,7 @@
   },
   {
    "id": "X1125",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -82962,7 +82966,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E064",
@@ -82973,7 +82977,7 @@
   {
    "id": "X1126",
    "kind": "open edge",
-   "name": "Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms",
+   "name": "Service store interior",
    "points": [
     [
      "E",
@@ -82981,7 +82985,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · continuous room inferred",
    "width": null,
    "spaces": [
     "E065",
@@ -82991,7 +82995,7 @@
   },
   {
    "id": "X1127",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -83000,7 +83004,7 @@
      0.8476999999999997
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E066",
@@ -83446,42 +83450,42 @@
    "face": "a"
   },
   {
-   "id": "X1151",
-   "kind": "open edge",
-   "name": "Working passage 125.09 ↔ Turbine access and sanitary rooms",
-   "points": [
-    [
-     "E",
-     143.9,
-     -7.244599999999999
-    ]
-   ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "name": "Cooks’ quarters",
+   "kind": "door",
    "spaces": [
     "E013",
     "E064"
    ],
-   "face": "s"
-  },
-  {
-   "id": "X1152",
-   "kind": "open edge",
-   "name": "Starboard passenger alley 123.84 ↔ Turbine access and sanitary rooms",
    "points": [
     [
      "E",
-     143.9,
-     7.640000000000001
+     142.58,
+     -7.2446,
+     "E"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1151"
+  },
+  {
+   "name": "Third-class cabin forward of turbine store",
+   "kind": "door",
    "spaces": [
     "E019",
     "E064"
    ],
-   "face": "p"
+   "points": [
+    [
+     "E",
+     142.52,
+     7.64,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1152"
   },
   {
    "id": "X1153",
@@ -83599,7 +83603,7 @@
   },
   {
    "id": "X1159",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Working passage 15.7 ↔ Reciprocating engine access",
    "points": [
     [
@@ -83608,7 +83612,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E011",
@@ -83617,23 +83621,23 @@
    "face": "s"
   },
   {
-   "id": "X1160",
-   "kind": "open edge",
-   "name": "Starboard passenger alley 55.9 ↔ Reciprocating engine access",
-   "points": [
-    [
-     "E",
-     119.93,
-     6.18
-    ]
-   ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "name": "Service pantry",
+   "kind": "door",
    "spaces": [
     "E017",
     "E060"
    ],
-   "face": "p"
+   "points": [
+    [
+     "E",
+     118.72,
+     6.18,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1160"
   },
   {
    "id": "X1161",
@@ -84150,7 +84154,7 @@
   },
   {
    "id": "X1188",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Working passage 122.5 ↔ Reciprocating engine access",
    "points": [
     [
@@ -84159,7 +84163,7 @@
      -5.864599999999999
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E012",
@@ -84169,7 +84173,7 @@
   },
   {
    "id": "X1189",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Working passage 146.8 ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -84178,7 +84182,7 @@
      -5.864599999999999
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E014",
@@ -84549,7 +84553,7 @@
   },
   {
    "id": "X1209",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 122.5 ↔ Reciprocating engine access",
    "points": [
     [
@@ -84558,7 +84562,7 @@
      6.91
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E018",
@@ -84568,7 +84572,7 @@
   },
   {
    "id": "X1210",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -84577,7 +84581,7 @@
      6.91
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E020",
@@ -84606,7 +84610,7 @@
   },
   {
    "id": "X1212",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Working passage 122.5 ↔ Reciprocating engine access",
    "points": [
     [
@@ -84615,7 +84619,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E012",
@@ -84624,27 +84628,27 @@
    "face": "s"
   },
   {
-   "id": "X1213",
-   "kind": "open edge",
-   "name": "Working passage 146.8 ↔ Turbine access and sanitary rooms",
-   "points": [
-    [
-     "E",
-     147.47000000000003,
-     -4.4846
-    ]
-   ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "name": "Service store beside turbine casing",
+   "kind": "door",
    "spaces": [
     "E014",
     "E065"
    ],
-   "face": "s"
+   "points": [
+    [
+     "E",
+     147.98,
+     -4.4846,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1213"
   },
   {
    "id": "X1214",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 122.5 ↔ Reciprocating engine access",
    "points": [
     [
@@ -84653,7 +84657,7 @@
      6.18
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E018",
@@ -84663,7 +84667,7 @@
   },
   {
    "id": "X1215",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -84672,7 +84676,7 @@
      6.18
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E020",
@@ -84933,7 +84937,7 @@
   },
   {
    "id": "X1229",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Working passage 122.5 ↔ Reciprocating engine access",
    "points": [
     [
@@ -84942,7 +84946,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E012",
@@ -84952,7 +84956,7 @@
   },
   {
    "id": "X1230",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Working passage 146.8 ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -84961,7 +84965,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E014",
@@ -84971,7 +84975,7 @@
   },
   {
    "id": "X1231",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 123.84 ↔ Reciprocating engine access",
    "points": [
     [
@@ -84980,7 +84984,7 @@
      7.640000000000001
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E019",
@@ -84990,7 +84994,7 @@
   },
   {
    "id": "X1232",
-   "kind": "open edge",
+   "kind": "review",
    "name": "Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms",
    "points": [
     [
@@ -84999,7 +85003,7 @@
      6.18
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "casing overlap · no through route established",
    "width": null,
    "spaces": [
     "E021",
@@ -89969,6 +89973,44 @@
    ],
    "grade": "model · comparative plate · fit inferred",
    "id": "X1500"
+  },
+  {
+   "name": "Crew wash and sanitary room",
+   "kind": "door",
+   "spaces": [
+    "E013",
+    "E064"
+   ],
+   "points": [
+    [
+     "E",
+     145.45,
+     -7.2446,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1501"
+  },
+  {
+   "name": "Third-class cabin beside turbine store",
+   "kind": "door",
+   "spaces": [
+    "E019",
+    "E064"
+   ],
+   "points": [
+    [
+     "E",
+     145.47,
+     7.64,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · comparative E plate · fit inferred",
+   "id": "X1502"
   }
  ]
 }

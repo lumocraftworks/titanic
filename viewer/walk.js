@@ -224,6 +224,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FPERM','F Deck · Starboard permanent rooms',4.43,23.1,Math.PI,-.1,'f'],
  ['LINEN','F Deck · Linen room',-5.15,39.58,Math.PI,-.14,'f'],
  ['FSTAFF','F Deck · Stewards’ quarters',-5.65,56.94,Math.PI,-.14,'f'],
+ ...nav.casing50.map(([name,h,a,b,l,r,s],i)=>[
+   ['EPANTRY','ENGINELOOK','COOKS','CREWWASH','ETWIN','ETWINAFT','ESTORE'][i],
+   'E Deck · '+name+' · inferred',h*(i===1?l+.48:r-1.25),s,-h*1.57,i===1?-1.06:-.24,'E']),
  ['ENGPORT','E Deck · Port engineers’ stair',-11.09,139.52,0,-.56,'E'],
  ['ENGSTBD','E Deck · Starboard engineers’ stair',9.39,140.08,Math.PI/2,-.6,'E'],
  ['ENGINEP','F Deck · Engineering officers',-11.09,121.05,Math.PI,-.14,'l'],
@@ -790,6 +793,7 @@ export function guidance(pos){
  }
  if(['U','E','f','g'].includes(pos.level)&&s< -9&&s> -11.74)return pos.level==='U'?'Face aft at the outer half of either spiral to descend':'Face aft into either spiral · outer half down · inner half up'
  if(pos.level==='g'&&s>6.6&&pos.x<0)return 'Port return beside the court · at station 14 turn outboard and face forward to climb to F'
+ if(label.includes('Engine inspection landing'))return 'Look down over the rail · return outboard to Scotland Road'
  if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
  if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
  if(pos.level==='i'&&s<141)return a>11.71?'Return inboard through the forward door':'At the inboard opening near 129 m turn aft to climb to F'

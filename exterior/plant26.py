@@ -48,9 +48,11 @@ def install(q,nav,batches):
         fore,aft=u0-1.26,u1+1.26
         if turbine:plate(t,0,a,min(b,157.72),13.55,width,.11,'chalk')
         else:
-            for start,stop,hull in [(a,fore,width),(fore,aft,18.16),(aft,b,width)]:
+            for start,stop,hull in [(a,fore,width),(fore,aft,18.16),(aft,138.58,width),(140.84,b,width)]:
                 plate(t,0,start,stop,13.55,hull,.11,'chalk')
         for hand in [-1,1]:
+            if not turbine:
+                plate(t,hand*6.8,138.58,140.84,13.55,7.4,.11,'chalk')
             if turbine:
                 plate(t,hand*8.16,a,M-.14,10.93,4.32,.1,'chalk')
                 plate(t,hand*5.97,a,157.72,10.93,.06,2.62,'chalk')

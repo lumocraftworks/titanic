@@ -108,6 +108,11 @@ def passage(q,routes,area,solid,box,face):
                     corridor(u,v,l,r)
                     for s in [u,v]:wall(s-.04,s+.04,l,r)
                     wall(u,v,end-.06,end+.06)
+            from casing50 import BAYS,WIDTH
+            inside=L if bank else R
+            for _,hand,_,_,_,r,s,_ in BAYS:
+                if abs(inside-hand*r)<.001 and a<s<b:
+                    gaps[inside].append((s-WIDTH/2,s+WIDTH/2))
             from lower36 import e_openings
             outside=R if bank else L
             gaps[outside].extend(e_openings(outside,a,b))
