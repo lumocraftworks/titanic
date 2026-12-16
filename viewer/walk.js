@@ -453,7 +453,7 @@ function usable(x,s,level){
  }else{
    if(!areasAt(level).some(row=>inside(x,s,row,.0001)))return false
    // The mainmast stays lean into the walk above their sockets (spars.py).
-   if(level==='T'&&s>=167&&s<168.55&&Math.abs(x)>9.35-.42*(s-167))return false
+   if(level==='T'&&s>=167&&s<168.4&&Math.abs(x)>9.35-.42*(s-167))return false
    if(level==='R'&&nav.edges.some(([deck,side,a,b,l,r])=>
      level===deck&&s>=a&&s<=b&&side*x>l+(r-l)*(s-a)/(b-a)))return false
    if((level==='P'||level==='C')&&Math.abs(x)+.43>interp(q.widths,s))return false

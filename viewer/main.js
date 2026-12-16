@@ -1,3 +1,4 @@
+import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {destinations} from './destinations.js'
 import {lighting} from './lighting.js'
 import {comments} from './comments.js'
@@ -267,7 +268,67 @@ async function init(){
  }
  $('dry').onclick=()=>{autoDock=false;dry(sea.visible)}
  const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,520),()=>overview)
+ let tour
+ function stopWalk(){
+   tour=null
+   $('tour').hidden=true
+ }
+ $('stopWalk').onclick=stopWalk
+ $('pauseWalk').onclick=()=>{
+   if(tour.finished){
+     tour.path=[...tour.original].reverse()
+     tour.original=[...tour.path]
+     tour.back=!tour.back
+     tour.finished=false
+   }
+   tour.paused=!tour.paused
+   $('pauseWalk').textContent=tour.paused?'Resume':'Pause'
+ }
+ for(const button of $('walks').querySelectorAll('button'))button.onclick=()=>{
+   const route=button.dataset.trip
+   const {path,here}=walkStart(pos,route)
+   if(!here){
+     jump(6)
+     const [x,s,level]=path[0]
+     Object.assign(pos,{x,y:-s,level})
+     yaw=route==='crew'?Math.PI:0
+   }else{
+     keys.clear();touch.reset();dialog()?.close()
+   }
+   pose(true)
+   tour={path,original:[...path],name:button.textContent}
+   $('tour').hidden=false
+   $('pauseWalk').textContent='Pause'
+   $('stage').textContent=instruction(path[0])
+   $('tripName').textContent=tour.name
+ }
+ function guide(dt,speed){
+   const [x,s]=tour.path[0]
+   $('tripName').textContent=tour.back?'Return to '+tour.original.at(-1)[2]+' Deck':tour.name
+   $('stage').textContent=instruction(tour.path[0])
+   if(Math.hypot(x-pos.x,s+pos.y)>.001){
+     // Turn before entering the next flight, including the returns around the lift.
+     const turn=Math.atan2(x-pos.x,-s-pos.y)-yaw
+     const error=Math.atan2(Math.sin(turn),Math.cos(turn))
+     yaw+=clamp(error,-dt*2.5,dt*2.5)
+     pitch=T.MathUtils.damp(pitch,-.27,5,dt)
+     if(Math.abs(error)>.22)return
+   }
+   const result=stepRoute(pos,tour.path,dt,speed)
+   if(result.to)climb=ladderTrip(pos,result.to)
+   if(result.blocked){
+     tour.paused=true
+     $('stage').textContent='Path blocked · take control'
+     $('pauseWalk').textContent='Resume'
+   }
+   if(result.done){
+     tour.finished=tour.paused=true
+     $('stage').textContent='Arrived'
+     $('pauseWalk').textContent='Walk back'
+   }
+ }
  function jump(i){
+   stopWalk()
    touch.reset()
    // The previous view may still be ready until the next animation frame.
    $('notice').hidden=false
@@ -339,7 +400,7 @@ async function init(){
  }
  window.onblur=()=>{keys.clear();drag=null}
  function useLadder(){
-   const to=!overview&&!climb&&ladder(pos)
+   const to=!tour&&!overview&&!climb&&ladder(pos)
    if(to){touch.reset();pose(true);climb=ladderTrip(pos,to)}
  }
  $('climb').onclick=useLadder
@@ -356,6 +417,9 @@ async function init(){
    o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
  // Keep the inspection pose in the URL fragment, local to the atlas tab.
  $('views').addEventListener('click',()=>{
+   const local=walkStart(pos,'bow').here
+   $('walks').querySelector('[data-trip=crew]').hidden=local&&pos.level!=='A'
+   $('departure').textContent=local?'Guided walks from here':'Guided walks · start on A Deck, starboard'
    const {level,x,y}=pos
    const deck=level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
    const pose=new URLSearchParams({deck,level,x:x.toFixed(3),s:(-y).toFixed(3),yaw:yaw.toFixed(4)})
@@ -413,6 +477,7 @@ async function init(){
    if(!dialog()&&(e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();$('views').click();return}
    if(dialog()||e.ctrlKey||e.metaKey||e.altKey)return
    if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
+   if(e.code==='Escape')stopWalk()
    if(e.repeat)return
    if((e.code==='KeyK'&&!e.shiftKey)||(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();$('comment').click();return}
    keys.add(e.code)
@@ -454,12 +519,15 @@ async function init(){
    const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
    const detail=overview&&!departure&&(focus!==96||!!photos[study])
    const paceNow=held('ShiftLeft')||held('ShiftRight')?6:speeds[pace]
-   const velocity=overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
+   if(tour&&(f||s))stopWalk()
+   const guiding=tour&&!tour.paused&&!dialog()&&!climb
+   const velocity=guiding?-Math.cos(yaw)*travelSpeed(paceNow):overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
    // The engine floor starts 8 m before the rest of the after section.
    const plant=pos.level==='ER'||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
    const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
+   if(guiding&&ready)guide(dt,paceNow)
    if(!climb&&!overview&&ready&&(f||s)){
      if(!standing)pose(true)
      const transition=walk(pos,f,s,yaw,dt,paceNow)
@@ -477,7 +545,7 @@ async function init(){
    }else{
    if(climb){
      const {from,to,up,vertical,length}=climb
-     climb.t=Math.min(1,climb.t+dt*travelSpeed(paceNow)/length)
+     if(!tour||(!tour.paused&&!dialog()&&ready))climb.t=Math.min(1,climb.t+dt*travelSpeed(paceNow)/length)
      const t=climb.t,mix=(a,b,t)=>a+(b-a)*t
      if(climb.at){
        const [x,h,s]=climb.at(t)
@@ -516,13 +584,13 @@ async function init(){
    const place=climb?.crew?'Firemen’s spiral · '+(pos.x<0?'port':'starboard'):climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
    const destination=!overview&&!climb&&ladder(pos)
    const canClimb=!!destination
-   $('climb').hidden=!canClimb
+   $('climb').hidden=!!tour||!canClimb
    const mobile=document.body.classList.contains('touch')
    let tip=overview||climb?'':guidance(pos)
    if(mobile&&canClimb)tip=destination.level==='F'||pos.level==='A'?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
    else if(mobile)tip=tip.replace('press E','tap Climb')
    if($('tip').textContent!==tip)$('tip').textContent=tip
-   $('tip').hidden=!tip||!$('hint').hidden
+   $('tip').hidden=!!tour||!tip||!$('hint').hidden
    if($('zone').textContent!==place)$('zone').textContent=place
    const dir=['FWD','STBD','AFT','PORT'][(Math.round(yaw/(Math.PI/2))%4+4)%4]
    if($('direction').textContent!==dir)$('direction').textContent=dir

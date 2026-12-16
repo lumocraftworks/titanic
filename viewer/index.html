@@ -117,6 +117,17 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #picker a{display:inline-block;margin-top:16px;font-size:14px;color:#ffe0a5;text-underline-offset:4px}
 @media(max-height:570px){#picker{padding:12px}#picker small,#picker h2{display:none}#destination{width:calc(100% - 58px)}#categories{margin:6px 0}#results{max-height:40dvh}#picker a{margin-top:6px}}
 @media(max-width:570px){#picker{padding:15px}#results button{font-size:13px}#dry{bottom:4vh}}
+#walks{margin:10px 0;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#walks button[hidden]{display:none}
+#walks button{width:auto;margin:0;text-align:center;flex:auto}
+#walks span{font-size:13px;color:#ffdfac;flex-basis:100%}
+#walks button,#tour button{font-size:13px;padding:8px 12px}
+body:has(#destination:not(:placeholder-shown)) #walks{display:none}
+#tour:not([hidden]){display:flex;align-items:center;gap:6px;position:absolute;top:max(14vh,80px);left:50%;transform:translateX(-50%);width:max-content;max-width:96vw;background:#082638f5;border-radius:22px;padding:5px 6px 5px 15px;font-size:13px}
+#tour b{color:#ffdfac;font-weight:600}
+#tour button{white-space:nowrap}
+#tour button:first-of-type{background:#ffdfac;color:#102c40}
+@media(max-width:570px){#walks button,#tour button{font-size:12px;padding:8px}#tour{font-size:12px}}
 </style>
 <body>
 <div class="hud">
@@ -129,6 +140,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <footer><div><div id="zone">Forecastle</div><small id="pose"></small></div>
 <button class="right" id="speed" title="Cycle walking speed · 1×, 3×, 6×">Speed 6×</button>
 <button id="stand">Stand up</button></footer>
+<div id="tour" hidden><div><b id="tripName"></b><div id="stage"></div></div><button id="pauseWalk">Pause</button><button id="stopWalk">Stop</button></div>
 <div class="hint" id="tip" hidden></div><div class="hint" id="hint"><kbd>Click</kbd> Look around<i>·</i><kbd>W A S D</kbd> Walk<i>·</i><kbd>Space</kbd> Stand</div>
 </div>
 <div id="saved" role="status" hidden></div>
@@ -152,6 +164,8 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <input type="search" id="destination" aria-label="Search all viewpoints" autocomplete="off" placeholder="Search rooms, decks or ship details">
 <div id="categories" role="group" aria-label="Viewpoint types"><button>On board</button><button>Exterior</button><button>All</button></div>
 <div id="matches" role="status"></div>
+<div id="walks"><span id="departure">Guided walks from A Deck</span>
+<button data-trip="bow">Bow</button><button data-trip="stern">Stern · stairs</button><button data-trip="crew">Stern · crew ladder</button></div>
 <div id="results"><div id="list"></div><nav id="inspection" aria-label="Exterior views"></nav></div>
 <a id="planLink" href="Plan.html" target="_blank" rel="noopener">Explore the deck plans ↗</a></dialog>
 <dialog id="lightPanel" aria-labelledby="lightTitle">

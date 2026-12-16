@@ -1,23 +1,29 @@
 import assert from 'node:assert/strict'
-import {promenade,stepRoute} from './promenade.js'
+import {departure,stepRoute} from './promenade.js'
 import {nav,useDoorCollision,clear} from './walk.js'
 import {doorSystem} from './doors.js'
 const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(doors.blocks)
 let count=0
 for(const side of [-1,1])for(const route of ['bow','stern','crew'])for(const speed of [1,3,6])for(const back of [false,true]){
- const path=promenade(side,88.7,route)
- if(back)path.reverse()
- const [x,s,level]=path.shift(),pos={x,y:-s,level}
- assert(clear(x,-s,level))
- for(let frame=0;frame<20000&&path.length;frame++){
-   const result=stepRoute(pos,path,frame%2?.1:.016,speed)
-   assert(!result.blocked,JSON.stringify({side,route,speed,back,pos,next:path[0]}))
-   if(result.to)Object.assign(pos,result.to)
+ for(const [u,v,k] of [[11.9,88.7,'A'],[11.9,167.78,'A'],[10.8,180,'B'],[11.95,171.15,'C']]){
+   if(k!=='A'&&route==='crew')continue
+   const {here,path}=departure({x:side*u,y:-v,level:k},route)
+   assert(here)
+   assert.equal(path.at(-1)[2],route==='bow'?'W':'P')
+   if(back)path.reverse()
+   const [x,s,level]=path.shift(),pos={x,y:-s,level}
+   assert(clear(x,-s,level))
+   for(let frame=0;frame<20000&&path.length;frame++){
+     const result=stepRoute(pos,path,frame%2?.1:.016,speed)
+     assert(!result.blocked,JSON.stringify({side,route,speed,back,pos,next:path[0]}))
+     if(result.to)Object.assign(pos,result.to)
+   }
+   assert.equal(path.length,0)
+   count++
  }
- assert.equal(path.length,0)
- count++
 }
+useDoorCollision(null)
 console.log(count,'promenade walks passed with door collision enabled')
 
 // A walk in the viewer must also be usable by the deck atlas.

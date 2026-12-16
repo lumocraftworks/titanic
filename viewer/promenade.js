@@ -58,3 +58,39 @@ export function stepRoute(pos,points,dt,speed){
  if(transition||Math.hypot(x-pos.x,s+pos.y)>distance-limit*travelSpeed(speed)+.0001)return {blocked:true}
  return {angle}
 }
+
+// Use a fixed departure only when the visitor is away from the side walk.
+export function departure(pos,route){
+ const station=-pos.y,offset=Math.abs(pos.x)
+ // The B and C promenades have independent exits to the after well.
+ // For the bow, return through the second-class stair and cross via Boat.
+ const b=pos.level==='B'&&station>=162.6&&station<=182.5&&Math.abs(offset-10.8)<.55
+ const c=pos.level==='C'&&station>=162.6&&station<=182.5&&Math.abs(offset-11.95)<.55
+ if(b||c){
+   const sign=Math.sign(pos.x),lane=sign*(b?10.8:11.95)
+   const path=[[pos.x,station,pos.level],[lane,station,pos.level]]
+   if(route==='stern')path.push([lane,191,'C'],...stern(sign))
+   else{
+     if(c)path.push([lane,162.6,'C'],[1.85,162.6,'C'],[1.85,158.7,'M'],[-1.85,158.7,'M'],[-1.85,162.6,'B'])
+     else path.push([lane,162.6,'B'])
+     path.push(...second(sign).slice(0,-2).reverse(),...midships(sign).reverse().slice(1),...bow(sign))
+   }
+   return {here:true,path}
+ }
+ const here=pos.level==='A'&&offset>=11.25&&offset<=12.6&&station>=24.55&&station<=167.8
+ const side=here?Math.sign(pos.x):1
+ const start=here?station:{bow:36,stern:118,crew:158}[route]
+ const path=promenade(side,start,route)
+ if(here)path.unshift([pos.x,station,'A'])
+ return {here,path}
+}
+
+export function instruction([x,s,k]){
+ if(k==='W')return s<-19?'Stem':s<-3?'Around the breakwater':s<0?'Forecastle stairs':'Forward well'
+ if(k==='P')return s<200?'Poop deck stairs':'Stern'
+ if(k==='C')return s>183?'After well':'Covered promenade'
+ if(k==='B')return s<25?'Forward B Deck':'B Deck promenade'
+ if(k==='A')return s>169?'Crew ladder':s>164?'Aft passage':s<26?'Forward landing':s===109.7?'Midships stairs':'A Deck promenade'
+ if(k==='T')return s===169?'Crew ladder':s<110?'Midships stairs':s<160?'Boat Deck':'Second-class entrance'
+ return 'Around the lift'
+}

@@ -72,6 +72,8 @@ Select **Viewpoints** on touch devices or append `?start=c` to the URL to face t
 
 ## Suggested walk
 
+For a guided walk, open **Viewpoints** and choose **Bow**, **Stern · stairs** or **Stern · crew ladder**. See [promenade approaches, transfers and limits](sprint38.md).
+
 Start with 0 for orientation and 1 to sit down. Stand and pass to port of the hanging hook. Walk aft between the windlasses, then turn outboard before the hatch. Follow the sloping breakwater out toward the rail. Round its outer end and turn back in toward the stair opening. Press 3 for a direct start at the stair top. Hold W to reach the well.
 
 From the forward well look aft and find the **single stair on port**, to your right. Press 4 to line up with it and walk up to B. Turn outboard along the front of the house and then aft around the corner. Both side passages have two flights with an A Deck landing between them. Press B to start at the port flight. On the landing, turn outboard through the doorway to enter A Deck or continue straight to the Boat Deck.
@@ -80,7 +82,7 @@ On A Deck, M faces one of the inclined stairs just aft of midships. The pair at 
 
 To reach the stern, follow the outboard promenade past the lounge roof, then pass inboard of the after boats and enter the second-class house from either side. Press N for the top flight. Walk forward down the port flight, cross behind the lift, and descend aft on the starboard flight. At A height turn around the lift and repeat. **There is no exit to the A promenade from this staircase.** At B Deck exit sideways. Take the outer promenade aft past the smoke room. V faces the stair down to the well. Step inboard between the crane and hatch, then take the stairs up to the poop. Press 8 for this approach. G faces the starboard stair up to the docking bridge.
 
-See [the route register](routes.md) for evidence and limitations. The second-class stair by the lift connects C, B and Boat Deck. The viewer uses 1.15 m and 1.65 m eye heights, 1.4 m/s default walking speed and a smoothed ramp over each flight. Press H to hide the display.
+See [the route register](routes.md) for evidence and limitations. The second-class stair by the lift connects C, B and Boat Deck. Eye height is 1.15 m seated or 1.65 m standing. Walking speed defaults to 6×. Choose 1× for 1.4 m/s. A smoothed ramp follows each flight. Press H to hide the display.
 
 ## Rebuild on the Mini
 

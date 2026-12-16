@@ -18,6 +18,8 @@ The [public explorer](https://rmstitanic.app/explore/) runs in a WebGL 2 browser
 
 ## Take a first walk
 
+Choose **Viewpoints → Bow** or **Stern** for a [guided walk from the promenades](docs/sprint38.md). The menu shows whether you can start where you stand. Pause to look around, walk manually to take control or choose **Walk back** on arrival. The crew ladder route crosses restricted areas for inspection.
+
 Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. The links below include plans and review images you can explore without installing anything.
 
 | Start | Walk |
@@ -117,6 +119,7 @@ node viewer/door-audit.mjs
 node viewer/check-routes.mjs --survey
 python3 plan/access35.py
 python3 plan/paths37.py
+node viewer/check-38.mjs
 python3 plan/gaps36.py
 npm run build
 ```
