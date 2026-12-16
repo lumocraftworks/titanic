@@ -1,3 +1,4 @@
+import {betweenDecks} from './mid42.js'
 import {bow,midships,ladderFoot,ladderHead,second,stern} from './promenade.js'
 import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
@@ -412,7 +413,10 @@ roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.
 roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
 for(const path of nav.forwardWalks)roundTrip(path)
-for(const path of nav.midWalks)roundTrip(path)
+for(const path of nav.midWalks){
+ roundTrip(path)
+ if(path[0][0]===0)roundTrip(betweenDecks(q,path))
+}
 // Carry the same walker through the baize doors and onto either landing.
 for(const side of [-1,1]){
  const x=side*3.71,entry=[[x,16.35,'B'],[x,48.56,'B']]

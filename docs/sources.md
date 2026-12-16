@@ -141,3 +141,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Forward B Deck passages and cabins
 
 [Study 41](sprint41.md) follows the B Deck strip of court exhibit 14b from the forward cabin banks to the baize doors and lift hall. The [berth key](https://www.encyclopedia-titanica.org/deck-plan-key.html) identifies the rooms with optional sofa provision. Furniture positions and hinge directions remain estimates.
+
+## Between the Grand Staircases
+
+[Study 42](sprint42.md) follows the port and starboard B Deck passages in [court exhibit 14b](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg) from the private promenade suites to the after hall. Cabin stations, door swings and furniture positions remain adjustable.

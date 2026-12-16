@@ -245,6 +245,10 @@ for o in spaces:
     if len(links)>before:index(links[-1])
 from connect import propose
 propose(spaces,links,gate,boundary)
+# New suite-alley junctions belong after the previously published markers.
+junctions=[v for v in links if v.get('spaces') in (['B022','B052'],['B023','B059'])]
+assert len(junctions)==2
+for v in junctions:links.remove(v)
 # Keep pre-existing IDs when introducing the internal suite doors.
 def additions(v):
     if v['grade']=='model · D plan · extent inferred':return 3
@@ -310,6 +314,37 @@ for side,offset in [(-1,0),(1,1)]:
             assert link['spaces'][0]=='B%03d'%((8 if key==790 else 12)+offset)
             link.update(fit)
         else:links.append(fit)
+# Preserve the two alley entrances and update both former open edges at the
+# after hall. Use surveyed lane centres instead of generic wall midpoints.
+basis='model · B Deck exhibit 14b · fit inferred'
+assert links[1043]['spaces']==['B027','B022']
+links[1043].update(kind='review',name='Third uptake · closed boundary',grade='unconfirmed · no passage through casing')
+for link in junctions:
+    link.update(width=1.32,grade=basis)
+    links.append(link)
+for leaf in nav['leaves']:
+    if leaf['family']!='MidLeaf':continue
+    name=leaf['label']
+    record=dict(kind='door',name=name,width=leaf['w'],grade=basis,
+                points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']])
+    if 'baize door' in name:
+        key=(680 if leaf['x']<0 else 684) if leaf['s']<65 else (1224 if leaf['x']<0 else 1225)
+        link=links[key-1]
+        assert abs(link['points'][0][1]-leaf['s'])<.001
+        if key<700:record.update(kind='threshold',name=link['name'],width=link['width'])
+        link.update(record)
+    else:links.append(record)
+# Replace three generic midpoint proposals with the first corresponding
+# openings on those boundaries. Additional openings keep separate IDs.
+slots={('Inner cross passage',True):1043,('Cabin vestibule',True):796,('Cabin vestibule',False):797}
+for title,s,x,width in nav['midOpenings']:
+    record=dict(kind='open edge',name=title,width=width,grade=basis,points=[['B',round(s,4),x,'B']])
+    slot=slots.pop((title,x<0),None)
+    if slot:
+        assert ('B022' if x<0 else 'B023') in links[slot-1]['spaces']
+        links[slot-1]=record
+    else:links.append(record)
+assert not slots
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

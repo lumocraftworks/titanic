@@ -180,11 +180,11 @@ B018,B,Private promenade · starboard,sampled,B,9.831,66.8
 B019,B,B-52 sitting room,sampled,B,-4.77,66.05
 B020,B,B-51 sitting room,sampled,B,4.77,66.05
 B021,B,Second uptake,void,,,
-B022,B,Longitudinal alley · port,unconfirmed,,,
-B023,B,Longitudinal alley · starboard,unconfirmed,,,
-B024,B,First-class rooms and suites · port,unconfirmed,,,
-B025,B,First-class rooms and suites · starboard,unconfirmed,,,
-B026,B,Suite bathrooms and linen,unconfirmed,,,
+B022,B,Longitudinal alley · port,sampled,B,-3.96,80.025
+B023,B,Longitudinal alley · starboard,sampled,B,3.96,80.025
+B024,B,First-class rooms and suites · port,sampled,B,-4.82,83.695
+B025,B,First-class rooms and suites · starboard,sampled,B,4.82,83.695
+B026,B,"Inner cabins, baths and service core",sampled,B,-3.044,83.1
 B027,B,Third uptake and pantry,unconfirmed,,,
 B028,B,Stewards’ through stair,sampled,B,1.329,115.834
 B029,B,Engine casing,unconfirmed,,,

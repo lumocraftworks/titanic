@@ -30,8 +30,8 @@ atlas.fitted=nav.lowerRooms.map(([k,a,b,l,r,label],i)=>{
  if(door.level!==k||door.label!==label)throw Error('Stale room schedule at '+i)
  return {id:'R36-'+String(i+1).padStart(3,'0'),deck:label[0],name:label.split(' · ').at(-1),box:[a,b,l,r],door:[door.s,door.x]}
 })
-for(const [name,...box] of nav.forwardCabins){
- const door=nav.leaves.find(d=>d.family==='ForwardLeaf'&&d.label===name)
+for(const [name,...box] of [...nav.forwardCabins,...nav.midRooms]){
+ const door=nav.leaves.find(d=>['ForwardLeaf','MidLeaf'].includes(d.family)&&d.label===name)
  atlas.fitted.push({id:forwardCode(name),deck:'B',name,box,outline:forwardOutline([name,...box]),door:[door.s,door.x]})
 }
 let revision='local'

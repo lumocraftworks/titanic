@@ -78,6 +78,8 @@ def connections(q,nav,layout):
             continue
         def endpoint(d):
             offset=-11.09 if d=='G' and name in ('Engineering access','Turbine access') else x
+            # Keep the proposed B stop inside the revised engine casing envelope.
+            if name=='Emergency engine access' and d=='B':offset=2.95
             return [d,s,offset]
         for a,b in zip(decks,decks[1:]):
             if name=='Engineering access' and a=='E':

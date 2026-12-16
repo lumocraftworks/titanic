@@ -16,6 +16,7 @@ def build(q,nav,box,batches,deck):
     fore,aft,turn=limits(q)
     start=q.privateB[2]
     paths=nav['midWalks']=[]
+    openings=nav['midOpenings']=[]
     rooms=nav['midRooms']=[]
     fit=nav['midFit']=[]
     nav['areas'].append(['B',start,HALL,-13.4,13.4])
@@ -54,14 +55,17 @@ def build(q,nav,box,batches,deck):
         block(x3+.55,fore,0,CORE)
         block(aft,HALL,0,CORE)
         block(fore,aft-1.14,turn,CORE)
-        for s in CROSSES:route(approach(s)+[(0,s)])
+        for s in CROSSES:
+            route(approach(s)+[(0,s)])
+            openings.append(['Inner cross passage',s,side*CORE,1.10])
+        openings.append(['Stewards’ stair return',aft-.57,side*CORE,1.14])
         route(approach(aft-.57)+[(0,aft-.57)])
         route([(0,57.31),(LANE,57.31),(LANE,135.41),(0,135.41)])
         # Cross bulkhead behind the B-55/56 bedrooms and private promenades.
         wall('s',start,ALLEY,13.4)
         wall('s',HALL,7.35,13.4)
         wall('x',13.36,start,HALL)
-        for i,s in enumerate([81,85,89,93,97,101,105,109,113,117,121,125,128]):
+        for s in [81,85,89,93,97,101,105,109,113,117,121,125,128]:
             box('amidships','chalk',side*LANE,s,2.39,ALLEY-CORE,.09,.15)
         for lo,hi in [(95.1,fore-.2),(aft+.25,HALL-.3)]:
             length=hi-lo
@@ -72,5 +76,78 @@ def build(q,nav,box,batches,deck):
                 u=i-(int(length)-1)/2
                 d.rod('buff',(u,0,.82),(u,.105,.92),.017,True)
                 d.box('buff',u,.015,.82,.088,.03,.12,True)
-        for a,b in [(x1+.55,x2-.55),(x2+.55,x3-.55)]:block(a,b,0,CORE)
-        block(start,HALL,ALLEY,13.31)
+        def room(label,a,b,l,r,x,s,axis,swing,path):
+            rooms.append([label,a,b,*edges(l,r)])
+            leaf(label,x,s,axis,swing)
+            route(path)
+        def item(label,style,x,s,w,h,sign=1):
+            name,a,b,l,r=rooms[-1]
+            assert name==label and a<s-h/2<s+h/2<b and l<side*x-w/2<side*x+w/2<r,(name,style)
+            nav['obstacles'].append(['B',s-h/2,s+h/2,*edges(x-w/2,x+w/2)])
+            fit.append([label,style,side*x,s,w,h,sign,w>=h])
+        # Four three-berth cabins inboard. Doors face one another across
+        # the middle cross passage. Fold the upper against the centre wall.
+        for direction,n,edge in [(-1,100,x1+.55),(1,102,x3-.55)]:
+            name='B-'+str(n-(side>0))
+            t=x2+direction*.55
+            lo,hi=sorted((edge,t))
+            if side<0:wall('x',0,lo,hi)
+            wall('x',CORE,lo,hi)
+            wall('s',edge,0,CORE)
+            wall('s',t,0,CORE,(1.63,.86))
+            room(name,lo,hi,0,CORE,1.63,t,'s',-direction,
+                 approach(x2)+[(1.63,x2),(1.63,t+direction*1.46)])
+            station=edge-direction*1.19
+            for x in (.58,2.72):item(name,'Bed',x,station,.82,1.97)
+            item(name,'Basin',2.88,t+direction*.65,.55,.74,-side)
+            d=Parts(batches,'FoldedMid',zone(station),(side*.154,station,deck(side*.154,station,'B')),(0,side))
+            d.box('deck',0,0,1.22,1.98,.1,.77,True)
+            d.box('chalk',0,.056,1.28,1.86,.03,.63,True)
+            d.rod('buff',(-1,.082,1.23),(1,.082,1.23),.019,True)
+            for j in [-1,1]:
+                d.box('buff',j*.82,.081,1.28,.047,.024,.67,True)
+        # Each numbered group has two outboard bedrooms, one inner room,
+        # a shared vestibule and a bath. The plan marks W.R. by the outer
+        # bedrooms. Leave individual closet subdivisions for a closer survey.
+        for i,(a,b) in enumerate(zip(BANKS,BANKS[1:])):
+            base=57+6*i+(side<0)
+            m=(a+b)/2
+            p=approach(m)+[(8.07,m)]
+            openings.append(['Cabin vestibule',m,side*ALLEY,1.12])
+            if i:wall('s',a,ALLEY,13.36)
+            wall('x',ALLEY,a,b,(m,1.12),((m+.56+b)/2,.86))
+            for direction,edge,n in [(-1,a,base),(1,b,base+2)]:
+                t=m+direction*.56
+                lo,hi=sorted([edge,t])
+                name='B-'+str(n)
+                wall('x',7.43,lo,hi)
+                wall('s',t,7.43,8.85,(8.07,.86))
+                room(name,lo,hi,7.43,13.36,8.07,t,'s',-direction,
+                     p+[(8.07,t+direction*1.18),(10.18,t+direction*1.18)])
+                # Twin beds perpendicular to the glazing. Leave the entrance
+                # lane and a full-height strip beside the outer wall clear.
+                for s in [lo+.58,hi-.58]:item(name,'Bed',11.99,s,1.97,.85)
+                item(name,'Basin',9.67,edge-direction*.39,.78,.53,direction)
+                item(name,'Desk',8.39,edge-direction*.43,1.31,.58,direction)
+                for z in [1.24,1.64]:
+                    box(zone(edge),'deck',side*8.39,edge-direction*.23,z,1.35,.31,.045)
+            wall('s',m,8.85,13.36)
+            # Close the end of the shared recess without closing the doors.
+            wall('x',8.85,m-.56,m+.56)
+            wall('s',m-.56,ALLEY,7.43,(6.45,.86))
+            wall('s',m+.56,ALLEY,7.43)
+            name='Bath '+str(base)+' / '+str(base+2)
+            room(name,a,m-.56,ALLEY,7.43,6.45,m-.56,'s',1,
+                 approach(m)+[(6.45,m),(6.45,m-1.78)])
+            item(name,'Bath',5.19,a+1.08,.75,1.7,side)
+            item(name,'Basin',6.67,a+.46,.74,.56,-1)
+            item(name,'WC',5.23,m-1.26,.78,.55,side)
+            name='B-'+str(base+4)
+            sc=(m+.56+b)/2
+            room(name,m+.56,b,ALLEY,7.43,ALLEY,sc,'x',1,
+                 approach(sc)+[(5.92,sc)])
+            item(name,'Bed',6.07,b-.55,1.97,.81)
+            if i>=3:item(name,'Bed',6.07,m+1.11,1.97,.81)
+            else:item(name,'Basin',6.91,m+1.08,.57,.72,-side)
+    from fit28 import loose
+    loose(nav,batches,deck,fit,'B')

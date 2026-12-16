@@ -180,14 +180,14 @@ B018,B,Private promenade · starboard,P,64.6,79.84,9.63,13.45,0,plan envelope,X6
 B019,B,B-52 sitting room,P,64.6,68.45,-9.63,-4.62,0,Exhibit 14 B · fit inferred,X666 X669 X681
 B020,B,B-51 sitting room,P,64.6,68.45,4.62,9.63,0,Exhibit 14 B · fit inferred,X673 X676 X685
 B021,B,Second uptake,V,64.6,79.84,-3.3,3.3,0,plan envelope,
-B022,B,Longitudinal alley · port,R,79.84,129,-6.45,-5.15,0,plan envelope,X796 X1043 X1044 X1224
-B023,B,Longitudinal alley · starboard,R,79.84,129,5.15,6.45,0,plan envelope,X797 X1225
-B024,B,First-class rooms and suites · port,C,79.84,129,-14,-6.45,0,estimate,X796
-B025,B,First-class rooms and suites · starboard,C,79.84,129,6.45,14,0,estimate,X797
-B026,B,Suite bathrooms and linen,S,79.84,103,-5.15,5.15,0,estimate,X1043
-B027,B,Third uptake and pantry,S,103,114.8,-5.15,5.15,0,estimate,X1044
-B028,B,Stewards’ through stair,S,114.8,117.36,-5.15,5.15,0,estimate,X090 X091
-B029,B,Engine casing,S,117.36,129,-5.15,5.15,0,estimate,X185 X186
+B022,B,Longitudinal alley · port,R,79.84,129,-4.62,-3.3,0,plan envelope,X796 X1043 X1044 X1224 X1323 X1330 X1334 X1338 X1342 X1346 X1350 X1377 X1378 X1379 X1380 X1381 X1382 X1383 X1384
+B023,B,Longitudinal alley · starboard,R,79.84,129,3.3,4.62,0,plan envelope,X797 X1225 X1324 X1356 X1360 X1364 X1368 X1372 X1376 X1385 X1386 X1387 X1388 X1389 X1390 X1391 X1392 X1393
+B024,B,First-class rooms and suites · port,C,79.84,129,-14,-4.62,0,estimate,X796 X1327 X1328 X1329 X1330 X1331 X1332 X1333 X1334 X1335 X1336 X1337 X1338 X1339 X1340 X1341 X1342 X1343 X1344 X1345 X1346 X1347 X1348 X1349 X1350 X1380 X1381 X1382 X1383 X1384
+B025,B,First-class rooms and suites · starboard,C,79.84,129,4.62,14,0,estimate,X797 X1353 X1354 X1355 X1356 X1357 X1358 X1359 X1360 X1361 X1362 X1363 X1364 X1365 X1366 X1367 X1368 X1369 X1370 X1371 X1372 X1373 X1374 X1375 X1376 X1389 X1390 X1391 X1392 X1393
+B026,B,"Inner cabins, baths and service core",S,79.84,103,-3.3,3.3,0,estimate,X1043 X1325 X1326 X1351 X1352 X1377 X1378 X1385 X1386 X1387
+B027,B,Third uptake and pantry,S,103,114.8,-3.3,3.3,0,estimate,X1044
+B028,B,Stewards’ through stair,S,114.8,117.36,-3.3,3.3,0,estimate,X090 X091 X1379 X1388
+B029,B,Engine casing,S,117.36,129,-3.3,3.3,0,estimate,X185 X186
 B030,B,After first-class rooms · port,C,129,136.2,-13.6,-7.35,0,estimate,X1045
 B031,B,After first-class rooms · starboard,C,129,136.2,7.35,13.6,0,estimate,X1013 X1046
 B032,B,After Grand and restaurant reception,R,129,136.2,-7.35,7.35,0,plan envelope,X065 X066 X067 X068 X069 X356 X1045 X1046 X1224 X1225
@@ -892,14 +892,14 @@ C337,C,Covered well recess starboard,O,198.96,203.62,4.4,14,-2.7432,plan envelop
 C338,C,Covered well recess port,O,198.96,201.53,-14,-8.36,-2.7432,plan envelope,X698
 B050,B,B-54 bedroom,C,68.45,71.97,-9.63,-4.62,0,Exhibit 14 B · fit inferred,X667 X669 X682
 B051,B,B-56 bedroom,C,75.18,79.84,-9.63,-4.62,0,Exhibit 14 B · fit inferred,X668 X683
-B052,B,port suite alley,R,64.6,79.84,-4.62,-3.3,0,Exhibit 14 B · fit inferred,X666 X667 X668 X680
+B052,B,port suite alley,R,64.6,79.84,-4.62,-3.3,0,Exhibit 14 B · fit inferred,X666 X667 X668 X680 X1323
 B053,B,port suite bath,S,71.97,75.18,-6.37,-4.62,0,Exhibit 14 B · fit inferred,X670
 B054,B,port dressing passage,R,71.97,75.18,-7.73,-6.37,0,Exhibit 14 B · fit inferred,X670 X671 X672 X682 X683
 B055,B,B-54 wardrobe,S,71.97,73.575,-9.63,-7.73,0,Exhibit 14 B · fit inferred,X671
 B056,B,B-56 wardrobe,S,73.575,75.18,-9.63,-7.73,0,Exhibit 14 B · fit inferred,X672
 B057,B,B-53 bedroom,C,68.45,71.97,4.62,9.63,0,Exhibit 14 B · fit inferred,X674 X676 X686
 B058,B,B-55 bedroom,C,75.18,79.84,4.62,9.63,0,Exhibit 14 B · fit inferred,X675 X687
-B059,B,starboard suite alley,R,64.6,79.84,3.3,4.62,0,Exhibit 14 B · fit inferred,X673 X674 X675 X684
+B059,B,starboard suite alley,R,64.6,79.84,3.3,4.62,0,Exhibit 14 B · fit inferred,X673 X674 X675 X684 X1324
 B060,B,starboard suite bath,S,71.97,75.18,4.62,6.37,0,Exhibit 14 B · fit inferred,X677
 B061,B,starboard dressing passage,R,71.97,75.18,6.37,7.73,0,Exhibit 14 B · fit inferred,X677 X678 X679 X686 X687
 B062,B,B-53 wardrobe,S,71.97,73.575,7.73,9.63,0,Exhibit 14 B · fit inferred,X678

@@ -115,9 +115,10 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     # B019–20 assigned to the sitting rooms in build.py.
     pair(d,64.6,68.45,4.62,9.63,'P|Parlour suites')
     one(d,64.6,79.84,-3.3,3.3,'V|Second uptake')
-    cabins(d,79.84,129,'First-class rooms and suites')
-    for a,b,n in [(79.84,103,'Suite bathrooms and linen'),(103,114.8,'Third uptake and pantry'),(114.8,117.36,'Stewards’ through stair'),(117.36,129,'Engine casing')]:
-        one(d,a,b,-5.15,5.15,'S|'+n)
+    pair(d,79.84,129,3.3,4.62,'R|Longitudinal alley')
+    pair(d,79.84,129,4.62,14,'C|First-class rooms and suites|p')
+    for a,b,n in [(79.84,103,'Inner cabins, baths and service core'),(103,114.8,'Third uptake and pantry'),(114.8,117.36,'Stewards’ through stair'),(117.36,129,'Engine casing')]:
+        one(d,a,b,-3.3,3.3,'S|'+n)
     pair(d,129,136.2,7.35,13.6,'C|After first-class rooms')
     one(d,129,136.2,-7.35,7.35,'R|After Grand and restaurant reception')
     split,limit,t,back,*_=passenger['serviceB']

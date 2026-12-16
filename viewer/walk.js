@@ -239,9 +239,10 @@ export function forwardOutline([name,a,b,l,r]){
  const pts=['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
  return pts?pts.map(([s,x])=>[s,x*side]):[[a,l],[a,r],[b,r],[b,l]]
 }
-const outlines=nav.forwardCabins.map(forwardOutline)
+const accommodationB=[...nav.forwardCabins,...nav.midRooms]
+const outlines=accommodationB.map(forwardOutline)
 export function forwardRoom(x,s){
- return nav.forwardCabins.find(([,a,b],i)=>{
+ return accommodationB.find(([,a,b],i)=>{
    if(s<=a||s>=b)return false
    let inside=false
    const pts=outlines[i]
@@ -254,6 +255,7 @@ export function forwardRoom(x,s){
  })
 }
 export function forwardCode(name){
+ if(name.startsWith('Bath '))return 'BT'+name.split(' ')[1]
  if(name.startsWith('B-'))return 'B'+name.slice(2).padStart(2,'0')
  const [room,side]=name.split(' · ')
  const code={'Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
@@ -261,15 +263,16 @@ export function forwardCode(name){
  if(!code)throw Error('Missing B Deck shortcut for '+name)
  return code+(side==='port'?'P':'S')
 }
-for(const [name,a,b,l,r] of nav.forwardCabins){
+for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forwardFit],[nav.midRooms,nav.midWalks,nav.midFit]])for(const [name,a,b,l,r] of rooms){
  const code=forwardCode(name)
  if(shortcuts.includes(code))continue
- const [x,s]=nav.forwardWalks.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
+ const [x,s]=paths.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
  // Aim between twin beds so the folded upper and the window are in view.
- const beds=nav.forwardFit.filter(([label,type])=>label===name&&type==='Bed')
- const [,,cx,v]=nav.forwardFit.find(([label,type])=>label===name&&(!['B07','B08'].includes(code)||type==='Sofa'))
+ const beds=fits.filter(([label,type])=>label===name&&type==='Bed')
+ const [,,cx,v]=fits.find(([label,type])=>label===name&&(!['B07','B08'].includes(code)||type==='Sofa'))
  const u=beds.length===2?(beds[0][2]+beds[1][2])/2:cx
- views.push([name,x,-s,Math.atan2(u-x,s-v),-.38,'B'])
+ const target=beds.length===2?(beds[0][3]+beds[1][3])/2:v
+ views.push([name,x,-s,Math.atan2(u-x,s-target),-.38,'B'])
  shortcuts.push(code)
 }
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
@@ -744,11 +747,15 @@ export function guidance(pos){
  if(label.includes('restaurant kitchen'))return 'Starboard into the pantry · aft to the restaurant return'
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'
- if(pos.level==='B'&&s>=59.75&&s<129&&a<4.62&&(a>2.45||s<114.8))
+ if(pos.level==='B'&&s>=79.84&&s<129&&label.endsWith(' · inferred'))
+   return 'Return to the passage · forward and after Grand Staircases at opposite ends'
+ if(pos.level==='B'&&s>=79.84&&s<129&&a>=4.62)return 'Go inboard for the passage between the two Grand Staircases'
+ if(pos.level==='B'&&s>=59.75&&s<64.6&&a<4.62)return 'Aft through either baize door to the after Grand · forward for the lifts'
+ if(pos.level==='B'&&s>=64.6&&s<129&&a<4.62&&(a>2.45||s<114.8))
    return a<3.30?'Cross passage · either side leads to both Grand Staircases':'Forward Grand toward the bow · after Grand toward the stern · open the baize doors at each end'
  if(label.includes(' Grand · ')){
    if(pos.level==='B'&&s<51)return 'Forward through the baize door for cabins · aft past the lifts for the Grand Staircase'
-   if(pos.level==='B'&&s>120)return 'Starboard opening aft to restaurant and café'
+   if(pos.level==='B'&&s>120)return 'Forward through either baize door to the forward Grand · aft on starboard to the restaurant and café'
    if(pos.level==='d')return 'Aft to reception and dining · side flights down to E'
    if(pos.level==='C'&&s<60)return 'Aft via either alley to the after Grand · offices to starboard'
    if(pos.level==='A')return s<60?'Starboard passage aft to reading room and lounge':'Port gallery forward to lounge · smoking room on both sides aft'

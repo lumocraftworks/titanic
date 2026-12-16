@@ -11,9 +11,13 @@ const rooms=leaves.filter(d=>d.kind==='room')
 assert.equal(rooms.length,250)
 assert.equal(leaves.length,680+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
+// Some B and C doorways share a footprint. Only a B leaf may stop a B walk.
+const withoutC=doorSystem(nav.leaves.filter(d=>d.kind!=='room'),[],nav.obstacles)
+const onlyC=doorSystem(nav.leaves.filter(d=>d.kind==='room'),[],nav.obstacles)
 for(const d of rooms){
  assert(blocks(d.x,d.s,'C'),d.label)
- assert(!blocks(d.x,d.s,'B'))
+ assert(!onlyC.blocks(d.x,d.s,'B'))
+ assert.equal(blocks(d.x,d.s,'B'),withoutC.blocks(d.x,d.s,'B'))
 }
 for(const [label,x,y,,,level] of views)if(level==='C')assert(clear(x,y,level),label)
 const bound=new Set()
