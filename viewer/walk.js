@@ -160,6 +160,9 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['EMESS','E Deck · Engineers’ mess',-8.54,143.395,-Math.PI/2,-.12,'E'],
+ ['ECABINS','E Deck · Alternate cabins',6.85,26.43,Math.PI/2,-.14,'E'],
+ ['FGALLEY','F Deck · Third-class galley approach',4.32,109.12,Math.PI,-.14,'m'],
  ['FROOMS','F Deck · Second-class cabin branches',3.58,163.32,Math.PI,-.12,'l'],
  ['FTURBINE','F Deck · Turbine-side cabins',-6.78,157.45,0,-.14,'l'],
  ['FSTERN','F Deck · Third-class stern alley',-3.08,203,0,-.16,'h'],
@@ -251,7 +254,7 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
- const bay=nav.lowerRooms.find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
+ const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
  if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
  if(level==='CourtE')return 'E Deck · Racquets landing'
@@ -364,6 +367,16 @@ for(const [y,x] of p.capstans_y_offset)for(const s of [-1,1])rounds.push([s*x,y,
 // Deck identity is independent of height or viewpoint. Only crossing a stair
 // mouth from its approach side can change level.
 const pad=.21
+// Static rectangles only. Moving door tests stay in doorSystem.
+function byLevel(rows){
+ const index=new Map()
+ for(const row of rows){
+   if(!index.has(row[0]))index.set(row[0],[])
+   index.get(row[0]).push(row)
+ }
+ return level=>index.get(level)??[]
+}
+const areasAt=byLevel(nav.areas),obstaclesAt=byLevel(nav.obstacles),roomsAt=byLevel(nav.lowerRooms)
 function inside(x,s,[,a,b,l,h],gap){
  return s>a-gap&&s<b+gap&&x>l-gap&&x<h+gap
 }
@@ -383,7 +396,7 @@ function usable(x,s,level){
    if(boxes.some(([X,Y,B,L])=>Math.abs(x-X)<B/2+.26&&Math.abs(-s-Y)<L/2+.26)
      || rounds.some(([X,Y,R])=>Math.hypot(x-X,-s-Y)<R+.26))return false
  }else{
-   if(!nav.areas.some(row=>row[0]===level&&inside(x,s,row,.0001)))return false
+   if(!areasAt(level).some(row=>inside(x,s,row,.0001)))return false
    if(level==='R'&&nav.edges.some(([deck,side,a,b,l,r])=>
      level===deck&&s>=a&&s<=b&&side*x>l+(r-l)*(s-a)/(b-a)))return false
    if((level==='P'||level==='C')&&Math.abs(x)+.43>interp(q.widths,s))return false
@@ -403,7 +416,7 @@ function usable(x,s,level){
    return Math.abs(Math.abs(x)-w-.19)<pad+.18&&Math.abs(s-a-len-run)<pad+.18
  }))return false
  if(nav.wells.some(row=>row[0]===level&&inWell(x,s,row)))return false
- return !nav.obstacles.some(row=>row[0]===level&&inside(x,s,row,pad))
+ return !obstaclesAt(level).some(row=>inside(x,s,row,pad))
 }
 export function clear(x,y,level='W'){
  const s=-y

@@ -5,6 +5,8 @@ const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const panels=doors.leaves.filter(d=>d.family==='LowerLeaf')
 assert.equal(panels.length,nav.lowerRooms.length)
 assert.equal(nav.lowerRooms.filter(r=>r[5]==='F Deck · Second-class room').length,64)
+for(const [label,count] of [['First class',4],['Alternate first or second class',8],['Second class',19]])
+ assert.equal(nav.lowerRooms.filter(r=>r[5]==='E Deck · '+label).length,count)
 useDoorCollision(doors.blocks)
 for(const d of panels){
  assert(!clear(d.x,-d.s,d.level),d.label)

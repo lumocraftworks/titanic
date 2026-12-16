@@ -386,6 +386,8 @@ for(const [level,s,x,width,name,axis] of [...nav.publicA,...nav.barService]){
  }
 }
 for(const side of [-1,1])roundTrip([[side*.6371,207.7,'i'],[side*3.08,207.7,'i']])
+// Connect the starboard service approach to the existing after saloon walk.
+roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
 for(const path of nav.lowerPaths)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)

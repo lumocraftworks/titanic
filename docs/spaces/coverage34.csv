@@ -343,37 +343,37 @@ E018,E,Starboard passenger alley 122.5,sampled,E,6.85,122.711
 E019,E,Starboard passenger alley 123.84,sampled,E,8.31,124.034
 E020,E,Starboard passenger alley 146.8,sampled,E,8.31,147.038
 E021,E,Starboard passenger alley 148.14,sampled,E,6.85,148.361
-E022,E,Petty officers,unconfirmed,,,
-E023,E,Deck crew and mess,unconfirmed,,,
-E024,E,Kitchen staff,unconfirmed,,,
-E025,E,First-class stewards,unconfirmed,,,
-E026,E,Bath and linen stewards,unconfirmed,,,
-E027,E,Stewardesses,unconfirmed,,,
-E028,E,First saloon waiters,unconfirmed,,,
-E029,E,Second saloon waiters,unconfirmed,,,
-E030,E,Third saloon waiters,unconfirmed,,,
-E031,E,Restaurant staff,unconfirmed,,,
-E032,E,Cooks and bakers,unconfirmed,,,
-E033,E,Storekeepers,unconfirmed,,,
-E034,E,Storekeepers,unconfirmed,,,
-E035,E,Storekeepers,unconfirmed,,,
-E036,E,Engine staff mess,unconfirmed,,,
-E037,E,Engineers’ mess,unconfirmed,,,
-E038,E,Engineers’ mess,unconfirmed,,,
+E022,E,Petty officers,sampled,E,-7.231,17.5
+E023,E,Deck crew and mess,sampled,E,-7.285,28.56
+E024,E,Kitchen staff,sampled,E,-7.231,38.56
+E025,E,First-class stewards,sampled,E,-7.258,48.56
+E026,E,Bath and linen stewards,sampled,E,-7.285,58.06
+E027,E,Stewardesses,sampled,E,-7.258,66.81
+E028,E,First saloon waiters,sampled,E,-7.285,77.81
+E029,E,Second saloon waiters,sampled,E,-7.258,88.31
+E030,E,Third saloon waiters,sampled,E,-7.231,97.31
+E031,E,Restaurant staff,sampled,E,-7.231,106.06
+E032,E,Cooks and bakers,sampled,E,-7.312,114.06
+E033,E,Storekeepers,sampled,E,-7.285,121.235
+E034,E,Storekeepers,sampled,E,-10.072,124.197
+E035,E,Storekeepers,sampled,E,-10.018,127.372
+E036,E,Engine staff mess,sampled,E,-9.991,134.52
+E037,E,Engineers’ mess,sampled,E,-9.991,143.395
+E038,E,Engineers’ mess,sampled,E,-10.018,148.085
 E039,E,Engineers’ mess,unconfirmed,,,
-E040,E,Medical staff and facilities,unconfirmed,,,
-E041,E,Potato store,unconfirmed,,,
-E042,E,Third-class permanent rooms,unconfirmed,,,
-E043,E,Alternate first and second-class cabins,unconfirmed,,,
-E044,E,First-class cabins,unconfirmed,,,
-E045,E,First-class cabins,unconfirmed,,,
-E046,E,Second-class forward cabins,unconfirmed,,,
-E047,E,Second-class engine-side cabins,unconfirmed,,,
+E040,E,Medical staff and facilities,sampled,E,-7.231,152.56
+E041,E,Potato store,sampled,E,-7.258,159.45
+E042,E,Third-class permanent rooms,sampled,E,6.85,24.809
+E043,E,Alternate first and second-class cabins,sampled,E,6.85,47.812
+E044,E,First-class cabins,sampled,E,6.85,55.696
+E045,E,First-class cabins,sampled,E,7.68,59.82
+E046,E,Second-class forward cabins,sampled,E,7.76,80.996
+E047,E,Second-class engine-side cabins,sampled,E,7.706,120.69
 E048,E,Second-class engine-side cabins,unconfirmed,,,
-E049,E,Second-class engine-side cabins,unconfirmed,,,
-E050,E,Second-class turbine-side cabins,unconfirmed,,,
+E049,E,Second-class engine-side cabins,sampled,E,9.14,124.919
+E050,E,Second-class turbine-side cabins,sampled,E,9.166,143.885
 E051,E,Second-class turbine-side cabins,unconfirmed,,,
-E052,E,Second-class turbine-side cabins,unconfirmed,,,
+E052,E,Second-class turbine-side cabins,sampled,E,7.68,150.52
 E053,E,"Forward service, linen and casing",unconfirmed,,,
 E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,55.645
 E055,E,Forward Grand Staircase and lifts,sampled,e,-4.275,57.1
@@ -390,12 +390,12 @@ E065,E,Turbine access and sanitary rooms,unconfirmed,,,
 E066,E,Turbine access and sanitary rooms,unconfirmed,,,
 E067,E,Turbine access and sanitary rooms,sampled,k,1.85,161.789
 E068,E,"After cross passage, lift and class division",sampled,E,-5.78,162.112
-E069,E,Third-class after cabins · port,unconfirmed,,,
+E069,E,Third-class after cabins · port,sampled,E,-6.909,166.79
 E070,E,Working passage aft,sampled,E,-5.78,165.351
 E071,E,Port stair approach,sampled,E,-3.145,181.42
 E072,E,Starboard stair approach,sampled,E,6.014,181.42
 E073,E,Starboard passenger alley aft,sampled,E,6.85,165.309
-E074,E,Third-class after cabins · starboard,unconfirmed,,,
+E074,E,Third-class after cabins · starboard,sampled,E,7.76,166.79
 E075,E,Third-class after cabins · starboard,unconfirmed,,,
 E076,E,"Linen, sanitary rooms and hatch trunk",unconfirmed,,,
 E077,E,After second-class stair lobby,sampled,k,2.778,181.42
@@ -455,11 +455,11 @@ F044,F,Uptake and dining access 79.26,sampled,m,0.762,92.873
 F045,F,Third-class after dining saloon · port,sampled,m,-3.596,97.095
 F046,F,Third-class after dining saloon · starboard,sampled,m,3.619,97.095
 F047,F,Uptake and dining access 94.5,sampled,m,-0.762,96.154
-F048,F,Third-class stewards,unconfirmed,,,
-F049,F,Galley bakery,unconfirmed,,,
+F048,F,Third-class stewards,sampled,m,-6.256,111.475
+F049,F,Galley bakery,sampled,m,-4.32,109.982
 F050,F,No. 1 casing,void,,,
-F051,F,Third-class pantry,unconfirmed,,,
-F052,F,Third-class galley,unconfirmed,,,
+F051,F,Third-class pantry,sampled,m,4.32,109.982
+F052,F,Third-class galley,sampled,m,6.202,112.39
 F053,F,Engineering officers,unconfirmed,,,
 F054,F,Reciprocating engine casing,void,,,
 F055,F,Assistant engineers,unconfirmed,,,

@@ -131,3 +131,71 @@ def build(q,nav,box,batches,deck,face):
         w.side(6.08,141.24,158.43);w.end(141.24,6.08,7.5)
         w.branches(141.24,158.43,7.5,13.36,3,2,'Second-class room',
                    fore+[(3.58,163.32),(3.58,159.21),(6.78,159.21)],6.78)
+    working(ctx)
+    service(ctx)
+
+def e_banks():
+    # hand, start, end, inboard lining, outboard lining, count, provisional use.
+    # Do not cut a door through a bend or into the cross-ship gangway.
+    for a,b,r,n,name in [
+        (15.8,26,11.45,3,'Petty officers'),(26.08,36,12.3,2,'Deck crew and mess'),
+        (36.08,46,12.8,2,'Kitchen staff'),(46.08,56,13.2,2,'First-class stewards'),
+        (56.08,64,13.4,2,'Bath and linen stewards'),(64.08,75,13.5,2,'Stewardesses'),
+        (75.08,86,13.5,2,'First saloon waiters'),(86.08,95,13.5,2,'Second saloon waiters'),
+        (95.08,104,13.5,2,'Third saloon waiters'),(104.08,112,13.5,2,'Restaurant staff'),
+        (112.08,120,13.5,2,'Cooks and bakers'),(120.08,122.39,13.5,1,'Storekeepers'),
+        (122.61,128.96,13.5,2,'Storekeepers'),(129.04,140,13.5,1,'Engine staff mess'),
+        (140.08,146.71,13.5,1,'Engineers’ mess'),(146.88,151,13.5,1,'Engineers’ mess return'),
+        (151.08,157,13.5,2,'Medical service'),(157.08,161.82,13.3,1,'Potato store'),
+        (165.26,177.5,12.18,4,'Third-class after cabin'),(177.74,189.21,10.6,4,'Third-class after cabin'),
+        (189.3,198.87,8.62,3,'Third-class after cabin')]:
+        l=7.0754 if a<122.5 or 146.8<a<165 else 9.8354 if a<146.8 else 6.7
+        # The outer lining remains outboard across the entire turn.
+        if a==146.88:
+            yield -1,a,149.29,9.8354,r,1,name
+            continue
+        yield -1,a,b,l,r,n,name
+    for a,b,r,n,name in [
+        (21.62,24.92,11.8,1,'Third-class permanent room'),
+        (25,47.92,12.35,8,'Alternate first or second class'),
+        (48,55.82,13.22,1,'First class'),(56,78.92,13.35,3,'First class'),
+        (79,118.92,13.5,10,'Second class'),(119,122.38,13.5,1,'Second class'),
+        (122.63,140.94,13.5,4,'Second class'),(141.05,146.72,13.5,1,'Second class'),
+        (148.26,161.82,13.32,3,'Second class'),
+        (165.26,177.5,12.18,4,'Third-class after cabin'),(177.74,182.56,11.4,2,'Third-class after cabin')]:
+        yield 1,a,b,(8.98 if 122.5<a<146.8 else 7.52),r,n,name
+
+def e_openings(x,start,end):
+    for hand,a,b,l,r,count,name in e_banks():
+        if abs(x-hand*l)>.0001:continue
+        for i in range(count):
+            s=a+(i+.5)*(b-a)/count
+            if start<s-.43 and s+.43<end:yield s-.43,s+.43
+
+def working(ctx):
+    for hand,a,b,l,r,count,name in e_banks():
+        w=Wing(ctx,'E',hand,2.39)
+        if hand<0:
+            lane=5.78 if l<8 else 8.54
+            start=14.32 if a<122.5 else 123.8 if a<146.8 else 148.1 if a<165 else 181.42
+        else:
+            lane=6.85 if l<8 else 8.31
+            start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
+        w.row(a,b,l,r,count,name,[(lane,start)],lane,True)
+
+def service(ctx):
+    # Pantry access at the aft end of the third-class dining rooms.
+    # Retain the closed centre casing and the divisional bulkhead at K.
+    for hand in [-1,1]:
+        w=Wing(ctx,'m',hand,2.39)
+        a,b=109.74,119.86
+        w.slab(a,b,3.44,5.24)
+        w.side(3.44,a,b);w.end(b,3.44,5.24)
+        start=[(6.91,109.12),(4.32,109.12)]
+        w.path(start+[(4.32,119.3)])
+        if hand==1:
+            w.row(a,115.04,5.24,13.32,1,'Third-class galley',start,4.32)
+            w.row(115.12,b,5.24,13.32,2,'Bakery and preparation',start,4.32)
+        else:
+            w.row(a,113.21,5.24,13.32,1,'Third-class pantry',start,4.32)
+            w.row(113.29,b,5.24,13.32,2,'Third-class stewards',start,4.32)

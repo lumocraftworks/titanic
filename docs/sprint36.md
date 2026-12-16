@@ -17,3 +17,9 @@ The access survey now checks beyond the landing partition. It separately identif
 ### Reproduction
 
 After Blender export, run node viewer/check-36.mjs, node viewer/check-29.mjs, node viewer/check-26.mjs, node viewer/check-routes.mjs --survey, python3 plan/access35.py, node viewer/door-audit.mjs --write and npm run build. The route survey samples actual mesh support and a 420 mm torso envelope with leaves open. The door checks exercise closure, targeting and both directions at 1×, 3× and 6×. Preserve inferred dimensions in exterior/lower36.py.
+
+### E Deck accommodation and F Deck service
+
+Compare the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) at x 3820–5300 and 1970–3380 with the inquiry's account of the 8½ ft working passage, its engine-room jog and the opposite passenger alley. EMESS opens opposite the engineers’ mess in the port jog. ECABINS opens opposite the alternate-class bank. The 4 first-class, 8 interchangeable and 19 second-class rooms are count controls. The station cuts, crew groupings and number of doors per group are inspection hypotheses. The simplified frontages do not reproduce the individual interlocking cabin outlines. No public shortcut through the engine casing is assumed.
+
+FGALLEY starts at the after saloon. The F plate at x 2100–3400 puts the third-class pantry and stewards to port, galley to starboard, with bakery service near the uptake. Follow the two openings at x ±4.32 m. The inquiry locates these uses in the compartment but does not document the service door widths or the internal fit. The older grouped rectangles for F049 and F051 are not reliable indications of use. Check the plate and fitted door labels before placing equipment.

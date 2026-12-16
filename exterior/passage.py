@@ -43,7 +43,7 @@ def rows(q):
     yield [(q.lower['afterPair'][2],a,x-w,x+w),(a,a+2*w,y-w,x+w),
            (a+2*w,b,y-w,y+w),(b,b+2*w,y-w,x+w),(b+2*w,165.1,x-w,x+w),
            (165.1,cfg['end'],x-.92,x+.92)]
-    yield [(55.9,a,u-r,u+r),(a,a+2*r,u-r,v+r),(a+2*r,b,v-r,v+r),
+    yield [(21.52,a,u-r,u+r),(a,a+2*r,u-r,v+r),(a+2*r,b,v-r,v+r),
            (b,b+2*r,u-r,v+r),(b+2*r,182.68,u-r,u+r)]
 
 def passage(q,routes,area,solid,box,face):
@@ -108,7 +108,11 @@ def passage(q,routes,area,solid,box,face):
                     corridor(u,v,l,r)
                     for s in [u,v]:wall(s-.04,s+.04,l,r)
                     wall(u,v,end-.06,end+.06)
+            from lower36 import e_openings
+            outside=R if bank else L
+            gaps[outside].extend(e_openings(outside,a,b))
             for X,holes in gaps.items():
+                holes.sort()
                 start=a
                 for u,v in sorted(holes):
                     lining(X,start,u)
