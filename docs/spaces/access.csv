@@ -1028,7 +1028,7 @@ X708,threshold,Officers’ smoking room,model · 14b · fit inferred,0.8,Boat026
 X709,threshold,Officers’ pantry,model · 14b · fit inferred,0.76,Boat029 Boat084,1,Boat,45.74,4.05,
 X710,threshold,Starboard store,model · 14b · fit inferred,0.72,Boat086 Boat085,1,Boat,47.41,4.05,
 X711,threshold,Officers’ lavatory,model · 14b · fit inferred,0.75,Boat092 Boat029,1,Boat,45.02,-1.54,
-X712,threshold,Stewards’ bath,model · 14b · fit inferred,0.72,Boat093 Boat029,1,Boat,45.02,0.15,
+X712,threshold,Stewards’ bath,model · 14b · fit inferred,0.72,Boat093 Boat029,1,Boat,45.02,-0.15,
 X713,threshold,Stewards’ cabin,model · 14b · fit inferred,0.72,Boat094 Boat029,1,Boat,45.02,1.59,
 X714,threshold,Wireless operating room,model · 14b · fit inferred,0.78,Boat029 Boat031,1,Boat,45.98,0,
 X715,threshold,Marconi silent room,model · 14b · fit inferred,0.72,Boat030 Boat031,1,Boat,47.23,-0.99,

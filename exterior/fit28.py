@@ -141,9 +141,21 @@ def furnish(nav,batches,deck):
     study(nav)
     nav['pullman']=[]
     nav['upper29']=[]
-    for name,style,x,s,w,h,sign,axis in nav['fit28']:
+    loose(nav,batches,deck,nav['fit28'],'C')
+    # Threshold plates and door stops. Leave the swing clear in inspection mode.
+    for _,s,x,width,name,axis in nav['roomDoors']:
+        d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
+        d.box('buff',0,0,.003,width,.145,.009,True)
+        for j in [-1,1]:
+            for z in [.24,1.83]:
+                d.rod('buff',(j*(width/2-.034),0,z),(j*(width/2-.034),0,z+.14),.019,True)
+
+def loose(nav,batches,deck,inventory,level):
+    from fittings import Parts
+    from skin import zone
+    for name,style,x,s,w,h,sign,axis in inventory:
         length,depth=(w,h) if axis else (h,w)
-        part=Parts(batches,'Accommodation.'+style,zone(s),(x,s,deck(x,s,'C')),(sign,0) if axis else (0,sign))
+        part=Parts(batches,'Accommodation.'+style,zone(s),(x,s,deck(x,s,level)),(sign,0) if axis else (0,sign))
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
         L,D=length/2,depth/2
@@ -245,10 +257,3 @@ def furnish(nav,batches,deck):
                 box('chalk',j*(L-.036),0,.193,.07,depth,.364)
                 for k in [-1,1]:rod('buff',j*L*.83,k*D*.73,0,.13,.04)
             part.pipe('buff',[(.72,0,.55),(.72,0,.71),(.57,0,.71),(.57,0,.64)],.023,True)
-    # Threshold plates and door stops. Leave the swing clear in inspection mode.
-    for _,s,x,width,name,axis in nav['roomDoors']:
-        d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
-        d.box('buff',0,0,.003,width,.145,.009,True)
-        for j in [-1,1]:
-            for z in [.24,1.83]:
-                d.rod('buff',(j*(width/2-.034),0,z),(j*(width/2-.034),0,z+.14),.019,True)

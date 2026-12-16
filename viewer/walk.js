@@ -146,13 +146,13 @@ views.push(['Gymnasium · starboard',5.83,-67.7,Math.PI,-.14,'T'],
 shortcuts.push('FIT','CYCLE')
 for(const [code,name,x,s,yaw,pitch] of [
  ['CAPT','Captain’s sitting room',3.66,30.52,2.19,-.22],
- ['SMITH','Captain’s bedroom',4.98,34.68,2.05,-.24],
- ['NAV','Navigating room',4.54,27.69,1.87,-.23],
- ['CHIEF','Chief officer',-4.83,29.56,-.65,-.21],
+ ['SMITH','Captain’s bedroom',4.47,34.92,1.88,-.44],
+ ['NAV','Navigating room',4.43,27.74,2.14,-.41],
+ ['CHIEF','Chief officer',-4.58,29.91,-.75,-.44],
  ['MESS32','Officers’ smoking room',4.96,43.15,2.02,-.24],
  ['RADIO','Wireless operating room',0,46.53,Math.PI,-.18],
- ['SILENT','Marconi silent room',-1.63,47.33,-.66,-.23],
- ['BUNKS','Wireless operators',1.78,47.29,1.04,-.18]
+ ['SILENT','Marconi silent room',-1.36,47.61,-.65,-.59],
+ ['BUNKS','Wireless operators',1.39,47.63,.68,-.59]
 ]){
  views.push([name,x,-s,yaw,pitch,'T'])
  shortcuts.push(code)
