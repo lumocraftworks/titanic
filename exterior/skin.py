@@ -1,6 +1,7 @@
 """Shell surface coordinates for exterior details. s aft, z above model datum."""
 from math import ceil,cos,sin,tau
 from mathutils.bvhtree import BVHTree
+from loft import side_seam
 from lights27 import STATEROOM
 
 def zone(s):
@@ -13,7 +14,7 @@ class Skin:
         self.batches,self.curve,self.sheer=batches,curve,sheer
         self.tree=BVHTree.FromPolygons(verts,[p for p,_ in faces])
     def x(self,s,h):
-        if h>=-3.38+.7*self.sheer(s):return self.curve(s)
+        if h>=side_seam(self.sheer(s)):return self.curve(s)
         v=self.tree.ray_cast((18,-s,h),(-1,0,0))[0]
         return v.x if v and v.x>.05 else None
     def patch(self,side,key,m,pts,faces,section):
@@ -82,7 +83,7 @@ def plating(q,hull,register):
                 while left<right-.002:
                     b=min(right,left+6)
                     n=ceil((b-left)/(.36 if left<12 or left>186 else 1.4))
-                    mat='red' if seam((left+b)/2)<q.water else 'hull'
+                    mat='red' if seam((left+b)/2)<q.water else 'chalk' if depth<2.74 else 'hull'
                     hull.strip(sign,'Seams',mat,[row(left+(b-left)*i/n) for i in range(n+1)],zone((left+b)/2))
                     left=b
             previous=q.strakes[j-1] if j else 0
@@ -104,8 +105,8 @@ def plating(q,hull,register):
                             extent=((d/2+.008)**2-dx**2)**.5
                             cuts.append((z-extent,z+extent))
                     base=hull.sheer(a)
-                    for bot,top in intervals(lo-base,hi-base,cuts):
-                        hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'hull',
+                    for bot,top in intervals(lo-base,hi-base,cuts+[(-2.91,-2.74)]):
+                        hull.strip(sign,'Butts','red' if (hi+lo)/2<q.water else 'chalk' if bot>=-2.74 else 'hull',
                                [butt((base+bot-lo+(top-bot)*i/4)/(hi-lo)) for i in range(5)],zone(a))
 
 def openings(skin,register,q):
@@ -134,7 +135,7 @@ def openings(skin,register,q):
                 skin.strip(side,'DoorPin','iron',[[(s-w/2+.027*cos(j*tau/10),v+i,.079+.027*sin(j*tau/10))
                            for i in [-.069,.069]] for j in range(11)],sec)
             panel(kind,'port',s,y,w,h,.032,False)
-            panel(kind,'hull',s,y,w-.065,h-.065,.044,False)
+            panel(kind,'chalk' if z>-2.74 else 'hull',s,y,w-.065,h-.065,.044,False)
             for sign in [-1,1]:
                 panel(kind,'iron',s+sign*(w/2-.018),y,.034,h,.055)
                 panel(kind,'iron',s,y+sign*(h/2-.018),w,.034,.055)

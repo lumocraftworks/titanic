@@ -22,7 +22,7 @@ assert abs(q.widths[0][0]-p['well_length'])<.001
 import sys
 sys.path.insert(0,str(root/'exterior'))
 from decks import generate
-from loft import build_form, hydro
+from loft import side_seam,build_form, hydro
 scene=bpy.context.scene
 def sheer(s):
     for (a,h),(b,k) in zip(q.sheer,q.sheer[1:]):
@@ -117,9 +117,9 @@ assert len(p['waterline'])==len(stations) and p['waterline'][0][0]==p['waterline
 print('Hydrostatics',hydro())
 from skin import Skin,plating
 skin=Skin(batches,loft_v,loft_f,curve,sheer)
-def absolute(m,pts,section='shell'):
+def absolute(m,pts,section='shell',part=None):
     # face() applies deck rise. These coordinates already include it.
-    v,f=batches.setdefault((section,m),([],[]))
+    v,f=batches.setdefault((section,m,part) if part else (section,m),([],[]))
     f.append(tuple(range(len(v),len(v)+len(pts))))
     v.extend((x,-s,z) for x,s,z in pts)
 def upper(s):
@@ -146,32 +146,37 @@ for s,t in zip(cuts,cuts[1:]):
     for sign in (-1,1):
         def side(u):
             z=upper(u)
-            base=-3.38+sheer(u)*.7
-            high=z+(-2.7432 if wellface else 0)
+            base=side_seam(sheer(u))
+            high=z+q.levels['C']
+            assert base<high-.085
             return [(sign*curve(u),u,k) for k in (base,max(base,high-.085),high)]
         a,b=side(s),side(t)
         # Close small steps at the breaks and keep empty well decks unobstructed.
+        absolute('hull',[a[0],a[1],b[1],b[0]][::sign])
+        absolute('yellow',[a[1],a[2],b[2],b[1]][::sign],part='Sheer')
+        def upper_side(points):
+            absolute('chalk',points[::sign],part='UpperSide')
+        a,b=[(row[2],(*row[2][:2],upper(row[2][1]))) for row in (a,b)]
         light=next((o for o in lights if o['hand']==sign and abs((s+t)/2-o['s'])<o['w']),None)
         if light:
             def tip(row,k):return (*row[0][:2],light['z']+k*light['h'])
-            absolute('hull',[a[0],tip(a,-1),tip(b,-1),b[0]][::sign])
-            absolute('hull',[tip(a,1),a[1],b[1],tip(b,1)][::sign])
+            upper_side([a[0],tip(a,-1),tip(b,-1),b[0]])
+            upper_side([tip(a,1),a[1],b[1],tip(b,1)])
         elif any(abs((s+t)/2-u)<.39 for u in q.coveredLights):
             def sill(row,h):
-                return (*row[2][:2],row[2][2]+q.levels['C']+h)
-            absolute('hull',[a[0],sill(a,1.33),sill(b,1.33),b[0]][::sign])
-            absolute('hull',[sill(a,2.19),a[1],b[1],sill(b,2.19)][::sign])
-        else:absolute('hull',[a[0],a[1],b[1],b[0]][::sign])
-        absolute('buff',[a[1],a[2],b[2],b[1]][::sign])
+                return (*row[0][:2],row[0][2]+h)
+            upper_side([a[0],sill(a,1.33),sill(b,1.33),b[0]])
+            upper_side([sill(a,2.19),a[1],b[1],sill(b,2.19)])
+        elif not wellface:upper_side([a[0],a[1],b[1],b[0]])
         if s>=15.24 or t<=0:
             if not wellface and (t<=0 or s>=198.96):
                 lip=.1905
                 # Return the white edge over the deck, including at the
                 # fine ends. Keep its depth independent of the buff band.
                 def cap(row,inset):
-                    x,u,h=row[2]
+                    x,u,h=row[1]
                     return sign*max(0,abs(x)-inset),u,h+lip
-                absolute('chalk',[a[2],cap(a,0),cap(b,0),b[2]][::sign])
+                absolute('chalk',[a[1],cap(a,0),cap(b,0),b[1]][::sign])
                 absolute('chalk',[cap(a,0),cap(a,.065),cap(b,.065),cap(b,0)][::sign])
         if s>=15.24:
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
@@ -363,7 +368,7 @@ routes['leaves']=doors29.leaves
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
-        'red':(.31,.08,.05)}
+        'yellow':(.86,.5,.055),'red':(.31,.08,.05)}
 sections={'bow':bow,'shell':base,'well':well}
 materials={}
 for key,rgb in colors.items():

@@ -59,6 +59,10 @@ def hydro():
                 waterplane_m2=round(Curve(areas)(draft)),block=round(vol/(259.08*28.0416*draft),4))
 if __name__=='__main__': print(hydro())
 
+def side_seam(rise):
+    # Retain the ends. Leave room for the C edge and stripe amidships.
+    return min(-3.38+.7*rise,rise-3.0)
+
 def build_form(q,stations,sheer):
     """Create a shared-vertex half-breadth loft. Interpolate at fixed
     longitudinal fractions inside each waterline so the ends cannot fold."""
@@ -98,7 +102,7 @@ def build_form(q,stations,sheer):
         ucurve,bcurve=Curve(loc),Curve(vals)
         row=[(bcurve(z),ucurve(z),q.keel+z) for z in levels]
         # Constant lower seam around both wells, raised gently at stem and counter.
-        z=-3.38+sheer(s)*.7
+        z=side_seam(sheer(s))
         # Compress the transition uniformly where the deck sags amidships.
         low=q.keel+19.1
         row=[(x,u,h if h<=low else low+(h-low)*(z-.18-low)/1.95) for x,u,h in row]

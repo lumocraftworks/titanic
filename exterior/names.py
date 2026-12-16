@@ -24,13 +24,15 @@ def lettering(skin):
             else:hi=s
         return (lo+hi)/2
     def word(text,side,height,pitch,depth):
-        v,f=skin.batches.setdefault(('shell','chalk','Name' if side else 'Registry'),([],[]))
+        v,f=skin.batches.setdefault(('shell','yellow','Name' if side else 'Registry'),([],[]))
         def pt(x,y):
             if side:
                 s=-23.21-side*x
                 return side*(skin.curve(s)+.018),-s,skin.sheer(s)-depth+y
             s=end(x)
-            return x,-s-.024,skin.sheer(s)-depth+y
+            z=skin.sheer(s)-depth+y
+            hit=skin.tree.ray_cast((x,-235,z),(0,1,0))[0]
+            return x,hit.y-.026 if hit else -s-.024,z
         for i,ch in enumerate(text):
             for stroke in glyphs[ch]:
                 for (a,b),(c,d) in zip(stroke,stroke[1:]):
@@ -43,6 +45,6 @@ def lettering(skin):
                         y=height*(Y-.5+.021*t*w+.052*k*u)
                         v.append(pt(x,y))
                     f.append((j,j+1,j+2,j+3))
-    for sign in [-1,1]:word('TITANIC',sign,.4572,.64,1.97)
-    word('TITANIC',0,.4572,.69,.51)
-    word('LIVERPOOL',0,.3048,.51,1.89)
+    for sign in [-1,1]:word('TITANIC',sign,.4572,.64,3.19)
+    word('TITANIC',0,.4572,.69,3.16)
+    word('LIVERPOOL',0,.3048,.51,4.45)

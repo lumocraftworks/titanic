@@ -34,8 +34,8 @@ for(const [side,sign] of [['port',-1],['starboard',1]]){
  assert.equal(triangles('Ash.port',sign),ash.length*2)
  assert.equal(triangles('Landing.port',sign),8)
  assert.equal(triangles('Cargo.port',sign),4)
- assert(triangles('Name.chalk',sign)>0)
- assert(triangles('Registry.chalk',sign)>0)
+ assert(triangles('Name.yellow',sign)>0)
+ assert(triangles('Registry.yellow',sign)>0)
  assert(!clear(sign*3.83,-26.89,'T'))
  assert(clear(sign*2.99,-25.425,'T'))
  assert(!clear(sign*2.99,-26.65,'T'))
@@ -106,3 +106,18 @@ assert.equal(manager.live.size,0)
 assert(released&&saloonReleased)
 delete globalThis.window
 console.log('Checked shell light and door counts by side, lettering, bridge clearance, fastener visibility and eviction')
+
+// Both ends have a full white C strake. The stripe continues below both wells.
+for(const sign of [-1,1]){
+ for(const [name,depth,stations] of [['UpperSide.chalk',2.7432,[-25,213]],['Sheer.yellow',.085,[-25,5,95,189,213]]]){
+  const o=surfaces.get('shell.'+name),p=o.geometry.attributes.position
+  for(const s of stations){
+   const points=[]
+   for(let i=0;i<p.count;i++){
+    const v=new Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld)
+    if(v.x*sign>0&&Math.abs(v.z-s)<3)points.push(v)
+   }
+   assert(points.some(v=>points.some(w=>v.z===w.z&&Math.abs(v.y-w.y-depth)<.001)),name+' at '+s)
+  }
+ }
+}
