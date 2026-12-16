@@ -3,6 +3,7 @@ Centre flight rises forward to a half landing. Short flights rise outboard.
 """
 from math import cos,sin,pi
 from fittings import Parts
+import craft34
 
 def wells(q):
     for key,data in q.grand.items():
@@ -177,6 +178,7 @@ def balustrade(d,point,x,w,rise,n,grip,cap):
     for sign in [-1,1]:
         c=x+sign*w/2
         def p(t,z):return point(c,t,t*rise+z)
+        if d.section=="bridge":craft34.flight(d,p,n,grip)
         d.pipe('deck',[p(k/n,grip+.036) for k in range(n+1)],.055,True)
         d.pipe('iron',[p(k/n,.22) for k in range(n+1)],.018,True)
         for t in [0,1]:
@@ -196,6 +198,7 @@ def balustrade(d,point,x,w,rise,n,grip,cap):
 def finish(q,batches,deck):
     from skin import zone
     from grand_trim import crown,dial,relief
+    craft34.hall(q,batches,deck)
     for key,a,m,b,w,r in wells(q):
         fore=key=='forward'
         top='T' if fore else 'A'
@@ -218,6 +221,16 @@ def finish(q,batches,deck):
         for j in [0,2,6]:
             roof.pipe('deck' if j==0 else 'iron',[pt(i,j) for i in range(33)],.089 if j==0 else .022,True)
         crown(roof,pt)
+        if fore:
+            ribs=craft34.fine(roof)
+            for i in range(16):
+                for sign in [-1,1]:
+                    ribs.pipe('iron',[pt(2*i+1+sign*.84*sin(k*pi/20),3.5+2.5*k/20) for k in range(21)],.009,True,6)
+                for j in [1,3.5]:
+                    x,y,z=pt(2*i+1,j)
+                    ribs.rod('buff',(x,y,z-.043),(x,y,z+.008),.039,True,10)
+            for j in [.25,.45]:
+                ribs.pipe('deck',[pt(i/2,j) for i in range(65)],.026,True,8)
         roof.rod('buff',(0,0,2.36),(0,0,2.65),.064,True)
         roof.rod('chalk',(0,0,2.29),(0,0,2.38),.22,True,20)
         width=7.65 if fore else 7.95
@@ -288,6 +301,7 @@ def finish(q,batches,deck):
                 d.rod(mat,(0,.04,1.56),(0,y,1.56),rad,True,40)
             dial(d)
             relief(d)
+            craft34.surround(d)
             for x,z in [(.255,.144),(-.15,.104)]:
                 d.rod('iron',(0,.216,1.56),(x,.216,1.56+z),.016,True)
 

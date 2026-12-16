@@ -160,6 +160,9 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['CLOCK','Grand Staircase · Honour and Glory',0,52.61,0,-.04,'5'],
+ ['DOME','Grand Staircase · dome',.14,59.1,-.03,.59,'T'],
+ ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
  ['GALLERY','Spectators · squash gallery',-1.36,19.89,.28,-.46,'Gallery'],
  ['RACKETS','Racquets stair entrance',5.82,21.28,-.95,-.24,'d'],

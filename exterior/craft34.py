@@ -1,0 +1,97 @@
+"""Near-view joinery. All dimensions in metres. The period motifs are fitted studies."""
+from math import cos,sin,pi,tau
+from fittings import Parts
+from detail33 import turn
+
+def fine(d):
+    return Parts(d.batches,'Detail.Craft.'+d.name,d.section,d.origin,d.axis[:2])
+
+def panel(d,x,y,z,w,h):
+    # Projecting rails and a stepped, bevelled perimeter around the sunken field.
+    for inset,depth,bead in [(0,.012,.031),(.045,.024,.016)]:
+        for j in (-1,1):
+            d.box('deck',x+j*(w/2-inset),y+depth,z+inset,bead,.028,h-2*inset,True)
+            d.box('deck',x,y+depth,z+h/2+j*(h/2-inset),w-2*inset,.028,bead,True)
+    def frame(t,v):
+        return [(x+i*(w/2-t),y+v,z+h/2+j*(h/2-t)) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    d.sweep('deck',[frame(.058,.006),frame(.085,.026),frame(.096,.026)],True)
+
+def bloom(d,at,size):
+    # Domed centre and six chased leaves in the local vertical plane.
+    for i in range(6):
+        a=i*pi/3
+        d.sweep('buff',[[at(size*(r*cos(a)-b*sin(a)),size*(r*sin(a)+b*cos(a)),size*y)
+             for b,y in [(-w,0),(0,h),(w,0),(0,-.08)]]
+             for r,w,h in [(.14,.08,.12),(.58,.22,.31),(.87,.16,.18),(1,.02,.08)]],True)
+    d.rod('buff',at(0,0,-.015),at(0,0,.018),size*.24,True,10)
+
+def flight(d,p,n,grip):
+    d=fine(d)
+    for h,r in [(grip-.034,.019),(grip-.067,.012)]:
+        d.pipe('deck',[p(i/n,h) for i in range(n+1)],r,True,8)
+    for i in range(1,n,2):
+        def at(u,v,y):
+            x,s,z=p((i+u*3)/n,.56+v)
+            X,S,_=p((i+.01)/n,.56)
+            a,b,_=p(i/n,.56)
+            length=((X-a)**2+(S-b)**2)**.5
+            return x+y*(S-b)/length,s-y*(X-a)/length,z
+        bloom(d,at,.083)
+    for t in [0,1]:
+        x,s,z=p(t,0)
+        # Stepped octagonal plinth, collar and turned finial.
+        for profile in [[(.145,.102),(.174,.116),(.204,.111),(.222,.099)],
+                        [(.796,.079),(.819,.102),(.85,.108),(.873,.094)],
+                        [(1.12,.09),(1.148,.082),(1.17,.068),(1.201,.079),(1.237,.063),(1.264,.021)]]:
+            turn(d,'deck',x,s,[(z+h,r) for h,r in profile],12)
+
+def surround(d):
+    d=fine(d)
+    # Paired reeded pilasters and a bead-and-reel surround.
+    for j in (-1,1):
+        for k in range(-2,3):
+            x=j*1.36+k*.02
+            d.rod('deck',(x,.181,.965),(x,.181,2.28),.009,True,6)
+        for h in [.86,2.265]:
+            d.box('deck',j*1.36,.181,h,.212,.093,.026,True)
+        # Use the clock panel's local coordinates, with relief facing aft.
+        for k in range(3):
+            bloom(d,lambda u,v,y:(j*(1.184-.04*k)+u,.178+y,1.12+k*.129+v),.062)
+        for k in range(3):
+            d.pipe('deck',[(j*1.36*i/24,.181,2.33+.045*k-.21*(i/24)**2) for i in range(25)],.011,True,6)
+    for i in range(48):
+        a=i*tau/48
+        d.rod('buff',(.401*cos(a),.155,1.56+.401*sin(a)),(.401*cos(a),.181,1.56+.401*sin(a)),.011,True,8)
+    for x in [-.99,0,.99]:
+        panel(d,x,.086,.21,.864,.492)
+
+def hall(q,batches,deck):
+    a,run,w,landing,r=q.grand['forward']
+    b=a+landing+run
+    for level in 'TdCBAe':
+        if level!='T':
+            # Three closed lift gates with diagonal lattice and landing indicators.
+            for j in [-1,0,1]:
+                x=j*1.84
+                d=Parts(batches,'Detail.Lift.'+level,'bridge',(x,q.liftFront-.058,deck(x,q.liftFront,level)))
+                for k in range(10):
+                    u=(k-5)*.134
+                    for sign in [-1,1]:
+                        d.rod('buff',(u,.006,1.02),(u+sign*.094,.006,1.41),.008,True,6)
+                        d.rod('buff',(u,.006,.99),(u+sign*.094,.006,.6),.008,True,6)
+                for u in [-.69,.69]:
+                    d.rod('deck',(u,.044,.12),(u,.044,2.13),.029,True)
+                for z in [.58,1.43,1.99]:
+                    d.box('deck',0,.027,z,1.45,.035,.036,True)
+                d.pipe('buff',[(.2*cos(i*pi/20),.05,2.31+.16*sin(i*pi/20)) for i in range(21)],.016,True)
+                d.rod('buff',(0,.05,2.31),(-.11,.05,2.4),.01,True)
+        if level not in 'TAB':continue
+        width={'T':7.65,'A':8.6,'B':8.06}[level]
+        for hand in [-1,1]:
+            for k in range(9):
+                s=48.55+k*1.02
+                x=hand*(width-.067)
+                d=Parts(batches,'Detail.Hall.'+level,'bridge',(x,s,deck(x,s,level)),(0,-hand))
+                for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,.907,h)
+                for z,h,t in [(.03,.089,.05),(.768,.064,.064),(.84,.022,.079),(2.01,.054,.068)]:
+                    d.box('deck',0,t/2,z,1.02,t,h,True)
