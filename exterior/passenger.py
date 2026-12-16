@@ -3,7 +3,7 @@ import dining25, cabins26, accommodation
 
 def screen_bays(p):
     mid=p['cafeDoor']
-    return [mid+off for off in (-4.97,-3.53,-2.09,1.57,3.01,4.45)]
+    return [mid+off for off in (-5.14,-3.81,-2.48,2.48,3.72,4.96)]
 
 def rooms(q,routes,area,solid,box):
     p=q.passenger
@@ -22,9 +22,9 @@ def rooms(q,routes,area,solid,box):
                 last=a
                 for u in screen_bays(p):
                     if not a<u<b:continue
-                    assert last<=u-.6 and u+.6<=b
-                    box('shell','chalk',s,(last+u-.6)/2,.72,.1,u-.6-last,h-.72)
-                    last=u+.6
+                    assert last<=u-.51 and u+.51<=b
+                    box('shell','chalk',s,(last+u-.51)/2,.72,.1,u-.51-last,h-.72)
+                    last=u+.51
                 box('shell','chalk',s,(last+b)/2,.72,.1,b-last,h-.72)
                 box('shell','chalk',s,(a+b)/2,2.32,.1,b-a,h-2.32)
             elif axis:solid(level,a,b,s-half,s+half,h)
@@ -202,7 +202,7 @@ def furnish(q,batches,deck,register,sheer):
     for s in screen_bays(p):
         for face in [-1,1]:
             x=p['restaurant'][3]+face*.05
-            frame(Parts(batches,'CafeScreen','after',(x,s,deck(x,s,'B')+.72),(0,face)),1.2,1.6,True,3,glazed=False)
+            frame(Parts(batches,'CafeScreen','after',(x,s,deck(x,s,'B')+.72),(0,face)),1.02,1.6,True,3,glazed=False)
     for level,x,s,n,style in tables():
         d=Parts(batches,'PassengerTable',zone(s),(x,s,deck(x,s,level)))
         r=radius(n)-.48

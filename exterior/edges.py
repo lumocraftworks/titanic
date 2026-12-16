@@ -15,12 +15,12 @@ def edges(q,face,box,width,deck,batches):
                 face('shell','chalk',[p(a,h),p(b,h),p(b,H),p(a,H)])
             # A short curved transition into the raised deck on each end.
             for u,sign_s in [(start,1),(end,-1)]:
-                for i in range(8):
-                    t,T=i/8,(i+1)/8
+                for i in range(24):
+                    t,T=[1-sin(k*pi/48) for k in (24-i,23-i)]
                     a,b=u+sign_s*t*1.28,u+sign_s*T*1.28
                     h,H=[1.06+1.6832*(1-(1-(1-k)**2)**.5) for k in (t,T)]
-                    face('shell','chalk',[p(a,1.06),p(a,h),p(b,H),p(b,1.06)][:3 if i==7 else 4])
-                    face(section,'deck',[p(a,h,-.11),p(a,h,.038),p(b,H,.038),p(b,H,-.11)])
+                    face('shell','chalk',[p(a,1.06),p(a,h),p(b,H),p(b,1.06)][:3 if i==23 else 4])
+                    face(section,'deck',[p(a,h+.005,-.11),p(a,h+.005,.038),p(b,H+.005,.038),p(b,H+.005,-.11)])
             last=start
             for s in holes:
                 a,b=s-.495,s+.495
@@ -50,7 +50,9 @@ def edges(q,face,box,width,deck,batches):
             for i in range(n):
                 a=start+(end-start)*i/n
                 b=start+(end-start)*(i+1)/n
-                face('shell','deck',[p(a,1.065,-.13),p(a,1.065,.045),p(b,1.065,.045),p(b,1.065,-.13)])
+                u,v=max(a,start+1.28),min(b,end-1.28)
+                if u<v:
+                    face('shell','deck',[p(u,1.065,-.11),p(u,1.065,.038),p(v,1.065,.038),p(v,1.065,-.11)])
                 face(section,'iron',[p(a,.008,-.15),p(a,.008,-.065),p(b,.008,-.065),p(b,.008,-.15)])
                 if all(abs(a-u)>.61 for u in holes):
                     box(section,'chalk',sign*(width(a)-.135),a,q.levels[level],.13,.069,1.065)

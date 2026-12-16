@@ -40,7 +40,7 @@ def structure(q,batches,deck,nav,fore):
             from grand import balustrade,divider
             if num in nav['divided']:
                 divider(batches,lo,point,rise,n)
-            balustrade(d,point,x,w,rise,n,stock['railHeight'],q.newelRadius)
+            balustrade(d,point,x,w,rise,n,stock['railHeight'],q.newelRadius,bool(axis))
             continue
         for i in range(n):
             # Nosing strip and a pair of tread-end cleats.

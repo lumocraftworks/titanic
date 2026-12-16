@@ -696,3 +696,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 695,ThirdSide,Covered recess,4.400,200.735,-4.021,X694,C070 C337,Complete,"Paired opening into covered recess, clear to well approach"
 696,ThirdSide,Covered recess,4.400,201.545,-4.008,X694,C070 C337,Complete,"Paired opening into covered recess, clear to well approach"
 697,ThirdRear,General room,3.510,206.750,-3.917,X695,C070 C074,Complete,Clear centre line and fitted adjoining space
+698,GrandEntry,Forward Grand Staircase,-7.685,57.810,4.158,X776,Boat034 Boat035,Complete,Paired exterior opening to forward Grand Staircase
+699,GrandEntry,Forward Grand Staircase,-7.615,58.650,4.143,X776,Boat034 Boat035,Complete,Paired exterior opening to forward Grand Staircase
+700,GrandEntry,Forward Grand Staircase,7.615,57.810,4.158,X777,Boat034 Boat036,Complete,Paired exterior opening to forward Grand Staircase
+701,GrandEntry,Forward Grand Staircase,7.685,58.650,4.143,X777,Boat034 Boat036,Complete,Paired exterior opening to forward Grand Staircase

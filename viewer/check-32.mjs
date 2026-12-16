@@ -37,6 +37,9 @@ for(const id of [14,18,88,23,27,89,90]){
 for(const [id,name,kind] of nav.quarters)if(['C','S','H'].includes(kind)&&![15,16,81].includes(id))
  assert(nav.quarterFit.some(([room])=>room===id),name)
 
+// The final exterior threshold is now a pair of operating leaves.
+for(const d of system.leaves)if(d.family==='GrandEntry')system.set(d,true)
+system.advance(1)
 const paths=quarterPaths(nav)
 for(const path of paths)for(const route of [path,[...path].reverse()])for(const speed of [1,3,6]){
  const pos={x:route[0][0],y:-route[0][1],level:'T'}

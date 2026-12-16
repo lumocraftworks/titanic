@@ -203,11 +203,18 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             box('shell','chalk',side*x,(start+end)/2,z,.14,end-start,1.01)
             box('shell','chalk',side*x,(start+end)/2,z+2.4,.14,end-start,.34)
             box('shell','chalk',side*x,start+.055,z+1,.13,.11,1.44)
-            for i in range(12):
-                t=i*math.pi/24
-                h=.88*(1-math.cos(t))
-                d=1.55*(1-math.sin(t))
-                box('shell','chalk',side*x,end-d/2,z+1+h,.14,d,.88*(math.cos(t)-math.cos(t+math.pi/24))+.01)
+            # Two plate faces and a continuous reveal around the elliptical corner.
+            def corner(i,offset,back=False):
+                t=i*math.pi/64
+                return (side*(x+offset),end if back else end-1.55*(1-math.sin(t)),z+1.01+.87*(1-math.cos(t)))
+            for i in range(32):
+                for r in [-.07,.07]:
+                    quad=[corner(i,r),corner(i,r,True),corner(i+1,r,True),corner(i+1,r)]
+                    face('shell','chalk',quad[:3] if i==31 else quad)
+                face('shell','chalk',[corner(i,-.07),corner(i,.07),corner(i+1,.07),corner(i+1,-.07)])
+            box('bridge','deck',side*x,(start+end-1.55)/2,z+1.01,.188,end-start-1.55,.035)
+            for h in [.12,.87]:
+                box('bridge','chalk',side*(x-.08),(start+end)/2,z+h,.041,end-start,.054)
             for i in range(1,4):box('shell','chalk',side*x,start+(end-start)*i/4,z+1,.095,.105,1.45)
     # Vertical crew ladders and aft deck edge.
     for side in [-1,1]:
@@ -252,6 +259,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 tread('buff',x,u+(v-u)*i/n,z-.026,w,.068,.023)
             tread('deck',x,u+(v-u)*(i+.5)/n,z-stock['tread'],w,abs(v-u)/n,stock['tread'])
         for j in [-1,1]:
+            if name=='Grand return' and j<0:continue
             X=x+j*w/2
             for s,z in [(u,Z[lo]),(v,Z[hi])]:tread('iron',X,s,z,.054,.054,grip+.01)
             for h in [-.08,grip-.029]:

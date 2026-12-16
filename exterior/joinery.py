@@ -27,7 +27,7 @@ def door(d,w,h,light=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
-        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear'):
+        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','GrandEntry'):
             from doors29 import leaves
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
@@ -41,14 +41,14 @@ def door(d,w,h,light=False):
     d.box('deck',0,.035,.015,w,.065,h)
     fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
     for j in [-1,1]:
-        if d.name!='ThirdSide' or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
+        if d.name not in ('ThirdSide','GrandEntry') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
     fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
-    for z in [.066,.87,h-.118]:
+    for z in [.066,.75,h-.118]:
         d.box('deck',0,.079,z,w-.09,.04,.058,True)
     for z in [.28,1.04,h-.26]:
         d.rod('iron',(-w*.5,.105,z),(-w*.5,.105,z+.105),.017,True,6)
-    reach=.101 if d.name in ('QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear') else .154
+    reach=.101 if d.name in ('QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','GrandEntry') else .154
     d.rod('iron',(w*.35,.081,1),(w*.35,reach,1),.026,True)
     d.rod('iron',(w*.35,reach-.001,1),(w*.35-.13,reach-.001,1),.021,True)
     # Hardware on the existing closed leaf. Keep it in the local detail file.
@@ -62,8 +62,19 @@ def door(d,w,h,light=False):
         trim.box('iron',sign*(w*.5-.011),.071,.065,.018,.028,h-.096,True)
         for z in [.13,.196]:
             trim.rod('iron',(sign*(w*.5-.117),.08,z),(sign*(w*.5-.117),.092,z),.008,True,6)
-    trim.box('iron',w*.35,.075,.829,.079,.02,.251,True)
+    trim.box('iron',w*.35,.081,.829,.079,.02,.251,True)
     trim.rod('port',(w*.35,.094,.912),(w*.35,.11,.912),.016,True)
+    if d.name=='GrandEntry':
+        # Both sides are exposed to visitors. Give the reverse face its
+        # own mouldings and escutcheon, including the inner light rim.
+        for j in [-1,1]:
+            d.box('deck',j*(w/2-.052),-.012,.067,.066,.033,h-.13,True)
+        for z in [.066,.75,h-.118]:
+            d.box('deck',0,-.012,z,w-.09,.04,.058,True)
+        d.rod('iron',(0,-.021,h-.43),(0,.005,h-.43),.176,n=24)
+        d.rod('glass',(0,-.029,h-.43),(0,-.021,h-.43),.137,n=24)
+        trim.box('port',0,-.006,.165,w-.179,.014,.117,True)
+        trim.rod('port',(w*.35,-.011,.912),(w*.35,-.028,.912),.016,True)
     if light:
         d.rod('iron',(0,.067,h-.43),(0,.097,h-.43),.176,n=16)
         d.rod('glass',(0,.097,h-.43),(0,.105,h-.43),.137,n=16)
@@ -151,6 +162,16 @@ def joinery(batches,deck,register,q):
         for x in [1.94,5.18,8.01]:
             frame(front('B.Front',x,18.12,'B',1.19),.5,.9)
         door(front('B.FrontDoor',3.71,18.12,'B',0),.93,2.006,True)
+
+def grand_entrances(batches,deck):
+    from doors29 import leaves
+    for hand in (-1,1):
+        x=hand*7.65
+        for j in (-1,1):
+            s=58.23+j*.42
+            d=Parts(batches,'GrandEntry','bridge',(x+j*.035,s,deck(x,s,'T')),(0,-j))
+            door(d,.812,2.09,True)
+            leaves[-1].update(kind='public',level='T',label='Forward Grand Staircase',turn=hand*j)
 
 def screen_stations():
     # The first and second groups have a wider division at the crew passage.

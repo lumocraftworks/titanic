@@ -262,8 +262,11 @@ def frame_sets(q,nav,deck,scene,sections,materials):
         outer=abs(t)+.875*IN*2/L
         a=int(outer*10)/10
         f=(outer-a)*10
-        half=B/2*((1-f)*shape(a)+f*shape(a+.1))-.009
-        rise=.185*((1-f)*a**4+f*(a+.1)**4)+.009
+        half=B/2*((1-f)*shape(a)+f*shape(a+.1))-.021
+        rise=.185*((1-f)*a**4+f*(a+.1)**4)+.019
+        # At the last half-station the triangular shell cuts inside the
+        # interpolated bilge chord. Taper the timber below the gunwale.
+        if abs(i)>=17:half-=.039 if abs(i)==19 else .005
         section=[(sign*f*half,H*(h-.11)/.89+rise)
                  for sign in [-1,1] for f,h in
                  [(.035,.11),(.38,.16),(.76,.4),(.95,.7),(1,1)][::sign]]
@@ -276,11 +279,11 @@ def frame_sets(q,nav,deck,scene,sections,materials):
                           for dx,v in [(-.875,0),(.875,0),(.875,.875),(-.875,.875)]])
         d.sweep('deck',rings,True)
         if abs(i)<18:
-            d.box('deck',i*pitch,0,rise+.074,1.75*IN,.74*half,3*IN,True)
+            d.box('deck',i*pitch,0,rise+.082,1.75*IN,.65*half,3*IN,True)
     d.box('deck',0,0,.093,L*.76,3.5*IN,5*IN,True)
     for sign in (-1,1):
         # Clamps and the rubbing strake follow the sheer of the gunwale.
-        for inset,down,width,height in [(2.1,8.7,2,2.25),(-.5,3.75,1.5,1.5)]:
+        for inset,down,width,height in [(3.55,8.7,2,2.25),(-.5,3.75,1.5,1.5)]:
             d.sweep('deck',[[(t*L/2,sign*(B/2*shape(t)+IN*(j*width/2-inset)),
                   H+.185*t**4+IN*(k*height/2-down)) for j,k in [(-1,-1),(1,-1),(1,1),(-1,1)]]
                   for t in [i/10 for i in range(-9,10)]],True)

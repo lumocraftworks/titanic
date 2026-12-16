@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='L'?'C':level
- const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide"].includes(d.family)?.47:.055)))
+ const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -58,6 +58,9 @@ for(const {d,level,closed,gate} of rows){
       [3.56,4.4,5.3,6].every(x=>clear(Math.sign(d.x)*x,-q.thirdPublic[2],'C'))){
      status='Complete'
      basis='Paired opening into covered recess, clear to well approach'
+   }else if(d.family==='GrandEntry'&&gate.spaces.includes('Boat034')&&gate.spaces.includes(d.x<0?'Boat035':'Boat036')){
+     status='Complete'
+     basis='Paired exterior opening to forward Grand Staircase'
    }else if(fitted){
      status='Complete'
      basis='Clear centre line and fitted adjoining space'

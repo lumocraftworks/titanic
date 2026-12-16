@@ -17,7 +17,7 @@ def run(batches,section,a,b,point,bars=5,portable=False):
             detail.rod('chalk',(x,-s,z+h-.026),(x,-s,z+h+.026),.035,True,6)
     for i in range(bars):
         h=1.045-.174*i
-        d.pipe('deck' if not i else 'chalk',[(x,y,z+h) for x,y,z in path],.022 if not i else .014,i>0,6)
+        d.pipe('deck' if not i else 'chalk',[(x,y,z+h) for x,y,z in path],.022 if not i else .014,i>0 and section not in ('bow','stern'),6)
         if portable:
             for x,y,z in [path[0],path[-1]]:
                 d.rod('iron',(x,y,z+h-.034),(x,y,z+h+.034),.047,True,6)

@@ -162,7 +162,13 @@ for s,t in zip(cuts,cuts[1:]):
         if s>=15.24 or t<=0:
             if not wellface and (t<=0 or s>=198.96):
                 lip=.1905
-                absolute('chalk',[a[2],(*a[2][:2],a[2][2]+lip),(*b[2][:2],b[2][2]+lip),b[2]][::sign])
+                # Return the white edge over the deck, including at the
+                # fine ends. Keep its depth independent of the buff band.
+                def cap(row,inset):
+                    x,u,h=row[2]
+                    return sign*max(0,abs(x)-inset),u,h+lip
+                absolute('chalk',[a[2],cap(a,0),cap(b,0),b[2]][::sign])
+                absolute('chalk',[cap(a,0),cap(a,.065),cap(b,.065),cap(b,0)][::sign])
         if s>=15.24:
             z=-2.7432 if 182.88< (s+t)/2 <198.96 else 0
             # Leave the full stairwell open over the C to B half landing.
@@ -335,6 +341,8 @@ import doors29
 doors29.accommodation(routes,batches,deck_z)
 import third34
 third34.fit(q,routes,batches,deck_z)
+from joinery import grand_entrances
+grand_entrances(batches,deck_z)
 routes['leaves']=doors29.leaves
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),

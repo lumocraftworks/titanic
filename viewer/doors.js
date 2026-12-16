@@ -46,7 +46,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  }
  function partners(d){
    if(d.kind==='press')return presses.get(d.label)
-   if(d.family==='ThirdSide'||d.family==='LobbyLeaf')return families.get(d.family).filter(o=>o.x===d.x)
+   if(d.family==='GrandEntry')return families.get(d.family).filter(o=>o.x*d.x>0)
+   if(['ThirdSide','LobbyLeaf'].includes(d.family))return families.get(d.family).filter(o=>o.x===d.x)
    return [d]
  }
  const moving=new Set()

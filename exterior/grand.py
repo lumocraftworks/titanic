@@ -171,11 +171,19 @@ def halls(q,routes,area,solid,box,face):
                 for u,v in openings(q,'e',x,start,end):solid('e',u,v,x-.046,x+.046,Z['d']-Z['e']-.035)
             solid('e',end,end+.092,-4.32,4.32,Z['d']-Z['e']-.035)
 
-def balustrade(d,point,x,w,rise,n,grip,cap):
+def balustrade(d,point,x,w,rise,n,grip,cap,against_wall=False):
     for i in range(n):
         h=rise*(i+1)/n
         d.pipe('deck',[point(x+w*j/20,i/n,h) for j in range(-10,11)],.023,True,6)
     for sign in [-1,1]:
+        if against_wall and sign<0:
+            # The forward edge of each return abuts raised panelling.
+            c=x-w/2+.19
+            d.pipe('deck',[point(c,k/n,rise*k/n+grip) for k in range(n+1)],.036,True,10)
+            for t in [.16,.5,.84]:
+                h=rise*t+grip-.02
+                d.rod('buff',point(c-.12,t,h-.05),point(c,t,h),.018,True,8)
+            continue
         c=x+sign*w/2
         def p(t,z):return point(c,t,t*rise+z)
         if d.section=="bridge":craft34.flight(d,p,n,grip)

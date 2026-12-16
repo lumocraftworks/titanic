@@ -29,7 +29,8 @@ def recesses(q,batches,deck):
         n=len(a)
         d.add('iron',a+b,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)])
     path=[(-1.82,32.66),(1.82,32.66),(1.82,34.1),(.42,36.87),(-.42,36.87),(-1.82,34.1)]
-    cut(path)
+    # The steel liner occupies the clearance inside the timber cut.
+    cut([(x*1.006,34.1+(y-34.1)*1.006) for x,y in path])
     lip=[(x,y,deck(x,-y,'B')) for x,y in path]
     base=[(x,y,z-q.anchorDrop) for x,y,z in lip]
     wall(lip,base)

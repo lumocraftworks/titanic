@@ -36,7 +36,7 @@ for(const [l,s,x,w,label,axis] of gates){
    }
  }
 }
-for(const offset of [-4.97,-3.53,-2.09,1.57,3.01,4.45]){
+for(const offset of [-5.14,-3.81,-2.48,2.48,3.72,4.96]){
  const s=p.cafeDoor+offset,x=p.restaurant[3]-.33
  assert(hits('shell.chalk',x,s,.52,1,0,.66,'B').length)
  for(const h of [1.16,1.65])assert(!hits('shell.chalk',x,s,h,1,0,.66,'B').length)
