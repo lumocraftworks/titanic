@@ -36,6 +36,7 @@ def propose(spaces,links,gate,boundary):
     for cost,_,i,j,s,x,face,u,v in sorted(edges,key=lambda t:t[:4]):
         # Do not join the enclosed racquets stairs through the surrounding walls.
         if {i,j} & {'E088','D066','F078'} or {i,j}=={'F032','F033'}:continue
+        if {i,j}=={'C068','C338'}:continue # Outer panel beside the bar.
         if {i,j}=={'Boat034','Boat087'}:continue # Only the starboard through route is fitted.
         if frozenset([i,j]) in fitted or (root(i)==root(j) and cost>0):continue
         before=len(links)

@@ -31,7 +31,7 @@ try{
     console.log(name,await el('zone').textContent(),await el('doorAction').textContent())
   }
   const codes=process.argv.slice(2).filter(s=>!s.startsWith('http'))
-  for(const code of codes.length?codes:['CLOCK','G1','DOME','GATES']){
+  for(const code of codes.length?codes:['CLOCK','G1','DOME','GATES','GENERAL','PIANO','SMOKE3','WELL3']){
     await visit(code)
     await shot(code,true)
     if(code==='G1'){

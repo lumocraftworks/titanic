@@ -20,6 +20,8 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['C',/^Third-class (general room)/i,'GENERAL'],['C',/^Third-class smok/i,'SMOKE3'],
+ ['C',/Third-class after entrance|Covered well recess|Third-class bar/i,'WELL3'],
  ['C',/^Lamp room/i,'LAMP'],['D',/Racquets stair/i,'RACKETS'],['E',/Racquets return/i,'RACKETS'],
  ['F',/Racquets|Squash court/i,'GALLERY'],['G',/^Squash|Court aft landing/i,'COURT'],
  ['F',/Swimming bath|Poolside|bath surround|Bath entrance/i,'POOL'],
@@ -49,7 +51,8 @@ const fmt=n=>n.toFixed(2)
 $('key').innerHTML=[['Selected','#f9eb55'],...Object.values(categories)].map(([n,c])=>'<span><i style="background:'+c+'"></i>'+n+'</span>').join('')
 $('deck').innerHTML=Object.keys(levels).map(d=>'<option value="'+d+'">'+d+(d.length===1?' Deck':'')+'</option>').join('')
 let current,focusGate,zoom
-const search=o=>(o.id+' '+o.name+' '+o.deck+' '+categories[o.kind][0]+(/swimming bath/i.test(o.name)?' swimming pool':'')+(/racquets/i.test(o.name)?' squash':'')+' '+o.access.join(' ')).toLowerCase()
+const statusText={sampled:'Route sampled',unconfirmed:'Access unconfirmed',void:'Void'}
+const search=o=>(statusText[o.coverage]+' '+o.id+' '+o.name+' '+o.deck+' '+categories[o.kind][0]+(/swimming bath/i.test(o.name)?' swimming pool':'')+(/racquets/i.test(o.name)?' squash':'')+' '+o.access.join(' ')).toLowerCase()
 function show(id,gate='',focus=true){
  current=rooms.get(id)
  const d=current.deck
@@ -61,8 +64,10 @@ function show(id,gate='',focus=true){
  const overlaps=links.filter(v=>v.length&&v.points.some(([level,s,x])=>level===d&&s+v.length/2>a+.001&&s-v.length/2<b-.001&&x+v.width/2>l+.001&&x-v.width/2<r-.001))
  $('title').textContent=$('deck').selectedOptions[0].text+'  /  '+current.name
  const walk=walks.find(([deck,pattern])=>d===deck&&pattern.test(current.name))
+ const review={sampled:'A tested walk passes inside this plan area. Portions may still be unfinished.',unconfirmed:'No tested walk inside this area yet. A plan marker alone does not establish an open route.',void:'Reserved for clearance or structure.'}
+ const badge='<p><strong>'+statusText[current.coverage]+'</strong> · '+review[current.coverage]+'</p>'
  const start=walk?'<p><a href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+walk[2]+'" target="_blank" rel="noopener">Walk from a nearby viewpoint ↗</a></p>':''
- $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2>'+start+'<p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
+ $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2>'+badge+start+'<p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
  (overlaps.length?'<p><strong>Hatch clearance</strong> · '+overlaps.map(v=>v.id+' '+v.name).join(', ')+'<br>Keep the outlined area clear pending review of the lower trunk.</p>':'')+
  '<b>Access records ('+current.access.length+')</b>'+
  current.access.map(i=>{

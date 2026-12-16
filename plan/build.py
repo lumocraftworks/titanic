@@ -45,7 +45,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'],q['racquets'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'],q['racquets'],q['thirdPublic'],q['wellStairs']['aft']['stations'][2])
 add('F',38.6356,q['basin'][0],6.85,14,'R','Forward bath surround')
 add('F',51.71,56.0092,5.48,6.85,'S','Swimming bath showers')
 add('F',70.52,73.3828,11.16,14,'P','Steam room')
@@ -77,6 +77,11 @@ add('C',52.62,59.75,6.45,9.38,'R','Starboard Grand return')
 spaces[-1]['id']='C'+str(max(int(o['id'][1:]) for o in spaces[:-1] if o['deck']=='C')+1)
 add('C',-6.46,q['lamp'][0],-14,q['lamp'][2],'S','Crew galley return')
 spaces[-1]['id']='C335'
+wall,back,sideDoor,gateX=q['thirdPublic']
+foot=q['wellStairs']['aft']['stations'][2]
+for i,(l,r,b) in enumerate([(-8.36,-4.4,wall),(4.4,14,wall),(-14,-8.36,201.53)],336):
+    add('C',198.96,b,l,r,'O','Covered well recess '+('starboard' if l>0 else 'port'))
+    spaces[-1]['id']='C'+str(i)
 for label,a,b,l,r,k in nav['parlours']:
     if 'sitting room' in label:
         o=next(o for o in spaces if o['id']==('B019' if l<0 else 'B020'))
@@ -107,6 +112,13 @@ def gate(o,s,x,face,grade,kind='door',width=None,name=''):
         _,u,y=link['points'][0][:3]
         if math.hypot(s-u,x-y)<.07:return
     links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name or o['name'],points=[[d,s,x]],grade=grade,width=width,spaces=ids,face=face))
+for sign,key,wing in [(-1,'C336','C069'),(1,'C337','C071')]:
+    gate(byid[key],198.96,sign*6,'f','model · extent inferred','open edge',name='Covered well recess')
+    gate(byid['C070'],sideDoor,sign*4.4,'p' if sign<0 else 's','model · 14b · fit inferred','threshold',1.62,'Recess pair')
+    gate(byid['C070'],foot,sign*gateX,'a','model · 14b · fit inferred','threshold',.93,'Public room entrance')
+    gate(byid[wing],foot,sign*6,'a','model · extent inferred','open edge',name='Public room return')
+gate(byid['C073'],202.16,-8.36,'s','model · fit inferred','open edge',1.1,'Bar service')
+gate(byid['C338'],200,-8.36,'s','model · extent inferred','open edge',name='Port recess')
 for key,s,x,face,w in [('D008',48,5.8,'a',1.22),('D066',20.68,5.15,'s',1.5),
                          ('F017',20.12,3.048,'s',1.15),('F018',21.45,3.048,'s',1.06),
                          ('F017',20.724,2.21,'a',1.55),('F038',71.89,11.16,'s',.96)]:

@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,basin,racquets):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,basin,racquets,third,foot):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -171,9 +171,14 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,182.88,187.2,-3,3,'R|After stair landing')
     pair(d,182.88,187.2,3,13.4,'O|Aft well side walk')
     full(d,187.2,198.96,'O|Aft well and hatches 5 and 6')
-    band(d,198.96,209.32,-14,(-4.4,'P|Third-class smoking room|s202'),(4.4,'R|Third-class after entrance|!f-3.54|!f3.54'),(14,'P|Third-class general room|p202'))
-    band(d,209.32,216,-14,(-2,'P|Third-class smoke room aft'),(2,'S|Shared bar and lavatories'),(14,'P|Third-class general room aft'))
-    full(d,216,225,'M|Steam steering and capstan machinery')
+    wall,back,_,_=third
+    one(d,wall,foot,-14,-4.4,'P|Third-class smoking room')
+    one(d,198.96,foot,-4.4,4.4,'R|Third-class after entrance|!f-3.54|!f3.54')
+    one(d,wall,foot,4.4,14,'P|Third-class general room')
+    one(d,foot,back,-14,0,'P|Third-class smoke room aft')
+    one(d,201.53,wall,-14,-8.36,'S|Third-class bar')
+    one(d,foot,back,0,14,'P|Third-class general room aft')
+    full(d,back,225,'M|Steam steering and capstan machinery')
     d='D'
     full(d,-36,-24,'H|Forepeak store')
     pair(d,-24,-9,0,13,'C|Firemen’s watch quarters')

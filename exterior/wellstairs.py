@@ -26,10 +26,15 @@ def entrances(q,routes,box,width):
                 w=(b-a)/n
                 box('shell','chalk',a+w*(i+.5),s,z-.045,w,.092,-z+.045)
             routes['obstacles'].append([high,s-.046,s+.046,a,b])
+        if end=='aft':
+            from third34 import build
+            build(q,routes,box,width)
+            gaps.extend([(-9.9,-4.61),(4.61,9.9)])
+            gaps.sort()
         left=-width(s)
         for a,b in gaps:
             panel(left,a)
-            box('shell','chalk',(a+b)/2,s,z+2.08,b-a,.092,-z-2.08)
+            if b-a<2:box('shell','chalk',(a+b)/2,s,z+2.08,b-a,.092,-z-2.08)
             left=b
         panel(left,width(s))
         for center,count in spec['banks']:
@@ -44,7 +49,7 @@ def entrances(q,routes,box,width):
             slab(high,s,step,l,r)
             slab(high,step,foot,l,center-span/2)
             slab(high,step,foot,center+span/2,r)
-            slab(high,foot,limit, l,r)
+            if end=='fore':slab(high,foot,limit,l,r)
             for i in range(count):
                 x=center+(i-(count-1)/2)*pitch
                 routes['stairs'].append(['Fore third' if d<0 else 'Aft third',low,high,x,foot,step,tread])
@@ -52,8 +57,8 @@ def entrances(q,routes,box,width):
                     slab(high,step,foot,x-tread/2-.055,x-tread/2)
             for x in [l,r]:
                 base=floor if end=='aft' else z
-                box('shell','chalk',x,(s+limit)/2,base,.09,abs(limit-s),-base)
-            box('shell','chalk',center,limit,base,r-l,.096,-base)
+                box('shell','chalk',x,(s+limit)/2,base,.09,abs(limit-s),z-base if end=='aft' else -base)
+            box('shell','chalk',center,limit,base,r-l,.096,z-base if end=='aft' else -base)
             if end=='aft':box('shell','chalk',center,s,floor,r-l,.096,z-floor)
             for x in [center-span/2,center+span/2]:
                 for h in [.5,1.0]:
@@ -89,9 +94,6 @@ def trim(q,batches,deck):
                 d.rod('iron',(j*w/2,-.083,h),(j*w/2,-.083,h+.123),.022,True)
             d.rod('iron',(j*w/2,.12-w,1),(j*(w/2-.081),.12-w,1),.021,True)
             d.rod('iron',(j*(w/2-.081),.12-w,1),(j*(w/2-.081),.26-w,1),.016,True)
-            if name=='aft':
-                # Side doors off the main entrance remain closed.
-                door(Parts(batches,'ThirdSide',region,(side*4.35,201.14,deck(4.35,201.14,'C')),(0,-side)),.84,2.04)
     from doors29 import leaves
     from detail33 import stock
     x,w=q.lamp[-2:]

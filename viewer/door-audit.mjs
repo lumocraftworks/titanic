@@ -1,7 +1,7 @@
 // Audit the exported assemblies by purpose. A working hinge alone proves no route.
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {nav,clear,useDoorCollision} from './walk.js'
+import {q,nav,clear,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
@@ -14,10 +14,10 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='L'?'C':level
- const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(d.family==="LobbyLeaf"?.47:.055)))
+ const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
-for(const d of sys.leaves)if(d.kind==='leisure'||levels[d.kind])sys.set(d,true)
+for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
 sys.advance(1)
 const table=[['assembly','family','label','starboard_m','station_m','elevation_m','link','spaces','status','basis']]
 const counts={}
@@ -41,6 +41,7 @@ for(const {d,level,closed,gate} of rows){
    const fitted=rooms.some(o=>{
      const [a,b,l,r]=o.box
      const inRoom=([,,x,s])=>s>a&&s<b&&x>l&&x<r
+     if(d.kind==='public')return nav.thirdFit.some(inRoom)
      if(d.kind==='leisure')return nav.leisureFit.some(item=>item[0]===level&&inRoom(item))
      if(level==='C')return pilotFurniture.has(o.id)||nav.fit28.some(inRoom)
      if(level==='B')return nav.bFixtures.some(([,x,s])=>inRoom([,,x,s]))
@@ -53,6 +54,10 @@ for(const {d,level,closed,gate} of rows){
    }else if(!gate){
      status='Partial'
      basis='Centre line clear, atlas match needs review'
+   }else if(d.family==='ThirdSide'&&rooms.some(r=>r.kind==='O')&&
+      [3.56,4.4,5.3,6].every(x=>clear(Math.sign(d.x)*x,-q.thirdPublic[2],'C'))){
+     status='Complete'
+     basis='Paired opening into covered recess, clear to well approach'
    }else if(fitted){
      status='Complete'
      basis='Clear centre line and fitted adjoining space'

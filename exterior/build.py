@@ -333,6 +333,8 @@ from furniture32 import furnish as furnish_quarters
 furnish_quarters(routes,batches,deck_z)
 import doors29
 doors29.accommodation(routes,batches,deck_z)
+import third34
+third34.fit(q,routes,batches,deck_z)
 routes['leaves']=doors29.leaves
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),

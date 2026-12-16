@@ -160,6 +160,10 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['GENERAL','Third class · general room',3.56,208.07,1.94,-.18,'C'],
+ ['PIANO','Third class · upright piano',6.8,206.77,.14,-.27,'C'],
+ ['SMOKE3','Third class · smoking room',-3.58,208.06,-2.61,-.19,'C'],
+ ['WELL3','Third class · after entrance',3.52,200.05,Math.PI,-.035,'C'],
  ['CLOCK','Grand Staircase · Honour and Glory',0,52.61,0,-.04,'5'],
  ['DOME','Grand Staircase · dome',.14,59.1,-.03,.59,'T'],
  ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
@@ -324,7 +328,11 @@ export function zone(x,y,level='W'){
    return (-y<60?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
- if(level==='C'&&-y>198.96)return 'Third class · under poop'
+ if(level==='C'&&s>198.96){
+   if(s>=q.wellStairs.aft.stations[2]||ax>4.4&&s>=q.thirdPublic[0])return x>0?'C Deck · Third-class general room':'C Deck · Third-class smoking room'
+   if(ax>4.4)return 'C Deck · Covered well recess'
+   return 'Third class · under poop'
+ }
  if(level==='C'&&-y<166&&Math.abs(x)<8.85)return 'Second class · library entrance'
  if(level==='C'&&-y<182.82&&Math.abs(x)>7.25)return 'C Deck · covered promenade'
  if(level==='T'&&Math.abs(x)<3&&-y>28.32&&-y<28.32+q.chart[1])return x*q.chart[0]>0?'Chart room':'Pilot’s room'
@@ -601,7 +609,11 @@ export function guidance(pos){
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
- if(pos.level==='C'&&s>198.96)return 'Third class · aft down to D, forward to the well'
+ if(pos.level==='C'&&s>198.96){
+   if(s>=q.wellStairs.aft.stations[2]||a>4.4&&s>=q.thirdPublic[0])return 'Exit forward by the centre partition · stair down to D or forward to the well'
+   if(a>4.4)return 'Inboard doors to the after stairs · forward to the open well'
+   return 'Through either side door to the recesses · pass beside the stairs for the public rooms · centre down to D'
+ }
  if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'
  if(pos.level==='C'&&s<166&&a<8.85)return 'Port down to D · starboard up to B · side doors to promenades'
  if(pos.level==='B'&&s<164.6&&s>161.4&&a<3)return 'Port down to C · starboard up to Boat Deck'
