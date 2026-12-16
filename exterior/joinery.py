@@ -155,6 +155,8 @@ def joinery(batches,deck,register,q):
             d.box('deck',0,0,0,1.02,.202,.055,True)
             d.box('chalk',0,0,1.12,1.03,.207,.064,True)
 
+        from forward40 import glazing
+        glazing(side,batches,deck)
         def front(name,x,s,level,h):
             return Parts(batches,name,'bridge',(side*x,s,deck(x,s,level)+h))
         for x in [1.13,2.68,3.56,5.99,7.58]:

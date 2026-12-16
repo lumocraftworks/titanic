@@ -156,6 +156,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     box('shell','iron',0,160.5,Z['C'],1.8,2,8.22-Z['C'])
     box('shell','deck',0,161.2,8.32,6.35,6.95,.12)
     routes['obstacles'].append(['A',157.8,164.6,-3.15,3.15])
+    from forward40 import overhead
+    overhead(box,face,Z['A'])
     # Enclosures with an open side doorway at the A landing.
     for side in [-1,1]:
         center=24.55
@@ -200,7 +202,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             box('shell','chalk',side*13.12,s,Z['A'],.145,.12,2.77)
         # Curved forward returns at the two open decks, as seen from Pier 44.
         for x,start,end,z in [(13.12,19,27.35,Z['A']),(13.21,15.24,25.9,0)]:
-            box('shell','chalk',side*x,(start+end)/2,z,.14,end-start,1.01)
+            box('shell','chalk',side*x,(start+end)/2,z-.08,.14,end-start,1.09)
             box('shell','chalk',side*x,(start+end)/2,z+2.4,.14,end-start,.34)
             box('shell','chalk',side*x,start+.055,z+1,.13,.11,1.44)
             # Two plate faces and a continuous reveal around the elliptical corner.
@@ -213,9 +215,13 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                     face('shell','chalk',quad[:3] if i==31 else quad)
                 face('shell','chalk',[corner(i,-.07),corner(i,.07),corner(i+1,.07),corner(i+1,-.07)])
             box('bridge','deck',side*x,(start+end-1.55)/2,z+1.01,.188,end-start-1.55,.035)
+            if not z:
+                for s in [19.02,21.68,23.55]:
+                    box('shell','chalk',side*x,s,1,.118,.112,1.45)
+                continue
             for h in [.12,.87]:
                 box('bridge','chalk',side*(x-.08),(start+end)/2,z+h,.041,end-start,.054)
-            for i in range(1,4):box('shell','chalk',side*x,start+(end-start)*i/4,z+1,.095,.105,1.45)
+
     # Vertical crew ladders and aft deck edge.
     for side in [-1,1]:
         x,s=q.ladder
@@ -224,6 +230,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         # as the longitudinal rails. Keep the two ladder mouths open.
     # Step cuts at the three B/C faces. The fore well has a single port stair.
     for s,level in [(15.24,'B'),(182.88,'B'),(198.96,'P')]:
+        if s==15.24:continue  # steel fore bulwark already split at port stair
         gaps=sorted((x-w/2,x+w/2) for _,_,top,x,_,end,w,*axis in routes['stairs'] if end==s and top==level)
         if s==182.88:gaps.append((-7.25,7.25));gaps.sort()
         left=-width(s)

@@ -45,11 +45,8 @@ def edges(batches,p,q,width,deck):
         for (s,w),(t,v) in zip(q.widths,q.widths[1:]):
             if s<226:continue
             run(batches,'stern',w,v,lambda b:aft(s+(w-b)*(t-s)/(w-v)))
-        for a,b,section,level in [(15.24,25.9,'bridge','B'),(154.6,182.88,'after','B')]:
-            def edge(s):
-                x=sign*(width(s)-.07)
-                return x,s,deck(x,s,level)
-            run(batches,section,a,b,edge)
+        # The forward B returns are plated. Only the after stretch is open.
+        run(batches,'after',154.6,182.88,side)
     # Frame 85A looking forward and Browne's after promenade views.
     # Carry posts and coping round the shoulders of the stepped outline.
     def across(level,s,l,r):

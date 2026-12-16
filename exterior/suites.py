@@ -6,7 +6,8 @@ from skin import zone
 
 def suites(q,routes,area,solid,box):
     a,b,c,inner,lobby,opening=q.privateB
-    solid('B',25.9,48,-13.45,13.45,2.62)
+    from forward40 import end_wall
+    end_wall(routes,box,solid)
     for side in [-1,1]:
         solid('B',48,a,*sorted([side*lobby,side*13.45]),2.62)
         solid('B',129,136.2,*sorted([side*7.35,side*13.45]),2.62)
