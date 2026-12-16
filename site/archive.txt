@@ -1,0 +1,170 @@
+24535b267eb23f5a7479c8345ea962c5ceea0e3c R Explore the Boat Deck gymnasium and see finer detail on cabin desks and washstands.
+115d07ccdeeef2bf660503715afeda39d02bf180 R C-39 and its neighbours have full-length beds and separate entrances.
+0c0835a79b5bc6ab0e8e41d93fd34498af06c68a R Walk from the forward Grand Staircase to B-51 through B-56 and private promenades.
+985131951fd5fbf592f44cd98733e9531fbc156f R Five more C Deck cabins now sleep three, with clearer approaches from the passage.
+46aa3a5f59b07047b15573f69b109ccdcc2cc215 P Combined the latest website and ship updates in one project history.
+260eb6e580bdbee00f564e2023869a9a8553d1ba V Doors keep working as nearby parts of the ship load. Cabin doors were tested from both sides.
+81fe5da6b68260db93e949343df4f5f0f692128c R Cabinet and cabin doors move independently. Olympic comparisons informed the furniture.
+0e535cb71631aedee30bb4f5856f347b5b8d01a8 V Search for numbered C Deck cabins and inspect the furniture inside.
+11ca97a110acc240e4f4b2c171036972bab3f107 R C Deck rooms and passages now follow the hull on each side of the ship.
+e71997c84e4820c2b209399ed2f7d6815509d951 E Adjusted C Deck porthole sizes and checked glazing across the ship.
+a06014cab27745459c933e24afb1da579601fe1f E Dining and reception windows on D Deck line up with both sides of the hull.
+d5251cfd453c1d970bc165ff6edfffaa270afa11 R Four port cabins now have ten glazed openings through the hull.
+b5f69b3da49533925eb8b7bf5bd2fe3d1921ece0 R Inspect the engines and turbine from the machinery gallery.
+2c8bbf929846cc425c4ab3c8ec25f58e59192fb1 R Explore C-74 through C-80 and the private spaces between them.
+69447b12f6ef3c88d59df8a6ece7c1bc614b48f1 P The ship now fills the homepage from edge to edge.
+f553140c7fe0863e34b2c0ddc0ec2ed9a1821f8b R Place settings sit within the oval tables, and all 532 dining chairs share a model to save memory.
+e62a6028652f989e1f56eb20f66e77eb65974d57 H The research register tracks individual spaces, service access and machinery evidence.
+f48bcd13681f80e9a72adb1c94b34ee0cdfc84e1 R Lift shafts now allow room for the cages behind the gates.
+f8d0286b906573a3533a9fd39e3bb1e5d4322813 A Walk from D Deck reception to the gangways and dining saloon.
+3963227d4068c4e140c0ce0f7d83ca4c6c280527 R A comparative plan guided the 113-table dining layout and the enclosure around funnel No. 3.
+8ff7ceaf29d3775e8437836c5003ef0aec625f33 A Follow the restaurant spiral stair through C Deck and check both dining approaches.
+585c5a74deadd327373926fc7edeaa11e75c2a52 R Inspect the D Deck galley ranges, service equipment and recessed dining bays.
+d91531d1d231c393c2b72368f342144ce6e55f67 A Pantries, galley and crew stairs now connect the D Deck dining rooms.
+d983f00929618e717882f718f181b90baec2c23e A The plans and walking surface show the gradual change in D Deck height.
+a9cd5281dec7362a39908bc08e68d0277748b552 P The homepage now shows the ship from a higher broadside angle.
+4a01212c3a0aeb643500c1d95fff0c4498d0ce9f P Added the project’s own Titanic model and contributor credit to the homepage.
+5524252d60b014d21da191b08ce9afaaf7ceb8fc V The website now includes the explorer and saves feedback locally on static hosting.
+862048a233bf0af3b75f09bd24965459c787fbe4 H Added evidence guidelines and mapped out the D Deck service route survey.
+daabd3a90cad4bddcd733b63b7169b6ad6eb4b8e P The project guide explains how to walk the ship, contribute and find research gaps.
+29c10a88f37ee452c5c7ae3d4623d504e4ffaad9 H Compare second-class routes at eye level and see where room measurements disagree.
+163755e28f1ebe5f7f86ddde6e9d37b63e4cc52c V Reused model data to reduce repeated work when moving between sections.
+5e8761a477aa9fcec628e8b3437f74abbae0b1e5 V Reviewers can search submitted observations in a private page.
+ed03d49be31bc9b56818beed6cc98e76569a3e49 V Exterior viewpoint names are easier to access, and second-class plan links were checked.
+cf26294935cd2359136a9c719da0506b5051d741 R Refined the second-class stair panelling, wall positions and service landing.
+1798bc0e4d3b749b503a3520bfa3c2653d98d3b0 V Sites with a feedback inbox can acknowledge comments and save them offline if needed.
+6fc962614b4ccd2bc0b61b6a71bc96f57b00d735 V Search for exterior and onboard viewpoints in one menu.
+7bdadba3b35bb4693146507c66c55ee55d3b9925 R Second-class stairs and public rooms gained lift gates and 394 swivel chairs.
+b9b49ad89de68e3aabff3486eca9ae2b8dfa6f9b A Both second-class staircase routes now reach public rooms on B, C and D Decks.
+8dda402963cb9370410306889846da672e2e7b53 P The website build has a backup download location for Blender.
+f6eb26cb0ce629a4b5a3ae9c8a2c7b7ab0eb845e P The website now links directly to the walkable explorer.
+f237f8c3d891d22e4badf411de1907384369bf3d H Outlined how to check second-class stairs and public rooms against the plans.
+cd2134ad264f79a0c51b1b902dff081fb99ffcaa V Travel starts at 6× speed. Walk down crew ladders and load approaching sections earlier.
+6ddb69215b4717ab0c587972e60224e8162f8627 P Brought the website and ship reconstruction together for publication.
+505f97e0724c1c4bbdcc7769d84ea3f8a9709fb2 H Compare B Deck route plans with eye-level views and touch-control tests.
+a3d9ff37b4083253a7c6a1d3e4f0bdd8ef79354c R Inspect the café screen, trellis, dining bays and kitchen equipment.
+f26136cdb98f796abff7db238f883f213a0ff74f A B Deck kitchen and passenger routes now match the space register more closely.
+38a1496e499e44630cfd7d34354a2140f1a01d1d P Compressed the Blender scenes to keep project downloads smaller.
+5f55f0559eaa309e9ab8e5b05807948bf8b79941 V Compare inspection lighting with a slider and read the guide to the controls.
+83372e30094aef864891e4548670eb4d2e3f28d6 V Reduced visible shading bands and made inspection controls fit phones.
+8a1b7a616103569dcce6ea7c4fb88104d6ee1137 V Adjust brightness throughout the ship to see where objects meet floors and walls.
+da54a3768c9849b34a015656719cc8b13f7336e7 H Compare 22 seated and standing views with corrected smoking-room plans.
+d6426fe189b33c8caef4e37bf3c5fc1262641b76 R Roof drains clear the ceiling, and service counters have new fittings.
+7328504f40b0fa098f2d06dd146a9621829d9163 R Added a fireside settee, bar, pantry and picture windows to the smoking-room area.
+9adf39951430f3136cba2c9ec4f80becb279b98a R Moved smoking-room bays, verandahs and adjoining paths aft to match the roof.
+5d696d469a95929229db0cfca33f7cddbe159c2f H Review A Deck routes, openings and 20 eye-level views.
+ebf4b989d3dea3d25c6e55de29241a02677a76cc A Walk a full circuit through both Grand Staircases under the raised overhead enclosure.
+f944754e40ff76a9c245f92dfc322958c050b6fb P Updated website links after the GitHub organization changed its name.
+f1f44790c22e9115ef4297e6e1b7cfafd453a4c8 R Visit the furnished A Deck reading room, lounge and smoking room from ten new viewpoints.
+719e30b2bfe8b9a7839c54c06f49fcb83c341bd7 A Ten A Deck entrances now connect to the room register, with continuous floors around the casings.
+3dd2471ba40eeb0c62025ff3d8ff7b340eb7e3b4 A Enter A Deck public rooms from either Grand Staircase and walk the port verandah passage.
+ad4d74410282b245419e04c75b70fa269d2c85d3 H Review passenger routes in 13 seated and standing comparisons.
+d6c9dc4e9e6008ad79742bc181a6c79e623ee782 R E Deck walls now clear the reception floor. The lobby view faces outboard.
+7cff8f7869926442c1714cdc33f4a1abd5b79918 A Both C Deck first-class passageways now reach the promenade doors.
+f21dec5c58960482c0971791427cf78f1dec84fe R Inspect both staircase domes, the forward clock and the office counters.
+d20b8cd2470774528bbf773c30f2ca09f384da62 H The plans distinguish 22 passenger openings and 72 estimated cabin doors.
+e11f5b8cb013b053a51f7a02dfeb2102f2cff159 R Added first-class cabin doors, saloon glazing, dining tables and chairs.
+8e1ad5c3aea6e9af6d9a116ff9fd939249b93229 P Website publication now waits for the finished site files.
+0c25da50143c94e4e285778db91f335a9dd21ef6 P Published the project website through GitHub Pages.
+a06920f6954e6efc82940ade127314f60662446c A Repositioned C Deck offices and linked both cross passages using a comparison plan.
+21e97aa56cf3d41c01e6b1191c56537542bb9e35 A Both Grand Staircases now open onto passenger rooms and connect to C Deck passages.
+3e0992e8715696cb2ffb052856860ca16f57ccbb H Published exterior review views and a list of unresolved openings.
+08002b15addaff82b3175c4ae5be6a6f1239978d V Search the deck plans on desktop or mobile and inspect entrance glazing and boat covers.
+9e15e419fb8b142f1bfda64bbe9fb349ca510a15 H Traced machinery escape paths and cargo ladders and flagged possible overlaps.
+7593ec6addcfc227583d01bfb04e2ea01c3a2024 H Checked E Deck detours, hatch footprints and links between decks and spaces.
+49e3486aa1c61be2d24ee95a7453a1d74c4d6bce H Compared seated and standing sightlines across the walking routes.
+c1d1450ee74ae132f15b5e149126281c65f6fcc6 E Added finer detail to cranes, hatches, railings, benches, spars and moorings.
+f0998d8d712860f6fef7d34cbeda8dc574d2536b E Entrance and gym windows have separate frames, and stowed boats have covers.
+33f0571afd69f997bb496a024644512fd98110a9 H Added a separate 3D plan of reserved spaces and access points.
+880ff19f243ea812db1ddc5bc75b07f416fc376f H The space register now includes shared rooms, entrances and service areas across the ship.
+73d7bc171af31de4d99905e6b98932324c49b9ac H Recorded inquiry compartments, cargo hatches, door counts and connections between decks.
+1cc71a1193fbd9f4e7c56d1bb7e11b84c9a28641 H Published eye-level comparisons and checked that comments can be saved offline.
+719664a843856ddd412977a7de2c9c052eb2937b V Added review cameras and a way to revisit private observations at their original location.
+c0afbe09fa287058b7eb0605b4c63c91e9adcb34 R The Grand Staircase glazing is now visible in the rebuilt model.
+be7d17af52dc3b4627d17550492ba996c4ad9d64 E Lifeboat frames sit inside the hulls, and overhead beams reach their supports.
+e85333606461964c070bb0b4baec34ee283e50b9 E Both promenades now share the repeated window, beam, threshold and lining details.
+891aacbe502a3b77b84bbe6a6f65d4644b58ede6 E Closed gaps around the Grand Staircases and fitted supports beneath 18 stowed boats.
+3fec413aa30a44b59f9d62432c9c6e01d89bdd6b V Save a comment with a screenshot and exact viewpoint on mobile or desktop.
+c9ea8af2ff8067d102e778658521881756f63622 H Published the walking guide and measured how closely the model matches period photographs.
+d971e6da0c83af6c46bbb9b9f39b13a5dd126ba2 V Direct viewpoint links and touch access were checked across a twelve-view gallery.
+e7f4bf6eccadd43c4902193a0e82fe5043a7e606 E Refined the aft profile, railing ends and gymnasium camera angle.
+a9457ec5d1fb2f990faab7bfb8b5b3b80694d98d E Explore both verandahs, the gym and officers’ exterior walls, breakwater braces and docking gear.
+97086dca1098ef57c2bb70a5db8dd78485b060be E The 30-foot boats now show frames at nine-inch intervals.
+e6b46aa657324cc512bd568172b20d82173dc4bc R Step into the bridge wing cabs and wheelhouse to inspect windows and instruments.
+b149d9fed779700801ac99741f5bec8117cc89ca A Follow the stewards’ stair through successive landings to E Deck.
+57209461735d34a02f02c36476ec0301dc780f72 E A Browne photograph guided the promenade braces, chair footboards and pipe fittings.
+a834cbb281ca0b5d9779737708989fe934f84150 H Review eye-level views and the evidence for access to E and F Decks.
+2bdd5a579f7dc5dc4d1081f6dc08d23d4ae8387b A Checked nine crossings around E Deck entrances, stairs and dining chairs.
+1e2fd6aac02b7ae3ab13b01d6b7c95ce6cd168d9 R Furnished the dining rooms and aligned E Deck passage doors with the hull.
+a95628fdcd7cef70b8e0c799e9c172e6e364b78a A E Deck passages now reach the stair halls and four flights serving the dining rooms.
+95af4446f5bdb5da7abaa8051f2c93241e6e298d H Published measured plans and matching eye-level views of the stairs and promenades.
+33bf8944ac494ac9ffd580e15b2b2fdba376f84e H Compare a single promenade wire with the paired arrangement and inspect the deck cutouts.
+12ed6058958fd06f1c3a2e697453ca54bda633b8 A The Grand Staircases have shaped openings, spreading treads and paths around the lamp posts.
+186d9231a76c76c1ed48101a4c21bf27fc840656 E Revised promenade braces, paired wires, furniture and period fixtures.
+2871c6f512157396313c486a6405619003c17c4e H Mapped 98 connections and compared seated and standing views with the evidence.
+2b7a565bf4c7dfd922281238ad17b3f89713173e R Refined landing panels and checked eight feet of clearance at the forward stairs.
+2f26cfa92f22dbc2d29bcec3153a7e0ef2135846 E Refined winches, davits and promenade doors and closed gaps by the library.
+3a04803db2173469ac3d9a75834f89b67d55c7ca A Lower stairs now reach F and G Decks. The port working passage bends around machinery.
+cc5b68a4239721504beadf48900ffb4c734df6f8 A Both Grand Staircase openings now connect to boarding doors on continuous return walks.
+4f6ccf5b2e2165700fa5eba6174261a6264d9e9a E Refined promenade frames, chair fittings and plank joints from photographs and the court plan.
+0d3cea28e9271be380507a1437632add127b7592 H Added D and E Deck route diagrams and supporting views.
+17d9ac498f15fdfdfdd8e72310c1bd6d34c3490b E Added steam pipes, cable entries, vent screens and davit supports.
+826b952e4cd762cea00b3f63e2289502a6389906 E Opened both B Deck galleries, five boarding doors and the hull drains.
+a489757c21e17b5aac90b8b15c9a52b8d3a854ad E Rebuilt the aft well and four cargo winches from a period illustration.
+736959fd5cae3a9a856dc2cfb3a26d8380edac8e E Adjusted A Deck wire height, brackets and overhead pipes to match Browne’s photograph.
+419e5c8e103d0569002eab52d2ba5e870b3674e2 A The D Deck promenade and aft return now connect to ten E Deck stair flights.
+c54872f6d6f3f22b66a1d395a953002fff079299 H Recorded how the deck plans were aligned and checked the model scale.
+d3c08c65920de95f38adedd8bcc9fbc45d1a3383 V Added well deck and library viewpoints and checked the turns on the stairs.
+e9dfcd8e9df2f8a6eeca817eef6ab6e43a682ed3 A Saved the connected library stairs, third-class landings and cargo equipment in the model.
+502fe08a1f30d9cbe7a06fa979cd5ed461c08af9 E Seven cargo hatch openings now have scaled rims and shafts.
+d47fd4a6ffb6cd5c552e9c4a28d399c3a6116e42 A Third-class entrances at both wells now lead down to D Deck.
+dea777532139db60c78e235acddc49ceddffc657 A Both covered C Deck walks connect to the lift stair and library routes.
+fb3dd289ff283abcfb9918e6cd36cc03d89b78bf H Added six review views, measurements and historical notes on access.
+b6ad9785f55786018a56140a7b37173249136bcd E Extended the covered C Deck promenades and added sixteen hull windows.
+ac61e98a090c59cb7394739eaaded5fbc06dd45d R Added paired lift gates, landing trim and details on rails, pipes and rigging.
+acb01d535bdc4121c6ca648a491addb9022d6ffb E Corrected the stern frame, rudder and six bearing positions against the starboard drawing.
+8a93007589cd1a4f7ecb489a0a7cade64030acf9 H Matched a port departure photograph and added stair, cable and stern inspection views.
+62f4d4af193756d5dd451638ca74b7de5068a446 A Both officers’ ladders now reach the forward roof beside the first funnel.
+9fccf86844e422a6dadcd09e80a40dddaeb92c3a E Repositioned the cross stair and casing at frame 26 and aligned both expansion joints.
+d621ab3cd486af292940b344537ad37c71c6a0c1 E Resized the anchor chain from a 1911 account and refined the stern castings.
+14b000e2804f09e1c068bcd08755d14488663ffb A Checked bow-to-stern return walks and stair clearances at body height.
+b4f586e3d724a2adb71ebb129a97f4a299d542e5 A Both forecastle stairs now meet deck level with revised treads and handrails.
+6747458b3910956b9ea4382f8fb6738f3be5035a V Chair frames stay visible and the sea returns after inspecting the propellers.
+86a5baf8cd59e551d9a5dca98869f40ef1c32839 H Published walking routes, close-up viewpoints and limits of the exterior evidence.
+4787fac8a6b7e036d4ff496fd348f0f1283dc376 E Aligned hull seams on both sides and checked deck recesses and propeller tips.
+33ffb58e622e0866c0691ba32d127851171b0f43 E Crane controls now follow period references, with finer pipes and ventilation fittings.
+77b3af1a44e05a931c81f5c2e4ad75f288f38d6c E Added 48 funnel stays and angled seams that load separately for close views.
+7853f0db3d13f8e9576b97a0e2e51ba30e15c02c E Rebuilt the open promenade from a Browne photograph and checked paths past chairs.
+6604f9780b71b356b5e9a57f81d689439e840f52 R Matched five engine telegraphs and bridge wing equipment to the inquiry plan.
+4a78f63d083adbc40e75635bebba0fa8542defdb A Walk behind the main wheel from either side of the wheelhouse.
+5b2df1c650507d62367336fc0c2dae9d91621da4 E Recessed anchor openings, fitted out open boats and corrected wireless rigging spacing.
+c049ecfea72b04557323ba37f69b1b0ef943e513 H Matched the Southampton departure photograph and drew a map of tested walks.
+4bdae5ebf63bfc73226f2bb39cfa1f430ccd1177 V Nearby fittings load separately as you approach stairs, railings and beams.
+0c0ee83cc4029de3607e84b9b67d7c3960072be7 E Inspect three propellers in dry dock, modelled from Titanic’s shipyard particulars.
+40a78dac2d74a14e65ee3374aefb0d1612008a4c H Recorded measured exterior features, estimated dimensions and inspection views.
+3bed95b2c1b6e8642620bac087286a3a156f251e E Corrected bridge windows and made the instruments solid when walking past them.
+6fad4de3d9d0d3445f6b9ced4b02ddf88cf51a35 E Rivets now follow the hull seams and disappear at long viewing distances.
+530c466fb18070869dd932b2f2a2ff3a20e7d072 E Added well deck drains, ladder grips and ship names following the hull curve.
+9380661509bf8e66273d5179806cc88f9c309f11 A Walk across the navigation bridge and inspect the promenade windows and doors.
+14f7cff51361180ce252404690d07edf39bc962a E Each side of the hull has its own portholes, cargo doors and coal and ash openings.
+a44bfd599ad4b89535c268b8e5f623da4cffd59e E Added hull plate seams with staggered ends that load by section.
+a6b4e9d13c2eb0d68f8dec85b2882c0976d9550d E Saved a complete exterior study of the bow, deckhouses and stern equipment.
+8bbb527a362d311191798402e875cf4499dc71b5 E Fitted the engine-room skylight and aft ventilators and checked deck clearance.
+3a23528ff5c96d2529bdf56ae9005ae274d7c197 E Improved crane clearance and added sloping masts, a lookout and a stowed derrick.
+c29bd6c787e35f29c0ce9335150c111f8f4c61f2 A Rebuilt the docking bridge and checked the route past the wheel.
+d3c44d24525343fe20decfdfa436c882a9568624 E Added aft deck seats, skylights, ventilators, rail openings and the flagstaff.
+5dd0de4967496e654de492d350ea297fd517be5f E Added reading-room and galley ventilation, skylights and grates over the boiler spaces.
+efee52a15fec278751a26a12c4a95ed7e8fdd38f A Walk around either end of the breakwater past the mooring equipment and anchor chains.
+3f78d69deba89a722ca682d973dd36725f1ce569 E Located the centre anchor crane and bow anchors from the court drawing.
+21da3a65443b55a952df211aee569c001b53be72 V Moved the bow viewpoint clear of the anchor and checked the passage and hull size.
+3b3cc4f68767e4e52ef4f590f038370544ba51d2 V Zoom in on the paired lifeboat davit bases using the new close-up camera.
+c2055e6d4322b7caa724395bfeb36909077d5d33 E Each funnel has its own pipe arrangement, whistles, ladders and rigging fittings.
+b9eea8a63cec1a35ca099c46313b434e5f3b9573 E Added forecastle winches, windlasses, anchor chains and the centre anchor.
+9c57ec88758522185acb52f784bf735cb6d29f2e E Opened up the forecastle railings and separated the open promenade sections.
+ad7e7df57678793e91e462c7c62fcee07e154f39 E Fitted tank-room ventilators around the water pipes near the third funnel.
+726f9908d6892e5b381ab513546b3fe298a596b7 E Sized the lifeboats from inquiry records and placed the davits against ship frames.
+fdf764ac20555ba45df076efba76c4d5a632f121 E Added the shipyard stair opening, third-funnel service pipes and cargo winches.
+82988d00d478abf29de6a4ee813b4894f339fa2c E Replaced eight simplified cargo cranes with measured models and refined crew landings.
+3a1b374816e547dc913be75f5631811b4ac5f945 A Explore the first walkable exterior, including the hull and raised decks.
+2ff49a419d9d140871216977283866c6b039cdda H Identified public sources for researching Titanic.
+944aa7556492a8f2326f74dd8ba06f58cd1a6f0c P Started the Titanic reconstruction project.

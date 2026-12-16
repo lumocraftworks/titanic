@@ -10,6 +10,7 @@
   },
   "type": "module",
   "scripts": {
+    "news": "node site/news.mjs",
     "build": "node viewer/build.mjs",
     "start": "node viewer/serve.mjs",
     "test": "node viewer/test.mjs"

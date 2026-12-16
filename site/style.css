@@ -159,3 +159,96 @@ nav {
     grid-template-columns: 1fr;
   }
 }
+
+.updates {
+  display: inline-block;
+  margin: .75rem 1rem;
+  font-weight: 600;
+}
+
+.news .mast, .news main {
+  margin-inline: auto;
+  width: min(66rem, 100% - 2 * var(--gutter));
+}
+
+.mast, .summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding-block: 1.25rem;
+  font-size: .9rem;
+  flex-wrap: wrap;
+}
+
+.mast a:first-child {
+  font: 1.4rem Georgia, serif;
+  color: #f6eee0;
+  text-decoration: none;
+}
+
+.mast small { color: #efd6a5; font: .8rem system-ui; letter-spacing: .15em }
+.banner {
+  background: linear-gradient(90deg,#0a171f 22%,#0a171fe8 30%,#0a171f0a 85%),
+              url(./titanic-aerial.webp) 100% 52% / 78% auto no-repeat;
+  padding-block: clamp(2rem,5vw,4rem);
+  border-block: 1px solid #35505b;
+}
+.news h1 { font-size: clamp(3rem,7vw,5rem) }
+.news form:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr minmax(10rem,25%) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.news label { color: #c5d5d9; font-size: .88rem; font-weight: 600; min-width: 0 }
+.news :is(input,select,button) {
+  display: block;
+  font: 1rem system-ui;
+  color: #f6eee0;
+  background: #112832;
+  border: 1px solid #48616b;
+  border-radius: .3rem;
+  padding: .65rem .8rem;
+  width: 100%;
+  height: 2.9rem;
+  box-sizing: border-box;
+  margin-top: .35rem;
+}
+.news button { color: #f1d8a7; cursor: pointer; padding-inline: 1.4rem }
+.news button:hover { background: #20414e }
+.news :focus-visible { outline: 2px solid #f1d8a7; outline-offset: 3px }
+.news h2 {
+  margin: 1rem 0 0;
+  padding-bottom: .8rem;
+  font: normal 1.85rem Georgia, serif;
+  color: #f1d8a7;
+  border-bottom: 1px solid #48616b;
+}
+.news ul { list-style: none; padding: 0; margin: 0 0 2rem }
+.news li:not([hidden]) {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid #243b45;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.news li p { margin: 0; font-size: 1.05rem }
+.topic { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #9ec9cb }
+.refs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem }
+.refs:not(:empty) { margin-top: .5rem }
+.hash { font: .88rem monospace; color: #b2c7ce }
+.back { display: inline-block; margin-bottom: 3rem }
+@media (max-width: 43rem) {
+  .banner { background-image: linear-gradient(90deg,#0a171fe8,#0a171fb5 55%,#0a171f22),url(./titanic-aerial.webp); background-size: cover, cover; background-position: center; text-shadow: 0 2px 5px #0a171f }
+  .news form:not([hidden]) { grid-template-columns: 1fr auto; gap: .6rem }
+  .news label:first-child { grid-column: 1/-1 }
+  .news li:not([hidden]) { grid-template-columns: 1fr auto; gap: .45rem }
+  .news li > div { grid-column: 1/-1; grid-row: 2 }
+  .news li p { font-size: 1rem }
+  .mast a:first-child { font-size: 1.15rem }
+}

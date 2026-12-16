@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What’s New · Titanic 1912</title>
+  <meta name="description" content="Follow every change to the Titanic reconstruction, from first plans to walkable rooms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="news" id="top">
+  <header class="mast"><a href="../">RMS Titanic <small>1912</small></a><a href="../explore/">Open the explorer ↗</a></header>
+  <main>
+    <div class="banner"><p class="year">Reconstruction log</p><h1>What’s New</h1></div>
+    <form role="search" hidden>
+      <label>Search changes<input type="search" placeholder="Try C-39, lifeboats or stairs" autocomplete="off"></label>
+      <label>Topic<select><option value="">All topics</option><!--topics--></select></label>
+      <button type="reset">Clear</button>
+    </form>
+    <div class="summary"><strong role="status"><!--count--> changes</strong><a href="https://github.com/lumocraftworks/titanic/blob/main/CONTRIBUTING.md#evidence-belongs-with-each-commit">How we check evidence ↗</a></div>
+    <p id="empty" hidden>No changes match. Try a shorter search or clear the filters.</p>
+    <!--days-->
+    <a class="back" href="#top">Back to top ↑</a>
+  </main>
+  <script>
+    const form=document.querySelector('form'), input=form.querySelector('input'), select=form.querySelector('select')
+    const days=Array.from(document.querySelectorAll('section'),section=>({
+      section, rows:Array.from(section.querySelectorAll('li'),row=>({
+        row, text:[section.querySelector('h2').textContent,row.id,row.textContent].join(' ').toLowerCase()
+      }))
+    }))
+    function filter(){
+      let count=0
+      const terms=input.value.trim().toLowerCase().split(/\s+/)
+      for(const {section,rows} of days){
+        const before=count
+        for(const {row,text} of rows){
+          row.hidden=Boolean(select.value&&row.dataset.topic!==select.value)||!terms.every(term=>text.includes(term))
+          if(!row.hidden)count++
+        }
+        section.hidden=count===before
+      }
+      document.querySelector('[role=status]').textContent=count+(count===1?' change':' changes')
+      document.querySelector('#empty').hidden=count!==0
+    }
+    form.hidden=false
+    form.addEventListener('input',filter)
+    form.addEventListener('submit',event=>event.preventDefault())
+    form.addEventListener('reset',()=>{setTimeout(filter,0);input.focus()})
+    filter()
+  </script>
+</body>
+</html>

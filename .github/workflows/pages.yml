@@ -3,14 +3,6 @@ name: Publish Titanic website
 on:
   push:
     branches: [main]
-    paths:
-      - 'site/**'
-      - 'viewer/**'
-      - 'exterior/**'
-      - 'blockout/**'
-      - 'docs/spaces/manifest.json'
-      - 'package*.json'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,11 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v6
         with:
           node-version: '25'
           cache: npm
+      - name: Check evidence and generate What’s New
+        run: npm run news
       - name: Install viewer dependencies
         run: npm ci
       - name: Export the ship in Blender
@@ -50,7 +46,6 @@ jobs:
         run: |
           npm run build -- --static
           mkdir -p dist/pages/explore
-          cp site/index.html site/style.css site/titanic-aerial.webp dist/pages/
           cp dist/form/index.html dist/form/Plan.html dist/form/*.glb dist/pages/explore/
       - uses: actions/upload-pages-artifact@v4
         with:

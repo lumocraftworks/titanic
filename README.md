@@ -10,7 +10,7 @@ A contribution by [Lumo Craftworks LLC](https://lumocraftworks.com/) and the Tit
 
 **The ship is a work in progress.** You can explore the exterior from bow to stern, both Grand Staircases, the second-class stairs and selected passenger and crew spaces. Our goal is to account for every space and how people reached it. We’re concentrating on dimensions, sightlines and connections between decks before textures and finished lighting.
 
-[Run the viewer](#run-the-viewer) · [Help reconstruct the ship](#help-reconstruct-the-ship) · [Browse the evidence](docs/sources.md)
+[What’s New](https://rmstitanic.app/whats-new/) · [Run the viewer](#run-the-viewer) · [Help reconstruct the ship](#help-reconstruct-the-ship) · [Browse the evidence](docs/sources.md)
 
 ## Take a first walk
 
@@ -95,3 +95,7 @@ The [homepage aerial](site/titanic-aerial.webp) uses the project’s exterior mo
 ## License
 
 The [MIT license](LICENSE) covers original project code, models and documentation. External references retain their own terms. See the [source register](docs/sources.md) for provenance.
+
+## Website change history
+
+Run `npm run news` from a full checkout with Node 25 to build the homepage and What’s New in `dist/pages`. Each change appears once, by commit date in Pacific time. The 170 summaries through `24535b2` live in [the archive](site/archive.txt). New entries use [commit fields](CONTRIBUTING.md#evidence-belongs-with-each-commit), falling back to the subject if no visitor summary is supplied. The Pages build adds the explorer and publishes the site on pushes to main. Run `node tools/test-evidence.mjs` and, with Playwright Chromium installed, `node site/test-news.mjs` to check it locally.
