@@ -8,8 +8,8 @@ import {assets} from './sections.js'
 const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
-assert.equal(rooms.length,247)
-assert.equal(leaves.length,659)
+assert.equal(rooms.length,249)
+assert.equal(leaves.length,651)
 useDoorCollision(blocks)
 for(const d of rooms){
  assert(blocks(d.x,d.s,'C'),d.label)
@@ -77,7 +77,7 @@ for(const d of rooms){
    }
  }
 }
-assert.equal(nav.upper29.length,55)
+assert.equal(nav.upper29.length,60)
 for(const key of ['C-9','C-15','C-117']){
  assert(nav.upper29.includes(key))
  assert.equal(nav.fit28.filter(([name,type])=>name===key&&type==='Bed').length,2)
@@ -93,11 +93,11 @@ for(const d of leaves.filter(d=>d.kind==='press')){
  set(d,false)
  cupboards.add(d.label)
 }
-assert.equal(cupboards.size,159)
+assert.equal(cupboards.size,154)
 for(const d of rooms)for(const side of [-1,1]){
  const dx=d.us*side,ds=-d.ux*side
  const eye={x:d.x+.37*dx,z:d.s+.37*ds,y:d.z+1.5}
  const dir={x:-dx,z:-ds}
  assert.equal(system.target(eye,dir,'C')?.label,d.label)
 }
-console.log('159 paired cupboards and room targeting from both sides passed')
+console.log('154 paired cupboards and room targeting from both sides passed')

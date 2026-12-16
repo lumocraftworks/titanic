@@ -42,15 +42,17 @@ def layout(p):
             if i==4 and k>0:continue
             edge=6.45 if i<4 else 9.38
             top=12.65 if i<2 else 13.24
-            mid=[23.48,30.85,38.15,45.49,50.97][i]
+            mid=[23.48,30.85,38.15,44.60,50.97][i]
             low=mid-.52
             high=mid+.52
             cut=9.38 if i<4 else 11.33
             side(k,47.35 if i==4 else a,low,edge,cut,inner,('a',(edge+cut)/2))
-            side(k,high,b,edge,cut,'bath and WC '+str(m),('f',(edge+cut)/2))
-            side(k,47.35 if i==4 else a,low,cut,top,n,('a',cut+.75))
-            side(k,high,47.35 if i==3 else b,cut,top,m,('f',cut+(.58 if i==4 else .75)))
-            side(k,low,high,edge,top,'branch '+str(n),('i',mid),'R')
+            # Last bath is narrower than the cabin forward of it.
+            aftCut=10.98 if i==4 else cut
+            side(k,high,b,edge,aftCut,'bath and WC '+str(m),('f',(edge+aftCut)/2))
+            side(k,47.35 if i==4 else a,low,cut,top,n,('a',11.31 if i==3 else cut+.75))
+            side(k,high,47.35 if i==3 else b,aftCut,top,m,('f',11.31 if i==3 else 12.11 if i==4 else cut+.75))
+            side(k,low,high,edge,12.02 if i==3 else top,'branch '+str(n),('i',mid),'R')
         side(k,19.53,22.2,0,2.00,41 if k<0 else 'store',('f',.62))
         side(k,19.53,22.2,2.00,5.15,48 if k<0 else 43,('f',3.5))
         side(k,22.2,23.3,0,5.15,'wash passage',('o',22.75),'R')
@@ -68,8 +70,8 @@ def layout(p):
     # Retain the starboard offices. Three rooms around the forward hall
     # occupy the short frontage ahead of the purser.
     side(1,47.35,49.25,9.38,13.24,37,('i',48.64))
-    side(1,49.25,52.62,9.38,11.51,35,('i',49.89))
-    side(1,49.25,52.62,11.51,13.24,39,('i',49.89))
+    side(1,49.25,52.62,9.38,11.31,35,('i',50.935))
+    side(1,49.25,52.62,11.31,13.24,39,('i',50.935))
     # Outer cabins in pairs or threes between the small round service lights.
     for k in [-1,1]:
         def outer(a,b,num,at=None):
@@ -148,6 +150,9 @@ def layout(p):
         row(k,aft+g,157.85,3.18,7.03,['restaurant manager','chief steward'] if port else ['assistant doctor','doctor'],'o')
     cell('Second uptake and fans',59.75,80.15,-3.05,3.05,'V')
     cell('Fourth casing and tanks',136.2,149.2,-3.18,3.18,'V')
+    # Keep the light at 44.55 clear of both branch-end partitions.
+    for k in [-1,1]:
+        side(k,44.08,45.12,12.02,13.24,'light locker',('i',44.6))
     return rooms,doors
 
 def build(q,nav,floor,wall,box):

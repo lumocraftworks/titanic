@@ -60,6 +60,27 @@ def study(nav):
                     nav['obstacles'].append(['C',s-h/2,s+h/2,x-w/2,x+w/2])
                     return True
             return False
+        def fixed(style,x,s,w,h,sign,axis):
+            nav['fit28'].append([name,style,x,s,w,h,sign,axis])
+            nav['obstacles'].append(['C',s-h/2,s+h/2,x-w/2,x+w/2])
+        if name.endswith('light locker'):
+            fixed('Shelf',r-.21 if l>0 else l+.21,(a+b)/2,.22,.8,-1 if l>0 else 1,0)
+            return
+        if name in ('C-30','C-31','C-32','C-33'):
+            # Paired fore-and-aft beds on either hand of the branch door.
+            for j in [1,-1]:
+                fixed('Bed',(9.855 if j==1 else 12.765)*(1 if l>0 else -1),(a+b)/2,.75,1.97,j*(1 if l>0 else -1),0)
+            fixed('Basin',(l+r)/2,b-.315 if name in ('C-32','C-33') else a+.315,.62,.43,1 if name in ('C-32','C-33') else -1,1)
+            return
+        if name in ('C-35','C-39'):
+            for j in [-1,1]:
+                fixed('Bed',(l+r)/2,a+.495 if j<0 else b-.495,1.76,.78,j,1)
+            return
+        if name=='C-38':
+            for j in [-1,1]:
+                fixed('Bed',l+.42 if j>0 else r-.42,a+1.1,.64,1.97,j,0)
+            fixed('Basin',(l+r)/2,b-.315,.62,.43,1,1)
+            return
         if k=='C':
             n=int(name[2:])
             if n in [55,62]:
@@ -115,14 +136,17 @@ def furnish(nav,batches,deck):
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
         L,D=length/2,depth/2
-        if style in ('Bed','Sofa'):
+        if style=='Shelf':
+            for z in [.13,.49,.85]:box('deck',0,0,z,length,depth,.035)
+            for j in (-1,1):box('deck',j*(L-.019),0,0,.038,depth,.89)
+        elif style in ('Bed','Sofa'):
             bed=style=='Bed'
             box('deck',0,0,.21,length-.06,depth-.06,.13)
             box('chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
             cabin=int(name[2:]) if name.startswith('C-') and name[2:].isdigit() else None
             optional=cabin in PULLMAN
-            usual=cabin and places(cabin)==3 and cabin not in (7,32,33,38,39)
-            if bed and (optional or usual) and name not in nav['pullman']+nav['upper29']:
+            usual=cabin and places(cabin)==3
+            if bed and (name!='C-7' or x<11) and (optional or usual) and name not in nav['pullman']+nav['upper29']:
                 # Inferred folded panel, hinges and latch. Keep the bed clear.
                 nav['pullman' if optional else 'upper29'].append(name)
                 box('deck',0,-D+.056,1.233,length-.035,.092,.69)
@@ -131,6 +155,13 @@ def furnish(nav,batches,deck):
                     u=j*(L-.18)
                     part.rod('buff',(u-.091,-D+.112,1.26),(u+.091,-D+.112,1.26),.024,True)
                     box('buff',u,-D+.12,1.864,.055,.026,.094)
+                # Fixed pivot rail, framed underside and paired retaining straps.
+                part.rod('iron',(-L+.045,-D+.125,1.255),(L-.045,-D+.125,1.255),.015,True)
+                for j in [-1,1]:
+                    box('deck',j*(L-.135),-D+.129,1.32,.039,.03,.52)
+                    box('buff',j*(L-.265),-D+.136,1.72,.036,.017,.196)
+                    for z in [1.74,1.89]:box('iron',j*(L-.265),-D+.148,z,.021,.008,.021)
+                for z in [1.32,1.81]:box('deck',0,-D+.129,z,length-.25,.03,.035)
                 part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
             if bed:
                 box('chalk',-.13,0,.495,length-.4,depth-.064,.052)

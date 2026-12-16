@@ -1,138 +1,138 @@
 number,atlas_id,side,fore_m,aft_m,entrance_links,light_stations_m,reading_places,optional_pullman,furniture_study,evidence,qualification
-C-1,C129,starboard,15.24,18.45,X405,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-2,C087,port,15.24,18.45,X404,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-3,C130,starboard,15.24,18.45,X406,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-4,C088,port,15.24,18.45,X403,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-5,C131,starboard,15.24,18.45,X407,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-6,C089,port,15.24,18.45,X402,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-7,C132,starboard,15.24,18.45,X408,15.85,3,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred / upper unresolved
-C-8,C090,port,15.24,18.45,X401,15.8,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-9,C134,starboard,19.53,22.96,X431,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-10,C092,port,19.53,22.96,X430,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-11,C136,starboard,19.53,22.96,X432,20.8 22.65,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-12,C094,port,19.53,22.96,X429,20.8 22.6,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-14,C095,port,24.0,26.96,X435,24.45 26.25,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-15,C137,starboard,24.0,26.96,X438,24.45 26.3,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-16,C097,port,26.96,30.33,X440,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-17,C139,starboard,26.96,30.33,X441,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-18,C099,port,26.96,30.33,X439,28.1 29.95,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-19,C141,starboard,26.96,30.33,X442,28.1 29.95,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,number uncertain
-C-20,C100,port,31.37,34.25,X443,31.75 33.6,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-21,C142,starboard,31.37,34.25,X446,31.75 33.6,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-22,C102,port,34.25,37.63,X448,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-23,C144,starboard,34.25,37.63,X449,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-24,C104,port,34.25,37.63,X447,35.4 37.25,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-25,C146,starboard,34.25,37.63,X450,35.45 37.25,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-26,C105,port,38.67,41.8,X451,39.05 40.9,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-27,C147,starboard,38.67,41.8,X454,39.1 40.9,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-28,C107,port,41.8,44.97,X456,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-29,C149,starboard,41.8,44.97,X457,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-30,C109,port,41.8,44.97,X455,42.75 44.55,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-31,C151,starboard,41.8,44.97,X458,42.75 44.55,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-32,C110,port,46.01,47.35,X459,46.4,3,0,Bed(1),14b S28 / fittings S29,berth arrangement inferred / upper unresolved
-C-33,C152,starboard,46.01,47.35,X462,46.4,3,0,Bed(1),14b S28 / fittings S29,berth arrangement inferred / upper unresolved
-C-34,C112,port,47.35,50.45,X464,,3,0,Bed(2) HingedUpper(1),14b S28 / fittings S29,berth arrangement inferred
-C-35,C173,starboard,49.25,52.62,X483 X489,,3,0,Bed(2) HingedUpper(1),14b S28 / fittings S29,berth arrangement inferred
-C-36,C114,port,47.35,50.45,X463,48.2 50.05,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S29,berth arrangement inferred
-C-37,C172,starboard,47.35,49.25,X482,48.25,3,0,Basin(1) Bed(2) HingedUpper(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-38,C115,port,51.49,54.2,X465,51.85 53.7,3,0,Basin(1) Bed(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred / upper unresolved
-C-39,C174,starboard,49.25,52.62,X489,50.05 51.9,3,0,Basin(1) Bed(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred / upper unresolved
-C-40,C167,port,54.2,56.66,X486,,1,0,Basin(1) Bed(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-41,C117,port,19.53,22.2,X411,,2,0,Basin(1) Bed(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-42,C168,port,54.2,56.66,X485,55.55,1,0,Basin(1) Bed(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-43,C155,starboard,19.53,22.2,X413,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S29,berth arrangement inferred
-C-44,C169,port,57.73,59.75,X488,,1,0,Basin(1) Bed(1),14b S28 / fittings S29,berth arrangement inferred
-C-45,C158,starboard,26.28,29.744,X472,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-46,C170,port,57.73,59.75,X487,59.2,1,0,Basin(1) Bed(1),14b S28 / fittings S29,berth arrangement inferred
-C-47,C159,starboard,29.744,33.208,X473,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-48,C118,port,19.53,22.2,X410,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S29,berth arrangement inferred
-C-49,C160,starboard,33.208,36.672,X474,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-50,C126,port,23.3,26.28,X422,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-51,C161,starboard,36.672,40.136,X475,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-52,C121,port,26.28,29.744,X423,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-53,C162,starboard,40.136,43.6,X476,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-54,C122,port,29.744,33.208,X424,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-55,C213,starboard,59.75,64.66,X491 X545,60.1 61.95 63.8,0,0,Basin(1) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,sitting room
-C-56,C123,port,33.208,36.672,X425,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-57,C214,starboard,64.66,73.19,X491 X514 X515 X546,66.5 69.25 70.2 72.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-58,C124,port,36.672,40.136,X426,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-59,C220,starboard,75.65,79.3,X518 X519 X547,76.6 78.4,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-60,C125,port,40.136,43.6,X427,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-61,C221,starboard,79.3,82.5,X528 X529 X548,80.25 82.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-62,C175,port,59.75,64.66,X490 X492,61.0 61.95 63.75,0,0,Basin(1) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,sitting room
-C-63,C227,starboard,85.05,88.45,X532 X533 X549,85.7 87.55,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-64,C176,port,64.66,73.19,X490 X493 X512 X513,65.6 66.5 69.25 70.15 72.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-65,C228,starboard,88.45,92.06,X550,89.4 91.2,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-66,C182,port,75.65,79.3,X494 X516 X517,76.55 78.4,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-67,C229,starboard,92.06,95.51,X551 X577 X578,92.95 94.75,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-68,C183,port,79.3,82.5,X495 X526 X527,80.2 82.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-69,C235,starboard,97.98,101.15,X552 X579 X580,98.4 100.25,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-70,C189,port,85.05,88.45,X496 X530 X531,85.7 87.55,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-71,C236,starboard,101.15,104.8,X553,102.1 103.9,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-72,C190,port,88.45,92.06,X497,89.35 91.2,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-73,C237,starboard,104.8,108.04,X536 X537 X554,105.75 107.55,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-74,C076,port,92.06,95.51,X397 X1171 X1172,92.9 94.75,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S29,berth arrangement inferred
-C-75,C243,starboard,110.27,113.93,X540 X541 X555,111.2 113.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-76,C077,port,97.98,101.15,X398 X1173 X1174 X1175,98.4 100.25,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S29,berth arrangement inferred
-C-77,C244,starboard,113.93,117.55,X556,114.9 116.7,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-78,C078,port,101.15,104.8,X399 X1175 X1176,102.05 103.9,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S29,berth arrangement inferred
-C-79,C245,starboard,117.55,120.79,X557,118.55 120.35,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-80,C079,port,104.8,108.04,X400 X534 X535 X1176,105.7 107.55,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S29,berth arrangement inferred
-C-81,C248,starboard,123.56,126.78,X560,124.0 125.85,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-82,C196,port,110.27,113.93,X498 X538 X539,111.2 113.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-83,C249,starboard,126.78,129,X561,127.7,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-84,C197,port,113.93,117.55,X499,114.85 116.7,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-85,C252,starboard,132.72,136.2,X583,133.15 135.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-86,C198,port,117.55,120.79,X500,118.5 120.35,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-87,C253,starboard,136.2,139.54,X562,136.8 138.65,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-88,C201,port,123.56,126.78,X503,124.0 125.85,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-89,C254,starboard,139.54,142.76,X563,140.5 142.3,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-90,C202,port,126.78,129,X504,127.65,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-91,C257,starboard,145.5,148.69,X566,145.95 147.8,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-92,C205,port,132.72,136.2,X544,133.15 135.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-93,C258,starboard,148.69,151.92,X567,149.6 151.45,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-94,C206,port,136.2,139.54,X505,136.8 138.65,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-95,C295,starboard,59.75,63.92833,X631,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-96,C207,port,139.54,142.76,X506,140.45 142.3,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-97,C296,starboard,63.92833,68.10667,X632,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-98,C210,port,145.5,148.69,X509,145.95 147.8,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-99,C297,starboard,68.10667,72.285,X633,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-100,C211,port,148.69,151.92,X510,149.6 151.45,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-101,C298,starboard,72.285,76.46333,X634,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-102,C212,port,151.92,157.8,X511,152.35 154.2 156.9,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-103,C299,starboard,76.46333,80.64167,X635,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-104,C260,port,59.75,63.92833,X584,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-105,C300,starboard,80.64167,84.82,X636,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-106,C261,port,63.92833,68.10667,X585,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-107,C302,starboard,85.82,88.515,X630 X638,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-108,C262,port,68.10667,72.285,X586,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-109,C303,starboard,88.515,91.21,X639,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-110,C263,port,72.285,76.46333,X587,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-111,C305,starboard,87.77,91.21,X619,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-112,C264,port,76.46333,80.64167,X588,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-113,C306,starboard,92.21,95.76,X621 X623,,2,0,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-114,C267,port,85.82,88.515,X591 X615,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-115,C307,starboard,92.21,95.76,X641,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-116,C268,port,88.515,91.21,X592,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-117,C313,starboard,103.90667,106.68,X646,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-118,C270,port,87.77,91.21,X618,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-119,C314,starboard,106.68,109.45333,X647,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-120,C271,port,92.21,95.76,X620 X622,,2,0,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-121,C315,starboard,109.45333,112.22667,X648,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-122,C272,port,92.21,95.76,X594,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-123,C319,starboard,136.2,139.45,X652,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-124,C274,port,95.76,97.36,X595,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-125,C320,starboard,139.45,142.7,X653,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-126,C276,port,98.36,101.13333,X597,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-127,C321,starboard,142.7,145.95,X654,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-128,C277,port,101.13333,103.90667,X598,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-130,C278,port,103.90667,106.68,X599,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-132,C279,port,106.68,109.45333,X600,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-134,C280,port,109.45333,112.22667,X601,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-136,C281,port,112.22667,115.0,X602,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-138,C283,port,117.36,121.24,X604,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-140,C284,port,121.24,125.12,X605,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-142,C286,port,136.2,139.45,X607,,1,0,Basin(1) Bed(1) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S29,berth arrangement inferred
-C-144,C287,port,139.45,142.7,X608,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-146,C288,port,142.7,145.95,X609,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
-C-148,C289,port,145.95,149.2,X610,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S29,berth arrangement inferred
+C-1,C129,starboard,15.24,18.45,X405,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-2,C087,port,15.24,18.45,X404,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-3,C130,starboard,15.24,18.45,X406,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-4,C088,port,15.24,18.45,X403,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-5,C131,starboard,15.24,18.45,X407,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-6,C089,port,15.24,18.45,X402,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-7,C132,starboard,15.24,18.45,X408,15.85,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-8,C090,port,15.24,18.45,X401,15.8,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-9,C134,starboard,19.53,22.96,X431,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-10,C092,port,19.53,22.96,X430,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-11,C136,starboard,19.53,22.96,X432,20.8 22.65,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-12,C094,port,19.53,22.96,X429,20.8 22.6,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-14,C095,port,24.0,26.96,X435,24.45 26.25,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-15,C137,starboard,24.0,26.96,X438,24.45 26.3,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-16,C097,port,26.96,30.33,X440,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-17,C139,starboard,26.96,30.33,X441,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-18,C099,port,26.96,30.33,X439,28.1 29.95,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-19,C141,starboard,26.96,30.33,X442,28.1 29.95,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,number uncertain
+C-20,C100,port,31.37,34.25,X443,31.75 33.6,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-21,C142,starboard,31.37,34.25,X446,31.75 33.6,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-22,C102,port,34.25,37.63,X448,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-23,C144,starboard,34.25,37.63,X449,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-24,C104,port,34.25,37.63,X447,35.4 37.25,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-25,C146,starboard,34.25,37.63,X450,35.45 37.25,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-26,C105,port,38.67,41.8,X451,39.05 40.9,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-27,C147,starboard,38.67,41.8,X454,39.1 40.9,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-28,C107,port,41.8,44.08,X456,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-29,C149,starboard,41.8,44.08,X457,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-30,C109,port,41.8,44.08,X455,42.75,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-31,C151,starboard,41.8,44.08,X458,42.75,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-32,C110,port,45.12,47.35,X459,46.4,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-33,C152,starboard,45.12,47.35,X462,46.4,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-34,C112,port,47.35,50.45,X465,,3,0,Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-35,C173,starboard,49.25,52.62,X484 X491,,3,0,Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-36,C114,port,47.35,50.45,X464,48.2 50.05,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-37,C172,starboard,47.35,49.25,X483,48.25,3,0,Basin(1) Bed(2) HingedUpper(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-38,C115,port,51.49,54.2,X466,51.85 53.7,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-39,C174,starboard,49.25,52.62,X491,50.05 51.9,3,0,Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-40,C167,port,54.2,56.66,X488,,1,0,Basin(1) Bed(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-41,C117,port,19.53,22.2,X411,,2,0,Basin(1) Bed(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-42,C168,port,54.2,56.66,X487,55.55,1,0,Basin(1) Bed(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-43,C155,starboard,19.53,22.2,X413,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-44,C169,port,57.73,59.75,X490,,1,0,Basin(1) Bed(1),14b S28 / fittings S30,berth arrangement inferred
+C-45,C158,starboard,26.28,29.744,X473,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-46,C170,port,57.73,59.75,X489,59.2,1,0,Basin(1) Bed(1),14b S28 / fittings S30,berth arrangement inferred
+C-47,C159,starboard,29.744,33.208,X474,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-48,C118,port,19.53,22.2,X410,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
+C-49,C160,starboard,33.208,36.672,X475,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-50,C126,port,23.3,26.28,X422,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-51,C161,starboard,36.672,40.136,X476,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-52,C121,port,26.28,29.744,X423,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-53,C162,starboard,40.136,43.6,X477,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-54,C122,port,29.744,33.208,X424,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-55,C213,starboard,59.75,64.66,X493 X547,60.1 61.95 63.8,0,0,Basin(1) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,sitting room
+C-56,C123,port,33.208,36.672,X425,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-57,C214,starboard,64.66,73.19,X493 X516 X517 X548,66.5 69.25 70.2 72.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-58,C124,port,36.672,40.136,X426,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-59,C220,starboard,75.65,79.3,X520 X521 X549,76.6 78.4,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-60,C125,port,40.136,43.6,X427,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-61,C221,starboard,79.3,82.5,X530 X531 X550,80.25 82.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-62,C175,port,59.75,64.66,X492 X494,61.0 61.95 63.75,0,0,Basin(1) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,sitting room
+C-63,C227,starboard,85.05,88.45,X534 X535 X551,85.7 87.55,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-64,C176,port,64.66,73.19,X492 X495 X514 X515,65.6 66.5 69.25 70.15 72.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-65,C228,starboard,88.45,92.06,X552,89.4 91.2,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-66,C182,port,75.65,79.3,X496 X518 X519,76.55 78.4,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-67,C229,starboard,92.06,95.51,X553 X579 X580,92.95 94.75,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-68,C183,port,79.3,82.5,X497 X528 X529,80.2 82.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-69,C235,starboard,97.98,101.15,X554 X581 X582,98.4 100.25,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-70,C189,port,85.05,88.45,X498 X532 X533,85.7 87.55,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-71,C236,starboard,101.15,104.8,X555,102.1 103.9,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-72,C190,port,88.45,92.06,X499,89.35 91.2,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-73,C237,starboard,104.8,108.04,X538 X539 X556,105.75 107.55,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-74,C076,port,92.06,95.51,X397 X1173 X1174,92.9 94.75,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S30,berth arrangement inferred
+C-75,C243,starboard,110.27,113.93,X542 X543 X557,111.2 113.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-76,C077,port,97.98,101.15,X398 X1175 X1176 X1177,98.4 100.25,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S30,berth arrangement inferred
+C-77,C244,starboard,113.93,117.55,X558,114.9 116.7,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-78,C078,port,101.15,104.8,X399 X1177 X1178,102.05 103.9,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S30,berth arrangement inferred
+C-79,C245,starboard,117.55,120.79,X559,118.55 120.35,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-80,C079,port,104.8,108.04,X400 X536 X537 X1178,105.7 107.55,2,0,Bed(2) Seat(1) Sofa(1) Table(1) Vanity(1),14b S28 / fittings S30,berth arrangement inferred
+C-81,C248,starboard,123.56,126.78,X562,124.0 125.85,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-82,C196,port,110.27,113.93,X500 X540 X541,111.2 113.05,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-83,C249,starboard,126.78,129,X563,127.7,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-84,C197,port,113.93,117.55,X501,114.85 116.7,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-85,C252,starboard,132.72,136.2,X585,133.15 135.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-86,C198,port,117.55,120.79,X502,118.5 120.35,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-87,C253,starboard,136.2,139.54,X564,136.8 138.65,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-88,C201,port,123.56,126.78,X505,124.0 125.85,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-89,C254,starboard,139.54,142.76,X565,140.5 142.3,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-90,C202,port,126.78,129,X506,127.65,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-91,C257,starboard,145.5,148.69,X568,145.95 147.8,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-92,C205,port,132.72,136.2,X546,133.15 135.0,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-93,C258,starboard,148.69,151.92,X569,149.6 151.45,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-94,C206,port,136.2,139.54,X507,136.8 138.65,2,0,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-95,C295,starboard,59.75,63.92833,X633,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-96,C207,port,139.54,142.76,X508,140.45 142.3,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-97,C296,starboard,63.92833,68.10667,X634,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-98,C210,port,145.5,148.69,X511,145.95 147.8,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-99,C297,starboard,68.10667,72.285,X635,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-100,C211,port,148.69,151.92,X512,149.6 151.45,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-101,C298,starboard,72.285,76.46333,X636,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-102,C212,port,151.92,157.8,X513,152.35 154.2 156.9,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-103,C299,starboard,76.46333,80.64167,X637,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-104,C260,port,59.75,63.92833,X586,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-105,C300,starboard,80.64167,84.82,X638,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-106,C261,port,63.92833,68.10667,X587,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-107,C302,starboard,85.82,88.515,X632 X640,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-108,C262,port,68.10667,72.285,X588,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-109,C303,starboard,88.515,91.21,X641,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-110,C263,port,72.285,76.46333,X589,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-111,C305,starboard,87.77,91.21,X621,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-112,C264,port,76.46333,80.64167,X590,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-113,C306,starboard,92.21,95.76,X623 X625,,2,0,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-114,C267,port,85.82,88.515,X593 X617,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-115,C307,starboard,92.21,95.76,X643,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-116,C268,port,88.515,91.21,X594,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-117,C313,starboard,103.90667,106.68,X648,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-118,C270,port,87.77,91.21,X620,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-119,C314,starboard,106.68,109.45333,X649,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-120,C271,port,92.21,95.76,X622 X624,,2,0,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-121,C315,starboard,109.45333,112.22667,X650,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-122,C272,port,92.21,95.76,X596,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-123,C319,starboard,136.2,139.45,X654,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-124,C274,port,95.76,97.36,X597,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-125,C320,starboard,139.45,142.7,X655,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-126,C276,port,98.36,101.13333,X599,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-127,C321,starboard,142.7,145.95,X656,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-128,C277,port,101.13333,103.90667,X600,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-130,C278,port,103.90667,106.68,X601,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-132,C279,port,106.68,109.45333,X602,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-134,C280,port,109.45333,112.22667,X603,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-136,C281,port,112.22667,115.0,X604,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-138,C283,port,117.36,121.24,X606,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-140,C284,port,121.24,125.12,X607,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-142,C286,port,136.2,139.45,X609,,1,0,Basin(1) Bed(1) Desk(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-144,C287,port,139.45,142.7,X610,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-146,C288,port,142.7,145.95,X611,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-148,C289,port,145.95,149.2,X612,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
