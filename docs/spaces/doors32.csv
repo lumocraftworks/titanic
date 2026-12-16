@@ -396,7 +396,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 395,GangwayDogs,D entrance shell door,13.210,55.100,-7.419,,,Unresolved,"Hull closure, not a passenger walk"
 396,ThirdSide,ThirdSide,-4.350,201.140,-4.014,,,Reserved,Nearby plan envelopes C070 require threshold review
 397,ThirdSide,ThirdSide,4.350,201.140,-4.014,,,Reserved,Nearby plan envelopes C070 require threshold review
-398,LampRoom,LampRoom,-7.990,0.000,-2.768,,,Incorrect,Outside the C006 lamp room envelope / Solid wall at door centre
+398,LampRoom,Lamp room,-7.990,0.000,-2.768,X755,C006 C011,Complete,Lamp room racks and two-sided threshold
 399,AfterAccess,AfterAccess,-3.500,199.020,-6.943,,,Reserved,Nearby plan envelopes D057 require threshold review
 400,AfterAccess,AfterAccess,3.500,199.020,-6.943,,,Reserved,Nearby plan envelopes D057 require threshold review
 401,QuarterLeaf,Chief officer,-4.050,29.490,4.774,X690,Boat014 Boat019,Complete,Clear centre line and fitted adjoining space
@@ -665,14 +665,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 664,RoomLeaf,C-76,-8.330,98.620,-4.663,X398,C022 C077,Complete,Clear centre line and fitted adjoining space
 665,RoomLeaf,C-78,-8.330,104.160,-4.685,X399,C022 C078,Complete,Clear centre line and fitted adjoining space
 666,RoomLeaf,C-80,-8.330,107.400,-4.697,X400,C022 C079,Complete,Clear centre line and fitted adjoining space
-667,RoomLeaf,Bath passage 74,-10.705,95.510,-4.669,X1216,C076 C082,Complete,Clear centre line and fitted adjoining space
-668,RoomLeaf,Wardrobe 74,-9.450,95.510,-4.659,X1217,C076 C080,Complete,Clear centre line and fitted adjoining space
-669,RoomLeaf,Bath passage 76,-10.705,97.980,-4.679,X1218,C077 C082,Complete,Clear centre line and fitted adjoining space
-670,RoomLeaf,Wardrobe 76,-9.450,97.980,-4.669,X1219,C077 C081,Complete,Clear centre line and fitted adjoining space
-671,RoomLeaf,Communicating C-78,-10.705,101.150,-4.691,X1220,C077 C078,Complete,Clear centre line and fitted adjoining space
-672,RoomLeaf,Communicating C-80,-10.705,104.800,-4.705,X1221,C078 C079,Complete,Clear centre line and fitted adjoining space
-673,RoomLeaf,Private bath,-11.180,96.275,-4.676,X1222,C082 C083,Complete,Clear centre line and fitted adjoining space
-674,RoomLeaf,Private WC,-11.180,97.510,-4.681,X1223,C082 C084,Complete,Clear centre line and fitted adjoining space
+667,RoomLeaf,Bath passage 74,-10.705,95.510,-4.669,X1217,C076 C082,Complete,Clear centre line and fitted adjoining space
+668,RoomLeaf,Wardrobe 74,-9.450,95.510,-4.659,X1218,C076 C080,Complete,Clear centre line and fitted adjoining space
+669,RoomLeaf,Bath passage 76,-10.705,97.980,-4.679,X1219,C077 C082,Complete,Clear centre line and fitted adjoining space
+670,RoomLeaf,Wardrobe 76,-9.450,97.980,-4.669,X1220,C077 C081,Complete,Clear centre line and fitted adjoining space
+671,RoomLeaf,Communicating C-78,-10.705,101.150,-4.691,X1221,C077 C078,Complete,Clear centre line and fitted adjoining space
+672,RoomLeaf,Communicating C-80,-10.705,104.800,-4.705,X1222,C078 C079,Complete,Clear centre line and fitted adjoining space
+673,RoomLeaf,Private bath,-11.180,96.275,-4.676,X1223,C082 C083,Complete,Clear centre line and fitted adjoining space
+674,RoomLeaf,Private WC,-11.180,97.510,-4.681,X1224,C082 C084,Complete,Clear centre line and fitted adjoining space
 675,ParlourLeaf,B-52,-4.620,66.050,-1.610,X665,B019 B052,Complete,Clear centre line and fitted adjoining space
 676,ParlourLeaf,B-54,-4.620,69.510,-1.647,X666,B050 B052,Complete,Clear centre line and fitted adjoining space
 677,ParlourLeaf,B-56,-4.620,77.880,-1.737,X667,B051 B052,Complete,Clear centre line and fitted adjoining space

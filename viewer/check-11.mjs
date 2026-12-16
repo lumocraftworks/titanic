@@ -38,7 +38,7 @@ for(const side of [-1,1]){
  move(inside,0,4)
  assert.equal(inside.level,'L')
  assert(Math.abs(floor(inside.x,inside.y,'W')-floor(inside.x,inside.y,'L')-2.7432)<1e-6)
- assert(!clear(side*8,.02,'L'))
+ assert(!clear(side*8,.02,'L')===(side>0))
  assert(!clear(side*6,-199.6,'C'))
  height(side*1.85,158.7,'M')
  height(side*11.9,161.9,'C')

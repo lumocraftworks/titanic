@@ -53,7 +53,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  let revision=0
  function set(d,open,eye){
    const group=partners(d)
-   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite'||o.kind==='gym'||o.kind==='officer')&&distance(o,eye.x,eye.z,o.ux,o.us)<.26))return false
+   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite'||o.kind==='gym'||o.kind==='officer'||o.kind==='lamp')&&distance(o,eye.x,eye.z,o.ux,o.us)<.26))return false
    for(const leaf of group){
      leaf.open=open
      moving.add(leaf)
@@ -64,7 +64,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    if(!moving.size)return false
    revision++
    for(const d of moving){
-     if(!d.open&&(d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
+     if(!d.open&&(d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
      const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
      d.angle=d.turn*t*t*(3-2*t)*Math.PI/2
      const c=Math.cos(d.angle),s=Math.sin(d.angle)
@@ -79,7 +79,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    const t=Math.max(0,Math.min(d.w,x*dx+s*ds))
    return Math.hypot(x-t*dx,s-t*ds)
  }
- const rooms={T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
+ const lamp=leaves.filter(d=>d.kind==='lamp')
+ const rooms={L:lamp,W:lamp,T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
  function blocks(x,s,level){
    return rooms[level]?.some(d=>Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
  }
@@ -150,6 +151,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(Math.abs(eye.z-d.s)>3||Math.abs(eye.x-d.x)>3||eye.y<d.z||eye.y>d.z+d.h+.15)continue
      if((d.kind==='room'||d.kind==='press')&&level!=='C')continue
      if((d.kind==='gym'||d.kind==='officer')&&level!=='T')continue
+     if(d.kind==='lamp'&&level!=='L'&&level!=='W')continue
      if(d.kind==='suite'&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
      if(d.kind==='press'&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue

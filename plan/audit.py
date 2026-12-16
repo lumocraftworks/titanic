@@ -19,6 +19,7 @@ def record(ids, scope, source, gap, historic='', model='', capacity='', walk=Tru
 
 record(' '.join('Boat%03d'%i for i in [*range(12,25),*range(26,34),*range(80,95)]),
        'officers’ house','14b S16 S32','partition offsets, swings and furnishings inferred')
+record('C006','lamp room','14b S11 S33','outboard lining and lamp inventory inferred')
 record('Boat040','gym opening and apparatus study','SB90 S16 S18 S31',
        'seven openings vs eight comparative, machinery arrangement inferred',
        '44 × 18 ft comparative','14.18 × 5.16 m envelope')

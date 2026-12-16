@@ -15,6 +15,11 @@ def entrances(q,routes,box,width):
         half=spec['doorWidth']/2
         doorX=spec['doorX']
         gaps=[(-doorX-half,-doorX+half),(doorX-half,doorX+half)]
+        if end=='fore':
+            from detail33 import lamp_room
+            lamp_room(q,routes,box)
+            x,w=q.lamp[-2:]
+            gaps.insert(0,(x-w/2,x+w/2))
         def panel(a,b):
             n=max(1,round((b-a)/2))
             for i in range(n):
@@ -87,4 +92,9 @@ def trim(q,batches,deck):
             if name=='aft':
                 # Side doors off the main entrance remain closed.
                 door(Parts(batches,'ThirdSide',region,(side*4.35,201.14,deck(4.35,201.14,'C')),(0,-side)),.84,2.04)
-    door(Parts(batches,'LampRoom','well',(-7.99,0,deck(-7.99,0,'C')),(-1,0)),.83,2.02)
+    from doors29 import leaves
+    from detail33 import stock
+    x,w=q.lamp[-2:]
+    door(Parts(batches,'LampRoom','well',(x,0,deck(x,0,'C')),(-1,0)),w,2.02)
+    leaves[-1].update(kind='lamp',label='Lamp room')
+    stock(q,batches,deck)

@@ -45,7 +45,7 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'])
 gym=nav['gym']
 add('Boat',62,gym['start'],3.3,8.46,'S','Forward gym compartment',f"!s{gym['service']:.4f}")
 for i,name,k,a,b,l,r in sorted(nav['quarters']):
@@ -66,6 +66,8 @@ for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     spaces[-1].update(id=f'C{i:03}',grade='14b · arrangement inferred')
 add('C',52.62,59.75,6.45,9.38,'R','Starboard Grand return')
 spaces[-1]['id']='C'+str(max(int(o['id'][1:]) for o in spaces[:-1] if o['deck']=='C')+1)
+add('C',-6.46,q['lamp'][0],-14,q['lamp'][2],'S','Crew galley return')
+spaces[-1]['id']='C335'
 for label,a,b,l,r,k in nav['parlours']:
     if 'sitting room' in label:
         o=next(o for o in spaces if o['id']==('B019' if l<0 else 'B020'))

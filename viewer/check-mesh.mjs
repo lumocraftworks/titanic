@@ -24,7 +24,7 @@ function index(o){
 }
 // Survey passable thresholds with leaves fully open. check-29 tests closed stops.
 const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms])
-for(const d of doors.leaves)if(d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer')){
+for(const d of doors.leaves)if(d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer')){
  doors.set(d,true)
 }
 doors.advance(1)
@@ -34,7 +34,7 @@ for(const n of assets){
  scene.updateMatrixWorld(true)
  const group=new Group()
  scene.traverse(o=>{
-   if(o.isMesh&&(!/[.](RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
+   if(o.isMesh&&(!/[.](RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
  })
  doors.sync(group)
  for(const o of group.children)index(o)

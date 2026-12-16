@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -138,7 +138,8 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters):
     full(d,-36.5,-25,'H|Forepeak stores')
     full(d,-25,-9,'S|Anchor chain lockers and handling')
     band(d,-9,-6.46,-14,(-1.8,'P|Seamen’s mess'),(1.8,'S|Crew galley'),(14,'P|Firemen’s mess'))
-    band(d,-6.46,0,-14,(-8.65,'H|Lamp room|a-9'),(-3,'R|Third-class port entrance|!a-6.46'),(3,'S|Crew mess pantry and hatch trunk'),(8.65,'R|Third-class starboard entrance|!a6.46'),(14,'S|Crew washrooms'))
+    one(d,lamp[0],0,-14,lamp[2],f'H|Lamp room|!a{lamp[3]}')
+    band(d,-6.46,0,lamp[2],(-3,'R|Third-class port entrance|!a-6.46'),(3,'S|Crew mess pantry and hatch trunk'),(8.65,'R|Third-class starboard entrance|!a6.46'),(14,'S|Crew washrooms'))
     full(d,0,15.24,'O|Forward well and third-class promenade')
     # Replaced broad cabin reservations are retired. build.py maps retained IDs.
     front,rear=passenger['hallC']

@@ -6,14 +6,14 @@ import {doorSystem} from './doors.js'
 const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(sys.blocks)
-const levels={officer:'T',gym:'T',room:'C',suite:'B'}
+const levels={lamp:'L',officer:'T',gym:'T',room:'C',suite:'B'}
 // The four earlier suites were built with individual furniture in cabins26.py.
 const pilotFurniture=new Set(['C076','C077','C078','C079','C080','C081','C083','C084'])
 const lamp=atlas.spaces.find(o=>o.id==='C006')
 const rows=sys.leaves.map(d=>{
  const level=levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
- const deck=level==='T'?'Boat':level
+ const deck=level==='T'?'Boat':level==='L'?'C':level
  const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(d.family==="LobbyLeaf"?.47:.055)))
  return {d,level,closed,gate}
 })
@@ -32,8 +32,9 @@ for(const {d,level,closed,gate} of rows){
    const [a,b,l,r]=lamp.box
    const overlaps=d.s>=a-.05&&d.s<=b+.05&&d.x-d.w/2<r&&d.x+d.w/2>l
    const wall=nav.obstacles.some(([deck,u,v,X,Y])=>deck==='L'&&u<=d.s&&v>=d.s&&X<=d.x&&Y>=d.x)
-   status=overlaps&&!wall?'Reserved':'Incorrect'
-   basis=[!overlaps&&'Outside the C006 lamp room envelope',wall&&'Solid wall at door centre'].filter(Boolean).join(' / ')||'C006 requires a walk test'
+   const pass=closed&&overlaps&&!wall&&gate?.spaces.includes(lamp.id)&&[-.31,-.12,.12,.31].every(h=>clear(d.x,-h,h<0?'L':'W'))
+   status=pass&&nav.lampShelves?.length?'Complete':'Incorrect'
+   basis=pass?'Lamp room racks and two-sided threshold':'Check aperture, deck transition and C006 bounds'
  }else if(level){
    const through=[-.31,-.155,0,.155,.31].every(h=>clear(d.x+h*d.us,-d.s+h*d.ux,level))
    const rooms=gate?.spaces.map(id=>atlas.spaces.find(o=>o.id===id))||[]
