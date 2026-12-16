@@ -208,8 +208,8 @@ B046,B,Stores hatches and well approach · starboard,O,175.6928,182.88,3.05,13.1
 B047,B,Second-class after entrance,R,175.6928,187.12,-3.05,3.05,0,plan envelope,X031 X798 X799
 B048,B,Poop deck and warping machinery,O,198.96,217.78,-14,14,0,plan envelope,X042 X043 X1092
 B049,B,Stern capstans and rail,O,217.78,229.8,-14,14,0,plan envelope,X032 X1092
-C001,C,Forepeak stores,H,-36.5,-25,-14,14,-2.7432,plan envelope,X206 X291
-C002,C,Chain handling and forepeak return,S,-25,-18.55,-14,14,-2.7432,14b · crew arrangement inferred,X326
+C001,C,Forepeak stores,H,-36.5,-26.8,-14,14,-2.7432,14b · machinery envelope inferred,X206 X291 X1481
+C002,C,Chain handling and forepeak return,S,-26.8,-18.55,-14,14,-2.7432,14b · machinery envelope inferred,X326 X1480 X1481
 C003,C,Seamen’s mess,P,-15.65,-8.55,-9.16,-4.315,-2.7432,14b · crew arrangement inferred,X1049
 C004,C,Crew galley,S,-8.55,-6.46,-10.05,-4.315,-2.7432,14b · crew arrangement inferred,X1050 X1088 X1478
 C005,C,Firemen’s mess,P,-13.55,-6.46,4.315,9.55,-2.7432,14b · crew arrangement inferred,X1051 X1477 X1479
@@ -256,8 +256,8 @@ C070,C,Third-class after entrance,R,198.96,206.75,-4.4,4.4,-2.7432,plan envelope
 C071,C,Third-class general room,P,203.62,206.75,4.4,14,-2.7432,plan envelope,X696
 C072,C,Third-class smoke room aft,P,206.75,214.48,-14,0,-2.7432,plan envelope,X691 X692
 C073,C,Third-class bar,S,201.53,203.62,-14,-8.36,-2.7432,estimate,X697
-C074,C,Third-class general room aft,P,206.75,214.48,0,14,-2.7432,plan envelope,X695 X696
-C075,C,Steam steering and capstan machinery,M,214.48,225,-14,14,-2.7432,plan envelope,X202
+C074,C,Third-class general room aft,P,206.75,214.48,0,14,-2.7432,plan envelope,X695 X696 X1482
+C075,C,Steam steering and capstan machinery,M,214.48,230.5,-14,14,-2.7432,14b · machinery envelope inferred,X202 X1482
 D001,D,Forepeak store,H,-36,-24,-14,14,-5.9436,plan envelope,X206 X207
 D002,D,Firemen’s watch quarters · port,C,-24,-9,-13,0,-5.9436,estimate,X121 X237 X1478
 D003,D,Firemen’s watch quarters · starboard,C,-24,-9,0,13,-5.9436,estimate,X121 X250 X1479
@@ -941,4 +941,4 @@ C368,C,Carpenter’s shop,S,-11.85,-9.42,-2.32,2.32,-2.7432,14b · crew arrangem
 C369,C,Deck hands’ cabin,C,-18.55,-15.65,-8.33,-4.315,-2.7432,14b · crew arrangement inferred,X1471
 C370,C,Greasers’ mess,P,-15.65,-13.55,4.315,9.16,-2.7432,14b · crew arrangement inferred,X1475
 C371,C,Lamp trimmer and storekeeper,C,-18.55,-15.65,4.315,8.33,-2.7432,14b · crew arrangement inferred,X1476
-C372,C,Crew passage around No. 1,R,-18.55,-15.65,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1468 X1473
+C372,C,Crew passage around No. 1,R,-18.55,-15.65,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1468 X1473 X1480

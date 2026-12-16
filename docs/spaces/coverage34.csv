@@ -208,8 +208,8 @@ B046,B,Stores hatches and well approach · starboard,sampled,B,10.8,182.641
 B047,B,Second-class after entrance,sampled,B,1.85,183.076
 B048,B,Poop deck and warping machinery,sampled,P,6.85,199.172
 B049,B,Stern capstans and rail,sampled,P,4.35,222.65
-C001,C,Forepeak stores,unconfirmed,,,
-C002,C,Chain handling and forepeak return,unconfirmed,,,
+C001,C,Forepeak stores,sampled,L,1.28,-27.035
+C002,C,Chain handling and forepeak return,sampled,L,0,-18.748
 C003,C,Seamen’s mess,sampled,L,-4.546,-11.42
 C004,C,Crew galley,sampled,L,-5.1,-8.214
 C005,C,Firemen’s mess,sampled,L,5.1,-8.214
@@ -257,7 +257,7 @@ C071,C,Third-class general room,sampled,C,6.7,206.565
 C072,C,Third-class smoke room aft,sampled,C,-3.51,206.916
 C073,C,Third-class bar,sampled,C,-8.549,202.13
 C074,C,Third-class general room aft,sampled,C,3.51,206.916
-C075,C,Steam steering and capstan machinery,unconfirmed,,,
+C075,C,Steam steering and capstan machinery,sampled,C,0.66,214.729
 D001,D,Forepeak store,unconfirmed,,,
 D002,D,Firemen’s watch quarters · port,sampled,U,-5.1,-10.89
 D003,D,Firemen’s watch quarters · starboard,sampled,U,5.1,-10.89

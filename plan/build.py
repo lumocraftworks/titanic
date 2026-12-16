@@ -402,6 +402,15 @@ for name,lo,hi,x,a,b,w,*_ in nav['stairs']:
     if name=='Crew mess stair':
         links.append(dict(kind='flight',name=name,points=[['D',a,x,lo],['C',b,x,hi]],
                           width=w,grade='model · comparative crew stair inferred'))
+# Keep the original link IDs. The forward division follows the fitted bulkhead.
+for ident,a,b in [('C001',-36.5,-26.8),('C002',-26.8,-18.55),('C075',214.48,230.5)]:
+    o=byid[ident]
+    add('C',a,b,-14,14,o['kind'],o['name'])
+    fit=spaces.pop()
+    o.update(box=fit['box'],strip=fit['strip'],grade='14b · machinery envelope inferred')
+for k,x,s,name,src,dst in nav['endDoors']:
+    links.append(dict(kind='door',name=name,width=.9,grade='model · machinery access inferred',
+                      points=[['C',s,x,k]],spaces=[f'C{src:03}',f'C{dst:03}']))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -15,7 +15,7 @@ def build(q,nav,box,width):
         nav['obstacles'].append(['C',a,b,l,r])
         box('shell','chalk',(l+r)/2,(a+b)/2,z,r-l,b-a,-z)
     wall(-.045,.045,foot,back)
-    wall(-10.35,10.35,back,back+.08)
+    # The machinery entrance and its bulkhead are in ends46.
     wall(-2.55,2.55,foot-.04,foot+.04)
     for j in [-1,1]:
         def span(l,r):return sorted([l*j,r*j])

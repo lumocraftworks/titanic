@@ -208,8 +208,8 @@ B046,B,Stores hatches and well approach · starboard,plan envelope,7.1872,10.07,
 B047,B,Second-class after entrance,plan envelope,11.4272,6.1,X031 X798 X799,,,,unreviewed,S18,,,,individual boundaries and access,,
 B048,B,Poop deck and warping machinery,plan envelope,18.82,28,X042 X043,,,X1092,unreviewed,S18,,,,individual boundaries and access,,
 B049,B,Stern capstans and rail,plan envelope,12.02,28,X032,,,X1092,unreviewed,S18,,,,individual boundaries and access,,
-C001,C,Forepeak stores,plan envelope,11.5,28,,,,X206 X291,unreviewed,S18,,,,individual boundaries and access,,
-C002,C,Chain handling and forepeak return,14b · crew arrangement inferred,6.45,28,,,,X326,unreviewed,S18,,,,individual boundaries and access,,
+C001,C,Forepeak stores,14b · machinery envelope inferred,9.7,28,X1481,,,X206 X291,unreviewed,S18,,,,individual boundaries and access,,
+C002,C,Chain handling and forepeak return,14b · machinery envelope inferred,8.25,28,X1480 X1481,,,X326,unreviewed,S18,,,,individual boundaries and access,,
 C003,C,Seamen’s mess,14b · crew arrangement inferred,7.1,4.845,X1049,,,,unreviewed,S18,,,,individual boundaries and access,,
 C004,C,Crew galley,14b · crew arrangement inferred,2.09,5.735,X1050 X1088 X1478,,,,unreviewed,S18,,,,individual boundaries and access,,
 C005,C,Firemen’s mess,14b · crew arrangement inferred,7.09,5.235,X1051 X1477 X1479,,,,unreviewed,S18,,,,individual boundaries and access,,
@@ -256,8 +256,8 @@ C070,C,Third-class after entrance,plan envelope,7.79,8.8,X005 X006 X007 X008 X69
 C071,C,Third-class general room,plan envelope,3.13,9.6,X696,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
 C072,C,Third-class smoke room aft,plan envelope,7.73,14,X691 X692,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
 C073,C,Third-class bar,estimate,2.09,5.64,X697,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
-C074,C,Third-class general room aft,plan envelope,7.73,14,X695 X696,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
-C075,C,Steam steering and capstan machinery,plan envelope,10.52,28,,,,X202,unreviewed,S18,,,,individual boundaries and access,,
+C074,C,Third-class general room aft,plan envelope,7.73,14,X695 X696 X1482,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
+C075,C,Steam steering and capstan machinery,14b · machinery envelope inferred,16.02,28,X1482,,,X202,unreviewed,S18,,,,individual boundaries and access,,
 D001,D,Forepeak store,plan envelope,12,28,,,,X206 X207,unreviewed,S18,,,,individual boundaries and access,,
 D002,D,Firemen’s watch quarters · port,estimate,15,13,X237 X1478,,,X121,unreviewed,S18,,,,individual boundaries and access,,
 D003,D,Firemen’s watch quarters · starboard,estimate,15,13,X250 X1479,,,X121,unreviewed,S18,,,,individual boundaries and access,,
@@ -941,4 +941,4 @@ C368,C,Carpenter’s shop,14b · crew arrangement inferred,2.43,4.64,X1470,,,,un
 C369,C,Deck hands’ cabin,14b · crew arrangement inferred,2.9,4.015,X1471,,,,unreviewed,S18,,,,individual boundaries and access,,
 C370,C,Greasers’ mess,14b · crew arrangement inferred,2.1,4.845,X1475,,,,unreviewed,S18,,,,individual boundaries and access,,
 C371,C,Lamp trimmer and storekeeper,14b · crew arrangement inferred,2.9,4.015,X1476,,,,unreviewed,S18,,,,individual boundaries and access,,
-C372,C,Crew passage around No. 1,14b · crew arrangement inferred,2.9,4.64,X1468 X1473,,,,unreviewed,S18,,,,individual boundaries and access,,
+C372,C,Crew passage around No. 1,14b · crew arrangement inferred,2.9,4.64,X1468 X1473 X1480,,,,unreviewed,S18,,,,individual boundaries and access,,

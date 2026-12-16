@@ -174,6 +174,10 @@ for(const [code,id,x,s,yaw] of [
  shortcuts.push(code)
 }
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['WINDLASS','C Deck · Windlass engines',0,-19.66,.39,-.29,'L'],
+ ['FOREPEAK','C Deck · Forepeak stores',0,-30.8,2.6,-.36,'L'],
+ ['STEERING','C Deck · Steering engines',4.8,219.74,-1.05,-.26,'C'],
+ ['WARP','C Deck · After capstan gear',-3.1,226.66,-.42,-.28,'C'],
  ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
@@ -478,6 +482,7 @@ export function zone(x,y,level='W'){
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
  if(level==='L'){
+   if(s< -18.55)return s< -26.8?'C Deck · Forepeak stores':'C Deck · Windlass engines'
    const room=nav.crew45.find(([id,,,a,b,l,r])=>![2,7,9].includes(id)&&s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[2]
  }
@@ -500,6 +505,7 @@ export function zone(x,y,level='W'){
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
+ if(level==='C'&&s>q.thirdPublic[1]+.04)return s>222.2?'C Deck · After capstan gear':'C Deck · Steering engines'
  if(level==='C'&&s>198.96){
    if(s>=q.wellStairs.aft.stations[2]||ax>4.4&&s>=q.thirdPublic[0])return x>0?'C Deck · Third-class general room':'C Deck · Third-class smoking room'
    if(ax>4.4)return 'C Deck · Covered well recess'
@@ -744,6 +750,8 @@ export function guidance(pos){
  if(pos.level==='f'&&pos.x<0)return 'Port stairs · from forward face aft for G · from aft face forward for E'
  if(['i','h'].includes(pos.level)&&s<202.38)return 'Walk aft beside No. 6 hatch to the third-class stair'
  if(pos.level==='m'&&s>109.74)return 'Forward to the dining saloon · E Deck stairs near the centre'
+ if(pos.level==='C'&&s>q.thirdPublic[1]+.04)return 'Forward between the engines · door just starboard of centre to the general room'
+ if(pos.level==='C'&&s>211&&x>0)return 'Aft beside the centre partition for steering gear · forward to the well'
  if(pos.level==='C'&&s>198.96){
    if(s>=q.wellStairs.aft.stations[2]||a>4.4&&s>=q.thirdPublic[0])return 'Use the door beside the stairs, 3.5 m from centre · stair down to D or forward to the well'
    if(a>4.4)return 'Inboard doors to the after stairs · forward to the open well'
@@ -850,6 +858,8 @@ export function guidance(pos){
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
  if(pos.level==='U'&&s< -9&&a>2.12)return 'Inboard for the spirals · turn aft at the outer end to climb to the messes'
+ if(pos.level==='L'&&s< -26.8)return 'Aft through the starboard door · keep clear of the hatch cover'
+ if(pos.level==='L'&&s< -15.65)return 'Forward between the engines · starboard for the stores · aft around No. 1 to the well'
  if(pos.level==='L'&&Math.abs(s+7.27)<.8&&a>4.315&&a<8.4)return 'Face forward at the inboard stair for D Deck · crew passage aft to the well'
  if(pos.level==='L'&&label.startsWith('C Deck · '))return 'Crew passage aft to the forward well · keep clear of No. 1 hatch'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'

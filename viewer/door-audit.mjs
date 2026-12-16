@@ -28,6 +28,10 @@ for(const {d,level,closed,gate} of rows){
    basis='Storage only, shelves behind paired panels'
  }else if(d.kind==='shell'||['BoardingDoor','GangwayDogs','B.Gangway'].includes(d.family)){
    basis='Hull closure, not a passenger walk'
+ }else if(d.family==='EndLeaf'){
+   const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x,-d.s+t,level))
+   status=pass?'Partial':'Incorrect'
+   basis=pass?'Machinery threshold clear, fit inferred':'Check machinery entrance'
  }else if(d.family==='CrewLeaf'){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>
     clear(d.x+t*d.us,-d.s+t*d.ux,d.s===0&&t*d.ux<0?'W':'L'))

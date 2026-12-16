@@ -157,3 +157,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Crew passages under the forecastle
 
 [Study 45](sprint45.md) aligns [exhibit 14b, Shelter Deck](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg) with the [comparative D Deck plan](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf). The doors, equipment and incline of the two stair runs to the crew spiral landing remain adjustable.
+
+## C Deck windlass and steering spaces
+
+[Study 46](sprint46.md) registers the two ends of exhibit 14b against the deck fittings. See [The Shipbuilder on the working arrangements](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html) and [Payne on the steering engines and entrances](https://www.encyclopedia-titanica.org/community/attachments/titanics-steering-engines-pdf.41805/#page=1). The side of the after door is disputed.

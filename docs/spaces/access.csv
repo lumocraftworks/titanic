@@ -1802,3 +1802,6 @@ X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D002 C
 X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D002 C004,2,C,-8.24,-5.1,L
 X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D003 C005,1,D,-10.57,5.1,U
 X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D003 C005,2,C,-8.24,5.1,L
+X1480,door,Windlass engines,model · machinery access inferred,0.9,C372 C002,1,C,-18.55,0,L
+X1481,door,Forepeak stores,model · machinery access inferred,0.9,C002 C001,1,C,-26.8,1.28,L
+X1482,door,Steering engines,model · machinery access inferred,0.9,C074 C075,1,C,214.52,0.66,C

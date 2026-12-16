@@ -103,7 +103,7 @@ def build(q,nav,batches,deck,box):
                 walks.append([[hand*LANE,s,'L'],[u+side*hand*1.04,s,'L']])
             if side<0:wall(u,HATCH,0,holes)
             else:wall(u,END,-6.46,holes)
-    cross(END,-8.33,8.33)
+    # The windlass room bulkhead is in ends46.
     cross(HATCH,-9.16,-OUTER)
     cross(HATCH,OUTER,9.16)
     cross(-8.55,-10.05,-AXIS-SPAN/2)

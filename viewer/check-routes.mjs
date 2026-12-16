@@ -418,6 +418,7 @@ roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
 for(const hand of [-1,1])roundTrip([[hand*p.stair_offset,6.3,'W'],
  [hand*nav.crewEntry,6.3,'W'],[hand*nav.crewEntry,4,'W']])
 for(const path of nav.crewWalks)roundTrip(path)
+for(const path of nav.endWalks)roundTrip(path)
 for(const path of cDeckPaths(nav,q))roundTrip(path)
 for(const path of nav.forwardWalks)roundTrip(path)
 for(const path of nav.midWalks){
