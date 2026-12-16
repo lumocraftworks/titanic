@@ -1,4 +1,4 @@
-# Contributing to Titanic 1912
+# Contributing to RMS Titanic
 
 Research, archival transcription, 3D modeling, materials, viewer code, and review are all welcome. Human and AI-assisted contributions follow the same evidence and review requirements.
 

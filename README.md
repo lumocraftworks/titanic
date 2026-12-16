@@ -1,10 +1,10 @@
-# Titanic 1912
+# RMS Titanic
 
-Titanic 1912 is an open-source, full-scale reconstruction of RMS Titanic as she entered service in April 1912. Walk the ship in a browser, sit down to see what a passenger could see, or follow a steward’s route from the kitchen to the dining room.
+This open-source project recreates RMS Titanic at full scale as she entered service in April 1912. Walk the ship in a browser, sit down to see what a passenger could see, or follow a steward’s route from the kitchen to the dining room.
 
-**[Lumo Craftworks LLC](https://lumocraftworks.com/) created Titanic 1912 and offers it as a gift to humanity.** We hope that walking these decks brings you closer to the passengers and crew who sailed aboard Titanic. We invite you to [study the evidence](docs/sources.md), question our choices and [help us improve the reconstruction](#help-reconstruct-the-ship).
+**[Lumo Craftworks LLC](https://lumocraftworks.com/) created this digital reconstruction of RMS Titanic and offers it as a gift to humanity.** We hope that walking these decks brings you closer to the passengers and crew who sailed aboard Titanic. We invite you to [study the evidence](docs/sources.md), question our choices and [help us improve the reconstruction](#help-reconstruct-the-ship).
 
-We thank everyone who contributes research, models and corrections to Titanic 1912.
+We thank everyone who contributes research, models and corrections to the project.
 
 The [public explorer](https://rmstitanic.app/explore/) runs in a WebGL 2 browser.
 
