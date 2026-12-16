@@ -6,6 +6,22 @@ from joinery import door
 from baths33 import bench
 from craft34 import panel
 
+def entrance(batches,deck,name,x,s,axis,width,mirror):
+    # Mirror the hinge across the opening without turning the finished face
+    # inward. Include fixed trim and reverse the reflected polygon winding.
+    local={}
+    d=Parts(local,name,'stern',(x,s,deck(x,s,'C')),axis)
+    door(d,width,2.02)
+    if mirror:
+        leaves[-1].update(ux=-axis[0],us=-axis[1])
+    for key,(pts,faces) in local.items():
+        v,f=batches.setdefault(key,([],[]))
+        base=len(v)
+        for u,y,z in pts:
+            a=((u-x)*axis[0]+(-y-s)*axis[1])*2 if mirror else 0
+            v.append((u-a*axis[0],y+a*axis[1],z))
+        for face in faces:f.append(tuple(base+i for i in (face[::-1] if mirror else face)))
+
 def build(q,nav,box,width):
     z=q.levels['C']
     s,top,foot,end=q.wellStairs['aft']['stations']
@@ -51,12 +67,22 @@ def fit(q,nav,batches,deck):
         return part('Third.'+name,x,s,axis)
     for hand in [-1,1]:
         for j in [-1,1]:
-            d=part('ThirdSide',hand*4.4,sideDoor+j*.405,(0,-j))
-            door(d,.786,2.04)
+            entrance(batches,deck,'ThirdSide',hand*4.4,sideDoor+j*.405,(0,hand),.786,j==hand)
             leaves[-1].update(kind='public',label='Covered recess',turn=-hand*j,level='C')
         d=part('ThirdRear',hand*gate,foot,(-hand,0))
         door(d,.888,2.04)
         leaves[-1].update(kind='public',label='General room' if hand>0 else 'Smoking room',turn=hand,level='C')
+        # The dotted well break is open. Frame the recess up to the solid
+        # general/smoking room wall without closing the stair approach.
+        for u in (199.26,200.95,202.64,partition-.1):
+            d=part('Third.RecessBeam',hand*7.32,u)
+            d.box('chalk',0,0,2.51,5.77,.115,.14,True)
+            for j in (-1,1):
+                d.girder('chalk',(j*2.79,0,2.12),(j*2.39,0,2.52),.09,.10,True)
+        d=part('Third.RecessLining',hand*7.34,partition-.072)
+        d.box('iron',0,0,0,5.74,.045,.14,True)
+        for j in range(5):
+            d.box('chalk',(j-2)*1.27,0,0,.105,.056,2.59,True)
         # Exposed frame knees and overhead beams, clear of the entries.
         for i in range(6):
             s=204.26+i*1.8

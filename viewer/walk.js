@@ -231,6 +231,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['AFTERD','D Deck · After compartment doors',1.98,202.92,0,-.21,'V'],
  ['ENTRY35','Boat Deck · Forward Grand doors',9.36,58.23,-Math.PI/2,-.2,'T'],
  ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],
+ ['AFTRECESS','C Deck · Aft well entrance',4.86348258306386,194.34494996555648,2.860186403589788,-.16017187499999985,'C'],
  ['GENERAL','Third class · general room',3.56,208.07,1.94,-.18,'C'],
  ['PIANO','Third class · upright piano',6.8,206.77,.14,-.27,'C'],
  ['SMOKE3','Third class · smoking room',-3.58,208.06,-2.61,-.19,'C'],
@@ -774,6 +775,7 @@ export function guidance(pos){
  if(pos.level==='f'&&pos.x<0)return 'Port stairs · from forward face aft for G · from aft face forward for E'
  if(['i','h'].includes(pos.level)&&s<202.38)return 'Walk aft beside No. 6 hatch to the third-class stair'
  if(pos.level==='m'&&s>109.74)return 'Forward to the dining saloon · E Deck stairs near the centre'
+ if(pos.level==='C'&&s>=190&&s<=198.96)return 'Aft beside No. 6 hatch for third class · outside stairs to the poop deck'
  if(pos.level==='C'&&s>q.thirdPublic[1]+.04)return 'Forward between the engines · door just starboard of centre to the general room'
  if(pos.level==='C'&&s>211&&x>0)return 'Aft beside the centre partition for steering gear · forward to the well'
  if(pos.level==='C'&&s>198.96){

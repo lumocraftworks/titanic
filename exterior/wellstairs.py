@@ -83,6 +83,13 @@ def trim(q,batches,deck):
         direction=1 if name=='aft' else -1
         for side in [-1,1]:
             x=side*spec['doorX']
+            if name=='aft':
+                # The leaves were previously parked against the side walls.
+                from doors29 import leaves
+                from third34 import entrance
+                entrance(batches,deck,'ThirdFront',x,s,(1,0),w-.04,side<0)
+                leaves[-1].update(kind='public',level='C',label='Third-class after entrance',turn=side)
+                continue
             d=Parts(batches,'Entrance',region,(x,s,deck(x,s,'C')),(direction,0))
             for j in [-1,1]:
                 d.box('chalk',j*(w/2+.012),0,0,.072,.184,2.1,True)
