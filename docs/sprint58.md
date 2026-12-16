@@ -45,7 +45,18 @@ are clearance estimates. The 108 berths, four thresholds and watch access
 from the forward well remain.
 
 Run Node on viewer/check-58.mjs for the flare, casting, 560 scuttle vertices
-and 24,120 interior vertices. Checks 46 and 47 cover both directions to the
+and 40,434 interior vertices. Checks 46 and 47 cover both directions to the
 well, washrooms and machinery, including access to every rack. Run check-form,
 check-skin, check-56 and check-outfit for displacement, markings, lower panels
 and bow hardware. The submerged controls were unchanged.
+
+## Integrated inspection
+
+A closer browser view showed the C Deck slab and stepped lining cutting
+through the shell by about 10 mm. Allow up to 100 mm additional clearance
+forward of station −21, reaching the full allowance at −26. This is a model
+fit. The revised check includes the forepeak and C Deck lining. Raking views
+still show a few fine specks beside the name. At the nearest checked points
+the lining is inboard, so no further change to hull width is supported.
+
+![Hawse and revised forward shell](views/review61/view58.jpg)

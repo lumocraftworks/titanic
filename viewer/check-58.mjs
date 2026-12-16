@@ -62,7 +62,7 @@ for(const parent of [scene,group]){
      const v=m.geometry.attributes.position
      for(let i=0;i<v.count;i++){
        const p=new Vector3().fromBufferAttribute(v,i).applyMatrix4(m.matrixWorld)
-       if(p.z> -15||p.z< -27||p.y> -1.8||p.y< -5.3||Math.abs(p.x)<3.7)continue
+       if(p.z> -15||p.z< -33.2||p.y> -.35||p.y< -5.3||Math.abs(p.x)<2.4)continue
        const s=Math.sign(p.x)
        assert(s*p.x<=s*x(p.z,p.y,s)+.002,[o.userData.name,...p.toArray()].join(' '))
        fittings++
@@ -71,4 +71,4 @@ for(const parent of [scene,group]){
  }
 }
 assert(fittings>1000)
-console.log(fittings,'watch space and interior vertices checked inside bow')
+console.log(fittings,'watch space, forepeak and interior vertices checked inside bow')

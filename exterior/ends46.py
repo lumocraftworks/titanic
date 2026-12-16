@@ -72,6 +72,9 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
             else:
                 t=min(b,a+.5)
                 w=min(width(a),width(t))-.63
+                # Leave room for the forward plating flare at the underside
+                # of the C slab and the projecting corner of each return.
+                if k=='L':w-=.10*min(1,max(0,(-a-21)/5))
             nav['areas'].append([k,a,t,-w+.29,w-.29])
             # An odd count keeps the centreline off longitudinal mesh seams.
             n=2*int(w/3)+1

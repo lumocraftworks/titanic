@@ -48,3 +48,7 @@ check. Run `node viewer/check-16.mjs` to verify zero repeated calls on
 the monitored frame bounds and a new test after moving. Also run
 `node viewer/check-17.mjs` and `node viewer/check-skin.mjs`. This measures
 work avoided, without claiming a particular frame rate or download speed.
+
+The integrated index includes the counter and hull-marking studies with Sprint 56. The links for 58, 59 and 60 open Hawse, BERTH59 and HALL respectively.
+
+![Research archive filtered to third-class cabins](views/review61/research61.jpg)

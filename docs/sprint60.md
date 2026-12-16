@@ -55,3 +55,5 @@ blocked K boundary and both directions from HALL at 1×, 3× and 6×.
 Run `node viewer/check-48.mjs`, `node viewer/check-51.mjs` and
 `node viewer/check-routes.mjs` for the adjoining walks, ladders and
 support, body and headroom checks.
+
+![Service lane between the Hall beds](views/review61/view60.jpg)

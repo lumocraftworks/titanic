@@ -56,3 +56,7 @@ overlapping rooms. Testing elevation as well as plan position resolved this.
 `node viewer/check-36.mjs` passed 319 shut-door and targeting checks and
 2,334 traversals at 1×, 3× and 6×. This checks existing route endpoints,
 not every standing position beside a berth.
+
+Use **BERTH59** to start inside the four-berth example. The 24 mirrors are excluded from the ship’s window inventory.
+
+![Four-berth G Deck cabin](views/review61/view59.jpg)
