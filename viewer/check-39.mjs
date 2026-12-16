@@ -52,3 +52,12 @@ for(const side of [-1,1]){
  assert(!clear(side*11.09,-143,'i'))
 }
 console.log(count,'walks from E through independently operated G doors, four atlas routes and both casing boundaries passed')
+
+// A clear walking line cannot detect duplicated equipment along the walls.
+const equipment=nav.obstacles.filter(([k,a,b,l,r])=>k==='i'&&a>120&&b<141&&
+  Math.abs((l+r)/2)>12.5&&r-l>.3&&b-a>.4)
+assert.equal(equipment.length,10,'Three stock racks, four oil vessels and three benches')
+for(const [i,[,a,b,l,r]] of equipment.entries()){
+ for(const [,c,d,u,v] of equipment.slice(i+1))
+   assert(Math.min(b,d)<=Math.max(a,c)||Math.min(r,v)<=Math.max(l,u),'Overlapping workshop or store equipment')
+}

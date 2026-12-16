@@ -95,6 +95,10 @@ def engineers(ctx,hand):
                 for x in (-.3,.3):d.box('iron',x,y,0,.064,.064,.81,True)
                 d.box('iron',0,y,.21,.66,.055,.072,True)
             d.box('iron',.31,0,.88,.05,3.2,.12,True)
+            # Retain the earlier vise study on each new top.
+            d.rod('iron',(-.16,.43,.884),(-.16,.43,.964),.119,True,16)
+            for x in [-.3,-.12]:d.box('iron',x,.43,.956,.055,.16,.122,True)
+            d.rod('buff',(-.35,.43,.984),(-.07,.43,.984),.022,True)
             # Keep all joinery inside the bench footprint.
             d.box('deck',0,0,.28,.61,2.94,.048,True)
             for y in [-.73,.73]:

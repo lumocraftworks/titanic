@@ -85,20 +85,4 @@ def equipment(ctx):
                     t.box('buff',sign*.35,0,z+.29,.046,.19,.037,True)
             for dx in [-.44,.44]:
                 for dy in [-.7,.7]:t.rod('iron',(dx,dy,0),(dx,dy,1.93),.029,True)
-        for s in [132.1,133.63,137.57,139.09]:
-            t=part('Workshop',12.98,s,'i')
-            nav['obstacles'].append(['i',s-.73,s+.73,*sorted([hand*12.55,hand*13.38])])
-            if hand<0:
-                # Oil tanks along the outboard side in the comparative section.
-                t.rod('iron',(0,0,.12),(0,0,1.59),.358,True,24)
-                for h in [.14,.86,1.54]:t.rod('port',(0,0,h),(0,0,h+.058),.372,True,24)
-                t.pipe('iron',[(0,0,1.59),(0,0,1.88),(.25,0,1.88)],.045,True)
-                t.box('iron',0,0,0,.75,.82,.13,True)
-            else:
-                t.box('deck',0,0,.84,.76,1.45,.079,True)
-                t.box('port',0,0,.18,.69,1.39,.047,True)
-                for dx in [-.297,.297]:
-                    for dy in [-.62,.62]:t.box('iron',dx,dy,0,.055,.055,.84,True)
-                t.rod('iron',(-.16,.43,.92),(-.16,.43,1),.119,True,16)
-                for dx in [-.3,-.12]:t.box('iron',dx,.43,.992,.055,.16,.122,True)
-                t.rod('buff',(-.35,.43,1.02),(-.07,.43,1.02),.022,True)
+        # G Deck workshop and oil fittings are laid out by stores39.engineers.
