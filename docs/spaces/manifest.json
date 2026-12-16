@@ -13065,7 +13065,10 @@
     ]
    ],
    "access": [
-    "X1045"
+    "X1045",
+    "X1394",
+    "X1395",
+    "X1396"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -13121,7 +13124,10 @@
    ],
    "access": [
     "X1013",
-    "X1046"
+    "X1046",
+    "X1397",
+    "X1398",
+    "X1399"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -79200,17 +79206,18 @@
   },
   {
    "id": "X1045",
-   "kind": "door",
-   "name": "After first-class rooms · port",
+   "kind": "open edge",
+   "name": "After cabin passage · port",
    "points": [
     [
      "B",
-     132.6,
-     -7.35
+     129.84,
+     -7.35,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "width": 1.2,
    "spaces": [
     "B030",
     "B032"
@@ -79219,17 +79226,18 @@
   },
   {
    "id": "X1046",
-   "kind": "door",
-   "name": "After first-class rooms · starboard",
+   "kind": "open edge",
+   "name": "After cabin passage · starboard",
    "points": [
     [
      "B",
-     132.6,
-     7.35
+     129.84,
+     7.35,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "width": 1.2,
    "spaces": [
     "B031",
     "B032"
@@ -85756,6 +85764,114 @@
    "spaces": [
     "B023",
     "B025"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-94",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     130.2,
+     -8.66,
+     "B"
+    ]
+   ],
+   "id": "X1394",
+   "spaces": [
+    "B030"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-96",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     132.6,
+     -8.66,
+     "B"
+    ]
+   ],
+   "id": "X1395",
+   "spaces": [
+    "B030"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-98",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     133.8,
+     -8.005,
+     "B"
+    ]
+   ],
+   "id": "X1396",
+   "spaces": [
+    "B030"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-93",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     130.2,
+     8.66,
+     "B"
+    ]
+   ],
+   "id": "X1397",
+   "spaces": [
+    "B031"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-95",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     132.6,
+     8.66,
+     "B"
+    ]
+   ],
+   "id": "X1398",
+   "spaces": [
+    "B031"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-97",
+   "width": 0.824,
+   "grade": "model · B Deck exhibit 14b · fit inferred",
+   "points": [
+    [
+     "B",
+     133.8,
+     8.005,
+     "B"
+    ]
+   ],
+   "id": "X1399",
+   "spaces": [
+    "B031"
    ]
   }
  ]

@@ -122,7 +122,9 @@ def halls(q,routes,area,solid,box,face):
             if level in ['T','B','A']:
                 # Side entrance. Forward B connects to the existing boarding lobby.
                 door=58.23 if fore else 132
-                if level=='B' and not fore:door=None
+                if level=='B' and not fore:
+                    from after43 import JUNCTION
+                    door=JUNCTION
                 for sign in [-1,1]:
                     x=sign*width
                     limit=134.1 if not fore and level=='A' else end
@@ -130,12 +132,13 @@ def halls(q,routes,area,solid,box,face):
                         solid(level,limit,end,sign*q.smokeBase-.05,sign*q.smokeBase+.05,h)
                         solid(level,limit-.07,limit,*sorted([sign*q.smokeBase,x]),h)
                     side_start=53.46 if fore and level=='B' else start
-                    for u,v in ([(side_start,door-.84),(door+.84,limit)] if door else [(start,limit)]):
+                    half=.60 if level=='B' and not fore else .84
+                    for u,v in [(side_start,door-half),(door+half,limit)]:
                         solid(level,u,v,x-.064,x+.064,h)
                     if door:
-                        box('shell','chalk',x,door,z+2.17,.135,1.68,h-2.17)
+                        box('shell','chalk',x,door,z+2.17,.135,2*half,h-2.17)
                         for k in [-1,1]:
-                            box('shell','deck',x,door+k*.823,z,.203,.085,2.17)
+                            box('shell','deck',x,door+k*(half-.017),z,.203,.085,2.17)
                 # Return the side walls across both blocked boundaries. At the
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:

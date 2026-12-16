@@ -188,9 +188,9 @@ B026,B,"Inner cabins, baths and service core",estimate,23.16,6.6,X1043 X1325 X13
 B027,B,Third uptake and pantry,estimate,11.8,6.6,,,,X1044,unreviewed,S18,,,,individual boundaries and access,,
 B028,B,Stewards’ through stair,estimate,2.56,6.6,X090 X091 X1379 X1388,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
 B029,B,Engine casing,estimate,11.64,6.6,,,,X185 X186,unreviewed,S18,,,,individual boundaries and access,,
-B030,B,After first-class rooms · port,estimate,7.2,6.25,,,,X1045,unreviewed,S18,,,,individual boundaries and access,,
-B031,B,After first-class rooms · starboard,estimate,7.2,6.25,,X1013,,X1046,unreviewed,S18,,,,individual boundaries and access,,
-B032,B,After Grand and restaurant reception,plan envelope,7.2,14.7,X065 X066 X067 X068 X069 X356 X1224 X1225,,,X1045 X1046,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
+B030,B,After first-class rooms · port,estimate,7.2,6.25,X1045 X1394 X1395 X1396,,,,unreviewed,S18,,,,individual boundaries and access,,
+B031,B,After first-class rooms · starboard,estimate,7.2,6.25,X1046 X1397 X1398 X1399,X1013,,,unreviewed,S18,,,,individual boundaries and access,,
+B032,B,After Grand and restaurant reception,plan envelope,7.2,14.7,X065 X066 X067 X068 X069 X356 X1045 X1046 X1224 X1225,,,,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
 B033,B,Restaurant kitchen,estimate,6.8,10,X373 X374,,,,unreviewed,S18,,,,individual boundaries and access,,
 B034,B,Restaurant pantry port,estimate,3.35,2.78,X688 X914,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
 B035,B,Restaurant service casing,plan envelope,3.35,2.44,,,,,unreviewed,S18,,,,individual boundaries and access,,

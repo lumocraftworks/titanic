@@ -188,8 +188,8 @@ B026,B,"Inner cabins, baths and service core",S,79.84,103,-3.3,3.3,0,estimate,X1
 B027,B,Third uptake and pantry,S,103,114.8,-3.3,3.3,0,estimate,X1044
 B028,B,Stewards’ through stair,S,114.8,117.36,-3.3,3.3,0,estimate,X090 X091 X1379 X1388
 B029,B,Engine casing,S,117.36,129,-3.3,3.3,0,estimate,X185 X186
-B030,B,After first-class rooms · port,C,129,136.2,-13.6,-7.35,0,estimate,X1045
-B031,B,After first-class rooms · starboard,C,129,136.2,7.35,13.6,0,estimate,X1013 X1046
+B030,B,After first-class rooms · port,C,129,136.2,-13.6,-7.35,0,estimate,X1045 X1394 X1395 X1396
+B031,B,After first-class rooms · starboard,C,129,136.2,7.35,13.6,0,estimate,X1013 X1046 X1397 X1398 X1399
 B032,B,After Grand and restaurant reception,R,129,136.2,-7.35,7.35,0,plan envelope,X065 X066 X067 X068 X069 X356 X1045 X1046 X1224 X1225
 B033,B,Restaurant kitchen,S,136.2,143,-14,-4,0,estimate,X373 X374
 B034,B,Restaurant pantry port,S,136.2,139.55,-4,-1.22,0,estimate,X688 X914

@@ -8,8 +8,8 @@ const sys=doorSystem(nav.leaves,[],nav.obstacles)
 const leaves=sys.leaves.filter(d=>d.family==='MidLeaf')
 const gates=leaves.filter(d=>d.label.includes('baize'))
 assert.equal(gates.length,4)
-assert.equal(leaves.length,56)
-assert.equal(nav.midRooms.length,52)
+assert.equal(leaves.length,62)
+assert.equal(nav.midRooms.length,58)
 for(const [name] of nav.midRooms){
  const code=forwardCode(name)
  assert.equal(shortcuts.filter(k=>k===code).length,1,code)
@@ -18,7 +18,7 @@ for(const [name] of nav.midRooms){
  assert.equal(forwardRoom(x,-y)?.[0],name)
  assert(clear(x,y,level),name)
 }
-for(let i=57;i<=102;i++)if(i<93||i>98)assert(nav.midRooms.some(([n])=>n==='B-'+i))
+for(let i=57;i<=102;i++)assert(nav.midRooms.some(([n])=>n==='B-'+i))
 for(const d of leaves){
  const close=nav.midFit.filter(([,type,x,s,w,h])=>Math.abs(x-d.hx)<d.w+w/2+.04&&Math.abs(s-d.hs)<d.w+h/2+.04)
  for(let i=0;i<=20;i++){

@@ -323,7 +323,7 @@ for link in junctions:
     link.update(width=1.32,grade=basis)
     links.append(link)
 for leaf in nav['leaves']:
-    if leaf['family']!='MidLeaf':continue
+    if leaf['family']!='MidLeaf' or leaf.get('study')==43:continue
     name=leaf['label']
     record=dict(kind='door',name=name,width=leaf['w'],grade=basis,
                 points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']])
@@ -345,6 +345,16 @@ for title,s,x,width in nav['midOpenings']:
         links[slot-1]=record
     else:links.append(record)
 assert not slots
+# Keep the IDs of the longitudinal passage and the original cabin entrances.
+for side,key in [(-1,1045),(1,1046)]:
+    v=links[key-1]
+    assert v['spaces'][0]==('B030' if side<0 else 'B031')
+    v.update(kind='open edge',points=[['B',129.84,side*7.35,'B']],width=1.2,
+             grade=basis,name='After cabin passage · '+('port' if side<0 else 'starboard'))
+for d in nav['leaves']:
+    if d.get('study')==43:
+        links.append(dict(kind='door',name=d['label'],width=d['w'],grade=basis,
+                          points=[['B',round(d['s'],4),round(d['x'],4),'B']]))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -112,7 +112,7 @@ def joinery(batches,deck,register,q):
             if q.privateB[0]<s<q.privateB[2]:continue
             if all(abs(s-u)>.95 for u in service):
                 frame(part('B.Window',13.45,s,'B',.96),w,.895)
-                if 26.08+w/2<s<53.46-w/2 or 79.84+w/2<s<129-w/2:
+                if 26.08+w/2<s<53.46-w/2 or 79.84+w/2<s<136.2-w/2:
                     # Place the pane just inside the 13.31 m lining, in its own streaming zone.
                     x=13.32 if s>79.84 else 13.356
                     d=Parts(batches,'InnerLight',zone(s),(side*x,s,deck(x,s,'B')+.96),(0,-side))

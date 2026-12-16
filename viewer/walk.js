@@ -220,6 +220,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
  ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
  ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
+ ['BAFT','B Deck · aft cabin branches',3.96,129.84,Math.PI/2,-.15,'B'],
  ['BPORT','B Deck · port to after Grand Staircase',-3.96,62.74,Math.PI,-.13,'B'],
  ['BSTBD','B Deck · starboard to forward Grand Staircase',3.96,130.58,0,-.13,'B'],
  ['BMID','B Deck · cabin cross passage',-3.96,88.4,Math.PI/2,-.17,'B'],
@@ -404,6 +405,7 @@ export function zone(x,y,level='W'){
    const forward=forwardRoom(x,s)
    if(forward)return 'B Deck · '+forward[0]+' · inferred'
    if(s>18.12&&s<48&&(ax<9.53||s>26.08))return 'B Deck · forward passage'
+   if(s>=129&&s<136.2&&ax>=7.35)return 'B Deck · after cabin passage'
    if(s>=79.84&&s<129&&ax>=2.45)return 'B Deck · '+(x<0?'port':'starboard')+' accommodation passage'
    if(s>=79.84&&s<114.8)return 'B Deck · cross passage'
    const room=nav.parlours.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
@@ -747,6 +749,7 @@ export function guidance(pos){
  if(label.includes('restaurant kitchen'))return 'Starboard into the pantry · aft to the restaurant return'
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'
+ if(pos.level==='B'&&s>=129&&s<136.2&&a>=7.35)return 'Follow the short passage forward and turn inboard to the after Grand'
  if(pos.level==='B'&&s>=79.84&&s<129&&label.endsWith(' · inferred'))
    return 'Return to the passage · forward and after Grand Staircases at opposite ends'
  if(pos.level==='B'&&s>=79.84&&s<129&&a>=4.62)return 'Go inboard for the passage between the two Grand Staircases'

@@ -149,5 +149,9 @@ def build(q,nav,box,batches,deck):
             item(name,'Bed',6.07,b-.55,1.97,.81)
             if i>=3:item(name,'Bed',6.07,m+1.11,1.97,.81)
             else:item(name,'Basin',6.91,m+1.08,.57,.72,-side)
+        from after43 import branches
+        first=len(leaves)
+        branches(side,nav,box,batches,deck,wall,room,item)
+        for d in leaves[first:]:d['study']=43
     from fit28 import loose
     loose(nav,batches,deck,fit,'B')
