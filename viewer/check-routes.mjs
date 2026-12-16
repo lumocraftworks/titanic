@@ -419,6 +419,8 @@ roundTrip([[-1.365,121,'ER'],[-1.365,127,'EP'],[1.45,127,'EP'],[1.45,137.5,'EP']
 // the port gallery past the crew crossing and both ways to the palm court.
 const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
 const {galleryX:g,aftX:port,smokeDoor:door,readingDoor:read}=q.publicA
+publicWalk([[-11.9,62.5],[-5.51,62.5]])
+publicWalk([[11.9,62.5],[g,62.5]])
 publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
             [-door,132],[-door,150.62],[-5.6,150.62],[-5.6,165.08]])
 // Climb from B, change sides through the lounge and descend to B by the

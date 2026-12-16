@@ -41,14 +41,48 @@ def paired_door(d,w,h,mirror,light=False):
             v.append((X-a*ux,Y+a*us,Z))
         for face in faces:f.append(tuple(base+i for i in face[::-1]))
 
+def glazed_leaf(d,w,h):
+    """One aperture, one pane. Local y is normal to the two door faces."""
+    z=h-.43
+    half=.20
+    for a,b in [(.015,z-half),(z+half,h+.015)]:
+        d.box('deck',0,.035,a,w,.065,b-a)
+    for sign in (-1,1):
+        d.box('deck',sign*(w/2+half)/2,.035,z-half,w/2-half,.065,2*half)
+
+    n=32
+    angles=[(cos(i*2*pi/n),sin(i*2*pi/n)) for i in range(n)]
+    def surround(material,profile):
+        # Closed section swept round the light. The outer timber loop
+        # follows the square cutout and meets the four straight rails.
+        pts=[]
+        faces=[]
+        for j,(radius,y) in enumerate(profile):
+            for i,(u,v) in enumerate(angles):
+                r=radius or half/max(abs(u),abs(v))
+                pts.append((r*u,y,z+r*v))
+                a=j*n
+                b=((j+1)%len(profile))*n
+                k=(i+1)%n
+                faces.append((a+i,b+i,b+k,a+k))
+        d.add(material,pts,faces)
+    surround('deck',[(.151,.0025),(None,.0025),(None,.0675),(.151,.0675)])
+    surround('iron',[(.137,-.021),(.165,-.021),(.176,-.011),(.176,.0025),
+                      (.151,.0025),(.151,.0675),(.176,.0675),(.176,.081),
+                      (.165,.091),(.137,.091)])
+    d.add('pane',[(.137*u,.035,z+.137*v) for u,v in angles],[tuple(range(n))])
+
 def door(d,w,h,light=False,*,reverse=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=reverse)
-        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf'):
-            from doors29 import leaves
+        from doors29 import leaves
+        leaves[-1]["roundLight"]=light
+        if d.name in ('A.Door','SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf'):
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
+            if d.name=='A.Door':
+                leaf.update(kind='public',level='A',label='Starboard gallery' if d.origin.x>0 else 'Port service recess')
             if d.name.startswith('Gym'):leaf.update(kind='gym',label='Gymnasium' if d.name=='GymEntry' else 'Forward gym compartment')
             leaf['turn']*=-1
             # The room side now needs a grip as well as the gallery face.
@@ -56,7 +90,8 @@ def door(d,w,h,light=False,*,reverse=False):
             d.rod('iron',(w*.35,0,1),(w*.35,-.085,1),.024,True)
             d.rod('iron',(w*.35,-.085,1),(w*.35-.13,-.085,1),.019,True)
     fixed=Parts(d.batches,'FixedJamb.'+d.name,d.section,d.origin,d.axis[:2])
-    d.box('deck',0,.035,.015,w,.065,h)
+    if light:glazed_leaf(d,w,h)
+    else:d.box('deck',0,.035,.015,w,.065,h)
     fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
     for j in [-1,1]:
         if d.name not in ('ThirdSide','GrandEntry','LobbyLeaf','ChartLocker') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
@@ -82,20 +117,15 @@ def door(d,w,h,light=False,*,reverse=False):
             trim.rod('iron',(sign*(w*.5-.117),.08,z),(sign*(w*.5-.117),.092,z),.008,True,6)
     trim.box('iron',w*.35,.081,.829,.079,.02,.251,True)
     trim.rod('port',(w*.35,.094,.912),(w*.35,.11,.912),.016,True)
-    if d.name in ('GrandEntry','LobbyLeaf'):
+    if light or d.name in ('GrandEntry','LobbyLeaf'):
         # Both sides are exposed to visitors. Give the reverse face its
-        # own mouldings and escutcheon, including the inner light rim.
+        # own mouldings and escutcheon.
         for j in [-1,1]:
             d.box('deck',j*(w/2-.052),-.012,.067,.066,.033,h-.13,True)
         for z in [.066,.75,h-.118]:
             d.box('deck',0,-.012,z,w-.09,.04,.058,True)
-        d.rod('iron',(0,-.021,h-.43),(0,.005,h-.43),.176,n=24)
-        d.rod('glass',(0,-.029,h-.43),(0,-.021,h-.43),.137,n=24)
         trim.box('port',0,-.006,.165,w-.179,.014,.117,True)
         trim.rod('port',(w*.35,-.011,.912),(w*.35,-.028,.912),.016,True)
-    if light:
-        d.rod('iron',(0,.067,h-.43),(0,.097,h-.43),.176,n=16)
-        d.rod('glass',(0,.097,h-.43),(0,.105,h-.43),.137,n=16)
 
 def joinery(batches,deck,register,q):
     # Grouped elevation positions in metres aft of the foredeck break.

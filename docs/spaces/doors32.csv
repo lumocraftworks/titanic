@@ -65,11 +65,11 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 64,GymEntry,Gymnasium,8.460,66.900,4.001,X778,Boat040 Boat041,Complete,Clear centre line and fitted adjoining space
 65,GymService,Forward gym compartment,8.460,65.076,4.020,X903,Boat078 Boat041,Complete,Clear centre line and fitted adjoining space
 66,B.Gangway,B.Gangway,13.450,134.800,-1.962,,,Unresolved,"Hull closure, not a passenger walk"
-67,A.Door,A.Door,6.800,62.500,1.181,,,Reserved,Nearby plan envelopes A007 A035 require threshold review
+67,A.Door,Starboard gallery,6.800,62.500,1.181,X258,A007 A035,Partial,"Clear centre line, passage or furnishing unconfirmed"
 68,B.FrontDoor,Forward B Deck entrance,3.710,18.120,-0.570,X259,B002 B005,Partial,"Clear passage between foredeck and lift hall, door swing inferred"
 69,OfficersDoor,Chief officer,-6.950,27.550,4.812,X242,Boat010 Boat014,Complete,Clear centre line and fitted adjoining space
 70,OfficersDoor,Port exit,-6.950,42.691,4.441,X243,Boat010 Boat080,Partial,"Clear centre line, passage or furnishing unconfirmed"
-71,A.Door,A.Door,-6.800,62.500,1.181,,,Reserved,Nearby plan envelopes A006 A034 require threshold review
+71,A.Door,Port service recess,-6.800,62.500,1.181,X245,A006 A034,Partial,"Clear centre line, passage or furnishing unconfirmed"
 72,B.FrontDoor,Forward B Deck entrance,-3.710,18.120,-0.570,X246,B002 B005,Partial,"Clear passage between foredeck and lift hall, door swing inferred"
 73,BoardingDoor,BoardingDoor,-13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 74,BoardingDoor,BoardingDoor,-13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
