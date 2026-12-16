@@ -13,7 +13,7 @@ def rooms(q,solid,box):
     solid('T',a,b,*sorted([-.61*hand,-.04*hand]),2.87)
     # Chart table, shallow locker and pilot berth share their walking footprints.
     for sign,l,r,start,end,h in [(hand,.07,1.77,b-.626,b,.92),
-            (-hand,2.38,3.02,a+.063,b,.49),
+            (-hand,2.43,3.02,a+.063,b,.49),
             (-hand,.86,1.39,b-.49,b,.86)]:
         solid('T',start,end,*sorted((sign*l,sign*r)),h,'deck','bridge')
 
@@ -28,9 +28,7 @@ def fit(q,batches,deck):
         jamb.box('deck',0,0,2.036,.98,.169,.075,True)
         for j in (-1,1):
             jamb.box('deck',j*.432,0,0,.061,.169,2.075,True)
-        # Leaves in the open inspection position inside the rooms.
-        leaf=part('ChartDoor',side*(2.19-.36),a+.47,0,(0,-side))
-        door(leaf,.792,2.01)
+        # Working leaves in public55.
     # Fan trunk lights, two in chart room and one in pilot's cabin.
     for offset in [1.524,.3048,-.9144]:
         x=hand*offset
@@ -58,7 +56,7 @@ def fit(q,batches,deck):
         d=part('ChartLocker',hand*2.42+j*.29,b-.54)
         d.origin.z=deck(hand*2.42,b-.54,'T')
         paired_door(d,.51,2.095,j>0)
-    bed=part('PilotBerth',-hand*2.7,(a+b)/2)
-    bed.box('chalk',0,0,.49,.59,depth-.16,.132,True)
+    bed=part('PilotBerth',-hand*2.725,(a+b)/2)
+    bed.box('chalk',0,0,.49,.57,depth-.16,.132,True)
     bed.box('chalk',0,-.725,.622,.465,.369,.092,True)
-    for j in [-1,1]:bed.box('deck',0,j*(depth/2-.1),.49,.625,.054,.261,True)
+    for j in [-1,1]:bed.box('deck',0,j*(depth/2-.1),.49,.59,.054,.261,True)

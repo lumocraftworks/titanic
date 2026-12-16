@@ -3,9 +3,9 @@
 import assert from 'node:assert/strict'
 import {nav,clear,useDoorCollision,move} from './walk.js'
 import {doorSystem} from './doors.js'
+import {check as probe,results} from './check-mesh.mjs'
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(sys.blocks)
-import {check as probe,results} from './check-mesh.mjs'
 const issues=[],counts={}
 for(const d of sys.leaves){
  const level=d.level||({room:'C',suite:'B',officer:'T',gym:'T',lamp:'L'})[d.kind]
@@ -14,8 +14,9 @@ for(const d of sys.leaves){
  const axis=(a,b=0)=>({x:d.x+a*d.us+b*d.ux,y:-d.s+a*d.ux-b*d.us,level})
  const side=dir=>{
    const p=axis(dir*.36)
+   if(d.across&&Math.abs(p.x)>Math.abs(d.x))p.level=d.across
    if(d.family==='GrandService'&&p.x> -4.32)p.level='e'
-   if((d.kind==='lamp'||d.family==='CrewLeaf')&&d.s===0&&p.y<0)p.level='W'
+   if((d.kind==='lamp'||level==='L')&&d.s===0&&p.y<0)p.level='W'
    return p
  }
  const check=(ok,type)=>{
@@ -40,6 +41,6 @@ for(const d of sys.leaves){
 }
 useDoorCollision(null)
 assert.deepEqual(issues,[])
-assert.deepEqual(counts,{closed:899,target:1798,released:899,cross:1798})
+assert.deepEqual(counts,{closed:982,target:1964,released:982,cross:1964})
 console.log('Walkable door checks',counts)
 results()

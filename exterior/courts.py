@@ -71,14 +71,8 @@ def furnishings(q,batches,deck):
         for j in [-1,1]:
             edge=j*w/2
             d.box('deck',edge,0,.013,.076,.154,2.16,True)
-            # Leave both paired leaves parked beside the opening.
-            pane=part('CourtArch',x+j*(w*.75),end+.059,h=.345)
-            frame(pane,w/2-.105,1.79,False,2)
-            pane.box('deck',0,.043,-.306,w/2-.024,.084,.306,True)
             d.pipe('chalk',[(j*(w/2-.29+.29*cos(k*pi/24)),.035,1.877+.29*sin(k*pi/24))
                             for k in range(13)],.041,True,8)
-            for y in [.085,.121]:
-                d.rod('iron',(edge+j*.086,y,.88),(edge+j*.086,y,1.22),.018,True,6)
         for j in [-1,1]:
             d.box('chalk',j*.37,.018,2.298,.696,.074,.444,True)
             d.box('glass',j*.37,.063,2.32,.618,.023,.37,True)

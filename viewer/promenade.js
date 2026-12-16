@@ -36,7 +36,7 @@ export function promenade(side,station,route){
 }
 
 // Keep the normal collision system active. A blocked route stops in place.
-export function stepRoute(pos,points,dt,speed){
+export function stepRoute(pos,points,dt,speed,doors){
  const [x,s,level]=points[0],dx=x-pos.x,dy=-s-pos.y
  const distance=Math.hypot(dx,dy)
  if(distance<.0001){
@@ -47,6 +47,7 @@ export function stepRoute(pos,points,dt,speed){
  const to=ladder(pos)
  if(to&&level===to.level&&Math.hypot(to.x-x,to.y+s)<.001)return {to}
  const angle=Math.atan2(dx,dy)
+ if(doors&&!doors.prepare(pos,dx,dy))return {angle,waiting:true}
  const limit=Math.min(dt,distance/travelSpeed(speed))
  const transition=walk(pos,1,0,angle,limit,speed)
  // Aft movement catches the ladder slightly before its nominal head.

@@ -86,10 +86,15 @@ def trim(q,batches,deck):
         d=Parts(batches,'BPartition','bridge',(sign*opening,b,deck(opening,b,'B')))
         for k in [-1,1]:
             d.box('deck',k*.716,0,0,.087,.237,2.135,True)
-            d.box('deck',k*1.054,.094,.04,.655,.052,2.045,True)
-            x=k*1.054
+            from doors29 import record,leaves
+            fixed=d
+            d=Parts(batches,'Gallery55','bridge',(sign*opening+k*.331,b,deck(opening,b,'B')))
+            record(d,.656,2.04,'Private promenade','public',reverse=k>0)
+            leaves[-1].update(level='B',gate55='X794' if sign<0 else 'X795',turn=k)
+            d.box('deck',0,0,.04,.655,.052,2.045,True)
+            x=0
             for face in [-1,1]:
-                y=.094+.033*face
+                y=.033*face
                 d.box('glass',x,y,1.017,.473,.013,.901,True)
                 for u in [-.129,.129]:
                     d.box('port',x+u,y,.182,.208,.014,.676,True)
@@ -99,11 +104,12 @@ def trim(q,batches,deck):
                         d.girder('deck',(x+j*.171,y,1.473),(x,y,1.473+h*.346),.043,.061,True)
                     d.box('deck',x+j*.197,y,1.451,.121,.043,.05,True)
                 for z in [.2,.91,1.768]:
-                    d.rod('buff',(k*1.365,y,.013+z),(k*1.365,y,z+.113),.021,True,6)
+                    d.rod('buff',(k*.313,y,.013+z),(k*.313,y,z+.113),.021,True,6)
                 for z in [.135,.89,.967,1.953]:
                     d.box('deck',x,y,z,.531,.043,.032,True)
-                d.box('buff',k*.813,y,.862,.062,.038,.162,True)
-                d.rod('buff',(k*.813,y,.94),(k*.813,y+.069*face,.94),.032,True)
+                d.box('buff',-k*.241,y,.862,.062,.038,.162,True)
+                d.rod('buff',(-k*.241,y,.94),(-k*.241,y+.069*face,.94),.032,True)
+            d=fixed
         d.box('deck',0,0,2.076,1.53,.236,.074,True)
         d.box('iron',0,0,0,1.4,.236,.026,True)
 

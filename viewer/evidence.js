@@ -37,7 +37,33 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.family==='GrandSide'){
+   if(d.gate55){
+     const id=Number(d.gate55.slice(1))
+     const k=d.across||({d:'D',j:'D',L:'C',T:'Boat'})[d.level]||d.level
+     const strip=['Court exhibit 14b · '+k+' Deck strip',exhibit[1]]
+     if(id===357||id===358){
+       add('Opening',id===357?'The March 1912 design shows restaurant doors beyond reception. The paired fit is estimated.':'A separate café entrance from reception is a proposed route. The drawing identifies the restaurant doors only.',
+         ['Greenwich G10671 · Titanic reception','https://www.rmg.co.uk/collections/objects/rmgc-object-20395'])
+     }else if(id===359){
+       add('Opening','The sliding screen follows an Olympic comparison. Its position and the two panels on Titanic remain provisional.',
+         ['Greenwich G10679 · Olympic comparison','https://www.rmg.co.uk/collections/objects/rmgc-object-20403'])
+     }else if([367,368,376,377,378,379].includes(id)){
+       add('Opening','One swing mark on each side of the central casing supports separate single leaves. The exact width is estimated.',strip)
+     }else if(id>=370&&id<=372){
+       add('Opening','The bar and pantry follow the frame 71A study. The service route and hinges are reconstructed.',
+         ['Bob Read · figure 9','https://titanic-cad-plans.website/wp-content/uploads/2023/06/Titanic-Smokeroom-Bar-Windows-revised2-1.pdf#page=6'])
+     }else if(id===788||id===789){
+       add('Opening','The aft entrances are documented. The sliding panels follow a starboard photograph. Matching port details are inferred.',paper)
+       add('Mechanism','The frame and guide arrangement are estimates.',['Bob Read · sliding door comparison','https://titanic-cad-plans.website/wp-content/uploads/2025/03/Crew-Stairway-article.pdf#page=6'])
+     }else if(k==='Boat'){
+       add('Opening','The plan guides the room arrangement. Door position and swing are fitted to the model.',['Boat Deck plan',boat[1]])
+     }else if(k==='D'||k==='E'){
+       add('Opening','Comparative layout only. The precise door and its arrangement are estimated.',plans(k))
+     }else{
+       add('Opening','Use this plan for surrounding rooms. The particular opening, swing and panel count are provisional.',strip)
+     }
+     add('Joinery',d.gate55+' · '+(d.family==='Panel55'?'Plain':'Glazed')+' panel and fittings are estimates.')
+   }else if(d.family==='GrandSide'){
      add('Opening','The A Deck strip shows single doors swinging toward the promenade. Width, exact position and panel design are estimates.',['Court exhibit 14b · A Deck strip',exhibit[1]])
    }else if(d.family==='GrandLobby'){
      add('Opening','Two pairs per side follow the boarding lobby plan. Leaf widths, plain panels and hardware are reconstructed.',exhibit)

@@ -7,7 +7,7 @@ for(const x of [-3.58,3.56])assert.match(guidance({x,y:-208.06,level:'C'}),/stai
 assert.match(guidance({x:3.5,y:-48.52,level:'B'}),/Lifts are stationary/)
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(doors.blocks)
-const leaves=doors.leaves.filter(d=>d.kind==='public'&&d.level==='C'&&d.family!=='EndLeaf')
+const leaves=doors.leaves.filter(d=>d.kind==='public'&&d.level==='C'&&d.family.startsWith('Third'))
 assert.equal(leaves.length,8)
 const {links}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 for(const d of leaves){

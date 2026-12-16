@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
- const gate=d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ const gate=d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.gate55)return 55
  if(d.entrance54)return 54
  if(nav.services52.some(([name])=>name===d.label))return 53
  if(d.family==='BunkerLeaf')return 52
@@ -52,6 +53,11 @@ for(const {d,level,closed,gate} of rows){
     clear(d.x+t*d.us,-d.s+t*d.ux,d.s===0&&t*d.ux<0?'W':'L'))
    status=pass?'Partial':'Incorrect'
    basis=pass?'Crew threshold clear, swing and fit inferred':'Check crew passage and well transition'
+ }else if(d.gate55){
+   const [,s,x]=gate.points[0]
+   const pass=closed&&gate.spaces.length>=1&&[-.31,0,.31].every(t=>clear(x+t*d.us,-s+t*d.ux,d.across&&x*t*d.us>0?d.across:level==='L'&&t*d.ux<0?'W':level))
+   status=pass?'Partial':'Incorrect'
+   basis='Study 55 · '+(d.slide?'sliding screen':'hinged opening')+' · fit estimated'
  }else if(d.entrance54){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.entrance54,d.family==='GrandService'&&t>.17?'e':level))
    status=pass?'Partial':'Incorrect'

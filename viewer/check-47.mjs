@@ -110,6 +110,8 @@ for(const key of ['WINE','SALADS','GLASS','SALOONBAR','PLATES','SERVE']){
  assert(clear(x,y,k),name)
  assert.equal(zone(x,y,k),name)
 }
+for(const d of sys.leaves)if(['X387','X388','X390'].includes(d.gate55))sys.set(d,true)
+sys.advance(1)
 checkWalks(nav.pantryWalks)
 for(const sign of [-1,1]){
  assert(!clear(sign*11.2,-107.436,'d'))

@@ -1273,3 +1273,86 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1272,GrandLobby,Forward Grand · boarding lobby,8.060,57.840,-1.491,X793,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1273,GrandLobby,Forward Grand · boarding lobby,8.060,58.620,-1.491,X793,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1274,GrandService,Forward Grand · working passage,-4.485,57.100,-10.139,X858,E055 E011,Partial,"Comparative E plan, swing and fit inferred"
+1275,Gallery55,Private promenade,-11.801,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
+1276,Gallery55,Private promenade,-11.139,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
+1277,Gallery55,Private promenade,11.139,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated
+1278,Gallery55,Private promenade,11.801,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated
+1279,Glazed55,Smoking room port,-4.240,136.200,0.847,X367,A061 A062,Partial,Study 55 · hinged opening · fit estimated
+1280,Glazed55,Smoking room starboard,4.240,136.200,0.847,X368,A061 A063,Partial,Study 55 · hinged opening · fit estimated
+1281,Glazed55,Smoking room forward port,-4.500,164.600,-1.699,X376,B043 B044,Partial,Study 55 · hinged opening · fit estimated
+1282,Glazed55,Smoking room forward starboard,4.500,164.600,-1.699,X377,B043 B044,Partial,Study 55 · hinged opening · fit estimated
+1283,Glazed55,Library forward port,-3.650,165.900,-4.430,X378,C057 C058,Partial,Study 55 · hinged opening · fit estimated
+1284,Glazed55,Library forward starboard,3.650,165.900,-4.430,X379,C057 C058,Partial,Study 55 · hinged opening · fit estimated
+1285,Glazed55,Restaurant,5.244,143.000,-1.868,X357,B038 B039,Partial,Study 55 · hinged opening · fit estimated
+1286,Glazed55,Restaurant,6.156,143.000,-1.872,X357,B038 B039,Partial,Study 55 · hinged opening · fit estimated
+1287,Glazed55,Café entrance,10.608,143.000,-1.901,X358,B038 B040,Partial,Study 55 · hinged opening · fit estimated
+1288,Glazed55,Café entrance,11.392,143.000,-1.907,X358,B038 B040,Partial,Study 55 · hinged opening · fit estimated
+1289,Screen55,Café crossover,8.958,148.604,-1.845,X359,B039 B040,Partial,Study 55 · sliding screen · fit estimated
+1290,Screen55,Café crossover,8.958,149.396,-1.839,X359,B039 B040,Partial,Study 55 · sliding screen · fit estimated
+1291,Panel55,Bar to smoking room,-3.150,155.650,0.979,X370,A066 A068,Partial,Study 55 · hinged opening · fit estimated
+1292,Panel55,Bar to port verandah,-3.150,157.080,0.990,X371,A068 A070,Partial,Study 55 · hinged opening · fit estimated
+1293,Panel55,Pantry to bar,0.780,157.080,0.994,X372,A068 A069,Partial,Study 55 · hinged opening · fit estimated
+1294,Panel55,Kitchen to pantry,-4.000,140.700,-1.881,X373,B033 B037,Partial,Study 55 · hinged opening · fit estimated
+1295,Panel55,Kitchen return,-7.450,143.000,-1.879,X374,B033 B039,Partial,Study 55 · hinged opening · fit estimated
+1296,Panel55,Waiters’ pantry,-1.850,143.000,-1.858,X375,B037 B039,Partial,Study 55 · hinged opening · fit estimated
+1297,Panel55,Class division,-7.680,157.850,-4.509,X344,C045 C054,Partial,Study 55 · hinged opening · fit estimated
+1298,Panel55,Class division,7.680,157.850,-4.509,X345,C046 C055,Partial,Study 55 · hinged opening · fit estimated
+1299,Panel55,Purser,9.380,53.390,-4.154,X348,C019 C334,Partial,Study 55 · hinged opening · fit estimated
+1300,Panel55,Enquiry,9.380,57.100,-4.222,X349,C021 C334,Partial,Study 55 · hinged opening · fit estimated
+1301,Panel55,Reading and writing room,3.150,82.350,0.962,X361,A043 A044,Partial,Study 55 · hinged opening · fit estimated
+1302,Panel55,Lounge bar lobby,4.070,105.900,0.815,X365,A047 A051,Partial,Study 55 · hinged opening · fit estimated
+1303,Panel55,Stewards’ return to pantry,-2.445,116.824,-7.880,X390,D025 D026,Partial,Study 55 · hinged opening · fit estimated
+1304,Panel55,Galley wash-up,8.400,132.550,-7.763,X391,D033 D034,Partial,Study 55 · hinged opening · fit estimated
+1305,Panel55,Port galley door,-5.900,124.510,-7.852,X392,D025 D029,Partial,Study 55 · hinged opening · fit estimated
+1306,Panel55,Starboard galley door,6.850,124.510,-7.857,X393,D027 D029,Partial,Study 55 · hinged opening · fit estimated
+1307,Panel55,Galley to pantry passage,-7.250,138.230,-7.683,X394,D033 D036,Partial,Study 55 · hinged opening · fit estimated
+1308,Panel55,Pantry return,-7.250,147.000,-7.534,X396,D036 D040,Partial,Study 55 · hinged opening · fit estimated
+1309,Panel55,Passage to second-class pantry,-4.880,149.300,-7.481,X397,D040 D060,Partial,Study 55 · hinged opening · fit estimated
+1310,Glazed55,Dining saloon,-5.567,73.298,-7.635,X352,D016 D019,Partial,Study 55 · hinged opening · fit estimated
+1311,Glazed55,Dining saloon,-4.433,73.298,-7.631,X352,D016 D019,Partial,Study 55 · hinged opening · fit estimated
+1312,Glazed55,Dining saloon,4.433,73.298,-7.631,X355,D017 D020,Partial,Study 55 · hinged opening · fit estimated
+1313,Glazed55,Dining saloon,5.567,73.298,-7.635,X355,D017 D020,Partial,Study 55 · hinged opening · fit estimated
+1314,Glazed55,Lounge forward doors,3.761,88.100,0.898,X363,A044 A045,Partial,Study 55 · hinged opening · fit estimated
+1315,Glazed55,Lounge forward doors,4.479,88.100,0.896,X363,A044 A045,Partial,Study 55 · hinged opening · fit estimated
+1316,Glazed55,Lounge after doors,-4.404,105.900,0.814,X364,A046 A049,Partial,Study 55 · hinged opening · fit estimated
+1317,Glazed55,Lounge after doors,-3.736,105.900,0.816,X364,A046 A049,Partial,Study 55 · hinged opening · fit estimated
+1318,Panel55,Saloon service lobby,-2.122,154.690,-7.408,X382,D041 D044,Partial,Study 55 · hinged opening · fit estimated
+1319,Panel55,Saloon service lobby,-1.479,154.690,-7.407,X382,D041 D044,Partial,Study 55 · hinged opening · fit estimated
+1320,Panel55,Dining port,-3.000,162.749,-7.348,X385,D045 D047,Partial,Study 55 · hinged opening · fit estimated
+1321,Panel55,Dining port,-3.000,163.452,-7.342,X385,D045 D047,Partial,Study 55 · hinged opening · fit estimated
+1322,Panel55,Dining starboard,3.000,162.749,-7.348,X386,D046 D047,Partial,Study 55 · hinged opening · fit estimated
+1323,Panel55,Dining starboard,3.000,163.452,-7.342,X386,D046 D047,Partial,Study 55 · hinged opening · fit estimated
+1324,Panel55,First-class pantry port,-4.797,107.436,-7.880,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
+1325,Panel55,First-class pantry port,-4.163,107.436,-7.878,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
+1326,Panel55,First-class pantry starboard,4.163,107.436,-7.878,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
+1327,Panel55,First-class pantry starboard,4.797,107.436,-7.880,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
+1328,Panel55,After stair lobby,-2.900,181.420,-9.897,X866,E077 E071,Partial,Study 55 · hinged opening · fit estimated
+1329,Panel55,After stair lobby,2.900,181.420,-9.897,X867,E077 E072,Partial,Study 55 · hinged opening · fit estimated
+1330,Panel55,After stair lobby,-3.720,203.040,-9.619,X871,E084 E081,Partial,Study 55 · hinged opening · fit estimated
+1331,Panel55,Stewards’ stair,-4.485,115.834,-10.631,X862,E059 E011,Partial,Study 55 · hinged opening · fit estimated
+1332,Screen55,Verandah café,-6.131,164.738,1.038,X788,A070 A073,Partial,Study 55 · sliding screen · fit estimated
+1333,Screen55,Verandah café,-5.069,164.738,1.043,X788,A070 A073,Partial,Study 55 · sliding screen · fit estimated
+1334,Panel55,Chart room,-2.190,28.320,4.809,X775,Boat016 Boat007,Partial,Study 55 · hinged opening · fit estimated
+1335,Panel55,Wheelhouse,-2.990,25.425,4.882,X772,Boat007 Boat008,Partial,Study 55 · hinged opening · fit estimated
+1336,Panel55,Second-class stair head,-3.050,162.151,3.925,X780,Boat075 Boat074,Partial,Study 55 · hinged opening · fit estimated
+1337,Panel55,Second-class stair head,-3.050,163.039,3.932,X780,Boat075 Boat074,Partial,Study 55 · hinged opening · fit estimated
+1338,Panel55,After well return,-12.015,182.850,-4.294,X803,C052 C066,Partial,Study 55 · hinged opening · fit estimated
+1339,Panel55,Forward screen,-11.925,27.410,1.884,X244,A002,Partial,Study 55 · hinged opening · fit estimated
+1340,Panel55,Third-class forward entrance,-6.460,0.000,-2.759,X801,C007 C011,Partial,Study 55 · hinged opening · fit estimated
+1341,Panel55,Second-class landing,-3.000,181.155,-1.519,X798,B047 B045,Partial,Study 55 · hinged opening · fit estimated
+1342,Panel55,Second-class landing,-8.850,162.600,-4.480,X805,C057 C052,Partial,Study 55 · hinged opening · fit estimated
+1343,Panel55,Second-class landing,-8.850,164.760,-4.464,X807,C057 C052,Partial,Study 55 · hinged opening · fit estimated
+1344,Panel55,Second-class landing,-7.250,181.720,-4.272,X809,C064 C062,Partial,Study 55 · hinged opening · fit estimated
+1345,Screen55,Verandah café,5.069,164.738,1.043,X789,A071 A073,Partial,Study 55 · sliding screen · fit estimated
+1346,Screen55,Verandah café,6.131,164.738,1.038,X789,A071 A073,Partial,Study 55 · sliding screen · fit estimated
+1347,Panel55,Pilot room,2.190,28.320,4.809,X774,Boat015 Boat007,Partial,Study 55 · hinged opening · fit estimated
+1348,Panel55,Wheelhouse,2.990,25.425,4.882,X773,Boat007 Boat009,Partial,Study 55 · hinged opening · fit estimated
+1349,Panel55,Second-class stair head,3.050,162.151,3.925,X781,Boat075 Boat076,Partial,Study 55 · hinged opening · fit estimated
+1350,Panel55,Second-class stair head,3.050,163.039,3.932,X781,Boat075 Boat076,Partial,Study 55 · hinged opening · fit estimated
+1351,Panel55,After well return,12.015,182.850,-4.294,X804,C053 C067,Partial,Study 55 · hinged opening · fit estimated
+1352,Panel55,Forward screen,11.925,27.410,1.884,X257,A003,Partial,Study 55 · hinged opening · fit estimated
+1353,Panel55,Third-class forward entrance,6.460,0.000,-2.759,X802,C009 C011,Partial,Study 55 · hinged opening · fit estimated
+1354,Panel55,Second-class landing,3.000,181.155,-1.519,X799,B047 B046,Partial,Study 55 · hinged opening · fit estimated
+1355,Panel55,Second-class landing,8.850,162.600,-4.480,X806,C057 C053,Partial,Study 55 · hinged opening · fit estimated
+1356,Panel55,Second-class landing,8.850,164.760,-4.464,X808,C057 C053,Partial,Study 55 · hinged opening · fit estimated
+1357,Panel55,Second-class landing,7.250,181.720,-4.272,X810,C064 C063,Partial,Study 55 · hinged opening · fit estimated

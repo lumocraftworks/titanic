@@ -1,5 +1,6 @@
 // Inspect exported geometry, including separately streamed interior treatments.
-import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import {assets} from './sections.js'
+import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {Box3,Vector3,Raycaster,DoubleSide} from 'three'
@@ -17,7 +18,7 @@ function inspect(o){
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
  if(!o.isMesh||!/[.](glass|pane)$/.test(group))return
- const nonWindow=/BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery/.test(group)
+ const nonWindow=/BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery(?!55)/.test(group)
  const {index,attributes:{position:p}}=o.geometry
  const parent=new Map(),points=[]
  const find=i=>parent.get(i)===i?i:find(parent.get(i))
@@ -43,7 +44,7 @@ function inspect(o){
   add(group,x,z,y,Math.max(size.x,size.z),size.y,nonWindow?'other glass':'component')
  }
 }
-for(const file of readdirSync('dist/form').filter(s=>s.endsWith('.glb')).sort()){
+for(const file of assets.map(name=>name+'.glb').sort()){
  const b=readFileSync('dist/form/'+file)
  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
  scene.updateMatrixWorld(true)
@@ -183,6 +184,7 @@ const families=[
  [/Grand[.]Cupola/,'sprint14','dome envelope'],
  [/Hatch1|EngineLight|PoopLight|FanLight/,'foredeck','deck light'],
  [/Galley[.]Suction/,'sprint24','disputed galley light'],
+ [/Glazed55|Screen55|Gallery55/,'sprint55','operable public screen'],
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
  [/Gym/,'sprint31','gymnasium'],
  [/InnerLight|StairLight|^shell[.]pane$/,'sprint40','B interior light'],
@@ -198,17 +200,15 @@ const families=[
 ]
 assert.equal(rows.filter(o=>o.group==='shell.SuiteLight.pane'&&o.probes===4).length,14)
 assert.equal(rows.filter(o=>o.group==='shell.Officers.pane'&&o.probes===4).length,19)
-// Four new leaves, with a separately modeled inner and outer glass face.
-const gateFaces=rows.filter(r=>r.group==='shell.GrandEntry.glass')
-assert.equal(gateFaces.length,8)
-for(const d of nav.leaves.filter(d=>d.family==='GrandEntry'))
- assert.equal(gateFaces.filter(r=>Math.hypot(d.s-r.s,d.x-r.x)<.25).length,2)
-const lobbyFaces=rows.filter(r=>r.group==='shell.LobbyLeaf.glass')
-for(const d of nav.leaves.filter(d=>d.family==='LobbyLeaf'))
- assert.equal(lobbyFaces.filter(r=>Math.hypot(d.s-r.s,d.x-r.x)<.25).length,2)
+// The round lights now have one through pane, checked from both faces in check-53.
+for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Gallery55'].includes(d.family))){
+ const faces=rows.filter(r=>r.group.endsWith('.'+d.family+(d.roundLight?'.pane':'.glass'))&&
+   Math.hypot(d.s-r.s,d.x-r.x)<.25&&Math.abs(d.z+d.h*.75-r.z)<.42)
+ assert.equal(faces.length,d.family==='Gallery55'?2:1,d.family+' '+d.label)
+}
 for(const [name,count] of [['InnerLight.glass',97],['StairLight.glass',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
-assert.equal(tally.component,300+gateFaces.length+lobbyFaces.length+97+6+2)
+assert.equal(tally.component,429)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

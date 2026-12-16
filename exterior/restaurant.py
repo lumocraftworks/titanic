@@ -55,15 +55,9 @@ def fit(q,nav,batches,deck,register):
             for j in range(12):
                 u,v=.114*cos(j*pi/6),.114*sin(j*pi/6)
                 d.rod('buff',(u,v,.31),(u,v,2.14),.009,True,5)
-    # Sliding leaves parked alongside the screen. The clear gap is retained.
-    s=p['cafeDoor']
-    d=unit('CafeSlider',c,s)
+    # Fixed track only. Sliding panels move independently of the track.
+    d=unit('CafeSlider',c,p['cafeDoor'])
     d.box('deck',0,0,2.16,.29,3.68,.125,True)
-    for j in [-1,1]:
-        for y in [.94,1.72]:d.box('deck',.132,j*y,0,.061,.06,2.16,True)
-        for z in [.06,.7,1.98,2.09]:d.box('deck',.132,j*1.33,z,.063,.81,.067,True)
-        d.box('deck',.13,j*1.33,.115,.045,.78,.59,True)
-        d.rod('buff',(.177,j*.94,.86),(.177,j*.94,1.18),.022,True)
     # Interior reveals, trellis and climbing stems on the starboard window piers.
     bays=[s for s,w in register['starboard']['bays'] if b<s<end]
     for s in bays:

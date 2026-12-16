@@ -13,9 +13,13 @@ for(const side of [-1,1])for(const route of ['bow','stern','crew'])for(const spe
    assert.equal(path.at(-1)[2],route==='bow'?'W':'P')
    if(back)path.reverse()
    const [x,s,level]=path.shift(),pos={x,y:-s,level}
+   for(const leaf of doors.leaves)if(leaf.open)doors.set(leaf,false)
+   doors.advance(1)
    assert(clear(x,-s,level))
    for(let frame=0;frame<20000&&path.length;frame++){
-     const result=stepRoute(pos,path,frame%2?.1:.016,speed)
+     const dt=frame%2?.1:.016
+     doors.advance(dt)
+     const result=stepRoute(pos,path,dt,speed,doors)
      assert(!result.blocked,JSON.stringify({side,route,speed,back,pos,next:path[0]}))
      if(result.to)Object.assign(pos,result.to)
    }

@@ -46,7 +46,7 @@ for(const side of [-1,1]){
  assert.equal(system.set(pair[0],false,{x:pair[1].x,z:pair[1].s}),false)
 }
 for(const d of leaves)system.set(d,true)
-for(const d of system.leaves)if(d.family==='MidLeaf'&&d.s<65)system.set(d,true)
+for(const d of system.leaves)if(d.family==='Gallery55'||d.family==='MidLeaf'&&d.s<65)system.set(d,true)
 // Inspect the whole angular sweep against the fitted item footprints.
 assert.equal(nav.bFixtures.length,32)
 for(let t=0;t<24;t++){

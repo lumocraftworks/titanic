@@ -139,7 +139,7 @@ function show(id,gate='',focus=true){
  current.access.map(i=>{
    const v=gates.get(i)
    return '<details id="'+i+'" '+(gate===i?'open':'')+'><summary>'+i+' · '+v.kind+' · '+(model(v)?v.grade:'<strong>'+v.grade+'</strong>')+'</summary>'+v.name+(v.width?' · '+fmt(v.width)+' m wide':' · width unknown')+'<br><small>'+v.points.map(([deck,s,x],j)=>deck+' ('+fmt(s)+', '+fmt(x)+') · '+(v.near[j]?'Route within 35 cm':'No route sample within 35 cm')).join(' → ')+'</small>'+
-   (v.opening?'<p>'+(v.opening.assemblies?'Linked moving panels · '+v.opening.assemblies:v.opening.disposition+' · No moving panel linked.')+
+   (v.opening?'<p>'+(v.opening.assemblies?v.opening.disposition+' · '+v.opening.assemblies:v.opening.disposition+' · No moving panel linked.')+
     '<br><small>'+v.opening.review+(v.opening.opposite?' · compare '+v.opening.opposite:'')+'. Model comparison only.</small></p>':'')+
    v.spaces.filter(j=>j!==id).map(j=>'<button data-room="'+j+'" data-gate="'+i+'">↗ '+j+' · '+rooms.get(j).name+'</button>').join('')+'</details>'
  }).join('')

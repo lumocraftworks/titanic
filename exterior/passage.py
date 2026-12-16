@@ -134,9 +134,9 @@ def passage(q,routes,area,solid,box,face):
             elif bank:wall(a-.04,a+.04,L,R)
             if i==len(strips)-1:wall(b-.04,b+.04,L,R)
     dining(q,routes,area,solid,box)
-    # Open inspection doors. Leaves are parked against the passage reveals.
+    # Only the wide cross passage retains fixed-open leaves. See public55.
     for level,x,u,v in branches(q):
-        if level=='z':continue
+        if level!='k' or v-u<2:continue
         side=1 if x>0 else -1
         width=min(1.09,(v-u)-.13)
         for s in ([u+.085,v-.085] if v-u>2 else [u+.085]):
@@ -211,7 +211,7 @@ def thresholds(q,batches,deck):
                 d.box('chalk',X,Y,.022,.034,.079,2.12,True)
                 d.box('iron',X,Y,.024,.043,.083,.186,True)
                 d.box('deck',X,0,2.104,.044,v-u+.13,.067,True)
-        if level=='z':continue
+        if level!='k' or v-u<2:continue
         w=min(1.09,v-u-.13)
         for Y in ([(v-u)/2-.085,.085-(v-u)/2] if v-u>2 else [(v-u)/2-.085]):
             direction=-1 if Y>0 else 1

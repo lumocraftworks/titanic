@@ -332,7 +332,7 @@ async function init(){
      pitch=T.MathUtils.damp(pitch,-.27,5,dt)
      if(Math.abs(error)>.22)return
    }
-   const result=stepRoute(pos,tour.path,dt,speed)
+   const result=stepRoute(pos,tour.path,dt,speed,doors)
    if(result.to)climb=ladderTrip(pos,result.to)
    if(result.blocked){
      tour.paused=true

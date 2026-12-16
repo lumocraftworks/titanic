@@ -45,6 +45,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    presses.get(d.label).push(d)
  }
  function partners(d){
+   if(d.gate55)return families.get(d.family).filter(o=>o.gate55===d.gate55)
    if(d.kind==='press')return presses.get(d.label)
    if(d.family==='GrandLobby')return families.get(d.family).filter(o=>o.x===d.x&&o.entrance54===d.entrance54)
    if(d.family==='GrandEntry')return families.get(d.family).filter(o=>o.x*d.x>0)
@@ -70,7 +71,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
      const eased=t*t*(3-2*t)
      d.raise=(d.lift||0)*eased
-     d.angle=d.lift?0:d.turn*eased*Math.PI/2
+     d.shift=(d.slide||0)*eased
+     d.angle=d.slide||d.lift?0:d.turn*eased*Math.PI/2
      const c=Math.cos(d.angle),s=Math.sin(d.angle)
      d.dx=d.ux*c+d.us*s
      d.ds=d.us*c-d.ux*s
@@ -78,16 +80,17 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    }
    return true
  }
- function distance(d,x,s,dx=d.dx,ds=d.ds){
-   x-=d.hx;s-=d.hs
+ function distance(d,x,s,dx=d.dx,ds=d.ds,shift=0){
+   x-=d.hx-shift*d.ux;s-=d.hs-shift*d.us
    const t=Math.max(0,Math.min(d.w,x*dx+s*ds))
    return Math.hypot(x-t*dx,s-t*ds)
  }
+ const wellDoor=d=>d.s===0&&(d.family==='CrewLeaf'||d.level==='L')
  const lamp=leaves.filter(d=>d.kind==='lamp')
- const rooms={e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(d=>d.family==='CrewLeaf'&&d.s===0)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
+ const rooms={E:leaves.filter(d=>d.across==='E'),e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(wellDoor)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
  for(const d of leaves)if(['leisure','public'].includes(d.kind))(rooms[d.level]??=[]).push(d)
  function blocks(x,s,level){
-   return rooms[level]?.some(d=>!(level==='W'&&s<0&&d.family==='CrewLeaf')&&!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
+   return rooms[level]?.some(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&distance(d,x,s,d.dx,d.ds,d.shift)<.232)
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.
@@ -133,7 +136,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      let dirty=false
      for(const span of batch.ranges){
        const {leaf:d,start,end}=span
-       if((span.angle??0)===d.angle&&span.raise===d.raise)continue
+       if((span.angle??0)===d.angle&&span.raise===d.raise&&span.shift===d.shift)continue
+       span.shift=d.shift
        span.raise=d.raise
        dirty=true
        span.angle=d.angle
@@ -141,8 +145,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
        for(let i=start;i<end;i+=3){
          const a=o[i]-d.hx,b=o[i+2]-d.hs
          if(d.lift)p[i+1]=o[i+1]+(d.raise||0)
-         p[i]=d.hx+c*a+s*b
-         p[i+2]=d.hs+c*b-s*a
+         p[i]=d.hx+c*a+s*b-(d.shift||0)*d.ux
+         p[i+2]=d.hs+c*b-s*a-(d.shift||0)*d.us
          n[i]=c*v[i]+s*v[i+2]
          n[i+2]=c*v[i+2]-s*v[i]
        }
@@ -158,13 +162,13 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(Math.abs(eye.z-d.s)>3||Math.abs(eye.x-d.x)>3||eye.y<d.z||eye.y>d.z+d.h+.15)continue
      if((d.kind==='room'||d.kind==='press')&&level!=='C')continue
      if((d.kind==='gym'||d.kind==='officer')&&level!=='T')continue
-     if(['leisure','public'].includes(d.kind)&&d.level!==level&&!(level==='e'&&d.family==='GrandService')&&!(level==='W'&&d.family==='CrewLeaf'&&d.s===0))continue
+     if(['leisure','public'].includes(d.kind)&&d.level!==level&&d.across!==level&&!(level==='e'&&d.family==='GrandService')&&!(level==='W'&&wellDoor(d)))continue
      if(d.kind==='lamp'&&level!=='L'&&level!=='W')continue
      if(d.kind==='suite'&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
      if(d.kind==='press'&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
      // Aim at the leaf or the original opening to shut it from either side.
-     for(const [x,s] of [[d.hx+d.dx*d.w*.55,d.hs+d.ds*d.w*.55],[d.x,d.s]]){
+     for(const [x,s] of [[d.hx+d.dx*d.w*.55-(d.shift||0)*d.ux,d.hs+d.ds*d.w*.55-(d.shift||0)*d.us],[d.x,d.s]]){
        const a=x-eye.x,b=s-eye.z,r=Math.hypot(a,b)
        if(r>2.25)continue
        const along=a*dir.x+b*dir.z,lateral=Math.abs(a*dir.z-b*dir.x)
@@ -177,5 +181,24 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    }
    return result
  }
- return {leaves,bind,sync,set,blocks,target,advance}
+ // Guided walks stop at a closed leaf until the real opening is clear.
+ // Intersect the upcoming segment with the resting leaf, including the
+ // meeting seam of a pair. Manual walks keep the usual interaction.
+ function prepare(pos,dx,dy){
+   const length=Math.hypot(dx,dy)
+   for(const d of rooms[pos.level]??[]){
+     if(!d.gate55||d.progress===1)continue
+     const a=d.hx-pos.x,b=d.hs+pos.y
+     const den=dx*d.us+dy*d.ux
+     if(Math.abs(den)<1e-8)continue
+     const t=(a*d.us-b*d.ux)/den
+     if(t<0||t>1||t*length>3.5)continue
+     const along=(dx*t-a)*d.ux+(-dy*t-b)*d.us
+     if(along<-.03||along>d.w+.03)continue
+     if(!d.open)set(d,true)
+     if(t*length<2.45)return false
+   }
+   return true
+ }
+ return {leaves,bind,sync,set,blocks,target,advance,prepare}
 }

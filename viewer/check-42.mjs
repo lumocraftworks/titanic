@@ -65,6 +65,7 @@ for(const sign of [-1,1]){
  for(const d of active)sys.set(d,false)
  sys.advance(1)
 }
+for(const d of sys.leaves)if(['X373','X374','X375','X376','X377'].includes(d.gate55))sys.set(d,true)
 for(const d of leaves)sys.set(d,true)
 sys.advance(1)
 for(const path of nav.midWalks)if(path[0][0]!==0)verify(path)

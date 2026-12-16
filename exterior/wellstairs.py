@@ -96,15 +96,6 @@ def trim(q,batches,deck):
                 d.box('deck',j*(w/2+.042),.082,0,.074,.045,2.1,True)
             d.box('iron',0,0,0,w+.135,.21,.047,True)
             d.box('chalk',0,0,2.049,w+.17,.181,.082,True)
-            # Park the leaf against the outer side of the entrance.
-            j=side*direction
-            d.box('deck',j*(w/2+.032),-w/2,.046,.063,w,1.997,True)
-            for h in [.13,.91,1.94]:
-                d.box('deck',j*w/2,-w/2,h,.046,w-.08,.079,True)
-            for h in [.25,1.04,1.77]:
-                d.rod('iron',(j*w/2,-.083,h),(j*w/2,-.083,h+.123),.022,True)
-            d.rod('iron',(j*w/2,.12-w,1),(j*(w/2-.081),.12-w,1),.021,True)
-            d.rod('iron',(j*(w/2-.081),.12-w,1),(j*(w/2-.081),.26-w,1),.016,True)
     from doors29 import leaves
     from detail33 import stock
     x,w=q.lamp[-2:]

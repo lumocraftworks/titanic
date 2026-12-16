@@ -21,6 +21,7 @@ import './check-51.mjs'
 import './check-52.mjs'
 import './check-53.mjs'
 import './check-54.mjs'
+import './check-55.mjs'
 import './door-check54.mjs'
 import './check-forward40.mjs'
 import './check-routes.mjs'
@@ -102,6 +103,11 @@ try{
    await page.waitForTimeout(500)
    await page.screenshot({path:'output/approach-'+key+'.png'})
    await page.keyboard.down('w')
+   if(key==='['){
+     // The forward third-class entrance now has a working leaf.
+     await page.locator('#doorAction').filter({hasText:'Open · Third-class forward entrance'}).waitFor({timeout:20000})
+     await page.keyboard.press('e')
+   }
    await page.locator('#zone').filter({hasText:goal}).waitFor({timeout:35000})
    await page.keyboard.up('w')
    console.log('Reached',goal,'from',key)

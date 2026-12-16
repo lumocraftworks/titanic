@@ -9,7 +9,7 @@ const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
 assert.equal(rooms.length,269)
-assert.equal(leaves.length,767+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
+assert.equal(leaves.length,767+leaves.filter(d=>d.gate55).length+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
 // Some B and C doorways share a footprint. Only a B leaf may stop a B walk.
 const withoutC=doorSystem(nav.leaves.filter(d=>d.kind!=='room'),[],nav.obstacles)
@@ -77,7 +77,10 @@ for(const file of assets){
            }
          }
        }
-       const radius=a=>Math.hypot(a[i]-d.hx,a[i+2]-d.hs)
+       const radius=a=>{
+         const shift=a===p?(d.slide||0):0
+         return Math.hypot(a[i]-d.hx+shift*d.ux,a[i+2]-d.hs+shift*d.us)
+       }
        assert(Math.abs(radius(p)-radius(original))<.00003,d.label)
        assert(Math.abs(p[i+1]-original[i+1]-(d.lift||0))<.00001)
        assert(radius(p)<d.w+.22,d.label)
@@ -94,7 +97,7 @@ console.log(rails.size,'joinery leaves with rails on both faces')
 assert.equal(grips.size,22)
 assert.equal(hinges.size,22)
 assert.equal(pulls.size,304)
-console.log('163 paired assemblies with mirrored hardware passed')
+console.log('163 hinge and cupboard pairs passed (Study 55 pairs checked separately)')
 assert.deepEqual(leaves.filter(d=>!bound.has(d)).map(d=>d.label),[])
 console.log(bound.size,'registered leaves recovered from GLBs, moved rigidly and restored')
 for(const d of rooms){

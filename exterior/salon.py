@@ -150,18 +150,7 @@ def furnish(q,batches,deck,routes):
         d=part('Beam',-2.7 if s<fore else 0,s)
         for z,b,h in [(3.087,.28,.061),(3.148,.21,.15),(3.298,.36,.085)]:
             d.box('chalk',0,0,z,w,b,h,True)
-    # Port glazed screen and corresponding starboard pair. Leaves fully
-    # open against the returns, leaving both landing routes available.
-    for side in [-1,1]:
-        for hand in [-1,1]:
-            d=part('DoorLeaf',side*p['smokeDoor']+hand*.71,smoke+.43,0,hand)
-            d.box('deck',0,0,.025,.72,.072,.53,True)
-            d.box('glass',0,0,.55,.72,.030,1.56,True)
-            for u in [-.328,.328]:d.box('deck',u,0,.54,.065,.078,1.67,True)
-            for h in [.47,1.89,2.108]:d.box('deck',0,0,h,.72,.084,.087,True)
-            # Both open panels have their latch ends aft and grips inboard.
-            d.rod('buff',(.246*hand,0,.925),(.246*hand,-.097,.925),.043,True)
-            block(side*p['smokeDoor']+hand*.71,smoke+.43,.08,.72)
+    # Smoking room entrances move with public55.
     for x,s,hand in [(0,p['hearth'],1),(1.08,fore+.14,-1),(-2.48,fore-.14,1)]:
         d=part('Overmantel',x,s,hand)
         d.box('chalk',0,.084,1.49,1.60,.08,1.11,True)
