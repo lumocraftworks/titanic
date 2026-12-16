@@ -5,7 +5,7 @@ from build import boundary,nav,out
 from access import LEVELS
 
 rooms=nav['lowerRooms']
-doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d['label'].endswith('Service division')]
+doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d['label'].endswith('Service division') and d['label']!='G Deck · Baggage service']
 assert len(doors)==len(rooms)
 def overlap(A,B):
     a,b,l,r=A

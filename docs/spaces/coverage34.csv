@@ -419,7 +419,7 @@ F008,F,Longitudinal alley · starboard,sampled,f,4.23,6.883
 F009,F,Third-class open and closed berths · port,sampled,f,-5.703,14.32
 F010,F,Third-class open and closed berths · starboard,sampled,f,6,13.942
 F011,F,Longitudinal alley · port,sampled,f,-4.43,23.1
-F012,F,Longitudinal alley · starboard,sampled,f,4.43,23.1
+F012,F,Longitudinal alley · starboard,sampled,f,3.811,23.57
 F013,F,Third-class permanent rooms · port,sampled,f,-5.185,24.92
 F014,F,Third-class permanent rooms · starboard,sampled,f,5.185,24.92
 F015,F,Hatches and third-class stair landing,unconfirmed,,,
@@ -957,3 +957,4 @@ D080,D,Medical passage,sampled,d,6.696,153.14
 D081,D,Hospital side ward,sampled,d,8.417,148.24
 D082,D,Galley return,sampled,d,-8.648,136.8
 D083,D,Medical lobby return,sampled,d,4.118,153.14
+F079,F,Cross passage forward of fans,sampled,f,-3.407,23.57

@@ -265,7 +265,9 @@ def forward(ctx):
     # Lower landing and passage between the court lining and sorting spaces.
     w.slab(11.58,22.04,3.18,5.41)
     w.side(3.18,11.58,22.04)
-    w.end(11.58,3.18,5.41);w.end(22.04,3.18,5.41)
+    w.end(11.58,3.18,3.45);w.end(11.58,4.37,5.41)
+    w.opening(11.58,3.91,False,-1,'G Deck · Baggage service',.92)
+    w.end(22.04,3.18,5.41)
     w.slab(17.88,22.04,5.41,6.59)
     w.end(22.04,5.41,6.59)
     w.area(16.82,17.94,5.41,6.59)
@@ -385,7 +387,10 @@ def stores(ctx):
             w.row(6.72,10.39,4.53,9.02,1,'First-class baggage',[(3.91,7.41)],3.91)
             w.path([(3.91,7.41),(3.91,12.32),(3.9,12.32)])
             continue
-        w.end(11.45,3.19,4.53)
+        w.slab(11.45,11.58,3.19,4.53)
+        w.side(3.19,11.45,11.58)
+        w.side(4.53,11.45,11.58)
+        w.path([(3.91,7.41),(3.91,13.48),(4.11,13.48),(4.11,18.65)])
         w.row(6.72,11.45,4.53,9.02,1,'First-class baggage',[(3.91,7.41)],3.91)
     w=Wing(ctx,'g',-1,2.21)
     w.slab(11.66,22.06,3.19,4.53)
@@ -420,7 +425,12 @@ def stores(ctx):
         w=Wing(ctx,'f',hand,2.19)
         a,b=22.1764,38.6356
         w.slab(a,b,3.73,5.75)
-        w.side(3.73,a,b)
+        # Cross ahead of the fans, aft of the single port opening in D.
+        w.side(3.73,24.18,b)
+        w.slab(a,24.18,0,3.73)
+        w.end(a,0,3.73)
+        w.end(24.18,0,3.73)
+        if hand>0:w.path([(-4.43,23.1),(-4.43,23.57),(4.43,23.57),(4.43,23.1)])
         w.branches(a,b,5.75,11.47,3,2,'Third-class permanent room',[(4.43,23.1)],4.43)
         if hand>0:
             w.end(a,3.73,5.75);w.end(b,3.73,5.75)

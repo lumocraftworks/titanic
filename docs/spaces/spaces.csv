@@ -418,15 +418,15 @@ F007,F,Longitudinal alley · port,R,6.63,22.18,-4.95,-3.65,-11.2776,plan envelop
 F008,F,Longitudinal alley · starboard,R,6.63,15.4,3.65,5.29,-11.2776,plan envelope,X875 X1162
 F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X147 X874 X954 X955 X956 X1254
 F010,F,Third-class open and closed berths · starboard,C,6.63,22.18,5.29,14,-11.2776,estimate,X181 X875 X988 X989 X990
-F011,F,Longitudinal alley · port,R,22.18,38.6356,-4.95,-3.65,-11.2776,plan envelope,X213 X214 X876
-F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X290 X877
+F011,F,Longitudinal alley · port,R,22.18,38.6356,-4.95,-3.65,-11.2776,plan envelope,X213 X214 X876 X1499
+F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X290 X877 X1500
 F013,F,Third-class permanent rooms · port,C,22.18,38.6356,-14,-4.95,-11.2776,estimate,X151 X876 X957 X958 X959 X960 X961
 F014,F,Third-class permanent rooms · starboard,C,22.18,38.6356,4.95,14,-11.2776,estimate,X877 X991 X992 X993 X994 X995
 F015,F,Hatches and third-class stair landing,R,-8.9132,11.58,-3.65,3.65,-11.2776,plan envelope,X122 X123 X1109 X1110 X1161 X1162
 F016,F,Squash court upper airspace,V,11.58,19.32,-3.048,3.048,-11.2776,plan envelope,
 F017,F,Racquets gallery,R,19.32,20.724,-3.048,3.048,-11.2776,plan envelope,X701 X703
 F018,F,Racquets stair,R,20.724,22.1764,-3.048,3.048,-11.2776,plan envelope,X104 X702 X703
-F019,F,No. 6 boiler casing,V,22.1764,38.6356,-3.65,3.65,-11.2776,plan envelope,
+F019,F,No. 6 boiler casing,V,24.18,38.6356,-3.65,3.65,-11.2776,comparative plate · extent inferred,
 F020,F,Main linen room,S,38.6356,56.0092,-14,-6,-11.2776,estimate,X192 X962 X963
 F021,F,Linen service and mending,S,38.6356,56.0092,-6,-4,-11.2776,estimate,X151 X153 X192 X217 X218
 F022,F,No. 5 boiler casing,V,38.6356,56.0092,-4,4,-11.2776,plan envelope,X217 X218
@@ -489,12 +489,12 @@ G004,G,Third-class enclosed cabins,C,-8.9132,6.6316,-14,-3,-13.4112,estimate,X28
 G005,G,No. 2 hatch trunk,H,-8.9132,6.6316,-3,3,-13.4112,plan envelope,X122
 G006,G,Third-class accommodation · berth divisions uncertain,C,-8.9132,6.6316,3,14,-13.4112,estimate,X013
 G007,G,First-class baggage · port,H,6.6316,11.58,-14,-3,-13.4112,plan envelope,X1079
-G008,G,Bunker hatch and mail trunk,H,6.6316,11.58,-3,3,-13.4112,plan envelope,X123 X292 X890
+G008,G,Bunker hatch and mail trunk,H,6.6316,11.58,-3,3,-13.4112,plan envelope,X123 X292
 G009,G,First-class baggage · starboard,H,6.6316,11.58,3,14,-13.4112,plan envelope,X890
 G010,G,Squash racquets court,P,11.58,20.724,-3.048,3.048,-13.4112,plan envelope,X732
 G011,G,Third-class rooms by court,C,11.58,22.1764,-14,-3.048,-13.4112,estimate,X1079 X1238 X1254
 G012,G,Court aft landing,R,20.724,22.1764,-3.048,3.048,-13.4112,plan envelope,X104 X732 X1211 X1238
-G013,G,Mail and racquets passage,R,11.58,22.1764,3.048,4.65,-13.4112,plan envelope,X182 X1080 X1211
+G013,G,Mail and racquets passage,R,11.58,22.1764,3.048,4.65,-13.4112,plan envelope,X182 X890 X1080 X1211
 G014,G,Mail sorting desks,S,11.58,22.1764,4.65,6.2,-13.4112,estimate,X181 X1080 X1081
 G015,G,Sea post office,S,11.58,22.1764,6.2,14,-13.4112,estimate,X1081
 G016,G,Port wing bunker 6,H,22.1764,38.6356,-14,-5,-13.4112,plan envelope,X265
@@ -957,3 +957,4 @@ D080,D,Medical passage,R,138.23,154.69,6.52,8.16,-5.9436,inquiry · comparative 
 D081,D,Hospital side ward,S,146.25,150.55,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494
 D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1496
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
+F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500

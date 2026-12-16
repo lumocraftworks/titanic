@@ -506,6 +506,22 @@ service_link(-8.4,136.8,'Galley return',33,82)
 service_link(-8.4,140.4,'Stores passage forward',36,79)
 service_link(-8.4,149.3,'Stores passage aft',40,79)
 
+# Split the transverse lobby from the forward end of the casing reserve.
+add('F',24.18,38.6356,-3.65,3.65,'V','No. 6 boiler casing')
+casing=spaces.pop()
+casing.update(id='F019',grade='comparative plate · extent inferred')
+spaces[spaces.index(byid['F019'])]=casing
+byid['F019']=casing
+add('F',22.1764,24.18,-3.65,3.65,'R','Cross passage forward of fans')
+cross=spaces[-1]
+cross.update(grade='comparative plate · extent inferred')
+byid[cross['id']]=cross
+for x,room in [(-3.73,'F011'),(3.73,'F012')]:
+    links.append(dict(kind='open edge',name=cross['name'],width=2.0036,
+                      points=[['F',23.57,x,'f']],spaces=[room,cross['id']],grade='model · comparative plate · fit inferred'))
+links[889].update(face='a',name='Baggage service',points=[['G',11.58,3.91,'g']],spaces=['G009','G013'],
+                  width=.885,grade='model · G plate · opening inferred')
+
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -215,9 +215,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FLOUR','G Deck · Flour store inspection',-11.09,154.801,-Math.PI/2,-.14,'i'],
  ['ELECTRIC','G Deck · Electrical stores inspection',11.09,147.66,Math.PI/2,-.14,'i'],
  ['BAGP','G Deck · Port baggage approach',-3.91,7.41,Math.PI,-.14,'g'],
- ['BAGS','G Deck · Starboard baggage inspection',3.91,7.41,Math.PI,-.14,'g'],
+ ['BAGS','G Deck · Starboard baggage and mail passage',3.91,7.41,Math.PI,-.14,'g'],
  ['COURT7','G Deck · Third-class rooms by court',-3.9,12.32,Math.PI,-.12,'g'],
- ['FPERM','F Deck · Starboard permanent rooms inspection',4.43,23.1,Math.PI,-.1,'f'],
+ ['FPERM','F Deck · Starboard permanent rooms',4.43,23.1,Math.PI,-.1,'f'],
  ['LINEN','F Deck · Linen room',-5.15,39.58,Math.PI,-.14,'f'],
  ['FSTAFF','F Deck · Stewards’ quarters',-5.65,56.94,Math.PI,-.14,'f'],
  ['ENGPORT','E Deck · Port engineers’ stair',-11.09,139.52,0,-.56,'E'],
@@ -793,7 +793,9 @@ export function guidance(pos){
  if(pos.level==='i'&&s>158.5&&s<159.51&&pos.x< -9.5)return 'Turn inboard to the stair · face aft to climb to F'
  if(pos.level==='i'&&s>158.5&&s<176)return 'Forward end of alley · turn to port and face aft to climb to F'
  if(pos.level==='E'&&s>157.9&&s<159.51&&pos.x< -5)return 'Through the port opening · face aft for the provisions stairs'
- if(pos.level==='i'&&s<178||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
+ if(pos.level==='g'&&pos.x>0&&s>6.6&&s<11.58)return 'Aft through the service door to the mail stair'
+ if(pos.level==='f'&&s>22&&s<38.64&&pos.x> -3.73)return 'Cross to port at the forward end of the alley · use the port division door'
+ if(pos.level==='i'&&s<178)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
  if(pos.level!=='B'&&label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'

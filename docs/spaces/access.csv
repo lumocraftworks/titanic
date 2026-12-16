@@ -1207,7 +1207,7 @@ X886,door,Second-class after rooms · port,inferred,,F066 F064,1,F,185.854,-4.25
 X887,door,Second-class after rooms · starboard,inferred,,F067 F065,1,F,185.854,4.25,
 X888,door,Third-class stern rooms · port,inferred,,F071 F069,1,F,202.7704,-4.25,
 X889,door,Third-class stern rooms · starboard,inferred,,F072 F070,1,F,202.7704,4.25,
-X890,door,First-class baggage · starboard,inferred,,G009 G008,1,G,10.0,3,
+X890,door,Baggage service,model · G plate · opening inferred,0.885,G009 G013,1,G,11.58,3.91,g
 X891,door,Ice machinery and ice,inferred,,G046 G047,1,G,160.711,-4.81,
 X892,door,Vegetables and poultry,inferred,,G048 G047,1,G,160.711,-3.09,
 X893,door,Ice and eggs,inferred,,G049 G050,1,G,165.5,-4.81,
@@ -1821,3 +1821,5 @@ X1495,open edge,Medical passage,model · comparative service fit inferred,0.94,D
 X1496,open edge,Galley return,model · comparative service fit inferred,0.94,D033 D082,1,D,136.8,-8.4,d
 X1497,open edge,Stores passage forward,model · comparative service fit inferred,0.94,D036 D079,1,D,140.4,-8.4,d
 X1498,open edge,Stores passage aft,model · comparative service fit inferred,0.94,D040 D079,1,D,149.3,-8.4,d
+X1499,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F011 F079,1,F,23.57,-3.73,f
+X1500,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F012 F079,1,F,23.57,3.73,f

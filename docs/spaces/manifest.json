@@ -30744,7 +30744,8 @@
    "access": [
     "X213",
     "X214",
-    "X876"
+    "X876",
+    "X1499"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -30836,7 +30837,8 @@
    ],
    "access": [
     "X290",
-    "X877"
+    "X877",
+    "X1500"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -31277,77 +31279,71 @@
    "name": "No. 6 boiler casing",
    "kind": "V",
    "box": [
-    22.1764,
+    24.18,
     38.6356,
     -3.65,
     3.65
    ],
    "strip": [
     [
-     22.1764,
+     24.18,
      -3.65,
      3.65,
-     -11.9469
+     -11.9987
     ],
     [
-     23.6727,
+     25.6256,
      -3.65,
      3.65,
-     -11.9856
+     -12.036
     ],
     [
-     25.169,
+     27.0711,
      -3.65,
      3.65,
-     -12.0242
+     -12.0734
     ],
     [
-     26.6653,
+     28.5167,
      -3.65,
      3.65,
-     -12.0629
+     -12.1108
     ],
     [
-     28.1616,
+     29.9622,
      -3.65,
      3.65,
-     -12.1016
+     -12.1481
     ],
     [
-     29.6579,
+     31.4078,
      -3.65,
      3.65,
-     -12.1403
+     -12.1855
     ],
     [
-     31.1541,
+     32.8534,
      -3.65,
      3.65,
-     -12.179
+     -12.2229
     ],
     [
-     32.6504,
+     34.2989,
      -3.65,
      3.65,
-     -12.2176
+     -12.2602
     ],
     [
-     34.1467,
+     35.7445,
      -3.65,
      3.65,
-     -12.2563
+     -12.2976
     ],
     [
-     35.643,
+     37.19,
      -3.65,
      3.65,
-     -12.295
-    ],
-    [
-     37.1393,
-     -3.65,
-     3.65,
-     -12.3337
+     -12.335
     ],
     [
      38.6356,
@@ -31356,8 +31352,9 @@
      -12.3723
     ]
    ],
+   "doors": [],
    "access": [],
-   "grade": "plan envelope"
+   "grade": "comparative plate · extent inferred"
   },
   {
    "id": "F020",
@@ -36561,8 +36558,7 @@
    ],
    "access": [
     "X123",
-    "X292",
-    "X890"
+    "X292"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -36861,6 +36857,7 @@
    ],
    "access": [
     "X182",
+    "X890",
     "X1080",
     "X1211"
    ],
@@ -60417,6 +60414,44 @@
     "X1495"
    ],
    "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "F079",
+   "deck": "F",
+   "name": "Cross passage forward of fans",
+   "kind": "R",
+   "box": [
+    22.1764,
+    24.18,
+    -3.65,
+    3.65
+   ],
+   "strip": [
+    [
+     22.1764,
+     -3.65,
+     3.65,
+     -11.9469
+    ],
+    [
+     23.1782,
+     -3.65,
+     3.65,
+     -11.9728
+    ],
+    [
+     24.18,
+     -3.65,
+     3.65,
+     -11.9987
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1499",
+    "X1500"
+   ],
+   "grade": "comparative plate · extent inferred"
   }
  ],
  "links": [
@@ -78512,21 +78547,22 @@
   {
    "id": "X890",
    "kind": "door",
-   "name": "First-class baggage · starboard",
+   "name": "Baggage service",
    "points": [
     [
      "G",
-     10.0,
-     3
+     11.58,
+     3.91,
+     "g"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · G plate · opening inferred",
+   "width": 0.885,
    "spaces": [
     "G009",
-    "G008"
+    "G013"
    ],
-   "face": "p"
+   "face": "a"
   },
   {
    "id": "X891",
@@ -89895,6 +89931,44 @@
     "D079"
    ],
    "id": "X1498"
+  },
+  {
+   "kind": "open edge",
+   "name": "Cross passage forward of fans",
+   "width": 2.0036,
+   "points": [
+    [
+     "F",
+     23.57,
+     -3.73,
+     "f"
+    ]
+   ],
+   "spaces": [
+    "F011",
+    "F079"
+   ],
+   "grade": "model · comparative plate · fit inferred",
+   "id": "X1499"
+  },
+  {
+   "kind": "open edge",
+   "name": "Cross passage forward of fans",
+   "width": 2.0036,
+   "points": [
+    [
+     "F",
+     23.57,
+     3.73,
+     "f"
+    ]
+   ],
+   "spaces": [
+    "F012",
+    "F079"
+   ],
+   "grade": "model · comparative plate · fit inferred",
+   "id": "X1500"
   }
  ]
 }
