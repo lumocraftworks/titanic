@@ -1,0 +1,26 @@
+// Read only committed studies. Local review notes never enter the public index.
+import {execFileSync} from 'node:child_process'
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+const early={exterior:1,forecastle:1,routes:2,form:3,'raised-decks':4,fittings:5,outfit:6,foredeck:7,skin:8}
+const views={1:'view=Forecastle',3:'view=Profile',7:'view=Anchor',20:'start=A4',55:'start=SMOKE55',56:'view=SternLights',57:'view=WingCab'}
+const studies=[]
+for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
+ const slug=file.match(/^docs\/([a-z0-9-]+)\.md$/)?.[1]
+ if(!slug)continue
+ const sprint=early[slug]??Number(slug.match(/^sprint(\d+)(?:-plan)?$/)?.[1])
+ if(!sprint&&slug!=='sources')continue
+ const body=git('show','HEAD:'+file)
+ const revisions=git('log','--format=%H','--',file).split('\n')
+ const title=body.split('\n')[0].replace(/^# +/,'').replace(/^.*?\d+ · /,'')
+ const sources=[...new Set(Array.from(body.matchAll(/https?:\/\/(?:[^\s()\]>"`]|\([^()\s]+\))+/g),m=>m[0].replace(/[.,;]+$/,'')))]
+ const paragraphs=body.replace(/!?\[([^\]]*)\]\([^)]+\)/g,'$1').replace(/[*`]/g,'').split(/\n\s*\n/).map(p=>p.replace(/\s+/g,' ').trim()).filter(Boolean)
+ const links=[...new Set(Array.from(body.matchAll(/\(sprint(\d+)\.md/g),m=>Number(m[1])).filter(n=>n>sprint))]
+ studies.push({slug,sprint:sprint||0,title,sources,paragraphs,revisions,links,view:views[sprint]})
+}
+studies.sort((a,b)=>b.sprint-a.sprint)
+const folder='dist/pages/research'
+mkdirSync(folder,{recursive:true})
+writeFileSync(folder+'/index.html',readFileSync('site/research.html','utf8')
+ .replace('/*studies*/',()=>JSON.stringify(studies).replaceAll('<','\\u003c')))
+console.log('Indexed',studies.length,'public studies')

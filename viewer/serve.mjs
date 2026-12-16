@@ -14,6 +14,18 @@ const files=['Plan.html','index.html','Exterior.html',...[...assets,...pieces].m
 http.createServer((req,res)=>{
  const path=req.url.split('?')[0]
  if(path==='/comments')return receive(req,res,process.env.TITANIC_INBOX||'observations',viewerOrigin)
+ if(path==='/explore/'){res.writeHead(302,{Location:'/'+req.url.slice(path.length)}).end();return}
+ const pages={'/research/':'research/index.html','/whats-new/':'whats-new/index.html',
+   '/style.css':'style.css','/titanic-aerial.webp':'titanic-aerial.webp'}
+ if(Object.hasOwn(pages,path)&&['GET','HEAD'].includes(req.method)){
+   const target='dist/pages/'+pages[path]
+   if(!fs.existsSync(target)){res.writeHead(404).end('Run npm run news to generate the archive.');return}
+   const type=target.endsWith('.css')?'text/css':target.endsWith('.webp')?'image/webp':'text/html'
+   res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'})
+   if(req.method==='HEAD')res.end()
+   else fs.createReadStream(target).pipe(res)
+   return
+ }
  const name=path==='/'?'index.html':path.slice(1)
  if(!files.includes(name)||!['HEAD','GET'].includes(req.method)){
    res.writeHead(404).end();return

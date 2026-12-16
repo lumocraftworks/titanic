@@ -56,7 +56,7 @@ if(staticSite&&/id="(?:comment|observation)"|observationText|saveComment|Noteboo
  throw Error('Local notebook leaked into the hosted explorer')
 }
 fs.writeFileSync('dist/form/index.html',page)
-if(!staticSite)fs.writeFileSync('dist/form/Exterior.html',page.replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))
+if(!staticSite)fs.writeFileSync('dist/form/Exterior.html',page.replace('../research/','https://rmstitanic.app/research/').replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))
 // The survey is a separate snapshot. Fail if the register has changed underneath it.
 const coverage=read('docs/spaces/coverage34.csv').trimEnd().split('\n').slice(1)
 if(coverage.length!==atlas.spaces.length)throw Error('Refresh the walking survey and plan/coverage34.py')

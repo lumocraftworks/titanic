@@ -264,10 +264,17 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
    // Never let the player enter an unloaded collision zone.
    return overview||required.every(n=>live.has(n))
  }
+ // Look-only frames keep the same distance thresholds. A new group still
+ // needs its first visibility pass even when the camera remains stationary.
+ const lastEye=new WeakMap()
  function closeDetail(position){
    doors?.sync(shell)
    for(const group of live.values()){
      doors?.sync(group)
+     const previous=lastEye.get(group)
+     if(previous?.equals(position))continue
+     if(previous)previous.copy(position)
+     else lastEye.set(group,new T.Vector3().copy(position))
      for(const mesh of group.userData.close){
        if(mesh.userData.boats){
          let changed=false

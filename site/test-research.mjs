@@ -1,0 +1,47 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+const browser=await chromium.launch()
+const latest=Math.max(...execFileSync('git',['ls-tree','-r','--name-only','HEAD','docs'],{encoding:'utf8'})
+ .split('\n').map(n=>Number(n.match(/^docs\/sprint(\d+)\.md$/)?.[1]||0)))
+try{
+ for(const width of [1200,375]){
+   const page=await browser.newPage({viewport:{width,height:830},hasTouch:width===375})
+   page.setDefaultTimeout(5000)
+   const errors=[]
+   page.on('pageerror',e=>errors.push(e.message))
+   await page.goto(process.argv[2]||pathToFileURL(resolve('dist/pages/research/index.html')).href)
+   const input=page.locator('input'),select=page.locator('select')
+   await select.selectOption(String(latest))
+   assert(await page.locator('li').count()>0)
+   await select.selectOption('1')
+   await input.fill('forecastle')
+   const row=page.locator('li').first()
+   const detail=row.locator('summary')
+   if(width===375)await detail.tap()
+   else await detail.press('Enter')
+   await row.getByText('Commit 3a1b374').waitFor()
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+   await input.fill('nonesuch-test')
+   assert(await page.locator('#empty').isVisible())
+   await page.locator('button').click()
+   await page.locator('#empty').waitFor({state:'hidden'})
+   await select.selectOption('20')
+   await page.getByText('Later study 21').waitFor()
+   await select.selectOption('57')
+   await input.fill('mast')
+   await row.locator('summary').click()
+   await row.locator('a[href*="norwayheritage.com"]').waitFor()
+   assert.equal(await row.getByText('View aboard').getAttribute('href'),'../explore/?view=WingCab')
+   if(process.argv[2]){
+     await page.reload()
+     assert.equal(await input.inputValue(),'mast')
+     assert.equal(await select.inputValue(),'57')
+   }
+   assert.deepEqual(errors,[])
+   await page.close()
+ }
+ console.log('Archive search, source links, revisions, keyboard, touch, zero results and Sprint '+latest+' passed')
+}finally{await browser.close()}

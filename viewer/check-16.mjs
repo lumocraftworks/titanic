@@ -59,7 +59,15 @@ for(const [section,id] of [['bridge',3],['after',11]]){
  const frame=manager.live.get(key).getObjectByName('30 ft frames')
  manager.closeDetail(eye)
  assert(frame.visible&&frame.count>0&&frame.count<frame.userData.boats.length)
+ const box=frame.userData.boats[0].box
+ const measure=box.distanceToPoint
+ let calls=0
+ box.distanceToPoint=function(p){calls++;return measure.call(this,p)}
+ manager.closeDetail(eye.clone())
+ assert.equal(calls,0,'Stationary inspection repeated distance tests')
  manager.closeDetail(new Vector3(x,-20,s))
+ assert(calls>0,'Changed height needs a new visibility pass')
+ box.distanceToPoint=measure
  assert(!frame.visible)
  let freed=false
  frame.addEventListener('dispose',()=>freed=true)
