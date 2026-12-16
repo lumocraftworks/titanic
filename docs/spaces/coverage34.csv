@@ -34,7 +34,7 @@ Boat025,Boat,"First uptake, tanks and fan trunks",void,,,
 Boat026,Boat,Starboard officers’ alley,sampled,T,3.62,39.52
 Boat027,Boat,Fourth officer,sampled,T,4.265,39.52
 Boat028,Boat,Officers’ bath,sampled,T,-4.48,45.77
-Boat029,Boat,Wireless passage,sampled,T,-3.835,45.77
+Boat029,Boat,Wireless passage,sampled,T,0,45.5
 Boat030,Boat,Marconi silent room,sampled,T,-1.42,47.23
 Boat031,Boat,Wireless operating room,sampled,T,0,46.195
 Boat032,Boat,Officers’ exit,sampled,T,6.52,41.799
@@ -252,7 +252,7 @@ C066,C,Aft well side walk · port,sampled,C,-10.8,184.9
 C067,C,Aft well side walk · starboard,sampled,C,10.8,184.9
 C068,C,Aft well and hatches 5 and 6,sampled,C,-3.54,196.06
 C069,C,Third-class smoking room,sampled,C,-6.7,206.565
-C070,C,Third-class after entrance,sampled,C,-3.54,199.19
+C070,C,Third-class after entrance,sampled,C,-1.911,202.8
 C071,C,Third-class general room,sampled,C,6.7,206.565
 C072,C,Third-class smoke room aft,sampled,C,-3.51,206.916
 C073,C,Third-class bar,sampled,C,-8.549,202.13
@@ -375,7 +375,7 @@ E050,E,Second-class turbine-side cabins,unconfirmed,,,
 E051,E,Second-class turbine-side cabins,unconfirmed,,,
 E052,E,Second-class turbine-side cabins,unconfirmed,,,
 E053,E,"Forward service, linen and casing",unconfirmed,,,
-E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,52.055
+E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,55.645
 E055,E,Forward Grand Staircase and lifts,sampled,e,-4.275,57.1
 E056,E,Baths and second uptake,unconfirmed,,,
 E057,E,Dining stair landing,sampled,z,-4.269,91.905
@@ -625,9 +625,9 @@ Boat088,Boat,Second officer,sampled,T,-4.48,33.83
 Boat089,Boat,Fifth officer,sampled,T,-4.48,40.24
 Boat090,Boat,Sixth officer,sampled,T,-4.48,43.82
 Boat091,Boat,Port WC,sampled,T,-4.48,47.41
-Boat092,Boat,Officers’ lavatory,sampled,T,-1.54,44.59
-Boat093,Boat,Stewards’ bath,sampled,T,-0.15,44.59
-Boat094,Boat,Stewards’ cabin,sampled,T,1.59,44.59
+Boat092,Boat,Officers’ lavatory,sampled,T,-1.54,44.804
+Boat093,Boat,Stewards’ bath,sampled,T,-0.15,44.804
+Boat094,Boat,Stewards’ cabin,sampled,T,1.59,44.831
 C076,C,C-74,sampled,C,-8.7,94.87
 C077,C,C-76,sampled,C,-8.7,98.62
 C078,C,C-78,sampled,C,-8.7,104.16
@@ -890,18 +890,18 @@ C335,C,Crew galley return,unconfirmed,,,
 C336,C,Covered well recess port,sampled,C,-6,199.196
 C337,C,Covered well recess starboard,sampled,C,6,199.196
 C338,C,Covered well recess port,sampled,C,-9.2,199.177
-B050,B,B-54 bedroom,sampled,B,-7.05,71.778
+B050,B,B-54 bedroom,sampled,B,-4.793,69.51
 B051,B,B-56 bedroom,sampled,B,-4.847,77.88
-B052,B,port suite alley,sampled,B,-3.96,64.81
-B053,B,port suite bath,sampled,B,-6.204,73.54
-B054,B,port dressing passage,sampled,B,-7.05,75.018
+B052,B,port suite alley,sampled,B,-3.96,66.05
+B053,B,port suite bath,sampled,B,-6.151,73.54
+B054,B,port dressing passage,sampled,B,-7.05,72.197
 B055,B,B-54 wardrobe,sampled,B,-7.91,72.77
 B056,B,B-56 wardrobe,sampled,B,-7.91,74.37
-B057,B,B-53 bedroom,sampled,B,7.05,71.778
+B057,B,B-53 bedroom,sampled,B,4.793,69.51
 B058,B,B-55 bedroom,sampled,B,4.847,77.88
-B059,B,starboard suite alley,sampled,B,3.96,64.81
-B060,B,starboard suite bath,sampled,B,6.204,73.54
-B061,B,starboard dressing passage,sampled,B,7.05,75.018
+B059,B,starboard suite alley,sampled,B,3.96,66.05
+B060,B,starboard suite bath,sampled,B,6.151,73.54
+B061,B,starboard dressing passage,sampled,B,7.05,72.197
 B062,B,B-53 wardrobe,sampled,B,7.91,72.77
 B063,B,B-55 wardrobe,sampled,B,7.91,74.37
 D067,D,After compartment · port · use unknown,sampled,V,-1.98,201.069

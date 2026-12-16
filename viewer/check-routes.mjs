@@ -62,9 +62,27 @@ for(const side of [-1,1]){
  roundTrip([[x,207.7,'N'],[y,207.7,'N'],[y,203,'N'],[x,203,'N'],[x,207.7,'h'],
  [y,207.7,'h'],[y,203,'h'],[x,203,'h'],[x,207.7,'i']])
 }
+// Join short, isolated threshold probes to the corresponding main walks.
+for(const [axis,x,s,,id] of nav.quarterDoors)if(id>=92&&axis==='s')
+ roundTrip([[0,45.5,'T'],[x,45.5,'T'],[x,s-.43,'T']])
+for(const hand of [-1,1]){
+ roundTrip([[hand*3.96,66.05,'B'],[hand*3.96,69.51,'B'],[hand*7.05,69.51,'B'],
+   [hand*7.05,73.54,'B'],[hand*5.94,73.54,'B']])
+ roundTrip([[0,57.1,'e'],[hand*3.82,57.1,'e'],[hand*3.82,48.56,'e']])
+}
 // Cross between the banks on actual landing floors. Exercise the
 // outboard returns on F and G without suggesting a route into cabins.
 roundTrip([[-3.45,202.6,'V'],[3.45,202.6,'V']])
+// Follow the public-room approaches continuously across the two D
+// landings rather than relying on isolated walks at the stair mouths.
+for(const hand of [-1,1]){
+ const x=hand*1.9113
+ roundTrip([[x,202.8,'C'],[x,207.66,'V'],[hand*3.45,207.66,'V'],
+   [hand*3.45,202.6,'V'],[x,202.6,'V'],[x,207.66,'N']])
+ roundTrip([[hand*6.46,2.9,'W'],[hand*6.46,-1.34,'L'],[hand*5.1829,-1.34,'L'],
+   [hand*5.1829,-5.48,'U'],[hand*3.85,-5.48,'U'],[hand*3.85,6.22,'U']])
+}
+roundTrip([[-7.99,1.36,'W'],[-7.99,2.9,'W'],[-6.46,2.9,'W']])
 for(const l of ['N','h','i']){
  roundTrip([[-3.23,203,l],[-3.23,207.7,l],[3.23,207.7,l],[3.23,203,l]])
 }

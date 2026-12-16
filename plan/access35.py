@@ -1,0 +1,71 @@
+"""Classify plan gaps and measure route proximity for every registered access point."""
+from collections import Counter,defaultdict
+import csv,json,math,subprocess
+from coverage34 import atlas,routes,hits,root,out,LEVELS
+levels={**LEVELS,'C':'C','ER':'Hold','EP':'Hold'}
+# Join traces only near the same named floor. Never join at intervening
+# numeric flight levels or via overlapping rectangles on different decks.
+parent=list(range(len(routes)))
+def find(i):
+    while i!=parent[i]:
+        parent[i]=parent[parent[i]]
+        i=parent[i]
+    return i
+cells={}
+near=defaultdict(list)
+by_room=defaultdict(set)
+grid=defaultdict(list)
+for room in atlas['spaces']:
+    if room['kind']=='V':continue
+    a,b,l,r=room['box']
+    for k in range(math.floor(a),math.floor(b)+1):grid[room['deck'],k].append(room)
+for i,line in enumerate(routes):
+    for x,s,k in line:
+        if not isinstance(k,str) or k.isdigit():continue
+        d='B' if k=='W' and s<0 else levels[k]
+        cell=k,round(x*10),round(s*10)
+        other=cells.setdefault(cell,i)
+        if other!=i:parent[find(i)]=find(other)
+        near[d,math.floor(s),math.floor(x)].append((s,x,k))
+        for room in grid[d,math.floor(s)]:
+            a,b,l,r=room['box']
+            if a+.15<s<b-.15 and l+.15<x<r-.15:by_room[room['id']].add(i)
+assert set(hits)==set(by_room)
+# Include C walks joined by the four-neighbour collision test. This
+# additional connection checks navigation, not triangle clearance.
+subprocess.run(['node','viewer/reach-28.mjs','--doors','--survey'],cwd=root,check=True)
+cabins=json.loads((root/'output/cdeck35.json').read_text())
+for i in cabins:parent[find(i)]=find(cabins[0])
+largest=Counter(find(i) for i in parent).most_common(1)[0][0]
+records=[]
+for room in atlas['spaces']:
+    key=room['id']
+    status='Void' if room['kind']=='V' else ''
+    if key in hits:
+        status='Main route group' if any(find(i)==largest for i in by_room[key]) else 'Separate route sample'
+    # The lower stair returns overlap the notional alley strips, but
+    # their actual longitudinal partitions have no doors to these alleys.
+    if key in ('F069','F070','G063','G064') and key in hits:
+        status='Landing overlap'
+    records.append(dict(id=key,deck=room['deck'],box=room['box'],status=status))
+subprocess.run(['node','viewer/survey-35.mjs'],cwd=root,check=True,input=json.dumps(dict(levels=levels,rooms=records)),text=True)
+records=json.loads((root/'output/room-probes35.json').read_text())
+print(Counter(r['status'] for r in records))
+with (out/'access35.csv').open('w',newline='') as f:
+    write=csv.writer(f,lineterminator='\n').writerow
+    write(['id','deck','status','viewer_level','starboard_m','station_m'])
+    for r in records:write([r.get(k,'') for k in ['id','deck','status','level','x','s']])
+counts=Counter()
+with (out/'markers35.csv').open('w',newline='') as f:
+    write=csv.writer(f,lineterminator='\n').writerow
+    write(['id','point','deck','station_m','starboard_m','within_0.35_m','nearest_level','distance_m'])
+    for link in atlas['links']:
+        for j,(d,s,x,*level) in enumerate(link['points'],1):
+            matches=[(math.hypot(u-s,v-x),k) for a in range(math.floor(s)-1,math.floor(s)+2)
+                     for b in range(math.floor(x)-1,math.floor(x)+2)
+                     for u,v,k in near[d,a,b] if not level or not level[0] or k==level[0]]
+            dist,k=min(matches,default=(math.inf,''))
+            ok=dist<=.35
+            write([link['id'],j,d,s,x,'yes' if ok else 'no',k if ok else '',round(dist,4) if ok else ''])
+            counts[ok]+=1
+print('Markers within 35 cm',counts)

@@ -34,5 +34,22 @@ for(const [i,line] of coverage.entries()){
  if(line.split(',')[0]!==room.id)throw Error('Stale route coverage for '+room.id)
  room.coverage=line.split(',').at(-4)
 }
+const survey=read('docs/spaces/access35.csv').trimEnd().split('\n').slice(1)
+const markers=read('docs/spaces/markers35.csv').trimEnd().split('\n').slice(1)
+let marker=0
+for(const [index,room] of atlas.spaces.entries()){
+ const [id,deck,status]=survey[index]?.split(',')??[]
+ if(id!==room.id||room.deck!==deck||!status)throw Error('Refresh plan/access35.py for '+room.id)
+ room.audit=status
+}
+for(const link of atlas.links){
+ link.near=link.points.map(([deck,s,x],i)=>{
+   const [id,n,d,a,b,near]=markers[marker++]?.split(',')??[]
+   if(id!==link.id||Number(n)!==i+1||d!==deck||+a!==s||+b!==x||!['yes','no'].includes(near))
+     throw Error('Refresh plan/access35.py for '+link.id)
+   return near==='yes'
+ })
+}
+if(marker!==markers.length||survey.length!==atlas.spaces.length)throw Error('Stale access audit')
 const data=JSON.stringify(atlas).replaceAll('<','\\u003c')
 fs.writeFileSync('dist/form/Plan.html',read('viewer/atlas.html').replace('/*data*/',()=>data))

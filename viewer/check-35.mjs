@@ -77,7 +77,7 @@ for(let i=0;i<ids.count;i+=3){
  test(v[0].clone().add(v[1]).add(v[2]).divideScalar(3))
  for(let k=0;k<3;k++)test(v[k].clone().lerp(v[(k+1)%3],.5))
 }
-console.log(count,'internal timber probes and 12 entrance walks passed')
+console.log(count,'internal timber probes, 12 entrance walks and 12 D compartment walks passed')
 // Require both materials in frame and reject coincident hits across each pair.
 for(const [x,y,s,yaw,pitch,left,right] of [
  [-1.02,2.924,-31.13,.141,-.553,'B.Forecastle','shell.Recess.iron'],

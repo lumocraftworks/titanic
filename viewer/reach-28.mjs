@@ -44,3 +44,13 @@ for(const [name,x,s] of nav.cabinStarts){
 }
 console.log(queue.length,'samples',missing.length,'unreached',missing.slice(0,30))
 assert.equal(missing.length,0)
+if(process.argv.includes('--survey')){
+ assert(process.argv.includes('--doors'))
+ const {readFileSync,writeFileSync}=await import('node:fs')
+ const routes=JSON.parse(readFileSync('output/paths34.json'))
+ const connected=[]
+ for(const [i,line] of routes.entries()){
+   if(line.some(([x,s,k])=>k==='C'&&cells[index(x,s)]===2))connected.push(i)
+ }
+ writeFileSync('output/cdeck35.json',JSON.stringify(connected))
+}

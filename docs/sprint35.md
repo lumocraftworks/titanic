@@ -29,3 +29,35 @@ Replace the two former leaves backed by the wall of the hatch with doors on the 
 The D crossing connects both banks. Follow the four flights down to E and the narrower pair down to F and G. Tests traverse the outboard returns on these three lower landings. The F and G tracks clip the boundaries of F069–070 and G063–064. These are tests of landing space only. The full alleys and adjoining cabins on the [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) plates remain unconfirmed. No shortcut through passenger divisions was added.
 
 The window audit counts eight faces for the four new door lights, one interior and one exterior per leaf. These do not add eight distinct windows.
+
+Compare the Boat Deck [closed pair](views/review35/ENTRY35.png) and [opened pair](views/review35/ENTRY35-open.png), then the aft D Deck [closed leaf](views/review35/AFTERD.png) and [open compartment](views/review35/AFTERD-open.png). These are independent viewer starts. Both door actions were exercised in Chromium.
+
+## Reading the access audit
+
+Use **Highlight gaps** in the deck atlas to pick out areas without a route sample and the four lower landing overlaps. The selected room remains yellow. Type any of these labels into the atlas search to review its entries across decks.
+
+| [Status](spaces/access35.csv) | Volumes | What is established |
+| --- | ---: | --- |
+| Main route group | 568 | At least one trace inside the plan rectangle belongs to the largest group of linked walks. |
+| Separate route sample | 10 | Seven roof volumes, a platform and two machinery reservations have tests outside that group. Ladder transfers are tested separately. The engine inspection circuit still needs a connection to the main walk. |
+| Landing overlap | 4 | Only a stair return lies inside the mapped alley. |
+| Standing point only | 12 | The viewer allows a local standing position. The approach remains untested. |
+| No clear sample | 12 | A walking area overlaps this envelope but the grid found no usable point. Check barriers, narrow spaces and registration. |
+| No walking area | 224 | No registered walking surface overlaps the interior on this deck. |
+| No walking level | 29 | Orlop, Lower and Tunnel lack a corresponding walking level. |
+| Void | 50 | Casing or opening, excluded from the passenger space count. |
+
+The 909 plan volumes are reservations. A group may cover several cabins, and the atlas cannot enumerate a closet that was never drawn. The 277 non-void volumes without a sample include 152 on E, F and G. With the four landing overlaps, these decks account for 156 of 281 highlighted areas. Start by comparing the aft stair returns and the longitudinal passages in the [E](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf), [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) plates. Check bulkheads and class divisions against the [inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) before connecting them.
+
+Run from the repository root after export and refresh of the plan layers.
+
+```sh
+node viewer/check-routes.mjs --survey
+python3 plan/access35.py
+npm run build
+node viewer/test-atlas.mjs
+```
+
+The 1,822 directed walks passed 95,298 floor and headroom checks and 762,384 body probes. [Study 34](sprint34.md#what-a-tested-route-means) defines a rectangle hit. Two traces are grouped when they share a 10 cm cell on the same named floor. The C Deck four-neighbour navigation test also connects traces passing through the grid reached from the cabin alley with room doors open. It visited 154,292 samples and reached all tested C cabin thresholds and starts. These connections are estimates of continuity. They do not certify a single uninterrupted mesh-tested itinerary, furnished spaces, historical access rights or wheelchair accessibility.
+
+For other reservations the survey checks viewer collision clearance on a grid with spacing up to 25 cm, inset 15 cm from the rectangle. Results depend on the nominal boundaries. [Marker audit](spaces/markers35.csv) compares every registered access point with floor samples on the same deck, respecting the named level where supplied. 777 of 1,573 points have a sample within 35 cm. The remaining 796 include hatch projections, closed shell fittings and inferred positions. Proximity alone cannot verify a crossing. The separate [door audit](spaces/doors32.csv) counts moving parts, including wardrobe leaves. Of 701 parts, 619 meet its scope, nine are partial, five reserved and 68 unresolved.
