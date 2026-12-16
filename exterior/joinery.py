@@ -27,7 +27,7 @@ def door(d,w,h,light=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
-        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','GrandEntry','AfterAccess','LowerLeaf'):
+        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','GrandEntry','AfterAccess','ForwardLeaf','B.FrontDoor','LowerLeaf'):
             from doors29 import leaves
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
@@ -48,7 +48,7 @@ def door(d,w,h,light=False):
         d.box('deck',0,.079,z,w-.09,.04,.058,True)
     for z in [.28,1.04,h-.26]:
         d.rod('iron',(-w*.5,.105,z),(-w*.5,.105,z+.105),.017,True,6)
-    reach=.101 if d.name in ('QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','GrandEntry','AfterAccess','LowerLeaf') else .154
+    reach=.101 if d.name in ('QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','GrandEntry','AfterAccess','ForwardLeaf','B.FrontDoor','LowerLeaf') else .154
     d.rod('iron',(w*.35,.081,1),(w*.35,reach,1),.026,True)
     d.rod('iron',(w*.35,reach-.001,1),(w*.35-.13,reach-.001,1),.021,True)
     # Hardware on the existing closed leaf. Keep it in the local detail file.
@@ -112,6 +112,9 @@ def joinery(batches,deck,register,q):
             if q.privateB[0]<s<q.privateB[2]:continue
             if all(abs(s-u)>.95 for u in service):
                 frame(part('B.Window',13.45,s,'B',.96),w,.895)
+                if 26.08+w/2<s<29.76-w/2:
+                    d=Parts(batches,'InnerLight','bridge',(side*13.356,s,deck(13.356,s,'B')+.96),(0,-side))
+                    frame(d,w,.895)
         for s in service:
             door(part('B.Gangway',13.45,s,'B'),1.36,1.91)
         # The Grand halls use a centred .128 m wall, unlike the solid

@@ -1584,3 +1584,21 @@ X1260,door,Workshop,model · G plate · opening inferred,0.825,G041,1,G,126.5908
 X1261,door,Starboard provisions return at M,model · G plate · opening inferred,0.885,G045 G048,1,G,158.422,11.09,i
 X1262,door,Electrical store,model · G plate · opening inferred,0.825,G045,1,G,147.66,11.71,i
 X1263,door,Stewards’ store,model · G plate · opening inferred,0.825,G045,1,G,154.011,11.71,i
+X1264,door,B-2,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.88,-1.52,B
+X1265,door,Forward bath · port,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,22.98,-1.92,B
+X1266,door,B-4,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,20.82,-5.12,B
+X1267,door,B-6,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.34,-6.67,B
+X1268,door,B-8,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,-5.1,B
+X1269,door,B-10,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,-7.4,B
+X1270,door,B-12,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B010,1,B,25.9,-5.1,B
+X1271,door,B-14,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B008,1,B,25.9,-7.4,B
+X1272,door,B-16,model · 14b forward cabins · fit inferred,0.7949999999999999,B008,1,B,26.53,-9.53,B
+X1273,door,B-1,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.88,1.52,B
+X1274,door,Forward bath · starboard,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,22.98,1.92,B
+X1275,door,B-3,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,20.82,5.12,B
+X1276,door,B-5,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.34,6.67,B
+X1277,door,B-7,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,5.1,B
+X1278,door,B-9,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,7.4,B
+X1279,door,B-11,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B010,1,B,25.9,5.1,B
+X1280,door,B-15,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B009,1,B,25.9,7.4,B
+X1281,door,B-17,model · 14b forward cabins · fit inferred,0.7949999999999999,B009,1,B,26.53,9.53,B

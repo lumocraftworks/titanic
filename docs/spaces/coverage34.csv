@@ -163,12 +163,12 @@ B001,B,Forecastle and anchor handling,sampled,W,-5.25,-0.223
 B002,B,Forward assembly space,sampled,B,-4.05,15.426
 B003,B,Officers’ ladder approach · port,sampled,B,-10.18,21.4
 B004,B,Officers’ ladder approach · starboard,sampled,B,10.18,21.4
-B005,B,Forward first-class rooms,unconfirmed,,,
-B006,B,Longitudinal alley · port,unconfirmed,,,
-B007,B,Longitudinal alley · starboard,unconfirmed,,,
-B008,B,First-class suites · port,unconfirmed,,,
-B009,B,First-class suites · starboard,unconfirmed,,,
-B010,B,Cabin service and first uptake,unconfirmed,,,
+B005,B,Forward first-class rooms,sampled,B,-3.71,18.287
+B006,B,Longitudinal alley · port,sampled,B,-5.35,26.62
+B007,B,Longitudinal alley · starboard,sampled,B,5.35,26.62
+B008,B,First-class suites · port,sampled,B,-7.4,26.109
+B009,B,First-class suites · starboard,sampled,B,7.4,26.109
+B010,B,Cabin service and first uptake,sampled,B,-3.71,26.135
 B011,B,Forward Grand Staircase and lifts,sampled,B,-3.155,52.055
 B012,B,Forward suites · port,unconfirmed,,,
 B013,B,Forward suites · starboard,unconfirmed,,,

@@ -18,7 +18,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     area('C',182.88,198.96,-13.4,13.4)
     area('P',198.96,q.widths[-1][0],-13,13)
     area('W',0,15.24,-13.1,13.1)
-    solid('B',18.12,25.9,-9.53,9.53,2.7432)
+    # Forward B cabin partitions and entrances are laid out in cabins40.
     from suites import suites
     suites(q,routes,area,solid,box)
     solid('B',154.6,157.8,-8.82,8.82,2.7432)

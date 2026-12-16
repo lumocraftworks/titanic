@@ -217,9 +217,47 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['POOL','Swimming bath',10.1,52.1,0,-.27,'Bath'],
  ['FOUNTAIN','Cooling room · fountain and dressing table',9.7,63.66,Math.PI,-.17,'Bath'],
  ['BATHS','Turkish baths · cooling room',9.85,66.55,0,-.1,'Bath'],
+ ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
+ ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
+ ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
+ ['BCROSS','B Deck · forward cross passage',-3.71,25.33,-Math.PI/2,-.13,'B'],
  ['STEAM','Hot and steam rooms',9.56,71.51,1.81,-.22,'Bath']
 ]){
  views.push([name,x,-s,yaw,pitch,level])
+ shortcuts.push(code)
+}
+// Starts use the surveyed clear point inside each room. Retain B1/B2
+// keyboard shortcuts for the existing bridge studies.
+// Keep the sofa returns and the two short access lobbies out of adjacent rooms.
+export function forwardOutline([name,a,b,l,r]){
+ const side=l<0?-1:1
+ const pts=['B-7','B-8'].includes(name)?[[a,4.36],[a,9.53],[22.63,9.53],[22.63,6.67],[b,6.67],[b,4.36]]:
+   ['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
+ return pts?pts.map(([s,x])=>[s,x*side]):[[a,l],[a,r],[b,r],[b,l]]
+}
+const outlines=nav.forwardCabins.map(forwardOutline)
+export function forwardRoom(x,s){
+ return nav.forwardCabins.find(([,a,b],i)=>{
+   if(s<=a||s>=b)return false
+   let inside=false
+   const pts=outlines[i]
+   // Orthogonal outlines only. Count crossings of the ray toward starboard.
+   for(let j=0;j<pts.length;j++){
+     const [u,v]=pts[j], [w]=pts[(j+1)%pts.length]
+     if((u>s)!==(w>s)&&v>x)inside=!inside
+   }
+   return inside
+ })
+}
+export function forwardCode(name){
+ return name.startsWith('B-')?'B'+name.slice(2).padStart(2,'0'):name.endsWith('port')?'BBATHP':'BBATHS'
+}
+for(const [name,a,b,l,r] of nav.forwardCabins){
+ const code=forwardCode(name)
+ if(shortcuts.includes(code))continue
+ const [x,s]=nav.forwardWalks.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
+ const [,,u,v]=nav.forwardFit.find(([label])=>label===name)
+ views.push([name,x,-s,Math.atan2(u-x,s-v),-.38,'B'])
  shortcuts.push(code)
 }
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
@@ -348,6 +386,9 @@ export function zone(x,y,level='W'){
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  const {smoke,library,saloon}=q.secondClass
  if(level==='B'){
+   const forward=forwardRoom(x,s)
+   if(forward)return 'B Deck · '+forward[0]+' · inferred'
+   if(s>18.12&&s<29.76&&(ax<9.53||s>26.08))return 'B Deck · forward passage'
    const room=nav.parlours.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'B Deck · '+room[0]
  }
@@ -634,7 +675,7 @@ export function guidance(pos){
  if(pos.level==='E'&&s>157.9&&s<159.51&&pos.x< -5)return 'Through the port opening · face aft for the provisions stairs'
  if(pos.level==='i'&&s<178||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
- if(label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
+ if(pos.level!=='B'&&label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'
  if(pos.level==='f'&&s>0&&pos.x>0)return 'Aft to the mail stair · forward to the third-class stair'
  if(pos.level==='f'&&pos.x<0)return 'Port stairs · from forward face aft for G · from aft face forward for E'
@@ -743,6 +784,12 @@ export function guidance(pos){
  if(pos.level==='C'&&s<186&&a>9.8)return 'Third-class well · raised gate to second-class promenade'
  if(pos.level==='W'&&s>=0&&s<5&&a>5.89&&a<7.15)return 'Third class · through the doorway to D Deck'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
+ if(pos.level==='B'&&s>18.12&&s<29.76&&(a<9.53||s>26.08)){
+   if(label.endsWith(' · inferred'))return 'Return to the passage and follow it forward to the open deck'
+   if(s>27)return 'Current model ends here · return forward to the cross passage'
+   if(s>24.8&&a>7.8)return 'Turn aft into the short recess for '+(pos.x<0?'B-16':'B-17')
+   return 'Forward to the open deck · outboard at the aft crossing for B-16 or B-17'
+ }
  if(pos.level==='B'&&s<26)return 'Bow · single port stair to the well. A Deck · climb aft on either side'
  if(pos.level==='A'&&a>10.75&&s<27.35)return s<24?'Go aft to the gap between flights · turn inboard for B Deck':'Bow · turn inboard between flights, then forward down to B'
  if(pos.level==='A'&&a>10.5&&s>161)return 'Turn inboard before the crane, then aft to the crew ladder'

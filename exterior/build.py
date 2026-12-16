@@ -349,6 +349,8 @@ from joinery import grand_entrances
 grand_entrances(batches,deck_z)
 import lower36
 lower36.build(q,routes,box,batches,deck_z,face)
+import cabins40
+cabins40.fit(routes,box,batches,deck_z)
 routes['leaves']=doors29.leaves
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),

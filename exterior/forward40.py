@@ -9,16 +9,19 @@ HALF=.298
 
 def end_wall(routes,box,solid):
     # Keep B-16 and the opposite cabin sealed behind their recessed lights.
-    solid('B',END+.18,48,-13.45,13.45,2.62)
-    routes['obstacles'].append(['B',END,END+.18,-13.45,13.45])
+    from cabins40 import END as aft
+    solid('B',aft,48,-13.45,13.45,2.62)
+    routes['areas'].append(['B',END,aft,-13.4,13.4])
+    for side in [-1,1]:routes['obstacles'].append(['B',END,END+.18,*sorted([side*9.53,side*13.45])])
     def panel(l,r,z,h):
         box('shell','chalk',(l+r)/2,END+.09,z,r-l,.18,h)
-    panel(-13.45,13.45,0,1.16)
-    panel(-13.45,13.45,2.13,.49)
-    panel(-LIGHT+HALF,LIGHT-HALF,1.16,.97)
     for side in [-1,1]:
+        edge=sorted([side*9.53,side*13.45])
+        panel(*edge,0,1.16)
+        panel(*edge,2.13,.49)
+        panel(*sorted([side*9.53,side*(LIGHT-HALF)]),1.16,.97)
         panel(*sorted([side*(LIGHT+HALF),side*13.45]),1.16,.97)
-        box('shell','glass',side*LIGHT,END+.115,1.15,HALF*2+.018,.034,.99)
+        box('shell','pane',side*LIGHT,END+.10,1.15,HALF*2+.018,.008,.99)
 
 def glazing(hand,batches,deck):
     x=hand*LIGHT
@@ -49,21 +52,22 @@ def overhead(box,face,z):
                                   (X,v,z+2.75),(x,u,z+2.75)])
         box('shell','chalk',side*12.75,20.50,z+2.70,.74,2.85,.05)
         # The wing apron meets the running beam on the inside of the plate.
+        box('shell','chalk',side*11.94,24.73,z+2.39,2.39,5.26,.042)
         box('bridge','chalk',side*12.92,23.57,z+2.32,.105,8.55,.105)
-        for s in [19.18,20.63,22.06,23.82,25.58,27.24]:
+        for s in [19.075,20.63,22.06,23.82,25.58,27.24]:
             box('bridge','chalk',side*11.85,s,z+2.32,2.26,.072,.15)
             box('bridge','chalk',side*11.85,s,z+2.31,2.29,.142,.026)
-            if s not in (19.18,22.06,23.82):continue
+            if s not in (19.075,22.06,23.82):continue
             # Curved steel knee, web and lower flange at each supporting post.
             for i in range(10):
                 t,u=i*pi/20,(i+1)*pi/20
-                def edge(v,offset=0):
-                    return side*(12.44+.57*sin(v)),z+1.77+.55*cos(v)+offset
+                def edge(v):
+                    return side*(12.44+.63*sin(v)),z+1.77+.55*cos(v)
                 x,h=edge(t);X,H=edge(u)
                 for y in [s-.015,s+.015]:
                     face('bridge','chalk',[(x,y,h),(X,y,H),(X,y,z+2.33),(x,y,z+2.33)])
                 face('bridge','chalk',[(x,s-.052,h),(X,s-.052,H),(X,s+.052,H),(x,s+.052,h)])
     box('shell','chalk',0,19.44,z+2.70,8.4,.72,.05)
-    for s in [19.18,20.63,22.06]:
+    for s in [19.075,20.63,22.06]:
         box('bridge','chalk',0,s,z+2.32,21.44,.072,.15)
         box('bridge','chalk',0,s,z+2.31,21.44,.142,.026)

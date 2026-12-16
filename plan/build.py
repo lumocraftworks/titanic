@@ -277,6 +277,12 @@ for leaf in nav['leaves']:
         assert old['spaces']==ids and old['kind']=='door'
         old.update(fit)
     else:links.append(fit)
+# Preserve the outer B entrance IDs. Record each internal threshold with
+# its actual model centre, even inside a shared planning envelope.
+for leaf in nav['leaves']:
+    if leaf['family']!='ForwardLeaf':continue
+    links.append(dict(kind='door',name=leaf['label'],points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']],
+                      width=leaf['w'],grade='model · 14b forward cabins · fit inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

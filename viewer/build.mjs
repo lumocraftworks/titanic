@@ -1,3 +1,4 @@
+import {forwardCode,forwardOutline} from './walk.js'
 import {execFileSync} from 'node:child_process'
 import {build} from 'esbuild'
 import fs from 'node:fs'
@@ -29,6 +30,10 @@ atlas.fitted=nav.lowerRooms.map(([k,a,b,l,r,label],i)=>{
  if(door.level!==k||door.label!==label)throw Error('Stale room schedule at '+i)
  return {id:'R36-'+String(i+1).padStart(3,'0'),deck:label[0],name:label.split(' · ').at(-1),box:[a,b,l,r],door:[door.s,door.x]}
 })
+for(const [name,...box] of nav.forwardCabins){
+ const door=nav.leaves.find(d=>d.family==='ForwardLeaf'&&d.label===name)
+ atlas.fitted.push({id:forwardCode(name),deck:'B',name,box,outline:forwardOutline([name,...box]),door:[door.s,door.x]})
+}
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
 const result=await build({define:{__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision),__COMMENT_URL__:JSON.stringify(feedback)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
