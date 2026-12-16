@@ -384,7 +384,7 @@ E059,E,Stewards’ stair foot,plan envelope,2.46,10.6646,X088 X112 X862,,,X1121 
 E060,E,Reciprocating engine access,plan envelope,5.14,10.6646,X1160,,,X165 X1069 X1122 X1123 X1159,unreviewed,S18,,,,individual boundaries and access,,
 E061,E,Reciprocating engine access,plan envelope,1.34,10.6646,,,,X1069 X1123 X1124 X1212 X1214,unreviewed,S18,,,,individual boundaries and access,,
 E062,E,Reciprocating engine access,plan envelope,1.2508,12.1246,,,,X1070 X1116 X1124 X1209 X1229 X1231,unreviewed,S18,,,,individual boundaries and access,,
-E063,E,Reciprocating engine access,plan envelope,15.9092,14.8846,X1106,,,X183 X1070 X1107 X1116 X1188,unreviewed,S18,,,,individual boundaries and access,,
+E063,E,Reciprocating engine access,plan envelope,15.9092,14.8846,X1106 X1527,,,X183 X1070 X1107 X1116 X1188,unreviewed,S18,,,,individual boundaries and access,,
 E064,E,Turbine access and sanitary rooms,plan envelope,5.8,14.8846,X1151 X1152 X1501 X1502,,,X167 X168 X1071 X1125 X1189 X1210,unreviewed,S18,,,,individual boundaries and access,,
 E065,E,Turbine access and sanitary rooms,plan envelope,1.34,10.6646,X1126 X1213,,,X1071 X1125 X1215,unreviewed,S18,,,,individual boundaries and access,,
 E066,E,Turbine access and sanitary rooms,plan envelope,1.2508,10.6646,X1126,,,X1072 X1127 X1230 X1232,unreviewed,S18,,,,individual boundaries and access,,
@@ -566,7 +566,7 @@ Hold013,Hold,Transverse bunker 2,plan envelope,2.7432,28,X157 X1509 X1510,,,X276
 Hold014,Hold,Boiler room 2 and stokehold,plan envelope,15.5448,28,X157 X1523 X1524,,,X232 X307 X308 X309,unreviewed,S18,,,,individual boundaries and access,,
 Hold015,Hold,Transverse bunker 1,plan envelope,2.7432,28,X160 X1511 X1512,,,X279 X312,unreviewed,S18,,,,individual boundaries and access,,
 Hold016,Hold,Boiler room 1 and stokehold,plan envelope,8.2296,28,X160 X163 X1525 X1526,,,X236 X310 X311 X312,unreviewed,S18,,,,individual boundaries and access,,
-Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X163 X166 X1249,,,X196 X313,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
+Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X163 X166 X1249 X1527,,,X196 X313,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold018,Hold,Turbine room and condensers,plan envelope,17.3736,28,X166 X169,,,X200 X314,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold019,Hold,Electrical generating room,plan envelope,19.2024,28,X169 X173,,,X287 X315 X324 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold020,Hold,Shaft tunnel · port,plan envelope,33.8328,14,,,,X317 X325,unreviewed,S18,,,,individual boundaries and access,,

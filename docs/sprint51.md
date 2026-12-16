@@ -31,3 +31,11 @@ The [inquiry on crew accommodation](https://titanicinquiry.org/BOTInq/BOTReport/
 Compare the [G Deck plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) with the [gap ledger](spaces/gaps36.csv). **LADDER6P** and **LADDER6S** begin at opposite sides of the after firing aisle. In the five other rooms the trial ladders start at the forward aisle. The No. 5 starboard landing stays inside the pool’s inboard edge. Paired placement, the 5.73 m climb, partial G landings, guard rails and working widths are inferred. Each is a first section only. The remaining ascent to E and the fidleys needs section evidence. Do not count a reached landing as a walkable bunker volume.
 
 Checks 48 and 51 exercise the coal doors and ladder returns. The survey samples eight points around the visitor throughout the climb and over the lip. Twelve more G reservations have a connected inspection landing, leaving 24 E–G reservations for review. The No. 5 coal pockets forward and aft of the pool remain unresolved.
+
+## Port engine ladder
+
+**ENGINEEXIT** starts on the engine floor at x −0.99 m, station 139.55 m. Press E or tap Climb. Step out onto the guarded extension of **ENGINELOOK**, turn to port and open the door to Scotland Road. From E Deck walk inboard toward the opening to descend.
+
+The [crew escape description](https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) establishes ladders and gratings in the engine rooms and describes access from E Deck into the engine room in an emergency. The [E Deck comparison](sprint50.md#e-deck-machinery-boundaries) suggests a landing near L. X1527 is a reconstruction connecting those spaces. The single uninterrupted 10.92 m climb, 36 rungs, width, rail returns and choice of landing are **inferred**. This route ends on E Deck. It does not establish the emergency door position or the continuation to Boat Deck. Reserved areas E061 and E062 farther forward still need evidence.
+
+The final survey recorded 3,865 directed traces and 1,240,472 body probes. The 1,527 access records include proposed routes. Check 51 verifies that the new destinations belong to the main route network and that a visitor approaching off-centre aligns between the uprights.

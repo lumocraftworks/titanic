@@ -63,3 +63,22 @@ doors.advance(1)
 for(const d of coal)assert(clear(d.x,-d.s,d.level),d.label)
 useDoorCollision(null)
 console.log('Twelve coal doors and ladder returns at three speeds passed')
+verify('ENGINEEXIT')
+const [foot,head,station]=nav.escape51
+const low={x:foot,y:-station,level:'ER'},high={x:head,y:-station,level:'E'}
+assert.deepEqual(ladder(low),high)
+assert.deepEqual(ladder(high),low)
+for(const speed of [1,3,6])assert.deepEqual(walk({...high},1,0,Math.PI/2,.2,speed),low)
+for(const base of [low,...nav.ladders51.map(([,x,s])=>({x,y:-s,level:'ER'}))]){
+ const top=ladder(base)
+ const up=ladderTrip(base,top),down=ladderTrip(top,base)
+ for(let i=0;i<=100;i++){
+  const p=up.at(i/100),r=down.at(1-i/100)
+  assert(p.every((v,j)=>Math.abs(v-r[j])<.0001))
+ }
+ const approach=base===low?{...base,y:base.y+.24}:{...base,x:base.x+.24}
+ const trip=ladderTrip(approach,ladder(approach))
+ const [x,h,s]=trip.at(.5)
+ assert(Math.hypot(x-base.x,s+base.y)<.001&&Number.isFinite(h))
+}
+console.log('Engine ladder to E and centred travel on all 13 engineering ladders passed')

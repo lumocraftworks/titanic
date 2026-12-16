@@ -27925,7 +27925,8 @@
     "X1106",
     "X1107",
     "X1116",
-    "X1188"
+    "X1188",
+    "X1527"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42538,7 +42539,8 @@
     "X166",
     "X196",
     "X313",
-    "X1249"
+    "X1249",
+    "X1527"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -90560,6 +90562,31 @@
    "spaces": [
     "Hold016",
     "G037"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "Port engine inspection landing",
+   "width": 0.68,
+   "points": [
+    [
+     "Hold",
+     139.55,
+     -0.99,
+     "ER"
+    ],
+    [
+     "E",
+     139.55,
+     -2.05,
+     "E"
+    ]
+   ],
+   "grade": "model · inspection connection inferred",
+   "id": "X1527",
+   "spaces": [
+    "Hold017",
+    "E063"
    ]
   }
  ]

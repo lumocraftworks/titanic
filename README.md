@@ -54,6 +54,8 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **SHOPSTAIR** · [Engineering stores](docs/sprint49.md) | Descend to the starboard workshop. Try **OILSTAIR** for the port stores. Both stair positions are inferred. |
 | **CIRCULATOR** · [Pumps and tanks](docs/sprint49.md#engineering-auxiliaries) | Inspect the turbine-room drive and **AIRPUMP**, then try **FEEDPUMP** and **ASH**. |
 | **ENGINELOOK** · [Machinery and crew spaces](docs/sprint50.md) | Look down from E Deck, then inspect **AUXCOND**, **HEATERS**, **EVAP** and **COOLERS** in the engine rooms. |
+| **ENGINEEXIT** · [Engine ladder and tunnels](docs/sprint51.md) | Press **E** or tap **Climb** for the inferred E Deck connection. Try **HALL** for refrigeration, or walk aft from **DYNAMO** through N and O to **TAIL**. |
+| **COAL** · [Boiler rooms](docs/sprint51.md#coal-passages-and-boiler-ladders) | Open a side door to inspect the coal pocket. **LADDER6P** starts at a trial ladder to a G Deck landing. Walk toward the opening to descend. |
 | **BAGS** · [Baggage and berths](docs/sprint49.md#closing-the-remaining-separate-f-and-g-walks) | Walk aft to the mail stair. From **FPERM**, cross to port ahead of the fans. |
 | **ENGPORT** · [Engineering accommodation](docs/sprint37.md) | Descend to the F Deck officers’ alley. Try **ENGSTBD** for the transverse stair on the other side. |
 | **HOLD3** · [Cargo inspections](docs/sprint37.md) | Use **HOLD1**, **HOLD2**, **HOLD3**, **HOLD4P**, **HOLD4S**, **HOLD5** or **HOLD6** to inspect individual spaces. Access ladders remain unresolved. |

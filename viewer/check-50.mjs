@@ -19,7 +19,8 @@ for(const [name,h,a,b,l,r,s,ref] of nav.casing50){
  assert(reaches(h*(l+.99),s,k),name+' inner floor missing from graph')
 }
 for(const station of [121,123,125,129,136,139.55,143,145])assert(!clear(0,-station,'E'))
-assert(!clear(-3.14,-139.55,'E'),'Inspection rail')
+assert(clear(-3.14,-139.55,'E'),'Guarded ladder opening')
+for(const s of [138.79,140.47])assert(!clear(-3.14,-s,'E'),'Inspection rail')
 console.log('Seven E Deck destinations connected, casing void and inspection rail preserved')
 
 const counts={}

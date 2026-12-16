@@ -1861,3 +1861,5 @@ X1525,ladder,No. 1 port inspection landing,model · partial escape · landing in
 X1525,ladder,No. 1 port inspection landing,model · partial escape · landing inferred,0.64,Hold016 G035,2,G,113.9176,-7.04,Bunker
 X1526,ladder,No. 1 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold016 G037,1,Hold,112.8476,7.04,ER
 X1526,ladder,No. 1 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold016 G037,2,G,113.9176,7.04,Bunker
+X1527,ladder,Port engine inspection landing,model · inspection connection inferred,0.68,Hold017 E063,1,Hold,139.55,-0.99,ER
+X1527,ladder,Port engine inspection landing,model · inspection connection inferred,0.68,Hold017 E063,2,E,139.55,-2.05,E

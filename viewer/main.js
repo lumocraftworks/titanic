@@ -574,13 +574,13 @@ async function init(){
      sun.shadow.camera.updateProjectionMatrix()
      renderer.shadowMap.needsUpdate=true
    }
-   const place=climb?.crew?'Firemen’s spiral · '+(pos.x<0?'port':'starboard'):climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
+   const place=climb?.engineering?'Engineering ladder · inferred':climb?.crew?'Firemen’s spiral · '+(pos.x<0?'port':'starboard'):climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
    const destination=!overview&&!climb&&ladder(pos)
    const canClimb=!!destination
    $('climb').hidden=!!tour||!canClimb
    const mobile=document.body.classList.contains('touch')
    let tip=overview||climb?'':guidance(pos)
-   if(mobile&&canClimb)tip=destination.level==='Bunker'||destination.level==='F'||pos.level==='A'?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
+   if(mobile&&canClimb)tip=floor(destination.x,destination.y,destination.level)>floor(pos.x,pos.y,pos.level)?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
    else if(mobile)tip=tip.replace('press E','tap Climb')
    if($('tip').textContent!==tip)$('tip').textContent=tip
    $('tip').hidden=!!tour||!tip||!$('hint').hidden

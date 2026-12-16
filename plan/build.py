@@ -541,6 +541,10 @@ for n,x,s,t in nav['ladders51']:
                       points=[['Hold',s,x,'ER'],['G',t,x,'Bunker']],width=.64,
                       grade='model · partial escape · landing inferred'))
 
+foot,head,station=nav['escape51']
+links.append(dict(kind='ladder',name='Port engine inspection landing',width=.68,
+                  points=[['Hold',station,foot,'ER'],['E',station,head,'E']],
+                  grade='model · inspection connection inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

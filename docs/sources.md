@@ -179,3 +179,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Paired doors, E Deck casings and distilling plant
 
 [Study 50](sprint50.md) records the paired-leaf audit, registration of the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and equipment from the [1911 machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html). It distinguishes documented capacities from inferred foundations and working clearances.
+
+## Upper hull, shaft tunnels and machinery access
+
+[Study 51](sprint51.md) compares two Titanic departure photographs with the exterior viewer, places the Hall engines using the [1911 installation account](https://www.encyclopedia-titanica.org/refrigerating-installation.html) and applies the [tank-top door offsets](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html). The [inquiry](https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) identifies escape destinations. Ladder positions and partial bunker landings are inferred.

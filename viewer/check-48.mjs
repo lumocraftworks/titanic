@@ -39,7 +39,7 @@ for(const path of nav.plantWalks)for(const reverse of [false,true])for(const spe
  assert.equal(steps.length,0)
 }
 useDoorCollision(null)
-console.log('29 boilers, ten gate pairs of approaches, seven views and two-way walks at three speeds passed')
+console.log('29 boilers, ten gate approaches, seven views and two-way walks at three speeds passed')
 const first=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)
 assert(first>=0)
 const reached=new Set([first])

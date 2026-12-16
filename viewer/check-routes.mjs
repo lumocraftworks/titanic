@@ -366,6 +366,18 @@ for(const sign of [-1,1]){
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])
 }
 for(const path of nav.plantWalks)roundTrip(path)
+{
+ const [x,u,s]=nav.escape51
+ const foot={x,y:-s,level:'ER'},head={x:u,y:-s,level:'E'}
+ assert.deepEqual(ladder(foot),head)
+ assert.deepEqual(ladder(head),foot)
+ const z=floor(u,-s,'E')
+ for(let i=0;i<=220;i++){
+   envelope(x,s,q.levels.ER+(z-q.levels.ER)*i/220,'engine ladder')
+   envelope(x+(u-x)*i/220,s,z,'engine ladder head')
+ }
+ if(traces.length)traces.push([[x,s,'ER'],[u,s,'E']])
+}
 for(const [n,x,s,t] of nav.ladders51){
  const foot={x,y:-s,level:'ER'},head={x,y:-t,level:'Bunker'}
  assert.deepEqual(ladder(foot),head)

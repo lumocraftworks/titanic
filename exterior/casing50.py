@@ -35,12 +35,32 @@ def fit(ctx):
             z=deck(w.x(x),t,'E')+w.z(t)-q.levels['E']
             return Parts(batches,key,zone(t),(w.x(x),t,z))
         if landing:
-            bar=fixture('InspectionRail',l+.04,(a+b)/2,.105,b-a)
-            for t in [-1.04,0,1.04]:
-                bar.rod('iron',(0,t,0),(0,t,1.08),.034,True)
-                bar.rod('iron',(0,t,0),(0,t,.09),.078,True)
-            for z in [.52,1.06]:bar.rod('buff',(0,-1.11,z),(0,1.11,z),.029,True)
-            bar.box('iron',0,0,0,.064,b-a,.11,True)
+            # Inferred transverse landing. Keep each shoulder guarded.
+            foot,head=-.99,-2.05
+            nav['escape51']=[foot,head,s]
+            nav['plantWalks'].append([[.45,138.83,'ER'],[foot,138.83,'ER'],[foot,s,'ER']])
+            nav['lowerPaths'].append([[-4.09,s,'E'],[head,s,'E']])
+            w.area(s-.32,s+.32,1.78,l+.01)
+            w.piece(s-.55,s+.55,1.5,l,-.085,.085,'port')
+            Z=deck(head,s,'E')+w.z(s)-q.levels['E']
+            H=Z-q.levels['ER']
+            d=Parts(batches,'Escape51',zone(s),(0,s,Z))
+            for j in (-1,1):
+                start=j*.55
+                end=(s-a-.03 if j>0 else s-b+.03)
+                nav['obstacles'].append(['E',*sorted([s-start,s-end]),-3.18,-3.10])
+                for x,y in [(-3.14,end),(-3.14,start),(-1.51,start)]:
+                    d.rod('iron',(x,y,0),(x,y,1.09),.032,True)
+                for h in [.07,.54,1.055]:
+                    d.pipe('iron' if h<.1 else 'buff',[(-3.14,end,h),(-3.14,start,h),(-1.51,start,h)],.031,True)
+                d.box('iron',-.57,j*.34,-H,.063,.061,H+1.06)
+                d.rod('iron',(-.57,j*.34,1.04),(-1.51,start,1.04),.032,True)
+                for i in range(1,5):
+                    d.box('port',-.57,j*.34,-i*H/5,.09,.079,.15,True)
+            for i in range(1,37):
+                h=H*(i/36-1)
+                d.rod('iron',(-.57,-.34,h),(-.57,.34,h),.026,True)
+            nav['obstacles'].append(['ER',s-.38,s+.38,-.62,-.52])
             # Enclose the other three sides of the casing cut above the shaft.
             w.piece(a,b,-3.15,-3.1,-.59,2.99)
             for t in (a,b):w.piece(t-.03,t+.03,-3.1,3.1,-.59,2.99)
