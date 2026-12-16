@@ -14,7 +14,17 @@ for(const [name] of nav.forwardCabins){
 }
 for(const side of [-1,1]){
  assert.equal(forwardRoom(side*8.96,26.53),undefined)
- assert.equal(forwardRoom(side*8,22.2)[0],side<0?'B-8':'B-7')
+ assert.equal(forwardRoom(side*8,22.2)[0],side<0?'B-10':'B-9')
+}
+// A sofa can fit against a wall but still leave no place for a sitter.
+for(const [name,type,x,s,w,h,sign,axis] of nav.forwardFit){
+ if(type!=='Sofa')continue
+ const approach=[-.4,0,.4].some(offset=>{
+   const px=x+(axis?offset:sign*(w/2+.35))
+   const ps=s+(axis?-sign*(h/2+.35):offset)
+   return forwardRoom(px,ps)?.[0]===name&&clear(px,-ps,'B')
+ })
+ assert(approach,name+' sofa has no clear approach')
 }
 for(const d of doors){
  assert(!clear(d.x,-d.s,'B'),d.label)

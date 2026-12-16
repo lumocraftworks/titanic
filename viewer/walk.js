@@ -228,11 +228,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
 }
 // Starts use the surveyed clear point inside each room. Retain B1/B2
 // keyboard shortcuts for the existing bridge studies.
-// Keep the sofa returns and the two short access lobbies out of adjacent rooms.
+// Keep the two short access lobbies out of adjacent rooms.
 export function forwardOutline([name,a,b,l,r]){
  const side=l<0?-1:1
- const pts=['B-7','B-8'].includes(name)?[[a,4.36],[a,9.53],[22.63,9.53],[22.63,6.67],[b,6.67],[b,4.36]]:
-   ['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
+ const pts=['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
  return pts?pts.map(([s,x])=>[s,x*side]):[[a,l],[a,r],[b,r],[b,l]]
 }
 const outlines=nav.forwardCabins.map(forwardOutline)
@@ -256,7 +255,7 @@ for(const [name,a,b,l,r] of nav.forwardCabins){
  const code=forwardCode(name)
  if(shortcuts.includes(code))continue
  const [x,s]=nav.forwardWalks.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
- const [,,u,v]=nav.forwardFit.find(([label])=>label===name)
+ const [,,u,v]=nav.forwardFit.find(([label,type])=>label===name&&(!['B07','B08'].includes(code)||type==='Sofa'))
  views.push([name,x,-s,Math.atan2(u-x,s-v),-.38,'B'])
  shortcuts.push(code)
 }

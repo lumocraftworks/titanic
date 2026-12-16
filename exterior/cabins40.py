@@ -48,7 +48,6 @@ def fit(nav,box,batches,deck):
             name=label(n)
             lo,hi=bounds(x-w/2,x+w/2)
             _,a,b,l,r=next(row for row in rooms if row[0]==name)
-            if n==8 and style=='Sofa':l,r=bounds(6.67,9.53);b=22.63
             assert a<s-h/2 and b>s+h/2 and l<lo and r>hi,(name,style)
             nav['obstacles'].append(['B',s-h/2,s+h/2,lo,hi])
             fixtures.append([name,style,hand*x,s,w,h,orientation or (hand if w>=h else 1),w>=h])
@@ -74,8 +73,7 @@ def fit(nav,box,batches,deck):
         across(20.82,4.36,6.67,(5.12,.83))
         along(6.67,18.12,21.86,(21.34,.83))
         across(21.86,4.36,9.53)
-        along(6.67,22.63,24.76)
-        across(22.63,6.67,9.53)
+        along(6.67,21.86,24.76)
         across(24.76,4.36,9.53,(5.1,.83),(7.4,.83))
         # Port B16 and starboard B17 open through the inboard corner.
         across(25.9,4.36,8.39,(5.1,.83),(7.4,.83))
@@ -93,7 +91,7 @@ def fit(nav,box,batches,deck):
         room(4,18.12,20.82,4.36,6.67,'s',20.82,5.12,1,spur+[(5.12,21.34),(5.12,19.56)])
         room(6,18.12,21.86,6.67,9.53,'x',6.67,21.34,1,spur+[(8.14,21.34),(8.14,20.2)])
         room(8,21.86,24.76,4.36,6.67,'s',24.76,5.1,1,cross+[(5.1,25.33),(5.1,23.42)])
-        room(10,22.63,24.76,6.67,9.53,'s',24.76,7.4,1,cross+[(7.4,25.33),(7.4,23.99)])
+        room(10,21.86,24.76,6.67,9.53,'s',24.76,7.4,1,cross+[(7.4,25.33),(7.4,23.99)])
         for n,x in [(12,5.1),(14,7.4)]:
             room(n,25.9,END,4.36 if n==12 else 6.67,6.67 if n==12 else 9.53,
                  's',25.9,x,-1,cross+[(x,25.33),(x,26.62),(x+.25,26.62),(x+.25,28.52)])
@@ -107,11 +105,11 @@ def fit(nav,box,batches,deck):
         item(6,'Bed',8.07,18.74,1.97,.81)
         item(6,'Bed',8.97,20.59,.78,1.97)
         item(6,'Basin',7.14,19.69,.52,.7)
-        item(8,'Bed',6.11,23.22,.76,1.97)
+        item(8,'Bed',6.11,23.63,.76,1.97)
         # Optional sofa positions in the eight rooms listed by the B key.
-        item(8,'Sofa',8.0,22.245,1.91,.55,-1)
+        item(8,'Sofa',5.51,22.245,1.91,.55,-1)
         item(10,'Bed',8.99,23.695,.77,1.97)
-        item(10,'Sofa',7.64,23.02,1.66,.57,-1)
+        item(10,'Sofa',7.64,22.245,1.82,.57,-1)
         for n,x in [(12,6.1),(14,8.94)]:
             item(n,'Bed',x,28.43,.8,1.97)
             item(n,'Basin',x-.91,29.35,.66,.49)
