@@ -1,4 +1,6 @@
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
+import {cutaway,workingPassage} from './escape52.js'
+import {sectionViewer} from './section52.js'
 import {destinations} from './destinations.js'
 import {lighting} from './lighting.js'
 import {comments} from './comments.js'
@@ -6,7 +8,7 @@ import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
-import {clear,useDoorCollision,q} from './walk.js'
+import {clear,useDoorCollision,q,escapeAt} from './walk.js'
 import {p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
@@ -110,6 +112,7 @@ async function init(){
  figures()
  $('figures').onclick=()=>{people.visible=!people.visible;figures()}
  const pos={},keys=new Set()
+ const renderSection=sectionViewer()
  let climb=null
  let yaw,pitch,eye,standing,drag,locked=false,overview=false,range=208,shadowAt=-999
  let start=performance.now(),frames=0,slow=0,fast=0,compact=false
@@ -295,8 +298,18 @@ async function init(){
    }else{
      keys.clear();touch.reset();dialog()?.close()
    }
+   startTour(path,button.textContent)
+ }
+ $('followEscape').onclick=()=>{
+   const section=escapeAt(pos)
+   if(!section||section.up||pos.level!=='E'||tour||climb||overview)return
+   keys.clear()
+   touch.reset()
+   startTour(workingPassage(section.row.top),'Escape stair',true)
+ }
+ function startTour(path,name,escape=false){
    pose(true)
-   tour={path,original:[...path],name:button.textContent}
+   tour={path,original:[...path],name,escape}
    $('tour').hidden=false
    $('pauseWalk').textContent='Pause'
    $('stage').textContent=instruction(path[0])
@@ -322,6 +335,7 @@ async function init(){
      $('pauseWalk').textContent='Resume'
    }
    if(result.done){
+     if(tour.escape){stopWalk();return}
      tour.finished=tour.paused=true
      $('stage').textContent='Arrived'
      $('pauseWalk').textContent='Walk back'
@@ -400,7 +414,15 @@ async function init(){
  }
  window.onblur=()=>{keys.clear();drag=null}
  function useLadder(){
-   const to=!tour&&!overview&&!climb&&ladder(pos)
+   if(tour||overview||climb)return
+   const section=escapeAt(pos)
+   if(section){
+     touch.reset()
+     keys.clear()
+     climb=cutaway(section,floor)
+     return
+   }
+   const to=ladder(pos)
    if(to){touch.reset();pose(true);climb=ladderTrip(pos,to)}
  }
  $('climb').onclick=useLadder
@@ -472,6 +494,7 @@ async function init(){
    if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
    if(e.code==='Escape')stopWalk()
    if(e.repeat)return
+   if(e.code==='KeyG'&&!$('followEscape').hidden){$('followEscape').click();return}
    if((e.code==='KeyK'&&!e.shiftKey)||(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();$('comment').click();return}
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
@@ -498,7 +521,10 @@ async function init(){
    if(e.code==='Slash')jump(shortcuts.indexOf('/'))
    if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
-   if(e.code==='KeyE')target||overview?action.click():useLadder()
+   if(e.code==='KeyE'){
+     if(overview||target)action.click()
+     else useLadder()
+   }
    if(e.code==='KeyF'){if(e.shiftKey)lights.flip();else $('figures').click()}
    if(e.code==='KeyH')document.querySelector('.hud').toggleAttribute('hidden')
    $('hint').hidden=true
@@ -540,7 +566,9 @@ async function init(){
      const {from,to,up,vertical,length}=climb
      if(!tour||(!tour.paused&&!dialog()&&ready))climb.t=Math.min(1,climb.t+dt*travelSpeed(paceNow)/length)
      const t=climb.t,mix=(a,b,t)=>a+(b-a)*t
-     if(climb.at){
+     if(climb.section){
+       if(t===1)camera.position.set(to.x,floor(to.x,to.y,to.level)+eye,-to.y)
+     }else if(climb.at){
        const [x,h,s]=climb.at(t)
        camera.position.set(x,h+eye,s)
      }else{
@@ -548,7 +576,7 @@ async function init(){
        const v=clamp((up?t:t-(1-vertical))/vertical,0,1)
        camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
      }
-     if(t===1){if(climb.crew){keys.clear();touch.reset()}Object.assign(pos,to);climb=null}
+     if(t===1){if(climb.crew||climb.section){keys.clear();touch.reset()}Object.assign(pos,to);climb=null}
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
@@ -574,13 +602,21 @@ async function init(){
      sun.shadow.camera.updateProjectionMatrix()
      renderer.shadowMap.needsUpdate=true
    }
-   const place=climb?.engineering?'Engineering ladder · inferred':climb?.crew?'Firemen’s spiral · '+(pos.x<0?'port':'starboard'):climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
+   const section=!tour&&!overview&&!climb&&escapeAt(pos)
+   const place=climb?.section?'Inferred cutaway · '+climb.section.label+' · '+Math.round(climb.t*100)+'%':climb?.engineering?'Engineering ladder · inferred':climb?.crew?'Firemen’s spiral · '+(pos.x<0?'port':'starboard'):climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
    const destination=!overview&&!climb&&ladder(pos)
    const canClimb=!!destination
-   $('climb').hidden=!!tour||!canClimb
+   $('followEscape').hidden=!(section&&!section.up&&pos.level==='E')
+   const button=$('climb')
+   button.hidden=!!tour||!(section||canClimb)
+   button.classList.toggle('section',!!section)
+   const title=section?'Cutaway · '+(section.up?(section.to.level==='T'?'to Boat Deck':'to E Deck'):'return to '+(section.row.id.startsWith('WORK')?'boiler '+section.row.id.slice(4):section.row.label)):'Climb'
+   if(button.textContent!==title)button.textContent=title
    const mobile=document.body.classList.contains('touch')
    let tip=overview||climb?'':guidance(pos)
-   if(mobile&&canClimb)tip=floor(destination.x,destination.y,destination.level)>floor(pos.x,pos.y,pos.level)?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
+   if(!$('followEscape').hidden)tip=mobile?'Follow Scotland Road to the stair or return by cutaway':'G · Walk to escape stair    E · Return by cutaway'
+   else if(section)tip=(mobile||target?'Tap the cutaway':'Press E')+' · inferred route · '+section.row.label
+   else if(mobile&&canClimb)tip=floor(destination.x,destination.y,destination.level)>floor(pos.x,pos.y,pos.level)?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
    else if(mobile)tip=tip.replace('press E','tap Climb')
    if($('tip').textContent!==tip)$('tip').textContent=tip
    $('tip').hidden=!!tour||!tip||!$('hint').hidden
@@ -596,7 +632,8 @@ async function init(){
      parallel.quaternion.copy(camera.quaternion)
      parallel.updateProjectionMatrix()
      lights.render(parallel,compact)
-   }else lights.render(camera,compact)
+   }else if(climb?.section)renderSection(renderer,camera.aspect,climb)
+   else lights.render(camera,compact)
    $('comment').disabled=!ready||!!climb
    metrics(now)
    requestAnimationFrame(frame)

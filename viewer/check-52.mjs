@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {nav,views,shortcuts,clear,walk,ladder,ladderTrip} from './walk.js'
 import graph from '../docs/spaces/paths37.json' with {type:'json'}
+import {stepRoute} from './promenade.js'
+import {doorSystem} from './doors.js'
+import {nav,views,shortcuts,clear,walk,ladder,ladderTrip,escapes,escapeAt,floor,useDoorCollision} from './walk.js'
+import {cutaway,workingPassage} from './escape52.js'
 
 const root=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)
 assert(root>=0)
@@ -28,3 +31,39 @@ const audit=readFileSync('docs/spaces/access35.csv','utf8').split('\n')
 for(const id of 'E001 E006 E053 E056 E058 E061 E062 E076 E079 E086 E087 F001 F015 F023 F039 F040 F041 F074 G001 G008 G023 G024 G025 G068'.split(' ')){
  assert(audit.some(line=>line.startsWith(id+','+id[0]+',Main route group,')),id)
 }
+assert.equal(escapes.length,20)
+for(const {id,base,top} of escapes){
+ verify(id)
+ const {x,y,level}=top
+ assert(clear(x,y,level)&&graph.some(([a,b,k],i)=>network.has(i)&&k===level&&Math.hypot(a/10-x,b/10+y)<.57),id)
+ const up=cutaway(escapeAt(base),floor),down=cutaway(escapeAt(top),floor)
+ assert.deepEqual(up.to,top)
+ assert.deepEqual(down.to,base)
+ for(let i=0;i<=100;i++)assert(up.at(i/100).every((v,j)=>Math.abs(v-down.at(1-i/100)[j])<1e-6))
+}
+console.log('20 reversible cutaways with connected meeting points')
+const sys=doorSystem(nav.leaves,[],nav.obstacles)
+useDoorCollision(sys.blocks)
+for(const {id,top} of escapes){
+ if(top.level!=='E')continue
+ for(const speed of [1,3,6]){
+   const path=workingPassage(top),pos={...top}
+   for(let frame=0;path.length&&frame<10000;frame++){
+     const result=stepRoute(pos,path,frame%2?.1:.016,speed)
+     assert(!result.blocked,JSON.stringify({id,pos,speed,next:path[0]}))
+   }
+   assert.equal(escapeAt(pos)?.row.id,'ESCAPESTAIR')
+ }
+}
+useDoorCollision(null)
+console.log('Ten working passage approaches to the escape stair passed at three speeds')
+for(const [n,x,s,t] of nav.ladders51){
+ const head=ladder({x,y:-s,level:'ER'})
+ const {base,id}=escapes.find(row=>row.id===(x<0?'FIDLEY':'WORK')+n)
+ for(const speed of [1,3,6]){
+   const pos={...head},points=[[base.x,-base.y,base.level]]
+   for(let step=0;points.length&&step<100;step++)assert(!stepRoute(pos,points,.08,speed).blocked,id)
+   assert.equal(escapeAt(pos)?.row.id,id)
+ }
+}
+console.log('All twelve boiler ladder approaches meet their cutaways')

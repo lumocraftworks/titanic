@@ -86,6 +86,7 @@ export function departure(pos,route){
 }
 
 export function instruction([x,s,k]){
+ if(k==='E')return x< -7?'Around the engine casing':'Scotland Road'
  if(k==='W')return s<-19?'Stem':s<-3?'Around the breakwater':s<0?'Forecastle stairs':'Forward well'
  if(k==='P')return s<200?'Poop deck stairs':'Stern'
  if(k==='C')return s>183?'After well':'Covered promenade'

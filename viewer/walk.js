@@ -2,7 +2,10 @@ import {crewTrip} from './crew37.js'
 import p from '../dist/form/layout.json' with {type:'json'}
 import q from '../exterior/controls.json' with {type:'json'}
 import nav from '../dist/form/routes.json' with {type:'json'}
+import {sections,sectionAt} from './escape52.js'
 export {p,q,nav}
+export const escapes=sections(nav)
+export const escapeAt=pos=>sectionAt(escapes,pos)
 const aft=Math.PI
 const [cabA,cabB,cabC,cabD,cabE,cabF]=q.passenger.cabinBounds
 export const views=[
@@ -193,6 +196,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
  ['TANK','Pool tank inspection · inferred',12.77,49,0,-.15,'Bunker'],
  ...nav.lifts52.map(([name,k,h,x,s,u])=>[name.replace(' ','').toUpperCase(),name+' · inferred ladder',u,s,x>u?Math.PI/2:-Math.PI/2,-.73,h]),
+ ...escapes.map(({id,label,base})=>[id,'Escape · '+label+' · cutaway',base.x,-base.y,0,-.18,base.level]),
  ['ENGINEEXIT','Engine room · E Deck ladder (inferred)',nav.escape51[0],nav.escape51[2],Math.PI/2,-.31,'ER'],
  ['HALL','Port refrigeration engines',-7.33,122.57,0,-.41,'ER'],
  ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
@@ -854,7 +858,7 @@ export function guidance(pos){
  if(storeStep(pos))return 'Peak stores · E to use ladder · inferred'
  if(pos.level==='E'&&ladder(pos))return 'Walk toward the opening to descend'
  if(pos.level==='ER'&&ladder(pos)?.level==='E')return 'Press E to climb to the port landing on E Deck · inferred route'
- if(pos.level==='Bunker')return 'Inspection landing only · walk back toward the ladder to descend'
+ if(pos.level==='Bunker')return 'Continue to the end of the grating for an escape cutaway or return to the ladder'
  if(pos.level==='ER'&&ladder(pos))return 'Press E to climb to the inferred bunker landing'
  if(pos.level==='Pipe'&&s>24.92)return 'Aft into No. 6 · forward through the two sliding doors to crew stairs'
  if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
