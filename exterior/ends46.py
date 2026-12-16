@@ -48,7 +48,7 @@ def quadrant(d):
     for i in (-36,-18,0,18,36):
         d.girder('iron',point(i,.32),point(i,3.57),.2,.31)
 
-def build(q,p,nav,batches,deck,box,width):
+def build(q,p,nav,batches,deck,box,width,lower_width):
     walks=nav['endWalks']=[]
     gates=nav['endDoors']=[]
     def part(name,x,s,w=0,l=0):
@@ -66,8 +66,12 @@ def build(q,p,nav,batches,deck,box,width):
     def floor(k,a,b):
         last=None
         while a<b:
-            t=min(b,a+.5)
-            w=min(width(a),width(t))-.63
+            if k=='C' and a>=220:
+                t=min(b,a+.125)
+                w=min(width(t)-.63,lower_width(t)-.18)
+            else:
+                t=min(b,a+.5)
+                w=min(width(a),width(t))-.63
             nav['areas'].append([k,a,t,-w+.29,w-.29])
             # An odd count keeps the centreline off longitudinal mesh seams.
             n=2*int(w/3)+1
@@ -82,12 +86,14 @@ def build(q,p,nav,batches,deck,box,width):
                     box('shell','chalk',hand*(w+last)/2,a,q.levels[k],abs(w-last)+.06,.06,2.7)
             last=w
             a=t
+        return last
     floor('L',-33,END)
     wall(END,-8.33,8.33,0,'Windlass engines',372,2)
     wall(PEAK,-5.55,5.55,1.28,'Forepeak stores',2,1)
-    floor('C',q.thirdPublic[1],228.5)
+    last_station=227.85
+    stern_width=floor('C',q.thirdPublic[1],last_station)
     wall(q.thirdPublic[1]+.04,-10.35,10.35,GATE,'Steering engines',74,75)
-    for s,w in [(-33,2.5),(228.5,5.5)]:
+    for s,w in [(-33,2.5),(last_station,stern_width)]:
         box('shell','chalk',0,s,q.levels['C'],2*w,.075,2.7)
         nav['obstacles'].append(['L' if s<0 else 'C',s-.04,s+.04,-w,w])
     for hand in (-1,1):

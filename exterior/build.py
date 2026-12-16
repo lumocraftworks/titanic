@@ -109,7 +109,7 @@ def rail(section,x,s,e,z):
 # A common lower shell meets separate upper sides at the well breaks.
 extra=[(u,width(u)) for u,z in q.sheer if all(abs(u-a)>.001 for a,b in widths)]
 widths=sorted(widths+extra,key=lambda pt:pt[0])
-loft_v,loft_f,stations,curve=build_form(q,widths,sheer)
+loft_v,loft_f,stations,curve,counter_form=build_form(q,widths,sheer)
 # Share the exact trial waterline ring with the viewer's ocean cutout.
 p['waterline']=[[x,y] for x,y,z in loft_v if x>=0 and abs(z-q.water)<1e-5]
 p['waterline'].sort(key=lambda pt:pt[1])
@@ -142,7 +142,7 @@ skin.cabins={(o['hand'],o['s']) for o in lights}
 paint=q.paint56
 cuts=sorted({s for s,_ in paint['edgeDepth']}|{o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 from counter56 import counter
-counter_panel=counter(register['counter56'],cuts,curve,upper,absolute)
+counter_panel=counter(register['counter56'],cuts,curve,upper,absolute,counter_form)
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -152,11 +152,18 @@ for s,t in zip(cuts,cuts[1:]):
         def side(u):
             z=upper(u)
             base=side_seam(sheer(u))
-            low=z+q.levels['C']
+            # The lower knuckle lies slightly below the C deck datum.
+            low=z+q.levels['C']-min(1,max(0,(u-216)/4))*(counter_form.depth+q.levels['C'])
             assert base<low
             return [(sign*curve(u),u,k) for k in (base,low,z)]
         left,right=side(s),side(t)
-        absolute('hull',[left[0],left[1],right[1],right[0]][::sign])
+        def joint(row):
+            u=row[0][1]
+            if u<=206:return row[0]
+            X,S,Z=counter_form.joints[u]
+            return sign*X,S,Z
+        absolute('hull',[joint(left),counter_form.surface(*left[1]),
+                         counter_form.surface(*right[1]),joint(right)][::sign])
         a,b=left[1:],right[1:]
         def upper_side(points):
             # Split each remaining rectangle above or below an aperture.
@@ -249,11 +256,12 @@ from aftergear import aftergear,docking
 aftergear(batches,routes,deck_z)
 docking(batches,routes,deck_z)
 from skin import openings,fasteners
+skin.register_counter(counter_form.run.x[0])
 openings(skin,register,q)
 plating(q,skin,register)
 fasteners(q,skin,register)
 from names import lettering
-lettering(skin,paint,cuts,upper)
+lettering(skin,paint,cuts,upper,counter_form)
 from edges import edges as deck_edges
 deck_edges(q,face,box,width,deck_z,batches)
 from joinery import joinery
@@ -371,7 +379,11 @@ doors29.accommodation(routes,batches,deck_z)
 import third34
 third34.fit(q,routes,batches,deck_z)
 import ends46
-ends46.build(q,p,routes,batches,deck_z,box,width)
+# The after machinery floor ends inside the lower knuckle, forward of
+# the poop edge. Use the same sampled chords as the visible shell.
+lower_edge=[(s-counter_form.run(s),curve(s)) for s in cuts if s>=206]
+assert all(a[0]<b[0] for a,b in zip(lower_edge,lower_edge[1:]))
+ends46.build(q,p,routes,batches,deck_z,box,width,lambda s:interp(lower_edge,s))
 import watch47
 watch47.build(q,routes,batches,deck_z,box)
 from joinery import grand_entrances

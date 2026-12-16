@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {Scene,Vector3} from 'three'
+import {Scene,Vector3,Raycaster,DoubleSide} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {assets} from './sections.js'
 import {stream} from './stream.js'
@@ -139,8 +139,39 @@ for(const sign of [-1,1]){
  near((Math.min(...name.map(v=>v.z))+Math.max(...name.map(v=>v.z)))/2,-23.21,.05)
  ink(name,v=>sheer(v.z)-v.y,2.07,18*.0254)
 }
-// Counter faces sit 12 mm clear of the last chord.
-const drop=v=>sheer(v.z-.012)-q.camber*(2*v.x/q.beam)**2-.98-(230.9622-v.z+.012)*.12/4.9622-v.y
-ink(aft.filter(v=>drop(v)<1.2),drop,.55,18*.0254)
-ink(aft.filter(v=>drop(v)>1.2),drop,1.96,12*.0254)
+// Recover the upper station from the transverse position. The letters
+// follow the rake, so their projected vertical heights are foreshortened.
+function developed(v,centre){
+ const x=Math.abs(v.x)
+ const i=q.widths.findIndex(([s,w])=>s>226&&w<=x)
+ const [[s,a],[t,b]]=q.widths.slice(i-1,i+1)
+ const station=s+(a-x)/(a-b)*(t-s)
+ const depth=.98+(230.9622-station)*.12/4.9622
+ const rise=sheer(station)-q.camber*(2*x/q.beam)**2-depth-v.y
+ const slope=(station-v.z+.012)/(rise-.127)
+ assert(slope>1.3&&slope<1.6)
+ return (rise-centre)*Math.hypot(1,slope)
+}
+for(const [points,centre,height] of [[aft.filter(v=>v.y>-3),.46,18],[aft.filter(v=>v.y<-3),1.81,12]]){
+ ink(points,v=>developed(v,centre),0,height*.0254)
+}
+const shell=[surfaces.get('shell.UpperSide.hull'),surfaces.get('shell.hull'),
+ ...surfaces.get('Hull | station loft').children]
+for(const mesh of shell)mesh.material.side=DoubleSide
+function profile(x,y){
+ const hits=new Raycaster(new Vector3(x,y,235),new Vector3(0,0,-1),0,24).intersectObjects(shell)
+ assert(hits.length,'open counter at '+[x,y])
+ return hits[0].point.z
+}
+for(const sign of [-1,1]){
+ // Sheet 8, upper slope, lower knuckle, 60 ft waterline and quarters.
+ for(const [y,s] of [[-1.85,230.94],[-2.7,229.68],[-3.63,228.31],[-5,225.43],[-6.1362,223.05]])
+  near(profile(sign*.05,y),s,.07)
+ for(const [x,s] of [[3.65,220.75],[7.12,216.25]])
+  near(profile(sign*x,-6.1362),s,.08)
+}
+for(const v of aft){
+ const gap=v.z-profile(v.x,v.y)
+ assert(gap>0&&gap<.04,'detached stern lettering '+gap)
+}
 console.log('Checked sheer stripe, bow registration and both counter inscriptions')

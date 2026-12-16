@@ -36,6 +36,24 @@ for(const sign of [-1,1]){
 assert(checked>300000)
 console.log(checked,'lower shell samples free of interior panels')
 
+// Check the steering flat end wall and floor from astern. The broadside
+// grid above stops forward of the curved part of the counter.
+const returnPlates=scene.children.filter(o=>['shell.UpperSide.hull','shell.hull','shell.CounterLight.iron','shell.CounterRim.port','shell.Sheer.yellow','shell.UpperSide.chalk'].includes(o.userData.name))
+for(const plate of returnPlates){
+ plate.material.side=DoubleSide
+ plate.geometry.boundsTree=new MeshBVH(plate.geometry)
+ plate.raycast=acceleratedRaycast
+}
+const aftRay=new Raycaster(new Vector3(),new Vector3(0,0,-1),0,16)
+aftRay.firstHitOnly=true
+for(let x=-9;x<=9;x+=.10)for(let h=-4;h<-2.1;h+=.05){
+ aftRay.ray.origin.set(x,h,235)
+ const face=aftRay.intersectObjects(panels)[0]
+ if(!face)continue
+ const outer=aftRay.intersectObjects([loft,...returnPlates])[0]
+ assert(outer&&outer.distance<face.distance,'steering flat exposed at '+[x,h])
+}
+
 // The two transverse support lines and all eight capitals should meet.
 const after=readFileSync('dist/form/after.glb')
 const aft=(await new GLTFLoader().parseAsync(after.buffer.slice(after.byteOffset,after.byteOffset+after.length),'')).scene

@@ -13,7 +13,22 @@ class Skin:
     def __init__(self,batches,verts,faces,curve,sheer):
         self.batches,self.curve,self.sheer=batches,curve,sheer
         self.tree=BVHTree.FromPolygons(verts,[p for p,_ in faces])
+    def register_counter(self,start):
+        # Side seams and butt straps above the loft must land on the raked
+        # plates, including the narrow strip closing the lower knuckle.
+        self.counter_start=start
+        verts,faces=[],[]
+        for key in [('shell','hull'),('shell','hull','UpperSide')]:
+            points,polys=self.batches[key]
+            for poly in polys:
+                if max(-points[i][1] for i in poly)<start:continue
+                faces.append(tuple(range(len(verts),len(verts)+len(poly))))
+                verts.extend(points[i] for i in poly)
+        self.counter=BVHTree.FromPolygons(verts,faces)
     def x(self,s,h):
+        if s>=self.counter_start and h>=side_seam(self.sheer(s))-.15:
+            hit=self.counter.ray_cast((18,-s,h),(-1,0,0))[0]
+            if hit and hit.x>0:return hit.x
         if h>=side_seam(self.sheer(s)):return self.curve(s)
         v=self.tree.ray_cast((18,-s,h),(-1,0,0))[0]
         return v.x if v and v.x>.05 else None

@@ -63,17 +63,68 @@ def side_seam(rise):
     # Retain the ends. Leave room for the C edge and stripe amidships.
     return min(-3.38+.7*rise,rise-3.0)
 
+class Counter:
+    """Map deck-edge stations onto the raked upper counter and lower return."""
+    def __init__(self,q,top,sheer):
+        self.q,self.top,self.sheer=q,top,sheer
+        cfg=q.counterForm
+        self.joints={}
+        self.run=Curve(cfg['setback'])
+        self.depth=cfg['knuckleDepth']
+        self.section=Curve([(s,x) for s,x,u in cfg['run60']])
+        self.station=Curve([(s,u) for s,x,u in cfg['run60']])
+
+    def edge(self,s):
+        return self.sheer(s)-self.q.camber*(2*self.top(s)/self.q.beam)**2
+
+    def slope(self,s):
+        for (a,h),(b,k) in zip(self.q.paint56['edgeDepth'],self.q.paint56['edgeDepth'][1:]):
+            if s<=b:
+                stripe=h+(s-a)*(k-h)/(b-a)+self.q.paint56['stripe']
+                return self.run(s)/(self.depth-stripe)
+        raise ValueError(s)
+
+    def surface(self,x,s,z):
+        if s<=self.run.x[0]:return x,s,z
+        above=z-self.edge(s)+self.depth
+        return x,s-max(0,self.run(s)-above*self.slope(s)),z
+
+    def shape(self,s,row):
+        # Keep the original run through the sternpost. Between the 60 ft
+        # waterline and lower knuckle use the half-breadths, not a cylinder.
+        if s<=206:return row
+        t=max(0,min(1,(s-206)/10))
+        t=t*t*(3-2*t)
+        z0=self.q.keel+17.25
+        z1=self.q.keel+60*.3048
+        z2=self.edge(s)-self.depth
+        x0,u0,_=next(p for p in row if abs(p[2]-z0)<1e-6)
+        x1,u1=self.section(s),self.station(s)
+        x2,u2=self.top(s),s-self.run(s)
+        def fit(x,u,z):
+            if z<=z0:return x,u,z
+            if z<z1:
+                k=(z-z0)/(z1-z0)
+                X,U=x0+k*(x1-x0),u0+k*(u1-u0)
+            else:
+                k=(z-z1)/(z2-z1)
+                X,U=x1+k*(x2-x1),u1+k*(u2-u1)
+            return x+t*(X-x),u+t*(U-u),z
+        return [fit(*p) for p in row]
+
 def build_form(q,stations,sheer):
     """Create a shared-vertex half-breadth loft. Interpolate at fixed
     longitudinal fractions inside each waterline so the ends cannot fold."""
     stem,end=stations[0][0],stations[-1][0]
     top=Curve(stations)
+    counter=Counter(q,top,sheer)
     # Subdivide at every deck panel edge and cap density near the ends.
     ss=[stem]
     for (a,b),(c,d) in zip(stations,stations[1:]):
         count=max(1,math.ceil((c-a)/(.64 if c<15 or a>185 else 2.4)))
         ss.extend(a+(c-a)*i/count for i in range(1,count))
         ss.append(c)
+    ss=sorted(set(ss)|{s for s,_ in q.paint56['edgeDepth'] if s>206})
     vertices=[];faces=[];indices={}
     def index(pt):
         key=tuple(round(v,6) for v in pt)
@@ -92,6 +143,8 @@ def build_form(q,stations,sheer):
         if t<40:return t+(a-stem)*((40-t)/(40-stem))**1.5
         if t>165:return t+(b-end)*((t-165)/(end-165))**1.45
         return t
+    # Move the nearest sample onto the 60 ft section only in the counter.
+    section_index=min(range(len(levels)),key=lambda i:abs(levels[i]-60*.3048))
     rows=[]
     for s in ss:
         loc=[(z,rowpos(s,a,b)) for z,a,b,f in ROWS]
@@ -100,7 +153,10 @@ def build_form(q,stations,sheer):
             loc.append((z,rowpos(s,fore,aft)))
             vals.append((z,vals[-1][1]*(1-fraction)+top(s)*fraction))
         ucurve,bcurve=Curve(loc),Curve(vals)
-        row=[(bcurve(z),ucurve(z),q.keel+z) for z in levels]
+        cuts=levels.copy()
+        if s>206:
+            cuts[section_index]+=(60*.3048-cuts[section_index])*min(1,(s-206)/10)
+        row=[(bcurve(z),ucurve(z),q.keel+z) for z in cuts]
         # Constant lower seam around both wells, raised gently at stem and counter.
         z=side_seam(sheer(s))
         # Compress the transition uniformly where the deck sags amidships.
@@ -108,7 +164,8 @@ def build_form(q,stations,sheer):
         row=[(x,u,h if h<=low else low+(h-low)*(z-.18-low)/1.95) for x,u,h in row]
         assert all(a[2]<b[2] for a,b in zip(row,row[1:]))
         row.append((top(s),s,z))
-        rows.append(row)
+        rows.append(counter.shape(s,row))
+        counter.joints[s]=rows[-1][-1]
     for sign in [-1,1]:
         previous=None
         for r in rows:
@@ -119,4 +176,4 @@ def build_form(q,stations,sheer):
                     poly=tuple(dict.fromkeys(quad[::sign]))
                     if len(poly)>2:faces.append((poly,r[j+1][2]<=q.water+1e-6))
             previous=current
-    return vertices,faces,ss,top
+    return vertices,faces,ss,top,counter

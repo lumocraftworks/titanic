@@ -3,7 +3,7 @@ from bisect import bisect_left
 from math import hypot, cos, sin, tau, sqrt
 
 
-def counter(schedule, cuts, curve, upper, absolute):
+def counter(schedule, cuts, curve, upper, absolute, form):
     # Distance along one side from the centreline. A transverse coordinate
     # stays well-conditioned even where the last side stations almost coincide.
     stations = [s for s in reversed(cuts) if s >= 221]
@@ -33,6 +33,13 @@ def counter(schedule, cuts, curve, upper, absolute):
             dx = widths[j]-widths[j-1]
             length = lengths[j]-lengths[j-1]
             t = (u-lengths[j-1])/length
+            if not glazed:
+                # Extrude along the inclined plate normal. Applying the rake
+                # to the retaining lip itself would shear the recessed face.
+                x,s,h=form.surface(side*(widths[j-1]+t*dx),stations[j-1]+t*ds,z+r*sin(angle))
+                dz=-dx*form.slope(stations[j-1]+t*ds)
+                scale=offset/hypot(length,dz)
+                return x-side*ds*scale,s+dx*scale,h+dz*scale
             return (side*(widths[j-1]+t*dx-offset*ds/length),
                     stations[j-1]+t*ds+offset*dx/length, z+r*sin(angle))
 
@@ -48,6 +55,8 @@ def counter(schedule, cuts, curve, upper, absolute):
     def panel(material,points,side):
         l,h,H,L = points
         def emit(face):
+            if material=='hull':
+                face=[form.surface(*p) for p in face]
             absolute(material,face[::side],part='UpperSide')
         if l[1] not in arcs or L[1] not in arcs:
             return emit(points)

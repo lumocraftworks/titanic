@@ -1,7 +1,7 @@
 """Geometry-only indication of the signwriter's letter faces, dimensions in metres."""
 from math import hypot,cos,sin,pi
 
-def lettering(skin,paint,cuts,upper):
+def lettering(skin,paint,cuts,upper,form):
     # Normalized centre lines. Use no external font or image.
     C=[(.38+.38*cos(a*pi/16),.5+.48*sin(a*pi/16)) for a in range(4,29)]
     glyphs={
@@ -41,7 +41,9 @@ def lettering(skin,paint,cuts,upper):
             s=end(x)
             a,b=paint['edgeDepth'][-2:]
             boundary=upper(s)-a[1]-(b[1]-a[1])*(s-a[0])/(b[0]-a[0])
-            return x,-s-.012,boundary-depth+y
+            # The specified height runs along the plating, not vertically.
+            z=boundary-depth+y/hypot(1,form.slope(s))
+            return x,-form.surface(x,s,z)[1]-.012,z
         for i,ch in enumerate(text):
             # Set the outside of each painted face to the rigging-plan
             # height. Stroke caps must not add to the specified size.

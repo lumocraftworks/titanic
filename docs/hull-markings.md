@@ -1,5 +1,7 @@
 # White upper hull and lettering
 
+[The revised stern profile](counter.md) supersedes the upright stern lettering fit below.
+
 This replaces the full B–C paint depth in [Sprint 51](sprint51.md). The images show the same shell cameras before and after, with inspection lighting and no textures.
 
 | View | Previous | Revised |

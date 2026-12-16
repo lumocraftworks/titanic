@@ -209,7 +209,8 @@ async function init(){
    Orbit:[.33,.20,180,96,0],
    Profile:[0,0,168,96,8],
    Bow:[1.02,.065,60,-15,-2],
-   SternLights:[-Math.PI/2,.01,7.8,230,-1.8],
+   SternProfile:[.16,-.08,18,222,-4],
+   SternLights:[-Math.PI/2,-.39,10,229.9,-2.1],
    Stern:[-1.05,.075,61,209,-3],
    Bridge:[.84,.095,41,28,5],
    Amidships:[-.36,.91,33,94,5],
@@ -575,7 +576,11 @@ async function init(){
    }
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
-     pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.113802:departure?-.058024:0):-1.43,1.45)
+     // The counter inscriptions face down. Keep the two inspection
+     // cameras above water while allowing a view from below the overhang.
+     const aftLimit=study==='SternLights'?-.39:study==='SternProfile'?-.08:0
+     const wetLimit=Math.max(aftLimit,Math.asin(clamp((q.water+.25-elevation)/range,-1,0)))
+     pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.113802:departure?-.058024:wetLimit):-1.43,1.45)
      // Preserve the user's orbit zoom while fitting the hull after rotation.
      const distance=study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
      camera.position.set(targetX+distance*Math.cos(yaw)*Math.cos(pitch),elevation+distance*Math.sin(pitch),focus-distance*Math.sin(yaw)*Math.cos(pitch))

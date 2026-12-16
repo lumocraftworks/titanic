@@ -159,20 +159,27 @@ for(const mesh of [counterGlass,counterIron,counterRim])mesh.material.side=Doubl
 for(const [x,drop,diameter] of schedule.counter56){
  const glazed=drop<1,mesh=glazed?counterGlass:counterIron
  const points=mesh.geometry.attributes.position
- const box=new Box3()
+ const box=new Box3(),rim=[]
  for(let i=0;i<points.count;i++){
   const v=new Vector3().fromBufferAttribute(points,i).applyMatrix4(mesh.matrixWorld)
-  if(Math.abs(v.x-x)<.3)box.expandByPoint(v)
+  if(Math.abs(v.x-x)<.3){box.expandByPoint(v);rim.push(v)}
  }
  const centre=box.getCenter(new Vector3()),span=box.getSize(new Vector3())
  assert(!box.isEmpty()&&near(centre.x,x,.06)&&near(span.y,.8*diameter))
  assert(near(sheer(centre.z)-centre.y,drop,.05))
- const normal=new Vector3(Math.sign(x)*span.z,0,span.x).normalize()
- const across=new Vector3(normal.z,0,-normal.x)
+ // The lower recesses rake forward. Probe perpendicular to their actual
+ // faces, using the two diameters instead of a horizontal bounding box.
+ const diameterVector=k=>{
+  const sorted=rim.toSorted((a,b)=>a[k]-b[k])
+  return sorted.at(-1).clone().sub(sorted[0])
+ }
+ const across=diameterVector('x').normalize()
+ const normal=across.clone().cross(diameterVector('y')).normalize()
+ assert(normal.z>0)
+ const up=normal.clone().cross(across)
  const tests=[[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]]
  for(const [u,v] of tests){
-  const start=centre.clone().addScaledVector(normal,.6).addScaledVector(across,u*diameter)
-  start.y+=v*diameter
+  const start=centre.clone().addScaledVector(normal,.6).addScaledVector(across,u*diameter).addScaledVector(up,v*diameter)
   const hit=new Raycaster(start,normal.clone().negate(),0,.8).intersectObjects([mesh,counterRim,...upperSkin])[0]
   assert(hit?.object===mesh,'counter obstruction at '+x+' '+u+' '+v)
  }

@@ -1,5 +1,7 @@
 # Sprint 56 · Exterior photograph audit
 
+[The counter revision](counter.md) corrects the shape below these lights and the angle of the lettering.
+
 Open **SternLights** in Viewpoints or search for “portholes”. [Browser view](views/review56/56SternLights.jpg) · [Opening register](../exterior/openings.json) · [Measured export](spaces/windows28.csv)
 
 ## Counter
