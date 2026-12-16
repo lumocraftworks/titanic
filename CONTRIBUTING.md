@@ -60,6 +60,25 @@ Keep batches local to a deck and region. Blender automatically assigns whole obj
 
 If a check fails, use the reported file or region to find the expensive geometry. Check the affected route at 1× and 6× in both directions with an empty browser cache, including adjacent stairs. Record loading stops and visible gaps with the contribution. Changes to limits should include before-and-after measurements in Chrome and Safari or WebKit.
 
+## Running parallel sprints
+
+Start each thread from the same recorded commit on its own branch and
+[linked worktree](https://git-scm.com/docs/git-worktree). Assign an owner to each
+module and list shared files before editing. For example, one thread can study
+the bridge, a second can work on machinery and a third can test viewer controls.
+Give each study a distinct notes file and image directory. Agree on coordinates,
+IDs and interfaces before splitting work that crosses decks.
+
+Run `npm ci` in each checkout. Generate local assets for testing and give each
+preview its own port, for example `npm start -- 127.0.0.1 4177`. Share the commit,
+source links, test results and remaining uncertainties with the integration thread.
+Sign commits with the evidence above. Keep generated changes to
+`exterior/Outfit.blend` and the ship-wide window inventory out of parallel branches.
+
+One integrator reconciles shared controls and route changes, rebuilds the combined
+model and inventory, runs the full checks and reviews the affected views before
+publishing. Rebuild binary files from the merged source if branches disagree.
+
 ## Preparing a contribution
 
 1. Define the scope by deck, frame range, and compartment or object. In an issue or pull request, link nearby sections and state which boundaries, stairs, and openings need to align.
