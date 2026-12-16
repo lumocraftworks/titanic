@@ -532,6 +532,14 @@ for name,hand,a,b,l,r,s,old in nav['casing50']:
 for n in (1069,1070,1071,1123,1124,1125,1107,1212,1214,1209,1229,1231,1116,1122,1127,1159,1188,1189,1210,1215,1230,1232,1072):
     links[n-1].update(kind='review',grade='casing overlap · no through route established')
 links[1125].update(name='Service store interior',grade='model · continuous room inferred')
+for d in nav['leaves']:
+    if d['family']=='BunkerLeaf':
+        links.append(dict(kind='door',name=d['label'],width=d['w'],points=[['Hold',d['s'],d['x'],d['level']]],
+                          grade='model · coal access inferred'))
+for n,x,s,t in nav['ladders51']:
+    links.append(dict(kind='ladder',name='No. %d %s inspection landing'%(n,'port' if x<0 else 'starboard'),
+                      points=[['Hold',s,x,'ER'],['G',t,x,'Bunker']],width=.64,
+                      grade='model · partial escape · landing inferred'))
 
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]

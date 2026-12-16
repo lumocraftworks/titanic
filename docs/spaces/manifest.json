@@ -37102,7 +37102,8 @@
     ]
    ],
    "access": [
-    "X265"
+    "X265",
+    "X1515"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -37284,7 +37285,8 @@
     ]
    ],
    "access": [
-    "X266"
+    "X266",
+    "X1516"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -37381,7 +37383,8 @@
     ]
    ],
    "access": [
-    "X268"
+    "X268",
+    "X1517"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -37641,7 +37644,8 @@
    "access": [
     "X269",
     "X328",
-    "X1082"
+    "X1082",
+    "X1518"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -37891,7 +37895,8 @@
     ]
    ],
    "access": [
-    "X271"
+    "X271",
+    "X1519"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38085,7 +38090,8 @@
     ]
    ],
    "access": [
-    "X272"
+    "X272",
+    "X1520"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38182,7 +38188,8 @@
     ]
    ],
    "access": [
-    "X274"
+    "X274",
+    "X1521"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38376,7 +38383,8 @@
     ]
    ],
    "access": [
-    "X275"
+    "X275",
+    "X1522"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38479,7 +38487,8 @@
     ]
    ],
    "access": [
-    "X277"
+    "X277",
+    "X1523"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38685,7 +38694,8 @@
     ]
    ],
    "access": [
-    "X278"
+    "X278",
+    "X1524"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38758,7 +38768,8 @@
     ]
    ],
    "access": [
-    "X280"
+    "X280",
+    "X1525"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38904,7 +38915,8 @@
     ]
    ],
    "access": [
-    "X281"
+    "X281",
+    "X1526"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -41671,7 +41683,9 @@
     "X180",
     "X263",
     "X264",
-    "X297"
+    "X297",
+    "X1513",
+    "X1514"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -41760,7 +41774,9 @@
     "X216",
     "X295",
     "X296",
-    "X297"
+    "X297",
+    "X1515",
+    "X1516"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -41799,7 +41815,9 @@
    "access": [
     "X150",
     "X267",
-    "X300"
+    "X300",
+    "X1503",
+    "X1504"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -41888,7 +41906,9 @@
     "X220",
     "X298",
     "X299",
-    "X300"
+    "X300",
+    "X1517",
+    "X1518"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -41927,7 +41947,9 @@
    "access": [
     "X152",
     "X270",
-    "X303"
+    "X303",
+    "X1505",
+    "X1506"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42016,7 +42038,9 @@
     "X224",
     "X301",
     "X302",
-    "X303"
+    "X303",
+    "X1519",
+    "X1520"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42055,7 +42079,9 @@
    "access": [
     "X155",
     "X273",
-    "X306"
+    "X306",
+    "X1507",
+    "X1508"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42144,7 +42170,9 @@
     "X228",
     "X304",
     "X305",
-    "X306"
+    "X306",
+    "X1521",
+    "X1522"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42183,7 +42211,9 @@
    "access": [
     "X157",
     "X276",
-    "X309"
+    "X309",
+    "X1509",
+    "X1510"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42278,7 +42308,9 @@
     "X232",
     "X307",
     "X308",
-    "X309"
+    "X309",
+    "X1523",
+    "X1524"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42317,7 +42349,9 @@
    "access": [
     "X160",
     "X279",
-    "X312"
+    "X312",
+    "X1511",
+    "X1512"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42383,7 +42417,9 @@
     "X236",
     "X310",
     "X311",
-    "X312"
+    "X312",
+    "X1525",
+    "X1526"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -90009,6 +90045,522 @@
    "width": 0.885,
    "grade": "model · comparative E plate · fit inferred",
    "id": "X1502"
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 5 port",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     40.007198333740234,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1503",
+   "spaces": [
+    "Hold007"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 5 starboard",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     40.007198333740234,
+     3.5840001106262207,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1504",
+   "spaces": [
+    "Hold007"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 4 port",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     57.38079833984375,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1505",
+   "spaces": [
+    "Hold009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 4 starboard",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     57.38079833984375,
+     3.5840001106262207,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1506",
+   "spaces": [
+    "Hold009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 3 port",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     74.75440216064453,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1507",
+   "spaces": [
+    "Hold011"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 3 starboard",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     74.75440216064453,
+     3.5840001106262207,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1508",
+   "spaces": [
+    "Hold011"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 2 port",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     92.12799835205078,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1509",
+   "spaces": [
+    "Hold013"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 2 starboard",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     92.12799835205078,
+     3.5840001106262207,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1510",
+   "spaces": [
+    "Hold013"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 1 port",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     110.41600036621094,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1511",
+   "spaces": [
+    "Hold015"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 1 starboard",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     110.41600036621094,
+     3.5840001106262207,
+     "ER"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1512",
+   "spaces": [
+    "Hold015"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 6 port",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     23.54800033569336,
+     -0.7599999904632568,
+     "Pipe"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1513",
+   "spaces": [
+    "Hold005"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Bunker 6 starboard",
+   "width": 0.94,
+   "points": [
+    [
+     "Hold",
+     23.54800033569336,
+     0.7599999904632568,
+     "Pipe"
+    ]
+   ],
+   "grade": "model · coal access inferred",
+   "id": "X1514",
+   "spaces": [
+    "Hold005"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 6 port inspection landing",
+   "points": [
+    [
+     "Hold",
+     37.5156,
+     -7.04,
+     "ER"
+    ],
+    [
+     "G",
+     36.4456,
+     -7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1515",
+   "spaces": [
+    "Hold006",
+    "G016"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 6 starboard inspection landing",
+   "points": [
+    [
+     "Hold",
+     37.5156,
+     7.04,
+     "ER"
+    ],
+    [
+     "G",
+     36.4456,
+     7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1516",
+   "spaces": [
+    "Hold006",
+    "G018"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 5 port inspection landing",
+   "points": [
+    [
+     "Hold",
+     42.4388,
+     -7.04,
+     "ER"
+    ],
+    [
+     "G",
+     43.5088,
+     -7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1517",
+   "spaces": [
+    "Hold008",
+    "G019"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 5 starboard inspection landing",
+   "points": [
+    [
+     "Hold",
+     42.4388,
+     7.04,
+     "ER"
+    ],
+    [
+     "G",
+     43.5088,
+     7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1518",
+   "spaces": [
+    "Hold008",
+    "G022"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 4 port inspection landing",
+   "points": [
+    [
+     "Hold",
+     59.812400000000004,
+     -7.04,
+     "ER"
+    ],
+    [
+     "G",
+     60.882400000000004,
+     -7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1519",
+   "spaces": [
+    "Hold010",
+    "G026"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 4 starboard inspection landing",
+   "points": [
+    [
+     "Hold",
+     59.812400000000004,
+     7.04,
+     "ER"
+    ],
+    [
+     "G",
+     60.882400000000004,
+     7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1520",
+   "spaces": [
+    "Hold010",
+    "G028"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 3 port inspection landing",
+   "points": [
+    [
+     "Hold",
+     77.186,
+     -7.04,
+     "ER"
+    ],
+    [
+     "G",
+     78.256,
+     -7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1521",
+   "spaces": [
+    "Hold012",
+    "G029"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 3 starboard inspection landing",
+   "points": [
+    [
+     "Hold",
+     77.186,
+     7.04,
+     "ER"
+    ],
+    [
+     "G",
+     78.256,
+     7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1522",
+   "spaces": [
+    "Hold012",
+    "G031"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 2 port inspection landing",
+   "points": [
+    [
+     "Hold",
+     94.5596,
+     -7.04,
+     "ER"
+    ],
+    [
+     "G",
+     95.6296,
+     -7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1523",
+   "spaces": [
+    "Hold014",
+    "G032"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 2 starboard inspection landing",
+   "points": [
+    [
+     "Hold",
+     94.5596,
+     7.04,
+     "ER"
+    ],
+    [
+     "G",
+     95.6296,
+     7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1524",
+   "spaces": [
+    "Hold014",
+    "G034"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 1 port inspection landing",
+   "points": [
+    [
+     "Hold",
+     112.8476,
+     -7.04,
+     "ER"
+    ],
+    [
+     "G",
+     113.9176,
+     -7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1525",
+   "spaces": [
+    "Hold016",
+    "G035"
+   ]
+  },
+  {
+   "kind": "ladder",
+   "name": "No. 1 starboard inspection landing",
+   "points": [
+    [
+     "Hold",
+     112.8476,
+     7.04,
+     "ER"
+    ],
+    [
+     "G",
+     113.9176,
+     7.04,
+     "Bunker"
+    ]
+   ],
+   "width": 0.64,
+   "grade": "model · partial escape · landing inferred",
+   "id": "X1526",
+   "spaces": [
+    "Hold016",
+    "G037"
+   ]
   }
  ]
 }

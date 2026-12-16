@@ -125,8 +125,8 @@ def stokehold(ctx):
         # Recess the pocket outside the swept volume of the rising plate.
     piece(0,(a+b)/2,-.08,2*w,b-a,.08,'deck')
     piece(0,(a+b)/2,H,2*w,b-a-.30,.07)
-    for hand in [-1,1]:
-        piece(hand*w,(a+b)/2,0,.06,b-a,H,'chalk')
+    from bunker51 import pockets
+    pockets(q,nav,batches,a,b,0,w,6)
     # The firing floor continues at the same datum in machinery48.
     piece(0,b+.97,-.08,5,1.94,.08,'deck')
     piece(0,b+1.045,H,5,1.79,.07)

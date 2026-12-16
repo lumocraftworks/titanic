@@ -340,7 +340,7 @@ async function init(){
    $('heading').hidden=overview
    $('dry').hidden=!overview
    autoDock=false
-   dry(['ER','EP'].includes(pos.level))
+   dry(['ER','EP','Bunker'].includes(pos.level))
    if(overview)inspect('Orbit')
    $('stand').hidden=overview
    $('pad').hidden=overview
@@ -413,7 +413,7 @@ async function init(){
  }
  // Choose the smallest containing register envelope. Overlaps are estimates.
  const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
-   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',ForeLower:'Lower',Cargo:'Hold',AftStore:'Orlop',
+   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',Bunker:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',ForeLower:'Lower',Cargo:'Hold',AftStore:'Orlop',
    o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
  // Keep the inspection pose in the URL fragment, local to the atlas tab.
  $('views').addEventListener('click',()=>{
@@ -580,7 +580,7 @@ async function init(){
    $('climb').hidden=!!tour||!canClimb
    const mobile=document.body.classList.contains('touch')
    let tip=overview||climb?'':guidance(pos)
-   if(mobile&&canClimb)tip=destination.level==='F'||pos.level==='A'?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
+   if(mobile&&canClimb)tip=destination.level==='Bunker'||destination.level==='F'||pos.level==='A'?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
    else if(mobile)tip=tip.replace('press E','tap Climb')
    if($('tip').textContent!==tip)$('tip').textContent=tip
    $('tip').hidden=!!tour||!tip||!$('hint').hidden

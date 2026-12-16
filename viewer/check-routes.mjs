@@ -7,7 +7,7 @@ import {routes33} from "./routes33.js"
 import {quarterPaths} from './quarters32.js'
 import {cabinPaths,gymPaths} from './cabins31.js'
 import {suitePaths} from './suites30.js'
-import {check,results} from './check-mesh.mjs'
+import {check,results,envelope} from './check-mesh.mjs'
 import {clear,move,nav,ladder,floor,views,p,q,shortcuts,walk} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
@@ -366,6 +366,17 @@ for(const sign of [-1,1]){
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])
 }
 for(const path of nav.plantWalks)roundTrip(path)
+for(const [n,x,s,t] of nav.ladders51){
+ const foot={x,y:-s,level:'ER'},head={x,y:-t,level:'Bunker'}
+ assert.deepEqual(ladder(foot),head)
+ assert.deepEqual(ladder(head),foot)
+ for(let i=0;i<=120;i++){
+   const h=q.levels.ER+(q.levels.Bunker-q.levels.ER)*i/120
+   envelope(x,s,h,'ladder '+n)
+   envelope(x,s+(t-s)*i/120,q.levels.Bunker,'landing '+n)
+ }
+ if(traces.length)traces.push([[x,s,'ER'],[x,t,'Bunker']])
+}
 // Tie the auxiliary viewpoints to a tested aisle, including the turn
 // across No. 5's after stokehold.
 for(const [key,from] of [

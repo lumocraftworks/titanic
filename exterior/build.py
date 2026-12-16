@@ -365,7 +365,7 @@ cabins40.fit(routes,box,batches,deck_z)
 import mid42
 mid42.build(q,routes,box,batches,deck_z)
 # Retain the published assembly numbers when adding machinery doors.
-routes['leaves']=sorted(doors29.leaves,key=lambda d:d['label'] in ('Bulkhead N','Bulkhead O'))
+routes['leaves']=sorted(doors29.leaves,key=lambda d:2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),

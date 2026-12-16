@@ -1825,3 +1825,39 @@ X1499,open edge,Cross passage forward of fans,model · comparative plate · fit 
 X1500,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F012 F079,1,F,23.57,3.73,f
 X1501,door,Crew wash and sanitary room,model · comparative E plate · fit inferred,0.885,E013 E064,1,E,145.45,-7.2446,E
 X1502,door,Third-class cabin beside turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,145.47,7.64,E
+X1503,door,Bunker 5 port,model · coal access inferred,0.94,Hold007,1,Hold,40.0072,2.004,ER
+X1504,door,Bunker 5 starboard,model · coal access inferred,0.94,Hold007,1,Hold,40.0072,3.584,ER
+X1505,door,Bunker 4 port,model · coal access inferred,0.94,Hold009,1,Hold,57.3808,2.004,ER
+X1506,door,Bunker 4 starboard,model · coal access inferred,0.94,Hold009,1,Hold,57.3808,3.584,ER
+X1507,door,Bunker 3 port,model · coal access inferred,0.94,Hold011,1,Hold,74.7544,2.004,ER
+X1508,door,Bunker 3 starboard,model · coal access inferred,0.94,Hold011,1,Hold,74.7544,3.584,ER
+X1509,door,Bunker 2 port,model · coal access inferred,0.94,Hold013,1,Hold,92.128,2.004,ER
+X1510,door,Bunker 2 starboard,model · coal access inferred,0.94,Hold013,1,Hold,92.128,3.584,ER
+X1511,door,Bunker 1 port,model · coal access inferred,0.94,Hold015,1,Hold,110.416,2.004,ER
+X1512,door,Bunker 1 starboard,model · coal access inferred,0.94,Hold015,1,Hold,110.416,3.584,ER
+X1513,door,Bunker 6 port,model · coal access inferred,0.94,Hold005,1,Hold,23.548,-0.76,Pipe
+X1514,door,Bunker 6 starboard,model · coal access inferred,0.94,Hold005,1,Hold,23.548,0.76,Pipe
+X1515,ladder,No. 6 port inspection landing,model · partial escape · landing inferred,0.64,Hold006 G016,1,Hold,37.5156,-7.04,ER
+X1515,ladder,No. 6 port inspection landing,model · partial escape · landing inferred,0.64,Hold006 G016,2,G,36.4456,-7.04,Bunker
+X1516,ladder,No. 6 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold006 G018,1,Hold,37.5156,7.04,ER
+X1516,ladder,No. 6 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold006 G018,2,G,36.4456,7.04,Bunker
+X1517,ladder,No. 5 port inspection landing,model · partial escape · landing inferred,0.64,Hold008 G019,1,Hold,42.4388,-7.04,ER
+X1517,ladder,No. 5 port inspection landing,model · partial escape · landing inferred,0.64,Hold008 G019,2,G,43.5088,-7.04,Bunker
+X1518,ladder,No. 5 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold008 G022,1,Hold,42.4388,7.04,ER
+X1518,ladder,No. 5 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold008 G022,2,G,43.5088,7.04,Bunker
+X1519,ladder,No. 4 port inspection landing,model · partial escape · landing inferred,0.64,Hold010 G026,1,Hold,59.8124,-7.04,ER
+X1519,ladder,No. 4 port inspection landing,model · partial escape · landing inferred,0.64,Hold010 G026,2,G,60.8824,-7.04,Bunker
+X1520,ladder,No. 4 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold010 G028,1,Hold,59.8124,7.04,ER
+X1520,ladder,No. 4 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold010 G028,2,G,60.8824,7.04,Bunker
+X1521,ladder,No. 3 port inspection landing,model · partial escape · landing inferred,0.64,Hold012 G029,1,Hold,77.186,-7.04,ER
+X1521,ladder,No. 3 port inspection landing,model · partial escape · landing inferred,0.64,Hold012 G029,2,G,78.256,-7.04,Bunker
+X1522,ladder,No. 3 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold012 G031,1,Hold,77.186,7.04,ER
+X1522,ladder,No. 3 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold012 G031,2,G,78.256,7.04,Bunker
+X1523,ladder,No. 2 port inspection landing,model · partial escape · landing inferred,0.64,Hold014 G032,1,Hold,94.5596,-7.04,ER
+X1523,ladder,No. 2 port inspection landing,model · partial escape · landing inferred,0.64,Hold014 G032,2,G,95.6296,-7.04,Bunker
+X1524,ladder,No. 2 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold014 G034,1,Hold,94.5596,7.04,ER
+X1524,ladder,No. 2 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold014 G034,2,G,95.6296,7.04,Bunker
+X1525,ladder,No. 1 port inspection landing,model · partial escape · landing inferred,0.64,Hold016 G035,1,Hold,112.8476,-7.04,ER
+X1525,ladder,No. 1 port inspection landing,model · partial escape · landing inferred,0.64,Hold016 G035,2,G,113.9176,-7.04,Bunker
+X1526,ladder,No. 1 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold016 G037,1,Hold,112.8476,7.04,ER
+X1526,ladder,No. 1 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold016 G037,2,G,113.9176,7.04,Bunker

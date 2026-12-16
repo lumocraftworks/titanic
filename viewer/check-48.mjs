@@ -22,6 +22,7 @@ for(const d of gates){
  }
  sys.set(d,true)
 }
+for(const d of sys.leaves.filter(d=>d.family==='BunkerLeaf'))sys.set(d,true)
 sys.advance(1)
 for(const code of ['BOILER1','BOILER2','BOILER3','BOILER4','BOILER5','BOILER6','DYNAMO']){
  const [name,x,y,,,k]=views[shortcuts.indexOf(code)]

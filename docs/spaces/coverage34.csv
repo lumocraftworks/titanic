@@ -497,28 +497,28 @@ G012,G,Court aft landing,sampled,Racquet,-2.24,21.45
 G013,G,Mail and racquets passage,sampled,g,4.488,18.65
 G014,G,Mail sorting desks,sampled,g,6,17.28
 G015,G,Sea post office,sampled,g,6.455,20.0
-G016,G,Port wing bunker 6,unconfirmed,,,
+G016,G,Port wing bunker 6,sampled,Bunker,-7.04,36.446
 G017,G,Boiler casing 6,void,,,
-G018,G,Starboard wing bunker 6,unconfirmed,,,
-G019,G,Port wing bunker 5,unconfirmed,,,
+G018,G,Starboard wing bunker 6,sampled,Bunker,7.04,36.446
+G019,G,Port wing bunker 5,sampled,Bunker,-7.04,43.509
 G020,G,Boiler casing 5,void,,,
 G021,G,Swimming bath tank below F,void,,,
-G022,G,No. 5 inboard bunker,unconfirmed,,,
+G022,G,No. 5 inboard bunker,sampled,Bunker,7.04,43.509
 G023,G,No. 5 forward coal pocket,unconfirmed,,,
 G024,G,No. 5 after coal pocket,unconfirmed,,,
 G025,G,Pool tank inspection clearance,unconfirmed,,,
-G026,G,Port wing bunker 4,unconfirmed,,,
+G026,G,Port wing bunker 4,sampled,Bunker,-7.04,60.882
 G027,G,Boiler casing 4,void,,,
-G028,G,Starboard wing bunker 4,unconfirmed,,,
-G029,G,Port wing bunker 3,unconfirmed,,,
+G028,G,Starboard wing bunker 4,sampled,Bunker,7.04,60.882
+G029,G,Port wing bunker 3,sampled,Bunker,-7.04,78.256
 G030,G,Boiler casing 3,void,,,
-G031,G,Starboard wing bunker 3,unconfirmed,,,
-G032,G,Port wing bunker 2,unconfirmed,,,
+G031,G,Starboard wing bunker 3,sampled,Bunker,7.04,78.256
+G032,G,Port wing bunker 2,sampled,Bunker,-7.04,95.63
 G033,G,Boiler casing 2,void,,,
-G034,G,Starboard wing bunker 2,unconfirmed,,,
-G035,G,Port wing bunker 1,unconfirmed,,,
+G034,G,Starboard wing bunker 2,sampled,Bunker,7.04,95.63
+G035,G,Port wing bunker 1,sampled,Bunker,-7.04,113.918
 G036,G,Boiler casing 1,void,,,
-G037,G,Starboard wing bunker 1,unconfirmed,,,
+G037,G,Starboard wing bunker 1,sampled,Bunker,7.04,113.918
 G038,G,Engineers’ stores,sampled,i,-11.927,123.11
 G039,G,Engineering passage,sampled,i,-10.742,129.37
 G040,G,Engine-room opening,void,,,
@@ -554,23 +554,23 @@ Hold001,Hold,Forepeak trimming tank,unconfirmed,,,
 Hold002,Hold,No. 1 cargo hold,unconfirmed,,,
 Hold003,Hold,No. 2 cargo hold,sampled,Cargo,-1.63,-8.3
 Hold004,Hold,No. 3 cargo or coal hold,sampled,Cargo,-1.63,7.25
-Hold005,Hold,Transverse bunker 6,sampled,Pipe,0,22.335
+Hold005,Hold,Transverse bunker 6,sampled,Pipe,0,23.548
 Hold006,Hold,Boiler room 6 and stokehold,sampled,ER,-7.9,37.516
-Hold007,Hold,Transverse bunker 5,sampled,ER,2.794,38.839
+Hold007,Hold,Transverse bunker 5,sampled,ER,2.794,40.007
 Hold008,Hold,Boiler room 5 and stokehold,sampled,ER,-7.9,42.439
-Hold009,Hold,Transverse bunker 4,sampled,ER,2.794,56.226
+Hold009,Hold,Transverse bunker 4,sampled,ER,2.794,57.381
 Hold010,Hold,Boiler room 4 and stokehold,sampled,ER,-7.9,59.812
-Hold011,Hold,Transverse bunker 3,sampled,ER,2.794,73.613
+Hold011,Hold,Transverse bunker 3,sampled,ER,2.794,74.754
 Hold012,Hold,Boiler room 3 and stokehold,sampled,ER,-7.9,77.186
-Hold013,Hold,Transverse bunker 2,sampled,ER,2.794,91.0
+Hold013,Hold,Transverse bunker 2,sampled,ER,2.794,92.128
 Hold014,Hold,Boiler room 2 and stokehold,sampled,ER,-7.9,94.56
-Hold015,Hold,Transverse bunker 1,sampled,ER,2.794,109.252
+Hold015,Hold,Transverse bunker 1,sampled,ER,2.794,110.416
 Hold016,Hold,Boiler room 1 and stokehold,sampled,ER,-7.9,112.848
 Hold017,Hold,Reciprocating engine room,sampled,ER,-1.365,121.68
 Hold018,Hold,Turbine room and condensers,sampled,ER,1.219,141.261
 Hold019,Hold,Electrical generating room,sampled,ER,3.353,158.598
 Hold020,Hold,Shaft tunnel · port,unconfirmed,,,
-Hold021,Hold,Shaft tunnel · starboard,unconfirmed,,,
+Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.852
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,
 Orlop001,Orlop,Forepeak stores,unconfirmed,,,
 Orlop002,Orlop,No. 1 cargo orlop,unconfirmed,,,

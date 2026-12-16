@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import {nav,q,views,shortcuts,clear} from './walk.js'
+import {doorSystem} from './doors.js'
+import {nav,q,views,shortcuts,clear,walk,ladder,ladderTrip,useDoorCollision} from './walk.js'
 import graph from '../docs/spaces/paths37.json' with {type:'json'}
 
 const root=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)
@@ -31,3 +32,34 @@ for(const [i,inches] of [82.5,90.5].entries()){
 assert(!clear(1.18,-201,'ER'))
 for(const key of ['HALL','SHAFT','TAIL','DYNAMO'])verify(key)
 console.log('Hall machines, shaft centres, N and O approaches and four connected viewpoints passed')
+
+assert.equal(nav.ladders51.length,12)
+for(const [n,x,s,t] of nav.ladders51){
+ verify('LADDER'+n+(x<0?'P':'S'))
+ const foot={x,y:-s,level:'ER'},head={x,y:-t,level:'Bunker'}
+ assert.deepEqual(ladder(foot),head)
+ assert.deepEqual(ladder(head),foot)
+ assert.equal(ladderTrip(foot,head).length,ladderTrip(head,foot).length)
+ assert(!clear(x,-s,'Bunker'))
+ for(const speed of [1,3,6]){
+  const yaw=t>s?0:Math.PI
+  const pos={...head}
+  assert.deepEqual(walk(pos,1,0,yaw,.28,speed),foot)
+ }
+}
+const doors=doorSystem(nav.leaves,[],nav.obstacles)
+useDoorCollision(doors.blocks)
+const coal=doors.leaves.filter(d=>d.family==='BunkerLeaf')
+assert.equal(coal.length,12)
+for(const d of coal){
+ assert(!clear(d.x,-d.s,d.level))
+ for(const sign of [-1,1]){
+  const eye={x:d.x-.46*sign,y:d.z+1.5,z:d.s}
+  assert.equal(doors.target(eye,{x:sign,z:0},d.level),d,d.label)
+ }
+ doors.set(d,true)
+}
+doors.advance(1)
+for(const d of coal)assert(clear(d.x,-d.s,d.level),d.label)
+useDoorCollision(null)
+console.log('Twelve coal doors and ladder returns at three speeds passed')

@@ -179,6 +179,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['STEERING','C Deck · Steering engines',4.8,219.74,-1.05,-.26,'C'],
  ['WARP','C Deck · After capstan gear',-3.1,226.66,-.42,-.28,'C'],
  ...nav.boilerBanks.map(([n,a])=>['BOILER'+n,'Boiler room '+n+' · firing floor',0,a+(n===6?3:1.06),2.82,.08,'ER']),
+ ['COAL','Transverse bunker doors · No. 6',0,q.crew37.end+q.crew37.bunker/2,1.57,-.24,'Pipe'],
+ ...nav.ladders51.map(([n,x,s,t])=>['LADDER'+n+(x<0?'P':'S'),'No. '+n+' · '+(x<0?'port':'starboard')+' bunker ladder (inferred)',x,s,t>s?0:Math.PI,.61,'ER']),
  ['AUXCOND','Auxiliary condenser and pumps',3.54,122.14,1.27,-.12,'ER'],
  ['EVAP','Distilling plant · evaporators',3.12,157.65,1.43,.34,'ER'],
  ['COOLERS','Turbine room · oil coolers',-3.18,157.64,-1.44,.29,'ER'],
@@ -403,7 +405,7 @@ export function floor(x,y,level='W'){
    const h=(1-fraction)*q.levels[lo]+fraction*top
    return lo==='ER'?h:base+h
  }
- if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo'].includes(level))return q.levels[level]
+ if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='d'){
@@ -428,6 +430,7 @@ export function zone(x,y,level='W'){
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
+ if(level==='Bunker')return 'G Deck · inferred bunker landing'
  if(level==='Pipe')return s>24.92?'No. 6 · Forward stokehold landing':s>22.1764?'Bunker passage · Double doors':'Tank top · Firemen’s passage'
  if(level==='U'&&s< -6.46){
    const side=x<0?'Port':'Starboard'
@@ -770,14 +773,22 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
        return spiralTrip(pos)
    }
    // Only a deliberate approach into the opening starts a descent.
-   if((pos.level==='F'||pos.level==='T')&&Math.abs(dy)>Math.abs(dx)&&step>0){
+   if((pos.level==='Bunker'||pos.level==='F'||pos.level==='T')&&Math.abs(dy)>Math.abs(dx)&&step>0){
      const to=ladder(pos)
-     if(to&&(to.y-pos.y)*dy>0&&floor(to.x,to.y,to.level)<floor(pos.x,pos.y,pos.level))return to
+     if(to&&(pos.level!=='Bunker'||Math.abs(to.y-pos.y)<.94)&&(to.y-pos.y)*dy>0&&floor(to.x,to.y,to.level)<floor(pos.x,pos.y,pos.level))return to
    }
    move(pos,dx*step,dy*step)
  }
 }
 export function ladder(pos){
+ if(pos.level==='ER'||pos.level==='Bunker'){
+   const top=pos.level==='Bunker'
+   for(const [,x,s,t] of nav.ladders51){
+     if(Math.abs(pos.x-x)>.23||Math.abs(-pos.y-(top?t:s))>(top?.38:.17))continue
+     return {x,y:-(top?s:t),level:top?'ER':'Bunker'}
+   }
+   return
+ }
  const fore=-pos.y<65
  const [x,s]=fore?q.roofLadder:q.ladder
  const [low,high]=fore?['T','F']:['A','T']
@@ -792,6 +803,8 @@ export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
+ if(pos.level==='Bunker')return 'Inspection landing only · walk back toward the ladder to descend'
+ if(pos.level==='ER'&&ladder(pos))return 'Press E to climb to the inferred bunker landing'
  if(pos.level==='Pipe'&&s>24.92)return 'Aft into No. 6 · forward through the two sliding doors to crew stairs'
  if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
  if(pos.level==='U'&&s< -6.46){
@@ -842,7 +855,7 @@ export function guidance(pos){
  if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
  if(pos.level==='ER'){
    const [K,L,M]=q.plant.limits
-   if(s<K)return 'Aft via starboard bunker doors toward the engines · forward via No. 6 to crew stairs'
+   if(s<K)return 'Side doors in the transverse passages lead to bunkers · ladders beside the firing floors'
    if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
    if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
    if(s>nav.plantGates[8][2])return 'Follow the starboard side of the centre shaft · return forward via N'

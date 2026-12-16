@@ -497,28 +497,28 @@ G012,G,Court aft landing,R,20.724,22.1764,-3.048,3.048,-13.4112,plan envelope,X1
 G013,G,Mail and racquets passage,R,11.58,22.1764,3.048,4.65,-13.4112,plan envelope,X182 X890 X1080 X1211
 G014,G,Mail sorting desks,S,11.58,22.1764,4.65,6.2,-13.4112,estimate,X181 X1080 X1081
 G015,G,Sea post office,S,11.58,22.1764,6.2,14,-13.4112,estimate,X1081
-G016,G,Port wing bunker 6,H,22.1764,38.6356,-14,-5,-13.4112,plan envelope,X265
+G016,G,Port wing bunker 6,H,22.1764,38.6356,-14,-5,-13.4112,plan envelope,X265 X1515
 G017,G,Boiler casing 6,V,22.1764,38.6356,-5,5,-13.4112,plan envelope,X214 X215
-G018,G,Starboard wing bunker 6,H,22.1764,38.6356,5,14,-13.4112,plan envelope,X266
-G019,G,Port wing bunker 5,H,38.6356,56.0092,-14,-5,-13.4112,plan envelope,X268
+G018,G,Starboard wing bunker 6,H,22.1764,38.6356,5,14,-13.4112,plan envelope,X266 X1516
+G019,G,Port wing bunker 5,H,38.6356,56.0092,-14,-5,-13.4112,plan envelope,X268 X1517
 G020,G,Boiler casing 5,V,38.6356,56.0092,-5,5,-13.4112,plan envelope,X218 X219
 G021,G,Swimming bath tank below F,V,41.08,50.224,7.97,12.2372,-13.4112,plan envelope,
-G022,G,No. 5 inboard bunker,H,38.6356,56.0092,5,7.97,-13.4112,plan envelope,X269 X328 X1082
+G022,G,No. 5 inboard bunker,H,38.6356,56.0092,5,7.97,-13.4112,plan envelope,X269 X328 X1082 X1518
 G023,G,No. 5 forward coal pocket,H,38.6356,41.08,7.97,14,-13.4112,plan envelope,X1082
 G024,G,No. 5 after coal pocket,H,50.224,56.0092,7.97,14,-13.4112,plan envelope,X329
 G025,G,Pool tank inspection clearance,S,41.08,50.224,12.2372,14,-13.4112,estimate,X330
-G026,G,Port wing bunker 4,H,56.0092,73.3828,-14,-5,-13.4112,plan envelope,X271
+G026,G,Port wing bunker 4,H,56.0092,73.3828,-14,-5,-13.4112,plan envelope,X271 X1519
 G027,G,Boiler casing 4,V,56.0092,73.3828,-5,5,-13.4112,plan envelope,X222 X223
-G028,G,Starboard wing bunker 4,H,56.0092,73.3828,5,14,-13.4112,plan envelope,X272
-G029,G,Port wing bunker 3,H,73.3828,90.7564,-14,-5,-13.4112,plan envelope,X274
+G028,G,Starboard wing bunker 4,H,56.0092,73.3828,5,14,-13.4112,plan envelope,X272 X1520
+G029,G,Port wing bunker 3,H,73.3828,90.7564,-14,-5,-13.4112,plan envelope,X274 X1521
 G030,G,Boiler casing 3,V,73.3828,90.7564,-5,5,-13.4112,plan envelope,X226 X227
-G031,G,Starboard wing bunker 3,H,73.3828,90.7564,5,14,-13.4112,plan envelope,X275
-G032,G,Port wing bunker 2,H,90.7564,109.0444,-14,-5,-13.4112,plan envelope,X277
+G031,G,Starboard wing bunker 3,H,73.3828,90.7564,5,14,-13.4112,plan envelope,X275 X1522
+G032,G,Port wing bunker 2,H,90.7564,109.0444,-14,-5,-13.4112,plan envelope,X277 X1523
 G033,G,Boiler casing 2,V,90.7564,109.0444,-5,5,-13.4112,plan envelope,X230 X231
-G034,G,Starboard wing bunker 2,H,90.7564,109.0444,5,14,-13.4112,plan envelope,X278
-G035,G,Port wing bunker 1,H,109.0444,120.0172,-14,-5,-13.4112,plan envelope,X280
+G034,G,Starboard wing bunker 2,H,90.7564,109.0444,5,14,-13.4112,plan envelope,X278 X1524
+G035,G,Port wing bunker 1,H,109.0444,120.0172,-14,-5,-13.4112,plan envelope,X280 X1525
 G036,G,Boiler casing 1,V,109.0444,120.0172,-5,5,-13.4112,plan envelope,X234 X235
-G037,G,Starboard wing bunker 1,H,109.0444,120.0172,5,14,-13.4112,plan envelope,X281
+G037,G,Starboard wing bunker 1,H,109.0444,120.0172,5,14,-13.4112,plan envelope,X281 X1526
 G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-11.71,-13.4112,plan envelope,X1083 X1256
 G039,G,Engineering passage,S,120.0172,141.0484,-11.71,-10.51,-13.4112,estimate,X194 X195 X1083 X1256
 G040,G,Engine-room opening,V,120.0172,141.0484,-10.51,10.51,-13.4112,plan envelope,
@@ -554,18 +554,18 @@ Hold001,Hold,Forepeak trimming tank,M,-31,-22.6292,-14,14,-22.5,plan envelope,X2
 Hold002,Hold,No. 1 cargo hold,H,-22.6292,-8.9132,-14,14,-22.5,plan envelope,X189 X331
 Hold003,Hold,No. 2 cargo hold,H,-8.9132,6.6316,-14,14,-22.5,plan envelope,X128 X332
 Hold004,Hold,No. 3 cargo or coal hold,H,6.6316,22.1764,-14,14,-22.5,plan envelope,X129 X148 X263 X333
-Hold005,Hold,Transverse bunker 6,H,22.1764,24.9196,-14,14,-22.5,plan envelope,X148 X180 X263 X264 X297
-Hold006,Hold,Boiler room 6 and stokehold,M,24.9196,38.6356,-14,14,-22.5,plan envelope,X180 X216 X295 X296 X297
-Hold007,Hold,Transverse bunker 5,H,38.6356,41.3788,-14,14,-22.5,plan envelope,X150 X267 X300
-Hold008,Hold,Boiler room 5 and stokehold,M,41.3788,56.0092,-14,14,-22.5,plan envelope,X150 X220 X298 X299 X300
-Hold009,Hold,Transverse bunker 4,H,56.0092,58.7524,-14,14,-22.5,plan envelope,X152 X270 X303
-Hold010,Hold,Boiler room 4 and stokehold,M,58.7524,73.3828,-14,14,-22.5,plan envelope,X152 X224 X301 X302 X303
-Hold011,Hold,Transverse bunker 3,H,73.3828,76.126,-14,14,-22.5,plan envelope,X155 X273 X306
-Hold012,Hold,Boiler room 3 and stokehold,M,76.126,90.7564,-14,14,-22.5,plan envelope,X155 X228 X304 X305 X306
-Hold013,Hold,Transverse bunker 2,H,90.7564,93.4996,-14,14,-22.5,plan envelope,X157 X276 X309
-Hold014,Hold,Boiler room 2 and stokehold,M,93.4996,109.0444,-14,14,-22.5,plan envelope,X157 X232 X307 X308 X309
-Hold015,Hold,Transverse bunker 1,H,109.0444,111.7876,-14,14,-22.5,plan envelope,X160 X279 X312
-Hold016,Hold,Boiler room 1 and stokehold,M,111.7876,120.0172,-14,14,-22.5,plan envelope,X160 X163 X236 X310 X311 X312
+Hold005,Hold,Transverse bunker 6,H,22.1764,24.9196,-14,14,-22.5,plan envelope,X148 X180 X263 X264 X297 X1513 X1514
+Hold006,Hold,Boiler room 6 and stokehold,M,24.9196,38.6356,-14,14,-22.5,plan envelope,X180 X216 X295 X296 X297 X1515 X1516
+Hold007,Hold,Transverse bunker 5,H,38.6356,41.3788,-14,14,-22.5,plan envelope,X150 X267 X300 X1503 X1504
+Hold008,Hold,Boiler room 5 and stokehold,M,41.3788,56.0092,-14,14,-22.5,plan envelope,X150 X220 X298 X299 X300 X1517 X1518
+Hold009,Hold,Transverse bunker 4,H,56.0092,58.7524,-14,14,-22.5,plan envelope,X152 X270 X303 X1505 X1506
+Hold010,Hold,Boiler room 4 and stokehold,M,58.7524,73.3828,-14,14,-22.5,plan envelope,X152 X224 X301 X302 X303 X1519 X1520
+Hold011,Hold,Transverse bunker 3,H,73.3828,76.126,-14,14,-22.5,plan envelope,X155 X273 X306 X1507 X1508
+Hold012,Hold,Boiler room 3 and stokehold,M,76.126,90.7564,-14,14,-22.5,plan envelope,X155 X228 X304 X305 X306 X1521 X1522
+Hold013,Hold,Transverse bunker 2,H,90.7564,93.4996,-14,14,-22.5,plan envelope,X157 X276 X309 X1509 X1510
+Hold014,Hold,Boiler room 2 and stokehold,M,93.4996,109.0444,-14,14,-22.5,plan envelope,X157 X232 X307 X308 X309 X1523 X1524
+Hold015,Hold,Transverse bunker 1,H,109.0444,111.7876,-14,14,-22.5,plan envelope,X160 X279 X312 X1511 X1512
+Hold016,Hold,Boiler room 1 and stokehold,M,111.7876,120.0172,-14,14,-22.5,plan envelope,X160 X163 X236 X310 X311 X312 X1525 X1526
 Hold017,Hold,Reciprocating engine room,M,120.0172,141.0484,-14,14,-22.5,plan envelope,X163 X166 X196 X313 X1249
 Hold018,Hold,Turbine room and condensers,M,141.0484,158.422,-14,14,-22.5,plan envelope,X166 X169 X200 X314
 Hold019,Hold,Electrical generating room,M,158.422,177.6244,-14,14,-22.5,plan envelope,X169 X173 X287 X315 X324 X325

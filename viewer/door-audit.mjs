@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
- const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry"].includes(d.family)?.47:.055)))
+ const gate=d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.family==='BunkerLeaf')return 52
  if(['Bulkhead N','Bulkhead O'].includes(d.label))return 51
  return casingDoors.has(d.label)?50:0
 }
@@ -75,6 +76,9 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.family==='PlantGate'&&gate?.kind==='bulkhead'){
      status='Partial'
      basis='Inspection clearance raised, transverse offset from survey'
+   }else if(d.family==='BunkerLeaf'){
+     status='Partial'
+     basis='Hinged bunker access, inspection recess and location inferred'
    }else if(d.family==='LowerLeaf'){
      status='Partial'
      basis='Walked in both directions, partition and fittings inferred'

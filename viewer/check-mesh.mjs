@@ -34,7 +34,7 @@ for(const n of assets){
  scene.updateMatrixWorld(true)
  const group=new Group()
  scene.traverse(o=>{
-   if(o.isMesh&&(!/[.](RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdFront|ThirdSide|AfterAccess|PipeGate|PlantGate|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|PantryLeaf|ServiceLeaf|MidLeaf|B\.FrontDoor|LowerLeaf|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
+   if(o.isMesh&&(!/[.](RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdFront|ThirdSide|AfterAccess|PipeGate|BunkerLeaf|PlantGate|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|PantryLeaf|ServiceLeaf|MidLeaf|B\.FrontDoor|LowerLeaf|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
  })
  doors.sync(group)
  for(const o of group.children)index(o)
@@ -43,7 +43,7 @@ const ray=new Ray(new Vector3(),new Vector3(0,-1,0)),point=new Vector3()
 const seen=new Set(),faults=new Map()
 // Eight perimeter samples around a 420 mm wide walking envelope. Use the
 // centre floor even beside an opening or step. This tests torso to shoulder.
-function envelope(x,s,h,level){
+export function envelope(x,s,h,level){
  for(let k=0;k<8;k++){
    const X=x+.21*Math.cos(k*Math.PI/4),S=s+.21*Math.sin(k*Math.PI/4)
    ray.origin.set(X,h+1.65,S)

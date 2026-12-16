@@ -18,6 +18,8 @@ def build(q,nav,batches):
     z=q.levels['ER']
     start=q.crew37['end']+q.crew37['bunker']
     assert z==q.levels['Pipe'] and list(q.plant['limits'])==[s for _,s in GATES[-3:]]
+    from bunker51 import pockets,ladders
+    nav['ladders51']=[]
     nav['boilerBanks']=[]
     nav['plantGates']=[]
     paths=nav['plantWalks']=[]
@@ -50,7 +52,14 @@ def build(q,nav,batches):
     def flat(a,b,half,H,walk):
         nav['areas'].append(['ER',a,b,-walk,walk])
         panel(a,b,-half,half,-.12,.12,'port')
-        panel(a,b,-half,half,H,.1)
+        # Split each overhead at the ladder openings.
+        holes=[(GATES[0][1]-9*FT-1.12),*[u+1.06 for _,u in GATES[:5]]] if H==5.63 else []
+        cuts=sorted({a,b}|{s+v for s in holes for v in [-.62,.62] if a<s+v<b})
+        for u,v in zip(cuts,cuts[1:]):
+            spans=[(-half,half)]
+            if any(abs((u+v)/2-s)<.62 for s in holes):
+                spans=[(-half,-7.55),(-6.53,6.53),(7.55,half)]
+            for l,r in spans:panel(u,v,l,r,H,.1)
         for j in (-1,1):
             panel(a,b,*sorted([j*(half-.09),j*half]),0,H)
     # Sliding inspection leaves use raised lintels to suit standing visitors.
@@ -85,7 +94,7 @@ def build(q,nav,batches):
         b=s-9*FT if i<5 else s
         if i<5:
             cross(b,lane,1.5,13.46,5.63)
-            for j in (-1,1):panel(b,s,lane+j*.79-.04,lane+j*.79+.04,0,5.63)
+            pockets(q,nav,batches,b,s,lane,.79,5-i)
         length=(20 if i<5 else 11.75)*FT
         mid=(a+b)/2
         centres=[-7.78,-2.78,2.78,7.78] if not i else [-10.82,-lane*2,0,lane*2,10.82]
@@ -124,6 +133,7 @@ def build(q,nav,batches):
         # Trace a cross-aisle on the firing floor in each room.
         line=b-1.12 if not i else a+1.06
         paths.append([[-7.9,line,'ER'],[lane,line,'ER'],[7.9,line,'ER']])
+    ladders(q,nav,batches)
     K,L,M=q.plant['limits']
     path.extend([[OFFSETS[5],121,'ER'],[.45,121,'ER'],[.45,139.6,'ER'],
                  [OFFSETS[6],139.6,'ER'],[OFFSETS[6],142.6,'ER'],[4.08,142.6,'ER'],
