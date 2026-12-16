@@ -49,6 +49,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **D1** · [Reception and dining saloon](docs/sprint25.md) | Inspect the Steinway at the stair foot. At **D2** walk straight ahead to enter the saloon. Use **D4** to see the aft casing. |
 | **PLATES** · [First-class pantry](docs/sprint47.md#first-class-pantry) | From the outer serving aisles visit **WINE** and **SALADS** on port, or **SALOONBAR** and **GLASS** on starboard. |
 | **WATCHPORT** · [D Deck watches](docs/sprint47.md) | Try **WATCHSTBD** for the other side. Turn outboard at the aft end for **WASHPORT** or **WASHSTBD**. |
+| **BOILER6** · [Machinery walk](docs/sprint48.md#watch-landing-to-generating-room) | Follow the starboard openings aft to **ENG**, **TUR** and **DYNAMO**. Use E or Open at each plate. |
 | **WATCH** · [Crew spirals](docs/sprint37.md) | Face aft and walk into the outer half of a stair to descend. Cross the landing to the inner half to climb back. Try **PIPE** for the tunnel and **STOKE** for the double doors. |
 | **ENGPORT** · [Engineering accommodation](docs/sprint37.md) | Descend to the F Deck officers’ alley. Try **ENGSTBD** for the transverse stair on the other side. |
 | **HOLD3** · [Cargo inspections](docs/sprint37.md) | Use **HOLD1**, **HOLD2**, **HOLD3**, **HOLD4P**, **HOLD4S**, **HOLD5** or **HOLD6** to inspect individual spaces. Access ladders remain unresolved. |
@@ -69,7 +70,7 @@ Your blue arrow marks where you opened the plan and which way you were looking. 
 
 Search for **R36-001** to inspect one of the [297 inferred lower-deck outlines](docs/spaces/rooms36.csv) within those volumes. Select **Highlight gaps** to see areas with missing or separate walking routes, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
 
-The [door audit](docs/spaces/doors32.csv) tracks 1,212 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+The [door audit](docs/spaces/doors32.csv) tracks 1,222 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 

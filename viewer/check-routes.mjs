@@ -362,9 +362,10 @@ for(const path of [...cabinPaths,...gymPaths(nav.gym),...quarterPaths(nav),...ro
 const firstSuite=nav.suiteDoors[0][1],lastSuite=nav.suiteDoors[3][1]
 roundTrip([[-7.68,88.4,'C'],[-7.68,firstSuite,'C'],[-10.705,firstSuite,'C'],[-10.705,lastSuite,'C'],[-7.68,lastSuite,'C']])
 for(const sign of [-1,1]){
- roundTrip([[.45,121,'ER'],[.45,139.6,'ER'],[0,139.6,'ER'],[0,142.6,'ER'],
+ roundTrip([[.45,121,'ER'],[.45,139.6,'ER'],[nav.plantGates[6][1],139.6,'ER'],[nav.plantGates[6][1],142.6,'ER'],
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])
 }
+for(const path of nav.plantWalks)roundTrip(path)
 roundTrip([[-1.365,121,'ER'],[-1.365,127,'EP'],[1.45,127,'EP'],[1.45,137.5,'EP']])
 // From the forward landing, change sides through the lounge. Walk
 // the port gallery past the crew crossing and both ways to the palm court.

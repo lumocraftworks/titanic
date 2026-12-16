@@ -555,20 +555,20 @@ Hold002,Hold,No. 1 cargo hold,unconfirmed,,,
 Hold003,Hold,No. 2 cargo hold,sampled,Cargo,-1.63,-8.3
 Hold004,Hold,No. 3 cargo or coal hold,sampled,Cargo,-1.63,7.25
 Hold005,Hold,Transverse bunker 6,sampled,Pipe,0,22.335
-Hold006,Hold,Boiler room 6 and stokehold,sampled,Pipe,0,25.138
-Hold007,Hold,Transverse bunker 5,unconfirmed,,,
-Hold008,Hold,Boiler room 5 and stokehold,unconfirmed,,,
-Hold009,Hold,Transverse bunker 4,unconfirmed,,,
-Hold010,Hold,Boiler room 4 and stokehold,unconfirmed,,,
-Hold011,Hold,Transverse bunker 3,unconfirmed,,,
-Hold012,Hold,Boiler room 3 and stokehold,unconfirmed,,,
-Hold013,Hold,Transverse bunker 2,unconfirmed,,,
-Hold014,Hold,Boiler room 2 and stokehold,unconfirmed,,,
-Hold015,Hold,Transverse bunker 1,unconfirmed,,,
-Hold016,Hold,Boiler room 1 and stokehold,unconfirmed,,,
+Hold006,Hold,Boiler room 6 and stokehold,sampled,ER,-7.9,37.516
+Hold007,Hold,Transverse bunker 5,sampled,ER,2.794,38.839
+Hold008,Hold,Boiler room 5 and stokehold,sampled,ER,-7.9,42.439
+Hold009,Hold,Transverse bunker 4,sampled,ER,2.794,56.226
+Hold010,Hold,Boiler room 4 and stokehold,sampled,ER,-7.9,59.812
+Hold011,Hold,Transverse bunker 3,sampled,ER,2.794,73.613
+Hold012,Hold,Boiler room 3 and stokehold,sampled,ER,-7.9,77.186
+Hold013,Hold,Transverse bunker 2,sampled,ER,2.794,91.0
+Hold014,Hold,Boiler room 2 and stokehold,sampled,ER,-7.9,94.56
+Hold015,Hold,Transverse bunker 1,sampled,ER,2.794,109.252
+Hold016,Hold,Boiler room 1 and stokehold,sampled,ER,-7.9,112.848
 Hold017,Hold,Reciprocating engine room,sampled,ER,-1.365,121.68
-Hold018,Hold,Turbine room and condensers,sampled,ER,-0.0,141.261
-Hold019,Hold,Electrical generating room,unconfirmed,,,
+Hold018,Hold,Turbine room and condensers,sampled,ER,1.219,141.261
+Hold019,Hold,Electrical generating room,sampled,ER,3.353,158.598
 Hold020,Hold,Shaft tunnel · port,unconfirmed,,,
 Hold021,Hold,Shaft tunnel · starboard,unconfirmed,,,
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,

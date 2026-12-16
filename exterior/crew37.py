@@ -127,14 +127,12 @@ def stokehold(ctx):
     piece(0,(a+b)/2,H,2*w,b-a-.30,.07)
     for hand in [-1,1]:
         piece(hand*w,(a+b)/2,0,.06,b-a,H,'chalk')
-    # Partial landing behind the bunker. Retain closed ends where the firing
-    # floor, adjacent boiler fronts and coal openings remain unresolved.
+    # The firing floor continues at the same datum in machinery48.
     piece(0,b+.97,-.08,5,1.94,.08,'deck')
     piece(0,b+1.045,H,5,1.79,.07)
     for hand in [-1,1]:
         piece(hand*1.63,b,0,1.74,.06,H,'chalk')
         piece(hand*2.5,b+.97,0,.08,1.94,H)
-    piece(0,b+1.94,0,5,.08,H)
     nav['areas'] += [['Pipe',a-.4,b+.45,-w+.25,w-.25],['Pipe',b+.29,b+1.63,-2.22,2.22]]
     for hand in [-1,1]:
         nav['lowerPaths'].append([[0,a-.38,'Pipe'],[0,b+1,'Pipe'],[hand*1.98,b+1,'Pipe']])

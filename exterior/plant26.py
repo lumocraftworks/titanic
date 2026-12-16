@@ -26,23 +26,17 @@ def install(q,nav,batches):
         plate(t,x,min(a,b),max(a,b),z,.043,.103)
     t=part('Frames')
     nav['plant']={'bores':[],'shaftLines':[]}
-    nav['areas'].append(['ER',K+.35,M-.35,-9.6,9.6])
+    nav['areas'].append(['ER',K,M,-9.6,9.6])
     # Recess the top beneath the adjacent second-class F stair landing.
-    plate(t,0,K,K+.14,floor,21,11.62,'chalk')
-    plate(t,0,M-.14,M,floor,21,9.29,'chalk')
     plate(t,0,157.72,M,11.21,21,.09,'chalk')
     plate(t,0,157.63,157.72,11.21,12,2.46,'chalk')
-    # L has a single inferred central tank-top passage. K and M stay closed.
+    from machinery48 import build as machinery,OFFSETS
+    machinery(q,nav,batches)
     for hand in (-1,1):
-        plate(t,hand*5.61,L-.08,L+.08,floor,9.78,11.82,'chalk')
-        block(hand*5.61,L,9.78,.18)
-        for s in [K,L,M]:
+        for s,offset in zip([K,L,M],OFFSETS[-3:]):
             for k in range(1,8):
+                if abs(hand*k*1.31-offset)<.72:continue
                 plate(t,hand*k*1.31,s-.22 if s==M else s-.16,s if s==M else s+.16,floor,.12,9.29 if s==M else 11.65)
-    plate(t,0,L-.08,L+.08,bottom+2.24,1.44,13.7-bottom-2.24,'chalk')
-    for x in [-.72,.72]:
-        t.box('iron',x,-L,bottom,.095,.28,2.31,True)
-    t.box('iron',0,-L,bottom+2.19,1.52,.3,.103,True)
     for a,b,pitch in [(K,L,6*.3048),(L,M,9*.3048)]:
         plate(t,0,a,b,floor-.12,20.8,.12)
         # The turbine casing is narrower above the side flats. Keep the
@@ -67,12 +61,14 @@ def install(q,nav,batches):
     span=cfg['centres']
     first,last=span[0]-1.89,span[-1]+1.89
     plating=part('Platforms')
-    plate(plating,0,K,M,bottom-.115,5.32,.115)
+    plate(plating,0,K,K+1.55,bottom-.115,6.14,.115)
+    plate(plating,0,K+1.55,M,bottom-.115,5.32,.115)
     for hand in (-1,1):
         X=hand*cfg['wing']
         z=q.screws['wing'][2]
         block(X,(first+last)/2,5.72,last-first)
-        block(hand*6.11,(K+L)/2,7.1,L-K)
+        block(hand*6.11,(K+1.55+L)/2,7.1,L-K-1.55)
+        block(hand*6.52,K+.775,6.98,1.55)
         plate(e,X,first,last,floor,5.64,.24)
         plate(e,X,first,last,z-.42,5.55,.33)
         for j in [-1,1]:
@@ -181,7 +177,8 @@ def install(q,nav,batches):
     nav['plant']['shaftLines'].append([0,s,z,0,M,rear])
     t.rod('iron',(0,-s,z),(0,-M,rear),.343,True,24)
     plate(plating,0,L,M,bottom-.11,9.48,.11)
-    block(0,(s-5.64+M)/2,7.12,M-s+5.64)
+    block(0,(s-5.64+M-1.46)/2,7.12,M-s+5.64-1.46)
+    block(0,M-.73,5.24,1.46)
     for hand in [-1,1]:
         block(hand*7.23,(L+M)/2,5.18,M-L)
         plate(t,hand*1.62,s-4.32,s+4.32,floor,.41,1.32)

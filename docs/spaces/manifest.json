@@ -63960,11 +63960,12 @@
     [
      "Hold",
      41.3788,
-     0
+     2.794,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 1.2192,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold007",
     "Hold008"
@@ -63997,11 +63998,12 @@
     [
      "Hold",
      58.7524,
-     0
+     2.794,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 1.2192,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold009",
     "Hold010"
@@ -64052,11 +64054,12 @@
     [
      "Hold",
      76.126,
-     0
+     2.794,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 1.2192,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold011",
     "Hold012"
@@ -64088,11 +64091,12 @@
     [
      "Hold",
      93.4996,
-     0
+     2.794,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 1.2192,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold013",
     "Hold014"
@@ -64140,11 +64144,12 @@
     [
      "Hold",
      111.7876,
-     0
+     2.794,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 1.2192,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold015",
     "Hold016"
@@ -64192,11 +64197,12 @@
     [
      "Hold",
      120.0172,
-     0
+     2.5908,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.8382000000000001,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold016",
     "Hold017"
@@ -64244,12 +64250,12 @@
     [
      "Hold",
      141.0484,
-     0,
+     1.2192,
      "ER"
     ]
    ],
-   "width": 1.44,
-   "grade": "model · count documented · position inferred",
+   "width": 0.8382000000000001,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold017",
     "Hold018"
@@ -64297,11 +64303,12 @@
     [
      "Hold",
      158.422,
-     0
+     3.3528000000000002,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.8382000000000001,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold018",
     "Hold019"

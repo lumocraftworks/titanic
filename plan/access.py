@@ -54,8 +54,11 @@ def connections(q,nav,layout):
                 s=LIMITS[letter]+(9*FT if d=='Hold' and letter in 'EFGHJ' else 0)
                 if letter=='D' and d=='Hold':
                     link('bulkhead','D bulkhead',[d,s,x,'Pipe'],None,.96,'model · documented pair · fit inferred')
-                elif letter=='L' and d=='Hold':
-                    link('bulkhead','L bulkhead',[d,s,x,'ER'],None,1.44,'model · count documented · position inferred')
+                elif d=='Hold' and letter in 'EFGHJKLM':
+                    gate=next(row for row in nav['plantGates'] if row[0]==letter)
+                    assert abs(gate[2]-s)<.001
+                    link('bulkhead',letter+' bulkhead',[d,s,gate[1],'ER'],None,gate[3],
+                         'model · published offset · raised opening inferred')
                 elif d=='F' and x<0 and letter in 'DEF':
                     leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
                     link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,'model · count documented · position inferred')

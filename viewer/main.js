@@ -516,7 +516,7 @@ async function init(){
    const guiding=tour&&!tour.paused&&!dialog()&&!climb
    const velocity=guiding?-Math.cos(yaw)*travelSpeed(paceNow):overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
    // The engine floor starts 8 m before the rest of the after section.
-   const plant=pos.level==='ER'||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
+   const plant=(pos.level==='ER'&&-pos.y>=116)||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
    const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'

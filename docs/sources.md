@@ -165,3 +165,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## D Deck watches and service rooms
 
 [Study 47](sprint47.md) compares the [British inquiry accommodation report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) with the [D Deck plate](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf). The watch capacity is documented. The berth and sanitary fit is inferred.
+
+## Aft well and engineering circulation
+
+[Study 48](sprint48.md) records the C068 replay, the [inquiry machinery dimensions](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMach.php) and the [lower door offsets](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html). The modeled door heights are raised for standing inspection.

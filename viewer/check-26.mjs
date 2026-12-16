@@ -48,9 +48,10 @@ move(pos,0,a-b-1)
 assert.equal(pos.level,'EP')
 move(pos,0,b-a+1)
 assert.equal(pos.level,'ER')
-for(const sign of [-1,1]){
- assert(clear(sign*.37,-q.plant.limits[1],'ER'))
- assert(!clear(sign*.9,-q.plant.limits[1],'ER'))
+for(const [,offset,s,width] of nav.plantGates){
+ assert(clear(offset,-s,'ER'))
+ assert(!clear(0,-s,'ER'))
+ for(const sign of [-1,1])assert(!clear(offset+sign*width/2,-s,'ER'))
 }
 const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
 const data=readFileSync('dist/form/after.glb')

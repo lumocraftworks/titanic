@@ -178,6 +178,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FOREPEAK','C Deck · Forepeak stores',0,-30.8,2.6,-.36,'L'],
  ['STEERING','C Deck · Steering engines',4.8,219.74,-1.05,-.26,'C'],
  ['WARP','C Deck · After capstan gear',-3.1,226.66,-.42,-.28,'C'],
+ ...nav.boilerBanks.map(([n,a])=>['BOILER'+n,'Boiler room '+n+' · firing floor',0,a+(n===6?3:1.06),2.82,.08,'ER']),
+ ['DYNAMO','Electrical generating room',0,160.12,2.61,.03,'ER'],
  ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
@@ -430,6 +432,11 @@ export function zone(x,y,level='W'){
  if(level==='Gallery')return 'F Deck · Squash gallery'
  if(level==='d'&&s<48)return 'D Deck · Racquets passage'
  if(level==='Bath')return 'F Deck · '+(s<56.0092?'Swimming bath':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
+ if(level==='ER'&&s<q.plant.limits[0]){
+   const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
+   return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
+ }
+ if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
  if(level==='EP')return 'Engine gallery · inspection platform'
  if(level==='d'&&s>=q.passenger.dining[1]){
@@ -637,6 +644,8 @@ export function clear(x,y,level='W'){
 function step(pos,x,s){
  const level=pos.level??'W'
  let next=level
+ if(level==='Pipe'&&s>nav.plantSeam)next='ER'
+ if(level==='ER'&&s<=nav.plantSeam)next='Pipe'
  const [seam,door]=q.secondClass.service
  if((level==='d'||level==='j')&&Math.abs(x-door)<.68-pad){
    if(level==='d'&&-pos.y<=seam&&s>seam)next='j'
@@ -751,6 +760,7 @@ export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
+ if(pos.level==='Pipe'&&s>24.92)return 'Aft into No. 6 · forward through the two sliding doors to crew stairs'
  if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
  if(pos.level==='U'&&s< -6.46){
    if(s< -11.72)return 'Aft beside No. 1 hatch · inboard door to the stairs · outboard door to washroom'
@@ -793,7 +803,13 @@ export function guidance(pos){
  if(pos.level==='Gallery')return 'Across to port for gallery · down behind gallery to court · forward to climb'
  if(pos.level==='Racquet')return 'Aft door on port side · climb to starboard for spectators'
  if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
- if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
+ if(pos.level==='ER'){
+   const [K,L,M]=q.plant.limits
+   if(s<K)return 'Aft via starboard bunker doors toward the engines · forward via No. 6 to crew stairs'
+   if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
+   if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
+   return 'Forward through the starboard door for the turbine room · shaft tunnels closed'
+ }
  if(pos.level==='EP')return 'Forward down the port stair to the engines'
  if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){
    if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'

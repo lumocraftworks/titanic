@@ -325,26 +325,26 @@ X146,lift,Second class · no A stop,inferred,,B043 Boat075,2,Boat,161.5,0,
 X147,bulkhead,C bulkhead,count documented · position inferred,,F009,1,F,6.6316,-5.78,
 X148,bulkhead,D bulkhead,model · documented pair · fit inferred,0.96,Hold004 Hold005,1,Hold,22.1764,0,Pipe
 X149,bulkhead,D bulkhead,model · count documented · position inferred,0.92,F007,1,F,22.1764,-4.43,f
-X150,bulkhead,E bulkhead,count documented · position inferred,,Hold007 Hold008,1,Hold,41.3788,0,
+X150,bulkhead,E bulkhead,model · published offset · raised opening inferred,1.2192,Hold007 Hold008,1,Hold,41.3788,2.794,ER
 X151,bulkhead,E bulkhead,model · count documented · position inferred,0.92,F013 F021,1,F,38.6356,-5.03,f
-X152,bulkhead,F bulkhead,count documented · position inferred,,Hold009 Hold010,1,Hold,58.7524,0,
+X152,bulkhead,F bulkhead,model · published offset · raised opening inferred,1.2192,Hold009 Hold010,1,Hold,58.7524,2.794,ER
 X153,bulkhead,F bulkhead,model · count documented · position inferred,0.92,F021 F030,1,F,56.0092,-5.23,f
 X154,bulkhead,F bulkhead,count documented · position inferred,,F033 F076,1,F,56.0092,5.78,
-X155,bulkhead,G bulkhead,count documented · position inferred,,Hold011 Hold012,1,Hold,76.126,0,
+X155,bulkhead,G bulkhead,model · published offset · raised opening inferred,1.2192,Hold011 Hold012,1,Hold,76.126,2.794,ER
 X156,bulkhead,G bulkhead,count documented · position inferred,,F030 F039,1,F,73.3828,-5.78,
-X157,bulkhead,H bulkhead,count documented · position inferred,,Hold013 Hold014,1,Hold,93.4996,0,
+X157,bulkhead,H bulkhead,model · published offset · raised opening inferred,1.2192,Hold013 Hold014,1,Hold,93.4996,2.794,ER
 X158,bulkhead,H bulkhead,count documented · position inferred,,F042,1,F,90.7564,-5.78,
 X159,bulkhead,H bulkhead,count documented · position inferred,,F043,1,F,90.7564,5.78,
-X160,bulkhead,J bulkhead,count documented · position inferred,,Hold015 Hold016,1,Hold,111.7876,0,
+X160,bulkhead,J bulkhead,model · published offset · raised opening inferred,1.2192,Hold015 Hold016,1,Hold,111.7876,2.794,ER
 X161,bulkhead,J bulkhead,count documented · position inferred,,F045,1,F,109.0444,-5.78,
 X162,bulkhead,J bulkhead,count documented · position inferred,,F046,1,F,109.0444,5.78,
-X163,bulkhead,K bulkhead,count documented · position inferred,,Hold016 Hold017,1,Hold,120.0172,0,
+X163,bulkhead,K bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold016 Hold017,1,Hold,120.0172,2.5908,ER
 X164,bulkhead,K bulkhead,count documented · position inferred,,E011,1,E,120.0172,-5.78,
 X165,bulkhead,K bulkhead,count documented · position inferred,,E060,1,E,120.0172,5.78,
-X166,bulkhead,L bulkhead,model · count documented · position inferred,1.44,Hold017 Hold018,1,Hold,141.0484,0,ER
+X166,bulkhead,L bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold017 Hold018,1,Hold,141.0484,1.2192,ER
 X167,bulkhead,L bulkhead,count documented · position inferred,,E064,1,E,141.0484,-5.78,
 X168,bulkhead,L bulkhead,count documented · position inferred,,E064,1,E,141.0484,5.78,
-X169,bulkhead,M bulkhead,count documented · position inferred,,Hold018 Hold019,1,Hold,158.422,0,
+X169,bulkhead,M bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold018 Hold019,1,Hold,158.422,3.3528,ER
 X170,bulkhead,M bulkhead,count documented · position inferred,,F057 F061,1,F,158.422,-5.78,
 X171,bulkhead,M bulkhead,count documented · position inferred,,E015,1,E,158.422,-5.78,
 X172,bulkhead,M bulkhead,count documented · position inferred,,E067,1,E,158.422,5.78,
