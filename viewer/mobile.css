@@ -1,0 +1,122 @@
+.touch{
+ --left:max(12px,env(safe-area-inset-left));
+ --right:max(12px,env(safe-area-inset-right));
+ --top:calc(10px + env(safe-area-inset-top));
+ --bottom:calc(12px + env(safe-area-inset-bottom));
+ --available:calc(var(--visible-height,100dvh) - var(--top) - var(--bottom));
+}
+.touch .hud:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;gap:8px;
+ padding:var(--top) var(--right) var(--bottom) var(--left);
+}
+.touch button{min-height:44px;min-width:44px;touch-action:manipulation}
+.touch header,.touch footer,.touch .actions{position:static;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.touch header{grid-row:1;justify-content:center}
+.touch header button,.touch footer button,.touch .actions button{padding:9px 13px;font-size:14px}
+.touch header #lights{width:44px;padding:0}
+.touch #pad:not([hidden]){left:var(--left);bottom:var(--bottom)}
+.touch footer{grid-row:5;flex-wrap:wrap;justify-content:flex-end;justify-self:end;max-width:calc(100% - clamp(114px,23vmin,158px))}
+.touch footer>div{flex-basis:100%;text-align:right;text-shadow:0 1px 5px #001422,0 1px 12px #001422}
+.touch #zone{font-size:20px;line-height:1.1;text-wrap:balance}
+.touch #pose{margin-top:4px;letter-spacing:1px}
+.touch #basis{min-height:44px;font-size:13px}
+.touch .actions{grid-row:4;justify-content:flex-end;flex-wrap:wrap}
+.touch .actions:has(#dry:not([hidden])){justify-content:center}
+.touch .actions :is(#doorAction,#dry,#followEscape,#climb):not([hidden]){
+ position:static;transform:none;max-width:100%;text-wrap:balance
+}
+.touch .hud:has(#dry:not([hidden])) footer{justify-self:center;max-width:100%}
+.touch .hud:has(#dry:not([hidden])) footer>div{text-align:center}
+.touch #tip,.touch #tour:not([hidden]),.touch #notice{
+ grid-row:2;grid-column:1;justify-self:center;position:static;transform:none;
+ max-width:100%;white-space:normal;text-align:center;padding:8px 12px;font-size:13px
+}
+.touch .hud:has(#notice:not([hidden])) :is(#tip,#tour){visibility:hidden}
+.touch #tour:not([hidden]){padding:5px 6px 5px 12px;text-align:left}
+.touch #tour button{padding:8px}
+.touch dialog,.touch #lightPanel{
+ position:fixed;inset:calc(var(--visible-top,0px) + var(--top)) var(--right) auto var(--left);
+ margin:0 auto;max-height:var(--available);max-width:calc(100% - var(--left) - var(--right));
+ overscroll-behavior:contain;overflow-wrap:anywhere;padding:16px
+}
+.touch dialog:not(#lightPanel){top:calc(var(--visible-top,0px) + var(--top) + var(--available)/2);transform:translateY(-50%)}
+.touch #lightPanel{margin-right:0}
+.touch #lightPanel select,.touch input,.touch textarea{font-size:16px}
+.touch .close{margin:0;text-align:center}
+.touch #picker[open]{
+ display:grid;grid-template-columns:1fr 44px;align-items:center;gap:8px;
+ grid-template-rows:auto auto auto auto auto auto minmax(60px,1fr) auto;
+ height:min(720px,var(--available));padding:12px
+}
+.touch #picker>*{grid-column:1/-1;margin:0;min-width:0}
+.touch #picker .close{grid-row:1/3;grid-column:2}
+.touch #picker :is(h2,small){display:block;grid-column:1}
+.touch #picker h2{font-size:24px}
+.touch #destination{width:100%;min-height:44px}
+.touch #categories button{padding:6px}
+.touch #results{height:100%;max-height:none;align-self:stretch;min-height:0}
+.touch #results button{font-size:14px;padding:10px 4px;gap:6px}
+.touch #results kbd{display:none}
+.touch #results button:after{max-width:38%;white-space:normal;text-align:right}
+.touch #planLink{display:flex;align-items:center;min-height:44px}
+.touch #walks button{padding:6px;font-size:12px}
+html:not(.short-view):not(.keyboard-view) .touch #picker:has(#destination:not(:placeholder-shown)){grid-template-rows:auto auto auto auto auto minmax(60px,1fr) auto}
+@media(max-width:570px){
+ .touch header #help span{display:none}
+ .touch header #help::before{content:"?";font-size:19px}
+ .touch header button{padding:6px 9px;font-size:13px}
+ .touch header #help{padding:0}
+ .touch header :is(#views,#overview){flex:1;white-space:nowrap}
+ .touch footer button{padding:8px 10px;font-size:13px}
+ .touch header:has(#comment){gap:4px}
+ .touch header:has(#comment) :is(#views,#overview){padding-inline:4px;font-size:12px}
+ .touch header #comment{font-size:0;padding:0}
+ .touch header #comment::before{content:"✎";font-size:21px}
+}
+@media(max-width:360px){
+ .touch header,.touch footer{gap:4px}
+ .touch header:has(#comment) #views{font-size:0}
+ .touch header:has(#comment) #views:before{content:"Find";font-size:13px}
+ .touch header button,.touch footer button{padding:6px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .touch .hud:not([hidden]){grid-template-columns:1fr minmax(160px,34%);grid-template-rows:auto auto 1fr auto;gap:5px 10px}
+ .touch header{grid-column:1/-1}
+ .touch footer{grid-column:2;grid-row:3/-1;align-self:end;max-width:100%}
+ .touch #zone{font-size:17px}
+ .touch #basis{margin-top:2px;font-size:12px}
+ .touch .actions{grid-column:1;grid-row:4;padding-left:114px;justify-content:center}
+ .touch .hud:has(#dry:not([hidden])) .actions{padding-left:0}
+ .touch .hud:has(#dry:not([hidden])) footer>div{text-align:right}
+ .touch #tip,.touch #tour:not([hidden]),.touch #notice{grid-column:1/-1}
+ .touch #tip{padding:6px 12px}
+ .touch #stand,.touch #speed{padding:6px 9px;font-size:13px}
+}
+.short-view .touch #picker[open]{
+ grid-template-columns:1fr 44px;grid-template-rows:auto auto minmax(50px,1fr);gap:5px;padding:8px
+}
+.short-view .touch #picker :is(h2,small,#matches){display:none}
+.short-view .touch #picker .close{grid-row:1}
+.short-view .touch #destination{grid-row:1;grid-column:1}
+.short-view .touch #categories{grid-row:2}
+.short-view .touch #results{grid-row:3}
+.short-view .touch #picker:has(#destination:focus) :is(#walks,#planLink){display:none}
+.keyboard-view .touch #picker[open]:has(#destination:focus){
+ grid-template-columns:1fr 44px;grid-template-rows:auto minmax(44px,1fr);gap:6px;padding:8px
+}
+.keyboard-view .touch #picker:has(#destination:focus) :is(small,h2,#categories,#matches,#walks,#planLink){display:none}
+.keyboard-view .touch #picker:has(#destination:focus) .close{grid-column:2;grid-row:1}
+.keyboard-view .touch #picker:has(#destination:focus) #destination{grid-column:1;grid-row:1}
+.keyboard-view .touch #picker:has(#destination:focus) #results{grid-column:1/-1;grid-row:2}
+@media(max-width:599px){.short-view .touch #picker:not(:has(#destination:focus)){grid-template-rows:auto auto minmax(100px,1fr) auto auto}}
+@media(min-width:600px){
+ .short-view:not(.keyboard-view) .touch #picker[open]{
+   width:min(850px,100%);grid-template-columns:42% 1fr 44px;grid-template-rows:auto auto 1fr auto;gap:6px 12px
+ }
+ .short-view .touch #picker .close{grid-column:3}
+ .short-view .touch #destination{grid-column:1/3}
+ .short-view .touch #categories{grid-column:1}
+ .short-view .touch #walks{grid-column:1;grid-row:3;align-self:start}
+ .short-view .touch #planLink{grid-column:1;grid-row:4}
+ .short-view .touch #results{grid-column:2/-1;grid-row:2/-1}
+}

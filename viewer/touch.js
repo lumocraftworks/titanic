@@ -5,7 +5,10 @@ export function touchControls(canvas,look,zoom,overview){
  const fingers=new Map()
  let thumb=null
  function enable(){document.body.classList.add('touch')}
- if(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches)enable()
+ // Safari can also dispatch proprietary pinch gestures over WebGL.
+ for(const surface of [canvas,pad]){
+   surface.addEventListener('gesturestart',event=>event.preventDefault(),{passive:false})
+ }
  window.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')enable()},true)
  function steer(e){
    if(e.pointerId!==thumb)return
@@ -53,6 +56,21 @@ export function touchControls(canvas,look,zoom,overview){
    }else if(fingers.size===1)look((x-prev[0])*.005,(y-prev[1])*.005)
  })
  function reset(){stop();fingers.clear()}
+ // The keyboard can reduce the visible area without resizing the canvas.
+ const viewport=window.visualViewport
+ function fitDialogs(){
+   if(!viewport||viewport.scale!==1)return
+   const root=document.documentElement
+   root.style.setProperty('--visible-height',viewport.height+'px')
+   root.style.setProperty('--visible-top',viewport.offsetTop+'px')
+   root.classList.toggle('short-view',viewport.height<490)
+   root.classList.toggle('keyboard-view',viewport.height<innerHeight-100)
+ }
+ fitDialogs()
+ viewport?.addEventListener('resize',fitDialogs)
+ viewport?.addEventListener('scroll',fitDialogs)
+ window.addEventListener('pageshow',fitDialogs)
+ window.addEventListener('orientationchange',reset)
  window.addEventListener('blur',reset)
  document.addEventListener('visibilitychange',reset)
  return {axis,reset}
