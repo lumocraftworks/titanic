@@ -40,7 +40,7 @@ export function destinations(views,codes,overview){
    const i=options.indexOf(document.activeElement)
    if(e.key==='Enter'&&e.target===field){
      e.preventDefault()
-     const exact=rows.find(r=>!r.b.hidden&&r.key&&r.key.toLowerCase()===field.value.trim().toLowerCase())
+     const exact=rows.find(r=>!r.b.hidden&&r.key&&r.key.toLowerCase()===field.value.trim().toLowerCase().replace(/^c[ -]+(?=\d)/,'c'))
      const target=exact?.b??options[0]
      target?.click()
    }

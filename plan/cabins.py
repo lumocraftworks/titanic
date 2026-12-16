@@ -1,0 +1,28 @@
+"""Publish the working room readings separately from the fitted geometry."""
+import csv,json,sys
+from collections import Counter
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/'exterior'))
+from fit28 import places,PULLMAN
+nav=json.loads((root/'dist/form/routes.json').read_text())
+folder=root/'docs/spaces'
+atlas=json.loads((folder/'manifest.json').read_text())
+rooms={int(o['name'][2:]):o for o in atlas['spaces'] if o['deck']=='C' and o['name'].startswith('C-') and o['name'][2:].isdigit()}
+assert len(rooms)==137
+assert set(nav['pullman'])=={'C-'+str(n) for n in PULLMAN}
+with (folder/'cabins28.csv').open('w',newline='') as f:
+    out=csv.writer(f,lineterminator='\n')
+    out.writerow('number atlas_id side fore_m aft_m entrance_links light_stations_m reading_places optional_pullman furniture_study evidence qualification'.split())
+    for n,o in sorted(rooms.items()):
+        a,b,l,r=o['box']
+        name=o['name']
+        fixtures=Counter(t for key,t,*_ in nav['fit28'] if key==name)
+        if n in [74,76,78,80]:fixtures.update(Bed=2,Sofa=1,Seat=1,Table=1,Vanity=1)
+        lights=[str(t['s']) for t in nav['cabinLights'] if t['room']==name]
+        links=[v['id'] for v in atlas['links'] if o['id'] in v['spaces'] and v['kind']=='threshold']
+        assert links and fixtures and (not places(n) or fixtures['Bed']),name
+        note='number uncertain' if n==19 else 'sitting room' if places(n)==0 else 'berth arrangement inferred'
+        out.writerow([name,o['id'],'port' if l<0 else 'starboard',a,b,' '.join(links),' '.join(lights),places(n),
+            int(n in PULLMAN),' '.join(f'{k}({v})' for k,v in sorted(fixtures.items())),'14b S28',note])
+print(Counter(places(n) for n in rooms),sum(map(places,rooms)),'places in the conditional reading')

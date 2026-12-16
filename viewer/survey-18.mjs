@@ -5,7 +5,7 @@ import {MeshBVH} from 'three-mesh-bvh'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {assets} from './sections.js'
 const read=file=>JSON.parse(readFileSync(file))
-const stations=read('output/stations18.json')
+const stations=read('output/stations18.json').filter(([,s,l])=>!process.argv.includes('--cabins')||(l==='C'&&s>=15&&s<158))
 const {standing,seated}=read('dist/form/layout.json')
 const chunks=[]
 for(const n of assets){
@@ -26,7 +26,7 @@ for(const c of chunks){vertices.set(c,cursor);cursor+=c.length}
 chunks.length=0
 const g=new BufferGeometry().setAttribute('position',new BufferAttribute(vertices,3))
 const tree=new MeshBVH(g)
-const dir='output/depth18'
+const dir=process.argv.includes('--cabins')?'output/depth28':'output/depth18'
 mkdirSync(dir,{recursive:true})
 const ray=new Ray(),w=32,h=20,cols=4,rows=32,width=w*4*cols,height=h*2*rows
 const image=Buffer.alloc(width*height),flags=[]

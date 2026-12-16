@@ -253,6 +253,9 @@ async function init(){
  const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,520),()=>overview)
  function jump(i){
    touch.reset()
+   // The previous view may still be ready until the next animation frame.
+   $('notice').hidden=false
+   $('notice').textContent='Loading nearby decks…'
    const [name,x,y,a,b]=views[i]
    climb=null;Object.assign(pos,{x,y,level:views[i][5]});yaw=a;pitch=b
    overview=i===9
@@ -281,7 +284,7 @@ async function init(){
    $('list').append(button)
  })
  const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view')?.toLowerCase())
- const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase())
+ const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase().replace(/^C[ -]+(?=\d)/,'C'))
  jump(initial?9:Math.max(0,startIndex))
  if(initial){
    inspect(initial)

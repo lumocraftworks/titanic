@@ -16,7 +16,8 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
-| **W27** · [C-76 window](docs/sprint27.md) | Look through a port sidelight at standing and seated height. Compare the [shipwide glazing audit](docs/spaces/windows27.csv). |
+| **C69** · [C Deck accommodation](docs/sprint28.md) | Search for a number such as **C-69** or **C56**. The [room register](docs/spaces/cabins28.csv) distinguishes regular places from optional upper berths. |
+| **W27** · [C-76 window](docs/sprint27.md) | Look through a port sidelight at standing and seated height. Compare the [shipwide glazing audit](docs/spaces/windows28.csv). |
 | **C74** · [Port cabins](docs/sprint26.md) | Walk from the C Deck alley through the bedroom and bath passage to **C76**. Continue through C-78 and C-80. |
 | **ENG** · [Machinery spaces](docs/sprint26.md#machinery-spaces) | Follow the central passage aft to the turbine. **EST** faces the gallery stair. This inspection area is separate from the passenger routes. |
 | **D1** · [Reception and dining saloon](docs/sprint25.md) | Inspect the Steinway at the stair foot. At **D2** walk straight ahead to enter the saloon. Use **D4** to see the aft casing. |
@@ -30,7 +31,7 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **638 volumes** and the [access register](docs/spaces/access.csv) places **1,348 markers** across 1,029 links as of [Sprint 26](docs/sprint26.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **857 volumes** and the [access register](docs/spaces/access.csv) places **1,498 markers** across 1,179 links as of [Sprint 28](docs/sprint28.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 
@@ -76,6 +77,9 @@ node viewer/check-24.mjs
 node viewer/check-25.mjs
 node viewer/check-26.mjs
 node viewer/check-27.mjs
+node viewer/check-28.mjs
+node viewer/reach-28.mjs
+python3 plan/cabins.py
 node viewer/window-audit.mjs
 python3 plan/audit.py
 node viewer/check-routes.mjs

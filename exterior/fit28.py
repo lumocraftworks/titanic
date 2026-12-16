@@ -1,0 +1,173 @@
+"""Reversible comparative furniture layouts. See docs/sprint28.md."""
+from math import atan2
+
+# Pullman provision is separate from the usual complement.
+PULLMAN={1,2,3,4,5,6,45,47,49,50,51,52,53,54,56,58,60,97,103,105,107,109,111,114,116,118,122,124}
+SINGLES={40,42,44,46,45,47,49,50,51,52,53,54,56,58,60,124,142}
+
+def places(n):
+    if n in [55,62]:return 0
+    if n in SINGLES:return 1
+    if n<=6 or n==41 or 55<=n<=94 or n in [96,98,100,102,97,103,105,107,109,111,113,114,116,118,120,122]:return 2
+    return 3
+
+def study(nav):
+    nav['cabinStarts']=[]
+    nav['fit28']=[]
+    def pieces(name,a,b,l,r,k):
+        # Local +y faces away from the wall. Keep a clear rectangle at
+        # every threshold and a turning space at the main entrance.
+        access=[]
+        for _,s,x,w,label,axis in nav['roomDoors']:
+            if a-.001<=s<=b+.001 and l-.001<=x<=r+.001:
+                dx=1 if x==l else -1 if x==r else 0
+                ds=1 if s==a else -1 if s==b else 0
+                access.append((label!=name,x,s,dx,ds))
+        access.sort()
+        assert access,name
+        blocked=[]
+        for _,x,s,dx,ds in access:
+            blocked.append((x+.47*dx,s+.47*ds,1.04 if dx else .9,1.04 if ds else .9))
+        _,x,s,dx,ds=access[0]
+        X,S=x+.48*dx,s+.48*ds
+        if k=='C':
+            nav['cabinStarts'].append([name,X,S,atan2((r+l)/2-X,S-(a+b)/2)])
+        def place(style,length,depth,tall=False):
+            for u,v,sign,axis in [(a,b,-1,0),(a,b,1,0),(l,r,1,1),(l,r,-1,1)]:
+                if v-u<length+.20:continue
+                for t in [u+.10+length/2,v-.10-length/2,(u+v)/2]:
+                    if axis:
+                        x,s=t,(a+.10+depth/2 if sign<0 else b-.10-depth/2)
+                        w,h=length,depth
+                    else:
+                        x,s=(l+.10+depth/2 if sign>0 else r-.10-depth/2),t
+                        w,h=depth,length
+                    if x-w/2<l+.09 or x+w/2>r-.09 or s-h/2<a+.09 or s+h/2>b-.09:continue
+                    if any(abs(x-u)<(w+W)/2+.053 and abs(s-v)<(h+H)/2+.035 for u,v,W,H in blocked):continue
+                    # Low fore lights immediately above berth height.
+                    if name in ("C-7","C-8") and abs(x)+w/2>12.11 and s-h/2<16.27:continue
+                    if tall and abs(x)+w/2>12.15 and any(abs(o['s']-s)<h/2+.4 and o['hand']*x>0 for o in nav['cabinLights']):continue
+                    if abs(x-X)<w/2+.30 and abs(s-S)<h/2+.30:continue
+                    blocked.append((x,s,w,h))
+                    nav['fit28'].append([name,style,x,s,w,h,sign,axis])
+                    nav['obstacles'].append(['C',s-h/2,s+h/2,x-w/2,x+w/2])
+                    return True
+            return False
+        if k=='C':
+            n=int(name[2:])
+            if n in [55,62]:
+                place('Sofa',1.85,.72)
+                place('Desk',1.06,.55)
+                place('Seat',.49,.49)
+            else:
+                bed=place('Bed',1.97,.84) or place('Bed',1.90,.733) or place('Bed',1.81,.69)
+                assert bed,name
+                if n not in SINGLES and (55<=n<=94 or n in [96,98,100,102]):
+                    place('Bed',1.97,.84) or place('Sofa',1.78,.66)
+                elif n not in SINGLES:
+                    place('Sofa',1.78,.66)
+            place('Basin',.73,.48)
+            place('Press',.79,.51,True)
+            place('Seat',.49,.49)
+        elif 'WC' in name or 'lavatory' in name:
+            place('WC',.57,.76)
+            if 'bath' in name:place('Bath',1.54,.71)
+            place('Basin',.62,.43)
+        elif 'bath' in name or 'washroom' in name:
+            place('Bath',1.55,.73) or place('Basin',.62,.43)
+        elif 'wardrobe' in name:
+            place('Press',.68,.32,True)
+        elif any(t in name for t in ['wardrobe','linen','store','closet','pantry','service']):
+            place('Press',.79,.51,True)
+        else:
+            place('Desk',1.14,.56)
+            place('Seat',.49,.49)
+            place('Press',.79,.51,True)
+            if 'doctor' in name or 'surgery' in name:place('Bed',1.97,.84)
+            if 'saloon' in name:
+                for i in range(3):place('Sofa',1.78,.66)
+    for room in nav['accommodation']:
+        if room[-1] not in 'RV':pieces(*room)
+
+def furnish(nav,batches,deck):
+    from fittings import Parts
+    from skin import zone
+    study(nav)
+    nav['pullman']=[]
+    for name,style,x,s,w,h,sign,axis in nav['fit28']:
+        length,depth=(w,h) if axis else (h,w)
+        part=Parts(batches,'Accommodation.'+style,zone(s),(x,s,deck(x,s,'C')),(sign,0) if axis else (0,sign))
+        def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
+        def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
+        L,D=length/2,depth/2
+        if style in ('Bed','Sofa'):
+            bed=style=='Bed'
+            box('deck',0,0,.21,length-.06,depth-.06,.13)
+            box('chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
+            if bed and name.startswith('C-') and int(name[2:]) in PULLMAN:
+                # Inferred folded panel, hinges and latch. Keep the bed clear.
+                nav['pullman'].append(name)
+                box('deck',0,-D+.056,1.233,length-.035,.092,.69)
+                box('chalk',0,-D+.107,1.303,length-.164,.02,.55)
+                for j in [-1,1]:
+                    u=j*(L-.18)
+                    part.rod('buff',(u-.091,-D+.112,1.26),(u+.091,-D+.112,1.26),.024,True)
+                    box('buff',u,-D+.12,1.864,.055,.026,.094)
+                part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
+            if bed:
+                box('chalk',-.13,0,.495,length-.4,depth-.064,.052)
+                box('chalk',L-.28,0,.5,.38,depth-.19,.126)
+            else:
+                box('deck',0,.014-D,.42,length-.07,.084,.48)
+                for j in [-1,1]:box('chalk',j*L*.48,.03,.495,L-.092,depth-.19,.062)
+            for j in [-1,1]:
+                H=.92 if j==1 and bed else .66
+                box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
+                for k in [-1,1]:
+                    u,v=j*(L-.04),k*(D-.04)
+                    rod('deck',u,v,0,H,.032)
+                    rod('buff',u,v,H,.041,.037)
+                if bed:
+                    for k in range(-2,3):box('deck',j*(L-.068),k*depth/7,.405,.021,.031,H-.48)
+        elif style=='Press':
+            box('deck',0,-.033,0,length-.058,depth-.08,1.95)
+            for z in [.06,1.94]:box('deck',0,-.029,z,length,depth-.064,.063)
+            for j in [-1,1]:
+                u=j*L*.49
+                box('deck',u,D-.071,.162,L-.037,.056,1.695)
+                for z in [.26,1.02]:box('deck',u,D-.039,z,L-.129,.023,.672)
+                rod('buff',j*.055,D-.023,.92,.105,.015)
+        elif style in ['Desk','Basin','Seat']:
+            z=.43 if style=='Seat' else .78
+            for j in [-1,1]:
+                for k in [-1,1]:
+                    rod('deck',j*(L-.06),k*(D-.055),0,z,.032)
+            box('chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049)
+            if style=='Seat':
+                for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)
+                for Z in [.69,.82]:box('deck',0,-.19,Z,.39,.037,.07)
+            else:
+                box('deck',0,-.015,.55,length-.04,depth-.065,.205)
+                rod('buff',0,D-.026,.632,.043,.023)
+            if style=='Basin':
+                for z,r in [(.829,.14),(.867,.158),(.904,.173)]:rod('chalk',0,.024,z,.039,r)
+                for j in [-1,1]:
+                    part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.07,1.04)],.013,True,6)
+        elif style=='WC':
+            box('chalk',0,-.253,.434,.45,.16,.39)
+            for z,r,H in [(0,.13,.28),(.28,.193,.13),(.41,.206,.046)]:
+                rod('deck' if z>.4 else 'chalk',0,.075,z,H,r)
+        elif style=='Bath':
+            box('chalk',0,0,.128,length,depth,.075)
+            for j in [-1,1]:
+                box('chalk',0,j*(D-.036),.193,length,.07,.364)
+                box('chalk',j*(L-.036),0,.193,.07,depth,.364)
+                for k in [-1,1]:rod('buff',j*L*.83,k*D*.73,0,.13,.04)
+            part.pipe('buff',[(.72,0,.55),(.72,0,.71),(.57,0,.71),(.57,0,.64)],.023,True)
+    # Threshold plates and door stops. Leave the swing clear in inspection mode.
+    for _,s,x,width,name,axis in nav['roomDoors']:
+        d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
+        d.box('buff',0,0,.003,width,.145,.009,True)
+        for j in [-1,1]:
+            for z in [.24,1.83]:
+                d.rod('buff',(j*(width/2-.034),0,z),(j*(width/2-.034),0,z+.14),.019,True)

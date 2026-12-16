@@ -49,10 +49,10 @@ def layout(p):
             side(k,47.35 if i==4 else a,low,edge,cut,inner,('a',(edge+cut)/2))
             side(k,high,b,edge,cut,'bath and WC '+str(m),('f',(edge+cut)/2))
             side(k,47.35 if i==4 else a,low,cut,top,n,('a',cut+.75))
-            side(k,high,47.35 if i==3 else b,cut,top,m,('f',cut+.75))
+            side(k,high,47.35 if i==3 else b,cut,top,m,('f',cut+(.58 if i==4 else .75)))
             side(k,low,high,edge,top,'branch '+str(n),('i',mid),'R')
-        side(k,19.53,22.2,0,1.85,41 if k<0 else 'store',('f',.93))
-        side(k,19.53,22.2,1.85,5.15,48 if k<0 else 43,('f',3.5))
+        side(k,19.53,22.2,0,2.00,41 if k<0 else 'store',('f',.62))
+        side(k,19.53,22.2,2.00,5.15,48 if k<0 else 43,('f',3.5))
         side(k,22.2,23.3,0,5.15,'wash passage',('o',22.75),'R')
         side(k,23.3,26.28,0,2.8,'lavatory',('f',1.4))
         row(k,26.28,43.6,2.8,5.15,[52,54,56,58,60] if k<0 else [45,47,49,51,53],'o')
@@ -61,15 +61,15 @@ def layout(p):
         side(k,43.6,48,0,2.8,'forward pantry' if k>0 else 'service',('o',46.7))
     cell('First uptake and fans',26.28,43.6,-2.8,2.8,'V')
     # Two outboard singles and two inner singles off a branch.
-    for n,a,b in [(40,54.2,56.66),(44,57.88,59.75)]:
+    for n,a,b in [(40,54.2,56.66),(44,57.73,59.75)]:
         for j in range(2):
-            side(-1,a,b,9.38+j*1.93,11.31+j*1.93,n+2*j,('a' if n==40 else 'f',10.31+j*1.93))
-    side(-1,56.66,57.88,9.38,13.24,'single cabin passage',('i',57.1),'R')
+            side(-1,a,b,9.38+j*1.93,11.31+j*1.93,n+2*j,('a' if n==40 else 'f',9.97+j*1.93))
+    side(-1,56.66,57.73,9.38,13.24,'single cabin passage',('i',57.1),'R')
     # Retain the starboard offices. Three rooms around the forward hall
     # occupy the short frontage ahead of the purser.
     side(1,47.35,49.25,9.38,13.24,37,('i',48.64))
-    side(1,49.25,52.62,9.38,11.25,35,('i',51.15))
-    side(1,49.25,52.62,11.25,13.24,39,('i',51.15))
+    side(1,49.25,52.62,9.38,11.51,35,('i',49.89))
+    side(1,49.25,52.62,11.51,13.24,39,('i',49.89))
     # Outer cabins in pairs or threes between the small round service lights.
     for k in [-1,1]:
         def outer(a,b,num,at=None):

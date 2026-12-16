@@ -126,6 +126,11 @@ export const views=[
  ['C-76 · port sidelight',-12.54,-(cabC+cabD)/2,-2.04,-.1,'C']
 ]
 export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80','ENG','CYL','TUR','EST','W27']
+for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0].slice(2))){
+ const use=['C-55','C-62'].includes(name)?'sitting room':'cabin'
+ views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,yaw,-.26,'C'])
+ shortcuts.push(name.replace('-',''))
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -209,7 +214,7 @@ export function zone(x,y,level='W'){
  }
  if(level==='C'){
    const room=nav.accommodation.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
-   if(room)return 'C Deck · '+room[0]
+   if(room)return 'C Deck · '+room[0]+(['C-55','C-62'].includes(room[0])?' · sitting room':'')
  }
  if(level==='C'&&x< -8.33){
    const room=nav.suiteRooms.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)

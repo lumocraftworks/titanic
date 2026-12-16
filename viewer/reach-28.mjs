@@ -1,0 +1,39 @@
+import {nav,clear,views,shortcuts,zone} from './walk.js'
+import assert from 'node:assert/strict'
+// Four-neighbour grid, with the same 21 cm clearance as walk.js.
+// Never step diagonally past a jamb. Check the real viewer at each visited point.
+const pitch=10,stride=320,index=(x,s)=>Math.round(s*pitch)*stride+Math.round(x*pitch)+160
+const cells=new Uint8Array(1600*stride)
+function paint([level,a,b,l,r],pad,v){
+ if(level!=='C')return
+ for(let i=Math.max(150,Math.ceil((a-pad)*pitch));i<=Math.min(1580,Math.floor((b+pad)*pitch));i++){
+  const j=i*stride+160
+  cells.fill(v,j+Math.ceil((l-pad)*pitch),j+Math.floor((r+pad)*pitch)+1)
+ }
+}
+for(const a of nav.areas)paint(a,.0001,1)
+for(const a of nav.obstacles)paint(a,.20999,0)
+const queue=[index(-7.68,60.6)]
+for(let j=0;j<queue.length;j++){
+ const k=queue[j]
+ for(const t of [k-1,k+1,k-stride,k+stride]){
+  if(cells[t]!==1)continue
+  const x=(t%stride-160)/pitch,s=Math.floor(t/stride)/pitch
+  if(!clear(x,-s,'C')){cells[t]=0;continue}
+  cells[t]=2
+  queue.push(t)
+ }
+}
+const missing=[]
+function check(name,x,s){
+ if(cells[index(x,s)]!==2)missing.push([name,x,s])
+}
+for(const [,s,x,,label] of [...nav.roomDoors,...nav.suiteDoors])check(label,x,s)
+for(const [name,x,s] of nav.cabinStarts){
+ const key=name.replace('-','')
+ const view=views[shortcuts.indexOf(key)]
+ assert(view&&clear(x,-s,'C')&&zone(x,-s,'C').includes(name),name)
+ check(name,x,s)
+}
+console.log(queue.length,'samples',missing.length,'unreached',missing.slice(0,30))
+assert.equal(missing.length,0)

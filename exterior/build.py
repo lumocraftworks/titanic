@@ -243,6 +243,8 @@ passenger.furnish(q,batches,deck_z,register,sheer)
 import cabins26
 cabins26.fit(q,routes,batches,deck_z)
 routes['cabinLights']=lights
+import fit28
+fit28.furnish(routes,batches,deck_z)
 lights27.fit(q,batches,lights,deck_z,curve)
 import reception25
 reception25.fit(q,routes,batches,deck_z)

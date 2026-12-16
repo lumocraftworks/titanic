@@ -50,3 +50,19 @@ for(const {s,z,width,height,hand,room} of nav.cabinLights){
 console.log(failures.length,'exceptions',failures.slice(0,12))
 assert.equal(failures.length,0)
 console.log(doors.length,'paired thresholds both ways at 1, 3 and 6×, 850 sightlines and 680 edges passed')
+assert.equal(new Set(shortcuts).size,views.length)
+assert.equal(nav.pullman.length,28)
+const fit=nav.fit28
+for(const [name,a,b,l,r,kind] of nav.accommodation){
+ if(['V','R'].includes(kind))continue
+ const list=fit.filter(row=>row[0]===name)
+ assert(list.length,name)
+ for(const [i,[,style,x,s,w,h]] of list.entries()){
+  assert(x-w/2>=l+.08&&x+w/2<=r-.08&&s-h/2>=a+.08&&s+h/2<=b-.08,name)
+  assert(!clear(x,-s,'C'),name+' '+style)
+  for(const [,,u,v,W,H] of list.slice(i+1)){
+   assert(Math.abs(x-u)>=(w+W)/2||Math.abs(s-v)>=(h+H)/2,name+' '+style)
+  }
+ }
+}
+console.log(fit.length,'fixture bounds passed')

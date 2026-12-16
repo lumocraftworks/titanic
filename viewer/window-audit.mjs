@@ -174,7 +174,23 @@ assert.equal(tally['single aligned'],75)
 assert.equal(tally['A inner'],22)
 assert.equal(tally['A bevel or flat'],18)
 assert.equal(tally['B inner'],21)
-const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes']
+// Source families for the former unclassified remainder. These identify
+// the comparative study, not the provenance of every individual pane.
+const families=[
+ [/Grand[.]Cupola/,'sprint14','dome envelope'],
+ [/Hatch1|EngineLight|PoopLight|FanLight/,'foredeck','deck light'],
+ [/Galley[.]Suction/,'sprint24','disputed galley light'],
+ [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
+ [/Gym|GrandEntrance/,'sprint18','entrance or gym'],
+ [/Second[.]PictureWindow/,'sprint23','second class sash'],
+ [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint12','suite joinery'],
+ [/Salon[.]DoorLeaf|Salon[.]Drum/,'sprint20','public room screen'],
+ [/Lounge|Saloon|Reading/,'sprint20','A frontage'],
+ [/Officers|Front|Cabin|DoorLights|A[.]Door/,'skin','elevation treatment'],
+ [/^shell[.]glass$/,'raised-decks','mixed raised glazing']
+]
+assert.equal(tally.component,306)
+const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){
  const {group,x,s,z,w,h,status,mark,probes}=r
@@ -183,9 +199,11 @@ for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- lines.push([band,side,fmt(s),fmt(x),fmt(z),fmt(w),fmt(h),fmt(mark),group,status,probes].join(','))
+ const ref=status==='component'?families.find(([re])=>re.test(group)):null
+ if(status==='component')assert(ref,group)
+ lines.push([band,side,fmt(s),fmt(x),fmt(z),fmt(w),fmt(h),fmt(mark),group,status,probes,ref?.[1],ref?.[2]].join(','))
 }
 const csv=lines.join('\n')+'\n',path='docs/spaces/windows28.csv'
 console.log(lines.length-1,'audit rows')
 if(process.argv.includes('--write'))writeFileSync(path,csv)
-else assert(readFileSync(path,'utf8')===csv,'Regenerate and review windows27.csv')
+else assert(readFileSync(path,'utf8')===csv,'Regenerate and review windows28.csv')
