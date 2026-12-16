@@ -22,7 +22,7 @@ def branches(q):
         yield 'z',edge,s-.83,s+.83
 
 def openings(q,level,x,a,b):
-    if level=='l':
+    if level in ('l','n'):
         s=163.32 if a<170 else 181.42
         yield a,s-.6
         yield s+.6,b

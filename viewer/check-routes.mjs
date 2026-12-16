@@ -386,6 +386,9 @@ for(const [level,s,x,width,name,axis] of [...nav.publicA,...nav.barService]){
  }
 }
 for(const side of [-1,1])roundTrip([[side*.6371,207.7,'i'],[side*3.08,207.7,'i']])
+roundTrip([[-5.7029,14.32,'f'],[-4.43,14.32,'f'],[-4.43,9.55,'f']])
+roundTrip([[6,13.21,'f'],[6,18.65,'g']])
+roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.
 roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
 for(const path of nav.lowerPaths)roundTrip(path)

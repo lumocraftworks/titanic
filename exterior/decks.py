@@ -235,6 +235,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     baths33.build(q,routes,area,solid,box)
     import racquets33
     racquets33.build(q,routes,area,solid,box)
+    routes['stairs'].append(['Mail stair','g','f',6,16.96,14.02,1.12])
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
         stock=q.stairStock
         grip=stock['railHeight']
@@ -253,7 +254,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*(i+.5)/n,z-rise-.025,w,abs(v-u)/n,rise+.025)
                 continue
-            if name.startswith(('Racquets','Baths','Second class','Library ','Aft entrance ')):
+            if name.startswith(('Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*i/n,z-rise-.025,w,.047,rise+.025)
                 tread('buff',x,u+(v-u)*i/n,z-.026,w,.068,.023)

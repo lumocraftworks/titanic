@@ -133,6 +133,8 @@ def build(q,nav,box,batches,deck,face):
                    fore+[(3.58,163.32),(3.58,159.21),(6.78,159.21)],6.78)
     working(ctx)
     service(ctx)
+    forward(ctx)
+    after_g(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
@@ -199,3 +201,80 @@ def service(ctx):
         else:
             w.row(a,113.21,5.24,13.32,1,'Third-class pantry',start,4.32)
             w.row(113.29,b,5.24,13.32,2,'Third-class stewards',start,4.32)
+
+def forward(ctx):
+    # The two forward flats flank the No. 2 trunk. Do not route a passenger
+    # through its vertical reservation or through the racquets enclosure.
+    for k in ('f','g'):
+        w=Wing(ctx,k,1,2.21)
+        a,b=-.78,6.56
+        w.slab(a,b,3.52,4.95)
+        w.area(-1.17,a+.1,3.7,4.86)
+        w.side(3.52,a,b)
+        start=[(3.91,-1.41),(4.23,-1.41)]
+        w.row(a,b,4.95,7.68,3,'Forward third-class cabin',start,4.23)
+        if k=='g':
+            w.end(b,3.52,4.95)
+            continue
+        w.slab(b,12.46,3.52,4.95)
+        w.side(3.52,b,12.46)
+        w.row(b+.08,12.46,4.95,9.64,2,'Third-class forward berths',start,4.23)
+        w.side(4.95,b,b+.08)
+        w.slab(12.46,14.02,3.52,9.64)
+        w.end(14.02,3.52,5.41)
+        w.end(14.02,6.59,9.64)
+        w.side(3.52,12.46,14.02)
+        w.side(9.64,12.46,14.02)
+        w.path(start+[(4.23,13.21),(6,13.21)])
+        # Enclose the mail stair separately from the racquets flight.
+        w.area(13.82,14.02,5.46,6.54)
+        w.side(5.41,14.02,17.88);w.side(6.59,14.02,17.88)
+        w.end(17.88,5.41,6.59)
+        w.piece(14.02,17.88,5.41,6.59,w.head,.04)
+    w=Wing(ctx,'g',1,2.21)
+    # Lower landing and passage between the court lining and sorting spaces.
+    w.slab(11.58,22.04,3.18,5.41)
+    w.side(3.18,11.58,22.04)
+    w.end(11.58,3.18,5.41);w.end(22.04,3.18,5.41)
+    w.slab(17.88,22.04,5.41,6.59)
+    w.end(22.04,5.41,6.59)
+    w.area(16.82,17.94,5.41,6.59)
+    w.piece(14.02,17.88,5.41,6.59,-.085,.085,'deck')
+    w.piece(13.97,14.04,5.41,6.59,0,w.head)
+    w.side(5.41,11.58,12.27);w.side(5.41,13.13,17.88)
+    w.side(6.59,14.02,17.88)
+    w.side(6.59,17.88,17.96)
+    w.row(17.96,22.04,6.59,10.16,1,'Sea post office',[(6,18.65)],6)
+    w.path([(6,18.65),(4.11,18.65),(4.11,12.23)])
+    w.slab(11.58,14.02,5.41,9.64)
+    w.end(11.58,5.41,9.64);w.end(14.02,5.41,9.64)
+    w.side(9.64,11.58,14.02)
+    label=w.room(11.58,14.02,5.41,9.64,'Mail sorting room',[(4.11,18.65),(4.11,12.7),(7.1,12.7)])
+    w.opening(12.7,5.41,True,1,label)
+    # Port third-class landing, forward and aft approaches.
+    w=Wing(ctx,'f',-1,2.21)
+    for a,b,s,start in [(-.62,9.08,9.55,[(4.43,9.55)]),(15.24,22.08,14.32,[(4.43,14.32)])]:
+        w.slab(a,b,3.65,5.05)
+        w.side(3.65,a,b)
+        w.area(b if s>b else s,s if s>b else a,4.06,4.92)
+        if s>b:
+            w.end(a,3.65,5.05)
+            w.row(a,6.52,5.05,7.59,3,'Forward third-class cabin',start,4.43)
+            w.row(6.60,b,5.05,9.56,1,'Third-class forward berths',start,4.43)
+            w.side(5.05,6.52,6.60)
+        else:
+            w.end(b,3.65,5.05)
+            w.row(a,b,5.05,10.93,3,'Third-class forward berths',start,4.43)
+
+def after_g(ctx):
+    for hand in [-1,1]:
+        w=Wing(ctx,'n',hand,2.21)
+        w.area(180.86,181.98,2.48,3.18)
+        w.slab(177.78,193.91,2.9,4.23)
+        w.side(2.9,177.78,179.65);w.side(2.9,187.15,193.91)
+        w.end(177.78,2.9,4.23);w.end(193.91,2.9,4.23)
+        start=[(1.85,181.72),(1.85,181.42),(3.55,181.42)]
+        w.branches(177.78,183.47,4.23,10.02,1,2,'Third-class cabin',start,3.55)
+        w.branches(183.55,188.82,4.23,8.53,1,2,'Third-class cabin',start,3.55)
+        w.row(188.90,193.91,4.23,7.37,2,'Third-class cabin',start,3.55)
+        for s in (183.47,188.82):w.side(4.23,s,s+.08)

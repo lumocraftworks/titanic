@@ -337,7 +337,7 @@ E012,E,Working passage 122.5,sampled,E,-5.78,122.747
 E013,E,Working passage 125.09,sampled,E,-8.54,125.258
 E014,E,Working passage 146.8,sampled,E,-8.54,146.966
 E015,E,Working passage 149.39,sampled,E,-5.78,149.585
-E016,E,Starboard passenger alley 15.7,unconfirmed,,,
+E016,E,Starboard passenger alley 15.7,sampled,E,6.85,55.696
 E017,E,Starboard passenger alley 55.9,sampled,E,6.392,57.1
 E018,E,Starboard passenger alley 122.5,sampled,E,6.85,122.711
 E019,E,Starboard passenger alley 123.84,sampled,E,8.31,124.034
@@ -363,9 +363,9 @@ E038,E,Engineers’ mess,sampled,E,-10.018,148.085
 E039,E,Engineers’ mess,unconfirmed,,,
 E040,E,Medical staff and facilities,sampled,E,-7.231,152.56
 E041,E,Potato store,sampled,E,-7.258,159.45
-E042,E,Third-class permanent rooms,sampled,E,6.85,24.809
-E043,E,Alternate first and second-class cabins,sampled,E,6.85,47.812
-E044,E,First-class cabins,sampled,E,6.85,55.696
+E042,E,Third-class permanent rooms,sampled,E,7.68,23.27
+E043,E,Alternate first and second-class cabins,sampled,E,7.706,26.433
+E044,E,First-class cabins,sampled,E,7.68,51.91
 E045,E,First-class cabins,sampled,E,7.68,59.82
 E046,E,Second-class forward cabins,sampled,E,7.76,80.996
 E047,E,Second-class engine-side cabins,sampled,E,7.706,120.69
@@ -410,14 +410,14 @@ E085,E,After lavatories,unconfirmed,,,
 E086,E,Afterpeak stores,unconfirmed,,,
 F001,F,Forepeak stores,unconfirmed,,,
 F002,F,Firemen’s third watch,unconfirmed,,,
-F003,F,Longitudinal alley · port,unconfirmed,,,
+F003,F,Longitudinal alley · port,sampled,f,-4.43,6.422
 F004,F,Longitudinal alley · starboard,sampled,f,4.785,-5.46
-F005,F,Forward third-class cabins · port,unconfirmed,,,
+F005,F,Forward third-class cabins · port,sampled,f,-5.154,0.57
 F006,F,Forward third-class cabins · starboard,sampled,f,5.183,-4.682
-F007,F,Longitudinal alley · port,unconfirmed,,,
-F008,F,Longitudinal alley · starboard,unconfirmed,,,
+F007,F,Longitudinal alley · port,sampled,f,-4.748,14.32
+F008,F,Longitudinal alley · starboard,sampled,f,4.23,6.883
 F009,F,Third-class open and closed berths · port,sampled,f,-5.703,14.32
-F010,F,Third-class open and closed berths · starboard,unconfirmed,,,
+F010,F,Third-class open and closed berths · starboard,sampled,f,6,13.942
 F011,F,Longitudinal alley · port,unconfirmed,,,
 F012,F,Longitudinal alley · starboard,unconfirmed,,,
 F013,F,Third-class permanent rooms · port,unconfirmed,,,
@@ -456,9 +456,9 @@ F045,F,Third-class after dining saloon · port,sampled,m,-3.596,97.095
 F046,F,Third-class after dining saloon · starboard,sampled,m,3.619,97.095
 F047,F,Uptake and dining access 94.5,sampled,m,-0.762,96.154
 F048,F,Third-class stewards,sampled,m,-6.256,111.475
-F049,F,Galley bakery,sampled,m,-4.32,109.982
+F049,F,Pantry and stewards’ approach,sampled,m,-4.32,109.982
 F050,F,No. 1 casing,void,,,
-F051,F,Third-class pantry,sampled,m,4.32,109.982
+F051,F,Galley and bakery approach,sampled,m,4.32,109.982
 F052,F,Third-class galley,sampled,m,6.202,112.39
 F053,F,Engineering officers,unconfirmed,,,
 F054,F,Reciprocating engine casing,void,,,
@@ -487,16 +487,16 @@ G002,G,Leading firemen and greasers · port,unconfirmed,,,
 G003,G,Leading firemen and greasers · starboard,unconfirmed,,,
 G004,G,Third-class enclosed cabins,unconfirmed,,,
 G005,G,No. 2 hatch trunk,unconfirmed,,,
-G006,G,Third-class open berths,sampled,g,5.183,-4.758
-G007,G,First-class baggage,unconfirmed,,,
+G006,G,Third-class accommodation · berth divisions uncertain,sampled,g,5.183,-4.758
+G007,G,First-class baggage · port,unconfirmed,,,
 G008,G,Bunker hatch and mail trunk,unconfirmed,,,
-G009,G,Second-class baggage,unconfirmed,,,
+G009,G,First-class baggage · starboard,unconfirmed,,,
 G010,G,Squash racquets court,sampled,Racquet,-2.48,20.48
 G011,G,Third-class rooms by court,unconfirmed,,,
 G012,G,Court aft landing,sampled,Racquet,-2.24,21.45
-G013,G,Mail and racquets passage,unconfirmed,,,
-G014,G,Mail sorting desks,unconfirmed,,,
-G015,G,Sea post office,unconfirmed,,,
+G013,G,Mail and racquets passage,sampled,g,4.488,18.65
+G014,G,Mail sorting desks,sampled,g,6,17.28
+G015,G,Sea post office,sampled,g,6.455,20.0
 G016,G,Port wing bunker 6,unconfirmed,,,
 G017,G,Boiler casing 6,void,,,
 G018,G,Starboard wing bunker 6,unconfirmed,,,
@@ -539,10 +539,10 @@ G054,G,Meat and game,unconfirmed,,,
 G055,G,Ice and ice cream,unconfirmed,,,
 G056,G,Stores alley 172,unconfirmed,,,
 G057,G,Bacon and eggs,unconfirmed,,,
-G058,G,Longitudinal alley · port,unconfirmed,,,
-G059,G,Longitudinal alley · starboard,unconfirmed,,,
-G060,G,Forward third-class rooms · port,unconfirmed,,,
-G061,G,Forward third-class rooms · starboard,unconfirmed,,,
+G058,G,Longitudinal alley · port,sampled,n,-3.145,181.42
+G059,G,Longitudinal alley · starboard,sampled,n,3.145,181.42
+G060,G,Forward third-class rooms · port,sampled,n,-4.493,180.625
+G061,G,Forward third-class rooms · starboard,sampled,n,4.493,180.625
 G062,G,Forward landing and hatch access,sampled,r,1.85,184.731
 G063,G,Longitudinal alley · port,sampled,i,-3.23,203
 G064,G,Longitudinal alley · starboard,sampled,i,3.149,207.7

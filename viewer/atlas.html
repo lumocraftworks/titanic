@@ -25,6 +25,9 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['G',/Mail and racquets|Mail sorting|Sea post/,'POST'],
+ ['G',/Forward third-class rooms/,'GROOMS'],
+ ['F',/open and closed berths · starboard/,'MAIL'],
  ['E',/Engine staff mess|Engineers’ mess|Storekeepers/,'EMESS'],
  ['E',/Alternate first|First-class cabins/,'ECABINS'],
  ['F',/Third-class galley|Third-class pantry|Galley bakery|Third-class stewards/,'FGALLEY'],

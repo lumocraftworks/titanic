@@ -23,7 +23,7 @@ def connections(q,nav,layout):
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
-        if low=='ER':continue
+        if low=='ER' or name=='Mail stair':continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
         link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:
@@ -66,6 +66,11 @@ def connections(q,nav,layout):
         ('Turbine access',151,-6,['E','F','G','Orlop','Hold']),
         ('Cold stores',170,5,['G','Orlop']),('Steering access',216.5,0,['C','D','E','F','G']),
         ('Forepeak access',-27,0,['C','D','E','F','G','Orlop','Lower','Hold'])]:
+        if name=='Mail stair':
+            # Upgrade X181 in place. The original marker was inside the court approach.
+            _,lo,hi,X,u,v,width=next(row for row in nav['stairs'] if row[0]==name)
+            link('flight',name,point(hi,v,X),point(lo,u,X),width,'model · comparative plate · fit inferred')
+            continue
         for a,b in zip(decks,decks[1:]):link('proposed',name,[a,s,x],[b,s,x],None,'inferred')
     for letter in 'DEFGHJ':
         s=LIMITS[letter]+5

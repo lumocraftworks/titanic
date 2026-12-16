@@ -241,7 +241,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     port=[(15.7,first,center-h,center+h),(first,first+2*h,outer-h,center+h),
           (first+2*h,last,outer-h,outer+h),(last,last+2*h,outer-h,center+h),
           (last+2*h,161.95,center-h,center+h)]
-    stbd=[(15.7,55.9,4.4846,6.4),(55.9,first,u-r,u+r),(first,first+width,u-r,v+r),
+    stbd=[(15.7,55.9,u-r,u+r),(55.9,first,u-r,u+r),(first,first+width,u-r,v+r),
           (first+width,last,v-r,v+r),(last,last+width,u-r,v+r),(last+width,161.95,u-r,u+r)]
     for label,segments in [('Working passage',port),('Starboard passenger alley',stbd)]:
         for a,b,l,t in segments:one(d,21.42 if a==15.7 and l>0 else a,b,l,t,'R|'+label+' '+str(round(a,2)))
@@ -320,7 +320,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     for a,b,name in [(W['G'],79.26,'Dining forward service and fans'),(79.26,94.5,'Third-class forward dining saloon'),(94.5,109.74,'Third-class after dining saloon')]:
         pair(d,a,b,3.38,14,'P|'+name+'|p')
         one(d,a,b,-3.38,3.38,'R|Uptake and dining access '+str(a))
-    band(d,109.74,W['K'],-14,(-6,'C|Third-class stewards'),(-3,'S|Galley bakery'),(3,'V|No. 1 casing'),(6,'S|Third-class pantry'),(14,'S|Third-class galley'))
+    band(d,109.74,W['K'],-14,(-6,'C|Third-class stewards'),(-3,'S|Pantry and stewards’ approach'),(3,'V|No. 1 casing'),(6,'S|Galley and bakery approach'),(14,'S|Third-class galley'))
     band(d,W['K'],W['L'],-14,(-6,'C|Engineering officers'),(6,'V|Reciprocating engine casing'),(14,'C|Assistant engineers'))
     band(d,W['L'],W['M'],-14,(-6,'C|Second-class port cabins'),(6,'V|Turbine casing'),(14,'C|Second-class starboard cabins'))
     for a,b,name in [(W['M'],W['N'],'Second-class forward rooms'),(W['N'],W['O'],'Second-class after rooms'),(W['O'],W['P'],'Third-class stern rooms')]:
@@ -330,8 +330,8 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     d='G'
     full(d,-35,W['A'],'H|Forepeak store and chain space')
     pair(d,W['A'],W['B'],0,14,'C|Leading firemen and greasers')
-    band(d,W['B'],W['C'],-14,(-3,'C|Third-class enclosed cabins'),(3,'H|No. 2 hatch trunk'),(14,'C|Third-class open berths'))
-    band(d,W['C'],fore,-14,(-3,'H|First-class baggage'),(3,'H|Bunker hatch and mail trunk'),(14,'H|Second-class baggage|p10'))
+    band(d,W['B'],W['C'],-14,(-3,'C|Third-class enclosed cabins'),(3,'H|No. 2 hatch trunk'),(14,'C|Third-class accommodation · berth divisions uncertain'))
+    band(d,W['C'],fore,-14,(-3,'H|First-class baggage · port'),(3,'H|Bunker hatch and mail trunk'),(14,'H|First-class baggage · starboard|p10'))
     one(d,*court,'P|Squash racquets court')
     one(d,fore,W['D'],-14,-court[3],'C|Third-class rooms by court')
     one(d,court[1],W['D'],court[2],court[3],'R|Court aft landing')

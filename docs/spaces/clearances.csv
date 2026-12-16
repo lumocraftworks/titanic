@@ -19,16 +19,16 @@ X122,No. 2,E,E009,Third-class forward lavatories · starboard,5,5.2046,0,3.048,e
 X122,No. 2,F,F015,Hatches and third-class stair landing,0.1754,5.2046,-3.048,3.048,estimated vertical projection
 X122,No. 2,G,G004,Third-class enclosed cabins,0.1754,5.2046,-3.048,-3,estimated vertical projection
 X122,No. 2,G,G005,No. 2 hatch trunk,0.1754,5.2046,-3,3,estimated vertical projection
-X122,No. 2,G,G006,Third-class open berths,0.1754,5.2046,3,3.048,estimated vertical projection
+X122,No. 2,G,G006,Third-class accommodation · berth divisions uncertain,0.1754,5.2046,3,3.048,estimated vertical projection
 X122,No. 2,Orlop,Orlop003,No. 2 cargo tween deck,0.1754,5.2046,-3.048,3.048,estimated vertical projection
 X123,No. 3,C,C011,Forward well and third-class promenade,7.4712,11.1288,-3.048,3.048,model mouth
 X123,No. 3,D,D006,Third-class enclosed promenade and ladder banks,7.4712,11.1288,-3.048,3.048,estimated vertical projection
 X123,No. 3,E,E008,Third-class forward lavatories · port,7.4712,11.1288,-3.048,0,estimated vertical projection
 X123,No. 3,E,E009,Third-class forward lavatories · starboard,7.4712,11.1288,0,3.048,estimated vertical projection
 X123,No. 3,F,F015,Hatches and third-class stair landing,7.4712,11.1288,-3.048,3.048,estimated vertical projection
-X123,No. 3,G,G007,First-class baggage,7.4712,11.1288,-3.048,-3,estimated vertical projection
+X123,No. 3,G,G007,First-class baggage · port,7.4712,11.1288,-3.048,-3,estimated vertical projection
 X123,No. 3,G,G008,Bunker hatch and mail trunk,7.4712,11.1288,-3,3,estimated vertical projection
-X123,No. 3,G,G009,Second-class baggage,7.4712,11.1288,3,3.048,estimated vertical projection
+X123,No. 3,G,G009,First-class baggage · starboard,7.4712,11.1288,3,3.048,estimated vertical projection
 X123,No. 3,Orlop,Orlop005,Mail bags and parcels,7.4712,11.1288,-3.048,1,estimated vertical projection
 X123,No. 3,Orlop,Orlop006,Specie room,7.4712,11.1288,1,3.048,estimated vertical projection
 X124,No. 4,B,B045,Stores hatches and well approach · port,175.9,177.8812,-8.8632,-6.12,model mouth

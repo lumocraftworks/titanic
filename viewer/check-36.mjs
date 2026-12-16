@@ -19,7 +19,9 @@ for(const d of panels){
 }
 doors.advance(1)
 let failures=0
-for(const path of nav.lowerPaths)for(const speed of [1,3,6])for(const route of [path,[...path].reverse()]){
+const mail=[[6,13.21,'f'],[6,18.65,'g']]
+const paths=[...nav.lowerPaths,mail]
+for(const path of paths)for(const speed of [1,3,6])for(const route of [path,[...path].reverse()]){
  const [x,s,level]=route[0],pos={x,y:-s,level}
  for(const [u,v,k] of route){
    const a=u-pos.x,b=-v-pos.y,len=Math.hypot(a,b)
@@ -32,4 +34,4 @@ for(const path of nav.lowerPaths)for(const speed of [1,3,6])for(const route of [
  }
 }
 assert.equal(failures,0)
-console.log(panels.length,'closed and targeted doors,',nav.lowerPaths.length*6,'bidirectional traversals at 1×, 3× and 6×')
+console.log(panels.length,'closed and targeted doors,',paths.length*6,'bidirectional traversals at 1×, 3× and 6×')

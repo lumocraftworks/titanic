@@ -206,6 +206,12 @@ for link in links:index(link)
 # Prefer a shared edge with a circulation space to a speculative opening
 # through another room. Never add a passenger doorway to a vertical void.
 for o in spaces:
+    # X1080 still represents the mail passage connection, even though the
+    # stair now reaches the G014 strip. Keep following IDs stable.
+    if o['id']=='G014':
+        gate(o,12.7,4.65,'p','inferred · sorting approach','open edge',name='Mail sorting approach')
+        index(links[-1])
+        continue
     if o['kind']=='V' or any(links[int(i[1:])-1]['kind'] in ['door','flight','ladder','inspection','threshold','proposed','hatch','open edge','lift'] for i in o['access']):continue
     d=o['deck'];a,b,l,r=o['box']
     candidates=[]

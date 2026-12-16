@@ -187,7 +187,11 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
                 for start,end in openings(q,l,x,lo,hi):panel(x,start,end,.08,z,h)
             else:panel(x,lo,hi,.08,z,h)
         for s in [lo,hi]:
-            if l in ('h','i') and s==lo:
+            if (l in ('f','g') and u<0 and s==hi) or (l=='f' and u>0):
+                x=4.27 if u<0 else -4.43
+                for y,t in [(L,x-.54),(x+.54,R)]:panel((y+t)/2,s-.04,s+.04,t-y,z,h)
+                panel(x,s-.04,s+.04,1.08,z+2.05,h-2.05)
+            elif l in ('h','i') and s==lo:
                 panel(0,s-.04,s+.04,4.98,z,h)
                 panel(0,s-.04,s+.04,R-L,z+2.065,h-2.065)
             elif c<0 and l=='E' and s==hi:

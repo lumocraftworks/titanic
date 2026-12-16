@@ -160,6 +160,9 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['MAIL','F Deck · Mail stair to G',6,13.21,Math.PI,-.58,'f'],
+ ['POST','G Deck · Sea post office',5.93,19.98,Math.PI/2,-.14,'g'],
+ ['GROOMS','G Deck · Third-class cabin branches',-3.55,181.42,Math.PI,-.1,'n'],
  ['EMESS','E Deck · Engineers’ mess',-8.54,143.395,-Math.PI/2,-.12,'E'],
  ['ECABINS','E Deck · Alternate cabins',6.85,26.43,Math.PI/2,-.14,'E'],
  ['FGALLEY','F Deck · Third-class galley approach',4.32,109.12,Math.PI,-.14,'m'],
@@ -256,6 +259,8 @@ export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(level==='g'&&s>11)return 'G Deck · Mail passage'
+ if(level==='f'&&x>5&&s>12.46)return 'F Deck · Mail landing'
  if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'
@@ -554,6 +559,12 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
+ if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'
+ if(pos.level==='f'&&s>0&&pos.x>0)return 'Aft to the mail stair · forward to the third-class stair'
+ if(pos.level==='f'&&pos.x<0)return 'Return to the stair between the two alleys to climb to E'
+ if(['i','h'].includes(pos.level)&&s<202.38)return 'Walk aft beside No. 6 hatch to the third-class stair'
+ if(pos.level==='m'&&s>109.74)return 'Forward to the dining saloon · E Deck stairs near the centre'
  if(pos.level==='C'&&s>198.96){
    if(s>=q.wellStairs.aft.stations[2]||a>4.4&&s>=q.thirdPublic[0])return 'Use the door beside the stairs, 3.5 m from centre · stair down to D or forward to the well'
    if(a>4.4)return 'Inboard doors to the after stairs · forward to the open well'
