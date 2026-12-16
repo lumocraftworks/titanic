@@ -149,3 +149,5 @@ The [MIT license](LICENSE) lets anyone use, study, modify, share and sell copies
 ## Website change history
 
 Run `npm run news` from a full checkout with Node 25 to build the homepage and What’s New in `dist/pages`. Each change appears once, by commit date in Pacific time. The 170 summaries through `24535b2` live in [the archive](site/archive.txt). New entries use [commit fields](CONTRIBUTING.md#evidence-belongs-with-each-commit), falling back to the subject if no visitor summary is supplied. The Pages build adds the explorer and publishes the site on pushes to main. Run `node tools/test-evidence.mjs` and, with Playwright Chromium installed, `node site/test-news.mjs` to check it locally.
+
+See the [website backlog](docs/website-backlog.md) for the research archive and early sprint backfill.
