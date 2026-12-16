@@ -220,6 +220,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
  ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
  ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
+ ['BGRAND','B Deck · forward passage to Grand Staircase',-3.71,46.08,Math.PI,-.12,'B'],
+ ['BHALL','B Deck · lift hall to forward cabins',3.71,50,0,-.12,'B'],
  ['BCROSS','B Deck · forward cross passage',-3.71,25.33,-Math.PI/2,-.13,'B'],
  ['STEAM','Hot and steam rooms',9.56,71.51,1.81,-.22,'Bath']
 ]){
@@ -249,13 +251,21 @@ export function forwardRoom(x,s){
  })
 }
 export function forwardCode(name){
- return name.startsWith('B-')?'B'+name.slice(2).padStart(2,'0'):name.endsWith('port')?'BBATHP':'BBATHS'
+ if(name.startsWith('B-'))return 'B'+name.slice(2).padStart(2,'0')
+ const [room,side]=name.split(' · ')
+ const code={'Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
+   'Gentlemen’s lavatory':'BWC','Ladies’ lavatory':'BWC',Pantry:'BPAN'}[room]
+ if(!code)throw Error('Missing B Deck shortcut for '+name)
+ return code+(side==='port'?'P':'S')
 }
 for(const [name,a,b,l,r] of nav.forwardCabins){
  const code=forwardCode(name)
  if(shortcuts.includes(code))continue
  const [x,s]=nav.forwardWalks.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
- const [,,u,v]=nav.forwardFit.find(([label,type])=>label===name&&(!['B07','B08'].includes(code)||type==='Sofa'))
+ // Aim between twin beds so the folded upper and the window are in view.
+ const beds=nav.forwardFit.filter(([label,type])=>label===name&&type==='Bed')
+ const [,,cx,v]=nav.forwardFit.find(([label,type])=>label===name&&(!['B07','B08'].includes(code)||type==='Sofa'))
+ const u=beds.length===2?(beds[0][2]+beds[1][2])/2:cx
  views.push([name,x,-s,Math.atan2(u-x,s-v),-.38,'B'])
  shortcuts.push(code)
 }
@@ -387,7 +397,7 @@ export function zone(x,y,level='W'){
  if(level==='B'){
    const forward=forwardRoom(x,s)
    if(forward)return 'B Deck · '+forward[0]+' · inferred'
-   if(s>18.12&&s<29.76&&(ax<9.53||s>26.08))return 'B Deck · forward passage'
+   if(s>18.12&&s<48&&(ax<9.53||s>26.08))return 'B Deck · forward passage'
    const room=nav.parlours.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'B Deck · '+room[0]
  }
@@ -730,6 +740,7 @@ export function guidance(pos){
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'
  if(label.includes(' Grand · ')){
+   if(pos.level==='B'&&s<51)return 'Forward through the baize door for cabins · aft past the lifts for the Grand Staircase'
    if(pos.level==='B'&&s>120)return 'Starboard opening aft to restaurant and café'
    if(pos.level==='d')return 'Aft to reception and dining · side flights down to E'
    if(pos.level==='C'&&s<60)return 'Aft via either alley to the after Grand · offices to starboard'
@@ -783,9 +794,10 @@ export function guidance(pos){
  if(pos.level==='C'&&s<186&&a>9.8)return 'Third-class well · raised gate to second-class promenade'
  if(pos.level==='W'&&s>=0&&s<5&&a>5.89&&a<7.15)return 'Third class · through the doorway to D Deck'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
- if(pos.level==='B'&&s>18.12&&s<29.76&&(a<9.53||s>26.08)){
-   if(label.endsWith(' · inferred'))return 'Return to the passage and follow it forward to the open deck'
-   if(s>27)return 'Current model ends here · return forward to the cross passage'
+ if(pos.level==='B'&&s>18.12&&s<53.46&&(a<9.53||s>26.08)){
+   if(label.endsWith(' · inferred'))return 'Return to the passage · forward for the open deck, aft for the Grand Staircase'
+   if(s>=48)return 'Go inboard to the lifts · forward through the baize door for the open deck'
+   if(s>27)return a>4.36?'Go inboard to the main passage':'Aft through the baize door for the Grand Staircase · forward for the open deck'
    if(s>24.8&&a>7.8)return 'Turn aft into the short recess for '+(pos.x<0?'B-16':'B-17')
    return 'Forward to the open deck · outboard at the aft crossing for B-16 or B-17'
  }

@@ -9,7 +9,7 @@ def suites(q,routes,area,solid,box):
     from forward40 import end_wall
     end_wall(routes,box,solid)
     for side in [-1,1]:
-        solid('B',48,a,*sorted([side*lobby,side*13.45]),2.62)
+        solid('B',53.46,a,*sorted([side*lobby,side*13.45]),2.62)
         solid('B',129,136.2,*sorted([side*7.35,side*13.45]),2.62)
     from service_stair import limits
     fore,aft,turn=limits(q)

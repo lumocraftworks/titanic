@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Raycaster,Vector3,DoubleSide} from 'three'
 import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh'
-import {floor,clear} from './walk.js'
+import {floor,clear,nav} from './walk.js'
 
 // December 16 observations. Preserve the pose and station, not triangle
 // numbers, which change every time the shell is exported.
@@ -49,3 +49,20 @@ for(const side of [-1,1]){
  }
 }
 console.log('Both B returns, 84 steel lining probes and both forward A overheads passed')
+
+// A folded upper on the shell side covered the B-22 sash. Test the actual
+// exported panels at standing eye height, including both rows by the lifts.
+let uppers=0
+for(const [name,a,b,l,r] of nav.forwardCabins){
+ if(!name.startsWith('B-')||Number(name.slice(2))<18)continue
+ const beds=nav.forwardFit.filter(([label,type])=>label===name&&type==='Bed')
+ if(beds.length!==2)continue
+ const x=(l+r)/2,s=beds[0][3],side=Math.sign(x)
+ const panel=hit(x,s,1.59,'B',-side,0,0)
+ assert(panel.object.userData.name.includes('Pullman41'),name)
+ assert(Math.abs(panel.point.x-(side>0?l:r))<.32,name)
+ assert(!hit(x,s,1.59,'B',side,0,0)?.object.userData.name.includes('Pullman41'),name)
+ uppers++
+}
+assert.equal(uppers,16)
+console.log(uppers,'folded uppers clear the outboard walls')

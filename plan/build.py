@@ -279,10 +279,37 @@ for leaf in nav['leaves']:
     else:links.append(fit)
 # Preserve the outer B entrance IDs. Record each internal threshold with
 # its actual model centre, even inside a shared planning envelope.
-for leaf in nav['leaves']:
-    if leaf['family']!='ForwardLeaf':continue
-    links.append(dict(kind='door',name=leaf['label'],points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']],
-                      width=leaf['w'],grade='model · 14b forward cabins · fit inferred'))
+# Preserve X1264..1281 as later bays are inserted on each side.
+def original_forward(leaf):
+    name=leaf['label']
+    return name.startswith('Forward bath') or (name.startswith('B-') and int(name[2:])<=17)
+forward=[leaf for leaf in nav['leaves'] if leaf['family']=='ForwardLeaf']
+# A change in alley width changes the proposal order. Move both existing
+# hall links back together before replacing the predicted open edges.
+hall=[v for v in links if v.get('spaces') in (['B006','B011'],['B007','B011'])]
+assert len(hall)==2
+for v in hall:links.remove(v)
+links[1221:1221]=sorted(hall,key=lambda v:v['spaces'][0])
+grade='model · 14b forward cabins · fit inferred'
+for leaf in sorted(forward,key=original_forward,reverse=True):
+    fit=dict(kind='door',name=leaf['label'],points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']],
+             width=leaf['w'],grade=grade)
+    old={'Baize door · port':1222,'Baize door · starboard':1223,'Gentlemen’s lavatory · port':1040}.get(leaf['label'])
+    if old:
+        link=links[old-1]
+        assert link['spaces'][0]=={1222:'B006',1223:'B007',1040:'B010'}[old]
+        link.update(fit)
+    else:links.append(fit)
+# The cross alleys have open ends. Do not leave a midpoint door in a cabin wall.
+for side,offset in [(-1,0),(1,1)]:
+    for key,station,x in [(790,33.81,4.36),(1041,49.7,8.06),(None,41.9,4.36)]:
+        fit=dict(kind='open edge',name='Cabin cross passage · '+('port' if side<0 else 'starboard'),
+                 points=[['B',station,side*x,'B']],width=1.06,grade=grade)
+        if key:
+            link=links[key+offset-1]
+            assert link['spaces'][0]=='B%03d'%((8 if key==790 else 12)+offset)
+            link.update(fit)
+        else:links.append(fit)
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

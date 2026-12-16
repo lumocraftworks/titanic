@@ -9,9 +9,7 @@ HALF=.298
 
 def end_wall(routes,box,solid):
     # Keep B-16 and the opposite cabin sealed behind their recessed lights.
-    from cabins40 import END as aft
-    solid('B',aft,48,-13.45,13.45,2.62)
-    routes['areas'].append(['B',END,aft,-13.4,13.4])
+    routes['areas'].append(['B',END,48,-13.4,13.4])
     for side in [-1,1]:routes['obstacles'].append(['B',END,END+.18,*sorted([side*9.53,side*13.45])])
     def panel(l,r,z,h):
         box('shell','chalk',(l+r)/2,END+.09,z,r-l,.18,h)

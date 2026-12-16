@@ -89,6 +89,7 @@ def hall(q,batches,deck):
         for hand in [-1,1]:
             for k in range(9):
                 s=48.55+k*1.02
+                if level=='B' and s<53.97:continue
                 x=hand*(width-.067)
                 d=Parts(batches,'Detail.Hall.'+level,'bridge',(x,s,deck(x,s,level)),(0,-hand))
                 for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,.907,h)

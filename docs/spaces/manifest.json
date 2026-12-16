@@ -10329,111 +10329,113 @@
    "box": [
     25.9,
     48,
-    -6.45,
-    -5.1499999999999995
+    -4.36,
+    -3.06
    ],
    "strip": [
     [
      25.9,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.7655
     ],
     [
      27.3733,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.8036
     ],
     [
      28.8467,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.8417
     ],
     [
      30.32,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.8798
     ],
     [
      31.7933,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.9179
     ],
     [
      33.2667,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.956
     ],
     [
      34.74,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -0.994
     ],
     [
      36.2133,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.0321
     ],
     [
      37.6867,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.0702
     ],
     [
      39.16,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.1083
     ],
     [
      40.6333,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.1417
     ],
     [
      42.1067,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.1688
     ],
     [
      43.58,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.1959
     ],
     [
      45.0533,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.223
     ],
     [
      46.5267,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.2501
     ],
     [
      48.0,
-     -6.45,
-     -5.15,
+     -4.36,
+     -3.06,
      -1.2772
     ]
    ],
    "access": [
     "X790",
     "X1040",
-    "X1222"
+    "X1222",
+    "X1300",
+    "X1321"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -10446,110 +10448,113 @@
    "box": [
     25.9,
     48,
-    5.1499999999999995,
-    6.45
+    3.06,
+    4.36
    ],
    "strip": [
     [
      25.9,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.7655
     ],
     [
      27.3733,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.8036
     ],
     [
      28.8467,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.8417
     ],
     [
      30.32,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.8798
     ],
     [
      31.7933,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.9179
     ],
     [
      33.2667,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.956
     ],
     [
      34.74,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -0.994
     ],
     [
      36.2133,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.0321
     ],
     [
      37.6867,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.0702
     ],
     [
      39.16,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.1083
     ],
     [
      40.6333,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.1417
     ],
     [
      42.1067,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.1688
     ],
     [
      43.58,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.1959
     ],
     [
      45.0533,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.223
     ],
     [
      46.5267,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.2501
     ],
     [
      48.0,
-     5.15,
-     6.45,
+     3.06,
+     4.36,
      -1.2772
     ]
    ],
    "access": [
     "X791",
-    "X1223"
+    "X1223",
+    "X1317",
+    "X1320",
+    "X1322"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -10557,116 +10562,131 @@
   {
    "id": "B008",
    "deck": "B",
-   "name": "First-class suites · port",
+   "name": "First-class cabins · port",
    "kind": "C",
    "box": [
     25.9,
     48,
     -14,
-    -6.45
+    -4.36
    ],
    "strip": [
     [
      25.9,
      -13.4202,
-     -6.45,
+     -4.36,
      -0.7655
     ],
     [
      27.3733,
      -13.4668,
-     -6.45,
+     -4.36,
      -0.8036
     ],
     [
      28.8467,
      -13.5135,
-     -6.45,
+     -4.36,
      -0.8417
     ],
     [
      30.32,
      -13.5601,
-     -6.45,
+     -4.36,
      -0.8798
     ],
     [
      31.7933,
      -13.6068,
-     -6.45,
+     -4.36,
      -0.9179
     ],
     [
      33.2667,
      -13.6534,
-     -6.45,
+     -4.36,
      -0.956
     ],
     [
      34.74,
      -13.7001,
-     -6.45,
+     -4.36,
      -0.994
     ],
     [
      36.2133,
      -13.7421,
-     -6.45,
+     -4.36,
      -1.0321
     ],
     [
      37.6867,
      -13.7569,
-     -6.45,
+     -4.36,
      -1.0702
     ],
     [
      39.16,
      -13.7716,
-     -6.45,
+     -4.36,
      -1.1083
     ],
     [
      40.6333,
      -13.7863,
-     -6.45,
+     -4.36,
      -1.1417
     ],
     [
      42.1067,
      -13.8011,
-     -6.45,
+     -4.36,
      -1.1688
     ],
     [
      43.58,
      -13.8158,
-     -6.45,
+     -4.36,
      -1.1959
     ],
     [
      45.0533,
      -13.8305,
-     -6.45,
+     -4.36,
      -1.223
     ],
     [
      46.5267,
      -13.8453,
-     -6.45,
+     -4.36,
      -1.2501
     ],
     [
      48.0,
      -13.86,
-     -6.45,
+     -4.36,
      -1.2772
     ]
    ],
    "access": [
     "X790",
+    "X1270",
     "X1271",
-    "X1272"
+    "X1272",
+    "X1282",
+    "X1283",
+    "X1284",
+    "X1285",
+    "X1286",
+    "X1287",
+    "X1288",
+    "X1289",
+    "X1290",
+    "X1291",
+    "X1292",
+    "X1293",
+    "X1300",
+    "X1321"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -10674,116 +10694,131 @@
   {
    "id": "B009",
    "deck": "B",
-   "name": "First-class suites · starboard",
+   "name": "First-class cabins · starboard",
    "kind": "C",
    "box": [
     25.9,
     48,
-    6.45,
+    4.36,
     14
    ],
    "strip": [
     [
      25.9,
-     6.45,
+     4.36,
      13.4202,
      -0.7655
     ],
     [
      27.3733,
-     6.45,
+     4.36,
      13.4668,
      -0.8036
     ],
     [
      28.8467,
-     6.45,
+     4.36,
      13.5135,
      -0.8417
     ],
     [
      30.32,
-     6.45,
+     4.36,
      13.5601,
      -0.8798
     ],
     [
      31.7933,
-     6.45,
+     4.36,
      13.6068,
      -0.9179
     ],
     [
      33.2667,
-     6.45,
+     4.36,
      13.6534,
      -0.956
     ],
     [
      34.74,
-     6.45,
+     4.36,
      13.7001,
      -0.994
     ],
     [
      36.2133,
-     6.45,
+     4.36,
      13.7421,
      -1.0321
     ],
     [
      37.6867,
-     6.45,
+     4.36,
      13.7569,
      -1.0702
     ],
     [
      39.16,
-     6.45,
+     4.36,
      13.7716,
      -1.1083
     ],
     [
      40.6333,
-     6.45,
+     4.36,
      13.7863,
      -1.1417
     ],
     [
      42.1067,
-     6.45,
+     4.36,
      13.8011,
      -1.1688
     ],
     [
      43.58,
-     6.45,
+     4.36,
      13.8158,
      -1.1959
     ],
     [
      45.0533,
-     6.45,
+     4.36,
      13.8305,
      -1.223
     ],
     [
      46.5267,
-     6.45,
+     4.36,
      13.8453,
      -1.2501
     ],
     [
      48.0,
-     6.45,
+     4.36,
      13.86,
      -1.2772
     ]
    ],
    "access": [
     "X791",
+    "X1279",
     "X1280",
-    "X1281"
+    "X1281",
+    "X1301",
+    "X1302",
+    "X1303",
+    "X1304",
+    "X1305",
+    "X1306",
+    "X1307",
+    "X1308",
+    "X1309",
+    "X1310",
+    "X1311",
+    "X1312",
+    "X1320",
+    "X1322"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -10796,111 +10831,114 @@
    "box": [
     25.9,
     48,
-    -5.15,
-    5.15
+    -3.06,
+    3.06
    ],
    "strip": [
     [
      25.9,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.7655
     ],
     [
      27.3733,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.8036
     ],
     [
      28.8467,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.8417
     ],
     [
      30.32,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.8798
     ],
     [
      31.7933,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.9179
     ],
     [
      33.2667,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.956
     ],
     [
      34.74,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -0.994
     ],
     [
      36.2133,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.0321
     ],
     [
      37.6867,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.0702
     ],
     [
      39.16,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.1083
     ],
     [
      40.6333,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.1417
     ],
     [
      42.1067,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.1688
     ],
     [
      43.58,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.1959
     ],
     [
      45.0533,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.223
     ],
     [
      46.5267,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.2501
     ],
     [
      48.0,
-     -5.15,
-     5.15,
+     -3.06,
+     3.06,
      -1.2772
     ]
    ],
    "access": [
     "X1040",
-    "X1270",
-    "X1279"
+    "X1298",
+    "X1299",
+    "X1317",
+    "X1318",
+    "X1319"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -10992,7 +11030,11 @@
     "X1177",
     "X1178",
     "X1222",
-    "X1223"
+    "X1223",
+    "X1294",
+    "X1296",
+    "X1313",
+    "X1315"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -11053,7 +11095,9 @@
     ]
    ],
    "access": [
-    "X1041"
+    "X1041",
+    "X1295",
+    "X1297"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -11114,7 +11158,9 @@
     ]
    ],
    "access": [
-    "X1042"
+    "X1042",
+    "X1314",
+    "X1316"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -74268,17 +74314,18 @@
   },
   {
    "id": "X790",
-   "kind": "door",
-   "name": "First-class suites · port",
+   "kind": "open edge",
+   "name": "Cabin cross passage · port",
    "points": [
     [
      "B",
-     36.95,
-     -6.45
+     33.81,
+     -4.36,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 1.06,
    "spaces": [
     "B008",
     "B006"
@@ -74287,17 +74334,18 @@
   },
   {
    "id": "X791",
-   "kind": "door",
-   "name": "First-class suites · starboard",
+   "kind": "open edge",
+   "name": "Cabin cross passage · starboard",
    "points": [
     [
      "B",
-     36.95,
-     6.45
+     33.81,
+     4.36,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 1.06,
    "spaces": [
     "B009",
     "B007"
@@ -78951,16 +78999,17 @@
   {
    "id": "X1040",
    "kind": "door",
-   "name": "Cabin service and first uptake",
+   "name": "Gentlemen’s lavatory · port",
    "points": [
     [
      "B",
-     36.95,
-     -5.15
+     26.64,
+     -3.06,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 0.825,
    "spaces": [
     "B010",
     "B006"
@@ -78969,17 +79018,18 @@
   },
   {
    "id": "X1041",
-   "kind": "door",
-   "name": "Forward suites · port",
+   "kind": "open edge",
+   "name": "Cabin cross passage · port",
    "points": [
     [
      "B",
-     51.96,
-     -8.06
+     49.7,
+     -8.06,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 1.06,
    "spaces": [
     "B012",
     "B011"
@@ -78988,17 +79038,18 @@
   },
   {
    "id": "X1042",
-   "kind": "door",
-   "name": "Forward suites · starboard",
+   "kind": "open edge",
+   "name": "Cabin cross passage · starboard",
    "points": [
     [
      "B",
-     51.96,
-     8.06
+     49.7,
+     8.06,
+     "B"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 1.06,
    "spaces": [
     "B013",
     "B011"
@@ -82410,17 +82461,18 @@
   },
   {
    "id": "X1222",
-   "kind": "open edge",
-   "name": "Longitudinal alley · port ↔ Forward Grand Staircase and lifts",
+   "kind": "door",
+   "name": "Baize door · port",
    "points": [
     [
      "B",
-     48,
-     -5.8
+     48.0,
+     -3.71,
+     "B"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 1.005,
    "spaces": [
     "B006",
     "B011"
@@ -82429,17 +82481,18 @@
   },
   {
    "id": "X1223",
-   "kind": "open edge",
-   "name": "Longitudinal alley · starboard ↔ Forward Grand Staircase and lifts",
+   "kind": "door",
+   "name": "Baize door · starboard",
    "points": [
     [
      "B",
-     48,
-     5.8
+     48.0,
+     3.71,
+     "B"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "width": 1.005,
    "spaces": [
     "B007",
     "B011"
@@ -83343,7 +83396,7 @@
    "id": "X1270",
    "spaces": [
     "B005",
-    "B010"
+    "B008"
    ]
   },
   {
@@ -83507,7 +83560,7 @@
    "id": "X1279",
    "spaces": [
     "B005",
-    "B010"
+    "B009"
    ]
   },
   {
@@ -83544,6 +83597,749 @@
    "grade": "model · 14b forward cabins · fit inferred",
    "id": "X1281",
    "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-18",
+   "points": [
+    [
+     "B",
+     33.28,
+     -5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1282",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-20",
+   "points": [
+    [
+     "B",
+     33.28,
+     -7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1283",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-22",
+   "points": [
+    [
+     "B",
+     33.28,
+     -10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1284",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-24",
+   "points": [
+    [
+     "B",
+     34.34,
+     -5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1285",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-26",
+   "points": [
+    [
+     "B",
+     34.34,
+     -7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1286",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-28",
+   "points": [
+    [
+     "B",
+     34.34,
+     -10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1287",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-30",
+   "points": [
+    [
+     "B",
+     41.37,
+     -5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1288",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-32",
+   "points": [
+    [
+     "B",
+     41.37,
+     -7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1289",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-34",
+   "points": [
+    [
+     "B",
+     41.37,
+     -10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1290",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-36",
+   "points": [
+    [
+     "B",
+     42.43,
+     -5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1291",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-38",
+   "points": [
+    [
+     "B",
+     42.43,
+     -7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1292",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-40",
+   "points": [
+    [
+     "B",
+     42.43,
+     -10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1293",
+   "spaces": [
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-42",
+   "points": [
+    [
+     "B",
+     49.17,
+     -7.11,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1294",
+   "spaces": [
+    "B011"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-44",
+   "points": [
+    [
+     "B",
+     49.17,
+     -10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1295",
+   "spaces": [
+    "B012"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-46",
+   "points": [
+    [
+     "B",
+     50.23,
+     -7.11,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1296",
+   "spaces": [
+    "B011"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-48",
+   "points": [
+    [
+     "B",
+     50.23,
+     -10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1297",
+   "spaces": [
+    "B012"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-50",
+   "points": [
+    [
+     "B",
+     45.94,
+     -1.93,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1298",
+   "spaces": [
+    "B010"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Lift lobby bath · port",
+   "points": [
+    [
+     "B",
+     47.0,
+     -2.32,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1299",
+   "spaces": [
+    "B010"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe room · port",
+   "points": [
+    [
+     "B",
+     47.5,
+     -4.36,
+     "B"
+    ]
+   ],
+   "width": 0.775,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1300",
+   "spaces": [
+    "B006",
+    "B008"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-19",
+   "points": [
+    [
+     "B",
+     33.28,
+     5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1301",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-21",
+   "points": [
+    [
+     "B",
+     33.28,
+     7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1302",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-23",
+   "points": [
+    [
+     "B",
+     33.28,
+     10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1303",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-25",
+   "points": [
+    [
+     "B",
+     34.34,
+     5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1304",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-27",
+   "points": [
+    [
+     "B",
+     34.34,
+     7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1305",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-29",
+   "points": [
+    [
+     "B",
+     34.34,
+     10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1306",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-31",
+   "points": [
+    [
+     "B",
+     41.37,
+     5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1307",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-33",
+   "points": [
+    [
+     "B",
+     41.37,
+     7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1308",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-35",
+   "points": [
+    [
+     "B",
+     41.37,
+     10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1309",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-37",
+   "points": [
+    [
+     "B",
+     42.43,
+     5.09,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1310",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-39",
+   "points": [
+    [
+     "B",
+     42.43,
+     7.58,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1311",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-41",
+   "points": [
+    [
+     "B",
+     42.43,
+     10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1312",
+   "spaces": [
+    "B009"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-43",
+   "points": [
+    [
+     "B",
+     49.17,
+     7.11,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1313",
+   "spaces": [
+    "B011"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-45",
+   "points": [
+    [
+     "B",
+     49.17,
+     10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1314",
+   "spaces": [
+    "B013"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-47",
+   "points": [
+    [
+     "B",
+     50.23,
+     7.11,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1315",
+   "spaces": [
+    "B011"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "B-49",
+   "points": [
+    [
+     "B",
+     50.23,
+     10.99,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1316",
+   "spaces": [
+    "B013"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Pantry · starboard",
+   "points": [
+    [
+     "B",
+     26.64,
+     3.06,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1317",
+   "spaces": [
+    "B007",
+    "B010"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Ladies’ lavatory · starboard",
+   "points": [
+    [
+     "B",
+     45.94,
+     1.93,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1318",
+   "spaces": [
+    "B010"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Lift lobby bath · starboard",
+   "points": [
+    [
+     "B",
+     47.0,
+     2.32,
+     "B"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1319",
+   "spaces": [
+    "B010"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Wardrobe room · starboard",
+   "points": [
+    [
+     "B",
+     47.5,
+     4.36,
+     "B"
+    ]
+   ],
+   "width": 0.775,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1320",
+   "spaces": [
+    "B007",
+    "B009"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "Cabin cross passage · port",
+   "points": [
+    [
+     "B",
+     41.9,
+     -4.36,
+     "B"
+    ]
+   ],
+   "width": 1.06,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1321",
+   "spaces": [
+    "B006",
+    "B008"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "Cabin cross passage · starboard",
+   "points": [
+    [
+     "B",
+     41.9,
+     4.36,
+     "B"
+    ]
+   ],
+   "width": 1.06,
+   "grade": "model · 14b forward cabins · fit inferred",
+   "id": "X1322",
+   "spaces": [
+    "B007",
     "B009"
    ]
   }

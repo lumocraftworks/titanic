@@ -164,14 +164,14 @@ B002,B,Forward assembly space,sampled,B,-4.05,15.426
 B003,B,Officers’ ladder approach · port,sampled,B,-10.18,21.4
 B004,B,Officers’ ladder approach · starboard,sampled,B,10.18,21.4
 B005,B,Forward first-class rooms,sampled,B,-3.71,18.287
-B006,B,Longitudinal alley · port,sampled,B,-5.35,26.62
-B007,B,Longitudinal alley · starboard,sampled,B,5.35,26.62
-B008,B,First-class suites · port,sampled,B,-7.4,26.109
-B009,B,First-class suites · starboard,sampled,B,7.4,26.109
-B010,B,Cabin service and first uptake,sampled,B,-3.71,26.135
+B006,B,Longitudinal alley · port,sampled,B,-3.71,26.135
+B007,B,Longitudinal alley · starboard,sampled,B,3.71,26.135
+B008,B,First-class cabins · port,sampled,B,-5.1,26.136
+B009,B,First-class cabins · starboard,sampled,B,5.1,26.136
+B010,B,Cabin service and first uptake,sampled,B,-2.85,46.47
 B011,B,Forward Grand Staircase and lifts,sampled,B,-3.155,52.055
-B012,B,Forward suites · port,unconfirmed,,,
-B013,B,Forward suites · starboard,unconfirmed,,,
+B012,B,Forward suites · port,sampled,B,-8.24,49.7
+B013,B,Forward suites · starboard,sampled,B,8.24,49.7
 B014,B,Boarding lobby · port,sampled,B,-8.231,58.23
 B015,B,Boarding lobby · starboard,sampled,B,8.231,58.23
 B016,B,Forward entrance return,sampled,B,-3.96,59.956

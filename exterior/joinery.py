@@ -112,7 +112,7 @@ def joinery(batches,deck,register,q):
             if q.privateB[0]<s<q.privateB[2]:continue
             if all(abs(s-u)>.95 for u in service):
                 frame(part('B.Window',13.45,s,'B',.96),w,.895)
-                if 26.08+w/2<s<29.76-w/2:
+                if 26.08+w/2<s<53.46-w/2:
                     d=Parts(batches,'InnerLight','bridge',(side*13.356,s,deck(13.356,s,'B')+.96),(0,-side))
                     frame(d,w,.895)
         for s in service:

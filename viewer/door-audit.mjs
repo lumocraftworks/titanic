@@ -64,6 +64,12 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.family==='GrandEntry'&&gate.spaces.includes('Boat034')&&gate.spaces.includes(d.x<0?'Boat035':'Boat036')){
      status='Complete'
      basis='Paired exterior opening to forward Grand Staircase'
+   }else if(d.family==='ForwardLeaf'||d.family==='B.FrontDoor'){
+     const passage=d.family==='B.FrontDoor'||d.label.startsWith('Baize door')
+     const fit=nav.forwardFit.some(([name])=>name===d.label)
+     status='Partial'
+     basis=passage?'Clear passage between foredeck and lift hall, door swing inferred':
+       fit?'Fitted room with clear threshold, layout inferred':'Check room fit'
    }else if(d.family==='AfterAccess'){
      status='Partial'
      basis='Open passage, compartment purpose and fittings unknown'

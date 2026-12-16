@@ -1107,8 +1107,8 @@ X786,door,After Grand Staircase,model,,A058 A018,1,A,132.0,-9.05,
 X787,door,After Grand Staircase,model,,A058 A019,1,A,132.0,9.05,
 X788,door,Verandah café and palm court · port,model,,A070 A073,1,A,164.6,-5.6,
 X789,door,Verandah café and palm court · starboard,model,,A071 A073,1,A,164.6,5.6,
-X790,door,First-class suites · port,inferred,,B008 B006,1,B,36.95,-6.45,
-X791,door,First-class suites · starboard,inferred,,B009 B007,1,B,36.95,6.45,
+X790,open edge,Cabin cross passage · port,model · 14b forward cabins · fit inferred,1.06,B008 B006,1,B,33.81,-4.36,B
+X791,open edge,Cabin cross passage · starboard,model · 14b forward cabins · fit inferred,1.06,B009 B007,1,B,33.81,4.36,B
 X792,door,Forward Grand Staircase and lifts,model,,B011 B014,1,B,58.23,-8.06,
 X793,door,Forward Grand Staircase and lifts,model,,B011 B015,1,B,58.23,8.06,
 X794,door,Boarding lobby · port,model,,B014 B017,1,B,64.6,-11.47,
@@ -1357,9 +1357,9 @@ X1036,door,Darkroom and service,inferred,,A054 A053,1,A,115.0,3.15,
 X1037,open edge,Aft promenade 170.4,inferred,,A074 A073,1,A,170.4,0.0,
 X1038,open edge,Aft promenade 172.7,inferred,,A075 A074,1,A,172.7,0.0,
 X1039,open edge,Aft promenade 176.3,inferred,,A076 A075,1,A,176.3,0.0,
-X1040,door,Cabin service and first uptake,inferred,,B010 B006,1,B,36.95,-5.15,
-X1041,door,Forward suites · port,inferred,,B012 B011,1,B,51.96,-8.06,
-X1042,door,Forward suites · starboard,inferred,,B013 B011,1,B,51.96,8.06,
+X1040,door,Gentlemen’s lavatory · port,model · 14b forward cabins · fit inferred,0.825,B010 B006,1,B,26.64,-3.06,B
+X1041,open edge,Cabin cross passage · port,model · 14b forward cabins · fit inferred,1.06,B012 B011,1,B,49.7,-8.06,B
+X1042,open edge,Cabin cross passage · starboard,model · 14b forward cabins · fit inferred,1.06,B013 B011,1,B,49.7,8.06,B
 X1043,door,Suite bathrooms and linen,inferred,,B026 B022,1,B,91.42,-5.15,
 X1044,door,Third uptake and pantry,inferred,,B027 B022,1,B,108.9,-5.15,
 X1045,door,After first-class rooms · port,inferred,,B030 B032,1,B,132.6,-7.35,
@@ -1539,8 +1539,8 @@ X1218,open edge,Starboard passenger alley 123.84 ↔ Starboard passenger alley 1
 X1219,open edge,Starboard passenger alley 146.8 ↔ Starboard passenger alley 148.14,inferred · circulation study,,E020 E021,1,E,148.14,6.85,
 X1220,open edge,"Starboard passenger alley 148.14 ↔ After cross passage, lift and class division",inferred · circulation study,,E021 E068,1,E,161.95,6.85,
 X1221,open edge,"After cross passage, lift and class division ↔ Starboard passenger alley aft",inferred · circulation study,,E068 E073,1,E,165.1,6.85,
-X1222,open edge,Longitudinal alley · port ↔ Forward Grand Staircase and lifts,inferred · circulation study,,B006 B011,1,B,48,-5.8,
-X1223,open edge,Longitudinal alley · starboard ↔ Forward Grand Staircase and lifts,inferred · circulation study,,B007 B011,1,B,48,5.8,
+X1222,door,Baize door · port,model · 14b forward cabins · fit inferred,1.005,B006 B011,1,B,48.0,-3.71,B
+X1223,door,Baize door · starboard,model · 14b forward cabins · fit inferred,1.005,B007 B011,1,B,48.0,3.71,B
 X1224,open edge,Longitudinal alley · port ↔ After Grand and restaurant reception,inferred · circulation study,,B022 B032,1,B,129,-5.8,
 X1225,open edge,Longitudinal alley · starboard ↔ After Grand and restaurant reception,inferred · circulation study,,B023 B032,1,B,129,5.8,
 X1226,open edge,Longitudinal alley · port ↔ Forward Grand and lift landing,inferred · circulation study,,D007 D013,1,D,48,-5.8,
@@ -1590,7 +1590,7 @@ X1266,door,B-4,model · 14b forward cabins · fit inferred,0.7949999999999999,B0
 X1267,door,B-6,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.34,-6.67,B
 X1268,door,B-8,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,-5.1,B
 X1269,door,B-10,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,-7.4,B
-X1270,door,B-12,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B010,1,B,25.9,-5.1,B
+X1270,door,B-12,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B008,1,B,25.9,-5.1,B
 X1271,door,B-14,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B008,1,B,25.9,-7.4,B
 X1272,door,B-16,model · 14b forward cabins · fit inferred,0.7949999999999999,B008,1,B,26.53,-9.53,B
 X1273,door,B-1,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.88,1.52,B
@@ -1599,6 +1599,47 @@ X1275,door,B-3,model · 14b forward cabins · fit inferred,0.7949999999999999,B0
 X1276,door,B-5,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,21.34,6.67,B
 X1277,door,B-7,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,5.1,B
 X1278,door,B-9,model · 14b forward cabins · fit inferred,0.7949999999999999,B005,1,B,24.76,7.4,B
-X1279,door,B-11,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B010,1,B,25.9,5.1,B
+X1279,door,B-11,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B009,1,B,25.9,5.1,B
 X1280,door,B-15,model · 14b forward cabins · fit inferred,0.7949999999999999,B005 B009,1,B,25.9,7.4,B
 X1281,door,B-17,model · 14b forward cabins · fit inferred,0.7949999999999999,B009,1,B,26.53,9.53,B
+X1282,door,B-18,model · 14b forward cabins · fit inferred,0.825,B008,1,B,33.28,-5.09,B
+X1283,door,B-20,model · 14b forward cabins · fit inferred,0.825,B008,1,B,33.28,-7.58,B
+X1284,door,B-22,model · 14b forward cabins · fit inferred,0.825,B008,1,B,33.28,-10.99,B
+X1285,door,B-24,model · 14b forward cabins · fit inferred,0.825,B008,1,B,34.34,-5.09,B
+X1286,door,B-26,model · 14b forward cabins · fit inferred,0.825,B008,1,B,34.34,-7.58,B
+X1287,door,B-28,model · 14b forward cabins · fit inferred,0.825,B008,1,B,34.34,-10.99,B
+X1288,door,B-30,model · 14b forward cabins · fit inferred,0.825,B008,1,B,41.37,-5.09,B
+X1289,door,B-32,model · 14b forward cabins · fit inferred,0.825,B008,1,B,41.37,-7.58,B
+X1290,door,B-34,model · 14b forward cabins · fit inferred,0.825,B008,1,B,41.37,-10.99,B
+X1291,door,B-36,model · 14b forward cabins · fit inferred,0.825,B008,1,B,42.43,-5.09,B
+X1292,door,B-38,model · 14b forward cabins · fit inferred,0.825,B008,1,B,42.43,-7.58,B
+X1293,door,B-40,model · 14b forward cabins · fit inferred,0.825,B008,1,B,42.43,-10.99,B
+X1294,door,B-42,model · 14b forward cabins · fit inferred,0.825,B011,1,B,49.17,-7.11,B
+X1295,door,B-44,model · 14b forward cabins · fit inferred,0.825,B012,1,B,49.17,-10.99,B
+X1296,door,B-46,model · 14b forward cabins · fit inferred,0.825,B011,1,B,50.23,-7.11,B
+X1297,door,B-48,model · 14b forward cabins · fit inferred,0.825,B012,1,B,50.23,-10.99,B
+X1298,door,B-50,model · 14b forward cabins · fit inferred,0.825,B010,1,B,45.94,-1.93,B
+X1299,door,Lift lobby bath · port,model · 14b forward cabins · fit inferred,0.825,B010,1,B,47.0,-2.32,B
+X1300,door,Wardrobe room · port,model · 14b forward cabins · fit inferred,0.775,B006 B008,1,B,47.5,-4.36,B
+X1301,door,B-19,model · 14b forward cabins · fit inferred,0.825,B009,1,B,33.28,5.09,B
+X1302,door,B-21,model · 14b forward cabins · fit inferred,0.825,B009,1,B,33.28,7.58,B
+X1303,door,B-23,model · 14b forward cabins · fit inferred,0.825,B009,1,B,33.28,10.99,B
+X1304,door,B-25,model · 14b forward cabins · fit inferred,0.825,B009,1,B,34.34,5.09,B
+X1305,door,B-27,model · 14b forward cabins · fit inferred,0.825,B009,1,B,34.34,7.58,B
+X1306,door,B-29,model · 14b forward cabins · fit inferred,0.825,B009,1,B,34.34,10.99,B
+X1307,door,B-31,model · 14b forward cabins · fit inferred,0.825,B009,1,B,41.37,5.09,B
+X1308,door,B-33,model · 14b forward cabins · fit inferred,0.825,B009,1,B,41.37,7.58,B
+X1309,door,B-35,model · 14b forward cabins · fit inferred,0.825,B009,1,B,41.37,10.99,B
+X1310,door,B-37,model · 14b forward cabins · fit inferred,0.825,B009,1,B,42.43,5.09,B
+X1311,door,B-39,model · 14b forward cabins · fit inferred,0.825,B009,1,B,42.43,7.58,B
+X1312,door,B-41,model · 14b forward cabins · fit inferred,0.825,B009,1,B,42.43,10.99,B
+X1313,door,B-43,model · 14b forward cabins · fit inferred,0.825,B011,1,B,49.17,7.11,B
+X1314,door,B-45,model · 14b forward cabins · fit inferred,0.825,B013,1,B,49.17,10.99,B
+X1315,door,B-47,model · 14b forward cabins · fit inferred,0.825,B011,1,B,50.23,7.11,B
+X1316,door,B-49,model · 14b forward cabins · fit inferred,0.825,B013,1,B,50.23,10.99,B
+X1317,door,Pantry · starboard,model · 14b forward cabins · fit inferred,0.825,B007 B010,1,B,26.64,3.06,B
+X1318,door,Ladies’ lavatory · starboard,model · 14b forward cabins · fit inferred,0.825,B010,1,B,45.94,1.93,B
+X1319,door,Lift lobby bath · starboard,model · 14b forward cabins · fit inferred,0.825,B010,1,B,47.0,2.32,B
+X1320,door,Wardrobe room · starboard,model · 14b forward cabins · fit inferred,0.775,B007 B009,1,B,47.5,4.36,B
+X1321,open edge,Cabin cross passage · port,model · 14b forward cabins · fit inferred,1.06,B006 B008,1,B,41.9,-4.36,B
+X1322,open edge,Cabin cross passage · starboard,model · 14b forward cabins · fit inferred,1.06,B007 B009,1,B,41.9,4.36,B

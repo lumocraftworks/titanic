@@ -34,6 +34,7 @@ def fit(nav,box,batches,deck):
         def across(s,a,b,*holes):wall('s',s,a,b,*holes)
         def route(path):paths.append([[hand*x,s,'B'] for x,s in path])
         def label(n):
+            if isinstance(n,str) and n.startswith("B-"):return n
             if isinstance(n,str):return n+(' · port' if hand<0 else ' · starboard')
             return 'B-'+str(n if hand<0 else (n-1 if n<=12 else n+1))
         def room(n,a,b,l,r,axis,t,c,turn,path,w=.83):
@@ -62,14 +63,14 @@ def fit(nav,box,batches,deck):
             along(0,18.12,21.88)
             along(0,22.98,24.76)
         along(3.06,18.12,21.88)
-        along(3.06,22.98,END)
+        along(3.06,22.98,25.9)
         along(4.36,18.12,20.82)
         along(4.36,21.86,24.76)
         along(4.36,25.9,END)
         across(21.88,0,3.06,(1.52,.83))
         across(22.98,0,3.06,(1.92,.83))
         across(24.76,0,3.06)
-        part(24.76,END,0,3.06) # lavatory core pending a separate fit
+        across(25.9,0,3.06)
         across(20.82,4.36,6.67,(5.12,.83))
         along(6.67,18.12,21.86,(21.34,.83))
         across(21.86,4.36,9.53)
@@ -140,7 +141,8 @@ def fit(nav,box,batches,deck):
         for x in (1.94,5.18,8.01):inner(x,18.204,(-1,0),.5,.9)
         for s in (20.42,22.43,24.46):inner(9.446,s,(0,-hand),.54,.94)
         inner(11.86,26.08,(-1,0),.596,.97)
-        # Stop at the next unbuilt bay. No continuation through solid cabins.
+        from cabins41 import extend
+        extend(hand,nav,box,batches,deck,part,along,across,room,item,route)
         for s in [18.31,21.77,23.18,24.69,26.05,29.62]:
             box('bridge','chalk',hand*3.71,s,2.415,1.3,.084,.155)
     loose(nav,batches,deck,fixtures,'B')

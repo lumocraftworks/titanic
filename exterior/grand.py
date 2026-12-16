@@ -114,6 +114,7 @@ def halls(q,routes,area,solid,box,face):
                     box('shell','chalk',5.8,start,z+2.18,1.22,.105,h-2.18)
                 elif level=='e':box('shell','chalk',0,start,z,2*width,.105,h)
             for s in [start,end]:
+                if level=='B' and fore:continue # B front and baize doors in cabins41
                 if level=='A' and (not fore or s==end):continue
                 if level in ('C','d') or (s==end and level in ('d','B')):continue
                 if level=='T' and s==start:continue # Officers’ house return in quarters32
@@ -128,7 +129,8 @@ def halls(q,routes,area,solid,box,face):
                     if limit<end:
                         solid(level,limit,end,sign*q.smokeBase-.05,sign*q.smokeBase+.05,h)
                         solid(level,limit-.07,limit,*sorted([sign*q.smokeBase,x]),h)
-                    for u,v in ([(start,door-.84),(door+.84,limit)] if door else [(start,limit)]):
+                    side_start=53.46 if fore and level=='B' else start
+                    for u,v in ([(side_start,door-.84),(door+.84,limit)] if door else [(start,limit)]):
                         solid(level,u,v,x-.064,x+.064,h)
                     if door:
                         box('shell','chalk',x,door,z+2.17,.135,1.68,h-2.17)
@@ -138,7 +140,7 @@ def halls(q,routes,area,solid,box,face):
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:
                     if level=='T' and u==start:continue
-                    if level=='B' and u==end:continue
+                    if level=='B' and (fore or u==end):continue
                     if level=='A' and (not fore or u==end):continue
                     span=q.smokeBase if not fore and level=='A' and hand<0 else width
                     n=round(span)

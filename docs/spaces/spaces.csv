@@ -164,14 +164,14 @@ B002,B,Forward assembly space,O,15.24,18.12,-14,14,0,plan envelope,X033 X246 X25
 B003,B,Officers’ ladder approach · port,R,18.12,25.9,-13.2,-9.53,0,plan envelope,X035
 B004,B,Officers’ ladder approach · starboard,R,18.12,25.9,9.53,13.2,0,plan envelope,X034
 B005,B,Forward first-class rooms,C,18.12,25.9,-9.53,9.53,0,estimate,X246 X259 X1264 X1265 X1266 X1267 X1268 X1269 X1270 X1271 X1273 X1274 X1275 X1276 X1277 X1278 X1279 X1280
-B006,B,Longitudinal alley · port,R,25.9,48,-6.45,-5.15,0,plan envelope,X790 X1040 X1222
-B007,B,Longitudinal alley · starboard,R,25.9,48,5.15,6.45,0,plan envelope,X791 X1223
-B008,B,First-class suites · port,C,25.9,48,-14,-6.45,0,estimate,X790 X1271 X1272
-B009,B,First-class suites · starboard,C,25.9,48,6.45,14,0,estimate,X791 X1280 X1281
-B010,B,Cabin service and first uptake,S,25.9,48,-5.15,5.15,0,estimate,X1040 X1270 X1279
-B011,B,Forward Grand Staircase and lifts,R,48,59.75,-8.06,8.06,0,plan envelope,X056 X057 X058 X059 X060 X132 X133 X136 X137 X140 X141 X665 X792 X793 X1041 X1042 X1177 X1178 X1222 X1223
-B012,B,Forward suites · port,C,48,55.92,-13.5,-8.06,0,estimate,X1041
-B013,B,Forward suites · starboard,C,48,55.92,8.06,13.5,0,estimate,X1042
+B006,B,Longitudinal alley · port,R,25.9,48,-4.36,-3.06,0,plan envelope,X790 X1040 X1222 X1300 X1321
+B007,B,Longitudinal alley · starboard,R,25.9,48,3.06,4.36,0,plan envelope,X791 X1223 X1317 X1320 X1322
+B008,B,First-class cabins · port,C,25.9,48,-14,-4.36,0,estimate,X790 X1270 X1271 X1272 X1282 X1283 X1284 X1285 X1286 X1287 X1288 X1289 X1290 X1291 X1292 X1293 X1300 X1321
+B009,B,First-class cabins · starboard,C,25.9,48,4.36,14,0,estimate,X791 X1279 X1280 X1281 X1301 X1302 X1303 X1304 X1305 X1306 X1307 X1308 X1309 X1310 X1311 X1312 X1320 X1322
+B010,B,Cabin service and first uptake,S,25.9,48,-3.06,3.06,0,estimate,X1040 X1298 X1299 X1317 X1318 X1319
+B011,B,Forward Grand Staircase and lifts,R,48,59.75,-8.06,8.06,0,plan envelope,X056 X057 X058 X059 X060 X132 X133 X136 X137 X140 X141 X665 X792 X793 X1041 X1042 X1177 X1178 X1222 X1223 X1294 X1296 X1313 X1315
+B012,B,Forward suites · port,C,48,55.92,-13.5,-8.06,0,estimate,X1041 X1295 X1297
+B013,B,Forward suites · starboard,C,48,55.92,8.06,13.5,0,estimate,X1042 X1314 X1316
 B014,B,Boarding lobby · port,R,55.92,64.6,-13.45,-8.06,0,plan envelope,X248 X792 X794 X978 X979 X1177
 B015,B,Boarding lobby · starboard,R,55.92,64.6,8.06,13.45,0,plan envelope,X261 X793 X795 X1010 X1011 X1178
 B016,B,Forward entrance return,R,59.75,64.6,-8.06,8.06,0,plan envelope,X248 X261 X665 X680 X684

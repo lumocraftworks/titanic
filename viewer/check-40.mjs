@@ -3,9 +3,9 @@ import {doorSystem} from './doors.js'
 import {views,shortcuts,forwardCode,forwardRoom,nav,walk,clear,useDoorCollision,travelSpeed} from './walk.js'
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
 const doors=sys.leaves.filter(d=>['ForwardLeaf','B.FrontDoor'].includes(d.family))
-assert.equal(doors.length,20)
+assert.equal(doors.length,62)
 useDoorCollision(sys.blocks)
-assert.equal(nav.forwardCabins.length,18)
+assert.equal(nav.forwardCabins.length,58)
 for(const [name] of nav.forwardCabins){
  const [,x,y,,,level]=views[shortcuts.indexOf(forwardCode(name))]
  assert.equal(level,'B')
