@@ -19976,63 +19976,65 @@
   {
    "id": "D022",
    "deck": "D",
-   "name": "Silver, china and plate stores",
+   "name": "Port pantry return",
    "kind": "S",
    "box": [
     107.436,
     115,
-    -14,
+    -13.34,
     -8.4
    ],
    "strip": [
     [
      107.436,
-     -13.9,
+     -13.34,
      -8.4,
      -7.8711
     ],
     [
      108.6967,
-     -13.9,
+     -13.34,
      -8.4,
      -7.876
     ],
     [
      109.9573,
-     -13.9,
+     -13.34,
      -8.4,
      -7.8809
     ],
     [
      111.218,
-     -13.9,
+     -13.34,
      -8.4,
      -7.8858
     ],
     [
      112.4787,
-     -13.9,
+     -13.34,
      -8.4,
      -7.8877
     ],
     [
      113.7393,
-     -13.9,
+     -13.34,
      -8.4,
      -7.8847
     ],
     [
      115.0,
-     -13.9,
+     -13.34,
      -8.4,
      -7.8818
     ]
    ],
+   "doors": [],
    "access": [
-    "X1057"
+    "X1057",
+    "X1485",
+    "X1490"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "inquiry · comparative D plan · fit inferred"
   },
   {
    "id": "D023",
@@ -20092,7 +20094,8 @@
    "access": [
     "X190",
     "X387",
-    "X911"
+    "X911",
+    "X1057"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -20100,63 +20103,65 @@
   {
    "id": "D024",
    "deck": "D",
-   "name": "Wine and glass pantries",
+   "name": "Starboard pantry return",
    "kind": "S",
    "box": [
     107.436,
     115,
     8.4,
-    14
+    13.34
    ],
    "strip": [
     [
      107.436,
      8.4,
-     13.9,
+     13.34,
      -7.8711
     ],
     [
      108.6967,
      8.4,
-     13.9,
+     13.34,
      -7.876
     ],
     [
      109.9573,
      8.4,
-     13.9,
+     13.34,
      -7.8809
     ],
     [
      111.218,
      8.4,
-     13.9,
+     13.34,
      -7.8858
     ],
     [
      112.4787,
      8.4,
-     13.9,
+     13.34,
      -7.8877
     ],
     [
      113.7393,
      8.4,
-     13.9,
+     13.34,
      -7.8847
     ],
     [
      115.0,
      8.4,
-     13.9,
+     13.34,
      -7.8818
     ]
    ],
+   "doors": [],
    "access": [
-    "X1058"
+    "X1058",
+    "X1486",
+    "X1492"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "inquiry · comparative D plan · fit inferred"
   },
   {
    "id": "D025",
@@ -20166,67 +20171,67 @@
    "box": [
     115,
     124.51,
-    -14,
-    -2.4454000000000002
+    -8.4,
+    -2.4454
    ],
    "strip": [
     [
      115.0,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.8818
     ],
     [
      116.3586,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.8787
     ],
     [
      117.7171,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.8755
     ],
     [
      119.0757,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.8723
     ],
     [
      120.4343,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.8692
     ],
     [
      121.7929,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.866
     ],
     [
      123.1514,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.856
     ],
     [
      124.51,
-     -13.9,
+     -8.4,
      -2.4454,
      -7.8386
     ]
    ],
+   "doors": [],
    "access": [
     "X390",
     "X392",
     "X911",
-    "X1059"
+    "X1489"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "inquiry · comparative D plan · fit inferred"
   },
   {
    "id": "D026",
@@ -20305,66 +20310,66 @@
    "box": [
     115,
     124.51,
-    2.4454000000000002,
-    14
+    2.4454,
+    8.4
    ],
    "strip": [
     [
      115.0,
      2.4454,
-     13.9,
+     8.4,
      -7.8818
     ],
     [
      116.3586,
      2.4454,
-     13.9,
+     8.4,
      -7.8787
     ],
     [
      117.7171,
      2.4454,
-     13.9,
+     8.4,
      -7.8755
     ],
     [
      119.0757,
      2.4454,
-     13.9,
+     8.4,
      -7.8723
     ],
     [
      120.4343,
      2.4454,
-     13.9,
+     8.4,
      -7.8692
     ],
     [
      121.7929,
      2.4454,
-     13.9,
+     8.4,
      -7.866
     ],
     [
      123.1514,
      2.4454,
-     13.9,
+     8.4,
      -7.856
     ],
     [
      124.51,
      2.4454,
-     13.9,
+     8.4,
      -7.8386
     ]
    ],
+   "doors": [],
    "access": [
     "X393",
     "X912",
-    "X1060"
+    "X1491"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "inquiry · comparative D plan · fit inferred"
   },
   {
    "id": "D028",
@@ -22676,8 +22681,7 @@
    ],
    "access": [
     "X387",
-    "X909",
-    "X1057"
+    "X909"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -22739,8 +22743,7 @@
    ],
    "access": [
     "X388",
-    "X910",
-    "X1058"
+    "X910"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -22890,7 +22893,8 @@
    ],
    "access": [
     "X388",
-    "X912"
+    "X912",
+    "X1058"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -59807,6 +59811,312 @@
     "X121"
    ],
    "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "D073",
+   "deck": "D",
+   "name": "Wine steward",
+   "kind": "S",
+   "box": [
+    107.436,
+    110.65,
+    -13.34,
+    -10.62
+   ],
+   "strip": [
+    [
+     107.436,
+     -13.34,
+     -10.62,
+     -7.8711
+    ],
+    [
+     108.5073,
+     -13.34,
+     -10.62,
+     -7.8753
+    ],
+    [
+     109.5787,
+     -13.34,
+     -10.62,
+     -7.8794
+    ],
+    [
+     110.65,
+     -13.34,
+     -10.62,
+     -7.8836
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1485"
+   ],
+   "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "D074",
+   "deck": "D",
+   "name": "First-class saloon bar",
+   "kind": "S",
+   "box": [
+    107.436,
+    112.74,
+    10.62,
+    13.34
+   ],
+   "strip": [
+    [
+     107.436,
+     10.62,
+     13.34,
+     -7.8711
+    ],
+    [
+     108.762,
+     10.62,
+     13.34,
+     -7.8763
+    ],
+    [
+     110.088,
+     10.62,
+     13.34,
+     -7.8814
+    ],
+    [
+     111.414,
+     10.62,
+     13.34,
+     -7.8865
+    ],
+    [
+     112.74,
+     10.62,
+     13.34,
+     -7.8871
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1486"
+   ],
+   "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "D075",
+   "deck": "D",
+   "name": "Salad pantry",
+   "kind": "S",
+   "box": [
+    122.67,
+    124.51,
+    -13.34,
+    -10.62
+   ],
+   "strip": [
+    [
+     122.67,
+     -13.34,
+     -10.62,
+     -7.8622
+    ],
+    [
+     123.59,
+     -13.34,
+     -10.62,
+     -7.8504
+    ],
+    [
+     124.51,
+     -13.34,
+     -10.62,
+     -7.8386
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1487"
+   ],
+   "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "D076",
+   "deck": "D",
+   "name": "Glass pantry",
+   "kind": "S",
+   "box": [
+    121.63,
+    124.51,
+    10.62,
+    13.34
+   ],
+   "strip": [
+    [
+     121.63,
+     10.62,
+     13.34,
+     -7.8664
+    ],
+    [
+     123.07,
+     10.62,
+     13.34,
+     -7.8571
+    ],
+    [
+     124.51,
+     10.62,
+     13.34,
+     -7.8386
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1488"
+   ],
+   "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "D077",
+   "deck": "D",
+   "name": "Port pantry return aft",
+   "kind": "S",
+   "box": [
+    115,
+    124.51,
+    -13.34,
+    -8.4
+   ],
+   "strip": [
+    [
+     115.0,
+     -13.34,
+     -8.4,
+     -7.8818
+    ],
+    [
+     116.3586,
+     -13.34,
+     -8.4,
+     -7.8787
+    ],
+    [
+     117.7171,
+     -13.34,
+     -8.4,
+     -7.8755
+    ],
+    [
+     119.0757,
+     -13.34,
+     -8.4,
+     -7.8723
+    ],
+    [
+     120.4343,
+     -13.34,
+     -8.4,
+     -7.8692
+    ],
+    [
+     121.7929,
+     -13.34,
+     -8.4,
+     -7.866
+    ],
+    [
+     123.1514,
+     -13.34,
+     -8.4,
+     -7.856
+    ],
+    [
+     124.51,
+     -13.34,
+     -8.4,
+     -7.8386
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1059",
+    "X1487",
+    "X1489",
+    "X1490"
+   ],
+   "grade": "inquiry · comparative D plan · fit inferred"
+  },
+  {
+   "id": "D078",
+   "deck": "D",
+   "name": "Starboard pantry return aft",
+   "kind": "S",
+   "box": [
+    115,
+    124.51,
+    8.4,
+    13.34
+   ],
+   "strip": [
+    [
+     115.0,
+     8.4,
+     13.34,
+     -7.8818
+    ],
+    [
+     116.3586,
+     8.4,
+     13.34,
+     -7.8787
+    ],
+    [
+     117.7171,
+     8.4,
+     13.34,
+     -7.8755
+    ],
+    [
+     119.0757,
+     8.4,
+     13.34,
+     -7.8723
+    ],
+    [
+     120.4343,
+     8.4,
+     13.34,
+     -7.8692
+    ],
+    [
+     121.7929,
+     8.4,
+     13.34,
+     -7.866
+    ],
+    [
+     123.1514,
+     8.4,
+     13.34,
+     -7.856
+    ],
+    [
+     124.51,
+     8.4,
+     13.34,
+     -7.8386
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1060",
+    "X1488",
+    "X1491",
+    "X1492"
+   ],
+   "grade": "inquiry · comparative D plan · fit inferred"
   }
  ],
  "links": [
@@ -81000,46 +81310,46 @@
    "face": "p"
   },
   {
-   "id": "X1057",
-   "kind": "door",
-   "name": "Silver, china and plate stores",
+   "name": "Port forward pantry opening",
+   "kind": "open edge",
+   "width": 1.36,
+   "grade": "model · comparative pantry fit inferred",
    "points": [
     [
      "D",
-     107.436,
-     -11.2
+     109.0,
+     -8.4,
+     "d"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
    "spaces": [
-    "D022",
-    "D061"
+    "D023",
+    "D022"
    ],
-   "face": "f"
+   "id": "X1057"
   },
   {
-   "id": "X1058",
-   "kind": "door",
-   "name": "Wine and glass pantries",
+   "name": "Starboard forward pantry opening",
+   "kind": "open edge",
+   "width": 1.36,
+   "grade": "model · comparative pantry fit inferred",
    "points": [
     [
      "D",
-     107.436,
-     11.2
+     109.0,
+     8.4,
+     "d"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
    "spaces": [
-    "D024",
-    "D062"
+    "D064",
+    "D024"
    ],
-   "face": "f"
+   "id": "X1058"
   },
   {
    "id": "X1059",
-   "kind": "door",
+   "kind": "proposed",
    "name": "Confectionery and bake ovens",
    "points": [
     [
@@ -81048,17 +81358,17 @@
      -11.2
     ]
    ],
-   "grade": "inferred",
+   "grade": "inferred · closed at galley boundary",
    "width": null,
    "spaces": [
     "D028",
-    "D025"
+    "D077"
    ],
    "face": "f"
   },
   {
    "id": "X1060",
-   "kind": "door",
+   "kind": "proposed",
    "name": "Vegetable kitchen",
    "points": [
     [
@@ -81067,11 +81377,11 @@
      11.2
     ]
    ],
-   "grade": "inferred",
+   "grade": "inferred · closed at galley boundary",
    "width": null,
    "spaces": [
     "D030",
-    "D027"
+    "D078"
    ],
    "face": "f"
   },
@@ -89007,6 +89317,158 @@
     "D003"
    ],
    "id": "X1484"
+  },
+  {
+   "name": "Wine steward",
+   "kind": "door",
+   "width": 0.92,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     109.0,
+     -10.62,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D022",
+    "D073"
+   ],
+   "id": "X1485"
+  },
+  {
+   "name": "First-class saloon bar",
+   "kind": "door",
+   "width": 0.92,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     109.0,
+     10.62,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D024",
+    "D074"
+   ],
+   "id": "X1486"
+  },
+  {
+   "name": "Salad pantry",
+   "kind": "door",
+   "width": 0.92,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     123.55,
+     -10.62,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D077",
+    "D075"
+   ],
+   "id": "X1487"
+  },
+  {
+   "name": "Glass pantry",
+   "kind": "door",
+   "width": 0.92,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     123.05,
+     10.62,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D078",
+    "D076"
+   ],
+   "id": "X1488"
+  },
+  {
+   "name": "Port after pantry opening",
+   "kind": "open edge",
+   "width": 1.36,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     116.25,
+     -8.4,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D025",
+    "D077"
+   ],
+   "id": "X1489"
+  },
+  {
+   "name": "Port outer serving aisle",
+   "kind": "open edge",
+   "width": 1.35,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     115,
+     -9.51,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D022",
+    "D077"
+   ],
+   "id": "X1490"
+  },
+  {
+   "name": "Starboard after pantry opening",
+   "kind": "open edge",
+   "width": 1.36,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     116.25,
+     8.4,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D027",
+    "D078"
+   ],
+   "id": "X1491"
+  },
+  {
+   "name": "Starboard outer serving aisle",
+   "kind": "open edge",
+   "width": 1.35,
+   "grade": "model · comparative pantry fit inferred",
+   "points": [
+    [
+     "D",
+     115,
+     9.51,
+     "d"
+    ]
+   ],
+   "spaces": [
+    "D024",
+    "D078"
+   ],
+   "id": "X1492"
   }
  ]
 }

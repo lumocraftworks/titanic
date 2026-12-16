@@ -186,6 +186,12 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HOLD4S','No. 4 · Refrigerating stores',5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD5','No. 5 · Refrigerated cargo',1.8,178.92,Math.PI,-.08,'AftStore'],
  ['HOLD6','No. 6 · After cargo',.72,209,0,-.08,'AftStore'],
+ ['WINE','D Deck · Wine steward',-11.68,109,-1.84,-.23,'d'],
+ ['SALOONBAR','D Deck · First-class saloon bar',11.68,109,2.62,-.22,'d'],
+ ['SALADS','D Deck · Salad pantry',-11.68,123.55,-1.56,-.25,'d'],
+ ['GLASS','D Deck · Glass pantry',11.68,123.05,1.43,-.23,'d'],
+ ['PLATES','D Deck · Port pantry return',-9.51,112,-2.36,-.23,'d'],
+ ['SERVE','D Deck · Starboard pantry return',9.51,116.25,1.06,-.22,'d'],
  ['WATCHPORT','D Deck · Port watch quarters',-2.74,-16.26,-.26,-.24,'U'],
  ['WATCHSTBD','D Deck · Starboard watch quarters',2.36,-18.45,.34,-.26,'U'],
  ['WASHPORT','D Deck · Port crew washroom',-6.63,-10.98,-2.72,-.31,'U'],
@@ -427,6 +433,10 @@ export function zone(x,y,level='W'){
  if(level==='EP')return 'Engine gallery · inspection platform'
  if(level==='d'&&s>=q.passenger.dining[1]){
    const [a,b,c,d]=q.galley.bands
+   if(ax>q.galley.width&&s<b){
+     const room=nav.pantryRooms.find(([hand,,,u,v])=>hand*x>10.62&&s>=u&&s<=v)
+     return 'D Deck · '+(room?.[2]??(x<0?'Port':'Starboard')+' pantry return')
+   }
    if(x>q.galley.width)return 'D Deck · starboard scullery'
    if(s>=d)return x<q.galley.lobby[0]?'D Deck · pantry return':'D Deck · second-class pantry'
    if(s>=c)return 'D Deck · pantry passage'
@@ -814,6 +824,8 @@ export function guidance(pos){
  if(label.includes('second-class dining'))return 'Centre aisle aft to the after staircase · forward around the lift'
  if((pos.level==='B'||pos.level==='d')&&Math.abs(pos.x-nav.spiral.x+nav.spiral.path)<.87&&Math.abs(s-nav.spiral.s)<2.9)
    return pos.level==='B'?'Walk forward into the spiral to descend to D':'Walk aft into the spiral to reach the B Deck restaurant pantry'
+ if(pos.level==='d'&&a>8.4&&s>=107.436&&s<124.51)
+   return 'Inboard to the first-class pantry · cross beside either end of the forward dresser'
  if(label.includes('shared galley'))return 'Port passage aft to second class · both forward doors lead to the first-class pantry'
  if(label.includes('first-class pantry'))return 'Forward to the saloon · aft to the galley · service stair on port side of casing'
  if(label.includes('scullery'))return 'Port door to the shared galley'

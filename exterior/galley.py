@@ -1,5 +1,6 @@
 """D Deck service spaces. Stations and uncertainties in docs/sprint24.md."""
 from service_stair import limits
+import pantry47
 
 def rooms(q,nav,area,box):
     g=q.galley
@@ -45,9 +46,10 @@ def rooms(q,nav,area,box):
     slab(b,c,-w,w)
     slab(c,d,-w,g['turbine'])
     slab(d,end,-w,R)
-    block(-w-.05,-w+.05,front,end)
+    pantry47.rooms(q,nav,slab,block)
+    block(-w-.05,-w+.05,b,end)
     t,H=g['washEnd'],g['washSide']
-    block(w-.05,w+.05,front,130)
+    block(w-.05,w+.05,b,130)
     block(w-.05,w+.05,t,c)
     slab(130,t,w,H)
     door(w,130,t,g['wash'],1.24,'Galley wash-up',True)
@@ -72,10 +74,10 @@ def fit(q,nav,batches,deck):
     from dining_profile import height
     from skin import zone
     g=q.galley
-    def part(name,x,s,w=0,l=0):
+    def part(name,x,s,w=0,l=0,axis=(1,0)):
         h=deck(x,s,'d')+height(vars(q),s)-q.levels['d']
         if w:nav['obstacles'].append(['d',s-l/2,s+l/2,x-w/2,x+w/2])
-        return Parts(batches,'Galley.'+name,zone(s),(x,s,h))
+        return Parts(batches,'Galley.'+name,zone(s),(x,s,h),axis)
     def table(x,s,w,l,kind):
         p=part(kind,x,s,w,l)
         for i in [-1,1]:
@@ -85,6 +87,7 @@ def fit(q,nav,batches,deck):
         p.box('deck',0,0,.17,w-.076,l-.08,.048,True)
         p.box('chalk',0,0,.84,w,l,.064,True)
         return p
+    pantry47.fit(nav,part,table)
     # Comparative total frontage, divided over four working faces.
     length=g['frontageFt']*.3048/4
     for sign,x in [(-1,-2.23),(1,2.23)]:

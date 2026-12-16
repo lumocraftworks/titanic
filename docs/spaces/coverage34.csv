@@ -279,9 +279,9 @@ D018,D,No. 2 uptake and fans,void,,,
 D019,D,First-class dining entrance · port,sampled,d,-5,73.534
 D020,D,First-class dining entrance · starboard,sampled,d,5,73.534
 D021,D,First-class dining saloon,sampled,d,-5,80.334
-D022,D,"Silver, china and plate stores",unconfirmed,,,
+D022,D,Port pantry return,sampled,d,-8.649,109.0
 D023,D,First-class pantry and serving room · port,sampled,d,-4.48,107.646
-D024,D,Wine and glass pantries,unconfirmed,,,
+D024,D,Starboard pantry return,sampled,d,8.649,109.0
 D025,D,Port washing and pantry,sampled,d,-4.48,115.205
 D026,D,Service stair and engine hatch,sampled,d,1.329,115.834
 D027,D,Starboard washing and pantry,sampled,d,4.48,115.205
@@ -944,3 +944,9 @@ C371,C,Lamp trimmer and storekeeper,sampled,L,4.546,-17.26
 C372,C,Crew passage around No. 1,sampled,L,-2.15,-16.38
 D071,D,Crew landing and spiral heads,sampled,U,-5.1,-10.89
 D072,D,No. 1 hatch trunk,void,,,
+D073,D,Wine steward,sampled,d,-10.796,109
+D074,D,First-class saloon bar,sampled,d,10.796,109
+D075,D,Salad pantry,sampled,d,-10.796,123.55
+D076,D,Glass pantry,sampled,d,10.796,123.05
+D077,D,Port pantry return aft,sampled,d,-8.649,116.25
+D078,D,Starboard pantry return aft,sampled,d,8.649,116.25

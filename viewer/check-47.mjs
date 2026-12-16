@@ -43,15 +43,18 @@ for(const [i,[x,s,w,l]] of nav.watchRacks.entries()){
  for(const [u,v,b,h] of nav.watchRacks.slice(i+1))
    assert(Math.abs(x-u)>=(w+b)/2||Math.abs(s-v)>=(l+h)/2)
 }
-for(const path of nav.watchWalks)for(const reverse of [false,true])for(const speed of [1,3,6]){
- const steps=reverse?[...path].reverse():path.slice()
- const [x,s,level]=steps.shift(),pos={x,y:-s,level}
- for(let i=0;steps.length&&i<5000;i++){
-   const result=stepRoute(pos,steps,i%2?.016:.08,speed)
-   assert(!result.blocked,JSON.stringify({pos,speed,next:steps[0]}))
+function checkWalks(paths){
+ for(const path of paths)for(const reverse of [false,true])for(const speed of [1,3,6]){
+  const steps=reverse?[...path].reverse():path.slice()
+  const [x,s,level]=steps.shift(),pos={x,y:-s,level}
+  for(let i=0;steps.length&&i<5000;i++){
+    const result=stepRoute(pos,steps,i%2?.016:.08,speed)
+    assert(!result.blocked,JSON.stringify({pos,speed,next:steps[0]}))
+  }
+  assert.equal(steps.length,0)
  }
- assert.equal(steps.length,0)
 }
+checkWalks(nav.watchWalks)
 // Check access to each rack beyond the main walking traces. Sample 5 cm
 // orthogonal neighbours with doors open and the viewer's actual body radius.
 for(const hand of [-1,1]){
@@ -87,3 +90,40 @@ for(const path of nav.watchWalks){
  }),'Missing well route to '+[x,s,k])
 }
 console.log('Both watches and washrooms connected to the forward well')
+
+useDoorCollision(sys.blocks)
+const pantries=sys.leaves.filter(d=>d.family==='PantryLeaf')
+assert.equal(pantries.length,4)
+for(const d of pantries){
+ assert(!clear(d.x,-d.s,'d'))
+ const gate=atlas.links.find(g=>g.name===d.label&&g.points[0][3]==='d')
+ assert.equal(gate?.spaces.length,2,d.label)
+ for(const j of [-1,1]){
+   const eye={x:d.x-j*.42,y:d.z+1.55,z:d.s}
+   assert.equal(sys.target(eye,{x:j,z:0},'d')?.label,d.label)
+ }
+ sys.set(d,true)
+}
+sys.advance(1)
+for(const key of ['WINE','SALADS','GLASS','SALOONBAR','PLATES','SERVE']){
+ const [name,x,y,,,k]=views[shortcuts.indexOf(key)]
+ assert(clear(x,y,k),name)
+ assert.equal(zone(x,y,k),name)
+}
+checkWalks(nav.pantryWalks)
+for(const sign of [-1,1]){
+ assert(!clear(sign*11.2,-107.436,'d'))
+ assert(!clear(sign*11.2,-124.51,'d'))
+}
+useDoorCollision(null)
+console.log('Both pantry returns, six views, four doors and 72 directed walks passed')
+const saloon=graph.findIndex(([x,s,k])=>k==='d'&&Math.hypot(x/10-4.48,s/10-105)<.5)
+assert(saloon>=0)
+const service=new Set([saloon])
+for(const i of service)for(const j of graph[i].slice(4))service.add(j)
+for(const [side,,name,,,s] of nav.pantryRooms){
+ assert([...service].some(i=>{
+   const [x,v,k]=graph[i]
+   return k==='d'&&side*x>113&&Math.abs(v/10-s)<.15
+ }),name+' disconnected from saloon')
+}

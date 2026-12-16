@@ -21,7 +21,11 @@ for line in json.loads((root/'output/paths34.json').read_text()):
         prev=key
 # Preserve junctions, deck changes and bends. Keep points at most a metre
 # apart along straight stretches to locate rooms and viewer positions.
+# Keep the common starting point for the two watch routes even though
+# the landing is a straight line between the port and starboard spirals.
+landing=json.loads((root/'exterior/controls.json').read_text())['crew37']['landing']
 for p in list(graph):
+    if p==(0,round(landing*10),'U'):continue
     if len(graph[p])!=2:continue
     a,b=graph[p]
     if p[2]!=a[2] or p[2]!=b[2]:continue

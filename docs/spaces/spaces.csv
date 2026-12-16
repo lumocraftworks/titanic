@@ -279,12 +279,12 @@ D018,D,No. 2 uptake and fans,V,65.15,80.15,-3.05,3.05,-5.9436,plan envelope,
 D019,D,First-class dining entrance · port,P,73.2984,80.15,-14,-3.05,-5.9436,plan envelope,X352 X817
 D020,D,First-class dining entrance · starboard,P,73.2984,80.15,3.05,14,-5.9436,plan envelope,X355 X818
 D021,D,First-class dining saloon,P,80.15,98.75,-14,14,-5.9436,plan envelope,X817 X818 X909 X910
-D022,D,"Silver, china and plate stores",S,107.436,115,-14,-8.4,-5.9436,estimate,X1057
-D023,D,First-class pantry and serving room · port,S,107.436,115,-8.4,-3.05,-5.9436,estimate,X190 X387 X911
-D024,D,Wine and glass pantries,S,107.436,115,8.4,14,-5.9436,estimate,X1058
-D025,D,Port washing and pantry,S,115,124.51,-14,-2.4454,-5.9436,estimate,X390 X392 X911 X1059
+D022,D,Port pantry return,S,107.436,115,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1057 X1485 X1490
+D023,D,First-class pantry and serving room · port,S,107.436,115,-8.4,-3.05,-5.9436,estimate,X190 X387 X911 X1057
+D024,D,Starboard pantry return,S,107.436,115,8.4,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1058 X1486 X1492
+D025,D,Port washing and pantry,S,115,124.51,-8.4,-2.4454,-5.9436,inquiry · comparative D plan · fit inferred,X390 X392 X911 X1489
 D026,D,Service stair and engine hatch,R,115,124.51,-2.4454,2.4454,-5.9436,plan envelope,X088 X089 X390
-D027,D,Starboard washing and pantry,S,115,124.51,2.4454,14,-5.9436,estimate,X393 X912 X1060
+D027,D,Starboard washing and pantry,S,115,124.51,2.4454,8.4,-5.9436,inquiry · comparative D plan · fit inferred,X393 X912 X1491
 D028,D,Confectionery and bake ovens,S,124.51,130,-14,-8.4,-5.9436,estimate,X1059
 D029,D,First and second-class galley,S,124.51,130,-8.4,8.4,-5.9436,estimate,X183 X184 X392 X393 X913
 D030,D,Vegetable kitchen,S,124.51,130,8.4,14,-5.9436,estimate,X1060
@@ -318,10 +318,10 @@ D057,D,Third-class after stair hall,R,201.24,209.32,-4.4,4.4,-5.9436,plan envelo
 D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X202 X203 X1066 X1235
 D059,D,Afterpeak stores,H,217,222,-14,14,-5.9436,plan envelope,X1066
 D060,D,Second-class pantry,S,147,151.6,-4.88,3.88,-5.9436,estimate,X389 X397
-D061,D,First-class dining saloon aft · port,P,98.75,107.436,-14,-3.05,-5.9436,plan envelope,X387 X909 X1057
-D062,D,First-class dining saloon aft · starboard,P,98.75,107.436,3.05,14,-5.9436,plan envelope,X388 X910 X1058
+D061,D,First-class dining saloon aft · port,P,98.75,107.436,-14,-3.05,-5.9436,plan envelope,X387 X909
+D062,D,First-class dining saloon aft · starboard,P,98.75,107.436,3.05,14,-5.9436,plan envelope,X388 X910
 D063,D,No. 3 uptake and fans,V,98.75,115,-3.05,3.05,-5.9436,plan envelope,
-D064,D,First-class pantry and serving room · starboard,S,107.436,115,3.05,8.4,-5.9436,estimate,X388 X912
+D064,D,First-class pantry and serving room · starboard,S,107.436,115,3.05,8.4,-5.9436,estimate,X388 X912 X1058
 E001,E,Forepeak stores,H,-36,-22.6292,-14,14,-8.6868,plan envelope,X207 X208
 E002,E,Trimmers’ watch · forward,C,-22.6292,-16.35,-14,14,-8.6868,estimate,X1067
 E003,E,Trimmers’ watch · port,C,-16.35,-8.9132,-14,0,-8.6868,estimate,X121 X237 X238 X1067
@@ -944,3 +944,9 @@ C371,C,Lamp trimmer and storekeeper,C,-18.55,-15.65,4.315,8.33,-2.7432,14b · cr
 C372,C,Crew passage around No. 1,R,-18.55,-15.65,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1468 X1473 X1480
 D071,D,Crew landing and spiral heads,R,-11.72,-9,-5.94,5.94,-5.4864,inquiry · comparative D plan · fit inferred,X237 X250 X1478 X1479 X1483 X1484
 D072,D,No. 1 hatch trunk,V,-15.65,-11.72,-2.32,2.32,-5.4864,inquiry · comparative D plan · fit inferred,X121
+D073,D,Wine steward,S,107.436,110.65,-13.34,-10.62,-5.9436,inquiry · comparative D plan · fit inferred,X1485
+D074,D,First-class saloon bar,S,107.436,112.74,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1486
+D075,D,Salad pantry,S,122.67,124.51,-13.34,-10.62,-5.9436,inquiry · comparative D plan · fit inferred,X1487
+D076,D,Glass pantry,S,121.63,124.51,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488
+D077,D,Port pantry return aft,S,115,124.51,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1059 X1487 X1489 X1490
+D078,D,Starboard pantry return aft,S,115,124.51,8.4,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1060 X1488 X1491 X1492

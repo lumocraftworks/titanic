@@ -415,7 +415,7 @@ for k,x,s,name,src,dst in nav['endDoors']:
     links.append(dict(kind='door',name=name,width=.9,grade='model · machinery access inferred',
                       points=[['C',s,x,k]],spaces=[f'C{src:03}',f'C{dst:03}']))
 # Refit after allocating legacy IDs. No passage to the third-class promenade.
-def watch_space(number,name,kind,a,b,l,r):
+def fitted_d_space(number,name,kind,a,b,l,r):
     add('D',a,b,l,r,kind,name)
     ident=f'D{number:03}'
     room=spaces[-1]
@@ -425,13 +425,13 @@ def watch_space(number,name,kind,a,b,l,r):
         spaces[spaces.index(byid[ident])]=room
     byid[ident]=room
 
-watch_space(1,'Forepeak store','H',-36,-26.8,-14,14)
+fitted_d_space(1,'Forepeak store','H',-36,-26.8,-14,14)
 for i,hand in enumerate((-1,1)):
     side=('port','starboard')[i]
-    watch_space(2+i,'Firemen’s watch quarters · '+side,'C',-26.8,-11.72,*sorted((0,hand*7.99)))
-    watch_space(4+i,'Crew washroom · '+side,'S',-11.72,-6.46,*sorted((hand*5.94,hand*7.99)))
-watch_space(71,'Crew landing and spiral heads','R',-11.72,-9,-5.94,5.94)
-watch_space(72,'No. 1 hatch trunk','V',-15.65,-11.72,-2.32,2.32)
+    fitted_d_space(2+i,'Firemen’s watch quarters · '+side,'C',-26.8,-11.72,*sorted((0,hand*7.99)))
+    fitted_d_space(4+i,'Crew washroom · '+side,'S',-11.72,-6.46,*sorted((hand*5.94,hand*7.99)))
+fitted_d_space(71,'Crew landing and spiral heads','R',-11.72,-9,-5.94,5.94)
+fitted_d_space(72,'No. 1 hatch trunk','V',-15.65,-11.72,-2.32,2.32)
 for number in (121,237,250):
     link=links[number-1]
     assert any(t in link['spaces'] for t in ('D002','D003'))
@@ -442,6 +442,37 @@ for old,src,dst,name,x,s in nav['watchDoors']:
                 points=[['D',s,x,'U']],spaces=[f'D{src:03}',f'D{dst:03}'])
     if old:links[old-1]=gate47
     else:links.append(gate47)
+# The comparative plate shows the pantry circulating behind both dressers.
+from pantry47 import DIV,OUT
+front=q['passenger']['dining'][1]
+mid,end=q['galley']['bands'][:2]
+w=q['galley']['width']
+def pantry_link(x,s,width,name,src,dst,old=0):
+    gate=dict(name=name,kind='door' if width<1 else 'open edge',width=width,
+              grade='model · comparative pantry fit inferred',points=[['D',s,x,'d']],
+              spaces=[f'D{src:03}',f'D{dst:03}'])
+    if old:links[old-1]=gate
+    else:links.append(gate)
+for hand,num,name,a,b,s in nav['pantryRooms']:
+    fitted_d_space(num,name,'S',a,b,*sorted((hand*DIV,hand*OUT)))
+    src=(22 if hand<0 else 24) if s<mid else (77 if hand<0 else 78)
+    pantry_link(hand*DIV,s,.92,name,src,num)
+for i,hand in enumerate((-1,1)):
+    side=('Port','Starboard')[i]
+    wing=22+2*i
+    aft=77+i
+    for num,a,b in [(wing,front,mid),(aft,mid,end)]:
+        fitted_d_space(num,side+' pantry return'+(' aft' if num==aft else ''),'S',a,b,*sorted((hand*w,hand*OUT)))
+    inner=25+2*i
+    room=byid[f'D{inner:03}']
+    fitted_d_space(inner,room['name'],'S',mid,end,*sorted((hand*2.4454,hand*w)))
+    for x,s in nav['pantryEdges']:
+        if x*hand<0:continue
+        if s<mid:pantry_link(x,s,1.36,side+' forward pantry opening',(23,64)[i],wing,1057+i)
+        else:pantry_link(x,s,1.36,side+' after pantry opening',inner,aft)
+    pantry_link(hand*9.51,mid,1.35,side+' outer serving aisle',wing,aft)
+    links[1058+i]['spaces']=[f'D{aft:03}' if t==room['id'] else t for t in links[1058+i]['spaces']]
+    links[1058+i].update(kind='proposed',grade='inferred · closed at galley boundary')
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -279,12 +279,12 @@ D018,D,No. 2 uptake and fans,plan envelope,15.0,6.1,,,,,uptake boundary,SB76 S25
 D019,D,First-class dining entrance · port,plan envelope,6.8516,10.95,X352,,,X817,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
 D020,D,First-class dining entrance · starboard,plan envelope,6.8516,10.95,X355,,,X818,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
 D021,D,First-class dining saloon,plan envelope,18.6,28,X909 X910,,,X817 X818,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
-D022,D,"Silver, china and plate stores",estimate,7.564,5.6,,,,X1057,unreviewed,S18,,,,individual boundaries and access,,
-D023,D,First-class pantry and serving room · port,estimate,7.564,5.35,X387 X911,,,X190,unreviewed,S18,,,,individual boundaries and access,,
-D024,D,Wine and glass pantries,estimate,7.564,5.6,,,,X1058,unreviewed,S18,,,,individual boundaries and access,,
-D025,D,Port washing and pantry,estimate,9.51,11.5546,X390 X392 X911,,,X1059,unreviewed,S18,,,,individual boundaries and access,,
+D022,D,Port pantry return,inquiry · comparative D plan · fit inferred,7.564,4.94,X1057 X1485 X1490,,,,unreviewed,S18,,,,individual boundaries and access,,
+D023,D,First-class pantry and serving room · port,estimate,7.564,5.35,X387 X911 X1057,,,X190,unreviewed,S18,,,,individual boundaries and access,,
+D024,D,Starboard pantry return,inquiry · comparative D plan · fit inferred,7.564,4.94,X1058 X1486 X1492,,,,unreviewed,S18,,,,individual boundaries and access,,
+D025,D,Port washing and pantry,inquiry · comparative D plan · fit inferred,9.51,5.9546,X390 X392 X911 X1489,,,,unreviewed,S18,,,,individual boundaries and access,,
 D026,D,Service stair and engine hatch,plan envelope,9.51,4.8908,X088 X089 X390,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
-D027,D,Starboard washing and pantry,estimate,9.51,11.5546,X393 X912,,,X1060,unreviewed,S18,,,,individual boundaries and access,,
+D027,D,Starboard washing and pantry,inquiry · comparative D plan · fit inferred,9.51,5.9546,X393 X912 X1491,,,,unreviewed,S18,,,,individual boundaries and access,,
 D028,D,Confectionery and bake ovens,estimate,5.49,5.6,,,,X1059,unreviewed,S18,,,,individual boundaries and access,,
 D029,D,First and second-class galley,estimate,5.49,16.8,X392 X393 X913,,,X183 X184,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
 D030,D,Vegetable kitchen,estimate,5.49,5.6,,,,X1060,unreviewed,S18,,,,individual boundaries and access,,
@@ -318,10 +318,10 @@ D057,D,Third-class after stair hall,plan envelope,8.08,8.8,X005 X006 X007 X008 X
 D058,D,Third-class after lavatories,estimate,7.68,28,,,,X202 X203 X1066 X1235,unreviewed,S18,,,,individual boundaries and access,,
 D059,D,Afterpeak stores,plan envelope,5,28,,,,X1066,unreviewed,S18,,,,individual boundaries and access,,
 D060,D,Second-class pantry,estimate,4.6,8.76,X389 X397,,,,unreviewed,S18,,,,individual boundaries and access,,
-D061,D,First-class dining saloon aft · port,plan envelope,8.686,10.95,X387 X909,,,X1057,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
-D062,D,First-class dining saloon aft · starboard,plan envelope,8.686,10.95,X388 X910,,,X1058,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D061,D,First-class dining saloon aft · port,plan envelope,8.686,10.95,X387 X909,,,,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D062,D,First-class dining saloon aft · starboard,plan envelope,8.686,10.95,X388 X910,,,,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
 D063,D,No. 3 uptake and fans,plan envelope,16.25,6.1,,,,,uptake boundary,SB76 S25,,6.10 m assumed breadth,,fan partitions and aft continuation,2026-12-15,
-D064,D,First-class pantry and serving room · starboard,estimate,7.564,5.35,X388 X912,,,,unreviewed,S18,,,,individual boundaries and access,,
+D064,D,First-class pantry and serving room · starboard,estimate,7.564,5.35,X388 X912 X1058,,,,unreviewed,S18,,,,individual boundaries and access,,
 E001,E,Forepeak stores,plan envelope,13.3708,28,,,,X207 X208,unreviewed,S18,,,,individual boundaries and access,,
 E002,E,Trimmers’ watch · forward,estimate,6.2792,28,,,,X1067,unreviewed,S18,,,,individual boundaries and access,,
 E003,E,Trimmers’ watch · port,estimate,7.4368,14,X237 X238,,,X121 X1067,unreviewed,S18,,,,individual boundaries and access,,
@@ -944,3 +944,9 @@ C371,C,Lamp trimmer and storekeeper,14b · crew arrangement inferred,2.9,4.015,X
 C372,C,Crew passage around No. 1,14b · crew arrangement inferred,2.9,4.64,X1468 X1473 X1480,,,,unreviewed,S18,,,,individual boundaries and access,,
 D071,D,Crew landing and spiral heads,inquiry · comparative D plan · fit inferred,2.72,11.88,X237 X250 X1478 X1479 X1483 X1484,,,,unreviewed,S18,,,,individual boundaries and access,,
 D072,D,No. 1 hatch trunk,inquiry · comparative D plan · fit inferred,3.93,4.64,,,,X121,unreviewed,S18,,,,individual boundaries and access,,
+D073,D,Wine steward,inquiry · comparative D plan · fit inferred,3.214,2.72,X1485,,,,unreviewed,S18,,,,individual boundaries and access,,
+D074,D,First-class saloon bar,inquiry · comparative D plan · fit inferred,5.304,2.72,X1486,,,,unreviewed,S18,,,,individual boundaries and access,,
+D075,D,Salad pantry,inquiry · comparative D plan · fit inferred,1.84,2.72,X1487,,,,unreviewed,S18,,,,individual boundaries and access,,
+D076,D,Glass pantry,inquiry · comparative D plan · fit inferred,2.88,2.72,X1488,,,,unreviewed,S18,,,,individual boundaries and access,,
+D077,D,Port pantry return aft,inquiry · comparative D plan · fit inferred,9.51,4.94,X1487 X1489 X1490,,,X1059,unreviewed,S18,,,,individual boundaries and access,,
+D078,D,Starboard pantry return aft,inquiry · comparative D plan · fit inferred,9.51,4.94,X1488 X1491 X1492,,,X1060,unreviewed,S18,,,,individual boundaries and access,,
