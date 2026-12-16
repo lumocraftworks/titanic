@@ -70,6 +70,10 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #observation article{border-top:1px solid #ffffff40;padding:12px 0;overflow-wrap:anywhere}
 #observation article button{display:inline-block;width:auto;padding:9px}
 #observation small,#locationLabel{color:#bddbe8}
+.noteActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;overflow-wrap:anywhere}
+#observation .noteActions button{width:auto;margin:0;padding:9px 12px}
+#observation #saveComment{background:#ffe1aa;color:#172736;font-weight:bold}
+#observation #clearNotes{color:#ffbbb4;background:transparent}
 #observation input{max-width:100%}
 #saved{position:fixed;top:27%;left:50%;transform:translateX(-50%);background:#102633;padding:12px;border-radius:10px;width:max-content;max-width:90vw}
 @media(max-width:1060px){#heading{display:none}}
@@ -149,15 +153,16 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <p id="locationLabel"></p>
 <form><label for="observationText">What looks off?</label>
 <textarea id="observationText" maxlength="2000" required rows="3" placeholder="Describe what you see and where…"></textarea>
-<button id="saveComment">Save &amp; copy ↵</button>
-<small>Shift + Enter adds a line. Notes stay in this browser until you share them.</small>
-<details><summary>Include a ship image</summary>
-<button id="downloadComment">Download note with image</button><button hidden id="sendNote"></button></details></form>
+<div class="noteActions"><button type="button" id="attach">Add attachment</button>
+<input hidden id="evidence" type="file" accept="application/pdf,image/jpeg,image/png,image/gif,image/webp">
+<button hidden type="button" id="removeEvidence">Remove</button><span id="fileInfo"></span></div>
+<button id="saveComment">Save &amp; Copy</button>
+<small>Enter saves this note and copies it. Shift + Enter adds a line. Optional PDF or image up to 2 MB travels with the JSON.</small></form>
 <p id="receipt" role="status"></p><textarea id="manualCopy" aria-label="Copy manually" readonly hidden></textarea>
 <details id="book"><summary id="count">Notebook</summary>
-<button id="copyAll">Copy open notes</button><button id="exportNotes">Export all as JSON</button>
+<button id="copyAll">Copy all notes</button><button id="exportNotes">Export all as JSON</button>
 <label>Import JSON <input id="importNotes" type="file" accept=".json"></label>
-<div id="notes"></div></details></dialog>
+<button id="clearNotes">Delete all saved notes</button><div id="notes"></div></details></dialog>
 <dialog id="picker" aria-labelledby="pickerTitle">
 <button class="close" aria-label="Close">×</button>
 <small>RMS Titanic &nbsp; / &nbsp; April 1912</small><h2 id="pickerTitle">Find a viewpoint</h2>

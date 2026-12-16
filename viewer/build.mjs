@@ -14,13 +14,6 @@ for(const name of assets){
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
  if(!staticSite)bundled[name]=data.toString('base64')
 }
-// Only the site operator can choose the destination of a captured view.
-const feedback=process.env.TITANIC_COMMENT_URL||'/comments'
-if(feedback!=='/comments'){
- const u=new URL(feedback)
- if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/comments'||u.search||u.hash)
-   throw Error('Expected an HTTPS origin with /comments')
-}
 const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 const rooms=atlas.spaces.filter(r=>r.kind!=='V').map(({id,deck,name,box})=>[id,deck,name,...box])
 const nav=JSON.parse(read('dist/form/routes.json'))
@@ -36,7 +29,7 @@ for(const [name,...box] of [...nav.forwardCabins,...nav.midRooms]){
 }
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
-const result=await build({define:{__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision),__COMMENT_URL__:JSON.stringify(feedback)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
+const result=await build({define:{__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
 const template=read('viewer/index.html')
 const page=(staticSite?template.replace('<html lang="en">','<html lang="en" data-static>'):template)
  .replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'

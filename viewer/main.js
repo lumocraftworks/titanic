@@ -464,14 +464,6 @@ async function init(){
    dry(!n.sea);people.visible=!!n.figures;figures()
    yaw=n.yaw;pitch=n.pitch
    return true
- },()=>{
-   const cam=activeCamera()
-   lights.render(cam,compact)
-   const thumb=document.createElement('canvas')
-   const ratio=Math.min(1,960/Math.max(canvas.width,canvas.height))
-   thumb.width=Math.round(canvas.width*ratio);thumb.height=Math.round(canvas.height*ratio)
-   thumb.getContext('2d').drawImage(canvas,0,0,thumb.width,thumb.height)
-   return thumb.toDataURL('image/jpeg',.78)
  })
  window.onkeyup=e=>keys.delete(e.code)
  window.onkeydown=e=>{
