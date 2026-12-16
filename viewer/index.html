@@ -134,6 +134,10 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 #tour button{white-space:nowrap}
 #tour button:first-of-type{background:#ffdfac;color:#102c40}
 @media(max-width:570px){#walks button,#tour button{font-size:12px;padding:8px}#tour{font-size:12px}}
+#basis{margin-top:5px;padding:4px 9px;font-size:12px;line-height:1.25;color:#ffe0aa;min-height:28px;max-width:100%}
+#sources p{line-height:1.45;margin:4px 0 15px}
+#sources strong{color:#ffdfac}
+#sources a{display:block;color:#bde8ff;margin-top:10px}
 </style>
 <body>
 <div class="hud">
@@ -144,13 +148,14 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
 <button id="followEscape" hidden>Walk to escape stair</button>
 <button id="climb" hidden>Climb</button>
-<footer><div><div id="zone">Forecastle</div><small id="pose"></small></div>
+<footer><div><div id="zone">Forecastle</div><small id="pose"></small><button id="basis" aria-haspopup="dialog" hidden></button></div>
 <button class="right" id="speed" title="Cycle walking speed · 1×, 3×, 6×">Speed 6×</button>
 <button id="stand">Stand up</button></footer>
 <div id="tour" hidden><div><b id="tripName"></b><div id="stage"></div></div><button id="pauseWalk">Pause</button><button id="stopWalk">Stop</button></div>
 <div class="hint" id="tip" hidden></div><div class="hint" id="hint"><kbd>Click</kbd> Look around<i>·</i><kbd>W A S D</kbd> Walk<i>·</i><kbd>Space</kbd> Stand</div>
 </div>
 <div id="saved" role="status" hidden></div>
+<dialog id="evidencePanel" aria-label="Historical evidence"><button class="close" aria-label="Close">×</button><div id="sources"></div></dialog>
 <dialog id="observation" aria-labelledby="noteTitle"><button class="close" aria-label="Close">×</button>
 <h2 id="noteTitle">Comment on this view</h2>
 <p id="locationLabel"></p>

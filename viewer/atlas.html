@@ -29,7 +29,7 @@ body.searching #item{display:none}body.searching #list{max-height:58vh}}
 <svg id="plan"  aria-label="Deck reservations in metres"></svg>
 <footer id="key"><span>Selected</span></footer>
 <p id="gapkey" hidden>Rust marks missing walks, separate routes and unconfirmed landing overlaps. Grey areas include partial walks and voids. Yellow marks the selection.</p>
-<p><small>Planning envelopes only. On B, E, F and G, thin outlines show inferred rooms and teal squares mark their doors. Blue markers come from the model. <strong>Orange markers are estimates.</strong> Dashed outlines project hatch clearances. A nearby route does not prove a crossing. Access includes closed doors, trunks and proposed connections. Selecting a room magnifies its surroundings.</small></p>
+<p><small>Planning envelopes only. On B, E, F and G, thin outlines show estimated room boundaries and teal squares mark their doors. Blue markers come from the model. <strong>Orange markers are estimates.</strong> Dashed outlines project hatch clearances. A nearby route does not prove a crossing. Access includes closed doors, trunks and proposed connections. Selecting a room magnifies its surroundings.</small></p>
 <article><section><b id="count"></b><div id="list"></div></section><section id="item"></section></article>
 </main>
 <script>
@@ -134,11 +134,13 @@ function show(id,gate='',focus=true){
  const start=walk?'<p><a href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+walk[2]+'" target="_blank" rel="noopener">Walk from a nearby viewpoint ↗</a></p>':''
  $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2>'+badge+start+'<p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
  (overlaps.length?'<p><strong>Hatch clearance</strong> · '+overlaps.map(v=>v.id+' '+v.name).join(', ')+'<br>Keep the outlined area clear pending review of the lower trunk.</p>':'')+
- (current.fits.length?'<details><summary>Inferred rooms centred here ('+current.fits.length+')</summary>'+current.fits.map(v=>'<p><strong>'+(v.deck==='B'?'<a target="_blank" rel="noopener" href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+v.id+'">'+v.id+' ↗</a>':v.id)+'</strong> · '+v.name+'<br><small>Door at station '+fmt(v.door[0])+' m, x '+fmt(v.door[1])+' m</small></p>').join('')+'</details>':'')+
+ (current.fits.length?'<details><summary>Estimated room layouts centred here ('+current.fits.length+')</summary>'+current.fits.map(v=>'<p><strong>'+(v.deck==='B'?'<a target="_blank" rel="noopener" href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+v.id+'">'+v.id+' ↗</a>':v.id)+'</strong> · '+v.name+'<br><small>Door at station '+fmt(v.door[0])+' m, x '+fmt(v.door[1])+' m</small></p>').join('')+'</details>':'')+
  '<b>Access records ('+current.access.length+')</b>'+
  current.access.map(i=>{
    const v=gates.get(i)
    return '<details id="'+i+'" '+(gate===i?'open':'')+'><summary>'+i+' · '+v.kind+' · '+(model(v)?v.grade:'<strong>'+v.grade+'</strong>')+'</summary>'+v.name+(v.width?' · '+fmt(v.width)+' m wide':' · width unknown')+'<br><small>'+v.points.map(([deck,s,x],j)=>deck+' ('+fmt(s)+', '+fmt(x)+') · '+(v.near[j]?'Route within 35 cm':'No route sample within 35 cm')).join(' → ')+'</small>'+
+   (v.opening?'<p>'+(v.opening.assemblies?'Linked moving panels · '+v.opening.assemblies:'No moving panel linked. Check for an open passage or a missing record.')+
+    '<br><small>'+v.opening.review+(v.opening.opposite?' · compare '+v.opening.opposite:'')+'. Model comparison only.</small></p>':'')+
    v.spaces.filter(j=>j!==id).map(j=>'<button data-room="'+j+'" data-gate="'+i+'">↗ '+j+' · '+rooms.get(j).name+'</button>').join('')+'</details>'
  }).join('')
  draw()

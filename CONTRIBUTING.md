@@ -69,3 +69,9 @@ If a check fails, use the reported file or region to find the expensive geometry
 5. Ask reviewers to check the evidence, fit with neighboring sections, close-up appearance, and browser behavior. Where a change affects a doorway, stair, or section boundary, walk through it in the viewer and include the result.
 
 Original contributions are submitted under the [MIT license](LICENSE). Link archival scans when redistribution terms are uncertain. Keep working copies in `research-local/`, which Git ignores.
+
+## Room and doorway evidence
+
+Record room use, boundaries, connections, opening type, glazing, hinge side and furnishings as separate claims. Cite the vessel, date, drawing or photograph identifier, URL and the specific place to examine. Mark estimates explicitly. Preserve differences between decks and sides unless the sources establish repetition. See [Study 53](docs/sprint53.md) for the review method and examples.
+
+When changing openings, check both faces and both approaches with the door open and closed. Regenerate the assembly schedule with `node viewer/door-audit.mjs --write` and the comparison register with `python3 plan/openings53.py --write`. Review the diff and run `node viewer/check-53.mjs`. A missing register link is a research question. Do not add a duplicate door solely to satisfy symmetry.

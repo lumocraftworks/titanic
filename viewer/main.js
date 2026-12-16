@@ -1,4 +1,5 @@
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
+import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
 import {sectionViewer} from './section52.js'
 import {destinations} from './destinations.js'
@@ -141,6 +142,10 @@ async function init(){
  }
  $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
  canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),targetX?1.4:3,520);e.preventDefault()}}
+ let previousPlace,previousDoor,record
+ const basis=$('basis')
+ basis.title='Review evidence (Shift + R)'
+ basis.onclick=()=>{if(record)showEvidence(record)}
  const dialog=()=>document.querySelector('dialog[open]')
  function pose(up){
    standing=up
@@ -370,7 +375,8 @@ async function init(){
  const linkKeys=['BracketLeft','BracketRight','Comma','Period','Semicolon','Quote']
  views.forEach(([name],i)=>{
    const button=document.createElement('button')
-   button.innerHTML='<kbd>'+shortcuts[i].replace(/^K$/,'⇧K').replace(/^S([1-9])$/,(_,n)=>'⇧'+'ZXCVBNMAS'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+name
+   const displayName=name.replace(/ · inferred$/,()=> ' · '+evidence(name).summary)
+   button.innerHTML='<kbd>'+shortcuts[i].replace(/^K$/,'⇧K').replace(/^S([1-9])$/,(_,n)=>'⇧'+'ZXCVBNMAS'[n-1]).replace(/^E([1-6])$/,(_,n)=>'⇧'+"[],.;'"[n-1]).replace(/^B([12])$/,'⇧$1').replace(/^G([1-8])$/,(_,n)=>'⇧'+((+n+2)%10))+'</kbd>'+displayName
    button.onclick=()=>jump(i)
    $('list').append(button)
  })
@@ -494,6 +500,7 @@ async function init(){
    if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()
    if(e.code==='Escape')stopWalk()
    if(e.repeat)return
+   if(e.code==='KeyR'&&e.shiftKey&&record){e.preventDefault();basis.click();return}
    if(e.code==='KeyG'&&!$('followEscape').hidden){$('followEscape').click();return}
    if((e.code==='KeyK'&&!e.shiftKey)||(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();$('comment').click();return}
    keys.add(e.code)
@@ -622,7 +629,16 @@ async function init(){
    else if(mobile)tip=tip.replace('press E','tap Climb')
    if($('tip').textContent!==tip)$('tip').textContent=tip
    $('tip').hidden=!!tour||!tip||!$('hint').hidden
-   if($('zone').textContent!==place)$('zone').textContent=place
+   const context=overview||climb?'':place
+   if(context!==previousPlace||target!==previousDoor){
+     previousPlace=context
+     previousDoor=target
+     record=context?evidence(context,target):null
+     basis.hidden=!record
+     if(record)basis.textContent=record.summary+'  ›'
+   }
+   const caption=record?.title||place
+   if($('zone').textContent!==caption)$('zone').textContent=caption
    const dir=['FWD','STBD','AFT','PORT'][(Math.round(yaw/(Math.PI/2))%4+4)%4]
    if($('direction').textContent!==dir)$('direction').textContent=dir
    $('needle').style.transform='rotate('+(-yaw)+'rad)'

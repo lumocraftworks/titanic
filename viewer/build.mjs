@@ -58,6 +58,12 @@ for(const [i,line] of coverage.entries()){
 }
 const survey=read('docs/spaces/access35.csv').trimEnd().split('\n').slice(1)
 const markers=read('docs/spaces/markers35.csv').trimEnd().split('\n').slice(1)
+// The first ID and final four fields are controlled codes and counts.
+// Do not split the intervening quoted names or confidence descriptions.
+const openings=new Map(read('docs/spaces/openings53.csv').trimEnd().split('\n').slice(1).map(line=>{
+ const [assemblies,,opposite,review]=line.split(',').slice(-4)
+ return [line.split(',',1)[0],{assemblies,opposite,review}]
+}))
 let marker=0
 for(const [index,room] of atlas.spaces.entries()){
  const [id,deck,status]=survey[index]?.split(',')??[]
@@ -65,6 +71,10 @@ for(const [index,room] of atlas.spaces.entries()){
  room.audit=status
 }
 for(const link of atlas.links){
+ if(['door','threshold'].includes(link.kind)){
+   link.opening=openings.get(link.id)
+   if(!link.opening)throw Error('Refresh plan/openings53.py for '+link.id)
+ }
  link.near=link.points.map(([deck,s,x],i)=>{
    const [id,n,d,a,b,near]=markers[marker++]?.split(',')??[]
    if(id!==link.id||Number(n)!==i+1||d!==deck||+a!==s||+b!==x||!['yes','no'].includes(near))
