@@ -16,7 +16,7 @@ function inspect(o){
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
  if(!o.isMesh||!/[.](glass|pane)$/.test(group))return
- const nonWindow=/LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery/.test(group)
+ const nonWindow=/BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery/.test(group)
  const {index,attributes:{position:p}}=o.geometry
  const parent=new Map(),points=[]
  const find=i=>parent.get(i)===i?i:find(parent.get(i))
@@ -184,6 +184,7 @@ const families=[
  [/Galley[.]Suction/,'sprint24','disputed galley light'],
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
  [/Gym/,'sprint31','gymnasium'],
+ [/InnerLight|StairLight|^shell[.]pane$/,'sprint40','B interior light'],
  [/GrandEntry/,'sprint35','paired entrance · light face'],
  [/GrandEntrance/,'sprint18','entrance or gym'],
  [/Second[.]PictureWindow/,'sprint23','second class sash'],
@@ -201,7 +202,12 @@ const gateFaces=rows.filter(r=>r.group==='shell.GrandEntry.glass')
 assert.equal(gateFaces.length,8)
 for(const d of nav.leaves.filter(d=>d.family==='GrandEntry'))
  assert.equal(gateFaces.filter(r=>Math.hypot(d.s-r.s,d.x-r.x)<.25).length,2)
-assert.equal(tally.component,304+gateFaces.length)
+const lobbyFaces=rows.filter(r=>r.group==='shell.LobbyLeaf.glass')
+for(const d of nav.leaves.filter(d=>d.family==='LobbyLeaf'))
+ assert.equal(lobbyFaces.filter(r=>Math.hypot(d.s-r.s,d.x-r.x)<.25).length,2)
+for(const [name,count] of [['InnerLight.glass',97],['StairLight.glass',6],['pane',2]])
+ assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
+assert.equal(tally.component,300+gateFaces.length+lobbyFaces.length+97+6+2)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

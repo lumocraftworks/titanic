@@ -159,7 +159,8 @@ def furnish(q,batches,deck,routes):
             d.box('glass',0,0,.55,.72,.030,1.56,True)
             for u in [-.328,.328]:d.box('deck',u,0,.54,.065,.078,1.67,True)
             for h in [.47,1.89,2.108]:d.box('deck',0,0,h,.72,.084,.087,True)
-            d.rod('buff',(.246,0,.925),(.246,.097,.925),.043,True)
+            # Both open panels have their latch ends aft and grips inboard.
+            d.rod('buff',(.246*hand,0,.925),(.246*hand,-.097,.925),.043,True)
             block(side*p['smokeDoor']+hand*.71,smoke+.43,.08,.72)
     for x,s,hand in [(0,p['hearth'],1),(1.08,fore+.14,-1),(-2.48,fore-.14,1)]:
         d=part('Overmantel',x,s,hand)

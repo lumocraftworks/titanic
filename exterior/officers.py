@@ -1,6 +1,6 @@
 """Wheelhouse after bulkhead and two blind rooms. Read, figs 1 and 6."""
 from fittings import Parts
-from joinery import door, frame
+from joinery import door, frame, paired_door
 
 def rooms(q,solid,box):
     hand,depth=q.chart
@@ -53,7 +53,11 @@ def fit(q,batches,deck):
     for z in [.04,.44,.87,1.3,1.73,2.13]:
         case.box('deck',0,0,z,1.16,.49,.041,True)
         case.box('deck',0,.241,z,1.16,.023,.067,True)
-    for t in (2.13,2.71):door(part('ChartLocker',hand*t,b-.54),.51,2.095)
+    # Keep the central shelf divider and independently operable fronts.
+    for j in (-1,1):
+        d=part('ChartLocker',hand*2.42+j*.29,b-.54)
+        d.origin.z=deck(hand*2.42,b-.54,'T')
+        paired_door(d,.51,2.095,j>0)
     bed=part('PilotBerth',-hand*2.7,(a+b)/2)
     bed.box('chalk',0,0,.49,.59,depth-.16,.132,True)
     bed.box('chalk',0,-.725,.622,.465,.369,.092,True)

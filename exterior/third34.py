@@ -2,12 +2,11 @@
 from fittings import Parts
 from detail33 import seat,turn
 from doors29 import leaves
-from joinery import door
+from joinery import door,paired_door
 from baths33 import bench
 from craft34 import panel
 
 def entrance(batches,deck,name,x,s,axis,width,mirror):
-    from joinery import paired_door
     d=Parts(batches,name,'stern',(x,s,deck(x,s,'C')),axis)
     paired_door(d,width,2.02,mirror)
 
@@ -56,7 +55,9 @@ def fit(q,nav,batches,deck):
         return part('Third.'+name,x,s,axis)
     for hand in [-1,1]:
         for j in [-1,1]:
-            entrance(batches,deck,'ThirdSide',hand*4.4,sideDoor+j*.405,(0,hand),.786,j==hand)
+            d=part('ThirdSide',hand*4.4,sideDoor+j*.405,(0,hand))
+            d.origin.z=deck(hand*4.4,sideDoor,'C')
+            paired_door(d,.806,2.02,j==hand)
             leaves[-1].update(kind='public',label='Covered recess',turn=-hand*j,level='C')
         d=part('ThirdRear',hand*gate,foot,(-hand,0))
         door(d,.888,2.04)

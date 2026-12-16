@@ -59,7 +59,7 @@ def door(d,w,h,light=False,*,reverse=False):
     d.box('deck',0,.035,.015,w,.065,h)
     fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
     for j in [-1,1]:
-        if d.name not in ('ThirdSide','GrandEntry','LobbyLeaf') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
+        if d.name not in ('ThirdSide','GrandEntry','LobbyLeaf','ChartLocker') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
     fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
     for z in [.066,.75,h-.118]:
@@ -192,10 +192,11 @@ def grand_entrances(batches,deck):
     from doors29 import leaves
     for hand in (-1,1):
         x=hand*7.65
+        # Clear the two projecting 59.5 mm stops within the 1.68 m opening.
         for j in (-1,1):
-            s=58.23+j*.42
-            d=Parts(batches,'GrandEntry','bridge',(x+j*.035,s,deck(x,s,'T')),(0,-j))
-            door(d,.812,2.09,True)
+            s=58.23+j*.3905
+            d=Parts(batches,'GrandEntry','bridge',(x,s,deck(x,58.23,'T')),(0,hand))
+            paired_door(d,.777,2.09,j==hand,light=True)
             leaves[-1].update(kind='public',level='T',label='Forward Grand Staircase',turn=hand*j)
 
 def screen_stations():

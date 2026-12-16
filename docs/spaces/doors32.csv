@@ -1,6 +1,6 @@
 assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
-1,ChartLocker,ChartLocker,-2.130,29.900,4.768,,,Complete,"Storage only, shelves behind paired panels"
-2,ChartLocker,ChartLocker,-2.710,29.900,4.767,,,Complete,"Storage only, shelves behind paired panels"
+1,ChartLocker,ChartLocker,-2.710,29.900,4.768,,,Complete,"Storage only, shelves behind paired panels"
+2,ChartLocker,ChartLocker,-2.130,29.900,4.768,,,Complete,"Storage only, shelves behind paired panels"
 3,ParkDoor,ParkDoor,0.000,164.610,1.261,,,Reserved,Nearby plan envelopes A073 require threshold review
 4,Coal,Coal port,10.917,8.900,-10.174,,,Unresolved,"Hull closure, not a passenger walk"
 5,Coal,Coal port,11.365,12.600,-10.293,,,Unresolved,"Hull closure, not a passenger walk"
@@ -742,11 +742,11 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 741,ParlourLeaf,starboard suite bath,6.370,73.540,-1.698,X677,B060 B061,Complete,Clear centre line and fitted adjoining space
 742,ParlourLeaf,B-53 wardrobe,7.730,72.770,-1.697,X678,B061 B062,Complete,Clear centre line and fitted adjoining space
 743,ParlourLeaf,B-55 wardrobe,7.730,74.370,-1.714,X679,B061 B063,Complete,Clear centre line and fitted adjoining space
-744,ThirdSide,Covered recess,-4.400,200.735,-4.021,X690,C070 C336,Complete,"Paired opening into covered recess, clear to well approach"
-745,ThirdSide,Covered recess,-4.400,201.545,-4.008,X690,C070 C336,Complete,"Paired opening into covered recess, clear to well approach"
+744,ThirdSide,Covered recess,-4.400,200.735,-4.015,X690,C070 C336,Complete,"Paired opening into covered recess, clear to well approach"
+745,ThirdSide,Covered recess,-4.400,201.545,-4.015,X690,C070 C336,Complete,"Paired opening into covered recess, clear to well approach"
 746,ThirdRear,Smoking room,-3.510,206.750,-3.917,X691,C070 C072,Complete,Clear centre line and fitted adjoining space
-747,ThirdSide,Covered recess,4.400,200.735,-4.021,X694,C070 C337,Complete,"Paired opening into covered recess, clear to well approach"
-748,ThirdSide,Covered recess,4.400,201.545,-4.008,X694,C070 C337,Complete,"Paired opening into covered recess, clear to well approach"
+747,ThirdSide,Covered recess,4.400,200.735,-4.015,X694,C070 C337,Complete,"Paired opening into covered recess, clear to well approach"
+748,ThirdSide,Covered recess,4.400,201.545,-4.015,X694,C070 C337,Complete,"Paired opening into covered recess, clear to well approach"
 749,ThirdRear,General room,3.510,206.750,-3.917,X695,C070 C074,Complete,Clear centre line and fitted adjoining space
 750,EndLeaf,Windlass engines,0.000,-18.550,-1.984,X1480,C372 C002,Partial,"Machinery threshold clear, fit inferred"
 751,EndLeaf,Forepeak stores,1.280,-26.800,-1.647,X1481,C002 C001,Partial,"Machinery threshold clear, fit inferred"
@@ -755,10 +755,10 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 754,WatchLeaf,Port crew washroom,-6.630,-11.720,-5.024,X1054,D002 D004,Partial,"Watch threshold clear, fit inferred"
 755,WatchLeaf,Starboard watch quarters,3.360,-11.720,-5.011,X1484,D071 D003,Partial,"Watch threshold clear, fit inferred"
 756,WatchLeaf,Starboard crew washroom,6.630,-11.720,-5.024,X1055,D003 D005,Partial,"Watch threshold clear, fit inferred"
-757,GrandEntry,Forward Grand Staircase,-7.685,57.810,4.158,X776,Boat034 Boat035,Complete,Paired exterior opening to forward Grand Staircase
-758,GrandEntry,Forward Grand Staircase,-7.615,58.650,4.143,X776,Boat034 Boat035,Complete,Paired exterior opening to forward Grand Staircase
-759,GrandEntry,Forward Grand Staircase,7.615,57.810,4.158,X777,Boat034 Boat036,Complete,Paired exterior opening to forward Grand Staircase
-760,GrandEntry,Forward Grand Staircase,7.685,58.650,4.143,X777,Boat034 Boat036,Complete,Paired exterior opening to forward Grand Staircase
+757,GrandEntry,Forward Grand Staircase,-7.650,57.840,4.151,X776,Boat034 Boat035,Complete,Paired exterior opening to forward Grand Staircase
+758,GrandEntry,Forward Grand Staircase,-7.650,58.620,4.151,X776,Boat034 Boat035,Complete,Paired exterior opening to forward Grand Staircase
+759,GrandEntry,Forward Grand Staircase,7.650,57.840,4.151,X777,Boat034 Boat036,Complete,Paired exterior opening to forward Grand Staircase
+760,GrandEntry,Forward Grand Staircase,7.650,58.620,4.151,X777,Boat034 Boat036,Complete,Paired exterior opening to forward Grand Staircase
 761,LowerLeaf,F Deck · After third-class room,-3.730,195.260,-12.323,,,Partial,"Walked in both directions, partition and fittings inferred"
 762,LowerLeaf,F Deck · After third-class room,-3.730,197.300,-12.299,,,Partial,"Walked in both directions, partition and fittings inferred"
 763,LowerLeaf,F Deck · After third-class room,-3.730,199.395,-12.272,,,Partial,"Walked in both directions, partition and fittings inferred"
