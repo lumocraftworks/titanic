@@ -28,7 +28,7 @@ def build(ctx):
     w=Wing(ctx,'i',-1,2.19)
     w.slab(158.71,a,4.81,mid)
     w.end(158.71,4.81,mid)
-    w.side(mid,158.71,a)
+    # Continue outboard to the flour store across the lower landing.
     w.piece(a,b,L,mid,-.085,.085,'deck')
     w.piece(a,b,mid-.03,mid+.03,0,2.44)
     w.piece(b,b+.05,L,mid,0,2.44)

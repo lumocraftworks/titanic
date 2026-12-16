@@ -177,10 +177,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
  ['STORES','E Deck · Stores stair',-10.28,158.64,Math.PI,-.59,'E'],
  ['GSTORES','G Deck · Cold stores',-3.95,159.1,Math.PI,-.1,'i'],
- ['WORKSHOP','G Deck · Engineers’ workshop inspection',11.09,121.05,Math.PI,-.14,'i'],
- ['OILSTORE','G Deck · Engineers’ stores inspection',-11.09,121.05,Math.PI,-.14,'i'],
- ['FLOUR','G Deck · Flour store inspection',-11.09,142.03,Math.PI,-.14,'i'],
- ['ELECTRIC','G Deck · Electrical stores inspection',11.09,142.03,Math.PI,-.14,'i'],
+ ['WORKSHOP','G Deck · Engineers’ workshop inspection',12.13,126.91,Math.PI,-.14,'i'],
+ ['OILSTORE','G Deck · Engineers’ stores inspection',-12.13,126.91,Math.PI,-.14,'i'],
+ ['FLOUR','G Deck · Flour store inspection',-11.09,154.801,-Math.PI/2,-.14,'i'],
+ ['ELECTRIC','G Deck · Electrical stores inspection',11.09,147.66,Math.PI/2,-.14,'i'],
  ['BAGP','G Deck · Port baggage approach',-3.91,7.41,Math.PI,-.14,'g'],
  ['BAGS','G Deck · Starboard baggage inspection',3.91,7.41,Math.PI,-.14,'g'],
  ['COURT7','G Deck · Third-class rooms by court',-3.9,12.32,Math.PI,-.12,'g'],
@@ -628,6 +628,8 @@ export function guidance(pos){
  if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
  if(pos.level==='l'&&s<141)return pos.x<0?'Walk aft to climb to the mess on E':'Walk aft, turn outboard and climb inboard to E'
  if(pos.level==='l'&&pos.x< -8.4&&s>161.81&&s<163.07)return 'Face forward · outboard to E · inboard to G'
+ if(pos.level==='i'&&s>145.7&&s<=158.5)return a>11.71?'Exit inboard, then follow the alley aft to the provisions stair':'Open the division door aft and turn inboard for the provisions stair'
+ if(pos.level==='i'&&s>158.5&&s<159.51&&pos.x< -9.5)return 'Turn inboard to the stair · face aft to climb to F'
  if(pos.level==='i'&&s>158.5&&s<176)return 'Forward end of alley · turn to port and face aft to climb to F'
  if(pos.level==='E'&&s>157.9&&s<159.51&&pos.x< -5)return 'Through the port opening · face aft for the provisions stairs'
  if(pos.level==='i'&&s<178||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)

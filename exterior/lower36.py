@@ -351,7 +351,7 @@ def stores(ctx):
         for s in (158.71,175.76):w.end(s,lane,inner)
         groups=([(159.51,161.83,'Ice machinery'),(161.91,164.92,'Ice and ice cream'),
                  (165,167.96,'Eggs'),(168.04,171.62,'Milk and butter'),(171.70,175.76,'Fruit')]
-                if hand<0 else [(158.71,164.92,'Vegetables'),(165,170.04,'Fish and poultry'),
+                if hand<0 else [(159.89,164.92,'Vegetables'),(165,170.04,'Fish and poultry'),
                                 (170.12,175.76,'Bacon and cheese')])
         for a,b,label in groups:
             # A return wall divides the deep starboard cold stores.
@@ -359,24 +359,20 @@ def stores(ctx):
             w.row(a,b,inner,r,1,label,[(lane,159.1)],lane)
             if b<175.76:w.side(inner,b,b+.08)
         w.path([(lane,159.1),(lane,175.2)])
-        # Outside the machinery side frames. The inspection alleys do not
-        # penetrate either watertight bulkhead or the live machinery volume.
-        for k,head,inner,a,b,labels in [
-           ('i',2.18,10.51,120.36,140.7,['Engineer store','Oil and paint stores' if hand<0 else 'Workshop']),
-           ('i',2.18,10.51,141.34,158.12,['Flour store','Chandlery'] if hand<0 else ['Electrical store','Stewards’ store']),
-           ('l',2.27,10.51,120.36,140.7,['Engineering officers' if hand<0 else 'Assistant engineers']*5)]:
-            side=Wing(ctx,k,hand,head)
-            if k=='l':b=136.1 if hand<0 else 137.89
-            side.slab(a,b,inner,11.71)
-            side.side(inner,a,b)
-            side.end(a,inner,11.71)
-            if k!='l':side.end(b,inner,11.71)
-            step=(b-a)/len(labels)
-            for j,label in enumerate(labels):
-                u=a+step*j
-                v=u+step
-                side.row(u+.04,v-.04,11.71,13.44,1,label,[(11.09,a+.69)],11.09)
-                if j:side.side(11.71,u-.04,u+.04)
+        from stores39 import engineers,turbine
+        engineers(ctx,hand)
+        turbine(ctx,hand)
+        side=Wing(ctx,'l',hand,2.27)
+        a,b=120.36,136.1 if hand<0 else 137.89
+        side.slab(a,b,10.51,11.71)
+        side.side(10.51,a,b)
+        side.end(a,10.51,11.71)
+        step=(b-a)/5
+        label='Engineering officers' if hand<0 else 'Assistant engineers'
+        for j in range(5):
+            u=a+step*j
+            side.row(u+.04,u+step-.04,11.71,13.44,1,label,[(11.09,a+.69)],11.09)
+            if j:side.side(11.71,u-.04,u+.04)
         w=Wing(ctx,'g',hand,2.2)
         # Stowage each side of the bunker hatch. Keep the mail division.
         w.slab(6.72,11.45,3.19,4.53)
