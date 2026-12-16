@@ -45,7 +45,10 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'])
+add('F',38.6356,q['basin'][0],6.85,14,'R','Forward bath surround','!a7.52','!a12.705')
+add('F',51.71,56.0092,5.48,6.85,'S','Swimming bath showers')
+add('F',70.52,73.3828,11.16,14,'P','Steam room')
 gym=nav['gym']
 add('Boat',62,gym['start'],3.3,8.46,'S','Forward gym compartment',f"!s{gym['service']:.4f}")
 for i,name,k,a,b,l,r in sorted(nav['quarters']):
@@ -98,6 +101,10 @@ def gate(o,s,x,face,grade,kind='door',width=None,name=''):
         _,u,y=link['points'][0][:3]
         if math.hypot(s-u,x-y)<.07:return
     links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name or o['name'],points=[[d,s,x]],grade=grade,width=width,spaces=ids,face=face))
+for level,x,s,w,name in nav['leisureDoors']:
+    d={'Bath':'F','Racquet':'G'}[level]
+    room,=locate(d,s-.05,x)
+    gate(room,s,x,'a','model · fit inferred','threshold' if name else 'open edge',w,name or 'Bath arch')
 for axis,x,s,w,i,outer in nav['quarterDoors']:
     if outer:continue
     room,=locate('Boat',s-(.05 if axis=='s' else 0),x-(.05 if axis=='x' else 0))

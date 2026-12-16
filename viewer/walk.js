@@ -47,7 +47,7 @@ export const views=[
  ['Forward Grand · A Deck',-.79,-58.16,0,.14,'A'],
  ['Forward Grand · Boat Deck',2.27,-59.13,-.36,-.28,'T'],
  ['After Grand · A Deck',-1.86,-135.78,.51,-.53,'A'],
- ['Forward Grand · E Deck',0,-58.7,0,.06,'e'],
+ ['Forward Grand · E Deck',0,-57.23,0,.06,'e'],
  ['Working passage · port',-5.78,-17,aft,-.04,'E'],
  ['Library · down to D',-1.85,-164.1,0,-.24,'C'],
  ['Forward · F to G',5.1829,1.37,0,-.27,'f'],
@@ -159,6 +159,14 @@ for(const [code,name,x,s,yaw,pitch] of [
 }
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
+for(const [code,name,x,s,yaw,pitch,level] of [
+ ['POOL','Swimming bath',10.1,52.1,0,-.27,'Bath'],
+ ['BATHS','Turkish baths · cooling room',9.85,66.55,0,-.1,'Bath'],
+ ['STEAM','Hot and steam rooms',9.56,71.51,1.81,-.22,'Bath']
+]){
+ views.push([name,x,-s,yaw,pitch,level])
+ shortcuts.push(code)
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -225,6 +233,7 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='Bath')return 'F Deck · '+(s<56.0092?'Swimming bath':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
  if(level==='EP')return 'Engine gallery · inspection platform'
  if(level==='d'&&s>=q.passenger.dining[1]){
@@ -506,6 +515,7 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
+ if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
  if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
  if(pos.level==='EP')return 'Forward down the port stair to the engines'
  if(label.includes('port suite study'))return 'Inboard to the cabin alley · connecting doors open for inspection'
@@ -546,7 +556,7 @@ export function guidance(pos){
    if(pos.level==='C'&&s<60)return 'Aft via either alley to the after Grand · offices to starboard'
    if(pos.level==='A')return s<60?'Starboard passage aft to reading room and lounge':'Port gallery forward to lounge · smoking room on both sides aft'
    if(pos.level==='T')return 'Walk alongside the opening and turn inboard to descend'
-   if(pos.level==='e')return 'Centre stair up · port to working passage · starboard to accommodation alley'
+   if(pos.level==='e')return 'Centre stair up · cross stair down to starboard for baths · port to working passage · starboard to accommodation alley'
    if(pos.level==='C'&&s>120)return 'Face forward and climb the broad centre stair'
    return 'Centre flight up · side flights down'
  }

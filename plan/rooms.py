@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,basin):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -275,7 +275,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp):
     one(d,198.96,209.32,-3.72,3.72,'R|After third-class landing|!p203.04')
     full(d,209.32,216,'S|After lavatories')
     full(d,216,221,'H|Afterpeak stores')
-    pool=(43,43+30*FT,8,8+14*FT)
+    pool=basin
     court=(12.5,12.5+30*FT,-10*FT,10*FT)
     d='F'
     full(d,-36,W['A'],'H|Forepeak stores')
@@ -289,16 +289,22 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp):
     one(d,W['E'],W['F'],-14,-6,'S|Main linen room')
     one(d,W['E'],W['F'],-6,-4,'S|Linen service and mending')
     one(d,W['E'],W['F'],-4,4,'V|No. 5 boiler casing')
-    one(d,W['E'],W['F'],4,7,'R|Swimming bath passage|a5')
-    one(d,W['E'],pool[0],7,14,'S|Swimming bath changing cubicles')
+    one(d,W['E'],W['F'],4,5.48,'S|Bath service strip')
+    one(d,W['E'],51.71,5.48,6.85,'S|Swimming bath changing cubicles|!s45.53')
     one(d,*pool,'P|Swimming bath · basin|p47.5')
     pool_edge=pool[3]
-    one(d,pool[0],pool[1],7,8,'R|Poolside walk')
-    one(d,pool[0],pool[1],pool_edge,14,'R|Outboard bath surround')
-    one(d,pool[1],W['F'],7,14,'P|Bath entrance and showers|p54')
-    band(d,W['F'],W['G'],-14,(-7,'C|Stewards’ accommodation'),(-4,'S|Electrical stores and bake service'),(4,'V|No. 4 casing'),(6,'R|Bath suite access'))
-    for a,b,name in [(W['F'],59,'Bath stair, attendant and lobby'),(59,62,'Turkish bath changing rooms'),(62,67,'Turkish cooling room'),(67,69,'Massage and shampoo room'),(69,71,'Warm room'),(71,W['G'],'Hot room and steam bath')]:
-        one(d,a,b,6,14,'P|'+name+'|p')
+    one(d,pool[0],pool[1],6.85,pool[2],'R|Poolside walk|!a7.52')
+    one(d,pool[0],pool[1],pool_edge,14,'R|Outboard bath surround|!a12.705')
+    one(d,pool[1],W['F'],6.85,14,'P|Bath entrance and showers')
+    band(d,W['F'],W['G'],-14,(-7,'C|Stewards’ accommodation'),(-4,'S|Electrical stores and bake service'))
+    one(d,60.98,W['G'],-4,6,'V|No. 4 casing')
+    one(d,W['F'],60.98,-4,1.55,'R|Bath stair')
+    one(d,W['F'],60.98,1.55,8.45,'R|Bath stair landing and lobby|!p58.61')
+    one(d,58.8,60.98,8.45,14,'P|Turkish bath changing room')
+    one(d,60.98,67.2,6,14,'P|Turkish cooling room')
+    one(d,W['F'],58.8,8.45,14,'P|Massage and shampoo room')
+    one(d,67.2,70.52,6,14,'P|Temperate room')
+    one(d,70.52,W['G'],6,11.16,'P|Hot room|!s71.89')
     for a,b,name in [(W['G'],79.26,'Dining forward service and fans'),(79.26,94.5,'Third-class forward dining saloon'),(94.5,109.74,'Third-class after dining saloon')]:
         pair(d,a,b,3.38,14,'P|'+name+'|p')
         one(d,a,b,-3.38,3.38,'R|Uptake and dining access '+str(a))
@@ -324,9 +330,9 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp):
         one(d,a,b,-5,5,'V|Boiler casing '+str(n))
         if n==5:
             one(d,*pool,'V|Swimming bath tank below F')
-            one(d,a,b,5,8,'H|No. 5 inboard bunker')
-            one(d,a,pool[0],8,14,'H|No. 5 forward coal pocket')
-            one(d,pool[1],b,8,14,'H|No. 5 after coal pocket')
+            one(d,a,b,5,pool[2],'H|No. 5 inboard bunker')
+            one(d,a,pool[0],pool[2],14,'H|No. 5 forward coal pocket')
+            one(d,pool[1],b,pool[2],14,'H|No. 5 after coal pocket')
             one(d,pool[0],pool[1],pool[3],14,'S|Pool tank inspection clearance')
         else:one(d,a,b,5,14,'H|Starboard wing bunker '+str(n))
     band(d,W['K'],W['L'],-14,(-8,'H|Engineers’ stores'),(-6,'S|Engineering passage'),(6,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))

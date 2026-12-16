@@ -11,13 +11,13 @@ const levels={lamp:'L',officer:'T',gym:'T',room:'C',suite:'B'}
 const pilotFurniture=new Set(['C076','C077','C078','C079','C080','C081','C083','C084'])
 const lamp=atlas.spaces.find(o=>o.id==='C006')
 const rows=sys.leaves.map(d=>{
- const level=levels[d.kind]
+ const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
- const deck=level==='T'?'Boat':level==='L'?'C':level
+ const deck=level==='Bath'?'F':level==='T'?'Boat':level==='L'?'C':level
  const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(d.family==="LobbyLeaf"?.47:.055)))
  return {d,level,closed,gate}
 })
-for(const d of sys.leaves)if(levels[d.kind])sys.set(d,true)
+for(const d of sys.leaves)if(d.kind==='leisure'||levels[d.kind])sys.set(d,true)
 sys.advance(1)
 const table=[['assembly','family','label','starboard_m','station_m','elevation_m','link','spaces','status','basis']]
 const counts={}
@@ -41,6 +41,7 @@ for(const {d,level,closed,gate} of rows){
    const fitted=rooms.some(o=>{
      const [a,b,l,r]=o.box
      const inRoom=([,,x,s])=>s>a&&s<b&&x>l&&x<r
+     if(d.kind==='leisure')return nav.leisureFit.some(item=>item[0]===level&&inRoom(item))
      if(level==='C')return pilotFurniture.has(o.id)||nav.fit28.some(inRoom)
      if(level==='B')return nav.bFixtures.some(([,x,s])=>inRoom([,,x,s]))
      if(d.kind==='gym')return nav.gym.fixtures.some(([,x,s])=>inRoom([,,x,s]))

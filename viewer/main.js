@@ -49,6 +49,9 @@ async function init(){
  float noise(vec2 a){vec2 u=fract(a);u=u*u*(3.-2.*u);vec2 b=floor(a);
  return mix(mix(hash(b),hash(b+vec2(1,0)),u.x),mix(hash(b+vec2(0,1)),hash(b+vec2(1)),u.x),u.y);}
  void main(){
+ // The exterior sea plane intersects the empty swimming bath and G court.
+ if((pos.z>38.6 && pos.z<56.1 && pos.x>5.48 && pos.x<12.9) ||
+    (pos.z>11.4 && pos.z<22.3 && abs(pos.x)<3.3))discard;
  vec3 d=normalize(pos-cameraPosition);float dist=distance(cameraPosition,pos);
  vec2 q=pos.xz*vec2(.43,1.75);
  float waves=.55*noise(q)+.3*noise(q*2.5)+.15*noise(q*7.);

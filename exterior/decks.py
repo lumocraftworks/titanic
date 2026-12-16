@@ -224,6 +224,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
             for z in [.48,1.03]:box('shell','iron',(left+right)/2,s,z,right-left,.06,.06)
             for i in range(math.ceil((right-left)/1.8)):box('shell','chalk',left+1.8*i,s,0,.06,.06,1.04)
             left=next_left
+    import baths33
+    baths33.build(q,routes,area,solid,box)
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
         stock=q.stairStock
         grip=stock['railHeight']

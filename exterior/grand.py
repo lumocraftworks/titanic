@@ -81,7 +81,13 @@ def halls(q,routes,area,solid,box,face):
             if level not in ('T','A','B'):
                 def slab(l,x,u,v):
                     box('shell','deck',(l+x)/2,(u+v)/2,z-.12,x-l,v-u,.12)
-                if bottom:slab(-width,width,start,end)
+                if level=='e':
+                    s,foot,head,span=q.bathStair
+                    slab(-width,width,start,s-span/2)
+                    slab(-width,width,s+span/2,end)
+                    slab(-width,head,s-span/2,s+span/2)
+                    slab(foot,width,s-span/2,s+span/2)
+                elif bottom:slab(-width,width,start,end)
                 else:
                     slab(-width,width,start,a)
                     slab(-width,width,b,end)

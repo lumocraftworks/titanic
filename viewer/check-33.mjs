@@ -11,7 +11,16 @@ for(const side of [-1,1]){
  assert.equal(doors.target(eye,{x:0,z:-side},side>0?'W':'L'),lamp)
 }
 doors.set(lamp,true)
+for(const d of doors.leaves.filter(d=>d.kind==='leisure')){
+ assert(!clear(d.x,-d.s,d.level))
+ for(const side of [-1,1]){
+   const eye={x:d.x,y:d.z+1.6,z:d.s+side*.5}
+   assert.equal(doors.target(eye,{x:0,z:-side},d.level),d)
+ }
+ doors.set(d,true)
+}
 doors.advance(1)
+assert(!clear(10,-45,'Bath'))
 assert.equal(zone(lamp.x,1,'L'),'C Deck · Lamp room')
 const paths=routes33(q)
 for(const path of paths)for(const route of [path,[...path].reverse()])for(const speed of [1,3,6]){

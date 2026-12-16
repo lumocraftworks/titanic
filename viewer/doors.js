@@ -3,7 +3,7 @@ import * as T from 'three'
 // Keep transforms independent of the lifetime of individual GLB sections.
 // Coordinates in the exported model are starboard, elevation, station aft.
 export function doorSystem(schedule,spaces=[],obstacles=[]){
- const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B'||level==='T')&&Math.min(b-a,r-l)<.16)
+ const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B'||level==='T'||level==='Bath')&&Math.min(b-a,r-l)<.16)
  function behindWall(level,eye,dx,ds){
    for(const [deck,a,b,l,r] of partitions){
      if(deck!==level)continue
@@ -53,7 +53,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  let revision=0
  function set(d,open,eye){
    const group=partners(d)
-   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite'||o.kind==='gym'||o.kind==='officer'||o.kind==='lamp')&&distance(o,eye.x,eye.z,o.ux,o.us)<.26))return false
+   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite'||o.kind==='gym'||o.kind==='officer'||o.kind==='lamp'||o.kind==='leisure')&&distance(o,eye.x,eye.z,o.ux,o.us)<.26))return false
    for(const leaf of group){
      leaf.open=open
      moving.add(leaf)
@@ -64,7 +64,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    if(!moving.size)return false
    revision++
    for(const d of moving){
-     if(!d.open&&(d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
+     if(!d.open&&(d.kind==='leisure'||d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
      const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
      d.angle=d.turn*t*t*(3-2*t)*Math.PI/2
      const c=Math.cos(d.angle),s=Math.sin(d.angle)
@@ -81,6 +81,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  }
  const lamp=leaves.filter(d=>d.kind==='lamp')
  const rooms={L:lamp,W:lamp,T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
+ for(const d of leaves)if(d.kind==='leisure')(rooms[d.level]??=[]).push(d)
  function blocks(x,s,level){
    return rooms[level]?.some(d=>Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
  }
@@ -151,6 +152,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(Math.abs(eye.z-d.s)>3||Math.abs(eye.x-d.x)>3||eye.y<d.z||eye.y>d.z+d.h+.15)continue
      if((d.kind==='room'||d.kind==='press')&&level!=='C')continue
      if((d.kind==='gym'||d.kind==='officer')&&level!=='T')continue
+     if(d.kind==='leisure'&&d.level!==level)continue
      if(d.kind==='lamp'&&level!=='L'&&level!=='W')continue
      if(d.kind==='suite'&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
@@ -162,7 +164,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
        const along=a*dir.x+b*dir.z,lateral=Math.abs(a*dir.z-b*dir.x)
        if(r>.26&&(along<=0||lateral>d.w*.48+along*.23))continue
        const score=r+2*lateral
-       if(score>=best||(level==='C'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&behindWall(level,eye,a,b))continue
+       if(score>=best||(d.kind==='leisure'||level==='C'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&behindWall(level,eye,a,b))continue
        best=score
        result=d
      }

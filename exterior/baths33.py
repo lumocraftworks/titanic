@@ -1,0 +1,198 @@
+"""F Deck bathing suite. Keep circulation and the empty basin separate."""
+from math import pi,sin,cos
+from fittings import Parts
+from detail33 import seat,turn
+from joinery import door
+from doors29 import leaves
+
+def build(q,nav,area,solid,box):
+    z=q.levels['Bath']
+    s,foot,head,w=q.bathStair
+    nav['stairs'].append(['Baths','Bath','e',s,foot,head,w,'x'])
+    a,b,l,r=q.basin
+    cuts=nav['leisureDoors']=[]
+    nav['leisureFit']=[]
+    def wall(t,left,right,openings=(),along=False):
+        def fill(lo,hi):
+            if hi<=lo:return
+            if along:solid('Bath',lo,hi,t-.045,t+.045,2.47)
+            else:solid('Bath',t-.045,t+.045,lo,hi,2.47)
+        for x,width,label in openings:
+            fill(left,x-width/2)
+            left=x+width/2
+            assert not along
+            box('shell','chalk',x,t,z+2.075,width,.09,.395)
+            cuts.append(['Bath',x,t,width,label])
+        fill(left,right)
+    def floor(u,v,x,y):
+        area('Bath',u,v,x,y)
+        box('shell','deck',(x+y)/2,(u+v)/2,z-.105,y-x,v-u,.105)
+    u,v=38.6356,56.0092
+    edge=13.065
+    outer=13.52
+    for start,end,L,R in [(u,a,5.48,edge),(b,v,5.48,edge),(a,b,5.48,l),(a,b,r,edge),
+                          (v,60.98,1.55,outer),(60.98,73.3828,6,outer)]:
+        floor(start,end,L,R)
+    # No solid floor spans the basin. The walking exclusion includes coping.
+    nav['obstacles'].append(['Bath',a-.079,b+.079,l-.079,r+.079])
+    depth=q.poolDepth
+    box('shell','chalk',(l+r)/2,(a+b)/2,z-depth-.09,r-l,b-a,.09)
+    for x in [l-.045,r+.045]:
+        box('shell','chalk',x,(a+b)/2,z-depth,.09,b-a,depth)
+    for t in [a-.045,b+.045]:box('shell','chalk',(l+r)/2,t,z-depth,r-l+.18,.09,depth)
+    # Landing lies immediately under the E Deck Grand floor cut.
+    for start,end,L,R in [(u,v,5.48,edge),(v,60.98,4.32,outer),(59.75,60.98,1.55,4.32),
+                          (60.98,73.3828,6,outer)]:
+        box('shell','deck',(L+R)/2,(start+end)/2,z+2.445,R-L,end-start,.026)
+    wall(edge,u,v,along=True)
+    edge=outer
+    wall(edge,v,73.3828,along=True)
+    wall(5.48,u,v,along=True)
+    wall(u,5.48,edge)
+    wall(v,1.55,edge,[(5.98,.88,'Swimming bath')])
+    wall(1.55,v,s-w/2,along=True)
+    wall(1.55,s+w/2,60.98,along=True)
+    wall(60.98,1.55,edge,[(7.36,1.36,''),(10.1,.91,'Changing room')])
+    wall(6,60.98,73.3828,along=True)
+    wall(67.2,6,edge,[(9.3,1.28,'')])
+    wall(70.52,6,edge,[(9.3,.89,'Hot room')])
+    wall(73.3828,6,edge)
+    # A central lobby with the shampoo room on the forward side of cooling.
+    wall(8.45,v,60.98,along=True)
+    wall(58.8,8.45,edge,[(10.98,.88,'Shampoo room')])
+    # The changing vestibule and shampoo room share a door into cooling.
+    # Split off the steam compartment, entered from the hot room.
+    wall(11.16,70.52,71.41,along=True)
+    wall(11.16,72.37,73.3828,along=True)
+    box('shell','chalk',11.16,71.89,z+2.05,.09,.96,.42)
+    # 13 pool cubicles and two shower stalls.
+    for j in range(14):
+        t=39.1+j*.97
+        solid('Bath',t-.021,t+.021,5.52,6.85,1.99,'deck')
+    for j in range(3):
+        t=52.16+j*1.09
+        solid('Bath',t-.038,t+.038,5.52,6.85,2.21)
+    # Low service bench clear of stair and both passage lines.
+    for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,54.12,.58,2.7)]:
+        nav['obstacles'].append(['Bath',t-S/2,t+S/2,x-X/2,x+X/2])
+    # Steep stair end guards at both levels.
+    for j in [-1,1]:
+        t=s+j*w/2
+        nav['obstacles'].append(['e',t-.039,t+.039,head,foot])
+        box('shell','iron',(foot+head)/2,t,q.levels['e']+.914,foot-head,.063,.068)
+        for i in range(11):
+            box('shell','iron',head+(foot-head)*i/10,t,q.levels['e'],.032,.032,.914)
+    solid('e',s-w/2,s+w/2,foot,foot+.065,.99,'deck')
+
+def fit(q,nav,batches,deck):
+    def part(name,x,s,axis=(1,0)):
+        return Parts(batches,'Baths.'+name,'bridge' if s<65 else 'amidships',(x,s,deck(x,s,'Bath')),axis)
+    for level,x,s,w,label in nav['leisureDoors']:
+        if not label:continue
+        d=Parts(batches,'LeisureLeaf','bridge' if s<65 else 'amidships',(x,s,deck(x,s,level)))
+        door(d,w-.032,2.04)
+        leaves[-1].update(label=label,kind='leisure',level=level,turn=1 if s<60 else -1)
+    def piece(name,x,s,L,D,axis=False):
+        w,h=(D,L) if axis else (L,D)
+        nav['obstacles'].append(['Bath',s-h/2,s+h/2,x-w/2,x+w/2])
+        nav['leisureFit'].append(['Bath',name,x,s,w,h])
+        return part(name,x,s,(0,1) if axis else (1,0))
+    a,b,l,r=q.basin
+    for t in [a,b]:
+        seat(part('Coping',(l+r)/2,t),'chalk',0,0,0,r-l+.19,.17,.064,.059,.017)
+    for x in [l,r]:
+        for i in range(6):
+            d=part('Coping',x,a+(i+.5)*(b-a)/6,(0,1))
+            seat(d,'chalk',0,0,0,(b-a)/6-.003,.164,.064,.036,.016)
+    for t,j in [(a,1),(b,-1)]:
+        # Steps at the outboard corners, curved returns above the coping.
+        x=r-.61
+        d=part('Ladder',x,t)
+        for u in [-.265,.265]:
+            curve=[(u,j*(.12-.22*cos(i*pi/16)),.55+.22*sin(i*pi/16)) for i in range(17)]
+            d.pipe('buff',[(u,-j*.10,-q.poolDepth+.12),*curve,(u,j*.34,.025)],.026,True,12)
+            turn(d,'iron',u,j*.34,[(0,.081),(.014,.081),(.04,.047),(.067,.031)])
+        for i in range(7):seat(d,'deck',0,-j*.1,-.205-.267*i,.56,.146,.038,.029,.007)
+        nav['obstacles'].append(['Bath',min(t,t-j*.4),max(t,t-j*.4),x-.32,x+.32])
+    for i in range(13):
+        s=39.585+i*.97
+        d=piece('Cubicle seat',5.81,s,.78,.39,True)
+        bench(d,.78,.39)
+        d=part('Curtain',6.79,s,(0,1))
+        d.rod('buff',(-.48,0,1.94),(.48,0,1.94),.014,True)
+        for k in range(5):
+            u=-.44+k*.057
+            d.pipe('buff',[(u,.027*cos(j*pi/6),1.936+.044*sin(j*pi/6)) for j in range(13)],.005,True)
+            for j in [-1,1]:d.rod('chalk',(u+.014*j,.021*j,.17),(u+.014*j,.015*j,1.91),.022,True)
+        nav['obstacles'].append(['Bath',s-.48,s-.185,6.73,6.85])
+        d=part('Hook',5.57,s,(0,1))
+        d.pipe('buff',[(0,0,1.68),(0,.087,1.68),(0,.105,1.72)],.012,True)
+    for s in [52.705,53.795]:
+        d=part('Shower',5.62,s,(0,1))
+        d.pipe('buff',[(0,0,.02),(0,0,2.16),(0,.034,2.23),(0,.11,2.26),(0,.53,2.26),(0,.53,2.16)],.017,True)
+        turn(d,'buff',0,.53,[(2.08,.126),(2.11,.126),(2.151,.06),(2.18,.022)])
+        turn(d,'iron',0,.53,[(0,.102),(.009,.102)])
+        d.rod('buff',(0,0,.98),(0,.103,.98),.028,True)
+        d.rod('buff',(-.081,.11,.98),(.081,.11,.98),.013,True)
+    for s in [52.705,53.795]:
+        nav['leisureFit'].append(['Bath','Shower',5.62,s,.53,.25])
+    bench(part('Waiting',3.6,60.52),2.7,.56)
+    bench(part('Pool bench',12.38,54.12,(0,1)),2.7,.58)
+    for i in range(3):
+        d=piece('Column',8.85+i*1.7,63.07,.38,.38)
+        turn(d,'deck',0,0,[(0,.186),(.12,.186),(.19,.136),(.22,.157),(.27,.129),
+             (.34,.087),(1.86,.078),(1.9,.116),(1.94,.093),(2.04,.16),(2.11,.18),(2.44,.18)])
+    for s in [62.92,65.67]:
+        for x in [6.74,12.84]:
+            d=piece('Couch',x,s,2.12,.83,True)
+            bench(d,2.12,.83)
+            seat(d,'chalk',0,0,.463,2.08,.79,.146,.12,.044)
+            seat(d,'chalk',-.73,0,.61,.48,.66,.162,.17,.058)
+    # Relief screen in independent bays. Leave the shell unperforated
+    # until lower-deck light positions can be registered to the plating.
+    for i in range(4):
+        d=part('Cairo screen',13.392,61.84+1.48*i,(0,-1))
+        for sign in [-1,1]:
+            d.box('deck',sign*.702,0,.68,.064,.091,1.63,True)
+        for z in [.68,2.24]:
+                d.box('deck',0,0,z,1.45,.09,.072,True)
+                d.rod('buff',(-.69,.056,z+.036),(.69,.056,z+.036),.013,True)
+        for j in range(6):
+            for k in range(6):
+                u,z=(j-2.5)*.224,.84+.254*k
+                d.pipe('deck',[(u+du,.015,z+dz) for du,dz in [(0,.127),(.112,0),(0,-.127),(-.112,0),(0,.127)]],.012,True,6)
+    for s in [64.05,65.95]:
+        d=part('Pierced shade',9.99,s)
+        turn(d,'buff',0,0,[(1.92,.036),(2,.111),(2.19,.145),(2.31,.067),(2.324,.12),(2.35,.102),(2.37,.02),(2.45,.02)])
+        for j in range(12):
+            a=j*pi/6
+            d.rod('iron',(.114*cos(a),.114*sin(a),2),(.149*cos(a),.149*sin(a),2.202),.007,True)
+    d=piece('Fountain',7.94,66.83,.96,.54)
+    turn(d,'chalk',0,0,[(0,.231),(.11,.228),(.193,.137),(.62,.111),(.77,.237),(.832,.259),(.86,.243),(.81,.206),(.75,.035)])
+    d.pipe('buff',[(0,-.201,.75),(0,-.201,1.16),(0,-.16,1.21),(0,.015,1.21),(0,.015,1.15)],.014,True)
+    for s in [67.2,70.52]:
+        d=part('Arch',9.3,s)
+        for u in [-1,1]:
+            d.box('deck',u*.69,.065,.02,.114,.179,1.93,True)
+            d.pipe('deck',[(u*.69*cos(i*pi/24),.065,1.93+.432*sin(i*pi/24)) for i in range(13)],.054,True)
+    for s in [68.85,71.93]:
+        for x in [6.6,12.91]:
+            bench(piece('Slatted bench',x,s,2.16,.68,True),2.16,.68)
+            # Demountable back rails above the slatted seats.
+            d=part('Backrest',x+(.323 if x>9 else -.323),s,(0,1))
+            for u in [-.89,.89]:
+                d.rod('deck',(u,0,.41),(u,0,1.14),.027,True,10)
+            for z in [.64,.82,1]:
+                seat(d,'deck',0,0,z,2.14,.061,.125,.024,.012)
+    for x in [9.22,12.6]:
+        bench(piece('Shampoo slab',x,57.44,2.06,.81,True),2.06,.81)
+        seat(part('Marble',x,57.44),'chalk',0,0,.46,.88,2.11,.15,.096,.036)
+        bench(piece('Changing',x,59.87,1.49,.53,True),1.49,.53)
+
+def bench(t,length,depth):
+    for j in [-1,1]:
+        x=j*(length/2-.106)
+        for k in [-1,1]:
+            turn(t,'deck',x,k*(depth/2-.069),[(0,.047),(.044,.052),(.088,.035),(.277,.026),(.311,.043),(.33,.035),(.409,.047)],12)
+        t.box('deck',x,0,.348,.099,depth-.045,.06,True)
+    for j in range(5):seat(t,'deck',0,(j-2)*depth/5,.409,length,depth/5-.01,.051,.025,.006)
