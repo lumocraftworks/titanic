@@ -1,0 +1,35 @@
+"""Operable leaves. World coordinates are starboard, aft, up in metres."""
+from fittings import Parts
+
+leaves=[]
+
+def record(d,w,h,label='',kind='front',reverse=False):
+    x,s,z=d.origin
+    ux,us=d.axis[:2]
+    if reverse:ux,us=-ux,-us
+    leaves.append(dict(family=d.name,x=x,s=s,z=z,ux=ux,us=us,w=w,h=h,
+                       label=label or d.name,kind=kind,turn=-1 if reverse else 1))
+
+def accommodation(routes,batches,deck):
+    from skin import zone
+    for _,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']:
+        if any(t in label.lower() for t in ['cross passage','branch','alley','wash passage','single cabin passage']):continue
+        w=width-.032
+        # Keep the approaches to the perpendicular C-67 and C-73 wardrobes clear.
+        hand=-1 if label in ('C-69','C-75') else 1
+        t=Parts(batches,'RoomLeaf',zone(s),(x,s,deck(x,s,'C')),(0,hand) if axis=='x' else (1,0))
+        # Keep a single moving assembly in the regional file, including both handles.
+        record(t,w,2.04,label,'room')
+        t.box('deck',0,0,.026,w,.04,2.014,True)
+        for face in (-1,1):
+            for z,h in [(.14,.41),(.69,.42),(1.24,.67)]:
+                t.box('deck',0,face*.022,z,w-.16,.022,h,True)
+                for j in [-1,1]:
+                    t.box('deck',j*(w/2-.08),face*.034,z,.026,.018,h,True)
+                for a in [z,z+h]:t.box('deck',0,face*.034,a,w-.14,.018,.024,True)
+            t.box('port',0,face*.034,.18,w-.23,.007,.33,True)
+            for j in range(8):t.box('deck',0,face*.041,.19+j*.04,w-.23,.016,.019,True)
+            u=w/2-.068
+            t.box('buff',u,face*.026,.872,.054,.02,.198,True)
+            t.rod('buff',(u,0,.99),(u,face*.073,.99),.021,True)
+            t.rod('buff',(u,face*.073,.99),(u-.115,face*.073,.99),.015,True)

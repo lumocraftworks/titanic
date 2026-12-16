@@ -52,13 +52,7 @@ def fit(q,nav,batches,deck):
             for z,h,w,l,m in [(.25,.13,2,.98,'deck'),(.38,.17,1.96,.96,'chalk'),(.55,.076,1.39,.98,'chalk')]:
                 t.box(m,.26 if z==.55 else 0,0,z,w,l,h,True)
             t.box('chalk',-.708,0,.553,.41,.74,.116,True)
-            for h in [-1,1]:
-                z=.98 if h<0 else .687
-                t.box('deck',h*.99,0,.31,.048,.93,z-.36,True)
-                for j in [-1,1]:
-                    t.rod('deck',(h*.99,j*.464,0),(h*.99,j*.464,z),.034,True)
-                    t.rod('buff',(h*.99,j*.464,z),(h*.99,j*.464,z+.049),.043,True)
-                for j in range(-3,4):t.box('deck',h*.99+.026,j*.124,.42,.018,.032,z-.49,True)
+            bedstead(t)
         s=(v+u)/2
         x=-8.78
         s-=side*.56
@@ -94,7 +88,7 @@ def fit(q,nav,batches,deck):
         t.box('deck',0,0,.401,.47,.46,.07,True)
         for j in [-1,1]:
             for k in [-1,1]:t.box('deck',j*.2,k*.2,0,.038,.038,.92 if k==side else .41,True)
-        for z in [.62,.734,.85]:t.box('deck',0,side*.2,z,.44,.036,.078,True)
+        upholstered(t,side)
     mid=(b+c)/2
     for side in [-1,1]:
         x=-8.63
@@ -126,14 +120,44 @@ def fit(q,nav,batches,deck):
     for _,s,x,w,name,axis in nav['suiteDoors']:
         t=part('Threshold',x,s,(0,1) if axis=='x' else (1,0))
         t.box('buff',0,0,.002,w,.122,.011,True)
-        if name not in ("C-74","C-76","C-78","C-80"):continue
-        sign=-1 if name=='C-76' else 1
-        S=s+sign*(w/2-.028)
-        t=part('Door',x-.45,S)
-        block(x-.45,S,.81,.063)
-        t.box('deck',0,0,.026,.806,.044,2.06,True)
-        for side in (-1,1):
-            for z,h in [(.16,.57),(.91,1.016)]:
-                t.box('deck',0,side*.022,z,.61,.024,h,True)
-            t.rod('buff',(-.31,0,.94),(-.31,side*.074,.94),.025,True)
-            t.rod('buff',(-.31,side*.074,.94),(-.19,side*.074,.94),.016,True)
+
+def upholstered(t,side):
+    # Padded back within the existing chair envelope.
+    t.box('deck',0,side*.191,.526,.41,.071,.366,True)
+    t.box('deck',0,side*.18,.886,.364,.062,.046,True)
+    t.box('deck',0,0,.464,.43,.396,.054,True)
+    for j in [-1,1]:
+        t.rod('deck',(j*.182,side*.188,.891),(j*.182,side*.188,.92),.027,True)
+
+def bedstead(t):
+    # Olympic C-76 comparative profile, head to local -X.
+    for end in [-1,1]:
+        top=.992 if end<0 else .793
+        u=end*.984
+        t.box('deck',u,0,.29,.047,.925,top-.29,True)
+        for face in [-1,1]:
+            t.box('deck',u+face*.027,0,.365,.013,.789,top-.448,True)
+            for v in [-.396,.396]:
+                t.box('deck',u+face*.034,v,.348,.012,.026,top-.41,True)
+        t.box('deck',u,0,top-.027,.078,.926,.054,True)
+        for j in [-1,1]:
+            v=j*.46
+            for z,h,r in [(0,.08,.041),(.08,top-.08,.028),(.21,.06,.044),
+                          (top-.11,.054,.042),(top,.038,.046),(top+.038,.046,.031)]:
+                t.rod('deck',(u,v,z),(u,v,z+h),r,True,10)
+            # The padded ends taper toward the mattress.
+            rows=[]
+            for i in range(11):
+                a=i/10
+                x=end*(.954-.245*a)
+                high=.595+(top-.595)*(1-a*a)**.5
+                rows.append([(x,v+offset,z) for offset,z in
+                    [(-.031,.548),(.031,.548),(.031,high-.014),(.016,high),(-.016,high),(-.031,high-.014)]])
+            t.sweep('deck',rows,True)
+    for j in [-1,1]:
+        t.box('chalk',0,j*.445,.046,1.88,.026,.241,True)
+        for i in range(-13,14):
+            t.box('chalk',i*.068,j*.463,.049,.036,.021,.228,True)
+        t.box('chalk',0,j*.47,.253,1.87,.027,.036,True)
+    t.sweep('deck',[[(x,i*.1,z) for x,z in [(-1.008,.993),(-.96,.993),(-.96,1.012+.075*(1-(i/4)**2)),(-1.008,1.012+.075*(1-(i/4)**2))]] for i in range(-4,5)],True)
+    t.pipe('deck',[(-.984,i*.1,1.012+.075*(1-(i/4)**2)) for i in range(-4,5)],.025,True)

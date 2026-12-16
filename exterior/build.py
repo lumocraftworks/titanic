@@ -319,6 +319,9 @@ import plant26
 plant26.install(q,routes,batches)
 from spars import spars
 spars(q,batches,deck_z,routes)
+import doors29
+doors29.accommodation(routes,batches,deck_z)
+routes['leaves']=doors29.leaves
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),

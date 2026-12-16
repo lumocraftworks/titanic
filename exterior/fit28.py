@@ -33,9 +33,16 @@ def study(nav):
         if k=='C':
             nav['cabinStarts'].append([name,X,S,atan2((r+l)/2-X,S-(a+b)/2)])
         def place(style,length,depth,tall=False):
-            for u,v,sign,axis in [(a,b,-1,0),(a,b,1,0),(l,r,1,1),(l,r,-1,1)]:
+            edges=[(a,b,-1,0),(a,b,1,0),(l,r,1,1),(l,r,-1,1)]
+            special=k=='C' and 55<n<=94 and n!=62
+            if special and style=='Bed':edges=edges[2:]+edges[:2]
+            for u,v,sign,axis in edges:
                 if v-u<length+.20:continue
-                for t in [u+.10+length/2,v-.10-length/2,(u+v)/2]:
+                low,high=u+.10+length/2,v-.10-length/2
+                candidates=[low,high,(u+v)/2]
+                if special and style=='Bed' and axis and l>0:candidates[:2]=[high,low]
+                if k=='C':candidates.extend(low+i*.1 for i in range(1,int((high-low)*10)+1))
+                for t in candidates:
                     if axis:
                         x,s=t,(a+.10+depth/2 if sign<0 else b-.10-depth/2)
                         w,h=length,depth
@@ -60,15 +67,22 @@ def study(nav):
                 place('Desk',1.06,.55)
                 place('Seat',.49,.49)
             else:
-                bed=place('Bed',1.97,.84) or place('Bed',1.90,.733) or place('Bed',1.81,.69)
+                def berth(tall=False):
+                    return place('Bed',1.97,.84,tall) or place('Bed',1.90,.733,tall) or place('Bed',1.81,.69,tall)
+                bed=berth(places(n)==3) or berth()
                 assert bed,name
-                if n not in SINGLES and (55<=n<=94 or n in [96,98,100,102]):
+                if places(n)==3:
+                    berth() or place('Sofa',1.78,.66)
+                elif n not in SINGLES and (55<=n<=94 or n in [96,98,100,102]):
                     place('Bed',1.97,.84) or place('Sofa',1.78,.66)
                 elif n not in SINGLES:
                     place('Sofa',1.78,.66)
             place('Basin',.73,.48)
             place('Press',.79,.51,True)
-            place('Seat',.49,.49)
+            if n in SINGLES:place('Sofa',1.78,.66)
+            if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
+            if 55<n<95 and n!=62:place('Sofa',1.78,.66)
+            if n not in (55,62):place('Seat',.49,.49)
         elif 'WC' in name or 'lavatory' in name:
             place('WC',.57,.76)
             if 'bath' in name:place('Bath',1.54,.71)
@@ -94,6 +108,7 @@ def furnish(nav,batches,deck):
     from skin import zone
     study(nav)
     nav['pullman']=[]
+    nav['upper29']=[]
     for name,style,x,s,w,h,sign,axis in nav['fit28']:
         length,depth=(w,h) if axis else (h,w)
         part=Parts(batches,'Accommodation.'+style,zone(s),(x,s,deck(x,s,'C')),(sign,0) if axis else (0,sign))
@@ -104,9 +119,12 @@ def furnish(nav,batches,deck):
             bed=style=='Bed'
             box('deck',0,0,.21,length-.06,depth-.06,.13)
             box('chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
-            if bed and name.startswith('C-') and int(name[2:]) in PULLMAN:
+            cabin=int(name[2:]) if name.startswith('C-') and name[2:].isdigit() else None
+            optional=cabin in PULLMAN
+            usual=cabin and places(cabin)==3 and cabin not in (7,32,33,38,39)
+            if bed and (optional or usual) and name not in nav['pullman']+nav['upper29']:
                 # Inferred folded panel, hinges and latch. Keep the bed clear.
-                nav['pullman'].append(name)
+                nav['pullman' if optional else 'upper29'].append(name)
                 box('deck',0,-D+.056,1.233,length-.035,.092,.69)
                 box('chalk',0,-D+.107,1.303,length-.164,.02,.55)
                 for j in [-1,1]:
@@ -128,15 +146,28 @@ def furnish(nav,batches,deck):
                     rod('deck',u,v,0,H,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
-                    for k in range(-2,3):box('deck',j*(L-.068),k*depth/7,.405,.021,.031,H-.48)
+                    box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
+                    box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
+                    for k in [-1,1]:
+                        rod('deck',u,k*(D-.04),H-.12,.04,.039)
+                    if name.startswith('C-') and 55<=int(name[2:])<=94:
+                        box('chalk',0,j*(D-.04),.052,length-.17,.024,.196)
+                        for i in range(-10,11):
+                            box('chalk',i*.083,j*(D-.025),.052,.038,.017,.193)
         elif style=='Press':
-            box('deck',0,-.033,0,length-.058,depth-.08,1.95)
-            for z in [.06,1.94]:box('deck',0,-.029,z,length,depth-.064,.063)
+            from doors29 import record
+            box('deck',0,-D+.026,0,length-.058,.038,1.95)
+            for z in [.06,.4,1.81,1.94]:box('deck',0,-.047,z,length,depth-.119,.052)
             for j in [-1,1]:
+                box('deck',j*(L-.024),-.047,.08,.045,depth-.119,1.86)
                 u=j*L*.49
-                box('deck',u,D-.071,.162,L-.037,.056,1.695)
-                for z in [.26,1.02]:box('deck',u,D-.039,z,L-.129,.023,.672)
-                rod('buff',j*.055,D-.023,.92,.105,.015)
+                panel=Parts(batches,'PressLeaf',zone(s),part.origin+part.axis*u+part.left*(D-.071),part.axis[:2])
+                panel.origin.z+=.162
+                record(panel,L-.037,1.695,name+' wardrobe','press',j>0)
+                panel.box('deck',0,0,0,L-.037,.056,1.695,True)
+                for z in [.098,.858]:panel.box('deck',0,.032,z,L-.129,.023,.672,True)
+                a=j*.055-u
+                panel.rod('buff',(a,.048,.758),(a,.048,.863),.015,True)
         elif style in ['Desk','Basin','Seat']:
             z=.43 if style=='Seat' else .78
             for j in [-1,1]:
@@ -145,7 +176,9 @@ def furnish(nav,batches,deck):
             box('chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049)
             if style=='Seat':
                 for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)
-                for Z in [.69,.82]:box('deck',0,-.19,Z,.39,.037,.07)
+                box('deck',0,-.185,.56,.376,.069,.335)
+                box('deck',0,-.185,.89,.334,.065,.045)
+                box('deck',0,0,.478,.45,.41,.047)
             else:
                 box('deck',0,-.015,.55,length-.04,depth-.065,.205)
                 rod('buff',0,D-.026,.632,.043,.023)

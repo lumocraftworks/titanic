@@ -24,12 +24,16 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True):
             d.girder('chalk',(0,.05,shoulder),(r*cos(i*pi/4),.05,shoulder+r*sin(i*pi/4)),.036,.028,True)
 
 def door(d,w,h,light=False):
+    from doors29 import record
+    if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
+        record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
+    fixed=Parts(d.batches,'FixedJamb.'+d.name,d.section,d.origin,d.axis[:2])
     d.box('deck',0,.035,.015,w,.065,h)
-    d.box('iron',0,.075,0,w+.16,.18,.035,True)
+    fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
     for j in [-1,1]:
-        d.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
+        fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
-    d.box('chalk',0,.064,h,w+.14,.162,.079,True)
+    fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
     for z in [.066,.87,h-.118]:
         d.box('deck',0,.079,z,w-.09,.04,.058,True)
     for z in [.28,1.04,h-.26]:

@@ -117,6 +117,9 @@ def openings(skin,register,q):
         def hatch(s,z,w,h,kind,windows=False):
             y=skin.sheer(s)+z
             sec=zone(s)
+            from doors29 import leaves
+            leaves.append(dict(family=kind,x=side*skin.x(s,y),s=s,z=y-h/2,w=w,h=h,
+                               ux=0,us=1,turn=side,kind='shell',label=kind+' port'))
             doors.append((s,z,w,h))
             def panel(name,m,u,v,b,l,d,near=True):
                 points=[(u+i*b/2,v+j*l/2,d) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]

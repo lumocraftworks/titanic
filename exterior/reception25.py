@@ -74,15 +74,20 @@ def fit(q,nav,batches,deck):
                 d.rod('chalk',(0,-.198,1.84),(.75*cos(t),-.198,1.84+.75*sin(t)),.017,True)
             for j in [-1,1]:d.box('chalk',j*.79,-.19,.91,.09,.1,.94,True)
         for s in [51.5,55.1]:
+            from doors29 import record
             d=part('GangwayDogs',hand*13.21,s,(0,-hand))
+            record(d,1.42,2.17,'D entrance shell door')
+            d.box('deck',0,-.068,0,1.42,.073,2.17,True)
+            for y in [-.67,0,.67]:d.box('buff',y,-.02,0,.043,.042,2.17,True)
+            jamb=part('GangwayFrame',hand*13.21,s,(0,-hand))
             for j in [-1,1]:
-                d.box('deck',j*.75,0,0,.103,.145,2.23,True)
+                jamb.box('deck',j*.75,0,0,.103,.145,2.23,True)
                 for z in [.24,1.09,1.94]:
                     d.rod('buff',(j*.675,.06,z-.071),(j*.675,.06,z+.071),.029,True)
                     d.box('iron',j*.56,.04,z-.028,.22,.035,.056,True)
                 d.rod('buff',(j*.11,.07,.92),(j*.11,.07,1.17),.017,True)
                 for z in [.92,1.17]:d.rod('buff',(j*.11,-.01,z),(j*.11,.08,z),.02,True)
-            for z in [0,2.17]:d.box('deck',0,0,z,1.6,.164,.067,True)
+            for z in [0,2.17]:jamb.box('deck',0,0,z,1.6,.164,.067,True)
         for s in [63.4,68.65,75.7,81.2,86.7,92.2,97.7,103.2]:
             for x in ([6.04,10.71] if s<73 else [6.04]):
                 d=part('Flutes',hand*x,s)

@@ -147,9 +147,6 @@ def rooms(q,routes,area,solid,box):
                 for z,w,h in [(0,.36,.26),(.26,.32,.054),(2.61,.32,.16),(2.77,.51,.09)]:
                     box('amidships','chalk',x,s,Z['d']+z,w,w,h)
             box('amidships','chalk',sign*8.21,s,Z['d']+2.86,10.22,.21,.21)
-        for s in [51.5,55.1]:
-            box('bridge','deck',sign*13.278,s,Z['d'],.073,1.42,2.17)
-            for y in [-.67,0,.67]:box('bridge','buff',sign*13.23,s+y,Z['d'],.042,.043,2.17)
     routes['cabinLeaves']=[]
 
 def radius(n):
