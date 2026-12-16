@@ -202,7 +202,7 @@ from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
 
-def furnish(q,batches,deck,register):
+def furnish(q,batches,deck,register,sheer):
     from joinery import frame
     p=q.passenger
     for _,face,s,x in leaves(p):
@@ -223,18 +223,26 @@ def furnish(q,batches,deck,register):
             if 136.65<s<154.2 and abs(s-143)>.42:
                 x=hand*13.27
                 frame(Parts(batches,'RestaurantWindow','after',(x,s,deck(x,s,'B')+.96),(0,-hand)),w,.895,False,2)
-        for s,h,D in register[key]['ports']:
+        # One diffusing inner panel over each stacked pair of outer lights.
+        rows=register[key]['ports']
+        pairs=[]
+        for s,h,D in rows:
             if not (60<s<107 and -4.7<h<-4.05):continue
-            x=hand*13.29
-            d=Parts(batches,'SaloonLights',zone(s),(x,s,deck(x,s,'d')+.94),(0,-hand))
-            frame(d,.93,1.54,False,3)
+            [(t,g)]=[(t,g) for t,g,_ in rows if abs(t-s)<.06 and -3.95<g<-3.3]
+            pairs.append(((s+t)/2,(sheer(s)+h+sheer(t)+g)/2))
+        for s,height in pairs:
+            pitch=min(abs(t-s) for t,_ in pairs if t!=s)
+            w=min(.93,pitch-.14,2*abs(s-p['dining'][0])-.36)
+            assert w>.42
+            d=Parts(batches,'SaloonLights',zone(s),(hand*13.29,s,height-.77),(0,-hand))
+            frame(d,w,1.54,False,3)
             for i in [-1,0,1]:
                 for k in range(5):
-                    u,z=i*.31,.15+k*.3
+                    u,z=i*w/3,.15+k*.3
                     d.pipe('iron',[(u+dx,.064,z+dz) for dx,dz in
-                           [(0,-.14),(.132,0),(0,.14),(-.132,0),(0,-.14)]],.008,True,4)
-            for j in range(1,5):d.box('chalk',0,.058,.3*j,.93,.03,.022,True)
-            d.box('chalk',0,.09,1.57,1.17,.21,.085,True)
+                           [(0,-.14),(w*.141,0),(0,.14),(-w*.141,0),(0,-.14)]],.008,True,4)
+            for j in range(1,5):d.box('chalk',0,.058,.3*j,w,.03,.022,True)
+            d.box('chalk',0,.09,1.57,w+.12,.21,.085,True)
         for x in [p['alley'][0]-p['alley'][1]/2,p['alley'][0]+p['alley'][1]/2]:
             for i in range(23):
                 s=61.25+i*3
@@ -256,13 +264,14 @@ def furnish(q,batches,deck,register):
     # Two pairs of transverse screens form recessed side bays on the plate.
     for side in [-1,1]:
         for s in dining25.dividers(p):
-            x=side*11.37
+            # Leave a shallow continuous recess behind the partition ends.
+            x=side*11.245
             d=Parts(batches,'SaloonBay',zone(s),(x,s,deck(x,s,'d')))
-            d.box('chalk',0,0,-.02,3.84,.085,2.84,True)
-            for z in [.082,.76,2.41,2.65]:d.box('chalk',0,0,z,3.87,.16,.103,True)
+            d.box('chalk',0,0,-.02,3.59,.085,2.84,True)
+            for z in [.082,.76,2.41,2.65]:d.box('chalk',0,0,z,3.61,.16,.103,True)
             for i in range(5):
-                d.box('chalk',-.01+(i-2)*.921,0,0,.089,.149,2.77,True)
-            d.box('deck',-side*1.89,0,0,.18,.29,2.78,True)
+                d.box('chalk',(i-2)*.854,0,0,.089,.149,2.77,True)
+            d.box('deck',-side*1.765,0,0,.18,.29,2.78,True)
 
 def chair_angle(n,i):
     return 2*pi*i/n+(pi/4 if n==4 else pi/2)

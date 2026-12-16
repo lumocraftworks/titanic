@@ -54,7 +54,7 @@ def tables():
             width=n*.706
             yield sign,s,sign*(12.26-width/2),width,n
 
-def furnish(q,nav,batches,deck,register):
+def furnish(q,nav,batches,deck,register,sheer):
     from joinery import frame
     def part(name,x,s,level,axis=(1,0)):
         return Parts(batches,'Second.'+name,'after' if s<184 else 'stern',(x,s,deck(x,s,level)),axis)
@@ -113,7 +113,7 @@ def furnish(q,nav,batches,deck,register):
         for s,z,w in register[key]['ports']:
             if 154.9<s<175.76 and -4.6<z<-4:
                 d=part('DiningLight',hand*12.88,s,'j',(0,-hand))
-                d.origin.z+=.84
+                d.origin.z=sheer(s)+z-.61
                 frame(d,w,1.22,False,2)
         for level,room in [('B','smoke'),('C','library')]:
             a,b,r,_=q.secondClass[room]
