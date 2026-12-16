@@ -137,3 +137,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Lamp room, baths and racquets
 
 [Study 33](sprint33.md) registers the lamp-room opening against Exhibit 14b and compares the D–G plates with The Shipbuilder, figures 87–89, and Joseph Wheat’s inquiry testimony. It distinguishes documented dimensions from fitted stair runs, thresholds, screening and furniture.
+
+## Forward B Deck passages and cabins
+
+[Study 41](sprint41.md) follows the B Deck strip of court exhibit 14b from the forward cabin banks to the baize doors and lift hall. The [berth key](https://www.encyclopedia-titanica.org/deck-plan-key.html) identifies the rooms with optional sofa provision. Furniture positions and hinge directions remain estimates.
