@@ -86,7 +86,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     deck('T',22.1,165.4,-13.18,13.18)
     deck('T',165.4,169.6,-9.84,9.84)
     from bridge import bridge
-    bridge(box,face,deck,routes,Z['T'])
+    bridge(box,face,deck,routes,Z['T'],q.wingCab)
     # Front coamings and transverse fascia beneath the bridge.
     for u,z,w in [(19,Z['A'],26.65),(15.24,0,26.2)]:
         for a,b in ([(-w/2,-4.68),(-3.42,w/2)] if z==0 else [(-w/2,w/2)]):

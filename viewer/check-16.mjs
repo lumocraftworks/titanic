@@ -27,10 +27,10 @@ for(const side of [-1,1]){
  assert(clear(side*q.court[2],-q.court[1],'A'))
  assert(!clear(side*9.7,-q.courtLights[0],'A'))
  assert(!clear(side*1.91,-164.84,'A'))
- assert(clear(side*13.22,-22.915,'T'))
- assert(!clear(side*14.04,-22.915,'T'))
- assert(!clear(side*13.22,-21.965,'T'))
- assert(!clear(side*13.22,-23.83,'T'))
+ assert(clear(side*13.22,-q.wingCab,'T'))
+ assert(!clear(side*14.04,-q.wingCab,'T'))
+ assert(!clear(side*13.22,-q.wingCab+.96,'T'))
+ assert(!clear(side*13.22,-q.wingCab-.96,'T'))
 }
 // Check the exported frame pitch and shared mesh once per regional file.
 for(const [key,count] of [['fine-bridge',6],['fine-after',8]]){

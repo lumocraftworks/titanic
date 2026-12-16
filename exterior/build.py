@@ -276,7 +276,7 @@ suite_trim(q,batches,deck_z)
 from expansion import expansion
 expansion(q,batches,deck_z)
 from bridge import instruments
-instruments(batches,routes,deck_z)
+instruments(batches,routes,deck_z,q.wingCab)
 from structure import structure
 structure(q,batches,deck_z,routes,fore)
 import passenger

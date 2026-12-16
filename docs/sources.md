@@ -1,5 +1,7 @@
 # Source register
 
+[Study 57](sprint57.md) registers both masts and bridge wings against the profile sheets and three departure photographs.
+
 [Study 56](sprint56.md) compares the stern lights, bow marks, hull silhouette, promenade and after canopy with period photographs and reconstructed elevations.
 
 [Study 35](sprint35.md) records the eleven viewer investigations, the fit of the after D compartments against No. 6 hatch, and the limits of the shipwide route survey.

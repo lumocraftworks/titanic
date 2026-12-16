@@ -98,8 +98,8 @@ for(const [side,k] of [['port',-1],['starboard',1]]){
  }
  for(const s of q.coveredLights)add(side+'.C.CoveredLights',null,s,null,.78,.86,'open frame')
  for(const [start,n] of [[30.1,13],[48.87,29]])for(let i=0;i<n;i++)add('A.Sash',k*13.12,start+i*1.3716,null,.96,1.12,'lowered')
- for(const s of [21.955,23.875])add('T.wing',k*13.22,s,null,.783,.877,'open frame')
- add('T.wing',k*14.08,22.915,null,.783,.877,'open frame')
+ for(const s of [q.wingCab-.96,q.wingCab+.96])add('T.wing',k*13.22,s,null,.783,.877,'open frame')
+ add('T.wing',k*14.08,q.wingCab,null,.783,.877,'open frame')
 }
 for(let i=-4;i<=4;i++)add('T.shelter',i*.925,19.82,null,.846,1.05,'open frame')
 for(let i=-2;i<=2;i++)add('T.wheelhouse',i*.93,24,null,.788,.97,'open frame')

@@ -1,10 +1,10 @@
-"""Masthead elevations refer to the trial waterplane, independent of sheer."""
+"""Profile intercepts and truck elevations use the fixed B datum, independent of loading."""
 from math import cos,sin,tau
 from fittings import Parts
 
 def spars(q,batches,deck,nav):
-    top=q.water+205*.3048
-    start=-3.55
+    top=q.masthead
+    start=q.foremast
     def axis(s,h):
         return (0,-s-h*q.mastRake,h)
     for s,sec,base in [(start,'bow',0),(q.mainmast,'after',-3.9)]:
@@ -25,19 +25,26 @@ def spars(q,batches,deck,nav):
     # Single heavy boom shipped upright on the aft face. Heel and mast bands.
     def boom(z):
         return (0,axis(start,z)[1]-.79,z)
-    d.rod('buff',boom(1.10),boom(22.91),.151,n=16)
-    for h in [1.3,5.4,13.85,22.6]:
+    heel=q.derrickHeel
+    # The heel pin stands on a tapered stool between the two steam winches.
+    foot=boom(heel)[1]
+    bed=deck(0,-foot,'B')
+    d.sweep('iron',[[(r*cos(i*tau/16),foot+r*sin(i*tau/16),h)
+                     for i in range(16)] for h,r in [(bed-.02,.145),(heel-.55,.145),(heel-.2,.09)]])
+    d.rod('iron',(0,foot,heel-.24),(0,foot,heel),.072)
+    d.rod('buff',boom(heel),boom(22.61),.151,n=16)
+    for h in [heel+.15,5.4,13.85,22.3]:
         d.rod('iron',axis(start,h),boom(h),.091)
         d.rod('iron',boom(h-.115),boom(h+.115),.192,n=14)
-    for h in [1.13,22.93]:
+    for h in [heel,22.63]:
         y=boom(h)[1]
         d.rod('iron',(-.236,y,h),(.236,y,h),.175,n=16)
     for x in [-.18,.18]:
-        d.rod('iron',(x,boom(1.15)[1]-.18,1.15),(x,boom(22.93)[1]-.18,22.93),.019)
-        d.rod('iron',(x,boom(22.93)[1]-.18,22.93),axis(start,33),.022)
+        d.rod('iron',(x,boom(heel)[1]-.18,heel),(x,boom(22.63)[1]-.18,22.63),.019)
+        d.rod('iron',(x,boom(22.63)[1]-.18,22.63),axis(start,33),.022)
     # Pin and cheek at each upright boom sheave.
     for j in [-1,1]:
-        for h in [1.15,22.93]:
+        for h in [heel,22.63]:
             b=boom(h)
             d.rod('port',(j*.181,b[1],h),(j*.242,b[1],h),.069,True,10)
             d.rod('iron',(j*.242,b[1],h),(j*.261,b[1],h),.047,True,6)

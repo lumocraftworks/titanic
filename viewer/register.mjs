@@ -2,8 +2,8 @@
 // Fit one pinhole camera. Do not move the hull to force agreement.
 import {Vector3,PerspectiveCamera} from 'three'
 import q from '../exterior/controls.json' with {type:'json'}
-import {sheer} from './walk.js'
-const mast=q.water+205*.3048
+import {sheer,floor} from './walk.js'
+const mast=q.masthead
 // File:Titanic leaving Southampton.png at 1000 x 600, port bow.
 const port=process.argv.includes('--port')
 const half=port?300:367.5
@@ -11,13 +11,13 @@ const marks=[
  ['Stem',0,1.56,-38.1,933,402],
  ['Waterline',0,q.water,-36.65,921,536],
  ['Counter',0,sheer(230.96),230.96,20,449],
- ['Foremast',0,mast,-3.55+mast*q.mastRake,689,8],
+ ['Foremast',0,mast,q.foremast+mast*q.mastRake,689,8],
  ['Mainmast',0,mast,q.mainmast+mast*q.mastRake,138,190],
  ...q.funnels.map((s,i)=>{
    const h=q.keel+(i===0||i===3?163+8/12:165+2/12)*.3048-3.7338/Math.sqrt(37)
    return ['Uptake '+(i+1),0,h,s+(h-8.25-sheer(s))/6,...[[527,226],[401,249],[298,269],[212,288]][i]]
  }),
- ['Wing',13.22,5.6388+sheer(22)+2.49-.07,22,488,352],
+ ['Wing',13.22,floor(13.22,-q.wingCab,'T')+2.49,q.wingCab,488,352],
 ]
 if(port){
  const pixels=[[250,334],[255,503],[831,402],[460,4],[769,209],

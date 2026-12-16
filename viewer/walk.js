@@ -65,8 +65,8 @@ export const views=[
  ['Working passage · crew ascent',-5.85,-q.stewards[3],Math.PI/2,.17,'E'],
  ['Service stair · return on D',1.95,-q.stewards[3]-1,-Math.PI/2,-.08,'d'],
  ['Service stair · down from A',1.95,-q.stewards[3],-Math.PI/2,-.56,'A'],
- ['Bridge · starboard cab',9.68,-22.915,Math.PI/2,-.052,'T'],
- ['Bridge · port cab',-9.68,-22.915,-Math.PI/2,-.052,'T'],
+ ['Bridge · starboard cab',9.68,-q.wingCab,Math.PI/2,-.052,'T'],
+ ['Bridge · port cab',-9.68,-q.wingCab,-Math.PI/2,-.052,'T'],
  ['Wheelhouse · chart room',q.chart[0]*2.1,-26.26,aft,-.09,'T'],
  ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T'],
  ['Port · verandah entrance',-q.court[2],-167.2,0,-.065,'A'],
@@ -570,7 +570,7 @@ export function zone(x,y,level='W'){
    if(space)return 'Boat Deck · '+space[1]
  }
  if(level==='T'&&x>3.3&&x<8.46&&s>62&&s<80.4)return s<nav.gym.start?'Boat Deck · forward gym compartment (inferred)':'Boat Deck · Gymnasium'
- if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
+ if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-q.wingCab)<.94)return 'Boat Deck · wing cab'
  if(level==='A'&&Math.abs(x)>3.15&&Math.abs(x)<9.75&&-y>q.court[0]&&-y<q.court[1])return 'A Deck · verandah café'
  if(level==='z')return 'E Deck · dining stairs'
  if(level==='m')return -y<q.passage.dining[0]?'F Deck · forward dining':'F Deck · after dining'
@@ -595,9 +595,9 @@ export function zone(x,y,level='W'){
  if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
 }
-export const machinery=[[0,10.15,2.7,1.5,1.03],[0,1.55,3.5,1.35,.95],
+export const machinery=[[0,10.15,2.7,1.5,1.03],[0,q.foreWinch,3.5,1.35,.95],
  ...[-1,1].map(side=>[side*1.4,21.4,1.22,2.4,1.15])]
-export const mast=[0,3.55,.48]
+export const mast=[0,-q.foremast,.598]
 const boxes=[...machinery]
 for(const [key,[y,b,l]] of Object.entries(p.hatches_y_width_length_height)){
  const end=key.startsWith('C')?Math.min(0,y+l/2):y+l/2
@@ -605,7 +605,7 @@ for(const [key,[y,b,l]] of Object.entries(p.hatches_y_width_length_height)){
  const extra=key==='B.No1'?.48:0
  boxes.push([0,(y-l/2+end+extra)/2,b+(extra?2*extra:.05),end-y+l/2+extra])
 }
-const rounds=[mast]
+const rounds=[mast,[0,-q.foremast-.79-q.derrickHeel*q.mastRake,.145]]
 for(const [y,x] of p.capstans_y_offset)for(const s of [-1,1])rounds.push([s*x,y,p.drum_radius])
 // Deck identity is independent of height or viewpoint. Only crossing a stair
 // mouth from its approach side can change level.
@@ -646,7 +646,7 @@ function usable(x,s,level){
      level===deck&&s>=a&&s<=b&&side*x>l+(r-l)*(s-a)/(b-a)))return false
    if((level==='P'||level==='C')&&Math.abs(x)+.43>interp(q.widths,s))return false
    if(level==='P'&&[215.65,223.9].some((u,i)=>Math.hypot(Math.abs(x)-(i?4.12:6.48),s-u)<.78))return false
-   if(['A','B','C'].includes(level)&&Math.hypot(x,s-q.mainmast)<.95)return false
+   if(['A','B','C'].includes(level)&&Math.hypot(x,s-q.mainmast-(floor(x,-s,level)+.8)*q.mastRake)<.95)return false
    if(level==='C'&&nav.returns.some(([side,a,b,l,r])=>s>=a&&s<=b&&side*x>=3&&side*x<l+(r-l)*(s-a)/(b-a)+pad))return false
    // The promenade continues beyond the Boat Deck shoulder. Allow the
    // turn across the open deck, keeping clear of the crane controls.

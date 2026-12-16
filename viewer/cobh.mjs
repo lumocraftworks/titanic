@@ -2,12 +2,12 @@
 import {Vector3,PerspectiveCamera} from 'three'
 import {fit} from './fit.mjs'
 import {q,sheer} from './walk.js'
-const mast=q.water+205*.3048
+const mast=q.masthead
 const marks=[
  ['Stem',1.56,-38.1,639,214],
  ['Bow at water',q.water,-36.65,637,253],
  ['Counter',sheer(230.96),230.96,60,200],
- ['Foremast',mast,-3.55+mast*q.mastRake,575,96],
+ ['Foremast',mast,q.foremast+mast*q.mastRake,575,96],
  ['Mainmast',mast,q.mainmast+mast*q.mastRake,197,55],
  ...q.funnels.map((s,i)=>{
    const h=q.keel+(i===0||i===3?163+8/12:165+2/12)*.3048-3.7338/Math.sqrt(37)

@@ -304,8 +304,6 @@ F,port,21.700,-12.348,-10.127,0.212,0.212,0.250,shell.Lights.glass,surface,5,,
 F,starboard,21.700,12.348,-10.127,0.221,0.221,0.260,shell.Lights.glass,surface,5,,
 E,starboard,21.700,12.541,-7.317,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 D,starboard,21.700,13.131,-4.827,0.487,0.586,0.690,shell.Lights.glass,surface,5,,
-T,port,21.955,-13.220,,0.783,0.877,,T.wing,open frame,,,
-T,starboard,21.955,13.220,,0.783,0.877,,T.wing,open frame,,,
 A,port,22.079,-7.580,3.782,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
 A,port,22.079,-5.990,3.790,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
 A,port,22.079,-3.560,3.799,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
@@ -316,27 +314,29 @@ A,starboard,22.079,2.680,3.801,0.630,1.036,,shell.A.Front.glass,component,,skin,
 A,starboard,22.079,3.560,3.799,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
 A,starboard,22.079,5.990,3.790,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
 A,starboard,22.079,7.580,3.782,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
+T,port,22.140,-13.220,,0.783,0.877,,T.wing,open frame,,,
+T,starboard,22.140,13.220,,0.783,0.877,,T.wing,open frame,,,
 B,port,22.430,-9.551,0.919,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
 B,port,22.430,-9.425,0.920,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
 B,starboard,22.430,9.425,0.920,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
 B,starboard,22.430,9.551,0.919,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
 C,port,22.600,-13.408,-1.650,0.335,0.335,0.430,shell.CabinReveal.pane,through,,,
 C,starboard,22.650,13.410,-1.652,0.335,0.335,0.430,shell.CabinReveal.pane,through,,,
-T,port,22.915,-14.080,,0.783,0.877,,T.wing,open frame,,,
-T,starboard,22.915,14.080,,0.783,0.877,,T.wing,open frame,,,
+T,port,23.100,-14.080,,0.783,0.877,,T.wing,open frame,,,
+T,starboard,23.100,14.080,,0.783,0.877,,T.wing,open frame,,,
 D,port,23.550,-13.210,-4.875,0.487,0.586,0.690,shell.Lights.glass,surface,5,,
 E,port,23.550,-12.681,-7.375,0.331,0.331,0.390,shell.Lights.glass,surface,5,,
 F,port,23.550,-12.515,-10.185,0.212,0.212,0.250,shell.Lights.glass,surface,5,,
 F,starboard,23.550,12.515,-10.185,0.212,0.212,0.250,shell.Lights.glass,surface,5,,
 E,starboard,23.550,12.681,-7.375,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 D,starboard,23.550,13.210,-4.875,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
-T,port,23.875,-13.220,,0.783,0.877,,T.wing,open frame,,,
-T,starboard,23.875,13.220,,0.783,0.877,,T.wing,open frame,,,
 T,port,24.000,-1.860,,0.788,0.970,,T.wheelhouse,open frame,,,
 T,port,24.000,-0.930,,0.788,0.970,,T.wheelhouse,open frame,,,
 T,centre,24.000,0.000,,0.788,0.970,,T.wheelhouse,open frame,,,
 T,starboard,24.000,0.930,,0.788,0.970,,T.wheelhouse,open frame,,,
 T,starboard,24.000,1.860,,0.788,0.970,,T.wheelhouse,open frame,,,
+T,port,24.060,-13.220,,0.783,0.877,,T.wing,open frame,,,
+T,starboard,24.060,13.220,,0.783,0.877,,T.wing,open frame,,,
 D,port,24.450,-13.242,-4.908,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
 E,port,24.450,-12.746,-7.408,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 E,starboard,24.450,12.746,-7.408,0.331,0.332,0.390,shell.Lights.glass,surface,5,,

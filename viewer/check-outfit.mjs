@@ -58,7 +58,39 @@ assert(!clear(0,30.85)&&clear(-.65,30.85))
 assert(!clear(0,crane-reach))
 const bower=bounds('Bower.iron')
 assert(bower.max.x>3&&Math.abs(bower.max.x+bower.min.x)<.002)
-assert(Math.abs(bounds('Spar.buff').max.y-q.water-205*.3048)<.001)
+// GLB axes are athwartships, height, station. Check both trucks and
+// both feet independently so a single correct mast cannot mask the other.
+function vertices(name){
+ const points=[]
+ meshes.get('shell.'+name).traverse(o=>{
+   if(!o.isMesh)return
+   const v=o.geometry.attributes.position
+   for(let i=0;i<v.count;i++)points.push(new Vector3().fromBufferAttribute(v,i).applyMatrix4(o.matrixWorld))
+ })
+ return points
+}
+const spars=vertices('Spar.buff')
+for(const [s,h] of [[q.foremast,0],[q.mainmast,-3.9]]){
+ for(const height of [h,q.masthead]){
+   const ring=spars.filter(p=>Math.abs(p.y-height)<.001&&Math.abs(p.z-s)<10)
+   assert(ring.length>=24)
+   const centre=new Box3().setFromPoints(ring).getCenter(new Vector3())
+   assert(Math.abs(centre.z-s-height*q.mastRake)<.001)
+ }
+}
+const beds=vertices('SteamWinch.iron').filter(p=>p.z>-5)
+assert(beds.length>0)
+const forward=Math.min(...beds.map(p=>p.z))
+const collar=vertices('ForeRig.iron').filter(p=>p.y<.6&&p.z<q.foremast+.8)
+assert(collar.length>0&&forward-Math.max(...collar.map(p=>p.z))>.1)
+assert(Math.abs(bounds('ForeRig.buff').min.y-q.derrickHeel)<.04)
+assert(!clear(0,-q.foremast,'W')&&clear(0,3.65,'W'))
+for(const level of ['A','B'])assert(!clear(0,-q.mainmast,level))
+for(const side of [-1,1]){
+ const lamp=vertices('Signal.glass').filter(p=>side*p.x>12)
+ assert(lamp.length>0)
+ assert(Math.abs(new Box3().setFromPoints(lamp).getCenter(new Vector3()).z-q.wingCab)<.001)
+}
 assert(Math.abs(bounds('ForeRig.chalk').min.y-q.water-90*.3048+.08)<.001)
 assert(Math.abs(bounds('Docking.deck').min.z-216.615)<.25)
 for(const sign of [-1,1]){

@@ -176,7 +176,7 @@ async function init(){
    AftCourt:[2.82,floor(2.82,-177.1,'A')+1.5,177.1,2.18,floor(2,-164.6,'A')+1.95,164.6,38],
    Spedden:[-5.44,floor(-5.44,-166.5,'A')+1.38,166.5,3.8,floor(2,-166,'A')+1.04,166,42],
    Gym:[11.99262,5.34729,79.9538,9.76086,5.10525,70.20903,46.73041],
-   WingCab:[8.82,floor(8.82,-22.915,'T')+1.39,22.915,13.22,floor(13.22,-22.915,'T')+1.21,22.915,45],
+   WingCab:[8.82,floor(8.82,-q.wingCab,'T')+1.39,q.wingCab,13.22,floor(13.22,-q.wingCab,'T')+1.21,q.wingCab,45],
    BowWell:[11.94,floor(11.94,-19.85,'A')+1.6,19.85,10.6,floor(10.6,1,'W')-1.45,-1,42],
    Counter:[-34,-14,238,0,-13.84,221,42],
    Wake:[1.34,floor(1.34,-181.4,'A')+1.55,181.4,1.38,1.24,208.4,35],
@@ -187,11 +187,11 @@ async function init(){
  }
  const angles={
    ...Object.fromEntries(Object.entries(photos).map(([k,v])=>[k,orbit(v)])),
-   Cobh:[-.751145,.085561,423.469173,79.008262,-47.671643],
+   Cobh:[-.77684,.080882,429.775115,79.238427,-46.206324],
    Browne:[-Math.PI/2-az,-tilt,distance,bs-distance*Math.cos(az)*Math.cos(tilt),
            floor(bx,-bs,'A')+eyeOffset+distance*Math.sin(tilt),bx+distance*Math.sin(az)*Math.cos(tilt)],
-   Departure:[1.043169,-.058024,299.097563,47.173675,7.461807],
-   PortBow:[2.008741,-.113802,171.047341,17.90423,9.540349],
+   Departure:[1.056287,-.056159,308.46159,47.874345,7.430639],
+   PortBow:[1.995348,-.10979,176.488638,18.665652,9.45451],
    Rudder:[-.39,-.09,16,223,-16.7],
    ShelterC:[.15,.04,9,175.6,-2.68,13.55],
    Hatch1:[.65,.8,6,-13.75,.94],
@@ -580,13 +580,13 @@ async function init(){
      // cameras above water while allowing a view from below the overhang.
      const aftLimit=study==='SternLights'?-.39:study==='SternProfile'?-.08:0
      const wetLimit=Math.max(aftLimit,Math.asin(clamp((q.water+.25-elevation)/range,-1,0)))
-     pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.113802:departure?-.058024:wetLimit):-1.43,1.45)
+     pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.10979:departure?-.056159:wetLimit):-1.43,1.45)
      // Preserve the user's orbit zoom while fitting the hull after rotation.
      const distance=study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
      camera.position.set(targetX+distance*Math.cos(yaw)*Math.cos(pitch),elevation+distance*Math.sin(pitch),focus-distance*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
      if(browne)camera.rotateZ(bank)
-     if(departure)camera.rotateZ(study==='Cobh'?.004536:portBow?-.043795:.021109)
+     if(departure)camera.rotateZ(study==='Cobh'?.002507:portBow?-.038219:.016922)
 
    }else{
    if(climb){
@@ -607,7 +607,7 @@ async function init(){
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
-   const fov=overview&&photos[study]?photos[study][6]:overview&&study==='Cobh'?2*Math.atan(Math.max(335,450/camera.aspect)/1098.300953)*180/Math.PI:overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
+   const fov=overview&&photos[study]?photos[study][6]:overview&&study==='Cobh'?2*Math.atan(Math.max(335,450/camera.aspect)/1146.416131)*180/Math.PI:overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1328.797832:2373.795128))*180/Math.PI:61
    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
    if(doors.advance(dt,overview?null:camera.position))renderer.shadowMap.needsUpdate=true
    manager.closeDetail(camera.position)
