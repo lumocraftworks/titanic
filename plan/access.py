@@ -23,7 +23,7 @@ def connections(q,nav,layout):
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
-        if low=='ER' or name=='Mail stair':continue
+        if low=='ER' or name.startswith('Provisions') or name in ('Mail stair','Court return'):continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
         link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:
@@ -112,7 +112,10 @@ def connections(q,nav,layout):
     for a,b,s,x,n in [('E','F',30,4.3,'Forward accommodation stair'),('C','B',-27,0,'Forepeak stores hatch'),
         ('G','Orlop',11,2,'Baggage service'),('G','F',162,-3.95,'Stores service stair'),
         ('G','Orlop',166,0,'Dynamo access')]:
-        link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
+        if n=='Stores service stair':
+            u,v,X,_,w=q['provisions37']
+            link('flight',n,['G',u,-X,'i'],['F',v,-X,'l'],w,'model · comparative stair · fit inferred')
+        else:link('proposed',n,[a,s,x],[b,s,x],None,'inferred')
     # Wreck Commissioner's report, Decks and accommodation, Crew.
     # These are endpoints of escape routes, not straight flights or extra
     # stops on each intervening deck. Fit two rooms to each working funnel.

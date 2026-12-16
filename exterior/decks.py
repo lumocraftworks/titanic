@@ -236,7 +236,13 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     import racquets33
     racquets33.build(q,routes,area,solid,box)
     routes['stairs'].append(['Mail stair','g','f',6,16.96,14.02,1.12])
+    lane=next(row for row in routes['stairs'] if row[1:3]==['f','E'] and -6<row[3]<0)
+    routes['stairs'].append(['Court return','g','f',*lane[3:]])
+    a,b,low,high,width=q.provisions37
+    routes['stairs'].extend([['Provisions upper','l','E',-high,b,a,width],
+                             ['Provisions lower','i','l',-low,a,b,width]])
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
+        Z={**q.levels,'E':q.levels['k']} if name=='Provisions upper' else q.levels
         stock=q.stairStock
         grip=stock['railHeight']
         def point(c,s,z):return (s,c,z) if axis else (c,s,z)
@@ -254,7 +260,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*(i+.5)/n,z-rise-.025,w,abs(v-u)/n,rise+.025)
                 continue
-            if name.startswith(('Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
+            if name.startswith(('Provisions','Court return','Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*i/n,z-rise-.025,w,.047,rise+.025)
                 tread('buff',x,u+(v-u)*i/n,z-.026,w,.068,.023)

@@ -362,7 +362,7 @@ E037,E,Engineers’ mess,S,140,146.8,-14,-9.8354,-8.6868,estimate,X843
 E038,E,Engineers’ mess,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X844
 E039,E,Engineers’ mess,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X845
 E040,E,Medical staff and facilities,S,151,157,-14,-7.0754,-8.6868,estimate,X846
-E041,E,Potato store,S,157,161.95,-14,-7.0754,-8.6868,estimate,X847
+E041,E,Potato store,S,157,161.95,-14,-7.0754,-8.6868,estimate,X847 X1255
 E042,E,Third-class permanent rooms,C,15.7,25,7.52,14,-8.6868,estimate,X1068
 E043,E,Alternate first and second-class cabins,C,25,48,7.52,14,-8.6868,estimate,X848
 E044,E,First-class cabins,C,48,55.9,7.52,14,-8.6868,estimate,X849
@@ -416,7 +416,7 @@ F005,F,Forward third-class cabins · port,C,-8.9132,6.63,-14,-4.95,-11.2776,esti
 F006,F,Forward third-class cabins · starboard,C,-8.9132,6.63,4.95,14,-11.2776,estimate,X011 X012 X013 X873
 F007,F,Longitudinal alley · port,R,6.63,22.18,-4.95,-3.65,-11.2776,plan envelope,X149 X874 X1161
 F008,F,Longitudinal alley · starboard,R,6.63,15.4,3.65,5.29,-11.2776,plan envelope,X875 X1162
-F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X147 X874 X954 X955 X956
+F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X147 X874 X954 X955 X956 X1254
 F010,F,Third-class open and closed berths · starboard,C,6.63,22.18,5.29,14,-11.2776,estimate,X181 X875 X988 X989 X990
 F011,F,Longitudinal alley · port,R,22.18,38.6356,-4.95,-3.65,-11.2776,plan envelope,X213 X214 X876
 F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X290 X877
@@ -466,9 +466,9 @@ F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X282 X283
 F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X197 X198 X323
 F057,F,Turbine casing,V,141.0484,158.422,-6,6,-11.2776,plan envelope,X170 X197 X198
 F058,F,Second-class starboard cabins,C,141.0484,158.422,6,14,-11.2776,estimate,X285
-F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X293 X884 X1095
+F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X884 X1095
 F060,F,Longitudinal alley · starboard,R,158.422,177.6244,2.95,4.25,-11.2776,plan envelope,X885 X1096
-F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X124 X170 X175 X884
+F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X124 X170 X175 X293 X884 X1255
 F062,F,Second-class forward rooms · starboard,C,158.422,177.6244,4.25,14,-11.2776,estimate,X125 X885
 F063,F,Landing and sanitary spaces 158.4,R,158.422,177.6244,-2.95,2.95,-11.2776,plan envelope,X074 X075 X142 X1095 X1096
 F064,F,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-11.2776,plan envelope,X886 X1102
@@ -492,7 +492,7 @@ G007,G,First-class baggage · port,H,6.6316,11.58,-14,-3,-13.4112,plan envelope,
 G008,G,Bunker hatch and mail trunk,H,6.6316,11.58,-3,3,-13.4112,plan envelope,X123 X292 X890
 G009,G,First-class baggage · starboard,H,6.6316,11.58,3,14,-13.4112,plan envelope,X890
 G010,G,Squash racquets court,P,11.58,20.724,-3.048,3.048,-13.4112,plan envelope,X732
-G011,G,Third-class rooms by court,C,11.58,22.1764,-14,-3.048,-13.4112,estimate,X1079 X1238
+G011,G,Third-class rooms by court,C,11.58,22.1764,-14,-3.048,-13.4112,estimate,X1079 X1238 X1254
 G012,G,Court aft landing,R,20.724,22.1764,-3.048,3.048,-13.4112,plan envelope,X104 X732 X1211 X1238
 G013,G,Mail and racquets passage,R,11.58,22.1764,3.048,4.65,-13.4112,plan envelope,X182 X1080 X1211
 G014,G,Mail sorting desks,S,11.58,22.1764,4.65,6.2,-13.4112,estimate,X181 X1080 X1081
@@ -527,8 +527,8 @@ G042,G,Flour and dry stores,H,141.0484,158.422,-14,-11.71,-13.4112,plan envelope
 G043,G,Stores passage by chandlery,R,141.0484,158.422,-11.71,-10.51,-13.4112,plan envelope,X198 X199 X1084
 G044,G,Turbine opening,V,141.0484,158.422,-10.51,10.51,-13.4112,plan envelope,
 G045,G,Stewards’ and electrical stores,H,141.0484,158.422,10.51,14,-13.4112,plan envelope,X284
-G046,G,Ice machinery and ice,H,158.422,163,-14,-4.81,-13.4112,plan envelope,X891
-G047,G,Stores alley 158.4,R,158.422,163,-4.81,-3.09,-13.4112,plan envelope,X293 X891 X892 X1206
+G046,G,Ice machinery and ice,H,158.422,163,-14,-4.81,-13.4112,plan envelope,X293 X891
+G047,G,Stores alley 158.4,R,158.422,163,-4.81,-3.09,-13.4112,plan envelope,X891 X892 X1206
 G048,G,Vegetables and poultry,H,158.422,163,-3.09,14,-13.4112,plan envelope,X892
 G049,G,Ice and eggs,H,163,168,-14,-4.81,-13.4112,plan envelope,X893
 G050,G,Stores alley 163,R,163,168,-4.81,-3.09,-13.4112,plan envelope,X893 X894 X1206 X1207

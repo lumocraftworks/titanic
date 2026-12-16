@@ -247,6 +247,11 @@ def additions(v):
     if v['name']=='Engine gallery':return 2
     return int(v['grade']=='model · court plan · fit inferred' and v['name'] not in ('C-74','C-76','C-78','C-80'))
 links.sort(key=additions)
+for name,lo,hi,x,a,b,w,*_ in nav['stairs']:
+    if name=='Provisions upper':
+        links.append(dict(kind='flight',name=name,points=[['F',a,x,lo],['E',b,x,hi]],width=w,grade='model · comparative stair · fit inferred'))
+    if name=='Court return':
+        links.append(dict(kind='flight',name=name,points=[['G',a,x,lo],['F',b,x,hi]],width=w,grade='model · comparative stair · fit inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

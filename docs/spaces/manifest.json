@@ -25995,7 +25995,8 @@
     ]
    ],
    "access": [
-    "X847"
+    "X847",
+    "X1255"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -30369,7 +30370,8 @@
     "X874",
     "X954",
     "X955",
-    "X956"
+    "X956",
+    "X1254"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -34333,7 +34335,6 @@
     ]
    ],
    "access": [
-    "X293",
     "X884",
     "X1095"
    ],
@@ -34545,7 +34546,9 @@
     "X124",
     "X170",
     "X175",
-    "X884"
+    "X293",
+    "X884",
+    "X1255"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -36567,7 +36570,8 @@
    ],
    "access": [
     "X1079",
-    "X1238"
+    "X1238",
+    "X1254"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -39612,6 +39616,7 @@
     ]
    ],
    "access": [
+    "X293",
     "X891"
    ],
    "grade": "plan envelope",
@@ -39661,7 +39666,6 @@
     ]
    ],
    "access": [
-    "X293",
     "X891",
     "X892",
     "X1206"
@@ -64964,25 +64968,27 @@
   },
   {
    "id": "X293",
-   "kind": "proposed",
+   "kind": "flight",
    "name": "Stores service stair",
    "points": [
     [
      "G",
-     162,
-     -3.95
+     159.51,
+     -9.04,
+     "i"
     ],
     [
      "F",
-     162,
-     -3.95
+     161.81,
+     -9.04,
+     "l"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 1.12,
+   "grade": "model · comparative stair · fit inferred",
    "spaces": [
-    "G047",
-    "F059"
+    "G046",
+    "F061"
    ]
   },
   {
@@ -82986,6 +82992,56 @@
     "D070"
    ],
    "face": "f"
+  },
+  {
+   "kind": "flight",
+   "name": "Court return",
+   "points": [
+    [
+     "G",
+     13.36,
+     -5.7029,
+     "g"
+    ],
+    [
+     "F",
+     10.48,
+     -5.7029,
+     "f"
+    ]
+   ],
+   "width": 1.2192,
+   "grade": "model · comparative stair · fit inferred",
+   "id": "X1254",
+   "spaces": [
+    "G011",
+    "F009"
+   ]
+  },
+  {
+   "kind": "flight",
+   "name": "Provisions upper",
+   "points": [
+    [
+     "F",
+     161.81,
+     -10.28,
+     "l"
+    ],
+    [
+     "E",
+     159.51,
+     -10.28,
+     "E"
+    ]
+   ],
+   "width": 1.12,
+   "grade": "model · comparative stair · fit inferred",
+   "id": "X1255",
+   "spaces": [
+    "F061",
+    "E041"
+   ]
   }
  ]
 }

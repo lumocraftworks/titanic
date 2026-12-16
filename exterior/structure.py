@@ -27,7 +27,7 @@ def structure(q,batches,deck,nav,fore):
     for num,(name,lo,hi,x,u,v,w,*axis) in enumerate(nav['stairs']+fore):
         s=x if axis else (u+v)/2
         d=Parts(batches,'Detail.Stair.%02d'%num,zone(s),(0,0,0))
-        rise=q.levels[hi]-q.levels[lo]
+        rise=q.levels['k' if name=='Provisions upper' else hi]-q.levels[lo]
         n=ceil(rise/q.maxRiser)
         def point(c,t,z):
             a=u+(v-u)*t

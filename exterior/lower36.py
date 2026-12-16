@@ -129,7 +129,9 @@ def build(q,nav,box,batches,deck,face):
         fore=[(1.85,162.6),(1.85,163.32)]
         aft=[(1.85,181.72),(1.85,181.42)]
         w.side(4.33,175.78,177.56);w.side(4.33,177.70,178.01)
-        w.branches(160.04,175.78,4.33,11.82,3,2,'Second-class room',fore+[(3.58,163.32)],3.58)
+        if hand<0:
+            w.side(4.33,160.04,164.11)
+        w.branches(164.11 if hand<0 else 160.04,175.78,4.33,11.82,3,2,'Second-class room',fore+[(3.58,163.32)],3.58)
         w.branches(178.01,187.98,4.33,9.73,2,2,'Second-class room',aft+[(3.58,181.42)],3.58)
         w.side(4.33,187.98,188.06)
         w.row(188.06,193.94,4.33,8.32,2,'Sanitary compartment',aft+[(3.58,181.42)],3.58)
@@ -149,6 +151,8 @@ def build(q,nav,box,batches,deck,face):
     watches(ctx)
     from crew37 import build as crew
     crew(ctx)
+    from provisions37 import build as provisions
+    provisions(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
@@ -162,13 +166,13 @@ def e_banks():
         (112.08,120,13.5,2,'Cooks and bakers'),(120.08,122.39,13.5,1,'Storekeepers'),
         (122.61,128.96,13.5,2,'Storekeepers'),(129.04,140,13.5,1,'Engine staff mess'),
         (140.08,146.71,13.5,1,'Engineers’ mess'),(146.88,151,13.5,1,'Engineers’ mess return'),
-        (151.08,157,13.5,2,'Medical service'),(157.08,161.82,13.3,1,'Potato store'),
+        (151.08,157,13.5,2,'Medical service'),(159.59,161.82,8.58,1,'Potato store'),
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,189.21,10.6,4,'Third-class after cabin'),
         (189.3,198.87,8.62,3,'Third-class after cabin')]:
         l=7.0754 if a<122.5 or 146.8<a<165 else 9.8354 if a<146.8 else 6.7
         # The outer lining remains outboard across the entire turn.
         if a==146.88:
-            yield -1,a,149.29,9.8354,r,1,name
+            yield -1,a,150.91,9.8354,r,1,name
             continue
         yield -1,a,b,l,r,n,name
     for a,b,r,n,name in [
@@ -176,12 +180,13 @@ def e_banks():
         (25,47.92,12.35,8,'Alternate first or second class'),
         (48,55.82,13.22,1,'First class'),(56,78.92,13.35,3,'First class'),
         (79,118.92,13.5,10,'Second class'),(119,122.38,13.5,1,'Second class'),
-        (122.63,140.94,13.5,4,'Second class'),(141.05,146.72,13.5,1,'Second class'),
+        (122.63,140.94,13.5,4,'Second class'),(141.05,148.05,13.5,1,'Second class'),
         (148.26,161.82,13.32,3,'Second class'),
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,182.56,11.4,2,'Third-class after cabin')]:
         yield 1,a,b,(8.98 if 122.5<a<146.8 else 7.52),r,n,name
 
 def e_openings(x,start,end):
+    if abs(x+7.0754)<.001 and start<158.12 and end>159.16:yield 158.12,159.16
     for hand,a,b,l,r,count,name in e_banks():
         if abs(x-hand*l)>.0001:continue
         for i in range(count):
@@ -198,6 +203,11 @@ def working(ctx):
             lane=6.85 if l<8 else 8.31
             start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
         w.row(a,b,l,r,count,name,[(lane,start)],lane,True)
+
+    # Trace the ends of the jogged rooms as well as their thresholds.
+    w=Wing(ctx,'E',1,2.39)
+    for a,b in [(124.91875,123.21),(144.55,147.44)]:w.path([(8.31,a),(10.13,a),(10.13,b)])
+    Wing(ctx,'E',-1,2.39).path([(8.54,148.895),(10.99,148.895),(10.99,150.21)])
 
 def service(ctx):
     # Pantry access at the aft end of the third-class dining rooms.
@@ -333,16 +343,16 @@ def stores(ctx):
         inner=lane+.86
         w.slab(158.71,175.76,lane,inner)
         for s in (158.71,175.76):w.end(s,lane,inner)
-        groups=([(158.71,161.83,'Ice machinery'),(161.91,164.92,'Ice and ice cream'),
+        groups=([(159.51,161.83,'Ice machinery'),(161.91,164.92,'Ice and ice cream'),
                  (165,167.96,'Eggs'),(168.04,171.62,'Milk and butter'),(171.70,175.76,'Fruit')]
                 if hand<0 else [(158.71,164.92,'Vegetables'),(165,170.04,'Fish and poultry'),
                                 (170.12,175.76,'Bacon and cheese')])
         for a,b,label in groups:
             # A return wall divides the deep starboard cold stores.
-            r=11.49 if hand<0 else 2.1
-            w.row(a,b,inner,r,1,label,[(lane,159.41)],lane)
+            r=(8.39 if a<164.92 else 11.49) if hand<0 else 2.1
+            w.row(a,b,inner,r,1,label,[(lane,159.1)],lane)
             if b<175.76:w.side(inner,b,b+.08)
-        w.path([(lane,159.41),(lane,175.2)])
+        w.path([(lane,159.1),(lane,175.2)])
         # Outside the machinery side frames. The inspection alleys do not
         # penetrate either watertight bulkhead or the live machinery volume.
         for k,head,inner,a,b,labels in [
@@ -363,13 +373,33 @@ def stores(ctx):
         # Stowage each side of the bunker hatch. Keep the mail division.
         w.slab(6.72,11.45,3.19,4.53)
         w.side(3.19,6.72,11.45)
-        for s in (6.72,11.45):w.end(s,3.19,4.53)
+        w.end(6.72,3.19,4.53)
+        if hand<0:
+            w.slab(11.45,11.66,3.19,4.53)
+            w.side(3.19,11.45,11.66)
+            w.row(6.72,10.39,4.53,9.02,1,'First-class baggage',[(3.91,7.41)],3.91)
+            w.path([(3.91,7.41),(3.91,12.32),(3.9,12.32)])
+            continue
+        w.end(11.45,3.19,4.53)
         w.row(6.72,11.45,4.53,9.02,1,'First-class baggage',[(3.91,7.41)],3.91)
     w=Wing(ctx,'g',-1,2.21)
     w.slab(11.66,22.06,3.19,4.53)
     w.side(3.19,11.66,22.06)
-    w.end(11.66,3.19,4.53);w.end(22.06,3.19,4.53)
-    w.branches(11.66,16.81,4.53,9.71,1,2,'Third-class room by court',[(3.9,12.32)],3.9)
+    w.end(22.06,3.19,4.53)
+    # Set the first four rooms outboard of the stacked stair, preserving
+    # the cross alley at station 14.235. Leave the overhead opening clear.
+    w.area(10.39,14.93,4.53,6.56)
+    w.piece(10.39,14.93,4.53,6.56,-.085,.085,'deck')
+    w.piece(13.36,14.93,4.53,6.56,2.21,.04)
+    w.piece(10.39,13.36,4.53,5.0933,2.21,.04)
+    w.piece(10.39,13.36,6.3125,6.56,2.21,.04)
+    w.side(4.53,10.39,13.675);w.side(4.53,14.795,16.81)
+    w.side(6.56,10.39,11.66)
+    w.slab(14.93,16.81,4.53,6.56)
+    w.end(16.81,4.53,6.56)
+    w.branches(11.66,16.81,6.56,9.92,1,2,'Third-class room by court',[(3.9,12.32)],3.9)
+    w.path([(3.9,12.32),(3.9,14.235),(5.7029,14.235)])
+    w.nav['lowerPaths'].append([[-5.7029,14.235,'g'],[-5.7029,9.55,'f'],[-4.43,9.55,'f']])
     w.side(4.53,16.81,16.89)
     w.row(16.89,22.06,4.53,10.41,3,'Third-class room by court',[(3.9,12.32)],3.9)
     # Linen and crew bays flank closed uptake casings.

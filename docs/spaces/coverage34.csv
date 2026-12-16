@@ -359,20 +359,20 @@ E034,E,Storekeepers,sampled,E,-10.072,124.197
 E035,E,Storekeepers,sampled,E,-10.018,127.372
 E036,E,Engine staff mess,sampled,E,-9.991,134.52
 E037,E,Engineers’ mess,sampled,E,-9.991,143.395
-E038,E,Engineers’ mess,sampled,E,-10.018,148.085
-E039,E,Engineers’ mess,unconfirmed,,,
+E038,E,Engineers’ mess,sampled,E,-9.991,148.895
+E039,E,Engineers’ mess,sampled,E,-10.99,149.566
 E040,E,Medical staff and facilities,sampled,E,-7.231,152.56
-E041,E,Potato store,sampled,E,-7.258,159.45
+E041,E,Potato store,sampled,E,-10.28,159.433
 E042,E,Third-class permanent rooms,sampled,E,7.68,23.27
 E043,E,Alternate first and second-class cabins,sampled,E,7.706,26.433
 E044,E,First-class cabins,sampled,E,7.68,51.91
 E045,E,First-class cabins,sampled,E,7.68,59.82
 E046,E,Second-class forward cabins,sampled,E,7.76,80.996
 E047,E,Second-class engine-side cabins,sampled,E,7.706,120.69
-E048,E,Second-class engine-side cabins,unconfirmed,,,
+E048,E,Second-class engine-side cabins,sampled,E,10.13,123.637
 E049,E,Second-class engine-side cabins,sampled,E,9.14,124.919
-E050,E,Second-class turbine-side cabins,sampled,E,9.166,143.885
-E051,E,Second-class turbine-side cabins,unconfirmed,,,
+E050,E,Second-class turbine-side cabins,sampled,E,9.166,144.55
+E051,E,Second-class turbine-side cabins,sampled,E,10.13,147.012
 E052,E,Second-class turbine-side cabins,sampled,E,7.68,150.52
 E053,E,"Forward service, linen and casing",unconfirmed,,,
 E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,55.645
@@ -468,7 +468,7 @@ F057,F,Turbine casing,void,,,
 F058,F,Second-class starboard cabins,sampled,l,6.78,158.239
 F059,F,Longitudinal alley · port,sampled,l,-3.154,163.32
 F060,F,Longitudinal alley · starboard,sampled,l,3.154,163.32
-F061,F,Second-class forward rooms · port,sampled,l,-4.41,162.663
+F061,F,Second-class forward rooms · port,sampled,l,-10.28,162.13
 F062,F,Second-class forward rooms · starboard,sampled,l,4.41,162.663
 F063,F,Landing and sanitary spaces 158.4,sampled,q,-1.85,159.48
 F064,F,Longitudinal alley · port,sampled,l,-3.128,181.42
@@ -492,7 +492,7 @@ G007,G,First-class baggage · port,sampled,g,-3.91,7.41
 G008,G,Bunker hatch and mail trunk,unconfirmed,,,
 G009,G,First-class baggage · starboard,sampled,g,3.91,7.41
 G010,G,Squash racquets court,sampled,Racquet,-2.48,20.48
-G011,G,Third-class rooms by court,sampled,g,-3.9,12.32
+G011,G,Third-class rooms by court,sampled,g,-5.703,13.68
 G012,G,Court aft landing,sampled,Racquet,-2.24,21.45
 G013,G,Mail and racquets passage,sampled,g,4.488,18.65
 G014,G,Mail sorting desks,sampled,g,6,17.28
@@ -527,18 +527,18 @@ G042,G,Flour and dry stores,sampled,i,-11.9,145.535
 G043,G,Stores passage by chandlery,sampled,i,-11.09,142.03
 G044,G,Turbine opening,void,,,
 G045,G,Stewards’ and electrical stores,sampled,i,11.09,142.03
-G046,G,Ice machinery and ice,sampled,i,-5.022,160.27
-G047,G,Stores alley 158.4,sampled,i,-3.95,159.41
-G048,G,Vegetables and poultry,sampled,i,-2.932,161.815
-G049,G,Ice and eggs,sampled,i,-4.995,163.415
-G050,G,Stores alley 163,sampled,i,-3.95,163.173
+G046,G,Ice machinery and ice,sampled,i,-9.04,159.19
+G047,G,Stores alley 158.4,sampled,i,-3.95,159.1
+G048,G,Vegetables and poultry,sampled,i,-2.905,161.815
+G049,G,Ice and eggs,sampled,i,-5.022,163.415
+G050,G,Stores alley 163,sampled,i,-3.95,163.199
 G051,G,Fish and poultry,sampled,i,-1.94,167.52
 G052,G,Butter and milk,sampled,i,-4.968,169.83
-G053,G,Stores alley 168,sampled,i,-3.95,168.156
+G053,G,Stores alley 168,sampled,i,-3.95,168.158
 G054,G,"Meat, fish and bacon",sampled,i,0.94,168.188
-G055,G,Fruit,sampled,i,-5.049,173.73
-G056,G,Stores alley 172,sampled,i,-3.95,172.247
-G057,G,Bacon and cheese,sampled,i,-2.932,172.94
+G055,G,Fruit,sampled,i,-4.968,173.73
+G056,G,Stores alley 172,sampled,i,-3.95,172.164
+G057,G,Bacon and cheese,sampled,i,-2.905,172.94
 G058,G,Longitudinal alley · port,sampled,n,-3.145,181.42
 G059,G,Longitudinal alley · starboard,sampled,n,3.145,181.42
 G060,G,Forward third-class rooms · port,sampled,n,-4.493,180.74

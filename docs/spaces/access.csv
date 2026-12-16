@@ -564,8 +564,8 @@ X291,proposed,Forepeak stores hatch,inferred,,C001 B001,1,C,-27,0,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,2,B,-27,0,
 X292,proposed,Baggage service,inferred,,G008 Orlop006,1,G,11,2,
 X292,proposed,Baggage service,inferred,,G008 Orlop006,2,Orlop,11,2,
-X293,proposed,Stores service stair,inferred,,G047 F059,1,G,162,-3.95,
-X293,proposed,Stores service stair,inferred,,G047 F059,2,F,162,-3.95,
+X293,flight,Stores service stair,model · comparative stair · fit inferred,1.12,G046 F061,1,G,159.51,-9.04,i
+X293,flight,Stores service stair,model · comparative stair · fit inferred,1.12,G046 F061,2,F,161.81,-9.04,l
 X294,proposed,Dynamo access,inferred,,G051 Orlop023,1,G,166,0,
 X294,proposed,Dynamo access,inferred,,G051 Orlop023,2,Orlop,166,0,
 X295,escape,Boiler room 6 via fidley,route described · landings inferred,,Hold006 Boat025,1,Hold,27.1764,-4,
@@ -1572,3 +1572,7 @@ X1250,threshold,After stair threshold,model · D plan · extent inferred,0.9,D05
 X1251,open edge,After stair open edge,model · D plan · extent inferred,1.6600000000000001,D057 D068,1,D,201.24,-3.57,
 X1252,threshold,After stair threshold,model · D plan · extent inferred,0.9,D057 D069,1,D,201.24,1.98,
 X1253,open edge,After stair open edge,model · D plan · extent inferred,1.6600000000000001,D057 D070,1,D,201.24,3.57,
+X1254,flight,Court return,model · comparative stair · fit inferred,1.2192,G011 F009,1,G,13.36,-5.7029,g
+X1254,flight,Court return,model · comparative stair · fit inferred,1.2192,G011 F009,2,F,10.48,-5.7029,f
+X1255,flight,Provisions upper,model · comparative stair · fit inferred,1.12,F061 E041,1,F,161.81,-10.28,l
+X1255,flight,Provisions upper,model · comparative stair · fit inferred,1.12,F061 E041,2,E,159.51,-10.28,E

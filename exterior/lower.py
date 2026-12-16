@@ -178,6 +178,14 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
             deck(l,a,b,right,R)
             for k in range(lanes):
                 routes['stairs'].append(['Third class',stack[i+1],l,left+run/2+k*pitch,v,u,run])
+        elif l=='f' and c<0 and u>0:
+            # A single return to G under the inboard F–E lane.
+            x=c+pitch/2
+            a,b=sorted((u,v))
+            routes['wells'].append([l,a,b,x-run/2,x+run/2])
+            deck(l,lo,a,L,R);deck(l,b,hi,L,R)
+            deck(l,a,b,L,x-run/2);deck(l,a,b,x+run/2,R)
+            barrier(l,c-1.22,x-run/2,a+.21,b-.21)
         else:
             deck(l,lo,hi,L,R)
             barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
