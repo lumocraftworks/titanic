@@ -2,6 +2,8 @@
 
 Titanic 1912 is an open-source, full-scale reconstruction of RMS Titanic as she entered service in April 1912. Walk the ship in a browser, sit down to see what a passenger could see, or follow a steward’s route from the kitchen to the dining room.
 
+**We offer Titanic 1912 as a gift to humanity.** We hope that walking these decks brings you closer to the passengers and crew who sailed aboard Titanic. We invite you to [study the evidence](docs/sources.md), question our choices and [help us improve the reconstruction](#help-reconstruct-the-ship).
+
 A contribution by [Lumo Craftworks LLC](https://lumocraftworks.com/) and the Titanic 1912 contributors. The [public explorer](https://rmstitanic.app/explore/) runs in a WebGL 2 browser.
 
 | [Port bow](docs/form.md) | [Café Parisien · B Deck](docs/sprint22.md) | [Second-class library · C Deck](docs/sprint23.md) |
@@ -110,7 +112,7 @@ The [homepage aerial](site/titanic-aerial.webp) uses the project’s exterior mo
 
 ## License
 
-This project is a gift to the public. The [MIT license](LICENSE) lets anyone use, study, modify, share and sell copies of the original project code, models and documentation. Keep the copyright and permission notices with copies or substantial portions. External references retain their own terms. See the [source register](docs/sources.md) for provenance.
+The [MIT license](LICENSE) lets anyone use, study, modify, share and sell copies of the original project code, models and documentation. Keep the copyright and permission notices with copies or substantial portions. External references retain their own terms. See the [source register](docs/sources.md) for provenance.
 
 ## Website change history
 
