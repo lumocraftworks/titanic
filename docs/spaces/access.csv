@@ -1768,3 +1768,22 @@ X1444,door,Smoking-room lavatory,model · B Deck exhibit 14b · fit inferred,0.8
 X1445,door,Second-class vestibule · starboard,model · B Deck exhibit 14b · fit inferred,0.824,B043,1,B,163.88,7.43,B
 X1446,open edge,Second-class promenade · port via vestibule,model · B Deck exhibit 14b · fit inferred,1.0,B041 B043,1,B,163.88,-9.509,B
 X1447,open edge,Second-class promenade · starboard via vestibule,model · B Deck exhibit 14b · fit inferred,1.0,B042 B043,1,B,163.88,9.509,B
+X1448,threshold,Port midship WC 3,model · 14b · inferred,0.86,C275 C352,1,C,100.6,-2.75,
+X1449,threshold,Port midship WC 2,model · 14b · inferred,0.86,C275 C351,1,C,100.6,-1.65,
+X1450,threshold,Port midship WC 1,model · 14b · inferred,0.86,C275 C350,1,C,100.6,-0.55,
+X1451,threshold,Starboard midship WC 1,model · 14b · inferred,0.86,C310 C354,1,C,100.6,0.55,
+X1452,threshold,Starboard basin recess,model · 14b · inferred,0.86,C310 C355,1,C,100.6,2.15,
+X1453,threshold,Port inner bathroom,model · 14b · inferred,0.86,C050 C339,1,C,152.68,-4.14,
+X1454,threshold,Starboard inner bathroom,model · 14b · inferred,0.86,C050 C344,1,C,152.68,4.14,
+X1455,threshold,Port aft WC 4,model · 14b · inferred,0.66,C291 C343,1,C,151.02,-2.7825,
+X1456,threshold,Port aft WC 3,model · 14b · inferred,0.66,C291 C342,1,C,151.02,-1.9875,
+X1457,threshold,Port aft WC 2,model · 14b · inferred,0.66,C291 C341,1,C,151.02,-1.1925,
+X1458,threshold,Port aft WC 1,model · 14b · inferred,0.66,C291 C340,1,C,151.02,-0.3975,
+X1459,threshold,Starboard aft WC 1,model · 14b · inferred,0.66,C324 C345,1,C,151.02,0.53,
+X1460,threshold,Starboard aft WC 2,model · 14b · inferred,0.66,C324 C346,1,C,151.02,1.59,
+X1461,threshold,Starboard aft WC 3,model · 14b · inferred,0.66,C324 C347,1,C,151.02,2.65,
+X1462,threshold,Starboard ladies WC 1,model · 14b · inferred,0.65,C301 C356,1,C,82.12,0.3812,
+X1463,threshold,Starboard ladies WC 2,model · 14b · inferred,0.65,C301 C357,1,C,82.12,1.1438,
+X1464,threshold,Starboard ladies WC 3,model · 14b · inferred,0.65,C301 C358,1,C,82.12,1.9062,
+X1465,threshold,Starboard ladies WC 4,model · 14b · inferred,0.65,C301 C359,1,C,82.12,2.6688,
+X1466,threshold,Starboard doctor bedroom,model · 14b · inferred,0.86,C327 C348,1,C,156.96,5.08,

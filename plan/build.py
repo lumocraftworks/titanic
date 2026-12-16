@@ -72,9 +72,9 @@ for o,i in zip((o for o in spaces if o['deck']=='C'),retained):
     o['id']=f'C{i:03}'
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     add('C',a,b,l,r,k,label)
-    spaces[-1].update(id=f'C{i:03}',grade='14b · arrangement inferred')
+    spaces[-1].update(id=f'C{i if i<334 else i+5:03}',grade='14b · arrangement inferred')
 add('C',52.62,59.75,6.45,9.38,'R','Starboard Grand return')
-spaces[-1]['id']='C'+str(max(int(o['id'][1:]) for o in spaces[:-1] if o['deck']=='C')+1)
+spaces[-1]['id']='C334'
 add('C',-6.46,q['lamp'][0],-14,q['lamp'][2],'S','Crew galley return')
 spaces[-1]['id']='C335'
 wall,back,sideDoor,gateX=q['thirdPublic']
@@ -206,6 +206,7 @@ for link in links:index(link)
 # Prefer a shared edge with a circulation space to a speculative opening
 # through another room. Never add a passenger doorway to a vertical void.
 for o in spaces:
+    if o['deck']=='C' and o['name'] in nav['service44']:continue # Appended after X1447.
     if o['id']=='G007':
         gate(o,11.58,-3.91,'a','model · baggage approach inferred','open edge',1.34,'Port baggage approach')
         index(links[-1])
@@ -243,8 +244,20 @@ for o in spaces:
         s,l,r,_=o['strip'][len(o['strip'])//2]
         gate(o,s,(l+r)/2,'v','unknown · suggested inspection point','review')
     if len(links)>before:index(links[-1])
+# Include actual doors before proposing any inferred links, then allocate
+# their public identifiers after the existing X1447.
+service44=[]
+for _,s,x,width,label,axis in nav['roomDoors']:
+    if label in nav['service44']:
+        service44.append(dict(kind='threshold',name=label,width=width,grade='model · 14b · inferred',
+                          points=[['C',s,x]]))
+for door in service44:
+    door['spaces']=[o['id'] for o in locate(*door['points'][0])]
+    assert len(door['spaces'])==2,door
+links.extend(service44)
 from connect import propose
 propose(spaces,links,gate,boundary)
+for door in service44:links.remove(door)
 # New suite-alley junctions belong after the previously published markers.
 junctions=[v for v in links if v.get('spaces') in (['B022','B052'],['B023','B059'])]
 assert len(junctions)==2
@@ -362,6 +375,7 @@ for side,key in [(-1,1047),(1,1048)]:
     entry.update(points=[['B',162.60,side*9.509,'B']],width=1.1,grade=basis)
     links.append(dict(kind='open edge',name=entry['name']+' via vestibule',width=1.,grade=basis,
                       points=[['B',163.88,side*9.509,'B']]))
+links.extend(service44)
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -885,6 +885,27 @@ C330,C,Port light locker,sampled,C,-12.39,44.6
 C331,C,Starboard light locker,sampled,C,12.179,44.6
 C332,C,Starboard bath and WC 39,sampled,C,6.609,51.51
 C333,C,Starboard branch 39,sampled,C,9.01,48.515
+C339,C,Port inner bathroom,sampled,C,-4.14,152.31
+C340,C,Port aft WC 1,sampled,C,-0.398,150.65
+C341,C,Port aft WC 2,sampled,C,-1.192,150.65
+C342,C,Port aft WC 3,sampled,C,-1.988,150.65
+C343,C,Port aft WC 4,sampled,C,-2.783,150.65
+C344,C,Starboard inner bathroom,sampled,C,4.14,152.31
+C345,C,Starboard aft WC 1,sampled,C,0.53,150.65
+C346,C,Starboard aft WC 2,sampled,C,1.59,150.65
+C347,C,Starboard aft WC 3,sampled,C,2.65,150.65
+C348,C,Starboard doctor bedroom,sampled,C,4.71,156.96
+C349,C,Port fan trunk,void,,,
+C350,C,Port midship WC 1,sampled,C,-0.55,100.759
+C351,C,Port midship WC 2,sampled,C,-1.65,100.759
+C352,C,Port midship WC 3,sampled,C,-2.75,100.759
+C353,C,Starboard fan trunk,void,,,
+C354,C,Starboard midship WC 1,sampled,C,0.55,100.759
+C355,C,Starboard basin recess,sampled,C,2.15,100.759
+C356,C,Starboard ladies WC 1,sampled,C,0.381,81.75
+C357,C,Starboard ladies WC 2,sampled,C,1.144,81.75
+C358,C,Starboard ladies WC 3,sampled,C,1.906,81.75
+C359,C,Starboard ladies WC 4,sampled,C,2.669,81.75
 C334,C,Starboard Grand return,sampled,C,6.63,57.1
 C335,C,Crew galley return,unconfirmed,,,
 C336,C,Covered well recess port,sampled,C,-6,199.196

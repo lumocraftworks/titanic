@@ -14,6 +14,7 @@ def places(n):
 def study(nav):
     nav['cabinStarts']=[]
     nav['fit28']=[]
+    nav['serviceStarts']=[]
     def pieces(name,a,b,l,r,k):
         # Local +y faces away from the wall. Keep a clear rectangle at
         # every threshold and a turning space at the main entrance.
@@ -32,6 +33,8 @@ def study(nav):
         X,S=x+.48*dx,s+.48*ds
         if k=='C':
             nav['cabinStarts'].append([name,X,S,atan2((r+l)/2-X,S-(a+b)/2)])
+        else:
+            nav['serviceStarts'].append([name,X,S,atan2((r+l)/2-X,S-(a+b)/2)])
         def place(style,length,depth,tall=False):
             edges=[(a,b,-1,0),(a,b,1,0),(l,r,1,1),(l,r,-1,1)]
             special=k=='C' and 55<n<=94 and n!=62
@@ -63,6 +66,36 @@ def study(nav):
         def fixed(style,x,s,w,h,sign,axis):
             nav['fit28'].append([name,style,x,s,w,h,sign,axis])
             nav['obstacles'].append(['C',s-h/2,s+h/2,x-w/2,x+w/2])
+        if name.endswith('shared washroom') or name.endswith('ladies lavatory'):
+            fixed('Basin',r-.33 if l>0 else l+.33,(a+b)/2,.46,.62,-1 if l>0 else 1,0)
+            return
+        if name.endswith('basin recess'):
+            for x in (1.68,2.72):fixed('Basin',x,b-.33,.62,.46,1,1)
+            return
+        if 'midship WC ' in name:
+            fixed('WC',(l+r)/2,b-.48,.55,.75,1,1)
+            return
+        if 'aft WC ' in name or 'ladies WC ' in name:
+            fixed('WC',(l+r)/2,a+.48,.55,.75,-1,1)
+            return
+        if name.endswith('sanitary lobby'):
+            fixed('Basin',r-.33 if l>0 else l+.33,b-.49,.46,.62,-1 if l>0 else 1,0)
+            return
+        if name=='Starboard doctor bedroom':
+            fixed('Bed',l+.49,(a+b)/2,.76,1.97,1,0)
+            return
+        if name in ['Port restaurant manager','Port chief steward','Starboard assistant doctor','Starboard steward']:
+            assert place('Bed',1.97,.78),name
+            place('Press',.79,.51,True)
+            place('Basin',.62,.43)
+            place('Desk',.88,.46)
+            place('Seat',.46,.46)
+            return
+        if name=='Starboard doctor':
+            place('Desk',1.06,.53)
+            place('Press',.73,.45,True)
+            place('Seat',.46,.46)
+            return
         if name.endswith('light locker'):
             fixed('Shelf',r-.21 if l>0 else l+.21,(a+b)/2,.22,.8,-1 if l>0 else 1,0)
             return
@@ -121,17 +154,30 @@ def study(nav):
             place('Basin',.62,.43)
         elif 'bath' in name or 'washroom' in name:
             place('Bath',1.55,.73) or place('Basin',.62,.43)
+            if name.endswith('bathroom'):place('Basin',.62,.43)
         elif 'wardrobe' in name:
             place('Press',.68,.32,True)
         elif any(t in name for t in ['wardrobe','linen','store','closet','pantry','service']):
             place('Press',.79,.51,True)
+            if 'pantry' in name:
+                place('Basin',.68,.45)
+                place('Desk',1.42,.61)
+            if 'linen' in name or 'store' in name:place('Shelf',1.18,.37)
         else:
             place('Desk',1.14,.56)
             place('Seat',.49,.49)
             place('Press',.79,.51,True)
             if 'doctor' in name or 'surgery' in name:place('Bed',1.97,.84)
+            if 'barber' in name or 'surgery' in name:place('Basin',.64,.44)
+            if 'Marconi' in name:place('Sofa',1.75,.64)
             if 'saloon' in name:
                 for i in range(3):place('Sofa',1.78,.66)
+                # Two groups leave the approach from the passenger alley clear.
+                for station in (120.28,125.55):
+                    fixed('Desk',4.85,station,.86,2.1,1,0)
+                    for hand in (-1,1):
+                        for delta in (-.65,0,.65):
+                            fixed('Seat',4.85+hand*.87,station+delta,.45,.46,-hand,0)
     for room in nav['accommodation']:
         if room[-1] not in 'RV':pieces(*room)
 

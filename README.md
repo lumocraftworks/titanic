@@ -39,6 +39,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **BGRAND** · [Forward B Deck to the Grand Staircase](docs/sprint41.md) | Open the baize door and walk aft past the lifts. Turn inboard at the side flight for C or continue to the centre stair for A. Try **BHALL** for the reverse walk and **B22** for a three-berth cabin. |
 | **BENTRY** · [Forward B Deck](docs/sprint40.md) | Open the port entrance and walk aft to **BCROSS**. Turn outboard for **B16**. Try **B17** on starboard. |
 | **DOOR** · [Working doors and furniture](docs/sprint29.md) | Face C-69 and press **E** or tap **Open**. Step through and look back to close it. **Whole ship** can operate all registered doors at once. |
+| **CPORT** · [C Deck between the Grands](docs/sprint44.md) | Follow the port passage aft or start at **CSTBD** to return. Continue past **CAFT** for the doctors’ quarters. Search for **inner bathroom**, **barber shop** or **maids and valets saloon**. |
 | **C69** · [C Deck accommodation](docs/sprint28.md) | Search for a number such as **C-69** or **C56**. The [room register](docs/spaces/cabins28.csv) distinguishes regular places from optional upper berths. |
 | **W27** · [C-76 window](docs/sprint27.md) | Look through a port sidelight at standing and seated height. Compare the [shipwide glazing audit](docs/spaces/windows28.csv). |
 | **C74** · [Port cabins](docs/sprint26.md) | Walk from the C Deck alley through the bedroom and bath passage to **C76**. Continue through C-78 and C-80. |
@@ -58,13 +59,13 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **909 volumes** and the [access register](docs/spaces/access.csv) places **1,769 markers** across 1,447 links as of [Sprint 43](docs/sprint43.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **930 volumes** and the [access register](docs/spaces/access.csv) places **1,788 markers** across 1,466 links as of [Sprint 44](docs/sprint44.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 Your blue arrow marks where you opened the plan and which way you were looking. Choose a destination and **Find a route here**. To start elsewhere, select a room and **Start at selected space**. Follow the deck buttons in order. The route is a guide to sampled areas. It assumes doors can open and may include restricted crew passages.
 
 Search for **R36-001** to inspect one of the [297 inferred lower-deck outlines](docs/spaces/rooms36.csv) within those volumes. Select **Highlight gaps** to see areas with missing or separate walking routes, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
 
-The [door audit](docs/spaces/doors32.csv) tracks 1,173 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+The [door audit](docs/spaces/doors32.csv) tracks 1,188 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 
@@ -131,6 +132,7 @@ node viewer/check-40.mjs
 node viewer/check-41.mjs
 node viewer/check-42.mjs
 node viewer/check-43.mjs
+node viewer/check-44.mjs
 python3 plan/gaps36.py
 npm run build
 ```

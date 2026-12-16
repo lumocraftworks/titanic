@@ -1,0 +1,66 @@
+// Branch walks join surveyed C passage centre lines. Positive station runs aft.
+export function cDeckPaths(nav,q){
+ const paths=[]
+ for(const hand of [-1,1]){
+  const add=(...points)=>paths.push(points.map(([x,s])=>[hand*x,s,'C']))
+  const lane=q.passenger.alley[0],aft=q.passenger.afterCross
+  const [fore,,mid]=q.passenger.crossings
+  add([0,57.1],[lane,57.1],[lane,135.41],[0,135.41])
+  add([5.8,57.1],[5.8,18.99],[0,18.99])
+  add([5.8,18.99],[10.8375,18.99])
+  // Include explicit turns at the aft doors so decimetre sampling
+  // cannot skip their junction on the long after passage.
+  add([lane,135.41],[lane,148.58],[6.55,148.58])
+  if(hand<0)for(const [,station] of nav.suiteDoors.slice(0,4))
+   add([lane,station-1],[lane,station],[8.81,station])
+  add([5.8,22.75],[1.4,22.75])
+  for(const t of [23.48,30.85,38.15,44.6])add([5.8,t],[t===44.6?11.54:10.13,t])
+  if(hand<0)add([5.8,50.97],[12.11,50.97])
+  else add([9,53.39],[9,48.515])
+  if(hand<0){
+   for(const [,s,x,,name] of nav.suiteDoors){
+    if(name.startsWith('Wardrobe ')){
+     const sign=name.endsWith('74')?1:-1
+     add([lane,s-sign*.64],[-x,s-sign*.64],[-x,s+sign*.37])
+    }
+    if(name.startsWith('Private '))add([10.705,s],[-x+.37,s])
+   }
+  }
+  for(const [name,u,s] of [...nav.cabinStarts,...nav.serviceStarts]){
+   if(hand*u<=0)continue
+   const x=Math.abs(u)
+   const [,t,v,,,axis]=nav.roomDoors.find(d=>d[4]===name)
+   const number=Number(name.match(/ (\d+)/)?.[1])
+   const entrance=id=>[...nav.roomDoors,...nav.suiteDoors].find(d=>d[4]==='C-'+id)[1]
+   if(name.includes('wardrobe')){
+    const at=entrance(number+(name.endsWith('aft')?2:0))
+    const bend=[57,61,64,68].includes(number)?at+(name.endsWith('aft')?-.77:.18):at
+    add([lane,at],[9.15,at],[9.15,bend],[x,bend],[x,s])
+   }else if(Math.abs(v)===11.18){
+    const at=entrance(number)
+    const bend=[61,68].includes(number)?at+.18:at
+    const turn=hand>0&&number!==61?at-.74:bend
+    add([lane,at],[8.87,at],[8.87,bend],[9.68,bend],[9.68,turn],[10.64,turn],[10.64,s],[x,s])
+   }else if(name.includes('private bath')){
+    if(axis==='x')add([6.55,86.44],[6.15,86.44],[6.15,86.91],[3.94,86.91],[3.94,s],[x,s])
+    else add([x,q.passenger.crossings[1]],[x,s])
+   }else if(Math.abs(v)===2.8)add([4.67,45.6],[4.08,45.6],[4.08,s],[x,s])
+   else if(axis==='x'){
+    if([7.03,8.33,8.85].includes(Math.abs(v)))add([lane,s],[x,s])
+    else if([5.15,6.45].includes(Math.abs(v)))add([5.8,s],[x,s])
+    else if(Math.abs(v)===9.38)add([9,s],[x,s])
+    else if(name==='Starboard doctor bedroom')add([6.55,157.23],[5.8,157.23],[5.8,s],[x,s])
+    else if(name.endsWith('light locker'))add([11.31,s],[x,s])
+   }else if(t===18.45||t===19.53)add([x,18.99],[x,s])
+   else if(t===23.3)add([x,22.75],[x,s])
+   else if(t<=51.5)add([x,t+(s<t?.52:-.52)],[x,s])
+   else if(t===56.66||t===57.73)add([x,57.1],[x,s])
+   else if(t===151.02)add([1.5,aft],[1.5,151.47],[x,151.47],[x,s])
+   else if(t===100.6)add([1.54,mid],[1.54,100.12],[x,100.12],[x,s])
+   else if(t===82.12)add([1.65,fore],[1.65,82.57],[x,82.57],[x,s])
+   else for(const cross of [...q.passenger.crossings,aft])
+    if(Math.abs(Math.abs(t-cross)-.5)<.001)add([x,cross],[x,s])
+  }
+ }
+ return paths
+}

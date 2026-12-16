@@ -36,6 +36,7 @@ function check(name,x,s){
  if(cells[index(x,s)]!==2)missing.push([name,x,s])
 }
 for(const [,s,x,,label] of [...nav.roomDoors,...nav.suiteDoors])check(label,x,s)
+for(const [name,x,s] of nav.serviceStarts)check(name,x,s)
 for(const [name,x,s] of nav.cabinStarts){
  const key=name.replace('-','')
  const view=views[shortcuts.indexOf(key)]

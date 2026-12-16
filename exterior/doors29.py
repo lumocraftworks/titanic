@@ -15,8 +15,8 @@ def accommodation(routes,batches,deck):
     for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']:
         if any(t in label.lower() for t in ['cross passage','branch','alley','wash passage','single cabin passage']):continue
         w=width-.032
-        # Keep the approaches to the perpendicular C-67 and C-73 wardrobes clear.
-        hand=-1 if label in ('C-69','C-75') else 1
+        # Keep the turn between each cabin entrance and wardrobe clear.
+        hand=-1 if label in ('C-59','C-63','C-66','C-69','C-70','C-75') else 1
         t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (1,0))
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')

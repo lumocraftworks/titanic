@@ -8,8 +8,8 @@ import {assets} from './sections.js'
 const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
-assert.equal(rooms.length,250)
-assert.equal(leaves.length,680+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
+assert.equal(rooms.length,269)
+assert.equal(leaves.length,695+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
 // Some B and C doorways share a footprint. Only a B leaf may stop a B walk.
 const withoutC=doorSystem(nav.leaves.filter(d=>d.kind!=='room'),[],nav.obstacles)
@@ -97,11 +97,11 @@ for(const d of leaves.filter(d=>d.kind==='press')){
  set(d,false)
  cupboards.add(d.label)
 }
-assert.equal(cupboards.size,154)
+assert.equal(cupboards.size,152)
 for(const d of rooms)for(const side of [-1,1]){
  const dx=d.us*side,ds=-d.ux*side
  const eye={x:d.x+.37*dx,z:d.s+.37*ds,y:d.z+1.5}
  const dir={x:-dx,z:-ds}
  assert.equal(system.target(eye,dir,'C')?.label,d.label)
 }
-console.log('154 paired cupboards and room targeting from both sides passed')
+console.log('152 paired cupboards and room targeting from both sides passed')

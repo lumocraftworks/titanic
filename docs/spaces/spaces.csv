@@ -233,7 +233,7 @@ C040,C,Engine trunk,V,117.36,129,-2.8,2.8,-2.7432,plan envelope,
 C044,C,After Grand Staircase,R,129,136.2,-8.85,8.85,-2.7432,plan envelope,X064 X065 X066 X340 X341 X342 X343 X547 X548 X549 X586 X587 X588
 C045,C,First-class after cabin alley · port,R,136.2,157.85,-8.33,-7.03,-2.7432,plan envelope,X342 X344 X510 X511 X512 X513 X514 X515 X516 X612 X613 X614 X615 X616 X617 X618 X619
 C046,C,First-class after cabin alley · starboard,R,136.2,157.85,7.03,8.33,-2.7432,plan envelope,X343 X345 X567 X568 X569 X570 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664
-C050,C,First-class after cross passage,R,152.68,153.68,-7.03,7.03,-2.7432,plan envelope,X617 X631 X632 X633 X634 X662
+C050,C,First-class after cross passage,R,152.68,153.68,-7.03,7.03,-2.7432,plan envelope,X617 X631 X632 X633 X634 X662 X1453 X1454
 C052,C,Second-class covered promenade · port,O,157.8,182.88,-13.3,-8.85,-2.7432,plan envelope,X249 X346 X803 X805 X807 X948 X949 X1173
 C053,C,Second-class covered promenade · starboard,O,157.8,182.88,8.85,13.3,-2.7432,plan envelope,X262 X347 X804 X806 X808 X982 X983 X1174
 C054,C,Class division lobby · port,R,157.85,160.505,-8.85,-3.06,-2.7432,plan envelope,X344 X346 X1153 X1190
@@ -826,7 +826,7 @@ C271,C,C-120,C,92.21,95.76,-3.05,0,-2.7432,14b · arrangement inferred,X625 X627
 C272,C,C-122,C,92.21,95.76,-7.03,-3.05,-2.7432,14b · arrangement inferred,X599
 C273,C,Port private bath 120,S,95.76,97.36,-3.05,0,-2.7432,14b · arrangement inferred,X627
 C274,C,C-124,C,95.76,97.36,-7.03,-3.05,-2.7432,14b · arrangement inferred,X600
-C275,C,Port shared washroom,S,98.36,104,-3.3,0,-2.7432,14b · arrangement inferred,X629
+C275,C,Port shared washroom,S,98.36,100.6,-3.3,0,-2.7432,14b · arrangement inferred,X629 X1448 X1449 X1450
 C276,C,C-126,C,98.36,101.1333,-7.03,-3.3,-2.7432,14b · arrangement inferred,X602
 C277,C,C-128,C,101.1333,103.9067,-7.03,-3.3,-2.7432,14b · arrangement inferred,X603
 C278,C,C-130,C,103.9067,106.68,-7.03,-3.3,-2.7432,14b · arrangement inferred,X604
@@ -841,8 +841,8 @@ C286,C,C-142,C,136.2,139.45,-7.03,-3.18,-2.7432,14b · arrangement inferred,X612
 C287,C,C-144,C,139.45,142.7,-7.03,-3.18,-2.7432,14b · arrangement inferred,X613
 C288,C,C-146,C,142.7,145.95,-7.03,-3.18,-2.7432,14b · arrangement inferred,X614
 C289,C,C-148,C,145.95,149.2,-7.03,-3.18,-2.7432,14b · arrangement inferred,X615
-C290,C,Port bathroom,S,149.2,152.68,-7.03,-3.18,-2.7432,14b · arrangement inferred,X616
-C291,C,Port sanitary lobby,S,149.2,152.68,-3.18,0,-2.7432,14b · arrangement inferred,X631
+C290,C,Port bathroom,S,149.2,152.68,-7.03,-5.1,-2.7432,14b · arrangement inferred,X616
+C291,C,Port sanitary lobby,S,151.02,152.68,-3.18,0,-2.7432,14b · arrangement inferred,X631 X1455 X1456 X1457 X1458
 C292,C,Port service closet,S,153.68,157.85,-3.18,0,-2.7432,14b · arrangement inferred,X633
 C293,C,Port restaurant manager,S,153.68,155.765,-7.03,-3.18,-2.7432,14b · arrangement inferred,X618
 C294,C,Port chief steward,S,155.765,157.85,-7.03,-3.18,-2.7432,14b · arrangement inferred,X619
@@ -852,7 +852,7 @@ C297,C,C-99,C,68.1067,72.285,3.05,7.03,-2.7432,14b · arrangement inferred,X638
 C298,C,C-101,C,72.285,76.4633,3.05,7.03,-2.7432,14b · arrangement inferred,X639
 C299,C,C-103,C,76.4633,80.6417,3.05,7.03,-2.7432,14b · arrangement inferred,X640
 C300,C,C-105,C,80.6417,84.82,3.05,7.03,-2.7432,14b · arrangement inferred,X641
-C301,C,Starboard ladies lavatory,S,80.15,84.82,0,3.05,-2.7432,14b · arrangement inferred,X622
+C301,C,Starboard ladies lavatory,S,82.12,84.82,0,3.05,-2.7432,14b · arrangement inferred,X622 X1462 X1463 X1464 X1465
 C302,C,C-107,C,85.82,88.515,3.05,7.03,-2.7432,14b · arrangement inferred,X635 X643
 C303,C,C-109,C,88.515,91.21,3.05,7.03,-2.7432,14b · arrangement inferred,X644
 C304,C,Starboard private bath 107,S,85.82,87.77,0,3.05,-2.7432,14b · arrangement inferred,X635
@@ -861,7 +861,7 @@ C306,C,C-113,C,92.21,95.76,0,3.05,-2.7432,14b · arrangement inferred,X626 X628
 C307,C,C-115,C,92.21,95.76,3.05,7.03,-2.7432,14b · arrangement inferred,X646
 C308,C,Starboard private bath 113,S,95.76,97.36,0,3.05,-2.7432,14b · arrangement inferred,X628
 C309,C,Starboard linen press,S,95.76,97.36,3.05,7.03,-2.7432,14b · arrangement inferred,X647
-C310,C,Starboard shared washroom,S,98.36,104,0,3.3,-2.7432,14b · arrangement inferred,X630
+C310,C,Starboard shared washroom,S,98.36,100.6,0,3.3,-2.7432,14b · arrangement inferred,X630 X1451 X1452
 C311,C,Starboard pantry,S,98.36,101.1333,3.3,7.03,-2.7432,14b · arrangement inferred,X649
 C312,C,Starboard service,S,101.1333,103.9067,3.3,7.03,-2.7432,14b · arrangement inferred,X650
 C313,C,C-117,C,103.9067,106.68,3.3,7.03,-2.7432,14b · arrangement inferred,X651
@@ -874,17 +874,38 @@ C319,C,C-123,C,136.2,139.45,3.18,7.03,-2.7432,14b · arrangement inferred,X657
 C320,C,C-125,C,139.45,142.7,3.18,7.03,-2.7432,14b · arrangement inferred,X658
 C321,C,C-127,C,142.7,145.95,3.18,7.03,-2.7432,14b · arrangement inferred,X659
 C322,C,Starboard steward,S,145.95,149.2,3.18,7.03,-2.7432,14b · arrangement inferred,X660
-C323,C,Starboard bathroom,S,149.2,152.68,3.18,7.03,-2.7432,14b · arrangement inferred,X661
-C324,C,Starboard sanitary lobby,S,149.2,152.68,0,3.18,-2.7432,14b · arrangement inferred,X632
+C323,C,Starboard bathroom,S,149.2,152.68,5.1,7.03,-2.7432,14b · arrangement inferred,X661
+C324,C,Starboard sanitary lobby,S,151.02,152.68,0,3.18,-2.7432,14b · arrangement inferred,X632 X1459 X1460 X1461
 C325,C,Starboard linen locker,S,153.68,157.85,0,3.18,-2.7432,14b · arrangement inferred,X634
-C326,C,Starboard assistant doctor,S,153.68,155.765,3.18,7.03,-2.7432,14b · arrangement inferred,X663
-C327,C,Starboard doctor,S,155.765,157.85,3.18,7.03,-2.7432,14b · arrangement inferred,X664
+C326,C,Starboard assistant doctor,S,153.68,155.64,3.18,7.03,-2.7432,14b · arrangement inferred,X663
+C327,C,Starboard doctor,S,155.64,157.85,5.08,7.03,-2.7432,14b · arrangement inferred,X664 X1466
 C328,C,Second uptake and fans,V,59.75,80.15,-3.05,3.05,-2.7432,14b · arrangement inferred,
 C329,C,Fourth casing and tanks,V,136.2,149.2,-3.18,3.18,-2.7432,14b · arrangement inferred,
 C330,C,Port light locker,S,44.08,45.12,-13.24,-12.02,-2.7432,14b · arrangement inferred,X464
 C331,C,Starboard light locker,S,44.08,45.12,12.02,13.24,-2.7432,14b · arrangement inferred,X488
 C332,C,Starboard bath and WC 39,S,50.57,52.62,6.45,8.62,-2.7432,14b · arrangement inferred,X485
 C333,C,Starboard branch 39,R,48,52.62,8.62,9.38,-2.7432,14b · arrangement inferred,X486 X487 X494
+C339,C,Port inner bathroom,S,149.2,152.68,-5.1,-3.18,-2.7432,14b · arrangement inferred,X1453
+C340,C,Port aft WC 1,S,149.2,151.02,-0.795,-0.0,-2.7432,14b · arrangement inferred,X1458
+C341,C,Port aft WC 2,S,149.2,151.02,-1.59,-0.795,-2.7432,14b · arrangement inferred,X1457
+C342,C,Port aft WC 3,S,149.2,151.02,-2.385,-1.59,-2.7432,14b · arrangement inferred,X1456
+C343,C,Port aft WC 4,S,149.2,151.02,-3.18,-2.385,-2.7432,14b · arrangement inferred,X1455
+C344,C,Starboard inner bathroom,S,149.2,152.68,3.18,5.1,-2.7432,14b · arrangement inferred,X1454
+C345,C,Starboard aft WC 1,S,149.2,151.02,0.0,1.06,-2.7432,14b · arrangement inferred,X1459
+C346,C,Starboard aft WC 2,S,149.2,151.02,1.06,2.12,-2.7432,14b · arrangement inferred,X1460
+C347,C,Starboard aft WC 3,S,149.2,151.02,2.12,3.18,-2.7432,14b · arrangement inferred,X1461
+C348,C,Starboard doctor bedroom,S,155.64,157.85,3.18,5.08,-2.7432,14b · arrangement inferred,X1466
+C349,C,Port fan trunk,V,102.49,104,-3.3,0,-2.7432,14b · arrangement inferred,
+C350,C,Port midship WC 1,S,100.6,102.49,-1.1,-0.0,-2.7432,14b · arrangement inferred,X1450
+C351,C,Port midship WC 2,S,100.6,102.49,-2.2,-1.1,-2.7432,14b · arrangement inferred,X1449
+C352,C,Port midship WC 3,S,100.6,102.49,-3.3,-2.2,-2.7432,14b · arrangement inferred,X1448
+C353,C,Starboard fan trunk,V,102.49,104,0,3.3,-2.7432,14b · arrangement inferred,
+C354,C,Starboard midship WC 1,S,100.6,102.49,0.0,1.1,-2.7432,14b · arrangement inferred,X1451
+C355,C,Starboard basin recess,S,100.6,102.49,1.1,3.3,-2.7432,14b · arrangement inferred,X1452
+C356,C,Starboard ladies WC 1,S,80.15,82.12,0.0,0.7625,-2.7432,14b · arrangement inferred,X1462
+C357,C,Starboard ladies WC 2,S,80.15,82.12,0.7625,1.525,-2.7432,14b · arrangement inferred,X1463
+C358,C,Starboard ladies WC 3,S,80.15,82.12,1.525,2.2875,-2.7432,14b · arrangement inferred,X1464
+C359,C,Starboard ladies WC 4,S,80.15,82.12,2.2875,3.05,-2.7432,14b · arrangement inferred,X1465
 C334,C,Starboard Grand return,R,52.62,59.75,6.45,9.38,-2.7432,plan envelope,X339 X348 X349 X494 X1140
 C335,C,Crew galley return,S,-6.46,-2.55,-14,-7.325,-2.7432,estimate,X1088
 C336,C,Covered well recess port,O,198.96,203.62,-8.36,-4.4,-2.7432,plan envelope,X689 X690 X697 X698

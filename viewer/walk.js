@@ -220,6 +220,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
  ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
  ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
+ ['CPORT','C Deck · port passage from forward Grand Staircase',-7.68,58.68,Math.PI,-.13,'C'],
+ ['CSTBD','C Deck · starboard passage from after Grand Staircase',7.68,133.8,0,-.13,'C'],
+ ['CAFT','C Deck · after Grand to doctors and staff',7.68,135.41,Math.PI,-.13,'C'],
  ['BAFT','B Deck · aft cabin branches',3.96,129.84,Math.PI/2,-.15,'B'],
  ['BPORT','B Deck · port to after Grand Staircase',-3.96,62.74,Math.PI,-.13,'B'],
  ['BSTBD','B Deck · starboard to forward Grand Staircase',3.96,130.58,0,-.13,'B'],
@@ -231,6 +234,16 @@ for(const [code,name,x,s,yaw,pitch,level] of [
 ]){
  views.push([name,x,-s,yaw,pitch,level])
  shortcuts.push(code)
+}
+export function serviceCode(name){
+ return 'C'+name.toUpperCase().replace(/[^A-Z0-9]/g,'')
+}
+for(const [name,x,s,yaw] of nav.serviceStarts){
+ // Look along the bed or towards the table group in the larger saloon.
+ const angle=name==='Starboard doctor bedroom'?[-.66,-.73]:
+   name.endsWith('valets saloon')?[-.64,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
+ views.push(['C Deck · '+name,x,-s,...angle,'C'])
+ shortcuts.push(serviceCode(name))
 }
 // Starts use the surveyed clear point inside each room. Retain B1/B2
 // keyboard shortcuts for the existing bridge studies.
@@ -731,6 +744,14 @@ export function guidance(pos){
  if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
  if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
  if(pos.level==='EP')return 'Forward down the port stair to the engines'
+ if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){
+   if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'
+   if(s>=136.2)return 'Follow the passage forward to the after Grand · continue forward for the other staircase'
+   if(s>=129)return 'Return inboard to the after Grand · forward for the cabin passages'
+   if(s>=59.75)return 'Return to the passage · Grand Staircases at both ends'
+   if(s>=48)return 'Return inboard to the forward Grand · side passages lead aft to the after Grand'
+   return 'Follow the cabin passage aft to the forward Grand Staircase'
+ }
  if(label.includes('port suite study'))return 'Inboard to the cabin alley · connecting doors open for inspection'
  if(label.includes('reading'))return 'Leave on the starboard side · turn aft for the lounge'
  if(label.includes('starboard gallery'))return 'Reading room to port · continue aft into the lounge'

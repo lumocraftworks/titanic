@@ -127,7 +127,7 @@ def layout(p):
     for k in (-1,1):
         port=k<0
         row(k,59.75,u-g,3.05,7.03,[104,106,108,110,112,'steward station'] if port else [95,97,99,101,103,105],'o')
-        side(k,80.15,u-g,0,3.05,'ladies lavatory' if not port else 'bath service',('a',1.65))
+        side(k,80.15 if port else 82.12,u-g,0,3.05,'ladies lavatory' if not port else 'bath service',('a',1.65))
         for i,(a,b) in enumerate([(u+g,v-g),(v+g,w-g)]):
             n=114 if port else 107
             if i==0:
@@ -139,7 +139,7 @@ def layout(p):
                 side(k,a,b-1.6,3.05,7.03,n+8,('o',a+.62))
                 side(k,b-1.6,b,0,3.05,'private bath '+str(n+6),('f',1.62))
                 side(k,b-1.6,b,3.05,7.03,124 if port else 'linen press',('o',b-.81))
-        side(k,w+g,104,0,3.3,'shared washroom',('f',1.54))
+        side(k,w+g,100.6,0,3.3,'shared washroom',('f',1.54))
         row(k,w+g,115,3.3,7.03,[126,128,130,132,134,136] if port else ['pantry','service',117,119,121,'Marconi and postal staff'],'o')
         side(k,115,117.36,2.8,7.03,'maids and valets station',('o',116.17))
         if port:
@@ -147,10 +147,13 @@ def layout(p):
         else:side(k,117.36,129,2.8,7.03,'maids and valets saloon',('o',123),'P')
         aft=p['afterCross']
         row(k,136.2,149.2,3.18,7.03,[142,144,146,148] if port else [123,125,127,'steward'],'o')
-        side(k,149.2,aft-g,3.18,7.03,'bathroom',('o',150.2))
-        side(k,149.2,aft-g,0,3.18,'sanitary lobby',('a',1.5))
+        side(k,149.2,aft-g,5.10,7.03,'bathroom',('o',150.2))
+        side(k,151.02,aft-g,0,3.18,'sanitary lobby',('a',1.5))
         side(k,aft+g,157.85,0,3.18,'service closet' if port else 'linen locker',('f',1.56))
-        row(k,aft+g,157.85,3.18,7.03,['restaurant manager','chief steward'] if port else ['assistant doctor','doctor'],'o')
+        if port:row(k,aft+g,157.85,3.18,7.03,['restaurant manager','chief steward'],'o')
+        else:
+            side(k,aft+g,155.64,3.18,7.03,'assistant doctor',('o',154.3))
+            side(k,155.64,157.85,5.08,7.03,'doctor',('o',157.23))
     cell('Second uptake and fans',59.75,80.15,-3.05,3.05,'V')
     cell('Fourth casing and tanks',136.2,149.2,-3.18,3.18,'V')
     # Keep the light at 44.55 clear of both branch-end partitions.
@@ -159,11 +162,30 @@ def layout(p):
     side(1,split,52.62,in35,branch,'bath and WC 39',('i',51.51))
     side(1,48,52.62,branch,out39,'branch 39',kind='R')
     door(52.62,(branch+out39)/2,'s','Starboard branch 39',.70)
+    # Append subdivisions so existing room IDs survive the refit.
+    for k,count in [(-1,4),(1,3)]:
+        side(k,149.2,aft-g,3.18,5.1,'inner bathroom',('a',4.14))
+        pitch=3.18/count
+        for i in range(count):
+            title='aft WC '+str(i+1)
+            side(k,149.2,151.02,i*pitch,(i+1)*pitch,title)
+            door(151.02,k*(i+.5)*pitch,'s',rooms[-1][0],.66)
+    side(1,155.64,157.85,3.18,5.08,'doctor bedroom',('o',156.96))
+    for k in [-1,1]:
+        side(k,102.49,104,0,3.3,'fan trunk',kind='V')
+        for i in range(3 if k<0 else 1):
+            side(k,100.6,102.49,i*1.1,(i+1)*1.1,'midship WC '+str(i+1),('f',(i+.5)*1.1))
+    side(1,100.6,102.49,1.1,3.3,'basin recess',('f',2.15))
+    for i in range(4):
+        pitch=3.05/4
+        side(1,80.15,82.12,i*pitch,(i+1)*pitch,'ladies WC '+str(i+1))
+        door(82.12,(i+.5)*pitch,'s',rooms[-1][0],.65)
     return rooms,doors
 
 def build(q,nav,floor,wall,box):
     rooms,doors=layout(q.passenger)
     nav['accommodation']=rooms
+    nav['service44']=[r[0] for r in rooms[248:]]
     nav['roomDoors']=[]
     edges=defaultdict(list)
     portals=defaultdict(list)
