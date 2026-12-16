@@ -29,3 +29,17 @@ Rebuild the outfit and atlas, then run `python3 plan/check.py`, `node viewer/che
 The repeated furniture is adapted from [study 29](sprint29.md). No personal possessions are attributed to a particular officer. The chart tools are geometric examples. The 75 recorded furniture footprints include groups such as bunks. Small items on tables and the receiving equipment share their supporting furniture’s footprint. Floor contact follows the model’s existing deck height at each origin.
 
 All 28 moving passage doors were targeted from both sides, tested shut and sampled at 24 stages of opening against the fitted footprints. The bath entrance moved 0.30 m to port after the first sweep intersected the tub. A 10 cm grid walk from the wheelhouse reached the interiors of 36 divisions including passages and left both trunk envelopes inaccessible. Forty paths passed both ways at 1×, 3× and 6×. The whole-ship survey passed 1,702 directed routes, including 89,709 floor and headroom samples and 717,672 body samples. These tests cover selected centre lines. Run `node viewer/review-32.mjs` against port 4184 to reproduce the eight standing views.
+
+## Door audit
+
+Run `node viewer/door-audit.mjs` after the Blender export. Review changes with `node viewer/door-audit.mjs --write` and compare the [register](spaces/doors32.csv) with the previous version before committing. The Pages build checks for drift. Assembly numbers follow export order and can change. Use the family, label, coordinates and link to identify an opening.
+
+| Status | Panels | Interpretation |
+| --- | ---: | --- |
+| Complete | 603 | Includes 310 cupboard and locker panels with shelves. The other 293 have a closed stop, five clear centre-line samples with doors open and a fitted adjoining space. |
+| Partial | 7 | Open passage or lobby, with the destination furnishing check still inconclusive. |
+| Reserved | 9 | A nearby plan envelope exists. The threshold needs inspection. |
+| Unresolved | 68 | Hull and gangway closures, including coal and ash openings. These need individual purpose checks and may never be walking routes. |
+| Incorrect | 1 | The C Deck lamp room is reserved to x −8.65. The existing 0.83 m leaf at x −7.99 misses that envelope. The model also retains a solid wall at its centre. Compare [study 11](sprint11.md) before moving the boundary or cutting the wall. |
+
+The unit is a moving panel. One entrance may have two panels. Open arches, fixed doors and proposed plan markers are outside this register. C-74 through C-80 and their fittings use the separate [study 26](sprint26.md) inventory. Storage status uses the recorded assembly type. Complete describes this limited geometry check. It does not establish that a room is historically finished or every route is passable.

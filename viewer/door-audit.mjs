@@ -1,0 +1,79 @@
+// Audit the exported assemblies by purpose. A working hinge alone proves no route.
+import {readFileSync,writeFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {nav,clear,useDoorCollision} from './walk.js'
+import {doorSystem} from './doors.js'
+const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
+const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
+useDoorCollision(sys.blocks)
+const levels={officer:'T',gym:'T',room:'C',suite:'B'}
+// The four earlier suites were built with individual furniture in cabins26.py.
+const pilotFurniture=new Set(['C076','C077','C078','C079','C080','C081','C083','C084'])
+const lamp=atlas.spaces.find(o=>o.id==='C006')
+const rows=sys.leaves.map(d=>{
+ const level=levels[d.kind]
+ const closed=level&&!clear(d.x,-d.s,level)
+ const deck=level==='T'?'Boat':level
+ const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(d.family==="LobbyLeaf"?.47:.055)))
+ return {d,level,closed,gate}
+})
+for(const d of sys.leaves)if(levels[d.kind])sys.set(d,true)
+sys.advance(1)
+const table=[['assembly','family','label','starboard_m','station_m','elevation_m','link','spaces','status','basis']]
+const counts={}
+for(const {d,level,closed,gate} of rows){
+ let status='Unresolved',basis='Exterior front, no confirmed destination'
+ if(d.kind==='press'||d.family==='ChartLocker'){
+   status='Complete'
+   basis='Storage only, shelves behind paired panels'
+ }else if(d.kind==='shell'||['BoardingDoor','GangwayDogs','B.Gangway'].includes(d.family)){
+   basis='Hull closure, not a passenger walk'
+ }else if(d.family==='LampRoom'){
+   const [a,b,l,r]=lamp.box
+   const overlaps=d.s>=a-.05&&d.s<=b+.05&&d.x-d.w/2<r&&d.x+d.w/2>l
+   const wall=nav.obstacles.some(([deck,u,v,X,Y])=>deck==='L'&&u<=d.s&&v>=d.s&&X<=d.x&&Y>=d.x)
+   status=overlaps&&!wall?'Reserved':'Incorrect'
+   basis=[!overlaps&&'Outside the C006 lamp room envelope',wall&&'Solid wall at door centre'].filter(Boolean).join(' / ')||'C006 requires a walk test'
+ }else if(level){
+   const through=[-.31,-.155,0,.155,.31].every(h=>clear(d.x+h*d.us,-d.s+h*d.ux,level))
+   const rooms=gate?.spaces.map(id=>atlas.spaces.find(o=>o.id===id))||[]
+   const fitted=rooms.some(o=>{
+     const [a,b,l,r]=o.box
+     const inRoom=([,,x,s])=>s>a&&s<b&&x>l&&x<r
+     if(level==='C')return pilotFurniture.has(o.id)||nav.fit28.some(inRoom)
+     if(level==='B')return nav.bFixtures.some(([,x,s])=>inRoom([,,x,s]))
+     if(d.kind==='gym')return nav.gym.fixtures.some(([,x,s])=>inRoom([,,x,s]))
+     return nav.quarterFit.some(([id])=>o.id==='Boat'+String(id).padStart(3,'0'))
+   })
+   if(!closed||!through){
+     status='Incorrect'
+     basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(!gate){
+     status='Partial'
+     basis='Centre line clear, atlas match needs review'
+   }else if(fitted){
+     status='Complete'
+     basis='Clear centre line and fitted adjoining space'
+   }else{
+     status='Partial'
+     basis='Clear centre line, passage or furnishing unconfirmed'
+   }
+ }else{
+   const deck={'ThirdSide':'C','AfterAccess':'D','B.FrontDoor':'B','A.Door':'A',ParkDoor:'A'}[d.family]
+   const rooms=atlas.spaces.filter(o=>{
+     const [a,b,l,r]=o.box
+     return o.deck===deck&&o.kind!=='V'&&d.x>=l-.05&&d.x<=r+.05&&d.s>=a-.05&&d.s<=b+.05
+   })
+   if(rooms.length){
+     status='Reserved'
+     basis='Nearby plan envelopes '+rooms.map(o=>o.id).join(' ')+' require threshold review'
+   }
+ }
+ counts[status]=(counts[status]||0)+1
+ table.push([table.length,d.family,d.label,...[d.x,d.s,d.z].map(n=>n.toFixed(3)),gate?.id||'',gate?.spaces.join(' ')||'',status,basis])
+}
+const csv=table.map(row=>row.map(x=>/[",\n]/.test(x)?'"'+x.replaceAll('"','""')+'"':x).join(',')).join('\n')+'\n'
+const path='docs/spaces/doors32.csv'
+if(process.argv.includes('--write'))writeFileSync(path,csv)
+else assert(readFileSync(path,'utf8')===csv,'Review and regenerate doors32.csv')
+console.log(rows.length,counts)
