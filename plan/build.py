@@ -45,9 +45,14 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'])
 gym=nav['gym']
 add('Boat',62,gym['start'],3.3,8.46,'S','Forward gym compartment',f"!s{gym['service']:.4f}")
+for i,name,k,a,b,l,r in sorted(nav['quarters']):
+    if i>78:add('Boat',a,b,l,r,k,name)
+    o=next(o for o in spaces if o['id']==f'Boat{i:03}')
+    assert o['name']==name
+    o['grade']='14b · fit inferred'
 for label,a,b,l,r in nav['suiteRooms']:
     add('C',a,b,l,r,'R' if label=='Bath passage' else 'C' if len(label)==4 else 'S',label)
     spaces[-1]['grade']='Exhibit 14b · fit inferred'
@@ -91,6 +96,14 @@ def gate(o,s,x,face,grade,kind='door',width=None,name=''):
         _,u,y=link['points'][0][:3]
         if math.hypot(s-u,x-y)<.07:return
     links.append(dict(id='X%03d'%(len(links)+1),kind=kind,name=name or o['name'],points=[[d,s,x]],grade=grade,width=width,spaces=ids,face=face))
+for axis,x,s,w,i,outer in nav['quarterDoors']:
+    if outer:continue
+    room,=locate('Boat',s-(.05 if axis=='s' else 0),x-(.05 if axis=='x' else 0))
+    gate(room,s,x,'a' if axis=='s' else 's','model · 14b · fit inferred','threshold' if i else 'open edge',w,
+         byid[f'Boat{i:03}']['name'] if i else 'Officers’ passage')
+for s,x in [(28.32,-3.55),(28.32,3.55),(36,-3.55),(38.8,3.55),(45.02,-3.55),(45.02,3.55),(45.98,-3.55),(45.98,3.55)]:
+    room,=locate('Boat',s-.05,x)
+    gate(room,s,x,'a','model · 14b · fit inferred','open edge',1.01,'Officers’ passage')
 for o in spaces:
     a,b,l,r=o['box']
     for code in o.pop('doors'):

@@ -10,7 +10,7 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True):
     border=[(-r,0),(-r,shoulder)]
     if arch:border.extend([(-r*cos(i*pi/12),shoulder+r*sin(i*pi/12)) for i in range(1,12)])
     border.extend([(r,shoulder),(r,0)])
-    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft','Officers') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
     for a,b in zip(border,border[1:]):
         d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
     d.box('chalk',0,.055,-.049,w+.12,.151,.066,True)
@@ -27,7 +27,7 @@ def door(d,w,h,light=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
-        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService'):
+        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor'):
             from doors29 import leaves
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
@@ -48,8 +48,9 @@ def door(d,w,h,light=False):
         d.box('deck',0,.079,z,w-.09,.04,.058,True)
     for z in [.28,1.04,h-.26]:
         d.rod('iron',(-w*.5,.105,z),(-w*.5,.105,z+.105),.017,True,6)
-    d.rod('iron',(w*.35,.081,1),(w*.35,.154,1),.026,True)
-    d.rod('iron',(w*.35,.153,1),(w*.35-.13,.153,1),.021,True)
+    reach=.101 if d.name in ('QuarterLeaf','OfficersDoor') else .154
+    d.rod('iron',(w*.35,.081,1),(w*.35,reach,1),.026,True)
+    d.rod('iron',(w*.35,reach-.001,1),(w*.35-.13,reach-.001,1),.021,True)
     # Hardware on the existing closed leaf. Keep it in the local detail file.
     trim=Parts(d.batches,'Detail.DoorTrim.'+d.name,d.section,d.origin,d.axis[:2])
     for z in [.28,1.04,h-.26]:
@@ -74,20 +75,15 @@ def joinery(batches,deck,register,q):
             return Parts(batches,name,zone(s),(side*x,s,deck(x,s,level)+h),(0,side))
         # Sheet 6, registered to the forward expansion strip. Elevations
         # above and below the plan show different openings on the two sides.
-        def station(pixel):
-            # Register the forwardmost door to the actual house corner.
-            if pixel==1454:return q.roofLadder[1]+.51
-            if pixel==1419:return q.roofLadder[1]+1.51
-            return q.expansion[0]+(909-pixel)*.9144/23.57
-        pixels=([923,949,1019,1113,1160,1231,1301,1348,1419] if side>0 else
-                [925,949,1019,1089,1160,1231,1278,1325,1372,1419])
-        for col in pixels:
-            d=part('Officers',6.95,station(col),'T',.994)
+        from quarters32 import elevation
+        lights,entries=elevation(q,side)
+        for s in lights:
+            d=part('Officers',6.95,s,'T',.994)
             frame(d,.526,.936)
             d.box('deck',0,.079,.234,.571,.058,.058,True)
             d.box('chalk',0,.055,.946,.7,.186,.066,True)
-        for col in ([1066,1454] if side>0 else [1043,1454]):
-            door(part('OfficersDoor',6.95,station(col),'T'),.788,2.049,True)
+        for s in entries:
+            door(part('OfficersDoor',6.95,s,'T'),.788,2.049,True)
         if side>0:
             from outfit18 import row
             from gym31 import schedule

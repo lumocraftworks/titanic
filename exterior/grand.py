@@ -104,6 +104,7 @@ def halls(q,routes,area,solid,box,face):
             for s in [start,end]:
                 if level=='A' and (not fore or s==end):continue
                 if level=='C' or (s==end and level in ('d','B')):continue
+                if level=='T' and s==start:continue # Officers’ house return in quarters32
                 if level!='e' or s==start:routes['obstacles'].append([level,s-.04,s+.04,-width,width])
             if level in ['T','B','A']:
                 # Side entrance. Forward B connects to the existing boarding lobby.
@@ -124,6 +125,7 @@ def halls(q,routes,area,solid,box,face):
                 # Return the side walls across both blocked boundaries. At the
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:
+                    if level=='T' and u==start:continue
                     if level=='B' and u==end:continue
                     if level=='A' and (not fore or u==end):continue
                     span=q.smokeBase if not fore and level=='A' and hand<0 else width

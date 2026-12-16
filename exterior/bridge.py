@@ -26,7 +26,7 @@ def bridge(box,face,deck,nav,z):
     for side in [-1,1]:
         box('shell','chalk',2.67*side,24,z+1.11,.72,.12,1.06)
         x=side*2.99
-        for a,b in [(24,24.93),(25.92,28.32)]:
+        for a,b in [(24,24.93),(25.92,27.04)]:
             box('shell','chalk',x,(a+b)/2,z,.105,b-a,2.87)
             nav['obstacles'].append(['T',a,b,x-.053,x+.053])
         box('shell','chalk',x,25.425,z+2.07,.11,.99,.80)

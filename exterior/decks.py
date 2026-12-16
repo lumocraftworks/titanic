@@ -108,10 +108,11 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         box('shell','chalk',-4.98,u,2.7432,.18,.14,2.28)
     box('shell','chalk',-4.98,centre,4.94,.18,1.3,.55)
     for side in [-1,1]:
-        solid('T',27.04,28.32,*sorted([side*3,side*6.95]),2.87)
         box('shell','deck',side*4.98,27.68,8.5088,4.07,1.28,.12)
     from officers import rooms
     rooms(q,solid,box)
+    import quarters32
+    quarters32.layout(q,routes,solid,box)
     hand,depth=q.chart
     routes['obstacles'].append(['T',28.32+depth-.54,28.32+depth,*sorted([hand*1.82,hand*3.02])])
     box('shell','deck',0,38.16,Z['T']+2.87,14.1,19.68,.12)

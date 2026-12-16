@@ -9,10 +9,8 @@ def rooms(q,solid,box):
         solid('T',a-.052,a+.052,l,r,2.87)
     for side in [-1,1]:
         box('shell','chalk',side*2.19,a,q.levels['T']+2.04,.84,.104,.83)
-        solid('T',a,b,*sorted([side*3.04,side*6.95]),2.87)
     solid('T',a,b,-.045,.045,2.87)
     solid('T',a,b,*sorted([-.61*hand,-.04*hand]),2.87)
-    solid('T',b,48,-6.95,6.95,2.87)
     # Chart table, shallow locker and pilot berth share their walking footprints.
     for sign,l,r,start,end,h in [(hand,.07,1.77,b-.626,b,.92),
             (-hand,2.38,3.02,a+.063,b,.49),

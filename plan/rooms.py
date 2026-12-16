@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -41,14 +41,11 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym):
     pair(d,21.94,23.89,12.33,14.11,'S|Wing cab|!p22.915')
     pair(d,22.1,24,4.2,12.33,'O|Bridge wing')
     one(d,22.1,24,-4.2,4.2,'R|Bridge')
-    one(d,24,28.32,-3.04,3.04,'S|Wheelhouse|!p26.26|!s26.26')
+    one(d,24,28.32,-3.04,3.04,'S|Wheelhouse|!p25.425|!s25.425')
     pair(d,24,27.04,3.04,13.18,'O|Bridge access')
     pair(d,27.04,48,6.95,13.18,'O|Officers’ walk and forward boats')
-    pair(d,27.04,28.32,3.04,6.95,'S|Wheelhouse side shelter')
-    band(d,28.32,31.2,-6.95,(-3.04,'C|Watch officers'),(0,'S|Pilot room|!f-2.19'),(3.04,'S|Chart room|!f2.19'),(6.95,'S|Navigating room'))
-    band(d,31.2,36,-6.95,(-3,'C|Deck officers'),(-2,'R|Port officers’ passage'),(2,'S|Officers’ mess'),(3,'R|Captain’s passage'),(6.95,'C|Captain’s suite'))
-    band(d,36,42,-6.95,(-3,'C|Junior officers'),(-2,'R|Officers’ alley'),(2,'V|First uptake'),(3,'R|Starboard officers’ alley'),(6.95,'C|Senior officers'))
-    band(d,42,48,-6.95,(-3,'S|Officers’ sanitary rooms'),(-2,'R|Wireless passage'),(0,'S|Marconi silent room'),(2.2,'S|Wireless operating room'),(3.2,'R|Officers’ exit'),(6.95,'C|Wireless operators'))
+    for i,name,k,a,b,l,r in sorted(quarters):
+        if i<=33:one(d,a,b,l,r,k+'|'+name+('' if i not in (15,16) else '|!f'+str(2.19 if i==15 else -2.19)))
     one(d,48,59.75,-7.714,7.714,'R|Forward Grand Staircase head|!p58.23|!s58.23')
     pair(d,48,59.75,7.714,13.18,'O|Forward first-class promenade')
     full(d,59.75,62,'O|First-class crosswalk')

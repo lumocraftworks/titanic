@@ -102,7 +102,7 @@ wall.geometry.boundsTree=new MeshBVH(wall.geometry)
 wall.raycast=acceleratedRaycast
 for(const r of rows){
  const {x,s,z,w,h,group}=r
- if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow|Officers)\.glass$|^shell\.(SuiteLight|Gymnasium|GymAft)\.pane$/.test(group))continue
+ if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow)\.glass$|^shell\.(Officers|SuiteLight|Gymnasium|GymAft)\.pane$/.test(group))continue
  const dir=Math.sign(x)*(/RestaurantWindow|SaloonLights|Second\./.test(group)?1:-1)
  let visible=0
  for(const u of [-.24,.24])for(const v of [-.2,.2]){
@@ -189,10 +189,12 @@ const families=[
  [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint30','suite joinery'],
  [/Salon[.]DoorLeaf|Salon[.]Drum/,'sprint20','public room screen'],
  [/Lounge|Saloon|Reading/,'sprint20','A frontage'],
- [/Officers|Front|Cabin|DoorLights|A[.]Door/,'skin','elevation treatment'],
+ [/Officers/,'sprint32','officers’ house'],
+ [/Front|Cabin|DoorLights|A[.]Door/,'skin','elevation treatment'],
  [/^shell[.]glass$/,'raised-decks','mixed raised glazing']
 ]
 assert.equal(rows.filter(o=>o.group==='shell.SuiteLight.pane'&&o.probes===4).length,14)
+assert.equal(rows.filter(o=>o.group==='shell.Officers.pane'&&o.probes===4).length,19)
 assert.equal(tally.component,304)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)

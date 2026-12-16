@@ -144,6 +144,19 @@ for(const [name,a,b,l,r,kind] of nav.parlours){
 views.push(['Gymnasium · starboard',5.83,-67.7,Math.PI,-.14,'T'],
            ['Gymnasium · bicycles',5.02,-76.62,Math.PI,-.15,'T'])
 shortcuts.push('FIT','CYCLE')
+for(const [code,name,x,s,yaw,pitch] of [
+ ['CAPT','Captain’s sitting room',3.66,30.52,2.19,-.22],
+ ['SMITH','Captain’s bedroom',4.98,34.68,2.05,-.24],
+ ['NAV','Navigating room',4.54,27.69,1.87,-.23],
+ ['CHIEF','Chief officer',-4.83,29.56,-.65,-.21],
+ ['MESS32','Officers’ smoking room',4.96,43.15,2.02,-.24],
+ ['RADIO','Wireless operating room',0,46.53,Math.PI,-.18],
+ ['SILENT','Marconi silent room',-1.63,47.33,-.66,-.23],
+ ['BUNKS','Wireless operators',1.78,47.29,1.04,-.18]
+]){
+ views.push([name,x,-s,yaw,pitch,'T'])
+ shortcuts.push(code)
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -270,6 +283,10 @@ export function zone(x,y,level='W'){
    if(s>=loungeEnd&&s<110&&x>3.15&&x<5.35)return 'A Deck · bar lobby'
    if(s>=q.publicA.hearth&&s<157.8&&ax<3.15)return x<q.smokeBar.divide?'A Deck · smokeroom bar':'A Deck · smokeroom pantry'
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
+ }
+ if(level==='T'&&s>=27.04&&s<48&&ax<6.95){
+   const space=nav.quarters.find(([id,,,a,b,l,r])=>id!==15&&id!==16&&s>=a&&s<b&&x>=l&&x<r)
+   if(space)return 'Boat Deck · '+space[1]
  }
  if(level==='T'&&x>3.3&&x<8.46&&s>62&&s<80.4)return s<nav.gym.start?'Boat Deck · forward gym compartment (inferred)':'Boat Deck · Gymnasium'
  if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
@@ -483,6 +500,8 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
+ if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
  if(pos.level==='EP')return 'Forward down the port stair to the engines'
