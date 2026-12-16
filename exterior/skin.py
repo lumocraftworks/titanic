@@ -1,6 +1,7 @@
 """Shell surface coordinates for exterior details. s aft, z above model datum."""
 from math import ceil,cos,sin,tau
 from mathutils.bvhtree import BVHTree
+from lights27 import STATEROOM
 
 def zone(s):
     for end,key in [(0,'bow'),(15.24,'well'),(65,'bridge'),(128,'amidships'),(184,'after')]:
@@ -149,20 +150,29 @@ def openings(skin,register,q):
             if any(abs(s-u)<w/2+r and abs(z-v)<h/2+r for u,v,w,h in doors):continue
             y=skin.sheer(s)+z
             # Sizes on the drawing include the frame. The largest symbols have flats.
-            n=12 if diameter<.54 else 16
+            cabin=diameter>.6 and -2<z<0
+            clear=STATEROOM[1]/2 if cabin else r*.792
+            bead=clear+.009 if cabin else r*.83
+            throat=clear+.006 if cabin else r*.82
+            glass=clear+.003 if cabin else r*.85
+            n=32 if cabin else 12 if diameter<.54 else 16
             def rim(i,R,d):
                 angle=i*tau/n
                 x=cos(angle)
-                if diameter>.6:x=max(-.83,min(.83,x))
+                if cabin:
+                    # Parallel flats on the frame and the 17-inch clear width.
+                    limit=(STATEROOM[0]/2+R-clear)/R
+                    x=max(-limit,min(limit,x))
+                elif diameter>.6:x=max(-.83,min(.83,x))
                 return s+R*x,y+R*sin(angle),d
-            skin.patch(side,'Lights','glass',[rim(i,r*.85,.032) for i in range(n)],
+            skin.patch(side,'Lights','glass',[rim(i,glass,.032) for i in range(n)],
                        [tuple(range(n))],'shell')
             # Reveal and inner retaining bead follow the same local projection
             # as the surrounding frame, including the large flat-sided lights.
             skin.strip(side,'Detail.Retainers','iron',
-                       [[rim(i,R,d) for R,d in [(r*.83,.053),(r*.792,.054),(r*.792,.03)]]
+                       [[rim(i,R,d) for R,d in [(bead,.053),(clear,.054),(clear,.03)]]
                         for i in range(n+1)],zone(s))
-            skin.strip(side,'Scuttles','port',[[rim(i,R,d) for R,d in [(r+.012,.002),(r,.066),(r*.82,.066),(r*.82,.031)]]
+            skin.strip(side,'Scuttles','port',[[rim(i,R,d) for R,d in [(r+.012,.002),(r,.066),(throat,.066),(throat,.031)]]
                        for i in range(n+1)],zone(s))
 
 def fasteners(q,skin,register):

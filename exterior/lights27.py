@@ -2,6 +2,8 @@
 from math import cos,sin,tau
 from fittings import Parts
 
+STATEROOM=(17*.0254,22*.0254)
+
 def apertures(q,register,sheer):
     a,b,c,d,e,f=q.passenger['cabinBounds']
     rooms=[('C-74',a,b),('Bath',b,c-.94),('WC',c-.94,c),('C-76',c,d),('C-78',d,e),('C-80',e,f)]
@@ -12,7 +14,7 @@ def apertures(q,register,sheer):
         assert len(rows)==(1 if small else 2),name
         for s,h,D in rows:
             assert (D<.3)==small
-            width,height=(D*.78,D*.78) if small else (.4318,.5588)
+            width,height=(D*.78,D*.78) if small else STATEROOM
             w,H=width/2+.059,height/2+.061
             assert start+.05<s-w<s+w<end-.05,(name,s)
             lights.append(dict(room=name,s=s,z=sheer(s)+h,diameter=D,w=w,h=H,width=width,height=height))

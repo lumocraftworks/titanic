@@ -1,0 +1,201 @@
+// Inspect exported geometry, including separately streamed interior treatments.
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
+import {Box3,Vector3,Raycaster,DoubleSide} from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {q,sheer} from './walk.js'
+const schedule=JSON.parse(readFileSync('exterior/openings.json'))
+const rows=[],retainers=[]
+let wall,skin,portsMesh
+const add=(group,x,s,z,w,h,status)=>rows.push({group,x,s,z,w,h,status})
+// Weld coincident triangle corners across normal splits before finding components.
+function inspect(o){
+ const group=o.userData.name
+ if(group?.includes('.Detail.Retainers.'))retainers.push(o)
+ if(group==="shell.chalk")wall=o
+ if(group==="shell.hull")skin=o
+ if(group==="shell.Lights.glass")portsMesh=o
+ if(!o.isMesh||!/[.](glass|pane)$/.test(group))return
+ const nonWindow=/LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery/.test(group)
+ const {index,attributes:{position:p}}=o.geometry
+ const parent=new Map(),points=[]
+ const find=i=>parent.get(i)===i?i:find(parent.get(i))
+ const ids=Array.from({length:p.count},(_,i)=>{
+  const pt=new Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld)
+  const id=pt.toArray().map(x=>x.toFixed(5)).join('/')
+  points.push(pt)
+  if(!parent.has(id))parent.set(id,id)
+  return id
+ })
+ for(let i=0;i<index.count;i+=3){
+  const root=find(ids[index.getX(i)])
+  for(let j=1;j<3;j++)parent.set(find(ids[index.getX(i+j)]),root)
+ }
+ const boxes=new Map()
+ ids.forEach((id,i)=>{
+  const k=find(id)
+  if(!boxes.has(k))boxes.set(k,new Box3())
+  boxes.get(k).expandByPoint(points[i])
+ })
+ for(const box of boxes.values()){
+  const {x,y,z}=box.getCenter(new Vector3()),size=box.getSize(new Vector3())
+  add(group,x,z,y,Math.max(size.x,size.z),size.y,nonWindow?'other glass':'component')
+ }
+}
+for(const file of readdirSync('dist/form').filter(s=>s.endsWith('.glb')).sort()){
+ const b=readFileSync('dist/form/'+file)
+ const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
+ scene.updateMatrixWorld(true)
+ scene.traverse(inspect)
+}
+const near=(a,b,t=.001)=>Math.abs(a-b)<t
+for(const [side,k] of [['port',-1],['starboard',1]]){
+ const {ports,bays}=schedule[side]
+ const same=rows.filter(r=>r.x*k>0)
+ const hull=same.filter(r=>['shell.Lights.glass','shell.CabinReveal.pane'].includes(r.group))
+ const match=(group,s,z)=>same.filter(r=>r.group===group&&near(r.s,s)&&(z===undefined||near(r.z,z)))
+ for(const [s,h,d] of ports){
+  const z=sheer(s)+h
+  const lights=hull.filter(r=>near(r.s,s)&&near(r.z,z))
+  if(s===55.7&&h===-5.39){
+   assert.equal(lights.length,0)
+   add(side+'.landing',null,s,z,d,d,'suppressed')
+   continue
+  }
+  assert.equal(lights.length,1,side+' '+s+' '+h)
+  const r=lights[0]
+  assert.equal(r.status,'component')
+  r.mark=d
+  r.status=r.group.endsWith('pane')?'through':'surface'
+  if(s>60&&s<107&&h>-4.7&&h<-4.05){
+   const [[u,g]]=ports.filter(([t,y])=>near(s,t,.06)&&y>-3.95&&y<-3.3)
+   const panel=match('shell.SaloonLights.glass',(s+u)/2,(z+sheer(u)+g)/2)
+   assert.equal(panel.length,1)
+   panel[0].status='stacked pair'
+  }
+  if(s>154.9&&s<175.76&&h>-4.6&&h<-4){
+   const panel=match('shell.Second.DiningLight.glass',s,z)
+   assert.equal(panel.length,1)
+   panel[0].status='single aligned'
+  }
+ }
+ assert(hull.every(r=>r.status!=='component'))
+ const frames=same.filter(r=>r.status==='stacked pair').sort((a,b)=>a.s-b.s)
+ assert.equal(frames.length,28)
+ for(let i=1;i<frames.length;i++)assert(frames[i].s-frames[i-1].s>(frames[i].w+frames[i-1].w)/2+.119)
+ for(const [s,w] of bays){
+  const [a,,b]=q.privateB
+  const pane=match(a<s&&s<b?'shell.Utley.glass':'shell.B.Window.glass',s)
+  assert.equal(pane.length,1,side+' B '+s)
+  assert(near(pane[0].w,w))
+  pane[0].status='B bay'
+ }
+ for(const s of q.coveredLights)add(side+'.C.CoveredLights',null,s,null,.78,.86,'open frame')
+ for(const [start,n] of [[30.1,13],[48.87,29]])for(let i=0;i<n;i++)add('A.Sash',k*13.12,start+i*1.3716,null,.96,1.12,'lowered')
+ for(const s of [21.955,23.875])add('T.wing',k*13.22,s,null,.783,.877,'open frame')
+ add('T.wing',k*14.08,22.915,null,.783,.877,'open frame')
+}
+for(let i=-4;i<=4;i++)add('T.shelter',i*.925,19.82,null,.846,1.05,'open frame')
+for(let i=-2;i<=2;i++)add('T.wheelhouse',i*.93,24,null,.788,.97,'open frame')
+wall.material.side=DoubleSide
+wall.geometry.boundsTree=new MeshBVH(wall.geometry)
+wall.raycast=acceleratedRaycast
+for(const r of rows){
+ const {x,s,z,w,h,group}=r
+ if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow|Gymnasium|Officers|SuiteLight)\.glass$/.test(group))continue
+ const dir=Math.sign(x)*(/RestaurantWindow|SaloonLights|Second\./.test(group)?1:-1)
+ let visible=0
+ for(const u of [-.24,.24])for(const v of [-.2,.2]){
+  const ray=new Raycaster(new Vector3(x-dir*.20,z+v*h,s+u*w),new Vector3(dir,0,0),0,.199)
+  if(!ray.intersectObject(wall).length)visible++
+ }
+ r.probes=visible
+ assert.equal(visible,4,group+' '+s)
+}
+for(const r of rows.filter(r=>/\.(DiningLights|ShelterLights)\.glass$/.test(r.group))){
+ const hits=rows.filter(o=>o.status==='surface'&&o.x*r.x>0&&near(o.s,r.s)&&near(o.z,r.z))
+ assert.equal(hits.length,1,r.group+' '+r.s)
+ r.status='single aligned'
+}
+for(const r of rows.filter(r=>r.group==='shell.RestaurantWindow.glass')){
+ assert(rows.some(o=>o.status==='B bay'&&o.x*r.x>0&&near(o.s,r.s)&&near(o.w,r.w)))
+ r.status='B inner'
+}
+
+console.log('Wall probes',Object.entries(Object.groupBy(rows.filter(r=>r.probes!==undefined),r=>r.probes)).map(([g,a])=>g+' '+a.length))
+for(const r of rows.filter(r=>r.group.endsWith('.Salon.Sash.glass'))){
+ const hits=rows.filter(o=>/^shell\.(Saloon|Reading|Lounge)\.glass$/.test(o.group)&&near(r.s,o.s)&&o.x*r.x>0)
+ if(hits.length===1){
+  assert(near(hits[0].w,r.w))
+  r.status='A inner'
+ }else{
+  const outline=r.s<90?q.readingBay:q.loungeBays
+  const i=outline.findIndex(([s])=>s>r.s)
+  assert(i>0)
+  const [a,l]=outline[i-1],[b,h]=outline[i]
+  const length=Math.hypot(b-a,h-l)
+  assert(near(Math.abs(r.x),(l+h)/2-.041*(b-a)/length))
+  assert(near(r.s,(a+b)/2+.041*(h-l)/length))
+  r.status='A bevel or flat'
+ }
+}
+for(const mesh of [skin,portsMesh,...retainers]){
+ mesh.material.side=DoubleSide
+ mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
+ mesh.raycast=acceleratedRaycast
+}
+for(const r of rows.filter(o=>o.status==='surface')){
+ const k=Math.sign(r.x)
+ r.probes=0
+ for(const [u,v] of [[0,0],[.25,0],[-.25,0],[0,.25],[0,-.25]]){
+  const ray=new Raycaster(new Vector3(18*k,r.z+v*r.h,r.s+u*r.w),new Vector3(-k,0,0),0,18)
+  const glass=ray.intersectObject(portsMesh)[0],steel=ray.intersectObject(skin)[0]
+  if(glass&&(!steel||steel.distance>glass.distance))r.probes++
+ }
+ assert.equal(r.probes,5,'steel at '+r.s)
+}
+// Glass overlaps the bead by 3 mm. Locate the actual inside edge
+// independently in the fine geometry, at each of the four cardinal points.
+const staterooms=rows.filter(r=>r.status==='surface'&&r.mark>.6&&r.z-sheer(r.s)>-2)
+assert.equal(staterooms.length,123)
+for(const r of staterooms){
+ const k=Math.sign(r.x)
+ for(const [ds,dz] of [[.2159,0],[-.2159,0],[0,.2794],[0,-.2794]]){
+  for(const f of [.99,1.01]){
+   const ray=new Raycaster(new Vector3(18*k,r.z+dz*f,r.s+ds*f),new Vector3(-k,0,0),0,18)
+   assert.equal(ray.intersectObjects(retainers,false).length>0,f>1,'bead at '+r.s)
+  }
+ }
+}
+const smoke=rows.filter(r=>r.group.endsWith('.Salon.PictureWindow.glass'))
+assert.equal(smoke.length,32)
+for(const r of smoke){
+ const mate=smoke.filter(o=>o!==r&&near(Math.hypot(o.x-r.x,o.s-r.s),.064)&&near(o.z,r.z))
+ assert.equal(mate.length,1)
+ r.status='A paired face'
+}
+const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).map(([g,a])=>[g,a.length]))
+console.log(tally)
+assert.equal(tally.through,10)
+assert.equal(tally.surface,1198)
+assert.equal(tally['B bay'],140)
+assert.equal(tally['single aligned'],75)
+assert.equal(tally['A inner'],22)
+assert.equal(tally['A bevel or flat'],18)
+assert.equal(tally['B inner'],21)
+const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes']
+const fmt=v=>v==null?'':v.toFixed(3)
+for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){
+ const {group,x,s,z,w,h,status,mark,probes}=r
+ const side=x==null?group.split('.')[0]:Math.abs(x)<.001?'centre':x<0?'port':'starboard'
+ const height=z-sheer(s)
+ const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
+   height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
+   height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
+ lines.push([band,side,fmt(s),fmt(x),fmt(z),fmt(w),fmt(h),fmt(mark),group,status,probes].join(','))
+}
+const csv=lines.join('\n')+'\n',path='docs/spaces/windows27.csv'
+console.log(lines.length-1,'audit rows')
+if(process.argv.includes('--write'))writeFileSync(path,csv)
+else assert(readFileSync(path,'utf8')===csv,'Regenerate and review windows27.csv')
