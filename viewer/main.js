@@ -13,6 +13,7 @@ import {clear,useDoorCollision,q,escapeAt} from './walk.js'
 import {p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
+ if(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch')
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
  const canvas=renderer.domElement
  document.body.prepend(canvas)
@@ -23,13 +24,21 @@ async function init(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(61,1,.035,3500)
  camera.rotation.order='YXZ'
  let scale=Math.min(devicePixelRatio,1.65)
+ // CSS tracks the dynamic viewport as Safari's bars expand and collapse.
+ // Size the drawing buffer to the actual canvas without adding inline CSS.
  function resize(){
-  renderer.setPixelRatio(scale)
-  renderer.setSize(innerWidth,innerHeight)
-  camera.aspect=innerWidth/innerHeight
-  camera.updateProjectionMatrix()
+   const width=canvas.clientWidth,height=canvas.clientHeight
+   if(!width||!height)return
+   if(renderer.getPixelRatio()!==scale)renderer.setPixelRatio(scale)
+   if(canvas.width!==Math.floor(width*scale)||canvas.height!==Math.floor(height*scale)){
+     renderer.setSize(width,height,false)
+   }
+   camera.aspect=width/height
+   camera.updateProjectionMatrix()
  }
- resize(); window.addEventListener('resize',resize)
+ resize()
+ new ResizeObserver(resize).observe(canvas)
+ window.addEventListener('pageshow',resize)
  scene.fog=new T.FogExp2(0xc5dde5,.0015)
  const sky=new T.Mesh(new T.SphereGeometry(2350,48,32),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,
@@ -456,7 +465,7 @@ async function init(){
    $('planLink').textContent=onFloor?'My position & walking routes ↗':'Explore deck plans & walking routes ↗'
  })
  const activeCamera=()=>overview&&profile?parallel:camera
- comments(()=>{
+ if(__LOCAL_NOTES__)comments(()=>{
    keys.clear();touch.reset();drag=null
    const cam=activeCamera(),ray=new T.Raycaster()
    ray.setFromCamera({x:0,y:0},cam)
@@ -502,7 +511,8 @@ async function init(){
    if(e.repeat)return
    if(e.code==='KeyR'&&e.shiftKey&&record){e.preventDefault();basis.click();return}
    if(e.code==='KeyG'&&!$('followEscape').hidden){$('followEscape').click();return}
-   if((e.code==='KeyK'&&!e.shiftKey)||(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON')){e.preventDefault();$('comment').click();return}
+   if(__LOCAL_NOTES__&&((e.code==='KeyK'&&!e.shiftKey)||(e.code==='Enter'&&document.activeElement?.tagName!=='BUTTON'))){e.preventDefault();$('comment').click();return}
+   if(e.code==='KeyK'&&!e.shiftKey)return
    keys.add(e.code)
    if(e.code==='Space'&&!overview)pose(!standing)
    if(e.code==='KeyP')$('monitor').click()
@@ -565,7 +575,9 @@ async function init(){
    eye=T.MathUtils.damp(eye,standing?p.standing:p.seated,8,dt)
    if(overview){
      pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.113802:departure?-.058024:0):-1.43,1.45)
-     camera.position.set(targetX+range*Math.cos(yaw)*Math.cos(pitch),elevation+range*Math.sin(pitch),focus-range*Math.sin(yaw)*Math.cos(pitch))
+     // Preserve the user's orbit zoom while fitting the hull after rotation.
+     const distance=study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
+     camera.position.set(targetX+distance*Math.cos(yaw)*Math.cos(pitch),elevation+distance*Math.sin(pitch),focus-distance*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
      if(browne)camera.rotateZ(bank)
      if(departure)camera.rotateZ(study==='Cobh'?.004536:portBow?-.043795:.021109)
@@ -652,7 +664,7 @@ async function init(){
      lights.render(parallel,compact)
    }else if(climb?.section)renderSection(renderer,camera.aspect,climb)
    else lights.render(camera,compact)
-   $('comment').disabled=!ready||!!climb
+   if(__LOCAL_NOTES__)$('comment').disabled=!ready||!!climb
    metrics(now)
    requestAnimationFrame(frame)
  }

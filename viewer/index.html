@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RMS Titanic · Deck walk</title>
 <style>
 *{box-sizing:border-box}
+html,body{overscroll-behavior:none;overflow:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#123248;color:#fffaf0;font:15px system-ui;overflow:hidden}
-canvas,.hud{position:fixed;inset:0}
+canvas,.hud{position:fixed;inset:0 auto auto 0;width:100%;height:100vh;height:100dvh}
+.hud{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.actions{display:contents}
 canvas{cursor:grab;touch-action:none}
 .hud{pointer-events:none;background:linear-gradient(#06233880,transparent 24%,transparent 73%,#051d2e9c)}
 header,footer{position:absolute;left:3vw;right:3vw;display:flex;align-items:center;gap:12px}
@@ -43,26 +47,10 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #pad span{width:38%;aspect-ratio:1;background:#fff3daeb;border-radius:50%;box-shadow:0 2px 10px #00172888}
 #followEscape{position:absolute;right:4vw;bottom:calc(5vh + 110px)}
 #climb.section:not([hidden]),.touch #climb:not([hidden]){display:block;position:absolute;right:4vw;bottom:calc(5vh + 56px);background:#ffdfac;color:#102633}
-.touch footer{justify-content:flex-end;bottom:5vh;right:4vw}
-.touch footer>div{position:absolute;bottom:0;right:0;text-align:right;max-width:53vw}
-.touch footer:has(#stand:not([hidden]))>div{bottom:60px}
-.touch .hud:has(#climb:not([hidden])) footer>div{bottom:114px}
-.touch .hud:has(#followEscape:not([hidden])) footer>div{bottom:168px}
-.touch #zone{font-size:19px}
-.touch #tip{bottom:auto;top:20vh;white-space:normal;width:max-content;max-width:68vw}
-.touch button{min-height:44px;touch-action:manipulation}
-.touch #monitor,.touch #heading{display:none}
-.touch header{justify-content:space-between}
-@media(max-width:600px){
- .touch .brand{display:none}
- .touch header{gap:3px}
- .touch header button{padding:8px;font-size:13px}
-}
+.touch #monitor,.touch #heading,.touch .brand{display:none}
 #speed{white-space:nowrap}
-.touch footer{gap:6px}
-.touch #speed,.touch #stand{font-size:13px;padding:10px}
-@media(max-width:350px){.touch #speed,.touch #stand{padding:6px;font-size:12px}}
 @media(min-width:931px) and (max-width:1200px){.hint{bottom:15vh}}
+/*local*/
 #observation textarea{width:100%;font:16px system-ui;padding:10px;border-radius:8px;resize:vertical}
 #preview{width:100%;max-height:21vh;object-fit:contain;background:#061926;border-radius:8px}
 #observation p{margin:8px 0}
@@ -78,6 +66,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #observation #clearNotes{color:#ffbbb4;background:transparent}
 #observation input{max-width:100%}
 #saved{position:fixed;top:27%;left:50%;transform:translateX(-50%);background:#102633;padding:12px;border-radius:10px;width:max-content;max-width:90vw}
+/*/local*/
 @media(max-width:1060px){#heading{display:none}}
 @media(max-width:740px){.brand,#monitor{display:none}header{gap:3px;flex-wrap:wrap}header button,.touch header button{font-size:12px;padding:6px}}
 @media(max-width:365px){header button,.touch header button{font-size:11px;padding:4px}}
@@ -138,25 +127,25 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 #sources p{line-height:1.45;margin:4px 0 15px}
 #sources strong{color:#ffdfac}
 #sources a{display:block;color:#bde8ff;margin-top:10px}
+/*mobile*/
 </style>
 <body>
 <div class="hud">
 <header><div class="brand">RMS Titanic<small>April 1912 · Deck routes</small></div>
 <div class="right" id="heading"><span id="needle">↑</span><span id="direction">AFT</span></div>
-<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views" aria-controls="picker" aria-haspopup="dialog" title="Find a viewpoint (⌘ K or Ctrl K)">Viewpoints ▾</button><button id="comment" disabled title="Comment (K or Enter)">Comment</button><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help">Controls</button></header>
-<button id="doorAction" hidden></button><button id="dry" hidden>Dry dock</button><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
+<button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views" aria-controls="picker" aria-haspopup="dialog" title="Find a viewpoint (⌘ K or Ctrl K)">Viewpoints ▾</button><!--local--><button id="comment" aria-label="Comment" disabled title="Comment (K or Enter)">Comment</button><!--/local--><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help" aria-label="Controls"><span>Controls</span></button></header>
+<div class="actions"><button id="doorAction" hidden></button><button id="dry" hidden>Dry dock</button><button id="followEscape" hidden>Walk to escape stair</button><button id="climb" hidden>Climb</button></div><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
 <div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
-<button id="followEscape" hidden>Walk to escape stair</button>
-<button id="climb" hidden>Climb</button>
+
 <footer><div><div id="zone">Forecastle</div><small id="pose"></small><button id="basis" aria-haspopup="dialog" hidden></button></div>
 <button class="right" id="speed" title="Cycle walking speed · 1×, 3×, 6×">Speed 6×</button>
 <button id="stand">Stand up</button></footer>
 <div id="tour" hidden><div><b id="tripName"></b><div id="stage"></div></div><button id="pauseWalk">Pause</button><button id="stopWalk">Stop</button></div>
 <div class="hint" id="tip" hidden></div><div class="hint" id="hint"><kbd>Click</kbd> Look around<i>·</i><kbd>W A S D</kbd> Walk<i>·</i><kbd>Space</kbd> Stand</div>
 </div>
-<div id="saved" role="status" hidden></div>
+<!--local--><div id="saved" role="status" hidden></div><!--/local-->
 <dialog id="evidencePanel" aria-label="Historical evidence"><button class="close" aria-label="Close">×</button><div id="sources"></div></dialog>
-<dialog id="observation" aria-labelledby="noteTitle"><button class="close" aria-label="Close">×</button>
+<!--local--><dialog id="observation" aria-labelledby="noteTitle"><button class="close" aria-label="Close">×</button>
 <h2 id="noteTitle">Comment on this view</h2>
 <p id="locationLabel"></p>
 <form><label for="observationText">What looks off?</label>
@@ -170,11 +159,11 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <details id="book"><summary id="count">Notebook</summary>
 <button id="copyAll">Copy all notes</button><button id="exportNotes">Export all as JSON</button>
 <label>Import JSON <input id="importNotes" type="file" accept=".json"></label>
-<button id="clearNotes">Delete all saved notes</button><div id="notes"></div></details></dialog>
+<button id="clearNotes">Delete all saved notes</button><div id="notes"></div></details></dialog><!--/local-->
 <dialog id="picker" aria-labelledby="pickerTitle">
 <button class="close" aria-label="Close">×</button>
 <small>RMS Titanic &nbsp; / &nbsp; April 1912</small><h2 id="pickerTitle">Find a viewpoint</h2>
-<input type="search" id="destination" aria-label="Search all viewpoints" autocomplete="off" placeholder="Search rooms, decks or ship details">
+<input type="search" id="destination" aria-label="Search all viewpoints" autocomplete="off" placeholder="Search rooms, decks or details">
 <div id="categories" role="group" aria-label="Viewpoint types"><button>On board</button><button>Exterior</button><button>All</button></div>
 <div id="matches" role="status"></div>
 <div id="walks"><span id="departure">Guided walks from A Deck</span>
@@ -192,13 +181,13 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <button id="lightDone">Done</button>
 </dialog>
 <dialog id="guide"><button class="close" aria-label="Close">×</button><h2>Explore the decks</h2>
-<p>Face a door and tap Open or press E. Look back at the opening to close it. Step clear first. In Whole ship you can open or close every registered door together. Inspection doors show exterior fittings only. Search for DOOR to try C-69.</p>
+<p>Face a door and tap Open<span class="keyboard"> or press E</span>. Look back at the opening to close it. Step clear first. In Whole ship you can open or close every registered door together. Inspection doors show exterior fittings only. Search for DOOR to try C-69.</p>
 <p>Open the sun button to adjust inspection lighting. Switch it off to see the original lighting. <span class="keyboard">Press Shift+F to compare.</span></p>
-<p>Press K or Enter, or tap Comment. Enter saves locally and copies the note. Open Notebook to revisit or export notes. Shift + K goes to the aft entrance.</p>
+<!--local--><p>Press K or Enter, or tap Comment. Enter saves locally and copies the note. Open Notebook to revisit or export notes.</p><!--/local-->
 <p class="touchOnly">Drag the lower-left stick to walk. Release to stop. Tap Speed to cycle through 1×, 3× and 6×. Swipe elsewhere to look around. Walk straight onto stairs. Walk toward the ladder to descend. Tap Climb to go up. In Whole ship, drag to orbit and pinch to zoom.</p>
-<p class="keyboard"><kbd>Click</kbd> Capture mouse &nbsp; <kbd>Esc</kbd> Release<br>Drag or use the arrow keys to look around.<br>
+<p class="keyboard">Shift + K goes to the aft entrance.<br><kbd>Click</kbd> Capture mouse &nbsp; <kbd>Esc</kbd> Release<br>Drag or use the arrow keys to look around.<br>
 <kbd>W A S D</kbd> Walk &nbsp; <kbd>Shift</kbd> Hold for 6×<br> <kbd>Space</kbd> Sit or stand<br><kbd>0–9</kbd> Change viewpoint &nbsp; <kbd>R</kbd> Return to bow<br><kbd>0</kbd> Orbit ship &nbsp; <kbd>P</kbd> Performance<br><kbd>F</kbd> Scale figures &nbsp; <kbd>H</kbd> Hide or show display</p>
-<p>The well entrances lead to third-class D Deck landings. At the library stair on C Deck go up on starboard, cross ahead of the lift and turn aft to reach B. Use the officers’ roof ladder viewpoint and press E or tap Climb to reach the roof beside the collapsibles. Crew routes are open for inspection. Choose the lounge or smoking room steps to walk on the raised roofs. The compass platform and stewards’ stair are open for crew route inspection.</p>
+<p>The well entrances lead to third-class D Deck landings. At the library stair on C Deck go up on starboard, cross ahead of the lift and turn aft to reach B. Use the officers’ roof ladder viewpoint and tap Climb<span class="keyboard"> or press E</span> to reach the roof beside the collapsibles. Crew routes are open for inspection. Choose the lounge or smoking room steps to walk on the raised roofs. The compass platform and stewards’ stair are open for crew route inspection.</p>
 <p>Travel starts at 6× and keeps the selected pace on stairs and ladders. Walk toward a ladder from above to descend. Walking stands you up. Take the port stair from the forward well. <span class="keyboard">Use E near the aft vertical ladders. Press ⌘ K or Ctrl K to search.</span> The second-class stairs pass A Deck without an exit.</p>
 <p>Select Whole ship, then Viewpoints and Davits to inspect a shared frame. Machinery details are estimates. Stair runs and landings are estimates. Crew access is open for inspection.</p>
 <button id="figures"></button><button id="resume">Back to the deck</button></dialog>

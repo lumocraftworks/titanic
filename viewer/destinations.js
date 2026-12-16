@@ -56,6 +56,7 @@ export function destinations(views,codes,overview){
    mode=+overview()
    show()
    picker.showModal()
-   if(!matchMedia('(pointer:coarse)').matches)field.focus()
+   picker.scrollTop=0
+   if(!document.body.classList.contains('touch'))field.focus()
  }
 }

@@ -32,12 +32,13 @@ jobs:
       - name: Export the ship in Blender
         run: |
           archive=blender-4.5.17-linux-x64.tar.xz
-          curl --fail --silent --show-error --location --retry 2 \
-            --output "$RUNNER_TEMP/$archive" \
-            "https://mirror.blender.org/release/Blender4.5/$archive" ||
-          curl --fail --silent --show-error --location --retry 2 \
-            --output "$RUNNER_TEMP/$archive" \
-            "https://mirrors.nju.edu.cn/blender/release/Blender4.5/$archive"
+          for host in download.blender.org mirror.blender.org mirrors.nju.edu.cn/blender; do
+            echo "Downloading $archive from $host"
+            if curl --fail --silent --show-error --location --connect-timeout 12 --max-time 120 \
+                --output "$RUNNER_TEMP/$archive" "https://$host/release/Blender4.5/$archive"; then
+              break
+            fi
+          done
           echo "b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d  $RUNNER_TEMP/$archive" | sha256sum --check
           tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/blender-4.5.17-linux-x64/blender" \

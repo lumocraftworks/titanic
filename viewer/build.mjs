@@ -42,10 +42,19 @@ for(const [name,...box] of [...nav.forwardCabins,...nav.midRooms]){
 }
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
-const result=await build({define:{__DECKS__:JSON.stringify(decks),__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
-const template=read('viewer/index.html')
+const result=await build({define:{__LOCAL_NOTES__:String(!staticSite),__DECKS__:JSON.stringify(decks),__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
+let template=read('viewer/index.html')
+ .replace('<title>', '<meta name="build" content="'+revision+'">\n<title>')
+ .replace('/*mobile*/',()=>read('viewer/mobile.css'))
+if(staticSite){
+ template=template.replace(/<!--local-->[\s\S]*?<!--\/local-->/g,'')
+   .replace(/\/\*local\*\/[\s\S]*?\/\*\/local\*\//g,'')
+}
 const page=(staticSite?template.replace('<html lang="en">','<html lang="en" data-static>'):template)
  .replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'
+if(staticSite&&/id="(?:comment|observation)"|observationText|saveComment|Notebook|titanic\.notes/.test(page)){
+ throw Error('Local notebook leaked into the hosted explorer')
+}
 fs.writeFileSync('dist/form/index.html',page)
 if(!staticSite)fs.writeFileSync('dist/form/Exterior.html',page.replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))
 // The survey is a separate snapshot. Fail if the register has changed underneath it.
