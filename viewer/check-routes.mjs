@@ -186,6 +186,10 @@ for(const side of [-1,1]){
  roundTrip(bow(side))
  roundTrip([...midships(side),...second(side).slice(1),...stern(side)])
  roundTrip(ladderFoot(side))
+ for(const x of [11.25,11.9,12.6]){
+   roundTrip([[side*x,165.3,'A'],[side*x,167.78,'A'],[side*8.57,167.78,'A'],...ladderFoot(side).slice(2)])
+ }
+ assert(!clear(side*11.9,-168,'A'))
  roundTrip(ladderHead(side))
  const path=[...foredeck(side),[side*p.stair_offset,6.3,'W'],[-4.05,6.3,'W'],[-4.05,9,'W'],[-4.05,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,199.55,'P'],[side*2,199.55,'P'],[side*2,203,'P'],[side*1.25,203,'P'],[side*1.25,215,'P'],[side*1.05,215,'P'],[side*1.05,229,'P']]
  roundTrip(path)

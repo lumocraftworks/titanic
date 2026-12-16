@@ -460,7 +460,12 @@ function usable(x,s,level){
    if(level==='P'&&[215.65,223.9].some((u,i)=>Math.hypot(Math.abs(x)-(i?4.12:6.48),s-u)<.78))return false
    if(['A','B','C'].includes(level)&&Math.hypot(x,s-q.mainmast)<.95)return false
    if(level==='C'&&nav.returns.some(([side,a,b,l,r])=>s>=a&&s<=b&&side*x>=3&&side*x<l+(r-l)*(s-a)/(b-a)+pad))return false
-   if(level==='A'&&s>165.4&&Math.abs(x)>10.5)return false
+   // The promenade continues beyond the Boat Deck shoulder. Allow the
+   // turn across the open deck, keeping clear of the crane controls.
+   if(level==='A'&&s>165.4){
+     const [,,station,offset]=q.cranes.find(([id])=>id===4)
+     if(Math.abs(x)>(s<station-1.4?12.65:offset-1.48))return false
+   }
  }
  if(['1','2','3','4','5','6','7'].includes(level)){
    const [a,,,len,r]=q.grand[level<'6'?'forward':'after']
@@ -736,9 +741,14 @@ export function guidance(pos){
  if(pos.level==='C'&&s<186&&a>9.8)return 'Third-class well · raised gate to second-class promenade'
  if(pos.level==='W'&&s>=0&&s<5&&a>5.89&&a<7.15)return 'Third class · through the doorway to D Deck'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
- if(pos.level==='B'&&s<26)return 'Crew stairs · turn outboard, then walk aft beside the cabins'
+ if(pos.level==='B'&&s<26)return 'Bow · single port stair to the well. A Deck · climb aft on either side'
+ if(pos.level==='A'&&a>10.75&&s<27.35)return s<24?'Go aft to the gap between flights · turn inboard for B Deck':'Bow · turn inboard between flights, then forward down to B'
+ if(pos.level==='A'&&a>10.5&&s>161)return 'Turn inboard before the crane, then aft to the crew ladder'
+ if(pos.level==='A'&&a>10.5&&s>105&&s<114)return 'Stern · turn inboard and climb forward to Boat Deck'
+ if(pos.level==='A'&&a>10.5)return 'Viewpoints · guided walks to the bow and stern'
+ if(pos.level==='T'&&s>165&&a>7)return 'Go inboard of the rigging, then forward to the second-class stairs'
  if(pos.level==='A'&&s<27.35)return 'Forward landing · aft to Boat Deck, forward to B'
- if(pos.level==='A'&&s>165)return 'Crew ladders at the aft edge of the Boat Deck · approach and press E'
+ if(pos.level==='A'&&s>165)return 'Stern · crew ladders up on either side, or stairs back amidships'
  if(pos.level==='T'&&s>155&&s<165)return 'Second class · enter from either side to descend to B'
  if(['H','J','K'].includes(pos.level))return 'Turn around the lift · no exit to A Deck'
  if(pos.level==='B'&&s>179&&a>9.8)return 'Raised gate · second-class promenade to third-class well'
