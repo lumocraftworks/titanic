@@ -26,5 +26,5 @@ with (folder/'cabins28.csv').open('w',newline='') as f:
         note='number uncertain' if n==19 else 'sitting room' if places(n)==0 else 'berth arrangement inferred'
         if places(n)==3 and name not in nav['upper29']:note+=' / upper unresolved'
         out.writerow([name,o['id'],'port' if l<0 else 'starboard',a,b,' '.join(links),' '.join(lights),places(n),
-            int(n in PULLMAN),' '.join(f'{k}({v})' for k,v in sorted(fixtures.items())),'14b S28 / fittings S30',note])
+            int(n in PULLMAN),' '.join(f'{k}({v})' for k,v in sorted(fixtures.items())),'14b S31' if n in (35,37,39) else '14b S28 / fittings S30',note])
 print(Counter(places(n) for n in rooms),sum(map(places,rooms)),'places in the conditional reading')

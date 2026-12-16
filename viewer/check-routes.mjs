@@ -1,3 +1,4 @@
+import {cabinPaths} from './cabins31.js'
 import {suitePaths} from './suites30.js'
 import {check,results} from './check-mesh.mjs'
 import {clear,move,nav,ladder,floor,views,p,q,shortcuts,walk} from './walk.js'
@@ -311,6 +312,7 @@ for(const [,s,x,w,label,axis] of [...nav.suiteDoors,...nav.roomDoors]){
  const ds=axis==='s'?.37:0,dx=axis==='x'?.37:0
  roundTrip([[x-dx,s-ds,'C'],[x+dx,s+ds,'C']])
 }
+for(const path of cabinPaths)roundTrip(path)
 const firstSuite=nav.suiteDoors[0][1],lastSuite=nav.suiteDoors[3][1]
 roundTrip([[-7.68,88.4,'C'],[-7.68,firstSuite,'C'],[-10.705,firstSuite,'C'],[-10.705,lastSuite,'C'],[-7.68,lastSuite,'C']])
 for(const sign of [-1,1]){

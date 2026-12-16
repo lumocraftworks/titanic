@@ -129,7 +129,7 @@ export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L',
 for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0].slice(2))){
  const use=['C-55','C-62'].includes(name)?'sitting room':'cabin'
  // Include the folded upper in the first view of the compact triples.
- const angle={'C-7':-.93,'C-32':2.12,'C-33':-2.12,'C-38':2.23,'C-39':.62}[name]
+ const angle={'C-7':-.93,'C-32':2.12,'C-33':-2.12,'C-38':2.23,'C-35':.96,'C-37':1.25,'C-39':1.18}[name]
  views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,angle??yaw,angle?-.36:-.26,'C'])
  shortcuts.push(name.replace('-',''))
 }

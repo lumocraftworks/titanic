@@ -72,9 +72,20 @@ def study(nav):
                 fixed('Bed',(9.855 if j==1 else 12.765)*(1 if l>0 else -1),(a+b)/2,.75,1.97,j*(1 if l>0 else -1),0)
             fixed('Basin',(l+r)/2,b-.315 if name in ('C-32','C-33') else a+.315,.62,.43,1 if name in ('C-32','C-33') else -1,1)
             return
-        if name in ('C-35','C-39'):
+        if name in ('C-35','C-37','C-39'):
+            # The upper folds against the transverse partition, clear of the lights.
+            width={'C-35':.69,'C-37':.71,'C-39':.84}[name]
+            centre=(l+r)/2 if name=='C-35' else r-1.085
             for j in [-1,1]:
-                fixed('Bed',(l+r)/2,a+.495 if j<0 else b-.495,1.76,.78,j,1)
+                fixed('Bed',centre,a+.1+width/2 if j<0 else b-.1-width/2,1.97,width,j,1)
+            fixed('Basin',r-.315,(a+b)/2,.43,.62,-1,0)
+            if name!='C-35':
+                fixed('Desk',l+1.10,a+.355,1.04,.51,-1,1)
+                fixed('Seat',l+1.10,b-.355,.49,.49,1,1)
+            return
+        if name=='Starboard bath and WC 39':
+            fixed('Bath',r-.47,(a+b)/2,.73,1.55,-1,0)
+            fixed('WC',l+.46,b-.48,.57,.76,1,1)
             return
         if name=='C-38':
             for j in [-1,1]:

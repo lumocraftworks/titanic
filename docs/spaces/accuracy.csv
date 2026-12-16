@@ -1,486 +1,486 @@
 id,deck,name,atlas_basis,box_length_m,box_breadth_m,model_links,closed_links,lift_links,other_links,review_scope,evidence,historical_control,modeled_control,capacity,unresolved,geometry_review,walk_review
-Roof001,Roof,Wheelhouse roof,plan envelope,2.14,5.46,,,,X945,unreviewed,S18,,,,individual boundaries and access,,
-Roof002,Roof,Officers’ roof and collapsible stations,plan envelope,20.96,13.9,X102 X105,,,X945,unreviewed,S18,,,,individual boundaries and access,,
+Roof001,Roof,Wheelhouse roof,plan envelope,2.14,5.46,,,,X947,unreviewed,S18,,,,individual boundaries and access,,
+Roof002,Roof,Officers’ roof and collapsible stations,plan envelope,20.96,13.9,X102 X105,,,X947,unreviewed,S18,,,,individual boundaries and access,,
 Roof003,Roof,Reading room roof,plan envelope,5.0,5.35,X099,,,,unreviewed,S18,,,,individual boundaries and access,,
-Roof004,Roof,Lounge roof approach,plan envelope,7.7,13.7,,,,X946,unreviewed,S18,,,,individual boundaries and access,,
-Roof005,Roof,Raised lounge roof,plan envelope,17.8,17.3,X092 X093 X096 X100,,,X946,unreviewed,S18,,,,individual boundaries and access,,
+Roof004,Roof,Lounge roof approach,plan envelope,7.7,13.7,,,,X948,unreviewed,S18,,,,individual boundaries and access,,
+Roof005,Roof,Raised lounge roof,plan envelope,17.8,17.3,X092 X093 X096 X100,,,X948,unreviewed,S18,,,,individual boundaries and access,,
 Roof006,Roof,Raised smoking room roof,plan envelope,20.1,16.9,X094 X095 X097 X098,,,,unreviewed,S18,,,,individual boundaries and access,,
 Roof007,Roof,Docking bridge,plan envelope,3.03,20,X032,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat001,Boat,Navigation shelter,plan envelope,2.3,8.4,,,,X947,unreviewed,S18,,,,individual boundaries and access,,
-Boat002,Boat,Wing cab · port,estimate,1.95,1.78,X686,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat003,Boat,Wing cab · starboard,estimate,1.95,1.78,X687,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat004,Boat,Bridge wing · port,plan envelope,1.9,8.13,X686,,,X1079,unreviewed,S18,,,,individual boundaries and access,,
-Boat005,Boat,Bridge wing · starboard,plan envelope,1.9,8.13,X687,,,X1080,unreviewed,S18,,,,individual boundaries and access,,
-Boat006,Boat,Bridge,plan envelope,1.9,8.4,,,,X947 X1186,unreviewed,S18,,,,individual boundaries and access,,
-Boat007,Boat,Wheelhouse,estimate,4.32,6.08,X688 X689 X690 X691,,,X1186,unreviewed,S18,,,,individual boundaries and access,,
-Boat008,Boat,Bridge access · port,plan envelope,3.04,10.14,X102 X688,,,X1079 X1091,unreviewed,S18,,,,individual boundaries and access,,
-Boat009,Boat,Bridge access · starboard,plan envelope,3.04,10.14,X105 X689,,,X1080 X1092,unreviewed,S18,,,,individual boundaries and access,,
-Boat010,Boat,Officers’ walk and forward boats · port,plan envelope,20.96,6.23,X037 X241 X242,,,X948 X1091 X1101,unreviewed,S18,,,,individual boundaries and access,,
-Boat011,Boat,Officers’ walk and forward boats · starboard,plan envelope,20.96,6.23,X036 X254 X255,,,X949 X1092 X1102,unreviewed,S18,,,,individual boundaries and access,,
+Boat001,Boat,Navigation shelter,plan envelope,2.3,8.4,,,,X949,unreviewed,S18,,,,individual boundaries and access,,
+Boat002,Boat,Wing cab · port,estimate,1.95,1.78,X688,,,,unreviewed,S18,,,,individual boundaries and access,,
+Boat003,Boat,Wing cab · starboard,estimate,1.95,1.78,X689,,,,unreviewed,S18,,,,individual boundaries and access,,
+Boat004,Boat,Bridge wing · port,plan envelope,1.9,8.13,X688,,,X1081,unreviewed,S18,,,,individual boundaries and access,,
+Boat005,Boat,Bridge wing · starboard,plan envelope,1.9,8.13,X689,,,X1082,unreviewed,S18,,,,individual boundaries and access,,
+Boat006,Boat,Bridge,plan envelope,1.9,8.4,,,,X949 X1189,unreviewed,S18,,,,individual boundaries and access,,
+Boat007,Boat,Wheelhouse,estimate,4.32,6.08,X690 X691 X692 X693,,,X1189,unreviewed,S18,,,,individual boundaries and access,,
+Boat008,Boat,Bridge access · port,plan envelope,3.04,10.14,X102 X690,,,X1081 X1094,unreviewed,S18,,,,individual boundaries and access,,
+Boat009,Boat,Bridge access · starboard,plan envelope,3.04,10.14,X105 X691,,,X1082 X1095,unreviewed,S18,,,,individual boundaries and access,,
+Boat010,Boat,Officers’ walk and forward boats · port,plan envelope,20.96,6.23,X037 X241 X242,,,X950 X1094 X1104,unreviewed,S18,,,,individual boundaries and access,,
+Boat011,Boat,Officers’ walk and forward boats · starboard,plan envelope,20.96,6.23,X036 X254 X255,,,X951 X1095 X1105,unreviewed,S18,,,,individual boundaries and access,,
 Boat012,Boat,Wheelhouse side shelter · port,estimate,1.28,3.91,X102 X241,,,,unreviewed,S18,,,,individual boundaries and access,,
 Boat013,Boat,Wheelhouse side shelter · starboard,estimate,1.28,3.91,X105 X254,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat014,Boat,Watch officers,estimate,2.88,3.91,,,,X948,unreviewed,S18,,,,individual boundaries and access,,
-Boat015,Boat,Pilot room,estimate,2.88,3.04,X690,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat016,Boat,Chart room,estimate,2.88,3.04,X691,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat017,Boat,Navigating room,estimate,2.88,3.91,,,,X949,unreviewed,S18,,,,individual boundaries and access,,
-Boat018,Boat,Deck officers,estimate,4.8,3.95,,,,X950,unreviewed,S18,,,,individual boundaries and access,,
-Boat019,Boat,Port officers’ passage,plan envelope,4.8,1,,,,X950 X951 X1180,unreviewed,S18,,,,individual boundaries and access,,
-Boat020,Boat,Officers’ mess,estimate,4.8,4,,,,X951,unreviewed,S18,,,,individual boundaries and access,,
-Boat021,Boat,Captain’s passage,plan envelope,4.8,1,,,,X952 X953 X1181,unreviewed,S18,,,,individual boundaries and access,,
-Boat022,Boat,Captain’s suite,estimate,4.8,3.95,,,,X953,unreviewed,S18,,,,individual boundaries and access,,
-Boat023,Boat,Junior officers,estimate,6,3.95,,,,X954,unreviewed,S18,,,,individual boundaries and access,,
-Boat024,Boat,Officers’ alley,plan envelope,6,1,,,,X294 X954 X1180 X1182,unreviewed,S18,,,,individual boundaries and access,,
+Boat014,Boat,Watch officers,estimate,2.88,3.91,,,,X950,unreviewed,S18,,,,individual boundaries and access,,
+Boat015,Boat,Pilot room,estimate,2.88,3.04,X692,,,,unreviewed,S18,,,,individual boundaries and access,,
+Boat016,Boat,Chart room,estimate,2.88,3.04,X693,,,,unreviewed,S18,,,,individual boundaries and access,,
+Boat017,Boat,Navigating room,estimate,2.88,3.91,,,,X951,unreviewed,S18,,,,individual boundaries and access,,
+Boat018,Boat,Deck officers,estimate,4.8,3.95,,,,X952,unreviewed,S18,,,,individual boundaries and access,,
+Boat019,Boat,Port officers’ passage,plan envelope,4.8,1,,,,X952 X953 X1183,unreviewed,S18,,,,individual boundaries and access,,
+Boat020,Boat,Officers’ mess,estimate,4.8,4,,,,X953,unreviewed,S18,,,,individual boundaries and access,,
+Boat021,Boat,Captain’s passage,plan envelope,4.8,1,,,,X954 X955 X1184,unreviewed,S18,,,,individual boundaries and access,,
+Boat022,Boat,Captain’s suite,estimate,4.8,3.95,,,,X955,unreviewed,S18,,,,individual boundaries and access,,
+Boat023,Boat,Junior officers,estimate,6,3.95,,,,X956,unreviewed,S18,,,,individual boundaries and access,,
+Boat024,Boat,Officers’ alley,plan envelope,6,1,,,,X294 X956 X1183 X1185,unreviewed,S18,,,,individual boundaries and access,,
 Boat025,Boat,First uptake,plan envelope,6,4,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat026,Boat,Starboard officers’ alley,plan envelope,6,1,,,,X297 X952 X1181,unreviewed,S18,,,,individual boundaries and access,,
+Boat026,Boat,Starboard officers’ alley,plan envelope,6,1,,,,X297 X954 X1184,unreviewed,S18,,,,individual boundaries and access,,
 Boat027,Boat,Senior officers,estimate,6,3.95,X255,,,,unreviewed,S18,,,,individual boundaries and access,,
 Boat028,Boat,Officers’ sanitary rooms,estimate,6,3.95,X242,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat029,Boat,Wireless passage,plan envelope,6,1,,,,X955 X956 X1182 X1183,unreviewed,S18,,,,individual boundaries and access,,
-Boat030,Boat,Marconi silent room,estimate,6,2,,,,X956,unreviewed,S18,,,,individual boundaries and access,,
-Boat031,Boat,Wireless operating room,estimate,6,2.2,,,,X957,unreviewed,S18,,,,individual boundaries and access,,
-Boat032,Boat,Officers’ exit,plan envelope,6,1.0,,,,X957 X958 X1184,unreviewed,S18,,,,individual boundaries and access,,
-Boat033,Boat,Wireless operators,estimate,6,3.75,,,,X958,unreviewed,S18,,,,individual boundaries and access,,
-Boat034,Boat,Forward Grand Staircase head,plan envelope,11.75,15.428,X062 X063 X692 X693,,,X955 X959 X1183 X1184,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-Boat035,Boat,Forward first-class promenade · port,plan envelope,11.75,5.466,X692,,,X1101 X1103,unreviewed,S18,,,,individual boundaries and access,,
-Boat036,Boat,Forward first-class promenade · starboard,plan envelope,11.75,5.466,X693,,,X1102 X1104,unreviewed,S18,,,,individual boundaries and access,,
-Boat037,Boat,First-class crosswalk,plan envelope,2.25,28,,,,X959 X1071 X1103 X1104 X1110,unreviewed,S18,,,,individual boundaries and access,,
-Boat038,Boat,Port first-class deck,plan envelope,18.4,9.88,X099,,,X300 X1071 X1114,unreviewed,S18,,,,individual boundaries and access,,
+Boat029,Boat,Wireless passage,plan envelope,6,1,,,,X957 X958 X1185 X1186,unreviewed,S18,,,,individual boundaries and access,,
+Boat030,Boat,Marconi silent room,estimate,6,2,,,,X958,unreviewed,S18,,,,individual boundaries and access,,
+Boat031,Boat,Wireless operating room,estimate,6,2.2,,,,X959,unreviewed,S18,,,,individual boundaries and access,,
+Boat032,Boat,Officers’ exit,plan envelope,6,1.0,,,,X959 X960 X1187,unreviewed,S18,,,,individual boundaries and access,,
+Boat033,Boat,Wireless operators,estimate,6,3.75,,,,X960,unreviewed,S18,,,,individual boundaries and access,,
+Boat034,Boat,Forward Grand Staircase head,plan envelope,11.75,15.428,X062 X063 X694 X695,,,X957 X961 X1186 X1187,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+Boat035,Boat,Forward first-class promenade · port,plan envelope,11.75,5.466,X694,,,X1104 X1106,unreviewed,S18,,,,individual boundaries and access,,
+Boat036,Boat,Forward first-class promenade · starboard,plan envelope,11.75,5.466,X695,,,X1105 X1107,unreviewed,S18,,,,individual boundaries and access,,
+Boat037,Boat,First-class crosswalk,plan envelope,2.25,28,,,,X961 X1073 X1106 X1107 X1113,unreviewed,S18,,,,individual boundaries and access,,
+Boat038,Boat,Port first-class deck,plan envelope,18.4,9.88,X099,,,X300 X1073 X1117,unreviewed,S18,,,,individual boundaries and access,,
 Boat039,Boat,No. 2 funnel casing and fans,plan envelope,18.4,6.6,,,,X300 X303,unreviewed,S18,,,,individual boundaries and access,,
-Boat040,Boat,Gymnasium,plan envelope,18.4,5.16,X694 X695,,,X303,unreviewed,S18,,,,individual boundaries and access,,
-Boat041,Boat,Gymnasium walk,plan envelope,18.4,4.72,X694 X695,,,X1110 X1111,unreviewed,S18,,,,individual boundaries and access,,
-Boat042,Boat,Port walk · Reading room crown,plan envelope,7.7,4.53,,,,X960 X1114,unreviewed,S18,,,,individual boundaries and access,,
+Boat040,Boat,Gymnasium,plan envelope,18.4,5.16,X696 X697,,,X303,unreviewed,S18,,,,individual boundaries and access,,
+Boat041,Boat,Gymnasium walk,plan envelope,18.4,4.72,X696 X697,,,X1113 X1114,unreviewed,S18,,,,individual boundaries and access,,
+Boat042,Boat,Port walk · Reading room crown,plan envelope,7.7,4.53,,,,X962 X1117,unreviewed,S18,,,,individual boundaries and access,,
 Boat043,Boat,Reading room crown,plan envelope,7.7,13.7,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat044,Boat,Starboard walk · Reading room crown,plan envelope,7.7,8.13,X100,,,X961 X1111,unreviewed,S18,,,,individual boundaries and access,,
-Boat045,Boat,Port walk · Lounge crown forward,plan envelope,2.8,4.53,,,,X960 X1129,unreviewed,S18,,,,individual boundaries and access,,
+Boat044,Boat,Starboard walk · Reading room crown,plan envelope,7.7,8.13,X100,,,X963 X1114,unreviewed,S18,,,,individual boundaries and access,,
+Boat045,Boat,Port walk · Lounge crown forward,plan envelope,2.8,4.53,,,,X962 X1132,unreviewed,S18,,,,individual boundaries and access,,
 Boat046,Boat,Lounge crown forward,plan envelope,2.8,17.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat047,Boat,Starboard walk · Lounge crown forward,plan envelope,2.8,4.53,,,,X961 X1130,unreviewed,S18,,,,individual boundaries and access,,
-Boat048,Boat,Port walk · Lounge bays and compass station,plan envelope,11.75,3.38,,,,X962 X1129,unreviewed,S18,,,,individual boundaries and access,,
+Boat047,Boat,Starboard walk · Lounge crown forward,plan envelope,2.8,4.53,,,,X963 X1133,unreviewed,S18,,,,individual boundaries and access,,
+Boat048,Boat,Port walk · Lounge bays and compass station,plan envelope,11.75,3.38,,,,X964 X1132,unreviewed,S18,,,,individual boundaries and access,,
 Boat049,Boat,Lounge bays and compass station,plan envelope,11.75,19.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat050,Boat,Starboard walk · Lounge bays and compass station,plan envelope,11.75,3.38,,,,X963 X1130,unreviewed,S18,,,,individual boundaries and access,,
-Boat051,Boat,Port walk · Lounge crown aft,plan envelope,3.25,4.53,X093,,,X962 X1115,unreviewed,S18,,,,individual boundaries and access,,
+Boat050,Boat,Starboard walk · Lounge bays and compass station,plan envelope,11.75,3.38,,,,X965 X1133,unreviewed,S18,,,,individual boundaries and access,,
+Boat051,Boat,Port walk · Lounge crown aft,plan envelope,3.25,4.53,X093,,,X964 X1118,unreviewed,S18,,,,individual boundaries and access,,
 Boat052,Boat,Lounge crown aft,plan envelope,3.25,17.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat053,Boat,Starboard walk · Lounge crown aft,plan envelope,3.25,4.53,X096,,,X963 X1116,unreviewed,S18,,,,individual boundaries and access,,
-Boat054,Boat,Port stair landing,plan envelope,5.35,7.63,X039,,,X696 X1083 X1115,unreviewed,S18,,,,individual boundaries and access,,
-Boat055,Boat,Deck chair store,plan envelope,5.35,2.4,,,,X696,unreviewed,S18,,,,individual boundaries and access,,
+Boat053,Boat,Starboard walk · Lounge crown aft,plan envelope,3.25,4.53,X096,,,X965 X1119,unreviewed,S18,,,,individual boundaries and access,,
+Boat054,Boat,Port stair landing,plan envelope,5.35,7.63,X039,,,X698 X1085 X1118,unreviewed,S18,,,,individual boundaries and access,,
+Boat055,Boat,Deck chair store,plan envelope,5.35,2.4,,,,X698,unreviewed,S18,,,,individual boundaries and access,,
 Boat056,Boat,Third uptake,plan envelope,5.35,6.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat057,Boat,Starboard service room,estimate,5.35,2.4,,,,X964,unreviewed,S18,,,,individual boundaries and access,,
-Boat058,Boat,Starboard stair landing,plan envelope,5.35,7.63,X038,,,X964 X1084 X1116,unreviewed,S18,,,,individual boundaries and access,,
-Boat059,Boat,Port fidley walk,plan envelope,3.55,10.03,,,,X306 X965 X1083,unreviewed,S18,,,,individual boundaries and access,,
+Boat057,Boat,Starboard service room,estimate,5.35,2.4,,,,X966,unreviewed,S18,,,,individual boundaries and access,,
+Boat058,Boat,Starboard stair landing,plan envelope,5.35,7.63,X038,,,X966 X1086 X1119,unreviewed,S18,,,,individual boundaries and access,,
+Boat059,Boat,Port fidley walk,plan envelope,3.55,10.03,,,,X306 X967 X1085,unreviewed,S18,,,,individual boundaries and access,,
 Boat060,Boat,Third funnel casing and fidley,plan envelope,3.55,6.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat061,Boat,Starboard fidley walk,plan envelope,3.55,10.03,,,,X309 X966 X1084,unreviewed,S18,,,,individual boundaries and access,,
-Boat062,Boat,Port stewards’ landing,plan envelope,4.2,10.03,,,,X965 X1085,unreviewed,S18,,,,individual boundaries and access,,
+Boat061,Boat,Starboard fidley walk,plan envelope,3.55,10.03,,,,X309 X968 X1086,unreviewed,S18,,,,individual boundaries and access,,
+Boat062,Boat,Port stewards’ landing,plan envelope,4.2,10.03,,,,X967 X1088,unreviewed,S18,,,,individual boundaries and access,,
 Boat063,Boat,Stewards’ stair cover,plan envelope,4.2,6.3,X048,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
-Boat064,Boat,Starboard stewards’ landing,plan envelope,4.2,10.03,,,,X966 X1086,unreviewed,S18,,,,individual boundaries and access,,
-Boat065,Boat,Port walk · Engine-room skylight,plan envelope,11,7.08,,,,X312 X967 X1085,unreviewed,S18,,,,individual boundaries and access,,
+Boat064,Boat,Starboard stewards’ landing,plan envelope,4.2,10.03,,,,X968 X1089,unreviewed,S18,,,,individual boundaries and access,,
+Boat065,Boat,Port walk · Engine-room skylight,plan envelope,11,7.08,,,,X312 X969 X1088,unreviewed,S18,,,,individual boundaries and access,,
 Boat066,Boat,Engine-room skylight,plan envelope,11,12.2,,,,X186,unreviewed,S18,,,,individual boundaries and access,,
-Boat067,Boat,Starboard walk · Engine-room skylight,plan envelope,11,7.08,,,,X968 X1086,unreviewed,S18,,,,individual boundaries and access,,
-Boat068,Boat,Port walk · After stair skylight,plan envelope,6.2,10.33,X094,,,X967 X1108,unreviewed,S18,,,,individual boundaries and access,,
+Boat067,Boat,Starboard walk · Engine-room skylight,plan envelope,11,7.08,,,,X970 X1089,unreviewed,S18,,,,individual boundaries and access,,
+Boat068,Boat,Port walk · After stair skylight,plan envelope,6.2,10.33,X094,,,X969 X1111,unreviewed,S18,,,,individual boundaries and access,,
 Boat069,Boat,After stair skylight,plan envelope,6.2,5.7,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat070,Boat,Starboard walk · After stair skylight,plan envelope,6.2,10.33,X097,,,X968 X1109,unreviewed,S18,,,,individual boundaries and access,,
-Boat071,Boat,Port walk · Smoking room crown and fourth uptake,plan envelope,20.1,4.73,,,,X313 X969 X1108,unreviewed,S18,,,,individual boundaries and access,,
+Boat070,Boat,Starboard walk · After stair skylight,plan envelope,6.2,10.33,X097,,,X970 X1112,unreviewed,S18,,,,individual boundaries and access,,
+Boat071,Boat,Port walk · Smoking room crown and fourth uptake,plan envelope,20.1,4.73,,,,X313 X971 X1111,unreviewed,S18,,,,individual boundaries and access,,
 Boat072,Boat,Smoking room crown and fourth uptake,plan envelope,20.1,16.9,,,,,unreviewed,S18,,,,individual boundaries and access,,
-Boat073,Boat,Starboard walk · Smoking room crown and fourth uptake,plan envelope,20.1,4.73,,,,X970 X1109,unreviewed,S18,,,,individual boundaries and access,,
-Boat074,Boat,Port walk · Second-class stair and lift head,plan envelope,9.1,10.08,X095 X697,,,X969 X1089,unreviewed,S18,,,,individual boundaries and access,,
-Boat075,Boat,Second-class stair and lift head,plan envelope,9.1,6.2,X047 X697 X698,,X142,,unreviewed,S18,,,,individual boundaries and access,,
-Boat076,Boat,Starboard walk · Second-class stair and lift head,plan envelope,9.1,10.08,X098 X698,,,X970 X1090,unreviewed,S18,,,,individual boundaries and access,,
-Boat077,Boat,Aft ladder platform,plan envelope,4.2,19.68,X103 X106,,,X1089 X1090,unreviewed,S18,,,,individual boundaries and access,,
-A001,A,Forward lookout promenade,plan envelope,3.1,26.64,,,,X971 X1123 X1124,unreviewed,S18,,,,individual boundaries and access,,
-A002,A,First-class promenade 22.1 · port,plan envelope,25.9,3.79,X035 X037 X243,,,X1123 X1125,unreviewed,S18,,,,individual boundaries and access,,
-A003,A,First-class promenade 22.1 · starboard,plan envelope,25.9,3.79,X034 X036 X256,,,X1124 X1126,unreviewed,S18,,,,individual boundaries and access,,
-A004,A,First-class promenade 48 · port,plan envelope,11.75,4.72,X701 X851,,,X1125,unreviewed,S18,,,,individual boundaries and access,,
-A005,A,First-class promenade 48 · starboard,plan envelope,11.75,4.72,X702 X852,,,X1126,unreviewed,S18,,,,individual boundaries and access,,
-A006,A,First-class promenade 59.75 · port,plan envelope,10.25,6.52,X244 X851 X853,,,,unreviewed,S18,,,,individual boundaries and access,,
-A007,A,First-class promenade 59.75 · starboard,plan envelope,10.25,6.52,X257 X852 X854,,,,unreviewed,S18,,,,individual boundaries and access,,
-A008,A,First-class promenade 70 · port,plan envelope,5.4,8.27,X853 X871,,,X974,unreviewed,S18,,,,individual boundaries and access,,
-A009,A,First-class promenade 70 · starboard,plan envelope,5.4,8.27,X854 X872,,,,unreviewed,S18,,,,individual boundaries and access,,
-A010,A,First-class promenade 88.1 · port,plan envelope,17.8,3.52,X855 X857,,,,unreviewed,S18,,,,individual boundaries and access,,
-A011,A,First-class promenade 88.1 · starboard,plan envelope,17.8,3.52,X856 X858,,,,unreviewed,S18,,,,individual boundaries and access,,
-A012,A,First-class promenade 105.9 · port,plan envelope,4.1,7.97,X039 X857 X859,,,,unreviewed,S18,,,,individual boundaries and access,,
-A013,A,First-class promenade 105.9 · starboard,plan envelope,4.1,7.97,X038 X858 X860,,,,unreviewed,S18,,,,individual boundaries and access,,
-A014,A,First-class promenade 110 · port,plan envelope,10,8.32,X859 X861 X875,,,,unreviewed,S18,,,,individual boundaries and access,,
-A015,A,First-class promenade 110 · starboard,plan envelope,10,8.32,X860 X862,,,,unreviewed,S18,,,,individual boundaries and access,,
-A016,A,First-class promenade 120 · port,plan envelope,9,6.12,X861 X863,,,,unreviewed,S18,,,,individual boundaries and access,,
-A017,A,First-class promenade 120 · starboard,plan envelope,9,6.12,X862 X864,,,,unreviewed,S18,,,,individual boundaries and access,,
-A018,A,First-class promenade 129 · port,plan envelope,5.1,4.27,X703 X863 X865,,,,unreviewed,S18,,,,individual boundaries and access,,
-A019,A,First-class promenade 129 · starboard,plan envelope,5.1,4.27,X704 X864 X866,,,,unreviewed,S18,,,,individual boundaries and access,,
-A020,A,First-class promenade 134.1 · port,plan envelope,2.1,4.27,X865 X867,,,,unreviewed,S18,,,,individual boundaries and access,,
-A021,A,First-class promenade 134.1 · starboard,plan envelope,2.1,4.27,X866 X868,,,,unreviewed,S18,,,,individual boundaries and access,,
-A022,A,First-class promenade 136.2 · port,plan envelope,20.1,3.85,X867 X869,,,,unreviewed,S18,,,,individual boundaries and access,,
-A023,A,First-class promenade 136.2 · starboard,plan envelope,20.1,3.85,X868 X870,,,,unreviewed,S18,,,,individual boundaries and access,,
-A024,A,First-class promenade 156.3 · port,plan envelope,8.3,3.57,X869 X873,,,,unreviewed,S18,,,,individual boundaries and access,,
-A025,A,First-class promenade 156.3 · starboard,plan envelope,8.3,3.57,X870 X874,,,,unreviewed,S18,,,,individual boundaries and access,,
-A026,A,Longitudinal alley · port,plan envelope,25.9,1.3,,,,X699 X971 X972 X1172,unreviewed,S18,,,,individual boundaries and access,,
-A027,A,Longitudinal alley · starboard,plan envelope,25.9,1.3,,,,X700 X1173,unreviewed,S18,,,,individual boundaries and access,,
-A028,A,First-class staterooms · port,estimate,25.9,4.58,,,,X699,unreviewed,S18,,,,individual boundaries and access,,
-A029,A,First-class staterooms · starboard,estimate,25.9,4.58,,,,X700,unreviewed,S18,,,,individual boundaries and access,,
-A030,A,Cabin pantry and baths,estimate,11.9,7.3,,,,X972,unreviewed,S18,,,,individual boundaries and access,,
+Boat073,Boat,Starboard walk · Smoking room crown and fourth uptake,plan envelope,20.1,4.73,,,,X972 X1112,unreviewed,S18,,,,individual boundaries and access,,
+Boat074,Boat,Port walk · Second-class stair and lift head,plan envelope,9.1,10.08,X095 X699,,,X971 X1092,unreviewed,S18,,,,individual boundaries and access,,
+Boat075,Boat,Second-class stair and lift head,plan envelope,9.1,6.2,X047 X699 X700,,X142,,unreviewed,S18,,,,individual boundaries and access,,
+Boat076,Boat,Starboard walk · Second-class stair and lift head,plan envelope,9.1,10.08,X098 X700,,,X972 X1093,unreviewed,S18,,,,individual boundaries and access,,
+Boat077,Boat,Aft ladder platform,plan envelope,4.2,19.68,X103 X106,,,X1092 X1093,unreviewed,S18,,,,individual boundaries and access,,
+A001,A,Forward lookout promenade,plan envelope,3.1,26.64,,,,X973 X1126 X1127,unreviewed,S18,,,,individual boundaries and access,,
+A002,A,First-class promenade 22.1 · port,plan envelope,25.9,3.79,X035 X037 X243,,,X1126 X1128,unreviewed,S18,,,,individual boundaries and access,,
+A003,A,First-class promenade 22.1 · starboard,plan envelope,25.9,3.79,X034 X036 X256,,,X1127 X1129,unreviewed,S18,,,,individual boundaries and access,,
+A004,A,First-class promenade 48 · port,plan envelope,11.75,4.72,X703 X853,,,X1128,unreviewed,S18,,,,individual boundaries and access,,
+A005,A,First-class promenade 48 · starboard,plan envelope,11.75,4.72,X704 X854,,,X1129,unreviewed,S18,,,,individual boundaries and access,,
+A006,A,First-class promenade 59.75 · port,plan envelope,10.25,6.52,X244 X853 X855,,,,unreviewed,S18,,,,individual boundaries and access,,
+A007,A,First-class promenade 59.75 · starboard,plan envelope,10.25,6.52,X257 X854 X856,,,,unreviewed,S18,,,,individual boundaries and access,,
+A008,A,First-class promenade 70 · port,plan envelope,5.4,8.27,X855 X873,,,X976,unreviewed,S18,,,,individual boundaries and access,,
+A009,A,First-class promenade 70 · starboard,plan envelope,5.4,8.27,X856 X874,,,,unreviewed,S18,,,,individual boundaries and access,,
+A010,A,First-class promenade 88.1 · port,plan envelope,17.8,3.52,X857 X859,,,,unreviewed,S18,,,,individual boundaries and access,,
+A011,A,First-class promenade 88.1 · starboard,plan envelope,17.8,3.52,X858 X860,,,,unreviewed,S18,,,,individual boundaries and access,,
+A012,A,First-class promenade 105.9 · port,plan envelope,4.1,7.97,X039 X859 X861,,,,unreviewed,S18,,,,individual boundaries and access,,
+A013,A,First-class promenade 105.9 · starboard,plan envelope,4.1,7.97,X038 X860 X862,,,,unreviewed,S18,,,,individual boundaries and access,,
+A014,A,First-class promenade 110 · port,plan envelope,10,8.32,X861 X863 X877,,,,unreviewed,S18,,,,individual boundaries and access,,
+A015,A,First-class promenade 110 · starboard,plan envelope,10,8.32,X862 X864,,,,unreviewed,S18,,,,individual boundaries and access,,
+A016,A,First-class promenade 120 · port,plan envelope,9,6.12,X863 X865,,,,unreviewed,S18,,,,individual boundaries and access,,
+A017,A,First-class promenade 120 · starboard,plan envelope,9,6.12,X864 X866,,,,unreviewed,S18,,,,individual boundaries and access,,
+A018,A,First-class promenade 129 · port,plan envelope,5.1,4.27,X705 X865 X867,,,,unreviewed,S18,,,,individual boundaries and access,,
+A019,A,First-class promenade 129 · starboard,plan envelope,5.1,4.27,X706 X866 X868,,,,unreviewed,S18,,,,individual boundaries and access,,
+A020,A,First-class promenade 134.1 · port,plan envelope,2.1,4.27,X867 X869,,,,unreviewed,S18,,,,individual boundaries and access,,
+A021,A,First-class promenade 134.1 · starboard,plan envelope,2.1,4.27,X868 X870,,,,unreviewed,S18,,,,individual boundaries and access,,
+A022,A,First-class promenade 136.2 · port,plan envelope,20.1,3.85,X869 X871,,,,unreviewed,S18,,,,individual boundaries and access,,
+A023,A,First-class promenade 136.2 · starboard,plan envelope,20.1,3.85,X870 X872,,,,unreviewed,S18,,,,individual boundaries and access,,
+A024,A,First-class promenade 156.3 · port,plan envelope,8.3,3.57,X871 X875,,,,unreviewed,S18,,,,individual boundaries and access,,
+A025,A,First-class promenade 156.3 · starboard,plan envelope,8.3,3.57,X872 X876,,,,unreviewed,S18,,,,individual boundaries and access,,
+A026,A,Longitudinal alley · port,plan envelope,25.9,1.3,,,,X701 X973 X974 X1175,unreviewed,S18,,,,individual boundaries and access,,
+A027,A,Longitudinal alley · starboard,plan envelope,25.9,1.3,,,,X702 X1176,unreviewed,S18,,,,individual boundaries and access,,
+A028,A,First-class staterooms · port,estimate,25.9,4.58,,,,X701,unreviewed,S18,,,,individual boundaries and access,,
+A029,A,First-class staterooms · starboard,estimate,25.9,4.58,,,,X702,unreviewed,S18,,,,individual boundaries and access,,
+A030,A,Cabin pantry and baths,estimate,11.9,7.3,,,,X974,unreviewed,S18,,,,individual boundaries and access,,
 A031,A,First uptake and fan trunk,plan envelope,11,7.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-A032,A,Pantry and linen,estimate,3,7.3,,,,X973,unreviewed,S18,,,,individual boundaries and access,,
-A033,A,Forward Grand Staircase and lifts,plan envelope,11.75,17.2,X059 X060 X061 X062 X063 X359 X701 X702,,X129 X133 X137,X973 X1172 X1173,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+A032,A,Pantry and linen,estimate,3,7.3,,,,X975,unreviewed,S18,,,,individual boundaries and access,,
+A033,A,Forward Grand Staircase and lifts,plan envelope,11.75,17.2,X059 X060 X061 X062 X063 X359 X703 X704,,X129 X133 X137,X975 X1175 X1176,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
 A034,A,Stewards’ service and fan trunks,estimate,10.25,9.95,X244,,,,unreviewed,S18,,,,individual boundaries and access,,
-A035,A,Starboard forward gallery,plan envelope,10.25,3.65,X257 X359,,,X1148,unreviewed,S18,,,,individual boundaries and access,,
-A036,A,Service recess,estimate,5.4,1.75,,,,X974,unreviewed,S18,,,,individual boundaries and access,,
+A035,A,Starboard forward gallery,plan envelope,10.25,3.65,X257 X359,,,X1151,unreviewed,S18,,,,individual boundaries and access,,
+A036,A,Service recess,estimate,5.4,1.75,,,,X976,unreviewed,S18,,,,individual boundaries and access,,
 A037,A,Second uptake,plan envelope,5.4,6.45,,,,,unreviewed,S18,,,,individual boundaries and access,,
-A038,A,Starboard gallery by uptake,plan envelope,5.4,1.9,,,,X975 X1148 X1149,unreviewed,S18,,,,individual boundaries and access,,
-A039,A,Port reading room walk,plan envelope,12.7,3.6,X855 X871,,,,unreviewed,S18,,,,individual boundaries and access,,
-A040,A,Starboard open walk,plan envelope,12.7,8.27,X856 X872,,,,unreviewed,S18,,,,individual boundaries and access,,
+A038,A,Starboard gallery by uptake,plan envelope,5.4,1.9,,,,X977 X1151 X1152,unreviewed,S18,,,,individual boundaries and access,,
+A039,A,Port reading room walk,plan envelope,12.7,3.6,X857 X873,,,,unreviewed,S18,,,,individual boundaries and access,,
+A040,A,Starboard open walk,plan envelope,12.7,8.27,X858 X874,,,,unreviewed,S18,,,,individual boundaries and access,,
 A041,A,Reading room raised recess,plan envelope,5.0,5.35,X361,,,,unreviewed,S18,,,,individual boundaries and access,,
 A042,A,Second uptake return,plan envelope,5.0,6.45,,,,,unreviewed,S18,,,,individual boundaries and access,,
 A043,A,Reading and writing room,plan envelope,7.7,12.87,X360 X361,,,,unreviewed,S18,,,,individual boundaries and access,,
-A044,A,Starboard lounge passage,plan envelope,12.7,1.9,X360 X362,,,X975 X1149,unreviewed,S18,,,,individual boundaries and access,,
-A045,A,First-class lounge,plan envelope,11.6,19.6,X362 X846 X849,,,,unreviewed,S18,,,,individual boundaries and access,,
-A046,A,Lounge after bay · port,plan envelope,6.2,6.65,X363 X846,,,,unreviewed,S18,,,,individual boundaries and access,,
-A047,A,Lounge after bay · starboard,plan envelope,6.2,6.65,X364 X849,,,,unreviewed,S18,,,,individual boundaries and access,,
+A044,A,Starboard lounge passage,plan envelope,12.7,1.9,X360 X362,,,X977 X1152,unreviewed,S18,,,,individual boundaries and access,,
+A045,A,First-class lounge,plan envelope,11.6,19.6,X362 X848 X851,,,,unreviewed,S18,,,,individual boundaries and access,,
+A046,A,Lounge after bay · port,plan envelope,6.2,6.65,X363 X848,,,,unreviewed,S18,,,,individual boundaries and access,,
+A047,A,Lounge after bay · starboard,plan envelope,6.2,6.65,X364 X851,,,,unreviewed,S18,,,,individual boundaries and access,,
 A048,A,Lounge bookcase and casing,plan envelope,6.2,6.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-A049,A,Port lounge vestibule,plan envelope,4.1,2.2,X363,,,X1150,unreviewed,S18,,,,individual boundaries and access,,
+A049,A,Port lounge vestibule,plan envelope,4.1,2.2,X363,,,X1153,unreviewed,S18,,,,individual boundaries and access,,
 A050,A,Casing,plan envelope,4.1,6.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
 A051,A,Lounge bar lobby,plan envelope,4.1,2.2,X364,,,,unreviewed,S18,,,,individual boundaries and access,,
-A052,A,Port through gallery,plan envelope,10,1.85,X875 X876,,,X1150 X1151,unreviewed,S18,,,,individual boundaries and access,,
-A053,A,Stewards’ stairs and service lobby,plan envelope,10,6.3,X048 X091 X876,,,X976,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
-A054,A,Darkroom and service,estimate,10,1.85,,,,X976,unreviewed,S18,,,,individual boundaries and access,,
-A055,A,Port after gallery,plan envelope,9,4.05,X365,,,X1151,unreviewed,S18,,,,individual boundaries and access,,
+A052,A,Port through gallery,plan envelope,10,1.85,X877 X878,,,X1153 X1154,unreviewed,S18,,,,individual boundaries and access,,
+A053,A,Stewards’ stairs and service lobby,plan envelope,10,6.3,X048 X091 X878,,,X978,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
+A054,A,Darkroom and service,estimate,10,1.85,,,,X978,unreviewed,S18,,,,individual boundaries and access,,
+A055,A,Port after gallery,plan envelope,9,4.05,X365,,,X1154,unreviewed,S18,,,,individual boundaries and access,,
 A056,A,Engine casing,plan envelope,9,6.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
 A057,A,Tank room and gallery,estimate,9,4.05,,,,X185 X186,unreviewed,S18,,,,individual boundaries and access,,
-A058,A,After Grand Staircase,plan envelope,5.1,18.1,X068 X069 X365 X703 X704,,,X1049,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
+A058,A,After Grand Staircase,plan envelope,5.1,18.1,X068 X069 X365 X705 X706,,,X1051,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
 A059,A,Smoking room bay · port,plan envelope,2.1,1.1,,,,,unreviewed,S18,,,,individual boundaries and access,,
 A060,A,Smoking room bay · starboard,plan envelope,2.1,1.1,,,,,unreviewed,S18,,,,individual boundaries and access,,
-A061,A,After entrance return,plan envelope,2.1,15.9,X366 X367,,,X1049,unreviewed,S18,,,,individual boundaries and access,,
-A062,A,Smoking room forward bay · port,plan envelope,9.52,6.58,X366 X847,,,,unreviewed,S18,,,,individual boundaries and access,,
-A063,A,Smoking room forward bay · starboard,plan envelope,9.52,6.58,X367 X850,,,,unreviewed,S18,,,,individual boundaries and access,,
+A061,A,After entrance return,plan envelope,2.1,15.9,X366 X367,,,X1051,unreviewed,S18,,,,individual boundaries and access,,
+A062,A,Smoking room forward bay · port,plan envelope,9.52,6.58,X366 X849,,,,unreviewed,S18,,,,individual boundaries and access,,
+A063,A,Smoking room forward bay · starboard,plan envelope,9.52,6.58,X367 X852,,,,unreviewed,S18,,,,individual boundaries and access,,
 A064,A,Fourth funnel base and services,plan envelope,9.52,5.78,,,,,unreviewed,S18,,,,individual boundaries and access,,
-A065,A,First-class smoking room and hearth,plan envelope,8.91,18.94,X845 X847 X848 X850,,,,unreviewed,S18,,,,individual boundaries and access,,
-A066,A,Smoking room after return · port,plan envelope,1.67,6.32,X368 X369 X845,,,,unreviewed,S18,,,,individual boundaries and access,,
-A067,A,Smoking room after return · starboard,plan envelope,1.67,6.32,X848,,,,unreviewed,S18,,,,individual boundaries and access,,
+A065,A,First-class smoking room and hearth,plan envelope,8.91,18.94,X847 X849 X850 X852,,,,unreviewed,S18,,,,individual boundaries and access,,
+A066,A,Smoking room after return · port,plan envelope,1.67,6.32,X368 X369 X847,,,,unreviewed,S18,,,,individual boundaries and access,,
+A067,A,Smoking room after return · starboard,plan envelope,1.67,6.32,X850,,,,unreviewed,S18,,,,individual boundaries and access,,
 A068,A,Smoking room bar,estimate,3.17,3.93,X369 X370 X371,,,,unreviewed,S18,,,,individual boundaries and access,,
 A069,A,Smoking room pantry,estimate,3.17,2.37,X371,,,,unreviewed,S18,,,,individual boundaries and access,,
-A070,A,Verandah café and palm court · port,plan envelope,8.3,6.6,X368 X370 X705,,,,unreviewed,S18,,,,individual boundaries and access,,
-A071,A,Verandah café and palm court · starboard,plan envelope,8.3,6.6,X706,,,,unreviewed,S18,,,,individual boundaries and access,,
+A070,A,Verandah café and palm court · port,plan envelope,8.3,6.6,X368 X370 X707,,,,unreviewed,S18,,,,individual boundaries and access,,
+A071,A,Verandah café and palm court · starboard,plan envelope,8.3,6.6,X708,,,,unreviewed,S18,,,,individual boundaries and access,,
 A072,A,Second-class stair bypass · no A exit,plan envelope,6.8,6.2,X045 X046 X047,,,,unreviewed,S18,,,,individual boundaries and access,,
-A073,A,Aft promenade 164.6,plan envelope,5.8,26.64,X103 X106 X705 X706 X873 X874,,,X977,unreviewed,S18,,,,individual boundaries and access,,
-A074,A,Aft promenade 170.4,plan envelope,2.3,22.1,,,,X977 X978,unreviewed,S18,,,,individual boundaries and access,,
-A075,A,Aft promenade 172.7,plan envelope,3.6,15.1,,,,X978 X979,unreviewed,S18,,,,individual boundaries and access,,
-A076,A,Aft promenade 176.3,plan envelope,10.86,6.32,,,,X979,unreviewed,S18,,,,individual boundaries and access,,
+A073,A,Aft promenade 164.6,plan envelope,5.8,26.64,X103 X106 X707 X708 X875 X876,,,X979,unreviewed,S18,,,,individual boundaries and access,,
+A074,A,Aft promenade 170.4,plan envelope,2.3,22.1,,,,X979 X980,unreviewed,S18,,,,individual boundaries and access,,
+A075,A,Aft promenade 172.7,plan envelope,3.6,15.1,,,,X980 X981,unreviewed,S18,,,,individual boundaries and access,,
+A076,A,Aft promenade 176.3,plan envelope,10.86,6.32,,,,X981,unreviewed,S18,,,,individual boundaries and access,,
 B001,B,Forecastle and anchor handling,plan envelope,37.3,28,X101 X104,,,X117 X290 X325 X330,unreviewed,S18,,,,individual boundaries and access,,
 B002,B,Forward assembly space,plan envelope,2.88,28,X033 X245 X258,,,,unreviewed,S18,,,,individual boundaries and access,,
 B003,B,Officers’ ladder approach · port,plan envelope,7.78,3.67,X035,,,,unreviewed,S18,,,,individual boundaries and access,,
 B004,B,Officers’ ladder approach · starboard,plan envelope,7.78,3.67,X034,,,,unreviewed,S18,,,,individual boundaries and access,,
 B005,B,Forward first-class rooms,estimate,7.78,19.06,X245 X258,,,,unreviewed,S18,,,,individual boundaries and access,,
-B006,B,Longitudinal alley · port,plan envelope,22.1,1.3,,,,X707 X980 X1166,unreviewed,S18,,,,individual boundaries and access,,
-B007,B,Longitudinal alley · starboard,plan envelope,22.1,1.3,,,,X708 X1167,unreviewed,S18,,,,individual boundaries and access,,
-B008,B,First-class suites · port,estimate,22.1,7.55,,,,X707,unreviewed,S18,,,,individual boundaries and access,,
-B009,B,First-class suites · starboard,estimate,22.1,7.55,,,,X708,unreviewed,S18,,,,individual boundaries and access,,
-B010,B,Cabin service and first uptake,estimate,22.1,10.3,,,,X980,unreviewed,S18,,,,individual boundaries and access,,
-B011,B,Forward Grand Staircase and lifts,plan envelope,11.75,16.12,X056 X057 X058 X059 X060 X662 X709 X710,,X128 X129 X132 X133 X136 X137,X981 X982 X1121 X1122 X1166 X1167,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-B012,B,Forward suites · port,estimate,7.92,5.44,,,,X981,unreviewed,S18,,,,individual boundaries and access,,
-B013,B,Forward suites · starboard,estimate,7.92,5.44,,,,X982,unreviewed,S18,,,,individual boundaries and access,,
-B014,B,Boarding lobby · port,plan envelope,8.68,5.39,X247 X709 X711,X907 X908,,X1121,unreviewed,S18,,,,individual boundaries and access,,
-B015,B,Boarding lobby · starboard,plan envelope,8.68,5.39,X260 X710 X712,X939 X940,,X1122,unreviewed,S18,,,,individual boundaries and access,,
-B016,B,Forward entrance return,plan envelope,4.85,16.12,X247 X260 X662 X677 X681,,,,unreviewed,S18,,,,individual boundaries and access,,
-B017,B,Private promenade · port,plan envelope,15.24,3.82,X678 X711,,,,unreviewed,S18,,,,individual boundaries and access,,
-B018,B,Private promenade · starboard,plan envelope,15.24,3.82,X682 X712,X941,,,unreviewed,S18,,,,individual boundaries and access,,
-B019,B,B-52 sitting room,Exhibit 14 B · fit inferred,3.85,5.01,X663 X666 X678,,,,unreviewed,S18,,,,individual boundaries and access,,
-B020,B,B-51 sitting room,Exhibit 14 B · fit inferred,3.85,5.01,X670 X673 X682,,,,unreviewed,S18,,,,individual boundaries and access,,
+B006,B,Longitudinal alley · port,plan envelope,22.1,1.3,,,,X709 X982 X1169,unreviewed,S18,,,,individual boundaries and access,,
+B007,B,Longitudinal alley · starboard,plan envelope,22.1,1.3,,,,X710 X1170,unreviewed,S18,,,,individual boundaries and access,,
+B008,B,First-class suites · port,estimate,22.1,7.55,,,,X709,unreviewed,S18,,,,individual boundaries and access,,
+B009,B,First-class suites · starboard,estimate,22.1,7.55,,,,X710,unreviewed,S18,,,,individual boundaries and access,,
+B010,B,Cabin service and first uptake,estimate,22.1,10.3,,,,X982,unreviewed,S18,,,,individual boundaries and access,,
+B011,B,Forward Grand Staircase and lifts,plan envelope,11.75,16.12,X056 X057 X058 X059 X060 X664 X711 X712,,X128 X129 X132 X133 X136 X137,X983 X984 X1124 X1125 X1169 X1170,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+B012,B,Forward suites · port,estimate,7.92,5.44,,,,X983,unreviewed,S18,,,,individual boundaries and access,,
+B013,B,Forward suites · starboard,estimate,7.92,5.44,,,,X984,unreviewed,S18,,,,individual boundaries and access,,
+B014,B,Boarding lobby · port,plan envelope,8.68,5.39,X247 X711 X713,X909 X910,,X1124,unreviewed,S18,,,,individual boundaries and access,,
+B015,B,Boarding lobby · starboard,plan envelope,8.68,5.39,X260 X712 X714,X941 X942,,X1125,unreviewed,S18,,,,individual boundaries and access,,
+B016,B,Forward entrance return,plan envelope,4.85,16.12,X247 X260 X664 X679 X683,,,,unreviewed,S18,,,,individual boundaries and access,,
+B017,B,Private promenade · port,plan envelope,15.24,3.82,X680 X713,,,,unreviewed,S18,,,,individual boundaries and access,,
+B018,B,Private promenade · starboard,plan envelope,15.24,3.82,X684 X714,X943,,,unreviewed,S18,,,,individual boundaries and access,,
+B019,B,B-52 sitting room,Exhibit 14 B · fit inferred,3.85,5.01,X665 X668 X680,,,,unreviewed,S18,,,,individual boundaries and access,,
+B020,B,B-51 sitting room,Exhibit 14 B · fit inferred,3.85,5.01,X672 X675 X684,,,,unreviewed,S18,,,,individual boundaries and access,,
 B021,B,Second uptake,plan envelope,15.24,6.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
-B022,B,Longitudinal alley · port,plan envelope,49.16,1.3,,,,X713 X983 X984 X1168,unreviewed,S18,,,,individual boundaries and access,,
-B023,B,Longitudinal alley · starboard,plan envelope,49.16,1.3,,,,X714 X1169,unreviewed,S18,,,,individual boundaries and access,,
-B024,B,First-class rooms and suites · port,estimate,49.16,7.55,,,,X713,unreviewed,S18,,,,individual boundaries and access,,
-B025,B,First-class rooms and suites · starboard,estimate,49.16,7.55,,,,X714,unreviewed,S18,,,,individual boundaries and access,,
-B026,B,Suite bathrooms and linen,estimate,23.16,10.3,,,,X983,unreviewed,S18,,,,individual boundaries and access,,
-B027,B,Third uptake and pantry,estimate,11.8,10.3,,,,X984,unreviewed,S18,,,,individual boundaries and access,,
+B022,B,Longitudinal alley · port,plan envelope,49.16,1.3,,,,X715 X985 X986 X1171,unreviewed,S18,,,,individual boundaries and access,,
+B023,B,Longitudinal alley · starboard,plan envelope,49.16,1.3,,,,X716 X1172,unreviewed,S18,,,,individual boundaries and access,,
+B024,B,First-class rooms and suites · port,estimate,49.16,7.55,,,,X715,unreviewed,S18,,,,individual boundaries and access,,
+B025,B,First-class rooms and suites · starboard,estimate,49.16,7.55,,,,X716,unreviewed,S18,,,,individual boundaries and access,,
+B026,B,Suite bathrooms and linen,estimate,23.16,10.3,,,,X985,unreviewed,S18,,,,individual boundaries and access,,
+B027,B,Third uptake and pantry,estimate,11.8,10.3,,,,X986,unreviewed,S18,,,,individual boundaries and access,,
 B028,B,Stewards’ through stair,estimate,2.56,10.3,X090 X091,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
 B029,B,Engine casing,estimate,11.64,10.3,,,,X184 X185,unreviewed,S18,,,,individual boundaries and access,,
-B030,B,After first-class rooms · port,estimate,7.2,6.25,,,,X985,unreviewed,S18,,,,individual boundaries and access,,
-B031,B,After first-class rooms · starboard,estimate,7.2,6.25,,X942,,X986,unreviewed,S18,,,,individual boundaries and access,,
-B032,B,After Grand and restaurant reception,plan envelope,7.2,14.7,X065 X066 X067 X068 X069 X355,,,X985 X986 X1168 X1169,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
+B030,B,After first-class rooms · port,estimate,7.2,6.25,,,,X987,unreviewed,S18,,,,individual boundaries and access,,
+B031,B,After first-class rooms · starboard,estimate,7.2,6.25,,X944,,X988,unreviewed,S18,,,,individual boundaries and access,,
+B032,B,After Grand and restaurant reception,plan envelope,7.2,14.7,X065 X066 X067 X068 X069 X355,,,X987 X988 X1171 X1172,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
 B033,B,Restaurant kitchen,estimate,6.8,10,X372 X373,,,,unreviewed,S18,,,,individual boundaries and access,,
-B034,B,Restaurant pantry port,estimate,3.35,2.78,X685 X843,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
+B034,B,Restaurant pantry port,estimate,3.35,2.78,X687 X845,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
 B035,B,Restaurant service casing,plan envelope,3.35,2.44,,,,,unreviewed,S18,,,,individual boundaries and access,,
-B036,B,Restaurant pantry starboard,estimate,3.35,2.78,X844,,,,unreviewed,S18,,,,individual boundaries and access,,
-B037,B,Restaurant pantry,estimate,3.45,8,X372 X374 X843 X844,,,,unreviewed,S18,,,,individual boundaries and access,,
+B036,B,Restaurant pantry starboard,estimate,3.35,2.78,X846,,,,unreviewed,S18,,,,individual boundaries and access,,
+B037,B,Restaurant pantry,estimate,3.45,8,X372 X374 X845 X846,,,,unreviewed,S18,,,,individual boundaries and access,,
 B038,B,Restaurant reception lounge,plan envelope,6.8,10,X355 X356 X357,,,,unreviewed,S18,,,,individual boundaries and access,,
 B039,B,À la carte restaurant,plan envelope,11.6,22.82,X356 X358 X373 X374,,,,unreviewed,S18,,,,individual boundaries and access,,
 B040,B,Café Parisien,plan envelope,11.6,5.18,X357 X358,,,,unreviewed,S18,,,,individual boundaries and access,,
-B041,B,Second-class promenade · port,plan envelope,21.0928,3.611,,,,X987 X1127,unreviewed,S18,,,,individual boundaries and access,,
-B042,B,Second-class promenade · starboard,plan envelope,21.0928,3.611,,,,X988 X1128,unreviewed,S18,,,,individual boundaries and access,,
-B043,B,Second-class forward entrance and lift,plan envelope,10.0,19.018,X029 X044 X045 X246 X259 X375 X376,,X141 X142,X987 X988,unreviewed,S18,,,,individual boundaries and access,,
+B041,B,Second-class promenade · port,plan envelope,21.0928,3.611,,,,X989 X1130,unreviewed,S18,,,,individual boundaries and access,,
+B042,B,Second-class promenade · starboard,plan envelope,21.0928,3.611,,,,X990 X1131,unreviewed,S18,,,,individual boundaries and access,,
+B043,B,Second-class forward entrance and lift,plan envelope,10.0,19.018,X029 X044 X045 X246 X259 X375 X376,,X141 X142,X989 X990,unreviewed,S18,,,,individual boundaries and access,,
 B044,B,Second-class smoking room,plan envelope,11.0928,19.018,X375 X376,,,,unreviewed,S18,,,,individual boundaries and access,,
-B045,B,Stores hatches and well approach · port,plan envelope,7.1872,10.07,X041 X715,,,X120 X333 X1127,unreviewed,S18,,,,individual boundaries and access,,
-B046,B,Stores hatches and well approach · starboard,plan envelope,7.1872,10.07,X040 X716,,,X121 X334 X1128,unreviewed,S18,,,,individual boundaries and access,,
-B047,B,Second-class after entrance,plan envelope,11.4272,6.1,X031 X715 X716,,,,unreviewed,S18,,,,individual boundaries and access,,
-B048,B,Poop deck and warping machinery,plan envelope,18.82,28,X042 X043,,,X1035,unreviewed,S18,,,,individual boundaries and access,,
-B049,B,Stern capstans and rail,plan envelope,12.02,28,X032,,,X1035,unreviewed,S18,,,,individual boundaries and access,,
+B045,B,Stores hatches and well approach · port,plan envelope,7.1872,10.07,X041 X717,,,X120 X333 X1130,unreviewed,S18,,,,individual boundaries and access,,
+B046,B,Stores hatches and well approach · starboard,plan envelope,7.1872,10.07,X040 X718,,,X121 X334 X1131,unreviewed,S18,,,,individual boundaries and access,,
+B047,B,Second-class after entrance,plan envelope,11.4272,6.1,X031 X717 X718,,,,unreviewed,S18,,,,individual boundaries and access,,
+B048,B,Poop deck and warping machinery,plan envelope,18.82,28,X042 X043,,,X1037,unreviewed,S18,,,,individual boundaries and access,,
+B049,B,Stern capstans and rail,plan envelope,12.02,28,X032,,,X1037,unreviewed,S18,,,,individual boundaries and access,,
 C001,C,Forepeak stores,plan envelope,11.5,28,,,,X205 X290,unreviewed,S18,,,,individual boundaries and access,,
 C002,C,Anchor chain lockers and handling,estimate,16,28,,,,X117 X325,unreviewed,S18,,,,individual boundaries and access,,
-C003,C,Seamen’s mess,plan envelope,2.54,12.2,,,,X989 X990,unreviewed,S18,,,,individual boundaries and access,,
-C004,C,Crew galley,estimate,2.54,3.6,,,,X990,unreviewed,S18,,,,individual boundaries and access,,
-C005,C,Firemen’s mess,plan envelope,2.54,12.2,,,,X991,unreviewed,S18,,,,individual boundaries and access,,
-C006,C,Lamp room,plan envelope,6.46,5.35,,,,X717,unreviewed,S18,,,,individual boundaries and access,,
-C007,C,Third-class port entrance,plan envelope,6.46,5.65,X001 X002 X718,,,X989 X992,unreviewed,S18,,,,individual boundaries and access,,
-C008,C,Crew mess pantry and hatch trunk,estimate,6.46,6,,,,X992,unreviewed,S18,,,,individual boundaries and access,,
-C009,C,Third-class starboard entrance,plan envelope,6.46,5.65,X003 X004 X719,,,X991 X993,unreviewed,S18,,,,individual boundaries and access,,
-C010,C,Crew washrooms,estimate,6.46,5.35,,,,X993,unreviewed,S18,,,,individual boundaries and access,,
-C011,C,Forward well and third-class promenade,plan envelope,15.24,28,X033 X101 X104 X718 X719,,,X118 X119 X331 X332 X717,unreviewed,S18,,,,individual boundaries and access,,
-C017,C,Forward Grand and lifts,plan envelope,11.75,18.76,X053 X054 X055 X056 X057 X337 X338 X347 X348 X415 X416 X433 X434 X483 X484,,X127 X128 X131 X132 X135 X136,,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+C003,C,Seamen’s mess,plan envelope,2.54,12.2,,,,X991 X992,unreviewed,S18,,,,individual boundaries and access,,
+C004,C,Crew galley,estimate,2.54,3.6,,,,X992,unreviewed,S18,,,,individual boundaries and access,,
+C005,C,Firemen’s mess,plan envelope,2.54,12.2,,,,X993,unreviewed,S18,,,,individual boundaries and access,,
+C006,C,Lamp room,plan envelope,6.46,5.35,,,,X719,unreviewed,S18,,,,individual boundaries and access,,
+C007,C,Third-class port entrance,plan envelope,6.46,5.65,X001 X002 X720,,,X991 X994,unreviewed,S18,,,,individual boundaries and access,,
+C008,C,Crew mess pantry and hatch trunk,estimate,6.46,6,,,,X994,unreviewed,S18,,,,individual boundaries and access,,
+C009,C,Third-class starboard entrance,plan envelope,6.46,5.65,X003 X004 X721,,,X993 X995,unreviewed,S18,,,,individual boundaries and access,,
+C010,C,Crew washrooms,estimate,6.46,5.35,,,,X995,unreviewed,S18,,,,individual boundaries and access,,
+C011,C,Forward well and third-class promenade,plan envelope,15.24,28,X033 X101 X104 X720 X721,,,X118 X119 X331 X332 X719,unreviewed,S18,,,,individual boundaries and access,,
+C017,C,Forward Grand and lifts,plan envelope,11.75,15.83,X053 X054 X055 X056 X057 X337 X415 X416 X433 X434 X483 X484,,X127 X128 X131 X132 X135 X136,X1087,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
 C019,C,Purser’s office,estimate,1.58,3.86,X347,,,,unreviewed,S18,,,,individual boundaries and access,,
-C021,C,Enquiry and telegram office,estimate,5.55,3.86,X348,,,X943,unreviewed,S18,,,,individual boundaries and access,,
-C022,C,First-class cabin alley · port,plan envelope,69.25,1.3,X337 X339 X397 X398 X399 X400 X494 X495 X496 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X586 X587 X588 X589 X590 X591 X592 X593 X594 X595 X596 X597 X598 X599 X600 X601 X602 X603 X604 X605 X606 X607 X608,,,,unreviewed,S18,,,,individual boundaries and access,,
-C023,C,First-class cabin alley · starboard,plan envelope,69.25,1.3,X338 X340 X547 X548 X549 X550 X551 X552 X553 X554 X555 X556 X557 X558 X559 X560 X561 X562 X563 X633 X634 X635 X636 X637 X638 X639 X640 X641 X642 X643 X644 X645 X646 X647 X648 X649 X650 X651 X652 X653,,,,unreviewed,S18,,,,individual boundaries and access,,
-C085,C,First-class cross passage,plan envelope,1.0,14.06,X592 X618 X619 X639,,,,unreviewed,S18,,,,individual boundaries and access,,
-C031,C,First-class cross passage,plan envelope,1.0,14.06,X595 X620 X621 X622 X623 X642,,,,unreviewed,S18,,,,individual boundaries and access,,
-C032,C,First-class cross passage,plan envelope,1.0,14.06,X598 X626 X627 X645,,,,unreviewed,S18,,,,individual boundaries and access,,
+C021,C,Enquiry and telegram office,estimate,5.55,3.86,X348,,,X945,unreviewed,S18,,,,individual boundaries and access,,
+C022,C,First-class cabin alley · port,plan envelope,69.25,1.3,X337 X339 X397 X398 X399 X400 X496 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X507 X508 X588 X589 X590 X591 X592 X593 X594 X595 X596 X597 X598 X599 X600 X601 X602 X603 X604 X605 X606 X607 X608 X609 X610,,,,unreviewed,S18,,,,individual boundaries and access,,
+C023,C,First-class cabin alley · starboard,plan envelope,69.25,1.3,X338 X340 X549 X550 X551 X552 X553 X554 X555 X556 X557 X558 X559 X560 X561 X562 X563 X564 X565 X635 X636 X637 X638 X639 X640 X641 X642 X643 X644 X645 X646 X647 X648 X649 X650 X651 X652 X653 X654 X655,,,,unreviewed,S18,,,,individual boundaries and access,,
+C085,C,First-class cross passage,plan envelope,1.0,14.06,X594 X620 X621 X641,,,,unreviewed,S18,,,,individual boundaries and access,,
+C031,C,First-class cross passage,plan envelope,1.0,14.06,X597 X622 X623 X624 X625 X644,,,,unreviewed,S18,,,,individual boundaries and access,,
+C032,C,First-class cross passage,plan envelope,1.0,14.06,X600 X628 X629 X647,,,,unreviewed,S18,,,,individual boundaries and access,,
 C036,C,No. 3 casing,plan envelope,11,6.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
 C038,C,Service stair landing,plan envelope,2.36,5.6,X089 X090,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
 C040,C,Engine trunk,plan envelope,11.64,5.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
-C044,C,After Grand Staircase,plan envelope,7.2,17.7,X064 X065 X066 X339 X340 X341 X342 X544 X545 X546 X583 X584 X585,,,,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
-C045,C,First-class after cabin alley · port,plan envelope,21.65,1.3,X341 X343 X507 X508 X509 X510 X511 X512 X513 X609 X610 X611 X612 X613 X614 X615 X616,,,,unreviewed,S18,,,,individual boundaries and access,,
-C046,C,First-class after cabin alley · starboard,plan envelope,21.65,1.3,X342 X344 X564 X565 X566 X567 X568 X569 X570 X654 X655 X656 X657 X658 X659 X660 X661,,,,unreviewed,S18,,,,individual boundaries and access,,
-C050,C,First-class after cross passage,plan envelope,1.0,14.06,X614 X628 X629 X630 X631 X659,,,,unreviewed,S18,,,,individual boundaries and access,,
-C052,C,Second-class covered promenade · port,plan envelope,25.08,4.45,X248 X345 X720 X722 X724,X877 X878,,X1117,unreviewed,S18,,,,individual boundaries and access,,
-C053,C,Second-class covered promenade · starboard,plan envelope,25.08,4.45,X261 X346 X721 X723 X725,X911 X912,,X1118,unreviewed,S18,,,,individual boundaries and access,,
-C054,C,Class division lobby · port,plan envelope,2.655,5.79,X343 X345,,,X1099 X1134,unreviewed,S18,,,,individual boundaries and access,,
-C055,C,Class division lobby · starboard,plan envelope,2.655,5.79,X344 X346,,,X1100 X1135,unreviewed,S18,,,,individual boundaries and access,,
-C056,C,Second-class lift and turn,plan envelope,2.655,6.12,X028 X029,,,X1093 X1134 X1135,unreviewed,S18,,,,individual boundaries and access,,
-C057,C,Library forward stair and lift,plan envelope,5.395,17.7,X028 X071 X377 X378 X722 X723 X724 X725,,X140 X141,X1093 X1099 X1100,unreviewed,S18,,,,individual boundaries and access,,
-C058,C,Second-class library,plan envelope,10.0,17.7,X377 X378 X833,,,,unreviewed,S18,,,,individual boundaries and access,,
+C044,C,After Grand Staircase,plan envelope,7.2,17.7,X064 X065 X066 X339 X340 X341 X342 X546 X547 X548 X585 X586 X587,,,,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
+C045,C,First-class after cabin alley · port,plan envelope,21.65,1.3,X341 X343 X509 X510 X511 X512 X513 X514 X515 X611 X612 X613 X614 X615 X616 X617 X618,,,,unreviewed,S18,,,,individual boundaries and access,,
+C046,C,First-class after cabin alley · starboard,plan envelope,21.65,1.3,X342 X344 X566 X567 X568 X569 X570 X571 X572 X656 X657 X658 X659 X660 X661 X662 X663,,,,unreviewed,S18,,,,individual boundaries and access,,
+C050,C,First-class after cross passage,plan envelope,1.0,14.06,X616 X630 X631 X632 X633 X661,,,,unreviewed,S18,,,,individual boundaries and access,,
+C052,C,Second-class covered promenade · port,plan envelope,25.08,4.45,X248 X345 X722 X724 X726,X879 X880,,X1120,unreviewed,S18,,,,individual boundaries and access,,
+C053,C,Second-class covered promenade · starboard,plan envelope,25.08,4.45,X261 X346 X723 X725 X727,X913 X914,,X1121,unreviewed,S18,,,,individual boundaries and access,,
+C054,C,Class division lobby · port,plan envelope,2.655,5.79,X343 X345,,,X1102 X1137,unreviewed,S18,,,,individual boundaries and access,,
+C055,C,Class division lobby · starboard,plan envelope,2.655,5.79,X344 X346,,,X1103 X1138,unreviewed,S18,,,,individual boundaries and access,,
+C056,C,Second-class lift and turn,plan envelope,2.655,6.12,X028 X029,,,X1096 X1137 X1138,unreviewed,S18,,,,individual boundaries and access,,
+C057,C,Library forward stair and lift,plan envelope,5.395,17.7,X028 X071 X377 X378 X724 X725 X726 X727,,X140 X141,X1096 X1102 X1103,unreviewed,S18,,,,individual boundaries and access,,
+C058,C,Second-class library,plan envelope,10.0,17.7,X377 X378 X835,,,,unreviewed,S18,,,,individual boundaries and access,,
 C059,C,Stores hatch port,plan envelope,2.308,2.85,,,,X120,unreviewed,S18,,,,individual boundaries and access,,
-C060,C,Second-class library recess,plan envelope,2.308,12,X379 X380 X833,,,,unreviewed,S18,,,,individual boundaries and access,,
+C060,C,Second-class library recess,plan envelope,2.308,12,X379 X380 X835,,,,unreviewed,S18,,,,individual boundaries and access,,
 C061,C,Stores hatch starboard,plan envelope,2.308,2.85,,,,X121,unreviewed,S18,,,,individual boundaries and access,,
-C062,C,Stores hatch recess · port,plan envelope,4.672,1.6,X726,,,X1112,unreviewed,S18,,,,individual boundaries and access,,
-C063,C,Stores hatch recess · starboard,plan envelope,4.672,1.6,X727,,,X1113,unreviewed,S18,,,,individual boundaries and access,,
-C064,C,After stair approach,plan envelope,4.672,14.5,X379 X380 X726 X727,,,X1094 X1112 X1113,unreviewed,S18,,,,individual boundaries and access,,
-C065,C,After stair landing,plan envelope,4.32,6,X030 X031 X077,,,X1094,unreviewed,S18,,,,individual boundaries and access,,
-C066,C,Aft well side walk · port,plan envelope,4.32,10.4,X041 X720,,,X1069 X1117,unreviewed,S18,,,,individual boundaries and access,,
-C067,C,Aft well side walk · starboard,plan envelope,4.32,10.4,X040 X721,,,X1070 X1118,unreviewed,S18,,,,individual boundaries and access,,
-C068,C,Aft well and hatches 5 and 6,plan envelope,11.76,28,X042 X043 X729 X730,,,X122 X123 X335 X336 X1069 X1070,unreviewed,S18,,,,individual boundaries and access,,
-C069,C,Third-class smoking room,plan envelope,10.36,9.6,,,,X728,unreviewed,S18,,,,individual boundaries and access,,
-C070,C,Third-class after entrance,plan envelope,10.36,8.8,X005 X006 X007 X008 X729 X730,,,X728 X731 X994 X995 X996,unreviewed,S18,,,,individual boundaries and access,,
-C071,C,Third-class general room,plan envelope,10.36,9.6,,,,X731,unreviewed,S18,,,,individual boundaries and access,,
-C072,C,Third-class smoke room aft,plan envelope,6.68,12,,,,X994,unreviewed,S18,,,,individual boundaries and access,,
-C073,C,Shared bar and lavatories,estimate,6.68,4,,,,X995,unreviewed,S18,,,,individual boundaries and access,,
-C074,C,Third-class general room aft,plan envelope,6.68,12,,,,X996,unreviewed,S18,,,,individual boundaries and access,,
+C062,C,Stores hatch recess · port,plan envelope,4.672,1.6,X728,,,X1115,unreviewed,S18,,,,individual boundaries and access,,
+C063,C,Stores hatch recess · starboard,plan envelope,4.672,1.6,X729,,,X1116,unreviewed,S18,,,,individual boundaries and access,,
+C064,C,After stair approach,plan envelope,4.672,14.5,X379 X380 X728 X729,,,X1097 X1115 X1116,unreviewed,S18,,,,individual boundaries and access,,
+C065,C,After stair landing,plan envelope,4.32,6,X030 X031 X077,,,X1097,unreviewed,S18,,,,individual boundaries and access,,
+C066,C,Aft well side walk · port,plan envelope,4.32,10.4,X041 X722,,,X1071 X1120,unreviewed,S18,,,,individual boundaries and access,,
+C067,C,Aft well side walk · starboard,plan envelope,4.32,10.4,X040 X723,,,X1072 X1121,unreviewed,S18,,,,individual boundaries and access,,
+C068,C,Aft well and hatches 5 and 6,plan envelope,11.76,28,X042 X043 X731 X732,,,X122 X123 X335 X336 X1071 X1072,unreviewed,S18,,,,individual boundaries and access,,
+C069,C,Third-class smoking room,plan envelope,10.36,9.6,,,,X730,unreviewed,S18,,,,individual boundaries and access,,
+C070,C,Third-class after entrance,plan envelope,10.36,8.8,X005 X006 X007 X008 X731 X732,,,X730 X733 X996 X997 X998,unreviewed,S18,,,,individual boundaries and access,,
+C071,C,Third-class general room,plan envelope,10.36,9.6,,,,X733,unreviewed,S18,,,,individual boundaries and access,,
+C072,C,Third-class smoke room aft,plan envelope,6.68,12,,,,X996,unreviewed,S18,,,,individual boundaries and access,,
+C073,C,Shared bar and lavatories,estimate,6.68,4,,,,X997,unreviewed,S18,,,,individual boundaries and access,,
+C074,C,Third-class general room aft,plan envelope,6.68,12,,,,X998,unreviewed,S18,,,,individual boundaries and access,,
 C075,C,Steam steering and capstan machinery,plan envelope,9,28,,,,X201,unreviewed,S18,,,,individual boundaries and access,,
 D001,D,Forepeak store,plan envelope,12,28,,,,X205 X206,unreviewed,S18,,,,individual boundaries and access,,
 D002,D,Firemen’s watch quarters · port,estimate,15,13,,,,X117 X236,unreviewed,S18,,,,individual boundaries and access,,
 D003,D,Firemen’s watch quarters · starboard,estimate,15,13,,,,X117 X249,unreviewed,S18,,,,individual boundaries and access,,
-D004,D,Firemen’s lavatory and spiral head · port,estimate,2.54,13,,,,X997,unreviewed,S18,,,,individual boundaries and access,,
-D005,D,Firemen’s lavatory and spiral head · starboard,estimate,2.54,13,,,,X998,unreviewed,S18,,,,individual boundaries and access,,
-D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X118 X119 X997 X998,unreviewed,S18,,,,individual boundaries and access,,
-D007,D,Longitudinal alley · port,plan envelope,32.76,1.3,,,,X732 X999 X1170,unreviewed,S18,,,,individual boundaries and access,,
-D008,D,Longitudinal alley · starboard,plan envelope,32.76,1.3,,,,X733 X1171,unreviewed,S18,,,,individual boundaries and access,,
-D009,D,First-class forward rooms · port,estimate,32.76,7.55,,,,X732,unreviewed,S18,,,,individual boundaries and access,,
-D010,D,First-class forward rooms · starboard,estimate,32.76,7.55,,,,X733,unreviewed,S18,,,,individual boundaries and access,,
-D011,D,Baths and forward fan rooms,estimate,32.76,10.3,,,,X999,unreviewed,S18,,,,individual boundaries and access,,
-D012,D,Port first-class gangway entrance,plan envelope,11.75,6.4,X349 X350,X879 X880,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
-D013,D,Forward Grand and lift landing,plan envelope,11.75,15.2,X050 X051 X052 X053 X054 X349 X352,,X126 X127 X130 X131 X134 X135,X1170 X1171,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-D014,D,Starboard first-class gangway entrance,plan envelope,11.75,6.4,X352 X353,X913 X914,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
-D015,D,First-class reception room,plan envelope,5.4,28,X350 X353,,,X734 X735,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
-D016,D,First-class reception room wing · port,plan envelope,8.1484,10.95,X351,,,X734,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
-D017,D,First-class reception room wing · starboard,plan envelope,8.1484,10.95,X354,,,X735,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
+D004,D,Firemen’s lavatory and spiral head · port,estimate,2.54,13,,,,X999,unreviewed,S18,,,,individual boundaries and access,,
+D005,D,Firemen’s lavatory and spiral head · starboard,estimate,2.54,13,,,,X1000,unreviewed,S18,,,,individual boundaries and access,,
+D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X118 X119 X999 X1000,unreviewed,S18,,,,individual boundaries and access,,
+D007,D,Longitudinal alley · port,plan envelope,32.76,1.3,,,,X734 X1001 X1173,unreviewed,S18,,,,individual boundaries and access,,
+D008,D,Longitudinal alley · starboard,plan envelope,32.76,1.3,,,,X735 X1174,unreviewed,S18,,,,individual boundaries and access,,
+D009,D,First-class forward rooms · port,estimate,32.76,7.55,,,,X734,unreviewed,S18,,,,individual boundaries and access,,
+D010,D,First-class forward rooms · starboard,estimate,32.76,7.55,,,,X735,unreviewed,S18,,,,individual boundaries and access,,
+D011,D,Baths and forward fan rooms,estimate,32.76,10.3,,,,X1001,unreviewed,S18,,,,individual boundaries and access,,
+D012,D,Port first-class gangway entrance,plan envelope,11.75,6.4,X349 X350,X881 X882,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
+D013,D,Forward Grand and lift landing,plan envelope,11.75,15.2,X050 X051 X052 X053 X054 X349 X352,,X126 X127 X130 X131 X134 X135,X1173 X1174,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+D014,D,Starboard first-class gangway entrance,plan envelope,11.75,6.4,X352 X353,X915 X916,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
+D015,D,First-class reception room,plan envelope,5.4,28,X350 X353,,,X736 X737,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
+D016,D,First-class reception room wing · port,plan envelope,8.1484,10.95,X351,,,X736,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
+D017,D,First-class reception room wing · starboard,plan envelope,8.1484,10.95,X354,,,X737,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
 D018,D,No. 2 uptake and fans,plan envelope,15.0,6.1,,,,,uptake boundary,SB76 S25,,6.10 m assumed breadth,,fan partitions and aft continuation,2026-12-15,
-D019,D,First-class dining entrance · port,plan envelope,6.8516,10.95,X351,,,X736,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
-D020,D,First-class dining entrance · starboard,plan envelope,6.8516,10.95,X354,,,X737,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
-D021,D,First-class dining saloon,plan envelope,18.6,28,X838 X839,,,X736 X737,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
-D022,D,"Silver, china and plate stores",estimate,7.564,5.6,,,,X1000,unreviewed,S18,,,,individual boundaries and access,,
-D023,D,First-class pantry and serving room · port,estimate,7.564,5.35,X386 X840,,,X189,unreviewed,S18,,,,individual boundaries and access,,
-D024,D,Wine and glass pantries,estimate,7.564,5.6,,,,X1001,unreviewed,S18,,,,individual boundaries and access,,
-D025,D,Port washing and pantry,estimate,9.51,11.5546,X389 X391 X840,,,X1002,unreviewed,S18,,,,individual boundaries and access,,
+D019,D,First-class dining entrance · port,plan envelope,6.8516,10.95,X351,,,X738,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D020,D,First-class dining entrance · starboard,plan envelope,6.8516,10.95,X354,,,X739,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D021,D,First-class dining saloon,plan envelope,18.6,28,X840 X841,,,X738 X739,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D022,D,"Silver, china and plate stores",estimate,7.564,5.6,,,,X1002,unreviewed,S18,,,,individual boundaries and access,,
+D023,D,First-class pantry and serving room · port,estimate,7.564,5.35,X386 X842,,,X189,unreviewed,S18,,,,individual boundaries and access,,
+D024,D,Wine and glass pantries,estimate,7.564,5.6,,,,X1003,unreviewed,S18,,,,individual boundaries and access,,
+D025,D,Port washing and pantry,estimate,9.51,11.5546,X389 X391 X842,,,X1004,unreviewed,S18,,,,individual boundaries and access,,
 D026,D,Service stair and engine hatch,plan envelope,9.51,4.8908,X088 X089 X389,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
-D027,D,Starboard washing and pantry,estimate,9.51,11.5546,X392 X841,,,X1003,unreviewed,S18,,,,individual boundaries and access,,
-D028,D,Confectionery and bake ovens,estimate,5.49,5.6,,,,X1002,unreviewed,S18,,,,individual boundaries and access,,
-D029,D,First and second-class galley,estimate,5.49,16.8,X391 X392 X842,,,X182 X183,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
-D030,D,Vegetable kitchen,estimate,5.49,5.6,,,,X1003,unreviewed,S18,,,,individual boundaries and access,,
-D031,D,Bakehouse,estimate,8.23,3,,,,X1004,unreviewed,S18,,,,individual boundaries and access,,
-D032,D,Butcher shop,estimate,8.23,2.6,,,,X1004 X1190,unreviewed,S18,,,,individual boundaries and access,,
-D033,D,Galley ranges and preparation,estimate,8.23,16.8,X390 X393 X394 X842,,,X1190,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
-D034,D,Starboard galley scullery and stores,estimate,8.23,2.6,X390,,,X1005,unreviewed,S18,,,,individual boundaries and access,,
-D035,D,Fish kitchen,estimate,8.23,3,,,,X1005,unreviewed,S18,,,,individual boundaries and access,,
+D027,D,Starboard washing and pantry,estimate,9.51,11.5546,X392 X843,,,X1005,unreviewed,S18,,,,individual boundaries and access,,
+D028,D,Confectionery and bake ovens,estimate,5.49,5.6,,,,X1004,unreviewed,S18,,,,individual boundaries and access,,
+D029,D,First and second-class galley,estimate,5.49,16.8,X391 X392 X844,,,X182 X183,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
+D030,D,Vegetable kitchen,estimate,5.49,5.6,,,,X1005,unreviewed,S18,,,,individual boundaries and access,,
+D031,D,Bakehouse,estimate,8.23,3,,,,X1006,unreviewed,S18,,,,individual boundaries and access,,
+D032,D,Butcher shop,estimate,8.23,2.6,,,,X1006 X1193,unreviewed,S18,,,,individual boundaries and access,,
+D033,D,Galley ranges and preparation,estimate,8.23,16.8,X390 X393 X394 X844,,,X1193,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
+D034,D,Starboard galley scullery and stores,estimate,8.23,2.6,X390,,,X1007,unreviewed,S18,,,,individual boundaries and access,,
+D035,D,Fish kitchen,estimate,8.23,3,,,,X1007,unreviewed,S18,,,,individual boundaries and access,,
 D036,D,Second-class pantry passage and stores,estimate,8.77,8,X393 X395,,,,unreviewed,S18,,,,individual boundaries and access,,
-D037,D,Turbine hatch and emergency dynamos,plan envelope,8.77,10,X394 X685,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
-D038,D,Dispensary and surgery,estimate,8.77,4,,,,X1006,unreviewed,S18,,,,individual boundaries and access,,
-D039,D,Ship’s hospital,estimate,8.77,6,,,,X1006 X1191,unreviewed,S18,,,,individual boundaries and access,,
+D037,D,Turbine hatch and emergency dynamos,plan envelope,8.77,10,X394 X687,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
+D038,D,Dispensary and surgery,estimate,8.77,4,,,,X1008,unreviewed,S18,,,,individual boundaries and access,,
+D039,D,Ship’s hospital,estimate,8.77,6,,,,X1008 X1194,unreviewed,S18,,,,individual boundaries and access,,
 D040,D,Second-class pantry return,estimate,7.69,9.12,X395 X396,,,,unreviewed,S18,,,,individual boundaries and access,,
-D041,D,Second-class service lobby,plan envelope,3.09,8.76,X381 X388,,,X1187,unreviewed,S18,,,,individual boundaries and access,,
-D042,D,Hospital attendants,estimate,7.69,4.12,,,,X738 X1187,unreviewed,S18,,,,individual boundaries and access,,
-D043,D,Isolation wards and sanitary rooms,estimate,7.69,6,,,,X738 X1191,unreviewed,S18,,,,individual boundaries and access,,
-D044,D,Second-class dining saloon forward,plan envelope,3.11,28,X381 X834 X835,,,,unreviewed,S18,,,,individual boundaries and access,,
-D045,D,Second-class dining saloon · port,plan envelope,6.8,11,X384 X834 X836,,,,unreviewed,S18,,,,individual boundaries and access,,
-D046,D,Second-class dining saloon · starboard,plan envelope,6.8,11,X385 X835 X837,,,,unreviewed,S18,,,,individual boundaries and access,,
+D041,D,Second-class service lobby,plan envelope,3.09,8.76,X381 X388,,,X1190,unreviewed,S18,,,,individual boundaries and access,,
+D042,D,Hospital attendants,estimate,7.69,4.12,,,,X740 X1190,unreviewed,S18,,,,individual boundaries and access,,
+D043,D,Isolation wards and sanitary rooms,estimate,7.69,6,,,,X740 X1194,unreviewed,S18,,,,individual boundaries and access,,
+D044,D,Second-class dining saloon forward,plan envelope,3.11,28,X381 X836 X837,,,,unreviewed,S18,,,,individual boundaries and access,,
+D045,D,Second-class dining saloon · port,plan envelope,6.8,11,X384 X836 X838,,,,unreviewed,S18,,,,individual boundaries and access,,
+D046,D,Second-class dining saloon · starboard,plan envelope,6.8,11,X385 X837 X839,,,,unreviewed,S18,,,,individual boundaries and access,,
 D047,D,Second-class lift and stair landing,plan envelope,6.8,6,X070 X071 X073 X383 X384 X385,,X139 X140,,unreviewed,S18,,,,individual boundaries and access,,
-D048,D,Second-class dining saloon aft,plan envelope,11.43,28,X382 X383 X836 X837,,,,unreviewed,S18,,,,individual boundaries and access,,
-D049,D,Longitudinal alley · port,plan envelope,22.93,1.3,,,,X739 X741 X1075,unreviewed,S18,,,,individual boundaries and access,,
-D050,D,Longitudinal alley · starboard,plan envelope,22.93,1.3,,,,X740 X742 X1076,unreviewed,S18,,,,individual boundaries and access,,
-D051,D,Second-class after cabins · port,estimate,22.93,7.55,,,,X120 X739,unreviewed,S18,,,,individual boundaries and access,,
-D052,D,Second-class after cabins · starboard,estimate,22.93,7.55,,,,X121 X740,unreviewed,S18,,,,individual boundaries and access,,
-D053,D,After second-class staircase and landing,plan envelope,8.97,10.3,X076 X077 X079 X382,,,X1075 X1076,unreviewed,S18,,,,individual boundaries and access,,
-D054,D,"Hatch trunks, baths and lavatories",estimate,13.96,10.3,,,,X122 X123 X741 X742,unreviewed,S18,,,,individual boundaries and access,,
-D055,D,Third-class after cabins · port,estimate,10.36,9.6,,,,X1007,unreviewed,S18,,,,individual boundaries and access,,
-D056,D,Third-class after cabins · starboard,estimate,10.36,9.6,,,,X1008,unreviewed,S18,,,,individual boundaries and access,,
-D057,D,Third-class after stair hall,plan envelope,10.36,8.8,X005 X006 X007 X008 X020 X021 X022 X023,,,X1007 X1008 X1185,unreviewed,S18,,,,individual boundaries and access,,
-D058,D,Third-class after lavatories,estimate,7.68,28,,,,X201 X202 X1009 X1185,unreviewed,S18,,,,individual boundaries and access,,
-D059,D,Afterpeak stores,plan envelope,5,28,,,,X1009,unreviewed,S18,,,,individual boundaries and access,,
+D048,D,Second-class dining saloon aft,plan envelope,11.43,28,X382 X383 X838 X839,,,,unreviewed,S18,,,,individual boundaries and access,,
+D049,D,Longitudinal alley · port,plan envelope,22.93,1.3,,,,X741 X743 X1077,unreviewed,S18,,,,individual boundaries and access,,
+D050,D,Longitudinal alley · starboard,plan envelope,22.93,1.3,,,,X742 X744 X1078,unreviewed,S18,,,,individual boundaries and access,,
+D051,D,Second-class after cabins · port,estimate,22.93,7.55,,,,X120 X741,unreviewed,S18,,,,individual boundaries and access,,
+D052,D,Second-class after cabins · starboard,estimate,22.93,7.55,,,,X121 X742,unreviewed,S18,,,,individual boundaries and access,,
+D053,D,After second-class staircase and landing,plan envelope,8.97,10.3,X076 X077 X079 X382,,,X1077 X1078,unreviewed,S18,,,,individual boundaries and access,,
+D054,D,"Hatch trunks, baths and lavatories",estimate,13.96,10.3,,,,X122 X123 X743 X744,unreviewed,S18,,,,individual boundaries and access,,
+D055,D,Third-class after cabins · port,estimate,10.36,9.6,,,,X1009,unreviewed,S18,,,,individual boundaries and access,,
+D056,D,Third-class after cabins · starboard,estimate,10.36,9.6,,,,X1010,unreviewed,S18,,,,individual boundaries and access,,
+D057,D,Third-class after stair hall,plan envelope,10.36,8.8,X005 X006 X007 X008 X020 X021 X022 X023,,,X1009 X1010 X1188,unreviewed,S18,,,,individual boundaries and access,,
+D058,D,Third-class after lavatories,estimate,7.68,28,,,,X201 X202 X1011 X1188,unreviewed,S18,,,,individual boundaries and access,,
+D059,D,Afterpeak stores,plan envelope,5,28,,,,X1011,unreviewed,S18,,,,individual boundaries and access,,
 D060,D,Second-class pantry,estimate,4.6,8.76,X388 X396,,,,unreviewed,S18,,,,individual boundaries and access,,
-D061,D,First-class dining saloon aft · port,plan envelope,8.686,10.95,X386 X838,,,X1000,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
-D062,D,First-class dining saloon aft · starboard,plan envelope,8.686,10.95,X387 X839,,,X1001,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D061,D,First-class dining saloon aft · port,plan envelope,8.686,10.95,X386 X840,,,X1002,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
+D062,D,First-class dining saloon aft · starboard,plan envelope,8.686,10.95,X387 X841,,,X1003,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
 D063,D,No. 3 uptake and fans,plan envelope,16.25,6.1,,,,,uptake boundary,SB76 S25,,6.10 m assumed breadth,,fan partitions and aft continuation,2026-12-15,
-D064,D,First-class pantry and serving room · starboard,estimate,7.564,5.35,X387 X841,,,,unreviewed,S18,,,,individual boundaries and access,,
+D064,D,First-class pantry and serving room · starboard,estimate,7.564,5.35,X387 X843,,,,unreviewed,S18,,,,individual boundaries and access,,
 E001,E,Forepeak stores,plan envelope,13.3708,28,,,,X206 X207,unreviewed,S18,,,,individual boundaries and access,,
-E002,E,Trimmers’ watch 1,estimate,4.572,28,,,,X1010,unreviewed,S18,,,,individual boundaries and access,,
-E003,E,Trimmers’ watch 2,estimate,4.572,28,,,,X117 X1010,unreviewed,S18,,,,individual boundaries and access,,
+E002,E,Trimmers’ watch 1,estimate,4.572,28,,,,X1012,unreviewed,S18,,,,individual boundaries and access,,
+E003,E,Trimmers’ watch 2,estimate,4.572,28,,,,X117 X1012,unreviewed,S18,,,,individual boundaries and access,,
 E004,E,Trimmers’ watch 3,estimate,4.572,28,,,,X236 X237 X249 X250,unreviewed,S18,,,,individual boundaries and access,,
-E005,E,Seamen’s quarters,estimate,13.9132,11,,,,X318 X743,unreviewed,S18,,,,individual boundaries and access,,
-E006,E,Firemen’s stair and hatch trunk,plan envelope,13.9132,6,,,,X118 X743 X744,unreviewed,S18,,,,individual boundaries and access,,
-E007,E,Crew washrooms and lavatories,estimate,13.9132,11,X009 X010 X011 X012,,,X744,unreviewed,S18,,,,individual boundaries and access,,
-E008,E,Third-class forward lavatories · port,estimate,7.96,14,X016 X017,,,X119 X745,unreviewed,S18,,,,individual boundaries and access,,
-E009,E,Third-class forward lavatories · starboard,estimate,7.96,14,,,,X119 X746,unreviewed,S18,,,,individual boundaries and access,,
-E010,E,Forward cross passage and gangways,plan envelope,2.74,28,X014 X015 X018 X019,,,X745 X746 X910 X944 X1077 X1138 X1146,unreviewed,S18,,,,individual boundaries and access,,
-E011,E,Working passage 15.7,plan envelope,106.8,2.5908,X108 X109 X110 X778 X780 X781 X782,,,X160 X189 X190 X191 X295 X298 X301 X304 X307 X310 X315 X319 X320 X321 X747 X748 X749 X750 X751 X752 X753 X754 X755 X756 X757 X758 X1031 X1033 X1052 X1081 X1105 X1119 X1138 X1139,unreviewed,S18,,,,individual boundaries and access,,
-E012,E,Working passage 122.5,plan envelope,2.5908,5.3508,,,,X759 X1132 X1136 X1139 X1156 X1174,unreviewed,S18,,,,individual boundaries and access,,
-E013,E,Working passage 125.09,plan envelope,21.7092,2.5908,,,,X760 X761 X762 X1047 X1097 X1136 X1137,unreviewed,S18,,,,individual boundaries and access,,
-E014,E,Working passage 146.8,plan envelope,2.5908,5.3508,,,,X763 X1133 X1137 X1140 X1157 X1175,unreviewed,S18,,,,individual boundaries and access,,
-E015,E,Working passage 149.39,plan envelope,12.5592,2.5908,,,,X167 X196 X322 X764 X765 X766 X1055 X1140 X1141,unreviewed,S18,,,,individual boundaries and access,,
-E016,E,Starboard passenger alley 15.7,plan envelope,40.2,1.9154,,,,X177 X767 X768 X769 X1032 X1082 X1146,unreviewed,S18,,,,individual boundaries and access,,
-E017,E,Starboard passenger alley 55.9,plan envelope,66.6,1.34,X779,,,X770 X771 X772 X1034 X1053 X1054 X1106 X1120 X1142 X1160,unreviewed,S18,,,,individual boundaries and access,,
-E018,E,Starboard passenger alley 122.5,plan envelope,1.34,2.8,,,,X773 X1154 X1158 X1160 X1161,unreviewed,S18,,,,individual boundaries and access,,
-E019,E,Starboard passenger alley 123.84,plan envelope,22.96,1.34,,,,X774 X775 X1048 X1098 X1161 X1162 X1176,unreviewed,S18,,,,individual boundaries and access,,
-E020,E,Starboard passenger alley 146.8,plan envelope,1.34,2.8,,,,X776 X1155 X1159 X1162 X1163,unreviewed,S18,,,,individual boundaries and access,,
-E021,E,Starboard passenger alley 148.14,plan envelope,13.81,1.34,,,,X284 X777 X1056 X1163 X1164 X1177,unreviewed,S18,,,,individual boundaries and access,,
-E022,E,Petty officers,estimate,10.3,6.9246,,,,X747,unreviewed,S18,,,,individual boundaries and access,,
-E023,E,Deck crew and mess,estimate,10,6.9246,,X904,,X748,unreviewed,S18,,,,individual boundaries and access,,
-E024,E,Kitchen staff,estimate,10,6.9246,,,,X749,unreviewed,S18,,,,individual boundaries and access,,
-E025,E,First-class stewards,estimate,10,6.9246,,,,X750,unreviewed,S18,,,,individual boundaries and access,,
-E026,E,Bath and linen stewards,estimate,8,6.9246,,,,X751,unreviewed,S18,,,,individual boundaries and access,,
-E027,E,Stewardesses,estimate,11,6.9246,,,,X752,unreviewed,S18,,,,individual boundaries and access,,
-E028,E,First saloon waiters,estimate,11,6.9246,,,,X753,unreviewed,S18,,,,individual boundaries and access,,
-E029,E,Second saloon waiters,estimate,9,6.9246,,X905,,X754,unreviewed,S18,,,,individual boundaries and access,,
-E030,E,Third saloon waiters,estimate,9,6.9246,,,,X755,unreviewed,S18,,,,individual boundaries and access,,
-E031,E,Restaurant staff,estimate,8,6.9246,,,,X756,unreviewed,S18,,,,individual boundaries and access,,
-E032,E,Cooks and bakers,estimate,8,6.9246,,,,X757,unreviewed,S18,,,,individual boundaries and access,,
-E033,E,Storekeepers,estimate,2.5,6.9246,,,,X758,unreviewed,S18,,,,individual boundaries and access,,
-E034,E,Storekeepers,estimate,2.5908,4.1646,,,,X759,unreviewed,S18,,,,individual boundaries and access,,
-E035,E,Storekeepers,estimate,3.9092,4.1646,,,,X760,unreviewed,S18,,,,individual boundaries and access,,
-E036,E,Engine staff mess,estimate,11,4.1646,,X906,,X761,unreviewed,S18,,,,individual boundaries and access,,
-E037,E,Engineers’ mess,estimate,6.8,4.1646,,,,X762,unreviewed,S18,,,,individual boundaries and access,,
-E038,E,Engineers’ mess,estimate,2.5908,4.1646,,,,X763,unreviewed,S18,,,,individual boundaries and access,,
-E039,E,Engineers’ mess,estimate,1.6092,6.9246,,,,X764,unreviewed,S18,,,,individual boundaries and access,,
-E040,E,Medical staff and facilities,estimate,6,6.9246,,,,X765,unreviewed,S18,,,,individual boundaries and access,,
-E041,E,Potato store,estimate,4.95,6.9246,,,,X766,unreviewed,S18,,,,individual boundaries and access,,
-E042,E,Third-class permanent rooms,estimate,9.3,7.6,,,,X767,unreviewed,S18,,,,individual boundaries and access,,
-E043,E,Alternate first and second-class cabins,estimate,23,7.6,,,,X768,unreviewed,S18,,,,individual boundaries and access,,
-E044,E,First-class cabins,estimate,7.9,7.6,,,,X769,unreviewed,S18,,,,individual boundaries and access,,
-E045,E,First-class cabins,estimate,23.1,6.48,,X937,,X770,unreviewed,S18,,,,individual boundaries and access,,
-E046,E,Second-class forward cabins,estimate,40,6.48,,X938,,X771,unreviewed,S18,,,,individual boundaries and access,,
-E047,E,Second-class engine-side cabins,estimate,3.5,6.48,,,,X772,unreviewed,S18,,,,individual boundaries and access,,
-E048,E,Second-class engine-side cabins,estimate,1.34,5.02,,,,X773,unreviewed,S18,,,,individual boundaries and access,,
-E049,E,Second-class engine-side cabins,estimate,17.16,5.02,,,,X774,unreviewed,S18,,,,individual boundaries and access,,
-E050,E,Second-class turbine-side cabins,estimate,5.8,5.02,,,,X775,unreviewed,S18,,,,individual boundaries and access,,
-E051,E,Second-class turbine-side cabins,estimate,1.34,5.02,,,,X776,unreviewed,S18,,,,individual boundaries and access,,
-E052,E,Second-class turbine-side cabins,estimate,13.81,6.48,,,,X777,unreviewed,S18,,,,individual boundaries and access,,
-E053,E,"Forward service, linen and casing",plan envelope,32.3,8.9692,,,,X212 X216 X289 X1031 X1032 X1077 X1078,unreviewed,S18,,,,individual boundaries and access,,
-E054,E,Forward Grand Staircase and lifts,plan envelope,7.9,8.9692,X049 X050 X051,,X126 X130 X134,X1078 X1081 X1082,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-E055,E,Forward Grand Staircase and lifts,plan envelope,3.85,10.6646,X049 X107 X114 X778 X779,,,X178 X1058 X1119 X1120,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-E056,E,Baths and second uptake,plan envelope,28.25,10.6646,,,,X220 X224 X1033 X1034 X1058 X1059,unreviewed,S18,,,,individual boundaries and access,,
-E057,E,Dining stair landing,plan envelope,13,10.6646,X084 X085 X086 X087 X109 X110 X780 X781,,,X228 X1054 X1059 X1060,unreviewed,S18,,,,individual boundaries and access,,
-E058,E,Third uptake and service,plan envelope,13.9,10.6646,,,,X232 X1052 X1053 X1060 X1061,unreviewed,S18,,,,individual boundaries and access,,
-E059,E,Stewards’ stair foot,plan envelope,2.46,10.6646,X088 X108 X782,,,X1061 X1062 X1142,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
-E060,E,Reciprocating engine access,plan envelope,5.14,10.6646,,,,X161 X1011 X1062 X1063 X1105 X1106,unreviewed,S18,,,,individual boundaries and access,,
-E061,E,Reciprocating engine access,plan envelope,1.34,10.6646,,,,X1011 X1063 X1064 X1156 X1158,unreviewed,S18,,,,individual boundaries and access,,
-E062,E,Reciprocating engine access,plan envelope,1.2508,12.1246,,,,X1012 X1057 X1064 X1154 X1174 X1176,unreviewed,S18,,,,individual boundaries and access,,
-E063,E,Reciprocating engine access,plan envelope,15.9092,14.8846,,,,X182 X192 X281 X1012 X1047 X1048 X1057 X1132,unreviewed,S18,,,,individual boundaries and access,,
-E064,E,Turbine access and sanitary rooms,plan envelope,5.8,14.8846,,,,X163 X164 X1013 X1065 X1097 X1098 X1133 X1155,unreviewed,S18,,,,individual boundaries and access,,
-E065,E,Turbine access and sanitary rooms,plan envelope,1.34,10.6646,,,,X1013 X1065 X1066 X1157 X1159,unreviewed,S18,,,,individual boundaries and access,,
-E066,E,Turbine access and sanitary rooms,plan envelope,1.2508,10.6646,,,,X1014 X1066 X1067 X1175 X1177,unreviewed,S18,,,,individual boundaries and access,,
-E067,E,Turbine access and sanitary rooms,plan envelope,12.5592,10.6646,X072 X073 X075,,X138 X139,X168 X1014 X1055 X1056 X1067 X1068,unreviewed,S18,,,,individual boundaries and access,,
-E068,E,"After cross passage, lift and class division",plan envelope,3.15,28,X111 X115,X881 X915,,X1068 X1131 X1141 X1147 X1152 X1164 X1165,unreviewed,S18,,,,individual boundaries and access,,
-E069,E,Third-class after cabins · port,estimate,33.86,7.3,,X882,,X120 X783,unreviewed,S18,,,,individual boundaries and access,,
-E070,E,Working passage aft,plan envelope,33.86,1.84,,,,X172 X175 X314 X316 X317 X783 X1030 X1152 X1153,unreviewed,S18,,,,individual boundaries and access,,
-E071,E,Port stair approach,plan envelope,33.86,1.91,X112 X786,,,X1015 X1030 X1147 X1178,unreviewed,S18,,,,individual boundaries and access,,
-E072,E,Starboard stair approach,plan envelope,17.58,3.23,X116 X787,,,X173 X1038 X1131,unreviewed,S18,,,,individual boundaries and access,,
-E073,E,Starboard passenger alley aft,plan envelope,17.58,1.34,,,,X121 X784 X1038 X1165,unreviewed,S18,,,,individual boundaries and access,,
-E074,E,Third-class after cabins · starboard,estimate,17.58,6.48,,X916,,X784,unreviewed,S18,,,,individual boundaries and access,,
-E075,E,Third-class after cabins · starboard,estimate,16.28,11.05,,,,X785,unreviewed,S18,,,,individual boundaries and access,,
-E076,E,"Linen, sanitary rooms and hatch trunk",estimate,13.9,5.9,,,,X1015,unreviewed,S18,,,,individual boundaries and access,,
-E077,E,After second-class stair lobby,plan envelope,5,5.9,X078 X081 X112 X116 X786 X787,,,,unreviewed,S18,,,,individual boundaries and access,,
-E078,E,"Hatch trunks, ladders and stores",plan envelope,14.96,5.9,X078 X079,,,X122 X123 X785,unreviewed,S18,,,,individual boundaries and access,,
-E079,E,Third-class stern accommodation · port,estimate,4.75,7.3,,,,X788,unreviewed,S18,,,,individual boundaries and access,,
-E080,E,Working passage end,plan envelope,4.75,1.84,,,,X788 X1107 X1153,unreviewed,S18,,,,individual boundaries and access,,
-E081,E,After landing approach,plan envelope,4.75,1.14,X113 X791,,,X1107 X1178,unreviewed,S18,,,,individual boundaries and access,,
-E082,E,Third-class stern accommodation · port,estimate,5.61,10.28,,,,X789,unreviewed,S18,,,,individual boundaries and access,,
-E083,E,Third-class stern accommodation · starboard,estimate,10.36,10.28,,,,X790,unreviewed,S18,,,,individual boundaries and access,,
-E084,E,After third-class landing,plan envelope,10.36,7.44,X020 X021 X022 X023 X024 X025 X113 X791,,,X789 X790 X1016,unreviewed,S18,,,,individual boundaries and access,,
-E085,E,After lavatories,estimate,6.68,28,,,,X1016,unreviewed,S18,,,,individual boundaries and access,,
+E005,E,Seamen’s quarters,estimate,13.9132,11,,,,X318 X745,unreviewed,S18,,,,individual boundaries and access,,
+E006,E,Firemen’s stair and hatch trunk,plan envelope,13.9132,6,,,,X118 X745 X746,unreviewed,S18,,,,individual boundaries and access,,
+E007,E,Crew washrooms and lavatories,estimate,13.9132,11,X009 X010 X011 X012,,,X746,unreviewed,S18,,,,individual boundaries and access,,
+E008,E,Third-class forward lavatories · port,estimate,7.96,14,X016 X017,,,X119 X747,unreviewed,S18,,,,individual boundaries and access,,
+E009,E,Third-class forward lavatories · starboard,estimate,7.96,14,,,,X119 X748,unreviewed,S18,,,,individual boundaries and access,,
+E010,E,Forward cross passage and gangways,plan envelope,2.74,28,X014 X015 X018 X019,,,X747 X748 X912 X946 X1079 X1141 X1149,unreviewed,S18,,,,individual boundaries and access,,
+E011,E,Working passage 15.7,plan envelope,106.8,2.5908,X108 X109 X110 X780 X782 X783 X784,,,X160 X189 X190 X191 X295 X298 X301 X304 X307 X310 X315 X319 X320 X321 X749 X750 X751 X752 X753 X754 X755 X756 X757 X758 X759 X760 X1033 X1035 X1054 X1083 X1108 X1122 X1141 X1142,unreviewed,S18,,,,individual boundaries and access,,
+E012,E,Working passage 122.5,plan envelope,2.5908,5.3508,,,,X761 X1135 X1139 X1142 X1159 X1177,unreviewed,S18,,,,individual boundaries and access,,
+E013,E,Working passage 125.09,plan envelope,21.7092,2.5908,,,,X762 X763 X764 X1049 X1100 X1139 X1140,unreviewed,S18,,,,individual boundaries and access,,
+E014,E,Working passage 146.8,plan envelope,2.5908,5.3508,,,,X765 X1136 X1140 X1143 X1160 X1178,unreviewed,S18,,,,individual boundaries and access,,
+E015,E,Working passage 149.39,plan envelope,12.5592,2.5908,,,,X167 X196 X322 X766 X767 X768 X1057 X1143 X1144,unreviewed,S18,,,,individual boundaries and access,,
+E016,E,Starboard passenger alley 15.7,plan envelope,40.2,1.9154,,,,X177 X769 X770 X771 X1034 X1084 X1149,unreviewed,S18,,,,individual boundaries and access,,
+E017,E,Starboard passenger alley 55.9,plan envelope,66.6,1.34,X781,,,X772 X773 X774 X1036 X1055 X1056 X1109 X1123 X1145 X1163,unreviewed,S18,,,,individual boundaries and access,,
+E018,E,Starboard passenger alley 122.5,plan envelope,1.34,2.8,,,,X775 X1157 X1161 X1163 X1164,unreviewed,S18,,,,individual boundaries and access,,
+E019,E,Starboard passenger alley 123.84,plan envelope,22.96,1.34,,,,X776 X777 X1050 X1101 X1164 X1165 X1179,unreviewed,S18,,,,individual boundaries and access,,
+E020,E,Starboard passenger alley 146.8,plan envelope,1.34,2.8,,,,X778 X1158 X1162 X1165 X1166,unreviewed,S18,,,,individual boundaries and access,,
+E021,E,Starboard passenger alley 148.14,plan envelope,13.81,1.34,,,,X284 X779 X1058 X1166 X1167 X1180,unreviewed,S18,,,,individual boundaries and access,,
+E022,E,Petty officers,estimate,10.3,6.9246,,,,X749,unreviewed,S18,,,,individual boundaries and access,,
+E023,E,Deck crew and mess,estimate,10,6.9246,,X906,,X750,unreviewed,S18,,,,individual boundaries and access,,
+E024,E,Kitchen staff,estimate,10,6.9246,,,,X751,unreviewed,S18,,,,individual boundaries and access,,
+E025,E,First-class stewards,estimate,10,6.9246,,,,X752,unreviewed,S18,,,,individual boundaries and access,,
+E026,E,Bath and linen stewards,estimate,8,6.9246,,,,X753,unreviewed,S18,,,,individual boundaries and access,,
+E027,E,Stewardesses,estimate,11,6.9246,,,,X754,unreviewed,S18,,,,individual boundaries and access,,
+E028,E,First saloon waiters,estimate,11,6.9246,,,,X755,unreviewed,S18,,,,individual boundaries and access,,
+E029,E,Second saloon waiters,estimate,9,6.9246,,X907,,X756,unreviewed,S18,,,,individual boundaries and access,,
+E030,E,Third saloon waiters,estimate,9,6.9246,,,,X757,unreviewed,S18,,,,individual boundaries and access,,
+E031,E,Restaurant staff,estimate,8,6.9246,,,,X758,unreviewed,S18,,,,individual boundaries and access,,
+E032,E,Cooks and bakers,estimate,8,6.9246,,,,X759,unreviewed,S18,,,,individual boundaries and access,,
+E033,E,Storekeepers,estimate,2.5,6.9246,,,,X760,unreviewed,S18,,,,individual boundaries and access,,
+E034,E,Storekeepers,estimate,2.5908,4.1646,,,,X761,unreviewed,S18,,,,individual boundaries and access,,
+E035,E,Storekeepers,estimate,3.9092,4.1646,,,,X762,unreviewed,S18,,,,individual boundaries and access,,
+E036,E,Engine staff mess,estimate,11,4.1646,,X908,,X763,unreviewed,S18,,,,individual boundaries and access,,
+E037,E,Engineers’ mess,estimate,6.8,4.1646,,,,X764,unreviewed,S18,,,,individual boundaries and access,,
+E038,E,Engineers’ mess,estimate,2.5908,4.1646,,,,X765,unreviewed,S18,,,,individual boundaries and access,,
+E039,E,Engineers’ mess,estimate,1.6092,6.9246,,,,X766,unreviewed,S18,,,,individual boundaries and access,,
+E040,E,Medical staff and facilities,estimate,6,6.9246,,,,X767,unreviewed,S18,,,,individual boundaries and access,,
+E041,E,Potato store,estimate,4.95,6.9246,,,,X768,unreviewed,S18,,,,individual boundaries and access,,
+E042,E,Third-class permanent rooms,estimate,9.3,7.6,,,,X769,unreviewed,S18,,,,individual boundaries and access,,
+E043,E,Alternate first and second-class cabins,estimate,23,7.6,,,,X770,unreviewed,S18,,,,individual boundaries and access,,
+E044,E,First-class cabins,estimate,7.9,7.6,,,,X771,unreviewed,S18,,,,individual boundaries and access,,
+E045,E,First-class cabins,estimate,23.1,6.48,,X939,,X772,unreviewed,S18,,,,individual boundaries and access,,
+E046,E,Second-class forward cabins,estimate,40,6.48,,X940,,X773,unreviewed,S18,,,,individual boundaries and access,,
+E047,E,Second-class engine-side cabins,estimate,3.5,6.48,,,,X774,unreviewed,S18,,,,individual boundaries and access,,
+E048,E,Second-class engine-side cabins,estimate,1.34,5.02,,,,X775,unreviewed,S18,,,,individual boundaries and access,,
+E049,E,Second-class engine-side cabins,estimate,17.16,5.02,,,,X776,unreviewed,S18,,,,individual boundaries and access,,
+E050,E,Second-class turbine-side cabins,estimate,5.8,5.02,,,,X777,unreviewed,S18,,,,individual boundaries and access,,
+E051,E,Second-class turbine-side cabins,estimate,1.34,5.02,,,,X778,unreviewed,S18,,,,individual boundaries and access,,
+E052,E,Second-class turbine-side cabins,estimate,13.81,6.48,,,,X779,unreviewed,S18,,,,individual boundaries and access,,
+E053,E,"Forward service, linen and casing",plan envelope,32.3,8.9692,,,,X212 X216 X289 X1033 X1034 X1079 X1080,unreviewed,S18,,,,individual boundaries and access,,
+E054,E,Forward Grand Staircase and lifts,plan envelope,7.9,8.9692,X049 X050 X051,,X126 X130 X134,X1080 X1083 X1084,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+E055,E,Forward Grand Staircase and lifts,plan envelope,3.85,10.6646,X049 X107 X114 X780 X781,,,X178 X1060 X1122 X1123,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+E056,E,Baths and second uptake,plan envelope,28.25,10.6646,,,,X220 X224 X1035 X1036 X1060 X1061,unreviewed,S18,,,,individual boundaries and access,,
+E057,E,Dining stair landing,plan envelope,13,10.6646,X084 X085 X086 X087 X109 X110 X782 X783,,,X228 X1056 X1061 X1062,unreviewed,S18,,,,individual boundaries and access,,
+E058,E,Third uptake and service,plan envelope,13.9,10.6646,,,,X232 X1054 X1055 X1062 X1063,unreviewed,S18,,,,individual boundaries and access,,
+E059,E,Stewards’ stair foot,plan envelope,2.46,10.6646,X088 X108 X784,,,X1063 X1064 X1145,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
+E060,E,Reciprocating engine access,plan envelope,5.14,10.6646,,,,X161 X1013 X1064 X1065 X1108 X1109,unreviewed,S18,,,,individual boundaries and access,,
+E061,E,Reciprocating engine access,plan envelope,1.34,10.6646,,,,X1013 X1065 X1066 X1159 X1161,unreviewed,S18,,,,individual boundaries and access,,
+E062,E,Reciprocating engine access,plan envelope,1.2508,12.1246,,,,X1014 X1059 X1066 X1157 X1177 X1179,unreviewed,S18,,,,individual boundaries and access,,
+E063,E,Reciprocating engine access,plan envelope,15.9092,14.8846,,,,X182 X192 X281 X1014 X1049 X1050 X1059 X1135,unreviewed,S18,,,,individual boundaries and access,,
+E064,E,Turbine access and sanitary rooms,plan envelope,5.8,14.8846,,,,X163 X164 X1015 X1067 X1100 X1101 X1136 X1158,unreviewed,S18,,,,individual boundaries and access,,
+E065,E,Turbine access and sanitary rooms,plan envelope,1.34,10.6646,,,,X1015 X1067 X1068 X1160 X1162,unreviewed,S18,,,,individual boundaries and access,,
+E066,E,Turbine access and sanitary rooms,plan envelope,1.2508,10.6646,,,,X1016 X1068 X1069 X1178 X1180,unreviewed,S18,,,,individual boundaries and access,,
+E067,E,Turbine access and sanitary rooms,plan envelope,12.5592,10.6646,X072 X073 X075,,X138 X139,X168 X1016 X1057 X1058 X1069 X1070,unreviewed,S18,,,,individual boundaries and access,,
+E068,E,"After cross passage, lift and class division",plan envelope,3.15,28,X111 X115,X883 X917,,X1070 X1134 X1144 X1150 X1155 X1167 X1168,unreviewed,S18,,,,individual boundaries and access,,
+E069,E,Third-class after cabins · port,estimate,33.86,7.3,,X884,,X120 X785,unreviewed,S18,,,,individual boundaries and access,,
+E070,E,Working passage aft,plan envelope,33.86,1.84,,,,X172 X175 X314 X316 X317 X785 X1032 X1155 X1156,unreviewed,S18,,,,individual boundaries and access,,
+E071,E,Port stair approach,plan envelope,33.86,1.91,X112 X788,,,X1017 X1032 X1150 X1181,unreviewed,S18,,,,individual boundaries and access,,
+E072,E,Starboard stair approach,plan envelope,17.58,3.23,X116 X789,,,X173 X1040 X1134,unreviewed,S18,,,,individual boundaries and access,,
+E073,E,Starboard passenger alley aft,plan envelope,17.58,1.34,,,,X121 X786 X1040 X1168,unreviewed,S18,,,,individual boundaries and access,,
+E074,E,Third-class after cabins · starboard,estimate,17.58,6.48,,X918,,X786,unreviewed,S18,,,,individual boundaries and access,,
+E075,E,Third-class after cabins · starboard,estimate,16.28,11.05,,,,X787,unreviewed,S18,,,,individual boundaries and access,,
+E076,E,"Linen, sanitary rooms and hatch trunk",estimate,13.9,5.9,,,,X1017,unreviewed,S18,,,,individual boundaries and access,,
+E077,E,After second-class stair lobby,plan envelope,5,5.9,X078 X081 X112 X116 X788 X789,,,,unreviewed,S18,,,,individual boundaries and access,,
+E078,E,"Hatch trunks, ladders and stores",plan envelope,14.96,5.9,X078 X079,,,X122 X123 X787,unreviewed,S18,,,,individual boundaries and access,,
+E079,E,Third-class stern accommodation · port,estimate,4.75,7.3,,,,X790,unreviewed,S18,,,,individual boundaries and access,,
+E080,E,Working passage end,plan envelope,4.75,1.84,,,,X790 X1110 X1156,unreviewed,S18,,,,individual boundaries and access,,
+E081,E,After landing approach,plan envelope,4.75,1.14,X113 X793,,,X1110 X1181,unreviewed,S18,,,,individual boundaries and access,,
+E082,E,Third-class stern accommodation · port,estimate,5.61,10.28,,,,X791,unreviewed,S18,,,,individual boundaries and access,,
+E083,E,Third-class stern accommodation · starboard,estimate,10.36,10.28,,,,X792,unreviewed,S18,,,,individual boundaries and access,,
+E084,E,After third-class landing,plan envelope,10.36,7.44,X020 X021 X022 X023 X024 X025 X113 X793,,,X791 X792 X1018,unreviewed,S18,,,,individual boundaries and access,,
+E085,E,After lavatories,estimate,6.68,28,,,,X1018,unreviewed,S18,,,,individual boundaries and access,,
 E086,E,Afterpeak stores,plan envelope,5,28,,,,X202 X203,unreviewed,S18,,,,individual boundaries and access,,
 F001,F,Forepeak stores,plan envelope,13.3708,28,,,,X207 X208,unreviewed,S18,,,,individual boundaries and access,,
 F002,F,Firemen’s third watch,estimate,13.716,28,,,,X117 X237 X238 X250 X251,unreviewed,S18,,,,individual boundaries and access,,
-F003,F,Longitudinal alley · port,plan envelope,15.5432,1.3,,,,X285 X318 X792 X1050,unreviewed,S18,,,,individual boundaries and access,,
-F004,F,Longitudinal alley · starboard,plan envelope,15.5432,1.3,,,,X793 X1051,unreviewed,S18,,,,individual boundaries and access,,
-F005,F,Forward third-class cabins · port,estimate,15.5432,9.05,,,,X792,unreviewed,S18,,,,individual boundaries and access,,
-F006,F,Forward third-class cabins · starboard,estimate,15.5432,9.05,X011 X012 X013,,,X793,unreviewed,S18,,,,individual boundaries and access,,
-F007,F,Longitudinal alley · port,plan envelope,15.55,1.3,,,,X794 X1017 X1072 X1095,unreviewed,S18,,,,individual boundaries and access,,
-F008,F,Longitudinal alley · starboard,plan envelope,15.55,1.3,,,,X180 X795 X1073 X1096,unreviewed,S18,,,,individual boundaries and access,,
-F009,F,Third-class open and closed berths · port,estimate,15.55,9.05,X016 X017,X883 X884 X885,,X143 X145 X794,unreviewed,S18,,,,individual boundaries and access,,
-F010,F,Third-class open and closed berths · starboard,estimate,15.55,9.05,,X917 X918 X919,,X795,unreviewed,S18,,,,individual boundaries and access,,
-F011,F,Longitudinal alley · port,plan envelope,16.4556,1.3,,,,X212 X213 X796,unreviewed,S18,,,,individual boundaries and access,,
-F012,F,Longitudinal alley · starboard,plan envelope,16.4556,1.3,,,,X289 X797,unreviewed,S18,,,,individual boundaries and access,,
-F013,F,Third-class permanent rooms · port,estimate,16.4556,9.05,,X886 X887 X888 X889 X890,,X147 X796,unreviewed,S18,,,,individual boundaries and access,,
-F014,F,Third-class permanent rooms · starboard,estimate,16.4556,9.05,,X920 X921 X922 X923 X924,,X797,unreviewed,S18,,,,individual boundaries and access,,
-F015,F,Hatches and third-class stair landing,plan envelope,21.4132,7.3,,,,X118 X119 X1050 X1051 X1095 X1096,unreviewed,S18,,,,individual boundaries and access,,
+F003,F,Longitudinal alley · port,plan envelope,15.5432,1.3,,,,X285 X318 X794 X1052,unreviewed,S18,,,,individual boundaries and access,,
+F004,F,Longitudinal alley · starboard,plan envelope,15.5432,1.3,,,,X795 X1053,unreviewed,S18,,,,individual boundaries and access,,
+F005,F,Forward third-class cabins · port,estimate,15.5432,9.05,,,,X794,unreviewed,S18,,,,individual boundaries and access,,
+F006,F,Forward third-class cabins · starboard,estimate,15.5432,9.05,X011 X012 X013,,,X795,unreviewed,S18,,,,individual boundaries and access,,
+F007,F,Longitudinal alley · port,plan envelope,15.55,1.3,,,,X796 X1019 X1074 X1098,unreviewed,S18,,,,individual boundaries and access,,
+F008,F,Longitudinal alley · starboard,plan envelope,15.55,1.3,,,,X180 X797 X1075 X1099,unreviewed,S18,,,,individual boundaries and access,,
+F009,F,Third-class open and closed berths · port,estimate,15.55,9.05,X016 X017,X885 X886 X887,,X143 X145 X796,unreviewed,S18,,,,individual boundaries and access,,
+F010,F,Third-class open and closed berths · starboard,estimate,15.55,9.05,,X919 X920 X921,,X797,unreviewed,S18,,,,individual boundaries and access,,
+F011,F,Longitudinal alley · port,plan envelope,16.4556,1.3,,,,X212 X213 X798,unreviewed,S18,,,,individual boundaries and access,,
+F012,F,Longitudinal alley · starboard,plan envelope,16.4556,1.3,,,,X289 X799,unreviewed,S18,,,,individual boundaries and access,,
+F013,F,Third-class permanent rooms · port,estimate,16.4556,9.05,,X888 X889 X890 X891 X892,,X147 X798,unreviewed,S18,,,,individual boundaries and access,,
+F014,F,Third-class permanent rooms · starboard,estimate,16.4556,9.05,,X922 X923 X924 X925 X926,,X799,unreviewed,S18,,,,individual boundaries and access,,
+F015,F,Hatches and third-class stair landing,plan envelope,21.4132,7.3,,,,X118 X119 X1052 X1053 X1098 X1099,unreviewed,S18,,,,individual boundaries and access,,
 F016,F,Squash court upper airspace,plan envelope,9.144,6.096,,,,,unreviewed,S18,,,,individual boundaries and access,,
-F017,F,Racquets gallery · port,plan envelope,9.144,0.602,,,,X1017 X1072,unreviewed,S18,,,,individual boundaries and access,,
-F018,F,Racquets gallery · starboard,plan envelope,9.144,0.602,,,,X179 X1073,unreviewed,S18,,,,individual boundaries and access,,
+F017,F,Racquets gallery · port,plan envelope,9.144,0.602,,,,X1019 X1074,unreviewed,S18,,,,individual boundaries and access,,
+F018,F,Racquets gallery · starboard,plan envelope,9.144,0.602,,,,X179 X1075,unreviewed,S18,,,,individual boundaries and access,,
 F019,F,No. 6 boiler casing,plan envelope,16.9916,7.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-F020,F,Main linen room,estimate,17.3736,8,,X891 X892,,X191,unreviewed,S18,,,,individual boundaries and access,,
+F020,F,Main linen room,estimate,17.3736,8,,X893 X894,,X191,unreviewed,S18,,,,individual boundaries and access,,
 F021,F,Linen service and mending,estimate,17.3736,2,,,,X147 X149 X191 X216 X217,unreviewed,S18,,,,individual boundaries and access,,
 F022,F,No. 5 boiler casing,plan envelope,17.3736,8,,,,X216 X217,unreviewed,S18,,,,individual boundaries and access,,
-F023,F,Swimming bath passage,plan envelope,17.3736,3,,,,X150 X177 X798 X800 X1018 X1074,unreviewed,S18,,,,individual boundaries and access,,
-F024,F,Swimming bath changing cubicles,estimate,4.3644,7,,,,X1018,unreviewed,S18,,,,individual boundaries and access,,
-F025,F,Swimming bath · basin,plan envelope,9.144,4.2672,,,,X799,unreviewed,S18,,,,individual boundaries and access,,
-F026,F,Poolside walk,plan envelope,9.144,1,,,,X799 X1074,unreviewed,S18,,,,individual boundaries and access,,
-F027,F,Outboard bath surround,plan envelope,9.144,1.7328,,,,X329 X1188,unreviewed,S18,,,,individual boundaries and access,,
-F028,F,Bath entrance and showers,plan envelope,3.8652,7,,X925,,X800 X1188,unreviewed,S18,,,,individual boundaries and access,,
-F029,F,Stewards’ accommodation,estimate,17.3736,7,,X893 X894 X895,,X1019,unreviewed,S18,,,,individual boundaries and access,,
-F030,F,Electrical stores and bake service,estimate,17.3736,3,,,,X149 X152 X220 X221 X319 X1019,unreviewed,S18,,,,individual boundaries and access,,
+F023,F,Swimming bath passage,plan envelope,17.3736,3,,,,X150 X177 X800 X802 X1020 X1076,unreviewed,S18,,,,individual boundaries and access,,
+F024,F,Swimming bath changing cubicles,estimate,4.3644,7,,,,X1020,unreviewed,S18,,,,individual boundaries and access,,
+F025,F,Swimming bath · basin,plan envelope,9.144,4.2672,,,,X801,unreviewed,S18,,,,individual boundaries and access,,
+F026,F,Poolside walk,plan envelope,9.144,1,,,,X801 X1076,unreviewed,S18,,,,individual boundaries and access,,
+F027,F,Outboard bath surround,plan envelope,9.144,1.7328,,,,X329 X1191,unreviewed,S18,,,,individual boundaries and access,,
+F028,F,Bath entrance and showers,plan envelope,3.8652,7,,X927,,X802 X1191,unreviewed,S18,,,,individual boundaries and access,,
+F029,F,Stewards’ accommodation,estimate,17.3736,7,,X895 X896 X897,,X1021,unreviewed,S18,,,,individual boundaries and access,,
+F030,F,Electrical stores and bake service,estimate,17.3736,3,,,,X149 X152 X220 X221 X319 X1021,unreviewed,S18,,,,individual boundaries and access,,
 F031,F,No. 4 casing,plan envelope,17.3736,8,,,,X220 X221,unreviewed,S18,,,,individual boundaries and access,,
-F032,F,Bath suite access,plan envelope,17.3736,2,,,,X150 X178 X798 X801 X802 X803 X804 X805 X806,unreviewed,S18,,,,individual boundaries and access,,
-F033,F,"Bath stair, attendant and lobby",plan envelope,2.9908,8,,X926,,X801,unreviewed,S18,,,,individual boundaries and access,,
-F034,F,Turkish bath changing rooms,plan envelope,3,8,,,,X802,unreviewed,S18,,,,individual boundaries and access,,
-F035,F,Turkish cooling room,plan envelope,5,8,,X927,,X803,unreviewed,S18,,,,individual boundaries and access,,
-F036,F,Massage and shampoo room,plan envelope,2,8,,,,X804,unreviewed,S18,,,,individual boundaries and access,,
-F037,F,Warm room,plan envelope,2,8,,X928,,X805,unreviewed,S18,,,,individual boundaries and access,,
-F038,F,Hot room and steam bath,plan envelope,2.3828,8,,,,X806,unreviewed,S18,,,,individual boundaries and access,,
-F039,F,Dining forward service and fans · port,plan envelope,5.8772,10.62,,X896,,X152 X224 X225 X807,unreviewed,S18,,,,individual boundaries and access,,
-F040,F,Dining forward service and fans · starboard,plan envelope,5.8772,10.62,,X929,,X808,unreviewed,S18,,,,individual boundaries and access,,
-F041,F,Uptake and dining access 73.3828,plan envelope,5.8772,6.76,,,,X807 X808 X1087,unreviewed,S18,,,,individual boundaries and access,,
-F042,F,Third-class forward dining saloon · port,plan envelope,15.24,10.62,,X897 X898 X899,,X154 X809,unreviewed,S18,,,,individual boundaries and access,,
-F043,F,Third-class forward dining saloon · starboard,plan envelope,15.24,10.62,,X930 X931 X932,,X155 X810,unreviewed,S18,,,,individual boundaries and access,,
-F044,F,Uptake and dining access 79.26,plan envelope,15.24,6.76,X086 X087,,,X320 X809 X810 X1087 X1088,unreviewed,S18,,,,individual boundaries and access,,
-F045,F,Third-class after dining saloon · port,plan envelope,15.24,10.62,,X900 X901 X902,,X157 X228 X229 X811,unreviewed,S18,,,,individual boundaries and access,,
-F046,F,Third-class after dining saloon · starboard,plan envelope,15.24,10.62,,X933 X934 X935,,X158 X812 X1020 X1021,unreviewed,S18,,,,individual boundaries and access,,
-F047,F,Uptake and dining access 94.5,plan envelope,15.24,6.76,X084 X085,,,X321 X811 X812 X1088,unreviewed,S18,,,,individual boundaries and access,,
-F048,F,Third-class stewards,estimate,10.2772,8,,X903,,X190,unreviewed,S18,,,,individual boundaries and access,,
+F032,F,Bath suite access,plan envelope,17.3736,2,,,,X150 X178 X800 X803 X804 X805 X806 X807 X808,unreviewed,S18,,,,individual boundaries and access,,
+F033,F,"Bath stair, attendant and lobby",plan envelope,2.9908,8,,X928,,X803,unreviewed,S18,,,,individual boundaries and access,,
+F034,F,Turkish bath changing rooms,plan envelope,3,8,,,,X804,unreviewed,S18,,,,individual boundaries and access,,
+F035,F,Turkish cooling room,plan envelope,5,8,,X929,,X805,unreviewed,S18,,,,individual boundaries and access,,
+F036,F,Massage and shampoo room,plan envelope,2,8,,,,X806,unreviewed,S18,,,,individual boundaries and access,,
+F037,F,Warm room,plan envelope,2,8,,X930,,X807,unreviewed,S18,,,,individual boundaries and access,,
+F038,F,Hot room and steam bath,plan envelope,2.3828,8,,,,X808,unreviewed,S18,,,,individual boundaries and access,,
+F039,F,Dining forward service and fans · port,plan envelope,5.8772,10.62,,X898,,X152 X224 X225 X809,unreviewed,S18,,,,individual boundaries and access,,
+F040,F,Dining forward service and fans · starboard,plan envelope,5.8772,10.62,,X931,,X810,unreviewed,S18,,,,individual boundaries and access,,
+F041,F,Uptake and dining access 73.3828,plan envelope,5.8772,6.76,,,,X809 X810 X1090,unreviewed,S18,,,,individual boundaries and access,,
+F042,F,Third-class forward dining saloon · port,plan envelope,15.24,10.62,,X899 X900 X901,,X154 X811,unreviewed,S18,,,,individual boundaries and access,,
+F043,F,Third-class forward dining saloon · starboard,plan envelope,15.24,10.62,,X932 X933 X934,,X155 X812,unreviewed,S18,,,,individual boundaries and access,,
+F044,F,Uptake and dining access 79.26,plan envelope,15.24,6.76,X086 X087,,,X320 X811 X812 X1090 X1091,unreviewed,S18,,,,individual boundaries and access,,
+F045,F,Third-class after dining saloon · port,plan envelope,15.24,10.62,,X902 X903 X904,,X157 X228 X229 X813,unreviewed,S18,,,,individual boundaries and access,,
+F046,F,Third-class after dining saloon · starboard,plan envelope,15.24,10.62,,X935 X936 X937,,X158 X814 X1022 X1023,unreviewed,S18,,,,individual boundaries and access,,
+F047,F,Uptake and dining access 94.5,plan envelope,15.24,6.76,X084 X085,,,X321 X813 X814 X1091,unreviewed,S18,,,,individual boundaries and access,,
+F048,F,Third-class stewards,estimate,10.2772,8,,X905,,X190,unreviewed,S18,,,,individual boundaries and access,,
 F049,F,Galley bakery,estimate,10.2772,3,,,,X190 X232 X233,unreviewed,S18,,,,individual boundaries and access,,
 F050,F,No. 1 casing,plan envelope,10.2772,6,,,,,unreviewed,S18,,,,individual boundaries and access,,
-F051,F,Third-class pantry,estimate,10.2772,3,,,,X1020,unreviewed,S18,,,,individual boundaries and access,,
-F052,F,Third-class galley,estimate,10.2772,8,,X936,,X1021,unreviewed,S18,,,,individual boundaries and access,,
+F051,F,Third-class pantry,estimate,10.2772,3,,,,X1022,unreviewed,S18,,,,individual boundaries and access,,
+F052,F,Third-class galley,estimate,10.2772,8,,X938,,X1023,unreviewed,S18,,,,individual boundaries and access,,
 F053,F,Engineering officers,estimate,21.0312,8,,,,X192 X193,unreviewed,S18,,,,individual boundaries and access,,
 F054,F,Reciprocating engine casing,plan envelope,21.0312,12,,,,X192 X193,unreviewed,S18,,,,individual boundaries and access,,
 F055,F,Assistant engineers,estimate,21.0312,8,,,,X281 X282,unreviewed,S18,,,,individual boundaries and access,,
 F056,F,Second-class port cabins,estimate,17.3736,8,,,,X196 X197 X322,unreviewed,S18,,,,individual boundaries and access,,
 F057,F,Turbine casing,plan envelope,17.3736,12,,,,X166 X196 X197,unreviewed,S18,,,,individual boundaries and access,,
 F058,F,Second-class starboard cabins,estimate,17.3736,8,,,,X284,unreviewed,S18,,,,individual boundaries and access,,
-F059,F,Longitudinal alley · port,plan envelope,19.2024,1.3,,,,X813 X1036,unreviewed,S18,,,,individual boundaries and access,,
-F060,F,Longitudinal alley · starboard,plan envelope,19.2024,1.3,,,,X814 X1037,unreviewed,S18,,,,individual boundaries and access,,
-F061,F,Second-class forward rooms · port,estimate,19.2024,9.75,,,,X120 X166 X171 X813,unreviewed,S18,,,,individual boundaries and access,,
-F062,F,Second-class forward rooms · starboard,estimate,19.2024,9.75,,,,X121 X814,unreviewed,S18,,,,individual boundaries and access,,
-F063,F,Landing and sanitary spaces 158.4,plan envelope,19.2024,5.9,X074 X075,,X138,X292 X1036 X1037,unreviewed,S18,,,,individual boundaries and access,,
-F064,F,Longitudinal alley · port,plan envelope,16.4592,1.3,,,,X815 X1043,unreviewed,S18,,,,individual boundaries and access,,
-F065,F,Longitudinal alley · starboard,plan envelope,16.4592,1.3,,,,X816 X1044,unreviewed,S18,,,,individual boundaries and access,,
-F066,F,Second-class after rooms · port,estimate,16.4592,9.75,,,,X171 X815,unreviewed,S18,,,,individual boundaries and access,,
-F067,F,Second-class after rooms · starboard,estimate,16.4592,9.75,,,,X816,unreviewed,S18,,,,individual boundaries and access,,
-F068,F,Landing and sanitary spaces 177.6,plan envelope,16.4592,5.9,X080 X081 X083,,,X122 X1043 X1044,unreviewed,S18,,,,individual boundaries and access,,
-F069,F,Longitudinal alley · port,plan envelope,17.3736,1.3,,,,X817 X1039,unreviewed,S18,,,,individual boundaries and access,,
-F070,F,Longitudinal alley · starboard,plan envelope,17.3736,1.3,,,,X818 X1040,unreviewed,S18,,,,individual boundaries and access,,
-F071,F,Third-class stern rooms · port,estimate,17.3736,9.75,,,,X817,unreviewed,S18,,,,individual boundaries and access,,
-F072,F,Third-class stern rooms · starboard,estimate,17.3736,9.75,,,,X818,unreviewed,S18,,,,individual boundaries and access,,
-F073,F,Landing and sanitary spaces 194.1,plan envelope,17.3736,5.9,X024 X025 X026 X027,,,X123 X1039 X1040,unreviewed,S18,,,,individual boundaries and access,,
+F059,F,Longitudinal alley · port,plan envelope,19.2024,1.3,,,,X815 X1038,unreviewed,S18,,,,individual boundaries and access,,
+F060,F,Longitudinal alley · starboard,plan envelope,19.2024,1.3,,,,X816 X1039,unreviewed,S18,,,,individual boundaries and access,,
+F061,F,Second-class forward rooms · port,estimate,19.2024,9.75,,,,X120 X166 X171 X815,unreviewed,S18,,,,individual boundaries and access,,
+F062,F,Second-class forward rooms · starboard,estimate,19.2024,9.75,,,,X121 X816,unreviewed,S18,,,,individual boundaries and access,,
+F063,F,Landing and sanitary spaces 158.4,plan envelope,19.2024,5.9,X074 X075,,X138,X292 X1038 X1039,unreviewed,S18,,,,individual boundaries and access,,
+F064,F,Longitudinal alley · port,plan envelope,16.4592,1.3,,,,X817 X1045,unreviewed,S18,,,,individual boundaries and access,,
+F065,F,Longitudinal alley · starboard,plan envelope,16.4592,1.3,,,,X818 X1046,unreviewed,S18,,,,individual boundaries and access,,
+F066,F,Second-class after rooms · port,estimate,16.4592,9.75,,,,X171 X817,unreviewed,S18,,,,individual boundaries and access,,
+F067,F,Second-class after rooms · starboard,estimate,16.4592,9.75,,,,X818,unreviewed,S18,,,,individual boundaries and access,,
+F068,F,Landing and sanitary spaces 177.6,plan envelope,16.4592,5.9,X080 X081 X083,,,X122 X1045 X1046,unreviewed,S18,,,,individual boundaries and access,,
+F069,F,Longitudinal alley · port,plan envelope,17.3736,1.3,,,,X819 X1041,unreviewed,S18,,,,individual boundaries and access,,
+F070,F,Longitudinal alley · starboard,plan envelope,17.3736,1.3,,,,X820 X1042,unreviewed,S18,,,,individual boundaries and access,,
+F071,F,Third-class stern rooms · port,estimate,17.3736,9.75,,,,X819,unreviewed,S18,,,,individual boundaries and access,,
+F072,F,Third-class stern rooms · starboard,estimate,17.3736,9.75,,,,X820,unreviewed,S18,,,,individual boundaries and access,,
+F073,F,Landing and sanitary spaces 194.1,plan envelope,17.3736,5.9,X024 X025 X026 X027,,,X123 X1041 X1042,unreviewed,S18,,,,individual boundaries and access,,
 F074,F,Afterpeak stores,plan envelope,7.5428,28,,,,X203 X204,unreviewed,S18,,,,individual boundaries and access,,
 G001,G,Forepeak store and chain space,plan envelope,12.3708,28,,,,X208 X209,unreviewed,S18,,,,individual boundaries and access,,
 G002,G,Leading firemen and greasers · port,estimate,13.716,14,,,,X117 X238 X239,unreviewed,S18,,,,individual boundaries and access,,
@@ -488,23 +488,23 @@ G003,G,Leading firemen and greasers · starboard,estimate,13.716,14,,,,X117 X251
 G004,G,Third-class enclosed cabins,estimate,15.5448,11,,,,X285,unreviewed,S18,,,,individual boundaries and access,,
 G005,G,No. 2 hatch trunk,plan envelope,15.5448,6,,,,X118,unreviewed,S18,,,,individual boundaries and access,,
 G006,G,Third-class open berths,estimate,15.5448,11,X013,,,,unreviewed,S18,,,,individual boundaries and access,,
-G007,G,First-class baggage,plan envelope,5.8684,11,,,,X1022,unreviewed,S18,,,,individual boundaries and access,,
-G008,G,Bunker hatch and mail trunk,plan envelope,5.8684,6,,,,X119 X291 X819,unreviewed,S18,,,,individual boundaries and access,,
-G009,G,Second-class baggage,plan envelope,5.8684,11,,,,X181 X819,unreviewed,S18,,,,individual boundaries and access,,
-G010,G,Squash racquets court,plan envelope,9.144,6.096,,,,X820 X1023 X1189,unreviewed,S18,,,,individual boundaries and access,,
-G011,G,Third-class rooms by court,estimate,9.6764,10.952,,,,X1022 X1189,unreviewed,S18,,,,individual boundaries and access,,
-G012,G,Court aft landing,plan envelope,0.5324,6.096,,,,X1023,unreviewed,S18,,,,individual boundaries and access,,
-G013,G,Mail and racquets passage,plan envelope,9.6764,1.602,,,,X179 X180 X820 X1024,unreviewed,S18,,,,individual boundaries and access,,
-G014,G,Mail sorting desks,estimate,9.6764,1.55,,,,X1024 X1025,unreviewed,S18,,,,individual boundaries and access,,
-G015,G,Sea post office,estimate,9.6764,7.8,,,,X1025,unreviewed,S18,,,,individual boundaries and access,,
+G007,G,First-class baggage,plan envelope,5.8684,11,,,,X1024,unreviewed,S18,,,,individual boundaries and access,,
+G008,G,Bunker hatch and mail trunk,plan envelope,5.8684,6,,,,X119 X291 X821,unreviewed,S18,,,,individual boundaries and access,,
+G009,G,Second-class baggage,plan envelope,5.8684,11,,,,X181 X821,unreviewed,S18,,,,individual boundaries and access,,
+G010,G,Squash racquets court,plan envelope,9.144,6.096,,,,X822 X1025 X1192,unreviewed,S18,,,,individual boundaries and access,,
+G011,G,Third-class rooms by court,estimate,9.6764,10.952,,,,X1024 X1192,unreviewed,S18,,,,individual boundaries and access,,
+G012,G,Court aft landing,plan envelope,0.5324,6.096,,,,X1025,unreviewed,S18,,,,individual boundaries and access,,
+G013,G,Mail and racquets passage,plan envelope,9.6764,1.602,,,,X179 X180 X822 X1026,unreviewed,S18,,,,individual boundaries and access,,
+G014,G,Mail sorting desks,estimate,9.6764,1.55,,,,X1026 X1027,unreviewed,S18,,,,individual boundaries and access,,
+G015,G,Sea post office,estimate,9.6764,7.8,,,,X1027,unreviewed,S18,,,,individual boundaries and access,,
 G016,G,Port wing bunker 6,plan envelope,16.4592,9,,,,X264,unreviewed,S18,,,,individual boundaries and access,,
 G017,G,Boiler casing 6,plan envelope,16.4592,10,,,,X213 X214,unreviewed,S18,,,,individual boundaries and access,,
 G018,G,Starboard wing bunker 6,plan envelope,16.4592,9,,,,X265,unreviewed,S18,,,,individual boundaries and access,,
 G019,G,Port wing bunker 5,plan envelope,17.3736,9,,,,X267,unreviewed,S18,,,,individual boundaries and access,,
 G020,G,Boiler casing 5,plan envelope,17.3736,10,,,,X217 X218,unreviewed,S18,,,,individual boundaries and access,,
 G021,G,Swimming bath tank below F,plan envelope,9.144,4.2672,,,,,unreviewed,S18,,,,individual boundaries and access,,
-G022,G,No. 5 inboard bunker,plan envelope,17.3736,3,,,,X268 X327 X1026,unreviewed,S18,,,,individual boundaries and access,,
-G023,G,No. 5 forward coal pocket,plan envelope,4.3644,6,,,,X1026,unreviewed,S18,,,,individual boundaries and access,,
+G022,G,No. 5 inboard bunker,plan envelope,17.3736,3,,,,X268 X327 X1028,unreviewed,S18,,,,individual boundaries and access,,
+G023,G,No. 5 forward coal pocket,plan envelope,4.3644,6,,,,X1028,unreviewed,S18,,,,individual boundaries and access,,
 G024,G,No. 5 after coal pocket,plan envelope,3.8652,6,,,,X328,unreviewed,S18,,,,individual boundaries and access,,
 G025,G,Pool tank inspection clearance,estimate,9.144,1.7328,,,,X329,unreviewed,S18,,,,individual boundaries and access,,
 G026,G,Port wing bunker 4,plan envelope,17.3736,9,,,,X270,unreviewed,S18,,,,individual boundaries and access,,
@@ -519,36 +519,36 @@ G034,G,Starboard wing bunker 2,plan envelope,18.288,9,,,,X277,unreviewed,S18,,,,
 G035,G,Port wing bunker 1,plan envelope,10.9728,9,,,,X279,unreviewed,S18,,,,individual boundaries and access,,
 G036,G,Boiler casing 1,plan envelope,10.9728,10,,,,X233 X234,unreviewed,S18,,,,individual boundaries and access,,
 G037,G,Starboard wing bunker 1,plan envelope,10.9728,9,,,,X280,unreviewed,S18,,,,individual boundaries and access,,
-G038,G,Engineers’ stores,plan envelope,21.0312,6,,,,X1027,unreviewed,S18,,,,individual boundaries and access,,
-G039,G,Engineering passage,estimate,21.0312,2,,,,X193 X194 X1027,unreviewed,S18,,,,individual boundaries and access,,
+G038,G,Engineers’ stores,plan envelope,21.0312,6,,,,X1029,unreviewed,S18,,,,individual boundaries and access,,
+G039,G,Engineering passage,estimate,21.0312,2,,,,X193 X194 X1029,unreviewed,S18,,,,individual boundaries and access,,
 G040,G,Engine-room opening,plan envelope,21.0312,12,,,,X193 X194,unreviewed,S18,,,,individual boundaries and access,,
 G041,G,Engineers’ workshop,estimate,21.0312,8,,,,X282,unreviewed,S18,,,,individual boundaries and access,,
-G042,G,Flour and dry stores,plan envelope,17.3736,5,,,,X1028,unreviewed,S18,,,,individual boundaries and access,,
-G043,G,Ship’s chandlery,plan envelope,17.3736,3,,,,X197 X198 X1028,unreviewed,S18,,,,individual boundaries and access,,
+G042,G,Flour and dry stores,plan envelope,17.3736,5,,,,X1030,unreviewed,S18,,,,individual boundaries and access,,
+G043,G,Ship’s chandlery,plan envelope,17.3736,3,,,,X197 X198 X1030,unreviewed,S18,,,,individual boundaries and access,,
 G044,G,Turbine opening,plan envelope,17.3736,12,,,,X197 X198,unreviewed,S18,,,,individual boundaries and access,,
 G045,G,Stewards’ and electrical stores,plan envelope,17.3736,8,,,,X283,unreviewed,S18,,,,individual boundaries and access,,
-G046,G,Potatoes,plan envelope,4.578,13,,,,X821,unreviewed,S18,,,,individual boundaries and access,,
-G047,G,Stores alley 158.4,plan envelope,4.578,2,,,,X292 X821 X822 X1143,unreviewed,S18,,,,individual boundaries and access,,
-G048,G,Fresh water service,plan envelope,4.578,13,,,,X822,unreviewed,S18,,,,individual boundaries and access,,
-G049,G,Vegetables,plan envelope,5,13,,,,X823,unreviewed,S18,,,,individual boundaries and access,,
-G050,G,Stores alley 163,plan envelope,5,2,,,,X293 X323 X823 X824 X1143 X1144,unreviewed,S18,,,,individual boundaries and access,,
-G051,G,Fish and poultry,plan envelope,5,13,,,,X824,unreviewed,S18,,,,individual boundaries and access,,
-G052,G,Butter and milk,plan envelope,4,13,,,,X326 X825,unreviewed,S18,,,,individual boundaries and access,,
-G053,G,Stores alley 168,plan envelope,4,2,,,,X825 X826 X1144 X1145,unreviewed,S18,,,,individual boundaries and access,,
-G054,G,Meat and game,plan envelope,4,13,,,,X200 X826,unreviewed,S18,,,,individual boundaries and access,,
-G055,G,Ice and ice cream,plan envelope,5.6244,13,,,,X120 X827,unreviewed,S18,,,,individual boundaries and access,,
-G056,G,Stores alley 172,plan envelope,5.6244,2,,,,X827 X828 X1145,unreviewed,S18,,,,individual boundaries and access,,
-G057,G,Bacon and eggs,plan envelope,5.6244,13,,,,X121 X828,unreviewed,S18,,,,individual boundaries and access,,
-G058,G,Longitudinal alley · port,plan envelope,16.4592,1.3,,,,X829 X1045,unreviewed,S18,,,,individual boundaries and access,,
-G059,G,Longitudinal alley · starboard,plan envelope,16.4592,1.3,,,,X830 X1046,unreviewed,S18,,,,individual boundaries and access,,
-G060,G,Forward third-class rooms · port,estimate,16.4592,9.75,,,,X829,unreviewed,S18,,,,individual boundaries and access,,
-G061,G,Forward third-class rooms · starboard,estimate,16.4592,9.75,,,,X830,unreviewed,S18,,,,individual boundaries and access,,
-G062,G,Forward landing and hatch access,plan envelope,16.4592,5.9,X082 X083,,,X122 X1045 X1046,unreviewed,S18,,,,individual boundaries and access,,
-G063,G,Longitudinal alley · port,plan envelope,17.3736,1.3,,,,X831 X1041,unreviewed,S18,,,,individual boundaries and access,,
-G064,G,Longitudinal alley · starboard,plan envelope,17.3736,1.3,,,,X832 X1042,unreviewed,S18,,,,individual boundaries and access,,
-G065,G,After third-class rooms · port,estimate,17.3736,9.75,,,,X831,unreviewed,S18,,,,individual boundaries and access,,
-G066,G,After third-class rooms · starboard,estimate,17.3736,9.75,,,,X832,unreviewed,S18,,,,individual boundaries and access,,
-G067,G,After landing and hatch access,plan envelope,17.3736,5.9,X026 X027,,,X123 X1041 X1042,unreviewed,S18,,,,individual boundaries and access,,
+G046,G,Potatoes,plan envelope,4.578,13,,,,X823,unreviewed,S18,,,,individual boundaries and access,,
+G047,G,Stores alley 158.4,plan envelope,4.578,2,,,,X292 X823 X824 X1146,unreviewed,S18,,,,individual boundaries and access,,
+G048,G,Fresh water service,plan envelope,4.578,13,,,,X824,unreviewed,S18,,,,individual boundaries and access,,
+G049,G,Vegetables,plan envelope,5,13,,,,X825,unreviewed,S18,,,,individual boundaries and access,,
+G050,G,Stores alley 163,plan envelope,5,2,,,,X293 X323 X825 X826 X1146 X1147,unreviewed,S18,,,,individual boundaries and access,,
+G051,G,Fish and poultry,plan envelope,5,13,,,,X826,unreviewed,S18,,,,individual boundaries and access,,
+G052,G,Butter and milk,plan envelope,4,13,,,,X326 X827,unreviewed,S18,,,,individual boundaries and access,,
+G053,G,Stores alley 168,plan envelope,4,2,,,,X827 X828 X1147 X1148,unreviewed,S18,,,,individual boundaries and access,,
+G054,G,Meat and game,plan envelope,4,13,,,,X200 X828,unreviewed,S18,,,,individual boundaries and access,,
+G055,G,Ice and ice cream,plan envelope,5.6244,13,,,,X120 X829,unreviewed,S18,,,,individual boundaries and access,,
+G056,G,Stores alley 172,plan envelope,5.6244,2,,,,X829 X830 X1148,unreviewed,S18,,,,individual boundaries and access,,
+G057,G,Bacon and eggs,plan envelope,5.6244,13,,,,X121 X830,unreviewed,S18,,,,individual boundaries and access,,
+G058,G,Longitudinal alley · port,plan envelope,16.4592,1.3,,,,X831 X1047,unreviewed,S18,,,,individual boundaries and access,,
+G059,G,Longitudinal alley · starboard,plan envelope,16.4592,1.3,,,,X832 X1048,unreviewed,S18,,,,individual boundaries and access,,
+G060,G,Forward third-class rooms · port,estimate,16.4592,9.75,,,,X831,unreviewed,S18,,,,individual boundaries and access,,
+G061,G,Forward third-class rooms · starboard,estimate,16.4592,9.75,,,,X832,unreviewed,S18,,,,individual boundaries and access,,
+G062,G,Forward landing and hatch access,plan envelope,16.4592,5.9,X082 X083,,,X122 X1047 X1048,unreviewed,S18,,,,individual boundaries and access,,
+G063,G,Longitudinal alley · port,plan envelope,17.3736,1.3,,,,X833 X1043,unreviewed,S18,,,,individual boundaries and access,,
+G064,G,Longitudinal alley · starboard,plan envelope,17.3736,1.3,,,,X834 X1044,unreviewed,S18,,,,individual boundaries and access,,
+G065,G,After third-class rooms · port,estimate,17.3736,9.75,,,,X833,unreviewed,S18,,,,individual boundaries and access,,
+G066,G,After third-class rooms · starboard,estimate,17.3736,9.75,,,,X834,unreviewed,S18,,,,individual boundaries and access,,
+G067,G,After landing and hatch access,plan envelope,17.3736,5.9,X026 X027,,,X123 X1043 X1044,unreviewed,S18,,,,individual boundaries and access,,
 G068,G,Afterpeak stores,plan envelope,6.5428,28,,,,X204 X288,unreviewed,S18,,,,individual boundaries and access,,
 Hold001,Hold,Forepeak trimming tank,plan envelope,8.3708,28,,,,X211,unreviewed,S18,,,,individual boundaries and access,,
 Hold002,Hold,No. 1 cargo hold,plan envelope,13.716,28,,,,X188 X330,unreviewed,S18,,,,individual boundaries and access,,
@@ -566,7 +566,7 @@ Hold013,Hold,Transverse bunker 2,plan envelope,2.7432,28,,,,X153 X275 X308,unrev
 Hold014,Hold,Boiler room 2 and stokehold,plan envelope,15.5448,28,,,,X153 X231 X306 X307 X308,unreviewed,S18,,,,individual boundaries and access,,
 Hold015,Hold,Transverse bunker 1,plan envelope,2.7432,28,,,,X156 X278 X311,unreviewed,S18,,,,individual boundaries and access,,
 Hold016,Hold,Boiler room 1 and stokehold,plan envelope,8.2296,28,,,,X156 X159 X235 X309 X310 X311,unreviewed,S18,,,,individual boundaries and access,,
-Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X162 X1200,,,X159 X195 X312,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
+Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X162 X1203,,,X159 X195 X312,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold018,Hold,Turbine room and condensers,plan envelope,17.3736,28,X162,,,X165 X199 X313,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold019,Hold,Electrical generating room,plan envelope,19.2024,28,,,,X165 X169 X286 X314 X323 X324,unreviewed,S18,,,,individual boundaries and access,,
 Hold020,Hold,Shaft tunnel · port,plan envelope,33.8328,14,,,,X169 X174 X316 X324,unreviewed,S18,,,,individual boundaries and access,,
@@ -575,8 +575,8 @@ Hold022,Hold,Afterpeak trimming tank,plan envelope,3.5428,28,,,,X287,unreviewed,
 Orlop001,Orlop,Forepeak stores,plan envelope,8.3708,28,,,,X209 X210,unreviewed,S18,,,,individual boundaries and access,,
 Orlop002,Orlop,No. 1 cargo orlop,plan envelope,13.716,28,,,,X117 X187 X239 X240 X252 X253,unreviewed,S18,,,,individual boundaries and access,,
 Orlop003,Orlop,No. 2 cargo tween deck,plan envelope,15.5448,28,,,,X118 X124,unreviewed,S18,,,,individual boundaries and access,,
-Orlop004,Orlop,Baggage hold,plan envelope,15.5448,10,,,,X1029,unreviewed,S18,,,,individual boundaries and access,,
-Orlop005,Orlop,Mail bags and parcels,plan envelope,15.5448,5,,,,X119 X125 X1029,unreviewed,S18,,,,individual boundaries and access,,
+Orlop004,Orlop,Baggage hold,plan envelope,15.5448,10,,,,X1031,unreviewed,S18,,,,individual boundaries and access,,
+Orlop005,Orlop,Mail bags and parcels,plan envelope,15.5448,5,,,,X119 X125 X1031,unreviewed,S18,,,,individual boundaries and access,,
 Orlop006,Orlop,Specie room,plan envelope,15.5448,3,,,,X181 X291,unreviewed,S18,,,,individual boundaries and access,,
 Orlop007,Orlop,Mail sorting and handling,plan envelope,15.5448,10,,,,X181,unreviewed,S18,,,,individual boundaries and access,,
 Orlop008,Orlop,Transverse bunker 6,plan envelope,2.7432,28,,,,X263 X264 X265,unreviewed,S18,,,,individual boundaries and access,,
@@ -603,15 +603,15 @@ Lower001,Lower,Forepeak stores,estimate,8.3708,28,,,,X210 X211,unreviewed,S18,,,
 Lower002,Lower,No. 1 cargo lower,estimate,13.716,28,,,,X187 X188,unreviewed,S18,,,,individual boundaries and access,,
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,estimate,38.1764,1.52,,,,X240 X253 X262 X315,unreviewed,S18,,,,individual boundaries and access,,
 Platform001,Platform,Standard compass platform,plan envelope,1.76,1.8,X092,,,,unreviewed,S18,,,,individual boundaries and access,,
-C076,C,C-74,Exhibit 14b · fit inferred,3.45,5.24,X397 X1192 X1193,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
-C077,C,C-76,Exhibit 14b · fit inferred,3.17,5.24,X398 X1194 X1195 X1196,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
-C078,C,C-78,Exhibit 14b · fit inferred,3.65,5.24,X399 X1196 X1197,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
-C079,C,C-80,Exhibit 14b · fit inferred,3.24,5.24,X400 X536 X537 X1197,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
-C080,C,C-74 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1193,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
-C081,C,C-76 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1195,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
-C082,C,Bath passage,Exhibit 14b · fit inferred,2.47,0.95,X1192 X1194 X1198 X1199,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
-C083,C,Private bath,Exhibit 14b · fit inferred,1.53,2.39,X1198,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
-C084,C,Private WC,Exhibit 14b · fit inferred,0.94,2.39,X1199,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C076,C,C-74,Exhibit 14b · fit inferred,3.45,5.24,X397 X1195 X1196,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C077,C,C-76,Exhibit 14b · fit inferred,3.17,5.24,X398 X1197 X1198 X1199,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C078,C,C-78,Exhibit 14b · fit inferred,3.65,5.24,X399 X1199 X1200,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C079,C,C-80,Exhibit 14b · fit inferred,3.24,5.24,X400 X538 X539 X1200,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C080,C,C-74 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1196,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C081,C,C-76 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1198,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C082,C,Bath passage,Exhibit 14b · fit inferred,2.47,0.95,X1195 X1197 X1201 X1202,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C083,C,Private bath,Exhibit 14b · fit inferred,1.53,2.39,X1201,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C084,C,Private WC,Exhibit 14b · fit inferred,0.94,2.39,X1202,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
 C086,C,Forward transverse passage,14b · arrangement inferred,1.08,25.3,X401 X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C087,C,C-2,14b · arrangement inferred,3.21,3.1625,X404,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C088,C,C-4,14b · arrangement inferred,3.21,3.1625,X403,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -645,7 +645,7 @@ C115,C,C-38,14b · arrangement inferred,2.71,2.26,X466,,,,C accommodation,NARA14
 C116,C,Port branch 36,14b · arrangement inferred,1.04,3.86,X433 X464 X465 X466 X467,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C117,C,C-41,14b · arrangement inferred,2.67,2.0,X411,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C118,C,C-48,14b · arrangement inferred,2.67,3.15,X410,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C119,C,Port wash passage,14b · arrangement inferred,1.1,5.15,X421 X468,,,X1179,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C119,C,Port wash passage,14b · arrangement inferred,1.1,5.15,X421 X468,,,X1182,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C120,C,Port lavatory,14b · arrangement inferred,2.98,2.8,X468,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C121,C,C-52,14b · arrangement inferred,3.464,2.35,X423,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C122,C,C-54,14b · arrangement inferred,3.464,2.35,X424,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -679,10 +679,10 @@ C149,C,C-29,14b · arrangement inferred,2.28,2.93,X457,,,,C accommodation,NARA14
 C150,C,Starboard bath and WC 33,14b · arrangement inferred,2.88,2.93,X461,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C151,C,C-31,14b · arrangement inferred,2.28,3.86,X458,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C152,C,C-33,14b · arrangement inferred,2.23,3.86,X462,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C153,C,Starboard branch 31,14b · arrangement inferred,1.04,5.57,X457 X458 X461 X462 X482 X485,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C153,C,Starboard branch 31,14b · arrangement inferred,1.04,5.57,X457 X458 X461 X462 X482 X487,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C154,C,Starboard store,14b · arrangement inferred,2.67,2.0,X412,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C155,C,C-43,14b · arrangement inferred,2.67,3.15,X413,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C156,C,Starboard wash passage,14b · arrangement inferred,1.1,5.15,X469 X471,,,X1179,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C156,C,Starboard wash passage,14b · arrangement inferred,1.1,5.15,X469 X471,,,X1182,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C157,C,Starboard lavatory,14b · arrangement inferred,2.98,2.8,X469,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C158,C,C-45,14b · arrangement inferred,3.464,2.35,X473,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C159,C,C-47,14b · arrangement inferred,3.464,2.35,X474,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -690,185 +690,188 @@ C160,C,C-49,14b · arrangement inferred,3.464,2.35,X475,,,,C accommodation,NARA1
 C161,C,C-51,14b · arrangement inferred,3.464,2.35,X476,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C162,C,C-53,14b · arrangement inferred,3.464,2.35,X477,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C163,C,Starboard linen,14b · arrangement inferred,2.98,2.35,X472,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C164,C,Starboard purser,14b · arrangement inferred,4.4,2.35,X478 X486,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C165,C,Starboard forward pantry,14b · arrangement inferred,4.4,2.8,X486,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C164,C,Starboard purser,14b · arrangement inferred,4.4,2.35,X478 X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C165,C,Starboard forward pantry,14b · arrangement inferred,4.4,2.8,X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C166,C,First uptake and fans,14b · arrangement inferred,17.32,5.6,,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,
-C167,C,C-40,14b · arrangement inferred,2.46,1.93,X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C168,C,C-42,14b · arrangement inferred,2.46,1.93,X487,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C169,C,C-44,14b · arrangement inferred,2.02,1.93,X490,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C170,C,C-46,14b · arrangement inferred,2.02,1.93,X489,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C171,C,Port single cabin passage,14b · arrangement inferred,1.07,3.86,X434 X487 X488 X489 X490,,,X909,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C172,C,C-37,14b · arrangement inferred,1.9,3.86,X483,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C173,C,C-35,14b · arrangement inferred,3.37,1.93,X484 X491,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C174,C,C-39,14b · arrangement inferred,3.37,1.93,X491,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C175,C,C-62,14b · arrangement inferred,4.91,5.24,X492 X494,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C176,C,C-64,14b · arrangement inferred,8.53,5.24,X492 X495 X514 X515,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C177,C,Port wardrobe 64 fore,14b · arrangement inferred,1.23,1.77,X515,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C178,C,Port wardrobe 64 aft,14b · arrangement inferred,1.23,1.77,X519,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C179,C,Port bath lobby 64,14b · arrangement inferred,2.46,1.08,X514 X518 X522 X523,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C180,C,Port WC 64,14b · arrangement inferred,1.23,2.39,X522,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C181,C,Port bath 64,14b · arrangement inferred,1.23,2.39,X523,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C182,C,C-66,14b · arrangement inferred,3.65,5.24,X496 X518 X519,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C183,C,C-68,14b · arrangement inferred,3.2,5.24,X497 X528 X529,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C184,C,Port wardrobe 68 fore,14b · arrangement inferred,0.9,1.77,X529,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C185,C,Port wardrobe 68 aft,14b · arrangement inferred,1.65,1.77,X533,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C186,C,Port bath lobby 68,14b · arrangement inferred,2.55,1.08,X524 X525 X528 X532,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C187,C,Port WC 68,14b · arrangement inferred,0.9,2.39,X524,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C188,C,Port bath 68,14b · arrangement inferred,1.65,2.39,X525,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C189,C,C-70,14b · arrangement inferred,3.4,5.24,X498 X532 X533,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C190,C,C-72,14b · arrangement inferred,3.61,5.24,X499,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C191,C,Port wardrobe 80 fore,14b · arrangement inferred,1.115,1.77,X537,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C192,C,Port wardrobe 80 aft,14b · arrangement inferred,1.115,1.77,X541,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C193,C,Port bath lobby 80,14b · arrangement inferred,2.23,1.08,X526 X527 X536 X540,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C194,C,Port WC 80,14b · arrangement inferred,1.115,2.39,X526,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C195,C,Port bath 80,14b · arrangement inferred,1.115,2.39,X527,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C196,C,C-82,14b · arrangement inferred,3.66,5.24,X500 X540 X541,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C197,C,C-84,14b · arrangement inferred,3.62,5.24,X501,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C198,C,C-86,14b · arrangement inferred,3.24,5.24,X502,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C199,C,Port WC 86,14b · arrangement inferred,1.385,5.24,X503,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C200,C,Port bath 86,14b · arrangement inferred,1.385,5.24,X504,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C201,C,C-88,14b · arrangement inferred,3.22,5.24,X505,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C202,C,C-90,14b · arrangement inferred,2.22,5.24,X506,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C203,C,Port WC 90,14b · arrangement inferred,1.86,4.72,X544,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C204,C,Port bath 90,14b · arrangement inferred,1.86,4.72,X545,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C205,C,C-92,14b · arrangement inferred,3.48,4.72,X546,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C206,C,C-94,14b · arrangement inferred,3.34,5.24,X507,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C207,C,C-96,14b · arrangement inferred,3.22,5.24,X508,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C208,C,Port WC 96,14b · arrangement inferred,1.37,5.24,X509,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C209,C,Port bath 96,14b · arrangement inferred,1.37,5.24,X510,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C210,C,C-98,14b · arrangement inferred,3.19,5.24,X511,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C211,C,C-100,14b · arrangement inferred,3.23,5.24,X512,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C212,C,C-102,14b · arrangement inferred,5.88,5.24,X513,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C213,C,C-55,14b · arrangement inferred,4.91,5.24,X493 X547,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C214,C,C-57,14b · arrangement inferred,8.53,5.24,X493 X516 X517 X548,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C215,C,Starboard wardrobe 57 fore,14b · arrangement inferred,1.23,1.77,X516,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C216,C,Starboard wardrobe 57 aft,14b · arrangement inferred,1.23,1.77,X520,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C217,C,Starboard bath lobby 57,14b · arrangement inferred,2.46,1.08,X517 X521 X571 X572,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C218,C,Starboard WC 57,14b · arrangement inferred,1.23,2.39,X571,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C219,C,Starboard bath 57,14b · arrangement inferred,1.23,2.39,X572,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C220,C,C-59,14b · arrangement inferred,3.65,5.24,X520 X521 X549,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C221,C,C-61,14b · arrangement inferred,3.2,5.24,X530 X531 X550,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C222,C,Starboard wardrobe 61 fore,14b · arrangement inferred,0.9,1.77,X530,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C223,C,Starboard wardrobe 61 aft,14b · arrangement inferred,1.65,1.77,X534,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C224,C,Starboard bath lobby 61,14b · arrangement inferred,2.55,1.08,X531 X535 X573 X574,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C225,C,Starboard WC 61,14b · arrangement inferred,0.9,2.39,X573,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C226,C,Starboard bath 61,14b · arrangement inferred,1.65,2.39,X574,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C227,C,C-63,14b · arrangement inferred,3.4,5.24,X534 X535 X551,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C228,C,C-65,14b · arrangement inferred,3.61,5.24,X552,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C229,C,C-67,14b · arrangement inferred,3.45,5.24,X553 X579 X580,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C230,C,Starboard wardrobe 67 fore,14b · arrangement inferred,1.53,1.77,X579,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C231,C,Starboard wardrobe 67 aft,14b · arrangement inferred,0.94,1.77,X581,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C232,C,Starboard bath lobby 67,14b · arrangement inferred,2.47,1.08,X575 X576 X580 X582,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C233,C,Starboard WC 67,14b · arrangement inferred,1.53,2.39,X575,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C234,C,Starboard bath 67,14b · arrangement inferred,0.94,2.39,X576,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C235,C,C-69,14b · arrangement inferred,3.17,5.24,X554 X581 X582,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C236,C,C-71,14b · arrangement inferred,3.65,5.24,X555,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C237,C,C-73,14b · arrangement inferred,3.24,5.24,X538 X539 X556,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C238,C,Starboard wardrobe 73 fore,14b · arrangement inferred,1.115,1.77,X538,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C239,C,Starboard wardrobe 73 aft,14b · arrangement inferred,1.115,1.77,X542,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C240,C,Starboard bath lobby 73,14b · arrangement inferred,2.23,1.08,X539 X543 X577 X578,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C241,C,Starboard WC 73,14b · arrangement inferred,1.115,2.39,X577,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C242,C,Starboard bath 73,14b · arrangement inferred,1.115,2.39,X578,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C243,C,C-75,14b · arrangement inferred,3.66,5.24,X542 X543 X557,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C244,C,C-77,14b · arrangement inferred,3.62,5.24,X558,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C245,C,C-79,14b · arrangement inferred,3.24,5.24,X559,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C246,C,Starboard WC 79,14b · arrangement inferred,1.385,5.24,X560,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C247,C,Starboard bath 79,14b · arrangement inferred,1.385,5.24,X561,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C248,C,C-81,14b · arrangement inferred,3.22,5.24,X562,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C249,C,C-83,14b · arrangement inferred,2.22,5.24,X563,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C250,C,Starboard WC 83,14b · arrangement inferred,1.86,4.72,X583,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C251,C,Starboard bath 83,14b · arrangement inferred,1.86,4.72,X584,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C252,C,C-85,14b · arrangement inferred,3.48,4.72,X585,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C253,C,C-87,14b · arrangement inferred,3.34,5.24,X564,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C254,C,C-89,14b · arrangement inferred,3.22,5.24,X565,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C255,C,Starboard WC 89,14b · arrangement inferred,1.37,5.24,X566,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C256,C,Starboard bath 89,14b · arrangement inferred,1.37,5.24,X567,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C257,C,C-91,14b · arrangement inferred,3.19,5.24,X568,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C258,C,C-93,14b · arrangement inferred,3.23,5.24,X569,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C259,C,Starboard surgery,14b · arrangement inferred,5.88,5.24,X570,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C260,C,C-104,14b · arrangement inferred,4.1783,3.98,X586,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C261,C,C-106,14b · arrangement inferred,4.1783,3.98,X587,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C262,C,C-108,14b · arrangement inferred,4.1783,3.98,X588,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C263,C,C-110,14b · arrangement inferred,4.1783,3.98,X589,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C264,C,C-112,14b · arrangement inferred,4.1783,3.98,X590,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C265,C,Port steward station,14b · arrangement inferred,4.1783,3.98,X591,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C266,C,Port bath service,14b · arrangement inferred,4.67,3.05,X618,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C267,C,C-114,14b · arrangement inferred,2.695,3.98,X593 X617,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C268,C,C-116,14b · arrangement inferred,2.695,3.98,X594,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C269,C,Port private bath 114,14b · arrangement inferred,1.95,3.05,X617,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C270,C,C-118,14b · arrangement inferred,3.44,3.05,X620,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C271,C,C-120,14b · arrangement inferred,3.55,3.05,X622 X624,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C272,C,C-122,14b · arrangement inferred,3.55,3.98,X596,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C273,C,Port private bath 120,14b · arrangement inferred,1.6,3.05,X624,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C274,C,C-124,14b · arrangement inferred,1.6,3.98,X597,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C275,C,Port shared washroom,14b · arrangement inferred,5.64,3.3,X626,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C276,C,C-126,14b · arrangement inferred,2.7733,3.73,X599,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C277,C,C-128,14b · arrangement inferred,2.7733,3.73,X600,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C278,C,C-130,14b · arrangement inferred,2.7733,3.73,X601,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C279,C,C-132,14b · arrangement inferred,2.7733,3.73,X602,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C280,C,C-134,14b · arrangement inferred,2.7733,3.73,X603,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C281,C,C-136,14b · arrangement inferred,2.7733,3.73,X604,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C282,C,Port maids and valets station,14b · arrangement inferred,2.36,4.23,X605,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C283,C,C-138,14b · arrangement inferred,3.88,4.23,X606,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C284,C,C-140,14b · arrangement inferred,3.88,4.23,X607,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C285,C,Port barber shop,14b · arrangement inferred,3.88,4.23,X608,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C286,C,C-142,14b · arrangement inferred,3.25,3.85,X609,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C287,C,C-144,14b · arrangement inferred,3.25,3.85,X610,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C288,C,C-146,14b · arrangement inferred,3.25,3.85,X611,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C289,C,C-148,14b · arrangement inferred,3.25,3.85,X612,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C290,C,Port bathroom,14b · arrangement inferred,3.48,3.85,X613,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C291,C,Port sanitary lobby,14b · arrangement inferred,3.48,3.18,X628,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C292,C,Port service closet,14b · arrangement inferred,4.17,3.18,X630,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C293,C,Port restaurant manager,14b · arrangement inferred,2.085,3.85,X615,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C294,C,Port chief steward,14b · arrangement inferred,2.085,3.85,X616,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C295,C,C-95,14b · arrangement inferred,4.1783,3.98,X633,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C296,C,C-97,14b · arrangement inferred,4.1783,3.98,X634,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C297,C,C-99,14b · arrangement inferred,4.1783,3.98,X635,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C298,C,C-101,14b · arrangement inferred,4.1783,3.98,X636,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C299,C,C-103,14b · arrangement inferred,4.1783,3.98,X637,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C300,C,C-105,14b · arrangement inferred,4.1783,3.98,X638,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C301,C,Starboard ladies lavatory,14b · arrangement inferred,4.67,3.05,X619,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C302,C,C-107,14b · arrangement inferred,2.695,3.98,X632 X640,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C303,C,C-109,14b · arrangement inferred,2.695,3.98,X641,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C304,C,Starboard private bath 107,14b · arrangement inferred,1.95,3.05,X632,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C305,C,C-111,14b · arrangement inferred,3.44,3.05,X621,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C306,C,C-113,14b · arrangement inferred,3.55,3.05,X623 X625,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C307,C,C-115,14b · arrangement inferred,3.55,3.98,X643,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C308,C,Starboard private bath 113,14b · arrangement inferred,1.6,3.05,X625,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C309,C,Starboard linen press,14b · arrangement inferred,1.6,3.98,X644,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C310,C,Starboard shared washroom,14b · arrangement inferred,5.64,3.3,X627,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C311,C,Starboard pantry,14b · arrangement inferred,2.7733,3.73,X646,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C312,C,Starboard service,14b · arrangement inferred,2.7733,3.73,X647,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C313,C,C-117,14b · arrangement inferred,2.7733,3.73,X648,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C314,C,C-119,14b · arrangement inferred,2.7733,3.73,X649,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C315,C,C-121,14b · arrangement inferred,2.7733,3.73,X650,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C316,C,Starboard Marconi and postal staff,14b · arrangement inferred,2.7733,3.73,X651,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C317,C,Starboard maids and valets station,14b · arrangement inferred,2.36,4.23,X652,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C318,C,Starboard maids and valets saloon,14b · arrangement inferred,11.64,4.23,X653,,,X183 X184,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C319,C,C-123,14b · arrangement inferred,3.25,3.85,X654,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C320,C,C-125,14b · arrangement inferred,3.25,3.85,X655,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C321,C,C-127,14b · arrangement inferred,3.25,3.85,X656,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C322,C,Starboard steward,14b · arrangement inferred,3.25,3.85,X657,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C323,C,Starboard bathroom,14b · arrangement inferred,3.48,3.85,X658,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C324,C,Starboard sanitary lobby,14b · arrangement inferred,3.48,3.18,X629,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C325,C,Starboard linen locker,14b · arrangement inferred,4.17,3.18,X631,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C326,C,Starboard assistant doctor,14b · arrangement inferred,2.085,3.85,X660,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C327,C,Starboard doctor,14b · arrangement inferred,2.085,3.85,X661,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C167,C,C-40,14b · arrangement inferred,2.46,1.93,X490,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C168,C,C-42,14b · arrangement inferred,2.46,1.93,X489,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C169,C,C-44,14b · arrangement inferred,2.02,1.93,X492,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C170,C,C-46,14b · arrangement inferred,2.02,1.93,X491,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C171,C,Port single cabin passage,14b · arrangement inferred,1.07,3.86,X434 X489 X490 X491 X492,,,X911,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C172,C,C-37,14b · arrangement inferred,2.33,3.86,X485,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C173,C,C-35,14b · arrangement inferred,2.57,2.17,X483,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C174,C,C-39,14b · arrangement inferred,2.94,3.86,X486,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C175,C,C-62,14b · arrangement inferred,4.91,5.24,X494 X496,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C176,C,C-64,14b · arrangement inferred,8.53,5.24,X494 X497 X516 X517,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C177,C,Port wardrobe 64 fore,14b · arrangement inferred,1.23,1.77,X517,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C178,C,Port wardrobe 64 aft,14b · arrangement inferred,1.23,1.77,X521,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C179,C,Port bath lobby 64,14b · arrangement inferred,2.46,1.08,X516 X520 X524 X525,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C180,C,Port WC 64,14b · arrangement inferred,1.23,2.39,X524,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C181,C,Port bath 64,14b · arrangement inferred,1.23,2.39,X525,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C182,C,C-66,14b · arrangement inferred,3.65,5.24,X498 X520 X521,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C183,C,C-68,14b · arrangement inferred,3.2,5.24,X499 X530 X531,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C184,C,Port wardrobe 68 fore,14b · arrangement inferred,0.9,1.77,X531,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C185,C,Port wardrobe 68 aft,14b · arrangement inferred,1.65,1.77,X535,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C186,C,Port bath lobby 68,14b · arrangement inferred,2.55,1.08,X526 X527 X530 X534,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C187,C,Port WC 68,14b · arrangement inferred,0.9,2.39,X526,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C188,C,Port bath 68,14b · arrangement inferred,1.65,2.39,X527,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C189,C,C-70,14b · arrangement inferred,3.4,5.24,X500 X534 X535,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C190,C,C-72,14b · arrangement inferred,3.61,5.24,X501,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C191,C,Port wardrobe 80 fore,14b · arrangement inferred,1.115,1.77,X539,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C192,C,Port wardrobe 80 aft,14b · arrangement inferred,1.115,1.77,X543,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C193,C,Port bath lobby 80,14b · arrangement inferred,2.23,1.08,X528 X529 X538 X542,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C194,C,Port WC 80,14b · arrangement inferred,1.115,2.39,X528,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C195,C,Port bath 80,14b · arrangement inferred,1.115,2.39,X529,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C196,C,C-82,14b · arrangement inferred,3.66,5.24,X502 X542 X543,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C197,C,C-84,14b · arrangement inferred,3.62,5.24,X503,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C198,C,C-86,14b · arrangement inferred,3.24,5.24,X504,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C199,C,Port WC 86,14b · arrangement inferred,1.385,5.24,X505,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C200,C,Port bath 86,14b · arrangement inferred,1.385,5.24,X506,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C201,C,C-88,14b · arrangement inferred,3.22,5.24,X507,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C202,C,C-90,14b · arrangement inferred,2.22,5.24,X508,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C203,C,Port WC 90,14b · arrangement inferred,1.86,4.72,X546,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C204,C,Port bath 90,14b · arrangement inferred,1.86,4.72,X547,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C205,C,C-92,14b · arrangement inferred,3.48,4.72,X548,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C206,C,C-94,14b · arrangement inferred,3.34,5.24,X509,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C207,C,C-96,14b · arrangement inferred,3.22,5.24,X510,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C208,C,Port WC 96,14b · arrangement inferred,1.37,5.24,X511,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C209,C,Port bath 96,14b · arrangement inferred,1.37,5.24,X512,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C210,C,C-98,14b · arrangement inferred,3.19,5.24,X513,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C211,C,C-100,14b · arrangement inferred,3.23,5.24,X514,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C212,C,C-102,14b · arrangement inferred,5.88,5.24,X515,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C213,C,C-55,14b · arrangement inferred,4.91,5.24,X495 X549,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C214,C,C-57,14b · arrangement inferred,8.53,5.24,X495 X518 X519 X550,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C215,C,Starboard wardrobe 57 fore,14b · arrangement inferred,1.23,1.77,X518,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C216,C,Starboard wardrobe 57 aft,14b · arrangement inferred,1.23,1.77,X522,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C217,C,Starboard bath lobby 57,14b · arrangement inferred,2.46,1.08,X519 X523 X573 X574,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C218,C,Starboard WC 57,14b · arrangement inferred,1.23,2.39,X573,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C219,C,Starboard bath 57,14b · arrangement inferred,1.23,2.39,X574,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C220,C,C-59,14b · arrangement inferred,3.65,5.24,X522 X523 X551,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C221,C,C-61,14b · arrangement inferred,3.2,5.24,X532 X533 X552,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C222,C,Starboard wardrobe 61 fore,14b · arrangement inferred,0.9,1.77,X532,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C223,C,Starboard wardrobe 61 aft,14b · arrangement inferred,1.65,1.77,X536,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C224,C,Starboard bath lobby 61,14b · arrangement inferred,2.55,1.08,X533 X537 X575 X576,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C225,C,Starboard WC 61,14b · arrangement inferred,0.9,2.39,X575,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C226,C,Starboard bath 61,14b · arrangement inferred,1.65,2.39,X576,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C227,C,C-63,14b · arrangement inferred,3.4,5.24,X536 X537 X553,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C228,C,C-65,14b · arrangement inferred,3.61,5.24,X554,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C229,C,C-67,14b · arrangement inferred,3.45,5.24,X555 X581 X582,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C230,C,Starboard wardrobe 67 fore,14b · arrangement inferred,1.53,1.77,X581,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C231,C,Starboard wardrobe 67 aft,14b · arrangement inferred,0.94,1.77,X583,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C232,C,Starboard bath lobby 67,14b · arrangement inferred,2.47,1.08,X577 X578 X582 X584,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C233,C,Starboard WC 67,14b · arrangement inferred,1.53,2.39,X577,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C234,C,Starboard bath 67,14b · arrangement inferred,0.94,2.39,X578,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C235,C,C-69,14b · arrangement inferred,3.17,5.24,X556 X583 X584,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C236,C,C-71,14b · arrangement inferred,3.65,5.24,X557,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C237,C,C-73,14b · arrangement inferred,3.24,5.24,X540 X541 X558,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C238,C,Starboard wardrobe 73 fore,14b · arrangement inferred,1.115,1.77,X540,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C239,C,Starboard wardrobe 73 aft,14b · arrangement inferred,1.115,1.77,X544,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C240,C,Starboard bath lobby 73,14b · arrangement inferred,2.23,1.08,X541 X545 X579 X580,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C241,C,Starboard WC 73,14b · arrangement inferred,1.115,2.39,X579,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C242,C,Starboard bath 73,14b · arrangement inferred,1.115,2.39,X580,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C243,C,C-75,14b · arrangement inferred,3.66,5.24,X544 X545 X559,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C244,C,C-77,14b · arrangement inferred,3.62,5.24,X560,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C245,C,C-79,14b · arrangement inferred,3.24,5.24,X561,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C246,C,Starboard WC 79,14b · arrangement inferred,1.385,5.24,X562,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C247,C,Starboard bath 79,14b · arrangement inferred,1.385,5.24,X563,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C248,C,C-81,14b · arrangement inferred,3.22,5.24,X564,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C249,C,C-83,14b · arrangement inferred,2.22,5.24,X565,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C250,C,Starboard WC 83,14b · arrangement inferred,1.86,4.72,X585,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C251,C,Starboard bath 83,14b · arrangement inferred,1.86,4.72,X586,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C252,C,C-85,14b · arrangement inferred,3.48,4.72,X587,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C253,C,C-87,14b · arrangement inferred,3.34,5.24,X566,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C254,C,C-89,14b · arrangement inferred,3.22,5.24,X567,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C255,C,Starboard WC 89,14b · arrangement inferred,1.37,5.24,X568,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C256,C,Starboard bath 89,14b · arrangement inferred,1.37,5.24,X569,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C257,C,C-91,14b · arrangement inferred,3.19,5.24,X570,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C258,C,C-93,14b · arrangement inferred,3.23,5.24,X571,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C259,C,Starboard surgery,14b · arrangement inferred,5.88,5.24,X572,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C260,C,C-104,14b · arrangement inferred,4.1783,3.98,X588,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C261,C,C-106,14b · arrangement inferred,4.1783,3.98,X589,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C262,C,C-108,14b · arrangement inferred,4.1783,3.98,X590,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C263,C,C-110,14b · arrangement inferred,4.1783,3.98,X591,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C264,C,C-112,14b · arrangement inferred,4.1783,3.98,X592,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C265,C,Port steward station,14b · arrangement inferred,4.1783,3.98,X593,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C266,C,Port bath service,14b · arrangement inferred,4.67,3.05,X620,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C267,C,C-114,14b · arrangement inferred,2.695,3.98,X595 X619,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C268,C,C-116,14b · arrangement inferred,2.695,3.98,X596,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C269,C,Port private bath 114,14b · arrangement inferred,1.95,3.05,X619,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C270,C,C-118,14b · arrangement inferred,3.44,3.05,X622,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C271,C,C-120,14b · arrangement inferred,3.55,3.05,X624 X626,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C272,C,C-122,14b · arrangement inferred,3.55,3.98,X598,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C273,C,Port private bath 120,14b · arrangement inferred,1.6,3.05,X626,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C274,C,C-124,14b · arrangement inferred,1.6,3.98,X599,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C275,C,Port shared washroom,14b · arrangement inferred,5.64,3.3,X628,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C276,C,C-126,14b · arrangement inferred,2.7733,3.73,X601,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C277,C,C-128,14b · arrangement inferred,2.7733,3.73,X602,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C278,C,C-130,14b · arrangement inferred,2.7733,3.73,X603,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C279,C,C-132,14b · arrangement inferred,2.7733,3.73,X604,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C280,C,C-134,14b · arrangement inferred,2.7733,3.73,X605,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C281,C,C-136,14b · arrangement inferred,2.7733,3.73,X606,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C282,C,Port maids and valets station,14b · arrangement inferred,2.36,4.23,X607,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C283,C,C-138,14b · arrangement inferred,3.88,4.23,X608,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C284,C,C-140,14b · arrangement inferred,3.88,4.23,X609,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C285,C,Port barber shop,14b · arrangement inferred,3.88,4.23,X610,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C286,C,C-142,14b · arrangement inferred,3.25,3.85,X611,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C287,C,C-144,14b · arrangement inferred,3.25,3.85,X612,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C288,C,C-146,14b · arrangement inferred,3.25,3.85,X613,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C289,C,C-148,14b · arrangement inferred,3.25,3.85,X614,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C290,C,Port bathroom,14b · arrangement inferred,3.48,3.85,X615,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C291,C,Port sanitary lobby,14b · arrangement inferred,3.48,3.18,X630,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C292,C,Port service closet,14b · arrangement inferred,4.17,3.18,X632,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C293,C,Port restaurant manager,14b · arrangement inferred,2.085,3.85,X617,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C294,C,Port chief steward,14b · arrangement inferred,2.085,3.85,X618,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C295,C,C-95,14b · arrangement inferred,4.1783,3.98,X635,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C296,C,C-97,14b · arrangement inferred,4.1783,3.98,X636,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C297,C,C-99,14b · arrangement inferred,4.1783,3.98,X637,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C298,C,C-101,14b · arrangement inferred,4.1783,3.98,X638,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C299,C,C-103,14b · arrangement inferred,4.1783,3.98,X639,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C300,C,C-105,14b · arrangement inferred,4.1783,3.98,X640,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C301,C,Starboard ladies lavatory,14b · arrangement inferred,4.67,3.05,X621,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C302,C,C-107,14b · arrangement inferred,2.695,3.98,X634 X642,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C303,C,C-109,14b · arrangement inferred,2.695,3.98,X643,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C304,C,Starboard private bath 107,14b · arrangement inferred,1.95,3.05,X634,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C305,C,C-111,14b · arrangement inferred,3.44,3.05,X623,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C306,C,C-113,14b · arrangement inferred,3.55,3.05,X625 X627,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C307,C,C-115,14b · arrangement inferred,3.55,3.98,X645,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C308,C,Starboard private bath 113,14b · arrangement inferred,1.6,3.05,X627,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C309,C,Starboard linen press,14b · arrangement inferred,1.6,3.98,X646,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C310,C,Starboard shared washroom,14b · arrangement inferred,5.64,3.3,X629,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C311,C,Starboard pantry,14b · arrangement inferred,2.7733,3.73,X648,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C312,C,Starboard service,14b · arrangement inferred,2.7733,3.73,X649,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C313,C,C-117,14b · arrangement inferred,2.7733,3.73,X650,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C314,C,C-119,14b · arrangement inferred,2.7733,3.73,X651,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C315,C,C-121,14b · arrangement inferred,2.7733,3.73,X652,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C316,C,Starboard Marconi and postal staff,14b · arrangement inferred,2.7733,3.73,X653,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C317,C,Starboard maids and valets station,14b · arrangement inferred,2.36,4.23,X654,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C318,C,Starboard maids and valets saloon,14b · arrangement inferred,11.64,4.23,X655,,,X183 X184,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C319,C,C-123,14b · arrangement inferred,3.25,3.85,X656,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C320,C,C-125,14b · arrangement inferred,3.25,3.85,X657,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C321,C,C-127,14b · arrangement inferred,3.25,3.85,X658,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C322,C,Starboard steward,14b · arrangement inferred,3.25,3.85,X659,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C323,C,Starboard bathroom,14b · arrangement inferred,3.48,3.85,X660,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C324,C,Starboard sanitary lobby,14b · arrangement inferred,3.48,3.18,X631,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C325,C,Starboard linen locker,14b · arrangement inferred,4.17,3.18,X633,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C326,C,Starboard assistant doctor,14b · arrangement inferred,2.085,3.85,X662,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C327,C,Starboard doctor,14b · arrangement inferred,2.085,3.85,X663,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C328,C,Second uptake and fans,14b · arrangement inferred,20.4,6.1,,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,
 C329,C,Fourth casing and tanks,14b · arrangement inferred,13.0,6.36,,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,
 C330,C,Port light locker,14b · arrangement inferred,1.04,1.22,X463,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C331,C,Starboard light locker,14b · arrangement inferred,1.04,1.22,X485,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-B050,B,B-54 bedroom,Exhibit 14 B · fit inferred,3.52,5.01,X664 X666 X679,,,,unreviewed,S18,,,,individual boundaries and access,,
-B051,B,B-56 bedroom,Exhibit 14 B · fit inferred,4.66,5.01,X665 X680,,,,unreviewed,S18,,,,individual boundaries and access,,
-B052,B,port suite alley,Exhibit 14 B · fit inferred,15.24,1.32,X663 X664 X665 X677,,,,unreviewed,S18,,,,individual boundaries and access,,
-B053,B,port suite bath,Exhibit 14 B · fit inferred,3.21,1.75,X667,,,,unreviewed,S18,,,,individual boundaries and access,,
-B054,B,port dressing passage,Exhibit 14 B · fit inferred,3.21,1.36,X667 X668 X669 X679 X680,,,,unreviewed,S18,,,,individual boundaries and access,,
-B055,B,B-54 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X668,,,,unreviewed,S18,,,,individual boundaries and access,,
-B056,B,B-56 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X669,,,,unreviewed,S18,,,,individual boundaries and access,,
-B057,B,B-53 bedroom,Exhibit 14 B · fit inferred,3.52,5.01,X671 X673 X683,,,,unreviewed,S18,,,,individual boundaries and access,,
-B058,B,B-55 bedroom,Exhibit 14 B · fit inferred,4.66,5.01,X672 X684,,,,unreviewed,S18,,,,individual boundaries and access,,
-B059,B,starboard suite alley,Exhibit 14 B · fit inferred,15.24,1.32,X670 X671 X672 X681,,,,unreviewed,S18,,,,individual boundaries and access,,
-B060,B,starboard suite bath,Exhibit 14 B · fit inferred,3.21,1.75,X674,,,,unreviewed,S18,,,,individual boundaries and access,,
-B061,B,starboard dressing passage,Exhibit 14 B · fit inferred,3.21,1.36,X674 X675 X676 X683 X684,,,,unreviewed,S18,,,,individual boundaries and access,,
-B062,B,B-53 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X675,,,,unreviewed,S18,,,,individual boundaries and access,,
-B063,B,B-55 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X676,,,,unreviewed,S18,,,,individual boundaries and access,,
+C331,C,Starboard light locker,14b · arrangement inferred,1.04,1.22,X487,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C332,C,Starboard bath and WC 39,14b · arrangement inferred,2.05,2.17,X484,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C333,C,Starboard branch 39,14b · arrangement inferred,4.62,0.76,X485 X486 X493,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C334,C,Starboard Grand return,plan envelope,7.13,2.93,X338 X347 X348 X493,,,X1087,unreviewed,S18,,,,individual boundaries and access,,
+B050,B,B-54 bedroom,Exhibit 14 B · fit inferred,3.52,5.01,X666 X668 X681,,,,unreviewed,S18,,,,individual boundaries and access,,
+B051,B,B-56 bedroom,Exhibit 14 B · fit inferred,4.66,5.01,X667 X682,,,,unreviewed,S18,,,,individual boundaries and access,,
+B052,B,port suite alley,Exhibit 14 B · fit inferred,15.24,1.32,X665 X666 X667 X679,,,,unreviewed,S18,,,,individual boundaries and access,,
+B053,B,port suite bath,Exhibit 14 B · fit inferred,3.21,1.75,X669,,,,unreviewed,S18,,,,individual boundaries and access,,
+B054,B,port dressing passage,Exhibit 14 B · fit inferred,3.21,1.36,X669 X670 X671 X681 X682,,,,unreviewed,S18,,,,individual boundaries and access,,
+B055,B,B-54 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X670,,,,unreviewed,S18,,,,individual boundaries and access,,
+B056,B,B-56 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X671,,,,unreviewed,S18,,,,individual boundaries and access,,
+B057,B,B-53 bedroom,Exhibit 14 B · fit inferred,3.52,5.01,X673 X675 X685,,,,unreviewed,S18,,,,individual boundaries and access,,
+B058,B,B-55 bedroom,Exhibit 14 B · fit inferred,4.66,5.01,X674 X686,,,,unreviewed,S18,,,,individual boundaries and access,,
+B059,B,starboard suite alley,Exhibit 14 B · fit inferred,15.24,1.32,X672 X673 X674 X683,,,,unreviewed,S18,,,,individual boundaries and access,,
+B060,B,starboard suite bath,Exhibit 14 B · fit inferred,3.21,1.75,X676,,,,unreviewed,S18,,,,individual boundaries and access,,
+B061,B,starboard dressing passage,Exhibit 14 B · fit inferred,3.21,1.36,X676 X677 X678 X685 X686,,,,unreviewed,S18,,,,individual boundaries and access,,
+B062,B,B-53 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X677,,,,unreviewed,S18,,,,individual boundaries and access,,
+B063,B,B-55 wardrobe,Exhibit 14 B · fit inferred,1.605,1.9,X678,,,,unreviewed,S18,,,,individual boundaries and access,,

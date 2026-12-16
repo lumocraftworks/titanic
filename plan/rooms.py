@@ -143,7 +143,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     full(d,0,15.24,'O|Forward well and third-class promenade')
     # Replaced broad cabin reservations are retired. build.py maps retained IDs.
     front,rear=passenger['hallC']
-    one(d,48,59.75,-front,front,'R|Forward Grand and lifts')
+    one(d,48,59.75,-front,6.45,'R|Forward Grand and lifts')
     one(d,52.62,54.2,front,13.24,'S|Purser’s office')
     one(d,54.2,59.75,front,13.24,'S|Enquiry and telegram office')
     c,w=passenger['alley']

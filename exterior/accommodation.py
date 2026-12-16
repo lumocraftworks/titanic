@@ -69,9 +69,12 @@ def layout(p):
     side(-1,56.66,57.73,9.38,13.24,'single cabin passage',('i',57.1),'R')
     # Retain the starboard offices. Three rooms around the forward hall
     # occupy the short frontage ahead of the purser.
-    side(1,47.35,49.25,9.38,13.24,37,('i',48.64))
-    side(1,49.25,52.62,9.38,11.31,35,('i',50.935))
-    side(1,49.25,52.62,11.31,13.24,39,('i',50.935))
+    # Court 14b, fore end of the purser's office. Study 31.
+    in35,branch,out39=6.45,8.62,9.38
+    division,split=49.68,50.57
+    side(1,47.35,division,out39,13.24,37,('i',48.515))
+    side(1,48,split,in35,branch,35,('i',(48+split)/2))
+    side(1,division,52.62,out39,13.24,39,('i',(division+52.62)/2))
     # Outer cabins in pairs or threes between the small round service lights.
     for k in [-1,1]:
         def outer(a,b,num,at=None):
@@ -153,6 +156,9 @@ def layout(p):
     # Keep the light at 44.55 clear of both branch-end partitions.
     for k in [-1,1]:
         side(k,44.08,45.12,12.02,13.24,'light locker',('i',44.6))
+    side(1,split,52.62,in35,branch,'bath and WC 39',('i',51.51))
+    side(1,48,52.62,branch,out39,'branch 39',kind='R')
+    door(52.62,(branch+out39)/2,'s','Starboard branch 39',.70)
     return rooms,doors
 
 def build(q,nav,floor,wall,box):
@@ -164,7 +170,9 @@ def build(q,nav,floor,wall,box):
     def edge(axis,c,a,b):edges[axis,c].append((a,b))
     for name,a,b,l,r,kind in rooms:
         if kind!='V':
-            floor('C',a,b,l,r)
+            # The forward Grand slab already spans the inner strip.
+            if not (a>=48 and b<=52.62 and l>=6.45 and r<=9.38):
+                floor('C',a,b,l,r)
             box('shell','chalk',(l+r)/2,(a+b)/2,q.levels['C']+2.537,r-l,b-a,.05)
         for s in (a,b):edge('s',s,l,r)
         for x in (l,r):
