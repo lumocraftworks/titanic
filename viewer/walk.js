@@ -131,6 +131,8 @@ for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0]
  views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,yaw,-.26,'C'])
  shortcuts.push(name.replace('-',''))
 }
+views.push(['C-69 · cabin door',7.6,-98.66,Math.PI/2,-.23,'C'])
+shortcuts.push('DOOR')
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -295,7 +297,10 @@ function foreDoor(x){
  const {doorX,doorWidth}=q.wellStairs.fore
  return Math.abs(Math.abs(x)-doorX)<doorWidth/2-pad
 }
+let doorBlocks
+export function useDoorCollision(fn){doorBlocks=fn}
 function usable(x,s,level){
+ if(doorBlocks?.(x,s,level))return false
  if(level==='W'){
    const a=Math.abs(x),d=Math.abs(a-o)
    if(s>15.24||s<=-p.length+.5||a+.42>interp(profile,-s))return false

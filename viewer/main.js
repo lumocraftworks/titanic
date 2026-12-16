@@ -4,7 +4,8 @@ import {comments} from './comments.js'
 import {touchControls} from './touch.js'
 import * as T from 'three'
 import {stream} from './stream.js'
-import {q} from './walk.js'
+import {doorSystem} from './doors.js'
+import {useDoorCollision,q} from './walk.js'
 import {p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
@@ -68,7 +69,18 @@ async function init(){
  sun.castShadow=true;scene.add(sun,sun.target)
  const lights=lighting(scene,renderer,skyLight,sun)
  const params=new URLSearchParams(location.search)
- const manager=await stream(scene,renderer,{lowerWire:params.get('wires')!=='1',covered:params.get('boats')!=='open'})
+ const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
+ useDoorCollision(doors.blocks)
+ let target,stepClearUntil=0
+ const action=$('doorAction'),direction=new T.Vector3()
+ action.onclick=()=>{
+   if(overview){
+     const open=doors.leaves.some(d=>!d.open)
+     for(const d of doors.leaves)doors.set(d,open)
+   }else if(target)stepClearUntil=doors.set(target,!target.open,camera.position)?0:performance.now()+1200
+   action.blur()
+ }
+ const manager=await stream(scene,renderer,{doors,lowerWire:params.get('wires')!=='1',covered:params.get('boats')!=='open'})
  function add(geo,mat,x,y,z,parent=scene){
   const obj=new T.Mesh(geo,mat)
   obj.position.set(x,z,-y);obj.castShadow=obj.receiveShadow=true
@@ -313,6 +325,7 @@ async function init(){
  }
  canvas.onpointerup=e=>{
    if(e.pointerType==='touch')return
+   if(locked&&target&&e.button===0)action.click()
    if(drag&&!drag.moved&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
    drag=null
  }
@@ -378,7 +391,7 @@ async function init(){
    if(e.code==='Slash')jump(shortcuts.indexOf('/'))
    if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
-   if(e.code==='KeyE')useLadder()
+   if(e.code==='KeyE')target||overview?action.click():useLadder()
    if(e.code==='KeyF'){if(e.shiftKey)lights.flip();else $('figures').click()}
    if(e.code==='KeyH')document.querySelector('.hud').toggleAttribute('hidden')
    $('hint').hidden=true
@@ -431,7 +444,17 @@ async function init(){
    }
    const fov=overview&&photos[study]?photos[study][6]:overview&&study==='Cobh'?2*Math.atan(Math.max(335,450/camera.aspect)/1098.300953)*180/Math.PI:overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1260.434342:2252.324467))*180/Math.PI:61
    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
+   if(doors.advance(dt,overview?null:camera.position))renderer.shadowMap.needsUpdate=true
    manager.closeDetail(camera.position)
+   target=ready&&!overview&&!climb?doors.target(camera.position,camera.getWorldDirection(direction),pos.level):null
+   action.classList.toggle('all',overview)
+   action.hidden=!overview&&!target
+   if(!action.hidden){
+     const name=target?.label?.replace(/([a-z])([A-Z])/g,'$1 $2').replaceAll('.',' ')
+     const caption=overview?(doors.leaves.some(d=>!d.open)?'Open all doors':'Close all doors'):
+       now<stepClearUntil?'Step clear of the doorway':(target.open?'Close':'Open')+' · '+name+(target.kind==='front'?' · inspection only':'')
+     if(action.textContent!==caption)action.textContent=caption
+   }
    const at=overview?96:-pos.y
    if(Math.abs(at-shadowAt)>12){
      shadowAt=at

@@ -16,6 +16,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **DOOR** · [Working doors and furniture](docs/sprint29.md) | Face C-69 and press **E** or tap **Open**. Step through and look back to close it. **Whole ship** can operate all registered doors at once. |
 | **C69** · [C Deck accommodation](docs/sprint28.md) | Search for a number such as **C-69** or **C56**. The [room register](docs/spaces/cabins28.csv) distinguishes regular places from optional upper berths. |
 | **W27** · [C-76 window](docs/sprint27.md) | Look through a port sidelight at standing and seated height. Compare the [shipwide glazing audit](docs/spaces/windows28.csv). |
 | **C74** · [Port cabins](docs/sprint26.md) | Walk from the C Deck alley through the bedroom and bath passage to **C76**. Continue through C-78 and C-80. |

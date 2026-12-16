@@ -30,7 +30,7 @@ function release(group){
  })
  for(const resource of resources)resource.dispose()
 }
-export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
+export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}={}){
  const identity=new T.Matrix4()
  const loader=new GLTFLoader(),live=new Map(),pending=new Map(),retry=new Map()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
@@ -66,6 +66,7 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
      // The exported static meshes already use world coordinates. Preserve
      // their buffers and only bake transforms on non-identity instances.
      const geo=obj.matrixWorld.equals(identity)?obj.geometry:obj.geometry.clone().applyMatrix4(obj.matrixWorld)
+     if(doors?.bind(group,obj.userData.name,geo,obj.material))return
      if(name in fine){
        obj.material.side=T.DoubleSide
        geo.computeBoundingBox()
@@ -174,7 +175,9 @@ export async function stream(scene,renderer,{lowerWire=true,covered=true}={}){
    return overview||required.every(n=>live.has(n))
  }
  function closeDetail(position){
+   doors?.sync(shell)
    for(const group of live.values()){
+     doors?.sync(group)
      for(const mesh of group.userData.close){
        if(mesh.userData.boats){
          let changed=false

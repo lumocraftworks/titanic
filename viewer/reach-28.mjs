@@ -1,5 +1,12 @@
-import {nav,clear,views,shortcuts,zone} from './walk.js'
+import {doorSystem} from './doors.js'
+import {useDoorCollision,nav,clear,views,shortcuts,zone} from './walk.js'
 import assert from 'node:assert/strict'
+if(process.argv.includes('--doors')){
+ const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms])
+ for(const d of doors.leaves)if(d.kind==='room')doors.set(d,true)
+ doors.advance(1)
+ useDoorCollision(doors.blocks)
+}
 // Four-neighbour grid, with the same 21 cm clearance as walk.js.
 // Never step diagonally past a jamb. Check the real viewer at each visited point.
 const pitch=10,stride=320,index=(x,s)=>Math.round(s*pitch)*stride+Math.round(x*pitch)+160

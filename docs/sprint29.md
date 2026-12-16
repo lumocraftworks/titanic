@@ -25,3 +25,23 @@ The Blender build writes origins, horizontal axes, sizes, labels and families to
 | Shell | 58 | Coal, ash, landing and cargo closures. |
 
 Counts refer to moving assemblies, not unique historical openings. Hull plating, safety boundaries and solid reserved volumes remain in place. An inspection leaf may open onto a backing surface. Inner and outer shell studies are independent. Only the modeled C Deck room doors add walking barriers. Lift gates, missing spaces and doors represented only by a marker in the atlas are outside this schedule.
+
+## Try the viewer
+
+Search for **DOOR**. Face the panel, then press **E**, click while looking around, or tap the action button. Step away from the threshold before closing. Either handle opens a pair of cupboard doors. In **Whole ship**, **Open all doors** and **Close all doors** also operate distant exterior closures. The state lasts through section changes until the page reloads.
+
+| [C-69 closed](views/review29/closed.png) | [C-69 open](views/review29/open.png) |
+| --- | --- |
+| ![Entry from the alley](views/review29/closed.png) | ![Sightline through the open door](views/review29/open.png) |
+
+| [C-76](views/review29/C76.png) | [C-9](views/review29/C9.png) |
+| --- | --- |
+| ![Paired bedsteads](views/review29/C76.png) | ![Triple cabin study](views/review29/C9.png) |
+
+## Reproduce the checks
+
+After rebuilding the Blender outfit and running npm run build, regenerate the register with python3 plan/cabins.py.
+
+- Run `node viewer/check-29.mjs` to match 659 leaves to exported triangles, rotate and restore them, check both directions of 247 room openings at three speeds in both states and test the paired cupboards. The final parked room leaves clear the 833 recorded fixture footprints. The test does not simulate the full sweep against every small fitting. Clearances in compact cupboards such as C-39 and C-124 remain provisional.
+- Run `node viewer/reach-28.mjs --doors` for an all-open 100 mm grid walk from the port alley. All recorded cabin starts and thresholds were reached. Run `node viewer/check-routes.mjs --survey` for 1,572 directed walks with open room leaves and closed cupboards. The mesh survey uses the same hinge transforms as the viewer.
+- Run `node viewer/check-28.mjs` for the 850 transparent light probes, 680 edge probes and fixture footprints. Run `node viewer/review-29.mjs` against the local demo on port 4184 for browser captures. Geometry checks cannot authenticate the historical arrangement.

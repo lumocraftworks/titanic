@@ -1,0 +1,161 @@
+import * as T from 'three'
+
+// Keep transforms independent of the lifetime of individual GLB sections.
+// Coordinates in the exported model are starboard, elevation, station aft.
+export function doorSystem(schedule,spaces=[],obstacles=[]){
+ const partitions=obstacles.filter(([level,a,b,l,r])=>level==='C'&&Math.min(b-a,r-l)<.16)
+ function behindWall(eye,dx,ds){
+   for(const [,a,b,l,r] of partitions){
+     const x1=(l-eye.x)/(dx||1e-9),x2=(r-eye.x)/(dx||1e-9)
+     const s1=(a-eye.z)/(ds||1e-9),s2=(b-eye.z)/(ds||1e-9)
+     if(Math.max(0,Math.min(x1,x2),Math.min(s1,s2))<Math.min(.98,Math.max(x1,x2),Math.max(s1,s2)))return true
+   }
+   return false
+ }
+ const leaves=schedule.map(d=>({...d,hx:d.x-d.ux*d.w/2,hs:d.s-d.us*d.w/2,
+   angle:0,open:false,progress:0,dx:d.ux,ds:d.us}))
+ const families=new Map()
+ for(const d of leaves){
+   if(d.kind==='room'){
+     // Open into the named compartment, including cabins inboard of an alley.
+     const room=spaces.find(([label,a,b,l,r])=>label===d.label&&d.x>=l-.001&&d.x<=r+.001&&d.s>=a-.001&&d.s<=b+.001)
+     if(room){
+       const [,a,b,l,r]=room
+       d.turn=Math.sign(((l+r)/2-d.x)*d.us-((a+b)/2-d.s)*d.ux)
+     }else if(d.us)d.turn=Math.sign(d.x)||1
+   }
+   // Keep the narrow bath lobbies clear of perpendicular WC approaches.
+   if(d.kind==='room'&&/bath lobby|bath passage|bath return|wardrobe (74|76)/i.test(d.label)){
+     const lobby=spaces.find(([name,a,b,l,r])=>/bath lobby|bath passage|wardrobe/i.test(name)&&
+       d.x>l&&d.x<r&&(Math.abs(d.s-a)<.001||Math.abs(d.s-b)<.001))
+     if(lobby)d.turn=d.s<(lobby[1]+lobby[2])/2?1:-1
+     if(/^Wardrobe (74|76)/.test(d.label))d.turn*=-1
+   }
+   if(!families.has(d.family))families.set(d.family,[])
+   families.get(d.family).push(d)
+ }
+ const shell=leaves.filter(d=>d.kind==='shell')
+ for(const name of ['DoorStrap','DoorPin','DoorLights'])families.set(name,shell)
+ // One pair per fitted press. Either handle operates both leaves.
+ const presses=new Map()
+ for(const d of leaves)if(d.kind==='press'){
+   if(!presses.has(d.label))presses.set(d.label,[])
+   presses.get(d.label).push(d)
+ }
+ const moving=new Set()
+ let revision=0
+ function set(d,open,eye){
+   if(!open&&eye&&d.kind==='room'&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)return false
+   for(const leaf of d.kind==='press'?presses.get(d.label):[d]){
+     leaf.open=open
+     moving.add(leaf)
+   }
+   return true
+ }
+ function advance(dt,eye){
+   if(!moving.size)return false
+   revision++
+   for(const d of moving){
+     if(!d.open&&d.kind==='room'&&eye&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)d.open=true
+     const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
+     d.angle=d.turn*t*t*(3-2*t)*Math.PI/2
+     const c=Math.cos(d.angle),s=Math.sin(d.angle)
+     d.dx=d.ux*c+d.us*s
+     d.ds=d.us*c-d.ux*s
+     if(t===Number(d.open))moving.delete(d)
+   }
+   return true
+ }
+ function distance(d,x,s,dx=d.dx,ds=d.ds){
+   x-=d.hx;s-=d.hs
+   const t=Math.max(0,Math.min(d.w,x*dx+s*ds))
+   return Math.hypot(x-t*dx,s-t*ds)
+ }
+ const rooms=leaves.filter(d=>d.kind==='room')
+ function blocks(x,s,level){
+   return level==='C'&&rooms.some(d=>Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
+ }
+ // Keep the original material batches. Only the small batches that move
+ // need CPU updates. Assign whole triangles so trim never tears at a seam.
+ function bind(group,name,geometry,material){
+   if(!name)return false
+   const family=name.split('.').slice(1,-1).join('.').replace(/^Detail\.DoorTrim\./,'')
+   const options=families.get(family)
+   if(!options)return false
+   const geo=geometry.index?geometry.toNonIndexed():geometry
+   const {position,normal}=geo.attributes
+   const p=position.array,n=normal.array
+   const ranges=[]
+   for(let i=0;i<p.length;i+=9){
+     const x=(p[i]+p[i+3]+p[i+6])/3,y=(p[i+1]+p[i+4]+p[i+7])/3,s=(p[i+2]+p[i+5]+p[i+8])/3
+     let best=Infinity,leaf
+     for(const d of options){
+       const a=x-d.x,b=s-d.s
+       if(Math.abs(b)>1.6||Math.abs(a)>1.6)continue
+       const depth=a*d.us-b*d.ux
+       const score=a*a+b*b+3*depth*depth+(y-d.z-d.h/2)**2
+       if(score<best){leaf=d;best=score}
+     }
+     if(!leaf)throw Error('Unassigned door in '+name)
+     if(ranges.at(-1)?.leaf!==leaf)ranges.push({leaf,start:i})
+     ranges.at(-1).end=i+9
+   }
+   const original=p.slice(),normals=n.slice()
+   const mesh=new T.Mesh(geo,material)
+   material.side=T.DoubleSide
+   geo.computeBoundingSphere()
+   geo.boundingSphere.radius+=3
+   mesh.castShadow=mesh.receiveShadow=true
+   mesh.name=name
+   group.add(mesh)
+   ;(group.userData.doors??=[]).push({ranges,p,n,position,normal,original,normals})
+   return true
+ }
+ function sync(group){
+   if(!group.userData.doors||group.userData.revision===revision)return
+   group.userData.revision=revision
+   for(const batch of group.userData.doors){
+     const {p,n,position,normal,original:o,normals:v}=batch
+     let dirty=false
+     for(const span of batch.ranges){
+       const {leaf:d,start,end}=span
+       if((span.angle??0)===d.angle)continue
+       dirty=true
+       span.angle=d.angle
+       const c=Math.cos(d.angle),s=Math.sin(d.angle)
+       for(let i=start;i<end;i+=3){
+         const a=o[i]-d.hx,b=o[i+2]-d.hs
+         p[i]=d.hx+c*a+s*b
+         p[i+2]=d.hs+c*b-s*a
+         n[i]=c*v[i]+s*v[i+2]
+         n[i+2]=c*v[i+2]-s*v[i]
+       }
+       position.addUpdateRange(start,end-start)
+       normal.addUpdateRange(start,end-start)
+     }
+     if(dirty)position.needsUpdate=normal.needsUpdate=true
+   }
+ }
+ function target(eye,dir,level){
+   let best=Infinity,result
+   for(const d of leaves){
+     if(Math.abs(eye.z-d.s)>3||Math.abs(eye.x-d.x)>3||eye.y<d.z||eye.y>d.z+d.h+.15)continue
+     if((d.kind==='room'||d.kind==='press')&&level!=='C')continue
+     if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
+     if(d.kind==='press'&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
+     // Aim at the leaf or the original opening to shut it from either side.
+     for(const [x,s] of [[d.hx+d.dx*d.w*.55,d.hs+d.ds*d.w*.55],[d.x,d.s]]){
+       const a=x-eye.x,b=s-eye.z,r=Math.hypot(a,b)
+       if(r>2.25)continue
+       const along=a*dir.x+b*dir.z,lateral=Math.abs(a*dir.z-b*dir.x)
+       if(r>.26&&(along<=0||lateral>d.w*.48+along*.23))continue
+       const score=r+2*lateral
+       if(score>=best||level==='C'&&behindWall(eye,a,b))continue
+       best=score
+       result=d
+     }
+   }
+   return result
+ }
+ return {leaves,bind,sync,set,blocks,target,advance}
+}

@@ -1,7 +1,9 @@
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Ray,Vector3} from 'three'
 import {readFileSync} from 'node:fs'
-import {floor} from './walk.js'
+import {doorSystem} from './doors.js'
+import {Group} from 'three'
+import {nav,floor} from './walk.js'
 import {assets} from './sections.js'
 // Vertical rays can only hit triangles overlapping their horizontal metre cell.
 const grid=new Map()
@@ -20,11 +22,22 @@ function index(o){
    }
  }
 }
+// Survey passable thresholds with leaves fully open. check-29 tests closed stops.
+const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms])
+for(const d of doors.leaves)if(d.kind==='room'){
+ doors.set(d,true)
+}
+doors.advance(1)
 for(const n of assets){
  const file=readFileSync('dist/form/'+n+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength),'')
  scene.updateMatrixWorld(true)
- scene.traverse(o=>{if(o.isMesh)index(o)})
+ const group=new Group()
+ scene.traverse(o=>{
+   if(o.isMesh&&(!o.userData.name?.includes('.RoomLeaf.')||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
+ })
+ doors.sync(group)
+ for(const o of group.children)index(o)
 }
 const ray=new Ray(new Vector3(),new Vector3(0,-1,0)),point=new Vector3()
 const seen=new Set(),faults=new Map()

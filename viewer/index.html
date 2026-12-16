@@ -87,6 +87,10 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 @media(max-width:405px){#lights{width:39px}.touch header button,header button{padding-inline:5px}}
 @media(max-width:365px){header button,.touch header button{padding-inline:3px}#lights{width:34px}}
 @media(max-height:490px){#lightPanel{margin-top:3vh;max-height:94dvh;padding:12px 17px}#lightPanel h2{margin-bottom:0}}
+#doorAction{position:absolute;top:61%;left:50%;transform:translateX(-50%);background:#ffdfac;color:#102c40;max-width:60vw}
+#doorAction:not([hidden])::before{content:"E";border:1px solid currentColor;padding:1px 5px;border-radius:5px;margin-right:8px}
+.touch #doorAction:not([hidden])::before{display:none}
+#doorAction.all{left:auto;right:3vw;top:auto;bottom:16vh;transform:none}
 #dry{position:absolute;left:3vw;bottom:16vh}
 #dry[aria-pressed=true],#categories [aria-pressed=true]{color:#102c40;background:#ffdfac}
 #picker{width:min(570px,94vw);padding:22px;background:#0c2638fa;border:1px solid #83929a;box-shadow:0 25px 90px #00101cca}
@@ -114,7 +118,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <header><div class="brand">RMS Titanic<small>April 1912 · Deck routes</small></div>
 <div class="right" id="heading"><span id="needle">↑</span><span id="direction">AFT</span></div>
 <button id="overview">Whole ship</button><button id="monitor" title="Performance (P)">Stats</button><button id="views" aria-controls="picker" aria-haspopup="dialog" title="Find a viewpoint (⌘ K or Ctrl K)">Viewpoints ▾</button><button id="comment" disabled title="Comment (Enter)">Comment</button><button id="lights" aria-label="Inspection lighting" aria-haspopup="dialog" aria-controls="lightPanel"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button id="help">Controls</button></header>
-<button id="dry" hidden>Dry dock</button><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
+<button id="doorAction" hidden></button><button id="dry" hidden>Dry dock</button><pre id="stats" hidden></pre><div id="notice">Preparing the decks…</div><div id="dot" hidden></div>
 <div id="pad" role="group" aria-label="Drag to walk"><span></span></div>
 <button id="climb" hidden>Climb</button>
 <footer><div><div id="zone">Forecastle</div><small id="pose"></small></div>
@@ -150,6 +154,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 <button id="lightDone">Done</button>
 </dialog>
 <dialog id="guide"><button class="close" aria-label="Close">×</button><h2>Explore the decks</h2>
+<p>Face a door and tap Open or press E. Look back at the opening to close it. Step clear first. In Whole ship you can open or close every registered door together. Inspection doors show exterior fittings only. Search for DOOR to try C-69.</p>
 <p>Open the sun button to adjust inspection lighting. Switch it off to see the original lighting. <span class="keyboard">Press Shift+F to compare.</span></p>
 <p>Choose Comment or press Enter to record a concern with the current ship view. Saved notes stay on the Mac mini for later review. The standalone file offers a download.</p>
 <p class="touchOnly">Drag the lower-left stick to walk. Release to stop. Tap Speed to cycle through 1×, 3× and 6×. Swipe elsewhere to look around. Walk straight onto stairs. Walk toward the ladder to descend. Tap Climb to go up. In Whole ship, drag to orbit and pinch to zoom.</p>
