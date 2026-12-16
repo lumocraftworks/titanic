@@ -10,7 +10,7 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True):
     border=[(-r,0),(-r,shoulder)]
     if arch:border.extend([(-r*cos(i*pi/12),shoulder+r*sin(i*pi/12)) for i in range(1,12)])
     border.extend([(r,shoulder),(r,0)])
-    if glazed:d.add('glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
     for a,b in zip(border,border[1:]):
         d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
     d.box('chalk',0,.055,-.049,w+.12,.151,.066,True)
@@ -27,10 +27,11 @@ def door(d,w,h,light=False):
     from doors29 import record
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=d.name=='LobbyLeaf' and (d.origin.y-62.74)*d.axis.y>0)
-        if d.name in ('SuiteLeaf','LobbyLeaf'):
+        if d.name in ('SuiteLeaf','LobbyLeaf','GymEntry','GymService'):
             from doors29 import leaves
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
+            if d.name.startswith('Gym'):leaf.update(kind='gym',label='Gymnasium' if d.name=='GymEntry' else 'Forward gym compartment')
             leaf['turn']*=-1
             # The room side now needs a grip as well as the gallery face.
             d.box('iron',w*.35,0,.87,.068,.022,.213,True)
@@ -89,12 +90,16 @@ def joinery(batches,deck,register,q):
             door(part('OfficersDoor',6.95,station(col),'T'),.788,2.049,True)
         if side>0:
             from outfit18 import row
-            row(q,batches,deck,side,8.46,[station(col) for col in [384,337,290,243,196,149]],'Gymnasium')
-            door(part('GymEntry',8.46,station(419),'T'),.831,2.13)
-            door(part('GymService',8.46,station(466),'T'),.83,2.13,True)
+            from gym31 import schedule
+            gym=schedule(q)
+            row(q,batches,deck,side,8.46,gym['lights'],'Gymnasium')
+            door(part('GymEntry',8.46,gym['entry'],'T'),.831,2.13)
+            door(part('GymService',8.46,gym['service'],'T'),.83,2.13,True)
             for h in [.14,2.53]:
                 d=part('GymStringer',8.46,71.2,'T',h)
-                d.box('chalk',0,.043,0,18.36,.09,.077,True)
+                spans=[(62.02,80.38)] if h>1 else [(62.02,gym['service']-.45),
+                       (gym['service']+.45,gym['entry']-.45),(gym['entry']+.45,80.38)]
+                for a,b in spans:d.box('chalk',(a+b)/2-71.2,.043,0,b-a,.09,.077,True)
         service=[134.8] if side==1 else []
         for s,w in register[key]['bays']:
             if q.privateB[0]<s<q.privateB[2]:continue

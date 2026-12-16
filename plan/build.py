@@ -45,7 +45,9 @@ def add(d,a,b,l,r,k,n,*doors):
     assert len(strip)>1,n
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
-catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1])
+catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'])
+gym=nav['gym']
+add('Boat',62,gym['start'],3.3,8.46,'S','Forward gym compartment',f"!s{gym['service']:.4f}")
 for label,a,b,l,r in nav['suiteRooms']:
     add('C',a,b,l,r,'R' if label=='Bath passage' else 'C' if len(label)==4 else 'S',label)
     spaces[-1]['grade']='Exhibit 14b · fit inferred'

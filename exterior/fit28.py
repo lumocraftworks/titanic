@@ -1,5 +1,5 @@
 """Reversible comparative furniture layouts. See docs/sprint28.md."""
-from math import atan2
+from math import atan2,cos,sin,tau
 
 # Pullman provision is separate from the usual complement.
 PULLMAN={1,2,3,4,5,6,45,47,49,50,51,52,53,54,56,58,60,97,103,105,107,109,111,114,116,118,122,124}
@@ -223,11 +223,17 @@ def furnish(nav,batches,deck):
                 box('deck',0,0,.478,.45,.41,.047)
             else:
                 box('deck',0,-.015,.55,length-.04,depth-.065,.205)
-                rod('buff',0,D-.026,.632,.043,.023)
+                box('deck',0,D-.037,.568,length-.094,.026,.165)
+                part.rod('buff',(0,D-.024,.65),(0,D-.008,.65),.031,True,12)
             if style=='Basin':
-                for z,r in [(.829,.14),(.867,.158),(.904,.173)]:rod('chalk',0,.024,z,.039,r)
+                profile=[(.125,.829),(.169,.909),(.176,.936),(.159,.943),(.145,.911),(.108,.86),(.019,.85)]
+                part.sweep('chalk',[[(r*cos(i*tau/20),.024+r*sin(i*tau/20),z)
+                                     for i in range(20)] for r,z in profile],True)
+                rod('buff',0,.024,.848,.005,.021)
                 for j in [-1,1]:
-                    part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.07,1.04)],.013,True,6)
+                    part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.07,1.04),(j*.12,-.07,1.012)],.013,True,6)
+                    rod('buff',j*.12,-.173,1.04,.048,.012)
+                    part.rod('buff',(j*.12-.045,-.173,1.088),(j*.12+.045,-.173,1.088),.009,True,8)
         elif style=='WC':
             box('chalk',0,-.253,.434,.45,.16,.39)
             for z,r,H in [(0,.13,.28),(.28,.193,.13),(.41,.206,.046)]:

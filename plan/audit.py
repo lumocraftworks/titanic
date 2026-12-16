@@ -17,6 +17,10 @@ def record(ids, scope, source, gap, historic='', model='', capacity='', walk=Tru
         reviews[key] = [scope,source,historic,model,capacity,gap,'2026-12-15',
                         '2026-12-15' if walk else '']
 
+record('Boat040','gym opening and apparatus study','SB90 S16 S18 S31',
+       'seven openings vs eight comparative, machinery arrangement inferred',
+       '44 × 18 ft comparative','14.18 × 5.16 m envelope')
+record('Boat078','forward gym compartment','S16 S31','service use, partition and contents inferred')
 record('D019 D020 D021 D061 D062','dining group','INQ SB76 S25',
        '1912 chair groups and screen spacing','112 ft combined length','34.1376 m combined',
        'group total 532 comparative / 554 secondary')

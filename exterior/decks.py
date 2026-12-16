@@ -132,7 +132,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     for sign in (-1,1):
         routes['obstacles'].append(['T',s-.22,s+.03,sign*x-.26,sign*x+.26])
     # Gymnasium to starboard. Deck-chair store to port of the third casing.
-    for a,b,l,r in [(62,80.4,3.3,8.46),(105.9,109.75,-5.55,-3.15),
+    import gym31
+    gym31.walls(q,routes,solid,box)
+    for a,b,l,r in [(105.9,109.75,-5.55,-3.15),
                     (105.9,111.25,3.15,5.55)]:
         solid('T',a,b,l,r,2.88)
         box('shell','deck',(l+r)/2,(a+b)/2,Z['T']+2.88,r-l,b-a,.1)

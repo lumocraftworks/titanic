@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {nav,clear,zone,walk,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
-import {cabinPaths} from './cabins31.js'
+import {cabinPaths,gymPaths} from './cabins31.js'
 const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(system.blocks)
 for(const key of ['C-35','C-37','C-39']){
@@ -32,3 +32,22 @@ system.set(system.leaves.find(d=>d.label==='C-35'),true)
 system.advance(1)
 exercise(cabinPaths)
 console.log('Six full-length beds, three washstands, independent access, 36 cabin walks passed')
+
+const doors=system.leaves.filter(d=>d.kind==='gym')
+assert.equal(doors.length,2)
+for(const d of doors){
+ assert(!clear(d.x,-d.s,'T'))
+ for(const sign of [-1,1]){
+   const eye={x:d.x+sign,y:d.z+1.6,z:d.s}
+   assert.equal(system.target(eye,{x:-sign,z:0},'T'),d)
+ }
+ system.set(d,true)
+}
+system.advance(1)
+exercise(gymPaths(nav.gym))
+assert.equal(nav.gym.fixtures.filter(([name])=>name==='Cycle').length,2)
+for(const [name,x,s,w,h] of nav.gym.fixtures){
+ assert(x-w/2>=3.3&&x+w/2<=8.37&&s-h/2>=62.045&&s+h/2<=80.31,name)
+ assert(!clear(x,-s,'T'),name)
+}
+console.log('Both gym doors and 18 walks passed')

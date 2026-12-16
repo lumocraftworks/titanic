@@ -321,6 +321,8 @@ from spars import spars
 spars(q,batches,deck_z,routes)
 import parlour30
 parlour30.fit(routes,batches,deck_z)
+import gym31
+gym31.fit(routes,batches,deck_z)
 import doors29
 doors29.accommodation(routes,batches,deck_z)
 routes['leaves']=doors29.leaves

@@ -102,11 +102,12 @@ wall.geometry.boundsTree=new MeshBVH(wall.geometry)
 wall.raycast=acceleratedRaycast
 for(const r of rows){
  const {x,s,z,w,h,group}=r
- if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow|Gymnasium|Officers)\.glass$|^shell\.SuiteLight\.pane$/.test(group))continue
+ if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow|Officers)\.glass$|^shell\.(SuiteLight|Gymnasium|GymAft)\.pane$/.test(group))continue
  const dir=Math.sign(x)*(/RestaurantWindow|SaloonLights|Second\./.test(group)?1:-1)
  let visible=0
  for(const u of [-.24,.24])for(const v of [-.2,.2]){
-  const ray=new Raycaster(new Vector3(x-dir*.20,z+v*h,s+u*w),new Vector3(dir,0,0),0,group==='shell.SuiteLight.pane'?.4:.199)
+  const ray=group==='shell.GymAft.pane'?new Raycaster(new Vector3(x+u*w,z+v*h,s+.2),new Vector3(0,0,-1),0,.4):
+    new Raycaster(new Vector3(x-dir*.20,z+v*h,s+u*w),new Vector3(dir,0,0),0,group.endsWith('.pane')?.4:.199)
   if(!ray.intersectObject(wall).length)visible++
  }
  r.probes=visible
@@ -158,6 +159,7 @@ for(const r of rows.filter(o=>o.status==='surface')){
 const fitted=rows.filter(r=>r.status==='through'&&r.mark>.6)
 assert.equal(fitted.length,131)
 for(const r of fitted)assert(near(r.w,.4318)&&near(r.h,.5588))
+assert.equal(rows.filter(o=>/^shell\.Gym.*\.pane$/.test(o.group)&&o.probes===4).length,7)
 const smoke=rows.filter(r=>r.group.endsWith('.Salon.PictureWindow.glass'))
 assert.equal(smoke.length,32)
 for(const r of smoke){
@@ -181,7 +183,8 @@ const families=[
  [/Hatch1|EngineLight|PoopLight|FanLight/,'foredeck','deck light'],
  [/Galley[.]Suction/,'sprint24','disputed galley light'],
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
- [/Gym|GrandEntrance/,'sprint18','entrance or gym'],
+ [/Gym/,'sprint31','gymnasium'],
+ [/GrandEntrance/,'sprint18','entrance or gym'],
  [/Second[.]PictureWindow/,'sprint23','second class sash'],
  [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint30','suite joinery'],
  [/Salon[.]DoorLeaf|Salon[.]Drum/,'sprint20','public room screen'],

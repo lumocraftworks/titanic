@@ -15,7 +15,9 @@ const mesh=name=>{const o=meshes.get('shell.'+name);assert(o,name);return o}
 function glass(name,x,s,dx,ds){
  const p=new Vector3(x,floor(x,-s,'T')+1.2,s)
  const ray=new Raycaster(p,new Vector3(dx,0,ds),0,.2)
- assert(ray.intersectObject(mesh(name+'.glass')).length,name+' at '+s)
+ const pane=mesh(name+(name.startsWith('Gym')?'.pane':'.glass'))
+ if(name.startsWith('Gym'))assert(pane.material.transparent)
+ assert(ray.intersectObject(pane).length,name+' at '+s)
 }
 for(const [side,stations] of Object.entries(q.entranceLights)){
  const sign=side==='port'?-1:1

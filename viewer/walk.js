@@ -141,6 +141,9 @@ for(const [name,a,b,l,r,kind] of nav.parlours){
  views.push([name,hand*(sit?6.43:6.18),-(sit?67.09:(a+b)/2),hand*(sit?.57:1.64),-.24,'B'])
  shortcuts.push(name.slice(0,4).replace('-',''))
 }
+views.push(['Gymnasium · starboard',5.83,-67.7,Math.PI,-.14,'T'],
+           ['Gymnasium · bicycles',5.02,-76.62,Math.PI,-.15,'T'])
+shortcuts.push('FIT','CYCLE')
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -268,6 +271,7 @@ export function zone(x,y,level='W'){
    if(s>=q.publicA.hearth&&s<157.8&&ax<3.15)return x<q.smokeBar.divide?'A Deck · smokeroom bar':'A Deck · smokeroom pantry'
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
+ if(level==='T'&&x>3.3&&x<8.46&&s>62&&s<80.4)return s<nav.gym.start?'Boat Deck · forward gym compartment (inferred)':'Boat Deck · Gymnasium'
  if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-22.915)<.94)return 'Boat Deck · wing cab'
  if(level==='A'&&Math.abs(x)>3.15&&Math.abs(x)<9.75&&-y>q.court[0]&&-y<q.court[1])return 'A Deck · verandah café'
  if(level==='z')return 'E Deck · dining stairs'
@@ -479,6 +483,7 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='ER')return 'Forward to gallery stair · central opening at L to turbine room · inspection only'
  if(pos.level==='EP')return 'Forward down the port stair to the engines'
  if(label.includes('port suite study'))return 'Inboard to the cabin alley · connecting doors open for inspection'

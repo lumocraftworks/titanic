@@ -5,7 +5,7 @@ M machinery, H storage, V vertical envelope. ! explicit modeled threshold.
 """
 from access import LIMITS as W,FT
 
-def catalog(add,passage,passenger,p,court,bar,second,g,stair):
+def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym):
     def band(d,a,b,l,*rooms):
         for r,text in rooms:
             kind,name,*doors=text.split('|')
@@ -52,7 +52,9 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     one(d,48,59.75,-7.714,7.714,'R|Forward Grand Staircase head|!p58.23|!s58.23')
     pair(d,48,59.75,7.714,13.18,'O|Forward first-class promenade')
     full(d,59.75,62,'O|First-class crosswalk')
-    band(d,62,80.4,-13.18,(-3.3,'O|Port first-class deck'),(3.3,'V|No. 2 funnel casing and fans'),(8.46,'P|Gymnasium|!s66.8999|!s65.0759'),(13.18,'O|Gymnasium walk'))
+    band(d,62,80.4,-13.18,(-3.3,'O|Port first-class deck'),(3.3,'V|No. 2 funnel casing and fans'))
+    one(d,gym['start'],80.4,3.3,8.46,f"P|Gymnasium|!s{gym['entry']:.4f}")
+    one(d,62,80.4,8.46,13.18,'O|Gymnasium walk')
     for a,b,l,r,name in [(80.4,88.1,-8.65,5.05,'Reading room crown'),(88.1,90.9,-8.65,8.65,'Lounge crown forward'),(90.9,102.65,-9.8,9.8,'Lounge bays and compass station'),(102.65,105.9,-8.65,8.65,'Lounge crown aft'),(105.9,111.25,-5.55,5.55,'Chair store and third uptake'),(111.25,119,-3.15,3.15,'Stewards’ stair cover'),(119,130,-6.1,6.1,'Engine-room skylight'),(130,136.2,-2.85,2.85,'After stair skylight'),(136.2,156.3,-8.45,8.45,'Smoking room crown and fourth uptake'),(156.3,165.4,-3.1,3.1,'Second-class stair and lift head')]:
         if a==111.25:
             band(d,a,114.8,-13.18,(-3.15,'O|Port fidley walk'),(3.15,'V|Third funnel casing and fidley'),(13.18,'O|Starboard fidley walk'))

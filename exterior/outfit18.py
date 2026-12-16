@@ -9,6 +9,9 @@ def pattern(d,hand):
     # a separate upper centre ventilator. Show the leaves closed.
     w,h=.762,1.6256
     frame(d,w,h,True,3)
+    if d.name in ('Gymnasium','GymAft'):
+        from gym31 import lining
+        lining(d)
     x=.355*hand if hand else -.112
     bottom=.046 if hand else .713
     for z in [bottom,1.21]:
