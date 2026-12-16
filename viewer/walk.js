@@ -220,6 +220,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
  ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
  ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
+ ['BPORT','B Deck · port to after Grand Staircase',-3.96,62.74,Math.PI,-.13,'B'],
+ ['BSTBD','B Deck · starboard to forward Grand Staircase',3.96,130.58,0,-.13,'B'],
+ ['BMID','B Deck · cabin cross passage',-3.96,88.4,Math.PI/2,-.17,'B'],
  ['BGRAND','B Deck · forward passage to Grand Staircase',-3.71,46.08,Math.PI,-.12,'B'],
  ['BHALL','B Deck · lift hall to forward cabins',3.71,50,0,-.12,'B'],
  ['BCROSS','B Deck · forward cross passage',-3.71,25.33,-Math.PI/2,-.13,'B'],
@@ -398,6 +401,8 @@ export function zone(x,y,level='W'){
    const forward=forwardRoom(x,s)
    if(forward)return 'B Deck · '+forward[0]+' · inferred'
    if(s>18.12&&s<48&&(ax<9.53||s>26.08))return 'B Deck · forward passage'
+   if(s>=79.84&&s<129&&ax>=2.45)return 'B Deck · '+(x<0?'port':'starboard')+' accommodation passage'
+   if(s>=79.84&&s<114.8)return 'B Deck · cross passage'
    const room=nav.parlours.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'B Deck · '+room[0]
  }
@@ -739,6 +744,8 @@ export function guidance(pos){
  if(label.includes('restaurant kitchen'))return 'Starboard into the pantry · aft to the restaurant return'
  if(label.includes('restaurant pantry'))return 'Port to the kitchen · aft through the waiters’ door'
  if(pos.level==='B'&&s>=136.2&&s<154.6)return 'Forward via reception to the after Grand · café to starboard'
+ if(pos.level==='B'&&s>=59.75&&s<129&&a<4.62&&(a>2.45||s<114.8))
+   return a<3.30?'Cross passage · either side leads to both Grand Staircases':'Forward Grand toward the bow · after Grand toward the stern · open the baize doors at each end'
  if(label.includes(' Grand · ')){
    if(pos.level==='B'&&s<51)return 'Forward through the baize door for cabins · aft past the lifts for the Grand Staircase'
    if(pos.level==='B'&&s>120)return 'Starboard opening aft to restaurant and café'
