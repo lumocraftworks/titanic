@@ -1,5 +1,6 @@
 """Measured in metres aft and outboard. Reversible fits, not surveyed room positions."""
 from doors29 import leaves
+from berths59 import fit as fit_third
 from fittings import Parts
 from joinery import door
 from skin import zone
@@ -76,6 +77,8 @@ class Wing:
             if not existing:
                 self.side(l,u,s-.43);self.side(l,s+.43,v)
             self.opening(s,l,True,1,label)
+            if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
+                fit_third(self,u,v,l,r)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
         """Paired compartments off each short transverse return."""
         self.slab(a,b,l,r)
@@ -98,6 +101,7 @@ class Wing:
                     self.end(t,L,x-.43);self.end(t,x+.43,R)
                     label=self.room(A,B,L,R,name,start+[(lane,s),(x,s),(x,(A+B)/2)])
                     self.opening(t,x,False,sign,label)
+                    if name=='Third-class cabin':fit_third(self,A,B,L,R,sign)
 
 def build(q,nav,box,batches,deck,face):
     ctx=q,nav,box,batches,deck,face
