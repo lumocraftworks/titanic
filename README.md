@@ -2,6 +2,8 @@
 
 Titanic 1912 is an open-source, full-scale reconstruction of RMS Titanic as she entered service in April 1912. Walk the ship in a browser, sit down to see what a passenger could see, or follow a steward’s route from the kitchen to the dining room.
 
+A contribution by [Lumo Craftworks LLC](https://lumocraftworks.com/) and the Titanic 1912 contributors. The [public explorer](https://rmstitanic.app/explore/) runs in a WebGL 2 browser.
+
 | [Port bow](docs/form.md) | [Café Parisien · B Deck](docs/sprint22.md) | [Second-class library · C Deck](docs/sprint23.md) |
 | --- | --- | --- |
 | ![The hull and superstructure viewed from the port bow](docs/views/review16/PortBow.png) | ![Standing beside the café windows](docs/views/review22/R8-standing.png) | ![Standing in the second-class library](docs/views/review23/P3-standing.png) |
@@ -85,6 +87,8 @@ node viewer/window-audit.mjs
 python3 plan/audit.py
 node viewer/check-routes.mjs
 ```
+
+The [homepage aerial](site/titanic-aerial.webp) uses the project’s exterior model with open water and presentation lighting. To regenerate it from the repository root, run `blender -b exterior/Outfit.blend --python-exit-code 1 -P site/render_aerial.py`.
 
 ## License
 

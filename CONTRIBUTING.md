@@ -28,6 +28,14 @@ Checked: node viewer/check-23.mjs passed. See P4 seated and standing views.
 
 For viewer-only changes, include reproduction steps and test results. For documentation or tooling, give the relevant source or check. Reviewers should request missing evidence before merging. A passing collision test establishes that a route works in the model. Historical access needs its own evidence.
 
+## Credit in Git
+
+Commit with your name and an email linked to your GitHub account. Use your GitHub-provided private commit address if you prefer. Add a `Co-authored-by: Name <email>` trailer for each person who co-authored the work, using the address they provide. Preserve author trailers when squashing. [GitHub commit attribution](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+
+For work contributed by Lumo Craftworks LLC, add `Contributed-by: Lumo Craftworks LLC` to the commit message alongside the individual author credit. Note substantive AI assistance in the commit or pull request. Record archival and asset credits in the source register or related research notes, where they stay with the material.
+
+GitHub can also display an organization badge on signed commits using an `on-behalf-of:` trailer. GitHub requires organization membership and commit and organization email addresses in a domain verified by the organization. [GitHub organization attribution](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors#creating-a-commit-on-behalf-of-an-organization).
+
 ## Preparing a contribution
 
 1. Define the scope by deck, frame range, and compartment or object. In an issue or pull request, link nearby sections and state which boundaries, stairs, and openings need to align.

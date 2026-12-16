@@ -50,7 +50,7 @@ jobs:
         run: |
           npm run build -- --static
           mkdir -p dist/pages/explore
-          cp site/index.html site/style.css dist/pages/
+          cp site/index.html site/style.css site/titanic-aerial.webp dist/pages/
           cp dist/form/index.html dist/form/Plan.html dist/form/*.glb dist/pages/explore/
       - uses: actions/upload-pages-artifact@v4
         with:

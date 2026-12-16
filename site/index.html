@@ -4,20 +4,40 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="An open-source reconstruction of RMS Titanic as completed in 1912.">
+    <meta property="og:title" content="RMS Titanic · 1912">
+    <meta property="og:description" content="Explore an open-source reconstruction of Titanic as she was fitted for her maiden voyage.">
+    <meta property="og:image" content="https://rmstitanic.app/titanic-aerial.webp">
+    <meta property="og:image:alt" content="Aerial render of the Titanic 1912 project model at sea.">
     <title>RMS Titanic · 1912</title>
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
     <main>
-      <p class="year">1912</p>
-      <h1>RMS Titanic</h1>
-      <p class="description">An open-source reconstruction of the ship as she was fitted for her maiden voyage.</p>
-      <p class="status">Start near the bow and explore the ship at human scale in the walkthrough preview.</p>
-      <nav aria-label="Project links">
-        <a class="explore" href="./explore/">Open the explorer</a>
-        <a href="https://github.com/lumocraftworks/titanic">Explore the project</a>
-        <a href="https://github.com/lumocraftworks/titanic/blob/main/CONTRIBUTING.md">Contribute</a>
-      </nav>
+      <div class="hero">
+        <figure class="aerial">
+          <img src="./titanic-aerial.webp" width="1920" height="900" fetchpriority="high"
+               alt="Titanic seen from an elevated starboard side angle, with four funnels and rows of lifeboats against the Atlantic.">
+          <figcaption>Aerial render of the project’s current model</figcaption>
+        </figure>
+        <header class="intro">
+          <div>
+            <p class="year">The 1912 reconstruction</p>
+            <h1>RMS Titanic</h1>
+          </div>
+          <div>
+            <p class="description">Step aboard an open-source reconstruction of Titanic as she was fitted for her maiden voyage.</p>
+            <a class="explore" href="./explore/">Open the explorer <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+      </div>
+      <footer>
+        <p>A contribution by <a href="https://lumocraftworks.com/">Lumo Craftworks LLC</a> and the Titanic 1912 contributors.</p>
+        <nav aria-label="Project links">
+          <a href="https://github.com/lumocraftworks/titanic">Source</a>
+          <a href="https://github.com/lumocraftworks/titanic/blob/main/CONTRIBUTING.md">Contribute</a>
+          <a href="https://github.com/lumocraftworks/titanic/blob/main/LICENSE">MIT license</a>
+        </nav>
+      </footer>
     </main>
   </body>
 </html>
