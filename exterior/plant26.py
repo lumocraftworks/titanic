@@ -31,7 +31,7 @@ def install(q,nav,batches):
     plate(t,0,K,K+.14,floor,21,11.62,'chalk')
     plate(t,0,M-.14,M,floor,21,9.29,'chalk')
     plate(t,0,157.72,M,11.21,21,.09,'chalk')
-    plate(t,0,157.63,157.72,11.21,21,2.46,'chalk')
+    plate(t,0,157.63,157.72,11.21,12,2.46,'chalk')
     # L has a single inferred central tank-top passage. K and M stay closed.
     for hand in (-1,1):
         plate(t,hand*5.61,L-.08,L+.08,floor,9.78,11.82,'chalk')
@@ -45,14 +45,22 @@ def install(q,nav,batches):
     t.box('iron',0,-L,bottom+2.19,1.52,.3,.103,True)
     for a,b,pitch in [(K,L,6*.3048),(L,M,9*.3048)]:
         plate(t,0,a,b,floor-.12,20.8,.12)
-        plate(t,0,a,min(b,157.72),13.55,21,.11,'chalk')
+        # The turbine casing is narrower above the side flats. Keep the
+        # lower machinery envelope and recess both shoulders below F.
+        turbine=a==L
+        width=12 if turbine else 21
+        frame=8.98 if turbine else 11.73
+        plate(t,0,a,min(b,157.72),13.55,width,.11,'chalk')
         for hand in [-1,1]:
-            plate(t,hand*10.25,a,b,floor,.13,11.82,'chalk')
+            if turbine:
+                plate(t,hand*8.16,a,M-.14,10.93,4.32,.1,'chalk')
+                plate(t,hand*5.97,a,157.72,10.93,.06,2.62,'chalk')
+            plate(t,hand*10.25,a,b,floor,.13,frame+.09,'chalk')
             for i in range(1,int((b-a)/pitch)+1):
                 u=a+i*pitch
-                t.box('port',hand*9.94,-u,floor,.63,.164,11.73,True)
-                t.box('port',hand*9.63,-u,floor,.095,.32,11.73,True)
-                t.box('port',hand*5.05,-u,13.28,10.16,.18,.28,True)
+                t.box('port',hand*9.94,-u,floor,.63,.164,frame,True)
+                t.box('port',hand*9.63,-u,floor,.095,.32,frame,True)
+                t.box('port',hand*width*.24,-u,13.28,width*.48,.18,.28,True)
     # Engine feet, columns and visible cylinder covers.
     e=part('Main')
     r=cfg['stroke']/2

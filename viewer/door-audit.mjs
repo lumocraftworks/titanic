@@ -13,7 +13,7 @@ const lamp=atlas.spaces.find(o=>o.id==='C006')
 const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
- const deck=level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='V'?'D':level==='L'?'C':level
+ const deck=d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':level==='V'?'D':level==='L'?'C':level
  const gate=deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
@@ -51,6 +51,9 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(d.family==='LowerLeaf'){
+     status='Partial'
+     basis='Walked in both directions, partition and fittings inferred'
    }else if(!gate){
      status='Partial'
      basis='Centre line clear, atlas match needs review'

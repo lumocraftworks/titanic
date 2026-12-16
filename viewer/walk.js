@@ -160,6 +160,10 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['FROOMS','F Deck · Second-class cabin branches',3.58,163.32,Math.PI,-.12,'l'],
+ ['FTURBINE','F Deck · Turbine-side cabins',-6.78,157.45,0,-.14,'l'],
+ ['FSTERN','F Deck · Third-class stern alley',-3.08,203,0,-.16,'h'],
+ ['GSTERN','G Deck · Third-class stern alley',3.08,203,0,-.16,'i'],
  ['AFTERD','D Deck · After compartment doors',1.98,202.92,0,-.21,'V'],
  ['ENTRY35','Boat Deck · Forward Grand doors',9.36,58.23,-Math.PI/2,-.2,'T'],
  ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],
@@ -247,6 +251,8 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ const bay=nav.lowerRooms.find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
+ if(bay)return bay[5]+' · inferred'
  if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'

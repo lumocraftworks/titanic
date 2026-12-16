@@ -22,6 +22,11 @@ def branches(q):
         yield 'z',edge,s-.83,s+.83
 
 def openings(q,level,x,a,b):
+    if level=='l':
+        s=163.32 if a<170 else 181.42
+        yield a,s-.6
+        yield s+.6,b
+        return
     for l,X,u,v in branches(q):
         if l==level and abs(X-x)<.001 and a<u<v<b:
             yield a,u

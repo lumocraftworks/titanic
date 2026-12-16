@@ -49,7 +49,7 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **909 volumes** and the [access register](docs/spaces/access.csv) places **1,573 markers** across 1,253 links as of [Sprint 35](docs/sprint35.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
-Select **Highlight gaps** to see the 277 areas without a route sample and four areas where a landing overlaps a proposed alley. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
+Select **Highlight gaps** to see areas still missing a walking route, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
 
 The [door audit](docs/spaces/doors32.csv) tracks 701 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
@@ -104,6 +104,7 @@ node viewer/window-audit.mjs
 python3 plan/audit.py
 node viewer/check-34.mjs
 node viewer/check-35.mjs
+node viewer/check-36.mjs
 node viewer/door-audit.mjs
 node viewer/check-routes.mjs --survey
 python3 plan/access35.py

@@ -25,6 +25,10 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['F',/^Second-class (port|starboard) cabins/,'FTURBINE'],
+ ['F',/^Second-class (forward|after) rooms/,'FROOMS'],
+ ['F',/^Third-class stern rooms/,'FSTERN'],
+ ['G',/^After third-class rooms/,'GSTERN'],
  ['D',/After compartment|After stair side return|Third-class after stair hall/i,'AFTERD'],
  ['C',/^Third-class (general room)/i,'GENERAL'],['C',/^Third-class smok/i,'SMOKE3'],
  ['C',/Third-class after entrance|Covered well recess|Third-class bar/i,'WELL3'],
@@ -58,8 +62,10 @@ $('key').innerHTML=[['Selected','#f9eb55'],...Object.values(categories)].map(([n
 $('deck').innerHTML=Object.keys(levels).map(d=>'<option value="'+d+'">'+d+(d.length===1?' Deck':'')+'</option>').join('')
 let current,focusGate,zoom
 const statusText={sampled:'Route sampled',unconfirmed:'Access unconfirmed',void:'Void'}
-const gaps=o=>o.coverage==='unconfirmed'||o.audit==='Landing overlap'
+const gaps=o=>(o.coverage==='unconfirmed'&&!['Pool basin','Flight sampled'].includes(o.audit))||o.audit==='Landing overlap'
 const reasons={
+ 'Pool basin':'Recessed pool. Inspect from the surrounding walk.',
+ 'Flight sampled':'The E–F bath staircase is tested as a sloping flight between two landing levels.',
  'Main route group':'This area joins the largest group of walks through shared floor cells or the C Deck navigation grid. Some rooms may still be unfinished.',
  'Separate route sample':'A walk was tested here. Its connection to the main group of tests is unverified.',
  'Landing overlap':'Only the stair landing overlaps this plan area. The full alley has no confirmed route.',

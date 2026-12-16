@@ -385,6 +385,8 @@ for(const [level,s,x,width,name,axis] of [...nav.publicA,...nav.barService]){
    publicWalk([-1,1].map(hand=>[x+(axis==='x'?hand*.39:delta),s+(axis==='s'?hand*.39:delta)]))
  }
 }
+for(const side of [-1,1])roundTrip([[side*.6371,207.7,'i'],[side*3.08,207.7,'i']])
+for(const path of nav.lowerPaths)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

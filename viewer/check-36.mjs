@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict'
+import {nav,clear,walk,useDoorCollision,travelSpeed} from './walk.js'
+import {doorSystem} from './doors.js'
+const doors=doorSystem(nav.leaves,[],nav.obstacles)
+const panels=doors.leaves.filter(d=>d.family==='LowerLeaf')
+assert.equal(panels.length,nav.lowerRooms.length)
+assert.equal(nav.lowerRooms.filter(r=>r[5]==='F Deck · Second-class room').length,64)
+useDoorCollision(doors.blocks)
+for(const d of panels){
+ assert(!clear(d.x,-d.s,d.level),d.label)
+ for(const sign of [-1,1]){
+   const dx=d.us*sign,dz=-d.ux*sign
+   const eye={x:d.x-dx*.43,z:d.s-dz*.43,y:d.z+1.4}
+   assert(doors.target(eye,{x:dx,z:dz},d.level)===d,JSON.stringify(d))
+ }
+ doors.set(d,true)
+}
+doors.advance(1)
+let failures=0
+for(const path of nav.lowerPaths)for(const speed of [1,3,6])for(const route of [path,[...path].reverse()]){
+ const [x,s,level]=route[0],pos={x,y:-s,level}
+ for(const [u,v,k] of route){
+   const a=u-pos.x,b=-v-pos.y,len=Math.hypot(a,b)
+   const steps=Math.ceil(len/travelSpeed(speed)*30)
+   for(let i=0;i<steps;i++)walk(pos,1,0,Math.atan2(a,b),len/steps/travelSpeed(speed),speed)
+   if(Math.hypot(pos.x-u,pos.y+v)>.001||pos.level!==k||!clear(pos.x,pos.y,k)){
+     if(speed===1)console.log(route,pos,u,v)
+     failures++;break
+   }
+ }
+}
+assert.equal(failures,0)
+console.log(panels.length,'closed and targeted doors,',nav.lowerPaths.length*6,'bidirectional traversals at 1×, 3× and 6×')

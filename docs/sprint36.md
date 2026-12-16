@@ -1,0 +1,19 @@
+# Study 36 · Lower deck circulation
+
+## Review the fit
+
+Use K, then Enter to keep a local note. The [notebook](community-feedback.md) can copy all open notes for review. The labels in the walkthrough describe the fitted spaces. The plan register still groups many rooms together.
+
+### F Deck and stern approaches
+
+The [British inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) gives 64 second-class staterooms in three compartments and direct stair communication. The [comparative F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) shows branches off both alleys, a jog around the turbine and sanitary rooms near the aft stair. Inspect x 1030–2350 of a 6500 px wide rendering, bow right. Use bulkheads L, M, N and O at model stations 141.0484, 158.422, 177.6244 and 194.0836. Start at FTURBINE and FROOMS.
+
+The 24 + 24 + 16 allocation, 1.12 m branch widths and four sanitary compartments are adjustable inspection fits. The regularized pairs do not establish any cabin number, capacity, exact partition, swinging hand or fixture. The two stair approaches stay separate across N. The first mesh test intercepted the old 21 m machinery cap at station 157.59. The revised 12 m upper turbine casing follows the registered opening, with lower shoulders over the machinery. The framing heights are provisional.
+
+Compare the [G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) near x 320–770 and the F plate near x 330–880. FSTERN and GSTERN follow port and starboard alleys around No. 6 hatch. The fit connects the forward end of the existing stair return to the outer rooms at 194.24–202.38 m without a new through passage into the adjoining passenger division. G Deck follows a tighter hull limit. The four rooms per side per deck are a partial blockout. No. 6 hatch, aft sanitary partitions and remaining stern accommodation need separate registration.
+
+The access survey now checks beyond the landing partition. It separately identifies the swimming basin and tests the sloping bath stair using the exported flight index. A sampled plan rectangle establishes neither historical accuracy nor complete access to every space inside.
+
+### Reproduction
+
+After Blender export, run node viewer/check-36.mjs, node viewer/check-29.mjs, node viewer/check-26.mjs, node viewer/check-routes.mjs --survey, python3 plan/access35.py, node viewer/door-audit.mjs --write and npm run build. The route survey samples actual mesh support and a 420 mm torso envelope with leaves open. The door checks exercise closure, targeting and both directions at 1×, 3× and 6×. Preserve inferred dimensions in exterior/lower36.py.

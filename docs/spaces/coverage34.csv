@@ -463,23 +463,23 @@ F052,F,Third-class galley,unconfirmed,,,
 F053,F,Engineering officers,unconfirmed,,,
 F054,F,Reciprocating engine casing,void,,,
 F055,F,Assistant engineers,unconfirmed,,,
-F056,F,Second-class port cabins,unconfirmed,,,
+F056,F,Second-class port cabins,sampled,l,-6.78,158.239
 F057,F,Turbine casing,void,,,
-F058,F,Second-class starboard cabins,unconfirmed,,,
-F059,F,Longitudinal alley · port,unconfirmed,,,
-F060,F,Longitudinal alley · starboard,unconfirmed,,,
-F061,F,Second-class forward rooms · port,unconfirmed,,,
-F062,F,Second-class forward rooms · starboard,unconfirmed,,,
+F058,F,Second-class starboard cabins,sampled,l,6.78,158.239
+F059,F,Longitudinal alley · port,sampled,l,-3.154,163.32
+F060,F,Longitudinal alley · starboard,sampled,l,3.154,163.32
+F061,F,Second-class forward rooms · port,sampled,l,-4.49,162.96
+F062,F,Second-class forward rooms · starboard,sampled,l,4.49,162.96
 F063,F,Landing and sanitary spaces 158.4,sampled,q,-1.85,159.48
-F064,F,Longitudinal alley · port,unconfirmed,,,
-F065,F,Longitudinal alley · starboard,unconfirmed,,,
-F066,F,Second-class after rooms · port,unconfirmed,,,
-F067,F,Second-class after rooms · starboard,unconfirmed,,,
+F064,F,Longitudinal alley · port,sampled,l,-3.128,181.42
+F065,F,Longitudinal alley · starboard,sampled,l,3.128,181.42
+F066,F,Second-class after rooms · port,sampled,l,-4.442,180.27
+F067,F,Second-class after rooms · starboard,sampled,l,4.442,180.27
 F068,F,Landing and sanitary spaces 177.6,sampled,q,1.85,184.731
 F069,F,Longitudinal alley · port,sampled,h,-3.23,203
 F070,F,Longitudinal alley · starboard,sampled,h,3.149,207.7
-F071,F,Third-class stern rooms · port,unconfirmed,,,
-F072,F,Third-class stern rooms · starboard,unconfirmed,,,
+F071,F,Third-class stern rooms · port,sampled,h,-4.423,195.26
+F072,F,Third-class stern rooms · starboard,sampled,h,4.423,195.26
 F073,F,Landing and sanitary spaces 194.1,sampled,h,-0.637,206.841
 F074,F,Afterpeak stores,unconfirmed,,,
 G001,G,Forepeak store and chain space,unconfirmed,,,
@@ -546,8 +546,8 @@ G061,G,Forward third-class rooms · starboard,unconfirmed,,,
 G062,G,Forward landing and hatch access,sampled,r,1.85,184.731
 G063,G,Longitudinal alley · port,sampled,i,-3.23,203
 G064,G,Longitudinal alley · starboard,sampled,i,3.149,207.7
-G065,G,After third-class rooms · port,unconfirmed,,,
-G066,G,After third-class rooms · starboard,unconfirmed,,,
+G065,G,After third-class rooms · port,sampled,i,-4.428,195.26
+G066,G,After third-class rooms · starboard,sampled,i,4.428,195.26
 G067,G,After landing and hatch access,sampled,i,-0.637,206.841
 G068,G,Afterpeak stores,unconfirmed,,,
 Hold001,Hold,Forepeak trimming tank,unconfirmed,,,

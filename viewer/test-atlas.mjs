@@ -19,7 +19,7 @@ try{
    assert(await page.isVisible('#gapkey'))
    await page.click('#gaps')
    assert(!await page.isVisible('#gapkey'))
-   for(const term of ['No walking area','Standing point only','Landing overlap','Separate route sample']){
+   for(const term of ['No walking area','Standing point only','Pool basin','Flight sampled','Separate route sample']){
      await page.fill('#search',term)
      await page.locator('#list button').first().click()
      assert((await page.innerText('#item')).includes(term))

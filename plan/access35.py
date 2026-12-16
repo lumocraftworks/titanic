@@ -43,10 +43,17 @@ for room in atlas['spaces']:
     status='Void' if room['kind']=='V' else ''
     if key in hits:
         status='Main route group' if any(find(i)==largest for i in by_room[key]) else 'Separate route sample'
-    # The lower stair returns overlap the notional alley strips, but
-    # their actual longitudinal partitions have no doors to these alleys.
+    # Require travel beyond the 202.38 m forward landing partition.
     if key in ('F069','F070','G063','G064') and key in hits:
-        status='Landing overlap'
+        if not any(195<s<201 and k in ('h','i') and l<x<r
+                   for i in by_room[key] for x,s,k in routes[i]
+                   for l,r in [room['box'][2:]]):status='Landing overlap'
+    if key=='F025' and not status:status='Pool basin'
+    if key=='F032' and not status:
+        flights=json.loads((root/'dist/form/routes.json').read_text())['stairs']
+        stair=next(i for i,row in enumerate(flights) if row[:3]==['Baths','Bath','e'])
+        if any(any(k==stair for x,s,k in line) and {'Bath','e'}<={p[2] for p in line} for line in routes):
+            status='Flight sampled'
     records.append(dict(id=key,deck=room['deck'],box=room['box'],status=status))
 subprocess.run(['node','viewer/survey-35.mjs'],cwd=root,check=True,input=json.dumps(dict(levels=levels,rooms=records)),text=True)
 records=json.loads((root/'output/room-probes35.json').read_text())
