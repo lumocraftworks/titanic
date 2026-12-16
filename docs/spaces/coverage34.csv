@@ -64,25 +64,25 @@ Boat055,Boat,Deck chair store,unconfirmed,,,
 Boat056,Boat,Third uptake,void,,,
 Boat057,Boat,Starboard service room,unconfirmed,,,
 Boat058,Boat,Starboard stair landing,sampled,T,6.12,106.998
-Boat059,Boat,Port fidley walk,sampled,T,-11.1,111.433
+Boat059,Boat,Port fidley walk,sampled,T,-11.1,111.488
 Boat060,Boat,Third funnel casing and fidley,void,,,
-Boat061,Boat,Starboard fidley walk,sampled,T,11.1,111.433
-Boat062,Boat,Port stewards’ landing,sampled,T,-8.9,115.049
+Boat061,Boat,Starboard fidley walk,sampled,T,11.1,111.488
+Boat062,Boat,Port stewards’ landing,sampled,T,-8.9,114.996
 Boat063,Boat,Stewards’ stair cover,sampled,T,1.345,115.834
 Boat064,Boat,Starboard stewards’ landing,sampled,T,3.396,115.834
-Boat065,Boat,Port walk · Engine-room skylight,sampled,T,-8.9,119.151
+Boat065,Boat,Port walk · Engine-room skylight,sampled,T,-8.9,119.205
 Boat066,Boat,Engine-room skylight,void,,,
-Boat067,Boat,Starboard walk · Engine-room skylight,sampled,T,8.9,119.151
+Boat067,Boat,Starboard walk · Engine-room skylight,sampled,T,8.9,119.205
 Boat068,Boat,Port walk · After stair skylight,sampled,T,-4.85,134.98
 Boat069,Boat,After stair skylight,void,,,
 Boat070,Boat,Starboard walk · After stair skylight,sampled,T,4.85,134.98
-Boat071,Boat,Port walk · Smoking room crown and fourth uptake,sampled,T,-8.9,136.423
+Boat071,Boat,Port walk · Smoking room crown and fourth uptake,sampled,T,-8.9,136.369
 Boat072,Boat,Smoking room crown and fourth uptake,void,,,
-Boat073,Boat,Starboard walk · Smoking room crown and fourth uptake,sampled,T,8.9,136.423
+Boat073,Boat,Starboard walk · Smoking room crown and fourth uptake,sampled,T,8.9,136.369
 Boat074,Boat,Port walk · Second-class stair and lift head,sampled,T,-4.85,157.52
 Boat075,Boat,Second-class stair and lift head,sampled,T,-1.85,161.578
 Boat076,Boat,Starboard walk · Second-class stair and lift head,sampled,T,4.85,157.52
-Boat077,Boat,Aft ladder platform,unconfirmed,,,
+Boat077,Boat,Aft ladder platform,sampled,T,-9.35,169
 A001,A,Forward lookout promenade,unconfirmed,,,
 A002,A,First-class promenade 22.1 · port,sampled,A,-10.18,24.079
 A003,A,First-class promenade 22.1 · starboard,sampled,A,10.18,24.079
@@ -155,11 +155,11 @@ A069,A,Smoking room pantry,sampled,A,1.034,157.08
 A070,A,Verandah café and palm court · port,sampled,A,-5.6,164.407
 A071,A,Verandah café and palm court · starboard,sampled,A,5.6,164.407
 A072,A,Second-class stair bypass · no A exit,void,,,
-A073,A,Aft promenade 164.6,sampled,A,-11.9,164.756
+A073,A,Aft promenade 164.6,sampled,A,-11.9,165.08
 A074,A,Aft promenade 170.4,sampled,A,-0.0,170.573
 A075,A,Aft promenade 172.7,sampled,A,-0.0,172.946
 A076,A,Aft promenade 176.3,unconfirmed,,,
-B001,B,Forecastle and anchor handling,sampled,W,-0.65,-30.85
+B001,B,Forecastle and anchor handling,sampled,W,-5.25,-0.223
 B002,B,Forward assembly space,sampled,B,-4.05,15.426
 B003,B,Officers’ ladder approach · port,sampled,B,-10.18,21.4
 B004,B,Officers’ ladder approach · starboard,sampled,B,10.18,21.4
@@ -199,8 +199,8 @@ B037,B,Restaurant pantry,sampled,B,-2.93,140.53
 B038,B,Restaurant reception lounge,sampled,B,5.7,136.381
 B039,B,À la carte restaurant,sampled,B,-1.85,143.209
 B040,B,Café Parisien,sampled,B,9.036,149.0
-B041,B,Second-class promenade · port,sampled,B,-9.748,162.6
-B042,B,Second-class promenade · starboard,sampled,B,9.749,162.6
+B041,B,Second-class promenade · port,sampled,B,-9.694,162.6
+B042,B,Second-class promenade · starboard,sampled,B,9.695,162.6
 B043,B,Second-class forward entrance and lift,sampled,B,-1.85,161.578
 B044,B,Second-class smoking room,sampled,B,-4.5,164.753
 B045,B,Stores hatches and well approach · port,sampled,B,-10.8,182.641
@@ -519,17 +519,17 @@ G034,G,Starboard wing bunker 2,unconfirmed,,,
 G035,G,Port wing bunker 1,unconfirmed,,,
 G036,G,Boiler casing 1,void,,,
 G037,G,Starboard wing bunker 1,unconfirmed,,,
-G038,G,Engineers’ stores,sampled,i,-11.873,125.445
+G038,G,Engineers’ stores,sampled,i,-11.927,123.11
 G039,G,Engineering passage,sampled,i,-11.09,121.05
 G040,G,Engine-room opening,void,,,
 G041,G,Engineers’ workshop,sampled,i,11.09,121.05
-G042,G,Flour and dry stores,sampled,i,-11.9,145.535
-G043,G,Stores passage by chandlery,sampled,i,-11.09,142.03
+G042,G,Flour and dry stores,sampled,i,-11.95,148.45
+G043,G,Flour store approach,sampled,i,-11.09,158.264
 G044,G,Turbine opening,void,,,
-G045,G,Stewards’ and electrical stores,sampled,i,11.09,142.03
+G045,G,Stewards’ and electrical stores,sampled,i,11.09,158.265
 G046,G,Ice machinery and ice,sampled,i,-9.04,159.19
 G047,G,Stores alley 158.4,sampled,i,-3.95,159.1
-G048,G,Vegetables and poultry,sampled,i,-2.905,161.815
+G048,G,Vegetables and poultry,sampled,i,-2.851,162.405
 G049,G,Ice and eggs,sampled,i,-5.022,163.415
 G050,G,Stores alley 163,sampled,i,-3.95,163.199
 G051,G,Fish and poultry,sampled,i,-1.94,167.52

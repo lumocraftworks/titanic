@@ -256,6 +256,27 @@ for name,lo,hi,x,a,b,w,*_ in nav['stairs']:
         links.append(dict(kind='flight',name=name,points=[['F',a,x,lo],['E',b,x,hi]],width=w,grade='model · comparative stair · fit inferred'))
     if name=='Court return':
         links.append(dict(kind='flight',name=name,points=[['G',a,x,lo],['F',b,x,hi]],width=w,grade='model · comparative stair · fit inferred'))
+# Replace two generic midpoints without renumbering previous review links.
+# Several fitted rooms share one broad machinery-side reservation.
+for leaf in nav['leaves']:
+    if leaf['family']!='LowerLeaf' or leaf['level']!='i' or not 120<leaf['s']<158.5:continue
+    x,s=leaf['x'],leaf['s']
+    name=leaf['label'].split(' · ')[-1]
+    if name=='Service division':
+        ids=['G043','G046'] if x<0 else ['G045','G048']
+        name=('Port' if x<0 else 'Starboard')+' provisions return at M'
+        face='a'
+    else:
+        ids=(['G038','G039'] if s<141 else ['G042','G043']) if x<0 else ['G041' if s<141 else 'G045']
+        face='s' if x<0 else 'p'
+    fit=dict(kind='door',name=name,spaces=ids,face=face,points=[['G',round(s,4),round(x,4),'i']],
+             width=leaf['w'],grade='model · G plate · opening inferred')
+    replace={'Engineer store':'X1083','Dry stores':'X1084'}.get(name) if x<0 else None
+    if replace:
+        old=links[int(replace[1:])-1]
+        assert old['spaces']==ids and old['kind']=='door'
+        old.update(fit)
+    else:links.append(fit)
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

@@ -38835,7 +38835,8 @@
     ]
    ],
    "access": [
-    "X1083"
+    "X1083",
+    "X1256"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -38952,7 +38953,8 @@
    "access": [
     "X194",
     "X195",
-    "X1083"
+    "X1083",
+    "X1256"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -39179,7 +39181,9 @@
     ]
    ],
    "access": [
-    "X283"
+    "X283",
+    "X1259",
+    "X1260"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -39276,7 +39280,8 @@
     ]
    ],
    "access": [
-    "X1084"
+    "X1084",
+    "X1258"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -39284,7 +39289,7 @@
   {
    "id": "G043",
    "deck": "G",
-   "name": "Stores passage by chandlery",
+   "name": "Flour store approach",
    "kind": "R",
    "box": [
     141.0484,
@@ -39375,7 +39380,9 @@
    "access": [
     "X198",
     "X199",
-    "X1084"
+    "X1084",
+    "X1257",
+    "X1258"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -39566,7 +39573,10 @@
     ]
    ],
    "access": [
-    "X284"
+    "X284",
+    "X1261",
+    "X1262",
+    "X1263"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -39616,7 +39626,8 @@
    ],
    "access": [
     "X293",
-    "X891"
+    "X891",
+    "X1257"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -39716,7 +39727,8 @@
     ]
    ],
    "access": [
-    "X892"
+    "X892",
+    "X1261"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -79734,16 +79746,17 @@
   {
    "id": "X1083",
    "kind": "door",
-   "name": "Engineers’ stores",
+   "name": "Engineer store",
    "points": [
     [
      "G",
-     130.5328,
-     -11.71
+     123.1104,
+     -11.71,
+     "i"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · G plate · opening inferred",
+   "width": 0.825,
    "spaces": [
     "G038",
     "G039"
@@ -79753,16 +79766,17 @@
   {
    "id": "X1084",
    "kind": "door",
-   "name": "Flour and dry stores",
+   "name": "Dry stores",
    "points": [
     [
      "G",
-     149.7352,
-     -11.71
+     148.45,
+     -11.71,
+     "i"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · G plate · opening inferred",
+   "width": 0.825,
    "spaces": [
     "G042",
     "G043"
@@ -83026,6 +83040,162 @@
     "F061",
     "E041"
    ]
+  },
+  {
+   "kind": "door",
+   "name": "Oil and paint stores",
+   "spaces": [
+    "G038",
+    "G039"
+   ],
+   "face": "s",
+   "points": [
+    [
+     "G",
+     126.5908,
+     -11.71,
+     "i"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1256"
+  },
+  {
+   "kind": "door",
+   "name": "Port provisions return at M",
+   "spaces": [
+    "G043",
+    "G046"
+   ],
+   "face": "a",
+   "points": [
+    [
+     "G",
+     158.422,
+     -11.09,
+     "i"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1257"
+  },
+  {
+   "kind": "door",
+   "name": "Flour store",
+   "spaces": [
+    "G042",
+    "G043"
+   ],
+   "face": "s",
+   "points": [
+    [
+     "G",
+     154.801,
+     -11.71,
+     "i"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1258"
+  },
+  {
+   "kind": "door",
+   "name": "Engineer store",
+   "spaces": [
+    "G041"
+   ],
+   "face": "p",
+   "points": [
+    [
+     "G",
+     123.1104,
+     11.71,
+     "i"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1259"
+  },
+  {
+   "kind": "door",
+   "name": "Workshop",
+   "spaces": [
+    "G041"
+   ],
+   "face": "p",
+   "points": [
+    [
+     "G",
+     126.5908,
+     11.71,
+     "i"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1260"
+  },
+  {
+   "kind": "door",
+   "name": "Starboard provisions return at M",
+   "spaces": [
+    "G045",
+    "G048"
+   ],
+   "face": "a",
+   "points": [
+    [
+     "G",
+     158.422,
+     11.09,
+     "i"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1261"
+  },
+  {
+   "kind": "door",
+   "name": "Electrical store",
+   "spaces": [
+    "G045"
+   ],
+   "face": "p",
+   "points": [
+    [
+     "G",
+     147.66,
+     11.71,
+     "i"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1262"
+  },
+  {
+   "kind": "door",
+   "name": "Stewards’ store",
+   "spaces": [
+    "G045"
+   ],
+   "face": "p",
+   "points": [
+    [
+     "G",
+     154.011,
+     11.71,
+     "i"
+    ]
+   ],
+   "width": 0.825,
+   "grade": "model · G plate · opening inferred",
+   "id": "X1263"
   }
  ]
 }

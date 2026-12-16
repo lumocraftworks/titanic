@@ -24,6 +24,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **GSTORES** · [G Deck provisions](docs/sprint39.md) | Follow the port return to **FLOUR** or cross to starboard for **ELECTRIC**. The port stair leads up to E via F. |
 | **ENTRY35** · [Boat Deck entrances](docs/sprint35.md) | Face the pair and tap **Open**. Cross the forward Grand to the opposite promenade. |
 | **AFTERD** · [Aft stair hall](docs/sprint35.md#after-third-class-entrance-and-lower-landings) | Try both compartment doors. Turn aft to find the stairs to C and E. |
 | **G1** · [Forward Grand Staircase](docs/sprint34.md) | Inspect **CLOCK**, **DOME** and **GATES**. Walk around the stationary lifts to reach the stairs. |
@@ -53,13 +54,13 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **909 volumes** and the [access register](docs/spaces/access.csv) places **1,577 markers** across 1,255 links as of [Sprint 37](docs/sprint37.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **909 volumes** and the [access register](docs/spaces/access.csv) places **1,585 markers** across 1,263 links as of [Sprint 39](docs/sprint39.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 Your blue arrow marks where you opened the plan and which way you were looking. Choose a destination and **Find a route here**. To start elsewhere, select a room and **Start at selected space**. Follow the deck buttons in order. The route is a guide to sampled areas. It assumes doors can open and may include restricted crew passages.
 
 Search for **R36-001** to inspect one of the [297 inferred lower-deck outlines](docs/spaces/rooms36.csv) within those volumes. Select **Highlight gaps** to see areas with missing or separate walking routes, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
 
-The [door audit](docs/spaces/doors32.csv) tracks 1,003 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+The [door audit](docs/spaces/doors32.csv) tracks 1,005 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 
@@ -120,6 +121,7 @@ node viewer/check-routes.mjs --survey
 python3 plan/access35.py
 python3 plan/paths37.py
 node viewer/check-38.mjs
+node viewer/check-39.mjs
 python3 plan/gaps36.py
 npm run build
 ```

@@ -519,17 +519,17 @@ G034,G,Starboard wing bunker 2,H,90.7564,109.0444,5,14,-13.4112,plan envelope,X2
 G035,G,Port wing bunker 1,H,109.0444,120.0172,-14,-5,-13.4112,plan envelope,X280
 G036,G,Boiler casing 1,V,109.0444,120.0172,-5,5,-13.4112,plan envelope,X234 X235
 G037,G,Starboard wing bunker 1,H,109.0444,120.0172,5,14,-13.4112,plan envelope,X281
-G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-11.71,-13.4112,plan envelope,X1083
-G039,G,Engineering passage,S,120.0172,141.0484,-11.71,-10.51,-13.4112,estimate,X194 X195 X1083
+G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-11.71,-13.4112,plan envelope,X1083 X1256
+G039,G,Engineering passage,S,120.0172,141.0484,-11.71,-10.51,-13.4112,estimate,X194 X195 X1083 X1256
 G040,G,Engine-room opening,V,120.0172,141.0484,-10.51,10.51,-13.4112,plan envelope,
-G041,G,Engineers’ workshop,S,120.0172,141.0484,10.51,14,-13.4112,estimate,X283
-G042,G,Flour and dry stores,H,141.0484,158.422,-14,-11.71,-13.4112,plan envelope,X1084
-G043,G,Stores passage by chandlery,R,141.0484,158.422,-11.71,-10.51,-13.4112,plan envelope,X198 X199 X1084
+G041,G,Engineers’ workshop,S,120.0172,141.0484,10.51,14,-13.4112,estimate,X283 X1259 X1260
+G042,G,Flour and dry stores,H,141.0484,158.422,-14,-11.71,-13.4112,plan envelope,X1084 X1258
+G043,G,Flour store approach,R,141.0484,158.422,-11.71,-10.51,-13.4112,plan envelope,X198 X199 X1084 X1257 X1258
 G044,G,Turbine opening,V,141.0484,158.422,-10.51,10.51,-13.4112,plan envelope,
-G045,G,Stewards’ and electrical stores,H,141.0484,158.422,10.51,14,-13.4112,plan envelope,X284
-G046,G,Ice machinery and ice,H,158.422,163,-14,-4.81,-13.4112,plan envelope,X293 X891
+G045,G,Stewards’ and electrical stores,H,141.0484,158.422,10.51,14,-13.4112,plan envelope,X284 X1261 X1262 X1263
+G046,G,Ice machinery and ice,H,158.422,163,-14,-4.81,-13.4112,plan envelope,X293 X891 X1257
 G047,G,Stores alley 158.4,R,158.422,163,-4.81,-3.09,-13.4112,plan envelope,X891 X892 X1206
-G048,G,Vegetables and poultry,H,158.422,163,-3.09,14,-13.4112,plan envelope,X892
+G048,G,Vegetables and poultry,H,158.422,163,-3.09,14,-13.4112,plan envelope,X892 X1261
 G049,G,Ice and eggs,H,163,168,-14,-4.81,-13.4112,plan envelope,X893
 G050,G,Stores alley 163,R,163,168,-4.81,-3.09,-13.4112,plan envelope,X893 X894 X1206 X1207
 G051,G,Fish and poultry,H,163,168,-3.09,14,-13.4112,plan envelope,X294 X324 X894
