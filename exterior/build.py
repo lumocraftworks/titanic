@@ -141,6 +141,8 @@ lights=lights27.apertures(q,register,sheer)
 skin.cabins={(o['hand'],o['s']) for o in lights}
 paint=q.paint56
 cuts=sorted({s for s,_ in paint['edgeDepth']}|{o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+from counter56 import counter
+counter_panel=counter(register['counter56'],cuts,curve,upper,absolute)
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -170,9 +172,9 @@ for s,t in zip(cuts,cuts[1:]):
                 assert l[2]<y-w<y<h[2] and L[2]<Y-w<Y<H[2], (s,t,points,y,Y)
                 p0,p1=(*l[:2],y-w),(*l[:2],y)
                 r0,r1=(*L[:2],Y-w),(*L[:2],Y)
-                absolute('hull',[l,p0,r0,L][::sign],part='UpperSide')
+                counter_panel('hull',[l,p0,r0,L],sign)
                 absolute('yellow',[p0,p1,r1,r0][::sign],part='Sheer')
-                absolute('chalk',[p1,h,H,r1][::sign],part='UpperSide')
+                counter_panel('chalk',[p1,h,H,r1],sign)
         light=next((o for o in lights if o['hand']==sign and abs((s+t)/2-o['s'])<o['w']),None)
         if light:
             def tip(row,k):return (*row[0][:2],light['z']+k*light['h'])

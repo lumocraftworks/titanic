@@ -22,7 +22,7 @@ Use Bob Read’s [Titanic Plans, sheets 1–3](https://titanic-cad-plans.website
 
 ## What remains uncertain
 
-The 127 mm stripe is a working estimate from figure 3, roughly nine pixels against a 32-pixel letter. Perspective, print contrast and counter curvature limit the photographic comparison. No dimensioned yard offset for either word or stripe width was established. The [colour guide](https://titanic-plan.de/downloads/color-guide.pdf#page=6) informs the colour separation. The counter still lacks the upper lights visible in figure 4. No opening coordinates changed.
+The 127 mm stripe is a working estimate from figure 3, roughly nine pixels against a 32-pixel letter. Perspective, print contrast and counter curvature limit the photographic comparison. No dimensioned yard offset for either word or stripe width was established. The [colour guide](https://titanic-plan.de/downloads/color-guide.pdf#page=6) informs the colour separation. [Sprint 56](sprint56.md) adds the upper lights visible in figure 4.
 
 Rebuild with exterior/build.py. Run viewer/check-skin.mjs against the GLB for both sides, letter heights and boundary drops. Run viewer/check-form.mjs, viewer/check-27.mjs and viewer/window-audit.mjs for hull and sightline checks.
 

@@ -4,6 +4,7 @@ C,starboard,-30.800,4.258,0.731,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,port,-28.350,-5.495,0.621,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,starboard,-28.350,5.495,0.621,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,port,-27.150,-6.063,-0.958,0.247,0.247,0.290,shell.Lights.glass,surface,5,,
+C,starboard,-27.120,6.077,-0.960,0.247,0.247,0.290,shell.Lights.glass,surface,5,,
 C,port,-26.550,-6.330,0.537,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 D,port,-26.550,-6.172,-2.763,0.291,0.255,0.300,shell.Lights.glass,surface,5,,
 E,port,-26.550,-3.595,-5.293,0.212,0.213,0.250,shell.Lights.glass,surface,5,,
@@ -37,6 +38,7 @@ D,starboard,-20.700,8.264,-3.042,0.255,0.255,0.300,shell.Lights.glass,surface,5,
 E,port,-20.000,-5.480,-5.611,0.213,0.213,0.250,shell.Lights.glass,surface,5,,
 E,starboard,-20.000,5.480,-5.611,0.213,0.213,0.250,shell.Lights.glass,surface,5,,
 C,port,-19.350,-8.879,0.182,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
+C,starboard,-19.320,8.887,-1.309,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,port,-19.300,-8.893,-1.310,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,starboard,-19.300,8.893,0.180,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 E,port,-18.650,-5.849,-5.686,0.212,0.213,0.250,shell.Lights.glass,surface,5,,
@@ -2122,3 +2124,11 @@ C,port,219.900,-9.889,-2.813,0.238,0.238,0.280,shell.Lights.glass,surface,5,,
 C,starboard,219.900,9.889,-2.813,0.238,0.238,0.280,shell.Lights.glass,surface,5,,
 C,port,221.350,-9.591,-1.404,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
 C,starboard,221.400,9.581,-1.403,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
+C,port,225.031,-8.540,-1.300,0.260,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,starboard,225.031,8.540,-1.300,0.260,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,port,228.006,-6.606,-1.190,0.218,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,starboard,228.006,6.606,-1.190,0.218,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,port,230.322,-3.702,-1.093,0.261,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,starboard,230.403,3.528,-1.091,0.250,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,port,230.737,-1.354,-1.061,0.285,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing
+C,starboard,230.761,1.174,-1.061,0.285,0.288,0.360,shell.CounterLight.glass,counter recess,5,sprint56,counter glazing

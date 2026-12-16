@@ -8,12 +8,15 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {nav,q,sheer} from './walk.js'
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
 const rows=[]
-let wall,skin,portsMesh
+let wall,skin,portsMesh,counterGlass,counterIron,counterRim
 const upperSkin=[]
 const add=(group,x,s,z,w,h,status)=>rows.push({group,x,s,z,w,h,status})
 // Weld coincident triangle corners across normal splits before finding components.
 function inspect(o){
  const group=o.userData.name
+ if(group==='shell.CounterLight.glass')counterGlass=o
+ if(group==='shell.CounterLight.iron')counterIron=o
+ if(group==='shell.CounterRim.port')counterRim=o
  if(group==="shell.chalk")wall=o
  if(["shell.UpperSide.chalk","shell.UpperSide.hull","shell.Sheer.yellow"].includes(group))upperSkin.push(o)
  if(group==="shell.hull")skin=o
@@ -148,6 +151,37 @@ for(const mesh of [skin,...upperSkin,portsMesh]){
  mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
  mesh.raycast=acceleratedRaycast
 }
+// Approach along the local normal around the counter. Both the aft-facing
+// panes and those turning onto the quarters must be visible through steel.
+const counter=rows.filter(r=>r.group==='shell.CounterLight.glass')
+assert.equal(counter.length,8)
+for(const mesh of [counterGlass,counterIron,counterRim])mesh.material.side=DoubleSide
+for(const [x,drop,diameter] of schedule.counter56){
+ const glazed=drop<1,mesh=glazed?counterGlass:counterIron
+ const points=mesh.geometry.attributes.position
+ const box=new Box3()
+ for(let i=0;i<points.count;i++){
+  const v=new Vector3().fromBufferAttribute(points,i).applyMatrix4(mesh.matrixWorld)
+  if(Math.abs(v.x-x)<.3)box.expandByPoint(v)
+ }
+ const centre=box.getCenter(new Vector3()),span=box.getSize(new Vector3())
+ assert(!box.isEmpty()&&near(centre.x,x,.06)&&near(span.y,.8*diameter))
+ assert(near(sheer(centre.z)-centre.y,drop,.05))
+ const normal=new Vector3(Math.sign(x)*span.z,0,span.x).normalize()
+ const across=new Vector3(normal.z,0,-normal.x)
+ const tests=[[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]]
+ for(const [u,v] of tests){
+  const start=centre.clone().addScaledVector(normal,.6).addScaledVector(across,u*diameter)
+  start.y+=v*diameter
+  const hit=new Raycaster(start,normal.clone().negate(),0,.8).intersectObjects([mesh,counterRim,...upperSkin])[0]
+  assert(hit?.object===mesh,'counter obstruction at '+x+' '+u+' '+v)
+ }
+ if(glazed){
+  const r=counter.find(r=>near(r.x,centre.x))
+  assert.equal(r.status,'component')
+  Object.assign(r,{status:'counter recess',mark:diameter,probes:tests.length})
+ }
+}
 for(const r of rows.filter(o=>o.status==='surface')){
  const k=Math.sign(r.x)
  r.probes=0
@@ -173,7 +207,8 @@ for(const r of smoke){
 const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).map(([g,a])=>[g,a.length]))
 console.log(tally)
 assert.equal(tally.through,170)
-assert.equal(tally.surface,1038)
+assert.equal(tally.surface,1040)
+assert.equal(tally['counter recess'],8)
 assert.equal(tally['B bay'],140)
 assert.equal(tally['single aligned'],75)
 assert.equal(tally['A inner'],22)
@@ -219,7 +254,7 @@ for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=status==='component'?families.find(([re])=>re.test(group)):null
+ const ref=status==='counter recess'?[null,'sprint56','counter glazing']:status==='component'?families.find(([re])=>re.test(group)):null
  if(status==='component')assert(ref,group)
  lines.push([band,side,fmt(s),fmt(x),fmt(z),fmt(w),fmt(h),fmt(mark),group,status,probes,ref?.[1],ref?.[2]].join(','))
 }
