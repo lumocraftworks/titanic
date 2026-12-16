@@ -44,14 +44,25 @@ def install(q,nav,batches):
         turbine=a==L
         width=12 if turbine else 21
         frame=8.98 if turbine else 11.73
-        plate(t,0,a,min(b,157.72),13.55,width,.11,'chalk')
+        _,u0,u1,_=q.shop49
+        fore,aft=u0-1.26,u1+1.26
+        if turbine:plate(t,0,a,min(b,157.72),13.55,width,.11,'chalk')
+        else:
+            for start,stop,hull in [(a,fore,width),(fore,aft,18.16),(aft,b,width)]:
+                plate(t,0,start,stop,13.55,hull,.11,'chalk')
         for hand in [-1,1]:
             if turbine:
                 plate(t,hand*8.16,a,M-.14,10.93,4.32,.1,'chalk')
                 plate(t,hand*5.97,a,157.72,10.93,.06,2.62,'chalk')
-            plate(t,hand*10.25,a,b,floor,.13,frame+.09,'chalk')
+            # Step the casing inboard for the two F/G ladderways.
+            spans=[(a,b,frame+.09)] if turbine else [(a,fore,frame+.09),(fore,aft,8.84-floor),(aft,b,frame+.09)]
+            for start,stop,height in spans:
+                plate(t,hand*10.25,start,stop,floor,.13,height,'chalk')
             for i in range(1,int((b-a)/pitch)+1):
                 u=a+i*pitch
+                if not turbine and fore-.16<u<aft+.16:
+                    plate(t,hand*9.94,u-.082,u+.082,floor,.63,8.84-floor)
+                    continue
                 t.box('port',hand*9.94,-u,floor,.63,.164,frame,True)
                 t.box('port',hand*9.63,-u,floor,.095,.32,frame,True)
                 t.box('port',hand*width*.24,-u,13.28,width*.48,.18,.28,True)

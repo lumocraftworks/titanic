@@ -382,8 +382,8 @@ X192,proposed,Linen service,inferred,,E011 F020 F021,1,E,46,-6,
 X192,proposed,Linen service,inferred,,E011 F020 F021,2,F,46,-6,
 X193,flight,Engineers port,model · comparative stair · fit inferred,1.08,E036 F053,1,E,139,-11.09,E
 X193,flight,Engineers port,model · comparative stair · fit inferred,1.08,E036 F053,2,F,136.1,-11.09,l
-X194,proposed,Engineering access,inferred,,F053 F054 G039,1,F,136,-6,
-X194,proposed,Engineering access,inferred,,F053 F054 G039,2,G,136,-11.09,
+X194,flight,Oil stores descent,model · inferred casing stair,1.08,F053 G039 G069,1,F,132.6,-9.78,l
+X194,flight,Oil stores descent,model · inferred casing stair,1.08,F053 G039 G069,2,G,130,-9.78,i
 X195,proposed,Engineering access,inferred,,G039 Orlop020,1,G,136,-11.09,
 X195,proposed,Engineering access,inferred,,G039 Orlop020,2,Orlop,136,-6,
 X196,proposed,Engineering access,inferred,,Orlop020 Hold017,1,Orlop,136,-6,
@@ -544,8 +544,8 @@ X281,proposed,Wing bunker chute J,inferred,,G037 Orlop018,1,G,110.4444,7,
 X281,proposed,Wing bunker chute J,inferred,,G037 Orlop018,2,Orlop,110.4444,7,
 X282,flight,Engineers starboard,model · comparative stair · fit inferred,1.08,E049 F055,1,E,140.08,9.98,E
 X282,flight,Engineers starboard,model · comparative stair · fit inferred,1.08,E049 F055,2,F,140.08,12.56,l
-X283,proposed,Workshop,inferred,,F055 G041,1,F,130,11.09,
-X283,proposed,Workshop,inferred,,F055 G041,2,G,130,11.09,
+X283,flight,Workshop descent,model · inferred casing stair,1.08,F055 G041 G070,1,F,132.6,9.78,l
+X283,flight,Workshop descent,model · inferred casing stair,1.08,F055 G041 G070,2,G,130,9.78,i
 X284,proposed,Stores,inferred,,G045 Orlop021,1,G,149,11.09,
 X284,proposed,Stores,inferred,,G045 Orlop021,2,Orlop,149,11.09,
 X285,proposed,Second-class stair,inferred,,E021 F058,1,E,152,7,

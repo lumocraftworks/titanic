@@ -209,6 +209,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
  ['STORES','E Deck · Stores stair',-10.28,158.64,Math.PI,-.59,'E'],
  ['GSTORES','G Deck · Cold stores',-3.95,159.1,Math.PI,-.1,'i'],
+ ...[-1,1].map(h=>[h<0?'OILSTAIR':'SHOPSTAIR','F Deck · '+(h<0?'Oil stores':'Workshop')+' descent (inferred)',h*q.shop49[0],q.shop49[2]+.63,0,-.58,'l']),
  ['WORKSHOP','G Deck · Engineers’ workshop inspection',12.13,126.91,Math.PI,-.14,'i'],
  ['OILSTORE','G Deck · Engineers’ stores inspection',-12.13,126.91,Math.PI,-.14,'i'],
  ['FLOUR','G Deck · Flour store inspection',-11.09,154.801,-Math.PI/2,-.14,'i'],
@@ -784,6 +785,8 @@ export function guidance(pos){
  if(pos.level==='g'&&s>6.6&&pos.x<0)return 'Port return beside the court · at station 14 turn outboard and face forward to climb to F'
  if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
  if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
+ if(pos.level==='i'&&s<141)return a>11.71?'Return inboard through the forward door':'At the inboard opening near 129 m turn aft to climb to F'
+ if(pos.level==='l'&&Math.abs(s-q.shop49[2]-.63)<1.2)return 'Turn inboard and face forward to descend to G'
  if(pos.level==='l'&&s<141)return pos.x<0?'Walk aft to climb to the mess on E':'Walk aft, turn outboard and climb inboard to E'
  if(pos.level==='l'&&pos.x< -8.4&&s>161.81&&s<163.07)return 'Face forward · outboard to E · inboard to G'
  if(pos.level==='i'&&s>145.7&&s<=158.5)return a>11.71?'Exit inboard, then follow the alley aft to the provisions stair':'Open the division door aft and turn inboard for the provisions stair'

@@ -461,7 +461,7 @@ F050,F,No. 1 casing,V,109.74,120.0172,-3,3,-11.2776,plan envelope,
 F051,F,Galley and bakery approach,S,109.74,120.0172,3,6,-11.2776,estimate,X1077
 F052,F,Third-class galley,S,109.74,120.0172,6,14,-11.2776,estimate,X1007 X1078
 F053,F,Engineering officers,C,120.0172,141.0484,-14,-6,-11.2776,estimate,X193 X194
-F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,X194
+F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,
 F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X282 X283
 F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X197 X198 X323
 F057,F,Turbine casing,V,141.0484,158.422,-6,6,-11.2776,plan envelope,X170 X197 X198
@@ -950,6 +950,8 @@ D075,D,Salad pantry,S,122.67,124.51,-13.34,-10.62,-5.9436,inquiry · comparative
 D076,D,Glass pantry,S,121.63,124.51,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488
 D077,D,Port pantry return aft,S,115,124.51,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1487 X1489 X1490
 D078,D,Starboard pantry return aft,S,115,124.51,8.4,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488 X1491 X1492
+G069,G,Oil stores descent landing,R,128.74,130,-10.49,-9.07,-13.4112,model · inferred casing stair,X194
+G070,G,Workshop descent landing,R,128.74,130,9.07,10.49,-13.4112,model · inferred casing stair,X283
 D079,D,Stores passage,R,138.23,151.6,-9.94,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1061 X1239 X1497 X1498
 D080,D,Medical passage,R,138.23,154.69,6.52,8.16,-5.9436,inquiry · comparative D plan · fit inferred,X819 X1063 X1240 X1493 X1494 X1495
 D081,D,Hospital side ward,S,146.25,150.55,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494

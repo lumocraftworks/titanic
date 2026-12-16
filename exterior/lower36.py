@@ -365,7 +365,8 @@ def stores(ctx):
         side=Wing(ctx,'l',hand,2.27)
         a,b=120.36,136.1 if hand<0 else 137.89
         side.slab(a,b,10.51,11.71)
-        side.side(10.51,a,b)
+        from engineering37 import shop_landing
+        shop_landing(side,a,b)
         side.end(a,10.51,11.71)
         step=(b-a)/5
         label='Engineering officers' if hand<0 else 'Assistant engineers'

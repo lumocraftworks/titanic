@@ -34006,9 +34006,7 @@
      -13.1496
     ]
    ],
-   "access": [
-    "X194"
-   ],
+   "access": [],
    "grade": "plan envelope"
   },
   {
@@ -60033,6 +60031,68 @@
    "grade": "inquiry · comparative D plan · fit inferred"
   },
   {
+   "id": "G069",
+   "deck": "G",
+   "name": "Oil stores descent landing",
+   "kind": "R",
+   "box": [
+    128.74,
+    130,
+    -10.489999999999998,
+    -9.07
+   ],
+   "strip": [
+    [
+     128.74,
+     -10.49,
+     -9.07,
+     -15.3174
+    ],
+    [
+     130.0,
+     -10.49,
+     -9.07,
+     -15.3145
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X194"
+   ],
+   "grade": "model · inferred casing stair"
+  },
+  {
+   "id": "G070",
+   "deck": "G",
+   "name": "Workshop descent landing",
+   "kind": "R",
+   "box": [
+    128.74,
+    130,
+    9.07,
+    10.489999999999998
+   ],
+   "strip": [
+    [
+     128.74,
+     9.07,
+     10.49,
+     -15.3174
+    ],
+    [
+     130.0,
+     9.07,
+     10.49,
+     -15.3145
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X283"
+   ],
+   "grade": "model · inferred casing stair"
+  },
+  {
    "id": "D079",
    "deck": "D",
    "name": "Stores passage",
@@ -65057,26 +65117,28 @@
   },
   {
    "id": "X194",
-   "kind": "proposed",
-   "name": "Engineering access",
+   "kind": "flight",
+   "name": "Oil stores descent",
    "points": [
     [
      "F",
-     136,
-     -6
+     132.6,
+     -9.78,
+     "l"
     ],
     [
      "G",
-     136,
-     -11.09
+     130,
+     -9.78,
+     "i"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 1.08,
+   "grade": "model · inferred casing stair",
    "spaces": [
     "F053",
-    "F054",
-    "G039"
+    "G039",
+    "G069"
    ]
   },
   {
@@ -67030,25 +67092,28 @@
   },
   {
    "id": "X283",
-   "kind": "proposed",
-   "name": "Workshop",
+   "kind": "flight",
+   "name": "Workshop descent",
    "points": [
     [
      "F",
-     130,
-     11.09
+     132.6,
+     9.78,
+     "l"
     ],
     [
      "G",
      130,
-     11.09
+     9.78,
+     "i"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 1.08,
+   "grade": "model · inferred casing stair",
    "spaces": [
     "F055",
-    "G041"
+    "G041",
+    "G070"
    ]
   },
   {

@@ -36,3 +36,27 @@ def build(ctx):
     f.piece(s-.61,s+.61,10.51,u,-.085,.085,'deck')
     nav['lowerPaths'].append([[8.31,123.17,'E'],[8.31,s,'E'],[13.04,s,'l'],
                               [13.04,138.61,'l'],[11.09,138.61,'l'],[11.09,121.05,'l']])
+
+def shop_landing(w,a,b):
+    """Inferred F–G ladderways beside the casing. Keep L closed."""
+    x,u,v,width=w.q.shop49
+    fore,aft=u-1.26,v+1.26
+    low=w.k=='i'
+    start,end=(fore,u) if low else (v,aft)
+    w.side(10.51,a,start)
+    w.side(10.51,end,b)
+    w.area(start,end,9.08,10.51)
+    w.piece(start,end,9.08,10.51,-.085,.085,'deck')
+    if low:
+        w.piece(fore,u,9.08,10.51,w.head,.04)
+    else:
+        w.piece(fore,aft,9.08,10.51,w.head,.04)
+    w.end(fore if low else aft,9.08,10.51)
+    w.side(9.08,fore,aft)
+    if low:
+        w.piece(aft-.037,aft+.037,9.08,10.51,0,w.q.levels["l"]-w.z(u))
+        w.piece(fore,aft,9.04,9.12,w.head,w.q.levels['l']-w.z(u)-w.head)
+        X=w.x(x)
+        lane=w.x(11.09)
+        w.nav['lowerPaths'].append([[lane,121.05,'l'],[lane,v+.63,'l'],[X,v+.63,'l'],
+                                   [X,u-.63,'i'],[lane,u-.63,'i'],[lane,121.05,'i']])

@@ -42,7 +42,4 @@ G032,Port wing bunker 2,No walking area,X277,Check bunker sections for a coal do
 G034,Starboard wing bunker 2,No walking area,X278,Check bunker sections for a coal door or inspection hatch. Do not assume a walking floor.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf
 G035,Port wing bunker 1,No walking area,X280,Check bunker sections for a coal door or inspection hatch. Do not assume a walking floor.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf
 G037,Starboard wing bunker 1,No walking area,X281,Check bunker sections for a coal door or inspection hatch. Do not assume a walking floor.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf
-G038,Engineers’ stores,Separate route sample,X1083 X1256,Match machinery sections to platform elevations and identify restricted ladder landings.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf
-G039,Engineering passage,Separate route sample,X194 X195 X1083 X1256,Match machinery sections to platform elevations and identify restricted ladder landings.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf
-G041,Engineers’ workshop,Separate route sample,X283 X1259 X1260,Match machinery sections to platform elevations and identify restricted ladder landings.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf
 G068,Afterpeak stores,No walking area,X205 X289,Locate peak access hatch or ladder on the adjoining deck and verify deckhead clearance.,https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf

@@ -473,6 +473,19 @@ for i,hand in enumerate((-1,1)):
     pantry_link(hand*9.51,mid,1.35,side+' outer serving aisle',wing,aft)
     links[1058+i]['spaces']=[f'D{aft:03}' if t==room['id'] else t for t in links[1058+i]['spaces']]
     links[1058+i].update(kind='proposed',grade='inferred · closed at galley boundary')
+# Replace proposals only after the original room adjacency pass.
+for i,(n,ids) in enumerate([(194,['F053','G039']),(283,['F055','G041'])]):
+    x,u,v,w=q['shop49']
+    if not i:x=-x
+    name=('Oil stores' if not i else 'Workshop')+' descent'
+    add('G',u-1.26,u,*sorted((x-.71,x+.71)),'R',name+' landing')
+    spaces[-1]['grade']='model · inferred casing stair'
+    byid[spaces[-1]['id']]=spaces[-1]
+    ids.append(spaces[-1]['id'])
+    links[n-1].update(kind='flight',name=name,
+                      spaces=ids,width=w,grade='model · inferred casing stair',
+                      points=[['F',v,x,'l'],['G',u,x,'i']])
+
 # Keep earlier access numbers stable while replacing estimated room pairs.
 fitted_d_space(34,'Starboard galley scullery and stores','S',130,134.8,8.4,11)
 fitted_d_space(36,'Second-class pantry passage and stores','S',138.23,147,-8.4,-6)

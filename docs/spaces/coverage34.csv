@@ -520,9 +520,9 @@ G035,G,Port wing bunker 1,unconfirmed,,,
 G036,G,Boiler casing 1,void,,,
 G037,G,Starboard wing bunker 1,unconfirmed,,,
 G038,G,Engineers’ stores,sampled,i,-11.927,123.11
-G039,G,Engineering passage,sampled,i,-11.09,121.05
+G039,G,Engineering passage,sampled,i,-10.742,129.37
 G040,G,Engine-room opening,void,,,
-G041,G,Engineers’ workshop,sampled,i,11.09,121.05
+G041,G,Engineers’ workshop,sampled,i,10.742,129.37
 G042,G,Flour and dry stores,sampled,i,-11.95,148.45
 G043,G,Flour store approach,sampled,i,-11.09,158.264
 G044,G,Turbine opening,void,,,
@@ -950,6 +950,8 @@ D075,D,Salad pantry,sampled,d,-10.796,123.55
 D076,D,Glass pantry,sampled,d,10.796,123.05
 D077,D,Port pantry return aft,sampled,d,-8.649,116.25
 D078,D,Starboard pantry return aft,sampled,d,8.649,116.25
+G069,G,Oil stores descent landing,sampled,i,-9.78,129.68
+G070,G,Workshop descent landing,sampled,i,9.78,129.68
 D079,D,Stores passage,sampled,d,-8.637,140.4
 D080,D,Medical passage,sampled,d,6.696,153.14
 D081,D,Hospital side ward,sampled,d,8.417,148.24

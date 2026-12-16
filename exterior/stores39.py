@@ -56,7 +56,8 @@ def engineers(ctx,hand):
     # Store boundary about 86 of 318 pixels aft of K.
     seam=a+(b-a)*86/318
     w.slab(a,b,10.51,11.71)
-    w.side(10.51,a,b)
+    from engineering37 import shop_landing
+    shop_landing(w,a,b)
     for s in [a,b]:w.end(s,10.51,11.71)
     start=[(11.09,121.05)]
     w.row(a,seam,11.71,13.44,1,'Engineer store',start,11.09)
