@@ -55,7 +55,7 @@ Start with the [source register](docs/sources.md). Distinguish evidence for Tita
 
 For example, the [second-class dining saloon study](docs/sprint23.md#what-the-evidence-supports) compares a 70-foot inquiry measurement with a 71-foot published account. The model uses approximately 70 feet between wall centres. The clear distance depends on the lining thickness, which remains uncertain. Walking the room successfully verifies clearance. It can’t resolve that historical question.
 
-**Include evidence with each commit.** Cite the exact source or tracked study section, separate documented facts from comparisons and estimates, and describe how you checked the change. See the [example commit](CONTRIBUTING.md#evidence-belongs-with-each-commit) and [asset standards](docs/asset-standards.md).
+**Include evidence with each commit.** Include an `Evidence:` explanation and a direct public `Source:` URL in every commit body, separate documented facts from comparisons and estimates, and describe how you checked the change. See the [example commit](CONTRIBUTING.md#evidence-belongs-with-each-commit) and [asset standards](docs/asset-standards.md).
 
 For exterior work, see the studies of the [hull](docs/form.md), [shell openings](docs/skin.md), [boats and davits](docs/outfit.md), [cargo gear and pipework](docs/fittings.md), [promenades](docs/sprint17.md) and [crew access](docs/sprint16.md).
 

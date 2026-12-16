@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node tools/evidence.mjs --message "$1"

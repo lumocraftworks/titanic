@@ -1,0 +1,17 @@
+name: Commit evidence
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '25'
+      - name: Check every new commit, excluding the synthetic pull request merge
+        run: node tools/evidence.mjs "${{ github.event.pull_request.head.sha || github.sha }}"

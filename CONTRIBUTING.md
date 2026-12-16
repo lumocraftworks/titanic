@@ -4,7 +4,13 @@ Research, archival transcription, 3D modeling, materials, viewer code, and revie
 
 ## Evidence belongs with each commit
 
-Every commit that changes a historical claim, geometry or access route must carry its evidence. Put a short record in the commit body or link from the body to a specific section of a tracked research note available at that commit. Include new evidence in the same commit as the change. Several commits may cite the same study if each identifies the relevant finding. Keep the references when squashing.
+Every new commit needs an `Evidence:` line explaining what supports the change and at least one `Source:` line containing a public HTTP or HTTPS URL. Put these in the body, including on merges, reverts and small fixes. Give each source its own line. Use direct links to historical material for historical claims. For code, deployment or documentation, link to the relevant specification, issue, test report, or a permanent link to the affected file at a supporting revision. Never include private review links, credentials or personal data.
+
+Write a short subject in everyday language. An optional `Update:` line gives visitors a separate one-sentence summary for What’s New. Use a `Topic:` line to select Rooms, Routes, Exterior, Explorer, Research or Project. Source URLs appear publicly alongside the update.
+
+Install the local check with `git config --local core.hooksPath .githooks` if you have no custom hooks. Otherwise call `node tools/evidence.mjs --message "$1"` from your commit-msg hook. Run `node tools/evidence.mjs` before opening a PR. CI checks all commits after `24535b2` without rewriting earlier history. The check validates structure. Reviewers still need to open the links and confirm support for each claim. Preserve the fields when squashing or merging.
+
+Include the detailed evidence below in the same commit or point to a specific section of a tracked study in the commit body.
 
 | Include | What a reviewer needs |
 | --- | --- |
@@ -19,6 +25,10 @@ For example, a commit revising the second-class dining saloon could include this
 D Deck, D044–D046 and D048. Set wall centres at 154.69 and 176.03 m aft
 of the forecastle break. Model span 21.34 m.
 
+Update: The second-class dining saloon now follows the inquiry’s 70-foot measurement.
+Topic: Rooms
+Source: https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php
+Source: https://www.encyclopedia-titanica.org/passenger-accommodation.html
 Evidence: docs/sprint23.md, “What the evidence supports”, D saloon row.
 Documented: Titanic inquiry gives 70 ft (21.336 m).
 Comparative: 1911 Shipbuilder account gives 71 ft.
