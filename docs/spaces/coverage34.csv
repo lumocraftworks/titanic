@@ -259,10 +259,10 @@ C073,C,Third-class bar,sampled,C,-8.549,202.13
 C074,C,Third-class general room aft,sampled,C,3.51,206.916
 C075,C,Steam steering and capstan machinery,sampled,C,0.66,214.729
 D001,D,Forepeak store,unconfirmed,,,
-D002,D,Firemen’s watch quarters · port,sampled,U,-5.1,-10.89
-D003,D,Firemen’s watch quarters · starboard,sampled,U,5.1,-10.89
-D004,D,Firemen’s lavatory and spiral head · port,unconfirmed,,,
-D005,D,Firemen’s lavatory and spiral head · starboard,unconfirmed,,,
+D002,D,Firemen’s watch quarters · port,sampled,U,-3.36,-11.905
+D003,D,Firemen’s watch quarters · starboard,sampled,U,3.36,-11.905
+D004,D,Crew washroom · port,sampled,U,-6.63,-11.491
+D005,D,Crew washroom · starboard,sampled,U,6.63,-11.491
 D006,D,Third-class enclosed promenade and ladder banks,sampled,U,-5.703,6.22
 D007,D,Longitudinal alley · port,unconfirmed,,,
 D008,D,Longitudinal alley · starboard,sampled,d,5.8,47.813
@@ -942,3 +942,5 @@ C369,C,Deck hands’ cabin,sampled,L,-4.546,-17.26
 C370,C,Greasers’ mess,sampled,L,4.546,-14.45
 C371,C,Lamp trimmer and storekeeper,sampled,L,4.546,-17.26
 C372,C,Crew passage around No. 1,sampled,L,-2.15,-16.38
+D071,D,Crew landing and spiral heads,sampled,U,-5.1,-10.89
+D072,D,No. 1 hatch trunk,void,,,

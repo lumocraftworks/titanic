@@ -239,13 +239,13 @@ X119,threshold,Passage transfer,model,2.7432000000000016,E068,1,E,163.32,2.85,k
 X119,threshold,Passage transfer,model,2.7432000000000016,E068,2,E,163.32,2.95,k
 X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,1,E,181.42,2.85,k
 X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,2,E,181.42,2.95,k
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,1,B,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,2,C,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,3,D,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,4,E,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,5,F,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,6,G,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D002 D003 E003 E004 F002 G002 G003 Orlop002,7,Orlop,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,1,B,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,2,C,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,3,D,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,4,E,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,5,F,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,6,G,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,7,Orlop,-13.75,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,1,C,2.69,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,2,D,2.69,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,3,E,2.69,0,
@@ -468,8 +468,8 @@ X235,proposed,Stokehold access J,inferred,,G036 Orlop019,1,G,114.0444,-4,
 X235,proposed,Stokehold access J,inferred,,G036 Orlop019,2,Orlop,114.0444,-4,
 X236,proposed,Stokehold access J,inferred,,Orlop019 Hold016,1,Orlop,114.0444,-4,
 X236,proposed,Stokehold access J,inferred,,Orlop019 Hold016,2,Hold,114.0444,-4,
-X237,spiral,Firemen’s spiral,model · fit inferred,,D002 E003,1,D,-10.02,-1.28,
-X237,spiral,Firemen’s spiral,model · fit inferred,,D002 E003,2,E,-10.02,-1.28,
+X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E003,1,D,-10.02,-1.28,
+X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E003,2,E,-10.02,-1.28,
 X238,spiral,Firemen’s spiral,model · fit inferred,,E003 F002,1,E,-10.02,-1.28,
 X238,spiral,Firemen’s spiral,model · fit inferred,,E003 F002,2,F,-10.02,-1.28,
 X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,1,F,-10.02,-1.28,
@@ -486,8 +486,8 @@ X246,threshold,Forward entrance,model · opening or closed leaf,0.93,B002 B005,1
 X247,threshold,Second-class landing,model · opening or closed leaf,2.89,B043,1,B,163.095,-3.05,
 X248,threshold,Boarding lobby,model · opening or closed leaf,1.75,B014 B016,1,B,62.74,-8.06,
 X249,threshold,Well return,model · opening or closed leaf,1.19,C052,1,C,182.85,-12.015,
-X250,spiral,Firemen’s spiral,model · fit inferred,,D003 E004,1,D,-10.02,1.28,
-X250,spiral,Firemen’s spiral,model · fit inferred,,D003 E004,2,E,-10.02,1.28,
+X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,1,D,-10.02,1.28,
+X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,2,E,-10.02,1.28,
 X251,spiral,Firemen’s spiral,model · fit inferred,,E004 F002,1,E,-10.02,1.28,
 X251,spiral,Firemen’s spiral,model · fit inferred,,E004 F002,2,F,-10.02,1.28,
 X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,1,F,-10.02,1.28,
@@ -1371,8 +1371,8 @@ X1050,door,Crew galley,model · 14b crew fit inferred,0.9,C361 C004,1,C,-7.27,-4
 X1051,door,Firemen’s mess,model · 14b crew fit inferred,0.9,C362 C005,1,C,-7.27,4.315,L
 X1052,door,Galley store,model · 14b crew fit inferred,0.9,C361 C008,1,C,-3.65,-2.32,L
 X1053,door,Starboard crew hospital,model · 14b crew fit inferred,0.9,C362 C364,1,C,-1.5,2.32,L
-X1054,door,Firemen’s lavatory and spiral head · port,inferred,,D004 D006,1,D,-6.46,-6.5,
-X1055,door,Firemen’s lavatory and spiral head · starboard,inferred,,D005 D006,1,D,-6.46,6.5,
+X1054,door,Port crew washroom,model · comparative D plan · fit inferred,0.9,D002 D004,1,D,-11.72,-6.63,U
+X1055,door,Starboard crew washroom,model · comparative D plan · fit inferred,0.9,D003 D005,1,D,-11.72,6.63,U
 X1056,door,Baths and forward fan rooms,inferred,,D011 D007,1,D,34.71,-5.15,
 X1057,door,"Silver, china and plate stores",inferred,,D022 D061,1,D,107.436,-11.2,
 X1058,door,Wine and glass pantries,inferred,,D024 D062,1,D,107.436,11.2,
@@ -1798,10 +1798,12 @@ X1474,door,Crew surgery,model · 14b crew fit inferred,0.9,C362 C365,1,C,-3.82,2
 X1475,door,Greasers’ mess,model · 14b crew fit inferred,0.9,C362 C370,1,C,-14.45,4.315,L
 X1476,door,Lamp trimmer and storekeeper,model · 14b crew fit inferred,0.9,C362 C371,1,C,-17.26,4.315,L
 X1477,open edge,Firemen’s mess return,model · 14b crew fit inferred,2.225,C005 C010,1,C,-6.46,8.17,L
-X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D002 C004,1,D,-10.57,-5.1,U
-X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D002 C004,2,C,-8.24,-5.1,L
-X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D003 C005,1,D,-10.57,5.1,U
-X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D003 C005,2,C,-8.24,5.1,L
+X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D071 C004,1,D,-10.57,-5.1,U
+X1478,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D071 C004,2,C,-8.24,-5.1,L
+X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D071 C005,1,D,-10.57,5.1,U
+X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D071 C005,2,C,-8.24,5.1,L
 X1480,door,Windlass engines,model · machinery access inferred,0.9,C372 C002,1,C,-18.55,0,L
 X1481,door,Forepeak stores,model · machinery access inferred,0.9,C002 C001,1,C,-26.8,1.28,L
 X1482,door,Steering engines,model · machinery access inferred,0.9,C074 C075,1,C,214.52,0.66,C
+X1483,door,Port watch quarters,model · comparative D plan · fit inferred,0.9,D071 D002,1,D,-11.72,-3.36,U
+X1484,door,Starboard watch quarters,model · comparative D plan · fit inferred,0.9,D071 D003,1,D,-11.72,3.36,U

@@ -258,12 +258,12 @@ C072,C,Third-class smoke room aft,plan envelope,7.73,14,X691 X692,,,,third-class
 C073,C,Third-class bar,estimate,2.09,5.64,X697,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
 C074,C,Third-class general room aft,plan envelope,7.73,14,X695 X696 X1482,,,,third-class public rooms and entrances,14b S34,,,,"stair return dimensions, furniture and swings inferred",2026-12-15,2026-12-15
 C075,C,Steam steering and capstan machinery,14b · machinery envelope inferred,16.02,28,X1482,,,X202,unreviewed,S18,,,,individual boundaries and access,,
-D001,D,Forepeak store,plan envelope,12,28,,,,X206 X207,unreviewed,S18,,,,individual boundaries and access,,
-D002,D,Firemen’s watch quarters · port,estimate,15,13,X237 X1478,,,X121,unreviewed,S18,,,,individual boundaries and access,,
-D003,D,Firemen’s watch quarters · starboard,estimate,15,13,X250 X1479,,,X121,unreviewed,S18,,,,individual boundaries and access,,
-D004,D,Firemen’s lavatory and spiral head · port,estimate,2.54,13,,,,X1054,unreviewed,S18,,,,individual boundaries and access,,
-D005,D,Firemen’s lavatory and spiral head · starboard,estimate,2.54,13,,,,X1055,unreviewed,S18,,,,individual boundaries and access,,
-D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X122 X123 X1054 X1055,unreviewed,S18,,,,individual boundaries and access,,
+D001,D,Forepeak store,inquiry · comparative D plan · fit inferred,9.2,28,,,,X206 X207,unreviewed,S18,,,,individual boundaries and access,,
+D002,D,Firemen’s watch quarters · port,inquiry · comparative D plan · fit inferred,15.08,7.99,X1054 X1483,,,,unreviewed,S18,,,,individual boundaries and access,,
+D003,D,Firemen’s watch quarters · starboard,inquiry · comparative D plan · fit inferred,15.08,7.99,X1055 X1484,,,,unreviewed,S18,,,,individual boundaries and access,,
+D004,D,Crew washroom · port,inquiry · comparative D plan · fit inferred,5.26,2.05,X1054,,,,unreviewed,S18,,,,individual boundaries and access,,
+D005,D,Crew washroom · starboard,inquiry · comparative D plan · fit inferred,5.26,2.05,X1055,,,,unreviewed,S18,,,,individual boundaries and access,,
+D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X122 X123,unreviewed,S18,,,,individual boundaries and access,,
 D007,D,Longitudinal alley · port,plan envelope,32.76,1.3,,,,X813 X1056 X1086 X1226,unreviewed,S18,,,,individual boundaries and access,,
 D008,D,Longitudinal alley · starboard,plan envelope,32.76,1.3,X699 X700,,,X814,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 D009,D,First-class forward rooms · port,estimate,32.76,7.55,,,,X813,unreviewed,S18,,,,individual boundaries and access,,
@@ -942,3 +942,5 @@ C369,C,Deck hands’ cabin,14b · crew arrangement inferred,2.9,4.015,X1471,,,,u
 C370,C,Greasers’ mess,14b · crew arrangement inferred,2.1,4.845,X1475,,,,unreviewed,S18,,,,individual boundaries and access,,
 C371,C,Lamp trimmer and storekeeper,14b · crew arrangement inferred,2.9,4.015,X1476,,,,unreviewed,S18,,,,individual boundaries and access,,
 C372,C,Crew passage around No. 1,14b · crew arrangement inferred,2.9,4.64,X1468 X1473 X1480,,,,unreviewed,S18,,,,individual boundaries and access,,
+D071,D,Crew landing and spiral heads,inquiry · comparative D plan · fit inferred,2.72,11.88,X237 X250 X1478 X1479 X1483 X1484,,,,unreviewed,S18,,,,individual boundaries and access,,
+D072,D,No. 1 hatch trunk,inquiry · comparative D plan · fit inferred,3.93,4.64,,,,X121,unreviewed,S18,,,,individual boundaries and access,,

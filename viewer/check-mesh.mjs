@@ -34,7 +34,7 @@ for(const n of assets){
  scene.updateMatrixWorld(true)
  const group=new Group()
  scene.traverse(o=>{
-   if(o.isMesh&&(!/[.](RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdSide|AfterAccess|PipeGate|ForwardLeaf|CrewLeaf|EndLeaf|MidLeaf|B\.FrontDoor|LowerLeaf|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
+   if(o.isMesh&&(!/[.](RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdSide|AfterAccess|PipeGate|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|MidLeaf|B\.FrontDoor|LowerLeaf|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
  })
  doors.sync(group)
  for(const o of group.children)index(o)

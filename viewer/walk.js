@@ -186,6 +186,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HOLD4S','No. 4 · Refrigerating stores',5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD5','No. 5 · Refrigerated cargo',1.8,178.92,Math.PI,-.08,'AftStore'],
  ['HOLD6','No. 6 · After cargo',.72,209,0,-.08,'AftStore'],
+ ['WATCHPORT','D Deck · Port watch quarters',-2.74,-16.26,-.26,-.24,'U'],
+ ['WATCHSTBD','D Deck · Starboard watch quarters',2.36,-18.45,.34,-.26,'U'],
+ ['WASHPORT','D Deck · Port crew washroom',-6.63,-10.98,-2.72,-.31,'U'],
+ ['WASHSTBD','D Deck · Starboard crew washroom',6.63,-10.98,2.72,-.31,'U'],
  ['WATCH','D Deck · Firemen’s spiral',-1.62,-11.29,Math.PI,-.85,'U'],
  ['PIPE','Firemen’s passage and pipe tunnel',0,-8,Math.PI,-.1,'Pipe'],
  ['TRIMMERS','E Deck · Trimmers’ inspection',0,-11.29,-.91,-.1,'E'],
@@ -397,6 +401,11 @@ export function zone(x,y,level='W'){
  if(bay)return bay[5]+' · inferred'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='Pipe')return s>24.92?'No. 6 · Forward stokehold landing':s>22.1764?'Bunker passage · Double doors':'Tank top · Firemen’s passage'
+ if(level==='U'&&s< -6.46){
+   const side=x<0?'Port':'Starboard'
+   if(s< -11.72)return 'D Deck · '+side+' watch quarters'
+   if(ax>5.94)return 'D Deck · '+side+' crew washroom'
+ }
  if(['U','E','f','g'].includes(level)&&s< -9)return ({U:'D',E:'E',f:'F',g:'G'})[level]+' Deck · Crew quarters'
  if(level==='E'&&s>13.6&&s<15.19&&ax<3.81)return 'E Deck · Forward cross passage'
  if(level==='E'&&x< -9.8354&&s>=139&&s<140)return 'E Deck · Port engineers’ stair'
@@ -732,6 +741,11 @@ export function guidance(pos){
  const label=zone(pos.x,pos.y,pos.level)
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
  if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
+ if(pos.level==='U'&&s< -6.46){
+   if(s< -11.72)return 'Aft beside No. 1 hatch · inboard door to the stairs · outboard door to washroom'
+   if(a>5.94)return 'Forward through the watch quarters · turn inboard for the stairs'
+   if(a>2.12)return 'Forward for watch quarters · inboard for spirals · aft at the outer end to climb to the messes'
+ }
  if(['U','E','f','g'].includes(pos.level)&&s< -9&&s> -11.74)return pos.level==='U'?'Face aft at the outer half of either spiral to descend':'Face aft into either spiral · outer half down · inner half up'
  if(pos.level==='g'&&s>6.6&&pos.x<0)return 'Port return beside the court · at station 14 turn outboard and face forward to climb to F'
  if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
@@ -857,7 +871,6 @@ export function guidance(pos){
  if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
- if(pos.level==='U'&&s< -9&&a>2.12)return 'Inboard for the spirals · turn aft at the outer end to climb to the messes'
  if(pos.level==='L'&&s< -26.8)return 'Aft through the starboard door · keep clear of the hatch cover'
  if(pos.level==='L'&&s< -15.65)return 'Forward between the engines · starboard for the stores · aft around No. 1 to the well'
  if(pos.level==='L'&&Math.abs(s+7.27)<.8&&a>4.315&&a<8.4)return 'Face forward at the inboard stair for D Deck · crew passage aft to the well'

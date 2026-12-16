@@ -258,12 +258,12 @@ C072,C,Third-class smoke room aft,P,206.75,214.48,-14,0,-2.7432,plan envelope,X6
 C073,C,Third-class bar,S,201.53,203.62,-14,-8.36,-2.7432,estimate,X697
 C074,C,Third-class general room aft,P,206.75,214.48,0,14,-2.7432,plan envelope,X695 X696 X1482
 C075,C,Steam steering and capstan machinery,M,214.48,230.5,-14,14,-2.7432,14b · machinery envelope inferred,X202 X1482
-D001,D,Forepeak store,H,-36,-24,-14,14,-5.9436,plan envelope,X206 X207
-D002,D,Firemen’s watch quarters · port,C,-24,-9,-13,0,-5.9436,estimate,X121 X237 X1478
-D003,D,Firemen’s watch quarters · starboard,C,-24,-9,0,13,-5.9436,estimate,X121 X250 X1479
-D004,D,Firemen’s lavatory and spiral head · port,S,-9,-6.46,-13,0,-5.9436,estimate,X1054
-D005,D,Firemen’s lavatory and spiral head · starboard,S,-9,-6.46,0,13,-5.9436,estimate,X1055
-D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123 X1054 X1055
+D001,D,Forepeak store,H,-36,-26.8,-14,14,-5.4864,inquiry · comparative D plan · fit inferred,X206 X207
+D002,D,Firemen’s watch quarters · port,C,-26.8,-11.72,-7.99,0,-5.4864,inquiry · comparative D plan · fit inferred,X1054 X1483
+D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055 X1484
+D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
+D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055
+D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
 D007,D,Longitudinal alley · port,R,15.24,48,-6.45,-5.15,-5.9436,plan envelope,X813 X1056 X1086 X1226
 D008,D,Longitudinal alley · starboard,R,15.24,48,5.15,6.45,-5.9436,plan envelope,X699 X700 X814
 D009,D,First-class forward rooms · port,C,15.24,48,-14,-6.45,-5.9436,estimate,X813
@@ -942,3 +942,5 @@ C369,C,Deck hands’ cabin,C,-18.55,-15.65,-8.33,-4.315,-2.7432,14b · crew arra
 C370,C,Greasers’ mess,P,-15.65,-13.55,4.315,9.16,-2.7432,14b · crew arrangement inferred,X1475
 C371,C,Lamp trimmer and storekeeper,C,-18.55,-15.65,4.315,8.33,-2.7432,14b · crew arrangement inferred,X1476
 C372,C,Crew passage around No. 1,R,-18.55,-15.65,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1468 X1473 X1480
+D071,D,Crew landing and spiral heads,R,-11.72,-9,-5.94,5.94,-5.4864,inquiry · comparative D plan · fit inferred,X237 X250 X1478 X1479 X1483 X1484
+D072,D,No. 1 hatch trunk,V,-15.65,-11.72,-2.32,2.32,-5.4864,inquiry · comparative D plan · fit inferred,X121

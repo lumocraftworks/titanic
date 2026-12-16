@@ -47,6 +47,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **C74** · [Port cabins](docs/sprint26.md) | Walk from the C Deck alley through the bedroom and bath passage to **C76**. Continue through C-78 and C-80. |
 | **ENG** · [Machinery spaces](docs/sprint26.md#machinery-spaces) | Follow the central passage aft to the turbine. **EST** faces the gallery stair. This inspection area is separate from the passenger routes. |
 | **D1** · [Reception and dining saloon](docs/sprint25.md) | Inspect the Steinway at the stair foot. At **D2** walk straight ahead to enter the saloon. Use **D4** to see the aft casing. |
+| **WATCHPORT** · [D Deck watches](docs/sprint47.md) | Try **WATCHSTBD** for the other side. Turn outboard at the aft end for **WASHPORT** or **WASHSTBD**. |
 | **WATCH** · [Crew spirals](docs/sprint37.md) | Face aft and walk into the outer half of a stair to descend. Cross the landing to the inner half to climb back. Try **PIPE** for the tunnel and **STOKE** for the double doors. |
 | **ENGPORT** · [Engineering accommodation](docs/sprint37.md) | Descend to the F Deck officers’ alley. Try **ENGSTBD** for the transverse stair on the other side. |
 | **HOLD3** · [Cargo inspections](docs/sprint37.md) | Use **HOLD1**, **HOLD2**, **HOLD3**, **HOLD4P**, **HOLD4S**, **HOLD5** or **HOLD6** to inspect individual spaces. Access ladders remain unresolved. |
@@ -61,13 +62,13 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **943 volumes** and the [access register](docs/spaces/access.csv) places **1,806 markers** across 1,482 links as of [Sprint 46](docs/sprint46.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **945 volumes** and the [access register](docs/spaces/access.csv) places **1,808 markers** across 1,484 links as of [Sprint 47](docs/sprint47.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 Your blue arrow marks where you opened the plan and which way you were looking. Choose a destination and **Find a route here**. To start elsewhere, select a room and **Start at selected space**. Follow the deck buttons in order. The route is a guide to sampled areas. It assumes doors can open and may include restricted crew passages.
 
 Search for **R36-001** to inspect one of the [297 inferred lower-deck outlines](docs/spaces/rooms36.csv) within those volumes. Select **Highlight gaps** to see areas with missing or separate walking routes, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
 
-The [door audit](docs/spaces/doors32.csv) tracks 1,204 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+The [door audit](docs/spaces/doors32.csv) tracks 1,208 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 

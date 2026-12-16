@@ -115,11 +115,10 @@ def build(q,nav,batches,deck,box):
         lo,hi=sorted([hand*2.16,hand*5.94])
         nav['areas'].append(['U',-11.72,FOOT,lo-.075,hi+.075])
         nav['obstacles'].extend([
-            ['U',-11.75,-11.69,lo,hi],
             ['U',-11.72,HEAD,hand*5.94-.03,hand*5.94+.03],
             ['U',FOOT-.0225,FOOT+.0225,hand*3.35-1.19,hand*3.35+1.19]])
         Z=q.levels['U']
-        box('shell','chalk',(lo+hi)/2,-11.72,Z,hi-lo,.055,2.96)
+        # watch47 builds the forward partition with operable watch doors.
         box('shell','deck',(lo+hi)/2,(FOOT-11.72)/2,Z-.085,hi-lo,FOOT+11.72,.085)
         box('shell','chalk',hand*5.94,(HEAD-11.72)/2,Z,.055,HEAD+11.72,2.96)
         box('shell','chalk',hand*3.35,FOOT,Z,2.38,.045,2.96)

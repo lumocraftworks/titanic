@@ -21,7 +21,10 @@ def interp(rows,s):
 def floor(d,s):
     h=levels[d]
     if d=='Roof':h=2.42 if s>200 else 6.2484 if s>50 else 8.6288
-    if d=='D':h=dining_height(q,s)
+    if d=='D':
+        # Match the forward nine-foot headroom and converge at the well break.
+        h=dining_height(q,s)
+        h+=(q['levels']['U']-h)*min(1,max(0,-s/6.46))
     if d=='E':h=interp(q['passage']['profile'],s)
     if d in ('Hold','Lower','Orlop','Tunnel'):return h
     return h+interp(q['sheer'],s)
@@ -411,6 +414,34 @@ for ident,a,b in [('C001',-36.5,-26.8),('C002',-26.8,-18.55),('C075',214.48,230.
 for k,x,s,name,src,dst in nav['endDoors']:
     links.append(dict(kind='door',name=name,width=.9,grade='model · machinery access inferred',
                       points=[['C',s,x,k]],spaces=[f'C{src:03}',f'C{dst:03}']))
+# Refit after allocating legacy IDs. No passage to the third-class promenade.
+def watch_space(number,name,kind,a,b,l,r):
+    add('D',a,b,l,r,kind,name)
+    ident=f'D{number:03}'
+    room=spaces[-1]
+    room.update(id=ident,grade='inquiry · comparative D plan · fit inferred')
+    if ident in byid:
+        spaces.pop()
+        spaces[spaces.index(byid[ident])]=room
+    byid[ident]=room
+
+watch_space(1,'Forepeak store','H',-36,-26.8,-14,14)
+for i,hand in enumerate((-1,1)):
+    side=('port','starboard')[i]
+    watch_space(2+i,'Firemen’s watch quarters · '+side,'C',-26.8,-11.72,*sorted((0,hand*7.99)))
+    watch_space(4+i,'Crew washroom · '+side,'S',-11.72,-6.46,*sorted((hand*5.94,hand*7.99)))
+watch_space(71,'Crew landing and spiral heads','R',-11.72,-9,-5.94,5.94)
+watch_space(72,'No. 1 hatch trunk','V',-15.65,-11.72,-2.32,2.32)
+for number in (121,237,250):
+    link=links[number-1]
+    assert any(t in link['spaces'] for t in ('D002','D003'))
+    link['spaces']=list(dict.fromkeys(('D072' if number==121 else 'D071')
+                       if t in ('D002','D003') else t for t in link['spaces']))
+for old,src,dst,name,x,s in nav['watchDoors']:
+    gate47=dict(name=name,width=.90,kind='door',grade='model · comparative D plan · fit inferred',
+                points=[['D',s,x,'U']],spaces=[f'D{src:03}',f'D{dst:03}'])
+    if old:links[old-1]=gate47
+    else:links.append(gate47)
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)
@@ -425,7 +456,7 @@ with (out/'spaces.csv').open('w',newline='') as f:
     w=csv.writer(f,lineterminator='\n')
     w.writerow(['id','deck','name','type','fore_m','aft_m','port_bound_m','starboard_bound_m','nominal_floor_m','basis','linked_access'])
     for o in spaces:
-        w.writerow([o['id'],o['deck'],o['name'],o['kind'],*[round(v,4) for v in o['box']],levels[o['deck']],o['grade'],' '.join(o['access'])])
+        w.writerow([o['id'],o['deck'],o['name'],o['kind'],*[round(v,4) for v in o['box']],q['levels']['U'] if o['deck']=='D' and o['box'][1]<=-6.46 else levels[o['deck']],o['grade'],' '.join(o['access'])])
 with (out/'access.csv').open('w',newline='') as f:
     w=csv.writer(f,lineterminator='\n')
     w.writerow(['id','type','name','basis','width_m','spaces','point','deck','station_m','x_m','model_level'])
