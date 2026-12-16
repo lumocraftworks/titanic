@@ -42873,8 +42873,6 @@
     ]
    ],
    "access": [
-    "X173",
-    "X178",
     "X317",
     "X325"
    ],
@@ -64713,14 +64711,14 @@
     [
      "Hold",
      177.6244,
-     0
+     2.0955,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.8382000000000001,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
     "Hold019",
-    "Hold020",
     "Hold021"
    ]
   },
@@ -64802,13 +64800,13 @@
     [
      "Hold",
      194.0836,
-     0
+     2.2987,
+     "ER"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.8382000000000001,
+   "grade": "model · published offset · raised opening inferred",
    "spaces": [
-    "Hold020",
     "Hold021"
    ]
   },

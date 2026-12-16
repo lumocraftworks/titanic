@@ -317,7 +317,7 @@ def boss(x,sections):
         prev=ring
     absolute('red',prev)
 for sign in (-1,1):
-    boss(sign,[(181,4,3.75,.4,.7),(189,4.75,3.75,1.15,1.95),
+    boss(sign,[(181,5.43,3.75,.71,.85),(189,5.27,3.75,1.15,1.95),
                (195,5.1,3.75,1.55,2.12),(202,5.65,3.75,1.4,1.63),
                (207,6,3.75,1.03,1.09),(210,6.1,3.75,.86,.86)])
 boss(0,[(207,0,3.75,.63,1.28),(214,0,3.75,.85,1.1),(217,0,3.75,.72,.72)])
@@ -364,7 +364,8 @@ import cabins40
 cabins40.fit(routes,box,batches,deck_z)
 import mid42
 mid42.build(q,routes,box,batches,deck_z)
-routes['leaves']=doors29.leaves
+# Retain the published assembly numbers when adding machinery doors.
+routes['leaves']=sorted(doors29.leaves,key=lambda d:d['label'] in ('Bulkhead N','Bulkhead O'))
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),

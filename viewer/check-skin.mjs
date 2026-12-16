@@ -36,6 +36,9 @@ for(const [side,sign] of [['port',-1],['starboard',1]]){
  assert.equal(triangles('Cargo.port',sign),4)
  assert(triangles('Name.yellow',sign)>0)
  assert(triangles('Registry.yellow',sign)>0)
+ const reg=surfaces.get('shell.Registry.yellow')
+ const points=reg.geometry.attributes.position
+ for(let i=0;i<points.count;i++)assert(new Vector3().fromBufferAttribute(points,i).applyMatrix4(reg.matrixWorld).z>223)
  assert(!clear(sign*3.83,-26.89,'T'))
  assert(clear(sign*2.99,-25.425,'T'))
  assert(!clear(sign*2.99,-26.65,'T'))

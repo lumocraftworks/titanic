@@ -31,7 +31,7 @@ def lettering(skin):
                 return side*(skin.curve(s)+.018),-s,skin.sheer(s)-depth+y
             s=end(x)
             z=skin.sheer(s)-depth+y
-            hit=skin.tree.ray_cast((x,-235,z),(0,1,0))[0]
+            hit=skin.tree.ray_cast((x,-235,z),(0,1,0),12)[0]
             return x,hit.y-.026 if hit else -s-.024,z
         for i,ch in enumerate(text):
             for stroke in glyphs[ch]:

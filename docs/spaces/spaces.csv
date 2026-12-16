@@ -569,7 +569,7 @@ Hold016,Hold,Boiler room 1 and stokehold,M,111.7876,120.0172,-14,14,-22.5,plan e
 Hold017,Hold,Reciprocating engine room,M,120.0172,141.0484,-14,14,-22.5,plan envelope,X163 X166 X196 X313 X1249
 Hold018,Hold,Turbine room and condensers,M,141.0484,158.422,-14,14,-22.5,plan envelope,X166 X169 X200 X314
 Hold019,Hold,Electrical generating room,M,158.422,177.6244,-14,14,-22.5,plan envelope,X169 X173 X287 X315 X324 X325
-Hold020,Hold,Shaft tunnel · port,M,177.6244,211.4572,-14,0,-22.5,plan envelope,X173 X178 X317 X325
+Hold020,Hold,Shaft tunnel · port,M,177.6244,211.4572,-14,0,-22.5,plan envelope,X317 X325
 Hold021,Hold,Shaft tunnel · starboard,M,177.6244,211.4572,0,14,-22.5,plan envelope,X173 X178 X318 X325
 Hold022,Hold,Afterpeak trimming tank,M,211.4572,215,-14,14,-22.5,plan envelope,X288
 Orlop001,Orlop,Forepeak stores,H,-31,-22.6292,-14,14,-16,plan envelope,X210 X211

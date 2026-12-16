@@ -187,7 +187,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,.53,'ER'],
  ['FEEDPUMP','Reciprocating room · main feed pumps',-.33,126.42,2.28,-.19,'ER'],
  ['ASH','No. 5 · ash ejector',-4.3,54.13,-2.42,-.22,'ER'],
- ['DYNAMO','Electrical generating room',0,160.12,2.61,.03,'ER'],
+ ['HALL','Port refrigeration engines',-7.33,122.57,0,-.41,'ER'],
+ ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
+ ['TAIL','After shaft tunnel · inspection limit',1.18,199.6,-.23,-.3,'ER'],
+ ['DYNAMO','Electrical generating room',1.25,160.12,2.61,.03,'ER'],
  ...nav.service48.map(([num,name,a,b,l,r,x,s])=>[
    ({28:'SCULLERY',35:'LARDER',30:'VEG',31:'BAKERS',32:'BUTCHER',38:'SURGERY',42:'ATTENDANT',39:'HOSPITAL',81:'WARD',43:'ISOLATION'})[num],
    'D Deck · '+name,...(num===31?[-10.76,143.32,-.62]:[x+(x===l?1.28:-1.28),s,x===l?1.26:-1.26]),-.28,'d']),
@@ -454,6 +457,7 @@ export function zone(x,y,level='W'){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
  }
+ if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · inspection limit':'Shaft tunnel · N to O'
  if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
  if(level==='EP')return 'Engine gallery · inspection platform'
@@ -841,7 +845,8 @@ export function guidance(pos){
    if(s<K)return 'Aft via starboard bunker doors toward the engines · forward via No. 6 to crew stairs'
    if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
    if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
-   return 'Forward through the starboard door for the turbine room · shaft tunnels closed'
+   if(s>nav.plantGates[8][2])return 'Follow the starboard side of the centre shaft · return forward via N'
+   return 'Forward through M to turbine room · aft through N to shaft tunnel'
  }
  if(pos.level==='EP')return 'Forward down the port stair to the engines'
  if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){

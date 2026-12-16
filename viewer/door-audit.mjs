@@ -21,7 +21,11 @@ for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kin
 sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
-rows.sort((a,b)=>Number(casingDoors.has(a.d.label))-Number(casingDoors.has(b.d.label)))
+function edition({d}){
+ if(['Bulkhead N','Bulkhead O'].includes(d.label))return 51
+ return casingDoors.has(d.label)?50:0
+}
+rows.sort((a,b)=>edition(a)-edition(b))
 const table=[['assembly','family','label','starboard_m','station_m','elevation_m','link','spaces','status','basis']]
 const counts={}
 for(const {d,level,closed,gate} of rows){

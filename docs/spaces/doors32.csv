@@ -1239,3 +1239,5 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1238,LowerLeaf,E Deck · Third-class cabin forward of turbine store,7.640,142.520,-10.398,X1152,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
 1239,LowerLeaf,E Deck · Third-class cabin beside turbine store,7.640,145.470,-10.350,X1502,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
 1240,LowerLeaf,E Deck · Service store beside turbine casing,-4.485,147.980,-10.294,X1213,E014 E065,Partial,"Walked in both directions, partition and fittings inferred"
+1241,PlantGate,Bulkhead N,2.095,177.624,-21.350,X173,Hold019 Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
+1242,PlantGate,Bulkhead O,2.299,194.084,-21.350,X178,Hold021,Partial,"Inspection clearance raised, transverse offset from survey"

@@ -54,17 +54,24 @@ def build(q,nav,batches):
         for j in (-1,1):
             panel(a,b,*sorted([j*(half-.09),j*half]),0,H)
     # Sliding inspection leaves use raised lintels to suit standing visitors.
-    for i,((letter,s),x) in enumerate(zip(GATES,OFFSETS)):
+    O=END+54*FT
+    for i,((letter,s),x) in enumerate(zip(GATES+[('N',END),('O',O)],OFFSETS+[82.5*FT/12,90.5*FT/12])):
         w=(4 if i<5 else 2.75)*FT
         nav['plantGates'].append([letter,x,s,w])
-        cross(s,x,w,13.5 if i<6 else 10.5,5.63 if i<6 else 10.52 if i==6 else 5.7)
+        if i>=8:
+            span=6.82 if i==8 else 2.98
+            # Keep the rising plate inside the partition between cargo flats.
+            for l,r in [(-span,x-w/2),(x+w/2,span)]:
+                panel(s-.065,s+.065,l,r,0,2.72)
+            panel(s-.076,s-.064,x-w/2,x+w/2,2.09,.63)
+        else:cross(s,x,w,13.5 if i<6 else 10.5,5.63 if i<6 else 10.52 if i==6 else 5.7)
         d=part('PlantGate',x,s)
         record(d,w-.025,2.04,'Bulkhead '+letter,'public')
         leaves[-1].update(level='ER',lift=2.17)
         d.box('iron',0,0,0,w-.025,.074,2.04,True)
         for side in (-1,1):
             for k in range(7):d.box('port',0,side*.052,.11+k*.30,w-.06,.028,.047,True)
-            part('GateGuide',x+side*(w/2+.042),s).box('iron',0,0,0,.082,.21,4.28,True)
+            part('GateGuide',x+side*(w/2+.042),s).box('iron',0,0,0,.082,.13,4.28,True)
     # No. 6 has four shells and a central passage. Five-shell banks have
     # a starboard lane between the centre and first wing boiler.
     firing_floor(start+1.94,GATES[5][1])
@@ -121,19 +128,42 @@ def build(q,nav,batches):
     path.extend([[OFFSETS[5],121,'ER'],[.45,121,'ER'],[.45,139.6,'ER'],
                  [OFFSETS[6],139.6,'ER'],[OFFSETS[6],142.6,'ER'],[4.08,142.6,'ER'],
                  [4.08,157.5,'ER'],[OFFSETS[7],157.5,'ER'],[OFFSETS[7],159.75,'ER'],
-                 [0,159.75,'ER'],[0,175.7,'ER']])
+                 [1.25,159.75,'ER'],[1.25,175.7,'ER']])
     paths.append(path)
     # Electrical generating room. The four steam drives and generator
     # count are documented. Beds, relative positions and panel fit are inferred.
     flat(M,END,8.8,5.7,8.35)
-    panel(END-.09,END,-8.8,8.8,0,5.7)
+    # Clearance between the three shaft lines. Taper below the cargo flats.
+    Nlane,Olane=[row[1] for row in nav['plantGates'][-2:]]
+    paths.append([[1.25,175.7,'ER'],[Nlane,175.7,'ER'],[Nlane,181,'ER'],
+                  [Olane,181,'ER'],[Olane,194.65,'ER'],[1.18,194.65,'ER'],[1.18,197.3,'ER'],[1.18,199.6,'ER']])
+    block(M,201,-.52,.52)
+    for hand in (-1,1):
+        block(M,185,*sorted([hand*4.93,hand*6.3]))
+        panel(END-.07,END,*sorted([hand*6.82,hand*8.8]),0,2.72)
+    panel(END-.07,END,-8.8,8.8,2.72,2.98)
+    previous=6.82
+    for a,b,r in [(END,181,6.82),(181,184,5.92),(184,187,4.74),(187,190,3.94),
+                  (190,192,3.47),(192,194.75,2.98),(194.75,196,2.78),
+                  (196,198,2.11),(198,200.32,1.61)]:
+        if r<previous:
+            for hand in [-1,1]:
+                panel(a-.06,a,*sorted([hand*(r-.09),hand*previous]),0,2.72)
+        previous=r
+        flat(a,b,r,2.72,r-.32)
+        for side in [-1,1]:
+            d=part('TunnelFrame',side*(r-.12),(a+b)/2)
+            d.box('iron',0,0,0,.074,.093,2.72,True)
+            d.rod('buff',(0,(b-a)/2,1.04),(0,(a-b)/2,1.04),.026,True)
+    panel(200.25,200.32,-1.61,1.61,0,2.72)
+    # Longitudinal generating sets clear the wing and centre shafts.
     for hand in (-1,1):
         for s in (163.12,170.24):
-            x=hand*4.62
-            block(s-1.6,s+1.6,*sorted((hand*1.99,hand*7.28)))
-            d=part('Dynamo',x,s)
+            x=hand*3.33
+            block(s-2.65,s+2.65,*sorted((hand*1.91,hand*4.75)))
+            d=Parts(batches,'Dynamo',zone(s),(x,s,z),(0,hand))
             d.box('iron',0,0,-.05,5.2,2.84,.25,True)
-            drive(part('GeneratingEngine',x+hand*1.31,s,.2),3)
+            drive(Parts(batches,'GeneratingEngine',zone(s),(x,s+1.31,z+.2),(0,hand)),3)
             d.rod('iron',(-2.49,0,1.36),(2.49,0,1.36),.123,True,16)
             for u,r,w in [(-1.33,1.16,1.32),(-2.06,.84,.19),(-.57,1.2,.14),(-.32,.51,.29)]:
                 d.rod('port',((u-w/2)*hand,0,1.36),((u+w/2)*hand,0,1.36),r,True,32)
@@ -141,10 +171,10 @@ def build(q,nav,batches):
                 u=j*tau/16
                 d.rod('buff',(-2.23*hand,.71*cos(u),1.36+.71*sin(u)),
                       (-2.12*hand,.71*cos(u),1.36+.71*sin(u)),.046,True,8)
-        paths.append([[0,166.65,'ER'],[hand*7.7,166.65,'ER']])
-        d=part('Switchboard',hand*2.48,176.81)
-        block(176.47,177.2,*sorted((hand*.1,hand*4.86)))
-        for i in range(-2,3):
+        if hand>0:paths.append([[1.25,166.65,'ER'],[4.32,166.65,'ER']])
+        d=part('Switchboard',hand*3.82,176.81)
+        block(176.47,177.2,*sorted((hand*2.89,hand*4.75)))
+        for i in [-.5,.5]:
             d.box('port',i*.93,0,0,.9,.52,2.46,True)
             for u in (-.2,.2):
                 d.rod('chalk',(i*.93+u,.26,1.78),(i*.93+u,.31,1.78),.149,True,20)

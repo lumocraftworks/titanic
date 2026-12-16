@@ -10,7 +10,7 @@ assert.deepEqual(nav.boilerBanks.map(([n,,,s,l,x])=>[n,Math.round(l*1000),x.leng
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(sys.blocks)
 const gates=sys.leaves.filter(d=>d.family==='PlantGate')
-assert.equal(gates.length,8)
+assert.equal(gates.length,10)
 for(const d of gates){
  const row=nav.plantGates.find(([letter])=>d.label==='Bulkhead '+letter)
  const link=atlas.links.find(g=>g.kind==='bulkhead'&&g.points[0][3]==='ER'&&g.name===row[0]+' bulkhead')
@@ -38,7 +38,7 @@ for(const path of nav.plantWalks)for(const reverse of [false,true])for(const spe
  assert.equal(steps.length,0)
 }
 useDoorCollision(null)
-console.log('29 boilers, eight gate pairs of approaches, seven views and two-way walks at three speeds passed')
+console.log('29 boilers, ten gate pairs of approaches, seven views and two-way walks at three speeds passed')
 const first=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)
 assert(first>=0)
 const reached=new Set([first])
