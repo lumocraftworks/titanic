@@ -131,7 +131,11 @@ service_a,service_b=service_s-service_w/2,service_s+service_w/2
 spiral_x,spiral_r,_=q.galley['spiral']
 spiral_a=q.galley['bands'][2]
 spiral_b=spiral_a+2*spiral_r
-cuts=sorted({spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+import lights27
+register=json.loads((root/'exterior/openings.json').read_text())
+lights=lights27.apertures(q,register,sheer)
+skin.cabins={o['s'] for o in lights}
+cuts=sorted({o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 for s,t in zip(cuts,cuts[1:]):
     w,v=curve(s),curve(t)
     wellface=0<(s+t)/2<15.24 or 182.88<(s+t)/2<198.96
@@ -143,7 +147,12 @@ for s,t in zip(cuts,cuts[1:]):
             return [(sign*curve(u),u,k) for k in (base,max(base,high-.085),high)]
         a,b=side(s),side(t)
         # Close small steps at the breaks and keep empty well decks unobstructed.
-        if any(abs((s+t)/2-u)<.39 for u in q.coveredLights):
+        light=next((o for o in lights if abs((s+t)/2-o['s'])<o['w']),None) if sign<0 else None
+        if light:
+            def tip(row,k):return (*row[0][:2],light['z']+k*light['h'])
+            absolute('hull',[a[0],tip(a,-1),tip(b,-1),b[0]][::sign])
+            absolute('hull',[tip(a,1),a[1],b[1],tip(b,1)][::sign])
+        elif any(abs((s+t)/2-u)<.39 for u in q.coveredLights):
             def sill(row,h):
                 return (*row[2][:2],row[2][2]+q.levels['C']+h)
             absolute('hull',[a[0],sill(a,1.33),sill(b,1.33),b[0]][::sign])
@@ -172,7 +181,6 @@ for s,t in zip(cuts,cuts[1:]):
 # W includes both fore decks in walk.js. Keep these physical flights out of
 # the deck switch table while sharing all construction with the other stairs.
 fore=[['Forecastle','W','B',side*p['stair_offset'],p['stair_run'],0,p['stair_width']] for side in (-1,1)]
-register=json.loads((root/'exterior/openings.json').read_text())
 q.bSide={1:register['starboard']['bays'],-1:register['port']['bays']}
 routes=generate(q,box,face,rings,rail,sec,width,fore)
 from fittings import install_cranes,covered_stair,services,cargo_winches
@@ -234,6 +242,8 @@ import passenger
 passenger.furnish(q,batches,deck_z,register)
 import cabins26
 cabins26.fit(q,routes,batches,deck_z)
+routes['cabinLights']=lights
+lights27.fit(q,batches,lights,deck_z,curve)
 import reception25
 reception25.fit(q,routes,batches,deck_z)
 passenger.lining(q,routes,box,batches,deck_z)
@@ -315,6 +325,14 @@ sections={'bow':bow,'shell':base,'well':well}
 materials={}
 for key,rgb in colors.items():
     m=bpy.data.materials.new('Study.'+key);m.diffuse_color=(*rgb,1);m.roughness=.85;materials[key]=m
+pane=bpy.data.materials.new('Study.pane')
+pane.use_nodes=True
+bsdf=pane.node_tree.nodes.get('Principled BSDF')
+bsdf.inputs['Base Color'].default_value=(.56,.73,.79,1)
+bsdf.inputs['Alpha'].default_value=.14
+pane.diffuse_color=(.56,.73,.79,.14)
+pane.surface_render_method='BLENDED'
+materials['pane']=pane
 m=bpy.data.meshes.new('Hull stations')
 m.from_pydata(loft_v,[],[f for f,_ in loft_f]);m.update()
 m.materials.append(materials['hull']);m.materials.append(materials['red'])

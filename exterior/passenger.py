@@ -176,8 +176,8 @@ def leaves(p):
                 s=61.6+j*3.57+(-.23 if j%2 else .23)
                 if outer>0 and sign<0:
                     a,*_,b=p['cabinBounds']
-                    if a<s<b-.01:continue
                     if abs(s-b)<.48:s=b+.69
+                    elif a<s<b:continue
                 if outer<0 and (any(abs(s-t)<1.22 for t in p['crossings']) or 110<s<118):continue
                 yield sign,-sign*outer,s,sign*(c+outer*w/2)
 

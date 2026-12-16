@@ -3,6 +3,7 @@ import q from '../exterior/controls.json' with {type:'json'}
 import nav from '../dist/form/routes.json' with {type:'json'}
 export {p,q,nav}
 const aft=Math.PI
+const [cabA,cabB,cabC,cabD,cabE,cabF]=q.passenger.cabinBounds
 export const views=[
  ['Bow · looking aft',...p.bow_xy,aft+.035,-.135,'W'],
  ['Stem · open ocean',-.65,30.85,0,-.16,'W'],
@@ -113,17 +114,18 @@ export const views=[
  ['Reception · settees and saloon doors',5,-69.9,aft,-.16,'d'],
  ['First class · starboard gangway',10.32,-53.32,1.57,-.14,'d'],
  ['Dining saloon · aft casing and sideboard',5,-99.1,aft+.47,-.19,'d'],
- ['C-74 · port cabin entrance',-7.65,-91.59,-Math.PI/2,-.08,'C'],
- ['C-76 · suite bedroom',-10.73,-95.55,-2.26,-.18,'C'],
- ['C-74 / C-76 · bath passage',-10.7,-93.05,-Math.PI/2,-.31,'C'],
- ['C-78 · connecting cabin',-10.73,-99,-2.26,-.18,'C'],
- ['C-80 · port stateroom',-10.73,-102.2,-2.26,-.18,'C'],
+ ['C-74 · port cabin entrance',-7.65,-(cabB-.64),-Math.PI/2,-.08,'C'],
+ ['C-76 · suite bedroom',-10.73,-(cabC+.74),-2.26,-.18,'C'],
+ ['C-74 / C-76 · bath passage',-10.7,-(cabB+cabC-.94)/2,-Math.PI/2,-.31,'C'],
+ ['C-78 · connecting cabin',-10.73,-(cabD+.74),-2.26,-.18,'C'],
+ ['C-80 · port stateroom',-10.73,-(cabE+.74),-2.26,-.18,'C'],
  ['Reciprocating engines · tank top',.44,-121.44,aft-.31,.38,'ER'],
  ['Engine gallery · cylinders',-.5,-126.89,aft-.75,.31,'EP'],
  ['Parsons turbine · condensers',-2.94,-142.04,aft-.556,.32,'ER'],
- ['Engine room · gallery stair',-1.365,-120.99,aft,.39,'ER']
+ ['Engine room · gallery stair',-1.365,-120.99,aft,.39,'ER'],
+ ['C-76 · port sidelight',-12.54,-(cabC+cabD)/2,-2.04,-.1,'C']
 ]
-export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80','ENG','CYL','TUR','EST']
+export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80','ENG','CYL','TUR','EST','W27']
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]

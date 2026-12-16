@@ -309,7 +309,8 @@ for(const [,s,x,w,label,axis] of nav.suiteDoors){
  const ds=axis==='s'?.37:0,dx=axis==='x'?.37:0
  roundTrip([[x-dx,s-ds,'C'],[x+dx,s+ds,'C']])
 }
-roundTrip([[-7.68,88.4,'C'],[-7.68,91.59,'C'],[-10.705,91.59,'C'],[-10.705,104.03,'C'],[-7.68,104.03,'C']])
+const firstSuite=nav.suiteDoors[0][1],lastSuite=nav.suiteDoors[3][1]
+roundTrip([[-7.68,88.4,'C'],[-7.68,firstSuite,'C'],[-10.705,firstSuite,'C'],[-10.705,lastSuite,'C'],[-7.68,lastSuite,'C']])
 for(const sign of [-1,1]){
  roundTrip([[.45,121,'ER'],[.45,139.6,'ER'],[0,139.6,'ER'],[0,142.6,'ER'],
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])

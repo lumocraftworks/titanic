@@ -231,9 +231,9 @@ C020,C,Cloakroom,estimate,5.55,4.62,X350,,,X731,unreviewed,S18,,,,individual bou
 C021,C,Enquiry and telegram office,estimate,5.55,4.62,X356,,,X765,unreviewed,S18,,,,individual boundaries and access,,
 C022,C,First-class cabin alley · port,plan envelope,69.25,1.3,X337 X339 X347 X348 X419 X420 X421 X422,X411 X412 X413 X414 X415 X416 X417 X418 X423 X424 X425 X426 X427 X428 X429 X435 X436 X437 X438 X439 X440 X441 X442 X443 X444 X445 X446 X447 X448 X449 X450 X451,,X969,unreviewed,S18,,,,individual boundaries and access,,
 C023,C,First-class cabin alley · starboard,plan envelope,69.25,1.3,X338 X340 X353 X354,X458 X459 X460 X461 X462 X463 X464 X465 X466 X467 X468 X469 X470 X471 X472 X473 X474 X475 X476 X482 X483 X484 X485 X486 X487 X488 X489 X490 X491 X492 X493 X494 X495 X496 X497 X498,,X970,unreviewed,S18,,,,individual boundaries and access,,
-C024,C,Forward first-class cabins · port,estimate,29.25,5.67,,X411 X412 X413 X414 X415 X416 X417 X418,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
+C024,C,Forward first-class cabins · port,estimate,32.31,5.67,,X411 X412 X413 X414 X415 X416 X417 X418 X423,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
 C025,C,Forward first-class cabins · starboard,estimate,29.25,5.67,,X458 X459 X460 X461 X462 X463 X464 X465,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
-C026,C,Midships first-class cabins · port,estimate,7.33,5.67,,X423 X424 X425,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
+C026,C,Midships first-class cabins · port,estimate,3.96,5.67,,X424 X425,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
 C027,C,Midships first-class cabins · starboard,estimate,23,5.67,,X466 X467 X468 X469 X470 X471 X472,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
 C028,C,After first-class cabins · port,estimate,17,5.67,,X426 X427 X428 X429,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
 C029,C,After first-class cabins · starboard,estimate,17,5.67,,X473 X474 X475 X476,,,closed frontage,S19 BONNELL,,,,match numbered cabins to leaves,2026-12-15,
@@ -628,12 +628,12 @@ Lower001,Lower,Forepeak stores,estimate,8.3708,28,,,,X210 X211,unreviewed,S18,,,
 Lower002,Lower,No. 1 cargo lower,estimate,13.716,28,,,,X187 X188,unreviewed,S18,,,,individual boundaries and access,,
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,estimate,38.1764,1.52,,,,X240 X253 X262 X315,unreviewed,S18,,,,individual boundaries and access,,
 Platform001,Platform,Standard compass platform,plan envelope,1.76,1.8,X092,,,,unreviewed,S18,,,,individual boundaries and access,,
-C076,C,C-74,Exhibit 14b · fit inferred,3.23,5.24,X419 X1021 X1022,,,,cabin layout,NARA14B SB101 S26,,paired beds,2 per room on plate,furniture and shell registration,2026-12-15,2026-12-15
-C077,C,C-76,Exhibit 14b · fit inferred,3.34,5.24,X420 X1023 X1024 X1025,,,,cabin layout,NARA14B SB101 S26,,paired beds,2 per room on plate,furniture and shell registration,2026-12-15,2026-12-15
-C078,C,C-78,Exhibit 14b · fit inferred,3.35,5.24,X421 X1025 X1026,,,,cabin layout,NARA14B SB101 S26,,paired beds,2 per room on plate,furniture and shell registration,2026-12-15,2026-12-15
-C079,C,C-80,Exhibit 14b · fit inferred,3.17,5.24,X422 X1026,,,,cabin layout,NARA14B SB101 S26,,paired beds,2 per room on plate,furniture and shell registration,2026-12-15,2026-12-15
-C080,C,C-74 wardrobe,Exhibit 14b · fit inferred,1.29,1.9,X1022,,,,private service spaces,NARA14B S26,,,,inner door swings and fixtures,2026-12-15,2026-12-15
-C081,C,C-76 wardrobe,Exhibit 14b · fit inferred,1.29,1.9,X1024,,,,private service spaces,NARA14B S26,,,,inner door swings and fixtures,2026-12-15,2026-12-15
-C082,C,Bath passage,Exhibit 14b · fit inferred,2.58,0.95,X1021 X1023 X1027 X1028,,,,private service spaces,NARA14B S26,,,,inner door swings and fixtures,2026-12-15,2026-12-15
-C083,C,Private bath,Exhibit 14b · fit inferred,1.64,2.39,X1027,,,,private service spaces,NARA14B S26,,,,inner door swings and fixtures,2026-12-15,2026-12-15
-C084,C,Private WC,Exhibit 14b · fit inferred,0.94,2.39,X1028,,,,private service spaces,NARA14B S26,,,,inner door swings and fixtures,2026-12-15,2026-12-15
+C076,C,C-74,Exhibit 14b · fit inferred,3.45,5.24,X419 X1021 X1022,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C077,C,C-76,Exhibit 14b · fit inferred,3.17,5.24,X420 X1023 X1024 X1025,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C078,C,C-78,Exhibit 14b · fit inferred,3.65,5.24,X421 X1025 X1026,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C079,C,C-80,Exhibit 14b · fit inferred,3.24,5.24,X422 X1026,,,,cabin layout,NARA14B SB101 S26 S27,,paired beds,2 per room on plate,absolute frame and cross passages,2026-12-15,2026-12-15
+C080,C,C-74 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1022,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C081,C,C-76 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1024,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C082,C,Bath passage,Exhibit 14b · fit inferred,2.47,0.95,X1021 X1023 X1027 X1028,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C083,C,Private bath,Exhibit 14b · fit inferred,1.53,2.39,X1027,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
+C084,C,Private WC,Exhibit 14b · fit inferred,0.94,2.39,X1028,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15

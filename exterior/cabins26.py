@@ -25,7 +25,8 @@ def rooms(q,nav,floor,wall,box):
         wall('C',x,l,r,doors,axis,'suiteDoors')
     run(-alley,59.8,128.95,[(b-.64,.84,'C-74'),(c+.64,.84,'C-76'),
                             (e-.64,.84,'C-78'),(f-.64,.84,'C-80')],True)
-    run(-shell,a,f,axis=True)
+    # The perforated lining is emitted by lights27. Keep the collision plane.
+    nav['obstacles'].append(['C',a,f,-shell-.05,-shell+.05])
     for u in (a,f):run(u,-shell,-alley)
     for u,n in [(b,74),(c,76)]:
         run(u,-shell,-alley,[(-hall,.775,'Bath passage '+str(n)),(-9.45,.76,'Wardrobe '+str(n))])
@@ -36,7 +37,6 @@ def rooms(q,nav,floor,wall,box):
     run(split,-shell,-bath)
 
 def fit(q,nav,batches,deck):
-    from joinery import frame
     p=q.passenger
     a,b,c,d,e,f=p['cabinBounds']
     shell,ward,bath=p['cabinWidths']
@@ -61,10 +61,6 @@ def fit(q,nav,batches,deck):
                     t.rod('buff',(h*.99,j*.464,z),(h*.99,j*.464,z+.049),.043,True)
                 for j in range(-3,4):t.box('deck',h*.99+.026,j*.124,.42,.018,.032,z-.49,True)
         s=(v+u)/2
-        for k in (-1,1):
-            t=part('Sidelight',.06-shell,s+k*.48,(0,1),1.23)
-            frame(t,.5588,.4318,False,1)
-            t.box('deck',0,.082,.5,.77,.155,.052,True)
         x=-8.78
         s-=side*.56
         t=part('Sofa',x,s)

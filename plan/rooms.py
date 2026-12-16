@@ -151,7 +151,10 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair):
     edge=c-w/2
     pair(d,59.75,129,edge,c+w/2,'R|First-class cabin alley')
     for a,b,name in [(59.75,89,'Forward'),(89,112,'Midships'),(112,129,'After')]:
-        if a==89:
+        if b==89:
+            one(d,a,passenger['cabinBounds'][0],-14,-c-w/2,'C|Forward first-class cabins · port')
+            one(d,a,b,c+w/2,14,'C|Forward first-class cabins · starboard')
+        elif a==89:
             one(d,passenger['cabinBounds'][-1],b,-14,-c-w/2,'C|Midships first-class cabins · port')
             one(d,a,b,c+w/2,14,'C|Midships first-class cabins · starboard')
         else:pair(d,a,b,c+w/2,14,'C|'+name+' first-class cabins')

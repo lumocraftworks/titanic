@@ -24,7 +24,10 @@ for(const [side,sign] of [['port',-1],['starboard',1]]){
  const {ports,coal,ash}=schedule[side]
  const lights=ports.filter(([s,z])=>!(s===55.7&&z===-5.39))
  assert.equal(lights.length,sign>0?601:607)
- assert.equal(triangles('Lights.glass',sign),lights.reduce((n,[s,z,d])=>n+(d<.54?10:14),0))
+ const inset=lights.filter(([s,h])=>sign<0&&h>-2&&s>92.06&&s<108.04)
+ assert.equal(inset.length,sign<0?10:0)
+ assert.equal(triangles('CabinReveal.pane',sign),inset.length*46)
+ assert.equal(triangles('Lights.glass',sign),lights.filter(row=>!inset.includes(row)).reduce((n,[s,z,d])=>n+(d<.54?10:14),0))
  assert.equal(coal.length,sign>0?20:21)
  assert.equal(triangles('Coal.port',sign),coal.length*2)
  assert.equal(triangles('Ash.port',sign),ash.length*2)

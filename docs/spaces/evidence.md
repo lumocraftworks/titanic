@@ -38,3 +38,5 @@ The two review dates concern the named scope only. A reviewed stair in a mixed-u
 ## Other source keys
 
 [INQ, British inquiry](https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) anchors deck functions and routes. [PIANO, Steinway](https://www.steinway.com/news/articles/rms-titanic-five-steinway-pianos-for-the-ages) identifies the reception instrument. The local studies [S14](../sprint14.md), [S18](../sprint18.md), [S19](../sprint19.md), [S24](../sprint24.md) and [S25](../sprint25.md) explain registration, inferred access, comparisons and remaining conflicts.
+
+[S27](../sprint27.md) registers the four fitted C Deck rooms and service pair to the port elevation.
