@@ -601,7 +601,7 @@ Orlop026,Orlop,Aft cargo hold,H,194.0836,211.4572,-14,14,-16,plan envelope,X127 
 Orlop027,Orlop,Afterpeak trimming tank,M,211.4572,215,-14,14,-16,plan envelope,X288 X289
 Lower001,Lower,Forepeak stores,H,-31,-22.6292,-14,14,-18.45,estimate,X211 X212
 Lower002,Lower,No. 1 cargo lower,H,-22.6292,-8.9132,-14,14,-18.45,estimate,X188 X189
-Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-16,22.1764,-0.76,0.76,-22.5,estimate,X241 X254 X263 X316
+Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-16,22.1764,-0.76,0.76,-21.35,estimate,X241 X254 X263 X316
 Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,plan envelope,X092
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X720 X722 X724
 F076,F,Swimming bath showers,S,51.71,56.0092,5.48,6.85,-11.2776,estimate,X154 X718 X719 X726

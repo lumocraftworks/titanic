@@ -13,7 +13,7 @@ out=root/'docs/spaces'
 out.mkdir(exist_ok=True)
 def read(file):return json.loads((root/file).read_text())
 q,nav,layout,reg=map(read,['exterior/controls.json','dist/form/routes.json','dist/form/layout.json','exterior/openings.json'])
-levels={'Platform':9.2964,'Roof':8.6288,'Boat':5.6388,'A':2.7432,'B':0,'C':-2.7432,'D':-5.9436,'E':-8.6868,'F':-11.2776,'G':-13.4112,'Orlop':-16,'Lower':-18.45,'Tunnel':-22.5,'Hold':-22.5}
+levels={'Platform':9.2964,'Roof':8.6288,'Boat':5.6388,'A':2.7432,'B':0,'C':-2.7432,'D':-5.9436,'E':-8.6868,'F':-11.2776,'G':-13.4112,'Orlop':-16,'Lower':-18.45,'Tunnel':q['levels']['Pipe'],'Hold':-22.5}
 def interp(rows,s):
     for (a,h),(b,k) in zip(rows,rows[1:]):
         if s<=b:return h+(k-h)*max(0,(s-a)/(b-a))
@@ -216,7 +216,7 @@ for o in spaces:
         gate(o,12.7,4.65,'p','inferred · sorting approach','open edge',name='Mail sorting approach')
         index(links[-1])
         continue
-    if o['kind']=='V' or any(links[int(i[1:])-1]['kind'] in ['door','flight','ladder','inspection','threshold','proposed','hatch','open edge','lift'] for i in o['access']):continue
+    if o['kind']=='V' or any(links[int(i[1:])-1]['kind'] in ['door','flight','spiral','ladder','inspection','threshold','proposed','hatch','open edge','lift'] for i in o['access']):continue
     d=o['deck'];a,b,l,r=o['box']
     candidates=[]
     for other in spaces:

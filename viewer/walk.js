@@ -1,3 +1,4 @@
+import {crewTrip} from './crew37.js'
 import p from '../dist/form/layout.json' with {type:'json'}
 import q from '../exterior/controls.json' with {type:'json'}
 import nav from '../dist/form/routes.json' with {type:'json'}
@@ -160,9 +161,12 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
- ['TRIMMERS','E Deck · Trimmers’ inspection',0,-10.69,-.91,-.1,'E'],
- ['FIREMEN','F Deck · Firemen’s inspection',0,-10.69,-.91,-.1,'f'],
- ['GREASERS','G Deck · Greasers’ inspection',0,-10.69,.91,-.1,'g'],
+ ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
+ ['WATCH','D Deck · Firemen’s spiral',-1.62,-11.29,Math.PI,-.85,'U'],
+ ['PIPE','Firemen’s passage and pipe tunnel',0,-8,Math.PI,-.1,'Pipe'],
+ ['TRIMMERS','E Deck · Trimmers’ inspection',0,-11.29,-.91,-.1,'E'],
+ ['FIREMEN','F Deck · Firemen’s inspection',0,-11.29,-.91,-.1,'f'],
+ ['GREASERS','G Deck · Greasers’ inspection',0,-11.29,.91,-.1,'g'],
  ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
  ['GSTORES','G Deck · Cold stores inspection',-3.95,159.41,Math.PI,-.1,'i'],
  ['WORKSHOP','G Deck · Engineers’ workshop inspection',11.09,121.05,Math.PI,-.14,'i'],
@@ -256,7 +260,7 @@ export function floor(x,y,level='W'){
    const h=(1-fraction)*q.levels[lo]+fraction*q.levels[hi]
    return lo==='ER'?h:base+h
  }
- if(level==='ER'||level==='EP')return q.levels[level]
+ if(level==='ER'||level==='EP'||level==='Pipe')return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='d'){
@@ -280,7 +284,8 @@ export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
- if(['E','f','g'].includes(level)&&s< -9)return 'Forward crew quarters · inspection'
+ if(level==='Pipe')return s>24.92?'No. 6 · Forward stokehold landing':s>22.1764?'Bunker passage · Double doors':'Tank top · Firemen’s passage'
+ if(['U','E','f','g'].includes(level)&&s< -9)return ({U:'D',E:'E',f:'F',g:'G'})[level]+' Deck · Crew quarters'
  if(level==='E'&&s>13.6&&s<15.19&&ax<3.81)return 'E Deck · Forward cross passage'
  if(level==='i'&&s<178)return s>158.5?'G Deck · Provisions alley':'G Deck · Engineering and stores'
  if(level==='l'&&s<141)return 'F Deck · Engineering officers'
@@ -559,6 +564,10 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
  const distance=seconds*travelSpeed(multiplier)
  const slices=Math.max(1,Math.ceil(distance/.035)),step=distance/slices
  for(let i=0;i<slices;i++){
+   if(pos.y>10&&step>0){
+     const trip=crewTrip(q,pos,dx,dy,floor)
+     if(trip)return trip
+   }
    if(pos.level==='d'||pos.level==='B'){
      const {x,s,r,path}=nav.spiral,up=pos.level==='d'
      const gap=(up?1:-1)*(s+pos.y)-r
@@ -587,7 +596,9 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
- if(['E','f','g'].includes(pos.level)&&s< -9||pos.level==='i'&&s<178||pos.level==='l'&&s<141||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
+ if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
+ if(['U','E','f','g'].includes(pos.level)&&s< -9&&s> -11.74)return pos.level==='U'?'Face aft at the outer half of either spiral to descend':'Face aft into either spiral · outer half down · inner half up'
+ if(pos.level==='i'&&s<178||pos.level==='l'&&s<141||pos.level==='g'&&s>6.6&&(s<11.5||pos.x<0)||pos.level==='f'&&s>22&&pos.x>0)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
  if(label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'

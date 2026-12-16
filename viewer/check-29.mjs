@@ -9,7 +9,7 @@ const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
 assert.equal(rooms.length,250)
-assert.equal(leaves.length,672+nav.lowerRooms.length+3+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
+assert.equal(leaves.length,674+nav.lowerRooms.length+3+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
 for(const d of rooms){
  assert(blocks(d.x,d.s,'C'),d.label)
@@ -34,7 +34,7 @@ for(const file of assets){
      for(let i=start;i<end;i+=3){
        const radius=a=>Math.hypot(a[i]-d.hx,a[i+2]-d.hs)
        assert(Math.abs(radius(p)-radius(original))<.00003,d.label)
-       assert.equal(p[i+1],original[i+1])
+       assert(Math.abs(p[i+1]-original[i+1]-(d.lift||0))<.00001)
        assert(radius(p)<d.w+.22,d.label)
      }
    }
@@ -45,7 +45,7 @@ for(const file of assets){
  for(const {p,original} of group.userData.doors??[])assert(p.every((x,i)=>Math.abs(x-original[i])<.00001))
 }
 assert.deepEqual(leaves.filter(d=>!bound.has(d)).map(d=>d.label),[])
-console.log(bound.size,'registered leaves recovered from GLBs, rotated rigidly and restored')
+console.log(bound.size,'registered leaves recovered from GLBs, moved rigidly and restored')
 for(const d of rooms){
  for(const speed of [1,3,6])for(const dir of [-1,1]){
    const dx=Math.abs(d.us),ds=Math.abs(d.ux)

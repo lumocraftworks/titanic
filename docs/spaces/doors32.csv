@@ -1000,3 +1000,5 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 999,LowerLeaf,F Deck · Firemen’s third watch,-2.930,-16.270,-10.158,,,Partial,"Walked in both directions, partition and fittings inferred"
 1000,LowerLeaf,G Deck · Leading firemen,-2.850,-16.270,-12.596,,,Partial,"Walked in both directions, partition and fittings inferred"
 1001,LowerLeaf,G Deck · Greasers,2.850,-16.270,-12.596,,,Partial,"Walked in both directions, partition and fittings inferred"
+1002,PipeGate,Bulkhead D,0.000,22.176,-21.350,X148,Hold004 Hold005,Partial,"Clear centre line, passage or furnishing unconfirmed"
+1003,PipeGate,No. 6 stokehold,0.000,24.920,-21.350,X180,Hold005 Hold006,Partial,"Clear centre line, passage or furnishing unconfirmed"

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import {nav,clear,walk,useDoorCollision,travelSpeed} from './walk.js'
 import {doorSystem} from './doors.js'
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const panels=doors.leaves.filter(d=>d.family==='LowerLeaf')
+const panels=doors.leaves.filter(d=>['LowerLeaf','PipeGate'].includes(d.family))
 assert.equal(panels.filter(d=>d.label.endsWith('Service division')).length,3)
-assert.equal(panels.length,nav.lowerRooms.length+3)
+assert.equal(panels.length,nav.lowerRooms.length+5)
 assert.equal(nav.lowerRooms.filter(r=>r[5]==='F Deck · Second-class room').length,64)
 for(const [label,count] of [['First class',4],['Alternate first or second class',8],['Second class',19]])
  assert.equal(nav.lowerRooms.filter(r=>r[5]==='E Deck · '+label).length,count)

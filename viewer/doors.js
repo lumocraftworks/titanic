@@ -67,7 +67,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    for(const d of moving){
      if(!d.open&&(['leisure','public'].includes(d.kind)||d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
      const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
-     d.angle=d.turn*t*t*(3-2*t)*Math.PI/2
+     const eased=t*t*(3-2*t)
+     d.raise=(d.lift||0)*eased
+     d.angle=d.lift?0:d.turn*eased*Math.PI/2
      const c=Math.cos(d.angle),s=Math.sin(d.angle)
      d.dx=d.ux*c+d.us*s
      d.ds=d.us*c-d.ux*s
@@ -84,7 +86,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  const rooms={L:lamp,W:lamp,T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
  for(const d of leaves)if(['leisure','public'].includes(d.kind))(rooms[d.level]??=[]).push(d)
  function blocks(x,s,level){
-   return rooms[level]?.some(d=>Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
+   return rooms[level]?.some(d=>!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.
@@ -130,12 +132,14 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      let dirty=false
      for(const span of batch.ranges){
        const {leaf:d,start,end}=span
-       if((span.angle??0)===d.angle)continue
+       if((span.angle??0)===d.angle&&span.raise===d.raise)continue
+       span.raise=d.raise
        dirty=true
        span.angle=d.angle
        const c=Math.cos(d.angle),s=Math.sin(d.angle)
        for(let i=start;i<end;i+=3){
          const a=o[i]-d.hx,b=o[i+2]-d.hs
+         if(d.lift)p[i+1]=o[i+1]+(d.raise||0)
          p[i]=d.hx+c*a+s*b
          p[i+2]=d.hs+c*b-s*a
          n[i]=c*v[i]+s*v[i+2]

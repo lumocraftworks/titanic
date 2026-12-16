@@ -147,6 +147,8 @@ def build(q,nav,box,batches,deck,face):
     stores(ctx)
     stern_e(ctx)
     watches(ctx)
+    from crew37 import build as crew
+    crew(ctx)
 
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
@@ -426,18 +428,21 @@ def stern_e(ctx):
 
 def watches(ctx):
     # Fore crew inspection. Keep a 4.5 m wide clearance for No. 1, wider
-    # than its 14 ft mouth. The spiral stairs have no verified transfer.
+    # than its 14 ft mouth. See crew37 for the paired spiral wells.
     for k,head in [('E',2.42),('f',2.22),('g',2.21)]:
         for hand in (-1,1):
             w=Wing(ctx,k,hand,head)
-            w.slab(-11.73,-9.12,0,3.69)
+            edge=w.q.crew37['s']-w.q.crew37['radius']
+            w.slab(-11.73,edge,0,3.69)
+            w.slab(edge,-9.12,2.2,3.69)
+            w.side(2.2,edge,-9.12)
             w.end(-9.12,0,3.69)
             w.end(-11.73,0,2.25)
             w.slab(-16.27,-11.73,2.25,3.69)
             w.side(2.25,-16.27,-11.73)
-            w.path([(0,-10.69),(2.93,-10.69),(2.93,-15.81)])
+            w.path([(0,-11.29),(2.93,-11.29),(2.93,-15.81)])
             if k=='E':
-                w.row(-16.27,-9.12,3.69,5.93,1,'Trimmers’ watch',[(2.93,-10.69)],2.93)
+                w.row(-16.27,-9.12,3.69,5.93,1,'Trimmers’ watch',[(2.93,-11.29)],2.93)
                 if hand>0:w.end(-16.27,2.25,3.69)
             else:
                 # Wings beside the trunk and the larger sleeping space ahead.
@@ -454,7 +459,7 @@ def watches(ctx):
                 w.end(-21.94,.04,r)
                 w.end(-16.27,.04,2.42);w.end(-16.27,3.28,3.69)
                 label=w.room(-21.94,-16.27,.04,r,'Leading firemen' if hand<0 else 'Greasers',
-                             [(2.93,-10.69),(2.93,-15.56),(2.85,-15.56),(2.85,-17.55),(1.41,-17.55)])
+                             [(2.93,-11.29),(2.93,-15.56),(2.85,-15.56),(2.85,-17.55),(1.41,-17.55)])
                 w.opening(-16.27,2.85,False,-1,label)
         else:
             w=Wing(ctx,k,-1,head)
@@ -464,5 +469,5 @@ def watches(ctx):
             w.end(-21.94,-r,r)
             w.end(-16.27,-r,2.50);w.end(-16.27,3.36,r)
             label=w.room(-21.94,-16.27,-r,r,'Firemen’s third watch' if k=='f' else 'Trimmers’ forward watch',
-                         [(2.93,-10.69),(2.93,-17.55),(0,-17.55)])
+                         [(2.93,-11.29),(2.93,-17.55),(0,-17.55)])
             w.opening(-16.27,2.93,False,-1,label)

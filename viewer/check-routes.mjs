@@ -1,3 +1,4 @@
+import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
 import {routes33} from "./routes33.js"
 import {quarterPaths} from './quarters32.js'
@@ -398,6 +399,7 @@ roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.
 roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
 for(const path of nav.lowerPaths)roundTrip(path)
+checkCrew(traces)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

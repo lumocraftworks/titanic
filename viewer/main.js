@@ -352,7 +352,7 @@ async function init(){
  }
  // Choose the smallest containing register envelope. Overlaps are estimates.
  const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
-   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',
+   CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',
    o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
  const activeCamera=()=>overview&&profile?parallel:camera
  comments(()=>{
@@ -478,7 +478,7 @@ async function init(){
        const v=clamp((up?t:t-(1-vertical))/vertical,0,1)
        camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
      }
-     if(t===1){Object.assign(pos,to);climb=null}
+     if(t===1){if(climb.crew){keys.clear();touch.reset()}Object.assign(pos,to);climb=null}
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    }
@@ -504,7 +504,7 @@ async function init(){
      sun.shadow.camera.updateProjectionMatrix()
      renderer.shadowMap.needsUpdate=true
    }
-   const place=climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
+   const place=climb?.crew?'Firemen’s spiral · '+(pos.x<0?'port':'starboard'):climb?.at?'Restaurant spiral · B–D':overview?(study==='Orbit'?'Whole ship':'Whole ship · '+study):zone(pos.x,pos.y,pos.level)
    const destination=!overview&&!climb&&ladder(pos)
    const canClimb=!!destination
    $('climb').hidden=!canClimb

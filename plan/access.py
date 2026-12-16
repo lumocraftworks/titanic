@@ -10,7 +10,7 @@ LIMITS=dict(zip('^ABCDEFGHJKLMNOP$', [START]+[round(START+v*FT,4) for v in accum
 # Hold, Orlop, F and E door counts. The additional D tunnel door is separate.
 DOORS={'C':'0010','D':'1010','E':'1010','F':'1020','G':'1010',
        'H':'1020','J':'1020','K':'1002','L':'1002','M':'1012','N':'1112','O':'1001'}
-LEVELS={'CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
+LEVELS={'Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
         **dict.fromkeys('EewkNz','E'),**dict.fromkeys('fhlm','F'),**dict.fromkeys('gin','G'),
         **dict(zip('1234567','EDCBACB')),
@@ -52,14 +52,16 @@ def connections(q,nav,layout):
         for d,count in zip(['Hold','Orlop','F','E'],counts):
             for x in {0:[],1:[0 if d in ('Hold','Orlop') else -5.78],2:[-5.78,5.78]}[int(count)]:
                 s=LIMITS[letter]+(9*FT if d=='Hold' and letter in 'EFGHJ' else 0)
-                if letter=='L' and d=='Hold':
+                if letter=='D' and d=='Hold':
+                    link('bulkhead','D bulkhead',[d,s,x,'Pipe'],None,.96,'model · documented pair · fit inferred')
+                elif letter=='L' and d=='Hold':
                     link('bulkhead','L bulkhead',[d,s,x,'ER'],None,1.44,'model · count documented · position inferred')
                 elif d=='F' and x<0 and letter in 'DEF':
                     leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
                     link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,'model · count documented · position inferred')
                 else:link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
-    link('bulkhead','D second tunnel closure',['Hold',s,0],None,None,'position inferred')
+    link('bulkhead','D second tunnel closure',['Hold',s,0,'Pipe'],None,.96,'model · documented pair · fit inferred')
     for name,s,x,decks in [
         ('Mail stair',14,4,'FG'),('Mail handling',12,4,['G','Orlop']),
         ('Emergency engine access',128,5,['E','D','C','B','A','Boat']),
@@ -84,7 +86,10 @@ def connections(q,nav,layout):
             link('proposed','Stokehold access '+letter,[a,s,-4],[b,s,-4],None,'inferred')
     for hand in [-1,1]:
         for a,b in zip(['D','E','F','G','Orlop'],['E','F','G','Orlop','Tunnel']):
-            link('proposed','Firemen’s spiral', [a,-10,hand*1.5],[b,-10,hand*(.48 if b=='Tunnel' else 1.5)],None,'inferred')
+            c=q['crew37']
+            def axis(d):
+                return [d,c['s'],hand*c['x']] if d!='Tunnel' else [d,c['landing'],hand*.48]
+            link('spiral','Firemen’s spiral',axis(a),axis(b),None,'model · fit inferred'+(' · sealed through Orlop' if 'Orlop' in (a,b) else ''))
         for level,s,x,w,role in [
             ('Boat',27.55,6.95,.788,'Officers’ door'),
             ('Boat',47.89+(909-(1066 if hand>0 else 1043))*.9144/23.57,6.95,.788,'Officers’ door'),
@@ -93,7 +98,7 @@ def connections(q,nav,layout):
             ('B',18.12,3.71,.93,'Forward entrance'),('B',163.095,3.05,2.89,'Second-class landing'),
             ('B',62.74,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
             link('threshold',role,[level,s,x*hand],None,w,'model · opening or closed leaf')
-    link('proposed','Firemen’s tunnel exit',['Tunnel',LIMITS['D'],0],['Hold',LIMITS['D'],0],None,'inferred')
+    link('threshold','Firemen’s tunnel exit',['Tunnel',LIMITS['D'],0,'Pipe'],['Hold',LIMITS['D'],0,'Pipe'],.96,'model · fit inferred')
     for letter in 'DEFGHJ':
         s=LIMITS[letter]+1.4
         link('proposed','Bunker service opening '+letter,['Orlop',s,2],['Hold',s,2],None,'inferred')

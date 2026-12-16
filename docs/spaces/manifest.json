@@ -12,7 +12,7 @@
   "G": -13.4112,
   "Orlop": -16,
   "Lower": -18.45,
-  "Tunnel": -22.5,
+  "Tunnel": -21.35,
   "Hold": -22.5
  },
  "bulkheads": {
@@ -45164,163 +45164,163 @@
      -16.0,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -14.5317,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -13.0634,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -11.595,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -10.1267,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -8.6584,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -7.1901,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -5.7217,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -4.2534,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -2.7851,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      -1.3168,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      0.1516,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      1.6199,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      3.0882,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      4.5565,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      6.0248,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      7.4932,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      8.9615,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      10.4298,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      11.8981,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      13.3665,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      14.8348,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      16.3031,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      17.7714,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      19.2398,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      20.7081,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ],
     [
      22.1764,
      -0.76,
      0.76,
-     -22.5
+     -21.35
     ]
    ],
    "access": [
@@ -61877,11 +61877,12 @@
     [
      "Hold",
      22.1764,
-     0
+     0,
+     "Pipe"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.96,
+   "grade": "model · documented pair · fit inferred",
    "spaces": [
     "Hold004",
     "Hold005"
@@ -62444,11 +62445,12 @@
     [
      "Hold",
      24.919600000000003,
-     0
+     0,
+     "Pipe"
     ]
    ],
-   "width": null,
-   "grade": "position inferred",
+   "width": 0.96,
+   "grade": "model · documented pair · fit inferred",
    "spaces": [
     "Hold005",
     "Hold006"
@@ -63757,22 +63759,22 @@
   },
   {
    "id": "X237",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "D",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ],
     [
      "E",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred",
    "spaces": [
     "D002",
     "E003"
@@ -63780,22 +63782,22 @@
   },
   {
    "id": "X238",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "E",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ],
     [
      "F",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred",
    "spaces": [
     "E003",
     "F002"
@@ -63803,22 +63805,22 @@
   },
   {
    "id": "X239",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "F",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ],
     [
      "G",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred",
    "spaces": [
     "F002",
     "G002"
@@ -63826,22 +63828,22 @@
   },
   {
    "id": "X240",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "G",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ],
     [
      "Orlop",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred · sealed through Orlop",
    "spaces": [
     "G002",
     "Orlop002"
@@ -63849,22 +63851,22 @@
   },
   {
    "id": "X241",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "Orlop",
-     -10,
-     -1.5
+     -10.02,
+     -1.28
     ],
     [
      "Tunnel",
-     -10,
+     -11.29,
      -0.48
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred · sealed through Orlop",
    "spaces": [
     "Orlop002",
     "Tunnel001"
@@ -64013,22 +64015,22 @@
   },
   {
    "id": "X250",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "D",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ],
     [
      "E",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred",
    "spaces": [
     "D003",
     "E004"
@@ -64036,22 +64038,22 @@
   },
   {
    "id": "X251",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "E",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ],
     [
      "F",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred",
    "spaces": [
     "E004",
     "F002"
@@ -64059,22 +64061,22 @@
   },
   {
    "id": "X252",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "F",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ],
     [
      "G",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred",
    "spaces": [
     "F002",
     "G003"
@@ -64082,22 +64084,22 @@
   },
   {
    "id": "X253",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "G",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ],
     [
      "Orlop",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred · sealed through Orlop",
    "spaces": [
     "G003",
     "Orlop002"
@@ -64105,22 +64107,22 @@
   },
   {
    "id": "X254",
-   "kind": "proposed",
+   "kind": "spiral",
    "name": "Firemen’s spiral",
    "points": [
     [
      "Orlop",
-     -10,
-     1.5
+     -10.02,
+     1.28
     ],
     [
      "Tunnel",
-     -10,
+     -11.29,
      0.48
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "model · fit inferred · sealed through Orlop",
    "spaces": [
     "Orlop002",
     "Tunnel001"
@@ -64269,22 +64271,24 @@
   },
   {
    "id": "X263",
-   "kind": "proposed",
+   "kind": "threshold",
    "name": "Firemen’s tunnel exit",
    "points": [
     [
      "Tunnel",
      22.1764,
-     0
+     0,
+     "Pipe"
     ],
     [
      "Hold",
      22.1764,
-     0
+     0,
+     "Pipe"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 0.96,
+   "grade": "model · fit inferred",
    "spaces": [
     "Tunnel001",
     "Hold004",
