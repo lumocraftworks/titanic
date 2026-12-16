@@ -44,11 +44,11 @@ def build(q,nav,area,solid,box):
     for start,end,L,R in [(u,v,5.48,edge),(v,60.98,4.32,outer),(59.75,60.98,1.55,4.32),
                           (60.98,73.3828,6,outer)]:
         box('shell','deck',(L+R)/2,(start+end)/2,z+2.445,R-L,end-start,.026)
+    wall(u,5.48,edge)
     wall(edge,u,v,along=True)
     edge=outer
     wall(edge,v,73.3828,along=True)
     wall(5.48,u,54.47,along=True);wall(5.48,55.96,v,along=True)
-    wall(u,5.48,edge)
     wall(v,1.55,edge,[(5.98,.88,'Swimming bath')])
     wall(1.55,v,s-w/2,along=True)
     wall(1.55,s+w/2,60.98,along=True)

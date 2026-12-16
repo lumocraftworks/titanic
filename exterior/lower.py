@@ -162,6 +162,12 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
     lo,hi=sorted((u+(1.4 if u<0 else -1.4),stop))
     L,R=(c-3.72,c+3.72) if aft else (c-2.53,c+1.49) if c>0 else (c-1.49,c+2.53)
     for i,l in enumerate(stack):
+        # Only the bottom landings meet the turn of the bilge. Keep the
+        # upper landing envelopes and all flight axes independent of this fit.
+        if l=='i':
+            L,R,hi=-3.50,3.50,208.15
+        elif l=='g':
+            R=7.0
         z=Z[l]
         h=(Z[stack[i-1]] if i else Z['V' if aft else 'U'])-z-.12
         routes['areas'].append([l,lo+.24,hi-.24,L+.26,R-.26])
