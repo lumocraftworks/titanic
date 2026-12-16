@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Scene,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {assets} from './sections.js'
 import {stream} from './stream.js'
 import {clear} from './walk.js'
 
@@ -46,7 +47,7 @@ assert(![...surfaces.keys()].some(k=>k.includes('.Rivets.')))
 
 // Exercise actual section loading, near/far hysteresis and eviction offline.
 globalThis.window={bundled:{}}
-for(const key of ['shell','bridge','amidships','after','fine-amidships']){
+for(const key of ['shell','bridge','amidships','after','fine-amidships',...assets.filter(k=>k.startsWith('room-'))]){
  window.bundled[key]=readFileSync('dist/form/'+key+'.glb','base64')
 }
 const manager=await stream(new Scene(),{shadowMap:{}})
@@ -73,7 +74,19 @@ manager.closeDetail(new Vector3(0,-11,94))
 assert(seats.visible)
 let released=false
 seats.addEventListener('dispose',()=>{released=true})
-manager.update(96,false,false,new Vector3(14,0,96))
+for(let n=0;n<200;n++){
+ manager.update(96,false,false,new Vector3(14,0,96))
+ if(!manager.pending.size)break
+ await new Promise(r=>setTimeout(r,10))
+}
+assert.equal(manager.retry.size,0)
+const furniture=manager.live.get('room-amidships-6').userData.close
+assert(furniture.length>0)
+const here=furniture[0].geometry.boundingBox.getCenter(new Vector3())
+manager.closeDetail(here)
+assert(furniture[0].visible)
+manager.closeDetail(here.clone().add(new Vector3(0,30,0)))
+assert(!furniture[0].visible)
 for(let i=0;i<100&&manager.pending.size;i++)await new Promise(r=>setTimeout(r,10))
 const groups=manager.live.get('fine-amidships').userData.close.filter(m=>m.userData.range===9)
 assert(groups.length>2)

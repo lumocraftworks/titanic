@@ -30,6 +30,13 @@ def hull(d,L,B,H,fold):
     for side in [-1,1]:
         edge=[row[0 if side<0 else -1] for row in rows]
         d.pipe('deck',edge,.042,False,6)
+        # A continuous beading below the gunwale and formed end sockets.
+        if not fold:
+            lip=Parts(d.batches,'Detail.Gunwale.'+d.name,d.section,d.origin,d.axis[:2])
+            lip.pipe('deck',[(x,y*.99,h-.081) for x,y,h in edge],.016,True,7)
+            for x,y,h in edge[2:-2:4]:
+                lip.rod('buff',(x,y,h-.03),(x,y,h+.018),.048,True,10)
+                lip.rod('iron',(x,y,h+.018),(x,y,h+.034),.019,True,8)
         # Beckets along the outer face.
         if not fold:
             for j in range(6):
@@ -110,6 +117,10 @@ def boats(q,nav,batches,deck):
                             sole.rod('iron',(a,b,.112),(a,b,.145),.024,True,6)
                         sole.box('port',i*.65,0,.281,.155,width-.065,.038,True)
                         foot.rod('iron',(i*.65,0,.27),(i*.65,0,.62),.073,True)
+                    for j in [-1,1]:
+                        for x0 in [-.65,.65]:
+                            sole.rod('iron',(x0,j*.061,.55),(x0,j*.087,.55),.09,True,12)
+                            sole.rod('port',(x0,j*.086,.55),(x0,j*.112,.55),.046,True,6)
                     foot.rod('iron',(-.78*side,0,.55),(-.96*side,0,.55),.087,True)
                     foot.rod('port',(-.96*side,0,.55),(-.96*side,0,.76),.026,True)
                     foot.rod('deck',(-.96*side,0,.76),(-1.12*side,0,.76),.036,True)

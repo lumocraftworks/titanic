@@ -19,6 +19,9 @@ try{
     await page.goto(url+'?start='+code)
     await el('notice').waitFor({state:'hidden',timeout:60000})
     await frames(8)
+    // Wait for non-blocking close meshes, including streamed C Deck furniture.
+    await page.waitForLoadState('networkidle')
+    await frames(4)
   }
   async function shot(name,hide=false){
     // Headless WebGL sometimes returns only the background during a jump.
@@ -31,12 +34,15 @@ try{
     console.log(name,await el('zone').textContent(),await el('doorAction').textContent())
   }
   const codes=process.argv.slice(2).filter(s=>!s.startsWith('http'))
-  for(const code of codes.length?codes:['CLOCK','G1','DOME','GATES','GENERAL','PIANO','SMOKE3','WELL3']){
+  for(const code of codes.length?codes:['CLOCK','G1','DOME','GATES','GENERAL','PIANO','SMOKE3','WELL3','CHAIR34','C39','C76']){
     await visit(code)
     await shot(code,true)
     if(code==='G1'){
       await el('stand').click()
       await frames(8)
+    // Wait for non-blocking close meshes, including streamed C Deck furniture.
+    await page.waitForLoadState('networkidle')
+    await frames(4)
       await shot(code+'-seated',true)
     }
   }

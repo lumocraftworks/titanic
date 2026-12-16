@@ -25,7 +25,10 @@ def chair(d,folded,q):
     for j in [-1,1]:
         # Arm caps and pinned folding braces. Broader bearing surface at hand.
         x=j*(w/2-.024)
-        d.girder('deck',(x,.205,.586),(x,.73,.623),.066,.023,True)
+        # Round both ends of the arm cap and ease its rolled edges.
+        d.sweep('deck',[[(x+k*w,y,z+h) for k,h in
+            [(-1,0),(-1,.014),(-.78,.023),(.78,.023),(1,.014),(1,0)]]
+            for y,z,w in [(.178,.584,.01),(.19,.585,.027),(.205,.586,.033),(.73,.623,.033)]],True)
         d.rod('deck',(x,.73,.607),(x,.73,.635),.033,True,10)
         d.girder('port',(x,.52,.37),(x,.68,.571),.016,.022,True)
         d.rod('buff',(x,.521,.371),(x+j*.029,.521,.371),.014,True,8)

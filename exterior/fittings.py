@@ -130,6 +130,10 @@ def crane(d,reach,height,r,small):
     def P(x,y,z):return x*f,y*f,top+z*f
     def bar(m,a,b,r):fine.rod(m,P(*a),P(*b),r*f,True,6)
     def plate(m,x,y,z,w,l,h):fine.box(m,*P(x,y,z),w*f,l*f,h*f,True)
+    for X,Z,R in [(start.x,pivot,.20*f),(.1,head,.215*f),(reach,height,.27*f)]:
+        for sign in [-1,1]:
+            fine.pipe('port',[(X+R*.91*cos(i*tau/24),sign*.155*f,Z+R*.91*sin(i*tau/24))
+                              for i in range(25)],.012*f,True,6)
     # Keepers, axle covers and lock nuts at both ends of the jib.
     for centre,radius in [(start,.20*f),(end,.27*f)]:
         for side in [-1,1]:
@@ -307,6 +311,11 @@ def cargo_winches(nav,batches,deck):
         w.rod('chalk',(.574,-.31,.965),(.574,.31,.965),.494,n=32)
         for sign in [-1,1]:
             w.girder('chalk',(.574+sign*.302,0,.414),(.574+sign*.205,0,.939),.56,.082)
+            for i in range(12):
+                a=tau*i/12
+                X,Z=.574+.451*cos(a),.965+.451*sin(a)
+                f.rod('iron',(X,.309*sign,Z),(X,.323*sign,Z),.024,True,8)
+                f.rod('port',(X,.323*sign,Z),(X,.343*sign,Z),.016,True,6)
             y=.295*sign
             w.rod('chalk',(.574,y,.965),(.574,sign*.349,.965),.419,True,24)
             w.rod('iron',(.574,sign*.346,.965),(.574,sign*.376,.965),.29,True,24)

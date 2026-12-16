@@ -1,5 +1,7 @@
 # Source register
 
+[Study 34](sprint34.md) compares the forward stairs and lifts with period illustrations, registers the after C rooms to exhibit 14b and records the assumptions behind repeated cabin and deck fittings.
+
 [Study 26](sprint26.md) registers C-74 through C-80 to court exhibit 14b and compares the machinery spaces to period sections, shop photographs and inquiry specifications.
 
 [Study 25](sprint25.md) transcribes the 1911 first-class dining plan and tracks the remaining gap to April 1912. The [space evidence guide](spaces/evidence.md) lists cabin and machinery sources and the shipyard drawings to request.

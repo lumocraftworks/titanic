@@ -71,7 +71,8 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
        obj.material.side=T.DoubleSide
        geo.computeBoundingBox()
        const detail=new T.Mesh(geo,obj.material)
-       detail.userData.range=name.startsWith('caps-')?6:obj.userData.name.includes('.Rivets.')?9:16
+       detail.userData.range=name.startsWith('room-')?12:name.startsWith('caps-')?6:
+          /\.(Rivets|Gunwale|WelinBed|Brake|Controls)\./.test(obj.userData.name)?9:16
        detail.visible=false
        close.push(detail)
        group.add(detail)
@@ -139,12 +140,25 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
    else if(now-lastMotion>1500)heading=0
    const {required,wanted}=regionPlan(s,compact,heading,n=>live.has(n)||pending.has(n))
    if(section&&!required.includes(section))required.push(section)
-   requested=new Set(overview?[]:[...required,...wanted])
+   requested=new Set(overview?[]:required)
    const projected=eye&&eye.clone()
    if(projected)projected.z=s+heading*1.5
+   // Request nearby cabin fittings before distant regions. Keep them
+   // through turns, but release them when we leave passenger decks.
+   if(eye&&!overview){
+     const rooms=[]
+     for(const [name,boxes] of bounds){
+       if(!name.startsWith('room-'))continue
+       const distance=Math.min(...boxes.map(box=>Math.min(box.distanceToPoint(eye),box.distanceToPoint(projected))))
+       const vertical=Math.min(...boxes.map(box=>Math.max(0,box.min.y-eye.y,eye.y-box.max.y)))
+       if(vertical<(live.has(name)?6:4)&&distance<(live.has(name)?21:15))rooms.push([name,distance])
+     }
+     for(const [name] of rooms.sort((a,b)=>a[1]-b[1]))requested.add(name)
+   }
+   if(!overview)for(const name of wanted)requested.add(name)
    // Optional detail never blocks entry into the parent walking section.
    if(eye&&!overview)for(const [name,boxes] of bounds){
-     if(!requested.has(name.slice(5)))continue
+     if(name.startsWith('room-')||!requested.has(name.slice(5)))continue
      const limit=name.startsWith('caps-')?(live.has(name)?11:8):(live.has(name)?24:compact?17:20)
      if(boxes.some(box=>box.distanceToPoint(eye)<limit||box.distanceToPoint(projected)<limit))requested.add(name)
    }

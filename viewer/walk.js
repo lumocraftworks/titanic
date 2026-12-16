@@ -160,6 +160,7 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,name,x,s,yaw,pitch,level] of [
+ ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],
  ['GENERAL','Third class · general room',3.56,208.07,1.94,-.18,'C'],
  ['PIANO','Third class · upright piano',6.8,206.77,.14,-.27,'C'],
  ['SMOKE3','Third class · smoking room',-3.58,208.06,-2.61,-.19,'C'],
@@ -531,6 +532,13 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(pos.level==='C'&&s>198.96){
+   if(s>=q.wellStairs.aft.stations[2]||a>4.4&&s>=q.thirdPublic[0])return 'Use the door beside the stairs, 3.5 m from centre · stair down to D or forward to the well'
+   if(a>4.4)return 'Inboard doors to the after stairs · forward to the open well'
+   return 'Through either side door to the recesses · pass beside the stairs for the public rooms · centre down to D'
+ }
+ if(['A','B','C','d','e'].includes(pos.level)&&s>48&&s<q.liftFront&&a<4)
+   return 'Lifts are stationary · walk outboard then aft beside the lifts to the Grand Staircase'
  if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
@@ -609,11 +617,6 @@ export function guidance(pos){
  if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
- if(pos.level==='C'&&s>198.96){
-   if(s>=q.wellStairs.aft.stations[2]||a>4.4&&s>=q.thirdPublic[0])return 'Exit forward by the centre partition · stair down to D or forward to the well'
-   if(a>4.4)return 'Inboard doors to the after stairs · forward to the open well'
-   return 'Through either side door to the recesses · pass beside the stairs for the public rooms · centre down to D'
- }
  if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'
  if(pos.level==='C'&&s<166&&a<8.85)return 'Port down to D · starboard up to B · side doors to promenades'
  if(pos.level==='B'&&s<164.6&&s>161.4&&a<3)return 'Port down to C · starboard up to Boat Deck'

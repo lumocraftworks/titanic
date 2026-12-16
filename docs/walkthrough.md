@@ -93,7 +93,7 @@ npm run build
 npm start
 ```
 
-Open http://127.0.0.1:4176/ locally. For a trusted LAN pass the Mini's private interface address to `npm start -- <address>`. Anyone who can reach that address can load the viewer and GLBs until the server stops. Only the HTML builds and 16 named GLBs are served. No archival scans are included. The previous bow-only build remains a separate local artifact.
+Open http://127.0.0.1:4176/ locally. For a trusted LAN pass the Mini's private interface address to `npm start -- <address>`. Anyone who can reach that address can load the viewer and GLBs until the server stops. Only the HTML builds and GLBs named in the current build manifest are served. No archival scans are included. The previous bow-only build remains a separate local artifact.
 
 Run `npx playwright install chromium` once. Run `npm test` offline and `npm test -- http://127.0.0.1:4176/` for the local server. Use the appropriate interface address for LAN testing. The movement tests walk the Boat Deck route on both sides and branch onto A Deck to check the amidships connections. Browser tests walk the starboard flight, check viewpoints and controls, verify the overview releases detail groups and check network requests on return. They do not constitute a real-time end-to-end walk on the Air.
 

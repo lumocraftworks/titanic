@@ -1,4 +1,5 @@
 """C Deck, port. Court exhibit 14b, numbered C row. See docs/sprint26.md."""
+from craft34 import cushion
 from fittings import Parts
 
 def rooms(q,nav,floor,wall,box):
@@ -50,8 +51,8 @@ def fit(q,nav,batches,deck):
             t=part('Bed',x,s)
             block(x,s,2.04,1.01)
             for z,h,w,l,m in [(.25,.13,2,.98,'deck'),(.38,.17,1.96,.96,'chalk'),(.55,.076,1.39,.98,'chalk')]:
-                t.box(m,.26 if z==.55 else 0,0,z,w,l,h,True)
-            t.box('chalk',-.708,0,.553,.41,.74,.116,True)
+                cushion(t,m,.26 if z==.55 else 0,0,z,w,l,h)
+            cushion(t,'chalk',-.708,0,.55,.41,.74,.119)
             bedstead(t)
         s=(v+u)/2
         x=-8.78
@@ -125,7 +126,7 @@ def upholstered(t,side):
     # Padded back within the existing chair envelope.
     t.box('deck',0,side*.191,.526,.41,.071,.366,True)
     t.box('deck',0,side*.18,.886,.364,.062,.046,True)
-    t.box('deck',0,0,.464,.43,.396,.054,True)
+    cushion(t,'deck',0,0,.464,.43,.396,.054)
     for j in [-1,1]:
         t.rod('deck',(j*.182,side*.188,.891),(j*.182,side*.188,.92),.027,True)
 

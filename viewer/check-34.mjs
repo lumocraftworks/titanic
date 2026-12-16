@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {q,nav,clear,walk,useDoorCollision} from './walk.js'
+import {q,nav,guidance,clear,walk,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 import {routes34} from './routes34.js'
+for(const x of [-3.58,3.56])assert.match(guidance({x,y:-208.06,level:'C'}),/stair down to D/)
+assert.match(guidance({x:3.5,y:-48.52,level:'B'}),/Lifts are stationary/)
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(doors.blocks)
 const leaves=doors.leaves.filter(d=>d.kind==='public')

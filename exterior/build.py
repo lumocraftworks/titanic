@@ -382,7 +382,7 @@ bpy.context.view_layer.update()
 fine={}
 for name,obs in sections.items():
     export(name,obs)
-    if name.startswith(('fine-','caps-')):
+    if name.startswith(('fine-','caps-','room-')):
         # Browser world axes are starboard, up, aft.
         fine[name]=[[[round(fn(v[i] for v in [(ob.matrix_world @ Vector(corner)) for corner in ob.bound_box])*sign,3)
                       for i,sign,fn in [(0,1,a),(2,1,a),(1,-1,b)]]

@@ -18,6 +18,8 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 
 | Start | Walk |
 | --- | --- |
+| **G1** · [Forward Grand Staircase](docs/sprint34.md) | Inspect **CLOCK**, **DOME** and **GATES**. Walk around the stationary lifts to reach the stairs. |
+| **WELL3** · [After C Deck](docs/sprint34.md#after-c-deck-returns) | Pass beside the stairs to **GENERAL** and **PIANO** on starboard or **SMOKE3** on port. |
 | **POOL** · [Swimming bath and Turkish suite](docs/sprint33.md) | Walk past the changing stalls, then turn aft through **BATHS** to **STEAM**. Try **FOUNTAIN** for the dressing table and screen. |
 | **RACKETS** · [Squash court](docs/sprint33.md#squash-court) | Descend from D Deck to the **GALLERY**, then take the cross stair down to **COURT**. |
 | **CAPT** · [Officers’ house](docs/sprint32.md) | Walk from the captain’s sitting room to the wireless passage. Try **RADIO**, **SILENT** and **BUNKS** for the three Marconi rooms. |
@@ -39,9 +41,11 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **902 volumes** and the [access register](docs/spaces/access.csv) places **1,564 markers** across 1,244 links as of [Sprint 33](docs/sprint33.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → Explore deck plans and access** and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **905 volumes** and the [access register](docs/spaces/access.csv) places **1,569 markers** across 1,249 links as of [Sprint 34](docs/sprint34.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
-The [door audit](docs/spaces/doors32.csv) tracks 693 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+Search the atlas for **Access unconfirmed** to find the 281 non-void volumes without a route sample. **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
+
+The [door audit](docs/spaces/doors32.csv) tracks 697 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 
@@ -92,7 +96,10 @@ node viewer/reach-28.mjs
 python3 plan/cabins.py
 node viewer/window-audit.mjs
 python3 plan/audit.py
-node viewer/check-routes.mjs
+node viewer/check-34.mjs
+node viewer/check-routes.mjs --survey
+python3 plan/coverage34.py
+npm run build
 ```
 
 The [homepage aerial](site/titanic-aerial.webp) uses the project’s exterior model with open water and presentation lighting. To regenerate it from the repository root, run `blender -b exterior/Outfit.blend --python-exit-code 1 -P site/render_aerial.py`.

@@ -70,7 +70,7 @@ def hall(q,batches,deck):
     b=a+landing+run
     for level in 'TdCBAe':
         if level!='T':
-            # Three closed lift gates with diagonal lattice and landing indicators.
+            # Three closed lift gates with diagonal lattice and moulded pediments.
             for j in [-1,0,1]:
                 x=j*1.84
                 d=Parts(batches,'Detail.Lift.'+level,'bridge',(x,q.liftFront-.058,deck(x,q.liftFront,level)))
@@ -83,8 +83,7 @@ def hall(q,batches,deck):
                     d.rod('deck',(u,.044,.12),(u,.044,2.13),.029,True)
                 for z in [.58,1.43,1.99]:
                     d.box('deck',0,.027,z,1.45,.035,.036,True)
-                d.pipe('buff',[(.2*cos(i*pi/20),.05,2.31+.16*sin(i*pi/20)) for i in range(21)],.016,True)
-                d.rod('buff',(0,.05,2.31),(-.11,.05,2.4),.01,True)
+                gate_trim(d,j==0)
         if level not in 'TAB':continue
         width={'T':7.65,'A':8.6,'B':8.06}[level]
         for hand in [-1,1]:
@@ -95,3 +94,40 @@ def hall(q,batches,deck):
                 for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,.907,h)
                 for z,h,t in [(.03,.089,.05),(.768,.064,.064),(.84,.022,.079),(2.01,.054,.068)]:
                     d.box('deck',0,t/2,z,1.02,t,h,True)
+
+def cushion(d,m,x,y,z,w,b,h):
+    """Rounded corners and a shallow crown in the original blocking envelope."""
+    r=min(.101,w*.22,b*.23)
+    def row(dz,inset):
+        R=r*(1-inset)
+        return [(x+i*(w/2-r)+R*cos(a),y+j*(b/2-r)+R*sin(a),z+h*dz)
+                for k,(i,j) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)])
+                for a in [k*pi/2+n*pi/4 for n in range(3)]]
+    d.sweep(m,[row(dz,i) for dz,i in [(0,.38),(.21,.03),(.66,0),(.9,.19),(1,.86)]],True)
+
+def bed_trim(d,L,D,H,end):
+    u=end*(L-.04)
+    # Crown the head panel and return its lip to each post.
+    if end>0:
+        path=[(u,(D-.06)*i/8,H-.027+.065*(1-(i/8)**2)) for i in range(-8,9)]
+        d.sweep('deck',[[(u+dx,v,h) for dx,h in [(-.021,H-.05),(.021,H-.05),(.021,z),(-.021,z)]] for _,v,z in path],True)
+        d.pipe('deck',path,.021,True,7)
+    for j in [-1,1]:
+        v=j*(D-.04)
+        turn(d,'buff',u,v,[(H+.026,.027),(H+.052,.033),(H+.073,.021),(H+.081,.009)],8)
+
+def gate_trim(d,centre):
+    # Adapt the fig. 71 elevations to the available 2.6 m clear height.
+    for j in (-1,1):
+        for u in [.752,.786]:
+            d.rod('deck',(j*u,.067,.231),(j*u,.067,2.17),.014,True,7)
+        for z,w in [(.071,.213),(.184,.18),(2.066,.186),(2.128,.211)]:
+            d.box('deck',j*.769,.042,z,w,.137,.048,True)
+        for z,r in [(1.59,.703),(1.59,.674)]:
+            d.pipe('deck',[(j*r*cos(i*pi/32),.086,z+.645*sin(i*pi/32)) for i in range(17)],.024,True)
+        for k in range(3):
+            if centre:
+                line=[(j*.88*i/16,.071,2.51-.2*(i/16)**2-.031*k) for i in range(17)]
+            else:line=[(0,.071,2.52-.035*k),(j*.88,.071,2.31-.035*k)]
+            d.pipe('deck',line,.021,True,7)
+    if centre:bloom(d,lambda x,z,y:(x,.101+y,2.393+z),.101)

@@ -153,9 +153,16 @@ def furnish(nav,batches,deck):
 def loose(nav,batches,deck,inventory,level):
     from fittings import Parts
     from skin import zone
+    from craft34 import cushion,bed_trim
+    from detail33 import seat,turn
     for name,style,x,s,w,h,sign,axis in inventory:
         length,depth=(w,h) if axis else (h,w)
-        part=Parts(batches,'Accommodation.'+style,zone(s),(x,s,deck(x,s,level)),(sign,0) if axis else (0,sign))
+        # Keep moving presses in the parent section. Static C fittings can
+        # stream by 16 m bays and be culled on each side of the passage.
+        separate=level=='C' and style!='Press'
+        section=f'room-{zone(s)}-{int(s//16)}' if separate else zone(s)
+        group=f'Cabin.{int(s//8)}.{"P" if x<0 else "S"}' if separate else 'Accommodation.'+style
+        part=Parts(batches,group,section,(x,s,deck(x,s,level)),(sign,0) if axis else (0,sign))
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
         L,D=length/2,depth/2
@@ -165,7 +172,7 @@ def loose(nav,batches,deck,inventory,level):
         elif style in ('Bed','Sofa'):
             bed=style=='Bed'
             box('deck',0,0,.21,length-.06,depth-.06,.13)
-            box('chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
+            cushion(part,'chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
             cabin=int(name[2:]) if name.startswith('C-') and name[2:].isdigit() else None
             optional=cabin in PULLMAN
             usual=cabin and places(cabin)==3
@@ -187,11 +194,11 @@ def loose(nav,batches,deck,inventory,level):
                 for z in [1.32,1.81]:box('deck',0,-D+.129,z,length-.25,.03,.035)
                 part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
             if bed:
-                box('chalk',-.13,0,.495,length-.4,depth-.064,.052)
-                box('chalk',L-.28,0,.5,.38,depth-.19,.126)
+                cushion(part,'chalk',-.13,0,.495,length-.4,depth-.064,.052)
+                cushion(part,'chalk',L-.28,0,.494,.38,depth-.19,.132)
             else:
                 box('deck',0,.014-D,.42,length-.07,.084,.48)
-                for j in [-1,1]:box('chalk',j*L*.48,.03,.495,L-.092,depth-.19,.062)
+                for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
             for j in [-1,1]:
                 H=.92 if j==1 and bed else .66
                 box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
@@ -200,6 +207,7 @@ def loose(nav,batches,deck,inventory,level):
                     rod('deck',u,v,0,H,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
+                    bed_trim(part,L,D,H,j)
                     box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
                     box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
                     for k in [-1,1]:
@@ -226,13 +234,14 @@ def loose(nav,batches,deck,inventory,level):
             z=.43 if style=='Seat' else .78
             for j in [-1,1]:
                 for k in [-1,1]:
-                    rod('deck',j*(L-.06),k*(D-.055),0,z,.032)
-            box('chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049)
+                    turn(part,'deck',j*(L-.06),k*(D-.055),[(0,.032),(.055,.036),(.107,.023),
+                        (z-.132,.027),(z-.104,.041),(z-.074,.027),(z,.033)],7)
+            seat(part,'chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049,.041,.008)
             if style=='Seat':
                 for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)
                 box('deck',0,-.185,.56,.376,.069,.335)
                 box('deck',0,-.185,.89,.334,.065,.045)
-                box('deck',0,0,.478,.45,.41,.047)
+                cushion(part,'deck',0,0,.478,.45,.41,.047)
             else:
                 box('deck',0,-.015,.55,length-.04,depth-.065,.205)
                 box('deck',0,D-.037,.568,length-.094,.026,.165)
@@ -243,7 +252,9 @@ def loose(nav,batches,deck,inventory,level):
                                      for i in range(20)] for r,z in profile],True)
                 rod('buff',0,.024,.848,.005,.021)
                 for j in [-1,1]:
-                    part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.07,1.04),(j*.12,-.07,1.012)],.013,True,6)
+                    turn(part,'buff',j*.12,-.173,[(.829,.032),(.84,.031),(.856,.017)],10)
+                    part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.103,1.04),
+                          (j*.12,-.084,1.037),(j*.12,-.072,1.026),(j*.12,-.07,1.008)],.013,True,8)
                     rod('buff',j*.12,-.173,1.04,.048,.012)
                     part.rod('buff',(j*.12-.045,-.173,1.088),(j*.12+.045,-.173,1.088),.009,True,8)
         elif style=='WC':

@@ -64,6 +64,10 @@ def lining(q,batches,deck,side,i,s,S):
             for j in [1,2]:
                 v=u+j*(S-s)/12
                 f.rod('port',at(v,.064,h),at(v,.083,h),.011,True,5)
+    # Return the hand cap inboard with a rounded lower lip.
+    f.rod('deck',at(s,.194,1.066),at(S,.194,1.066),.022,True,10)
+    for u in [s+.12,S-.12]:
+        f.girder('port',at(u,.115,.878),at(u,.185,1.014),.019,.028,True)
     if S<q.court[1]-.05:
         # Riveting along the beam face and the short flange at its end.
         for k in [0,1]:
