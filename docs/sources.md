@@ -175,3 +175,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Lower passages and engineering auxiliaries
 
 [Study 49](sprint49.md) compares the [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) plans and separates inferred inspection stairs from the transverse passage and mail connection. The [1911 machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) and [inquiry report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMach.php) support the pump groups. The sources differ on how to read the ejector count.
+
+## Paired doors, E Deck casings and distilling plant
+
+[Study 50](sprint50.md) records the paired-leaf audit, registration of the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and equipment from the [1911 machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html). It distinguishes documented capacities from inferred foundations and working clearances.

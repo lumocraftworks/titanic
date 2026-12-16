@@ -26,3 +26,18 @@ Compare the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planede
 - **ESTORE** serves the store beside the after end of the turbine casing. The old E065/E066 split marks a passage bend. It is continuous inside this store. The 410 mm aft adjustment to the proposed doorway keeps the route clear of the shelf.
 
 Seven 885 mm leaves and their rooms are recorded as R36-298–304. Checks 36 and 50 cover door targeting, walk speeds, connection to Scotland Road and the rail boundary. The survey found routes inside five more broad reservations, reducing the E–G ledger from 41 to 36. Only a part of each envelope has been verified. Former automatic edges without an established passage through the casing or adjacent walls are marked for review. The inspection landing does not establish a passenger route.
+
+## Condensing, feed heating and distilling
+
+The [1911 Shipbuilder machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) describes the installations and capacities. Compare the [British inquiry machinery report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMach.php) and [compartment boundaries](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php). The contemporary Olympic-class description is useful evidence for an installation, but cannot fix every foundation aboard Titanic.
+
+| Search in Viewpoints | Evidence | Model interpretation |
+| --- | --- | --- |
+| AUXCOND | Starboard auxiliary condenser with 3,600 ft² of cooling surface. Air pump with two 17 in barrels, 15 in stroke and 10 in steam cylinder. Circulating pump with 12 in inlet, 8 in cylinder and 9 in stroke. | Ribbed shell, covers, paired plungers and circulating drive. A short extension of the floor at K lets visitors see the pump faces. |
+| HEATERS | Surface heater in a wing and high central contact heater at the forward bulkhead of the reciprocating engine room. | The view looks up at the contact heater. The port fit for the surface heater, brackets and pipe turns are inferred. |
+| EVAP | Three Quiggin evaporators aft to starboard in the turbine room, each rated at 60 tons per day, with a duplex feed pump. Compare figure 68. | Removable fronts, bolted covers and short pipe runs. Spacing and the shared header are provisional. |
+| COOLERS | Two oil coolers and a cooling water pump in the turbine room. | The port location opposite the evaporators, upright bodies and manifold are inferred. |
+
+The previous pump bases conflicted with the wing shafts. At the model working level, the shaft centre is 0.676 m high and the bearing radius reaches 0.49 m. The new flats start at 1.24 m and support the machinery at 1.36 m. They narrow beside the condensers. The control and feed tanks now sit farther outboard. These elevations are clearance decisions, pending a machinery section.
+
+Check 50 compares nominal bases and shaft envelopes and requires each viewpoint to connect to the Scotland Road route network. The route survey tests the approach in both directions. Neither test certifies individual pipe clearances. Refrigeration, complete pipe runs, shaft tunnel access and escape ladders still need evidence.

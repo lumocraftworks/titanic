@@ -10,9 +10,10 @@ def build(q,nav,batches):
     centre=q.plant['turbine']
     inventory=nav['aux49']=[]
     def item(name,x,s,w,length,**dims):
-        inventory.append([name,x,s,w,length,dims])
         nav['obstacles'].append(['ER',s-length/2,s+length/2,x-w/2,x+w/2])
-        return Parts(batches,name,zone(s),(x,s,q.levels['ER']))
+        rise=1.36 if name in ('Circulator','DualAir') or (name=='Bilge' and s>M-1) else 0
+        inventory.append([name,x,s,w,length,dims,rise])
+        return Parts(batches,name,zone(s),(x,s,q.levels['ER']+rise))
     def drum(d,x,y,z,h,r):
         d.rod('iron',(x,y,z),(x,y,z+h),r,True,18)
         for H in [z,z+h-.05]:
@@ -52,7 +53,7 @@ def build(q,nav,batches):
                 d.rod('iron',(x,y,2.39),(x,y,2.45),.022,True,6)
             d.pipe('buff',[(0,0,2.36),(0,0,2.7),(-hand*.52,0,2.7)],.079,True)
         for s,name in [(L-.92,'ControlTank'),(L+.94,'FeedTank')]:
-            d=item(name,hand*6.42,s,2.64,1.25)
+            d=item(name,hand*7.28,s,2.64,1.25)
             d.box('iron',0,0,0,2.6,1.21,1.86,True)
             for j in [-1,0,1]:
                 d.box('port',j*1.16,0,0,.055,1.25,1.9,True)

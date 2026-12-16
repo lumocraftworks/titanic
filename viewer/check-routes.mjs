@@ -369,6 +369,10 @@ for(const path of nav.plantWalks)roundTrip(path)
 // Tie the auxiliary viewpoints to a tested aisle, including the turn
 // across No. 5's after stokehold.
 for(const [key,from] of [
+ ['AUXCOND',[[.45,121],[.45,122.14]]],
+ ['HEATERS',[[.45,121],[.45,125.1]]],
+ ['EVAP',[[4.08,157.5],[3.12,157.5]]],
+ ['COOLERS',[[-4.08,157.5],[-3.18,157.5]]],
  ['ASH',[[nav.plantGates[0][1],42.4388],[nav.plantGates[0][1],54.13]]],
  ['CIRCULATOR',[[4.08,142.6]]],['AIRPUMP',[[4.08,142.6],[4.08,149.3]]],
  ['FEEDPUMP',[[.45,121],[.45,126.42]]]

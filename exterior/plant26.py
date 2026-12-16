@@ -76,11 +76,15 @@ def install(q,nav,batches):
     plating=part('Platforms')
     plate(plating,0,K,K+1.55,bottom-.115,6.14,.115)
     plate(plating,0,K+1.55,M,bottom-.115,5.32,.115)
+    # Extend the raised floor to the auxiliary pump footprint at K.
+    plate(plating,3.64,K+1.55,122.94,bottom-.115,1.96,.115)
     for hand in (-1,1):
         X=hand*cfg['wing']
         z=q.screws['wing'][2]
         block(X,(first+last)/2,5.72,last-first)
-        block(hand*6.11,(K+1.55+L)/2,7.1,L-K-1.55)
+        start=K+1.55 if hand<0 else 122.94
+        block(hand*6.11,(start+L)/2,7.1,L-start)
+        if hand>0:block(7.11,(K+1.55+start)/2,5.1,start-K-1.55)
         block(hand*6.52,K+.775,6.98,1.55)
         plate(e,X,first,last,floor,5.64,.24)
         plate(e,X,first,last,z-.42,5.55,.33)
@@ -219,6 +223,8 @@ def install(q,nav,batches):
             t.box('port',x,-s+k*2.95,floor,1.7,.293,2.55,True)
     from aux49 import build as auxiliaries
     auxiliaries(q,nav,batches)
+    from plant50 import build as distilling
+    distilling(q,nav,batches)
     for u,R,length in [(0,2.48,7.76),(-4.166,1.6,.85),(4.166,1.6,.85),(-4.82,.88,.78),(4.82,.88,.78)]:
         shaft(t,0,s+u,z,length,R,'port',32)
         for j in [-1,1]:shaft(t,0,s+u+j*(length/2-.06),z,.124,R+.098,'iron',32)
