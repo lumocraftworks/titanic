@@ -46,6 +46,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  }
  function partners(d){
    if(d.kind==='press')return presses.get(d.label)
+   if(d.family==='GrandLobby')return families.get(d.family).filter(o=>o.x===d.x&&o.entrance54===d.entrance54)
    if(d.family==='GrandEntry')return families.get(d.family).filter(o=>o.x*d.x>0)
    if(['ThirdSide','LobbyLeaf'].includes(d.family))return families.get(d.family).filter(o=>o.x===d.x)
    return [d]
@@ -83,7 +84,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    return Math.hypot(x-t*dx,s-t*ds)
  }
  const lamp=leaves.filter(d=>d.kind==='lamp')
- const rooms={L:[...lamp],W:[...lamp,...leaves.filter(d=>d.family==='CrewLeaf'&&d.s===0)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
+ const rooms={e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(d=>d.family==='CrewLeaf'&&d.s===0)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
  for(const d of leaves)if(['leisure','public'].includes(d.kind))(rooms[d.level]??=[]).push(d)
  function blocks(x,s,level){
    return rooms[level]?.some(d=>!(level==='W'&&s<0&&d.family==='CrewLeaf')&&!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6&&Math.abs(d.x-x)<1.6&&distance(d,x,s)<.232)
@@ -157,7 +158,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(Math.abs(eye.z-d.s)>3||Math.abs(eye.x-d.x)>3||eye.y<d.z||eye.y>d.z+d.h+.15)continue
      if((d.kind==='room'||d.kind==='press')&&level!=='C')continue
      if((d.kind==='gym'||d.kind==='officer')&&level!=='T')continue
-     if(['leisure','public'].includes(d.kind)&&d.level!==level&&!(level==='W'&&d.family==='CrewLeaf'&&d.s===0))continue
+     if(['leisure','public'].includes(d.kind)&&d.level!==level&&!(level==='e'&&d.family==='GrandService')&&!(level==='W'&&d.family==='CrewLeaf'&&d.s===0))continue
      if(d.kind==='lamp'&&level!=='L'&&level!=='W')continue
      if(d.kind==='suite'&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue

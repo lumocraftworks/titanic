@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
- const gate=d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry"].includes(d.family)?.47:.055)))
+ const gate=d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.entrance54)return 54
  if(nav.services52.some(([name])=>name===d.label))return 53
  if(d.family==='BunkerLeaf')return 52
  if(['Bulkhead N','Bulkhead O'].includes(d.label))return 51
@@ -51,6 +52,10 @@ for(const {d,level,closed,gate} of rows){
     clear(d.x+t*d.us,-d.s+t*d.ux,d.s===0&&t*d.ux<0?'W':'L'))
    status=pass?'Partial':'Incorrect'
    basis=pass?'Crew threshold clear, swing and fit inferred':'Check crew passage and well transition'
+ }else if(d.entrance54){
+   const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.entrance54,d.family==='GrandService'&&t>.17?'e':level))
+   status=pass?'Partial':'Incorrect'
+   basis=d.family==='GrandService'?'Comparative E plan, swing and fit inferred':'Exhibit 14b, fitted entrance, hardware inferred'
  }else if(d.family==='LampRoom'){
    const [a,b,l,r]=lamp.box
    const overlaps=d.s>=a-.05&&d.s<=b+.05&&d.x-d.w/2<r&&d.x+d.w/2>l

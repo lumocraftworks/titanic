@@ -368,6 +368,12 @@ for side,key in [(-1,1045),(1,1046)]:
     v.update(kind='open edge',points=[['B',129.84,side*7.35,'B']],width=1.2,
              grade=basis,name='After cabin passage · '+('port' if side<0 else 'starboard'))
 # Retain the first six branch IDs when the inboard rooms are added.
+# The wider lobby moved these two candidate edges earlier in the
+# length-ranked proposals. Restore their IDs before publishing new fits.
+lobbies=[v for v in links if v.get('spaces') in (['B011','B014'],['B011','B015']) and v['kind']=='open edge']
+assert len(lobbies)==2
+for v in lobbies:links.remove(v)
+links[1176:1176]=lobbies
 for d in sorted(nav['leaves'],key=lambda d:d['label'] not in {f'B-{n}' for n in range(93,99)}):
     if d.get('study')==43:
         links.append(dict(kind='door',name=d['label'],width=d['w'],grade=basis,
@@ -550,6 +556,17 @@ for label,x,t,u,s in nav['services52']:
 for label,k,h,x,s,u in nav['lifts52']:
     d=dict(zip('LEfgCNhi','CEFGCEFG'))
     links.append(dict(kind='ladder',name=label,width=.68,points=[[d[k],s,x,k],[d[h],s,u,h]],grade='model · inferred peak access'))
+# Keep historic IDs on the after set of B hall openings.
+for num in (784,785,786,787,792,793,858,859):
+    record=links[num-1]
+    assert 'Grand Staircase' in record['name'],record
+    record.update(width=1.12 if num<790 else 1.68 if num<800 else 1.22,
+                  grade='model · 14b opening · fit inferred' if num<800 else 'model · comparative E plan · fit inferred')
+    if num==859:record.update(kind='open edge',name='Starboard Grand passage · leaf unconfirmed')
+for pair in lobbies:
+    pair.update(kind='door',name='Forward Grand · forward lobby pair',width=1.68,
+                grade='model · 14b opening · fit inferred')
+    pair['points'][0][1]=54.95
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

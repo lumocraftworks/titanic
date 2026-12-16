@@ -86,15 +86,26 @@ def hall(q,batches,deck):
                 gate_trim(d,j==0)
         if level not in 'TAB':continue
         width={'T':7.65,'A':8.6,'B':8.06}[level]
+        # Divide only the stretches between jambs. A continuous dado
+        # across a clear opening blocks the visitor when detail streams in.
+        from entrances54 import FORWARD,LOBBY
+        gaps={'A':[FORWARD],'B':LOBBY,'T':[(58.23,.84)]}[level]
+        start=53.56 if level=='B' else 48.04
+        panels=[]
+        for centre,r in gaps+[(59.77,0)]:
+            span=centre-r-.12-start
+            if span>.33:
+                count=max(1,round(span/1.02))
+                pitch=span/count
+                panels.extend((start+(i+.5)*pitch,pitch) for i in range(count))
+            start=centre+r+.12
         for hand in [-1,1]:
-            for k in range(9):
-                s=48.55+k*1.02
-                if level=='B' and s<53.97:continue
+            for s,pitch in panels:
                 x=hand*(width-.067)
                 d=Parts(batches,'Detail.Hall.'+level,'bridge',(x,s,deck(x,s,level)),(0,-hand))
-                for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,.907,h)
+                for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,pitch-.113,h)
                 for z,h,t in [(.03,.089,.05),(.768,.064,.064),(.84,.022,.079),(2.01,.054,.068)]:
-                    d.box('deck',0,t/2,z,1.02,t,h,True)
+                    d.box('deck',0,t/2,z,pitch,t,h,True)
 
 def cushion(d,m,x,y,z,w,b,h):
     """Rounded corners and a shallow crown in the original blocking envelope."""

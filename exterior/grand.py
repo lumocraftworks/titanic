@@ -132,13 +132,17 @@ def halls(q,routes,area,solid,box,face):
                         solid(level,limit,end,sign*q.smokeBase-.05,sign*q.smokeBase+.05,h)
                         solid(level,limit-.07,limit,*sorted([sign*q.smokeBase,x]),h)
                     side_start=53.46 if fore and level=='B' else start
-                    half=.60 if level=='B' and not fore else .84
-                    for u,v in [(side_start,door-half),(door+half,limit)]:
-                        solid(level,u,v,x-.064,x+.064,h)
-                    if door:
-                        box('shell','chalk',x,door,z+2.17,.135,2*half,h-2.17)
+                    from entrances54 import FORWARD,AFTER,LOBBY
+                    gaps=[(door,.60 if level=='B' else .84)]
+                    if level=='A':gaps=[FORWARD if fore else AFTER]
+                    if level=='B' and fore:gaps=LOBBY
+                    for centre,half in gaps:
+                        solid(level,side_start,centre-half,x-.064,x+.064,h)
+                        box('shell','chalk',x,centre,z+2.17,.135,2*half,h-2.17)
                         for k in [-1,1]:
-                            box('shell','deck',x,door+k*(half-.017),z,.203,.085,2.17)
+                            box('shell','deck',x,centre+k*(half-.017),z,.203,.085,2.17)
+                        side_start=centre+half
+                    solid(level,side_start,limit,x-.064,x+.064,h)
                 # Return the side walls across both blocked boundaries. At the
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:

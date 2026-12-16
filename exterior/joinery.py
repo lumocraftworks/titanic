@@ -74,11 +74,12 @@ def glazed_leaf(d,w,h):
 
 def door(d,w,h,light=False,*,reverse=False):
     from doors29 import record
+    two_sided = d.name in ('GrandSide','GrandLobby','GrandService','A.Door','SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf')
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
         record(d,w,h,reverse=reverse)
         from doors29 import leaves
         leaves[-1]["roundLight"]=light
-        if d.name in ('A.Door','SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf'):
+        if two_sided:
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
             if d.name=='A.Door':
@@ -94,7 +95,7 @@ def door(d,w,h,light=False,*,reverse=False):
     else:d.box('deck',0,.035,.015,w,.065,h)
     fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
     for j in [-1,1]:
-        if d.name not in ('ThirdSide','GrandEntry','LobbyLeaf','ChartLocker') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
+        if d.name not in ('ThirdSide','GrandEntry','GrandLobby','LobbyLeaf','ChartLocker') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
     fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
     for z in [.066,.75,h-.118]:
@@ -117,7 +118,7 @@ def door(d,w,h,light=False,*,reverse=False):
             trim.rod('iron',(sign*(w*.5-.117),.08,z),(sign*(w*.5-.117),.092,z),.008,True,6)
     trim.box('iron',w*.35,.081,.829,.079,.02,.251,True)
     trim.rod('port',(w*.35,.094,.912),(w*.35,.11,.912),.016,True)
-    if light or d.name in ('GrandEntry','LobbyLeaf'):
+    if light or two_sided:
         # Both sides are exposed to visitors. Give the reverse face its
         # own mouldings and escutcheon.
         for j in [-1,1]:
@@ -171,7 +172,7 @@ def joinery(batches,deck,register,q):
         # houses whose half breadth already lies on the outside face.
         # Recessed cabin sashes and the arched public room lights.
         for x,stations in [(9.53,[28.75,29.65,31.5,33.33,35.16,36.1,37,38.83,40.65,42.48,43.4,44.31,46.14,47.97]),
-                           (8.664,[51.6,53.43,54.35,56.18])]:
+                           (8.664,[51.6,53.43,56.18,58.23])]:
             for s in stations:frame(part('Cabin',x,s,'A',1.005),.64,.993,False,2)
         for x,start,end,stations in [(6.8,57,70,[60.7,64.36,66.2,68.94]),
                   (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),

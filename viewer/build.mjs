@@ -62,7 +62,8 @@ const markers=read('docs/spaces/markers35.csv').trimEnd().split('\n').slice(1)
 // Do not split the intervening quoted names or confidence descriptions.
 const openings=new Map(read('docs/spaces/openings53.csv').trimEnd().split('\n').slice(1).map(line=>{
  const [assemblies,,opposite,review]=line.split(',').slice(-4)
- return [line.split(',',1)[0],{assemblies,opposite,review}]
+ const [id,disposition]=line.split(',',2)
+ return [id,{disposition,assemblies,opposite,review}]
 }))
 let marker=0
 for(const [index,room] of atlas.spaces.entries()){

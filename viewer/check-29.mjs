@@ -9,7 +9,7 @@ const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
 assert.equal(rooms.length,269)
-assert.equal(leaves.length,754+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
+assert.equal(leaves.length,767+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
 // Some B and C doorways share a footprint. Only a B leaf may stop a B walk.
 const withoutC=doorSystem(nav.leaves.filter(d=>d.kind!=='room'),[],nav.obstacles)
@@ -20,12 +20,12 @@ for(const d of rooms){
  assert.equal(blocks(d.x,d.s,'B'),withoutC.blocks(d.x,d.s,'B'))
 }
 for(const [label,x,y,,,level] of views)if(level==='C')assert(clear(x,y,level),label)
-const bound=new Set()
+const bound=new Set(),rails=new Map()
 const grips=new Set(),hinges=new Set(),pulls=new Set()
-const paired=['ThirdSide','GrandEntry','LobbyLeaf','ChartLocker']
+const paired=['ThirdSide','GrandEntry','GrandLobby','LobbyLeaf','ChartLocker']
 const groups=Object.groupBy(leaves.filter(d=>paired.includes(d.family)||d.kind==='press'),
- d=>d.kind==='press'?d.label:d.family+Math.sign(d.x))
-assert.equal(Object.keys(groups).length,159)
+ d=>d.kind==='press'?d.label:d.family+Math.sign(d.x)+(d.entrance54??""))
+assert.equal(Object.keys(groups).length,163)
 for(const pair of Object.values(groups)){
  assert.equal(pair.length,2)
  const [a,b]=pair.sort((a,b)=>a.s-b.s||a.x-b.x)
@@ -52,6 +52,11 @@ for(const file of assets){
    for(const {leaf:d,start,end} of ranges){
      bound.add(d)
      for(let i=start;i<end;i+=3){
+       if(d.roundLight!==undefined&&d.kind!=='front'&&Math.abs(original[i+1]-d.z-.75)<.0001){
+         const depth=Math.abs((original[i]-d.x)*d.us-(original[i+2]-d.s)*d.ux)
+         const face=Math.abs(depth-.099)<.0001?1:Math.abs(depth-.032)<.0001?2:0
+         rails.set(d,(rails.get(d)||0)|face)
+       }
        if(paired.includes(d.family)||d.kind==='press'){
          const x=original[i]-d.x,s=original[i+2]-d.s,h=original[i+1]-d.z
          const along=x*d.ux+s*d.us
@@ -84,10 +89,12 @@ for(const file of assets){
  sync(group)
  for(const {p,original} of group.userData.doors??[])assert(p.every((x,i)=>Math.abs(x-original[i])<.00001))
 }
-assert.equal(grips.size,14)
-assert.equal(hinges.size,14)
+for(const d of leaves)if(d.roundLight!==undefined&&d.kind!=='front')assert.equal(rails.get(d),3,d.family+' '+d.label)
+console.log(rails.size,'joinery leaves with rails on both faces')
+assert.equal(grips.size,22)
+assert.equal(hinges.size,22)
 assert.equal(pulls.size,304)
-console.log('159 paired assemblies with mirrored hardware passed')
+console.log('163 paired assemblies with mirrored hardware passed')
 assert.deepEqual(leaves.filter(d=>!bound.has(d)).map(d=>d.label),[])
 console.log(bound.size,'registered leaves recovered from GLBs, moved rigidly and restored')
 for(const d of rooms){

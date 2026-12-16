@@ -71,7 +71,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,22.1,34,-3.65,3.65,'S|Cabin pantry and baths')
     one(d,34,45,-3.65,3.65,'V|First uptake and fan trunk')
     one(d,45,48,-3.65,3.65,'S|Pantry and linen')
-    one(d,48,59.75,-8.6,8.6,'R|Forward Grand Staircase and lifts|!p58.23|!s58.23')
+    one(d,48,59.75,-8.6,8.6,'R|Forward Grand Staircase and lifts|!p54.35|!s54.35')
     start,step,alcove,bend,fore=p['forward']
     aft=p['loungeEnd']
     hall,smoke=p['afterHall']
@@ -108,8 +108,8 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     cabins(d,25.9,48,'First-class cabins',3.71)
     one(d,25.9,48,-3.06,3.06,'S|Cabin service and first uptake')
     one(d,48,59.75,-8.06,8.06,'R|Forward Grand Staircase and lifts|!p58.23|!s58.23')
-    pair(d,48,55.92,8.06,13.5,'C|Forward suites')
-    pair(d,55.92,64.6,8.06,13.45,'R|Boarding lobby|!a11.47')
+    pair(d,48,53.62,8.06,13.5,'C|Forward suites')
+    pair(d,53.62,64.6,8.06,13.45,'R|Boarding lobby|!a11.47')
     one(d,59.75,64.6,-8.06,8.06,'R|Forward entrance return')
     pair(d,64.6,79.84,9.63,13.45,'P|Private promenade')
     # B019–20 assigned to the sitting rooms in build.py.

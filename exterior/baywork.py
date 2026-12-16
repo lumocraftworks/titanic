@@ -92,19 +92,21 @@ def repeat(q,batches,deck,curve):
                 for u in [a-.041,a+.041]:
                     d.rod('buff',pt('A',13.024,u,1.052),pt('A',12.958,u,1.052),.009,True,6)
                 d.rod('buff',pt('A',12.958,a-.041,1.052),pt('A',12.958,a+.041,1.052),.012,True,7)
+        from entrances54 import FORWARD,AFTER,LOBBY
+        def stops_for(rows):return [(s-r,s+r) for s,r in rows]
         for start,end,x,stops in [
-                (27.47,q.expansion[0]-.11,9.53,()),(48.01,59.75,8.664,[(57.39,59.07)]),
+                (27.47,q.expansion[0]-.11,9.53,()),(48.01,59.75,8.664,stops_for([FORWARD])),
                 (59.75,70,6.8,[(62.07,62.93)]),(70,75.4,5.05,()),
                 (75.4,81.2 if side<0 else 88.1,8.65 if side<0 else 5.05,()),
                 (88.1,90.9,8.65,()),(96,97.4,8.65,()),(102.65,105.9,8.65,()),
-                (105.9,110,5.35,()),(120,129,7.2,()),(129,134.1,9.114,[(131.16,132.84)]),
+                (105.9,110,5.35,()),(120,129,7.2,()),(129,134.1,9.114,stops_for([AFTER])),
                 (*q.court[:2],9.75,())]:
             run('A',x,start,end,2.686,stops)
-        for level,x,s in [('A',8.6,58.23),('A',9.05,132),('B',8.06,58.23),('T',7.65,58.23)]:
-            casing(level,x,s,1.68,2.17)
+        for level,x,rows in [('A',8.6,[FORWARD]),('A',9.05,[AFTER]),('B',8.06,LOBBY),('T',7.65,[(58.23,.84)])]:
+            for s,r in rows:casing(level,x,s,2*r,2.17)
         # B. Follow the boarding lobby step, preserving the single starboard door.
         a,b,c,inner,lobby,_=q.privateB
-        run('B',lobby+.064,a,b,2.55,[(57.39,59.07),(61.81,63.67)])
+        run('B',lobby+.064,53.62,b,2.55,stops_for(LOBBY)+[(61.81,63.67)])
         run('B',inner,b,c,2.55,[(66.32,67.28),(76.97,77.93)])
         doors=[(57.78,59.22),(60.48,61.92)]
         if side>0:doors.append((77.26,78.14))
