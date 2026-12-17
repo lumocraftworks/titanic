@@ -31,7 +31,7 @@ Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the regis
 
 | Area | Evidence now available | Open decision |
 | --- | --- | --- |
-| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | [Study 237](sprint237.md) opened 187 screened ports. Confirm the [853 remaining linings](spaces/ports237.csv) and review 10 B partition conflicts and four A service backings separately. |
+| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | [Study 241](sprint241.md) tests the nine forward entrance arches. [Study 244](sprint244.md) brings the total to 887 through ports. Resolve [250 lining conflicts, 65 upper plates, six stern frames and two draft questions](spaces/ports237.csv). Review the ten B partitions and four A service backings separately. |
 | [Hull](sprint234.md) | Matched views and measured plate continuity across both wells | Inspect oblique views at other distances and retain deliberate plate seams and drain openings. |
 | [Cabins](sprint235.md) | Two fits against a wider plan crop | Extend the group through C-16 to C-19. Establish the missing aft alley, presses and transverse beds together before changing routes. |
 | [Cafés and smoking room](sprint236.md) | Furniture, grate, doorway and return checks | Resolve exact seating positions, mantel carvings and revolving door motion. |

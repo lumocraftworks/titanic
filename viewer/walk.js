@@ -1351,3 +1351,12 @@ for(const [id,label,x,s,yaw] of [
 
 views.push(['D Deck · paired lights behind the port screen',-11.5,-72.9,-Math.PI/2,.15,'d'])
 shortcuts.push('PORT237')
+
+for(const [id,title,x,s,k,yaw,pitch] of [
+ ['ARCH241','Boat Deck · forward Grand windows',-6.2,52.88,'T',-Math.PI/2,-.06],
+ ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
+ ['PORT244','E Deck · second-class side light',12.10,80.25,'E',Math.PI/2,.14]
+]){
+ views.push([title,x,-s,yaw,pitch,k])
+ shortcuts.push(id)
+}
