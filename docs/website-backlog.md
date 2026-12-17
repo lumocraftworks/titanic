@@ -9,6 +9,8 @@
 
 ## Interactive systems and outstanding checks
 
+- [ ] **Investigate the dark hull patch in Whole ship view.** The 17 December 2026 screenshot at 11:12 AM shows a darker strip directly below the gold stripe beneath the forward well deck crane. Its lower edge forms a hard line above the portholes, with abrupt changes at both ends. Reproduce from a low angle on both sides and compare near and distant views. Check material assignments, surface normals, overlapping geometry and shadows. Verify continuous shading across the hull while preserving the gold stripe, openings and real shadows. Save matching before-and-after views.
+
 The [lift study](sprint218.md), [window study](sprint219.md) and [mirror study](sprint220.md) are implemented in the browser. The following checks track remaining scope.
 
 - [x] Exercise 270 simulated passenger journeys across 21 landing fronts. Board, travel and exit from B to C in Chromium using keyboard and touch.
