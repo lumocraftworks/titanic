@@ -77836,12 +77836,13 @@
    "points": [
     [
      "E",
-     36.5,
-     7.52
+     37.8925,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E043",
     "E016"
@@ -77855,12 +77856,13 @@
    "points": [
     [
      "E",
-     51.95,
-     7.52
+     51.91,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E044",
     "E016"
@@ -77874,12 +77876,13 @@
    "points": [
     [
      "E",
-     67.45,
-     7.52
+     67.46,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E045",
     "E017"
@@ -77893,12 +77896,13 @@
    "points": [
     [
      "E",
-     99.0,
-     7.52
+     100.956,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E046",
     "E017"
@@ -77912,12 +77916,13 @@
    "points": [
     [
      "E",
-     120.75,
-     7.52
+     120.69,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E047",
     "E017"
@@ -77950,12 +77955,13 @@
    "points": [
     [
      "E",
-     132.42000000000002,
-     8.98
+     133.08625,
+     8.98,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E049",
     "E019"
@@ -77969,12 +77975,13 @@
    "points": [
     [
      "E",
-     143.9,
-     8.98
+     144.55,
+     8.98,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E050",
     "E019"
@@ -78007,12 +78014,13 @@
    "points": [
     [
      "E",
-     155.04500000000002,
-     7.52
+     155.04,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E052",
     "E021"
@@ -78140,12 +78148,13 @@
    "points": [
     [
      "E",
-     173.89,
-     7.52
+     174.465,
+     7.52,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative cabin entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E074",
     "E073"
@@ -82372,8 +82381,8 @@
   },
   {
    "id": "X1090",
-   "kind": "open edge",
-   "name": "Working passage 15.7 ↔ Baths and second uptake",
+   "kind": "review",
+   "name": "Working passage · duplicate approach to X1530",
    "points": [
     [
      "E",
@@ -82381,7 +82390,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "superseded midpoint · no separate opening established",
    "width": null,
    "spaces": [
     "E011",
@@ -82429,8 +82438,8 @@
   },
   {
    "id": "X1093",
-   "kind": "open edge",
-   "name": "Working passage 15.7 ↔ Forward service, linen and casing",
+   "kind": "review",
+   "name": "Working passage · duplicate approach to X1529",
    "points": [
     [
      "E",
@@ -82438,7 +82447,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "superseded midpoint · no separate opening established",
    "width": null,
    "spaces": [
     "E011",
@@ -82778,8 +82787,8 @@
   },
   {
    "id": "X1111",
-   "kind": "open edge",
-   "name": "Working passage 15.7 ↔ Third uptake and service",
+   "kind": "review",
+   "name": "Working passage · duplicate approach to X1531",
    "points": [
     [
      "E",
@@ -82787,7 +82796,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "superseded midpoint · no separate opening established",
    "width": null,
    "spaces": [
     "E011",

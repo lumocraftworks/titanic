@@ -28,13 +28,21 @@ export async function inspectTiers(ids,level,sections){
   const fittings=nav.fittings63.filter(([k,u,v])=>k===level&&u>l&&u<r&&v>a&&v<b)
   assert.equal(fittings.filter(t=>t[5]==='wash').length,1,id)
   assert.equal(fittings.filter(t=>t[5]==='bunk').length,short?1:2,id)
+  if(side)assert.equal(fittings.filter(t=>t[5]==='settee').length,1,id)
   for(const [,X,S,W,D,kind] of fittings){
     const H=floor(X,-S,level)
     function top(name,u,v,h,from){
       const ray=new Raycaster(new Vector3(u,H+from,v),new Vector3(0,-1,0),0,.36)
-      const target=meshes.get((permanent?'bridge.':S<184?'after.':'stern.')+name)
+      const target=meshes.get((permanent?'bridge.':S<128?'amidships.':S<184?'after.':'stern.')+name)
       const y=ray.intersectObject(target,false)[0]?.point.y-H
       assert(Math.abs(y-h)<.003,[id,name,y,h])
+    }
+    if(kind==='settee'){
+      const dir=S<s?1:-1
+      top('CabinSettee63.chalk',X,S+dir*.056,.453,.6)
+      top('CabinSettee63.deck',X,S-dir*.217,.894,1.04)
+      for(const j of [-1,1])top('CabinSettee63.deck',X+j*.65,S,.645,.8)
+      continue
     }
     if(kind==='locker'){
       top('CabinLocker63.deck',X,S,1.785,1.95)
@@ -53,7 +61,7 @@ export async function inspectTiers(ids,level,sections){
         assert(back&&Math.abs(back.distance-(half-.011))<.001,id)
       }
       else top('Case130.deck',X-.14*dx,S-.14*ds,1.953,2)
-      const region=permanent?'bridge.':S<184?'after.':'stern.'
+      const region=permanent?'bridge.':S<128?'amidships.':S<184?'after.':'stern.'
       const glass=meshes.get(region+'BasinMirrorWash63.glass')
       for(const h of [1.62,1.74,1.83,1.87])for(const j of [-.1,0,.1]){
         const ray=new Raycaster(new Vector3(X+j*ds,H+h,S-j*dx),new Vector3(-dx,0,-ds),0,.2)
@@ -76,7 +84,7 @@ export async function inspectTiers(ids,level,sections){
     if(!permanent)for(const j of [-1,1])top('Trim130.deck',X+dx*j*.46+ds*.302,S+ds*j*.46-dx*.302,.307,.38)
   }
  }
- assert.equal(stacks,side?6:permanent?48:112)
+ assert.equal(stacks,side?ids.length*2:permanent?48:112)
  const doors=doorSystem(nav.leaves,[],nav.obstacles)
  useDoorCollision(doors.blocks)
  try{
@@ -86,7 +94,8 @@ export async function inspectTiers(ids,level,sections){
     const short=b-a<2.05,into=s===a?1:-1
     const door=doors.leaves.find(d=>d.level===level&&Math.hypot(d.x-x,d.s-s)<.001)
     for(const speed of [1,3,6]){
-      const p=side?{x:6.85,y:-s,level}:{x,y:-s+into*.56,level}
+      const lane=x-.67
+      const p=side?{x:lane,y:-s,level}:{x,y:-s+into*.56,level}
       function swing(open){
         const eye={x:p.x,y:floor(p.x,p.y,level)+1.54,z:-p.y}
         if(open){
@@ -105,14 +114,18 @@ export async function inspectTiers(ids,level,sections){
       if(side){
         go(x+1.13,s)
         swing(false)
-        go(x+1.13,b-.4)
+        go(x+1.13,i===152?a+.4:b-.4)
+        go(x+1.13,s)
+        go(x+1.62,s)
+        go(x+1.62,i===152?b-1:a+1)
+        go(x+1.62,s)
         go(x+1.13,s)
         go(r-1.1,s)
         for(const t of [a+1.02,b-1.02,s])go(r-1.1,t)
         go(r-.94,s)
         go(x+1.13,s)
         swing(true)
-        go(6.85,s)
+        go(lane,s)
         swing(false)
         continue
       }

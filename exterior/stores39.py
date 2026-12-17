@@ -94,16 +94,21 @@ def engineers(ctx,hand):
             d=Parts(w.batches,'WorkshopBench',zone(a),(12.94,a+1.6,w.deck(12.94,a+1.6,w.k)))
             w.nav['obstacles'].append(['i',a,a+3.2,12.55,13.33])
             from services64 import machine_tools
-            machine_tools(d)
+            if a==127:
+                machine_tools(d)
+            else:
+                from shop144 import tools
+                tools(d,a==131.6)
             d.box('deck',0,0,.81,.77,3.2,.074)
             for y in (-1.46,0,1.46):
                 for x in (-.3,.3):d.box('iron',x,y,0,.064,.064,.81,True)
                 d.box('iron',0,y,.21,.66,.055,.072,True)
             d.box('iron',.31,0,.88,.05,3.2,.12,True)
-            # Retain the earlier vise study on each new top.
-            d.rod('iron',(-.16,.43,.884),(-.16,.43,.964),.119,True,16)
-            for x in [-.3,-.12]:d.box('iron',x,.43,.956,.055,.16,.122,True)
-            d.rod('buff',(-.35,.43,.984),(-.07,.43,.984),.022,True)
+            if a!=131.6:
+                # Retain the earlier vise study beside the shorter tools.
+                d.rod('iron',(-.16,.43,.884),(-.16,.43,.964),.119,True,16)
+                for x in [-.3,-.12]:d.box('iron',x,.43,.956,.055,.16,.122,True)
+                d.rod('buff',(-.35,.43,.984),(-.07,.43,.984),.022,True)
             # Keep all joinery inside the bench footprint.
             d.box('deck',0,0,.28,.61,2.94,.048,True)
             for y in [-.73,.73]:

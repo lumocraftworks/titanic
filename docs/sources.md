@@ -313,3 +313,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 138–141
 
 The [E Deck trial rooms](sprint138.md) and [stair returns](sprint141.md) use the [inquiry accommodation account](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) and [E comparison](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf). The [F Deck cabins](sprint139.md) compare the [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) with the [joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). The [feeder board](sprint140.md) follows [the 1911 electrical account](https://www.encyclopedia-titanica.org/the-electrical-equipment.html).
+
+## Studies 142–145
+
+The [engine-side cabins](sprint142.md) use the [E plate](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [1911 accommodation account](https://www.encyclopedia-titanica.org/passenger-accommodation.html). Compare the [engineers’ bays](sprint143.md) with the [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf). The [workshop](sprint144.md) uses the [G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and a [secondary Olympic account](https://www.encyclopedia-titanica.org/community/threads/machine-tools.17374/). The [E entrances](sprint145.md) follow the [inquiry description](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php).

@@ -480,22 +480,22 @@ X844,Estimated access reservation,E,148.0954,-9.8354,Engineers’ mess,E038 E014
 X845,Estimated access reservation,E,150.1954,-7.0754,Engineers’ mess,E039 E015,inferred,,,,No reflected match
 X846,Estimated access reservation,E,154.0,-7.0754,Medical staff and facilities,E040 E015,inferred,,,,No reflected match
 X847,Estimated access reservation,E,159.475,-7.0754,Potato store,E041 E015,inferred,,,,No reflected match
-X848,Estimated access reservation,E,36.5,7.52,Alternate first and second-class cabins,E043 E016,inferred,,,,No reflected match
-X849,Moving assembly,E,51.95,7.52,First-class cabins,E044 E016,inferred,897,LowerLeaf,,No reflected match
-X850,Moving assembly,E,67.45,7.52,First-class cabins,E045 E017,inferred,899,LowerLeaf,,No reflected match
-X851,Estimated access reservation,E,99.0,7.52,Second-class forward cabins,E046 E017,inferred,,,,No reflected match
-X852,Estimated access reservation,E,120.75,7.52,Second-class engine-side cabins,E047 E017,inferred,,,,No reflected match
+X848,Moving assembly,E,37.8925,7.52,Alternate first and second-class cabins,E043 E016,model · representative cabin entrance inferred,893,LowerLeaf,,No reflected match
+X849,Moving assembly,E,51.91,7.52,First-class cabins,E044 E016,model · representative cabin entrance inferred,897,LowerLeaf,,No reflected match
+X850,Moving assembly,E,67.46,7.52,First-class cabins,E045 E017,model · representative cabin entrance inferred,899,LowerLeaf,,No reflected match
+X851,Moving assembly,E,100.956,7.52,Second-class forward cabins,E046 E017,model · representative cabin entrance inferred,906,LowerLeaf,,No reflected match
+X852,Moving assembly,E,120.69,7.52,Second-class engine-side cabins,E047 E017,model · representative cabin entrance inferred,911,LowerLeaf,,No reflected match
 X853,Estimated access reservation,E,123.17,8.98,Second-class engine-side cabins,E048 E018,inferred,,,,No reflected match
-X854,Estimated access reservation,E,132.42000000000002,8.98,Second-class engine-side cabins,E049 E019,inferred,,,,No reflected match
-X855,Estimated access reservation,E,143.9,8.98,Second-class turbine-side cabins,E050 E019,inferred,,,,No reflected match
+X854,Moving assembly,E,133.08625,8.98,Second-class engine-side cabins,E049 E019,model · representative cabin entrance inferred,914,LowerLeaf,,No reflected match
+X855,Moving assembly,E,144.55,8.98,Second-class turbine-side cabins,E050 E019,model · representative cabin entrance inferred,916,LowerLeaf,,No reflected match
 X856,Estimated access reservation,E,147.47000000000003,8.98,Second-class turbine-side cabins,E051 E020,inferred,,,,No reflected match
-X857,Moving assembly,E,155.04500000000002,7.52,Second-class turbine-side cabins,E052 E021,inferred,918,LowerLeaf,,No reflected match
+X857,Moving assembly,E,155.04,7.52,Second-class turbine-side cabins,E052 E021,model · representative cabin entrance inferred,918,LowerLeaf,,No reflected match
 X858,Moving assembly,E,57.1,-4.4846,Forward Grand Staircase and lifts,E055 E011,model · comparative E plan · fit inferred,1270,GrandService,,No reflected match
 X860,Open landing in model,E,91.905,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
 X861,Open landing in model,E,97.095,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
 X862,Moving assembly,E,115.8344,-4.4846,Stewards’ stair foot,E059 E011,model,1327,Panel55,,No reflected match
 X863,Estimated access reservation,E,182.03,-6.7,Third-class after cabins · port,E069 E070,inferred,,,,No reflected match
-X864,Estimated access reservation,E,173.89,7.52,Third-class after cabins · starboard,E074 E073,inferred,,,,No reflected match
+X864,Moving assembly,E,174.465,7.52,Third-class after cabins · starboard,E074 E073,model · representative cabin entrance inferred,923,LowerLeaf,,No reflected match
 X865,Estimated access reservation,E,190.82,2.95,Third-class after cabins · starboard,E075 E078,inferred,,,,No reflected match
 X866,Moving assembly,E,181.42,-2.95,After second-class stair lobby,E077 E071,model,1324,Panel55,X120 X867,Several candidates
 X867,Moving assembly,E,181.42,2.95,After second-class stair lobby,E077 E072,model,1325,Panel55,X116 X866,Several candidates

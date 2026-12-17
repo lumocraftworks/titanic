@@ -18,7 +18,8 @@ function publish(file,records){
  if(process.argv.includes('--register'))fs.writeFileSync('docs/spaces/'+file+'.csv',data)
 }
 function task({id,kind,grade},opening){
- if(['X1175','X1176'].includes(id))return 'Duplicate approach · compare '+(id==='X1175'?'X858':'X859')+' before assigning a passage'
+ const duplicate={X1175:'X858',X1176:'X859',X1090:'X1530',X1093:'X1529',X1111:'X1531'}[id]
+ if(duplicate)return 'Duplicate approach · compare '+duplicate+' before assigning a passage'
  if(['X792','X793'].includes(id))return 'Closed wall between paired doors · exclude from route suggestions'
  if(opening==='Moving assembly')return 'Test leaf travel from both sides'
  if(opening==='Estimated access reservation')return 'Locate threshold on plan before adding a leaf'
@@ -213,13 +214,20 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold019')components.push('S140 · two bus-bars · feeder protection layout inferred')
    const stairs141=['E070','E071','E072','E073','E080','E081','E011','E017','E055'].includes(id)
    if(stairs141)flags.push('S141 · '+(['E011','E017','E055'].includes(id)?'duplicate approach under review':'return to stair tested · historical access uncertain'))
+   if(/^R36-15[1-9]$/.test(id))components.push('S142 · transverse heads outboard · stand and settee comparative · room fit inferred')
+   if(/^R36-2(2[7-9]|3[01]|4[0-4])$/.test(id))components.push('S143 · longitudinal head forward inferred · basin unknown · occupancy unconfirmed')
+   if(id==='G041')components.push('S144 · lathe and grinding wheels by Olympic comparison')
+   const entrance145=['E043','E044','E045','E046','E047','E049','E050','E052','E074'].includes(id)
+   const review145=['E011','E053','E056','E058'].includes(id)
+   if(entrance145)flags.push('S145 · representative threshold aligned · historical position uncertain')
+   if(review145)flags.push('S145 · duplicate service approach under review')
    const observations=[local?'S97 · '+local[8]+' m from local start · return tested at 1×, 3× and 6×':'',walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
    const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':''].filter(Boolean).join(' · ')
+   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':''].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',

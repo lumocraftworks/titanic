@@ -154,4 +154,25 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             bunk(outer-hand*1.10,s+j*((b-a)/2-.364),j,0,j*w.hand*hand)
         basin(outer-hand*.31,s,0,-w.hand*hand)
         if r-l>3.9 and not reverse:
-            locker(l+.37,b-.38)
+            # Leave the surveyed forward detour through bay 152 unobstructed.
+            aft_seat=w.k=='E' and second and abs(a-122.63)<.001
+            locker(l+.37,a+.38 if aft_seat else b-.38)
+            if w.k=='E' and second:
+                # Study 142. An upholstery trial in the remaining inboard strip.
+                dx=1 if aft_seat else -1
+                S=b-.365 if aft_seat else a+.365
+                X=l+1.62
+                t=part('settee',X,S,dx,0,1.38,.60)
+                for i in (-1,1):
+                    for j in (-1,1):
+                        u,v=i*.615,j*.218
+                        z=floor(X+dx*u,S-dx*v)-t.origin.z
+                        t.rod('deck',(u,v,z-.008),(u,v,.292),.032,True,10)
+                        t.rod('buff',(u,v,z+.02),(u,v,z+.053),.035,True,10)
+                    t.box('deck',i*.65,0,.304,.065,.544,.292,True)
+                    cushion(t,'deck',i*.65,0,.595,.074,.56,.05)
+                t.box('deck',0,0,.247,1.35,.557,.101,True)
+                t.box('deck',0,-.254,.327,1.36,.063,.55,True)
+                cushion(t,'chalk',0,.056,.347,1.235,.473,.106)
+                cushion(t,'chalk',0,-.17,.395,1.233,.142,.456)
+                t.box('deck',0,-.217,.856,1.356,.132,.038,True)

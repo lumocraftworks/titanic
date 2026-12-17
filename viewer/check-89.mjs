@@ -18,7 +18,7 @@ const seen=new Set()
 useDoorCollision(doors.blocks)
 try{
  for(const link of atlas.links){
-   if(!pending.has(link.id)||link.kind!=='door'||link.spaces.length!==2||link.points.length!==1)continue
+   if((!pending.has(link.id)&&!['X848','X851','X854','X855','X864'].includes(link.id))||link.kind!=='door'||link.spaces.length!==2||link.points.length!==1)continue
    const [[deck,station,x]]=link.points,[room,hall]=link.spaces.map(id=>spaces.get(id))
    if(!['E','G'].includes(deck)||room.deck!==deck||hall.deck!==deck)continue
    for(const [id,d,k,use,a,b,l,r,S,X,W] of rooms){
@@ -57,7 +57,7 @@ try{
 }finally{useDoorCollision(null)}
 assert.equal(seen.size,61)
 assert.equal(new Set(data.slice(1).map(line=>line.split(',')[0])).size,25)
-const file='entrances89.csv',csv=data.join('\n')+'\n'
+const file='entrances89.csv',csv=data.filter((line,i)=>!i||pending.has(line.split('/')[0])).join('\n')+'\n'
 if(process.argv.includes('--write89'))writeFileSync('docs/spaces/'+file,csv)
 assert.equal(read(file),csv)
 console.log(seen.size,'entrances and',seen.size*6,'crossings at three speeds')

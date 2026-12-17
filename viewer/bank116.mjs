@@ -35,7 +35,8 @@ export async function inspectBank(level,ids,regions,margin=.2){
   const [,,k,,...values]=rows.find(row=>row.startsWith(id+',')).split(',')
   const [a,b,l,r,s,x,w]=values.map(Number),hand=Math.sign(x)
   assert.equal(k,level)
-  const head=level==='E'?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
+  const engineer=(i>=227&&i<=231)||(i>=240&&i<=244)
+  const head=engineer?2.15:level==='E'?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
   const side=s>a&&s<b,dir=side?0:s===a?1:-1
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
     const z=a-.037+(b-a+.074)*j/20
@@ -57,7 +58,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&[6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line)
+    const double=!across&&(engineer||[122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     const entry=across===side&&sign===(side?-hand:-dir)
     // On E, measure transverse partitions beyond the 87 mm alley post.
     const inset=level==='E'&&!across?.095:.055
@@ -69,7 +70,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       check(probe(['shell.deck'],u,v,-.15,0,0,1),.065,'soffit')
       check(probe(['shell.deck'],u,v,.1,0,0,-1),.1,'floor')
       check(probe(wall,u,v,2.1,0,0,1),head-2.1,'overhead')
-      check(probe(wall,u,v,head+.09,0,0,-1),.05,'cap')
+      check(probe(wall,u,v,head+(engineer?.05:.09),0,0,-1),engineer?.01:.05,'cap')
       if(entry&&Math.abs(along-(across?s:x))<=.43)continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){

@@ -605,6 +605,25 @@ for old,current in [(1175,858),(1176,859)]:
     assert set(candidate['spaces'])==set(links[current-1]['spaces'])
     candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
+# Study 145. Each group marker selects one fitted passenger threshold
+# within the same two reservations. The other leaves remain in rooms36.
+for gate145,cabin145 in [(848,133),(849,137),(850,139),(851,146),(852,151),
+                         (854,154),(855,156),(857,158),(864,163)]:
+    entry=links[gate145-1]
+    level145,a145,b145,x145,_,label145=nav['lowerRooms'][cabin145-1]
+    centre145=round((a145+b145)/2,5)
+    assert level145=='E' and entry['kind']=='door' and entry['points'][0][2]==x145
+    assert {r['id'] for r in locate('E',centre145,x145)}==set(entry['spaces'])
+    assert any(d['family']=='LowerLeaf' and d['label']==label145 and
+               abs(d['s']-centre145)<.001 and abs(d['x']-x145)<.001 for d in nav['leaves'])
+    entry.update(points=[['E',centre145,x145,'E']],width=.86,
+                 grade='model · representative cabin entrance inferred')
+for old,current in [(1090,1530),(1093,1529),(1111,1531)]:
+    candidate=links[old-1]
+    assert candidate['kind']=='open edge' and links[current-1]['kind']=='door'
+    assert set(candidate['spaces'])=={r['id'] for r in locate(*links[current-1]['points'][0][:3])}
+    candidate.update(kind='review',name=f'Working passage · duplicate approach to X{current}',
+                     grade='superseded midpoint · no separate opening established')
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

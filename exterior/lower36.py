@@ -29,7 +29,8 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and l>=5.70
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        if (court or permanent or forward or (self.k=='l' and self.head==2.32)) and mat=='chalk':
+        passenger=self.k=='E' and self.hand>0 and 118.9<a<162 and l>=7.46
+        if (court or permanent or forward or passenger or (self.k=='l' and self.head==2.32)) and mat=='chalk':
             if b-a>1.45:
                 self.piece(a,(a+b)/2,l,r,z,h,mat)
                 self.piece((a+b)/2,b,l,r,z,h,mat)
@@ -94,6 +95,7 @@ class Wing:
             self.end(v,l,r)
             end=min(l+1.15,(l+r)/2)
             if name in berths63.NAMES and r-l<2.7:end=min(end,r-1.0)
+            if name in ('Engineering officers','Assistant engineers'):end=12.30
             approach=s
             if name=='Third-class room by court':
                 approach+=.12
@@ -109,7 +111,7 @@ class Wing:
                 if i==0:
                     # Bridge the interpolation difference near the bow datum.
                     self.piece(a,b,r-.037,r+.037,-.012,.024)
-            if name in berths63.NAMES or (name=='Second class' and a==148.26):
+            if name in berths63.NAMES or (name=='Second class' and a>=119):
                 berths63.fit(self,u,v,l,r,name)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
         """Paired compartments off each short transverse return."""
@@ -416,7 +418,9 @@ def stores(ctx):
         from stores39 import engineers,turbine
         engineers(ctx,hand)
         turbine(ctx,hand)
-        side=Wing(ctx,'l',hand,2.27)
+        # Study 143. At K the E floor is 2.286 m above this floor.
+        # Keep the 40 mm lining below its 85 mm underside.
+        side=Wing(ctx,'l',hand,2.15)
         a,b=120.36,136.1 if hand<0 else 137.89
         side.slab(a,b,10.51,11.71)
         from engineering37 import shop_landing
@@ -427,6 +431,8 @@ def stores(ctx):
         for j in range(5):
             u=a+step*j
             side.row(u+.04,u+step-.04,11.71,13.44,1,label,[(11.09,a+.69)],11.09)
+            from engineers143 import fit
+            fit(side,u+.04,u+step-.04)
             if j:side.side(11.71,u-.04,u+.04)
         w=Wing(ctx,'g',hand,2.2)
         # Stowage each side of the bunker hatch. Keep the mail division.
