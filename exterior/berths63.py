@@ -42,7 +42,7 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             cushion(d,'chalk',head*(L/2-.26),0,z+.178,.36,D-.14,.097)
             d.box(mat,head*(L/2-.033),0,z+.06,.04,D-.045,.32,True)
             d.box('deck',0,D/2-.024,z+.02,L-.055,.038,.205,True)
-            end=head if second else 1
+            end=head if second or reverse else 1
             d.rod('buff',(end*.14,D/2-.01,z+.27),(end*.9,D/2-.01,z+.27),.01,True,6)
             for x in (end*.14,end*.9):
                 d.rod('buff',(x,D/2-.01,z+.18),(x,D/2-.01,z+.27),.01,True,6)

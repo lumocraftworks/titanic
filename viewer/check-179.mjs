@@ -1,0 +1,202 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {DoubleSide,Raycaster,Vector3} from 'three'
+import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {floor,nav,clear,walk,travelSpeed,useDoorCollision} from './walk.js'
+import {doorSystem} from './doors.js'
+
+const parts=new Map()
+for(const region of ['shell','bow']){
+ const bytes=readFileSync('dist/form/'+region+'.glb')
+ const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
+ scene.updateMatrixWorld(true)
+ scene.traverse(o=>{
+   const name=o.parent?.userData.name==='Hull | station loft'?'loft'+o.id:o.userData.name
+   if(!o.isMesh||!/^loft\d+$|^shell\.(chalk|deck|LowerLeaf\.deck)$|^bow\.(FixedJamb\.LowerLeaf|WatchSeat179|Watch(Berth|Locker)179)\./.test(name))return
+   o.material.side=DoubleSide
+   o.geometry.boundsTree=new MeshBVH(o.geometry)
+   o.raycast=acceleratedRaycast
+   parts.set(name,o)
+ })
+}
+let rays=0
+function probe(names,x,s,H,dx,ds,dy,limit=.4){
+ rays++
+ const ray=new Raycaster(new Vector3(x,H,s),new Vector3(dx,dy,ds),0,limit)
+ ray.firstHitOnly=true
+ return ray.intersectObjects(names.map(n=>parts.get(n)),false)[0]?.distance
+}
+function match(value,target,tol,context){
+ assert(Math.abs(value-target)<tol,[...context,value,target])
+}
+const loft=[...parts.keys()].filter(n=>n.startsWith('loft'))
+const rows=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n')
+const rooms=[]
+const doors=doorSystem(nav.leaves,[],nav.obstacles)
+for(let id=292;id<=297;id++){
+ const [,,k,,...vs]=rows.find(r=>r.startsWith('R36-'+id+',')).split(',')
+ const [a,b,l,r,s,x,w]=vs.map(Number),head={E:2.42,f:2.22,g:2.21}[k]
+ const side=id<=293,hand=Math.sign(x)
+ const door=doors.leaves.find(t=>t.level===k&&Math.hypot(t.x-x,t.s-s)<.001)
+ assert(door&&Math.abs(w-door.w)<.001)
+ rooms.push({id,k,a,b,l,r,x,s,door})
+ let min=Infinity
+ for(const sign of l<0&&r>0?[-1,1]:[hand]){
+   const edge=(sign<0?-l:r)+.051
+   for(let i=0;i<=48;i++){
+     const S=a-.037+(b-a+.074)*i/48
+     for(const h of [-.085,0,.1,.4,.8,1.2,1.6,2,head,head+.04]){
+       const d=probe(loft,0,S,floor(sign*edge,-S,k)+h,sign,0,0,15)
+       assert(d,[id,'hull',sign,S,h])
+       min=Math.min(min,d-edge)
+     }
+   }
+ }
+ console.log('R36-'+id,'minimum sampled loft margin',min.toFixed(3))
+ assert(min>.15)
+ function surfaces(X,S){
+   const H=floor(X,-S,k)
+   for(const [name,h,dy,target] of [['deck',.10,-1,.10],['deck',-.15,1,.065],
+     ['chalk',2,1,head-2],['chalk',head+.09,-1,.05]]){
+     match(probe(['shell.'+name],X,S,H+h,0,0,dy,.50),target,.004,[id,name,X,S,h])
+   }
+ }
+ for(let i=0;i<18;i++)for(let j=0;j<18;j++)
+   surfaces(l+(r-l)*(i+.5)/18,a+(b-a)*(j+.5)/18)
+ for(const cross of [false,true])for(const sign of [-1,1]){
+   const line=cross?(sign<0?l:r):(sign<0?a:b)
+   const dx=cross?sign:0,ds=cross?0:sign
+   const entry=cross===side&&sign===(side?-hand:1)
+   for(let j=0;j<=40;j++){
+     const along=cross?a+.085+(b-a-.17)*j/40:l+.085+(r-l-.17)*j/40
+     const X=cross?line:along,S=cross?along:line
+     surfaces(X-.055*dx,S-.055*ds)
+     if(entry&&Math.abs(along-(side?s:x))<=.43)continue
+     for(const offset of [-.075,.075]){
+       // The G partitions have only 6 mm between their outer faces.
+       const d=offset>0&&cross&&Math.abs(line)===.04?.04:offset
+       const u=X+dx*d,v=S+ds*d,dir=-Math.sign(d)
+       for(const h of [.006,1.40,head-.006]){
+         match(probe(['shell.chalk'],u,v,floor(u,-v,k)+h,dx*dir,ds*dir,0),
+           Math.abs(d)-.037,.001,[id,'wall',X,S,h,d])
+       }
+     }
+   }
+ }
+ if(side){
+   const sill=floor(x,-s,k)
+   for(const offset of [-.485,-.23,0,.23,.485]){
+     const X=x+.075,S=s+offset
+     match(probe(['bow.WatchSeat179.iron'],X,S,sill-.10,0,0,1),.074,.001,[id,'sill seat',offset])
+     assert(sill-.026<floor(X,-S,k))
+   }
+ }
+ // Sample jambs, sills and the single closed leaf from both compartments.
+ for(const sign of [-1,1])for(const offset of [-.422,-.30,0,.30,.422]){
+   const dx=side?sign:0,ds=side?0:sign
+   for(const h of [.008,.18,1.35,1.97,1.99,2.005]){
+     const jamb='bow.FixedJamb.LowerLeaf.'
+     const target=h<.015?jamb+'iron':h>1.975||Math.abs(offset)>w/2?jamb+'chalk':'shell.LowerLeaf.deck'
+     const X=x+offset*Math.abs(ds)-.19*dx,S=s+offset*Math.abs(dx)-.19*ds
+     assert(probe([target],X,S,floor(x,-s,k)+h,dx,ds,0,.38)!==undefined,[id,target,offset,h])
+   }
+ }
+}
+console.log(rays,'watch enclosure probes')
+const inventory=nav.watch179
+assert.equal(inventory.length,48)
+const bed='bow.WatchBerth179.',locker='bow.WatchLocker179.'
+for(const [k,x,s,w,l,kind,facing] of inventory){
+ const h=floor(x,-s,k)
+ assert(!clear(x,-s,k))
+ const room=rooms.find(t=>t.k===k&&x-w/2>t.l+.037&&x+w/2<t.r-.037&&s-l/2>t.a+.037&&s+l/2<t.b-.037)
+ assert(room,[k,x,s])
+ if(kind==='tiered berth'){
+   for(const i of [-1,1])for(const j of [-1,1]){
+     const X=x+i*(.308+.027),S=s+j*.928
+     match(probe([bed+'iron'],X,S,floor(X,-S,k)+.1,0,0,-1),.066,.001,[k,x,s,'foot',i,j])
+   }
+   for(const z of [.36,1.31]){
+     for(const [offset,mat,depth] of [[0,'chalk',.139],[-.66,'chalk',.224],[.624,'deck',.192]])
+       match(probe([bed+mat],x,s+offset,h+z+.31,0,0,-1),.31-depth,.001,[k,x,s,z,offset])
+   }
+   for(let i=0;i<5;i++)
+     match(probe([bed+'iron'],x+.44*facing,s+.535,h+.23+i*.255,-facing,0,0),.095,.002,[k,x,s,'rung',i])
+ }else{
+   assert.equal(kind,'Locker')
+   match(probe([locker+'deck'],x,s,h+1.69,0,0,-1),.159,.001,[k,x,s,'lid'])
+   for(let i=0;i<4;i++)
+     match(probe([locker+'iron'],x,s-.35,h+1.2075+i*.052,0,1,0),.103,.001,[k,x,s,'vent'])
+ }
+}
+const beds=inventory.filter(t=>t[5]==='tiered berth')
+assert.equal(beds.length,24)
+console.log(rays,'combined watch probes')
+useDoorCollision(doors.blocks)
+try{
+ for(const speed of [1,3,6])for(const {id,k,a,b,l,r,x,s,door} of rooms){
+   const hand=Math.sign(x),side=id<=293
+   const p={level:k,x:0,y:11.29}
+   function go(X,S){
+     const dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)
+     for(let i=0;i<steps;i++)walk(p,1,0,Math.atan2(dx,dy),time/steps,speed)
+     assert(p.level===k&&Math.hypot(p.x-X,p.y+S)<.001&&clear(p.x,p.y,k),[id,speed,X,S,p.x,-p.y])
+   }
+   function swing(open){
+     assert(Math.hypot(p.x-door.hx,-p.y-door.hs)>door.w+.21)
+     if(open){
+       assert(!clear(x,-s,k))
+       const dir=side?{x:Math.sign(x-p.x),z:0}:{x:0,z:Math.sign(s+p.y)}
+       assert.equal(doors.target({x:p.x,y:floor(p.x,p.y,k)+1.52,z:-p.y},dir,k),door)
+     }
+     doors.set(door,open)
+     doors.advance(1)
+   }
+   go(hand*2.93,-11.29)
+   const roomBeds=beds.filter(([K,X,S])=>K===k&&X>l&&X<r&&S>a&&S<b)
+   assert.equal(roomBeds.length,l<0&&r>0?6:3)
+   if(side){
+     go(hand*2.93,s)
+     go(hand*2.65,s)
+     swing(true)
+     go(hand*4.74,s)
+     swing(false)
+     go(hand*4.74,-15.63)
+     go(hand*4.74,-9.87)
+     go(hand*4.74,s)
+     swing(true)
+     go(hand*2.65,s)
+     swing(false)
+     go(hand*2.93,s)
+   }else{
+     go(hand*2.93,-15.20)
+     go(x,-15.20)
+     swing(true)
+     go(x,-17.55)
+     swing(false)
+     for(const sign of k==='g'?[hand]:[-1,1]){
+       go(sign*.39,-17.55)
+       go(sign*.39,-17.22)
+       go(sign*1.74,-17.22)
+       go(sign*1.74,-17.55)
+       const half=roomBeds.filter(t=>Math.sign(t[1])===sign).sort((a,b)=>Math.abs(a[1])-Math.abs(b[1]))
+       assert.deepEqual(half.map(t=>t[6]),[sign,-sign,-sign])
+       for(let i=0;i<2;i++){
+         const lane=(half[i][1]+half[i+1][1])/2
+         go(lane,-17.55)
+         go(lane,-21.38)
+         go(lane,-17.55)
+       }
+     }
+     go(x,-17.55)
+     swing(true)
+     go(x,-15.20)
+     swing(false)
+     go(hand*2.93,-15.20)
+   }
+   go(hand*2.93,-11.29)
+   go(0,-11.29)
+ }
+}finally{useDoorCollision(null)}
+console.log('Six forward watches, 24 stacks, 24 lockers and 18 landing returns')

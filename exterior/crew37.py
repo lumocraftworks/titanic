@@ -138,39 +138,5 @@ def stokehold(ctx):
         nav['lowerPaths'].append([[0,a-.38,'Pipe'],[0,b+1,'Pipe'],[hand*1.98,b+1,'Pipe']])
 
 def berths(ctx):
-    """Trial iron-frame tiers in the wings. Counts are deliberately partial."""
-    q,nav,box,batches,deck,face=ctx
-    def rack(k,x,s):
-        z=q.levels[k]
-        nav['obstacles'].append([k,s-.97,s+.97,x-.37,x+.37])
-        def part(u,v,h,w,l,t,m='iron'):
-            box('shell',m,x+u,s+v,z+h,w,l,t)
-        for hand in [-1,1]:
-            for end in [-1,1]:
-                part(hand*.339,end*.931,0,.037,.037,1.86)
-                part(hand*.339,end*.931,0,.086,.086,.045)
-            for h in [.36,1.31]:
-                part(hand*.34,0,h,.034,1.91,.094)
-                part(0,hand*.932,h,.707,.03,.27)
-                part(hand*.34,-.38,h+.236,.026,1.11,.026)
-        for h in [.36,1.31]:
-            part(0,0,h+.026,.64,1.83,.105,'chalk')
-            part(0,-.695,h+.131,.5,.36,.079,'chalk')
-            part(0,.662,h+.131,.63,.48,.053,'deck')
-            for j in range(7):part(0,-.79+j*.263,h,.66,.044,.031)
-        for u in [.35,.72]:part(-.345 if x>0 else .345,u,.14,.028,.03,1.44)
-        for j in range(5):part(-.345 if x>0 else .345,.535,.23+j*.255,.026,.38,.032)
-    for hand in [-1,1]:
-        for k,width in [('E',4.11),('f',3.88),('g',3.39)]:
-            for x in [.59,1.52,width-.52]:
-                rack(k,hand*x,-20.72)
-            # Low locker banks with framed fronts, vents and pulls.
-            for j in range(4):
-                x=hand*(.39+j*.45)
-                z=q.levels[k]
-                box('shell','deck',x,-16.58,z,.432,.45,1.54)
-                box('shell','port',x,-16.814,z+.05,.371,.024,1.43)
-                box('shell','buff',x+hand*.116,-16.85,z+.72,.03,.051,.134)
-                for i in range(4):box('shell','iron',x,-16.833,z+1.22+i*.047,.22,.016,.014)
-            nav['obstacles'].append([k,-16.88,-16.27,*sorted((hand*.15,hand*1.98))])
-        for s in [-14.97,-12.86,-10.53]:rack('E',hand*5.41,s)
+    from watch179 import fit
+    fit(ctx)

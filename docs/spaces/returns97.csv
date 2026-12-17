@@ -226,8 +226,8 @@ R36-288,N,3.08,205.1,4.27,195.4525,4.82,195.4525,12.5375,,1.5708,starboard 1.19 
 R36-289,N,3.08,205.1,4.27,197.7775,4.82,197.7775,10.2125,,1.5708,starboard 1.19 m → forward 7.32 m → face starboard and open room door → starboard 1.70 m
 R36-290,N,3.08,205.1,4.27,200.2,4.82,200.2,7.765,,1.5708,starboard 1.19 m → forward 4.90 m → face starboard and open room door → starboard 1.68 m
 R36-291,N,3.08,205.1,4.27,202.56,4.82,202.56,5.405,,1.5708,starboard 1.19 m → forward 2.54 m → face starboard and open room door → starboard 1.68 m
-R36-292,E,-2.93,-11.29,-2.93,-12.695,-3.69,-12.695,3.285,,0,forward 1.41 m → face port and open room door → port 1.88 m
-R36-293,E,2.93,-11.29,2.93,-12.695,3.69,-12.695,3.285,,0,forward 1.41 m → face starboard and open room door → starboard 1.88 m
+R36-292,E,-2.93,-11.29,-2.93,-12.695,-3.69,-12.695,3.215,,0,forward 1.41 m → face port and open room door → port 1.81 m
+R36-293,E,2.93,-11.29,2.93,-12.695,3.69,-12.695,3.215,,0,forward 1.41 m → face starboard and open room door → starboard 1.81 m
 R36-294,E,-2.93,-11.29,-2.93,-15.32,-2.93,-16.27,9.19,,0,forward 4.03 m → face forward and open room door → forward 2.23 m → starboard 2.93 m
 R36-295,f,-2.93,-11.29,-2.93,-15.32,-2.93,-16.27,9.19,,0,forward 4.03 m → face forward and open room door → forward 2.23 m → starboard 2.93 m
 R36-296,g,-2.93,-11.29,-2.85,-15.56,-2.85,-16.27,7.78,,0,forward 4.27 m → starboard 0.08 m → face forward and open room door → forward 1.99 m → starboard 1.44 m
@@ -245,7 +245,7 @@ R36-307,E,-5.78,14.32,-5.4346,70.6,-4.4846,70.6,58.7677,,3.1416,aft 56.28 m → 
 R36-308,E,-5.78,14.32,-5.4346,104.6,-4.4846,104.6,92.7677,,3.1416,aft 90.28 m → starboard 0.35 m → face starboard and open room door → starboard 2.14 m
 R36-309,E,-5.78,123.8,-5.4346,123.8,-4.4846,123.8,4.1077,,1.5708,starboard 0.35 m → face starboard and open room door → starboard 2.09 m → forward 0.50 m → aft 1.17 m
 R36-310,E,-5.78,181.42,-5.78,170,-4.86,170,14.87,,0,forward 11.42 m → face starboard and open room door → starboard 3.45 m
-R36-311,E,-5.78,181.42,-5.78,201.56,-6.7,201.56,21.63,,3.1416,aft 20.14 m → face port and open room door → port 1.49 m
+R36-311,E,-5.78,181.42,-5.78,201.56,-6.7,201.56,21.54,,3.1416,aft 20.14 m → face port and open room door → port 1.40 m
 R36-312,f,-5.655,56.94,-10.62,59.15,-10.62,59.76,8.945,,3.1416,aft 2.21 m → port 4.96 m → face aft and open room door → aft 1.77 m
 R36-313,f,-5.655,56.94,-8.08,59.15,-8.08,58.55,6.395,,3.1416,aft 2.21 m → port 2.42 m → face forward and open room door → forward 1.76 m
 R36-314,f,-5.655,56.94,-10.08,59.15,-10.08,58.55,8.395,,3.1416,aft 2.21 m → port 4.42 m → face forward and open room door → forward 1.76 m

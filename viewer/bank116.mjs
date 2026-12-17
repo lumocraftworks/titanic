@@ -57,7 +57,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   const wall=['shell.chalk']
   // Keep samples inside the 74 mm walls of the short N lockers.
   // Stay below the centreline seam covers which start 112 mm up.
-  const trim=level==='N'?.065:0
+  const trim=level==='N'||i===311?.065:0
   const probeHeight=level==='N'?.08:.12
   // After bank interiors are already sampled in check-108.
   if(level!=='n')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
@@ -75,7 +75,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
     const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,24.92,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     // The starboard wall of the G stores alley is still port of centre.
     // The N centreline pair opens on its outboard faces.
-    const entry=across===side&&sign===(side?(cold||level==='N'?(x===l?-1:1):-hand):-dir)
+    const entry=across===side&&sign===(side?(cold||level==='N'||i>=305&&i<=311?(x===l?-1:1):-hand):-dir)
     // On E, measure transverse partitions beyond the 87 mm alley post.
     const inset=level==='N'?.075:level==='E'&&!across?.095:.055
     for(let j=0;j<=32;j++){
@@ -95,7 +95,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       // Study 174. The registered-letter threshold shared with room 180
       // is probed as the primary entrance of 316.
       if(i===180&&!across&&sign<0&&Math.abs(X-8.95)<=.43)continue
-      if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=.43))continue
+      if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311?w/2+.018:.43)))continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){
           const d=-Math.sign(offset)
@@ -104,7 +104,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
           // The mail stair foot closes 50 mm forward of its station on the sorting side.
           const crewEnd=!across&&((i===212&&sign<0&&X<7.34)||([211,214].includes(i)&&sign>0&&Math.abs(X)<7.85))
           // The N rooms share the landing's 80 mm forward wall.
-          const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&i<209 ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
+          const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
                      !across&&sign<0&&((i===177&&X<7)||(i===172&&X<7.34)) ? .040 : .037
           check(probe(wall,X+dx*offset,S+ds*offset,h,d*dx,d*ds,0),Math.abs(offset)-half,'partition')

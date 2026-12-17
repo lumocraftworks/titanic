@@ -349,3 +349,7 @@ Read the [engine oil tank symbols](sprint166.md) on the [G plate](https://titani
 ## Studies 174–177
 
 [The G Deck comparison](https://paullee.com/titanic/g_deck_comp.jpg) separates Olympic’s open berths from Titanic’s fitted rooms. See the [registered letter enclosure](sprint174.md), [court-side cabins](sprint175.md) and [No. 2 hatch bays](sprint176.md). The [figure 67 works photograph](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/65b-OnePairOfVerticalDirectActingFeedPumps-500.jpg) informs the [paired feed controls](sprint177.md).
+
+## Studies 178–181
+
+The [inquiry’s accommodation account](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) distinguishes watch complements from our [partial crew berths](sprint179.md). Compare [after lining clearance](sprint178.md), [casing rooms](sprint180.md) and [port service returns](sprint181.md) with the [E Deck sheet](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf). The trial feet, joinery and door clearances measure the reconstruction.

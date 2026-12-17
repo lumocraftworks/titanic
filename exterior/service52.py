@@ -11,7 +11,10 @@ BAYS=[
  ('Third casing service',-1,103,105.8,2.1,4.4846,104.6,False),
  ('Forward engine access',-1,122.52,125.06,2.2,4.4846,123.8,False),
  ('After linen room',-1,168.1,171.45,1.55,4.86,170,False),
- ('Port stern accommodation',-1,199.1,202.16,7.84,6.7,201.56,True)]
+ ('Port stern accommodation',-1,199.1,202.16,7.66,6.7,201.56,True)]
+
+def doorway(out):
+    return .86 if out else .92
 
 def fit(ctx):
     q,nav,box,batches,deck,face=ctx
@@ -27,26 +30,42 @@ def fit(ctx):
         if name=='Forward engine access':path.extend([(x,123.3),(x,124.47)])
         if name=='After linen room':path.append((2.33,s))
         label=w.room(a,b,lo,hi,name,path)
-        w.opening(s,r,True,1 if out else -1,label,.92)
+        w.opening(s,r,True,1 if out else -1,label,doorway(out))
         nav['services52'].append([label,-path[-1][0],path[-1][1],-r,s])
+        def unit(kind,t,width,depth,axis=(1,0)):
+            z=deck(-x,t,'E')+w.z(t)-q.levels['E']
+            d=Parts(batches,kind+'181',zone(t),(-x,t,z),axis)
+            nav.setdefault('services181',[]).append(['E',-x,t,width,depth,kind])
+            nav['obstacles'].append(['E',t-depth/2,t+depth/2,-x-width/2,-x+width/2])
+            def foot(u,v):
+                X=-x+axis[0]*u+axis[1]*v
+                S=t+axis[1]*u-axis[0]*v
+                return deck(X,S,'E')+w.z(S)-q.levels['E']-z
+            return d,foot
         if out:
-            # Thin part of the stern. Turn the berth fore and aft.
-            t=a+1.02
-            w.piece(a+.08,a+1.96,lo+.19,hi-.19,.41,.09,'iron')
-            w.piece(a+.08,a+1.96,lo+.19,hi-.19,.50,.15,'chalk')
-            nav['obstacles'].append(['E',a,a+1.96,-hi,-lo])
+            # Trial tier ends clear of the hinge. Preserve the door centre.
+            from berths59 import stack
+            from third104 import edge
+            d,foot=unit('SternBerth',a+1.03,.64,1.95,(0,1))
+            stack(d,foot,-1)
+            edge(batches,d.origin,(0,1),'SternEdge181')
             continue
-        for t in [a+.29]:
-            d=Parts(batches,'Service52',zone(t),(-x,t,deck(-x,t,'E')+w.z(t)-q.levels['E']))
-            width=hi-lo-.22
-            depth=.31
-            for j in [-1,1]:
-                for k in [-1,1]:
-                    d.rod('iron',(j*width/2,k*depth/2,0),(j*width/2,k*depth/2,2.07),.027,True)
+        width=hi-lo-.22
+        depth=.31
+        d,foot=unit('Rack',a+.29,width+.06,depth+.06)
+        for j in [-1,1]:
+            u=j*width/2
+            for k in [-1,1]:
+                v=k*depth/2
+                base=foot(u,v)
+                d.rod('iron',(u,v,base),(u,v,2.07),.027,True)
+                d.rod('iron',(u,v,base-.002),(u,v,base+.039),.044,True)
             for h in [.18,.69,1.19,1.83]:
-                d.box('deck',0,0,h,width,depth,.047,True)
-            if name!='Forward engine access':
-                nav['obstacles'].append(['E',t-depth/2,t+depth/2,-hi+.09,-lo-.09])
+                d.box('iron',u,0,h-.032,.042,depth,.036,True)
+            d.girder('iron',(u,-.15,.28),(u,.15,1.76),.025,.025,True)
+        for h in [.18,.69,1.19,1.83]:
+            d.box('deck',0,0,h,width,depth,.047,True)
+            d.box('deck',0,-.149,h+.047,width,.021,.071,True)
     # Landing returns terminate at the edges of hatches 2 and 3.
     for k,x,u,v,t,lane in [('E',3.42,-.75,.115,-.32,4.43),
                           ('f',3.65,5.42,7.13,6.29,4.43),

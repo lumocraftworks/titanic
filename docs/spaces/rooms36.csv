@@ -290,8 +290,8 @@ R36-288,E,N,After third-class room,194.29,196.615,4.82,8.37,195.4525,4.82,0.825,
 R36-289,E,N,After third-class room,196.615,198.94,4.82,8.37,197.7775,4.82,0.825,0.3964,inferred
 R36-290,E,N,After third-class room,199.02,201.38,4.82,7.07,200.2,4.82,0.825,1.0588,inferred
 R36-291,E,N,After third-class room,201.38,203.74,4.82,7.07,202.56,4.82,0.825,0.3795,inferred
-R36-292,E,E,Trimmers’ watch,-16.27,-9.12,-5.93,-3.69,-12.695,-3.69,0.825,0.0985,inferred
-R36-293,E,E,Trimmers’ watch,-16.27,-9.12,3.69,5.93,-12.695,3.69,0.825,0.0985,inferred
+R36-292,E,E,Trimmers’ watch,-16.27,-9.12,-5.79,-3.69,-12.695,-3.69,0.825,0.2385,inferred
+R36-293,E,E,Trimmers’ watch,-16.27,-9.12,3.69,5.79,-12.695,3.69,0.825,0.2385,inferred
 R36-294,E,E,Trimmers’ forward watch,-21.94,-16.27,-4.11,4.11,-16.27,-2.93,0.825,0.4292,inferred
 R36-295,F,f,Firemen’s third watch,-21.94,-16.27,-3.88,3.88,-16.27,-2.93,0.825,0.3605,inferred
 R36-296,G,g,Leading firemen,-21.94,-16.27,-3.39,-0.04,-16.27,-2.85,0.825,0.3967,inferred
@@ -309,7 +309,7 @@ R36-307,E,E,Second casing service,69,72,-4.4846,-2.1,70.6,-4.4846,0.885,9.3992,i
 R36-308,E,E,Third casing service,103,105.8,-4.4846,-2.1,104.6,-4.4846,0.885,9.4154,inferred
 R36-309,E,E,Forward engine access,122.52,125.06,-4.4846,-2.2,123.8,-4.4846,0.885,9.4154,inferred
 R36-310,E,E,After linen room,168.1,171.45,-4.86,-1.55,170.0,-4.86,0.885,8.3483,inferred
-R36-311,E,E,Port stern accommodation,199.1,202.16,-7.84,-6.7,201.56,-6.7,0.885,0.071,inferred
+R36-311,E,E,Port stern accommodation,199.1,202.16,-7.66,-6.7,201.56,-6.7,0.825,0.251,inferred
 R36-312,F,f,Turkish bath attendants,59.76,62.8,-13.1,-9.94,59.76,-10.62,0.825,0.7098,inferred
 R36-313,F,f,Female Turkish bath attendants,56.18,58.55,-9.01,-7,58.55,-8.08,0.825,4.7413,inferred
 R36-314,F,f,Baggage master and racquets instructor,56.18,58.55,-11.1,-9.01,58.55,-10.08,0.825,2.6513,inferred

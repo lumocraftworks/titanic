@@ -35,7 +35,8 @@ class Wing:
         # The extended office shares the stair cheek. Match the lining
         # and floor vertices at each change in sheer across that junction.
         mail=self.k=='g' and self.hand>0 and 11.53<a<22.10 and b<=22.10
-        graded=mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
+        watch=self.k in ('E','f','g') and -22.0<a and b<=-9.08
+        graded=watch or mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
             # breaks, so extra longitudinal cuts add only internal faces.
@@ -78,6 +79,9 @@ class Wing:
         z=self.deck(x,s,self.k)+self.z(s)-self.q.levels[self.k]
         part=Parts(self.batches,'LowerLeaf',zone(s),(x,s,z),(0,1) if along else (self.hand,0))
         door(part,w-.035,1.96)
+        if self.k=='E' and label.endswith(' · Trimmers’ watch'):
+            seat=Parts(self.batches,'WatchSeat179',zone(s),(x,s,z),(0,1))
+            seat.box('iron',0,.075,-.026,w+.125,.18,.027,True)
         if self.k=='g' and label.endswith(' · Forward third-class cabin'):
             # Study 119. Level sill over a steeply sheered deck.
             seat=Parts(self.batches,'SillSeat119',zone(s),(x,s,z),(0,1))
@@ -103,8 +107,26 @@ class Wing:
         self.nav['lowerPaths'].append([[self.x(x),s,self.k] for x,s in path])
     def row(self,a,b,l,r,count,name,start,lane,existing=False):
         """Direct openings along a common passage wall."""
-        self.slab(a,b,l,r)
-        self.side(r,a,b)
+        # Study 178. At the final bays below the counter, end the lining
+        # against the inner face of the transverse partition. Keep a 5 mm
+        # seat behind the lining face for the floor and room-side skirting.
+        # Room axes, berth feet, jambs and the hatch alley stay put.
+        if (self.k,self.hand,a,b) in {('i',-1,198.40,202.38),
+                                      ('i',1,198.40,202.38),
+                                      ('E',-1,189.30,198.87)}:
+            last=a+(b-a)*(count-1)/count
+            self.slab(a,last,l,r)
+            self.side(r,a,last)
+            self.area(last,b,l,r)
+            self.piece(last,b,l,r-.032,-.085,.085,'deck')
+            self.piece(last,b,l,r,self.head,.04)
+            stop=b-.037
+            self.nav['obstacles'].append([self.k,last,stop,*self.bounds(r-.037,r+.037)])
+            self.piece(last,stop,r-.037,r+.037,0,self.head)
+            self.piece(last,stop,r-.051,r-.032,.015,.093,'iron')
+        else:
+            self.slab(a,b,l,r)
+            self.side(r,a,b)
         if self.k=='m' and a==109.74:
             # Share the saloon's 96 mm end wall. Extend it to the service lining.
             self.wall(a-.048,a+.048,self.q.passage['saloon']['wall'],r)
@@ -648,7 +670,7 @@ def watches(ctx):
             w.side(2.25,-16.27,-11.73)
             w.path([(0,-11.29),(2.93,-11.29),(2.93,-15.81)])
             if k=='E':
-                w.row(-16.27,-9.12,3.69,5.93,1,'Trimmers’ watch',[(2.93,-11.29)],2.93)
+                w.row(-16.27,-9.12,3.69,5.79,1,'Trimmers’ watch',[(2.93,-11.29)],2.93)
                 if hand>0:w.end(-16.27,2.25,3.69)
             else:
                 # Wings beside the trunk and the larger sleeping space ahead.

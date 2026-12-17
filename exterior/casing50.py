@@ -1,6 +1,7 @@
 """E Deck access beside K and L. See docs/sprint50.md for plate registration."""
 from fittings import Parts
 from skin import zone
+import fittings180
 
 # Name, side, fore, aft, inner limit, outer lining, station, existing marker.
 BAYS=[
@@ -15,10 +16,20 @@ WIDTH=.92
 
 def fit(ctx):
     from lower36 import Wing
+    class CasingWing(Wing):
+        def piece(self,a,b,l,r,z,h,mat='chalk'):
+            # The broad store crosses the crown. Keep slab, end walls and
+            # overhead on the same short chords without altering the alley.
+            if r-l>1.25 and mat in ('chalk','deck'):
+                m=(l+r)/2
+                self.piece(a,b,l,m,z,h,mat)
+                self.piece(a,b,m,r,z,h,mat)
+                return
+            super().piece(a,b,l,r,z,h,mat)
     q,nav,box,batches,deck,face=ctx
     nav['casing50']=BAYS
     for name,hand,a,b,l,r,s,ref in BAYS:
-        w=Wing(ctx,'E',hand,2.4)
+        w=CasingWing(ctx,'E',hand,2.4) if ref==1213 else Wing(ctx,'E',hand,2.4)
         landing=ref==1106
         w.slab(a,b,l,r)
         if not landing:w.side(l,a,b)
@@ -31,6 +42,8 @@ def fit(ctx):
         label=w.room(a,b,l,r,name,path)
         w.opening(s,r,True,-1,label,WIDTH)
         def fixture(key,x,t,width,length):
+            kind={'Cooks180':'tiered berth','CasingBasin180':'basin','Pantry180':'pantry rack','Shelf180':'rack'}[key]
+            nav.setdefault('casing180',[]).append(['E',w.x(x),t,width,length,kind])
             w.nav['obstacles'].append(['E',t-length/2,t+length/2,*w.bounds(x-width/2,x+width/2)])
             z=deck(w.x(x),t,'E')+w.z(t)-q.levels['E']
             return Parts(batches,key,zone(t),(w.x(x),t,z))
@@ -60,6 +73,7 @@ def fit(ctx):
             for i in range(1,37):
                 h=H*(i/36-1)
                 d.rod('iron',(-.57,-.34,h),(-.57,.34,h),.026,True)
+            fittings180.guards(d)
             nav['obstacles'].append(['ER',s-.38,s+.38,-.62,-.52])
             # Enclose the other three sides of the casing cut above the shaft.
             w.piece(a,b,-3.15,-3.1,-.59,2.99)
@@ -68,26 +82,13 @@ def fit(ctx):
         elif 'cabin' in name:
             from berths63 import fit as fit_cabin
             fit_cabin(w,a,b,l,r,name,reverse=True)
+            fittings180.passenger(w,a,b,l)
         elif ref==1151:
-            for t in [a+.46,b-.46]:
-                d=fixture('CasingBunks',l+1.16,t,2.05,.79)
-                for i in [-1,1]:
-                    for j in [-1,1]:
-                        d.rod('iron',(i*.97,j*.36,0),(i*.97,j*.36,2.04),.026,True)
-                for z in [.43,1.35]:
-                    d.box('iron',0,0,z,2,.77,.07,True)
-                    d.box('chalk',0,0,z+.07,1.91,.69,.137,True)
-                    d.box('chalk',-.67*hand,0,z+.208,.43,.56,.092,True)
-                    d.rod('iron',(-.97,.36,z+.29),(.97,.36,z+.29),.023,True)
+            for t,dx in [(a+.46,-1),(b-.46,1)]:
+                fittings180.cooks(w,fixture('Cooks180',l+1.16,t,2.05,.79),dx)
         elif 'wash' in name:
             for t in [a+.51,b-.51]:
-                d=fixture('WashStand',l+.48,t,.71,.8)
-                d.box('deck',0,0,0,.62,.77,.8,True)
-                d.rod('chalk',(0,0,.8),(0,0,.91),.32,True,20)
-                d.pipe('buff',[(.26,0,.82),(.26,0,1.17),(0,0,1.17),(0,0,1.09)],.023,True)
+                fittings180.basin(fixture('CasingBasin180',l+.48,t,.71,.8))
         else:
-            d=fixture('ServiceShelving',(l+r)/2,a+.32,r-l-.26,.45)
-            for j in [-1,0,1]:d.box('deck',j*((r-l)/2-.18),0,0,.06,.45,2.09,True)
-            for h in [.12,.68,1.24,1.8]:
-                d.box('deck',0,0,h,r-l-.26,.44,.045,True)
-                d.box('iron',0,-.212,h,.04+r-l-.3,.03,.09,True)
+            d=fixture('Pantry180' if ref==1160 else 'Shelf180',(l+r)/2,a+.32,r-l-.26,.45)
+            fittings180.rack(w,d,r-l-.26,ref==1160)
