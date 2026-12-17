@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Vector3,Raycaster} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {nav,clear,stepLift225,walk,travelSpeed,floor} from './walk.js'
+import {views,shortcuts,nav,clear,stepLift225,walk,travelSpeed,floor} from './walk.js'
 const objects=[]
 for(const name of ['bow','fine-bow']){
  const b=readFileSync('dist/form/'+name+'.glb')
@@ -49,3 +49,10 @@ for(const [x,y,half,width,limit] of nav.stepOvers){
 }
 for(const hand of [-1,1])for(const [x,y] of [[1.07,17.04],[1.4,21.4],[1.8,28.77],[2.45,25.6],[0,13.75],[1.62,31.73],[0,33.5],[5.945,8.125]])assert(!clear(x*hand,y,'W'),[x,y])
 console.log(probes,'bow rays and',walks,'bidirectional crossing trials')
+// View rows use station aft, walk coordinates use distance forward.
+const [,u,v,angle,,deck]=views[shortcuts.indexOf('CHAIN225')]
+const visitor={x:u,y:v,level:deck}
+assert.equal(deck,'W')
+assert(clear(u,v,deck)&&v>23.71&&v<25.31)
+walk(visitor,1,0,angle,2.2/travelSpeed(6),6)
+assert(Math.abs(visitor.x-2.2)<.001)

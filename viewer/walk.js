@@ -280,7 +280,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['WC221','C Deck · Bath and WC 15',7.95,25.5,.795,-.57,'C'],
  ['ALLEY223','E Deck · After stair side opening',4.27,204.16,-2.40,-.11,'N'],
  ['PLATE224','Hall maker’s plate',-12.24,132.84,1.5708,-.96,'ER'],
- ['CHAIN225','Forecastle · Step across the cable',0,24.26,Math.PI/2,-.69,'W'],
+ ['CHAIN225','Forecastle · Step across the cable',0,-24.26,Math.PI/2,-.69,'W'],
  ['BAY219','Reading room · Projecting bay',-6.6,83.8,-Math.PI/2,-.07,'A'],
  ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
