@@ -38,6 +38,8 @@ def build(q,nav,batches,deck):
     lining(x-w/2-.072,A,(-1,0),x-w/2-.072-L)
     lining(L,A,(0,1),B-A)
     bedside(nav,batches,deck,'C-41',section,'103')
+    from heater183 import fit
+    fit(nav,batches,deck)
     # Inner berths use the side partition.
     for name in ('C-40','C-44','C-113','C-120','C-142','C-42','C-46'):
         _,_,_,station,*_=next(row for row in nav['fit28'] if row[0]==name and row[1]=='Bed')

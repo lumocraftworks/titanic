@@ -353,3 +353,7 @@ Read the [engine oil tank symbols](sprint166.md) on the [G plate](https://titani
 ## Studies 178–181
 
 The [inquiry’s accommodation account](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) distinguishes watch complements from our [partial crew berths](sprint179.md). Compare [after lining clearance](sprint178.md), [casing rooms](sprint180.md) and [port service returns](sprint181.md) with the [E Deck sheet](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf). The trial feet, joinery and door clearances measure the reconstruction.
+
+## Studies 182–185
+
+[Exhibit 14b](https://catalog.archives.gov/id/5722336) informs [the forward B cabins](sprint182.md). Compare [the C Deck heating trial](sprint183.md) with [the electrical account](https://www.encyclopedia-titanica.org/the-electrical-equipment.html). [Two E Deck entries](sprint184.md) follow the [comparative sheet](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf). The [machinery description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) gives the [hotwell pumps](sprint185.md) equal bores and puts them in the wings. Their current central installation remains a trial.

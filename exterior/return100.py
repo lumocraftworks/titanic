@@ -9,7 +9,7 @@ def valves(q,nav,batches):
     low=q.levels['ER']
     for name,x,s,*_ in nav['aux49']:
         if name not in ('MainFeed','Hotwell'):continue
-        # The discharge branches in study 64 face positive X on both
+        # The main feed branches in study 64 face positive X on both
         # sides. Mount the service cover on the aisle side of the barrel.
         inward=-1 if x>0 else 1
         d=Parts(batches,'Chest100',zone(s),(x,s,low))
@@ -52,11 +52,12 @@ def valves(q,nav,batches):
             for y in [-.341,a-b-.077]:
                 d.rod('port',(X,y-.027,H),(X,y+.027,H),.071,True,12)
             if a>135:
-                for h in [.19,.69]:
+                u=hand*.319
+                for h in [.295,.69]:
                     # Hotwell suction and delivery, local to the paired pumps.
-                    d.rod('iron',(.34,0,h),(.34,a-b,h),.054,True,12)
+                    d.rod('iron',(u,0,h),(u,a-b,h),.054,True,12)
                     for y in [-.16,a-b+.16]:
-                        d.rod('port',(.34,y-.026,h),(.34,y+.026,h),.074,True,12)
+                        d.rod('port',(u,y-.026,h),(u,y+.026,h),.074,True,12)
             nav['plantWalks'].append([[.45,a,'ER'],[hand*.86,a,'ER'],
                                       [hand*.86,b,'ER'],[.45,b,'ER']])
 

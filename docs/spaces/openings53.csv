@@ -574,7 +574,7 @@ X1086,Estimated access reservation,D,18.330000000000002,-5.15,Forward fan room r
 X1087,Estimated access reservation,E,21.42,-0.5823000000000003,Forward service return,E087 E053,inferred,,,,No reflected match
 X1106,Moving assembly,E,139.55,-7.2446,Engine inspection landing,E013 E063,model · comparative E plate · fit inferred,1235,LowerLeaf,,No reflected match
 X1151,Moving assembly,E,142.58,-7.2446,Cooks’ quarters,E013 E064,model · comparative E plate · fit inferred,1236,LowerLeaf,,No reflected match
-X1152,Moving assembly,E,142.52,7.64,Third-class cabin forward of turbine store,E019 E064,model · comparative E plate · fit inferred,1238,LowerLeaf,,No reflected match
+X1152,Moving assembly,E,143.16,7.64,Third-class cabin forward of turbine store,E019 E064,model · comparative E plate · fit inferred,1238,LowerLeaf,,No reflected match
 X1160,Moving assembly,E,118.72,6.18,Service pantry,E017 E060,model · comparative E plate · fit inferred,1234,LowerLeaf,,No reflected match
 X1177,Moving assembly,B,56.67,-8.06,Forward Grand · forward lobby pair,B011 B014,model · 14b opening · fit inferred,1264 1265,GrandLobby GrandLobby,X1178,Matching families
 X1178,Moving assembly,B,56.67,8.06,Forward Grand · forward lobby pair,B011 B015,model · 14b opening · fit inferred,1268 1269,GrandLobby GrandLobby,X1177,Matching families
@@ -803,7 +803,7 @@ X1488,Moving assembly,D,123.05,10.62,Glass pantry,D078 D076,model · comparative
 X1493,Moving assembly,D,149.5,6.52,Hospital attendants,D080 D042,model · comparative service fit inferred,402,ServiceLeaf,,No reflected match
 X1494,Moving assembly,D,148.24,8.16,Hospital side ward,D080 D081,model · comparative service fit inferred,404,ServiceLeaf,,No reflected match
 X1501,Moving assembly,E,145.45,-7.2446,Crew wash and sanitary room,E013 E064,model · comparative E plate · fit inferred,1237,LowerLeaf,,No reflected match
-X1502,Moving assembly,E,145.47,7.64,Third-class cabin beside turbine store,E019 E064,model · comparative E plate · fit inferred,1239,LowerLeaf,,No reflected match
+X1502,Moving assembly,E,145.8,7.64,Third-class cabin beside turbine store,E019 E064,model · comparative E plate · fit inferred,1239,LowerLeaf,,No reflected match
 X1503,Moving assembly,Hold,40.007198333740234,2.003999948501587,Bunker 5 port,Hold007,model · coal access inferred,1243,BunkerLeaf,,No reflected match
 X1504,Moving assembly,Hold,40.007198333740234,3.5840001106262207,Bunker 5 starboard,Hold007,model · coal access inferred,1244,BunkerLeaf,,No reflected match
 X1505,Moving assembly,Hold,57.38079833984375,2.003999948501587,Bunker 4 port,Hold009,model · coal access inferred,1245,BunkerLeaf,,No reflected match

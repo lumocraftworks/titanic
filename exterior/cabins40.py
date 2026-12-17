@@ -17,10 +17,10 @@ def fit(nav,box,batches,deck):
     # There is no public opening into either end light.
     for hand in (-1,1):
         def bounds(l,r):return sorted((hand*l,hand*r))
-        def part(a,b,l,r,h=0):
+        def part(a,b,l,r,h=0,top=2.57):
             if min(b-a,r-l)<.0001:return
             if not h:nav['obstacles'].append(['B',a,b,*bounds(l,r)])
-            box('shell','chalk',hand*(l+r)/2,(a+b)/2,h,r-l,b-a,2.57-h)
+            box('shell','chalk',hand*(l+r)/2,(a+b)/2,h,r-l,b-a,top-h)
         def wall(axis,t,a,b,*gaps):
             def section(u,v,h=0):
                 if axis=='s':part(t-.042,t+.042,u,v,h)
@@ -56,8 +56,23 @@ def fit(nav,box,batches,deck):
             box('shell','chalk',hand*width/2,(a+b)/2,2.57,width,b-a,.05)
         # The foremost strip lies ahead of the A Deck walking surface.
         box('shell','deck',hand*4.765,18.56,2.62,9.53,.88,.09)
-        across(18.162,0,9.53,(3.71,.99))
-        along(9.488,18.12,25.9)
+        # Study 182. Form reveals behind the existing exterior sashes.
+        # The lower panels keep continuous collision across each sill.
+        def windows(start,end,centres,width,sill,height,side=False):
+            def panel(u,v,low=0,top=2.57):
+                if side:part(u,v,9.446,9.53,low,top)
+                else:part(18.12,18.204,u,v,low,top)
+            for centre in centres:
+                l,r=centre-width/2,centre+width/2
+                panel(start,l)
+                panel(l,r,0,sill)
+                panel(l,r,sill+height)
+                start=r
+            panel(start,end)
+        windows(0,3.215,[1.94],.50,1.19,.90)
+        part(18.12,18.204,3.215,4.205,2.065)
+        windows(4.205,9.53,[5.18,8.01],.50,1.19,.90)
+        windows(18.12,25.9,[20.42,22.43,24.46],.54,1.16,.94,True)
         along(13.398,25.9,END)
         if hand==1:
             along(0,18.12,21.88)
@@ -132,11 +147,11 @@ def fit(nav,box,batches,deck):
         mirror.box('deck',0,0,1.14,.61,.043,.79,True)
         mirror.box('glass',0,.027,1.19,.53,.018,.68,True)
         mirror.box('deck',0,.064,1.12,.69,.158,.047,True)
-        # The same opaque study glazing on the inside of each partition.
+        # Keep the inner frame clear behind each single outer pane.
         from joinery import frame
         def inner(x,s,axis,w,h):
-            d=Parts(batches,'InnerLight','bridge',(hand*x,s,deck(x,s,'B')+1.16),axis)
-            frame(d,w,h,glazed=s!=26.08)
+            d=Parts(batches,'InnerLight','bridge',(hand*x,s,deck(x,s,'B')+(1.19 if s==18.204 else 1.16)),axis)
+            frame(d,w,h,glazed=False)
             d.box('deck',0,.094,-.037,w+.08,.16,.044,True)
         for x in (1.94,5.18,8.01):inner(x,18.204,(-1,0),.5,.9)
         for s in (20.42,22.43,24.46):inner(9.446,s,(0,-hand),.54,.94)

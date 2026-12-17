@@ -27,9 +27,14 @@ def build(q,nav,batches):
     def direct(name,x,s,bore,stroke,steam):
         d=item(name,x,s,.82,.82,bore=bore,stroke=stroke,steam=steam)
         d.box('port',0,0,0,.8,.8,.13,True)
-        if name=='MainFeed':
+        if name in ('MainFeed','Hotwell'):
             from feed177 import engine
-            engine(d,-1 if x>0 else 1,inventory[-1][5])
+            inward=-1 if x>0 else 1
+            engine(d,inward,inventory[-1][5],hotwell=name=='Hotwell')
+            if name=='Hotwell':
+                from hotwell185 import connections
+                connections(d,-inward)
+                return
         else:
             barrel=stroke*IN+.14
             drum(d,0,0,.13,barrel,bore*IN/2+.035)

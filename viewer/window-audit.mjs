@@ -119,6 +119,19 @@ for(const r of rows){
  r.probes=visible
  assert.equal(visible,4,group+' '+s)
 }
+// Study 182. Probe both wall faces along the normals of the forward
+// and stair-side panes. The wall and glass live in the permanent shell.
+for(const r of rows.filter(r=>/^shell[.](B[.]Front|StairLight)[.]pane$/.test(r.group))){
+ const side=r.group.includes('StairLight')
+ r.probes=0
+ for(const u of [-.24,.24])for(const v of [-.2,.2]){
+   const ray=side
+     ?new Raycaster(new Vector3(r.x-.18*Math.sign(r.x),r.z+v*r.h,r.s+u*r.w),new Vector3(Math.sign(r.x),0,0),0,.32)
+     :new Raycaster(new Vector3(r.x+u*r.w,r.z+v*r.h,r.s+.18),new Vector3(0,0,-1),0,.32)
+   assert(!ray.intersectObject(wall).length,[r.group,r.s,u,v])
+   r.probes++
+ }
+}
 for(const r of rows.filter(r=>/\.(DiningLights|ShelterLights)\.glass$/.test(r.group))){
  const hits=rows.filter(o=>o.status==='surface'&&o.x*r.x>0&&near(o.s,r.s)&&near(o.z,r.z))
  assert.equal(hits.length,1,r.group+' '+r.s)
@@ -231,7 +244,8 @@ const families=[
  [/Glazed55|Screen55|Gallery55/,'sprint55','operable public screen'],
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
  [/Gym/,'sprint31','gymnasium'],
- [/InnerLight|StairLight|^shell[.]pane$/,'sprint40','B interior light'],
+ [/^shell[.](B[.]Front|StairLight)[.]pane$/,'sprint182','forward B fixed lights'],
+ [/InnerLight|^shell[.]pane$/,'sprint40','B interior light'],
  [/GrandLobby/,'sprint101','forward boarding pair'],
  [/GrandEntry/,'sprint35','paired entrance · light face'],
  [/GrandEntrance/,'sprint18','entrance or gym'],
@@ -251,9 +265,9 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
    Math.hypot(d.s-r.s,d.x-r.x)<.25&&Math.abs(d.z+d.h*.75-r.z)<.42)
  assert.equal(faces.length,d.family==='Gallery55'?2:1,d.family+' '+d.label)
 }
-for(const [name,count] of [['InnerLight.glass',97],['StairLight.glass',6],['pane',2]])
+for(const [name,count] of [['InnerLight.glass',85],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
-assert.equal(tally.component,433)
+assert.equal(tally.component,421)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

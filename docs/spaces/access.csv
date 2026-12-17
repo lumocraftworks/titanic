@@ -1469,7 +1469,7 @@ X1148,open edge,Bridge access · starboard ↔ Officers’ walk and forward boat
 X1149,open edge,Second-class lift and turn ↔ Library forward stair and lift,inferred · circulation study,,C056 C057,1,C,160.505,0.0,
 X1150,open edge,After stair approach ↔ After stair landing,inferred · circulation study,,C064 C065,1,C,182.88,0.0,
 X1151,door,Cooks’ quarters,model · comparative E plate · fit inferred,0.885,E013 E064,1,E,142.58,-7.2446,E
-X1152,door,Third-class cabin forward of turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,142.52,7.64,E
+X1152,door,Third-class cabin forward of turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,143.16,7.64,E
 X1153,open edge,Class division lobby · port ↔ Library forward stair and lift,inferred · circulation study,,C054 C057,1,C,160.505,-5.955,
 X1154,open edge,Class division lobby · starboard ↔ Library forward stair and lift,inferred · circulation study,,C055 C057,1,C,160.505,5.955,
 X1155,open edge,Officers’ walk and forward boats · port ↔ Forward first-class promenade · port,inferred · circulation study,,Boat010 Boat035,1,Boat,48,-10.447,
@@ -1824,7 +1824,7 @@ X1498,open edge,Stores passage aft,model · comparative service fit inferred,0.9
 X1499,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F011 F079,1,F,23.57,-3.73,f
 X1500,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F012 F079,1,F,23.57,3.73,f
 X1501,door,Crew wash and sanitary room,model · comparative E plate · fit inferred,0.885,E013 E064,1,E,145.45,-7.2446,E
-X1502,door,Third-class cabin beside turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,145.47,7.64,E
+X1502,door,Third-class cabin beside turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,145.8,7.64,E
 X1503,door,Bunker 5 port,model · coal access inferred,0.94,Hold007,1,Hold,40.0072,2.004,ER
 X1504,door,Bunker 5 starboard,model · coal access inferred,0.94,Hold007,1,Hold,40.0072,3.584,ER
 X1505,door,Bunker 4 port,model · coal access inferred,0.94,Hold009,1,Hold,57.3808,2.004,ER

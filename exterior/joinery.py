@@ -10,7 +10,15 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True):
     border=[(-r,0),(-r,shoulder)]
     if arch:border.extend([(-r*cos(i*pi/12),shoulder+r*sin(i*pi/12)) for i in range(1,12)])
     border.extend([(r,shoulder),(r,0)])
-    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft','Officers') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft','Officers','B.Front','StairLight') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    if d.name in ('B.Front','StairLight'):
+        # Study 182. Bridge the gap from the outer glass to the lining,
+        # allowing a rebate for the rigid sash over a cambered sill.
+        for sign in (-1,1):
+            d.box('deck',sign*(r-.011),-.031,-.018,.043,.116,h+.036)
+        d.box('deck',0,-.031,-.017,w,.116,.050)
+        d.box('deck',0,-.031,h-.033,w,.116,.050)
+        d.box('deck',0,-.11,-.017,w+.036,.064,.031)
     for a,b in zip(border,border[1:]):
         d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
     d.box('chalk',0,.055,-.049,w+.12,.151,.066,True)

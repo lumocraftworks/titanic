@@ -300,8 +300,8 @@ R36-298,E,E,Service pantry,117.5,119.88,2.52,6.18,118.72,6.18,0.885,7.72,inferre
 R36-299,E,E,Engine inspection landing,138.58,140.84,-7.2446,-3.1,139.55,-7.2446,0.885,6.654,inferred
 R36-300,E,E,Cooks’ quarters,141.24,144.19,-7.2446,-3.32,142.58,-7.2446,0.885,6.6535,inferred
 R36-301,E,E,Crew wash and sanitary room,144.19,146.76,-7.2446,-3.32,145.45,-7.2446,0.885,6.6503,inferred
-R36-302,E,E,Third-class cabin forward of turbine store,141.24,144.19,3.32,7.64,142.52,7.64,0.885,6.2581,inferred
-R36-303,E,E,Third-class cabin beside turbine store,144.19,146.76,3.32,7.64,145.47,7.64,0.885,6.2549,inferred
+R36-302,E,E,Third-class cabin forward of turbine store,141.24,143.76,3.32,7.64,143.16,7.64,0.885,6.2581,inferred
+R36-303,E,E,Third-class cabin beside turbine store,143.76,146.76,3.32,7.64,145.8,7.64,0.885,6.2549,inferred
 R36-304,E,E,Service store beside turbine casing,146.84,149.35,-4.4846,1.56,147.98,-4.4846,0.885,9.3973,inferred
 R36-305,E,E,Forward service return,16.1,19.4,-4.4846,-2.7,18.1,-4.4846,0.885,7.277,inferred
 R36-306,E,E,Linen by first casing,30,33.8,-4.4846,-2.1,32.0,-4.4846,0.885,8.4059,inferred

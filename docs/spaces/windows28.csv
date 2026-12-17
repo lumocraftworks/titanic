@@ -259,18 +259,12 @@ E,starboard,18.050,12.241,-7.193,0.323,0.323,0.380,shell.Lights.glass,surface,5,
 D,starboard,18.050,12.969,-4.713,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
 B,port,18.085,-3.710,1.006,0.274,0.274,,shell.B.FrontDoor.pane,component,,skin,elevation treatment
 B,starboard,18.085,3.710,1.006,0.274,0.274,,shell.B.FrontDoor.pane,component,,skin,elevation treatment
-B,port,18.099,-8.010,1.051,0.500,0.900,,shell.B.Front.glass,component,,skin,elevation treatment
-B,port,18.099,-5.180,1.065,0.500,0.900,,shell.B.Front.glass,component,,skin,elevation treatment
-B,port,18.099,-1.940,1.074,0.500,0.900,,shell.B.Front.glass,component,,skin,elevation treatment
-B,starboard,18.099,1.940,1.074,0.500,0.900,,shell.B.Front.glass,component,,skin,elevation treatment
-B,starboard,18.099,5.180,1.065,0.500,0.900,,shell.B.Front.glass,component,,skin,elevation treatment
-B,starboard,18.099,8.010,1.051,0.500,0.900,,shell.B.Front.glass,component,,skin,elevation treatment
-B,port,18.225,-8.010,1.019,0.500,0.900,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,port,18.225,-5.180,1.033,0.500,0.900,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,port,18.225,-1.940,1.042,0.500,0.900,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,18.225,1.940,1.042,0.500,0.900,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,18.225,5.180,1.033,0.500,0.900,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,18.225,8.010,1.019,0.500,0.900,,shell.InnerLight.glass,component,,sprint40,B interior light
+B,port,18.099,-8.010,1.051,0.500,0.900,,shell.B.Front.pane,component,4,sprint182,forward B fixed lights
+B,port,18.099,-5.180,1.065,0.500,0.900,,shell.B.Front.pane,component,4,sprint182,forward B fixed lights
+B,port,18.099,-1.940,1.074,0.500,0.900,,shell.B.Front.pane,component,4,sprint182,forward B fixed lights
+B,starboard,18.099,1.940,1.074,0.500,0.900,,shell.B.Front.pane,component,4,sprint182,forward B fixed lights
+B,starboard,18.099,5.180,1.065,0.500,0.900,,shell.B.Front.pane,component,4,sprint182,forward B fixed lights
+B,starboard,18.099,8.010,1.051,0.500,0.900,,shell.B.Front.pane,component,4,sprint182,forward B fixed lights
 C,port,18.950,-13.262,-1.536,0.335,0.335,0.430,shell.CabinReveal.pane,through,,,
 G,port,18.950,-11.633,-12.516,0.187,0.187,0.220,shell.Lights.glass,surface,5,,
 F,starboard,18.950,12.083,-10.036,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
@@ -290,10 +284,8 @@ E,port,19.850,-12.392,-7.259,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,starboard,19.900,12.177,-10.060,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
 D,starboard,19.900,13.054,-4.770,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
 E,starboard,19.900,12.396,-7.260,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-B,port,20.420,-9.551,0.971,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
-B,port,20.420,-9.425,0.972,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,20.420,9.425,0.972,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,20.420,9.551,0.971,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
+B,port,20.420,-9.551,0.971,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
+B,starboard,20.420,9.551,0.971,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
 C,port,20.800,-13.339,-1.594,0.335,0.335,0.430,shell.CabinReveal.pane,through,,,
 G,port,20.800,-11.843,-12.574,0.187,0.187,0.220,shell.Lights.glass,surface,5,,
 G,starboard,20.800,11.843,-12.574,0.187,0.187,0.220,shell.Lights.glass,surface,5,,
@@ -316,10 +308,8 @@ A,starboard,22.079,5.990,3.790,0.630,1.036,,shell.A.Front.glass,component,,skin,
 A,starboard,22.079,7.580,3.782,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
 T,port,22.140,-13.220,,0.783,0.877,,T.wing,open frame,,,
 T,starboard,22.140,13.220,,0.783,0.877,,T.wing,open frame,,,
-B,port,22.430,-9.551,0.919,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
-B,port,22.430,-9.425,0.920,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,22.430,9.425,0.920,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,22.430,9.551,0.919,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
+B,port,22.430,-9.551,0.919,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
+B,starboard,22.430,9.551,0.919,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
 C,port,22.600,-13.408,-1.650,0.335,0.335,0.430,shell.CabinReveal.pane,through,,,
 C,starboard,22.650,13.410,-1.652,0.335,0.335,0.430,shell.CabinReveal.pane,through,,,
 T,port,23.100,-14.080,,0.783,0.877,,T.wing,open frame,,,
@@ -343,10 +333,8 @@ E,starboard,24.450,12.746,-7.408,0.331,0.332,0.390,shell.Lights.glass,surface,5,
 D,starboard,24.450,13.242,-4.908,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
 C,port,24.450,-13.477,-1.698,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 C,starboard,24.450,13.477,-1.698,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
-B,port,24.460,-9.551,0.866,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
-B,port,24.460,-9.425,0.867,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,24.460,9.425,0.867,0.540,0.940,,shell.InnerLight.glass,component,,sprint40,B interior light
-B,starboard,24.460,9.551,0.866,0.540,0.940,,shell.StairLight.glass,component,,sprint40,B interior light
+B,port,24.460,-9.551,0.866,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
+B,starboard,24.460,9.551,0.866,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
 F,port,25.350,-12.665,-10.241,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 F,starboard,25.350,12.665,-10.241,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 B,port,26.000,-11.860,0.822,0.614,0.996,,shell.pane,component,,sprint40,B interior light

@@ -9,8 +9,10 @@ BAYS=[
  ('Engine inspection landing',-1,138.58,140.84,3.1,7.2446,139.55,1106),
  ('Cooks’ quarters',-1,141.24,144.19,3.32,7.2446,142.58,1151),
  ('Crew wash and sanitary room',-1,144.19,146.76,3.32,7.2446,145.45,0),
- ('Third-class cabin forward of turbine store',1,141.24,144.19,3.32,7.64,142.52,1152),
- ('Third-class cabin beside turbine store',1,144.19,146.76,3.32,7.64,145.47,0),
+ # Study 184. The pair of printed 4s has its own division and two
+ # forward-hinged doors towards the aft ends. Keep the working alley bend.
+ ('Third-class cabin forward of turbine store',1,141.24,143.76,3.32,7.64,143.16,1152),
+ ('Third-class cabin beside turbine store',1,143.76,146.76,3.32,7.64,145.80,0),
  ('Service store beside turbine casing',-1,146.84,149.35,-1.56,4.4846,147.98,1213)]
 WIDTH=.92
 
@@ -33,11 +35,16 @@ def fit(ctx):
         landing=ref==1106
         w.slab(a,b,l,r)
         if not landing:w.side(l,a,b)
-        if a!=144.19:w.end(a,l,r)
+        # Only the forward room builds each shared partition.
+        if not any(t[1]==hand and t[3:6]==(a,l,r) for t in BAYS):
+            w.end(a,l,r)
         w.end(b,l,r)
         lane=(6.85 if hand>0 else 5.78) if r<7 else (8.31 if hand>0 else 8.54)
         start=117 if r<7 and hand>0 else 148.1 if r<7 else 139.52 if hand<0 else 140.08
         path=[(lane,start),(lane,s),(r-1.25,s),(l+.99,s)]
+        if 'cabin' in name:
+            # Turn clear of the aft berth before heading inboard.
+            path[-1:]=[(r-1.25,(a+b)/2),(l+.99,(a+b)/2)]
         if ref==1213:path.append((l+.99,148.65))
         label=w.room(a,b,l,r,name,path)
         w.opening(s,r,True,-1,label,WIDTH)

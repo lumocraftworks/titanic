@@ -131,8 +131,8 @@ try{
       [[head,station]],
       [[-4.48,s],[-4.48,(a+b)/2]],
       [[-4.83,s],[-4.83,144.70],[-4.83,146.25]],
-      [[4.72,s],[4.72,(a+b)/2]],
-      [[4.72,s],[4.72,(a+b)/2]],
+      [[4.72,(a+b)/2],[5.83,(a+b)/2]],
+      [[4.72,(a+b)/2],[5.83,(a+b)/2]],
       [[-2.33,148.65],[-2.33,147.98]]
     ][i]
     const route=[...path,...inspection]
@@ -229,7 +229,7 @@ for(const s of [141.70,143.73]){
    assert(grip,[s,h])
  }
 }
-for(const [a,b] of [[141.24,144.19],[144.19,146.76]]){
+for(const [,,a,b] of nav.casing50.slice(4,6)){
  const mid=(a+b)/2
  const z=floor(3.63,-mid,'E')
  const back=cast('after.CasingMount180.deck',3.30,mid,.9,1,0,0,.23,z)

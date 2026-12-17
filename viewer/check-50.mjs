@@ -16,7 +16,9 @@ for(const [name,h,a,b,l,r,s,ref] of nav.casing50){
  assert.equal(link.points[0][2],h*r)
  assert.equal(link.points[0][1],s)
  assert(reaches(x,-y,k),name+' disconnected from working passage')
- assert(reaches(h*(l+.99),s,k),name+' inner floor missing from graph')
+ // Study 184. In the two four-berth rooms the walk turns between the stacks.
+ const aisle=name.startsWith('Third-class cabin')?(a+b)/2:s
+ assert(reaches(h*(l+.99),aisle,k),name+' inner floor missing from graph')
 }
 for(const station of [121,123,125,129,136,139.55,143,145])assert(!clear(0,-station,'E'))
 assert(clear(-3.14,-139.55,'E'),'Guarded ladder opening')
