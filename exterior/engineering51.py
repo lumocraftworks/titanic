@@ -112,6 +112,33 @@ def refrigeration(q,nav,batches):
     nav['plantWalks'].append([[-7.33,122.57,'ER'],[lane,122.57,'ER'],[lane,K+.59,'ER']])
     nav['plantWalks'].append([[.45,121,'ER'],[-2.57,121,'ER'],[-2.57,122.57,'ER'],[-8,122.57,'ER']])
 
+def tunnel_seal(batches,point,t,radius,keel):
+    # Study 161. Inferred packing covers on the two faces of the
+    # watertight partition. Follow the actual run, including its slope.
+    d=Parts(batches,'Seal161',zone(t),(0,0,keel))
+    for side in (-1,1):
+        def at(offset,x=0,z=0):
+            u,y,h=point(t+side*offset)
+            return u+x,y,h+z
+        for start,end,outer,mat in [(.05,.098,.503,'iron'),(.098,.177,.421,'port'),
+                                    (.177,.208,.445,'iron'),(.208,.226,.373,'buff')]:
+            n=32
+            rows=[[at(depth,r*cos(tau*i/n),r*sin(tau*i/n)) for i in range(n)]
+                  for depth,r in [(start,outer),(end,outer),(end,radius-.003),(start,radius-.003)]]
+            faces=[]
+            for j in range(4):
+                for i in range(n):
+                    a,b=j*n,((j+1)%4)*n
+                    k=(i+1)%n
+                    face=(a+i,a+k,b+k,b+i)
+                    faces.append(face if side==1 else face[::-1])
+            d.add(mat,sum(rows,[]),faces,True)
+        for i in range(12):
+            a=tau*(i+.5)/12
+            x,z=.464*cos(a),.464*sin(a)
+            d.rod('port',at(.098,x,z),at(.110,x,z),.031,True,12)
+            d.rod('iron',at(.110,x,z),at(.142,x,z),.026,True,6)
+
 def shafts(q,nav,batches):
     M=q.plant['limits'][2]
     base=q.levels['ER']-q.keel
@@ -126,6 +153,9 @@ def shafts(q,nav,batches):
             return (X+(target-X)*f,-t,H+(rise-H)*f)
         radius=LINE_RADIUS if wing else .343
         nav['runs51'].append([point(M),point(end),radius])
+        for letter,_,t,_ in nav['plantGates'][-2:]:
+            if letter=='N' or not wing:
+                tunnel_seal(batches,point,t,radius,q.keel)
         d=Parts(batches,'ShaftRun','after',(0,0,q.keel))
         if wing:
             # End the line study inside the existing last exposed coupling.

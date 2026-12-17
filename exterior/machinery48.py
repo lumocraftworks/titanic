@@ -145,6 +145,9 @@ def build(q,nav,batches):
     # Sample both estimated escape sites, without adding a transfer.
     paths.append([[-4.5,178.3,'ER'],[-3,178.3,'ER'],[-3,184,'ER'],
                   [-1.4,184,'ER'],[-1.4,193.5,'ER']])
+    # Study 161. Return along the port side of the centre shaft to
+    # inspect the sealed N penetration. No connection through N.
+    paths.append([[-3,178.3,'ER'],[-1.4,178.3,'ER'],[-1.4,184,'ER']])
     paths.append([[Olane,184,'ER'],[3,184,'ER']])
     block(M,201,-.52,.52)
     for hand in (-1,1):

@@ -31,7 +31,7 @@ class Wing:
         forward=self.k=='f' and self.head==2.21 and b<=22.12
         bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
-        graded=bank_e or cold
+        graded=bank_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
             # breaks, so extra longitudinal cuts add only internal faces.
@@ -101,7 +101,10 @@ class Wing:
         """Direct openings along a common passage wall."""
         self.slab(a,b,l,r)
         self.side(r,a,b)
-        self.end(a,l,r)
+        if self.k=='m' and a==109.74:
+            # Share the saloon's 96 mm end wall. Extend it to the service lining.
+            self.wall(a-.048,a+.048,self.q.passage['saloon']['wall'],r)
+        else:self.end(a,l,r)
         for i in range(count):
             u=a+(b-a)*i/count
             v=a+(b-a)*(i+1)/count
@@ -198,7 +201,9 @@ def build(q,nav,box,batches,deck,face):
         w.branches(164.11 if hand<0 else 160.04,175.78,4.33,11.82,2 if hand<0 else 3,3 if hand<0 else 2,'Second-class room',fore+[(3.58,163.32)],3.58)
         w.branches(178.01,187.98,4.33,9.73,2,2,'Second-class room',aft+[(3.58,181.42)],3.58)
         w.side(4.33,187.98,188.06)
-        w.row(188.06,193.94,4.33,8.32,2,'Sanitary compartment',aft+[(3.58,181.42)],3.58)
+        w.row(188.06,193.94,4.33,8.32,2,'Aft outboard accommodation',aft+[(3.58,181.42)],3.58)
+        from after159 import fit as aft_fit
+        aft_fit(w)
         w.slab(158.43,160.04,4.33,7.5)
         w.end(158.43,2.9,6.08);w.end(160.04,4.33,7.5);w.side(7.5,158.43,160.04)
         w.slab(141.24,158.43,6.08,7.5)
@@ -306,10 +311,25 @@ def service(ctx):
         start=[(6.91,109.12),(4.32,109.12)]
         w.path(start+[(4.32,119.3)])
         if hand==1:
-            w.row(a,115.04,5.24,13.32,1,'Third-class galley',start,4.32)
-            w.row(115.12,b,5.24,13.32,2,'Bakery and preparation',start,4.32)
+            # The F sheet shows two independent door strokes on the
+            # galley side of the passage, not a door through the saloon wall.
+            front,back=110.92,114.02
+            w.slab(a,115.04,5.24,13.32)
+            w.side(13.32,a,115.04)
+            w.wall(a-.048,a+.048,w.q.passage['saloon']['wall'],13.32)
+            w.end(115.04,5.24,13.32)
+            for u,v in [(a,front-.43),(front+.43,back-.43),(back+.43,115.04)]:
+                w.side(5.24,u,v)
+            label=w.room(a,115.04,5.24,13.32,'Third-class galley',start+[(4.32,front),(6.39,front)])
+            w.opening(front,5.24,True,1,label)
+            w.path(start+[(4.32,back),(6.39,back)])
+            w.opening(back,5.24,True,1,label+' · aft entrance')
+            leaves[-1]['secondary']=True
+            w.row(115.12,b,5.24,13.32,2,'Aft food service',start,4.32)
+            from galley158 import fit
+            fit(w)
         else:
-            w.row(a,113.21,5.24,13.32,1,'Third-class pantry',start,4.32)
+            w.row(a,113.21,5.24,13.32,1,'Pantry service bay',start,4.32)
             w.row(113.29,b,5.24,13.32,2,'Third-class stewards',start,4.32)
 
 def forward(ctx):

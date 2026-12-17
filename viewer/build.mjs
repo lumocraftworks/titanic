@@ -31,7 +31,7 @@ if(staticSite)checkRegions(decks,measurements)
 const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 const rooms=atlas.spaces.filter(r=>r.kind!=='V').map(({id,deck,name,box})=>[id,deck,name,...box])
 const nav=JSON.parse(read('dist/form/routes.json'))
-const moving=nav.leaves.filter(d=>d.family==='LowerLeaf'&&!d.label.endsWith('Service division')&&d.label!=='G Deck · Baggage service')
+const moving=nav.leaves.filter(d=>d.family==='LowerLeaf'&&!d.secondary&&!d.label.endsWith('Service division')&&d.label!=='G Deck · Baggage service')
 atlas.fitted=nav.lowerRooms.map(([k,a,b,l,r,label],i)=>{
  const door=moving[i]
  if(door.level!==k||door.label!==label)throw Error('Stale room schedule at '+i)

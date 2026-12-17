@@ -428,8 +428,7 @@ X1072,1,E,149.3908,0.8476999999999997,review,Turbine access and sanitary rooms,E
 X1073,1,E,172.05,-2.95,door,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1074,1,E,209.32,0,door,After lavatories,E085 E084,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1075,1,F,45.172799999999995,5.48,door,Bath service strip,F023 F024,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X1077,1,F,109.74,4.6899999999999995,door,Galley and bakery approach,F051 F046,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X1078,1,F,109.74,10,door,Third-class galley,F052 F046,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
+X1078,1,F,109.74,10,review,Galley · closed face beside X1077,F052 F046,no direct galley opening shown · check pantry division,,Confirm opening on plan
 X1085,1,Orlop,14.404,-4,door,Baggage hold,Orlop004 Orlop005,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1086,1,D,18.330000000000002,-5.15,door,Forward fan room return,D065 D007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1087,1,E,21.42,-0.5823000000000003,door,Forward service return,E087 E053,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf

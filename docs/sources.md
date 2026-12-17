@@ -329,3 +329,7 @@ The [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) 
 ## Studies 154–157
 
 Use the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) for [crew compartment geometry](sprint154.md) and [waiter accommodation](sprint155.md). Compare the [1911 evaporator description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) with the [1907 Quiggin installation](https://shipphotos.net/militaryPhotos/engineering/mauretania/lusitania.pdf#page=38) for [feed regulation](sprint156.md). The [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) supplies the comparative [store door centres](sprint157.md).
+
+## Studies 158–161
+
+The [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [inquiry accommodation report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) inform the [galley entries](sprint158.md) and [aft accommodation](sprint159.md). See [figure 65](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/64-MainFeedFiltersOfTheTitanic-500.jpg) for the corrected [horizontal feed filters](sprint160.md). Compare the [inquiry opening counts](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) and [machinery description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) for the [port tunnel and shaft seals](sprint161.md).

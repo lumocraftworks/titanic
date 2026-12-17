@@ -82149,17 +82149,18 @@
   },
   {
    "id": "X1077",
-   "kind": "door",
+   "kind": "threshold",
    "name": "Galley and bakery approach",
    "points": [
     [
      "F",
      109.74,
-     4.6899999999999995
+     4.32,
+     "m"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · saloon to galley passage · historical width uncertain",
+   "width": 1.16,
    "spaces": [
     "F051",
     "F046"
@@ -82168,8 +82169,8 @@
   },
   {
    "id": "X1078",
-   "kind": "door",
-   "name": "Third-class galley",
+   "kind": "review",
+   "name": "Galley · closed face beside X1077",
    "points": [
     [
      "F",
@@ -82177,7 +82178,7 @@
      10.0
     ]
    ],
-   "grade": "inferred",
+   "grade": "no direct galley opening shown · check pantry division",
    "width": null,
    "spaces": [
     "F052",

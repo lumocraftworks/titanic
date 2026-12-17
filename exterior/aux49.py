@@ -45,14 +45,9 @@ def build(q,nav,batches):
             direct('MainFeed',hand*1.84,s,14,28,19)
         for s in [135.16,136.17]:
             direct('Hotwell',hand*1.84,s,14,24,14)
-        # The existing four cylindrical fittings at K become the filter bodies.
+        from filters160 import filter_set
         for u in [3.47,4.51]:
-            d=item('FeedFilter',hand*u,K+.69,.94,.94)
-            for j in range(12):
-                angle=j*tau/12
-                x,y=.443*cos(angle),.443*sin(angle)
-                d.rod('iron',(x,y,2.39),(x,y,2.45),.022,True,6)
-            d.pipe('buff',[(0,0,2.36),(0,0,2.7),(-hand*.52,0,2.7)],.079,True)
+            filter_set(item('FeedFilter',hand*u,K+.69,.94,.94))
         for s,name in [(L-.92,'ControlTank'),(L+.94,'FeedTank')]:
             d=item(name,hand*7.28,s,2.64,1.25)
             d.box('iron',0,0,0,2.6,1.21,1.86,True)

@@ -228,6 +228,13 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold018')components.push('S156 · automatic feed regulators · layout by supplier comparison')
    if(['G048','G052','G055','G057'].includes(id)||[221,222,233,235].includes(lowerNumber))
       flags.push('S157 · fitted entrance adjusted to G plate · exact door centre uncertain')
+   if(lowerNumber===169)components.push('S158 · paired galley entries · comparative range and work bench')
+   if([166,167,168,170,171].includes(lowerNumber))flags.push('S158 · pantry and bakery divisions unresolved')
+   if(['F046','F051','F052'].includes(id))flags.push('S158 · via X1077 · X1078 faces closed wall')
+   if([29,30,71,72].includes(lowerNumber))components.push('S159 · fore-and-aft tier trial · occupant class and basin unknown')
+   if(id==='F068')flags.push('S159 · inboard sanitary accommodation overlaps current approach')
+   if(id==='Hold017')components.push('S160 · four horizontal filters · installed orientation inferred')
+   if(['Hold019','Hold020','Hold021'].includes(id))components.push('S161 · shaft packing covers inferred · X325 blocked')
    const lining150=/^R36-1(29|3[0-9]|40)$/.test(id)
    if(lining150)flags.push('S150 · stepped lining inferred · tandem divisions, beds and basins unresolved')
    if(['R36-085','R36-086','R36-087','R36-128'].includes(id))flags.push('S150 · enclosure probes only')
@@ -250,7 +257,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      (components.length||lining150)?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,...['S150','S151','S152','S153','S154','S155','S156','S157'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
+   const evidence=[prior,...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',

@@ -402,8 +402,8 @@ import public55
 public55.fit(q,routes,batches,deck_z)
 import suite102, standard103, third104, suite107, plant109
 for study in (suite102,standard103,third104,suite107,plant109):study.build(q,routes,batches,deck_z)
-# Retain the published assembly numbers when adding machinery doors.
-routes['leaves']=sorted(doors29.leaves,key=lambda d:2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
+# Retain the published assembly numbers when adding machinery and secondary doors.
+routes['leaves']=sorted(doors29.leaves,key=lambda d:3 if d.get('secondary') else 2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),

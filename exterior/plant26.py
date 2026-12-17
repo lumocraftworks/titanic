@@ -152,11 +152,6 @@ def install(q,nav,batches):
             shaft(e,X-hand*2.336,(u+v)/2,11.46,v-u-2.41,.428,'port')
         for h in [3.91,4.89]:
             e.rod('buff',(X+hand*2.57,-first,h),(X+hand*2.57,-last,h),.136,True)
-        for i in range(2):
-            x=hand*(3.47+i*1.04)
-            t.rod('port',(x,-K-.69,bottom),(x,-K-.69,bottom+2.37),.424,True,16)
-            for h in [bottom,bottom+2.27]:
-                t.rod('buff',(x,-K-.69,h),(x,-K-.69,h+.126),.468,True,16)
     # Mid-level working gallery with a single provisional stair.
     x,a,b,w=cfg['stair']
     end=last+.5

@@ -605,6 +605,17 @@ for old,current in [(1175,858),(1176,859)]:
     assert set(candidate['spaces'])==set(links[current-1]['spaces'])
     candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
+# Study 158. The saloon opens into the service passage. The two doors
+# into the galley are on its side wall, not across this shared bulkhead.
+for n,space in [(1077,'F051'),(1078,'F052')]:
+    gate=links[n-1]
+    assert set(gate['spaces'])=={space,'F046'} and gate['points'][0][:2]==['F',109.74]
+    if n==1077:
+        gate.update(points=[['F',109.74,4.32,'m']],width=1.16,kind='threshold',
+                    grade='model · saloon to galley passage · historical width uncertain')
+    else:
+        gate.update(kind='review',name='Galley · closed face beside X1077',
+                    grade='no direct galley opening shown · check pantry division')
 # Studies 145, 149 and 153. One fitted threshold represents a group within
 # the same two reservations. The other leaves remain in rooms36.
 def representative_door(gate,room,port=False,stores=False):
