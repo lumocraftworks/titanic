@@ -317,11 +317,8 @@ X845,1,E,150.1954,-7.0754,door,Aft service compartment,E039 E015,inferred,Estima
 X853,1,E,123.17,8.98,door,Second-class engine-side cabins,E048 E018,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X856,1,E,147.47000000000003,8.98,door,Second-class turbine-side cabins,E051 E020,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X865,1,E,190.82,2.95,door,Third-class after cabins · starboard,E075 E078,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X869,1,E,206.515,-3.72,door,Third-class stern accommodation · port,E082 E084,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X870,1,E,204.14,3.72,door,Third-class stern accommodation · starboard,E083 E084,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X872,1,F,-1.1416,-4.95,door,Forward third-class cabins · port,F005 F003,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X875,1,F,14.405,5.29,door,Third-class open and closed berths · starboard,F010 F008,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X878,1,F,76.32140000000001,-3.38,door,Dining forward service and fans · port,F039 F041,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X879,1,F,76.32140000000001,3.38,door,Dining forward service and fans · starboard,F040 F041,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X880,1,F,86.88,-3.38,door,Third-class forward dining saloon · port,F042 F044,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X881,1,F,86.88,3.38,door,Third-class forward dining saloon · starboard,F043 F044,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
@@ -440,7 +437,6 @@ X1094,1,E,34.71,6.18,open edge,"Starboard passenger alley 15.7 ↔ Forward servi
 X1107,1,E,133.0454,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1108,1,A,134.1,0,open edge,After Grand Staircase ↔ After entrance return,A058 A061,inferred · circulation study,,Confirm shared edge on plan
 X1109,1,F,-1.1416,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F003 F015,inferred · circulation study,,Confirm shared edge on plan
-X1110,1,F,-1.1416,3.65,open edge,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,F004 F015,inferred · circulation study,,Confirm shared edge on plan
 X1111,1,E,107.95,-4.4846,review,Working passage · duplicate approach to X1531,E011 E058,superseded midpoint · no separate opening established,,Duplicate approach · compare X1531 before assigning a passage
 X1112,1,E,107.95,6.18,open edge,Starboard passenger alley 55.9 ↔ Third uptake and service,E017 E058,inferred · circulation study,,Confirm shared edge on plan
 X1113,1,E,94.5,6.18,open edge,Starboard passenger alley 55.9 ↔ Dining stair landing,E017 E057,inferred · circulation study,,Confirm shared edge on plan
@@ -457,7 +453,6 @@ X1123,1,E,122.5,0.8476999999999997,review,Reciprocating engine access ↔ Recipr
 X1124,1,E,123.84,0.8476999999999997,review,Reciprocating engine access ↔ Reciprocating engine access,E061 E062,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1125,1,E,146.8,0.8476999999999997,review,Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms,E064 E065,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1127,1,E,149.3908,0.8476999999999997,review,Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms,E066 E067,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1128,1,E,161.95,0.8476999999999997,open edge,"Turbine access and sanitary rooms ↔ After cross passage, lift and class division",E067 E068,inferred · circulation study,,Confirm shared edge on plan
 X1132,1,D,180.515,-5.1499999999999995,open edge,Longitudinal alley · port ↔ After second-class staircase and landing,D049 D053,inferred · circulation study,,Confirm shared edge on plan
 X1133,1,D,180.515,5.1499999999999995,open edge,Longitudinal alley · starboard ↔ After second-class staircase and landing,D050 D053,inferred · circulation study,,Confirm shared edge on plan
 X1134,1,Boat,24,-8.265,open edge,Bridge wing · port ↔ Bridge access · port,Boat004 Boat008,inferred · circulation study,,Confirm shared edge on plan

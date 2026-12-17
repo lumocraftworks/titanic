@@ -1,0 +1,192 @@
+id,point,deck,type,spaces,name,basis,finding
+X121,4,E,hatch,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,No. 1,mouth modeled · lower reach inferred,Vertical cargo opening
+X121,5,F,hatch,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,No. 1,mouth modeled · lower reach inferred,Vertical cargo opening
+X122,3,E,hatch,C011 D006 E006 F015 G005 Orlop003,No. 2,mouth modeled · lower reach inferred,Vertical cargo opening
+X122,4,F,hatch,C011 D006 E006 F015 G005 Orlop003,No. 2,mouth modeled · lower reach inferred,Vertical cargo opening
+X123,3,E,hatch,C011 D006 E008 E009 F015 G008 Orlop005,No. 3,mouth modeled · lower reach inferred,Vertical cargo opening
+X123,4,F,hatch,C011 D006 E008 E009 F015 G008 Orlop005,No. 3,mouth modeled · lower reach inferred,Vertical cargo opening
+X124,4,E,hatch,B045 C059 D051 E069 F061 G055 Orlop022,No. 4,mouth modeled · lower reach inferred,Vertical cargo opening
+X124,5,F,hatch,B045 C059 D051 E069 F061 G055 Orlop022,No. 4,mouth modeled · lower reach inferred,Vertical cargo opening
+X125,4,E,hatch,B046 C061 D052 E073 F062 G057 Orlop024,No. 4,mouth modeled · lower reach inferred,Vertical cargo opening
+X125,5,F,hatch,B046 C061 D052 E073 F062 G057 Orlop024,No. 4,mouth modeled · lower reach inferred,Vertical cargo opening
+X126,3,E,hatch,C068 D054 E078 F068 G062 Orlop025,No. 5,mouth modeled · lower reach inferred,Vertical cargo opening
+X126,4,F,hatch,C068 D054 E078 F068 G062 Orlop025,No. 5,mouth modeled · lower reach inferred,Vertical cargo opening
+X127,3,E,hatch,C068 D054 E078 F073 G067 Orlop026,No. 6,mouth modeled · lower reach inferred,Vertical cargo opening
+X127,4,F,hatch,C068 D054 E078 F073 G067 Orlop026,No. 6,mouth modeled · lower reach inferred,Vertical cargo opening
+X130,1,E,lift,E054 D013,First class,inferred,Stationary lift
+X134,1,E,lift,E054 D013,First class,inferred,Stationary lift
+X138,1,E,lift,E054 D013,First class,inferred,Stationary lift
+X142,1,F,lift,F063 E067,Second class · no A stop,inferred,Stationary lift
+X142,2,E,lift,F063 E067,Second class · no A stop,inferred,Stationary lift
+X143,1,E,lift,E067 D047,Second class · no A stop,inferred,Stationary lift
+X147,1,F,bulkhead,F009,C bulkhead,count documented · position inferred,Reconcile bulkhead and door position
+X156,1,F,bulkhead,F030 F039,G bulkhead,count documented · position inferred,Reconcile bulkhead and door position
+X158,1,F,bulkhead,F042,H bulkhead,count documented · position inferred,Reconcile bulkhead and door position
+X159,1,F,bulkhead,F043,H bulkhead,count documented · position inferred,Reconcile bulkhead and door position
+X170,1,F,bulkhead,F057 F061,M bulkhead,count documented · position inferred,Reconcile bulkhead and door position
+X175,1,F,bulkhead,F061 F066,N bulkhead,count documented · position inferred,Reconcile bulkhead and door position
+X183,1,E,proposed,E063 D029,Emergency engine access,inferred,Unconfirmed link
+X191,2,F,proposed,E011 F048 F049,Galley service,inferred,Unconfirmed link
+X192,2,F,proposed,E011 F020 F021,Linen service,inferred,Unconfirmed link
+X197,2,F,proposed,E015 F056 F057,Turbine access,inferred,Unconfirmed link
+X198,1,F,proposed,F056 F057 G043,Turbine access,inferred,Unconfirmed link
+X204,2,F,proposed,E086 F074,Steering access,inferred,Unconfirmed link
+X205,1,F,proposed,F074 G068,Steering access,inferred,Unconfirmed link
+X208,2,F,proposed,E001 F001,Forepeak access,inferred,Unconfirmed link
+X209,1,F,proposed,F001 G001,Forepeak access,inferred,Unconfirmed link
+X213,1,E,proposed,E053 F011,Stokehold access D,inferred,Unconfirmed link
+X213,2,F,proposed,E053 F011,Stokehold access D,inferred,Unconfirmed link
+X214,1,F,proposed,F011 G017,Stokehold access D,inferred,Unconfirmed link
+X217,1,E,proposed,E053 F021 F022,Stokehold access E,inferred,Unconfirmed link
+X217,2,F,proposed,E053 F021 F022,Stokehold access E,inferred,Unconfirmed link
+X218,1,F,proposed,F021 F022 G020,Stokehold access E,inferred,Unconfirmed link
+X221,1,E,proposed,E056 F030 F031,Stokehold access F,inferred,Unconfirmed link
+X221,2,F,proposed,E056 F030 F031,Stokehold access F,inferred,Unconfirmed link
+X222,1,F,proposed,F030 F031 G027,Stokehold access F,inferred,Unconfirmed link
+X225,1,E,proposed,E056 F039,Stokehold access G,inferred,Unconfirmed link
+X225,2,F,proposed,E056 F039,Stokehold access G,inferred,Unconfirmed link
+X226,1,F,proposed,F039 G030,Stokehold access G,inferred,Unconfirmed link
+X229,1,E,proposed,E057 F045,Stokehold access H,inferred,Unconfirmed link
+X229,2,F,proposed,E057 F045,Stokehold access H,inferred,Unconfirmed link
+X230,1,F,proposed,F045 G033,Stokehold access H,inferred,Unconfirmed link
+X233,1,E,proposed,E058 F049,Stokehold access J,inferred,Unconfirmed link
+X286,1,F,proposed,F003 G004,Forward accommodation,inferred,Unconfirmed link
+X290,1,E,proposed,E053 F012,Forward accommodation stair,inferred,Unconfirmed link
+X321,1,F,proposed,F044 E011,Forward dining local ladder,inferred,Unconfirmed link
+X322,1,F,proposed,F047 E011,After dining local ladder,inferred,Unconfirmed link
+X724,1,F,inspection,F025 F075,Basin steps · inspection only,model · fit inferred,Inspection point only
+X725,1,F,inspection,F025 F028,Basin steps · inspection only,model · fit inferred,Inspection point only
+X824,1,E,door,E006 E005,Firemen’s stair and hatch trunk,inferred,Check leaf and adjoining partitions
+X825,1,E,door,E006 E007,Firemen’s stair and hatch trunk,inferred,Check leaf and adjoining partitions
+X826,1,E,door,E008 E010,Third-class forward lavatories · port,inferred,Check leaf and adjoining partitions
+X827,1,E,door,E009 E010,Third-class forward lavatories · starboard,inferred,Check leaf and adjoining partitions
+X844,1,E,door,E038 E014,Aft service compartment,inferred,Check leaf and adjoining partitions
+X845,1,E,door,E039 E015,Aft service compartment,inferred,Check leaf and adjoining partitions
+X853,1,E,door,E048 E018,Second-class engine-side cabins,inferred,Check leaf and adjoining partitions
+X856,1,E,door,E051 E020,Second-class turbine-side cabins,inferred,Check leaf and adjoining partitions
+X865,1,E,door,E075 E078,Third-class after cabins · starboard,inferred,Check leaf and adjoining partitions
+X869,1,E,door,E082 E084,Third-class stern accommodation · port,inferred,Approach only
+X870,1,E,door,E083 E084,Third-class stern accommodation · starboard,inferred,Approach only
+X872,1,F,door,F005 F003,Forward third-class cabins · port,inferred,Check leaf and adjoining partitions
+X875,1,F,door,F010 F008,Third-class open and closed berths · starboard,inferred,Check leaf and adjoining partitions
+X878,1,F,door,F039 F041,Dining forward service and fans · port,inferred,Approach only
+X879,1,F,door,F040 F041,Dining forward service and fans · starboard,inferred,Check leaf and adjoining partitions
+X880,1,F,door,F042 F044,Third-class forward dining saloon · port,inferred,Check leaf and adjoining partitions
+X881,1,F,door,F043 F044,Third-class forward dining saloon · starboard,inferred,Check leaf and adjoining partitions
+X882,1,F,door,F045 F047,Third-class after dining saloon · port,inferred,Check leaf and adjoining partitions
+X883,1,F,door,F046 F047,Third-class after dining saloon · starboard,inferred,Check leaf and adjoining partitions
+X884,1,F,door,F061 F059,Second-class forward rooms · port,inferred,Check leaf and adjoining partitions
+X886,1,F,door,F066 F064,Second-class after rooms · port,inferred,Check leaf and adjoining partitions
+X887,1,F,door,F067 F065,Second-class after rooms · starboard,inferred,Check leaf and adjoining partitions
+X888,1,F,door,F071 F069,Third-class stern rooms · port,inferred,Check leaf and adjoining partitions
+X889,1,F,door,F072 F070,Third-class stern rooms · starboard,inferred,Check leaf and adjoining partitions
+X952,1,E,shell,E068,Cargo · port,model · closed,Closed hull fitting
+X953,1,E,shell,E069,Cargo · port,model · closed,Closed hull fitting
+X954,1,F,shell,F009,Coal · port,model · closed,Closed hull fitting
+X955,1,F,shell,F009,Coal · port,model · closed,Closed hull fitting
+X956,1,F,shell,F009,Coal · port,model · closed,Closed hull fitting
+X957,1,F,shell,F013,Coal · port,model · closed,Closed hull fitting
+X958,1,F,shell,F013,Coal · port,model · closed,Closed hull fitting
+X959,1,F,shell,F013,Coal · port,model · closed,Closed hull fitting
+X960,1,F,shell,F013,Coal · port,model · closed,Closed hull fitting
+X961,1,F,shell,F013,Coal · port,model · closed,Closed hull fitting
+X962,1,F,shell,F020,Coal · port,model · closed,Closed hull fitting
+X963,1,F,shell,F020,Coal · port,model · closed,Closed hull fitting
+X964,1,F,shell,F029,Coal · port,model · closed,Closed hull fitting
+X965,1,F,shell,F029,Coal · port,model · closed,Closed hull fitting
+X966,1,F,shell,F029,Coal · port,model · closed,Closed hull fitting
+X967,1,F,shell,F039,Coal · port,model · closed,Closed hull fitting
+X968,1,F,shell,F042,Coal · port,model · closed,Closed hull fitting
+X969,1,F,shell,F042,Coal · port,model · closed,Closed hull fitting
+X970,1,F,shell,F042,Coal · port,model · closed,Closed hull fitting
+X971,1,F,shell,F045,Coal · port,model · closed,Closed hull fitting
+X972,1,F,shell,F045,Coal · port,model · closed,Closed hull fitting
+X973,1,F,shell,F045,Coal · port,model · closed,Closed hull fitting
+X974,1,F,shell,F048,Coal · port,model · closed,Closed hull fitting
+X975,1,E,shell,E023,Ash · port,model · closed,Closed hull fitting
+X976,1,E,shell,E029,Ash · port,model · closed,Closed hull fitting
+X977,1,E,shell,E036,Ash · port,model · closed,Closed hull fitting
+X981,1,E,shell,E010,Gangway · port,inferred,Confirm shell opening
+X986,1,E,shell,E068,Cargo · starboard,model · closed,Closed hull fitting
+X987,1,E,shell,E074,Cargo · starboard,model · closed,Closed hull fitting
+X988,1,F,shell,F010,Coal · starboard,model · closed,Closed hull fitting
+X989,1,F,shell,F010,Coal · starboard,model · closed,Closed hull fitting
+X990,1,F,shell,F010,Coal · starboard,model · closed,Closed hull fitting
+X991,1,F,shell,F014,Coal · starboard,model · closed,Closed hull fitting
+X992,1,F,shell,F014,Coal · starboard,model · closed,Closed hull fitting
+X993,1,F,shell,F014,Coal · starboard,model · closed,Closed hull fitting
+X994,1,F,shell,F014,Coal · starboard,model · closed,Closed hull fitting
+X995,1,F,shell,F014,Coal · starboard,model · closed,Closed hull fitting
+X996,1,F,shell,F028,Coal · starboard,model · closed,Closed hull fitting
+X997,1,F,shell,F036,Coal · starboard,model · closed,Closed hull fitting
+X998,1,F,shell,F035,Coal · starboard,model · closed,Closed hull fitting
+X999,1,F,shell,F037,Coal · starboard,model · closed,Closed hull fitting
+X1000,1,F,shell,F040,Coal · starboard,model · closed,Closed hull fitting
+X1001,1,F,shell,F043,Coal · starboard,model · closed,Closed hull fitting
+X1002,1,F,shell,F043,Coal · starboard,model · closed,Closed hull fitting
+X1003,1,F,shell,F043,Coal · starboard,model · closed,Closed hull fitting
+X1004,1,F,shell,F046,Coal · starboard,model · closed,Closed hull fitting
+X1005,1,F,shell,F046,Coal · starboard,model · closed,Closed hull fitting
+X1006,1,F,shell,F046,Coal · starboard,model · closed,Closed hull fitting
+X1007,1,F,shell,F052,Coal · starboard,model · closed,Closed hull fitting
+X1008,1,E,shell,E045,Ash · starboard,model · closed,Closed hull fitting
+X1009,1,E,shell,E046,Ash · starboard,model · closed,Closed hull fitting
+X1015,1,E,shell,E010,Gangway · starboard,inferred,Confirm shell opening
+X1068,1,E,door,E042 E010,Third-class permanent rooms,inferred,Check leaf and adjoining partitions
+X1069,1,E,review,E060 E061,Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1070,1,E,review,E062 E063,Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1071,1,E,review,E064 E065,Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1072,1,E,review,E066 E067,Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1073,1,E,door,E076 E071,"Linen, sanitary rooms and hatch trunk",inferred,Check leaf and adjoining partitions
+X1074,1,E,door,E085 E084,After lavatories,inferred,Check leaf and adjoining partitions
+X1075,1,F,door,F023 F024,Bath service strip,inferred,Check leaf and adjoining partitions
+X1078,1,F,review,F052 F046,Galley · closed face beside X1077,no direct galley opening shown · check pantry division,Hold for plan comparison
+X1087,1,E,door,E087 E053,Forward service return,inferred,Check leaf and adjoining partitions
+X1090,1,E,review,E011 E056,Working passage · duplicate approach to X1530,superseded midpoint · no separate opening established,Hold for plan comparison
+X1091,1,E,open edge,E017 E056,Starboard passenger alley 55.9 ↔ Baths and second uptake,inferred · circulation study,Check actual crossing away from midpoint
+X1093,1,E,review,E011 E053,Working passage · duplicate approach to X1529,superseded midpoint · no separate opening established,Hold for plan comparison
+X1094,1,E,open edge,E016 E053,"Starboard passenger alley 15.7 ↔ Forward service, linen and casing",inferred · circulation study,Check actual crossing away from midpoint
+X1107,1,E,review,E019 E063,Starboard passenger alley 123.84 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1109,1,F,open edge,F003 F015,Longitudinal alley · port ↔ Hatches and third-class stair landing,inferred · circulation study,Check actual crossing away from midpoint
+X1110,1,F,open edge,F004 F015,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,inferred · circulation study,Approach only
+X1111,1,E,review,E011 E058,Working passage · duplicate approach to X1531,superseded midpoint · no separate opening established,Hold for plan comparison
+X1112,1,E,open edge,E017 E058,Starboard passenger alley 55.9 ↔ Third uptake and service,inferred · circulation study,Check actual crossing away from midpoint
+X1113,1,E,open edge,E017 E057,Starboard passenger alley 55.9 ↔ Dining stair landing,inferred · circulation study,Check actual crossing away from midpoint
+X1114,1,E,open edge,E015 E067,Working passage 149.39 ↔ Turbine access and sanitary rooms,inferred · circulation study,Check actual crossing away from midpoint
+X1115,1,E,open edge,E021 E067,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,inferred · circulation study,Check actual crossing away from midpoint
+X1116,1,E,review,E062 E063,Reciprocating engine access ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1117,1,E,open edge,E053 E054,"Forward service, linen and casing ↔ Forward Grand Staircase and lifts",inferred · circulation study,Check actual crossing away from midpoint
+X1118,1,E,open edge,E055 E056,Forward Grand Staircase and lifts ↔ Baths and second uptake,inferred · circulation study,Check actual crossing away from midpoint
+X1119,1,E,open edge,E056 E057,Baths and second uptake ↔ Dining stair landing,inferred · circulation study,Check actual crossing away from midpoint
+X1120,1,E,open edge,E057 E058,Dining stair landing ↔ Third uptake and service,inferred · circulation study,Check actual crossing away from midpoint
+X1121,1,E,open edge,E058 E059,Third uptake and service ↔ Stewards’ stair foot,inferred · circulation study,Check actual crossing away from midpoint
+X1122,1,E,review,E059 E060,Stewards’ stair foot ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1123,1,E,review,E060 E061,Reciprocating engine access ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1124,1,E,review,E061 E062,Reciprocating engine access ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1125,1,E,review,E064 E065,Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1127,1,E,review,E066 E067,Turbine access and sanitary rooms ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1128,1,E,open edge,E067 E068,"Turbine access and sanitary rooms ↔ After cross passage, lift and class division",inferred · circulation study,Approach only
+X1136,1,E,open edge,E011 E054,Working passage 15.7 ↔ Forward Grand Staircase and lifts,inferred · circulation study,Check actual crossing away from midpoint
+X1137,1,E,open edge,E016 E054,Starboard passenger alley 15.7 ↔ Forward Grand Staircase and lifts,inferred · circulation study,Check actual crossing away from midpoint
+X1143,1,F,open edge,F041 F044,Uptake and dining access 73.3828 ↔ Uptake and dining access 79.26,inferred · circulation study,Check actual crossing away from midpoint
+X1144,1,F,open edge,F044 F047,Uptake and dining access 79.26 ↔ Uptake and dining access 94.5,inferred · circulation study,Check actual crossing away from midpoint
+X1159,1,E,review,E011 E060,Working passage 15.7 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1161,1,F,open edge,F007 F015,Longitudinal alley · port ↔ Hatches and third-class stair landing,inferred · circulation study,Check actual crossing away from midpoint
+X1162,1,F,open edge,F008 F015,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,inferred · circulation study,Check actual crossing away from midpoint
+X1175,1,E,review,E011 E055,Forward Grand · duplicate approach to X858,superseded midpoint · no separate opening established,Hold for plan comparison
+X1176,1,E,review,E017 E055,Forward Grand · duplicate approach to X859,superseded midpoint · no separate opening established,Hold for plan comparison
+X1187,1,E,open edge,E068 E072,"After cross passage, lift and class division ↔ Starboard stair approach",inferred · circulation study,Check actual crossing away from midpoint
+X1188,1,E,review,E012 E063,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1189,1,E,review,E014 E064,Working passage 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1198,1,E,open edge,E017 E059,Starboard passenger alley 55.9 ↔ Stewards’ stair foot,inferred · circulation study,Check actual crossing away from midpoint
+X1199,1,E,open edge,E068 E071,"After cross passage, lift and class division ↔ Port stair approach",inferred · circulation study,Check actual crossing away from midpoint
+X1209,1,E,review,E018 E062,Starboard passenger alley 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1210,1,E,review,E020 E064,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1212,1,E,review,E012 E061,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1214,1,E,review,E018 E061,Starboard passenger alley 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1215,1,E,review,E020 E065,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1229,1,E,review,E012 E062,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1230,1,E,review,E014 E066,Working passage 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1231,1,E,review,E019 E062,Starboard passenger alley 123.84 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
+X1232,1,E,review,E021 E066,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
+X1233,1,E,open edge,E071 E081,Port stair approach ↔ After landing approach,inferred · circulation study,Check actual crossing away from midpoint
