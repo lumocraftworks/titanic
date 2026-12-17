@@ -8,8 +8,10 @@ const doors=sys.leaves.filter(d=>d.family==='CrewLeaf')
 assert.equal(doors.length,13)
 assert.equal(nav.stairs.filter(([n])=>n==='Crew mess stair').length,2)
 useDoorCollision(sys.blocks)
-for(const [label,x,y,,,level] of views)if(level==='L'&&label.startsWith('C Deck')){
- assert.equal(zone(x,y,level),label)
+// Detail views name the fitting while the zone names its compartment.
+const compartments={DRIVE87:'C Deck · Windlass engines',WIND83:'C Deck · Windlass engines',BITTS91:'C Deck · Forepeak stores'}
+for(const [index,[label,x,y,,,level]] of views.entries())if(level==='L'&&label.startsWith('C Deck')){
+ assert.equal(zone(x,y,level),compartments[shortcuts[index]]??label)
  assert(clear(x,y,level),label)
 }
 assert.equal(shortcuts.length,new Set(shortcuts).size)

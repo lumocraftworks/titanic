@@ -246,3 +246,13 @@ and the provisional berth widths. [Windlass controls](sprint87.md) uses
 [Fan maintenance](sprint88.md) compares [Ranger’s testimony](https://www.titanicinquiry.org/BOTInq/BOTInq05Ranger01.php)
 with the four approaches on F. [Fitted entrances](sprint89.md) links the
 E and G planning groups to walkable doors while retaining the original markers.
+
+### Studies 90–93
+
+[Cabin return walks](sprint90.md) revisit C-41 and continue through C-72.
+[Forecastle machinery](sprint91.md) records the discrepancy between
+[Read’s drawing](https://rms-titanic.fr/otb/glossaire/titanic_forward_c_deck_machinery_room.pdf#page=4)
+and the crew passages. [Boiler fronts](sprint92.md) compares the firing
+faces with the [machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
+[Second-class stair walks](sprint93.md) links all 64 fitted F Deck rooms
+to their stair landings and records the limits of the historical evidence.

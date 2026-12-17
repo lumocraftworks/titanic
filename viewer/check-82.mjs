@@ -38,7 +38,7 @@ try{
    const grand=[Math.sign(door.x)*4.1,53.2]
    sys.set(door,true)
    sys.advance(1)
-   const path=flood(...grand,10,(x,s)=>s>15&&s<(study===82?54:61)&&Math.abs(x)<14)
+   const path=flood(...grand,10,(x,s)=>s>15&&s<(study===82?54:study===86?61:107)&&Math.abs(x)<14)
    // Stay outside the full arc of the entrance, with body clearance.
    const turn=path.find(([x,s])=>inside(x,s)&&Math.hypot(x-door.hx,s-door.hs)>door.w+.26&&selectable(door,eye(x,s)))
    assert(turn,room)
@@ -67,10 +67,6 @@ try{
        options.push([X,S,offset,gap,k,Math.abs(offset)+Math.abs(gap-.35)])
      }
      const best=options.sort((a,b)=>a[5]-b[5])[0]
-     if(study===86&&room==='C-41'&&kind==='Press'&&!best){
-       csv.push([room,kind,'','','','',u,v,n/10,'','unconfirmed'].join(','))
-       continue
-     }
      assert(best,room+' '+kind)
      const [X,S,offset,gap,k]=best
      csv.push([room,kind,X,S,offset?.toFixed(3),gap?.toFixed(3),u,v,n/10,k/scale,old?(old.includes(kind)?'miss':'hit'):'new'].join(','))

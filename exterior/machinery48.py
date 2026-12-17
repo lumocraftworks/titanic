@@ -5,6 +5,7 @@ from doors29 import record,leaves
 from skin import zone
 from loft import ROWS,Curve
 from ends46 import drive
+from furnace92 import front
 
 FT=.3048
 D=15.75*FT
@@ -113,21 +114,7 @@ def build(q,nav,batches):
                 d.box('port',0,v*.65,3.54,2.84,1.33,1.26,True)
                 d.girder('iron',(0,v*.65,4.76),(-x*.43,0,5.43),1.19,1.16,True)
                 if i==5 and hand<0:continue
-                for j in (-1,0,1):
-                    u=j*1.27
-                    d.rod('port',(u,v,.82),(u,v+hand*.16,.82),.56,True,24)
-                    d.rod('iron',(u,v+hand*.16,.82),(u,v+hand*.19,.82),.469,True,24)
-                    d.box('port',u,v+hand*.2,.79,.66,.046,.068,True)
-                    d.box('iron',u,v+hand*.09,.025,.77,.16,.21,True)
-                    for k in range(10):
-                        t=k*tau/10
-                        dx=u+.516*cos(t)
-                        H=.82+.516*sin(t)
-                        d.rod('buff',(dx,v+hand*.16,H),(dx,v+hand*.186,H),.026,True,6)
-                for k in range(15):
-                    u=(k%5-2)*.55
-                    H=2.07+(k//5)*.38
-                    d.rod('port',(u,v,H),(u,v+hand*.11,H),.142,True,12)
+                front(q,batches,x,mid,v)
         if not i:path.extend([[0,b-1.12,'ER'],[lane,b-1.12,'ER']])
         if i==5:path.extend([[lane,b-1.1,'ER'],[OFFSETS[5],b-1.1,'ER']])
         # Trace a cross-aisle on the firing floor in each room.

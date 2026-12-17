@@ -45,7 +45,8 @@ export function progress(rows,atlas,csv,add){
  const ice=['G046','R36-218']
  const approaches=new Map(csv('approaches78').map(r=>[r[1],r]))
  const returns=new Map()
- for(const study of [82,86])for(const [room,kind,x] of csv('returns'+study)){
+ for(const study of [82,86,90])for(const [room,kind,x] of csv('returns'+study)){
+   if(study===86&&room==='C-41')continue // Retested with revised furniture in 90.
    const test=returns.get(room)||{study,total:0,unconfirmed:[]}
    assert.equal(test.study,study)
    if(x) test.total++
@@ -53,7 +54,8 @@ export function progress(rows,atlas,csv,add){
    returns.set(room,test)
  }
  const equipment=new Map()
- equipment.set('C002',['S83 · windlass drives and provisional reel takeoff','S87 · comparative engine controls and thrust blocks'])
+ for(const id of ['C001','C002'])equipment.set(id,['S91 · fitted twin bitts'])
+ equipment.get('C002').push('S83 · windlass drives and provisional reel takeoff','S87 · comparative engine controls and thrust blocks')
  for(const id of ['F039','F040'])equipment.set(id,['S84 · provisional No. 3 controller and shaft','S88 · fan guards, bearings and oil cups'])
  for(const [id,spaces,subject,status] of csv('components'))
    for(const k of spaces.split(' '))equipment.set(k,[...equipment.get(k)||[],id+' '+status])
@@ -64,7 +66,7 @@ export function progress(rows,atlas,csv,add){
  equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls','S80 · main steam stops and separators')
  for(const {id,name} of atlas.spaces){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
-     equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches','S80 · fitted air drops and steam mains'])
+     equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches','S80 · fitted air drops and steam mains','S92 · furnace fronts, ashpit doors and smokeboxes'])
  }
  const entrances=new Map()
  for(const [key,room,level,x,s,u,offset,use] of csv('entrances89')){
@@ -107,6 +109,7 @@ export function progress(rows,atlas,csv,add){
  publish('exceptions69',pending)
  const table=[['register','id','deck','name',...keys,'route','unmatched_points','evidence','scope','observations','remaining','next_check','source']]
  const reviews=index('reviews69')
+ const walks93=new Map(csv('branches93').map(r=>[r[2],r]))
  const unique=new Set()
  for(const row of rows){
    const [id,d,name,type,source,flags,,,point,fixtures]=row
@@ -133,13 +136,14 @@ export function progress(rows,atlas,csv,add){
    }
    if(study?.[8])components.push('S67 · washstand '+study[8])
    if(study?.[7]&&!c&&!fixtures?.length)components.push(study[7])
-   const observations=[...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
+   const walk93=walks93.get(id)
+   const observations=[walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
    const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,walk93?'S93':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',

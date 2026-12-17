@@ -126,9 +126,16 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
-        if name in ('C-52','C-54'):
+        if name=='C-41':
+            # Keep the original furniture dimensions and open an aisle to the press.
+            fixed('Bed',l+.4665,a+1.05,.733,1.90,1,0)
+            fixed('Basin',r-.34,b-.465,.48,.73,-1,0)
+            fixed('Press',r-.355,a+1.38,.51,.79,-1,0)
+            fixed('Seat',l+.345,b-.345,.49,.49,1,0)
+            return
+        if name in ('C-52','C-54','C-56','C-58','C-60'):
             # Mirror the corresponding starboard single across the centreline.
-            fixed('Bed',l+.52,b-1.085 if name=='C-52' else a+1.085,.84,1.97,1,0)
+            fixed('Bed',l+.52,b-1.085 if name in ('C-52','C-56','C-60') else a+1.085,.84,1.97,1,0)
             fixed('Basin',r-.34,a+.465,.48,.73,-1,0)
             fixed('Press',r-.355,b-.495,.51,.79,-1,0)
             fixed('Desk',r-.33,(a+b)/2,.46,.89,-1,0)
@@ -172,6 +179,11 @@ def study(nav):
             place('Press',.79,.51,True)
             if n in SINGLES:place('Sofa',1.78,.66)
             if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
+            if n==67:
+                # Leave room for both wardrobe leaves at the forward end.
+                fixed('Sofa',10.50,a+.43,1.78,.66,-1,1)
+                fixed('Seat',11.88,b-1.29,.49,.49,1,1)
+                return
             if 55<n<95 and n!=62:place('Sofa',1.78,.66)
             if n<=6 or 24<=n<=27:fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
             elif n not in (55,62):place('Seat',.49,.49)
