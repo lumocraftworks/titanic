@@ -45,7 +45,9 @@ export function progress(rows,atlas,csv,add){
    markers.delete(key)
    if(m[5]==='yes')continue
    assert.equal(m[5],'no')
-   const opening=openings.get(link.id)?.[1]||'',next=task(link.kind,opening)
+   const opening=openings.get(link.id)?.[1]||''
+   const next=deck==='Orlop'&&link.grade.includes('sealed through Orlop')?'Sealed trunk · no landing':
+     ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link.kind,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
    add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])

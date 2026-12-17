@@ -208,17 +208,17 @@ X103,flight,Racquets E,model · landings inferred,1.16,F078 E088,2,E,19.92,3.98,
 X104,flight,Racquets F,model · landings inferred,1.06,G012 F018,1,G,21.45,-1.92,Racquet
 X104,flight,Racquets F,model · landings inferred,1.06,G012 F018,2,F,21.45,1.38,Gallery
 X105,flight,Forecastle,model,1.1,C011 B001,1,C,1.8,-5.25,W
-X105,flight,Forecastle,model,1.1,C011 B001,2,B,0,-5.25,B
-X106,ladder,roofLadder,model,,Boat008 Boat012 Roof002,1,Boat,27.04,-3.83,T
-X106,ladder,roofLadder,model,,Boat008 Boat012 Roof002,2,Roof,27.04,-3.83,F
-X107,ladder,ladder,model,,A073 Boat077,1,A,169.6,-9.35,A
-X107,ladder,ladder,model,,A073 Boat077,2,Boat,169.6,-9.35,T
+X105,flight,Forecastle,model,1.1,C011 B001,2,B,0,-5.25,W
+X106,ladder,roofLadder,model · ladder approaches inferred,,Boat008 Roof002,1,Boat,26.38,-3.83,T
+X106,ladder,roofLadder,model · ladder approaches inferred,,Boat008 Roof002,2,Roof,27.64,-3.83,F
+X107,ladder,ladder,model · ladder approaches inferred,,A073 Boat077,1,A,170.26,-9.35,A
+X107,ladder,ladder,model · ladder approaches inferred,,A073 Boat077,2,Boat,169.0,-9.35,T
 X108,flight,Forecastle,model,1.1,C011 B001,1,C,1.8,5.25,W
-X108,flight,Forecastle,model,1.1,C011 B001,2,B,0,5.25,B
-X109,ladder,roofLadder,model,,Boat009 Boat013 Roof002,1,Boat,27.04,3.83,T
-X109,ladder,roofLadder,model,,Boat009 Boat013 Roof002,2,Roof,27.04,3.83,F
-X110,ladder,ladder,model,,A073 Boat077,1,A,169.6,9.35,A
-X110,ladder,ladder,model,,A073 Boat077,2,Boat,169.6,9.35,T
+X108,flight,Forecastle,model,1.1,C011 B001,2,B,0,5.25,W
+X109,ladder,roofLadder,model · ladder approaches inferred,,Boat009 Roof002,1,Boat,26.38,3.83,T
+X109,ladder,roofLadder,model · ladder approaches inferred,,Boat009 Roof002,2,Roof,27.64,3.83,F
+X110,ladder,ladder,model · ladder approaches inferred,,A073 Boat077,1,A,170.26,9.35,A
+X110,ladder,ladder,model · ladder approaches inferred,,A073 Boat077,2,Boat,169.0,9.35,T
 X111,threshold,Passage transfer,model,1.2199999999999989,E055,1,E,57.1,-4.37,e
 X111,threshold,Passage transfer,model,1.2199999999999989,E055,2,E,57.1,-4.27,e
 X112,threshold,Passage transfer,model,1.034400000000005,E011 E059,1,E,115.8344,-4.5346,w
@@ -468,13 +468,13 @@ X235,proposed,Stokehold access J,inferred,,G036 Orlop019,1,G,114.0444,-4,
 X235,proposed,Stokehold access J,inferred,,G036 Orlop019,2,Orlop,114.0444,-4,
 X236,proposed,Stokehold access J,inferred,,Orlop019 Hold016,1,Orlop,114.0444,-4,
 X236,proposed,Stokehold access J,inferred,,Orlop019 Hold016,2,Hold,114.0444,-4,
-X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E003,1,D,-10.02,-1.28,
-X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E003,2,E,-10.02,-1.28,
-X238,spiral,Firemen’s spiral,model · fit inferred,,E003 F002,1,E,-10.02,-1.28,
-X238,spiral,Firemen’s spiral,model · fit inferred,,E003 F002,2,F,-10.02,-1.28,
-X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,1,F,-10.02,-1.28,
-X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,2,G,-10.02,-1.28,
-X240,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G002 Orlop002,1,G,-10.02,-1.28,
+X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E003,1,D,-11.29,-1.28,U
+X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E003,2,E,-11.29,-1.28,E
+X238,spiral,Firemen’s spiral,model · fit inferred,,E003 F002,1,E,-11.29,-1.28,E
+X238,spiral,Firemen’s spiral,model · fit inferred,,E003 F002,2,F,-11.29,-1.28,f
+X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,1,F,-11.29,-1.28,f
+X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,2,G,-11.29,-1.28,g
+X240,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G002 Orlop002,1,G,-11.29,-1.28,g
 X240,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G002 Orlop002,2,Orlop,-10.02,-1.28,
 X241,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,Orlop002 Tunnel001,1,Orlop,-10.02,-1.28,
 X241,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,Orlop002 Tunnel001,2,Tunnel,-11.29,-0.48,
@@ -486,13 +486,13 @@ X246,threshold,Forward entrance,model · opening or closed leaf,0.93,B002 B005,1
 X247,threshold,Second-class landing,model · opening or closed leaf,2.89,B043,1,B,163.095,-3.05,
 X248,threshold,Boarding lobby,model · opening or closed leaf,1.75,B014 B016,1,B,62.74,-8.06,
 X249,threshold,Well return,model · opening or closed leaf,1.19,C052,1,C,182.85,-12.015,
-X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,1,D,-10.02,1.28,
-X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,2,E,-10.02,1.28,
-X251,spiral,Firemen’s spiral,model · fit inferred,,E004 F002,1,E,-10.02,1.28,
-X251,spiral,Firemen’s spiral,model · fit inferred,,E004 F002,2,F,-10.02,1.28,
-X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,1,F,-10.02,1.28,
-X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,2,G,-10.02,1.28,
-X253,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G003 Orlop002,1,G,-10.02,1.28,
+X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,1,D,-11.29,1.28,U
+X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,2,E,-11.29,1.28,E
+X251,spiral,Firemen’s spiral,model · fit inferred,,E004 F002,1,E,-11.29,1.28,E
+X251,spiral,Firemen’s spiral,model · fit inferred,,E004 F002,2,F,-11.29,1.28,f
+X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,1,F,-11.29,1.28,f
+X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,2,G,-11.29,1.28,g
+X253,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G003 Orlop002,1,G,-11.29,1.28,g
 X253,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G003 Orlop002,2,Orlop,-10.02,1.28,
 X254,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,Orlop002 Tunnel001,1,Orlop,-10.02,1.28,
 X254,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,Orlop002 Tunnel001,2,Tunnel,-11.29,0.48,
@@ -1004,8 +1004,8 @@ X684,threshold,starboard alley entrance,model · B Deck exhibit 14b · fit infer
 X685,threshold,B-51 promenade,model · B suite fit inferred,0.862,B018 B020,1,B,66.8,9.63,
 X686,threshold,B-53 dressing passage,model · B suite fit inferred,0.84,B057 B061,1,B,71.97,7.05,
 X687,threshold,B-55 dressing passage,model · B suite fit inferred,0.84,B058 B061,1,B,75.18,7.05,
-X688,spiral,Galley to restaurant pantry,model · comparative route · dimensions inferred,,D037 B034,1,D,139.17,-2.42,
-X688,spiral,Galley to restaurant pantry,model · comparative route · dimensions inferred,,D037 B034,2,B,139.17,-2.42,
+X688,spiral,Galley to restaurant pantry,model · comparative route · landings inferred,,D033 B037,1,D,137.81,-2.93,d
+X688,spiral,Galley to restaurant pantry,model · comparative route · landings inferred,,D033 B037,2,B,140.53,-2.93,B
 X689,open edge,Covered well recess,model · extent inferred,,C336 C068,1,C,198.96,-6,
 X690,threshold,Recess pair,model · 14b · fit inferred,1.62,C070 C336,1,C,201.14,-4.4,
 X691,threshold,Public room entrance,model · 14b · fit inferred,0.93,C070 C072,1,C,206.75,-3.51,

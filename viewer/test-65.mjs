@@ -32,6 +32,8 @@ try{
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(5)')
    await p.fill('#reviewSearch','X049/2')
+   assert.match(await p.innerText('#reviewCount'),/^0 records/)
+   await p.fill('#reviewSearch','X052/2')
    assert.match(await p.innerText('#reviewList'),/landings/)
    await click('#reviewReset')
    await click('#reviewGroups button:first-child')

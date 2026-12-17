@@ -268,6 +268,7 @@ for(const sign of [-1,1]){
  assert.deepEqual(ladder(top),foot)
  check(foot)
  check(top)
+ if(traces.length)traces.push([foot,top].map(({x,y,level})=>[x,-y,level]))
  roundTrip([[sign*5.45,26.38,'T'],[foot.x,-foot.y,'T']])
  roundTrip([[top.x,-top.y,'F'],[sign*3.83,33.2,'F'],[0,33.2,'F'],[0,25,'F']])
  assert(!clear(5.48*sign,-30.9,'F'))
@@ -330,6 +331,10 @@ for(const code of ['K8','K9']){
    }
  }
 }
+// Only the tested endpoints belong to the flat route graph. The helix
+// between them has no landing on C. The full arc is probed above.
+if(traces.length)traces.push([[stairX,nav.spiral.s-nav.spiral.r-.42,'d'],
+  [stairX,nav.spiral.s+nav.spiral.r+.42,'B']])
 // Passenger walks. Cross both staircase halls as well as each fitted threshold.
 for(const side of [-1,1]){
  const path=(level,points)=>roundTrip(points.map(([x,s])=>[x*side,s,level]))

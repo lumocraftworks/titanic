@@ -28,10 +28,13 @@ def connections(q,nav,layout):
         link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:
         x=sign*layout['stair_offset']
-        link('flight','Forecastle',point('W',layout['stair_run'],x),point('B',0,x),layout['stair_width'])
+        link('flight','Forecastle',point('W',layout['stair_run'],x),['B',0,x,'W'],layout['stair_width'])
         for lo,hi,key in [('T','F','roofLadder'),('A','T','ladder')]:
             x,s=q[key]
-            link('ladder',key,point(lo,s,sign*x),point(hi,s,sign*x),None)
+            # Record the two walkable ends, not the vertical rail axis.
+            direction=1 if lo=='T' else -1
+            link('ladder',key,point(lo,round(s-.66*direction,4),sign*x),
+                 point(hi,round(s+.60*direction,4),sign*x),None,'model · ladder approaches inferred')
     assert len(links)==110
     for l,x,a,b in nav['portals']:
         link('threshold','Passage transfer',point(l,(a+b)/2,x-.05),point(l,(a+b)/2,x+.05),b-a)
@@ -97,7 +100,9 @@ def connections(q,nav,layout):
         for a,b in zip(['D','E','F','G','Orlop'],['E','F','G','Orlop','Tunnel']):
             c=q['crew37']
             def axis(d):
-                return [d,c['s'],hand*c['x']] if d!='Tunnel' else [d,c['landing'],hand*.48]
+                if d=='Tunnel':return [d,c['landing'],hand*.48]
+                if d=='Orlop':return [d,c['s'],hand*c['x']]  # closed trunk crossing
+                return [d,c['landing'],hand*c['x'],dict(D='U',E='E',F='f',G='g')[d]]
             link('spiral','Firemen’s spiral',axis(a),axis(b),None,'model · fit inferred'+(' · sealed through Orlop' if 'Orlop' in (a,b) else ''))
         for level,s,x,w,role in [
             ('Boat',27.55,6.95,.788,'Officers’ door'),
@@ -185,7 +190,10 @@ def connections(q,nav,layout):
     for level,s,x,w,label,axis in nav['bDoors']+nav['bOpen']:
         link('threshold',label,[level,s,x],None,w,'model · B suite fit inferred')
     spiral=nav['spiral']
-    link('spiral','Galley to restaurant pantry',['D',spiral['s'],spiral['x']],['B',spiral['s'],spiral['x']],None,'model · comparative route · dimensions inferred')
+    x=round(spiral['x']-spiral['path'],4)
+    delta=spiral['r']+.42
+    link('spiral','Galley to restaurant pantry',point('d',round(spiral['s']-delta,4),x),
+         point('B',round(spiral['s']+delta,4),x),None,'model · comparative route · landings inferred')
     for row in nav['suiteDoors'][4:]:cabin(row)
     for name,lo,hi,x,a,b,w,*axis in nav['stairs']:
         if lo=='ER':

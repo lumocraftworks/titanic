@@ -21,7 +21,12 @@ for room in atlas['spaces']:
     for k in range(math.floor(a),math.floor(b)+1):grid[room['deck'],k].append(room)
 for i,line in enumerate(routes):
     for x,s,k in line:
-        if not isinstance(k,str) or k.isdigit():continue
+        if not isinstance(k,str):continue
+        # Grand half-landings use string IDs. Numeric flight indices are
+        # interpolated heights and never count as standing on a deck.
+        if k.isdigit():
+            near[levels[k],math.floor(s),math.floor(x)].append((s,x,k))
+            continue
         d='B' if k=='W' and s<0 else levels[k]
         if k=='Pipe' and s>atlas['bulkheads']['D']:d='Hold'
         if k=='EP' and s>158:d='Orlop'
@@ -72,7 +77,7 @@ with (out/'markers35.csv').open('w',newline='') as f:
         for j,(d,s,x,*level) in enumerate(link['points'],1):
             matches=[(math.hypot(u-s,v-x),k) for a in range(math.floor(s)-1,math.floor(s)+2)
                      for b in range(math.floor(x)-1,math.floor(x)+2)
-                     for u,v,k in near[d,a,b] if not level or not level[0] or k==level[0]]
+                     for u,v,k in near[d,a,b] if (k==level[0] if level and level[0] else not k.isdigit())]
             dist,k=min(matches,default=(math.inf,''))
             ok=dist<=.35
             write([link['id'],j,d,s,x,'yes' if ok else 'no',k if ok else '',round(dist,4) if ok else ''])
