@@ -35,7 +35,7 @@ def subtract(vertices,faces,ports,normals=None,segments=12,*,upper=False,reach=.
     from math import floor
     buckets=defaultdict(list)
     for hole in ports:
-        side,s,z,r,_=hole
+        side,s,z,r,*_=hole
         buckets[side,floor(s)].append(hole)
     for poly,below in faces:
         if below:
@@ -48,8 +48,10 @@ def subtract(vertices,faces,ports,normals=None,segments=12,*,upper=False,reach=.
         pieces=[poly]
         candidates=(hole for key in range(floor(lo-.4),floor(hi+.4)+1)
                     for hole in buckets.get((hand,key),()))
-        for side,s,z,r,face in candidates:
-            if side!=hand or s+r<=lo or s-r>=hi or z+r<=min(Z) or z-r>=max(Z):continue
+        for side,s,z,r,face,*splay in candidates:
+            slope=splay[0] if splay else 0
+            padding=abs(slope)*reach
+            if side!=hand or s+r+padding<=lo or s-r-padding>=hi or z+r<=min(Z) or z-r>=max(Z):continue
             if normals is None and not upper and not all(face-.003<=side*x<=face+reach for x in X):continue
             result=[]
             for part in pieces:
@@ -59,7 +61,7 @@ def subtract(vertices,faces,ports,normals=None,segments=12,*,upper=False,reach=.
                     u,v=cos(angle),sin(angle)
                     def distance(i):
                         x,Y,h=vertices[i]
-                        return (-Y-s)*u+(h-z)*v-r*cos(tau/(2*segments))
+                        return (-Y-s-(slope*(side*x-face) if slope else 0))*u+(h-z)*v-r*cos(tau/(2*segments))
                     keep,cut=[],[]
                     for i,b in enumerate(inside):
                         a=inside[i-1]
@@ -99,7 +101,7 @@ def cut(q,register,sheer,skin,verts,faces,normals):
     direct=collars(q,skin,register,sheer)
     lined=[port for port in direct if port[4] is not None]
     f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=8)]
-    import ports245,ports246,ports247,ports250,ports251
-    for module in (ports245,ports246,ports247,ports250,ports251):
+    import ports245,ports246,ports247,ports250,ports251,ports255
+    for module in (ports245,ports246,ports247,ports250,ports251,ports255):
         direct.extend(module.cut(q,skin,register,sheer))
     return subtract(verts,faces,direct,normals,8)

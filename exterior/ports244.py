@@ -58,3 +58,18 @@ def make(q,skin,register,sheer,marks):
             part.box('buff',shift+u,y+.009,-.023,.021,.026,.046,True)
             part.rod('iron',(shift+u,y+.02,0),(shift+u,y+.028,0),.007,True,6)
     return holes
+
+
+def splayed(q,skin,register,sheer,rows):
+    # Follow the actual sleeve axis through both faces of the lining.
+    # The outer steel cut remains centred on the profile station.
+    from ports237 import subtract
+    holes=make(q,skin,register,sheer,rows)
+    lined=[]
+    for (k,s,z,r,face),row in zip(holes,rows):
+        offset=row[8]
+        slope=-offset/(skin.x(s,z)+.030-face+.008)
+        lined.append((k,s+offset+slope*.008,z,r,face,slope))
+    v,f=skin.batches['shell','chalk']
+    f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=12)]
+    return holes
