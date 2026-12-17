@@ -200,6 +200,7 @@ def loose(nav,batches,deck,inventory,level):
     from fittings import Parts
     from skin import zone
     from craft34 import cushion,bed_trim
+    from sanitary67 import washstand,bath
     from detail33 import seat,turn
     for name,style,x,s,w,h,sign,axis in inventory:
         length,depth=(w,h) if axis else (h,w)
@@ -283,7 +284,13 @@ def loose(nav,batches,deck,inventory,level):
                     turn(part,'deck',j*(L-.06),k*(D-.055),[(0,.032),(.055,.036),(.107,.023),
                         (z-.132,.027),(z-.104,.041),(z-.074,.027),(z,.033)],7)
             seat(part,'chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049,.041,.008)
-            if style=='Seat':
+            numbered=style=='Basin' and level in ('B','C') and name.startswith(level+'-') and name[2:].isdigit()
+            if numbered:
+                # Do not put a cupboard across outboard windows or B15/16's existing mirrors.
+                back=abs(x)<11.5 and name not in ('B-15','B-16')
+                washstand(part,L,D,back)
+                nav.setdefault('washstands67',[]).append([name,x,s,back])
+            elif style=='Seat':
                 for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)
                 box('deck',0,-.185,.56,.376,.069,.335)
                 box('deck',0,-.185,.89,.334,.065,.045)
@@ -307,6 +314,9 @@ def loose(nav,batches,deck,inventory,level):
             box('chalk',0,-.253,.434,.45,.16,.39)
             for z,r,H in [(0,.13,.28),(.28,.193,.13),(.41,.206,.046)]:
                 rod('deck' if z>.4 else 'chalk',0,.075,z,H,r)
+        elif style=='Bath' and level in ('B','C'):
+            bath(part,L,D)
+            nav.setdefault('baths67',[]).append([level,name,x,s])
         elif style=='Bath':
             box('chalk',0,0,.128,length,depth,.075)
             for j in [-1,1]:
