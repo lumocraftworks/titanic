@@ -1,10 +1,10 @@
-"""Outboard D pantry returns. Registration and confidence in Study 47."""
+"""Outboard D pantry returns. See studies 47 and 254 for controls."""
 
 OUT=13.34
 DIV=10.62
 # Hand, number, name, forward, aft and door station. Positive starboard.
-ROOMS=[(-1,73,'Wine steward',107.436,110.65,109.0),
-       (1,74,'First-class saloon bar',107.436,112.74,109.0),
+ROOMS=[(-1,73,'Wine steward',109.33,111.78,110.56),
+       (1,74,'First-class saloon bar',109.09,112.74,110.92),
        (-1,75,'Salad pantry',122.67,124.51,123.55),
        (1,76,'Glass pantry',121.63,124.51,123.05)]
 PASSES=(109.0,116.25)
@@ -36,8 +36,11 @@ def rooms(q,nav,slab,block):
         for side,num,name,u,v,s in ROOMS:
             if side!=hand:continue
             cut(DIV,u,v,s,.46)
-            edge=v if u==front else u
-            block(*span(DIV,OUT),edge-.05,edge+.05)
+            # The forward pair stands clear of the saloon back wall.
+            # At the after end the common galley wall already closes both shops.
+            for edge in (u,v):
+                if edge!=b:
+                    block(*span(DIV,OUT),edge-.05,edge+.05)
             path((9.51,s),(11.68,s))
 
 def fit(nav,part,table):
@@ -52,13 +55,21 @@ def fit(nav,part,table):
         leaves[-1].update(label=name,level='d',turn=1,kind='public')
         length=v-u-.36
         p=table(hand*12.86,(u+v)/2,.67,length,'PantryDresser')
-        for j in (-1,1):p.box('deck',0,j*(length/2-.045),.9,.61,.064,1.27,True)
+        # Leave both tiers of D side lights clear above continuous counters.
+        # Use the gap between the lights for the two bottle racks.
+        if num in (73,74):
+            start=110.64
+            stop=v-.18 if num==73 else 112.15-.34
+            centre=(u+v-start-stop)/2  # positive local Y points forward
+            length=stop-start
+        else:centre=0
+        for j in (-1,1):p.box('deck',0,centre+j*(length/2-.045),.9,.61,.064,1.27,True)
         for h in (1.45,2.1):
-            p.box('deck',0,0,h,.6,length,.045,True)
-            p.rod('buff',(-hand*.28,-length/2,h+.104),(-hand*.28,length/2,h+.104),.013,True)
+            p.box('deck',0,centre,h,.6,length,.045,True)
+            p.rod('buff',(-hand*.28,centre-length/2,h+.104),(-hand*.28,centre+length/2,h+.104),.013,True)
         count=int((length-.25)/.32)
         for j in range(count):
-            y=(j-(count-1)/2)*.32
+            y=centre+(j-(count-1)/2)*.32
             for h in (.904,1.495):
                 if num in (73,74):
                     turn(p,'port',0,y,[(h,.059),(h+.22,.059),(h+.27,.024),(h+.36,.024)],12)
