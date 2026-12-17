@@ -46,6 +46,10 @@ def ventilators(batches,deck):
                              (.55,.84,.315,.315,'port'),(.71,.85,.48,.48,'chalk'),
                              (.85,.96,.48,.34,'chalk'),(.96,1,.34,.07,'chalk')]:
             d.sweep(m,[[(R*cos(j*tau/20),R*sin(j*tau/20),z) for j in range(20)] for z,R in [(lo,r),(hi,t)]])
+        # Expose the slotted intake between cap and throat.
+        for j in range(16):
+            X,Y=.321*cos(j*tau/16),.321*sin(j*tau/16)
+            d.rod('chalk',(X,Y,.55),(X,Y,.727),.011,True,5)
         for j in range(8):
             X,Y=.34*cos(j*tau/8),.34*sin(j*tau/8)
             d.rod('chalk',(X,Y,.06),(X,Y,.115),.026,True,6)

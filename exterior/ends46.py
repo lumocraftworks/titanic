@@ -113,6 +113,26 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         for s,x in [(215.65,6.48),(223.9,4.12)]:
             spindle(part('AfterWarp',hand*x,s,1.18,1.18),.58)
             drive(part('WarpEngine',hand*x,s+1.46,1.32,.86),2)
+    # C Deck centre hawser reel. The fitted width keeps the aisle to the
+    # forepeak door open between the drum and starboard warping spindle.
+    pos,r,h=q.hawser62
+    drum=part('HawserReel',0,pos,2.04,2*r)
+    drum.rod('iron',(-1,0,h),(1,0,h),.078,n=16)
+    drum.rod('port',(-.62,0,h),(.62,0,h),r-.077,n=32)
+    for i in range(16):
+        a=-.581+i*.077
+        drum.pipe('iron',[(a+.076*j/32,r*.945*cos(tau*j/32),h+r*.945*sin(tau*j/32))
+                          for j in range(33)],.0381,True,7)
+    for hand in (-1,1):
+        x=hand*.87
+        drum.rod('iron',(.63*hand,0,h),(.68*hand,0,h),r,n=32)
+        drum.box('iron',x,0,-.04,.22,1.2,.14)
+        for j in (-1,1):
+            drum.girder('iron',(x,j*.49,.06),(x,0,h),.11,.13)
+        drum.rod('port',(x-.115,0,h),(x+.115,0,h),.158,n=12)
+        for i in range(8):
+            t=tau*i/8
+            drum.girder('port',(.69*hand,0,h),(.69*hand,.76*cos(t),h+.76*sin(t)),.036,.06,True)
     part('PeakCover',0,-29.1,1.52,1.84).box('iron',0,0,0,1.52,1.84,.21)
     # Reserve the forward sweep, then narrow the collision area at the stock.
     quadrant(part('SteeringSector',0,222.2))
@@ -127,7 +147,7 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         for x in (-.87,.87):
             for i in range(7):
                 d.pipe('buff',[(x+.44*cos(j*tau/24),.44*sin(j*tau/24),z+.13+i*.087) for j in range(25)],.043,True)
-    walks.append([[x,s,'L'] for x,s in [(0,-16.38),(0,-24.4),(1.28,-24.4),(1.28,-30.8),(0,-30.8)]])
+    walks.append([[x,s,'L'] for x,s in [(0,-16.38),(0,-24.4),(1.42,-24.4),(1.42,-26.45),(1.28,-26.45),(1.28,-30.8),(0,-30.8)]])
     walks.append([[x,s,'C'] for x,s in [(q.thirdPublic[3],208.1),(GATE,208.1),(GATE,215.78),(4.8,215.78),(4.8,220)]])
     for h in (-1,1):
         walks.append([[x,s,'C'] for x,s in [(4.8,215.78),(h*5.32,215.78),(h*5.32,226.66),(h*3.1,226.66)]])

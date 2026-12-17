@@ -141,7 +141,7 @@ function trace(path,level){
  }
 }
 roundTrip([[4.35,222.65,"P"],[4.35,218.47,"D"],[0,218.47,"D"],[-4.35,218.47,"D"]])
-function foredeck(side){return [[-.65,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[0,-19,"W"],[side*5.25,-19,"W"],[side*5.25,-13,"W"],[side*8.9,-6.45,"W"],[side*10.42,-5,"W"],[side*10.42,-3,"W"],[side*p.stair_offset,-3,"W"],[side*p.stair_offset,5,"W"]]}
+function foredeck(side){return [[-.65,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[-.47,-23.65,"W"],[-.47,-19,"W"],[0,-19,"W"],[side*5.25,-19,"W"],[side*5.25,-13,"W"],[side*8.9,-6.45,"W"],[side*10.42,-5,"W"],[side*10.42,-3,"W"],[side*p.stair_offset,-3,"W"],[side*p.stair_offset,5,"W"]]}
 for(const [end,spec] of Object.entries(q.wellStairs)){
  const fore=end==='fore',high=fore?'L':'C',low=fore?'U':'V'
  const [s,top,bottom]=spec.stations

@@ -174,6 +174,14 @@ def boats(q,nav,batches,deck):
                         tackle.box('iron',X,Y,H-.129,.032,.175,.258,True)
                         tackle.rod('port',(X,Y,H),(X+j*.047,Y,H),.041,True,8)
                     tackle.rod('deck',(reach+j*.042,.074,2.97),(reach+j*.042,y+.074,bottom),.013,True,5)
+                # Pair of sheaves on each transverse pin with a raised rim.
+                for Y,H in [(0,3),(y,bottom)]:
+                    for j in (-1,1):
+                        X=reach+j*.046
+                        tackle.rod('port',(X-.031,Y,H),(X+.031,Y,H),.116,True,14)
+                        for k in (-1,1):
+                            a=X+k*.032
+                            tackle.rod('iron',(a,Y,H),(a+k*.008,Y,H),.124,True,14)
                 p.girder('iron',(reach,y,bottom),(reach,y,z-h+.1),.035,.035,True)
                 if not cut:
                     t=sign*L*.27

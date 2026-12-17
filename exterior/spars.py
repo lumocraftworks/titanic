@@ -67,13 +67,13 @@ def spars(q,batches,deck,nav):
     d.sweep('buff',[[(r*cos(i*tau/18),Y+.45+r*sin(i*tau/18),z+h) for i in range(18)]
                     for h,r in [(1.56,.19),(1.6,.18),(1.73,.12),(1.84,.115),(1.9,.042)]])
     d.rod('iron',(0,Y+.45,z+1.32),(0,Y+.45,z+1.58),.016,True)
-    def stay(high,x,u,level,section):
+    def stay(high,x,u,level,section,radius=.022):
         attach=Parts(batches,'StayFeet',section,(x,u,deck(x,u,level)))
         nav['obstacles'].append(['W' if u<0 else level,u-.14,u+.14,x-.098,x+.098])
         attach.box('iron',0,0,-.015,.196,.282,.083)
         attach.rod('iron',(0,0,.043),(0,0,.229),.048,n=6)
         low=(x,-u,attach.origin.z+.207)
-        d.rod('iron',high,low,.022,n=5)
+        d.rod('iron',high,low,radius,n=5)
         def point(t):return tuple((a-b)*t for a,b in zip(high,low))
         def collar(t):
             a,b,c=point(t)
@@ -93,43 +93,48 @@ def spars(q,batches,deck,nav):
                 attach.rod('port',(.065*j,.103*k,.061),(.065*j,.103*k,.09),.021,True,6)
         for a,b,r in [(.16,.33,.031),(.33,.42,.055),(.42,.83,.043),(.83,.91,.055)]:
             attach.rod('port',pin+a*direction,pin+b*direction,r,True,6)
-    for x,s in [(-9.9,-2),(9.9,-2),(0,-35),(-11.4,14),(11.4,14)]:
-        if s==-35:
-            # Take the forestay beyond the centre well.
-            s=-37.22
-        stay(axis(start,23),x,s,'B' if s<0 else 'W','bow' if s<0 else 'well')
-    for sign in [-1,1]:
-        for s,x,u,level,section in [(start,9.42,25.55,'T','bridge'),(q.mainmast,8,208,'P','stern'),(q.mainmast,9.7,167,'T','after')]:
-            stay(axis(s,33),x*sign,u,level,section)
-    # Four suspended aerial conductors. Spreader centres and sag are provisional.
-    a,b=axis(start,top-4)[1]-4,axis(q.mainmast,top-4)[1]+4
-    for y,s in [(a,start),(b,q.mainmast)]:
-        d.rod('deck',(-3.048,y,top-4.5),(3.048,y,top-4.5),.059)
-        for x in [-2.95,2.95]:
-            d.rod('iron',axis(s,top-4),(x,y,top-4.5),.021,n=5)
-        # Halyard block and cheeks at the mast attachment.
-        P=axis(s,top-4)
-        d.rod('iron',(-.12,P[1],P[2]),(.12,P[1],P[2]),.17,n=12)
-        for sign in [-1,1]:
-            d.rod('iron',(sign*.11,P[1],P[2]),(sign*.145,P[1],P[2]),.203,n=12)
-    end,feed,sag=q.aerial
-    def height(y):
-        t=(y-a)/(b-a)
-        return top-4.5-4*sag*t*(1-t)
-    tap=(a-1.524-end)/2
-    feed_z=deck(0,feed,'T')+3.07
-    lead=Parts(batches,'Wireless','bridge',(0,0,0))
-    lead.rod('iron',(0,-feed,feed_z-.05),(0,-feed,feed_z+.47),.108,n=12)
-    for i in range(4):
-        h=feed_z+.14+.079*i
-        lead.rod('chalk',(0,-feed,h),(0,-feed,h+.042),.152,True,12)
-    for x in [-3.048,-1.2192,1.2192,3.048]:
-        # Split at the actual T and the after insulator, with a supporting tail.
-        for u,v in [(a-1.524,tap),(tap,-end),(-end-1.524,b)]:
-            d.pipe('iron',[(x,y,height(y)) for y in [u+(v-u)*i/12 for i in range(13)]],.015,n=4)
-        for y in [a,-end]:
-            d.rod('iron',(x,y,height(y)),(x,y-1.524,height(y-1.524)),.034,n=6)
-            for shift in [.09,1.43]:
-                u=y-shift
-                d.rod('port',(x,u,height(u)),(x,u-.105,height(u-.105)),.069,n=8)
-        d.rod('iron',(x,tap,height(tap)),(0,-feed,feed_z+.46),.013,n=5)
+        return low
+    # Read, Standing Rigging figs 11-16. Three lower shrouds per side.
+    for (x,first,pitch),s,level,section in zip(q.shrouds62,(start,q.mainmast),('W','C'),('well','stern')):
+        for sign in (-1,1):
+            upper=axis(s,23)
+            feet=[]
+            ladder=Parts(batches,'Ratlines',section,(0,0,0))
+            for i in range(3):
+                st=first+i*pitch
+                eye=(sign*.46,upper[1]-(i-1)*.084,23)
+                d.rod('iron',upper,eye,.052)
+                feet.append((stay(eye,sign*x,st,level,section),eye))
+            for j in range(1,77):
+                t=j/77
+                if t>.93:break
+                a,b=[tuple(u+t*(v-u) for u,v in zip(low,high)) for low,high in feet[1:]]
+                ladder.rod('iron',a,b,.012,True,5)
+            # Pin rail between the two after chainplates. Return the hoist
+            # to the same side of the mast as its lead block, clear of the shaft.
+            low=feet[1][0]
+            rail=Parts(batches,'BelayingRail',section,(low[0],-low[1],low[2]))
+            for j in (0,1):
+                rail.rod('iron',(0,-pitch*j,0),(0,-pitch*j,.83),.028)
+            rail.box('deck',0,-pitch/2,.79,.15,pitch+.12,.06)
+            for i in range(5):
+                Y=-pitch*(i+.5)/5
+                rail.rod('buff',(0,Y,.67),(0,Y,.98),.017,True)
+                rail.rod('deck',(0,Y,.9),(0,Y,1),.029,True)
+            p=(low[0],low[1]-pitch*.5,low[2]+.89)
+            if sign==1:d.rod('iron',(.14,axis(s,top-4)[1],top-4),p,.011,n=5)
+            # Paired lower forestays, then separate middle and upper backstays.
+            if s==start:
+                stay(upper,sign*.09,-18.16,'B','bow')
+                for z,u in [(33,12.23),(43,10.87)]:
+                    stay(axis(s,z),sign*12.54,u,'W','well',.016)
+            else:
+                stay(upper,sign*.38,165.07,'T','after')
+                for z,u in [(33,188.12),(43,189.41)]:
+                    stay(axis(s,z),sign*13.12,u,'C','stern',.016)
+    for z,u,r in [(33,-36.98,.017),(43,-37.54,.012)]:
+        stay(axis(start,z),0,u,'B','bow',r)
+    for z,u in [(33,153.1),(43,137.1)]:
+        d.rod('iron',axis(q.mainmast,z),(0,-u,deck(0,u,'T')+2.95),.016 if z==33 else .012,n=5)
+    from wireless62 import antenna
+    antenna(q,batches,deck,axis)
