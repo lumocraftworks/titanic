@@ -2,6 +2,7 @@
 from math import sin,cos,tau
 from fittings import Parts
 from skin import zone
+from drive113 import drive
 
 IN=.0254
 
@@ -61,12 +62,12 @@ def build(q,nav,batches):
         for sign in (-1,1):
             # Pump and compound drive share a transverse shaft.
             s=centre+sign*5.14
-            d=item('Circulator',hand*7.13,s,4.42,2.13,impeller=63,bore=29)
+            d=item('Circulator',hand*7.13,s,4.42,2.13,impeller=63,bore=29,stroke=15)
             d.box('iron',0,0,0,4.4,2.07,.16,True)
             x=-hand*1.27
             def axle(u,v,r,mat):
                 d.rod(mat,(u,0,1.1),(v,0,1.1),r,True,28)
-            axle(x,hand*1.97,.108,'buff')
+            drive(d,hand,zone(s),inventory[-1][5])
             R=63*IN/2+.092
             axle(x-.41,x+.41,R,'buff')
             for j in [-1,1]:
@@ -80,7 +81,6 @@ def build(q,nav,batches):
                 drum(d,X,0,1.92,.67,r)
                 for j in [-1,1]:
                     d.girder('iron',(X,j*.55,.16),(X,j*.18,1.92),.1,.12,True)
-                d.rod('buff',(X,0,1.1),(X,0,1.92),.065,True,14)
             pipe=29*IN/2+.026
             # Return below the inspection floor inside the outboard obstacle.
             d.pipe('iron',[(x-hand*.44,0,1.1),(x-hand*.79,0,1.1),

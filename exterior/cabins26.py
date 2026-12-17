@@ -44,12 +44,17 @@ def fit(q,nav,batches,deck):
         return Parts(batches,'Cabin26'+name,'amidships',(x,s,deck(x,s,'C')+dz),axis)
     def block(x,s,w,l):nav['obstacles'].append(['C',s-l/2,s+l/2,x-w/2,x+w/2])
     for u,v,side in [(a,b,1),(c,d,-1),(d,e,1),(e,f,1)]:
-        # Two berths against the outer bulkhead with individual bedsteads.
+        # Study 110. Fore bed wall and outboard settee only in the C-80 comparison.
+        special=u==e
+        if special:side=-1  # washstand against after wall
         for sign in (-1,1):
             x=1.13-shell
             s=u+.66 if sign<0 else v-.66
-            t=part('Bed',x,s)
-            block(x,s,2.04,1.01)
+            if special:
+                x,s=(-11.72 if sign<0 else -9.0),u+1.12
+                block(x,s,1.01,2.04)
+            else:block(x,s,2.04,1.01)
+            t=part('Bed',x,s,(0,1) if special else (1,0))
             for z,h,w,l,m in [(.25,.13,2,.98,'deck'),(.38,.17,1.96,.96,'chalk'),(.55,.076,1.39,.98,'chalk')]:
                 cushion(t,m,.26 if z==.55 else 0,0,z,w,l,h)
             cushion(t,'chalk',-.708,0,.55,.41,.74,.119)
@@ -57,7 +62,8 @@ def fit(q,nav,batches,deck):
         s=(v+u)/2
         x=-8.78
         s-=side*.56
-        t=part('Sofa',x,s)
+        if special:x,s=.45-shell,(u+v)/2+.18
+        t=part('Sofa',x,s,(-1,0) if special else (1,0))
         block(x,s,.72,1.68)
         t.box('deck',0,0,.13,.61,1.63,.2,True)
         t.box('deck',.261,0,.27,.13,1.64,.61,True)
@@ -67,14 +73,16 @@ def fit(q,nav,batches,deck):
             for k in [-1,1]:t.box('deck',k*.22,j*.7,0,.087,.083,.14,True)
         s=(u+.37 if side>0 else v-.37)
         x=-9.754
+        inset=.03 if special else 0
+        if special:x,s=-11.74,v-.345
         t=part('Vanity',x,s)
-        block(x,s,.918,.56)
-        t.box('deck',0,0,.05,.87,.48,.76,True)
-        t.box('chalk',0,0,.81,.912,.526,.052,True)
+        block(x,s,.918,.56-2*inset)
+        t.box('deck',0,0,.05,.87,.48-2*inset,.76,True)
+        t.box('chalk',0,0,.81,.912,.526-2*inset,.052,True)
         for z,r in [(.855,.186),(.89,.202),(.93,.222)]:
             t.rod('chalk',(0,0,z),(0,0,z+.043),r,True,16)
-        t.box('deck',0,.256*side,1.08,.677,.034,.798,True)
-        t.box('glass',0,.234*side,1.119,.606,.023,.708,True)
+        t.box('deck',0,(.256-inset)*side,1.08,.677,.034,.798,True)
+        t.box('glass',0,(.234-inset)*side,1.119,.606,.023,.708,True)
         for j in [-1,1]:
             t.pipe('buff',[(j*.13,.2*side,.85),(j*.13,.2*side,1.046),(j*.13,.106*side,1.046)],.016,True)
         # Free-standing table and chair in the clear space between bed feet and sofa.
@@ -82,6 +90,7 @@ def fit(q,nav,batches,deck):
         # Study 98. Keep the chair at least 50 mm clear of the vanity.
         # On the shorter plans move the table and chair together.
         s=(u+v)/2-side*min(.13,(v-u)/2-.65-.245-.625-.05)
+        if special:x,s=-9.89,u+.49
         t=part('Table',x,s)
         block(x,s,.625,.625)
         for z,r,h in [(0,.21,.06),(.06,.054,.614),(.674,.31,.044)]:t.rod('deck',(0,0,z),(0,0,z+h),r,True,16)

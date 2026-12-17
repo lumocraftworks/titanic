@@ -294,10 +294,10 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 293,PressLeaf,C-118 wardrobe,-2.511,90.909,-4.447,,,Complete,"Storage only, shelves behind paired panels"
 294,PressLeaf,C-120 wardrobe,-2.511,95.071,-4.464,,,Complete,"Storage only, shelves behind paired panels"
 295,PressLeaf,C-120 wardrobe,-2.511,95.459,-4.464,,,Complete,"Storage only, shelves behind paired panels"
-296,PressLeaf,C-122 wardrobe,-5.234,95.221,-4.472,,,Complete,"Storage only, shelves behind paired panels"
-297,PressLeaf,C-122 wardrobe,-4.846,95.221,-4.472,,,Complete,"Storage only, shelves behind paired panels"
-298,PressLeaf,C-124 wardrobe,-3.351,96.299,-4.470,,,Complete,"Storage only, shelves behind paired panels"
-299,PressLeaf,C-124 wardrobe,-3.739,96.299,-4.470,,,Complete,"Storage only, shelves behind paired panels"
+296,PressLeaf,C-122 wardrobe,-5.654,94.361,-4.470,,,Complete,"Storage only, shelves behind paired panels"
+297,PressLeaf,C-122 wardrobe,-5.266,94.361,-4.470,,,Complete,"Storage only, shelves behind paired panels"
+298,PressLeaf,C-124 wardrobe,-3.351,95.439,-4.466,,,Complete,"Storage only, shelves behind paired panels"
+299,PressLeaf,C-124 wardrobe,-3.739,95.439,-4.466,,,Complete,"Storage only, shelves behind paired panels"
 300,PressLeaf,C-126 wardrobe,-4.971,98.899,-4.485,,,Complete,"Storage only, shelves behind paired panels"
 301,PressLeaf,C-126 wardrobe,-5.359,98.899,-4.485,,,Complete,"Storage only, shelves behind paired panels"
 302,PressLeaf,C-128 wardrobe,-5.359,103.368,-4.504,,,Complete,"Storage only, shelves behind paired panels"
@@ -637,8 +637,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 636,RoomLeaf,Port steward station,-7.030,84.200,-4.560,X594,C022 C265,Complete,Clear centre line and fitted adjoining space
 637,RoomLeaf,C-114,-7.030,86.440,-4.584,X596,C022 C267,Complete,Clear centre line and fitted adjoining space
 638,RoomLeaf,C-116,-7.030,90.590,-4.625,X597,C022 C268,Complete,Clear centre line and fitted adjoining space
-639,RoomLeaf,C-122,-7.030,92.830,-4.633,X599,C022 C272,Complete,Clear centre line and fitted adjoining space
-640,RoomLeaf,C-124,-7.030,96.550,-4.648,X600,C022 C274,Complete,Clear centre line and fitted adjoining space
+639,RoomLeaf,C-122,-5.180,92.210,-4.622,X599,C031 C272,Complete,Clear centre line and fitted adjoining space
+640,RoomLeaf,C-124,-7.030,95.560,-4.644,X600,C022 C274,Complete,Clear centre line and fitted adjoining space
 641,RoomLeaf,C-126,-7.030,98.980,-4.657,X602,C022 C276,Complete,Clear centre line and fitted adjoining space
 642,RoomLeaf,C-128,-7.030,103.287,-4.674,X603,C022 C277,Complete,Clear centre line and fitted adjoining space
 643,RoomLeaf,C-130,-7.030,104.527,-4.679,X604,C022 C278,Complete,Clear centre line and fitted adjoining space

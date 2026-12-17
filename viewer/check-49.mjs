@@ -37,7 +37,7 @@ for(const [i,[name,x,s,w,h,d]] of nav.aux49.entries()){
  for(const [other,u,v,W,H] of nav.aux49.slice(i+1)){
    assert(Math.abs(x-u)>=(w+W)/2||Math.abs(s-v)>=(h+H)/2,name+' overlaps '+other)
  }
- if(name==='Circulator')assert.deepEqual(d,{impeller:63,bore:29})
+ if(name==='Circulator')assert.deepEqual(d,{impeller:63,bore:29,stroke:15})
  if(name==='DualAir')assert.deepEqual(d,{bore:36,stroke:21})
  if(name==='MainFeed')assert.deepEqual(d,{bore:14,stroke:28,steam:19})
  if(name==='Hotwell')assert.deepEqual(d,{bore:14,stroke:24,steam:14})

@@ -2,6 +2,7 @@
 from math import cos,sin,tau
 from fittings import Parts
 from skin import zone
+from third104 import edge
 from craft34 import cushion
 
 LENGTH=1.95
@@ -65,6 +66,7 @@ def fit(w,a,b,l,r,door=0):
             return level(X+u*dx+v*ds,s+u*ds-v*dx)-z
         t=Parts(w.batches,'ThirdBerth59',zone(s),(X,s,z),(dx,ds))
         stack(t,floor,ds*door if door and ds else dx*w.hand if dx and not door else 1)
+        if w.k=='n':edge(w.batches,(X,s,z),(dx,ds))
         w.nav.setdefault('thirdBerths59',[]).append([w.k,X,s,width,depth])
         w.nav['obstacles'].append([w.k,s-depth/2,s+depth/2,X-width/2,X+width/2])
 

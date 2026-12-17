@@ -136,9 +136,11 @@ def layout(p):
                 side(k,a+1.95,b,0,3.05,n+4,('a',1.62))
             else:
                 side(k,a,b-1.6,0,3.05,n+6,('f',1.62))
-                side(k,a,b-1.6,3.05,7.03,n+8,('o',a+.62))
+                # Study 111. The C-122/124 partition is offset from the bath wall.
+                partition111=b-2.46 if port else b-1.6
+                side(k,a,partition111,3.05,7.03,n+8,('f',5.18) if port else ('o',a+.62))
                 side(k,b-1.6,b,0,3.05,'private bath '+str(n+6),('f',1.62))
-                side(k,b-1.6,b,3.05,7.03,124 if port else 'linen press',('o',b-.81))
+                side(k,partition111,b,3.05,7.03,124 if port else 'linen press',('o',partition111+.66 if port else b-.81))
         side(k,w+g,100.6,0,3.3,'shared washroom',('f',1.54))
         row(k,w+g,115,3.3,7.03,[126,128,130,132,134,136] if port else ['pantry','service',117,119,121,'Marconi and postal staff'],'o')
         side(k,115,117.36,2.8,7.03,'maids and valets station',('o',116.17))
@@ -225,4 +227,9 @@ def build(q,nav,floor,wall,box):
             cuts=sorted(d for d in portals[axis,c] if a<d[0]<b)
             wall('C',c,a,b,cuts,axis=='x','roomDoors')
     nav['roomDoors']=[r for r in nav['roomDoors'] if r not in nav['suiteDoors']]
+    # Keep the existing link and leaf order after switching C-122 to a transverse wall.
+    scheduled=nav['roomDoors']
+    c122=next(d for d in scheduled if d[4]=='C-122')
+    scheduled.remove(c122)
+    scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]=='C-124'),c122)
     assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

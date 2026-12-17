@@ -126,6 +126,21 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        # Study 111. Preserve both bed heads and the original furniture sizes.
+        if name=='C-122':
+            fixed('Bed',r-.52,a+1.085,.84,1.97,-1,0)
+            fixed('Sofa',l+.43,b-.99,.66,1.78,1,0)
+            fixed('Basin',-4.48,b-.34,.73,.48,1,1)
+            fixed('Press',-5.46,b-.355,.79,.51,1,1)
+            fixed('Seat',l+.345,a+.345,.49,.49,1,0)
+            return
+        if name=='C-124':
+            fixed('Bed',r-1.085,b-.52,1.97,.84,1,1)
+            fixed('Basin',-5.565,b-.34,.73,.48,1,1)
+            fixed('Press',r-.495,a+.355,.79,.51,-1,1)
+            fixed('Desk',(l+r)/2,a+.33,.89,.46,-1,1)
+            fixed('Seat',-4.285,a+.345,.49,.49,-1,1)
+            return
         if name=='C-41':
             # Keep the original furniture dimensions and open an aisle to the press.
             fixed('Bed',l+.4665,a+1.05,.733,1.90,1,0)

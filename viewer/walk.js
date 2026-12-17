@@ -373,9 +373,13 @@ views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.
 shortcuts.push('BERTH59')
 for(const [id,name,x,s,yaw,pitch,k] of [
  ['CABIN106','C-117 · Washstand approach',4.6,105,-2.55,-.31,'C'],
- ['SUITE107','C-80 · Ceiling rings and side lights',-9.475,105.85,-1.77,.03,'C'],
+ ['SUITE107','C-80 · Ceiling rings and side lights',-10.51,107.34,-1.12,.28,'C'],
  ['PORT108','G Deck · Port four-berth cabin',-4.73,190.1525,-Math.PI/2,-.14,'n'],
  ['PUMP109','Turbine room · Air pump glands',3.96,148.39,Math.PI/2,.65,'ER'],
+ ['SUITE110','C-80 · Paired beds',-10.35,107.50,0,-.42,'C'],
+ ['CABIN111','C-124 · Revised partition',-6.45,95.56,1.8,-.34,'C'],
+ ['BERTH112','G Deck · After four-berth cabin',4.73,192.6575,Math.PI/2,-.14,'n'],
+ ['DRIVE113','Turbine room · Compound drive',4.06,142.17,2.18,.21,'ER'],
  ['WELL105','Forward well · Port crew entrance',-6.46,5,.055,-.095,'W'],
  ['SUITE102','C-76 · Wall panels and coffered ceiling',-9.5,100.125,-1.35,.035,'C'],
  ['BERTH103','C-41 · Berth fittings',-.86,20.38,-2.22,-.31,'C'],

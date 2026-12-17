@@ -1,3 +1,4 @@
+import {pilotFixtures} from './pilot-fixtures.mjs'
 // Study 98. Include bespoke rooms and variable door widths in the study 74 enclosure test.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -139,21 +140,6 @@ for(const row of rooms){
 console.log(rooms.length,'cabins,',lights,'lights,',count,'rays,',fixtures,'footprints and',trials,'threshold trials passed')
 return {lights,fixtures,count}
 }
-// The four pilot suites use cabins26 geometry instead of fit28. Identify
-// their collision footprints by dimensions and require a full inventory.
-function pilotFixtures([room,a,b,l,r]){
- const side=room==='C-76'?-1:1
- const items=nav.obstacles.filter(([deck,u,v,x,y])=>deck==='C'&&u>a&&v<b&&x>l&&y<r).map(([,u,v,x,y])=>{
-   const w=y-x,h=v-u,s=(u+v)/2
-   const match=[[2.04,1.01,'Bed',s<(a+b)/2?-1:1,1],[.72,1.68,'Sofa',-1,0],
-     [.918,.56,'Vanity',-side,1],[.625,.625,'Table',-1,0],[.49,.49,'Seat',-1,0]]
-     .find(([W,H])=>Math.abs(W-w)<.001&&Math.abs(H-h)<.001)
-   assert(match,room)
-   return [room,match[2],(x+y)/2,s,w,h,match[3],match[4]]
- })
- assert.deepEqual(items.map(t=>t[1]).sort(),['Bed','Bed','Seat','Sofa','Table','Vanity'])
- return items
-}
 const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1).filter(line=>/^C-(74|76|78|80|9[5-9]|10[0-9]|11[0-6]),/.test(line))
 assert.deepEqual(rows.map(t=>t.split(',')[0]),[74,76,78,80,...Array.from({length:22},(_,i)=>95+i)].map(i=>'C-'+i))
 assert.deepEqual(inspect(rows.slice(4)),{lights:9,count:25373,fixtures:110})
@@ -235,7 +221,7 @@ try{
        // fit28 puts the pillow on local +X. The bespoke beds put it on -X.
        const transverse=sign>0?'starboard':'port',longitudinal=sign>0?'aft':'forward'
        const front=axis?(sign>0?'forward':'aft'):transverse
-       const head=kind!=='Bed'?'':pilot?'port':axis?transverse:longitudinal
+       const head=kind!=='Bed'?'':pilot?(room==='C-80'?'forward':'port'):axis?transverse:longitudinal
        const basin=kind==='Vanity'?'suite basin':kind==='Basin'?'stand 67':''
        csv.push([room,kind,fx,fs,offset.toFixed(3),gap.toFixed(3),u,v,N/10,n/10,k/40,front,head,basin].join(','))
      }

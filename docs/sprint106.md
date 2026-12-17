@@ -21,3 +21,5 @@ Nine short banks now use a 550 mm wide washstand facing out from the inner parti
 The revised ledger records 107 successful approaches, including all 22 washstands. The four unresolved entries all belong to C-124. That room passes the enclosure test, not a furnishing or accessibility sign-off. Do not disguise the problem by shortening the mattress. The [original registration](sprint28.md) flags its uncertain single-berth symbol. Recheck both adjoining partitions against the plan. The closed-door survey does not simulate individual passengers or luggage.
 
 [Inspect the C-117 washstand](views/review109/109-CABIN106.jpg)
+
+[Study 111](sprint111.md) supersedes this C-124 fit. The current ledger uses a revised partition and reaches 111 of 111 fittings.

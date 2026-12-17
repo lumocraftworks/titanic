@@ -5,7 +5,14 @@ import {doorSystem} from './doors.js'
 import {inspect} from './check-98.mjs'
 const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1).filter(line=>/^C-(11[7-9]|1[2-4][0-9]),/.test(line))
 assert.equal(rows.length,22)
-assert.deepEqual(inspect(rows),{lights:0,count:24572,fixtures:111})
+assert.deepEqual(inspect(rows),{lights:0,count:24597,fixtures:111})
+// Study 111. Keep the alley opening and the transverse crossing distinct.
+for(const [name,a,b,s,x,axis] of [['C-122',92.21,94.90,92.21,-5.18,'s'],['C-124',94.90,97.36,95.56,-7.03,'x']]){
+ assert.deepEqual(nav.accommodation.find(o=>o[0]===name),[name,a,b,-7.03,-3.05,'C'])
+ assert.deepEqual(nav.roomDoors.filter(o=>o[4]===name),[['C',s,x,.86,name,axis]])
+ const leaf=nav.leaves.find(o=>o.kind==='room'&&o.label===name)
+ assert(leaf&&(axis==='x'?leaf.us:leaf.ux)===-1,name+' hinge')
+}
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 function target(d,x,s){
  const dx=d.x-x,dz=d.s-s,len=Math.hypot(dx,dz)
@@ -96,8 +103,7 @@ try{
 }finally{useDoorCollision(null)}
 assert.equal(csv.length,112)
 const missed=csv.slice(1).map(r=>r.split(',')).filter(r=>!r[2]).map(r=>r[0]+' '+r[1])
-// Allow new successful approaches, reject any new obstruction.
-for(const item of missed)assert(['C-124 Bed','C-124 Press','C-124 Desk','C-124 Seat'].includes(item),item)
+assert.deepEqual(missed,[])
 console.log('Unresolved approaches',missed)
 const data=csv.join('\n')+'\n',file='docs/spaces/returns106.csv'
 if(process.argv.includes('--write106'))writeFileSync(file,data)

@@ -222,10 +222,10 @@ C011,C,Forward well and third-class promenade,plan envelope,15.24,28,X033 X105 X
 C017,C,Forward Grand and lifts,plan envelope,11.75,15.83,X053 X054 X055 X056 X057 X338 X416 X417 X434 X435 X484 X485,,X131 X132 X135 X136 X139 X140,X1140,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
 C019,C,Purser’s office,estimate,1.58,3.86,X348,,,,unreviewed,S18,,,,individual boundaries and access,,
 C021,C,Enquiry and telegram office,estimate,5.55,3.86,X349,,,X1014,unreviewed,S18,,,,individual boundaries and access,,
-C022,C,First-class cabin alley · port,plan envelope,69.25,1.3,X338 X340 X398 X399 X400 X401 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X507 X508 X509 X589 X590 X591 X592 X593 X594 X595 X596 X597 X598 X599 X600 X601 X602 X603 X604 X605 X606 X607 X608 X609 X610 X611,,,,unreviewed,S18,,,,individual boundaries and access,,
+C022,C,First-class cabin alley · port,plan envelope,69.25,1.3,X338 X340 X398 X399 X400 X401 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X507 X508 X509 X589 X590 X591 X592 X593 X594 X595 X596 X597 X598 X600 X601 X602 X603 X604 X605 X606 X607 X608 X609 X610 X611,,,,unreviewed,S18,,,,individual boundaries and access,,
 C023,C,First-class cabin alley · starboard,plan envelope,69.25,1.3,X339 X341 X550 X551 X552 X553 X554 X555 X556 X557 X558 X559 X560 X561 X562 X563 X564 X565 X566 X636 X637 X638 X639 X640 X641 X642 X643 X644 X645 X646 X647 X648 X649 X650 X651 X652 X653 X654 X655 X656,,,,unreviewed,S18,,,,individual boundaries and access,,
 C085,C,First-class cross passage,plan envelope,1.0,14.06,X595 X621 X622 X642,,,,unreviewed,S18,,,,individual boundaries and access,,
-C031,C,First-class cross passage,plan envelope,1.0,14.06,X598 X623 X624 X625 X626 X645,,,,unreviewed,S18,,,,individual boundaries and access,,
+C031,C,First-class cross passage,plan envelope,1.0,14.06,X598 X599 X623 X624 X625 X626 X645,,,,unreviewed,S18,,,,individual boundaries and access,,
 C032,C,First-class cross passage,plan envelope,1.0,14.06,X601 X629 X630 X648,,,,unreviewed,S18,,,,individual boundaries and access,,
 C036,C,No. 3 casing,plan envelope,11,6.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
 C038,C,Service stair landing,plan envelope,2.36,5.6,X089 X090,,,,service stair,INQ S24 S25,,0.9144 m flight,,landing offsets,2026-12-15,2026-12-15
@@ -823,9 +823,9 @@ C268,C,C-116,14b · arrangement inferred,2.695,3.98,X597,,,,C accommodation,NARA
 C269,C,Port private bath 114,14b · arrangement inferred,1.95,3.05,X620,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C270,C,C-118,14b · arrangement inferred,3.44,3.05,X623,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C271,C,C-120,14b · arrangement inferred,3.55,3.05,X625 X627,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C272,C,C-122,14b · arrangement inferred,3.55,3.98,X599,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C272,C,C-122,14b · arrangement inferred,2.69,3.98,X599,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C273,C,Port private bath 120,14b · arrangement inferred,1.6,3.05,X627,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C274,C,C-124,14b · arrangement inferred,1.6,3.98,X600,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C274,C,C-124,14b · arrangement inferred,2.46,3.98,X600,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C275,C,Port shared washroom,14b · arrangement inferred,2.24,3.3,X629 X1448 X1449 X1450,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C276,C,C-126,14b · arrangement inferred,2.7733,3.73,X602,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C277,C,C-128,14b · arrangement inferred,2.7733,3.73,X603,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15

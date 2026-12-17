@@ -1,17 +1,16 @@
-"""R36-197 and R36-207, paired after G Deck. See study 104 for comparative limits."""
+"""Four washstands and 32 berth stacks aft on G Deck. See study 104 for comparative limits."""
 from fittings import Parts
 from skin import zone
 
 def build(q,nav,batches,deck):
-    for side in (-1,1):
-        fit(nav,batches,deck,side)
+    for row in nav['thirdWash59']:
+        if row[0]=='n':
+            fit(nav,batches,deck,*row)
 
-def fit(nav,batches,deck,side):
-    k,a,b,l,r,name=next(row for row in nav['lowerRooms']
-        if row[0]=='n' and row[1]<190.1525<row[2] and row[3]<5*side<row[4])
-    def inside(row):
-        return row[0]==k and l<row[1]<r and a<row[2]<b
-    (_,x,s),=filter(inside,nav['thirdWash59'])
+def fit(nav,batches,deck,k,x,s):
+    side=1 if x>0 else -1
+    _,_,_,l,r,_=next(row for row in nav['lowerRooms']
+        if row[0]==k and row[1]<s<row[2] and row[3]<x<row[4])
     # Local X along ship, Y inboard. Land the backboard on the existing wall
     # face. The earlier stand has disconnected mirror, hooks and floor vent.
     t=Parts(batches,'WashMount104',zone(s),(x,s,deck(x,s,k)),(0,-side))
@@ -34,19 +33,15 @@ def fit(nav,batches,deck,side):
         t.box('iron',0,.093,.104+j*.068,.403,.019,.017,True)
     t.rod('buff',(0,.205,1.026),(0,.205,1.083),.011,True)
     t.rod('buff',(-.052,.205,1.083),(.052,.205,1.083),.011,True)
-    # Retain both tier heights and the original aisle. Edge caps, locating
-    # collars and fixings stay inside the existing stack footprint.
-    beds=list(filter(inside,nav['thirdBerths59']))
-    assert len(beds)==2
-    for _,u,v,w,d in beds:
-        assert w==1.95 and d==.64
-        hand=1 if v>s else -1
-        t=Parts(batches,'BerthEdge104',zone(v),(u,v,deck(u,v,k)),(hand,0))
-        for z in (.33,1.23):
-            top=z-.021+(.237 if z>1 else .18)
-            t.box('deck',0,.296,top-.005,1.935,.046,.019,True)
-            for i in (-1,1):
-                for j in (-1,1):
-                    t.rod('iron',(i*.944,j*.288,z+.056),(i*.944,j*.288,z+.092),.028,True,12)
-                for h in (z+.014,top-.032):
-                    t.rod('buff',(i*.886,.311,h),(i*.886,.319,h),.013,True)
+
+def edge(batches,origin,direction):
+    # Use the actual frame axes so sideboards always face the aisle.
+    t=Parts(batches,'BerthEdge104',zone(origin[1]),origin,direction)
+    for z in (.33,1.23):
+        top=z-.021+(.237 if z>1 else .18)
+        t.box('deck',0,.296,top-.005,1.935,.046,.019,True)
+        for i in (-1,1):
+            for j in (-1,1):
+                t.rod('iron',(i*.944,j*.288,z+.056),(i*.944,j*.288,z+.092),.028,True,12)
+            for h in (z+.014,top-.032):
+                t.rod('buff',(i*.886,.311,h),(i*.886,.319,h),.013,True)

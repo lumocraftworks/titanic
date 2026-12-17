@@ -13,3 +13,5 @@ Figure 103 shows the bed heads on a wall perpendicular to the two lights. The se
 The [generator](../exterior/suite107.py) uses both suite and general cabin door schedules. Using the suite list alone put a panel over the after bath approach. The integrated body survey detected that clash. Run node viewer/check-107.mjs to probe both windows, four openings, the ceiling rings and the bowl in the exported GLB. Use SUITE107 to inspect the result.
 
 [C-80 ceiling, beds and lights](views/review109/109-SUITE107.jpg)
+
+[Study 110](sprint110.md) tests the longitudinal arrangement and replaces the transverse beds shown above.
