@@ -40,7 +40,11 @@ try{
    assert.match(await p.innerText('#reviewCount'),/^0 records/)
    await p.fill('#reviewSearch','X052/2')
    assert.match(await p.innerText('#reviewList'),/landings/)
+   // Study 216 reaches the lift approach, while the port F alley
+   // still crosses away from the registered midpoint.
    await p.fill('#reviewSearch','X1128/1')
+   assert.match(await p.innerText('#reviewCount'),/^0 records/)
+   await p.fill('#reviewSearch','X1109/1')
    assert.match(await p.innerText('#reviewList'),/Offset crossing in both directions/)
    await click('#reviewReset')
    await click('#reviewGroups button:first-child')
