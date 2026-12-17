@@ -484,7 +484,7 @@ X244,threshold,Forward screen,model · opening or closed leaf,1.25,A002,1,A,27.4
 X245,threshold,Gallery door,model · opening or closed leaf,0.78,A006 A034,1,A,62.5,-6.8,
 X246,threshold,Forward entrance,model · opening or closed leaf,0.93,B002 B005,1,B,18.12,-3.71,
 X247,threshold,Second-class landing,model · opening or closed leaf,2.89,B043,1,B,163.095,-3.05,
-X248,threshold,Boarding lobby,model · opening or closed leaf,1.75,B014 B016,1,B,62.74,-8.06,
+X248,threshold,Boarding lobby,model · opening or closed leaf,1.75,B014 B016,1,B,61.86,-8.06,
 X249,threshold,Well return,model · opening or closed leaf,1.19,C052,1,C,182.85,-12.015,
 X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,1,D,-11.29,1.28,U
 X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E004,2,E,-11.29,1.28,E
@@ -502,7 +502,7 @@ X257,threshold,Forward screen,model · opening or closed leaf,1.25,A003,1,A,27.4
 X258,threshold,Gallery door,model · opening or closed leaf,0.78,A007 A035,1,A,62.5,6.8,
 X259,threshold,Forward entrance,model · opening or closed leaf,0.93,B002 B005,1,B,18.12,3.71,
 X260,threshold,Second-class landing,model · opening or closed leaf,2.89,B043,1,B,163.095,3.05,
-X261,threshold,Boarding lobby,model · opening or closed leaf,1.75,B015 B016,1,B,62.74,8.06,
+X261,threshold,Boarding lobby,model · opening or closed leaf,1.75,B015 B016,1,B,61.86,8.06,
 X262,threshold,Well return,model · opening or closed leaf,1.19,C053,1,C,182.85,12.015,
 X263,threshold,Firemen’s tunnel exit,model · fit inferred,0.96,Tunnel001 Hold004 Hold005,1,Tunnel,22.1764,0,Pipe
 X263,threshold,Firemen’s tunnel exit,model · fit inferred,0.96,Tunnel001 Hold004 Hold005,2,Hold,22.1764,0,Pipe
@@ -1109,8 +1109,8 @@ X788,door,Verandah café and palm court · port,model,,A070 A073,1,A,164.6,-5.6,
 X789,door,Verandah café and palm court · starboard,model,,A071 A073,1,A,164.6,5.6,
 X790,open edge,Cabin cross passage · port,model · 14b forward cabins · fit inferred,1.06,B008 B006,1,B,33.81,-4.36,B
 X791,open edge,Cabin cross passage · starboard,model · 14b forward cabins · fit inferred,1.06,B009 B007,1,B,33.81,4.36,B
-X792,door,Forward Grand Staircase and lifts,model · 14b opening · fit inferred,1.68,B011 B014,1,B,58.23,-8.06,
-X793,door,Forward Grand Staircase and lifts,model · 14b opening · fit inferred,1.68,B011 B015,1,B,58.23,8.06,
+X792,review,Forward Grand · continuous lobby wall,14b · superseded opening · closed boundary,,B011 B014,1,B,58.23,-8.06,
+X793,review,Forward Grand · continuous lobby wall,14b · superseded opening · closed boundary,,B011 B015,1,B,58.23,8.06,
 X794,door,Boarding lobby · port,model,,B014 B017,1,B,64.6,-11.47,
 X795,door,Boarding lobby · starboard,model,,B015 B018,1,B,64.6,11.47,
 X796,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,83.695,-4.62,B
@@ -1494,8 +1494,8 @@ X1173,open edge,Second-class covered promenade · port ↔ Aft well side walk ·
 X1174,open edge,Second-class covered promenade · starboard ↔ Aft well side walk · starboard,inferred · circulation study,,C053 C067,1,C,182.88,11.075,
 X1175,open edge,Working passage 15.7 ↔ Forward Grand Staircase and lifts,inferred · circulation study,,E011 E055,1,E,57.825,-4.4846,
 X1176,open edge,Starboard passenger alley 55.9 ↔ Forward Grand Staircase and lifts,inferred · circulation study,,E017 E055,1,E,57.825,6.18,
-X1177,door,Forward Grand · forward lobby pair,model · 14b opening · fit inferred,1.68,B011 B014,1,B,54.95,-8.06,
-X1178,door,Forward Grand · forward lobby pair,model · 14b opening · fit inferred,1.68,B011 B015,1,B,54.95,8.06,
+X1177,door,Forward Grand · forward lobby pair,model · 14b opening · fit inferred,1.68,B011 B014,1,B,56.67,-8.06,
+X1178,door,Forward Grand · forward lobby pair,model · 14b opening · fit inferred,1.68,B011 B015,1,B,56.67,8.06,
 X1179,open edge,Forward lookout promenade ↔ First-class promenade 22.1 · port,inferred · circulation study,,A001 A002,1,A,22.1,-11.425,
 X1180,open edge,Forward lookout promenade ↔ First-class promenade 22.1 · starboard,inferred · circulation study,,A001 A003,1,A,22.1,11.425,
 X1181,open edge,First-class promenade 22.1 · port ↔ First-class promenade 48 · port,inferred · circulation study,,A002 A004,1,A,48,-11.425,

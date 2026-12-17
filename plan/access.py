@@ -110,7 +110,7 @@ def connections(q,nav,layout):
             ('A',27.41,11.925,1.25,'Forward screen'),
             ('A',62.5,6.8,.78,'Gallery door'),
             ('B',18.12,3.71,.93,'Forward entrance'),('B',163.095,3.05,2.89,'Second-class landing'),
-            ('B',62.74,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
+            ('B',61.86,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
             link('threshold',role,[level,s,x*hand],None,w,'model · opening or closed leaf')
     link('threshold','Firemen’s tunnel exit',['Tunnel',LIMITS['D'],0,'Pipe'],['Hold',LIMITS['D'],0,'Pipe'],.96,'model · fit inferred')
     for letter in 'DEFGHJ':

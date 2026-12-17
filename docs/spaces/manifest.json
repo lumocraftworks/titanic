@@ -66447,7 +66447,7 @@
    "points": [
     [
      "B",
-     62.74,
+     61.86,
      -8.06
     ]
    ],
@@ -66710,7 +66710,7 @@
    "points": [
     [
      "B",
-     62.74,
+     61.86,
      8.06
     ]
    ],
@@ -76764,8 +76764,8 @@
   },
   {
    "id": "X792",
-   "kind": "door",
-   "name": "Forward Grand Staircase and lifts",
+   "kind": "review",
+   "name": "Forward Grand · continuous lobby wall",
    "points": [
     [
      "B",
@@ -76773,8 +76773,8 @@
      -8.06
     ]
    ],
-   "grade": "model · 14b opening · fit inferred",
-   "width": 1.68,
+   "grade": "14b · superseded opening · closed boundary",
+   "width": null,
    "spaces": [
     "B011",
     "B014"
@@ -76783,8 +76783,8 @@
   },
   {
    "id": "X793",
-   "kind": "door",
-   "name": "Forward Grand Staircase and lifts",
+   "kind": "review",
+   "name": "Forward Grand · continuous lobby wall",
    "points": [
     [
      "B",
@@ -76792,8 +76792,8 @@
      8.06
     ]
    ],
-   "grade": "model · 14b opening · fit inferred",
-   "width": 1.68,
+   "grade": "14b · superseded opening · closed boundary",
+   "width": null,
    "spaces": [
     "B011",
     "B015"
@@ -84026,7 +84026,7 @@
    "points": [
     [
      "B",
-     54.95,
+     56.67,
      -8.06
     ]
    ],
@@ -84045,7 +84045,7 @@
    "points": [
     [
      "B",
-     54.95,
+     56.67,
      8.06
     ]
    ],

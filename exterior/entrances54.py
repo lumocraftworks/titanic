@@ -4,10 +4,10 @@ from joinery import paired_door
 from doors29 import leaves
 from skin import zone
 
-# Centre and half opening, metres. Keep both B pairs in the same wall run.
+# Centre and half opening, metres. Aft B pair belongs to suites.py (study 101).
 FORWARD=(54.35,.56)
 AFTER=(132.,.56)
-LOBBY=[(54.95,.84),(58.23,.84)]
+LOBBY=[(56.67,.84)]
 PORT=(57.1,.61)
 
 def fit(batches,deck):

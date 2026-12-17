@@ -78,9 +78,9 @@ def trim(q,batches,deck):
             for z in [-.045,1.35]:light.box('deck',0,-.068,z,.78,.08,.054,True)
         # Use one level head over the 1.75 m opening despite the deck sheer.
         # Retain 1 mm at each jamb and 4 mm between the meeting edges.
-        sill=deck(lobby,62.74,'B')
+        sill=deck(lobby,61.86,'B')
         for k in [-1,1]:
-            d=at('LobbyLeaf',lobby,62.74+k*.438,1)
+            d=at('LobbyLeaf',lobby,61.86+k*.438,1)
             d.origin.z=sill
             paired_door(d,.872,2.081,k==sign,light=True)
         d=Parts(batches,'BPartition','bridge',(sign*opening,b,deck(opening,b,'B')))

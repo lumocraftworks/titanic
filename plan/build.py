@@ -574,7 +574,11 @@ for num in (784,785,786,787,792,793,858,859):
 for pair in lobbies:
     pair.update(kind='door',name='Forward Grand · forward lobby pair',width=1.68,
                 grade='model · 14b opening · fit inferred')
-    pair['points'][0][1]=54.95
+    pair['points'][0][1]=56.67
+# Retain the marker IDs and prior evaluation stations, never a third door.
+for num in (792,793):
+    links[num-1].update(kind='review',name='Forward Grand · continuous lobby wall',width=None,
+                          grade='14b · superseded opening · closed boundary')
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

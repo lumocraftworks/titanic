@@ -264,7 +264,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['DINE55','B Deck · À la carte restaurant doors',5.7,141.45,Math.PI,-.18,'B'],
  ['CAFE55','B Deck · Café Parisien sliding doors',7.28,149,Math.PI/2,-.18,'B'],
  ['GRANDA','A Deck · Forward Grand entrance',-10.18,54.35,Math.PI/2,-.22,'A'],
- ['GRANDB','B Deck · Forward lobby doors',-6.45,54.95,-Math.PI/2,-.21,'B'],
+ ['GRANDB','B Deck · Forward lobby doors',-6.45,56.67,-Math.PI/2,-.21,'B'],
  ['GRANDE','E Deck · Working passage door',-5.78,57.1,Math.PI/2,-.26,'E'],
  ['ENTRY35','Boat Deck · Forward Grand doors',9.36,58.23,-Math.PI/2,-.2,'T'],
  ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],

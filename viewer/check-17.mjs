@@ -57,7 +57,7 @@ for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B
    }
    if(a===129&&level==='B')continue
    for(const sign of [-1,1])for(const h of [1.12,1.68]){
-     const s=a===48?(level==="A"?54.35:58.23):132,x=sign*width
+     const s=a===48?(level==="A"?54.35:level==="B"?56.67:58.23):132,x=sign*width
      const ray=new Raycaster(new Vector3(x-.25,floor(x,-s,level)+h,s),new Vector3(1,0,0),0,.5)
      assert(!ray.intersectObject(wall).length,'Door '+[x,s,h])
    }
