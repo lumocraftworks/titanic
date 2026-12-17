@@ -17,8 +17,8 @@ Boat008,Boat,Bridge access · port,O,24,27.04,-13.18,-3.04,5.6388,plan envelope,
 Boat009,Boat,Bridge access · starboard,O,24,27.04,3.04,13.18,5.6388,plan envelope,X109 X773 X1135 X1148
 Boat010,Boat,Officers’ walk and forward boats · port,O,27.04,48,-13.18,-6.95,5.6388,plan envelope,X037 X242 X243 X1147 X1155
 Boat011,Boat,Officers’ walk and forward boats · starboard,O,27.04,48,6.95,13.18,5.6388,plan envelope,X036 X255 X256 X1148 X1156
-Boat012,Boat,Port wheelhouse passage,R,27.04,28.32,-4.05,-3.04,5.6388,14b · fit inferred,X106 X733 X762
-Boat013,Boat,Starboard wheelhouse entry,R,27.04,28.32,3.04,4.05,5.6388,14b · fit inferred,X109 X734 X744 X763
+Boat012,Boat,Port wheelhouse passage,R,27.04,28.32,-4.05,-3.04,5.6388,14b · fit inferred,X733 X762
+Boat013,Boat,Starboard wheelhouse entry,R,27.04,28.32,3.04,4.05,5.6388,14b · fit inferred,X734 X744 X763
 Boat014,Boat,Chief officer,C,27.04,30.34,-6.95,-4.05,5.6388,14b · fit inferred,X242 X735
 Boat015,Boat,Pilot room,S,28.32,30.44,0.61,3.04,5.6388,14b · fit inferred,X774
 Boat016,Boat,Chart room,S,28.32,30.44,-3.04,0,5.6388,14b · fit inferred,X775
@@ -192,10 +192,10 @@ B030,B,After first-class rooms · port,C,129,136.2,-13.6,-7.35,0,estimate,X1045 
 B031,B,After first-class rooms · starboard,C,129,136.2,7.35,13.6,0,estimate,X1013 X1046 X1397 X1398 X1399
 B032,B,After Grand and restaurant reception,R,129,136.2,-7.35,7.35,0,plan envelope,X065 X066 X067 X068 X069 X356 X1045 X1046 X1224 X1225
 B033,B,Restaurant kitchen,S,136.2,143,-14,-4,0,estimate,X373 X374 X1416 X1417 X1418 X1419 X1420
-B034,B,Restaurant pantry port,S,136.2,139.55,-4,-1.22,0,estimate,X688 X914
+B034,B,Restaurant pantry port,S,136.2,139.55,-4,-1.22,0,estimate,X914
 B035,B,Restaurant service casing,V,136.2,139.55,-1.22,1.22,0,plan envelope,
 B036,B,Restaurant pantry starboard,S,136.2,139.55,1.22,4,0,estimate,X915 X1440 X1441
-B037,B,Restaurant pantry,S,139.55,143,-4,4,0,estimate,X373 X375 X914 X915 X1442 X1443
+B037,B,Restaurant pantry,S,139.55,143,-4,4,0,estimate,X373 X375 X688 X914 X915 X1442 X1443
 B038,B,Restaurant reception lounge,P,136.2,143,4,14,0,plan envelope,X356 X357 X358
 B039,B,À la carte restaurant,P,143,154.6,-14,8.82,0,plan envelope,X357 X359 X374 X375
 B040,B,Café Parisien,P,143,154.6,8.82,14,0,plan envelope,X358 X359
@@ -290,11 +290,11 @@ D029,D,First and second-class galley,S,124.51,130,-8.4,8.4,-5.9436,estimate,X183
 D030,D,Vegetable preparation,S,134.8,138.23,8.4,13.3,-5.9436,inquiry · comparative D plan · fit inferred,X1060
 D031,D,Bakehouse and bakers’ shop,S,138.23,144.35,-13.3,-9.94,-5.9436,inquiry · comparative D plan · fit inferred,X1061
 D032,D,Butcher shop,S,144.35,151.6,-13.3,-9.94,-5.9436,inquiry · comparative D plan · fit inferred,X1239
-D033,D,Galley ranges and preparation,S,130,138.23,-8.4,8.4,-5.9436,estimate,X391 X394 X395 X913 X1060 X1496
+D033,D,Galley ranges and preparation,S,130,138.23,-8.4,8.4,-5.9436,estimate,X391 X394 X395 X688 X913 X1060 X1496
 D034,D,Starboard galley scullery and stores,S,130,134.8,8.4,11,-5.9436,inquiry · comparative D plan · fit inferred,X391
 D035,D,Larder,S,124.51,130,8.4,13.3,-5.9436,inquiry · comparative D plan · fit inferred,X1062
 D036,D,Second-class pantry passage and stores,S,138.23,147,-8.4,-6,-5.9436,inquiry · comparative D plan · fit inferred,X394 X396 X1497
-D037,D,Turbine hatch and emergency dynamos,M,138.23,147,-6,4,-5.9436,plan envelope,X395 X688
+D037,D,Turbine hatch and emergency dynamos,M,138.23,147,-6,4,-5.9436,plan envelope,X395
 D038,D,Dispensary and surgery,S,138.23,147,4,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1063
 D039,D,Ship’s hospital,S,138.23,146.25,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1240
 D040,D,Second-class pantry return,S,147,151.6,-8.4,-4.88,-5.9436,inquiry · comparative D plan · fit inferred,X396 X397 X1498

@@ -17,8 +17,8 @@ Boat008,Boat,Bridge access · port,plan envelope,3.04,10.14,X106 X772,,,X1134 X1
 Boat009,Boat,Bridge access · starboard,plan envelope,3.04,10.14,X109 X773,,,X1135 X1148,unreviewed,S18,,,,individual boundaries and access,,
 Boat010,Boat,Officers’ walk and forward boats · port,plan envelope,20.96,6.23,X037 X242 X243,,,X1147 X1155,unreviewed,S18,,,,individual boundaries and access,,
 Boat011,Boat,Officers’ walk and forward boats · starboard,plan envelope,20.96,6.23,X036 X255 X256,,,X1148 X1156,unreviewed,S18,,,,individual boundaries and access,,
-Boat012,Boat,Port wheelhouse passage,14b · fit inferred,1.28,1.01,X106 X733 X762,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
-Boat013,Boat,Starboard wheelhouse entry,14b · fit inferred,1.28,1.01,X109 X734 X744 X763,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
+Boat012,Boat,Port wheelhouse passage,14b · fit inferred,1.28,1.01,X733 X762,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
+Boat013,Boat,Starboard wheelhouse entry,14b · fit inferred,1.28,1.01,X734 X744 X763,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
 Boat014,Boat,Chief officer,14b · fit inferred,3.3,2.9,X242 X735,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
 Boat015,Boat,Pilot room,14b · fit inferred,2.12,2.43,X774,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
 Boat016,Boat,Chart room,14b · fit inferred,2.12,3.04,X775,,,,officers’ house,14b S16 S32,,,,"partition offsets, swings and furnishings inferred",2026-12-15,2026-12-15
@@ -192,10 +192,10 @@ B030,B,After first-class rooms · port,estimate,7.2,6.25,X1045 X1394 X1395 X1396
 B031,B,After first-class rooms · starboard,estimate,7.2,6.25,X1046 X1397 X1398 X1399,X1013,,,unreviewed,S18,,,,individual boundaries and access,,
 B032,B,After Grand and restaurant reception,plan envelope,7.2,14.7,X065 X066 X067 X068 X069 X356 X1045 X1046 X1224 X1225,,,,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
 B033,B,Restaurant kitchen,estimate,6.8,10,X373 X374 X1416 X1417 X1418 X1419 X1420,,,,unreviewed,S18,,,,individual boundaries and access,,
-B034,B,Restaurant pantry port,estimate,3.35,2.78,X688 X914,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
+B034,B,Restaurant pantry port,estimate,3.35,2.78,X914,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
 B035,B,Restaurant service casing,plan envelope,3.35,2.44,,,,,unreviewed,S18,,,,individual boundaries and access,,
 B036,B,Restaurant pantry starboard,estimate,3.35,2.78,X915 X1440 X1441,,,,unreviewed,S18,,,,individual boundaries and access,,
-B037,B,Restaurant pantry,estimate,3.45,8,X373 X375 X914 X915 X1442 X1443,,,,unreviewed,S18,,,,individual boundaries and access,,
+B037,B,Restaurant pantry,estimate,3.45,8,X373 X375 X688 X914 X915 X1442 X1443,,,,unreviewed,S18,,,,individual boundaries and access,,
 B038,B,Restaurant reception lounge,plan envelope,6.8,10,X356 X357 X358,,,,unreviewed,S18,,,,individual boundaries and access,,
 B039,B,À la carte restaurant,plan envelope,11.6,22.82,X357 X359 X374 X375,,,,unreviewed,S18,,,,individual boundaries and access,,
 B040,B,Café Parisien,plan envelope,11.6,5.18,X358 X359,,,,unreviewed,S18,,,,individual boundaries and access,,
@@ -290,11 +290,11 @@ D029,D,First and second-class galley,estimate,5.49,16.8,X392 X393 X913 X1059 X10
 D030,D,Vegetable preparation,inquiry · comparative D plan · fit inferred,3.43,4.9,X1060,,,,unreviewed,S18,,,,individual boundaries and access,,
 D031,D,Bakehouse and bakers’ shop,inquiry · comparative D plan · fit inferred,6.12,3.36,X1061,,,,unreviewed,S18,,,,individual boundaries and access,,
 D032,D,Butcher shop,inquiry · comparative D plan · fit inferred,7.25,3.36,X1239,,,,unreviewed,S18,,,,individual boundaries and access,,
-D033,D,Galley ranges and preparation,estimate,8.23,16.8,X391 X394 X395 X913 X1060 X1496,,,,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
+D033,D,Galley ranges and preparation,estimate,8.23,16.8,X391 X394 X395 X688 X913 X1060 X1496,,,,galley passage,SB S24 S25,,,,cold store hoist unlocated,2026-12-15,2026-12-15
 D034,D,Starboard galley scullery and stores,inquiry · comparative D plan · fit inferred,4.8,2.6,X391,,,,unreviewed,S18,,,,individual boundaries and access,,
 D035,D,Larder,inquiry · comparative D plan · fit inferred,5.49,4.9,X1062,,,,unreviewed,S18,,,,individual boundaries and access,,
 D036,D,Second-class pantry passage and stores,inquiry · comparative D plan · fit inferred,8.77,2.4,X394 X396 X1497,,,,unreviewed,S18,,,,individual boundaries and access,,
-D037,D,Turbine hatch and emergency dynamos,plan envelope,8.77,10,X395 X688,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
+D037,D,Turbine hatch and emergency dynamos,plan envelope,8.77,10,X395,,,,spiral only,S24 S25,,1.88 m well,,C mouth and continuation above B unknown,2026-12-15,2026-12-15
 D038,D,Dispensary and surgery,inquiry · comparative D plan · fit inferred,8.77,2.52,X1063,,,,unreviewed,S18,,,,individual boundaries and access,,
 D039,D,Ship’s hospital,inquiry · comparative D plan · fit inferred,8.02,4.75,X1240,,,,unreviewed,S18,,,,individual boundaries and access,,
 D040,D,Second-class pantry return,inquiry · comparative D plan · fit inferred,4.6,3.52,X396 X397 X1498,,,,unreviewed,S18,,,,individual boundaries and access,,

@@ -37,6 +37,8 @@ export function progress(rows,atlas,csv,add){
  for(const id of ice)equipment.set(id,['S68 · twelve-can ice bath and dip tank · comparative fit'])
  for(const [id,part] of [['Hold017','platform hand screws'],['Hold018','changeover branches']])
    equipment.set(id,[...(equipment.get(id)||[]),'S68 · '+part+' · fitted'])
+ equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller'])
+ equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls')
  const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
  const issues=new Map(),pending=[['link','point','deck','station_m','starboard_m','type','name','spaces','basis','opening','next_check']]
  for(const link of atlas.links)for(const [i,[deck,s,x]] of link.points.entries()){
@@ -45,7 +47,9 @@ export function progress(rows,atlas,csv,add){
    markers.delete(key)
    if(m[5]==='yes')continue
    assert.equal(m[5],'no')
-   const opening=openings.get(link.id)?.[1]||'',next=task(link.kind,opening)
+   const opening=openings.get(link.id)?.[1]||''
+   const next=deck==='Orlop'&&link.grade.includes('sealed through Orlop')?'Sealed trunk · no landing':
+     ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link.kind,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
    add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])
@@ -79,7 +83,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,study?'S67':'',components.some(n=>n.startsWith('S68'))?'S68':''].filter(Boolean).join(' · ')
+   const evidence=[prior,study?'S67':'',...['S68','S71','S72'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')

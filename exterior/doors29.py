@@ -20,6 +20,11 @@ def accommodation(routes,batches,deck):
         t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (1,0))
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')
+        if level=='C':
+            # Study 70. Fixed head between the 2.04 m moving panel and
+            # the 2.17 m rough opening. The face is a provisional fit.
+            head=Parts(batches,'CabinHead70','shell',t.origin,t.axis[:2])
+            head.box('deck',0,0,2.04,width,.081,.13)
         if level=='B':
             leaves[-1]['turn']=1 if axis=='s' else (1 if x>0 else -1)*(-1 if 'bath' in label else 1)
             for j in [-1,1]:t.box('deck',j*(w/2-.03),0,.08,.055,.056,1.92,True)

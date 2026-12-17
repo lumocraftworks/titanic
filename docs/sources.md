@@ -199,3 +199,12 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Rigging, accommodation and machinery review
 
 [Study 62](sprint62.md) traces the [wireless installation](https://rms-titanic.fr/otb/armement/pontemb/otb_pont_emb_radio.pdf#page=3) to the silent room and compares the mast and anchor drawings with the bow. [Study 63](sprint63.md) separates the [inquiry's accommodation groups](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) from fitted berth layouts. [Study 64](sprint64.md) places the [electrical gallery](https://www.encyclopedia-titanica.org/the-electrical-equipment.html) and records the limits of the service runs. [Study 65](sprint65.md) describes the inspection registers and their coverage.
+
+## Cabin enclosures, steering trains and engine controls
+
+[Study 70](sprint70.md) checks six forward C Deck cabins against the
+[registered exhibit](https://catalog.archives.gov/id/5722336).
+[Study 71](sprint71.md) uses [steering gear figures 139 and 140](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html).
+[Study 72](sprint72.md) distinguishes the [engine controls](https://www.encyclopedia-titanica.org/the-propelling-machinery.html)
+from their provisional mounting positions. [Study 73](sprint73.md)
+compares access records with walkable landing positions.

@@ -1,37 +1,8 @@
 link,point,deck,station_m,starboard_m,type,name,spaces,basis,opening,next_check
-X049,2,E,53.03,0,flight,Grand forward,E055 E054,model,,Test upper and lower landings
-X050,1,E,52.055,-1.35,flight,Grand return,E054 D013,model,,Test upper and lower landings
-X051,1,E,52.055,1.35,flight,Grand return,E054 D013,model,,Test upper and lower landings
-X052,1,D,56.17,0,flight,Grand forward,D013,model,,Test upper and lower landings
-X052,2,D,53.03,0,flight,Grand forward,D013,model,,Test upper and lower landings
-X053,1,D,52.055,-1.35,flight,Grand return,D013 C017,model,,Test upper and lower landings
-X054,1,D,52.055,1.35,flight,Grand return,D013 C017,model,,Test upper and lower landings
-X055,2,C,53.03,0,flight,Grand forward,C017,model,,Test upper and lower landings
-X056,1,C,52.055,-1.35,flight,Grand return,C017 B011,model,,Test upper and lower landings
-X057,1,C,52.055,1.35,flight,Grand return,C017 B011,model,,Test upper and lower landings
-X058,2,B,53.03,0,flight,Grand forward,B011,model,,Test upper and lower landings
-X059,1,B,52.055,-1.35,flight,Grand return,B011 A033,model,,Test upper and lower landings
-X060,1,B,52.055,1.35,flight,Grand return,B011 A033,model,,Test upper and lower landings
-X061,1,A,56.17,0,flight,Grand forward,A033,model,,Test upper and lower landings
-X061,2,A,53.03,0,flight,Grand forward,A033,model,,Test upper and lower landings
-X062,1,A,52.055,-1.35,flight,Grand return,A033 Boat034,model,,Test upper and lower landings
-X063,1,A,52.055,1.35,flight,Grand return,A033 Boat034,model,,Test upper and lower landings
-X064,2,C,131.65,0,flight,Grand after,C044,model,,Test upper and lower landings
-X065,1,C,130.825,-1.07,flight,Grand return,C044 B032,model,,Test upper and lower landings
-X066,1,C,130.825,1.07,flight,Grand return,C044 B032,model,,Test upper and lower landings
-X067,2,B,131.65,0,flight,Grand after,B032,model,,Test upper and lower landings
-X068,1,B,130.825,-1.07,flight,Grand return,B032 A058,model,,Test upper and lower landings
-X069,1,B,130.825,1.07,flight,Grand return,B032 A058,model,,Test upper and lower landings
-X105,2,B,0,-5.25,flight,Forecastle,C011 B001,model,,Test upper and lower landings
-X106,1,Boat,27.04,-3.83,ladder,roofLadder,Boat008 Boat012 Roof002,model,,Test upper and lower landings
-X106,2,Roof,27.04,-3.83,ladder,roofLadder,Boat008 Boat012 Roof002,model,,Test upper and lower landings
-X107,1,A,169.6,-9.35,ladder,ladder,A073 Boat077,model,,Test upper and lower landings
-X107,2,Boat,169.6,-9.35,ladder,ladder,A073 Boat077,model,,Test upper and lower landings
-X108,2,B,0,5.25,flight,Forecastle,C011 B001,model,,Test upper and lower landings
-X109,1,Boat,27.04,3.83,ladder,roofLadder,Boat009 Boat013 Roof002,model,,Test upper and lower landings
-X109,2,Roof,27.04,3.83,ladder,roofLadder,Boat009 Boat013 Roof002,model,,Test upper and lower landings
-X110,1,A,169.6,9.35,ladder,ladder,A073 Boat077,model,,Test upper and lower landings
-X110,2,Boat,169.6,9.35,ladder,ladder,A073 Boat077,model,,Test upper and lower landings
+X052,1,D,56.17,0,flight,Grand forward,D013,model,,Review offset landings around central fittings
+X052,2,D,53.03,0,flight,Grand forward,D013,model,,Review offset landings around central fittings
+X061,1,A,56.17,0,flight,Grand forward,A033,model,,Review offset landings around central fittings
+X061,2,A,53.03,0,flight,Grand forward,A033,model,,Review offset landings around central fittings
 X121,1,B,-13.75,0,hatch,No. 1,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,mouth modeled · lower reach inferred,,Check closure type and operating access
 X121,2,C,-13.75,0,hatch,No. 1,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,mouth modeled · lower reach inferred,,Check closure type and operating access
 X121,3,D,-13.75,0,hatch,No. 1,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,mouth modeled · lower reach inferred,,Check closure type and operating access
@@ -219,25 +190,11 @@ X235,1,G,114.0444,-4,proposed,Stokehold access J,G036 Orlop019,inferred,,Confirm
 X235,2,Orlop,114.0444,-4,proposed,Stokehold access J,G036 Orlop019,inferred,,Confirm opening on plan
 X236,1,Orlop,114.0444,-4,proposed,Stokehold access J,Orlop019 Hold016,inferred,,Confirm opening on plan
 X236,2,Hold,114.0444,-4,proposed,Stokehold access J,Orlop019 Hold016,inferred,,Confirm opening on plan
-X237,1,D,-10.02,-1.28,spiral,Firemen’s spiral,D071 E003,model · fit inferred,,Test upper and lower landings
-X237,2,E,-10.02,-1.28,spiral,Firemen’s spiral,D071 E003,model · fit inferred,,Test upper and lower landings
-X238,1,E,-10.02,-1.28,spiral,Firemen’s spiral,E003 F002,model · fit inferred,,Test upper and lower landings
-X238,2,F,-10.02,-1.28,spiral,Firemen’s spiral,E003 F002,model · fit inferred,,Test upper and lower landings
-X239,1,F,-10.02,-1.28,spiral,Firemen’s spiral,F002 G002,model · fit inferred,,Test upper and lower landings
-X239,2,G,-10.02,-1.28,spiral,Firemen’s spiral,F002 G002,model · fit inferred,,Test upper and lower landings
-X240,1,G,-10.02,-1.28,spiral,Firemen’s spiral,G002 Orlop002,model · fit inferred · sealed through Orlop,,Test upper and lower landings
-X240,2,Orlop,-10.02,-1.28,spiral,Firemen’s spiral,G002 Orlop002,model · fit inferred · sealed through Orlop,,Test upper and lower landings
-X241,1,Orlop,-10.02,-1.28,spiral,Firemen’s spiral,Orlop002 Tunnel001,model · fit inferred · sealed through Orlop,,Test upper and lower landings
+X240,2,Orlop,-10.02,-1.28,spiral,Firemen’s spiral,G002 Orlop002,model · fit inferred · sealed through Orlop,,Sealed trunk · no landing
+X241,1,Orlop,-10.02,-1.28,spiral,Firemen’s spiral,Orlop002 Tunnel001,model · fit inferred · sealed through Orlop,,Sealed trunk · no landing
 X247,1,B,163.095,-3.05,threshold,Second-class landing,B043,model · opening or closed leaf,Open landing in model,Trace threshold and check clearance
-X250,1,D,-10.02,1.28,spiral,Firemen’s spiral,D071 E004,model · fit inferred,,Test upper and lower landings
-X250,2,E,-10.02,1.28,spiral,Firemen’s spiral,D071 E004,model · fit inferred,,Test upper and lower landings
-X251,1,E,-10.02,1.28,spiral,Firemen’s spiral,E004 F002,model · fit inferred,,Test upper and lower landings
-X251,2,F,-10.02,1.28,spiral,Firemen’s spiral,E004 F002,model · fit inferred,,Test upper and lower landings
-X252,1,F,-10.02,1.28,spiral,Firemen’s spiral,F002 G003,model · fit inferred,,Test upper and lower landings
-X252,2,G,-10.02,1.28,spiral,Firemen’s spiral,F002 G003,model · fit inferred,,Test upper and lower landings
-X253,1,G,-10.02,1.28,spiral,Firemen’s spiral,G003 Orlop002,model · fit inferred · sealed through Orlop,,Test upper and lower landings
-X253,2,Orlop,-10.02,1.28,spiral,Firemen’s spiral,G003 Orlop002,model · fit inferred · sealed through Orlop,,Test upper and lower landings
-X254,1,Orlop,-10.02,1.28,spiral,Firemen’s spiral,Orlop002 Tunnel001,model · fit inferred · sealed through Orlop,,Test upper and lower landings
+X253,2,Orlop,-10.02,1.28,spiral,Firemen’s spiral,G003 Orlop002,model · fit inferred · sealed through Orlop,,Sealed trunk · no landing
+X254,1,Orlop,-10.02,1.28,spiral,Firemen’s spiral,Orlop002 Tunnel001,model · fit inferred · sealed through Orlop,,Sealed trunk · no landing
 X260,1,B,163.095,3.05,threshold,Second-class landing,B043,model · opening or closed leaf,Open landing in model,Trace threshold and check clearance
 X264,1,Orlop,23.5764,2,proposed,Bunker service opening D,Orlop008 Hold005,inferred,,Confirm opening on plan
 X265,1,G,23.5764,-7,proposed,Wing bunker chute D,G016 Orlop008,inferred,,Confirm opening on plan
@@ -349,8 +306,6 @@ X337,1,C,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inf
 X337,2,Orlop,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inferred,,Confirm opening on plan
 X395,1,D,138.23,-2.8899999999999997,threshold,Restaurant spiral stair,D033 D037,model · position inferred,Spiral stair approach,Trace threshold and check clearance
 X665,1,B,59.75,0,open edge,Forward Grand entrance return,B011 B016,model · B suite fit inferred,,Check crossing along shared edge
-X688,1,D,139.17,-2.42,spiral,Galley to restaurant pantry,D037 B034,model · comparative route · dimensions inferred,,Test upper and lower landings
-X688,2,B,139.17,-2.42,spiral,Galley to restaurant pantry,D037 B034,model · comparative route · dimensions inferred,,Test upper and lower landings
 X692,1,C,206.75,-6,open edge,Public room return,C069 C072,model · extent inferred,,Check crossing along shared edge
 X696,1,C,206.75,6,open edge,Public room return,C071 C074,model · extent inferred,,Check crossing along shared edge
 X698,1,C,200,-8.36,open edge,Port recess,C338 C336,model · extent inferred,,Check crossing along shared edge
