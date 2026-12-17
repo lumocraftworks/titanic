@@ -1,3 +1,5 @@
+import de245 from '../exterior/ports245.json' with {type:'json'}
+import fg246 from '../exterior/ports246.json' with {type:'json'}
 import {portEnvelope} from './envelope244.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -6,6 +8,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {floor,nav} from './walk.js'
 
+const liningPorts=[...de245,...fg246]
 export async function inspectBank(level,ids,regions,margin=.2){
  const parts=new Map()
  for(const region of ['shell',...regions]){
@@ -122,7 +125,19 @@ export async function inspectBank(level,ids,regions,margin=.2){
           const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
                      !across&&sign<0&&((i===177&&X<7)||(i===172&&X<7.34)) ? .040 : .037
-          check(probe(wall,X+dx*offset,S+ds*offset,h,d*dx,d*ds,0),Math.abs(offset)-half,'partition')
+          const checkFace=height=>probe(wall,X+dx*offset,S+ds*offset,height,d*dx,d*ds,0)
+          const distance=checkFace(h)
+          if(distance==null&&across&&Math.abs(X)>6){
+            // Only a registered opening may interrupt a lining. Require its
+            // pane and check the original face both above and below the bore.
+            const z=floor(X+dx*offset,-S,level)+h
+            const port=liningPorts.find(([hand,s,y,D])=>hand===Math.sign(X)&&Math.hypot(s-S,y-z)<=.383*D+.001)
+            assert(port,[id,'unexpected gap',X,S,z])
+            const [hand,,y,D]=port
+            const ray=new Raycaster(new Vector3(X,z,S),new Vector3(hand,0,0),0,1.6)
+            assert(ray.intersectObject(parts.get('shell.Lights.glass'),false).length,[id,'missing glass',S])
+            for(const v of [-.46,.46])check(checkFace(h+y-z+v*D),Math.abs(offset)-half,'partition')
+          }else check(distance,Math.abs(offset)-half,'partition')
         }
       }
     }
