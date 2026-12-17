@@ -2,6 +2,7 @@ import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
 import {sectionViewer} from './section52.js'
+import {dashboard} from './dashboard65.js'
 import {destinations} from './destinations.js'
 import {lighting} from './lighting.js'
 import {comments} from './comments.js'
@@ -402,6 +403,13 @@ async function init(){
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
  destinations(views,shortcuts,()=>overview)
+ dashboard(__INVENTORY__,(x,s,level,a)=>{
+   jump(0)
+   Object.assign(pos,{x,y:-s,level})
+   yaw=a;pitch=-.16;pose(true);eye=p.standing
+   dry(['ER','EP','Bunker'].includes(level))
+   $('hint').hidden=true
+ })
  $('help').onclick=()=>$('guide').showModal()
  $('resume').onclick=()=>$('guide').close()
  document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentElement.close())

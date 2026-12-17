@@ -10,6 +10,11 @@ function brotliAvailable(){
 
 // Give the next walkable section time to download and prepare at running
 // speed. Limit the visible neighbourhood to three sections.
+// At 6× prefer details up to 2.5 s ahead while keeping the original
+// compact budget. Clamp teleports so the current deck always wins.
+export function lookAhead(speed,compact){
+ return Math.sign(speed)*Math.min(21,Math.abs(speed)*(compact?1.5:2.5))
+}
 export function regionPlan(s,compact,velocity,retained){
  const radius=compact?30:42
  const ahead=Math.abs(velocity)*12+2
@@ -186,16 +191,20 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      for(const name of pieces(region,height,true))requested.add(name)
    }
    const projected=eye&&eye.clone()
-   if(projected)projected.z=s+heading*1.5
+   if(projected)projected.z=s+lookAhead(heading,compact)
    // Keep nearby cabins responsive while reserving priority for the next
    // walking section.
    if(eye&&!overview){
      const rooms=[]
      for(const [name,boxes] of bounds){
        if(!name.startsWith('room-'))continue
-       const distance=Math.min(...boxes.map(box=>Math.min(box.distanceToPoint(eye),box.distanceToPoint(projected))))
-       const vertical=Math.min(...boxes.map(box=>Math.max(0,box.min.y-eye.y,eye.y-box.max.y)))
-       if(vertical<(live.has(name)?6:4)&&distance<(live.has(name)?21:15))rooms.push([name,distance])
+       let distance=Infinity
+       const loaded=live.has(name)
+       for(const box of boxes){
+         if(Math.max(box.min.y-eye.y,eye.y-box.max.y)>=(loaded?6:4))continue
+         distance=Math.min(distance,box.distanceToPoint(eye),box.distanceToPoint(projected))
+       }
+       if(distance<(loaded?21:15))rooms.push([name,distance])
      }
      for(const [name] of rooms.sort((a,b)=>a[1]-b[1]))requested.add(name)
    }

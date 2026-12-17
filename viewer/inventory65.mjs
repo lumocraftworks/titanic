@@ -1,0 +1,113 @@
+// Build once per export. Keep the 29k-node routing graph out of the viewer.
+import {readFileSync} from 'node:fs'
+import {DoubleSide,Vector3,Raycaster} from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
+import {clear,floor,nav,useDoorCollision,sheer} from './walk.js'
+import {doorSystem} from './doors.js'
+const read=name=>readFileSync('docs/spaces/'+name,'utf8')
+function csv(name){
+ return read(name+'.csv').trim().split('\n').slice(1).map(line=>line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(v=>v.replace(/^"|"$/g,'').replaceAll('""','"')))
+}
+async function shell(){
+ const data=readFileSync('dist/form/shell.glb')
+ const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
+ scene.updateMatrixWorld(true)
+ const meshes=scene.children.filter(o=>['shell.chalk','shell.deck'].includes(o.userData.name))
+ for(const mesh of meshes){
+   mesh.material.side=DoubleSide
+   mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
+   mesh.raycast=acceleratedRaycast
+ }
+ return (x,h,s,dx,dy,ds,limit)=>{
+   const ray=new Raycaster(new Vector3(x,h,s),new Vector3(dx,dy,ds),0,limit)
+   ray.firstHitOnly=true
+   return ray.intersectObjects(meshes)[0]?.distance
+ }
+}
+
+export async function inventory(atlas){
+ const hit=await shell()
+ const graph=JSON.parse(read('paths37.json'))
+ const root=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)
+ if(root<0)throw Error('No watch landing in route graph')
+ const reachable=new Set([root])
+ for(const i of reachable)for(const j of graph[i].slice(4))reachable.add(j)
+ const door=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
+ const paths={},separate={}
+ useDoorCollision(door.blocks)
+ try{
+   for(let i=0;i<graph.length;i++){
+     const [u,v,k,d]=graph[i]
+     if(typeof k!=='string'||!clear(u/10,-v/10,k))continue
+     const bank=reachable.has(i)?paths:separate
+     ;(bank[d]??=[]).push([u/10,v/10,k])
+   }
+ }finally{useDoorCollision(null)}
+ const rows=[]
+ function add(id,deck,name,group,source,flags,box,level=null,fixtures=null){
+   const [a,b,l,r]=box,s=(a+b)/2,x=(l+r)/2
+   let best=Infinity,point
+   if(!paths[deck])flags.push('Separate route network')
+   for(const p of paths[deck]||separate[deck]||[]){
+     const [u,v,k]=p
+     const cost=(u-x)**2+(v-s)**2+(level&&level!==k?10000:0)
+       +(group==='Room'||group==='Atlas'?u<l||u>r||v<a||v>b?1000:0:0)
+     if(cost<best){best=cost;point=p}
+   }
+   if((group==='Room'||group==='Atlas')&&best>=1000)flags.push('No interior sample')
+   if(!point)throw Error('No clear inspection point for '+id)
+   rows.push([id,deck,name,group,source,flags,+x.toFixed(3),+s.toFixed(3),point,fixtures])
+ }
+ for(const {id,deck,name,grade,access,box,kind} of atlas.spaces){
+   const flags=[]
+   if(!access.length)flags.push('No mapped access')
+   if(kind==='V')flags.push('Vertical space')
+   if(/estimate|inferred|uncertain/.test(grade))flags.push('Evidence review')
+   add(id,deck,name,'Atlas',grade,flags,box)
+ }
+ const existing=nav.thirdBerths59.map(([k,x,s,w,d])=>[k,x,s,w,d,'bunk'])
+ const furniture=[...existing,...(nav.fittings63??[])]
+ for(const room of atlas.fitted){
+   const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
+   const lower=id.startsWith('R36-')
+   const k=lower?nav.lowerRooms[Number(id.slice(4))-1][0]:'B'
+   const flags=[],x=(l+r)/2,s=(a+b)/2,h=floor(x,-s,k)
+   const fixtures=lower?furniture.filter(([K,X,S])=>K===k&&X>=l&&X<=r&&S>=a&&S<=b):
+     [...nav.midFit,...nav.forwardFit].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
+       .map(([,type,X,S,w,d])=>[k,X,S,w,d,type])
+   if(!fixtures.length&&/room|berth|cabin|quarters|B-\d/i.test(name))flags.push('Furniture unverified')
+   if(!clear(dx,-ds,k))flags.push('Threshold review')
+   // Cardinal rays through points away from the registered door. Open
+   // connections and non-shell finishes can also explain an absent hit.
+   const miss=([X,S,u,v])=>Math.hypot(X-dx,S-ds)>.6&&
+     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38)==null
+   if([[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]].some(miss))flags.push('Wall review')
+   if(hit(x,h+.16,s,0,-1,0,.34)==null)flags.push('Floor review')
+   for(const [i,[,X,S,w,d]] of fixtures.entries()){
+     if(X-w/2<l-.02||X+w/2>r+.02||S-d/2<a-.02||S+d/2>b+.02||
+        fixtures.slice(i+1).some(([,U,V,W,D])=>Math.abs(U-X)<(w+W)/2-.02&&Math.abs(V-S)<(d+D)/2-.02)){
+       flags.push('Footprint review')
+       break
+     }
+   }
+   const grade=lower?'Fitted lower compartment':'B Deck fitted plan'
+   const counts={}
+   for(const row of fixtures)counts[row[5]]=(counts[row[5]]||0)+1
+   if((nav.cooling64??[]).some(([K,A,B,L,R])=>K===k&&a===A&&b===B&&l===L&&r===R))counts['cooling installation']=1
+   add(id,deck,name,'Room',grade,flags,[a,b,l,r],k,Object.entries(counts))
+ }
+ for(const [id,family,name,X,S,H,link,spaces,status,basis] of csv('doors32')){
+   const s=+S,x=+X
+   const deck=atlas.links.find(g=>g.id===link)?.points[0]?.[0]||
+     Object.keys(paths).sort((a,b)=>Math.abs(atlas.levels[a]+sheer(s)-H)-Math.abs(atlas.levels[b]+sheer(s)-H))[0]
+   add('Door '+id,deck,name||family,'Door',basis,[status],[s,s,x,x])
+ }
+ for(const [i,[band,side,S,X,Z,w,d,mark,group,status,probes]] of csv('windows28').entries()){
+   const deck=band==='T+'||band==='T'?'Boat':band
+   const flags=probes===''?['No visibility test']:+probes<4?['Visibility review']:['Probed']
+   if(status==='suppressed')flags.push('Suppressed')
+   add('Light '+(i+1),deck,side+' · '+group,'Window',status+(probes?' · '+probes+' clear probes':''),flags,[+S,+S,+X,+X])
+ }
+ return rows
+}

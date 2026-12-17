@@ -1,3 +1,4 @@
+import {inventory} from './inventory65.mjs'
 import {forwardCode,forwardOutline} from './walk.js'
 import {execFileSync} from 'node:child_process'
 import {build} from 'esbuild'
@@ -42,7 +43,7 @@ for(const [name,...box] of [...nav.forwardCabins,...nav.midRooms]){
 }
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
-const result=await build({define:{__LOCAL_NOTES__:String(!staticSite),__DECKS__:JSON.stringify(decks),__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
+const result=await build({define:{__INVENTORY__:JSON.stringify(await inventory(atlas)),__LOCAL_NOTES__:String(!staticSite),__DECKS__:JSON.stringify(decks),__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})
 let template=read('viewer/index.html')
  .replace('<title>', '<meta name="build" content="'+revision+'">\n<title>')
  .replace('/*mobile*/',()=>read('viewer/mobile.css'))
