@@ -24,6 +24,18 @@ class Wing:
         return self.q.levels[self.k]
     def piece(self,a,b,l,r,z,h,mat='chalk'):
         if b-a<.00001 or r-l<.00001:return
+        # Study 130. Long chords miss the sheer at the berth partitions.
+        # Split lining and partitions together, preserving their plan edges.
+        court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
+        if (court or (self.k=='l' and self.head==2.32)) and mat=='chalk':
+            if b-a>1.45:
+                self.piece(a,(a+b)/2,l,r,z,h,mat)
+                self.piece((a+b)/2,b,l,r,z,h,mat)
+                return
+            if r-l>1.45:
+                self.piece(a,b,l,(l+r)/2,z,h,mat)
+                self.piece(a,b,(l+r)/2,r,z,h,mat)
+                return
         # E's port and starboard passage grades follow the same frame breaks.
         cuts=[a]+([s for s,_ in self.q.passage['profile'] if a<s<b] if self.k=='E' else [])+[b]
         if self.k=='f':cuts=sorted(cuts+[s for s in self.q.forwardGrade if a<s<b])

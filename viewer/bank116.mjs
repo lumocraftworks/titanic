@@ -13,7 +13,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   scene.updateMatrixWorld(true)
   scene.traverse(o=>{
     const name=o.parent?.userData.name==='Hull | station loft'?'loft'+o.id:o.userData.name
-    if(!o.isMesh||!/^loft\d+$|^shell\.(chalk|deck|LowerLeaf\.deck)$|^(well|after|stern)\.FixedJamb\.LowerLeaf\.(chalk|iron)$/.test(name))return
+    if(!o.isMesh||!/^loft\d+$|^shell\.(chalk|deck|LowerLeaf\.deck)$|^(well|bridge|after|stern)\.FixedJamb\.LowerLeaf\.(chalk|iron)$/.test(name))return
     o.material.side=DoubleSide
     o.geometry.boundsTree=new MeshBVH(o.geometry)
     o.raycast=acceleratedRaycast
@@ -35,7 +35,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   const [,,k,,...values]=rows.find(row=>row.startsWith(id+',')).split(',')
   const [a,b,l,r,s,x,w]=values.map(Number),hand=Math.sign(x)
   assert.equal(k,level)
-  const head=level==='i'?2.19:level==='h'?2.32:2.21
+  const head=level==='i'?2.19:['h','l'].includes(level)?2.32:2.21
   const side=s>a&&s<b,dir=side?0:s===a?1:-1
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
     const z=a-.037+(b-a+.074)*j/20
@@ -57,7 +57,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&[198.32,198.40,183.47,183.55,188.82,188.90].includes(line)
+    const double=!across&&[187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line)
     const entry=across===side&&sign===(side?-hand:-dir)
     for(let j=0;j<=32;j++){
       const along=across?a+.055+(b-a-.11)*j/32:l+.055+(r-l-.11)*j/32
@@ -79,7 +79,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       }
     }
   }
-  const jamb=(s<15.24?'well':s<184?'after':'stern')+'.FixedJamb.LowerLeaf.'
+  const jamb=(s<15.24?'well':s<65?'bridge':s<184?'after':'stern')+'.FixedJamb.LowerLeaf.'
   for(const sign of [-1,1])for(const offset of [-.422,-.30,0,.30,.422]){
     const dx=side?sign:0,ds=side?0:sign
     for(const h of [.008,.18,1.35,1.97,1.99,2.005]){

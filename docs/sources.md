@@ -301,3 +301,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 126–129
 
 [The C Deck bath passage](sprint126.md) follows [exhibit 14b](https://catalog.archives.gov/id/5722336). The [G Deck](sprint127.md) and [F Deck](sprint129.md) after rooms combine [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) plan comparisons with [the joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Wing shaft diameters](sprint128.md) come from [The Shipbuilder](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
+
+## Studies 130–133
+
+[The second-class cabins](sprint130.md) and [G court rooms](sprint131.md) use the [inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php), [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) plans and the [brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). The [main field poles](sprint132.md) follow [Central Station](https://www.encyclopedia-titanica.org/the-electrical-equipment.html). The [E Deck review](sprint133.md) follows the [bulkhead table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php).

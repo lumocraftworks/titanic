@@ -5,6 +5,7 @@ from doors29 import record,leaves
 from skin import zone
 from loft import ROWS,Curve
 from generator123 import engine
+from field132 import field
 from furnace92 import front
 
 FT=.3048
@@ -175,7 +176,8 @@ def build(q,nav,batches):
             d=Parts(batches,'Dynamo',zone(s),(x,s,z),(0,hand))
             d.box('iron',0,0,-.05,5.2,2.84,.25,True)
             engine(d)
-            for u,r,w in [(-1.33,1.16,1.32),(-2.06,.84,.19),(-.57,1.2,.14),(-.32,.51,.29)]:
+            field(d)
+            for u,r,w in [(-2.06,.84,.19),(-.46,.51,.57)]:
                 d.rod('port',((u-w/2)*hand,0,1.36),((u+w/2)*hand,0,1.36),r,True,32)
             for j in range(16):
                 u=j*tau/16

@@ -15,7 +15,7 @@ def fit(nav,batches,deck,k,x,s,group='WashMount104'):
     # face. The earlier stand has disconnected mirror, hooks and floor vent.
     t=Parts(batches,group,zone(s),(x,s,deck(x,s,k)),(0,-side))
     back=side*((r if side>0 else l)-x)-.037
-    assert abs(back-(.123 if k=='h' else .113))<.001
+    assert abs(back-(.123 if k in ('h','g') else .113))<.001
     t.box('deck',0,-back/2-.010,.145,.496,back-.018,1.408,True)
     t.box('deck',0,-back/2-.008,1.501,.294,back-.014,.421,True)
     # A continuous rail ties both hooks and the looking glass into the panel.

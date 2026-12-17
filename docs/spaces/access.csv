@@ -339,22 +339,22 @@ X160,bulkhead,J bulkhead,model · published offset · raised opening inferred,1.
 X161,bulkhead,J bulkhead,count documented · position inferred,,F045,1,F,109.0444,-5.78,
 X162,bulkhead,J bulkhead,count documented · position inferred,,F046,1,F,109.0444,5.78,
 X163,bulkhead,K bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold016 Hold017,1,Hold,120.0172,2.5908,ER
-X164,bulkhead,K bulkhead,count documented · position inferred,,E011,1,E,120.0172,-5.78,
-X165,bulkhead,K bulkhead,count documented · position inferred,,E060,1,E,120.0172,5.78,
+X164,bulkhead,K bulkhead,count documented · passage centre inferred,,E011,1,E,120.0172,-5.78,E
+X165,bulkhead,K bulkhead,count documented · passage centre inferred,,E017,1,E,120.0172,6.85,E
 X166,bulkhead,L bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold017 Hold018,1,Hold,141.0484,1.2192,ER
-X167,bulkhead,L bulkhead,count documented · position inferred,,E064,1,E,141.0484,-5.78,
-X168,bulkhead,L bulkhead,count documented · position inferred,,E064,1,E,141.0484,5.78,
+X167,bulkhead,L bulkhead,count documented · passage centre inferred,,E013,1,E,141.0484,-8.54,E
+X168,bulkhead,L bulkhead,count documented · passage centre inferred,,E019,1,E,141.0484,8.31,E
 X169,bulkhead,M bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold018 Hold019,1,Hold,158.422,3.3528,ER
 X170,bulkhead,M bulkhead,count documented · position inferred,,F057 F061,1,F,158.422,-5.78,
-X171,bulkhead,M bulkhead,count documented · position inferred,,E015,1,E,158.422,-5.78,
-X172,bulkhead,M bulkhead,count documented · position inferred,,E067,1,E,158.422,5.78,
+X171,bulkhead,M bulkhead,count documented · passage centre inferred,,E015,1,E,158.422,-5.78,E
+X172,bulkhead,M bulkhead,count documented · passage centre inferred,,E021,1,E,158.422,6.85,E
 X173,bulkhead,N bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold019 Hold021,1,Hold,177.6244,2.0955,ER
 X174,bulkhead,N bulkhead,count documented · position inferred,,Orlop023 Orlop025,1,Orlop,177.6244,0,
 X175,bulkhead,N bulkhead,count documented · position inferred,,F061 F066,1,F,177.6244,-5.78,
-X176,bulkhead,N bulkhead,count documented · position inferred,,E070,1,E,177.6244,-5.78,
-X177,bulkhead,N bulkhead,count documented · position inferred,,E072,1,E,177.6244,5.78,
+X176,bulkhead,N bulkhead,count documented · passage centre inferred,,E070,1,E,177.6244,-5.78,E
+X177,bulkhead,N bulkhead,count documented · passage centre inferred,,E073,1,E,177.6244,6.85,E
 X178,bulkhead,O bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold021,1,Hold,194.0836,2.2987,ER
-X179,bulkhead,O bulkhead,count documented · position inferred,,E070,1,E,194.0836,-5.78,
+X179,bulkhead,O bulkhead,count documented · passage centre inferred,,E070,1,E,194.0836,-5.78,E
 X180,bulkhead,D second tunnel closure,model · documented pair · fit inferred,0.96,Hold005 Hold006,1,Hold,24.9196,0,Pipe
 X181,flight,Mail stair,model · comparative plate · fit inferred,1.12,F010 G014,1,F,14.02,6,f
 X181,flight,Mail stair,model · comparative plate · fit inferred,1.12,F010 G014,2,G,16.96,6,g

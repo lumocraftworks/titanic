@@ -62,6 +62,16 @@ def connections(q,nav,layout):
                     assert abs(gate[2]-s)<.001
                     link('bulkhead',letter+' bulkhead',[d,s,gate[1],'ER'],None,gate[3],
                          'model · published offset · raised opening inferred')
+                elif d=='E':
+                    # Study 133. A marker on each existing longitudinal walk.
+                    # Preserve the inquiry count, without claiming door geometry.
+                    passage=q['passage']
+                    forward,after=passage['turns']
+                    bypass=forward<s<after
+                    if x<0:x=passage['outer' if bypass else 'centre']
+                    else:x=passage['starboard'][2 if bypass else 0]
+                    link('bulkhead',letter+' bulkhead',[d,s,x,'E'],None,None,
+                         'count documented · passage centre inferred')
                 elif d=='F' and x<0 and letter in 'DEF':
                     leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
                     link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,'model · count documented · position inferred')

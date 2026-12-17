@@ -24,6 +24,10 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
                      zone(s),(X,s,floor(X,s)),(dx,ds))
     def bunk(u,s,dx,ds,head,L=1.95,D=.64):
         d=part('bunk',u,s,dx,ds,L,D)
+        if w.k=='g' and name=='Third-class room by court':
+            from court131 import berth
+            berth(w,d,dx,ds,head,L,D,floor)
+            return
         # Local v faces the aisle. Bring every foot down to camber and sheer.
         mat='deck' if second else 'iron'
         for i in (-1,1):
@@ -38,8 +42,9 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             cushion(d,'chalk',head*(L/2-.26),0,z+.178,.36,D-.14,.097)
             d.box(mat,head*(L/2-.033),0,z+.06,.04,D-.045,.32,True)
             d.box('deck',0,D/2-.024,z+.02,L-.055,.038,.205,True)
-            d.rod('buff',(.14,D/2-.01,z+.27),(.9,D/2-.01,z+.27),.01,True,6)
-            for x in (.14,.9):
+            end=head if second else 1
+            d.rod('buff',(end*.14,D/2-.01,z+.27),(end*.9,D/2-.01,z+.27),.01,True,6)
+            for x in (end*.14,end*.9):
                 d.rod('buff',(x,D/2-.01,z+.18),(x,D/2-.01,z+.27),.01,True,6)
         if w.k in ('i','h') and name=='After third-class room':
             # Study 124. Scale the study 104 cap and collars to each short frame.
@@ -54,6 +59,17 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
                         X=i*(L/2-.080)
                         t.rod('buff',(X,D/2-.006,h),(X,D/2,h),.013,True)
         if second:
+            # Study 130. Flush framed fronts and a cap on the aisle edge.
+            t=Parts(w.batches,'Trim130',zone(s),d.origin,(dx,ds))
+            for z in (.33,1.23):
+                t.box('deck',0,D/2-.025,z+.221,L-.054,.046,.017,True)
+                for j in (-1,1):
+                    t.box('deck',j*(L/2-.082),D/2-.004,z+.038,.036,.008,.163,True)
+            for i in (-1,1):
+                for j in (-1,1):
+                    t.box('deck',i*.46+j*.387,.302,.115,.025,.009,.167,True)
+                for h in (.09,.282):
+                    t.box('deck',i*.46,.302,h,.799,.009,.025,True)
             # Low twin-front storage, within the berth footprint.
             for i in (-1,1):
                 d.box('deck',i*.46,0,.082,.90,.555,.244,True)
@@ -67,6 +83,9 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
         t.origin.x-=ds*.15
         t.origin.y+=dx*.15
         wash(t)
+        if w.k=='g' and name=='Third-class room by court':
+            from court131 import mount
+            mount(w,t)
         if w.k=='h' and name=='After third-class room':
             from third104 import fit as mount
             mount(w.nav,w.batches,w.deck,w.k,t.origin.x,s,'WashMount129')
@@ -75,7 +94,19 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             for side in (-1,1):
                 t.box('deck',side*.13,.38,.065,.245,.026,.49,True)
                 t.rod('buff',(side*.048,.389,.33),(side*.048,.427,.33),.018,True,6)
-            t.box('deck',0,.01,1.806,.49,.1,.046,True)
+            # Study 130. Bridge to the lining behind the tank and glass.
+            # Side-wall stands sit 10 mm farther from it than end-wall stands.
+            m=Parts(w.batches,'Case130',zone(s),t.origin,(dx,ds))
+            back=.123 if dx else .133
+            m.box('deck',0,-back/2-.008,.035,.485,back-.014,1.518,True)
+            m.box('deck',0,-back/2-.008,1.503,.294,back-.014,.419,True)
+            m.box('deck',0,-back/2+.0055,1.657,.654,back+.013,.086,True)
+            for j in (-1,1):
+                m.rod('iron',(j*.307,.009,1.69),(j*.307,.022,1.69),.028,True,12)
+                m.box('deck',j*.131,.026,1.581,.021,.022,.321,True)
+                m.box('deck',0,.026,1.741+j*.158,.275,.022,.018,True)
+                m.box('deck',j*.213,.172,-.012,.047,.336,.060,True)
+            m.box('deck',0,.01,1.918,.339,.088,.035,True)
     def locker(u,s):
         t=part('locker',u,s,1,0,.39,.56)
         t.box('deck',0,0,.02,.37,.54,1.72,True)
