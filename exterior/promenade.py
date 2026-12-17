@@ -98,6 +98,12 @@ def promenade(q,batches,deck,nav):
                                       for k in range(11)],.006,True,5)
                 line.pipe('iron',[pt(s+.104+(S-s-.208)*k/6,wire-.017*k*(6-k)/9) for k in range(7)],.007,True,6)
             detail=Parts(batches,'Detail.Bay',zone(s),(0,0,0))
+            # Clamp the foot of each open-bay upright inside its existing strip.
+            shoe=Parts(batches,'Detail.PostShoe',zone(s),(0,0,0))
+            shoe.girder('chalk',pt(s-.125,.021),pt(s+.125,.021),.136,.04,True)
+            for dx in [-.045,.045]:
+                for ds in [-.093,.093]:
+                    shoe.rod('iron',pt(s+ds,.04,dx),pt(s+ds,.063,dx),.014,True,6)
             lining(q,batches,deck,side,i,s,S)
             # Two beams per full bay. A shallow box and three longitudinal runs.
             for k in range(2):

@@ -123,6 +123,20 @@ def spars(q,batches,deck,nav):
                 rail.rod('deck',(0,Y,.9),(0,Y,1),.029,True)
             p=(low[0],low[1]-pitch*.5,low[2]+.89)
             if sign==1:d.rod('iron',(.14,axis(s,top-4)[1],top-4),p,.011,n=5)
+            # Give the existing starboard hoist a sheave and a return fall.
+            if sign==1:
+                head=(.256,axis(s,top-4)[1],top-4)
+                runner=Parts(batches,'Halyard',section,(0,0,0))
+                runner.rod('iron',(.14,head[1],head[2]),(.256,head[1],head[2]),.028,True)
+                runner.rod('port',(head[0],head[1]-.025,head[2]),(head[0],head[1]+.025,head[2]),.116,True,14)
+                runner.rod('iron',(.372,head[1],head[2]),(p[0],p[1]-.12,p[2]),.011,n=5)
+                runner.pipe('iron',[(.256+.116*cos(j*tau/16),head[1],head[2]+.116*sin(j*tau/16)) for j in range(9)],.011,True,6)
+                for j in (-1,1):
+                    y=head[1]+.038*j
+                    runner.box('deck',head[0],y,head[2]-.104,.159,.023,.217,True)
+                    runner.rod('iron',head,(head[0],y+.026*j,head[2]),.028,True)
+                for j in range(3):
+                    runner.pipe('deck',[(p[0]+.048*cos(i*tau/18),p[1]-.12+.13*sin(i*tau/18),p[2]-.15+j*.021-.213*cos(i*tau/18)) for i in range(19)],.01,True,5)
             # Paired lower forestays, then separate middle and upper backstays.
             if s==start:
                 stay(upper,sign*.09,-18.16,'B','bow')
@@ -136,5 +150,23 @@ def spars(q,batches,deck,nav):
         stay(axis(start,z),0,u,'B','bow',r)
     for z,u in [(33,153.1),(43,137.1)]:
         d.rod('iron',axis(q.mainmast,z),(0,-u,deck(0,u,'T')+2.95),.016 if z==33 else .012,n=5)
+    # Read fig 17, mainmast upper collar to the poop under the docking bridge.
+    from mathutils import Vector
+    foot=217.25
+    lower=Vector((0,-foot,deck(0,foot,'P')+.176))
+    high=Vector(axis(q.mainmast,43))
+    jack=Parts(batches,'AftJackstay','stern',(0,0,0))
+    jack.rod('iron',lower,high,.95*.0254/2)
+    unit=(high-lower).normalized()
+    jack.box('iron',0,-foot,lower.z-.19,.28,.36,.062,True)
+    jack.rod('iron',lower-Vector((0,0,.14)),lower,.061,True)
+    jack.rod('port',lower-Vector((.12,0,0)),lower+Vector((.12,0,0)),.038,True)
+    for hand in (-1,1):
+        jack.rod('iron',lower+Vector((.079*hand,0,0)),lower+.18*unit,.023,True)
+        for offset in (-.12,.12):
+            jack.rod('port',(.097*hand,offset-foot,lower.z-.132),(.097*hand,offset-foot,lower.z-.102),.018,True,6)
+    for a,b,r in [(.16,.31,.029),(.31,.39,.048),(.39,.79,.039),(.79,.87,.048),(.87,.98,.025)]:
+        jack.rod('port',lower+unit*a,lower+unit*b,r,True)
+    nav['obstacles'].append(['P',215.61,foot+.18,-.14,.14])
     from wireless62 import antenna
     antenna(q,batches,deck,axis)

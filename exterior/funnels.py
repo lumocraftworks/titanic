@@ -1,5 +1,5 @@
 """Exterior attachments on the raked funnel shells."""
-from math import sin,cos,tau,sqrt,pi,atan2,hypot
+from math import sin,cos,tau,sqrt,pi,atan2,hypot,dist
 from fittings import Parts
 
 def attachments(batches,section,no,u,bottom,center,band,pt,q,deck,nav):
@@ -15,27 +15,42 @@ def attachments(batches,section,no,u,bottom,center,band,pt,q,deck,nav):
             eye=ring(side*angle,band,1.065)
             d.rod('iron',ring(side*angle,band,1),eye,.092)
             base=deck(x,end,'T')+sum(roof)-bottom
-            lower=(x,u-end,base+.29)
+            lower=(x,u-end,base+.155)
             def line(t):return tuple(a+t*(b-a) for a,b in zip(lower,eye))
-            d.rod('iron',eye,lower,.017,n=5)
+            d.rod('iron',eye,line(.46/(dist(eye,lower))),.016129,n=5)
             d.box('iron',x,u-end,base-.03,.22,.38,.105,True)
-            d.rod('iron',(x,u-end,base),lower,.058,True)
+            d.rod('iron',(x,u-end,base),lower,.055,True)
             fit=Parts(batches,'Detail.StayPins.%d'%no,section,d.origin)
-            fit.rod('iron',(x-.097,u-end,base+.253),(x+.097,u-end,base+.253),.024,True,8)
+            fit.rod('iron',(x-.097,u-end,base+.155),(x+.097,u-end,base+.155),.024,True,8)
             for j in [-1,1]:
                 for k in [-1,1]:
                     X,Y=x+.074*j,u-end+.142*k
                     fit.rod('port',(X,Y,base+.069),(X,Y,base+.101),.018,True,6)
-            # Served ends, forked turnbuckle, collar and locknuts.
-            d.rod('port',line(.009),line(.049),.043,True)
+            # Read fig 19, hemp lanyard through deck eye and served thimble.
+            from mathutils import Vector
+            origin=Vector(lower)
+            unit=(Vector(eye)-origin).normalized()
+            across=unit.cross(Vector((0,0,1))).normalized()
+            def pos(t,v=0):return origin+t*unit+v*across
             for j in (-1,1):
-                d.rod('iron',(x+j*.07,u-end,base+.253),line(.009),.018,True)
-            for t in [.013,.043]:
-                d.rod('iron',line(t),line(t+.002),.053,True,6)
-            d.rod('iron',line(.952),line(.98),.024,True)
-            for t in [.009,.045,.978]:
-                d.rod('iron',line(t),line(t+.006),.064,True,6)
+                for v in (.018,.041):
+                    fit.rod('deck',pos(.008,j*v),pos(.335,j*v),.011,True,6)
+                fit.rod('iron',pos(.322,j*.056),pos(.47),.018,True,6)
+            fit.rod('port',pos(.32,-.062),pos(.32,.062),.034,True)
+            for a,b,r in [(.46,.59,.034),(.59,.81,.024),(.8,.85,.031)]:
+                fit.rod('iron',pos(a),pos(b),r,True)
+            d.rod('port',line(.952),line(.98),.024,True)
+            d.rod('iron',line(.978),line(.984),.064,True,6)
             if not roof:nav['obstacles'].append(['T',end-.205,end+.205,x-.135,x+.135])
+    if no==1:
+        # Fig 18 shows a sagging centreline utility line, with no lower screw.
+        jack=Parts(batches,'ForeJackstay',section,d.origin)
+        z=6.76
+        start=(0,3.785+1.39-z/6,z)
+        end=(0,u-(q.foremast+23*q.mastRake)-.35,23-bottom)
+        jack.rod('iron',(0,start[1]-1.45,z),start,.036,True)
+        jack.pipe('iron',[(0,start[1]+t*(end[1]-start[1]),z+t*(end[2]-z)-3.2*t*(1-t))
+                          for t in [j/24 for j in range(25)]],.95*.0254/2,n=6)
     seams(batches,section,no,ring,bottom,center,band,d.origin)
     for side in [-1,1]:
         for i in range(5):

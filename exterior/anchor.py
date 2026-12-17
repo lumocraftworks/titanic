@@ -23,6 +23,12 @@ def anchors(batches,p,deck,nav,q):
             for j in [-1,1]:
                 d.box('iron',j*.391,0,.091,.074,.22,.067,True)
                 d.rod('port',(j*.391,-.062,.15),(j*.391,-.062,.184),.027,True,6)
+            head=Parts(batches,'Detail.WarpHead',d.section,d.origin)
+            head.rod('iron',(0,0,.986),(0,0,1.025),.065,True,6)
+            for i in range(8):
+                a=tau*i/8
+                X,Y=.185*cos(a),.185*sin(a)
+                head.rod('port',(X,Y,.92),(X,Y,.952),.018,True,6)
         x=side*1.4
         d=base('Napier',x,21.4)
         d.box('iron',0,0,-.09,1.22,2.4,.19)
@@ -36,6 +42,17 @@ def anchors(batches,p,deck,nav,q):
             a=i*tau/5
             d.rod('iron',(0,.87,.87),(.23*cos(a),.87+.23*sin(a),.87),.016,True)
             d.rod('port',(.4*cos(a),.4*sin(a),.18),(.4*cos(a),.4*sin(a),.48),.083,True)
+        # Brake screw, split band, trunnions and clutch cap.
+        brake=Parts(batches,'Detail.NapierBrake','bow',d.origin)
+        for j in [-1,1]:
+            brake.pipe('iron',[(j*.538*sin(a),.538*cos(a),.714)
+                               for a in [.22+i*(tau/2-.22)/18 for i in range(19)]],.029,True,8)
+            brake.girder('port',(j*.116,.525,.714),(j*.046,.834,.714),.044,.045,True)
+            brake.rod('iron',(j*.116,.525,.657),(j*.116,.525,.78),.041,True,6)
+        for n in range(5):
+            z=.34+.055*n
+            brake.rod('port',(0,.87,z),(0,.87,z+.023),.114,True,10)
+        brake.rod('port',(0,0,1.046),(0,0,1.104),.109,True,6)
         # Stud links alternate on the rising deck, outboard tangent to the wheel.
         def cable(t):
             X=side*(.97+.65*t)
@@ -111,6 +128,19 @@ def anchors(batches,p,deck,nav,q):
             d.box('iron',j*w*.277,0,.11,.12,.65,.66)
             for lo,hi,r in [(.01,.24,.27),(.21,.24,.36),(.32,.47,.18),(.46,.5,.25)]:
                 d.rod('iron',(j*w*lo,0,.55),(j*w*hi,0,.55),r,n=16)
+        drive=Parts(batches,'Detail.WinchBearings','bow',d.origin)
+        for j in (-1,1):
+            # Split bearing on the end frame, with two hold-down bolts.
+            X=j*w*.277
+            drive.rod('port',(X-.077,0,.55),(X+.077,0,.55),.175,True,16)
+            drive.box('iron',X,0,.704,.169,.4,.072,True)
+            for b in (-.147,.147):
+                drive.rod('port',(X,b,.77),(X,b,.811),.027,True,6)
+            drive.rod('buff',(X,0,.774),(X,0,.827),.034,True,10)
+            for i in range(8):
+                a=i*tau/8
+                y,z=.189*cos(a),.55+.189*sin(a)
+                drive.rod('port',(j*w*.498,y,z),(j*(w*.5+.018),y,z),.015,True,6)
         # Local illustration of a steam admission branch. Underdeck run,
         # handedness and valve stock are not dimensioned by the general plan.
         fitting=Parts(batches,'Detail.SteamBranch','bow',d.origin)
