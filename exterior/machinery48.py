@@ -106,7 +106,7 @@ def build(q,nav,batches):
             h=1.53
             block(mid-length/2-.24,mid+length/2+.24,x-R-.038,x+R+.038)
             d.rod('iron',(0,-length/2,h),(0,length/2,h),R,True,40)
-            for u in [-.49,-.23,.23,.49]:
+            for u in ([-.49,-1/6,1/6,.49] if i<5 else [-.49,.49]):
                 d.rod('port',(0,u*length-.045,h),(0,u*length+.045,h),R+.031,True,40)
             for hand in (-1,1):
                 v=hand*length/2
@@ -133,6 +133,8 @@ def build(q,nav,batches):
         # Trace a cross-aisle on the firing floor in each room.
         line=b-1.12 if not i else a+1.06
         paths.append([[-7.9,line,'ER'],[lane,line,'ER'],[7.9,line,'ER']])
+    from stoke76 import supplies
+    supplies(q,nav,batches)
     ladders(q,nav,batches)
     from bunker51 import pool_access
     pool_access(q,nav,batches)
