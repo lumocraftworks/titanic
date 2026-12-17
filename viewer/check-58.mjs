@@ -6,7 +6,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 const bytes=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
 scene.updateMatrixWorld(true)
-const meshes=scene.children.filter(o=>['Hull | station loft','shell.hull','shell.UpperSide.hull','shell.UpperSide.chalk'].includes(o.userData.name))
+const meshes=scene.children.filter(o=>['Hull | station loft','shell.hull','shell.UpperSide.hull','shell.UpperSide.chalk','shell.Sheer.yellow'].includes(o.userData.name))
 for(const o of meshes)o.traverse(m=>{if(m.isMesh){
  m.material.side=DoubleSide
  m.geometry.boundsTree=new MeshBVH(m.geometry)
@@ -15,6 +15,12 @@ for(const o of meshes)o.traverse(m=>{if(m.isMesh){
 const pane=scene.children.find(o=>o.userData.name==='shell.Lights.glass')
 pane.material.side=DoubleSide
 function x(s,h,side=1){
+ const direct=sample(s,h,side)
+ if(Number.isFinite(direct))return direct
+ // At a split edge, require both steel neighbours within 0.15 mm.
+ return side*Math.min(...[-.0001,.0001].map(d=>side*sample(s+d,h+d,side)))
+}
+function sample(s,h,side){
  const ray=new Raycaster(new Vector3(side*12,h,s),new Vector3(-side,0,0),0,12)
  return ray.intersectObjects(meshes,true)[0]?.point.x??side*portEnvelope(ray,pane)
 }

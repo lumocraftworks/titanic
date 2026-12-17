@@ -1,3 +1,4 @@
+import {portEnvelope} from './envelope244.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Vector3,DoubleSide,Raycaster} from 'three'
@@ -13,7 +14,7 @@ for(const region of ['shell','amidships','after']){
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{
   const key=o.parent?.userData.name==='Hull | station loft'?'loft'+o.id:o.userData.name
-  if(!o.isMesh||!/(^loft[0-9]+$|^shell\.(deck|chalk|LowerLeaf\.deck)$|FixedJamb\.LowerLeaf\.(chalk|iron)$|180\.|CabinBunk63\.buff)/.test(key))return
+  if(!o.isMesh||!/(^loft[0-9]+$|^shell\.(Lights\.glass|deck|chalk|LowerLeaf\.deck)$|FixedJamb\.LowerLeaf\.(chalk|iron)$|180\.|CabinBunk63\.buff)/.test(key))return
   o.material.side=DoubleSide
   o.geometry.boundsTree=new MeshBVH(o.geometry)
   o.raycast=acceleratedRaycast
@@ -40,9 +41,9 @@ for(const [i,[name,hand,a,b,l,r,s]] of nav.casing50.entries()){
      const ray=new Raycaster(new Vector3(0,floor(side*edge,-S,'E')+h,S),new Vector3(side,0,0),0,15)
      ray.firstHitOnly=true
      count++
-     const hit=ray.intersectObjects(hull,false)[0]
-     assert(hit&&hit.distance>edge+.2,[id,S,h,hit?.distance])
-     margin=Math.min(margin,hit.distance-edge)
+     const distance=ray.intersectObjects(hull,false)[0]?.distance??portEnvelope(ray,parts.get('shell.Lights.glass'))
+     assert(distance>edge+.2,[id,S,h,distance])
+     margin=Math.min(margin,distance-edge)
    }
  }
  function test(tag,d,exp,tol=.001){

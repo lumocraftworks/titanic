@@ -1355,6 +1355,10 @@ shortcuts.push('PORT237')
 for(const [id,title,x,s,k,yaw,pitch] of [
  ['ARCH241','Boat Deck · forward Grand windows',-6.2,52.88,'T',-Math.PI/2,-.06],
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
+ ['PORT245','E Deck · starboard cabin light',12.1,92.95,'E',Math.PI/2,.13],
+ ['PORT246','F Deck · engineering officers’ sidelight',-12.18,122.15,'l',-Math.PI/2,-.155],
+ ['PORT247','C Deck · third-class stern light',7.5,210.2,'C',Math.PI/2,.11],
+ ['BERTH248','C Deck · C-20 transverse berth',-10.13,31.85,'C',-2.397,-.35],
  ['PORT244','E Deck · second-class side light',12.10,80.25,'E',Math.PI/2,.14]
 ]){
  views.push([title,x,-s,yaw,pitch,k])

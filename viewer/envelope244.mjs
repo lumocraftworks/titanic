@@ -2,13 +2,17 @@
 // accommodation envelope. Only reconstruct the envelope where the ray meets
 // an explicitly cut pane. skin.py projects its rim 32 mm outboard of steel.
 import assert from 'node:assert/strict'
-import marks from '../exterior/ports244.json' with {type:'json'}
+import original from '../exterior/ports244.json' with {type:'json'}
+import de from '../exterior/ports245.json' with {type:'json'}
+import fg from '../exterior/ports246.json' with {type:'json'}
+import upper from '../exterior/ports247.json' with {type:'json'}
+const marks=[...original.filter(r=>['clear','lining13.463'].includes(r[5])),...de,...fg,...upper]
 export function portEnvelope(ray,pane){
  const hit=ray.intersectObject(pane,false)[0]
  if(!hit)return
  const {x,y,z}=hit.point
  const hand=Math.sign(x)
- assert(marks.some(([side,s,h,D,,review])=>['clear','lining13.463'].includes(review)&&side===hand&&Math.hypot(s-z,h-y)<=D*.384),
+ assert(marks.some(([side,s,h,D])=>side===hand&&Math.hypot(s-z,h-y)<=D*.384),
    'Unregistered gap at '+hit.point.toArray())
  return Math.abs(x)-.032
 }

@@ -75,7 +75,7 @@ def fit(q,nav,batches,deck):
             d.box('chalk',(j-2)*1.27,0,0,.105,.056,2.59,True)
         # Exposed frame knees and overhead beams, clear of the entries.
         for i in range(6):
-            s=204.26+i*1.8
+            s=207.63 if i==2 else 204.26+i*1.8  # Study 247, clear both C lights at 207.90
             x=hand*10.255
             d=furniture('Frame',x,s,.153,.087)
             d.box('chalk',0,0,0,.15,.086,2.67,True)

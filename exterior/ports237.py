@@ -27,7 +27,7 @@ def schedule(q,register,sheer):
             else:continue
             yield hand,s,h+sheer(s),min(.391*D,D/2-.036),face
 
-def subtract(vertices,faces,ports,normals=None,segments=12):
+def subtract(vertices,faces,ports,normals=None,segments=12,*,upper=False,reach=.15):
     # Split convex polygons on the planes of a polygonal bore. Preserve
     # winding and interpolate the uncut loft normals along every new edge.
     out=[]
@@ -50,7 +50,7 @@ def subtract(vertices,faces,ports,normals=None,segments=12):
                     for hole in buckets.get((hand,key),()))
         for side,s,z,r,face in candidates:
             if side!=hand or s+r<=lo or s-r>=hi or z+r<=min(Z) or z-r>=max(Z):continue
-            if normals is None and not all(face-.003<=side*x<=face+.15 for x in X):continue
+            if normals is None and not upper and not all(face-.003<=side*x<=face+reach for x in X):continue
             result=[]
             for part in pieces:
                 inside=part
@@ -99,4 +99,7 @@ def cut(q,register,sheer,skin,verts,faces,normals):
     direct=collars(q,skin,register,sheer)
     lined=[port for port in direct if port[4] is not None]
     f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=8)]
+    import ports245,ports246,ports247
+    for module in (ports245,ports246,ports247):
+        direct.extend(module.cut(q,skin,register,sheer))
     return subtract(verts,faces,direct,normals,8)
