@@ -53,6 +53,7 @@ def quadrant(d):
 def build(q,p,nav,batches,deck,box,width,lower_width):
     from warp79 import warp,receiver_lines
     from cable83 import cable,hawser
+    from napier87 import engine
     walks=nav['endWalks']=[]
     gates=nav['endDoors']=[]
     def part(name,x,s,w=0,l=0):
@@ -105,7 +106,7 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         nav['obstacles'].append(['L' if s<0 else 'C',s-.04,s+.04,-w,w])
     for hand in (-1,1):
         spindle(part('Windlass',hand*1.4,-21.4,1.44,1.44),.71)
-        drive(part('CableEngine',hand*1.94,-23.4,1.32,.86),2)
+        engine(part('CableEngine',hand*1.94,-23.4,1.32,.86),hand)
         for y,x in p['capstans_y_offset']:
             if -y<END:spindle(part('ForwardWarp',hand*x,-y,1.24,1.24),.61)
         warp(part,deck,nav,hand,2.45,-25.6)

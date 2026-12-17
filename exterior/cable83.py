@@ -1,4 +1,5 @@
 """Fitted shelter deck windlass transmissions. See docs/sprint83.md."""
+from napier87 import bearings
 from math import cos,sin,tau
 
 def worm(d,x,h,lead):
@@ -14,9 +15,7 @@ def worm(d,x,h,lead):
     d.rod('iron',(x,-.33,z),(x,.33,z),.074,True,16)
     d.pipe('buff',[(x+.085*cos(t),-.31+.62*j/144,z+.085*sin(t))
                    for j in range(145) for t in [tau*j/18]],.015,True,6)
-    for y in [-.41,.41]:
-        d.box('iron',x,y,-.05,.146,.11,z+.05,True)
-        d.rod('iron',(x,y-.068,z),(x,y+.068,z),.101,True,12)
+    bearings(d,x,z,lead)
     # Sliding sleeve and fork lever
     y=lead*.56
     for i in [-.135,.135]:
