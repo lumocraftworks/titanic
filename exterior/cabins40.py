@@ -1,4 +1,5 @@
 """Forward B Deck, Court Exhibit 14b. Coordinates in metres aft and outboard."""
+from math import ceil
 from fittings import Parts
 from joinery import door
 from fit28 import loose
@@ -6,7 +7,17 @@ from doors29 import leaves
 
 END=29.76
 
-def fit(nav,box,batches,deck):
+def fit(nav,box,batches,deck,sheer):
+    def shell_panel(x,s,z,width,length,height):
+        # Study 186. Do not use a single chord across the cambered deck.
+        # Include every change of sheer, especially the turn at station 40.
+        a,b=s-length/2,s+length/2
+        spans=ceil(width/1.6)
+        cuts=[a]+[u for u,_ in sheer if a+.0001<u<b-.0001]+[b]
+        for u,v in zip(cuts,cuts[1:]):
+            for j in range(spans):
+                X=x-width/2+width*(j+.5)/spans
+                box('shell','chalk',X,(u+v)/2,z,width/spans,v-u,height)
     rooms=nav['forwardCabins']=[]
     paths=nav['forwardWalks']=[]
     fixtures=nav['forwardFit']=[]
@@ -20,7 +31,10 @@ def fit(nav,box,batches,deck):
         def part(a,b,l,r,h=0,top=2.57):
             if min(b-a,r-l)<.0001:return
             if not h:nav['obstacles'].append(['B',a,b,*bounds(l,r)])
-            box('shell','chalk',hand*(l+r)/2,(a+b)/2,h,r-l,b-a,top-h)
+            # Seat partitions into the adjacent slab, leaving the opening intact.
+            base=-.002 if not h else h
+            cap=top+.002 if top==2.57 else top
+            shell_panel(hand*(l+r)/2,(a+b)/2,base,r-l,b-a,cap-base)
         def wall(axis,t,a,b,*gaps):
             def section(u,v,h=0):
                 if axis=='s':part(t-.042,t+.042,u,v,h)
@@ -53,7 +67,7 @@ def fit(nav,box,batches,deck):
             nav['obstacles'].append(['B',s-h/2,s+h/2,lo,hi])
             fixtures.append([name,style,hand*x,s,w,h,orientation or (hand if w>=h else 1),w>=h])
         for a,b,width in [(18.12,25.9,9.53),(25.9,END,13.4)]:
-            box('shell','chalk',hand*width/2,(a+b)/2,2.57,width,b-a,.05)
+            shell_panel(hand*width/2,(a+b)/2,2.57,width,b-a,.05)
         # The foremost strip lies ahead of the A Deck walking surface.
         box('shell','deck',hand*4.765,18.56,2.62,9.53,.88,.09)
         # Study 182. Form reveals behind the existing exterior sashes.
@@ -157,7 +171,7 @@ def fit(nav,box,batches,deck):
         for s in (20.42,22.43,24.46):inner(9.446,s,(0,-hand),.54,.94)
         inner(11.86,26.08,(-1,0),.596,.97)
         from cabins41 import extend
-        extend(hand,nav,box,batches,deck,part,along,across,room,item,route)
+        extend(hand,nav,box,batches,deck,part,along,across,room,item,route,shell_panel)
         for s in [18.31,21.77,23.18,24.69,26.05,29.62]:
             box('bridge','chalk',hand*3.71,s,2.415,1.3,.084,.155)
     loose(nav,batches,deck,fixtures,'B')

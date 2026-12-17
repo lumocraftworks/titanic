@@ -47,19 +47,22 @@ def shop_landing(w,a,b):
     w.side(10.51,end,b)
     w.area(start,end,9.08,10.51)
     w.piece(start,end,9.08,10.51,-.085,.085,'deck')
+    # Stop the upper lining against the existing 40 mm stair cheek.
+    # Extending it over the lower landing left an open-ended blind pocket.
+    cheek=u-.04
     if low:
         w.piece(fore,u,9.08,10.51,w.head,.04)
     else:
-        w.piece(fore,aft,9.08,10.51,w.head,.04)
+        w.piece(cheek,aft,9.08,10.51,w.head,.04)
     w.end(fore if low else aft,9.08,10.51)
-    w.side(9.08,fore,aft)
+    w.side(9.08,fore if low else cheek,aft)
     if low:
         w.piece(aft-.037,aft+.037,9.08,10.51,0,w.q.levels["l"]-w.z(u))
         gap=w.q.levels['l']-w.z(u)-w.head
-        w.piece(fore,aft,9.04,9.12,w.head,gap)
+        w.piece(cheek,aft,9.043,9.117,w.head,gap)
         w.piece(u,aft,10.473,10.547,w.head,gap)
         # Close the pocket over the G landing without lowering stair headroom.
-        w.piece(u-.04,u,9.08,10.51,w.head,gap+2.15)
+        w.piece(cheek,u,9.08,10.51,w.head,gap+2.15)
         X=w.x(x)
         lane=w.x(11.09)
         w.nav['lowerPaths'].append([[lane,121.05,'l'],[lane,v+.63,'l'],[X,v+.63,'l'],

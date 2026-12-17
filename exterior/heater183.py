@@ -44,12 +44,16 @@ def fit(nav,batches,deck):
             assert .059<gap<.061
 
 
-def heater(nav,batches,deck,name,region,x,s):
-    # Face the open grille inboard toward the aisle, clear of the pillow.
-    nav['heaters183'].append([name,x,s,.154,.30])
+    from centre187 import fit as centre_pair
+    centre_pair(nav,batches,deck,heater)
+
+
+def heater(nav,batches,deck,name,region,x,s,hand=1,study='183'):
+    # Face the open grille toward the aisle, clear of the pillow.
+    nav['heaters'+study].append([name,x,s,.154,.30])
     nav['obstacles'].append(['C',s-.15,s+.15,x-.077,x+.077])
     level=deck(x,s,'C')
-    t=Parts(batches,'Heater183',region,(x,s,level),(0,1))
+    t=Parts(batches,'Heater'+study,region,(x,s,level),(0,hand))
     box,rod=t.box,t.rod
     # Fig 128. Rounded plinth and shallow overhanging stepped cap.
     def corners(w,d):
@@ -57,7 +61,7 @@ def heater(nav,batches,deck,name,region,x,s):
             for j in range(4):
                 a=i*pi/2+j*pi/6
                 yield sx*(w-.012)+.012*cos(a),sy*(d-.012)+.012*sin(a)
-    t.sweep('iron',[[(u,v,deck(x+v,s+u,'C')-level-.002) for u,v in corners(.131,.065)],
+    t.sweep('iron',[[(u,v,deck(x+v*hand,s+u*hand,'C')-level-.002) for u,v in corners(.131,.065)],
                     [(u,v,.026) for u,v in corners(.131,.065)]],True)
     for low,high,w,d in [(.026,.036,.139,.071),(.036,.042,.135,.068),
                          (.373,.381,.139,.072),(.381,.39,.148,.076)]:

@@ -491,7 +491,10 @@ for i,(n,ids) in enumerate([(194,['F053','G039']),(283,['F055','G041'])]):
     x,u,v,w=q['shop49']
     if not i:x=-x
     name=('Oil stores' if not i else 'Workshop')+' descent'
-    add('G',u-1.26,u,*sorted((x-.71,x+.71)),'R',name+' landing')
+    # Use the slab limits, not a symmetric offset about the stair axis.
+    [landing]=[area for area in nav['areas'] if area[0]=='i' and area[3]<x<area[4]
+               and abs(area[2]-u)<.001 and abs(area[1]-(u-1.26))<.001]
+    add('G',*landing[1:],'R',name+' landing')
     spaces[-1]['grade']='model · inferred casing stair'
     byid[spaces[-1]['id']]=spaces[-1]
     ids.append(spaces[-1]['id'])

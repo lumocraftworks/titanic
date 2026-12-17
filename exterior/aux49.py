@@ -61,8 +61,15 @@ def build(q,nav,batches):
             d=item(name,hand*7.28,s,2.64,1.25)
             d.box('iron',0,0,0,2.6,1.21,1.86,True)
             for j in [-1,0,1]:
-                d.box('port',j*1.16,0,0,.055,1.25,1.9,True)
+                if j:
+                    d.box('port',j*1.16,0,0,.055,1.25,1.9,True)
+                else:
+                    for k in [-1,1]:
+                        d.box('port',0,k*.61,0,.055,.03,1.9,True)
+                        d.box('port',0,k*.495,1.86,.055,.26,.04,True)
             drum(d,0,0,1.86,.09,.32)
+            from tank189 import fit as seat
+            seat(q,d,hand)
         for sign in (-1,1):
             # Pump and compound drive share a transverse shaft.
             s=centre+sign*5.14

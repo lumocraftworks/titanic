@@ -4,17 +4,17 @@ from joinery import door
 from doors29 import leaves
 
 
-def extend(hand,nav,box,batches,deck,part,along,across,room,item,route):
+def extend(hand,nav,box,batches,deck,part,along,across,room,item,route,shell_panel):
     # Keep the lift approach and both side passages free. The existing Grand
     # enclosure takes over the outboard walls at the aft face of B-48/49.
     if hand<0:
         nav['areas'].append(['B',48,53.46,-13.4,13.4])
-        box('shell','chalk',0,38.88,2.57,26.8,18.24,.05)
+        shell_panel(0,38.88,2.57,26.8,18.24,.05)
         along(0,25.9,29.76)
         along(0,43,45.94)
         along(0,47,48)
     # The existing A Deck floor covers the hall and has a cutout for the stair.
-    box('shell','chalk',hand*9.525,50.73,2.57,7.75,5.46,.05)
+    shell_panel(hand*9.525,50.73,2.57,7.75,5.46,.05)
     def approach(s):
         return [(3.71,16.35),(3.71,s)]
     route(approach(57.1)+[(0,57.1)])

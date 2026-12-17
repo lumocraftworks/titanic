@@ -391,7 +391,7 @@ grand_entrances(batches,deck_z)
 import lower36
 lower36.build(q,routes,box,batches,deck_z,face)
 import cabins40
-cabins40.fit(routes,box,batches,deck_z)
+cabins40.fit(routes,box,batches,deck_z,q.sheer)
 import mid42
 mid42.build(q,routes,box,batches,deck_z)
 import peaks52

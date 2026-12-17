@@ -950,8 +950,8 @@ D075,D,Salad pantry,S,122.67,124.51,-13.34,-10.62,-5.9436,inquiry · comparative
 D076,D,Glass pantry,S,121.63,124.51,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488
 D077,D,Port pantry return aft,S,115,124.51,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1487 X1489 X1490
 D078,D,Starboard pantry return aft,S,115,124.51,8.4,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488 X1491 X1492
-G069,G,Oil stores descent landing,R,128.74,130,-10.49,-9.07,-13.4112,model · inferred casing stair,X194
-G070,G,Workshop descent landing,R,128.74,130,9.07,10.49,-13.4112,model · inferred casing stair,X283
+G069,G,Oil stores descent landing,R,128.74,130,-10.51,-9.08,-13.4112,model · inferred casing stair,X194
+G070,G,Workshop descent landing,R,128.74,130,9.08,10.51,-13.4112,model · inferred casing stair,X283
 D079,D,Stores passage,R,138.23,151.6,-9.94,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1061 X1239 X1497 X1498
 D080,D,Medical passage,R,138.23,154.69,6.52,8.16,-5.9436,inquiry · comparative D plan · fit inferred,X819 X1063 X1240 X1493 X1494 X1495
 D081,D,Hospital side ward,S,146.25,150.55,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494

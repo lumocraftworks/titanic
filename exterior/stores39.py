@@ -1,15 +1,32 @@
 """Comparative G plate. Station fits from K, L and M. See study 39."""
+from math import ceil
 from fittings import Parts
 from skin import zone
+
+def support(w,d,x,y,rack=False):
+    # Rigid shelves and machine beds stand on individual fitted feet.
+    # Local y points forward. Keep the 1.5 mm seat inside the actual deck.
+    X,S,Z=d.origin
+    z=w.deck(X+x,S-y,w.k)-Z
+    head,post,width,depth=(1.78,.035,.074,.08) if rack else (.81,.064,.108,.11)
+    d.box('iron',x,y,z-.0015,width,depth,.026,True)
+    d.box('iron',x,y,z+.019,post,post,head-z-.019,True)
+    for sign in (-1,1):
+        u=x+sign*(width+post)/4
+        d.rod('iron',(u,y,z+.023),(u,y,z+.032),.007,True,6)
 
 def shelf(w,a,b,u):
     w.nav.setdefault('stores166',[]).append([w.k,w.x(u),(a+b)/2,.46,b-a,'Stock rack'])
     # Provisional stock racks. Preserve the full aisle beside the uprights.
     w.nav['obstacles'].append(['i',a,b,*w.bounds(u-.23,u+.23)])
     d=Parts(w.batches,'StoresRack',zone((a+b)/2),(w.x(u),(a+b)/2,w.deck(w.x(u),(a+b)/2,w.k)))
-    for end in [-1,1]:
-        for side in [-1,1]:
-            d.box('iron',side*.2,end*((b-a)/2-.03),0,.035,.04,1.78,True)
+    spans=ceil((b-a-.086)/1.4)
+    for j in range(spans+1):
+        y=(b-a-.086)*(j/spans-.5)
+        for side in (-1,1):
+            support(w,d,side*.189,y,True)
+        for z in (.14,.65,1.16,1.67):
+            d.box('iron',0,y,z-.03,.396,.033,.03,True)
     for z in [.14,.65,1.16,1.67]:
         d.box('deck',0,0,z,.43,b-a,.038,True)
         d.box('iron',-w.hand*.21,0,z+.04,.018,b-a,.052,True)
@@ -54,7 +71,16 @@ def turbine(ctx,hand):
 
 def engineers(ctx,hand):
     from lower36 import Wing
-    w=Wing(ctx,'i',hand,2.18)
+    class EngineWing(Wing):
+        def piece(self,a,b,l,r,z,h,mat='chalk'):
+            # The last 700 mm lie on a different sheer. Carry the break
+            # through the room, alley slabs and their boundary walls.
+            for s,_ in self.q.sheer:
+                if a<s<b:
+                    super().piece(a,s,l,r,z,h,mat)
+                    a=s
+            super().piece(a,b,l,r,z,h,mat)
+    w=EngineWing(ctx,'i',hand,2.18)
     a,b=120.36,140.7
     # Store boundary about 86 of 318 pixels aft of K.
     seam=a+(b-a)*86/318
@@ -99,7 +125,7 @@ def engineers(ctx,hand):
                 tools(d,a==131.6)
             d.box('deck',0,0,.81,.77,3.2,.074)
             for y in (-1.46,0,1.46):
-                for x in (-.3,.3):d.box('iron',x,y,0,.064,.064,.81,True)
+                for x in (-.3,.3):support(w,d,x,y)
                 d.box('iron',0,y,.21,.66,.055,.072,True)
             d.box('iron',.31,0,.88,.05,3.2,.12,True)
             if a!=131.6:
@@ -107,9 +133,19 @@ def engineers(ctx,hand):
                 d.rod('iron',(-.16,.43,.884),(-.16,.43,.964),.119,True,16)
                 for x in [-.3,-.12]:d.box('iron',x,.43,.956,.055,.16,.122,True)
                 d.rod('buff',(-.35,.43,.984),(-.07,.43,.984),.022,True)
+                # Hand screw and captive sliding bar, inside the vise envelope.
+                d.rod('iron',(-.378,.43,.984),(-.335,.43,.984),.034,True,12)
+                d.rod('buff',(-.357,.263,.954),(-.357,.597,1.014),.01,True,10)
+                for y,z in [(.263,.954),(.597,1.014)]:
+                    d.rod('iron',(-.357,y-.009,z),(-.357,y+.009,z),.018,True,12)
+                for x in [-.3,-.12]:
+                    d.box('iron',x,.43,1.078,.059,.17,.023,True)
             # Keep all joinery inside the bench footprint.
             d.box('deck',0,0,.28,.61,2.94,.048,True)
             for y in [-.73,.73]:
+                # Runner pairs meet the legs and carry the drawer bottoms.
+                for x in (-.272,.272):
+                    d.box('iron',x,y,.515,.051,1.46,.035,True)
                 d.box('deck',0,y,.55,.62,1.36,.26,True)
                 d.box('deck',-.332,y,.565,.045,1.32,.212,True)
                 d.pipe('iron',[(-.35,y-.1,.674),(-.383,y-.1,.674),
