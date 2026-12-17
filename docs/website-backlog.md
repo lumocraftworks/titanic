@@ -9,6 +9,10 @@
 
 ## Interactive systems and outstanding checks
 
+- [ ] **Align the two faces of A Deck windows.** The 17 December 2026, 11:15 AM starboard gallery screenshot shows a square head and a central timber bar over an arch with radial bars. [Interior joinery](../exterior/salon.py) draws a rectangular 1.420 m pane with four columns. [Exterior joinery](../exterior/joinery.py) draws a 1.560 m arch with three columns below it. The [register](spaces/windows28.csv) pairs these at ten starboard stations (60.70, 64.36, 66.20, 68.94, 71.70, 74.42, 77.15, 79.90, 82.65 and 85.40 m) and four lounge lights (89.60 and 103.58 m on both sides).
+  - Check period elevations and photographs for the head shape, pane divisions and any separate inner screen. [Study 219](sprint219.md) treats the arch dimensions as fitted. Use one opening definition for the wall cut, glazing and both sets of trim. Retain distinct room and promenade finishes where supported.
+  - Compare head, sill, bar positions and pane outlines from both sides, straight on and obliquely, with and without streamed detail. Extend the sightline tests to detect conflicting grids. Audit other paired windows separately, distinguishing independent promenade glazing and documented inner screens.
+
 - [ ] **Investigate the dark hull patch in Whole ship view.** The 17 December 2026 screenshot at 11:12 AM shows a darker strip directly below the gold stripe beneath the forward well deck crane. Its lower edge forms a hard line above the portholes, with abrupt changes at both ends. Reproduce from a low angle on both sides and compare near and distant views. Check material assignments, surface normals, overlapping geometry and shadows. Verify continuous shading across the hull while preserving the gold stripe, openings and real shadows. Save matching before-and-after views.
 
 The [lift study](sprint218.md), [window study](sprint219.md) and [mirror study](sprint220.md) are implemented in the browser. The following checks track remaining scope.
