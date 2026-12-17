@@ -272,3 +272,8 @@ service doors on four G Deck routes.
 use [exhibit 14b](https://catalog.archives.gov/id/5722336) and [the 1911 accommodation plates](https://www.encyclopedia-titanica.org/passenger-accommodation.html).
 [Anchor handling](sprint99.md) compares [Read’s windlass study](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Windlass-article.pdf).
 [Pump and condenser details](sprint100.md) records machinery comparisons and unresolved ventilation runs.
+
+## Studies 102–105
+
+[Olympic C-76 by Robert Welch](https://commons.wikimedia.org/wiki/File:Olympic_C-76.jpg) informs [the suite joinery](sprint102.md). Compare [the compact cabin](sprint103.md) and [four-berth G Deck study](sprint104.md) with the [1911 accommodation account](https://www.encyclopedia-titanica.org/passenger-accommodation.html).
+The [forward well walk](sprint105.md) preserves bulkhead B according to the [British inquiry tables](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php).

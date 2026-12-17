@@ -372,6 +372,9 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
 views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
 shortcuts.push('BERTH59')
 for(const [id,name,x,s,yaw,pitch,k] of [
+ ['WELL105','Forward well · Port crew entrance',-6.46,5,.055,-.095,'W'],
+ ['SUITE102','C-76 · Wall panels and coffered ceiling',-9.5,100.125,-1.35,.035,'C'],
+ ['BERTH103','C-41 · Berth fittings',-.86,20.38,-2.22,-.31,'C'],
  ['CABIN98','C-76 · Twin beds and dressing table',-9.5,100.125,-1.35,-.28,'C'],
  ['CHAIN99','Forecastle · Cable compressors',0,-26,.54,-.44,'W'],
  ['BRAKE99','Forecastle · Remote brakes',0,-19.5,2.73,-.39,'W'],
