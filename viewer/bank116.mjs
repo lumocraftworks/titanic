@@ -1,3 +1,4 @@
+import {portEnvelope} from './envelope244.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Raycaster,Vector3} from 'three'
@@ -13,7 +14,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   scene.updateMatrixWorld(true)
   scene.traverse(o=>{
     const name=o.parent?.userData.name==='Hull | station loft'?'loft'+o.id:o.userData.name
-    if(!o.isMesh||!/^loft\d+$|^shell\.(chalk|deck|LowerLeaf\.deck)$|^(well|bridge|amidships|after|stern)\.FixedJamb\.LowerLeaf\.(chalk|iron)$/.test(name))return
+    if(!o.isMesh||!/^loft\d+$|^shell\.(chalk|deck|Lights\.glass|LowerLeaf\.deck)$|^(well|bridge|amidships|after|stern)\.FixedJamb\.LowerLeaf\.(chalk|iron)$/.test(name))return
     o.material.side=DoubleSide
     o.geometry.boundsTree=new MeshBVH(o.geometry)
     o.raycast=acceleratedRaycast
@@ -26,7 +27,12 @@ export async function inspectBank(level,ids,regions,margin=.2){
   rays++
   const ray=new Raycaster(new Vector3(x,floor(x,-s,level)+h,s),new Vector3(dx,dy,ds),0,limit)
   ray.firstHitOnly=true
-  return ray.intersectObjects(names.map(n=>parts.get(n)),false)[0]?.distance
+  const hit=ray.intersectObjects(names.map(n=>parts.get(n)),false)[0]
+  if(!hit&&names===loft){
+    assert(x===0&&Math.abs(dx)===1)
+    return portEnvelope(ray,parts.get('shell.Lights.glass'))
+  }
+  return hit?.distance
  }
  const rows=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n')
  const banks=rows.slice(1).map(r=>r.split(',')).filter(r=>r[2]===level)

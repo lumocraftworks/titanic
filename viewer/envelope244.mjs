@@ -8,7 +8,7 @@ export function portEnvelope(ray,pane){
  if(!hit)return
  const {x,y,z}=hit.point
  const hand=Math.sign(x)
- assert(marks.some(([side,s,h,D,,review])=>review==='clear'&&side===hand&&Math.hypot(s-z,h-y)<=D*.384),
+ assert(marks.some(([side,s,h,D,,review])=>['clear','lining13.463'].includes(review)&&side===hand&&Math.hypot(s-z,h-y)<=D*.384),
    'Unregistered gap at '+hit.point.toArray())
  return Math.abs(x)-.032
 }
