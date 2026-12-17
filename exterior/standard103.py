@@ -1,0 +1,62 @@
+"""One inner C Deck room. Comparative berth fittings, see study 103."""
+from fittings import Parts
+from skin import zone
+from math import cos, sin, tau
+
+
+def build(q,nav,batches,deck):
+    _,a,b,l,r,_=next(row for row in nav['accommodation'] if row[0]=='C-41')
+    _,s,x,w,_,axis=next(row for row in nav['roomDoors'] if row[4]=='C-41')
+    assert axis=='s' and s==a
+    _,_,bx,bs,bw,length,hand,axis=next(row for row in nav['fit28'] if row[:2] in (['C-41','Bed'],('C-41','Bed')))
+    assert hand==1 and not axis and bx-bw/2>l+.075
+    section=zone(a)
+
+    # Local Y always points into the room. Exclude the door and its casing.
+    def lining(x,s,axis,span):
+        t=Parts(batches,'Lining103',section,(x,s,deck(x,s,'C')),axis)
+        def rail(z,depth,h):
+            t.box('chalk',span/2,depth/2-.001,z,span,depth,h,True)
+        for step in [(.018,.017,.122),(.14,.024,.016),(.865,.019,.038),
+                     (.903,.026,.014),(2.374,.019,.042),(2.416,.034,.031),
+                     (2.447,.05,.025),(2.472,.066,.028)]:
+            rail(*step)
+        count=max(1,round(span/.64))
+        pitch=span/count
+        for i in range(count):
+            mid=(i+.5)*pitch
+            for lo,hi in [(.225,.795),(.992,2.297)]:
+                for z in (lo,hi):
+                    t.box('chalk',mid,.005,z,pitch-.102,.014,.018,True)
+                for j in (-1,1):
+                    t.box('chalk',mid+j*(pitch/2-.06),.005,lo+.018,.018,.014,hi-lo-.018,True)
+        return t
+
+    L,R,A,B=l+.05,r-.05,a+.05,b-.05
+    lining(R,B,(0,-1),B-A)
+    lining(L,B,(1,0),R-L)
+    lining(x-w/2-.072,A,(-1,0),x-w/2-.072-L)
+    t=lining(L,A,(0,1),B-A)
+    # Pillow is at local +length/2 in fit28. Keep the fixtures over
+    # the bed and clear of the crowned end and doorway.
+    head=bs+length/2-A
+    assert head>.9 and head<B-A
+    def part(name,u):
+        return Parts(batches,name,section,(L,A+u,deck(L,A+u,'C')),(0,1))
+    rack=part('Basket103',head-.59)
+    for z in (1.07,1.12,1.17):
+        rack.pipe('buff',[(-.169,.015,z),(-.169,.11,z),(-.155,.126,z),(.155,.126,z),(.169,.11,z),(.169,.015,z)],.004,True)
+    for i in range(-6,7):
+        u=i*.025
+        rack.pipe('buff',[(u,.021,1.17),(u,.021,1.071),(u,.126,1.071),(u,.126,1.17)],.0026,True)
+    for j in (-1,1):
+        rack.box('deck',j*.169,.011,1.036,.032,.025,.165,True)
+    bell=part('Call103',head-.234)
+    for y,end,radius,m in [(0,.021,.054,'deck'),(.021,.031,.04,'buff'),(.031,.044,.019,'chalk')]:
+        bell.rod(m,(0,y,1.145),(0,end,1.145),radius,True,16)
+    lamp=part('Lamp103',head-.234)
+    lamp.rod('buff',(0,0,1.53),(0,.038,1.53),.06,True,16)
+    lamp.pipe('buff',[(0,.03,1.53),(0,.125,1.53),(0,.166,1.507),(0,.173,1.47)],.012,True)
+    lamp.rod('buff',(0,.173,1.43),(0,.173,1.475),.03,True,12)
+    lamp.sweep('chalk',[[(radius*cos(i*tau/20),.173+radius*sin(i*tau/20),z)
+                         for i in range(20)] for z,radius in [(1.328,.082),(1.34,.082),(1.412,.044),(1.432,.036)]],True)
