@@ -405,6 +405,9 @@ def furnish(nav,batches,deck):
 # Study 235. Compare only this forward group to figure 109.
 THREE235=('C-9','C-10','C-11','C-12','C-14','C-15','C-16','C-17','C-18','C-19')
 
+# Study 248. Extend the fitted type only through C-29.
+THREE248=THREE235+tuple('C-'+str(i) for i in range(20,30))
+
 def loose(nav,batches,deck,inventory,level):
     from fittings import Parts
     from skin import zone
@@ -424,9 +427,12 @@ def loose(nav,batches,deck,inventory,level):
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
         L,D=length/2,depth/2
-        if level=='C' and name in THREE235:
+        if level=='C' and name in THREE248:
             from cab243 import dress
-            dress(part,style,L,D)
+            dress(part,style,L,D,'Joinery243' if name in THREE235 else 'Joinery248')
+            if style=='Basin':
+                from cab248 import fittings
+                fittings(part,L,D)
         if style=='Shelf':
             for z in [.13,.49,.85]:box('deck',0,0,z,length,depth,.035)
             for j in (-1,1):box('deck',j*(L-.019),0,0,.038,depth,.89)
@@ -454,7 +460,7 @@ def loose(nav,batches,deck,inventory,level):
                     for z in [1.74,1.89]:box('iron',j*(L-.265),-D+.148,z,.021,.008,.021)
                 for z in [1.32,1.81]:box('deck',0,-D+.129,z,length-.25,.03,.035)
                 part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
-                if name in THREE235:
+                if name in THREE248:
                     from cab214 import brackets
                     brackets(part,L,D)
                     from cab231 import lining
@@ -474,7 +480,7 @@ def loose(nav,batches,deck,inventory,level):
                 for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
             for j in [-1,1]:
                 H=.92 if j==1 and bed else .66
-                openwork=bed and name in THREE235
+                openwork=bed and name in THREE248
                 if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
@@ -486,7 +492,14 @@ def loose(nav,batches,deck,inventory,level):
                     rod('deck',u,v,foot,H-foot,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
-                    bed_trim(part,L,D,H,j,openwork)
+                    if openwork and D<.42:
+                        # The two narrow C-16/17 lowers retain 620 mm post
+                        # centres. Fit the open end and top buttons to them.
+                        assert name in ('C-16','C-17') and abs(D-.35)<.001
+                        end=Parts(batches,group,section,part.origin,part.axis[:2])
+                        end.left*=(D-.04)/.38
+                        bed_trim(end,L,.42,H,j,True)
+                    else:bed_trim(part,L,D,H,j,openwork)
                     if not openwork:
                         box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
                         box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
@@ -518,7 +531,7 @@ def loose(nav,batches,deck,inventory,level):
             for j in [-1,1]:
                 for k in [-1,1]:
                     foot=0
-                    if name in THREE235 or name in ('C-7','C-8'):
+                    if name in THREE248 or name in ('C-7','C-8'):
                         u,v=sign*j*(L-.06),sign*k*(D-.055)
                         dx,ds=(u,-v) if axis else (v,u)
                         foot=deck(x+dx,s+ds,'C')-deck(x,s,'C')-.002
@@ -537,7 +550,7 @@ def loose(nav,batches,deck,inventory,level):
                     washstand(part,L,D,back)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
-                if name in THREE235:
+                if name in THREE248:
                     from cab231 import chair
                     chair(part)
                 else:

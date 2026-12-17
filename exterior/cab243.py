@@ -2,10 +2,10 @@
 from fittings import Parts
 from skin import zone
 
-def dress(part,kind,L,D):
+def dress(part,kind,L,D,group='Joinery243'):
     s=part.origin.y
     section=f'room-{zone(s)}-{int(s//16)}'
-    p=Parts(part.batches,'Joinery243',section,part.origin,part.axis[:2])
+    p=Parts(part.batches,group,section,part.origin,part.axis[:2])
     def box(m,x,y,z,w,d,h):
         p.box(m,x,y,z,w,d,h,True)
     if kind=='Bed':
