@@ -8,7 +8,7 @@ const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 const room=name=>nav.accommodation.find(r=>r[0]===name)
 const space=name=>atlas.spaces.find(r=>r.deck==='C'&&r.name===name)
-let legs=0,sweeps=0
+let legs=0,sweeps=0,presses=0
 useDoorCollision(sys.blocks)
 try{
  for(const hand of [-1,1]){
@@ -42,6 +42,22 @@ try{
      }
      sweeps++
      if(name===bath)continue
+     const pair=sys.leaves.filter(t=>t.label===name+' wardrobe')
+     assert.equal(pair.length,2)
+     const furniture=nav.fit28.filter(([id,type])=>id===name&&type!=='Press')
+     sys.set(pair[0],true)
+     for(let j=0;j<30;j++){
+       sys.advance(1/60)
+       for(const leaf of pair)for(let k=0;k<=32;k++){
+         const x=leaf.hx+leaf.dx*leaf.w*k/32,s=leaf.hs+leaf.ds*leaf.w*k/32
+         for(const [,type,u,v,w,h] of furniture)
+           assert(Math.abs(x-u)>w/2+.04||Math.abs(s-v)>h/2+.04,[name,'press',type,k,j])
+       }
+     }
+     assert(pair.every(d=>d.progress===1))
+     presses+=pair.length
+     sys.set(pair[0],false)
+     sys.advance(1)
      assert(nav.upper29.includes(name))
      const beds=nav.fit28.filter(([id,type])=>id===name&&type==='Bed')
      assert.equal(beds.length,2)
@@ -63,4 +79,4 @@ try{
    }
  }
 }finally{useDoorCollision(null)}
-console.log(sweeps,'door sweeps and',legs,'alley and bedroom legs passed')
+console.log(sweeps,'door sweeps,',presses,'wardrobe sweeps and',legs,'alley and bedroom legs passed')
