@@ -1,18 +1,28 @@
 """B Deck between the Grands. Dimensions in metres, aft stations positive."""
 from doors29 import leaves
 from fittings import Parts
-from joinery import door
+from after43 import START,END,PITCH,branches
 from parlour30 import ALLEY,CORE
 from service_stair import limits
 from skin import zone
 
 LANE=(ALLEY+CORE)/2
-HALL=129
+HALL=START
 CROSSES=(83.10,88.40,93.70)
 BANKS=(79.84,87.55,95.26,102.97,110.68,118.39,129)
 
 
+def side_light(s,w):
+    # Study 194. Beyond x 8.85 the paired rooms meet at the middle
+    # of each bank. Their shorter entrance bounds end at the recess.
+    if not BANKS[0]+w/2<s<END-w/2:return False
+    dividers=[(a+b)/2 for a,b in zip(BANKS,BANKS[1:])]
+    walls=[*BANKS,*dividers,START+PITCH,START+2*PITCH,END]
+    # Allow half the 100 mm partition and the 60 mm stool extension.
+    return min(abs(s-t) for t in walls)>w/2+.05+.06
+
 def build(q,nav,box,batches,deck):
+    from joinery import door
     fore,aft,turn=limits(q)
     start=q.privateB[2]
     paths=nav['midWalks']=[]
@@ -34,7 +44,9 @@ def build(q,nav,box,batches,deck):
             for x,w in sorted(holes):
                 assert lo<=x-w/2 and x+w/2<=hi
                 piece(lo,x-w/2)
-                piece(x-w/2,x+w/2,2.12)
+                # Study 194. The .86 m MidLeaf frames end at 2.099.
+                # Lap the fixed head without lowering the open passages.
+                piece(x-w/2,x+w/2,2.08 if w==.86 else 2.12)
                 lo=x+w/2
             piece(lo,hi)
         def leaf(label,x,s,axis,turn,w=.86):
@@ -63,7 +75,23 @@ def build(q,nav,box,batches,deck):
         # Cross bulkhead behind the B-55/56 bedrooms and private promenades.
         wall('s',start,ALLEY,13.4)
         wall('s',HALL,7.35,13.4)
-        wall('x',13.36,start,HALL)
+        # Study 194. Retain the unbroken low collision strips. Seat
+        # the lining into the floor and cap it inside the deckhead,
+        # including the changes of sheer at 90 and 112 m.
+        def panel(a,b,low=-.002,top=2.55):
+            cuts=[a]+[u for u,_ in q.sheer if a<u<b]+[b]
+            for u,v in zip(cuts,cuts[1:]):
+                box('shell','chalk',side*13.36,(u+v)/2,low,.10,v-u,top-low)
+        for lo,hi in [(start,HALL),(START,END)]:
+            nav['obstacles'].append(['B',lo,hi,*edges(13.36-.05,13.36+.05)])
+            for s,w in sorted(q.bSide[side]):
+                if not lo<s<hi or not side_light(s,w):continue
+                assert lo<s-w/2<s+w/2<hi
+                panel(lo,s-w/2)
+                panel(s-w/2,s+w/2,top=.96)
+                panel(s-w/2,s+w/2,low=1.855)
+                lo=s+w/2
+            panel(lo,hi)
         for s in [81,85,89,93,97,101,105,109,113,117,121,125,128]:
             box('amidships','chalk',side*LANE,s,2.39,ALLEY-CORE,.09,.15)
         for lo,hi in [(98.4,fore-.2),(aft+.25,HALL-.3)]:
@@ -160,7 +188,6 @@ def build(q,nav,box,batches,deck):
             item(name,'Bed',6.07,b-.55,1.97,.81)
             if i>=3:item(name,'Bed',6.07,m+1.11,1.97,.81)
             else:item(name,'Basin',6.91,m+1.08,.57,.72,-side)
-        from after43 import branches
         first=len(leaves)
         branches(side,nav,box,batches,deck,wall,room,item)
         from service43 import restaurant,smoking,vestibule

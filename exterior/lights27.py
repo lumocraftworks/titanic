@@ -23,6 +23,10 @@ def apertures(q,register,sheer):
             w,H=width/2+.059,height/2+.061
             assert start+.05<s-w<s+w<end-.05,(name,start,s,end)
             lights.append(dict(room=name,s=s,z=sheer(s)+h,diameter=D,w=w,h=H,width=width,height=height,hand=hand))
+            # Study 195. Carry the two allowable end planes into the
+            # local reveal frame only where the sill would enter a wall.
+            if min(s-start,end-s)<w+.134:
+                lights[-1]['trimEnds']=sorted(((s-start-.05)*hand,(s-end+.05)*hand))
     return lights
 
 BANDS=[(15.24,34.25,12.65),(34.25,59.75,13.24),(59.75,157.8,13.57)]
@@ -71,6 +75,13 @@ def lining(batches,lights,deck,curve,hand,lo,hi,inner):
         join('hull',ring(-depth,1.19),ring(-depth-.001,1.012,True))
         join('buff',ring(.088-depth,1.068),ring(.088-depth,1.015),ring(.067-depth,1.015))
         t.add('pane',ring(.02-depth),[tuple(range(n))],True)
+        def trim(m,u,v,z,span,d,H):
+            if 'trimEnds' in light:
+                L,R=light['trimEnds']
+                a,b=max(u-span/2,L),min(u+span/2,R)
+                assert b-a>.015,(light,a,b)
+                u,span=(a+b)/2,b-a
+            t.box(m,u,v,z,span,d,H,True)
         # Inferred pivot knuckles, lugs and screw dogs in the inner recess.
         for j in [-1,1]:
             for side in [-1,1]:
@@ -80,7 +91,7 @@ def lining(batches,lights,deck,curve,hand,lo,hi,inner):
                 else:
                     t.rod('buff',(u,.072-depth,v),(u,.145-depth,v),.011,True)
                     t.rod('buff',(u,.137-depth,v-.031),(u,.137-depth,v+.031),.009,True)
-            t.box('deck',0,.022,j*(h+.024)-.023,2*w+.146,.079,.046,True)
-            t.box('chalk',j*(w+.026),.018,-h,.052,.075,2*h,True)
-        t.box('chalk',0,.065,-h-.055,2*w+.168,.173,.047,True)
+            trim('deck',0,.022,j*(h+.024)-.023,2*w+.146,.079,.046)
+            trim('chalk',j*(w+.026),.018,-h,.052,.075,2*h)
+        trim('chalk',0,.065,-h-.055,2*w+.168,.173,.047)
     panel(lo,hi)

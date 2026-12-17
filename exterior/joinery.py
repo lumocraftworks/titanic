@@ -7,7 +7,7 @@ def forward_b_light(s,w):
     # Study 190. The 49.10 m mark straddles the 49.17 m partition.
     return 26.08+w/2<s<53.46-w/2 and s!=49.1
 
-def forward_b_frame(d,w):
+def b_side_frame(d,w):
     # One fixed sash at the elevation mark. The frame and deep lining
     # stay in the shell when small trim or cabin fittings stream out.
     h=.895
@@ -15,7 +15,7 @@ def forward_b_frame(d,w):
     frame(d,w,h,glazed=False)
     d.add('pane',[(-r,.021,0),(-r,.021,h),(r,.021,h),(r,.021,0)],[(0,1,2,3)])
     # The sill and head lap both the sloping wall and the level pane.
-    depth=.18 if d.origin.y>29.76 else .142
+    depth=.188 if d.origin.y>79.84 else .18 if d.origin.y>29.76 else .142
     y=.029-depth/2
     for sign in (-1,1):
         d.box('deck',sign*(r-.009),y,-.017,.039,depth,h+.034)
@@ -156,6 +156,7 @@ def door(d,w,h,light=False,*,reverse=False):
         trim.rod('port',(w*.35,-.011,.912),(w*.35,-.028,.912),.016,True)
 
 def joinery(batches,deck,register,q):
+    from mid42 import side_light
     # Grouped elevation positions in metres aft of the foredeck break.
     for side,key in [(1,'starboard'),(-1,'port')]:
         def part(name,x,s,level,h=0):
@@ -187,9 +188,9 @@ def joinery(batches,deck,register,q):
         for s,w in register[key]['bays']:
             if q.privateB[0]<s<q.privateB[2]:continue
             if all(abs(s-u)>.95 for u in service):
-                if forward_b_light(s,w):
-                    forward_b_frame(part('B.Window',13.45,s,'B',.96),w)
-                    x=13.318 if s>29.76 else 13.356
+                if forward_b_light(s,w) or side_light(s,w):
+                    b_side_frame(part('B.Window',13.45,s,'B',.96),w)
+                    x=13.310 if s>79.84 else 13.318 if s>29.76 else 13.356
                     d=Parts(batches,'InnerLight',zone(s),(side*x,s,deck(x,s,'B')+.96),(0,-side))
                     # At 33.60 only 28 mm separate the forward jamb from
                     # the cross-passage partition. Keep the stool inside.

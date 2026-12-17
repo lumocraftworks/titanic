@@ -12,7 +12,7 @@ const {stores166:items}=nav
 for(const [j,n] of ids.entries()){
  const [k,a,b,l,r]=nav.lowerRooms[n-1]
  const fittings=items.filter(([level,x,s])=>k===level&&s>a&&s<b&&x>l&&x<r)
- assert.equal(fittings.length,[1,4,1,1,1,3,1,1][j])
+ assert.equal(fittings.length,[1,3,1,1,1,3,1,1][j])
  for(const [,x,s,w,h] of fittings){
    assert(x-w/2>l+.037&&x+w/2<r-.037&&s-h/2>a+.037&&s+h/2<b-.037)
    assert(!clear(x,-s,k))

@@ -122,7 +122,8 @@ for(const [k,x,s,w,l,kind] of nav.stores166){
  }
 }
 // The two shorter store racks each lose one pair of feet in study 192.
-assert.equal(supports,98)
+// Study 196 removes the eight-foot stock rack in the return tank room.
+assert.equal(supports,90)
 console.log(supports,'seated supports, sampled seat range in mm',(1000*minSeat).toFixed(2),(1000*maxSeat).toFixed(2))
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
 let walks=0

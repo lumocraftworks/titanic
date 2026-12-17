@@ -1,0 +1,58 @@
+side,station_m,centre_room,nearest_partition_m,margin_mm,result
+port,49.10,,49.170,-222,held - partition
+port,81.10,B-58,79.840,960,through
+port,83.00,B-58,83.695,395,through
+port,84.80,B-60,83.695,805,through
+port,86.60,B-60,87.550,650,through
+port,88.50,B-64,87.550,650,through
+port,90.30,B-64,91.405,805,through
+port,92.00,B-66,91.405,295,through
+port,93.80,B-66,95.260,1160,through
+port,95.70,B-70,95.260,140,through
+port,97.50,B-70,99.115,1315,through
+port,99.30,,99.115,-115,held - partition
+port,101.10,B-72,102.970,1570,through
+port,103.00,,102.970,-270,held - partition
+port,104.80,B-76,102.970,1530,through
+port,106.60,,106.825,-75,held - partition
+port,108.50,B-78,106.825,1375,through
+port,110.30,B-78,110.680,80,through
+port,112.10,B-82,110.680,1120,through
+port,113.90,B-82,114.535,335,through
+port,115.80,B-84,114.535,965,through
+port,118.50,,118.390,-190,held - partition
+port,120.30,B-88,118.390,1610,through
+port,122.20,B-88,123.695,1195,through
+port,124.00,,123.695,5,held - stool
+port,126.70,B-90,129.000,2000,through
+port,129.50,B-94,129.000,200,through
+port,132.20,B-96,131.400,500,through
+port,135.90,,136.200,0,held - partition
+starboard,49.10,,49.170,-222,held - partition
+starboard,81.10,B-57,79.840,960,through
+starboard,83.00,B-57,83.695,395,through
+starboard,84.80,B-59,83.695,805,through
+starboard,86.60,B-59,87.550,650,through
+starboard,88.50,B-63,87.550,650,through
+starboard,90.30,B-63,91.405,805,through
+starboard,92.00,B-65,91.405,295,through
+starboard,93.80,B-65,95.260,1160,through
+starboard,95.70,B-69,95.260,140,through
+starboard,97.50,B-69,99.115,1315,through
+starboard,99.30,,99.115,-115,held - partition
+starboard,101.20,B-71,102.970,1470,through
+starboard,103.00,,102.970,-270,held - partition
+starboard,104.80,B-75,102.970,1530,through
+starboard,106.60,,106.825,-75,held - partition
+starboard,108.50,B-77,106.825,1375,through
+starboard,110.30,B-77,110.680,80,through
+starboard,112.10,B-81,110.680,1120,through
+starboard,114.00,B-81,114.535,235,through
+starboard,115.80,B-83,114.535,965,through
+starboard,118.50,,118.390,-190,held - partition
+starboard,120.40,B-87,118.390,1710,through
+starboard,122.20,B-87,123.695,1195,through
+starboard,124.00,,123.695,5,held - stool
+starboard,126.80,B-89,129.000,1900,through
+starboard,129.50,B-93,129.000,200,through
+starboard,132.20,B-95,131.400,500,through

@@ -39055,7 +39055,8 @@
    ],
    "access": [
     "X1083",
-    "X1256"
+    "X1256",
+    "X1542"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -90976,6 +90977,25 @@
     "Hold019",
     "Orlop023"
    ]
+  },
+  {
+   "kind": "door",
+   "name": "Brine return tank room",
+   "spaces": [
+    "G038"
+   ],
+   "points": [
+    [
+     "G",
+     140.02,
+     -12.47,
+     "i"
+    ]
+   ],
+   "face": "s",
+   "width": 0.825,
+   "grade": "model · comparative G plate · internal door fit inferred",
+   "id": "X1542"
   }
  ]
 }

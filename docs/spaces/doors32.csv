@@ -1359,3 +1359,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1358,LowerLeaf,F Deck · Baggage master and racquets instructor,-10.080,58.550,-12.788,,,Partial,"Walked in both directions, partition and fittings inferred"
 1359,LowerLeaf,F Deck · Second steward,-11.910,58.550,-12.804,,,Partial,"Walked in both directions, partition and fittings inferred"
 1360,LowerLeaf,G Deck · Registered letters,8.950,15.240,-13.780,,,Partial,"Walked in both directions, partition and fittings inferred"
+1361,LowerLeaf,G Deck · Brine return tank room,-12.470,140.020,-15.351,X1542,G038,Partial,"Walked in both directions, partition and fittings inferred"

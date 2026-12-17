@@ -1884,3 +1884,4 @@ X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,1,G,213.48
 X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,2,F,213.48,-0.55,h
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,1,Hold,163.83,2.91,ER
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,2,Orlop,161.05,2.91,EP
+X1542,door,Brine return tank room,model · comparative G plate · internal door fit inferred,0.825,G038,1,G,140.02,-12.47,i

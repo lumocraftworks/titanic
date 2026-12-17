@@ -212,14 +212,14 @@ C-107,bedroom,85.82,88.515,3.05,7.03,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),
 C-108,bedroom,68.1067,72.285,-7.03,-3.05,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
 C-109,bedroom,88.515,91.21,3.05,7.03,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
 C-110,bedroom,72.285,76.4633,-7.03,-3.05,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
-C-111,bedroom,88.08,91.21,0,3.05,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
+C-111,bedroom,88.08,91.21,0,3.05,1,Basin(1) Bed(2) Desk(1) Press(1),cabinet,14b fit / comparative fixtures,Sofa | verify individual fit
 C-112,bedroom,76.4633,80.6417,-7.03,-3.05,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
 C-113,bedroom,92.21,95.76,0,3.05,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
 C-114,bedroom,85.82,88.515,-7.03,-3.05,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
 C-115,bedroom,92.21,95.76,3.05,7.03,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
 C-116,bedroom,88.515,91.21,-7.03,-3.05,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
 C-117,bedroom,103.9067,106.68,3.3,7.03,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
-C-118,bedroom,88.08,91.21,-3.05,0,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
+C-118,bedroom,88.08,91.21,-3.05,0,1,Basin(1) Bed(2) Desk(1) Press(1),cabinet,14b fit / comparative fixtures,Sofa | verify individual fit
 C-119,bedroom,106.68,109.4533,3.3,7.03,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
 C-120,bedroom,92.21,95.76,-3.05,0,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit
 C-121,bedroom,109.4533,112.2267,3.3,7.03,1,Basin(1) Bed(2) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | Desk | verify individual fit

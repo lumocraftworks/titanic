@@ -286,6 +286,7 @@ for name,lo,hi,x,a,b,w,*_ in nav['stairs']:
 # Replace two generic midpoints without renumbering previous review links.
 # Several fitted rooms share one broad machinery-side reservation.
 for leaf in nav['leaves']:
+    if leaf.get('brine196'):continue  # Append after the published links below.
     if leaf['family']!='LowerLeaf' or leaf['level']!='i' or not 120<leaf['s']<158.5:continue
     x,s=leaf['x'],leaf['s']
     name=leaf['label'].split(' · ')[-1]
@@ -672,6 +673,11 @@ for old,current in [(1090,1530),(1093,1529),(1111,1531)]:
     assert set(candidate['spaces'])=={r['id'] for r in locate(*links[current-1]['points'][0][:3])}
     candidate.update(kind='review',name=f'Working passage · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
+# Internal to the existing G038 reserve, with no machinery-side crossing.
+x,s=nav['brine196']['gate']
+links.append(dict(kind='door',name='Brine return tank room',spaces=['G038'],
+                  points=[['G',s,x,'i']],face='s',width=.825,
+                  grade='model · comparative G plate · internal door fit inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

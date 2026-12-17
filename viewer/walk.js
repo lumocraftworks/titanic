@@ -415,6 +415,10 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['COURT175','G Deck · Court side passage',-5.98,14.235,-Math.PI/2,-.13,'g'],
  ['HATCH176','G Deck · No. 2 hatch sleeping bay',5.32,2.89,Math.PI/2,-.32,'g'],
  ['PAIR177','Main feed pumps · Paired controls',-.42,127.76,1.571,-.12,'ER'],
+ ['BAY194','B Deck · B-58 windows',-11.30,81.10,-Math.PI/2,-.11,'B'],
+ ['DESK195','C Deck · C-111 dressing table',1.53,90.18,0,-.32,'C'],
+ ['BRINE196','G Deck · Brine room door',-12.13,138.24,-2.96,-.22,'i'],
+ ['BILGE197','Engine room · Bilge suction branch',4.06,143.00,2.33,.195,'ER'],
  ['BAY190','B Deck · B-22 side windows',-11.30,31.30,-Math.PI/2,-.09,'B'],
  ['PAIR191','C Deck · C-113 lower berths',1.49,95.28,0,-.47,'C'],
  ['STORE192','G Deck · Oil bay to engineers’ stores',-12.87,127.97,0,-.29,'i'],
@@ -572,6 +576,11 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='i'&&nav.brine196){
+   const {box:[a,b,l,r],corner:[tip,c],label}=nav.brine196
+   const side=s<c?tip+(r-tip)*(s-a)/(c-a):r
+   if(s>a&&s<b&&x>l&&x<side)return label+' · comparative enclosure, tank position unresolved'
+ }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
  if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'

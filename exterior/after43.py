@@ -13,7 +13,7 @@ PITCH=(END-START)/3
 def branches(side,nav,box,batches,deck,wall,room,item):
     nav['areas'].append(['B',START,END,*sorted((side*INNER,side*13.38))])
     box('shell','chalk',side*(INNER+13.38)/2,(START+END)/2,2.54,13.38-INNER,END-START,.08)
-    wall('x',13.36,START,END)
+    # The windowed lining and sill collision continue from mid42.
     last=START+2*PITCH
     wall('x',PARTITION,START,last,(START+PITCH/2,.86),(START+1.5*PITCH,.86))
     wall('s',START+PITCH,PARTITION,13.36)

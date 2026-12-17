@@ -519,7 +519,7 @@ G034,G,Starboard wing bunker 2,H,90.7564,109.0444,5,14,-13.4112,plan envelope,X2
 G035,G,Port wing bunker 1,H,109.0444,120.0172,-14,-5,-13.4112,plan envelope,X280 X1525
 G036,G,Boiler casing 1,V,109.0444,120.0172,-5,5,-13.4112,plan envelope,X234 X235
 G037,G,Starboard wing bunker 1,H,109.0444,120.0172,5,14,-13.4112,plan envelope,X281 X1526
-G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-11.71,-13.4112,plan envelope,X1083 X1256
+G038,G,Engineers’ stores,H,120.0172,141.0484,-14,-11.71,-13.4112,plan envelope,X1083 X1256 X1542
 G039,G,Engineering passage,S,120.0172,141.0484,-11.71,-10.51,-13.4112,estimate,X194 X195 X1256
 G040,G,Engine-room opening,V,120.0172,141.0484,-10.51,10.51,-13.4112,plan envelope,
 G041,G,Engineers’ workshop,S,120.0172,141.0484,10.51,14,-13.4112,estimate,X283 X1259 X1260

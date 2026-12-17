@@ -63,7 +63,12 @@ export async function inspectBank(level,ids,regions,margin=.2){
   if(level!=='n')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
     const X=l+trim+(r-l-2*trim)*(i+.5)/14,S=a+trim+(b-a-2*trim)*(j+.5)/12
     check(probe(['shell.deck'],X,S,probeHeight,0,0,-1),probeHeight,'floor')
-    check(probe(wall,X,S,2,0,0,1,level==='N'?.45:.4),head-2,'ceiling')
+    // The brine door lintel in R36-224 starts at 2.013 m. Test its
+    // underside here and sample the overhead on both sides of it.
+    if(id==='R36-224'&&Math.abs(X-nav.brine196.gate[0])<.045&&Math.abs(S-nav.brine196.gate[1])<.43){
+      check(probe(wall,X,S,2,0,0,1),.013,'lintel')
+      for(const dx of [-.10,.10])check(probe(wall,X+dx,S,2,0,0,1),head-2,'ceiling')
+    }else check(probe(wall,X,S,2,0,0,1,level==='N'?.45:.4),head-2,'ceiling')
   }
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){

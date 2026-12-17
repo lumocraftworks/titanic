@@ -79,6 +79,9 @@ def build(q,nav,batches):
             def axle(u,v,r,mat):
                 d.rod(mat,(u,0,1.1),(v,0,1.1),r,True,28)
             drive(d,hand,zone(s),inventory[-1][5])
+            from bilge197 import takeoff
+            inventory[-1][5]['bilge']=18
+            takeoff(d,hand,sign,inventory[-1][5])
             R=63*IN/2+.092
             axle(x-.41,x+.41,R,'buff')
             for j in [-1,1]:

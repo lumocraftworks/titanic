@@ -116,7 +116,7 @@ def engineers(ctx,hand):
     w.end(b,11.71,13.44)
     w.side(11.71,u,t-.43)
     w.side(11.71,t+.43,b)
-    oil_path=[(13.01,t),(13.01,135.69),(12.13,135.69),(12.13,b-.49)]
+    oil_path=[(13.01,t),(13.01,135.31),(12.13,135.31),(12.13,b-.49)]
     shop_path=[(12.13,t),(12.13,b-.49)]
     label=w.room(u,b,11.71,13.44,bay,
                  start+[(11.09,t)]+(oil_path if hand<0 else shop_path))
@@ -126,7 +126,8 @@ def engineers(ctx,hand):
     if hand<0:
         # The three paired symbols face the passage from the casing side.
         # Leave a dogleg behind them to reach the brine room end of the bay.
-        shelf(w,136.42,140.22,13.13)
+        from brine196 import fit as brine_room
+        brine_room(w,b)
         from oil166 import tanks
         tanks(w)
     else:

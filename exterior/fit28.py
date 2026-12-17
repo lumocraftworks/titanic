@@ -126,14 +126,17 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
-        # Study 126. Keep the original sizes while clearing the revised entrances.
+        # Study 195. Compare Fig 92 by the forward bath bank. The first
+        # emitted bed carries the optional No. 2 above the outboard No. 1.
         if name in ('C-111','C-118'):
-            fixed('Bed',r-.52,a+1.085,.84,1.97,-1,0)
-            fixed('Sofa',l+.43,a+.99,.66,1.78,1,0)
+            hand=1 if name=='C-111' else -1
+            fixed('Bed',hand*2.53,a+1.085,.84,1.97,-hand,0)
+            fixed('Bed',hand*.52,a+1.085,.84,1.97,hand,0)
             fixed('Basin',r-.34,b-.465,.48,.73,-1,0)
             fixed('Press',l+.355,b-.495,.51,.79,1,0)
-            fixed('Seat',l+1.43,a+.345,.49,.49,-1,1)
+            fixed('Desk',hand*1.525,a+.335,.89,.47,-1,1)
             return
+        # Study 126. Keep the original sizes while clearing the revised entrances.
         if name in ('C-107','C-114'):
             hand=1 if l>0 else -1
             fixed('Bed',hand*4.135,b-.52,1.97,.84,1,1)
@@ -400,7 +403,11 @@ def loose(nav,batches,deck,inventory,level):
                 box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
-                    rod('deck',u,v,0,H,.032)
+                    foot=0
+                    if name in ('C-111','C-118','C-113','C-120'):
+                        assert not axis and bed
+                        foot=deck(x+sign*v,s+sign*u,'C')-deck(x,s,'C')-.002
+                    rod('deck',u,v,foot,H-foot,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
                     bed_trim(part,L,D,H,j)
@@ -426,6 +433,9 @@ def loose(nav,batches,deck,inventory,level):
                 for z in [.098,.858]:panel.box('deck',0,.032,z,L-.129,.023,.672,True)
                 a=j*.055-u
                 panel.rod('buff',(a,.048,.758),(a,.048,.863),.015,True)
+        elif style=='Desk' and name in ('C-111','C-118'):
+            from desk195 import dresser
+            dresser(part,deck,x,s)
         elif style in ['Desk','Basin','Seat']:
             z=.43 if style=='Seat' else .78
             for j in [-1,1]:
