@@ -56,7 +56,7 @@ console.log(count,'walks from E through independently operated G doors, four atl
 // A clear walking line cannot detect duplicated equipment along the walls.
 const equipment=nav.obstacles.filter(([k,a,b,l,r])=>k==='i'&&a>120&&b<141&&
   Math.abs((l+r)/2)>11.4&&r-l>.3&&b-a>.4)
-assert.equal(equipment.length,8,'Two stock racks, three paired oil tank groups and three benches')
+assert.equal(equipment.length,10,'Two stock racks, three paired oil tank groups, three benches and two brine tanks')
 for(const [i,[,a,b,l,r]] of equipment.entries()){
  for(const [,c,d,u,v] of equipment.slice(i+1))
    assert(Math.min(b,d)<=Math.max(a,c)||Math.min(r,v)<=Math.max(l,u),'Overlapping workshop or store equipment')

@@ -53,5 +53,5 @@ for(const [n,,,mid,length,centres] of nav.boilerBanks){
 for(const [,x,s] of nav.aux49.filter(([name])=>name==='MainFeed')){
  assert(points('amidships.FeedChest64.buff').some(p=>Math.abs(p.x-x-.50*Math.sign(x))<.15&&Math.abs(p.z-s)<.15))
 }
-assert(new Box3().setFromPoints(points('amidships.BrineHeader64.iron')).min.x< -9)
+assert(new Box3().setFromPoints(points('after.BrineHeader64.iron')).min.x< -9)
 console.log('25 panels, 20 controls, transverse clearance, 18 steps, 7 cooling rooms, 29 boiler and 8 feed pump branches passed')

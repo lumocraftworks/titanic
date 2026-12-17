@@ -35,5 +35,7 @@ def fit(w,b,outer):
     leaves[-1].update(kind='public',level=w.k,label=label,turn=1,secondary=True,brine196=True)
     w.piece(s-half,s+half,inner-.045,inner+.045,2.013,w.head-2.013)
     w.nav['brine196']=dict(label=label,box=[a,b,-outer,x],corner=[-knee,c],
-        tankReserve=[136.65,138.86,-13.28,-12.62],gate=[x,s])
+        tankReserve=[136.20,138.84,-13.515,-12.595],gate=[x,s])
+    from hall209 import tanks
+    tanks(w)
     w.path([(12.13,135.31),(12.13,s),(12.94,s),(12.94,139.21)])

@@ -119,8 +119,8 @@ X427,Moving assembly,C,39.516,-5.15,C-58,C091 C124,model · 14b · inferred,477,
 X428,Moving assembly,C,40.756,-5.15,C-60,C091 C125,model · 14b · inferred,478,RoomLeaf,X478,Matching families
 X429,Moving assembly,C,45.6,-5.15,Port steward,C091 C127,model · 14b · inferred,479,RoomLeaf,X479,Matching families
 X430,Moving assembly,C,22.96,-10.13,C-12,C094 C096,model · 14b · inferred,480,RoomLeaf,X433,Matching families
-X431,Moving assembly,C,22.96,-7.915,C-10,C092 C096,model · 14b · inferred,481,RoomLeaf,X432,Matching families
-X432,Moving assembly,C,22.96,7.915,C-9,C134 C138,model · 14b · inferred,482,RoomLeaf,X431,Matching families
+X431,Moving assembly,C,19.53,-7.915,C-10,C086 C092,model · 14b · inferred,481,RoomLeaf,X432,Matching families
+X432,Moving assembly,C,19.53,7.915,C-9,C086 C134,model · 14b · inferred,482,RoomLeaf,X431,Matching families
 X433,Moving assembly,C,22.96,10.13,C-11,C136 C138,model · 14b · inferred,483,RoomLeaf,X430,Matching families
 X434,Open circulation in model,C,50.97,-9.38,Port branch 36,C017 C116,model · 14b · inferred,,,,No reflected match
 X435,Open circulation in model,C,57.1,-9.38,Port single cabin passage,C017 C171,model · 14b · inferred,,,X349,One side unlinked
@@ -712,11 +712,11 @@ X1373,Moving assembly,B,123.135,8.07,B-87,B025,model · B Deck exhibit 14b · fi
 X1374,Moving assembly,B,124.255,8.07,B-89,B025,model · B Deck exhibit 14b · fit inferred,1221,MidLeaf,X1348,Matching families
 X1375,Moving assembly,B,123.135,6.45,Bath 87 / 89,B025,model · B Deck exhibit 14b · fit inferred,1223,MidLeaf,X1349,Matching families
 X1376,Moving assembly,B,126.6275,4.62,B-91,B023 B025,model · B Deck exhibit 14b · fit inferred,1224,MidLeaf,X1350,Matching families
-X1394,Moving assembly,B,130.2,-8.66,B-94,B030,model · B Deck exhibit 14b · fit inferred,1170,MidLeaf,X1397,Matching families
-X1395,Moving assembly,B,132.6,-8.66,B-96,B030,model · B Deck exhibit 14b · fit inferred,1171,MidLeaf,X1398,Matching families
+X1394,Moving assembly,B,129.94,-8.66,B-94,B030,model · B Deck exhibit 14b · fit inferred,1170,MidLeaf,X1397,Matching families
+X1395,Moving assembly,B,132.34,-8.96,B-96,B030,model · B Deck exhibit 14b · fit inferred,1171,MidLeaf,X1398,Matching families
 X1396,Moving assembly,B,133.8,-8.005,B-98,B030,model · B Deck exhibit 14b · fit inferred,1172,MidLeaf,X1399,Matching families
-X1397,Moving assembly,B,130.2,8.66,B-93,B031,model · B Deck exhibit 14b · fit inferred,1225,MidLeaf,X1394,Matching families
-X1398,Moving assembly,B,132.6,8.66,B-95,B031,model · B Deck exhibit 14b · fit inferred,1226,MidLeaf,X1395,Matching families
+X1397,Moving assembly,B,129.94,8.66,B-93,B031,model · B Deck exhibit 14b · fit inferred,1225,MidLeaf,X1394,Matching families
+X1398,Moving assembly,B,132.34,8.96,B-95,B031,model · B Deck exhibit 14b · fit inferred,1226,MidLeaf,X1395,Matching families
 X1399,Moving assembly,B,133.8,8.005,B-97,B031,model · B Deck exhibit 14b · fit inferred,1227,MidLeaf,X1396,Matching families
 X1400,Moving assembly,B,80.55,-3.3,Steward station,B022 B026,model · B Deck exhibit 14b · fit inferred,1128,MidLeaf,X1423,Matching families
 X1401,Moving assembly,B,94.96,-3.3,Gentlemen’s lavatory amidships,B022 B026,model · B Deck exhibit 14b · fit inferred,1129,MidLeaf,X1424,Matching families

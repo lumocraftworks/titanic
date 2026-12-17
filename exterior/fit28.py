@@ -124,6 +124,17 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        if name in ('C-9','C-10'):
+            # Study 207. Figure 106 staggers No. 3 forward and puts
+            # the D.T. and W along the same wall as the stacked pair.
+            hand=1 if l>0 else -1
+            fixed('Bed',hand*6.97,b-1.085,.84,1.97,hand,0)
+            fixed('Bed',hand*8.86,a+1.085,.84,1.97,-hand,0)
+            fixed('Desk',hand*6.785,a+.955,.47,.57,hand,0)
+            fixed('Basin',(l+r)/2,b-.34,.73,.48,1,1)
+            fixed('Press',hand*6.795,a+.35,.49,.50,hand,0)
+            fixed('Seat',hand*8.82,b-.345,.49,.49,1,1)
+            return
         if name in ('C-7','C-8'):
             # Study 203. The two lowers end together at the after wall.
             # Draw the inboard one first to carry the stowed No. 2.
@@ -426,7 +437,7 @@ def loose(nav,batches,deck,inventory,level):
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
                     foot=0
-                    if name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-111','C-118','C-113','C-120'):
+                    if name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-9','C-10','C-111','C-118','C-113','C-120'):
                         assert not axis and bed
                         foot=deck(x+sign*v,s+sign*u,'C')-deck(x,s,'C')-.002
                     rod('deck',u,v,foot,H-foot,.032)
@@ -463,9 +474,10 @@ def loose(nav,batches,deck,inventory,level):
             for j in [-1,1]:
                 for k in [-1,1]:
                     foot=0
-                    if name in ('C-7','C-8'):
-                        assert axis
-                        foot=deck(x+sign*j*(L-.06),s-sign*k*(D-.055),'C')-deck(x,s,'C')-.002
+                    if name in ('C-7','C-8','C-9','C-10'):
+                        u,v=sign*j*(L-.06),sign*k*(D-.055)
+                        dx,ds=(u,-v) if axis else (v,u)
+                        foot=deck(x+dx,s+ds,'C')-deck(x,s,'C')-.002
                     turn(part,'deck',j*(L-.06),k*(D-.055),[(foot,.032),(.055,.036),(.107,.023),
                         (z-.132,.027),(z-.104,.041),(z-.074,.027),(z,.033)],7)
             seat(part,'chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049,.041,.008)
@@ -484,8 +496,8 @@ def loose(nav,batches,deck,inventory,level):
                 box('deck',0,-.015,.55,length-.04,depth-.065,.205)
                 box('deck',0,D-.037,.568,length-.094,.026,.165)
                 part.rod('buff',(0,D-.024,.65),(0,D-.008,.65),.031,True,12)
-                if name in ('C-7','C-8'):
-                    # Compact aft dressing glass on two shoulders.
+                if name in ('C-7','C-8','C-9','C-10'):
+                    # Compact dressing glass on two shoulders.
                     for side in (-1,1):
                         rod('deck',side*.17,-.184,.829,.989,.023)
                         rod('buff',side*.17,-.184,1.818,.039,.026)

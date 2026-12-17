@@ -69,7 +69,7 @@ try{
      const best=options.sort((a,b)=>a[5]-b[5])[0]
      assert(best,room+' '+kind)
      const [X,S,offset,gap,k]=best
-     csv.push([room,kind,X,S,offset?.toFixed(3),gap?.toFixed(3),u,v,n/10,k/scale,old&&!(kind==='Desk'&&['C-7','C-8'].includes(room))?(old.includes(kind)?'miss':'hit'):'new'].join(','))
+     csv.push([room,kind,X,S,offset?.toFixed(3),gap?.toFixed(3),u,v,n/10,k/scale,old&&!(kind==='Desk'&&['C-7','C-8','C-9','C-10'].includes(room))?(old.includes(kind)?'miss':'hit'):'new'].join(','))
    }
    swing(true)
    assert(clear(door.x,-door.s,'C'))
@@ -78,7 +78,7 @@ try{
  }
 }finally{useDoorCollision(null)}
 if(study===82){
-assert.equal(csv.length,148)
+assert.equal(csv.length,150)
 assert.equal(csv.filter(line=>line.endsWith(',miss')).length,14)
 }
 const data=csv.join('\n')+'\n',file='docs/spaces/returns'+study+'.csv'

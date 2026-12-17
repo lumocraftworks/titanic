@@ -637,7 +637,7 @@ C081,C,C-76 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1244,,,,private serv
 C082,C,Bath passage,Exhibit 14b · fit inferred,2.47,0.95,X1241 X1243 X1247 X1248,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
 C083,C,Private bath,Exhibit 14b · fit inferred,1.53,2.39,X1247,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
 C084,C,Private WC,Exhibit 14b · fit inferred,0.94,2.39,X1248,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
-C086,C,Forward transverse passage,14b · arrangement inferred,1.08,25.3,X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414 X415,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C086,C,Forward transverse passage,14b · arrangement inferred,1.08,25.3,X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414 X415 X431 X432,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C087,C,C-2,14b · arrangement inferred,3.21,3.1625,X405,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C088,C,C-4,14b · arrangement inferred,3.21,3.1625,X404,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C089,C,C-6,14b · arrangement inferred,3.21,3.1625,X403,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -647,7 +647,7 @@ C092,C,C-10,14b · arrangement inferred,3.43,2.93,X431,,,,C accommodation,NARA14
 C093,C,Port bath and WC 14,14b · arrangement inferred,2.96,2.93,X437,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C094,C,C-12,14b · arrangement inferred,3.43,3.27,X430,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C095,C,C-14,14b · arrangement inferred,2.96,3.27,X436,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C096,C,Port branch 12,14b · arrangement inferred,1.04,6.2,X418 X430 X431 X436 X437,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C096,C,Port branch 12,14b · arrangement inferred,1.04,6.2,X418 X430 X436 X437,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C097,C,C-16,14b · arrangement inferred,3.37,2.93,X441,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C098,C,Port bath and WC 20,14b · arrangement inferred,2.88,2.93,X445,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C099,C,C-18,14b · arrangement inferred,3.37,3.27,X440,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -689,7 +689,7 @@ C134,C,C-9,14b · arrangement inferred,3.43,2.93,X432,,,,C accommodation,NARA14B
 C135,C,Starboard bath and WC 15,14b · arrangement inferred,2.96,2.93,X438,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C136,C,C-11,14b · arrangement inferred,3.43,3.27,X433,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C137,C,C-15,14b · arrangement inferred,2.96,3.27,X439,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C138,C,Starboard branch 11,14b · arrangement inferred,1.04,6.2,X432 X433 X438 X439 X480,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C138,C,Starboard branch 11,14b · arrangement inferred,1.04,6.2,X433 X438 X439 X480,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C139,C,C-17,14b · arrangement inferred,3.37,2.93,X442,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C140,C,Starboard bath and WC 21,14b · arrangement inferred,2.88,2.93,X446,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C141,C,C-19,14b · arrangement inferred,3.37,3.27,X443,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15

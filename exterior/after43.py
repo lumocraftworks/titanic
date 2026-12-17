@@ -6,6 +6,12 @@ END=136.2
 JUNCTION=129.84
 INNER=7.35
 PARTITION=8.66
+# Study 206. The middle bay sets back on both strips of exhibit 14b.
+# Preserve the entrance lane and existing transverse station datums.
+MIDDLE=PARTITION+.30
+# Four side doors hinge aft. A forward offset preserves the route
+# past the provisional desks in these shortened bays.
+ENTRY=.94
 LANE=(INNER+PARTITION)/2
 PITCH=(END-START)/3
 
@@ -15,18 +21,20 @@ def branches(side,nav,box,batches,deck,wall,room,item):
     box('shell','chalk',side*(INNER+13.38)/2,(START+END)/2,2.54,13.38-INNER,END-START,.08)
     # The windowed lining and sill collision continue from mid42.
     last=START+2*PITCH
-    wall('x',PARTITION,START,last,(START+PITCH/2,.86),(START+1.5*PITCH,.86))
-    wall('s',START+PITCH,PARTITION,13.36)
+    wall('x',PARTITION,START,START+PITCH,(START+ENTRY,.86))
+    wall('x',MIDDLE,START+PITCH,last,(START+PITCH+ENTRY,.86))
+    wall('s',START+PITCH,PARTITION-.05,13.36)
     wall('s',last,INNER,13.36,(LANE,.86))
     # The end door faces forward, unlike the two leaves off the side of the spur.
     for i in range(3):
         name='B-'+str(93+2*i+(side<0))
         a=START+i*PITCH
         b=a+PITCH
-        s=(a+b)/2
+        s=a+ENTRY if i<2 else (a+b)/2
         path=[(3.96,135.41),(3.96,JUNCTION),(LANE,JUNCTION),(LANE,s)]
         if i<2:
-            room(name,a,b,PARTITION,13.36,PARTITION,s,'x',1,path+[(10.04,s)])
+            inside=PARTITION if i==0 else MIDDLE
+            room(name,a,b,inside,13.36,inside,s,'x',-1,path+[(10.04,s)],hinge_aft=True)
         else:
             room(name,a,b,INNER,13.36,LANE,a,'s',-1,path+[(9.73,s)])
         for station in (a+.50,b-.50):

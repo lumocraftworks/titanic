@@ -59,8 +59,8 @@ def build(q,nav,box,batches,deck):
                 piece(x-w/2,x+w/2,2.08 if w in (.86,.736) else 2.12)
                 lo=x+w/2
             piece(lo,hi)
-        def leaf(label,x,s,axis,turn,w=.86):
-            d=Parts(batches,'MidLeaf',zone(s),(side*x,s,deck(side*x,s,'B')),(side,0) if axis=='s' else (0,1))
+        def leaf(label,x,s,axis,turn,w=.86,*,hinge_aft=False):
+            d=Parts(batches,'MidLeaf',zone(s),(side*x,s,deck(side*x,s,'B')),(side,0) if axis=='s' else (0,-1 if hinge_aft else 1))
             door(d,w-.036,2.02)
             leaves[-1].update(level='B',kind='public',label=label,turn=side*turn)
         def route(points):paths.append([[side*x,s,'B'] for x,s in points])
@@ -114,9 +114,9 @@ def build(q,nav,box,batches,deck):
                 u=i-(int(length)-1)/2
                 d.rod('buff',(u,0,.82),(u,.105,.92),.017,True)
                 d.box('buff',u,.015,.82,.088,.03,.12,True)
-        def room(label,a,b,l,r,x,s,axis,swing,path):
+        def room(label,a,b,l,r,x,s,axis,swing,path,*,hinge_aft=False):
             rooms.append([label,a,b,*edges(l,r)])
-            leaf(label,x,s,axis,swing)
+            leaf(label,x,s,axis,swing,hinge_aft=hinge_aft)
             route(path)
         def item(label,style,x,s,w,h,sign=1):
             name,a,b,l,r=rooms[-1]

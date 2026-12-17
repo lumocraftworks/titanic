@@ -48,7 +48,8 @@ def layout(p):
             low=mid-.52
             high=mid+.52
             cut=9.38 if i<4 else 11.33
-            side(k,47.35 if i==4 else a,low,edge,cut,inner,('a',(edge+cut)/2))
+            # Study 207. The first pair opens to the forward crossing.
+            side(k,47.35 if i==4 else a,low,edge,cut,inner,('f' if i==0 else 'a',(edge+cut)/2))
             # Last bath is narrower than the cabin forward of it.
             aftCut=10.98 if i==4 else cut
             side(k,high,b,edge,aftCut,'bath and WC '+str(m),('f',(edge+aftCut)/2))
@@ -247,7 +248,8 @@ def build(q,nav,floor,wall,box):
     nav['roomDoors']=[r for r in nav['roomDoors'] if r not in nav['suiteDoors']]
     # Keep the existing link and leaf order after switching C-122 to a transverse wall.
     scheduled=nav['roomDoors']
-    for first,second in [('C-114','C-116'),('C-107','C-109')]:
+    # Keep X431/432 between X430 and X433 after moving both doors forward.
+    for first,second in [('C-12','C-10'),('C-10','C-9'),('C-114','C-116'),('C-107','C-109')]:
         leaf=next(d for d in scheduled if d[4]==second)
         scheduled.remove(leaf)
         scheduled.insert(next(i+1 for i,d in enumerate(scheduled) if d[4]==first),leaf)

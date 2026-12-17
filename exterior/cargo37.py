@@ -1,7 +1,7 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 Stations and elevations use fixed ship coordinates rather than promenade sheer.
 """
-import frame204
+import frame204, cold208
 from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
@@ -30,14 +30,15 @@ def build(ctx):
             h+q.keel-z for h,*_ in ROWS if .03<h+q.keel-z<H-.03]))
         sections={s:[breadth(s,h) for h in heights] for s in stations}
         nav.setdefault('frames204',[]).append([no,heights,frames])
+        margin=cold208.INSET+cold208.CLEAR if no==5 else .51
         for hand in (-1,1):
             def pt(x,s,h):return hand*x,s,h
             def side(s,h):return pt(breadth(s,h),s,h)
             for U,V in zip(stations,stations[1:]):
                 minwidth=min(breadth(U,0),breadth(V,0))
-                assert minwidth>lane+.51,(no,U,minwidth)
+                assert minwidth>lane+margin,(no,U,minwidth)
                 L=inner+.30 if inner else -.005
-                nav['areas'].append([k,U,V,*sorted([hand*L,hand*(minwidth-.51)])])
+                nav['areas'].append([k,U,V,*sorted([hand*L,hand*(minwidth-margin)])])
                 wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
                 # Horizontal hatch cover study, distinguished by an inset and rim.
                 wall([pt(inner,U,H),side(U,H),side(V,H),pt(inner,V,H)])
@@ -69,6 +70,7 @@ def build(ctx):
             nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])
             nav['obstacles'].append([k,b-.238,b,-3.88,3.88])
             cold_bank(batches,b,z,H)
+            cold208.fit(t,nav,k,stations,sections,H,u,v,r)
         for edge in [a,b]:nav['obstacles'].append([k,edge-.02,edge+.02,-15,15])
     equipment(ctx)
 

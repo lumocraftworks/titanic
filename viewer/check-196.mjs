@@ -19,7 +19,10 @@ near(gate.x,x)
 near(gate.s,s)
 assert.equal(r,x)
 const [A,B,L,R]=tankReserve
-assert(A>c&&B<gate.hs-gate.w&&L>l&&R<r)
+// The forward tank reaches into the chamfered end of the room.
+const narrow=tip+(r-tip)*Math.min(1,(A-a)/(c-a))
+assert(A>a+.037&&B<gate.hs-gate.w&&L>l+.037&&R<narrow-.037)
+assert(narrow-.037-R>.025)
 assert.equal(nav.stores166.filter(([k,X,t])=>k==='i'&&X<0&&t>a&&t<b).length,0)
 const outer=sys.leaves.find(d=>d.label==='G Deck · Oil and paint stores')
 const route=nav.lowerPaths.find(p=>p.at(-1)[0]===-12.13&&p.at(-1)[1]>140&&p.at(-1)[1]<141)

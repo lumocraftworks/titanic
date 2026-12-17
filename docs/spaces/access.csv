@@ -747,8 +747,8 @@ X427,threshold,C-58,model · 14b · inferred,0.86,C091 C124,1,C,39.516,-5.15,
 X428,threshold,C-60,model · 14b · inferred,0.86,C091 C125,1,C,40.756,-5.15,
 X429,threshold,Port steward,model · 14b · inferred,0.86,C091 C127,1,C,45.6,-5.15,
 X430,threshold,C-12,model · 14b · inferred,0.86,C094 C096,1,C,22.96,-10.13,
-X431,threshold,C-10,model · 14b · inferred,0.86,C092 C096,1,C,22.96,-7.915,
-X432,threshold,C-9,model · 14b · inferred,0.86,C134 C138,1,C,22.96,7.915,
+X431,threshold,C-10,model · 14b · inferred,0.86,C086 C092,1,C,19.53,-7.915,
+X432,threshold,C-9,model · 14b · inferred,0.86,C086 C134,1,C,19.53,7.915,
 X433,threshold,C-11,model · 14b · inferred,0.86,C136 C138,1,C,22.96,10.13,
 X434,threshold,Port branch 36,model · 14b · inferred,0.86,C017 C116,1,C,50.97,-9.38,
 X435,threshold,Port single cabin passage,model · 14b · inferred,0.86,C017 C171,1,C,57.1,-9.38,
@@ -1714,11 +1714,11 @@ X1390,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12
 X1391,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,106.825,4.62,B
 X1392,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,114.535,4.62,B
 X1393,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,123.695,4.62,B
-X1394,door,B-94,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,130.2,-8.66,B
-X1395,door,B-96,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,132.6,-8.66,B
+X1394,door,B-94,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,129.94,-8.66,B
+X1395,door,B-96,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,132.34,-8.96,B
 X1396,door,B-98,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,133.8,-8.005,B
-X1397,door,B-93,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,130.2,8.66,B
-X1398,door,B-95,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,132.6,8.66,B
+X1397,door,B-93,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,129.94,8.66,B
+X1398,door,B-95,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,132.34,8.96,B
 X1399,door,B-97,model · B Deck exhibit 14b · fit inferred,0.824,B031,1,B,133.8,8.005,B
 X1400,door,Steward station,model · B Deck exhibit 14b · fit inferred,0.824,B022 B026,1,B,80.55,-3.3,B
 X1401,door,Gentlemen’s lavatory amidships,model · B Deck exhibit 14b · fit inferred,0.824,B022 B026,1,B,94.96,-3.3,B

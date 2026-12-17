@@ -377,3 +377,7 @@ The [B Deck window register](spaces/bays194.csv) records [remaining conflicts wi
 ## Studies 202–205
 
 [Exhibit 14b](https://catalog.archives.gov/id/5722336) supports [two B Deck divisions of unknown use](sprint202.md). Compare [C-7 and C-8](sprint203.md) with [figure 106](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/94b-PlanOfStateroomsOnCDeck-ForwardOfGrandEntrance.jpg). The [construction account](https://www.encyclopedia-titanica.org/building-of-the-hulls.html) informs [cargo framing](sprint204.md). [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) suggests the positions of the [control tanks](sprint205.md).
+
+## Studies 206–209
+
+[Exhibit 14b](https://catalog.archives.gov/id/5722336) informs [the B Deck returns](sprint206.md) and the [C-9 and C-10 doors](sprint207.md). Compare [figure 106](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/94b-PlanOfStateroomsOnCDeck-ForwardOfGrandEntrance.jpg). The [refrigeration account](https://www.encyclopedia-titanica.org/refrigerating-installation.html) describes the [cold chamber](sprint208.md) and [Hall machinery](sprint209.md). [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) resolves the order of the two beds.

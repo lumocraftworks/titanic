@@ -9,88 +9,17 @@ def refrigeration(q,nav,batches):
     K=q.plant['limits'][0]
     level=q.levels['ER']
     nav['hall51']=[]
-    beds=(-6.04,-8.57)
-    for x in beds:
-        d=Parts(batches,'HallDuplex',zone(K),(x,K+1.24,level))
-        nav['hall51'].append([x,K+1.24,2,1.78])
-        nav['obstacles'].append(['ER',K+.21,K+2.27,x-.89,x+.89])
-        d.box('port',0,0,0,1.76,2,.24,True)
-        d.box('iron',0,0,.24,1.73,1.94,.25,True)
-        for h in [.28,.36,.44]:
-            d.rod('buff',(-.86,-.976,h),(.86,-.976,h),.027,True)
-        # Two independently driven horizontal units on each bed.
-        for side in [-1,1]:
-            u=side*.43
-            def barrel(y,Y,r,m):
-                d.rod(m,(u,y,.89),(u,Y,.89),r,True,24)
-            for y,Y,r in [(-.91,-.39,.251),(.32,.86,.315)]:
-                barrel(y,Y,r,'port')
-                for v in [y,Y]:
-                    barrel(v-.035,v+.035,r+.045,'iron')
-                    for i in range(10):
-                        a=i*tau/10
-                        X=u+(r+.018)*cos(a)
-                        h=.89+(r+.018)*sin(a)
-                        d.rod('buff',(X,v-.056,h),(X,v+.056,h),.016,True,6)
-                d.box('iron',u,(y+Y)/2,.49,.44,Y-y,.21,True)
-            barrel(-.4,.33,.061,'buff')
-            for j in [-1,1]:
-                d.rod('port',(u+j*.15,-.39,.78),(u+j*.15,.34,.78),.025,True)
-            d.pipe('buff',[(u,-.58,1.1),(u,-.58,1.39),(u,.75,1.39),(u,.75,1.16)],.043,True)
-            for y in [-.66,.57]:
-                d.rod('buff',(side*.76,y,.48),(side*.76,y,1.18),.101,True,12)
-        d.rod('port',(-.86,.13,1.78),(.86,.13,1.78),.284,True,24)
-        for u in [-.73,.73]:
-            d.box('iron',u,.13,.49,.09,.13,1.12,True)
-            d.rod('iron',(u-.044,.13,1.78),(u+.044,.13,1.78),.323,True,24)
-        # Insulated evaporator recess above the surface feed heater.
-        # Each evaporator pair retains its former centre above the heater.
-        d=Parts(batches,'HallRecess',zone(K),(-6.22 if x==beds[0] else -8.48,K+1.24,level))
-        d.box('chalk',0,0,5.23,2.26,2.19,.15,True)
-        d.box('chalk',0,1.04,5.38,2.24,.11,1.47,True)
-        for u in [-.53,.53]:
-            d.rod('port',(u,-.78,5.85),(u,.91,5.85),.418,True,24)
-            for y in [-.78,0,.84]:
-                d.rod('iron',(u,y-.035,5.85),(u,y+.035,5.85),.459,True,24)
-            d.pipe('buff',[(u,-.79,5.85),(u,-.94,5.85),(u,-.94,6.74)],.05,True)
-        # Lower-deck return tank above each evaporator pair. Estimate the
-        # number and size separately from the documented vertical ordering.
-        t=Parts(batches,'BrineReturn',zone(K),d.origin)
-        for u in [-1.045,1.045]:
-            t.box('port',u,0,5.38,.08,1.94,2.63,True)
-        t.box('port',0,0,8.01,2.22,2.05,.12,True)
-        t.box('iron',0,0,8.13,1.97,1.7,.08,True)
-        for j in [-1,1]:
-            t.box('iron',j*.965,0,8.21,.04,1.7,.96,True)
-            t.box('iron',0,j*.83,8.21,1.89,.04,.96,True)
-            t.box('port',0,j*.83,9.17,2.01,.09,.055,True)
-            t.box('port',j*.965,0,9.17,.09,1.6,.055,True)
-            u=j*.53
-            t.pipe('iron',[(u,-.94,6.74),(u,-.94,7.01),(u,-.69,7.26),(u,-.69,8.21)],.05,True)
-            t.rod('port',(u,-.69,7.86),(u,-.69,7.98),.088,True,12)
-    # Pump plinth and two common headers. Coordinates local to the rack,
-    # positive y forward. Terminate the circuit stubs at the rack.
-    rack=Parts(batches,'BrineRack',zone(K),(-6.28,K+2.65,level+5.23))
-    rack.box('port',0,0,-.14,2.11,.91,.14,True)
-    for u in [-.86,.86]:
-        rack.girder('iron',(u,-.39,-.12),(u,.53,-.87),.09,.1,True)
-        rack.girder('iron',(u,.53,-.87),(u,.53,0),.09,.11,True)
-        rack.girder('iron',(u,.39,-.07),(u,1.55,-.07),.09,.14,True)
-    for j,h in [(-1,1.13),(1,.38)]:
-        rack.rod('iron',(-1.04,j*.34,h),(1.04,j*.34,h),.067,True,16)
-        for u in [-1.04,-.65,0,.65,1.04]:
-            rack.rod('port',(u-.03,j*.34,h),(u+.03,j*.34,h),.095,True,12)
-    for i in range(3):
-        d=Parts(batches,'BrinePump',zone(K),(-5.63-i*.65,K+2.65,level+5.23))
-        d.box('port',0,0,0,.64,.86,.15,True)
-        for h,r,H in [(.15,.22,.45),(.6,.055,.32),(.92,.171,.42)]:
-            d.rod('iron',(0,0,h),(0,0,h+H),r,True,16)
-        for j,h in [(-1,1.13),(1,.38)]:
-            d.rod('iron',(0,0,h),(0,j*.34,h),.049,True)
-            d.rod('port',(0,j*.23,h),(0,j*.275,h),.078,True,12)
+    from hall209 import engine,upper
+    for station in (132.84,137.78):
+        x=-10.35
+        d=Parts(batches,'HallDuplex',zone(station),(x,station,level))
+        nav['hall51'].append([x,station,2,2.16])
+        nav['obstacles'].append(['ER',station-2.24,station+2.24,x-1.08,x+1.08])
+        engine(d)
+    upper(q,batches)
     # Duplex brass-ended standby pump. Only the type and count are known.
-    pump=Parts(batches,'HallStandby',zone(K),(-4.13,K+1.74,level))
-    nav['obstacles'].append(['ER',K+1.28,K+2.20,-4.92,-3.34])
+    pump=Parts(batches,'HallStandby','after',(-12.77,135.31,level),(0,1))
+    nav['obstacles'].append(['ER',134.52,136.10,-13.20,-12.34])
     pump.box('port',0,0,0,1.54,.84,.14,True)
     for y in [-.207,.207]:
         for a,b,r,m in [(-.68,-.16,.182,'iron'),(.24,.64,.157,'buff')]:
@@ -108,9 +37,11 @@ def refrigeration(q,nav,batches):
             pump.rod('buff',(u,y,.55),(u,y,.76),.066,True,12)
     for u in [.32,.56]:
         pump.rod('buff',(u,-.36,.74),(u,.36,.74),.051,True,12)
-    lane=sum(beds)/2
-    nav['plantWalks'].append([[-7.33,122.57,'ER'],[lane,122.57,'ER'],[lane,K+.59,'ER']])
+    # The passage follows the outboard side of the two beds.
+    nav['plantWalks'].append([[-11.32,128.87,'ER'],[-11.32,129.78,'ER'],
+                              [-11.89,129.78,'ER'],[-11.89,140.06,'ER']])
     nav['plantWalks'].append([[.45,121,'ER'],[-2.57,121,'ER'],[-2.57,122.57,'ER'],[-8,122.57,'ER']])
+
 
 def tunnel_seal(batches,point,t,radius,keel):
     # Study 161. Inferred packing covers on the two faces of the

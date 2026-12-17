@@ -49,7 +49,7 @@ for(const pts of rows){
   face('iron',.632,.062,0,2.043)
   for(const x of [.152,.363,.574])rim('buff',2.81,.016,x,.597,10)
 }
-const eye=new Vector3(4.30,q.levels.ER+1.65,155.48)
+const eye=new Vector3(4.00,q.levels.ER+1.65,155.88)
 const [,x,s,,,rise]=shells[0]
 for(const [y,h] of [[.749,.877],[.676,2.237]]){
   const t=new Vector3(x,q.levels.ER+rise+h,s-y)
@@ -58,10 +58,10 @@ for(const [y,h] of [[.749,.877],[.676,2.237]]){
   assert(hit?.object.userData.name.includes('.Grid172.'),hit?.object.userData.name)
   assert(hit.point.distanceTo(t)<.045,hit.point.toArray())
 }
-const p={level:'ER',x:4.30,y:-155.48}
+const p={level:'ER',x:4.00,y:-155.88}
 assert(clear(p.x,p.y,p.level))
 for(const d of [-1,1]){
   for(let i=0;i<40;i++)move(p,0,d*.05)
-  assert(near(p.y,d===-1?-157.48:-155.48)&&near(p.x,4.30))
+  assert(near(p.y,d===-1?-157.88:-155.88)&&near(p.x,4.00))
 }
 console.log('Three stepped shells, 48 cover fasteners, nine rods, three dials, two inspection rays and 2 m aisle return')

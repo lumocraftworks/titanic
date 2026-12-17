@@ -17,7 +17,7 @@ for(const region of ['amidships','after']){
  scene.traverse(o=>{
    if(!o.isMesh)return
    const name=o.userData.name
-   if(!/PlantPlatforms|Wing201|ControlTank|Tank189|Seat189|PlantFrames|MainFeed|Hotwell|PlantMain|Feed177|Pair177|FeedChest64|SteamPair100|Weir185|Branch185|AuxAir|AuxCirculator|AuxCondenser|Neck193|Twin148|Drive152|HallDuplex/.test(name))return
+   if(!/PlantPlatforms|Wing201|ControlTank|Tank189|Seat189|PlantFrames|MainFeed|Hotwell|PlantMain|Feed177|Pair177|FeedChest64|SteamPair100|Weir185|Branch185|AuxAir|AuxCirculator|AuxCondenser|Neck193|Twin148|Drive152|HallDuplex|HallStandby/.test(name))return
    o.material.side=DoubleSide
    o.geometry.boundsTree=new MeshBVH(o.geometry)
    o.raycast=acceleratedRaycast
@@ -50,7 +50,7 @@ for(const [hand,row,k,l,cols] of [[-1,108,970,447,[950,909,863,823,791,750]],[1,
    assert(!clear(x,-s,'ER'))
    assert(hit(casing,x,s,3.30,1,1)?.distance>.9)
  }
- const end=hand<0?130.10:134.25
+ const end=hand<0?140.61:134.25
  for(let j=0;K+.12+j*.07<end;j++)for(let i=0;i<=77;i++){
    const s=K+.12+j*.07,x=hand*(7.96+i*.07)
    if(!clear(x,-s,'ER'))continue

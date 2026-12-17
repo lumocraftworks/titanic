@@ -21,7 +21,7 @@ try {
    const [room,id,,,,link,,places,extra,,,qualification]=line.split(',')
    const items=nav.fit28.filter(r=>r[0]===room)
    const twin=Number(places)===2
-   assert.deepEqual(items.map(r=>r[1]).sort(),['C-7','C-8'].includes(room)?['Basin','Bed','Bed','Desk','Press','Seat']:twin?['Basin','Bed','Bed','Desk','Press']:['Basin','Bed','Bed','Press','Seat'])
+   assert.deepEqual(items.map(r=>r[1]).sort(),['C-7','C-8','C-9','C-10'].includes(room)?['Basin','Bed','Bed','Desk','Press','Seat']:twin?['Basin','Bed','Bed','Desk','Press']:['Basin','Bed','Bed','Press','Seat'])
    assert.equal(nav.pullman.includes(room),extra==='1')
    assert.equal(nav.upper29.includes(room),!twin)
    assert.equal(nav.washstands67.filter(r=>r[0]===room).length,1)
@@ -60,4 +60,4 @@ try {
 const csv=ledger.join('\n')+'\n'
 if(process.argv.includes('--write78'))writeFileSync('docs/spaces/approaches78.csv',csv)
 assert.equal(readFileSync('docs/spaces/approaches78.csv','utf8'),csv)
-console.log('18 Grand approaches, 92 furniture positions, 36 press leaves and 18 washstands checked')
+console.log('18 Grand approaches, 94 furniture positions, 36 press leaves and 18 washstands checked')

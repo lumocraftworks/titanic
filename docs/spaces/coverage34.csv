@@ -643,7 +643,7 @@ C088,C,C-4,sampled,C,-4.975,18.08
 C089,C,C-6,sampled,C,-7.675,18.08
 C090,C,C-8,sampled,C,-10.838,18.08
 C091,C,Port forward alley,sampled,C,-5.8,19.689
-C092,C,C-10,sampled,C,-7.915,22.59
+C092,C,C-10,sampled,C,-7.915,19.689
 C093,C,Port bath and WC 14,sampled,C,-7.915,24.159
 C094,C,C-12,sampled,C,-10.13,22.59
 C095,C,C-14,sampled,C,-10.13,24.159
@@ -685,11 +685,11 @@ C130,C,C-3,sampled,C,4.975,18.08
 C131,C,C-5,sampled,C,7.675,18.08
 C132,C,C-7,sampled,C,10.838,18.08
 C133,C,Starboard forward alley,sampled,C,5.8,19.689
-C134,C,C-9,sampled,C,7.915,22.59
+C134,C,C-9,sampled,C,7.915,19.689
 C135,C,Starboard bath and WC 15,sampled,C,7.915,24.159
 C136,C,C-11,sampled,C,10.13,22.59
 C137,C,C-15,sampled,C,10.13,24.159
-C138,C,Starboard branch 11,sampled,C,7.915,23.119
+C138,C,Starboard branch 11,sampled,C,10.13,23.119
 C139,C,C-17,sampled,C,7.915,29.96
 C140,C,Starboard bath and WC 21,sampled,C,7.915,31.529
 C141,C,C-19,sampled,C,10.13,29.96

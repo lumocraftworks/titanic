@@ -6,7 +6,7 @@ FEED=(120.85,122.48,124.30,125.93)
 HOT=(127.22,128.87)
 # Preserve paired control fit and port/starboard spacing, within scan resolution.
 PAIRS=(FEED[:2],FEED[2:],HOT)
-ENDS={-1:130.10,1:134.25}
+ENDS={-1:140.61,1:134.25}
 TOP=7.29
 
 def install(q,nav,batches):
@@ -41,7 +41,7 @@ def install(q,nav,batches):
         region(9.4,13.21,K+.17,start)
         region(8.01,13.21,start,end-.05)
         nav['obstacles'].append(['ER',end-.05,end+.01,*sorted((j*8,j*13.42))])
-        # No transfer through K. Approach aft of the Hall compressor beds.
+        # No transfer through K. Approach abaft the forward filters.
         lane=11.32*j
         cross=122.65
         nav['plantWalks'].append([[j*2.57,cross,'ER'],[lane,cross,'ER'],[lane,120.85,'ER'],[lane,128.87,'ER']])

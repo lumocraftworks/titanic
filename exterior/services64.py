@@ -161,17 +161,7 @@ def mains(q,nav,batches):
             d.box('port',x+hand*.16,-s,.67,.31,.21,.19,True)
             wheel(d,x+hand*.16,-s,.96,.12)
         nav['obstacles'].append(['ER',FEED[0]-.41,FEED[-1]+.41,*sorted((hand*X,hand*(X+.68)))])
-    # Extend the evaporator suction line to all four sections. Blanked
-    # discharge risers remain clear of the first engine crank.
-    b=Parts(batches,'BrineHeader64',zone(K),(0,K,z))
-    b.rod('iron',(-9.01,-2.31,5.61),(-7.32,-2.31,5.61),.067,True)
-    for u in (-9.01,-7.95,-6.75,-5.69):
-        b.rod('port',(u,-2.31,5.61),(u,-1.94,5.61),.039,True)
-        b.rod('buff',(u,-2.25,5.61),(u,-2.19,5.61),.067,True)
-    for u in [-7.32,-5.24]:
-        b.rod('iron',(u,-2.99,6.36),(u,-2.99,7.38),.063,True)
-        b.rod('port',(u,-2.99,7.36),(u,-2.99,7.42),.11,True,16)
-        wheel(b,u,-2.99,7.51,.13)
+    # The refrigeration headers moved with the recess in study 209.
     # Local boiler-bank feed stubs. Keep the branch stops against barrel
     # heads rather than projecting into the firing aisles and ladder wells.
     for n,a,end,mid,length,centres in nav['boilerBanks']:

@@ -198,7 +198,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ...nav.lifts52.map(([name,k,h,x,s,u])=>[name.replace(' ','').toUpperCase(),name+' · inferred ladder',u,s,x>u?Math.PI/2:-Math.PI/2,-.73,h]),
  ...escapes.map(({id,label,base})=>[id,'Escape · '+label+' · cutaway',base.x,-base.y,0,-.18,base.level]),
  ['ENGINEEXIT','Engine room · E Deck ladder (inferred)',nav.escape51[0],nav.escape51[2],Math.PI/2,-.31,'ER'],
- ['HALL','Port refrigeration engines',-7.33,122.57,0,-.41,'ER'],
+ ['HALL','Port refrigeration engines',-11.89,130.15,2.55,-.25,'ER'],
  ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
  ['TAIL','After shaft tunnel · inspection limit',1.18,199.6,-.23,-.3,'ER'],
  ['DYNAMO','Electrical generating room',1.25,160.12,2.61,.03,'ER'],
@@ -432,6 +432,11 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['COURT175','G Deck · Court side passage',-5.98,14.235,-Math.PI/2,-.13,'g'],
  ['HATCH176','G Deck · No. 2 hatch sleeping bay',5.32,2.89,Math.PI/2,-.32,'g'],
  ['PAIR177','Main feed pumps · Paired controls',9.84,121.665,1.571,-.12,'ER'],
+ ['STEP206','B Deck · Port alley step',-7.90,129.84,-2.84,-.08,'B'],
+ ['ALLEY207','C Deck · C-9 from the forward crossing',7.915,20.23,3.14,-.26,'C'],
+ ['COLD208','No. 5 hold · Insulated lining',-1.8,185.6,2.67,.14,'AftStore'],
+ ['HALL209','Engine room · Hall duplex machinery',-11.91,131.37,2.31,-.23,'ER'],
+ ['RETURN209','G Deck · Open brine tanks',-12.94,139.21,-.10,-.57,'i'],
  ['STRIP202','B Deck · Narrow compartment entrance',-3.96,118.915,-Math.PI/2,-.16,'B'],
  ['TRIPLE203','C Deck · C-7 staggered berths',11.07,16.30,3.24,-.36,'C'],
  ['FRAME204','No. 3 hold · Forward frames',1.63,9.14,1.03,.18,'Cargo'],
@@ -463,7 +468,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['POST174','G Deck · Registered letters',8.88,14.90,-.14,-.19,'g'],
  ['STEWARD170','F Deck · Stewards’ sleeping quarters',-8.04,63.96,-2.13,-.17,'f'],
  ['SEAMEN171','E Deck · Forward seamen',-6.07,2.245,-2.15,-.30,'E'],
- ['QUIGGIN172','Distilling plant · Heating grid doors',4.30,155.48,2.40,.54,'ER'],
+ ['QUIGGIN172','Distilling plant · Heating grid doors',4.0,155.88,2.01,.58,'ER'],
  ['LOCKER173','E Deck · After locker passage',-4.25,206.40,-2.6,-.06,'N'],
  ['OIL166','G Deck · Engine oil tanks',-13.03,128.23,2.70,-.34,'i'],
  ['POST162','G Deck · Letter sorting case',8.43,19.65,.06,-.24,'g'],
@@ -608,7 +613,7 @@ export function zone(x,y,level='W'){
  if(level==='i'&&nav.brine196){
    const {box:[a,b,l,r],corner:[tip,c],label}=nav.brine196
    const side=s<c?tip+(r-tip)*(s-a)/(c-a):r
-   if(s>a&&s<b&&x>l&&x<side)return label+' · comparative enclosure, tank position unresolved'
+   if(s>a&&s<b&&x>l&&x<side)return label+' · comparative enclosure, tank count and placement estimated'
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
@@ -649,7 +654,8 @@ export function zone(x,y,level='W'){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
  }
- if(level==='ER'&&s>=q.plant.limits[0]&&ax>8&&s<(x<0?130.10:134.25)){
+ if(level==='ER'&&s>=q.plant.limits[0]&&ax>8&&s<(x<0?140.61:134.25)){
+   if(x<0&&s>130.10&&s<140.61)return 'Port wing · Refrigerating engines'
    if(x>0&&s>129.7)return 'Starboard wing · Auxiliary condenser'
    if(ax>9.6||s>123.15)return (x<0?'Port':'Starboard')+' wing · '+(s>126.6?'Hotwell pumps':'Main feed pumps')
  }
@@ -1101,6 +1107,7 @@ export function guidance(pos){
  if(pos.level==='ER'){
    const [K,L,M]=q.plant.limits
    if(s<K)return 'Side doors in the transverse passages lead to bunkers · ladders beside the firing floors'
+   if(pos.x< -8&&s>130.10&&s<140.61)return 'Forward beside the compressor beds · pass outboard of the hotwell tanks'
    if(s<(pos.x<0?130.10:134.25)&&a>8){
      if(s>123.10)return 'Walk forward along the pumps · turn inboard before the forward bulkhead'
      if(s<122.4)return 'Walk aft to the cross passage · turn inboard toward the engines'
