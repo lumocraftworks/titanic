@@ -7,16 +7,21 @@ from skin import zone
 
 def collars(q,skin,register,sheer):
     marks=json.loads(Path(__file__).with_name('ports244.json').read_text())
+    holes=make(q,skin,register,sheer,[row+[13.463 if row[-1]=='lining13.463' else None]
+            for row in marks if row[-1] in ('clear','lining13.463')])
+    assert len(holes)==530,len(holes)
+    return holes
+
+def make(q,skin,register,sheer,marks):
     holes=[]
-    for hand,s,z,D,deck,review in marks:
-        if review not in ('clear','lining13.463'):continue
-        face=13.463 if review=='lining13.463' else None
+    for hand,s,z,D,deck,review,face,*limit in marks:
         # The review stores the measured pane centre. Recover the precise
         # drawing datum independently so rounding cannot move the sleeve.
         ports=register['port' if hand<0 else 'starboard']['ports']
         [(u,h,d)]=[(u,h,d) for u,h,d in ports if u==s and abs(sheer(u)+h-z)<.002 and abs(d-D)<.001]
         z=sheer(s)+h
         r=d*(.31 if d>.60 else .383)
+        if limit:r=min(r,limit[0])
         assert z-r>q.water
         holes.append((hand,s,z,r,face))
         # Stream the interior sleeve and lip by deck. Let each sample
@@ -48,5 +53,4 @@ def collars(q,skin,register,sheer):
             y=back(u,0)
             part.box('buff',u,y+.009,-.023,.021,.026,.046,True)
             part.rod('iron',(u,y+.02,0),(u,y+.028,0),.007,True,6)
-    assert len(holes)==530,len(holes)
     return holes

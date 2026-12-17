@@ -154,7 +154,16 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
         hand=-1 if reverse else 1
         for j in (-1,1):
             bunk(outer-hand*1.10,s+j*((b-a)/2-.364),j,0,j*w.hand*hand)
-        basin(outer-hand*.31,s,0,-w.hand*hand)
+        # Study 245. Keep the washstand on its existing starboard backing.
+        # Slide the inferred centre along it to avoid the registered lights.
+        station=s
+        if w.k=='E' and name=='Second class' and not reverse:
+            WASH={90.976:93.54,94.968:96.04,98.96:100.59,106.944:108.84,
+                  122.63:124.39,126.8125:129.16,130.995:133.71,135.1775:137.36,
+                  141.05:143.59,152.78:154.54,157.3:159.14}
+            station=WASH.get(round(a,4),s)
+            assert a+.684+.33<station<b-.684-.33
+        basin(outer-hand*.31,station,0,-w.hand*hand)
         if r-l>3.9 and not reverse:
             # Leave the surveyed forward detour through bay 152 unobstructed.
             aft_seat=w.k=='E' and second and abs(a-122.63)<.001
