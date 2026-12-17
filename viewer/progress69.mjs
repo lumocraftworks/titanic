@@ -17,12 +17,24 @@ function publish(file,records){
  const data=records.map(row=>row.map(v=>/[",\n]/.test(v)?'"'+String(v).replaceAll('"','""')+'"':v).join(',')+'\n').join('')
  if(process.argv.includes('--register'))fs.writeFileSync('docs/spaces/'+file+'.csv',data)
 }
-function task(type,opening){
+function task({id,kind,grade},opening){
  if(opening==='Moving assembly')return 'Test leaf travel from both sides'
- if(['shell','chute','shaft','hatch','lift','bulkhead'].includes(type))return 'Check closure type and operating access'
- if(['proposed','review','proposed door'].includes(type))return 'Confirm opening on plan'
- if(['flight','spiral','ladder','escape'].includes(type))return 'Test upper and lower landings'
- if(type==='open edge')return 'Check crossing along shared edge'
+ if(opening==='Estimated access reservation')return 'Locate threshold on plan before adding a leaf'
+ if(kind==='shell')return grade==='model · closed'?'Closed hull fitting · inspect from inside':'Check hull opening against profile'
+ if(kind==='hatch')return 'Trace hatch trunk and protected edges'
+ if(kind==='lift')return 'Check lift stop and fixed gate'
+ if(kind==='chute')return 'Trace chute and closure'
+ if(kind==='bulkhead')return 'Check watertight door schedule'
+ if(kind==='shaft')return 'Compare shaft landing to section'
+ if(kind==='escape')return 'Compare escape endpoints with casing section'
+ if(kind==='review'&&grade.includes('casing'))return 'Casing overlap · establish whether a passage exists'
+ if(['proposed','review','proposed door'].includes(kind))return 'Confirm opening on plan'
+ if(['flight','spiral','ladder'].includes(kind))return 'Test upper and lower landings'
+ if(kind==='inspection')return 'Inspect basin edge without entering water'
+ if(['X905','X906','X907','X908'].includes(id))return 'Check dining aisle offset against seating'
+ if(id==='X914')return 'Check pantry boundary beside spiral'
+ if(id==='X919')return 'Check blocked approach beside hearth'
+ if(kind==='open edge')return grade.startsWith('model')?'Check crossing along shared edge':'Confirm shared edge on plan'
  return 'Trace threshold and check clearance'
 }
 export function progress(rows,atlas,csv,add){
@@ -49,7 +61,7 @@ export function progress(rows,atlas,csv,add){
    assert.equal(m[5],'no')
    const opening=openings.get(link.id)?.[1]||''
    const next=deck==='Orlop'&&link.grade.includes('sealed through Orlop')?'Sealed trunk · no landing':
-     ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link.kind,opening)
+     ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
    add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])

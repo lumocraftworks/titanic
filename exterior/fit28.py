@@ -208,7 +208,9 @@ def loose(nav,batches,deck,inventory,level):
         # stream by 16 m bays and be culled on each side of the passage.
         separate=level=='C' and style!='Press'
         section=f'room-{zone(s)}-{int(s//16)}' if separate else zone(s)
-        group=f'Cabin.{int(s//8)}.{"P" if x<0 else "S"}' if separate else 'Accommodation.'+style
+        # Keep shared fixture styles on separate levels. Otherwise the
+        # combined bounds of B and Boat force both into every deck load.
+        group=f'Cabin.{int(s//8)}.{"P" if x<0 else "S"}' if separate else f'Accommodation.{style}.{level}'
         part=Parts(batches,group,section,(x,s,deck(x,s,level)),(sign,0) if axis else (0,sign))
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)

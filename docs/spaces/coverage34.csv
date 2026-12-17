@@ -614,7 +614,7 @@ F078,F,Starboard racquets landing,sampled,Gallery,3.98,16.33
 Boat078,Boat,Forward gym compartment,sampled,T,8.304,65.076
 Boat079,Boat,Pilot room trunk,void,,,
 Boat080,Boat,Port exit,sampled,T,-6.735,42.691
-Boat081,Boat,Navigating room return,unconfirmed,,,
+Boat081,Boat,Navigating room return,sampled,T,3.55,28.55
 Boat082,Boat,Captain’s bedroom,sampled,T,5.03,35.99
 Boat083,Boat,Captain’s bathroom,sampled,T,5.03,36.635
 Boat084,Boat,Officers’ pantry,sampled,T,4.265,45.74
