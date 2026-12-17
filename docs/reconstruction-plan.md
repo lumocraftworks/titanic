@@ -26,3 +26,14 @@ At study 230, 959 atlas reservations and 480 fitted entries had 136 location pas
 | [Staircases](sprint232.md) | Compared forward widths and inspected both sets of railings | Find a dimensioned section identifying the ends of the 16 ft line at A033 before changing the span |
 
 Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the register and its summaries. Regenerate with `python3 plan/review230.py --write` after reviewing register changes. Prioritize the next group by visitor impact, continuous route coverage and availability of evidence. Carry unresolved measurements forward explicitly.
+
+## Review after studies 233–236
+
+| Area | Evidence now available | Open decision |
+| --- | --- | --- |
+| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | Keep the 10 B conflicts separate from the 1,040 surface portlights. Check room assignments and wall thickness before hull cuts. |
+| [Hull](sprint234.md) | Matched views and measured plate continuity across both wells | Inspect oblique views at other distances and retain deliberate plate seams and drain openings. |
+| [Cabins](sprint235.md) | Two fits against a wider plan crop | Extend the group through C-16 to C-19. Establish the missing aft alley, presses and transverse beds together before changing routes. |
+| [Cafés and smoking room](sprint236.md) | Furniture, grate, doorway and return checks | Resolve exact seating positions, mantel carvings and revolving door motion. |
+
+No complete-room sign-off follows from these component checks. The [access queue](spaces/queue230.csv) remains open.
