@@ -15,8 +15,8 @@ const pieces=Object.values(decks).flatMap(Object.keys)
 const files=[...assets.filter(name=>!decks[name]),...pieces]
 const measurements=new Map()
 for(const name of files){
- const data=fs.readFileSync('dist/form/'+name+'.glb')
- if(staticSite&&name==='shell')packNormals(data)
+ let data=fs.readFileSync('dist/form/'+name+'.glb')
+ if(staticSite&&name==='shell')data=packNormals(data)
  const report=await validator.validateBytes(data)
  if(report.issues.numErrors||report.issues.numWarnings)throw Error(JSON.stringify(report.issues))
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
