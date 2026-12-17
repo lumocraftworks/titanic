@@ -155,12 +155,25 @@ async function init(){
    ].filter(Boolean).join('\n')
  }
  $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
- function zoom(factor){
+ function zoom(factor,pointer){
    // Panning changes targetX, but the preset still determines the near limit.
    const minimum=angles[study]?.[5] ? 1.4 : 3
-   range=clamp(range*factor,minimum,520)
+   const next=clamp(range*factor,minimum,520)
+   if(pointer&&!locked&&next!==range){
+     // Shift the orbit centre by the part of the pointer offset lost to zoom.
+     // Use the clamped ratio so hitting a zoom limit never causes drift.
+     const rect=canvas.getBoundingClientRect()
+     const shift=next/range-1
+     pan((pointer.clientX-rect.left-rect.width/2)*shift,
+         (pointer.clientY-rect.top-rect.height/2)*shift)
+   }
+   range=next
  }
- canvas.onwheel=e=>{if(overview){zoom(Math.exp(e.deltaY*.001));e.preventDefault()}}
+ canvas.onwheel=e=>{
+   if(!overview)return
+   e.preventDefault()
+   zoom(Math.exp(e.deltaY*.001),e)
+ }
  let previousPlace,previousDoor,record
  const basis=$('basis')
  basis.title='Review evidence (Shift + R)'
@@ -441,13 +454,17 @@ async function init(){
  function orbitDistance(){
    return study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
  }
+ function profileHalfWidth(){
+   return range*.89*Math.max(1,camera.aspect/3.6)
+ }
  const offset=new T.Vector3()
  function pan(dx,dy){
    // Move the orbit centre with the camera. One CSS pixel at the focus
    // plane follows the pointer regardless of zoom, viewport or camera roll.
    const cam=activeCamera()
-   const depth=profile?1:orbitDistance()
-   const scale=2*depth/(cam.projectionMatrix.elements[5]*canvas.clientHeight)
+   // Wheel events can arrive before the next projection update.
+   const halfHeight=profile?profileHalfWidth()/camera.aspect:orbitDistance()/cam.projectionMatrix.elements[5]
+   const scale=2*halfHeight/canvas.clientHeight
    offset.set(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(scale)
    targetX+=offset.x
    elevation+=offset.y
@@ -729,7 +746,7 @@ async function init(){
    $('needle').style.transform='rotate('+(-yaw)+'rad)'
    mirrors.update(camera,!overview&&!climb&&!lifts.active&&ready,compact)
    if(overview&&profile){
-     const w=range*.89*Math.max(1,camera.aspect/3.6)
+     const w=profileHalfWidth()
      Object.assign(parallel,{left:-w,right:w,top:w/camera.aspect,bottom:-w/camera.aspect})
      parallel.position.copy(camera.position).sub(new T.Vector3(targetX,elevation,focus)).setLength(260)
      parallel.position.add(new T.Vector3(targetX,elevation,focus))
