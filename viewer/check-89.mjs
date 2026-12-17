@@ -24,7 +24,7 @@ try{
    for(const [id,d,k,use,a,b,l,r,S,X,W] of rooms){
      const s=+S
      if(deck!==d||Math.abs(+X-x)>.001||!(uses[+link.id.slice(1)]||[link.name]).includes(use))continue
-     const sign=+X===+l?1:-1,approach=x-.52*sign
+     const sign=+X===+l?1:-1,approach=x-.95*sign
      if(!inside(room.box,x+.52*sign,s)||!inside(hall.box,approach,s))continue
      const matches=doors.leaves.filter(v=>v.family==='LowerLeaf'&&v.level===k&&Math.abs(v.x-x)<.001&&Math.abs(v.s-s)<.001)
      assert.equal(matches.length,1,id)
@@ -32,6 +32,9 @@ try{
      assert.equal(leaf.label,d+' Deck · '+use)
      assert(!seen.has(id)&&Math.abs(leaf.w-W)<.001,id)
      seen.add(id)
+     // Leave room to see the panel from the inspection jump.
+     const view={x:approach,z:s,y:leaf.z+1.4}
+     assert(clear(approach,-s,k)&&doors.target(view,{x:sign,z:0},k)===leaf,id)
      for(const side of [-1,1]){
        const eye={x:x-side*.52,z:s,y:leaf.z+1.4}
        assert(clear(eye.x,-s,k)&&doors.target(eye,{x:side,z:0},k)===leaf,id)

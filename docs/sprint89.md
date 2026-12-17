@@ -22,8 +22,8 @@ Offsets in the [entrance table](spaces/entrances89.csv) are metres aft
 of that marker, with negative values forward.
 
 [Check 89](../viewer/check-89.mjs) pairs fitted uses with registered groups
-on the same deck and wall. A point 520 mm to either side must fall in the
-respective room and passage footprints. Match one exported leaf, confirm
+on the same deck and wall. Check a point 520 mm inside the room and the inspection position
+950 mm into the passage against the respective footprints. Match one exported leaf, confirm
 its width, closed stop and targeting from both sides, open it alone,
 walk both ways at three speeds and close it again. This gives 61 entrances
 for 25 markers and 366 traversals. Other doors remain closed during each
