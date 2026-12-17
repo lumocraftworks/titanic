@@ -114,7 +114,7 @@ def build(q,nav,batches):
                 d.box('port',0,v*.65,3.54,2.84,1.33,1.26,True)
                 d.girder('iron',(0,v*.65,4.76),(-x*.43,0,5.43),1.19,1.16,True)
                 if i==5 and hand<0:continue
-                front(q,batches,x,mid,v)
+                front(q,batches,x,mid,v,x==centres[len(centres)//2])
         if not i:path.extend([[0,b-1.12,'ER'],[lane,b-1.12,'ER']])
         if i==5:path.extend([[lane,b-1.1,'ER'],[OFFSETS[5],b-1.1,'ER']])
         # Trace a cross-aisle on the firing floor in each room.

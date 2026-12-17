@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {Vector3} from 'three'
+import {nav,q,clear,move} from './walk.js'
+const meshes=[]
+for(const region of ['bridge','amidships']){
+ const b=readFileSync('dist/form/'+region+'-deck-hold.glb')
+ const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
+ scene.updateMatrixWorld(true)
+ scene.traverse(o=>{
+   if(!o.isMesh||!o.userData.name?.includes('96.'))return
+   const v=o.geometry.attributes.position
+   for(let i=0;i<v.count;i++){
+     const p=new Vector3().fromBufferAttribute(v,i).applyMatrix4(o.matrixWorld)
+     meshes.push([o.userData.name,p.x,p.z,p.y-q.levels.ER])
+   }
+ })
+}
+const near=(a,b)=>Math.abs(a-b)<.001
+let receivers=0,ends=0
+for(const [n,,,mid,length,xs] of nav.boilerBanks){
+ for(const sign of n===1?[1]:[1,-1]){
+   const s=mid-sign*length/2
+   const end=meshes.filter(([,u,v])=>Math.abs(v-s)<.24)
+   for(const x of xs){
+     ends++
+     const dial=x-sign*1.992,glass=x+sign*1.943
+     assert(end.some(([part,X,V,H])=>part.includes('Pressure96.chalk')&&near(V,s-sign*.19)&&near(Math.hypot(X-dial,H-2.173),.154)))
+     assert(end.some(([part,X,V,H])=>part.includes('Pressure96.iron')&&Math.hypot(X-dial,V-s+sign*.194,H-2.311)<.005))
+     for(const z of [2.685,3.23]){
+       assert(end.some(([name,X,V,H])=>name.includes('Level96.chalk')&&near(H,z)&&near(Math.hypot(X-glass,V-s+sign*.146),.019)))
+     }
+   }
+   const x=xs[Math.floor(xs.length/2)]
+   for(const offset of [-.127,0,.127])assert(end.some(([part,X,V,H])=>part.includes('Order96.chalk')&&near(V,s-sign*.232)&&near(Math.hypot(X-x-offset,H-3.406),.047)))
+   receivers++
+   // Cross the working face in both directions at a metre off the plate.
+   const pos={x:x-sign*1.992,y:sign-s,level:'ER'}
+   for(const dir of [1,-1]){
+     for(let j=0;j<100;j++)move(pos,dir*sign*.03935,0)
+     assert(near(pos.x,x+sign*(dir===1?1.943:-1.992)),[n,s,pos.x])
+   }
+ }
+}
+assert.equal(ends,53)
+assert.equal(receivers,11)
+assert(clear(0,-42.58,'ER'))
+console.log('53 dial and tube pairs, 11 order receivers and 11 return walks passed')

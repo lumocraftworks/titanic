@@ -2,13 +2,15 @@
 from math import sin,cos,pi
 from fittings import Parts
 from skin import zone
+from gauges96 import instruments
 
 
-def front(q,batches,x,mid,v):
+def front(q,batches,x,mid,v,receiver):
     # Face the fireman, reversing the local horizontal axis at the far end.
     sign=1 if v>0 else -1
     def face(name):
         return Parts(batches,name,zone(mid),(x,mid-v,q.levels['ER']),(sign,0))
+    instruments(face,receiver)
     d=face('Furnace92')
     bore=45*.0254/2
     for u in (-1.27,0,1.27):
