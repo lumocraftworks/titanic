@@ -38,7 +38,10 @@ def controls(d,side,deck,nav):
         p.rod('port',(-.078,y,z),(.078,y,z),.025,True)
     p.girder('iron',(0,3.46,.244+dz),(side*.23,3.94,.27+dz),.072,.079,True)
     nav['obstacles'].extend([['W',-17.26,-16.82,X-.24,X+.24],
-                             ['W',-20.57,-17.25,X-.067,X+.067]])
+                             ['W',-20.57,-19.42,X-.067,X+.067],
+                             ['W',-17.61,-17.25,X-.067,X+.067]])
+    # Only the straight reach between the two joints is low enough.
+    nav.setdefault('stepOvers',[]).append([X,18.515,.905,.067,.35])
 
 def compressor(batches,side,lead,t,nav):
     X,Y,Z=lead(t)

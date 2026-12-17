@@ -48,7 +48,12 @@ def anchors(batches,p,deck,nav,q):
         c=Parts(batches,'Cable','bow',(0,0,0))
         for i in range(5):
             X,Y,_=cable((i+.5)/5)
-            nav['obstacles'].append(['W',-Y-1.05,-Y+1.05,X-.245,X+.245])
+            # Straight middle trough only. Preserve both ends and the
+            # compressor, where equipment rises above the clear crossing.
+            if i==1:
+                nav.setdefault('stepOvers',[]).append([X,Y,1.05,.245,.46])
+            else:
+                nav['obstacles'].append(['W',-Y-1.05,-Y+1.05,X-.245,X+.245])
         nav['obstacles'].append(['W',-32.13,-31.33,side*1.62-.39,side*1.62+.39])
         # Raised lined troughs under the straight lengths between stoppers.
         for a,b in [(.058,.48),(.48,.655),(.748,.92),(.92,.926)]:

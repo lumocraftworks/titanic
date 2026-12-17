@@ -466,6 +466,11 @@ for region in ('bridge','amidships','after'):
             if bottom<=lo and hi<=top:
                 key=label
                 break
+        # Keep the after promenade fittings together over the full B to
+        # Boat viewing range, but do not load them in the machinery spaces.
+        if region=='after' and ob.name.startswith(('after.Grand.Cupola.','after.A.Wire.','after.Salon.')):
+            key='prom'
+            parts.setdefault(key,[])
         parts[key].append(ob)
     decks[region]={}
     for key,objects in parts.items():
@@ -474,6 +479,8 @@ for region in ('bridge','amidships','after'):
         export(name,objects)
         heights=[(ob.matrix_world @ Vector(corner)).z for ob in objects for corner in ob.bound_box]
         decks[region][name]=[min(heights),max(heights)]
+        if key=='prom':
+            decks[region][name]=[min(-3,min(heights)),max(8,max(heights))]
 (out/'decks.json').write_text(json.dumps(decks))
 fine={}
 for name,obs in sections.items():

@@ -73,15 +73,20 @@ def lining(batches,lights,deck,curve,hand,lo,hi,inner):
         join('chalk',ring(.002,1.012,True),ring(.002,1.1),ring(-.065,1.078),ring(.085-depth,1.048))
         join('port',ring(.085-depth,1.048),ring(.086-depth),ring(-depth-.023),ring(-depth-.023,1.19),ring(-depth,1.19))
         join('hull',ring(-depth,1.19),ring(-depth-.001,1.012,True))
-        join('buff',ring(.088-depth,1.068),ring(.088-depth,1.015),ring(.067-depth,1.015))
         t.add('pane',ring(.02-depth),[tuple(range(n))],True)
+        # Only the internal brass ring and operating gear can disappear
+        # at range. The outer frame, lining, pane and sill remain continuous.
+        from skin import zone
+        fixed=t
+        t=Parts(batches,'CabinGear226',f'room-{zone(s)}-{int(s//16)}',(hand*inner,s,z),(0,-hand))
+        join('buff',ring(.088-depth,1.068),ring(.088-depth,1.015),ring(.067-depth,1.015))
         def trim(m,u,v,z,span,d,H):
             if 'trimEnds' in light:
                 L,R=light['trimEnds']
                 a,b=max(u-span/2,L),min(u+span/2,R)
                 assert b-a>.015,(light,a,b)
                 u,span=(a+b)/2,b-a
-            t.box(m,u,v,z,span,d,H,True)
+            fixed.box(m,u,v,z,span,d,H,True)
         # Inferred pivot knuckles, lugs and screw dogs in the inner recess.
         for j in [-1,1]:
             for side in [-1,1]:

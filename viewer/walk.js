@@ -280,6 +280,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['WC221','C Deck · Bath and WC 15',7.95,25.5,.795,-.57,'C'],
  ['ALLEY223','E Deck · After stair side opening',4.27,204.16,-2.40,-.11,'N'],
  ['PLATE224','Hall maker’s plate',-12.24,132.84,1.5708,-.96,'ER'],
+ ['CHAIN225','Forecastle · Step across the cable',0,24.26,Math.PI/2,-.69,'W'],
  ['BAY219','Reading room · Projecting bay',-6.6,83.8,-Math.PI/2,-.07,'A'],
  ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
@@ -789,6 +790,16 @@ export function zone(x,y,level='W'){
  if(level==='T'&&Math.abs(x)<3&&-y>28.32&&-y<28.32+q.chart[1])return x*q.chart[0]>0?'Chart room':'Pilot’s room'
  if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
+}
+// A foot clears the low fitting. The deck datum stays fixed, while
+// the eye rises slightly through a smooth, reversible crossing.
+export function stepLift225({x,y,level}){
+ if(level!=='W'||y<17||y>26)return 0
+ for(const [u,v,half,riseSpan,height] of nav.stepOvers){
+   const a=Math.abs(y-v)/half,b=Math.abs(x-u)/(riseSpan+.34)
+   if(a<1&&b<1)return .18*height*(1-b*b)**2*(1-Math.max(0,2*a-1)**2)**2
+ }
+ return 0
 }
 export const machinery=[[0,10.15,2.7,1.5,1.03],[0,q.foreWinch,3.5,1.35,.95],
  ...[-1,1].map(side=>[side*1.4,21.4,1.22,2.4,1.15])]
