@@ -1,3 +1,4 @@
+import {portEnvelope} from './envelope244.mjs'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Vector3,Raycaster,Box3} from 'three'
@@ -11,7 +12,12 @@ for(const o of meshes)o.traverse(m=>{if(m.isMesh){
  m.geometry.boundsTree=new MeshBVH(m.geometry)
  m.raycast=acceleratedRaycast
 }})
-const x=(s,h,side=1)=>new Raycaster(new Vector3(side*12,h,s),new Vector3(-side,0,0),0,12).intersectObjects(meshes,true)[0]?.point.x
+const pane=scene.children.find(o=>o.userData.name==='shell.Lights.glass')
+pane.material.side=DoubleSide
+function x(s,h,side=1){
+ const ray=new Raycaster(new Vector3(side*12,h,s),new Vector3(-side,0,0),0,12)
+ return ray.intersectObjects(meshes,true)[0]?.point.x??side*portEnvelope(ray,pane)
+}
 import assert from 'node:assert/strict'
 import q from '../exterior/controls.json' with {type:'json'}
 // At the anchor cheeks the upper shell must open out continuously toward
