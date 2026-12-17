@@ -78,6 +78,8 @@ Search for **R36-001** to inspect one of the [311 inferred lower-deck outlines](
 
 The [door audit](docs/spaces/doors32.csv) tracks 1,357 assembly records, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
 
+The [reconstruction plan](docs/reconstruction-plan.md) links the deck summaries, access queue, current evidence and next checks.
+
 Choose **Viewpoints → Shipwide review** to filter [six checks](docs/sprint69.md) by stage and deck. The [progress register](docs/spaces/progress69.csv) reports atlas spaces separately from fitted rooms. [Access checks](docs/spaces/exceptions69.csv) lists unsampled markers and the next question for each.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.

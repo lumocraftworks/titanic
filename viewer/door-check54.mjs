@@ -6,7 +6,10 @@ import {doorSystem} from './doors.js'
 import {check as probe,results} from './check-mesh.mjs'
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(sys.blocks)
-const issues=[],counts={}
+import {walk,travelSpeed} from './walk.js'
+import fs from 'node:fs'
+const issues=[],counts={},returns=[]
+let turn=0,walks=0
 for(const d of sys.leaves){
  const level=d.level||({room:'C',suite:'B',officer:'T',gym:'T',lamp:'L'})[d.kind]
  if(['press','front','shell'].includes(d.kind))continue
@@ -32,6 +35,25 @@ for(const d of sys.leaves){
  check(!sys.blocks(d.x,d.s,level),'released')
  for(const dir of [-1,1]){
    const a=side(dir),b=side(-dir)
+   // Visitor has just come through. Can they continue straight to
+   // 80 cm from the leaf or turn 30 cm to either side and return?
+   const back={x:dir*d.us,y:dir*d.ux}
+   const exits=[[back.x*.44,back.y*.44],[d.ux*.3,-d.us*.3],[-d.ux*.3,d.us*.3]]
+   const options=exits.map(([x,y])=>{
+     const p={...a}
+     move(p,x,y)
+     if(Math.hypot(p.x-a.x-x,p.y-a.y-y)>.001)return false
+     move(p,-x,-y)
+     return p.level===a.level&&Math.hypot(p.x-a.x,p.y-a.y)<.001
+   })
+   if(!options[0])turn++
+   if(!options.some(Boolean))returns.push([a.level,d.family,JSON.stringify(d.label.replaceAll('"','""')),d.x.toFixed(3),d.s.toFixed(3),dir])
+   for(const pace of [1,3,6]){
+     const p={...a}
+     const trip=walk(p,1,0,Math.atan2(-back.x,-back.y),.72/travelSpeed(pace),pace)
+     assert(!trip&&p.level===b.level&&Math.hypot(p.x-b.x,p.y-b.y)<.001,JSON.stringify({p,b,pace}))
+     walks++
+   }
    const ok=clear(a.x,a.y,a.level)
    move(a,b.x-a.x,b.y-a.y)
    check(ok&&Math.hypot(b.x-a.x,b.y-a.y)<.001&&a.level===b.level,'cross')
@@ -44,3 +66,9 @@ assert.deepEqual(issues,[])
 assert.deepEqual(counts,{closed:989,target:1978,released:989,cross:1978})
 console.log('Walkable door checks',counts)
 results()
+
+const table=['level,family,name,x,station,side',...returns.map(r=>r.join(',')),''].join('\n')
+const file='docs/spaces/turns230.csv'
+console.log(walks,'walks,',turn,'short straight approaches,',returns.length,'tight returns')
+if(process.argv.includes('--record230'))fs.writeFileSync(file,table)
+else assert.equal(table,fs.readFileSync(file,'utf8'))

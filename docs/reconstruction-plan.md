@@ -1,0 +1,28 @@
+# RMS Titanic reconstruction plan
+
+The unit of review is a named space, component or route. A sprint is a batch of work. Finishing the batch does not certify its rooms.
+
+## What we can count
+
+Open the [live register](https://rmstitanic.app/explore/?review) or use the [deck summary](spaces/decks230.csv) and [individual records](spaces/progress69.csv). The six [acceptance checks](sprint69.md) cover location, enclosure, access, furnishing, detail and verification. Count only explicit passes. Keep the atlas and fitted room groups separate because one can contain the other. Uninventoried closets and other subdivisions may still exist.
+
+At study 230, 959 atlas reservations and 480 fitted entries had 136 location passes, 507 enclosure passes and no final sign-offs. A working route can still lack evidence for historical access. Progress on hardware does not certify the room.
+
+## How we select work
+
+1. Reproduce visitor reports first. Record the build, viewpoint, direction and whether the required models loaded.
+2. Review the [access queue](spaces/queue230.csv) in adjoining groups. There are 41 reservations without recorded walking area, 12 without a clear sample and 14 with a separate route sample. Test against current geometry before altering an opening. Some areas should remain closed. Use the [507 unmatched marker points](spaces/exceptions69.csv) as evidence leads, never as a count of missing doors.
+3. Register adjacent spaces on the same sheet. Check each side independently. Record the plan or photograph, alignment controls, conflicting measurements and what could resolve them. Distinguish Titanic evidence, sister-ship comparisons and inference.
+4. Inspect the built geometry at both eye heights and walk back from each entrance. Verify moving leaves, adjoining barriers and both directions on stairs and ladders. Keep a separate list of operational issues and historical questions.
+5. Link the study and checks in the signed commit. Rebuild and check the existing performance limits. Verify the live revision, model responses and representative walks. Record formal decisions in [the review ledger](spaces/reviews69.csv) only when the evidence supports them.
+
+## Current work and next checks
+
+| Work | Delivered | Next decision and evidence needed |
+| --- | --- | --- |
+| [Movement](sprint229.md) | Checked machinery bases and screened collision boxes | Inspect offset approaches and obtain a height profile before relaxing another obstruction |
+| [Access](sprint230.md) | Three-speed route replays, door approaches and automatic transition checks | Trace D007 from a confirmed landing, compare adjacent D Deck reservations against the plan and inspect the 11 tight returns individually |
+| [Cabins](sprint231.md) | Registered two bath layouts and fitted joinery | Fit C092, C094, C095, C134, C136 and C137 together and test bath access without moving a conflict into the next cabin |
+| [Staircases](sprint232.md) | Compared forward widths and inspected both sets of railings | Find a dimensioned section identifying the ends of the 16 ft line at A033 before changing the span |
+
+Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the register and its summaries. Regenerate with `python3 plan/review230.py --write` after reviewing register changes. Prioritize the next group by visitor impact, continuous route coverage and availability of evidence. Carry unresolved measurements forward explicitly.

@@ -129,7 +129,9 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
    }
  }
 }
+import {replay,report} from './audit230.mjs'
 function trace(path,level){
+ replay(path,level)
  const line=[]
  if(process.argv.includes('--map')||process.argv.includes('--survey'))traces.push(line)
  const pos={x:path[0][0],y:-path[0][1],level}
@@ -536,3 +538,5 @@ if(process.argv.includes('--survey')){
  writeFileSync('output/stations18.json',JSON.stringify([...stations.values()]))
  console.log(traces.length,'directed routes',stations.size,'camera stations')
 }
+
+report()
