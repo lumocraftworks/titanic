@@ -140,14 +140,14 @@ def build(q,nav,batches):
     path.extend([[OFFSETS[5],121,'ER'],[.45,121,'ER'],[.45,139.6,'ER'],
                  [OFFSETS[6],139.6,'ER'],[OFFSETS[6],142.6,'ER'],[4.08,142.6,'ER'],
                  [4.08,157.5,'ER'],[OFFSETS[7],157.5,'ER'],[OFFSETS[7],159.75,'ER'],
-                 [1.25,159.75,'ER'],[1.25,175.7,'ER']])
+                 [1.25,159.75,'ER'],[1.25,176.9,'ER']])
     paths.append(path)
     # Electrical generating room. The four steam drives and generator
     # count are documented. Beds, relative positions and panel fit are inferred.
     flat(M,END,8.8,5.7,8.35)
     # Clearance between the three shaft lines. Taper below the cargo flats.
     Nlane,Olane=[row[1] for row in nav['plantGates'][-2:]]
-    paths.append([[1.25,175.7,'ER'],[Nlane,175.7,'ER'],[Nlane,181,'ER'],
+    paths.append([[1.25,176.9,'ER'],[Nlane,176.9,'ER'],[Nlane,181,'ER'],
                   [Olane,181,'ER'],[Olane,194.65,'ER'],[1.18,194.65,'ER'],[1.18,197.3,'ER'],[1.18,199.6,'ER']])
     block(M,201,-.52,.52)
     for hand in (-1,1):
@@ -170,7 +170,7 @@ def build(q,nav,batches):
     panel(200.25,200.32,-1.61,1.61,0,2.72)
     # Longitudinal generating sets clear the wing and centre shafts.
     for hand in (-1,1):
-        for s in (163.12,170.24):
+        for s in (167.34,173.71):
             x=hand*3.33
             block(s-2.65,s+2.65,*sorted((hand*1.91,hand*4.75)))
             d=Parts(batches,'Dynamo',zone(s),(x,s,z),(0,hand))
@@ -183,12 +183,5 @@ def build(q,nav,batches):
                 u=j*tau/16
                 d.rod('buff',(-2.23*hand,.71*cos(u),1.36+.71*sin(u)),
                       (-2.12*hand,.71*cos(u),1.36+.71*sin(u)),.046,True,8)
-        if hand>0:paths.append([[1.25,166.65,'ER'],[4.32,166.65,'ER']])
-        d=part('Switchboard',hand*3.82,176.81)
-        block(176.47,177.2,*sorted((hand*2.89,hand*4.75)))
-        for i in [-.5,.5]:
-            d.box('port',i*.93,0,0,.9,.52,2.46,True)
-            for u in (-.2,.2):
-                d.rod('chalk',(i*.93+u,.26,1.78),(i*.93+u,.31,1.78),.149,True,20)
-                d.rod('iron',(i*.93+u,.31,1.78),(i*.93+u+.05,.31,1.88),.011,True)
-                for h in (.75,1.21):d.box('buff',i*.93+u,.31,h,.1,.14,.18,True)
+    from services64 import gallery
+    gallery(q,nav,batches)

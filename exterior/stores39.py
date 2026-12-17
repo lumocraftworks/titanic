@@ -14,8 +14,10 @@ def shelf(w,a,b,u):
         d.box('iron',-w.hand*.21,0,z+.04,.018,b-a,.052,True)
 
 def turbine(ctx,hand):
+    from services64 import cold_rooms
     from lower36 import Wing
     w=Wing(ctx,'i',hand,2.18)
+    cold_rooms(w)
     a,m=145.8,158.422
     lane=11.09
     mid=sum(w.q.provisions37[2:4])/2
@@ -91,6 +93,8 @@ def engineers(ctx,hand):
         for a in (127,131.6,136.2):
             d=Parts(w.batches,'WorkshopBench',zone(a),(12.94,a+1.6,w.deck(12.94,a+1.6,w.k)))
             w.nav['obstacles'].append(['i',a,a+3.2,12.55,13.33])
+            from services64 import machine_tools
+            machine_tools(d)
             d.box('deck',0,0,.81,.77,3.2,.074)
             for y in (-1.46,0,1.46):
                 for x in (-.3,.3):d.box('iron',x,y,0,.064,.064,.81,True)
