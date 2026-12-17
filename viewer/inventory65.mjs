@@ -14,16 +14,20 @@ async function shell(){
  const data=readFileSync('dist/form/shell.glb')
  const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
  scene.updateMatrixWorld(true)
+ const pane=scene.children.find(o=>o.userData.name==='shell.B.Window.pane')
  const meshes=scene.children.filter(o=>['shell.chalk','shell.deck'].includes(o.userData.name))
- for(const mesh of meshes){
+ for(const mesh of [...meshes,pane]){
    mesh.material.side=DoubleSide
    mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
    mesh.raycast=acceleratedRaycast
  }
- return (x,h,s,dx,dy,ds,limit)=>{
+ return (x,h,s,dx,dy,ds,limit,sideLight=false)=>{
    const ray=new Raycaster(new Vector3(x,h,s),new Vector3(dx,dy,ds),0,limit)
    ray.firstHitOnly=true
-   return ray.intersectObjects(meshes)[0]?.distance
+   const d=ray.intersectObjects(meshes)[0]?.distance
+   if(d!=null||!sideLight)return d
+   const glass=ray.intersectObject(pane,false)[0]
+   if(glass&&Math.abs(Math.abs(glass.point.x)-13.471)<.001)return glass.distance
  }
 }
 
@@ -98,9 +102,22 @@ export async function inventory(atlas){
    if(!clear(dx,-ds,k))flags.push('Threshold review')
    // Cardinal rays through points away from the registered door. Open
    // connections and non-shell finishes can also explain an absent hit.
-   const miss=([X,S,u,v])=>Math.hypot(X-dx,S-ds)>.6&&
-     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38)==null
-   if([[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]].some(miss))flags.push('Wall review')
+   const bank=!lower&&room.outline?.length===8&&nav.midRooms.some(([n])=>n===name)
+   const miss=([X,S,u,v,force=false])=>(force||Math.hypot(X-dx,S-ds)>.6)&&
+     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38,bank&&Math.abs(X)>13&&u!==0)==null
+   const probes=[[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]]
+   if(bank){
+     // The entrance station applies only inboard of the recess end.
+     // Probe the outer divider, both entrance flanks and the return.
+     const hand=Math.sign(x),fore=Math.abs(ds-a)<.01
+     const bounds=room.outline.map(([S])=>S)
+     const divider=fore?Math.min(...bounds):Math.max(...bounds)
+     const dir=fore?-1:1
+     probes[fore?2:3][1]=divider
+     probes.push([hand*7.54,ds,0,dir,true],[hand*8.66,ds,0,dir,true],
+                 [hand*8.85,(ds+divider)/2,-hand,0,true])
+   }
+   if(probes.some(miss))flags.push('Wall review')
    if(hit(x,h+1.45,s,0,1,0,2.45)==null)flags.push('Ceiling review')
    if(hit(x,h+.16,s,0,-1,0,.34)==null)flags.push('Floor review')
    for(const [i,[,X,S,w,d]] of fixtures.entries()){

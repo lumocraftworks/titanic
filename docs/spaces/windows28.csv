@@ -1363,10 +1363,8 @@ A,port,123.350,-7.221,2.359,1.190,1.590,,shell.Lounge.glass,component,4,sprint20
 A,port,123.350,-7.049,2.370,1.190,1.420,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,123.350,7.221,2.359,1.190,1.590,,shell.Lounge.glass,component,4,sprint20,A frontage
 C,port,124.000,-14.000,-3.017,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
-B,port,124.000,-13.471,-0.580,0.500,0.895,,shell.B.Window.glass,B bay,4,sprint194,backed · partition or trim conflict
-B,port,124.000,-13.299,-0.579,0.500,0.895,,shell.InnerLight.glass,component,,sprint194,backed · partition or trim conflict
-B,starboard,124.000,13.299,-0.579,0.500,0.895,,shell.InnerLight.glass,component,,sprint194,backed · partition or trim conflict
-B,starboard,124.000,13.471,-0.580,0.500,0.895,,shell.B.Window.glass,B bay,4,sprint194,backed · partition or trim conflict
+B,port,124.000,-13.471,-0.580,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint198,B stepped reveal trial
+B,starboard,124.000,13.471,-0.580,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint198,B stepped reveal trial
 C,starboard,124.000,14.000,-3.017,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 T+,port,124.420,-2.030,7.856,0.434,0.014,,shell.EngineLight.glass,component,,foredeck,deck light
 T+,port,124.420,-1.030,7.856,0.434,0.014,,shell.EngineLight.glass,component,,foredeck,deck light
@@ -1464,8 +1462,7 @@ C,starboard,135.000,14.000,-2.972,0.432,0.559,0.700,shell.CabinReveal.pane,throu
 F,starboard,135.000,14.051,-11.552,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
 E,starboard,135.000,14.052,-8.742,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,port,135.900,-14.051,-11.550,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
-B,port,135.900,-13.471,-0.552,0.500,0.895,,shell.B.Window.glass,B bay,4,sprint194,backed · partition or trim conflict
-B,port,135.900,-13.299,-0.551,0.500,0.895,,shell.InnerLight.glass,component,,sprint194,backed · partition or trim conflict
+B,port,135.900,-13.471,-0.552,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint198,B stepped reveal trial
 F,starboard,135.900,14.051,-11.550,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
 D,port,135.900,-14.052,-6.300,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 D,port,135.900,-14.052,-5.580,0.374,0.374,0.440,shell.Lights.glass,surface,5,,

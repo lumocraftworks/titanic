@@ -49,7 +49,7 @@ useDoorCollision(doors.blocks)
 try{
  const route=nav.lowerPaths.find(p=>p[0][2]==='i'&&p.at(-1)[0]===-12.13&&p.at(-1)[1]>140&&p.at(-1)[1]<141)
  assert(route)
- const door=doors.leaves.find(d=>d.level==='i'&&Math.abs(d.x+11.71)<.001&&Math.abs(d.s-route[1][1])<.001)
+ const door=doors.leaves.find(d=>d.level==='i'&&Math.abs(d.x+11.26)<.001&&Math.abs(d.s-route[1][1])<.001)
  assert(door)
  for(const speed of [1,3,6]){
    const p={level:'i',x:route[0][0],y:-route[0][1]}

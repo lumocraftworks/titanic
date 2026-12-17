@@ -6,7 +6,7 @@ from math import sin,cos,tau
 def tanks(w):
     for column in (924,861,776):
         s=120.0172+(1208-column)*(141.0484-120.0172)/(1208-574)
-        x=-12.17
+        x=-11.72
         w.nav['stores166'].append(['i',x,s,.82,1.30,'Oil tank group'])
         w.nav['obstacles'].append(['i',s-.65,s+.65,x-.41,x+.41])
         d=Parts(w.batches,'OilBank166',zone(s),(x,s,w.deck(x,s,'i')))

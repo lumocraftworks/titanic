@@ -61,11 +61,12 @@ for(const hand of [-1,1]){
       Math.max(l*hand,r*hand)>13.30&&Math.min(l*hand,r*hand)<13.20):walls
    const [[gap,partition]]=limits.map(([,a,b])=>[Math.max(a-s,s-b)-w/2,(a+b)/2]).sort((a,b)=>a[0]-b[0])
    const margin=Math.round(gap*1000)
-   const blocked=margin<=60
-   assert.equal(blocked,[49.1,99.3,103,106.6,118.5,124,135.9].includes(s),id)
+   const inset=s===124||s===135.9
+   const blocked=inset?margin<0:margin<=60
+   assert.equal(blocked,[49.1,99.3,103,106.6,118.5].includes(s),id)
    const i=walls.findIndex(([,a])=>a>s)-1
    const room=blocked?'':rooms[i][0]
-   const result=!blocked?'through':margin<=0?'held - partition':'held - stool'
+   const result=inset?'through - stepped reveal':!blocked?'through':margin<=0?'held - partition':'held - stool'
    table.push([side,s.toFixed(2),room,partition.toFixed(3),margin,result].join(','))
    if(blocked)held++
    else through++
@@ -84,7 +85,7 @@ for(const hand of [-1,1]){
      continue
    }
    const [,a,b]=rooms[i]
-   const station=(a+b)/2,x=hand*11.30
+   const station=s===124?125.70:(a+b)/2,x=hand*11.30
    assert(clear(x,-station,'B'),id)
    function verify(ray){
      const hits=ray.intersectObjects(layers,false)
@@ -103,26 +104,28 @@ for(const hand of [-1,1]){
      // residual clearance at 110.30. Probe in the actual trim layer.
      const frame=part((s<128?'amidships':'after')+'.InnerLight.chalk')
      const start=new Vector3(hand*13.26,z-.016,s-dir*.37)
-     const ray=new Raycaster(start,new Vector3(0,0,dir),0,.12)
+     const ray=new Raycaster(start,new Vector3(0,0,dir),0,.17)
      const edge=ray.intersectObject(frame,false)[0]
-     assert(edge&&abs(edge.distance-.06)<.001,[id,dir,'inner stool'])
+     assert(edge&&abs(edge.distance-(inset ? .128 : .06))<.001,[id,dir,'inner stool'])
      for(const u of [-.18,-.09,0,.09,.18])for(const h of [.105,.255,.445,.65,.79])verify(cast(dir,u,h))
      // Corner posts, head and sill must span the reveal in the permanent shell.
-     for(const [u,h] of [[-.24,.44],[.24,.44],[0,.012],[0,.883]]){
+     const jamb=inset ? .207 : .24
+     for(const [u,h] of [[-jamb,.44],[jamb,.44],[0,.012],[0,.883]]){
        const hit=cast(dir,u,h).intersectObject(part('shell.B.Window.deck'),false)[0]
        assert(hit&&abs(hit.point.x-hand*(dir===1?13.291:13.479))<.001,[id,dir,u,h])
      }
      // The adjoining lining must still close against the roof and floor.
-     for(const u of [-.277,-.19,0,.19,.277])for(const h of [.03,.92,1.40,1.90,2.51]){
-       if(h===1.40&&abs(u)<.25)continue
+     const post=inset ? .236 : .277
+     for(const u of [-post,-.19,0,.19,post])for(const h of [.03,.92,1.40,1.90,2.51]){
+       if(h===1.40&&abs(u)<post)continue
        const hit=cast(dir,u,h-.96).intersectObject(part('shell.chalk'),false)[0]
        assert(hit&&abs(hit.point.x-hand*(dir===1?13.31:13.41))<.001,[id,dir,u,h])
      }
    }
  }
 }
-assert.equal(through,44)
-assert.equal(held,13)
+assert.equal(through,47)
+assert.equal(held,10)
 const leaves=nav.leaves.filter(d=>d.family==='MidLeaf'&&abs(d.w-.824)<.001&&
    !d.label.startsWith('Smoking-room '))
 assert.equal(leaves.length,102)
@@ -143,4 +146,4 @@ for(const d of leaves){
 
 console.log(leaves.length,'MidLeaf thresholds, panels, jambs and heads')
 assert.equal(readFileSync('docs/spaces/bays194.csv','utf8'),table.join('\n')+'\n')
-console.log(through,'through B lights,',held,'retained conflicts, 2,200 aperture and 88 eye rays')
+console.log(through,'through B lights,',held,'retained conflicts, 2,350 aperture and 94 eye rays')

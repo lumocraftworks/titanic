@@ -65,5 +65,6 @@ def shop_landing(w,a,b):
         w.piece(cheek,u,9.08,10.51,w.head,gap+2.15)
         X=w.x(x)
         lane=w.x(11.09)
+        lower=w.x(10.89 if w.hand<0 else 11.09)
         w.nav['lowerPaths'].append([[lane,121.05,'l'],[lane,v+.63,'l'],[X,v+.63,'l'],
-                                   [X,u-.63,'i'],[lane,u-.63,'i'],[lane,121.05,'i']])
+                                   [X,u-.63,'i'],[lower,u-.63,'i'],[lower,121.05,'i']])

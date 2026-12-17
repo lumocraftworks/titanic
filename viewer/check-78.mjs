@@ -21,7 +21,7 @@ try {
    const [room,id,,,,link,,places,extra,,,qualification]=line.split(',')
    const items=nav.fit28.filter(r=>r[0]===room)
    const twin=Number(places)===2
-   assert.deepEqual(items.map(r=>r[1]).sort(),twin?['Basin','Bed','Press','Seat','Sofa']:['Basin','Bed','Bed','Press','Seat'])
+   assert.deepEqual(items.map(r=>r[1]).sort(),twin?['Basin','Bed','Bed','Desk','Press']:['Basin','Bed','Bed','Press','Seat'])
    assert.equal(nav.pullman.includes(room),extra==='1')
    assert.equal(nav.upper29.includes(room),!twin)
    assert.equal(nav.washstands67.filter(r=>r[0]===room).length,1)

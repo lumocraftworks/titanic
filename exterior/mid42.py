@@ -12,14 +12,21 @@ CROSSES=(83.10,88.40,93.70)
 BANKS=(79.84,87.55,95.26,102.97,110.68,118.39,129)
 
 
+def lining(s,w):
+    # Study 198. Fit a stepped inner reveal within the existing mark
+    # at two tight returns. Neither the divider nor the outer sash moves.
+    return (w-.064,.024) if s in (124,135.9) else (w,.06)
+
 def side_light(s,w):
     # Study 194. Beyond x 8.85 the paired rooms meet at the middle
     # of each bank. Their shorter entrance bounds end at the recess.
     if not BANKS[0]+w/2<s<END-w/2:return False
     dividers=[(a+b)/2 for a,b in zip(BANKS,BANKS[1:])]
     walls=[*BANKS,*dividers,START+PITCH,START+2*PITCH,END]
-    # Allow half the 100 mm partition and the 60 mm stool extension.
-    return min(abs(s-t) for t in walls)>w/2+.05+.06
+    # Never allow the outside pane to straddle a transverse wall.
+    clear=min(abs(s-t) for t in walls)-.05
+    span,overhang=lining(s,w)
+    return clear>=w/2-.00001 and clear>span/2+overhang
 
 def build(q,nav,box,batches,deck):
     from joinery import door
@@ -86,6 +93,7 @@ def build(q,nav,box,batches,deck):
             nav['obstacles'].append(['B',lo,hi,*edges(13.36-.05,13.36+.05)])
             for s,w in sorted(q.bSide[side]):
                 if not lo<s<hi or not side_light(s,w):continue
+                w,_=lining(s,w)
                 assert lo<s-w/2<s+w/2<hi
                 panel(lo,s-w/2)
                 panel(s-w/2,s+w/2,top=.96)

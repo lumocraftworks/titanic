@@ -133,11 +133,12 @@ try{
  for(const hand of [-1,1]){
    const connection=nav.lowerPaths.find(p=>p[0][2]==='l'&&p.at(-1)[2]==='i'&&p[0][0]*hand===11.09)
    assert(connection)
-   const entries=nav.lowerPaths.filter(p=>p[0][2]==='i'&&p[0][0]*hand===11.09&&p.at(-1)[0]*hand>12)
+   const lane=hand<0?10.89:11.09,side=hand<0?11.26:11.71
+   const entries=nav.lowerPaths.filter(p=>p[0][2]==='i'&&p[0][0]*hand===lane&&p.at(-1)[0]*hand>12)
    assert.equal(entries.length,2)
    assert(!clear(hand*11.09,-141.0484,'i')&&!clear(hand*9.78,-136,'i'))
    for(const path of entries){
-     const gate=sys.leaves.find(d=>d.level==='i'&&Math.abs(d.x-hand*11.71)<.001&&Math.abs(d.s-path[1][1])<.001)
+     const gate=sys.leaves.find(d=>d.level==='i'&&Math.abs(d.x-hand*side)<.001&&Math.abs(d.s-path[1][1])<.001)
      assert(gate)
      const inner=sys.leaves.find(d=>d.via192===gate.label&&d.s>path.at(-1)[1])
      // From the stair foot turn forward in the alley. Keep the inward leaf
@@ -148,7 +149,7 @@ try{
        const eye=()=>({x:p.x,y:floor(p.x,p.y,p.level)+1.58,z:-p.y})
        for(const [x,s,k] of [...route.slice(1),...route.slice(0,-1).reverse()]){
          const cross=(x-gate.x)*(p.x-gate.x)<0
-         if(cross&&x*hand>11.71){
+         if(cross&&x*hand>side){
            assert(!clear(gate.x,-gate.s,'i'))
            assert(sys.target(eye(),{x:hand,z:0},'i')===gate)
            assert(sys.set(gate,true,eye()))
@@ -170,7 +171,7 @@ try{
            sys.advance(1)
            assert(!clear(inner.x,-inner.s,'i'))
          }
-         if(cross&&x*hand<11.71){
+         if(cross&&x*hand<side){
            assert(sys.set(gate,false,eye()))
            sys.advance(1)
            assert(!clear(gate.x,-gate.s,'i'))

@@ -720,10 +720,10 @@ X400,threshold,C-78,model · court plan · fit inferred,0.84,C022 C078,1,C,104.1
 X401,threshold,C-80,model · court plan · fit inferred,0.84,C022 C079,1,C,107.4,-8.33,
 X402,threshold,C-8,model · 14b · inferred,0.86,C086 C090,1,C,18.45,-10.8375,
 X403,threshold,C-6,model · 14b · inferred,0.86,C086 C089,1,C,18.45,-7.675,
-X404,threshold,C-4,model · 14b · inferred,0.86,C086 C088,1,C,18.45,-4.5125,
+X404,threshold,C-4,model · 14b · inferred,0.86,C086 C088,1,C,18.45,-4.975,
 X405,threshold,C-2,model · 14b · inferred,0.86,C086 C087,1,C,18.45,-1.35,
 X406,threshold,C-1,model · 14b · inferred,0.86,C086 C129,1,C,18.45,1.35,
-X407,threshold,C-3,model · 14b · inferred,0.86,C086 C130,1,C,18.45,4.5125,
+X407,threshold,C-3,model · 14b · inferred,0.86,C086 C130,1,C,18.45,4.975,
 X408,threshold,C-5,model · 14b · inferred,0.86,C086 C131,1,C,18.45,7.675,
 X409,threshold,C-7,model · 14b · inferred,0.86,C086 C132,1,C,18.45,10.8375,
 X410,threshold,Port forward alley,model · 14b · inferred,0.86,C086 C091,1,C,19.53,-5.8,
@@ -1576,7 +1576,7 @@ X1254,flight,Court return,model · comparative stair · fit inferred,1.2192,G011
 X1254,flight,Court return,model · comparative stair · fit inferred,1.2192,G011 F009,2,F,10.48,-5.7029,f
 X1255,flight,Provisions upper,model · comparative stair · fit inferred,1.12,F061 E041,1,F,161.81,-10.28,l
 X1255,flight,Provisions upper,model · comparative stair · fit inferred,1.12,F061 E041,2,E,159.51,-10.28,E
-X1256,door,Oil and paint stores,model · G plate · opening inferred,0.825,G038 G039,1,G,126.59,-11.71,i
+X1256,door,Oil and paint stores,model · G plate · opening inferred,0.825,G038 G039,1,G,126.59,-11.26,i
 X1257,door,Port provisions return at M,model · G plate · opening inferred,0.885,G043 G046,1,G,158.422,-11.09,i
 X1258,door,Flour store,model · G plate · opening inferred,0.825,G042 G043,1,G,154.801,-11.71,i
 X1259,door,Engineer store,model · comparative G store division · fit inferred,0.825,G041,1,G,125.79,12.86,i
@@ -1885,3 +1885,4 @@ X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,2,F,213.48
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,1,Hold,163.83,2.91,ER
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,2,Orlop,161.05,2.91,EP
 X1542,door,Brine return tank room,model · comparative G plate · internal door fit inferred,0.825,G038,1,G,140.02,-12.47,i
+X1543,door,Paint store,model · comparative G plate · internal door fit inferred,0.675,G038,1,G,129.84,-13.25,i

@@ -49,11 +49,12 @@ def build(q,nav,batches):
         d.rod('port',(.34,0,-.06),(.34,0,.14),.098,True,14)
         d.rod('buff',(.34,0,.64),(.34,0,.74),.109,True,14)
 
+    from wings201 import FEED,HOT,X as pump_x
     for hand in (-1,1):
-        for s in [127.27,128.25,131,131.98]:
-            direct('MainFeed',hand*1.84,s,14,28,19)
-        for s in [135.16,136.17]:
-            direct('Hotwell',hand*1.84,s,14,24,14)
+        for s in FEED:
+            direct('MainFeed',hand*pump_x,s,14,28,19)
+        for s in HOT:
+            direct('Hotwell',hand*pump_x,s,14,24,14)
         from filters160 import filter_set
         for u in [3.47,4.51]:
             filter_set(item('FeedFilter',hand*u,K+.69,.94,.94))

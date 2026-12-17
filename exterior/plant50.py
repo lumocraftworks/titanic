@@ -33,8 +33,8 @@ def build(q,nav,batches):
             d.rod('iron',(x+j*r*.84,y,.6),(x+j*r*.84,y,.79+stroke),.023,True)
         d.rod('buff',(x,y,.6),(x,y,.8+stroke),.045,True,12)
         cylinder(d,x,y,.79+stroke,.154,.17+stroke)
-    # Starboard forward wing, beside the auxiliary condenser.
-    d=unit('AuxCondenser',7.42,121.58,3.08,2.26,surface_ft2=3600)
+    # Starboard wing abaft the hotwell pumps, beside the auxiliary condenser.
+    d=unit('AuxCondenser',11.72,131.98,3.08,2.26,surface_ft2=3600)
     d.box('iron',0,0,0,3.05,2.16,.16,True)
     profile=[(.24,.23),(.65,.52),(1.5,.89),(2.16,1.02),(2.82,.86),(3.2,.43),(3.25,.08)]
     contour=profile+[(h,-r) for h,r in reversed(profile)]
@@ -46,10 +46,10 @@ def build(q,nav,batches):
     for h in [1.33,2.49]:cover(d,-1.36,0,h,.48,-1)
     from condense193 import inlet
     inlet(d)
-    d=unit('AuxAir',5.17,122.38,1.19,1.12,bore=17,stroke=15,steam=10)
+    d=unit('AuxAir',9.47,132.78,1.19,1.12,bore=17,stroke=15,steam=10)
     from air148 import twin
     twin(d,regs[-1][-1])
-    d=unit('AuxCirculator',5.445,120.91,.86,1.27,inlet=12,steam=8,stroke=9)
+    d=unit('AuxCirculator',9.745,131.31,.86,1.27,inlet=12,steam=8,stroke=9)
     from circulator152 import drive as circulating_drive
     circulating_drive(d,regs[-1][-1])
     # The two heating stages are high enough to clear the existing K route.

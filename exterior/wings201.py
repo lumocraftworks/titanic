@@ -1,0 +1,53 @@
+"""Wing registration to the comparative plan in The Shipbuilder, plate VIII."""
+from fittings import Parts
+
+X=12.10
+FEED=(120.85,122.48,124.30,125.93)
+HOT=(127.22,128.87)
+# Preserve paired control fit and port/starboard spacing, within scan resolution.
+PAIRS=(FEED[:2],FEED[2:],HOT)
+ENDS={-1:130.10,1:134.25}
+TOP=7.29
+
+def install(q,nav,batches):
+    K=q.plant['limits'][0]
+    z=q.levels['ER']
+    lo=q.keel+q.plant['tank']-z
+    t=Parts(batches,'PlantPlatforms','after',(0,0,z))
+    d=Parts(batches,'Wing201','after',(0,0,z))
+    for j in (-1,1):
+        end=ENDS[j]
+        start=123.15 if j<0 else 122.94
+        def fill(p,u,v,a,b,h,H,m='port'):
+            p.box(m,j*(u+v)/2,-(a+b)/2,h,v-u,b-a,H,True)
+        fill(t,9.46,13.42,K+.17,start,-.115,.115)
+        fill(t,8,13.42,start,end,-.115,.115)
+        fill(d,10.4,13.42,K,end,lo-.12,.12)
+        fill(d,10.185,13.42,K,end,TOP+q.keel-z,.10,'chalk')
+        fill(d,13.42,13.50,K,end,lo,TOP-q.plant['tank'],'chalk')
+        fill(d,10.185,13.50,end,end+.08,lo,TOP-q.plant['tank'],'chalk')
+        # Carry the outer plating on web frames and tank top stools.
+        for k in range(1,1+int((end-K)/1.829)):
+            s=K+k*1.8288
+            fill(d,13.25,13.42,s-.065,s+.065,0,TOP+q.keel-z)
+            fill(d,13.23,13.25,s-.139,s+.139,0,TOP+q.keel-z)
+            fill(d,8.10 if s>start else 9.46,13.40,s-.019,s+.019,-.32,.205)
+            for u in ([8.39] if s>start else [])+[10.23,12.70]:
+                for h in (lo,-.358):fill(d,u-.13,u+.13,s-.13,s+.13,h,.038)
+                d.rod('port',(j*u,-s,lo+.038),(j*u,-s,-.358),.079,True,12)
+        # Stop the trial walk before the unplated return and the frames.
+        def region(u,v,a,b):
+            nav['areas'].append(['ER',a,b,*sorted((j*u,j*v))])
+        region(9.4,13.21,K+.17,start)
+        region(8.01,13.21,start,end-.05)
+        nav['obstacles'].append(['ER',end-.05,end+.01,*sorted((j*8,j*13.42))])
+        # No transfer through K. Approach aft of the Hall compressor beds.
+        lane=10.64*j
+        cross=122.65
+        nav['plantWalks'].append([[j*2.57,cross,'ER'],[lane,cross,'ER'],[lane,120.85,'ER'],[lane,128.87,'ER']])
+        # Guard the edge of the trial flat, leaving the view aft clear.
+        for u in (8.10,9.12,10.14):
+            d.rod('iron',(j*u,-end,0),(j*u,-end,1.04),.024,True)
+        for h in (.51,1.025):
+            d.rod('buff',(j*8.10,-end,h),(j*10.185,-end,h),.025,True)
+        fill(d,8,10.185,end-.026,end+.026,0,.102)

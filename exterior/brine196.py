@@ -4,11 +4,11 @@ from fittings import Parts
 from joinery import door
 from skin import zone
 
-def fit(w,b):
+def fit(w,b,outer):
     # Compress the transverse offsets to the working bay. Keep the diagonal
     # return at the forward corner, ending before the inboard passage.
     a,c=135.61,136.34
-    outer,inner,knee=13.44,12.47,12.75
+    inner,knee=12.47,12.75
     s=140.02
     half=.43
     w.end(a,knee,outer)

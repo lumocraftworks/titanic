@@ -347,7 +347,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
             one(d,pool[1],b,pool[2],14,'H|No. 5 after coal pocket')
             one(d,pool[0],pool[1],pool[3],14,'S|Pool tank inspection clearance')
         else:one(d,a,b,5,14,'H|Starboard wing bunker '+str(n))
-    band(d,W['K'],W['L'],-14,(-11.71,'H|Engineers’ stores'),(-10.51,'S|Engineering passage'),(10.51,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))
+    band(d,W['K'],W['L'],-14,(-11.26,'H|Engineers’ stores'),(-10.51,'S|Engineering passage'),(10.51,'V|Engine-room opening'),(14,'S|Engineers’ workshop'))
     band(d,W['L'],W['M'],-14,(-11.71,'H|Flour and dry stores'),(-10.51,'R|Flour store approach'),(10.51,'V|Turbine opening'),(14,'H|Stewards’ and electrical stores'))
     for a,b,p,s in [(W['M'],163,'Ice machinery and ice','Vegetables and poultry'),(163,168,'Ice and eggs','Fish and poultry'),(168,172,'Butter and milk','Meat, fish and bacon'),(172,W['N'],'Fruit','Bacon and cheese')]:
         band(d,a,b,-14,(-4.81,'H|'+p+'|s'),(-3.09,'R|Stores alley '+str(round(a,1))),(14,'H|'+s+'|p'))

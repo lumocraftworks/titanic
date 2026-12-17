@@ -146,19 +146,21 @@ def mains(q,nav,batches):
             d.rod('iron',(x,y,h),(x+r*cos(t),y+r*sin(t),h),.01,True,6)
     d=Parts(batches,'FeedChest64','amidships',(0,0,z))
     for hand in [-1,1]:
-        x=hand*1.84+.34
+        from wings201 import FEED,X
+        x=hand*(X+.34)
         for i in (-1,1):
-            u=x+i*.24
-            h=.43+i*.26
-            d.rod('iron',(u,-126.57,h),(u,-132.38,h),.072,True,14)
-            for s in [126.61,129.71,132.31]:
+            u=x+hand*i*.24
+            h=.46+i*.23
+            d.rod('iron',(u,-FEED[0]+.39,h),(u,-FEED[-1]-.39,h),.072,True,14)
+            for s in [FEED[0]-.32,(FEED[1]+FEED[2])/2,FEED[-1]+.32]:
                 d.rod('port',(u,-s-.04,h),(u,-s+.04,h),.099,True,14)
-        for s in [127.27,128.25,131,131.98]:
+        for s in FEED:
             for i in (-1,1):
-                h=.43+i*.26
-                d.rod('iron',(x,-s,h),(x+i*.24,-s,h),.058,True)
-            d.box('port',x+.16,-s,.67,.31,.21,.19,True)
-            wheel(d,x+.16,-s,.96,.12)
+                h=.46+i*.23
+                d.rod('iron',(x,-s,h),(x+hand*i*.24,-s,h),.058,True)
+            d.box('port',x+hand*.16,-s,.67,.31,.21,.19,True)
+            wheel(d,x+hand*.16,-s,.96,.12)
+        nav['obstacles'].append(['ER',FEED[0]-.41,FEED[-1]+.41,*sorted((hand*X,hand*(X+.68)))])
     # Extend the evaporator suction line to all four sections. Blanked
     # discharge risers remain clear of the first engine crank.
     b=Parts(batches,'BrineHeader64',zone(K),(0,K,z))

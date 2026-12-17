@@ -126,6 +126,19 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        if name in ('C-1','C-2','C-3','C-4','C-5','C-6'):
+            # Study 199. Fig 106 puts the D.T. ahead of the bed at the
+            # after end and paired W marks behind its forward companion.
+            hand=1 if l>=0 else -1
+            aft=hand*(-1 if name in ('C-3','C-4') else 1)
+            def near(side,gap):return r-gap if side>0 else l+gap
+            # No. 1 takes the optional folded No. 2 and stays outboard.
+            for side in (hand,-hand):
+                fixed('Bed',near(side,.52),b-1.085 if side==aft else a+1.085,.84,1.97,-side,0)
+            fixed('Desk',near(aft,.545),a+.335,.89,.47,-1,1)
+            fixed('Basin',(l+r)/2,a+.34,.73,.48,-1,1)
+            fixed('Press',near(-aft,.465),b-.355,.73,.51,1,1)
+            return
         # Study 195. Compare Fig 92 by the forward bath bank. The first
         # emitted bed carries the optional No. 2 above the outboard No. 1.
         if name in ('C-111','C-118'):
@@ -404,7 +417,7 @@ def loose(nav,batches,deck,inventory,level):
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
                     foot=0
-                    if name in ('C-111','C-118','C-113','C-120'):
+                    if name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-111','C-118','C-113','C-120'):
                         assert not axis and bed
                         foot=deck(x+sign*v,s+sign*u,'C')-deck(x,s,'C')-.002
                     rod('deck',u,v,foot,H-foot,.032)
@@ -433,7 +446,7 @@ def loose(nav,batches,deck,inventory,level):
                 for z in [.098,.858]:panel.box('deck',0,.032,z,L-.129,.023,.672,True)
                 a=j*.055-u
                 panel.rod('buff',(a,.048,.758),(a,.048,.863),.015,True)
-        elif style=='Desk' and name in ('C-111','C-118'):
+        elif style=='Desk' and name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-111','C-118'):
             from desk195 import dresser
             dresser(part,deck,x,s)
         elif style in ['Desk','Basin','Seat']:

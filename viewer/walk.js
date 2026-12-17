@@ -184,13 +184,13 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ...nav.boilerBanks.map(([n,a])=>['BOILER'+n,'Boiler room '+n+' · firing floor',0,a+(n===6?3:1.06),2.82,.08,'ER']),
  ['COAL','Transverse bunker doors · No. 6',0,q.crew37.end+q.crew37.bunker/2,1.57,-.24,'Pipe'],
  ...nav.ladders51.map(([n,x,s,t])=>['LADDER'+n+(x<0?'P':'S'),'No. '+n+' · '+(x<0?'port':'starboard')+' bunker ladder (inferred)',x,s,t>s?0:Math.PI,.61,'ER']),
- ['AUXCOND','Auxiliary condenser and pumps',3.54,122.14,1.27,-.12,'ER'],
+ ['AUXCOND','Auxiliary condenser and pumps',8.36,132.54,1.27,-.12,'ER'],
  ['EVAP','Distilling plant · evaporators',3.12,157.65,1.43,.34,'ER'],
  ['COOLERS','Turbine room · oil coolers',-3.18,157.64,-1.44,.29,'ER'],
  ['HEATERS','Feed heaters at K',.35,125.1,-.57,.85,'ER'],
  ['CIRCULATOR','Turbine room · circulating pump and drive',4.06,143.14,2.27,.32,'ER'],
  ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,.53,'ER'],
- ['FEEDPUMP','Reciprocating room · main feed pumps',-.33,126.42,2.28,-.19,'ER'],
+ ['FEEDPUMP','Reciprocating room · main feed pumps',10.50,120.49,2.28,-.19,'ER'],
  ['ASH','No. 5 · ash ejector',-4.3,54.13,-2.42,-.22,'ER'],
  ...nav.services52.map(([label,x,t],i)=>[['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79'][i],label+' · inferred',x,t,0,-.25,'E']),
  ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
@@ -321,19 +321,30 @@ export function forwardOutline([name,a,b,l,r]){
    const [,start,end,x,y]=closet
    const inside=Math.max(Math.abs(x),Math.abs(y))*side
    const outer=side<0?l:r,inner=side<0?r:l
-   return start===a?[[a,inside],[a,outer],[b,outer],[b,inner],[end,inner],[end,inside]]:
-     [[a,inner],[a,outer],[b,outer],[b,inside],[start,inside],[start,inner]]
+   // Study 198. Continue the outboard part of each bedroom to the
+   // physical divider behind its shared entrance. Exclude the recess.
+   const entry=start===a?b:a
+   const wall=nav.obstacles.find(([k,u,v,L,R])=>k==='B'&&Math.abs((u+v)/2-entry)<.60&&
+     Math.min(L*side,R*side)<=Math.abs(inside)+.01&&Math.max(L*side,R*side)>=Math.abs(outer)-.01)
+   if(!wall)throw Error('Missing outboard partition at '+name)
+   const mid=(wall[1]+wall[2])/2
+   return start===a?
+     [[a,inside],[a,outer],[mid,outer],[mid,inside],[b,inside],[b,inner],[end,inner],[end,inside]]:
+     [[a,inner],[a,inside],[mid,inside],[mid,outer],[b,outer],[b,inside],[start,inside],[start,inner]]
  }
  const pts=['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
  return pts?pts.map(([s,x])=>[s,x*side]):[[a,l],[a,r],[b,r],[b,l]]
 }
 const accommodationB=[...nav.forwardCabins,...nav.midRooms]
-const outlines=accommodationB.map(forwardOutline)
+const outlines=accommodationB.map(room=>{
+ const pts=forwardOutline(room),stations=pts.map(([s])=>s)
+ return [Math.min(...stations),Math.max(...stations),pts]
+})
 export function forwardRoom(x,s){
- return accommodationB.find(([,a,b],i)=>{
+ return accommodationB.find((room,i)=>{
+   const [a,b,pts]=outlines[i]
    if(s<=a||s>=b)return false
    let inside=false
-   const pts=outlines[i]
    // Orthogonal outlines only. Count crossings of the ray toward starboard.
    for(let j=0;j<pts.length;j++){
      const [u,v]=pts[j], [w]=pts[(j+1)%pts.length]
@@ -402,7 +413,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['MESS147','E Deck · Former mess trial',-10.72,143.395,-2.23,-.44,'E'],
  ['LINING150','E Deck · Alternate cabin lining',11.47,35.02,-1.37,-.04,'E'],
  ['MESS151','E Deck · Engineers’ tables',-10.72,132.49,-2.23,-.44,'E'],
- ['AUX152','Auxiliary circulating pump · Drive',4.26,121.83,.97,-.43,'ER'],
+ ['AUX152','Auxiliary circulating pump · Drive',8.55,132.23,.97,-.43,'ER'],
  ['PORT154','E Deck · Working passage by crew quarters',-5.78,86.60,-.29,-.18,'E'],
  ['WAITERS155','E Deck · Waiters’ quarters',-8.36,77.81,-Math.PI/2,-.33,'E'],
  ['REG156','Evaporators · Feed regulator',4.15,155.85,2.42,.72,'ER'],
@@ -414,7 +425,11 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['CENTRE169','E Deck · Centreline return',-1.38,210.1,2.32,-.14,'N'],
  ['COURT175','G Deck · Court side passage',-5.98,14.235,-Math.PI/2,-.13,'g'],
  ['HATCH176','G Deck · No. 2 hatch sleeping bay',5.32,2.89,Math.PI/2,-.32,'g'],
- ['PAIR177','Main feed pumps · Paired controls',-.42,127.76,1.571,-.12,'ER'],
+ ['PAIR177','Main feed pumps · Paired controls',9.84,121.665,1.571,-.12,'ER'],
+ ['REVEAL198','B Deck · B-90 stepped reveal',-11.30,125.70,-.91,-.09,'B'],
+ ['FORE199','C Deck · C-1 paired berths',1.54,17.48,.15,-.39,'C'],
+ ['PAINT200','G Deck · Paint store entrance',-13.25,128.35,Math.PI,-.24,'i'],
+ ['WING201','Engine room · Port feed pumps',-10.30,123.60,-.97,-.17,'ER'],
  ['BAY194','B Deck · B-58 windows',-11.30,81.10,-Math.PI/2,-.11,'B'],
  ['DESK195','C Deck · C-111 dressing table',1.53,90.18,0,-.32,'C'],
  ['BRINE196','G Deck · Brine room door',-12.13,138.24,-2.96,-.22,'i'],
@@ -422,7 +437,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['BAY190','B Deck · B-22 side windows',-11.30,31.30,-Math.PI/2,-.09,'B'],
  ['PAIR191','C Deck · C-113 lower berths',1.49,95.28,0,-.47,'C'],
  ['STORE192','G Deck · Oil bay to engineers’ stores',-12.87,127.97,0,-.29,'i'],
- ['NECK193','Engine room · Auxiliary condenser inlet',3.54,122.14,1.35,.44,'ER'],
+ ['NECK193','Engine room · Auxiliary condenser inlet',8.36,132.54,1.35,.44,'ER'],
  ['LIFT186','B Deck · Forward cabin deckhead',-1.09,45.52,-.32,-.074,'B'],
  ['CENTRE187','C Deck · Centreline heater pair',1.25,94.575,-1.57,-.90,'C'],
  ['BENCH188','G Deck · Workshop bench',12.13,130.57,2.80,-.77,'i'],
@@ -430,7 +445,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LIGHT182','B Deck · Forward cabin lights',-1.50,20.73,-.17,-.04,'B'],
  ['HEAT183','C Deck · Electric cabin heater',-11.78,56.34,-1.64,-.92,'C'],
  ['TIER184','E Deck · Forward of turbine store',5.99,142.50,-1.57,-.29,'E'],
- ['HOT185','Engine room · Hotwell pump trial',-.28,135.665,Math.PI/2,-.16,'ER'],
+ ['HOT185','Engine room · Hotwell pump trial',-10.15,128.045,-Math.PI/2,-.16,'ER'],
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['WATCH179','G Deck · Forward crew berths',-1.11,-18.80,-.08,-.30,'g'],
  ['CASING180','E Deck · Turbine casing berths',5.99,145.46,-1.57,-.29,'E'],
@@ -448,7 +463,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['SEAL161','Shaft tunnel · Port side of N',-1.4,179.2,.68,-.30,'ER'],
  ['STORES157','G Deck · Facing store doors',-3.95,171.80,2.88,-.16,'i'],
  ['FRUIT153','G Deck · Fruit store entrance',-3.95,172.30,-2.48,-.20,'i'],
- ['AIR148','Auxiliary air pump · Twin barrels',4.03,121.83,2.02,-.44,'ER'],
+ ['AIR148','Auxiliary air pump · Twin barrels',8.54,132.23,2.02,-.44,'ER'],
  ['STAFF149','E Deck · Kitchen staff entrance',-5.78,39.85,-.84,-.31,'E'],
  ['DOOR145','E Deck · Starboard passenger door',8.31,134.49,.54,-.29,'E'],
  ['BERTH138','E Deck · Second-class trial bay',9.15,150.52,Math.PI/2,-.18,'E'],
@@ -472,7 +487,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['CABIN98','C-76 · Twin beds and dressing table',-9.5,100.125,-1.35,-.28,'C'],
  ['CHAIN99','Forecastle · Cable compressors',0,-26,.54,-.44,'W'],
  ['BRAKE99','Forecastle · Remote brakes',0,-19.5,2.73,-.39,'W'],
- ['FEED100','Engine room · Feed pump controls',.45,126.67,2.1,-.26,'ER'],
+ ['FEED100','Engine room · Feed pump controls',10.34,124.33,2.1,-.26,'ER'],
  ['CHEST100','Turbine room · Condenser flanges',4.05,149.97,Math.PI/2,.91,'ER'],
  ['WALL101','B Deck · Forward Grand boarding wall',-3.97,58.98,-Math.PI/2,-.09,'B'],
  ['CABIN94','C-90 · Berth and washstand',-10.95,127.7,-1.5,-.34,'C'],
@@ -576,6 +591,10 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='i'&&nav.paint200){
+   const {box:[a,b,l,r],label}=nav.paint200
+   if(s>a&&s<b&&x>l&&x<r)return label+' · comparative enclosure, fittings inferred'
+ }
  if(level==='i'&&nav.brine196){
    const {box:[a,b,l,r],corner:[tip,c],label}=nav.brine196
    const side=s<c?tip+(r-tip)*(s-a)/(c-a):r
@@ -619,6 +638,10 @@ export function zone(x,y,level='W'){
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
+ }
+ if(level==='ER'&&s>=q.plant.limits[0]&&ax>8&&s<(x<0?130.10:134.25)){
+   if(x>0&&s>129.7)return 'Starboard wing · Auxiliary condenser'
+   if(ax>9.6||s>123.15)return (x<0?'Port':'Starboard')+' wing · '+(s>126.6?'Hotwell pumps':'Main feed pumps')
  }
  if(level==='ER'&&s>nav.plantGates[8][2]&&x<0)return 'Port shaft tunnel · isolated inspection'
  if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · inspection limit':'Shaft tunnel · N to O'
@@ -1022,7 +1045,14 @@ export function guidance(pos){
  if(label.includes('Engine inspection landing'))return 'Look down over the rail · return outboard to Scotland Road'
  if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
  if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
- if(pos.level==='i'&&s<141)return a>11.71?'Return inboard through the forward door':'At the inboard opening near 129 m turn aft to climb to F'
+ if(pos.level==='i'&&s<141){
+   if(label.includes('Brine return tank room'))return 'Go aft · turn inboard through the door to the oil tanks'
+   if(label.includes('Paint store'))return 'Use the forward door · turn inboard to return to the oil tanks'
+   if(label.includes('Engineer store'))return pos.x<0?'Use the aft door into the oil bay':'Use the aft door into the workshop'
+   if(label.includes('Oil and paint stores')&&s>135)return 'Forward beside the brine room · pass outboard of the oil tanks'
+   if(label.includes('Oil and paint stores')&&s>127&&s<129.84)return 'Paint store aft by the shell · engineer store forward · inboard door to the stair passage'
+   return a>(pos.x<0?11.26:11.71)?'Return inboard through the forward door':'At the inboard opening near 129 m turn aft to climb to F'
+ }
  if(pos.level==='l'&&Math.abs(s-q.shop49[2]-.63)<1.2)return a<10.51?'Walk forward down to G Deck':'Turn inboard and face forward to descend to G'
  if(pos.level==='l'&&s<141)return pos.x<0?'Walk aft to climb to the mess on E':'Walk aft, turn outboard and climb inboard to E'
  if(pos.level==='l'&&pos.x< -8.4&&s>161.81&&s<163.07)return 'Face forward · outboard to E · inboard to G'
@@ -1061,6 +1091,11 @@ export function guidance(pos){
  if(pos.level==='ER'){
    const [K,L,M]=q.plant.limits
    if(s<K)return 'Side doors in the transverse passages lead to bunkers · ladders beside the firing floors'
+   if(s<(pos.x<0?130.10:134.25)&&a>8){
+     if(s>123.10)return 'Walk forward along the pumps · turn inboard before the forward bulkhead'
+     if(s<122.4)return 'Walk aft to the cross passage · turn inboard toward the engines'
+     return 'Go inboard to the central aisle · the wing platform layout is inferred'
+   }
    if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
    if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
    if(s>nav.plantGates[8][2]&&pos.x<0)return 'Port access unresolved · select Shaft tunnel N to O for the starboard route'

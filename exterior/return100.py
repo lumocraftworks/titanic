@@ -9,7 +9,7 @@ def valves(q,nav,batches):
     low=q.levels['ER']
     for name,x,s,*_ in nav['aux49']:
         if name not in ('MainFeed','Hotwell'):continue
-        # The main feed branches in study 64 face positive X on both
+        # The main feed branches in study 201 face outboard on both
         # sides. Mount the service cover on the aisle side of the barrel.
         inward=-1 if x>0 else 1
         d=Parts(batches,'Chest100',zone(s),(x,s,low))
@@ -36,30 +36,29 @@ def valves(q,nav,batches):
                        (inward*.287,-.209,h-.216),(inward*.287,-.209,h+.278)],.034,True)
         d.rod('port',(inward*.287,-.209,h+.25),(inward*.287,-.209,h+.295),.061,True,12)
 
-    # The earlier port-side discharge main projects inboard beyond the
-    # nominal pump bases. Protect the pipe and the four wheel rims.
-    nav['obstacles'].append(['ER',126.57,132.38,-1.43,-1.14])
+    from wings201 import X as offset,PAIRS,HOT
     for hand in (-1,1):
-        for a,b in [(127.27,128.25),(131,131.98),(135.16,136.17)]:
-            x=hand*1.84
+        for a,b in PAIRS:
+            x=hand*offset
+            # Paired front plates and valves occupy the space between beds.
+            nav['obstacles'].append(['ER',a-.41,b+.41,x-.41,x+.41])
             d=Parts(batches,'SteamPair100',zone(a),(x,a,low))
-            if a<135:
+            if a!=HOT[0]:
                 from feed177 import pair
                 pair(d,-hand,b-a)
-            H=2.14 if a>135 else 2.27
+            H=2.14 if a==HOT[0] else 2.27
             X=-hand*.287
             d.rod('iron',(X,-.209,H),(X,a-b-.209,H),.047,True,12)
             for y in [-.341,a-b-.077]:
                 d.rod('port',(X,y-.027,H),(X,y+.027,H),.071,True,12)
-            if a>135:
+            if a==HOT[0]:
                 u=hand*.319
                 for h in [.295,.69]:
                     # Hotwell suction and delivery, local to the paired pumps.
                     d.rod('iron',(u,0,h),(u,a-b,h),.054,True,12)
                     for y in [-.16,a-b+.16]:
                         d.rod('port',(u,y-.026,h),(u,y+.026,h),.074,True,12)
-            nav['plantWalks'].append([[.45,a,'ER'],[hand*.86,a,'ER'],
-                                      [hand*.86,b,'ER'],[.45,b,'ER']])
+            nav['plantWalks'].append([[hand*10.64,a,'ER'],[hand*10.64,b,'ER']])
 
 
 def exhaust(q,batches,hand):

@@ -8,7 +8,7 @@ Boat,BERTH59,8.9,58.4,T,4.7,190.2,n,563,T 47 A 90 B 89 C 88 d j 78 p 77 k 80 q 7
 WALL101,BGRAND,-4,59,B,-3.7,46.1,B,36,B,survey
 WALL101,BPORT,-4,59,B,-4,62.7,B,20,B,survey
 WALL101,BSTBD,-4,59,B,4,130.6,B,370,B,survey
-CPORT,C-41,-7.7,58.7,C,-0.6,20,C,120,C,survey
+CPORT,C-41,-7.7,58.7,C,-0.6,20,C,119,C,survey
 CPORT,C-76,-7.7,58.7,C,-10.7,100.3,C,155,C,survey
 CPORT,CSTBD,-7.7,58.7,C,7.7,133.8,C,310,C,survey
 Scotland,Wash,-5.8,17,E,-5.8,145.4,E,689,E,survey
@@ -20,7 +20,7 @@ Port,Bow,-11.9,35.9,A,-0.6,-30.6,W,268,A 34 B 32 W,survey
 Port,Stern,-11.9,35.9,A,1.2,211,P,410,A 67 7 66 B 64 6 63 C 41 P,survey
 Starboard,Bow,11.9,35.9,A,-0.6,-30.6,W,277,A 33 B 32 W,survey
 Starboard,Stern,11.9,35.9,A,1.2,211,P,406,A 68 7 66 B 64 6 63 C 41 P,survey
-BOILER1,Boat,0,112.8,ER,8.9,58.4,T,473,ER E w 87 d 88 C 89 B 90 A 47 T,network only · X310 escape unverified
+BOILER1,Boat,0,112.8,ER,8.9,58.4,T,469,ER E w 87 d 88 C 89 B 90 A 47 T,network only · X310 escape unverified
 BOILER2,Boat,0,94.6,ER,8.9,58.4,T,503,ER Pipe g f E U 110 L W 32 B 33 A 35 T,network only · X307 escape unverified
 BOILER3,Boat,0,77.2,ER,8.9,58.4,T,462,ER Pipe g f E U 110 L W 32 B 33 A 35 T,network only · X304 escape unverified
 BOILER4,Boat,0,59.8,ER,8.9,58.4,T,421,ER Pipe g f E U 110 L W 32 B 33 A 35 T,network only · X301 escape unverified
@@ -248,14 +248,14 @@ Boat,R36-219,8.9,58.4,T,-6,163.4,i,562,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,
 Boat,R36-220,8.9,58.4,T,-6,166.5,i,575,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,survey and local return
 Boat,R36-221,8.9,58.4,T,-6,170,i,591,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,survey and local return
 Boat,R36-222,8.9,58.4,T,-6,173.3,i,604,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,survey and local return
-Boat,R36-223,8.9,58.4,T,-12.4,123.1,i,459,T 47 A 90 B 89 C 88 d 87 w E 108 l 112 i,survey and local return
-Boat,R36-224,8.9,58.4,T,-12.1,140.2,i,471,T 47 A 90 B 89 C 88 d 87 w E 108 l 112 i,survey and local return
+Boat,R36-223,8.9,58.4,T,-12.4,123.1,i,449,T 47 A 90 B 89 C 88 d 87 w E 108 l 112 i,survey and local return
+Boat,R36-224,8.9,58.4,T,-12.1,140.2,i,470,T 47 A 90 B 89 C 88 d 87 w E 108 l 112 i,survey and local return
 Boat,R36-225,8.9,58.4,T,-12.5,148.4,i,571,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,survey and local return
 Boat,R36-226,8.9,58.4,T,-12.5,154.8,i,550,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,survey and local return
-Boat,R36-227,8.9,58.4,T,-12.3,121.9,l,466,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
-Boat,R36-228,8.9,58.4,T,-12.3,125.1,l,451,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
-Boat,R36-229,8.9,58.4,T,-12.3,128.2,l,436,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
-Boat,R36-230,8.9,58.4,T,-12.3,131.4,l,422,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
+Boat,R36-227,8.9,58.4,T,-12.3,121.9,l,464,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
+Boat,R36-228,8.9,58.4,T,-12.3,125.1,l,449,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
+Boat,R36-229,8.9,58.4,T,-12.3,128.2,l,434,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
+Boat,R36-230,8.9,58.4,T,-12.3,131.4,l,420,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
 Boat,R36-231,8.9,58.4,T,-12.3,134.5,l,409,T 47 A 90 B 89 C 88 d 87 w E 108 l,survey and local return
 Boat,R36-232,8.9,58.4,T,-5.6,8.6,g,359,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
 Boat,R36-233,8.9,58.4,T,-1.9,162.9,i,558,T 47 A 90 B 89 C 88 d 87 w E 106 l 107 i,survey and local return

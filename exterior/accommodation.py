@@ -29,7 +29,9 @@ def layout(p):
     cell('Forward transverse passage',18.45,19.53,-12.65,12.65,'R')
     for k in [-1,1]:
         for i in range(4):
-            side(k,15.24,18.45,i*3.1625,(i+1)*3.1625,2*i+(2 if k<0 else 1),('a',i*3.1625+1.35))
+            # Study 199. C-3/4 reverse the stagger and the entry offset.
+            offset=1.8125 if i==1 else 1.35
+            side(k,15.24,18.45,i*3.1625,(i+1)*3.1625,2*i+(2 if k<0 else 1),('a',i*3.1625+offset))
         side(k,19.53,48,5.15,6.45,'forward alley',('f',5.8),'R')
         door(48,k*5.8,'s','Forward alley to Grand',1.26)
         # The berth beside C-17 has an ambiguous numeral on the court scan.

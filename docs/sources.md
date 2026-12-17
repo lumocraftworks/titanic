@@ -369,3 +369,7 @@ See the [forward B side windows](sprint190.md) and the [C-113 and C-120 bed arra
 ## Studies 194–197
 
 The [B Deck window register](spaces/bays194.csv) records [remaining conflicts with partitions](sprint194.md). Compare [the C-111 and C-118 trial](sprint195.md) with [the 1911 plan](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/86-PlanOfSuiteRoomsOnCDeck.jpg). The [G Deck drawing](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) informs [the brine return room](sprint196.md). The [machinery inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMach.php) specifies the four [circulating pump bilge connections](sprint197.md).
+
+## Studies 198–201
+
+[Exhibit 14b](https://catalog.archives.gov/id/5722336) informs the [stepped B Deck reveals](sprint198.md) and [forward C Deck berths](sprint199.md). Compare [figure 106](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/94b-PlanOfStateroomsOnCDeck-ForwardOfGrandEntrance.jpg). The [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) shows the [paint store](sprint200.md). [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) resolves the [pump arrangement in the wings](sprint201.md).

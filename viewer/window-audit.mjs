@@ -92,7 +92,7 @@ for(const [side,k] of [['port',-1],['starboard',1]]){
  for(const [s,w] of bays){
   const [a,,b]=q.privateB
   const mid=79.84+w/2<s&&s<136.20-w/2
-  const held=mid&&[99.3,103,106.6,118.5,124,135.9].includes(s)
+  const held=mid&&[99.3,103,106.6,118.5].includes(s)
   const through=mid?!held:26.08+w/2<s&&s<53.46-w/2&&s!==49.1
   if(held)assert.equal(match('shell.InnerLight.glass',s).length,1)
   const pane=match(a<s&&s<b?'shell.Utley.glass':through?'shell.B.Window.pane':'shell.B.Window.glass',s)
@@ -124,11 +124,11 @@ for(const r of rows){
  r.probes=visible
  assert.equal(visible,4,group+' '+s)
 }
-// Studies 190 and 194. Confirm both faces of the lining are cut.
+// Studies 190, 194 and 198. Confirm both faces of the lining are cut.
 const sides=rows.filter(r=>r.group==='shell.B.Window.pane')
 assert.equal(sides.filter(r=>r.s<53.46).length,28)
-assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,44)
-assert.equal(sides.length,72)
+assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,47)
+assert.equal(sides.length,75)
 for(const r of sides){
  r.probes=0
  for(const u of [-.24,.24])for(const v of [-.2,.2]){
@@ -284,9 +284,9 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
    Math.hypot(d.s-r.s,d.x-r.x)<.25&&Math.abs(d.z+d.h*.75-r.z)<.42)
  assert.equal(faces.length,d.family==='Gallery55'?2:1,d.family+' '+d.label)
 }
-for(const [name,count] of [['InnerLight.glass',13],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
+for(const [name,count] of [['InnerLight.glass',10],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
-assert.equal(tally.component,349)
+assert.equal(tally.component,346)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){
@@ -296,7 +296,8 @@ for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=group==='shell.B.Window.pane'&&s>79.84?[null,'sprint194','B cabin through light']:
+ const ref=group==='shell.B.Window.pane'&&(near(s,124)||near(s,135.9))?[null,'sprint198','B stepped reveal trial']:
+   group==='shell.B.Window.pane'&&s>79.84?[null,'sprint194','B cabin through light']:
    79.84<s&&s<136.2&&['shell.B.Window.glass','shell.InnerLight.glass'].includes(group)?
      [null,'sprint194','backed · partition or trim conflict']:
    group==='shell.B.Window.pane'?[null,'sprint190','forward B through light']:

@@ -92,10 +92,10 @@ X400,Moving assembly,C,104.16,-8.33,C-78,C022 C078,model · court plan · fit in
 X401,Moving assembly,C,107.4,-8.33,C-80,C022 C079,model · court plan · fit inferred,721,RoomLeaf,X559,Matching families
 X402,Moving assembly,C,18.45,-10.8375,C-8,C086 C090,model · 14b · inferred,461,RoomLeaf,X409,Matching families
 X403,Moving assembly,C,18.45,-7.675,C-6,C086 C089,model · 14b · inferred,462,RoomLeaf,X408,Matching families
-X404,Moving assembly,C,18.45,-4.5125,C-4,C086 C088,model · 14b · inferred,463,RoomLeaf,X407,Matching families
+X404,Moving assembly,C,18.45,-4.975,C-4,C086 C088,model · 14b · inferred,463,RoomLeaf,X407,Matching families
 X405,Moving assembly,C,18.45,-1.35,C-2,C086 C087,model · 14b · inferred,464,RoomLeaf,X406,Matching families
 X406,Moving assembly,C,18.45,1.35,C-1,C086 C129,model · 14b · inferred,465,RoomLeaf,X405,Matching families
-X407,Moving assembly,C,18.45,4.5125,C-3,C086 C130,model · 14b · inferred,466,RoomLeaf,X404,Matching families
+X407,Moving assembly,C,18.45,4.975,C-3,C086 C130,model · 14b · inferred,466,RoomLeaf,X404,Matching families
 X408,Moving assembly,C,18.45,7.675,C-5,C086 C131,model · 14b · inferred,467,RoomLeaf,X403,Matching families
 X409,Moving assembly,C,18.45,10.8375,C-7,C086 C132,model · 14b · inferred,468,RoomLeaf,X402,Matching families
 X410,Open circulation in model,C,19.53,-5.8,Port forward alley,C086 C091,model · 14b · inferred,,,X415,Check both openings
@@ -595,11 +595,11 @@ X1247,Moving assembly,C,96.275,-11.18,Private bath,C082 C083,model · court plan
 X1248,Moving assembly,C,97.51,-11.18,Private WC,C082 C084,model · court plan · fit inferred,729,RoomLeaf,X579,Matching families
 X1250,Moving assembly,D,201.24,-1.98,After stair threshold,D057 D067,model · D plan · extent inferred,422,AfterAccess,X1252,Matching families
 X1252,Moving assembly,D,201.24,1.98,After stair threshold,D057 D069,model · D plan · extent inferred,423,AfterAccess,X1250,Matching families
-X1256,Moving assembly,G,126.59,-11.71,Oil and paint stores,G038 G039,model · G plate · opening inferred,985,LowerLeaf,X1260,Matching families
+X1256,Moving assembly,G,126.59,-11.26,Oil and paint stores,G038 G039,model · G plate · opening inferred,985,LowerLeaf,,No reflected match
 X1257,Moving assembly,G,158.422,-11.09,Port provisions return at M,G043 G046,model · G plate · opening inferred,986,LowerLeaf,X1261,Matching families
 X1258,Moving assembly,G,154.801,-11.71,Flour store,G042 G043,model · G plate · opening inferred,988,LowerLeaf,,No reflected match
 X1259,Moving assembly,G,125.79,12.86,Engineer store,G041,model · comparative G store division · fit inferred,998,LowerLeaf,X1083,Matching families
-X1260,Moving assembly,G,126.59,11.71,Workshop,G041,model · G plate · opening inferred,999,LowerLeaf,X1256,Matching families
+X1260,Moving assembly,G,126.59,11.71,Workshop,G041,model · G plate · opening inferred,999,LowerLeaf,,No reflected match
 X1261,Moving assembly,G,158.422,11.09,Starboard provisions return at M,G045 G048,model · G plate · opening inferred,1000,LowerLeaf,X1257,Matching families
 X1262,Moving assembly,G,147.66,11.71,Electrical store,G045,model · G plate · opening inferred,1001,LowerLeaf,,No reflected match
 X1263,Moving assembly,G,154.011,11.71,Stewards’ store,G045,model · G plate · opening inferred,1002,LowerLeaf,,No reflected match
@@ -824,3 +824,4 @@ X1532,Moving assembly,E,123.8,-4.4846,E Deck · Forward engine access,E012 E061,
 X1533,Moving assembly,E,170,-4.86,E Deck · After linen room,E070 E071,model · service space inferred,1260,LowerLeaf,,No reflected match
 X1534,Moving assembly,E,201.56,-6.7,E Deck · Port stern accommodation,E079 E080,model · service space inferred,1261,LowerLeaf,,No reflected match
 X1542,Moving assembly,G,140.02,-12.47,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1361,LowerLeaf,,No reflected match
+X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G plate · internal door fit inferred,1362,LowerLeaf,,No reflected match

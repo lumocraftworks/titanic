@@ -32,6 +32,8 @@ def install(q,nav,batches):
     plate(t,0,157.63,157.72,11.21,12,2.46,'chalk')
     from machinery48 import build as machinery,OFFSETS
     machinery(q,nav,batches)
+    from wings201 import ENDS,TOP,install as wing_install
+    wing_install(q,nav,batches)
     for hand in (-1,1):
         for s,offset in zip([K,L,M],OFFSETS[-3:]):
             for k in range(1,8):
@@ -59,9 +61,20 @@ def install(q,nav,batches):
             # Step the casing inboard for the two F/G ladderways.
             spans=[(a,b,frame+.09)] if turbine else [(a,fore,frame+.09),(fore,aft,8.84-floor),(aft,b,frame+.09)]
             for start,stop,height in spans:
-                plate(t,hand*10.25,start,stop,floor,.13,height,'chalk')
+                # Plate VIII shows auxiliaries outboard of the main engines.
+                line=0 if turbine else ENDS[hand]
+                if start<line:
+                    plate(t,hand*10.25,start,min(stop,line),TOP,.13,height+floor-TOP,'chalk')
+                if stop>line:
+                    plate(t,hand*10.25,max(start,line),stop,floor,.13,height,'chalk')
             for i in range(1,int((b-a)/pitch)+1):
                 u=a+i*pitch
+                if not turbine and u<ENDS[hand]:
+                    cap=8.84 if fore-.16<u<aft+.16 else floor+frame
+                    plate(t,hand*9.94,u-.082,u+.082,TOP,.63,cap-TOP)
+                    plate(t,hand*9.63,u-.16,u+.16,TOP,.095,cap-TOP)
+                    if cap>13:plate(t,hand*width*.24,u-.09,u+.09,13.28,width*.48,.28)
+                    continue
                 if not turbine and fore-.16<u<aft+.16:
                     plate(t,hand*9.94,u-.082,u+.082,floor,.63,8.84-floor)
                     continue
@@ -84,7 +97,7 @@ def install(q,nav,batches):
         end=first if hand<0 else 122.94
         for a,b,inner in [(K+.17,K+1.55,3.07),(K+1.55,end,2.66)]:
             plate(plating,hand*(inner+9.46)/2,a,b,bottom-.115,9.46-inner,.115)
-    plate(plating,-9.535,K+2.04,first,bottom-.115,.15,.115)
+
     from engineering51 import refrigeration,shafts,LINE_RADIUS
     refrigeration(q,nav,batches)
     for hand in (-1,1):
@@ -92,10 +105,12 @@ def install(q,nav,batches):
         z=q.screws['wing'][2]
         block(X,(first+last)/2,5.72,last-first)
         start=first if hand<0 else 122.94
-        block(hand*6.11,(start+L)/2,7.1,L-start)
-        if hand>0:block(7.11,(K+1.55+start)/2,5.1,start-K-1.55)
+        line=ENDS[hand]
+        block(hand*5.28,(start+line)/2,5.44,line-start)
+        block(hand*6.11,(line+L)/2,7.1,L-line)
+
         # The port flat has individual bed collisions and a service lane.
-        if hand>0:block(hand*6.52,K+.775,6.98,1.55)
+
         plate(e,X,first,last,floor,5.64,.24)
         plate(e,X,first,last,z-.42,5.55,.33)
         for j in [-1,1]:

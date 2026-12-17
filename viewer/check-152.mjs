@@ -6,7 +6,7 @@ import {clear,move,q,nav} from './walk.js'
 
 const [,x,s,w,length,z,spec]=nav.aux50.find(([name])=>name==='AuxCirculator')
 assert.deepEqual(spec,{inlet:12,steam:8,stroke:9})
-const data=readFileSync('dist/form/amidships-deck-hold.glb')
+const data=readFileSync('dist/form/after-deck-hold.glb')
 const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 scene.updateMatrixWorld(true)
 const parts=new Map()
@@ -52,12 +52,12 @@ for(const [y,u,h] of [[-.111,-crank,.6],[-.418,0,.6+crank]]){
 }
 assert(.6+.327-crank-.04>.765 && .6+.327+crank+.04<1.12)
 assert(!clear(x,-s,'ER'))
-const p={x:3.54,y:-122.14,level:'ER'}
+const p={x:8.36,y:-132.54,level:'ER'}
 for(const d of [1,-1]){
   if(d===1)move(p,0,.31)
-  move(p,.72*d,0)
+  move(p,.19*d,0)
   if(d===-1)move(p,0,-.31)
-  assert(near(p.x,d===1?4.26:3.54)&&near(p.y,d===1?-121.83:-122.14))
+  assert(near(p.x,d===1?8.55:8.36)&&near(p.y,d===1?-132.23:-132.54))
   assert(clear(p.x,p.y,p.level))
 }
 console.log('Auxiliary circulating pump, 12 in suction bend, three bearings, two 9 in strokes and condenser aisle return')

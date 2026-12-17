@@ -85,24 +85,27 @@ def engineers(ctx,hand):
     # Study 192. Re-register the two transverse store divisions at
     # column 514 relative to K (688) and L (54) on the G comparison.
     seam=round(120.0172+(688-514)*21.0312/(688-54),2)
-    w.slab(a,b,10.51,11.71)
+    # Study 200. Reallocate the port width between the casing and the
+    # surveyed hull. Retain the starboard workshop offsets and stair axes.
+    inner,outer,lane=(11.26,13.70,10.89) if hand<0 else (11.71,13.44,11.09)
+    w.slab(a,b,10.51,inner)
     from engineering37 import shop_landing
     shop_landing(w,a,b)
-    for s in [a,b]:w.end(s,10.51,11.71)
-    start=[(11.09,121.05)]
+    for s in [a,b]:w.end(s,10.51,inner)
+    start=[(lane,121.05)]
     # One shared partition. Approach the stores from the working bays
     # instead of cutting another pair of openings off the inspection alley.
     from doors29 import leaves
     u=seam
     t=126.59
     centre=12.86
-    w.slab(a,seam,11.71,13.44)
-    for x in (11.71,13.44):w.side(x,a,seam)
-    w.end(a,11.71,13.44)
-    w.end(seam,11.71,centre-.43)
-    w.end(seam,centre+.43,13.44)
-    store=start+[(11.09,t),(centre,t),(centre,seam-1.18),(12.37,seam-1.18),(12.37,123.11)]
-    name=w.room(a,seam,11.71,13.44,'Engineer store',store)
+    w.slab(a,seam,inner,outer)
+    for x in (inner,outer):w.side(x,a,seam)
+    w.end(a,inner,outer)
+    w.end(seam,inner,centre-.43)
+    w.end(seam,centre+.43,outer)
+    store=start+[(lane,t),(centre,t),(centre,seam-1.18),(12.37,seam-1.18),(12.37,123.11)]
+    name=w.room(a,seam,inner,outer,'Engineer store',store)
     # Fit the leaf into the store to clear the adjacent moving door.
     w.opening(seam,centre,False,-1,name)
     # Seat the level sill on the cambered G slab at its outboard end.
@@ -111,23 +114,25 @@ def engineers(ctx,hand):
     seat.box('iron',0,.075,-.009,.985,.18,.010,True)
     bay='Oil and paint stores' if hand<0 else 'Workshop'
     leaves[-1]['via192']='G Deck · '+bay
-    w.slab(u,b,11.71,13.44)
-    w.side(13.44,u,b)
-    w.end(b,11.71,13.44)
-    w.side(11.71,u,t-.43)
-    w.side(11.71,t+.43,b)
-    oil_path=[(13.01,t),(13.01,135.31),(12.13,135.31),(12.13,b-.49)]
+    w.slab(u,b,inner,outer)
+    w.side(outer,u,b)
+    w.end(b,inner,outer)
+    w.side(inner,u,t-.43)
+    w.side(inner,t+.43,b)
+    oil_path=[(12.45,t),(12.45,135.31),(12.13,135.31),(12.13,b-.49)]
     shop_path=[(12.13,t),(12.13,b-.49)]
-    label=w.room(u,b,11.71,13.44,bay,
-                 start+[(11.09,t)]+(oil_path if hand<0 else shop_path))
-    w.opening(t,11.71,True,1,label)
+    label=w.room(u,b,inner,outer,bay,
+                 start+[(lane,t)]+(oil_path if hand<0 else shop_path))
+    w.opening(t,inner,True,1,label)
     # Clear the landing inside the opening before returning to the rack.
     shelf(w,a+.28,seam-1.55,13.13)
     if hand<0:
         # The three paired symbols face the passage from the casing side.
         # Leave a dogleg behind them to reach the brine room end of the bay.
         from brine196 import fit as brine_room
-        brine_room(w,b)
+        brine_room(w,b,outer)
+        from paint200 import fit as paint_room
+        paint_room(w,outer)
         from oil166 import tanks
         tanks(w)
     else:
@@ -170,4 +175,4 @@ def engineers(ctx,hand):
                                (-.383,y+.1,.674),(-.35,y+.1,.674)],.011,True)
                 d.box('iron',0,y,.8,.68,1.38,.02,True)
 
-    w.path(start+[(11.09,140.14)])
+    w.path(start+[(lane,140.14)])

@@ -82,12 +82,12 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 81,SuiteLeaf,B-51 promenade,9.630,66.800,-1.645,X685,B018 B020,Complete,Clear centre line and fitted adjoining space
 82,LobbyLeaf,Boarding lobby,8.060,61.422,-1.557,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
 83,LobbyLeaf,Boarding lobby,8.060,62.298,-1.557,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
-84,PressLeaf,C-2 wardrobe,-2.623,17.761,-3.144,,,Complete,"Storage only, shelves behind paired panels"
-85,PressLeaf,C-2 wardrobe,-2.623,18.149,-3.144,,,Complete,"Storage only, shelves behind paired panels"
-86,PressLeaf,C-4 wardrobe,-5.786,17.761,-3.155,,,Complete,"Storage only, shelves behind paired panels"
-87,PressLeaf,C-4 wardrobe,-5.786,18.149,-3.155,,,Complete,"Storage only, shelves behind paired panels"
-88,PressLeaf,C-6 wardrobe,-8.948,17.761,-3.174,,,Complete,"Storage only, shelves behind paired panels"
-89,PressLeaf,C-6 wardrobe,-8.948,18.149,-3.174,,,Complete,"Storage only, shelves behind paired panels"
+84,PressLeaf,C-2 wardrobe,-0.644,17.911,-3.145,,,Complete,"Storage only, shelves behind paired panels"
+85,PressLeaf,C-2 wardrobe,-0.286,17.911,-3.145,,,Complete,"Storage only, shelves behind paired panels"
+86,PressLeaf,C-4 wardrobe,-6.039,17.911,-3.158,,,Complete,"Storage only, shelves behind paired panels"
+87,PressLeaf,C-4 wardrobe,-5.681,17.911,-3.158,,,Complete,"Storage only, shelves behind paired panels"
+88,PressLeaf,C-6 wardrobe,-6.969,17.911,-3.163,,,Complete,"Storage only, shelves behind paired panels"
+89,PressLeaf,C-6 wardrobe,-6.611,17.911,-3.163,,,Complete,"Storage only, shelves behind paired panels"
 90,PressLeaf,C-8 wardrobe,-10.875,15.779,-3.128,,,Complete,"Storage only, shelves behind paired panels"
 91,PressLeaf,C-8 wardrobe,-11.262,15.779,-3.128,,,Complete,"Storage only, shelves behind paired panels"
 92,PressLeaf,C-10 wardrobe,-8.841,22.271,-3.290,,,Complete,"Storage only, shelves behind paired panels"
@@ -126,12 +126,12 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 125,PressLeaf,Port steward wardrobe,-3.339,45.606,-3.822,,,Complete,"Storage only, shelves behind paired panels"
 126,PressLeaf,Port service wardrobe,-0.539,44.289,-3.787,,,Complete,"Storage only, shelves behind paired panels"
 127,PressLeaf,Port service wardrobe,-0.539,43.901,-3.787,,,Complete,"Storage only, shelves behind paired panels"
-128,PressLeaf,C-1 wardrobe,0.539,17.761,-3.141,,,Complete,"Storage only, shelves behind paired panels"
-129,PressLeaf,C-1 wardrobe,0.539,18.149,-3.141,,,Complete,"Storage only, shelves behind paired panels"
-130,PressLeaf,C-3 wardrobe,3.701,17.761,-3.146,,,Complete,"Storage only, shelves behind paired panels"
-131,PressLeaf,C-3 wardrobe,3.701,18.149,-3.146,,,Complete,"Storage only, shelves behind paired panels"
-132,PressLeaf,C-5 wardrobe,6.864,17.761,-3.159,,,Complete,"Storage only, shelves behind paired panels"
-133,PressLeaf,C-5 wardrobe,6.864,18.149,-3.159,,,Complete,"Storage only, shelves behind paired panels"
+128,PressLeaf,C-1 wardrobe,0.286,17.911,-3.145,,,Complete,"Storage only, shelves behind paired panels"
+129,PressLeaf,C-1 wardrobe,0.644,17.911,-3.145,,,Complete,"Storage only, shelves behind paired panels"
+130,PressLeaf,C-3 wardrobe,5.681,17.911,-3.158,,,Complete,"Storage only, shelves behind paired panels"
+131,PressLeaf,C-3 wardrobe,6.039,17.911,-3.158,,,Complete,"Storage only, shelves behind paired panels"
+132,PressLeaf,C-5 wardrobe,6.611,17.911,-3.163,,,Complete,"Storage only, shelves behind paired panels"
+133,PressLeaf,C-5 wardrobe,6.969,17.911,-3.163,,,Complete,"Storage only, shelves behind paired panels"
 134,PressLeaf,C-7 wardrobe,11.262,15.779,-3.128,,,Complete,"Storage only, shelves behind paired panels"
 135,PressLeaf,C-7 wardrobe,10.875,15.779,-3.128,,,Complete,"Storage only, shelves behind paired panels"
 136,PressLeaf,C-9 wardrobe,6.989,22.271,-3.276,,,Complete,"Storage only, shelves behind paired panels"
@@ -461,10 +461,10 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 460,QuarterLeaf,Wireless operators,1.010,47.230,4.375,X761,Boat031 Boat033,Complete,Clear centre line and fitted adjoining space
 461,RoomLeaf,C-8,-10.837,18.450,-3.362,X402,C086 C090,Complete,Clear centre line and fitted adjoining space
 462,RoomLeaf,C-6,-7.675,18.450,-3.339,X403,C086 C089,Complete,Clear centre line and fitted adjoining space
-463,RoomLeaf,C-4,-4.512,18.450,-3.324,X404,C086 C088,Complete,Clear centre line and fitted adjoining space
+463,RoomLeaf,C-4,-4.975,18.450,-3.326,X404,C086 C088,Complete,Clear centre line and fitted adjoining space
 464,RoomLeaf,C-2,-1.350,18.450,-3.317,X405,C086 C087,Complete,Clear centre line and fitted adjoining space
 465,RoomLeaf,C-1,1.350,18.450,-3.317,X406,C086 C129,Complete,Clear centre line and fitted adjoining space
-466,RoomLeaf,C-3,4.512,18.450,-3.324,X407,C086 C130,Complete,Clear centre line and fitted adjoining space
+466,RoomLeaf,C-3,4.975,18.450,-3.326,X407,C086 C130,Complete,Clear centre line and fitted adjoining space
 467,RoomLeaf,C-5,7.675,18.450,-3.339,X408,C086 C131,Complete,Clear centre line and fitted adjoining space
 468,RoomLeaf,C-7,10.837,18.450,-3.362,X409,C086 C132,Complete,Clear centre line and fitted adjoining space
 469,RoomLeaf,C-48,-3.500,19.530,-3.349,X411,C086 C118,Complete,Clear centre line and fitted adjoining space
@@ -983,7 +983,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 982,LowerLeaf,G Deck · Milk and butter,-4.810,169.980,-15.070,X895,G052 G053,Partial,"Walked in both directions, partition and fittings inferred"
 983,LowerLeaf,G Deck · Fruit,-4.810,173.320,-15.030,X897,G055 G056,Partial,"Walked in both directions, partition and fittings inferred"
 984,LowerLeaf,G Deck · Engineer store,-12.860,125.790,-15.388,X1083,G038,Partial,"Walked in both directions, partition and fittings inferred"
-985,LowerLeaf,G Deck · Oil and paint stores,-11.710,126.590,-15.376,X1256,G038 G039,Partial,"Walked in both directions, partition and fittings inferred"
+985,LowerLeaf,G Deck · Oil and paint stores,-11.260,126.590,-15.372,X1256,G038 G039,Partial,"Walked in both directions, partition and fittings inferred"
 986,LowerLeaf,G Deck · Service division,-11.090,158.422,-15.198,X1257,G043 G046,Partial,"Walked in both directions, partition and fittings inferred"
 987,LowerLeaf,G Deck · Dry stores,-11.710,148.450,-15.280,X1084,G042 G043,Partial,"Walked in both directions, partition and fittings inferred"
 988,LowerLeaf,G Deck · Flour store,-11.710,154.801,-15.231,X1258,G042 G043,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1360,3 +1360,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1359,LowerLeaf,F Deck · Second steward,-11.910,58.550,-12.804,,,Partial,"Walked in both directions, partition and fittings inferred"
 1360,LowerLeaf,G Deck · Registered letters,8.950,15.240,-13.780,,,Partial,"Walked in both directions, partition and fittings inferred"
 1361,LowerLeaf,G Deck · Brine return tank room,-12.470,140.020,-15.351,X1542,G038,Partial,"Walked in both directions, partition and fittings inferred"
+1362,LowerLeaf,G Deck · Paint store,-13.250,129.840,-15.383,X1543,G038,Partial,"Walked in both directions, partition and fittings inferred"

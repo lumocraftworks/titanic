@@ -22,20 +22,21 @@ try{
    near(inner.s,station)
    near(inner.x,hand*12.86)
    near(outer.s,126.59)
-   near(outer.x,hand*11.71)
+   const lane=hand<0?10.89:11.09,side=hand<0?11.26:11.71
+   near(outer.x,hand*side)
    const i=hand<0?223:236
    const store=nav.lowerRooms[i-1],bay=nav.lowerRooms[i]
    near(store[2],inner.s)
    near(bay[1],inner.s)
    assert.equal(bay[5],outer.label)
-   assert(!clear(hand*11.71,-123.11,'i'))
+   assert(!clear(hand*side,-123.11,'i'))
    const rack=nav.stores166.find(([k,x,s])=>k==='i'&&x*hand>12.8&&s>120&&s<125)
    assert(rack&&inner.s-rack[2]-rack[4]/2>1.54)
    // The store opens forward. The entire outward swing of the alley
    // panel remains aft of the shared partition.
    assert(outer.hs-inner.s>.38)
    for(const speed of [1,3,6]){
-     const p={x:hand*11.09,y:-126.59,level:'i'}
+     const p={x:hand*lane,y:-126.59,level:'i'}
      const eye=()=>({x:p.x,y:floor(p.x,p.y,'i')+1.58,z:-p.y})
      function go(u,s){
        const dx=hand*u-p.x,dy=-s-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed)
@@ -71,7 +72,7 @@ try{
      go(12.86,126.59)
      swing(inner,false)
      swing(outer,true)
-     go(11.09,126.59)
+     go(lane,126.59)
      swing(outer,false)
      visits++
    }
@@ -123,7 +124,7 @@ for(const d of pair){
  }
  for(const dir of [-1,1]){
    for(const s of [122.70,123.11,123.52]){
-     const X=h*11.71
+     const X=h*(h<0?11.26:11.71)
      for(const height of [.02,1.54,2.16])
        near(probe('shell.chalk',X-dir*.09,s,floor(X,-s,'i')+height,dir,0,0),.053)
      assert.equal(probe('shell.LowerLeaf.deck',X-dir*.15,s,floor(X,-s,'i')+1.5,dir,0,0,.30),undefined)

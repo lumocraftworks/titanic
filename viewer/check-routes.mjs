@@ -417,13 +417,13 @@ for(const [n,x,s,t] of nav.ladders51){
 // Tie the auxiliary viewpoints to a tested aisle, including the turn
 // across No. 5's after stokehold.
 for(const [key,from] of [
- ['AUXCOND',[[.45,121],[.45,122.14]]],
+ ['AUXCOND',[[.45,121],[.45,122.65],[8.36,122.65]]],
  ['HEATERS',[[.45,121],[.45,125.1]]],
  ['EVAP',[[4.08,157.5],[3.12,157.5]]],
  ['COOLERS',[[-4.08,157.5],[-3.18,157.5]]],
  ['ASH',[[nav.plantGates[0][1],42.4388],[nav.plantGates[0][1],54.13]]],
  ['CIRCULATOR',[[4.08,142.6]]],['AIRPUMP',[[4.08,142.6],[4.08,149.3]]],
- ['FEEDPUMP',[[.45,121],[.45,126.42]]]
+ ['FEEDPUMP',[[.45,121],[.45,122.65],[10.5,122.65]]]
 ]){
  const [,x,y]=views[shortcuts.indexOf(key)]
  roundTrip([...from,[x,-y]].map(([u,s])=>[u,s,'ER']))

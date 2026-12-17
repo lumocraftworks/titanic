@@ -1,10 +1,10 @@
 number,atlas_id,side,fore_m,aft_m,entrance_links,light_stations_m,reading_places,optional_pullman,furniture_study,evidence,qualification
-C-1,C129,starboard,15.24,18.45,X406,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
-C-2,C087,port,15.24,18.45,X405,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
-C-3,C130,starboard,15.24,18.45,X407,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
-C-4,C088,port,15.24,18.45,X404,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
-C-5,C131,starboard,15.24,18.45,X408,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
-C-6,C089,port,15.24,18.45,X403,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S28 / fittings S30,berth arrangement inferred
+C-1,C129,starboard,15.24,18.45,X406,,2,1,Basin(1) Bed(2) Desk(1) Press(1),14b S28 / fittings S30,berth arrangement inferred
+C-2,C087,port,15.24,18.45,X405,,2,1,Basin(1) Bed(2) Desk(1) Press(1),14b S28 / fittings S30,berth arrangement inferred
+C-3,C130,starboard,15.24,18.45,X407,,2,1,Basin(1) Bed(2) Desk(1) Press(1),14b S28 / fittings S30,berth arrangement inferred
+C-4,C088,port,15.24,18.45,X404,,2,1,Basin(1) Bed(2) Desk(1) Press(1),14b S28 / fittings S30,berth arrangement inferred
+C-5,C131,starboard,15.24,18.45,X408,,2,1,Basin(1) Bed(2) Desk(1) Press(1),14b S28 / fittings S30,berth arrangement inferred
+C-6,C089,port,15.24,18.45,X403,,2,1,Basin(1) Bed(2) Desk(1) Press(1),14b S28 / fittings S30,berth arrangement inferred
 C-7,C132,starboard,15.24,18.45,X409,15.85,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
 C-8,C090,port,15.24,18.45,X402,15.8,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
 C-9,C134,starboard,19.53,22.96,X432,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred

@@ -1,10 +1,10 @@
 room,atlas_id,entrance,threshold_x_m,threshold_station_m,grand_grid_m,front_samples,unconfirmed_fronts,upper_berth,number
-C-1,C129,X406,1.3500,18.4500,40.9,4,Press,optional,registered
-C-2,C087,X405,-1.3500,18.4500,41,5,,optional,registered
-C-3,C130,X407,4.5125,18.4500,37.8,4,Press,optional,registered
-C-4,C088,X404,-4.5125,18.4500,37.8,5,,optional,registered
-C-5,C131,X408,7.6750,18.4500,38.8,4,Press,optional,registered
-C-6,C089,X403,-7.6750,18.4500,38.8,5,,optional,registered
+C-1,C129,X406,1.3500,18.4500,40.9,3,Desk Press,optional,registered
+C-2,C087,X405,-1.3500,18.4500,41,3,Desk Press,optional,registered
+C-3,C130,X407,4.9750,18.4500,37.3,3,Desk Press,optional,registered
+C-4,C088,X404,-4.9750,18.4500,37.3,3,Desk Press,optional,registered
+C-5,C131,X408,7.6750,18.4500,38.8,3,Desk Press,optional,registered
+C-6,C089,X403,-7.6750,18.4500,38.8,3,Desk Press,optional,registered
 C-7,C132,X409,10.8375,18.4500,41.9,3,Basin Seat,hinged,registered
 C-8,C090,X402,-10.8375,18.4500,41.9,4,Seat,hinged,registered
 C-9,C134,X432,7.9150,22.9600,34.5,4,Press,hinged,registered

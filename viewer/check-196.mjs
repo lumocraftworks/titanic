@@ -26,7 +26,7 @@ const route=nav.lowerPaths.find(p=>p.at(-1)[0]===-12.13&&p.at(-1)[1]>140&&p.at(-
 const spur=nav.lowerPaths.find(p=>p.at(-1)[0]===-12.94&&p.at(-1)[1]===139.21)
 assert.deepEqual(route.at(-2),spur[0])
 assert(clear(-12.13,-138.24,'i')&&clear(-12.94,-139.18,'i'))
-assert(!clear(-12.94,-141.0484,'i')&&!clear(-11.71,-s,'i'))
+assert(!clear(-12.94,-141.0484,'i')&&!clear(-11.26,-s,'i'))
 assert(zone(-12.94,-139.18,'i').startsWith(label))
 assert(zone(-12.13,-s,'i').startsWith(outer.label))
 let visits=0

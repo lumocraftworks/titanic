@@ -12,7 +12,13 @@ assert.equal(wardrobes.length,24)
 for(const [name,a,b,l,r] of wardrobes){
  const cabin=name.slice('Wardrobe '.length)
  const host=nav.midRooms.find(([n])=>n===cabin)
- assert.equal(forwardOutline(host).length,6)
+ assert.equal(forwardOutline(host).length,8)
+ const entry=a===host[1]?host[2]:host[1],sign=a===host[1]?1:-1
+ const hand=Math.sign(l+r)
+ // The recess is open toward the alley and closed at its outboard end.
+ assert.equal(forwardRoom(8.07*hand,entry+sign*.28),undefined)
+ assert.equal(forwardRoom(11.3*hand,entry+sign*.28)?.[0],cabin)
+ assert.notEqual(forwardRoom(11.3*hand,entry+sign*.65)?.[0],cabin)
  const x=(l+r)/2
  assert.equal(forwardRoom(x,(a+b)/2)?.[0],name)
  assert.equal(forwardRoom(x,a===host[1]?b+.15:a-.15)?.[0],cabin)
