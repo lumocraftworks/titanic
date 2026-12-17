@@ -45,6 +45,14 @@
 
 The working target is Titanic, Harland & Wolff yard no. 401, completed and fitted for her maiden voyage in April 1912. A specific port, hour, weather condition, or arrangement of loose items is outside the first milestone. Record any choices that depend on a precise date. The museum's dated shipyard photo records identify yard no. 401 and record delivery on 2 April 1912. [National Museums NI, HOYFM.HW.H1713](https://collections.nationalmuseumsni.org/object-hoyfm-hw-h1713).
 
+## Modern visual comparisons
+
+**THG-401** · [Titanic Project 401](https://titanichg.com/project-401), Vintage Digital Revival, LLC. The five galleries cover first, second and third class, crew and engineering. Use the renderings to identify details to investigate. The landing page gives no item-by-item historical citations. Link to the gallery and record the room, view and observation in our own words.
+
+Start at [the D Deck reception screens](sprint237.md). Compare the depth of the lining, the leading and the relationship between the decorative screen and the two hull lights. For [A Deck public rooms](sprint240.md), check where paneling ends, how moldings return at openings and how the seating is constructed. Track wood species, paint colors, fabric and sheen separately for the later materials pass.
+
+For each candidate detail, record the independent period source and what it establishes. A photograph may establish a joint or pattern while leaving the color unknown. Flag sister-ship comparisons explicitly. Agreement between modern reconstructions alone leaves the detail provisional.
+
 ## Public references for the first milestone
 
 Start with material anyone can inspect online. Use the National Archives exhibit to map the deck arrangement, the period technical plates for sections and construction context, and photographs taken aboard Titanic to check the ship as fitted. When a detail remains unresolved, record the gap and the evidence that would settle it.
