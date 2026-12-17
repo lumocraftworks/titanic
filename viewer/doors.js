@@ -92,8 +92,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  const lamp=leaves.filter(d=>d.kind==='lamp')
  const rooms={E:leaves.filter(d=>d.across==='E'),e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(wellDoor)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
  for(const d of leaves)if(['leisure','public'].includes(d.kind))(rooms[d.level]??=[]).push(d)
- function blocks(x,s,level){
-   return rooms[level]?.some(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&distance(d,x,s,d.dx,d.ds,d.shift)<.232)
+ function blocks(x,s,level){return !!blockingLeaf(x,s,level)}
+ function blockingLeaf(x,s,level){
+   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&distance(d,x,s,d.dx,d.ds,d.shift)<.232)
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.
@@ -203,5 +204,5 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    }
    return true
  }
- return {leaves,bind,sync,set,blocks,target,advance,prepare}
+ return {leaves,bind,sync,set,blocks,blockingLeaf,target,advance,prepare}
 }

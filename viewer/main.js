@@ -1,4 +1,4 @@
-import {locationMenu,locationLink,readLocation} from './location.js'
+import {locationMenu,locationLink,readLocation,walkLink,readWalk} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
@@ -434,6 +434,21 @@ async function init(){
  const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view')?.toLowerCase())
  const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase().replace(/^C[ -]+(?=\d)/,'C'))
  jump(initial?9:Math.max(0,startIndex))
+ const startWalk=!initial&&readWalk(params,q.levels,nav.stairs)
+ if(startWalk){
+   const {x,y,level}=startWalk
+   // A shared position may be in a doorway that starts closed on reload.
+   const blocking=doors.blockingLeaf(x,-y,level)
+   if(blocking){doors.set(blocking,true);doors.advance(1)}
+   if(clear(x,y,level)&&Number.isFinite(floor(x,y,level))){
+     Object.assign(pos,{x,y,level})
+     yaw=startWalk.yaw;pitch=startWalk.pitch
+     pose(startWalk.standing)
+     eye=standing?p.standing:p.seated
+     dry(params.has('dry')||['ER','EP','Bunker'].includes(level))
+     $('hint').hidden=true
+   }else if(blocking){doors.set(blocking,false);doors.advance(1)}
+ }
  let shared=initial&&readLocation(params)
  for(const event of ['pointerdown','wheel','keydown','resize']){
    window.addEventListener(event,()=>{shared=null;$('sharedPoint').hidden=true},{passive:true})
@@ -481,11 +496,13 @@ async function init(){
    elevation+=offset.y
    focus+=offset.z
  }
- canvas.oncontextmenu=e=>{if(overview)e.preventDefault()}
+ function canShareWalk(){return !overview&&!climb&&!lifts.active}
+ function walkingURL(){return walkLink(pos,yaw,pitch,standing,!sea.visible)}
+ canvas.oncontextmenu=e=>{if(overview||canShareWalk())e.preventDefault()}
  canvas.onpointerdown=e=>{
    if(!locked&&e.pointerType!=='touch'){
-     const panning=overview&&(e.button===2||(e.button===0&&e.ctrlKey))
-     drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,panning}
+     const secondary=e.button===2||(e.button===0&&e.ctrlKey)
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,secondary}
      canvas.setPointerCapture(e.pointerId)
    }
    $('hint').hidden=true;document.activeElement?.blur()
@@ -499,21 +516,29 @@ async function init(){
      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
      // Ignore tiny movements during a secondary click. Keep the original
      // position until a pan starts so no drag distance is lost.
-     if(drag.panning&&!drag.moved&&Math.hypot(dx,dy)<4)return
+     if(drag.secondary&&!drag.moved&&Math.hypot(dx,dy)<4)return
      if(dx||dy)drag.moved=true
-     if(drag.panning)pan(dx,dy)
+     if(overview&&drag.secondary)pan(dx,dy)
      else look(dx*.004,dy*.004)
      drag.x=e.clientX;drag.y=e.clientY
    }
  }
  canvas.onpointerup=e=>{
    if(e.pointerType==='touch')return
-   if(overview&&drag?.id===e.pointerId&&drag.panning&&!drag.moved){
+   const secondary=drag?.id===e.pointerId&&drag.secondary&&!drag.moved
+   if(overview&&secondary){
      keys.clear()
      showLocation(drag.x,drag.y)
+   }else if(canShareWalk()&&(secondary||(locked&&e.button===2))){
+     keys.clear()
+     touch.reset()
+     const x=locked?innerWidth/2:drag.x,y=locked?innerHeight/2:drag.y
+     if(locked)document.exitPointerLock()
+     const label=$('zone').textContent+'\nStation s = '+(-pos.y).toFixed(3)+' m\nX (starboard) = '+pos.x.toFixed(3)+' m'
+     showLocation(x,y,{href:walkingURL(),label})
    }
    if(locked&&target&&e.button===0)action.click()
-   if(drag&&!drag.panning&&!drag.moved&&e.button===0&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
+   if(drag&&!drag.secondary&&!drag.moved&&e.button===0&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
    drag=null
  }
  canvas.onpointercancel=canvas.onlostpointercapture=e=>{
@@ -548,13 +573,27 @@ async function init(){
  const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
    CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',Bunker:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',ForeLower:'Lower',Cargo:'Hold',AftStore:'Orlop',
    o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
- // Keep the inspection pose in the URL fragment, local to the atlas tab.
+ const copyWalk=$('copyWalk')
+ copyWalk.onclick=async()=>{
+   const url=walkingURL()
+   try{
+     await navigator.clipboard.writeText(url)
+     copyWalk.textContent='Link copied'
+   }catch{
+     const field=$('walkFallback')
+     field.value=url;field.hidden=false;field.select()
+   }
+ }
  $('views').addEventListener('click',()=>{
+   copyWalk.hidden=!canShareWalk()
+   copyWalk.textContent='Copy location'
+   $('walkFallback').hidden=true
    const local=walkStart(pos,'bow').here
    $('walks').querySelector('[data-trip=crew]').hidden=local&&pos.level!=='A'
    $('departure').textContent=local?'Guided walks from here':'Guided walks · start on A Deck, starboard'
    const {level,x,y}=pos
    const deck=level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
+   // Keep the inspection pose in the URL fragment, local to the atlas tab.
    const pose=new URLSearchParams({deck,level,x:x.toFixed(3),s:(-y).toFixed(3),yaw:yaw.toFixed(4)})
    const onFloor=!overview&&!climb&&typeof level==='string'
    $('planLink').href='Plan.html'+(onFloor?'#?'+pose:'')

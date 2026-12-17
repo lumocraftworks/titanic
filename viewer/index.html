@@ -128,9 +128,11 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 #sources strong{color:#ffdfac}
 #sources a{display:block;color:#bde8ff;margin-top:10px}
 /*mobile*/
-#pickerTools{display:flex;gap:6px}
+#pickerTools{display:flex;flex-wrap:wrap;gap:6px}
+#pickerTools [hidden],#shipLocation [hidden]{display:none}
+#walkFallback{width:100%;user-select:text}
 #pickerTools button{flex:1;min-width:0}
-#reviewOpen,#copyStream{background:#25465c;color:#ffe3ae;margin:0;padding:10px 12px;font-size:13px}
+#reviewOpen,#copyStream,#copyWalk{background:#25465c;color:#ffe3ae;margin:0;padding:10px 12px;font-size:13px}
 #review{width:min(94vw,670px);background:#0b2537fa;padding:20px;max-height:94dvh}
 #reviewGroups{flex-wrap:wrap}
 #reviewGroups button{flex:1}
@@ -222,7 +224,7 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <small>RMS Titanic &nbsp; / &nbsp; April 1912</small><h2 id="pickerTitle">Find a viewpoint</h2>
 <input type="search" id="destination" aria-label="Search all viewpoints" autocomplete="off" placeholder="Search rooms, decks or details">
 <div id="categories" role="group" aria-label="Viewpoint types"><button>On board</button><button>Exterior</button><button>All</button></div>
-<div id="pickerTools"><button id="reviewOpen" aria-haspopup="dialog" title="Spaces, doors and windows">Shipwide review →</button><button id="copyStream" aria-live="polite" title="Copy the location and model loading state. Nothing is sent.">Copy loading report</button></div>
+<div id="pickerTools"><button id="copyWalk" aria-live="polite" hidden>Copy location</button><button id="reviewOpen" aria-haspopup="dialog" title="Spaces, doors and windows">Shipwide review →</button><button id="copyStream" aria-live="polite" title="Copy the location and model loading state. Nothing is sent.">Copy loading report</button><input id="walkFallback" aria-label="Copy walking link manually" readonly hidden></div>
 <div id="matches" role="status"></div>
 <div id="walks"><span id="departure">Guided walks from A Deck</span>
 <button data-trip="bow">Bow</button><button data-trip="stern">Stern · stairs</button><button data-trip="crew">Stern · crew ladder</button></div>
@@ -248,6 +250,7 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <button id="resetLocation">Reset view</button>
 </dialog>
 <dialog id="guide"><button class="close" aria-label="Close">×</button><h2>Explore the decks</h2>
+<p>While aboard, choose Viewpoints → Copy location to share your position and view.<span class="keyboard"> You can also right-click the scene.</span></p>
 <p>Face a door and tap Open<span class="keyboard"> or press E</span>. Look back at the opening to close it. Step clear first. In Whole ship you can open or close every registered door together. Inspection doors show exterior fittings only. Search for DOOR to try C-69.</p>
 <p>Open the sun button to adjust inspection lighting. Switch it off to see the original lighting. <span class="keyboard">Press Shift+F to compare.</span></p>
 <!--local--><p>Press K or Enter, or tap Comment. Enter saves locally and copies the note. Open Notebook to revisit or export notes.</p><!--/local-->
