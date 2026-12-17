@@ -155,7 +155,12 @@ async function init(){
    ].filter(Boolean).join('\n')
  }
  $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
- canvas.onwheel=e=>{if(overview){range=clamp(range*Math.exp(e.deltaY*.001),targetX?1.4:3,520);e.preventDefault()}}
+ function zoom(factor){
+   // Panning changes targetX, but the preset still determines the near limit.
+   const minimum=angles[study]?.[5] ? 1.4 : 3
+   range=clamp(range*factor,minimum,520)
+ }
+ canvas.onwheel=e=>{if(overview){zoom(Math.exp(e.deltaY*.001));e.preventDefault()}}
  let previousPlace,previousDoor,record
  const basis=$('basis')
  basis.title='Review evidence (Shift + R)'
@@ -297,7 +302,7 @@ async function init(){
    $('dry').setAttribute('aria-pressed',String(enabled))
  }
  $('dry').onclick=()=>{autoDock=false;dry(sea.visible)}
- const touch=touchControls(canvas,look,k=>range=clamp(range*k,targetX?1.4:3,520),()=>overview)
+ const touch=touchControls(canvas,look,zoom,()=>overview)
  let tour
  function stopWalk(){
    tour=null
@@ -384,6 +389,7 @@ async function init(){
      const plate=nav.mirrors220.find(r=>r.family==='Racked washstand'&&r.center[0]>0)
      if(plate)yaw=Math.atan2(plate.center[0]-x,-y-plate.center[2])
    }
+   drag=null
    overview=i===9
    $('overview').textContent=overview?'Back aboard':'Whole ship'
    $('heading').hidden=overview
@@ -397,7 +403,7 @@ async function init(){
    $('hint').hidden=i!==0
    shadowAt=-999
    pose(i>1)
-   if(overview)$('pose').textContent=document.body.classList.contains('touch')?'Drag to orbit · Pinch to zoom':'Drag to orbit · Scroll to zoom'
+   if(overview)$('pose').textContent=document.body.classList.contains('touch')?'Drag to orbit · Pinch to zoom':'Drag to orbit · Right-drag to pan · Scroll to zoom'
    eye=standing?p.standing:p.seated
    keys.clear();dialog()?.close()
  }
@@ -432,24 +438,51 @@ async function init(){
  document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentElement.close())
  document.querySelectorAll('dialog').forEach(d=>d.onclose=()=>document.activeElement?.blur())
  function look(dx,dy){yaw+=dx;pitch=clamp(pitch-dy,-1.44,1.44)}
+ function orbitDistance(){
+   return study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
+ }
+ const offset=new T.Vector3()
+ function pan(dx,dy){
+   // Move the orbit centre with the camera. One CSS pixel at the focus
+   // plane follows the pointer regardless of zoom, viewport or camera roll.
+   const cam=activeCamera()
+   const depth=profile?1:orbitDistance()
+   const scale=2*depth/(cam.projectionMatrix.elements[5]*canvas.clientHeight)
+   offset.set(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(scale)
+   targetX+=offset.x
+   elevation+=offset.y
+   focus+=offset.z
+ }
+ canvas.oncontextmenu=e=>{if(overview)e.preventDefault()}
  canvas.onpointerdown=e=>{
-   if(!locked&&e.pointerType!=='touch'){drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)}
+   if(!locked&&e.pointerType!=='touch'){
+     const panning=overview&&(e.button===2||(e.button===0&&e.ctrlKey))
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,panning}
+     canvas.setPointerCapture(e.pointerId)
+   }
    $('hint').hidden=true;document.activeElement?.blur()
  }
  canvas.onpointermove=e=>{
    if(e.pointerType==='touch')return
-   if(locked)look(e.movementX*.0022,e.movementY*.0022)
-   else if(drag){
+   if(locked){
+     if(overview&&(e.buttons&2))pan(e.movementX,e.movementY)
+     else look(e.movementX*.0022,e.movementY*.0022)
+   }else if(drag?.id===e.pointerId){
      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
      if(dx||dy)drag.moved=true
-     look(dx*.004,dy*.004);drag.x=e.clientX;drag.y=e.clientY
+     if(drag.panning)pan(dx,dy)
+     else look(dx*.004,dy*.004)
+     drag.x=e.clientX;drag.y=e.clientY
    }
  }
  canvas.onpointerup=e=>{
    if(e.pointerType==='touch')return
    if(locked&&target&&e.button===0)action.click()
-   if(drag&&!drag.moved&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
+   if(drag&&!drag.panning&&!drag.moved&&e.button===0&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
    drag=null
+ }
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+   if(drag?.id===e.pointerId)drag=null
  }
  document.onpointerlockchange=()=>{
    locked=document.pointerLockElement===canvas
@@ -615,7 +648,7 @@ async function init(){
      const wetLimit=Math.max(aftLimit,Math.asin(clamp((q.water+.25-elevation)/range,-1,0)))
      pitch=clamp(pitch,sea.visible?(photos[study]?-.18:portBow?-.10979:departure?-.056159:wetLimit):-1.43,1.45)
      // Preserve the user's orbit zoom while fitting the hull after rotation.
-     const distance=study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
+     const distance=orbitDistance()
      camera.position.set(targetX+distance*Math.cos(yaw)*Math.cos(pitch),elevation+distance*Math.sin(pitch),focus-distance*Math.sin(yaw)*Math.cos(pitch))
      camera.lookAt(targetX,elevation,focus)
      if(browne)camera.rotateZ(bank)
@@ -698,8 +731,8 @@ async function init(){
    if(overview&&profile){
      const w=range*.89*Math.max(1,camera.aspect/3.6)
      Object.assign(parallel,{left:-w,right:w,top:w/camera.aspect,bottom:-w/camera.aspect})
-     parallel.position.copy(camera.position).sub(new T.Vector3(0,elevation,focus)).setLength(260)
-     parallel.position.add(new T.Vector3(0,elevation,focus))
+     parallel.position.copy(camera.position).sub(new T.Vector3(targetX,elevation,focus)).setLength(260)
+     parallel.position.add(new T.Vector3(targetX,elevation,focus))
      parallel.quaternion.copy(camera.quaternion)
      parallel.updateProjectionMatrix()
      lights.render(parallel,compact)
