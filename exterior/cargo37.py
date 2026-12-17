@@ -1,7 +1,7 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 Stations and elevations use fixed ship coordinates rather than promenade sheer.
 """
-from math import ceil
+from math import ceil,pi,sin,cos
 from fittings import Parts
 from skin import zone
 from loft import Curve,ROWS
@@ -62,8 +62,44 @@ def build(ctx):
                 for j in range(1,7):t.box('iron',x,-u-(v-u)*j/7,H-.064,2*r,.029,.025,True)
             nav['lowerPaths'].append([[hand*lane,S,k] for S in [a+.54,(a+b)/2,b-.54]])
         if not inner:nav['lowerPaths'].append([[-lane,a+.54,k],[lane,a+.54,k]])
+        if no==5:
+            # Study 165. A local inspection loop, no crossing at N or O.
+            nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])
+            nav['obstacles'].append([k,b-.238,b,-3.88,3.88])
+            cold_bank(batches,b,z,H)
         for edge in [a,b]:nav['obstacles'].append([k,edge-.02,edge+.02,-15,15])
     equipment(ctx)
+
+def cold_bank(batches,s,z,H):
+    # The Shipbuilder describes interlaced brine circuits. The face of O,
+    # tube bore, spacing and hangers are study dimensions, not yard offsets.
+    d=Parts(batches,'Brine165',zone(s),(0,s,z))
+    d.box('chalk',0,.041,0,7.72,.08,H-.21,True)
+    for x in (-3.81,-2.72,-.92,.92,2.72,3.81):
+        d.box('deck',x,.095,.09,.078,.028,2.22,True)
+    for circuit in range(2):
+        depth=.137+circuit*.065
+        start=.245+circuit*.175
+        direction=1 if circuit==0 else -1
+        points=[(-direction*3.68,depth,start)]
+        for row in range(6):
+            h=start+row*.35
+            x=direction*3.32
+            points.append((x,depth,h))
+            for u in (-2.72,-.92,.92,2.72):
+                d.box('port',u,(.109+depth)/2,h,.042,depth-.109,.043,True)
+                d.rod('iron',(u-.033,depth,h),(u+.033,depth,h),.031,True,12)
+            if row<5:
+                for i in range(1,13):
+                    a=pi*i/12
+                    points.append((x+direction*.175*sin(a),depth,h+.175*(1-cos(a))))
+                direction=-direction
+        points.append((direction*3.68,depth,h))
+        d.pipe('iron',points,.022,True,12)
+        # Terminate both stubs visibly short of the battens. No hidden
+        # penetration into No. 6 cargo or unlocated header is assumed.
+        for x,y,h in (points[0],points[-1]):
+            d.rod('port',(x-.027,y,h),(x+.027,y,h),.036,True,12)
 
 def equipment(ctx):
     q,nav,box,batches,deck,face=ctx

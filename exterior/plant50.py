@@ -59,7 +59,8 @@ def build(q,nav,batches):
             d.rod('port',(x-.06,0,1),(x+.06,0,1),.73,True,24)
             d.box('port',x,.44,.25,.13,1.32,.18,True)
     d=unit('ContactHeater',0,K+1.26,2.44,1.76,5.46)
-    cylinder(d,0,0,0,.81,2.17)
+    from heater164 import heater
+    heater(d)
     for j in [-1,1]:
         d.box('iron',j*.57,.58,-.11,.18,1.21,.17,True)
         d.pipe('iron',[(j*.58,0,.64),(j*1.14,0,.64),(j*1.14,0,-.47),
