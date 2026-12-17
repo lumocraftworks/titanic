@@ -320,6 +320,8 @@ def finish(q,batches,deck):
             dial(d)
             relief(d)
             craft34.surround(d)
+            from grand222 import emblems
+            emblems(craft34.fine(d))
             for x,z in [(.255,.144),(-.15,.104)]:
                 d.rod('iron',(0,.216,1.56),(x,.216,1.56+z),.016,True)
 

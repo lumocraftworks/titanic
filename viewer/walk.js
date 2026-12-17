@@ -277,6 +277,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['DOME','Grand Staircase · dome',.14,59.1,-.03,.59,'T'],
  ['LIFT218','Forward lifts · B Deck',1.84,48.43,Math.PI,-.08,'B'],
  ['SECOND218','Second-class lift · B Deck',0,162.63,0,-.08,'B'],
+ ['WC221','C Deck · Bath and WC 15',7.95,25.5,.795,-.57,'C'],
+ ['ALLEY223','E Deck · After stair side opening',4.27,204.16,-2.40,-.11,'N'],
+ ['PLATE224','Hall maker’s plate',-12.24,132.84,1.5708,-.96,'ER'],
  ['BAY219','Reading room · Projecting bay',-6.6,83.8,-Math.PI/2,-.07,'A'],
  ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
@@ -1053,6 +1056,10 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(pos.level==='N'&&a>3.72&&a<4.82&&s>203.8&&s<208.27)
+   return Math.abs(s-205.10)<.35?'Turn inboard to the stair landing':(s>205.1?'Forward':'Aft')+' to the inboard opening beside the lockers'
+ if(pos.level==='N'&&s<203.65)
+   return 'Port door to Scotland Road · face aft on an inner flight for F Deck'
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
  if(storeStep(pos))return 'Peak stores · E to use ladder · inferred'
  if(pos.level==='E'&&ladder(pos))return 'Walk toward the opening to descend'
@@ -1211,7 +1218,6 @@ export function guidance(pos){
    if(s>187)return 'Aft to third-class entrance · forward to second-class stairs'
    return 'Working passage · forward Grand, dining and second-class doors inboard'
  }
- if(pos.level==='N'&&s<203.65)return 'Port doorway to the working passage · face aft to descend'
  if(pos.level==='N'||pos.level==='h')return 'Walk forward beside the stair and turn aft to descend'
  if(pos.level==='E'&&s>0&&pos.x>0)return 'Starboard landing · return to D'
  if(pos.level==='E'&&s>0)return 'Port · aft to the working passage or forward around the stair to descend'

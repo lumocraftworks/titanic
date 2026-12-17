@@ -527,6 +527,9 @@ def loose(nav,batches,deck,inventory,level):
                           (j*.12,-.084,1.037),(j*.12,-.072,1.026),(j*.12,-.07,1.008)],.013,True,8)
                     rod('buff',j*.12,-.173,1.04,.048,.012)
                     part.rod('buff',(j*.12-.045,-.173,1.088),(j*.12+.045,-.173,1.088),.009,True,8)
+        elif style=='WC' and name in ('Port bath and WC 14','Starboard bath and WC 15'):
+            from cabin221 import closet
+            closet(part,L,D)
         elif style=='WC':
             box('chalk',0,-.253,.434,.45,.16,.39)
             for z,r,H in [(0,.13,.28),(.28,.193,.13),(.41,.206,.046)]:

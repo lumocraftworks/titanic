@@ -11,6 +11,8 @@ def engine(d):
             d.box(m,j*(w+.22)/2,-(h+.50)/2,z,w-.22,h-.50,t,True)
     from plant217 import drive
     drive(d)
+    from hall224 import fittings
+    fittings(d)
     for j in (-1,1):
         x=j*.56
         def barrel(y,Y,r,m):

@@ -393,3 +393,7 @@ The [B Deck window register](spaces/bays194.csv) records [remaining conflicts wi
 ## Studies 218–220
 
 [The Shipbuilder, Passenger Elevators](https://www.encyclopedia-titanica.org/passenger-accommodation.html) gives the [lift dimensions and speed](sprint218.md). Compare the [reading room bay](sprint219.md) with [figure 80](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/77-PlanOfFirstClassLounge-ReadingAndWritingRoom-ADeck.jpg) and the [washstand mirrors](sprint220.md) with [figure 109](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/96b-FirstClassThreeBerthStateroomOnCDeck-500.jpg).
+
+## Studies 221–224
+
+[Exhibit 14b](https://catalog.archives.gov/id/5722336) informs the [bathroom comparison](sprint221.md). The [Olympic panel](https://www.encyclopedia-titanica.org/honour_and_glory.html) supports the [clock relief](sprint222.md). The [inquiry accommodation report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) gives context for the [stern exits](sprint223.md). [Figure 72](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/67-OneOfTheRefrigeratingEngines-500.jpg) guides the [Hall fittings](sprint224.md).

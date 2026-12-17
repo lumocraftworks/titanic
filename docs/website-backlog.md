@@ -7,9 +7,17 @@
   - [ ] Label retrospective notes, link the original revisions, and explicitly flag missing sources, uncertain sprint boundaries and superseded findings. Follow the [evidence rules](../CONTRIBUTING.md). Preserve original history.
   - [ ] Generate the index from public tracked material only. Verify that a new study appears on rebuild. Test keyboard and touch navigation, stable links, empty results and searches across early and recent work. Check that readers can follow a claim to the original evidence and its latest revision.
 
-## Proposed viewer sprints after study 217
+## Interactive systems and outstanding checks
 
-These features can use the existing inspection lighting. Keep the geometry and historical evidence independent of the final texture pass.
+The [lift study](sprint218.md), [window study](sprint219.md) and [mirror study](sprint220.md) are implemented in the browser. The following checks track remaining scope.
+
+- [x] Exercise 270 simulated passenger journeys across 21 landing fronts. Board, travel and exit from B to C in Chromium using keyboard and touch.
+- [x] Verify 126 openings across 504 sightlines. Record all 84 promenade sashes in the window inventory.
+- [x] Register 319 modeled looking glasses and test projection, allocation limits and eviction.
+- [ ] Register the interior ends of 1,040 surface portlights before making hull cuts. The [window inventory](spaces/windows28.csv) records 65 on C, 351 on D, 270 on E, 263 on F and 91 on G. Also resolve the backed A and B Deck openings in study 219.
+- [ ] Check lift approach options, memory and frame pacing on physical mobile hardware. Reconcile public-room mirror locations against plans and photographs.
+
+### Original acceptance goals
 
 - [ ] **218 · Ride the passenger lifts.** Start at the [forward Grand Staircase](sprint215.md). Call a car, watch the landing and car gates open, board, select a served deck, travel with the car and walk out. Cover all three first-class cars on A–E and the [second-class lift](sprint85.md) on Boat and B–F. Check stops against the plans before enabling each one. Keep the A half-landing closed for second class. Distinguish visitor controls from documented period fittings.
   - Test every stop in each direction with keyboard and touch. Interlock gates with a stationary, aligned car. Reopen on obstruction. Keep the car loaded during travel and prepare the destination before opening. Test 6× walking, repeated calls and leaving mid-journey via a viewpoint jump. Keep stair routes available.
