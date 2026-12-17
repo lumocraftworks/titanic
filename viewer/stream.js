@@ -354,7 +354,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
      started.set(name,performance.now())
      // Bound stalled transfers. A movement cancellation is not a failure.
      let timedOut=false
-     const timer=setTimeout(()=>{timedOut=true;ctrl.abort()},30000)
+     const timer=window.bundled?.[name]?null:setTimeout(()=>{timedOut=true;ctrl.abort()},30000)
      load(name,ctrl.signal).then(group=>{
        if(ctrl.signal.aborted||!requested.has(name)){release(group);return}
        live.set(name,group);scene.add(group);retry.delete(name)
