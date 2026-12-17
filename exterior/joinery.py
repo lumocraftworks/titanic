@@ -3,7 +3,26 @@ from math import cos,sin,pi
 from fittings import Parts
 from skin import zone
 
-def frame(d,w,h,arch=False,divisions=1,glazed=True):
+def forward_b_light(s,w):
+    # Study 190. The 49.10 m mark straddles the 49.17 m partition.
+    return 26.08+w/2<s<53.46-w/2 and s!=49.1
+
+def forward_b_frame(d,w):
+    # One fixed sash at the elevation mark. The frame and deep lining
+    # stay in the shell when small trim or cabin fittings stream out.
+    h=.895
+    r=w/2
+    frame(d,w,h,glazed=False)
+    d.add('pane',[(-r,.021,0),(-r,.021,h),(r,.021,h),(r,.021,0)],[(0,1,2,3)])
+    # The sill and head lap both the sloping wall and the level pane.
+    depth=.18 if d.origin.y>29.76 else .142
+    y=.029-depth/2
+    for sign in (-1,1):
+        d.box('deck',sign*(r-.009),y,-.017,.039,depth,h+.034)
+    d.box('deck',0,y,-.019,w,depth,.043)
+    d.box('deck',0,y,h-.024,w,depth,.043)
+
+def frame(d,w,h,arch=False,divisions=1,glazed=True,overhang=.06):
     # Local y points outboard. The glazing sits behind the proud frame.
     r=w*.5
     shoulder=h-r if arch else h
@@ -21,7 +40,7 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True):
         d.box('deck',0,-.11,-.017,w+.036,.064,.031)
     for a,b in zip(border,border[1:]):
         d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
-    d.box('chalk',0,.055,-.049,w+.12,.151,.066,True)
+    d.box('chalk',0,.055,-.049,w+2*overhang,.151,.066,True)
     for i in range(1,divisions):
         d.box('chalk',w*(i/divisions-.5),.046,0,.032,.04,shoulder,True)
     if divisions>1:
@@ -168,6 +187,14 @@ def joinery(batches,deck,register,q):
         for s,w in register[key]['bays']:
             if q.privateB[0]<s<q.privateB[2]:continue
             if all(abs(s-u)>.95 for u in service):
+                if forward_b_light(s,w):
+                    forward_b_frame(part('B.Window',13.45,s,'B',.96),w)
+                    x=13.318 if s>29.76 else 13.356
+                    d=Parts(batches,'InnerLight',zone(s),(side*x,s,deck(x,s,'B')+.96),(0,-side))
+                    # At 33.60 only 28 mm separate the forward jamb from
+                    # the cross-passage partition. Keep the stool inside.
+                    frame(d,w,.895,glazed=False,overhang=.024 if s==33.6 else .06)
+                    continue
                 frame(part('B.Window',13.45,s,'B',.96),w,.895)
                 if 26.08+w/2<s<53.46-w/2 or 79.84+w/2<s<136.2-w/2:
                     # Place the pane just inside the 13.31 m lining, in its own streaming zone.

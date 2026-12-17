@@ -11,9 +11,10 @@ def fit(nav,batches,deck,heater):
                  if k=='C' and axis=='s' and s in (a,b) and l<x<r}
         assert len(entries)==2
         pieces={row[1]:row[2:] for row in nav['fit28'] if row[0]==name}
-        _,bs,_,length,d,axis=pieces['Bed']
+        beds=sorted((t[2:] for t in nav['fit28'] if t[:2] in ([name,'Bed'],(name,'Bed'))),key=lambda t:abs(t[0]))
+        (_,bs,_,length,d,axis),(_,outer,_,span,other,_)=beds
+        assert other==-hand
         _,cs,_,width,*_=pieces['Press' if hand>0 else 'Basin']
-        _,sofa,_,span,*_=pieces['Sofa']
         assert d==hand and not axis
         # Allow separate fore and aft margins. The after furniture differs.
         station=94.575
@@ -21,7 +22,7 @@ def fit(nav,batches,deck,heater):
         region=f'room-{zone(station)}-{int(station//16)}'
         heater(nav,batches,deck,name,region,hand*.175,station,hand,'187')
 
-        def run(u,v,dx,ds,length,inside,is_sofa=False):
+        def run(u,v,dx,ds,length,inside,is_outer=False):
             z0=deck(u,v,'C')
             t=Parts(batches,'Return187',region,(u,v,z0),(dx,ds))
             def rail(start,end,h,D,H,mitres=True):
@@ -37,13 +38,15 @@ def fit(nav,batches,deck,heater):
             for lo,hi in inside:
                 for h,D,H in ((-.002,.016,.142),(.14,.023,.016)):
                     rail(lo,hi,h,D,H)
-            if is_sofa:
-                centre=(sofa-v)*ds
-                # Keep these fields above the sofa. The berth side carries
-                # the reading fittings, the after wall has the bath door.
-                pitch=span/3
-                for i in (-1,0,1):
-                    lo,hi=centre+i*pitch-pitch/2+.048,centre+i*pitch+pitch/2-.048
+            if is_outer:
+                # Study 191. Leave the lamp and rack on a single field.
+                # The local run direction points toward the outer pillow.
+                assert ds==other
+                start=(outer-v)*ds-span/2
+                rest=(span-.88)/2
+                for pitch in (rest,rest,.88):
+                    lo,hi=start+.048,start+pitch-.048
+                    start+=pitch
                     for z in (.992,2.297):
                         rail(lo,hi,z,.012,.018,False)
                     for p in (lo,hi-.018):

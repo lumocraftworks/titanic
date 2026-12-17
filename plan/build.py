@@ -298,6 +298,10 @@ for leaf in nav['leaves']:
         face='s' if x<0 else 'p'
     fit=dict(kind='door',name=name,spaces=ids,face=face,points=[['G',round(s,4),round(x,4),'i']],
              width=leaf['w'],grade='model · G plate · opening inferred')
+    if leaf.get('via192'):
+        # The two doors are now internal to their respective G envelopes.
+        fit.update(spaces=['G038' if x<0 else 'G041'],face='a',
+                   grade='model · comparative G store division · fit inferred')
     replace={'Engineer store':'X1083','Dry stores':'X1084'}.get(name) if x<0 else None
     if replace:
         old=links[int(replace[1:])-1]

@@ -361,3 +361,7 @@ The [inquiry’s accommodation account](https://www.titanicinquiry.org/BOTInq/BO
 ## Studies 186–189
 
 Read [the forward B Deck partitions](sprint186.md) and [opposing C Deck door arcs](sprint187.md) beside [exhibit 14b](https://catalog.archives.gov/id/5722336). The [G Deck comparison](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) constrains [the engineering stores and shop](sprint188.md). See the [feed and control tanks](sprint189.md) for the difference between the [1911 machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) and their trial supports.
+
+## Studies 190–193
+
+See the [forward B side windows](sprint190.md) and the [C-113 and C-120 bed arrangement](sprint191.md) for comparisons between [exhibit 14b](https://catalog.archives.gov/id/5722336) and [the 1911 C Deck plan](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/86-PlanOfSuiteRoomsOnCDeck.jpg). The [G Deck drawing](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) informs two [transverse store doors](sprint192.md). See [the platform at K](sprint193.md) for the auxiliary condenser and the fitted supports below the equipment.

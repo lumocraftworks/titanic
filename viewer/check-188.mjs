@@ -121,7 +121,8 @@ for(const [k,x,s,w,l,kind] of nav.stores166){
    }
  }
 }
-assert.equal(supports,102)
+// The two shorter store racks each lose one pair of feet in study 192.
+assert.equal(supports,98)
 console.log(supports,'seated supports, sampled seat range in mm',(1000*minSeat).toFixed(2),(1000*maxSeat).toFixed(2))
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
 let walks=0
@@ -137,6 +138,7 @@ try{
    for(const path of entries){
      const gate=sys.leaves.find(d=>d.level==='i'&&Math.abs(d.x-hand*11.71)<.001&&Math.abs(d.s-path[1][1])<.001)
      assert(gate)
+     const inner=sys.leaves.find(d=>d.via192===gate.label&&d.s>path.at(-1)[1])
      // From the stair foot turn forward in the alley. Keep the inward leaf
      // open until back in the alley, outside its sweep.
      const route=[...connection.slice(0,-1),...path.slice(1)]
@@ -152,10 +154,21 @@ try{
            sys.advance(1)
            assert(clear(gate.x,-gate.s,'i'))
          }
+         const through=inner&&Math.abs(x-inner.x)<.001&&(s-inner.s)*(-p.y-inner.s)<0
+         if(through&&s<inner.s){
+           assert(sys.target(eye(),{x:0,z:-1},'i')===inner)
+           assert(sys.set(inner,true,eye()))
+           sys.advance(1)
+         }
          const dx=x-p.x,dy=-s-p.y,dt=Math.hypot(dx,dy)/travelSpeed(speed)
          const steps=Math.ceil(dt*60)
          for(let j=0;j<steps;j++)walk(p,1,0,Math.atan2(dx,dy),dt/steps,speed)
          assert(p.level===k&&Math.hypot(p.x-x,p.y+s)<.001,[gate.label,speed,p.level,p.x,-p.y,x,s])
+         if(through&&s>inner.s){
+           assert(sys.set(inner,false,eye()))
+           sys.advance(1)
+           assert(!clear(inner.x,-inner.s,'i'))
+         }
          if(cross&&x*hand<11.71){
            assert(sys.set(gate,false,eye()))
            sys.advance(1)

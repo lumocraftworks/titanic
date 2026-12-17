@@ -192,6 +192,16 @@ def study(nav):
             fixed('Desk',(l+r)/2,a+.33,.89,.46,-1,1)
             fixed('Seat',-4.285,a+.345,.49,.49,-1,1)
             return
+        if name in ('C-113','C-120'):
+            # Study 191. Compare the aft central pair in Shipbuilder fig 92
+            # by position, not number. Preserve the after bath thresholds.
+            hand=1 if name=='C-113' else -1
+            fixed('Bed',hand*.52,a+1.085,.84,1.97,hand,0)
+            fixed('Bed',hand*2.555,a+1.085,.79,1.97,-hand,0)
+            fixed('Basin',2.71 if hand>0 else -.34,b-.465,.48,.73,-1,0)
+            fixed('Press',.355 if hand>0 else -2.695,b-.495,.51,.79,1,0)
+            fixed('Seat',hand*2.705,b-1.195,.49,.49,-hand,0)
+            return
         if name=='C-41':
             # Keep the original furniture dimensions and open an aisle to the press.
             fixed('Bed',l+.4665,a+1.05,.733,1.90,1,0)

@@ -84,11 +84,13 @@ for(const [id,hand,bath] of cases){
      }
    }
  }
- const [,,,sofa,,span]=nav.fit28.find(t=>t[0]===id&&t[1]==='Sofa')
- for(const i of [-1,0,1]){
-   const mid=sofa+i*span/3,x=2.85*hand
+ const [,,,station,,span,direction]=nav.fit28.find(t=>t[0]===id&&t[1]==='Bed'&&Math.abs(t[2])>1)
+ let start=station-direction*span/2
+ for(const pitch of [.545,.545,.88]){
+   const mid=start+direction*pitch/2,x=2.85*hand
+   start+=direction*pitch
    for(const h of [1.001,2.306])probe(trim,x,mid,z(x,mid)+h,hand,0,0,.138)
-   for(const d of [-1,1])probe(trim,x,mid+d*(span/6-.057),z(x,mid)+1.4,hand,0,0,.138)
+   for(const d of [-1,1])probe(trim,x,mid+d*(pitch/2-.057),z(x,mid)+1.4,hand,0,0,.138)
  }
 }
 const envelope=rays

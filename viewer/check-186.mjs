@@ -6,6 +6,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {nav,floor,clear,walk,travelSpeed,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 
+const schedule=JSON.parse(readFileSync('exterior/openings.json'))
 const parts=new Map(),layers=[]
 const bounds=new Box3(new Vector3(-12.3,-1,25.79),new Vector3(12.3,2.5,26.19))
 for(const zone of ['shell','bridge','fine-bridge']){
@@ -15,7 +16,7 @@ for(const zone of ['shell','bridge','fine-bridge']){
  scene.traverse(o=>{
    if(!o.isMesh)return
    const name=o.userData.name
-   const named=/^shell\.(chalk|deck|iron|ForwardLeaf\.|B\.Front\.|StairLight\.)|^bridge\.FixedJamb\.ForwardLeaf\./.test(name)
+   const named=/^shell\.(chalk|deck|iron|B\.Window\.pane|ForwardLeaf\.|B\.Front\.|StairLight\.)|^bridge\.FixedJamb\.ForwardLeaf\./.test(name)
    const local=bounds.intersectsBox(new Box3().setFromObject(o))
    if(!named&&!local)return
    o.material.side=DoubleSide
@@ -67,6 +68,15 @@ for(const [name,a,b,l,r] of cabins){
          // B-16/17 have an unusually deep front wall with a through light.
          const front=end&&!along&&line===26.08
          if(front&&abs(abs(x)-11.86)<.298&&h>1.16&&h<2.13)continue
+         // Study 190. At side lights require the outer pane instead
+         // of the removed lining. Keep testing both faces of all sills.
+         if(along&&edge>=13.36&&h>.96&&h<1.855&&
+            schedule[hand>0?'starboard':'port'].bays.some(([c,w])=>c!==49.1&&abs(s-c)<w/2)){
+           const d=hit('shell.B.Window.pane',x-side*dx*.21,s,h,dx*side,0,0,.41)
+           assert(abs(d-.21-side*(13.471-abs(x)))<.001,[name,x,s,h,side,d])
+           samples++
+           continue
+         }
          // The casing face coincides with the boundary. At the final
          // lavatory screen start between the screen and after wall.
          const casing=!along&&(line===29.76||line===43)&&abs(x)<3.06

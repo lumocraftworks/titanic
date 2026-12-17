@@ -91,7 +91,9 @@ for(const [side,k] of [['port',-1],['starboard',1]]){
  for(let i=1;i<frames.length;i++)assert(frames[i].s-frames[i-1].s>(frames[i].w+frames[i-1].w)/2+.119)
  for(const [s,w] of bays){
   const [a,,b]=q.privateB
-  const pane=match(a<s&&s<b?'shell.Utley.glass':'shell.B.Window.glass',s)
+  const through=26.08+w/2<s&&s<53.46-w/2&&s!==49.1
+  const pane=match(a<s&&s<b?'shell.Utley.glass':through?'shell.B.Window.pane':'shell.B.Window.glass',s)
+  if(through)assert.equal(match('shell.InnerLight.glass',s).length,0)
   assert.equal(pane.length,1,side+' B '+s)
   assert(near(pane[0].w,w))
   pane[0].status='B bay'
@@ -118,6 +120,19 @@ for(const r of rows){
  }
  r.probes=visible
  assert.equal(visible,4,group+' '+s)
+}
+// Study 190. The remaining two contested bays at 49.10 m keep their
+// exterior test only. Confirm the other 28 cut both faces of the wall.
+const forward=rows.filter(r=>r.group==='shell.B.Window.pane')
+assert.equal(forward.length,28)
+for(const r of forward){
+ r.probes=0
+ for(const u of [-.24,.24])for(const v of [-.2,.2]){
+   const k=Math.sign(r.x)
+   const ray=new Raycaster(new Vector3(r.x-.30*k,r.z+v*r.h,r.s+u*r.w),new Vector3(k,0,0),0,.40)
+   assert(!ray.intersectObject(wall).length,[r.group,r.s,u,v])
+   r.probes++
+ }
 }
 // Study 182. Probe both wall faces along the normals of the forward
 // and stair-side panes. The wall and glass live in the permanent shell.
@@ -265,9 +280,9 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
    Math.hypot(d.s-r.s,d.x-r.x)<.25&&Math.abs(d.z+d.h*.75-r.z)<.42)
  assert.equal(faces.length,d.family==='Gallery55'?2:1,d.family+' '+d.label)
 }
-for(const [name,count] of [['InnerLight.glass',85],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
+for(const [name,count] of [['InnerLight.glass',57],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
-assert.equal(tally.component,421)
+assert.equal(tally.component,393)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){
@@ -277,7 +292,9 @@ for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=status==='counter recess'?[null,'sprint56','counter glazing']:status==='component'?families.find(([re])=>re.test(group)):null
+ const ref=group==='shell.B.Window.pane'?[null,'sprint190','forward B through light']:
+   group==='shell.B.Window.glass'&&near(s,49.1)?[null,'sprint190','exterior only · partition conflict']:
+   status==='counter recess'?[null,'sprint56','counter glazing']:status==='component'?families.find(([re])=>re.test(group)):null
  if(status==='component')assert(ref,group)
  lines.push([band,side,fmt(s),fmt(x),fmt(z),fmt(w),fmt(h),fmt(mark),group,status,probes,ref?.[1],ref?.[2]].join(','))
 }

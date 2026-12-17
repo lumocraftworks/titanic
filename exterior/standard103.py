@@ -44,12 +44,19 @@ def build(q,nav,batches,deck):
     for name in ('C-40','C-44','C-113','C-120','C-142','C-42','C-46'):
         _,_,_,station,*_=next(row for row in nav['fit28'] if row[0]==name and row[1]=='Bed')
         across=name in ('C-42','C-46')
-        bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','121' if across else '117',across)
+        region=f'room-{zone(station)}-{int(station//16)}'
+        bedside(nav,batches,deck,name,region,'121' if across else '117',across)
+        if name in ('C-113','C-120'):
+            bedside(nav,batches,deck,name,region,'191',outer=True)
 
 
-def bedside(nav,batches,deck,name,section,study,across=False):
+def bedside(nav,batches,deck,name,section,study,across=False,outer=False):
     _,a,b,l,r,_=next(row for row in nav['accommodation'] if row[0]==name)
-    bed,=[row for row in nav['fit28'] if row[0]==name and row[1]=='Bed']
+    beds=[row for row in nav['fit28'] if row[0]==name and row[1]=='Bed']
+    if name in ('C-113','C-120'):
+        bed,=[row for row in beds if (abs(row[2])>1)==outer]
+    else:
+        bed,=beds
     _,_,x,s,w,length,d,axis=bed
     assert not axis and name not in nav['pullman']+nav['upper29']
     wall=l if d==1 else r

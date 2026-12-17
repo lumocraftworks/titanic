@@ -22,7 +22,6 @@ def extend(hand,nav,box,batches,deck,part,along,across,room,item,route,shell_pan
     # B-18..41 are in two banks of three pairs on each side. B-42..49
     # have two wider triple rooms per row alongside the forward lift lobby.
     across(29.76,4.36,13.4)
-    along(13.36,29.76,53.46)
     for a,b,first in [(29.76,37.86,18),(37.86,45.94,30),(45.94,53.46,42)]:
         last=first==42
         mid=(a+b)/2

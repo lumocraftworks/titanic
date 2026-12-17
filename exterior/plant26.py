@@ -76,9 +76,15 @@ def install(q,nav,batches):
     plating=part('Platforms')
     plate(plating,0,K,K+1.55,bottom-.115,6.14,.115)
     plate(plating,0,K+1.55,M,bottom-.115,5.32,.115)
-    # Extend the raised floor to the auxiliary pump footprint at K.
-    plate(plating,3.64,K+1.55,122.94,bottom-.115,1.96,.115)
-    plate(plating,-6.03,K+.17,first,bottom-.115,6.86,.115)
+    # Study 193. Continue the raised plating below the feed filters,
+    # auxiliary condenser and both pumps. Keep the frame at K + 6 ft clear.
+    from condense193 import flat
+    flat(q,batches)
+    for hand in [-1,1]:
+        end=first if hand<0 else 122.94
+        for a,b,inner in [(K+.17,K+1.55,3.07),(K+1.55,end,2.66)]:
+            plate(plating,hand*(inner+9.46)/2,a,b,bottom-.115,9.46-inner,.115)
+    plate(plating,-9.535,K+2.04,first,bottom-.115,.15,.115)
     from engineering51 import refrigeration,shafts,LINE_RADIUS
     refrigeration(q,nav,batches)
     for hand in (-1,1):

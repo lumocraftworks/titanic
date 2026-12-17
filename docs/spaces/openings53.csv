@@ -567,7 +567,7 @@ X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · for
 X1077,Open circulation in model,F,109.74,4.32,Galley and bakery approach,F051 F046,model · saloon to galley passage · historical width uncertain,,,,No reflected match
 X1081,Moving assembly,G,20.0,6.59,Sea post office,G015 G014,model · office entrance inferred,941,LowerLeaf,,No reflected match
 X1082,Estimated access reservation,G,39.8578,7.97,No. 5 forward coal pocket,G023 G022,inferred,,,,No reflected match
-X1083,Moving assembly,G,123.1104,-11.71,Engineer store,G038 G039,model · G plate · opening inferred,984,LowerLeaf,X1259,Matching families
+X1083,Moving assembly,G,125.79,-12.86,Engineer store,G038,model · comparative G store division · fit inferred,984,LowerLeaf,X1259,Matching families
 X1084,Moving assembly,G,148.45,-11.71,Dry stores,G042 G043,model · G plate · opening inferred,987,LowerLeaf,,No reflected match
 X1085,Estimated access reservation,Orlop,14.404,-4,Baggage hold,Orlop004 Orlop005,inferred,,,,No reflected match
 X1086,Estimated access reservation,D,18.330000000000002,-5.15,Forward fan room return,D065 D007,inferred,,,,No reflected match
@@ -595,11 +595,11 @@ X1247,Moving assembly,C,96.275,-11.18,Private bath,C082 C083,model · court plan
 X1248,Moving assembly,C,97.51,-11.18,Private WC,C082 C084,model · court plan · fit inferred,729,RoomLeaf,X579,Matching families
 X1250,Moving assembly,D,201.24,-1.98,After stair threshold,D057 D067,model · D plan · extent inferred,422,AfterAccess,X1252,Matching families
 X1252,Moving assembly,D,201.24,1.98,After stair threshold,D057 D069,model · D plan · extent inferred,423,AfterAccess,X1250,Matching families
-X1256,Moving assembly,G,126.5908,-11.71,Oil and paint stores,G038 G039,model · G plate · opening inferred,985,LowerLeaf,X1260,Matching families
+X1256,Moving assembly,G,126.59,-11.71,Oil and paint stores,G038 G039,model · G plate · opening inferred,985,LowerLeaf,X1260,Matching families
 X1257,Moving assembly,G,158.422,-11.09,Port provisions return at M,G043 G046,model · G plate · opening inferred,986,LowerLeaf,X1261,Matching families
 X1258,Moving assembly,G,154.801,-11.71,Flour store,G042 G043,model · G plate · opening inferred,988,LowerLeaf,,No reflected match
-X1259,Moving assembly,G,123.1104,11.71,Engineer store,G041,model · G plate · opening inferred,998,LowerLeaf,X1083,Matching families
-X1260,Moving assembly,G,126.5908,11.71,Workshop,G041,model · G plate · opening inferred,999,LowerLeaf,X1256,Matching families
+X1259,Moving assembly,G,125.79,12.86,Engineer store,G041,model · comparative G store division · fit inferred,998,LowerLeaf,X1083,Matching families
+X1260,Moving assembly,G,126.59,11.71,Workshop,G041,model · G plate · opening inferred,999,LowerLeaf,X1256,Matching families
 X1261,Moving assembly,G,158.422,11.09,Starboard provisions return at M,G045 G048,model · G plate · opening inferred,1000,LowerLeaf,X1257,Matching families
 X1262,Moving assembly,G,147.66,11.71,Electrical store,G045,model · G plate · opening inferred,1001,LowerLeaf,,No reflected match
 X1263,Moving assembly,G,154.011,11.71,Stewards’ store,G045,model · G plate · opening inferred,1002,LowerLeaf,,No reflected match

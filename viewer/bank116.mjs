@@ -95,6 +95,10 @@ export async function inspectBank(level,ids,regions,margin=.2){
       // Study 174. The registered-letter threshold shared with room 180
       // is probed as the primary entrance of 316.
       if(i===180&&!across&&sign<0&&Math.abs(X-8.95)<=.43)continue
+      // The shared K–L transverse door is checked from both sides as
+      // the primary door of 223 or 236. The working bay has its own leaf.
+      if([224,237].includes(i)&&!across&&sign<0&&nav.leaves.some(d=>
+        d.via192&&Math.abs(d.s-line)<.001&&Math.abs(d.x-X)<=.43))continue
       if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311?w/2+.018:.43)))continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){

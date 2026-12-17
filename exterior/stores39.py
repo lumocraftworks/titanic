@@ -82,30 +82,47 @@ def engineers(ctx,hand):
             super().piece(a,b,l,r,z,h,mat)
     w=EngineWing(ctx,'i',hand,2.18)
     a,b=120.36,140.7
-    # Store boundary about 86 of 318 pixels aft of K.
-    seam=a+(b-a)*86/318
+    # Study 192. Re-register the two transverse store divisions at
+    # column 514 relative to K (688) and L (54) on the G comparison.
+    seam=round(120.0172+(688-514)*21.0312/(688-54),2)
     w.slab(a,b,10.51,11.71)
     from engineering37 import shop_landing
     shop_landing(w,a,b)
     for s in [a,b]:w.end(s,10.51,11.71)
     start=[(11.09,121.05)]
-    w.row(a,seam,11.71,13.44,1,'Engineer store',start,11.09)
-    # Swing against the forward partition so the open door does not bisect
-    # the working aisle between tanks or benches and the inboard wall.
-    u=seam+.08
-    t=u+.65
+    # One shared partition. Approach the stores from the working bays
+    # instead of cutting another pair of openings off the inspection alley.
+    from doors29 import leaves
+    u=seam
+    t=126.59
+    centre=12.86
+    w.slab(a,seam,11.71,13.44)
+    for x in (11.71,13.44):w.side(x,a,seam)
+    w.end(a,11.71,13.44)
+    w.end(seam,11.71,centre-.43)
+    w.end(seam,centre+.43,13.44)
+    store=start+[(11.09,t),(centre,t),(centre,seam-1.18),(12.37,seam-1.18),(12.37,123.11)]
+    name=w.room(a,seam,11.71,13.44,'Engineer store',store)
+    # Fit the leaf into the store to clear the adjacent moving door.
+    w.opening(seam,centre,False,-1,name)
+    # Seat the level sill on the cambered G slab at its outboard end.
+    x=w.x(centre)
+    seat=Parts(w.batches,'StoreSeat192',zone(seam),(x,seam,w.deck(x,seam,w.k)),(hand,0))
+    seat.box('iron',0,.075,-.009,.985,.18,.010,True)
+    bay='Oil and paint stores' if hand<0 else 'Workshop'
+    leaves[-1]['via192']='G Deck · '+bay
     w.slab(u,b,11.71,13.44)
     w.side(13.44,u,b)
-    for s in (u,b):w.end(s,11.71,13.44)
+    w.end(b,11.71,13.44)
     w.side(11.71,u,t-.43)
     w.side(11.71,t+.43,b)
     oil_path=[(13.01,t),(13.01,135.69),(12.13,135.69),(12.13,b-.49)]
     shop_path=[(12.13,t),(12.13,b-.49)]
-    label=w.room(u,b,11.71,13.44,'Oil and paint stores' if hand<0 else 'Workshop',
+    label=w.room(u,b,11.71,13.44,bay,
                  start+[(11.09,t)]+(oil_path if hand<0 else shop_path))
     w.opening(t,11.71,True,1,label)
-    w.side(11.71,seam,seam+.08)
-    shelf(w,a+.28,seam-.28,13.13)
+    # Clear the landing inside the opening before returning to the rack.
+    shelf(w,a+.28,seam-1.55,13.13)
     if hand<0:
         # The three paired symbols face the passage from the casing side.
         # Leave a dogleg behind them to reach the brine room end of the bay.

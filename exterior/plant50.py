@@ -44,6 +44,8 @@ def build(q,nav,batches):
     for x in [-1.04,1.04]:
         d.box('iron',x,0,.16,.14,1.54,1.16,True)
     for h in [1.33,2.49]:cover(d,-1.36,0,h,.48,-1)
+    from condense193 import inlet
+    inlet(d)
     d=unit('AuxAir',5.17,122.38,1.19,1.12,bore=17,stroke=15,steam=10)
     from air148 import twin
     twin(d,regs[-1][-1])

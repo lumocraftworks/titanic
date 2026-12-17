@@ -39172,7 +39172,6 @@
    "access": [
     "X194",
     "X195",
-    "X1083",
     "X1256"
    ],
    "grade": "estimate",
@@ -82271,18 +82270,17 @@
    "points": [
     [
      "G",
-     123.1104,
-     -11.71,
+     125.79,
+     -12.86,
      "i"
     ]
    ],
-   "grade": "model · G plate · opening inferred",
+   "grade": "model · comparative G store division · fit inferred",
    "width": 0.825,
    "spaces": [
-    "G038",
-    "G039"
+    "G038"
    ],
-   "face": "s"
+   "face": "a"
   },
   {
    "id": "X1084",
@@ -85586,7 +85584,7 @@
    "points": [
     [
      "G",
-     126.5908,
+     126.59,
      -11.71,
      "i"
     ]
@@ -85641,17 +85639,17 @@
    "spaces": [
     "G041"
    ],
-   "face": "p",
+   "face": "a",
    "points": [
     [
      "G",
-     123.1104,
-     11.71,
+     125.79,
+     12.86,
      "i"
     ]
    ],
    "width": 0.825,
-   "grade": "model · G plate · opening inferred",
+   "grade": "model · comparative G store division · fit inferred",
    "id": "X1259"
   },
   {
@@ -85664,7 +85662,7 @@
    "points": [
     [
      "G",
-     126.5908,
+     126.59,
      11.71,
      "i"
     ]
