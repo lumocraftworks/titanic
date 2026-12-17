@@ -29,6 +29,16 @@ def mooring(batches,nav,deck,width,q):
                     d.sweep('iron', [[(t+R*cos(j*tau/16),R*sin(j*tau/16),z)
                                         for j in range(16)] for z,R in profile])
                     cap=Parts(batches,'Detail.MooringPlate',d.section,d.origin,d.axis[:2])
+                    # Fillets between the foot casting and bed. The roller
+                    # spindle stays fixed while its sleeve turns above.
+                    shoe=Parts(batches,'Detail.Fairlead79',d.section,d.origin,d.axis[:2])
+                    if not bitt:
+                        shoe.rod('iron',(t,0,.807),(t,0,.827),.165,True,16)
+                        shoe.rod('port',(t,0,.829),(t,0,.844),.136,True,16)
+                        shoe.rod('buff',(t-.134,0,.871),(t+.134,0,.871),.009,True,8)
+                    else:
+                        for h in (-1,1):
+                            shoe.girder('iron',(t+h*.31,0,.26),(t+h*.392,0,.174),.07,.045,True)
                     if bitt:
                         cap.rod('port',(t,0,.977),(t,0,.994),.212,True,16)
                         for k in range(6):

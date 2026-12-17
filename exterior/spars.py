@@ -135,6 +135,13 @@ def spars(q,batches,deck,nav):
                     y=head[1]+.038*j
                     runner.box('deck',head[0],y,head[2]-.104,.159,.023,.217,True)
                     runner.rod('iron',head,(head[0],y+.026*j,head[2]),.028,True)
+                # Finish the two falls on the central pin of the existing rail.
+                knot=Parts(batches,'Detail.Belay79',section,(0,0,0))
+                X,Y,H=p
+                knot.pipe('deck',[(X,Y,H),(X+.047,Y,H-.06),
+                   (X,Y+.046,H-.012),(X-.047,Y,H+.045),(X,Y-.046,H+.071),
+                   (X+.047,Y,H+.044),(X+.047,Y-.12,H-.36)],.01,True,6)
+                knot.pipe('deck',[(X,Y-.12,H),(X-.048,Y-.12,H+.063)],.01,True,6)
                 for j in range(3):
                     runner.pipe('deck',[(p[0]+.048*cos(i*tau/18),p[1]-.12+.13*sin(i*tau/18),p[2]-.15+j*.021-.213*cos(i*tau/18)) for i in range(19)],.01,True,5)
             # Paired lower forestays, then separate middle and upper backstays.
