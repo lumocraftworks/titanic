@@ -84,7 +84,8 @@ def fit(q,nav,batches,deck):
         block(x,s,.625,.625)
         for z,r,h in [(0,.21,.06),(.06,.054,.614),(.674,.31,.044)]:t.rod('deck',(0,0,z),(0,0,z+h),r,True,16)
         s-=side*.625
-        t=part('Seat',x,s)
+        # Study 94. Keep the back inboard, leaving the open side toward the beds.
+        t=part('Seat',x,s,(0,side))
         block(x,s,.49,.49)
         t.box('deck',0,0,.401,.47,.46,.07,True)
         for j in [-1,1]:
