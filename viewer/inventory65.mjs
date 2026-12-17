@@ -148,7 +148,7 @@ export async function inventory(atlas){
    const flags=[item.id===i+1?item.status:'Linked treatment']
    const paired=item.members.filter(id=>id!==i+1).concat(item.links)
    const links=paired.length?' · related '+paired.map(id=>'Light '+id).join(', '):''
-   add('Light '+(i+1),deck,side+' · '+group,'Window',item.status+' · '+status+links,flags,[+S,+S,+X,+X])
+   add('Light '+(i+1),deck,side+' · '+group,'Window',item.status+(status==='surface'?'':' · '+status)+links,flags,[+S,+S,+X,+X])
  }
  progress(rows,atlas,csv,add)
  // Keep the grouped access marker and the transverse door distinct.

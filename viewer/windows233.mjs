@@ -37,11 +37,12 @@ export function windows233(rows){
    if(!grouped.has(id))grouped.set(id,[])
    grouped.get(id).push(a)
  }
+ const screened=new Set([...links.values()].flat())
  const data=new Map()
  for(const [id,members] of grouped){
    const a=lights[id-1]
    let status='Component review'
-   if(a.type==='surface')status='Hull cut pending'
+   if(a.type==='surface')status=screened.has(id)||members.length>1?'Screened through port':'Hull cut pending'
    else if(a.type==='through'||a.mesh==='shell.B.Window.pane')status='Through opening tested'
    else if(a.type==='A paired face'||a.mesh==='shell.Verandah.glass'||a.mesh==='shell.Sash.pane'||a.type==='A bevel or flat')status='Sightline tested'
    else if(members.some(b=>b.type==='A inner'))status='Frame alignment tested'

@@ -431,13 +431,18 @@ pane.surface_render_method='BLENDED'
 materials['pane']=pane
 m=bpy.data.meshes.new('Hull stations')
 m.from_pydata(loft_v,[],[f for f,_ in loft_f]);m.update()
+import ports237
+loft_normals=[v.normal.copy() for v in m.vertices]
+loft_f=ports237.cut(q,register,sheer,skin,loft_v,loft_f,loft_normals)
+m.clear_geometry()
+m.from_pydata(loft_v,[],[f for f,_ in loft_f]);m.update()
 m.materials.append(materials['hull']);m.materials.append(materials['red'])
 for poly,(_,below) in zip(m.polygons,loft_f):
     poly.material_index=int(below)
     poly.use_smooth=True
 # At the top of the loft match the tangent of the vertical strake.
 # Preserve the deliberate rake of the stem and stern beyond the wells.
-normals=[(0,0,0)]*len(loft_v)
+normals=loft_normals
 for i,(x,y,z) in enumerate(loft_v):
     s=-y
     if -12<=s<=203 and abs(z-side_seam(sheer(s)))<1e-5:

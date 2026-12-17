@@ -147,7 +147,9 @@ def sidelights(batches,register,sheer):
             d=Parts(batches,'ShelterLights',region,origin,(0,-side))
             r=diameter/2
             for material,a,b,R in [('iron',-.01,.026,r+.03),('port',.025,.072,r),('glass',.071,.076,r-.035)]:
-                d.rod(material,(0,a,0),(0,b,0),R,True,20)
+                from ports237 import ring
+                if material=='glass':d.rod(material,(0,a,0),(0,b,0),R,True,20)
+                else:ring(d,material,a,b,R,r-.036)
             for hand in [-1,1]:
                 d.rod('iron',(hand*r,.038,-.042),(hand*r,.038,.042),.022,True)
                 d.rod('iron',(hand*r,.044,0),(hand*r,.096,0),.016,True)

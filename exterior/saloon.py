@@ -65,7 +65,9 @@ def furnish(q,batches,deck,register,sheer):
             if not (c-half<u<c+half and -11.27<h<-8.69):continue
             d=Parts(batches,'DiningLights','amidships',(sign*(wall-.068),u,sheer(u)+h),(0,-sign))
             for m,y,R in [('iron',.04,D/2+.044),('port',.073,D/2),('glass',.077,D/2-.022)]:
-                d.rod(m,(0,0,0),(0,y,0),R,True,20)
+                from ports237 import ring
+                if m=='glass':d.rod(m,(0,0,0),(0,y,0),R,True,20)
+                else:ring(d,m,0,y,R,D/2-.026)
             for k in [-1,1]:
                 d.rod('buff',(k*.196,.036,0),(k*.196,.102,0),.019,True)
                 d.rod('iron',(k*.196,.103,-.054),(k*.196,.103,.054),.011,True,5)

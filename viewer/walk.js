@@ -1348,3 +1348,6 @@ for(const [id,label,x,s,yaw] of [
  views.push([label,x,-s,yaw,-.085,'A'])
  shortcuts.push(id)
 }
+
+views.push(['D Deck · paired lights behind the port screen',-11.5,-72.9,-Math.PI/2,.15,'d'])
+shortcuts.push('PORT237')

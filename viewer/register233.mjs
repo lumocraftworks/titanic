@@ -8,8 +8,9 @@ const counts=Object.groupBy(groups,g=>g.status)
 console.log(rows.length,groups.length,Object.fromEntries(Object.entries(counts).map(([k,g])=>[k,g.length])))
 assert.equal(counts['Partition conflict'].length,10)
 assert.equal(counts['Frame alignment tested'].length,22)
-assert.equal(counts['Hull cut pending'].length,1040)
+assert.equal(counts['Hull cut pending'].length,853)
 assert.equal(counts['Service backing'].length,4)
+assert.equal(counts['Screened through port'].length,187)
 const out=['primary_light,band,side,station_m,mesh,review,member_lights,related_lights']
 for(const {id,members,status,links} of groups){
  const [band,side,s,,,,,,mesh]=rows[id-1]
