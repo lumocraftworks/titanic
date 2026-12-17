@@ -88,7 +88,6 @@ async function setup() {
   ))
   const projected = new T.Box3(), point = new T.Vector3()
   // Coordinates in metres (starboard, up, aft). Each cut starts in motion.
-  // Vertical framing gives the desktop headline space above the subject.
   const passes = [
     // Skim the waterline, tracking aft past the bow.
     { duration: 9, from: [27, -8, -58], to: [35, -3, -6],
@@ -103,11 +102,9 @@ async function setup() {
   const wideDuration = 5, revealDuration = 14
   const duration = passes.reduce((sum, shot) => sum + shot.duration, wideDuration + revealDuration)
   const position = new T.Vector3(), target = new T.Vector3()
-  const compactLayout = matchMedia('(max-aspect-ratio: 3/2)')
 
   function direct(seconds, w, h) {
-    const compact = compactLayout.matches
-    const lift = compact ? 0 : 0.12
+    const compact = w/h < 1.5
     let time = seconds % duration - wideDuration
     if (time >= 0) {
       for (const shot of passes) {
@@ -116,7 +113,7 @@ async function setup() {
           camera.position.fromArray(shot.from).lerp(position.fromArray(shot.to), t)
           camera.lookAt(target.fromArray(shot.lookFrom).lerp(position.fromArray(shot.lookTo), t))
           camera.fov = shot.fov + (compact ? 8 : 0)
-          camera.setViewOffset(w, h, 0, -h*lift, w, h)
+          camera.setViewOffset(w, h, 0, 0, w, h)
           return
         }
         time -= shot.duration
@@ -142,13 +139,13 @@ async function setup() {
     }
     const { min, max } = projected
     const spanX = (max.x - min.x) / (0.94*w/h)
-    const spanY = (max.y - min.y) / (compact ? 0.75 : 0.63)
+    const spanY = (max.y - min.y) / 0.82
     const span = Math.pow(spanX**8 + spanY**8, 1/8)
     const fit = T.MathUtils.radToDeg(2*Math.atan(span / 2))
     camera.fov = T.MathUtils.lerp(fit, compact ? 36 : 29, close)
     const x = (min.x + max.x) / (2*span)
     const y = (min.y + max.y) / (2*span)
-    camera.setViewOffset(w, h, h*x*(1-close), -h*(y*(1-close) + lift), w, h)
+    camera.setViewOffset(w, h, h*x*(1-close), -h*y*(1-close), w, h)
   }
 
   return seconds => {

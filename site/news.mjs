@@ -36,7 +36,7 @@ const days=Map.groupBy(entries.sort((a,b)=>b.time-a.time),entry=>entry.date)
 const groups=Array.from(days,([date,list])=>'<section><h2>'+date+'</h2><ul>'+list.map(item=>item.html).join('')+'</ul></section>').join('\n')
 const folder='dist/pages/whats-new'
 mkdirSync(folder,{recursive:true})
-for(const name of ['index.html','style.css','titanic-aerial.webp'])copyFileSync('site/'+name,'dist/pages/'+name)
+for(const name of ['index.html','style.css','titanic-aerial.webp','titanic-portrait.webp'])copyFileSync('site/'+name,'dist/pages/'+name)
 const page=readFileSync('site/news.html','utf8')
  .replace('<!--topics-->',Object.values(topics).map(topic=>'<option>'+topic+'</option>').join(''))
  .replace('<!--count-->',entries.length).replace('<!--days-->',()=>groups)

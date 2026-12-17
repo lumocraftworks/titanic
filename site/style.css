@@ -11,27 +11,53 @@ body {
 }
 
 .hero {
-  position: relative;
-  isolation: isolate;
-  min-block-size: clamp(34rem, 88svh, 52rem);
-  background: #142d36;
+  display: grid;
+  grid-template-rows: auto minmax(min(46vw, 22rem), 1fr) auto;
+  min-block-size: 100svh;
 }
 
 .intro,
+.caption,
 footer {
   box-sizing: border-box;
-  max-inline-size: 100rem;
-  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 26rem);
-  align-items: end;
-  gap: 1.5rem 3rem;
-  padding-block-start: clamp(1.5rem, 4vw, 4rem);
+.intro,
+.identity,
+.caption {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 3rem);
 }
+
+.intro {
+  padding-block: clamp(.75rem, 2.2vh, 1.6rem);
+  border-bottom: 1px solid #efd6a555;
+  flex-wrap: wrap;
+}
+
+.identity { margin-right: auto }
+
+.identity h1 {
+  font-size: clamp(2rem, 3.8vw, 4.25rem);
+}
+
+.identity .year {
+  margin: 0;
+  padding-left: 1.6rem;
+  border-left: 1px solid #efd6a566;
+  max-width: 18ch;
+  font-size: .72rem;
+}
+
+.updates {
+  font-weight: 550;
+  text-decoration: none;
+  padding-block: .7rem;
+}
+
+.updates:hover { text-decoration: underline }
 
 .year {
   margin: 0 0 0.6rem;
@@ -45,13 +71,6 @@ h1 {
   margin: 0;
   font: normal clamp(3.2rem, 8vw, 8.25rem)/0.98 Georgia, serif;
   letter-spacing: -0.045em;
-}
-
-.description {
-  max-inline-size: 32ch;
-  margin: 0 0 1rem;
-  color: #d0d9d9;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
 }
 
 a {
@@ -80,28 +99,32 @@ a:hover {
 }
 
 .aerial {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  position: relative;
   margin: 0;
+  overflow: hidden;
+  background: linear-gradient(#acc6cf, #142d36);
 }
 
-.aerial::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(180deg, #0a171fee, #0a171faa 29%, transparent 49%, transparent 77%, #0a171f 100%);
+.caption {
+  justify-content: space-between;
+  padding-block: 1rem;
+  min-height: 4.75rem;
+  border-bottom: 1px solid #35505b;
 }
+
+.caption p {
+  margin: 0;
+  font: normal clamp(1.1rem, 1.45vw, 1.5rem)/1.4 Georgia, serif;
+}
+
+.playback { flex: none; min-height: 44px }
 
 .motion {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 0;
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid #efd6a566;
   border-radius: 2rem;
-  background: #0a171fc9;
+  background: transparent;
   color: #f1d8a7;
   font: 500 .85rem system-ui;
   cursor: pointer;
@@ -109,9 +132,17 @@ a:hover {
 
 .motion:hover { border-color: currentColor }
 
+.aerial img,
 .aerial canvas {
   position: absolute;
   inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aerial canvas {
   opacity: 0;
   transition: opacity .7s;
 }
@@ -120,28 +151,6 @@ a:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .aerial canvas { transition: none }
-}
-
-.aerial canvas,
-.aerial img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-.aerial img {
-  mask-image: linear-gradient(transparent, black 25%, black 84%, transparent);
-}
-
-.aerial figcaption {
-  position: absolute;
-  z-index: 1;
-  inset-inline-start: var(--gutter);
-  inset-block-end: 0.8rem;
-  color: #e2e9e8;
-  font-size: 0.75rem;
 }
 
 footer {
@@ -165,44 +174,37 @@ nav {
   gap: 0.65rem 1.25rem;
 }
 
-@media (max-aspect-ratio: 3/2) {
+@media (max-width: 52rem) {
+  .identity .year { display: none }
+}
+
+@media (max-width: 38rem) {
   .hero {
     min-block-size: 0;
-    background: linear-gradient(#0a171f, #142d36 55%, #0a171f);
+    grid-template-rows: auto clamp(18rem, 52svh, 110vw) auto;
   }
 
   .intro {
-    padding-block-end: calc(78vw + 1.5rem);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .6rem;
   }
 
-  .aerial {
-    inset-block-start: auto;
-    height: 78vw;
-  }
-
-  .aerial img {
-    height: auto;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    mask-image: linear-gradient(transparent, black 24%, black 84%, transparent);
-  }
-
-  .aerial::after {
-    background: linear-gradient(180deg, #142d36, transparent 20%, transparent 75%, #0a171f);
-  }
+  .identity { grid-column: 1 / -1 }
+  .identity h1 { font-size: 2.65rem }
+  .explore { padding-inline: .8rem; gap: .5rem; font-size: .9rem }
+  .updates { font-size: .9rem }
+  .caption { flex-direction: column; align-items: start; gap: .75rem }
 }
 
-@media (max-width: 43rem) {
-  .intro {
-    grid-template-columns: 1fr;
-  }
+@media (min-aspect-ratio: 5/2) {
+  .aerial img { object-fit: contain; background: #0a171f }
 }
 
-.updates {
-  display: inline-block;
-  margin: .75rem 1rem;
-  font-weight: 600;
+@media (max-height: 30rem) and (min-width: 38rem) {
+  .hero { grid-template-rows: auto 78svh auto }
+  .intro { padding-block: .5rem }
+  .identity .year { display: none }
 }
 
 .news .mast, .news main {
