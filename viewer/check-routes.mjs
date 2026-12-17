@@ -86,6 +86,8 @@ for(const hand of [-1,1]){
  const x=hand*1.9113
  roundTrip([[x,202.8,'C'],[x,207.66,'V'],[hand*3.45,207.66,'V'],
    [hand*3.45,202.6,'V'],[x,202.6,'V'],[x,207.66,'N']])
+ // Join the two surveyed legs on the well deck above bulkhead B.
+ roundTrip([[hand*6.46,2.9,'W'],[hand*5.25,2.9,'W'],[hand*5.25,6.3,'W']])
  roundTrip([[hand*6.46,2.9,'W'],[hand*6.46,-1.34,'L'],[hand*5.1829,-1.34,'L'],
    [hand*5.1829,-5.48,'U'],[hand*3.85,-5.48,'U'],[hand*3.85,6.22,'U']])
 }
