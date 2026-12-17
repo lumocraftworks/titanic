@@ -1,3 +1,4 @@
+import {routes239} from './routes239.js'
 import {routes223} from './routes223.js'
 import {routes216} from './routes216.js'
 import {routes85} from "./routes85.js"
@@ -515,6 +516,7 @@ routes85(roundTrip)
 routes216(roundTrip)
 routes223(roundTrip)
 checkCrew(traces)
+for(const path of routes239)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

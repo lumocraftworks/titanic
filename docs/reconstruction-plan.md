@@ -11,7 +11,7 @@ At study 230, 959 atlas reservations and 480 fitted entries had 136 location pas
 ## How we select work
 
 1. Reproduce visitor reports first. Record the build, viewpoint, direction and whether the required models loaded.
-2. Review the [access queue](spaces/queue230.csv) in adjoining groups. There are 41 reservations without recorded walking area, 12 without a clear sample and 14 with a separate route sample. Test against current geometry before altering an opening. Some areas should remain closed. Use the [507 unmatched marker points](spaces/exceptions69.csv) as evidence leads, never as a count of missing doors.
+2. Review the [access queue](spaces/queue230.csv) in adjoining groups. After [study 239](sprint239.md), the queue contains 40 reservations without recorded walking area, 12 without a clear sample, eight with a separate route sample and the pool basin. Test against current geometry before altering an opening. Some areas should remain closed. Use the [unmatched marker points](spaces/exceptions69.csv) as evidence leads, never as a count of missing doors.
 3. Register adjacent spaces on the same sheet. Check each side independently. Record the plan or photograph, alignment controls, conflicting measurements and what could resolve them. Distinguish Titanic evidence, sister-ship comparisons and inference.
 4. Inspect the built geometry at both eye heights and walk back from each entrance. Verify moving leaves, adjoining barriers and both directions on stairs and ladders. Keep a separate list of operational issues and historical questions.
 5. Link the study and checks in the signed commit. Rebuild and check the existing performance limits. Verify the live revision, model responses and representative walks. Record formal decisions in [the review ledger](spaces/reviews69.csv) only when the evidence supports them.
@@ -31,7 +31,7 @@ Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the regis
 
 | Area | Evidence now available | Open decision |
 | --- | --- | --- |
-| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | Keep the 10 B conflicts separate from the 1,040 surface portlights. Check room assignments and wall thickness before hull cuts. |
+| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | [Study 237](sprint237.md) opened 187 screened ports. Confirm the [853 remaining linings](spaces/ports237.csv) and review 10 B partition conflicts and four A service backings separately. |
 | [Hull](sprint234.md) | Matched views and measured plate continuity across both wells | Inspect oblique views at other distances and retain deliberate plate seams and drain openings. |
 | [Cabins](sprint235.md) | Two fits against a wider plan crop | Extend the group through C-16 to C-19. Establish the missing aft alley, presses and transverse beds together before changing routes. |
 | [Cafés and smoking room](sprint236.md) | Furniture, grate, doorway and return checks | Resolve exact seating positions, mantel carvings and revolving door motion. |

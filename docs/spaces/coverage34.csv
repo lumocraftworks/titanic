@@ -644,15 +644,15 @@ C089,C,C-6,sampled,C,-7.675,18.08
 C090,C,C-8,sampled,C,-10.838,18.08
 C091,C,Port forward alley,sampled,C,-5.8,19.689
 C092,C,C-10,sampled,C,-7.915,19.689
-C093,C,Port bath and WC 14,sampled,C,-7.915,24.159
-C094,C,C-12,sampled,C,-10.13,22.59
-C095,C,C-14,sampled,C,-10.13,24.159
-C096,C,Port branch 12,sampled,C,-6.82,23.48
-C097,C,C-16,sampled,C,-7.915,29.96
+C093,C,Port bath and WC 14,sampled,C,-7.915,26.36
+C094,C,C-12,sampled,C,-11.015,19.689
+C095,C,C-14,sampled,C,-11.015,26.36
+C096,C,Port branch 12,sampled,C,-6.82,27.195
+C097,C,C-16,sampled,C,-7.915,27.819
 C098,C,Port bath and WC 20,sampled,C,-7.915,31.529
-C099,C,C-18,sampled,C,-10.13,29.96
+C099,C,C-18,sampled,C,-11.015,27.819
 C100,C,C-20,sampled,C,-10.13,31.529
-C101,C,Port branch 18,sampled,C,-6.82,30.85
+C101,C,Port branch 18,sampled,C,-6.82,30.915
 C102,C,C-22,sampled,C,-7.915,37.26
 C103,C,Port bath and WC 26,sampled,C,-7.915,38.829
 C104,C,C-24,sampled,C,-10.13,37.26
@@ -686,15 +686,15 @@ C131,C,C-5,sampled,C,7.675,18.08
 C132,C,C-7,sampled,C,10.838,18.08
 C133,C,Starboard forward alley,sampled,C,5.8,19.689
 C134,C,C-9,sampled,C,7.915,19.689
-C135,C,Starboard bath and WC 15,sampled,C,7.915,24.159
-C136,C,C-11,sampled,C,10.13,22.59
-C137,C,C-15,sampled,C,10.13,24.159
-C138,C,Starboard branch 11,sampled,C,10.13,23.119
-C139,C,C-17,sampled,C,7.915,29.96
+C135,C,Starboard bath and WC 15,sampled,C,7.915,26.36
+C136,C,C-11,sampled,C,11.015,19.689
+C137,C,C-15,sampled,C,11.015,26.36
+C138,C,Starboard branch 11,sampled,C,7.915,26.889
+C139,C,C-17,sampled,C,7.915,27.819
 C140,C,Starboard bath and WC 21,sampled,C,7.915,31.529
-C141,C,C-19,sampled,C,10.13,29.96
+C141,C,C-19,sampled,C,11.015,27.819
 C142,C,C-21,sampled,C,10.13,31.529
-C143,C,Starboard branch 19,sampled,C,7.915,30.489
+C143,C,Starboard branch 19,sampled,C,7.915,31
 C144,C,C-23,sampled,C,7.915,37.26
 C145,C,Starboard bath and WC 27,sampled,C,7.915,38.829
 C146,C,C-25,sampled,C,10.13,37.26
