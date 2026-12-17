@@ -38,7 +38,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   assert.equal(k,level)
   const cold=(i>=218&&i<=222)||(i>=233&&i<=235)
   const engineer=(i>=227&&i<=231)||(i>=240&&i<=244)
-  const head=level==='N'?2.42:(i>=253&&i<=257||i>=312&&i<=315)?2.29:level==='i'&&!cold?2.18:i>=209&&i<=214?2.38:[232,245].includes(i)?2.20:engineer?2.15:level==='E'||level==='m'&&i>=166&&i<=171?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
+  const head=level==='N'?2.42:(i>=253&&i<=257||i>=312&&i<=315)?2.29:(i>=223&&i<=226||i>=236&&i<=239)?2.18:i>=209&&i<=214?2.38:[232,245].includes(i)?2.20:engineer?2.15:level==='E'||level==='m'&&i>=166&&i<=171?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
   const side=primary>a&&primary<b,dir=side?0:primary===a?1:-1
   const stations=[primary,...nav.leaves.filter(d=>d.secondary&&d.level===k&&d.s>a&&d.s<b&&Math.abs(d.x-x)<.001).map(d=>d.s)]
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
