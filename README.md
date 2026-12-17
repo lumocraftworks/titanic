@@ -151,7 +151,9 @@ python3 plan/gaps36.py
 npm run build
 ```
 
-The [homepage aerial](site/titanic-aerial.webp) uses the project’s exterior model with open water and presentation lighting. To regenerate it from the repository root, run `blender -b exterior/Outfit.blend --python-exit-code 1 -P site/render_aerial.py`.
+The [homepage camera](site/cinematic.js) orbits the explorer’s whole exterior. The Pages build bundles it with esbuild and serves the same shell asset for both views. Water and sunlight are presentation choices. Visitors who prefer reduced motion or request data savings start with the [still](site/titanic-aerial.webp) and can opt in to the live view.
+
+To refresh the still, use the Pages workflow’s Blender 4.5 export and run `npm run build -- --static` followed by `node site/render-home.mjs` with Playwright Chromium installed. Inspect the colors and framing before committing the image. The separate `site/render_aerial.py` script produces a Blender alternative.
 
 ## License
 
