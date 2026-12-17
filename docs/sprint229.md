@@ -17,3 +17,17 @@ A collision rectangle carries a deck and four horizontal bounds, no height or ha
 ## Repeat
 
 Run `node viewer/check-229.mjs` after export. Check the 16 rings and fastener heights against the GLBs, all eight original crane envelopes, 84 tangential walks across 14 accessible bases in both directions at 1×, 3× and 6×, the two retained A Deck restrictions, six oblique slides and six direct stops on the poop. Repeat `node viewer/check-225.mjs` for the cable and linkage spans. At CHAIN225 cross the cable, then walk obliquely beside the starboard drum. Repeat on the poop at station 215.65 m, starting at 5.94 m from centre and heading aft.
+
+## Shipwide screen
+
+Run `node viewer/survey229.mjs` on the current export. It reads each whole regional model, the shell and the detail packages once. Of 7,883 navigation boxes, 1,660 were under a metre across on at least one axis with clear points 270 mm beyond both ends on that axis. This is a centre-line screen. It misses offset approaches and excludes objects defined outside the box list.
+
+For each candidate, compare the bounding boxes of nearby triangles with the footprint expanded by 10 mm. Check above 40 mm up to standing headroom at 1.88 m, relative to the floor at the centre. A triangle crossing the top of this range also counts as high. Five overlaps remained at or below 460 mm. See the generated local file `output/low229.json`. Overlap alone cannot prove a safe landing.
+
+| Deck and station | Model evidence | Decision |
+| --- | --- | --- |
+| Forecastle, 30.699 m forward, both sides | Chain, recess and strop, about 418 mm | Keep both guards at the hawse approaches |
+| Boat, 124.26 m aft, both sides | Funnel 4 stay pins, about 440 mm | Keep the stay attachments and inclined wires protected |
+| F changing room, 59.87 m aft, starboard | [Bench](../exterior/baths33.py), 460 mm | Keep the seat solid |
+
+The A Deck return at 167.78 m also revealed a problem with square clearances around a rotated service panel. The corrected test measures radial clearance from its corners. Keep the 210 mm clearance and both platform guards.

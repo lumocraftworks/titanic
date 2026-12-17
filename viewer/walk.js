@@ -857,7 +857,10 @@ function footBlocked(x,y,level){
    // Local frame from fittings.Parts. The service door and dogs protrude
    // opposite the jib. Protect the small crane driver's footplate too.
    const along=f.axis*dx-f.aft*dy,left=f.aft*dx+f.axis*dy
-   if(along< -f.core+.09&&along> -f.core-.19-pad&&Math.abs(left)<.46+pad)return true
+   // A round body needs radial clearance at a corner. Padding both
+   // local axes independently blocked the A Deck return at 167.78 m.
+   const endGap=Math.max(0,-f.core-.19-along,along+f.core-.09)
+   if(Math.hypot(endGap,Math.max(0,Math.abs(left)-.46))<pad)return true
    if(f.hold===4&&along>-.775*.78-pad&&along<.575*.78+pad&&left>.23*.78-pad&&left<1.31*.78+pad)return true
  }
  return false
@@ -1061,7 +1064,7 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
    if(pos.level==='d'||pos.level==='B'){
      const {x,s,r,path}=nav.spiral,up=pos.level==='d'
      const gap=(up?1:-1)*(s+pos.y)-r
-     if(gap>=0&&gap<.32&&Math.abs(pos.x-x+path)<.19&&(up?-dy:dy)>.55)
+     if(gap>=0&&gap<.24&&Math.abs(pos.x-x+path)<.19&&(up?-dy:dy)>.55)
        return spiralTrip(pos)
    }
    const store=storeStep(pos)
@@ -1070,7 +1073,9 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
    // Only a deliberate approach into the opening starts a descent.
    if(pos.level==='E'&&dx>Math.abs(dy)&&step>0&&pos.x>nav.escape51[1]+.045){
      const to=ladder(pos)
-     if(to)return to
+     // A store ladder foot can also be on E. Only the engine
+     // escape head should start a descent in this direction.
+     if(to?.level==='ER')return to
    }
    if((pos.level==='Bunker'||pos.level==='F'||pos.level==='T')&&Math.abs(dy)>Math.abs(dx)&&step>0){
      const to=ladder(pos)

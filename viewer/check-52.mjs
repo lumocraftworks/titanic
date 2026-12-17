@@ -23,6 +23,11 @@ for(const [name,k,h,x,s,u] of nav.lifts52){
  assert(clear(x,-s,k)&&!clear(x,-s,h))
  assert.deepEqual(ladder(low),high)
  for(const speed of [1,3,6])assert.deepEqual(walk({...high},1,0,Math.sign(x-u)*Math.PI/2,.2,speed),low)
+ for(const speed of [1,3,6]){
+   const p={...low}
+   assert(!walk(p,1,0,Math.sign(u-x)*Math.PI/2,.12/(1.4*speed),speed),name)
+   assert(Math.abs(p.x-x-.12*Math.sign(u-x))<.001,name)
+ }
  const up=ladderTrip(low,high),down=ladderTrip(high,low)
  for(let i=0;i<=60;i++)assert(up.at(i/60).every((v,j)=>Math.abs(v-down.at(1-i/60)[j])<1e-6))
 }
