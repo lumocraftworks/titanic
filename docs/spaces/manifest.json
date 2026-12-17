@@ -77475,12 +77475,13 @@
    "points": [
     [
      "E",
-     31.0,
-     -7.0754
+     28.56,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E023",
     "E011"
@@ -77494,12 +77495,13 @@
    "points": [
     [
      "E",
-     41.0,
-     -7.0754
+     38.56,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E024",
     "E011"
@@ -77513,12 +77515,13 @@
    "points": [
     [
      "E",
-     51.0,
-     -7.0754
+     48.56,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E025",
     "E011"
@@ -77532,12 +77535,13 @@
    "points": [
     [
      "E",
-     60.0,
-     -7.0754
+     58.06,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E026",
     "E011"
@@ -77551,12 +77555,13 @@
    "points": [
     [
      "E",
-     69.5,
-     -7.0754
+     66.81,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E027",
     "E011"
@@ -77570,12 +77575,13 @@
    "points": [
     [
      "E",
-     80.5,
-     -7.0754
+     77.81,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E028",
     "E011"
@@ -77589,12 +77595,13 @@
    "points": [
     [
      "E",
-     90.5,
-     -7.0754
+     88.31,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E029",
     "E011"
@@ -77608,12 +77615,13 @@
    "points": [
     [
      "E",
-     99.5,
-     -7.0754
+     97.31,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E030",
     "E011"
@@ -77627,12 +77635,13 @@
    "points": [
     [
      "E",
-     108.0,
-     -7.0754
+     106.06,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E031",
     "E011"
@@ -77646,12 +77655,13 @@
    "points": [
     [
      "E",
-     116.0,
-     -7.0754
+     114.06,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E032",
     "E011"
@@ -77684,12 +77694,13 @@
    "points": [
     [
      "E",
-     123.7954,
-     -9.8354
+     124.1975,
+     -9.8354,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E034",
     "E012"
@@ -77722,12 +77733,13 @@
    "points": [
     [
      "E",
-     134.5,
-     -9.8354
+     132.49,
+     -9.8354,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E036",
     "E013"
@@ -77798,12 +77810,13 @@
    "points": [
     [
      "E",
-     154.0,
-     -7.0754
+     152.56,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E040",
     "E015"
@@ -77817,12 +77830,13 @@
    "points": [
     [
      "E",
-     159.475,
-     -7.0754
+     160.705,
+     -7.0754,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative service entrance inferred",
+   "width": 0.86,
    "spaces": [
     "E041",
     "E015"

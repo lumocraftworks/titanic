@@ -58,7 +58,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&(engineer||[122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    const double=!across&&(engineer||[79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     const entry=across===side&&sign===(side?-hand:-dir)
     // On E, measure transverse partitions beyond the 87 mm alley post.
     const inset=level==='E'&&!across?.095:.055

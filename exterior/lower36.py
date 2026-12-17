@@ -29,7 +29,7 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and l>=5.70
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        passenger=self.k=='E' and self.hand>0 and 118.9<a<162 and l>=7.46
+        passenger=self.k=='E' and ((self.hand>0 and 78.9<a<162 and l>=7.46) or (self.hand<0 and 140<a<151 and l>=9.79))
         if (court or permanent or forward or passenger or (self.k=='l' and self.head==2.32)) and mat=='chalk':
             if b-a>1.45:
                 self.piece(a,(a+b)/2,l,r,z,h,mat)
@@ -111,7 +111,7 @@ class Wing:
                 if i==0:
                     # Bridge the interpolation difference near the bow datum.
                     self.piece(a,b,r-.037,r+.037,-.012,.024)
-            if name in berths63.NAMES or (name=='Second class' and a>=119):
+            if name in berths63.NAMES or (name=='Second class' and u>=86.98):
                 berths63.fit(self,u,v,l,r,name)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
         """Paired compartments off each short transverse return."""
@@ -261,6 +261,15 @@ def working(ctx):
             lane=6.85 if l<8 else 8.31
             start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
         w.row(a,b,l,r,count,name,[(lane,start)],lane,True)
+        if name=='Engineers’ mess':
+            from mess147 import fit
+            fit(w,a,b,l,r)
+        if name=='Engineers’ mess return':
+            # Finish the lining beyond the Scotland Road dogleg.
+            from passage import rows
+            edge=next(rows(w.q))[3][1]
+            assert a<edge<b
+            w.wall(edge,b,l-.041,l+.041)
 
     # Trace the ends of the jogged rooms as well as their thresholds.
     w=Wing(ctx,'E',1,2.39)

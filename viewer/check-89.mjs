@@ -13,12 +13,16 @@ const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const uses={844:['Engineers’ mess return'],846:['Medical service'],848:['Alternate first or second class'],
  851:['Second class'],854:['Second class'],855:['Second class'],864:['Third-class after cabin'],
  892:['Vegetables'],893:['Ice and ice cream','Eggs']}
+// Keep the full 25-group inspection cohort after the representative
+// markers move. Publish alternatives only for unresolved markers.
+const cohort=new Set([829,830,831,832,833,834,835,836,837,838,840,842,844,846,847,
+ 848,851,854,855,864,892,893,894,897,898].map(n=>'X'+n))
 const data=['marker,room,level,door_x_m,station_m,approach_x_m,offset_m,use']
 const seen=new Set()
 useDoorCollision(doors.blocks)
 try{
  for(const link of atlas.links){
-   if((!pending.has(link.id)&&!['X848','X851','X854','X855','X864'].includes(link.id))||link.kind!=='door'||link.spaces.length!==2||link.points.length!==1)continue
+   if(!cohort.has(link.id)||link.kind!=='door'||link.spaces.length!==2||link.points.length!==1)continue
    const [[deck,station,x]]=link.points,[room,hall]=link.spaces.map(id=>spaces.get(id))
    if(!['E','G'].includes(deck)||room.deck!==deck||hall.deck!==deck)continue
    for(const [id,d,k,use,a,b,l,r,S,X,W] of rooms){
@@ -56,7 +60,7 @@ try{
  }
 }finally{useDoorCollision(null)}
 assert.equal(seen.size,61)
-assert.equal(new Set(data.slice(1).map(line=>line.split(',')[0])).size,25)
+assert.deepEqual(new Set(data.slice(1).map(line=>line.split('/')[0])),cohort)
 const file='entrances89.csv',csv=data.filter((line,i)=>!i||pending.has(line.split('/')[0])).join('\n')+'\n'
 if(process.argv.includes('--write89'))writeFileSync('docs/spaces/'+file,csv)
 assert.equal(read(file),csv)

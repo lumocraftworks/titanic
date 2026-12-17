@@ -45,13 +45,8 @@ def build(q,nav,batches):
         d.box('iron',x,0,.16,.14,1.54,1.16,True)
     for h in [1.33,2.49]:cover(d,-1.36,0,h,.48,-1)
     d=unit('AuxAir',5.17,122.38,1.19,1.12,bore=17,stroke=15,steam=10)
-    d.box('port',0,0,0,1.13,1.08,.1,True)
-    for x in [-.29,.29]:
-        cylinder(d,x,0,.1,17*IN/2+.025,.59)
-        d.rod('buff',(x,0,.69),(x,0,1.16),.032,True,12)
-    d.box('iron',0,0,1.16,.74,.13,.09,True)
-    cylinder(d,0,0,1.25,10*IN/2+.03,.58)
-    d.pipe('buff',[(0,0,1.83),(0,0,2.16),(.98,0,2.16)],.047,True,12)
+    from air148 import twin
+    twin(d,regs[-1][-1])
     d=unit('AuxCirculator',5.445,120.91,.86,1.27,inlet=12,steam=8,stroke=9)
     d.box('port',0,0,0,.83,1.23,.11,True)
     d.rod('buff',(-.25,.12,.62),(.25,.12,.62),.454,True,24)

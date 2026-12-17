@@ -317,3 +317,7 @@ The [E Deck trial rooms](sprint138.md) and [stair returns](sprint141.md) use the
 ## Studies 142–145
 
 The [engine-side cabins](sprint142.md) use the [E plate](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [1911 accommodation account](https://www.encyclopedia-titanica.org/passenger-accommodation.html). Compare the [engineers’ bays](sprint143.md) with the [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf). The [workshop](sprint144.md) uses the [G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and a [secondary Olympic account](https://www.encyclopedia-titanica.org/community/threads/machine-tools.17374/). The [E entrances](sprint145.md) follow the [inquiry description](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php).
+
+## Studies 146–149
+
+Read the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) alongside the [British inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) for the [class boundary](sprint146.md), [engineers’ mess](sprint147.md) and [port entrances](sprint149.md). The [auxiliary pump](sprint148.md) follows the nominal dimensions in [The Shipbuilder, Air Pumps](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).

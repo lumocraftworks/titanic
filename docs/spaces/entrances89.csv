@@ -1,30 +1,5 @@
 marker,room,level,door_x_m,station_m,approach_x_m,offset_m,use
-X829/1,R36-088,E,-7.0754,28.56,-6.1254,-2.44,Deck crew and mess
-X829/1,R36-089,E,-7.0754,33.52,-6.1254,2.52,Deck crew and mess
-X830/1,R36-090,E,-7.0754,38.56,-6.1254,-2.44,Kitchen staff
-X830/1,R36-091,E,-7.0754,43.52,-6.1254,2.52,Kitchen staff
-X831/1,R36-092,E,-7.0754,48.56,-6.1254,-2.44,First-class stewards
-X831/1,R36-093,E,-7.0754,53.52,-6.1254,2.52,First-class stewards
-X832/1,R36-094,E,-7.0754,58.06,-6.1254,-1.94,Bath and linen stewards
-X832/1,R36-095,E,-7.0754,62.02,-6.1254,2.02,Bath and linen stewards
-X833/1,R36-096,E,-7.0754,66.81,-6.1254,-2.69,Stewardesses
-X833/1,R36-097,E,-7.0754,72.27,-6.1254,2.77,Stewardesses
-X834/1,R36-098,E,-7.0754,77.81,-6.1254,-2.69,First saloon waiters
-X834/1,R36-099,E,-7.0754,83.27,-6.1254,2.77,First saloon waiters
-X835/1,R36-100,E,-7.0754,88.31,-6.1254,-2.19,Second saloon waiters
-X835/1,R36-101,E,-7.0754,92.77,-6.1254,2.27,Second saloon waiters
-X836/1,R36-102,E,-7.0754,97.31,-6.1254,-2.19,Third saloon waiters
-X836/1,R36-103,E,-7.0754,101.77,-6.1254,2.27,Third saloon waiters
-X837/1,R36-104,E,-7.0754,106.06,-6.1254,-1.94,Restaurant staff
-X837/1,R36-105,E,-7.0754,110.02,-6.1254,2.02,Restaurant staff
-X838/1,R36-106,E,-7.0754,114.06,-6.1254,-1.94,Cooks and bakers
-X838/1,R36-107,E,-7.0754,118.02,-6.1254,2.02,Cooks and bakers
-X840/1,R36-109,E,-9.8354,124.1975,-8.8854,0.4021,Storekeepers
-X842/1,R36-111,E,-9.8354,132.49,-8.8854,-2.01,Engine staff mess
 X844/1,R36-113,E,-9.8354,148.895,-8.8854,0.7996,Engineers’ mess return
-X846/1,R36-114,E,-7.0754,152.56,-6.1254,-1.44,Medical service
-X846/1,R36-115,E,-7.0754,155.52,-6.1254,1.52,Medical service
-X847/1,R36-116,E,-7.0754,160.705,-6.1254,1.23,Potato store
 X892/1,R36-233,i,-3.09,162.405,-4.04,1.694,Vegetables
 X893/1,R36-219,i,-4.81,163.415,-3.86,-2.085,Ice and ice cream
 X893/1,R36-220,i,-4.81,166.48,-3.86,0.98,Eggs

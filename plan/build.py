@@ -605,19 +605,28 @@ for old,current in [(1175,858),(1176,859)]:
     assert set(candidate['spaces'])==set(links[current-1]['spaces'])
     candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
-# Study 145. Each group marker selects one fitted passenger threshold
-# within the same two reservations. The other leaves remain in rooms36.
+# Studies 145 and 149. One fitted threshold represents a group within
+# the same two reservations. The other leaves remain in rooms36.
+def representative_door(gate,room,port=False):
+    entry=links[gate-1]
+    level,a,b,left,right,label=nav['lowerRooms'][room-1]
+    x=right if port else left
+    centre=round((a+b)/2,5)
+    assert level=='E' and entry['kind']=='door' and entry['points'][0][2]==x
+    assert {r['id'] for r in locate('E',centre,x)}==set(entry['spaces'])
+    assert any(d['family']=='LowerLeaf' and d['label']==label and
+               abs(d['s']-centre)<.001 and abs(d['x']-x)<.001 for d in nav['leaves'])
+    use='service' if port else 'cabin'
+    entry.update(points=[['E',centre,x,'E']],width=.86,
+                 grade=f'model · representative {use} entrance inferred')
 for gate145,cabin145 in [(848,133),(849,137),(850,139),(851,146),(852,151),
                          (854,154),(855,156),(857,158),(864,163)]:
-    entry=links[gate145-1]
-    level145,a145,b145,x145,_,label145=nav['lowerRooms'][cabin145-1]
-    centre145=round((a145+b145)/2,5)
-    assert level145=='E' and entry['kind']=='door' and entry['points'][0][2]==x145
-    assert {r['id'] for r in locate('E',centre145,x145)}==set(entry['spaces'])
-    assert any(d['family']=='LowerLeaf' and d['label']==label145 and
-               abs(d['s']-centre145)<.001 and abs(d['x']-x145)<.001 for d in nav['leaves'])
-    entry.update(points=[['E',centre145,x145,'E']],width=.86,
-                 grade='model · representative cabin entrance inferred')
+    representative_door(gate145,cabin145)
+# Of each paired bank the forward door is closer to the retired midpoint.
+for gate149 in range(829,839):
+    representative_door(gate149,88+2*(gate149-829),port=True)
+for gate149,service149 in [(840,109),(842,111),(846,114),(847,116)]:
+    representative_door(gate149,service149,port=True)
 for old,current in [(1090,1530),(1093,1529),(1111,1531)]:
     candidate=links[old-1]
     assert candidate['kind']=='open edge' and links[current-1]['kind']=='door'

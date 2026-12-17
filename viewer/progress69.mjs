@@ -217,6 +217,13 @@ export function progress(rows,atlas,csv,add){
    if(/^R36-15[1-9]$/.test(id))components.push('S142 · transverse heads outboard · stand and settee comparative · room fit inferred')
    if(/^R36-2(2[7-9]|3[01]|4[0-4])$/.test(id))components.push('S143 · longitudinal head forward inferred · basin unknown · occupancy unconfirmed')
    if(id==='G041')components.push('S144 · lathe and grinding wheels by Olympic comparison')
+   if(/^R36-1(4[3-9]|50)$/.test(id))components.push('S146 · transverse heads outboard inferred · washstand comparative · tandem divisions unresolved')
+   if(['R36-141','R36-142'].includes(id))flags.push('S146 · passenger class boundary unresolved')
+   if(id==='R36-112')components.push('S147 · two tables and four benches · arrangement inferred')
+   if(id==='R36-113')flags.push('S147 · lining continued past passage bend · room use uncertain')
+   if(id==='Hold017')components.push('S148 · auxiliary air pump · nominal bores and stroke · support geometry inferred')
+   const entrance149=['E023','E024','E025','E026','E027','E028','E029','E030','E031','E032','E034','E036','E040','E041'].includes(id)
+   if(entrance149)flags.push('S149 · representative staff threshold · original position uncertain')
    const entrance145=['E043','E044','E045','E046','E047','E049','E050','E052','E074'].includes(id)
    const review145=['E011','E053','E056','E058'].includes(id)
    if(entrance145)flags.push('S145 · representative threshold aligned · historical position uncertain')
@@ -227,7 +234,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':''].filter(Boolean).join(' · ')
+   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',

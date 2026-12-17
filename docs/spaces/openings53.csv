@@ -461,25 +461,25 @@ X825,Estimated access reservation,E,-1.9566,3,Firemen’s stair and hatch trunk,
 X826,Estimated access reservation,E,12.96,-8.0,Third-class forward lavatories · port,E008 E010,inferred,,,X827,Check both openings
 X827,Estimated access reservation,E,12.96,8.0,Third-class forward lavatories · starboard,E009 E010,inferred,,,X826,Check both openings
 X828,Moving assembly,E,20.85,-7.0754,Petty officers,E022 E011,inferred,846,LowerLeaf,,No reflected match
-X829,Estimated access reservation,E,31.0,-7.0754,Deck crew and mess,E023 E011,inferred,,,,No reflected match
-X830,Estimated access reservation,E,41.0,-7.0754,Kitchen staff,E024 E011,inferred,,,,No reflected match
-X831,Estimated access reservation,E,51.0,-7.0754,First-class stewards,E025 E011,inferred,,,,No reflected match
-X832,Estimated access reservation,E,60.0,-7.0754,Bath and linen stewards,E026 E011,inferred,,,,No reflected match
-X833,Estimated access reservation,E,69.5,-7.0754,Stewardesses,E027 E011,inferred,,,,No reflected match
-X834,Estimated access reservation,E,80.5,-7.0754,First saloon waiters,E028 E011,inferred,,,,No reflected match
-X835,Estimated access reservation,E,90.5,-7.0754,Second saloon waiters,E029 E011,inferred,,,,No reflected match
-X836,Estimated access reservation,E,99.5,-7.0754,Third saloon waiters,E030 E011,inferred,,,,No reflected match
-X837,Estimated access reservation,E,108.0,-7.0754,Restaurant staff,E031 E011,inferred,,,,No reflected match
-X838,Estimated access reservation,E,116.0,-7.0754,Cooks and bakers,E032 E011,inferred,,,,No reflected match
+X829,Moving assembly,E,28.56,-7.0754,Deck crew and mess,E023 E011,model · representative service entrance inferred,848,LowerLeaf,,No reflected match
+X830,Moving assembly,E,38.56,-7.0754,Kitchen staff,E024 E011,model · representative service entrance inferred,850,LowerLeaf,,No reflected match
+X831,Moving assembly,E,48.56,-7.0754,First-class stewards,E025 E011,model · representative service entrance inferred,852,LowerLeaf,,No reflected match
+X832,Moving assembly,E,58.06,-7.0754,Bath and linen stewards,E026 E011,model · representative service entrance inferred,854,LowerLeaf,,No reflected match
+X833,Moving assembly,E,66.81,-7.0754,Stewardesses,E027 E011,model · representative service entrance inferred,856,LowerLeaf,,No reflected match
+X834,Moving assembly,E,77.81,-7.0754,First saloon waiters,E028 E011,model · representative service entrance inferred,858,LowerLeaf,,No reflected match
+X835,Moving assembly,E,88.31,-7.0754,Second saloon waiters,E029 E011,model · representative service entrance inferred,860,LowerLeaf,,No reflected match
+X836,Moving assembly,E,97.31,-7.0754,Third saloon waiters,E030 E011,model · representative service entrance inferred,862,LowerLeaf,,No reflected match
+X837,Moving assembly,E,106.06,-7.0754,Restaurant staff,E031 E011,model · representative service entrance inferred,864,LowerLeaf,,No reflected match
+X838,Moving assembly,E,114.06,-7.0754,Cooks and bakers,E032 E011,model · representative service entrance inferred,866,LowerLeaf,,No reflected match
 X839,Moving assembly,E,121.25,-7.0754,Storekeepers,E033 E011,inferred,868,LowerLeaf,,No reflected match
-X840,Estimated access reservation,E,123.7954,-9.8354,Storekeepers,E034 E012,inferred,,,,No reflected match
+X840,Moving assembly,E,124.1975,-9.8354,Storekeepers,E034 E012,model · representative service entrance inferred,869,LowerLeaf,,No reflected match
 X841,Estimated access reservation,E,127.0454,-9.8354,Storekeepers,E035 E013,inferred,,,,No reflected match
-X842,Estimated access reservation,E,134.5,-9.8354,Engine staff mess,E036 E013,inferred,,,,No reflected match
+X842,Moving assembly,E,132.49,-9.8354,Engine staff mess,E036 E013,model · representative service entrance inferred,871,LowerLeaf,,No reflected match
 X843,Moving assembly,E,143.4,-9.8354,Engineers’ mess,E037 E013,inferred,872,LowerLeaf,,No reflected match
 X844,Estimated access reservation,E,148.0954,-9.8354,Engineers’ mess,E038 E014,inferred,,,,No reflected match
 X845,Estimated access reservation,E,150.1954,-7.0754,Engineers’ mess,E039 E015,inferred,,,,No reflected match
-X846,Estimated access reservation,E,154.0,-7.0754,Medical staff and facilities,E040 E015,inferred,,,,No reflected match
-X847,Estimated access reservation,E,159.475,-7.0754,Potato store,E041 E015,inferred,,,,No reflected match
+X846,Moving assembly,E,152.56,-7.0754,Medical staff and facilities,E040 E015,model · representative service entrance inferred,874,LowerLeaf,,No reflected match
+X847,Moving assembly,E,160.705,-7.0754,Potato store,E041 E015,model · representative service entrance inferred,876,LowerLeaf,,No reflected match
 X848,Moving assembly,E,37.8925,7.52,Alternate first and second-class cabins,E043 E016,model · representative cabin entrance inferred,893,LowerLeaf,,No reflected match
 X849,Moving assembly,E,51.91,7.52,First-class cabins,E044 E016,model · representative cabin entrance inferred,897,LowerLeaf,,No reflected match
 X850,Moving assembly,E,67.46,7.52,First-class cabins,E045 E017,model · representative cabin entrance inferred,899,LowerLeaf,,No reflected match

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
- for(const [width,id,room,count,deck] of [[375,'X830/1','R36-090',2,'E'],[1120,'X893/1','R36-220',2,'G']]){
+ for(const [width,id,room,count,deck] of [[375,'X844/1','R36-113',1,'E'],[1120,'X893/1','R36-220',2,'G']]){
    const page=await browser.newPage({viewport:{width,height:800},hasTouch:width===375})
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
@@ -12,7 +12,7 @@ try{
    assert.equal(await entries.count(),count+1)
    await page.selectOption('#reviewFlag','Tested fitted entrances')
    await page.fill('#reviewSearch','')
-   assert.match(await page.innerText('#reviewCount'),/^25 records/)
+   assert.match(await page.innerText('#reviewCount'),/^6 records/)
    await page.fill('#reviewSearch',room)
    assert.match(await page.innerText('#reviewCount'),/^1 records/)
    await page.locator('#reviewList summary').click()

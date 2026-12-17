@@ -6,8 +6,8 @@ import {Vector3} from 'three'
 import {nav,clear,floor} from './walk.js'
 import {doorSystem} from './doors.js'
 const sys=doorSystem(nav.leaves)
-const candidates=nav.lowerRooms.filter(([level,a,,,,label])=>(level==='E'&&a>=119&&label==='E Deck · Second class')||/ · (Second-class room|After third-class room|Third-class (permanent room|room by court|cabin (forward of|beside) turbine store))$/.test(label))
-assert.equal(candidates.length,127)
+const candidates=nav.lowerRooms.filter(([level,a,,,,label])=>(level==='E'&&a>=86.98&&label==='E Deck · Second class')||/ · (Second-class room|After third-class room|Third-class (permanent room|room by court|cabin (forward of|beside) turbine store))$/.test(label))
+assert.equal(candidates.length,135)
 assert.deepEqual(nav.cabins63,candidates)
 assert(clear(8.965,-143.14,'l'))
 const seen=new Set()
@@ -35,7 +35,7 @@ for(const d of sys.leaves.filter(d=>d.family==='LowerLeaf')){
   if(min<.04)bad.push([k,a,l,t,min])
  }
 }
-assert.equal(seen.size,127)
+assert.equal(seen.size,135)
 assert.deepEqual(bad,[])
 const found=new Set(),fittings=nav.fittings63
 for(const region of ['well','bridge','amidships','after','stern']){
@@ -59,5 +59,5 @@ for(const region of ['well','bridge','amidships','after','stern']){
   }
  })
 }
-assert.equal(found.size,559)
-console.log('127 rooms, 127 door sweeps, 440 berth tiers, 109 washstands and ten lockers passed')
+assert.equal(found.size,607)
+console.log('135 rooms, 135 door sweeps, 472 berth tiers, 117 washstands and eighteen lockers passed')

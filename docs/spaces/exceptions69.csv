@@ -312,22 +312,8 @@ X824,1,E,-1.9566,-3,door,Firemen’s stair and hatch trunk,E006 E005,inferred,Es
 X825,1,E,-1.9566,3,door,Firemen’s stair and hatch trunk,E006 E007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X826,1,E,12.96,-8,door,Third-class forward lavatories · port,E008 E010,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X827,1,E,12.96,8,door,Third-class forward lavatories · starboard,E009 E010,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X829,1,E,31,-7.0754,door,Deck crew and mess,E023 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X830,1,E,41,-7.0754,door,Kitchen staff,E024 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X831,1,E,51,-7.0754,door,First-class stewards,E025 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X832,1,E,60,-7.0754,door,Bath and linen stewards,E026 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X833,1,E,69.5,-7.0754,door,Stewardesses,E027 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X834,1,E,80.5,-7.0754,door,First saloon waiters,E028 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X835,1,E,90.5,-7.0754,door,Second saloon waiters,E029 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X836,1,E,99.5,-7.0754,door,Third saloon waiters,E030 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X837,1,E,108,-7.0754,door,Restaurant staff,E031 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X838,1,E,116,-7.0754,door,Cooks and bakers,E032 E011,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X840,1,E,123.7954,-9.8354,door,Storekeepers,E034 E012,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X842,1,E,134.5,-9.8354,door,Engine staff mess,E036 E013,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X844,1,E,148.0954,-9.8354,door,Engineers’ mess,E038 E014,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X845,1,E,150.1954,-7.0754,door,Engineers’ mess,E039 E015,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X846,1,E,154,-7.0754,door,Medical staff and facilities,E040 E015,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X847,1,E,159.475,-7.0754,door,Potato store,E041 E015,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X853,1,E,123.17,8.98,door,Second-class engine-side cabins,E048 E018,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X856,1,E,147.47000000000003,8.98,door,Second-class turbine-side cabins,E051 E020,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X865,1,E,190.82,2.95,door,Third-class after cabins · starboard,E075 E078,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
