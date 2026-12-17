@@ -41,7 +41,9 @@ def spindle(d,r):
 def quadrant(d):
     d.rod('iron',(0,0,0),(0,0,2.4),.32,n=32)
     turn(d,'port',0,0,[(.5,.48),(.6,.48),(1.12,.41),(1.19,.5),(1.28,.5)])
-    def point(i,r):return (r*sin(i*.019),r*cos(i*.019),.84)
+    from steering71 import tiller
+    tiller(d)
+    def point(i,r):return (r*sin(i*.019),r*cos(i*.019),1.36)
     for i in range(-36,36):
         d.girder('iron',point(i,3.65),point(i+1,3.65),.25,.39)
         d.girder('port',point(i,3.76),point(i,3.89),.04,.29,True)
@@ -108,8 +110,9 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         for u in (-.27,.27):
             for v in (-1.18,1.18):rack.box('iron',u,v,0,.056,.056,2.16)
         for j in range(4):rack.box('deck',0,0,.19+.57*j,.62,2.46,.062)
-        drive(part('SteeringEngine',hand*2.69,217.02,1.86,.88),3)
-        spindle(part('Pinion',hand*.96,218.10,.8,.8),.39)
+        from steering71 import train
+        crank=train(part,nav,hand)
+        drive(part('SteeringEngine',hand*2.69,crank,1.86,.88),3)
         for s,x in [(215.65,6.48),(223.9,4.12)]:
             spindle(part('AfterWarp',hand*x,s,1.18,1.18),.58)
             drive(part('WarpEngine',hand*x,s+1.46,1.32,.86),2)
