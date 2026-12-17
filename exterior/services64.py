@@ -81,7 +81,10 @@ def cold_rooms(w):
     for room in w.nav['lowerRooms']:
         k,a,b,l,r,name=room
         if k!='i' or not (159.5<=a<176) or (l< -4)!=(w.hand<0):continue
-        if 'Ice machinery' in name:continue
+        if 'Ice machinery' in name:
+            from services68 import ice
+            ice(w,room)
+            continue
         rooms.append(room)
         s=(a+b)/2
         x=(l+.23 if w.hand<0 else r-.23)
