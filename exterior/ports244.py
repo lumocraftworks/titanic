@@ -22,6 +22,10 @@ def make(q,skin,register,sheer,marks):
         z=sheer(s)+h
         r=d*(.31 if d>.60 else .383)
         if limit:r=min(r,limit[0])
+        # Studies 250–251. Splay the inboard mouth only, in station metres.
+        # Parts uses a local axis facing forward on starboard.
+        shift=-hand*limit[1] if len(limit)>1 else 0
+        assert not shift or face is not None
         assert z-r>q.water
         holes.append((hand,s,z,r,face))
         # Stream the interior sleeve and lip by deck. Let each sample
@@ -37,20 +41,20 @@ def make(q,skin,register,sheer,marks):
         for i in range(n):
             u,v=cos(i*tau/n),sin(i*tau/n)
             x=skin.x(s-hand*bore*u,z+bore*v)
-            edge=(bore*u,back(bore*u,bore*v),bore*v)
+            edge=(shift+bore*u,back(bore*u,bore*v),bore*v)
             sleeve.extend([(bore*u,-x-.03,bore*v),edge])
-            lip.extend([edge,(1.14*r*u,back(1.14*r*u,1.14*r*v),1.14*r*v)])
+            lip.extend([edge,(shift+1.14*r*u,back(1.14*r*u,1.14*r*v),1.14*r*v)])
         strip=[(i,i+1,(i+3)%(2*n),(i+2)%(2*n)) for i in range(0,2*n,2)]
         part.add('iron',sleeve,strip,True)
         part.add('buff',lip,strip,True)
         # Seat the hinge ends and fasteners against the local lining,
         # even where the side slopes sharply near the ends of the ship.
         part.name='Detail.Port244.'+deck
-        tips=[(u,back(u,r)+.006,r) for u in (-.39*r,.39*r)]
+        tips=[(shift+u,back(u,r)+.006,r) for u in (-.39*r,.39*r)]
         part.rod('iron',*tips,min(.014,r*.125),True,8)
         for sign in [-1,1]:
             u=sign*r*1.04
             y=back(u,0)
-            part.box('buff',u,y+.009,-.023,.021,.026,.046,True)
-            part.rod('iron',(u,y+.02,0),(u,y+.028,0),.007,True,6)
+            part.box('buff',shift+u,y+.009,-.023,.021,.026,.046,True)
+            part.rod('iron',(shift+u,y+.02,0),(shift+u,y+.028,0),.007,True,6)
     return holes
