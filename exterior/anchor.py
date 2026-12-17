@@ -1,6 +1,7 @@
 """Forecastle machinery. Positions traced from exhibit 14, heights estimated."""
 from math import sin,cos,tau
 from fittings import Parts
+from secure99 import controls,compressor,clamps
 
 def anchors(batches,p,deck,nav,q):
     def base(name,x,y):
@@ -35,40 +36,26 @@ def anchors(batches,p,deck,nav,q):
         turned(d,[(.10,.58),(.19,.58),(.21,.39),(.47,.39),(.49,.57),(.57,.57),
                   (.58,.49),(.84,.49),(.9,.36),(.94,.32),(.94,.155),(1.05,.155)])
         bolts(d,.44,.84)
-        turned(d,[(.64,.519),(.8,.519)],'port')
-        d.rod('port',(0,.87,.1),(0,.87,.86),.097)
-        d.pipe('iron',[(.23*cos(i*tau/18),.87+.23*sin(i*tau/18),.87) for i in range(19)],.025,True)
         for i in range(5):
             a=i*tau/5
-            d.rod('iron',(0,.87,.87),(.23*cos(a),.87+.23*sin(a),.87),.016,True)
             d.rod('port',(.4*cos(a),.4*sin(a),.18),(.4*cos(a),.4*sin(a),.48),.083,True)
-        # Brake screw, split band, trunnions and clutch cap.
-        brake=Parts(batches,'Detail.NapierBrake','bow',d.origin)
-        for j in [-1,1]:
-            brake.pipe('iron',[(j*.538*sin(a),.538*cos(a),.714)
-                               for a in [.22+i*(tau/2-.22)/18 for i in range(19)]],.029,True,8)
-            brake.girder('port',(j*.116,.525,.714),(j*.046,.834,.714),.044,.045,True)
-            brake.rod('iron',(j*.116,.525,.657),(j*.116,.525,.78),.041,True,6)
-        for n in range(5):
-            z=.34+.055*n
-            brake.rod('port',(0,.87,z),(0,.87,z+.023),.114,True,10)
-        brake.rod('port',(0,0,1.046),(0,0,1.104),.109,True,6)
-        # Stud links alternate on the rising deck, outboard tangent to the wheel.
+        controls(d,side,deck,nav)
+        # Inboard tangent of the holder to the hawse, rising over the tongue.
         def cable(t):
             X=side*(.97+.65*t)
             y=21.42+10.31*t
-            return X,y,deck(X,-y,'B')+.335-.17*t
+            return X,y,deck(X,-y,'B')+.335-.17*t+.185*max(0,1-abs(t-.70)/.22)
         c=Parts(batches,'Cable','bow',(0,0,0))
         for i in range(5):
             X,Y,_=cable((i+.5)/5)
             nav['obstacles'].append(['W',-Y-1.05,-Y+1.05,X-.245,X+.245])
         nav['obstacles'].append(['W',-32.13,-31.33,side*1.62-.39,side*1.62+.39])
         # Raised lined troughs under the straight lengths between stoppers.
-        for a,b in [(.058,.214),(.286,.704),(.776,.926)]:
+        for a,b in [(.058,.48),(.48,.655),(.748,.92),(.92,.926)]:
             def section(t):
                 X,Y,Z=cable(t)
                 return [(X+i,Y,Z+h) for i,h in [(-.206,-.33),(.206,-.33),(.206,-.016),(.155,-.016),
-                                               (.155,-.116),(-.155,-.116),(-.155,-.016),(-.206,-.016)]]
+                                               (.155,-.166),(-.155,-.166),(-.155,-.016),(-.206,-.016)]]
             c.sweep('deck',[section(a),section(b)])
             for j in [-1,1]:
                 c.girder('port',*[tuple(v+k for v,k in zip(cable(t),(j*.18,0,-.015))) for t in (a,b)],.059,.018,True)
@@ -101,16 +88,7 @@ def anchors(batches,p,deck,nav,q):
                   for j in [1,-1] for a in [(i-4)*pi/8 for i in range(9)]]
             links.pipe('iron',path+[path[0]],d/2,True,8)
             links.rod('iron',point(0,-radius),point(0,radius),.39*d,True,8)
-        for t in [.25,.74]:
-            X,Y,Z=cable(t)
-            c.box('iron',X,Y,Z-.35,.51,.71,.13)
-            for j in [-1,1]:
-                c.box('port',X+j*.176,Y,Z-.26,.092,.6,.42,True)
-            # Fork cheeks, pivot collars and a pin seated above the cable.
-            for j in [-1,1]:
-                c.box('port',X+j*.199,Y,Z+.14,.085,.207,.104,True)
-                c.rod('port',(X+j*.24,Y,Z+.211),(X+j*.263,Y,Z+.211),.08,True)
-            c.rod('iron',(X-.27,Y,Z+.211),(X+.27,Y,Z+.211),.048,True)
+        compressor(batches,side,lead,21*pitch,nav)
     # Centre anchor laid flat with the crown aft.
     a=Parts(batches,'CentreAnchor','bow',(0,-34.2,deck(0,-34.2,'B')-q.anchorDrop+.067))
     nav['obstacles'].append(['W',-37.5,-31.36,-1.04,1.04])
@@ -119,6 +97,7 @@ def anchors(batches,p,deck,nav,q):
     for j in [-1,1]:
         a.pipe('iron',[(0,-1.39,.2),(j*.62,-1.21,.21),(j*.86,-.86,.24),(j*.86,-.28,.32),(j*.67,.18,.38)],.14,n=12)
         a.girder('port',(j*.83,-.41,.32),(j*.62,.34,.41),.4,.16)
+    clamps(a)
     for x,y,w in [(0,10.15,2.7),(-.93,q.foreWinch,1.55),(.93,q.foreWinch,1.55)]:
         d=base('SteamWinch',x,y)
         d.box('iron',0,0,-.08,w,1.29,.19)
