@@ -142,12 +142,24 @@ def study(nav):
                     place('Bed',1.97,.84) or place('Sofa',1.78,.66)
                 elif n not in SINGLES:
                     place('Sofa',1.78,.66)
+            # Study 82. Keep the gap in front of each washstand usable.
+            if n in (12,18):
+                fixed('Basin',l+.34,b-.465,.48,.73,1,0)
+                fixed('Press',-11.19,b-.355,.79,.51,1,1)
+                fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
+                return
+            if n in (14,15,20,21):
+                hand=1 if l>0 else -1
+                fixed('Basin',hand*9.72,(a+b)/2,.48,.73,hand,0)
+                fixed('Press',hand*11.15,a+.355,.79,.51,-1,1)
+                fixed('Seat',hand*11.31,b-1.31,.49,.49,1,1)
+                return
             place('Basin',.73,.48)
             place('Press',.79,.51,True)
             if n in SINGLES:place('Sofa',1.78,.66)
             if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
             if 55<n<95 and n!=62:place('Sofa',1.78,.66)
-            if n<=6:fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
+            if n<=6 or 24<=n<=27:fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
             elif n not in (55,62):place('Seat',.49,.49)
         elif 'WC' in name or 'lavatory' in name:
             place('WC',.57,.76)

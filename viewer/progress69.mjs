@@ -44,7 +44,11 @@ export function progress(rows,atlas,csv,add){
  const schedule=index('cabins67')
  const ice=['G046','R36-218']
  const approaches=new Map(csv('approaches78').map(r=>[r[1],r]))
+ const returns=new Map()
+ for(const [room] of csv('returns82'))returns.set(room,(returns.get(room)||0)+1)
  const equipment=new Map()
+ equipment.set('C002',['S83 · windlass drives and provisional reel takeoff'])
+ for(const id of ['F039','F040'])equipment.set(id,['S84 · provisional No. 3 controller and shaft'])
  for(const [id,spaces,subject,status] of csv('components'))
    for(const k of spaces.split(' '))equipment.set(k,[...equipment.get(k)||[],id+' '+status])
  for(const id of ice)equipment.set(id,['S68 · twelve-can ice bath and dip tank · comparative fit'])
@@ -102,9 +106,11 @@ export function progress(rows,atlas,csv,add){
    if(study)schedule.delete(study[0])
    const approach=c&&approaches.get(id)
    const components=[...(equipment.get(id)||[])]
+   const tested=c&&returns.get(name)
+   if(tested)components.push('S82 · '+tested+' fixture approaches and returns with entrance closed')
    if(approach){
      assert.equal(approach[0],name)
-     components.push('S78 · '+approach[5]+' m from Grand on grid · '+approach[6]+'/5 fixture fronts reached')
+     components.push('S78 · '+approach[5]+' m from Grand on grid · '+approach[6]+'/5 front centres reached with entrance open')
    }
    if(study?.[8])components.push('S67 · washstand '+study[8])
    if(study?.[7]&&!c&&!fixtures?.length)components.push(study[7])
@@ -114,10 +120,10 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
-     approach?.[7]?'Recheck furniture access with door shut · '+approach[7]:'',
+     tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
    const next=a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)

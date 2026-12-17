@@ -92,6 +92,9 @@ def furnish(q,nav,batches,deck,register,sheer):
                     d.rod('buff',(0,y,z+1.03),(0,y,z+1.115),.052,True)
     # Fixed lift gates. J is the intermediate landing without an A Deck stop.
     for level in ['T','B','C','j','k','l']:
+        # Gate, handles and the adjacent inner newels at x ±1.03.
+        # Leave both 1.85 m stair axes clear at each served deck.
+        block(level,0,161.54,2.21,.24)
         d=part('Lift',0,161.5,level)
         for i in range(-7,8):
             d.box('deck',i*.11,-.035,0,.032,.05,2.07,True)

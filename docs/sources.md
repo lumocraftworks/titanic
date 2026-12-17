@@ -227,3 +227,13 @@ with the fitted drives. [Air and steam runs](sprint80.md) records where the
 [propelling machinery description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html)
 leaves routing open. [Walking around fittings](sprint81.md) explains the
 alternate crossing checks and why the original access markers stay visible.
+
+### Studies 82–85
+
+[Study 82](sprint82.md) compares the [cabin plan registration](https://catalog.archives.gov/id/5722336)
+with return walks after closing each entrance. [Study 83](sprint83.md)
+follows the [windlass description](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html)
+to the cable holders and centre drum. [Study 84](sprint84.md) traces
+[fan controls](https://www.encyclopedia-titanica.org/the-propelling-machinery.html)
+from the firing floor. [Study 85](sprint85.md) records the new promenade
+approaches and the blocked centre of the second-class lift landing.

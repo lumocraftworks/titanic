@@ -58,6 +58,8 @@ def fit(ctx):
     # Fan service gangways at the forward end of the F saloon.
     from ranges80 import air
     air(ctx)
+    from controller84 import drives
+    drives(ctx)
     for hand in [-1,1]:
         w=Wing(ctx,'m',hand,2.33)
         w.slab(74.1,79.26,2.49,8.51)
