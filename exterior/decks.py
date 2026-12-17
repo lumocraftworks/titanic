@@ -24,7 +24,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     solid('B',154.6,157.8,-8.82,8.82,2.7432)
     # Smoking room walls and shared doors are laid out in passenger.rooms.
     entrance(q,routes,area,solid,box,face,width)
-    box('shell','chalk',0,15.24,-2.86,2*width(15.24),.085,2.86)
+    box('shell','chalk',0,15.24,-2.86,2*(width(15.24)-.016),.085,2.86)
     from wellstairs import entrances
     entrances(q,routes,box,width)
     for name,lo,hi,x,start,end,w in q.flights:

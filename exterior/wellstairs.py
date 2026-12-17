@@ -25,11 +25,15 @@ def entrances(q,routes,box,width):
             gaps.sort()
             routes['crewEntry']=ENTRY
         def panel(a,b):
+            # Keep the full collision boundary, inset only exposed ends
+            # of the 92 mm transverse lining from the curving shell.
+            routes['obstacles'].append([high,s-.046,s+.046,a,b])
+            a=max(a,-width(s)+.016)
+            b=min(b,width(s)-.016)
             n=max(1,round((b-a)/2))
             for i in range(n):
                 w=(b-a)/n
                 box('shell','chalk',a+w*(i+.5),s,z-.045,w,.092,-z+.045)
-            routes['obstacles'].append([high,s-.046,s+.046,a,b])
         if end=='aft':
             from third34 import build
             build(q,routes,box,width)

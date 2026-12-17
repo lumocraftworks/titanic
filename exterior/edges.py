@@ -3,19 +3,25 @@ from math import sin,cos,pi
 from fittings import Parts
 from skin import zone
 
-def edges(q,face,box,width,deck,batches):
+def edges(q,face,box,width,deck,batches,cuts):
     for sign in [-1,1]:
         for section,level,start,end,holes in [('well','W',0,15.24,q.forwardDrains),
                                              ('stern','C',182.88,198.96,q.afterDrains)]:
             # Plate the bulwark in segments and leave the actual drain slots open.
             def p(s,h,d=0):
-                x=sign*(width(s)-.074)
+                x=sign*width(s)
                 return x+sign*d,s,q.levels[level]+h
-            def panel(a,b,h,H):
+            def panel(start_s,end_s,h,H):
+                # Follow the same loft chords as the plate beneath the well.
+                # Split at the drain ends too, without bridging the slot.
+                stops=[start_s]+[s for s in cuts if start_s+1e-6<s<end_s-1e-6]+[end_s]
+                for a,b in zip(stops,stops[1:]):
+                    plate(a,b,h,H)
+            def plate(a,b,h,H):
                 top=-q.levels[level]-dict(q.paint56['edgeDepth'])[start]
                 bottom=top-q.paint56['stripe']
-                face('shell','chalk',[p(a,top),p(b,top),p(b,H),p(a,H)])
-                face('shell','hull',[p(a,h),p(b,h),p(b,bottom),p(a,bottom)])
+                face('shell','chalk',[p(a,top),p(b,top),p(b,H),p(a,H)][::-sign])
+                face('shell','hull',[p(a,h),p(b,h),p(b,bottom),p(a,bottom)][::-sign])
                 # Preserve the open drains. Turn the yellow line across the
                 # top of the low bulwark, below the white curved returns.
                 v,f=batches.setdefault(('shell','yellow','Sheer'),([],[]))
@@ -29,7 +35,7 @@ def edges(q,face,box,width,deck,batches):
                     t,T=[1-sin(k*pi/48) for k in (24-i,23-i)]
                     a,b=u+sign_s*t*1.28,u+sign_s*T*1.28
                     h,H=[1.06+1.6832*(1-(1-(1-k)**2)**.5) for k in (t,T)]
-                    face('shell','chalk',[p(a,1.06),p(a,h),p(b,H),p(b,1.06)][:3 if i==23 else 4])
+                    face('shell','chalk',[p(a,1.06),p(a,h),p(b,H),p(b,1.06)][:3 if i==23 else 4][::sign*sign_s])
                     face(section,'deck',[p(a,h+.005,-.11),p(a,h+.005,.038),p(b,H+.005,.038),p(b,H+.005,-.11)])
             last=start
             for s in holes:
@@ -42,7 +48,7 @@ def edges(q,face,box,width,deck,batches):
                 # Riveted perimeter angles and round bar ends. Keep the drain clear.
                 d=Parts(batches,'Detail.DrainFrame',section,(0,0,0))
                 def at(u,h,inset=.035):
-                    x=sign*(width(u)-.074-inset)
+                    x=sign*(width(u)-inset)
                     return x,-u,deck(x,u,level)+h
                 for u in [a-.032,b+.032]:
                     d.girder('chalk',at(u,0),at(u,.415),.063,.068,True)
@@ -65,7 +71,15 @@ def edges(q,face,box,width,deck,batches):
                     face('shell','deck',[p(u,1.065,-.11),p(u,1.065,.038),p(v,1.065,.038),p(v,1.065,-.11)])
                 face(section,'iron',[p(a,.008,-.15),p(a,.008,-.065),p(b,.008,-.065),p(b,.008,-.15)])
                 if all(abs(a-u)>.61 for u in holes):
-                    box(section,'chalk',sign*(width(a)-.135),a,q.levels[level],.13,.069,1.065)
+                    # Fit the outside face to the sloping plate. A square post
+                    # centred on the local beam pokes through on the quarters.
+                    u,v=max(start,a-.0345),min(end,a+.0345)
+                    r=[p(t,0,d) for t,d in [(u,-.13),(u,-.014),(v,-.014),(v,-.13)]]
+                    h=[(x,s,z+1.065) for x,s,z in r]
+                    face(section,'chalk',r[::sign])
+                    face(section,'chalk',h[::-sign])
+                    for j in range(4):
+                        face(section,'chalk',[r[j-1],r[j],h[j],h[j-1]][::-sign])
         for x,a,b,level,n in [(13.08,27.35,165.4,'T',58),(13.12,27.35,170.4,'A',60)]:
             # Narrow waterways on the inboard side of the toe rail.
             for i in range(n):

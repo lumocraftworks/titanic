@@ -141,6 +141,8 @@ lights=lights27.apertures(q,register,sheer)
 skin.cabins={(o['hand'],o['s']) for o in lights}
 paint=q.paint56
 cuts=sorted({s for s,_ in paint['edgeDepth']}|{o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
+# End each chord at the freeing port jambs on both sides of the C sill.
+cuts=sorted(set(cuts)|{s+k for s in q.forwardDrains+q.afterDrains for k in (-.495,.495)})
 from counter56 import counter
 counter_panel=counter(register['counter56'],cuts,curve,upper,absolute,counter_form)
 for s,t in zip(cuts,cuts[1:]):
@@ -233,6 +235,8 @@ from officers import fit as fit_officers
 fit_officers(q,batches,deck_z)
 from courts import furnishings
 furnishings(q,batches,deck_z)
+from court236 import fittings236
+fittings236(q,batches,deck_z)
 from boats import boats
 boats(q,routes,batches,deck_z)
 install_cranes(q,routes,batches,deck_z)
@@ -263,7 +267,7 @@ fasteners(q,skin,register)
 from names import lettering
 lettering(skin,paint,cuts,upper,counter_form)
 from edges import edges as deck_edges
-deck_edges(q,face,box,width,deck_z,batches)
+deck_edges(q,face,box,curve,deck_z,batches,cuts)
 from joinery import joinery
 joinery(batches,deck_z,register,q)
 from baywork import repeat
@@ -431,6 +435,15 @@ m.materials.append(materials['hull']);m.materials.append(materials['red'])
 for poly,(_,below) in zip(m.polygons,loft_f):
     poly.material_index=int(below)
     poly.use_smooth=True
+# At the top of the loft match the tangent of the vertical strake.
+# Preserve the deliberate rake of the stem and stern beyond the wells.
+normals=[(0,0,0)]*len(loft_v)
+for i,(x,y,z) in enumerate(loft_v):
+    s=-y
+    if -12<=s<=203 and abs(z-side_seam(sheer(s)))<1e-5:
+        slope=(curve(s+.01)-curve(s-.01))/.02
+        normals[i]=Vector((1 if x>0 else -1,slope,0)).normalized()
+m.normals_split_custom_set_from_vertices(normals)
 hull=bpy.data.objects.new('Hull | station loft',m)
 scene.collection.objects.link(hull);base.append(hull)
 for (section,key,*part),(v,f) in batches.items():
