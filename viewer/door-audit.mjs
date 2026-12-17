@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.study===202)return 202
  if(d.paint200)return 200
  if(d.brine196)return 196
  if(d.registered174)return 174
@@ -90,6 +91,9 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(d.study===202){
+     status=gate?.kind==='door'?'Partial':'Incorrect'
+     basis='Exhibit 14b narrow compartment, purpose unknown, swing estimated'
    }else if(d.family==='PlantGate'&&gate?.kind==='bulkhead'){
      status='Partial'
      basis='Inspection clearance raised, transverse offset from survey'

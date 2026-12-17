@@ -1,7 +1,8 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 Stations and elevations use fixed ship coordinates rather than promenade sheer.
 """
-from math import ceil,pi,sin,cos
+import frame204
+from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
 from loft import Curve,ROWS
@@ -21,36 +22,37 @@ def build(ctx):
         def beam(A,B,w,h,m='iron'):
             t.girder(m,(A[0],-A[1],A[2]),(B[0],-B[1],B[2]),w,h,True)
         nav['cargo37'].append([no,k,a,b,inner,H,u,v,offset,r])
-        n=ceil((b-a)/1.8288)
-        frames=[a+(b-a)*j/n for j in range(n+1)]
-        stations=sorted(set(frames+[u,v]))
+        frames=frame204.limits(no,a,b)
+        stations=sorted(set([a,b,u,v,*frames]))
+        # Subdivide both the side and its end closures on the same loft
+        # waterlines, including the existing longitudinal rail height.
+        heights=sorted(set([0,H*.24,H*.47,H*.73,H]+[
+            h+q.keel-z for h,*_ in ROWS if .03<h+q.keel-z<H-.03]))
+        sections={s:[breadth(s,h) for h in heights] for s in stations}
+        nav.setdefault('frames204',[]).append([no,heights,frames])
         for hand in (-1,1):
             def pt(x,s,h):return hand*x,s,h
             def side(s,h):return pt(breadth(s,h),s,h)
             for U,V in zip(stations,stations[1:]):
                 minwidth=min(breadth(U,0),breadth(V,0))
-                assert minwidth>lane+.35,(no,U,minwidth)
+                assert minwidth>lane+.51,(no,U,minwidth)
                 L=inner+.30 if inner else -.005
-                nav['areas'].append([k,U,V,*sorted([hand*L,hand*(minwidth-.27)])])
+                nav['areas'].append([k,U,V,*sorted([hand*L,hand*(minwidth-.51)])])
                 wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
                 # Horizontal hatch cover study, distinguished by an inset and rim.
                 wall([pt(inner,U,H),side(U,H),side(V,H),pt(inner,V,H)])
-                for h,j in [(0,H*.47),(H*.47,H)]:
+                for h,j in zip(heights,heights[1:]):
                     wall([side(U,h),side(V,h),side(V,j),side(U,j)])
                 if inner:
                     h=q.crew37['height'] if k=='Cargo' else 0
                     wall([pt(inner,U,h),pt(inner,V,h),pt(inner,V,H),pt(inner,U,H)])
             for S in [a,b]:
-                wall([pt(inner,S,0),side(S,0),side(S,H),pt(inner,S,H)])
+                for h,j in zip(heights,heights[1:]):
+                    wall([pt(inner,S,h),side(S,h),side(S,j),pt(inner,S,j)])
             for S in frames:
-                for h,j in [(0,H*.47),(H*.47,H)]:
-                    beam(side(S,h),side(S,j),.086,.12)
-                if not u<S<v:
-                    beam(pt(inner,S,H-.095),side(S,H-.095),.105,.17)
-                    beam(pt(inner,S,H-.197),side(S,H-.197),.16,.028)
-                X=breadth(S,H-.12)
-                beam(pt(X-.83,S,H-.22),pt(breadth(S,H-1),S,H-1),.081,.12)
-            for U,V in zip(frames,frames[1:]):
+                opening=(offset,r) if u-.08<S<v+.08 else None
+                frame204.frame(t,hand,S,heights,sections[S],inner,opening)
+            for U,V in zip(stations,stations[1:]):
                 h=H*.47
                 beam(side(U,h),side(V,h),.095,.127)
             if offset or hand==1:

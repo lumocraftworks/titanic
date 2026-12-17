@@ -21,7 +21,7 @@ try {
    const [room,id,,,,link,,places,extra,,,qualification]=line.split(',')
    const items=nav.fit28.filter(r=>r[0]===room)
    const twin=Number(places)===2
-   assert.deepEqual(items.map(r=>r[1]).sort(),twin?['Basin','Bed','Bed','Desk','Press']:['Basin','Bed','Bed','Press','Seat'])
+   assert.deepEqual(items.map(r=>r[1]).sort(),['C-7','C-8'].includes(room)?['Basin','Bed','Bed','Desk','Press','Seat']:twin?['Basin','Bed','Bed','Desk','Press']:['Basin','Bed','Bed','Press','Seat'])
    assert.equal(nav.pullman.includes(room),extra==='1')
    assert.equal(nav.upper29.includes(room),!twin)
    assert.equal(nav.washstands67.filter(r=>r[0]===room).length,1)
@@ -52,7 +52,7 @@ try {
      const sample=cell(axis?x:x+sign*(reach/2+.35),axis?s-sign*(reach/2+.35):s)
      if(distance[sample]<0)missed.push(kind)
    }
-   ledger.push([room,id,link,door.x.toFixed(4),door.s.toFixed(4),distance[target]/10,5-missed.length,missed.join(' '),twin?'optional':'hinged',qualification==='number uncertain'?'uncertain':'registered'].join(','))
+   ledger.push([room,id,link,door.x.toFixed(4),door.s.toFixed(4),distance[target]/10,items.length-missed.length,missed.join(' '),twin?'optional':'hinged',qualification==='number uncertain'?'uncertain':'registered'].join(','))
    sys.set(door,false)
    sys.advance(1)
  }
@@ -60,4 +60,4 @@ try {
 const csv=ledger.join('\n')+'\n'
 if(process.argv.includes('--write78'))writeFileSync('docs/spaces/approaches78.csv',csv)
 assert.equal(readFileSync('docs/spaces/approaches78.csv','utf8'),csv)
-console.log('18 Grand approaches, 90 furniture positions, 36 press leaves and 18 washstands checked')
+console.log('18 Grand approaches, 92 furniture positions, 36 press leaves and 18 washstands checked')

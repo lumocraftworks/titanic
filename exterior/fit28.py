@@ -54,8 +54,6 @@ def study(nav):
                         w,h=depth,length
                     if x-w/2<l+.09 or x+w/2>r-.09 or s-h/2<a+.09 or s+h/2>b-.09:continue
                     if any(abs(x-u)<(w+W)/2+.053 and abs(s-v)<(h+H)/2+.035 for u,v,W,H in blocked):continue
-                    # Low fore lights immediately above berth height.
-                    if name in ("C-7","C-8") and abs(x)+w/2>12.11 and s-h/2<16.27:continue
                     if tall and abs(x)+w/2>12.15 and any(abs(o['s']-s)<h/2+.4 and o['hand']*x>0 for o in nav['cabinLights']):continue
                     if abs(x-X)<w/2+.30 and abs(s-S)<h/2+.30:continue
                     blocked.append((x,s,w,h))
@@ -125,6 +123,17 @@ def study(nav):
             for hand in (1,-1):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
+            return
+        if name in ('C-7','C-8'):
+            # Study 203. The two lowers end together at the after wall.
+            # Draw the inboard one first to carry the stowed No. 2.
+            hand=1 if l>0 else -1
+            fixed('Bed',hand*9.9675,b-1.085,.76,1.97,hand,0)
+            fixed('Bed',hand*12.18,b-1.085,.74,1.97,-hand,0)
+            fixed('Desk',hand*11.56,b-.335,.44,.47,1,1)
+            fixed('Basin',(l+r)/2,a+.34,.73,.48,-1,1)
+            fixed('Press',hand*10,a+.345,.73,.49,-1,1)
+            fixed('Seat',hand*11.825,a+.345,.49,.49,-1,1)
             return
         if name in ('C-1','C-2','C-3','C-4','C-5','C-6'):
             # Study 199. Fig 106 puts the D.T. ahead of the bed at the
@@ -388,7 +397,7 @@ def loose(nav,batches,deck,inventory,level):
             cabin=int(name[2:]) if name.startswith('C-') and name[2:].isdigit() else None
             optional=cabin in PULLMAN
             usual=cabin and places(cabin)==3
-            if bed and (name!='C-7' or x<11) and (optional or usual) and name not in nav['pullman']+nav['upper29']:
+            if bed and (optional or usual) and name not in nav['pullman']+nav['upper29']:
                 # Inferred folded panel, hinges and latch. Keep the bed clear.
                 nav['pullman' if optional else 'upper29'].append(name)
                 box('deck',0,-D+.056,1.233,length-.035,.092,.69)
@@ -417,7 +426,7 @@ def loose(nav,batches,deck,inventory,level):
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
                     foot=0
-                    if name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-111','C-118','C-113','C-120'):
+                    if name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-111','C-118','C-113','C-120'):
                         assert not axis and bed
                         foot=deck(x+sign*v,s+sign*u,'C')-deck(x,s,'C')-.002
                     rod('deck',u,v,foot,H-foot,.032)
@@ -453,7 +462,11 @@ def loose(nav,batches,deck,inventory,level):
             z=.43 if style=='Seat' else .78
             for j in [-1,1]:
                 for k in [-1,1]:
-                    turn(part,'deck',j*(L-.06),k*(D-.055),[(0,.032),(.055,.036),(.107,.023),
+                    foot=0
+                    if name in ('C-7','C-8'):
+                        assert axis
+                        foot=deck(x+sign*j*(L-.06),s-sign*k*(D-.055),'C')-deck(x,s,'C')-.002
+                    turn(part,'deck',j*(L-.06),k*(D-.055),[(foot,.032),(.055,.036),(.107,.023),
                         (z-.132,.027),(z-.104,.041),(z-.074,.027),(z,.033)],7)
             seat(part,'chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049,.041,.008)
             numbered=style=='Basin' and level in ('B','C') and name.startswith(level+'-') and name[2:].isdigit()
@@ -471,6 +484,14 @@ def loose(nav,batches,deck,inventory,level):
                 box('deck',0,-.015,.55,length-.04,depth-.065,.205)
                 box('deck',0,D-.037,.568,length-.094,.026,.165)
                 part.rod('buff',(0,D-.024,.65),(0,D-.008,.65),.031,True,12)
+                if name in ('C-7','C-8'):
+                    # Compact aft dressing glass on two shoulders.
+                    for side in (-1,1):
+                        rod('deck',side*.17,-.184,.829,.989,.023)
+                        rod('buff',side*.17,-.184,1.818,.039,.026)
+                    box('deck',0,-.184,1.006,.32,.044,.788)
+                    box('iron',0,-.159,1.045,.28,.011,.706)
+                    for z in (1.006,1.752):box('deck',0,-.181,z,.39,.066,.042)
             if style=='Basin':
                 profile=[(.125,.829),(.169,.909),(.176,.936),(.159,.943),(.145,.911),(.108,.86),(.019,.85)]
                 part.sweep('chalk',[[(r*cos(i*tau/20),.024+r*sin(i*tau/20),z)

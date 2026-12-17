@@ -42,7 +42,7 @@ def install(q,nav,batches):
         region(8.01,13.21,start,end-.05)
         nav['obstacles'].append(['ER',end-.05,end+.01,*sorted((j*8,j*13.42))])
         # No transfer through K. Approach aft of the Hall compressor beds.
-        lane=10.64*j
+        lane=11.32*j
         cross=122.65
         nav['plantWalks'].append([[j*2.57,cross,'ER'],[lane,cross,'ER'],[lane,120.85,'ER'],[lane,128.87,'ER']])
         # Guard the edge of the trial flat, leaving the view aft clear.

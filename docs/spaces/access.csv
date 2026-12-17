@@ -1734,7 +1734,7 @@ X1410,door,Wardrobe B-76,model · B Deck exhibit 14b · fit inferred,0.824,B024,
 X1411,door,Wardrobe B-78,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,109.19,-8.14,B
 X1412,door,Wardrobe B-82,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,112.17,-8.14,B
 X1413,door,Wardrobe B-84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,116.9,-8.14,B
-X1414,door,Wardrobe B-88,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,119.88,-8.14,B
+X1414,door,Wardrobe B-88,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,120.93,-8.14,B
 X1415,door,Wardrobe B-90,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,127.51,-8.14,B
 X1416,door,Fish store,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,136.815,-9.49,B
 X1417,door,Galley larder,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,138.085,-9.49,B
@@ -1758,7 +1758,7 @@ X1434,door,Wardrobe B-75,model · B Deck exhibit 14b · fit inferred,0.824,B025,
 X1435,door,Wardrobe B-77,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,109.19,8.14,B
 X1436,door,Wardrobe B-81,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,112.17,8.14,B
 X1437,door,Wardrobe B-83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,116.9,8.14,B
-X1438,door,Wardrobe B-87,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,119.88,8.14,B
+X1438,door,Wardrobe B-87,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,120.93,8.14,B
 X1439,door,Wardrobe B-89,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,127.51,8.14,B
 X1440,door,Chef’s larder,model · B Deck exhibit 14b · fit inferred,0.824,B036,1,B,138.56,1.89,B
 X1441,door,Fruit and flowers,model · B Deck exhibit 14b · fit inferred,0.824,B036,1,B,138.56,3.28,B
@@ -1886,3 +1886,5 @@ X1541,flight,Switchboard gallery,model · electrical account · gallery stair in
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,2,Orlop,161.05,2.91,EP
 X1542,door,Brine return tank room,model · comparative G plate · internal door fit inferred,0.825,G038,1,G,140.02,-12.47,i
 X1543,door,Paint store,model · comparative G plate · internal door fit inferred,0.675,G038,1,G,129.84,-13.25,i
+X1544,door,Narrow compartment · port,model · 14b narrow division · use unknown · swing inferred,0.7,B024,1,B,118.915,-5.5,B
+X1545,door,Narrow compartment · starboard,model · 14b narrow division · use unknown · swing inferred,0.7,B025,1,B,118.915,5.5,B

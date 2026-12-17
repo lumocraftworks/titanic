@@ -12456,7 +12456,8 @@
     "X1412",
     "X1413",
     "X1414",
-    "X1415"
+    "X1415",
+    "X1544"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -12720,7 +12721,8 @@
     "X1436",
     "X1437",
     "X1438",
-    "X1439"
+    "X1439",
+    "X1545"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -88481,7 +88483,7 @@
    "points": [
     [
      "B",
-     119.88,
+     120.93,
      -8.14,
      "B"
     ]
@@ -88917,7 +88919,7 @@
    "points": [
     [
      "B",
-     119.88,
+     120.93,
      8.14,
      "B"
     ]
@@ -91016,6 +91018,42 @@
    "width": 0.675,
    "grade": "model · comparative G plate · internal door fit inferred",
    "id": "X1543"
+  },
+  {
+   "kind": "door",
+   "name": "Narrow compartment · port",
+   "width": 0.7,
+   "points": [
+    [
+     "B",
+     118.915,
+     -5.5,
+     "B"
+    ]
+   ],
+   "grade": "model · 14b narrow division · use unknown · swing inferred",
+   "id": "X1544",
+   "spaces": [
+    "B024"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "Narrow compartment · starboard",
+   "width": 0.7,
+   "points": [
+    [
+     "B",
+     118.915,
+     5.5,
+     "B"
+    ]
+   ],
+   "grade": "model · 14b narrow division · use unknown · swing inferred",
+   "id": "X1545",
+   "spaces": [
+    "B025"
+   ]
   }
  ]
 }

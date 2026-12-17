@@ -27,12 +27,12 @@ for(const [name,x,s] of plant){
  if(name==='MainFeed')for(const hand of [-1,1])
    assert(meshes.some(([n,u,v,z])=>n.includes('Chest100.buff')&&near(u,x+inward*.392)&&near(v,s+hand*.156,.02)&&near(z,.462,.02)),'chest bolts')
  assert(meshes.some(([n,u,v,z])=>n.includes('SteamPair100.iron')&&near(v,s+.209)&&near(Math.hypot(u-x-inward*.287,z-h-.465),.047)))
- const pos={x:-inward*10.64,y:-s,level:'ER'}
- const dx=(-inward*11.12-pos.x)/40
+ const pos={x:-inward*11.32,y:-s,level:'ER'}
+ const dx=(-inward*11.45-pos.x)/40
  assert(clear(pos.x,pos.y,pos.level))
  for(const dir of [1,-1]){
    for(let j=0;j<40;j++)move(pos,dir*dx,0)
-   assert(near(pos.x,dir>0?-inward*11.12:-inward*10.64))
+   assert(near(pos.x,dir>0?-inward*11.45:-inward*11.32))
  }
 }
 assert(clear(-1.18,-127.27,'ER'))

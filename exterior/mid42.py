@@ -10,6 +10,9 @@ LANE=(ALLEY+CORE)/2
 HALL=START
 CROSSES=(83.10,88.40,93.70)
 BANKS=(79.84,87.55,95.26,102.97,110.68,118.39,129)
+# Study 202. The last pair starts after a narrow compartment. Keep
+# the existing vestibule centre independent of this fitted partition.
+RETURN=BANKS[-2]+1.05
 
 
 def lining(s,w):
@@ -22,7 +25,7 @@ def side_light(s,w):
     # of each bank. Their shorter entrance bounds end at the recess.
     if not BANKS[0]+w/2<s<END-w/2:return False
     dividers=[(a+b)/2 for a,b in zip(BANKS,BANKS[1:])]
-    walls=[*BANKS,*dividers,START+PITCH,START+2*PITCH,END]
+    walls=[*BANKS,*dividers,RETURN,START+PITCH,START+2*PITCH,END]
     # Never allow the outside pane to straddle a transverse wall.
     clear=min(abs(s-t) for t in walls)-.05
     span,overhang=lining(s,w)
@@ -53,7 +56,7 @@ def build(q,nav,box,batches,deck):
                 piece(lo,x-w/2)
                 # Study 194. The .86 m MidLeaf frames end at 2.099.
                 # Lap the fixed head without lowering the open passages.
-                piece(x-w/2,x+w/2,2.08 if w==.86 else 2.12)
+                piece(x-w/2,x+w/2,2.08 if w in (.86,.736) else 2.12)
                 lo=x+w/2
             piece(lo,hi)
         def leaf(label,x,s,axis,turn,w=.86):
@@ -163,6 +166,22 @@ def build(q,nav,box,batches,deck):
             p=approach(m)+[(8.07,m)]
             openings.append(['Cabin vestibule',m,side*ALLEY,1.12])
             if i:wall('s',a,ALLEY,13.36)
+            if a==BANKS[-2]:
+                # Exhibit 14b shows narrow spaces on both sides. No
+                # supported assignment or through route at the shell.
+                centre=(a+RETURN)/2
+                entry=5.50
+                wall('s',RETURN,ALLEY,13.36)
+                # Retain room for the grip and hinge barrel when open.
+                wall('x',entry,a,RETURN,(centre,.736))
+                label='Narrow compartment · '+tag
+                rooms.append([label,a,RETURN,*edges(entry,13.36)])
+                d=Parts(batches,'MidLeaf',zone(centre),
+                        (side*entry,centre,deck(side*entry,centre,'B')),(0,-1))
+                door(d,.700,2.02)
+                leaves[-1].update(level='B',kind='public',label=label,turn=-side,study=202)
+                route(approach(centre)+[(8.35,centre),(12.70,centre)])
+                a=RETURN
             wall('x',ALLEY,a,b,(m,1.12),((m+.56+b)/2,.86))
             for direction,edge,n in [(-1,a,base),(1,b,base+2)]:
                 t=m+direction*.56

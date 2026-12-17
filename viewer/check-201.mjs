@@ -17,7 +17,7 @@ for(const region of ['amidships','after']){
  scene.traverse(o=>{
    if(!o.isMesh)return
    const name=o.userData.name
-   if(!/PlantPlatforms|Wing201|PlantFrames|MainFeed|Hotwell|PlantMain|Feed177|Pair177|FeedChest64|SteamPair100|Weir185|Branch185|AuxAir|AuxCirculator|AuxCondenser|Neck193|Twin148|Drive152|HallDuplex/.test(name))return
+   if(!/PlantPlatforms|Wing201|ControlTank|Tank189|Seat189|PlantFrames|MainFeed|Hotwell|PlantMain|Feed177|Pair177|FeedChest64|SteamPair100|Weir185|Branch185|AuxAir|AuxCirculator|AuxCondenser|Neck193|Twin148|Drive152|HallDuplex/.test(name))return
    o.material.side=DoubleSide
    o.geometry.boundsTree=new MeshBVH(o.geometry)
    o.raycast=acceleratedRaycast
@@ -61,7 +61,7 @@ for(const [hand,row,k,l,cols] of [[-1,108,970,447,[950,909,863,823,791,750]],[1,
  }
  // Approach the platform inboard of both pump rows. Return along the
  // same flat without entering another compartment or crossing a bed.
- const path=[[hand*2.57,122.65],[hand*10.64,122.65],[hand*10.64,120.85],[hand*10.64,129.17]]
+ const path=[[hand*2.57,122.65],[hand*11.32,122.65],[hand*11.32,120.85],[hand*11.32,129.17]]
  if(hand>0)path.push([8.36,129.17],[8.36,132.54])
  for(const speed of [1,3,6]){
    const pos={x:path[0][0],y:-path[0][1],level:'ER'}

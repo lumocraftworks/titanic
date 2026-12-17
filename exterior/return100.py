@@ -58,7 +58,7 @@ def valves(q,nav,batches):
                     d.rod('iron',(u,0,h),(u,a-b,h),.054,True,12)
                     for y in [-.16,a-b+.16]:
                         d.rod('port',(u,y-.026,h),(u,y+.026,h),.074,True,12)
-            nav['plantWalks'].append([[hand*10.64,a,'ER'],[hand*10.64,b,'ER']])
+            nav['plantWalks'].append([[hand*11.32,a,'ER'],[hand*11.32,b,'ER']])
 
 
 def exhaust(q,batches,hand):

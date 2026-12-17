@@ -373,3 +373,7 @@ The [B Deck window register](spaces/bays194.csv) records [remaining conflicts wi
 ## Studies 198–201
 
 [Exhibit 14b](https://catalog.archives.gov/id/5722336) informs the [stepped B Deck reveals](sprint198.md) and [forward C Deck berths](sprint199.md). Compare [figure 106](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/94b-PlanOfStateroomsOnCDeck-ForwardOfGrandEntrance.jpg). The [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) shows the [paint store](sprint200.md). [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) resolves the [pump arrangement in the wings](sprint201.md).
+
+## Studies 202–205
+
+[Exhibit 14b](https://catalog.archives.gov/id/5722336) supports [two B Deck divisions of unknown use](sprint202.md). Compare [C-7 and C-8](sprint203.md) with [figure 106](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/94b-PlanOfStateroomsOnCDeck-ForwardOfGrandEntrance.jpg). The [construction account](https://www.encyclopedia-titanica.org/building-of-the-hulls.html) informs [cargo framing](sprint204.md). [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) suggests the positions of the [control tanks](sprint205.md).

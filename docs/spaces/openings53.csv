@@ -732,7 +732,7 @@ X1410,Moving assembly,B,104.46,-8.14,Wardrobe B-76,B024,model · B Deck exhibit 
 X1411,Moving assembly,B,109.19,-8.14,Wardrobe B-78,B024,model · B Deck exhibit 14b · fit inferred,1155,MidLeaf,X1435,Matching families
 X1412,Moving assembly,B,112.17,-8.14,Wardrobe B-82,B024,model · B Deck exhibit 14b · fit inferred,1159,MidLeaf,X1436,Matching families
 X1413,Moving assembly,B,116.9,-8.14,Wardrobe B-84,B024,model · B Deck exhibit 14b · fit inferred,1161,MidLeaf,X1437,Matching families
-X1414,Moving assembly,B,119.88,-8.14,Wardrobe B-88,B024,model · B Deck exhibit 14b · fit inferred,1165,MidLeaf,X1438,Matching families
+X1414,Moving assembly,B,120.93,-8.14,Wardrobe B-88,B024,model · B Deck exhibit 14b · fit inferred,1165,MidLeaf,X1438,Matching families
 X1415,Moving assembly,B,127.51,-8.14,Wardrobe B-90,B024,model · B Deck exhibit 14b · fit inferred,1167,MidLeaf,X1439,Matching families
 X1416,Moving assembly,B,136.815,-9.49,Fish store,B033,model · B Deck exhibit 14b · fit inferred,1173,MidLeaf,,No reflected match
 X1417,Moving assembly,B,138.085,-9.49,Galley larder,B033,model · B Deck exhibit 14b · fit inferred,1174,MidLeaf,,No reflected match
@@ -756,7 +756,7 @@ X1434,Moving assembly,B,104.46,8.14,Wardrobe B-75,B025,model · B Deck exhibit 1
 X1435,Moving assembly,B,109.19,8.14,Wardrobe B-77,B025,model · B Deck exhibit 14b · fit inferred,1210,MidLeaf,X1411,Matching families
 X1436,Moving assembly,B,112.17,8.14,Wardrobe B-81,B025,model · B Deck exhibit 14b · fit inferred,1214,MidLeaf,X1412,Matching families
 X1437,Moving assembly,B,116.9,8.14,Wardrobe B-83,B025,model · B Deck exhibit 14b · fit inferred,1216,MidLeaf,X1413,Matching families
-X1438,Moving assembly,B,119.88,8.14,Wardrobe B-87,B025,model · B Deck exhibit 14b · fit inferred,1220,MidLeaf,X1414,Matching families
+X1438,Moving assembly,B,120.93,8.14,Wardrobe B-87,B025,model · B Deck exhibit 14b · fit inferred,1220,MidLeaf,X1414,Matching families
 X1439,Moving assembly,B,127.51,8.14,Wardrobe B-89,B025,model · B Deck exhibit 14b · fit inferred,1222,MidLeaf,X1415,Matching families
 X1440,Moving assembly,B,138.56,1.89,Chef’s larder,B036,model · B Deck exhibit 14b · fit inferred,1228,MidLeaf,,No reflected match
 X1441,Moving assembly,B,138.56,3.28,Fruit and flowers,B036,model · B Deck exhibit 14b · fit inferred,1229,MidLeaf,,No reflected match
@@ -825,3 +825,5 @@ X1533,Moving assembly,E,170,-4.86,E Deck · After linen room,E070 E071,model · 
 X1534,Moving assembly,E,201.56,-6.7,E Deck · Port stern accommodation,E079 E080,model · service space inferred,1261,LowerLeaf,,No reflected match
 X1542,Moving assembly,G,140.02,-12.47,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1361,LowerLeaf,,No reflected match
 X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G plate · internal door fit inferred,1362,LowerLeaf,,No reflected match
+X1544,Moving assembly,B,118.915,-5.5,Narrow compartment · port,B024,model · 14b narrow division · use unknown · swing inferred,1363,MidLeaf,X1545,Matching families
+X1545,Moving assembly,B,118.915,5.5,Narrow compartment · starboard,B025,model · 14b narrow division · use unknown · swing inferred,1364,MidLeaf,X1544,Matching families

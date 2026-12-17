@@ -15,13 +15,15 @@ scene.traverse(o=>{
 })
 const tank=q.keel+q.plant.tank-q.levels.ER
 function levels(mesh,x,s,...targets){
- const ray=new Raycaster(new Vector3(x,q.levels.ER+2.2,s),new Vector3(0,-1,0))
+ const ray=new Raycaster(new Vector3(x,q.levels.ER+2.8,s),new Vector3(0,-1,0))
  const heights=ray.intersectObject(parts.get('after.'+mesh),false).map(h=>h.point.y-q.levels.ER)
  for(const z of targets)assert(heights.some(v=>Math.abs(v-z)<.001),[mesh,x,s,z,heights])
 }
 const tanks=nav.aux49.filter(([n])=>n==='FeedTank'||n==='ControlTank')
 assert.equal(tanks.length,4)
-for(const [n,x,s,w,l] of tanks){
+for(const [n,x,s,w,l,,rise] of tanks){
+ const control=n==="ControlTank",bottom=control?0:tank
+ const beam=w/2-.16
  const hand=Math.sign(x),L=q.plant.limits[1]
  assert((s-L)*(n==='FeedTank'?1:-1)>l/2+.16)
  const [x0,a,,x1,b]=nav.plant.shaftLines.find(([X])=>Math.sign(X)===hand)
@@ -29,27 +31,27 @@ for(const [n,x,s,w,l] of tanks){
    const shaft=Math.abs(x0+(x1-x0)*(t-a)/(b-a))
    assert(Math.abs(x)-w/2>shaft+.49)
  }
- for(const u of [-1.16,0,1.16]){
+ for(const u of [-beam,0,beam]){
    const X=x+u
    for(const k of [-1,1]){
      const S=s+k*.452
-     levels('PlantFrames.port',X,S,tank)
-     levels('Seat189.iron',X,S,tank,tank+.033,-.208,-.184,-.165,-.019,0)
-     levels('Seat189.port',X,S,tank+.033,-.208,-.165,-.019)
-     levels(n+'.iron',X,S,0,1.86)
+     levels(control?'PlantPlatforms.port':'PlantFrames.port',X,S,bottom)
+     levels('Seat189.iron',X,S,bottom,bottom+.033,rise-.208,rise-.184,rise-.165,rise-.019,rise)
+     levels('Seat189.port',X,S,bottom+.033,rise-.208,rise-.165,rise-.019)
+     levels(n+'.iron',X,S,rise,rise+1.86)
      for(const i of [-1,1])for(const j of [-1,1])
-       levels('Seat189.buff',X+i*.084,S+j*.084,tank+.061)
+       levels('Seat189.buff',X+i*.084,S+j*.084,bottom+.061)
    }
  }
  for(const k of [-1,1]){
-   levels('Tank189.iron',x+k*.16,s,2.027+.013*Math.cos(Math.PI/8))
-   levels('Tank189.port',x+k*1.31,s+.556,0,1.86)
+   levels('Tank189.iron',x+k*.16,s,rise+2.027+.013*Math.cos(Math.PI/8))
+   levels('Tank189.port',x+k*(w/2-.01),s+.556,rise,rise+1.86)
  }
  // A plain hatch face between the two ends of the central strap.
- const v=new Vector3(x,q.levels.ER+2.15,s)
+ const v=new Vector3(x,q.levels.ER+rise+2.15,s)
  const top=new Raycaster(v,new Vector3(0,-1,0),0,.4)
  const hits=top.intersectObject(parts.get('after.'+n+'.port'),false)
- assert(hits.length>0&&hits.every(h=>h.point.y>=q.levels.ER+1.86-.001))
+ assert(hits.length>0&&hits.every(h=>h.point.y>=q.levels.ER+rise+1.86-.001))
 }
 const p={level:'ER',x:4,y:-141.99}
 assert(clear(p.x,p.y,p.level))

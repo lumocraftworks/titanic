@@ -363,7 +363,7 @@ export function forwardCode(name){
  if(name.startsWith('Bath '))return 'BT'+name.split(' ')[1]
  if(name.startsWith('B-'))return 'B'+name.slice(2).padStart(2,'0')
  const [room,side]=name.split(' · ')
- const code={'Second-class vestibule':'BVEST','Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
+ const code={'Narrow compartment':'BSTRIP','Second-class vestibule':'BVEST','Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
    'Gentlemen’s lavatory':'BWC','Ladies’ lavatory':'BWC',Pantry:'BPAN'}[room]
  if(!code)throw Error('Missing B Deck shortcut for '+name)
  return code+(side==='port'?'P':'S')
@@ -372,6 +372,12 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
  const code=forwardCode(name)
  if(shortcuts.includes(code))continue
  const [x,s]=paths.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
+ if(code==='BSTRIPP'||code==='BSTRIPS'){
+   // Look back at the existing passage. No fixtures assumed here.
+   views.push([name,x,-s,Math.sign(x)*-Math.PI/2,-.11,'B'])
+   shortcuts.push(code)
+   continue
+ }
  // Aim between twin beds so the folded upper and the window are in view.
  const beds=fits.filter(([label,type])=>label===name&&type==='Bed')
  const [,,cx,v]=fits.find(([label,type])=>label===name&&(!['B07','B08'].includes(code)||type==='Sofa'))
@@ -426,6 +432,10 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['COURT175','G Deck · Court side passage',-5.98,14.235,-Math.PI/2,-.13,'g'],
  ['HATCH176','G Deck · No. 2 hatch sleeping bay',5.32,2.89,Math.PI/2,-.32,'g'],
  ['PAIR177','Main feed pumps · Paired controls',9.84,121.665,1.571,-.12,'ER'],
+ ['STRIP202','B Deck · Narrow compartment entrance',-3.96,118.915,-Math.PI/2,-.16,'B'],
+ ['TRIPLE203','C Deck · C-7 staggered berths',11.07,16.30,3.24,-.36,'C'],
+ ['FRAME204','No. 3 hold · Forward frames',1.63,9.14,1.03,.18,'Cargo'],
+ ['TANK205','Engine room · Control tank and pumps',-9.03,126.36,-2.48,-.26,'ER'],
  ['REVEAL198','B Deck · B-90 stepped reveal',-11.30,125.70,-.91,-.09,'B'],
  ['FORE199','C Deck · C-1 paired berths',1.54,17.48,.15,-.39,'C'],
  ['PAINT200','G Deck · Paint store entrance',-13.25,128.35,Math.PI,-.24,'i'],
@@ -445,7 +455,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LIGHT182','B Deck · Forward cabin lights',-1.50,20.73,-.17,-.04,'B'],
  ['HEAT183','C Deck · Electric cabin heater',-11.78,56.34,-1.64,-.92,'C'],
  ['TIER184','E Deck · Forward of turbine store',5.99,142.50,-1.57,-.29,'E'],
- ['HOT185','Engine room · Hotwell pump trial',-10.15,128.045,-Math.PI/2,-.16,'ER'],
+ ['HOT185','Engine room · Hotwell pump trial',-11.30,127.74,-.91,-.37,'ER'],
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['WATCH179','G Deck · Forward crew berths',-1.11,-18.80,-.08,-.30,'g'],
  ['CASING180','E Deck · Turbine casing berths',5.99,145.46,-1.57,-.29,'E'],

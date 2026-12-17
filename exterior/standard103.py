@@ -44,6 +44,9 @@ def build(q,nav,batches,deck):
         # The optional unit above No. 1 occupies the outboard partition.
         _,_,_,station,*_=next(t for t in nav['fit28'] if t[0]==name and t[1]=='Bed')
         bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','199')
+    for name in ('C-7','C-8'):
+        station=next(t[3] for t in nav['fit28'] if t[0]==name and t[1]=='Bed')
+        bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','203')
     for name in ('C-111','C-118'):
         station=next(t[3] for t in nav['fit28'] if t[:2] in ([name,'Bed'],(name,'Bed')))
         bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','195')
@@ -60,7 +63,10 @@ def build(q,nav,batches,deck):
 def bedside(nav,batches,deck,name,section,study,across=False,outer=False):
     _,a,b,l,r,_=next(row for row in nav['accommodation'] if row[0]==name)
     beds=[row for row in nav['fit28'] if row[0]==name and row[1]=='Bed']
-    if study=='199':
+    if study=='203':
+        folded,bed=beds
+        assert abs(folded[2])<abs(bed[2]) and name in nav['upper29']
+    elif study=='199':
         folded,bed=beds
         assert abs(folded[2])>abs(bed[2]) and name in nav['pullman']
     elif name in ('C-111','C-118','C-113','C-120'):
@@ -68,7 +74,7 @@ def bedside(nav,batches,deck,name,section,study,across=False,outer=False):
     else:
         bed,=beds
     _,_,x,s,w,length,d,axis=bed
-    assert not axis and name not in nav['upper29']
+    assert not axis and (study=='203' or name not in nav['upper29'])
     if name in ('C-111','C-118'):
         # Keep reading fittings on the lower opposite the folded upper.
         assert name in nav['pullman'] and abs(beds[0][2])>2 and abs(x)<1

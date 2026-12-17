@@ -49,7 +49,7 @@ try{
    assert(await p.locator('#reviewList details:first-child button').isVisible())
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(3)')
-   assert.match(await p.innerText('#reviewCount'),/1362 records/)
+   assert.match(await p.innerText('#reviewCount'),/1364 records/)
    await click('#reviewGroups button:nth-child(4)')
    assert.match(await p.innerText('#reviewCount'),/2050 records/)
    await click('#reviewGroups button:nth-child(2)')

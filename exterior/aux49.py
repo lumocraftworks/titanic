@@ -13,6 +13,7 @@ def build(q,nav,batches):
     def item(name,x,s,w,length,**dims):
         nav['obstacles'].append(['ER',s-length/2,s+length/2,x-w/2,x+w/2])
         rise=1.36 if name in ('Circulator','DualAir') or (name=='Bilge' and s>M-1) else 0
+        if name=="ControlTank":rise=.36
         inventory.append([name,x,s,w,length,dims,rise])
         return Parts(batches,name,zone(s),(x,s,q.levels['ER']+rise))
     def drum(d,x,y,z,h,r):
@@ -58,19 +59,23 @@ def build(q,nav,batches):
         from filters160 import filter_set
         for u in [3.47,4.51]:
             filter_set(item('FeedFilter',hand*u,K+.69,.94,.94))
-        for s,name in [(L-.92,'ControlTank'),(L+.94,'FeedTank')]:
-            d=item(name,hand*7.28,s,2.64,1.25)
-            d.box('iron',0,0,0,2.6,1.21,1.86,True)
+        # The square outlines on plate VIII sit beside the hotwell sets.
+        # Allow for the trial inspection lane on the inboard face of each pump.
+        for s,name in [(128.045,'ControlTank'),(L+.94,'FeedTank')]:
+            control=name=='ControlTank'
+            radius=.62 if control else 1.32
+            d=item(name,hand*(10.36 if control else 7.28),s,2*radius,1.25)
+            d.box('iron',0,0,0,2*radius-.04,1.21,1.86,True)
             for j in [-1,0,1]:
                 if j:
-                    d.box('port',j*1.16,0,0,.055,1.25,1.9,True)
+                    d.box('port',j*(radius-.16),0,0,.055,1.25,1.9,True)
                 else:
                     for k in [-1,1]:
                         d.box('port',0,k*.61,0,.055,.03,1.9,True)
                         d.box('port',0,k*.495,1.86,.055,.26,.04,True)
             drum(d,0,0,1.86,.09,.32)
             from tank189 import fit as seat
-            seat(q,d,hand)
+            seat(q,d,hand,radius,control)
         for sign in (-1,1):
             # Pump and compound drive share a transverse shaft.
             s=centre+sign*5.14

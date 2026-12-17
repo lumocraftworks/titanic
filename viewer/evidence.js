@@ -15,7 +15,11 @@ export function evidence(place,d){
    items.push([key,text])
    if(source)links.set(source[1],source[0])
  }
- if(/second-class room/i.test(title)&&title.startsWith('F Deck')){
+ const division=title.startsWith('B Deck · Narrow compartment · ')
+ if(division){
+   add('Use','Unknown. The B Deck strip shows a narrow division on each side without a legible use.',exhibit)
+   add('Layout','The model fits a 1.05 m strip between the bedroom banks. The outer wall stays closed.')
+ }else if(/second-class room/i.test(title)&&title.startsWith('F Deck')){
    add('Use','The inquiry records 64 second-class rooms in three compartments on F Deck. This individual assignment is estimated.',inquiry)
    add('Layout',layout,plans('F'))
  }else if(/^B Deck · B-\d+$/.test(title)){
@@ -37,7 +41,9 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.gate55){
+   if(d.study===202){
+     add('Opening','The plan shows an opening at the inboard end. The recess, 700 mm leaf and inward swing are estimates.',exhibit)
+   }else if(d.gate55){
      const id=Number(d.gate55.slice(1))
      const k=d.across||({d:'D',j:'D',L:'C',T:'Boat'})[d.level]||d.level
      const strip=['Court exhibit 14b · '+k+' Deck strip',exhibit[1]]
@@ -83,7 +89,7 @@ export function evidence(place,d){
    if(d.roundLight)add('Glazing','One round pane passes through the panel. Its diameter and placement are estimated.')
  }
  if(!items.length)return null
- return {title,items,links:[...links],summary:d?'Door evidence':items[0][1]===unreviewed?'Use unverified · layout estimated':
+ return {title,items,links:[...links],summary:d?'Door evidence':division?'Division shown · use unknown':items[0][1]===unreviewed?'Use unverified · layout estimated':
    items[0][1].startsWith('Proposed')?'Use and layout proposed':items[0][0]==='Access'?'Access estimated':
    title==='F Deck · Second-class room'?'Room group documented · layout estimated':'Use documented · layout estimated'}
 }

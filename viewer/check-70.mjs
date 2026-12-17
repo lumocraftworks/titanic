@@ -75,7 +75,7 @@ for(const [i,id] of ids.entries()){
    for(const h of [2.06,2.11,2.15])assertNear(hit(x+dx,b-.18,h,0,1,0,.4),.1395,.003)
  }
  const fit=nav.fit28.filter(([n])=>n===name)
- assert.deepEqual(fit.map(o=>o[1]).sort(),['Basin','Bed','Press','Seat','Sofa'])
+ assert.deepEqual(fit.map(o=>o[1]).sort(),['Basin','Bed','Bed','Desk','Press'])
  for(const [j,[,,u,v,w,h]] of fit.entries()){
    assert(u-w/2>l&&u+w/2<r&&v-h/2>a&&v+h/2<b)
    for(const [,,X,S,W,H] of fit.slice(j+1))

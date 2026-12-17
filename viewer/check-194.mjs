@@ -37,7 +37,7 @@ for(const hand of [-1,1]){
  // lining. The short vestibule returns stop well inboard of these lights.
  const walls=nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&Math.max(l*hand,r*hand)>=13.30&&
    Math.min(l*hand,r*hand)<=13.20&&b>=79.8&&a<=136.3).sort((a,b)=>a[1]-b[1])
- assert.equal(walls.length,16)
+ assert.equal(walls.length,17)
  for(const [,a,b] of walls){
    const mid=(a+b)/2
    const x=13.16*hand
@@ -50,7 +50,7 @@ for(const hand of [-1,1]){
  }
  const rooms=nav.midRooms.filter(([,a,b,l,r])=>a<136.2&&Math.max(l*hand,r*hand)>13)
    .sort((a,b)=>a[1]-b[1])
- assert.equal(rooms.length,15)
+ assert.equal(rooms.length,16)
  const bays=schedule[side].bays.filter(([s])=>s===49.1||s>79.84&&s<136.2)
  assert.equal(bays.length,hand<0?29:28)
  for(const [s,w] of bays){
@@ -126,9 +126,9 @@ for(const hand of [-1,1]){
 }
 assert.equal(through,47)
 assert.equal(held,10)
-const leaves=nav.leaves.filter(d=>d.family==='MidLeaf'&&abs(d.w-.824)<.001&&
+const leaves=nav.leaves.filter(d=>d.family==='MidLeaf'&&(abs(d.w-.824)<.001||d.study===202)&&
    !d.label.startsWith('Smoking-room '))
-assert.equal(leaves.length,102)
+assert.equal(leaves.length,104)
 for(const d of leaves){
  const {x,s,z,ux,us,w}=d
  const zone=s<128?'amidships':'after'

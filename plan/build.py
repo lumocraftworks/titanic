@@ -351,7 +351,7 @@ for link in junctions:
     link.update(width=1.32,grade=basis)
     links.append(link)
 for leaf in nav['leaves']:
-    if leaf['family']!='MidLeaf' or leaf.get('study')==43:continue
+    if leaf['family']!='MidLeaf' or leaf.get('study') in (43,202):continue
     name=leaf['label']
     record=dict(kind='door',name=name,width=leaf['w'],grade=basis,
                 points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']])
@@ -682,6 +682,12 @@ x,s=nav['paint200']['gate']
 links.append(dict(kind='door',name='Paint store',spaces=['G038'],
                   points=[['G',s,x,'i']],face='f',width=.675,
                   grade='model · comparative G plate · internal door fit inferred'))
+# Preserve published link IDs when adding the two B Deck doors.
+for d in nav['leaves']:
+    if d.get('study')==202:
+        links.append(dict(kind='door',name=d['label'],width=d['w'],
+                          points=[['B',round(d['s'],4),round(d['x'],4),'B']],
+                          grade='model · 14b narrow division · use unknown · swing inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

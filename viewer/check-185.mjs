@@ -58,7 +58,7 @@ for(const [j,points] of groups.entries()){
      ring('Branch185.buff',.372,.073*Math.cos(a),h+.073*Math.sin(a),.009,6,'u')
    }
  }
- const eye=new Vector3(10.15*Math.sign(x),q.levels.ER+1.65,s)
+ const eye=new Vector3(11.32*Math.sign(x),q.levels.ER+1.65,s)
  const goal=new Vector3(x-.089*Math.sign(x),q.levels.ER+mid,s)
  const ray=new Raycaster(eye,goal.clone().sub(eye).normalize(),0,eye.distanceTo(goal)+.05)
  const hit=ray.intersectObjects(scenes,true)[0]
@@ -67,11 +67,11 @@ for(const [j,points] of groups.entries()){
 }
 for(const hand of [-1,1]){
  const pair=pumps.filter(([,x])=>Math.sign(x)===hand).sort((a,b)=>a[2]-b[2])
- const p={x:hand*10.64,y:-pair[0][2],level:'ER'}
+ const p={x:hand*11.32,y:-pair[0][2],level:'ER'}
  for(const i of [1,0]){
    const step=(-pair[i][2]-p.y)/24
    for(let t=0;t<24;t++)move(p,0,step)
-   assert(near(p.x,hand*10.64)&&near(p.y,-pair[i][2]))
+   assert(near(p.x,hand*11.32)&&near(p.y,-pair[i][2]))
  }
 }
 console.log('Four equal-bore Weir drives, 16 hold-downs, eight branch faces, 48 studs and both aisle returns')
