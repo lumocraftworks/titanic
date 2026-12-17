@@ -137,7 +137,10 @@ def halls(q,routes,area,solid,box,face):
                     if level=='A':gaps=[FORWARD if fore else AFTER]
                     if level=='B' and fore:gaps=LOBBY
                     for centre,half in gaps:
-                        solid(level,side_start,centre-half,x-.064,x+.064,h)
+                        if level=='T' and fore:
+                            from entrance241 import wall
+                            wall(q,box,routes,x,side_start,centre-half,z,h)
+                        else:solid(level,side_start,centre-half,x-.064,x+.064,h)
                         head=2.12 if level=='B' and fore else 2.17
                         box('shell','chalk',x,centre,z+head,.135,2*half,h-head)
                         for k in [-1,1]:
@@ -253,16 +256,23 @@ def finish(q,batches,deck):
                 for j in [1,3.5]:
                     x,y,z=pt(2*i+1,j)
                     ribs.rod('buff',(x,y,z-.043),(x,y,z+.008),.039,True,10)
+            # Recessed annular seats around the suspension rod.
+            for radius,h in [(.14,2.641),(.204,2.628)]:
+                ribs.pipe('buff',[(radius*cos(i*pi/16),radius*sin(i*pi/16),h) for i in range(33)],.012,True,6)
             for j in [.25,.45]:
                 ribs.pipe('deck',[pt(i/2,j) for i in range(65)],.026,True,8)
         roof.rod('buff',(0,0,2.36),(0,0,2.65),.064,True)
         roof.rod('chalk',(0,0,2.29),(0,0,2.38),.22,True,20)
         width=7.65 if fore else 7.95
         start,end=(48,59.75) if fore else (129,136.2)
-        for side in [-1,1]:
-            roof.box('chalk',side*(width+w)/2,0,2.11,width-w,b-a,.1,True)
-        for u,v in [(start,a),(b,end)]:
-            roof.box('chalk',0,centre-(u+v)/2,2.11,width*2,v-u,.1,True)
+        if fore:
+            from entrance241 import ceiling
+            ceiling(roof,w,a,b,start,end,centre)
+        else:
+            for side in [-1,1]:
+                roof.box('chalk',side*(width+w)/2,0,2.11,width-w,b-a,.1,True)
+            for u,v in [(start,a),(b,end)]:
+                roof.box('chalk',0,centre-(u+v)/2,2.11,width*2,v-u,.1,True)
         for level in ('dCBAT' if fore else 'BA'):
             d=Parts(batches,'Grand.Guard.'+key+level,zone(a),(0,0,0))
             for side in [-1,1]:
@@ -295,6 +305,9 @@ def finish(q,batches,deck):
                     d.rod('iron',point(k/n,.125),point(k/n,.956),.018)
                     d.pipe('iron',[point((k+.5+.48*cos(j*pi/6))/n,.55+.33*sin(j*pi/6)) for j in range(13)],.013,True,5)
                     d.rod('buff',point(k/n,.48),point(k/n,.61),.036,True,6)
+                if fore:
+                    from entrance241 import collars
+                    collars(craft34.fine(d),point,n)
                 for t in ([1] if level==top else [0,1]):
                     d.rod('deck',point(t,0),point(t,1.04),.092,True)
                     d.rod('deck',point(t,1),point(t,1.08),q.newelRadius,True)
@@ -328,8 +341,8 @@ def finish(q,batches,deck):
             craft34.surround(d)
             from grand222 import emblems
             emblems(craft34.fine(d))
-            for x,z in [(.255,.144),(-.15,.104)]:
-                d.rod('iron',(0,.216,1.56),(x,.216,1.56+z),.016,True)
+            from entrance241 import hands
+            hands(d)
 
 def divider(batches,level,point,rise,n):
     """Central newel and lamp studies. All profiles are physical mesh."""

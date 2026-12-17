@@ -107,7 +107,11 @@ def hall(q,batches,deck):
                 panels.extend((start+(i+.5)*pitch,pitch) for i in range(count))
             start=centre+r+.12
         for hand in [-1,1]:
+            if level=='T':
+                from entrance241 import inner
+                inner(q,batches,deck,hand,hand*(width-.067),panel)
             for s,pitch in panels:
+                if level=='T' and s<58.23:continue
                 x=hand*(width-.067)
                 d=Parts(batches,'Detail.Hall.'+level,'bridge',(x,s,deck(x,s,level)),(0,-hand))
                 for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,pitch-.113,h)

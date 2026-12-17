@@ -12,6 +12,9 @@ def pattern(d,hand):
     if d.name in ('Gymnasium','GymAft'):
         from gym31 import lining
         lining(d)
+    elif d.name=='GrandEntrance':
+        from entrance241 import reveal
+        reveal(d)
     x=.355*hand if hand else -.112
     bottom=.046 if hand else .713
     for z in [bottom,1.21]:
