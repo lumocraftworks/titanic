@@ -120,6 +120,20 @@ def study(nav):
             fixed('Bath',r-.47,(a+b)/2,.73,1.55,-1,0)
             fixed('WC',l+.46,b-.48,.57,.76,1,1)
             return
+        # Study 86. Keep an aisle between the two lower berths.
+        if name in ('C-34','C-36'):
+            for hand in (1,-1):
+                fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
+            if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
+            return
+        if name in ('C-52','C-54'):
+            # Mirror the corresponding starboard single across the centreline.
+            fixed('Bed',l+.52,b-1.085 if name=='C-52' else a+1.085,.84,1.97,1,0)
+            fixed('Basin',r-.34,a+.465,.48,.73,-1,0)
+            fixed('Press',r-.355,b-.495,.51,.79,-1,0)
+            fixed('Desk',r-.33,(a+b)/2,.46,.89,-1,0)
+            fixed('Seat',r-.945,b-.345,.49,.49,1,1)
+            return
         if name=='C-38':
             for j in [-1,1]:
                 fixed('Bed',l+.42 if j>0 else r-.42,a+1.1,.64,1.97,j,0)
