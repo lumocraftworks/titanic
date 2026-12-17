@@ -87,18 +87,50 @@ async function setup() {
     i & 4 ? bounds.max.z : bounds.min.z
   ))
   const projected = new T.Box3(), point = new T.Vector3()
-  return seconds => {
-    const w = frame.clientWidth, h = frame.clientHeight
-    if (!w || !h) return
-    const scale = Math.min(devicePixelRatio, 2, Math.sqrt(2100000 / (w*h)))
-    const width = Math.round(w*scale), height = Math.round(h*scale)
-    if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
+  // Coordinates in metres (starboard, up, aft). Each cut starts in motion.
+  // Vertical framing gives the desktop headline space above the subject.
+  const passes = [
+    // Skim the waterline, tracking aft past the bow.
+    { duration: 9, from: [27, -8, -58], to: [35, -3, -6],
+      lookFrom: [4, -4, -27], lookTo: [11, -1, 26], fov: 39 },
+    // Rise over the lifeboats and look inboard along the boat deck.
+    { duration: 10, from: [22, 16, 9], to: [14, 22, 71],
+      lookFrom: [9, 5, 35], lookTo: [4, 6, 97], fov: 43 },
+    // Cross the stern quarter, looking forward along the ship.
+    { duration: 8, from: [-78, 43, 246], to: [-34, 32, 272],
+      lookFrom: [0, 0, 177], lookTo: [0, 2, 193], fov: 34 }
+  ]
+  const wideDuration = 5, revealDuration = 14
+  const duration = passes.reduce((sum, shot) => sum + shot.duration, wideDuration + revealDuration)
+  const position = new T.Vector3(), target = new T.Vector3()
+  const compactLayout = matchMedia('(max-aspect-ratio: 3/2)')
 
-    // One uninterrupted orbit. Climb over the ends and descend along the hull.
-    const angle = -0.32 - seconds * Math.PI / 68
+  function direct(seconds, w, h) {
+    const compact = compactLayout.matches
+    const lift = compact ? 0 : 0.12
+    let time = seconds % duration - wideDuration
+    if (time >= 0) {
+      for (const shot of passes) {
+        if (time < shot.duration) {
+          const t = time / shot.duration
+          camera.position.fromArray(shot.from).lerp(position.fromArray(shot.to), t)
+          camera.lookAt(target.fromArray(shot.lookFrom).lerp(position.fromArray(shot.lookTo), t))
+          camera.fov = shot.fov + (compact ? 8 : 0)
+          camera.setViewOffset(w, h, 0, -h*lift, w, h)
+          return
+        }
+        time -= shot.duration
+      }
+    }
+
+    // Pull away from the funnels and keep gliding through the loop boundary.
+    // Match the poster at second zero. Ease the dolly to a stop at full width.
+    const remaining = time < 0 ? 0 : 1 - time / revealDuration
+    const close = T.MathUtils.smoothstep(remaining, 0, 1)
+    const angle = -0.32 - 0.042 * (time < 0 ? time + wideDuration : time - revealDuration)
     const across = Math.cos(angle), along = Math.sin(angle)
     const elevation = 0.19 + 0.44*along*along + 0.07*Math.cos(angle*3)
-    const distance = 270 + 85*across*across
+    const distance = 270 + 85*across*across - 250*close
     camera.position.set(across*Math.cos(elevation), Math.sin(elevation), along*Math.cos(elevation))
       .multiplyScalar(distance).add(centre)
     camera.lookAt(centre)
@@ -109,15 +141,24 @@ async function setup() {
       projected.expandByPoint(point.divideScalar(-point.z))
     }
     const { min, max } = projected
-    const compact = matchMedia('(max-aspect-ratio: 3/2)').matches
     const spanX = (max.x - min.x) / (0.94*w/h)
     const spanY = (max.y - min.y) / (compact ? 0.75 : 0.63)
-    // Smooth the change between width-limited and height-limited framing.
     const span = Math.pow(spanX**8 + spanY**8, 1/8)
-    camera.fov = T.MathUtils.radToDeg(2*Math.atan(span / 2))
+    const fit = T.MathUtils.radToDeg(2*Math.atan(span / 2))
+    camera.fov = T.MathUtils.lerp(fit, compact ? 36 : 29, close)
     const x = (min.x + max.x) / (2*span)
     const y = (min.y + max.y) / (2*span)
-    camera.setViewOffset(w, h, h*x, -h*(y + (compact ? 0 : 0.12)), w, h)
+    camera.setViewOffset(w, h, h*x*(1-close), -h*(y*(1-close) + lift), w, h)
+  }
+
+  return seconds => {
+    const w = frame.clientWidth, h = frame.clientHeight
+    if (!w || !h) return
+    const scale = Math.min(devicePixelRatio, 2, Math.sqrt(2100000 / (w*h)))
+    const width = Math.round(w*scale), height = Math.round(h*scale)
+    if (canvas.width !== width || canvas.height !== height) renderer.setSize(width, height, false)
+
+    direct(seconds, w, h)
     sea.material.uniforms.time.value = seconds * 0.18
     renderer.render(scene, camera)
     if (!canvas.classList.contains('ready')) canvas.classList.add('ready')
