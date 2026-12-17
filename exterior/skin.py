@@ -140,6 +140,7 @@ def plating(q,hull,register):
 
 def openings(skin,register,q):
     """Closed exterior reveals. Coordinates follow the shell, including below C."""
+    from marks251 import surface
     skin.doors={}
     for side,key in [(1,'starboard'),(-1,'port')]:
         data=register[key]
@@ -182,6 +183,7 @@ def openings(skin,register,q):
         for s in [landing,175.6]:hatch(s,-7.37,w,h,'Cargo')
         for s in [166.7,169.4]:hatch(s,-1.53,1.31,1.94,'Landing')
         for s,z,diameter in data['ports']:
+            if surface(q,skin,side,s,z,diameter):continue
             if -2.7<z<0 and (side,s) in skin.cabins:continue
             r=diameter/2
             if any(abs(s-u)<w/2+r and abs(z-v)<h/2+r for u,v,w,h in doors):continue

@@ -1,3 +1,5 @@
+import de250 from '../exterior/ports250.json' with {type:'json'}
+import fg251 from '../exterior/ports251.json' with {type:'json'}
 import de245 from '../exterior/ports245.json' with {type:'json'}
 import fg246 from '../exterior/ports246.json' with {type:'json'}
 import {portEnvelope} from './envelope244.mjs'
@@ -8,7 +10,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {floor,nav} from './walk.js'
 
-const liningPorts=[...de245,...fg246]
+const liningPorts=[...de245,...fg246,...de250,...fg251]
 export async function inspectBank(level,ids,regions,margin=.2){
  const parts=new Map()
  for(const region of ['shell',...regions]){
@@ -131,10 +133,10 @@ export async function inspectBank(level,ids,regions,margin=.2){
             // Only a registered opening may interrupt a lining. Require its
             // pane and check the original face both above and below the bore.
             const z=floor(X+dx*offset,-S,level)+h
-            const port=liningPorts.find(([hand,s,y,D])=>hand===Math.sign(X)&&Math.hypot(s-S,y-z)<=.383*D+.001)
+            const port=liningPorts.find(([hand,s,y,D,,,,r=.383*D,shift=0])=>hand===Math.sign(X)&&Math.hypot(s+shift-S,y-z)<=r+.001)
             assert(port,[id,'unexpected gap',X,S,z])
-            const [hand,,y,D]=port
-            const ray=new Raycaster(new Vector3(X,z,S),new Vector3(hand,0,0),0,1.6)
+            const [hand,,y,D,,,,,shift=0]=port
+            const ray=new Raycaster(new Vector3(X,z,S-shift),new Vector3(hand,0,0),0,1.6)
             assert(ray.intersectObject(parts.get('shell.Lights.glass'),false).length,[id,'missing glass',S])
             for(const v of [-.46,.46])check(checkFace(h+y-z+v*D),Math.abs(offset)-half,'partition')
           }else check(distance,Math.abs(offset)-half,'partition')

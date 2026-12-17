@@ -23,8 +23,8 @@ function triangles(name,sign){
 }
 for(const [side,sign] of [['port',-1],['starboard',1]]){
  const {ports,coal,ash}=schedule[side]
- const lights=ports.filter(([s,z])=>!(s===55.7&&z===-5.39))
- assert.equal(lights.length,sign>0?603:607)
+ const lights=ports.filter(([s,z])=>!(s===55.7&&z===-5.39||s===91.5&&z===-12.08||s===140.35&&z===-12.39))
+ assert.equal(lights.length,sign>0?602:605)
  const inset=lights.filter(([s,h])=>h>-2.7&&h<0&&s>15.24&&s<157.8)
  assert.equal(inset.length,85)
  assert.equal(triangles('CabinReveal.pane',sign),inset.length*46)

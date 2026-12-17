@@ -99,7 +99,7 @@ def cut(q,register,sheer,skin,verts,faces,normals):
     direct=collars(q,skin,register,sheer)
     lined=[port for port in direct if port[4] is not None]
     f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=8)]
-    import ports245,ports246,ports247
-    for module in (ports245,ports246,ports247):
+    import ports245,ports246,ports247,ports250,ports251
+    for module in (ports245,ports246,ports247,ports250,ports251):
         direct.extend(module.cut(q,skin,register,sheer))
     return subtract(verts,faces,direct,normals,8)

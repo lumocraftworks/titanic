@@ -5,6 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Raycaster,Vector3} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {glaze219} from './glass219.js'
+import later from '../exterior/ports251.json' with {type:'json'}
 import marks from '../exterior/ports246.json' with {type:'json'}
 import survey from '../exterior/ports244.json' with {type:'json'}
 
@@ -38,6 +39,7 @@ for(const row of candidates){
  const cast=(a,b,u=0,v=0)=>new Raycaster(new Vector3(k*a,z+v*d,s+u*d),
    new Vector3(k*Math.sign(b-a),0,0),0,Math.abs(a-b)).intersectObjects(layers,false)
  if(!active.has(key(row))){
+  if(later.some(r=>key(r)===key(row)))continue
   assert(cast(15,6).some(h=>h.object.userData.name==='Hull | station loft'||h.object.parent.userData.name==='Hull | station loft'),[s,k])
   continue
  }
@@ -64,4 +66,4 @@ for(const row of candidates){
  opened++
 }
 assert.equal(opened,active.size)
-console.log(opened,'F and G openings,',probes,'two-way throat probes and',candidates.length-opened,'retained shells')
+console.log(opened,'F and G openings,',probes,'two-way throat probes and',candidates.length-opened-later.length,'retained shells')
