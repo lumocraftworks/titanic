@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
 const studiesByFile={counter:56,'hull-markings':56,exterior:1,forecastle:1,routes:2,form:3,'raised-decks':4,fittings:5,outfit:6,foredeck:7,skin:8}
-const views={1:'view=Forecastle',3:'view=Profile',7:'view=Anchor',20:'start=A4',55:'start=SMOKE55',56:'view=SternLights',57:'view=WingCab',58:'view=Hawse',59:'start=BERTH59',60:'start=HALL',62:'view=Wireless',63:'start=CABIN63',64:'start=SWITCH64',66:'view=Steam',67:'start=BASIN67',68:'start=ICE68',69:'review=C129',70:'review=C129',71:'start=STEERING',72:'start=CONTROLS72',73:'review=X052/2'}
+const views={1:'view=Forecastle',3:'view=Profile',7:'view=Anchor',20:'start=A4',55:'start=SMOKE55',56:'view=SternLights',57:'view=WingCab',58:'view=Hawse',59:'start=BERTH59',60:'start=HALL',62:'view=Wireless',63:'start=CABIN63',64:'start=SWITCH64',66:'view=Steam',67:'start=BASIN67',68:'start=ICE68',69:'review=C129',70:'review=C129',71:'start=STEERING',72:'start=CONTROLS72',73:'review=X052/2',74:'review=C132',75:'start=RECEIVER75',76:'start=VENT76',77:'review=Boat081'}
 const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
  const slug=file.match(/^docs\/([a-z0-9-]+)\.md$/)?.[1]

@@ -1,3 +1,4 @@
+import {routes77} from './routes77.js'
 import {cDeckPaths} from './cdeck44.js'
 import {betweenDecks} from './mid42.js'
 import {bow,midships,ladderFoot,ladderHead,second,stern} from './promenade.js'
@@ -500,6 +501,7 @@ for(const side of [-1,1]){
  roundTrip([...entry,[x,forwardTurn,'B'],[0,forwardTurn,'3'],[0,ascent[0][1],'C']])
 }
 for(const path of nav.lowerPaths)roundTrip(path)
+routes77(roundTrip)
 checkCrew(traces)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)

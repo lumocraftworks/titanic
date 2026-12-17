@@ -17,12 +17,24 @@ function publish(file,records){
  const data=records.map(row=>row.map(v=>/[",\n]/.test(v)?'"'+String(v).replaceAll('"','""')+'"':v).join(',')+'\n').join('')
  if(process.argv.includes('--register'))fs.writeFileSync('docs/spaces/'+file+'.csv',data)
 }
-function task(type,opening){
+function task({id,kind,grade},opening){
  if(opening==='Moving assembly')return 'Test leaf travel from both sides'
- if(['shell','chute','shaft','hatch','lift','bulkhead'].includes(type))return 'Check closure type and operating access'
- if(['proposed','review','proposed door'].includes(type))return 'Confirm opening on plan'
- if(['flight','spiral','ladder','escape'].includes(type))return 'Test upper and lower landings'
- if(type==='open edge')return 'Check crossing along shared edge'
+ if(opening==='Estimated access reservation')return 'Locate threshold on plan before adding a leaf'
+ if(kind==='shell')return grade==='model · closed'?'Closed hull fitting · inspect from inside':'Check hull opening against profile'
+ if(kind==='hatch')return 'Trace hatch trunk and protected edges'
+ if(kind==='lift')return 'Check lift stop and fixed gate'
+ if(kind==='chute')return 'Trace chute and closure'
+ if(kind==='bulkhead')return 'Check watertight door schedule'
+ if(kind==='shaft')return 'Compare shaft landing to section'
+ if(kind==='escape')return 'Compare escape endpoints with casing section'
+ if(kind==='review'&&grade.includes('casing'))return 'Casing overlap · establish whether a passage exists'
+ if(['proposed','review','proposed door'].includes(kind))return 'Confirm opening on plan'
+ if(['flight','spiral','ladder'].includes(kind))return 'Test upper and lower landings'
+ if(kind==='inspection')return 'Inspect basin edge without entering water'
+ if(['X905','X906','X907','X908'].includes(id))return 'Check dining aisle offset against seating'
+ if(id==='X914')return 'Check pantry boundary beside spiral'
+ if(id==='X919')return 'Check blocked approach beside hearth'
+ if(kind==='open edge')return grade.startsWith('model')?'Check crossing along shared edge':'Confirm shared edge on plan'
  return 'Trace threshold and check clearance'
 }
 export function progress(rows,atlas,csv,add){
@@ -37,8 +49,12 @@ export function progress(rows,atlas,csv,add){
  for(const id of ice)equipment.set(id,['S68 · twelve-can ice bath and dip tank · comparative fit'])
  for(const [id,part] of [['Hold017','platform hand screws'],['Hold018','changeover branches']])
    equipment.set(id,[...(equipment.get(id)||[]),'S68 · '+part+' · fitted'])
- equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller'])
+ equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller','S75 · docking lead, receivers and spare tiller'])
  equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls')
+ for(const {id,name} of atlas.spaces){
+   if(/^Boiler room [1-6] and stokehold$/.test(name))
+     equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches'])
+ }
  const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
  const issues=new Map(),pending=[['link','point','deck','station_m','starboard_m','type','name','spaces','basis','opening','next_check']]
  for(const link of atlas.links)for(const [i,[deck,s,x]] of link.points.entries()){
@@ -49,7 +65,7 @@ export function progress(rows,atlas,csv,add){
    assert.equal(m[5],'no')
    const opening=openings.get(link.id)?.[1]||''
    const next=deck==='Orlop'&&link.grade.includes('sealed through Orlop')?'Sealed trunk · no landing':
-     ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link.kind,opening)
+     ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
    add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])
@@ -83,7 +99,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,study?'S67':'',...['S68','S71','S72'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')

@@ -1,0 +1,116 @@
+// Test the forward C accommodation against Blender output, including hull interfaces.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {DoubleSide,Raycaster,Vector3} from 'three'
+import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {nav,floor,useDoorCollision,walk} from './walk.js'
+import {doorSystem} from './doors.js'
+
+const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
+const data=readFileSync('dist/form/shell.glb')
+const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
+scene.updateMatrixWorld(true)
+const mesh=scene.children.filter(o=>['shell.chalk','shell.deck','shell.CabinHead70.deck','shell.CabinLining.chalk'].includes(o.userData.name))
+const shell=scene.children.filter(o=>o.isMesh)
+for(const o of shell){
+ o.material.side=DoubleSide
+ o.geometry.boundsTree=new MeshBVH(o.geometry)
+ o.raycast=acceleratedRaycast
+}
+let count=0,lights=0,fixtures=0
+function probe(objects,x,s,h,dx,ds,dy,limit){
+ count++
+ const ray=new Raycaster(new Vector3(x,h,s),new Vector3(dx,dy,ds),0,limit)
+ ray.firstHitOnly=true
+ return ray.intersectObjects(objects,false)
+}
+const rooms=readFileSync('docs/spaces/cabins28.csv','utf8').split('\n').slice(7,19)
+assert.deepEqual(rooms.map(line=>line.split(',')[0]),[7,8,9,10,11,12,14,15,16,17,18,19].map(n=>'C-'+n))
+const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
+useDoorCollision(doors.blocks)
+try{
+for(const row of rooms){
+ const [name,id,side,start,end,linkID,stations]=row.split(',')
+ const room=atlas.spaces.find(o=>o.id===id)
+ const [a,b,l,r]=room.box
+ assert.equal(room.name,name)
+ assert.deepEqual([a,b],[+start,+end])
+ assert.deepEqual(nav.accommodation.find(c=>c[0]===name).slice(1,5),room.box)
+ const link=atlas.links.find(o=>o.id===linkID)
+ assert.deepEqual(room.access,[linkID])
+ assert.equal(link.spaces.length,2)
+ const [[deck,s,x]]=link.points
+ assert.equal(deck,'C')
+ assert(s===a||s===b)
+ assert.equal(link.width,.86)
+ const door=doors.leaves.find(o=>o.kind==='room'&&o.label===name)
+ assert(Math.hypot(door.x-x,door.s-s)<.001)
+ function near(X,S,h,dx,ds,dy,want,tol=.013){
+   const d=probe(mesh,X,S,floor(X,-S,'C')+h,dx,ds,dy,1.4)[0]?.distance
+   if(want===null)assert(d===undefined||d>.35,[name,X,S,h,d])
+   else assert(Math.abs(d-want)<tol,[name,X,S,h,dx,ds,dy,d,want])
+ }
+ for(let j=0;j<12;j++)for(let k=0;k<12;k++){
+   const X=l+(r-l)*(j+.5)/12,S=a+(b-a)*(k+.5)/12
+   near(X,S,.25,0,0,-1,.25,.025)
+   near(X,S,1.5,0,0,1,1.037,.025)
+ }
+ const windows=nav.cabinLights.filter(o=>o.room===name)
+ assert.deepEqual(windows.map(o=>o.s),stations?stations.split(' ').map(Number):[])
+ for(let i=0;i<30;i++){
+   const X=l+(r-l)*(i+.5)/30,S=a+(b-a)*(i+.5)/30
+   for(const h of [.12,.5,1,1.5,1.95,2.1,2.41]){
+     for(const dir of [-1,1]){
+       const edge=dir<0?l:r
+       if(Math.abs(edge)<12.65||!windows.some(o=>Math.abs(o.s-S)<=o.w+.01&&Math.abs(o.z-floor(edge,-S,'C')-h)<=o.h+.01))
+         near(edge-dir*.18,S,h,dir,0,0,.13)
+       const station=dir<0?a:b
+       if(station!==s||Math.abs(X-x)>.54||h>2.04)near(X,station-dir*.18,h,0,dir,0,.13,.06)
+       else if(Math.abs(X-x)<.32)near(X,station-dir*.18,h,0,dir,0,null)
+     }
+   }
+ }
+ const direction=s===b?1:-1
+ for(const dx of [-.28,0,.28])for(const h of [2,2.06,2.11,2.15])
+   near(x+dx,s-direction*.18,h,0,direction,0,h===2?null:.1395,.003)
+ for(const o of windows){
+   lights++
+   assert.equal(o.hand,side==='port'?-1:1)
+   for(const dir of [-1,1])for(let i=0;i<24;i++){
+     const angle=i*Math.PI/12
+     for(const radius of [.78,1.16]){
+       const span=Math.min(o.height/2,o.width/(2*Math.abs(Math.cos(angle))))
+       const u=o.s+Math.cos(angle)*span*radius,H=o.z+Math.sin(angle)*span*radius
+       const hits=probe(shell,o.hand*(dir===1?12.46:14),u,H,o.hand*dir,0,0,1.54)
+       assert(hits.length,[name,u,H])
+       if(radius<1)assert(hits.every(({object:m})=>m.userData.name==='shell.CabinReveal.pane'&&m.material.transparent),[name,u,H,hits.map(o=>o.object.userData.name)])
+       else assert(hits.some(({object:m})=>!m.material.transparent),[name,u,H])
+     }
+   }
+ }
+ const fit=nav.fit28.filter(o=>o[0]===name)
+ assert(fit.length)
+ fixtures+=fit.length
+ for(const [j,[,,u,v,w,h]] of fit.entries()){
+   assert(u-w/2>l&&u+w/2<r&&v-h/2>a&&v+h/2<b)
+   for(const [,,X,S,W,H] of fit.slice(j+1))
+     assert(Math.abs(X-u)>=(w+W)/2||Math.abs(S-v)>=(h+H)/2)
+ }
+ for(const speed of [1,3,6])for(const sign of [-1,1]){
+   function cross(){
+     const p={x,y:-s+sign*.37,level:'C'}
+     for(let n=0;n<8;n++)walk(p,sign,0,Math.PI,.0925/(1.4*speed),speed)
+     return sign*(-p.y-s)
+   }
+   assert(cross()<0,name)
+   doors.set(door,true)
+   doors.advance(1)
+   assert(cross()>.36,name)
+   doors.set(door,false)
+   doors.advance(1)
+ }
+}
+}finally{useDoorCollision(null)}
+assert.equal(lights,14)
+console.log(rooms.length,'cabins,',lights,'lights,',count,'rays,',fixtures,'footprints and 72 threshold trials passed')

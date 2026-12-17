@@ -139,6 +139,8 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
     part('PeakCover',0,-29.1,1.52,1.84).box('iron',0,0,0,1.52,1.84,.21)
     # Reserve the forward sweep, then narrow the collision area at the stock.
     quadrant(part('SteeringSector',0,222.2))
+    from control75 import controls
+    controls(part,nav,deck)
     nav['obstacles'].extend([['C',218.29,220.28,-2.55,2.55],
                              ['C',220.28,221.36,-1.87,1.87],
                              ['C',221.36,222.7,-.89,.89]])

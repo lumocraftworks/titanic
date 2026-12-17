@@ -208,3 +208,12 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 [Study 72](sprint72.md) distinguishes the [engine controls](https://www.encyclopedia-titanica.org/the-propelling-machinery.html)
 from their provisional mounting positions. [Study 73](sprint73.md)
 compares access records with walkable landing positions.
+
+## Outboard accommodation, steering and stokeholds
+
+[Study 74](sprint74.md) continues the C Deck [plan registration](https://catalog.archives.gov/id/5722336)
+through the outboard lights. [Study 75](sprint75.md) compares the
+[steering account](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html)
+to the fitted receiver and docking lead. [Study 76](sprint76.md)
+records assumed placements for [boiler ventilation and steam controls](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
+[Study 77](sprint77.md) describes additional approach walks and the bridge loading comparison.
