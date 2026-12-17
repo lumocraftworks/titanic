@@ -1,3 +1,4 @@
+import {locationMenu,locationLink,readLocation} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
@@ -155,12 +156,25 @@ async function init(){
    ].filter(Boolean).join('\n')
  }
  $('monitor').onclick=()=>$('stats').toggleAttribute('hidden')
- function zoom(factor){
+ function zoom(factor,pointer){
    // Panning changes targetX, but the preset still determines the near limit.
    const minimum=angles[study]?.[5] ? 1.4 : 3
-   range=clamp(range*factor,minimum,520)
+   const next=clamp(range*factor,minimum,520)
+   if(pointer&&!locked&&next!==range){
+     // Shift the orbit centre by the part of the pointer offset lost to zoom.
+     // Use the clamped ratio so hitting a zoom limit never causes drift.
+     const rect=canvas.getBoundingClientRect()
+     const shift=next/range-1
+     pan((pointer.clientX-rect.left-rect.width/2)*shift,
+         (pointer.clientY-rect.top-rect.height/2)*shift)
+   }
+   range=next
  }
- canvas.onwheel=e=>{if(overview){zoom(Math.exp(e.deltaY*.001));e.preventDefault()}}
+ canvas.onwheel=e=>{
+   if(!overview)return
+   e.preventDefault()
+   zoom(Math.exp(e.deltaY*.001),e)
+ }
  let previousPlace,previousDoor,record
  const basis=$('basis')
  basis.title='Review evidence (Shift + R)'
@@ -376,6 +390,7 @@ async function init(){
  }
  const lifts=passengerLifts(scene,renderer,pos,()=>{keys.clear();touch.reset()},a=>{yaw=a;pitch=0})
  function jump(i){
+   $('sharedPoint').hidden=true
    lifts.reset()
    stopWalk()
    touch.reset()
@@ -419,9 +434,18 @@ async function init(){
  const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view')?.toLowerCase())
  const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase().replace(/^C[ -]+(?=\d)/,'C'))
  jump(initial?9:Math.max(0,startIndex))
+ let shared=initial&&readLocation(params)
+ for(const event of ['pointerdown','wheel','keydown','resize']){
+   window.addEventListener(event,()=>{shared=null;$('sharedPoint').hidden=true},{passive:true})
+ }
  if(initial){
    inspect(initial)
-   if(params.has('dry')){autoDock=false;dry(true)}
+   if(shared){
+     ;[yaw,pitch,range,focus,elevation,targetX]=shared.pose
+     autoDock=false
+     dry(params.has('dry'))
+   }
+   else if(params.has('dry')){autoDock=false;dry(true)}
  }
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
@@ -441,13 +465,17 @@ async function init(){
  function orbitDistance(){
    return study==='Orbit'?range*Math.max(1,1.55/camera.aspect):range
  }
+ function profileHalfWidth(){
+   return range*.89*Math.max(1,camera.aspect/3.6)
+ }
  const offset=new T.Vector3()
  function pan(dx,dy){
    // Move the orbit centre with the camera. One CSS pixel at the focus
    // plane follows the pointer regardless of zoom, viewport or camera roll.
    const cam=activeCamera()
-   const depth=profile?1:orbitDistance()
-   const scale=2*depth/(cam.projectionMatrix.elements[5]*canvas.clientHeight)
+   // Wheel events can arrive before the next projection update.
+   const halfHeight=profile?profileHalfWidth()/camera.aspect:orbitDistance()/cam.projectionMatrix.elements[5]
+   const scale=2*halfHeight/canvas.clientHeight
    offset.set(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(scale)
    targetX+=offset.x
    elevation+=offset.y
@@ -469,6 +497,9 @@ async function init(){
      else look(e.movementX*.0022,e.movementY*.0022)
    }else if(drag?.id===e.pointerId){
      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+     // Ignore tiny movements during a secondary click. Keep the original
+     // position until a pan starts so no drag distance is lost.
+     if(drag.panning&&!drag.moved&&Math.hypot(dx,dy)<4)return
      if(dx||dy)drag.moved=true
      if(drag.panning)pan(dx,dy)
      else look(dx*.004,dy*.004)
@@ -477,6 +508,10 @@ async function init(){
  }
  canvas.onpointerup=e=>{
    if(e.pointerType==='touch')return
+   if(overview&&drag?.id===e.pointerId&&drag.panning&&!drag.moved){
+     keys.clear()
+     showLocation(drag.x,drag.y)
+   }
    if(locked&&target&&e.button===0)action.click()
    if(drag&&!drag.panning&&!drag.moved&&e.button===0&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
    drag=null
@@ -526,6 +561,11 @@ async function init(){
    $('planLink').textContent=onFloor?'My position & walking routes ↗':'Explore deck plans & walking routes ↗'
  })
  const activeCamera=()=>overview&&profile?parallel:camera
+ const showLocation=locationMenu(canvas,manager,sea,activeCamera,point=>{
+   targetX=point.x
+   elevation=point.y
+   focus=point.z
+ },()=>jump(9),point=>locationLink(study,[yaw,pitch,range,focus,elevation,targetX],point,!sea.visible))
  const streamReport=()=>streamReport228(manager,renderer,compact,speeds[pace],pos)
  bindReport228(streamReport)
  if(__LOCAL_NOTES__)comments(()=>{
@@ -729,7 +769,7 @@ async function init(){
    $('needle').style.transform='rotate('+(-yaw)+'rad)'
    mirrors.update(camera,!overview&&!climb&&!lifts.active&&ready,compact)
    if(overview&&profile){
-     const w=range*.89*Math.max(1,camera.aspect/3.6)
+     const w=profileHalfWidth()
      Object.assign(parallel,{left:-w,right:w,top:w/camera.aspect,bottom:-w/camera.aspect})
      parallel.position.copy(camera.position).sub(new T.Vector3(targetX,elevation,focus)).setLength(260)
      parallel.position.add(new T.Vector3(targetX,elevation,focus))
@@ -739,6 +779,20 @@ async function init(){
    }else if(climb?.section)renderSection(renderer,camera.aspect,climb)
    else lights.render(camera,compact)
    if(__LOCAL_NOTES__)$('comment').disabled=!!climb
+   if(shared&&overview&&ready){
+     const screen=shared.point.clone().project(activeCamera())
+     if(!shared.adjusted&&(Math.abs(screen.x)>.98||Math.abs(screen.y)>.98)){
+       // A narrower screen may crop the shared point. Keep it in view.
+       ;[targetX,elevation,focus]=shared.point.toArray()
+       shared.adjusted=true
+     }else{
+       const mark=$('sharedPoint')
+       mark.style.left=(1+screen.x)*50+'%'
+       mark.style.top=(1-screen.y)*50+'%'
+       mark.hidden=false
+       shared=null
+     }
+   }
    metrics(now)
    requestAnimationFrame(frame)
  }

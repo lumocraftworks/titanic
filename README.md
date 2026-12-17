@@ -64,7 +64,7 @@ Open **Viewpoints** or press **⌘K / Ctrl+K**. Search by room, deck or code. Th
 | **P3** · [Second-class library](docs/sprint23.md) | Walk aft to the after staircase. Descend on the starboard side, turn at the half landing and continue down on port. Walk forward through the D Deck dining saloon to the other staircase. |
 | **R6** · [B Deck reception](docs/sprint22.md) | Enter the À la Carte Restaurant, turn to starboard at the sliding screen, then follow the windows back to reception. Try **R11** to approach the restaurant through the pantry instead. |
 | **R2** · [D Deck reception](docs/sprint19.md) | Climb the forward Grand Staircase and explore the [A Deck public rooms](docs/sprint20.md). Look for the [projecting windows](docs/sprint21.md) at **A14**. |
-| **0** · [Whole ship](docs/form.md) | Drag to orbit, right-drag to pan, scroll to zoom and press **0** to recenter. Inspect the profile and underwater hull, then search for an exterior detail such as the propellers. |
+| **0** · [Whole ship](docs/form.md) | Drag to orbit, right-drag to pan, scroll to zoom at the pointer and press **0** to recenter. Right-click the ship and choose **Copy location** to share a link to the current camera view and selected point. Choose **Copy coordinates** for [model coordinates](docs/form.md) in metres. Inspect the profile and underwater hull, then search for an exterior detail such as the propellers. |
 
 Use **WASD** to walk and drag to look around, or use the touch controls. **Space** switches between sitting and standing. **Speed** starts at 6×. Try 1× for close inspection. Walk toward the top of a ladder to descend and use **E** or **Climb** to go up. The sun button or **Shift+F** toggles [inspection lighting](docs/inspection.md).
 
