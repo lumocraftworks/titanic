@@ -29,7 +29,7 @@ export function dashboard(rows,visit){
    }
    groups.append(button)
  }
- function show([id,d,name,type,source,flags,x,s,point,fixtures,review]){
+ function show([id,d,name,type,source,flags,x,s,point,fixtures,review,entries]){
    const item=document.createElement('details'),summary=document.createElement('summary')
    const where=document.createElement('span')
    where.textContent=d+' · '+id
@@ -78,6 +78,15 @@ export function dashboard(rows,visit){
      }
    }else add('Register',source)
    add('Target','Station '+s.toFixed(2)+' m · '+(x<0?'port ':'starboard ')+Math.abs(x).toFixed(2)+' m')
+   if(entries){
+     add('Study 89','The original marker is unresolved. These model doors passed two-way walks. Their historical positions remain uncertain.')
+     for(const [room,k,X,S,u,offset,use] of entries){
+       const button=document.createElement('button')
+       button.textContent=room+' · '+use+' · '+Math.abs(offset).toFixed(2)+' m '+(offset<0?'forward':'aft')+' →'
+       button.onclick=()=>{modal.close();visit(u,S,k,Math.sign(X-u)*Math.PI/2)}
+       item.append(button)
+     }
+   }
    if(point){
      const [u,v,k]=point
      const button=document.createElement('button')
@@ -89,8 +98,8 @@ export function dashboard(rows,visit){
  }
  function render(){
    const tokens=field.value.toLowerCase().trim().split(/\s+/)
-   const matches=rows.filter(([id,d,name,type,source,flags,,,,,review])=>type===group&&(!deck.value||deck.value===d)&&
-     (!flag.value||flags.includes(flag.value))&&tokens.every(t=>(id+' '+d+' Deck '+name+' '+source+' '+(review?.slice(1).join(' ')||'')+' '+flags.join(' ')).toLowerCase().includes(t)))
+   const matches=rows.filter(([id,d,name,type,source,flags,,,,,review,entries])=>type===group&&(!deck.value||deck.value===d)&&
+     (!flag.value||flags.includes(flag.value))&&tokens.every(t=>(id+' '+d+' Deck '+name+' '+source+' '+(entries?.map(e=>e[0]+' '+e[6]).join(' ')||'')+' '+(review?.slice(1).join(' ')||'')+' '+flags.join(' ')).toLowerCase().includes(t)))
    const count=matches.filter(r=>r[10]?.[0][5]==='Pass').length
    get('reviewCount').textContent=matches.length+' records · '+(!matches.length?'no records match this filter':['Room','Atlas'].includes(group)?
      count+' verified · '+(matches.length-count)+' remaining':matches.length?'select a row for evidence and location':'try another filter')

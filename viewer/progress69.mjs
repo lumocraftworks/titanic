@@ -60,6 +60,11 @@ export function progress(rows,atlas,csv,add){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
      equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches','S80 · fitted air drops and steam mains'])
  }
+ const entrances=new Map()
+ for(const [key,room,level,x,s,u,offset,use] of csv('entrances89')){
+   if(!entrances.has(key))entrances.set(key,[])
+   entrances.get(key).push([room,level,+x,+s,+u,+offset,use])
+ }
  const offsets=new Map(csv('offsets81').map(r=>[r[0]+'/'+r[1],r]))
  const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
  const issues=new Map(),pending=[['link','point','deck','station_m','starboard_m','type','name','spaces','basis','opening','next_check']]
@@ -80,11 +85,20 @@ export function progress(rows,atlas,csv,add){
    const [,,,finding,k,u,v,gap]=record
    const description=gap?(finding==='Paired stair lanes'?'Both sides at ±0.79 m from centre':
      'Survey crosses the same boundary '+gap+' m away at x '+u+', station '+v+' m'):''
-   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' '),description].filter(Boolean).join(' · '),
-     [next,finding],[s,s,x,x],k||null,null,gap?[+u,+v]:null)
+   const entries=entrances.get(key)
+   const flags=[next,finding]
+   if(entries)flags.unshift('Tested fitted entrances')
+   const row=add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' '),description].filter(Boolean).join(' · '),
+     flags,[s,s,x,x],k||null,null,gap?[+u,+v]:null)
+   if(entries){
+     assert(link.kind==='door'&&entries.every(([,level,X,S,,offset])=>X===x&&Math.abs(S-s-offset)<.001),key)
+     row[11]=entries
+     entrances.delete(key)
+   }
  }
  assert.equal(markers.size,0)
  assert.equal(offsets.size,0)
+ assert.equal(entrances.size,0)
  publish('exceptions69',pending)
  const table=[['register','id','deck','name',...keys,'route','unmatched_points','evidence','scope','observations','remaining','next_check','source']]
  const reviews=index('reviews69')
