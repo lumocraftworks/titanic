@@ -55,6 +55,7 @@ export function progress(rows,atlas,csv,add){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
      equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches'])
  }
+ const offsets=new Map(csv('offsets81').map(r=>[r[0]+'/'+r[1],r]))
  const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
  const issues=new Map(),pending=[['link','point','deck','station_m','starboard_m','type','name','spaces','basis','opening','next_check']]
  for(const link of atlas.links)for(const [i,[deck,s,x]] of link.points.entries()){
@@ -68,9 +69,17 @@ export function progress(rows,atlas,csv,add){
      ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
-   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])
+   const record=offsets.get(key)
+   assert(record&&record[2]===deck,'Refresh plan/access35.py for '+key)
+   offsets.delete(key)
+   const [,,,finding,k,u,v,gap]=record
+   const description=gap?(finding==='Paired stair lanes'?'Both sides at ±0.79 m from centre':
+     'Survey crosses the same boundary '+gap+' m away at x '+u+', station '+v+' m'):''
+   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' '),description].filter(Boolean).join(' · '),
+     [next,finding],[s,s,x,x],k||null,null,gap?[+u,+v]:null)
  }
  assert.equal(markers.size,0)
+ assert.equal(offsets.size,0)
  publish('exceptions69',pending)
  const table=[['register','id','deck','name',...keys,'route','unmatched_points','evidence','scope','observations','remaining','next_check','source']]
  const reviews=index('reviews69')

@@ -171,7 +171,8 @@ for o in spaces:
         x=(l if face=='p' else r) if face in 'ps' else (value if value!=None else (l+r)/2)
         assert a<=s<=b and l<=x<=r,(o['id'],s,x)
         gate(o,s,x,face,'model' if flag else 'inferred')
-for d,s,x in [('C',175.9,0),*[('D',s,x) for s in [157.8,164.6] for x in [-7,7]]]:
+# X905–908 follow the existing inner service aisles, clear of the tables.
+for d,s,x in [('C',175.9,0),*[('D',s,x) for s in [157.8,164.6] for x in [-4.25,4.25]]]:
     room,=locate(d,s-.1,x)
     gate(room,s,x,'a','model','open edge',name='Library recess' if d=='C' else 'Dining aisle')
 for x in [-5,5]:
@@ -183,7 +184,8 @@ for s,x in [(q['galley']['bands'][0],-4.48),(q['galley']['bands'][0],4.48),(130,
     gate(room,s,x,'a','model','open edge',name='Pantry aisle' if s<130 else 'Galley aisle')
 # Continuous floors split only to reserve space for the casings.
 split,limit,trunk,back,*_=q['passenger']['serviceB']
-for x in [(split-trunk)/2,(limit+trunk)/2]:
+# X914 uses the strip outboard of the spiral guard, not the shaft.
+for x in [-3.65,(limit+trunk)/2]:
     room,=locate('B',back-.1,x)
     gate(room,back,x,'a','model','open edge',name='Pantry around casing')
 p=q['publicA']

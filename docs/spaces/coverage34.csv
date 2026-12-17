@@ -149,7 +149,7 @@ A063,A,Smoking room forward bay · starboard,sampled,A,4.24,136.366
 A064,A,Fourth funnel base and services,void,,,
 A065,A,First-class smoking room and hearth,sampled,A,-4.24,145.898
 A066,A,Smoking room after return · port,sampled,A,-5.6,154.882
-A067,A,Smoking room after return · starboard,unconfirmed,,,
+A067,A,Smoking room after return · starboard,sampled,A,4.24,154.823
 A068,A,Smoking room bar,sampled,A,-2.928,155.65
 A069,A,Smoking room pantry,sampled,A,1.034,157.08
 A070,A,Verandah café and palm court · port,sampled,A,-5.6,164.407
@@ -192,7 +192,7 @@ B030,B,After first-class rooms · port,sampled,B,-7.547,129.84
 B031,B,After first-class rooms · starboard,sampled,B,7.547,129.84
 B032,B,After Grand and restaurant reception,sampled,B,-2.634,130.825
 B033,B,Restaurant kitchen,sampled,B,-7.45,142.75
-B034,B,Restaurant pantry port,unconfirmed,,,
+B034,B,Restaurant pantry port,sampled,B,-3.65,139.377
 B035,B,Restaurant service casing,void,,,
 B036,B,Restaurant pantry starboard,sampled,B,1.89,139.382
 B037,B,Restaurant pantry,sampled,B,-2.93,140.53
