@@ -5,6 +5,8 @@ import survey from '../exterior/ports244.json' with {type:'json'}
 import de from '../exterior/ports245.json' with {type:'json'}
 import fg from '../exterior/ports246.json' with {type:'json'}
 import ends from '../exterior/ports247.json' with {type:'json'}
+import de250 from '../exterior/ports250.json' with {type:'json'}
+import fg251 from '../exterior/ports251.json' with {type:'json'}
 import controls from '../exterior/controls.json' with {type:'json'}
 function disposition(note){
  if(note==='clear'||note==='lining13.463')return 'Recessed through port'
@@ -16,7 +18,7 @@ function disposition(note){
 }
 export function windows233(rows){
  const pending=new Map(survey.map(([side,s,z,,band,note])=>[[side,s,z,band].join(),z<controls.water?'Draft conflict':disposition(note)]))
- for(const [side,s,z,,band] of [...de,...fg,...ends]){
+ for(const [side,s,z,,band] of [...de,...fg,...de250,...fg251,...ends]){
    const key=[side,s,z,band].join()
    const old=pending.get(key)
    assert(['Lining conflict','Upper plating pending','Stern frame review'].includes(old),key)
@@ -62,7 +64,16 @@ export function windows233(rows){
  for(const [id,members] of grouped){
    const a=lights[id-1]
    let status='Component review'
-   if(a.type==='surface'){
+   if(a.type==='profile mark'){
+     // The measured ring is centred at 92.06 m. Keep its original survey ID.
+     const ring=a.mesh==='shell.LoadMark.chalk'
+     assert.equal(a.s,ring?92.06:140.35)
+     const key=[Math.sign(a.x),ring?91.5:140.35,ring?-13.946:-14.267,a.band].join()
+     assert.equal(pending.get(key),'Draft conflict')
+     pending.delete(key)
+     status=ring?'Load line':'Unidentified hull mark'
+   }
+   else if(a.type==='surface'){
      status='Screened through port'
      if(!screened.has(id)&&members.length===1){
        const key=[Math.sign(a.x),a.s,a.z,a.band].join()

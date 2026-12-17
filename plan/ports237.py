@@ -47,7 +47,7 @@ for group in groups:
     write([key, row['band'], row['side'], row['station_m'], row['z_m'],
            ' '.join(nearest), gap, ' '.join(others), screen, group['review']])
     count += 1
-assert count == 1040
+assert count == 1037
 file = root / 'ports237.csv'
 if '--write' in sys.argv:
     file.write_text(out.getvalue())

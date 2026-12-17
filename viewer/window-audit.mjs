@@ -21,7 +21,7 @@ function inspect(o){
  if(["shell.UpperSide.chalk","shell.UpperSide.hull","shell.Sheer.yellow"].includes(group))upperSkin.push(o)
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
- if(!o.isMesh||!/[.](glass|pane)$/.test(group))return
+ if(!o.isMesh||!(/[.](glass|pane)$/.test(group)||['shell.LoadMark.chalk','shell.SideMark.iron'].includes(group)))return
  const nonWindow=/ThirdWash59|BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery(?!55)/.test(group)
  const {index,attributes:{position:p}}=o.geometry
  const parent=new Map(),points=[]
@@ -63,6 +63,14 @@ for(const [side,k] of [['port',-1],['starboard',1]]){
  for(const [s,h,d] of ports){
   const z=sheer(s)+h
   const lights=hull.filter(r=>near(r.s,s)&&near(r.z,z))
+  // Retain the historical IDs of the misread symbols without counting them as panes.
+  if(s===91.5&&h===-12.08||s===140.35&&h===-12.39){
+   assert.equal(lights.length,0)
+   const found=s===91.5?match('shell.LoadMark.chalk',92.06,q.keel+34.5*.3048-.0254):match('shell.SideMark.iron',s,z)
+   assert.equal(found.length,1)
+   Object.assign(found[0],{status:'profile mark',mark:s===91.5?.3048:d,sourceStation:s})
+   continue
+  }
   if(s===55.7&&h===-5.39){
    assert.equal(lights.length,0)
    add(side+'.landing',null,s,z,d,d,'suppressed')
@@ -257,7 +265,8 @@ const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).
 console.log(tally)
 assert.equal(rows.filter(r=>r.group.includes('ThirdWash59')&&r.status==='other glass').length,nav.thirdWash59.length)
 assert.equal(tally.through,170)
-assert.equal(tally.surface,1040)
+assert.equal(tally.surface,1037)
+assert.equal(tally['profile mark'],3)
 assert.equal(tally['counter recess'],8)
 assert.equal(tally['B bay'],140)
 assert.equal(tally['single aligned'],75)
@@ -301,7 +310,7 @@ assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
 assert.equal(tally.component,342+84)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
-for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){
+for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)){
  const {group,x,s,z,w,h,status,mark,probes}=r
  const side=x==null?group.split('.')[0]:Math.abs(x)<.001?'centre':x<0?'port':'starboard'
  const height=z-sheer(s)
