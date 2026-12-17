@@ -1,17 +1,17 @@
 """Comparative first-class three-berth joinery, 1911 fig. 109."""
-def lining(p):
-    # Local v=-.470 is the wall behind the inboard bed. Return the
+def lining(p,D):
+    # Local v=-D-.050 is the wall behind the inboard bed. Return the
     # bead to it, independently of the upper and the wire rack.
     for j in range(-2,3):
         c=.38*j
-        p.pipe('chalk',[(c+dx,-.466,z) for dx,z in [
+        p.pipe('chalk',[(c+dx,-D-.046,z) for dx,z in [
             (-.157,.243),(-.157,2.268),(-.151,2.29),(-.13,2.30),
             (.13,2.30),(.151,2.29),(.157,2.268),(.157,.245),
             (.151,.223),(.13,.213),(-.13,.213),(-.151,.223),(-.157,.245)
         ]],.008,True,6)
     # Two steps below the ceiling, ending against the aft partition.
-    p.box('chalk',0,-.463,2.366,2.069,.020,.047,True)
-    p.box('chalk',0,-.456,2.411,2.069,.034,.028,True)
+    p.box('chalk',0,-D-.043,2.366,2.069,.020,.047,True)
+    p.box('chalk',0,-D-.036,2.411,2.069,.034,.028,True)
 
 def chair(p):
     # Framed back. Preserve open space on either side of the inset.

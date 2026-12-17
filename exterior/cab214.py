@@ -1,7 +1,7 @@
-"""C-9 and C-10 only. Comparative stowed supports and washstand, figure 109."""
+"""C-9 and C-10 type. Comparative stowed supports and washstand, figure 109."""
 def brackets(p,L,D):
     # Wall is 50 mm beyond the bed footprint, rear face 10 mm inside.
-    assert abs(D-.42)<.001 and abs(L-.985)<.001
+    assert D in (.42,.375) and abs(L-.985)<.001
     for j in (-1,1):
         u=j*(L-.18)
         p.box('deck',u,-D-.020,1.19,.077,.068,.80,True)

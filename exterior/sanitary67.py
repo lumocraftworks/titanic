@@ -1,7 +1,7 @@
 """Comparative B/C fittings. See Study 67 for evidence and exclusions."""
 from math import cos, sin, pi
 
-def washstand(p,L,D,back):
+def washstand(p,L,D,back,compact=False):
     # Keep the existing taps, bowl, legs and stone slab. Enclose the lower
     # shelf between the legs. Paired framed doors replace the single drawer.
     def box(x,y,z,w,d,h,m='deck'):
@@ -22,7 +22,9 @@ def washstand(p,L,D,back):
     box(0,-D+.054,.14,2*L-.11,.026,.64)
     if not back:return
     # Slim upstand behind taps. Set cabinet over the control handles.
-    box(0,-D+.018,.829,2*L-.086,.032,.311,'chalk')
+    # Study 252. Leave the 32 mm tap feet clear on the shallower slab.
+    thickness=.009 if compact else .032
+    box(0,-D+.001+thickness/2 if compact else -D+.018,.829,2*L-.086,thickness,.311,'chalk')
     box(0,-D+.076,1.14,2*L-.106,.142,.72)
     box(0,-D+.082,1.86,2*L-.072,.162,.03)
     box(0,-D+.151,1.156,2*L-.13,.014,.685)

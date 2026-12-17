@@ -3,7 +3,7 @@ from fittings import Parts
 
 def fittings(part,L,D):
     t=Parts(part.batches,'Basin248',part.section,part.origin,part.axis[:2])
-    assert L>.30 and D>.22
+    assert L>.30 and D>=.215
     for j in (-1,1):
         # Fixed cabinet hinge knuckles and paired leaves on the lower
         # washstand. Keep well outside the door pulls and under the slab.
