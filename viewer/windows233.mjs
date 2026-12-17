@@ -2,6 +2,10 @@
 // Never merge two levels by station alone. The same station may carry several lights.
 import assert from 'node:assert/strict'
 import survey from '../exterior/ports244.json' with {type:'json'}
+import de from '../exterior/ports245.json' with {type:'json'}
+import fg from '../exterior/ports246.json' with {type:'json'}
+import ends from '../exterior/ports247.json' with {type:'json'}
+import controls from '../exterior/controls.json' with {type:'json'}
 function disposition(note){
  if(note==='clear'||note==='lining13.463')return 'Recessed through port'
  if(note==='waterline')return 'Draft conflict'
@@ -11,7 +15,13 @@ function disposition(note){
  return 'Stern frame review'
 }
 export function windows233(rows){
- const pending=new Map(survey.map(([side,s,z,,band,note])=>[[side,s,z,band].join(),disposition(note)]))
+ const pending=new Map(survey.map(([side,s,z,,band,note])=>[[side,s,z,band].join(),z<controls.water?'Draft conflict':disposition(note)]))
+ for(const [side,s,z,,band] of [...de,...fg,...ends]){
+   const key=[side,s,z,band].join()
+   const old=pending.get(key)
+   assert(['Lining conflict','Upper plating pending','Stern frame review'].includes(old),key)
+   pending.set(key,old==='Lining conflict'?'Lining opened':old==='Upper plating pending'?'Upper plate opened':'Stern port opened')
+ }
  const lights=rows.map(([band,side,S,X,Z,w,h,,mesh,type,tests],i)=>({
    id:i+1,band,side,s:+S,x:+X,z:+Z,w:+w,h:+h,mesh,type,tests
  }))

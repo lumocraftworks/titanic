@@ -1,22 +1,22 @@
 light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_within_1m,screen,review
-1,C,port,-30.800,0.731,C001,1.188,,,Upper plating pending
-2,C,starboard,-30.800,0.731,C001,1.188,,,Upper plating pending
-3,C,port,-28.350,0.621,C001,1.322,,,Upper plating pending
-4,C,starboard,-28.350,0.621,C001,1.322,,,Upper plating pending
-5,C,port,-27.150,-0.958,C001,1.092,,,Upper plating pending
-6,C,starboard,-27.120,-0.960,C001,1.093,,,Upper plating pending
-7,C,port,-26.550,0.537,C002,1.347,,,Upper plating pending
+1,C,port,-30.800,0.731,C001,1.188,,,Upper plate opened
+2,C,starboard,-30.800,0.731,C001,1.188,,,Upper plate opened
+3,C,port,-28.350,0.621,C001,1.322,,,Upper plate opened
+4,C,starboard,-28.350,0.621,C001,1.322,,,Upper plate opened
+5,C,port,-27.150,-0.958,C001,1.092,,,Upper plate opened
+6,C,starboard,-27.120,-0.960,C001,1.093,,,Upper plate opened
+7,C,port,-26.550,0.537,C002,1.347,,,Upper plate opened
 8,D,port,-26.550,-2.763,D002,0.261,,,Recessed through port
 9,E,port,-26.550,-5.293,E001,0.341,,,Recessed through port
 10,E,starboard,-26.500,-5.295,E001,0.341,,,Recessed through port
 11,D,starboard,-26.500,-2.765,D003,0.262,,,Recessed through port
-12,C,starboard,-26.500,0.535,C002,1.346,,,Upper plating pending
+12,C,starboard,-26.500,0.535,C002,1.346,,,Upper plate opened
 13,D,starboard,-24.700,-2.859,D003,0.395,,,Recessed through port
 14,D,port,-24.700,-2.859,D002,0.395,,,Recessed through port
 15,E,port,-24.700,-5.389,E001,0.349,,,Recessed through port
 16,E,starboard,-24.700,-5.389,E001,0.349,,,Recessed through port
-17,C,port,-24.100,0.417,C002,1.419,,,Upper plating pending
-18,C,starboard,-24.100,0.417,C002,1.419,,,Upper plating pending
+17,C,port,-24.100,0.417,C002,1.419,,,Upper plate opened
+18,C,starboard,-24.100,0.417,C002,1.419,,,Upper plate opened
 19,E,port,-23.450,-5.450,E001,0.363,,,Recessed through port
 20,E,starboard,-23.450,-5.450,E001,0.363,,,Recessed through port
 21,D,port,-22.750,-2.949,D002,0.755,,,Recessed through port
@@ -27,8 +27,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 26,D,starboard,-22.750,-2.949,D003,0.755,,,Recessed through port
 27,E,port,-22.100,-5.515,E002,0.386,,,Recessed through port
 28,E,starboard,-22.050,-5.517,E002,0.386,,,Recessed through port
-29,C,port,-21.400,0.276,C002,1.675,,,Upper plating pending
-30,C,starboard,-21.400,0.276,C002,1.675,,,Upper plating pending
+29,C,port,-21.400,0.276,C002,1.675,,,Upper plate opened
+30,C,starboard,-21.400,0.276,C002,1.675,,,Upper plate opened
 31,D,port,-20.700,-3.052,D002,1.097,,,Recessed through port
 32,F,port,-20.700,-8.392,F002,0.4,,,Recessed through port
 33,G,port,-20.700,-10.872,G002,0.594,,,Recessed through port
@@ -37,10 +37,10 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 36,D,starboard,-20.700,-3.042,D003,1.106,,,Recessed through port
 37,E,port,-20.000,-5.611,E002,0.417,,,Recessed through port
 38,E,starboard,-20.000,-5.611,E002,0.417,,,Recessed through port
-39,C,port,-19.350,0.182,C002,1.761,,,Upper plating pending
-40,C,starboard,-19.320,-1.309,C002,1.714,,,Upper plating pending
-41,C,port,-19.300,-1.310,C002,1.715,,,Upper plating pending
-42,C,starboard,-19.300,0.180,C002,1.761,,,Upper plating pending
+39,C,port,-19.350,0.182,C002,1.761,,,Upper plate opened
+40,C,starboard,-19.320,-1.309,C002,1.714,,,Upper plate opened
+41,C,port,-19.300,-1.310,C002,1.715,,,Upper plate opened
+42,C,starboard,-19.300,0.180,C002,1.761,,,Upper plate opened
 43,E,port,-18.650,-5.686,E002,0.43,,,Recessed through port
 44,E,starboard,-18.650,-5.676,E002,0.433,,,Recessed through port
 45,D,port,-18.650,-3.146,D002,1.338,,,Recessed through port
@@ -49,8 +49,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 48,G,starboard,-18.650,-10.976,G003,0.615,,,Recessed through port
 49,F,starboard,-18.650,-8.486,F002,0.433,,,Recessed through port
 50,D,starboard,-18.650,-3.146,D003,1.338,,,Recessed through port
-51,C,port,-17.300,0.078,C369,1.761,,,Upper plating pending
-52,C,starboard,-17.250,0.076,C371,1.76,,,Upper plating pending
+51,C,port,-17.300,0.078,C369,1.761,,,Upper plate opened
+52,C,starboard,-17.250,0.076,C371,1.76,,,Upper plate opened
 53,D,port,-16.600,-3.250,D002,1.442,,,Recessed through port
 54,F,port,-16.600,-8.580,F002,0.469,,,Recessed through port
 55,G,port,-16.600,-11.070,G002,0.64,,,Recessed through port
@@ -59,8 +59,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 58,D,starboard,-16.600,-3.250,D003,1.442,,,Recessed through port
 59,E,port,-16.600,-5.780,E002,0.45,,,Recessed through port
 60,E,starboard,-16.600,-5.770,E002,0.453,,,Recessed through port
-61,C,port,-15.200,-0.018,C003,1.711,,,Upper plating pending
-62,C,starboard,-15.200,-0.018,C370,1.711,,,Upper plating pending
+61,C,port,-15.200,-0.018,C003,1.711,,,Upper plate opened
+62,C,starboard,-15.200,-0.018,C370,1.711,,,Upper plate opened
 63,E,port,-14.550,-5.874,E003,0.465,,,Recessed through port
 64,F,port,-14.550,-8.684,F002,0.508,,,Recessed through port
 65,G,port,-14.550,-11.164,G002,0.667,,,Recessed through port
@@ -70,10 +70,10 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 71,E,starboard,-14.500,-5.876,E004,0.465,,,Recessed through port
 72,D,starboard,-14.500,-3.346,D003,1.76,,,Recessed through port
 73,F,starboard,-13.850,-8.713,F002,0.524,,,Recessed through port
-74,C,starboard,-13.850,-0.083,C370,1.662,,,Upper plating pending
+74,C,starboard,-13.850,-0.083,C370,1.662,,,Upper plate opened
 75,F,port,-13.150,-9.042,F002,0.508,,,Recessed through port
 76,F,starboard,-13.100,-9.044,F002,0.508,,,Recessed through port
-79,C,port,-12.350,-0.174,C003,1.599,,,Upper plating pending
+79,C,port,-12.350,-0.174,C003,1.599,,,Upper plate opened
 80,D,port,-12.350,-3.454,D002,2.171,,,Recessed through port
 81,E,port,-12.350,-5.974,E003,0.486,,,Recessed through port
 82,F,port,-12.350,-8.784,F002,0.559,,,Recessed through port
@@ -82,7 +82,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 85,F,starboard,-12.350,-8.784,F002,0.559,,,Recessed through port
 86,E,starboard,-12.350,-5.974,E004,0.486,,,Recessed through port
 87,D,starboard,-12.350,-3.454,D003,2.171,,,Recessed through port
-88,C,starboard,-11.600,-0.195,C005,1.557,,,Upper plating pending
+88,C,starboard,-11.600,-0.195,C005,1.557,,,Upper plate opened
 89,D,port,-10.850,-3.526,D004,2.43,,,Recessed through port
 90,E,port,-10.850,-6.036,E003,0.501,,,Recessed through port
 91,F,port,-10.850,-8.856,F002,0.593,,,Recessed through port
@@ -91,7 +91,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 94,F,starboard,-10.850,-8.846,F002,0.594,,,Recessed through port
 95,D,starboard,-10.850,-3.526,D005,2.43,,,Recessed through port
 96,E,starboard,-10.800,-6.038,E004,0.502,,,Recessed through port
-97,C,port,-10.100,-0.276,C003,1.703,,,Upper plating pending
+97,C,port,-10.100,-0.276,C003,1.703,,,Upper plate opened
 98,G,starboard,-10.050,-11.369,G003,0.732,,,Recessed through port
 99,F,starboard,-10.050,-8.889,F002,0.612,,,Recessed through port
 100,E,port,-9.300,-6.109,E003,0.515,,,Recessed through port
@@ -100,36 +100,36 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 103,F,port,-9.300,-8.919,F002,0.628,,,Recessed through port
 104,G,port,-9.300,-11.399,G002,0.743,,,Recessed through port
 105,D,starboard,-9.300,-3.599,D005,2.677,,,Recessed through port
-106,C,starboard,-9.300,-0.309,C005,1.436,,,Upper plating pending
+106,C,starboard,-9.300,-0.309,C005,1.436,,,Upper plate opened
 107,G,starboard,-8.550,-11.440,G006,0.749,,,Recessed through port
 108,F,starboard,-8.550,-8.950,F006,0.643,,,Recessed through port
-109,C,port,-7.800,-0.391,C004,1.255,,,Upper plating pending
+109,C,port,-7.800,-0.391,C004,1.255,,,Upper plate opened
 110,E,port,-7.800,-6.171,E005,0.527,,,Recessed through port
 111,F,port,-7.800,-8.981,F005,0.658,,,Recessed through port
 112,G,port,-7.800,-11.481,G004,0.754,,,Recessed through port
 113,E,starboard,-7.800,-6.171,E007,0.527,,,Recessed through port
-114,C,port,-7.050,-0.421,C004,1.261,,,Upper plating pending
+114,C,port,-7.050,-0.421,C004,1.261,,,Upper plate opened
 115,D,port,-7.050,-3.721,D004,2.972,,,Recessed through port
 116,E,port,-7.050,-6.211,E005,0.527,,,Recessed through port
 117,D,starboard,-7.000,-3.723,D005,2.978,,,Recessed through port
-118,C,starboard,-7.000,-0.423,C005,1.745,,,Upper plating pending
+118,C,starboard,-7.000,-0.423,C005,1.745,,,Upper plate opened
 119,F,port,-6.250,-9.054,F005,0.68,,,Recessed through port
 120,G,port,-6.250,-11.534,G004,0.77,,,Recessed through port
-121,G,starboard,-6.250,-11.534,G006,0.77,,,Lining conflict
+121,G,starboard,-6.250,-11.534,G006,0.77,,,Lining opened
 122,F,starboard,-6.250,-9.054,F006,0.68,,,Recessed through port
-123,C,port,-5.500,-0.495,C335,1.417,,,Upper plating pending
+123,C,port,-5.500,-0.495,C335,1.417,,,Upper plate opened
 124,E,port,-5.500,-6.275,E005,0.529,,,Recessed through port
 125,E,starboard,-5.500,-6.275,E007,0.529,,,Recessed through port
-126,C,starboard,-5.500,-0.495,C010,1.917,,,Upper plating pending
+126,C,starboard,-5.500,-0.495,C010,1.917,,,Upper plate opened
 127,D,port,-4.750,-3.826,D006,1.789,,129,Screened through port
 128,F,port,-4.750,-9.116,F005,0.696,,,Recessed through port
 130,G,port,-4.750,-11.606,G004,0.771,,,Recessed through port
-131,G,starboard,-4.750,-11.606,G006,0.771,,,Lining conflict
+131,G,starboard,-4.750,-11.606,G006,0.771,,,Lining opened
 134,D,starboard,-4.750,-3.826,D006,1.789,,132,Screened through port
 133,F,starboard,-4.750,-9.116,F006,0.696,,,Recessed through port
-135,C,port,-3.950,-0.578,C335,1.581,,,Upper plating pending
+135,C,port,-3.950,-0.578,C335,1.581,,,Upper plate opened
 136,E,port,-3.950,-6.348,E005,0.518,,,Recessed through port
-137,C,port,-3.100,-0.613,C335,1.665,,,Upper plating pending
+137,C,port,-3.100,-0.613,C335,1.665,,,Upper plate opened
 138,D,port,-3.100,-3.903,D006,1.687,,147,Screened through port
 139,E,port,-3.100,-6.373,E005,0.516,,,Recessed through port
 140,F,port,-3.100,-9.183,F005,0.707,,,Recessed through port
@@ -138,7 +138,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 143,F,starboard,-3.100,-9.183,F006,0.707,,,Recessed through port
 144,E,starboard,-3.100,-6.373,E007,0.516,,,Recessed through port
 145,D,starboard,-3.100,-3.903,D006,1.688,,148,Screened through port
-146,C,starboard,-3.100,-0.613,C010,2.165,,,Upper plating pending
+146,C,starboard,-3.100,-0.613,C010,2.165,,,Upper plate opened
 149,F,port,-2.250,-9.518,F005,0.663,,,Recessed through port
 150,G,port,-2.250,-12.108,G004,0.626,,,Recessed through port
 151,G,starboard,-2.250,-12.098,G006,0.63,,,Recessed through port
@@ -149,8 +149,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 156,G,starboard,-1.400,-11.743,G006,0.769,,,Recessed through port
 157,E,starboard,-1.400,-6.453,E007,0.497,,,Recessed through port
 160,D,port,-0.600,-4.025,D006,1.534,,158,Screened through port
-159,C,port,-0.600,-0.735,C006,0.294,,,Upper plating pending
-161,C,starboard,-0.600,-0.735,C010,2.383,,,Upper plating pending
+159,C,port,-0.600,-0.735,C006,0.294,,,Upper plate opened
+161,C,starboard,-0.600,-0.735,C010,2.383,,,Upper plate opened
 163,D,starboard,-0.550,-4.027,D006,1.53,,162,Screened through port
 164,F,port,0.250,-9.328,F005,0.714,,,Recessed through port
 165,G,port,0.250,-11.808,G004,0.76,,,Recessed through port
@@ -224,17 +224,17 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 248,G,port,15.300,-12.392,G011,0.523,,,Recessed through port
 249,F,starboard,15.300,-9.902,F010,0.567,,,Recessed through port
 250,D,starboard,15.300,-4.632,D010,0.837,,,Recessed through port
-253,E,port,16.200,-7.135,E022,0.302,,,Lining conflict
+253,E,port,16.200,-7.135,E022,0.302,,,Lining opened
 254,E,starboard,16.250,-7.136,E042,0.302,,,Recessed through port
 255,D,port,18.050,-4.713,D009,0.736,,,Recessed through port
-256,E,port,18.050,-7.193,E022,0.29,,,Lining conflict
+256,E,port,18.050,-7.193,E022,0.29,,,Lining opened
 257,E,starboard,18.050,-7.193,E042,0.29,,,Recessed through port
 258,D,starboard,18.050,-4.713,D010,0.736,,,Recessed through port
 268,G,port,18.950,-12.516,G011,0.472,,,Recessed through port
 269,F,starboard,18.950,-10.036,F010,0.513,,,Recessed through port
 280,D,port,19.850,-4.769,D009,0.682,,,Recessed through port
 281,F,port,19.850,-10.059,F009,0.502,,,Recessed through port
-282,E,port,19.850,-7.259,E022,0.273,,,Lining conflict
+282,E,port,19.850,-7.259,E022,0.273,,,Lining opened
 283,F,starboard,19.900,-10.060,F010,0.501,,,Recessed through port
 284,D,starboard,19.900,-4.770,D010,0.68,,,Recessed through port
 285,E,starboard,19.900,-7.260,E042,0.272,,,Recessed through port
@@ -250,45 +250,45 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 317,E,port,23.550,-7.375,E022,0.239,,,Recessed through port
 318,F,port,23.550,-10.185,F013,0.454,,,Recessed through port
 319,F,starboard,23.550,-10.185,F014,0.454,,,Recessed through port
-320,E,starboard,23.550,-7.375,E042,0.238,,,Lining conflict
+320,E,starboard,23.550,-7.375,E042,0.238,,,Lining opened
 321,D,starboard,23.550,-4.875,D010,0.581,,,Recessed through port
 329,D,port,24.450,-4.908,D009,0.556,,,Recessed through port
 330,E,port,24.450,-7.408,E022,0.231,,,Recessed through port
-331,E,starboard,24.450,-7.408,E042,0.231,,,Lining conflict
+331,E,starboard,24.450,-7.408,E042,0.231,,,Lining opened
 332,D,starboard,24.450,-4.908,D010,0.556,,,Recessed through port
 337,F,port,25.350,-10.241,F013,0.433,,,Recessed through port
 338,F,starboard,25.350,-10.241,F014,0.433,,,Recessed through port
 342,D,port,26.250,-4.955,D009,0.519,,,Recessed through port
 343,E,port,26.250,-7.465,E023,0.218,,,Lining conflict
-345,E,starboard,26.300,-7.486,E043,0.216,,,Lining conflict
+345,E,starboard,26.300,-7.486,E043,0.216,,,Lining opened
 346,D,starboard,26.300,-4.956,D010,0.519,,,Recessed through port
 349,D,port,28.100,-5.012,D009,0.481,,,Recessed through port
-350,E,starboard,28.100,-7.522,E043,0.205,,,Lining conflict
-352,E,port,28.100,-7.522,E023,0.205,,,Lining conflict
+350,E,starboard,28.100,-7.522,E043,0.205,,,Lining opened
+352,E,port,28.100,-7.522,E023,0.205,,,Lining opened
 353,F,port,28.100,-10.332,F013,0.403,,,Recessed through port
 354,F,starboard,28.100,-10.332,F014,0.403,,,Recessed through port
 355,D,starboard,28.100,-5.012,D010,0.481,,,Recessed through port
-362,E,port,29.000,-7.546,E023,0.201,,,Lining conflict
+362,E,port,29.000,-7.546,E023,0.201,,,Lining opened
 363,F,port,29.000,-10.356,F013,0.396,,,Recessed through port
 365,F,starboard,29.050,-10.357,F014,0.396,,,Recessed through port
 369,D,port,29.950,-5.060,D009,0.453,,,Recessed through port
-370,E,starboard,29.950,-7.580,E043,0.196,,,Lining conflict
+370,E,starboard,29.950,-7.580,E043,0.196,,,Lining opened
 371,D,starboard,29.950,-5.060,D010,0.454,,,Recessed through port
 381,F,port,30.850,-10.413,F013,0.378,,,Recessed through port
 382,F,starboard,30.850,-10.413,F014,0.378,,,Recessed through port
 389,D,port,31.750,-5.107,D009,0.432,,,Recessed through port
-390,E,starboard,31.750,-7.637,E043,0.187,,,Lining conflict
+390,E,starboard,31.750,-7.637,E043,0.187,,,Lining opened
 391,D,starboard,31.750,-5.107,D010,0.432,,,Recessed through port
 396,D,port,32.650,-5.130,D009,0.422,,,Recessed through port
-397,E,port,32.650,-7.660,E023,0.183,,,Lining conflict
+397,E,port,32.650,-7.660,E023,0.183,,,Lining opened
 398,F,port,32.650,-10.460,F013,0.363,,,Recessed through port
 400,F,starboard,32.700,-10.461,F014,0.362,,,Recessed through port
-401,E,starboard,32.700,-7.661,E043,0.182,,,Lining conflict
+401,E,starboard,32.700,-7.661,E043,0.182,,,Lining opened
 402,D,starboard,32.700,-5.131,D010,0.422,,,Recessed through port
 414,D,port,34.500,-5.178,D009,0.399,,,Recessed through port
 415,F,port,34.500,-10.518,F013,0.346,,,Recessed through port
 416,F,starboard,34.500,-10.518,F014,0.346,,,Recessed through port
-417,E,starboard,34.500,-7.718,E043,0.175,,,Lining conflict
+417,E,starboard,34.500,-7.718,E043,0.175,,,Lining opened
 418,D,starboard,34.500,-5.178,D010,0.4,,,Recessed through port
 423,E,port,35.400,-7.741,E023,0.172,,,Recessed through port
 424,F,port,35.400,-10.541,F013,0.339,,,Recessed through port
@@ -296,152 +296,152 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 434,D,starboard,36.350,-5.226,D010,0.377,,,Recessed through port
 435,D,port,36.350,-5.226,D009,0.376,,,Recessed through port
 436,E,starboard,36.350,-7.766,E043,0.168,,,Lining conflict
-443,E,port,37.250,-7.789,E024,0.166,,,Lining conflict
+443,E,port,37.250,-7.789,E024,0.166,,,Lining opened
 444,F,starboard,37.250,-10.599,F014,0.323,,,Recessed through port
 447,D,port,38.150,-5.272,D009,0.351,,,Recessed through port
 448,E,starboard,38.150,-7.812,E043,0.165,,,Recessed through port
 449,D,starboard,38.150,-5.272,D010,0.351,,,Recessed through port
-457,E,port,39.050,-7.835,E024,0.164,,,Lining conflict
-461,F,starboard,39.100,-10.647,F075,0.307,,,Lining conflict
+457,E,port,39.050,-7.835,E024,0.164,,,Lining opened
+461,F,starboard,39.100,-10.647,F075,0.307,,,Lining opened
 465,D,port,40.000,-5.320,D009,0.323,,,Recessed through port
 468,E,starboard,40.000,-7.870,E043,0.164,,,Recessed through port
 469,D,starboard,40.000,-5.320,D010,0.323,,,Recessed through port
 472,D,port,40.900,-5.337,D009,0.313,,,Recessed through port
 473,E,port,40.900,-7.887,E024,0.165,,,Lining conflict
-474,F,port,40.900,-10.687,F020,0.293,,,Lining conflict
-475,F,starboard,40.900,-10.697,F075,0.292,,,Lining conflict
+474,F,port,40.900,-10.687,F020,0.293,,,Lining opened
+475,F,starboard,40.900,-10.697,F075,0.292,,,Lining opened
 476,E,starboard,40.900,-7.887,E043,0.165,,,Recessed through port
 478,D,starboard,40.900,-5.337,D010,0.313,,,Recessed through port
 492,D,port,42.750,-5.381,D009,0.287,,,Recessed through port
-493,F,starboard,42.750,-10.741,F027,0.276,,,Lining conflict
+493,F,starboard,42.750,-10.741,F027,0.276,,,Lining opened
 494,E,starboard,42.750,-7.931,E043,0.168,,,Recessed through port
 495,D,starboard,42.750,-5.381,D010,0.287,,,Recessed through port
-502,E,port,43.700,-7.948,E024,0.17,,,Lining conflict
+502,E,port,43.700,-7.948,E024,0.17,,,Lining opened
 509,D,port,44.550,-5.424,D009,0.265,,,Recessed through port
-510,F,starboard,44.550,-10.784,F027,0.26,,,Lining conflict
+510,F,starboard,44.550,-10.784,F027,0.26,,,Lining opened
 511,E,starboard,44.550,-7.984,E043,0.174,,,Recessed through port
 512,D,starboard,44.550,-5.424,D010,0.265,,,Recessed through port
-514,E,port,44.550,-7.984,E024,0.174,,,Lining conflict
+514,E,port,44.550,-7.984,E024,0.174,,,Lining opened
 523,D,port,46.400,-5.468,D009,0.243,,,Recessed through port
-524,F,starboard,46.400,-10.828,F027,0.244,,,Lining conflict
+524,F,starboard,46.400,-10.828,F027,0.244,,,Lining opened
 525,E,starboard,46.400,-8.018,E043,0.179,,,Recessed through port
 527,D,starboard,46.400,-5.468,D010,0.243,,,Recessed through port
-534,E,port,47.300,-8.044,E025,0.182,,,Lining conflict
-538,F,port,48.200,-10.871,F020,0.231,,,Lining conflict
+534,E,port,47.300,-8.044,E025,0.182,,,Lining opened
+538,F,port,48.200,-10.871,F020,0.231,,,Lining opened
 540,D,port,48.200,-5.511,D012,0.224,,,Lining conflict
-541,F,starboard,48.250,-10.872,F027,0.231,,,Lining conflict
-542,E,starboard,48.250,-8.062,E044,0.182,,,Lining conflict
+541,F,starboard,48.250,-10.872,F027,0.231,,,Lining opened
+542,E,starboard,48.250,-8.062,E044,0.182,,,Lining opened
 543,D,starboard,48.250,-5.502,D014,0.225,,,Lining conflict
-551,E,starboard,49.150,-8.088,E044,0.184,,,Lining conflict
-555,F,starboard,50.050,-10.915,F027,0.221,,,Lining conflict
-557,E,port,50.050,-8.095,E025,0.185,,,Lining conflict
-558,F,port,50.050,-10.915,F020,0.222,,,Lining conflict
-561,E,starboard,50.950,-8.121,E044,0.183,,,Lining conflict
-575,E,port,51.850,-8.138,E025,0.183,,,Lining conflict
+551,E,starboard,49.150,-8.088,E044,0.184,,,Lining opened
+555,F,starboard,50.050,-10.915,F027,0.221,,,Lining opened
+557,E,port,50.050,-8.095,E025,0.185,,,Lining opened
+558,F,port,50.050,-10.915,F020,0.222,,,Lining opened
+561,E,starboard,50.950,-8.121,E044,0.183,,,Lining opened
+575,E,port,51.850,-8.138,E025,0.183,,,Lining opened
 576,F,port,51.900,-10.949,F020,0.212,,,Recessed through port
-578,F,starboard,51.950,-10.950,F028,0.211,,,Lining conflict
-581,E,starboard,52.800,-8.166,E044,0.182,,,Lining conflict
+578,F,starboard,51.950,-10.950,F028,0.211,,,Lining opened
+581,E,starboard,52.800,-8.166,E044,0.182,,,Lining opened
 589,F,port,53.700,-10.992,F020,0.202,,,Recessed through port
-591,F,starboard,53.700,-10.992,F028,0.202,,,Lining conflict
-599,E,port,54.600,-8.199,E025,0.181,,,Lining conflict
-600,F,starboard,54.650,-11.010,F028,0.198,,,Lining conflict
-601,E,starboard,54.650,-8.200,E044,0.181,,,Lining conflict
+591,F,starboard,53.700,-10.992,F028,0.202,,,Lining opened
+599,E,port,54.600,-8.199,E025,0.181,,,Lining opened
+600,F,starboard,54.650,-11.010,F028,0.198,,,Lining opened
+601,E,starboard,54.650,-8.200,E044,0.181,,,Lining opened
 609,F,port,55.550,-11.026,F020,0.194,,,Recessed through port
-611,E,port,55.550,-8.216,E025,0.18,,,Lining conflict
-621,F,starboard,56.450,-11.043,F036,0.191,,,Lining conflict
-622,E,starboard,56.450,-8.233,E045,0.18,,,Lining conflict
-635,F,port,58.250,-11.076,F029,0.184,,,Lining conflict
-636,E,port,58.300,-8.267,E026,0.179,,,Lining conflict
-637,F,starboard,58.300,-11.077,F036,0.183,,,Lining conflict
-639,E,starboard,58.300,-8.267,E045,0.179,,,Lining conflict
-644,E,port,59.200,-8.293,E026,0.176,,,Lining conflict
-645,F,port,59.200,-11.093,F029,0.18,,,Lining conflict
-646,D,port,59.200,-5.133,D012,0.162,,,Lining conflict
-647,D,port,59.200,-5.853,D012,0.154,,,Lining conflict
-649,F,starboard,59.200,-11.093,F034,0.18,,,Lining conflict
-650,D,starboard,59.200,-5.853,D014,0.154,,,Lining conflict
-651,D,starboard,59.200,-5.133,D014,0.162,,,Lining conflict
-657,E,starboard,60.100,-8.300,E045,0.175,,,Lining conflict
+611,E,port,55.550,-8.216,E025,0.18,,,Lining opened
+621,F,starboard,56.450,-11.043,F036,0.191,,,Lining opened
+622,E,starboard,56.450,-8.233,E045,0.18,,,Lining opened
+635,F,port,58.250,-11.076,F029,0.184,,,Lining opened
+636,E,port,58.300,-8.267,E026,0.179,,,Lining opened
+637,F,starboard,58.300,-11.077,F036,0.183,,,Lining opened
+639,E,starboard,58.300,-8.267,E045,0.179,,,Lining opened
+644,E,port,59.200,-8.293,E026,0.176,,,Lining opened
+645,F,port,59.200,-11.093,F029,0.18,,,Lining opened
+646,D,port,59.200,-5.133,D012,0.162,,,Lining opened
+647,D,port,59.200,-5.853,D012,0.154,,,Lining opened
+649,F,starboard,59.200,-11.093,F034,0.18,,,Lining opened
+650,D,starboard,59.200,-5.853,D014,0.154,,,Lining opened
+651,D,starboard,59.200,-5.133,D014,0.162,,,Lining opened
+657,E,starboard,60.100,-8.300,E045,0.175,,,Lining opened
 661,D,port,61.000,-5.166,D015,0.157,,665,Screened through port
 662,D,port,61.000,-5.886,D015,0.152,,665,Screened through port
-664,F,port,61.000,-11.126,F029,0.177,,,Lining conflict
+664,F,port,61.000,-11.126,F029,0.177,,,Lining opened
 667,F,starboard,61.050,-11.127,F035,0.177,,,Lining conflict
 668,D,starboard,61.050,-5.887,D015,0.152,,666,Screened through port
 669,D,starboard,61.050,-5.167,D015,0.157,,666,Screened through port
-674,E,port,61.950,-8.334,E026,0.172,,,Lining conflict
-677,E,starboard,61.950,-8.334,E045,0.172,,,Lining conflict
+674,E,port,61.950,-8.334,E026,0.172,,,Lining opened
+677,E,starboard,61.950,-8.334,E045,0.172,,,Lining opened
 686,D,port,62.850,-5.200,D015,0.156,,687,Screened through port
 689,D,starboard,62.850,-5.200,D015,0.156,,688,Screened through port
 690,D,port,62.850,-5.920,D015,0.152,,687,Screened through port
-691,E,port,62.850,-8.350,E026,0.171,,,Lining conflict
+691,E,port,62.850,-8.350,E026,0.171,,,Lining opened
 692,F,port,62.850,-11.150,F029,0.173,,,Lining conflict
-693,F,starboard,62.850,-11.150,F035,0.173,,,Lining conflict
+693,F,starboard,62.850,-11.150,F035,0.173,,,Lining opened
 694,D,starboard,62.850,-5.920,D015,0.152,,688,Screened through port
 696,E,starboard,63.750,-8.367,E045,0.17,,,Lining conflict
 713,D,port,64.650,-5.224,D015,0.156,,717,Screened through port
 714,D,port,64.650,-5.944,D015,0.153,,717,Screened through port
 715,E,port,64.650,-8.384,E027,0.167,,,Recessed through port
-716,F,port,64.650,-11.184,F029,0.169,,,Lining conflict
+716,F,port,64.650,-11.184,F029,0.169,,,Lining opened
 719,D,starboard,64.700,-5.944,D015,0.153,,718,Screened through port
-720,F,starboard,64.700,-11.184,F035,0.17,,,Lining conflict
-721,E,starboard,64.700,-8.374,E045,0.168,,,Lining conflict
+720,F,starboard,64.700,-11.184,F035,0.17,,,Lining opened
+721,E,starboard,64.700,-8.374,E045,0.168,,,Lining opened
 722,D,starboard,64.700,-5.224,D015,0.156,,718,Screened through port
 734,E,port,66.500,-8.406,E027,0.165,,,Recessed through port
-735,F,port,66.500,-11.216,F029,0.167,,,Lining conflict
-738,E,starboard,66.500,-8.406,E045,0.165,,,Lining conflict
+735,F,port,66.500,-11.216,F029,0.167,,,Lining opened
+738,E,starboard,66.500,-8.406,E045,0.165,,,Lining opened
 745,D,port,67.400,-5.266,D016,0.154,,747,Screened through port
 746,D,port,67.400,-5.986,D016,0.152,,747,Screened through port
 749,D,starboard,67.450,-5.986,D017,0.152,,748,Screened through port
 750,D,starboard,67.450,-5.266,D017,0.154,,748,Screened through port
 758,E,port,68.350,-8.436,E027,0.162,,,Recessed through port
-759,F,port,68.350,-11.256,F029,0.164,,,Lining conflict
-760,E,starboard,68.350,-8.436,E045,0.162,,,Lining conflict
+759,F,port,68.350,-11.256,F029,0.164,,,Lining opened
+760,E,starboard,68.350,-8.436,E045,0.162,,,Lining opened
 764,D,port,69.250,-5.296,D016,0.153,,767,Screened through port
 765,D,port,69.250,-6.016,D016,0.152,,767,Screened through port
 770,D,starboard,69.250,-6.016,D017,0.152,,768,Screened through port
 771,D,starboard,69.250,-5.296,D017,0.153,,768,Screened through port
 779,E,port,70.150,-8.466,E027,0.159,,,Recessed through port
-781,E,starboard,70.150,-8.466,E045,0.159,,,Lining conflict
+781,E,starboard,70.150,-8.466,E045,0.159,,,Lining opened
 787,D,port,71.050,-5.325,D016,0.153,,790,Screened through port
 788,D,port,71.050,-6.045,D016,0.152,,790,Screened through port
-789,F,port,71.050,-11.285,F029,0.16,,,Lining conflict
+789,F,port,71.050,-11.285,F029,0.16,,,Lining opened
 792,D,starboard,71.100,-6.046,D017,0.152,,791,Screened through port
 793,D,starboard,71.100,-5.326,D017,0.153,,791,Screened through port
 798,E,port,72.000,-8.496,E027,0.157,,,Recessed through port
-801,E,starboard,72.000,-8.496,E045,0.157,,,Lining conflict
+801,E,starboard,72.000,-8.496,E045,0.157,,,Lining opened
 809,D,port,72.900,-5.345,D016,0.152,,813,Screened through port
 810,D,starboard,72.900,-5.345,D017,0.152,,814,Screened through port
 811,D,port,72.900,-6.065,D016,0.152,,813,Screened through port
-812,F,port,72.900,-11.315,F029,0.158,,,Lining conflict
-815,E,starboard,72.900,-8.505,E045,0.156,,,Lining conflict
+812,F,port,72.900,-11.315,F029,0.158,,,Lining opened
+815,E,starboard,72.900,-8.505,E045,0.156,,,Lining opened
 816,D,starboard,72.900,-6.065,D017,0.152,,814,Screened through port
 833,E,port,74.750,-8.525,E027,0.155,,,Recessed through port
 834,F,port,74.750,-11.335,F039,0.156,,,Recessed through port
 837,F,starboard,74.750,-11.335,F040,0.156,,,Recessed through port
-838,E,starboard,74.750,-8.525,E045,0.155,,,Lining conflict
+838,E,starboard,74.750,-8.525,E045,0.155,,,Lining opened
 844,D,port,75.650,-5.385,D019,0.152,,847,Screened through port
 845,D,starboard,75.650,-5.385,D020,0.152,,850,Screened through port
 846,D,port,75.650,-6.105,D019,0.152,,847,Screened through port
 851,D,starboard,75.650,-6.105,D020,0.152,,850,Screened through port
 856,D,port,76.550,-5.395,D019,0.152,,862,Screened through port
-857,E,port,76.550,-8.545,E028,0.153,,,Lining conflict
-858,E,starboard,76.550,-8.545,E045,0.153,,,Lining conflict
+857,E,port,76.550,-8.545,E028,0.153,,,Lining opened
+858,E,starboard,76.550,-8.545,E045,0.153,,,Lining opened
 859,D,port,76.550,-6.115,D019,0.152,,862,Screened through port
 860,F,port,76.550,-11.355,F039,0.155,,,Recessed through port
 865,F,starboard,76.600,-11.355,F040,0.155,,,Recessed through port
 866,D,starboard,76.600,-6.115,D020,0.152,,863,Screened through port
 867,D,starboard,76.600,-5.395,D020,0.152,,863,Screened through port
-876,E,port,78.400,-8.575,E028,0.153,,,Lining conflict
+876,E,port,78.400,-8.575,E028,0.153,,,Lining opened
 877,F,port,78.400,-11.375,F039,0.155,,,Recessed through port
 880,F,starboard,78.400,-11.375,F040,0.155,,,Recessed through port
-881,E,starboard,78.400,-8.575,E045,0.153,,,Lining conflict
+881,E,starboard,78.400,-8.575,E045,0.153,,,Lining opened
 888,D,port,79.250,-6.154,D019,0.152,,890,Screened through port
 889,D,port,79.250,-5.434,D019,0.152,,890,Screened through port
 892,D,starboard,79.250,-5.434,D020,0.152,,891,Screened through port
 893,D,starboard,79.250,-6.154,D020,0.152,,891,Screened through port
 898,D,port,80.200,-6.164,D021,0.152,,901,Screened through port
 899,F,port,80.200,-11.394,F042,0.154,,902,Screened through port
-903,E,port,80.200,-8.594,E028,0.153,,,Lining conflict
+903,E,port,80.200,-8.594,E028,0.153,,,Lining opened
 904,D,port,80.200,-5.444,D021,0.152,,901,Screened through port
 908,F,starboard,80.250,-11.395,F043,0.154,,905,Screened through port
 909,E,starboard,80.250,-8.595,E046,0.153,,,Recessed through port
@@ -496,7 +496,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1040,D,starboard,91.200,-6.265,D021,0.152,,1038,Screened through port
 1041,E,port,91.200,-8.695,E029,0.152,,,Recessed through port
 1042,D,port,91.200,-5.545,D021,0.152,,1037,Screened through port
-1043,E,starboard,91.200,-8.695,E046,0.152,,,Lining conflict
+1043,E,starboard,91.200,-8.695,E046,0.152,,,Lining opened
 1044,D,starboard,91.200,-5.545,D021,0.152,,1038,Screened through port
 1045,G,port,91.500,-13.946,G032,0.153,,,Draft conflict
 1046,G,starboard,91.500,-13.946,G034,0.153,,,Draft conflict
@@ -506,7 +506,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1054,F,port,92.050,-11.508,F042,0.153,,1056,Screened through port
 1059,F,starboard,92.050,-11.508,F043,0.153,,1057,Screened through port
 1060,D,starboard,92.050,-6.268,D021,0.152,,1058,Screened through port
-1063,E,starboard,92.950,-8.711,E046,0.152,,,Lining conflict
+1063,E,starboard,92.950,-8.711,E046,0.152,,,Lining opened
 1070,E,port,93.850,-8.715,E029,0.152,,,Recessed through port
 1071,D,port,93.850,-6.285,D021,0.152,,1072,Screened through port
 1074,D,starboard,93.850,-6.285,D021,0.152,,1073,Screened through port
@@ -516,7 +516,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1078,D,port,94.750,-5.568,D021,0.152,,1081,Screened through port
 1079,F,port,94.750,-11.528,F045,0.153,,1082,Screened through port
 1086,F,starboard,94.750,-11.528,F046,0.153,,1083,Screened through port
-1087,E,starboard,94.750,-8.718,E046,0.152,,,Lining conflict
+1087,E,starboard,94.750,-8.718,E046,0.152,,,Lining opened
 1088,D,starboard,94.750,-6.288,D021,0.152,,1084,Screened through port
 1089,D,starboard,94.750,-5.568,D021,0.152,,1084,Screened through port
 1092,D,port,95.650,-5.572,D021,0.152,,1095,Screened through port
@@ -524,7 +524,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1094,D,port,95.650,-6.292,D021,0.152,,1095,Screened through port
 1096,D,starboard,95.650,-6.292,D021,0.152,,1097,Screened through port
 1100,D,starboard,95.700,-5.572,D021,0.152,,1097,Screened through port
-1103,E,starboard,96.600,-8.736,E046,0.152,,,Lining conflict
+1103,E,starboard,96.600,-8.736,E046,0.152,,,Lining opened
 1107,E,port,97.500,-8.739,E030,0.152,,,Recessed through port
 1108,F,port,97.500,-11.549,F045,0.152,,1111,Screened through port
 1115,F,starboard,97.500,-11.549,F046,0.152,,1112,Screened through port
@@ -541,7 +541,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1140,E,starboard,99.350,-8.746,E046,0.152,,,Recessed through port
 1141,D,starboard,99.350,-6.316,D062,0.152,,1138,Screened through port
 1142,D,starboard,99.350,-5.596,D062,0.152,,1138,Screened through port
-1150,E,starboard,101.150,-8.753,E046,0.152,,,Lining conflict
+1150,E,starboard,101.150,-8.753,E046,0.152,,,Lining opened
 1154,E,port,102.050,-8.767,E030,0.152,,,Recessed through port
 1155,D,port,102.050,-5.607,D061,0.152,,1159,Screened through port
 1156,D,port,102.050,-6.327,D061,0.152,,1159,Screened through port
@@ -579,225 +579,225 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1228,D,starboard,107.550,-6.348,D024 D074,0.712,,,Lining conflict
 1230,E,port,108.450,-8.781,E031,0.152,,,Recessed through port
 1234,E,port,109.400,-8.785,E031,0.152,,,Recessed through port
-1237,E,starboard,109.400,-8.785,E046,0.152,,,Lining conflict
-1238,D,port,110.300,-5.629,D022 D073,0.712,,,Lining conflict
-1239,D,starboard,110.300,-5.629,D024 D074,0.712,,,Lining conflict
-1240,F,port,110.300,-11.599,F048,0.152,,,Lining conflict
-1241,D,port,110.300,-6.349,D022 D073,0.712,,,Lining conflict
-1244,F,starboard,110.300,-11.599,F052,0.152,,,Lining conflict
-1245,D,starboard,110.300,-6.349,D024 D074,0.712,,,Lining conflict
+1237,E,starboard,109.400,-8.785,E046,0.152,,,Lining opened
+1238,D,port,110.300,-5.629,D022 D073,0.712,,,Lining opened
+1239,D,starboard,110.300,-5.629,D024 D074,0.712,,,Lining opened
+1240,F,port,110.300,-11.599,F048,0.152,,,Lining opened
+1241,D,port,110.300,-6.349,D022 D073,0.712,,,Lining opened
+1244,F,starboard,110.300,-11.599,F052,0.152,,,Lining opened
+1245,D,starboard,110.300,-6.349,D024 D074,0.712,,,Lining opened
 1248,E,port,111.200,-8.792,E031,0.152,,,Recessed through port
 1249,E,starboard,111.200,-8.792,E046,0.152,,,Recessed through port
-1253,F,port,112.100,-11.595,F048,0.152,,,Lining conflict
-1254,D,port,112.100,-6.355,D022,0.712,,,Lining conflict
-1257,D,port,112.100,-5.635,D022,0.712,,,Lining conflict
-1258,D,starboard,112.150,-5.635,D024 D074,0.712,,,Lining conflict
-1259,F,starboard,112.150,-11.595,F052,0.152,,,Lining conflict
+1253,F,port,112.100,-11.595,F048,0.152,,,Lining opened
+1254,D,port,112.100,-6.355,D022,0.712,,,Lining opened
+1257,D,port,112.100,-5.635,D022,0.712,,,Lining opened
+1258,D,starboard,112.150,-5.635,D024 D074,0.712,,,Lining opened
+1259,F,starboard,112.150,-11.595,F052,0.152,,,Lining opened
 1260,E,starboard,112.150,-8.795,E046,0.152,,,Recessed through port
-1261,D,starboard,112.150,-6.355,D024 D074,0.712,,,Lining conflict
+1261,D,starboard,112.150,-6.355,D024 D074,0.712,,,Lining opened
 1262,E,port,113.050,-8.793,E032,0.152,,,Recessed through port
-1269,F,port,113.950,-11.601,F048,0.152,,,Lining conflict
-1270,D,port,113.950,-6.351,D022,0.712,,,Lining conflict
-1271,F,starboard,113.950,-11.601,F052,0.152,,,Lining conflict
-1272,D,port,113.950,-5.641,D022,0.712,,,Lining conflict
+1269,F,port,113.950,-11.601,F048,0.152,,,Lining opened
+1270,D,port,113.950,-6.351,D022,0.712,,,Lining opened
+1271,F,starboard,113.950,-11.601,F052,0.152,,,Lining opened
+1272,D,port,113.950,-5.641,D022,0.712,,,Lining opened
 1273,E,starboard,113.950,-8.791,E046,0.152,,,Recessed through port
 1275,E,port,114.850,-8.789,E032,0.152,,,Recessed through port
 1279,E,port,115.800,-8.796,E032,0.152,,,Recessed through port
-1280,D,port,115.800,-5.636,D077,0.712,,,Lining conflict
+1280,D,port,115.800,-5.636,D077,0.712,,,Lining opened
 1281,E,starboard,115.800,-8.796,E046,0.152,,,Recessed through port
-1282,D,starboard,115.800,-5.636,D078,0.712,,,Lining conflict
-1283,D,port,115.800,-6.356,D077,0.712,,,Lining conflict
-1286,F,starboard,115.800,-11.596,F052,0.152,,,Lining conflict
-1287,D,starboard,115.800,-6.356,D078,0.712,,,Lining conflict
+1282,D,starboard,115.800,-5.636,D078,0.712,,,Lining opened
+1283,D,port,115.800,-6.356,D077,0.712,,,Lining opened
+1286,F,starboard,115.800,-11.596,F052,0.152,,,Lining opened
+1287,D,starboard,115.800,-6.356,D078,0.712,,,Lining opened
 1288,F,port,116.700,-11.604,F048,0.152,,,Lining conflict
 1291,E,port,117.600,-8.792,E032,0.152,,,Recessed through port
-1292,D,port,117.600,-6.352,D077,0.712,,,Lining conflict
-1293,D,starboard,117.600,-6.352,D078,0.712,,,Lining conflict
+1292,D,port,117.600,-6.352,D077,0.712,,,Lining opened
+1293,D,starboard,117.600,-6.352,D078,0.712,,,Lining opened
 1294,E,starboard,117.600,-8.792,E046,0.152,,,Recessed through port
-1295,D,port,117.600,-5.632,D077,0.712,,,Lining conflict
-1296,D,starboard,117.600,-5.632,D078,0.712,,,Lining conflict
-1297,F,port,118.500,-11.600,F048,0.152,,,Lining conflict
+1295,D,port,117.600,-5.632,D077,0.712,,,Lining opened
+1296,D,starboard,117.600,-5.632,D078,0.712,,,Lining opened
+1297,F,port,118.500,-11.600,F048,0.152,,,Lining opened
 1298,E,port,118.500,-8.790,E032,0.152,,,Recessed through port
-1305,F,port,119.450,-11.598,F048,0.152,,,Lining conflict
-1306,D,port,119.450,-6.358,D077,0.712,,,Lining conflict
-1307,D,starboard,119.450,-6.358,D078,0.712,,,Lining conflict
+1305,F,port,119.450,-11.598,F048,0.152,,,Lining opened
+1306,D,port,119.450,-6.358,D077,0.712,,,Lining opened
+1307,D,starboard,119.450,-6.358,D078,0.712,,,Lining opened
 1308,E,port,119.450,-8.788,E032,0.152,,,Recessed through port
-1309,D,port,119.450,-5.638,D077,0.712,,,Lining conflict
+1309,D,port,119.450,-5.638,D077,0.712,,,Lining opened
 1310,E,starboard,119.450,-8.788,E047,0.152,,,Recessed through port
-1311,D,starboard,119.450,-5.638,D078,0.712,,,Lining conflict
+1311,D,starboard,119.450,-5.638,D078,0.712,,,Lining opened
 1317,F,port,120.350,-11.596,F053,0.152,,,Lining conflict
 1320,F,starboard,120.350,-11.596,F055,0.152,,,Lining conflict
 1329,E,port,121.250,-8.784,E033,0.152,,,Recessed through port
-1330,D,port,121.250,-6.354,D077,0.712,,,Lining conflict
-1331,D,port,121.250,-5.634,D077,0.712,,,Lining conflict
+1330,D,port,121.250,-6.354,D077,0.712,,,Lining opened
+1331,D,port,121.250,-5.634,D077,0.712,,,Lining opened
 1333,E,starboard,121.300,-8.784,E047,0.152,,,Recessed through port
-1334,D,starboard,121.300,-5.634,D078,0.712,,,Lining conflict
-1336,D,starboard,121.300,-6.354,D078,0.712,,,Lining conflict
-1341,F,port,122.150,-11.592,F053,0.152,,,Lining conflict
-1344,F,starboard,122.200,-11.591,F055,0.152,,,Lining conflict
-1345,E,port,122.200,-8.781,E033,0.152,,,Lining conflict
+1334,D,starboard,121.300,-5.634,D078,0.712,,,Lining opened
+1336,D,starboard,121.300,-6.354,D078,0.712,,,Lining opened
+1341,F,port,122.150,-11.592,F053,0.152,,,Lining opened
+1344,F,starboard,122.200,-11.591,F055,0.152,,,Lining opened
+1345,E,port,122.200,-8.781,E033,0.152,,,Lining opened
 1346,E,starboard,122.200,-8.781,E047,0.152,,,Lining conflict
-1347,F,port,123.100,-11.589,F053,0.152,,,Lining conflict
+1347,F,port,123.100,-11.589,F053,0.152,,,Lining opened
 1348,E,port,123.100,-8.779,E034,0.152,,,Recessed through port
-1349,D,port,123.100,-6.349,D075 D077,0.712,,,Lining conflict
-1352,F,starboard,123.100,-11.589,F055,0.152,,,Lining conflict
-1353,E,starboard,123.100,-8.779,E048,0.152,,,Lining conflict
-1354,D,starboard,123.100,-6.349,D076 D078,0.712,,,Lining conflict
-1355,D,port,123.100,-5.629,D075 D077,0.712,,,Lining conflict
-1356,D,starboard,123.100,-5.629,D076 D078,0.712,,,Lining conflict
-1372,D,port,124.900,-5.625,D028,0.752,,,Lining conflict
-1373,F,port,124.900,-11.585,F053,0.152,,,Lining conflict
-1374,D,port,124.900,-6.345,D028,0.752,,,Lining conflict
-1375,D,starboard,124.950,-6.345,D035,0.752,,,Lining conflict
-1376,F,starboard,124.950,-11.585,F055,0.152,,,Lining conflict
+1349,D,port,123.100,-6.349,D075 D077,0.712,,,Lining opened
+1352,F,starboard,123.100,-11.589,F055,0.152,,,Lining opened
+1353,E,starboard,123.100,-8.779,E048,0.152,,,Lining opened
+1354,D,starboard,123.100,-6.349,D076 D078,0.712,,,Lining opened
+1355,D,port,123.100,-5.629,D075 D077,0.712,,,Lining opened
+1356,D,starboard,123.100,-5.629,D076 D078,0.712,,,Lining opened
+1372,D,port,124.900,-5.625,D028,0.752,,,Lining opened
+1373,F,port,124.900,-11.585,F053,0.152,,,Lining opened
+1374,D,port,124.900,-6.345,D028,0.752,,,Lining opened
+1375,D,starboard,124.950,-6.345,D035,0.752,,,Lining opened
+1376,F,starboard,124.950,-11.585,F055,0.152,,,Lining opened
 1377,E,port,124.950,-8.785,E034,0.152,,,Recessed through port
-1378,E,starboard,124.950,-8.785,E049,0.152,,,Lining conflict
-1379,D,starboard,124.950,-5.625,D035,0.752,,,Lining conflict
-1387,F,port,125.850,-11.583,F053,0.152,,,Lining conflict
+1378,E,starboard,124.950,-8.785,E049,0.152,,,Lining opened
+1379,D,starboard,124.950,-5.625,D035,0.752,,,Lining opened
+1387,F,port,125.850,-11.583,F053,0.152,,,Lining opened
 1388,E,port,125.850,-8.773,E035,0.152,,,Lining conflict
-1391,F,starboard,125.850,-11.583,F055,0.152,,,Lining conflict
-1397,D,port,126.750,-6.331,D028,0.752,,,Lining conflict
-1398,D,port,126.750,-5.621,D028,0.752,,,Lining conflict
+1391,F,starboard,125.850,-11.583,F055,0.152,,,Lining opened
+1397,D,port,126.750,-6.331,D028,0.752,,,Lining opened
+1398,D,port,126.750,-5.621,D028,0.752,,,Lining opened
 1399,E,starboard,126.750,-8.781,E049,0.152,,,Lining conflict
 1404,E,port,127.650,-8.779,E035,0.152,,,Recessed through port
-1405,F,port,127.650,-11.579,F053,0.152,,,Lining conflict
-1408,F,starboard,127.700,-11.579,F055,0.152,,,Lining conflict
-1413,D,port,128.550,-6.337,D028,0.752,,,Lining conflict
-1414,D,port,128.550,-5.617,D028,0.752,,,Lining conflict
-1415,E,starboard,128.600,-8.777,E049,0.152,,,Lining conflict
-1416,F,port,128.600,-11.577,F053,0.152,,,Lining conflict
-1421,F,starboard,129.500,-11.574,F055,0.152,,,Lining conflict
+1405,F,port,127.650,-11.579,F053,0.152,,,Lining opened
+1408,F,starboard,127.700,-11.579,F055,0.152,,,Lining opened
+1413,D,port,128.550,-6.337,D028,0.752,,,Lining opened
+1414,D,port,128.550,-5.617,D028,0.752,,,Lining opened
+1415,E,starboard,128.600,-8.777,E049,0.152,,,Lining opened
+1416,F,port,128.600,-11.577,F053,0.152,,,Lining opened
+1421,F,starboard,129.500,-11.574,F055,0.152,,,Lining opened
 1422,E,port,130.400,-8.762,E036,0.152,,,Recessed through port
-1423,F,port,130.400,-11.572,F053,0.152,,,Lining conflict
-1426,F,starboard,130.400,-11.572,F055,0.152,,,Lining conflict
-1427,D,port,130.400,-6.322,D082,0.752,,,Lining conflict
-1428,D,port,130.400,-5.612,D082,0.752,,,Lining conflict
+1423,F,port,130.400,-11.572,F053,0.152,,,Lining opened
+1426,F,starboard,130.400,-11.572,F055,0.152,,,Lining opened
+1427,D,port,130.400,-6.322,D082,0.752,,,Lining opened
+1428,D,port,130.400,-5.612,D082,0.752,,,Lining opened
 1429,E,starboard,130.400,-8.762,E049,0.152,,,Recessed through port
-1432,F,starboard,131.350,-11.560,F055,0.153,,,Lining conflict
+1432,F,starboard,131.350,-11.560,F055,0.153,,,Lining opened
 1436,E,port,132.250,-8.758,E036,0.152,,,Recessed through port
-1437,F,port,132.250,-11.568,F053,0.153,,,Lining conflict
+1437,F,port,132.250,-11.568,F053,0.153,,,Lining opened
 1440,E,starboard,132.250,-8.758,E049,0.152,,,Recessed through port
-1444,F,starboard,133.150,-11.556,F055,0.153,,,Lining conflict
-1445,D,port,133.150,-6.316,D082,0.752,,,Lining conflict
-1446,D,port,133.150,-5.596,D082,0.752,,,Lining conflict
-1447,E,starboard,133.150,-8.756,E049,0.152,,,Lining conflict
+1444,F,starboard,133.150,-11.556,F055,0.153,,,Lining opened
+1445,D,port,133.150,-6.316,D082,0.752,,,Lining opened
+1446,D,port,133.150,-5.596,D082,0.752,,,Lining opened
+1447,E,starboard,133.150,-8.756,E049,0.152,,,Lining opened
 1448,D,starboard,133.150,-6.316,D034,3.052,,,Recessed through port
 1449,D,starboard,133.150,-5.596,D034,3.052,,,Recessed through port
-1452,D,port,134.050,-6.314,D082,0.752,,,Lining conflict
-1453,D,port,134.050,-5.594,D082,0.752,,,Lining conflict
-1454,F,port,134.050,-11.554,F053,0.153,,,Lining conflict
+1452,D,port,134.050,-6.314,D082,0.752,,,Lining opened
+1453,D,port,134.050,-5.594,D082,0.752,,,Lining opened
+1454,F,port,134.050,-11.554,F053,0.153,,,Lining opened
 1455,D,starboard,134.100,-6.314,D034,3.052,,,Recessed through port
 1456,D,starboard,134.100,-5.594,D034,3.052,,,Recessed through port
 1457,E,port,135.000,-8.742,E036,0.152,,,Recessed through port
-1458,F,port,135.000,-11.552,F053,0.153,,,Lining conflict
-1461,F,starboard,135.000,-11.552,F055,0.153,,,Lining conflict
+1458,F,port,135.000,-11.552,F053,0.153,,,Lining opened
+1461,F,starboard,135.000,-11.552,F055,0.153,,,Lining opened
 1462,E,starboard,135.000,-8.742,E049,0.152,,,Lining conflict
 1463,F,port,135.900,-11.550,F053,0.154,,,Lining conflict
-1465,F,starboard,135.900,-11.550,F055,0.154,,,Lining conflict
-1466,D,port,135.900,-6.300,D082,0.752,,,Lining conflict
-1467,D,port,135.900,-5.580,D082,0.752,,,Lining conflict
-1468,D,starboard,135.900,-6.300,D030,0.752,,,Lining conflict
-1469,D,starboard,135.900,-5.580,D030,0.752,,,Lining conflict
-1473,E,starboard,136.800,-8.727,E049,0.153,,,Lining conflict
-1474,D,starboard,136.800,-6.297,D030,0.752,,,Lining conflict
-1477,D,starboard,136.800,-5.577,D030,0.752,,,Lining conflict
+1465,F,starboard,135.900,-11.550,F055,0.154,,,Lining opened
+1466,D,port,135.900,-6.300,D082,0.752,,,Lining opened
+1467,D,port,135.900,-5.580,D082,0.752,,,Lining opened
+1468,D,starboard,135.900,-6.300,D030,0.752,,,Lining opened
+1469,D,starboard,135.900,-5.580,D030,0.752,,,Lining opened
+1473,E,starboard,136.800,-8.727,E049,0.153,,,Lining opened
+1474,D,starboard,136.800,-6.297,D030,0.752,,,Lining opened
+1477,D,starboard,136.800,-5.577,D030,0.752,,,Lining opened
 1484,E,port,137.700,-8.725,E036,0.153,,,Recessed through port
 1485,F,port,137.700,-11.535,F053,0.155,,,Recessed through port
 1488,F,starboard,137.750,-11.535,F055,0.155,,,Lining conflict
-1491,E,starboard,138.650,-8.723,E049,0.153,,,Lining conflict
+1491,E,starboard,138.650,-8.723,E049,0.153,,,Lining opened
 1492,D,starboard,138.650,-6.283,D039,1.142,,,Recessed through port
 1493,D,starboard,138.650,-5.563,D039,1.142,,,Recessed through port
 1496,F,port,139.550,-11.521,F053,0.156,,,Recessed through port
-1497,F,starboard,139.550,-11.521,F055,0.156,,,Lining conflict
-1508,G,port,140.350,-14.267,G038,0.163,,,Lining conflict
+1497,F,starboard,139.550,-11.521,F055,0.156,,,Lining opened
+1508,G,port,140.350,-14.267,G038,0.163,,,Draft conflict
 1509,E,port,140.450,-8.717,E037,0.153,,,Recessed through port
-1510,D,port,140.450,-5.557,D031,0.752,,,Lining conflict
-1512,D,port,140.450,-6.267,D031,0.752,,,Lining conflict
+1510,D,port,140.450,-5.557,D031,0.752,,,Lining opened
+1512,D,port,140.450,-6.267,D031,0.752,,,Lining opened
 1516,E,starboard,140.500,-8.716,E049,0.153,,,Recessed through port
 1517,D,starboard,140.500,-6.276,D039,1.142,,,Recessed through port
 1518,F,port,141.400,-11.509,F056,0.158,,,Lining conflict
 1519,F,starboard,141.400,-11.509,F058,0.158,,,Lining conflict
-1526,D,port,142.300,-6.262,D031,0.752,,,Lining conflict
+1526,D,port,142.300,-6.262,D031,0.752,,,Lining opened
 1527,E,starboard,142.300,-8.692,E050,0.154,,,Recessed through port
-1528,D,port,142.300,-5.532,D031,0.752,,,Lining conflict
+1528,D,port,142.300,-5.532,D031,0.752,,,Lining opened
 1529,E,port,142.300,-8.692,E037,0.154,,,Recessed through port
 1532,D,starboard,142.300,-6.262,D039,1.142,,,Recessed through port
-1538,F,port,143.200,-11.495,F056,0.159,,,Lining conflict
-1542,F,starboard,143.250,-11.495,F058,0.159,,,Lining conflict
-1543,D,port,144.100,-6.239,D031,0.752,,,Lining conflict
-1544,D,port,144.100,-5.529,D031,0.752,,,Lining conflict
+1538,F,port,143.200,-11.495,F056,0.159,,,Lining opened
+1542,F,starboard,143.250,-11.495,F058,0.159,,,Lining opened
+1543,D,port,144.100,-6.239,D031,0.752,,,Lining opened
+1544,D,port,144.100,-5.529,D031,0.752,,,Lining opened
 1545,E,port,144.100,-8.689,E037,0.154,,,Recessed through port
-1546,F,port,144.100,-11.489,F056,0.161,,,Lining conflict
-1549,F,starboard,144.150,-11.488,F058,0.161,,,Lining conflict
-1550,E,starboard,144.150,-8.688,E050,0.154,,,Lining conflict
+1546,F,port,144.100,-11.489,F056,0.161,,,Lining opened
+1549,F,starboard,144.150,-11.488,F058,0.161,,,Lining opened
+1550,E,starboard,144.150,-8.688,E050,0.154,,,Lining opened
 1551,D,starboard,144.150,-6.248,D039,1.142,,,Recessed through port
 1554,E,starboard,145.050,-8.681,E050,0.154,,,Recessed through port
 1563,E,port,145.950,-8.664,E037,0.154,,,Recessed through port
-1564,F,port,145.950,-11.474,F056,0.162,,,Lining conflict
-1567,F,starboard,145.950,-11.474,F058,0.162,,,Lining conflict
+1564,F,port,145.950,-11.474,F056,0.162,,,Lining opened
+1567,F,starboard,145.950,-11.474,F058,0.162,,,Lining opened
 1568,D,starboard,145.950,-6.234,D039,1.141,,,Recessed through port
-1569,D,port,146.850,-5.507,D032,0.751,,,Lining conflict
-1570,D,port,146.850,-6.227,D032,0.751,,,Lining conflict
+1569,D,port,146.850,-5.507,D032,0.751,,,Lining opened
+1570,D,port,146.850,-6.227,D032,0.751,,,Lining opened
 1571,E,port,146.850,-8.657,E038,0.155,,,Lining conflict
 1574,E,starboard,146.900,-8.657,E051,0.156,,,Recessed through port
 1575,D,starboard,146.900,-6.227,D081,1.141,,,Recessed through port
-1582,F,port,147.800,-11.460,F056,0.165,,,Lining conflict
-1587,F,starboard,147.800,-11.460,F058,0.165,,,Lining conflict
+1582,F,port,147.800,-11.460,F056,0.165,,,Lining opened
+1587,F,starboard,147.800,-11.460,F058,0.165,,,Lining opened
 1591,E,port,148.700,-8.643,E038,0.158,,,Recessed through port
 1594,D,starboard,148.700,-6.213,D081,1.138,,,Recessed through port
-1595,E,starboard,148.700,-8.653,E052,0.158,,,Lining conflict
-1597,D,port,149.600,-5.486,D032,0.748,,,Lining conflict
-1598,D,port,149.600,-6.206,D032,0.747,,,Lining conflict
-1599,E,starboard,149.600,-8.636,E052,0.161,,,Lining conflict
+1595,E,starboard,148.700,-8.653,E052,0.158,,,Lining opened
+1597,D,port,149.600,-5.486,D032,0.748,,,Lining opened
+1598,D,port,149.600,-6.206,D032,0.747,,,Lining opened
+1599,E,starboard,149.600,-8.636,E052,0.161,,,Lining opened
 1600,E,port,149.600,-8.636,E039,0.161,,,Recessed through port
-1601,F,port,149.600,-11.446,F056,0.172,,,Lining conflict
-1604,F,starboard,149.650,-11.446,F058,0.171,,,Lining conflict
-1607,D,port,150.500,-5.469,D032,0.746,,,Lining conflict
-1612,D,port,150.550,-6.199,D032,0.744,,,Lining conflict
+1601,F,port,149.600,-11.446,F056,0.172,,,Lining opened
+1604,F,starboard,149.650,-11.446,F058,0.171,,,Lining opened
+1607,D,port,150.500,-5.469,D032,0.746,,,Lining opened
+1612,D,port,150.550,-6.199,D032,0.744,,,Lining opened
 1613,D,starboard,150.550,-6.189,D043 D081,1.134,,,Recessed through port
 1618,E,port,151.450,-8.622,E040,0.165,,,Recessed through port
-1621,F,starboard,151.450,-11.432,F058,0.178,,,Lining conflict
-1622,E,starboard,151.450,-8.622,E052,0.165,,,Lining conflict
+1621,F,starboard,151.450,-11.432,F058,0.178,,,Lining opened
+1622,E,starboard,151.450,-8.622,E052,0.165,,,Lining opened
 1627,D,port,152.350,-6.175,D041,9.16,,,Recessed through port
 1628,D,starboard,152.350,-6.175,D043,1.13,,,Recessed through port
 1629,D,starboard,152.350,-5.495,D043,1.132,,,Recessed through port
-1630,F,port,152.350,-11.415,F056,0.182,,,Lining conflict
-1633,F,starboard,152.350,-11.415,F058,0.182,,,Lining conflict
+1630,F,port,152.350,-11.415,F056,0.182,,,Lining opened
+1633,F,starboard,152.350,-11.415,F058,0.182,,,Lining opened
 1638,E,port,153.250,-8.598,E040,0.17,,,Recessed through port
-1639,E,starboard,153.300,-8.598,E052,0.17,,,Lining conflict
+1639,E,starboard,153.300,-8.598,E052,0.17,,,Lining opened
 1644,D,port,154.200,-6.161,D041,9.154,,,Recessed through port
 1645,E,port,154.200,-8.591,E040,0.174,,,Lining conflict
-1646,F,port,154.200,-11.401,F056,0.191,,,Lining conflict
-1649,F,starboard,154.200,-11.401,F058,0.191,,,Lining conflict
+1646,F,port,154.200,-11.401,F056,0.191,,,Lining opened
+1649,F,starboard,154.200,-11.401,F058,0.191,,,Lining opened
 1650,D,starboard,154.200,-6.161,D043,1.124,,,Recessed through port
 1651,D,starboard,154.200,-5.481,D043,1.127,,,Recessed through port
-1652,E,starboard,155.100,-8.584,E052,0.176,,,Lining conflict
+1652,E,starboard,155.100,-8.584,E052,0.176,,,Lining opened
 1657,D,port,156.000,-6.137,D044,0.167,,1660,Screened through port
 1658,E,port,156.000,-8.577,E040,0.18,,,Recessed through port
 1659,F,port,156.000,-11.387,F056,0.202,,,Lining conflict
 1662,F,starboard,156.050,-11.387,F058,0.202,,,Lining conflict
-1670,E,starboard,156.950,-8.570,E052,0.181,,,Lining conflict
+1670,E,starboard,156.950,-8.570,E052,0.181,,,Lining opened
 1671,D,port,157.850,-6.003,D045,0.171,,1674,Screened through port
-1672,E,starboard,157.850,-8.563,E052,0.186,,,Lining conflict
+1672,E,starboard,157.850,-8.563,E052,0.186,,,Lining opened
 1673,D,starboard,157.850,-6.003,D046,0.171,,1675,Screened through port
-1676,F,starboard,157.850,-11.363,F058,0.212,,,Lining conflict
-1679,C,port,158.750,-2.776,C052,0.665,,,Upper plating pending
+1676,F,starboard,157.850,-11.363,F058,0.212,,,Lining opened
+1679,C,port,158.750,-2.776,C052,0.665,,,Upper plate opened
 1680,E,port,158.750,-8.546,E041,0.192,,,Recessed through port
-1681,C,starboard,158.750,-2.776,C053,0.665,,,Upper plating pending
+1681,C,starboard,158.750,-2.776,C053,0.665,,,Upper plate opened
 1683,D,port,159.650,-5.979,D045,0.177,,1682,Screened through port
 1684,F,port,159.650,-11.339,F061,0.227,,,Recessed through port
 1688,D,starboard,159.700,-5.979,D046,0.177,,1685,Screened through port
 1686,F,starboard,159.700,-11.339,F062,0.227,,,Recessed through port
-1687,E,starboard,159.700,-8.539,E052,0.196,,,Lining conflict
+1687,E,starboard,159.700,-8.539,E052,0.196,,,Lining opened
 1691,D,port,160.600,-5.972,D045,0.18,,1693,Screened through port
 1692,D,starboard,160.600,-5.972,D046,0.18,,1694,Screened through port
 1695,E,port,161.500,-8.515,E041,0.21,,,Recessed through port
 1696,F,port,161.500,-11.325,F061,0.246,,,Recessed through port
 1697,F,starboard,161.500,-11.325,F062,0.246,,,Recessed through port
-1698,E,starboard,161.500,-8.515,E052,0.21,,,Lining conflict
-1701,E,port,162.400,-8.508,E068,0.218,,,Lining conflict
+1698,E,starboard,161.500,-8.515,E052,0.21,,,Lining opened
+1701,E,port,162.400,-8.508,E068,0.218,,,Lining opened
 1703,D,port,162.400,-5.948,D045,0.187,,1702,Screened through port
-1704,E,starboard,162.400,-8.508,E068,0.218,,,Lining conflict
+1704,E,starboard,162.400,-8.508,E068,0.218,,,Lining opened
 1706,D,starboard,162.450,-5.948,D046,0.187,,1705,Screened through port
 1707,F,port,163.300,-11.301,F061,0.269,,,Recessed through port
 1708,D,port,163.350,-5.931,D045,0.191,,1710,Screened through port
@@ -840,7 +840,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1796,E,starboard,173.400,-8.369,E074,0.337,,,Recessed through port
 1806,D,port,175.200,-5.787,D048,0.284,,1807,Screened through port
 1808,F,port,175.200,-11.157,F061,0.462,,,Recessed through port
-1809,F,starboard,175.250,-11.157,F062,0.462,,,Lining conflict
+1809,F,starboard,175.250,-11.157,F062,0.462,,,Lining opened
 1811,D,starboard,175.250,-5.787,D048,0.284,,1810,Screened through port
 1816,E,starboard,177.050,-8.325,E074,0.389,,,Recessed through port
 1819,F,port,177.950,-11.114,F066,0.521,,,Recessed through port
@@ -867,8 +867,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1844,F,starboard,181.650,-11.059,F067,0.615,,,Recessed through port
 1845,G,starboard,181.650,-13.549,G061,0.668,,,Recessed through port
 1846,D,starboard,181.650,-5.689,D052,0.391,,,Recessed through port
-1847,C,port,182.150,-3.783,C052,0.171,,,Upper plating pending
-1848,C,starboard,182.150,-3.783,C053,0.171,,,Upper plating pending
+1847,C,port,182.150,-3.783,C052,0.171,,,Upper plate opened
+1848,C,starboard,182.150,-3.783,C053,0.171,,,Upper plate opened
 1849,F,port,182.550,-12.429,F066,0.285,,,Recessed through port
 1850,E,starboard,182.550,-8.239,E074,0.511,,,Recessed through port
 1851,F,starboard,182.550,-12.429,F067,0.285,,,Recessed through port
@@ -947,7 +947,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1924,G,starboard,197.650,-13.236,G066,0.948,,,Recessed through port
 1925,E,starboard,197.650,-8.086,E075,1.107,,,Recessed through port
 1926,F,starboard,197.700,-10.726,F072,1.04,,,Recessed through port
-1927,C,port,199.350,-2.134,C338,0.152,,,Upper plating pending
+1927,C,port,199.350,-2.134,C338,0.152,,,Upper plate opened
 1928,E,port,199.350,-8.044,E079,1.202,,,Recessed through port
 1929,F,port,199.350,-10.684,F071,1.065,,,Recessed through port
 1930,G,port,199.350,-13.184,G065,0.958,,,Recessed through port
@@ -956,7 +956,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1933,E,starboard,199.350,-8.044,E083,1.203,,,Recessed through port
 1934,D,port,199.350,-5.314,D055,1.29,,,Recessed through port
 1935,D,starboard,199.350,-5.314,D056,1.29,,,Recessed through port
-1936,C,starboard,199.350,-2.134,C337,0.152,,,Upper plating pending
+1936,C,starboard,199.350,-2.134,C337,0.152,,,Upper plate opened
 1937,D,port,201.000,-5.246,D055,1.455,,,Recessed through port
 1938,E,port,201.000,-8.006,E079,1.286,,,Recessed through port
 1939,F,port,201.000,-10.636,F071,1.082,,,Recessed through port
@@ -965,46 +965,46 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1942,D,starboard,201.000,-5.246,D056,1.455,,,Recessed through port
 1943,F,starboard,201.050,-10.635,F072,1.083,,,Recessed through port
 1944,E,starboard,201.050,-8.005,E083,1.29,,,Recessed through port
-1945,C,port,201.800,-2.073,C073,0.149,,,Upper plating pending
-1946,C,starboard,201.850,-2.072,C337,0.148,,,Upper plating pending
+1945,C,port,201.800,-2.073,C073,0.149,,,Upper plate opened
+1946,C,starboard,201.850,-2.072,C337,0.148,,,Upper plate opened
 1947,G,port,202.550,-13.060,G065,0.961,,,Recessed through port
-1948,D,port,202.550,-5.180,D055,1.621,,,Stern frame review
+1948,D,port,202.550,-5.180,D055,1.621,,,Stern port opened
 1949,E,port,202.550,-7.970,E079,1.366,,,Recessed through port
 1950,F,port,202.550,-10.580,F071,1.093,,,Recessed through port
 1951,G,starboard,202.600,-13.059,G066,0.96,,,Recessed through port
 1952,F,starboard,202.600,-10.579,F072,1.093,,,Recessed through port
 1953,E,starboard,202.600,-7.969,E083,1.371,,,Recessed through port
-1954,D,starboard,202.600,-5.179,D056,1.624,,,Stern frame review
-1955,C,port,203.350,-2.037,C073,0.15,,,Upper plating pending
-1956,C,starboard,203.350,-2.037,C337,0.15,,,Upper plating pending
-1957,D,port,204.100,-5.114,D055,1.826,,,Stern frame review
+1954,D,starboard,202.600,-5.179,D056,1.624,,,Stern port opened
+1955,C,port,203.350,-2.037,C073,0.15,,,Upper plate opened
+1956,C,starboard,203.350,-2.037,C337,0.15,,,Upper plate opened
+1957,D,port,204.100,-5.114,D055,1.826,,,Stern port opened
 1958,E,port,204.100,-7.934,E082,1.445,,,Recessed through port
 1959,F,port,204.100,-10.534,F071,1.089,,,Recessed through port
 1960,F,starboard,204.100,-10.534,F072,1.089,,,Recessed through port
 1961,E,starboard,204.100,-7.934,E083,1.446,,,Recessed through port
-1962,D,starboard,204.100,-5.114,D056,1.827,,,Stern frame review
-1963,C,port,204.850,-2.001,C069,0.15,,,Upper plating pending
-1964,C,starboard,204.850,-2.001,C071,0.15,,,Upper plating pending
+1962,D,starboard,204.100,-5.114,D056,1.827,,,Stern port opened
+1963,C,port,204.850,-2.001,C069,0.15,,,Upper plate opened
+1964,C,starboard,204.850,-2.001,C071,0.15,,,Upper plate opened
 1965,G,port,204.950,-12.960,G065,0.942,,,Recessed through port
 1966,G,starboard,204.950,-12.960,G066,0.942,,,Recessed through port
 1967,E,port,205.600,-7.869,E082,1.539,,,Recessed through port
 1968,F,port,205.600,-10.469,F071,1.089,,,Recessed through port
 1969,F,starboard,205.650,-10.468,F072,1.088,,,Recessed through port
 1970,E,starboard,205.650,-7.868,E083,1.542,,,Recessed through port
-1971,C,port,206.400,-1.955,C069,0.157,,,Upper plating pending
-1972,D,port,206.400,-5.005,D055,2.239,,,Stern frame review
+1971,C,port,206.400,-1.955,C069,0.157,,,Upper plate opened
+1972,D,port,206.400,-5.005,D055,2.239,,,Stern port opened
 1973,G,port,206.400,-12.885,G065,0,G063,,Recessed through port
 1974,G,starboard,206.400,-12.885,G066,0,G064,,Recessed through port
-1975,D,starboard,206.400,-5.005,D056,2.24,,,Stern frame review
-1976,C,starboard,206.400,-1.955,C071,0.157,,,Upper plating pending
+1975,D,starboard,206.400,-5.005,D056,2.24,,,Stern port opened
+1976,C,starboard,206.400,-1.955,C071,0.157,,,Upper plate opened
 1977,D,port,207.150,-4.963,D055,2.403,,,Recessed through port
 1978,E,port,207.150,-7.803,E082,1.63,,,Recessed through port
 1979,F,port,207.150,-10.413,F071,1.075,,,Recessed through port
 1980,F,starboard,207.150,-10.413,F072,1.075,,,Recessed through port
 1981,E,starboard,207.150,-7.803,E083,1.63,,,Recessed through port
 1982,D,starboard,207.150,-4.973,D056,2.387,,,Recessed through port
-1983,C,port,207.900,-1.910,C072,0.164,,,Upper plating pending
-1984,C,starboard,207.900,-1.910,C074,0.164,,,Upper plating pending
+1983,C,port,207.900,-1.910,C072,0.164,,,Upper plate opened
+1984,C,starboard,207.900,-1.910,C074,0.164,,,Upper plate opened
 1985,D,port,208.650,-4.887,D055,2.696,,,Recessed through port
 1986,E,port,208.650,-7.727,E082,1.721,,,Recessed through port
 1987,F,port,208.650,-10.357,F071,0,,,Recessed through port
@@ -1013,29 +1013,29 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1990,E,starboard,208.700,-7.727,E083,1.722,,,Recessed through port
 1991,D,starboard,208.700,-4.887,D056,2.703,,,Recessed through port
 1992,G,starboard,208.700,-12.767,G066,0,G064,,Recessed through port
-1993,C,port,210.200,-1.831,C072,0.161,,,Upper plating pending
+1993,C,port,210.200,-1.831,C072,0.161,,,Upper plate opened
 1994,F,port,210.200,-10.291,F071,0,,,Recessed through port
 1995,F,starboard,210.200,-10.291,F072,0,,,Recessed through port
-1996,C,starboard,210.200,-1.831,C074,0.161,,,Upper plating pending
+1996,C,starboard,210.200,-1.831,C074,0.161,,,Upper plate opened
 1997,D,port,210.900,-4.770,D058,3.124,,,Recessed through port
 1998,D,starboard,210.950,-4.769,D058,3.132,,,Recessed through port
 1999,F,port,211.600,-10.238,F074,0.995,,,Recessed through port
 2000,F,starboard,211.600,-10.238,F074,0.995,,,Recessed through port
-2001,C,starboard,211.600,-1.798,C074,0.167,,,Upper plating pending
-2002,C,port,211.600,-1.798,C072,0.167,,,Upper plating pending
+2001,C,starboard,211.600,-1.798,C074,0.167,,,Upper plate opened
+2002,C,port,211.600,-1.798,C072,0.167,,,Upper plate opened
 2003,G,port,212.300,-12.556,G068,0.818,,,Recessed through port
 2004,G,starboard,212.300,-12.556,G068,0.818,,,Recessed through port
-2005,C,port,212.950,-1.745,C072,0.177,,,Upper plating pending
-2006,C,starboard,213.000,-1.744,C074,0.178,,,Upper plating pending
+2005,C,port,212.950,-1.745,C072,0.177,,,Upper plate opened
+2006,C,starboard,213.000,-1.744,C074,0.178,,,Upper plate opened
 2007,F,port,213.650,-10.133,F074,0.919,,,Recessed through port
 2008,G,port,213.650,-12.473,G068,0.77,,,Recessed through port
 2009,G,starboard,213.700,-12.472,G068,0.768,,,Recessed through port
 2010,F,starboard,213.700,-10.132,F074,0.916,,,Recessed through port
-2011,C,port,215.700,-1.639,C075,0.158,,,Upper plating pending
-2012,C,starboard,215.750,-1.638,C075,0.157,,,Upper plating pending
-2033,C,port,217.750,-1.554,C075,0.153,,,Upper plating pending
-2034,C,starboard,217.800,-1.553,C075,0.153,,,Upper plating pending
-2035,C,port,219.900,-2.813,C075,0.155,,,Upper plating pending
-2036,C,starboard,219.900,-2.813,C075,0.155,,,Upper plating pending
-2037,C,port,221.350,-1.404,C075,0.159,,,Upper plating pending
-2038,C,starboard,221.400,-1.403,C075,0.16,,,Upper plating pending
+2011,C,port,215.700,-1.639,C075,0.158,,,Upper plate opened
+2012,C,starboard,215.750,-1.638,C075,0.157,,,Upper plate opened
+2033,C,port,217.750,-1.554,C075,0.153,,,Upper plate opened
+2034,C,starboard,217.800,-1.553,C075,0.153,,,Upper plate opened
+2035,C,port,219.900,-2.813,C075,0.155,,,Upper plate opened
+2036,C,starboard,219.900,-2.813,C075,0.155,,,Upper plate opened
+2037,C,port,221.350,-1.404,C075,0.159,,,Upper plate opened
+2038,C,starboard,221.400,-1.403,C075,0.16,,,Upper plate opened
