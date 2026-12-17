@@ -41,6 +41,6 @@ for(const d of sys.leaves){
 }
 useDoorCollision(null)
 assert.deepEqual(issues,[])
-assert.deepEqual(counts,{closed:978,target:1956,released:978,cross:1956})
+assert.deepEqual(counts,{closed:979,target:1958,released:979,cross:1958})
 console.log('Walkable door checks',counts)
 results()

@@ -26,3 +26,7 @@ The two rectangles R36-170–171 previously labelled bakery extend over several 
 Start at RANGE158. Run `node viewer/check-158.mjs` and `node viewer/check-36.mjs`. Six service bays passed 10,860 enclosure probes with 649 mm minimum sampled hull clearance. Twenty-one equipment probes checked the feet, plates and bench top. All 21 walks from the saloon and back passed, including both galley entrances at 1×, 3× and 6×. A closed door was selected from each side. The galley walk circles the range and bench. The [aft trial](sprint159.md) has its own 7,236 enclosure probes.
 
 [Range and preparation bench on F Deck](views/review161/161-RANGE158.jpg)
+
+## Whole-ship door regression
+
+The second galley leaf adds one operable assembly to the walkable subset. The old fixed expectation of 978 failed after all individual door checks passed. The updated check keeps an exact count of 979 and requires 1,958 targeting tests and 1,958 crossings. The rerun also passed 12,241 floor and headroom samples and 97,928 body probes.
