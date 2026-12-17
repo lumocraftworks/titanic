@@ -17,3 +17,26 @@ Regenerate the model, run both independent audits with Node, review any changed 
 Desktop prefetch now looks up to 2.5 seconds ahead, capped at 21 m. Compact mode retains 1.5 seconds. Skip distance checks for room bounds outside vertical range. Required loads and the three-region limit stay in effect. This is a change to load selection, without a measured frame rate or network latency claim.
 
 Use Node on viewer/check-travel.mjs, viewer/check-16.mjs and viewer/check-17.mjs. After a static build, run `node viewer/test-65.mjs http://127.0.0.1:4185/` against the preview. It checks register totals, roof access to inspection, the second-class group, opening a record and a jump onto F Deck at 375 px touch and 1120 px desktop widths.
+
+## Repeatable prefetch comparison
+
+Run `node viewer/bench-65.mjs`. Compare the [previous selection logic](https://github.com/lumocraftworks/titanic/blob/19bb2ef/viewer/stream.js)
+against the current distance function with the same exported room bounds.
+At 6× (8.4 m/s) and a simulated 30 Hz, sample both directions along three
+clear lanes on A, C and E. Each run evaluates 2,366 positions. Count actual
+Box3 distance calls and log the first frame when each cold room file qualifies
+for prefetch. Compare only common lane, direction and file combinations that
+first qualified after the baseline start frame.
+
+| Mode | Distance calls | Peak eligible room files | First qualifying frame, mean advance |
+| --- | ---: | ---: | ---: |
+| 19bb2ef | 686,140 | 5 | Reference |
+| Desktop | 306,800 | 6 | 0.703 s |
+| Compact | 306,800 | 5 | 0.000 s |
+
+The isolated Sprint 65 export produced 22 comparable first requests per
+mode. Desktop had one additional eligible file across the runs. The first
+implementation filtered individual boxes and delayed one compact request by
+0.20 s. Skipping only files entirely outside the vertical range preserves
+all compact first request frames while reducing distance calls by 55.3%.
+This does not time downloads, parsing, rendering or a physical phone.

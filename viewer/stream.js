@@ -15,6 +15,16 @@ function brotliAvailable(){
 export function lookAhead(speed,compact){
  return Math.sign(speed)*Math.min(21,Math.abs(speed)*(compact?1.5:2.5))
 }
+export function roomDistance(boxes,eye,projected,loaded){
+ // A room file can contain frames at different heights. Cull only when
+ // the entire file is out of vertical range, retaining the old compact fit.
+ if(!boxes.some(box=>Math.max(box.min.y-eye.y,eye.y-box.max.y)<(loaded?6:4)))return Infinity
+ let distance=Infinity
+ for(const box of boxes){
+   distance=Math.min(distance,box.distanceToPoint(eye),box.distanceToPoint(projected))
+ }
+ return distance
+}
 export function regionPlan(s,compact,velocity,retained){
  const radius=compact?30:42
  const ahead=Math.abs(velocity)*12+2
@@ -198,12 +208,8 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      const rooms=[]
      for(const [name,boxes] of bounds){
        if(!name.startsWith('room-'))continue
-       let distance=Infinity
        const loaded=live.has(name)
-       for(const box of boxes){
-         if(Math.max(box.min.y-eye.y,eye.y-box.max.y)>=(loaded?6:4))continue
-         distance=Math.min(distance,box.distanceToPoint(eye),box.distanceToPoint(projected))
-       }
+       const distance=roomDistance(boxes,eye,projected,loaded)
        if(distance<(loaded?21:15))rooms.push([name,distance])
      }
      for(const [name] of rooms.sort((a,b)=>a[1]-b[1]))requested.add(name)
