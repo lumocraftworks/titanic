@@ -92,14 +92,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 91,PressLeaf,C-8 wardrobe,-10.179,15.759,-3.119,,,Complete,"Storage only, shelves behind paired panels"
 92,PressLeaf,C-10 wardrobe,-6.969,20.002,-3.209,,,Complete,"Storage only, shelves behind paired panels"
 93,PressLeaf,C-10 wardrobe,-6.969,19.757,-3.209,,,Complete,"Storage only, shelves behind paired panels"
-94,PressLeaf,C-12 wardrobe,-11.384,22.421,-3.310,,,Complete,"Storage only, shelves behind paired panels"
-95,PressLeaf,C-12 wardrobe,-10.996,22.421,-3.310,,,Complete,"Storage only, shelves behind paired panels"
-96,PressLeaf,C-14 wardrobe,-10.956,24.539,-3.355,,,Complete,"Storage only, shelves behind paired panels"
-97,PressLeaf,C-14 wardrobe,-11.344,24.539,-3.355,,,Complete,"Storage only, shelves behind paired panels"
-98,PressLeaf,C-16 wardrobe,-8.841,29.641,-3.480,,,Complete,"Storage only, shelves behind paired panels"
-99,PressLeaf,C-16 wardrobe,-8.841,30.029,-3.480,,,Complete,"Storage only, shelves behind paired panels"
-100,PressLeaf,C-18 wardrobe,-11.384,29.791,-3.501,,,Complete,"Storage only, shelves behind paired panels"
-101,PressLeaf,C-18 wardrobe,-10.996,29.791,-3.501,,,Complete,"Storage only, shelves behind paired panels"
+94,PressLeaf,C-12 wardrobe,-10.069,22.941,-3.313,,,Complete,"Storage only, shelves behind paired panels"
+95,PressLeaf,C-12 wardrobe,-9.681,22.941,-3.313,,,Complete,"Storage only, shelves behind paired panels"
+96,PressLeaf,C-14 wardrobe,-9.681,24.019,-3.331,,,Complete,"Storage only, shelves behind paired panels"
+97,PressLeaf,C-14 wardrobe,-10.069,24.019,-3.331,,,Complete,"Storage only, shelves behind paired panels"
+98,PressLeaf,C-16 wardrobe,-6.919,30.202,-3.472,,,Complete,"Storage only, shelves behind paired panels"
+99,PressLeaf,C-16 wardrobe,-6.919,29.918,-3.472,,,Complete,"Storage only, shelves behind paired panels"
+100,PressLeaf,C-18 wardrobe,-9.849,30.202,-3.491,,,Complete,"Storage only, shelves behind paired panels"
+101,PressLeaf,C-18 wardrobe,-9.849,29.918,-3.491,,,Complete,"Storage only, shelves behind paired panels"
 102,PressLeaf,C-20 wardrobe,-10.956,31.909,-3.545,,,Complete,"Storage only, shelves behind paired panels"
 103,PressLeaf,C-20 wardrobe,-11.344,31.909,-3.545,,,Complete,"Storage only, shelves behind paired panels"
 104,PressLeaf,C-22 wardrobe,-8.841,36.941,-3.669,,,Complete,"Storage only, shelves behind paired panels"
@@ -136,14 +136,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 135,PressLeaf,C-7 wardrobe,9.821,15.759,-3.119,,,Complete,"Storage only, shelves behind paired panels"
 136,PressLeaf,C-9 wardrobe,6.969,19.757,-3.209,,,Complete,"Storage only, shelves behind paired panels"
 137,PressLeaf,C-9 wardrobe,6.969,20.002,-3.209,,,Complete,"Storage only, shelves behind paired panels"
-138,PressLeaf,C-11 wardrobe,10.881,22.421,-3.309,,,Complete,"Storage only, shelves behind paired panels"
-139,PressLeaf,C-11 wardrobe,11.269,22.421,-3.309,,,Complete,"Storage only, shelves behind paired panels"
-140,PressLeaf,C-15 wardrobe,11.344,24.539,-3.355,,,Complete,"Storage only, shelves behind paired panels"
-141,PressLeaf,C-15 wardrobe,10.956,24.539,-3.355,,,Complete,"Storage only, shelves behind paired panels"
-142,PressLeaf,C-17 wardrobe,6.989,29.641,-3.466,,,Complete,"Storage only, shelves behind paired panels"
-143,PressLeaf,C-17 wardrobe,6.989,30.029,-3.466,,,Complete,"Storage only, shelves behind paired panels"
-144,PressLeaf,C-19 wardrobe,10.881,29.791,-3.500,,,Complete,"Storage only, shelves behind paired panels"
-145,PressLeaf,C-19 wardrobe,11.269,29.791,-3.500,,,Complete,"Storage only, shelves behind paired panels"
+138,PressLeaf,C-11 wardrobe,9.681,22.941,-3.313,,,Complete,"Storage only, shelves behind paired panels"
+139,PressLeaf,C-11 wardrobe,10.069,22.941,-3.313,,,Complete,"Storage only, shelves behind paired panels"
+140,PressLeaf,C-15 wardrobe,10.069,24.019,-3.331,,,Complete,"Storage only, shelves behind paired panels"
+141,PressLeaf,C-15 wardrobe,9.681,24.019,-3.331,,,Complete,"Storage only, shelves behind paired panels"
+142,PressLeaf,C-17 wardrobe,6.919,29.918,-3.472,,,Complete,"Storage only, shelves behind paired panels"
+143,PressLeaf,C-17 wardrobe,6.919,30.202,-3.472,,,Complete,"Storage only, shelves behind paired panels"
+144,PressLeaf,C-19 wardrobe,9.849,29.918,-3.491,,,Complete,"Storage only, shelves behind paired panels"
+145,PressLeaf,C-19 wardrobe,9.849,30.202,-3.491,,,Complete,"Storage only, shelves behind paired panels"
 146,PressLeaf,C-21 wardrobe,11.344,31.909,-3.545,,,Complete,"Storage only, shelves behind paired panels"
 147,PressLeaf,C-21 wardrobe,10.956,31.909,-3.545,,,Complete,"Storage only, shelves behind paired panels"
 148,PressLeaf,C-23 wardrobe,6.989,36.941,-3.655,,,Complete,"Storage only, shelves behind paired panels"
@@ -478,18 +478,18 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 477,RoomLeaf,C-58,-5.150,39.516,-3.871,X427,C091 C124,Complete,Clear centre line and fitted adjoining space
 478,RoomLeaf,C-60,-5.150,40.756,-3.897,X428,C091 C125,Complete,Clear centre line and fitted adjoining space
 479,RoomLeaf,Port steward,-5.150,45.600,-3.987,X429,C091 C127,Complete,Clear centre line and fitted adjoining space
-480,RoomLeaf,C-12,-10.130,22.960,-3.473,X430,C094 C096,Complete,Clear centre line and fitted adjoining space
+480,RoomLeaf,C-12,-11.015,19.530,-3.391,X430,C086 C094,Complete,Clear centre line and fitted adjoining space
 481,RoomLeaf,C-10,-7.915,19.530,-3.368,X431,C086 C092,Complete,Clear centre line and fitted adjoining space
 482,RoomLeaf,C-9,7.915,19.530,-3.368,X432,C086 C134,Complete,Clear centre line and fitted adjoining space
-483,RoomLeaf,C-11,10.130,22.960,-3.473,X433,C136 C138,Complete,Clear centre line and fitted adjoining space
-484,RoomLeaf,C-14,-10.130,24.000,-3.499,X436,C095 C096,Complete,Clear centre line and fitted adjoining space
-485,RoomLeaf,Port bath and WC 14,-7.915,24.000,-3.484,X437,C093 C096,Complete,Clear centre line and fitted adjoining space
-486,RoomLeaf,Starboard bath and WC 15,7.915,24.000,-3.484,X438,C135 C138,Complete,Clear centre line and fitted adjoining space
-487,RoomLeaf,C-15,10.130,24.000,-3.499,X439,C137 C138,Complete,Clear centre line and fitted adjoining space
-488,RoomLeaf,C-18,-10.130,30.330,-3.663,X440,C099 C101,Complete,Clear centre line and fitted adjoining space
-489,RoomLeaf,C-16,-7.915,30.330,-3.648,X441,C097 C101,Complete,Clear centre line and fitted adjoining space
-490,RoomLeaf,C-17,7.915,30.330,-3.648,X442,C139 C143,Complete,Clear centre line and fitted adjoining space
-491,RoomLeaf,C-19,10.130,30.330,-3.663,X443,C141 C143,Complete,Clear centre line and fitted adjoining space
+483,RoomLeaf,C-11,11.015,19.530,-3.391,X433,C086 C136,Complete,Clear centre line and fitted adjoining space
+484,RoomLeaf,C-14,-11.015,26.730,-3.577,X436,C095 C096,Complete,Clear centre line and fitted adjoining space
+485,RoomLeaf,Port bath and WC 14,-7.915,26.730,-3.554,X437,C093 C096,Complete,Clear centre line and fitted adjoining space
+486,RoomLeaf,Starboard bath and WC 15,7.915,26.730,-3.554,X438,C135 C138,Complete,Clear centre line and fitted adjoining space
+487,RoomLeaf,C-15,11.015,26.730,-3.577,X439,C137 C138,Complete,Clear centre line and fitted adjoining space
+488,RoomLeaf,C-18,-11.015,27.660,-3.601,X440,C096 C099,Complete,Clear centre line and fitted adjoining space
+489,RoomLeaf,C-16,-7.915,27.660,-3.579,X441,C096 C097,Complete,Clear centre line and fitted adjoining space
+490,RoomLeaf,C-17,7.915,27.660,-3.579,X442,C138 C139,Complete,Clear centre line and fitted adjoining space
+491,RoomLeaf,C-19,11.015,27.660,-3.601,X443,C138 C141,Complete,Clear centre line and fitted adjoining space
 492,RoomLeaf,C-20,-10.130,31.370,-3.690,X444,C100 C101,Complete,Clear centre line and fitted adjoining space
 493,RoomLeaf,Port bath and WC 20,-7.915,31.370,-3.674,X445,C098 C101,Complete,Clear centre line and fitted adjoining space
 494,RoomLeaf,Starboard bath and WC 21,7.915,31.370,-3.674,X446,C140 C143,Complete,Clear centre line and fitted adjoining space
