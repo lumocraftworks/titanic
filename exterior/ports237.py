@@ -1,4 +1,4 @@
-"""Study 237. Subtract only ports with registered interior screens."""
+"""Studies 237 and 244. Cut registered screens and surveyed side lights."""
 from math import sin, cos, tau
 from skin import zone
 from fittings import Parts
@@ -27,10 +27,16 @@ def schedule(q,register,sheer):
             else:continue
             yield hand,s,h+sheer(s),min(.391*D,D/2-.036),face
 
-def subtract(vertices,faces,ports,normals=None):
-    # Split convex polygons on the planes of a twelve-sided bore. Preserve
+def subtract(vertices,faces,ports,normals=None,segments=12):
+    # Split convex polygons on the planes of a polygonal bore. Preserve
     # winding and interpolate the uncut loft normals along every new edge.
     out=[]
+    from collections import defaultdict
+    from math import floor
+    buckets=defaultdict(list)
+    for hole in ports:
+        side,s,z,r,_=hole
+        buckets[side,floor(s)].append(hole)
     for poly,below in faces:
         if below:
             out.append((poly,below))
@@ -40,18 +46,20 @@ def subtract(vertices,faces,ports,normals=None):
         lo,hi=-max(y),-min(y)
         hand=1 if X[0]>0 else -1
         pieces=[poly]
-        for side,s,z,r,face in ports:
+        candidates=(hole for key in range(floor(lo-.4),floor(hi+.4)+1)
+                    for hole in buckets.get((hand,key),()))
+        for side,s,z,r,face in candidates:
             if side!=hand or s+r<=lo or s-r>=hi or z+r<=min(Z) or z-r>=max(Z):continue
             if normals is None and not all(face-.003<=side*x<=face+.15 for x in X):continue
             result=[]
             for part in pieces:
                 inside=part
-                for j in range(12):
-                    angle=(j+.5)*tau/12
+                for j in range(segments):
+                    angle=(j+.5)*tau/segments
                     u,v=cos(angle),sin(angle)
                     def distance(i):
                         x,Y,h=vertices[i]
-                        return (-Y-s)*u+(h-z)*v-r*cos(tau/24)
+                        return (-Y-s)*u+(h-z)*v-r*cos(tau/(2*segments))
                     keep,cut=[],[]
                     for i,b in enumerate(inside):
                         a=inside[i-1]
@@ -85,5 +93,10 @@ def cut(q,register,sheer,skin,verts,faces,normals):
             depth=skin.x(s-side*u,z+h)-face
             assert depth>.08,(s,z,face,depth)
             rows.extend([(u,.001,h),(u,-depth-.029,h)])
-        d.add('chalk',rows,[(i,i+1,(i+3)%24,(i+2)%24) for i in range(0,24,2)])
-    return subtract(verts,faces,ports,normals)
+        d.add('chalk',rows,[(i,i+1,(i+3)%24,(i+2)%24) for i in range(0,24,2)],True)
+    faces=subtract(verts,faces,ports,normals)
+    from ports244 import collars
+    direct=collars(q,skin,register,sheer)
+    lined=[port for port in direct if port[4] is not None]
+    f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=8)]
+    return subtract(verts,faces,direct,normals,8)

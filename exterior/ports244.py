@@ -1,0 +1,52 @@
+"""Recess the clear run of profile marks from the study 244 sightline survey."""
+import json
+from math import cos, sin, tau
+from pathlib import Path
+from fittings import Parts
+from skin import zone
+
+def collars(q,skin,register,sheer):
+    marks=json.loads(Path(__file__).with_name('ports244.json').read_text())
+    holes=[]
+    for hand,s,z,D,deck,review in marks:
+        if review not in ('clear','lining13.463'):continue
+        face=13.463 if review=='lining13.463' else None
+        # The review stores the measured pane centre. Recover the precise
+        # drawing datum independently so rounding cannot move the sleeve.
+        ports=register['port' if hand<0 else 'starboard']['ports']
+        [(u,h,d)]=[(u,h,d) for u,h,d in ports if u==s and abs(sheer(u)+h-z)<.002 and abs(d-D)<.001]
+        z=sheer(s)+h
+        r=d*(.31 if d>.60 else .383)
+        assert z-r>q.water
+        holes.append((hand,s,z,r,face))
+        # Stream the interior sleeve and lip by deck. Let each sample
+        # follow the hull even on the sharply curved forward runs.
+        part=Parts(skin.batches,'Port244.'+deck,zone(s),(0,s,z),(0,-hand))
+        # Inscribe the visible sleeve inside the coarse structural cut.
+        # Its outer lip hides the corners without changing the loft budget.
+        n=24
+        bore=r*cos(tau/16)
+        def back(u,v):
+            return -face+.008 if face else -skin.x(s-hand*u,z+v)+.036
+        sleeve,lip=[],[]
+        for i in range(n):
+            u,v=cos(i*tau/n),sin(i*tau/n)
+            x=skin.x(s-hand*bore*u,z+bore*v)
+            edge=(bore*u,back(bore*u,bore*v),bore*v)
+            sleeve.extend([(bore*u,-x-.03,bore*v),edge])
+            lip.extend([edge,(1.14*r*u,back(1.14*r*u,1.14*r*v),1.14*r*v)])
+        strip=[(i,i+1,(i+3)%(2*n),(i+2)%(2*n)) for i in range(0,2*n,2)]
+        part.add('iron',sleeve,strip,True)
+        part.add('buff',lip,strip,True)
+        # Seat the hinge ends and fasteners against the local lining,
+        # even where the side slopes sharply near the ends of the ship.
+        part.name='Detail.Port244.'+deck
+        tips=[(u,back(u,r)+.006,r) for u in (-.39*r,.39*r)]
+        part.rod('iron',*tips,min(.014,r*.125),True,8)
+        for sign in [-1,1]:
+            u=sign*r*1.04
+            y=back(u,0)
+            part.box('buff',u,y+.009,-.023,.021,.026,.046,True)
+            part.rod('iron',(u,y+.02,0),(u,y+.028,0),.007,True,6)
+    assert len(holes)==530,len(holes)
+    return holes

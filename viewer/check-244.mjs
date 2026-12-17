@@ -1,0 +1,62 @@
+import {readFileSync} from 'node:fs'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
+import {DoubleSide,Vector3,Raycaster} from 'three'
+import {glaze219} from './glass219.js'
+import assert from 'node:assert/strict'
+const csv=f=>readFileSync('docs/spaces/'+f+'.csv','utf8').trim().split('\n').slice(1).map(x=>x.split(','))
+const objects=[]
+const regions=['bow','well','bridge','amidships','after','stern']
+for(const f of ['shell',...regions,...regions.map(n=>'fine-'+n)]){
+ const b=readFileSync('dist/form/'+f+'.glb')
+ const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')
+ scene.updateMatrixWorld(true)
+ scene.traverse(o=>{
+   if(!o.isMesh)return
+   o.geometry.computeBoundingBox()
+   const bounds=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
+   if(bounds.min.y>-.8||bounds.max.y< -14||bounds.min.x> -2&&bounds.max.x<2)return
+   glaze219(o)
+   o.material.side=DoubleSide
+   o.geometry.boundsTree=new MeshBVH(o.geometry)
+   o.raycast=acceleratedRaycast
+   objects.push(o)
+ })
+}
+// Repeat the survey volume on both faces of the newly cut panels. Include
+// nearby detail files so the hinge and ears cannot silently close the bore.
+const rows=csv('windows28')
+let ports=0,probes=0,bunk=0
+for(const [id,band,,s,,,,,,status] of csv('ports237')){
+ if(status!=='Recessed through port')continue
+ const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
+ const test=(u,v,dir)=>{
+   const origin=new Vector3(+x+(dir>0?-1:.1)*k,+z+v*h,+s+u*w)
+   return new Raycaster(origin,new Vector3(dir*k,0,0),0,1.1).intersectObjects(objects,false)
+ }
+ for(const u of [-.2,0,.2])for(const v of [-.2,0,.2])for(const dir of [-1,1]){
+   const hits=test(u,v,dir)
+   const names=hits.map(r=>r.object.userData.name||r.object.parent.userData.name)
+   assert(names.includes('shell.Lights.glass'),[id,s,u,v,names])
+   const opaque=hits.filter(r=>!r.object.material.transparent)
+   if(opaque.length){
+     // A bunk is inboard of the E lining, outside the physical throat.
+     assert(+s===130.4&&k===1&&band==='E'&&u===-.2&&v===-.2,[id,s,u,v,names])
+     assert(opaque.every(r=>r.object.userData.name==='after.CabinBunk63.deck'&&r.point.x<13.37))
+     bunk++
+   }
+   probes++
+ }
+ for(const sign of [-1,1]){
+   // At the old octagon's flat the 1.08-radius ray missed the rim.
+   const r=(+d>.6?.31:.383)*d
+   for(const a of [0,Math.PI/8]){
+     const hits=test(sign*1.08*r*Math.cos(a)/w,1.08*r*Math.sin(a)/h,1)
+     assert(hits.some(r=>r.object.userData.name?.endsWith('.Port244.'+band+'.buff')),[id,sign,a])
+   }
+ }
+ ports++
+}
+assert.equal(ports,530)
+assert.equal(bunk,2)
+console.log(ports,'through ports and',probes,'two-way rays plus both retaining edges,',bunk,'room-side bunk occlusions')

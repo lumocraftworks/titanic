@@ -1,7 +1,17 @@
 // Group registered components only where studies or paired meshes establish a link.
 // Never merge two levels by station alone. The same station may carry several lights.
 import assert from 'node:assert/strict'
+import survey from '../exterior/ports244.json' with {type:'json'}
+function disposition(note){
+ if(note==='clear'||note==='lining13.463')return 'Recessed through port'
+ if(note==='waterline')return 'Draft conflict'
+ if(note.includes('UpperSide'))return 'Upper plating pending'
+ if(note.includes('shell.chalk'))return 'Lining conflict'
+ assert.equal(note,'stern.Scuttles.port')
+ return 'Stern frame review'
+}
 export function windows233(rows){
+ const pending=new Map(survey.map(([side,s,z,,band,note])=>[[side,s,z,band].join(),disposition(note)]))
  const lights=rows.map(([band,side,S,X,Z,w,h,,mesh,type,tests],i)=>({
    id:i+1,band,side,s:+S,x:+X,z:+Z,w:+w,h:+h,mesh,type,tests
  }))
@@ -42,9 +52,16 @@ export function windows233(rows){
  for(const [id,members] of grouped){
    const a=lights[id-1]
    let status='Component review'
-   if(a.type==='surface')status=screened.has(id)||members.length>1?'Screened through port':'Hull cut pending'
+   if(a.type==='surface'){
+     status='Screened through port'
+     if(!screened.has(id)&&members.length===1){
+       const key=[Math.sign(a.x),a.s,a.z,a.band].join()
+       status=pending.get(key)
+       assert(pending.delete(key),key)
+     }
+   }
    else if(a.type==='through'||a.mesh==='shell.B.Window.pane')status='Through opening tested'
-   else if(a.type==='A paired face'||a.mesh==='shell.Verandah.glass'||a.mesh==='shell.Sash.pane'||a.type==='A bevel or flat')status='Sightline tested'
+   else if(a.mesh==='shell.GrandEntrance.glass'||a.type==='A paired face'||a.mesh==='shell.Verandah.glass'||a.mesh==='shell.Sash.pane'||a.type==='A bevel or flat')status='Sightline tested'
    else if(members.some(b=>b.type==='A inner'))status='Frame alignment tested'
    else if(a.type==='B bay'&&members.some(b=>b.mesh==='shell.InnerLight.glass'))status='Partition conflict'
    else if(a.mesh==='shell.Saloon.glass'&&a.side==='port'&&a.s<70)status='Service backing'
@@ -54,5 +71,6 @@ export function windows233(rows){
    const record={id,status,members:members.map(b=>b.id),links:links.get(id)??[]}
    for(const b of members)data.set(b.id,record)
  }
+ assert.equal(pending.size,0)
  return data
 }
