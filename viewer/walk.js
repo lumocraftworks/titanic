@@ -380,6 +380,10 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['CABIN111','C-124 · Revised partition',-6.45,95.56,1.8,-.34,'C'],
  ['BERTH112','G Deck · After four-berth cabin',4.73,192.6575,Math.PI/2,-.14,'n'],
  ['DRIVE113','Turbine room · Compound drive',4.06,142.17,2.18,.21,'ER'],
+ ['FLAT114','Turbine room · Pump supports',3.87,146.98,2.19,-.52,'ER'],
+ ['CABIN115','C-115 · Starboard bedroom',4.4,94.8,1.03,-.36,'C'],
+ ['JAMB116','G Deck · Starboard threshold',4.55,180.74,Math.PI/2,-.04,'n'],
+ ['CALL117','C-120 · Bedside fittings',-1.3,93.9,.94,-.25,'C'],
  ['WELL105','Forward well · Port crew entrance',-6.46,5,.055,-.095,'W'],
  ['SUITE102','C-76 · Wall panels and coffered ceiling',-9.5,100.125,-1.35,.035,'C'],
  ['BERTH103','C-41 · Berth fittings',-.86,20.38,-2.22,-.31,'C'],
@@ -492,6 +496,7 @@ export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='A'&&x< -4.91&&x> -6.8&&s>61.55&&s<63.45)return 'A Deck · Port service recess · inferred'
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'

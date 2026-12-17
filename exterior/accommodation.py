@@ -138,7 +138,7 @@ def layout(p):
                 side(k,a,b-1.6,0,3.05,n+6,('f',1.62))
                 # Study 111. The C-122/124 partition is offset from the bath wall.
                 partition111=b-2.46 if port else b-1.6
-                side(k,a,partition111,3.05,7.03,n+8,('f',5.18) if port else ('o',a+.62))
+                side(k,a,partition111,3.05,7.03,n+8,('f',5.18) if port else ('o',a+.92))
                 side(k,b-1.6,b,0,3.05,'private bath '+str(n+6),('f',1.62))
                 side(k,partition111,b,3.05,7.03,124 if port else 'linen press',('o',partition111+.66 if port else b-.81))
         side(k,w+g,100.6,0,3.3,'shared washroom',('f',1.54))
@@ -203,6 +203,10 @@ def build(q,nav,floor,wall,box):
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])
             else:edge('x',x,a,b)
+    # Study 115. Keep the bath bay shown inboard of the linen press
+    # separate. No door stroke into it can be identified in exhibit 14b.
+    edge('x',5.26,95.76,97.36)
+    nav['bathReserve115']=['C',95.76,97.36,3.05,5.26]
     # Close the rest of the uptake and stair envelopes along both alleys.
     for k in (-1,1):
         for a,b in [(59.75,129),(136.2,157.85)]:

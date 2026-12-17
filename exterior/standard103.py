@@ -1,4 +1,4 @@
-"""One inner C Deck room. Comparative berth fittings, see study 103."""
+"""C-41 lining and selected pillow fittings, studies 103 and 117."""
 from fittings import Parts
 from skin import zone
 from math import cos, sin, tau
@@ -36,14 +36,30 @@ def build(q,nav,batches,deck):
     lining(R,B,(0,-1),B-A)
     lining(L,B,(1,0),R-L)
     lining(x-w/2-.072,A,(-1,0),x-w/2-.072-L)
-    t=lining(L,A,(0,1),B-A)
-    # Pillow is at local +length/2 in fit28. Keep the fixtures over
-    # the bed and clear of the crowned end and doorway.
-    head=bs+length/2-A
-    assert head>.9 and head<B-A
-    def part(name,u):
-        return Parts(batches,name,section,(L,A+u,deck(L,A+u,'C')),(0,1))
-    rack=part('Basket103',head-.59)
+    lining(L,A,(0,1),B-A)
+    bedside(nav,batches,deck,'C-41',section,'103')
+    # Inner berths only. The outboard neighbours have shell openings.
+    for name in ('C-40','C-44','C-113','C-120','C-142'):
+        _,_,_,station,*_=next(row for row in nav['fit28'] if row[0]==name and row[1]=='Bed')
+        bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','117')
+
+
+def bedside(nav,batches,deck,name,section,study):
+    _,a,b,l,r,_=next(row for row in nav['accommodation'] if row[0]==name)
+    bed,=[row for row in nav['fit28'] if row[0]==name and row[1]=='Bed']
+    _,_,x,s,w,length,d,axis=bed
+    assert not axis and name not in nav['pullman']+nav['upper29']
+    wall=l if d==1 else r
+    assert .075<d*(x-wall)-w/2<.125
+    # Both bed and fittings use local +X towards the pillow. Local Y
+    # turns into the room on either side of the shared partition.
+    head=s+d*length/2
+    X=wall+.05*d
+    def part(kind,offset):
+        station=head-d*offset
+        assert a+.2<station<b-.2
+        return Parts(batches,kind+study,section,(X,station,deck(X,station,'C')),(0,d))
+    rack=part('Basket',.59)
     for z in (1.07,1.12,1.17):
         rack.pipe('buff',[(-.169,.015,z),(-.169,.11,z),(-.155,.126,z),(.155,.126,z),(.169,.11,z),(.169,.015,z)],.004,True)
     for i in range(-6,7):
@@ -51,10 +67,10 @@ def build(q,nav,batches,deck):
         rack.pipe('buff',[(u,.021,1.17),(u,.021,1.071),(u,.126,1.071),(u,.126,1.17)],.0026,True)
     for j in (-1,1):
         rack.box('deck',j*.169,.011,1.036,.032,.025,.165,True)
-    bell=part('Call103',head-.234)
+    bell=part('Call',.234)
     for y,end,radius,m in [(0,.021,.054,'deck'),(.021,.031,.04,'buff'),(.031,.044,.019,'chalk')]:
         bell.rod(m,(0,y,1.145),(0,end,1.145),radius,True,16)
-    lamp=part('Lamp103',head-.234)
+    lamp=part('Lamp',.234)
     lamp.rod('buff',(0,0,1.53),(0,.038,1.53),.06,True,16)
     lamp.pipe('buff',[(0,.03,1.53),(0,.125,1.53),(0,.166,1.507),(0,.173,1.47)],.012,True)
     lamp.rod('buff',(0,.173,1.43),(0,.173,1.475),.03,True,12)

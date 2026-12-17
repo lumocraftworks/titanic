@@ -354,8 +354,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 353,PressLeaf,C-113 wardrobe,0.539,95.459,-4.462,,,Complete,"Storage only, shelves behind paired panels"
 354,PressLeaf,C-115 wardrobe,4.846,95.221,-4.472,,,Complete,"Storage only, shelves behind paired panels"
 355,PressLeaf,C-115 wardrobe,5.234,95.221,-4.472,,,Complete,"Storage only, shelves behind paired panels"
-356,PressLeaf,Starboard linen press wardrobe,3.589,96.061,-4.470,,,Complete,"Storage only, shelves behind paired panels"
-357,PressLeaf,Starboard linen press wardrobe,3.589,96.449,-4.470,,,Complete,"Storage only, shelves behind paired panels"
+356,PressLeaf,Starboard linen press wardrobe,5.799,96.061,-4.478,,,Complete,"Storage only, shelves behind paired panels"
+357,PressLeaf,Starboard linen press wardrobe,5.799,96.449,-4.478,,,Complete,"Storage only, shelves behind paired panels"
 358,PressLeaf,Starboard pantry wardrobe,6.491,100.832,-4.500,,,Complete,"Storage only, shelves behind paired panels"
 359,PressLeaf,Starboard pantry wardrobe,6.491,100.445,-4.500,,,Complete,"Storage only, shelves behind paired panels"
 360,PressLeaf,Starboard service wardrobe,6.491,101.822,-4.504,,,Complete,"Storage only, shelves behind paired panels"
@@ -694,7 +694,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 693,RoomLeaf,C-105,7.030,84.200,-4.560,X641,C023 C300,Complete,Clear centre line and fitted adjoining space
 694,RoomLeaf,C-107,7.030,86.440,-4.584,X643,C023 C302,Complete,Clear centre line and fitted adjoining space
 695,RoomLeaf,C-109,7.030,90.590,-4.625,X644,C023 C303,Complete,Clear centre line and fitted adjoining space
-696,RoomLeaf,C-115,7.030,92.830,-4.633,X646,C023 C307,Complete,Clear centre line and fitted adjoining space
+696,RoomLeaf,C-115,7.030,93.130,-4.634,X646,C023 C307,Complete,Clear centre line and fitted adjoining space
 697,RoomLeaf,Starboard linen press,7.030,96.550,-4.648,X647,C023 C309,Complete,Clear centre line and fitted adjoining space
 698,RoomLeaf,Starboard pantry,7.030,98.980,-4.657,X649,C023 C311,Complete,Clear centre line and fitted adjoining space
 699,RoomLeaf,Starboard service,7.030,103.287,-4.674,X650,C023 C312,Complete,Clear centre line and fitted adjoining space

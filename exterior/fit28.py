@@ -126,6 +126,20 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        # Study 115. Starboard service and cabin fit at X646 and X647.
+        if name=='Starboard linen press':
+            # Keep both cabinets out of the separate 14b bath reservation.
+            fixed('Press',5.615,a+.495,.51,.79,1,0)
+            fixed('Shelf',6.34,b-.285,1.18,.37,1,1)
+            return
+        if name=='C-115':
+            # X646 moved aft. Preserve the two full length beds.
+            fixed('Bed',r-.52,b-1.085,.84,1.97,-1,0)
+            fixed('Bed',l+.52,a+1.085,.84,1.97,1,0)
+            fixed('Basin',l+.34,b-.465,.48,.73,1,0)
+            fixed('Press',5.04,b-.355,.79,.51,1,1)
+            fixed('Seat',5.04,a+.345,.49,.49,-1,1)
+            return
         # Study 111. Preserve both bed heads and the original furniture sizes.
         if name=='C-122':
             fixed('Bed',r-.52,a+1.085,.84,1.97,-1,0)

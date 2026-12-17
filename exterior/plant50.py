@@ -116,10 +116,23 @@ def build(q,nav,batches):
         for a,b,width in [(142.92,146.18,5.26),(146.18,153.86,1.31),(153.86,158.16,5.26)]:
             x=hand*(4.67+width/2-7.34)
             d.box('iron',x,centre-(a+b)/2,1.24,width,b-a,.12,True)
-            for s in [a+.33,b-.33]:
-                if width<2:
-                    d.box('port',-hand*1.48,centre-s,-1.14,.14,.15,2.38,True)
-                else:
-                    for u in [-hand*1.04,hand*1.85]:
-                        d.box('port',u,centre-s,-1.14,.14,.15,2.24,True)
-                    d.box('iron',hand*.5,centre-s,1.095,3.36,.16,.145,True)
+
+        # Study 114. Paired stanchions carry each transverse beam over the
+        # wing shaft. Keep rows off the bearing stools and inlet branches.
+        frame=Parts(batches,'FlatSeat114',zone(centre),(0,0,q.levels['ER']))
+        tank=q.keel+q.plant['tank']-q.levels['ER']
+        for station in (143.32,145.8,146.65,148.39,150.01,151.63,153.48,154.45,156.17,157.48):
+            wide=station<146.18 or station>153.86
+            outer=9.50 if wide else 5.97
+            y=-station
+            for z,w,h in [(1.07,.16,.023),(1.093,.044,.124),(1.217,.16,.023)]:
+                frame.box('iron',hand*(4.68+outer)/2,y,z,outer-4.68,w,h,True)
+            for offset in ((4.81,5.86,7.32,9.12) if wide else (4.81,5.86)):
+                x=hand*offset
+                frame.box('port',x,y,tank,.21,.31,.055,True)
+                frame.box('port',x,y,tank+.055,.094,.115,1.03-tank-.055,True)
+                frame.box('port',x,y,1.03,.19,.155,.04,True)
+                for i in (-1,1):
+                    for j in (-1,1):
+                        U,V=x+i*.069,y+j*.112
+                        frame.rod('iron',(U,V,tank+.055),(U,V,tank+.084),.018,True,6)

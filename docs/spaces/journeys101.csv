@@ -9,7 +9,7 @@ WALL101,BGRAND,-4,59,B,-3.7,46.1,B,36,B,survey
 WALL101,BPORT,-4,59,B,-4,62.7,B,20,B,survey
 WALL101,BSTBD,-4,59,B,4,130.6,B,370,B,survey
 CPORT,C-41,-7.7,58.7,C,-0.6,20,C,120,C,survey
-CPORT,C-76,-7.7,58.7,C,-10.7,100.3,C,155,C,survey
+CPORT,C-76,-7.7,58.7,C,-10.7,100.3,C,154,C,survey
 CPORT,CSTBD,-7.7,58.7,C,7.7,133.8,C,310,C,survey
 Scotland,Wash,-5.8,17,E,-5.8,145.4,E,689,E,survey
 Forward,Crew,-0.3,-11.3,E,-0.3,-11.3,g,10,E f g,survey

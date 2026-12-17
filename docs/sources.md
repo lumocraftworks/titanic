@@ -285,3 +285,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 110–113
 
 [C-80 bed direction](sprint110.md) revisits [figure 103](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/93a-SpecialStateroomC-80-500.jpg). The [C-122 and C-124 divider](sprint111.md) follows [exhibit 14b](https://catalog.archives.gov/id/5722336). [Twenty G Deck cabins](sprint112.md) test a fit from the [joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Compound drives](sprint113.md) apply the circulating engine stroke in [The Shipbuilder](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
+
+## Studies 114–117
+
+[Turbine room foundations](sprint114.md) use the [comparative section](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/51-SectionThroughTurbineRoom.jpg). [C-115 and starboard linen](sprint115.md) follow [exhibit 14b](https://catalog.archives.gov/id/5722336). [After cabin envelopes](sprint116.md) test the inferred subdivision against the loft within the [G Deck comparison](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf). [Bedside fittings](sprint117.md) follow the [standard cabin account](https://en.wikipedia.org/wiki/First-class_facilities_of_the_Titanic#Standard_Cabins).
