@@ -2,7 +2,7 @@ import {inspectBank} from './bank116.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {DoubleSide,Raycaster,Vector3} from 'three'
+import {Box3,DoubleSide,Raycaster,Vector3} from 'three'
 import {nav,clear,walk,travelSpeed,floor,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 
@@ -18,6 +18,12 @@ scene.traverse(o=>{
 })
 assert.equal(nav.mess147.length,6)
 assert.equal(nav.mess147.filter(t=>t[5]==='Table').length,2)
+// Guard against leaving a duplicate outfit behind the old doors.
+for(const [name,part] of parts){
+ if(!/^after\.Mess(Table|Bench)147\./.test(name))continue
+ const bounds=new Box3().setFromObject(part)
+ assert(bounds.min.z>129.04&&bounds.max.z<134.72,[name,bounds.min.z,bounds.max.z])
+}
 for(const [k,x,s,w,l,kind] of nav.mess147){
  assert(!clear(x,-s,k))
  const H=floor(x,-s,k)+(kind==='Table'?.77:.45)
@@ -36,8 +42,11 @@ for(const [k,x,s,w,l,kind] of nav.mess147){
  }
 }
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const leaves=doors.leaves.filter(d=>d.label.startsWith('E Deck · Engineers’ mess'))
-assert.equal(leaves.length,2)
+// Study 151 moved the fit forward of L. Keep testing both older doors and
+// the passage return even though their modeled labels remain provisional.
+const leaves=doors.leaves.filter(d=>d.family==='LowerLeaf'&&d.level==='E'&&
+  Math.abs(d.x+9.8354)<.001&&d.s>129&&d.s<151).sort((a,b)=>a.s-b.s)
+assert.deepEqual(leaves.map(d=>+d.s.toFixed(3)),[132.49,143.395,148.895])
 useDoorCollision(doors.blocks)
 try{
  for(const speed of [1,3,6]){
@@ -65,7 +74,7 @@ try{
      swing(true)
      go(-11.01,s)
      swing(false)
-     if(s<146){
+     if(s<140){
        for(const sign of [-1,1]){
          const end=s+sign*2.90
          go(-13.18,s)
@@ -73,6 +82,10 @@ try{
          go(-10.53,end)
          go(-10.53,s)
        }
+     }else if(s<146){
+       go(-13.02,s)
+       for(const sign of [-1,1])go(-13.02,s+sign*2.90)
+       go(-13.02,s)
      }else{
        go(-11.01,150.21)
        assert(!clear(x,-150.21,'E'))
@@ -88,4 +101,4 @@ try{
    go(-11.09,121.05,'l')
  }
 }finally{useDoorCollision(null)}
-console.log('Two tables, four benches, 24 feet, both doors and three F–E–F mess walks passed')
+console.log('Two tables, four benches, 24 feet, three doors and three F–E–F mess walks passed')

@@ -12,7 +12,7 @@ try{
    assert.equal(await entries.count(),count+1)
    await page.selectOption('#reviewFlag','Tested fitted entrances')
    await page.fill('#reviewSearch','')
-   assert.match(await page.innerText('#reviewCount'),/^6 records/)
+   assert.match(await page.innerText('#reviewCount'),/^3 records/)
    await page.fill('#reviewSearch',room)
    assert.match(await page.innerText('#reviewCount'),/^1 records/)
    await page.locator('#reviewList summary').click()

@@ -25975,7 +25975,7 @@
   {
    "id": "E037",
    "deck": "E",
-   "name": "Engineers’ mess",
+   "name": "Aft service compartment",
    "kind": "S",
    "box": [
     140,
@@ -26030,7 +26030,7 @@
   {
    "id": "E038",
    "deck": "E",
-   "name": "Engineers’ mess",
+   "name": "Aft service compartment",
    "kind": "S",
    "box": [
     146.8,
@@ -26067,7 +26067,7 @@
   {
    "id": "E039",
    "deck": "E",
-   "name": "Engineers’ mess",
+   "name": "Aft service compartment",
    "kind": "S",
    "box": [
     149.3908,
@@ -77749,7 +77749,7 @@
   {
    "id": "X843",
    "kind": "door",
-   "name": "Engineers’ mess",
+   "name": "Aft service compartment",
    "points": [
     [
      "E",
@@ -77768,7 +77768,7 @@
   {
    "id": "X844",
    "kind": "door",
-   "name": "Engineers’ mess",
+   "name": "Aft service compartment",
    "points": [
     [
      "E",
@@ -77787,7 +77787,7 @@
   {
    "id": "X845",
    "kind": "door",
-   "name": "Engineers’ mess",
+   "name": "Aft service compartment",
    "points": [
     [
      "E",
@@ -78692,16 +78692,17 @@
   {
    "id": "X892",
    "kind": "door",
-   "name": "Vegetables and poultry",
+   "name": "Vegetables · poultry access unresolved",
    "points": [
     [
      "G",
-     160.711,
-     -3.09
+     162.405,
+     -3.09,
+     "i"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative store entrance inferred",
+   "width": 0.86,
    "spaces": [
     "G048",
     "G047"
@@ -78791,12 +78792,13 @@
    "points": [
     [
      "G",
-     174.81220000000002,
-     -4.81
+     173.73,
+     -4.81,
+     "i"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative store entrance inferred",
+   "width": 0.86,
    "spaces": [
     "G055",
     "G056"
@@ -78810,12 +78812,13 @@
    "points": [
     [
      "G",
-     174.81220000000002,
-     -3.09
+     172.94,
+     -3.09,
+     "i"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · representative store entrance inferred",
+   "width": 0.86,
    "spaces": [
     "G057",
     "G056"

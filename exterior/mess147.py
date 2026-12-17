@@ -1,4 +1,4 @@
-"""E Deck engineers' mess. Trial furniture anchored to R36-112 only."""
+"""E Deck engineers' mess. Study 151 registers the single trial in R36-111."""
 from fittings import Parts
 from skin import zone
 
@@ -38,8 +38,11 @@ def fit(w,a,b,l,r):
                 t.rod('buff',(foot,v+i*.026,h-thick-.05),
                              (foot,v+i*.032,h-thick-.05),.009,True,8)
         t.box('deck',0,0,.161,.044,2*dy,.04,True)
+    # Keep the trial within the intersection of the comparative room and
+    # this modeled bay. The modeled door still needs a clear cross aisle.
+    assert abs(a-129.04)<.001 and abs(b-135.94)<.001
     for sign in (-1,1):
-        station=(a+b)/2+sign*1.60
-        piece('Table',11.98,station,.83,1.86)
+        station=(a+b)/2-.19+sign*1.52
+        piece('Table',11.98,station,.83,1.63)
         for seat in (-1,1):
-            piece('Bench',11.98+seat*.78,station,.33,1.76)
+            piece('Bench',11.98+seat*.78,station,.33,1.53)

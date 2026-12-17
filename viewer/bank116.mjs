@@ -58,7 +58,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&(engineer||[79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    const double=!across&&(engineer||[24.92,26,26.08,128.96,129.04,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     const entry=across===side&&sign===(side?-hand:-dir)
     // On E, measure transverse partitions beyond the 87 mm alley post.
     const inset=level==='E'&&!across?.095:.055
@@ -67,8 +67,12 @@ export async function inspectBank(level,ids,regions,margin=.2){
       const X=across?line:along,S=across?along:line
       const dx=across?sign:0,ds=across?0:sign
       const u=X-.05*dx,v=S-.05*ds
-      check(probe(['shell.deck'],u,v,-.15,0,0,1),.065,'soffit')
-      check(probe(['shell.deck'],u,v,.1,0,0,-1),.1,'floor')
+      // E has a separate 26 mm lining 120 mm below deck. Start in the air gap.
+      const depth=level==='E'&&i>=136&&i<=140 ? .102 : .15
+      check(probe(['shell.deck'],u,v,-depth,0,0,1),depth-.085,'soffit')
+      // Sample below the 18 mm start of the projecting skirting.
+      const foot=level==='E'&&i>=129&&i<=140 ? .012 : .1
+      check(probe(['shell.deck'],u,v,foot,0,0,-1),foot,'floor')
       check(probe(wall,u,v,2.1,0,0,1),head-2.1,'overhead')
       check(probe(wall,u,v,head+(engineer?.05:.09),0,0,-1),engineer?.01:.05,'cap')
       if(entry&&Math.abs(along-(across?s:x))<=.43)continue

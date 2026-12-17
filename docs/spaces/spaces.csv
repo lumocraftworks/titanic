@@ -358,9 +358,9 @@ E033,E,Storekeepers,C,120,122.5,-14,-7.0754,-8.6868,estimate,X839
 E034,E,Storekeepers,C,122.5,125.0908,-14,-9.8354,-8.6868,estimate,X840
 E035,E,Storekeepers,C,125.0908,129,-14,-9.8354,-8.6868,estimate,X841
 E036,E,Engine staff mess,S,129,140,-14,-9.8354,-8.6868,estimate,X193 X842 X977
-E037,E,Engineers’ mess,S,140,146.8,-14,-9.8354,-8.6868,estimate,X843
-E038,E,Engineers’ mess,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X844
-E039,E,Engineers’ mess,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X845
+E037,E,Aft service compartment,S,140,146.8,-14,-9.8354,-8.6868,estimate,X843
+E038,E,Aft service compartment,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X844
+E039,E,Aft service compartment,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X845
 E040,E,Medical staff and facilities,S,151,157,-14,-7.0754,-8.6868,estimate,X846
 E041,E,Potato store,S,157,161.95,-14,-7.0754,-8.6868,estimate,X847 X1255
 E042,E,Third-class permanent rooms,C,15.7,25,7.52,14,-8.6868,estimate,X1068

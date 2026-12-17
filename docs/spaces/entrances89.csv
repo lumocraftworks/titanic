@@ -1,8 +1,5 @@
 marker,room,level,door_x_m,station_m,approach_x_m,offset_m,use
-X844/1,R36-113,E,-9.8354,148.895,-8.8854,0.7996,Engineers’ mess return
-X892/1,R36-233,i,-3.09,162.405,-4.04,1.694,Vegetables
+X844/1,R36-113,E,-9.8354,148.895,-8.8854,0.7996,Aft service compartment return
 X893/1,R36-219,i,-4.81,163.415,-3.86,-2.085,Ice and ice cream
 X893/1,R36-220,i,-4.81,166.48,-3.86,0.98,Eggs
 X894/1,R36-234,i,-3.09,167.52,-4.04,2.02,Fish and poultry
-X897/1,R36-222,i,-4.81,173.73,-3.86,-1.0822,Fruit
-X898/1,R36-235,i,-3.09,172.94,-4.04,-1.8722,Bacon and cheese

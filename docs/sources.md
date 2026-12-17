@@ -321,3 +321,7 @@ The [engine-side cabins](sprint142.md) use the [E plate](https://titanicverein.c
 ## Studies 146–149
 
 Read the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) alongside the [British inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) for the [class boundary](sprint146.md), [engineers’ mess](sprint147.md) and [port entrances](sprint149.md). The [auxiliary pump](sprint148.md) follows the nominal dimensions in [The Shipbuilder, Air Pumps](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
+
+## Studies 150–153
+
+The [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [berth key](https://www.encyclopedia-titanica.org/deck-plan-key.html) constrain [forward cabin trials](sprint150.md). Use the [inquiry compartment lengths](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) for the [mess correction](sprint151.md). The [1911 machinery article](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) gives the [auxiliary circulating pump](sprint152.md) dimensions. Compare the [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and [refrigerating installation](https://www.encyclopedia-titanica.org/refrigerating-installation.html) for the [cold store entrances](sprint153.md).

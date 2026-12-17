@@ -10,7 +10,7 @@ const spaces=new Map(atlas.spaces.map(r=>[r.id,r]))
 const inside=([a,b,l,r],x,s)=>a<s&&s<b&&l<x&&x<r
 const rooms=read('rooms36.csv').trim().split('\n').slice(1).map(r=>r.split(','))
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const uses={844:['Engineers’ mess return'],846:['Medical service'],848:['Alternate first or second class'],
+const uses={844:['Aft service compartment return'],846:['Medical service'],848:['Alternate first or second class'],
  851:['Second class'],854:['Second class'],855:['Second class'],864:['Third-class after cabin'],
  892:['Vegetables'],893:['Ice and ice cream','Eggs']}
 // Keep the full 25-group inspection cohort after the representative

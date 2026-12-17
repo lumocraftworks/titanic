@@ -29,9 +29,11 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and l>=5.70
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        passenger=self.k=='E' and ((self.hand>0 and 78.9<a<162 and l>=7.46) or (self.hand<0 and 140<a<151 and l>=9.79))
-        if (court or permanent or forward or passenger or (self.k=='l' and self.head==2.32)) and mat=='chalk':
-            if b-a>1.45:
+        passenger=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 122.5<a<151 and l>=9.79))
+        if (court or permanent or forward or passenger or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (passenger and mat=='deck')):
+            # The E banks below are split at the exact profile and sheer
+            # breaks, so extra longitudinal cuts add only internal faces.
+            if not passenger and b-a>1.45:
                 self.piece(a,(a+b)/2,l,r,z,h,mat)
                 self.piece((a+b)/2,b,l,r,z,h,mat)
                 return
@@ -41,6 +43,7 @@ class Wing:
                 return
         # E's port and starboard passage grades follow the same frame breaks.
         cuts=[a]+([s for s,_ in self.q.passage['profile'] if a<s<b] if self.k=='E' else [])+[b]
+        if passenger:cuts=sorted(set(cuts+[s for s,_ in self.q.sheer if a<s<b]))
         if self.k=='f':cuts=sorted(cuts+[s for s in self.q.forwardGrade if a<s<b])
         for u,v in zip(cuts,cuts[1:]):
             if self.z(u)==self.z(v):
@@ -76,6 +79,15 @@ class Wing:
         leaves[-1].update(kind='public',level=self.k,label=label,turn=self.hand*sign*(1 if along else -1))
         a,b=(w/2,.045) if along else (.045,w/2)
         self.piece(s-a,s+a,u-b,u+b,2.013,self.head-2.013)
+    def lining150(self,a,b,l,r):
+        # Comparative plain finish. Keep the door plane and jambs clear.
+        # Run the horizontal mouldings on three faces, mitre-free returns.
+        for z,h,d in ((.018,.105,.016),(.123,.021,.021),
+                      (2.285,.022,.016),(2.307,.041,.024),(2.348,.034,.033)):
+            x=r-.037
+            self.piece(a+.037,b-.037,x-d,x,z,h,'deck')
+            for s in (a+.037,b-.037-d):
+                self.piece(s,s+d,l+.092,x-d,z,h,'deck')
     def room(self,a,b,l,r,name,path):
         name=self.d+' Deck · '+name
         self.nav['lowerRooms'].append([self.k,a,b,*self.bounds(l,r),name])
@@ -111,6 +123,8 @@ class Wing:
                 if i==0:
                     # Bridge the interpolation difference near the bow datum.
                     self.piece(a,b,r-.037,r+.037,-.012,.024)
+            if self.k=='E' and name in ('Alternate first or second class','First class'):
+                self.lining150(u,v,l,r)
             if name in berths63.NAMES or (name=='Second class' and u>=86.98):
                 berths63.fit(self,u,v,l,r,name)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
@@ -221,7 +235,7 @@ def e_banks():
         (95.08,104,13.5,2,'Third saloon waiters'),(104.08,112,13.5,2,'Restaurant staff'),
         (112.08,120,13.5,2,'Cooks and bakers'),(120.08,122.39,13.5,1,'Storekeepers'),
         (122.61,128.96,13.5,2,'Storekeepers'),(129.04,135.94,13.5,1,'Engine staff mess'),
-        (140.08,146.71,13.5,1,'Engineers’ mess'),(146.88,151,13.5,1,'Engineers’ mess return'),
+        (140.08,146.71,13.5,1,'Aft service compartment'),(146.88,151,13.5,1,'Aft service compartment return'),
         (151.08,157,13.5,2,'Medical service'),(159.59,161.82,8.58,1,'Potato store'),
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,189.21,10.6,4,'Third-class after cabin'),
         (189.3,198.87,8.62,3,'Third-class after cabin')]:
@@ -261,10 +275,10 @@ def working(ctx):
             lane=6.85 if l<8 else 8.31
             start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
         w.row(a,b,l,r,count,name,[(lane,start)],lane,True)
-        if name=='Engineers’ mess':
+        if name=='Engine staff mess':
             from mess147 import fit
             fit(w,a,b,l,r)
-        if name=='Engineers’ mess return':
+        if name=='Aft service compartment return':
             # Finish the lining beyond the Scotland Road dogleg.
             from passage import rows
             edge=next(rows(w.q))[3][1]

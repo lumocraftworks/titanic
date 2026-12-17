@@ -1,5 +1,7 @@
 # Study 147 · From the engineering quarters to the mess
 
+> [Study 151](sprint151.md) supersedes the location and table lengths below. The current mess is in R36-111. The image records the earlier trial in R36-112.
+
 The [comparative E Deck plate](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) labels the engineers’ mess on the port side beside the reciprocating engine casing. Look above the casing in the published plan, immediately beside the longitudinal stair. Compare the [F Deck plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf), the [British inquiry report on accommodation](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) and [study 37](sprint37.md) for the vertical connection. The plan supports the use of the principal room. The extent of its aft return, the modeled division, both door positions and the exact stair landings remain provisional.
 
 ## What the room can accommodate

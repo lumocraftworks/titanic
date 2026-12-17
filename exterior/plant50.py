@@ -48,11 +48,8 @@ def build(q,nav,batches):
     from air148 import twin
     twin(d,regs[-1][-1])
     d=unit('AuxCirculator',5.445,120.91,.86,1.27,inlet=12,steam=8,stroke=9)
-    d.box('port',0,0,0,.83,1.23,.11,True)
-    d.rod('buff',(-.25,.12,.62),(.25,.12,.62),.454,True,24)
-    cover(d,-.25,.12,.62,.465,-1)
-    d.pipe('iron',[(0,.12,.82),(0,.12,1.5),(.81,.12,1.5)],.17,True,16)
-    drive(d,0,-.4,.162,9*IN)
+    from circulator152 import drive as circulating_drive
+    circulating_drive(d,regs[-1][-1])
     # The two heating stages are high enough to clear the existing K route.
     d=unit('SurfaceHeater',-6.89,K+1.36,4.06,1.62,2.53)
     d.rod('iron',(-1.85,0,1),(1.85,0,1),.69,True,32)

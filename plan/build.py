@@ -605,19 +605,21 @@ for old,current in [(1175,858),(1176,859)]:
     assert set(candidate['spaces'])==set(links[current-1]['spaces'])
     candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
-# Studies 145 and 149. One fitted threshold represents a group within
+# Studies 145, 149 and 153. One fitted threshold represents a group within
 # the same two reservations. The other leaves remain in rooms36.
-def representative_door(gate,room,port=False):
+def representative_door(gate,room,port=False,stores=False):
     entry=links[gate-1]
     level,a,b,left,right,label=nav['lowerRooms'][room-1]
-    x=right if port else left
+    x=round(right if port else left,5)
     centre=round((a+b)/2,5)
-    assert level=='E' and entry['kind']=='door' and entry['points'][0][2]==x
-    assert {r['id'] for r in locate('E',centre,x)}==set(entry['spaces'])
-    assert any(d['family']=='LowerLeaf' and d['label']==label and
+    deck='G' if stores else 'E'
+    assert level==('i' if stores else 'E') and entry['kind']=='door'
+    assert entry['points'][0][0]==deck and entry['points'][0][2]==x
+    assert {r['id'] for r in locate(deck,centre,x)}==set(entry['spaces'])
+    assert any(d['family']=='LowerLeaf' and d['label']==label and d['level']==level and
                abs(d['s']-centre)<.001 and abs(d['x']-x)<.001 for d in nav['leaves'])
-    use='service' if port else 'cabin'
-    entry.update(points=[['E',centre,x,'E']],width=.86,
+    use='store' if stores else 'service' if port else 'cabin'
+    entry.update(points=[[deck,centre,x,level]],width=.86,
                  grade=f'model · representative {use} entrance inferred')
 for gate145,cabin145 in [(848,133),(849,137),(850,139),(851,146),(852,151),
                          (854,154),(855,156),(857,158),(864,163)]:
@@ -627,6 +629,12 @@ for gate149 in range(829,839):
     representative_door(gate149,88+2*(gate149-829),port=True)
 for gate149,service149 in [(840,109),(842,111),(846,114),(847,116)]:
     representative_door(gate149,service149,port=True)
+# Study 153. Only identify stores directly facing the alley on the G
+# comparison plate. Keep the mixed ice, fish and poultry markers unresolved.
+representative_door(892,233,stores=True)
+links[891].update(name='Vegetables · poultry access unresolved')
+representative_door(897,222,port=True,stores=True)
+representative_door(898,235,stores=True)
 for old,current in [(1090,1530),(1093,1529),(1111,1531)]:
     candidate=links[old-1]
     assert candidate['kind']=='open edge' and links[current-1]['kind']=='door'

@@ -254,7 +254,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
             bounds=[(-14,l),(m,n),(t,14)][zone]
             keep=[p for p in doors if len(p)==1 or start<=float(p[2:])<end]
             one(d,start,end,*bounds,'|'.join([kind,name,*keep]))
-    for a,b,name in [(15.7,26,'Petty officers'),(26,36,'Deck crew and mess'),(36,46,'Kitchen staff'),(46,56,'First-class stewards'),(56,64,'Bath and linen stewards'),(64,75,'Stewardesses'),(75,86,'First saloon waiters'),(86,95,'Second saloon waiters'),(95,104,'Third saloon waiters'),(104,112,'Restaurant staff'),(112,120,'Cooks and bakers'),(120,129,'Storekeepers'),(129,140,'Engine staff mess'),(140,151,'Engineers’ mess'),(151,157,'Medical staff and facilities'),(157,161.95,'Potato store')]:
+    for a,b,name in [(15.7,26,'Petty officers'),(26,36,'Deck crew and mess'),(36,46,'Kitchen staff'),(46,56,'First-class stewards'),(56,64,'Bath and linen stewards'),(64,75,'Stewardesses'),(75,86,'First saloon waiters'),(86,95,'Second saloon waiters'),(95,104,'Third saloon waiters'),(104,112,'Restaurant staff'),(112,120,'Cooks and bakers'),(120,129,'Storekeepers'),(129,140,'Engine staff mess'),(140,151,'Aft service compartment'),(151,157,'Medical staff and facilities'),(157,161.95,'Potato store')]:
         flank(a,b,('S' if a>=129 else 'C')+'|'+name+'|s',0)
     for a,b,name in [(15.7,25,'Third-class permanent rooms'),(25,48,'Alternate first and second-class cabins'),(48,79,'First-class cabins'),(79,119,'Second-class forward cabins'),(119,141,'Second-class engine-side cabins'),(141,161.95,'Second-class turbine-side cabins')]:
         flank(a,b,'C|'+name+('|p23' if a==15.7 else '|p'),2)
