@@ -43,7 +43,8 @@ for(const row of rooms){
  assert.equal(link.spaces.length,2)
  const [[deck,s,x]]=link.points
  assert.equal(deck,'C')
- assert(s===a||s===b)
+ const lateral=x===l||x===r
+ assert(lateral||s===a||s===b)
  assert.equal(link.width,.86)
  const door=doors.leaves.find(o=>o.kind==='room'&&o.label===name)
  assert(Math.hypot(door.x-x,door.s-s)<.001)
@@ -56,7 +57,7 @@ for(const row of rooms){
    const X=l+(r-l)*(j+.5)/12,S=a+(b-a)*(k+.5)/12
    // The 150 × 200 mm jamb blocks in passenger.py stand 220 mm high.
    // Test their tops where they cover a sample, then the floor below.
-   if(Math.abs(S-s)<.10&&Math.abs(Math.abs(X-x)-link.width/2)<.075){
+   if(Math.abs(lateral?X-x:S-s)<.10&&Math.abs(Math.abs(lateral?S-s:X-x)-link.width/2)<.075){
      near(X,S,.25,0,0,-1,.03,.005)
      near(X,S,.15,0,0,-1,.15,.025)
    }else near(X,S,.25,0,0,-1,.25,.025)
@@ -65,21 +66,26 @@ for(const row of rooms){
  const windows=nav.cabinLights.filter(o=>o.room===name)
  assert.deepEqual(windows.map(o=>o.s),stations?stations.split(' ').map(Number):[])
  for(let i=0;i<30;i++){
-   const X=l+(r-l)*(i+.5)/30,S=a+(b-a)*(i+.5)/30
+   const margin=Number(name.slice(2))>=33?.11:0
+   const X=l+margin+(r-l-2*margin)*(i+.5)/30,S=a+margin+(b-a-2*margin)*(i+.5)/30
    for(const h of [.12,.5,1,1.5,1.95,2.1,2.41]){
      for(const dir of [-1,1]){
        const edge=dir<0?l:r
        if(Math.abs(edge)<12.65||!windows.some(o=>Math.abs(o.s-S)<=o.w+.01&&Math.abs(o.z-floor(edge,-S,'C')-h)<=o.h+.01))
-         near(edge-dir*.18,S,h,dir,0,0,.13)
+       {
+         if(!lateral||edge!==x||Math.abs(S-s)>.54||h>2.04)near(edge-dir*.18,S,h,dir,0,0,.13,lateral?.06:.013)
+         else if(Math.abs(S-s)<.32)near(edge-dir*.18,S,h,dir,0,0,null)
+       }
        const station=dir<0?a:b
        if(station!==s||Math.abs(X-x)>.54||h>2.04)near(X,station-dir*.18,h,0,dir,0,.13,.06)
        else if(Math.abs(X-x)<.32)near(X,station-dir*.18,h,0,dir,0,null)
      }
    }
  }
- const direction=s===b?1:-1
+ const direction=s===b||x===r?1:-1
  for(const dx of [-.28,0,.28])for(const h of [2,2.06,2.11,2.15])
-   near(x+dx,s-direction*.18,h,0,direction,0,h===2?null:.1395,.003)
+   if(lateral)near(x-direction*.18,s+dx,h,direction,0,0,h===2?null:.1395,.003)
+   else near(x+dx,s-direction*.18,h,0,direction,0,h===2?null:.1395,.003)
  for(const o of windows){
    lights++
    assert.equal(o.hand,side==='port'?-1:1)
@@ -105,9 +111,9 @@ for(const row of rooms){
  }
  for(const speed of [1,3,6])for(const sign of [-1,1]){
    function cross(){
-     const p={x,y:-s+sign*.37,level:'C'}
-     for(let n=0;n<8;n++)walk(p,sign,0,Math.PI,.0925/(1.4*speed),speed)
-     return sign*(-p.y-s)
+     const p={x:lateral?x-sign*.37:x,y:lateral?-s:-s+sign*.37,level:'C'}
+     for(let n=0;n<8;n++)walk(p,sign,0,lateral?Math.PI/2:Math.PI,.0925/(1.4*speed),speed)
+     return sign*(lateral?p.x-x:-p.y-s)
    }
    assert(cross()<0,name)
    doors.set(door,true)

@@ -237,3 +237,12 @@ to the cable holders and centre drum. [Study 84](sprint84.md) traces
 [fan controls](https://www.encyclopedia-titanica.org/the-propelling-machinery.html)
 from the firing floor. [Study 85](sprint85.md) records the new promenade
 approaches and the blocked centre of the second-class lift landing.
+
+### Studies 86–89
+
+[Forward cabin aisles](sprint86.md) records the remaining C-41 obstruction
+and the provisional berth widths. [Windlass controls](sprint87.md) uses
+[Read’s comparative machinery study](https://rms-titanic.fr/otb/glossaire/titanic_forward_c_deck_machinery_room.pdf).
+[Fan maintenance](sprint88.md) compares [Ranger’s testimony](https://www.titanicinquiry.org/BOTInq/BOTInq05Ranger01.php)
+with the four approaches on F. [Fitted entrances](sprint89.md) links the
+E and G planning groups to walkable doors while retaining the original markers.

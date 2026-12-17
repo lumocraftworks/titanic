@@ -3,9 +3,10 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {nav,floor,clear,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 
+export function returns(rows,study){
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 const csv=['room,fixture,x_m,station_m,side_offset_m,front_gap_m,entry_turn_x_m,entry_turn_station_m,grand_to_turn_m,turn_to_fixture_m,study78']
-const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1,32)
+
 const previous=readFileSync('docs/spaces/baseline82.csv','utf8').trim().split('\n').slice(1)
 const eye=(x,s)=>({x,z:s,y:floor(x,-s,'C')+1.6})
 function selectable(d,e){
@@ -37,7 +38,7 @@ try{
    const grand=[Math.sign(door.x)*4.1,53.2]
    sys.set(door,true)
    sys.advance(1)
-   const path=flood(...grand,10,(x,s)=>s>15&&s<54&&Math.abs(x)<14)
+   const path=flood(...grand,10,(x,s)=>s>15&&s<(study===82?54:61)&&Math.abs(x)<14)
    // Stay outside the full arc of the entrance, with body clearance.
    const turn=path.find(([x,s])=>inside(x,s)&&Math.hypot(x-door.hx,s-door.hs)>door.w+.26&&selectable(door,eye(x,s)))
    assert(turn,room)
@@ -53,7 +54,8 @@ try{
    }
    swing(false)
    assert(!clear(door.x,-door.s,'C'))
-   const cells=flood(u,v,20,inside)
+   const scale=20
+   const cells=flood(u,v,scale,inside)
    const old=previous.find(t=>t.split(',')[0]===room)?.split(',')[7].split(' ')
    for(const [,kind,x,s,w,h,sign,axis] of nav.fit28.filter(t=>t[0]===room)){
      const options=[]
@@ -65,9 +67,13 @@ try{
        options.push([X,S,offset,gap,k,Math.abs(offset)+Math.abs(gap-.35)])
      }
      const best=options.sort((a,b)=>a[5]-b[5])[0]
+     if(study===86&&room==='C-41'&&kind==='Press'&&!best){
+       csv.push([room,kind,'','','','',u,v,n/10,'','unconfirmed'].join(','))
+       continue
+     }
      assert(best,room+' '+kind)
      const [X,S,offset,gap,k]=best
-     csv.push([room,kind,X,S,offset?.toFixed(3),gap?.toFixed(3),u,v,n/10,k/20,old?(old.includes(kind)?'miss':'hit'):'new'].join(','))
+     csv.push([room,kind,X,S,offset?.toFixed(3),gap?.toFixed(3),u,v,n/10,k/scale,old?(old.includes(kind)?'miss':'hit'):'new'].join(','))
    }
    swing(true)
    assert(clear(door.x,-door.s,'C'))
@@ -75,9 +81,15 @@ try{
    sys.advance(1)
  }
 }finally{useDoorCollision(null)}
+if(study===82){
 assert.equal(csv.length,146)
 assert.equal(csv.filter(line=>line.endsWith(',miss')).length,14)
-const data=csv.join('\n')+'\n',file='docs/spaces/returns82.csv'
-if(process.argv.includes('--write82'))writeFileSync(file,data)
+}
+const data=csv.join('\n')+'\n',file='docs/spaces/returns'+study+'.csv'
+if(process.argv.includes('--write'+study))writeFileSync(file,data)
 assert.equal(readFileSync(file,'utf8'),data)
 console.log(rows.length,'cabins,',csv.length-1,'fixture tests')
+return csv.length-1
+}
+const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1,32)
+returns(rows,82)

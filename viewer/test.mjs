@@ -48,13 +48,17 @@ import './check-82.mjs'
 import './check-83.mjs'
 import './check-84.mjs'
 import './check-85.mjs'
+import './check-86.mjs'
+import './check-87.mjs'
+import './check-88.mjs'
+import './check-89.mjs'
 import './door-check54.mjs'
 import './check-forward40.mjs'
 import './check-routes.mjs'
 import './check-skin.mjs'
 import './check-09.mjs'
 import './check-11.mjs'
-for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64','BASIN67','ICE68','CONTROLS72','RECEIVER75','VENT76','FIRE76','DRIVE79','STEAM80','FAN80','CABIN82','WIND83','CONTROL84','LOOK85']){
+for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64','BASIN67','ICE68','CONTROLS72','RECEIVER75','VENT76','FIRE76','DRIVE79','STEAM80','FAN80','CABIN82','WIND83','CONTROL84','LOOK85','CABIN86','DRIVE87','FAN88']){
  const [,x,y,,,level]=views[shortcuts.indexOf(id)]
  assert(clear(x,y,level),id)
 }

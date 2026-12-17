@@ -60,6 +60,7 @@ def fit(ctx):
     air(ctx)
     from controller84 import drives
     drives(ctx)
+    from fan88 import service
     for hand in [-1,1]:
         w=Wing(ctx,'m',hand,2.33)
         w.slab(74.1,79.26,2.49,8.51)
@@ -72,8 +73,7 @@ def fit(ctx):
             d.box('iron',0,0,0,1.5,1.27,.2,True)
             d.rod('port',(0,.55,.97),(0,-.51,.97),.71,True,28)
             d.rod('iron',(0,-.51,.97),(0,-.59,.97),.55,True,28)
-            for j in range(-3,4):
-                d.rod('chalk',(j*.13,-.61,.63),(j*.13,-.61,1.31),.014,True)
+            service(ctx,hand*x,t)
             d.box('port',0,0,1.46,.73,.75,.87,True)
             nav['obstacles'].append(['m',t-.67,t+.67,hand*x-.77,hand*x+.77])
     w=Wing(ctx,'Bath',1,2.39)

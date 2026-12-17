@@ -45,10 +45,16 @@ export function progress(rows,atlas,csv,add){
  const ice=['G046','R36-218']
  const approaches=new Map(csv('approaches78').map(r=>[r[1],r]))
  const returns=new Map()
- for(const [room] of csv('returns82'))returns.set(room,(returns.get(room)||0)+1)
+ for(const study of [82,86])for(const [room,kind,x] of csv('returns'+study)){
+   const test=returns.get(room)||{study,total:0,unconfirmed:[]}
+   assert.equal(test.study,study)
+   if(x) test.total++
+   else test.unconfirmed.push(kind==='Press'?'Wardrobe':kind)
+   returns.set(room,test)
+ }
  const equipment=new Map()
- equipment.set('C002',['S83 · windlass drives and provisional reel takeoff'])
- for(const id of ['F039','F040'])equipment.set(id,['S84 · provisional No. 3 controller and shaft'])
+ equipment.set('C002',['S83 · windlass drives and provisional reel takeoff','S87 · comparative engine controls and thrust blocks'])
+ for(const id of ['F039','F040'])equipment.set(id,['S84 · provisional No. 3 controller and shaft','S88 · fan guards, bearings and oil cups'])
  for(const [id,spaces,subject,status] of csv('components'))
    for(const k of spaces.split(' '))equipment.set(k,[...equipment.get(k)||[],id+' '+status])
  for(const id of ice)equipment.set(id,['S68 · twelve-can ice bath and dip tank · comparative fit'])
@@ -59,6 +65,11 @@ export function progress(rows,atlas,csv,add){
  for(const {id,name} of atlas.spaces){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
      equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches','S80 · fitted air drops and steam mains'])
+ }
+ const entrances=new Map()
+ for(const [key,room,level,x,s,u,offset,use] of csv('entrances89')){
+   if(!entrances.has(key))entrances.set(key,[])
+   entrances.get(key).push([room,level,+x,+s,+u,+offset,use])
  }
  const offsets=new Map(csv('offsets81').map(r=>[r[0]+'/'+r[1],r]))
  const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
@@ -80,11 +91,19 @@ export function progress(rows,atlas,csv,add){
    const [,,,finding,k,u,v,gap]=record
    const description=gap?(finding==='Paired stair lanes'?'Both sides at ±0.79 m from centre':
      'Survey crosses the same boundary '+gap+' m away at x '+u+', station '+v+' m'):''
-   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' '),description].filter(Boolean).join(' · '),
-     [next,finding],[s,s,x,x],k||null,null,gap?[+u,+v]:null)
+   const entries=entrances.get(key)
+   const flags=entries?['Tested fitted entrances','Historical location unresolved']:[next,finding]
+   const row=add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' '),description].filter(Boolean).join(' · '),
+     flags,[s,s,x,x],k||null,null,gap?[+u,+v]:null)
+   if(entries){
+     assert(link.kind==='door'&&entries.every(([,level,X,S,,offset])=>X===x&&Math.abs(S-s-offset)<.001),key)
+     row[11]=entries
+     entrances.delete(key)
+   }
  }
  assert.equal(markers.size,0)
  assert.equal(offsets.size,0)
+ assert.equal(entrances.size,0)
  publish('exceptions69',pending)
  const table=[['register','id','deck','name',...keys,'route','unmatched_points','evidence','scope','observations','remaining','next_check','source']]
  const reviews=index('reviews69')
@@ -107,7 +126,7 @@ export function progress(rows,atlas,csv,add){
    const approach=c&&approaches.get(id)
    const components=[...(equipment.get(id)||[])]
    const tested=c&&returns.get(name)
-   if(tested)components.push('S82 · '+tested+' fixture approaches and returns with entrance closed')
+   if(tested)components.push('S'+tested.study+' · '+tested.total+' fixture approaches and returns with entrance closed')
    if(approach){
      assert.equal(approach[0],name)
      components.push('S78 · '+approach[5]+' m from Grand on grid · '+approach[6]+'/5 front centres reached with entrance open')
@@ -120,10 +139,10 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
-     tested?'Confirm individual positions and working clearances':'',
+     tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
    const next=a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)

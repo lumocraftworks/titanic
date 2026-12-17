@@ -71,6 +71,7 @@ export async function inventory(atlas){
    if((group==='Room'||group==='Atlas')&&best>=1000)flags.push('No interior sample')
    if(!point)throw Error('No clear inspection point for '+id)
    rows.push([id,deck,name,group,source,flags,+x.toFixed(3),+s.toFixed(3),point,fixtures])
+   return rows.at(-1)
  }
  for(const {id,deck,name,grade,access,box,kind} of atlas.spaces){
    const flags=[]
