@@ -11,7 +11,7 @@ try{
    assert.deepEqual(errors,[])
    for(const d of await page.locator('option').allTextContents()){
      await page.selectOption('#deck',{label:d})
-     assert.equal(await page.locator('polygon').count(),await page.locator('#list button').count())
+     assert.equal(await page.locator('polygon[data-room]').count(),await page.locator('#list button').count())
    }
    await page.selectOption('#deck','G')
    assert(await page.locator('.fit36').count()>50)
@@ -21,18 +21,20 @@ try{
    await page.fill('#search','R36-001')
    await page.locator('#list button').first().click()
    assert((await page.locator('#item').textContent()).includes('R36-001'))
-   await page.selectOption('#deck','G')
+   await page.selectOption('#deck','Hold')
    await page.click('#gaps')
-   assert(await page.locator('polygon[fill="#cd8059"]').count()>0)
+   assert(await page.locator('polygon[data-room=Hold020][fill="#cd8059"]').count()>0)
    assert(await page.isVisible('#gapkey'))
    await page.click('#gaps')
    assert(!await page.isVisible('#gapkey'))
-   for(const term of ['No walking area','Standing point only','Pool basin','Flight sampled','Separate route sample']){
+   await page.fill('#search','Standing point only')
+   assert.equal(await page.locator('#list button').count(),0)
+   for(const term of ['No walking area','No clear sample','Pool basin','Flight sampled','Separate route sample']){
      await page.fill('#search',term)
      await page.locator('#list button').first().click()
      assert((await page.innerText('#item')).includes(term))
    }
-   for(const [term,view] of [['after compartment','AFTERD'],['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8'],['restaurant kitchen','R11'],['second-class smoking room','P2'],['second-class library','P3'],['second-class dining saloon','P4'],
+   for(const [term,view] of [['shaft tunnel · port','SHAFT122'],['shaft tunnel · starboard','SHAFT'],['electrical generating room','DYNAMO123'],['port private bath 114','BATH125'],['starboard private bath 113','BATH120'],['after compartment','AFTERD'],['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8'],['restaurant kitchen','R11'],['second-class smoking room','P2'],['second-class library','P3'],['second-class dining saloon','P4'],
        ['reading and writing room','A2'],['first-class lounge','A4'],['port after gallery','A6'],
        ['smoking room and hearth','A11'],['smoking room bar','A12'],['smoking room pantry','A13'],['verandah café and palm court · port','A10']]){
      await page.fill('#search',term)
@@ -69,8 +71,11 @@ try{
    await page.locator('#stops button').nth(1).click()
    assert.equal(await page.inputValue('#deck'),'F')
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   await select('G002')
+   await select('Hold020')
    assert.match(await page.innerText('#routeStatus'),/No continuous/)
+   await select('G002')
+   assert.doesNotMatch(await page.innerText('#routeStatus'),/No continuous/)
+   assert((await page.locator('#stops button').allTextContents()).includes('G Deck'))
    await page.click('#setStart')
    await select('Tunnel001')
    assert.deepEqual(await page.locator('#stops button').allTextContents(),['G Deck','Tunnel'])

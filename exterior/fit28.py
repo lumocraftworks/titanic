@@ -126,6 +126,13 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        # Study 125. Retain the longitudinal tubs in the two outer bays.
+        if name in ('Port private bath 114','Starboard private bath 107'):
+            hand=1 if l==0 else -1
+            divider=next(row[4] if hand>0 else row[3] for row in nav['bathReserves125']
+                         if row[3]*hand>0 or row[4]*hand>0)
+            fixed('Bath',divider+hand*.465,(a+b)/2,.73,1.55,hand,0)
+            return
         # Study 120. Keep the tubs against the after wall and the
         # inboard strips unassigned. No basin is proved inside either bath.
         if name in ('Port private bath 120','Starboard private bath 113'):

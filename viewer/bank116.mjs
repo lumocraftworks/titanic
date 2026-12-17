@@ -5,7 +5,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {floor} from './walk.js'
 
-export async function inspectBank(level,ids,regions){
+export async function inspectBank(level,ids,regions,margin=.2){
  const parts=new Map()
  for(const region of ['shell',...regions]){
   const bytes=readFileSync('dist/form/'+region+'.glb')
@@ -31,12 +31,13 @@ export async function inspectBank(level,ids,regions){
  const rows=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n')
  let min=Infinity,missing=0
  for(const i of ids){
-  const id='R36-'+i
+  const id='R36-'+String(i).padStart(3,'0')
   const [,,k,,...values]=rows.find(row=>row.startsWith(id+',')).split(',')
   const [a,b,l,r,s,x,w]=values.map(Number),hand=Math.sign(x)
   assert.equal(k,level)
+  const head=level==='i'?2.19:2.21
   const side=s>a&&s<b,dir=side?0:s===a?1:-1
-  for(const h of [-.085,.01,.5,1,1.5,2.2,2.25])for(let j=0;j<=20;j++){
+  for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
     const z=a-.037+(b-a+.074)*j/20
     const edge=Math.max(-l,r)+.051
     const d=probe(loft,0,z,h+floor(edge,-z,k)-floor(0,-z,k),hand,0,0,15)
@@ -48,15 +49,15 @@ export async function inspectBank(level,ids,regions){
   }
   const wall=['shell.chalk']
   // After bank interiors are already sampled in check-108.
-  if(level==='g')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
+  if(level!=='n')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
     const X=l+(r-l)*(i+.5)/14,S=a+(b-a)*(j+.5)/12
     check(probe(['shell.deck'],X,S,.12,0,0,-1),.12,'floor')
-    check(probe(wall,X,S,2,0,0,1),.21,'ceiling')
+    check(probe(wall,X,S,2,0,0,1),head-2,'ceiling')
   }
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&[183.47,183.55,188.82,188.90].includes(line)
+    const double=!across&&[198.32,198.40,183.47,183.55,188.82,188.90].includes(line)
     const entry=across===side&&sign===(side?-hand:-dir)
     for(let j=0;j<=32;j++){
       const along=across?a+.055+(b-a-.11)*j/32:l+.055+(r-l-.11)*j/32
@@ -65,10 +66,10 @@ export async function inspectBank(level,ids,regions){
       const u=X-.05*dx,v=S-.05*ds
       check(probe(['shell.deck'],u,v,-.15,0,0,1),.065,'soffit')
       check(probe(['shell.deck'],u,v,.1,0,0,-1),.1,'floor')
-      check(probe(wall,u,v,2.1,0,0,1),.11,'overhead')
-      check(probe(wall,u,v,2.30,0,0,-1),.05,'cap')
+      check(probe(wall,u,v,2.1,0,0,1),head-2.1,'overhead')
+      check(probe(wall,u,v,2.30,0,0,-1),2.26-head,'cap')
       if(entry&&Math.abs(along-(across?s:x))<=.43)continue
-      for(const h of [.004,1.48,2.206]){
+      for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){
           const d=-Math.sign(offset)
           // Starboard forward partition shares an existing 80 mm wall.
@@ -90,7 +91,7 @@ export async function inspectBank(level,ids,regions){
   }
  }
  assert.equal(missing,0)
- assert(min>.2)
+ assert(min>margin)
  console.log(ids.length,level,'rooms',rays,'probes, minimum hull margin',min.toFixed(3))
 
 }

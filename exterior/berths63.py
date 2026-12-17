@@ -41,6 +41,18 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             d.rod('buff',(.14,D/2-.01,z+.27),(.9,D/2-.01,z+.27),.01,True,6)
             for x in (.14,.9):
                 d.rod('buff',(x,D/2-.01,z+.18),(x,D/2-.01,z+.27),.01,True,6)
+        if w.k=='i' and name=='After third-class room':
+            # Study 124. Scale the study 104 cap and collars to each short frame.
+            t=Parts(w.batches,'Edge124',zone(s),d.origin,(dx,ds))
+            for z in (.33,1.23):
+                t.box('deck',0,D/2-.024,z+.219,L-.055,.046,.019,True)
+                for i in (-1,1):
+                    for j in (-1,1):
+                        X,Y=i*(L/2-.032),j*(D/2-.032)
+                        t.rod('iron',(X,Y,z+.056),(X,Y,z+.092),.028,True,12)
+                    for h in (z+.051,z+.186):
+                        X=i*(L/2-.080)
+                        t.rod('buff',(X,D/2-.006,h),(X,D/2,h),.013,True)
         if second:
             # Low twin-front storage, within the berth footprint.
             for i in (-1,1):

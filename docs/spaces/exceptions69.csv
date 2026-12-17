@@ -272,8 +272,6 @@ X312,2,Hold,111.8844,-3,chute,Bunker discharge J,Hold015 Hold016,inferred,,Trace
 X313,1,Hold,130,-4,escape,Reciprocating engine gratings,Hold017 Boat065,route described · landings inferred,,Compare escape endpoints with casing section
 X313,2,Boat,128,-6.55,escape,Reciprocating engine gratings,Hold017 Boat065,route described · landings inferred,,Compare escape endpoints with casing section
 X315,1,Hold,166,0,escape,Electric engines to working passage,Hold019 E070,route described · landings inferred,,Compare escape endpoints with casing section
-X317,1,Hold,184,-3,escape,Port shaft tunnel to working passage,Hold020 E070,route described · landings inferred,,Compare escape endpoints with casing section
-X318,1,Hold,184,3,escape,Starboard shaft tunnel to working passage,Hold021 E070,route described · landings inferred,,Compare escape endpoints with casing section
 X321,1,F,87,-3,proposed,Forward dining local ladder,F044 E011,inferred,,Confirm opening on plan
 X322,1,F,99,-3,proposed,After dining local ladder,F047 E011,inferred,,Confirm opening on plan
 X324,1,G,166,0,shaft,Generator access,G051 Hold019,inferred,,Compare shaft landing to section

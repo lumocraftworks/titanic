@@ -569,7 +569,7 @@ Hold016,Hold,Boiler room 1 and stokehold,sampled,ER,-7.9,112.848
 Hold017,Hold,Reciprocating engine room,sampled,ER,-1.365,121.68
 Hold018,Hold,Turbine room and condensers,sampled,ER,1.219,141.261
 Hold019,Hold,Electrical generating room,sampled,ER,2.91,164.15
-Hold020,Hold,Shaft tunnel · port,unconfirmed,,,
+Hold020,Hold,Shaft tunnel · port,sampled,ER,-4.5,178.3
 Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.871
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,
 Orlop001,Orlop,Forepeak stores,unconfirmed,,,

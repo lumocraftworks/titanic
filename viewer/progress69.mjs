@@ -155,6 +155,13 @@ export function progress(rows,atlas,csv,add){
    if(['C273','C308'].includes(id))components.push('S120 · bath from exhibit 14b · tub and door swing inferred · inner strip unresolved')
    if(['C271','C306'].includes(id))components.push('S120 · bath door return tested · historical opening and hinge uncertain')
    if(['C168','C170'].includes(id))components.push('S121 · bedside fittings on after partition · comparative fit clear of glass')
+   if(['Hold020','Hold021'].includes(id))components.push('S122 · centre shaft bearing feeds · '+(id==='Hold020'?'isolated port walk · access unknown':'N and O on starboard'))
+   if(id==='Hold019')components.push('S123 · four direct coupled Allen engines · cylinder order inferred')
+   if(/^R36-(00[5-8]|04[7-9]|050)$/.test(id)){
+     components.push('S124 · paired tiers and berth edges · direction inferred · basin unknown')
+     if(['R36-008','R36-050'].includes(id))components.push('S124 · hull clearance under 17 mm · verify framing')
+   }
+   if(['C269','C304'].includes(id))components.push('S125 · partitioned bath · inner bay access unknown')
    if(id==='C117')components.push('S103 · lamp, basket and steward call · positions inferred')
    if(id==='R36-207')components.push('S104 · washstand mounts and berth collars · construction inferred')
    const tested=c&&returns.get(name)
@@ -187,7 +194,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',

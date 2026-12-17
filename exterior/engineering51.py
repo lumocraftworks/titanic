@@ -137,4 +137,18 @@ def shafts(q,nav,batches):
                     for k in [-1,1]:
                         d.rod('buff',(u+j*.38,y+k*.15,z),(u+j*.38,y+k*.15,z+.14),.036,True,8)
                 d.rod('buff',(u,y,z+.4),(u,y,z+.54),.068,True,12)
+            if not wing and 178<t<201:
+                # Plummer-block cap fixings, split flanges and local feed stubs.
+                cap=Parts(batches,'Bearing122',zone(t),(u,t,q.keel+z))
+                for j in (-1,1):
+                    cap.box('iron',j*.413,0,.05,.154,.47,.028,True)
+                    cap.box('port',j*.413,0,-.078,.154,.47,.028,True)
+                    for k in (-1,1):
+                        for lo,hi,r,n in [(.078,.089,.061,16),(.089,.128,.052,6)]:
+                            cap.rod('buff',(j*.38,k*.15,lo),(j*.38,k*.15,hi),r,True,n)
+                    # Paired water connections end at unions on the casing.
+                    cap.rod('iron',(j*.32,0,.26),(j*.452,0,.26),.036,True,12)
+                    cap.rod('buff',(j*.438,0,.26),(j*.487,0,.26),.05,True,6)
+                for lo,hi,r,n in [(.473,.496,.09,16),(.54,.584,.061,6),(.584,.633,.032,12)]:
+                    cap.rod('buff',(0,0,lo),(0,0,hi),r,True,n)
             d.rod('port',point(t+.71),point(t+.84),radius+.095,True,24)

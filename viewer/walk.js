@@ -388,6 +388,10 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['BUNK119','G Deck · Forward third-class berth',5.32,2.89,Math.PI/2,-.32,'g'],
  ['BATH120','C-113 · Private bath',2.59,96.08,-2.21,-1.03,'C'],
  ['CALL121','C-46 · Bedside and port light',-12.1,58.4,-2.42,-.28,'C'],
+ ['SHAFT122','Port shaft tunnel · Isolated inspection',-1.4,184.65,2.07,-.12,'ER'],
+ ['DYNAMO123','Generating room · Direct coupling',1.16,167.62,1.97,.12,'ER'],
+ ['BUNK124','G Deck · After third-class room',4.24,195.26,Math.PI/2,-.27,'i'],
+ ['BATH125','C-114 · Bath compartment',-2.57,87.30,.99,-.93,'C'],
  ['WELL105','Forward well · Port crew entrance',-6.46,5,.055,-.095,'W'],
  ['SUITE102','C-76 · Wall panels and coffered ceiling',-9.5,100.125,-1.35,.035,'C'],
  ['BERTH103','C-41 · Berth fittings',-.86,20.38,-2.22,-.31,'C'],
@@ -537,6 +541,7 @@ export function zone(x,y,level='W'){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
  }
+ if(level==='ER'&&s>nav.plantGates[8][2]&&x<0)return 'Port shaft tunnel · isolated inspection'
  if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · inspection limit':'Shaft tunnel · N to O'
  if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
@@ -979,6 +984,7 @@ export function guidance(pos){
    if(s<K)return 'Side doors in the transverse passages lead to bunkers · ladders beside the firing floors'
    if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
    if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
+   if(s>nav.plantGates[8][2]&&pos.x<0)return 'Port access unresolved · select Shaft tunnel N to O for the starboard route'
    if(s>nav.plantGates[8][2])return 'Follow the starboard side of the centre shaft · return forward via N'
    return 'Forward through M to turbine room · aft through N to shaft tunnel'
  }

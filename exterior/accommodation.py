@@ -203,6 +203,13 @@ def build(q,nav,floor,wall,box):
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])
             else:edge('x',x,a,b)
+    # Study 125. Separate inner strips in the C-107/114 bath group.
+    # The inner starboard strip carries another bath label, access unknown.
+    nav['bathReserves125']=[]
+    for divider in (-.96,1.12):
+        edge('x',divider,85.82,87.77)
+        nav['bathReserves125'].append(['C',85.82,87.77,min(divider,0),max(divider,0),
+            'Bath' if divider>0 else 'Unknown'])
     # Study 120. The plan shows a narrow division at the centreline
     # side of each bath. No legible door stroke into either strip.
     for hand in (-1,1):edge('x',hand*1.00,95.76,97.36)

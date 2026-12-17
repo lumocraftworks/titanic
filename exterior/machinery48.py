@@ -4,7 +4,7 @@ from fittings import Parts
 from doors29 import record,leaves
 from skin import zone
 from loft import ROWS,Curve
-from ends46 import drive
+from generator123 import engine
 from furnace92 import front
 
 FT=.3048
@@ -140,13 +140,21 @@ def build(q,nav,batches):
     Nlane,Olane=[row[1] for row in nav['plantGates'][-2:]]
     paths.append([[1.25,176.9,'ER'],[Nlane,176.9,'ER'],[Nlane,181,'ER'],
                   [Olane,181,'ER'],[Olane,194.65,'ER'],[1.18,194.65,'ER'],[1.18,197.3,'ER'],[1.18,199.6,'ER']])
+    # Study 122. The port aisle stops at the solid faces of N and O.
+    # Sample both estimated escape sites, without adding a transfer.
+    paths.append([[-4.5,178.3,'ER'],[-3,178.3,'ER'],[-3,184,'ER'],
+                  [-1.4,184,'ER'],[-1.4,193.5,'ER']])
+    paths.append([[Olane,184,'ER'],[3,184,'ER']])
     block(M,201,-.52,.52)
     for hand in (-1,1):
         block(M,185,*sorted([hand*4.93,hand*6.3]))
         panel(END-.07,END,*sorted([hand*6.82,hand*8.8]),0,2.72)
     panel(END-.07,END,-8.8,8.8,2.72,2.98)
     previous=6.82
-    for a,b,r in [(END,181,6.82),(181,184,5.92),(184,187,4.74),(187,190,3.94),
+    # Keep the port and starboard tunnel faces inside the wing bossings.
+    # Their forward closures start at 181 and the inboard toes taper
+    # to 4.495 m at station 184 and 4.270 m at 187.
+    for a,b,r in [(END,180.94,6.82),(180.94,184,4.44),(184,187,4.20),(187,190,3.94),
                   (190,192,3.47),(192,194.75,2.98),(194.75,196,2.78),
                   (196,198,2.11),(198,200.32,1.61)]:
         if r<previous:
@@ -166,8 +174,7 @@ def build(q,nav,batches):
             block(s-2.65,s+2.65,*sorted((hand*1.91,hand*4.75)))
             d=Parts(batches,'Dynamo',zone(s),(x,s,z),(0,hand))
             d.box('iron',0,0,-.05,5.2,2.84,.25,True)
-            drive(Parts(batches,'GeneratingEngine',zone(s),(x,s+1.31,z+.2),(0,hand)),3)
-            d.rod('iron',(-2.49,0,1.36),(2.49,0,1.36),.123,True,16)
+            engine(d)
             for u,r,w in [(-1.33,1.16,1.32),(-2.06,.84,.19),(-.57,1.2,.14),(-.32,.51,.29)]:
                 d.rod('port',((u-w/2)*hand,0,1.36),((u+w/2)*hand,0,1.36),r,True,32)
             for j in range(16):

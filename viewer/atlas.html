@@ -39,6 +39,9 @@ const categories={O:['Open deck','#92c4b9'],R:['Circulation','#a7d4ed'],P:['Publ
 const rooms=new Map(spaces.map(o=>[o.id,o])),gates=new Map(links.map(o=>[o.id,o]))
 const model=l=>l.grade.startsWith('model')&&!l.grade.includes('inferred')
 const walks=[
+ ['Hold',/^Shaft tunnel · port$/,'SHAFT122'],['Hold',/^Shaft tunnel · starboard$/,'SHAFT'],
+ ['Hold',/^Electrical generating room$/,'DYNAMO123'],
+ ['C',/^Port private bath 114$/,'BATH125'],['C',/^Starboard private bath 113$/,'BATH120'],
  ['B',/^Forward assembly space|^Forward first-class rooms/,'BENTRY'],
  ['Lower',/No. 1 cargo/i,'HOLD1'],['Hold',/No. 2 cargo/i,'HOLD2'],['Hold',/No. 3 cargo/i,'HOLD3'],
  ['Orlop',/^Provisions$/i,'HOLD4P'],['Orlop',/Cold stores/i,'HOLD4S'],
@@ -131,7 +134,7 @@ function show(id,gate='',focus=true){
  $('title').textContent=$('deck').selectedOptions[0].text+'  /  '+current.name
  const walk=walks.find(([deck,pattern])=>d===deck&&pattern.test(current.name))
  const badge='<p class="audit'+(gaps(current)?' gap':'')+'"><strong>'+current.audit+'</strong> · '+reasons[current.audit]+'</p>'
- const start=walk?'<p><a href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+walk[2]+'" target="_blank" rel="noopener">Walk from a nearby viewpoint ↗</a></p>':''
+ const start=walk?'<p><a href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+walk[2]+'" target="_blank" rel="noopener">'+(id==='Hold020'?'Inspect the isolated port aisle':'Walk from a nearby viewpoint')+' ↗</a></p>':''
  $('item').innerHTML='<h2>'+id+' · '+current.name+'</h2>'+badge+start+'<p>'+categories[current.kind][0]+' · '+current.grade+'<br><small>Station '+fmt(a)+' to '+fmt(b)+' m aft of forecastle break · transverse bounds '+fmt(l)+' to '+fmt(r)+' m, starboard positive, clipped at hull</small></p>'+
  (overlaps.length?'<p><strong>Hatch clearance</strong> · '+overlaps.map(v=>v.id+' '+v.name).join(', ')+'<br>Keep the outlined area clear pending review of the lower trunk.</p>':'')+
  (current.fits.length?'<details><summary>Estimated room layouts centred here ('+current.fits.length+')</summary>'+current.fits.map(v=>'<p><strong>'+(v.deck==='B'?'<a target="_blank" rel="noopener" href="'+(location.protocol==='file:'?'Exterior.html':'./')+'?start='+v.id+'">'+v.id+' ↗</a>':v.id)+'</strong> · '+v.name+'<br><small>Door at station '+fmt(v.door[0])+' m, x '+fmt(v.door[1])+' m</small></p>').join('')+'</details>':'')+
