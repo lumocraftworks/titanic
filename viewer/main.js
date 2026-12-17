@@ -1,4 +1,4 @@
-import {locationMenu} from './location.js'
+import {locationMenu,locationLink,readLocation} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
@@ -390,6 +390,7 @@ async function init(){
  }
  const lifts=passengerLifts(scene,renderer,pos,()=>{keys.clear();touch.reset()},a=>{yaw=a;pitch=0})
  function jump(i){
+   $('sharedPoint').hidden=true
    lifts.reset()
    stopWalk()
    touch.reset()
@@ -433,9 +434,18 @@ async function init(){
  const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view')?.toLowerCase())
  const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase().replace(/^C[ -]+(?=\d)/,'C'))
  jump(initial?9:Math.max(0,startIndex))
+ let shared=initial&&readLocation(params)
+ for(const event of ['pointerdown','wheel','keydown','resize']){
+   window.addEventListener(event,()=>{shared=null;$('sharedPoint').hidden=true},{passive:true})
+ }
  if(initial){
    inspect(initial)
-   if(params.has('dry')){autoDock=false;dry(true)}
+   if(shared){
+     ;[yaw,pitch,range,focus,elevation,targetX]=shared.pose
+     autoDock=false
+     dry(params.has('dry'))
+   }
+   else if(params.has('dry')){autoDock=false;dry(true)}
  }
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
@@ -555,7 +565,7 @@ async function init(){
    targetX=point.x
    elevation=point.y
    focus=point.z
- },()=>jump(9))
+ },()=>jump(9),point=>locationLink(study,[yaw,pitch,range,focus,elevation,targetX],point,!sea.visible))
  const streamReport=()=>streamReport228(manager,renderer,compact,speeds[pace],pos)
  bindReport228(streamReport)
  if(__LOCAL_NOTES__)comments(()=>{
@@ -769,6 +779,20 @@ async function init(){
    }else if(climb?.section)renderSection(renderer,camera.aspect,climb)
    else lights.render(camera,compact)
    if(__LOCAL_NOTES__)$('comment').disabled=!!climb
+   if(shared&&overview&&ready){
+     const screen=shared.point.clone().project(activeCamera())
+     if(!shared.adjusted&&(Math.abs(screen.x)>.98||Math.abs(screen.y)>.98)){
+       // A narrower screen may crop the shared point. Keep it in view.
+       ;[targetX,elevation,focus]=shared.point.toArray()
+       shared.adjusted=true
+     }else{
+       const mark=$('sharedPoint')
+       mark.style.left=(1+screen.x)*50+'%'
+       mark.style.top=(1-screen.y)*50+'%'
+       mark.hidden=false
+       shared=null
+     }
+   }
    metrics(now)
    requestAnimationFrame(frame)
  }
