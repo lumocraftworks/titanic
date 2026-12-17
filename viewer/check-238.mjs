@@ -80,3 +80,13 @@ try{
  }
 }finally{useDoorCollision(null)}
 console.log(sweeps,'door sweeps,',presses,'wardrobe sweeps and',legs,'alley and bedroom legs passed')
+
+// A door can still function while the review schedule points to the old
+// threshold. Compare every registered position, including the open alleys.
+const links=new Map(atlas.links.map(l=>[l.id,l]))
+const openings=readFileSync('docs/spaces/openings53.csv','utf8').trim().split('\n').slice(1)
+for(const line of openings){
+ const [id,,deck,s,x]=line.split(',',5)
+ assert.deepEqual(links.get(id)?.points[0].slice(0,3),[deck,+s,+x],id)
+}
+console.log(openings.length,'opening positions match the atlas')
