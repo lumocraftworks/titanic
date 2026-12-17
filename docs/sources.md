@@ -381,3 +381,7 @@ The [B Deck window register](spaces/bays194.csv) records [remaining conflicts wi
 ## Studies 206–209
 
 [Exhibit 14b](https://catalog.archives.gov/id/5722336) informs [the B Deck returns](sprint206.md) and the [C-9 and C-10 doors](sprint207.md). Compare [figure 106](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/94b-PlanOfStateroomsOnCDeck-ForwardOfGrandEntrance.jpg). The [refrigeration account](https://www.encyclopedia-titanica.org/refrigerating-installation.html) describes the [cold chamber](sprint208.md) and [Hall machinery](sprint209.md). [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) resolves the order of the two beds.
+
+## Studies 210–213
+
+[Figure 109](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/96b-FirstClassThreeBerthStateroomOnCDeck-500.jpg) informs the [B Deck upper berths](sprint210.md) and [C Deck bed ends](sprint211.md). Compare the [refrigeration description](https://www.encyclopedia-titanica.org/refrigerating-installation.html) with the [evaporator enclosure](sprint212.md). The [feed filter locations](sprint213.md) use [Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) and the works photograph.

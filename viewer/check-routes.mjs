@@ -423,7 +423,7 @@ for(const [key,from] of [
  ['COOLERS',[[-4.08,157.5],[-3.18,157.5]]],
  ['ASH',[[nav.plantGates[0][1],42.4388],[nav.plantGates[0][1],54.13]]],
  ['CIRCULATOR',[[4.08,142.6]]],['AIRPUMP',[[4.08,142.6],[4.08,149.3]]],
- ['FEEDPUMP',[[.45,121],[.45,122.65],[10.5,122.65]]]
+ ['FEEDPUMP',[[.45,121],[.45,122.65],[10.84,122.65]]]
 ]){
  const [,x,y]=views[shortcuts.indexOf(key)]
  roundTrip([...from,[x,-y]].map(([u,s])=>[u,s,'ER']))

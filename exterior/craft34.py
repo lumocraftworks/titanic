@@ -117,10 +117,44 @@ def cushion(d,m,x,y,z,w,b,h):
                 for a in [k*pi/2+n*pi/4 for n in range(3)]]
     d.sweep(m,[row(dz,i) for dz,i in [(0,.38),(.21,.03),(.66,0),(.9,.19),(1,.86)]],True)
 
-def bed_trim(d,L,D,H,end):
+def open_end211(t,u,head):
+    # Shipbuilder fig. 109. C-9 type. Openings are clear between the
+    # balusters, under the crown and around the arched centre panel.
+    def rail(profile,depth):
+        t.sweep('deck',[[(u+dx,v,z) for dx,z in
+            ((-depth,lo),(-depth,hi),(depth,hi),(depth,lo))]
+            for v,lo,hi in profile],True)
+    def spindle(v,base,top):
+        turn(t,'deck',u,v,[(base+(top-base)*f,r) for f,r in
+             ((0,.017),(.13,.011),(.48,.016),(.88,.010),(1,.016))],5)
+    t.box('deck',u,0,.35,.054,.76,.057,True)
+    if not head:
+        rail([(.38*i/6,.602,.627+.033*(1-(i/6)**2)**3)
+              for i in range(-6,7)],.028)
+        for i in range(10):spindle((i-4.5)*.068,.403,.606)
+        return
+    # The top of the solid field meets the five short spindles.
+    def arch(v):return .758-.158*(v/.222)**2
+    rail([(v,.36,arch(v)) for v in (.037*i for i in range(-6,7))],.024)
+    rail([(.282*i/6,.849,.885+.068*(1-(i/6)**2)**2)
+          for i in range(-6,7)],.028)
+    for i in range(-2,3):spindle(i*.074,arch(i*.074)-.011,.854)
+    for side in (-1,1):
+        # A hollow shoulder ties the crown back to the post. Reverse
+        # the negative side so both sweeps advance along local +v.
+        rows=[(.173,.646,.681),(.213,.652,.714),(.234,.672,.741),
+              (.264,.685,.724),(.314,.658,.704),(.38,.653,.706)]
+        rail([(side*v,a,b) for v,a,b in rows[::side]],.024)
+        t.sweep('deck',[[(u+dx,side*v+dv,z) for dx,dv in
+                ((-.022,-.017),(.022,-.017),(.022,.017),(-.022,.017))]
+                for v,z in ((.244,.707),(.219,.743),(.211,.782),
+                            (.222,.817),(.254,.857))],True)
+
+
+def bed_trim(d,L,D,H,end,openwork=False):
     u=end*(L-.04)
-    # Crown the head panel and return its lip to each post.
-    if end>0:
+    if openwork:open_end211(d,u,end>0)
+    elif end>0:
         path=[(u,(D-.06)*i/8,H-.027+.065*(1-(i/8)**2)) for i in range(-8,9)]
         d.sweep('deck',[[(u+dx,v,h) for dx,h in [(-.021,H-.05),(.021,H-.05),(.021,z),(-.021,z)]] for _,v,z in path],True)
         d.pipe('deck',path,.021,True,7)

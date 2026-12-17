@@ -433,7 +433,8 @@ def loose(nav,batches,deck,inventory,level):
                 for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
             for j in [-1,1]:
                 H=.92 if j==1 and bed else .66
-                box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
+                openwork=bed and name in ('C-9','C-10')
+                if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
                     foot=0
@@ -443,9 +444,10 @@ def loose(nav,batches,deck,inventory,level):
                     rod('deck',u,v,foot,H-foot,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
-                    bed_trim(part,L,D,H,j)
-                    box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
-                    box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
+                    bed_trim(part,L,D,H,j,openwork)
+                    if not openwork:
+                        box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
+                        box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
                     for k in [-1,1]:
                         rod('deck',u,k*(D-.04),H-.12,.04,.039)
                     if name.startswith('C-') and 55<=int(name[2:])<=94:

@@ -38,8 +38,8 @@ for(const hand of [-1,1]){
    for(const i of [-1,1])for(const j of [-1,1])
      levels('amidships.Girders193.buff',x+i*.091,s+j*.09,low+.062)
  }
- for(const x of [3.47,4.51])for(const y of [-.225,.29])for(const sign of [-1,1]){
-   const X=x*hand+sign*.319,s=K+.69-y
+ for(const x of [8.88,9.84])for(const y of [-.626,.45])for(const sign of [-1,1]){
+   const X=x*hand+sign*.319,s=K+1.22-y
    levels(floor,X,s,0)
    levels('amidships.FeedFilter.iron',X,s,0)
  }

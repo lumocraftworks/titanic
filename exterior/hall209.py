@@ -63,12 +63,18 @@ def upper(q,batches):
     # Four units and three interchangeable pump bodies in the orlop recess.
     # The roof of the engine flat is at 7.29 m above keel, 100 mm thick.
     base=q.keel+7.39
+    # One continuous insulated recess. The two short forward connections
+    # pass through the panel, not through a solid face.
+    d=Parts(batches,'HallRecess','after',(-11.93,137.58,base))
+    d.box('chalk',0,0,0,2.38,4.21,.105,True)
+    for sign in [-1,1]:
+        d.box('chalk',sign*1.15,0,.105,.08,4.21,1.29,True)
+        pierced(d,'chalk',sign*.53,1.24,sorted([0,sign*1.11]),(.105,1.395),
+                (2.055,2.105),.047,True)
+    d.box('chalk',0,-2.08,.105,2.22,.05,1.29,True)
+    d.box('chalk',0,0,1.395,2.38,4.21,.058,True)
     for s in [136.52,138.64]:
         d=Parts(batches,'HallRecess','after',(-11.93,s,base))
-        d.box('chalk',0,0,0,2.38,2.09,.105,True)
-        for side in [-1,1]:
-            d.box('chalk',side*1.15,0,.105,.08,2.09,1.29,True)
-        d.box('chalk',0,0,1.395,2.38,2.09,.058,True)
         for u in [-.53,.53]:
             d.rod('port',(u,-.78,.685),(u,.86,.685),.418,True,24)
             for y in [-.78,0,.84]:
@@ -112,13 +118,53 @@ def tanks(w):
                 low=w.deck(x+u,s-v,w.k)-z
                 d.box('port',u,v,low-.002,.134,.134,.026,True)
                 d.box('iron',u,v,low+.024,.08,.08,.146-low,True)
-        d.box('port',0,0,.17,.86,1.25,.072,True)
-        d.box('iron',0,0,.242,.84,1.24,.064,True)
         for j in [-1,1]:
             d.box('iron',j*.40,0,.306,.04,1.24,.86,True)
             d.box('iron',0,j*.60,.306,.76,.04,.86,True)
             d.box('port',0,j*.60,1.166,.91,.09,.055,True)
             d.box('port',j*.40,0,1.166,.09,1.11,.055,True)
             u=j*.177
-            d.pipe('iron',[(u,-.31,.00),(u,-.31,.126),(u,-.23,.19),(u,-.23,.403)],.045,True)
-            d.rod('port',(u,-.23,.332),(u,-.23,.369),.076,True,12)
+            # Face the mouths forward for inspection. Retain the tank
+            # envelope and two local branches. Neither is traced below G.
+            for m,W,L,ends in [('port',.43,.625,(.17,.242)),('iron',.42,.62,(.242,.306))]:
+                pierced(d,m,u,.23,sorted([0,j*W]),(-L,L),ends,.045)
+            low=w.deck(x+u,s-.31,w.k)-z
+            d.pipe('iron',[(u,.31,low-.002),(u,.31,.066),(u,.23,.135),(u,.23,.17)],.045,True,12)
+            # Open neck and flanged joint. Terminate the visible bore at
+            # the top of the elbow, below both pierced bottom plates.
+            profile=[(.045,.306),(.045,.332),(.076,.332),(.076,.369),
+                     (.045,.369),(.045,.403),(.034,.403),(.034,.17)]
+            def row(i):
+                a=tau*i/12
+                return [(u+r*cos(a),.23+r*sin(a),h) for r,h in profile]
+            rows=[row(i) for i in range(12)]
+            for A,B in zip(rows,rows[1:]+rows[:1]):
+                d.add('port',A+B,[(i,i+8,i+9,i+1) for i in range(7)],True)
+            for i in range(4):
+                a=tau*i/4
+                U,V=u+.06*cos(a),.23+.06*sin(a)
+                d.rod('iron',(U,V,.369),(U,V,.382),.009,True,6)
+
+def pierced(d,material,x,y,bounds,limits,ends,r,vertical=False):
+    # Cut a circular penetration into one rectangular half-panel. Each
+    # quadrant has two edge midpoints plus a corner on the outer boundary.
+    l,h=bounds
+    a,b=limits
+    edge=[(h,y),(h,b),((x+h)/2,b),(x,b),((l+x)/2,b),(l,b),
+          (l,y),(l,a),((l+x)/2,a),(x,a),((x+h)/2,a),(h,a)]
+    # Use uniform angular spacing to match the pipe meshes, including at
+    # the narrow end of the forward panel.
+    phase=tau/24 if vertical else 0
+    circle=[(x+r*cos(i*tau/12+phase),y+r*sin(i*tau/12+phase)) for i in range(12)]
+    rings=[]
+    for coords,z in [(edge,ends[0]),(edge,ends[1]),(circle,ends[1]),(circle,ends[0])]:
+        rings.extend((u,z,v) if vertical else (u,v,z) for u,v in coords)
+    faces=[]
+    # The pipe itself closes the bore. Avoid coincident lining faces.
+    for i in [0,1,3] if vertical else range(4):
+        for j in range(12):
+            a=i*12
+            b=((i+1)%4)*12
+            k=(j+1)%12
+            faces.append((a+j,a+k,b+k,b+j))
+    d.add(material,rings,[p[::-1] if vertical else p for p in faces],True)

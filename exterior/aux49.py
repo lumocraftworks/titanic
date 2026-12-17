@@ -57,8 +57,9 @@ def build(q,nav,batches):
         for s in HOT:
             direct('Hotwell',hand*pump_x,s,14,24,14)
         from filters160 import filter_set
-        for u in [3.47,4.51]:
-            filter_set(item('FeedFilter',hand*u,K+.69,.94,.94))
+        # Plate VIII places the two pairs against K by the wing pumps.
+        for u in (8.88,9.84):
+            filter_set(item('FeedFilter',hand*u,K+1.22,.94,1.90))
         # The square outlines on plate VIII sit beside the hotwell sets.
         # Allow for the trial inspection lane on the inboard face of each pump.
         for s,name in [(128.045,'ControlTank'),(L+.94,'FeedTank')]:

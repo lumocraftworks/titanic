@@ -6,24 +6,31 @@ def filter_set(d):
     axis=.94
     def axial(m,a,b,r,x=0,z=axis,n=40):
         d.rod(m,(x,a,z),(x,b,z),r,True,n)
-    axial('iron',.42,-.318,.39)
-    axial('port',.428,.377,.424)
-    axial('port',-.297,-.34,.445)
-    axial('buff',-.34,-.367,.446)
-    axial('iron',-.367,-.386,.344)
-    axial('port',-.386,-.398,.312)
+    # Plate VIII gives a rounded forward end and flat removable aft face.
+    # A short dished head and its seam replace the former flat forward cap.
+    axial('iron',.616,-.828,.39)
+    axial('port',.631,.58,.424)
+    rings=[]
+    for y,r in [(.61,.39),(.68,.377),(.766,.342),(.843,.268),(.90,.169),(.926,.066)]:
+        rings.append([(r*cos(i*tau/32),y,axis-r*sin(i*tau/32)) for i in range(32)])
+    d.sweep('iron',rings,True)
+    axial('port',.93,.91,.067,n=16)
+    axial('port',-.807,-.85,.445)
+    axial('buff',-.85,-.877,.446)
+    axial('iron',-.877,-.896,.344)
+    axial('port',-.896,-.908,.312)
     # Circumferential studs on the removable plate.
     for i in range(28):
         a=tau*(i+.5)/28
         x,z=.398*cos(a),axis+.398*sin(a)
-        axial('iron',-.367,-.379,.032,x,z,10)
-        axial('port',-.379,-.407,.025,x,z,6)
-        axial('buff',-.407,-.419,.015,x,z,8)
+        axial('iron',-.877,-.889,.032,x,z,10)
+        axial('port',-.889,-.917,.025,x,z,6)
+        axial('buff',-.917,-.929,.015,x,z,8)
     # Lifting eye, pierced through the plate plane.
-    d.pipe('buff',[(.054*cos(tau*i/24),-.351,axis+.471+.054*sin(tau*i/24))
+    d.pipe('buff',[(.054*cos(tau*i/24),-.861,axis+.471+.054*sin(tau*i/24))
                    for i in range(25)],.021,True,8)
     # Two saddles carry the shell above the inspection floor.
-    for y in [-.225,.29]:
+    for y in [-.626,.45]:
         d.box('iron',0,y,0,.739,.145,.06,True)
         d.box('port',0,y,.06,.556,.093,.611,True)
         for side in [-1,1]:
@@ -31,7 +38,7 @@ def filter_set(d):
             d.rod('buff',(u,y,.06),(u,y,.096),.024,True,6)
             d.girder('iron',(side*.234,y,.075),(side*.338,y,.793),.068,.056,True)
     # The works view shows transverse valve bodies and top handwheels.
-    for y in [-.137,.23]:
+    for y in [-.47,.34]:
         def up(m,z,h,r):
             d.rod(m,(0,y,z),(0,y,h),r,True,18)
         up('port',1.274,1.369,.159)

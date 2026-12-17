@@ -17,7 +17,7 @@ for(const region of ['amidships','after']){
  scene.traverse(o=>{
    if(!o.isMesh)return
    const name=o.userData.name
-   if(!/PlantPlatforms|Wing201|ControlTank|Tank189|Seat189|PlantFrames|MainFeed|Hotwell|PlantMain|Feed177|Pair177|FeedChest64|SteamPair100|Weir185|Branch185|AuxAir|AuxCirculator|AuxCondenser|Neck193|Twin148|Drive152|HallDuplex|HallStandby/.test(name))return
+   if(!/PlantPlatforms|FeedFilter|Wing201|ControlTank|Tank189|Seat189|PlantFrames|MainFeed|Hotwell|PlantMain|Feed177|Pair177|FeedChest64|SteamPair100|Weir185|Branch185|AuxAir|AuxCirculator|AuxCondenser|Neck193|Twin148|Drive152|HallDuplex|HallStandby/.test(name))return
    o.material.side=DoubleSide
    o.geometry.boundsTree=new MeshBVH(o.geometry)
    o.raycast=acceleratedRaycast

@@ -40,23 +40,23 @@ for(const pts of rows){
     const ring=pts.filter(([mat,u,v,h])=>mat===m&&near(y,v)&&near(Math.hypot(u-x,h-z),r))
     assert(ring.length>=n,[m,y,r,x,z,ring.length])
   }
-  for(const y of [.42,-.318])rim('iron',y,.39)
-  rim('buff',-.367,.446)
+  for(const y of [.616,-.828])rim('iron',y,.39)
+  rim('buff',-.877,.446)
   for(let i=0;i<28;i++){
     const a=2*Math.PI*(i+.5)/28
-    rim('port',-.407,.025,.398*Math.cos(a),.94+.398*Math.sin(a),6)
+    rim('port',-.917,.025,.398*Math.cos(a),.94+.398*Math.sin(a),6)
   }
-  for(const y of [-.137,.23]){
+  for(const y of [-.47,.34]){
     const hub=pts.filter(([m,u,v,h])=>m==='port'&&near(h,1.877)&&near(Math.hypot(u,v-y),.043))
     assert(hub.length>=18)
   }
 }
 for(const side of [-1,1]){
-  const p={level:'ER',x:side*3.18,y:-122.68}
+  const p={level:'ER',x:side*8.91,y:-122.68}
   assert(clear(p.x,p.y,p.level))
   for(const d of [1,-1]){
     for(let i=0;i<18;i++)move(p,d*side*.05,0)
-    assert(near(p.x,side*(d===1?4.08:3.18)))
+    assert(near(p.x,side*(d===1?9.81:8.91)))
     assert(near(p.y,-122.68))
   }
 }

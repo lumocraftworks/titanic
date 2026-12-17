@@ -65,7 +65,7 @@ for(const pts of rows){
   assert(pts.filter(([name,,,z])=>name.includes('Pair177.iron')&&z>2.99).length>=18)
   assert(pts.filter(([name,,,z])=>name.includes('Pair177.port')&&near(z,2.78)).length>=32)
 }
-const eye=new Vector3(9.84,q.levels.ER+1.65,121.665)
+const eye=new Vector3(10.66,q.levels.ER+1.65,121.665)
 const target=new Vector3(12.1-.364,q.levels.ER+1.231,121.665-.093)
 const ray=new Raycaster(eye,target.clone().sub(eye).normalize(),0,eye.distanceTo(target)+.025)
 const hit=ray.intersectObjects(scenes,true)[0]
@@ -79,5 +79,5 @@ for(const {x,s} of pairs){
     assert(near(p.y,-s+(d===1?.815:-.815))&&near(p.x,10.64*Math.sign(x)))
   }
 }
-assert(clear(9.84,-121.665,'ER'))
+assert(clear(10.66,-121.665,'ER'))
 console.log('Four paired fronts, 24 catches, 16 central controls, eight steam jackets, four loops, sightline and aisle returns')

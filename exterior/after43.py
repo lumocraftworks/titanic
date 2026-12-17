@@ -51,3 +51,41 @@ def branches(side,nav,box,batches,deck,wall,room,item):
             for j in (-1,1):
                 d.box('deck',j*.81,.09,1.24,.056,.028,.69,True)
                 d.box('buff',j*.81,.11,1.79,.078,.035,.104,True)
+            upper_detail(d)
+
+
+def upper_detail(d):
+    # Study 210. Wall at local y=-.11. Two standards bridge the
+    # space behind the stowed berth. The pivot runs at y=.091.
+    for sign in (-1,1):
+        u=sign*.81
+        d.box('deck',u,-.081,1.16,.082,.066,.86,True)
+        d.box('buff',u,.019,1.192,.062,.158,.055,True)
+        d.rod('buff',(u-.046,.091,1.22),(u+.046,.091,1.22),.032,True,10)
+        d.rod('buff',(sign*.99,.091,1.22),(sign*1.013,.091,1.22),.024,True)
+        d.box('buff',u,.009,1.98,.038,.202,.019,True)
+        d.box('buff',u,.11,1.86,.038,.018,.137,True)
+        d.rod('buff',(u,.12,1.833),(u,.138,1.833),.014,True)
+    # Return the framed underside around the inset field.
+    for z in (1.25,1.873):
+        d.box('deck',0,.081,z,1.89,.026,.036,True)
+    for u in (-.93,0,.93):
+        d.box('deck',u,.081,1.281,.034,.026,.595,True)
+
+    # Figure 109 comparison. Both existing lowers place their
+    # pillow toward +x. Fit a tapered wire holder below the rail.
+    c=.36
+    for j in (-1,1):
+        d.box('deck',c+j*.15,-.097,.924,.055,.031,.184,True)
+    for i in range(3):
+        w=.13+i*.02
+        y=-.043+i*.032
+        z=.94+i*.075
+        d.pipe('buff',[(c-w,-.09,z),(c-w,y-.015,z),(c-w+.015,y,z),
+                       (c+w-.015,y,z),(c+w,y-.015,z),(c+w,-.09,z)],.004,True,6)
+    for z in (.94,1.09):
+        d.rod('buff',(c-.15,-.09,z),(c+.15,-.09,z),.004,True,6)
+    for j in range(-6,7):
+        u=c+j*.019
+        d.pipe('buff',[(u,-.09,1.09),(u,-.09,.94),(u,-.043,.94),
+                       (c+j*.025,.021,1.09)],.0026,True,5)
