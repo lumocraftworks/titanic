@@ -379,6 +379,9 @@ def furnish(nav,batches,deck):
             for z in [.24,1.83]:
                 d.rod('buff',(j*(width/2-.034),0,z),(j*(width/2-.034),0,z+.14),.019,True)
 
+# Study 235. Compare only this forward group to figure 109.
+THREE235=('C-9','C-10','C-11','C-12','C-14','C-15')
+
 def loose(nav,batches,deck,inventory,level):
     from fittings import Parts
     from skin import zone
@@ -425,11 +428,18 @@ def loose(nav,batches,deck,inventory,level):
                     for z in [1.74,1.89]:box('iron',j*(L-.265),-D+.148,z,.021,.008,.021)
                 for z in [1.32,1.81]:box('deck',0,-D+.129,z,length-.25,.03,.035)
                 part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
-                if name in ('C-9','C-10'):
+                if name in THREE235:
                     from cab214 import brackets
                     brackets(part,L,D)
                     from cab231 import lining
                     lining(part)
+                    # Hanging end fittings beneath the folded berth, fig. 109.
+                    # Use the lower edge of the hinge sleeve as the support.
+                    for j in (-1,1):
+                        u=j*(L-.18)
+                        part.rod('buff',(u,-D+.112,1.112),(u,-D+.112,1.247),.005,True,7)
+                        part.rod('buff',(u,-D+.112,1.097),(u,-D+.112,1.128),.012,True,8)
+                        part.rod('iron',(u,-D+.112,1.101),(u,-D+.112,1.109),.013,True,8)
             if bed:
                 cushion(part,'chalk',-.13,0,.495,length-.4,depth-.064,.052)
                 cushion(part,'chalk',L-.28,0,.494,.38,depth-.19,.132)
@@ -438,14 +448,15 @@ def loose(nav,batches,deck,inventory,level):
                 for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
             for j in [-1,1]:
                 H=.92 if j==1 and bed else .66
-                openwork=bed and name in ('C-9','C-10')
+                openwork=bed and name in THREE235
                 if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
                     foot=0
-                    if name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-9','C-10','C-111','C-118','C-113','C-120'):
-                        assert not axis and bed
-                        foot=deck(x+sign*v,s+sign*u,'C')-deck(x,s,'C')-.002
+                    if openwork or name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-111','C-118','C-113','C-120'):
+                        assert bed
+                        dx,ds=(u,-v) if axis else (v,u)
+                        foot=deck(x+sign*dx,s+sign*ds,'C')-deck(x,s,'C')-.002
                     rod('deck',u,v,foot,H-foot,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
@@ -481,7 +492,7 @@ def loose(nav,batches,deck,inventory,level):
             for j in [-1,1]:
                 for k in [-1,1]:
                     foot=0
-                    if name in ('C-7','C-8','C-9','C-10'):
+                    if name in THREE235 or name in ('C-7','C-8'):
                         u,v=sign*j*(L-.06),sign*k*(D-.055)
                         dx,ds=(u,-v) if axis else (v,u)
                         foot=deck(x+dx,s+ds,'C')-deck(x,s,'C')-.002
@@ -500,7 +511,7 @@ def loose(nav,batches,deck,inventory,level):
                     washstand(part,L,D,back)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
-                if name in ('C-9','C-10'):
+                if name in THREE235:
                     from cab231 import chair
                     chair(part)
                 else:
