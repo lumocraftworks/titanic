@@ -126,6 +126,6 @@ def furnishings(q,batches,deck):
                     def arc(i,t):
                         a=i*pi/16
                         return (.24+.04*t)*cos(a),-(.22+.08*t)*sin(a),.431+t*(.181+.301*sin(a))
-                    for t in [.14,.82,1]:
+                    for t in [.14,.46,.63,.82,1]:
                         chair.pipe('deck',[arc(i,t) for i in range(17)],.017,True,6)
                     for i in range(17):chair.rod('deck',arc(i,0),arc(i,1),.009,True,5)

@@ -82,6 +82,14 @@ def furnish(q,batches,deck,routes):
                 for h in [a,b]:d.box(m,X,.053,h,W+.036,.044,.036,True)
             if i:
                 d.box(m,X-w/n/2,.06,.86,.084,.07,H-1.14,True)
+            # Louis XV boiserie. Fit paired scrolls within the upper field.
+            # Keep the reading room and the inlaid smoking room distinct.
+            if not light and fore<s<aft and W>.54:
+                for k in (-1,1):
+                    d.pipe(m,[(X+k*u*W,.046,H-.425-z) for u,z in [
+                        (.5,.31),(.44,.22),(.31,.19),(.21,.12),(.14,.09),
+                        (.08,.115),(.07,.17),(.114,.195),(.153,.157)]],.016,True,6)
+                d.rod(m,(X,.026,H-.544),(X,.072,H-.544),.056,True,10)
     # Gallery linings stop short of the service opening and the two halls.
     for x,a,b,hand in [(3.15,start,bend,1),(-3.15,aft,110,-1),(-3.15,120,hall,-1)]:
         panels(x,(a+b)/2,0,hand,b-a,2.73,True)
@@ -105,6 +113,12 @@ def furnish(q,batches,deck,routes):
         d.box('chalk',1.59*side,0,2.045,.28,.34,.129,True)
     for y in [-.13,.13]:
         d.pipe('chalk',[(1.57*cos(i*pi/28),y,2.125+.69*sin(i*pi/28)) for i in range(29)],.077,True)
+        # A narrow return moulding dies into each impost.
+        d.pipe('chalk',[(1.49*cos(i*pi/28),y,2.125+.604*sin(i*pi/28)) for i in range(29)],.023,True)
+        for k in (-1,1):
+            d.box('chalk',k*1.59,y,.108,.24,.079,.243,True)
+            for u in (-.05,0,.05):
+                d.box('chalk',k*1.59+u,y*1.134,.35,.019,.023,1.698,True)
     # Infill between curved soffit and ceiling above the arch.
     d.sweep('chalk',[[(x,y,h) for y,h in [(-.095,z),(.095,z),(.095,high),(-.095,high)]]
               for i in range(29) for x,z in [(1.57*cos(i*pi/28),2.125+.69*sin(i*pi/28))]],True)
@@ -120,6 +134,14 @@ def furnish(q,batches,deck,routes):
             d.box('deck',side*w*.41,.084,1.43,.084,.11,1.27,True)
         for h,t,b in [(1.22,.36,.13),(1.35,.43,.078),(2.7,.18,.079)]:
             d.box('chalk',0,t/2,h,w+.10,t,b,True)
+        # Graduated fillets under the shelf and at the jamb reveals.
+        for k in (-1,1):
+            for u in (-.064,0,.064):
+                d.box('chalk',k*w*.399+u,.375,.26,.024,.023,.86,True)
+            for z in (.25,1.097):
+                d.box('chalk',k*w*.399,.24,z,.251,.296,.033,True)
+        for z,t in [(1.26,.381),(1.315,.413)]:
+            d.box('chalk',0,t/2,z,w+.086,t,.026,True)
         for j in range(8):
             u=(j-3.5)*.128
             d.rod('iron',(u,.404,.10),(u,.404,.41),.017,True)
@@ -291,6 +313,16 @@ def seating(part,block,p,routes):
             t=i*pi/2
             d.girder('deck',(0,0,.17),(.31*cos(t),.31*sin(t),0),.06,.061,True)
         d.sweep('deck',[[(a*r*cos(i*pi/12),a*.398*sin(i*pi/12),z) for i in range(24)] for z,a in [(.61,.88),(.656,1),(.691,1)]],True)
+        if s>=p['afterHall'][1] and not oval:
+            # Card tables. Keep ring brackets within the original top radius.
+            d=part('Card240',x,s)
+            for radius,z in [(.385,.698),(.137,.014)]:
+                d.pipe('deck',[(radius*cos(i*pi/12),radius*sin(i*pi/12),z) for i in range(25)],.014,True,6)
+            d.rod('deck',(0,0,0),(0,0,.035),.136,True,12)
+            for t in angles:
+                a,b=-.319*sin(t),.319*cos(t)
+                d.pipe('buff',[(a+.049*cos(i*pi/6),-b+.049*sin(i*pi/6),.723) for i in range(13)],.007,True,6)
+                d.rod('buff',(a*1.15,-b*1.15,.685),(a*1.15,-b*1.15,.723),.011,True,6)
         for t in angles:
             chair(x-.84*sin(t),s+.84*cos(t),t,h=h)
     def desk(x,s,t,h=0):
@@ -343,5 +375,7 @@ def seating(part,block,p,routes):
     for s,x in [(84.3,-2.38),(91.60,2.93),(96.69,5.15),(147.21,3.23),(153.18,-3.55)]:
         for X in ([x] if s==84.3 else [-abs(x),abs(x)]):
             d=item('Column',X,s,.297,.297)
+            for z,r in [(.264,.101),(.31,.089),(2.952,.087),(2.99,.096),(3.026,.119)]:
+                d.rod('chalk' if s==84.3 else 'deck',(0,0,z),(0,0,z+.026),r,True,12)
             for z,H,r in [(0,.20,.148),(.20,.264,.119),(.264,3.05,.078),(3.05,3.13,.111),(3.13,3.225,.141),(3.225,3.39,.179)]:
                 d.rod('chalk' if s==84.3 else 'deck',(0,0,z),(0,0,H),r,True,12)
