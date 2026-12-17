@@ -337,3 +337,7 @@ The [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf)
 ## Studies 162–165
 
 The [National Postal Museum](https://postalmuseum.si.edu/exhibition/fire-ice-hindenburg-and-titanic-exhibition-ice-the-titanic-disaster/titanic%E2%80%99s-mail-clerks) and [G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) inform the [sea post office](sprint162.md). The [E plate](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) places the [forward washrooms](sprint163.md). Compare the [heater photograph](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/65a-DirectContactHeater-500.jpg) with the [corrected shell](sprint164.md) and the [refrigerating installation](https://www.encyclopedia-titanica.org/refrigerating-installation.html) with the [No. 5 cargo circuit trial](sprint165.md).
+
+## Studies 166–169
+
+Read the [engine oil tank symbols](sprint166.md) on the [G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf), the [linen rooms](sprint167.md) on the [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and the [centreline strip](sprint169.md) on the [E plate](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf). The [works photograph](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/63-OneSetOfDualTwinAirPumps-500.jpg) and [condenser paper](https://library.imarest.org/record/198/files/185.pdf%3B#page=8) inform the [Weir pump linkage](sprint168.md).

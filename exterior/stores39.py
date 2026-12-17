@@ -3,6 +3,7 @@ from fittings import Parts
 from skin import zone
 
 def shelf(w,a,b,u):
+    w.nav.setdefault('stores166',[]).append([w.k,w.x(u),(a+b)/2,.46,b-a,'Stock rack'])
     # Provisional stock racks. Preserve the full aisle beside the uprights.
     w.nav['obstacles'].append(['i',a,b,*w.bounds(u-.23,u+.23)])
     d=Parts(w.batches,'StoresRack',zone((a+b)/2),(w.x(u),(a+b)/2,w.deck(w.x(u),(a+b)/2,w.k)))
@@ -72,25 +73,22 @@ def engineers(ctx,hand):
     for s in (u,b):w.end(s,11.71,13.44)
     w.side(11.71,u,t-.43)
     w.side(11.71,t+.43,b)
+    oil_path=[(13.01,t),(13.01,135.69),(12.13,135.69),(12.13,b-.49)]
+    shop_path=[(12.13,t),(12.13,b-.49)]
     label=w.room(u,b,11.71,13.44,'Oil and paint stores' if hand<0 else 'Workshop',
-                 start+[(11.09,t),(12.13,t),(12.13,b-.49)])
+                 start+[(11.09,t)]+(oil_path if hand<0 else shop_path))
     w.opening(t,11.71,True,1,label)
     w.side(11.71,seam,seam+.08)
     shelf(w,a+.28,seam-.28,13.13)
     if hand<0:
-        shelf(w,130.0,134.5,13.13)
-        # Paired oil vessels and rear connections, inferred from plan symbols.
-        for s in [127.1,128.55,136.4,137.85]:
-            d=Parts(w.batches,'OilVessel',zone(s),(-12.91,s,w.deck(-12.91,s,w.k)))
-            w.nav['obstacles'].append(['i',s-.41,s+.41,-13.32,-12.5])
-            # Load-bearing foot ring and a backing flange at the partition.
-            d.rod('port',(0,0,-.025),(0,0,.105),.32,n=20)
-            d.rod('iron',(-.45,0,1.75),(-.51,0,1.75),.088,True,12)
-            d.rod('iron',(0,0,.09),(0,0,1.39),.37,n=20)
-            for z in [.09,.39,1.12,1.38]:d.rod('port',(0,0,z),(0,0,z+.045),.39,True,20)
-            d.pipe('iron',[(0,0,1.4),(0,0,1.67),(-.08,0,1.75),(-.47,0,1.75)],.038,True)
+        # The three paired symbols face the passage from the casing side.
+        # Leave a dogleg behind them to reach the brine room end of the bay.
+        shelf(w,136.42,140.22,13.13)
+        from oil166 import tanks
+        tanks(w)
     else:
         for a in (127,131.6,136.2):
+            w.nav['stores166'].append([w.k,12.94,a+1.6,.78,3.2,'Workshop bench'])
             d=Parts(w.batches,'WorkshopBench',zone(a),(12.94,a+1.6,w.deck(12.94,a+1.6,w.k)))
             w.nav['obstacles'].append(['i',a,a+3.2,12.55,13.33])
             from services64 import machine_tools

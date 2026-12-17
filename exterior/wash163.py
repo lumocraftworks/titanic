@@ -25,12 +25,15 @@ def fit(w):
         t.box('chalk',0,0,.775,.68,.537,.045,True)
         shell(t,.044,.94,[(.14,.82),(.202,.902),(.207,.933),(.19,.938),(.164,.892),(.105,.846),(.025,.835)])
         t.rod('buff',(0,.044,.832),(0,.044,.841),.024,True,12)
-        t.pipe('iron',[(0,.044,.78),(0,.044,.56),(0,-.248,.56)],.026,True)
+        # The origin is 312 mm from the wall centre. Meet the 37 mm
+        # half-lining, including the back edges of both mounting plates.
+        back=.312-.037
+        t.pipe('iron',[(0,.044,.78),(0,.044,.56),(0,-back,.56)],.026,True)
         for i in (-1,1):
             u=i*.225
             t.girder('iron',(u,-.236,.46),(u,.175,.756),.03,.03,True)
             t.box('iron',u,-.02,.75,.032,.46,.028,True)
-            t.box('iron',u,-.245,.425,.065,.044,.35,True)
+            t.box('iron',u,-back+.026,.425,.065,.052,.35,True)
             u=i*.123
             t.pipe('buff',[(u,-.171,.82),(u,-.171,1.025),(u,-.067,1.025),(u,-.067,.993)],.013,True)
             t.rod('buff',(u,-.171,1.025),(u,-.171,1.083),.012,True)

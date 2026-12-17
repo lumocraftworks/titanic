@@ -85,19 +85,16 @@ def build(q,nav,batches):
                            (x+hand*1.45,0,2.94),(x+hand*1.45,sign*1.67,2.94)],pipe,True,20)
             for h in [2.04,2.17]:d.rod('port',(x,0,h),(x,0,h+.068),pipe+.067,True,20)
             # Inboard pair of barrels under each condenser shoulder.
-            d=item('DualAir',hand*5.29,centre+sign*1.62,1.12,2.32,bore=36,stroke=21)
+            d=item('DualAir',hand*4.9,centre+sign*1.62,1.12,2.32,bore=36,stroke=21)
             d.box('port',0,0,0,1.12,2.31,.15,True)
             for j in [-1,1]:
                 y=j*.568
                 drum(d,0,y,.15,.91,18*IN+.034)
-                d.rod('buff',(0,y,1.06),(0,y,1.81),.069,True,12)
-                drum(d,0,y,1.81,.72,.247)
-                for u in [-.27,.27]:
-                    d.rod('iron',(u,y,1.04),(u,y,1.84),.034,True)
+            from dual168 import drive as beam_drive
+            beam_drive(d,hand)
             for j in [-1,1]:
                 d.pipe('iron',[(hand*.32,j*.57,.64),(hand*.86,j*.57,.64),
-                               (hand*1.47,j*.57,1.52)],.095,True,12)
-            d.pipe('buff',[(0,-.57,2.37),(0,-.57,2.74),(0,.57,2.74),(0,.57,2.37)],.047,True)
+                               (hand*1.86,j*.57,1.52)],.095,True,12)
         # Bilge and ballast allocations within the two engine compartments.
         direct('BallastBilge',hand*2.02,139.17,12,18,14)
         direct('Bilge',hand*2.02,140.19,10,16,12)

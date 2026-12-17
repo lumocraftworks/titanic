@@ -29,12 +29,16 @@ for(const [,x,s,,,dims] of pumps){
    const t=s+side*.568
    const hardware=points.filter(([,u,v])=>Math.hypot(u-x,v-t)<.35)
    const ring=(part,r,z)=>hardware.some(([n,u,v,h])=>n.includes(part)&&near(h,z)&&near(Math.hypot(u-x,v-t),r))
-   assert(ring('Coupling109.iron',.073,1.76))
+   assert(ring('Coupling109.iron',.073,1.81))
    for(const d of [-1,1]){
-     const face=d<0?1.06:1.81
+     assert(ring('Coupling109.buff',.121,1.435+d*.025))
+     if(side>0&&d>0){
+       assert(!ring('Gland109.port',.164,2.58),'dry rod has no upper steam cylinder')
+       continue
+     }
+     const face=d<0?1.06:2.58
      assert(ring('Gland109.port',.164,face))
      assert(ring('Gland109.iron',.086,face-d*.068))
-     assert(ring('Coupling109.buff',.121,1.435+d*.025))
      const limit=1.435+d*(.036+dims.stroke*.0254/2)
      assert(d*(face-limit)>.068)
      for(let i=0;i<6;i++){
@@ -51,4 +55,4 @@ for(const [,x,s,,,dims] of pumps){
    assert(near(p.y,-s+(d===1?.6:0)))
  }
 }
-console.log('16 glands, 96 fasteners, 8 coupling strokes and four aisle returns passed')
+console.log('12 glands, 72 fasteners, 8 coupling strokes and four aisle returns passed')

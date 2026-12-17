@@ -38,7 +38,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   assert.equal(k,level)
   const cold=(i>=218&&i<=222)||(i>=233&&i<=235)
   const engineer=(i>=227&&i<=231)||(i>=240&&i<=244)
-  const head=i>=209&&i<=214?2.38:[232,245].includes(i)?2.20:engineer?2.15:level==='E'||level==='m'&&i>=166&&i<=171?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
+  const head=i>=253&&i<=257?2.29:level==='i'&&!cold?2.18:i>=209&&i<=214?2.38:[232,245].includes(i)?2.20:engineer?2.15:level==='E'||level==='m'&&i>=166&&i<=171?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
   const side=primary>a&&primary<b,dir=side?0:primary===a?1:-1
   const stations=[primary,...nav.leaves.filter(d=>d.secondary&&d.level===k&&d.s>a&&d.s<b&&Math.abs(d.x-x)<.001).map(d=>d.s)]
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
@@ -64,7 +64,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const pair=((level==='E'&&(hand<0||i>=209&&i<=214))||cold||level==='m')&&!across&&banks.some(row=>
+    const pair=((level==='E'&&(hand<0||i>=209&&i<=214))||level==='i'||level==='m')&&!across&&banks.some(row=>
       Math.abs(+row[sign<0?5:4]-line-sign*.08)<.0001&&+row[6]<r&&+row[7]>l)
     const double=!across&&(engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,24.92,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     // The starboard wall of the G stores alley is still port of centre.

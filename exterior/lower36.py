@@ -32,7 +32,7 @@ class Wing:
         bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
         forward_e=self.k=='E' and self.head==2.38 and -.83<a<9.1
-        graded=bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
+        graded=(self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
             # breaks, so extra longitudinal cuts add only internal faces.
@@ -545,7 +545,11 @@ def stores(ctx):
         w=Wing(ctx,'f',-1,2.29)
         w.slab(a,b,l,r);w.side(l,a,b)
         if b>70:w.end(b,l,r)
-        w.row(a,b,r,13.1,n,name,[((l+r)/2,a+.76)],(l+r)/2)
+        # Study 167. Draw the linen lining inside the forward turn of the hull.
+        w.row(a,b,r,12.82 if n==2 else 13.1,n,name,[((l+r)/2,a+.76)],(l+r)/2)
+        if n==2:
+            from linen167 import fit as fit_linen
+            fit_linen(w)
     # One port opening per D and E division, and the port one of the two
     # F openings. Locations and leaf styles remain provisional.
     for hand in [-1,1]:
@@ -577,12 +581,24 @@ def stern_e(ctx):
         w.area(209,209.44,2.55,3.49)
         w.slab(209.32,212.66,2.32,3.72)
         w.end(212.66,2.32,3.72);w.side(3.72,209.32,212.66)
-        # Lavatory blocks inboard of the return. Keep a centre partition.
-        w.slab(209.32,212.66,.05,2.32)
-        w.side(.05,209.32,212.66)
-        for s in [209.32,212.66]:w.end(s,.05,2.32)
+        # Study 169. Comparative E plate, centreline strip about 70 px.
+        # Retain the explored side bays. No entry into the central volume.
+        w.slab(209.32,212.66,.72,2.32)
+        w.side(.72,209.32,212.66)
+        if hand>0:
+            w.piece(209.32,212.66,-.72,.72,-.085,.085,'deck')
+            w.piece(209.32,212.66,-.72,.72,2.42,.04)
+            w.end(212.66,-.72,.72)
+            # Forward end shares the existing 80 mm landing wall.
+            w.nav["obstacles"].append(["N",209.28,209.36,-2.43,2.43])
+            for s in (210.44,211.98):w.end(s,-.683,.683)
+        w.end(212.66,.72,2.32)
+        # The printed divisions near columns 828 and 754 indicate
+        # seams. Their construction and the use behind them are unknown.
+        for s in (210.44,211.98):
+            w.piece(s-.027,s+.027,.757,.778,.112,2.308,'deck')
         w.side(2.32,209.32,210.54);w.side(2.32,211.4,212.66)
-        name=w.room(209.32,212.66,.05,2.32,'After lavatory',[(3.08,207.7),(3.08,210.97),(1.32,210.97)])
+        name=w.room(209.32,212.66,.72,2.32,'After compartment',[(3.08,207.7),(3.08,210.97),(1.32,210.97)])
         w.opening(210.97,2.32,True,-1,name)
         w.area(204.63,205.57,3.36,3.98)
         w.slab(203.82,208.82,3.72,4.82)
