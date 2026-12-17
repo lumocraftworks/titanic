@@ -118,6 +118,3 @@ def fit(q,nav,batches,deck):
                 for i in range(3):
                     x=side*(.738+i*.027)
                     d.rod('buff',(x,.102,.16),(x,.102,2.17),.009,True,5)
-                for k in range(5):
-                    x=(k-2)*.264
-                    d.rod('buff',(x-side*.132,.056,.12),(x+side*.132,.056,.99),.009,True,5)

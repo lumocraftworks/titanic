@@ -74,15 +74,12 @@ def hall(q,batches,deck):
             for j in [-1,0,1]:
                 x=j*1.84
                 d=Parts(batches,'Detail.Lift.'+level,'bridge',(x,q.liftFront-.058,deck(x,q.liftFront,level)))
-                for k in range(10):
-                    u=(k-5)*.134
-                    for sign in [-1,1]:
-                        d.rod('buff',(u,.006,1.02),(u+sign*.094,.006,1.41),.008,True,6)
-                        d.rod('buff',(u,.006,.99),(u+sign*.094,.006,.6),.008,True,6)
+                from grand215 import grille
+                grille(d)
                 for u in [-.69,.69]:
                     d.rod('deck',(u,.044,.12),(u,.044,2.13),.029,True)
                 for z in [.58,1.43,1.99]:
-                    d.box('deck',0,.027,z,1.45,.035,.036,True)
+                    d.box('deck',0,.012,z,1.45,.035,.036,True)
                 gate_trim(d,j==0)
         if level not in 'TAB':continue
         width={'T':7.65,'A':8.6,'B':8.06}[level]

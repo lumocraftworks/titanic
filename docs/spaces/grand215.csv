@@ -1,0 +1,10 @@
+id,deck,focus,flights,lift_fronts,basis,model_choice,remaining
+Boat034,Boat,Stair head,X062 X063,0,SB73,Dome ribs and curved guard,Check dome spring and side entrances
+A033,A,Clock approach,X059 X060 X061,3,SB73 SB74,Divided stair and carved figures,Resolve well width and sculptural relief
+B011,B,Boarding return,X056 X057 X058,3,SB74 NARA14b,Two approaches each side,Check side openings and door handing
+C017,C,Cabin crossing,X053 X054 X055,3,SB74 NARA14b,Hall extent against cabins,Check adjacent office and alley limits
+D013,D,Reception landing,X050 X051 X052,3,SB74 S25,Divided approach and furniture,Resolve reception seating and paths
+E054,E,Lift landing,X049 X050 X051,3,SB74 INQ,Forward half of one hall,Check class division and lateral restrictions
+E055,E,Bath stair head,X049 X101,0,INQ S141,After half of same hall,Check duplicate side approaches
+F032,F,Bath flight,X101,0,SB87-89 S33,Single transverse run,Check tread count and landing geometry
+F033,F,Bath lobby,X101,0,SB87-89 S33,Return to bathing suite,Check admission doors and furniture

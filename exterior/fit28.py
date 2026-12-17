@@ -425,6 +425,9 @@ def loose(nav,batches,deck,inventory,level):
                     for z in [1.74,1.89]:box('iron',j*(L-.265),-D+.148,z,.021,.008,.021)
                 for z in [1.32,1.81]:box('deck',0,-D+.129,z,length-.25,.03,.035)
                 part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
+                if name in ('C-9','C-10'):
+                    from cab214 import brackets
+                    brackets(part,L,D)
             if bed:
                 cushion(part,'chalk',-.13,0,.495,length-.4,depth-.064,.052)
                 cushion(part,'chalk',L-.28,0,.494,.38,depth-.19,.132)
@@ -487,7 +490,12 @@ def loose(nav,batches,deck,inventory,level):
             if numbered:
                 # Do not put a cupboard across outboard windows or B15/16's existing mirrors.
                 back=abs(x)<11.5 and name not in ('B-15','B-16')
-                washstand(part,L,D,back)
+                if name in ('C-9','C-10'):
+                    from cab214 import glass
+                    washstand(part,L,D,False)
+                    glass(part,L,D)
+                else:
+                    washstand(part,L,D,back)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
                 for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)

@@ -9,7 +9,8 @@ def engine(d):
         d.box(m,0,(h-.50)/2,z,2*w,h+.50,t,True)
         for j in [-1,1]:
             d.box(m,j*(w+.22)/2,-(h+.50)/2,z,w-.22,h-.50,t,True)
-    d.rod('port',(-1,-1.35,1.19),(1,-1.35,1.19),.084,True,16)
+    from plant217 import drive
+    drive(d)
     for j in (-1,1):
         x=j*.56
         def barrel(y,Y,r,m):
