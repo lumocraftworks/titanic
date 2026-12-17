@@ -18,7 +18,7 @@ for(const o of shell){
  o.geometry.boundsTree=new MeshBVH(o.geometry)
  o.raycast=acceleratedRaycast
 }
-export function inspect(rows){
+export function inspect(rows,passageLights=[]){
 let trials=0,count=0,lights=0,fixtures=0
 function probe(objects,x,s,h,dx,ds,dy,limit){
  count++
@@ -26,6 +26,24 @@ function probe(objects,x,s,h,dx,ds,dy,limit){
  ray.firstHitOnly=true
  return ray.intersectObjects(objects,false)
 }
+function verifyLight(o,name,side){
+   lights++
+   assert.equal(o.hand,side==='port'?-1:1)
+   for(const dir of [-1,1])for(let i=0;i<24;i++){
+     const angle=i*Math.PI/12
+     for(const radius of [.78,1.16]){
+       const span=Math.min(o.height/2,o.width/(2*Math.abs(Math.cos(angle))))
+       const u=o.s+Math.cos(angle)*span*radius,H=o.z+Math.sin(angle)*span*radius
+       const hits=probe(shell,o.hand*(dir===1?12.46:14),u,H,o.hand*dir,0,0,1.54)
+       assert(hits.length,[name,u,H])
+       if(radius<1)assert(hits.every(({object:m})=>m.userData.name==='shell.CabinReveal.pane'&&m.material.transparent),[name,u,H,hits.map(o=>o.object.userData.name)])
+       else assert(hits.some(({object:m})=>!m.material.transparent),[name,u,H])
+     }
+   }
+ }
+// Continue testing the same shell lights if a corrected room boundary
+// puts one in the passage rather than in a numbered cabin.
+for(const o of passageLights)verifyLight(o,o.room,o.room.startsWith('Port')?'port':'starboard')
 const rooms=rows||readFileSync('docs/spaces/cabins28.csv','utf8').split('\n').slice(7,19)
 if(!rows)assert.deepEqual(rooms.map(line=>line.split(',')[0]),[7,8,9,10,11,12,14,15,16,17,18,19].map(n=>'C-'+n))
 const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
@@ -98,21 +116,7 @@ for(const row of rooms){
    if(lateral)near(x-direction*.18,s+dx,h,direction,0,0,h===2?null:.1395,.003)
    else near(x+dx,s-direction*.18,h,0,direction,0,h===2?null:.1395,.003)
  }
- for(const o of windows){
-   lights++
-   assert.equal(o.hand,side==='port'?-1:1)
-   for(const dir of [-1,1])for(let i=0;i<24;i++){
-     const angle=i*Math.PI/12
-     for(const radius of [.78,1.16]){
-       const span=Math.min(o.height/2,o.width/(2*Math.abs(Math.cos(angle))))
-       const u=o.s+Math.cos(angle)*span*radius,H=o.z+Math.sin(angle)*span*radius
-       const hits=probe(shell,o.hand*(dir===1?12.46:14),u,H,o.hand*dir,0,0,1.54)
-       assert(hits.length,[name,u,H])
-       if(radius<1)assert(hits.every(({object:m})=>m.userData.name==='shell.CabinReveal.pane'&&m.material.transparent),[name,u,H,hits.map(o=>o.object.userData.name)])
-       else assert(hits.some(({object:m})=>!m.material.transparent),[name,u,H])
-     }
-   }
- }
+ for(const o of windows)verifyLight(o,name,side)
  const fit=nav.fit28.filter(o=>o[0]===name)
  assert(fit.length)
  fixtures+=fit.length

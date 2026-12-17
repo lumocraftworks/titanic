@@ -97,11 +97,42 @@ def study(nav):
         if name.endswith('light locker'):
             fixed('Shelf',r-.21 if l>0 else l+.21,(a+b)/2,.22,.8,-1 if l>0 else 1,0)
             return
+        # Study 253. Preserve the bed types but turn the furniture
+        # around the relocated crossings. No fixture schedule survives here.
+        hand=1 if l>0 else -1
+        if name in ('C-20','C-21'):
+            fixed('Bed',hand*10.465,a+.52,1.97,.84,-1,1)
+            fixed('Bed',hand*12.13,b-1.085,.84,1.97,-hand,0)
+            fixed('Basin',hand*9.72,(a+b)/2,.48,.73,hand,0)
+            fixed('Press',hand*11.15,b-.355,.79,.51,1,1)
+            fixed('Seat',hand*11.31,a+1.31,.49,.49,-1,1)
+            return
+        if name in ('C-22','C-23','C-24','C-25'):
+            u,v=sorted((abs(l),abs(r)))
+            fixed('Bed',hand*(u+.52),a+1.085,.84,1.97,hand,0)
+            fixed('Bed',hand*(v-.52),a+1.085,.84,1.97,-hand,0)
+            outer=name in ('C-24','C-25')
+            fixed('Basin',hand*(11.31 if outer else u+.485),b-.34,.73,.48,1,1)
+            fixed('Press',hand*(u+.495 if outer else v-.495),b-.355,.79,.51,1,1)
+            fixed('Seat',hand*12.65 if outer else (l+r)/2,b-.345,.49,.49,1,1)
+            return
+        if name in ('C-26','C-27'):
+            fixed('Bed',hand*9.90,(a+b)/2,.84,1.97,hand,0)
+            fixed('Bed',hand*12.72,(a+b)/2,.84,1.97,-hand,0)
+            fixed('Basin',hand*11.79,a+.34,.73,.48,-1,1)
+            fixed('Press',hand*10.79,a+.355,.79,.51,-1,1)
+            fixed('Seat',hand*11.975,b-.345,.49,.49,1,1)
+            return
+        if name in ('C-28','C-29'):
+            fixed('Bed',hand*6.97,(a+b)/2,.84,1.97,hand,0)
+            fixed('Bed',hand*8.86,(a+b)/2,.84,1.97,-hand,0)
+            fixed('Basin',hand*7.915,b-.34,.73,.48,1,1)
+            return
         if name in ('C-30','C-31','C-32','C-33'):
             # Paired fore-and-aft beds on either hand of the branch door.
             for j in [1,-1]:
                 fixed('Bed',(9.855 if j==1 else 12.765)*(1 if l>0 else -1),(a+b)/2,.75,1.97,j*(1 if l>0 else -1),0)
-            fixed('Basin',(l+r)/2,b-.315 if name in ('C-32','C-33') else a+.315,.62,.43,1 if name in ('C-32','C-33') else -1,1)
+            fixed('Basin',(l+r)/2,b-.315,.62,.43,1,1)
             return
         if name in ('C-35','C-37','C-39'):
             # The upper folds against the transverse partition, clear of the lights.
@@ -304,12 +335,6 @@ def study(nav):
                 fixed('Press',-11.19,b-.355,.79,.51,1,1)
                 fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
                 return
-            if n in (14,15,20,21):
-                hand=1 if l>0 else -1
-                fixed('Basin',hand*9.72,(a+b)/2,.48,.73,hand,0)
-                fixed('Press',hand*11.15,a+.355,.79,.51,-1,1)
-                fixed('Seat',hand*11.31,b-1.31,.49,.49,1,1)
-                return
             # Study 106. Face the aisle at the foot of the inboard bed.
             hand=1 if l>0 else -1
             if n==142:
@@ -352,7 +377,7 @@ def study(nav):
                 fixed('Seat',11.88,b-1.29,.49,.49,1,1)
                 return
             if 55<n<95 and n!=62:place('Sofa',1.78,.66)
-            if n<=6 or 24<=n<=27:fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
+            if n<=6:fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
             elif n not in (55,62):place('Seat',.49,.49)
         elif 'WC' in name or 'lavatory' in name:
             place('WC',.57,.76)

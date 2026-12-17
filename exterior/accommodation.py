@@ -37,41 +37,43 @@ def layout(p):
         # The berth beside C-17 has an ambiguous numeral on the court scan.
         groups=([10,12,14],[16,18,20],[22,24,26],[28,30,32],[34,36,38]) if k<0 else (
             [9,11,15],[17,19,21],[23,25,27],[29,31,33],[35,37,39])
-        bounds=[19.53,26.96,34.25,41.80,48,54.2]
         for i,(inner,n,m) in enumerate(groups):
-            a,b=bounds[i:i+2]
             # 238. The first branch lies AFTER the baths and C-14/15.
             # Preserve the row and portal order for the public space IDs.
             if i==0:
-                side(k,a,23.48,6.45,9.38,inner,('f',7.915))
+                side(k,19.53,23.48,6.45,9.38,inner,('f',7.915))
                 side(k,23.48,26.73,6.45,9.38,'bath and WC '+str(m),('a',7.915))
-                side(k,a,23.48,9.38,12.65,n,('f',11.015))
+                side(k,19.53,23.48,9.38,12.65,n,('f',11.015))
                 side(k,23.48,26.73,9.38,12.65,m,('a',11.015))
                 side(k,26.73,27.66,6.45,12.65,'branch '+str(n),('i',27.195),'R')
                 continue
-            if i==1:
-                side(k,27.66,30.46,6.45,9.38,inner,('f',7.915))
-                side(k,31.37,b,6.45,9.38,'bath and WC '+str(m),('f',7.915))
-                side(k,27.66,30.46,9.38,12.65,n,('f',11.015))
-                side(k,31.37,b,9.38,12.65,m,('f',10.13))
-                side(k,30.46,31.37,6.45,12.65,'branch '+str(n),('i',30.915),'R')
+            # 253. Read the facing door groups across each transverse
+            # passage. Retain insertion order for atlas and door identities.
+            if i in (1,2):
+                start,split,end,alley,top,x=(
+                    (27.66,30.46,34.00,35.00,12.65,10.13) if i==1 else
+                    (35.00,38.19,40.38,41.42,13.24,11.05))
+                side(k,start,split,6.45,9.38,inner,('f',7.915))
+                side(k,split,end,6.45,9.38,'bath and WC '+str(m),('a',7.915))
+                side(k,start,split,9.38,top,n,('f',11.015 if i==1 else 11.31))
+                side(k,split,end,9.38,top,m,('a',x))
+                side(k,end,alley,6.45,top,'branch '+str(n),('i',(end+alley)/2),'R')
                 continue
-            # The last group flanks the Grand rather than the forward alley.
-            if i==4 and k>0:continue
-            edge=6.45 if i<4 else 9.38
-            top=12.65 if i<2 else 13.24
-            mid=[23.48,30.85,38.15,44.60,50.97][i]
-            low=mid-.52
-            high=mid+.52
-            cut=9.38 if i<4 else 11.33
-            # Study 207. The first pair opens to the forward crossing.
-            side(k,47.35 if i==4 else a,low,edge,cut,inner,('f' if i==0 else 'a',(edge+cut)/2))
-            # Last bath is narrower than the cabin forward of it.
-            aftCut=10.98 if i==4 else cut
-            side(k,high,b,edge,aftCut,'bath and WC '+str(m),('f',(edge+aftCut)/2))
-            side(k,47.35 if i==4 else a,low,cut,top,n,('a',11.31 if i==3 else cut+.75))
-            side(k,high,47.35 if i==3 else b,aftCut,top,m,('f',11.31 if i==3 else 12.11 if i==4 else cut+.75))
-            side(k,low,high,edge,12.02 if i==3 else top,'branch '+str(n),('i',mid),'R')
+            # Retain the provisional approach to C-32/33 pending the
+            # registration of the Grand boundary and C-34 through C-39.
+            if i==3:
+                side(k,41.42,44.08,6.45,9.38,inner,('f',7.915))
+                side(k,45.12,48,6.45,9.38,'bath and WC '+str(m),('f',7.915))
+                side(k,41.42,44.08,9.38,13.24,n,('f',11.31))
+                side(k,45.12,47.35,9.38,13.24,m,('f',11.31))
+                side(k,44.08,45.12,6.45,12.02,'branch '+str(n),('i',44.6),'R')
+                continue
+            if k>0:continue
+            side(k,47.35,50.45,9.38,11.33,inner,('a',10.355))
+            side(k,51.49,54.2,9.38,10.98,'bath and WC '+str(m),('f',10.18))
+            side(k,47.35,50.45,11.33,13.24,n,('a',12.08))
+            side(k,51.49,54.2,10.98,13.24,m,('f',12.11))
+            side(k,50.45,51.49,9.38,13.24,'branch '+str(n),('i',50.97),'R')
         side(k,19.53,22.2,0,2.00,41 if k<0 else 'store',('f',.62))
         side(k,19.53,22.2,2.00,5.15,48 if k<0 else 43,('f',3.5))
         side(k,22.2,23.3,0,5.15,'wash passage',('o',22.75),'R')
@@ -224,6 +226,9 @@ def build(q,nav,floor,wall,box):
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])
             else:edge('x',x,a,b)
+    # Close the shallow blind return behind the ends of the new
+    # 34.50 branches where the lining steps outboard at station 34.25.
+    for hand in (-1,1):edge('x',hand*12.65,34.25,35.00)
     # Study 125. Separate inner strips in the C-107/114 bath group.
     # The inner starboard strip carries another bath label, access unknown.
     nav['bathReserves125']=[]

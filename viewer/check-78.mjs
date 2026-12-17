@@ -5,8 +5,10 @@ import {nav} from './walk.js'
 const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1)
 const next=rows.slice(18,31)
 assert.deepEqual(next.map(r=>r.split(',')[0]),Array.from({length:13},(_,i)=>'C-'+(20+i)))
-const result=inspect(next)
-assert.deepEqual(result,{lights:15,fixtures:55,count:15729})
+const passages=nav.cabinLights.filter(o=>['Port branch 24','Starboard branch 25'].includes(o.room))
+assert.equal(passages.length,2)
+const result=inspect(next,passages)
+assert.deepEqual(result,{lights:15,fixtures:55,count:15749})
 
 import {doorSystem} from './doors.js'
 import {clear,useDoorCollision} from './walk.js'

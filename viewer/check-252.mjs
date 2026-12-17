@@ -29,7 +29,7 @@ for(let n=28;n<=33;n++){
    for(const w of [.49,.51])assert(gap-w<.60)
  }
  const [,X,S]=nav.cabinStarts.find(r=>r[0]===room)
- for(let i=0;i<=20;i++)assert(clear(X,-S+i*.03*(n<32?1:-1),'C'),[room,i])
+ for(let i=0;i<=20;i++)assert(clear(X,-S+i*.03*Math.sign(S-basin[3]),'C'),[room,i])
  for(const row of fit){
    const [,,x,s,w,h,d,axis]=row
    const L=(axis?w:h)/2,D=(axis?h:w)/2

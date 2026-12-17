@@ -15,7 +15,17 @@ export function cDeckPaths(nav,q){
    add([lane,station-1],[lane,station],[8.81,station])
   add([5.8,22.75],[1.4,22.75])
   const branches=nav.roomDoors.filter(([,s,x,,label])=>x*hand===6.45&&s<48&&label.includes(' branch '))
-  for(const [,t] of branches)add([5.8,t],[t===44.6?11.54:t<30?11.015:10.13,t])
+  // Use the room edges, since the crossings vary in width. Include
+  // the outermost jamb and locker approach in the passage path.
+  const branchAt=new Map()
+  for(const [,t,,,label] of branches){
+    const [,a,b]=nav.accommodation.find(r=>r[0]===label)
+    branchAt.set(a,t)
+    branchAt.set(b,t)
+    const xs=nav.roomDoors.filter(([,s,x,,,axis])=>axis==='s'&&(s===a||s===b)&&x*hand>6.45)
+      .map(([,s,x])=>x*hand)
+    add([5.8,t],[Math.max(...xs,label.endsWith('30')||label.endsWith('31')?11.54:0),t])
+  }
   if(hand<0)add([5.8,50.97],[12.11,50.97])
   else add([9,53.39],[9,48.515])
   if(hand<0){
@@ -57,7 +67,7 @@ export function cDeckPaths(nav,q){
     else if(name.endsWith('light locker'))add([11.31,s],[x,s])
    }else if(t===18.45||t===19.53)add([x,18.99],[x,s])
    else if(t===23.3)add([x,22.75],[x,s])
-   else if(t>=26&&t<32)add([x,branches.find(([,at])=>Math.abs(at-t)<.55)[1]],[x,s])
+   else if(branchAt.has(t))add([x,branchAt.get(t)],[x,s])
    else if(t<=51.5)add([x,t+(s<t?.52:-.52)],[x,s])
    else if(t===56.66||t===57.73)add([x,57.1],[x,s])
    else if(t===151.02)add([1.5,aft],[1.5,151.47],[x,151.47],[x,s])
