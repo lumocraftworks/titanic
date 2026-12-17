@@ -29,7 +29,7 @@ export function dashboard(rows,visit){
    }
    groups.append(button)
  }
- function show([id,d,name,type,source,flags,x,s,point,fixtures,review,entries,branches]){
+ function show([id,d,name,type,source,flags,x,s,point,fixtures,review,entries,branches,local]){
    const item=document.createElement('details'),summary=document.createElement('summary')
    const where=document.createElement('span')
    where.textContent=d+' · '+id
@@ -107,6 +107,18 @@ export function dashboard(rows,visit){
        jump.onclick=()=>{modal.close();visit(x,branch,'l',s<branch?0:Math.PI)}
        item.append(jump)
      }
+   }
+   if(local){
+     const [,level,X,S,A,B,u,v,length,,heading,steps]=local
+     add('Study 97','Local walk from the approach shown below. The positions are fitted. Historical access remains under review.')
+     add('Directions',steps)
+     const start=document.createElement('button')
+     start.textContent='Start walk · '+Number(length).toFixed(1)+' m →'
+     start.onclick=()=>{modal.close();visit(+X,+S,level,+heading)}
+     const jump=document.createElement('button')
+     jump.textContent='Face room door →'
+     jump.onclick=()=>{modal.close();visit(+A,+B,level,Math.atan2(u-A,B-v))}
+     item.append(start,jump)
    }
    results.append(item)
  }
