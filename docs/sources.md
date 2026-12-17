@@ -277,3 +277,7 @@ use [exhibit 14b](https://catalog.archives.gov/id/5722336) and [the 1911 accommo
 
 [Olympic C-76 by Robert Welch](https://commons.wikimedia.org/wiki/File:Olympic_C-76.jpg) informs [the suite joinery](sprint102.md). Compare [the compact cabin](sprint103.md) and [four-berth G Deck study](sprint104.md) with the [1911 accommodation account](https://www.encyclopedia-titanica.org/passenger-accommodation.html).
 The [forward well walk](sprint105.md) preserves bulkhead B according to the [British inquiry tables](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php).
+
+## Studies 106–109
+
+[The C Deck enclosure survey](sprint106.md) follows [exhibit 14b](https://catalog.archives.gov/id/5722336) and the [comparative galley and spiral registration](sprint24.md). [C-80](sprint107.md) uses [figure 103](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/93a-SpecialStateroomC-80-500.jpg). Compare [two G Deck cabins](sprint108.md) against [the class brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Dual pump fittings](sprint109.md) follow the [1911 machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).

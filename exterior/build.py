@@ -400,8 +400,8 @@ import entrances54
 entrances54.fit(batches,deck_z)
 import public55
 public55.fit(q,routes,batches,deck_z)
-import suite102, standard103, third104
-for study in (suite102,standard103,third104):study.build(q,routes,batches,deck_z)
+import suite102, standard103, third104, suite107, plant109
+for study in (suite102,standard103,third104,suite107,plant109):study.build(q,routes,batches,deck_z)
 # Retain the published assembly numbers when adding machinery doors.
 routes['leaves']=sorted(doors29.leaves,key=lambda d:2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

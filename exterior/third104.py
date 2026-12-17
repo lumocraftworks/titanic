@@ -1,17 +1,21 @@
-"""R36-207, starboard after G Deck. See study 104 for comparative limits."""
+"""R36-197 and R36-207, paired after G Deck. See study 104 for comparative limits."""
 from fittings import Parts
 from skin import zone
 
 def build(q,nav,batches,deck):
+    for side in (-1,1):
+        fit(nav,batches,deck,side)
+
+def fit(nav,batches,deck,side):
     k,a,b,l,r,name=next(row for row in nav['lowerRooms']
-        if row[0]=='n' and row[1]<190.1525<row[2] and row[3]<5<row[4])
+        if row[0]=='n' and row[1]<190.1525<row[2] and row[3]<5*side<row[4])
     def inside(row):
         return row[0]==k and l<row[1]<r and a<row[2]<b
     (_,x,s),=filter(inside,nav['thirdWash59'])
-    # Local X forward, Y inboard. Land the backboard on the existing wall
+    # Local X along ship, Y inboard. Land the backboard on the existing wall
     # face. The earlier stand has disconnected mirror, hooks and floor vent.
-    t=Parts(batches,'WashMount104',zone(s),(x,s,deck(x,s,k)),(0,-1))
-    back=r-.037-x
+    t=Parts(batches,'WashMount104',zone(s),(x,s,deck(x,s,k)),(0,-side))
+    back=side*((r if side>0 else l)-x)-.037
     assert .10<back<.12
     t.box('deck',0,-back/2-.010,.145,.496,back-.018,1.408,True)
     t.box('deck',0,-back/2-.008,1.501,.294,back-.014,.421,True)

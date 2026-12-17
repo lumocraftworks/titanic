@@ -112,8 +112,8 @@ export const views=[
  ['Second-class pantry',-1.8,-148.12,aft,-.13,'d'],
  ['First-class pantry · starboard',4.48,-108.6,aft,-.14,'d'],
  ['Starboard scullery',9.18,-130.55,aft-.58,-.37,'d'],
- ['Restaurant spiral · lower entrance',-2.93,-137,aft,-.17,'d'],
- ['Restaurant spiral · upper landing',-2.93,-141.55,0,-.5,'B'],
+ ['Restaurant spiral · lower entrance',nav.spiral.x-nav.spiral.path,-137,aft,-.17,'d'],
+ ['Restaurant spiral · upper landing',nav.spiral.x-nav.spiral.path,-141.55,0,-.5,'B'],
  ['Reception · Steinway grand',1.31,-58.48,aft-.76,-.26,'d'],
  ['Reception · settees and saloon doors',5,-69.9,aft,-.16,'d'],
  ['First class · starboard gangway',10.32,-53.32,1.57,-.14,'d'],
@@ -372,6 +372,10 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
 views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
 shortcuts.push('BERTH59')
 for(const [id,name,x,s,yaw,pitch,k] of [
+ ['CABIN106','C-117 · Washstand approach',4.6,105,-2.55,-.31,'C'],
+ ['SUITE107','C-80 · Ceiling rings and side lights',-9.475,105.85,-1.77,.03,'C'],
+ ['PORT108','G Deck · Port four-berth cabin',-4.73,190.1525,-Math.PI/2,-.14,'n'],
+ ['PUMP109','Turbine room · Air pump glands',3.96,148.39,Math.PI/2,.65,'ER'],
  ['WELL105','Forward well · Port crew entrance',-6.46,5,.055,-.095,'W'],
  ['SUITE102','C-76 · Wall panels and coffered ceiling',-9.5,100.125,-1.35,.035,'C'],
  ['BERTH103','C-41 · Berth fittings',-.86,20.38,-2.22,-.31,'C'],
