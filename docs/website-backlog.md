@@ -6,3 +6,16 @@
   - [x] Inventory every sprint. At Sprint 46 the numbered studies cover 09–46. Reconstruct 01–08 from Git history and the early subject notes, including [forecastle](forecastle.md), [form](form.md), [fittings](fittings.md) and [routes](routes.md). Check later studies for missing evidence too.
   - [ ] Label retrospective notes, link the original revisions, and explicitly flag missing sources, uncertain sprint boundaries and superseded findings. Follow the [evidence rules](../CONTRIBUTING.md). Preserve original history.
   - [ ] Generate the index from public tracked material only. Verify that a new study appears on rebuild. Test keyboard and touch navigation, stable links, empty results and searches across early and recent work. Check that readers can follow a claim to the original evidence and its latest revision.
+
+## Proposed viewer sprints after study 217
+
+These features can use the existing inspection lighting. Keep the geometry and historical evidence independent of the final texture pass.
+
+- [ ] **218 · Ride the passenger lifts.** Start at the [forward Grand Staircase](sprint215.md). Call a car, watch the landing and car gates open, board, select a served deck, travel with the car and walk out. Cover all three first-class cars on A–E and the [second-class lift](sprint85.md) on Boat and B–F. Check stops against the plans before enabling each one. Keep the A half-landing closed for second class. Distinguish visitor controls from documented period fittings.
+  - Test every stop in each direction with keyboard and touch. Interlock gates with a stationary, aligned car. Reopen on obstruction. Keep the car loaded during travel and prepare the destination before opening. Test 6× walking, repeated calls and leaving mid-journey via a viewpoint jump. Keep stair routes available.
+- [ ] **219 · Replace opaque window blocks throughout the ship.** Inventory [hull openings](sprint27.md), promenade windows, interior partitions, skylights and glazed doors. Track each pane separately from its frame, backing and shutter. Start in C-9 and on the enclosed promenade. Check the view from both sides and cut through unintended backing geometry where sources support an opening. Preserve documented frosted, patterned, stained or covered panes and flag uncertain ones.
+  - Check seated and standing views, moving leaves, overlapping panes and distant geometry as adjacent sections load and unload. Keep glass solid to walkers. List remaining opaque placeholders by location.
+- [ ] **220 · Give every mirror a live reflection.** Start with the [C-9 and C-10 washstands](sprint214.md). Identify each reflective face explicitly before expanding to cabins, public rooms and service spaces. Match the reflected view to the visitor’s eye position and clip it to the frame. Test movement, reflected doors, opposing mirrors and objects behind the wall.
+  - Prioritize visible nearby mirrors, reuse reflection buffers and limit repeated reflections. Measure frame time and memory on desktop and touch devices before expanding shipwide. Check the mirror inventory for missed surfaces and release resources when a section unloads.
+
+For each sprint, record sources, assumptions, before-and-after views, performance measurements and unresolved exceptions. Keep the feature open until the shipwide inventory and route tests agree.
