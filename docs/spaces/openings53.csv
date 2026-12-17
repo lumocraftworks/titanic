@@ -107,8 +107,8 @@ X415,Open circulation in model,C,19.53,5.8,Starboard forward alley,C086 C133,mod
 X416,Open circulation in model,C,48,-5.8,Forward alley to Grand,C017 C091,model · 14b · inferred,,,X417,Check both openings
 X417,Open circulation in model,C,48,5.8,Forward alley to Grand,C017 C133,model · 14b · inferred,,,X416,Check both openings
 X418,Open circulation in model,C,27.195,-6.45,Port branch 12,C091 C096,model · 14b · inferred,,,X480,Check both openings
-X419,Open circulation in model,C,30.915,-6.45,Port branch 18,C091 C101,model · 14b · inferred,,,X481,Check both openings
-X420,Open circulation in model,C,38.15,-6.45,Port branch 24,C091 C106,model · 14b · inferred,,,X482,Check both openings
+X419,Open circulation in model,C,34.5,-6.45,Port branch 18,C091 C101,model · 14b · inferred,,,X481,Check both openings
+X420,Open circulation in model,C,40.9,-6.45,Port branch 24,C091 C106,model · 14b · inferred,,,X482,Check both openings
 X421,Open circulation in model,C,44.6,-6.45,Port branch 30,C091 C111,model · 14b · inferred,,,X483,Check both openings
 X422,Open circulation in model,C,22.75,-5.15,Port wash passage,C091 C119,model · 14b · inferred,,,X472,Check both openings
 X423,Moving assembly,C,24.05,-5.15,C-50,C091 C126,model · 14b · inferred,473,RoomLeaf,X473,Matching families
@@ -132,22 +132,22 @@ X440,Moving assembly,C,27.66,-11.015,C-18,C096 C099,model · 14b · inferred,488
 X441,Moving assembly,C,27.66,-7.915,C-16,C096 C097,model · 14b · inferred,489,RoomLeaf,X442,Matching families
 X442,Moving assembly,C,27.66,7.915,C-17,C138 C139,model · 14b · inferred,490,RoomLeaf,X441,Matching families
 X443,Moving assembly,C,27.66,11.015,C-19,C138 C141,model · 14b · inferred,491,RoomLeaf,X440,Matching families
-X444,Moving assembly,C,31.37,-10.13,C-20,C100 C101,model · 14b · inferred,492,RoomLeaf,X447,Matching families
-X445,Moving assembly,C,31.37,-7.915,Port bath and WC 20,C098 C101,model · 14b · inferred,493,RoomLeaf,X446,Matching families
-X446,Moving assembly,C,31.37,7.915,Starboard bath and WC 21,C140 C143,model · 14b · inferred,494,RoomLeaf,X445,Matching families
-X447,Moving assembly,C,31.37,10.13,C-21,C142 C143,model · 14b · inferred,495,RoomLeaf,X444,Matching families
-X448,Moving assembly,C,37.63,-10.13,C-24,C104 C106,model · 14b · inferred,496,RoomLeaf,X451,Matching families
-X449,Moving assembly,C,37.63,-7.915,C-22,C102 C106,model · 14b · inferred,497,RoomLeaf,X450,Matching families
-X450,Moving assembly,C,37.63,7.915,C-23,C144 C148,model · 14b · inferred,498,RoomLeaf,X449,Matching families
-X451,Moving assembly,C,37.63,10.13,C-25,C146 C148,model · 14b · inferred,499,RoomLeaf,X448,Matching families
-X452,Moving assembly,C,38.67,-10.13,C-26,C105 C106,model · 14b · inferred,500,RoomLeaf,X455,Matching families
-X453,Moving assembly,C,38.67,-7.915,Port bath and WC 26,C103 C106,model · 14b · inferred,501,RoomLeaf,X454,Matching families
-X454,Moving assembly,C,38.67,7.915,Starboard bath and WC 27,C145 C148,model · 14b · inferred,502,RoomLeaf,X453,Matching families
-X455,Moving assembly,C,38.67,10.13,C-27,C147 C148,model · 14b · inferred,503,RoomLeaf,X452,Matching families
-X456,Moving assembly,C,44.08,-11.31,C-30,C109 C111,model · 14b · inferred,504,RoomLeaf,X459,Matching families
-X457,Moving assembly,C,44.08,-7.915,C-28,C107 C111,model · 14b · inferred,505,RoomLeaf,X458,Matching families
-X458,Moving assembly,C,44.08,7.915,C-29,C149 C153,model · 14b · inferred,506,RoomLeaf,X457,Matching families
-X459,Moving assembly,C,44.08,11.31,C-31,C151 C153,model · 14b · inferred,507,RoomLeaf,X456,Matching families
+X444,Moving assembly,C,34.0,-10.13,C-20,C100 C101,model · 14b · inferred,492,RoomLeaf,X447,Matching families
+X445,Moving assembly,C,34.0,-7.915,Port bath and WC 20,C098 C101,model · 14b · inferred,493,RoomLeaf,X446,Matching families
+X446,Moving assembly,C,34.0,7.915,Starboard bath and WC 21,C140 C143,model · 14b · inferred,494,RoomLeaf,X445,Matching families
+X447,Moving assembly,C,34.0,10.13,C-21,C142 C143,model · 14b · inferred,495,RoomLeaf,X444,Matching families
+X448,Moving assembly,C,35.0,-11.31,C-24,C101 C104,model · 14b · inferred,496,RoomLeaf,X451,Matching families
+X449,Moving assembly,C,35.0,-7.915,C-22,C101 C102,model · 14b · inferred,497,RoomLeaf,X450,Matching families
+X450,Moving assembly,C,35.0,7.915,C-23,C143 C144,model · 14b · inferred,498,RoomLeaf,X449,Matching families
+X451,Moving assembly,C,35.0,11.31,C-25,C143 C146,model · 14b · inferred,499,RoomLeaf,X448,Matching families
+X452,Moving assembly,C,40.38,-11.05,C-26,C105 C106,model · 14b · inferred,500,RoomLeaf,X455,Matching families
+X453,Moving assembly,C,40.38,-7.915,Port bath and WC 26,C103 C106,model · 14b · inferred,501,RoomLeaf,X454,Matching families
+X454,Moving assembly,C,40.38,7.915,Starboard bath and WC 27,C145 C148,model · 14b · inferred,502,RoomLeaf,X453,Matching families
+X455,Moving assembly,C,40.38,11.05,C-27,C147 C148,model · 14b · inferred,503,RoomLeaf,X452,Matching families
+X456,Moving assembly,C,41.42,-11.31,C-30,C106 C109,model · 14b · inferred,504,RoomLeaf,X459,Matching families
+X457,Moving assembly,C,41.42,-7.915,C-28,C106 C107,model · 14b · inferred,505,RoomLeaf,X458,Matching families
+X458,Moving assembly,C,41.42,7.915,C-29,C148 C149,model · 14b · inferred,506,RoomLeaf,X457,Matching families
+X459,Moving assembly,C,41.42,11.31,C-31,C148 C151,model · 14b · inferred,507,RoomLeaf,X456,Matching families
 X460,Moving assembly,C,45.12,-11.31,C-32,C110 C111,model · 14b · inferred,508,RoomLeaf,X463,Matching families
 X461,Moving assembly,C,45.12,-7.915,Port bath and WC 32,C108 C111,model · 14b · inferred,509,RoomLeaf,X462,Matching families
 X462,Moving assembly,C,45.12,7.915,Starboard bath and WC 33,C150 C153,model · 14b · inferred,510,RoomLeaf,X461,Matching families
@@ -169,8 +169,8 @@ X477,Moving assembly,C,39.516,5.15,C-51,C133 C161,model · 14b · inferred,524,R
 X478,Moving assembly,C,40.756,5.15,C-53,C133 C162,model · 14b · inferred,525,RoomLeaf,X428,Matching families
 X479,Moving assembly,C,45.6,5.15,Starboard purser,C133 C164,model · 14b · inferred,526,RoomLeaf,X429,Matching families
 X480,Open circulation in model,C,27.195,6.45,Starboard branch 11,C133 C138,model · 14b · inferred,,,X418,Check both openings
-X481,Open circulation in model,C,30.915,6.45,Starboard branch 19,C133 C143,model · 14b · inferred,,,X419,Check both openings
-X482,Open circulation in model,C,38.15,6.45,Starboard branch 25,C133 C148,model · 14b · inferred,,,X420,Check both openings
+X481,Open circulation in model,C,34.5,6.45,Starboard branch 19,C133 C143,model · 14b · inferred,,,X419,Check both openings
+X482,Open circulation in model,C,40.9,6.45,Starboard branch 25,C133 C148,model · 14b · inferred,,,X420,Check both openings
 X483,Open circulation in model,C,44.6,6.45,Starboard branch 31,C133 C153,model · 14b · inferred,,,X421,Check both openings
 X484,Moving assembly,C,49.285,6.45,C-35,C017 C173,model · 14b · inferred,527,RoomLeaf,,No reflected match
 X485,Moving assembly,C,51.51,6.45,Starboard bath and WC 39,C017 C332,model · 14b · inferred,528,RoomLeaf,,No reflected match
@@ -796,8 +796,8 @@ X1481,Moving assembly,C,-26.8,1.28,Forepeak stores,C002 C001,model · machinery 
 X1482,Moving assembly,C,214.51999999999998,0.66,Steering engines,C074 C075,model · machinery access inferred,752,EndLeaf,,No reflected match
 X1483,Moving assembly,D,-11.72,-3.36,Port watch quarters,D071 D002,model · comparative D plan · fit inferred,753,WatchLeaf,X1484,Matching families
 X1484,Moving assembly,D,-11.72,3.36,Starboard watch quarters,D071 D003,model · comparative D plan · fit inferred,755,WatchLeaf,X1483,Matching families
-X1485,Moving assembly,D,109.0,-10.62,Wine steward,D022 D073,model · comparative pantry fit inferred,392,PantryLeaf,X1486,Matching families
-X1486,Moving assembly,D,109.0,10.62,First-class saloon bar,D024 D074,model · comparative pantry fit inferred,393,PantryLeaf,X1485,Matching families
+X1485,Moving assembly,D,110.56,-10.62,Wine steward,D022 D073,model · comparative pantry fit inferred,392,PantryLeaf,,No reflected match
+X1486,Moving assembly,D,110.92,10.62,First-class saloon bar,D024 D074,model · comparative pantry fit inferred,393,PantryLeaf,,No reflected match
 X1487,Moving assembly,D,123.55,-10.62,Salad pantry,D077 D075,model · comparative pantry fit inferred,394,PantryLeaf,,No reflected match
 X1488,Moving assembly,D,123.05,10.62,Glass pantry,D078 D076,model · comparative pantry fit inferred,395,PantryLeaf,,No reflected match
 X1493,Moving assembly,D,149.5,6.52,Hospital attendants,D080 D042,model · comparative service fit inferred,402,ServiceLeaf,,No reflected match

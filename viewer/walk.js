@@ -213,8 +213,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HOLD4S','No. 4 · Refrigerating stores',5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD5','No. 5 · Refrigerated cargo',1.8,178.92,Math.PI,-.08,'AftStore'],
  ['HOLD6','No. 6 · After cargo',.72,209,0,-.08,'AftStore'],
- ['WINE','D Deck · Wine steward',-11.68,109,-1.84,-.23,'d'],
- ['SALOONBAR','D Deck · First-class saloon bar',11.68,109,2.62,-.22,'d'],
+ ['WINE','D Deck · Wine steward',-11.68,110.56,-1.84,-.23,'d'],
+ ['SALOONBAR','D Deck · First-class saloon bar',11.68,110.92,2.12,-.22,'d'],
  ['SALADS','D Deck · Salad pantry',-11.68,123.55,-1.56,-.25,'d'],
  ['GLASS','D Deck · Glass pantry',11.68,123.05,1.43,-.23,'d'],
  ['PLATES','D Deck · Port pantry return',-9.51,112,-2.36,-.23,'d'],
@@ -1355,13 +1355,14 @@ shortcuts.push('PORT237')
 for(const [id,title,x,s,k,yaw,pitch] of [
  ['ARCH241','Boat Deck · forward Grand windows',-6.2,52.88,'T',-Math.PI/2,-.06],
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
+ ['PORT255','F Deck · assistant engineer’s side light',12,120.45,'l',1.52205,-.14125],
  ['PORT250','D Deck · entrance sidelight',12.29,48.275,'d',Math.PI/2,.10],
  ['PORT251','F Deck · third-class stewards',-11.5,116.866,'m',-1.5057,.0034],
- ['RACK252','C Deck · C-28 luggage rack',-7.915,43.6,'C',-.79,.03],
+ ['RACK252','C Deck · C-28 luggage rack',-7.915,41.90,'C',-2.24,.04],
  ['PORT245','E Deck · starboard cabin light',12.1,92.95,'E',Math.PI/2,.13],
  ['PORT246','F Deck · engineering officers’ sidelight',-12.18,122.15,'l',-Math.PI/2,-.155],
  ['PORT247','C Deck · third-class stern light',7.5,210.2,'C',Math.PI/2,.11],
- ['BERTH248','C Deck · C-20 transverse berth',-10.13,31.85,'C',-2.397,-.35],
+ ['BERTH248','C Deck · C-20 transverse berth',-10.13,33.52,'C',-.74,-.35],
  ['PORT244','E Deck · second-class side light',12.10,80.25,'E',Math.PI/2,.14]
 ]){
  views.push([title,x,-s,yaw,pitch,k])

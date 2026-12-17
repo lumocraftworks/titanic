@@ -6,6 +6,7 @@ import de from '../exterior/ports245.json' with {type:'json'}
 import fg from '../exterior/ports246.json' with {type:'json'}
 import ends from '../exterior/ports247.json' with {type:'json'}
 import de250 from '../exterior/ports250.json' with {type:'json'}
+import fg255 from '../exterior/ports255.json' with {type:'json'}
 import fg251 from '../exterior/ports251.json' with {type:'json'}
 import controls from '../exterior/controls.json' with {type:'json'}
 function disposition(note){
@@ -18,7 +19,7 @@ function disposition(note){
 }
 export function windows233(rows){
  const pending=new Map(survey.map(([side,s,z,,band,note])=>[[side,s,z,band].join(),z<controls.water?'Draft conflict':disposition(note)]))
- for(const [side,s,z,,band] of [...de,...fg,...de250,...fg251,...ends]){
+ for(const [side,s,z,,band] of [...de,...fg,...de250,...fg251,...fg255,...ends]){
    const key=[side,s,z,band].join()
    const old=pending.get(key)
    assert(['Lining conflict','Upper plating pending','Stern frame review'].includes(old),key)

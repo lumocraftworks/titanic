@@ -649,20 +649,20 @@ C094,C,C-12,C,19.53,23.48,-12.65,-9.38,-2.7432,14b · arrangement inferred,X430
 C095,C,C-14,C,23.48,26.73,-12.65,-9.38,-2.7432,14b · arrangement inferred,X436
 C096,C,Port branch 12,R,26.73,27.66,-12.65,-6.45,-2.7432,14b · arrangement inferred,X418 X436 X437 X440 X441
 C097,C,C-16,C,27.66,30.46,-9.38,-6.45,-2.7432,14b · arrangement inferred,X441
-C098,C,Port bath and WC 20,S,31.37,34.25,-9.38,-6.45,-2.7432,14b · arrangement inferred,X445
+C098,C,Port bath and WC 20,S,30.46,34.0,-9.38,-6.45,-2.7432,14b · arrangement inferred,X445
 C099,C,C-18,C,27.66,30.46,-12.65,-9.38,-2.7432,14b · arrangement inferred,X440
-C100,C,C-20,C,31.37,34.25,-12.65,-9.38,-2.7432,14b · arrangement inferred,X444
-C101,C,Port branch 18,R,30.46,31.37,-12.65,-6.45,-2.7432,14b · arrangement inferred,X419 X444 X445
-C102,C,C-22,C,34.25,37.63,-9.38,-6.45,-2.7432,14b · arrangement inferred,X449
-C103,C,Port bath and WC 26,S,38.67,41.8,-9.38,-6.45,-2.7432,14b · arrangement inferred,X453
-C104,C,C-24,C,34.25,37.63,-13.24,-9.38,-2.7432,14b · arrangement inferred,X448
-C105,C,C-26,C,38.67,41.8,-13.24,-9.38,-2.7432,14b · arrangement inferred,X452
-C106,C,Port branch 24,R,37.63,38.67,-13.24,-6.45,-2.7432,14b · arrangement inferred,X420 X448 X449 X452 X453
-C107,C,C-28,C,41.8,44.08,-9.38,-6.45,-2.7432,14b · arrangement inferred,X457
+C100,C,C-20,C,30.46,34.0,-12.65,-9.38,-2.7432,14b · arrangement inferred,X444
+C101,C,Port branch 18,R,34.0,35.0,-12.65,-6.45,-2.7432,14b · arrangement inferred,X419 X444 X445 X448 X449
+C102,C,C-22,C,35.0,38.19,-9.38,-6.45,-2.7432,14b · arrangement inferred,X449
+C103,C,Port bath and WC 26,S,38.19,40.38,-9.38,-6.45,-2.7432,14b · arrangement inferred,X453
+C104,C,C-24,C,35.0,38.19,-13.24,-9.38,-2.7432,14b · arrangement inferred,X448
+C105,C,C-26,C,38.19,40.38,-13.24,-9.38,-2.7432,14b · arrangement inferred,X452
+C106,C,Port branch 24,R,40.38,41.42,-13.24,-6.45,-2.7432,14b · arrangement inferred,X420 X452 X453 X456 X457
+C107,C,C-28,C,41.42,44.08,-9.38,-6.45,-2.7432,14b · arrangement inferred,X457
 C108,C,Port bath and WC 32,S,45.12,48,-9.38,-6.45,-2.7432,14b · arrangement inferred,X461
-C109,C,C-30,C,41.8,44.08,-13.24,-9.38,-2.7432,14b · arrangement inferred,X456
+C109,C,C-30,C,41.42,44.08,-13.24,-9.38,-2.7432,14b · arrangement inferred,X456
 C110,C,C-32,C,45.12,47.35,-13.24,-9.38,-2.7432,14b · arrangement inferred,X460
-C111,C,Port branch 30,R,44.08,45.12,-12.02,-6.45,-2.7432,14b · arrangement inferred,X421 X456 X457 X460 X461 X464
+C111,C,Port branch 30,R,44.08,45.12,-12.02,-6.45,-2.7432,14b · arrangement inferred,X421 X460 X461 X464
 C112,C,C-34,C,47.35,50.45,-11.33,-9.38,-2.7432,14b · arrangement inferred,X466
 C113,C,Port bath and WC 38,S,51.49,54.2,-10.98,-9.38,-2.7432,14b · arrangement inferred,X468
 C114,C,C-36,C,47.35,50.45,-13.24,-11.33,-2.7432,14b · arrangement inferred,X465
@@ -691,20 +691,20 @@ C136,C,C-11,C,19.53,23.48,9.38,12.65,-2.7432,14b · arrangement inferred,X433
 C137,C,C-15,C,23.48,26.73,9.38,12.65,-2.7432,14b · arrangement inferred,X439
 C138,C,Starboard branch 11,R,26.73,27.66,6.45,12.65,-2.7432,14b · arrangement inferred,X438 X439 X442 X443 X480
 C139,C,C-17,C,27.66,30.46,6.45,9.38,-2.7432,14b · arrangement inferred,X442
-C140,C,Starboard bath and WC 21,S,31.37,34.25,6.45,9.38,-2.7432,14b · arrangement inferred,X446
+C140,C,Starboard bath and WC 21,S,30.46,34.0,6.45,9.38,-2.7432,14b · arrangement inferred,X446
 C141,C,C-19,C,27.66,30.46,9.38,12.65,-2.7432,14b · arrangement inferred,X443
-C142,C,C-21,C,31.37,34.25,9.38,12.65,-2.7432,14b · arrangement inferred,X447
-C143,C,Starboard branch 19,R,30.46,31.37,6.45,12.65,-2.7432,14b · arrangement inferred,X446 X447 X481
-C144,C,C-23,C,34.25,37.63,6.45,9.38,-2.7432,14b · arrangement inferred,X450
-C145,C,Starboard bath and WC 27,S,38.67,41.8,6.45,9.38,-2.7432,14b · arrangement inferred,X454
-C146,C,C-25,C,34.25,37.63,9.38,13.24,-2.7432,14b · arrangement inferred,X451
-C147,C,C-27,C,38.67,41.8,9.38,13.24,-2.7432,14b · arrangement inferred,X455
-C148,C,Starboard branch 25,R,37.63,38.67,6.45,13.24,-2.7432,14b · arrangement inferred,X450 X451 X454 X455 X482
-C149,C,C-29,C,41.8,44.08,6.45,9.38,-2.7432,14b · arrangement inferred,X458
+C142,C,C-21,C,30.46,34.0,9.38,12.65,-2.7432,14b · arrangement inferred,X447
+C143,C,Starboard branch 19,R,34.0,35.0,6.45,12.65,-2.7432,14b · arrangement inferred,X446 X447 X450 X451 X481
+C144,C,C-23,C,35.0,38.19,6.45,9.38,-2.7432,14b · arrangement inferred,X450
+C145,C,Starboard bath and WC 27,S,38.19,40.38,6.45,9.38,-2.7432,14b · arrangement inferred,X454
+C146,C,C-25,C,35.0,38.19,9.38,13.24,-2.7432,14b · arrangement inferred,X451
+C147,C,C-27,C,38.19,40.38,9.38,13.24,-2.7432,14b · arrangement inferred,X455
+C148,C,Starboard branch 25,R,40.38,41.42,6.45,13.24,-2.7432,14b · arrangement inferred,X454 X455 X458 X459 X482
+C149,C,C-29,C,41.42,44.08,6.45,9.38,-2.7432,14b · arrangement inferred,X458
 C150,C,Starboard bath and WC 33,S,45.12,48,6.45,9.38,-2.7432,14b · arrangement inferred,X462
-C151,C,C-31,C,41.8,44.08,9.38,13.24,-2.7432,14b · arrangement inferred,X459
+C151,C,C-31,C,41.42,44.08,9.38,13.24,-2.7432,14b · arrangement inferred,X459
 C152,C,C-33,C,45.12,47.35,9.38,13.24,-2.7432,14b · arrangement inferred,X463
-C153,C,Starboard branch 31,R,44.08,45.12,6.45,12.02,-2.7432,14b · arrangement inferred,X458 X459 X462 X463 X483 X488
+C153,C,Starboard branch 31,R,44.08,45.12,6.45,12.02,-2.7432,14b · arrangement inferred,X462 X463 X483 X488
 C154,C,Starboard store,S,19.53,22.2,0,2.0,-2.7432,14b · arrangement inferred,X413
 C155,C,C-43,C,19.53,22.2,2.0,5.15,-2.7432,14b · arrangement inferred,X414
 C156,C,Starboard wash passage,R,22.2,23.3,0,5.15,-2.7432,14b · arrangement inferred,X470 X472 X1234
@@ -944,8 +944,8 @@ C371,C,Lamp trimmer and storekeeper,C,-18.55,-15.65,4.315,8.33,-2.7432,14b · cr
 C372,C,Crew passage around No. 1,R,-18.55,-15.65,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1468 X1473 X1480
 D071,D,Crew landing and spiral heads,R,-11.72,-9,-5.94,5.94,-5.4864,inquiry · comparative D plan · fit inferred,X237 X250 X1478 X1479 X1483 X1484
 D072,D,No. 1 hatch trunk,V,-15.65,-11.72,-2.32,2.32,-5.4864,inquiry · comparative D plan · fit inferred,X121
-D073,D,Wine steward,S,107.436,110.65,-13.34,-10.62,-5.9436,inquiry · comparative D plan · fit inferred,X1485
-D074,D,First-class saloon bar,S,107.436,112.74,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1486
+D073,D,Wine steward,S,109.33,111.78,-13.34,-10.62,-5.9436,inquiry · comparative D plan · fit inferred,X1485
+D074,D,First-class saloon bar,S,109.09,112.74,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1486
 D075,D,Salad pantry,S,122.67,124.51,-13.34,-10.62,-5.9436,inquiry · comparative D plan · fit inferred,X1487
 D076,D,Glass pantry,S,121.63,124.51,10.62,13.34,-5.9436,inquiry · comparative D plan · fit inferred,X1488
 D077,D,Port pantry return aft,S,115,124.51,-13.34,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1487 X1489 X1490

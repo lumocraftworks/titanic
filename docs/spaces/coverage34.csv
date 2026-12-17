@@ -649,18 +649,18 @@ C094,C,C-12,sampled,C,-11.015,19.689
 C095,C,C-14,sampled,C,-11.015,26.36
 C096,C,Port branch 12,sampled,C,-6.82,27.195
 C097,C,C-16,sampled,C,-7.915,27.819
-C098,C,Port bath and WC 20,sampled,C,-7.915,31.529
+C098,C,Port bath and WC 20,sampled,C,-7.915,33.63
 C099,C,C-18,sampled,C,-11.015,27.819
-C100,C,C-20,sampled,C,-10.13,31.529
-C101,C,Port branch 18,sampled,C,-6.82,30.915
-C102,C,C-22,sampled,C,-7.915,37.26
-C103,C,Port bath and WC 26,sampled,C,-7.915,38.829
-C104,C,C-24,sampled,C,-10.13,37.26
-C105,C,C-26,sampled,C,-10.13,38.829
-C106,C,Port branch 24,sampled,C,-6.82,38.15
-C107,C,C-28,sampled,C,-7.915,43.71
+C100,C,C-20,sampled,C,-10.13,33.63
+C101,C,Port branch 18,sampled,C,-6.82,34.5
+C102,C,C-22,sampled,C,-7.915,35.159
+C103,C,Port bath and WC 26,sampled,C,-7.915,40.01
+C104,C,C-24,sampled,C,-11.31,35.159
+C105,C,C-26,sampled,C,-11.05,40.01
+C106,C,Port branch 24,sampled,C,-6.82,40.9
+C107,C,C-28,sampled,C,-7.915,41.579
 C108,C,Port bath and WC 32,sampled,C,-7.915,45.279
-C109,C,C-30,sampled,C,-11.31,43.71
+C109,C,C-30,sampled,C,-11.31,41.579
 C110,C,C-32,sampled,C,-11.31,45.279
 C111,C,Port branch 30,sampled,C,-6.82,44.6
 C112,C,C-34,sampled,C,-10.355,50.08
@@ -691,20 +691,20 @@ C136,C,C-11,sampled,C,11.015,19.689
 C137,C,C-15,sampled,C,11.015,26.36
 C138,C,Starboard branch 11,sampled,C,7.915,26.889
 C139,C,C-17,sampled,C,7.915,27.819
-C140,C,Starboard bath and WC 21,sampled,C,7.915,31.529
+C140,C,Starboard bath and WC 21,sampled,C,7.915,33.63
 C141,C,C-19,sampled,C,11.015,27.819
-C142,C,C-21,sampled,C,10.13,31.529
-C143,C,Starboard branch 19,sampled,C,7.915,31
-C144,C,C-23,sampled,C,7.915,37.26
-C145,C,Starboard bath and WC 27,sampled,C,7.915,38.829
-C146,C,C-25,sampled,C,10.13,37.26
-C147,C,C-27,sampled,C,10.13,38.829
-C148,C,Starboard branch 25,sampled,C,7.915,37.789
-C149,C,C-29,sampled,C,7.915,43.71
+C142,C,C-21,sampled,C,10.13,33.63
+C143,C,Starboard branch 19,sampled,C,7.915,34.159
+C144,C,C-23,sampled,C,7.915,35.159
+C145,C,Starboard bath and WC 27,sampled,C,7.915,40.01
+C146,C,C-25,sampled,C,11.31,35.159
+C147,C,C-27,sampled,C,11.05,40.01
+C148,C,Starboard branch 25,sampled,C,7.915,40.539
+C149,C,C-29,sampled,C,7.915,41.579
 C150,C,Starboard bath and WC 33,sampled,C,7.915,45.279
-C151,C,C-31,sampled,C,11.31,43.71
+C151,C,C-31,sampled,C,11.31,41.579
 C152,C,C-33,sampled,C,11.31,45.279
-C153,C,Starboard branch 31,sampled,C,7.915,44.239
+C153,C,Starboard branch 31,sampled,C,7.915,44.75
 C154,C,Starboard store,sampled,C,0.62,19.689
 C155,C,C-43,sampled,C,3.5,19.689
 C156,C,Starboard wash passage,sampled,C,1.4,22.93
@@ -944,8 +944,8 @@ C371,C,Lamp trimmer and storekeeper,sampled,L,4.546,-17.26
 C372,C,Crew passage around No. 1,sampled,L,-2.15,-16.38
 D071,D,Crew landing and spiral heads,sampled,U,-5.1,-10.89
 D072,D,No. 1 hatch trunk,void,,,
-D073,D,Wine steward,sampled,d,-10.796,109
-D074,D,First-class saloon bar,sampled,d,10.796,109
+D073,D,Wine steward,sampled,d,-10.796,110.56
+D074,D,First-class saloon bar,sampled,d,10.796,110.92
 D075,D,Salad pantry,sampled,d,-10.796,123.55
 D076,D,Glass pantry,sampled,d,10.796,123.05
 D077,D,Port pantry return aft,sampled,d,-8.649,116.25

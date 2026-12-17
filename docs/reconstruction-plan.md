@@ -31,9 +31,9 @@ Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the regis
 
 | Area | Evidence now available | Open decision |
 | --- | --- | --- |
-| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | [Study 241](sprint241.md) tests the nine forward entrance arches. [Study 250](sprint250.md) and [study 251](sprint251.md) bring the total to 1,186 through ports among 1,207 candidates after excluding two load lines and a filled symbol. Resolve [21 lining conflicts](spaces/ports237.csv). Review the ten B partitions and four A service backings separately. |
+| [Windows](sprint233.md) | [Grouped register](spaces/windows233.csv), two-sided profile and through-view checks | [Study 241](sprint241.md) tests the nine forward entrance arches. [Study 250](sprint250.md) and [study 251](sprint251.md) bring the total to 1,186 through ports. [Study 255](sprint255.md) brings this to 1,190 among 1,207 candidates after excluding two load lines and a filled symbol. Resolve [17 lining conflicts](spaces/ports237.csv). Review the ten B partitions and four A service backings separately. |
 | [Hull](sprint234.md) | Matched views and measured plate continuity across both wells | Inspect oblique views at other distances and retain deliberate plate seams and drain openings. |
-| [Cabins](sprint235.md) | Two fits against a wider plan crop | Extend the group through C-16 to C-19. Establish the missing aft alley, presses and transverse beds together before changing routes. |
+| [Cabins](sprint235.md) | Two fits against a wider plan crop | [Study 253](sprint253.md) repositions the crossings through C-31. Review the C-32 and C-33 crossing, adjacent lockers and the Grand Staircase approach as a group. |
 | [Cafés and smoking room](sprint236.md) | Furniture, grate, doorway and return checks | Resolve exact seating positions, mantel carvings and revolving door motion. |
 
 No complete-room sign-off follows from these component checks. The [access queue](spaces/queue230.csv) remains open.
