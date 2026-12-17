@@ -175,7 +175,25 @@ def study(nav):
                 fixed('Press',hand*11.15,a+.355,.79,.51,-1,1)
                 fixed('Seat',hand*11.31,b-1.31,.49,.49,1,1)
                 return
-            place('Basin',.73,.48)
+            # Study 106. Face the aisle at the foot of the inboard bed.
+            hand=1 if l>0 else -1
+            if n==142:
+                # Keep the washstand beside the head of the bed, facing aft.
+                fixed('Basin',-5.10,a+.34,.73,.48,-1,1)
+                fixed('Press',l+.495,b-.355,.79,.51,1,1)
+                fixed('Sofa',-4.32,b-.43,1.78,.66,1,1)
+                fixed('Desk',l+.33,(a+b)/2,.46,.89,1,0)
+                fixed('Seat',-5.65,b-.345,.49,.49,1,1)
+                return
+            if n in (117,119,121,126,128,130,132,134,136):
+                fixed('Basin',hand*3.64,b-.36,.48,.55,hand,0)
+                blocked.append((hand*3.64,b-.36,.48,.55))
+            else:place('Basin',.73,.48)
+            if n in (117,121,126,130,134):
+                # Keep the facing strip at the washstand free of the wardrobe.
+                fixed('Press',hand*5.165,a+.355,.79,.51,-1,1)
+                fixed('Seat',hand*6.685,(a+b)/2,.49,.49,-hand,0)
+                return
             if n in (107,114):
                 # Leave a standing position between the basin and the press.
                 # Keep both sets of lower berths, doors and washstands fixed.
@@ -183,6 +201,9 @@ def study(nav):
                 fixed('Seat',6.685 if n==107 else -6.685,a+1.445,.49,.49,-1 if n==107 else 1,0)
                 return
             place('Press',.79,.51,True)
+            if n in (123,125,127,144,146,148):
+                fixed('Seat',hand*5.105,a+.345,.49,.49,-1,1)
+                return
             if n==116:
                 # Match the open position between stand and entrance in C-109.
                 fixed('Seat',l+.345,a+1.145,.49,.49,1,0)

@@ -30,7 +30,7 @@ try{
    assert.equal(await p.locator('#reviewList details:first-child .stages strong').nth(1).textContent(),'Pass')
    await p.selectOption('#reviewFlag','Enclosed passed')
    await p.fill('#reviewSearch','')
-   assert.match(await p.innerText('#reviewCount'),/^115 records/)
+   assert.match(await p.innerText('#reviewCount'),/^137 records/)
    await p.selectOption('#reviewFlag','Located passed')
    await p.fill('#reviewSearch','C141')
    assert.match(await p.innerText('#reviewCount'),/^0 records/)

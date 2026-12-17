@@ -180,7 +180,7 @@
     "dining":[94.5,3.11,6.096],
     "saloon":{"length":30.48,"wall":13.18,"case":3.38,"rows":[5.55,8.28,11.01],
               "tables":[6.05,11.69],"seats":9,"pitch":0.537}},
-  "galley":{"spiral":[-2.42,0.94,0.51],"frontageFt":96,"bands":[115,124.51,138.23,147],"lobby":[-4.88,3.88],
+  "galley":{"spiral":[-2.20,0.94,0.51],"frontageFt":96,"bands":[115,124.51,138.23,147],"lobby":[-4.88,3.88],
             "width":8.4,"turbine":-6,"port":-5.9,"starboard":6.85,
             "alley":-7.25,"turn":149.3,"wash":132.55,"washEnd":134.8,"washSide":11,"saloonDoor":4.48},
   "diningTaper": [122.5,151.6],

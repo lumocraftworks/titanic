@@ -711,7 +711,7 @@ X391,threshold,Galley wash-up,model · position inferred,1.24,D033 D034,1,D,132.
 X392,threshold,Port galley door,model · position inferred,1.32,D025 D029,1,D,124.51,-5.9,
 X393,threshold,Starboard galley door,model · position inferred,1.32,D027 D029,1,D,124.51,6.85,
 X394,threshold,Galley to pantry passage,model · position inferred,1.18,D033 D036,1,D,138.23,-7.25,
-X395,threshold,Restaurant spiral stair,model · position inferred,0.94,D033 D037,1,D,138.23,-2.89,
+X395,threshold,Restaurant spiral stair,model · position inferred,0.94,D033 D037,1,D,138.23,-2.67,
 X396,threshold,Pantry return,model · position inferred,1.18,D036 D040,1,D,147,-7.25,
 X397,threshold,Passage to second-class pantry,model · position inferred,1.24,D040 D060,1,D,149.3,-4.88,
 X398,threshold,C-74,model · court plan · fit inferred,0.84,C022 C076,1,C,94.87,-8.33,
@@ -1004,8 +1004,8 @@ X684,threshold,starboard alley entrance,model · B Deck exhibit 14b · fit infer
 X685,threshold,B-51 promenade,model · B suite fit inferred,0.862,B018 B020,1,B,66.8,9.63,
 X686,threshold,B-53 dressing passage,model · B suite fit inferred,0.84,B057 B061,1,B,71.97,7.05,
 X687,threshold,B-55 dressing passage,model · B suite fit inferred,0.84,B058 B061,1,B,75.18,7.05,
-X688,spiral,Galley to restaurant pantry,model · comparative route · landings inferred,,D033 B037,1,D,137.81,-2.93,d
-X688,spiral,Galley to restaurant pantry,model · comparative route · landings inferred,,D033 B037,2,B,140.53,-2.93,B
+X688,spiral,Galley to restaurant pantry,model · comparative route · landings inferred,,D033 B037,1,D,137.81,-2.71,d
+X688,spiral,Galley to restaurant pantry,model · comparative route · landings inferred,,D033 B037,2,B,140.53,-2.71,B
 X689,open edge,Covered well recess,model · extent inferred,,C336 C068,1,C,198.96,-6,
 X690,threshold,Recess pair,model · 14b · fit inferred,1.62,C070 C336,1,C,201.14,-4.4,
 X691,threshold,Public room entrance,model · 14b · fit inferred,0.93,C070 C072,1,C,206.75,-3.51,

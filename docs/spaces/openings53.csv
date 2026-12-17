@@ -83,7 +83,7 @@ X391,Moving assembly,D,132.55,8.4,Galley wash-up,D033 D034,model · position inf
 X392,Moving assembly,D,124.51,-5.9,Port galley door,D025 D029,model · position inferred,1301,Panel55,,No reflected match
 X393,Moving assembly,D,124.51,6.85,Starboard galley door,D027 D029,model · position inferred,1302,Panel55,,No reflected match
 X394,Moving assembly,D,138.23,-7.25,Galley to pantry passage,D033 D036,model · position inferred,1303,Panel55,,No reflected match
-X395,Spiral stair approach,D,138.23,-2.8899999999999997,Restaurant spiral stair,D033 D037,model · position inferred,,,,No reflected match
+X395,Spiral stair approach,D,138.23,-2.67,Restaurant spiral stair,D033 D037,model · position inferred,,,,No reflected match
 X396,Moving assembly,D,147,-7.25,Pantry return,D036 D040,model · position inferred,1304,Panel55,,No reflected match
 X397,Moving assembly,D,149.3,-4.88,Passage to second-class pantry,D040 D060,model · position inferred,1305,Panel55,,No reflected match
 X398,Moving assembly,C,94.87,-8.33,C-74,C022 C076,model · court plan · fit inferred,718,RoomLeaf,X556,Matching families
