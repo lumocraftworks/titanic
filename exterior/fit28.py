@@ -179,7 +179,11 @@ def study(nav):
             place('Press',.79,.51,True)
             if n in SINGLES:place('Sofa',1.78,.66)
             if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
-            if n==67:
+            if n==90:
+                # Mirror C-83 to leave the basin front clear.
+                fixed('Seat',-9.675,a+.345,.49,.49,-1,1)
+                return
+            if n in (67,73):
                 # Leave room for both wardrobe leaves at the forward end.
                 fixed('Sofa',10.50,a+.43,1.78,.66,-1,1)
                 fixed('Seat',11.88,b-1.29,.49,.49,1,1)

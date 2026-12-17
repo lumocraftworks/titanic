@@ -256,3 +256,12 @@ and the crew passages. [Boiler fronts](sprint92.md) compares the firing
 faces with the [machinery account](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
 [Second-class stair walks](sprint93.md) links all 64 fitted F Deck rooms
 to their stair landings and records the limits of the historical evidence.
+
+### Studies 94–97
+
+[Cabin trials](sprint94.md) cover C-73 through C-94, including the four
+port rooms with separate suite walls. [Steering engines](sprint95.md)
+compares the fitted drive with the [machinery account](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html).
+[Boiler instruments](sprint96.md) draws on [Barrett’s testimony](https://www.titanicinquiry.org/BOTInq/BOTInq03Barrett02.php).
+[Lower-deck walks](sprint97.md) records local approaches and the additional
+service doors on four G Deck routes.

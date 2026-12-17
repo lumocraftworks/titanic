@@ -24,6 +24,15 @@ def train(part,nav,hand):
             a,b=R*cos(t),R*sin(t)
             return (hand*(x+f),y+a,h+b) if axis else (hand*(x+a),y+b,h+f)
         lo,hi=(-width,0) if taper else (-width/2,width/2)
+        if taper:
+            # Extend the pitch cone equally either side of the cut face.
+            rim=Parts(p.batches,'Detail.Shroud95','stern',p.origin)
+            extra=(14.5-11)*inch/(2*hypot(1,taper))
+            for start,end in [(lo-extra,lo),(hi,hi+extra)]:
+                for i in range(count):
+                    rim.sweep('iron',[[pt(t,f,v) for f,v in
+                              [(start,-.068),(end,-.068),(end,0),(start,0)]]
+                              for t in [i*pitch,(i+1)*pitch]],True)
         for j in range(count):
             rows=[]
             for u,offset in [(lo,0),((lo+hi)/2,.43),(hi,0)]:
@@ -44,7 +53,7 @@ def train(part,nav,hand):
     p.rod('port',(hand*3.48,span,.38),(hand*4.05,span,.38),.073,True)
     p.rod('port',(hand*1.55,0,z),(hand*4.05,0,z),.092,True,16)
     for x in (2.14,3.24):
-        d.box('iron',hand*x,0,0,.21,.25,z,True)
+        d.box('iron',hand*x,0,.125,.21,.25,z-.125,True)
         d.rod('iron',(hand*(x-.14),0,z),(hand*(x+.14),0,z),.15,True,16)
         d.girder('iron',(hand*x,0,z),(hand*x,span-.2,1.43),.12,.13,True)
     wheel('SpurPinion',True,out,span,.38,small,18,9.5*inch)
