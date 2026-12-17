@@ -40,6 +40,22 @@ def layout(p):
         bounds=[19.53,26.96,34.25,41.80,48,54.2]
         for i,(inner,n,m) in enumerate(groups):
             a,b=bounds[i:i+2]
+            # 238. The first branch lies AFTER the baths and C-14/15.
+            # Preserve the row and portal order for the public space IDs.
+            if i==0:
+                side(k,a,23.48,6.45,9.38,inner,('f',7.915))
+                side(k,23.48,26.73,6.45,9.38,'bath and WC '+str(m),('a',7.915))
+                side(k,a,23.48,9.38,12.65,n,('f',11.015))
+                side(k,23.48,26.73,9.38,12.65,m,('a',11.015))
+                side(k,26.73,27.66,6.45,12.65,'branch '+str(n),('i',27.195),'R')
+                continue
+            if i==1:
+                side(k,27.66,30.46,6.45,9.38,inner,('f',7.915))
+                side(k,31.37,b,6.45,9.38,'bath and WC '+str(m),('f',7.915))
+                side(k,27.66,30.46,9.38,12.65,n,('f',11.015))
+                side(k,31.37,b,9.38,12.65,m,('f',10.13))
+                side(k,30.46,31.37,6.45,12.65,'branch '+str(n),('i',30.915),'R')
+                continue
             # The last group flanks the Grand rather than the forward alley.
             if i==4 and k>0:continue
             edge=6.45 if i<4 else 9.38
@@ -249,7 +265,11 @@ def build(q,nav,floor,wall,box):
     # Keep the existing link and leaf order after switching C-122 to a transverse wall.
     scheduled=nav['roomDoors']
     # Keep X431/432 between X430 and X433 after moving both doors forward.
-    for first,second in [('C-12','C-10'),('C-10','C-9'),('C-114','C-116'),('C-107','C-109')]:
+    crossing=[next(r for r in scheduled if r[4]==name) for name in ('C-12','C-10','C-9','C-11')]
+    for leaf in crossing:scheduled.remove(leaf)
+    at=next(i for i,d in enumerate(scheduled) if d[4]=='Port branch 36')
+    scheduled[at:at]=crossing
+    for first,second in [('C-114','C-116'),('C-107','C-109')]:
         leaf=next(d for d in scheduled if d[4]==second)
         scheduled.remove(leaf)
         scheduled.insert(next(i+1 for i,d in enumerate(scheduled) if d[4]==first),leaf)

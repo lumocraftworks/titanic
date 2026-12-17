@@ -14,14 +14,14 @@ try{
  for(const [label,id,branch,link,side] of rooms){
    const gate=atlas.links.find(g=>g.id===link)
    assert.deepEqual(gate.spaces.slice().sort(),[id,branch])
-   assert.deepEqual(gate.points,[['C',24,side*7.915]])
+   assert.deepEqual(gate.points,[['C',26.73,side*7.915]])
    const door=sys.leaves.find(d=>d.label===label)
    const fixtures=nav.fit28.filter(r=>r[0]===label)
    assert.deepEqual(fixtures.map(r=>r[1]),['WC','Bath','Basin'])
    for(const speed of [1,3,6]){
-     const p={x:side*7.915,y:-23.48,level:'C'}
+     const p={x:side*7.915,y:-27.195,level:'C'}
      const target=dir=>sys.target({x:p.x,z:-p.y,y:door.z+1.54},{x:0,z:dir},'C')
-     assert(target(1)===door)
+     assert(target(-1)===door)
      sys.set(door,true)
      for(let i=0;i<28;i++){
        sys.advance(1/60)
@@ -31,13 +31,13 @@ try{
            assert(Math.abs(x-u)>w/2+.04||Math.abs(s-v)>h/2+.04,label+' '+name)
        }
      }
-     assert(door.ds>.99)
+     assert(door.ds<-.99)
      for(const dir of [1,-1]){
-       for(let j=0;j<20;j++)walk(p,dir,0,Math.PI,.1/travelSpeed(speed),speed)
-       assert(Math.abs(p.y+(dir===1?25.48:23.48))<.001&&clear(p.x,p.y,'C'),JSON.stringify(p))
+       for(let j=0;j<20;j++)walk(p,dir,0,0,.1/travelSpeed(speed),speed)
+       assert(Math.abs(p.y+(dir===1?25.195:27.195))<.001&&clear(p.x,p.y,'C'),JSON.stringify(p))
        if(dir===1){
          sys.set(door,false);sys.advance(1)
-         assert(target(-1)===door)
+         assert(target(1)===door)
          sys.set(door,true);sys.advance(1)
        }
        legs++

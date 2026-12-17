@@ -72,7 +72,10 @@ for(const row of rooms){
  assert.deepEqual(windows.map(o=>o.s),stations?stations.split(' ').map(Number):[])
  for(let i=0;i<30;i++){
    const margin=Number(name.slice(2))>=33?.11:0
-   const X=l+margin+(r-l-2*margin)*(i+.5)/30,S=a+margin+(b-a-2*margin)*(i+.5)/30
+   // C-16–19 now have a 2.80 m return. A half-step of 46.7 mm
+   // would put the probe inside the 50 mm end wall at each corner.
+   const inset=b-a<3&&['C-16','C-17','C-18','C-19'].includes(name)?.06:margin
+   const X=l+margin+(r-l-2*margin)*(i+.5)/30,S=a+inset+(b-a-2*inset)*(i+.5)/30
    for(const h of [.12,.5,1,1.5,1.95,2.1,2.41]){
      for(const dir of [-1,1]){
        const edge=dir<0?l:r

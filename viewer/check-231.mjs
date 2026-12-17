@@ -22,12 +22,12 @@ for(const [room,outer,bath,f,t,i,o,span,beam] of [
   const [,,x,s,,,d]=fit[0]
   const [,,cx,cs]=fit.find(r=>r[1]==='Seat')
   const [,,wx,ws,ww,wh]=fit.find(r=>r[1]==='Basin')
-  assert(Math.abs(aft-end-1.04)<1e-5)
+  assert.equal(aft,end) // Study 238 moved the branch behind the baths.
   const [,,,left,right]=nav.accommodation.find(r=>r[0]===outer)
   const [,,bx,bs,bw,len]=nav.fit28.find(r=>r[0]===outer&&r[1]==='Bed')
   assert(Math.abs(bx)<10)
   const afterBed=bs+len/2
-  for(const at of [end,aft]){
+  for(const at of [22.96,24,aft]){
     const wall=column=>a+(f-column)*(at-a)/(f-t)
     const slope=(wall(o)-wall(i))/((right-left)*span/beam)
     const offset=Math.abs(bx)-bw/2-Math.min(Math.abs(left),Math.abs(right))
@@ -37,7 +37,7 @@ for(const [room,outer,bath,f,t,i,o,span,beam] of [
       'normal gap at bed corner',clearance.toFixed(3),
       'centreline approach behind washstand',(at-.05-ws-wh/2).toFixed(3))
     assert(wall(i)<wall(o))
-    if(at===aft)assert(wall(i)>afterBed+.05)
+    if(at>=aft)assert(wall(i)>afterBed+.05)
   }
   assert(Math.abs(x)<Math.abs(wx)-ww/2)
   function ray(material,pos,dir,near,far){

@@ -124,6 +124,29 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        if name in ('C-11','C-12','C-14','C-15','C-16','C-17','C-18','C-19'):
+            # Study 238. Keep the stacked pair inboard and a clear centre
+            # aisle from the common branch. Reverse C-14/15 about mid-room.
+            hand=1 if l>0 else -1
+            u,v=sorted([abs(l),abs(r)])
+            rev=name in ('C-14','C-15')
+            d=-1 if rev else 1
+            for x,sign in ((u+.52,hand),(v-.52,-hand)):
+                aft=rev or (b-a<3 and sign==-hand)
+                narrow=name in ('C-16','C-17') and sign==-hand
+                fixed('Bed',hand*(x+.07 if narrow else x),b-1.085 if aft else a+1.085,.70 if narrow else .84,1.97,sign,0)
+            end=a if rev else b
+            if b-a<3:
+                # Stagger the lowers. Turn the smaller press toward the
+                # aisle, with a seat ahead of the single and basin aft.
+                fixed('Basin',hand*(u+1.75),b-.34,.62,.48,1,1)
+                fixed('Press',hand*(u+.32),b-.40,.44,.58,hand,0)
+                fixed('Seat',hand*(v-.345),a+.345,.49,.49,-hand,0)
+                return
+            fixed('Basin',hand*(v-.485),end-d*.34,.73,.48,d,1)
+            fixed('Press',hand*(u+.495),end-d*.355,.79,.51,d,1)
+            fixed('Seat',(l+r)/2,end-d*.345,.49,.49,d,1)
+            return
         if name in ('C-9','C-10'):
             # Study 207. Figure 106 staggers No. 3 forward and puts
             # the D.T. and W along the same wall as the stacked pair.
@@ -380,7 +403,7 @@ def furnish(nav,batches,deck):
                 d.rod('buff',(j*(width/2-.034),0,z),(j*(width/2-.034),0,z+.14),.019,True)
 
 # Study 235. Compare only this forward group to figure 109.
-THREE235=('C-9','C-10','C-11','C-12','C-14','C-15')
+THREE235=('C-9','C-10','C-11','C-12','C-14','C-15','C-16','C-17','C-18','C-19')
 
 def loose(nav,batches,deck,inventory,level):
     from fittings import Parts

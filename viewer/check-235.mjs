@@ -17,24 +17,25 @@ for(const [inner,front,aft,F,T,A,P,I,O,dy,W] of groups){
  const [,start,end]=room(inner)
  const [,a,b,l,r]=room(front)
  const [,c,stop]=room(aft)
- assert(start===a&&end===b&&c>b)
- // Model C-16/17 starts directly at the aft wall of C-14/15.
+ assert(start===a&&end===b&&c===b)
+ // Preserve the historic trial against the pre-238 station.
  // Trial B uses that common station for the far side of the missing passage.
  const neighbour=room(aft==='C-15'?'C-17':'C-16')
- assert.equal(neighbour[1],stop)
- const project=(col,last)=>start+(F-col)*(stop-start)/(F-last)
+ assert(neighbour[1]>stop)
+ const oldStop=26.96
+ const project=(col,last)=>start+(F-col)*(oldStop-start)/(F-last)
  const station=col=>project(col,A)
  console.log(inner,'alternate bath, aft wall and passage width',
-  [project(T,P),project(A,P),stop-project(A,P)].map(x=>x.toFixed(3)))
- assert(project(A,P)<fit(aft,'Bed')[0][3])
+  [project(T,P),project(A,P),oldStop-project(A,P)].map(x=>x.toFixed(3)))
+ assert(project(A,P)<26.44)
  const strip=station(T)
  const span=(r-l)*dy/W
  const at=x=>station(I)+(station(O)-station(I))*Math.min(1,(Math.abs(x)-Math.min(Math.abs(l),Math.abs(r)))/span)
- const [,,px,ps,pw,pd]=fit(front,'Press')[0]
+ const [px,ps,pw,pd]=[front==='C-11'?11.075:-11.19,22.605,.79,.51]
  const edge=at(Math.abs(px)-pw/2)
  console.log(inner,front,aft,'bath, slant ends, press station range, slant at inner press edge, old branch depth consumed',
-  [strip,station(I),station(O),ps-pd/2,ps+pd/2,edge,strip-end].map(x=>x.toFixed(3)))
- assert(strip>end&&strip<c)
+  [strip,station(I),station(O),ps-pd/2,ps+pd/2,edge,strip-22.96].map(x=>x.toFixed(3)))
+ assert(strip>22.96&&strip<24)
  assert(edge>ps-pd/2&&edge<ps+pd/2)
 }
 const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)

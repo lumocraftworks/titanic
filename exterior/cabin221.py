@@ -4,7 +4,7 @@ from fittings import Parts
 
 def closet(part,L,D):
     assert abs(L-.285)<.001 and abs(D-.38)<.001
-    assert part.axis.y==-1 and abs(part.origin.y-24.385)<.001
+    assert part.axis.y==-1 and abs(part.origin.y-23.865)<.001
     p=Parts(part.batches,'Closet221',part.section,part.origin,(0,-1))
     # Replace the solid cylinder with an outer shell, rolled edge, inner
     # bowl and a small dark outlet. Keep the existing floor footprint.
