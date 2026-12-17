@@ -128,7 +128,8 @@ export function comments(snapshot,revisit){
    if(document.pointerLockElement)document.exitPointerLock()
    view=snapshot()
    get('locationLabel').textContent=[view.zone,view.room,view.heading].filter(Boolean).join(' · ')
-   status.textContent=warning
+   const stream=view.streaming
+   status.textContent=warning+(stream?'Loading report included · '+stream.loaded.length+' loaded · '+stream.pending.length+' pending · '+stream.failures.length+' recent failures':'')
    manual.hidden=true
    get('book').open=false
    modal.showModal()

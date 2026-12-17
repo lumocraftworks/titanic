@@ -19,10 +19,13 @@ export function lookAhead(speed,compact){
 export function roomDistance(boxes,eye,projected,loaded){
  // A room file can contain frames at different heights. Cull only when
  // the entire file is out of vertical range, retaining the old compact fit.
- if(!boxes.some(box=>Math.max(box.min.y-eye.y,eye.y-box.max.y)<(loaded?6:4)))return Infinity
+ const margin=loaded?6:4
  let distance=Infinity
  for(const box of boxes){
-   distance=Math.min(distance,box.distanceToPoint(eye),box.distanceToPoint(projected))
+   for(const point of [eye,projected]){
+     if(Math.max(box.min.y-point.y,point.y-box.max.y)<margin)
+       distance=Math.min(distance,box.distanceToPoint(point))
+   }
  }
  return distance
 }
@@ -38,6 +41,40 @@ export function regionPlan(s,compact,velocity,retained){
  return {required,wanted:[...new Set([...required,...(next?[next]:[]),...wanted])].slice(0,3)}
 }
 
+// End of the nearest adjoining flight. Use the surveyed floor on that
+// landing, including transverse stairs, rather than a constant deck height.
+export function stairAhead(stairs,floor,eye,level,vx,vz){
+ if(!floor||level==null)return
+ let nearest=4,result
+ const offset=eye.y-floor(eye.x,-eye.z,level)
+ for(const [index,[,lo,hi,axis,a,b,,cross]] of stairs.entries()){
+   if(level!==lo&&level!==hi&&level!==index)continue
+   const rising=level===index?(cross?vx:vz)*(b-a)>=0:level===lo
+   const start=rising?a:b,end=rising?b:a
+   const distance=level===index?0:Math.hypot((cross?axis:start)-eye.z,(cross?start:axis)-eye.x)
+   if(distance>=nearest)continue
+   const x=cross?end:axis,z=cross?axis:end
+   const y=floor(x,-z,rising?hi:lo)+offset
+   if(!Number.isFinite(y))continue
+   result=new T.Vector3(x,y,z)
+   nearest=distance
+ }
+ return result
+}
+
+export function project227(eye,heading,lateral,compact,target){
+ if(!eye)return
+ const predicted=eye.clone()
+ if(target&&Math.hypot(target.x-eye.x,target.s-eye.z)<3){
+   predicted.x=target.x
+   predicted.z=target.s
+ }else{
+   predicted.z+=lookAhead(heading,compact)
+   predicted.x+=lookAhead(lateral,compact)
+ }
+ return predicted
+}
+
 function release(group){
  const resources=new Set()
  group.traverse(o=>{
@@ -51,7 +88,7 @@ function release(group){
  })
  for(const resource of resources)resource.dispose()
 }
-export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}={}){
+export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=true,covered=true}={}){
  const identity=new T.Matrix4()
  const loader=new GLTFLoader(),live=new Map(),parked=new Map(),pending=new Map(),retry=new Map()
  const decks=typeof __DECKS__==='undefined'?{}:__DECKS__
@@ -59,9 +96,26 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>
     new T.Box3(new T.Vector3(...a),new T.Vector3(...b)))])
  let requested=new Set(),bytes=0,unloaded=0,lastMotion=0,heading=0
+ const failures=[],evictions=[],timings=[],started=new Map()
+ let required=[],waitSince=null,totalWaitMs=0,previous=null
+ function record(list,row){
+   list.push({...row,atMs:Math.round(performance.now())})
+   if(list.length>16)list.shift()
+ }
+ function diagnostics(){
+   const now=performance.now()
+   const missing=required.filter(name=>!live.has(name))
+   const waitMs=waitSince===null?0:Math.round(now-waitSince)
+   return {requested:['shell',...requested],loaded:['shell',...live.keys()],required:['shell',...required],
+     missing,ready:!missing.length,pending:[...pending.keys()],parked:[...parked.keys()],
+     inFlight:[...started].map(([name,t])=>({name,elapsedMs:Math.round(now-t)})),
+     failures:failures.slice(),evictions:evictions.slice(),timings:timings.slice(),waitMs,
+     totalWaitMs:Math.round(totalWaitMs)+waitMs,processedBytes:bytes,unloaded}
+ }
  async function download(name,signal){
    const url=name+'.glb'
    const options={signal,priority:name in fine?'low':'high'}
+   if(retry.has(name))options.cache='reload'
    if(compressed&&!(name in fine)){
      try{
        const response=await fetch(url+'.br',options)
@@ -69,21 +123,26 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
          const body=response.body.pipeThrough(new DecompressionStream('brotli'))
          return await new Response(body).arrayBuffer()
        }
+       record(failures,{name,stage:'brotli',status:response.status})
        await response.body?.cancel()
      }catch(e){
        if(signal?.aborted)throw e
+       record(failures,{name,stage:'brotli'})
      }
    }
    const response=await fetch(url,options)
-   if(!response.ok)throw Error(response.status)
+   if(!response.ok)throw Object.assign(Error('GLB HTTP '+response.status),{status:response.status})
    return response.arrayBuffer()
  }
  async function load(name,signal){
+   const begin=performance.now()
    const data=window.bundled?.[name]
    const buf=data?(Uint8Array.fromBase64?Uint8Array.fromBase64(data):Uint8Array.from(atob(data),c=>c.charCodeAt(0))).buffer:
      await download(name,signal)
+   const received=performance.now()
    bytes+=buf.byteLength
    const model=(await loader.parseAsync(buf,'')).scene
+   const decoded=performance.now()
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
    group.name=name
@@ -174,6 +233,8 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      obj.castShadow=obj.receiveShadow=true
      group.add(obj)
    }
+   record(timings,{name,bytes:buf.byteLength,fetchMs:Math.round(received-begin),
+     parseMs:Math.round(decoded-received),prepareMs:Math.round(performance.now()-decoded)})
    return group
  }
  const shell=await load('shell')
@@ -182,11 +243,12 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
  const preloadMargin=name=>live.has(name)?6:4
  const pieces=(region,height,preload=false)=>
    deckPieces(decks,region,height,preload?preloadMargin:undefined)
- function update(s,overview,compact,eye,velocity=0,section=null,height=eye?.y){
+ function update(s,overview,compact,eye,velocity=0,section=null,height=eye?.y,{x=eye?.x,lateral=0,level,target}={}){
    const now=performance.now()
-   if(overview)heading=0
+   if(overview||previous!==null&&Math.abs(previous-s)>4)heading=0
    else if(Math.abs(velocity)>.1){heading=velocity;lastMotion=now}
    else if(now-lastMotion>1500)heading=0
+   previous=s
    const {required:regions,wanted}=regionPlan(s,compact,heading,region=>{
      const key=decks[region]?region+'-deck-main':region
      return live.has(key)||pending.has(key)
@@ -194,18 +256,23 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
    if(section&&!regions.includes(section))regions.push(section)
    const walking=overview?[]:[...new Set([...regions,...wanted])].slice(0,3)
    const neighbours=walking.filter(n=>!regions.includes(n))
-   const required=overview?[]:regions.flatMap(n=>pieces(n,height))
+   required=overview?[]:regions.flatMap(n=>pieces(n,height))
    const ahead=neighbours.filter(region=>{
      const [start,end]=sections[region]
      return heading>0?start>s:heading<0&&end<s
    })
    const upcoming=(ahead.length?ahead:neighbours.slice(0,1)).flatMap(n=>pieces(n,height))
-   requested=new Set([...required,...upcoming])
+   // The camera can still be at the old station after a jump or in the
+   // lift car during a ride. Predict from the destination floor and station.
+   if(eye&&!overview&&Number.isFinite(height))eye=new T.Vector3(x,height,s)
+   const stair=eye&&!overview&&stairAhead(stairs,floor,eye,level,lateral,velocity)
+   const landings=stair?regions.flatMap(n=>pieces(n,stair.y)):[]
+   requested=new Set([...required,...landings,...upcoming])
    if(!overview)for(const region of regions){
      for(const name of pieces(region,height,true))requested.add(name)
    }
-   const projected=eye&&eye.clone()
-   if(projected)projected.z=s+lookAhead(heading,compact)
+   const projected=stair||project227(eye,heading,lateral,compact,target)
+   let urgent
    // Keep nearby cabins responsive while reserving priority for the next
    // walking section.
    if(eye&&!overview){
@@ -216,7 +283,9 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
        const distance=roomDistance(boxes,eye,projected,loaded)
        if(distance<(loaded?21:15))rooms.push([name,distance])
      }
-     for(const [name] of rooms.sort((a,b)=>a[1]-b[1]))requested.add(name)
+     rooms.sort((a,b)=>a[1]-b[1])
+     urgent=rooms.find(([n,d])=>d<3&&!live.has(n)&&!pending.has(n)&&!retry.has(n))?.[0]
+     for(const [name] of rooms)requested.add(name)
    }
    for(const region of neighbours)for(const name of pieces(region,height))requested.add(name)
    // Optional detail never blocks entry into the parent walking section.
@@ -229,7 +298,7 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      scene.remove(g)
      live.delete(n)
      if(!overview&&!(n in fine))parked.set(n,g)
-     else{release(g);unloaded++}
+     else{release(g);unloaded++;record(evictions,{name:n})}
      renderer.shadowMap.needsUpdate=true
    }
    for(const n of requested)if(parked.has(n)){
@@ -246,6 +315,7 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      const [name,group]=parked.entries().next().value
      parked.delete(name)
      release(group)
+     record(evictions,{name})
      unloaded++
    }
    for(const [n,controller] of pending)if(!requested.has(n))controller.abort()
@@ -255,6 +325,13 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      if(optional)pending.get(optional).abort()
    }
    const needStructure=required.some(n=>!live.has(n))
+   if(needStructure){
+     if(waitSince===null)waitSince=now
+   }else if(waitSince!==null){
+     totalWaitMs+=now-waitSince
+     waitSince=null
+   }
+   for(const name of retry.keys())if(!requested.has(name))retry.delete(name)
    // At running speed the short forward well can be crossed before the
    // bridge finishes downloading. Load both upcoming sections first.
    // Inside the boundary guard the next region is already required.
@@ -262,23 +339,35 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
    const crossing=regions.length>1
    const waitingAhead=upcoming.some(n=>!live.has(n)&&!retry.has(n))
    const prioritizeRoute=Math.abs(velocity)>3&&(crossing||waitingAhead)
-   for(const name of requested){
+   // Reserve one structural slot and one immediately useful room slot.
+   // Previously a whole neighbouring deck could starve the room at a door.
+   const queue=urgent&&!prioritizeRoute?[urgent,...requested]:requested
+   for(const name of queue){
      if(live.has(name)||pending.has(name)||performance.now()<retry.get(name)||pending.size>=2)continue
      if(needStructure&&!required.includes(name))continue
-     if(prioritizeRoute&&!upcoming.includes(name)&&!required.includes(name))continue
+     if(prioritizeRoute&&!upcoming.includes(name)&&!required.includes(name)&&!landings.includes(name))continue
      // Leave one slot free for a newly predicted walking section when
      // only optional geometry remains in the queue.
      if(name in fine&&[...pending.keys()].some(n=>n in fine))continue
      const ctrl=new AbortController()
      pending.set(name,ctrl)
+     started.set(name,performance.now())
+     // Bound stalled transfers. A movement cancellation is not a failure.
+     let timedOut=false
+     const timer=setTimeout(()=>{timedOut=true;ctrl.abort()},30000)
      load(name,ctrl.signal).then(group=>{
        if(ctrl.signal.aborted||!requested.has(name)){release(group);return}
        live.set(name,group);scene.add(group);retry.delete(name)
        renderer.shadowMap.needsUpdate=true
      }).catch(err=>{
-       if(ctrl.signal.aborted)return
+       if(ctrl.signal.aborted&&!timedOut)return
+       record(failures,{name,stage:timedOut?'timeout':'load',status:err?.status||null})
        console.warn(name,err);retry.set(name,performance.now()+3000)
-     }).finally(()=>pending.delete(name))
+     }).finally(()=>{
+       clearTimeout(timer)
+       started.delete(name)
+       pending.delete(name)
+     })
    }
    // Never let the player enter an unloaded collision zone.
    return overview||required.every(n=>live.has(n))
@@ -315,5 +404,5 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      }
    }
  }
- return {update,closeDetail,live,pending,retry,get bytes(){return bytes},get unloaded(){return unloaded}}
+ return {update,closeDetail,diagnostics,live,pending,retry,get bytes(){return bytes},get unloaded(){return unloaded}}
 }

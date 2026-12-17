@@ -397,3 +397,7 @@ The [B Deck window register](spaces/bays194.csv) records [remaining conflicts wi
 ## Studies 221–224
 
 [Exhibit 14b](https://catalog.archives.gov/id/5722336) informs the [bathroom comparison](sprint221.md). The [Olympic panel](https://www.encyclopedia-titanica.org/honour_and_glory.html) supports the [clock relief](sprint222.md). The [inquiry accommodation report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) gives context for the [stern exits](sprint223.md). [Figure 72](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/67-OneOfTheRefrigeratingEngines-500.jpg) guides the [Hall fittings](sprint224.md).
+
+## Studies 225–228
+
+The [failed publication log](https://github.com/lumocraftworks/titanic/actions/runs/50122523516) and [windlass study](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Windlass-article.pdf#page=4) inform [publication checks and the forecastle crossing](sprint225.md). Compare the [new geometry batches](sprint226.md) and [landing prefetch](sprint227.md) with the [previous loader](https://github.com/lumocraftworks/titanic/blob/0a3c88a9a63c7217e3d44c0d935e660e2122afcb/viewer/stream.js). [Loading reports](sprint228.md) include [renderer counters](https://threejs.org/docs/#WebGLRenderer.info).

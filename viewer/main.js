@@ -5,6 +5,7 @@ import {sectionViewer} from './section52.js'
 import {dashboard} from './dashboard65.js'
 import {destinations} from './destinations.js'
 import {lighting} from './lighting.js'
+import {streamReport228,bindReport228} from './report228.js'
 import {comments} from './comments.js'
 import {touchControls} from './touch.js'
 import * as T from 'three'
@@ -13,7 +14,7 @@ import {mirrorPool} from './mirror220.js'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
 import {clear,useDoorCollision,q,escapeAt} from './walk.js'
-import {p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom} from './walk.js'
+import {stepLift225,p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
  if(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch')
@@ -100,7 +101,7 @@ async function init(){
    }else if(target)stepClearUntil=doors.set(target,!target.open,camera.position)?0:performance.now()+1200
    action.blur()
  }
- const manager=await stream(scene,renderer,{doors,lowerWire:params.get('wires')!=='1',covered:params.get('boats')!=='open'})
+ const manager=await stream(scene,renderer,{doors,stairs:nav.stairs,floor,lowerWire:params.get('wires')!=='1',covered:params.get('boats')!=='open'})
  function add(geo,mat,x,y,z,parent=scene){
   const obj=new T.Mesh(geo,mat)
   obj.position.set(x,z,-y);obj.castShadow=obj.receiveShadow=true
@@ -490,6 +491,8 @@ async function init(){
    $('planLink').textContent=onFloor?'My position & walking routes ↗':'Explore deck plans & walking routes ↗'
  })
  const activeCamera=()=>overview&&profile?parallel:camera
+ const streamReport=()=>streamReport228(manager,renderer,compact,speeds[pace],pos)
+ bindReport228(streamReport)
  if(__LOCAL_NOTES__)comments(()=>{
    keys.clear();touch.reset();drag=null
    const cam=activeCamera(),ray=new T.Raycaster()
@@ -503,7 +506,7 @@ async function init(){
    const room=__ROOMS__.filter(([,d,,a,b,l,r])=>deck===d&&a<=-y&&-y<=b&&l<=x&&x<=r).sort((a,b)=>area(a)-area(b))[0]
    const cabin=!overview&&level==='B'&&forwardRoom(x,-y)
    const fitted=overview?-1:nav.lowerRooms.findIndex(([k,a,b,l,r])=>k===level&&a<=-y&&-y<=b&&l<=x&&x<=r)
-   return {build:__BUILD__,deck,room:cabin?forwardCode(cabin[0])+' '+cabin[0]:fitted>=0?'R36-'+String(fitted+1).padStart(3,'0'):room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
+   return {streaming:streamReport(),build:__BUILD__,deck,room:cabin?forwardCode(cabin[0])+' '+cabin[0]:fitted>=0?'R36-'+String(fitted+1).padStart(3,'0'):room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
      direction:cam.getWorldDirection(new T.Vector3()).toArray(),hit:hit?{point:hit.point.toArray(),object:hit.object.name||hit.object.parent?.name,face:hit.faceIndex}:null,
      covered:params.get('boats')!=='open',lowerWire:params.get('wires')!=='1',zone:$('zone').textContent,mode:overview?'orbit':'walk',
      study:overview?study:null,orbit:overview?[range,focus,elevation,targetX]:null,walk:overview?null:{x,y,level,standing},
@@ -589,9 +592,11 @@ async function init(){
    // A jump changes the walking position before this frame updates the camera.
    lifts.step(Math.min(.33,elapsed),overview||climb||tour,dialog()||document.hidden)
    const height=lifts.loadingHeight(eye)??(overview?null:climb?camera.position.y:floor(pos.x,pos.y,pos.level)+eye)
-   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null,height)
+   const lateral=overview||climb||lifts.active?0:travelSpeed(paceNow)*(s*Math.cos(yaw)+f*Math.sin(yaw))/Math.max(1,Math.hypot(f,s))
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null,height,{x:pos.x,lateral,level:pos.level,target})
    lifts.ready(ready)
    $('notice').hidden=ready
+   if(!$('stats').hidden)$('stats').dataset.stream=JSON.stringify(streamReport())
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(guiding&&ready)guide(dt,paceNow)
    if(!lifts.active&&!climb&&!overview&&ready&&(f||s)){
@@ -630,7 +635,7 @@ async function init(){
        camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
      }
      if(t===1){if(climb.crew||climb.section){keys.clear();touch.reset()}Object.assign(pos,to);climb=null}
-   }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
+   }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye+stepLift225(pos),-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    lifts.camera(camera,eye)
    }
@@ -698,7 +703,7 @@ async function init(){
      lights.render(parallel,compact)
    }else if(climb?.section)renderSection(renderer,camera.aspect,climb)
    else lights.render(camera,compact)
-   if(__LOCAL_NOTES__)$('comment').disabled=!ready||!!climb
+   if(__LOCAL_NOTES__)$('comment').disabled=!!climb
    metrics(now)
    requestAnimationFrame(frame)
  }
