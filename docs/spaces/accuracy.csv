@@ -495,8 +495,8 @@ G010,G,Squash racquets court,plan envelope,9.144,6.096,X732,,,,squash court,SB89
 G011,G,Third-class rooms by court,estimate,10.5964,10.952,X1079 X1254,,,X1238,unreviewed,S18,,,,individual boundaries and access,,
 G012,G,Court aft landing,plan envelope,1.4524,6.096,X104 X732,,,X1211 X1238,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 G013,G,Mail and racquets passage,plan envelope,10.5964,1.602,X890,,,X182 X1080 X1211,unreviewed,S18,,,,individual boundaries and access,,
-G014,G,Mail sorting desks,estimate,10.5964,1.55,X181,,,X1080 X1081,unreviewed,S18,,,,individual boundaries and access,,
-G015,G,Sea post office,estimate,10.5964,7.8,,,,X1081,unreviewed,S18,,,,individual boundaries and access,,
+G014,G,Mail sorting desks,estimate,10.5964,1.94,X181 X1081,,,X1080,unreviewed,S18,,,,individual boundaries and access,,
+G015,G,Sea post office,estimate,10.5964,7.41,X1081,,,,unreviewed,S18,,,,individual boundaries and access,,
 G016,G,Port wing bunker 6,plan envelope,16.4592,9,X1515,,,X265,unreviewed,S18,,,,individual boundaries and access,,
 G017,G,Boiler casing 6,plan envelope,16.4592,10,,,,X214 X215,unreviewed,S18,,,,individual boundaries and access,,
 G018,G,Starboard wing bunker 6,plan envelope,16.4592,9,X1516,,,X266,unreviewed,S18,,,,individual boundaries and access,,

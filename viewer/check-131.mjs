@@ -31,7 +31,7 @@ try{
  for(const door of leaves){
    const {x,s,level:k}=door,hand=-1,wide=s>16,dir=s<14?-1:1
    const fixtures=nav.fittings63.filter(([K,u,S])=>K===k&&u<0&&(wide?
-     Math.abs(S-s)<.8:Math.abs(S-(s+dir*1.0075))<.01&&Math.abs(u-x)<.84))
+     Math.abs(S-s)<.8:Math.abs(S-(s+dir*1.0625))<.01&&Math.abs(u-x)<.84))
    const bunks=fixtures.filter(t=>t[5]==='bunk'),wash=fixtures.filter(t=>t[5]==='wash')
    assert.equal(bunks.length,wide?2:1)
    assert.equal(wash.length,wide?1:0)

@@ -90,6 +90,13 @@ def fit(w,a,b,l,r,door=0):
     elif door:
         for j in (-1,1):
             place(l+OFFSET if j<0 else r-OFFSET,(a+b)/2,0,-j*w.hand)
+    elif w.k=='g' and abs(l-4.95)<.001 and abs(r-7.68)<.001 and b<=6.561:
+        # Study 176. Retain the six working bays and their doors. Place a
+        # pair of stacks on each side of the hatch's mid-length, keeping
+        # clear of the comparative cross division and each door swing.
+        x=r-LENGTH/2-.083
+        if a>0:place(x,a+OFFSET,-1,0)
+        if b<6:place(x,b-OFFSET,1,0)
     elif r-l<3.0:
         place(r-OFFSET,(a+b)/2,0,-w.hand)
     else:

@@ -495,8 +495,8 @@ G010,G,Squash racquets court,P,11.58,20.724,-3.048,3.048,-13.4112,plan envelope,
 G011,G,Third-class rooms by court,C,11.58,22.1764,-14,-3.048,-13.4112,estimate,X1079 X1238 X1254
 G012,G,Court aft landing,R,20.724,22.1764,-3.048,3.048,-13.4112,plan envelope,X104 X732 X1211 X1238
 G013,G,Mail and racquets passage,R,11.58,22.1764,3.048,4.65,-13.4112,plan envelope,X182 X890 X1080 X1211
-G014,G,Mail sorting desks,S,11.58,22.1764,4.65,6.2,-13.4112,estimate,X181 X1080 X1081
-G015,G,Sea post office,S,11.58,22.1764,6.2,14,-13.4112,estimate,X1081
+G014,G,Mail sorting desks,S,11.58,22.1764,4.65,6.59,-13.4112,estimate,X181 X1080 X1081
+G015,G,Sea post office,S,11.58,22.1764,6.59,14,-13.4112,estimate,X1081
 G016,G,Port wing bunker 6,H,22.1764,38.6356,-14,-5,-13.4112,plan envelope,X265 X1515
 G017,G,Boiler casing 6,V,22.1764,38.6356,-5,5,-13.4112,plan envelope,X214 X215
 G018,G,Starboard wing bunker 6,H,22.1764,38.6356,5,14,-13.4112,plan envelope,X266 X1516

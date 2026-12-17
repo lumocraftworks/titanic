@@ -1398,7 +1398,7 @@ X1077,threshold,Galley and bakery approach,model · saloon to galley passage · 
 X1078,review,Galley · closed face beside X1077,no direct galley opening shown · check pantry division,,F052 F046,1,F,109.74,10.0,
 X1079,open edge,Port baggage approach,model · baggage approach inferred,1.34,G007 G011,1,G,11.58,-3.91,
 X1080,open edge,Mail sorting approach,inferred · sorting approach,,G014 G013,1,G,12.7,4.65,
-X1081,door,Sea post office,inferred,,G015 G014,1,G,16.8782,6.2,
+X1081,door,Sea post office,model · office entrance inferred,,G015 G014,1,G,20.0,6.59,g
 X1082,door,No. 5 forward coal pocket,inferred,,G023 G022,1,G,39.8578,7.97,
 X1083,door,Engineer store,model · G plate · opening inferred,0.825,G038 G039,1,G,123.1104,-11.71,i
 X1084,door,Dry stores,model · G plate · opening inferred,0.825,G042 G043,1,G,148.45,-11.71,i

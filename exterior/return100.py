@@ -43,6 +43,9 @@ def valves(q,nav,batches):
         for a,b in [(127.27,128.25),(131,131.98),(135.16,136.17)]:
             x=hand*1.84
             d=Parts(batches,'SteamPair100',zone(a),(x,a,low))
+            if a<135:
+                from feed177 import pair
+                pair(d,-hand,b-a)
             H=2.14 if a>135 else 2.27
             X=-hand*.287
             d.rod('iron',(X,-.209,H),(X,a-b-.209,H),.047,True,12)

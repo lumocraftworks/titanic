@@ -565,7 +565,7 @@ X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,infer
 X1075,Estimated access reservation,F,45.172799999999995,5.48,Bath service strip,F023 F024,inferred,,,,No reflected match
 X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · forward door · comparative plan,1019,LowerLeaf,,No reflected match
 X1077,Open circulation in model,F,109.74,4.32,Galley and bakery approach,F051 F046,model · saloon to galley passage · historical width uncertain,,,,No reflected match
-X1081,Estimated access reservation,G,16.8782,6.2,Sea post office,G015 G014,inferred,,,,No reflected match
+X1081,Moving assembly,G,20.0,6.59,Sea post office,G015 G014,model · office entrance inferred,941,LowerLeaf,,No reflected match
 X1082,Estimated access reservation,G,39.8578,7.97,No. 5 forward coal pocket,G023 G022,inferred,,,,No reflected match
 X1083,Moving assembly,G,123.1104,-11.71,Engineer store,G038 G039,model · G plate · opening inferred,984,LowerLeaf,X1259,Matching families
 X1084,Moving assembly,G,148.45,-11.71,Dry stores,G042 G043,model · G plate · opening inferred,987,LowerLeaf,,No reflected match

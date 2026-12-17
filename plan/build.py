@@ -605,6 +605,9 @@ for old,current in [(1175,858),(1176,859)]:
     assert set(candidate['spaces'])==set(links[current-1]['spaces'])
     candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
+# Study 174. Move the provisional marker off the mail stair cheek.
+assert set(links[1080]['spaces'])=={'G015','G014'}
+links[1080].update(points=[['G',20.0,6.59,'g']],grade='model · office entrance inferred')
 # Study 170. Register the forward of two stewards' openings.
 # The aft entrance is an independent leaf on the same room.
 assert set(links[1075]['spaces'])=={'F029','F030'}

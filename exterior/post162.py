@@ -6,13 +6,15 @@ def fit(w):
     def unit(name,x,s,width,length):
         w.nav.setdefault('post162',[]).append(['g',x,s,width,length,name])
         w.nav['obstacles'].append(['g',s-length/2,s+length/2,x-width/2,x+width/2])
-        t=Parts(w.batches,name+'162',zone(s),(x,s,w.deck(x,s,'g')))
+        axis=(0,-1) if name=='Sorting' else (1,0)
+        t=Parts(w.batches,name+'162',zone(s),(x,s,w.deck(x,s,'g')),axis)
         def foot(u,v):
-            return w.deck(x+u,s-v,'g')-t.origin.z
+            dx,ds=axis
+            return w.deck(x+dx*u+ds*v,s+ds*u-dx*v,'g')-t.origin.z
         return t,foot
 
-    # Walk up to the inboard edge. Case backs against the outboard lining.
-    t,z=unit('Sorting',9.60,20,.86,2.88)
+    # Study 174. Work at the aft side of the transverse case.
+    t,z=unit('Sorting',8.61,17.22,2.88,.86)
     for v in (-1.33,0,1.33):
         for u in (-.34,.34):
             h=z(u,v)
@@ -32,7 +34,7 @@ def fit(w):
         for j in range(5):
             t.box('buff',.029,v,.974+j*.174,.013,.028,.046,True)
     # Separate light frame with three open hoops for sacks.
-    t,z=unit('BagStand',9.12,12.8,.67,1.87)
+    t,z=unit('BagStand',7.98,14.10,.67,1.87)
     for u in (-.27,.27):
         for v in (-.86,.86):
             t.rod('iron',(u,v,z(u,v)-.002),(u,v,.92),.021,True)

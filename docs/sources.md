@@ -345,3 +345,7 @@ Read the [engine oil tank symbols](sprint166.md) on the [G plate](https://titani
 ## Studies 170–173
 
 [Paul Lee’s paired comparison](https://paullee.com/titanic/f_deck_comp.jpg) distinguishes the [port pressing room and crew quarters](sprint170.md) from Olympic’s electric baths. Compare [Archer’s evidence](https://www.titanicinquiry.org/USInq2/AmInq07Archer01.php) and the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) with the [seamen’s room](sprint171.md) and [after passage ends](sprint173.md). [Figure 68](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/65c-TwoOfTheEvaporators-500.jpg) shows the heating grid doors and shoulders of the [Quiggin evaporators](sprint172.md).
+
+## Studies 174–177
+
+[The G Deck comparison](https://paullee.com/titanic/g_deck_comp.jpg) separates Olympic’s open berths from Titanic’s fitted rooms. See the [registered letter enclosure](sprint174.md), [court-side cabins](sprint175.md) and [No. 2 hatch bays](sprint176.md). The [figure 67 works photograph](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/65b-OnePairOfVerticalDirectActingFeedPumps-500.jpg) informs the [paired feed controls](sprint177.md).

@@ -10,7 +10,7 @@ assert(clear(startX,startY,level))
 assert(nav.thirdWash59.some(([k,x,s])=>k===level&&x>startX&&Math.abs(startY+s)<.01))
 const beds=nav.thirdBerths59
 assert.equal(rooms.length,55)
-assert.equal(beds.length,87)
+assert.equal(beds.length,89)
 assert.equal(nav.thirdWash59.length,24)
 for(const [k,a,b,l,r] of rooms){
  const inside=([K,x,s])=>K===k&&x>l&&x<r&&s>a&&s<b
@@ -51,5 +51,5 @@ for(const region of ['well','bridge','after','stern']){
    }
  })
 }
-assert.equal(found.size,198)
-console.log('55 rooms, 174 mattress tiers and 24 washstands checked in four regional exports')
+assert.equal(found.size,202)
+console.log('55 rooms, 178 mattress tiers and 24 washstands checked in four regional exports')

@@ -205,8 +205,8 @@ Boat,R36-176,8.9,58.4,T,6.1,11,f,354,T 35 A 33 B 32 W L 1 U 8 E 10 f,survey and 
 Boat,R36-177,8.9,58.4,T,6.1,0.4,g,342,T 35 A 33 B 32 W L 1 U 8 E 10 f 12 g,survey and local return
 Boat,R36-178,8.9,58.4,T,6.1,2.9,g,350,T 35 A 33 B 32 W L 1 U 8 E 10 f 12 g,survey and local return
 Boat,R36-179,8.9,58.4,T,6.1,5.3,g,351,T 35 A 33 B 32 W L 1 U 8 E 10 f 12 g,survey and local return
-Boat,R36-180,8.9,58.4,T,7.7,20,g,380,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,survey and local return
-Boat,R36-181,8.9,58.4,T,7.1,12.7,g,405,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,survey and local return
+Boat,R36-180,8.9,58.4,T,7.7,20,g,383,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,survey and local return
+Boat,R36-181,8.9,58.4,T,6.6,12.7,g,408,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,survey and local return
 Boat,R36-182,8.9,58.4,T,-6.2,0.6,f,350,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-183,8.9,58.4,T,-6.2,2.9,f,344,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-184,8.9,58.4,T,-6.2,5.3,f,333,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
@@ -271,10 +271,10 @@ Boat,R36-242,8.9,58.4,T,12.3,129.1,l,593,T 47 A 90 B 89 C 88 d j 72 p 71 k E 109
 Boat,R36-243,8.9,58.4,T,12.3,132.6,l,575,T 47 A 90 B 89 C 88 d j 72 p 71 k E 109 l,survey and local return
 Boat,R36-244,8.9,58.4,T,12.3,136.1,l,564,T 47 A 90 B 89 C 88 d j 72 p 71 k E 109 l,survey and local return
 Boat,R36-245,8.9,58.4,T,5.6,9.1,g,417,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,survey and local return
-Boat,R36-246,8.9,58.4,T,-7.7,12.7,g,338,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
-Boat,R36-247,8.9,58.4,T,-9.4,12.7,g,344,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
-Boat,R36-248,8.9,58.4,T,-7.7,15.8,g,338,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
-Boat,R36-249,8.9,58.4,T,-9.4,15.8,g,343,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
+Boat,R36-246,8.9,58.4,T,-7.7,12.7,g,339,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
+Boat,R36-247,8.9,58.4,T,-9.4,12.7,g,341,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
+Boat,R36-248,8.9,58.4,T,-7.7,15.7,g,339,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
+Boat,R36-249,8.9,58.4,T,-9.4,15.7,g,341,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
 Boat,R36-250,8.9,58.4,T,-9.3,17.9,g,360,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
 Boat,R36-251,8.9,58.4,T,-9.3,19.6,g,364,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
 Boat,R36-252,8.9,58.4,T,-9.3,21.3,g,369,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
@@ -341,3 +341,4 @@ Boat,R36-312,8.9,58.4,T,-10.6,60.9,f,470,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey
 Boat,R36-313,8.9,58.4,T,-8.1,57.4,f,471,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-314,8.9,58.4,T,-10.1,57.4,f,471,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-315,8.9,58.4,T,-11.9,57.4,f,473,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-316,8.9,58.4,T,8.9,14,g,403,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,survey and local return

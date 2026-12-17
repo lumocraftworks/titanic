@@ -178,8 +178,8 @@ R36-176,F,f,Third-class forward berths,9.55,12.46,4.95,9.64,11.005,4.95,0.825,0.
 R36-177,G,g,Forward third-class cabin,-0.78,1.6667,4.95,7.68,0.4433,4.95,0.825,0.327,inferred
 R36-178,G,g,Forward third-class cabin,1.6667,4.1133,4.95,7.68,2.89,4.95,0.825,0.7919,inferred
 R36-179,G,g,Forward third-class cabin,4.1133,6.56,4.95,7.68,5.3367,4.95,0.825,1.2408,inferred
-R36-180,G,g,Sea post office,17.96,22.04,6.59,10.16,20.0,6.59,0.825,0.8738,inferred
-R36-181,G,g,Mail sorting room,11.58,14.02,5.41,9.64,12.7,5.41,0.825,0.4968,inferred
+R36-180,G,g,Sea post office,15.24,22.04,6.59,10.16,20.0,6.59,0.825,0.5112,inferred
+R36-181,G,g,Mail sorting room,11.58,14.02,5.41,7.56,12.7,5.41,0.825,2.5768,inferred
 R36-182,F,f,Forward third-class cabin,-0.62,1.76,-7.59,-5.05,0.57,-5.05,0.825,1.1564,inferred
 R36-183,F,f,Forward third-class cabin,1.76,4.14,-7.59,-5.05,2.95,-5.05,0.825,1.5913,inferred
 R36-184,F,f,Forward third-class cabin,4.14,6.52,-7.59,-5.05,5.33,-5.05,0.825,2.0016,inferred
@@ -244,10 +244,10 @@ R36-242,F,l,Assistant engineers,127.412,130.838,11.71,13.44,129.125,11.71,0.825,
 R36-243,F,l,Assistant engineers,130.918,134.344,11.71,13.44,132.631,11.71,0.825,0.4581,inferred
 R36-244,F,l,Assistant engineers,134.424,137.85,11.71,13.44,136.137,11.71,0.825,0.4554,inferred
 R36-245,G,g,First-class baggage,6.72,11.45,4.53,9.02,9.085,4.53,0.825,0.3438,inferred
-R36-246,G,g,Third-class room by court,11.66,13.675,-8.24,-6.56,13.675,-7.726,0.825,1.909,inferred
-R36-247,G,g,Third-class room by court,11.66,13.675,-9.92,-8.24,13.675,-9.406,0.825,0.229,inferred
-R36-248,G,g,Third-class room by court,14.795,16.81,-8.24,-6.56,14.795,-7.726,0.825,2.3694,inferred
-R36-249,G,g,Third-class room by court,14.795,16.81,-9.92,-8.24,14.795,-9.406,0.825,0.6894,inferred
+R36-246,G,g,Third-class room by court,11.66,13.785,-8.24,-6.56,13.785,-7.726,0.825,1.909,inferred
+R36-247,G,g,Third-class room by court,11.66,13.785,-9.92,-8.24,13.785,-9.406,0.825,0.229,inferred
+R36-248,G,g,Third-class room by court,14.685,16.81,-8.24,-6.56,14.685,-7.726,0.825,2.354,inferred
+R36-249,G,g,Third-class room by court,14.685,16.81,-9.92,-8.24,14.685,-9.406,0.825,0.674,inferred
 R36-250,G,g,Third-class room by court,16.89,18.6133,-10.41,-4.53,17.7517,-4.53,0.825,0.4846,inferred
 R36-251,G,g,Third-class room by court,18.6133,20.3367,-10.41,-4.53,19.475,-4.53,0.825,0.7079,inferred
 R36-252,G,g,Third-class room by court,20.3367,22.06,-10.41,-4.53,21.1983,-4.53,0.825,0.9256,inferred
@@ -314,3 +314,4 @@ R36-312,F,f,Turkish bath attendants,59.76,62.8,-13.1,-9.94,59.76,-10.62,0.825,0.
 R36-313,F,f,Female Turkish bath attendants,56.18,58.55,-9.01,-7,58.55,-8.08,0.825,4.7413,inferred
 R36-314,F,f,Baggage master and racquets instructor,56.18,58.55,-11.1,-9.01,58.55,-10.08,0.825,2.6513,inferred
 R36-315,F,f,Second steward,56.18,58.55,-13.1,-11.1,58.55,-11.91,0.825,0.6513,inferred
+R36-316,G,g,Registered letters,12.47,15.24,7.56,9.64,15.24,8.95,0.825,0.6314,inferred

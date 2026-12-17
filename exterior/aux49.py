@@ -27,13 +27,17 @@ def build(q,nav,batches):
     def direct(name,x,s,bore,stroke,steam):
         d=item(name,x,s,.82,.82,bore=bore,stroke=stroke,steam=steam)
         d.box('port',0,0,0,.8,.8,.13,True)
-        barrel=stroke*IN+.14
-        drum(d,0,0,.13,barrel,bore*IN/2+.035)
-        drum(d,0,0,barrel+.89,barrel,steam*IN/2+.04)
-        for j in [-1,0,1]:
-            u=j*.254
-            d.rod('buff' if not j else 'iron',(u,0,.13+barrel),(u,0,.89+barrel),.054 if not j else .03,True,12)
-        d.pipe('buff',[(0,.12,barrel+1.07),(0,.36,barrel+1.07),(0,.36,.38),(0,.16,.38)],.044,True)
+        if name=='MainFeed':
+            from feed177 import engine
+            engine(d,-1 if x>0 else 1,inventory[-1][5])
+        else:
+            barrel=stroke*IN+.14
+            drum(d,0,0,.13,barrel,bore*IN/2+.035)
+            drum(d,0,0,barrel+.89,barrel,steam*IN/2+.04)
+            for j in [-1,0,1]:
+                u=j*.254
+                d.rod('buff' if not j else 'iron',(u,0,.13+barrel),(u,0,.89+barrel),.054 if not j else .03,True,12)
+            d.pipe('buff',[(0,.12,barrel+1.07),(0,.36,barrel+1.07),(0,.36,.38),(0,.16,.38)],.044,True)
         d.rod('iron',(.12,0,.42),(.34,0,.42),.082,True,12)
         for j in (-1,1):
             d.rod('iron',(.34,0,.42),(.34,0,.42+j*.29),.082,True,12)

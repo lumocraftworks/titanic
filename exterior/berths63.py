@@ -133,7 +133,9 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
     s=(a+b)/2
     if door and r-l<2:
         # Narrow return beside the court. Shift the doorway clear of the stack.
-        bunk(l+.363,s,0,w.hand,w.hand*door,1.9,.59)
+        # Study 175. The four court bays now clear the standard trial frame.
+        length=1.95 if name=='Third-class room by court' else 1.9
+        bunk(l+.363,s,0,w.hand,w.hand*door,length,.59)
     elif door and b-a<2.05:
         bunk(x,s+door*((b-a)/2-.405),door,0,w.hand*door)
         basin(l+.32,s-door*.27,0,w.hand)

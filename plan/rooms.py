@@ -335,7 +335,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,*court,'P|Squash racquets court')
     one(d,fore,W['D'],-14,-court[3],'C|Third-class rooms by court')
     one(d,court[1],W['D'],court[2],court[3],'R|Court aft landing')
-    band(d,fore,W['D'],court[3],(4.65,'R|Mail and racquets passage'),(6.2,'S|Mail sorting desks'),(14,'S|Sea post office'))
+    band(d,fore,W['D'],court[3],(4.65,'R|Mail and racquets passage'),(6.59,'S|Mail sorting desks'),(14,'S|Sea post office'))
     for letter,nextletter,n in zip('DEFGHJ','EFGHJK',range(6,0,-1)):
         a,b=W[letter],W[nextletter]
         one(d,a,b,-14,-5,'H|Port wing bunker '+str(n))

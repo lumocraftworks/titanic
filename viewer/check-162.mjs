@@ -26,7 +26,7 @@ for(const [k,x,s,w,h,name] of nav.post162){
  const iron=parts.get((table?'bridge.Sorting':'well.BagStand')+'162.iron')
  for(const u of table?[-.34,.34]:[-.27,.27]){
    for(const v of table?[-1.33,0,1.33]:[-.86,.86]){
-     const X=x+u,S=s+v,H=floor(X,-S,k)
+     const X=x+(table?v:u),S=s+(table?u:v),H=floor(X,-S,k)
      const hits=new Raycaster(new Vector3(X,H-.03,S),new Vector3(0,1,0),0,.04).intersectObject(iron,false)
      assert(hits.length&&Math.abs(hits[0].point.y-H)<.003,[name,X,S,H,hits[0]?.point.y])
    }
@@ -34,15 +34,15 @@ for(const [k,x,s,w,h,name] of nav.post162){
 }
 const cabinet=parts.get('bridge.Sorting162.deck')
 for(let i=0;i<12;i++)for(let j=0;j<5;j++){
- const h=floor(9.60,-20,'g')+1.028+j*.174
- const ray=new Raycaster(new Vector3(9,h,20+(i-5.5)*.231),new Vector3(1,0,0))
+ const h=floor(8.61,-17.22,'g')+1.028+j*.174
+ const ray=new Raycaster(new Vector3(8.61+(i-5.5)*.231,h,18),new Vector3(0,0,-1))
  const stop=ray.intersectObject(cabinet,false)[0]
- assert(Math.abs(stop.point.x-9.971)<.001)
+ assert(Math.abs(stop.point.z-16.849)<.001)
 }
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(doors.blocks)
 try{
- for(const [x,s,start,end] of [[6.59,20,5.93,8.52],[5.41,12.7,4.11,8.17],[-4.53,8.555,-3.91,-6.84],[4.53,9.085,3.91,6.84]]){
+ for(const [x,s,start,end] of [[6.59,20,5.93,8.52],[5.41,12.7,4.11,6.68],[-4.53,8.555,-3.91,-6.84],[4.53,9.085,3.91,6.84]]){
    const d=doors.leaves.find(d=>d.level==='g'&&Math.hypot(d.x-x,d.s-s)<.001)
    assert(d)
    for(const speed of [1,3,6]){

@@ -92,6 +92,9 @@ export async function inspectBank(level,ids,regions,margin=.2){
       check(probe(['shell.deck'],u,v,foot,0,0,-1),foot,'floor')
       check(probe(wall,u,v,2.1,0,0,1,level==='N'?.35:.3),head-2.1,'overhead')
       check(probe(wall,u,v,head+(engineer?.05:.09),0,0,-1),engineer?.01:.05,'cap')
+      // Study 174. The registered-letter threshold shared with room 180
+      // is probed as the primary entrance of 316.
+      if(i===180&&!across&&sign<0&&Math.abs(X-8.95)<=.43)continue
       if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=.43))continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){

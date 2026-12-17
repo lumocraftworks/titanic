@@ -402,8 +402,9 @@ import public55
 public55.fit(q,routes,batches,deck_z)
 import suite102, standard103, third104, suite107, plant109
 for study in (suite102,standard103,third104,suite107,plant109):study.build(q,routes,batches,deck_z)
-import port170
+import post174, port170
 port170.attendants((q,routes,box,batches,deck_z,face))
+post174.registered((q,routes,box,batches,deck_z,face))
 # Retain the published assembly numbers when adding machinery and secondary doors.
 routes['leaves']=sorted(doors29.leaves,key=lambda d:3 if d.get('secondary') else 2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

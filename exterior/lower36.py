@@ -32,7 +32,10 @@ class Wing:
         bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
         forward_e=self.k=='E' and self.head==2.38 and -.83<a<9.1
-        graded=(self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
+        # The extended office shares the stair cheek. Match the lining
+        # and floor vertices at each change in sheer across that junction.
+        mail=self.k=='g' and self.hand>0 and 11.53<a<22.10 and b<=22.10
+        graded=mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
             # breaks, so extra longitudinal cuts add only internal faces.
@@ -133,7 +136,7 @@ class Wing:
                 self.lining150(u,v,l,r)
             if name in berths63.NAMES or (name=='Second class' and u>=86.98):
                 berths63.fit(self,u,v,l,r,name)
-    def branches(self,a,b,l,r,n,depth,name,start,lane):
+    def branches(self,a,b,l,r,n,depth,name,start,lane,half_alley=.56):
         """Paired compartments off each short transverse return."""
         self.slab(a,b,l,r)
         self.side(r,a,b)
@@ -143,9 +146,9 @@ class Wing:
             v=a+(b-a)*(i+1)/n
             s=(u+v)/2
             self.end(v,l,r)
-            self.side(l,u,s-.56);self.side(l,s+.56,v)
+            self.side(l,u,s-half_alley);self.side(l,s+half_alley,v)
             for sign in [-1,1]:
-                t=s+sign*.56
+                t=s+sign*half_alley
                 A,B=sorted((t,u if sign<0 else v))
                 for j in range(depth):
                     L=l+(r-l)*j/depth
@@ -377,15 +380,8 @@ def forward(ctx):
     w.side(5.41,11.58,12.27);w.side(5.41,13.13,17.88)
     w.side(6.59,14.02,17.88)
     w.side(6.59,17.88,17.96)
-    w.row(17.96,22.04,6.59,10.16,1,'Sea post office',[(6,18.65)],6)
-    w.path([(6,18.65),(4.11,18.65),(4.11,12.23)])
-    w.slab(11.58,14.02,5.41,9.64)
-    w.end(11.58,5.41,9.64);w.end(14.02,5.41,9.64)
-    w.side(9.64,11.58,14.02)
-    label=w.room(11.58,14.02,5.41,9.64,'Mail sorting room',[(4.11,18.65),(4.11,12.7),(7.1,12.7)])
-    w.opening(12.7,5.41,True,1,label)
-    from post162 import fit as post_fit
-    post_fit(w)
+    from post174 import office
+    office(w)
     # Port third-class landing, forward and aft approaches.
     w=Wing(ctx,'f',-1,2.21)
     for a,b,s,start in [(-.62,9.08,9.55,[(4.43,9.55)]),(15.24,22.08,14.32,[(4.43,14.32)])]:
@@ -533,11 +529,15 @@ def stores(ctx):
     w.piece(13.36,14.93,4.53,6.56,2.21,.04)
     w.piece(10.39,13.36,4.53,5.0933,2.21,.04)
     w.piece(10.39,13.36,6.3125,6.56,2.21,.04)
-    w.side(4.53,10.39,13.675);w.side(4.53,14.795,16.81)
+    # Study 175. Keep the stacked stair and circulation axis. Match
+    # the narrower gap between the opposed banks on the Titanic print.
+    half_alley=.45
+    w.side(4.53,10.39,14.235-half_alley)
+    w.side(4.53,14.235+half_alley,16.81)
     w.side(6.56,10.39,11.66)
     w.slab(14.93,16.81,4.53,6.56)
     w.end(16.81,4.53,6.56)
-    w.branches(11.66,16.81,6.56,9.92,1,2,'Third-class room by court',[(3.9,12.32)],3.9)
+    w.branches(11.66,16.81,6.56,9.92,1,2,'Third-class room by court',[(3.9,12.32)],3.9,half_alley)
     w.path([(3.9,12.32),(3.9,14.235),(5.7029,14.235)])
     w.nav['lowerPaths'].append([[-5.7029,14.235,'g'],[-5.7029,9.55,'f'],[-4.43,9.55,'f']])
     w.side(4.53,16.81,16.89)

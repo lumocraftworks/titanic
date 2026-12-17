@@ -257,7 +257,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      (components.length||lining150)?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   if(id==='G014'||lowerNumber===181)flags.push('S162 · possible registered letters return extends 1.23 m aft of trial wall')
+   if(id==='G014'||[180,181,316].includes(lowerNumber))components.push('S174 · transverse sorting cases and registered letters · gate position inferred')
    if([180,181].includes(lowerNumber))components.push('S162 · sea post case and bag stand · registered letters division uncertain')
    if([232,245].includes(lowerNumber))components.push('S162 · first-class baggage · fitted racks inferred')
    if(lowerNumber>=210&&lowerNumber<=214)components.push('S163 · forward sanitary fittings · quantities inferred')
@@ -274,7 +274,10 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold018')components.push('S172 · evaporator grid doors · installed offsets inferred')
    if(id==='Hold018')components.push('S168 · Dual pump beam and cylinder · installed offsets inferred')
    if([282,285].includes(lowerNumber))flags.push('S169 · centreline strip reserved · compartment purpose unknown')
-   const evidence=[prior,...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
+   if(lowerNumber>=246&&lowerNumber<=252)components.push('S175 · court passage width trial · bed directions unresolved')
+   if([177,178,179,215,216,217].includes(lowerNumber))components.push('S176 · No. 2 hatch · transverse stack trial · plan divisions unresolved')
+   if(id==='Hold017')components.push('S177 · main feed pump pairs · lever and pipe functions unresolved')
+   const evidence=[prior,...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
