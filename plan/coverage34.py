@@ -17,6 +17,7 @@ for line in routes:
     for x,s,level in line:
         if not isinstance(level,str) or level.isdigit():continue
         deck={'ER':'Hold','EP':'Hold'}.get(level,LEVELS.get(level,level))
+        if level=='EP' and s>158:deck='Orlop'
         if level=='W' and s<0:deck='B'
         if level=='Pipe' and s>atlas['bulkheads']['D']:deck='Hold'
         for o in grid[deck,int(s)]:

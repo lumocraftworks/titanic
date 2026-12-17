@@ -7,8 +7,8 @@ Roof005,Roof,Raised lounge roof,sampled,R,0,93.92
 Roof006,Roof,Raised smoking room roof,sampled,S,-4.85,136.361
 Roof007,Roof,Docking bridge,sampled,D,4.35,218.875
 Boat001,Boat,Navigation shelter,unconfirmed,,,
-Boat002,Boat,Wing cab · port,sampled,T,-13.22,22.915
-Boat003,Boat,Wing cab · starboard,sampled,T,13.22,22.915
+Boat002,Boat,Wing cab · port,sampled,T,-13.22,23.1
+Boat003,Boat,Wing cab · starboard,sampled,T,13.22,23.1
 Boat004,Boat,Bridge wing · port,sampled,T,-4.65,22.45
 Boat005,Boat,Bridge wing · starboard,sampled,T,4.65,23.844
 Boat006,Boat,Bridge,sampled,T,-3.993,22.89
@@ -20,8 +20,8 @@ Boat011,Boat,Officers’ walk and forward boats · starboard,sampled,T,10.18,27.
 Boat012,Boat,Port wheelhouse passage,sampled,T,-3.47,27.69
 Boat013,Boat,Starboard wheelhouse entry,sampled,T,3.255,27.69
 Boat014,Boat,Chief officer,sampled,T,-6.735,27.55
-Boat015,Boat,Pilot room,sampled,T,2.1,28.493
-Boat016,Boat,Chart room,sampled,T,-2.1,28.493
+Boat015,Boat,Pilot room,sampled,T,2.1,28.547
+Boat016,Boat,Chart room,sampled,T,-2.1,28.547
 Boat017,Boat,Navigating room,sampled,T,6.52,27.55
 Boat018,Boat,First officer,sampled,T,-4.48,31.03
 Boat019,Boat,Port officers’ passage,sampled,T,-3.835,29.49
@@ -42,20 +42,20 @@ Boat033,Boat,Wireless operators,sampled,T,1.225,47.23
 Boat034,Boat,Forward Grand Staircase head,sampled,T,-3.13,52.055
 Boat035,Boat,Forward first-class promenade · port,sampled,T,-7.908,58.23
 Boat036,Boat,Forward first-class promenade · starboard,sampled,T,7.935,58.23
-Boat037,Boat,First-class crosswalk,sampled,T,-8.9,59.987
+Boat037,Boat,First-class crosswalk,sampled,T,-8.9,59.933
 Boat038,Boat,Port first-class deck,sampled,T,-4.55,74.03
 Boat039,Boat,No. 2 funnel casing and fans,void,,,
 Boat040,Boat,Gymnasium,sampled,T,8.3,66.9
-Boat041,Boat,Gymnasium walk,sampled,T,8.9,62.254
-Boat042,Boat,Port walk · Reading room crown,sampled,T,-11.1,80.554
+Boat041,Boat,Gymnasium walk,sampled,T,8.9,62.2
+Boat042,Boat,Port walk · Reading room crown,sampled,T,-11.1,80.608
 Boat043,Boat,Reading room crown,void,,,
 Boat044,Boat,Starboard walk · Reading room crown,sampled,T,6.65,86.88
-Boat045,Boat,Port walk · Lounge crown forward,sampled,T,-11.1,88.328
+Boat045,Boat,Port walk · Lounge crown forward,sampled,T,-11.1,88.274
 Boat046,Boat,Lounge crown forward,void,,,
-Boat047,Boat,Starboard walk · Lounge crown forward,sampled,T,11.1,88.328
-Boat048,Boat,Port walk · Lounge bays and compass station,sampled,T,-11.1,91.135
+Boat047,Boat,Starboard walk · Lounge crown forward,sampled,T,11.1,88.274
+Boat048,Boat,Port walk · Lounge bays and compass station,sampled,T,-11.1,91.081
 Boat049,Boat,Lounge bays and compass station,void,,,
-Boat050,Boat,Starboard walk · Lounge bays and compass station,sampled,T,11.1,91.135
+Boat050,Boat,Starboard walk · Lounge bays and compass station,sampled,T,11.1,91.081
 Boat051,Boat,Port walk · Lounge crown aft,sampled,T,-9.87,104.8
 Boat052,Boat,Lounge crown aft,void,,,
 Boat053,Boat,Starboard walk · Lounge crown aft,sampled,T,9.87,104.8
@@ -568,9 +568,9 @@ Hold015,Hold,Transverse bunker 1,sampled,ER,2.794,110.416
 Hold016,Hold,Boiler room 1 and stokehold,sampled,ER,-7.9,112.848
 Hold017,Hold,Reciprocating engine room,sampled,ER,-1.365,121.68
 Hold018,Hold,Turbine room and condensers,sampled,ER,1.219,141.261
-Hold019,Hold,Electrical generating room,sampled,ER,3.353,158.598
+Hold019,Hold,Electrical generating room,sampled,ER,2.91,164.15
 Hold020,Hold,Shaft tunnel · port,unconfirmed,,,
-Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.852
+Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.871
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,
 Orlop001,Orlop,Forepeak stores,unconfirmed,,,
 Orlop002,Orlop,No. 1 cargo orlop,unconfirmed,,,

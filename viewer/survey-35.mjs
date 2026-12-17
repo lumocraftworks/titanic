@@ -12,7 +12,7 @@ const areas=nav.areas.filter(([k])=>!/^\d+$/.test(k))
 // W covers both the raised forecastle (B) and forward well (C).
 areas.push(['W',-38.1,0,-14,14])
 function probe({deck,box}){
- const options=areas.filter(([level,a,b])=>(level==='W'&&b<=0?'B':levels[level])===deck)
+ const options=areas.filter(([level,a,b])=>(level==='W'&&b<=0?'B':level==='EP'&&a>158?'Orlop':levels[level])===deck)
  if(!options.length)return ['No walking level']
  let overlap=false
  for(const [l,s,t,x,y] of options){

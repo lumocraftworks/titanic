@@ -9,6 +9,7 @@ graph=defaultdict(set)
 levels={**LEVELS,'C':'C','EP':'Hold','ER':'Hold'}
 def deck(k,s):
     if isinstance(k,int):return ''
+    if k=='EP' and s/10>158:return 'Orlop'
     if k=='Pipe' and s/10>LIMITS['D']:return 'Hold'
     return 'B' if k=='W' and s<0 else levels[k]
 for line in json.loads((root/'output/paths34.json').read_text()):

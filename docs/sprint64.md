@@ -24,3 +24,9 @@ Use SWITCH64 for the [gallery](views/review65/SWITCH64.jpg) and FRUIT64 for the 
 The combined atlas appends X1541 from Hold019 to Orlop023. The original
 1,540 access records are unchanged. The upper sample represents the
 working platform inside the dynamo casing.
+
+Both endpoints of X1541 were sampled within 24 mm. The gallery shares
+the viewer level EP with the engine inspection platform. For plan
+registration, use Orlop aft of station 158 m and Hold farther forward.
+The split falls between the two separate walking areas. The casing
+remains a vertical volume in the room survey.
