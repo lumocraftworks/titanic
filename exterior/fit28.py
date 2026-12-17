@@ -428,6 +428,8 @@ def loose(nav,batches,deck,inventory,level):
                 if name in ('C-9','C-10'):
                     from cab214 import brackets
                     brackets(part,L,D)
+                    from cab231 import lining
+                    lining(part)
             if bed:
                 cushion(part,'chalk',-.13,0,.495,length-.4,depth-.064,.052)
                 cushion(part,'chalk',L-.28,0,.494,.38,depth-.19,.132)
@@ -498,9 +500,13 @@ def loose(nav,batches,deck,inventory,level):
                     washstand(part,L,D,back)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
-                for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)
-                box('deck',0,-.185,.56,.376,.069,.335)
-                box('deck',0,-.185,.89,.334,.065,.045)
+                if name in ('C-9','C-10'):
+                    from cab231 import chair
+                    chair(part)
+                else:
+                    for j in [-1,1]:rod('deck',j*.185,-.19,z,.506,.024)
+                    box('deck',0,-.185,.56,.376,.069,.335)
+                    box('deck',0,-.185,.89,.334,.065,.045)
                 cushion(part,'deck',0,0,.478,.45,.41,.047)
             else:
                 box('deck',0,-.015,.55,length-.04,depth-.065,.205)
