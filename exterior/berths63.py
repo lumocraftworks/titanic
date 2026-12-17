@@ -1,0 +1,96 @@
+"""Reversible lower-deck furniture. Station increases aft. See study 63."""
+from fittings import Parts
+from craft34 import cushion
+from berths59 import wash
+from skin import zone
+
+NAMES={'Third-class permanent room','After third-class room','Third-class room by court','Second-class room'}
+
+def fit(w,a,b,l,r,name,door=0,reverse=False):
+    # door is the fore/aft direction into a branch. The turbine pair instead
+    # face inboard from the outer alley. Preserve their existing openings.
+    second=name=='Second-class room'
+    w.nav.setdefault('cabins63',[]).append(w.nav['lowerRooms'][-1])
+    def floor(x,s):
+        return w.deck(x,s,w.k)+w.z(s)-w.q.levels[w.k]
+    def part(kind,u,s,dx,ds,L,D):
+        X=w.x(u)
+        width,length=(L,D) if dx else (D,L)
+        assert l+.039<u-width/2 and u+width/2<r-.039,(name,u,width,l,r)
+        assert a+.039<s-length/2 and s+length/2<b-.039,(name,s,length,a,b)
+        w.nav.setdefault('fittings63',[]).append([w.k,X,s,width,length,kind])
+        w.nav['obstacles'].append([w.k,s-length/2,s+length/2,X-width/2,X+width/2])
+        return Parts(w.batches,('BasinMirror' if kind=='wash' else 'Cabin')+kind.title()+'63',
+                     zone(s),(X,s,floor(X,s)),(dx,ds))
+    def bunk(u,s,dx,ds,head,L=1.95,D=.64):
+        d=part('bunk',u,s,dx,ds,L,D)
+        # Local v faces the aisle. Bring every foot down to camber and sheer.
+        mat='deck' if second else 'iron'
+        for i in (-1,1):
+            for j in (-1,1):
+                x,y=i*(L/2-.032),j*(D/2-.032)
+                z=floor(w.x(u)+dx*x+ds*y,s+ds*x-dx*y)-d.origin.z
+                d.rod(mat,(x,y,z-.008),(x,y,1.78),.022,True,6)
+                d.rod('buff' if second else mat,(x,y,1.77),(x,y,1.81),.03,True,6)
+        for z in (.33,1.23):
+            d.box(mat,0,0,z,L-.02,D-.03,.06,True)
+            cushion(d,'chalk',0,0,z+.06,L-.052,D-.072,.118)
+            cushion(d,'chalk',head*(L/2-.26),0,z+.178,.36,D-.14,.097)
+            d.box(mat,head*(L/2-.033),0,z+.06,.04,D-.045,.32,True)
+            d.box('deck',0,D/2-.024,z+.02,L-.055,.038,.205,True)
+            d.rod('buff',(.14,D/2-.01,z+.27),(.9,D/2-.01,z+.27),.01,True,6)
+            for x in (.14,.9):
+                d.rod('buff',(x,D/2-.01,z+.18),(x,D/2-.01,z+.27),.01,True,6)
+        if second:
+            # Low twin-front storage, within the berth footprint.
+            for i in (-1,1):
+                d.box('deck',i*.46,0,.082,.90,.555,.244,True)
+                d.box('deck',i*.46,.287,.096,.856,.024,.208,True)
+                d.rod('buff',(i*.46-.068,.313,.207),(i*.46+.068,.313,.207),.009,True,6)
+                for j in (-1,1):
+                    d.rod('buff',(i*.46+j*.06,.298,.207),(i*.46+j*.06,.313,.207),.01,True,6)
+    def basin(u,s,dx,ds):
+        # Move the origin from the bounding centre back to the mounting rail.
+        t=part('wash',u,s,dx,ds,.66,.5)
+        t.origin.x-=ds*.15
+        t.origin.y+=dx*.15
+        wash(t)
+        if second:
+            t.box('deck',0,.18,.04,.55,.39,.55,True)
+            for side in (-1,1):
+                t.box('deck',side*.13,.38,.065,.245,.026,.49,True)
+                t.rod('buff',(side*.048,.389,.33),(side*.048,.427,.33),.018,True,6)
+            t.box('deck',0,.01,1.806,.49,.1,.046,True)
+    def locker(u,s):
+        t=part('locker',u,s,1,0,.39,.56)
+        t.box('deck',0,0,.02,.37,.54,1.72,True)
+        t.box('deck',0,0,1.74,.39,.56,.045,True)
+        t.box('deck',-.181*w.hand,0,.12,.026,.47,1.51,True)
+        t.rod('buff',(-.19*w.hand,.16,.83),(-.19*w.hand,.16,.98),.014,True,6)
+
+    x=(l+r)/2
+    s=(a+b)/2
+    if door and r-l<2:
+        # Narrow return beside the court. Shift the doorway clear of the stack.
+        bunk(l+.363,s,0,w.hand,w.hand*door,1.9,.59)
+    elif door and b-a<2.05:
+        bunk(x,s+door*((b-a)/2-.405),door,0,w.hand*door)
+        basin(l+.32,s-door*.27,0,w.hand)
+    elif door:
+        for j in (-1,1):
+            bunk(x+j*((r-l)/2-.40),s,0,-j*w.hand,-j*w.hand*door)
+        basin(x,s+door*((b-a)/2-.31),door,0)
+    elif b-a<1.8:
+        # Very long court-side room. A second facing row would close the aisle.
+        for u in (l+2.04,l+4.06):bunk(u,a+.39,-1,0,-w.hand)
+        basin(r-.31,s,0,-w.hand)
+    elif r-l<2.7:
+        bunk(r-.36,s,0,-w.hand,1,min(1.95,b-a-.11),.59)
+    else:
+        outer=l if reverse else r
+        hand=-1 if reverse else 1
+        for j in (-1,1):
+            bunk(outer-hand*1.10,s+j*((b-a)/2-.364),j,0,j*w.hand*hand)
+        basin(outer-hand*.31,s,0,-w.hand*hand)
+        if r-l>3.9 and not reverse:
+            locker(l+.37,b-.38)

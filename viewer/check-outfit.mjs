@@ -54,7 +54,9 @@ const [crane,reach,post,head]=q.anchorCrane
 const jib=bounds('AnchorCrane.iron')
 assert(head>post&&Math.abs(jib.max.y-floor(0,crane)-head)<.18)
 assert(Math.abs(jib.max.z+crane-reach)<.22)
-assert(!clear(0,30.85)&&clear(-.65,30.85))
+// Probe below the low section of the jib at the revised working radius.
+const lowJib=crane-reach*(1.91-.34)/(head-.34)
+assert(!clear(0,lowJib)&&clear(-.65,lowJib)&&clear(-.65,30.85))
 assert(!clear(0,crane-reach))
 const bower=bounds('Bower.iron')
 assert(bower.max.x>3&&Math.abs(bower.max.x+bower.min.x)<.002)

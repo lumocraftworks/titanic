@@ -26,7 +26,13 @@ def attachments(batches,section,no,u,bottom,center,band,pt,q,deck,nav):
                 for k in [-1,1]:
                     X,Y=x+.074*j,u-end+.142*k
                     fit.rod('port',(X,Y,base+.069),(X,Y,base+.101),.018,True,6)
+            # Served ends, forked turnbuckle, collar and locknuts.
             d.rod('port',line(.009),line(.049),.043,True)
+            for j in (-1,1):
+                d.rod('iron',(x+j*.07,u-end,base+.253),line(.009),.018,True)
+            for t in [.013,.043]:
+                d.rod('iron',line(t),line(t+.002),.053,True,6)
+            d.rod('iron',line(.952),line(.98),.024,True)
             for t in [.009,.045,.978]:
                 d.rod('iron',line(t),line(t+.006),.064,True,6)
             if not roof:nav['obstacles'].append(['T',end-.205,end+.205,x-.135,x+.135])
@@ -60,7 +66,14 @@ def attachments(batches,section,no,u,bottom,center,band,pt,q,deck,nav):
                 d.rod('iron',pos(-.25,z,1.27),pos(.25,z,1.27),.018,True,6)
             d.pipe('buff',[pos(.37,-.15,.56),pos(.37,2,.56),pos(.37,2.6,.88),pos(.37,z0,.88)],.054)
             d.rod('iron',pos(-.39,z0,.88),pos(.39,z0,.88),.085)
+            valve=Parts(batches,'Detail.Whistle.%d'%no,section,d.origin)
+            for X in [-.37,.37]:
+                valve.rod('iron',pos(X,z0-.21,.88),pos(X,z0+.04,.88),.076,True)
+                valve.rod('iron',pos(X,z0-.21,.96),pos(X,z0-.21,-.03),.029,True)
             for x,h in [(-.29,.63),(0,.85),(.29,.74)]:
+                for H in (.19,.33,h-.04):
+                    valve.rod('iron',pos(x,z0+H,.88),pos(x,z0+H+.023,.88),.137,True,18)
+                valve.rod('buff',pos(x,z0+h,.88),pos(x,z0+h+.096,.88),.033,True,6)
                 for a,b,radius,m in [(0,.21,.07,'iron'),(.18,.27,.14,'buff'),(.31,h,.128,'buff'),(h,h+.04,.145,'iron'),(.24,.32,.044,'iron')]:
                     d.rod(m,pos(x,z0+a,.88),pos(x,z0+b,.88),radius,n=12)
         if no==1:

@@ -1,7 +1,7 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
-import {clear,views,move,walk,p,zone,floor} from './walk.js'
+import {clear,views,shortcuts,move,walk,p,zone,floor} from './walk.js'
 import './check-travel.mjs'
 import './check-38.mjs'
 import './check-39.mjs'
@@ -26,15 +26,22 @@ import './check-56.mjs'
 import './check-58.mjs'
 import './check-59.mjs'
 import './check-60.mjs'
+import './check-62.mjs'
+import './check-63.mjs'
+import './check-64.mjs'
 import './door-check54.mjs'
 import './check-forward40.mjs'
 import './check-routes.mjs'
 import './check-skin.mjs'
 import './check-09.mjs'
 import './check-11.mjs'
+for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64']){
+ const [,x,y,,,level]=views[shortcuts.indexOf(id)]
+ assert(clear(x,y,level),id)
+}
 for(const speed of [1,3,6]){
  const deck={x:11.6,y:-36,level:'A'}
- const blocked={x:0,y:18,level:'W'}
+ const blocked={x:0,y:17.35,level:'W'}
  const stairs={x:p.stair_offset,y:-.2,level:'W'}
  for(let i=0;i<10;i++)walk(deck,1,0,Math.PI,.1,speed)
  for(let i=0;i<60;i++)walk(blocked,1,0,Math.PI,.1,speed)
@@ -53,12 +60,13 @@ for(const sign of [-1,1]){
  move(pos,0,8);assert.equal(zone(pos.x,pos.y),'Forecastle')
  move(pos,sign*30,0);assert(Math.abs(pos.x)<12)
 }
-const center={x:0,y:18}
-move(center,0,-8);assert(center.y>15.5)
+const center={x:0,y:19,level:'W'}
+assert(clear(0,19,'W'))
+move(center,0,-8);assert(center.y>18.5&&center.y<18.58)
 assert(floor(0,-5)<-2.74)
 // Follow a continuous route from the bow, around the windlass, to C Deck.
 const route={x:p.bow_xy[0],y:p.bow_xy[1]}
-for(const [x,y] of [[-.57,28],[-.57,26],[0,19],[5.25,19],[5.25,13],[8.9,6.45],[10.42,5],[10.42,3],[p.stair_offset,3],[p.stair_offset,-6]]){
+for(const [x,y] of [[-.57,28],[-.57,26],[-.47,23.65],[-.47,19],[0,19],[5.25,19],[5.25,13],[8.9,6.45],[10.42,5],[10.42,3],[p.stair_offset,3],[p.stair_offset,-6]]){
  move(route,x-route.x,y-route.y)
  assert(Math.hypot(route.x-x,route.y-y)<.001)
 }

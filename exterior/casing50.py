@@ -65,7 +65,10 @@ def fit(ctx):
             w.piece(a,b,-3.15,-3.1,-.59,2.99)
             for t in (a,b):w.piece(t-.03,t+.03,-3.1,3.1,-.59,2.99)
             w.piece(a,b,-3.1,3.1,2.4,.04)
-        elif 'cabin' in name or ref==1151:
+        elif 'cabin' in name:
+            from berths63 import fit as fit_cabin
+            fit_cabin(w,a,b,l,r,name,reverse=True)
+        elif ref==1151:
             for t in [a+.46,b-.46]:
                 d=fixture('CasingBunks',l+1.16,t,2.05,.79)
                 for i in [-1,1]:

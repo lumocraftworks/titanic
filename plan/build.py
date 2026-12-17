@@ -106,6 +106,11 @@ for u,v in combinations(spaces,2):
     assert min(b,e)-max(a,c)<.001 or min(r,n)-max(l,m)<.001,(u['id'],v['id'])
 byid={o['id']:o for o in spaces}
 links=connections(q,nav,layout)
+# Publish new machinery stairs after the existing door IDs.
+board=next(v for v in links if v['name']=='Switchboard gallery')
+links.remove(board)
+board['points'][1][0]='Orlop'
+board['grade']='model · electrical account · gallery stair inferred'
 def locate(d,s,x):
     return [o for o in spaces if o['deck']==d and o['box'][0]-.001<=s<=o['box'][1]+.001 and o['box'][2]-.001<=x<=o['box'][3]+.001]
 def gate(o,s,x,face,grade,kind='door',width=None,name=''):
@@ -556,6 +561,7 @@ for label,x,t,u,s in nav['services52']:
 for label,k,h,x,s,u in nav['lifts52']:
     d=dict(zip('LEfgCNhi','CEFGCEFG'))
     links.append(dict(kind='ladder',name=label,width=.68,points=[[d[k],s,x,k],[d[h],s,u,h]],grade='model · inferred peak access'))
+links.append(board)
 # Keep historic IDs on the after set of B hall openings.
 for num in (784,785,786,787,792,793,858,859):
     record=links[num-1]

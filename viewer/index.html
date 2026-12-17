@@ -128,6 +128,25 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 #sources strong{color:#ffdfac}
 #sources a{display:block;color:#bde8ff;margin-top:10px}
 /*mobile*/
+#reviewOpen{background:#25465c;color:#ffe3ae;margin:0;padding:10px 12px;font-size:13px}
+#review{width:min(94vw,670px);background:#0b2537fa;padding:20px;max-height:94dvh}
+#review h2{margin:6px 0 14px}
+#reviewGroups,#reviewFilters{display:flex;gap:6px}
+#reviewGroups button,#reviewReset{margin:0;padding:10px 6px;font-size:13px;text-align:center}
+#reviewGroups [aria-pressed=true]{background:#ffdfac;color:#0b2537}
+#review input,#review select{font:16px system-ui;padding:10px;border:0;border-radius:8px;min-width:0}
+#review input{width:100%;margin:10px 0}
+#reviewReset{width:auto;padding:8px 12px}
+#review select{flex:1}#reviewFlag{flex:1.7}
+#review small,#reviewCount,#review b{color:#f6dba7}
+#review p,#reviewCount{font-size:13px;line-height:1.45}
+#reviewList{overflow:auto;max-height:42dvh;overscroll-behavior:contain;margin-top:8px}
+#review details{border-top:1px solid #ffffff33;padding:10px 4px}
+#review summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+#review span{color:#bee0ee;font-size:13px;margin-right:12px}
+#review em{display:block;color:#bfd4df;font-size:13px;font-style:normal;margin:5px 0 0 18px}
+#review details p{margin:6px 0}#review details button{color:#ffdfac}
+@media(max-width:520px){#review{padding:13px}#reviewGroups{display:grid;grid-template-columns:1fr 1fr}#review span{display:block}#reviewList{max-height:36dvh}}
 </style>
 <body>
 <div class="hud">
@@ -160,11 +179,24 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <button id="copyAll">Copy all notes</button><button id="exportNotes">Export all as JSON</button>
 <label>Import JSON <input id="importNotes" type="file" accept=".json"></label>
 <button id="clearNotes">Delete all saved notes</button><div id="notes"></div></details></dialog><!--/local-->
+<dialog id="review" aria-labelledby="reviewTitle">
+<button class="close" aria-label="Close">×</button>
+<small>RMS Titanic / Inspection</small><h2 id="reviewTitle">Shipwide review</h2>
+<div id="reviewGroups"></div>
+<input id="reviewSearch" type="search" aria-label="Search records" placeholder="Search by room, name or ID">
+<div id="reviewFilters"><select id="reviewDeck" aria-label="Deck"><option value="">All decks</option></select>
+<select id="reviewFlag" aria-label="Check"><option value="">All checks</option></select>
+<button id="reviewReset">Clear</button></div>
+<p>Registers overlap. Checks flag possible gaps. A route sample may be outside the space. Furniture checks cover selected schedules and use plan footprints.</p>
+<div id="reviewCount" role="status"></div>
+<div id="reviewList"></div>
+</dialog>
 <dialog id="picker" aria-labelledby="pickerTitle">
 <button class="close" aria-label="Close">×</button>
 <small>RMS Titanic &nbsp; / &nbsp; April 1912</small><h2 id="pickerTitle">Find a viewpoint</h2>
 <input type="search" id="destination" aria-label="Search all viewpoints" autocomplete="off" placeholder="Search rooms, decks or details">
 <div id="categories" role="group" aria-label="Viewpoint types"><button>On board</button><button>Exterior</button><button>All</button></div>
+<button id="reviewOpen" aria-haspopup="dialog">Shipwide review · spaces, doors and windows →</button>
 <div id="matches" role="status"></div>
 <div id="walks"><span id="departure">Guided walks from A Deck</span>
 <button data-trip="bow">Bow</button><button data-trip="stern">Stern · stairs</button><button data-trip="crew">Stern · crew ladder</button></div>

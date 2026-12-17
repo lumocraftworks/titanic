@@ -568,7 +568,7 @@ Hold015,Hold,Transverse bunker 1,H,109.0444,111.7876,-14,14,-22.5,plan envelope,
 Hold016,Hold,Boiler room 1 and stokehold,M,111.7876,120.0172,-14,14,-22.5,plan envelope,X160 X163 X236 X310 X311 X312 X1525 X1526
 Hold017,Hold,Reciprocating engine room,M,120.0172,141.0484,-14,14,-22.5,plan envelope,X163 X166 X196 X313 X1249 X1527
 Hold018,Hold,Turbine room and condensers,M,141.0484,158.422,-14,14,-22.5,plan envelope,X166 X169 X200 X314
-Hold019,Hold,Electrical generating room,M,158.422,177.6244,-14,14,-22.5,plan envelope,X169 X173 X287 X315 X324 X325
+Hold019,Hold,Electrical generating room,M,158.422,177.6244,-14,14,-22.5,plan envelope,X169 X173 X287 X315 X324 X325 X1541
 Hold020,Hold,Shaft tunnel · port,M,177.6244,211.4572,-14,0,-22.5,plan envelope,X317 X325
 Hold021,Hold,Shaft tunnel · starboard,M,177.6244,211.4572,0,14,-22.5,plan envelope,X173 X178 X318 X325
 Hold022,Hold,Afterpeak trimming tank,M,211.4572,215,-14,14,-22.5,plan envelope,X288
@@ -594,7 +594,7 @@ Orlop019,Orlop,Boiler room 1 and stokehold upper space,M,111.7876,120.0172,-14,1
 Orlop020,Orlop,Reciprocating engine room upper space,M,120.0172,141.0484,-14,14,-16,plan envelope,X195 X196
 Orlop021,Orlop,Turbine room and condensers upper space,M,141.0484,158.422,-14,14,-16,plan envelope,X199 X200 X284
 Orlop022,Orlop,Provisions,H,158.422,177.6244,-14,-4,-16,plan envelope,X124 X327 X334
-Orlop023,Orlop,Dynamo casing,V,158.422,177.6244,-4,4,-16,plan envelope,X174 X287 X294
+Orlop023,Orlop,Dynamo casing,V,158.422,177.6244,-4,4,-16,plan envelope,X174 X287 X294 X1541
 Orlop024,Orlop,Cold stores and refrigerating machinery,H,158.422,177.6244,4,14,-16,plan envelope,X125 X201 X335
 Orlop025,Orlop,Refrigerated cargo hold,H,177.6244,194.0836,-14,14,-16,plan envelope,X126 X174 X336
 Orlop026,Orlop,Aft cargo hold,H,194.0836,211.4572,-14,14,-16,plan envelope,X127 X337

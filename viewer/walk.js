@@ -371,6 +371,12 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
 }
 views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
 shortcuts.push('BERTH59')
+for(const [id,name,x,s,yaw,pitch,k] of [
+ ['CABIN63','F Deck · Second-class cabin',8.965,143.14,0,-.18,'l'],
+ ['SWITCH64','Electrical switchboard gallery',2.91,160.10,-1.12,-.17,'EP'],
+ ['FRUIT64','G Deck · Refrigerated stores',-6.6,173.73,-1.57,-.25,'i'],
+ ['REEL62','C Deck · Centre hawser reel',.85,-23.02,-.33,-.25,'L']
+]){views.push([name,x,-s,yaw,pitch,k]);shortcuts.push(id)}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -485,7 +491,7 @@ export function zone(x,y,level='W'){
  if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · inspection limit':'Shaft tunnel · N to O'
  if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
- if(level==='EP')return 'Engine gallery · inspection platform'
+ if(level==='EP')return s>158?'Electrical switchboard gallery':'Engine gallery · inspection platform'
  if(level==='d'&&s>=124.51){
    const room=nav.service48.find(([,,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'D Deck · '+room[1]
@@ -562,6 +568,7 @@ export function zone(x,y,level='W'){
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
  if(level==='L'){
+   if(Math.abs(s-q.hawser62[0])<2.6&&ax<1.55)return 'C Deck · Centre hawser reel'
    if(s< -18.55)return s< -26.8?'C Deck · Forepeak stores':'C Deck · Windlass engines'
    const room=nav.crew45.find(([id,,,a,b,l,r])=>![2,7,9].includes(id)&&s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[2]
@@ -925,7 +932,7 @@ export function guidance(pos){
    if(s>nav.plantGates[8][2])return 'Follow the starboard side of the centre shaft · return forward via N'
    return 'Forward through M to turbine room · aft through N to shaft tunnel'
  }
- if(pos.level==='EP')return 'Forward down the port stair to the engines'
+ if(pos.level==='EP')return -pos.y>158?'Descend the starboard stair aft to the generating sets':'Forward down the port stair to the engines'
  if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){
    if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'
    if(s>=136.2)return 'Follow the passage forward to the after Grand · continue forward for the other staircase'

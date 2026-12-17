@@ -42773,7 +42773,8 @@
     "X287",
     "X315",
     "X324",
-    "X325"
+    "X325",
+    "X1541"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -44916,7 +44917,8 @@
    "access": [
     "X174",
     "X287",
-    "X294"
+    "X294",
+    "X1541"
    ],
    "grade": "plan envelope"
   },
@@ -90896,6 +90898,31 @@
    "spaces": [
     "G068",
     "F074"
+   ]
+  },
+  {
+   "id": "X1541",
+   "kind": "flight",
+   "name": "Switchboard gallery",
+   "points": [
+    [
+     "Hold",
+     163.83,
+     2.91,
+     "ER"
+    ],
+    [
+     "Orlop",
+     161.05,
+     2.91,
+     "EP"
+    ]
+   ],
+   "width": 1.04,
+   "grade": "model · electrical account · gallery stair inferred",
+   "spaces": [
+    "Hold019",
+    "Orlop023"
    ]
   }
  ]

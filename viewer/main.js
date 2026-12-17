@@ -2,6 +2,7 @@ import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
 import {sectionViewer} from './section52.js'
+import {dashboard} from './dashboard65.js'
 import {destinations} from './destinations.js'
 import {lighting} from './lighting.js'
 import {comments} from './comments.js'
@@ -242,6 +243,9 @@ async function init(){
    Plating:[.44,.08,12,74,-8,14],
    Rivets:[.55,.16,2.7,74,-2.72,14],
    Gangways:[.32,.14,12,53.5,-5.35,14],
+   Wireless:[-.9,.36,5.8,47,8.42,-2.02],
+   ForeShrouds:[.74,.34,19,2,5,6],
+   Bridle:[.39,.23,19,9,42],
    Hawse:[.94,.025,11,-34.8,-1.48],
    BowName:[.47,.05,9,-23.2,-.96,7.66],
    Liverpool:[-1.5708,.025,8,230.8,-1.93],
@@ -402,6 +406,13 @@ async function init(){
  $('stand').onclick=()=>{pose(!standing);$('hint').hidden=true}
  $('overview').onclick=()=>jump(overview?0:9)
  destinations(views,shortcuts,()=>overview)
+ dashboard(__INVENTORY__,(x,s,level,a)=>{
+   jump(0)
+   Object.assign(pos,{x,y:-s,level})
+   yaw=a;pitch=-.16;pose(true);eye=p.standing
+   dry(['ER','EP','Bunker'].includes(level))
+   $('hint').hidden=true
+ })
  $('help').onclick=()=>$('guide').showModal()
  $('resume').onclick=()=>$('guide').close()
  document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.parentElement.close())

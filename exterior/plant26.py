@@ -230,6 +230,8 @@ def install(q,nav,batches):
     auxiliaries(q,nav,batches)
     from plant50 import build as distilling
     distilling(q,nav,batches)
+    from services64 import mains
+    mains(q,nav,batches)
     for u,R,length in [(0,2.48,7.76),(-4.166,1.6,.85),(4.166,1.6,.85),(-4.82,.88,.78),(4.82,.88,.78)]:
         shaft(t,0,s+u,z,length,R,'port',32)
         for j in [-1,1]:shaft(t,0,s+u+j*(length/2-.06),z,.124,R+.098,'iron',32)

@@ -1,4 +1,5 @@
 """Measured in metres aft and outboard. Reversible fits, not surveyed room positions."""
+import berths63
 from doors29 import leaves
 from berths59 import fit as fit_third
 from fittings import Parts
@@ -73,12 +74,19 @@ class Wing:
             v=a+(b-a)*(i+1)/count
             s=(u+v)/2
             self.end(v,l,r)
-            label=self.room(u,v,l,r,name,start+[(lane,s),(min(l+1.15,(l+r)/2),s)])
+            end=min(l+1.15,(l+r)/2)
+            if name in berths63.NAMES and r-l<2.7:end=min(end,r-1.0)
+            approach=s
+            if name=='Third-class room by court':
+                approach+=.12
+                end=r-1.15
+            label=self.room(u,v,l,r,name,start+[(lane,approach),(end,approach)])
             if not existing:
                 self.side(l,u,s-.43);self.side(l,s+.43,v)
             self.opening(s,l,True,1,label)
             if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
                 fit_third(self,u,v,l,r)
+            if name in berths63.NAMES:berths63.fit(self,u,v,l,r,name)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
         """Paired compartments off each short transverse return."""
         self.slab(a,b,l,r)
@@ -96,12 +104,14 @@ class Wing:
                 for j in range(depth):
                     L=l+(r-l)*j/depth
                     R=l+(r-l)*(j+1)/depth
-                    x=(L+R)/2
+                    x=(L+R)/2+(.326 if name=="Third-class room by court" else 0)
                     if j:self.side(L,A,B)
                     self.end(t,L,x-.43);self.end(t,x+.43,R)
-                    label=self.room(A,B,L,R,name,start+[(lane,s),(x,s),(x,(A+B)/2)])
+                    end=t+sign*.62 if name=='Second-class room' and B-A<2.05 else (A+B)/2
+                    label=self.room(A,B,L,R,name,start+[(lane,s),(x,s),(x,end)])
                     self.opening(t,x,False,sign,label)
                     if name=='Third-class cabin':fit_third(self,A,B,L,R,sign)
+                    if name in berths63.NAMES:berths63.fit(self,A,B,L,R,name,sign)
 
 def build(q,nav,box,batches,deck,face):
     ctx=q,nav,box,batches,deck,face
@@ -113,13 +123,18 @@ def build(q,nav,box,batches,deck,face):
             # Retain the hatch trunk and the O division. Open towards the
             # forward end of the return, never through the passenger division.
             w.area(b-.05,202.83,2.59,3.48)
-            w.slab(a,b,2.80,3.73)
+            if level=='i':
+                w.slab(a,198.40,2.80,3.73)
+                w.slab(198.40,b,2.80,3.60)
+            else:w.slab(a,b,2.80,3.73)
             w.side(2.80,a,b)
             w.end(a,2.80,3.73)
             start=[(3.08,207.7),(3.08,203)]
             w.path(start+[(3.08,a+.46)])
             w.row(a,198.32,3.73,limit+.93,2,'After third-class room',start,3.08)
-            w.row(198.40,b,3.73,limit,2,'After third-class room',start,3.08)
+            if level=='i':
+                w.end(198.4,3.60,3.73)
+            w.row(198.40,b,3.60 if level=='i' else 3.73,5.14 if level=='i' else limit,2,'After third-class room',start,3.08)
             w.side(3.73,198.32,198.40)
         w=Wing(ctx,'l',hand,2.32)
         # Casing-side alley steps out beyond M, with a transverse connection
@@ -135,7 +150,7 @@ def build(q,nav,box,batches,deck,face):
         w.side(4.33,175.78,177.56);w.side(4.33,177.70,178.01)
         if hand<0:
             w.side(4.33,160.04,164.11)
-        w.branches(164.11 if hand<0 else 160.04,175.78,4.33,11.82,3,2,'Second-class room',fore+[(3.58,163.32)],3.58)
+        w.branches(164.11 if hand<0 else 160.04,175.78,4.33,11.82,2 if hand<0 else 3,3 if hand<0 else 2,'Second-class room',fore+[(3.58,163.32)],3.58)
         w.branches(178.01,187.98,4.33,9.73,2,2,'Second-class room',aft+[(3.58,181.42)],3.58)
         w.side(4.33,187.98,188.06)
         w.row(188.06,193.94,4.33,8.32,2,'Sanitary compartment',aft+[(3.58,181.42)],3.58)

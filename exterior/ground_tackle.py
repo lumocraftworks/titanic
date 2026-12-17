@@ -37,9 +37,17 @@ def ground_tackle(batches,nav,deck,q,skin):
                               for j in range(17)],.016,True,6)
     d.rod('iron',end,(0,-reach,head-.48),.032)
     for side in [-1,1]:
-        for k in [-1,1]:
+        for k in [-1,0,1]:
             y=-reach+side*.122
             d.rod('iron',(k*.073,y,head-.48),(k*.073,y,hook+.31),.015,n=6)
+    for h in [head-.48,hook+.31]:
+        for x in [-.09,0,.09]:
+            d.rod('port',(x-.036,-reach,h),(x+.036,-reach,h),.153,True,18)
+    for side in [-1,1]:
+        x=.24*side
+        for H in (.58,post-.31):
+            d.rod('iron',(0,0,H),(x*1.38,0,H),.035,True)
+            d.rod('port',(x,0,H),(x*1.32,0,H),.128,True,14)
     d.pipe('iron',[(0,-reach,hook+.29),(0,-reach,hook+.14),(0,-reach+.085,hook+.05),
                    (0,-reach+.036,hook-.03),(0,-reach-.07,hook),(0,-reach-.09,hook+.093)],.033)
     y=station-reach
@@ -64,7 +72,18 @@ def ground_tackle(batches,nav,deck,q,skin):
            oval(w*.45,r*.59,-.13,0)]
     for a,b in zip(rings,rings[1:]):
         cast.add('iron',a+b,[(i,(i+1)%48,(i+1)%48+48,i+48) for i in range(48)])
+    # Closed cover as stowed. Behind it the liner changes from an oval
+    # bellmouth to a round barrel, terminating behind the forepeak lining.
     cast.add('hull',rings[-1],[tuple(range(48))])
+    sleeve=Parts(batches,'HawseLiner','bow',cast.origin)
+    run=[rings[-1],oval(.13,.23,-.76,0),oval(.125,.125,-1.35,0),oval(.125,.125,-5.04,0)]
+    for a,b in zip(run,run[1:]):
+        sleeve.add('iron',a+b,[(i,i+48,(i+1)%48+48,(i+1)%48) for i in range(48)],True)
+    for i in range(12):
+        x=.189*cos(tau*i/12)
+        z=.744*sin(tau*i/12)
+        y=lip-.06*abs(cos(tau*i/12))+.09*z
+        sleeve.rod('port',(x,y-.05,z),(x,y+.014,z),.018,True,6)
     y,h=q.bower
     for side in [-1,1]:
         d=Parts(batches,'Bower','bow',(side*skin.x(-y,h),-y,h))

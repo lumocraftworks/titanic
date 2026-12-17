@@ -195,3 +195,7 @@ The [yard excerpts and limits](fittings.md#yard-references-and-what-changed) cov
 ## Upper hull, shaft tunnels and machinery access
 
 [Study 51](sprint51.md) compares two Titanic departure photographs with the exterior viewer, places the Hall engines using the [1911 installation account](https://www.encyclopedia-titanica.org/refrigerating-installation.html) and applies the [tank-top door offsets](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html). The [inquiry](https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) identifies escape destinations. Ladder positions and partial bunker landings are inferred.
+
+## Rigging, accommodation and machinery review
+
+[Study 62](sprint62.md) traces the [wireless installation](https://rms-titanic.fr/otb/armement/pontemb/otb_pont_emb_radio.pdf#page=3) to the silent room and compares the mast and anchor drawings with the bow. [Study 63](sprint63.md) separates the [inquiry's accommodation groups](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) from fitted berth layouts. [Study 64](sprint64.md) places the [electrical gallery](https://www.encyclopedia-titanica.org/the-electrical-equipment.html) and records the limits of the service runs. [Study 65](sprint65.md) describes the inspection registers and their coverage.
