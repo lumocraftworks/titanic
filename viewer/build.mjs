@@ -10,7 +10,6 @@ import {measureAsset,checkRegions} from './stream-budget.mjs'
 import {assets,sections} from './sections.js'
 const read=f=>fs.readFileSync(f,'utf8')
 const staticSite=process.argv.includes('--static')
-const bundled={}
 const decks=staticSite?JSON.parse(read('dist/form/decks.json')):{}
 const pieces=Object.values(decks).flatMap(Object.keys)
 const files=[...assets.filter(name=>!decks[name]),...pieces]
@@ -22,7 +21,6 @@ for(const name of files){
  if(report.issues.numErrors||report.issues.numWarnings)throw Error(JSON.stringify(report.issues))
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
  if(staticSite)measurements.set(name,measureAsset(name,data,report.info.totalTriangleCount))
- else bundled[name]=data.toString('base64')
  if(staticSite&&(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name))){
    if(name==='shell')fs.writeFileSync('dist/form/shell.glb',data)
    const compressed=brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}})
@@ -60,7 +58,24 @@ if(staticSite&&/id="(?:comment|observation)"|observationText|saveComment|Noteboo
  throw Error('Local notebook leaked into the hosted explorer')
 }
 fs.writeFileSync('dist/form/index.html',page)
-if(!staticSite)fs.writeFileSync('dist/form/Exterior.html',page.replace('../research/','https://rmstitanic.app/research/').replace('<script>',()=>'<script>window.bundled='+JSON.stringify(bundled)+';</script><script>'))
+if(!staticSite){
+ // One script per asset keeps both Node and the offline browser below
+ // their single-string limits. Publish only after all writes succeed.
+ const offline=page.replace('../research/','https://rmstitanic.app/research/')
+ const at=offline.indexOf('<script>')
+ if(at<0)throw Error('Missing viewer entry point')
+ const target='dist/form/Exterior.html',tmp=target+'.'+process.pid+'.tmp'
+ const fd=fs.openSync(tmp,'w')
+ try{
+   fs.writeFileSync(fd,offline.slice(0,at)+'<script>window.bundled={}</script>')
+   for(const name of files){
+     const data=fs.readFileSync('dist/form/'+name+'.glb').toString('base64')
+     fs.writeFileSync(fd,'<script>window.bundled['+JSON.stringify(name)+']="'+data+'"</script>')
+   }
+   fs.writeFileSync(fd,offline.slice(at))
+ }finally{fs.closeSync(fd)}
+ fs.renameSync(tmp,target)
+}
 // The survey is a separate snapshot. Fail if the register has changed underneath it.
 const coverage=read('docs/spaces/coverage34.csv').trimEnd().split('\n').slice(1)
 if(coverage.length!==atlas.spaces.length)throw Error('Refresh the walking survey and plan/coverage34.py')
