@@ -55,7 +55,7 @@ def rooms(q,nav,area,solid,box):
                     nav['bDoors' if mode=='leaf' else 'bOpen'].append(['B',s,side*x,w,label,axis])
                 edge=centre+w/2
             piece(edge,hi)
-        run('x',lobby,59.75,start,[(62.74,1.75,tag,'lobby')])
+        run('x',lobby,59.75,start,[(61.86,1.75,tag,'lobby')])
         run('s',start,0,wall,[(3.96,1.14,tag+' alley entrance','open')])
         run('x',wall,start,end,sorted([(66.8,.862,sit+' promenade','existing')]+
                                      [(u,.72,'','window') for u in LIGHTS]))

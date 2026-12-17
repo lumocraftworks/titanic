@@ -656,9 +656,13 @@ A,port,55.728,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,55.728,13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,port,56.180,-8.685,2.788,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
 A,starboard,56.180,8.685,2.788,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+B,port,56.279,-8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
+B,starboard,56.279,8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
 T+,port,56.440,-7.735,5.656,0.762,1.626,,shell.GrandEntrance.glass,component,,sprint18,entrance or gym
 F,starboard,56.450,13.947,-11.043,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 E,starboard,56.450,13.990,-8.233,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
+B,port,57.061,-8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
+B,starboard,57.061,8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
 A,port,57.100,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,57.100,13.120,,0.960,1.120,,A.Sash,lowered,,,
 B,port,57.100,-13.380,0.008,0.780,1.104,,shell.Utley.glass,B bay,,,
@@ -706,12 +710,14 @@ D,starboard,61.050,14.035,-5.887,0.442,0.442,0.520,shell.Lights.glass,surface,5,
 D,starboard,61.050,14.040,-5.167,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
 A,port,61.214,-13.120,,0.960,1.120,,A.Sash,lowered,,,
 A,starboard,61.214,13.120,,0.960,1.120,,A.Sash,lowered,,,
+B,port,61.422,-8.095,0.094,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
+B,starboard,61.422,8.095,0.094,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
 E,port,61.950,-14.032,-8.334,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 C,port,61.950,-14.000,-2.574,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 C,starboard,61.950,14.000,-2.574,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 E,starboard,61.950,14.032,-8.334,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-B,port,62.302,-8.095,0.077,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
-B,starboard,62.302,8.095,0.077,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
+B,port,62.298,-8.095,0.094,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
+B,starboard,62.298,8.095,0.094,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
 A,port,62.500,-6.835,2.786,0.274,0.274,,shell.A.Door.pane,component,,skin,elevation treatment
 A,starboard,62.500,6.835,2.786,0.274,0.274,,shell.A.Door.pane,component,,skin,elevation treatment
 A,port,62.586,-13.120,,0.960,1.120,,A.Sash,lowered,,,
@@ -727,8 +733,6 @@ E,port,62.850,-14.034,-8.350,0.332,0.331,0.390,shell.Lights.glass,surface,5,,
 F,port,62.850,-14.006,-11.150,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,starboard,62.850,14.006,-11.150,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 D,starboard,62.850,14.038,-5.920,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
-B,port,63.178,-8.095,0.077,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
-B,starboard,63.178,8.095,0.077,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
 C,port,63.750,-14.000,-2.607,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 E,starboard,63.750,14.036,-8.367,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 C,starboard,63.800,14.000,-2.608,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,

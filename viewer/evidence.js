@@ -66,7 +66,7 @@ export function evidence(place,d){
    }else if(d.family==='GrandSide'){
      add('Opening','The A Deck strip shows single doors swinging toward the promenade. Width, exact position and panel design are estimates.',['Court exhibit 14b · A Deck strip',exhibit[1]])
    }else if(d.family==='GrandLobby'){
-     add('Opening','Two pairs per side follow the boarding lobby plan. Leaf widths, plain panels and hardware are reconstructed.',exhibit)
+     add('Opening','Two pairs per side follow the boarding lobby plan. Leaf widths, round lights and hardware are estimates shared with the aft pair.',exhibit)
    }else if(d.family==='GrandService'){
      add('Opening','The comparative plan suggests a port door and open starboard passage. Swing and fittings are estimated.',plans('E'))
    }else if(d.family==='GrandEntry'){

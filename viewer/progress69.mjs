@@ -18,6 +18,7 @@ function publish(file,records){
  if(process.argv.includes('--register'))fs.writeFileSync('docs/spaces/'+file+'.csv',data)
 }
 function task({id,kind,grade},opening){
+ if(['X792','X793'].includes(id))return 'Closed wall between paired doors · exclude from route suggestions'
  if(opening==='Moving assembly')return 'Test leaf travel from both sides'
  if(opening==='Estimated access reservation')return 'Locate threshold on plan before adding a leaf'
  if(kind==='shell')return grade==='model · closed'?'Closed hull fitting · inspect from inside':'Check hull opening against profile'
@@ -44,13 +45,19 @@ export function progress(rows,atlas,csv,add){
  const schedule=index('cabins67')
  const ice=['G046','R36-218']
  const approaches=new Map(csv('approaches78').map(r=>[r[1],r]))
+ const journeys=new Set(csv('journeys101').filter(r=>r[0]==='Boat'&&r[1].startsWith('R36-')).map(r=>r[1]))
  const returns=new Map()
- for(const study of [82,86,90,94])for(const [room,kind,x] of csv('returns'+study)){
+ for(const study of [82,86,90,94,98])for(const [room,kind,x,...fields] of csv('returns'+study)){
+   if(study===94&&['C-74','C-76','C-78','C-80'].includes(room))continue // Refitted in 98.
    if(study===86&&room==='C-41')continue // Retested with revised furniture in 90.
    const test=returns.get(room)||{study,total:0,unconfirmed:[]}
    assert.equal(test.study,study)
    if(x) test.total++
    else test.unconfirmed.push(kind==='Press'?'Wardrobe':kind)
+   if(study===98){
+     if(fields[9])(test.heads??=[]).push(fields[9])
+     if(fields[10])test.basin=fields[10]
+   }
    returns.set(room,test)
  }
  const equipment=new Map()
@@ -63,7 +70,9 @@ export function progress(rows,atlas,csv,add){
  for(const [id,part] of [['Hold017','platform hand screws'],['Hold018','changeover branches']])
    equipment.set(id,[...(equipment.get(id)||[]),'S68 · '+part+' · fitted'])
  equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller','S75 · docking lead, receivers and spare tiller','S79 · local steering lines and isolation valves','S95 · steering engine slides, cranks and bevel rims'])
- equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls','S80 · main steam stops and separators')
+ equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls','S80 · main steam stops and separators','S100 · pump controls and feed chests')
+ equipment.get('Hold018').push('S100 · rectangular exhausts and inlet collars')
+ equipment.get('C002').push('S99 · compressors, brake controls and anchor clamps')
  for(const {id,name} of atlas.spaces){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
      equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches','S80 · fitted air drops and steam mains','S92 · furnace fronts, ashpit doors and smokeboxes','S96 · fitted gauges and order receivers'])
@@ -131,6 +140,11 @@ export function progress(rows,atlas,csv,add){
    const components=[...(equipment.get(id)||[])]
    const tested=c&&returns.get(name)
    if(tested)components.push('S'+tested.study+' · '+tested.total+' fixture approaches and returns with entrance closed')
+   if(tested?.study===98){
+     assert(tested.heads?.length&&tested.basin,name)
+     components.push('S98 · modeled pillow ends '+tested.heads.join(' / ')+' · '+
+       (tested.basin==='suite basin'?'basin in vanity':'washstand')+' · positions inferred')
+   }
    if(approach){
      assert.equal(approach[0],name)
      components.push('S78 · '+approach[5]+' m from Grand on grid · '+approach[6]+'/5 front centres reached with entrance open')
@@ -144,14 +158,17 @@ export function progress(rows,atlas,csv,add){
      row[13]=local
      walks97.delete(id)
    }
-   if(local||walk93)flags.push('Tested lower-deck return')
+   if(local||walk93){
+     assert(journeys.delete(id),id)
+     flags.push('Tested lower-deck return','S101 · Boat Deck network with doors open · historical access unverified')
+   }
    const observations=[local?'S97 · '+local[8]+' m from local start · return tested at 1×, 3× and 6×':'',walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
    const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,local?'S97':'',walk93?'S93':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
@@ -176,6 +193,7 @@ export function progress(rows,atlas,csv,add){
    row[10]=[status,route,points.join(' '),evidence,scope,observations,gap,next,citations.join(' · ')]
    table.push([type,id,d,name,...status,...row[10].slice(1)])
  }
+ assert.equal(journeys.size,0)
  assert.equal(walks97.size,0)
  assert.equal(schedule.size,0,'Unmatched cabin schedule')
  assert.equal(reviews.size,0,'Unmatched sign-off record')

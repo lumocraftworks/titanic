@@ -307,6 +307,8 @@ X725,1,F,50.224,11.6272,inspection,Basin steps · inspection only,F025 F028,mode
 X779,1,Boat,108,-5.55,door,Deck chair store,Boat055 Boat054,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X782,1,A,35.05,-4.95,door,First-class staterooms · port,A028 A026,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X783,1,A,35.05,4.95,door,First-class staterooms · starboard,A029 A027,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
+X792,1,B,58.23,-8.06,review,Forward Grand · continuous lobby wall,B011 B014,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
+X793,1,B,58.23,8.06,review,Forward Grand · continuous lobby wall,B011 B015,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
 X813,1,D,31.62,-6.45,door,First-class forward rooms · port,D009 D007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X814,1,D,31.62,6.45,door,First-class forward rooms · starboard,D010 D008,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X820,1,D,187.495,-6.45,door,Second-class after cabins · port,D051 D049,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf

@@ -181,13 +181,15 @@ def mains(q,nav,batches):
     # heads rather than projecting into the firing aisles and ladder wells.
     for n,a,end,mid,length,centres in nav['boilerBanks']:
         d=Parts(batches,'BoilerFeed64',zone(mid),(0,mid,z))
-        v=length/2+.12
-        d.rod('iron',(centres[0],v,3.29),(centres[-1],v,3.29),.071,True,14)
+        # Clear the S96 order receiver at 3.406 and steam takeoff at
+        # length/2+.38. Leave the delivery clear of the cleaning panels.
+        v=length/2+.07
+        d.rod('iron',(centres[0],v,3.846),(centres[-1],v,3.846),.071,True,14)
         for u in centres:
-            d.rod('port',(u,v,3.29),(u,v-.31,3.29),.091,True)
-            d.rod('iron',(u,v-.031,3.29),(u,v+.047,3.29),.122,True,14)
-            wheel(d,u,v,3.49,.137)
+            d.rod('port',(u,v,3.846),(u,v-.31,3.846),.091,True)
+            d.rod('iron',(u,v-.031,3.846),(u,v+.047,3.846),.122,True,14)
+            wheel(d,u,v,4.046,.137)
             for sign in [-1,1]:
                 X=u+sign*.74
-                d.rod('port',(X-.03,v,3.29),(X+.03,v,3.29),.107,True,14)
-                d.rod('iron',(X,v,3.26),(X,v-.28,3.26),.018,True)
+                d.rod('port',(X-.03,v,3.846),(X+.03,v,3.846),.107,True,14)
+                d.rod('iron',(X,v,3.816),(X,v-.28,3.816),.018,True)

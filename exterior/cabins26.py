@@ -79,7 +79,9 @@ def fit(q,nav,batches,deck):
             t.pipe('buff',[(j*.13,.2*side,.85),(j*.13,.2*side,1.046),(j*.13,.106*side,1.046)],.016,True)
         # Free-standing table and chair in the clear space between bed feet and sofa.
         x=-10.02
-        s=(u+v)/2-.13*side
+        # Study 98. Keep the chair at least 50 mm clear of the vanity.
+        # On the shorter plans move the table and chair together.
+        s=(u+v)/2-side*min(.13,(v-u)/2-.65-.245-.625-.05)
         t=part('Table',x,s)
         block(x,s,.625,.625)
         for z,r,h in [(0,.21,.06),(.06,.054,.614),(.674,.31,.044)]:t.rod('deck',(0,0,z),(0,0,z+h),r,True,16)

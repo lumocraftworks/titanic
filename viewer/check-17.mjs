@@ -44,6 +44,15 @@ for(const [id,x,s,L] of nav.boats){
  }
 }
 const wall=meshes.get('shell.chalk')
+// The two lobby modules must meet between pairs and close above each head.
+for(const side of [-1,1])for(const s of [56.67,58.23,59.74,59.76,61.86]){
+ const door=s===56.67||s===61.86,x=side*8.06
+ for(const h of [1.12,1.68,2.14,2.24]){
+   const ray=new Raycaster(new Vector3(x-.25,floor(x,-s,'B')+h,s),new Vector3(1,0,0),0,.5)
+   assert.equal(ray.intersectObject(wall).length===0,door&&h<2.12,[x,s,h].join())
+ }
+}
+
 for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B:7.35}]]){
  for(const [level,width] of Object.entries(widths)){
    for(const s of [a,b])for(const sign of [-1,1])for(const h of [.12,1.13,1.7,2.41]){
@@ -57,7 +66,7 @@ for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B
    }
    if(a===129&&level==='B')continue
    for(const sign of [-1,1])for(const h of [1.12,1.68]){
-     const s=a===48?(level==="A"?54.35:58.23):132,x=sign*width
+     const s=a===48?(level==="A"?54.35:level==="B"?56.67:58.23):132,x=sign*width
      const ray=new Raycaster(new Vector3(x-.25,floor(x,-s,level)+h,s),new Vector3(1,0,0),0,.5)
      assert(!ray.intersectObject(wall).length,'Door '+[x,s,h])
    }

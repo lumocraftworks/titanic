@@ -7,7 +7,7 @@ import {assets} from './sections.js'
 
 // Check the actual export, including neighbouring walls and fixed joinery.
 const lights=nav.leaves.filter(d=>d.roundLight)
-assert.equal(lights.length,19)
+assert.equal(lights.length,23)
 const rays=[]
 for(const d of lights){
  for(const side of [-1,1])for(const offset of [0,.10,.144,.19]){

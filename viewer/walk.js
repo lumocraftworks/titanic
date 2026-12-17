@@ -264,7 +264,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['DINE55','B Deck · À la carte restaurant doors',5.7,141.45,Math.PI,-.18,'B'],
  ['CAFE55','B Deck · Café Parisien sliding doors',7.28,149,Math.PI/2,-.18,'B'],
  ['GRANDA','A Deck · Forward Grand entrance',-10.18,54.35,Math.PI/2,-.22,'A'],
- ['GRANDB','B Deck · Forward lobby doors',-6.45,54.95,-Math.PI/2,-.21,'B'],
+ ['GRANDB','B Deck · Forward lobby doors',-6.45,56.67,-Math.PI/2,-.21,'B'],
  ['GRANDE','E Deck · Working passage door',-5.78,57.1,Math.PI/2,-.26,'E'],
  ['ENTRY35','Boat Deck · Forward Grand doors',9.36,58.23,-Math.PI/2,-.2,'T'],
  ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],
@@ -372,6 +372,12 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
 views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
 shortcuts.push('BERTH59')
 for(const [id,name,x,s,yaw,pitch,k] of [
+ ['CABIN98','C-76 · Twin beds and dressing table',-9.5,100.125,-1.35,-.28,'C'],
+ ['CHAIN99','Forecastle · Cable compressors',0,-26,.54,-.44,'W'],
+ ['BRAKE99','Forecastle · Remote brakes',0,-19.5,2.73,-.39,'W'],
+ ['FEED100','Engine room · Feed pump controls',.45,126.67,2.1,-.26,'ER'],
+ ['CHEST100','Turbine room · Condenser flanges',4.05,149.97,Math.PI/2,.91,'ER'],
+ ['WALL101','B Deck · Forward Grand boarding wall',-3.97,58.98,-Math.PI/2,-.09,'B'],
  ['CABIN94','C-90 · Berth and washstand',-10.95,127.7,-1.5,-.34,'C'],
  ['STEER95','C Deck · Steering engine slides',2.45,215.78,Math.PI,-.36,'C'],
  ['RIMS95','C Deck · Steering gear rims',4.8,218.60,-1.19,-.36,'C'],

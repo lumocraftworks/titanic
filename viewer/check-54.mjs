@@ -6,8 +6,8 @@ import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(sys.blocks)
 const doors=sys.leaves.filter(d=>d.entrance54)
-assert.equal(doors.length,13)
-for(const id of [784,785,786,787,792,793,858,859,1177,1178]){
+assert.equal(doors.length,9)
+for(const id of [784,785,786,787,858,859,1177,1178]){
  const gate=atlas.links[id-1]
  const [[deck,s,x]]=gate.points
  const group=doors.filter(d=>Math.abs(d.x-x)<.01&&d.entrance54===s)
@@ -39,4 +39,4 @@ for(const id of [784,785,786,787,792,793,858,859,1177,1178]){
  }
 }
 useDoorCollision(null)
-console.log('Ten Grand openings, independent pairs, 60 walks at three speeds')
+console.log('Eight Grand openings, independent pairs, 48 walks at three speeds')

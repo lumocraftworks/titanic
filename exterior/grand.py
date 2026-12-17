@@ -138,7 +138,8 @@ def halls(q,routes,area,solid,box,face):
                     if level=='B' and fore:gaps=LOBBY
                     for centre,half in gaps:
                         solid(level,side_start,centre-half,x-.064,x+.064,h)
-                        box('shell','chalk',x,centre,z+2.17,.135,2*half,h-2.17)
+                        head=2.12 if level=='B' and fore else 2.17
+                        box('shell','chalk',x,centre,z+head,.135,2*half,h-head)
                         for k in [-1,1]:
                             box('shell','deck',x,centre+k*(half-.017),z,.203,.085,2.17)
                         side_start=centre+half

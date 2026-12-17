@@ -176,7 +176,20 @@ def study(nav):
                 fixed('Seat',hand*11.31,b-1.31,.49,.49,1,1)
                 return
             place('Basin',.73,.48)
+            if n in (107,114):
+                # Leave a standing position between the basin and the press.
+                # Keep both sets of lower berths, doors and washstands fixed.
+                fixed('Press',5.575 if n==107 else -4.505,b-.355,.79,.51,1,1)
+                fixed('Seat',6.685 if n==107 else -6.685,a+1.445,.49,.49,-1 if n==107 else 1,0)
+                return
             place('Press',.79,.51,True)
+            if n==116:
+                # Match the open position between stand and entrance in C-109.
+                fixed('Seat',l+.345,a+1.145,.49,.49,1,0)
+                return
+            if n==115:
+                fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
+                return
             if n in SINGLES:place('Sofa',1.78,.66)
             if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
             if n==90:

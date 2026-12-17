@@ -265,3 +265,10 @@ compares the fitted drive with the [machinery account](https://www.encyclopedia-
 [Boiler instruments](sprint96.md) draws on [Barrett’s testimony](https://www.titanicinquiry.org/BOTInq/BOTInq03Barrett02.php).
 [Lower-deck walks](sprint97.md) records local approaches and the additional
 service doors on four G Deck routes.
+
+## Studies 98–101
+
+[Cabin enclosures and furniture](sprint98.md) and [the B entrance and journey register](sprint101.md)
+use [exhibit 14b](https://catalog.archives.gov/id/5722336) and [the 1911 accommodation plates](https://www.encyclopedia-titanica.org/passenger-accommodation.html).
+[Anchor handling](sprint99.md) compares [Read’s windlass study](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Windlass-article.pdf).
+[Pump and condenser details](sprint100.md) records machinery comparisons and unresolved ventilation runs.

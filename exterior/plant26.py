@@ -189,6 +189,7 @@ def install(q,nav,batches):
         plating.box('port',x,-s,h-.055,w,(b-a)/18+.01,.055,True)
         if i%4==0:
             for j in [-1,1]:plating.rod('iron',(x+j*w/2,-s,h-.148),(x+j*w/2,-s,h+.99),.019,True)
+    from return100 import exhaust,valves
     # Separate low pressure turbine, pear-shaped condensers and pump groups.
     t=part('Turbine')
     s=cfg['turbine']
@@ -216,18 +217,19 @@ def install(q,nav,batches):
         t.sweep('port',[[(x+dx,-s+u,h) for h,dx in contour] for u in [-3.66,3.66]],True)
         for u in [-3.64,0,3.64]:
             t.pipe('iron',[(x+dx,-s+u,h) for h,dx in contour+contour[:1]],.08,True)
-        for k in range(-2,3):
+        # Reserve the middle row for the S100 cooling-water collar.
+        for k in [-2,-1,1,2]:
             for j in range(-1,2):
                 a=x+j*.57
                 h=7.4+k*.766
                 shaft(t,a,s-3.68,h,.145,.203,'iron',12)
                 shaft(t,a,s-3.76,h,.087,.133,'buff',12)
+        exhaust(q,batches,hand)
         for k in [-1,1]:
-            t.pipe('port',[(hand*1.9,-s+k*1.67,6),(hand*3.13,-s+k*1.67,7.18),
-                           (hand*3.85,-s+k*1.67,9.66),(x,-s+k*1.67,9.66)],.72,True,20)
             t.box('port',x,-s+k*2.95,floor,1.7,.293,2.55,True)
     from aux49 import build as auxiliaries
     auxiliaries(q,nav,batches)
+    valves(q,nav,batches)
     from plant50 import build as distilling
     distilling(q,nav,batches)
     from services64 import mains

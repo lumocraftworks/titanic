@@ -119,8 +119,8 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
    path.push([x,door,top],[side*(fore?8.15:11.88),door,top])
    roundTrip(path)
    if(fore){
-     roundTrip([[0,walk,'B'],[0,door,'B'],[side*11.47,door,'B']])
-     roundTrip([[side*4.12,door,'B'],[side*4.12,54.95,'B'],[side*9.93,54.95,'B'],[side*9.93,door,'B']])
+     for(const s of [56.67,61.86])
+       roundTrip([[0,walk,'B'],[side*4.12,walk,'B'],[side*4.12,s,'B'],[side*11.47,s,'B']])
      roundTrip([[0,walk,'A'],[0,door,'A'],[side*4.12,door,'A'],[side*4.12,54.35,'A'],[side*11.9,54.35,'A']])
    }
  }
@@ -144,7 +144,7 @@ function trace(path,level){
  }
 }
 roundTrip([[4.35,222.65,"P"],[4.35,218.47,"D"],[0,218.47,"D"],[-4.35,218.47,"D"]])
-function foredeck(side){return [[-.65,-30.85,"W"],[-.56,-29,"W"],[-.56,-26,"W"],[-.47,-23.65,"W"],[-.47,-19,"W"],[0,-19,"W"],[side*5.25,-19,"W"],[side*5.25,-13,"W"],[side*8.9,-6.45,"W"],[side*10.42,-5,"W"],[side*10.42,-3,"W"],[side*p.stair_offset,-3,"W"],[side*p.stair_offset,5,"W"]]}
+function foredeck(side){return [...bow(side).slice(6).reverse(),[side*p.stair_offset,5,"W"]]}
 for(const [end,spec] of Object.entries(q.wellStairs)){
  const fore=end==='fore',high=fore?'L':'C',low=fore?'U':'V'
  const [s,top,bottom]=spec.stations

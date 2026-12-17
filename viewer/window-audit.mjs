@@ -232,6 +232,7 @@ const families=[
  [/CourtEntry|ParkLight|ParkVent|CourtArch|Verandah/,'sprint16','court joinery'],
  [/Gym/,'sprint31','gymnasium'],
  [/InnerLight|StairLight|^shell[.]pane$/,'sprint40','B interior light'],
+ [/GrandLobby/,'sprint101','forward boarding pair'],
  [/GrandEntry/,'sprint35','paired entrance · light face'],
  [/GrandEntrance/,'sprint18','entrance or gym'],
  [/Second[.]PictureWindow/,'sprint23','second class sash'],
@@ -252,7 +253,7 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
 }
 for(const [name,count] of [['InnerLight.glass',97],['StairLight.glass',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
-assert.equal(tally.component,429)
+assert.equal(tally.component,433)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

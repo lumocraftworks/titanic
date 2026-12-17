@@ -60,13 +60,17 @@ import './check-94.mjs'
 import './check-95.mjs'
 import './check-96.mjs'
 import './check-97.mjs'
+import './check-98.mjs'
+import './check-99.mjs'
+import './check-100.mjs'
+import './check-101.mjs'
 import './door-check54.mjs'
 import './check-forward40.mjs'
 import './check-routes.mjs'
 import './check-skin.mjs'
 import './check-09.mjs'
 import './check-11.mjs'
-for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64','BASIN67','ICE68','CONTROLS72','RECEIVER75','VENT76','FIRE76','DRIVE79','STEAM80','FAN80','CABIN82','WIND83','CONTROL84','LOOK85','CABIN86','DRIVE87','FAN88','CABIN90','BITTS91','FIRE92','CABIN94','STEER95','RIMS95','GAUGE96']){
+for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64','BASIN67','ICE68','CONTROLS72','RECEIVER75','VENT76','FIRE76','DRIVE79','STEAM80','FAN80','CABIN82','WIND83','CONTROL84','LOOK85','CABIN86','DRIVE87','FAN88','CABIN90','BITTS91','FIRE92','CABIN94','STEER95','RIMS95','GAUGE96','CABIN98','CHAIN99','BRAKE99','FEED100','CHEST100','WALL101']){
  const [,x,y,,,level]=views[shortcuts.indexOf(id)]
  assert(clear(x,y,level),id)
 }
@@ -97,7 +101,7 @@ move(center,0,-8);assert(center.y>18.5&&center.y<18.58)
 assert(floor(0,-5)<-2.74)
 // Follow a continuous route from the bow, around the windlass, to C Deck.
 const route={x:p.bow_xy[0],y:p.bow_xy[1]}
-for(const [x,y] of [[-.57,28],[-.57,26],[-.47,23.65],[-.47,19],[0,19],[5.25,19],[5.25,13],[8.9,6.45],[10.42,5],[10.42,3],[p.stair_offset,3],[p.stair_offset,-6]]){
+for(const [x,y] of [[-.57,28],[-.57,26],[-.47,23.65],[-.47,19],[0,19],[.5,19],[.5,16.42],[5.25,16.42],[5.25,13],[8.9,6.45],[10.42,5],[10.42,3],[p.stair_offset,3],[p.stair_offset,-6]]){
  move(route,x-route.x,y-route.y)
  assert(Math.hypot(route.x-x,route.y-y)<.001)
 }
