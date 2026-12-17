@@ -1,3 +1,4 @@
+import {locationMenu} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
 import {cutaway,workingPassage} from './escape52.js'
@@ -486,6 +487,9 @@ async function init(){
      else look(e.movementX*.0022,e.movementY*.0022)
    }else if(drag?.id===e.pointerId){
      const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+     // Ignore tiny movements during a secondary click. Keep the original
+     // position until a pan starts so no drag distance is lost.
+     if(drag.panning&&!drag.moved&&Math.hypot(dx,dy)<4)return
      if(dx||dy)drag.moved=true
      if(drag.panning)pan(dx,dy)
      else look(dx*.004,dy*.004)
@@ -494,6 +498,10 @@ async function init(){
  }
  canvas.onpointerup=e=>{
    if(e.pointerType==='touch')return
+   if(overview&&drag?.id===e.pointerId&&drag.panning&&!drag.moved){
+     keys.clear()
+     showLocation(drag.x,drag.y)
+   }
    if(locked&&target&&e.button===0)action.click()
    if(drag&&!drag.panning&&!drag.moved&&e.button===0&&e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch(()=>{})
    drag=null
@@ -543,6 +551,11 @@ async function init(){
    $('planLink').textContent=onFloor?'My position & walking routes ↗':'Explore deck plans & walking routes ↗'
  })
  const activeCamera=()=>overview&&profile?parallel:camera
+ const showLocation=locationMenu(canvas,manager,sea,activeCamera,point=>{
+   targetX=point.x
+   elevation=point.y
+   focus=point.z
+ },()=>jump(9))
  const streamReport=()=>streamReport228(manager,renderer,compact,speeds[pace],pos)
  bindReport228(streamReport)
  if(__LOCAL_NOTES__)comments(()=>{

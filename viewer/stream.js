@@ -404,5 +404,5 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
      }
    }
  }
- return {update,closeDetail,diagnostics,live,pending,retry,get bytes(){return bytes},get unloaded(){return unloaded}}
+ return {update,closeDetail,diagnostics,shell,live,pending,retry,get bytes(){return bytes},get unloaded(){return unloaded}}
 }
