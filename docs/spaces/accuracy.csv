@@ -568,7 +568,7 @@ Hold015,Hold,Transverse bunker 1,plan envelope,2.7432,28,X160 X1511 X1512,,,X279
 Hold016,Hold,Boiler room 1 and stokehold,plan envelope,8.2296,28,X160 X163 X1525 X1526,,,X236 X310 X311 X312,unreviewed,S18,,,,individual boundaries and access,,
 Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X163 X166 X1249 X1527,,,X196 X313,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold018,Hold,Turbine room and condensers,plan envelope,17.3736,28,X166 X169,,,X200 X314,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
-Hold019,Hold,Electrical generating room,plan envelope,19.2024,28,X169 X173,,,X287 X315 X324 X325,unreviewed,S18,,,,individual boundaries and access,,
+Hold019,Hold,Electrical generating room,plan envelope,19.2024,28,X169 X173 X1541,,,X287 X315 X324 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold020,Hold,Shaft tunnel · port,plan envelope,33.8328,14,,,,X317 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold021,Hold,Shaft tunnel · starboard,plan envelope,33.8328,14,X173 X178,,,X318 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold022,Hold,Afterpeak trimming tank,plan envelope,3.5428,28,,,,X288,unreviewed,S18,,,,individual boundaries and access,,
@@ -594,7 +594,7 @@ Orlop019,Orlop,Boiler room 1 and stokehold upper space,plan envelope,8.2296,28,,
 Orlop020,Orlop,Reciprocating engine room upper space,plan envelope,21.0312,28,,,,X195 X196,upper machinery envelope,MACH SB51 SB53 S26,,,,outboard services and upper access,2026-12-15,
 Orlop021,Orlop,Turbine room and condensers upper space,plan envelope,17.3736,28,,,,X199 X200 X284,upper machinery envelope,MACH SB51 SB53 S26,,,,outboard services and upper access,2026-12-15,
 Orlop022,Orlop,Provisions,plan envelope,19.2024,10,,,,X124 X327 X334,unreviewed,S18,,,,individual boundaries and access,,
-Orlop023,Orlop,Dynamo casing,plan envelope,19.2024,8,,,,X174 X287 X294,unreviewed,S18,,,,individual boundaries and access,,
+Orlop023,Orlop,Dynamo casing,plan envelope,19.2024,8,X1541,,,X174 X287 X294,unreviewed,S18,,,,individual boundaries and access,,
 Orlop024,Orlop,Cold stores and refrigerating machinery,plan envelope,19.2024,10,,,,X125 X201 X335,store reservation,SB S25,,,,hoist and passage unknown,2026-12-15,
 Orlop025,Orlop,Refrigerated cargo hold,plan envelope,16.4592,28,,,,X126 X174 X336,unreviewed,S18,,,,individual boundaries and access,,
 Orlop026,Orlop,Aft cargo hold,plan envelope,17.3736,28,,,,X127 X337,unreviewed,S18,,,,individual boundaries and access,,

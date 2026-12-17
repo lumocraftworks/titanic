@@ -1,3 +1,4 @@
+import {progress} from './progress69.mjs'
 // Build once per export. Keep the 29k-node routing graph out of the viewer.
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Vector3,Raycaster} from 'three'
@@ -39,9 +40,20 @@ export async function inventory(atlas){
  try{
    for(let i=0;i<graph.length;i++){
      const [u,v,k,d]=graph[i]
-     if(typeof k!=='string'||!clear(u/10,-v/10,k))continue
+     if(typeof k!=='string')continue
      const bank=reachable.has(i)?paths:separate
-     ;(bank[d]??=[]).push([u/10,v/10,k])
+     if(clear(u/10,-v/10,k)){
+       ;(bank[d]??=[]).push([u/10,v/10,k])
+       continue
+     }
+     // Decimetre rounding can put both ends beside a closed leaf or bunk.
+     // Only recover points along existing short, same-level survey edges.
+     for(const j of graph[i].slice(4)){
+       const [x,s,l,deck]=graph[j]
+       if(j<i||l!==k||deck!==d||Math.hypot(x-u,s-v)>10||clear(x/10,-s/10,k))continue
+       const X=(u+x)/20,S=(v+s)/20
+       if(clear(X,-S,k))(bank[d]??=[]).push([X,S,k])
+     }
    }
  }finally{useDoorCollision(null)}
  const rows=[]
@@ -83,6 +95,7 @@ export async function inventory(atlas){
    const miss=([X,S,u,v])=>Math.hypot(X-dx,S-ds)>.6&&
      hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38)==null
    if([[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]].some(miss))flags.push('Wall review')
+   if(hit(x,h+1.45,s,0,1,0,2.45)==null)flags.push('Ceiling review')
    if(hit(x,h+.16,s,0,-1,0,.34)==null)flags.push('Floor review')
    for(const [i,[,X,S,w,d]] of fixtures.entries()){
      if(X-w/2<l-.02||X+w/2>r+.02||S-d/2<a-.02||S+d/2>b+.02||
@@ -109,5 +122,6 @@ export async function inventory(atlas){
    if(status==='suppressed')flags.push('Suppressed')
    add('Light '+(i+1),deck,side+' · '+group,'Window',status+(probes?' · '+probes+' clear probes':''),flags,[+S,+S,+X,+X])
  }
+ progress(rows,atlas,csv,add)
  return rows
 }

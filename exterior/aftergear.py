@@ -132,6 +132,21 @@ def docking(batches,nav,deck):
         a=i*tau/8
         d.rod('deck',(0,-.24,.92),(.68*cos(a),-.24,.92+.68*sin(a)),.024)
         d.rod('deck',(.575*cos(a),-.24,.92+.575*sin(a)),(.702*cos(a),-.24,.92+.702*sin(a)),.042,True)
+    # Mechanical steering position. Carry the shaft into a bearing pedestal.
+    wheel=Parts(batches,'Detail.DockWheel','stern',d.origin)
+    wheel.box('iron',0,0,.81,.32,.29,.115,True)
+    wheel.rod('iron',(0,-.149,.92),(0,.149,.92),.153,True,18)
+    wheel.rod('buff',(0,-.351,.92),(0,-.327,.92),.093,True,16)
+    wheel.rod('iron',(0,-.376,.92),(0,-.35,.92),.049,True,6)
+    for j in [-1,1]:
+        wheel.box('port',j*.223,0,.006,.113,.48,.054,True)
+        for y in [-.183,.183]:
+            wheel.rod('iron',(j*.231,y,.058),(j*.231,y,.091),.024,True,6)
+    for i in range(8):
+        a=i*tau/8
+        for r in [.132,.533,.57]:
+            wheel.rod('buff',((r-.014)*cos(a),-.24,.92+(r-.014)*sin(a)),
+                       ((r+.014)*cos(a),-.24,.92+(r+.014)*sin(a)),.043,True,10)
     # Kelvin compass and compensation spheres.
     d.rod('deck',(0,.815,-.04),(0,.815,.94),.169,n=16)
     d.rod('iron',(0,.815,.94),(0,.815,1.16),.224,n=20)

@@ -100,12 +100,12 @@ def fit(nav,box,batches,deck):
              cross+[(8.96,25.33),(8.96,26.53),(11.41,26.53),(11.41,28.52)])
         # Comparative fittings. Keep a clear approach to every leaf.
         for x in [.57,2.49]:item(2,'Bed',x,19.49,.8,1.97)
-        item(2,'Basin',2.63,21.32,.5,.71)
+        item(2,'Basin',2.63,21.32,.5,.71,-hand)
         item('Forward bath','Bath',1.15,24.27,1.64,.69)
         item(4,'Bed',6.13,19.47,.76,1.97)
         item(6,'Bed',8.07,18.74,1.97,.81)
         item(6,'Bed',8.97,20.59,.78,1.97)
-        item(6,'Basin',7.14,19.69,.52,.7)
+        item(6,'Basin',7.14,19.69,.52,.7,hand)
         item(8,'Bed',6.11,23.63,.76,1.97)
         # Optional sofa positions in the eight rooms listed by the B key.
         item(8,'Sofa',5.51,22.245,1.91,.55,-1)
@@ -113,10 +113,10 @@ def fit(nav,box,batches,deck):
         item(10,'Sofa',7.64,22.245,1.82,.57,-1)
         for n,x in [(12,6.1),(14,8.94)]:
             item(n,'Bed',x,28.43,.8,1.97)
-            item(n,'Basin',x-.91,29.35,.66,.49)
+            item(n,'Basin',x-.91,29.35,.66,.49,1)
             item(n,'Sofa',4.75 if n==12 else 7.06,27.99,.55,1.91,hand)
         for x in [10.16,12.74]:item(16,'Bed',x,28.48,.84,1.97)
-        item(16,'Basin',12.9,26.77,.54,.84)
+        item(16,'Basin',12.9,26.77,.54,.84,-hand)
         item(16,'Sofa',11.42,29.33,1.58,.57,1)
         # Folded upper beside the inboard bed. Do not obstruct the end light.
         berth=Parts(batches,'FoldedB','bridge',(hand*9.68,28.48,deck(9.68,28.48,'B')),(0,hand))

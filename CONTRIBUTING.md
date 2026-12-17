@@ -94,3 +94,12 @@ Original contributions are submitted under the [MIT license](LICENSE). Link arch
 Record room use, boundaries, connections, opening type, glazing, hinge side and furnishings as separate claims. Cite the vessel, date, drawing or photograph identifier, URL and the specific place to examine. Mark estimates explicitly. Preserve differences between decks and sides unless the sources establish repetition. See [Study 53](docs/sprint53.md) for the review method and examples.
 
 When changing openings, check both faces and both approaches with the door open and closed. Regenerate the assembly schedule with `node viewer/door-audit.mjs --write` and the comparison register with `python3 plan/openings53.py --write`. Review the diff and run `node viewer/check-53.mjs`. A missing register link is a research question. Do not add a duplicate door solely to satisfy symmetry.
+
+### Recording whole-space reviews
+
+Use the [six checks](docs/sprint69.md) when changing a space. Regenerate the
+[progress register](docs/spaces/progress69.csv) with the current export and
+commit the affected rows. Add dated, source-backed decisions to
+[reviews69.csv](docs/spaces/reviews69.csv). Recheck prior decisions when
+a wall, opening, fixture or historical interpretation changes. Keep
+uncertain details visible in the study even after a successful walk.

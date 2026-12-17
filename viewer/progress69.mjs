@@ -1,0 +1,110 @@
+// Keep evidence scope separate from automated model observations.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const keys=['Located','Enclosed','Accessible','Furnished','Detailed','Verified']
+const url='https://catalog.archives.gov/id/5722336'
+const actions={
+ 'Main route group':'Review entrances, return routes and historical restrictions',
+ 'Separate route sample':'Trace a continuous connection to a main route',
+ 'No walking area':'Compare boundaries to the plan before adding walkable floor',
+ 'No clear sample':'Check obstructions and door sweep against the plan',
+ 'Standing point only':'Connect the standing point to a tested threshold',
+ 'Flight sampled':'Check both landings and return travel',
+ 'Pool basin':'Check pool edge access separately from the basin',
+ Void:'Inspect casing boundaries and maintenance access'
+}
+function publish(file,records){
+ const data=records.map(row=>row.map(v=>/[",\n]/.test(v)?'"'+String(v).replaceAll('"','""')+'"':v).join(',')+'\n').join('')
+ if(process.argv.includes('--register'))fs.writeFileSync('docs/spaces/'+file+'.csv',data)
+}
+function task(type,opening){
+ if(opening==='Moving assembly')return 'Test leaf travel from both sides'
+ if(['shell','chute','shaft','hatch','lift','bulkhead'].includes(type))return 'Check closure type and operating access'
+ if(['proposed','review','proposed door'].includes(type))return 'Confirm opening on plan'
+ if(['flight','spiral','ladder','escape'].includes(type))return 'Test upper and lower landings'
+ if(type==='open edge')return 'Check crossing along shared edge'
+ return 'Trace threshold and check clearance'
+}
+export function progress(rows,atlas,csv,add){
+ const index=name=>new Map(csv(name).map(r=>[r[0],r]))
+ const audits=index('accuracy'),survey=index('access35'),openings=index('openings53')
+ const cabins=new Map(csv('cabins28').map(r=>[r[1],r]))
+ const schedule=index('cabins67')
+ const ice=['G046','R36-218']
+ const equipment=new Map()
+ for(const [id,spaces,subject,status] of csv('components'))
+   for(const k of spaces.split(' '))equipment.set(k,[...equipment.get(k)||[],id+' '+status])
+ for(const id of ice)equipment.set(id,['S68 · twelve-can ice bath and dip tank · comparative fit'])
+ for(const [id,part] of [['Hold017','platform hand screws'],['Hold018','changeover branches']])
+   equipment.set(id,[...(equipment.get(id)||[]),'S68 · '+part+' · fitted'])
+ const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
+ const issues=new Map(),pending=[['link','point','deck','station_m','starboard_m','type','name','spaces','basis','opening','next_check']]
+ for(const link of atlas.links)for(const [i,[deck,s,x]] of link.points.entries()){
+   const key=link.id+'/'+(i+1),m=markers.get(key)
+   assert(m&&m[2]===deck&&+m[3]===s&&+m[4]===x,key)
+   markers.delete(key)
+   if(m[5]==='yes')continue
+   assert.equal(m[5],'no')
+   const opening=openings.get(link.id)?.[1]||'',next=task(link.kind,opening)
+   for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
+   pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
+   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])
+ }
+ assert.equal(markers.size,0)
+ publish('exceptions69',pending)
+ const table=[['register','id','deck','name',...keys,'route','unmatched_points','evidence','scope','observations','remaining','next_check','source']]
+ const reviews=index('reviews69')
+ const unique=new Set()
+ for(const row of rows){
+   const [id,d,name,type,source,flags,,,point,fixtures]=row
+   if(!['Atlas','Room'].includes(type))continue
+   const key=type+'/'+id
+   assert(!unique.has(key),key)
+   unique.add(key)
+   const a=type==='Atlas'?audits.get(id):null,c=a&&cabins.get(id)
+   if(type==='Atlas')assert(a&&a[1]===d&&a[2]===name&&survey.get(id)?.[1]===d,id)
+   const route=a?survey.get(id)[2]:flags.includes('No interior sample')?'No interior sample':'Inspection sample'
+   const points=a?issues.get(id)||[]:[]
+   const candidate=c&&c[11]!=='number uncertain'
+   if(c)assert.equal(c[0],name)
+   const number=/^B-5[1-6] (bedroom|sitting room)$/.test(name)?name.split(' ')[0]:name
+   const study=schedule.get(d==='A'?id:number)
+   if(study)schedule.delete(study[0])
+   const components=[...(equipment.get(id)||[])]
+   if(study?.[8])components.push('S67 · washstand '+study[8])
+   if(study?.[7]&&!c&&!fixtures?.length)components.push(study[7])
+   const observations=[...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
+   const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
+     route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
+     route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
+     components.length?'Partial':'Open','Open']
+   const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
+   const evidence=[prior,study?'S67':'',components.some(n=>n.startsWith('S68'))?'S68':''].filter(Boolean).join(' · ')
+   const scope=a?a[10]:'Fitted plan and selected probes'
+   const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
+     ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
+   const next=a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
+   assert(next,key)
+   const citations=c||study&&d==='B'?[url]:[]
+   for(const [i,k] of keys.entries()){
+     const ref=key+'/'+k,r=reviews.get(ref)
+     if(!r)continue
+     const [,label,result,sourceURL,check,date]=r
+     assert(label===name&&['Pass','N/A'].includes(result)&&/^https?:\/\//.test(sourceURL)&&check&&/^\d{4}-\d\d-\d\d$/.test(date),ref)
+     if(i===5)assert(result==='Pass'&&status.slice(0,5).every(s=>['Pass','N/A'].includes(s)),ref)
+     status[i]=result
+     citations.push(k+' '+date+' '+check+' '+sourceURL)
+     reviews.delete(ref)
+   }
+   const complete=status[5]==='Pass'
+   flags.push(complete?'All applicable stages passed':'Remaining work',route)
+   if(points.length)flags.push('Access point review')
+   for(const [i,k] of keys.entries())if(status[i]!=='N/A')flags.push(k+(status[i]==='Pass'?' passed':' pending'))
+   row[10]=[status,route,points.join(' '),evidence,scope,observations,gap,next,citations.join(' · ')]
+   table.push([type,id,d,name,...status,...row[10].slice(1)])
+ }
+ assert.equal(schedule.size,0,'Unmatched cabin schedule')
+ assert.equal(reviews.size,0,'Unmatched sign-off record')
+ assert.equal(unique.size,atlas.spaces.length+atlas.fitted.length)
+ publish('progress69',table)
+}

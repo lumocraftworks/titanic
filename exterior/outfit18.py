@@ -63,6 +63,11 @@ def outfit(q,batches,deck):
             # through the smoking-room ceiling to Boat Deck height.
             sill=q.levels['S']-q.levels['T'] if a==q.smoking[0] else 0
             for s in (a+.14,b-.16):
+                shoe=Parts(batches,'Detail.EaveShoe',d.section,d.origin)
+                for z in (sill+.24,h-.18):
+                    shoe.rod('chalk',at(s,z-.028,.084),at(s,z+.028,.084),.051,True,10)
+                shoe.rod('chalk',at(s,sill+.115,.17),at(s,sill+.106,.202),.048,True,10)
+                shoe.rod('port',at(s,sill+.106,.201),at(s,sill+.105,.205),.032,True,10)
                 d.pipe('chalk',[at(s,h,.084),at(s,sill+.22,.084),at(s,sill+.13,.124),at(s,sill+.11,.19)],.036,True)
                 for z in (sill+.35,1.55,2.63):
                     d.rod('iron',at(s,z,.002),at(s,z,.087),.023,True)

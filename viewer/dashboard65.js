@@ -11,7 +11,8 @@ export function dashboard(rows,visit){
    }
  }
  options(deck,[...new Set(rows.map(r=>r[1]))])
- const titles={Atlas:'Spaces',Room:'Fitted rooms',Door:'Doors',Window:'Windows'}
+ const titles={Atlas:'Spaces',Room:'Fitted rooms',Door:'Doors',Window:'Windows',Marker:'Access checks'}
+ const stages=['Located','Enclosed','Accessible','Furnished','Detailed','Verified']
  let group
  for(const [key,title] of Object.entries(titles)){
    const button=document.createElement('button')
@@ -20,17 +21,21 @@ export function dashboard(rows,visit){
      group=key
      for(const b of groups.children)b.setAttribute('aria-pressed',String(button===b))
      options(flag,[...new Set(rows.filter(r=>r[3]===group).flatMap(r=>r[5]))].sort())
+     if(key==='Atlas'||key==='Room'){
+       const opt=new Option('All applicable stages passed · 0','All applicable stages passed')
+       if(![...flag.options].some(o=>o.value===opt.value))flag.add(opt)
+     }
      render()
    }
    groups.append(button)
  }
- function show([id,d,name,type,source,flags,x,s,point,fixtures]){
+ function show([id,d,name,type,source,flags,x,s,point,fixtures,review]){
    const item=document.createElement('details'),summary=document.createElement('summary')
    const where=document.createElement('span')
    where.textContent=d+' · '+id
    summary.append(where,document.createTextNode(name))
    const note=document.createElement('em')
-   note.textContent=flags.join(' · ')||'Sampled'
+   note.textContent=review?[review[1],review[0][5]==='Pass'?'Verified':review[7]].join(' · '):flags.join(' · ')||'Sampled'
    summary.append(note)
    item.append(summary)
    const add=(title,text)=>{
@@ -39,9 +44,28 @@ export function dashboard(rows,visit){
      p.append(label,document.createTextNode(text))
      item.append(p)
    }
+   if(review){
+     const [state,route,links,evidence,scope,observed,gap,next,citation]=review
+     const grid=document.createElement('div')
+     grid.className='stages'
+     stages.forEach((name,i)=>{
+       const cell=document.createElement('div'),status=document.createElement('strong')
+       cell.textContent=name
+       status.textContent=state[i]
+       status.dataset.state=state[i]
+       cell.append(status)
+       grid.append(cell)
+     })
+     item.append(grid)
+     add('Evidence',evidence+' · '+scope)
+     if(citation)add('Source',citation)
+     if(observed)add('Recorded',observed)
+     if(links)add('Check access',links)
+     if(state[5]!=='Pass')add('Remaining',gap)
+   }
    if(type==='Room'||type==='Atlas'){
      const bank=d==='F'&&name==='Second-class room'
-     add('Use',bank?'Room group documented · individual assignment estimated':'Register designation · individual use unverified')
+     add('Use',review[0][0]==='Pass'?'Number and position matched to the exhibit':bank?'Room group documented · individual assignment estimated':'Register designation · individual use unverified')
      add('Location',source)
      if(flags.includes('Separate route network'))add('Reachability','Separate from the watch landing in the saved graph. A ladder or other link may still exist in the viewer.')
      if(flags.includes('Wall review')||flags.includes('Floor review'))add('Probe','No nearby hit on one or more sampled shell panels. Check for a legitimate opening or a streamed finish.')
@@ -65,9 +89,11 @@ export function dashboard(rows,visit){
  }
  function render(){
    const tokens=field.value.toLowerCase().trim().split(/\s+/)
-   const matches=rows.filter(([id,d,name,type,source,flags])=>type===group&&(!deck.value||deck.value===d)&&
-     (!flag.value||flags.includes(flag.value))&&tokens.every(t=>(id+' '+d+' Deck '+name+' '+source).toLowerCase().includes(t)))
-   get('reviewCount').textContent=matches.length+' records · '+(matches.length?'select a row for evidence and location':'try another filter')
+   const matches=rows.filter(([id,d,name,type,source,flags,,,,,review])=>type===group&&(!deck.value||deck.value===d)&&
+     (!flag.value||flags.includes(flag.value))&&tokens.every(t=>(id+' '+d+' Deck '+name+' '+source+' '+(review?.slice(1).join(' ')||'')+' '+flags.join(' ')).toLowerCase().includes(t)))
+   const count=matches.filter(r=>r[10]?.[0][5]==='Pass').length
+   get('reviewCount').textContent=matches.length+' records · '+(!matches.length?'no records match this filter':['Room','Atlas'].includes(group)?
+     count+' verified · '+(matches.length-count)+' remaining':matches.length?'select a row for evidence and location':'try another filter')
    results.replaceChildren()
    results.scrollTop=0
    let start=0
@@ -87,4 +113,16 @@ export function dashboard(rows,visit){
  get('reviewReset').onclick=()=>{field.value=deck.value=flag.value='';render()}
  field.oninput=deck.onchange=flag.onchange=render
  get('reviewOpen').onclick=()=>{get('picker').close();modal.showModal()}
+ const query=new URLSearchParams(location.search).get('review')
+ if(query!==null){
+   const row=rows.find(r=>r[0]===query)
+   if(row){
+     groups.children[Object.keys(titles).indexOf(row[3])].click()
+     field.value=query
+     render()
+     const match=[...results.querySelectorAll('details')].find(el=>el.querySelector('span').textContent===row[1]+' · '+query)
+     if(match)match.open=true
+   }
+   modal.showModal()
+ }
 }
