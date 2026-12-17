@@ -70,21 +70,10 @@ def build(q,nav,batches):
     for i in range(3):
         x=5.43+1.43*i
         d=unit('Quiggin',x,157.29,1.42,1.79,tons_per_day=60)
-        d.box('port',0,0,0,1.38,1.46,.16,True)
-        cylinder(d,0,0,.16,.649,2.34)
-        cylinder(d,0,0,2.5,.342,.29)
-        for j in [-1,1]:
-            h=1.24+j*.45
-            d.box('iron',0,.6,h-.32,.9,.17,.64,True)
-            d.box('port',0,.703,h-.257,.79,.076,.514,True)
-            for k in [-1,1]:
-                for m in range(-2,3):
-                    d.rod('buff',(m*.164,.741,h+k*.22),(m*.164,.786,h+k*.22),.026,True,6)
-        d.rod('iron',(0,0,2.79),(0,0,3.32),.118,True,16)
-        d.rod('buff',(0,0,2.9),(0,0,2.988),.169,True,16)
+        from quiggin172 import vessel
+        vessel(d)
         from regulator156 import regulator
         regulator(d)
-        if i==0:cover(d,-.55,0,1.29,.38,-1)
     # Study 118. Keep the full cylinder envelopes inside the frame toes.
     # The two feed drives are in tandem on one narrow soleplate.
     def anchors(d,u,v):

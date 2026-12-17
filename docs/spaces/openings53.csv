@@ -563,7 +563,7 @@ X1068,Estimated access reservation,E,15.7,10.76,Third-class permanent rooms,E042
 X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
 X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,inferred,,,,Centreline
 X1075,Estimated access reservation,F,45.172799999999995,5.48,Bath service strip,F023 F024,inferred,,,,No reflected match
-X1076,Moving assembly,F,64.696,-7,Stewards’ accommodation,F029 F030,inferred,1019,LowerLeaf,,No reflected match
+X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · forward door · comparative plan,1019,LowerLeaf,,No reflected match
 X1077,Open circulation in model,F,109.74,4.32,Galley and bakery approach,F051 F046,model · saloon to galley passage · historical width uncertain,,,,No reflected match
 X1081,Estimated access reservation,G,16.8782,6.2,Sea post office,G015 G014,inferred,,,,No reflected match
 X1082,Estimated access reservation,G,39.8578,7.97,No. 5 forward coal pocket,G023 G022,inferred,,,,No reflected match

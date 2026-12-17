@@ -38,7 +38,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   assert.equal(k,level)
   const cold=(i>=218&&i<=222)||(i>=233&&i<=235)
   const engineer=(i>=227&&i<=231)||(i>=240&&i<=244)
-  const head=i>=253&&i<=257?2.29:level==='i'&&!cold?2.18:i>=209&&i<=214?2.38:[232,245].includes(i)?2.20:engineer?2.15:level==='E'||level==='m'&&i>=166&&i<=171?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
+  const head=level==='N'?2.42:(i>=253&&i<=257||i>=312&&i<=315)?2.29:level==='i'&&!cold?2.18:i>=209&&i<=214?2.38:[232,245].includes(i)?2.20:engineer?2.15:level==='E'||level==='m'&&i>=166&&i<=171?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
   const side=primary>a&&primary<b,dir=side?0:primary===a?1:-1
   const stations=[primary,...nav.leaves.filter(d=>d.secondary&&d.level===k&&d.s>a&&d.s<b&&Math.abs(d.x-x)<.001).map(d=>d.s)]
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
@@ -55,34 +55,42 @@ export async function inspectBank(level,ids,regions,margin=.2){
     assert(Math.abs(value-target)<(label==='partition' ? .001 : .012),[id,label,value,target])
   }
   const wall=['shell.chalk']
+  // Keep samples inside the 74 mm walls of the short N lockers.
+  // Stay below the centreline seam covers which start 112 mm up.
+  const trim=level==='N'?.065:0
+  const probeHeight=level==='N'?.08:.12
   // After bank interiors are already sampled in check-108.
   if(level!=='n')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
-    const X=l+(r-l)*(i+.5)/14,S=a+(b-a)*(j+.5)/12
-    check(probe(['shell.deck'],X,S,.12,0,0,-1),.12,'floor')
-    check(probe(wall,X,S,2,0,0,1,.4),head-2,'ceiling')
+    const X=l+trim+(r-l-2*trim)*(i+.5)/14,S=a+trim+(b-a-2*trim)*(j+.5)/12
+    check(probe(['shell.deck'],X,S,probeHeight,0,0,-1),probeHeight,'floor')
+    check(probe(wall,X,S,2,0,0,1,level==='N'?.45:.4),head-2,'ceiling')
   }
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const pair=((level==='E'&&(hand<0||i>=209&&i<=214))||level==='i'||level==='m')&&!across&&banks.some(row=>
+    const pair=((level==='E'&&(hand<0||i>=209&&i<=214))||level==='i'||level==='m'||level==='N')&&!across&&banks.some(row=>
       Math.abs(+row[sign<0?5:4]-line-sign*.08)<.0001&&+row[6]<r&&+row[7]>l)
-    const double=!across&&(engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,24.92,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    // R36-283 adjoins the end of Scotland Road. The 33 mm gap there
+    // lets the same 40 mm origin measure the near face of its wall.
+    const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,24.92,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     // The starboard wall of the G stores alley is still port of centre.
-    const entry=across===side&&sign===(side?(cold?(x===l?-1:1):-hand):-dir)
+    // The N centreline pair opens on its outboard faces.
+    const entry=across===side&&sign===(side?(cold||level==='N'?(x===l?-1:1):-hand):-dir)
     // On E, measure transverse partitions beyond the 87 mm alley post.
-    const inset=level==='E'&&!across?.095:.055
+    const inset=level==='N'?.075:level==='E'&&!across?.095:.055
     for(let j=0;j<=32;j++){
       const along=across?a+.055+(b-a-.11)*j/32:l+inset+(r-l-2*inset)*j/32
       const X=across?line:along,S=across?along:line
       const dx=across?sign:0,ds=across?0:sign
-      const u=X-.05*dx,v=S-.05*ds
+      const inner=level==='N'?.075:.05
+      const u=X-inner*dx,v=S-inner*ds
       // E has a separate 26 mm lining 120 mm below deck. Start in the air gap.
       const depth=level==='E'&&i>=136&&i<=140 ? .102 : .15
       check(probe(['shell.deck'],u,v,-depth,0,0,1),depth-.085,'soffit')
       // Sample below the 18 mm start of the projecting skirting.
       const foot=level==='E'&&i>=129&&i<=140 ? .012 : .1
       check(probe(['shell.deck'],u,v,foot,0,0,-1),foot,'floor')
-      check(probe(wall,u,v,2.1,0,0,1),head-2.1,'overhead')
+      check(probe(wall,u,v,2.1,0,0,1,level==='N'?.35:.3),head-2.1,'overhead')
       check(probe(wall,u,v,head+(engineer?.05:.09),0,0,-1),engineer?.01:.05,'cap')
       if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=.43))continue
       for(const h of [.004,1.48,head-.004]){
@@ -92,7 +100,8 @@ export async function inspectBank(level,ids,regions,margin=.2){
           // The outer ice room face coincides with the 60 mm provisions stair cheek.
           // The mail stair foot closes 50 mm forward of its station on the sorting side.
           const crewEnd=!across&&((i===212&&sign<0&&X<7.34)||([211,214].includes(i)&&sign>0&&Math.abs(X)<7.85))
-          const half=crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&i<209 ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
+          // The N rooms share the landing's 80 mm forward wall.
+          const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&i<209 ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
                      !across&&sign<0&&((i===177&&X<7)||(i===172&&X<7.34)) ? .040 : .037
           check(probe(wall,X+dx*offset,S+ds*offset,h,d*dx,d*ds,0),Math.abs(offset)-half,'partition')

@@ -433,6 +433,9 @@ def fore_cross(ctx):
         start=[(4.43,9.55)]
         w.path(start+[(4.43,6.29),(0,6.29)])
         w.row(-.78,5.27,4.92,8.68,1,'Seamen’s quarters' if hand<0 else 'Crew washrooms',start,4.43)
+        if hand<0:
+            from seamen171 import fit as seamen_fit
+            seamen_fit(w)
         w.row(5.35,9.08,4.92,9.94,2,'Forward lavatories',start,4.43)
         from wash163 import fit as wash_fit
         wash_fit(w)
@@ -546,10 +549,13 @@ def stores(ctx):
         w.slab(a,b,l,r);w.side(l,a,b)
         if b>70:w.end(b,l,r)
         # Study 167. Draw the linen lining inside the forward turn of the hull.
-        w.row(a,b,r,12.82 if n==2 else 13.1,n,name,[((l+r)/2,a+.76)],(l+r)/2)
         if n==2:
+            w.row(a,b,r,12.82,n,name,[((l+r)/2,a+.76)],(l+r)/2)
             from linen167 import fit as fit_linen
             fit_linen(w)
+        else:
+            from port170 import fit as fit_port
+            fit_port(w)
     # One port opening per D and E division, and the port one of the two
     # F openings. Locations and leaf styles remain provisional.
     for hand in [-1,1]:
@@ -601,9 +607,21 @@ def stern_e(ctx):
         name=w.room(209.32,212.66,.72,2.32,'After compartment',[(3.08,207.7),(3.08,210.97),(1.32,210.97)])
         w.opening(210.97,2.32,True,-1,name)
         w.area(204.63,205.57,3.36,3.98)
-        w.slab(203.82,208.82,3.72,4.82)
-        w.end(208.82,3.72,4.82)
-        w.row(203.82,208.82,4.82,5.71,2,'Linen locker',[(3.08,207.7),(3.08,205.1),(4.27,205.1)],4.27)
+        # Study 173. Keep the existing return walks and jamb stations,
+        # but end the aft pair before the narrowing run of the hull.
+        stop=208.27
+        w.slab(203.82,stop,3.72,4.82)
+        w.end(stop,3.72,4.82)
+        start=[(3.08,207.7),(3.08,205.1),(4.27,205.1)]
+        w.row(203.82,206.32,4.82,5.71,1,'Linen locker',start,4.27)
+        w.slab(206.32,stop,4.82,5.71)
+        w.side(5.71,206.32,stop)
+        w.end(stop,4.82,5.71)
+        s=207.57
+        w.side(4.82,206.32,s-.43)
+        w.side(4.82,s+.43,stop)
+        name=w.room(206.32,stop,4.82,5.71,'Linen locker',start+[(4.27,s),(5.265,s)])
+        w.opening(s,4.82,True,1,name)
         if hand<0:
             w.end(203.82,3.72,4.82)
             continue

@@ -82135,11 +82135,12 @@
    "points": [
     [
      "F",
-     64.696,
-     -7
+     63.9,
+     -7,
+     "f"
     ]
    ],
-   "grade": "inferred",
+   "grade": "model · forward door · comparative plan",
    "width": null,
    "spaces": [
     "F029",

@@ -436,8 +436,8 @@ F025,F,Swimming bath · basin,plan envelope,9.144,4.2672,X724 X725,,,,basin,SB87
 F026,F,Poolside walk,plan envelope,9.144,1.12,X707 X708 X709 X710 X711 X712 X713 X714 X715 X720 X721,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F027,F,Outboard bath surround,plan envelope,9.144,1.7628,X722 X723,,,X330,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F028,F,Bath entrance and showers,plan envelope,5.7852,7.15,X716 X717 X718 X719 X721 X723 X725,X996,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-F029,F,Stewards’ accommodation,estimate,17.3736,7,,X964 X965 X966,,X1076,unreviewed,S18,,,,individual boundaries and access,,
-F030,F,Electrical stores and bake service,estimate,17.3736,3,X153,,,X156 X221 X222 X320 X1076,unreviewed,S18,,,,individual boundaries and access,,
+F029,F,Stewards’ accommodation,estimate,17.3736,7,X1076,X964 X965 X966,,,unreviewed,S18,,,,individual boundaries and access,,
+F030,F,Electrical stores and bake service,estimate,17.3736,3,X153 X1076,,,X156 X221 X222 X320,unreviewed,S18,,,,individual boundaries and access,,
 F031,F,No. 4 casing,plan envelope,12.4028,10,,,,X221 X222,unreviewed,S18,,,,individual boundaries and access,,
 F032,F,Bath stair,plan envelope,4.9708,5.55,X101,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F033,F,Bath stair landing and lobby,plan envelope,4.9708,6.9,X101 X726 X727,,,X154,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15

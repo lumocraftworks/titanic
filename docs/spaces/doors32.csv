@@ -1016,9 +1016,9 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1015,LowerLeaf,G Deck · Third-class room by court,-4.530,21.198,-13.911,,,Partial,"Walked in both directions, partition and fittings inferred"
 1016,LowerLeaf,F Deck · Linen and mending,-6.000,43.085,-12.478,,,Partial,"Walked in both directions, partition and fittings inferred"
 1017,LowerLeaf,F Deck · Linen and mending,-6.000,51.615,-12.635,,,Partial,"Walked in both directions, partition and fittings inferred"
-1018,LowerLeaf,F Deck · Stewards’ accommodation,-7.000,59.018,-12.777,,,Partial,"Walked in both directions, partition and fittings inferred"
-1019,LowerLeaf,F Deck · Stewards’ accommodation,-7.000,64.695,-12.881,X1076,F029 F030,Partial,"Walked in both directions, partition and fittings inferred"
-1020,LowerLeaf,F Deck · Stewards’ accommodation,-7.000,70.372,-12.945,,,Partial,"Walked in both directions, partition and fittings inferred"
+1018,LowerLeaf,F Deck · Clothes pressing room,-8.300,59.760,-12.798,,,Partial,"Walked in both directions, partition and fittings inferred"
+1019,LowerLeaf,F Deck · Third-class stewards’ quarters,-7.000,63.900,-12.866,X1076,F029 F030,Partial,"Walked in both directions, partition and fittings inferred"
+1020,LowerLeaf,F Deck · Cooks’ quarters,-7.000,70.980,-12.951,,,Partial,"Walked in both directions, partition and fittings inferred"
 1021,LowerLeaf,F Deck · Third-class permanent room,-7.180,24.360,-11.627,,,Partial,"Walked in both directions, partition and fittings inferred"
 1022,LowerLeaf,F Deck · Third-class permanent room,-10.040,24.360,-11.646,,,Partial,"Walked in both directions, partition and fittings inferred"
 1023,LowerLeaf,F Deck · Third-class permanent room,-7.180,25.480,-11.687,,,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1353,3 +1353,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1352,Panel55,Second-class landing,8.850,164.760,-4.464,X808,C057 C053,Partial,Study 55 · hinged opening · fit estimated
 1353,Panel55,Second-class landing,7.250,181.720,-4.272,X810,C064 C063,Partial,Study 55 · hinged opening · fit estimated
 1354,LowerLeaf,F Deck · Third-class galley · aft entrance,5.240,114.020,-13.229,,,Partial,"Walked in both directions, partition and fittings inferred"
+1355,LowerLeaf,F Deck · Third-class stewards’ quarters · aft entrance,-7.000,68.130,-12.920,,,Partial,"Walked in both directions, partition and fittings inferred"
+1356,LowerLeaf,F Deck · Turkish bath attendants,-10.620,59.760,-12.815,,,Partial,"Walked in both directions, partition and fittings inferred"
+1357,LowerLeaf,F Deck · Female Turkish bath attendants,-8.080,58.550,-12.774,,,Partial,"Walked in both directions, partition and fittings inferred"
+1358,LowerLeaf,F Deck · Baggage master and racquets instructor,-10.080,58.550,-12.788,,,Partial,"Walked in both directions, partition and fittings inferred"
+1359,LowerLeaf,F Deck · Second steward,-11.910,58.550,-12.804,,,Partial,"Walked in both directions, partition and fittings inferred"

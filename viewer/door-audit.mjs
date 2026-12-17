@@ -22,7 +22,8 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
- if(d.secondary)return 158
+ if(d.service170)return 171
+ if(d.secondary)return d.level==='f'?170:158
  if(d.gate55)return 55
  if(d.entrance54)return 54
  if(nav.services52.some(([name])=>name===d.label))return 53

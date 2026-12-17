@@ -113,7 +113,7 @@ try{
  }
 }finally{useDoorCollision(null)}
 console.log(used.size,'entrances and',used.size*3,'return walks')
-assert.equal(used.size,247)
+assert.equal(used.size,251)
 assert.equal(prior.size+used.size,read('rooms36').length)
 assert.equal(csv.slice(1).filter(r=>r.includes('open service door')).length,4)
 const data=csv.join('\n')+'\n'

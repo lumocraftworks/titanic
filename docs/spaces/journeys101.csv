@@ -280,9 +280,9 @@ Boat,R36-251,8.9,58.4,T,-9.3,19.6,g,364,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,s
 Boat,R36-252,8.9,58.4,T,-9.3,21.3,g,369,T 35 A 33 B 32 W L 1 U 14 E 16 f 105 g,survey and local return
 Boat,R36-253,8.9,58.4,T,-7.2,43.1,f,411,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-254,8.9,58.4,T,-7.2,51.6,f,438,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
-Boat,R36-255,8.9,58.4,T,-8.2,59,f,467,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
-Boat,R36-256,8.9,58.4,T,-8.2,64.7,f,487,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
-Boat,R36-257,8.9,58.4,T,-8.2,70.4,f,511,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-255,8.9,58.4,T,-8.3,60.9,f,470,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-256,8.9,58.4,T,-8.1,63.9,f,488,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-257,8.9,58.4,T,-8.1,71,f,513,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-258,8.9,58.4,T,-7.2,23.3,f,349,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-259,8.9,58.4,T,-10,23.3,f,358,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
 Boat,R36-260,8.9,58.4,T,-7.2,26.6,f,349,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
@@ -337,3 +337,7 @@ Boat,R36-308,8.9,58.4,T,-3.3,104.6,E,338,T 47 A 90 B 89 C 88 d 87 w E,survey and
 Boat,R36-309,8.9,58.4,T,-3.3,124.5,E,315,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-310,8.9,58.4,T,-2.3,170,E,500,T 47 A 90 B 89 C 88 d j 72 p 71 k E,survey and local return
 Boat,R36-311,8.9,58.4,T,-7.3,201.6,E,600,T 47 A 90 B 89 C 88 d j 78 p 77 k E,survey and local return
+Boat,R36-312,8.9,58.4,T,-10.6,60.9,f,470,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-313,8.9,58.4,T,-8.1,57.4,f,471,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-314,8.9,58.4,T,-10.1,57.4,f,471,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
+Boat,R36-315,8.9,58.4,T,-11.9,57.4,f,473,T 35 A 33 B 32 W L 1 U 14 E 16 f,survey and local return
