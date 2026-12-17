@@ -147,7 +147,8 @@ def study(nav):
             if n in SINGLES:place('Sofa',1.78,.66)
             if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
             if 55<n<95 and n!=62:place('Sofa',1.78,.66)
-            if n not in (55,62):place('Seat',.49,.49)
+            if n<=6:fixed('Seat',(l+r)/2,a+.345,.49,.49,-1,1)
+            elif n not in (55,62):place('Seat',.49,.49)
         elif 'WC' in name or 'lavatory' in name:
             place('WC',.57,.76)
             if 'bath' in name:place('Bath',1.54,.71)
