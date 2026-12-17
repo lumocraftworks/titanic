@@ -40,7 +40,7 @@ try{
    assert.match(await p.innerText('#reviewCount'),/^0 records/)
    await p.fill('#reviewSearch','X052/2')
    assert.match(await p.innerText('#reviewList'),/landings/)
-   await p.fill('#reviewSearch','X1022/1')
+   await p.fill('#reviewSearch','X1128/1')
    assert.match(await p.innerText('#reviewList'),/Offset crossing in both directions/)
    await click('#reviewReset')
    await click('#reviewGroups button:first-child')

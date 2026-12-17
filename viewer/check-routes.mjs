@@ -1,3 +1,4 @@
+import {routes85} from "./routes85.js"
 import {routes81} from './routes81.js'
 import {routes77} from './routes77.js'
 import {cDeckPaths} from './cdeck44.js'
@@ -504,6 +505,7 @@ for(const side of [-1,1]){
 for(const path of nav.lowerPaths)roundTrip(path)
 routes77(roundTrip)
 routes81(roundTrip)
+routes85(roundTrip)
 checkCrew(traces)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
