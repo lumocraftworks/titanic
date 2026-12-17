@@ -223,6 +223,9 @@ def finish(q,batches,deck):
     for key,a,m,b,w,r in wells(q):
         fore=key=='forward'
         top='T' if fore else 'A'
+        if not fore:
+            from reception242 import after_well
+            after_well(batches,deck,a,b,w)
         centre=(a+b)/2
         roof=Parts(batches,'Grand.Cupola.'+key,zone(a),(0,centre,deck(0,centre,top)))
         def pt(i,j):

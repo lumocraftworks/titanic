@@ -209,6 +209,8 @@ def furnish(q,batches,deck,register,sheer):
         for z,t,R in [(0,.055,.254),(.054,.106,.117),(.14,.513,.065),(.64,.084,r*.67),(.718,.045,r)]:
             d.rod('deck',(0,0,z),(0,0,z+t),R,True,20 if R>.3 else 10)
 
+    from reception242 import reception
+    reception(batches,deck,tables,radius,chair_angle)
     dining25.furnish(p,batches,deck)
     # Two pairs of transverse screens form recessed side bays on the plate.
     for side in [-1,1]:
