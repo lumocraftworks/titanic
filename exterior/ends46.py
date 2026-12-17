@@ -117,7 +117,8 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         for j in range(4):rack.box('deck',0,0,.19+.57*j,.62,2.46,.062)
         from steering71 import train
         crank=train(part,nav,hand)
-        drive(part('SteeringEngine',hand*2.69,crank,1.86,.88),3)
+        from slide95 import steering_engine
+        steering_engine(part('SteeringEngine',hand*2.69,crank,1.86,.88),hand)
         for s,x in [(215.65,6.48),(223.9,4.12)]:
             spindle(part('AfterWarp',hand*x,s,1.18,1.18),.58)
             drive(part('WarpEngine',hand*x,s+1.46,1.32,.86),2)
