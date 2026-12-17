@@ -791,15 +791,31 @@ export function zone(x,y,level='W'){
  if(level==='T'&&Math.abs(x)<3&&-y>24&&-y<28.32)return 'Wheelhouse'
  return names[level]??(y>=0?'Forecastle':y>-r&&stairLane(x)?'Stairs':'Forward well')
 }
-// A foot clears the low fitting. The deck datum stays fixed, while
-// the eye rises slightly through a smooth, reversible crossing.
-export function stepLift225({x,y,level}){
- if(level!=='W'||y<17||y>26)return 0
- for(const [u,v,half,riseSpan,height] of nav.stepOvers){
-   const a=Math.abs(y-v)/half,b=Math.abs(x-u)/(riseSpan+.34)
-   if(a<1&&b<1)return .18*height*(1-b*b)**2*(1-Math.max(0,2*a-1)**2)**2
+// Surveyed spans and apron edges. Never infer a climbable surface from
+// the width of a collision box (the same box can represent a stair void).
+export const footings229=[]
+for(const side of [-1,1]){
+ for(const [y,x] of [...p.capstans_y_offset,[-215.65,6.48],[-223.9,4.12]])
+   footings229.push({level:y>0?'W':'P',x:side*x,y,core:p.drum_radius,edge:.49,height:.184})
+ for(const [hold,level,s,x,r,,,angle] of q.cranes){
+   const a=angle*Math.PI/180
+   footings229.push({level,x:side*x,y:-s,core:r,edge:r+.045,height:.149,hold,
+     axis:side*Math.sin(a),aft:Math.cos(a)})
  }
- return 0
+}
+export function stepLift225({x,y,level}){
+ let lift=0
+ if(level==='W')for(const [u,v,half,riseSpan,height] of nav.stepOvers){
+   const a=Math.abs(y-v)/half,b=Math.abs(x-u)/(riseSpan+.34)
+   if(a<1&&b<1)lift=Math.max(lift,.18*height*(1-b*b)**2*(1-Math.max(0,2*a-1)**2)**2)
+ }
+ for(const [,f] of feetAt(level)){
+   const gap=Math.hypot(x-f.x,y-f.y)-f.edge
+   // Toe clearance only. Do not lift the deck, walk through the drum,
+   // or imply that a foot can land on a 45 mm flange.
+   if(gap<.34)lift=Math.max(lift,.18*f.height*(1-(Math.max(0,gap)/.34)**2)**2)
+ }
+ return lift
 }
 export const machinery=[[0,10.15,2.7,1.5,1.03],[0,q.foreWinch,3.5,1.35,.95],
  ...[-1,1].map(side=>[side*1.4,21.4,1.22,2.4,1.15])]
@@ -812,7 +828,7 @@ for(const [key,[y,b,l]] of Object.entries(p.hatches_y_width_length_height)){
  boxes.push([0,(y-l/2+end+extra)/2,b+(extra?2*extra:.05),end-y+l/2+extra])
 }
 const rounds=[mast,[0,-q.foremast-.79-q.derrickHeel*q.mastRake,.145]]
-for(const [y,x] of p.capstans_y_offset)for(const s of [-1,1])rounds.push([s*x,y,p.drum_radius])
+
 // Deck identity is independent of height or viewpoint. Only crossing a stair
 // mouth from its approach side can change level.
 const pad=.21
@@ -825,7 +841,28 @@ function byLevel(rows){
  }
  return level=>index.get(level)??[]
 }
-const areasAt=byLevel(nav.areas),obstaclesAt=byLevel(nav.obstacles),roomsAt=byLevel(nav.lowerRooms)
+// Remove only matching crane squares from pedestrian tests. Keep their
+// conservative envelopes for door swings and the exported geometry audit.
+const feetAt=byLevel(footings229.map(f=>[f.level,f]))
+const craneBoxes=new Set()
+for(const f of footings229)if(f.hold){
+ const row=nav.obstacles.find(([k,a,b,l,h])=>k===f.level&&a===-f.y-f.core&&b===-f.y+f.core&&l===f.x-f.core&&h===f.x+f.core)
+ if(row)craneBoxes.add(row)
+}
+function footBlocked(x,y,level){
+ for(const [,f] of feetAt(level)){
+   const dx=x-f.x,dy=y-f.y,d=Math.hypot(dx,dy)
+   if(d<f.core+pad)return true
+   if(!f.hold||d>f.core+1)continue
+   // Local frame from fittings.Parts. The service door and dogs protrude
+   // opposite the jib. Protect the small crane driver's footplate too.
+   const along=f.axis*dx-f.aft*dy,left=f.aft*dx+f.axis*dy
+   if(along< -f.core+.09&&along> -f.core-.19-pad&&Math.abs(left)<.46+pad)return true
+   if(f.hold===4&&along>-.775*.78-pad&&along<.575*.78+pad&&left>.23*.78-pad&&left<1.31*.78+pad)return true
+ }
+ return false
+}
+const areasAt=byLevel(nav.areas),obstaclesAt=byLevel(nav.obstacles.filter(r=>!craneBoxes.has(r))),roomsAt=byLevel(nav.lowerRooms)
 function inside(x,s,[,a,b,l,h],gap){
  return s>a-gap&&s<b+gap&&x>l-gap&&x<h+gap
 }
@@ -836,7 +873,7 @@ function foreDoor(x){
 let doorBlocks
 export function useDoorCollision(fn){doorBlocks=fn}
 function usable(x,s,level){
- if(doorBlocks?.(x,s,level))return false
+ if(doorBlocks?.(x,s,level)||footBlocked(x,-s,level))return false
  if(level==='W'){
    const a=Math.abs(x),d=Math.abs(a-o)
    if(s>15.24||s<=-p.length+.5||a+.42>interp(profile,-s))return false
@@ -851,7 +888,6 @@ function usable(x,s,level){
    if(level==='R'&&nav.edges.some(([deck,side,a,b,l,r])=>
      level===deck&&s>=a&&s<=b&&side*x>l+(r-l)*(s-a)/(b-a)))return false
    if((level==='P'||level==='C')&&Math.abs(x)+.43>interp(q.widths,s))return false
-   if(level==='P'&&[215.65,223.9].some((u,i)=>Math.hypot(Math.abs(x)-(i?4.12:6.48),s-u)<.78))return false
    if(['A','B','C'].includes(level)&&Math.hypot(x,s-q.mainmast-(floor(x,-s,level)+.8)*q.mastRake)<.95)return false
    if(level==='C'&&nav.returns.some(([side,a,b,l,r])=>s>=a&&s<=b&&side*x>=3&&side*x<l+(r-l)*(s-a)/(b-a)+pad))return false
    // The promenade continues beyond the Boat Deck shoulder. Allow the
@@ -943,8 +979,20 @@ function step(pos,x,s){
 export function move(pos,dx,dy){
  const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.035))
  for(let i=0;i<n;i++){
-   step(pos,pos.x+dx/n,-pos.y)
-   step(pos,pos.x,-pos.y-dy/n)
+   // Axis splitting alone sticks on a circle under straight keyboard
+   // input. Remove only the component pushing into a nearby drum.
+   let ax=dx/n,ay=dy/n
+   for(const [,f] of feetAt(pos.level??'W')){
+     const u=pos.x-f.x,v=pos.y-f.y,d2=u*u+v*v
+     if(d2>(f.core+pad+.035)**2||!d2)continue
+     const inward=(u*ax+v*ay)/d2
+     if(inward<0&&(u+ax)**2+(v+ay)**2<(f.core+pad)**2){
+       ax-=u*inward
+       ay-=v*inward
+     }
+   }
+   step(pos,pos.x+ax,-pos.y)
+   step(pos,pos.x,-pos.y-ay)
  }
 }
 // Keep collision steps short at every pace, including stair transitions.
