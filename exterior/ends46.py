@@ -123,6 +123,8 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
             drive(part('WarpEngine',hand*x,s+1.46,1.32,.86),2)
             warp(part,deck,nav,hand,x,s)
     receiver_lines(part)
+    from shelter91 import bitts
+    bitts(batches,deck,nav)
     # C Deck centre hawser reel. The fitted width keeps the aisle to the
     # forepeak door open between the drum and starboard warping spindle.
     pos,r,h=q.hawser62
