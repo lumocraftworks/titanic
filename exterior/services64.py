@@ -40,18 +40,8 @@ def gallery(q,nav,batches):
             d.rod('iron',(X,-1,0),(X,-1,1.03),.022,True)
     # Feeder slate panels along M, readable from the operating aisle.
     d=part('Feeder64',158.79,rise)
-    for i in range(-12,13):
-        x=i*.305
-        d.box('iron',x,0,0,.298,.21,1.9,True)
-        d.rod('port',(x,-.102,1.51),(x,-.13,1.51),.131,True,18)
-        d.rod('chalk',(x,-.13,1.51),(x,-.145,1.51),.122,True,18)
-        d.rod('iron',(x,-.15,1.51),(x+.047,-.15,1.59),.008,True,6)
-        for j in [-1,1]:
-            u=x+j*.071
-            d.box('buff',u,-.13,.94,.088,.071,.29,True)
-            for z in [.53,.83]:d.rod('port',(u,-.109,z),(u,-.175,z),.047,True)
-            d.rod('buff',(u,-.175,.53),(u,-.21,.83),.019,True)
-    for z in (.22,.32):d.rod('buff',(-3.84,-.139,z),(3.84,-.139,z),.03,True)
+    from feeder140 import protection
+    protection(d)
     # Forty-eight insulated feeder tails. The pairing and penetration
     # heights are fitted. End within the switchboard base, before M.
     for i in range(48):

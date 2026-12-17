@@ -9,7 +9,7 @@ NAMES={'Third-class permanent room','After third-class room','Third-class room b
 def fit(w,a,b,l,r,name,door=0,reverse=False):
     # door is the fore/aft direction into a branch. The turbine pair instead
     # face inboard from the outer alley. Preserve their existing openings.
-    second=name=='Second-class room'
+    second=name in ('Second-class room','Second class')
     w.nav.setdefault('cabins63',[]).append(w.nav['lowerRooms'][-1])
     def floor(x,s):
         return w.deck(x,s,w.k)+w.z(s)-w.q.levels[w.k]
@@ -104,7 +104,7 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             # Study 130. Bridge to the lining behind the tank and glass.
             # Side-wall stands sit 10 mm farther from it than end-wall stands.
             m=Parts(w.batches,'Case130',zone(s),t.origin,(dx,ds))
-            back=.123 if dx else .133
+            back=.123 if dx or w.k=='E' else .133
             m.box('deck',0,-back/2-.008,.035,.485,back-.014,1.518,True)
             m.box('deck',0,-back/2-.008,1.503,.294,back-.014,.419,True)
             m.box('deck',0,-back/2+.0055,1.657,.654,back+.013,.086,True)
@@ -115,11 +115,19 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
                 m.box('deck',j*.213,.172,-.012,.047,.336,.060,True)
             m.box('deck',0,.01,1.918,.339,.088,.035,True)
     def locker(u,s):
-        t=part('locker',u,s,1,0,.39,.56)
+        t=part('locker',u,s,1,0,.49,.56)
         t.box('deck',0,0,.02,.37,.54,1.72,True)
         t.box('deck',0,0,1.74,.39,.56,.045,True)
-        t.box('deck',-.181*w.hand,0,.12,.026,.47,1.51,True)
-        t.rod('buff',(-.19*w.hand,.16,.83),(-.19*w.hand,.16,.98),.014,True,6)
+        # The inboard lockers otherwise present their pulls to the alley wall.
+        face=w.hand
+        t.box('deck',.181*face,0,.12,.026,.47,1.51,True)
+        for j in (-1,1):
+            t.box('deck',.198*face,j*.205,.143,.012,.025,1.465,True)
+            t.box('deck',.198*face,0,.86+j*.717,.012,.39,.031,True)
+            t.box('deck',0,j*.21,-.015,.32,.049,.046,True)
+        t.rod('buff',(.23*face,.16,.83),(.23*face,.16,.98),.014,True,10)
+        for h in (.843,.967):
+            t.rod('buff',(.19*face,.16,h),(.23*face,.16,h),.011,True,8)
 
     x=(l+r)/2
     s=(a+b)/2

@@ -455,13 +455,11 @@ X1078,1,F,109.74,10,door,Third-class galley,F052 F046,inferred,Estimated access 
 X1085,1,Orlop,14.404,-4,door,Baggage hold,Orlop004 Orlop005,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1086,1,D,18.330000000000002,-5.15,door,Forward fan room return,D065 D007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1087,1,E,21.42,-0.5823000000000003,door,Forward service return,E087 E053,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X1089,1,E,182.03,-4.86,open edge,Working passage aft ↔ Port stair approach,E070 E071,inferred · circulation study,,Confirm shared edge on plan
 X1090,1,E,73.875,-4.4846,open edge,Working passage 15.7 ↔ Baths and second uptake,E011 E056,inferred · circulation study,,Confirm shared edge on plan
 X1091,1,E,73.875,6.18,open edge,Starboard passenger alley 55.9 ↔ Baths and second uptake,E017 E056,inferred · circulation study,,Confirm shared edge on plan
 X1092,1,B,217.78,0,open edge,Poop deck and warping machinery ↔ Stern capstans and rail,B048 B049,inferred · circulation study,,Confirm shared edge on plan
 X1093,1,E,34.71,-4.4846,open edge,"Working passage 15.7 ↔ Forward service, linen and casing",E011 E053,inferred · circulation study,,Confirm shared edge on plan
 X1094,1,E,34.71,6.18,open edge,"Starboard passenger alley 15.7 ↔ Forward service, linen and casing",E016 E053,inferred · circulation study,,Confirm shared edge on plan
-X1097,1,E,173.89,6.18,open edge,Starboard stair approach ↔ Starboard passenger alley aft,E072 E073,inferred · circulation study,,Confirm shared edge on plan
 X1107,1,E,133.0454,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1108,1,A,134.1,0,open edge,After Grand Staircase ↔ After entrance return,A058 A061,inferred · circulation study,,Confirm shared edge on plan
 X1109,1,F,-1.1416,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F003 F015,inferred · circulation study,,Confirm shared edge on plan
@@ -502,7 +500,6 @@ X1158,1,Boat,59.75,10.447,open edge,Forward first-class promenade · starboard �
 X1159,1,E,119.93,-4.4846,review,Working passage 15.7 ↔ Reciprocating engine access,E011 E060,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1161,1,F,9.105,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F007 F015,inferred · circulation study,,Confirm shared edge on plan
 X1162,1,F,9.105,3.65,open edge,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,F008 F015,inferred · circulation study,,Confirm shared edge on plan
-X1163,1,E,201.335,-4.86,open edge,Working passage end ↔ After landing approach,E080 E081,inferred · circulation study,,Confirm shared edge on plan
 X1164,1,Boat,136.2,-10.815,open edge,Port walk · After stair skylight ↔ Port walk · Smoking room crown and fourth uptake,Boat068 Boat071,inferred · circulation study,,Confirm shared edge on plan
 X1165,1,Boat,136.2,10.815,open edge,Starboard walk · After stair skylight ↔ Starboard walk · Smoking room crown and fourth uptake,Boat070 Boat073,inferred · circulation study,,Confirm shared edge on plan
 X1166,1,Boat,62,10.82,open edge,First-class crosswalk ↔ Gymnasium walk,Boat037 Boat041,inferred · circulation study,,Confirm shared edge on plan
@@ -510,8 +507,8 @@ X1168,1,C,180.54399999999998,-7.25,open edge,Stores hatch recess · port ↔ Aft
 X1169,1,C,180.54399999999998,7.25,open edge,Stores hatch recess · starboard ↔ After stair approach,C063 C064,inferred · circulation study,,Confirm shared edge on plan
 X1173,1,C,182.88,-11.075,open edge,Second-class covered promenade · port ↔ Aft well side walk · port,C052 C066,inferred · circulation study,,Confirm shared edge on plan
 X1174,1,C,182.88,11.075,open edge,Second-class covered promenade · starboard ↔ Aft well side walk · starboard,C053 C067,inferred · circulation study,,Confirm shared edge on plan
-X1175,1,E,57.825,-4.4846,open edge,Working passage 15.7 ↔ Forward Grand Staircase and lifts,E011 E055,inferred · circulation study,,Confirm shared edge on plan
-X1176,1,E,57.825,6.18,open edge,Starboard passenger alley 55.9 ↔ Forward Grand Staircase and lifts,E017 E055,inferred · circulation study,,Confirm shared edge on plan
+X1175,1,E,57.825,-4.4846,review,Forward Grand · duplicate approach to X858,E011 E055,superseded midpoint · no separate opening established,,Duplicate approach · compare X858 before assigning a passage
+X1176,1,E,57.825,6.18,review,Forward Grand · duplicate approach to X859,E017 E055,superseded midpoint · no separate opening established,,Duplicate approach · compare X859 before assigning a passage
 X1187,1,E,165.1,4.5649999999999995,open edge,"After cross passage, lift and class division ↔ Starboard stair approach",E068 E072,inferred · circulation study,,Confirm shared edge on plan
 X1188,1,E,125.0908,-5.864599999999999,review,Working passage 122.5 ↔ Reciprocating engine access,E012 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1189,1,E,146.8,-5.864599999999999,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,E014 E064,casing overlap · no through route established,,Casing overlap · establish whether a passage exists

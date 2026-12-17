@@ -589,6 +589,22 @@ for pair in lobbies:
 for num in (792,793):
     links[num-1].update(kind='review',name='Forward Grand · continuous lobby wall',width=None,
                           grade='14b · superseded opening · closed boundary')
+# Study 141. An alley mouth and the door at the inboard end of its
+# return are distinct. Use the same station as the existing passage turn.
+for mouth,door_id in [(1089,866),(1097,867),(1163,871)]:
+    entry,inner=links[mouth-1],links[door_id-1]
+    assert entry['kind']=='open edge' and inner['kind']=='door'
+    assert len(set(entry['spaces']) & set(inner['spaces']))==1
+    deck,_,offset,*_=entry['points'][0]
+    assert deck=='E' and abs(offset)>abs(inner['points'][0][2])
+    entry.update(points=[[deck,inner['points'][0][1],offset,'E']],
+                 grade='model · passage approach inferred')
+# The forward pair instead repeats the same boundaries as X858 and X859.
+for old,current in [(1175,858),(1176,859)]:
+    candidate=links[old-1]
+    assert set(candidate['spaces'])==set(links[current-1]['spaces'])
+    candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
+                     grade='superseded midpoint · no separate opening established')
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

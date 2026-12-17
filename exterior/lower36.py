@@ -28,7 +28,8 @@ class Wing:
         # Split lining and partitions together, preserving their plan edges.
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and l>=5.70
-        if (court or permanent or (self.k=='l' and self.head==2.32)) and mat=='chalk':
+        forward=self.k=='f' and self.head==2.21 and b<=22.12
+        if (court or permanent or forward or (self.k=='l' and self.head==2.32)) and mat=='chalk':
             if b-a>1.45:
                 self.piece(a,(a+b)/2,l,r,z,h,mat)
                 self.piece((a+b)/2,b,l,r,z,h,mat)
@@ -103,12 +104,13 @@ class Wing:
             self.opening(s,l,True,1,label)
             if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
                 fit_third(self,u,v,l,r)
-            if self.k=='g' and name=='Forward third-class cabin':
+            if self.k in ('f','g') and name=='Forward third-class cabin':
                 fit_third(self,u,v,l,r)
                 if i==0:
                     # Bridge the interpolation difference near the bow datum.
                     self.piece(a,b,r-.037,r+.037,-.012,.024)
-            if name in berths63.NAMES:berths63.fit(self,u,v,l,r,name)
+            if name in berths63.NAMES or (name=='Second class' and a==148.26):
+                berths63.fit(self,u,v,l,r,name)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
         """Paired compartments off each short transverse return."""
         self.slab(a,b,l,r)

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 
 import {doorSystem} from './doors.js'
 export async function inspectTiers(ids,level,sections){
- const permanent=level==='f'
+ const permanent=level==='f',side=level==='E'
  const meshes=new Map()
  for(const section of sections){
   const data=readFileSync('dist/form/'+section+'.glb')
@@ -36,9 +36,14 @@ export async function inspectTiers(ids,level,sections){
       const y=ray.intersectObject(target,false)[0]?.point.y-H
       assert(Math.abs(y-h)<.003,[id,name,y,h])
     }
+    if(kind==='locker'){
+      top('CabinLocker63.deck',X,S,1.785,1.95)
+      top('CabinLocker63.buff',X+.23,S-.16,.98,1.12)
+      continue
+    }
     if(kind==='wash'){
       // Cabinet cap at the back of the tank, separate from pillow orientation.
-      const dx=short?hand:0,ds=short?0:-into
+      const dx=side?-1:short?hand:0,ds=side||short?0:-into
       if(permanent){
         top('WashMount134.deck',X,S-.205*ds,1.922,2)
         top('WashMount134.buff',X,S+.055*ds,1.094,1.21)
@@ -59,9 +64,9 @@ export async function inspectTiers(ids,level,sections){
       continue
     }
     stacks++
-    const dx=short?into:0,ds=short?0:Math.sign(x-X)
+    const dx=side?Math.sign(S-s):short?into:0,ds=side||short?0:Math.sign(x-X)
     assert.equal(Math.max(W,D),1.95)
-    const head=short?hand*into:ds*into
+    const head=side?dx:short?hand*into:ds*into
     for(const z of [.33,1.23]){
       top('CabinBunk63.buff',X+dx*head*.25+ds*.31,S+ds*head*.25-dx*.31,z+.28,z+.37)
       top(permanent?'Edge134.deck':'Trim130.deck',X+.295*ds,S-.295*dx,z+.238,z+.33)
@@ -71,7 +76,7 @@ export async function inspectTiers(ids,level,sections){
     if(!permanent)for(const j of [-1,1])top('Trim130.deck',X+dx*j*.46+ds*.302,S+ds*j*.46-dx*.302,.307,.38)
   }
  }
- assert.equal(stacks,permanent?48:112)
+ assert.equal(stacks,side?6:permanent?48:112)
  const doors=doorSystem(nav.leaves,[],nav.obstacles)
  useDoorCollision(doors.blocks)
  try{
@@ -81,12 +86,12 @@ export async function inspectTiers(ids,level,sections){
     const short=b-a<2.05,into=s===a?1:-1
     const door=doors.leaves.find(d=>d.level===level&&Math.hypot(d.x-x,d.s-s)<.001)
     for(const speed of [1,3,6]){
-      const p={x,y:-s+into*.56,level:level}
+      const p=side?{x:6.85,y:-s,level}:{x,y:-s+into*.56,level}
       function swing(open){
         const eye={x:p.x,y:floor(p.x,p.y,level)+1.54,z:-p.y}
         if(open){
           assert(!clear(x,-s,level))
-          assert(doors.target(eye,{x:0,z:Math.sign(s+p.y)},level)===door,id)
+          assert(doors.target(eye,side?{x:Math.sign(x-p.x),z:0}:{x:0,z:Math.sign(s+p.y)},level)===door,id)
         }
         assert(doors.set(door,open,eye),id)
         doors.advance(1,eye)
@@ -97,6 +102,20 @@ export async function inspectTiers(ids,level,sections){
         assert(p.level===level&&Math.hypot(p.x-X,p.y+S)<.001&&clear(p.x,p.y,level),[id,X,S,p.x,-p.y])
       }
       swing(true)
+      if(side){
+        go(x+1.13,s)
+        swing(false)
+        go(x+1.13,b-.4)
+        go(x+1.13,s)
+        go(r-1.1,s)
+        for(const t of [a+1.02,b-1.02,s])go(r-1.1,t)
+        go(r-.94,s)
+        go(x+1.13,s)
+        swing(true)
+        go(6.85,s)
+        swing(false)
+        continue
+      }
       const landing=s+into*(short?.71:1.04)
       go(x,landing)
       swing(false)

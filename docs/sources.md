@@ -309,3 +309,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 134–137
 
 [Forward F rooms](sprint134.md) and [after E rooms](sprint135.md) compare the [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [E](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) plates with the [joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Electrical instruments](sprint136.md) use the [main switchgear description](https://www.encyclopedia-titanica.org/the-electrical-equipment.html). The [stair crossings](sprint137.md) compare [inquiry evidence](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) and the [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf).
+
+## Studies 138–141
+
+The [E Deck trial rooms](sprint138.md) and [stair returns](sprint141.md) use the [inquiry accommodation account](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) and [E comparison](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf). The [F Deck cabins](sprint139.md) compare the [F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) with the [joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). The [feeder board](sprint140.md) follows [the 1911 electrical account](https://www.encyclopedia-titanica.org/the-electrical-equipment.html).

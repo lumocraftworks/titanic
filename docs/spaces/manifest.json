@@ -82357,11 +82357,12 @@
    "points": [
     [
      "E",
-     182.03,
-     -4.86
+     181.42,
+     -4.86,
+     "E"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · passage approach inferred",
    "width": null,
    "spaces": [
     "E070",
@@ -82511,11 +82512,12 @@
    "points": [
     [
      "E",
-     173.89,
-     6.18
+     181.42,
+     6.18,
+     "E"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · passage approach inferred",
    "width": null,
    "spaces": [
     "E072",
@@ -83769,11 +83771,12 @@
    "points": [
     [
      "E",
-     201.335,
-     -4.86
+     203.04,
+     -4.86,
+     "E"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · passage approach inferred",
    "width": null,
    "spaces": [
     "E080",
@@ -83992,8 +83995,8 @@
   },
   {
    "id": "X1175",
-   "kind": "open edge",
-   "name": "Working passage 15.7 ↔ Forward Grand Staircase and lifts",
+   "kind": "review",
+   "name": "Forward Grand · duplicate approach to X858",
    "points": [
     [
      "E",
@@ -84001,7 +84004,7 @@
      -4.4846
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "superseded midpoint · no separate opening established",
    "width": null,
    "spaces": [
     "E011",
@@ -84011,8 +84014,8 @@
   },
   {
    "id": "X1176",
-   "kind": "open edge",
-   "name": "Starboard passenger alley 55.9 ↔ Forward Grand Staircase and lifts",
+   "kind": "review",
+   "name": "Forward Grand · duplicate approach to X859",
    "points": [
     [
      "E",
@@ -84020,7 +84023,7 @@
      6.18
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "superseded midpoint · no separate opening established",
    "width": null,
    "spaces": [
     "E017",

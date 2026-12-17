@@ -69,6 +69,7 @@ def fit(w,a,b,l,r,door=0):
         if w.k in ('n','g'):edge(w.batches,(X,s,z),(dx,ds))
         # Avoid merging E hardware into G Deck's streamed object.
         if w.k=='E':edge(w.batches,(X,s,z),(dx,ds),'BerthEdge135')
+        if w.k=='f':edge(w.batches,(X,s,z),(dx,ds),'BerthEdge139')
         w.nav.setdefault('thirdBerths59',[]).append([w.k,X,s,width,depth])
         w.nav['obstacles'].append([w.k,s-depth/2,s+depth/2,X-width/2,X+width/2])
 
@@ -76,9 +77,10 @@ def fit(w,a,b,l,r,door=0):
         x,s=w.x(r-.15),(a+b)/2
         level=w.deck(x,s,w.k)+w.z(s)-w.q.levels[w.k]
         wash(Parts(w.batches,'ThirdWash59',zone(s),(x,s,level),(0,-w.hand)))
-        if w.k=='E':
-            # Share the basin datum, including the local Scotland Road grade.
-            mount(w.nav,w.batches,lambda u,v,k:level,w.k,x,s,'WashMount135')
+        if w.k in ('E','f'):
+            # Share the basin datum through Scotland Road and the forward grade.
+            group='WashMount135' if w.k=='E' else 'WashMount139'
+            mount(w.nav,w.batches,lambda u,v,k:level,w.k,x,s,group)
         w.nav.setdefault('thirdWash59',[]).append([w.k,x,s])
         X=w.x(r-.30)
         w.nav['obstacles'].append([w.k,s-.327,s+.327,X-.25,X+.25])

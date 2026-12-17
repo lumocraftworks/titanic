@@ -1406,7 +1406,7 @@ X1085,door,Baggage hold,inferred,,Orlop004 Orlop005,1,Orlop,14.404,-4,
 X1086,door,Forward fan room return,inferred,,D065 D007,1,D,18.33,-5.15,
 X1087,door,Forward service return,inferred,,E087 E053,1,E,21.42,-0.5823,
 X1088,open edge,Crew galley return,model · 14b crew fit inferred,2.725,C004 C335,1,C,-6.46,-8.14,L
-X1089,open edge,Working passage aft ↔ Port stair approach,inferred · circulation study,,E070 E071,1,E,182.03,-4.86,
+X1089,open edge,Working passage aft ↔ Port stair approach,model · passage approach inferred,,E070 E071,1,E,181.42,-4.86,E
 X1090,open edge,Working passage 15.7 ↔ Baths and second uptake,inferred · circulation study,,E011 E056,1,E,73.875,-4.4846,
 X1091,open edge,Starboard passenger alley 55.9 ↔ Baths and second uptake,inferred · circulation study,,E017 E056,1,E,73.875,6.18,
 X1092,open edge,Poop deck and warping machinery ↔ Stern capstans and rail,inferred · circulation study,,B048 B049,1,B,217.78,0.0,
@@ -1414,7 +1414,7 @@ X1093,open edge,"Working passage 15.7 ↔ Forward service, linen and casing",inf
 X1094,open edge,"Starboard passenger alley 15.7 ↔ Forward service, linen and casing",inferred · circulation study,,E016 E053,1,E,34.71,6.18,
 X1095,open edge,Longitudinal alley · port ↔ Landing and sanitary spaces 158.4,model · landing approach inferred,,F059 F063,1,F,163.32,-2.95,l
 X1096,open edge,Longitudinal alley · starboard ↔ Landing and sanitary spaces 158.4,model · landing approach inferred,,F060 F063,1,F,163.32,2.95,l
-X1097,open edge,Starboard stair approach ↔ Starboard passenger alley aft,inferred · circulation study,,E072 E073,1,E,173.89,6.18,
+X1097,open edge,Starboard stair approach ↔ Starboard passenger alley aft,model · passage approach inferred,,E072 E073,1,E,181.42,6.18,E
 X1098,open edge,Longitudinal alley · port ↔ Landing and sanitary spaces 194.1,inferred · circulation study,,F069 F073,1,F,202.7704,-2.95,
 X1099,open edge,Longitudinal alley · starboard ↔ Landing and sanitary spaces 194.1,inferred · circulation study,,F070 F073,1,F,202.7704,2.95,
 X1100,open edge,Longitudinal alley · port ↔ After landing and hatch access,inferred · circulation study,,G063 G067,1,G,202.7704,-2.95,
@@ -1480,7 +1480,7 @@ X1159,review,Working passage 15.7 ↔ Reciprocating engine access,casing overlap
 X1160,door,Service pantry,model · comparative E plate · fit inferred,0.885,E017 E060,1,E,118.72,6.18,E
 X1161,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,inferred · circulation study,,F007 F015,1,F,9.105,-3.65,
 X1162,open edge,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,inferred · circulation study,,F008 F015,1,F,9.105,3.65,
-X1163,open edge,Working passage end ↔ After landing approach,inferred · circulation study,,E080 E081,1,E,201.335,-4.86,
+X1163,open edge,Working passage end ↔ After landing approach,model · passage approach inferred,,E080 E081,1,E,203.04,-4.86,E
 X1164,open edge,Port walk · After stair skylight ↔ Port walk · Smoking room crown and fourth uptake,inferred · circulation study,,Boat068 Boat071,1,Boat,136.2,-10.815,
 X1165,open edge,Starboard walk · After stair skylight ↔ Starboard walk · Smoking room crown and fourth uptake,inferred · circulation study,,Boat070 Boat073,1,Boat,136.2,10.815,
 X1166,open edge,First-class crosswalk ↔ Gymnasium walk,inferred · circulation study,,Boat037 Boat041,1,Boat,62,10.82,
@@ -1492,8 +1492,8 @@ X1171,open edge,Port walk · Lounge crown aft ↔ Port stair landing,inferred ·
 X1172,open edge,Starboard walk · Lounge crown aft ↔ Starboard stair landing,inferred · circulation study,,Boat053 Boat058,1,Boat,105.9,10.915,
 X1173,open edge,Second-class covered promenade · port ↔ Aft well side walk · port,inferred · circulation study,,C052 C066,1,C,182.88,-11.075,
 X1174,open edge,Second-class covered promenade · starboard ↔ Aft well side walk · starboard,inferred · circulation study,,C053 C067,1,C,182.88,11.075,
-X1175,open edge,Working passage 15.7 ↔ Forward Grand Staircase and lifts,inferred · circulation study,,E011 E055,1,E,57.825,-4.4846,
-X1176,open edge,Starboard passenger alley 55.9 ↔ Forward Grand Staircase and lifts,inferred · circulation study,,E017 E055,1,E,57.825,6.18,
+X1175,review,Forward Grand · duplicate approach to X858,superseded midpoint · no separate opening established,,E011 E055,1,E,57.825,-4.4846,
+X1176,review,Forward Grand · duplicate approach to X859,superseded midpoint · no separate opening established,,E017 E055,1,E,57.825,6.18,
 X1177,door,Forward Grand · forward lobby pair,model · 14b opening · fit inferred,1.68,B011 B014,1,B,56.67,-8.06,
 X1178,door,Forward Grand · forward lobby pair,model · 14b opening · fit inferred,1.68,B011 B015,1,B,56.67,8.06,
 X1179,open edge,Forward lookout promenade ↔ First-class promenade 22.1 · port,inferred · circulation study,,A001 A002,1,A,22.1,-11.425,
