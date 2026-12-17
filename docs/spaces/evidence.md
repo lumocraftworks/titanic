@@ -1,12 +1,14 @@
 # From deck reservations to individual spaces
 
-Use [accuracy.csv](accuracy.csv) to pick a reservation, [access.csv](access.csv) to locate each opening, and [components.csv](components.csv) to find smaller rooms or equipment still to place. The first register covers 638 volumes, including 46 voids. The second contains markers for proposed as well as modeled links. Neither gives a count of Titanic’s rooms. The component inventory contains 26 research records. Some describe a type shared by many spaces.
+Use [accuracy.csv](accuracy.csv) to pick a reservation, [access.csv](access.csv) to locate each opening, and [components.csv](components.csv) to find smaller rooms or equipment still to place. The first register covers 959 volumes, including 56 voids. The second contains markers for proposed as well as modeled links. Neither gives a count of Titanic’s rooms. The component inventory contains 26 research records. Some describe a type shared by many spaces.
+
+Use the [six checks](../sprint69.md) and [space progress](progress69.csv) for whole-space reviews.
 
 ## Reading the register
 
 Lengths and breadths are bounding boxes in metres. The hull clips them. Follow the strips in [manifest.json](manifest.json) for actual plan limits. An atlas estimate, a supported historical dimension and a successful walk are three independent claims. Model links include reconstructed positions. Closed leaves and fixed lifts have separate columns. Other links include proposals, exterior openings and partial fits. Read the individual basis in the access register before relying on any link.
 
-The two review dates concern the named scope only. A reviewed stair in a mixed-use reservation says nothing about an adjoining bathroom. A walk date denotes a sampled path through the reviewed part. A blank means no such review recorded here. Earlier sprint studies remain valid references. The 52 current scoped reviews do not measure a completion percentage. After updating the atlas run `python3 plan/audit.py`. Check IDs against names after any renumbering and update the review notes and dates only after repeating the checks.
+The two review dates concern the named scope only. A reviewed stair in a mixed-use reservation says nothing about an adjoining bathroom. A walk date denotes a sampled path through the reviewed part. A blank means no such review recorded here. Earlier sprint studies remain valid references. The 391 scoped geometry reviews do not measure a completion percentage. After updating the atlas run `python3 plan/audit.py`. Check IDs against names after any renumbering and update the review notes and dates only after repeating the checks.
 
 ## Cabin research method
 

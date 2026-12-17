@@ -70,13 +70,15 @@ Use **WASD** to walk and drag to look around, or use the touch controls. **Space
 
 ### What’s mapped and what’s walkable?
 
-Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **959 volumes** and the [access register](docs/spaces/access.csv) places **1,826 markers** across 1,502 links as of [Sprint 50](docs/sprint50.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
+Choose **Viewpoints → My position & walking routes** while aboard and search for the swimming pool, gymnasium or a cargo hold. The [space register](docs/spaces/spaces.csv) reserves **959 volumes** and the [access register](docs/spaces/access.csv) places **1,885 markers** across 1,541 links as of [Sprint 69](docs/sprint69.md). Some volumes group cabins or represent shafts. A single room can span several volumes. A marker can represent a proposed doorway in an area you can’t walk through yet. See [how to read the plans](docs/sprint18.md).
 
 Your blue arrow marks where you opened the plan and which way you were looking. Choose a destination and **Find a route here**. To start elsewhere, select a room and **Start at selected space**. Follow the deck buttons in order. The route is a guide to sampled areas. It assumes doors can open and may include restricted crew passages.
 
-Search for **R36-001** to inspect one of the [304 inferred lower-deck outlines](docs/spaces/rooms36.csv) within those volumes. Select **Highlight gaps** to see areas with missing or separate walking routes, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
+Search for **R36-001** to inspect one of the [311 inferred lower-deck outlines](docs/spaces/rooms36.csv) within those volumes. Select **Highlight gaps** to see areas with missing or separate walking routes, excluding the recessed pool and separately tested bath stair. Search for **No walking area** or **Standing point only** to narrow the [audit](docs/spaces/access35.csv). **Route sampled** means a test passed inside the plan rectangle. Some rectangles contain multiple spaces. See the [coverage register](docs/spaces/coverage34.csv).
 
-The [door audit](docs/spaces/doors32.csv) tracks 1,240 moving panels, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+The [door audit](docs/spaces/doors32.csv) tracks 1,357 assembly records, including cupboards and hull closures. See [how to interpret the results](docs/sprint32.md#door-audit) before using these counts to assess room coverage.
+
+Choose **Viewpoints → Shipwide review** to filter [six checks](docs/sprint69.md) by stage and deck. The [progress register](docs/spaces/progress69.csv) reports atlas spaces separately from fitted rooms. [Access checks](docs/spaces/exceptions69.csv) lists unsampled markers and the next question for each.
 
 The [accuracy register](docs/spaces/accuracy.csv) separates reviewed elements, closed doors, lifts and proposed connections. The [research guide](docs/spaces/evidence.md) shows how to identify individual cabins, closets and machinery using plans and inquiry records.
 
