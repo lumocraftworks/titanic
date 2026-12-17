@@ -16,6 +16,9 @@ def fit(nav,batches,deck,k,x,s,group='WashMount104'):
     t=Parts(batches,group,zone(s),(x,s,deck(x,s,k)),(0,-side))
     back=side*((r if side>0 else l)-x)-.037
     assert abs(back-(.123 if k in ('h','g') else .113))<.001
+    hardware(t,back)
+
+def hardware(t,back):
     t.box('deck',0,-back/2-.010,.145,.496,back-.018,1.408,True)
     t.box('deck',0,-back/2-.008,1.501,.294,back-.014,.421,True)
     # A continuous rail ties both hooks and the looking glass into the panel.
@@ -34,9 +37,9 @@ def fit(nav,batches,deck,k,x,s,group='WashMount104'):
     t.rod('buff',(0,.205,1.026),(0,.205,1.083),.011,True)
     t.rod('buff',(-.052,.205,1.083),(.052,.205,1.083),.011,True)
 
-def edge(batches,origin,direction):
+def edge(batches,origin,direction,group='BerthEdge104'):
     # Use the actual frame axes so sideboards always face the aisle.
-    t=Parts(batches,'BerthEdge104',zone(origin[1]),origin,direction)
+    t=Parts(batches,group,zone(origin[1]),origin,direction)
     for z in (.33,1.23):
         top=z-.021+(.237 if z>1 else .18)
         t.box('deck',0,.296,top-.005,1.935,.046,.019,True)

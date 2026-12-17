@@ -27,7 +27,8 @@ class Wing:
         # Study 130. Long chords miss the sheer at the berth partitions.
         # Split lining and partitions together, preserving their plan edges.
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
-        if (court or (self.k=='l' and self.head==2.32)) and mat=='chalk':
+        permanent=self.k=='f' and self.head==2.19 and l>=5.70
+        if (court or permanent or (self.k=='l' and self.head==2.32)) and mat=='chalk':
             if b-a>1.45:
                 self.piece(a,(a+b)/2,l,r,z,h,mat)
                 self.piece((a+b)/2,b,l,r,z,h,mat)

@@ -535,6 +535,16 @@ for x,room in [(-3.73,'F011'),(3.73,'F012')]:
 links[889].update(face='a',name='Baggage service',points=[['G',11.58,3.91,'g']],spaces=['G009','G013'],
                   width=.885,grade='model · G plate · opening inferred')
 
+# Study 137. The landing walls open onto the alleys at the paired
+# lower36 walks. Keep the atlas boundary and leave door leaves unassigned.
+for first,deck,level,station in [(1095,'F','l',163.32),(1102,'F','l',181.42),(1104,'G','n',181.42)]:
+    for link_index,hand in enumerate((-1,1),first-1):
+        crossing=links[link_index]
+        assert crossing['kind']=='open edge' and crossing['name'].startswith('Longitudinal alley')
+        assert crossing['points'][0][0]==deck and crossing['points'][0][2]==hand*2.95
+        crossing.update(points=[[deck,station,hand*2.95,level]],
+                        grade='model · landing approach inferred')
+
 # Update the old casing markers in place and append the second doors.
 for name,hand,a,b,l,r,s,old in nav['casing50']:
     rooms=links[old-1]['spaces'] if old else ['E013' if hand<0 else 'E019','E064']

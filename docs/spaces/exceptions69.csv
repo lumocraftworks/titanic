@@ -461,13 +461,7 @@ X1091,1,E,73.875,6.18,open edge,Starboard passenger alley 55.9 ↔ Baths and sec
 X1092,1,B,217.78,0,open edge,Poop deck and warping machinery ↔ Stern capstans and rail,B048 B049,inferred · circulation study,,Confirm shared edge on plan
 X1093,1,E,34.71,-4.4846,open edge,"Working passage 15.7 ↔ Forward service, linen and casing",E011 E053,inferred · circulation study,,Confirm shared edge on plan
 X1094,1,E,34.71,6.18,open edge,"Starboard passenger alley 15.7 ↔ Forward service, linen and casing",E016 E053,inferred · circulation study,,Confirm shared edge on plan
-X1095,1,F,168.0232,-2.95,open edge,Longitudinal alley · port ↔ Landing and sanitary spaces 158.4,F059 F063,inferred · circulation study,,Confirm shared edge on plan
-X1096,1,F,168.0232,2.95,open edge,Longitudinal alley · starboard ↔ Landing and sanitary spaces 158.4,F060 F063,inferred · circulation study,,Confirm shared edge on plan
 X1097,1,E,173.89,6.18,open edge,Starboard stair approach ↔ Starboard passenger alley aft,E072 E073,inferred · circulation study,,Confirm shared edge on plan
-X1102,1,F,185.85399999999998,-2.95,open edge,Longitudinal alley · port ↔ Landing and sanitary spaces 177.6,F064 F068,inferred · circulation study,,Confirm shared edge on plan
-X1103,1,F,185.85399999999998,2.95,open edge,Longitudinal alley · starboard ↔ Landing and sanitary spaces 177.6,F065 F068,inferred · circulation study,,Confirm shared edge on plan
-X1104,1,G,185.85399999999998,-2.95,open edge,Longitudinal alley · port ↔ Forward landing and hatch access,G058 G062,inferred · circulation study,,Confirm shared edge on plan
-X1105,1,G,185.85399999999998,2.95,open edge,Longitudinal alley · starboard ↔ Forward landing and hatch access,G059 G062,inferred · circulation study,,Confirm shared edge on plan
 X1107,1,E,133.0454,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1108,1,A,134.1,0,open edge,After Grand Staircase ↔ After entrance return,A058 A061,inferred · circulation study,,Confirm shared edge on plan
 X1109,1,F,-1.1416,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F003 F015,inferred · circulation study,,Confirm shared edge on plan

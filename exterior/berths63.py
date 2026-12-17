@@ -24,7 +24,7 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
                      zone(s),(X,s,floor(X,s)),(dx,ds))
     def bunk(u,s,dx,ds,head,L=1.95,D=.64):
         d=part('bunk',u,s,dx,ds,L,D)
-        if w.k=='g' and name=='Third-class room by court':
+        if (w.k,name) in [('g','Third-class room by court'),('f','Third-class permanent room')]:
             from court131 import berth
             berth(w,d,dx,ds,head,L,D,floor)
             return
@@ -83,6 +83,13 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
         t.origin.x-=ds*.15
         t.origin.y+=dx*.15
         wash(t)
+        if w.k=='f' and name=='Third-class permanent room':
+            from third104 import hardware
+            # Transverse backing. The baths share a 90 mm wall on starboard.
+            half=.045 if dx>0 and t.origin.x>0 and abs(b-38.6356)<.001 else .037
+            back=abs(t.origin.y-(b if dx>0 else a))-half
+            assert abs(back-(.16-half))<.001
+            hardware(Parts(w.batches,'WashMount134',zone(s),t.origin,(dx,ds)),back)
         if w.k=='g' and name=='Third-class room by court':
             from court131 import mount
             mount(w,t)

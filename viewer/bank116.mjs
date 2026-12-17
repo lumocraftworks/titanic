@@ -35,7 +35,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   const [,,k,,...values]=rows.find(row=>row.startsWith(id+',')).split(',')
   const [a,b,l,r,s,x,w]=values.map(Number),hand=Math.sign(x)
   assert.equal(k,level)
-  const head=level==='i'?2.19:['h','l'].includes(level)?2.32:2.21
+  const head=level==='E'?2.39:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
   const side=s>a&&s<b,dir=side?0:s===a?1:-1
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
     const z=a-.037+(b-a+.074)*j/20
@@ -57,7 +57,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&[187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line)
+    const double=!across&&[189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line)
     const entry=across===side&&sign===(side?-hand:-dir)
     for(let j=0;j<=32;j++){
       const along=across?a+.055+(b-a-.11)*j/32:l+.055+(r-l-.11)*j/32
@@ -73,7 +73,8 @@ export async function inspectBank(level,ids,regions,margin=.2){
         for(const offset of [-.08,double ? .04 : .08]){
           const d=-Math.sign(offset)
           // Starboard forward partition shares an existing 80 mm wall.
-          const half=id==='R36-177'&&!across&&sign<0&&X<7 ? .040 : .037
+          const half=level==='E'&&entry ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
+                     id==='R36-177'&&!across&&sign<0&&X<7 ? .040 : .037
           check(probe(wall,X+dx*offset,S+ds*offset,h,d*dx,d*ds,0),Math.abs(offset)-half,'partition')
         }
       }

@@ -8,7 +8,7 @@ def mount(w,t):
     fit(w.nav,w.batches,w.deck,w.k,t.origin.x,t.origin.y,'WashMount131')
 
 def berth(w,d,dx,ds,head,L,D,floor):
-    t=Parts(w.batches,'Edge131',zone(d.origin.y),d.origin,(dx,ds))
+    t=Parts(w.batches,'Edge134' if w.k=='f' else 'Edge131',zone(d.origin.y),d.origin,(dx,ds))
     # Work from each local floor. The transverse frames follow deck camber.
     for i in (-1,1):
         for j in (-1,1):

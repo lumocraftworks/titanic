@@ -305,3 +305,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 130–133
 
 [The second-class cabins](sprint130.md) and [G court rooms](sprint131.md) use the [inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php), [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) plans and the [brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). The [main field poles](sprint132.md) follow [Central Station](https://www.encyclopedia-titanica.org/the-electrical-equipment.html). The [E Deck review](sprint133.md) follows the [bulkhead table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php).
+
+## Studies 134–137
+
+[Forward F rooms](sprint134.md) and [after E rooms](sprint135.md) compare the [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) and [E](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) plates with the [joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Electrical instruments](sprint136.md) use the [main switchgear description](https://www.encyclopedia-titanica.org/the-electrical-equipment.html). The [stair crossings](sprint137.md) compare [inquiry evidence](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) and the [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf).

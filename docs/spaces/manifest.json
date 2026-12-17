@@ -82471,11 +82471,12 @@
    "points": [
     [
      "F",
-     168.0232,
-     -2.95
+     163.32,
+     -2.95,
+     "l"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · landing approach inferred",
    "width": null,
    "spaces": [
     "F059",
@@ -82490,11 +82491,12 @@
    "points": [
     [
      "F",
-     168.0232,
-     2.95
+     163.32,
+     2.95,
+     "l"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · landing approach inferred",
    "width": null,
    "spaces": [
     "F060",
@@ -82604,11 +82606,12 @@
    "points": [
     [
      "F",
-     185.85399999999998,
-     -2.95
+     181.42,
+     -2.95,
+     "l"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · landing approach inferred",
    "width": null,
    "spaces": [
     "F064",
@@ -82623,11 +82626,12 @@
    "points": [
     [
      "F",
-     185.85399999999998,
-     2.95
+     181.42,
+     2.95,
+     "l"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · landing approach inferred",
    "width": null,
    "spaces": [
     "F065",
@@ -82642,11 +82646,12 @@
    "points": [
     [
      "G",
-     185.85399999999998,
-     -2.95
+     181.42,
+     -2.95,
+     "n"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · landing approach inferred",
    "width": null,
    "spaces": [
     "G058",
@@ -82661,11 +82666,12 @@
    "points": [
     [
      "G",
-     185.85399999999998,
-     2.95
+     181.42,
+     2.95,
+     "n"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "model · landing approach inferred",
    "width": null,
    "spaces": [
     "G059",

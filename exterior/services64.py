@@ -74,6 +74,9 @@ def gallery(q,nav,batches):
                            (x,0,-.33),(x,0,0)],.031,True)
             d.pipe('port',[(x,.04,0),(x,.04,-.29),(x,2.04,-.29),(x,2.04,0)],.033,True)
 
+    from instruments136 import meters
+    meters(d)
+
 def cold_rooms(w):
     # Both rows flank one alley. Work from the blind outer wall inwards
     # and keep the central door approaches clear.
