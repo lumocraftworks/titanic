@@ -125,5 +125,20 @@ export async function inventory(atlas){
    add('Light '+(i+1),deck,side+' · '+group,'Window',status+(probes?' · '+probes+' clear probes':''),flags,[+S,+S,+X,+X])
  }
  progress(rows,atlas,csv,add)
+ // Keep the grouped access marker and the transverse door distinct.
+ const byId=new Map(rows.map(row=>[row[0],row]))
+ for(const [group,marker,room,X,S,branch,x,s,length] of csv('branches93')){
+   const target=byId.get(room),bank=byId.get(group)
+   const leaf=nav.leaves.find(d=>d.level==='l'&&d.family==='LowerLeaf'&&Math.hypot(d.x-x,d.s-s)<.001)
+   if(!leaf||!target||!bank||target[1]!=='F'||bank[1]!=='F'||target[12])throw Error('Stale F Deck route '+room)
+   const route=[room,+X,+S,+branch,+x,+s,+length]
+   for(const row of [target,bank,byId.get(marker+'/1')].filter(Boolean)){
+     if(!row[12]){
+       row[12]=[]
+       row[5].push('Tested second-class route')
+     }
+     row[12].push(route)
+   }
+ }
  return rows
 }

@@ -29,7 +29,7 @@ export function dashboard(rows,visit){
    }
    groups.append(button)
  }
- function show([id,d,name,type,source,flags,x,s,point,fixtures,review,entries]){
+ function show([id,d,name,type,source,flags,x,s,point,fixtures,review,entries,branches]){
    const item=document.createElement('details'),summary=document.createElement('summary')
    const where=document.createElement('span')
    where.textContent=d+' · '+id
@@ -94,12 +94,26 @@ export function dashboard(rows,visit){
      button.onclick=()=>{modal.close();visit(u,v,k,Math.atan2(x-u,v-s))}
      item.append(button)
    }else add('Access','No verified route sample on this deck')
+   if(branches){
+     const [,X,S]=branches[0],side=X<0?'port':'starboard'
+     add('Study 93','From the '+side+' side of the '+(S<170?'forward':'aft')+' second-class stair. Distances follow the model to each room. Door locations are provisional.')
+     const start=document.createElement('button')
+     start.textContent='Start at stair landing →'
+     start.onclick=()=>{modal.close();visit(X,S,'l',S<170?Math.PI:0)}
+     item.append(start)
+     for(const [room,,,branch,x,s,length] of branches){
+       const jump=document.createElement('button')
+       jump.textContent=room+' · '+length.toFixed(1)+' m walk · Face door →'
+       jump.onclick=()=>{modal.close();visit(x,branch,'l',s<branch?0:Math.PI)}
+       item.append(jump)
+     }
+   }
    results.append(item)
  }
  function render(){
    const tokens=field.value.toLowerCase().trim().split(/\s+/)
-   const matches=rows.filter(([id,d,name,type,source,flags,,,,,review,entries])=>type===group&&(!deck.value||deck.value===d)&&
-     (!flag.value||flags.includes(flag.value))&&tokens.every(t=>(id+' '+d+' Deck '+name+' '+source+' '+(entries?.map(e=>e[0]+' '+e[6]).join(' ')||'')+' '+(review?.slice(1).join(' ')||'')+' '+flags.join(' ')).toLowerCase().includes(t)))
+   const matches=rows.filter(([id,d,name,type,source,flags,,,,,review,entries,branches])=>type===group&&(!deck.value||deck.value===d)&&
+     (!flag.value||flags.includes(flag.value))&&tokens.every(t=>(id+' '+d+' Deck '+name+' '+source+' '+(branches?.map(r=>r[0]).join(' ')||'')+' '+(entries?.map(e=>e[0]+' '+e[6]).join(' ')||'')+' '+(review?.slice(1).join(' ')||'')+' '+flags.join(' ')).toLowerCase().includes(t)))
    const count=matches.filter(r=>r[10]?.[0][5]==='Pass').length
    get('reviewCount').textContent=matches.length+' records · '+(!matches.length?'no records match this filter':['Room','Atlas'].includes(group)?
      count+' verified · '+(matches.length-count)+' remaining':matches.length?'select a row for evidence and location':'try another filter')
