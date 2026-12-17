@@ -196,10 +196,13 @@ def balustrade(d,point,x,w,rise,n,grip,cap,against_wall=False):
             continue
         c=x+sign*w/2
         def p(t,z):return point(c,t,t*rise+z)
-        if d.section=="bridge":craft34.flight(d,p,n,grip)
+        # The outward return starts precisely at the main flight's top
+        # post. Retain one solid and one set of turned details per joint.
+        ends=(1,) if against_wall else (0,1)
+        craft34.flight(d,p,n,grip,ends)
         d.pipe('deck',[p(k/n,grip+.036) for k in range(n+1)],.055,True)
         d.pipe('iron',[p(k/n,.22) for k in range(n+1)],.018,True)
-        for t in [0,1]:
+        for t in ends:
             for l,h,r in [(0,.25,.098),(.25,.84,.076),(.84,1.07,.092),(1.07,1.12,cap),(1.12,1.18,.065)]:
                 d.rod('deck',p(t,l),p(t,h),r,True,8)
         for i in range(n):

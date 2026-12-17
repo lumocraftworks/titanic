@@ -25,19 +25,29 @@ def bloom(d,at,size):
              for r,w,h in [(.14,.08,.12),(.58,.22,.31),(.87,.16,.18),(1,.02,.08)]],True)
     d.rod('buff',at(0,0,-.015),at(0,0,.018),size*.24,True,10)
 
-def flight(d,p,n,grip):
+def flight(d,p,n,grip,ends):
     d=fine(d)
     for h,r in [(grip-.034,.019),(grip-.067,.012)]:
         d.pipe('deck',[p(i/n,h) for i in range(n+1)],r,True,8)
     for i in range(1,n,2):
+        # Lay out each flower in a tangent plane. The spacing of the
+        # posts varies with the flare, while a casting keeps its size.
+        t=i/n
+        x,s,z=p(t,.56)
+        X,S,_=p(t+.001,.56)
+        length=((X-x)**2+(S-s)**2)**.5
+        ux,us=(X-x)/length,(S-s)/length
         def at(u,v,y):
-            x,s,z=p((i+u*3)/n,.56+v)
-            X,S,_=p((i+.01)/n,.56)
-            a,b,_=p(i/n,.56)
-            length=((X-a)**2+(S-b)**2)**.5
-            return x+y*(S-b)/length,s-y*(X-a)/length,z
+            return x+u*ux+y*us,s+u*us-y*ux,z+v
         bloom(d,at,.083)
-    for t in [0,1]:
+        # A pair of folded leaves rising from alternate castings.
+        if i%4==1:
+            for side in (-1,1):
+                d.sweep('buff',[[at(side*(r+b),h,relief)
+                       for b,relief in [(-w,0),(0,depth),(w,0),(0,-depth)]]
+                       for r,h,w,depth in [(.026,.044,.006,.005),(.050,.091,.019,.012),
+                                           (.056,.124,.014,.008),(.046,.161,.002,.002)]],True)
+    for t in ends:
         x,s,z=p(t,0)
         # Stepped octagonal plinth, collar and turned finial.
         for profile in [[(.145,.102),(.174,.116),(.204,.111),(.222,.099)],
