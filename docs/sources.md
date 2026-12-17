@@ -289,3 +289,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 114–117
 
 [Turbine room foundations](sprint114.md) use the [comparative section](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/51-SectionThroughTurbineRoom.jpg). [C-115 and starboard linen](sprint115.md) follow [exhibit 14b](https://catalog.archives.gov/id/5722336). [After cabin envelopes](sprint116.md) test the inferred subdivision against the loft within the [G Deck comparison](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf). [Bedside fittings](sprint117.md) follow the [standard cabin account](https://en.wikipedia.org/wiki/First-class_facilities_of_the_Titanic#Standard_Cabins).
+
+## Studies 118–121
+
+[Pump clearances](sprint118.md) follow the [machinery description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html). [Forward third-class berths](sprint119.md) compare the [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and the [joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Centreline baths](sprint120.md) register [exhibit 14b](https://catalog.archives.gov/id/5722336). [Outer berth fittings](sprint121.md) adapt the [standard cabin account](https://en.wikipedia.org/wiki/First-class_facilities_of_the_Titanic#Standard_Cabins) around two port lights.

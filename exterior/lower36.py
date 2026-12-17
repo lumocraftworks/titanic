@@ -54,6 +54,10 @@ class Wing:
         z=self.deck(x,s,self.k)+self.z(s)-self.q.levels[self.k]
         part=Parts(self.batches,'LowerLeaf',zone(s),(x,s,z),(0,1) if along else (self.hand,0))
         door(part,w-.035,1.96)
+        if self.k=='g' and label.endswith(' · Forward third-class cabin'):
+            # Study 119. Level sill over a steeply sheered deck.
+            seat=Parts(self.batches,'SillSeat119',zone(s),(x,s,z),(0,1))
+            seat.box('iron',0,.075,-.024,w+.125,.18,.025,True)
         leaves[-1].update(kind='public',level=self.k,label=label,turn=self.hand*sign*(1 if along else -1))
         a,b=(w/2,.045) if along else (.045,w/2)
         self.piece(s-a,s+a,u-b,u+b,2.013,self.head-2.013)
@@ -86,6 +90,11 @@ class Wing:
             self.opening(s,l,True,1,label)
             if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
                 fit_third(self,u,v,l,r)
+            if self.k=='g' and name=='Forward third-class cabin':
+                fit_third(self,u,v,l,r)
+                if i==0:
+                    # Bridge the interpolation difference near the bow datum.
+                    self.piece(a,b,r-.037,r+.037,-.012,.024)
             if name in berths63.NAMES:berths63.fit(self,u,v,l,r,name)
     def branches(self,a,b,l,r,n,depth,name,start,lane):
         """Paired compartments off each short transverse return."""

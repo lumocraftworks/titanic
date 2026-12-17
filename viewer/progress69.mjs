@@ -71,7 +71,7 @@ export function progress(rows,atlas,csv,add){
    equipment.set(id,[...(equipment.get(id)||[]),'S68 · '+part+' · fitted'])
  equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller','S75 · docking lead, receivers and spare tiller','S79 · local steering lines and isolation valves','S95 · steering engine slides, cranks and bevel rims'])
  equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls','S80 · main steam stops and separators','S100 · pump controls and feed chests')
- equipment.get('Hold018').push('S100 · rectangular exhausts and inlet collars','S109 · dual air pump glands and couplings','S113 · compound circulating drives · 15 in stroke and inferred crank phase','S114 · pump foundations and shaft clearance · seat layout inferred')
+ equipment.get('Hold018').push('S100 · rectangular exhausts and inlet collars','S109 · dual air pump glands and couplings','S113 · compound circulating drives · 15 in stroke and inferred crank phase','S114 · pump foundations and shaft clearance · seat layout inferred','S118 · frame and pump clearances · outer flats resized')
  equipment.get('C002').push('S99 · compressors, brake controls and anchor clamps')
  for(const {id,name} of atlas.spaces){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
@@ -151,6 +151,10 @@ export function progress(rows,atlas,csv,add){
    if(id==='C307')components.push('S115 · X646 moved aft 300 mm from exhibit 14b')
    if(id==='C309')components.push('S115 · bath reserve behind linen · X647 inferred · bath entrance unknown')
    if(['C167','C169','C306','C271','C286'].includes(id))components.push('S117 · lamp, rack and steward call above pillow · comparative fit')
+   if(/^R36-(17[7-9]|21[5-7])$/.test(id))components.push('S119 · forward enclosure checks and paired tiers · berth direction inferred · basin unresolved')
+   if(['C273','C308'].includes(id))components.push('S120 · bath from exhibit 14b · tub and door swing inferred · inner strip unresolved')
+   if(['C271','C306'].includes(id))components.push('S120 · bath door return tested · historical opening and hinge uncertain')
+   if(['C168','C170'].includes(id))components.push('S121 · bedside fittings on after partition · comparative fit clear of glass')
    if(id==='C117')components.push('S103 · lamp, basket and steward call · positions inferred')
    if(id==='R36-207')components.push('S104 · washstand mounts and berth collars · construction inferred')
    const tested=c&&returns.get(name)
@@ -183,7 +187,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',

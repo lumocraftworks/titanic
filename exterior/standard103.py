@@ -1,4 +1,4 @@
-"""C-41 lining and selected pillow fittings, studies 103 and 117."""
+"""C-41 lining and selected pillow fittings, studies 103, 117 and 121."""
 from fittings import Parts
 from skin import zone
 from math import cos, sin, tau
@@ -38,13 +38,14 @@ def build(q,nav,batches,deck):
     lining(x-w/2-.072,A,(-1,0),x-w/2-.072-L)
     lining(L,A,(0,1),B-A)
     bedside(nav,batches,deck,'C-41',section,'103')
-    # Inner berths only. The outboard neighbours have shell openings.
-    for name in ('C-40','C-44','C-113','C-120','C-142'):
+    # Inner berths use the side partition.
+    for name in ('C-40','C-44','C-113','C-120','C-142','C-42','C-46'):
         _,_,_,station,*_=next(row for row in nav['fit28'] if row[0]==name and row[1]=='Bed')
-        bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','117')
+        across=name in ('C-42','C-46')
+        bedside(nav,batches,deck,name,f'room-{zone(station)}-{int(station//16)}','121' if across else '117',across)
 
 
-def bedside(nav,batches,deck,name,section,study):
+def bedside(nav,batches,deck,name,section,study,across=False):
     _,a,b,l,r,_=next(row for row in nav['accommodation'] if row[0]==name)
     bed,=[row for row in nav['fit28'] if row[0]==name and row[1]=='Bed']
     _,_,x,s,w,length,d,axis=bed
@@ -56,6 +57,13 @@ def bedside(nav,batches,deck,name,section,study):
     head=s+d*length/2
     X=wall+.05*d
     def part(kind,offset):
+        if across:
+            # The port light precludes an unbroken bedside mount.
+            # Centre the group across the bed, above the crowned panel.
+            u=x+.47-offset
+            station=b-.05
+            assert d==1 and .05<station-head<.42 and l+.23<u<r-.23
+            return Parts(batches,kind+study,section,(u,station,deck(u,station,'C')))
         station=head-d*offset
         assert a+.2<station<b-.2
         return Parts(batches,kind+study,section,(X,station,deck(X,station,'C')),(0,d))

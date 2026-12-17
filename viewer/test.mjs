@@ -78,13 +78,17 @@ import './check-114.mjs'
 import './check-115.mjs'
 import './check-116.mjs'
 import './check-117.mjs'
+import './check-118.mjs'
+import './check-119.mjs'
+import './check-120.mjs'
+import './check-121.mjs'
 import './door-check54.mjs'
 import './check-forward40.mjs'
 import './check-routes.mjs'
 import './check-skin.mjs'
 import './check-09.mjs'
 import './check-11.mjs'
-for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64','BASIN67','ICE68','CONTROLS72','RECEIVER75','VENT76','FIRE76','DRIVE79','STEAM80','FAN80','CABIN82','WIND83','CONTROL84','LOOK85','CABIN86','DRIVE87','FAN88','CABIN90','BITTS91','FIRE92','CABIN94','STEER95','RIMS95','GAUGE96','CABIN98','CHAIN99','BRAKE99','FEED100','CHEST100','WALL101','SUITE102','BERTH103','WELL105','CABIN106','SUITE107','PORT108','PUMP109','SUITE110','CABIN111','BERTH112','DRIVE113','FLAT114','CABIN115','JAMB116','CALL117']){
+for(const id of ['REEL62','CABIN63','SWITCH64','FRUIT64','BASIN67','ICE68','CONTROLS72','RECEIVER75','VENT76','FIRE76','DRIVE79','STEAM80','FAN80','CABIN82','WIND83','CONTROL84','LOOK85','CABIN86','DRIVE87','FAN88','CABIN90','BITTS91','FIRE92','CABIN94','STEER95','RIMS95','GAUGE96','CABIN98','CHAIN99','BRAKE99','FEED100','CHEST100','WALL101','SUITE102','BERTH103','WELL105','CABIN106','SUITE107','PORT108','PUMP109','SUITE110','CABIN111','BERTH112','DRIVE113','FLAT114','CABIN115','JAMB116','CALL117','SEAT118','BUNK119','BATH120','CALL121']){
  const [,x,y,,,level]=views[shortcuts.indexOf(id)]
  assert(clear(x,y,level),id)
 }

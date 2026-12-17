@@ -4,13 +4,13 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Vector3} from 'three'
 import {nav,clear,floor,views,shortcuts} from './walk.js'
 
-const rooms=nav.lowerRooms.filter(row=>/ · Third-class (after cabin|forward berths|cabin)$/.test(row[5]))
+const rooms=nav.lowerRooms.filter(row=>/ · Third-class (after cabin|forward berths|cabin)$/.test(row[5])||row[0]==='g'&&row[5].endsWith(' · Forward third-class cabin'))
 const [,startX,startY,,,level]=views[shortcuts.indexOf('BERTH59')]
 assert(clear(startX,startY,level))
 assert(nav.thirdWash59.some(([k,x,s])=>k===level&&x>startX&&Math.abs(startY+s)<.01))
 const beds=nav.thirdBerths59
-assert.equal(rooms.length,43)
-assert.equal(beds.length,75)
+assert.equal(rooms.length,49)
+assert.equal(beds.length,81)
 assert.equal(nav.thirdWash59.length,24)
 for(const [k,a,b,l,r] of rooms){
  const inside=([K,x,s])=>K===k&&x>l&&x<r&&s>a&&s<b
@@ -51,5 +51,5 @@ for(const region of ['well','bridge','after','stern']){
    }
  })
 }
-assert.equal(found.size,174)
-console.log('43 rooms, 150 mattress tiers and 24 washstands checked in four regional exports')
+assert.equal(found.size,186)
+console.log('49 rooms, 162 mattress tiers and 24 washstands checked in four regional exports')

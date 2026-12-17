@@ -126,6 +126,12 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        # Study 120. Keep the tubs against the after wall and the
+        # inboard strips unassigned. No basin is proved inside either bath.
+        if name in ('Port private bath 120','Starboard private bath 113'):
+            hand=1 if l==0 else -1
+            fixed('Bath',hand*2.025,b-.445,1.65,.71,hand,1)
+            return
         # Study 115. Starboard service and cabin fit at X646 and X647.
         if name=='Starboard linen press':
             # Keep both cabinets out of the separate 14b bath reservation.

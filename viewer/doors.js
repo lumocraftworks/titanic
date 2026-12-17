@@ -32,6 +32,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(lobby)d.turn=d.s<(lobby[1]+lobby[2])/2?1:-1
      if(/^Wardrobe (74|76)/.test(d.label))d.turn*=-1
    }
+   // The two compact bath bays have less depth than a door sweep in
+   // front of the tubs. Keep the existing hinges and open into the bedrooms.
+   if(d.label==='Port private bath 120'||d.label==='Starboard private bath 113')d.turn=1
    if(d.label==='C-38')d.turn=1 // Out into the branch, clear of the inboard bunk.
    if(!families.has(d.family))families.set(d.family,[])
    families.get(d.family).push(d)

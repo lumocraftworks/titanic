@@ -91,11 +91,21 @@ def build(q,nav,batches):
         d.rod('buff',(0,0,2.9),(0,0,2.988),.169,True,16)
         d.pipe('buff',[(0,-.51,.48),(0,-.79,.48),(0,-.79,1.86)],.052,True)
         if i==0:cover(d,-.55,0,1.29,.38,-1)
-    d=unit('EvaporatorFeed',9.52,157.29,.93,1.58)
-    d.box('iron',0,0,0,.87,1.54,.12,True)
+    # Study 118. Keep the full cylinder envelopes inside the frame toes.
+    # The two feed drives are in tandem on one narrow soleplate.
+    def anchors(d,u,v):
+        for i in (-1,1):
+            for j in (-1,1):
+                x,y=i*u,j*v
+                d.rod('port',(x,y,.12),(x,y,.128),.029,True,12)
+                d.rod('buff',(x,y,.128),(x,y,.153),.021,True,6)
+    feed=9.27
+    d=unit('EvaporatorFeed',feed,157.29,.52,1.58)
+    d.box('iron',0,0,0,.52,1.54,.12,True)
+    anchors(d,.204,.691)
     for j in [-1,1]:drive(d,0,j*.34,.18,.41)
-    d.pipe('buff',[(0,-.34,1.62),(0,-.79,1.62),(0,-.79,1.86),(-4.09,-.79,1.86)],.058,True,12)
-    d.rod('iron',(-4.09,0,3.32),(-1.23,0,3.32),.179,True,16)
+    d.pipe('buff',[(0,-.34,1.62),(0,-.79,1.62),(0,-.79,1.86),(5.43-feed,-.79,1.86)],.058,True,12)
+    d.rod('iron',(5.43-feed,0,3.32),(8.29-feed,0,3.32),.179,True,16)
     # Two coolers on the opposite wing with a small water pump.
     for x in [-6.57,-8.17]:
         d=unit('OilCooler',x,157.29,1.31,1.66)
@@ -106,14 +116,17 @@ def build(q,nav,batches):
             d.pipe('buff',[(0,.42,h),(0,.7,h),(-.8,.7,h)],.085,True,12)
             d.pipe('buff',[(0,.7,h),(.8,.7,h)],.085,True,12)
         cover(d,.48,0,1.2,.31)
-    d=unit('CoolerPump',-9.42,157.29,.94,1.41)
-    d.box('port',0,0,0,.88,1.38,.1,True)
+    d=unit('CoolerPump',-9.18,157.29,.63,1.41)
+    d.box('port',0,0,0,.63,1.38,.12,True)
+    anchors(d,.242,.607)
     drive(d,0,0,.223,.47)
-    d.pipe('iron',[(0,0,.46),(0,.67,.46),(.45,.7,.5)],.088,True,12)
+    # Land the bend on the low cooler manifold at x -8.97.
+    d.pipe('iron',[(0,0,.46),(0,.59,.5),(.08,.7,.5),(.21,.7,.5)],.085,True,12)
+    d.rod('port',(.18,.7,.5),(.24,.7,.5),.119,True,16)
     # Bridge the wing shaft bearings. Keep the inspection aisle inboard.
     for hand in (-1,1):
         d=Parts(batches,'PumpFlat',zone(centre),(hand*7.34,centre,q.levels['ER']))
-        for a,b,width in [(142.92,146.18,5.26),(146.18,153.86,1.31),(153.86,158.16,5.26)]:
+        for a,b,width in [(142.92,146.18,4.875),(146.18,153.86,1.31),(153.86,158.16,4.875)]:
             x=hand*(4.67+width/2-7.34)
             d.box('iron',x,centre-(a+b)/2,1.24,width,b-a,.12,True)
 

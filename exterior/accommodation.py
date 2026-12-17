@@ -203,6 +203,9 @@ def build(q,nav,floor,wall,box):
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])
             else:edge('x',x,a,b)
+    # Study 120. The plan shows a narrow division at the centreline
+    # side of each bath. No legible door stroke into either strip.
+    for hand in (-1,1):edge('x',hand*1.00,95.76,97.36)
     # Study 115. Keep the bath bay shown inboard of the linen press
     # separate. No door stroke into it can be identified in exhibit 14b.
     edge('x',5.26,95.76,97.36)
