@@ -18,6 +18,7 @@ for(const o of shell){
  o.geometry.boundsTree=new MeshBVH(o.geometry)
  o.raycast=acceleratedRaycast
 }
+export function inspect(rows){
 let count=0,lights=0,fixtures=0
 function probe(objects,x,s,h,dx,ds,dy,limit){
  count++
@@ -25,8 +26,8 @@ function probe(objects,x,s,h,dx,ds,dy,limit){
  ray.firstHitOnly=true
  return ray.intersectObjects(objects,false)
 }
-const rooms=readFileSync('docs/spaces/cabins28.csv','utf8').split('\n').slice(7,19)
-assert.deepEqual(rooms.map(line=>line.split(',')[0]),[7,8,9,10,11,12,14,15,16,17,18,19].map(n=>'C-'+n))
+const rooms=rows||readFileSync('docs/spaces/cabins28.csv','utf8').split('\n').slice(7,19)
+if(!rows)assert.deepEqual(rooms.map(line=>line.split(',')[0]),[7,8,9,10,11,12,14,15,16,17,18,19].map(n=>'C-'+n))
 const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(doors.blocks)
 try{
@@ -53,8 +54,13 @@ for(const row of rooms){
  }
  for(let j=0;j<12;j++)for(let k=0;k<12;k++){
    const X=l+(r-l)*(j+.5)/12,S=a+(b-a)*(k+.5)/12
-   near(X,S,.25,0,0,-1,.25,.025)
-   near(X,S,1.5,0,0,1,1.037,.025)
+   // The 150 × 200 mm jamb blocks in passenger.py stand 220 mm high.
+   // Test their tops where they cover a sample, then the floor below.
+   if(Math.abs(S-s)<.10&&Math.abs(Math.abs(X-x)-link.width/2)<.075){
+     near(X,S,.25,0,0,-1,.03,.005)
+     near(X,S,.15,0,0,-1,.15,.025)
+   }else near(X,S,.25,0,0,-1,.25,.025)
+   near(X,S,2.40,0,0,1,.137,.025)
  }
  const windows=nav.cabinLights.filter(o=>o.room===name)
  assert.deepEqual(windows.map(o=>o.s),stations?stations.split(' ').map(Number):[])
@@ -112,5 +118,8 @@ for(const row of rooms){
  }
 }
 }finally{useDoorCollision(null)}
-assert.equal(lights,14)
-console.log(rooms.length,'cabins,',lights,'lights,',count,'rays,',fixtures,'footprints and 72 threshold trials passed')
+if(!rows)assert.equal(lights,14)
+console.log(rooms.length,'cabins,',lights,'lights,',count,'rays,',fixtures,'footprints and',rooms.length*6,'threshold trials passed')
+return {lights,fixtures,count}
+}
+inspect()

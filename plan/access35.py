@@ -83,3 +83,6 @@ with (out/'markers35.csv').open('w',newline='') as f:
             write([link['id'],j,d,s,x,'yes' if ok else 'no',k if ok else '',round(dist,4) if ok else ''])
             counts[ok]+=1
 print('Markers within 35 cm',counts)
+
+from offset81 import report
+report(atlas,routes,levels,out,near)

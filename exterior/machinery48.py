@@ -135,6 +135,8 @@ def build(q,nav,batches):
         paths.append([[-7.9,line,'ER'],[lane,line,'ER'],[7.9,line,'ER']])
     from stoke76 import supplies
     supplies(q,nav,batches)
+    from ranges80 import services
+    services(q,nav,batches)
     ladders(q,nav,batches)
     from bunker51 import pool_access
     pool_access(q,nav,batches)

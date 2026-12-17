@@ -56,6 +56,8 @@ def fit(ctx):
         w.end(u,1.48,x);w.end(v,1.48,x);w.side(1.48,u,v)
         w.path([(lane,7.41 if k=='g' else 6.29 if k=='E' else 9.55),(lane,t),(1.97,t)])
     # Fan service gangways at the forward end of the F saloon.
+    from ranges80 import air
+    air(ctx)
     for hand in [-1,1]:
         w=Wing(ctx,'m',hand,2.33)
         w.slab(74.1,79.26,2.49,8.51)

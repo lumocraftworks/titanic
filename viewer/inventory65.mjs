@@ -57,13 +57,14 @@ export async function inventory(atlas){
    }
  }finally{useDoorCollision(null)}
  const rows=[]
- function add(id,deck,name,group,source,flags,box,level=null,fixtures=null){
+ function add(id,deck,name,group,source,flags,box,level=null,fixtures=null,approach=null){
    const [a,b,l,r]=box,s=(a+b)/2,x=(l+r)/2
+   const [targetX,targetS]=approach||[x,s]
    let best=Infinity,point
    if(!paths[deck])flags.push('Separate route network')
    for(const p of paths[deck]||separate[deck]||[]){
      const [u,v,k]=p
-     const cost=(u-x)**2+(v-s)**2+(level&&level!==k?10000:0)
+     const cost=(u-targetX)**2+(v-targetS)**2+(level&&level!==k?10000:0)
        +(group==='Room'||group==='Atlas'?u<l||u>r||v<a||v>b?1000:0:0)
      if(cost<best){best=cost;point=p}
    }

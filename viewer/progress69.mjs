@@ -43,18 +43,20 @@ export function progress(rows,atlas,csv,add){
  const cabins=new Map(csv('cabins28').map(r=>[r[1],r]))
  const schedule=index('cabins67')
  const ice=['G046','R36-218']
+ const approaches=new Map(csv('approaches78').map(r=>[r[1],r]))
  const equipment=new Map()
  for(const [id,spaces,subject,status] of csv('components'))
    for(const k of spaces.split(' '))equipment.set(k,[...equipment.get(k)||[],id+' '+status])
  for(const id of ice)equipment.set(id,['S68 · twelve-can ice bath and dip tank · comparative fit'])
  for(const [id,part] of [['Hold017','platform hand screws'],['Hold018','changeover branches']])
    equipment.set(id,[...(equipment.get(id)||[]),'S68 · '+part+' · fitted'])
- equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller','S75 · docking lead, receivers and spare tiller'])
- equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls')
+ equipment.set('C075',[...(equipment.get('C075')||[]),'S71 · paired steering drives and spring tiller','S75 · docking lead, receivers and spare tiller','S79 · local steering lines and isolation valves'])
+ equipment.get('Hold017').push('S72 · fitted engine telegraphs and reversing controls','S80 · main steam stops and separators')
  for(const {id,name} of atlas.spaces){
    if(/^Boiler room [1-6] and stokehold$/.test(name))
-     equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches'])
+     equipment.set(id,[...(equipment.get(id)||[]),'S76 · paired ventilation outlets and steam branches','S80 · fitted air drops and steam mains'])
  }
+ const offsets=new Map(csv('offsets81').map(r=>[r[0]+'/'+r[1],r]))
  const markers=new Map(csv('markers35').map(r=>[r[0]+'/'+r[1],r]))
  const issues=new Map(),pending=[['link','point','deck','station_m','starboard_m','type','name','spaces','basis','opening','next_check']]
  for(const link of atlas.links)for(const [i,[deck,s,x]] of link.points.entries()){
@@ -68,9 +70,17 @@ export function progress(rows,atlas,csv,add){
      ['X052','X061'].includes(link.id)?'Review offset landings around central fittings':task(link,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
-   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' ')].filter(Boolean).join(' · '),[next],[s,s,x,x])
+   const record=offsets.get(key)
+   assert(record&&record[2]===deck,'Refresh plan/access35.py for '+key)
+   offsets.delete(key)
+   const [,,,finding,k,u,v,gap]=record
+   const description=gap?(finding==='Paired stair lanes'?'Both sides at ±0.79 m from centre':
+     'Survey crosses the same boundary '+gap+' m away at x '+u+', station '+v+' m'):''
+   add(key,deck,link.name,'Marker',[link.kind,link.grade,opening,link.spaces.join(' '),description].filter(Boolean).join(' · '),
+     [next,finding],[s,s,x,x],k||null,null,gap?[+u,+v]:null)
  }
  assert.equal(markers.size,0)
+ assert.equal(offsets.size,0)
  publish('exceptions69',pending)
  const table=[['register','id','deck','name',...keys,'route','unmatched_points','evidence','scope','observations','remaining','next_check','source']]
  const reviews=index('reviews69')
@@ -90,7 +100,12 @@ export function progress(rows,atlas,csv,add){
    const number=/^B-5[1-6] (bedroom|sitting room)$/.test(name)?name.split(' ')[0]:name
    const study=schedule.get(d==='A'?id:number)
    if(study)schedule.delete(study[0])
+   const approach=c&&approaches.get(id)
    const components=[...(equipment.get(id)||[])]
+   if(approach){
+     assert.equal(approach[0],name)
+     components.push('S78 · '+approach[5]+' m from Grand on grid · '+approach[6]+'/5 fixture fronts reached')
+   }
    if(study?.[8])components.push('S67 · washstand '+study[8])
    if(study?.[7]&&!c&&!fixtures?.length)components.push(study[7])
    const observations=[...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
@@ -99,9 +114,10 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      components.length?'Partial':'Open','Open']
    const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
-   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
+   const evidence=[prior,study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80'].filter(tag=>components.some(n=>n.startsWith(tag)))].filter(Boolean).join(' · ')
    const scope=a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
+     approach?.[7]?'Recheck furniture access with door shut · '+approach[7]:'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
    const next=a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)

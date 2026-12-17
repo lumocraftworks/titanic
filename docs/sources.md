@@ -217,3 +217,13 @@ through the outboard lights. [Study 75](sprint75.md) compares the
 to the fitted receiver and docking lead. [Study 76](sprint76.md)
 records assumed placements for [boiler ventilation and steam controls](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).
 [Study 77](sprint77.md) describes additional approach walks and the bridge loading comparison.
+
+### Studies 78–81
+
+[Forward cabins](sprint78.md) pairs [Exhibit 14b](https://catalog.archives.gov/id/5722336)
+with a separate grid test for fixture access. [Steering and warping gear](sprint79.md)
+compares the [1911 machinery account](https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html)
+with the fitted drives. [Air and steam runs](sprint80.md) records where the
+[propelling machinery description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html)
+leaves routing open. [Walking around fittings](sprint81.md) explains the
+alternate crossing checks and why the original access markers stay visible.

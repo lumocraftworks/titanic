@@ -51,6 +51,7 @@ def quadrant(d):
         d.girder('iron',point(i,.32),point(i,3.57),.2,.31)
 
 def build(q,p,nav,batches,deck,box,width,lower_width):
+    from warp79 import warp,receiver_lines
     walks=nav['endWalks']=[]
     gates=nav['endDoors']=[]
     def part(name,x,s,w=0,l=0):
@@ -106,6 +107,7 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         drive(part('CableEngine',hand*1.94,-23.4,1.32,.86),2)
         for y,x in p['capstans_y_offset']:
             if -y<END:spindle(part('ForwardWarp',hand*x,-y,1.24,1.24),.61)
+        warp(part,deck,nav,hand,2.45,-25.6)
         rack=part('Stores',hand*2.44,-28.86,.63,2.48)
         for u in (-.27,.27):
             for v in (-1.18,1.18):rack.box('iron',u,v,0,.056,.056,2.16)
@@ -116,6 +118,8 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
         for s,x in [(215.65,6.48),(223.9,4.12)]:
             spindle(part('AfterWarp',hand*x,s,1.18,1.18),.58)
             drive(part('WarpEngine',hand*x,s+1.46,1.32,.86),2)
+            warp(part,deck,nav,hand,x,s)
+    receiver_lines(part)
     # C Deck centre hawser reel. The fitted width keeps the aisle to the
     # forepeak door open between the drum and starboard warping spindle.
     pos,r,h=q.hawser62

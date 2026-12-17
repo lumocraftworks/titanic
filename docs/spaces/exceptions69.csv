@@ -364,12 +364,6 @@ X897,1,G,174.81220000000002,-4.81,door,Fruit,G055 G056,inferred,Estimated access
 X898,1,G,174.81220000000002,-3.09,door,Bacon and cheese,G057 G056,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X901,1,G,202.7704,-4.25,door,After third-class rooms · port,G065 G063,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X902,1,G,202.7704,4.25,door,After third-class rooms · starboard,G066 G064,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X905,1,D,157.8,-7,open edge,Dining aisle,D044 D045,model,,Check dining aisle offset against seating
-X906,1,D,157.8,7,open edge,Dining aisle,D044 D046,model,,Check dining aisle offset against seating
-X907,1,D,164.6,-7,open edge,Dining aisle,D045 D048,model,,Check dining aisle offset against seating
-X908,1,D,164.6,7,open edge,Dining aisle,D046 D048,model,,Check dining aisle offset against seating
-X914,1,B,139.55,-2.61,open edge,Pantry around casing,B034 B037,model,,Check pantry boundary beside spiral
-X919,1,A,154.63,4.24,open edge,Hearth around casing,A065 A067,model,,Check blocked approach beside hearth
 X948,1,C,166.7,-13.3,shell,Landing · port,C052,model · closed,,Closed hull fitting · inspect from inside
 X949,1,C,169.4,-13.3,shell,Landing · port,C052,model · closed,,Closed hull fitting · inspect from inside
 X950,1,D,51.5,-13.765218278706307,shell,Gangway · port,D012,model · closed,,Closed hull fitting · inspect from inside

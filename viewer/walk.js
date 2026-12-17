@@ -372,6 +372,9 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
 views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
 shortcuts.push('BERTH59')
 for(const [id,name,x,s,yaw,pitch,k] of [
+ ['DRIVE79','C Deck · Capstan drive',5.32,217.1,1.3,-.50,'C'],
+ ['STEAM80','Engine room · Steam stops',.45,122.95,0,.76,'ER'],
+ ['FAN80','F Deck · No. 3 fan connections',4.23,77.66,0,-.32,'m'],
  ['RECEIVER75','C Deck · Steering receivers',2.45,215.78,Math.PI,.02,'C'],
  ['VENT76','Boiler room 4 · Ventilation outlet',3.48,60.68,.72,-.15,'ER'],
  ['FIRE76','Boiler room 4 · Firing floor',4.83,59.8124,Math.PI,.24,'ER'],
@@ -588,6 +591,7 @@ export function zone(x,y,level='W'){
  if(level==='T'&&Math.abs(x)>12.36&&Math.abs(-y-q.wingCab)<.94)return 'Boat Deck · wing cab'
  if(level==='A'&&Math.abs(x)>3.15&&Math.abs(x)<9.75&&-y>q.court[0]&&-y<q.court[1])return 'A Deck · verandah café'
  if(level==='z')return 'E Deck · dining stairs'
+ if(level==='m'&&s>=74.1&&s<=79.26&&ax>=2.49&&ax<=8.51)return 'F Deck · Fan service gangway'
  if(level==='m')return -y<q.passage.dining[0]?'F Deck · forward dining':'F Deck · after dining'
  if(level==='E'&&Math.abs(-y-q.passage.doors[1][1])<1.37)return 'E Deck · cross passage'
  if(level==='E'&&x>0&&-y>15.24)return 'E Deck · starboard alley'
