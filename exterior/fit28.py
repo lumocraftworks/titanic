@@ -424,6 +424,9 @@ def loose(nav,batches,deck,inventory,level):
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
         L,D=length/2,depth/2
+        if level=='C' and name in THREE235:
+            from cab243 import dress
+            dress(part,style,L,D)
         if style=='Shelf':
             for z in [.13,.49,.85]:box('deck',0,0,z,length,depth,.035)
             for j in (-1,1):box('deck',j*(L-.019),0,0,.038,depth,.89)
