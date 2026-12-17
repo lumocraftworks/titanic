@@ -28,6 +28,8 @@ def washstand(p,L,D,back):
     box(0,-D+.151,1.156,2*L-.13,.014,.685)
     # Opaque inset study plate, deliberately distinct from through lights.
     box(0,-D+.161,1.199,2*L-.204,.008,.6,'iron')
+    from mirrors220 import plate
+    plate(p,-D+.165,1.199,2*L-.204,.6,'Washstand')
     for z in (1.25,1.76):
         p.rod('buff',(L-.062,-D+.153,z),(L-.062,-D+.153,z+.048),.008,True)
     p.rod('buff',(.083-L,-D+.158,1.31),(.083-L,-D+.186,1.31),.013,True)

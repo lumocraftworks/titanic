@@ -244,6 +244,7 @@ def joinery(batches,deck,register,q):
         # Three-part guides on the lowered promenade sashes.
         for s in screen_stations():
             d=part('Sash',13.12,s,'A',1.01)
+            d.add('pane',[(-.464,0,.04),(-.464,0,1.14),(.464,0,1.14),(.464,0,.04)],[(0,1,2,3)])
             for j in [-1,1]:
                 d.box('chalk',.48*j,0,0,.052,.195,1.167,True)
                 d.box('port',.446*j,0,0,.021,.09,1.167,True)

@@ -102,7 +102,7 @@ for(const [side,k] of [['port',-1],['starboard',1]]){
   pane[0].status='B bay'
  }
  for(const s of q.coveredLights)add(side+'.C.CoveredLights',null,s,null,.78,.86,'open frame')
- for(const [start,n] of [[30.1,13],[48.87,29]])for(let i=0;i<n;i++)add('A.Sash',k*13.12,start+i*1.3716,null,.96,1.12,'lowered')
+ for(const [start,n] of [[30.1,13],[48.87,29]])for(let i=0;i<n;i++)assert.equal(match('shell.Sash.pane',start+i*1.3716).length,1)
  for(const s of [q.wingCab-.96,q.wingCab+.96])add('T.wing',k*13.22,s,null,.783,.877,'open frame')
  add('T.wing',k*14.08,q.wingCab,null,.783,.877,'open frame')
 }
@@ -125,6 +125,16 @@ for(const r of rows){
  assert.equal(visible,4,group+' '+s)
 }
 // Studies 190, 194 and 198. Confirm both faces of the lining are cut.
+// Permanent opening check for the raised A promenade sashes. Check 219
+// covers the separately streamed fittings at seated and standing heights.
+for(const r of rows.filter(r=>r.group==='shell.Sash.pane')){
+ r.probes=0
+ for(const u of [-.22,.22])for(const v of [-.23,.23]){
+   const ray=new Raycaster(new Vector3(r.x-.21,r.z+v*r.h,r.s+u*r.w),new Vector3(1,0,0),0,.42)
+   assert(!ray.intersectObject(wall).length,r.s)
+   r.probes++
+ }
+}
 const sides=rows.filter(r=>r.group==='shell.B.Window.pane')
 assert.equal(sides.filter(r=>r.s<53.46).length,28)
 assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,47)
@@ -257,6 +267,7 @@ assert.equal(tally['B inner'],21)
 // Source families for the former unclassified remainder. These identify
 // the comparative study, not the provenance of every individual pane.
 const families=[
+ [/^shell[.]Sash[.]pane$/,'sprint219','enclosed promenade'],
  [/Grand[.]Cupola/,'sprint14','dome envelope'],
  [/Hatch1|EngineLight|PoopLight|FanLight/,'foredeck','deck light'],
  [/Galley[.]Suction/,'sprint24','disputed galley light'],
@@ -286,7 +297,8 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
 }
 for(const [name,count] of [['InnerLight.glass',10],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
-assert.equal(tally.component,346)
+assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
+assert.equal(tally.component,346+84)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>a.s-b.s||a.x-b.x||a.z-b.z)){

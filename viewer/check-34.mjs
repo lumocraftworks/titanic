@@ -4,7 +4,7 @@ import {q,nav,guidance,clear,walk,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 import {routes34} from './routes34.js'
 for(const x of [-3.58,3.56])assert.match(guidance({x,y:-208.06,level:'C'}),/stair down to D/)
-assert.match(guidance({x:3.5,y:-48.52,level:'B'}),/Lifts are stationary/)
+assert.match(guidance({x:3.5,y:-48.52,level:'B'}),/Call a lift here/)
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(doors.blocks)
 const leaves=doors.leaves.filter(d=>d.kind==='public'&&d.level==='C'&&d.family.startsWith('Third'))

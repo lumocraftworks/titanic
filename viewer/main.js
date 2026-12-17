@@ -8,6 +8,8 @@ import {lighting} from './lighting.js'
 import {comments} from './comments.js'
 import {touchControls} from './touch.js'
 import * as T from 'three'
+import {passengerLifts} from './lift218.js'
+import {mirrorPool} from './mirror220.js'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
 import {clear,useDoorCollision,q,escapeAt} from './walk.js'
@@ -123,6 +125,7 @@ async function init(){
  figures()
  $('figures').onclick=()=>{people.visible=!people.visible;figures()}
  const pos={},keys=new Set()
+ const mirrors=mirrorPool(scene,nav.mirrors220,manager,renderer)
  const renderSection=sectionViewer()
  let climb=null
  let yaw,pitch,eye,standing,drag,locked=false,overview=false,range=208,shadowAt=-999
@@ -329,6 +332,7 @@ async function init(){
    startTour(workingPassage(section.row.top),'Escape stair',true)
  }
  function startTour(path,name,escape=false){
+   lifts.reset()
    pose(true)
    tour={path,original:[...path],name,escape}
    $('tour').hidden=false
@@ -362,7 +366,9 @@ async function init(){
      $('pauseWalk').textContent='Walk back'
    }
  }
+ const lifts=passengerLifts(scene,renderer,pos,()=>{keys.clear();touch.reset()},a=>{yaw=a;pitch=0})
  function jump(i){
+   lifts.reset()
    stopWalk()
    touch.reset()
    // The previous view may still be ready until the next animation frame.
@@ -553,6 +559,7 @@ async function init(){
    if(e.code==='Equal')jump(shortcuts.indexOf('='))
    if(e.code==='Minus')jump(shortcuts.indexOf('-'))
    if(e.code==='KeyE'){
+     if(lifts.active)return
      if(overview||target)action.click()
      else useLadder()
    }
@@ -563,7 +570,7 @@ async function init(){
  const held=code=>Number(keys.has(code))
  let last=performance.now()
  function frame(now){
-   const dt=Math.min(.1,(now-last)/1000);last=now
+   const elapsed=(now-last)/1000,dt=Math.min(.1,elapsed);last=now
    if(dialog()){keys.clear();touch.reset()}
    look((held('ArrowRight')-held('ArrowLeft'))*dt*1.6,(held('ArrowDown')-held('ArrowUp'))*dt*1.1)
    const f=held('KeyW')-held('KeyS')+touch.axis.forward,s=held('KeyD')-held('KeyA')+touch.axis.right
@@ -575,12 +582,14 @@ async function init(){
    // The engine floor starts 8 m before the rest of the after section.
    const plant=(pos.level==='ER'&&-pos.y>=116)||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
    // A jump changes the walking position before this frame updates the camera.
-   const height=overview?null:climb?camera.position.y:floor(pos.x,pos.y,pos.level)+eye
+   lifts.step(Math.min(.33,elapsed),overview||climb||tour,dialog()||document.hidden)
+   const height=lifts.loadingHeight(eye)??(overview?null:climb?camera.position.y:floor(pos.x,pos.y,pos.level)+eye)
    const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null,height)
+   lifts.ready(ready)
    $('notice').hidden=ready
    if(!ready)$('notice').textContent=manager.retry.size?'Section unavailable · retrying…':'Loading nearby decks…'
    if(guiding&&ready)guide(dt,paceNow)
-   if(!climb&&!overview&&ready&&(f||s)){
+   if(!lifts.active&&!climb&&!overview&&ready&&(f||s)){
      if(!standing)pose(true)
      const transition=walk(pos,f,s,yaw,dt,paceNow)
      if(transition?.at)climb=transition
@@ -618,12 +627,13 @@ async function init(){
      if(t===1){if(climb.crew||climb.section){keys.clear();touch.reset()}Object.assign(pos,to);climb=null}
    }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye,-pos.y)
    camera.rotation.set(pitch,-yaw,0,'YXZ')
+   lifts.camera(camera,eye)
    }
    const fov=overview&&photos[study]?photos[study][6]:overview&&study==='Cobh'?2*Math.atan(Math.max(335,450/camera.aspect)/1146.416131)*180/Math.PI:overview&&gallery?2*Math.atan(Math.max(191,245/camera.aspect)/538)*180/Math.PI:overview&&browne?2*Math.atan(Math.max(364.5,490/camera.aspect)/lens)*180/Math.PI:overview&&departure?2*Math.atan(Math.max(portBow?300:367.5,500/camera.aspect)/(portBow?1328.797832:2373.795128))*180/Math.PI:61
    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
    if(doors.advance(dt,overview?null:camera.position))renderer.shadowMap.needsUpdate=true
    manager.closeDetail(camera.position)
-   target=ready&&!overview&&!climb?doors.target(camera.position,camera.getWorldDirection(direction),pos.level):null
+   target=ready&&!overview&&!climb&&!lifts.active?doors.target(camera.position,camera.getWorldDirection(direction),pos.level):null
    action.classList.toggle('all',overview)
    action.hidden=!overview&&!target
    if(!action.hidden){
@@ -652,7 +662,7 @@ async function init(){
    const title=section?'Cutaway · '+(section.up?(section.to.level==='T'?'to Boat Deck':'to E Deck'):'return to '+(section.row.id.startsWith('WORK')?'boiler '+section.row.id.slice(4):section.row.label)):'Climb'
    if(button.textContent!==title)button.textContent=title
    const mobile=document.body.classList.contains('touch')
-   let tip=overview||climb?'':guidance(pos)
+   let tip=lifts.hint||(overview||climb?'':guidance(pos))
    if(!$('followEscape').hidden)tip=mobile?'Follow Scotland Road to the stair or return by cutaway':'G · Walk to escape stair    E · Return by cutaway'
    else if(section)tip=(mobile||target?'Tap the cutaway':'Press E')+' · inferred route · '+section.row.label
    else if(mobile&&canClimb)tip=floor(destination.x,destination.y,destination.level)>floor(pos.x,pos.y,pos.level)?'Tap Climb to go up':'Walk toward the ladder to descend or tap Climb'
@@ -672,6 +682,7 @@ async function init(){
    const dir=['FWD','STBD','AFT','PORT'][(Math.round(yaw/(Math.PI/2))%4+4)%4]
    if($('direction').textContent!==dir)$('direction').textContent=dir
    $('needle').style.transform='rotate('+(-yaw)+'rad)'
+   mirrors.update(camera,!overview&&!climb&&!lifts.active&&ready,compact)
    if(overview&&profile){
      const w=range*.89*Math.max(1,camera.aspect/3.6)
      Object.assign(parallel,{left:-w,right:w,top:w/camera.aspect,bottom:-w/camera.aspect})

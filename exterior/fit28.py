@@ -513,6 +513,8 @@ def loose(nav,batches,deck,inventory,level):
                         rod('buff',side*.17,-.184,1.818,.039,.026)
                     box('deck',0,-.184,1.006,.32,.044,.788)
                     box('iron',0,-.159,1.045,.28,.011,.706)
+                    from mirrors220 import plate
+                    plate(part,-.1535,1.045,.28,.706,'Compact dresser')
                     for z in (1.006,1.752):box('deck',0,-.181,z,.39,.066,.042)
             if style=='Basin':
                 profile=[(.125,.829),(.169,.909),(.176,.936),(.159,.943),(.145,.911),(.108,.86),(.019,.85)]

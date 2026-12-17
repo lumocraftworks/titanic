@@ -173,6 +173,8 @@ def fit(q,nav,batches,deck):
     for z in [.94,2.018]:
         d.box('deck',0,-.204,z,1.14,.08,.056,True)
     d.box('iron',0,-.208,.98,1.1,.028,1.04,True)
+    from mirrors220 import plate
+    plate(d,-.194,.98,1.1,1.04,'Bath dressing table')
     d=piece('Locker',10.42,66.87,.65,.48)
     d.box('deck',0,0,.05,.65,.48,1.24,True)
     for i in range(3):

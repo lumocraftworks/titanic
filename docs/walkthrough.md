@@ -168,3 +168,9 @@ See [hull evidence and checks](form.md). Blender saved and reopened Form.blend, 
 Blender 4.5.17 on the M4 Pro Mini saved and reopened Routes.blend. All seven GLBs passed Khronos validation with zero warnings and errors. The test walked both sides via shared movement code, exercised both directions of each generated stair and cast 5,719 sample rays against the exported meshes. Additional checks cover the original bow stairs and blocked routes. A LAN browser run on Chromium 160 with SwiftShader reached both ends, the midship stairs, ladder, aft well, docking bridge and first second-class turn. The entire return staircase was checked with scripted movement and mesh probes. The tests measure model consistency, not historical certainty or hardware performance on the Air.
 
 Codex generated the viewer, source scripts, test code and trial geometry. No textures or lighting were developed in this revision.
+
+## Riding a lift
+
+Search Viewpoints for **Forward lifts** or **Second-class lift**. Approach a gate and press **E** or tap **Call lift**. Choose **Board lift**, then tap the destination or press its displayed number. Use **E** while closing to reopen, or after arrival to leave. Jumping to another viewpoint ends the ride. Use 1× for the [documented speed](sprint218.md). The second-class car passes A without a stop.
+
+Search for **Projecting bay** to look across the promenade, or **C-9 washstand** to inspect a reflection. The viewer draws nearby mirrors selectively. The [window study](sprint219.md) identifies unconfirmed openings that remain backed.

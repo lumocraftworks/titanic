@@ -46,6 +46,8 @@ def wash(t):
                       for i in range(16)] for r,h in [(.075,.54),(.202,.723),(.214,.77),(.193,.77),(.17,.713),(.065,.56)]],True)
     t.box('deck',0,0,1.563,.29,.04,.355,True)
     t.box('glass',0,.022,1.59,.24,.011,.302,True)
+    from mirrors220 import plate
+    plate(t,.0275,1.59,.24,.302,'Tank washstand','glass')
     for j in (-1,1):
         t.rod('iron',(j*.307,.015,1.687),(j*.307,.079,1.717),.014,True)
     t.box('chalk',0,0,.025,.447,.17,.164,True)

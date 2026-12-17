@@ -275,6 +275,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['WELL3','Third class · after entrance',3.52,200.05,Math.PI,-.035,'C'],
  ['CLOCK','Grand Staircase · Honour and Glory',0,52.61,0,-.04,'5'],
  ['DOME','Grand Staircase · dome',.14,59.1,-.03,.59,'T'],
+ ['LIFT218','Forward lifts · B Deck',1.84,48.43,Math.PI,-.08,'B'],
+ ['SECOND218','Second-class lift · B Deck',0,162.63,0,-.08,'B'],
+ ['BAY219','Reading room · Projecting bay',-6.6,83.8,-Math.PI/2,-.07,'A'],
  ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
  ['GALLERY','Spectators · squash gallery',-1.36,19.89,.28,-.46,'Gallery'],
@@ -1102,7 +1105,7 @@ export function guidance(pos){
    return 'Through either side door to the recesses · pass beside the stairs for the public rooms · centre down to D'
  }
  if(['A','B','C','d','e'].includes(pos.level)&&s>48&&s<q.liftFront&&a<4)
-   return 'Lifts are stationary · walk outboard then aft beside the lifts to the Grand Staircase'
+   return 'Call a lift here · walk outboard then aft to the Grand Staircase'
  if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'

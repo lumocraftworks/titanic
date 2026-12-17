@@ -43,6 +43,8 @@ def dresser(part,deck,x,s):
         return [(u,v,1.465+z) for u,z in [(-w+c,-h),(w-c,-h),(w,-h+c),
                (w,h-c),(w-c,h),(-w+c,h),(-w,h-c),(-w,-h+c)]]
     t.sweep('iron',[contour(.216,.373,.047,v) for v in (-.18,-.157)],True)
+    from mirrors220 import plate
+    plate(t,-.157,1.092,.432,.746,'Clipped dresser',corner=.047)
     for w,h,c,v,r in [(.223,.38,.05,-.166,.015),(.25,.407,.054,-.173,.022)]:
         pts=contour(w,h,c,v)
         t.pipe('deck',pts+pts[:1],r,True,10)

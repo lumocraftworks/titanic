@@ -1,0 +1,120 @@
+import * as T from 'three'
+
+const up=new T.Vector3(0,1,0)
+const delta=new T.Vector3()
+
+export function surface220(row){
+ const center=new T.Vector3(...row.center)
+ const normal=new T.Vector3(...row.normal)
+ const right=up.clone().cross(normal)
+ const sphere=new T.Sphere(center,Math.hypot(row.width,row.height)/2)
+ return {...row,center,normal,right,sphere}
+}
+
+// The virtual eye looks along the outward normal through the exact aperture.
+// Its camera-right vector points left on the glass. Reverse U on the face.
+// Clipping just in front of the plate excludes the backing and adjacent cabin.
+export function reflected220(cam,p,eye){
+ delta.subVectors(eye,p.center)
+ const depth=delta.dot(p.normal)
+ if(depth<=.015)return false
+ cam.position.copy(eye).addScaledVector(p.normal,-2*depth)
+ cam.lookAt(delta.copy(cam.position).add(p.normal))
+ cam.updateMatrixWorld()
+ delta.subVectors(eye,p.center)
+ const x=delta.dot(p.right),y=-delta.y
+ cam.near=depth+.001
+ cam.far=depth+36
+ const k=cam.near/depth
+ cam.projectionMatrix.makePerspective((x-p.width/2)*k,(x+p.width/2)*k,
+     (y+p.height/2)*k,(y-p.height/2)*k,cam.near,cam.far)
+ cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+ return true
+}
+
+// The octagon also handles rectangular faces (zero corner cut).
+function shape(p){
+ const a=p.width/2,b=p.height/2,c=p.corner
+ const points=c?[[-a+c,-b],[a-c,-b],[a,-b+c],[a,b-c],[a-c,b],[-a+c,b],[-a,b-c],[-a,-b+c]]:
+   [[-a,-b],[a,-b],[a,b],[-a,b]]
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(points.flatMap(([x,y])=>[x,y,0]),3))
+ geo.setAttribute('uv',new T.Float32BufferAttribute(points.flatMap(([x,y])=>[.5-x/p.width,.5+y/p.height]),2))
+ geo.setIndex(points.slice(2).flatMap((_,i)=>[0,i+1,i+2]))
+ return geo
+}
+
+export function mirrorPool(scene,rows,manager,renderer){
+ const surfaces=rows.map(surface220)
+ const slots=[],virtual=new T.PerspectiveCamera(),frustum=new T.Frustum(),matrix=new T.Matrix4()
+ function allocate(p,size){
+   const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace})
+   const face=new T.Mesh(shape(p),new T.MeshBasicMaterial({map:target.texture,color:0xebeef0,fog:false}))
+   face.name='Mirror · '+p.family
+   face.visible=false
+   scene.add(face)
+   return {face,target,size,p}
+ }
+ function release(){
+   const {face,target}=slots.pop()
+   scene.remove(face)
+   target.dispose()
+   face.material.dispose()
+   face.geometry.dispose()
+ }
+ function update(camera,enabled,compact){
+   const list=[]
+   if(enabled){
+     camera.updateMatrixWorld()
+     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+     for(const p of surfaces){
+       delta.subVectors(camera.position,p.center)
+       const distance=delta.lengthSq(),depth=delta.dot(p.normal)
+       if(distance>16||Math.abs(delta.y)>1.6||depth<=.015||!frustum.intersectsSphere(p.sphere))continue
+       let resident=false
+       for(const group of manager.live.values()){
+         if(group.userData.plates220?.has(p.owner)){resident=true;break}
+       }
+       if(!resident)continue
+       p.area=p.width*p.height*depth/(distance*Math.sqrt(distance))
+       list.push(p)
+     }
+     list.sort((a,b)=>b.area-a.area)
+     list.length=Math.min(list.length,compact?1:2)
+   }
+   const size=compact?192:384
+   while(slots.length&&(slots.length>list.length||size!==slots[0].size))release()
+   if(!list.length)return
+   // Hide every live overlay during each pass, including opposing mirrors.
+   for(const {face} of slots)face.visible=false
+   const original=renderer.getRenderTarget(),shadow=renderer.shadowMap.needsUpdate
+   try{
+     renderer.shadowMap.needsUpdate=false
+     const now=performance.now()
+     for(const [i,p] of list.entries()){
+       const slot=slots[i]??(slots[i]=allocate(p,size))
+       const {face,target}=slot
+       // Turning in place leaves the reflected image fixed on the glass.
+       // Refresh stationary views as doors and other scene objects move.
+       if(slot.p===p&&slot.eye?.equals(camera.position)&&now-slot.stamp<100)continue
+       if(slot.p!==p){
+         face.geometry.dispose()
+         face.geometry=shape(p)
+         slot.p=p
+       }
+       face.position.copy(p.center).addScaledVector(p.normal,.0006)
+       face.rotation.y=Math.atan2(p.normal.x,p.normal.z)
+       reflected220(virtual,p,camera.position)
+       renderer.setRenderTarget(target)
+       renderer.render(scene,virtual)
+       slot.eye=camera.position.clone()
+       slot.stamp=now
+     }
+   }finally{
+     renderer.setRenderTarget(original)
+     renderer.shadowMap.needsUpdate=shadow
+     for(const {face} of slots)face.visible=true
+   }
+ }
+ return {update}
+}

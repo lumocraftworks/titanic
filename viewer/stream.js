@@ -1,3 +1,4 @@
+import {glaze219} from './glass219.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -86,12 +87,14 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
    group.name=name
+   group.userData.plates220=new Set()
    const close=[],chairSets=new Map(),frames=[]
    group.userData.close=close
    // Give navigation a turn between CPU-heavy mesh batches.
    let deadline=performance.now()+5
    function collect(obj){
      if(!obj.isMesh)return
+     group.userData.plates220.add(obj.userData.name)
      if(!covered&&obj.userData.name?.includes('.Canvas.'))return
      if(covered&&obj.userData.name?.includes('.Detail.Oars.'))return
      if(!lowerWire&&obj.userData.name?.includes('.A.Wire.Lower.'))return
@@ -107,6 +110,7 @@ export async function stream(scene,renderer,{doors,lowerWire=true,covered=true}=
      // The exported static meshes already use world coordinates. Preserve
      // their buffers and only bake transforms on non-identity instances.
      const geo=obj.matrixWorld.equals(identity)?obj.geometry:obj.geometry.clone().applyMatrix4(obj.matrixWorld)
+     glaze219(obj)
      if(doors?.bind(group,obj.userData.name,geo,obj.material))return
      if(name in fine){
        obj.material.side=T.DoubleSide

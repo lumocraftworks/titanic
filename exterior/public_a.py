@@ -29,7 +29,11 @@ def rooms(q,routes,solid,box,face):
         def piece(a,b):
             if b-a<.001:return
             bounds=(a,b,at-.052,at+.052) if side else (at-.052,at+.052,a,b)
-            solid('A',*bounds,H,mat)
+            if side and mat=='chalk':
+                from glazing219 import cut
+                routes['obstacles'].append(['A',*bounds])
+                cut(at,a,b,H,z,mat,box,face)
+            else:solid('A',*bounds,H,mat)
         def trim(u,w,d,h,t,m):
             X,S=(at,u) if side else (u,at)
             box('shell',m,X,S,z+h,d if side else w,w if side else d,t)

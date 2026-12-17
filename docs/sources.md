@@ -389,3 +389,7 @@ The [B Deck window register](spaces/bays194.csv) records [remaining conflicts wi
 ## Studies 214–217
 
 [Exhibit 14b](https://catalog.archives.gov/id/5722336) and [The Shipbuilder](https://www.encyclopedia-titanica.org/passenger-accommodation.html) inform [C-9 and C-10](sprint214.md) and [the forward landings](sprint215.md). Check the [E and F approaches](sprint216.md) against the [inquiry compartment table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php). The [refrigeration description](https://www.encyclopedia-titanica.org/refrigerating-installation.html) establishes independent operation for the [Hall machinery](sprint217.md).
+
+## Studies 218–220
+
+[The Shipbuilder, Passenger Elevators](https://www.encyclopedia-titanica.org/passenger-accommodation.html) gives the [lift dimensions and speed](sprint218.md). Compare the [reading room bay](sprint219.md) with [figure 80](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/77-PlanOfFirstClassLounge-ReadingAndWritingRoom-ADeck.jpg) and the [washstand mirrors](sprint220.md) with [figure 109](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/96b-FirstClassThreeBerthStateroomOnCDeck-500.jpg).

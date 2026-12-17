@@ -170,6 +170,8 @@ def fit(nav,box,batches,deck,sheer,bays):
         mirror=Parts(batches,'BasinMirror','bridge',(hand*13.34,26.77,deck(13.34,26.77,'B')),(0,-hand))
         mirror.box('deck',0,0,1.14,.61,.043,.79,True)
         mirror.box('glass',0,.027,1.19,.53,.018,.68,True)
+        from mirrors220 import plate
+        plate(mirror,.036,1.19,.53,.68,'B Deck side stand','glass')
         mirror.box('deck',0,.064,1.12,.69,.158,.047,True)
         # Keep the inner frame clear behind each single outer pane.
         from joinery import frame

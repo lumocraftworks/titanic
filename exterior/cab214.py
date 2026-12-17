@@ -21,6 +21,8 @@ def glass(p,L,D):
     p.box('deck',0,-D+.079,1.15,.688,.152,.035,True)
     p.box('deck',0,-D+.058,1.182,.372,.107,.544,True)
     p.box('iron',0,-D+.112,1.217,.303,.012,.476,True)
+    from mirrors220 import plate
+    plate(p,-D+.118,1.217,.303,.476,'Racked washstand')
     p.box('deck',0,-D+.067,1.724,.405,.135,.024,True)
     for j in (-1,1):
         p.box('deck',j*.17,-D+.116,1.183,.029,.022,.542,True)

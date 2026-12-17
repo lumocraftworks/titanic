@@ -30,9 +30,11 @@ def raised(q,routes,area,solid,box,face,rings):
                     if start<b<end:roofR=9.8
                 def panel(mat,w,v,z,h):
                     face('shell',mat,[(sign*w,a,z),(sign*v,b,z),(sign*v,b,z+h),(sign*w,a,z+h)][::-sign])
-                panel('chalk',l,r,Z['A'],2.9)
+                if max(l,r)<=8.65:panel('chalk',l,r,Z['A'],2.9)
                 if max(l,r)>8.65:
+                    panel('chalk',l,r,Z['A'],.87)
                     panel('glass',l+.025,r+.025,Z['A']+.87,1.41)
+                    panel('chalk',l,r,Z['A']+2.28,.62)
                     # Glazing is set behind a continuous raised sill and hood.
                     for h in [.781,2.333]:
                         p=[(sign*(w+offset),s,Z['A']+h) for w,s,offset in
