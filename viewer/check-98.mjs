@@ -142,7 +142,7 @@ return {lights,fixtures,count}
 }
 const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1).filter(line=>/^C-(74|76|78|80|9[5-9]|10[0-9]|11[0-6]),/.test(line))
 assert.deepEqual(rows.map(t=>t.split(',')[0]),[74,76,78,80,...Array.from({length:22},(_,i)=>95+i)].map(i=>'C-'+i))
-assert.deepEqual(inspect(rows.slice(4)),{lights:9,count:25373,fixtures:110})
+assert.deepEqual(inspect(rows.slice(4)),{lights:9,count:25383,fixtures:110})
 assert.deepEqual(inspect(rows.slice(0,4)),{lights:8,count:5108,fixtures:24})
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 function target(d,x,s){

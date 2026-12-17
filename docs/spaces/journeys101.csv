@@ -9,7 +9,7 @@ WALL101,BGRAND,-4,59,B,-3.7,46.1,B,36,B,survey
 WALL101,BPORT,-4,59,B,-4,62.7,B,20,B,survey
 WALL101,BSTBD,-4,59,B,4,130.6,B,370,B,survey
 CPORT,C-41,-7.7,58.7,C,-0.6,20,C,120,C,survey
-CPORT,C-76,-7.7,58.7,C,-10.7,100.3,C,154,C,survey
+CPORT,C-76,-7.7,58.7,C,-10.7,100.3,C,155,C,survey
 CPORT,CSTBD,-7.7,58.7,C,7.7,133.8,C,310,C,survey
 Scotland,Wash,-5.8,17,E,-5.8,145.4,E,689,E,survey
 Forward,Crew,-0.3,-11.3,E,-0.3,-11.3,g,10,E f g,survey
@@ -32,8 +32,8 @@ Boat,R36-003,8.9,58.4,T,-4.8,199.4,h,673,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 2
 Boat,R36-004,8.9,58.4,T,-4.8,201.4,h,661,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h,survey and local return
 Boat,R36-005,8.9,58.4,T,-4.9,195.3,i,724,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
 Boat,R36-006,8.9,58.4,T,-4.9,197.3,i,719,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
-Boat,R36-007,8.9,58.4,T,-4.1,199.4,i,710,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
-Boat,R36-008,8.9,58.4,T,-4.1,201.4,i,702,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
+Boat,R36-007,8.9,58.4,T,-4,199.4,i,710,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
+Boat,R36-008,8.9,58.4,T,-4,201.4,i,702,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
 Boat,R36-009,8.9,58.4,T,-5.6,165.3,l,546,T 47 A 90 B 89 C 88 d j 72 p 71 k 74 q 73 l,survey and local return
 Boat,R36-010,8.9,58.4,T,-8.1,165.3,l,557,T 47 A 90 B 89 C 88 d j 72 p 71 k 74 q 73 l,survey and local return
 Boat,R36-011,8.9,58.4,T,-10.6,165.3,l,563,T 47 A 90 B 89 C 88 d j 72 p 71 k 74 q 73 l,survey and local return
@@ -74,8 +74,8 @@ Boat,R36-045,8.9,58.4,T,4.8,199.4,h,677,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23
 Boat,R36-046,8.9,58.4,T,4.8,201.4,h,665,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h,survey and local return
 Boat,R36-047,8.9,58.4,T,4.9,195.3,i,730,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
 Boat,R36-048,8.9,58.4,T,4.9,197.3,i,725,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
-Boat,R36-049,8.9,58.4,T,4.1,199.4,i,716,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
-Boat,R36-050,8.9,58.4,T,4.1,201.4,i,708,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
+Boat,R36-049,8.9,58.4,T,4,199.4,i,716,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
+Boat,R36-050,8.9,58.4,T,4,201.4,i,708,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 23 h 25 i,survey and local return
 Boat,R36-051,8.9,58.4,T,6.2,161.1,l,526,T 47 A 90 B 89 C 88 d j 72 p 71 k 74 q 73 l,survey and local return
 Boat,R36-052,8.9,58.4,T,9.9,161.1,l,527,T 47 A 90 B 89 C 88 d j 72 p 71 k 74 q 73 l,survey and local return
 Boat,R36-053,8.9,58.4,T,6.2,164.3,l,526,T 47 A 90 B 89 C 88 d j 72 p 71 k 74 q 73 l,survey and local return

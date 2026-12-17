@@ -284,8 +284,8 @@ X592,Moving assembly,C,75.84333,-7.03,C-110,C022 C263,model · 14b · inferred,6
 X593,Moving assembly,C,77.08333,-7.03,C-112,C022 C264,model · 14b · inferred,635,RoomLeaf,X640,Matching families
 X594,Moving assembly,C,84.2,-7.03,Port steward station,C022 C265,model · 14b · inferred,636,RoomLeaf,X641,Matching families
 X595,Open circulation in model,C,85.32,-7.03,Cross passage,C022 C085,model · 14b · inferred,,,X642,Check both openings
-X596,Moving assembly,C,86.44,-7.03,C-114,C022 C267,model · 14b · inferred,637,RoomLeaf,X643,Matching families
-X597,Moving assembly,C,90.59,-7.03,C-116,C022 C268,model · 14b · inferred,638,RoomLeaf,X644,Matching families
+X596,Moving assembly,C,87.74,-7.03,C-114,C022 C267,model · 14b · inferred,637,RoomLeaf,X643,Matching families
+X597,Moving assembly,C,91.21,-5.45,C-116,C031 C268,model · 14b · inferred,638,RoomLeaf,X644,Matching families
 X598,Open circulation in model,C,91.71,-7.03,Cross passage,C022 C031,model · 14b · inferred,,,X645,Check both openings
 X599,Moving assembly,C,92.21,-5.18,C-122,C031 C272,model · 14b · inferred,639,RoomLeaf,,No reflected match
 X600,Moving assembly,C,95.56,-7.03,C-124,C022 C274,model · 14b · inferred,640,RoomLeaf,,No reflected match
@@ -331,8 +331,8 @@ X639,Moving assembly,C,75.84333,7.03,C-101,C023 C298,model · 14b · inferred,69
 X640,Moving assembly,C,77.08333,7.03,C-103,C023 C299,model · 14b · inferred,692,RoomLeaf,X593,Matching families
 X641,Moving assembly,C,84.2,7.03,C-105,C023 C300,model · 14b · inferred,693,RoomLeaf,X594,Matching families
 X642,Open circulation in model,C,85.32,7.03,Cross passage,C023 C085,model · 14b · inferred,,,X595,Check both openings
-X643,Moving assembly,C,86.44,7.03,C-107,C023 C302,model · 14b · inferred,694,RoomLeaf,X596,Matching families
-X644,Moving assembly,C,90.59,7.03,C-109,C023 C303,model · 14b · inferred,695,RoomLeaf,X597,Matching families
+X643,Moving assembly,C,87.74,7.03,C-107,C023 C302,model · 14b · inferred,694,RoomLeaf,X596,Matching families
+X644,Moving assembly,C,91.21,5.45,C-109,C031 C303,model · 14b · inferred,695,RoomLeaf,X597,Matching families
 X645,Open circulation in model,C,91.71,7.03,Cross passage,C023 C031,model · 14b · inferred,,,X598,Check both openings
 X646,Moving assembly,C,93.13,7.03,C-115,C023 C307,model · 14b · inferred,696,RoomLeaf,,No reflected match
 X647,Moving assembly,C,96.55,7.03,Starboard linen press,C023 C309,model · 14b · inferred,697,RoomLeaf,,No reflected match

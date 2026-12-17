@@ -297,3 +297,7 @@ The [forward well walk](sprint105.md) preserves bulkhead B according to the [Bri
 ## Studies 122–125
 
 [The port tunnel](sprint122.md) compares [the inquiry table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) with the [door survey](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html). [Generating sets](sprint123.md) follow the [1911 electrical account](https://www.encyclopedia-titanica.org/the-electrical-equipment.html). [After G compartments](sprint124.md) use the [comparative plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf). [C-107 and C-114 bath divisions](sprint125.md) use [exhibit 14b](https://catalog.archives.gov/id/5722336).
+
+## Studies 126–129
+
+[The C Deck bath passage](sprint126.md) follows [exhibit 14b](https://catalog.archives.gov/id/5722336). The [G Deck](sprint127.md) and [F Deck](sprint129.md) after rooms combine [G](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and [F](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf) plan comparisons with [the joint brochure](https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22). [Wing shaft diameters](sprint128.md) come from [The Shipbuilder](https://www.encyclopedia-titanica.org/the-propelling-machinery.html).

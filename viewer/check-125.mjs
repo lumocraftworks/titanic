@@ -23,8 +23,8 @@ try{
    const [,,x,s,w,h]=tub
    const divider=k>0?1.12:-.96
    const reserve=nav.bathReserves125.find(([,,,lo,hi])=>lo===divider||hi===divider)
-   assert.deepEqual(reserve,['C',85.82,87.77,Math.min(divider,0),Math.max(divider,0),k>0?'Bath':'Unknown'])
-   assert(!nav.roomDoors.some(([,S,X])=>Math.abs(X)<=Math.abs(divider)&&S>85.82&&S<87.77))
+   assert.deepEqual(reserve,['C',85.82,88.08,Math.min(divider,0),Math.max(divider,0),k>0?'Bath':'Unknown'])
+   assert(!nav.roomDoors.some(([,S,X])=>Math.abs(X)<=Math.abs(divider)&&S>85.82&&S<88.08))
    assert(tub[1]==='Bath'&&Math.abs(x-divider-k*.465)<.001&&w===.73&&h===1.55)
    const body=scene.children.find(o=>o.userData.name==='room-amidships-5.Cabin.10.'+(k<0?'P':'S')+'.chalk')
    body.material.side=DoubleSide
@@ -33,7 +33,7 @@ try{
    assert(Math.abs(top(0)-.186)<.003)
    for(const d of [-1,1])assert(Math.abs(top(d*.339)-.557)<.003)
    for(let i=0;i<=10;i++){
-     const station=85.90+i*.179
+     const station=85.90+i*.21
      assert(!clear(divider,-station,'C'))
      for(const dir of [-1,1])for(const height of [.10,1.10,2.40]){
        const ray=new Raycaster(new Vector3(divider-.20*dir,floor(divider,-station,'C')+height,station),new Vector3(dir,0,0),0,.25)

@@ -140,7 +140,9 @@ def build(q,nav,batches):
             y=-station
             for z,w,h in [(1.07,.16,.023),(1.093,.044,.124),(1.217,.16,.023)]:
                 frame.box('iron',hand*(4.68+outer)/2,y,z,outer-4.68,w,h,True)
-            for offset in ((4.81,5.86,7.32,9.12) if wide else (4.81,5.86)):
+            # Study 128. Keep the first post clear of the wider line shaft.
+            inner=4.79 if station==143.32 else 4.81
+            for offset in ((inner,5.86,7.32,9.12) if wide else (inner,5.86)):
                 x=hand*offset
                 frame.box('port',x,y,tank,.21,.31,.055,True)
                 frame.box('port',x,y,tank+.055,.094,.115,1.03-tank-.055,True)

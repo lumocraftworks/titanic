@@ -42,7 +42,10 @@ export function cDeckPaths(nav,q){
     const turn=hand>0&&number!==61?at-.74:bend
     add([lane,at],[8.87,at],[8.87,bend],[9.68,bend],[9.68,turn],[10.64,turn],[10.64,s],[x,s])
    }else if(name.includes('private bath')){
-    if(axis==='x')add([6.55,86.44],[6.15,86.44],[6.15,86.91],[3.94,86.91],[3.94,s],[x,s])
+    if(axis==='x'){
+     const at=entrance(number)
+     add([6.55,at],[6.55,at-.06],[5.67,at-.06],[5.67,86.91],[3.78,86.91],[3.78,s],[x,s])
+    }
     else add([x,q.passenger.crossings[1]],[x,s])
    }else if(Math.abs(v)===2.8)add([4.67,45.6],[4.08,45.6],[4.08,s],[x,s])
    else if(axis==='x'){

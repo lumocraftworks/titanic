@@ -26,13 +26,15 @@ for(const hand of [-1,1]){
  const [x0,a,h,x1,b]=nav.plant.shaftLines.find(([x])=>Math.sign(x)===hand)
  const shaft=s=>Math.abs(x0+(x1-x0)*(s-a)/(b-a))
  const top=h+q.keel-q.levels.ER
- assert(top+.305<1.07&&top+.49<1.24)
+ const radius=26.25*.0254/2
+ assert(top+radius<1.07&&top+.49<1.24)
  for(const s of [143.32,145.8,146.65,148.39,150.01,151.63,153.48,154.45,156.17,157.48]){
    const wide=s<146.18||s>153.86
    for(const bearing of [144,153,b-.45])assert(Math.abs(s-bearing)>.29+.155)
-   for(const u of wide?[4.81,5.86,7.32,9.12]:[4.81,5.86]){
+   const inner=s===143.32?4.79:4.81
+   for(const u of wide?[inner,5.86,7.32,9.12]:[inner,5.86]){
      posts++
-     for(const d of [-.058,.058])assert(Math.abs(u-shaft(s+d))>.305+.047+.02)
+     for(const d of [-.058,.058])assert(Math.abs(u-shaft(s+d))>radius+.047+.02)
      levels('FlatSeat114.port',u*hand,s,tank,tank+.055,1.03,1.07)
      levels('FlatSeat114.iron',u*hand,s,1.07,1.093,1.217,1.24)
      levels('PumpFlat.iron',u*hand,s,1.24,1.36)

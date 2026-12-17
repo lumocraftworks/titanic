@@ -222,10 +222,10 @@ C011,C,Forward well and third-class promenade,O,0,15.24,-14,14,-2.7432,plan enve
 C017,C,Forward Grand and lifts,R,48,59.75,-9.38,6.45,-2.7432,plan envelope,X053 X054 X055 X056 X057 X131 X132 X135 X136 X139 X140 X338 X416 X417 X434 X435 X484 X485 X1140
 C019,C,Purser’s office,S,52.62,54.2,9.38,13.24,-2.7432,estimate,X348
 C021,C,Enquiry and telegram office,S,54.2,59.75,9.38,13.24,-2.7432,estimate,X349 X1014
-C022,C,First-class cabin alley · port,R,59.75,129,-8.33,-7.03,-2.7432,plan envelope,X338 X340 X398 X399 X400 X401 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X507 X508 X509 X589 X590 X591 X592 X593 X594 X595 X596 X597 X598 X600 X601 X602 X603 X604 X605 X606 X607 X608 X609 X610 X611
-C023,C,First-class cabin alley · starboard,R,59.75,129,7.03,8.33,-2.7432,plan envelope,X339 X341 X550 X551 X552 X553 X554 X555 X556 X557 X558 X559 X560 X561 X562 X563 X564 X565 X566 X636 X637 X638 X639 X640 X641 X642 X643 X644 X645 X646 X647 X648 X649 X650 X651 X652 X653 X654 X655 X656
+C022,C,First-class cabin alley · port,R,59.75,129,-8.33,-7.03,-2.7432,plan envelope,X338 X340 X398 X399 X400 X401 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X507 X508 X509 X589 X590 X591 X592 X593 X594 X595 X596 X598 X600 X601 X602 X603 X604 X605 X606 X607 X608 X609 X610 X611
+C023,C,First-class cabin alley · starboard,R,59.75,129,7.03,8.33,-2.7432,plan envelope,X339 X341 X550 X551 X552 X553 X554 X555 X556 X557 X558 X559 X560 X561 X562 X563 X564 X565 X566 X636 X637 X638 X639 X640 X641 X642 X643 X645 X646 X647 X648 X649 X650 X651 X652 X653 X654 X655 X656
 C085,C,First-class cross passage,R,84.82,85.82,-7.03,7.03,-2.7432,plan envelope,X595 X621 X622 X642
-C031,C,First-class cross passage,R,91.21,92.21,-7.03,7.03,-2.7432,plan envelope,X598 X599 X623 X624 X625 X626 X645
+C031,C,First-class cross passage,R,91.21,92.21,-7.03,7.03,-2.7432,plan envelope,X597 X598 X599 X623 X624 X625 X626 X644 X645
 C032,C,First-class cross passage,R,97.36,98.36,-7.03,7.03,-2.7432,plan envelope,X601 X629 X630 X648
 C036,C,No. 3 casing,V,104,115,-3.3,3.3,-2.7432,plan envelope,
 C038,C,Service stair landing,R,115,117.36,-2.8,2.8,-2.7432,plan envelope,X089 X090
@@ -820,8 +820,8 @@ C265,C,Port steward station,S,80.6417,84.82,-7.03,-3.05,-2.7432,14b · arrangeme
 C266,C,Port bath service,S,80.15,84.82,-3.05,0,-2.7432,14b · arrangement inferred,X621
 C267,C,C-114,C,85.82,88.515,-7.03,-3.05,-2.7432,14b · arrangement inferred,X596 X620
 C268,C,C-116,C,88.515,91.21,-7.03,-3.05,-2.7432,14b · arrangement inferred,X597
-C269,C,Port private bath 114,S,85.82,87.77,-3.05,0,-2.7432,14b · arrangement inferred,X620
-C270,C,C-118,C,87.77,91.21,-3.05,0,-2.7432,14b · arrangement inferred,X623
+C269,C,Port private bath 114,S,85.82,88.08,-3.05,0,-2.7432,14b · arrangement inferred,X620
+C270,C,C-118,C,88.08,91.21,-3.05,0,-2.7432,14b · arrangement inferred,X623
 C271,C,C-120,C,92.21,95.76,-3.05,0,-2.7432,14b · arrangement inferred,X625 X627
 C272,C,C-122,C,92.21,94.9,-7.03,-3.05,-2.7432,14b · arrangement inferred,X599
 C273,C,Port private bath 120,S,95.76,97.36,-3.05,0,-2.7432,14b · arrangement inferred,X627
@@ -855,8 +855,8 @@ C300,C,C-105,C,80.6417,84.82,3.05,7.03,-2.7432,14b · arrangement inferred,X641
 C301,C,Starboard ladies lavatory,S,82.12,84.82,0,3.05,-2.7432,14b · arrangement inferred,X622 X1462 X1463 X1464 X1465
 C302,C,C-107,C,85.82,88.515,3.05,7.03,-2.7432,14b · arrangement inferred,X635 X643
 C303,C,C-109,C,88.515,91.21,3.05,7.03,-2.7432,14b · arrangement inferred,X644
-C304,C,Starboard private bath 107,S,85.82,87.77,0,3.05,-2.7432,14b · arrangement inferred,X635
-C305,C,C-111,C,87.77,91.21,0,3.05,-2.7432,14b · arrangement inferred,X624
+C304,C,Starboard private bath 107,S,85.82,88.08,0,3.05,-2.7432,14b · arrangement inferred,X635
+C305,C,C-111,C,88.08,91.21,0,3.05,-2.7432,14b · arrangement inferred,X624
 C306,C,C-113,C,92.21,95.76,0,3.05,-2.7432,14b · arrangement inferred,X626 X628
 C307,C,C-115,C,92.21,95.76,3.05,7.03,-2.7432,14b · arrangement inferred,X646
 C308,C,Starboard private bath 113,S,95.76,97.36,0,3.05,-2.7432,14b · arrangement inferred,X628

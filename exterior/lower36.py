@@ -134,7 +134,10 @@ def build(q,nav,box,batches,deck,face):
             w.area(b-.05,202.83,2.59,3.48)
             if level=='i':
                 w.slab(a,198.40,2.80,3.73)
-                w.slab(198.40,b,2.80,3.60)
+                # Study 127. Carry the two aft bays inboard together.
+                # Preserve 1.54 m for a lower and upper berth and the door.
+                aft_inner=3.50
+                w.slab(198.40,b,2.80,aft_inner)
             else:w.slab(a,b,2.80,3.73)
             w.side(2.80,a,b)
             w.end(a,2.80,3.73)
@@ -142,8 +145,8 @@ def build(q,nav,box,batches,deck,face):
             w.path(start+[(3.08,a+.46)])
             w.row(a,198.32,3.73,limit+.93,2,'After third-class room',start,3.08)
             if level=='i':
-                w.end(198.4,3.60,3.73)
-            w.row(198.40,b,3.60 if level=='i' else 3.73,5.14 if level=='i' else limit,2,'After third-class room',start,3.08)
+                w.end(198.4,aft_inner,3.73)
+            w.row(198.40,b,aft_inner if level=='i' else 3.73,aft_inner+1.54 if level=='i' else limit,2,'After third-class room',start,3.08)
             w.side(3.73,198.32,198.40)
         w=Wing(ctx,'l',hand,2.32)
         # Casing-side alley steps out beyond M, with a transverse connection

@@ -41,9 +41,9 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
             d.rod('buff',(.14,D/2-.01,z+.27),(.9,D/2-.01,z+.27),.01,True,6)
             for x in (.14,.9):
                 d.rod('buff',(x,D/2-.01,z+.18),(x,D/2-.01,z+.27),.01,True,6)
-        if w.k=='i' and name=='After third-class room':
+        if w.k in ('i','h') and name=='After third-class room':
             # Study 124. Scale the study 104 cap and collars to each short frame.
-            t=Parts(w.batches,'Edge124',zone(s),d.origin,(dx,ds))
+            t=Parts(w.batches,'Edge124' if w.k=='i' else 'Edge129',zone(s),d.origin,(dx,ds))
             for z in (.33,1.23):
                 t.box('deck',0,D/2-.024,z+.219,L-.055,.046,.019,True)
                 for i in (-1,1):
@@ -67,6 +67,9 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
         t.origin.x-=ds*.15
         t.origin.y+=dx*.15
         wash(t)
+        if w.k=='h' and name=='After third-class room':
+            from third104 import fit as mount
+            mount(w.nav,w.batches,w.deck,w.k,t.origin.x,s,'WashMount129')
         if second:
             t.box('deck',0,.18,.04,.55,.39,.55,True)
             for side in (-1,1):

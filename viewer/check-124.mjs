@@ -6,8 +6,8 @@ import {DoubleSide,Raycaster,Vector3} from 'three'
 import {nav,clear,walk,travelSpeed,floor,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 await inspectBank('i',[5,6,7,47,48,49],['stern'])
-// Regression floor only. Both tight rooms stay provisional.
-await inspectBank('i',[8,50],['stern'],.015)
+// Study 127. Guard both tight rooms separately from the wider group.
+await inspectBank('i',[8,50],['stern'],.11)
 
 const bytes=readFileSync('dist/form/stern.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
@@ -27,6 +27,11 @@ try{
    const {x,s,level:k}=door,hand=Math.sign(x)
    const [,X,,W,L]=nav.fittings63.find(([K,u,S])=>K===k&&hand*u>0&&Math.abs(S-s)<.001)
    assert(Math.abs(W-.59)<.001&&Math.abs(L-(s<198?1.93:1.88))<.001)
+   if(s>198.4){
+     assert(Math.abs(Math.abs(x)-3.50)<.001&&Math.abs(Math.abs(X)-4.68)<.001)
+     // The 825 mm leaf must still clear the berth at full travel.
+     assert(Math.abs(X-x)-W/2-door.w>.055)
+   }
    const hit=(name,u,t,h,dir,expected,tol=.012)=>{
      const ray=new Raycaster(new Vector3(u,h,t),new Vector3(0,dir,0),0,.35)
      const d=ray.intersectObject(parts.get('stern.'+name),false)[0]?.distance
@@ -73,5 +78,15 @@ try{
      swing(false)
    }
  }
+ // Study 127. Recheck the narrowed alley with every room shut, including
+ // beside the return wall. Use the same lane as the room approaches.
+ for(const sign of [-1,1])for(const speed of [1,3,6]){
+   const p={level:'i',x:sign*3.08,y:-198.2}
+   for(const goal of [202.22,198.2]){
+     const dy=-goal-p.y,time=Math.abs(dy)/travelSpeed(speed),steps=Math.ceil(30*time)
+     for(let i=0;i<steps;i++)walk(p,1,0,dy<0?Math.PI:0,time/steps,speed)
+     assert(p.level==='i'&&Math.hypot(p.x-sign*3.08,p.y+goal)<.001&&clear(p.x,p.y,'i'))
+   }
+ }
 }finally{useDoorCollision(null)}
-console.log('Eight after G cabins, sixteen tiers, pillow ends and twenty-four berth returns passed')
+console.log('Eight after G cabins, sixteen tiers, pillow ends and twenty-four berth returns and six closed alley returns passed')

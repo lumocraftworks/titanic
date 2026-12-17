@@ -818,8 +818,8 @@ C263,C,C-110,sampled,C,-6.871,75.843
 C264,C,C-112,sampled,C,-6.871,77.083
 C265,C,Port steward station,sampled,C,-6.871,84.2
 C266,C,Port bath service,sampled,C,-1.65,84.45
-C267,C,C-114,sampled,C,-6.871,86.44
-C268,C,C-116,sampled,C,-6.871,90.59
+C267,C,C-114,sampled,C,-6.871,87.74
+C268,C,C-116,sampled,C,-5.45,90.84
 C269,C,Port private bath 114,sampled,C,-2.891,86.71
 C270,C,C-118,sampled,C,-1.62,90.84
 C271,C,C-120,sampled,C,-1.62,92.369
@@ -854,7 +854,7 @@ C299,C,C-103,sampled,C,6.66,77.083
 C300,C,C-105,sampled,C,6.66,84.2
 C301,C,Starboard ladies lavatory,sampled,C,1.65,84.45
 C302,C,C-107,sampled,C,3.209,86.71
-C303,C,C-109,sampled,C,6.66,90.59
+C303,C,C-109,sampled,C,5.45,90.84
 C304,C,Starboard private bath 107,sampled,C,2.68,86.71
 C305,C,C-111,sampled,C,1.62,90.84
 C306,C,C-113,sampled,C,1.62,92.369

@@ -131,9 +131,11 @@ def layout(p):
         for i,(a,b) in enumerate([(u+g,v-g),(v+g,w-g)]):
             n=114 if port else 107
             if i==0:
-                row(k,a,b,3.05,7.03,[n,n+2],'o')
-                side(k,a,a+1.95,0,3.05,'private bath '+str(n),('o',a+.89))
-                side(k,a+1.95,b,0,3.05,n+4,('a',1.62))
+                # Study 126. Only the forward pair opens to the long alleys.
+                side(k,a,(a+b)/2,3.05,7.03,n,('o',87.74))
+                side(k,(a+b)/2,b,3.05,7.03,n+2,('a',5.45))
+                side(k,a,88.08,0,3.05,'private bath '+str(n),('o',a+.89))
+                side(k,88.08,b,0,3.05,n+4,('a',1.62))
             else:
                 side(k,a,b-1.6,0,3.05,n+6,('f',1.62))
                 # Study 111. The C-122/124 partition is offset from the bath wall.
@@ -207,8 +209,8 @@ def build(q,nav,floor,wall,box):
     # The inner starboard strip carries another bath label, access unknown.
     nav['bathReserves125']=[]
     for divider in (-.96,1.12):
-        edge('x',divider,85.82,87.77)
-        nav['bathReserves125'].append(['C',85.82,87.77,min(divider,0),max(divider,0),
+        edge('x',divider,85.82,88.08)
+        nav['bathReserves125'].append(['C',85.82,88.08,min(divider,0),max(divider,0),
             'Bath' if divider>0 else 'Unknown'])
     # Study 120. The plan shows a narrow division at the centreline
     # side of each bath. No legible door stroke into either strip.
@@ -243,6 +245,10 @@ def build(q,nav,floor,wall,box):
     nav['roomDoors']=[r for r in nav['roomDoors'] if r not in nav['suiteDoors']]
     # Keep the existing link and leaf order after switching C-122 to a transverse wall.
     scheduled=nav['roomDoors']
+    for first,second in [('C-114','C-116'),('C-107','C-109')]:
+        leaf=next(d for d in scheduled if d[4]==second)
+        scheduled.remove(leaf)
+        scheduled.insert(next(i+1 for i,d in enumerate(scheduled) if d[4]==first),leaf)
     c122=next(d for d in scheduled if d[4]=='C-122')
     scheduled.remove(c122)
     scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]=='C-124'),c122)

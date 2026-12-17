@@ -18,7 +18,7 @@ def accommodation(routes,batches,deck):
         # Keep the turn between each cabin entrance and wardrobe clear.
         # Study 111. C-124 hinges aft, C-122 on its inboard jamb.
         hand=-1 if label in ('C-59','C-63','C-66','C-69','C-70','C-75','C-124') else 1
-        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-18','C-41','C-122') else 1,0))
+        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-18','C-41','C-109','C-122') else 1,0))
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')
         if level=='C':

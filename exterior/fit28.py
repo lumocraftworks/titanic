@@ -126,6 +126,30 @@ def study(nav):
                 fixed('Bed',l+.395 if hand==1 else r-.395,a+1.085,.61,1.97,hand,0)
             if name=='C-36':fixed('Basin',l+.34,b-.465,.48,.73,1,0)
             return
+        # Study 126. Keep the original sizes while clearing the revised entrances.
+        if name in ('C-111','C-118'):
+            fixed('Bed',r-.52,a+1.085,.84,1.97,-1,0)
+            fixed('Sofa',l+.43,a+.99,.66,1.78,1,0)
+            fixed('Basin',r-.34,b-.465,.48,.73,-1,0)
+            fixed('Press',l+.355,b-.495,.51,.79,1,0)
+            fixed('Seat',l+1.43,a+.345,.49,.49,-1,1)
+            return
+        if name in ('C-107','C-114'):
+            hand=1 if l>0 else -1
+            fixed('Bed',hand*4.135,b-.52,1.97,.84,1,1)
+            fixed('Sofa',hand*5.04,a+.43,1.78,.66,-1,1)
+            fixed('Basin',hand*6.69,a+.465,.48,.73,-hand,0)
+            fixed('Press',hand*5.575,b-.355,.79,.51,1,1)
+            fixed('Seat',hand*6.685,a+1.17,.49,.49,-hand,0)
+            return
+        if name in ('C-109','C-116'):
+            hand=1 if l>0 else -1
+            fixed('Bed',hand*3.57,a+1.085,.84,1.97,hand,0)
+            fixed('Sofa',hand*6.60,b-.973,.66,1.78,-hand,0)
+            fixed('Basin',hand*6.69,a+.447,.48,.73,-hand,0)
+            fixed('Press',hand*5.04,a+.355,.79,.51,-1,1)
+            fixed('Seat',hand*4.34,b-.345,.49,.49,hand,0)
+            return
         # Study 125. Retain the longitudinal tubs in the two outer bays.
         if name in ('Port private bath 114','Starboard private bath 107'):
             hand=1 if l==0 else -1
@@ -235,12 +259,6 @@ def study(nav):
                 # Keep the facing strip at the washstand free of the wardrobe.
                 fixed('Press',hand*5.165,a+.355,.79,.51,-1,1)
                 fixed('Seat',hand*6.685,(a+b)/2,.49,.49,-hand,0)
-                return
-            if n in (107,114):
-                # Leave a standing position between the basin and the press.
-                # Keep both sets of lower berths, doors and washstands fixed.
-                fixed('Press',5.575 if n==107 else -4.505,b-.355,.79,.51,1,1)
-                fixed('Seat',6.685 if n==107 else -6.685,a+1.445,.49,.49,-1 if n==107 else 1,0)
                 return
             place('Press',.79,.51,True)
             if n in (123,125,127,144,146,148):

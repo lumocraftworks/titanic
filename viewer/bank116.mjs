@@ -35,7 +35,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   const [,,k,,...values]=rows.find(row=>row.startsWith(id+',')).split(',')
   const [a,b,l,r,s,x,w]=values.map(Number),hand=Math.sign(x)
   assert.equal(k,level)
-  const head=level==='i'?2.19:2.21
+  const head=level==='i'?2.19:level==='h'?2.32:2.21
   const side=s>a&&s<b,dir=side?0:s===a?1:-1
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
     const z=a-.037+(b-a+.074)*j/20
@@ -52,7 +52,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   if(level!=='n')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
     const X=l+(r-l)*(i+.5)/14,S=a+(b-a)*(j+.5)/12
     check(probe(['shell.deck'],X,S,.12,0,0,-1),.12,'floor')
-    check(probe(wall,X,S,2,0,0,1),head-2,'ceiling')
+    check(probe(wall,X,S,2,0,0,1,.4),head-2,'ceiling')
   }
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
@@ -67,7 +67,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       check(probe(['shell.deck'],u,v,-.15,0,0,1),.065,'soffit')
       check(probe(['shell.deck'],u,v,.1,0,0,-1),.1,'floor')
       check(probe(wall,u,v,2.1,0,0,1),head-2.1,'overhead')
-      check(probe(wall,u,v,2.30,0,0,-1),2.26-head,'cap')
+      check(probe(wall,u,v,head+.09,0,0,-1),.05,'cap')
       if(entry&&Math.abs(along-(across?s:x))<=.43)continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){

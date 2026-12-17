@@ -79,7 +79,7 @@ def install(q,nav,batches):
     # Extend the raised floor to the auxiliary pump footprint at K.
     plate(plating,3.64,K+1.55,122.94,bottom-.115,1.96,.115)
     plate(plating,-6.03,K+.17,first,bottom-.115,6.86,.115)
-    from engineering51 import refrigeration,shafts
+    from engineering51 import refrigeration,shafts,LINE_RADIUS
     refrigeration(q,nav,batches)
     for hand in (-1,1):
         X=hand*cfg['wing']
@@ -99,7 +99,7 @@ def install(q,nav,batches):
         end,off,rise=q.screws['wing'][:3]
         X2=X+(hand*off-X)*(M-last)/(end-last)
         nav['plant']['shaftLines'].append([X,last,z,X2,M,rise])
-        e.rod('iron',(X,-last,z),(X2,-M,z),.305,True,20)
+        e.rod('iron',(X,-last,z),(X2,-M,z),LINE_RADIUS,True,32)
         for s in [last+.38,L,144,153,M-.45]:
             x=X+(X2-X)*(s-last)/(M-last)
             shaft(e,x,s,z,.29,.49,'port')

@@ -286,8 +286,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 285,PressLeaf,C-112 wardrobe,-6.491,78.746,-4.335,,,Complete,"Storage only, shelves behind paired panels"
 286,PressLeaf,Port steward station wardrobe,-3.589,82.924,-4.367,,,Complete,"Storage only, shelves behind paired panels"
 287,PressLeaf,Port steward station wardrobe,-3.589,82.537,-4.367,,,Complete,"Storage only, shelves behind paired panels"
-288,PressLeaf,C-114 wardrobe,-4.699,87.976,-4.429,,,Complete,"Storage only, shelves behind paired panels"
-289,PressLeaf,C-114 wardrobe,-4.311,87.976,-4.429,,,Complete,"Storage only, shelves behind paired panels"
+288,PressLeaf,C-114 wardrobe,-5.769,87.976,-4.433,,,Complete,"Storage only, shelves behind paired panels"
+289,PressLeaf,C-114 wardrobe,-5.381,87.976,-4.433,,,Complete,"Storage only, shelves behind paired panels"
 290,PressLeaf,C-116 wardrobe,-4.846,89.054,-4.439,,,Complete,"Storage only, shelves behind paired panels"
 291,PressLeaf,C-116 wardrobe,-5.234,89.054,-4.439,,,Complete,"Storage only, shelves behind paired panels"
 292,PressLeaf,C-118 wardrobe,-2.511,90.521,-4.447,,,Complete,"Storage only, shelves behind paired panels"
@@ -635,8 +635,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 634,RoomLeaf,C-110,-7.030,75.843,-4.469,X592,C022 C263,Complete,Clear centre line and fitted adjoining space
 635,RoomLeaf,C-112,-7.030,77.083,-4.483,X593,C022 C264,Complete,Clear centre line and fitted adjoining space
 636,RoomLeaf,Port steward station,-7.030,84.200,-4.560,X594,C022 C265,Complete,Clear centre line and fitted adjoining space
-637,RoomLeaf,C-114,-7.030,86.440,-4.584,X596,C022 C267,Complete,Clear centre line and fitted adjoining space
-638,RoomLeaf,C-116,-7.030,90.590,-4.625,X597,C022 C268,Complete,Clear centre line and fitted adjoining space
+637,RoomLeaf,C-114,-7.030,87.740,-4.598,X596,C022 C267,Complete,Clear centre line and fitted adjoining space
+638,RoomLeaf,C-116,-5.450,91.210,-4.619,X597,C031 C268,Complete,Clear centre line and fitted adjoining space
 639,RoomLeaf,C-122,-5.180,92.210,-4.622,X599,C031 C272,Complete,Clear centre line and fitted adjoining space
 640,RoomLeaf,C-124,-7.030,95.560,-4.644,X600,C022 C274,Complete,Clear centre line and fitted adjoining space
 641,RoomLeaf,C-126,-7.030,98.980,-4.657,X602,C022 C276,Complete,Clear centre line and fitted adjoining space
@@ -692,8 +692,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 691,RoomLeaf,C-101,7.030,75.843,-4.469,X639,C023 C298,Complete,Clear centre line and fitted adjoining space
 692,RoomLeaf,C-103,7.030,77.083,-4.483,X640,C023 C299,Complete,Clear centre line and fitted adjoining space
 693,RoomLeaf,C-105,7.030,84.200,-4.560,X641,C023 C300,Complete,Clear centre line and fitted adjoining space
-694,RoomLeaf,C-107,7.030,86.440,-4.584,X643,C023 C302,Complete,Clear centre line and fitted adjoining space
-695,RoomLeaf,C-109,7.030,90.590,-4.625,X644,C023 C303,Complete,Clear centre line and fitted adjoining space
+694,RoomLeaf,C-107,7.030,87.740,-4.598,X643,C023 C302,Complete,Clear centre line and fitted adjoining space
+695,RoomLeaf,C-109,5.450,91.210,-4.619,X644,C031 C303,Complete,Clear centre line and fitted adjoining space
 696,RoomLeaf,C-115,7.030,93.130,-4.634,X646,C023 C307,Complete,Clear centre line and fitted adjoining space
 697,RoomLeaf,Starboard linen press,7.030,96.550,-4.648,X647,C023 C309,Complete,Clear centre line and fitted adjoining space
 698,RoomLeaf,Starboard pantry,7.030,98.980,-4.657,X649,C023 C311,Complete,Clear centre line and fitted adjoining space
@@ -765,8 +765,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 764,LowerLeaf,F Deck · After third-class room,-3.730,201.385,-12.238,,,Partial,"Walked in both directions, partition and fittings inferred"
 765,LowerLeaf,G Deck · After third-class room,-3.730,195.260,-14.762,,,Partial,"Walked in both directions, partition and fittings inferred"
 766,LowerLeaf,G Deck · After third-class room,-3.730,197.300,-14.737,,,Partial,"Walked in both directions, partition and fittings inferred"
-767,LowerLeaf,G Deck · After third-class room,-3.600,199.395,-14.710,,,Partial,"Walked in both directions, partition and fittings inferred"
-768,LowerLeaf,G Deck · After third-class room,-3.600,201.385,-14.676,,,Partial,"Walked in both directions, partition and fittings inferred"
+767,LowerLeaf,G Deck · After third-class room,-3.500,199.395,-14.709,,,Partial,"Walked in both directions, partition and fittings inferred"
+768,LowerLeaf,G Deck · After third-class room,-3.500,201.385,-14.676,,,Partial,"Walked in both directions, partition and fittings inferred"
 769,LowerLeaf,F Deck · Second-class room,-5.578,166.467,-12.662,,,Partial,"Walked in both directions, partition and fittings inferred"
 770,LowerLeaf,F Deck · Second-class room,-8.075,166.467,-12.675,,,Partial,"Walked in both directions, partition and fittings inferred"
 771,LowerLeaf,F Deck · Second-class room,-10.572,166.467,-12.693,,,Partial,"Walked in both directions, partition and fittings inferred"
@@ -807,8 +807,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 806,LowerLeaf,F Deck · After third-class room,3.730,201.385,-12.238,,,Partial,"Walked in both directions, partition and fittings inferred"
 807,LowerLeaf,G Deck · After third-class room,3.730,195.260,-14.762,,,Partial,"Walked in both directions, partition and fittings inferred"
 808,LowerLeaf,G Deck · After third-class room,3.730,197.300,-14.737,,,Partial,"Walked in both directions, partition and fittings inferred"
-809,LowerLeaf,G Deck · After third-class room,3.600,199.395,-14.710,,,Partial,"Walked in both directions, partition and fittings inferred"
-810,LowerLeaf,G Deck · After third-class room,3.600,201.385,-14.676,,,Partial,"Walked in both directions, partition and fittings inferred"
+809,LowerLeaf,G Deck · After third-class room,3.500,199.395,-14.709,,,Partial,"Walked in both directions, partition and fittings inferred"
+810,LowerLeaf,G Deck · After third-class room,3.500,201.385,-14.676,,,Partial,"Walked in both directions, partition and fittings inferred"
 811,LowerLeaf,F Deck · Second-class room,6.202,162.103,-12.698,,,Partial,"Walked in both directions, partition and fittings inferred"
 812,LowerLeaf,F Deck · Second-class room,9.948,162.103,-12.722,,,Partial,"Walked in both directions, partition and fittings inferred"
 813,LowerLeaf,F Deck · Second-class room,6.202,163.223,-12.690,,,Partial,"Walked in both directions, partition and fittings inferred"

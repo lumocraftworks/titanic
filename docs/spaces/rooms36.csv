@@ -5,8 +5,8 @@ R36-003,F,h,After third-class room,198.4,200.39,-5.94,-3.73,199.395,-3.73,0.825,
 R36-004,F,h,After third-class room,200.39,202.38,-5.94,-3.73,201.385,-3.73,0.825,0.3988,inferred
 R36-005,G,i,After third-class room,194.24,196.28,-5.99,-3.73,195.26,-3.73,0.825,0.9866,inferred
 R36-006,G,i,After third-class room,196.28,198.32,-5.99,-3.73,197.3,-3.73,0.825,0.3968,inferred
-R36-007,G,i,After third-class room,198.4,200.39,-5.14,-3.6,199.395,-3.6,0.825,0.6627,inferred
-R36-008,G,i,After third-class room,200.39,202.38,-5.14,-3.6,201.385,-3.6,0.825,0.1024,inferred
+R36-007,G,i,After third-class room,198.4,200.39,-5.04,-3.5,199.395,-3.5,0.825,0.7627,inferred
+R36-008,G,i,After third-class room,200.39,202.38,-5.04,-3.5,201.385,-3.5,0.825,0.2024,inferred
 R36-009,F,l,Second-class room,164.11,166.4675,-6.8267,-4.33,166.4675,-5.5783,0.825,6.4381,inferred
 R36-010,F,l,Second-class room,164.11,166.4675,-9.3233,-6.8267,166.4675,-8.075,0.825,3.9414,inferred
 R36-011,F,l,Second-class room,164.11,166.4675,-11.82,-9.3233,166.4675,-10.5717,0.825,1.4447,inferred
@@ -47,8 +47,8 @@ R36-045,F,h,After third-class room,198.4,200.39,3.73,5.94,199.395,3.73,0.825,0.9
 R36-046,F,h,After third-class room,200.39,202.38,3.73,5.94,201.385,3.73,0.825,0.3988,inferred
 R36-047,G,i,After third-class room,194.24,196.28,3.73,5.99,195.26,3.73,0.825,0.9866,inferred
 R36-048,G,i,After third-class room,196.28,198.32,3.73,5.99,197.3,3.73,0.825,0.3968,inferred
-R36-049,G,i,After third-class room,198.4,200.39,3.6,5.14,199.395,3.6,0.825,0.6627,inferred
-R36-050,G,i,After third-class room,200.39,202.38,3.6,5.14,201.385,3.6,0.825,0.1024,inferred
+R36-049,G,i,After third-class room,198.4,200.39,3.5,5.04,199.395,3.5,0.825,0.7627,inferred
+R36-050,G,i,After third-class room,200.39,202.38,3.5,5.04,201.385,3.5,0.825,0.2024,inferred
 R36-051,F,l,Second-class room,160.04,162.1033,4.33,8.075,162.1033,6.2025,0.825,5.4461,inferred
 R36-052,F,l,Second-class room,160.04,162.1033,8.075,11.82,162.1033,9.9475,0.825,1.7011,inferred
 R36-053,F,l,Second-class room,163.2233,165.2867,4.33,8.075,163.2233,6.2025,0.825,5.2645,inferred

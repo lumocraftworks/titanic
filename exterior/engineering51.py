@@ -3,6 +3,8 @@ from math import cos,sin,tau
 from fittings import Parts
 from skin import zone
 
+LINE_RADIUS=26.25*.0254/2  # Wing line shaft, study 128.
+
 def refrigeration(q,nav,batches):
     K=q.plant['limits'][0]
     level=q.levels['ER']
@@ -122,14 +124,20 @@ def shafts(q,nav,batches):
         def point(t):
             f=(t-M)/(s-M)
             return (X+(target-X)*f,-t,H+(rise-H)*f)
-        radius=.305 if wing else .343
+        radius=LINE_RADIUS if wing else .343
         nav['runs51'].append([point(M),point(end),radius])
         d=Parts(batches,'ShaftRun','after',(0,0,q.keel))
-        d.rod('iron',point(M),point(end),radius,True,24)
+        if wing:
+            # End the line study inside the existing last exposed coupling.
+            # Preserve the provisional buried core through to the sleeve.
+            joint=180+.775
+            d.rod('iron',point(M),point(joint),radius,True,32)
+            d.rod('iron',point(joint),point(end),.305,True,24)
+        else:d.rod('iron',point(M),point(end),radius,True,24)
         for t in [160,166.7,173.9,180,185.4,191.6,197.3,202.7,208.2,214.5]:
             if t>end or wing and t>185.5:continue
             u,y,z=point(t)
-            d.rod('port',point(t-.21),point(t+.21),radius+.121,True,24)
+            d.rod('port',point(t-.21),point(t+.21),.426 if wing else radius+.121,True,24)
             if t<201:
                 d.box('port',u,y,base,.88,.54,z-base-.26,True)
                 for j in [-1,1]:
@@ -151,4 +159,18 @@ def shafts(q,nav,batches):
                     cap.rod('buff',(j*.438,0,.26),(j*.487,0,.26),.05,True,6)
                 for lo,hi,r,n in [(.473,.496,.09,16),(.54,.584,.061,6),(.584,.633,.032,12)]:
                     cap.rod('buff',(0,0,lo),(0,0,hi),r,True,n)
-            d.rod('port',point(t+.71),point(t+.84),radius+.095,True,24)
+            if wing and t<=180:
+                # Leave the joint seam visible around a reduced central boss.
+                d.rod('iron',point(t+.744),point(t+.806),.369,True,32)
+                for lo,hi in [(.71,.771),(.779,.84)]:
+                    d.rod('port',point(t+lo),point(t+hi),.445,True,32)
+                for j in range(12):
+                    a0=tau*j/12
+                    def stud(offset):
+                        xx,yy,zz=point(t+offset)
+                        return (xx+.402*cos(a0),yy,zz+.402*sin(a0))
+                    for lo,hi in [(.682,.712),(.838,.868)]:
+                        d.rod('buff',stud(lo),stud(hi),.025,True,6)
+            else:
+                r=.305 if wing else radius
+                d.rod('port',point(t+.71),point(t+.84),r+.095,True,24)
