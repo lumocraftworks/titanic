@@ -105,7 +105,7 @@ class Wing:
         return name
     def path(self,path):
         self.nav['lowerPaths'].append([[self.x(x),s,self.k] for x,s in path])
-    def row(self,a,b,l,r,count,name,start,lane,existing=False):
+    def row(self,a,b,l,r,count,name,start,lane,existing=False,door_station=None):
         """Direct openings along a common passage wall."""
         # Study 178. At the final bays below the counter, end the lining
         # against the inner face of the transverse partition. Keep a 5 mm
@@ -134,7 +134,9 @@ class Wing:
         for i in range(count):
             u=a+(b-a)*i/count
             v=a+(b-a)*(i+1)/count
-            s=(u+v)/2
+            s=(u+v)/2 if door_station is None else door_station
+            if door_station is not None:
+                assert count==1 and u+.43<s<v-.43
             self.end(v,l,r)
             end=min(l+1.15,(l+r)/2)
             if name in berths63.NAMES and r-l<2.7:end=min(end,r-1.0)
@@ -520,7 +522,10 @@ def stores(ctx):
         label='Engineering officers' if hand<0 else 'Assistant engineers'
         for j in range(5):
             u=a+step*j
-            side.row(u+.04,u+step-.04,11.71,13.44,1,label,[(11.09,a+.69)],11.09)
+            # Study 255. Return the foremost lining toward K without
+            # moving the five doors, original berth stations or alley.
+            side.row(120.15 if j==0 else u+.04,u+step-.04,11.71,13.44,1,
+                     label,[(11.09,a+.69)],11.09,door_station=u+step/2)
             from engineers143 import fit
             fit(side,u+.04,u+step-.04)
             if j:side.side(11.71,u-.04,u+.04)

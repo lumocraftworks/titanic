@@ -97,3 +97,6 @@ const side=faceAt(-1,140.35,-14.267)
 assert(side.includes('shell.SideMark.iron')&&!side.includes('shell.Lights.glass'))
 assert(!faceAt(1,140.35,-14.267).includes('shell.SideMark.iron'))
 console.log('Both load rings, bar edges, seasonal scale orientation and the port-only filled symbol passed')
+
+// Reuse the same registered ship layers when study 255 tests adjacent walls.
+export {projected}

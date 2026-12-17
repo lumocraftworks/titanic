@@ -23,7 +23,12 @@ assert.equal(leaves.length,3)
 assert(leaves[1].secondary)
 for(const [i,column] of [[0,476],[1,418],[2,379]])assert(Math.abs(leaves[i].s-station(column))<.035)
 const [press,crew,cooks]=nav.lowerRooms.slice(254,257)
-assert(Math.abs(crew[1]-station(491))<.035&&Math.abs(cooks[1]-station(392))<.035)
+// Study 255 fits the common wall within the print's two-pixel tolerance.
+assert(Math.abs(crew[1]-station(491))<station(489)-station(491))
+assert.equal(crew[1],62.695)
+assert.equal(press[2],crew[1])
+assert.equal(nav.lowerRooms[311][2],crew[1])
+assert(Math.abs(cooks[1]-station(392))<.035)
 const gate=JSON.parse(readFileSync('docs/spaces/manifest.json')).links[1075]
 assert.equal(gate.id,'X1076')
 assert.deepEqual(gate.points[0],['F',63.90,-7,'f'])

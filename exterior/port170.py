@@ -5,6 +5,9 @@ from doors29 import leaves
 from skin import zone
 from fittings import Parts
 
+# Study 255. Within two pixels of column 491 in the Titanic comparison.
+DIVISION=62.695
+
 def fit(w):
     assert w.k=='f' and w.hand==-1
     w.slab(56.18,73.21,7,13.10)
@@ -13,12 +16,12 @@ def fit(w):
     # The port electric baths on the Olympic plan have changed function.
     # Retain a short transverse access between the two facing banks.
     w.side(7,56.18,58.55)
-    w.side(7,59.76,62.80)
-    w.side(9.94,59.76,62.80)
-    branch(w,59.76,62.80,7,9.94,8.30,'Clothes pressing room',1)
-    w.end(62.80,7,13.10)
+    w.side(7,59.76,DIVISION)
+    w.side(9.94,59.76,DIVISION)
+    branch(w,59.76,DIVISION,7,9.94,8.30,'Clothes pressing room',1)
+    w.end(DIVISION,7,13.10)
     for a,b,name,stations in [
-        (62.80,70.02,'Third-class stewards’ quarters',[63.90,68.13]),
+        (DIVISION,70.02,'Third-class stewards’ quarters',[63.90,68.13]),
         (70.02,73.21,'Cooks’ quarters',[70.98])]:
         w.end(b,7,13.10)
         last=a
@@ -84,7 +87,7 @@ def attendants(ctx):
     # Append to the schedule to retain published room and assembly IDs.
     from lower36 import Wing
     w=Wing(ctx,'f',-1,2.29)
-    branch(w,59.76,62.80,9.94,13.10,10.62,'Turkish bath attendants',1)
+    branch(w,59.76,DIVISION,9.94,13.10,10.62,'Turkish bath attendants',1)
     for l,r,x,label in [(7,9.01,8.08,'Female Turkish bath attendants'),
                         (9.01,11.10,10.08,'Baggage master and racquets instructor'),
                         (11.10,13.10,11.91,'Second steward')]:

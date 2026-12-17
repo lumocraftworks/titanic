@@ -225,7 +225,7 @@ R36-223,G,i,Engineer store,120.36,125.79,-13.7,-11.26,125.79,-12.86,0.825,0.2,in
 R36-224,G,i,Oil and paint stores,125.79,140.7,-13.7,-11.26,126.59,-11.26,0.825,0.1766,inferred
 R36-225,G,i,Dry stores,145.8,151.1,-13.32,-11.71,148.45,-11.71,0.825,0.4515,inferred
 R36-226,G,i,Flour store,151.18,158.422,-13.32,-11.71,154.801,-11.71,0.825,0.2247,inferred
-R36-227,F,l,Engineering officers,120.4,123.468,-13.44,-11.71,121.934,-11.71,0.825,0.46,inferred
+R36-227,F,l,Engineering officers,120.15,123.468,-13.44,-11.71,121.934,-11.71,0.825,0.46,inferred
 R36-228,F,l,Engineering officers,123.548,126.616,-13.44,-11.71,125.082,-11.71,0.825,0.46,inferred
 R36-229,F,l,Engineering officers,126.696,129.764,-13.44,-11.71,128.23,-11.71,0.825,0.4598,inferred
 R36-230,F,l,Engineering officers,129.844,132.912,-13.44,-11.71,131.378,-11.71,0.825,0.4588,inferred
@@ -238,7 +238,7 @@ R36-236,G,i,Engineer store,120.36,125.79,11.71,13.44,125.79,12.86,0.825,0.46,inf
 R36-237,G,i,Workshop,125.79,140.7,11.71,13.44,126.59,11.71,0.825,0.4366,inferred
 R36-238,G,i,Electrical store,145.8,149.52,11.71,13.32,147.66,11.71,0.825,0.4853,inferred
 R36-239,G,i,Stewards’ store,149.6,158.422,11.71,13.32,154.011,11.71,0.825,0.2247,inferred
-R36-240,F,l,Assistant engineers,120.4,123.826,11.71,13.44,122.113,11.71,0.825,0.46,inferred
+R36-240,F,l,Assistant engineers,120.15,123.826,11.71,13.44,122.113,11.71,0.825,0.46,inferred
 R36-241,F,l,Assistant engineers,123.906,127.332,11.71,13.44,125.619,11.71,0.825,0.46,inferred
 R36-242,F,l,Assistant engineers,127.412,130.838,11.71,13.44,129.125,11.71,0.825,0.4596,inferred
 R36-243,F,l,Assistant engineers,130.918,134.344,11.71,13.44,132.631,11.71,0.825,0.4581,inferred
@@ -253,8 +253,8 @@ R36-251,G,g,Third-class room by court,18.6133,20.3367,-10.41,-4.53,19.475,-4.53,
 R36-252,G,g,Third-class room by court,20.3367,22.06,-10.41,-4.53,21.1983,-4.53,0.825,0.9256,inferred
 R36-253,F,f,Linen and mending,38.82,47.35,-12.82,-6,43.085,-6.0,0.825,0.3119,inferred
 R36-254,F,f,Linen and mending,47.35,55.88,-12.82,-6,51.615,-6.0,0.825,0.6923,inferred
-R36-255,F,f,Clothes pressing room,59.76,62.8,-9.94,-7,59.76,-8.3,0.825,3.8698,inferred
-R36-256,F,f,Third-class stewards’ quarters,62.8,70.02,-13.1,-7,63.9,-7.0,0.825,0.7329,inferred
+R36-255,F,f,Clothes pressing room,59.76,62.695,-9.94,-7,59.76,-8.3,0.825,3.8698,inferred
+R36-256,F,f,Third-class stewards’ quarters,62.695,70.02,-13.1,-7,63.9,-7.0,0.825,0.7322,inferred
 R36-257,F,f,Cooks’ quarters,70.02,73.21,-13.1,-7,70.98,-7.0,0.825,0.7737,inferred
 R36-258,F,f,Third-class permanent room,22.1764,24.3596,-8.61,-5.75,24.3596,-7.18,0.825,3.3114,inferred
 R36-259,F,f,Third-class permanent room,22.1764,24.3596,-11.47,-8.61,24.3596,-10.04,0.825,0.4514,inferred
@@ -310,7 +310,7 @@ R36-308,E,E,Third casing service,103,105.8,-4.4846,-2.1,104.6,-4.4846,0.885,9.41
 R36-309,E,E,Forward engine access,122.52,125.06,-4.4846,-2.2,123.8,-4.4846,0.885,9.4154,inferred
 R36-310,E,E,After linen room,168.1,171.45,-4.86,-1.55,170.0,-4.86,0.885,8.3483,inferred
 R36-311,E,E,Port stern accommodation,199.1,202.16,-7.66,-6.7,201.56,-6.7,0.825,0.251,inferred
-R36-312,F,f,Turkish bath attendants,59.76,62.8,-13.1,-9.94,59.76,-10.62,0.825,0.7098,inferred
+R36-312,F,f,Turkish bath attendants,59.76,62.695,-13.1,-9.94,59.76,-10.62,0.825,0.7098,inferred
 R36-313,F,f,Female Turkish bath attendants,56.18,58.55,-9.01,-7,58.55,-8.08,0.825,4.7413,inferred
 R36-314,F,f,Baggage master and racquets instructor,56.18,58.55,-11.1,-9.01,58.55,-10.08,0.825,2.6513,inferred
 R36-315,F,f,Second steward,56.18,58.55,-13.1,-11.1,58.55,-11.91,0.825,0.6513,inferred
