@@ -325,3 +325,7 @@ Read the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.
 ## Studies 150–153
 
 The [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [berth key](https://www.encyclopedia-titanica.org/deck-plan-key.html) constrain [forward cabin trials](sprint150.md). Use the [inquiry compartment lengths](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) for the [mess correction](sprint151.md). The [1911 machinery article](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) gives the [auxiliary circulating pump](sprint152.md) dimensions. Compare the [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) and [refrigerating installation](https://www.encyclopedia-titanica.org/refrigerating-installation.html) for the [cold store entrances](sprint153.md).
+
+## Studies 154–157
+
+Use the [E plan](https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf) and [inquiry](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) for [crew compartment geometry](sprint154.md) and [waiter accommodation](sprint155.md). Compare the [1911 evaporator description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) with the [1907 Quiggin installation](https://shipphotos.net/militaryPhotos/engineering/mauretania/lusitania.pdf#page=38) for [feed regulation](sprint156.md). The [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) supplies the comparative [store door centres](sprint157.md).

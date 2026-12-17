@@ -615,6 +615,11 @@ def representative_door(gate,room,port=False,stores=False):
     deck='G' if stores else 'E'
     assert level==('i' if stores else 'E') and entry['kind']=='door'
     assert entry['points'][0][0]==deck and entry['points'][0][2]==x
+    if stores:
+        # Study 157. Register each actual leaf even when offset within its room.
+        leaf,=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and d['label']==label
+               and d['level']==level and a<d['s']<b and abs(d['x']-x)<.001]
+        centre=round(leaf['s'],4)
     assert {r['id'] for r in locate(deck,centre,x)}==set(entry['spaces'])
     assert any(d['family']=='LowerLeaf' and d['label']==label and d['level']==level and
                abs(d['s']-centre)<.001 and abs(d['x']-x)<.001 for d in nav['leaves'])
@@ -633,6 +638,7 @@ for gate149,service149 in [(840,109),(842,111),(846,114),(847,116)]:
 # comparison plate. Keep the mixed ice, fish and poultry markers unresolved.
 representative_door(892,233,stores=True)
 links[891].update(name='Vegetables · poultry access unresolved')
+representative_door(895,221,port=True,stores=True)
 representative_door(897,222,port=True,stores=True)
 representative_door(898,235,stores=True)
 for old,current in [(1090,1530),(1093,1529),(1111,1531)]:

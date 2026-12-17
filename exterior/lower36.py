@@ -29,11 +29,13 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and l>=5.70
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        passenger=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 122.5<a<151 and l>=9.79))
-        if (court or permanent or forward or passenger or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (passenger and mat=='deck')):
-            # The E banks below are split at the exact profile and sheer
+        bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
+        cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
+        graded=bank_e or cold
+        if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
+            # The E and cold store banks below are split at the exact profile and sheer
             # breaks, so extra longitudinal cuts add only internal faces.
-            if not passenger and b-a>1.45:
+            if not graded and b-a>1.45:
                 self.piece(a,(a+b)/2,l,r,z,h,mat)
                 self.piece((a+b)/2,b,l,r,z,h,mat)
                 return
@@ -43,7 +45,7 @@ class Wing:
                 return
         # E's port and starboard passage grades follow the same frame breaks.
         cuts=[a]+([s for s,_ in self.q.passage['profile'] if a<s<b] if self.k=='E' else [])+[b]
-        if passenger:cuts=sorted(set(cuts+[s for s,_ in self.q.sheer if a<s<b]))
+        if graded:cuts=sorted(set(cuts+[s for s,_ in self.q.sheer if a<s<b]))
         if self.k=='f':cuts=sorted(cuts+[s for s in self.q.forwardGrade if a<s<b])
         for u,v in zip(cuts,cuts[1:]):
             if self.z(u)==self.z(v):
@@ -275,6 +277,9 @@ def working(ctx):
             lane=6.85 if l<8 else 8.31
             start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
         w.row(a,b,l,r,count,name,[(lane,start)],lane,True)
+        if name=='First saloon waiters':
+            from waiters155 import fit
+            fit(w,a,b,l,r,count)
         if name=='Engine staff mess':
             from mess147 import fit
             fit(w,a,b,l,r)
@@ -432,10 +437,26 @@ def stores(ctx):
                  (165,167.96,'Eggs'),(168.04,171.62,'Milk and butter'),(171.70,175.76,'Fruit')]
                 if hand<0 else [(159.89,164.92,'Vegetables'),(165,170.04,'Fish and poultry'),
                                 (170.12,175.76,'Bacon and cheese')])
+        # Study 157. The drawn door strokes are independent of bay centres.
+        # Avoid assigning the rear fish, poultry or ice divisions an extra door.
+        openings={'Fruit':173.32,'Bacon and cheese':173.90,
+                  'Vegetables':162.92,'Milk and butter':169.98}
         for a,b,label in groups:
-            # A return wall divides the deep starboard cold stores.
             r=(8.39 if a<164.92 else 11.49) if hand<0 else 2.1
-            w.row(a,b,inner,r,1,label,[(lane,159.1)],lane)
+            if label in openings:
+                t=openings[label]
+                w.slab(a,b,inner,r)
+                w.side(r,a,b)
+                for edge in (a,b):w.end(edge,inner,r)
+                w.side(inner,a,t-.43)
+                w.side(inner,t+.43,b)
+                room=w.room(a,b,inner,r,label,[(lane,159.1),(lane,t),(inner+1.15,t)])
+                w.opening(t,inner,True,1,room)
+                # Provisional alley-side casing, outside the swinging leaf.
+                for edge in (t-.47,t+.47):
+                    w.piece(edge-.035,edge+.035,inner-.064,inner-.037,0,2.02,'deck')
+                w.piece(t-.515,t+.515,inner-.072,inner-.037,2.02,.075,'deck')
+            else:w.row(a,b,inner,r,1,label,[(lane,159.1)],lane)
             if b<175.76:w.side(inner,b,b+.08)
         w.path([(lane,159.1),(lane,175.2)])
         from stores39 import engineers,turbine

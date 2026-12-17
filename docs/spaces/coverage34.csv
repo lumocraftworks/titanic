@@ -529,16 +529,16 @@ G044,G,Turbine opening,void,,,
 G045,G,Stewards’ and electrical stores,sampled,i,11.09,158.265
 G046,G,Ice machinery and ice,sampled,i,-9.04,159.19
 G047,G,Stores alley 158.4,sampled,i,-3.95,159.1
-G048,G,Vegetables and poultry,sampled,i,-2.851,162.405
+G048,G,Vegetables and poultry,sampled,i,-2.872,159.29
 G049,G,Ice and eggs,sampled,i,-5.022,163.415
 G050,G,Stores alley 163,sampled,i,-3.95,163.199
 G051,G,Fish and poultry,sampled,i,-1.94,167.52
-G052,G,Butter and milk,sampled,i,-4.968,169.83
-G053,G,Stores alley 168,sampled,i,-3.95,168.158
+G052,G,Butter and milk,sampled,i,-5.049,169.98
+G053,G,Stores alley 168,sampled,i,-3.95,168.171
 G054,G,"Meat, fish and bacon",sampled,i,0.94,168.188
-G055,G,Fruit,sampled,i,-4.968,173.73
-G056,G,Stores alley 172,sampled,i,-3.95,172.164
-G057,G,Bacon and cheese,sampled,i,-2.905,172.94
+G055,G,Fruit,sampled,i,-5.049,173.32
+G056,G,Stores alley 172,sampled,i,-3.95,172.16
+G057,G,Bacon and cheese,sampled,i,-2.905,173.9
 G058,G,Longitudinal alley · port,sampled,n,-3.145,181.42
 G059,G,Longitudinal alley · starboard,sampled,n,3.145,181.42
 G060,G,Forward third-class rooms · port,sampled,n,-4.493,180.74

@@ -1209,13 +1209,13 @@ X888,door,Third-class stern rooms · port,inferred,,F071 F069,1,F,202.7704,-4.25
 X889,door,Third-class stern rooms · starboard,inferred,,F072 F070,1,F,202.7704,4.25,
 X890,door,Baggage service,model · G plate · opening inferred,0.885,G009 G013,1,G,11.58,3.91,g
 X891,door,Ice machinery and ice,inferred,,G046 G047,1,G,160.711,-4.81,
-X892,door,Vegetables · poultry access unresolved,model · representative store entrance inferred,0.86,G048 G047,1,G,162.405,-3.09,i
+X892,door,Vegetables · poultry access unresolved,model · representative store entrance inferred,0.86,G048 G047,1,G,162.92,-3.09,i
 X893,door,Ice and eggs,inferred,,G049 G050,1,G,165.5,-4.81,
 X894,door,Fish and poultry,inferred,,G051 G050,1,G,165.5,-3.09,
-X895,door,Butter and milk,inferred,,G052 G053,1,G,170.0,-4.81,
+X895,door,Butter and milk,model · representative store entrance inferred,0.86,G052 G053,1,G,169.98,-4.81,i
 X896,door,"Meat, fish and bacon",inferred,,G054 G053,1,G,170.0,-3.09,
-X897,door,Fruit,model · representative store entrance inferred,0.86,G055 G056,1,G,173.73,-4.81,i
-X898,door,Bacon and cheese,model · representative store entrance inferred,0.86,G057 G056,1,G,172.94,-3.09,i
+X897,door,Fruit,model · representative store entrance inferred,0.86,G055 G056,1,G,173.32,-4.81,i
+X898,door,Bacon and cheese,model · representative store entrance inferred,0.86,G057 G056,1,G,173.9,-3.09,i
 X899,door,Forward third-class rooms · port,inferred,,G060 G058,1,G,185.854,-4.25,
 X900,door,Forward third-class rooms · starboard,inferred,,G061 G059,1,G,185.854,4.25,
 X901,door,After third-class rooms · port,inferred,,G065 G063,1,G,202.7704,-4.25,

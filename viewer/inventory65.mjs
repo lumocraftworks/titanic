@@ -85,7 +85,7 @@ export async function inventory(atlas){
    add(id,deck,name,'Atlas',grade,flags,box)
  }
  const existing=nav.thirdBerths59.map(([k,x,s,w,d])=>[k,x,s,w,d,'bunk'])
- const furniture=[...existing,...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[])]
+ const furniture=[...existing,...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
  for(const room of atlas.fitted){
    const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
    const lower=id.startsWith('R36-')

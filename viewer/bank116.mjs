@@ -29,21 +29,26 @@ export async function inspectBank(level,ids,regions,margin=.2){
   return ray.intersectObjects(names.map(n=>parts.get(n)),false)[0]?.distance
  }
  const rows=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n')
+ const banks=rows.slice(1).map(r=>r.split(',')).filter(r=>r[2]===level)
  let min=Infinity,missing=0
  for(const i of ids){
   const id='R36-'+String(i).padStart(3,'0')
   const [,,k,,...values]=rows.find(row=>row.startsWith(id+',')).split(',')
   const [a,b,l,r,s,x,w]=values.map(Number),hand=Math.sign(x)
   assert.equal(k,level)
+  const cold=(i>=218&&i<=222)||(i>=233&&i<=235)
   const engineer=(i>=227&&i<=231)||(i>=240&&i<=244)
   const head=engineer?2.15:level==='E'?2.39:level==='f'&&i<=188?2.21:['i','f'].includes(level)?2.19:['h','l'].includes(level)?2.32:2.21
   const side=s>a&&s<b,dir=side?0:s===a?1:-1
   for(const h of [-.085,.01,.5,1,1.5,head-.01,head+.04])for(let j=0;j<=20;j++){
     const z=a-.037+(b-a+.074)*j/20
-    const edge=Math.max(-l,r)+.051
-    const d=probe(loft,0,z,h+floor(edge,-z,k)-floor(0,-z,k),hand,0,0,15)
-    if(!d)missing++
-    else min=Math.min(min,d-edge)
+    // Where the room crosses the centreline, check each side independently.
+    for(const direction of cold&&l<0&&r>0?[-1,1]:[hand]){
+      const edge=(direction<0?-l:r)+.051
+      const d=probe(loft,0,z,h+floor(direction*edge,-z,k)-floor(0,-z,k),direction,0,0,15)
+      if(!d)missing++
+      else min=Math.min(min,d-edge)
+    }
   }
   function check(value,target,label){
     assert(Math.abs(value-target)<(label==='partition' ? .001 : .012),[id,label,value,target])
@@ -58,8 +63,11 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Between two banks 80 mm apart start in the 6 mm nominal gap.
   for(const across of [false,true])for(const sign of [-1,1]){
     const line=across?(sign<0?l:r):(sign<0?a:b)
-    const double=!across&&(engineer||[24.92,26,26.08,128.96,129.04,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
-    const entry=across===side&&sign===(side?-hand:-dir)
+    const pair=((level==='E'&&hand<0)||cold)&&!across&&banks.some(row=>
+      Math.abs(+row[sign<0?5:4]-line-sign*.08)<.0001&&+row[6]<r&&+row[7]>l)
+    const double=!across&&(engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[24.92,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    // The starboard wall of the G stores alley is still port of centre.
+    const entry=across===side&&sign===(side?(cold?(x===l?-1:1):-hand):-dir)
     // On E, measure transverse partitions beyond the 87 mm alley post.
     const inset=level==='E'&&!across?.095:.055
     for(let j=0;j<=32;j++){
@@ -80,7 +88,8 @@ export async function inspectBank(level,ids,regions,margin=.2){
         for(const offset of [-.08,double ? .04 : .08]){
           const d=-Math.sign(offset)
           // Starboard forward partition shares an existing 80 mm wall.
-          const half=level==='E'&&entry ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
+          // The outer ice room face coincides with the 60 mm provisions stair cheek.
+          const half=i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
                      !across&&sign<0&&((i===177&&X<7)||(i===172&&X<7.34)) ? .040 : .037
           check(probe(wall,X+dx*offset,S+ds*offset,h,d*dx,d*ds,0),Math.abs(offset)-half,'partition')

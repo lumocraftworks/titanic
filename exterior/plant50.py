@@ -81,7 +81,8 @@ def build(q,nav,batches):
                     d.rod('buff',(m*.164,.741,h+k*.22),(m*.164,.786,h+k*.22),.026,True,6)
         d.rod('iron',(0,0,2.79),(0,0,3.32),.118,True,16)
         d.rod('buff',(0,0,2.9),(0,0,2.988),.169,True,16)
-        d.pipe('buff',[(0,-.51,.48),(0,-.79,.48),(0,-.79,1.86)],.052,True)
+        from regulator156 import regulator
+        regulator(d)
         if i==0:cover(d,-.55,0,1.29,.38,-1)
     # Study 118. Keep the full cylinder envelopes inside the frame toes.
     # The two feed drives are in tandem on one narrow soleplate.

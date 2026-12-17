@@ -31,9 +31,9 @@ const walkTo=(start,end,s,speed)=>{
 }
 try{
   for(const [id,room,old,x,station] of [
-    [892,233,160.711,-3.09,162.405],
-    [897,222,174.8122,-4.81,173.73],
-    [898,235,174.8122,-3.09,172.94]
+    [892,233,160.711,-3.09,162.92],
+    [897,222,174.8122,-4.81,173.32],
+    [898,235,174.8122,-3.09,173.90]
   ]){
     const link=atlas.links[id-1],hand=x> -3.95?1:-1
     assert.deepEqual(link.points,[['G',station,x,'i']])
@@ -41,7 +41,7 @@ try{
     assert(openings.includes('X'+id+',Moving assembly,G,'))
     assert(markers.includes(['X'+id,1,'G',station,x,'yes','i',''].join(',')))
     const [k,a,b,l,r,label]=nav.lowerRooms[room-1]
-    assert(k==='i'&&Math.abs((a+b)/2-station)<.001&&Math.abs((hand===1?l:r)-x)<.001)
+    assert(k==='i'&&station>a+.43&&station<b-.43&&Math.abs((hand===1?l:r)-x)<.001)
     const matches=sys.leaves.filter(d=>d.level===k&&d.family==='LowerLeaf'&&d.label===label&&Math.hypot(d.x-x,d.s-station)<.001)
     assert.equal(matches.length,1)
     const [leaf]=matches
