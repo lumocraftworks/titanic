@@ -48,10 +48,24 @@ def furnish(q,batches,deck,routes):
                 w=hypot(b-a,r-l)
                 n=max(1,round(w/.86))
                 window(hand*(l+r)/2,(a+b)/2,l-r,-hand*(b-a),w,n)
-        for x,stations,w in [(8.54,[89.6,103.58],.8)]+(
-            [(6.69,[60.7,64.36,66.2,68.94],.8),(4.94,[71.7,74.42,77.15,79.9,82.65,85.4],.8)]
-            if hand>0 else [(8.54,[77.1,80.1],1.17),(4.89,[111.5,113.6],1.19),(7.09,[121.2,123.35,125.45,127.5],1.19)]):
-            for s in stations:window(hand*x,s,0,-hand,w,2)
+        # Use the same local elevation as the outboard sash. Reverse
+        # the normal into the room. Interior woodwork remains streamed.
+        from joinery import frame
+        from glazing219 import lights
+        for outer in [8.65]+([6.8,5.05] if hand>0 else [5,7.2]):
+            at=hand*(outer-.052)
+            stations,w,sill,height,arch=lights(abs(at) if outer==8.65 else round(at,3))
+            for s in stations:
+                if outer==5 and s>117 or outer==7.2 and s<117:continue
+                if abs(s-q.stewards[3])<1.3 and outer in (5,7.2):continue
+                d=Parts(batches,'Salon.Sash',zone(s),
+                        (hand*(outer-.11),s,deck(outer,s,'A')+sill),(0,-hand))
+                frame(d,w,height,arch,3 if arch else 2,interior=True)
+        if hand<0:
+            stations,w,sill,height,arch=lights(-8.598)
+            for s in stations:
+                d=Parts(batches,'Salon.Sash',zone(s),(-8.54,s,deck(8.65,s,'A')+sill),(0,1))
+                frame(d,w,height,arch,4,interior=True)
     def panels(x,s,dx,ds,w,H=high,light=False):
         d=part('Panelling',x,s,dx,ds)
         m='chalk' if light else 'deck'

@@ -82,9 +82,19 @@ def smoking(q,routes,face,box):
     for side in [-1,1]:
         for (a,l),(b,r) in zip(q.smokeBays,q.smokeBays[1:]):
             if max(l,r)<=q.smokeBase:continue
-            def panel(m,offset,h,H):
-                face('after',m,[(side*(w+offset),s,z+v)
-                     for s,w,v in [(a,l,h),(b,r,h),(b,r,H),(a,l,H)]])
-            panel('chalk',0,0,2.78)
-            # Sashes and frames share the interior coordinates in salon.py.
+            width=hypot(b-a,r-l)
+            def panel(u,v,h,H):
+                face('after','chalk',[(side*(l+(r-l)*t/width),a+(b-a)*t/width,z+e)
+                    for t,e in [(u,h),(v,h),(v,H),(u,H)]])
+            # Follow the picture frames round each bevel. The 1.326 m
+            # daylight falls just inside the jambs. Keep full-height piers.
+            start=0
+            for shift in ([0] if l!=r else [-.9144,.9144]):
+                u=width/2+shift-.663
+                v=u+1.326
+                panel(start,u,0,2.78)
+                panel(u,v,0,.87)
+                panel(u,v,2.265,2.78)
+                start=v
+            panel(start,width,0,2.78)
             routes['obstacles'].append(['A',a,b,*sorted([side*q.smokeBase,side*max(l,r)])])

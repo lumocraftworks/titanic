@@ -50,11 +50,11 @@ def furnishings(q,batches,deck):
     beams=Parts(batches,'CourtCeiling','after',(0,0,0))
     for s in (end+1.495,end+3.315,169.44):
         for i in range(-5,5):
-            for w,h,depth in [(.051,.16,.07),(.127,.021,.151)]:
+            for beam_w,h,depth in [(.051,.16,.07),(.127,.021,.151)]:
                 def pt(j):
                     x=j*1.94
                     return x,-s,deck(x,s,'T')-.13-depth
-                beams.girder('chalk',pt(i),pt(i+1),w,h,True)
+                beams.girder('chalk',pt(i),pt(i+1),beam_w,h,True)
     for side in [-1,1]:
         def part(name,X,s,axis=(-1,0),h=0):
             return Parts(batches,name,'after',(side*X,s,deck(X,s,'A')+h),axis)
@@ -83,9 +83,8 @@ def furnishings(q,batches,deck):
             d.box('deck',edge,0,.013,.076,.154,2.16,True)
             d.pipe('chalk',[(j*(w/2-.29+.29*cos(k*pi/24)),.035,1.877+.29*sin(k*pi/24))
                             for k in range(13)],.041,True,8)
-        for j in [-1,1]:
-            d.box('chalk',j*.37,.018,2.298,.696,.074,.444,True)
-            d.box('glass',j*.37,.063,2.32,.618,.023,.37,True)
+        # Titanic aft A Deck photograph: no separate glazed transom
+        # over this entrance. The high vent is on the adjacent partition.
         d=part('CourtCeiling',6.45,end)
         # Spedden photograph. Shallow overhead fittings in line along
         # the covered walk. The spacing and mirrored placement are estimates.

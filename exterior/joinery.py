@@ -26,14 +26,15 @@ def b_side_frame(d,w,span):
     d.box('deck',0,y,-.019,span,depth,.043)
     d.box('deck',0,y,h-.024,span,depth,.043)
 
-def frame(d,w,h,arch=False,divisions=1,glazed=True,overhang=.06):
+def frame(d,w,h,arch=False,divisions=1,glazed=True,overhang=.06,interior=False):
     # Local y points outboard. The glazing sits behind the proud frame.
     r=w*.5
     shoulder=h-r if arch else h
     border=[(-r,0),(-r,shoulder)]
     if arch:border.extend([(-r*cos(i*pi/12),shoulder+r*sin(i*pi/12)) for i in range(1,12)])
     border.extend([(r,shoulder),(r,0)])
-    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft','Officers','B.Front','StairLight') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))])
+    finish='deck' if interior else 'chalk'
+    if glazed:d.add('pane' if d.name in ('Gymnasium','GymAft','Officers','B.Front','StairLight') else 'glass',[(x,.021,z) for x,z in border],[tuple(range(len(border)))],interior)
     if d.name in ('B.Front','StairLight'):
         # Study 182. Bridge the gap from the outer glass to the lining,
         # allowing a rebate for the rigid sash over a cambered sill.
@@ -43,16 +44,16 @@ def frame(d,w,h,arch=False,divisions=1,glazed=True,overhang=.06):
         d.box('deck',0,-.031,h-.033,w,.116,.050)
         d.box('deck',0,-.11,-.017,w+.036,.064,.031)
     for a,b in zip(border,border[1:]):
-        d.girder('chalk',(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
-    d.box('chalk',0,.055,-.049,w+2*overhang,.151,.066,True)
+        d.girder(finish,(a[0],.046,a[1]),(b[0],.046,b[1]),.074,.048,True)
+    d.box(finish,0,.055,-.049,w+2*overhang,.151,.066,True)
     for i in range(1,divisions):
-        d.box('chalk',w*(i/divisions-.5),.046,0,.032,.04,shoulder,True)
+        d.box(finish,w*(i/divisions-.5),.046,0,.032,.04,shoulder,True)
     if divisions>1:
-        d.box('chalk',0,.046,shoulder*(.55 if arch else .76),w,.042,.035,True)
+        d.box(finish,0,.046,shoulder*(.55 if arch else .76),w,.042,.035,True)
     if arch:
-        d.box('chalk',0,.048,shoulder,w,.045,.037,True)
+        d.box(finish,0,.048,shoulder,w,.045,.037,True)
         for i in [1,2,3]:
-            d.girder('chalk',(0,.05,shoulder),(r*cos(i*pi/4),.05,shoulder+r*sin(i*pi/4)),.036,.028,True)
+            d.girder(finish,(0,.05,shoulder),(r*cos(i*pi/4),.05,shoulder+r*sin(i*pi/4)),.036,.028,True)
 
 def paired_door(d,w,h,mirror,light=False):
     # Mirror the hardware and jamb across the panel centre without reversing

@@ -1337,3 +1337,14 @@ export function guidance(pos){
  if(pos.level==='C')return 'Poop deck · walk aft between the cranes and hatches'
  return ''
 }
+
+// Opposing views of the same openings, independent of the promenade screen.
+for(const [id,label,x,s,yaw] of [
+ ['ARCH233','Gallery · arch from inside',5.35,60.7,Math.PI/2],
+ ['OUT233','Promenade · gallery arch',8.15,60.7,-Math.PI/2],
+ ['SMOKE233','Smoking room · out through the bay',7.64,151.4356,Math.PI/2],
+ ['BAY233','Promenade · into the smoking room',10.91,151.4356,-Math.PI/2]
+]){
+ views.push([label,x,-s,yaw,-.085,'A'])
+ shortcuts.push(id)
+}

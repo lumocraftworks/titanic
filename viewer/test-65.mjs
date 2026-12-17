@@ -55,7 +55,12 @@ try{
    await click('#reviewGroups button:nth-child(3)')
    assert.match(await p.innerText('#reviewCount'),/1364 records/)
    await click('#reviewGroups button:nth-child(4)')
-   assert.match(await p.innerText('#reviewCount'),/2050 records/)
+   assert.match(await p.innerText('#reviewCount'),/2046 records/)
+   for(const [label,count] of [['Frame alignment tested',22],['Partition conflict',10],['Hull cut pending',1040],['Linked treatment',144]]){
+     await p.selectOption('#reviewFlag',label)
+     assert((await p.innerText('#reviewCount')).startsWith(count+' records'))
+   }
+   await click('#reviewReset')
    await click('#reviewGroups button:nth-child(2)')
    await p.selectOption('#reviewFlag','Tested lower-deck return')
    assert.match(await p.innerText('#reviewCount'),/^316 records/)

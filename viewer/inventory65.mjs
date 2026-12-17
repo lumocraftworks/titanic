@@ -1,3 +1,4 @@
+import {windows233} from './windows233.mjs'
 import {progress} from './progress69.mjs'
 // Build once per export. Keep the 29k-node routing graph out of the viewer.
 import {readFileSync} from 'node:fs'
@@ -139,11 +140,15 @@ export async function inventory(atlas){
      Object.keys(paths).sort((a,b)=>Math.abs(atlas.levels[a]+sheer(s)-H)-Math.abs(atlas.levels[b]+sheer(s)-H))[0]
    add('Door '+id,deck,name||family,'Door',basis,[status],[s,s,x,x])
  }
- for(const [i,[band,side,S,X,Z,w,d,mark,group,status,probes]] of csv('windows28').entries()){
+ const lightRows=csv('windows28'),index233=windows233(lightRows)
+ for(const [i,[band,side,S,X,Z,w,d,mark,group,status,probes]] of lightRows.entries()){
    const deck=band==='T+'||band==='T'?'Boat':band
-   const flags=probes===''?['No visibility test']:+probes<4?['Visibility review']:['Probed']
-   if(status==='suppressed')flags.push('Suppressed')
-   add('Light '+(i+1),deck,side+' · '+group,'Window',status+(probes?' · '+probes+' clear probes':''),flags,[+S,+S,+X,+X])
+   const item=index233.get(i+1)
+   // Only one record per group contributes to the outcome filters.
+   const flags=[item.id===i+1?item.status:'Linked treatment']
+   const paired=item.members.filter(id=>id!==i+1).concat(item.links)
+   const links=paired.length?' · related '+paired.map(id=>'Light '+id).join(', '):''
+   add('Light '+(i+1),deck,side+' · '+group,'Window',item.status+' · '+status+links,flags,[+S,+S,+X,+X])
  }
  progress(rows,atlas,csv,add)
  // Keep the grouped access marker and the transverse door distinct.
