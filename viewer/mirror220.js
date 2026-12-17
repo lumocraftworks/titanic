@@ -94,9 +94,13 @@ export function mirrorPool(scene,rows,manager,renderer){
      for(const [i,p] of list.entries()){
        const slot=slots[i]??(slots[i]=allocate(p,size))
        const {face,target}=slot
-       // Turning in place leaves the reflected image fixed on the glass.
-       // Refresh stationary views as doors and other scene objects move.
-       if(slot.p===p&&slot.eye?.equals(camera.position)&&now-slot.stamp<100)continue
+       // Door motion and streaming invalidate shadows. Reuse a stationary
+       // reflection between those events even on slow software renderers.
+       if(slot.p===p&&slot.eye?.equals(camera.position)&&!shadow){
+         slot.idle++
+         if(slot.idle<6||now-slot.stamp<100)continue
+       }
+       slot.idle=0
        if(slot.p!==p){
          face.geometry.dispose()
          face.geometry=shape(p)

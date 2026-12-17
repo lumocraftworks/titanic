@@ -74,6 +74,13 @@ for(const key of ['BASIN214','BERTH59']){
    assert(face.visible&&renderer.shadowMap.needsUpdate)
    assert(scene.children.length<=(compact?1:2))
    face.material.map.renderTarget.addEventListener('dispose',()=>disposed++)
+   const before=draws
+   renderer.shadowMap.needsUpdate=false
+   pool.update(camera,true,compact)
+   assert.equal(draws,before)
+   renderer.shadowMap.needsUpdate=true
+   pool.update(camera,true,compact)
+   assert(draws>before)
    camera.position.x+=.01
    pool.update(camera,true,compact)
    manager.live.clear()

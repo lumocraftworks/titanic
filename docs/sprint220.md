@@ -32,3 +32,11 @@ The walking view considers front-facing plates within 4 m and 1.6 m vertically. 
 Run `node viewer/check-220.mjs`. On the study export all 319 plates passed three surface and off-axis projection probes each. Four simulated unloads released their targets. The checks cover geometric alignment and resource ownership. They do not establish image quality or frame rate.
 
 ![C-9 reflected door in the washstand glass](views/review220/220-BASIN214.jpg)
+
+## Portrait inspection
+
+The C-9 shortcut now turns toward the center of the glass when the viewport aspect is below 0.85. At 389 × 740 the old composition cropped almost the entire mirror. The wide view at 960 × 620 still includes the berth. A stationary eye can reuse the previous image for five intervening frames. Door movement, changed streaming geometry or a new eye position trigger an immediate update. Check 220 covers both reuse and invalidation.
+
+These are Chromium software-rendered previews. The 389 px and 960 px samples during streaming were approximately 1 and 3 frames per second. The loaded sections differed. Do not use those observations to infer native GPU performance or the size of a speedup.
+
+![C-9 in portrait orientation](views/review220/portrait.jpg)

@@ -376,6 +376,11 @@ async function init(){
    $('notice').textContent='Loading nearby decks…'
    const [name,x,y,a,b]=views[i]
    climb=null;Object.assign(pos,{x,y,level:views[i][5]});yaw=a;pitch=b
+   // The wide view also includes the berth. Keep the glass inside a portrait crop.
+   if(shortcuts[i]==='BASIN214'&&camera.aspect<.85){
+     const plate=nav.mirrors220.find(r=>r.family==='Racked washstand'&&r.center[0]>0)
+     if(plate)yaw=Math.atan2(plate.center[0]-x,-y-plate.center[2])
+   }
    overview=i===9
    $('overview').textContent=overview?'Back aboard':'Whole ship'
    $('heading').hidden=overview
