@@ -44283,52 +44283,39 @@
   {
    "id": "D065",
    "deck": "D",
-   "name": "Forward transverse bank D-1 to D-8 · reserve",
+   "name": "D-4",
    "kind": "C",
    "box": [
-    15.24,
+    16.68,
     19.44,
-    -14,
-    14
+    -6.2,
+    -3.14
    ],
    "strip": [
     [
-     15.24,
-     -12.1162,
-     12.1162,
-     -5.9764
+     16.68,
+     -6.2,
+     -3.14,
+     -6.0337
     ],
     [
-     16.64,
-     -12.2225,
-     12.2225,
-     -6.0321
-    ],
-    [
-     18.04,
-     -12.3237,
-     12.3237,
-     -6.0879
+     18.06,
+     -6.2,
+     -3.14,
+     -6.0886
     ],
     [
      19.44,
-     -12.4213,
-     12.4213,
+     -6.2,
+     -3.14,
      -6.1436
     ]
    ],
    "access": [
     "X1086",
-    "X1678",
-    "X1679",
-    "X1680",
-    "X1681",
-    "X1682",
-    "X1683",
-    "X1684",
-    "X1685"
+    "X1680"
    ],
-   "grade": "Love 006 · reserve only"
+   "grade": "Love 006 · lining fitted"
   },
   {
    "id": "D066",
@@ -62318,6 +62305,258 @@
    ],
    "access": [
     "X1677"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D153",
+   "deck": "D",
+   "name": "D-2",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    -3.06,
+    -0.04
+   ],
+   "strip": [
+    [
+     16.68,
+     -3.06,
+     -0.04,
+     -6.0337
+    ],
+    [
+     18.06,
+     -3.06,
+     -0.04,
+     -6.0886
+    ],
+    [
+     19.44,
+     -3.06,
+     -0.04,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1681"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D154",
+   "deck": "D",
+   "name": "D-6",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    -9.34,
+    -6.28
+   ],
+   "strip": [
+    [
+     16.68,
+     -9.34,
+     -6.28,
+     -6.0337
+    ],
+    [
+     18.06,
+     -9.34,
+     -6.28,
+     -6.0886
+    ],
+    [
+     19.44,
+     -9.34,
+     -6.28,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1679"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D155",
+   "deck": "D",
+   "name": "D-8",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    -12.16,
+    -9.42
+   ],
+   "strip": [
+    [
+     16.68,
+     -12.16,
+     -9.42,
+     -6.0337
+    ],
+    [
+     18.06,
+     -12.16,
+     -9.42,
+     -6.0886
+    ],
+    [
+     19.44,
+     -12.16,
+     -9.42,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1678"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D156",
+   "deck": "D",
+   "name": "D-1",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    0.04,
+    3.06
+   ],
+   "strip": [
+    [
+     16.68,
+     0.04,
+     3.06,
+     -6.0337
+    ],
+    [
+     18.06,
+     0.04,
+     3.06,
+     -6.0886
+    ],
+    [
+     19.44,
+     0.04,
+     3.06,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1682"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D157",
+   "deck": "D",
+   "name": "D-3",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    3.14,
+    6.2
+   ],
+   "strip": [
+    [
+     16.68,
+     3.14,
+     6.2,
+     -6.0337
+    ],
+    [
+     18.06,
+     3.14,
+     6.2,
+     -6.0886
+    ],
+    [
+     19.44,
+     3.14,
+     6.2,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1683"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D158",
+   "deck": "D",
+   "name": "D-5",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    6.28,
+    9.34
+   ],
+   "strip": [
+    [
+     16.68,
+     6.28,
+     9.34,
+     -6.0337
+    ],
+    [
+     18.06,
+     6.28,
+     9.34,
+     -6.0886
+    ],
+    [
+     19.44,
+     6.28,
+     9.34,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1684"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D159",
+   "deck": "D",
+   "name": "D-7",
+   "kind": "C",
+   "box": [
+    16.68,
+    19.44,
+    9.42,
+    12.16
+   ],
+   "strip": [
+    [
+     16.68,
+     9.42,
+     12.16,
+     -6.0337
+    ],
+    [
+     18.06,
+     9.42,
+     12.16,
+     -6.0886
+    ],
+    [
+     19.44,
+     9.42,
+     12.16,
+     -6.1436
+    ]
+   ],
+   "access": [
+    "X1685"
    ],
    "grade": "Love 006 · lining fitted"
   }
@@ -95434,48 +95673,48 @@
   },
   {
    "id": "X1678",
-   "kind": "review",
-   "name": "D-8 · printed entrance only",
+   "kind": "door",
+   "name": "D-8",
    "spaces": [
     "D147",
-    "D065"
+    "D155"
    ],
    "points": [
     [
      "D",
      19.44,
-     -10.5795,
+     -10.68,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1679",
-   "kind": "review",
-   "name": "D-6 · printed entrance only",
+   "kind": "door",
+   "name": "D-6",
    "spaces": [
     "D147",
-    "D065"
+    "D154"
    ],
    "points": [
     [
      "D",
      19.44,
-     -7.4007,
+     -7.47,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1680",
-   "kind": "review",
-   "name": "D-4 · printed entrance only",
+   "kind": "door",
+   "name": "D-4",
    "spaces": [
     "D148",
     "D065"
@@ -95484,113 +95723,113 @@
     [
      "D",
      19.44,
-     -4.2881,
+     -4.36,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1681",
-   "kind": "review",
-   "name": "D-2 · printed entrance only",
+   "kind": "door",
+   "name": "D-2",
    "spaces": [
     "D148",
-    "D065"
+    "D153"
    ],
    "points": [
     [
      "D",
      19.44,
-     -1.1589,
+     -1.22,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1682",
-   "kind": "review",
-   "name": "D-1 · printed entrance only",
+   "kind": "door",
+   "name": "D-1",
    "spaces": [
     "D148",
-    "D065"
+    "D156"
    ],
    "points": [
     [
      "D",
      19.44,
-     1.2859,
+     1.22,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1683",
-   "kind": "review",
-   "name": "D-3 · printed entrance only",
+   "kind": "door",
+   "name": "D-3",
    "spaces": [
     "D148",
-    "D065"
+    "D157"
    ],
    "points": [
     [
      "D",
      19.44,
-     4.4346,
+     4.36,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1684",
-   "kind": "review",
-   "name": "D-5 · printed entrance only",
+   "kind": "door",
+   "name": "D-5",
    "spaces": [
     "D149",
-    "D065"
+    "D158"
    ],
    "points": [
     [
      "D",
      19.44,
-     7.3854,
+     7.47,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1685",
-   "kind": "review",
-   "name": "D-7 · printed entrance only",
+   "kind": "door",
+   "name": "D-7",
    "spaces": [
     "D149",
-    "D065"
+    "D159"
    ],
    "points": [
     [
      "D",
      19.44,
-     10.7484,
+     10.68,
      "d"
     ]
    ],
-   "width": null,
-   "face": "f",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "a",
+   "grade": "Love 006 · printed entry · centre and swing fitted"
   },
   {
    "id": "X1686",

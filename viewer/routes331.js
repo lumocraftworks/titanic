@@ -7,5 +7,9 @@ export function routes331(nav){
 
 export function routes360(nav){
  return nav.rooms360.map(([,key,a,b,l,r,t,x])=>
-   [[x<0?-6.125:6.05,19.90,'d'],[x,19.90,'d'],[x,t+1.10,'d']])
+   [[x<0?-6.125:6.05,19.90,'d'],[x,19.90,'d'],[x,t+.98,'d']])
+}
+
+export function routes361(nav){
+ return nav.rooms361.map(([,key,a,b,l,r,t,x])=>[[x<0?-6.125:6.05,19.90,"d"],[x,19.90,"d"],[x,t-.91,"d"]])
 }

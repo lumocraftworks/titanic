@@ -606,7 +606,7 @@ Platform001,Platform,Standard compass platform,sampled,Q,0,91.567
 F075,F,Forward bath surround,sampled,Bath,7.48,40.881
 F076,F,Swimming bath showers,sampled,Bath,6.619,50.294
 F077,F,Steam room,sampled,Bath,11.371,71.89
-D065,D,Forward transverse bank D-1 to D-8 · reserve,unconfirmed,,,
+D065,D,D-4,sampled,d,-4.36,19.202
 D066,D,Racquets stair head,sampled,d,4.8,26.092
 E087,E,Forward service return,sampled,E,-4.313,18.1
 E088,E,Racquets return landing,sampled,CourtE,4.8,21.78
@@ -1039,3 +1039,10 @@ D149,D,Forward crossway S4,sampled,d,6.91,19.9
 D150,D,D-39,sampled,d,1.747,20.617
 D151,D,D-12,sampled,d,-10.73,20.575
 D152,D,D-11,sampled,d,10.73,20.602
+D153,D,D-2,sampled,d,-1.22,19.202
+D154,D,D-6,sampled,d,-7.47,19.202
+D155,D,D-8,sampled,d,-10.68,19.282
+D156,D,D-1,sampled,d,1.22,19.228
+D157,D,D-3,sampled,d,4.36,19.228
+D158,D,D-5,sampled,d,7.47,19.282
+D159,D,D-7,sampled,d,10.68,19.255

@@ -37,7 +37,8 @@ def build(q,nav,area,side,end,block,base,top,floor,cover,edge):
     floor(edge,3.32,FORE,a)
     area('d',FORE,a,out,STBD[0])
     cover(out,STBD[0],FORE,a)
-    end(FORE,out,STBD[0])
+    from fore361 import build as forward_bank
+    forward_bank(q,nav,area,side,end,block,base,top,floor)
     end(a,out,back)
     from pair357 import build as pair
     pair(nav,area,side,end,block,base,top,floor,cover,back,STARBOARD[3],a,b)
@@ -47,7 +48,6 @@ def build(q,nav,area,side,end,block,base,top,floor,cover,edge):
         shared=q.passage['centre']-q.passage['width']/2 if hand<0 else entry
         floor(*sorted((shared,lining)),u,v)
         cover(l,r,u,v)
-        end(u,l,r)
         from bank360 import build as bank
         bank(nav,area,side,end,block,base,top,floor,cover,entry,
              shared if hand<0 else q.passage['starboard'][0]+q.passage['starboard'][1]/2,hand)

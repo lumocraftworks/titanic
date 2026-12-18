@@ -2,18 +2,18 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {nav,zone,clear,useDoorCollision,floor,views,shortcuts,walk,travelSpeed} from './walk.js'
 import {doorSystem} from './doors.js'
-import {routes331,routes360} from './routes331.js'
+import {routes331,routes360,routes361} from './routes331.js'
 import {stepRoute} from './promenade.js'
 import {evidence} from './evidence.js'
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 const csv=name=>readFileSync('docs/spaces/'+name+'.csv','utf8').trim().split('\n').slice(1).map(r=>r.split(','))
 const print=csv('d291'),windows=csv('windows28')
 const near=(a,b,epsilon=.0001)=>assert(Math.abs(a-b)<epsilon,[a,b,epsilon])
-const rooms=[...nav.tandem331,...nav.rooms360]
+const rooms=[...nav.tandem331,...nav.rooms360,...nav.rooms361]
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const leaves=doors.leaves.filter(d=>d.study===331||d.study===360)
-const paths=[...routes331(nav),...routes360(nav)]
-assert(rooms.length===28&&paths.length===28&&leaves.length===28)
+const leaves=doors.leaves.filter(d=>d.study===331||d.study===360||d.study===361)
+const paths=[...routes331(nav),...routes360(nav),...routes361(nav)]
+assert(rooms.length===36&&paths.length===36&&leaves.length===36)
 const seen=new Set(),gates=new Set(),tags=new Set()
 let walks=0,residual=0
 useDoorCollision(doors.blocks)
@@ -22,26 +22,27 @@ for(const [i,[name,key,a,b,l,r,s,x,width,outer,hinge]] of rooms.entries()){
  assert(d.label===name&&d.level==='d'&&d.ux===hinge&&d.us===0)
  near(d.s,s);near(d.x,x);near(d.w,width);near(d.z,floor(x,-s,'d'),.004)
  const mark=print.find(row=>row[0]===name),branch=print.find(row=>row[0]==='branch-'+key)
- assert.equal(mark[1],outer?'tandem-outer':'tandem-inner')
- assert.equal(mark[2],key[0])
- assert.equal(mark[9],'1+2+3')
+ const fore=key==='fore'
+ assert.equal(mark[1],fore?'fore-bank':outer?'tandem-outer':'tandem-inner')
+ assert.equal(mark[2],fore?(k<0?'P':'S'):key[0])
+ assert.equal(mark[9],fore&&!outer?'1+3':'1+2+3')
  const forward=s>b
- assert(Math.abs(+mark[7]- +branch[forward?4:3])<=6)
+ if(!fore)assert(Math.abs(+mark[7]- +branch[forward?4:3])<=6)
  const error=Math.abs((+mark[8]-2015)/(k<0?60.4:60.66)-x)
- assert(error<.38,[name,error])
+ assert(error<(fore?.101:.38),[name,error])
  residual=Math.max(residual,error)
  const room=atlas.spaces.find(o=>o.name===name&&o.deck==='D')
  const gate=atlas.links.find(o=>o.name===name&&o.spaces.includes(room.id))
  assert(gate.kind==='door'&&gate.face===(forward?'a':'f')&&gate.spaces.length===2)
- assert.equal(gate.spaces[0],atlas.spaces.find(o=>o.name===(key.endsWith('4')?'Forward crossway '+key:'First-class side passage '+key[1]+' · '+(k<0?'port':'starboard'))).id)
+ assert.equal(gate.spaces[0],atlas.spaces.find(o=>o.name===(fore?'Forward crossway '+(Math.abs(x)<5?'between alleys':k<0?'P4':'S4'):key.endsWith('4')?'Forward crossway '+key:'First-class side passage '+key[1]+' · '+(k<0?'port':'starboard'))).id)
  near(gate.points[0][1],s);near(gate.points[0][2],x);near(gate.width,width)
- assert(room.box[0]<a&&room.box[1]>b&&room.box[2]<=l&&room.box[3]>=r)
+ assert(room.box[0]<a&&room.box[1]>b&&room.box[2]<=l+1e-9&&room.box[3]>=r-1e-9)
  for(const o of atlas.spaces)if(o.deck==='D'&&o.id!==room.id){
    for(const [u,v,L,R] of [o.box,o.returnBox].filter(Boolean))
      assert(u>=b||v<=a||L>=r||R<=l,[name,o.id])
  }
  seen.add(name);gates.add(gate.id);tags.add(room.id)
- const code=name.replace('-','')
+ const code=name.replace('-',fore?'0':'')
  assert.equal(shortcuts.filter(t=>t===code).length,1,code)
  const [title,X,Y,,,level]=views[shortcuts.indexOf(code)]
  near(X,x);near(Y,-path.at(-1)[1])
@@ -74,9 +75,9 @@ for(const [i,[name,key,a,b,l,r,s,x,width,outer,hinge]] of rooms.entries()){
  doors.advance(1)
 }
 useDoorCollision(null)
-assert(seen.size===28&&tags.size===28&&gates.size===28)
-for(let i=9;i<=12;i++)assert(seen.has('D-'+i))
-for(let i=1674;i<=1677;i++)assert(gates.has('X'+i))
+assert(seen.size===36&&tags.size===36&&gates.size===36)
+for(let i=1;i<=12;i++)assert(seen.has('D-'+i))
+for(let i=1674;i<=1685;i++)assert(gates.has('X'+i))
 for(let i=14;i<=37;i++)assert(seen.has('D-'+i))
 for(let i=1620;i<=1643;i++)assert(gates.has('X'+i))
 console.log(walks,'directed walks on foot and guided ·',gates.size,'printed thresholds · largest fitted offset',residual.toFixed(3),'m')
@@ -103,7 +104,7 @@ for(const file of ['shell','bridge','fine-bridge']){
    if(!o.isMesh)return
    o.geometry.computeBoundingBox()
    const box=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
-   if(box.max.z<20.3||box.min.z>48.2||box.min.y>-2||box.max.y< -10)return
+   if(box.max.z<16.5||box.min.z>48.2||box.min.y>-2||box.max.y< -10)return
    index(o)
  })
 }
@@ -128,7 +129,7 @@ for(const [name,key,a,b,l,r,t,x,w,outer] of rooms){
  if(!outer)continue
  const k=Math.sign(x)
  const ports=windows.filter(([d,h,s])=>d==='D'&&h===(k<0?'port':'starboard')&&+s>a&&+s<b)
- assert.equal(ports.length,2)
+ assert.equal(ports.length,key==="fore"?1:2)
  for(const [,,S,X,Z] of ports){
    lights++
    const s=+S
@@ -144,5 +145,5 @@ for(const [name,key,a,b,l,r,t,x,w,outer] of rooms){
    }
  }
 }
-assert.equal(lights,28)
+assert.equal(lights,30)
 console.log(checks,'clear floor and overhead pairs · minimum',minimum,'m ·',rays,'two-way light probes')

@@ -125,8 +125,8 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===331||d.study===360){
-     add('Opening','The White Star plan shows this side passage entrance. The solid leaf and its inward swing are fitted.',love)
+   if(d.study===331||d.study===360||d.study===361){
+     add('Opening','The White Star plan shows this cabin entrance. The solid leaf and its inward swing are fitted.',love)
    }else if(d.gate333==='X149'){
      add('Opening','The inquiry records one F Deck crossing at D and hand-worked horizontal doors outside the machinery spaces.',
        ['British inquiry · Watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])

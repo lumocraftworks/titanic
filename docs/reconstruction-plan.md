@@ -152,3 +152,5 @@ Use **RUDDER355** for the [stock, tiller and quadrant alignment](sprint355.md). 
 In the [comparison viewer](sprint359.md) inspect both sides of the two changes in lining width. All 83 trial lights now have an owner. That resolves the boundary gaps within the trial. It does not reconcile the 47 ownership changes relative to the main ship.
 
 Open **D12** or **D9** for the [four three-berth cabins](sprint360.md) off the forward D Deck crossway. D-1 through D-8 across the passage still need door and room fits.
+
+Open **D08** and **D01** for the [eight cabins forward of the crossway](sprint361.md). The two outer cabins have folded uppers. Check the forward boundary and the two lights at station 15.30 before extending this row.

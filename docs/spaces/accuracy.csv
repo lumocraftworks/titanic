@@ -606,7 +606,7 @@ Platform001,Platform,Standard compass platform,plan envelope,1.76,1.8,X092,,,,un
 F075,F,Forward bath surround,plan envelope,2.4444,7.15,X705 X706 X707 X720 X722 X724,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F076,F,Swimming bath showers,F upper bath fit · frame and room boundaries inferred,2.7432,1.37,X718 X719,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F077,F,Steam room,plan envelope,2.8628,2.84,X704,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-D065,D,Forward transverse bank D-1 to D-8 · reserve,Love 006 · reserve only,4.2,28,,,,X1086 X1678 X1679 X1680 X1681 X1682 X1683 X1684 X1685,unreviewed,S18,,,,individual boundaries and access,,
+D065,D,D-4,Love 006 · lining fitted,2.76,3.06,,,,X1086 X1680,unreviewed,S18,,,,individual boundaries and access,,
 D066,D,Racquets stair head,Love 006 · comparative D and E · fit inferred,1.0,1.2,,,,X102 X700 X1596,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 E087,E,Forward service return,estimate,5.72,7.8046,X1528,,,X1087,unreviewed,S18,,,,individual boundaries and access,,
 E088,E,Racquets return landing,Love 006 · comparative D and E · fit inferred,6.4,2.86,X103,,,X102,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
@@ -1039,3 +1039,10 @@ D149,D,Forward crossway S4,Love 006 · lining fitted,0.925,7.32,,,,X1664 X1676 X
 D150,D,D-39,Love 006 · lining fitted,3.465,3.02,,,,X1687,unreviewed,S18,,,,individual boundaries and access,,
 D151,D,D-12,Love 006 · lining fitted,3.635,2.92,,,,X1675,unreviewed,S18,,,,individual boundaries and access,,
 D152,D,D-11,Love 006 · lining fitted,3.635,2.92,,,,X1677,unreviewed,S18,,,,individual boundaries and access,,
+D153,D,D-2,Love 006 · lining fitted,2.76,3.02,,,,X1681,unreviewed,S18,,,,individual boundaries and access,,
+D154,D,D-6,Love 006 · lining fitted,2.76,3.06,,,,X1679,unreviewed,S18,,,,individual boundaries and access,,
+D155,D,D-8,Love 006 · lining fitted,2.76,2.74,,,,X1678,unreviewed,S18,,,,individual boundaries and access,,
+D156,D,D-1,Love 006 · lining fitted,2.76,3.02,,,,X1682,unreviewed,S18,,,,individual boundaries and access,,
+D157,D,D-3,Love 006 · lining fitted,2.76,3.06,,,,X1683,unreviewed,S18,,,,individual boundaries and access,,
+D158,D,D-5,Love 006 · lining fitted,2.76,3.06,,,,X1684,unreviewed,S18,,,,individual boundaries and access,,
+D159,D,D-7,Love 006 · lining fitted,2.76,2.74,,,,X1685,unreviewed,S18,,,,individual boundaries and access,,

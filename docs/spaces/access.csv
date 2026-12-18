@@ -2025,13 +2025,13 @@ X1674,door,D-10,Love 006 · printed entry · centre and swing fitted,0.7,D147 D0
 X1675,door,D-12,Love 006 · printed entry · centre and swing fitted,0.7,D147 D151,1,D,20.365,-10.73,d
 X1676,door,D-9,Love 006 · printed entry · centre and swing fitted,0.7,D149 D010,1,D,20.365,7.76,d
 X1677,door,D-11,Love 006 · printed entry · centre and swing fitted,0.7,D149 D152,1,D,20.365,10.73,d
-X1678,review,D-8 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D065,1,D,19.44,-10.5795,d
-X1679,review,D-6 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D065,1,D,19.44,-7.4007,d
-X1680,review,D-4 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,-4.2881,d
-X1681,review,D-2 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,-1.1589,d
-X1682,review,D-1 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,1.2859,d
-X1683,review,D-3 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,4.4346,d
-X1684,review,D-5 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D065,1,D,19.44,7.3854,d
-X1685,review,D-7 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D065,1,D,19.44,10.7484,d
+X1678,door,D-8,Love 006 · printed entry · centre and swing fitted,0.7,D147 D155,1,D,19.44,-10.68,d
+X1679,door,D-6,Love 006 · printed entry · centre and swing fitted,0.7,D147 D154,1,D,19.44,-7.47,d
+X1680,door,D-4,Love 006 · printed entry · centre and swing fitted,0.7,D148 D065,1,D,19.44,-4.36,d
+X1681,door,D-2,Love 006 · printed entry · centre and swing fitted,0.7,D148 D153,1,D,19.44,-1.22,d
+X1682,door,D-1,Love 006 · printed entry · centre and swing fitted,0.7,D148 D156,1,D,19.44,1.22,d
+X1683,door,D-3,Love 006 · printed entry · centre and swing fitted,0.7,D148 D157,1,D,19.44,4.36,d
+X1684,door,D-5,Love 006 · printed entry · centre and swing fitted,0.7,D149 D158,1,D,19.44,7.47,d
+X1685,door,D-7,Love 006 · printed entry · centre and swing fitted,0.7,D149 D159,1,D,19.44,10.68,d
 X1686,door,D-38,Love 006 · printed entry · width and swing fitted,0.7,D148 D146,1,D,20.365,-1.9868,d
 X1687,door,D-39,Love 006 · printed entry · width and swing fitted,0.7,D148 D150,1,D,20.365,1.7474,d

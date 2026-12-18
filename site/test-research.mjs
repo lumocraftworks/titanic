@@ -16,7 +16,7 @@ try{
    const input=page.locator('input'),select=page.locator('select')
    await select.selectOption(String(latest))
    assert(await page.locator('li').count()>0)
-   for(const n of [22,23,24,25,291,292,294,303,305,309,310,312,313,315,317,321,323,333,334,335,337,338,340,343,345,349,353,354,355,357,360])if(n<=latest){
+   for(const n of [22,23,24,25,291,292,294,303,305,309,310,312,313,315,317,321,323,333,334,335,337,338,340,343,345,349,353,354,355,357,360,361])if(n<=latest){
      await select.selectOption(String(n))
      const diagram=page.locator('a[href="plan-'+n+'.svg"]')
      await diagram.waitFor()

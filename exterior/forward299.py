@@ -85,7 +85,6 @@ def build(q,nav,area,face):
     for l,r in [PORT,STBD]:
         area('d',FORE,RETURN,l,r)
         cover(l,r,FORE,48)
-        end(FORE,l,r)
     area('d',a,b,i,j)
     cover(i,j,a,b)
     from sanitary316 import partitions

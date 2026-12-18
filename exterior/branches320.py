@@ -57,8 +57,9 @@ def build(q,nav,area,wall,floor,cover,header):
 def reveals(q,skin,register,sheer,deck,absolute):
     from tandem331 import lights
     from bank360 import lights as extra
+    from fore361 import lights as fore
     from cross353 import ends
-    for key,k,entry,end,s,a,b in [*lanes(),*lights(),*ends(),*extra()]:
+    for key,k,entry,end,s,a,b in [*lanes(),*lights(),*ends(),*extra(),*fore()]:
         def edge_at(t):return lining(key,end,t)
         def level(t):return deck(edge_at(t),t,'d')+height(q,t)-q.levels['d']
         datum=level(s)-sheer(s)

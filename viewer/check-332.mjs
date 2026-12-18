@@ -125,7 +125,7 @@ scene.traverse(index)
 assert.equal(seen.size,fit.length)
 assert(triangles>0&&triangles<38000)
 const mirrors=nav.mirrors220.filter(row=>row.family==='D Deck tandem washstand')
-assert.equal(mirrors.length,24+nav.rooms360.length)
+assert.equal(mirrors.length,24+nav.rooms360.length+nav.rooms361.length)
 const cast=(p,v,length)=>new Raycaster(p,v,0,length).intersectObjects(meshes,false)
 for(const [name,kind,x,s,w,d] of fit){
  const [,key,a,b,l,r,wall]=rooms.find(row=>row[0]===name)

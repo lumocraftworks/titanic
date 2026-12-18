@@ -39,7 +39,7 @@ def component(seed):
             if seen&edge:seen.update(edge)
         if previous==len(seen):return seen
 bath={'F023','F024','F025','F026','F027','F028','F075','F076','G025'}
-unlinked=[{'A077'},{'D065'},bath]
+unlinked=[{'A077'},bath]
 # These reservations have only review marks or their boundary is shut.
 unlinked.extend({key} for key in 'D011 D051 D052 D095 D096 D097 D098 D104 E062 F052'.split())
 for group in unlinked:

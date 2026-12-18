@@ -606,7 +606,7 @@ Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,pla
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X707 X720 X722 X724
 F076,F,Swimming bath showers,S,49.6084,52.3516,5.48,6.85,-11.2776,F upper bath fit · frame and room boundaries inferred,X718 X719
 F077,F,Steam room,P,70.52,73.3828,11.16,14,-11.2776,plan envelope,X704
-D065,D,Forward transverse bank D-1 to D-8 · reserve,C,15.24,19.44,-14,14,-5.9436,Love 006 · reserve only,X1086 X1678 X1679 X1680 X1681 X1682 X1683 X1684 X1685
+D065,D,D-4,C,16.68,19.44,-6.2,-3.14,-5.9436,Love 006 · lining fitted,X1086 X1680
 D066,D,Racquets stair head,R,25.88,26.88,4.22,5.42,-5.9436,Love 006 · comparative D and E · fit inferred,X102 X700 X1596
 E087,E,Forward service return,S,15.7,21.42,-4.4846,3.32,-8.6868,estimate,X1087 X1528
 E088,E,Racquets return landing,R,15.7,22.1,3.32,6.18,-8.6868,Love 006 · comparative D and E · fit inferred,X102 X103
@@ -1039,3 +1039,10 @@ D149,D,Forward crossway S4,R,19.44,20.365,6.68,14,-5.9436,Love 006 · lining fit
 D150,D,D-39,C,20.365,23.83,0,3.02,-5.9436,Love 006 · lining fitted,X1687
 D151,D,D-12,C,20.365,24,-12.35,-9.43,-5.9436,Love 006 · lining fitted,X1675
 D152,D,D-11,C,20.365,24,9.43,12.35,-5.9436,Love 006 · lining fitted,X1677
+D153,D,D-2,C,16.68,19.44,-3.06,-0.04,-5.9436,Love 006 · lining fitted,X1681
+D154,D,D-6,C,16.68,19.44,-9.34,-6.28,-5.9436,Love 006 · lining fitted,X1679
+D155,D,D-8,C,16.68,19.44,-12.16,-9.42,-5.9436,Love 006 · lining fitted,X1678
+D156,D,D-1,C,16.68,19.44,0.04,3.06,-5.9436,Love 006 · lining fitted,X1682
+D157,D,D-3,C,16.68,19.44,3.14,6.2,-5.9436,Love 006 · lining fitted,X1683
+D158,D,D-5,C,16.68,19.44,6.28,9.34,-5.9436,Love 006 · lining fitted,X1684
+D159,D,D-7,C,16.68,19.44,9.42,12.16,-5.9436,Love 006 · lining fitted,X1685

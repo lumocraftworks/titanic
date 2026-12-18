@@ -40,19 +40,19 @@ for(const {points:[[,s,x]],spaces,width} of mouths){
 }
 const reviews=atlas.links.filter(o=>o.name.endsWith(' · printed entrance only')&&o.points[0][0]==='D')
 // Study 357 fits the last two entrances to the same centre crossing.
-assert.equal(reviews.length,8)
+assert.equal(reviews.length,0)
 const paired=atlas.links.filter(o=>o.points[0][0]==='D'&&['D-38','D-39'].includes(o.name))
 assert.equal(paired.length,2)
 for(const door of paired){
  assert.equal(door.kind,'door')
  assert.equal(space(door.spaces[0]).name,'Forward crossway between alleys')
 }
-for(const {name,kind,spaces,points:[[,s,x]]} of reviews){
- const ref=rows.find(r=>name.startsWith(r[0]+' · '))
+for(const {name,kind,spaces,points:[[,s,x]]} of atlas.links.filter(o=>/^X(167[89]|168[0-5])$/.test(o.id))){
+ const ref=rows.find(r=>name===r[0])
  const metres=ref[2]==='P'?station(ref[7]):74.77324-.01653399*ref[7]
  assert(Math.abs(metres-s)<.20,[name,s,metres])
- assert.equal(kind,'review')
- assert(!clear(x,-s,'d')&&spaces.length===2,name)
+ assert.equal(kind,'door')
+ assert(clear(x,-s,'d')&&spaces.length===2,name)
  for(const id of spaces){
    const [u,v,l,r]=space(id).box
    assert(l<x&&x<r&&(s===u||s===v),[name,id,x,s])

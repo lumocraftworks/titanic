@@ -31,7 +31,7 @@ def register(byid,spaces,links,add):
     name,_,out,back,a,b,t=ROOM
     p,i=PORT
     j,k=STBD
-    space((15.24,FORE,-14,14),'C','Forward transverse bank D-1 to D-8 · reserve','D065')
+    import fore361
     import bank360
     space((a,24,-bank360.DIV,p),'C','D-10','D009')
     space((a,24,k,bank360.DIV),'C','D-9','D010')
@@ -53,7 +53,12 @@ def register(byid,spaces,links,add):
     point('door',name,['D007',room],t,out,'s','door printed · swing and width fitted',WIDTH)
     port=space((a,24,-bank360.LIMIT,-bank360.DIV),'C','D-12')
     star=space((a,24,bank360.DIV,bank360.LIMIT),'C','D-11')
-    groups={**dict.fromkeys(range(1,9),'D065'),9:'D010',10:'D009',11:star,12:port,38:left,39:right}
+    forward={}
+    for label,_,_,_,l,r,_,x,_,outer,hand in fore361.rooms():
+        ident=space((fore361.FRONT,FORE,round(l,4),round(r,4)),'C',label,'D065' if label=='D-4' else None)
+        byid[ident]['grade']='Love 006 · lining fitted'
+        forward[int(label[2:])]=ident
+    groups={**forward,9:'D010',10:'D009',11:star,12:port,38:left,39:right}
     with (Path(__file__).resolve().parents[1]/'docs/spaces/d291.csv').open() as f:
         for row in DictReader(f):
             label=row['ref']
@@ -70,5 +75,5 @@ def register(byid,spaces,links,add):
             if n in (38,39):
                 point('door',label,[junction,groups[n]],a,x,'f','printed entry · width and swing fitted',PAIR_WIDTH)
                 continue
-            point('review',label+' · printed entrance only',[junction,groups[n]],
-                  FORE if n<=8 else a,x,'f' if n<=8 else 'a','opening position estimated · no fitted leaf')
+            fitted=next(r[7] for r in fore361.rooms() if r[0]==label)
+            point('door',label,[junction,groups[n]],FORE,fitted,'a','printed entry · centre and swing fitted',fore361.WIDTH)
