@@ -9,7 +9,7 @@ Object.assign(views,{
  300:'start=LINEN300',301:'start=AFTER306',302:'review=C017',303:'start=BATH305',
  304:'start=GRANDB',305:'start=BATH305',306:'start=AFTER306',307:'start=SIDE308P3',
  308:'start=SIDE308P3',309:'review=C017',310:'start=BATH305',311:'start=FOREPEAKD',
- 312:'start=SEAL161'
+ 312:'start=SEAL161',313:'review=C017',314:'start=BATH305',315:'start=TAILEXIT'
 })
 const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

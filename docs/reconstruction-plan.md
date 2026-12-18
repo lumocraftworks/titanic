@@ -87,3 +87,9 @@ No complete-room sign-off follows from these component checks. The [access queue
 The main group reached **859 of 975** broad records. Eight more have separate samples and 57 are voids. Of the remaining 51, 45 lack a walking area and four lack a clear sample. The pool basin and a flight account for the last two.
 
 The [priority queue](spaces/queue230.csv) grew from 52 to 57. D001, D049 and D050 joined the main group. D054 lost a misleading sample at a stair turn. D086 and D093–D098 now expose seven unwalked reservations that were previously grouped with other spaces. Ten newly reachable records and one corrected false positive give nine net additions to the main group. Of 1,957 markers, 483 remain unmatched within 35 cm.
+
+## Where to inspect after studies 313–315
+
+1. Compare [the C Deck trial](sprint313.md) to the current C017 entrance. The drawing moves the screen with adjoining walls and furniture. The viewer keeps the earlier registration until the shelves, returns and moving doors have been tested in three dimensions.
+2. Enter **BATH305**. The [F Deck refit](sprint314.md) moves the upper starboard division and the inboard sliding gear. Use the pool door separately. The second outer crossing remains closed.
+3. Start at **TAILEXIT**. [The after tunnel cutaway](sprint315.md) now arrives beside the steering machinery. **SHAFTEXIT** in the adjacent compartment still reaches E. Both are illustrative transfers. Neither establishes the precise physical route.

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">The two shaft tunnel escapes</title>
+<desc id="desc">N to O retains an illustrative transfer to the working passage on E. The transfer from O to P now lands in the steering compartment on C. The endpoints are model inspection sites. No line between them represents a physical shaft.</desc>
+<rect width="1120" height="610" fill="#faf9f4"/>
+<g fill="#143448" font-family="Helvetica,Arial,sans-serif">
+<text x="42" y="56" font-size="32" font-weight="bold">Two tunnels, two destinations</text>
+<text x="42" y="90" font-size="19">Looking aft along the station axis   /   Metres from the forecastle break   /   Heights schematic</text>
+<!-- x=140+20*(s-177.6244) -->
+<rect x="140" y="228" width="521.712" height="62" fill="#deeeef"/>
+<rect x="877.112" y="135" width="199" height="62" fill="#f1dfbe"/>
+<rect x="140" y="345" width="329.184" height="90" fill="#deeeef"/>
+<rect x="469.184" y="345" width="123.328" height="90" fill="#f1dfbe"/>
+<rect x="592.512" y="345" width="224.144" height="90" fill="#e3e3dd"/>
+<path d="M140 140V445 M469.184 140V445 M816.656 140V445" stroke="#7e9298" stroke-dasharray="4 5" stroke-width="1.5"/>
+<g font-size="18">
+<text x="42" y="173">C</text><text x="42" y="265">E</text><text x="42" y="395">Hold</text>
+<text x="154" y="265" font-size="16">Working passage</text><text x="921" y="173">Steering gear</text>
+<text x="318" y="358" text-anchor="middle" dy="54">186.5</text>
+<text x="559" y="412" text-anchor="middle">199.6</text>
+<text x="895" y="125" text-anchor="middle">215.4</text>
+<text x="704" y="382" text-anchor="middle">Beyond current</text><text x="704" y="409" text-anchor="middle">inspection limit</text>
+<text x="140" y="472" text-anchor="middle">N · 177.6244</text>
+<text x="469" y="472" text-anchor="middle">O · 194.0836</text>
+<text x="817" y="472" text-anchor="middle">P · 211.4572</text>
+</g>
+<g font-size="16" font-weight="bold" text-anchor="middle">
+<g fill="#006c76"><circle cx="317.512" cy="370" r="14"/><circle cx="317.512" cy="259" r="14"/></g>
+<g fill="#964708"><circle cx="579.512" cy="370" r="14"/><circle cx="895.512" cy="166" r="14"/></g>
+<g fill="white"><text x="317.512" y="376">1</text><text x="317.512" y="265">1</text><text x="579.512" y="376">2</text><text x="895.512" y="172">2</text></g></g>
+<path d="M569.512 249l20 20m0 -20l-20 20" stroke="#9b3e31" stroke-width="3"/>
+<text x="673" y="265" font-size="17" fill="#9b3e31">Former destination on E</text>
+<path d="M42 506H1078" stroke="#a7b4b8"/>
+<g font-size="18">
+<text x="42" y="546">Matching numbers mark cutaway endpoints. The route between each pair is unresolved.</text>
+<text x="42" y="580">Study 315   /   Wilding, questions 19924–19925   /   Scott, questions 5573–5587</text>
+</g></g></svg>

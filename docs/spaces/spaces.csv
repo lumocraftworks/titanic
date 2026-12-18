@@ -429,21 +429,21 @@ F018,F,Racquets stair,R,20.724,22.1764,-3.048,3.048,-11.2776,plan envelope,X104 
 F019,F,No. 6 boiler casing,V,24.18,38.6356,-3.65,3.65,-11.2776,comparative plate · extent inferred,
 F020,F,Main linen room,S,38.6356,56.0092,-14,-6,-11.2776,estimate,X192 X962 X963
 F021,F,Linen service and mending,S,38.6356,56.0092,-6,-4,-11.2776,estimate,X151 X153 X192 X217 X218
-F022,F,No. 5 boiler casing,V,38.6356,54.34,-4,4,-11.2776,F bath passage · boundary inferred,X217 X218
-F023,F,Bath service strip and transverse passage,S,54.34,56.0092,2.05,14,-11.2776,F bath passage · boundary inferred,X154 X726 X1075
-F024,F,Swimming bath changing cubicles,S,38.6356,51.71,5.48,6.85,-11.2776,estimate,X705 X706 X707 X708 X709 X710 X711 X712 X713 X714 X715 X716 X717 X1075
+F022,F,No. 5 boiler casing,V,38.6356,52.3516,-4,4,-11.2776,F upper bath fit · frame and room boundaries inferred,X217 X218
+F023,F,Bath service strip and transverse passage,S,52.3516,54.1804,2.05,14,-11.2776,F upper bath fit · frame and room boundaries inferred,X154 X726 X996 X1075
+F024,F,Swimming bath changing cubicles,S,38.6356,49.6084,5.48,6.85,-11.2776,F upper bath fit · frame and room boundaries inferred,X705 X706 X707 X708 X709 X710 X711 X712 X713 X714 X715 X716 X717 X1075
 F025,F,Swimming bath · basin,P,41.08,50.224,7.97,12.2372,-11.2776,plan envelope,X724 X725
-F026,F,Poolside walk,R,41.08,50.224,6.85,7.97,-11.2776,plan envelope,X707 X708 X709 X710 X711 X712 X713 X714 X715 X720 X721
+F026,F,Poolside walk,R,41.08,50.224,6.85,7.97,-11.2776,plan envelope,X708 X709 X710 X711 X712 X713 X714 X715 X716 X717 X720 X721
 F027,F,Outboard bath surround,R,41.08,50.224,12.2372,14,-11.2776,plan envelope,X330 X722 X723
-F028,F,Bath entrance and showers,P,50.224,54.34,6.85,14,-11.2776,F bath passage · boundary inferred,X716 X717 X718 X719 X721 X723 X725 X726 X996
+F028,F,Bath entrance and showers,P,50.224,52.3516,6.85,14,-11.2776,F upper bath fit · frame and room boundaries inferred,X718 X719 X721 X723 X725 X726
 F029,F,Stewards’ accommodation,C,56.0092,73.3828,-14,-7,-11.2776,estimate,X964 X965 X966 X1076
 F030,F,Electrical stores and bake service,S,56.0092,73.3828,-7,-4,-11.2776,estimate,X153 X156 X221 X222 X320 X1076
 F031,F,No. 4 casing,V,60.98,73.3828,-4,6,-11.2776,plan envelope,X221 X222
-F032,F,Bath stair,R,56.0092,60.98,-4,1.55,-11.2776,plan envelope,X101
-F033,F,Bath stair landing and lobby,R,56.0092,60.98,1.55,8.45,-11.2776,plan envelope,X101 X154 X727
+F032,F,Bath stair,R,54.1804,60.98,-4,1.55,-11.2776,F upper bath fit · frame and room boundaries inferred,X101
+F033,F,Bath stair landing and lobby,R,54.1804,60.98,1.55,8.45,-11.2776,F upper bath fit · frame and room boundaries inferred,X101 X154 X727
 F034,F,Turkish bath changing room,P,58.8,60.98,8.45,14,-11.2776,plan envelope,X728 X731
 F035,F,Turkish cooling room,P,60.98,67.2,6,14,-11.2776,plan envelope,X727 X728 X729 X998
-F036,F,Massage and shampoo room,P,56.0092,58.8,8.45,14,-11.2776,plan envelope,X731 X997
+F036,F,Massage and shampoo room,P,54.1804,58.8,8.45,14,-11.2776,F upper bath fit · frame and room boundaries inferred,X731 X997
 F037,F,Temperate room,P,67.2,70.52,6,14,-11.2776,plan envelope,X729 X730 X999
 F038,F,Hot room,P,70.52,73.3828,6,11.16,-11.2776,plan envelope,X704 X730
 F039,F,Dining forward service and fans · port,P,73.3828,79.26,-14,-3.38,-11.2776,plan envelope,X156 X225 X226 X878 X967
@@ -603,8 +603,8 @@ Lower001,Lower,Forepeak stores,H,-31,-22.6292,-14,14,-18.45,estimate,X211 X212
 Lower002,Lower,No. 1 cargo lower,H,-22.6292,-8.9132,-14,14,-18.45,estimate,X188 X189
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-11.73,22.1764,-0.76,0.76,-21.35,estimate,X241 X254 X263 X316
 Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,plan envelope,X092
-F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X720 X722 X724
-F076,F,Swimming bath showers,S,51.71,54.34,5.48,6.85,-11.2776,F bath passage · boundary inferred,X718 X719
+F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X707 X720 X722 X724
+F076,F,Swimming bath showers,S,49.6084,52.3516,5.48,6.85,-11.2776,F upper bath fit · frame and room boundaries inferred,X718 X719
 F077,F,Steam room,P,70.52,73.3828,11.16,14,-11.2776,plan envelope,X704
 D065,D,Forward baths and inboard accommodation · reserve,S,15.24,21.42,-5.51,3.32,-5.9436,estimate · forward partition study,X1086
 D066,D,Racquets stair head,R,15.24,21.42,3.32,5.42,-5.9436,estimate · forward partition study,X102 X700

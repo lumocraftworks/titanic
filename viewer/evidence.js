@@ -8,6 +8,8 @@ const love=['White Star Line · first class · Love Collection','https://shiphis
 const boat=['Boat Deck plan · first-class entrance','https://www.encyclopedia-titanica.org/titanic-deckplans/boat-deck.html']
 const paper=['The Shipbuilder · passenger accommodation','https://www.encyclopedia-titanica.org/passenger-accommodation.html']
 const plans=d=>['Comparative '+d+' Deck plan','https://titanicverein.ch/wp-content/uploads/2012/12/plan'+d.toLowerCase()+'deck.pdf']
+const bathPlan=['Samuel Halpern · figure 4','https://www.titanicology.com/Titanica/LifeboatLaunchTimesList%26TrimPart1.pdf#page=9']
+const wheat=['Joseph Wheat · questions 10927–34','https://www.titanicinquiry.org/BOTInq/BOTInq09Wheat01.php']
 const layout='Estimated boundaries and fittings. The model dimensions are adjustable.'
 const unreviewed='No individual source linked yet. Treat this assignment as provisional.'
 export function evidence(place,d){
@@ -48,6 +50,12 @@ export function evidence(place,d){
  }else if(/peak stores/i.test(title)){
    add('Use','The compartment schedule supports storage at this end of the ship.',compartments)
    add('Access','The store limits, ladder positions and landings are estimated.')
+ }else if(title==='F Deck · Swimming bath'){
+   add('Use','The Shipbuilder gives a 30 by 14 ft pool forward of the Turkish baths.',paper)
+   add('Layout','The changing bays and showers follow the plan sequence. Their spacing and the bench length are estimates.',bathPlan)
+ }else if(/^F Deck · Bath (passage|lobby)$/.test(title)){
+   add('Use','The passage connects the stairs and swimming bath. Its position follows a fit to the side lights.',bathPlan)
+   add('Access','Wheat described two watertight doors. Only the inner crossing is fitted. The outer approach still needs study.',wheat)
  }else if(/Grand · |Grand Staircase/.test(title)){
    add('Use','First-class circulation is documented. The illustrations are comparative evidence for the joinery.',paper)
    add('Layout','Hall dimensions, individual door finishes and fittings are reconstructed.')
@@ -61,7 +69,12 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===289){
+   if(d.gate305==='X154'){
+     add('Opening','Wheat described closing the inner watertight door. The exact position is estimated.',wheat)
+     add('Mechanism','The plate parks on the forward face to clear a possible partition. Its travel direction and gearing are provisional.',bathPlan)
+   }else if(d.level==='Bath'&&d.label==='Swimming bath'){
+     add('Opening','The pool entrance faces the transverse passage. Its width and swing are estimates.',bathPlan)
+   }else if(d.study===289){
      add('Opening',d.label.includes('strip')?'The plan suggests a door at the inner end. The use of the space remains unknown.':
        d.label.includes('baize')?'The plan labels baize doors on both sides of the after bath group.':
        'The plan guides the entrance position. The exact jambs remain uncertain.',exhibitA)

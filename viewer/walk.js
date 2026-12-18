@@ -287,7 +287,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
  ['GALLERY','Spectators · squash gallery',-1.36,19.89,.28,-.46,'Gallery'],
  ['RACKETS','Racquets stair entrance',5.82,21.28,-.95,-.24,'d'],
- ['POOL','Swimming bath',10.1,52.1,0,-.27,'Bath'],
+ ['POOL','Swimming bath',10.1,51.08,0,-.27,'Bath'],
  ['FOUNTAIN','Cooling room · fountain and dressing table',9.7,63.66,Math.PI,-.17,'Bath'],
  ['BATHS','Turkish baths · cooling room',9.85,66.55,0,-.1,'Bath'],
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
@@ -722,7 +722,7 @@ export function zone(x,y,level='W'){
    return x<0?'D Deck · Forward port alley':'D Deck · Racquets passage'
  }
  if(level==='8')return 'Bath stair · intermediate landing'
- if(level==='Bath')return 'F Deck · '+(s<q.passage.bathPassage[2]?'Swimming bath':s<56.0092?'Bath passage':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
+ if(level==='Bath')return 'F Deck · '+(s<q.passage.bathPassage[2]?'Swimming bath':s<q.passage.bathUpperF?'Bath passage':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
@@ -1291,7 +1291,7 @@ export function guidance(pos){
  if(pos.level==='e'&&s>q.grandCurves.lower.foot)return 'Centre stair up to D Deck · port stair down to the baths'
  if(pos.level==='Bath'){
    if(s<q.passage.bathPassage[2])return 'Aft door by the showers · turn to port for the sliding door to the stair'
-   if(s<56.0092)return 'Pool door forward near the starboard end · sliding door aft near the port end'
+   if(s<q.passage.bathUpperF)return 'Pool door forward near the starboard end · sliding door aft near the port end'
    if(s<60.98&&pos.x<8.45)return 'Forward through the sliding door to the pool · aft for cooling · climb to port for the Grand'
    return 'Forward to the stair lobby · aft to the temperate and hot rooms'
  }

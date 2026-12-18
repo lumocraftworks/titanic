@@ -1,0 +1,697 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1050" viewBox="0 0 1700 1050">
+<title>Study 313 · Trial alignment of the C Deck forward cabins</title>
+<desc>Bow left and port above. Five consecutive crossings align with pairs of openings. A proposed private bathroom entrance leads from C-35. The stairs and lifts lie outside this trial.</desc>
+<rect width="1700" height="1050" fill="#f7f5ef"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#183d52">
+<text x="60" y="53" font-size="34" text-anchor="start">C Deck   /   Forward accommodation trial</text>
+<text x="60" y="92" font-size="21" text-anchor="start">Study 313    ·    Bow left    /    50 mm construction allowance aft of frame lines    /    Dimensions in metres</text>
+<text x="90" y="152" font-size="16" text-anchor="middle">15</text>
+<path d="M90 159v13" stroke="#183d52"/>
+<text x="220" y="152" font-size="16" text-anchor="middle">20</text>
+<path d="M220 159v13" stroke="#183d52"/>
+<text x="350" y="152" font-size="16" text-anchor="middle">25</text>
+<path d="M350 159v13" stroke="#183d52"/>
+<text x="480" y="152" font-size="16" text-anchor="middle">30</text>
+<path d="M480 159v13" stroke="#183d52"/>
+<text x="610" y="152" font-size="16" text-anchor="middle">35</text>
+<path d="M610 159v13" stroke="#183d52"/>
+<text x="740" y="152" font-size="16" text-anchor="middle">40</text>
+<path d="M740 159v13" stroke="#183d52"/>
+<text x="870" y="152" font-size="16" text-anchor="middle">45</text>
+<path d="M870 159v13" stroke="#183d52"/>
+<text x="1000" y="152" font-size="16" text-anchor="middle">50</text>
+<path d="M1000 159v13" stroke="#183d52"/>
+<text x="1130" y="152" font-size="16" text-anchor="middle">55</text>
+<path d="M1130 159v13" stroke="#183d52"/>
+<text x="1260" y="152" font-size="16" text-anchor="middle">60</text>
+<path d="M1260 159v13" stroke="#183d52"/>
+<text x="1390" y="152" font-size="16" text-anchor="middle">65</text>
+<path d="M1390 159v13" stroke="#183d52"/>
+<text x="1520" y="152" font-size="16" text-anchor="middle">70</text>
+<path d="M1520 159v13" stroke="#183d52"/>
+<path d="M90 159H1598" stroke="#183d52"/>
+<text x="43" y="282" font-size="16" text-anchor="middle">Port</text>
+<text x="43" y="819" font-size="16" text-anchor="middle">Stbd</text>
+<polygon points="228.57,216.1 252.34,216.1 252.34,873.9 228.57,873.9" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Forward transverse passage</title></polygon>
+<polygon points="96.24,545.0 228.57,545.0 228.57,462.77 96.24,462.77" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-2</title></polygon>
+<rect x="174.75" y="465.38" width="51.22" height="21.84" fill="#aec5d2"><title>C-2 · Bed</title></rect>
+<rect x="98.84" y="520.56" width="51.22" height="21.84" fill="#aec5d2"><title>C-2 · Bed</title></rect>
+<rect x="98.84" y="465.38" width="12.22" height="23.14" fill="#e6e0d7"><title>C-2 · Desk</title></rect>
+<rect x="98.84" y="494.4" width="12.48" height="18.98" fill="#e6e0d7"><title>C-2 · Basin</title></rect>
+<rect x="212.71" y="523.42" width="13.26" height="18.98" fill="#e6e0d7"><title>C-2 · Press</title></rect>
+<text x="162.4" y="508.89" font-size="15" text-anchor="middle">2</text>
+<polygon points="96.24,462.77 228.57,462.77 228.57,380.55 96.24,380.55" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-4</title></polygon>
+<rect x="98.84" y="383.15" width="51.22" height="21.84" fill="#aec5d2"><title>C-4 · Bed</title></rect>
+<rect x="174.75" y="438.33" width="51.22" height="21.84" fill="#aec5d2"><title>C-4 · Bed</title></rect>
+<rect x="98.84" y="437.03" width="12.22" height="23.14" fill="#e6e0d7"><title>C-4 · Desk</title></rect>
+<rect x="98.84" y="412.17" width="12.48" height="18.98" fill="#e6e0d7"><title>C-4 · Basin</title></rect>
+<rect x="212.71" y="383.15" width="13.26" height="18.98" fill="#e6e0d7"><title>C-4 · Press</title></rect>
+<text x="162.4" y="426.66" font-size="15" text-anchor="middle">4</text>
+<polygon points="96.24,380.55 228.57,380.55 228.57,298.32 96.24,298.32" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-6</title></polygon>
+<rect x="174.75" y="300.92" width="51.22" height="21.84" fill="#aec5d2"><title>C-6 · Bed</title></rect>
+<rect x="98.84" y="356.11" width="51.22" height="21.84" fill="#aec5d2"><title>C-6 · Bed</title></rect>
+<rect x="98.84" y="300.93" width="12.22" height="23.14" fill="#e6e0d7"><title>C-6 · Desk</title></rect>
+<rect x="98.84" y="329.95" width="12.48" height="18.98" fill="#e6e0d7"><title>C-6 · Basin</title></rect>
+<rect x="212.71" y="358.97" width="13.26" height="18.98" fill="#e6e0d7"><title>C-6 · Press</title></rect>
+<text x="162.4" y="344.44" font-size="15" text-anchor="middle">6</text>
+<polygon points="96.24,298.32 228.57,298.32 228.57,216.1 96.24,216.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-8</title></polygon>
+<rect x="174.75" y="276.48" width="51.22" height="19.76" fill="#aec5d2"><title>C-8 · Bed</title></rect>
+<rect x="174.75" y="218.7" width="51.22" height="19.24" fill="#aec5d2"><title>C-8 · Bed</title></rect>
+<rect x="160.72" y="218.18" width="12.22" height="11.44" fill="#e6e0d7"><title>C-8 · Desk</title></rect>
+<rect x="98.84" y="247.72" width="12.48" height="18.98" fill="#e6e0d7"><title>C-8 · Basin</title></rect>
+<rect x="98.84" y="275.51" width="12.74" height="18.98" fill="#e6e0d7"><title>C-8 · Press</title></rect>
+<rect x="98.84" y="231.18" width="12.74" height="12.74" fill="#e6e0d7"><title>C-8 · Seat</title></rect>
+<text x="162.4" y="262.21" font-size="15" text-anchor="middle">8</text>
+<polygon points="252.34,411.1 1013.12,411.1 1013.12,377.3 252.34,377.3" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port forward alley</title></polygon>
+<polygon points="1013.12,411.1 1179.55,411.1 1179.55,377.3 1013.12,377.3" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port Grand side</title></polygon>
+<polygon points="1179.55,411.1 1417.29,411.1 1417.29,328.42 1179.55,328.42" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port Grand return</title></polygon>
+<polygon points="1417.29,362.22 1607.48,362.22 1607.48,328.42 1417.29,328.42" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port suite alley</title></polygon>
+<polygon points="252.34,377.3 347.44,377.3 347.44,216.1 323.67,216.1 311.78,301.12 252.34,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-10</title></polygon>
+<rect x="293.62" y="352.86" width="51.22" height="21.84" fill="#aec5d2"><title>C-10 · Bed</title></rect>
+<rect x="254.94" y="303.2" width="51.22" height="21.84" fill="#aec5d2"><title>C-10 · Bed</title></rect>
+<rect x="269.76" y="362.48" width="14.82" height="12.22" fill="#e6e0d7"><title>C-10 · Desk</title></rect>
+<rect x="332.36" y="329.72" width="12.48" height="18.98" fill="#e6e0d7"><title>C-10 · Basin</title></rect>
+<rect x="254.94" y="361.96" width="13.00" height="12.74" fill="#e6e0d7"><title>C-10 · Press</title></rect>
+<rect x="332.1" y="224.29" width="12.74" height="12.74" fill="#e6e0d7"><title>C-10 · Seat</title></rect>
+<text x="299.89" y="347.2" font-size="15" text-anchor="middle">10</text>
+<polygon points="252.34,301.12 311.78,301.12 323.67,216.1 252.34,216.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-12</title></polygon>
+<rect x="254.94" y="276.68" width="51.22" height="21.84" fill="#aec5d2"><title>C-12 · Bed</title></rect>
+<rect x="277.82" y="218.18" width="21.84" height="51.22" fill="#aec5d2"><title>C-12 · Bed</title></rect>
+<rect x="257.02" y="218.18" width="18.98" height="12.48" fill="#e6e0d7"><title>C-12 · Basin</title></rect>
+<rect x="303.82" y="218.18" width="13.26" height="20.54" fill="#e6e0d7"><title>C-12 · Press</title></rect>
+<rect x="254.42" y="233.78" width="12.74" height="12.74" fill="#e6e0d7"><title>C-12 · Seat</title></rect>
+<text x="288.01" y="263.61" font-size="15" text-anchor="middle">12</text>
+<polygon points="347.44,377.3 418.76,377.3 418.76,301.12 347.44,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port bath and WC 14</title></polygon>
+<rect x="350.04" y="354.94" width="14.82" height="19.76" fill="#e6e0d7"><title>Port bath and WC 14 · WC</title></rect>
+<rect x="376.12" y="356.24" width="40.04" height="18.46" fill="#e6e0d7"><title>Port bath and WC 14 · Bath</title></rect>
+<rect x="350.04" y="303.72" width="16.12" height="11.18" fill="#e6e0d7"><title>Port bath and WC 14 · Basin</title></rect>
+<polygon points="347.44,301.12 418.76,301.12 418.76,216.1 347.44,216.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-14</title></polygon>
+<rect x="364.94" y="276.68" width="51.22" height="21.84" fill="#aec5d2"><title>C-14 · Bed</title></rect>
+<rect x="364.94" y="218.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-14 · Bed</title></rect>
+<rect x="350.04" y="219.22" width="12.48" height="18.98" fill="#e6e0d7"><title>C-14 · Basin</title></rect>
+<rect x="350.04" y="277.98" width="13.26" height="20.54" fill="#e6e0d7"><title>C-14 · Press</title></rect>
+<rect x="350.04" y="252.24" width="12.74" height="12.74" fill="#e6e0d7"><title>C-14 · Seat</title></rect>
+<text x="383.1" y="263.61" font-size="15" text-anchor="middle">14</text>
+<polygon points="418.76,377.3 442.54,377.3 442.54,242.1 418.76,242.1" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port branch 12</title></polygon>
+<polygon points="418.76,242.1 442.54,242.1 442.54,216.1 418.76,216.1" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port light locker 12</title></polygon>
+<polygon points="442.54,377.3 537.64,377.3 537.64,216.1 513.86,216.1 501.98,301.12 442.54,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-16</title></polygon>
+<rect x="445.14" y="352.86" width="51.22" height="21.84" fill="#aec5d2"><title>C-16 · Bed</title></rect>
+<rect x="483.82" y="303.2" width="51.22" height="18.20" fill="#aec5d2"><title>C-16 · Bed</title></rect>
+<rect x="522.56" y="238.72" width="12.48" height="16.12" fill="#e6e0d7"><title>C-16 · Basin</title></rect>
+<rect x="519.7" y="363.26" width="15.08" height="11.44" fill="#e6e0d7"><title>C-16 · Press</title></rect>
+<rect x="517.42" y="218.18" width="12.74" height="12.74" fill="#e6e0d7"><title>C-16 · Seat</title></rect>
+<text x="490.09" y="347.2" font-size="15" text-anchor="middle">16</text>
+<polygon points="442.54,301.12 501.98,301.12 513.86,216.1 442.54,216.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-18</title></polygon>
+<rect x="475.82" y="247.82" width="21.84" height="51.22" fill="#aec5d2"><title>C-18 · Bed</title></rect>
+<rect x="455.02" y="218.18" width="51.22" height="21.84" fill="#aec5d2"><title>C-18 · Bed</title></rect>
+<rect x="444.62" y="272.78" width="16.12" height="12.48" fill="#e6e0d7"><title>C-18 · Basin</title></rect>
+<rect x="462.82" y="283.96" width="11.44" height="15.08" fill="#e6e0d7"><title>C-18 · Press</title></rect>
+<rect x="445.14" y="286.3" width="12.74" height="12.74" fill="#e6e0d7"><title>C-18 · Seat</title></rect>
+<text x="478.2" y="263.61" font-size="15" text-anchor="middle">18</text>
+<polygon points="537.64,377.3 608.96,377.3 608.96,301.12 537.64,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port bath and WC 20</title></polygon>
+<rect x="540.24" y="354.94" width="14.82" height="19.76" fill="#e6e0d7"><title>Port bath and WC 20 · WC</title></rect>
+<rect x="566.32" y="356.24" width="40.04" height="18.46" fill="#e6e0d7"><title>Port bath and WC 20 · Bath</title></rect>
+<rect x="540.24" y="303.72" width="16.12" height="11.18" fill="#e6e0d7"><title>Port bath and WC 20 · Basin</title></rect>
+<polygon points="537.64,301.12 608.96,301.12 608.96,216.1 537.64,216.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-20</title></polygon>
+<rect x="540.24" y="247.3" width="21.84" height="51.22" fill="#aec5d2"><title>C-20 · Bed</title></rect>
+<rect x="555.14" y="218.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-20 · Bed</title></rect>
+<rect x="563.12" y="286.56" width="18.98" height="12.48" fill="#e6e0d7"><title>C-20 · Basin</title></rect>
+<rect x="593.1" y="244.83" width="13.26" height="20.54" fill="#e6e0d7"><title>C-20 · Press</title></rect>
+<rect x="565.33" y="244.57" width="12.74" height="12.74" fill="#e6e0d7"><title>C-20 · Seat</title></rect>
+<text x="573.3" y="263.61" font-size="15" text-anchor="middle">20</text>
+<polygon points="608.96,377.3 632.73,377.3 632.73,242.1 608.96,242.1" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port branch 18</title></polygon>
+<polygon points="608.96,242.1 632.73,242.1 632.73,216.1 608.96,216.1" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port light locker 18</title></polygon>
+<polygon points="632.73,377.3 727.83,377.3 727.83,200.76 704.06,200.76 692.17,301.12 632.73,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-22</title></polygon>
+<rect x="635.33" y="352.86" width="51.22" height="21.84" fill="#aec5d2"><title>C-22 · Bed</title></rect>
+<rect x="635.33" y="303.2" width="51.22" height="21.84" fill="#aec5d2"><title>C-22 · Bed</title></rect>
+<rect x="712.75" y="355.2" width="12.48" height="18.98" fill="#e6e0d7"><title>C-22 · Basin</title></rect>
+<rect x="712.49" y="208.04" width="13.26" height="20.54" fill="#e6e0d7"><title>C-22 · Press</title></rect>
+<rect x="712.49" y="332.84" width="12.74" height="12.74" fill="#e6e0d7"><title>C-22 · Seat</title></rect>
+<text x="680.28" y="347.2" font-size="15" text-anchor="middle">22</text>
+<polygon points="632.73,301.12 692.17,301.12 704.06,200.76 632.73,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-24</title></polygon>
+<rect x="635.33" y="276.68" width="51.22" height="21.84" fill="#aec5d2"><title>C-24 · Bed</title></rect>
+<rect x="634.81" y="218.44" width="51.22" height="21.84" fill="#aec5d2"><title>C-24 · Bed</title></rect>
+<rect x="658.91" y="202.84" width="18.98" height="12.48" fill="#e6e0d7"><title>C-24 · Basin</title></rect>
+<rect x="679.01" y="202.84" width="20.54" height="13.26" fill="#e6e0d7"><title>C-24 · Press</title></rect>
+<rect x="645.21" y="202.84" width="12.74" height="12.74" fill="#e6e0d7"><title>C-24 · Seat</title></rect>
+<text x="668.4" y="255.94" font-size="15" text-anchor="middle">24</text>
+<polygon points="727.83,377.3 799.16,377.3 799.16,301.12 727.83,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port bath and WC 26</title></polygon>
+<rect x="730.43" y="354.94" width="14.82" height="19.76" fill="#e6e0d7"><title>Port bath and WC 26 · WC</title></rect>
+<rect x="730.43" y="303.72" width="40.04" height="18.46" fill="#e6e0d7"><title>Port bath and WC 26 · Bath</title></rect>
+<rect x="780.44" y="363.52" width="16.12" height="11.18" fill="#e6e0d7"><title>Port bath and WC 26 · Basin</title></rect>
+<polygon points="727.83,301.12 799.16,301.12 799.16,200.76 727.83,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-26</title></polygon>
+<rect x="745.08" y="276.68" width="51.22" height="21.84" fill="#aec5d2"><title>C-26 · Bed</title></rect>
+<rect x="745.08" y="203.36" width="51.22" height="21.84" fill="#aec5d2"><title>C-26 · Bed</title></rect>
+<rect x="730.43" y="228.97" width="12.48" height="18.98" fill="#e6e0d7"><title>C-26 · Basin</title></rect>
+<rect x="730.43" y="254.19" width="13.26" height="20.54" fill="#e6e0d7"><title>C-26 · Press</title></rect>
+<rect x="783.82" y="227.28" width="12.74" height="12.74" fill="#e6e0d7"><title>C-26 · Seat</title></rect>
+<text x="763.49" y="255.94" font-size="15" text-anchor="middle">26</text>
+<polygon points="799.16,377.3 822.93,377.3 822.93,226.76 799.16,226.76" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port branch 24</title></polygon>
+<polygon points="799.16,226.76 822.93,226.76 822.93,200.76 799.16,200.76" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port light locker 24</title></polygon>
+<polygon points="822.93,377.3 918.03,377.3 918.03,200.76 894.25,200.76 882.37,301.12 822.93,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-28</title></polygon>
+<rect x="862.52" y="352.86" width="51.22" height="21.84" fill="#aec5d2"><title>C-28 · Bed</title></rect>
+<rect x="890.01" y="265.24" width="21.84" height="51.22" fill="#aec5d2"><title>C-28 · Bed</title></rect>
+<rect x="902.95" y="329.72" width="12.48" height="18.98" fill="#e6e0d7"><title>C-28 · Basin</title></rect>
+<text x="870.48" y="347.2" font-size="15" text-anchor="middle">28</text>
+<polygon points="822.93,301.12 882.37,301.12 894.25,200.76 822.93,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-30</title></polygon>
+<rect x="827.61" y="279.54" width="51.22" height="19.50" fill="#aec5d2"><title>C-30 · Bed</title></rect>
+<rect x="838.01" y="202.84" width="51.22" height="19.50" fill="#aec5d2"><title>C-30 · Bed</title></rect>
+<rect x="825.01" y="221.04" width="11.18" height="16.12" fill="#e6e0d7"><title>C-30 · Basin</title></rect>
+<text x="858.59" y="255.94" font-size="15" text-anchor="middle">30</text>
+<polygon points="918.03,377.3 989.35,377.3 989.35,301.12 918.03,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port bath and WC 32</title></polygon>
+<rect x="920.63" y="354.94" width="14.82" height="19.76" fill="#e6e0d7"><title>Port bath and WC 32 · WC</title></rect>
+<rect x="920.63" y="303.72" width="40.04" height="18.46" fill="#e6e0d7"><title>Port bath and WC 32 · Bath</title></rect>
+<rect x="970.63" y="363.52" width="16.12" height="11.18" fill="#e6e0d7"><title>Port bath and WC 32 · Basin</title></rect>
+<polygon points="918.03,301.12 989.35,301.12 989.35,200.76 918.03,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-32</title></polygon>
+<rect x="934.1" y="279.02" width="51.22" height="19.50" fill="#aec5d2"><title>C-32 · Bed</title></rect>
+<rect x="934.1" y="203.36" width="51.22" height="19.50" fill="#aec5d2"><title>C-32 · Bed</title></rect>
+<rect x="920.63" y="242.88" width="11.18" height="16.12" fill="#e6e0d7"><title>C-32 · Basin</title></rect>
+<text x="953.69" y="255.94" font-size="15" text-anchor="middle">32</text>
+<polygon points="989.35,377.3 1013.12,377.3 1013.12,226.76 989.35,226.76" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port branch 30</title></polygon>
+<polygon points="989.35,226.76 1013.12,226.76 1013.12,200.76 989.35,200.76" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port light locker</title></polygon>
+<polygon points="1013.12,377.3 1108.22,377.3 1108.22,200.76 1084.45,200.76 1072.56,301.12 1013.12,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-34</title></polygon>
+<rect x="1050.76" y="352.86" width="51.22" height="21.84" fill="#aec5d2"><title>C-34 · Bed</title></rect>
+<rect x="1050.76" y="303.2" width="51.22" height="21.84" fill="#aec5d2"><title>C-34 · Bed</title></rect>
+<rect x="1093.14" y="329.72" width="12.48" height="18.98" fill="#e6e0d7"><title>C-34 · Basin</title></rect>
+<text x="1060.67" y="347.2" font-size="15" text-anchor="middle">34</text>
+<polygon points="1013.12,301.12 1072.56,301.12 1084.45,200.76 1013.12,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-36</title></polygon>
+<rect x="1018.54" y="279.02" width="51.22" height="19.50" fill="#aec5d2"><title>C-36 · Bed</title></rect>
+<rect x="1018.54" y="203.36" width="51.22" height="19.50" fill="#aec5d2"><title>C-36 · Bed</title></rect>
+<rect x="1015.2" y="226.24" width="16.12" height="11.18" fill="#e6e0d7"><title>C-36 · Basin</title></rect>
+<text x="1048.79" y="255.94" font-size="15" text-anchor="middle">36</text>
+<polygon points="1108.22,377.3 1179.55,377.3 1179.55,301.12 1108.22,301.12" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port bath and WC 38</title></polygon>
+<rect x="1110.82" y="303.72" width="40.04" height="18.46" fill="#e6e0d7"><title>Port bath and WC 38 · Bath</title></rect>
+<rect x="1110.82" y="359.88" width="19.76" height="14.82" fill="#e6e0d7"><title>Port bath and WC 38 · WC</title></rect>
+<polygon points="1108.22,301.12 1179.55,301.12 1179.55,200.76 1108.22,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-38</title></polygon>
+<rect x="1111.21" y="281.88" width="51.22" height="16.64" fill="#aec5d2"><title>C-38 · Bed</title></rect>
+<rect x="1111.21" y="203.36" width="51.22" height="16.64" fill="#aec5d2"><title>C-38 · Bed</title></rect>
+<rect x="1110.82" y="263.68" width="11.18" height="16.12" fill="#e6e0d7"><title>C-38 · Basin</title></rect>
+<text x="1143.88" y="255.94" font-size="15" text-anchor="middle">38</text>
+<polygon points="1179.55,328.42 1203.32,328.42 1203.32,226.76 1179.55,226.76" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port branch 36</title></polygon>
+<polygon points="1179.55,226.76 1203.32,226.76 1203.32,200.76 1179.55,200.76" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port light locker 36</title></polygon>
+<polygon points="252.34,545 323.67,545 323.67,493 252.34,493" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-41</title></polygon>
+<rect x="254.94" y="495.6" width="49.40" height="19.06" fill="#aec5d2"><title>C-41 · Bed</title></rect>
+<rect x="302.09" y="529.92" width="18.98" height="12.48" fill="#e6e0d7"><title>C-41 · Basin</title></rect>
+<rect x="279.86" y="529.14" width="20.54" height="13.26" fill="#e6e0d7"><title>C-41 · Press</title></rect>
+<rect x="308.33" y="495.6" width="12.74" height="12.74" fill="#e6e0d7"><title>C-41 · Seat</title></rect>
+<text x="288.01" y="524.0" font-size="15" text-anchor="middle">41</text>
+<polygon points="252.34,493 323.67,493 323.67,411.1 252.34,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-48</title></polygon>
+<rect x="254.94" y="468.56" width="51.22" height="21.84" fill="#aec5d2"><title>C-48 · Bed</title></rect>
+<rect x="254.94" y="413.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-48 · Bed</title></rect>
+<rect x="308.59" y="442.56" width="12.48" height="18.98" fill="#e6e0d7"><title>C-48 · Basin</title></rect>
+<text x="288.01" y="457.05" font-size="15" text-anchor="middle">48</text>
+<polygon points="323.67,545 347.44,545 347.44,411.1 323.67,411.1" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port wash passage</title></polygon>
+<polygon points="347.44,545 383.28,545 383.28,472.2 347.44,472.2" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port lavatory</title></polygon>
+<rect x="350.04" y="522.64" width="14.82" height="19.76" fill="#e6e0d7"><title>Port lavatory · WC</title></rect>
+<rect x="367.03" y="526.8" width="11.18" height="16.12" fill="#e6e0d7"><title>Port lavatory · Basin</title></rect>
+<polygon points="347.44,472.2 442.54,472.2 442.54,411.1 347.44,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-50</title></polygon>
+<rect x="350.04" y="447.76" width="51.22" height="21.84" fill="#aec5d2"><title>C-50 · Bed</title></rect>
+<rect x="420.96" y="457.12" width="18.98" height="12.48" fill="#e6e0d7"><title>C-50 · Basin</title></rect>
+<rect x="419.92" y="436.58" width="20.54" height="13.26" fill="#e6e0d7"><title>C-50 · Press</title></rect>
+<rect x="406.72" y="446.98" width="11.96" height="23.14" fill="#e6e0d7"><title>C-50 · Desk</title></rect>
+<rect x="391.12" y="413.18" width="12.74" height="12.74" fill="#e6e0d7"><title>C-50 · Seat</title></rect>
+<text x="394.99" y="446.65" font-size="15" text-anchor="middle">50</text>
+<polygon points="442.54,472.2 525.75,472.2 525.75,411.1 442.54,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-52</title></polygon>
+<rect x="472.45" y="413.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-52 · Bed</title></rect>
+<rect x="445.14" y="457.12" width="18.98" height="12.48" fill="#e6e0d7"><title>C-52 · Basin</title></rect>
+<rect x="502.61" y="456.34" width="20.54" height="13.26" fill="#e6e0d7"><title>C-52 · Press</title></rect>
+<rect x="469.15" y="457.64" width="23.14" height="11.96" fill="#e6e0d7"><title>C-52 · Desk</title></rect>
+<rect x="510.41" y="441.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-52 · Seat</title></rect>
+<text x="484.14" y="446.65" font-size="15" text-anchor="middle">52</text>
+<polygon points="525.75,472.2 608.96,472.2 608.96,411.1 525.75,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-54</title></polygon>
+<rect x="527.83" y="413.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-54 · Bed</title></rect>
+<rect x="528.35" y="457.12" width="18.98" height="12.48" fill="#e6e0d7"><title>C-54 · Basin</title></rect>
+<rect x="585.82" y="456.34" width="20.54" height="13.26" fill="#e6e0d7"><title>C-54 · Press</title></rect>
+<rect x="552.36" y="457.64" width="23.14" height="11.96" fill="#e6e0d7"><title>C-54 · Desk</title></rect>
+<rect x="594.14" y="441.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-54 · Seat</title></rect>
+<text x="567.35" y="446.65" font-size="15" text-anchor="middle">54</text>
+<polygon points="608.96,472.2 692.17,472.2 692.17,411.1 608.96,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-56</title></polygon>
+<rect x="638.87" y="413.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-56 · Bed</title></rect>
+<rect x="611.56" y="457.12" width="18.98" height="12.48" fill="#e6e0d7"><title>C-56 · Basin</title></rect>
+<rect x="669.03" y="456.34" width="20.54" height="13.26" fill="#e6e0d7"><title>C-56 · Press</title></rect>
+<rect x="635.57" y="457.64" width="23.14" height="11.96" fill="#e6e0d7"><title>C-56 · Desk</title></rect>
+<rect x="676.83" y="441.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-56 · Seat</title></rect>
+<text x="650.57" y="446.65" font-size="15" text-anchor="middle">56</text>
+<polygon points="692.17,472.2 775.38,472.2 775.38,411.1 692.17,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-58</title></polygon>
+<rect x="694.25" y="413.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-58 · Bed</title></rect>
+<rect x="694.77" y="457.12" width="18.98" height="12.48" fill="#e6e0d7"><title>C-58 · Basin</title></rect>
+<rect x="752.24" y="456.34" width="20.54" height="13.26" fill="#e6e0d7"><title>C-58 · Press</title></rect>
+<rect x="718.78" y="457.64" width="23.14" height="11.96" fill="#e6e0d7"><title>C-58 · Desk</title></rect>
+<rect x="760.56" y="441.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-58 · Seat</title></rect>
+<text x="733.78" y="446.65" font-size="15" text-anchor="middle">58</text>
+<polygon points="775.38,472.2 858.59,472.2 858.59,411.1 775.38,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-60</title></polygon>
+<rect x="805.29" y="413.7" width="51.22" height="21.84" fill="#aec5d2"><title>C-60 · Bed</title></rect>
+<rect x="777.98" y="457.12" width="18.98" height="12.48" fill="#e6e0d7"><title>C-60 · Basin</title></rect>
+<rect x="835.45" y="456.34" width="20.54" height="13.26" fill="#e6e0d7"><title>C-60 · Press</title></rect>
+<rect x="801.99" y="457.64" width="23.14" height="11.96" fill="#e6e0d7"><title>C-60 · Desk</title></rect>
+<rect x="843.25" y="441.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-60 · Seat</title></rect>
+<text x="816.99" y="446.65" font-size="15" text-anchor="middle">60</text>
+<polygon points="858.59,472.2 989.35,472.2 989.35,411.1 858.59,411.1" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port steward</title></polygon>
+<rect x="889.27" y="413.18" width="14.56" height="29.64" fill="#e6e0d7"><title>Port steward · Desk</title></rect>
+<rect x="974.53" y="433.98" width="12.74" height="12.74" fill="#e6e0d7"><title>Port steward · Seat</title></rect>
+<rect x="921.88" y="413.18" width="20.54" height="13.26" fill="#e6e0d7"><title>Port steward · Press</title></rect>
+<polygon points="858.59,545 989.35,545 989.35,472.2 858.59,472.2" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Port service</title></polygon>
+<rect x="861.19" y="529.14" width="20.54" height="13.26" fill="#e6e0d7"><title>Port service · Press</title></rect>
+<polygon points="1203.32,328.42 1298.42,328.42 1298.42,259.52 1203.32,259.52" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-40</title></polygon>
+<rect x="1246.42" y="262.12" width="49.40" height="19.06" fill="#aec5d2"><title>C-40 · Bed</title></rect>
+<rect x="1276.84" y="313.34" width="18.98" height="12.48" fill="#e6e0d7"><title>C-40 · Basin</title></rect>
+<rect x="1262.28" y="314.64" width="12.74" height="11.44" fill="#e6e0d7"><title>C-40 · Seat</title></rect>
+<text x="1250.87" y="298.97" font-size="15" text-anchor="middle">40</text>
+<polygon points="1203.32,259.52 1298.42,259.52 1298.42,200.76 1203.32,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-42</title></polygon>
+<rect x="1246.42" y="203.36" width="49.40" height="19.06" fill="#aec5d2"><title>C-42 · Bed</title></rect>
+<rect x="1276.84" y="244.44" width="18.98" height="12.48" fill="#e6e0d7"><title>C-42 · Basin</title></rect>
+<rect x="1262.28" y="245.74" width="12.74" height="11.44" fill="#e6e0d7"><title>C-42 · Seat</title></rect>
+<text x="1250.87" y="235.14" font-size="15" text-anchor="middle">42</text>
+<polygon points="1322.19,328.42 1393.52,328.42 1393.52,259.52 1322.19,259.52" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-44</title></polygon>
+<rect x="1347.67" y="261.6" width="17.94" height="47.06" fill="#aec5d2"><title>C-44 · Bed</title></rect>
+<rect x="1371.94" y="313.34" width="18.98" height="12.48" fill="#e6e0d7"><title>C-44 · Basin</title></rect>
+<text x="1357.85" y="298.97" font-size="15" text-anchor="middle">44</text>
+<polygon points="1322.19,259.52 1393.52,259.52 1393.52,200.76 1322.19,200.76" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-46</title></polygon>
+<rect x="1324.79" y="203.36" width="47.06" height="17.94" fill="#aec5d2"><title>C-46 · Bed</title></rect>
+<rect x="1371.94" y="244.44" width="18.98" height="12.48" fill="#e6e0d7"><title>C-46 · Basin</title></rect>
+<text x="1357.85" y="235.14" font-size="15" text-anchor="middle">46</text>
+<polygon points="1298.42,328.42 1322.19,328.42 1322.19,226.76 1298.42,226.76" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Port single cabin passage</title></polygon>
+<polygon points="1393.52,328.42 1417.29,328.42 1417.29,200.76 1393.52,200.76" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port C-46 recess</title></polygon>
+<polygon points="1298.42,226.76 1322.19,226.76 1322.19,200.76 1298.42,200.76" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Port light locker 42</title></polygon>
+<polygon points="1417.29,328.42 1512.39,328.42 1512.39,192.18 1417.29,192.18" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-62</title></polygon>
+<rect x="1445.37" y="278.24" width="18.72" height="48.10" fill="#e6e0d7"><title>C-62 · Sofa</title></rect>
+<rect x="1429.77" y="298.78" width="14.30" height="27.56" fill="#e6e0d7"><title>C-62 · Desk</title></rect>
+<rect x="1419.37" y="285.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-62 · Seat</title></rect>
+<rect x="1419.89" y="194.78" width="18.98" height="12.48" fill="#e6e0d7"><title>C-62 · Basin</title></rect>
+<rect x="1452.33" y="194.78" width="20.54" height="13.26" fill="#e6e0d7"><title>C-62 · Press</title></rect>
+<text x="1464.84" y="265.3" font-size="15" text-anchor="middle">62</text>
+<polygon points="1512.39,328.42 1607.48,328.42 1607.48,192.18 1512.39,192.18" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-64</title></polygon>
+<rect x="1583.04" y="194.78" width="21.84" height="51.22" fill="#aec5d2"><title>C-64 · Bed</title></rect>
+<rect x="1514.99" y="194.78" width="21.84" height="51.22" fill="#aec5d2"><title>C-64 · Bed</title></rect>
+<rect x="1537.87" y="194.26" width="18.98" height="12.48" fill="#e6e0d7"><title>C-64 · Basin</title></rect>
+<rect x="1584.86" y="287.86" width="20.54" height="13.26" fill="#e6e0d7"><title>C-64 · Press</title></rect>
+<rect x="1582.26" y="256.66" width="23.14" height="11.96" fill="#e6e0d7"><title>C-64 · Desk</title></rect>
+<rect x="1559.12" y="269.66" width="46.28" height="17.16" fill="#e6e0d7"><title>C-64 · Sofa</title></rect>
+<rect x="1558.67" y="194.26" width="12.74" height="12.74" fill="#e6e0d7"><title>C-64 · Seat</title></rect>
+<text x="1559.94" y="265.3" font-size="15" text-anchor="middle">64</text>
+<polygon points="96.24,545.0 228.57,545.0 228.57,627.23 96.24,627.23" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-1</title></polygon>
+<rect x="174.75" y="602.78" width="51.22" height="21.84" fill="#aec5d2"><title>C-1 · Bed</title></rect>
+<rect x="98.84" y="547.6" width="51.22" height="21.84" fill="#aec5d2"><title>C-1 · Bed</title></rect>
+<rect x="98.84" y="601.49" width="12.22" height="23.14" fill="#e6e0d7"><title>C-1 · Desk</title></rect>
+<rect x="98.84" y="576.62" width="12.48" height="18.98" fill="#e6e0d7"><title>C-1 · Basin</title></rect>
+<rect x="212.71" y="547.6" width="13.26" height="18.98" fill="#e6e0d7"><title>C-1 · Press</title></rect>
+<text x="162.4" y="591.11" font-size="15" text-anchor="middle">1</text>
+<polygon points="96.24,627.23 228.57,627.23 228.57,709.45 96.24,709.45" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-3</title></polygon>
+<rect x="98.84" y="685.01" width="51.22" height="21.84" fill="#aec5d2"><title>C-3 · Bed</title></rect>
+<rect x="174.75" y="629.83" width="51.22" height="21.84" fill="#aec5d2"><title>C-3 · Bed</title></rect>
+<rect x="98.84" y="629.83" width="12.22" height="23.14" fill="#e6e0d7"><title>C-3 · Desk</title></rect>
+<rect x="98.84" y="658.85" width="12.48" height="18.98" fill="#e6e0d7"><title>C-3 · Basin</title></rect>
+<rect x="212.71" y="687.87" width="13.26" height="18.98" fill="#e6e0d7"><title>C-3 · Press</title></rect>
+<text x="162.4" y="673.34" font-size="15" text-anchor="middle">3</text>
+<polygon points="96.24,709.45 228.57,709.45 228.57,791.67 96.24,791.67" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-5</title></polygon>
+<rect x="174.75" y="767.24" width="51.22" height="21.84" fill="#aec5d2"><title>C-5 · Bed</title></rect>
+<rect x="98.84" y="712.05" width="51.22" height="21.84" fill="#aec5d2"><title>C-5 · Bed</title></rect>
+<rect x="98.84" y="765.93" width="12.22" height="23.14" fill="#e6e0d7"><title>C-5 · Desk</title></rect>
+<rect x="98.84" y="741.07" width="12.48" height="18.98" fill="#e6e0d7"><title>C-5 · Basin</title></rect>
+<rect x="212.71" y="712.05" width="13.26" height="18.98" fill="#e6e0d7"><title>C-5 · Press</title></rect>
+<text x="162.4" y="755.56" font-size="15" text-anchor="middle">5</text>
+<polygon points="96.24,791.67 228.57,791.67 228.57,873.9 96.24,873.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-7</title></polygon>
+<rect x="174.75" y="793.75" width="51.22" height="19.76" fill="#aec5d2"><title>C-7 · Bed</title></rect>
+<rect x="174.75" y="852.06" width="51.22" height="19.24" fill="#aec5d2"><title>C-7 · Bed</title></rect>
+<rect x="160.72" y="860.38" width="12.22" height="11.44" fill="#e6e0d7"><title>C-7 · Desk</title></rect>
+<rect x="98.84" y="823.3" width="12.48" height="18.98" fill="#e6e0d7"><title>C-7 · Basin</title></rect>
+<rect x="98.84" y="795.51" width="12.74" height="18.98" fill="#e6e0d7"><title>C-7 · Press</title></rect>
+<rect x="98.84" y="846.08" width="12.74" height="12.74" fill="#e6e0d7"><title>C-7 · Seat</title></rect>
+<text x="162.4" y="837.79" font-size="15" text-anchor="middle">7</text>
+<polygon points="252.34,678.9 1013.12,678.9 1013.12,712.7 252.34,712.7" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard forward alley</title></polygon>
+<polygon points="1013.12,678.9 1179.55,678.9 1179.55,712.7 1013.12,712.7" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard Grand side</title></polygon>
+<polygon points="1179.55,678.9 1417.29,678.9 1417.29,788.88 1179.55,788.88" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard Grand return</title></polygon>
+<polygon points="1417.29,727.78 1607.48,727.78 1607.48,761.58 1417.29,761.58" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard suite alley</title></polygon>
+<polygon points="252.34,712.7 347.44,712.7 347.44,873.9 323.67,873.9 311.78,788.88 252.34,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-9</title></polygon>
+<rect x="293.62" y="715.3" width="51.22" height="21.84" fill="#aec5d2"><title>C-9 · Bed</title></rect>
+<rect x="254.94" y="764.96" width="51.22" height="21.84" fill="#aec5d2"><title>C-9 · Bed</title></rect>
+<rect x="269.76" y="715.3" width="14.82" height="12.22" fill="#e6e0d7"><title>C-9 · Desk</title></rect>
+<rect x="332.36" y="826.32" width="12.48" height="18.98" fill="#e6e0d7"><title>C-9 · Basin</title></rect>
+<rect x="254.94" y="715.3" width="13.00" height="12.74" fill="#e6e0d7"><title>C-9 · Press</title></rect>
+<rect x="332.1" y="852.97" width="12.74" height="12.74" fill="#e6e0d7"><title>C-9 · Seat</title></rect>
+<text x="299.89" y="752.8" font-size="15" text-anchor="middle">9</text>
+<polygon points="252.34,788.88 311.78,788.88 323.67,873.9 252.34,873.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-11</title></polygon>
+<rect x="254.94" y="791.48" width="51.22" height="21.84" fill="#aec5d2"><title>C-11 · Bed</title></rect>
+<rect x="277.82" y="820.6" width="21.84" height="51.22" fill="#aec5d2"><title>C-11 · Bed</title></rect>
+<rect x="257.02" y="859.34" width="18.98" height="12.48" fill="#e6e0d7"><title>C-11 · Basin</title></rect>
+<rect x="303.82" y="851.28" width="13.26" height="20.54" fill="#e6e0d7"><title>C-11 · Press</title></rect>
+<rect x="254.42" y="845.56" width="12.74" height="12.74" fill="#e6e0d7"><title>C-11 · Seat</title></rect>
+<text x="288.01" y="836.39" font-size="15" text-anchor="middle">11</text>
+<polygon points="347.44,712.7 418.76,712.7 418.76,788.88 347.44,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard bath and WC 15</title></polygon>
+<rect x="350.04" y="766.52" width="14.82" height="19.76" fill="#e6e0d7"><title>Starboard bath and WC 15 · WC</title></rect>
+<rect x="376.12" y="767.82" width="40.04" height="18.46" fill="#e6e0d7"><title>Starboard bath and WC 15 · Bath</title></rect>
+<rect x="350.04" y="715.3" width="16.12" height="11.18" fill="#e6e0d7"><title>Starboard bath and WC 15 · Basin</title></rect>
+<polygon points="347.44,788.88 418.76,788.88 418.76,873.9 347.44,873.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-15</title></polygon>
+<rect x="364.94" y="791.48" width="51.22" height="21.84" fill="#aec5d2"><title>C-15 · Bed</title></rect>
+<rect x="364.94" y="849.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-15 · Bed</title></rect>
+<rect x="350.04" y="851.8" width="12.48" height="18.98" fill="#e6e0d7"><title>C-15 · Basin</title></rect>
+<rect x="350.04" y="791.48" width="13.26" height="20.54" fill="#e6e0d7"><title>C-15 · Press</title></rect>
+<rect x="350.04" y="825.02" width="12.74" height="12.74" fill="#e6e0d7"><title>C-15 · Seat</title></rect>
+<text x="383.1" y="836.39" font-size="15" text-anchor="middle">15</text>
+<polygon points="418.76,712.7 442.54,712.7 442.54,847.9 418.76,847.9" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard branch 11</title></polygon>
+<polygon points="418.76,847.9 442.54,847.9 442.54,873.9 418.76,873.9" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Starboard light locker 11</title></polygon>
+<polygon points="442.54,712.7 537.64,712.7 537.64,873.9 513.86,873.9 501.98,788.88 442.54,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-17</title></polygon>
+<rect x="445.14" y="715.3" width="51.22" height="21.84" fill="#aec5d2"><title>C-17 · Bed</title></rect>
+<rect x="509.62" y="771.98" width="18.20" height="51.22" fill="#aec5d2"><title>C-17 · Bed</title></rect>
+<rect x="522.56" y="835.16" width="12.48" height="16.12" fill="#e6e0d7"><title>C-17 · Basin</title></rect>
+<rect x="519.7" y="715.3" width="15.08" height="11.44" fill="#e6e0d7"><title>C-17 · Press</title></rect>
+<rect x="517.42" y="859.08" width="12.74" height="12.74" fill="#e6e0d7"><title>C-17 · Seat</title></rect>
+<text x="490.09" y="752.8" font-size="15" text-anchor="middle">17</text>
+<polygon points="442.54,788.88 501.98,788.88 513.86,873.9 442.54,873.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-19</title></polygon>
+<rect x="468.02" y="790.96" width="21.84" height="51.22" fill="#aec5d2"><title>C-19 · Bed</title></rect>
+<rect x="444.62" y="849.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-19 · Bed</title></rect>
+<rect x="444.62" y="803.96" width="16.12" height="12.48" fill="#e6e0d7"><title>C-19 · Basin</title></rect>
+<rect x="449.82" y="790.96" width="15.08" height="11.44" fill="#e6e0d7"><title>C-19 · Press</title></rect>
+<rect x="496.62" y="859.08" width="12.74" height="12.74" fill="#e6e0d7"><title>C-19 · Seat</title></rect>
+<text x="478.2" y="836.39" font-size="15" text-anchor="middle">19</text>
+<polygon points="537.64,712.7 608.96,712.7 608.96,788.88 537.64,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard bath and WC 21</title></polygon>
+<rect x="540.24" y="766.52" width="14.82" height="19.76" fill="#e6e0d7"><title>Starboard bath and WC 21 · WC</title></rect>
+<rect x="566.32" y="767.82" width="40.04" height="18.46" fill="#e6e0d7"><title>Starboard bath and WC 21 · Bath</title></rect>
+<rect x="540.24" y="715.3" width="16.12" height="11.18" fill="#e6e0d7"><title>Starboard bath and WC 21 · Basin</title></rect>
+<polygon points="537.64,788.88 608.96,788.88 608.96,873.9 537.64,873.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-21</title></polygon>
+<rect x="540.24" y="791.48" width="21.84" height="51.22" fill="#aec5d2"><title>C-21 · Bed</title></rect>
+<rect x="555.14" y="849.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-21 · Bed</title></rect>
+<rect x="563.12" y="790.96" width="18.98" height="12.48" fill="#e6e0d7"><title>C-21 · Basin</title></rect>
+<rect x="593.1" y="824.63" width="13.26" height="20.54" fill="#e6e0d7"><title>C-21 · Press</title></rect>
+<rect x="565.33" y="832.69" width="12.74" height="12.74" fill="#e6e0d7"><title>C-21 · Seat</title></rect>
+<text x="573.3" y="836.39" font-size="15" text-anchor="middle">21</text>
+<polygon points="608.96,712.7 632.73,712.7 632.73,847.9 608.96,847.9" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard branch 19</title></polygon>
+<polygon points="608.96,847.9 632.73,847.9 632.73,873.9 608.96,873.9" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Starboard light locker 19</title></polygon>
+<polygon points="632.73,712.7 727.83,712.7 727.83,889.24 704.06,889.24 692.17,788.88 632.73,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-23</title></polygon>
+<rect x="635.33" y="715.3" width="51.22" height="21.84" fill="#aec5d2"><title>C-23 · Bed</title></rect>
+<rect x="635.33" y="764.96" width="51.22" height="21.84" fill="#aec5d2"><title>C-23 · Bed</title></rect>
+<rect x="712.75" y="715.82" width="12.48" height="18.98" fill="#e6e0d7"><title>C-23 · Basin</title></rect>
+<rect x="712.49" y="860.38" width="13.26" height="20.54" fill="#e6e0d7"><title>C-23 · Press</title></rect>
+<rect x="712.49" y="844.78" width="12.74" height="12.74" fill="#e6e0d7"><title>C-23 · Seat</title></rect>
+<text x="680.28" y="752.8" font-size="15" text-anchor="middle">23</text>
+<polygon points="632.73,788.88 692.17,788.88 704.06,889.24 632.73,889.24" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-25</title></polygon>
+<rect x="635.33" y="791.48" width="51.22" height="21.84" fill="#aec5d2"><title>C-25 · Bed</title></rect>
+<rect x="634.81" y="850.76" width="51.22" height="21.84" fill="#aec5d2"><title>C-25 · Bed</title></rect>
+<rect x="658.91" y="874.68" width="18.98" height="12.48" fill="#e6e0d7"><title>C-25 · Basin</title></rect>
+<rect x="679.01" y="873.9" width="20.54" height="13.26" fill="#e6e0d7"><title>C-25 · Press</title></rect>
+<rect x="645.21" y="874.42" width="12.74" height="12.74" fill="#e6e0d7"><title>C-25 · Seat</title></rect>
+<text x="668.4" y="844.06" font-size="15" text-anchor="middle">25</text>
+<polygon points="727.83,712.7 799.16,712.7 799.16,788.88 727.83,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard bath and WC 27</title></polygon>
+<rect x="730.43" y="766.52" width="14.82" height="19.76" fill="#e6e0d7"><title>Starboard bath and WC 27 · WC</title></rect>
+<rect x="730.43" y="715.3" width="40.04" height="18.46" fill="#e6e0d7"><title>Starboard bath and WC 27 · Bath</title></rect>
+<rect x="780.44" y="775.1" width="16.12" height="11.18" fill="#e6e0d7"><title>Starboard bath and WC 27 · Basin</title></rect>
+<polygon points="727.83,788.88 799.16,788.88 799.16,889.24 727.83,889.24" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-27</title></polygon>
+<rect x="745.08" y="791.48" width="51.22" height="21.84" fill="#aec5d2"><title>C-27 · Bed</title></rect>
+<rect x="745.08" y="864.8" width="51.22" height="21.84" fill="#aec5d2"><title>C-27 · Bed</title></rect>
+<rect x="730.43" y="842.05" width="12.48" height="18.98" fill="#e6e0d7"><title>C-27 · Basin</title></rect>
+<rect x="730.43" y="815.27" width="13.26" height="20.54" fill="#e6e0d7"><title>C-27 · Press</title></rect>
+<rect x="783.82" y="849.98" width="12.74" height="12.74" fill="#e6e0d7"><title>C-27 · Seat</title></rect>
+<text x="763.49" y="844.06" font-size="15" text-anchor="middle">27</text>
+<polygon points="799.16,712.7 822.93,712.7 822.93,863.24 799.16,863.24" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard branch 25</title></polygon>
+<polygon points="799.16,863.24 822.93,863.24 822.93,889.24 799.16,889.24" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Starboard light locker 25</title></polygon>
+<polygon points="822.93,712.7 918.03,712.7 918.03,889.24 894.25,889.24 882.37,788.88 822.93,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-29</title></polygon>
+<rect x="862.52" y="715.3" width="51.22" height="21.84" fill="#aec5d2"><title>C-29 · Bed</title></rect>
+<rect x="862.52" y="764.96" width="51.22" height="21.84" fill="#aec5d2"><title>C-29 · Bed</title></rect>
+<rect x="902.95" y="741.3" width="12.48" height="18.98" fill="#e6e0d7"><title>C-29 · Basin</title></rect>
+<text x="870.48" y="752.8" font-size="15" text-anchor="middle">29</text>
+<polygon points="822.93,788.88 882.37,788.88 894.25,889.24 822.93,889.24" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-31</title></polygon>
+<rect x="827.61" y="790.96" width="51.22" height="19.50" fill="#aec5d2"><title>C-31 · Bed</title></rect>
+<rect x="838.01" y="867.66" width="51.22" height="19.50" fill="#aec5d2"><title>C-31 · Bed</title></rect>
+<rect x="825.01" y="853.36" width="11.18" height="16.12" fill="#e6e0d7"><title>C-31 · Basin</title></rect>
+<text x="858.59" y="844.06" font-size="15" text-anchor="middle">31</text>
+<polygon points="918.03,712.7 989.35,712.7 989.35,788.88 918.03,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard bath and WC 33</title></polygon>
+<rect x="920.63" y="766.52" width="14.82" height="19.76" fill="#e6e0d7"><title>Starboard bath and WC 33 · WC</title></rect>
+<rect x="920.63" y="715.3" width="40.04" height="18.46" fill="#e6e0d7"><title>Starboard bath and WC 33 · Bath</title></rect>
+<rect x="970.63" y="775.1" width="16.12" height="11.18" fill="#e6e0d7"><title>Starboard bath and WC 33 · Basin</title></rect>
+<polygon points="918.03,788.88 989.35,788.88 989.35,889.24 918.03,889.24" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-33</title></polygon>
+<rect x="934.1" y="791.48" width="51.22" height="19.50" fill="#aec5d2"><title>C-33 · Bed</title></rect>
+<rect x="934.1" y="867.14" width="51.22" height="19.50" fill="#aec5d2"><title>C-33 · Bed</title></rect>
+<rect x="920.63" y="831.0" width="11.18" height="16.12" fill="#e6e0d7"><title>C-33 · Basin</title></rect>
+<text x="953.69" y="844.06" font-size="15" text-anchor="middle">33</text>
+<polygon points="989.35,712.7 1013.12,712.7 1013.12,863.24 989.35,863.24" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard branch 31</title></polygon>
+<polygon points="989.35,863.24 1013.12,863.24 1013.12,889.24 989.35,889.24" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Starboard light locker</title></polygon>
+<polygon points="1013.12,712.7 1108.22,712.7 1108.22,889.24 1084.45,889.24 1072.56,788.88 1013.12,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-35</title></polygon>
+<rect x="1049.2" y="715.3" width="51.22" height="21.84" fill="#aec5d2"><title>C-35 · Bed</title></rect>
+<rect x="1049.2" y="764.96" width="51.22" height="21.84" fill="#aec5d2"><title>C-35 · Bed</title></rect>
+<rect x="1093.14" y="787.58" width="12.48" height="18.98" fill="#e6e0d7"><title>C-35 · Basin</title></rect>
+<text x="1060.67" y="752.8" font-size="15" text-anchor="middle">35</text>
+<polygon points="1013.12,788.88 1072.56,788.88 1084.45,889.24 1013.12,889.24" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-37</title></polygon>
+<rect x="1017.8" y="790.96" width="51.22" height="19.50" fill="#aec5d2"><title>C-37 · Bed</title></rect>
+<rect x="1028.2" y="867.66" width="51.22" height="19.50" fill="#aec5d2"><title>C-37 · Bed</title></rect>
+<rect x="1015.2" y="853.36" width="11.18" height="16.12" fill="#e6e0d7"><title>C-37 · Basin</title></rect>
+<text x="1048.79" y="844.06" font-size="15" text-anchor="middle">37</text>
+<polygon points="1108.22,712.7 1179.55,712.7 1179.55,788.88 1108.22,788.88" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard bath and WC 39</title></polygon>
+<rect x="1132.75" y="767.17" width="40.30" height="18.98" fill="#e6e0d7"><title>Starboard bath and WC 39 · Bath</title></rect>
+<rect x="1157.19" y="717.25" width="19.76" height="14.82" fill="#e6e0d7"><title>Starboard bath and WC 39 · WC</title></rect>
+<polygon points="1108.22,788.88 1179.55,788.88 1179.55,889.24 1108.22,889.24" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-39</title></polygon>
+<rect x="1126.25" y="850.11" width="51.22" height="21.84" fill="#aec5d2"><title>C-39 · Bed</title></rect>
+<rect x="1110.3" y="796.16" width="21.84" height="51.22" fill="#aec5d2"><title>C-39 · Bed</title></rect>
+<rect x="1133.27" y="875.46" width="16.12" height="11.18" fill="#e6e0d7"><title>C-39 · Basin</title></rect>
+<rect x="1133.7" y="790.96" width="13.26" height="27.04" fill="#e6e0d7"><title>C-39 · Desk</title></rect>
+<rect x="1164.73" y="796.16" width="12.74" height="12.74" fill="#e6e0d7"><title>C-39 · Seat</title></rect>
+<text x="1143.88" y="844.06" font-size="15" text-anchor="middle">39</text>
+<polygon points="1179.55,788.88 1203.32,788.88 1203.32,863.24 1179.55,863.24" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard branch 39</title></polygon>
+<polygon points="1179.55,863.24 1203.32,863.24 1203.32,889.24 1179.55,889.24" fill="#f3ddb6" stroke="#16394e" stroke-width="2.2"><title>Starboard light locker 37</title></polygon>
+<polygon points="252.34,545 323.67,545 323.67,597 252.34,597" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard store</title></polygon>
+<rect x="254.94" y="581.14" width="20.54" height="13.26" fill="#e6e0d7"><title>Starboard store · Press</title></rect>
+<rect x="290.39" y="584.78" width="30.68" height="9.62" fill="#e6e0d7"><title>Starboard store · Shelf</title></rect>
+<polygon points="252.34,597 323.67,597 323.67,678.9 252.34,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-43</title></polygon>
+<rect x="254.94" y="654.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-43 · Bed</title></rect>
+<rect x="254.94" y="599.6" width="51.22" height="21.84" fill="#aec5d2"><title>C-43 · Bed</title></rect>
+<rect x="308.59" y="628.46" width="12.48" height="18.98" fill="#e6e0d7"><title>C-43 · Basin</title></rect>
+<text x="288.01" y="642.95" font-size="15" text-anchor="middle">43</text>
+<polygon points="323.67,545 347.44,545 347.44,678.9 323.67,678.9" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard wash passage</title></polygon>
+<polygon points="347.44,545 383.28,545 383.28,617.8 347.44,617.8" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard lavatory</title></polygon>
+<rect x="350.04" y="595.44" width="14.82" height="19.76" fill="#e6e0d7"><title>Starboard lavatory · WC</title></rect>
+<rect x="367.03" y="599.6" width="11.18" height="16.12" fill="#e6e0d7"><title>Starboard lavatory · Basin</title></rect>
+<polygon points="347.44,617.8 442.54,617.8 442.54,678.9 347.44,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard linen</title></polygon>
+<rect x="419.92" y="638.08" width="20.54" height="13.26" fill="#e6e0d7"><title>Starboard linen · Press</title></rect>
+<rect x="350.04" y="620.4" width="30.68" height="9.62" fill="#e6e0d7"><title>Starboard linen · Shelf</title></rect>
+<polygon points="442.54,617.8 525.75,617.8 525.75,678.9 442.54,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-45</title></polygon>
+<rect x="472.45" y="654.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-45 · Bed</title></rect>
+<rect x="445.14" y="620.4" width="18.98" height="12.48" fill="#e6e0d7"><title>C-45 · Basin</title></rect>
+<rect x="502.61" y="620.4" width="20.54" height="13.26" fill="#e6e0d7"><title>C-45 · Press</title></rect>
+<rect x="469.15" y="620.4" width="23.14" height="11.96" fill="#e6e0d7"><title>C-45 · Desk</title></rect>
+<rect x="510.41" y="636.0" width="12.74" height="12.74" fill="#e6e0d7"><title>C-45 · Seat</title></rect>
+<text x="484.14" y="653.35" font-size="15" text-anchor="middle">45</text>
+<polygon points="525.75,617.8 608.96,617.8 608.96,678.9 525.75,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-47</title></polygon>
+<rect x="527.83" y="654.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-47 · Bed</title></rect>
+<rect x="528.35" y="620.4" width="18.98" height="12.48" fill="#e6e0d7"><title>C-47 · Basin</title></rect>
+<rect x="585.82" y="620.4" width="20.54" height="13.26" fill="#e6e0d7"><title>C-47 · Press</title></rect>
+<rect x="552.36" y="620.4" width="23.14" height="11.96" fill="#e6e0d7"><title>C-47 · Desk</title></rect>
+<rect x="594.14" y="636.0" width="12.74" height="12.74" fill="#e6e0d7"><title>C-47 · Seat</title></rect>
+<text x="567.35" y="653.35" font-size="15" text-anchor="middle">47</text>
+<polygon points="608.96,617.8 692.17,617.8 692.17,678.9 608.96,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-49</title></polygon>
+<rect x="638.87" y="654.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-49 · Bed</title></rect>
+<rect x="611.56" y="620.4" width="18.98" height="12.48" fill="#e6e0d7"><title>C-49 · Basin</title></rect>
+<rect x="669.03" y="620.4" width="20.54" height="13.26" fill="#e6e0d7"><title>C-49 · Press</title></rect>
+<rect x="635.57" y="620.4" width="23.14" height="11.96" fill="#e6e0d7"><title>C-49 · Desk</title></rect>
+<rect x="676.83" y="636.0" width="12.74" height="12.74" fill="#e6e0d7"><title>C-49 · Seat</title></rect>
+<text x="650.57" y="653.35" font-size="15" text-anchor="middle">49</text>
+<polygon points="692.17,617.8 775.38,617.8 775.38,678.9 692.17,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-51</title></polygon>
+<rect x="694.25" y="654.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-51 · Bed</title></rect>
+<rect x="694.77" y="620.4" width="18.98" height="12.48" fill="#e6e0d7"><title>C-51 · Basin</title></rect>
+<rect x="752.24" y="620.4" width="20.54" height="13.26" fill="#e6e0d7"><title>C-51 · Press</title></rect>
+<rect x="718.78" y="620.4" width="23.14" height="11.96" fill="#e6e0d7"><title>C-51 · Desk</title></rect>
+<rect x="760.56" y="636.0" width="12.74" height="12.74" fill="#e6e0d7"><title>C-51 · Seat</title></rect>
+<text x="733.78" y="653.35" font-size="15" text-anchor="middle">51</text>
+<polygon points="775.38,617.8 858.59,617.8 858.59,678.9 775.38,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-53</title></polygon>
+<rect x="805.29" y="654.46" width="51.22" height="21.84" fill="#aec5d2"><title>C-53 · Bed</title></rect>
+<rect x="777.98" y="620.4" width="18.98" height="12.48" fill="#e6e0d7"><title>C-53 · Basin</title></rect>
+<rect x="835.45" y="620.4" width="20.54" height="13.26" fill="#e6e0d7"><title>C-53 · Press</title></rect>
+<rect x="801.99" y="620.4" width="23.14" height="11.96" fill="#e6e0d7"><title>C-53 · Desk</title></rect>
+<rect x="843.25" y="636.0" width="12.74" height="12.74" fill="#e6e0d7"><title>C-53 · Seat</title></rect>
+<text x="816.99" y="653.35" font-size="15" text-anchor="middle">53</text>
+<polygon points="858.59,617.8 989.35,617.8 989.35,678.9 858.59,678.9" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard purser</title></polygon>
+<rect x="889.27" y="662.26" width="29.64" height="14.56" fill="#e6e0d7"><title>Starboard purser · Desk</title></rect>
+<rect x="974.01" y="663.56" width="12.74" height="12.74" fill="#e6e0d7"><title>Starboard purser · Seat</title></rect>
+<rect x="920.47" y="663.56" width="20.54" height="13.26" fill="#e6e0d7"><title>Starboard purser · Press</title></rect>
+<polygon points="858.59,545 989.35,545 989.35,617.8 858.59,617.8" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>Starboard forward pantry</title></polygon>
+<rect x="861.19" y="601.94" width="20.54" height="13.26" fill="#e6e0d7"><title>Starboard forward pantry · Press</title></rect>
+<rect x="969.59" y="580.88" width="17.68" height="11.70" fill="#e6e0d7"><title>Starboard forward pantry · Basin</title></rect>
+<rect x="861.19" y="547.6" width="36.92" height="15.86" fill="#e6e0d7"><title>Starboard forward pantry · Desk</title></rect>
+<polygon points="1203.32,788.88 1274.64,788.88 1274.64,889.24 1203.32,889.24" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard Purser office</title></polygon>
+<polygon points="1274.64,788.88 1417.29,788.88 1417.29,889.24 1274.64,889.24" fill="#c7e6e4" stroke="#16394e" stroke-width="2.2"><title>Starboard Enquiry office</title></polygon>
+<polygon points="1417.29,761.58 1512.39,761.58 1512.39,897.82 1417.29,897.82" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-55</title></polygon>
+<rect x="1419.89" y="876.5" width="48.10" height="18.72" fill="#e6e0d7"><title>C-55 · Sofa</title></rect>
+<rect x="1482.23" y="880.92" width="27.56" height="14.30" fill="#e6e0d7"><title>C-55 · Desk</title></rect>
+<rect x="1419.37" y="862.46" width="12.74" height="12.74" fill="#e6e0d7"><title>C-55 · Seat</title></rect>
+<rect x="1468.77" y="876.76" width="12.48" height="18.98" fill="#e6e0d7"><title>C-55 · Basin</title></rect>
+<rect x="1442.77" y="763.66" width="20.54" height="13.26" fill="#e6e0d7"><title>C-55 · Press</title></rect>
+<text x="1464.84" y="834.7" font-size="15" text-anchor="middle">55</text>
+<polygon points="1512.39,761.58 1607.48,761.58 1607.48,897.82 1512.39,897.82" fill="#fff" stroke="#16394e" stroke-width="2.2"><title>C-57</title></polygon>
+<rect x="1583.04" y="844.0" width="21.84" height="51.22" fill="#aec5d2"><title>C-57 · Bed</title></rect>
+<rect x="1514.99" y="844.0" width="21.84" height="51.22" fill="#aec5d2"><title>C-57 · Bed</title></rect>
+<rect x="1586.42" y="810.46" width="18.98" height="12.48" fill="#e6e0d7"><title>C-57 · Basin</title></rect>
+<rect x="1543.07" y="882.48" width="20.54" height="13.26" fill="#e6e0d7"><title>C-57 · Press</title></rect>
+<rect x="1566.47" y="872.6" width="11.96" height="23.14" fill="#e6e0d7"><title>C-57 · Desk</title></rect>
+<rect x="1559.12" y="826.06" width="46.28" height="17.16" fill="#e6e0d7"><title>C-57 · Sofa</title></rect>
+<rect x="1592.66" y="794.86" width="12.74" height="12.74" fill="#e6e0d7"><title>C-57 · Seat</title></rect>
+<text x="1559.94" y="834.7" font-size="15" text-anchor="middle">57</text>
+<path d="M228.57 252.05L228.57 274.4" stroke="#008175" stroke-width="5"><title>X402</title></path>
+<path d="M228.57 334.27L228.57 356.63" stroke="#008175" stroke-width="5"><title>X403</title></path>
+<path d="M228.57 404.47L228.57 426.83" stroke="#008175" stroke-width="5"><title>X404</title></path>
+<path d="M228.57 498.72L228.57 521.08" stroke="#008175" stroke-width="5"><title>X405</title></path>
+<path d="M228.57 568.92L228.57 591.28" stroke="#008175" stroke-width="5"><title>X406</title></path>
+<path d="M228.57 663.17L228.57 685.53" stroke="#008175" stroke-width="5"><title>X407</title></path>
+<path d="M228.57 733.37L228.57 755.73" stroke="#008175" stroke-width="5"><title>X408</title></path>
+<path d="M228.57 815.6L228.57 837.95" stroke="#008175" stroke-width="5"><title>X409</title></path>
+<path d="M252.34 383.02L252.34 405.38" stroke="#008175" stroke-width="5"><title>X410</title></path>
+<path d="M252.34 442.82L252.34 465.18" stroke="#008175" stroke-width="5"><title>X411</title></path>
+<path d="M252.34 517.7L252.34 540.06" stroke="#008175" stroke-width="5"><title>X412</title></path>
+<path d="M252.34 549.94L252.34 572.3" stroke="#008175" stroke-width="5"><title>X413</title></path>
+<path d="M252.34 624.82L252.34 647.18" stroke="#008175" stroke-width="5"><title>X414</title></path>
+<path d="M252.34 684.62L252.34 706.98" stroke="#008175" stroke-width="5"><title>X415</title></path>
+<path d="M252.34 248.73L252.34 271.09" stroke="#008175" stroke-width="5"><title>X430</title></path>
+<path d="M252.34 328.03L252.34 350.39" stroke="#008175" stroke-width="5"><title>X431</title></path>
+<path d="M252.34 739.61L252.34 761.97" stroke="#008175" stroke-width="5"><title>X432</title></path>
+<path d="M252.34 820.21L252.34 842.57" stroke="#008175" stroke-width="5"><title>X433</title></path>
+<path d="M1013.12 379.38L1013.12 409.02" stroke="#008175" stroke-width="5"><title>X416</title></path>
+<path d="M420.51 377.3L440.79 377.3" stroke="#008175" stroke-width="5"><title>X418</title></path>
+<path d="M418.76 247.43L418.76 269.79" stroke="#008175" stroke-width="5"><title>X436</title></path>
+<path d="M418.76 328.03L418.76 350.39" stroke="#008175" stroke-width="5"><title>X437</title></path>
+<path d="M442.54 247.43L442.54 269.79" stroke="#008175" stroke-width="5"><title>X440</title></path>
+<path d="M442.54 328.03L442.54 350.39" stroke="#008175" stroke-width="5"><title>X441</title></path>
+<path d="M610.71 377.3L630.99 377.3" stroke="#008175" stroke-width="5"><title>X419</title></path>
+<path d="M608.96 270.44L608.96 292.8" stroke="#008175" stroke-width="5"><title>X444</title></path>
+<path d="M608.96 328.03L608.96 350.39" stroke="#008175" stroke-width="5"><title>X445</title></path>
+<path d="M632.73 247.43L632.73 269.79" stroke="#008175" stroke-width="5"><title>X448</title></path>
+<path d="M632.73 328.03L632.73 350.39" stroke="#008175" stroke-width="5"><title>X449</title></path>
+<path d="M800.9 377.3L821.18 377.3" stroke="#008175" stroke-width="5"><title>X420</title></path>
+<path d="M799.16 246.52L799.16 268.88" stroke="#008175" stroke-width="5"><title>X452</title></path>
+<path d="M799.16 328.03L799.16 350.39" stroke="#008175" stroke-width="5"><title>X453</title></path>
+<path d="M822.93 239.76L822.93 262.12" stroke="#008175" stroke-width="5"><title>X456</title></path>
+<path d="M822.93 328.03L822.93 350.39" stroke="#008175" stroke-width="5"><title>X457</title></path>
+<path d="M992.14 226.76L1010.34 226.76" stroke="#008175" stroke-width="5"><title>X464</title></path>
+<path d="M991.1 377.3L1011.38 377.3" stroke="#008175" stroke-width="5"><title>X421</title></path>
+<path d="M989.35 239.76L989.35 262.12" stroke="#008175" stroke-width="5"><title>X460</title></path>
+<path d="M989.35 328.03L989.35 350.39" stroke="#008175" stroke-width="5"><title>X461</title></path>
+<path d="M1013.12 239.76L1013.12 262.12" stroke="#008175" stroke-width="5"><title>X465</title></path>
+<path d="M1013.12 328.03L1013.12 350.39" stroke="#008175" stroke-width="5"><title>X466</title></path>
+<path d="M1181.29 328.42L1201.57 328.42" stroke="#008175" stroke-width="5"><title>X434</title></path>
+<path d="M1179.55 254.32L1179.55 276.68" stroke="#008175" stroke-width="5"><title>X467</title></path>
+<path d="M1179.55 338.82L1179.55 361.18" stroke="#008175" stroke-width="5"><title>X468</title></path>
+<path d="M325.41 411.1L345.69 411.1" stroke="#008175" stroke-width="5"><title>X422</title></path>
+<path d="M347.44 497.42L347.44 519.78" stroke="#008175" stroke-width="5"><title>X469</title></path>
+<path d="M414.98 411.1L437.34 411.1" stroke="#008175" stroke-width="5"><title>X423</title></path>
+<path d="M447.74 411.1L470.1 411.1" stroke="#008175" stroke-width="5"><title>X424</title></path>
+<path d="M581.4 411.1L603.76 411.1" stroke="#008175" stroke-width="5"><title>X425</title></path>
+<path d="M614.16 411.1L636.52 411.1" stroke="#008175" stroke-width="5"><title>X426</title></path>
+<path d="M747.82 411.1L770.18 411.1" stroke="#008175" stroke-width="5"><title>X427</title></path>
+<path d="M780.58 411.1L802.94 411.1" stroke="#008175" stroke-width="5"><title>X428</title></path>
+<path d="M863.79 411.1L886.15 411.1" stroke="#008175" stroke-width="5"><title>X429</title></path>
+<path d="M959.97 472.2L982.33 472.2" stroke="#008175" stroke-width="5"><title>X471</title></path>
+<path d="M1300.16 328.42L1320.44 328.42" stroke="#008175" stroke-width="5"><title>X435</title></path>
+<path d="M1203.32 231.96L1203.32 254.32" stroke="#008175" stroke-width="5"><title>X490</title></path>
+<path d="M1203.32 273.3L1203.32 295.66" stroke="#008175" stroke-width="5"><title>X491</title></path>
+<path d="M1322.19 231.96L1322.19 254.32" stroke="#008175" stroke-width="5"><title>X492</title></path>
+<path d="M1322.19 274.6L1322.19 296.96" stroke="#008175" stroke-width="5"><title>X493</title></path>
+<path d="M1512.39 256.92L1512.39 279.28" stroke="#008175" stroke-width="5"><title>X495</title></path>
+<path d="M1467.93 328.42L1490.29 328.42" stroke="#008175" stroke-width="5"><title>X497</title></path>
+<path d="M1578.62 328.42L1600.98 328.42" stroke="#008175" stroke-width="5"><title>X498</title></path>
+<path d="M1013.12 680.98L1013.12 710.62" stroke="#008175" stroke-width="5"><title>X417</title></path>
+<path d="M420.51 712.7L440.79 712.7" stroke="#008175" stroke-width="5"><title>X480</title></path>
+<path d="M418.76 739.61L418.76 761.97" stroke="#008175" stroke-width="5"><title>X438</title></path>
+<path d="M418.76 820.21L418.76 842.57" stroke="#008175" stroke-width="5"><title>X439</title></path>
+<path d="M442.54 739.61L442.54 761.97" stroke="#008175" stroke-width="5"><title>X442</title></path>
+<path d="M442.54 820.21L442.54 842.57" stroke="#008175" stroke-width="5"><title>X443</title></path>
+<path d="M610.71 712.7L630.99 712.7" stroke="#008175" stroke-width="5"><title>X481</title></path>
+<path d="M608.96 739.61L608.96 761.97" stroke="#008175" stroke-width="5"><title>X446</title></path>
+<path d="M608.96 797.2L608.96 819.56" stroke="#008175" stroke-width="5"><title>X447</title></path>
+<path d="M632.73 739.61L632.73 761.97" stroke="#008175" stroke-width="5"><title>X450</title></path>
+<path d="M632.73 820.21L632.73 842.57" stroke="#008175" stroke-width="5"><title>X451</title></path>
+<path d="M800.9 712.7L821.18 712.7" stroke="#008175" stroke-width="5"><title>X482</title></path>
+<path d="M799.16 739.61L799.16 761.97" stroke="#008175" stroke-width="5"><title>X454</title></path>
+<path d="M799.16 821.12L799.16 843.48" stroke="#008175" stroke-width="5"><title>X455</title></path>
+<path d="M822.93 739.61L822.93 761.97" stroke="#008175" stroke-width="5"><title>X458</title></path>
+<path d="M822.93 827.88L822.93 850.24" stroke="#008175" stroke-width="5"><title>X459</title></path>
+<path d="M992.14 863.24L1010.34 863.24" stroke="#008175" stroke-width="5"><title>X488</title></path>
+<path d="M991.1 712.7L1011.38 712.7" stroke="#008175" stroke-width="5"><title>X483</title></path>
+<path d="M989.35 739.61L989.35 761.97" stroke="#008175" stroke-width="5"><title>X462</title></path>
+<path d="M989.35 827.88L989.35 850.24" stroke="#008175" stroke-width="5"><title>X463</title></path>
+<path d="M1013.12 739.61L1013.12 761.97" stroke="#008175" stroke-width="5"><title>X484</title></path>
+<path d="M1013.12 827.88L1013.12 850.24" stroke="#008175" stroke-width="5"><title>X486</title></path>
+<path d="M1181.29 788.88L1201.57 788.88" stroke="#008175" stroke-width="5"><title>X494</title></path>
+<path d="M1179.55 813.32L1179.55 835.68" stroke="#008175" stroke-width="5"><title>X487</title></path>
+<path d="M1108.22 739.61L1108.22 761.97" stroke="#008175" stroke-width="5"><title>X485</title></path>
+<path d="M325.41 678.9L345.69 678.9" stroke="#008175" stroke-width="5"><title>X472</title></path>
+<path d="M347.44 570.22L347.44 592.58" stroke="#008175" stroke-width="5"><title>X470</title></path>
+<path d="M414.98 678.9L437.34 678.9" stroke="#008175" stroke-width="5"><title>X473</title></path>
+<path d="M447.74 678.9L470.1 678.9" stroke="#008175" stroke-width="5"><title>X474</title></path>
+<path d="M581.4 678.9L603.76 678.9" stroke="#008175" stroke-width="5"><title>X475</title></path>
+<path d="M614.16 678.9L636.52 678.9" stroke="#008175" stroke-width="5"><title>X476</title></path>
+<path d="M747.82 678.9L770.18 678.9" stroke="#008175" stroke-width="5"><title>X477</title></path>
+<path d="M780.58 678.9L802.94 678.9" stroke="#008175" stroke-width="5"><title>X478</title></path>
+<path d="M863.79 678.9L886.15 678.9" stroke="#008175" stroke-width="5"><title>X479</title></path>
+<path d="M959.97 617.8L982.33 617.8" stroke="#008175" stroke-width="5"><title>X489</title></path>
+<path d="M1208.13 788.88L1232.83 788.88" stroke="#008175" stroke-width="5"><title>X348</title></path>
+<path d="M1274.64 797.2L1274.64 819.56" stroke="#008175" stroke-width="5"><title>X349</title></path>
+<path d="M1512.39 810.72L1512.39 833.08" stroke="#008175" stroke-width="5"><title>X496</title></path>
+<path d="M1467.93 761.58L1490.29 761.58" stroke="#008175" stroke-width="5"><title>X550</title></path>
+<path d="M1578.62 761.58L1600.98 761.58" stroke="#008175" stroke-width="5"><title>X551</title></path>
+<circle cx="192.7" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="240.8" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="287.6" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="335.7" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="382.5" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="430.6" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="478.7" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="525.5" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="573.6" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="620.4" cy="216.1" r="4" fill="#be551c"/>
+<circle cx="668.5" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="715.3" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="763.4" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="811.5" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="858.3" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="906.4" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="953.2" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1001.3" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1048.1" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1096.2" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1144.3" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1191.1" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1239.2" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1286.0" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1310.7" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1357.5" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1405.6" cy="200.76" r="4" fill="#be551c"/>
+<circle cx="1429.0" cy="192.18" r="4" fill="#be551c"/>
+<circle cx="1500.5" cy="192.18" r="4" fill="#be551c"/>
+<circle cx="1523.9" cy="192.18" r="4" fill="#be551c"/>
+<circle cx="1572.0" cy="192.18" r="4" fill="#be551c"/>
+<circle cx="192.7" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="240.8" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="288.9" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="335.7" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="383.8" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="430.6" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="478.7" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="525.5" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="573.6" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="621.7" cy="873.9" r="4" fill="#be551c"/>
+<circle cx="668.5" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="716.6" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="763.4" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="811.5" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="858.3" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="906.4" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="954.5" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1001.3" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1049.4" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1096.2" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1144.3" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1192.4" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1215.8" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1262.6" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1310.7" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1358.8" cy="889.24" r="4" fill="#be551c"/>
+<circle cx="1429.0" cy="897.82" r="4" fill="#be551c"/>
+<circle cx="1500.5" cy="897.82" r="4" fill="#be551c"/>
+<circle cx="1525.2" cy="897.82" r="4" fill="#be551c"/>
+<circle cx="1572.0" cy="897.82" r="4" fill="#be551c"/>
+<text x="610" y="550" font-size="17" text-anchor="middle">First uptake and fan envelope held clear</text>
+<text x="1182" y="550" font-size="17" text-anchor="middle">Grand and lifts outside trial</text>
+<text x="240.46" y="945" font-size="16" text-anchor="middle">78.5F</text>
+<text x="430.65" y="945" font-size="16" text-anchor="middle">70.5F</text>
+<text x="620.85" y="945" font-size="16" text-anchor="middle">62.5F</text>
+<text x="811.04" y="945" font-size="16" text-anchor="middle">54.5F</text>
+<text x="1001.24" y="945" font-size="16" text-anchor="middle">46.5F</text>
+<text x="60" y="987" font-size="19" text-anchor="start">Green marks indicate trial entrances. Orange dots locate existing shell lights. Blue blocks preserve bed sizes. Ochre marks unresolved returns.</text>
+<text x="60" y="1023" font-size="18" text-anchor="start">Footprint test only. Door handing, berth use, private connections and access through the Grand still require a three-dimensional fit.</text>
+</g></svg>

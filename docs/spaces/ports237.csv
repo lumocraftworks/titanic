@@ -339,20 +339,20 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 561,E,starboard,50.950,-8.121,E044,0.183,,,Lining opened
 575,E,port,51.850,-8.138,E025,0.183,,,Lining opened
 576,F,port,51.900,-10.949,F020,0.212,,,Recessed through port
-578,F,starboard,51.950,-10.950,F028,0.213,,,Lining opened
+578,F,starboard,51.950,-10.950,F028,0.211,,,Lining opened
 581,E,starboard,52.800,-8.166,E044,0.182,,,Lining opened
 589,F,port,53.700,-10.992,F020,0.202,,,Recessed through port
-591,F,starboard,53.700,-10.992,F028,0.203,,,Lining opened
+591,F,starboard,53.700,-10.992,F023,0.202,,,Lining opened
 599,E,port,54.600,-8.199,E025,0.181,,,Lining opened
-600,F,starboard,54.650,-11.010,F023,0.198,,,Lining opened
+600,F,starboard,54.650,-11.010,F036,0.2,,,Lining opened
 601,E,starboard,54.650,-8.200,E044,0.181,,,Lining opened
 609,F,port,55.550,-11.026,F020,0.194,,,Recessed through port
 611,E,port,55.550,-8.216,E025,0.18,,,Lining opened
-621,F,starboard,56.450,-11.043,F036,0.191,,,Lining opened
+621,F,starboard,56.450,-11.043,F036,0.196,,,Lining opened
 622,E,starboard,56.450,-8.233,E045,0.18,,,Lining opened
 635,F,port,58.250,-11.076,F029,0.184,,,Lining opened
 636,E,port,58.300,-8.267,E026,0.179,,,Lining opened
-637,F,starboard,58.300,-11.077,F036,0.183,,,Lining opened
+637,F,starboard,58.300,-11.077,F036,0.185,,,Lining opened
 639,E,starboard,58.300,-8.267,E045,0.179,,,Lining opened
 644,E,port,59.200,-8.293,E026,0.176,,,Lining opened
 645,F,port,59.200,-11.093,F029,0.18,,,Lining opened

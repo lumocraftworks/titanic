@@ -97,4 +97,6 @@ def fit(ctx):
             nav['obstacles'].append(['m',t-.67,t+.67,hand*x-.77,hand*x+.77])
     w=Wing(ctx,'Bath',1,2.39)
     # The service recess now shares the floor of the transverse passage.
-    w.path([(q.passage['bathPassage'][0],55.12),(2.45,55.12),(12.74,55.12)])
+    inner,_,front,_=q.passage['bathPassage']
+    axis=(front+q.passage['bathUpperF'])/2
+    w.path([(inner,axis),(2.45,axis),(12.74,axis)])

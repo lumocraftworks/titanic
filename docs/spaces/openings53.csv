@@ -379,7 +379,7 @@ X690,Moving assembly,C,201.14,-4.4,Recess pair,C070 C336,model · 14b · fit inf
 X691,Moving assembly,C,206.75,-3.51,Public room entrance,C070 C072,model · 14b · fit inferred,746,ThirdRear,X695,Matching families
 X694,Moving assembly,C,201.14,4.4,Recess pair,C070 C337,model · 14b · fit inferred,747 748,ThirdSide ThirdSide,X690,Matching families
 X695,Moving assembly,C,206.75,3.51,Public room entrance,C070 C074,model · 14b · fit inferred,749,ThirdRear,X691,Matching families
-X726,Moving assembly,F,54.34,9.4869,Swimming bath,F028 F023,model · separate pool entrance · station and swing inferred,432,LeisureLeaf,,No reflected match
+X726,Moving assembly,F,52.3516,9.4869,Swimming bath,F028 F023,model · separate pool entrance · station and swing inferred,432,LeisureLeaf,,No reflected match
 X728,Moving assembly,F,60.98,10.1,Changing room,F034 F035,model · fit inferred,433,LeisureLeaf,,No reflected match
 X730,Moving assembly,F,70.52,9.3,Hot room,F037 F038,model · fit inferred,434,LeisureLeaf,,No reflected match
 X731,Moving assembly,F,58.8,10.98,Shampoo room,F036 F034,model · fit inferred,435,LeisureLeaf,,No reflected match

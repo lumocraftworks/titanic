@@ -1,7 +1,7 @@
 import {locationMenu,locationLink,readLocation,walkLink,readWalk} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
-import {cutaway,workingPassage} from './escape52.js'
+import {cutaway,cutawayTitle,workingPassage} from './escape52.js'
 import {sectionViewer} from './section52.js'
 import {dashboard} from './dashboard65.js'
 import {destinations} from './destinations.js'
@@ -784,7 +784,7 @@ async function init(){
    const button=$('climb')
    button.hidden=!!tour||!(section||canClimb)
    button.classList.toggle('section',!!section)
-   const title=section?'Cutaway · '+(section.up?(section.to.level==='T'?'to Boat Deck':'to E Deck'):'return to '+(section.row.id.startsWith('WORK')?'boiler '+section.row.id.slice(4):section.row.label)):'Climb'
+   const title=section?cutawayTitle(section):'Climb'
    if(button.textContent!==title)button.textContent=title
    const mobile=document.body.classList.contains('touch')
    let tip=lifts.hint||(overview||climb?'':guidance(pos))

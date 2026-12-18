@@ -429,21 +429,21 @@ F018,F,Racquets stair,plan envelope,1.4524,6.096,X104 X702 X703,,,,racquets rout
 F019,F,No. 6 boiler casing,comparative plate · extent inferred,14.4556,7.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
 F020,F,Main linen room,estimate,17.3736,8,X192,X962 X963,,,unreviewed,S18,,,,individual boundaries and access,,
 F021,F,Linen service and mending,estimate,17.3736,2,X192,,,X151 X153 X217 X218,unreviewed,S18,,,,individual boundaries and access,,
-F022,F,No. 5 boiler casing,F bath passage · boundary inferred,15.7044,8,,,,X217 X218,unreviewed,S18,,,,individual boundaries and access,,
-F023,F,Bath service strip and transverse passage,F bath passage · boundary inferred,1.6692,11.95,X154 X726,,,X1075,unreviewed,S18,,,,individual boundaries and access,,
-F024,F,Swimming bath changing cubicles,estimate,13.0744,1.37,X705 X706 X707 X708 X709 X710 X711 X712 X713 X714 X715 X716 X717,,,X1075,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F022,F,No. 5 boiler casing,F upper bath fit · frame and room boundaries inferred,13.716,8,,,,X217 X218,unreviewed,S18,,,,individual boundaries and access,,
+F023,F,Bath service strip and transverse passage,F upper bath fit · frame and room boundaries inferred,1.8288,11.95,X154 X726,X996,,X1075,unreviewed,S18,,,,individual boundaries and access,,
+F024,F,Swimming bath changing cubicles,F upper bath fit · frame and room boundaries inferred,10.9728,1.37,X705 X706 X707 X708 X709 X710 X711 X712 X713 X714 X715 X716 X717,,,X1075,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F025,F,Swimming bath · basin,plan envelope,9.144,4.2672,X724 X725,,,,basin,SB87–89 S33,30 × 14 ft,9.144 × 4.2672 m,,depth and ladder positions inferred,2026-12-15,
-F026,F,Poolside walk,plan envelope,9.144,1.12,X707 X708 X709 X710 X711 X712 X713 X714 X715 X720 X721,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F026,F,Poolside walk,plan envelope,9.144,1.12,X708 X709 X710 X711 X712 X713 X714 X715 X716 X717 X720 X721,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F027,F,Outboard bath surround,plan envelope,9.144,1.7628,X722 X723,,,X330,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-F028,F,Bath entrance and showers,F bath passage · boundary inferred,4.116,7.15,X716 X717 X718 X719 X721 X723 X725 X726,X996,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F028,F,Bath entrance and showers,F upper bath fit · frame and room boundaries inferred,2.1276,7.15,X718 X719 X721 X723 X725 X726,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F029,F,Stewards’ accommodation,estimate,17.3736,7,X1076,X964 X965 X966,,,unreviewed,S18,,,,individual boundaries and access,,
 F030,F,Electrical stores and bake service,estimate,17.3736,3,X320 X1076,,,X153 X156 X221 X222,unreviewed,S18,,,,individual boundaries and access,,
 F031,F,No. 4 casing,plan envelope,12.4028,10,,,,X221 X222,unreviewed,S18,,,,individual boundaries and access,,
-F032,F,Bath stair,plan envelope,4.9708,5.55,,,,X101,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-F033,F,Bath stair landing and lobby,plan envelope,4.9708,6.9,X154 X727,,,X101,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F032,F,Bath stair,F upper bath fit · frame and room boundaries inferred,6.7996,5.55,,,,X101,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F033,F,Bath stair landing and lobby,F upper bath fit · frame and room boundaries inferred,6.7996,6.9,X154 X727,,,X101,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F034,F,Turkish bath changing room,plan envelope,2.18,5.55,X728 X731,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F035,F,Turkish cooling room,plan envelope,6.22,8,X727 X728 X729,X998,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-F036,F,Massage and shampoo room,plan envelope,2.7908,5.55,X731,X997,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F036,F,Massage and shampoo room,F upper bath fit · frame and room boundaries inferred,4.6196,5.55,X731,X997,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F037,F,Temperate room,plan envelope,3.32,8,X729 X730,X999,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F038,F,Hot room,plan envelope,2.8628,5.16,X704 X730,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F039,F,Dining forward service and fans · port,plan envelope,5.8772,10.62,,X967,,X156 X225 X226 X878,unreviewed,S18,,,,individual boundaries and access,,
@@ -603,8 +603,8 @@ Lower001,Lower,Forepeak stores,estimate,8.3708,28,,,,X211 X212,unreviewed,S18,,,
 Lower002,Lower,No. 1 cargo lower,estimate,13.716,28,,,,X188 X189,unreviewed,S18,,,,individual boundaries and access,,
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,estimate,33.9064,1.52,X241 X254 X263,,,X316,unreviewed,S18,,,,individual boundaries and access,,
 Platform001,Platform,Standard compass platform,plan envelope,1.76,1.8,X092,,,,unreviewed,S18,,,,individual boundaries and access,,
-F075,F,Forward bath surround,plan envelope,2.4444,7.15,X705 X706 X720 X722 X724,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-F076,F,Swimming bath showers,F bath passage · boundary inferred,2.63,1.37,X718 X719,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F075,F,Forward bath surround,plan envelope,2.4444,7.15,X705 X706 X707 X720 X722 X724,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F076,F,Swimming bath showers,F upper bath fit · frame and room boundaries inferred,2.7432,1.37,X718 X719,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F077,F,Steam room,plan envelope,2.8628,2.84,X704,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 D065,D,Forward baths and inboard accommodation · reserve,estimate · forward partition study,6.18,8.83,,,,X1086,unreviewed,S18,,,,individual boundaries and access,,
 D066,D,Racquets stair head,estimate · forward partition study,6.18,2.1,X102 X700,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15

@@ -1,0 +1,102 @@
+id,station_m,x_m,axis,width_m,side_a,side_b
+X348,58.48,9.38,x,0.95,Starboard Grand return,Starboard Purser office
+X349,60.5632,10.13,s,0.86,Starboard Purser office,Starboard Enquiry office
+X402,20.3296,-10.8375,s,0.86,Forward transverse passage,C-8
+X403,20.3296,-7.675,s,0.86,Forward transverse passage,C-6
+X404,20.3296,-4.975,s,0.86,Forward transverse passage,C-4
+X405,20.3296,-1.35,s,0.86,Forward transverse passage,C-2
+X406,20.3296,1.35,s,0.86,Forward transverse passage,C-1
+X407,20.3296,4.975,s,0.86,Forward transverse passage,C-3
+X408,20.3296,7.675,s,0.86,Forward transverse passage,C-5
+X409,20.3296,10.8375,s,0.86,Forward transverse passage,C-7
+X410,21.244,-5.8,s,0.86,Forward transverse passage,Port forward alley
+X411,21.244,-3.5,s,0.86,Forward transverse passage,C-48
+X412,21.244,-0.62,s,0.86,Forward transverse passage,C-41
+X413,21.244,0.62,s,0.86,Forward transverse passage,Starboard store
+X414,21.244,3.5,s,0.86,Forward transverse passage,C-43
+X415,21.244,5.8,s,0.86,Forward transverse passage,Starboard forward alley
+X416,50.5048,-5.8,s,1.14,Port forward alley,Port Grand side
+X417,50.5048,5.8,s,1.14,Starboard forward alley,Starboard Grand side
+X418,28.102,-6.45,x,0.78,Port forward alley,Port branch 12
+X419,35.4172,-6.45,x,0.78,Port forward alley,Port branch 18
+X420,42.7324,-6.45,x,0.78,Port forward alley,Port branch 24
+X421,50.0476,-6.45,x,0.78,Port forward alley,Port branch 30
+X422,24.4444,-5.15,x,0.78,Port forward alley,Port wash passage
+X423,27.9292,-5.15,x,0.86,Port forward alley,C-50
+X424,29.1892,-5.15,x,0.86,Port forward alley,C-52
+X425,34.33,-5.15,x,0.86,Port forward alley,C-54
+X426,35.59,-5.15,x,0.86,Port forward alley,C-56
+X427,40.7308,-5.15,x,0.86,Port forward alley,C-58
+X428,41.9908,-5.15,x,0.86,Port forward alley,C-60
+X429,45.1912,-5.15,x,0.86,Port forward alley,Port steward
+X430,21.244,-10.965,s,0.86,Forward transverse passage,C-12
+X431,21.244,-7.915,s,0.86,Forward transverse passage,C-10
+X432,21.244,7.915,s,0.86,Forward transverse passage,C-9
+X433,21.244,11.015,s,0.86,Forward transverse passage,C-11
+X434,57.3628,-8.33,x,0.78,Port Grand return,Port branch 36
+X435,61.9348,-8.33,x,0.78,Port Grand return,Port single cabin passage
+X436,27.6448,-11.015,s,0.86,C-14,Port branch 12
+X437,27.6448,-7.915,s,0.86,Port bath and WC 14,Port branch 12
+X438,27.6448,7.915,s,0.86,Starboard bath and WC 15,Starboard branch 11
+X439,27.6448,11.015,s,0.86,C-15,Starboard branch 11
+X440,28.5592,-11.015,s,0.86,Port branch 12,C-18
+X441,28.5592,-7.915,s,0.86,Port branch 12,C-16
+X442,28.5592,7.915,s,0.86,Starboard branch 11,C-17
+X443,28.5592,11.015,s,0.86,Starboard branch 11,C-19
+X444,34.96,-10.13,s,0.86,C-20,Port branch 18
+X445,34.96,-7.915,s,0.86,Port bath and WC 20,Port branch 18
+X446,34.96,7.915,s,0.86,Starboard bath and WC 21,Starboard branch 19
+X447,34.96,10.13,s,0.86,C-21,Starboard branch 19
+X448,35.8744,-11.015,s,0.86,Port branch 18,C-24
+X449,35.8744,-7.915,s,0.86,Port branch 18,C-22
+X450,35.8744,7.915,s,0.86,Starboard branch 19,C-23
+X451,35.8744,11.015,s,0.86,Starboard branch 19,C-25
+X452,42.2752,-11.05,s,0.86,C-26,Port branch 24
+X453,42.2752,-7.915,s,0.86,Port bath and WC 26,Port branch 24
+X454,42.2752,7.915,s,0.86,Starboard bath and WC 27,Starboard branch 25
+X455,42.2752,11.05,s,0.86,C-27,Starboard branch 25
+X456,43.1896,-11.31,s,0.86,Port branch 24,C-30
+X457,43.1896,-7.915,s,0.86,Port branch 24,C-28
+X458,43.1896,7.915,s,0.86,Starboard branch 25,C-29
+X459,43.1896,11.31,s,0.86,Starboard branch 25,C-31
+X460,49.5904,-11.31,s,0.86,C-32,Port branch 30
+X461,49.5904,-7.915,s,0.86,Port bath and WC 32,Port branch 30
+X462,49.5904,7.915,s,0.86,Starboard bath and WC 33,Starboard branch 31
+X463,49.5904,11.31,s,0.86,C-33,Starboard branch 31
+X464,50.0476,-12.24,x,0.7,Port branch 30,Port light locker
+X465,50.5048,-11.31,s,0.86,Port branch 30,C-36
+X466,50.5048,-7.915,s,0.86,Port branch 30,C-34
+X467,56.9056,-10.75,s,0.86,C-38,Port branch 36
+X468,56.9056,-7.5,s,0.86,Port Grand return,Port bath and WC 38
+X469,24.9016,-1.4,s,0.86,Port wash passage,Port lavatory
+X470,24.9016,1.4,s,0.86,Starboard wash passage,Starboard lavatory
+X471,48.8904,-2.8,x,0.86,Port steward,Port service
+X472,24.4444,5.15,x,0.78,Starboard forward alley,Starboard wash passage
+X473,27.9292,5.15,x,0.86,Starboard forward alley,Starboard linen
+X474,29.1892,5.15,x,0.86,Starboard forward alley,C-45
+X475,34.33,5.15,x,0.86,Starboard forward alley,C-47
+X476,35.59,5.15,x,0.86,Starboard forward alley,C-49
+X477,40.7308,5.15,x,0.86,Starboard forward alley,C-51
+X478,41.9908,5.15,x,0.86,Starboard forward alley,C-53
+X479,45.1912,5.15,x,0.86,Starboard forward alley,Starboard purser
+X480,28.102,6.45,x,0.78,Starboard forward alley,Starboard branch 11
+X481,35.4172,6.45,x,0.78,Starboard forward alley,Starboard branch 19
+X482,42.7324,6.45,x,0.78,Starboard forward alley,Starboard branch 25
+X483,50.0476,6.45,x,0.78,Starboard forward alley,Starboard branch 31
+X484,50.5048,7.915,s,0.86,Starboard branch 31,C-35
+X485,54.1624,7.915,s,0.86,C-35,Starboard bath and WC 39
+X486,50.5048,11.31,s,0.86,Starboard branch 31,C-37
+X487,56.9056,10.75,s,0.86,C-39,Starboard branch 39
+X488,50.0476,12.24,x,0.7,Starboard branch 31,Starboard light locker
+X489,48.8904,2.8,x,0.86,Starboard purser,Starboard forward pantry
+X490,57.82,-11.61,s,0.86,Port branch 36,C-42
+X491,57.82,-10.02,s,0.86,Port branch 36,C-40
+X492,62.392,-11.61,s,0.86,C-46,Port single cabin passage
+X493,62.392,-9.97,s,0.86,C-44,Port single cabin passage
+X494,57.3628,9.38,x,0.78,Starboard Grand return,Starboard branch 39
+X495,69.7072,-10.65,s,0.86,C-62,C-64
+X496,69.7072,10.65,s,0.86,C-55,C-57
+X497,68.4272,-8.33,x,0.86,Port suite alley,C-62
+X498,72.6848,-8.33,x,0.86,Port suite alley,C-64
+X550,68.4272,8.33,x,0.86,Starboard suite alley,C-55
+X551,72.6848,8.33,x,0.86,Starboard suite alley,C-57

@@ -430,12 +430,12 @@ F019,F,No. 6 boiler casing,void,,,
 F020,F,Main linen room,sampled,f,-6.233,43.085
 F021,F,Linen service and mending,sampled,f,-5.36,42.18
 F022,F,No. 5 boiler casing,void,,,
-F023,F,Bath service strip and transverse passage,sampled,Bath,2.87,55.848
-F024,F,Swimming bath changing cubicles,sampled,Bath,6.619,39.685
+F023,F,Bath service strip and transverse passage,sampled,Bath,2.87,54.02
+F024,F,Swimming bath changing cubicles,sampled,Bath,6.619,39.158
 F025,F,Swimming bath · basin,unconfirmed,,,
-F026,F,Poolside walk,sampled,Bath,7.48,50.073
-F027,F,Outboard bath surround,sampled,Bath,12.705,41.232
-F028,F,Bath entrance and showers,sampled,Bath,9.487,54.187
+F026,F,Poolside walk,sampled,Bath,7.48,50.055
+F027,F,Outboard bath surround,sampled,Bath,12.705,41.259
+F028,F,Bath entrance and showers,sampled,Bath,9.487,52.133
 F029,F,Stewards’ accommodation,sampled,f,-7.22,59.15
 F030,F,Electrical stores and bake service,sampled,f,-5.58,70.04
 F031,F,No. 4 casing,void,,,
@@ -603,8 +603,8 @@ Lower001,Lower,Forepeak stores,unconfirmed,,,
 Lower002,Lower,No. 1 cargo lower,sampled,ForeLower,-1.1,-21.77
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,sampled,Pipe,0,-11.29
 Platform001,Platform,Standard compass platform,sampled,Q,0,91.567
-F075,F,Forward bath surround,sampled,Bath,7.48,40.907
-F076,F,Swimming bath showers,sampled,Bath,6.619,52.705
+F075,F,Forward bath surround,sampled,Bath,7.48,40.881
+F076,F,Swimming bath showers,sampled,Bath,6.619,50.294
 F077,F,Steam room,sampled,Bath,11.318,71.89
 D065,D,Forward baths and inboard accommodation · reserve,unconfirmed,,,
 D066,D,Racquets stair head,sampled,d,3.98,19.997

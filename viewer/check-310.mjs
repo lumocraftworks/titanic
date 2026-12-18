@@ -118,10 +118,14 @@ for(const boundary of [front,trial.F]){
 // A rigid translation of the present F wall would intrude on the showers.
 const third=nav.areas.filter(([k,a,b,l,r])=>k==='f'&&a<trial.E&&b>=lower.E&&r>5.48)
 assert(third.some(([,,,,r])=>r>11))
-assert(nav.obstacles.some(([k,a,b,l,r])=>k==='Bath'&&a<centre&&b>front&&l<=5.53&&r>=6.8))
+assert(!nav.obstacles.some(([k,a,b,l,r])=>k==='Bath'&&a<centre&&b>front+.05&&l<=5.53&&r>=6.8))
+assert(near(q.passage.bathUpperF,trial.F)&&near(q.passage.bathPassage[2],front))
+assert(near(q.passage.bathCubicles[1],end))
 const shift=trial.F-lower.F
-const oldBench=nav.obstacles.find(([k,a,b,l,r])=>k==='Bath'&&near(l,12.09)&&near(r,12.67)&&a>51&&b<54.4)
-assert(oldBench&&oldBench[1]+shift<poolAft&&oldBench[3]<basinRight)
+const oldBench=[null,53.07-1.20,53.07+1.20,12.09,12.67]
+const bench=nav.obstacles.find(([k,a,b,l,r])=>k==='Bath'&&near(l,12.09)&&near(r,12.67)&&a>51&&b<54.4)
+assert(near(bench[1],51.31)&&near(bench[2],52.21))
+assert(oldBench[1]+shift<poolAft&&oldBench[3]<basinRight)
 console.log('Unshifted E trial pitch',width,'m, rigid bench overlap',poolAft-oldBench[1]-shift,'m')
 
 // A hard obstacle is expanded by the same 210 mm visitor radius as the
@@ -131,7 +135,7 @@ const plates=nav.leaves.filter(d=>d.gate305==='X154'||d.label==='Swimming bath')
 assert.equal(plates.length,2)
 const obstacles=[]
 const barrier=(a,b,l,r)=>obstacles.push(['Bath',a,b,l,r])
-const move=plates.map(d=>({...d,s:d.slide?trial.F+(d.s-lower.F):front}))
+const move=plates.map(d=>({...d}))
 const system=doorSystem(move,[],obstacles)
 for(const door of system.leaves){
  const {s,x,w}=door
@@ -139,7 +143,7 @@ for(const door of system.leaves){
  const half=door.slide?w/2:.44,z=door.slide?trial.F:front
  barrier(z-wall,z+wall,2.05,x-half)
  barrier(z-wall,z+wall,x+half,13.065)
- if(door.slide)barrier(z+.046,z+.275,x+half,x+half+door.slide+.08)
+ if(door.slide)barrier(z-.275,z-.046,x+half,x+half+door.slide+.08)
  system.set(door,true)
 }
 system.advance(1)
@@ -184,16 +188,17 @@ for(const s of [end+.75*pitch,end+2.25*pitch])track([[7.48,s],[6.35,s]])
 console.log('Transverse trial and pool turn',points,'plan samples')
 
 // The longitudinal passage is a separate problem. The proposed cooling
-// partition would cross the outer end of the slide parked on its aft face.
+// partition would cross the slide on the aft face. The study 314
+// fit moves the slide and gear forward of the projected partition.
 const lateral=row=>(row-425)*14.02/396
 const axis=outboard,pass=3.5*.3048
 const cool=axis-pass/2-17*.3048
 assert(near(lateral(678),axis-pass/2,.05)&&near(lateral(709),axis+pass/2,.05))
 assert(near(lateral(533),cool,.07))
 const d=system.leaves.find(v=>v.slide),limit=d.x+d.slide+d.w/2+.036
-assert(d.x+d.slide-d.w/2<cool&&cool<limit)
+assert(d.x+d.slide-d.w/2<cool&&cool<limit&&near(d.s,trial.F-.115))
 assert(nav.leisureFit.some(([k,label,x])=>k==='Bath'&&label==='Shampoo slab'&&Math.abs(x-axis)<.40))
-console.log('Predicted cooling boundary',cool,'slide reaches',limit,'conflict',limit-cool)
+console.log('Predicted cooling boundary',cool,'slide reaches',limit,'aft-face trial conflict averted',limit-cool)
 
 
 // Probe what a forward extension of the present landing would cover.
@@ -220,14 +225,22 @@ function cast(x,y,s,dx,dy,ds,d){
  return ray.intersectObjects(meshes,false)[0]
 }
 
-let below=Infinity,above=Infinity
+let below=Infinity,above=Infinity,rails=0
 for(let ix=0;ix<=20;ix++)for(let i=0;i<15;i++){
  const x=2.1+.095*ix,s=52.41+.120*i,z=floor(x,-s,'Bath')
  const down=cast(x,z-.18,s,0,-1,0,12)
  const up=cast(x,z+.10,s,0,1,0,4)
  assert(down&&up,[x,s])
  below=Math.min(below,down.distance)
- above=Math.min(above,up.distance)
+ // Study 314 parks the plate on this face. Check the guide against the
+ // measured door datum independently of the clear passage overhead.
+ if(up.object.userData.name==='shell.SaloonGuide.iron'){
+   const door=plates.find(d=>d.gate305==='X154')
+   assert(Math.abs(s-door.s)<.061&&Math.abs(up.point.y-door.z-door.h-.017)<.001)
+   assert(up.distance+.10>door.h)
+   rails++
+ }else above=Math.min(above,up.distance)
 }
 console.log('315 candidate floor probes, nearest below and above probe origins',below,above)
-assert(below>2.5&&above>1.90)
+assert(rails>0&&below>2.5&&above>1.90)
+console.log(rails,'additional checks on the fixed upper guide')

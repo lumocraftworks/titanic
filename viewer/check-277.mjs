@@ -45,7 +45,7 @@ for(const offset of [-.28,0,.28]){
   const t=s+offset
   const descent=[[port+offset,cross,'e'],[port+offset,t,'8'],[2.35,t,'Bath']]
   const routes=[
-    [[-5.78,cross,'E'],...descent,[inner.x,t,'Bath'],[inner.x,55.12,'Bath'],[pool.x,55.12,'Bath'],[pool.x,53.2,'Bath']],
+    [[-5.78,cross,'E'],...descent,[inner.x,t,'Bath'],[inner.x,53.266,'Bath'],[pool.x,53.266,'Bath'],[pool.x,51.08,'Bath']],
     [[6.85,cross,'E'],...descent,[7.36,t,'Bath'],[7.36,61.47,'Bath']]
   ]
   for(const path of routes)for(const route of [path,[...path].reverse()])for(const speed of [1,3,6]){

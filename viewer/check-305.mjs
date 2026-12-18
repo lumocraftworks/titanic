@@ -8,7 +8,9 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {nav,q,clear,floor,walk,useDoorCollision,zone} from './walk.js'
 import {doorSystem} from './doors.js'
 
-const {spaces,links,bulkheads:{F}}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
+const {spaces,links,bulkheads:{F:lowerF}}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
+const F=q.passage.bathUpperF
+assert(Math.abs(lowerF-F-1.8288)<.0001)
 const gate=n=>links.find(o=>o.id==='X'+n)
 const near=(x,y,limit=.001)=>Math.abs(x-y)<limit
 const [inner,outer,front,left]=q.passage.bathPassage
@@ -18,18 +20,18 @@ assert.deepEqual(gate(154).points,[['F',F,inner,'Bath']])
 assert.deepEqual(gate(726).points,[['F',front,outer]])
 assert.equal(gate(1075).kind,'review')
 assert.deepEqual(covers(inner,front-.10),['F022'])
-assert.deepEqual(covers(left-.10,55.12),['F022'])
+assert.deepEqual(covers(left-.10,53.266),['F022'])
 assert.deepEqual(covers(4.55,front-.10),['F023'])
 assert.deepEqual(covers(6,front-.10),['F076'])
 assert.deepEqual(covers(outer,front-.10),['F028'])
 assert.deepEqual(covers(outer,F+.10),['F036'])
-assert.equal(zone(inner,-55.12,'Bath'),'F Deck · Bath passage')
-for(let i=0;i<=100;i++)assert.deepEqual(covers(left+.1+.105*i,55.12),['F023'])
+assert.equal(zone(inner,-53.266,'Bath'),'F Deck · Bath passage')
+for(let i=0;i<=100;i++)assert.deepEqual(covers(left+.1+.105*i,53.266),['F023'])
 // The full partition replaces the final shower divider and must clear
-// the brass lip of light 600. First proposal at s 54.47 fouled that lip.
-assert(near(front,52.16+2*1.09)&&near(front-.045,gate(719).points[0][1]+gate(719).width/2))
-const lip=1.14*.383*.38
-assert(54.65-lip-(front+.045)>.09)
+// the nearest forward port at 51.95 m after the study 314 refit.
+assert(near(front,49.6084+2*1.3716)&&near(front-.045,gate(719).points[0][1]+gate(719).width/2))
+const lip=1.14*.383*.30
+assert(front-.045-(51.95+lip)>.22)
 assert(!clear(outer,-F,'Bath')&&!clear(5.98,-F,'Bath')&&!clear(5.48,-45.173,'Bath'))
 
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
@@ -38,7 +40,7 @@ const pool=sys.leaves.find(o=>o.label==='Swimming bath')
 assert(d.level==='Bath'&&d.ux===-1&&near(d.w,.9144)&&near(d.h,1.9812)&&near(d.x,inner))
 assert(d.slide>d.w&&near(pool.x,outer)&&near(pool.s,front)&&!pool.slide)
 const group=new Group(),sceneMeshes=[]
-const bounds=new Box3(new Vector3(1.8,-21,53),new Vector3(13.2,-9,56.9))
+const bounds=new Box3(new Vector3(1.8,-21,52),new Vector3(13.2,-9,56.9))
 function index(o){
  if(!bounds.intersectsBox(new Box3().setFromObject(o)))return
  o.material.side=DoubleSide
@@ -94,7 +96,7 @@ sys.set(pool,true)
 sys.advance(1)
 assert(clear(outer,-front,'Bath')&&!clear(outer,-F,'Bath'))
 let walks=0,supports=0,headroom=Infinity
-for(const y of [54.86,55.12,55.54]){
+for(const y of [52.98,53.266,53.56]){
  for(let i=0;i<=210;i++){
   const x=2.45+i*.049
   assert(clear(x,-y,'Bath'),[x,y])
@@ -116,7 +118,7 @@ for(const y of [54.86,55.12,55.54]){
 assert(headroom>2.30)
 let below=Infinity,lower=0
 for(let i=0;i<=20;i++)for(let j=0;j<15;j++){
- const x=2.10+.095*i,s=54.40+.107*j,h=floor(x,-s,'Bath')
+ const x=2.10+.095*i,s=52.41+.120*j,h=floor(x,-s,'Bath')
  const under=cast(sceneMeshes,x,s,h-.18,-1,0,12)
  assert(under&&under.distance>2.50,[x,s,under?.distance,under?.object.userData.name])
  below=Math.min(below,under.distance)

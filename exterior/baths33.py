@@ -27,7 +27,9 @@ def build(q,nav,area,solid,box):
     def floor(u,v,x,y):
         area('Bath',u,v,x,y)
         box('shell','deck',(x+y)/2,(u+v)/2,z-.105,y-x,v-u,.105)
-    u,v=38.6356,56.0092
+    # The upper starboard return is independent of the lower frame schedule.
+    u,cubicleEnd=q.passage['bathCubicles']
+    v=q.passage['bathUpperF']
     inner,poolDoor,front,edgeIn=q.passage['bathPassage']
     edge=13.065
     outer=13.52
@@ -56,7 +58,7 @@ def build(q,nav,area,solid,box):
     # F inner slide behind the stair. Keep the outer steelwork solid until
     # the inboard cooling room and outboard passage can be refitted together.
     from slides287 import opening
-    opening(v,1,foot,edge,z,nav,solid,box,'Bath',inner,2.47)
+    opening(v,1,foot,edge,z,nav,solid,box,'Bath',inner,2.47,face=-1)
     wall(foot,v,s-w/2,along=True)
     wall(foot,s+w/2,60.98,along=True)
     wall(60.98,foot,edge,[(7.36,1.36,''),(10.1,.91,'Changing room')])
@@ -73,15 +75,16 @@ def build(q,nav,area,solid,box):
     wall(11.16,72.37,73.3828,along=True)
     box('shell','chalk',11.16,71.89,z+2.05,.09,.96,.42)
     # 13 pool cubicles and two shower stalls.
-    for j in range(14):
-        t=39.1+j*.97
+    # The forward wall and first shower already close the end bays.
+    for j in range(1,13):
+        t=u+j*(cubicleEnd-u)/13
         solid('Bath',t-.021,t+.021,5.52,6.85,1.99,'deck')
     # The new partition closes the after shower. Avoid a coplanar divider.
     for j in range(2):
-        t=52.16+j*1.09
+        t=cubicleEnd+j*(front-cubicleEnd)/2
         solid('Bath',t-.038,t+.038,5.52,6.85,2.21)
     # Low service bench clear of stair and both passage lines.
-    for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,53.07,.58,2.40)]:
+    for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,51.76,.58,.90)]:
         nav['obstacles'].append(['Bath',t-S/2,t+S/2,x-X/2,x+X/2])
     # Study 298. Two runs turn at a single level landing below E. The
     # starboard end and F bulkhead are unchanged from the transverse study.
@@ -147,30 +150,33 @@ def fit(q,nav,batches,deck):
             turn(d,'iron',u,j*.34,[(0,.081),(.014,.081),(.04,.047),(.067,.031)])
         for i in range(7):seat(d,'deck',0,-j*.1,-.205-.267*i,.56,.146,.038,.029,.007)
         nav['obstacles'].append(['Bath',min(t,t-j*.4),max(t,t-j*.4),x-.32,x+.32])
+    start,end=q.passage['bathCubicles']
+    width=(end-start)/13
+    stall=(q.passage['bathPassage'][2]-end)/2
     for i in range(13):
-        s=39.585+i*.97
-        d=piece('Cubicle seat',5.81,s,.78,.39,True)
-        bench(d,.78,.39)
+        s=start+(i+.5)*width
+        d=piece('Cubicle seat',5.81,s,.73,.39,True)
+        bench(d,.73,.39)
         d=part('Curtain',6.79,s,(0,1))
-        d.rod('buff',(-.48,0,1.94),(.48,0,1.94),.014,True)
+        d.rod('buff',(-width/2+.027,0,1.94),(width/2-.027,0,1.94),.014,True)
         for k in range(5):
-            u=-.44+k*.057
+            u=-.339+k*.042
             d.pipe('buff',[(u,.027*cos(j*pi/6),1.936+.044*sin(j*pi/6)) for j in range(13)],.005,True)
             for j in [-1,1]:d.rod('chalk',(u+.014*j,.021*j,.17),(u+.014*j,.015*j,1.91),.022,True)
-        nav['obstacles'].append(['Bath',s-.48,s-.185,6.73,6.85])
+        nav['obstacles'].append(['Bath',s-.379,s-.13,6.73,6.85])
         d=part('Hook',5.57,s,(0,1))
         d.pipe('buff',[(0,0,1.68),(0,.087,1.68),(0,.105,1.72)],.012,True)
-    for s in [52.705,53.795]:
+    for s in [end+.5*stall,end+1.5*stall]:
         d=part('Shower',5.62,s,(0,1))
         d.pipe('buff',[(0,0,.02),(0,0,2.16),(0,.034,2.23),(0,.11,2.26),(0,.53,2.26),(0,.53,2.16)],.017,True)
         turn(d,'buff',0,.53,[(2.08,.126),(2.11,.126),(2.151,.06),(2.18,.022)])
         turn(d,'iron',0,.53,[(0,.102),(.009,.102)])
         d.rod('buff',(0,0,.98),(0,.103,.98),.028,True)
         d.rod('buff',(-.081,.11,.98),(.081,.11,.98),.013,True)
-    for s in [52.705,53.795]:
+    for s in [end+.5*stall,end+1.5*stall]:
         nav['leisureFit'].append(['Bath','Shower',5.62,s,.53,.25])
     bench(part('Waiting',3.6,60.52),2.7,.56)
-    bench(part('Pool bench',12.38,53.07,(0,1)),2.40,.58)
+    bench(part('Pool bench',12.38,51.76,(0,1)),.90,.58)
     for i in range(3):
         d=piece('Column',8.85+i*1.7,63.07,.38,.38)
         turn(d,'deck',0,0,[(0,.186),(.12,.186),(.19,.136),(.22,.157),(.27,.129),

@@ -273,6 +273,8 @@ import './check-308.mjs'
 import './check-309.mjs'
 import './check-310.mjs'
 import './check-311.mjs'
+import './check-314.mjs'
+import './check-315.mjs'
 import './check-283-register.mjs'
 import './check-returns277.mjs'
 

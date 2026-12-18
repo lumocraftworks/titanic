@@ -61,7 +61,8 @@ for(const {id,top} of escapes){
  }
 }
 useDoorCollision(null)
-console.log('Ten working passage approaches to the escape stair passed at three speeds')
+assert.equal(escapes.filter(({top})=>top.level==='E').length,9)
+console.log('Nine working passage approaches to the escape stair passed at three speeds')
 for(const [n,x,s,t] of nav.ladders51){
  const head=ladder({x,y:-s,level:'ER'})
  const {base,id}=escapes.find(row=>row.id===(x<0?'FIDLEY':'WORK')+n)

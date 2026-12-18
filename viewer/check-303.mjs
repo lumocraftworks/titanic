@@ -11,10 +11,10 @@ import {doorSystem} from './doors.js'
 const {links,spaces,bulkheads}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const link=id=>links.find(l=>l.id==='X'+id)
 const box=id=>spaces.find(o=>o.id==='F'+id).box
-const F=bulkheads.F,[station,foot]=q.bathStair
+const F=q.passage.bathUpperF,[station,foot]=q.bathStair
 const [[,a,b]]=link(154).points,[[,s,p]]=link(726).points,[[,t,c]]=link(727).points
 const near=(u,v,tol=.001)=>Math.abs(u-v)<tol
-assert(near(a,F)&&s<F&&near(s,54.34)&&near(b,2.8702)&&near(p,9.4869))
+assert(near(a,F)&&s<F&&near(s,52.3516)&&near(b,2.8702)&&near(p,9.4869))
 assert.deepEqual(link(154).spaces,['F023','F033'])
 assert.deepEqual(link(726).spaces,['F028','F023'])
 const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
@@ -48,8 +48,8 @@ for(const [door,row] of [[inner,507],[outer,696]]){
 }
 assert(inner.x-inner.w/2>lobby[2]&&inner.x+inner.w/2<casing[3])
 assert(outer.x-outer.w/2>massage[2]&&outer.x+outer.w/2<massage[3])
-// Whole model door axes projected vertically are currently unusable on E.
-assert(!clear(inner.x,-F,'e')&&!clear(outer.x,-F,'E'))
+// The revised outer axis now reaches clear floor on E. No control is implied.
+assert(!clear(inner.x,-F,'e')&&clear(outer.x,-F,'E'))
 assert(clear(inner.x,-q.passage.liftApproach,'e'))
 assert(clear(outer.x,-q.passage.liftApproach,'E'))
 // F plan printed lines at the transverse stair compared with E lobby gates.
@@ -110,9 +110,9 @@ for(const [x,w,h] of [[outer.x,outer.w,outer.h],[5.98,.88,2.04]])for(const dx of
   assert(hit&&near(hit.point.z,F-.046,.006),[x,dx,z,hit?.point.z])
  }
 }
-const line=55.12
-const passage=F-(703-649)*(F-bulkheads.E)/(1132-649)
-assert(passage<s&&near(s,54.34)&&s<line&&line<F)
+const line=(F+s)/2
+const passage=F-(703-649)*.9144/((1132-649)/18)
+assert(near(passage,s,.02)&&near(s,52.3516)&&s<line&&line<F)
 assert(!nav.obstacles.some(([k,start,end,l,r])=>
  k==='Bath'&&start<line&&line<end&&l<4.07&&r>4.07))
 const slab=nav.leisureFit.find(([k,label,x])=>k==='Bath'&&label==='Shampoo slab'&&x<10)
@@ -154,7 +154,7 @@ function probe(x,s,key){
 for(const off of [-.10,0,.10]){
  const y=station+off
  for(const [key,route] of Object.entries({
-  pool:[[foot+.8,y],[b+off,y],[b+off,line+off],[p+off,line+off],[p+off,53.2],[7.45+off,53.2],[7.45+off,50.65]],
+  pool:[[foot+.8,y],[b+off,y],[b+off,line+off],[p+off,line+off],[p+off,51.08],[7.45+off,51.08],[7.45+off,50.65]],
   cooling:[[foot+.8,y],[c+off,y],[c+off,t+.55],[7.84+off,t+.55],[7.84+off,63.2]]
  })){
   for(let i=1;i<route.length;i++){
@@ -200,6 +200,25 @@ for(const off of [-.10,0,.10]){
  }
 }
 assert.equal(eRuns,18)
+// Study 314. Test the vertical projection on E. Even with clear floor
+// there, the route crosses the inferred E044 threshold, not a known
+// passage. This test is no evidence for the location of a control.
+const projection=spaces.filter(o=>o.deck==='E'&&o.box[0]<F&&F<o.box[1]&&o.box[2]<outer.x&&outer.x<o.box[3])
+assert.deepEqual(projection.map(o=>o.id),['E044'])
+let pairs314=0,low314=Infinity
+for(const dx of [-.429,0,.429])for(let i=0;i<=100;i++){
+ const x=outer.x+dx,y=gate+(F-gate)*i/100
+ assert(clear(x,-y,'E'))
+ for(const offset of [-.21,0,.21]){
+   const z=floor(x+offset,-y,'E')
+   const support=cast(x+offset,z+.1,y,0,-1,0,.15)
+   const top=cast(x+offset,z+.1,y,0,1,0,4)
+   assert(support&&near(support.distance,.10,.045)&&top&&top.distance+.10>1.82)
+   low314=Math.min(low314,top.distance+.10)
+   pairs314++
+ }
+}
+console.log('E044 outer axis trial',pairs314,'pairs, minimum',low314)
 console.log(eRuns,'E approach walks,',eSamples,'supports,',eSamples*9,'overhead rays, minimum',eMinimum)
 
 useDoorCollision()

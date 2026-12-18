@@ -846,11 +846,39 @@ def fit282(number,box,*returns,name=None,deck='Boat'):
 # Study 305. Preserve existing link numbers through the proposal pass.
 # Reserve the end of F022 once, leaving the forward service strip unfitted.
 inner305,pool305,front305,side305=q['passage']['bathPassage']
-aft305=LIMITS['F']
+# Study 314. Refit after generating the original IDs. Only the bathing
+# suite adopts the upper F line. The machinery and port proposals retain
+# the reference schedule until their own returns can be resolved.
+aft305=q['passage']['bathUpperF']
+start314,end314=q['passage']['bathCubicles']
+grade314='F upper bath fit · frame and room boundaries inferred'
+for n314 in [24,32,33,36]:
+    o314=byid[f'F{n314:03}']
+    a314,b314,l314,r314=o314['box']
+    fit282(n314,(start314,end314,l314,r314) if n314==24 else (aft305,b314,l314,r314),deck='F')
+    o314['grade']=grade314
+    for v314 in o314['strip']:
+        v314[2]=min(v314[2],round(boundary('F',v314[0]),4))
+for i314 in range(15):
+    link314=links[704+i314]
+    if i314<13:
+        t314=start314+(i314+.5)*(end314-start314)/13+.10
+        space314='F024'
+        assert link314['name']=='Cubicle '+str(i314+1)
+        link314['width']=.44
+    else:
+        t314=end314+(i314-12.5)*(front305-end314)/2
+        space314='F076'
+        assert link314['name']=='Shower'
+        link314['width']=round((front305-end314)/2-.09,4)
+    link314['points'][0][1]=round(t314,5)
+    approach314='F075' if t314<q['basin'][0] else 'F026' if t314<q['basin'][1] else 'F028'
+    link314['spaces']=[space314,approach314]
 for number305 in [22,23,28,76]:
     room305=byid[f'F{number305:03}']
     a305,b305,l305,r305=room305['box']
-    assert b305==aft305
+    assert b305==LIMITS['F']
+    if number305==76:a305=end314
     primary305=(a305,front305,l305,r305)
     if number305==22:
         fit282(22,primary305,(front305,aft305,l305,side305),deck='F')
@@ -859,9 +887,12 @@ for number305 in [22,23,28,76]:
                name='Bath service strip and transverse passage',deck='F')
     else:
         fit282(number305,primary305,deck='F')
-    room305['grade']='F bath passage · boundary inferred'
+    room305['grade']=grade314
     for strip305 in room305['strip']:
         strip305[2]=min(strip305[2],round(boundary('F',strip305[0]),4))
+# X996 stays closed at its existing shell station, now in the passage.
+assert links[995]['spaces']==['F028'] and links[995]['kind']=='shell'
+links[995]['spaces']=['F023']
 leaf305,=[d for d in nav['leaves'] if d.get('gate305')=='X154']
 assert abs(leaf305['x']-inner305)<.001 and links[153]['name']=='F bulkhead'
 links[153].update(points=[['F',aft305,inner305,'Bath']],width=round(leaf305['w'],4),
