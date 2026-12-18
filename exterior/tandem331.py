@@ -1,9 +1,10 @@
 """D Deck tandem cabins beside the six passage lights. Study 331."""
 from branches320 import lanes,W
 
-# Bulkhead centres set between the two nearest shell collars. The
-# aftermost cabins stop at the existing gangway bulkhead.
-LIMITS=((40.45,48.),(32.2,40.45),(24.,32.2))
+# Study 337. One fitted end wall for the central bath reserve and
+# the D-34 through D-37 cabins, aft of each final shell light.
+RETURN=48.69
+LIMITS=((40.45,RETURN),(32.2,40.45),(24.,32.2))
 CLEAR=.80
 
 def rooms():
@@ -23,7 +24,7 @@ def rooms():
 # disagreement at port 29.95 documented rather than sealing the shell.
 def lights():
     for key,k,entry,end,s,a,b in lanes():
-        pairs=(((40.90,42.75),(46.40,)),
+        pairs=(((40.90,42.75),(46.40,48.20 if k<0 else 48.25)),
                ((32.65 if k<0 else 32.70,34.50),(38.15,40.00)),
                ((24.45,26.25 if k<0 else 26.30),(29.95,31.75)))
         i=int(key[1])-1
@@ -44,15 +45,20 @@ def layout(nav,area,wall,floor,cover,header,shared,key,k,entry,end,s,a,b):
     # Floors and soffits fill only the space beyond the 320 slab and
     # already continuous E alley roof. End walls span lining steps.
     for u,v in ((lo,a),(b,hi)):
-        floor(*sorted((shared,end)),u,v)
-        cover(l,r,u,v)
+        floor(*sorted((shared,end)),u,min(v,48))
+        cover(l,r,u,min(v,48))
+        if v>48:
+            # Preserve the existing Grand and gangway slabs below
+            # the extension. Add only the missing outer 110 mm.
+            strip=sorted((k*13.34,end))
+            floor(*strip,48,v)
+            cover(*strip,48,v)
         wall(div-W,div+W,u+W,v-W)
         area('d',u,v,l,r)
         nav['obstacles'].append(['d',u,v,end-.02,end+.02])
     wall(*sorted((entry+k*.04,end)),lo-W,lo+W)
     if i==0:
-        # Reception already closes all but 110 mm at the shell.
-        wall(*sorted((k*13.34,end)),48-W,48+W)
+        wall(*sorted((entry-k*.04,end)),hi-W,hi+W)
     for at in (a,b):
         x=min(entry+k*.04,end)
         for t in sorted(row[7] for row in band if row[6]==at):

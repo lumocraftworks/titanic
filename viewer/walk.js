@@ -202,7 +202,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['ENGINEEXIT','Engine room · E Deck ladder (inferred)',nav.escape51[0],nav.escape51[2],Math.PI/2,-.31,'ER'],
  ['HALL','Port refrigeration engines',-11.89,130.15,2.55,-.25,'ER'],
  ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
- ['TAIL','After shaft tunnel · inspection limit',1.18,199.6,-.23,-.3,'ER'],
+ ['TAIL','After shaft tunnel · escape cutaway',1.18,199.6,-.23,-.3,'ER'],
+ ['PEAK340','After shaft tunnel · inferred footway',.77,206.36,aft,-.38,'ER'],
  ['DYNAMO','Electrical generating room',1.25,160.12,2.61,.03,'ER'],
  ...nav.service48.map(([num,name,a,b,l,r,x,s])=>[
    ({28:'SCULLERY',35:'LARDER',30:'VEG',31:'BAKERS',32:'BUTCHER',38:'SURGERY',42:'ATTENDANT',39:'HOSPITAL',81:'WARD',43:'ISOLATION'})[num],
@@ -661,6 +662,10 @@ function inWell(x,s,row){
  }
  return false
 }
+// Study 340. Only a fitted plank on the connected side of the shaft.
+const [footStart,footEnd,footWidth,footTip,footRise]=nav.approach340
+const footFraction=s=>clamp((s-footStart)/(footEnd-footStart),0,1)
+const footEdge=s=>footWidth+(footTip-footWidth)*footFraction(s)-pad-.020
 export function floor(x,y,level='W'){
  const s=-y,base=sheer(s)-q.camber*(2*x/q.beam)**2
  if(typeof level==='number'){
@@ -674,6 +679,7 @@ export function floor(x,y,level='W'){
    const h=(1-fraction)*q.levels[staff?'m':lo]+fraction*top
    return lo==='ER'?h:base+h
  }
+ if(level==='ER'&&s>footStart)return q.levels.ER+footRise*footFraction(s)
  if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
@@ -750,7 +756,7 @@ export function zone(x,y,level='W'){
  if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'
- if(level==='d'&&s<48){
+ if(level==='d'&&s<nav.entrance337[0]){
    if(s>=25.88&&s<=26.88&&x> -5.51&&x<5.42)return 'D Deck · Forward cross passage'
    if(s>=23.83&&s<25.88&&x> -5.51&&x<3.02)
      return 'D Deck · Forward bath '+(1+[-3.04,-1.01,1.055].filter(u=>x>u).length)
@@ -787,7 +793,8 @@ export function zone(x,y,level='W'){
    if(ax>9.6||s>123.15)return (x<0?'Port':'Starboard')+' wing · '+(s>126.6?'Hotwell pumps':'Main feed pumps')
  }
  if(level==='ER'&&s>nav.plantGates[8][2]&&x<0)return 'Port shaft tunnel · isolated inspection'
- if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · inspection limit':'Shaft tunnel · N to O'
+ if(level==='ER'&&s>footStart)return 'After shaft tunnel · inferred footway'
+ if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · escape cutaway':'Shaft tunnel · N to O'
  if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
  if(level==='EP')return s>158?'Electrical switchboard gallery':'Engine gallery · inspection platform'
@@ -812,7 +819,8 @@ export function zone(x,y,level='W'){
  if(level==='d'&&s>=48&&s<q.passenger.dining[1]){
    if(s>=q.passenger.dining[0])return 'D Deck · first-class dining saloon'
    if(s>=59.75)return 'D Deck · first-class reception'
-   if(ax>7.6)return 'D Deck · first-class entrance'
+   const [,step,port,starboard,screen]=nav.entrance337
+   if(s<step?(x<port||x>starboard):ax>screen)return 'D Deck · first-class entrance'
  }
  if(level==='C'){
    for(const [name,[a,b,l,r]] of branchEnds)
@@ -1024,6 +1032,7 @@ function usable(x,s,level){
      || rounds.some(([X,Y,R])=>Math.hypot(x-X,-s-Y)<R+.26))return false
  }else{
    if(!areasAt(level).some(row=>inside(x,s,row,.0001)))return false
+   if(level==='ER'&&s>footStart&&x>footEdge(s))return false
    // The mainmast stays lean into the walk above their sockets (spars.py).
    if(level==='T'&&s>=167&&s<168.4&&Math.abs(x)>9.35-.42*(s-167))return false
    if(level==='R'&&nav.edges.some(([deck,side,a,b,l,r])=>
@@ -1092,6 +1101,10 @@ function step(pos,x,s){
  let next=level
  if(level==='Pipe'&&s>nav.plantSeam)next='ER'
  if(level==='ER'&&s<=nav.plantSeam)next='Pipe'
+ // Let a forward step slide along the narrowing outboard edge. Side
+ // steps still test the full width and the centre shaft still blocks.
+ if(level==='ER'&&s>footStart&&s>-pos.y&&x===pos.x&&x<=footEdge(-pos.y)+.0001)
+   x=Math.min(x,footEdge(s))
  if(Math.abs(s-153.14)<.47-pad){
    if(level==='j'&&pos.x<=3.88&&x>3.88)next='d'
    if(level==='d'&&pos.x>=3.88&&x<3.88)next='j'
@@ -1351,12 +1364,12 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
- if(pos.level==='d'&&-pos.y<48){
+ if(pos.level==='d'&&-pos.y<nav.entrance337[0]){
    if(label.includes('First-class cabin'))return 'Leave by the alley door · turn aft towards the Grand'
    if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'
    if(Math.abs(pos.y+26.38)<=.5)return 'Starboard for the racquets stair · aft on either side to the Grand'
-   if(pos.x<0)return 'Aft to the Grand · cross to starboard for the racquets stair'
-   return 'Aft to Grand Staircase · turn inboard near forward end for racquets stair'
+   if(pos.x<0)return 'Aft then inboard through the arch to the Grand · cross for racquets'
+   return 'Aft then inboard through the arch to the Grand · forward for racquets'
  }
  if(pos.level==='CourtE')return 'Forward end up to D · aft end down to spectators'
  if(pos.level==='Gallery')return 'Across to port for gallery · down behind gallery to court · forward to climb'
@@ -1386,6 +1399,8 @@ export function guidance(pos){
    if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
    if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
    if(s>nav.plantGates[8][2]&&pos.x<0)return 'Port access unresolved · select Shaft tunnel N to O for the starboard route'
+   if(s>footStart)return 'Inspection only · P is sealed · return forward to the steering gear cutaway'
+   if(s>nav.plantGates[9][2])return 'Aft beside the centre shaft to inspect P · forward to bulkhead O'
    if(s>nav.plantGates[8][2])return 'Follow the starboard side of the centre shaft · return forward via N'
    return 'Forward through M to turbine room · aft through N to shaft tunnel'
  }
@@ -1578,7 +1593,7 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['PORT264','F Deck · forward shampoo room light',12.30,61.55774011,'Bath',1.26217283,.08569773],
  ['PORT260','F Deck · forward third-class bunks',-8.30,15.71973,'f',-1.4485,-.07233],
  ['PORT255','F Deck · assistant engineer’s side light',12,120.45,'l',1.52205,-.14125],
- ['PORT250','D Deck · entrance sidelight',12.29,48.275,'d',Math.PI/2,.10],
+ ['PORT250','D Deck · D-37 after sidelight',12.29,48.25,'d',Math.PI/2,.10],
  ['PORT251','F Deck · third-class stewards',-11.5,116.866,'m',-1.5057,.0034],
  ['RACK252','C Deck · C-28 luggage rack',-7.915,41.90,'C',-2.24,.04],
  ['PORT245','E Deck · starboard cabin light',12.1,92.95,'E',Math.PI/2,.13],
@@ -1608,3 +1623,5 @@ for(const [id,title,x,s,yaw] of [
  views.push(['A Deck · '+title,x,-s,yaw,-.085,'A'])
  shortcuts.push(id)
 }
+views.push(['D Deck · Port arch from the lift landing',-2.1,-50.7,-Math.PI/2,-.09,'d'])
+shortcuts.push('DARCH337')

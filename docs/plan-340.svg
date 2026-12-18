@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="430" viewBox="0 0 1020 430" role="img" aria-labelledby="title desc">
+ <title id="title">After tunnel, looking to port</title>
+ <desc id="desc">A fitted footway ascends beside the centre shaft to a stop under the uncut Orlop flat. Bulkhead P is aft of the stop. The steering escape remains unlocated.</desc>
+ <rect width="1020" height="430" fill="#f9f7ef"/>
+ <g font-family="system-ui,sans-serif" fill="#132e3b">
+  <text x="40" y="44" font-size="25" font-weight="700">After shaft tunnel · O to P</text>
+  <text x="40" y="72" font-size="15">Aft →   ·   metres aft of forecastle break   ·   lower section, model fit</text>
+  <path fill="#e8dfcb" d="M60 108H862V165H60Z"/>
+  <path fill="#ccd8d9" d="M930 108H995V319H930Z"/>
+  <path stroke="#263d45" stroke-width="4" fill="none" d="M60 108V310 M60 165H930 M862 108V165 M930 165V319"/>
+  <path stroke="#69787e" stroke-width="2" d="M930 108V165" stroke-dasharray="5 5"/>
+  <path stroke="#a59376" stroke-width="19" d="M61 254L985 267"/>
+  <path stroke="#074953" stroke-width="5" fill="none" d="M60 310H372L879 260"/>
+  <path stroke="#074953" stroke-width="4" d="M879 260V211"/>
+  <circle cx="930" cy="266" r="22" fill="#59636a"/><circle cx="930" cy="266" r="13" fill="#a59376"/>
+  <path stroke="#a74f2e" stroke-width="1.7" fill="none" d="M893 134H875 M893 134H916 M875 128V140 M916 128V140 M893 134L803 86H675"/>
+  <g font-size="15">
+   <text x="75" y="137">No. 6 hold</text>
+   <text x="75" y="190">Closed Orlop flat</text>
+   <text x="664" y="78">Escape station unknown</text>
+   <text x="602" y="202">Inspection limit</text>
+   <path d="M717 198H850L879 211" stroke="#074953" fill="none"/>
+   <text x="78" y="235">Centre shaft behind walk</text>
+   <text x="487" y="322" fill="#074953" font-weight="600">Fitted walk · 1 m rise</text>
+   <path d="M546 306V294" stroke="#074953"/>
+   <text x="36" y="352">O · 194.08</text>
+   <text x="316" y="352">Start · 200.32</text>
+   <text x="702" y="352">Rail · 210.43</text>
+   <text x="880" y="352">P · 211.46</text>
+   <text x="40" y="399" fill="#5c666d">Profile alignment after exhibit 14b. Fitted rail, shaft and slope are provisional. No opening through P.</text>
+  </g>
+ </g>
+</svg>

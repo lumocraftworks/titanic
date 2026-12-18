@@ -1022,7 +1022,7 @@ X695,threshold,Public room entrance,model · 14b · fit inferred,0.93,C070 C074,
 X696,open edge,Public room return,model · extent inferred,,C071 C074,1,C,206.75,6,
 X697,open edge,Bar service,model · fit inferred,1.1,C073 C336,1,C,202.16,-8.36,
 X698,open edge,Port recess,model · extent inferred,,C338 C336,1,C,200,-8.36,
-X699,open edge,Leisure passage,model · Love 006 · end inferred,1.18,D008 D013,1,D,48,6.05,
+X699,open edge,Longitudinal alley to entrance · starboard,Love 006 · continuous passage · boundary fitted,1.18,D008 D014,1,D,48.69,6.05,
 X700,open edge,Leisure passage,model · fit inferred,1.46,D066 D008,1,D,20.65,5.42,
 X701,open edge,Leisure passage,model · fit inferred,1.15,F017 F078,1,F,20.12,3.048,
 X702,open edge,Leisure passage,model · fit inferred,1.06,F018 F078,1,F,21.45,3.048,
@@ -1549,7 +1549,7 @@ X1222,door,Baize door · port,model · 14b forward cabins · fit inferred,1.005,
 X1223,door,Baize door · starboard,model · 14b forward cabins · fit inferred,1.005,B007 B011,1,B,50.68,3.71,B
 X1224,door,After baize door · port,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B022 B032,1,B,129.0,-3.96,B
 X1225,door,After baize door · starboard,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B023 B032,1,B,129.0,3.96,B
-X1226,open edge,Longitudinal alley · port ↔ Forward Grand and lift landing,model · Love 006 · end inferred,1.15,D007 D013,1,D,48,-6.125,
+X1226,open edge,Longitudinal alley to entrance · port,Love 006 · continuous passage · boundary fitted,1.15,D007 D012,1,D,48.69,-6.125,
 X1227,door,A Deck baize door · port,model · 14b · threshold and swing inferred,0.956,A026 A033,1,A,49.86,-3.75,A
 X1228,door,A Deck baize door · starboard,model · 14b · threshold and swing inferred,0.956,A027 A033,1,A,49.86,3.75,A
 X1229,review,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E012 E062,1,E,124.4654,-4.4846,
@@ -2012,3 +2012,5 @@ X1661,open edge,Return locker · port,14b · Love opening · clear width fitted 
 X1662,open edge,Return locker · middle,14b · Love opening · clear width fitted · closure unknown,0.84,B065 B028,1,B,117.4716,0.12,
 X1663,open edge,Return locker · starboard,14b · Love opening · clear width fitted · closure unknown,0.84,B066 B028,1,B,117.4716,2.27,
 X1664,review,Fourth starboard crossway · racquets fit unresolved,Love 006 · review at shell-light station only · no route,,D010 D008,1,D,19.9,6.68,
+X1665,open edge,Arched opening to lift landing · port,"Love 006 · arch printed · span, height and profile fitted",2.4,D012 D013,1,D,50.7,-5.51,d
+X1666,open edge,Arched opening to lift landing · starboard,"Love 006 · arch printed · span, height and profile fitted",2.4,D014 D013,1,D,50.7,5.42,d

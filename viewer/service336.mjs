@@ -62,5 +62,5 @@ export function service336(p){
             ['Starboard forward pantry','Desk',1.85,49.19,1.42,.56,-1,1])
  gate('T9',56.444,9.38,'x',.746,-1,-1)
  reserve.T9=.079
- return {panels,items}
+ return {panels,items,gate}
 }

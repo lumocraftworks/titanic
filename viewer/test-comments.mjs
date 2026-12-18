@@ -13,7 +13,7 @@ try{
  for(const touch of [false,true]){
    const page=await browser.newPage({hasTouch:touch,isMobile:touch,viewport:touch?{width:375,height:812}:{width:1280,height:720}})
    page.on('pageerror',console.error)
-   await page.goto(url+(touch?'?view=Gym':'?start=S4'))
+   await page.goto(url+(touch?'?view=Gym':'?start=DARCH337'))
    await page.waitForSelector('#notice',{state:'hidden'})
    const button=await page.locator('#comment').boundingBox()
    assert(button.x>=0&&button.x+button.width<=page.viewportSize().width)
@@ -37,6 +37,8 @@ try{
    assert(Number.isFinite(local.streaming.processedBytes))
    if(local.walk)assert.equal(local.streaming.point.station,-local.walk.y)
    assert(!('image' in local)&&local.direction.length===3&&local.build)
+   // The arch lies in the landing's forward return, outside its main box.
+   if(!touch)assert.equal(local.room,'D013 Forward Grand and lift landing')
    assert.equal(local.attachment.name,'plan.pdf')
    assert.equal(local.attachment.dataURL,'data:application/pdf;base64,'+pdf.toString('base64'))
    await page.keyboard.press('1')
@@ -56,7 +58,9 @@ try{
    await page.click('#comment')
    await page.click('#count')
    await page.setInputFiles('#importNotes',path)
-   await page.click('#notes button:text("Revisit")',{timeout:5000})
+   // Wait for the walk view to settle after reload on software WebGL.
+   await page.waitForSelector('#notice',{state:'hidden'})
+   await page.click('#notes button:text("Revisit")')
    await page.waitForSelector('#observation',{state:'hidden',timeout:5000})
    await page.waitForSelector('#notice',{state:'hidden'})
    await page.click('#comment')
@@ -64,6 +68,7 @@ try{
    await page.click('#saveComment')
    await page.waitForSelector('#observation',{state:'hidden'})
    const replay=JSON.parse(await page.evaluate(()=>navigator.clipboard.readText()))
+   assert.equal(replay.room,local.room)
    assert.deepEqual(replay.position,local.position)
    assert.deepEqual(replay.direction,local.direction)
    assert(!replay.attachment)

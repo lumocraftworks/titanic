@@ -36,7 +36,7 @@ for axis in axes:
     fits[str(axis)]=n['fit332']
 print(json.dumps(fits))
 `],{input:JSON.stringify([rooms,[48,plate,48.9,trial]])}))
-for(const row of furniture[48]){
+for(const row of furniture[trial]){
  const current=nav.fit332.find(r=>r[0]===row[0]&&r[1]===row[1]&&close(r[2],row[2])&&close(r[3],row[3]))
  assert(current&&close(current[4],row[4])&&close(current[5],row[5]))
 }
@@ -97,19 +97,18 @@ for(const side of ['P','S']){
    return last.s-.337-f[3]-f[5]/2
  }
  assert(screenGap(48.9)<0&&screenGap(trial)>.052)
- const wall=pair[0][3]+.05
- assert(close(wall,48)&&pair.every(r=>close(r[2],45.025)&&close(r[3],47.95)))
+ const wall=48 // Preserve the original study in the comparison table.
+ assert(pair.every(r=>close(r[2],45.025)&&close(r[3],trial-.05)))
  const mouth=route(p?'X1226':'X699'),door=route(p?'X950':'X984'),screen=route(p?'X350':'X353')
  const stair=route(p?'X050':'X051')
- assert(close(station(mouth),wall)&&close(fore(stair),55.6)&&close(fore(screen),55.825))
+ assert(close(station(mouth),trial)&&close(fore(stair),55.6)&&close(fore(screen),55.825))
  const lane=Math.abs(+mouth[9])+mouth[4]/2
- const cabin=nav.areas.find(([d,a,b,l,r])=>d==='d'&&close(a,pair[0][6])&&b===48&&close(p?l:r,sign*13.45))
+ const cabin=nav.areas.find(([d,a,b,l,r])=>d==='d'&&close(a,pair[0][6])&&close(b,trial)&&close(p?l:r,sign*13.45))
  const edge=Math.abs(cabin[p?4:3])
  assert(close(edge-lane,.04))
  const sideWall=(a,b,l,r)=>rect(a,b,...[l*sign,r*sign].sort((x,y)=>x-y))
- assert(sideWall(47.95,48.05,7.6,13.34)&&sideWall(47.95,48.05,13.34,13.45))
- assert(sideWall(47.9475,48.0525,lane,7.6))
- assert(sideWall(48,fore(screen),7.55,7.65)&&sideWall(48,107.436,13.29,13.39))
+ assert(sideWall(trial-.05,trial+.05,lane,13.45))
+ assert(sideWall(52.94,fore(screen),7.55,7.65)&&sideWall(trial,107.436,13.29,13.39))
  const trials={current:wall,gate_turn:byLift(u),two_lights:local,plate,all_lights:shell(u),wide:48.9,trial}
  for(const [key,t] of Object.entries(trials)){
    const delta=Math.max(0,t-wall),end=t+.05
@@ -240,7 +239,7 @@ if(process.argv.includes('--mesh')){
    const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
    scene.updateMatrixWorld(true)
    scene.traverse(o=>{
-     if(!o.isMesh)return
+     if(!o.isMesh||o.userData.name!=='shell.deck')return
      o.geometry.computeBoundingBox()
      const b=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
      if(b.max.z<48||b.min.z>trial||b.min.y>-2||b.max.y< -10)return
@@ -250,21 +249,18 @@ if(process.argv.includes('--mesh')){
      objects.push(o)
    })
  }
- let supported=0,missing=0,head=Infinity
+ let supported=0,head=Infinity
  for(const k of [-1,1])for(const s of [48.16,48.275,48.405,48.545,48.635]){
    for(const distance of [7.1,7.4,7.8,9.41,10.4,12.4,13.19,13.44]){
      const x=k*distance,origin=new Vector3(x,floor(x,-s,'d')+.15,s)
-     const cast=dy=>new Raycaster(origin,new Vector3(0,dy,0),0,dy<0?.25:4).intersectObjects(objects,false)[0]
+     // At 13.44 m the lower ring can be above the ray origin. Find
+     // the structural soffit there, outside the visitor corridor.
+     const cast=dy=>new Raycaster(origin,new Vector3(0,dy,0),dy>0&&distance===13.44?2.5:0,dy<0?.25:4).intersectObjects(objects,false)[0]
      const down=cast(-1),up=cast(1)
-     if(distance===13.44){
-       assert(!down,[x,s,'study 331 outboard strip has changed'])
-       missing++
-     }else{
-       assert(down&&Math.abs(down.distance-.15)<.007&&up&&up.distance+.15>2.9,[x,s])
-       head=Math.min(head,up.distance+.15)
-       supported++
-     }
+     assert(down&&Math.abs(down.distance-.15)<.007&&up&&up.distance+.15>2.9,[x,s,down?.distance,up?.distance])
+     head=Math.min(head,up.distance+.15)
+     supported++
    }
  }
- console.log('Slab samples',supported,'· missing outboard',missing,'· minimum overhead (m)',head.toFixed(3))
+ console.log('Slab samples',supported,'· minimum structural overhead (m)',head.toFixed(3))
 }

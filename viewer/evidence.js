@@ -21,7 +21,11 @@ export function evidence(place,d){
  }
  const division=title.startsWith('B Deck · Narrow compartment · ')
  const stripA=title.startsWith('A Deck · Narrow compartment · ')
- if(title==='Cargo inspection · No. 6'){
+ if(/^After shaft tunnel · /.test(title)){
+   add('Use','The after tunnel runs under the cargo hold. The inquiry lists no door through P to the peak tank.',compartments)
+   add('Layout','The starboard side, rising footway, rails and shaft cover are fitted estimates. The profile shows the tunnel but gives no walkway details.', ['Exhibit 14b · Profile',exhibit[1]])
+   add('Access','Wilding placed an escape to the steering gear house here. The cutaway shows its destination. The ladder and its landing remain unlocated.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }else if(title==='Cargo inspection · No. 6'){
    add('Use','The longitudinal profile places cargo over the after shaft tunnel.', ['Exhibit 14b · Profile',exhibit[1]])
    add('Layout','The aft lining stops an estimated 1.35 m before the peak tank. Its width and framing are inferred. The flat over the tunnel remains closed.', ['British inquiry · Structure','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepStructure.php'])
    add('Access','Wilding described an escape to the steering gear house. The location and shape of the climb are uncertain. Use the After tunnel cutaway to inspect the destination.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])

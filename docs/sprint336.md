@@ -4,6 +4,8 @@
 
 The trial uses the [309 registration](sprint309.md), [313 room outlines](sprint313.md), [319 door study](sprint319.md) and [323 Blender comparison](sprint323.md). This page records changes to the separate walkable comparison. The main ship retains its existing C Deck until neighbouring cabins, fitted joinery, screens, stair and lift transfers all share a tested registration. In the comparison the C Deck stair and lifts are shown in section. Travel between decks is disabled.
 
+[Study 344](sprint344.md) continues through the suites and audits the proposed move into the live ship. Counts here record the entrance stage.
+
 ## Locate the evidence
 
 On [Titanic inquiry exhibit 14b, NARA 5722336](https://catalog.archives.gov/id/5722336), use the [13,249 × 11,481 scan, page 2](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_%28page_2%29.jpg). Compare the [White Star first-class passenger plan, Love Collection L2021.003.002](https://shiphistory.org/first-class-deck-plan-steamship-titanic/). Several photographs on that page show the same print. The table gives offsets in pixels from the upper left, followed by width and height. The bow points right. The two plans support the layout. They cannot establish every detail as installed.

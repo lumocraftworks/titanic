@@ -68,9 +68,34 @@ structure=BVHTree.FromPolygons([p.co for p in wall.vertices],[tuple(f.vertices) 
 owners=defaultdict(list)
 diagnostics={'joints':[],'adjacent':[],'wall_touches':[]}
 
+# The sitting room print marks a round table and a projection against
+# the shared partition. Their profiles here are provisional.
+def parlour(item,batches):
+    name,kind,x,s,w,d,sign,axis=item
+    if kind not in ('Table','Mantel'):
+        loose(nav,batches,deck,[item],'C')
+        return
+    p=Parts(batches,'Suite344','C',(x,s,deck(x,s,'C')),(sign,0))
+    if kind=='Table':
+        for a,b,r in ((0,.037,.254),(.037,.073,.193),(.073,.142,.11),
+                      (.142,.46,.078),(.46,.53,.124),(.53,.626,.099),
+                      (.626,.676,w/2-.054),(.676,.72,w/2)):
+            p.rod('deck',(0,0,a),(0,0,b),r,True,32)
+        return
+    p.box('iron',0,-.098,0,w-.14,.091,.94,True)
+    p.box('chalk',0,.016,0,w,d-.032,.049,True)
+    for k in (-1,1):
+        p.box('deck',k*(w/2-.18),0,.049,.22,d-.069,.972,True)
+        p.box('chalk',k*(w/2-.18),.018,.06,.25,d-.054,.125,True)
+        for y in (-.06,-.02,.02,.06):
+            u=k*(w/2-.18)+y
+            p.rod('chalk',(u,.17,.214),(u,.17,.866),.009,True,10)
+    p.box('deck',0,0,.87,w-.142,d-.05,.22,True)
+    p.box('chalk',0,0,1.09,w,d,.049,True)
+
 for item in data['fixtures']:
     batches={}
-    loose(nav,batches,deck,[item],'C')
+    parlour(item,batches)
     n,k,x,s,*_=item
     coords=[]
     polys=[]
@@ -156,7 +181,7 @@ for key,r in data['doors'].items():
     if not axis:head.rotation_euler.z=-1.5707963267948966
     obj.location=(r['x'],-r['s'],r['z'])
     if not axis:obj.rotation_euler.z=-1.5707963267948966
-assert len(data['doors'])==94 and len(data['fixtures'])==343
+assert len(data['doors'])==108 and len(data['fixtures'])==367
 print('Study 323',len(scene.objects),'objects',len(nav['upper29']),'usual upper berths',len(nav['pullman']),'optional')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'C-Deck-trial.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(out/'C-Deck-trial.blend'))

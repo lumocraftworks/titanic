@@ -26,7 +26,7 @@ def build(q,nav,area,wall,floor,cover,header):
     nav['forward320']=[]
     for key,k,entry,end,s,a,b in lanes():
         if key.endswith('1'):
-            for start,stop in spans(19.44,48):wall(entry-.04,entry+.04,start,stop)
+            for start,stop in spans(19.44,tandem331.RETURN):wall(entry-.04,entry+.04,start,stop)
         if k<0:shared=q.passage['centre']-q.passage['width']/2
         else:
             x,w,_=q.passage['starboard']

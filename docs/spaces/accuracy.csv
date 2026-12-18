@@ -264,14 +264,14 @@ D003,D,Firemen’s watch quarters · starboard,inquiry · comparative D plan · 
 D004,D,Crew washroom · port,inquiry · comparative D plan · fit inferred,5.26,2.05,X1054,,,,unreviewed,S18,,,,individual boundaries and access,,
 D005,D,Crew washroom · starboard,inquiry · comparative D plan · fit inferred,5.26,2.05,X1055,,,,unreviewed,S18,,,,individual boundaries and access,,
 D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X122 X123,unreviewed,S18,,,,individual boundaries and access,,
-D007,D,Longitudinal alley · port,Love 006 · fitted alley · ends inferred,28.56,1.23,X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649,,,X813 X1056 X1654,unreviewed,S18,,,,individual boundaries and access,,
-D008,D,Longitudinal alley · starboard,Love 006 · fitted alley · ends inferred,28.56,1.26,X699 X700 X1596 X1617 X1618 X1619 X1650 X1651 X1652 X1653,,,X814 X1664,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
+D007,D,Longitudinal alley · port,Love 006 · fitted alley · ends inferred,29.25,1.23,X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649,,,X813 X1056 X1226 X1654,unreviewed,S18,,,,individual boundaries and access,,
+D008,D,Longitudinal alley · starboard,Love 006 · fitted alley · ends inferred,29.25,1.26,X700 X1596 X1617 X1618 X1619 X1650 X1651 X1652 X1653,,,X699 X814 X1664,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 D009,D,First-class rooms forward of side passages · port,Love 006 · forward of third cabin group · division unresolved,8.76,7.26,,,,X1086,unreviewed,S18,,,,individual boundaries and access,,
 D010,D,First-class rooms forward of side passages · starboard,Love 006 · forward of third cabin group · division unresolved,8.76,7.32,,,,X1664,unreviewed,S18,,,,individual boundaries and access,,
-D011,D,"Uptake, fan and aft bath reservations",Love 006 · internal divisions unresolved,17.59,6.06,,,,X1654,unreviewed,S18,,,,individual boundaries and access,,
-D012,D,Port first-class gangway entrance,plan envelope,11.75,6.4,X350 X351,X950 X951,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
-D013,D,Forward Grand and lift landing,plan envelope,11.75,15.2,X050 X051 X052 X053 X054 X350 X353 X699 X1226,,X130 X131 X134 X135 X138 X139,,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-D014,D,Starboard first-class gangway entrance,plan envelope,11.75,6.4,X353 X354,X984 X985,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
+D011,D,"Uptake, fan and aft bath reservations",Love 006 · internal divisions unresolved,18.28,6.06,,,,X1654,unreviewed,S18,,,,individual boundaries and access,,
+D012,D,Port first-class gangway entrance,plan envelope,11.06,6.4,X350 X351,X950 X951,,X1226 X1665,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
+D013,D,Forward Grand and lift landing,plan envelope,6.85,15.2,X050 X051 X052 X053 X054 X350 X353,,X130 X131 X134 X135 X138 X139,X1665 X1666,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+D014,D,Starboard first-class gangway entrance,plan envelope,11.06,6.4,X353 X354,X984 X985,,X699 X1666,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
 D015,D,First-class reception room,plan envelope,5.4,28,X052 X351 X354,,,X815 X816,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
 D016,D,First-class reception room wing · port,plan envelope,8.1484,10.95,X352,,,X815,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
 D017,D,First-class reception room wing · starboard,plan envelope,8.1484,10.95,X355,,,X816,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
@@ -981,13 +981,13 @@ D102,D,Forward bath 4,Love 006 · printed use · geometry inferred,2.05,1.965,X1
 D103,D,Forward gentlemen’s lavatory,Love 006 · printed use · geometry inferred,3.53,6.06,X1613,,,,unreviewed,S18,,,,individual boundaries and access,,
 D104,D,Starboard return forward of D-43 · reserve,Love 006 · limits uncertain,1.912,2.4,,,,X1644,unreviewed,S18,,,,individual boundaries and access,,
 D105,D,First-class side passage 1 · port,Love 006 · position fitted to shell · closure unknown,0.85,6.71,X1614,,,X1620 X1621 X1622 X1623,unreviewed,S18,,,,individual boundaries and access,,
-D106,D,D-34,Love 006 · number and entry side printed · dimensions and swing fitted,3.025,2.74,,,,X1622,unreviewed,S18,,,,individual boundaries and access,,
+D106,D,D-34,Love 006 · number and entry side printed · dimensions and swing fitted,3.715,2.74,,,,X1622,unreviewed,S18,,,,individual boundaries and access,,
 D107,D,First-class side passage 2 · port,Love 006 · position fitted to shell · closure unknown,0.83,6.405,X1615,,,X1624 X1625 X1626 X1627,unreviewed,S18,,,,individual boundaries and access,,
 D108,D,D-26,Love 006 · number and entry side printed · dimensions and swing fitted,3.685,2.74,,,,X1626,unreviewed,S18,,,,individual boundaries and access,,
 D109,D,First-class side passage 3 · port,Love 006 · position fitted to shell · closure unknown,0.83,5.98,X1616,,,X1628 X1629 X1630 X1631,unreviewed,S18,,,,individual boundaries and access,,
 D110,D,D-18,Love 006 · number and entry side printed · dimensions and swing fitted,3.685,2.61,,,,X813 X1630,unreviewed,S18,,,,individual boundaries and access,,
 D111,D,First-class side passage 1 · starboard,Love 006 · position fitted to shell · closure unknown,0.85,6.77,X1617,,,X1632 X1633 X1634 X1635,unreviewed,S18,,,,individual boundaries and access,,
-D112,D,D-35,Love 006 · number and entry side printed · dimensions and swing fitted,3.025,2.93,,,,X1634,unreviewed,S18,,,,individual boundaries and access,,
+D112,D,D-35,Love 006 · number and entry side printed · dimensions and swing fitted,3.715,2.93,,,,X1634,unreviewed,S18,,,,individual boundaries and access,,
 D113,D,First-class side passage 2 · starboard,Love 006 · position fitted to shell · closure unknown,0.83,6.465,X1618,,,X1636 X1637 X1638 X1639,unreviewed,S18,,,,individual boundaries and access,,
 D114,D,D-27,Love 006 · number and entry side printed · dimensions and swing fitted,3.685,2.93,,,,X1638,unreviewed,S18,,,,individual boundaries and access,,
 D115,D,First-class side passage 3 · starboard,Love 006 · position fitted to shell · closure unknown,0.83,6.04,X1619,,,X1640 X1641 X1642 X1643,unreviewed,S18,,,,individual boundaries and access,,
@@ -1014,7 +1014,7 @@ B068,B,"After vent, fan and tank strip at third uptake",14b and Love · extent f
 B069,B,Engine light and air trunk,14b and Love · extent fitted,1.29,6.6,,,,X185 X186,unreviewed,S18,,,,individual boundaries and access,,
 D126,D,D-30,Love 006 · number and entry side printed · dimensions and swing fitted,3.675,2.74,,,,X1620,unreviewed,S18,,,,individual boundaries and access,,
 D127,D,D-32,Love 006 · number and entry side printed · dimensions and swing fitted,3.675,3.97,,,,X1621,unreviewed,S18,,,,individual boundaries and access,,
-D128,D,D-36,Love 006 · number and entry side printed · dimensions and swing fitted,3.025,3.97,,,,X1623,unreviewed,S18,,,,individual boundaries and access,,
+D128,D,D-36,Love 006 · number and entry side printed · dimensions and swing fitted,3.715,3.97,,,,X1623,unreviewed,S18,,,,individual boundaries and access,,
 D129,D,D-22,Love 006 · number and entry side printed · dimensions and swing fitted,3.735,2.74,,,,X1624,unreviewed,S18,,,,individual boundaries and access,,
 D130,D,D-24,Love 006 · number and entry side printed · dimensions and swing fitted,3.735,3.665,,,,X1625,unreviewed,S18,,,,individual boundaries and access,,
 D131,D,D-28,Love 006 · number and entry side printed · dimensions and swing fitted,3.685,3.665,,,,X1627,unreviewed,S18,,,,individual boundaries and access,,
@@ -1023,7 +1023,7 @@ D133,D,D-16,Love 006 · number and entry side printed · dimensions and swing fi
 D134,D,D-20,Love 006 · number and entry side printed · dimensions and swing fitted,3.685,3.37,,,,X1631,unreviewed,S18,,,,individual boundaries and access,,
 D135,D,D-31,Love 006 · number and entry side printed · dimensions and swing fitted,3.675,2.93,,,,X1632,unreviewed,S18,,,,individual boundaries and access,,
 D136,D,D-33,Love 006 · number and entry side printed · dimensions and swing fitted,3.675,3.84,,,,X1633,unreviewed,S18,,,,individual boundaries and access,,
-D137,D,D-37,Love 006 · number and entry side printed · dimensions and swing fitted,3.025,3.84,,,,X1635,unreviewed,S18,,,,individual boundaries and access,,
+D137,D,D-37,Love 006 · number and entry side printed · dimensions and swing fitted,3.715,3.84,,,,X1635,unreviewed,S18,,,,individual boundaries and access,,
 D138,D,D-23,Love 006 · number and entry side printed · dimensions and swing fitted,3.735,2.93,,,,X1636,unreviewed,S18,,,,individual boundaries and access,,
 D139,D,D-25,Love 006 · number and entry side printed · dimensions and swing fitted,3.735,3.535,,,,X1637,unreviewed,S18,,,,individual boundaries and access,,
 D140,D,D-29,Love 006 · number and entry side printed · dimensions and swing fitted,3.685,3.535,,,,X1639,unreviewed,S18,,,,individual boundaries and access,,

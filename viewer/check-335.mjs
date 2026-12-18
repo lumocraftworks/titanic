@@ -27,7 +27,7 @@ assert(cargo>O&&cargo<mid&&mid<P&&Math.abs(storeEnd-cargo)<.005)
 
 // Use the same complete offline objects as study 315. Do not infer solid
 // space from missing geometry or identify a hatch from a clear ray.
-const bounds=new Box3(new Vector3(-4,-25,194),new Vector3(4,1,216))
+const bounds=new Box3(new Vector3(-4,-25,176),new Vector3(4,1,216))
 const meshes=[]
 for(const asset of ['shell','after','fine-after','stern','fine-stern']){
  const buf=readFileSync('dist/form/'+asset+'.glb')
@@ -52,12 +52,12 @@ const hull=h=>h.id.startsWith('Hull_stations')
 const line=cast(foot,exit)
 const stop=line.find(h=>h.id==='shell.MachineryRoom.chalk')
 const frame=line.find(h=>h.id==='stern.HoldFrame204.iron')
-assert(stop&&frame&&stop.p.z<frame.p.z)
+assert(!stop&&frame) // 340 removed the artificial stop. No. 6 still blocks the diagonal.
 assert(line.some(h=>h.id==='shell.Hold6.deck')&&line.some(h=>h.id==='shell.Hold6.chalk'))
 const cross=foot.clone().lerp(exit,(P-foot.z)/(exit.z-foot.z))
 const gap=floor(cross.x,-P,'V')-cross.y // V = aft D. Extrapolated, no continuous D floor here.
 assert(gap>1)
-console.log('Direct segment at P below fitted D by',fmt(gap),'m. Tunnel stop',fmt(stop.p.z),
+console.log('Direct segment at P below fitted D by',fmt(gap),'m. Former tunnel stop removed.',
             'No. 6 frame',fmt(frame.p.z))
 
 // The limit of the full-breadth inner bottom is a station control only.
@@ -71,7 +71,7 @@ const pad=.21
 for(const side of [-1,1]){
  const along=x=>cast(new Vector3(x,foot.y,foot.z),new Vector3(x,foot.y,P))
  const toe=along(side*(foot.x+pad)).find(hull)
- assert(toe&&toe.p.z>stop.p.z&&toe.p.z<mid)
+ assert(toe&&toe.p.z>200.32&&toe.p.z<mid)
  const rise=vertical(side*foot.x,mid)
  assert(rise.some(hull)&&rise.some(h=>h.id==='shell.Hold6.deck')&&!rise.some(h=>h.id==='shell.Hold6.chalk'))
  console.log(side<0?'Port':'Starboard','floor edge meets hull',fmt(toe.p.z),
@@ -110,7 +110,8 @@ for(const side of [-1,1]){
    const roof=Math.min(...row.filter(o=>o.id==='shell.Hold6.deck').map(o=>o.p.y))
    const high=Math.max(...row.filter(o=>o.id==='shell.red').map(o=>o.p.y))
    if(high>h)contacts++
-   if(row.some(o=>!hull(o)&&!['shell.Hold6.deck','shell.red'].includes(o.id)))marked++
+   // 340 checks the new plank and end rail separately.
+   if(row.some(o=>!hull(o)&&!o.id.includes('.Approach340.')&&!['shell.Hold6.deck','shell.red'].includes(o.id)))marked++
    height=Math.min(height,roof-h)
    rise=Math.max(rise,h-foot.y)
  }

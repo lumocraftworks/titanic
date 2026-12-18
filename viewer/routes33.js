@@ -6,7 +6,7 @@ export function routes33(q){
  const bay=(end-start)/13,stall=(front-end)/2
  const bath=points=>points.map(([x,s])=>[x,s,'Bath'])
  return [
- [[5.8,57.1,'d'],[5.8,50,'d'],[5.8,20.68,'d'],[3.98,20.68,'d'],
+ [[5.8,57.1,'d'],[4.65,57.1,'d'],[4.65,50.7,'d'],[5.8,50.7,'d'],[5.8,20.68,'d'],[3.98,20.68,'d'],
   [3.98,16,'CourtE'],[5.26,16,'CourtE'],[5.26,20.68,'CourtE'],[3.98,20.68,'CourtE'],
   [3.98,16,'Gallery'],[4.94,16,'Gallery'],[4.94,20.32,'Gallery'],[-2.32,20.32,'Gallery'],[2.21,20.32,'Gallery'],[2.21,21.45,'Gallery'],
   [-2.48,21.45,'Racquet'],[-2.48,18,'Racquet'],[2.5,18,'Racquet'],[2.5,12.23,'Racquet'],[-2.5,12.23,'Racquet']],

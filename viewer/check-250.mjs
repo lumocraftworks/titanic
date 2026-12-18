@@ -33,9 +33,15 @@ const name=hit=>hit.object.userData.name||hit.object.parent.userData.name
 let probes=0,margin=Infinity
 for(const [k,s,z,d,band,status,f,r,offset] of marks){
  const id=1+rows.findIndex(([deck,,S,X,Z,,,D,mesh])=>deck===band&&+S===s&&Math.sign(X)===k&&+Z===z&&+D===d&&mesh==='shell.Lights.glass')
- assert(open.has(id)&&status==='lined250',id)
+ assert(open.has(id)&&status===(band==='D'?'direct337':'lined250'),id)
  const near=open.get(id),dir=Math.sign(near)
  open.delete(id)
+ if(band==='D'){
+   // Study 337 retires the off-axis splay. Check direct rays through
+   // the new collars and both sides of each casing in 291 and 331.
+   assert((id===540||id===543)&&f===13.45&&offset===0&&Math.abs(r-d*.31)<1e-6)
+   continue
+ }
  assert(r>=.85*d*(d>.6?.31:.383)&&Math.abs(offset)<=.13*d)
  const x=Math.abs(+rows[id-1][3])
  const point=(a,b,c=0)=>new Vector3(k*a,z+c,s+b)
@@ -67,10 +73,10 @@ for(const id of held){
  const hits=cast(new Vector3(+x+.2*k,+z,+s),new Vector3(+x-.25*k,+z,+s))
  assert(hits.some(hit=>name(hit)==='Hull | station loft'),[id,'retained steel',hits.map(name)])
 }
-console.log(probes,'D/E two-way probes,',held.length,'retained shells, minimum return margin',Math.round(margin*1000),'mm')
+console.log(probes,'E two-way probes,',held.length,'retained shells, minimum return margin',Math.round(margin*1000),'mm')
 import {clear,floor} from './walk.js'
-assert(clear(12.29,-48.275,'d'))
-const eye=new Vector3(12.29,floor(12.29,-48.275,'d')+1.65,48.275)
+assert(clear(12.29,-48.25,'d'))
+const eye=new Vector3(12.29,floor(12.29,-48.25,'d')+1.65,48.25)
 const sight=cast(eye,eye.clone().add(new Vector3(2,2*Math.tan(.1),0)))
 assert(sight.some(h=>name(h)==='shell.Lights.glass')&&sight.every(h=>h.object.material.transparent),sight.map(name))
 

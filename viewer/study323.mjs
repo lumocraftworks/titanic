@@ -59,18 +59,6 @@ berth39[2][1]=[56.49,11.49,.31,.215]
 berth39[3][1]=[54.53,10.997,.255,.52]
 berth39[4][1]=[55.114,10.866,.245,.245]
 p.links.X487[1]=10.79
-// Bring the suite chairs out from behind the furniture. Do not
-// reassign a sitting room as a cabin merely to accommodate a basin.
-for(const [n,hand] of [['C-55',1],['C-62',-1]]){
- const q=p.protected[n]
- for(const row of q){
-   if(row[0]==='Seat')row[1]=[67.495,hand*10.92,.245,.245]
-   if(row[0]==='Sofa')row[1]=[67.88,hand*12.95,.925,.36]
-   if(row[0]==='Desk')row[1]=[66.435,hand*11.98,.275,.53]
-   if(row[0]==='Basin')row[1]=[69.3672,hand*12.03,.24,.365]
-   if(row[0]==='Press')row[1]=[66.55,hand*8.685,.395,.255]
- }
-}
 // Restore the 50 mm backing space used by the detailed upper brackets.
 for(const n of ['C-30','C-31','C-37'])p.protected[n][0][1][1]+=n==='C-30'?-.02:.02
 // Stepped after ends. The inner singles keep the full fourth frame
@@ -102,7 +90,9 @@ for(const [i,a,b,c] of [[40,57.82,60.5632,61.4776],[44,62.392,65.1352,66.0496]])
  ]
 }
 import {service336} from './service336.mjs'
+import {suites344} from './suites344.mjs'
 const staff=service336(p)
+const end=suites344(p,staff)
 const trial=pilot319({...p,layout:p.protected},{skinny:true})
 const data={cells:p.cells,links:p.links,doors:{},walls:[],fixtures:[],floor:[]}
 const base=(s,x)=>floor(x,-s,'C')
@@ -118,6 +108,7 @@ for(const [id,d] of Object.entries(staff.panels))data.doors[id]={...d,z:base(d.s
 // get around the leaf to the bed. Rehang five doors and recompute the
 // bottom rail over the camber for the new offset hinge.
 for(const id of ['X412','X433','X440','X444','X447'])data.doors[id].hand*=-1
+for(const id of ['X495','X496']){data.doors[id].side=1;data.doors[id].hand*=-1}
 for(const d of Object.values(data.doors)){
  for(let i=0;i<=45;i++){
    const {line:[s,x,t,u]}=pose323(d,i/45)
@@ -203,7 +194,7 @@ if(count!==9)throw Error('Expected nine front screens, found '+count)
 import {entrance336} from './entrance336.mjs'
 await entrance336({data,triangle,base,officeWall})
 const {X416:[screen]}=p.links
-const cuts=[15.24,26.28,34.25,43.6,screen,56.9056,59.75,66.0496,73.3648]
+const cuts=[15.24,26.28,34.25,43.6,screen,56.9056,59.75,66.0496,73.3648,end]
 for(let i=1;i<cuts.length;i++){
  const a=cuts[i-1],b=cuts[i]
  const inner=a>=66?7.03:a>=screen?5.15:a>=26.28&&a<43.6?2.8:0
@@ -229,7 +220,7 @@ scene.updateMatrixWorld(true)
 scene.traverse(o=>{
  const [,part,mat]=(o.userData.name||'').split('.')
  if(!o.isMesh||!['CabinLining','CabinReveal'].includes(part))return
- sample(mat==='pane'?'glass':'lining',o,(...v)=>v.every(t=>-t[1]>=15.2&&-t[1]<=73.38))
+ sample(mat==='pane'?'glass':'lining',o,(...v)=>v.every(t=>-t[1]>=15.2&&-t[1]<=end+.02))
 })
 // Recover the unscaled local axes for the existing detailed fixture builders.
 for(const [n,items] of Object.entries(p.protected)){

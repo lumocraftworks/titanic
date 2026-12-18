@@ -10,8 +10,8 @@ const path='output/c-deck-323/'
 const site=process.argv.includes('--publish')?'dist/pages/research/c-deck-323/':path+'site/'
 const data=JSON.parse(readFileSync(site+'trial.json'))
 assert.deepEqual(data,JSON.parse(readFileSync(path+'trial.json')))
-assert.equal(Object.keys(data.doors).length,94)
-assert.equal(data.fixtures.length,343)
+assert.equal(Object.keys(data.doors).length,108)
+assert.equal(data.fixtures.length,367)
 const {doors,clear,room,advance,set}=walk323(data)
 let walks=0
 for(const id of Object.keys(data.links)){
@@ -30,7 +30,7 @@ for(const id of Object.keys(data.links)){
  }
  if(d)set(d,0)
 }
-assert.equal(walks,690)
+assert.equal(walks,774)
 for(const d of Object.values(doors))set(d,1)
 const starts=[[-5.8,51],[5.8,51],[-7.68,65.55],[7.68,65.55]]
 // From a single crossing, test access to each berth with the leaves open.
@@ -56,12 +56,12 @@ while(todo.length){
 }
 const fits=Object.values(inventory).flat()
 const beds=fits.filter(([[,k]])=>k==='Bed')
-assert.equal(beds.length,100)
+assert.equal(beds.length,104)
 assert(beds.every(([,distance])=>distance<=.35))
-assert.equal(fits.length,343)
+assert.equal(fits.length,367)
 assert(fits.every(([,distance])=>distance<=.75))
-console.log('All 100 lower beds within 350 mm and 343 fittings within 750 mm of a reached location')
-assert.equal(rooms.size,116)
+console.log('All 104 lower beds within 350 mm and 367 fittings within 750 mm of a reached location')
+assert.equal(rooms.size,128)
 assert.deepEqual(Object.keys(data.cells).filter(r=>!rooms.has(r)).sort(),data.fronts.map(r=>r[0]).sort())
 for(const [x,s] of starts)assert(clear(x,s)&&room(x,s))
 for(const group of groups){
@@ -130,6 +130,16 @@ traverse([[7.68,63.4],[8.86,63.4]])
 const tandem=[[7.915,50.04],[7.915,56.509],[10.79,56.509],[10.79,57.36],[7.4,57.36]]
 traverse(tandem)
 traverse(tandem.reverse())
+// Walk both suites from the sitting-room alley around the round table
+// to the bedroom, sanitary lobby, second bedroom and back to the alley.
+const suiteCircuit=[[7.68,68.4272],[9.475,68.4272],[9.475,68.697],[10.54,68.697],
+ [10.54,69.26],[10.965,69.26],[10.965,71.27],[10.38,71.27],[10.38,76.74],[7.68,76.74]]
+const serviceTurn=[[10.38,73.887],[12.225,73.887],[11.38,73.887],[11.38,75.12]]
+for(const sign of [-1,1])for(const list of [suiteCircuit,serviceTurn]){
+ const points=list.map(([x,s])=>[sign*x,s])
+ traverse(points)
+ traverse(points.reverse())
+}
 for(const x of [-1.84,0,1.84]){
  const s=52.69
  for(const h of [1.15,1.65]){
@@ -166,7 +176,7 @@ for(const id of Object.keys(data.links)){
   }
  }
 }
-assert.equal(supports,1035)
+assert.equal(supports,1161)
 assert.deepEqual(bad,[])
 console.log(walks,'directed walks,',rooms.size,'connected areas,',supports,'floor and ceiling checks')
 for(const f of all.filter(m=>m.name.startsWith('Fitted'))){
@@ -178,8 +188,8 @@ assert.deepEqual(contacts.adjacent,[])
 assert.deepEqual(contacts.wall_touches,contacts.joints)
 assert(contacts.joints.every(([,k,,,d])=>k==='Bed'?d>=.045:k==='WC'&&d>=.046))
 console.log(contacts.joints.length,'fitted wall contacts, no fixture pairs intersect')
-const lights=nav.cabinLights.filter(l=>l.s>18&&l.s<73)
-assert.equal(lights.length,61)
+const lights=nav.cabinLights.filter(l=>l.s>18&&l.s<79.3)
+assert.equal(lights.length,69)
 function sight(p,x,eye,station,blocked=[]){
  const range=station==null?3.4:7.8
  for(const dt of [0,-.2,.2])for(const dy of [0,-.35,-.2,.2,.35]){
@@ -237,7 +247,7 @@ screen.visible=false
 const low=evaluate()
 assert.deepEqual(reachableEyes(),[])
 screen.visible=true
-console.log('Low fronts reveal 61 lights at both heights from reached eye points. High screens block',high.length/2,'lights at fixed stations.')
+console.log('Low fronts reveal 69 lights at both heights from reached eye points. High screens block',high.length/2,'lights at fixed stations.')
 assert.equal(high.length,18)
 assert.equal(data.fronts.length,9)
 for(const [,a,b,x] of data.fronts){
@@ -288,4 +298,4 @@ for(const [i,a] of motions.entries())for(const b of motions.slice(0,i)){
 }
 assert.deepEqual(nearby,[])
 assert.equal(combinations,pairs*46*46)
-console.log('94 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')
+console.log('108 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')

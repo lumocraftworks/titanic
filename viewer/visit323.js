@@ -29,8 +29,8 @@ scene.add(lamp)
 const eye=new T.PerspectiveCamera(69,1,.035,110)
 const top=new T.OrthographicCamera(-35,35,20,-20,.1,140)
 top.up.set(-1,0,0)
-top.position.set(0,55,44)
-top.lookAt(0,-4,44)
+top.position.set(0,55,47)
+top.lookAt(0,-4,47)
 const roof=scene.getObjectByName('Study323_ceiling')
 const floor=scene.getObjectByName('Study323_floor')
 const ray=new T.Raycaster()
@@ -52,6 +52,9 @@ const stops=[
  ['Forward Grand · stair foot',.88,63.5,0],['Three lift gates',0,51.35,Math.PI],
  ['Enquiry counter',7,63.4,Math.PI/2],['Service cross passage',-4.4,50.0476,Math.PI/2],
  ['Grand screen · port',-5.8,51.6,0],['Grand screen · starboard',5.8,51.6,0],
+ ['C-55 · table and mantel',11.68,66.57,-2.57,-.29],['C-62 · sitting room',-9.45,68.43,Math.PI*-.41,-.28],
+ ['C-57 · bedroom',10.38,72.31,.39],['C-64 · bedroom',-10.38,72.31,-.39],
+ ['C-57/59 · bath',11.61,74.852,Math.PI/2,-.52],['C-64/66 · bath',-11.61,74.852,-Math.PI/2,-.52],
  ['Forward crossing',0,20.787,-Math.PI/2],['Bath and C-39',7.77,57.36,Math.PI/2],
  ['Port singles',-7.4,61.935,-Math.PI/2],['Sitting room 62',-7.68,68.42,-Math.PI/2],
  ['Sitting room 55',7.68,68.42,Math.PI/2]]
@@ -80,7 +83,7 @@ function resize(){
  const a=innerWidth/innerHeight
  eye.aspect=a
  eye.updateProjectionMatrix()
- top.top=Math.max(20,33/a)
+ top.top=Math.max(20,35/a)
  top.bottom=-top.top
  top.right=top.top*a
  top.left=-top.right
@@ -112,13 +115,13 @@ $('action').onclick=act
 selector.onchange=()=>{
  if(!selector.value)return
  blockedUntil=0
- const [x,s,yaw]=JSON.parse(selector.value)
+ const [x,s,yaw,pitch=-.09]=JSON.parse(selector.value)
  if(!clear(x,s)){
     blockedUntil=performance.now()+2600
     selector.value=''
     return
  }
- Object.assign(p,{x,s,yaw,pitch:-.09})
+ Object.assign(p,{x,s,yaw,pitch})
  selector.value=''
  selector.blur()
  mode(false)

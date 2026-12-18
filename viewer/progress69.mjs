@@ -268,6 +268,8 @@ export function progress(rows,atlas,csv,add){
      Orlop026:'Trace the access down from G independently of the after tunnel escape'
    }[id]
    if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
+   const boundary337=['D007','D008','D011','D012','D013','D014'].includes(id)||d==='D'&&/^D-3[4-7]$/.test(name)
+   if(boundary337)flags.push('S337 · D-34 to D-37 and bath reserve end at 48.69 m · entrance arches fitted')
    const observations=[local?'S97 · '+local[8]+' m from local start · return tested at 1×, 3× and 6×':'',walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
    const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
@@ -342,6 +344,10 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold017')components.push('S224 · Hall plate and covers · figure 72 comparison')
    // Link later field studies without promoting a partially surveyed room.
    const studies=[]
+   if(id==='Hold021'){
+     studies.push('S340')
+     components.push('S340 · after tunnel to P · fitted starboard footway · steering climb unresolved')
+   }
    if(id==='Orlop026'){
      studies.push('S338')
      components.push('S338 · cargo end fitted from profile · full-width division inferred')
@@ -369,6 +375,7 @@ export function progress(rows,atlas,csv,add){
      studies.push('S291','S331','S332')
      components.push('S332 · two lower berths, folded upper, basin, dressing table and storage · working approaches tested')
    }
+   if(boundary337)studies.push('S334','S337')
    if(/^D(11[7-9]|12[0-5])$/.test(id))studies.push('S291','S326')
    if(/^D(099|10[0-3])$/.test(id))studies.push('S324')
    if(/^D(099|10[0-4]|011|065|084)$/.test(id))studies.push('S291','S316')
@@ -406,6 +413,7 @@ export function progress(rows,atlas,csv,add){
    const gap=[
      studies.includes('S290')||studies.includes('S300')?'Check the two disputed port crossings against the starboard pair':'',
      studies.includes('S291')?'Check individual cabin partitions and entrances along the fitted D alleys':'',
+     studies.includes('S337')?'Verify the wall station and arch profiles against a dimensioned section':'',
      id==='D013'?'Confirm the exact D riser count, divider and piano position':'',
      ['E054','E055'].includes(id)?'Confirm E landing details and the provisional lift approach beside E-26 and E-27':'',
      a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
@@ -421,7 +429,7 @@ export function progress(rows,atlas,csv,add){
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
      access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
-   const citations=access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   const citations=access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    for(const [i,k] of keys.entries()){
      const ref=key+'/'+k,r=reviews.get(ref)
      if(!r)continue

@@ -94,10 +94,11 @@ def rooms(q,routes,area,solid,box):
     for sign in [-1,1]:
         l,t=sorted([sign*7.6,sign*width])
         floor('d',48,end,l,t)
-        wall('d',48,l,t)
-        wall('d',sign*7.6,48,59.75,[(p['gangwayDoor'],2.25,'D entrance')],True)
+        from tandem331 import RETURN
+        from forward299 import STEP,SCREEN
+        wall('d',sign*SCREEN,STEP+.04,59.75,[(p['gangwayDoor'],2.25,'D entrance')],True)
         wall('d',59.75,l,t,[(sign*9.4,1.92,'Reception side')])
-        wall('d',sign*width,48,end,axis=True)
+        wall('d',sign*width,RETURN,end,axis=True)
         wall('d',mid,*sorted([sign*r,sign*width]),[(sign*p['saloonDoor'],2.38,'Dining saloon')])
     solid('d',a,b,-r,r,3.075)
     solid('d',p['aftUptake'],q.galley['bands'][0],-r,r,3.075)

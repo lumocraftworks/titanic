@@ -29,7 +29,9 @@ for(const [i,inches] of [82.5,90.5].entries()){
  assert(Math.abs(x-inches*.0254)<1e-6&&Math.abs(w-33*.0254)<1e-6)
  assert(!clear(0,-s,'ER'))
 }
-assert(!clear(1.18,-201,'ER'))
+// Study 340 extends only the connected side below No. 6.
+assert(clear(1.18,-201,'ER')&&!clear(-1.18,-201,'ER'))
+assert(clear(.77,-210.16,'ER')&&!clear(.77,-210.25,'ER'))
 for(const key of ['HALL','SHAFT','TAIL','DYNAMO'])verify(key)
 console.log('Hall machines, shaft centres, N and O approaches and four connected viewpoints passed')
 

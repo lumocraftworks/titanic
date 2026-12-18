@@ -107,7 +107,13 @@ def halls(q,routes,area,solid,box,face):
             width=({'T':7.65,'A':8.6,'B':8.06,'C':7.6,'d':7.6,'e':4.32} if fore else
                    {'A':9.05,'B':7.35,'C':6.7})[level]
             if level=='C':width=q.passenger['hallC'][0 if fore else 1]
-            area(level,start,end,-width,width)
+            # D retains the supporting deck under the forward baths.
+            # Only the landing aft of their end wall is public space.
+            if level=='d':
+                from tandem331 import RETURN
+                area(level,RETURN,end,-width,width)
+            else:
+                area(level,start,end,-width,width)
             # Stair openings on A and T use decks.deck, B uses the hull grid.
             if level not in ('T','A','B'):
                 def slab(l,x,u,v):
@@ -151,7 +157,7 @@ def halls(q,routes,area,solid,box,face):
             if level in ('C','d','e'):
                 if level=='d':
                     from forward299 import entrance
-                    entrance(routes,box,width,start,z,h)
+                    entrance(routes,box,RETURN,z,h)
                 elif level=='e':box('shell','chalk',0,start,z,2*width,.105,h)
             for s in [start,end]:
                 if level=='B':continue # B entrances in cabins41 and mid42

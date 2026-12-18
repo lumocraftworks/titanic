@@ -36,7 +36,7 @@ const anchors={
  Boat:[8.9,58.4,'T'],GrandA:[-.8,62.0,'A'],Reception:[.8,62.0,'d'],
  Port:[-11.9,35.9,'A'],Starboard:[11.9,35.9,'A'],Bow:[-.6,-30.6,'W'],
  Stern:[1.2,211,'P'],Scotland:[-5.8,17,'E'],Wash:[-5.8,145.4,'E'],Forward:[-.3,-11.3,'E'],Crew:[-.3,-11.3,'g'],
- Engine:[-1,139.6,'ER'],Shaft:[2.3,186.7,'ER'],After:[1.2,199.6,'ER'],
+ Engine:[-1,139.6,'ER'],Shaft:[2.3,186.7,'ER'],After:[1.2,199.3,'ER'],
  'C-41':[-.6,20,'C'],'C-76':[-10.7,100.3,'C']
 }
 const csv=['from,to,start_x,start_s,start_level,end_x,end_s,end_level,edges,levels,scope']

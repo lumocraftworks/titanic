@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 625" role="img" aria-labelledby="title desc">
+<title id="title">Under the centre shaft and up to the steering gear</title>
+<desc id="desc">Two hypothetical stair arrangements test the clearance over the tank top. The direct line from the end of the raised footway to the steering gear cuts through the closed Orlop flat forward of P.</desc>
+<rect width="1080" height="625" fill="#f8f6ee"/>
+<g font-family="system-ui,sans-serif" fill="#193744">
+<text x="35" y="42" font-weight="bold" font-size="24">What fits under the centre shaft?</text>
+<text x="1040" y="42" text-anchor="end" font-size="15" fill="#a74524">Clearance studies only · no walks added</text>
+<g font-size="17" font-weight="600">
+<text x="36" y="87">Across · section at 182.65 m</text>
+<text x="596" y="87">Turn · plan at 195.10 m</text>
+</g>
+<path d="M548 74V317 M35 330H1045" stroke="#b4b8aa"/>
+<path d="M44 178H503" stroke="#a74524" stroke-width="6"/>
+<text x="44" y="166" font-size="14">Raised floor</text>
+<circle cx="273" cy="127" r="27" fill="#445a63"/>
+<circle cx="273" cy="127" r="3" fill="white"/>
+<path d="M44 182H73v12h18v15h18v15h18v15h18v15h18v15h18v15h18v15h148v-15h18v-15h18v-15h18v-15h18v-15h18v-15h18v-15h18v-12h28" fill="none" stroke="#147776" stroke-width="3" stroke-dasharray="7 3"/>
+<path d="M251 155H269 M260 155V298 M251 298H269" fill="none" stroke="#193744" stroke-width="1.5"/>
+<g font-size="14">
+<text x="304" y="131">Shaft</text>
+<text x="268" y="229">2.30 m</text>
+<text x="268" y="248">to shaft</text>
+<text x="44" y="307">Tank top trial</text>
+</g>
+<path d="M774 114H822V299H774Z" fill="#445a63"/>
+<path d="M680 292V144H917V292" fill="none" stroke="#147776" stroke-width="55" opacity=".16"/>
+<path d="M671 271L680 291L689 271 M680 292V144H917V292M907 271L917 292L927 271" fill="none" stroke="#147776" stroke-width="3" stroke-dasharray="7 3"/>
+<path d="M653 181h54 M653 196h54 M653 211h54 M653 226h54 M653 241h54 M653 256h54 M653 271h54 M653 286h54 M890 181h54 M890 196h54 M890 211h54 M890 226h54 M890 241h54 M890 256h54 M890 271h54 M890 286h54" stroke="#147776"/>
+<g font-size="14">
+<text x="980" y="121">Fore ↑</text>
+<text x="980" y="298">Aft ↓</text>
+<text x="830" y="203">Shaft</text>
+<text x="730" y="316">Parallel trial flights</text>
+</g>
+<text x="35" y="366" font-size="18" font-weight="600">Why a straight line from the new stop fails</text>
+<text x="1045" y="366" text-anchor="end" font-size="14">Section diagram · aft →</text>
+<path d="M265 401H785 M265 432H426 M265 458H426 M265 485H426 M265 514H426 M265 545H426 M265 585H426" stroke="#96a6a8" stroke-width="1.5"/>
+<path d="M426 514H629V585H426Z" fill="#ded5bb"/>
+<path d="M426 585V514H629 M629 514V432" stroke="#254454" stroke-width="3" fill="none"/>
+<path d="M426 514V432M265 432H785" stroke="#627581" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+<path d="M266 545H426" stroke="#147776" stroke-width="5"/>
+<path d="M359 571L619 401" stroke="#a74524" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="398" cy="545" r="5" fill="#a74524"/>
+<circle cx="359" cy="571" r="5" fill="#a74524"/>
+<circle cx="619" cy="401" r="5" fill="#a74524"/>
+<g font-size="14">
+<text x="37" y="406">C · steering gear</text>
+<text x="37" y="436">D · missing support</text>
+<text x="37" y="463">E</text>
+<text x="37" y="490">F</text>
+<text x="37" y="519">G · tank roof</text>
+<text x="37" y="550">Orlop · closed flat</text>
+<text x="37" y="580">After tunnel</text>
+<text x="268" y="571">210.16</text>
+<text x="439" y="565">After peak tank</text>
+<text x="419" y="605">P · 211.46 m</text>
+<text x="640" y="396">Steering inspection point</text>
+<text x="644" y="467">Store front ≈ 215.6 m</text>
+<text x="644" y="488">Upper seal unknown</text>
+<text x="825" y="547" fill="#a74524">Rejected connection</text>
+<text x="825" y="570">A clear ray alone cannot</text>
+<text x="825" y="590">prove a route.</text>
+</g>
+</g>
+</svg>

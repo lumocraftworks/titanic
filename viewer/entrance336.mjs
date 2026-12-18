@@ -73,7 +73,7 @@ export async function entrance336({data,triangle,base,officeWall}){
  panel(back-.05,-7.03,back+.05,7.03)
  for(const sign of [-1,1]){
    const x=sign*7.03
-   panel(back+.05,x-.05,73.3648,x+.05)
+   panel(back+.05,x-.05,cells['Port suite alley'][1][0],x+.05)
  }
  // The stair void has no lift shaft lining on its after edge.
  // Use the dimensions already fitted between the grilles and stair.

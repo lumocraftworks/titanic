@@ -69,21 +69,17 @@ def face(section,mat,points):
     f.append(tuple(range(len(v),len(v)+len(points))))
     # Carry full sheer and crown through the D landings and their slab undersides.
     v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+17)/3.3))) for x,s,z in points)
+from panels341 import panels
 def box(sec,m,x,s,z,w,l,h):
-    if w>4 and m=='deck':
-        n=math.ceil(w/3)
-        # Straddle the centreline with a whole panel to keep the aisle off tile seams.
-        if sec=="galley" and x==0 and n%2==0:n+=1
-        for i in range(n):box(sec,m,x-w/2+(i+.5)*w/n,s,z,w/n,l,h)
-        return
-    if l>4.5:
-        n=math.ceil(l/4.5)
-        for i in range(n):box(sec,m,x,s-l/2+(i+.5)*l/n,z,w,l/n,h)
-        return
+    for X,S,W,L,sides in panels(sec,m,x,s,w,l):
+        panel_faces(sec,m,X,S,z,W,L,h,sides)
+
+def panel_faces(sec,m,x,s,z,w,l,h,sides):
     a=[(x+i*w/2,s+j*l/2,z) for i,j in [(-1,1),(1,1),(1,-1),(-1,-1)]]
     b=[(u,v,z+h) for u,v,_ in a]
     face(sec,m,b);face(sec,m,a[::-1])
-    for i in range(4):face(sec,m,[a[i-1],a[i],b[i],b[i-1]])
+    for i in range(4):
+        if sides[i]:face(sec,m,[a[i-1],a[i],b[i],b[i-1]])
 def rings(sec,m,x,s,levels,n=24):
     last=None
     for z,r,t,offset in levels:
@@ -490,6 +486,8 @@ for i,(x,y,z) in enumerate(loft_v):
 m.normals_split_custom_set_from_vertices(normals)
 hull=bpy.data.objects.new('Hull | station loft',m)
 scene.collection.objects.link(hull);base.append(hull)
+from approach340 import peak
+peak(q,routes,batches,m)
 for (section,key,*part),(v,f) in batches.items():
     name='.'.join([section,*part,key])
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()

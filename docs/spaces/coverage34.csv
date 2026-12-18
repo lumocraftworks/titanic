@@ -264,8 +264,8 @@ D003,D,Firemen’s watch quarters · starboard,sampled,U,3.36,-11.905
 D004,D,Crew washroom · port,sampled,U,-6.63,-11.491
 D005,D,Crew washroom · starboard,sampled,U,6.63,-11.491
 D006,D,Third-class enclosed promenade and ladder banks,sampled,U,-5.703,6.22
-D007,D,Longitudinal alley · port,sampled,d,-6.125,47.758
-D008,D,Longitudinal alley · starboard,sampled,d,5.8,47.813
+D007,D,Longitudinal alley · port,sampled,d,-6.125,48.433
+D008,D,Longitudinal alley · starboard,sampled,d,5.8,48.432
 D009,D,First-class rooms forward of side passages · port,unconfirmed,,,
 D010,D,First-class rooms forward of side passages · starboard,unconfirmed,,,
 D011,D,"Uptake, fan and aft bath reservations",unconfirmed,,,
@@ -959,7 +959,7 @@ D082,D,Galley return,sampled,d,-8.648,136.8
 D083,D,Medical lobby return,sampled,d,4.118,153.14
 F079,F,Cross passage forward of fans,sampled,f,-3.407,23.57
 Boat095,Boat,Officers’ pantry,sampled,T,4.38,111.1
-D084,D,First-class forward cross passage,sampled,d,-5.261,26.38
+D084,D,First-class forward cross passage,sampled,d,-5.288,26.38
 D085,D,Second-class cross passage between hatches,sampled,j,-2.653,191.98
 D086,D,No. 6 hatch trunk and adjacent cabins · reserve,unconfirmed,,,
 D087,D,Second-class side passage 1 · port,sampled,j,-4.458,179.8

@@ -18,7 +18,7 @@ try{
    await p.screenshot({path:out+'/'+name+'.jpg',quality:85})
    console.log(name,await p.innerText('#where'))
  }
- assert.equal(await p.locator('#jump option').filter({hasText:/^X\d+/}).count(),84)
+ assert.equal(await p.locator('#jump option').filter({hasText:/^X\d+/}).count(),98)
  assert.equal(await p.locator('#jump option').filter({hasText:/^L ·/}).count(),9)
  assert.equal(await p.locator('#jump option').filter({hasText:/^T[PS]?\d+ ·/}).count(),10)
  await snap('plan')
@@ -28,7 +28,9 @@ try{
  await p.waitForTimeout(1300)
  await p.keyboard.up('w')
  await snap('grand')
- for(const [label,name] of [['Forward Grand · stair foot','stair'],['Three lift gates','lifts'],['Service cross passage','service'],['Enquiry counter','enquiry']]){
+ for(const [label,name] of [['Forward Grand · stair foot','stair'],['Three lift gates','lifts'],['Service cross passage','service'],['Enquiry counter','enquiry'],
+   ['C-55 · table and mantel','c55'],['C-62 · sitting room','c62'],['C-57 · bedroom','c57'],['C-64 · bedroom','c64'],
+   ['C-57/59 · bath','bath57'],['C-64/66 · bath','bath64']]){
    await p.selectOption('#jump',{label})
    await snap(name)
  }

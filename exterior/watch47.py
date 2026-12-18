@@ -31,16 +31,16 @@ def build(q,nav,batches,deck,box):
         for i in (-1,1):
             for j in (-1,1):
                 u,v=i*.935,j*.338
-                d.rod('iron',(u,v,-.05),(u,v,1.89),.022)
+                d.rod('iron',(u,v,-.05),(u,v,1.89),.022,True)
                 d.rod('iron',(u,v,-.05),(u,v,.045),.05,True)
             for h in (.34,1.39):
-                d.box('iron',i*.93,0,h,.035,.69,.31)
-                d.box('iron',0,i*.34,h,1.88,.034,.115)
+                d.box('iron',i*.93,0,h,.035,.69,.31,True)
+                d.box('iron',0,i*.34,h,1.88,.034,.115,True)
                 d.rod('iron',(-.14,i*.34,h+.27),(.93,i*.34,h+.27),.016,True)
                 d.rod('iron',(-.14,i*.34,h+.12),(-.14,i*.34,h+.27),.016,True)
         for h in (.34,1.39):
-            d.box('iron',0,0,h,1.84,.65,.035)
-            d.box('chalk',0,0,h+.035,1.83,.644,.109)
+            d.box('iron',0,0,h,1.84,.65,.035,True)
+            d.box('chalk',0,0,h+.035,1.83,.644,.109,True)
             d.box('chalk',.67,0,h+.144,.38,.49,.086,True)
             d.box('deck',-.59,0,h+.144,.61,.63,.045,True)
         for j in range(5):d.rod('iron',(-.945,-.33,.23+j*.26),(-.945,.33,.23+j*.26),.018,True)
@@ -83,13 +83,13 @@ def build(q,nav,batches,deck,box):
         # Common waste pipe, basin lips and taps. The count is provisional.
         d=part('WatchWash',hand*7.62,-9.15,(hand,0))
         nav['obstacles'].append(['U',-10.91,-7.39,*span(7.29,7.99)])
-        d.rod('iron',(0,-1.7,.26),(0,1.7,.26),.053)
+        d.rod('iron',(0,-1.7,.26),(0,1.7,.26),.053,True)
         for i in range(4):
             v=(i-1.5)*.86
-            d.rod('iron',(0,v,.26),(0,v,.69),.035)
+            d.rod('iron',(0,v,.26),(0,v,.69),.035,True)
             turn(d,'chalk',0,v,[(.59,.08),(.68,.19),(.82,.29),(.86,.29),(.86,.26),(.7,.15),(.68,.04)])
             d.pipe('port',[(.23,v,.68),(.23,v,1.03),(.1,v,1.03),(.1,v,.97)],.018,True)
-            d.box('chalk',.319,v,.1,.046,.68,1.47)
+            d.box('chalk',.319,v,.1,.046,.68,1.47,True)
         walk((0,q.crew37['landing']),(ENTRY,q.crew37['landing']),(ENTRY,-12.84),
              (2.74,-12.84),(2.74,-16.64),(2.36,-16.64),(2.36,-26.22))
         walk((ENTRY,-12.84),(WASH,-12.84),(WASH,-7.04))

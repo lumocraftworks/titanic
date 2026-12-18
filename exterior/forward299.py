@@ -17,22 +17,24 @@ def height(q,s):
 def mouths():
     return [(l+HALF,r-HALF) for l,r in (PORT,STBD)]
 
-def entrance(nav,box,width,start,z,h):
-    (l,r),(u,v)=mouths()
-    for a,b in [(-width,l),(r,u),(v,width)]:
-        box('shell','chalk',(a+b)/2,start,z,b-a,.105,h)
-        nav['obstacles'].append(['d',start-.0525,start+.0525,a,b])
-    for a,b in mouths():
-        box('shell','chalk',(a+b)/2,start,z+2.18,b-a,.105,h-2.18)
+# Love 006, study 337. Common fit to the two longitudinal openings.
+ARCH=(49.50,51.90)
+STEP=52.90
+SCREEN=7.60
+
+def entrance(nav,box,start,z,h):
+    a,b=PORT[1]+HALF,STBD[0]-HALF
+    box('shell','chalk',(a+b)/2,start,z,b-a,.105,h)
+    nav['obstacles'].append(['d',start-.0525,start+.0525,a,b])
 
 def build(q,nav,area,face):
     p,i=PORT
     j,t=STBD
     a,b=CROSS
-    def block(mat,l,r,u,v,lower,upper):
+    def block(mat,l,r,u,v,lower,upper,segments=1):
         # face() adds sheer and camber once. Follow the sheer knuckle at 40.
         nx=ceil((r-l)/2.8)
-        ns=ceil((v-u)/3.1)
+        ns=max(segments,ceil((v-u)/3.1))
         cuts=sorted(set([u+(v-u)*k/ns for k in range(ns+1)]+[s for s,_ in q.sheer if u<s<v]))
         for U,V in zip(cuts,cuts[1:]):
             for k in range(nx):
@@ -55,6 +57,23 @@ def build(q,nav,area,face):
         block('chalk',l,r,u,v,base,top)
     def side(x,u,v):wall(x-HALF,x+HALF,u,v)
     def end(s,l,r):wall(l,r,s-HALF,s+HALF)
+    # The arches face across the ship. The alley itself opens freely
+    # aft into the entrance. Segmental head and heights are conjectural.
+    from tandem331 import RETURN
+    nav['entrance337']=[RETURN,STEP,i,j,SCREEN]
+    fore,aft=ARCH
+    def crown(s):
+        t=(2*s-fore-aft)/(aft-fore)
+        return base(s)+2.55-.41*t*t
+    for x,hand in [(i,-1),(j,1)]:
+        side(x,48,fore)
+        side(x,aft,STEP-HALF)
+        block('chalk',x-HALF,x+HALF,fore,aft,crown,top,segments=12)
+        end(STEP,*sorted((x-hand*HALF,hand*(SCREEN+.05))))
+        # The shortened screens exposed a 49 mm slit above the lowered
+        # entrance ceiling. Close it against the structural deck.
+        left,right=sorted((hand*(SCREEN-.02),hand*SCREEN))
+        block('chalk',left,right,48,STEP-HALF,lambda s:base(s)+2.986,top)
     # passage.corridor already builds the shared 120 mm slab along both E
     # passages. Fill only the missing spans to avoid double floors.
     edge=q.passage['centre']+q.passage['width']/2
@@ -64,7 +83,7 @@ def build(q,nav,area,face):
     floor(j,x-w/2,21.52,48)
     floor(edge,j,a,b)
     for l,r in [PORT,STBD]:
-        area('d',FORE,48,l,r)
+        area('d',FORE,RETURN,l,r)
         cover(l,r,FORE,48)
         end(FORE,l,r)
     area('d',a,b,i,j)

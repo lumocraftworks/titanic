@@ -128,3 +128,9 @@ Open [the extended trial](sprint336.md) from the archive. Check the forward Gran
 ## Studies 338 and 339
 
 Visit **CARGO338** to check [the aft end of No. 6](sprint338.md) against the court profile. The flat above the possible escape stays closed. **TAILEXIT** still uses the cutaway. Use **W27** to compare [the optimized window jambs](sprint339.md) at seated and standing eye height. All 170 fitted cabin lights stay in the shell.
+
+## D Deck reception, the tunnel and the C Deck suites
+
+From **DARCH337**, walk the [entrance arches](sprint337.md) and inspect the fitted boundary behind D-34 to D-37. From **PEAK340**, walk [toward the sealed peak](sprint340.md). The survey's After sample now falls at 199.3 m. The ladder foot remains at 199.6 m. The [shaft crossing tests](sprint343.md) found no route that fits without altering the walkway. The last part of the climb still needs evidence.
+
+In the [C Deck trial](sprint344.md), try both routes from a sitting room through a bedroom and bath lobby. Keep the comparison separate while fitting centres and existing room starts disagree. The [panel](sprint341.md) and [watch quarters](sprint342.md) checks cover permanent geometry and regional delivery independently.

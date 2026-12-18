@@ -71,8 +71,8 @@ function show(s,terms){
  if(at+320<match.length)p.append('…')
  const qualifier=match.match(/\b(?:documented|inferred|comparative|estimated|provisional|uncertain|unresolved)\b/i)
  if(qualifier)add(row,'small','Wording in this passage · '+qualifier[0].toLowerCase())
- if(s.slug==='sprint323'||s.slug==='sprint336'){
-   const trial=add(row,'a',s.sprint===336?'Walk the C Deck Grand Staircase landing →':'Walk the C Deck trial and compare locker heights →','c-deck-323/')
+ if(s.slug==='sprint323'||s.slug==='sprint336'||s.slug==='sprint344'){
+   const trial=add(row,'a',s.sprint===344?'Walk the C Deck parlour suites →':s.sprint===336?'Walk the C Deck Grand Staircase landing →':'Walk the C Deck trial and compare locker heights →','c-deck-323/')
    trial.className='trial323'
    const img=document.createElement('img')
    img.alt=''

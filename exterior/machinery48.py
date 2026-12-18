@@ -165,12 +165,14 @@ def build(q,nav,batches):
             for hand in [-1,1]:
                 panel(a-.06,a,*sorted([hand*(r-.09),hand*previous]),0,2.72)
         previous=r
-        flat(a,b,r,2.72,r-.32)
+        # Allow for the return rail at the footway entrance.
+        flat(a,b,r,2.72,r-(.38 if b==200.32 else .32))
         for side in [-1,1]:
             d=part('TunnelFrame',side*(r-.12),(a+b)/2)
             d.box('iron',0,0,0,.074,.093,2.72,True)
             d.rod('buff',(0,(b-a)/2,1.04),(0,(a-b)/2,1.04),.026,True)
-    panel(200.25,200.32,-1.61,1.61,0,2.72)
+    from approach340 import approach
+    approach(nav,batches,z)
     # Longitudinal generating sets clear the wing and centre shafts.
     for hand in (-1,1):
         for s in (167.34,173.71):

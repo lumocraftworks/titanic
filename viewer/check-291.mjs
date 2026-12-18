@@ -132,11 +132,10 @@ let rays=0
 for(const [,id] of lights){
  const [,,S,X,Z,,,D]=windows[id-1]
  const s=+S,x=Math.abs(+X),k=Math.sign(+X),z=+Z
- const offset=+id===540 ? .075 : +id===543 ? .025 : 0
- const r=offset ? .186 : D*(D>.6 ? .31 : .383)
+ const r=D*(D>.6 ? .31 : .383)
  for(const u of [-.5,0,.5])for(const v of [-.5,0,.5]){
-   const point=a=>new Vector3(k*a,z+v*r,s+(offset?offset*(x-a)/(x-13.29):0)+u*r)
-   const a=point(offset?13.25:x-1),b=point(x+.15)
+   const point=a=>new Vector3(k*a,z+v*r,s+u*r)
+   const a=point(x-1),b=point(x+.15)
    for(const hits of [cast(a,b),cast(b,a)]){
      assert(hits.some(t=>name(t)==='shell.Lights.glass')&&hits.every(t=>t.object.material.transparent),[id,u,v,hits.map(name)])
      rays++

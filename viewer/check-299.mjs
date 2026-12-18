@@ -21,11 +21,11 @@ for(const [id,hand,scale] of [['D007','P',60.40],['D008','S',60.66]]){
  const ink=csv.find(row=>row[0]==='alley-'+hand)
  const [start,end,left,right]=room(id).box
  assert(near(left,(ink[5]-2015)/scale,.01)&&near(right,(ink[6]-2015)/scale,.01))
- assert(near(start,19.44)&&end===48)
+ assert(near(start,19.44)&&end===48.69)
  assert(hand==='P'?right===l:left===r)
  assert(!clear((left+right)/2,-(start-.3),'d'))
 }
-for(const [id,one,two] of [['X1226','D007','D013'],['X699','D008','D013'],
+for(const [id,one,two] of [['X1226','D007','D012'],['X699','D008','D014'],
  ['X700','D066','D008'],['X1595','D084','D007'],['X1596','D084','D008']]){
  const e=link(id)
  assert.equal(e.kind,'open edge')
@@ -41,7 +41,7 @@ for(const key of ['DPORT299','DCROSS299']){
 }
 assert.match(zone(0,-26.38,'d'),/cross passage/)
 assert.match(zone(-6.125,-40,'d'),/port alley/)
-const paths=[...routes299(),routes33(q)[0].slice(0,12)]
+const paths=[...routes299(),routes33(q)[0].slice(0,14)]
 for(const path of paths)for(const line of [path,[...path].reverse()])for(const speed of [1,3,6]){
  const [[x,s,k],...marks]=line,p={x,y:-s,level:k}
  for(const [u,v,level] of marks){
@@ -95,12 +95,17 @@ for(const x of [-6.125,6.05,6.40])for(let i=0;i<112;i++)floorProbe(x,19.90+i*.25
 for(let i=0;i<52;i++)floorProbe(-5.19+.205*i,26.38)
 for(const id of ['X1226','X699','X700','X1595','X1596']){
  const {width,points:[[,s,x]]}=link(id)
- const ds=s===48?1:0,dx=1-ds
+ const ds=s===48.69?1:0,dx=1-ds
  for(const side of [-1,1])for(const d of [0,width/2-.015,width/2+.015]){
    const X=x+side*ds*d,S=s+side*dx*d
    const hits=cast(X-.20*dx,S-.20*ds,floor(X,-S,'d')+1.60,dx,ds,0,.4)
    if(d<width/2)assert(!hits.length,[id,side,d,hits.map(label)])
-   else assert(hits.length&&label(hits[0])==='shell.chalk',[id,side,d,hits.map(label)])
+   else if(ds){
+     // Study 337 carries the alley to the entrance. The former
+     // lengthwise probe now lies inside that wall. Measure its face.
+     const wall=cast(x,s-.10,floor(X,-S,'d')+1.6,side,0,0,width/2+.02)[0]
+     assert(wall&&label(wall)==='shell.chalk'&&near(wall.distance,width/2,.002))
+   }else assert(hits.length&&label(hits[0])==='shell.chalk',[id,side,d,hits.map(label)])
  }
 }
 const n=nav.stairs.findIndex(row=>row[0]==='Racquets D')
@@ -130,3 +135,9 @@ for(const i of reached)for(const j of graph[i].slice(4))reached.add(j)
 for(const anchor of [[-5.8,57.1],[5.8,57.1],[3.98,16,'CourtE'],[-6.125,19.94]]){
  assert(reached.has(node(...anchor)),anchor)
 }
+// The forward return of D013 used to be more than 2 m from the
+// nearest graph point. atlas-route.js only snaps within 1.25 m.
+const [,archX,archY,,,archLevel]=views[shortcuts.indexOf('DARCH337')]
+const nearby=graph.flatMap(([x,s,k],i)=>
+ k===archLevel&&Math.hypot(x/10-archX,s/10+archY)<1.25?[i]:[])
+assert(nearby.length&&nearby.every(i=>reached.has(i)))

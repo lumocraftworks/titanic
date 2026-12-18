@@ -328,10 +328,10 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 527,D,starboard,46.400,-5.468,D137,0.433,,,Recessed through port
 534,E,port,47.300,-8.044,E025,0.182,,,Lining opened
 538,F,port,48.200,-10.871,F020,0.231,,,Lining opened
-540,D,port,48.200,-5.511,D012,0.224,,,Lining opened
+540,D,port,48.200,-5.511,D128,0.468,,,Lining opened
 541,F,starboard,48.250,-10.872,F027,0.231,,,Lining opened
 542,E,starboard,48.250,-8.062,E044,0.182,,,Lining opened
-543,D,starboard,48.250,-5.502,D014,0.225,,,Lining opened
+543,D,starboard,48.250,-5.502,D137,0.47,,,Lining opened
 551,E,starboard,49.150,-8.088,E044,0.184,,,Lining opened
 555,F,starboard,50.050,-10.915,F027,0.221,,,Lining opened
 557,E,port,50.050,-8.095,E025,0.185,,,Lining opened

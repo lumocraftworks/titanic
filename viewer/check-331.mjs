@@ -37,8 +37,8 @@ for(const [i,[name,key,a,b,l,r,s,x,width,outer,hinge]] of rooms.entries()){
  near(gate.points[0][1],s);near(gate.points[0][2],x);near(gate.width,width)
  assert(room.box[0]<a&&room.box[1]>b&&room.box[2]<=l&&room.box[3]>=r)
  for(const o of atlas.spaces)if(o.deck==='D'&&o.id!==room.id){
-   const [u,v,L,R]=o.box
-   assert(u>=b||v<=a||L>=r||R<=l,[name,o.id])
+   for(const [u,v,L,R] of [o.box,o.returnBox].filter(Boolean))
+     assert(u>=b||v<=a||L>=r||R<=l,[name,o.id])
  }
  seen.add(name);gates.add(gate.id);tags.add(room.id)
  const code=name.replace('-','')
@@ -126,7 +126,7 @@ for(const [name,key,a,b,l,r,t,x,w,outer] of rooms){
  if(!outer)continue
  const k=Math.sign(x)
  const ports=windows.filter(([d,h,s])=>d==='D'&&h===(k<0?'port':'starboard')&&+s>a&&+s<b)
- assert.equal(ports.length,['D-36','D-37'].includes(name)?1:2)
+ assert.equal(ports.length,2)
  for(const [,,S,X,Z] of ports){
    lights++
    const s=+S
@@ -142,5 +142,5 @@ for(const [name,key,a,b,l,r,t,x,w,outer] of rooms){
    }
  }
 }
-assert.equal(lights,22)
+assert.equal(lights,24)
 console.log(checks,'clear floor and overhead pairs · minimum',minimum,'m ·',rays,'two-way light probes')

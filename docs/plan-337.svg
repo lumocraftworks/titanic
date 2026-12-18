@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 760" role="img" aria-labelledby="title desc">
+<title id="title">D Deck entrances beside the forward Grand Staircase</title>
+<desc id="desc">Plan looking down with bow up. The new shared wall leaves both outer cabins with a pair of sidelights each. From each alley, turn inboard through the arch to the lift lobby. The two after screen openings lead to the stair.</desc>
+<style>
+text{font-family:Arial,sans-serif;font-size:17px;fill:#183753;text-anchor:middle}
+.h{font-size:30px;font-weight:bold}.s{font-size:15px}.b{font-weight:bold}
+.w{fill:none;stroke:#183753;stroke-width:3;stroke-linejoin:round}
+.g{fill:none;stroke:#006757;stroke-width:5}.caption{text-anchor:start}
+</style>
+<rect width="1140" height="760" fill="white"/>
+<text x="45" y="48" class="h caption">D Deck   /   Into the Grand from the cabin alleys</text>
+<text x="45" y="79" class="caption">Study 337   ·   Stations in metres aft of the forecastle break   ·   Fitted plan   ·   Bow up</text>
+<text x="207" y="124" class="b">PORT</text>
+<text x="570" y="124" class="b">FORWARD ↑</text>
+<text x="926" y="124" class="b">STARBOARD</text>
+<!-- 32 px per metre. x=570 at centre and y=145 at 45 m. -->
+<path fill="#e4f4f1" d="M143 263H394V398H327V592H143Z M743 263H997V592H813V398H743Z"/>
+<path fill="#eaf0f6" d="M140 145H354V263H140Z M394 145H743V263H394Z M784 145H1000V263H784Z"/>
+<path fill="#c6dfdb" d="M140 241H354V263H140Z M394 241H743V263H394Z M784 241H1000V263H784Z"/>
+<path class="w" d="M140 145V263H143V592 M268 145V263 M354 145V263 M394 145V289 M743 145V289 M784 145V263 M878 145V263 M1000 145V263H997V592 M394 366V398H327V491 M743 366V398H813V491 M327 563V592 M813 563V592"/>
+<path stroke="#ad3b24" stroke-width="2" stroke-dasharray="8 5" d="M140 241H354 M394 241H743 M784 241H1000"/>
+<path class="g" d="M140 263H354 M394 263H743 M784 263H1000"/>
+<g fill="white" stroke="#183753" stroke-width="3">
+<circle cx="140" cy="190" r="7"/><circle cx="1000" cy="190" r="7"/>
+</g>
+<g fill="#006757" stroke="white" stroke-width="2">
+<circle cx="140" cy="247.4" r="9"/><circle cx="1000" cy="249" r="9"/>
+</g>
+<text x="82" y="253" class="b">540</text><text x="1058" y="254" class="b">543</text>
+<text x="204" y="201" class="b">D-36</text><text x="311" y="201" class="b">D-34</text>
+<text x="831" y="201" class="b">D-35</text><text x="939" y="201" class="b">D-37</text>
+<text x="568" y="186" class="b">D011  ·  CLOSED RESERVE</text><text x="568" y="212">Baths and uptake</text>
+<text x="569" y="291" class="b">48.69</text>
+<path stroke="#006757" stroke-width="3" stroke-dasharray="4 5" d="M394 289V366 M743 289V366 M327 491V563 M813 491V563"/>
+<path class="g" d="M374 171V311Q374 326 389 326H440 M764 171V311Q764 326 749 326H697"/>
+<path fill="#006757" d="M439 317L455 326L439 335Z M698 317L682 326L698 335Z"/>
+<text x="277" y="318" class="b">X1665</text><text x="277" y="344">Port arch</text>
+<text x="862" y="318" class="b">X1666</text><text x="862" y="344">Starboard arch</text>
+<text x="569" y="331" class="b">50.70  ·  ARCH AXIS</text>
+<text x="569" y="368">D013  ·  Lift landing</text>
+<text x="365" y="424" class="s">52.90</text><text x="777" y="424" class="s">52.90</text>
+<rect x="472" y="414" width="196" height="70" fill="#eaf0f6" stroke="#183753" stroke-width="3"/>
+<text x="570" y="442" class="b">LIFTS</text><text x="570" y="467">Gate 53.40</text>
+<text x="235" y="424" class="b">D012</text><text x="235" y="449">Port entrance</text>
+<text x="906" y="424" class="b">D014</text><text x="906" y="449">Stbd entrance</text>
+<path stroke="#183753" stroke-width="9" d="M143 330V376 M143 445V491 M997 330V376 M997 445V491"/>
+<text x="82" y="359">51.50</text><text x="1058" y="359">51.50</text>
+<text x="82" y="474">55.10</text><text x="1058" y="474">55.10</text>
+<text x="244" y="532" class="b">X350</text><text x="894" y="532" class="b">X353</text>
+<text x="376" y="532" class="s">56.95</text><text x="763" y="532" class="s">56.95</text>
+<text x="570" y="533" class="b">GRAND STAIRCASE</text><text x="570" y="569">↓  Reception</text>
+<path stroke="#c4d4d9" stroke-width="2" d="M44 618H1096"/>
+<path class="g" d="M46 653H105"/><text class="caption" x="121" y="659">Fitted end wall</text>
+<path stroke="#ad3b24" stroke-width="2" stroke-dasharray="8 5" d="M345 653H401"/><text class="caption" x="417" y="659">Earlier 48.00 wall</text>
+<path stroke="#006757" stroke-width="3" stroke-dasharray="4 5" d="M719 653H778"/><text class="caption" x="794" y="659">Opening through screen</text>
+<text x="46" y="700" class="caption">Dots mark the four sidelights. The solid green pair now light D-36 and D-37. The black bars mark closed gangway doors.</text>
+<text x="46" y="729" class="caption s">White Star Line, Love Collection L2021.003.002, photo 6  ·  Steps and arch span fitted  ·  Cabin doors, stairs and furniture omitted</text>
+</svg>
