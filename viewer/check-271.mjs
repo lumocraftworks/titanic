@@ -21,7 +21,7 @@ for(const {side,hand,pixels,fore,aft} of readings){
  const walls=nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&a>95&&b<111&&
    Math.max(hand*l,hand*r)>=13.30&&Math.min(hand*l,hand*r)<=13.20).sort((a,b)=>a[1]-b[1])
  const actual=walls.map(([,a,b])=>(a+b)/2)
- assert.deepEqual(actual.map(metres),[95.26,98.918,102.5756,106.2332,110.68])
+ assert.deepEqual(actual.map(metres),[95.26,98.918,102.5756,106.2332,109.8908])
  // Replay the original trials with 271's partitions and fixture anchors.
  const current=[95.26,99.115,102.97,106.825,110.68]
  assert(walls.every(([,a,b])=>close(b-a,.1)))
@@ -78,13 +78,13 @@ for(const {side,hand,pixels,fore,aft} of readings){
  if(hand>0)assert(reach<full-.10)
  console.log(side,'maximum common-scale separation and full-stool shortfall, mm',mm(reach),mm(full-reach))
  // Keep two other conflicts separate from the four-bedroom fit.
- for(const [s,expected] of [[49.1,-222],[118.5,-190]]){
+ for(const [s,expected] of [[49.1,-222],[118.5,80]]){
    const width=schedule[side].bays.find(([x])=>x===s)[1]
    const faces=nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&a>s-1&&b<s+1&&
      Math.max(l*hand,r*hand)>13.30&&Math.min(l*hand,r*hand)<13.20)
    assert.equal(mm(Math.min(...faces.map(([,a,b])=>Math.max(a-s,s-b)-width/2))),expected)
  }
- assert.deepEqual(nav.midRooms.find(([n])=>n==='Narrow compartment · '+side).slice(1,3),[118.39,119.44])
+ assert.deepEqual(nav.midRooms.find(([n])=>n==='Narrow compartment · '+side).slice(1,3).map(metres),[117.0704,118.1204])
  const start=hand<0?70:69
  const units=[]
  for(const j of [0,2]){
@@ -176,7 +176,9 @@ for(const {side,hand,pixels,fore,aft} of readings){
    if(overlap.length||swing.length)console.log(side,label,'clashes after relocation',overlap,[...new Set(swing)])
    return row
  }
- const revised=trial('276',actual)
+ const fitted=trial('280',actual)
+ assert.deepEqual([fitted.lit,fitted.counts,fitted.overlap,fitted.swing],[9,'2/2/2/2',0,0])
+ const revised=trial('276',[...actual.slice(0,4),110.68])
  assert.deepEqual([revised.lit,revised.counts,revised.slack,revised.overlap,revised.swing],[9,'2/2/2/3',7,0,0])
  const baseline=trial('271',current)
  assert.equal(baseline.fixed+baseline.overlap+baseline.swing,0)

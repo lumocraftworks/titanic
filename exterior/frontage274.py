@@ -45,7 +45,31 @@ def fit(q,batches,deck,hand):
     for s in SIDE:
         x=hand*8.664
         frame(Parts(batches,'GrandBay',zone(s),(x,s,deck(x,s,'A')+SILL),(0,hand)),2*R,HEIGHT,True,3)
+        lining(batches,hand*8.536,s,deck(x,s,"A"),hand)
     if hand<0:
         s=q.publicA['forward'][0]+.052
         for x in END:
             frame(Parts(batches,'GrandEnd',zone(s),(x,s,deck(x,s,'A')+SILL),(-1,0)),2*R,HEIGHT,True,3)
+            lining(batches,x,s-.104,deck(x,s,"A"),0)
+
+def lining(batches,x,s,z,hand):
+    """Inside face of the A Deck sash. Local depth increases into the hall."""
+    from craft34 import panel
+    axis=(0,-hand) if hand else (1,0)
+    d=Parts(batches,'ArchLining278',f'room-{zone(s)}-{int(s//16)}',(x,s,z),axis)
+    spring=SILL+HEIGHT-R
+    # Seat the rebate on the wall-side edge of the 12 existing facets.
+    for offset,depth,width in [(.032,.018,.057),(.057,.043,.014)]:
+        radius=R+offset
+        for side in [-1,1]:
+            d.box('deck',side*radius,depth,SILL,width,.041,spring-SILL,True)
+        def arc(i):
+            return (radius*cos(i*pi/12),depth,spring+radius*sin(i*pi/12))
+        for i in range(12):
+            d.girder('deck',arc(i),arc(i+1),.041,width,True)
+    for side in [-1,1]:
+        d.box('deck',side*(R+.034),.036,spring-.038,.089,.078,.076,True)
+        d.box('deck',side*(R+.034),.038,SILL,.093,.08,.073,True)
+    d.box('deck',0,.056,SILL-.054,.99,.128,.054,True)
+    d.box('deck',0,.037,SILL-.093,.925,.082,.039,True)
+    panel(d,0,0,.148,.791,.443)

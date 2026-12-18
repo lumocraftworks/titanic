@@ -473,6 +473,13 @@ for i in (49,50,51,111,118):
 # The first flight runs to a shared landing spanning the two E reservations.
 assert links[48]['name']=='Grand forward' and links[48]['spaces']==['E055']
 links[48]['spaces'].append('E054')
+# Study 281. Midpoint adjacency alone does not open the lift hall.
+# Keep IDs and points until the forward transverse approach is resolved.
+for i,side,other in [(1117,'fore','E053'),(1136,'port','E011'),(1137,'starboard','E016')]:
+    gate=links[i-1]
+    assert gate['kind']=='open edge' and set(gate['spaces'])=={other,'E054'}
+    gate.update(kind='review',name='E lift hall · '+side+' approach unresolved',
+                grade='model · solid wall at inferred midpoint')
 links[1117].update(kind='review',name='Forward Grand · closed aft wall',
                    points=[['E',62.8,.8477]],grade='model · no through opening established')
 for i in (858,859):
@@ -756,6 +763,52 @@ for d in nav['leaves']:
         links.append(dict(kind='door',name=d['label'],width=d['w'],
                           points=[['B',round(d['s'],4),round(d['x'],4),'B']],
                           grade='model · 14b narrow division · use unknown · swing inferred'))
+# Study 282. Fit the two sides of No. 3 casing after the original
+# adjacency pass. Retain X779 and X1024, even though both have changed
+# face. Each return belongs to one reservation only.
+def fit282(number,box,*returns,name=None):
+    room=byid[f'Boat{number:03}']
+    boxes=(box,*returns)
+    room.update(box=list(box),grade='14b · outline fitted')
+    if name:room['name']=name
+    for key,part282 in zip(('returnBox','aftBox'),returns):
+        room[key]=list(part282)
+    # Use the complete stepped outline in plan view. Keep the main box
+    # for conservative route-sample counts and every return for picking.
+    ends=sorted({s for part282 in boxes for s in part282[:2]})
+    strip=[]
+    for a,b in zip(ends,ends[1:]):
+        spans=sorted((l,r) for u,v,l,r in boxes if u<=a and b<=v)
+        assert spans and all(l==R for (_,R),(l,_) in zip(spans,spans[1:]))
+        for t in (a if not strip else round(a+.0001,4),b):
+            strip.append([t,spans[0][0],spans[-1][1],round(floor('Boat',t),4)])
+    room['strip']=strip
+
+fit282(54,(105.9,111.25,-13.18,-5.55),(109.75,111.25,-5.55,-3.15))
+fit282(55,(105.9,109.75,-5.55,-3.15))
+fit282(57,(105.9,110.85,3.15,5.55),(109.83,111.25,5.55,6.90),
+       (110.85,111.25,5.10,5.55),name='Officers’ mess')
+fit282(58,(105.9,111.25,6.90,13.18),(105.9,109.83,5.55,6.90))
+fit282(61,(111.25,114.8,5.10,13.18),(113.48,114.8,3.15,5.10))
+add('Boat',110.85,113.48,3.15,5.10,'S','Officers’ pantry')
+pantry282=spaces[-1]
+assert pantry282['id']=='Boat095'
+pantry282.pop('doors')
+pantry282['grade']='14b · outline fitted'
+byid['Boat095']=pantry282
+
+assert links[309]['spaces']==['Hold016','Boat061']
+links[309]['points'][1]=['Boat',111.4,7.48]
+assert len(links)==1545
+links.append({})
+for i,src,dst,t,x in [(779,55,54,109.75,-4.35),(1024,57,61,111.25,5.89),(1546,57,95,110.85,4.38)]:
+    ids=[f'Boat{j:03}' for j in [src,dst]]
+    assert {r['id'] for r in locate('Boat',t,x)}==set(ids)
+    gate282=links[i-1]
+    if gate282:assert gate282['kind']=='door' and gate282['spaces'][0]==ids[0]
+    gate282.update(kind='door',name=byid[ids[-1] if i==1546 else ids[0]]['name'],
+                   width=.82,points=[['Boat',t,x,'T']],spaces=ids,face='a',
+                   grade='model · 14b · threshold and swing inferred')
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)

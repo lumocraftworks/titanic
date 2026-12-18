@@ -452,7 +452,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['COLD208','No. 5 hold · Insulated lining',-1.8,185.6,2.67,.14,'AftStore'],
  ['HALL209','Engine room · Hall duplex machinery',-11.91,131.37,2.31,-.23,'ER'],
  ['RETURN209','G Deck · Open brine tanks',-12.94,139.21,-.10,-.57,'i'],
- ['STRIP202','B Deck · Narrow compartment entrance',-3.96,118.915,-Math.PI/2,-.16,'B'],
+ ['STRIP202','B Deck · Narrow compartment entrance',-3.96,117.5954,-Math.PI/2,-.16,'B'],
  ['TRIPLE203','C Deck · C-7 staggered berths',11.07,16.30,3.24,-.36,'C'],
  ['FRAME204','No. 3 hold · Forward frames',1.63,9.14,1.03,.18,'Cargo'],
  ['TANK205','Engine room · Control tank and pumps',-9.03,126.36,-2.48,-.26,'ER'],
@@ -580,13 +580,27 @@ function span(i,t){
 function inWell(x,s,row){
  const arc=row[5]
  if(!arc)return inside(x,s,row,-.00001)
- const X=Math.abs(x)
- if(s<=row[1]||X>=row[4]||s>row[2]+pad)return false
- if(X<arc[0][0])return s<row[2]
- const i=arc.findIndex(([u])=>u>=X)
- if(i<=0)return s<row[2]+pad
- const [u,v]=arc[i-1],[U,V]=arc[i]
- return s<v+(V-v)*(X-u)/(U-u)+pad
+ // The visitor has a circular footprint. Padding only aft misses
+ // the steep edges of the gallery, even directly through the handrail.
+ const X=Math.abs(x),w=row[4],end=row[2],radius=pad+.054,cap=pad+q.newelRadius
+ if(s<=row[1]||X>=w+cap||s>=end+cap)return false
+ const m=row[1]+q.grand[row[1]<100?'forward':'after'][3]
+ if(Math.hypot(X-w,s-m)<cap)return true
+ if(arc[0][0]&&Math.hypot(X-arc[0][0],s-end)<cap)return true
+ const start=arc.at(-1)[1]
+ if(s<=start)return X<w||(s>=m&&X<w+radius)
+ if(X>=w+radius||s>=end+radius)return false
+ if(X<arc[0][0])return s<end
+ for(let i=1;i<arc.length;i++){
+   const [u,v]=arc[i-1],[U,V]=arc[i]
+   if(X>U+radius)continue
+   if(X<u-radius)break
+   const dx=U-u,ds=V-v
+   if(X>=u&&X<=U&&s<v+ds*(X-u)/dx)return true
+   const t=clamp(((X-u)*dx+(s-v)*ds)/(dx*dx+ds*ds),0,1)
+   if((X-u-t*dx)**2+(s-v-t*ds)**2<radius**2)return true
+ }
+ return false
 }
 export function floor(x,y,level='W'){
  const s=-y,base=sheer(s)-q.camber*(2*x/q.beam)**2
@@ -630,6 +644,11 @@ export function zone(x,y,level='W'){
    const {box:[a,b,l,r],corner:[tip,c],label}=nav.brine196
    const side=s<c?tip+(r-tip)*(s-a)/(c-a):r
    if(s>a&&s<b&&x>l&&x<side)return label+' · comparative enclosure, tank count and placement estimated'
+ }
+ if(level==='T'&&s>105.90&&s<113.48){
+   if(s<109.75&&x> -5.55&&x< -3.15)return 'Boat Deck · Deck chair store'
+   if(s>110.85&&x>3.15&&x<5.1)return 'Boat Deck · Officers’ pantry'
+   if(s<111.25&&x>3.15&&x<(s>109.83?6.9:5.55))return 'Boat Deck · Officers’ mess'
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
@@ -918,7 +937,16 @@ function usable(x,s,level){
    return Math.abs(Math.abs(x)-w-.19)<pad+.18&&Math.abs(s-a-len-run)<pad+.18
  }))return false
  if(nav.wells.some(row=>row[0]===level&&inWell(x,s,row)))return false
- return !obstaclesAt(level).some(row=>inside(x,s,row,pad))
+ return !obstaclesAt(level).some(row=>{
+   if(!inside(x,s,row,pad))return false
+   // Only the two walls meeting at the Boat Deck gym step share
+   // this corner. Treat the body as a circle around their forward
+   // inboard ends, preserving square padding on all other walls.
+   if(level!=='T'||!nav.gym.corner)return true
+   const [u,v]=nav.gym.corner
+   if(row[3]!==u||row[1]<v||row[1]>v+.05||x>=u||s>=row[1])return true
+   return Math.hypot(u-x,row[1]-s)<pad
+ })
 }
 export function clear(x,y,level='W'){
  const s=-y
@@ -1363,6 +1391,7 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['ARCH241','Boat Deck · forward Grand windows',-6.2,52.88,'T',-Math.PI/2,-.06],
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
+ ['MESS282','Boat Deck · Officers’ mess',5.89,112.72,'T',0,-.14],
  ['BATH277','E Deck · under the Grand return',-3.68,q.bathStair[0],'e',Math.PI/2,-.65],
  ['LOBBY277','F Deck · baths landing',3.5,q.bathStair[0],'Bath',-Math.PI/2,.15],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],

@@ -38,9 +38,9 @@ Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the regis
 
 No complete-room sign-off follows from these component checks. The [access queue](spaces/queue230.csv) remains open.
 
-## Next placement checks after study 277
+## Next placement checks after study 283
 
-1. Check the Boat Deck turn past the gym and the bath stair beneath the new [forward Grand](sprint274.md). Measure clearances at the curved guard with a full body radius. Verify the room returns at the second uptake independently.
-2. Check chair backs and pillars against the D dining plan. Keep the four disputed ports at the dining and pantry boundary on hold until the [serving doors and spiral](sprint275.md) can move together.
-3. Revisit the four remaining B Deck conflicts at 49.10 and 118.50 m. [Study 276](sprint276.md) aligns the six middle bays. Follow the next cabin divisions and test the lobby branches and service stair before cutting any lining.
-4. Check the two remaining [wardrobe returns](spaces/turns230.csv) against adjoining cabin doors. [Study 277](sprint277.md) resolved the seven aft WC returns and relocated the baths stair. Check the remaining 61 [access reviews](spaces/queue230.csv) against the actual compartment use. The [deck file savings](sprint272.md) leave the existing triangle limits in force.
+1. The [forward Grand](sprint274.md) and [curved gallery](sprint281.md) now have connected return walks. Check the A Deck cabin approaches and the service bank forward of the lifts.
+2. Keep the four disputed D Deck ports on hold. The [saloon furniture](sprint279.md) and [second-class dining study](sprint283.md) expose a separate conflict at the hatch trunks. Confirm the B and C Deck limits before revising the serving doors and spiral.
+3. Resolve the last two B Deck conflicts at 49.10 m by tracing the entire forward cabin branch. The [after bank](sprint280.md) now has an opening on each side at 118.50 m. Check the two [wardrobe returns](spaces/turns230.csv) against adjoining cabin doors.
+4. Check the 60 [access reviews](spaces/queue230.csv) against the actual compartment use. The [mess, pantry and chair store](sprint282.md) have tested entrances. Their contents still need study. Keep the [deck file limits](sprint272.md) in force.

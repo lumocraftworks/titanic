@@ -328,14 +328,25 @@ export function progress(rows,atlas,csv,add){
    if(id==='A033')components.push('S222 · clock panel emblems · Olympic comparison')
    if(['E081','E082','E083','E084'].includes(id))components.push('S223 · stair and passage returns · keep locker assignments provisional')
    if(id==='Hold017')components.push('S224 · Hall plate and covers · figure 72 comparison')
-   const evidence=[prior,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
-   const scope=a?a[10]:'Fitted plan and selected probes'
+   // Link later field studies without promoting a partially surveyed room.
+   const studies=[]
+   if(['Boat034','Boat037','A033','B011','B016','C017','D013','E054','E055'].includes(id))studies.push('S274')
+   if(['D015','D043','D081'].includes(id))studies.push('S275')
+   if(['B024','B025'].includes(id))studies.push('S276','S280')
+   if(['E054','E055','F032','F033'].includes(id))studies.push('S277')
+   if(['Boat034','A033','B011','C017','D013','E054'].includes(id))studies.push('S278')
+   if(['D021','D061','D062'].includes(id))studies.push('S279')
+   if(['Boat034','Boat037','E054','F032'].includes(id))studies.push('S281')
+   if(['Boat055','Boat057','Boat095'].includes(id))studies.push('S282')
+   if(['D044','D045','D046','D048'].includes(id))studies.push('S283')
+   const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
+   const scope=studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
    const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
    const next=review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
-   const citations=c||study&&d==='B'?[url]:[]
+   const citations=c||study&&d==='B'||studies.includes('S282')?[url]:[]
    for(const [i,k] of keys.entries()){
      const ref=key+'/'+k,r=reviews.get(ref)
      if(!r)continue

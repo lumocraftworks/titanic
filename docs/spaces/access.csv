@@ -599,7 +599,7 @@ X308,shaft,Stokehold ladder trunk H,route described · landings inferred,,E011 H
 X309,chute,Bunker discharge H,inferred,,Hold013 Hold014,1,Hold,93.3564,-3,
 X309,chute,Bunker discharge H,inferred,,Hold013 Hold014,2,Hold,93.5964,-3,
 X310,escape,Boiler room 1 via fidley,route described · landings inferred,,Hold016 Boat061,1,Hold,114.0444,-4,
-X310,escape,Boiler room 1 via fidley,route described · landings inferred,,Hold016 Boat061,2,Boat,111.4,3.8,
+X310,escape,Boiler room 1 via fidley,route described · landings inferred,,Hold016 Boat061,2,Boat,111.4,7.48,
 X311,shaft,Stokehold ladder trunk J,route described · landings inferred,,E011 Hold016,1,E,114.0444,-5.78,
 X311,shaft,Stokehold ladder trunk J,route described · landings inferred,,E011 Hold016,2,Hold,114.0444,-4,
 X312,chute,Bunker discharge J,inferred,,Hold015 Hold016,1,Hold,111.6444,-3,
@@ -1096,7 +1096,7 @@ X775,door,Chart room,model,,Boat016 Boat007,1,Boat,28.32,-2.19,
 X776,door,Forward Grand Staircase head,model,,Boat034 Boat035,1,Boat,58.23,-7.714,
 X777,door,Forward Grand Staircase head,model,,Boat034 Boat036,1,Boat,58.23,7.714,
 X778,door,Gymnasium,model,,Boat040 Boat041,1,Boat,66.8996,8.46,
-X779,door,Deck chair store,inferred,,Boat055 Boat054,1,Boat,108.0,-5.55,
+X779,door,Deck chair store,model · 14b · threshold and swing inferred,0.82,Boat055 Boat054,1,Boat,109.75,-4.35,T
 X780,door,Second-class stair and lift head,model,,Boat075 Boat074,1,Boat,162.595,-3.1,
 X781,door,Second-class stair and lift head,model,,Boat075 Boat076,1,Boat,162.595,3.1,
 X782,door,First-class staterooms · port,inferred,,A028 A026,1,A,35.05,-4.95,
@@ -1341,7 +1341,7 @@ X1020,open edge,Port walk · Reading room crown,inferred,,Boat042 Boat045,1,Boat
 X1021,open edge,Starboard walk · Lounge crown forward,inferred,,Boat047 Boat044,1,Boat,88.1,10.915,
 X1022,open edge,Port walk · Lounge bays and compass station,inferred,,Boat048 Boat051,1,Boat,102.65,-11.49,
 X1023,open edge,Starboard walk · Lounge bays and compass station,inferred,,Boat050 Boat053,1,Boat,102.65,11.49,
-X1024,door,Starboard service room,inferred,,Boat057 Boat058,1,Boat,108.575,5.55,
+X1024,door,Officers’ mess,model · 14b · threshold and swing inferred,0.82,Boat057 Boat061,1,Boat,111.25,5.89,T
 X1025,open edge,Port fidley walk,inferred,,Boat059 Boat062,1,Boat,114.8,-8.165,
 X1026,open edge,Starboard fidley walk,inferred,,Boat061 Boat064,1,Boat,114.8,8.165,
 X1027,open edge,Port walk · Engine-room skylight,inferred,,Boat065 Boat068,1,Boat,130,-9.64,
@@ -1434,7 +1434,7 @@ X1113,open edge,Starboard passenger alley 55.9 ↔ Dining stair landing,inferred
 X1114,open edge,Working passage 149.39 ↔ Turbine access and sanitary rooms,inferred · circulation study,,E015 E067,1,E,155.6704,-4.4846,
 X1115,open edge,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,inferred · circulation study,,E021 E067,1,E,155.6704,6.18,
 X1116,review,Reciprocating engine access ↔ Reciprocating engine access,casing overlap · no through route established,,E062 E063,1,E,125.0908,1.5777,
-X1117,open edge,"Forward service, linen and casing ↔ Forward Grand Staircase and lifts",inferred · circulation study,,E053 E054,1,E,48,0.8477,
+X1117,review,E lift hall · fore approach unresolved,model · solid wall at inferred midpoint,,E053 E054,1,E,48,0.8477,
 X1118,review,Forward Grand · closed aft wall,model · no through opening established,,E055 E056,1,E,62.8,0.8477,
 X1119,open edge,Baths and second uptake ↔ Dining stair landing,inferred · circulation study,,E056 E057,1,E,88,0.8477,
 X1120,open edge,Dining stair landing ↔ Third uptake and service,inferred · circulation study,,E057 E058,1,E,101,0.8477,
@@ -1453,8 +1453,8 @@ X1132,open edge,Longitudinal alley · port ↔ After second-class staircase and 
 X1133,open edge,Longitudinal alley · starboard ↔ After second-class staircase and landing,inferred · circulation study,,D050 D053,1,D,180.515,5.15,
 X1134,open edge,Bridge wing · port ↔ Bridge access · port,inferred · circulation study,,Boat004 Boat008,1,Boat,24,-8.265,
 X1135,open edge,Bridge wing · starboard ↔ Bridge access · starboard,inferred · circulation study,,Boat005 Boat009,1,Boat,24,8.265,
-X1136,open edge,Working passage 15.7 ↔ Forward Grand Staircase and lifts,inferred · circulation study,,E011 E054,1,E,51.95,-4.4846,
-X1137,open edge,Starboard passenger alley 15.7 ↔ Forward Grand Staircase and lifts,inferred · circulation study,,E016 E054,1,E,51.95,6.18,
+X1136,review,E lift hall · port approach unresolved,model · solid wall at inferred midpoint,,E011 E054,1,E,51.95,-4.4846,
+X1137,review,E lift hall · starboard approach unresolved,model · solid wall at inferred midpoint,,E016 E054,1,E,51.95,6.18,
 X1138,open edge,Port stair landing ↔ Port fidley walk,inferred · circulation study,,Boat054 Boat059,1,Boat,111.25,-9.365,
 X1139,open edge,Starboard stair landing ↔ Starboard fidley walk,inferred · circulation study,,Boat058 Boat061,1,Boat,111.25,9.365,
 X1140,open edge,Forward Grand and lifts ↔ Starboard Grand return,inferred · circulation study,,C017 C334,1,C,56.185,6.45,
@@ -1662,11 +1662,11 @@ X1338,door,B-74,model · B Deck exhibit 14b · fit inferred,0.824,B022 B024,1,B,
 X1339,door,B-76,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,105.6732,-8.07,B
 X1340,door,B-78,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,106.7932,-8.07,B
 X1341,door,Bath 76 / 78,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,105.6732,-6.45,B
-X1342,door,B-80,model · B Deck exhibit 14b · fit inferred,0.824,B022 B024,1,B,108.7366,-4.62,B
-X1343,door,B-82,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,113.975,-8.07,B
-X1344,door,B-84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,115.095,-8.07,B
-X1345,door,Bath 82 / 84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,113.975,-6.45,B
-X1346,door,B-86,model · B Deck exhibit 14b · fit inferred,0.824,B022 B024,1,B,116.7425,-4.62,B
+X1342,door,B-80,model · B Deck exhibit 14b · fit inferred,0.824,B022 B024,1,B,108.342,-4.62,B
+X1343,door,B-82,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,112.9884,-8.07,B
+X1344,door,B-84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,114.1084,-8.07,B
+X1345,door,Bath 82 / 84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,112.9884,-6.45,B
+X1346,door,B-86,model · B Deck exhibit 14b · fit inferred,0.824,B022 B024,1,B,115.5894,-4.62,B
 X1347,door,B-88,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,123.135,-8.07,B
 X1348,door,B-90,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,124.255,-8.07,B
 X1349,door,Bath 88 / 90,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,123.135,-6.45,B
@@ -1688,11 +1688,11 @@ X1364,door,B-73,model · B Deck exhibit 14b · fit inferred,0.824,B023 B025,1,B,
 X1365,door,B-75,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,105.6732,8.07,B
 X1366,door,B-77,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,106.7932,8.07,B
 X1367,door,Bath 75 / 77,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,105.6732,6.45,B
-X1368,door,B-79,model · B Deck exhibit 14b · fit inferred,0.824,B023 B025,1,B,108.7366,4.62,B
-X1369,door,B-81,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,113.975,8.07,B
-X1370,door,B-83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,115.095,8.07,B
-X1371,door,Bath 81 / 83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,113.975,6.45,B
-X1372,door,B-85,model · B Deck exhibit 14b · fit inferred,0.824,B023 B025,1,B,116.7425,4.62,B
+X1368,door,B-79,model · B Deck exhibit 14b · fit inferred,0.824,B023 B025,1,B,108.342,4.62,B
+X1369,door,B-81,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,112.9884,8.07,B
+X1370,door,B-83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,114.1084,8.07,B
+X1371,door,Bath 81 / 83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,112.9884,6.45,B
+X1372,door,B-85,model · B Deck exhibit 14b · fit inferred,0.824,B023 B025,1,B,115.5894,4.62,B
 X1373,door,B-87,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,123.135,8.07,B
 X1374,door,B-89,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,124.255,8.07,B
 X1375,door,Bath 87 / 89,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,123.135,6.45,B
@@ -1703,7 +1703,7 @@ X1379,open edge,Stewards’ stair return,model · B Deck exhibit 14b · fit infe
 X1380,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,91.405,-4.62,B
 X1381,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,98.918,-4.62,B
 X1382,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,106.2332,-4.62,B
-X1383,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,114.535,-4.62,B
+X1383,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,113.5484,-4.62,B
 X1384,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B022 B024,1,B,123.695,-4.62,B
 X1385,open edge,Inner cross passage,model · B Deck exhibit 14b · fit inferred,1.1,B023 B026,1,B,83.1,3.3,B
 X1386,open edge,Inner cross passage,model · B Deck exhibit 14b · fit inferred,1.1,B023 B026,1,B,88.4,3.3,B
@@ -1712,7 +1712,7 @@ X1388,open edge,Stewards’ stair return,model · B Deck exhibit 14b · fit infe
 X1389,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,91.405,4.62,B
 X1390,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,98.918,4.62,B
 X1391,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,106.2332,4.62,B
-X1392,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,114.535,4.62,B
+X1392,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,113.5484,4.62,B
 X1393,open edge,Cabin vestibule,model · B Deck exhibit 14b · fit inferred,1.12,B023 B025,1,B,123.695,4.62,B
 X1394,door,B-94,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,129.94,-8.66,B
 X1395,door,B-96,model · B Deck exhibit 14b · fit inferred,0.824,B030,1,B,132.34,-8.96,B
@@ -1731,10 +1731,10 @@ X1407,door,Wardrobe B-66,model · B Deck exhibit 14b · fit inferred,0.824,B024,
 X1408,door,Wardrobe B-70,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,96.75,-8.14,B
 X1409,door,Wardrobe B-72,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,101.0856,-8.14,B
 X1410,door,Wardrobe B-76,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,104.0656,-8.14,B
-X1411,door,Wardrobe B-78,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,109.19,-8.14,B
-X1412,door,Wardrobe B-82,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,112.17,-8.14,B
-X1413,door,Wardrobe B-84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,116.9,-8.14,B
-X1414,door,Wardrobe B-88,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,120.93,-8.14,B
+X1411,door,Wardrobe B-78,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,108.4008,-8.14,B
+X1412,door,Wardrobe B-82,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,111.3808,-8.14,B
+X1413,door,Wardrobe B-84,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,115.5804,-8.14,B
+X1414,door,Wardrobe B-88,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,119.6104,-8.14,B
 X1415,door,Wardrobe B-90,model · B Deck exhibit 14b · fit inferred,0.824,B024,1,B,127.51,-8.14,B
 X1416,door,Fish store,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,136.815,-9.49,B
 X1417,door,Galley larder,model · B Deck exhibit 14b · fit inferred,0.824,B033,1,B,138.085,-9.49,B
@@ -1755,10 +1755,10 @@ X1431,door,Wardrobe B-65,model · B Deck exhibit 14b · fit inferred,0.824,B025,
 X1432,door,Wardrobe B-69,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,96.75,8.14,B
 X1433,door,Wardrobe B-71,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,101.0856,8.14,B
 X1434,door,Wardrobe B-75,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,104.0656,8.14,B
-X1435,door,Wardrobe B-77,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,109.19,8.14,B
-X1436,door,Wardrobe B-81,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,112.17,8.14,B
-X1437,door,Wardrobe B-83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,116.9,8.14,B
-X1438,door,Wardrobe B-87,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,120.93,8.14,B
+X1435,door,Wardrobe B-77,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,108.4008,8.14,B
+X1436,door,Wardrobe B-81,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,111.3808,8.14,B
+X1437,door,Wardrobe B-83,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,115.5804,8.14,B
+X1438,door,Wardrobe B-87,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,119.6104,8.14,B
 X1439,door,Wardrobe B-89,model · B Deck exhibit 14b · fit inferred,0.824,B025,1,B,127.51,8.14,B
 X1440,door,Chef’s larder,model · B Deck exhibit 14b · fit inferred,0.824,B036,1,B,138.56,1.89,B
 X1441,door,Fruit and flowers,model · B Deck exhibit 14b · fit inferred,0.824,B036,1,B,138.56,3.28,B
@@ -1886,5 +1886,6 @@ X1541,flight,Switchboard gallery,model · electrical account · gallery stair in
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,2,Orlop,161.05,2.91,EP
 X1542,door,Brine return tank room,model · comparative G plate · internal door fit inferred,0.825,G038,1,G,140.02,-12.47,i
 X1543,door,Paint store,model · comparative G plate · internal door fit inferred,0.675,G038,1,G,129.84,-13.25,i
-X1544,door,Narrow compartment · port,model · 14b narrow division · use unknown · swing inferred,0.7,B024,1,B,118.915,-5.5,B
-X1545,door,Narrow compartment · starboard,model · 14b narrow division · use unknown · swing inferred,0.7,B025,1,B,118.915,5.5,B
+X1544,door,Narrow compartment · port,model · 14b narrow division · use unknown · swing inferred,0.7,B024,1,B,117.5954,-5.5,B
+X1545,door,Narrow compartment · starboard,model · 14b narrow division · use unknown · swing inferred,0.7,B025,1,B,117.5954,5.5,B
+X1546,door,Officers’ pantry,model · 14b · threshold and swing inferred,0.82,Boat057 Boat095,1,Boat,110.85,4.38,T

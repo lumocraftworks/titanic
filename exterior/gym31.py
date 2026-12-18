@@ -12,8 +12,11 @@ def walls(q,nav,solid,box):
     g=nav['gym']=schedule(q)
     z=q.levels['T']
     # The Grand and service room share this return to the No. 2 casing.
-    solid('T',62,65.8,3.255,3.345,2.88)
-    for s in [62,g['start']]:solid('T',s-.045,s+.045,3.3,8.46,2.88)
+    # Set out the two hall faces from the same corner. Send their
+    # coordinates to the viewer for radial clearance at this turn.
+    g['corner']=[3.3,62-.045]
+    solid('T',62,65.8,g['corner'][0],3.39,2.88)
+    for s in [62,g['start']]:solid('T',s-.045,s+.045,g['corner'][0],8.46,2.88)
     # Cut the rectangular opening up to the crown. The two corner
     # spandrels use the very same arc as the window in outfit18.
     def run(a,b,items,side):

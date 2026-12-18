@@ -410,6 +410,8 @@ import post174, port170
 port170.attendants((q,routes,box,batches,deck_z,face))
 post174.registered((q,routes,box,batches,deck_z,face))
 # Retain the published assembly numbers when adding machinery and secondary doors.
+import mess282
+mess282.fit(batches,deck_z)
 routes['leaves']=sorted(doors29.leaves,key=lambda d:3 if d.get('secondary') else 2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
 import mirrors220
 routes['mirrors220']=mirrors220.plates

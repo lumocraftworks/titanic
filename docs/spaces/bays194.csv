@@ -15,13 +15,13 @@ port,101.10,B-72,102.576,1176,through
 port,103.00,B-76,102.576,124,through
 port,104.80,B-76,106.233,1133,through
 port,106.60,B-78,106.233,67,through
-port,108.50,B-78,110.680,1880,through
-port,110.30,B-78,110.680,80,through
-port,112.10,B-82,110.680,1120,through
-port,113.90,B-82,114.535,335,through
-port,115.80,B-84,114.535,965,through
-port,118.50,,118.390,-190,held - partition
-port,120.30,B-88,119.440,560,through
+port,108.50,B-78,109.891,1091,through
+port,110.30,B-82,109.891,109,through
+port,112.10,B-82,113.548,1148,through
+port,113.90,B-84,113.548,52,through - short stool
+port,115.80,B-84,117.070,970,through
+port,118.50,B-88,118.120,80,through
+port,120.30,B-88,118.120,1880,through
 port,122.20,B-88,123.695,1195,through
 port,124.00,B-90,123.695,5,through - stepped reveal
 port,126.70,B-90,129.000,2000,through
@@ -44,13 +44,13 @@ starboard,101.20,B-71,102.576,1076,through
 starboard,103.00,B-75,102.576,124,through
 starboard,104.80,B-75,106.233,1133,through
 starboard,106.60,B-77,106.233,67,through
-starboard,108.50,B-77,110.680,1880,through
-starboard,110.30,B-77,110.680,80,through
-starboard,112.10,B-81,110.680,1120,through
-starboard,114.00,B-81,114.535,235,through
-starboard,115.80,B-83,114.535,965,through
-starboard,118.50,,118.390,-190,held - partition
-starboard,120.40,B-87,119.440,660,through
+starboard,108.50,B-77,109.891,1091,through
+starboard,110.30,B-81,109.891,109,through
+starboard,112.10,B-81,113.548,1148,through
+starboard,114.00,B-83,113.548,152,through
+starboard,115.80,B-83,117.070,970,through
+starboard,118.50,B-87,118.120,80,through
+starboard,120.40,B-87,118.120,1980,through
 starboard,122.20,B-87,123.695,1195,through
 starboard,124.00,B-89,123.695,5,through - stepped reveal
 starboard,126.80,B-89,129.000,1900,through

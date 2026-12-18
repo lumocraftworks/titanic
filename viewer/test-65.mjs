@@ -21,7 +21,7 @@ try{
    }
    await click('#views')
    await click('#reviewOpen')
-   assert.match(await p.innerText('#reviewCount'),/959 records/)
+   assert.match(await p.innerText('#reviewCount'),/960 records/)
    await p.selectOption('#reviewFlag','Located passed')
    await p.fill('#reviewSearch','C129')
    await click('#reviewList details:first-child summary')
@@ -53,10 +53,10 @@ try{
    assert(await p.locator('#reviewList details:first-child button').isVisible())
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(3)')
-   assert.match(await p.innerText('#reviewCount'),/1364 records/)
+   assert.match(await p.innerText('#reviewCount'),/1367 records/)
    await click('#reviewGroups button:nth-child(4)')
    assert.match(await p.innerText('#reviewCount'),/2049 records/)
-   for(const [label,count] of [['Frame alignment tested',20],['Partition conflict',4],['Recessed through port',530],['Lining opened',245],['Lining conflict',4],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',136]]){
+   for(const [label,count] of [['Frame alignment tested',20],['Partition conflict',2],['Recessed through port',530],['Lining opened',245],['Lining conflict',4],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',134]]){
      await p.selectOption('#reviewFlag',label)
      assert((await p.innerText('#reviewCount')).startsWith(count+' records'))
    }

@@ -59,14 +59,14 @@ Boat050,Boat,Starboard walk · Lounge bays and compass station,O,90.9,102.65,9.8
 Boat051,Boat,Port walk · Lounge crown aft,O,102.65,105.9,-13.18,-8.65,5.6388,plan envelope,X093 X1022 X1171
 Boat052,Boat,Lounge crown aft,V,102.65,105.9,-8.65,8.65,5.6388,plan envelope,
 Boat053,Boat,Starboard walk · Lounge crown aft,O,102.65,105.9,8.65,13.18,5.6388,plan envelope,X096 X1023 X1172
-Boat054,Boat,Port stair landing,O,105.9,111.25,-13.18,-5.55,5.6388,plan envelope,X039 X779 X1138 X1171
-Boat055,Boat,Deck chair store,H,105.9,111.25,-5.55,-3.15,5.6388,plan envelope,X779
+Boat054,Boat,Port stair landing,O,105.9,111.25,-13.18,-5.55,5.6388,14b · outline fitted,X039 X779 X1138 X1171
+Boat055,Boat,Deck chair store,H,105.9,109.75,-5.55,-3.15,5.6388,14b · outline fitted,X779
 Boat056,Boat,Third uptake,V,105.9,111.25,-3.15,3.15,5.6388,plan envelope,
-Boat057,Boat,Starboard service room,S,105.9,111.25,3.15,5.55,5.6388,estimate,X1024
-Boat058,Boat,Starboard stair landing,O,105.9,111.25,5.55,13.18,5.6388,plan envelope,X038 X1024 X1139 X1172
+Boat057,Boat,Officers’ mess,S,105.9,110.85,3.15,5.55,5.6388,14b · outline fitted,X1024 X1546
+Boat058,Boat,Starboard stair landing,O,105.9,111.25,6.9,13.18,5.6388,14b · outline fitted,X038 X1139 X1172
 Boat059,Boat,Port fidley walk,O,111.25,114.8,-13.18,-3.15,5.6388,plan envelope,X307 X1025 X1138
 Boat060,Boat,Third funnel casing and fidley,V,111.25,114.8,-3.15,3.15,5.6388,plan envelope,
-Boat061,Boat,Starboard fidley walk,O,111.25,114.8,3.15,13.18,5.6388,plan envelope,X310 X1026 X1139
+Boat061,Boat,Starboard fidley walk,O,111.25,114.8,5.1,13.18,5.6388,14b · outline fitted,X310 X1024 X1026 X1139
 Boat062,Boat,Port stewards’ landing,O,114.8,119,-13.18,-3.15,5.6388,plan envelope,X1025 X1141
 Boat063,Boat,Stewards’ stair cover,R,114.8,119,-3.15,3.15,5.6388,plan envelope,X048
 Boat064,Boat,Starboard stewards’ landing,O,114.8,119,3.15,13.18,5.6388,plan envelope,X1026 X1142
@@ -958,3 +958,4 @@ D081,D,Hospital side ward,S,146.25,150.55,8.16,12.91,-5.9436,inquiry · comparat
 D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1496
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
 F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500
+Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline fitted,X1546

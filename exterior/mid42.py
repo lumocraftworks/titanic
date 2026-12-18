@@ -9,14 +9,14 @@ from skin import zone
 LANE=(ALLEY+CORE)/2
 HALL=START
 CROSSES=(83.10,88.40,93.70)
-# Study 276. Match the three intermediate partitions to the court
-# section ticks, measured from the midpoint of the opposing first frames.
-# Keep both neighbouring banks fixed pending the after Grand survey.
+# Studies 276 and 280. Advance the B cabin banks four frames at a
+# time. Preserve the fitted strip width forward of 29A. The final
+# vestibule is still tied to the existing after Grand hall.
 def frame_aft(n):
     return round(92.06+(n-.5)*.9144,4)
 
-BANKS=(79.84,87.55,95.26,frame_aft(12),110.68,118.39,129)
-VESTIBULES={2:frame_aft(8),3:frame_aft(16)}
+BANKS=(79.84,87.55,95.26,frame_aft(12),frame_aft(20),round(frame_aft(29)-1.05,4),129)
+VESTIBULES={2:frame_aft(8),3:frame_aft(16),4:frame_aft(24),5:123.695}
 DIVIDERS=tuple(VESTIBULES.get(i,(a+b)/2)
                for i,(a,b) in enumerate(zip(BANKS,BANKS[1:])))
 # Study 202. The last pair starts after a narrow compartment. Keep
@@ -25,8 +25,9 @@ RETURN=BANKS[-2]+1.05
 
 
 def lining(s,w):
-    # Study 198. Fit a stepped inner reveal within the existing mark
-    # at two tight returns. Neither the divider nor the outer sash moves.
+    # 280. Full-width lining and a short stool at 24A, as at 33.60.
+    if s==113.9:return (w,.024)
+    # Study 198. Stepped inner reveals at the two tight after returns.
     return (w-.064,.024) if s in (124,135.9) else (w,.06)
 
 def side_light(s,w):

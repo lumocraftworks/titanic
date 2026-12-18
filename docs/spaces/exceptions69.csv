@@ -259,7 +259,7 @@ X308,2,Hold,95.7564,-4,shaft,Stokehold ladder trunk H,E011 Hold014,route describ
 X309,1,Hold,93.3564,-3,chute,Bunker discharge H,Hold013 Hold014,inferred,,Trace chute and closure
 X309,2,Hold,93.5964,-3,chute,Bunker discharge H,Hold013 Hold014,inferred,,Trace chute and closure
 X310,1,Hold,114.0444,-4,escape,Boiler room 1 via fidley,Hold016 Boat061,route described · landings inferred,,Compare escape endpoints with casing section
-X310,2,Boat,111.4,3.8,escape,Boiler room 1 via fidley,Hold016 Boat061,route described · landings inferred,,Compare escape endpoints with casing section
+X310,2,Boat,111.4,7.48,escape,Boiler room 1 via fidley,Hold016 Boat061,route described · landings inferred,,Compare escape endpoints with casing section
 X311,2,Hold,114.0444,-4,shaft,Stokehold ladder trunk J,E011 Hold016,route described · landings inferred,,Compare shaft landing to section
 X312,1,Hold,111.64439999999999,-3,chute,Bunker discharge J,Hold015 Hold016,inferred,,Trace chute and closure
 X312,2,Hold,111.8844,-3,chute,Bunker discharge J,Hold015 Hold016,inferred,,Trace chute and closure
@@ -296,7 +296,6 @@ X337,1,C,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inf
 X337,2,Orlop,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inferred,,Confirm opening on plan
 X724,1,F,41.08,11.6272,inspection,Basin steps · inspection only,F025 F075,model · fit inferred,,Inspect basin edge without entering water
 X725,1,F,50.224,11.6272,inspection,Basin steps · inspection only,F025 F028,model · fit inferred,,Inspect basin edge without entering water
-X779,1,Boat,108,-5.55,door,Deck chair store,Boat055 Boat054,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X782,1,A,35.05,-4.95,door,First-class staterooms · port,A028 A026,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X783,1,A,35.05,4.95,door,First-class staterooms · starboard,A029 A027,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X792,1,B,58.23,-8.06,review,Forward Grand · continuous lobby wall,B011 B014,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
@@ -402,7 +401,6 @@ X1013,1,B,134.8,13.6,shell,Service · starboard,B031,model · closed,,Closed hul
 X1014,1,C,57.1,13.24,shell,Gangway · starboard,C021,inferred,,Check hull opening against profile
 X1015,1,E,14.32,11.576998180756286,shell,Gangway · starboard,E010,inferred,,Check hull opening against profile
 X1018,1,Boat,22.1,0,open edge,Navigation shelter,Boat001 Boat006,inferred,,Confirm shared edge on plan
-X1024,1,Boat,108.575,5.55,door,Starboard service room,Boat057 Boat058,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1029,1,Boat,156.3,-10.815,open edge,Port walk · Smoking room crown and fourth uptake,Boat071 Boat074,inferred,,Confirm shared edge on plan
 X1030,1,Boat,156.3,10.815,open edge,Starboard walk · Smoking room crown and fourth uptake,Boat073 Boat076,inferred,,Confirm shared edge on plan
 X1031,1,A,22.1,-4.3,open edge,Forward lookout promenade,A001 A026,inferred,,Confirm shared edge on plan
@@ -441,7 +439,7 @@ X1113,1,E,94.5,6.18,open edge,Starboard passenger alley 55.9 ↔ Dining stair la
 X1114,1,E,155.6704,-4.4846,open edge,Working passage 149.39 ↔ Turbine access and sanitary rooms,E015 E067,inferred · circulation study,,Confirm shared edge on plan
 X1115,1,E,155.6704,6.18,open edge,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,E021 E067,inferred · circulation study,,Confirm shared edge on plan
 X1116,1,E,125.0908,1.5777,review,Reciprocating engine access ↔ Reciprocating engine access,E062 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1117,1,E,48,0.8476999999999997,open edge,"Forward service, linen and casing ↔ Forward Grand Staircase and lifts",E053 E054,inferred · circulation study,,Confirm shared edge on plan
+X1117,1,E,48,0.8476999999999997,review,E lift hall · fore approach unresolved,E053 E054,model · solid wall at inferred midpoint,,Confirm opening on plan
 X1118,1,E,62.8,0.8477,review,Forward Grand · closed aft wall,E055 E056,model · no through opening established,,Confirm opening on plan
 X1119,1,E,88,0.8476999999999997,open edge,Baths and second uptake ↔ Dining stair landing,E056 E057,inferred · circulation study,,Confirm shared edge on plan
 X1120,1,E,101,0.8476999999999997,open edge,Dining stair landing ↔ Third uptake and service,E057 E058,inferred · circulation study,,Confirm shared edge on plan
@@ -455,8 +453,8 @@ X1132,1,D,180.515,-5.1499999999999995,open edge,Longitudinal alley · port ↔ A
 X1133,1,D,180.515,5.1499999999999995,open edge,Longitudinal alley · starboard ↔ After second-class staircase and landing,D050 D053,inferred · circulation study,,Confirm shared edge on plan
 X1134,1,Boat,24,-8.265,open edge,Bridge wing · port ↔ Bridge access · port,Boat004 Boat008,inferred · circulation study,,Confirm shared edge on plan
 X1135,1,Boat,24,8.265,open edge,Bridge wing · starboard ↔ Bridge access · starboard,Boat005 Boat009,inferred · circulation study,,Confirm shared edge on plan
-X1136,1,E,51.95,-4.4846,open edge,Working passage 15.7 ↔ Forward Grand Staircase and lifts,E011 E054,inferred · circulation study,,Confirm shared edge on plan
-X1137,1,E,51.95,6.18,open edge,Starboard passenger alley 15.7 ↔ Forward Grand Staircase and lifts,E016 E054,inferred · circulation study,,Confirm shared edge on plan
+X1136,1,E,51.95,-4.4846,review,E lift hall · port approach unresolved,E011 E054,model · solid wall at inferred midpoint,,Confirm opening on plan
+X1137,1,E,51.95,6.18,review,E lift hall · starboard approach unresolved,E016 E054,model · solid wall at inferred midpoint,,Confirm opening on plan
 X1143,1,F,79.26,0,open edge,Uptake and dining access 73.3828 ↔ Uptake and dining access 79.26,F041 F044,inferred · circulation study,,Confirm shared edge on plan
 X1144,1,F,94.5,0,open edge,Uptake and dining access 79.26 ↔ Uptake and dining access 94.5,F044 F047,inferred · circulation study,,Confirm shared edge on plan
 X1149,1,C,160.505,0,open edge,Second-class lift and turn ↔ Library forward stair and lift,C056 C057,inferred · circulation study,,Confirm shared edge on plan

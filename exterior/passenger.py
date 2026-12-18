@@ -248,26 +248,29 @@ def seats(deck,scene,sections,materials,p):
     from itertools import chain
     for level,x,s,style,places in chain(ordinary,(('d',t.x,t.s,t.key,t.chairs) for t in dining25.schedule(p))):
         cane=style in ['reception','cafe']
-        name='CaneChair' if cane else 'SaloonChair'
+        name='CaneChair' if cane else 'DiningArmchair' if level=='d' else 'SaloonChair'
         if name not in meshes:
             data={}
             d=Parts(data,name,'shell',(0,0,0))
-            for j in [-1,1]:
-                for k in [-1,1]:
-                    d.rod('deck',(j*.194,k*.194,-.005),(j*.16,k*.16,.435),.021,n=6)
-                d.rod('deck',(-.17,j*.18,.21),(.17,j*.18,.21),.014,n=5)
-                d.rod('deck',(.16,j*.16,.43),(.235,j*.205,.915),.023,n=6)
+            if name=='DiningArmchair':
+                dining25.armchair(d)
+            else:
+                for j in [-1,1]:
+                    for k in [-1,1]:
+                        d.rod('deck',(j*.194,k*.194,-.005),(j*.16,k*.16,.435),.021,n=6)
+                    d.rod('deck',(-.17,j*.18,.21),(.17,j*.18,.21),.014,n=5)
+                    d.rod('deck',(.16,j*.16,.43),(.235,j*.205,.915),.023,n=6)
+                    if cane:
+                        d.pipe('deck',[(.215,j*.2,.687),(-.145,j*.22,.638),(-.16,j*.17,.426)],.022,n=6)
                 if cane:
-                    d.pipe('deck',[(.215,j*.2,.687),(-.145,j*.22,.638),(-.16,j*.17,.426)],.022,n=6)
-            if cane:
-                for j in range(7):
-                    z=.51+j*.05
-                    d.rod('deck',(.183+j*.009,-.18,z),(.183+j*.009,.18,z),.009,n=5)
-            d.box('deck',0,0,.417,.427,.439,.049)
-            for j in range(-2,3):
-                y=j*.065
-                d.rod('deck',(.178,y,.455),(.254,y,.866),.011 if cane else .019,n=5)
-            d.pipe('deck',[(.235+.023*(1-u*u),.213*u,.894+.032*(1-u*u)) for u in [-1,-.5,0,.5,1]],.034,n=7)
+                    for j in range(7):
+                        z=.51+j*.05
+                        d.rod('deck',(.183+j*.009,-.18,z),(.183+j*.009,.18,z),.009,n=5)
+                d.box('deck',0,0,.417,.427,.439,.049)
+                for j in range(-2,3):
+                    y=j*.065
+                    d.rod('deck',(.178,y,.455),(.254,y,.866),.011 if cane else .019,n=5)
+                d.pipe('deck',[(.235+.023*(1-u*u),.213*u,.894+.032*(1-u*u)) for u in [-1,-.5,0,.5,1]],.034,n=7)
             mesh=bpy.data.meshes.new(name)
             mesh.from_pydata(data[('shell','deck',name)][0],[],data[('shell','deck',name)][1])
             mesh.update()

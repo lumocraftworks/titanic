@@ -8,7 +8,7 @@ import {floor} from './walk.js'
 import {glaze219} from './glass219.js'
 
 const layers=[]
-for(const zone of ['shell','bridge','amidships','fine-bridge','fine-amidships']){
+for(const zone of ['shell','bridge','amidships','fine-bridge','fine-amidships','room-bridge-3','room-bridge-4','room-amidships-4']){
  const bytes=readFileSync('dist/form/'+zone+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
  scene.updateMatrixWorld(true)

@@ -61,7 +61,9 @@ def tables():
         for i,s in enumerate([157,159.36,161.72,164.92,167.27,169.62,171.97,174.32]):
             n=10 if i<3 else 8 if i==3 else 15
             width=n*.706
-            yield sign,s,sign*(12.26-width/2),width,n
+            # The two shorter tables have end chairs beside the window sills.
+            edge=12.06 if n==8 else 12.26
+            yield sign,s,sign*(edge-width/2),width,n
 
 def furnish(q,nav,batches,deck,register,sheer):
     from joinery import frame
@@ -120,7 +122,10 @@ def furnish(q,nav,batches,deck,register,sheer):
             u=w*(i/3-.5)*.9
             d.rod('deck',(u,0,0),(u,0,.716),.082,True)
             d.box('deck',u,0,.012,.18,.61,.085,True)
-        if n==8:block('j',sign*12.64,s,.5,.48)
+        if n==8:
+            block('j',x+sign*(w/2+.38),s,.556,.48)
+            d.rod('chalk',(sign*(w/2-.148),0,.773),(sign*(w/2-.148),0,.79),.107,True,12)
+            d.rod('glass',(sign*(w/2-.345),sign*.095,.773),(sign*(w/2-.345),sign*.095,.877),.035,True)
     for hand,key in [(-1,'port'),(1,'starboard')]:
         for s,z,w in register[key]['ports']:
             if 154.9<s<175.76 and -4.6<z<-4:
@@ -278,5 +283,8 @@ def seats(deck,scene,objects,materials):
         objects.append(o)
     for sign,s,x,w,n in tables():
         for j in [-1,1]:
-            for i in range(n):add(x+w*((i+.5)/n-.5),s-j*.688,j*pi/2)
-        if n==8:add(sign*12.64,s,0 if sign>0 else pi)
+            # Keep the rail inside the 930 mm half-depth of the group.
+            # On the forward side of the first row it must also clear the posts.
+            offset=.580 if s==157 and j==1 else .650
+            for i in range(n):add(x+w*((i+.5)/n-.5),s-j*offset,j*pi/2)
+        if n==8:add(x+sign*(w/2+.38),s,0 if sign>0 else pi)

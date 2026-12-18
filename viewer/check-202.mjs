@@ -34,7 +34,8 @@ function hit(x,s,h,dx,ds,dh,name='shell.chalk',limit=.8){
 }
 const abs=Math.abs
 const near=(x,y,e=.001)=>assert(abs(x-y)<e,[x,y,e])
-const s=118.915
+// Study 280. Keep the fitted 1.05 m strip against 29A.
+const aft=118.1204,fore=aft-1.05,s=(fore+aft)/2
 let clearances=0,trips=0
 useDoorCollision(sys.blocks)
 try{
@@ -59,9 +60,9 @@ try{
    const moved=hand<0?'B-88':'B-87'
    for(const n of [moved,'Wardrobe '+moved,hand<0?'Bath 88 / 90':'Bath 87 / 89']){
      const room=nav.midRooms.find(([label])=>label===n)
-     near(room[1],119.44)
+     near(room[1],aft)
      for(const [label,,x,u,w,length] of nav.midFit.filter(([label])=>label===n)){
-       assert(u-length/2>119.49&&u+length/2<room[2]-.05,[label,u,length])
+       assert(u-length/2>aft+.05&&u+length/2<room[2]-.05,[label,u,length])
      }
    }
    // Confirm both boundaries from inside the strip, plus floor,
@@ -76,13 +77,13 @@ try{
        for(const h of [.06,.93,1.45,2.44])near(hit(X,s,h,0,dir,0),.475)
      }
    }
-   for(const t of [118.5,s,119.3]){
+   for(const t of [fore+.11,s,aft-.14]){
      near(hit(13*hand,t,1.35,hand,0,0),.31)
      assert.equal(hit(13*hand,t,1.35,hand,0,0,'shell.B.Window.pane'),undefined)
      assert(!clear(hand*13.36,-t,'B'))
    }
-   assert.equal(forwardRoom(hand*11.3,119.75)?.[0],moved)
-   assert.equal(forwardRoom(hand*11.3,118.00)?.[0],hand<0?'B-84':'B-83')
+   assert.equal(forwardRoom(hand*11.3,118.50)?.[0],moved)
+   assert.equal(forwardRoom(hand*11.3,fore-.39)?.[0],hand<0?'B-84':'B-83')
    assert(!clear(d.x,-s,'B'))
    for(const dir of [-1,1]){
      const eye={x:d.x-dir*.52,y:d.z+1.5,z:s}
@@ -96,7 +97,7 @@ try{
      sys.advance(frame===0?0:1/90)
      sys.sync(group)
      for(const [{start,end},p] of records)for(let j=start;j<end;j+=3){
-       assert(p[j+2]>118.44&&p[j+2]<119.39,[tag,frame,p[j+2]])
+       assert(p[j+2]>fore+.05&&p[j+2]<aft-.05,[tag,frame,p[j+2]])
        if(frame===30)assert(abs(p[j+2]-s)>.21,[tag,p[j+2]])
        clearances++
      }

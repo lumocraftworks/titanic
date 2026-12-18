@@ -53,7 +53,9 @@ for(const [key,[a,run,w,len]] of Object.entries(q.grand)){
      const y=floor(x,-s-delta,level)
      const ray=new Raycaster(new Vector3(x,y+.04,s+delta),new Vector3(0,-1,0),0,.09)
      assert.equal(!!ray.intersectObject(deck).length,delta>0,key+' slab '+i)
-     assert.equal(clear(x,-s-delta,level),delta>0,key+' collision '+i)
+     const [u0,s0]=arc[Math.max(0,i-1)],[u1,s1]=arc[i+1]
+     const angle=i?Math.atan2(s0-s1,u1-u0):0
+     assert.equal(clear(x+side*delta*Math.sin(angle),-s-delta*Math.cos(angle),level),delta>0,key+' collision '+i)
      probes++
    }
  }

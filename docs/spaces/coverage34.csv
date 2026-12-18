@@ -60,10 +60,10 @@ Boat051,Boat,Port walk · Lounge crown aft,sampled,T,-9.87,104.8
 Boat052,Boat,Lounge crown aft,void,,,
 Boat053,Boat,Starboard walk · Lounge crown aft,sampled,T,9.87,104.8
 Boat054,Boat,Port stair landing,sampled,T,-6.12,106.998
-Boat055,Boat,Deck chair store,sampled,T,-5.398,110.085
+Boat055,Boat,Deck chair store,sampled,T,-4.35,109.507
 Boat056,Boat,Third uptake,void,,,
-Boat057,Boat,Starboard service room,unconfirmed,,,
-Boat058,Boat,Starboard stair landing,sampled,T,6.12,106.998
+Boat057,Boat,Officers’ mess,sampled,T,5.351,110.35
+Boat058,Boat,Starboard stair landing,sampled,T,7.089,106.45
 Boat059,Boat,Port fidley walk,sampled,T,-11.1,111.488
 Boat060,Boat,Third funnel casing and fidley,void,,,
 Boat061,Boat,Starboard fidley walk,sampled,T,11.1,111.488
@@ -958,3 +958,4 @@ D081,D,Hospital side ward,sampled,d,8.417,148.24
 D082,D,Galley return,sampled,d,-8.648,136.8
 D083,D,Medical lobby return,sampled,d,4.118,153.14
 F079,F,Cross passage forward of fans,sampled,f,-3.407,23.57
+Boat095,Boat,Officers’ pantry,sampled,T,4.38,111.1

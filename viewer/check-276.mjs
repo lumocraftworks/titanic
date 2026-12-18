@@ -56,7 +56,7 @@ for(const {side,hand,cols,first,datum} of data){
    Math.min(hand*l,hand*r)<13.20&&Math.max(hand*l,hand*r)>13.30).map(([,a,b])=>(a+b)/2).sort((a,b)=>a-b)
  assert.equal(partitions.length,5)
  near(partitions[0],95.26)
- near(partitions[4],110.68)
+ near(partitions[4],station(20))
  const slack=[]
  for(const [i,s] of marks.entries()){
    const f=(i+2)*4,t=station(f)
@@ -77,8 +77,7 @@ for(const {side,hand,cols,first,datum} of data){
  }
  console.log(side,'schedule, profile and adverse 50 mm stool clearance, mm',slack)
  assert.deepEqual(slack.map(r=>r[0]),[22,64,7])
- // A further shift of 20A to 28A would transfer another light to B-81/82
- // and crowd the full stool at 24A on port. Keep this downstream test separate.
+ // Study 280 fits a short stool on port. Replay the full-stool conflict.
  const next=schedule[side].bays.find(([s])=>s>113&&s<115)[0]
  assert.equal(mm(next-station(24)-.36),hand<0?-8:92)
 }

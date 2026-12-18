@@ -251,9 +251,8 @@ def finish(q,batches,deck):
     for key,a,m,b,w,r in wells(q):
         fore=key=='forward'
         top='T' if fore else 'A'
-        if not fore:
-            from reception242 import after_well
-            after_well(batches,deck,a,b,w)
+        from reception242 import well_joinery
+        well_joinery(batches,deck,a,b,w,fore)
         if fore:
             from roof274 import glazing
             glazing(q,batches,deck)

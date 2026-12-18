@@ -1,3 +1,4 @@
+import {routes282} from './routes282.js'
 import {routes239} from './routes239.js'
 import {routes223} from './routes223.js'
 import {routes216} from './routes216.js'
@@ -517,6 +518,7 @@ for(const path of nav.lowerPaths)roundTrip(path)
 routes77(roundTrip)
 routes81(roundTrip)
 routes85(roundTrip)
+for(const line of routes282)roundTrip(line.map(([x,s])=>[x,s,"T"]))
 routes216(roundTrip)
 routes223(roundTrip)
 checkCrew(traces)

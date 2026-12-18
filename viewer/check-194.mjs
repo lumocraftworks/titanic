@@ -62,11 +62,11 @@ for(const hand of [-1,1]){
    const [[gap,partition]]=limits.map(([,a,b])=>[Math.max(a-s,s-b)-w/2,(a+b)/2]).sort((a,b)=>a[0]-b[0])
    const margin=Math.round(gap*1000)
    const inset=s===124||s===135.9
-   const blocked=inset?margin<0:margin<=60
-   assert.equal(blocked,[49.1,118.5].includes(s),id)
+   const blocked=inset?margin<0:margin<=(s===113.9?24:60)
+   assert.equal(blocked,s===49.1,id)
    const i=walls.findIndex(([,a])=>a>s)-1
    const room=blocked?'':rooms[i][0]
-   const result=inset?'through - stepped reveal':!blocked?'through':margin<=0?'held - partition':'held - stool'
+   const result=inset?'through - stepped reveal':s===113.9?'through - short stool':!blocked?'through':margin<=0?'held - partition':'held - stool'
    table.push([side,s.toFixed(2),room,partition.toFixed(3),margin,result].join(','))
    if(blocked)held++
    else through++
@@ -87,7 +87,7 @@ for(const hand of [-1,1]){
    const [,a,b]=rooms[i]
    // The first light of B-77/78 is oblique from the room centre.
    // Stand in the bed aisle just forward of centre to clear the trim.
-   const station=s===124?125.70:s===106.6?108.42:(a+b)/2,x=hand*11.30
+   const station=s===124?125.70:s===106.6?108.42:s===118.5?120.27:(a+b)/2,x=hand*11.30
    assert(clear(x,-station,'B'),id)
    function verify(ray){
      const hits=ray.intersectObjects(layers,false)
@@ -108,7 +108,7 @@ for(const hand of [-1,1]){
      const start=new Vector3(hand*13.26,z-.016,s-dir*.37)
      const ray=new Raycaster(start,new Vector3(0,0,dir),0,.17)
      const edge=ray.intersectObject(frame,false)[0]
-     assert(edge&&abs(edge.distance-(inset ? .128 : .06))<.001,[id,dir,'inner stool'])
+     assert(edge&&abs(edge.distance-(inset ? .128 : s===113.9 ? .096 : .06))<.001,[id,dir,'inner stool'])
      for(const u of [-.18,-.09,0,.09,.18])for(const h of [.105,.255,.445,.65,.79])verify(cast(dir,u,h))
      // Corner posts, head and sill must span the reveal in the permanent shell.
      const jamb=inset ? .207 : .24
@@ -126,8 +126,8 @@ for(const hand of [-1,1]){
    }
  }
 }
-assert.equal(through,53)
-assert.equal(held,4)
+assert.equal(through,55)
+assert.equal(held,2)
 const leaves=nav.leaves.filter(d=>d.family==='MidLeaf'&&(abs(d.w-.824)<.001||d.study===202)&&
    !d.label.startsWith('Smoking-room '))
 assert.equal(leaves.length,104)

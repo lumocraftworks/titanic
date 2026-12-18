@@ -9,12 +9,18 @@ def detail(batches,name,x,s,z,axis=(1,0)):
     return Parts(batches,name+'242',f'room-{zone(s)}-{int(s//16)}',(x,s,z),axis)
 
 
-def after_well(batches,deck,a,b,w):
+def well_joinery(batches,deck,a,b,w,forward):
+    # Shipbuilder figs 71, 73 describe both halls as sharing a style.
+    study='278' if forward else '242'
+    def part(name,x,s,k,axis=(1,0)):
+        return Parts(batches,name+study,f'room-{zone(s)}-{int(s//16)}',(x,s,deck(x,s,k)),axis)
+
     # The existing eight bays on each turn have a flat applied rectangle.
     # Carry a raised, bevelled field just inside its four rails.
-    for level in '67':
-        d=detail(batches,'LandingField',0,a,deck(0,a,level),(-1,0))
+    for level in ('12345' if forward else '67'):
+        d=part('LandingField',0,a,level,(-1,0))
         for j in range(-4,4):
+            if level=='5' and abs(j+.5)<2:continue  # keep the entire clock panel clear
             x=(j+.5)*w/4
             for low,high in [(.28,.71),(1.01,2.28)]:
                 rings=[]
@@ -25,10 +31,11 @@ def after_well(batches,deck,a,b,w):
                 d.sweep('deck',rings,True)
     # Follow the actual post base and capital heights. Stay inside the
     # existing 368 mm capital footprint at the corners of the walking route.
-    for level,H in [('A',2.15),('B',2.64)]:
+    posts=[('d',3.09),('C',2.64),('B',2.64),('A',2.76),('T',2.15)] if forward else [('A',2.15),('B',2.64)]
+    for level,H in posts:
         for side in [-1,1]:
             x=side*(w+.19)
-            d=detail(batches,'ReturnPost',x,b,deck(x,b,level))
+            d=part('ReturnPost',x,b,level)
             for profile in [[(.169,.178),(.184,.17),(.201,.17),(.235,.144)],
                             [(.809,.162),(.829,.144),(.852,.144),(.872,.118)],
                             [(H-.31,.118),(H-.268,.141),(H-.254,.141),(H-.239,.143)]]:
