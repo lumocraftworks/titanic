@@ -1,0 +1,73 @@
+room,side,mark,interpretation,confidence,fore_col,aft_col,top_row,bottom_row,mark_col,mark_row,alongside,raw_x_m,raw_station_m,trial_width_m,trial_length_m,trial_x_m,trial_station_m,shift_m,flags,clear_mark_trials_of_9,room_result,aft_stroke,fore_stroke,midpoint_delta_px
+A-2,port,1,bed footprint,tight read,1793,1695,353,466,1742,444,inboard,-0.594,23.058,0.810,1.970,-0.594,23.062,0.004,short envelope | wall | sill elevation | fixture overlap,0,resolve footprint,1697,1785,-1
+A-2,port,oval group,possible basin,partly obscured,1793,1695,353,466,1708,421,aft,-1.215,23.696,0.740,0.520,-1.215,23.660,0.036,fixture overlap,0,resolve footprint,,,
+A-4,port,2+3,bed footprint,numbered,1793,1664,114,308,1747,293,inboard,-4.840,23.081,0.810,1.970,-4.917,23.189,0.133,swing | entry path,0,resolve footprint,1720,1780,3
+A-4,port,1,bed footprint,numbered,1793,1664,114,308,1700,139,outboard,-8.839,24.084,0.810,1.970,-8.839,23.805,0.279,shift over 200 mm,3,resolve footprint,1663,1736,-0.5
+A-4,port,oval group,possible paired basin,comparative,1793,1664,114,308,1677,222,aft,-6.683,24.574,1.100,0.520,-6.683,24.530,0.045,no plan clash,9,resolve footprint,,,
+A-6,port,1,bed footprint,numbered,1664,1543,210,308,1625,288,inboard,-4.958,26.030,0.810,1.970,-4.958,26.030,0.000,no plan clash,6,sensitive,1592,1661,1.5
+A-6,port,oval group,possible basin,comparative,1664,1543,210,308,1561,238,aft,-6.229,27.965,0.740,0.520,-6.229,27.965,0.000,no plan clash,9,sensitive,,,
+A-8,port,1,bed footprint,numbered,1664,1543,113,210,1626,192,inboard,-7.413,26.000,0.810,1.970,-7.413,26.000,0.000,no plan clash,9,plan candidate,1590,1658,-2
+A-8,port,oval group,possible basin,comparative,1664,1543,113,210,1561,139,aft,-8.805,27.965,0.740,0.520,-8.805,27.965,0.000,no plan clash,9,plan candidate,,,
+A-10,port,1,bed footprint,numbered,1515,1387,207,307,1425,289,inboard,-4.898,31.352,0.810,1.970,-4.917,31.120,0.233,swing | entry path | shift over 200 mm,0,resolve footprint,1389,1464,1.5
+A-10,port,oval group,possible basin,comparative,1515,1387,207,307,1499,238,forward,-6.168,29.767,0.740,0.520,-6.168,29.767,0.000,no plan clash,9,resolve footprint,,,
+A-12,port,1,bed footprint,numbered,1515,1387,110,207,1425,192,inboard,-7.334,31.352,0.810,1.970,-7.407,31.120,0.244,swing | entry path | shift over 200 mm,0,resolve footprint,1386,1462,-1
+A-12,port,oval group,possible basin,comparative,1515,1387,110,207,1497,136,forward,-8.805,29.809,0.740,0.520,-8.805,29.809,0.000,no plan clash,9,resolve footprint,,,
+A-14,port,1,bed footprint,numbered,1387,1256,207,307,1343,289,inboard,-4.898,33.395,0.810,1.970,-4.917,33.395,0.019,no plan clash,6,sensitive,1310,1388,6
+A-14,port,oval group,possible basin,comparative,1387,1256,207,307,1267,237,aft,-6.193,35.517,0.740,0.520,-6.193,35.502,0.015,no plan clash,9,sensitive,,,
+A-16,port,1,bed footprint,numbered,1387,1256,109,207,1342,192,inboard,-7.330,33.423,0.810,1.970,-7.407,33.423,0.077,no plan clash,4,sensitive,1307,1386,4.5
+A-16,port,oval group,possible basin,comparative,1387,1256,109,207,1267,136,aft,-8.786,35.517,0.740,0.520,-8.786,35.502,0.015,no plan clash,9,sensitive,,,
+A-18,port,1,bed footprint,numbered,1225,1096,205,306,1135,289,inboard,-4.869,38.653,0.810,1.970,-4.917,38.435,0.223,swing | entry path | shift over 200 mm,0,resolve footprint,1097,1175,1
+A-18,port,oval group,possible basin,comparative,1225,1096,205,306,1208,236,forward,-6.176,37.100,0.740,0.520,-6.176,37.100,0.000,no plan clash,9,resolve footprint,,,
+A-20,port,1,bed footprint,numbered,1225,1096,106,205,1134,190,inboard,-7.326,38.674,0.810,1.970,-7.407,38.435,0.252,swing | entry path | shift over 200 mm,0,resolve footprint,1096,1172,0
+A-20,port,oval group,possible basin,comparative,1225,1096,106,205,1207,136,forward,-8.716,37.122,0.740,0.520,-8.716,37.122,0.000,no plan clash,9,resolve footprint,,,
+A-22,port,1,bed footprint,numbered,1096,968,205,306,1054,289,inboard,-4.869,40.682,0.810,1.970,-4.917,40.682,0.048,no plan clash,6,sensitive,1019,1097,4
+A-22,port,oval group,possible basin,comparative,1096,968,205,306,986,236,aft,-6.176,42.625,0.740,0.520,-6.176,42.625,0.000,no plan clash,9,sensitive,,,
+A-24,port,1,bed footprint,numbered,1096,968,104,205,1054,189,inboard,-7.344,40.682,0.810,1.970,-7.407,40.682,0.063,no plan clash,6,sensitive,1018,1096,3
+A-24,port,oval group,possible basin,comparative,1096,968,104,205,985,135,aft,-8.706,42.654,0.740,0.520,-8.706,42.654,0.000,no plan clash,9,sensitive,,,
+A-26,port,1,bed footprint,numbered,938,792,203,305,835,289,inboard,-4.841,46.603,0.810,1.970,-4.917,46.603,0.076,no plan clash,8,sensitive,798,878,3
+A-26,port,oval group,possible basin,comparative,938,792,203,305,924,231,forward,-6.256,44.400,0.740,0.520,-6.256,44.400,0.000,no plan clash,9,sensitive,,,
+A-28,port,1,bed footprint,numbered,938,792,100,203,834,188,inboard,-7.311,46.627,0.810,1.970,-7.407,46.620,0.096,no plan clash,6,sensitive,791,872,-2.5
+A-28,port,oval group,possible basin,comparative,938,792,100,203,920,133,forward,-8.672,44.499,0.740,0.520,-8.672,44.499,0.000,no plan clash,8,sensitive,,,
+A-30,port,1,bed footprint,numbered,754,607,201,304,712,286,inboard,-4.885,49.710,0.810,1.970,-4.917,49.728,0.036,no plan clash,8,resolve footprint,679,755,5
+A-30,port,oval group,possible basin,partly obscured,754,607,201,304,626,256,aft,-5.610,51.818,0.740,0.520,-5.610,51.818,0.000,swing | entry path,0,resolve footprint,,,
+A-32,port,1,bed footprint,numbered,754,607,97,201,712,186,inboard,-7.308,49.710,0.810,1.970,-7.407,49.728,0.101,no plan clash,6,sensitive,679,749,2
+A-32,port,oval group,possible basin,comparative,754,607,97,201,624,131,aft,-8.655,51.867,0.740,0.520,-8.655,51.867,0.000,no plan clash,7,sensitive,,,
+A-34,port,1+2,bed footprint,numbered,581,470,95,252,518,235,inboard,-6.066,54.743,0.810,1.970,-6.117,54.743,0.051,swing | entry path,0,resolve footprint,473,562,-0.5
+A-34,port,3,bed footprint,faint digit,581,470,95,252,537,115,outboard,-8.999,54.277,0.810,1.970,-8.999,54.277,0.000,sill elevation,6,resolve footprint,500,578,2
+A-34,port,oval group,possible paired basin,comparative,581,470,95,252,567,163,forward,-7.826,53.541,1.100,0.520,-7.826,53.541,0.000,no plan clash,6,resolve footprint,,,
+A-1,starboard,1,bed footprint,tight read,1797,1695,466,585,1744,489,inboard,0.589,23.056,0.810,1.970,0.589,23.062,0.006,short envelope | wall | sill elevation,0,resolve footprint,1711,1786,4.5
+A-1,starboard,oval group,possible basin,partly obscured,1797,1695,466,585,1708,521,aft,1.410,23.705,0.740,0.520,1.410,23.660,0.045,no plan clash,3,resolve footprint,,,
+A-3,starboard,2+3,bed footprint,numbered,1797,1671,630,826,1748,650,inboard,4.964,23.170,0.810,1.970,4.964,23.189,0.019,swing | entry path,0,resolve footprint,1721,1785,5
+A-3,starboard,1,bed footprint,numbered,1797,1671,630,826,1713,804,outboard,8.923,23.934,0.810,1.970,8.923,23.805,0.130,no plan clash,6,resolve footprint,1675,1751,0
+A-3,starboard,oval group,possible paired basin,comparative,1797,1671,630,826,1688,722,aft,6.815,24.480,1.100,0.520,6.815,24.480,0.000,no plan clash,9,resolve footprint,,,
+A-5,starboard,1,bed footprint,numbered,1671,1549,631,727,1633,652,inboard,4.995,25.991,0.810,1.970,4.995,25.991,0.000,no plan clash,9,plan candidate,1602,1670,3
+A-5,starboard,oval group,possible basin,comparative,1671,1549,631,727,1568,708,aft,6.447,27.940,0.740,0.520,6.447,27.940,0.000,no plan clash,9,plan candidate,,,
+A-7,starboard,1,bed footprint,numbered,1671,1549,727,827,1633,751,inboard,7.552,25.991,0.810,1.970,7.552,25.991,0.000,no plan clash,9,check elevation,1604,1672,5
+A-7,starboard,oval group,possible basin,comparative,1671,1549,727,827,1569,804,aft,8.902,27.910,0.740,0.520,8.902,27.910,0.000,no plan clash,9,check elevation,,,
+A-9,starboard,1,bed footprint,numbered,1522,1395,632,730,1435,652,inboard,4.958,31.303,0.810,1.970,4.958,31.120,0.183,swing | entry path,0,resolve footprint,1396,1470,-2
+A-9,starboard,oval group,possible basin,comparative,1522,1395,632,730,1507,705,forward,6.305,29.748,0.740,0.520,6.305,29.748,0.000,no plan clash,9,resolve footprint,,,
+A-11,starboard,1,bed footprint,numbered,1522,1395,730,828,1434,752,inboard,7.512,31.324,0.810,1.970,7.512,31.120,0.205,swing | entry path | shift over 200 mm,0,resolve footprint,1398,1471,0.5
+A-11,starboard,oval group,possible basin,comparative,1522,1395,730,828,1507,806,forward,8.916,29.748,0.740,0.520,8.916,29.748,0.000,sill elevation,9,resolve footprint,,,
+A-15,starboard,1,bed footprint,numbered,1395,1263,632,730,1351,652,inboard,4.958,33.386,0.810,1.970,4.958,33.386,0.000,no plan clash,6,sensitive,1317,1396,5.5
+A-15,starboard,oval group,possible basin,comparative,1395,1263,632,730,1278,707,aft,6.356,35.409,0.740,0.520,6.356,35.409,0.000,no plan clash,9,sensitive,,,
+A-17,starboard,1,bed footprint,numbered,1395,1263,730,830,1350,752,inboard,7.501,33.414,0.810,1.970,7.501,33.414,0.000,no plan clash,6,sensitive,1320,1393,6.5
+A-17,starboard,oval group,possible basin,comparative,1395,1263,730,830,1279,806,aft,8.876,35.381,0.740,0.520,8.876,35.381,0.000,no plan clash,9,sensitive,,,
+A-19,starboard,1,bed footprint,numbered,1235,1102,633,732,1144,652,inboard,4.928,38.616,0.810,1.970,4.928,38.435,0.181,swing | entry path,0,resolve footprint,1104,1181,-1.5
+A-19,starboard,oval group,possible basin,comparative,1235,1102,633,732,1216,707,forward,6.311,37.131,0.740,0.520,6.311,37.131,0.000,no plan clash,9,resolve footprint,,,
+A-21,starboard,1,bed footprint,numbered,1235,1102,732,832,1143,754,inboard,7.501,38.636,0.810,1.970,7.501,38.435,0.201,swing | entry path | shift over 200 mm,0,resolve footprint,1107,1183,2
+A-21,starboard,oval group,possible basin,comparative,1235,1102,732,832,1216,808,forward,8.876,37.131,0.740,0.520,8.876,37.131,0.000,no plan clash,9,resolve footprint,,,
+A-23,starboard,1,bed footprint,numbered,1102,976,633,733,1063,653,inboard,4.948,40.614,0.810,1.970,4.948,40.614,0.000,no plan clash,9,plan candidate,1029,1104,3.5
+A-23,starboard,oval group,possible basin,comparative,1102,976,633,733,994,708,aft,6.318,42.617,0.740,0.520,6.318,42.617,0.000,no plan clash,9,plan candidate,,,
+A-25,starboard,1,bed footprint,numbered,1102,976,733,833,1063,755,inboard,7.501,40.614,0.810,1.970,7.501,40.614,0.000,no plan clash,9,check elevation,1031,1101,3
+A-25,starboard,oval group,possible basin,comparative,1102,976,733,833,994,809,aft,8.876,42.617,0.740,0.520,8.876,42.617,0.000,no plan clash,9,check elevation,,,
+A-27,starboard,1,bed footprint,numbered,946,800,634,734,844,654,inboard,4.948,46.578,0.810,1.970,4.948,46.578,0.000,no plan clash,9,plan candidate,799,882,-3.5
+A-27,starboard,oval group,possible basin,comparative,946,800,634,734,933,710,forward,6.342,44.376,0.740,0.520,6.342,44.376,0.000,no plan clash,9,plan candidate,,,
+A-29,starboard,1,bed footprint,numbered,946,800,734,835,844,755,inboard,7.470,46.578,0.810,1.970,7.470,46.578,0.000,no plan clash,9,check elevation,806,884,1
+A-29,starboard,oval group,possible basin,comparative,946,800,734,835,933,812,forward,8.908,44.376,0.740,0.520,8.908,44.376,0.000,sill elevation,9,check elevation,,,
+A-31,starboard,1,bed footprint,numbered,761,615,635,735,720,655,inboard,4.948,49.693,0.810,1.970,4.948,49.728,0.035,no plan clash,9,resolve footprint,686,760,3
+A-31,starboard,oval group,possible basin,partly obscured,761,615,635,735,635,680,aft,5.571,51.790,0.740,0.520,5.571,51.790,0.000,swing | entry path,0,resolve footprint,,,
+A-33,starboard,1,bed footprint,numbered,761,615,735,836,720,756,inboard,7.470,49.693,0.810,1.970,7.470,49.728,0.035,no plan clash,9,check elevation,688,761,4.5
+A-33,starboard,oval group,possible basin,comparative,761,615,735,836,635,811,aft,8.857,51.790,0.740,0.520,8.857,51.790,0.000,no plan clash,9,check elevation,,,
+A-35,starboard,1+2,bed footprint,numbered,587,478,686,838,536,706,inboard,6.155,54.472,0.810,1.970,6.155,54.472,0.000,swing | entry path,0,resolve footprint,491,563,-9
+A-35,starboard,3,bed footprint,numbered,587,478,686,838,549,817,outboard,8.958,54.147,0.810,1.970,8.958,54.245,0.098,sill elevation,4,resolve footprint,509,586,-1.5
+A-35,starboard,oval group,possible paired basin,comparative,587,478,686,838,574,770,forward,7.771,53.523,1.100,0.520,7.771,53.523,0.000,no plan clash,6,resolve footprint,,,

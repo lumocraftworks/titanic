@@ -53,16 +53,20 @@ try{
    assert(await p.locator('#reviewList details:first-child button').isVisible())
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(3)')
-   assert.match(await p.innerText('#reviewCount'),/1371 records/)
+   assert.match(await p.innerText('#reviewCount'),/1411 records/)
    await click('#reviewGroups button:nth-child(4)')
-   assert.match(await p.innerText('#reviewCount'),/2049 records/)
+   assert.match(await p.innerText('#reviewCount'),/2059 records/)
    assert.equal(await p.locator('#reviewFlag option[value="Partition conflict"]').count(),0)
-   for(const [label,count] of [['Frame alignment tested',20],['Retired frame',18],['Recessed through port',530],['Lining opened',245],['Lining conflict',4],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',132]]){
+   for(const [label,count] of [['Frame alignment tested',20],['Retired frame',22],['Recessed through port',530],['Lining opened',245],['Lining conflict',4],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',132]]){
      await p.selectOption('#reviewFlag',label)
      assert((await p.innerText('#reviewCount')).startsWith(count+' records'))
    }
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(2)')
+   await p.selectOption('#reviewDeck','A')
+   await p.selectOption('#reviewFlag','Furniture unverified')
+   assert.match(await p.innerText('#reviewCount'),/^34 records/)
+   await click('#reviewReset')
    await p.selectOption('#reviewFlag','Tested lower-deck return')
    assert.match(await p.innerText('#reviewCount'),/^316 records/)
    await click('#reviewReset')

@@ -43,6 +43,27 @@ const best=Object.entries(transforms).map(([label,station])=>{
  return fit.bounds
 })
 const [B,C,local]=best
+// Study 289. White Star Line, Love L2021.003.002, photograph 2.
+// From a 1900 × 915 region at (1970,670). Calibrate each bank between
+// its own end walls. Treat both sources equally despite the blur.
+const love=[
+ [1793,1664,1543,1515,1387,1256,1225,1096,968,938,792,754,607,581,470],
+ [1797,1671,1549,1522,1395,1263,1235,1102,976,946,800,761,615,587,478]
+]
+const rms=a=>Math.sqrt(a.reduce((n,x)=>n+x*x,0)/a.length)
+const joint=options.map(frame=>{
+ const paper=love.flatMap(row=>row.map((x,i)=>f(frame[i])-22.10-(row[0]-x)*33.82/(row[0]-row.at(-1))))
+ const court=strokes.flatMap(row=>row.map((x,i)=>f(frame[i])-transforms.local(x)))
+ return {frame,paper:rms(paper),both:rms([...paper,...court])}
+}).sort((a,b)=>a.both-b.both)
+assert.equal(joint.length,245)
+assert.deepEqual(joint[0].frame,local)
+near(joint[0].both,.20211)
+near(joint[1].both,.21260)
+const independent=[...joint].sort((a,b)=>a.paper-b.paper)
+assert.deepEqual(independent[0].frame,local.map((n,i)=>i===1?73:n))
+near(independent[0].paper,.19513)
+console.log('Love and 14b · joint RMS',joint[0].both,'runner-up',joint[1].both)
 assert.deepEqual(B,[77,74,71,70,66,63,62,58,55,54,49,48,44,43,40])
 assert.deepEqual(C,[77,74,71,70,66,63,62,58,54,53,49,48,44,43,40])
 assert.deepEqual(local,[77,74,70,69,66,62,61,58,54,53,49,48,44,43,40])
@@ -81,11 +102,14 @@ for(const [side,labels] of names.entries()){
    lines.push([sideNames[side],columns[i].toFixed(2),t.toFixed(3),i?'solid':'dashed',...owners,agree?'same in three trials':'varies'].join(','))
  }
  console.log(sideNames[side],stable,'of',lights.length,'same trial owner or bay')
- const sideRows=windows.filter(r=>r[0]==='A'&&r[1]===sideNames[side]&&r[8]==='shell.Cabin.glass')
- const front=windows.filter(r=>r[0]==='A'&&r[1]===sideNames[side]&&r[8]==='shell.A.Front.glass')
- assert.equal(sideRows.length,14)
+ // Replay the old 286 schedule, then verify the 289 local fit against the same columns.
+ const sideRows=windows.filter(r=>r[0]==='A'&&r[1]===sideNames[side]&&r[8]==='shell.Cabin.pane')
+ const front=windows.filter(r=>r[0]==='A'&&r[1]===sideNames[side]&&r[8]==='shell.A.Front.pane')
+ assert.equal(sideRows.length,18)
  assert.equal(front.length,5)
- const existing=sideRows.map(r=>+r[2])
+ const moved=sideRows.map(r=>+r[2]).sort((a,b)=>a-b)
+ assert(moved.every((t,i)=>Math.abs(lights[i]-t)<.004))
+ const existing=[28.75,29.65,31.5,33.33,35.16,36.1,37,38.83,40.65,42.48,43.4,44.31,46.14,47.97]
  assert(existing.slice(0,13).every((t,i)=>Math.abs(lights[i+1]-t)<.24))
  near(existing[13],47.97)
  assert(Math.abs(existing[13]-q.expansion[0])<.32)

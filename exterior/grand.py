@@ -126,7 +126,7 @@ def halls(q,routes,area,solid,box,face):
                 elif level=='e':box('shell','chalk',0,start,z,2*width,.105,h)
             for s in [start,end]:
                 if level=='B':continue # B entrances in cabins41 and mid42
-                if level=='A' and (not fore or s==end):continue
+                if level=='A':continue  # A forward return now flanks the lift lobby in house289
                 if level in ('C','d') or (s==end and level in ('d','B')):continue
                 if level=='T' and s==start:continue # Officers’ house return in quarters32
                 if level=='T' and s==end:
@@ -151,7 +151,8 @@ def halls(q,routes,area,solid,box,face):
                             from frontage274 import side_wall
                             side_wall(x,u,v,z,h,box,face,routes)
                         else:solid(level,u,v,x-.064,x+.064,h)
-                    side_start=55.742 if fore and level=='B' else start
+                    from house289 import AFT
+                    side_start=({'A':AFT,'B':55.742}.get(level,start) if fore else start)
                     from entrances54 import FORWARD,AFTER,LOBBY
                     gaps=[(door,.60 if level=='B' else .84)]
                     if level=='A':gaps=[FORWARD if fore else AFTER]
@@ -172,7 +173,7 @@ def halls(q,routes,area,solid,box,face):
                 for u,hand in [(start,1),(end,-1)]:
                     if level=='T' and u==start:continue
                     if level=='B':continue
-                    if level=='A' and (not fore or u==end):continue
+                    if level=='A':continue  # The cabin walls stop either side of the approach.
                     if level=='T' and u==end:
                         box('shell','chalk',(3.3-width)/2,u-.044,z-.012,width+3.3,.096,h+.012)
                         continue

@@ -16,8 +16,9 @@ async function shell(){
  const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
  scene.updateMatrixWorld(true)
  const pane=scene.children.find(o=>o.userData.name==='shell.B.Window.pane')
+ const aPanes=scene.children.filter(o=>['shell.Cabin.pane','shell.A.Front.pane'].includes(o.userData.name))
  const meshes=scene.children.filter(o=>['shell.chalk','shell.deck'].includes(o.userData.name))
- for(const mesh of [...meshes,pane]){
+ for(const mesh of [...meshes,pane,...aPanes]){
    mesh.material.side=DoubleSide
    mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
    mesh.raycast=acceleratedRaycast
@@ -27,6 +28,7 @@ async function shell(){
    ray.firstHitOnly=true
    const d=ray.intersectObjects(meshes)[0]?.distance
    if(d!=null||!sideLight)return d
+   if(sideLight==='A')return ray.intersectObjects(aPanes,false)[0]?.distance
    const glass=ray.intersectObject(pane,false)[0]
    if(glass&&Math.abs(Math.abs(glass.point.x)-13.471)<.001)return glass.distance
  }
@@ -94,18 +96,18 @@ export async function inventory(atlas){
  for(const room of atlas.fitted){
    const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
    const lower=id.startsWith('R36-')
-   const k=lower?nav.lowerRooms[Number(id.slice(4))-1][0]:'B'
+   const k=lower?nav.lowerRooms[Number(id.slice(4))-1][0]:deck
    const flags=[],x=(l+r)/2,s=(a+b)/2,h=floor(x,-s,k)
-   const fixtures=lower?furniture.filter(([K,X,S])=>K===k&&X>=l&&X<=r&&S>=a&&S<=b):
+   const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&X>=l&&X<=r&&S>=a&&S<=b):
      [...nav.midFit,...nav.forwardFit].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
        .map(([,type,X,S,w,d])=>[k,X,S,w,d,type])
-   if(!fixtures.length&&/room|berth|cabin|quarters|B-\d/i.test(name))flags.push('Furniture unverified')
+   if(!fixtures.length&&/room|berth|cabin|quarters|[AB]-\d/i.test(name))flags.push('Furniture unverified')
    if(!clear(dx,-ds,k))flags.push('Threshold review')
    // Cardinal rays through points away from the registered door. Open
    // connections and non-shell finishes can also explain an absent hit.
    const bank=!lower&&room.outline?.length===8&&nav.midRooms.some(([n])=>n===name)
    const miss=([X,S,u,v,force=false])=>(force||Math.hypot(X-dx,S-ds)>.6)&&
-     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38,bank&&Math.abs(X)>13&&u!==0)==null
+     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38,deck==='A'?'A':bank&&Math.abs(X)>13&&u!==0)==null
    const probes=[[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]]
    if(bank){
      // The entrance station applies only inboard of the recess end.
@@ -128,7 +130,7 @@ export async function inventory(atlas){
        break
      }
    }
-   const grade=lower?'Fitted lower compartment':'B Deck fitted plan'
+   const grade=deck==='A'?'14b · A Deck volume · furnishing pending':lower?'Fitted lower compartment':'B Deck fitted plan'
    const counts={}
    for(const row of fixtures)counts[row[5]]=(counts[row[5]]||0)+1
    if((nav.cooling64??[]).some(([K,A,B,L,R])=>K===k&&a===A&&b===B&&l===L&&r===R))counts['cooling installation']=1

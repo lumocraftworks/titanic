@@ -16,6 +16,18 @@ try{
    const input=page.locator('input'),select=page.locator('select')
    await select.selectOption(String(latest))
    assert(await page.locator('li').count()>0)
+   for(const n of [291,292,294])if(n<=latest){
+     await select.selectOption(String(n))
+     const diagram=page.locator('a[href="plan-'+n+'.svg"]')
+     await diagram.waitFor()
+     assert.equal(await diagram.evaluate(a=>new Promise(resolve=>{
+       const img=new Image()
+       img.onload=()=>resolve(img.naturalWidth>0&&img.naturalHeight>0)
+       img.onerror=()=>resolve(false)
+       img.src=a.href
+     })),true)
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+   }
    await select.selectOption('1')
    await input.fill('forecastle')
    const row=page.locator('li').first()

@@ -97,7 +97,7 @@ def hall(q,batches,deck):
         # across a clear opening blocks the visitor when detail streams in.
         from entrances54 import FORWARD,LOBBY
         gaps={'A':[FORWARD],'B':LOBBY,'T':[(58.23,.84)]}[level]
-        start=53.56 if level=='B' else 48.04
+        start={'A':55.96,'B':53.56}.get(level,48.04)
         panels=[]
         for centre,r in gaps+[(q.publicA['forward'][0] if level=='A' else 59.77,0)]:
             span=centre-r-.12-start

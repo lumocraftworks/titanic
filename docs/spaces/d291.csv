@@ -1,0 +1,76 @@
+ref,group,side,box_aft_u,box_fore_u,top_v,bottom_v,entry_u,entry_v,printed_berths,optional_upper,wb_face,qualification
+D-34,tandem-inner,P,1567,1796,1442,1604,1796,1541,1+2+3,,aft,major box only
+D-36,tandem-outer,P,1567,1796,1186,1442,1796,1269,1+2+3,,aft,major box only
+D-30,tandem-inner,P,1848,2075,1442,1607,1848,1543,1+2+3,,forward,major box only
+D-32,tandem-outer,P,1848,2075,1190,1442,1848,1270,1+2+3,,forward,major box only
+D-26,tandem-inner,P,2075,2297,1443,1608,2297,1542,1+2+3,,aft,major box only
+D-28,tandem-outer,P,2075,2297,1196,1443,2297,1369,1+2+3,,aft,major box only
+D-22,tandem-inner,P,2347,2573,1444,1609,2347,1540,1+2+3,,forward,major box only
+D-24,tandem-outer,P,2347,2573,1200,1444,2347,1266,1+2+3,,forward,major box only
+D-18,tandem-inner,P,2573,2792,1446,1610,2792,1550,1+2+3,,aft,major box only
+D-20,tandem-outer,P,2573,2792,1207,1446,2792,1367,1+2+3,,aft,major box only
+D-14,tandem-inner,P,2842,3063,1447,1611,2842,1547,1+2+3,,forward,major box only
+D-16,tandem-outer,P,2842,3063,1218,1447,2842,1300,1+2+3,,forward,major box only
+D-10,tandem-inner,P,3063,3284,1448,1612,3284,1551,1+2+3,,aft,major box only
+D-12,tandem-outer,P,3063,3284,1230,1448,3284,1374,1+2+3,,aft,major box only
+D-35,tandem-inner,S,1560,1795,2420,2598,1795,2488,1+2+3,,aft,major box only
+D-37,tandem-outer,S,1560,1795,2598,2846,1795,2780,1+2+3,,aft,major box only
+D-31,tandem-inner,S,1844,2069,2420,2598,1844,2490,1+2+3,,forward,major box only
+D-33,tandem-outer,S,1844,2069,2598,2840,1844,2778,1+2+3,,forward,major box only
+D-27,tandem-inner,S,2069,2298,2420,2598,2298,2485,1+2+3,,aft,major box only
+D-29,tandem-outer,S,2069,2298,2598,2838,2298,2678,1+2+3,,aft,major box only
+D-23,tandem-inner,S,2348,2572,2420,2598,2348,2488,1+2+3,,forward,major box only
+D-25,tandem-outer,S,2348,2572,2598,2830,2348,2764,1+2+3,,forward,major box only
+D-19,tandem-inner,S,2572,2792,2420,2598,2792,2486,1+2+3,,aft,major box only
+D-21,tandem-outer,S,2572,2792,2598,2823,2792,2686,1+2+3,,aft,major box only
+D-15,tandem-inner,S,2841,3065,2420,2598,2841,2486,1+2+3,,forward,major box only
+D-17,tandem-outer,S,2841,3065,2598,2812,2841,2747,1+2+3,,forward,major box only
+D-9,tandem-inner,S,3065,3287,2420,2598,3287,2472,1+2+3,,aft,major box only
+D-11,tandem-outer,S,3065,3287,2598,2798,3287,2670,1+2+3,,aft,major box only
+D-8,fore-bank,P,3332,3496,1246,1448,3332,1376,1+2+3,,forward,red type over doorway
+D-6,fore-bank,P,3332,3496,1448,1638,3332,1568,1+3,,forward,red type over doorway
+D-4,fore-bank,P,3332,3496,1638,1828,3332,1756,1+3,,forward,red type over doorway
+D-2,fore-bank,P,3332,3496,1828,2016,3332,1945,1+3,,forward,red type over doorway
+D-1,fore-bank,S,3336,3496,2016,2201,3336,2093,1+3,,forward,red type over doorway
+D-3,fore-bank,S,3336,3496,2201,2394,3336,2284,1+3,,forward,red type over doorway
+D-5,fore-bank,S,3336,3496,2394,2587,3336,2463,1+3,,forward,red type over doorway
+D-7,fore-bank,S,3336,3496,2587,2779,3336,2667,1+2+3,,forward,red type over doorway
+D-38,inner,P,3078,3285,1831,2015,3285,1895,1+2+3,,aft,
+D-39,inner,S,3078,3285,2015,2201,3285,2121,1+2+3,,aft,
+D-50,inner,P,1932,2122,1686,1831,1989,1686,1,2,inboard,
+D-48,inner,P,2122,2315,1686,1831,2172,1686,1,2,inboard,
+D-46,inner,P,2315,2512,1686,1831,2363,1686,1,2,inboard,
+D-44,inner,P,2512,2704,1686,1831,2559,1686,1,2,inboard,
+D-42,inner,P,2704,2894,1686,1831,2750,1686,1,2,inboard,
+D-40,inner,P,3078,3285,1686,1831,3136,1686,1,2,inboard,
+D-49,inner,S,2016,2210,2201,2344,2061,2344,1,2,inboard,
+D-47,inner,S,2210,2402,2201,2344,2262,2344,1,2,inboard,
+D-45,inner,S,2402,2592,2201,2344,2451,2344,1,2,inboard,
+D-43,inner,S,2592,2781,2201,2344,2640,2344,1,2,inboard,
+D-41,inner,S,3078,3285,2201,2344,3148,2344,1,2,inboard,stair notch
+alley-P,alley,P,1568,3285,1608,1682,1568,1645,,,,open to entrance
+branch-P1,branch,P,1796,1847,1220,1608,1821,1608,,,,width approximate
+branch-P2,branch,P,2297,2347,1220,1608,2322,1608,,,,width approximate
+branch-P3,branch,P,2792,2842,1220,1608,2817,1608,,,,width approximate
+branch-P4,branch,P,3285,3334,1220,2015,3309,1608,,,,width approximate
+bath-P1,bath,P,1568,1692,1682,1832,1692,1757,,,,
+bath-P2,bath,P,1737,1862,1682,1832,1737,1757,,,,
+bath-link-P,bath-link,P,1692,1737,1682,1832,1714,1682,,,,
+alley-S,alley,S,1568,3285,2344,2420,1568,2381,,,,open to entrance
+branch-S1,branch,S,1796,1847,2420,2800,1821,2420,,,,width approximate
+branch-S2,branch,S,2297,2347,2420,2800,2322,2420,,,,width approximate
+branch-S3,branch,S,2792,2842,2420,2800,2817,2420,,,,width approximate
+branch-S4,branch,S,3285,3334,2015,2800,3309,2420,,,,width approximate
+bath-S1,bath,S,1568,1692,2198,2344,1692,2271,,,,
+bath-S2,bath,S,1737,1862,2198,2344,1737,2271,,,,
+bath-link-S,bath-link,S,1692,1737,2198,2344,1714,2344,,,,
+bath-F1,bath,P,2954,3078,1687,1831,2954,1809,,,,
+bath-F2,bath,P,2954,3078,1831,1954,2954,1860,,,,
+bath-F3,bath,S,2954,3078,1954,2079,2954,1979,,,,
+bath-F4,bath,S,2954,3078,2079,2198,2954,2104,,,,
+stewardess,staff,S,1862,2016,2201,2344,1891,2344,,,,
+ladies,lavatory,C,1568,1775,1832,2198,1714,1832,,,,second access at opposite bath link
+gents,lavatory,C,2681,2894,1832,2198,2894,1949,,,,
+core,blank,C,1775,2681,1832,2198,,,,,,compare uptake and fans on D plate
+cross,cross,C,2894,2954,1687,2345,2924,2345,,,,between forward baths and gents
+steps,stair,S,2954,3131,2280,2345,,,,,,visible symbol only

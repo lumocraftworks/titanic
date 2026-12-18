@@ -108,17 +108,17 @@ A022,A,First-class promenade 136.2 · port,sampled,A,-11.9,136.364
 A023,A,First-class promenade 136.2 · starboard,sampled,A,11.9,136.364
 A024,A,First-class promenade 156.3 · port,sampled,A,-11.9,156.552
 A025,A,First-class promenade 156.3 · starboard,sampled,A,11.9,156.552
-A026,A,Longitudinal alley · port,unconfirmed,,,
-A027,A,Longitudinal alley · starboard,unconfirmed,,,
-A028,A,First-class staterooms · port,unconfirmed,,,
-A029,A,First-class staterooms · starboard,unconfirmed,,,
-A030,A,Cabin pantry and baths,unconfirmed,,,
+A026,A,Longitudinal alley · port,sampled,A,-3.75,50.177
+A027,A,Longitudinal alley · starboard,sampled,A,3.75,50.177
+A028,A,First-class staterooms · port,sampled,A,-4.694,24.13
+A029,A,First-class staterooms · starboard,sampled,A,4.694,24.13
+A030,A,Cabins A-1 and A-2 · baths and service,sampled,A,-2.833,23.13
 A031,A,First uptake and fan trunk,void,,,
-A032,A,Pantry and linen,unconfirmed,,,
+A032,A,Stewardess · ladies’ lavatory and baths,sampled,A,-2.86,48.174
 A033,A,Forward Grand Staircase and lifts,sampled,A,-3.101,56.68
 A034,A,Second uptake and fan trunks,void,,,
 A035,A,Starboard forward gallery,sampled,A,4.12,66.006
-A036,A,Service recess,unconfirmed,,,
+A036,A,Port promenade beside No. 2 casing,sampled,A,-3.85,70.252
 A037,A,Second uptake,void,,,
 A038,A,Starboard gallery by uptake,sampled,A,4.12,70.215
 A039,A,Port reading room walk,sampled,A,-11.9,75.629

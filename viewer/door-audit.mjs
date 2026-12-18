@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.study===289)return 289
  if(d.family==='MessLeaf')return 282
  if(d.label.startsWith('Forward strip'))return 284
  if(d.study===287)return 287
@@ -97,6 +98,9 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.study===287){
      status=gate?.kind==='bulkhead'&&gate.spaces.length===2?'Partial':'Incorrect'
      basis='Two F Deck horizontal doors documented, divider station and gear fit inferred'
+   }else if(d.study===289){
+     status=gate?.kind==='door'?'Partial':'Incorrect'
+     basis=d.label.includes('strip')?'Court 14b narrow space, purpose unknown':'Court 14b, position and swing fitted, no furnishings assumed'
    }else if(d.family==='MessLeaf'){
      status='Partial'
      basis='Exhibit 14b aft entrance, width and swing fitted'

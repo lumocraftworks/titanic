@@ -506,6 +506,10 @@ for(const path of nav.serviceWalks)roundTrip(path)
 roundTrip([[7.34,143,"d"],[7.34,143.68,"d"],[9.44,143.68,"d"]])
 for(const path of cDeckPaths(nav,q))roundTrip(path)
 for(const path of nav.forwardWalks)roundTrip(path)
+for(const [,branch] of nav.house289.walks){
+ const x=branch[0][0]
+ roundTrip([[Math.sign(x)*4.12,60.92,'A'],[x,60.92,'A'],...branch.map(([u,v])=>[u,v,'A'])])
+}
 for(const path of nav.midWalks){
  roundTrip(path)
  if(path[0][0]===0)roundTrip(betweenDecks(q,path))
@@ -525,6 +529,8 @@ for(const line of routes282)roundTrip(line.map(([x,s])=>[x,s,"T"]))
 routes216(roundTrip)
 routes223(roundTrip)
 checkCrew(traces)
+roundTrip([[-10.5,67.1,'A'],[-3.85,67.1,'A'],[-3.85,74.75,'A'],
+ [-4.2,74.75,'A'],[-4.2,72.7,'A'],[-10.5,72.7,'A']])
 for(const path of routes239)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)

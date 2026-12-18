@@ -1,4 +1,4 @@
-"""Index numbered B/C accommodation and unresolved A reservations by actual schedule."""
+"""Index numbered A/B/C accommodation and A reservations by actual schedule."""
 import csv,json,re
 from collections import Counter
 from pathlib import Path
@@ -9,7 +9,11 @@ rows=[]
 for r in csv.DictReader((out/'spaces.csv').open()):
     if r['id'] in ('A028','A029','A030'):
         rows.append([r['id'],r['name'],r['fore_m'],r['aft_m'],r['port_bound_m'],r['starboard_bound_m'],
-                     '', '', '', 'estimated block','trace partitions and number each room'])
+                     '', '', '', '14b · stepped reservation','see numbered entries and study 289'])
+for name,a,b,l,r in nav['house289']['rooms']:
+    leaf,=[d for d in nav['leaves'] if d.get('study')==289 and d['label']==name]
+    rows.append([name,'bedroom',*[round(x,4) for x in [a,b,l,r]],1,'','',
+                 '14b fit / empty volume','Bed | Basin | Sofa | Desk | Press | verify individual fit'])
 furniture=nav['fit28']+nav['forwardFit']+nav['midFit']
 for k in ('forwardCabins','midRooms','parlours','accommodation','suiteRooms'):
     for label,a,b,l,r,*rest in nav[k]:
@@ -32,7 +36,7 @@ for k in ('forwardCabins','midRooms','parlours','accommodation','suiteRooms'):
         rows.append([name,use,*[round(x,4) for x in [a,b,l,r]],leaves,
                      ' '.join(f'{t}({items[t]})' for t in sorted(items)),back,
                      '14b fit / comparative fixtures',' | '.join(todo)])
-assert len(rows)==len({r[0] for r in rows})==241
+assert len(rows)==len({r[0] for r in rows})==275
 with (out/'cabins67.csv').open('w',newline='') as file:
     writer=csv.writer(file,lineterminator='\n')
     writer.writerow('record,use,fore_m,aft_m,port_m,starboard_m,exact_label_leaves,selected_fittings,washstand67,basis,review'.split(','))

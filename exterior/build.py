@@ -417,6 +417,11 @@ routes['leaves']=sorted(doors29.leaves,key=lambda d:3 if d.get('secondary') else
 import slides287
 slides287.slides(q,batches,deck_z)
 routes['leaves'].extend(doors29.leaves[-2:])
+# Study 289. Keep assembly and animation IDs in the published order.
+import house289
+first289=len(doors29.leaves)
+house289.build(q,routes,box,batches,deck_z)
+routes['leaves'].extend(doors29.leaves[first289:])
 import mirrors220
 routes['mirrors220']=mirrors220.plates
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

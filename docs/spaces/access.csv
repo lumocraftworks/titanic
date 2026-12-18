@@ -1099,8 +1099,8 @@ X778,door,Gymnasium,model,,Boat040 Boat041,1,Boat,66.8996,8.46,
 X779,door,Deck chair store,model · 14b · threshold and swing inferred,0.82,Boat055 Boat054,1,Boat,109.75,-4.35,T
 X780,door,Second-class stair and lift head,model,,Boat075 Boat074,1,Boat,162.595,-3.1,
 X781,door,Second-class stair and lift head,model,,Boat075 Boat076,1,Boat,162.595,3.1,
-X782,door,First-class staterooms · port,inferred,,A028 A026,1,A,35.05,-4.95,
-X783,door,First-class staterooms · starboard,inferred,,A029 A027,1,A,35.05,4.95,
+X782,open edge,A Deck cabin branch 5 · port,model · 14b · passage fit,0.9144,A026 A028,1,A,36.2816,-4.45,A
+X783,open edge,A Deck cabin branch 5 · starboard,model · 14b · passage fit,0.9144,A027 A029,1,A,36.2816,4.45,A
 X784,door,Forward Grand Staircase and lifts,model · 14b opening · fit inferred,1.12,A033 A004,1,A,60.92,-8.6,
 X785,door,Forward Grand Staircase and lifts,model · 14b opening · fit inferred,1.12,A033 A005,1,A,60.92,8.6,
 X786,door,After Grand Staircase,model · 14b opening · fit inferred,1.12,A058 A018,1,A,132.0,-9.05,
@@ -1348,10 +1348,10 @@ X1027,open edge,Port walk · Engine-room skylight,inferred,,Boat065 Boat068,1,Bo
 X1028,open edge,Starboard walk · Engine-room skylight,inferred,,Boat067 Boat070,1,Boat,130,9.64,
 X1029,open edge,Port walk · Smoking room crown and fourth uptake,inferred,,Boat071 Boat074,1,Boat,156.3,-10.815,
 X1030,open edge,Starboard walk · Smoking room crown and fourth uptake,inferred,,Boat073 Boat076,1,Boat,156.3,10.815,
-X1031,open edge,Forward lookout promenade,inferred,,A001 A026,1,A,22.1,-4.3,
-X1032,door,Cabin pantry and baths,inferred,,A030 A026,1,A,28.05,-3.65,
-X1033,door,Pantry and linen,inferred,,A032 A033,1,A,48,0.0,
-X1034,door,Service recess,inferred,,A036 A008,1,A,72.7,-5.05,
+X1031,review,Forward wall · no lookout door established,14b · continuous wall · no through route,,A001 A026,1,A,22.1,-3.75,A
+X1032,door,Gentlemen’s lavatory,model · 14b · threshold and swing inferred,0.776,A026 A030,1,A,27.9,-3.05,A
+X1033,door,Ladies’ lavatory,model · 14b · threshold and swing inferred,0.776,A032,1,A,47.6666,0.0,A
+X1034,open edge,Port promenade beside No. 2 casing,14b · continuous promenade · atlas boundary inferred,5.4,A036 A008,1,A,72.7,-5.05,
 X1035,door,Starboard gallery by uptake,inferred,,A038 A044,1,A,75.4,4.1,
 X1036,door,Darkroom and service,inferred,,A054 A053,1,A,115.0,3.15,
 X1037,open edge,Aft promenade 170.4,inferred,,A074 A073,1,A,170.4,0.0,
@@ -1544,8 +1544,8 @@ X1223,door,Baize door · starboard,model · 14b forward cabins · fit inferred,1
 X1224,door,After baize door · port,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B022 B032,1,B,129.0,-3.96,B
 X1225,door,After baize door · starboard,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B023 B032,1,B,129.0,3.96,B
 X1226,open edge,Longitudinal alley · port ↔ Forward Grand and lift landing,inferred · circulation study,,D007 D013,1,D,48,-5.8,
-X1227,open edge,Longitudinal alley · port ↔ Forward Grand Staircase and lifts,inferred · circulation study,,A026 A033,1,A,48,-4.3,
-X1228,open edge,Longitudinal alley · starboard ↔ Forward Grand Staircase and lifts,inferred · circulation study,,A027 A033,1,A,48,4.3,
+X1227,door,A Deck baize door · port,model · 14b · threshold and swing inferred,0.956,A026 A033,1,A,49.86,-3.75,A
+X1228,door,A Deck baize door · starboard,model · 14b · threshold and swing inferred,0.956,A027 A033,1,A,49.86,3.75,A
 X1229,review,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E012 E062,1,E,124.4654,-4.4846,
 X1230,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,,E014 E066,1,E,148.7654,-4.4846,
 X1231,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,casing overlap · no through route established,,E019 E062,1,E,124.4654,7.64,
@@ -1891,3 +1891,49 @@ X1545,door,Narrow compartment · starboard,model · 14b narrow division · use u
 X1546,door,Officers’ pantry,model · 14b · threshold and swing inferred,0.82,Boat057 Boat095,1,Boat,110.85,4.38,T
 X1547,door,Forward strip · port,model · 14b narrow division · use unknown · swing inferred,0.7,B006 B008,1,B,48.1938,-4.36,B
 X1548,door,Forward strip · starboard,model · 14b narrow division · use unknown · swing inferred,0.7,B007 B009,1,B,48.1938,4.36,B
+X1549,open edge,A Deck cabin branch 2 · port,model · 14b · passage fit,0.9144,A026 A028,1,A,28.9664,-4.45,A
+X1550,open edge,A Deck cabin branch 8 · port,model · 14b · passage fit,0.9144,A026 A028,1,A,43.5968,-4.45,A
+X1551,open edge,A Deck cabin branch 12 · port,model · 14b · passage fit,0.9144,A028 A033,1,A,52.7408,-5.65,A
+X1552,open edge,A Deck cross passage · port,model · 14b · passage fit,0.98,A026 A030,1,A,26.71,-3.05,A
+X1553,open edge,A Deck cross passage · port,model · 14b · passage fit,1.0144,A026 A032,1,A,48.1738,-3.05,A
+X1554,open edge,A Deck cabin branch 2 · starboard,model · 14b · passage fit,0.9144,A027 A029,1,A,28.9664,4.45,A
+X1555,open edge,A Deck cabin branch 8 · starboard,model · 14b · passage fit,0.9144,A027 A029,1,A,43.5968,4.45,A
+X1556,open edge,A Deck cabin branch 12 · starboard,model · 14b · passage fit,0.9144,A029 A033,1,A,52.7408,5.65,A
+X1557,open edge,A Deck cross passage · starboard,model · 14b · passage fit,0.98,A027 A030,1,A,26.71,3.05,A
+X1558,open edge,A Deck cross passage · starboard,model · 14b · passage fit,1.0144,A027 A032,1,A,48.1738,3.05,A
+X1559,door,A Deck strip · port,model · 14b · threshold and swing inferred,0.651,A026 A028,1,A,48.1938,-4.45,A
+X1560,door,A Deck strip · starboard,model · 14b · threshold and swing inferred,0.651,A027 A029,1,A,48.1938,4.45,A
+X1561,door,A-1,model · 14b · threshold and swing inferred,0.776,A027 A030,1,A,23.13,3.05,A
+X1562,door,A-10,model · 14b · threshold and swing inferred,0.776,A028,1,A,29.4236,-5.12,A
+X1563,door,A-11,model · 14b · threshold and swing inferred,0.776,A029,1,A,29.4236,7.69,A
+X1564,door,A-12,model · 14b · threshold and swing inferred,0.776,A028,1,A,29.4236,-7.69,A
+X1565,door,A-14,model · 14b · threshold and swing inferred,0.776,A028,1,A,35.8244,-5.12,A
+X1566,door,A-15,model · 14b · threshold and swing inferred,0.776,A029,1,A,35.8244,5.12,A
+X1567,door,A-16,model · 14b · threshold and swing inferred,0.776,A028,1,A,35.8244,-7.69,A
+X1568,door,A-17,model · 14b · threshold and swing inferred,0.776,A029,1,A,35.8244,7.69,A
+X1569,door,A-18,model · 14b · threshold and swing inferred,0.776,A028,1,A,36.7388,-5.12,A
+X1570,door,A-19,model · 14b · threshold and swing inferred,0.776,A029,1,A,36.7388,5.12,A
+X1571,door,A-2,model · 14b · threshold and swing inferred,0.776,A026 A030,1,A,23.13,-3.05,A
+X1572,door,A-20,model · 14b · threshold and swing inferred,0.776,A028,1,A,36.7388,-7.69,A
+X1573,door,A-21,model · 14b · threshold and swing inferred,0.776,A029,1,A,36.7388,7.69,A
+X1574,door,A-22,model · 14b · threshold and swing inferred,0.776,A028,1,A,43.1396,-5.12,A
+X1575,door,A-23,model · 14b · threshold and swing inferred,0.776,A029,1,A,43.1396,5.12,A
+X1576,door,A-24,model · 14b · threshold and swing inferred,0.776,A028,1,A,43.1396,-7.69,A
+X1577,door,A-25,model · 14b · threshold and swing inferred,0.776,A029,1,A,43.1396,7.69,A
+X1578,door,A-26,model · 14b · threshold and swing inferred,0.776,A028,1,A,44.054,-5.12,A
+X1579,door,A-27,model · 14b · threshold and swing inferred,0.776,A029,1,A,44.054,5.12,A
+X1580,door,A-28,model · 14b · threshold and swing inferred,0.776,A028,1,A,44.054,-7.69,A
+X1581,door,A-29,model · 14b · threshold and swing inferred,0.776,A029,1,A,44.054,7.69,A
+X1582,door,A-3,model · 14b · threshold and swing inferred,0.776,A027 A029,1,A,24.13,4.45,A
+X1583,door,A-30,model · 14b · threshold and swing inferred,0.776,A028 A033,1,A,52.2836,-5.12,A
+X1584,door,A-31,model · 14b · threshold and swing inferred,0.776,A029 A033,1,A,52.2836,5.12,A
+X1585,door,A-32,model · 14b · threshold and swing inferred,0.776,A028,1,A,52.2836,-7.69,A
+X1586,door,A-33,model · 14b · threshold and swing inferred,0.776,A029,1,A,52.2836,7.69,A
+X1587,door,A-34,model · 14b · threshold and swing inferred,0.776,A028,1,A,53.198,-6.32,A
+X1588,door,A-35,model · 14b · threshold and swing inferred,0.776,A029,1,A,53.198,6.32,A
+X1589,door,A-4,model · 14b · threshold and swing inferred,0.776,A026 A028,1,A,24.13,-4.45,A
+X1590,door,A-5,model · 14b · threshold and swing inferred,0.776,A029,1,A,28.5092,5.12,A
+X1591,door,A-6,model · 14b · threshold and swing inferred,0.776,A028,1,A,28.5092,-5.12,A
+X1592,door,A-7,model · 14b · threshold and swing inferred,0.776,A029,1,A,28.5092,7.69,A
+X1593,door,A-8,model · 14b · threshold and swing inferred,0.776,A028,1,A,28.5092,-7.69,A
+X1594,door,A-9,model · 14b · threshold and swing inferred,0.776,A029,1,A,29.4236,5.12,A

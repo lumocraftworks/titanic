@@ -15,7 +15,7 @@ import {mirrorPool} from './mirror220.js'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
 import {clear,useDoorCollision,q,escapeAt} from './walk.js'
-import {stepLift225,p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom} from './walk.js'
+import {stepLift225,p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom,houseRoom} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
  if(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch')
@@ -618,9 +618,10 @@ async function init(){
    const deck=overview||typeof level==='number'?null:level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
    const area=([,,,a,b,l,r])=>(b-a)*(r-l)
    const room=__ROOMS__.filter(([,d,,a,b,l,r])=>deck===d&&a<=-y&&-y<=b&&l<=x&&x<=r).sort((a,b)=>area(a)-area(b))[0]
+   const aRoom=!overview&&level==='A'&&houseRoom(x,-y)
    const cabin=!overview&&level==='B'&&forwardRoom(x,-y)
    const fitted=overview?-1:nav.lowerRooms.findIndex(([k,a,b,l,r])=>k===level&&a<=-y&&-y<=b&&l<=x&&x<=r)
-   return {streaming:streamReport(),build:__BUILD__,deck,room:cabin?forwardCode(cabin[0])+' '+cabin[0]:fitted>=0?'R36-'+String(fitted+1).padStart(3,'0'):room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
+   return {streaming:streamReport(),build:__BUILD__,deck,room:aRoom?aRoom[0]:cabin?forwardCode(cabin[0])+' '+cabin[0]:fitted>=0?'R36-'+String(fitted+1).padStart(3,'0'):room?room[0]+' '+room[2]:null,heading:overview?null:$('direction').textContent,
      direction:cam.getWorldDirection(new T.Vector3()).toArray(),hit:hit?{point:hit.point.toArray(),object:hit.object.name||hit.object.parent?.name,face:hit.faceIndex}:null,
      covered:params.get('boats')!=='open',lowerWire:params.get('wires')!=='1',zone:$('zone').textContent,mode:overview?'orbit':'walk',
      study:overview?study:null,orbit:overview?[range,focus,elevation,targetX]:null,walk:overview?null:{x,y,level,standing},

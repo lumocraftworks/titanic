@@ -141,6 +141,21 @@ for(const r of rows.filter(r=>r.group==='shell.Sash.pane')){
    r.probes++
  }
 }
+// Study 289. A side jambs and front wall are orthogonal. Probe through
+// the lining from both faces, clear of the centre mullion and transom.
+const forwardA=rows.filter(r=>['shell.Cabin.pane','shell.A.Front.pane'].includes(r.group))
+assert.equal(forwardA.length,46)
+for(const r of forwardA){
+ const front=r.group==='shell.A.Front.pane'
+ r.probes=0
+ for(const u of [-.15,.15])for(const v of [-.18,.18])for(const side of [-1,1]){
+   const dx=front?0:Math.sign(r.x)*side,ds=front?-side:0
+   const ray=new Raycaster(new Vector3(r.x-.165*dx+(front?u:0),r.z+v,r.s-.165*ds+(front?0:u)),new Vector3(dx,0,ds),0,.33)
+   assert(!ray.intersectObject(wall).length,[r.group,r.x,r.s,u,v])
+   r.probes++
+ }
+ r.status='through'
+}
 const sides=rows.filter(r=>r.group==='shell.B.Window.pane')
 assert.equal(sides.filter(r=>r.s<55.70).length,32)
 assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,55)
@@ -262,7 +277,7 @@ for(const r of smoke){
 const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).map(([g,a])=>[g,a.length]))
 console.log(tally)
 assert.equal(rows.filter(r=>r.group.includes('ThirdWash59')&&r.status==='other glass').length,nav.thirdWash59.length)
-assert.equal(tally.through,170)
+assert.equal(tally.through,170+46)
 assert.equal(tally.surface,1037)
 assert.equal(tally['profile mark'],3)
 assert.equal(tally['counter recess'],8)
@@ -306,7 +321,7 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
 for(const [name,count] of [['InnerLight.glass',0],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
 assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
-assert.equal(tally.component,329+84)
+assert.equal(tally.component,289+84)
 // Retain the coordinates of superseded observations in the public ledger.
 // Window numbers are cited by the port surveys. Keep relocated assemblies in
 // their original slots, record removals, and append newly observed lights.
@@ -333,6 +348,8 @@ for(const [id,s,z] of [[658,60.70,2.759],[702,64.36,2.692],[731,66.20,2.667],[76
   retire(id+2,'Saloon',s,6.821,z)
  }
 }
+retire(794,'Saloon',71.7,-5.071,2.616)
+retire(830,'Saloon',74.42,-5.071,2.587)
 relocate(732,'amidships.Salon.Sash.glass',66.65,6.669)
 relocate(733,'shell.Saloon.glass',66.65,6.821)
 retire(548,'InnerLight',49.1,-13.335,.041,.5,.895)
@@ -344,6 +361,17 @@ for(const [l,r,s,z] of [[1132,1135,99.3,-.557],[1171,1174,103,-.572],[1208,1209,
 relocate(2047,'shell.GrandEnd.glass',65.873,-5.61)
 relocate(2048,'shell.GrandEnd.glass',65.873,-4.10)
 relocate(2049,'shell.Grand.Skylight.glass',60.095,0)
+// Preserve thirteen corresponding pairs and every existing front ID.
+// Keep the two old expansion-cover marks as retired evidence. Give the
+// enclosed light and the four aft pairs fresh IDs at the end of the list.
+const ids289=[2050,359,366,386,405,419,432,439,454,470,488,497,506,519,2052,2054,2056,2058]
+for(const [i,s] of nav.house289.lights.entries())for(const j of [0,1])
+ relocate(ids289[i]+j,'shell.Cabin.pane',s,j?9.551:-9.551)
+for(const [i,x] of [1.13,2.68,3.56,5.99,7.58].entries()){
+ relocate(302-i,'shell.A.Front.pane',22.079,-x)
+ relocate(303+i,'shell.A.Front.pane',22.079,x)
+}
+for(const j of [0,1])retire(536+j,'Cabin',47.97,j?9.551:-9.551,2.933,.64,.993)
 const moved=new Set(slots.values())
 const ordered=rows.filter(r=>r.status!=='other glass'&&!moved.has(r)).sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)
 for(const [id,r] of [...slots].sort(([a],[b])=>a-b))ordered.splice(id-1,0,r)
@@ -356,7 +384,10 @@ for(const r of ordered){
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=group==='former.InnerLight'?[null,near(s,49.1)?'sprint284':near(s,118.5)?'sprint280':'sprint276','superseded lining']:
+ const ref=group==='former.Cabin'?[null,'sprint289','former sash at expansion cover']:
+   forwardA.includes(r)?[null,'sprint289','A Deck forward house · local fit']:
+   group==='former.InnerLight'?[null,near(s,49.1)?'sprint284':near(s,118.5)?'sprint280':'sprint276','superseded lining']:
+   status==='retired'&&s>70&&s<75.4?[null,'sprint295','open promenade beside casing']:
    status==='retired'&&(x>0||s<65.8)?[null,'sprint274','superseded gallery frame']:
    status==='retired'?[null,'sprint268','open promenade · superseded frame']:
    group==='shell.B.Window.pane'&&(near(s,124)||near(s,135.9))?[null,'sprint198','B stepped reveal trial']:

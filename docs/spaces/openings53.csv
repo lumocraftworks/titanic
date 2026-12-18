@@ -420,8 +420,6 @@ X778,Moving assembly,Boat,66.8996,8.46,Gymnasium,Boat040 Boat041,model,64,GymEnt
 X779,Moving assembly,Boat,109.75,-4.35,Deck chair store,Boat055 Boat054,model · 14b · threshold and swing inferred,1367,MessLeaf,,No reflected match
 X780,Moving assembly,Boat,162.595,-3.1,Second-class stair and lift head,Boat075 Boat074,model,1332 1333,Panel55 Panel55,X781,Matching families
 X781,Moving assembly,Boat,162.595,3.1,Second-class stair and lift head,Boat075 Boat076,model,1345 1346,Panel55 Panel55,X780,Matching families
-X782,Estimated access reservation,A,35.05,-4.95,First-class staterooms · port,A028 A026,inferred,,,X783,Check both openings
-X783,Estimated access reservation,A,35.05,4.95,First-class staterooms · starboard,A029 A027,inferred,,,X782,Check both openings
 X784,Moving assembly,A,60.92,-8.6,Forward Grand Staircase and lifts,A033 A004,model · 14b opening · fit inferred,1262,GrandSide,X785,Matching families
 X785,Moving assembly,A,60.92,8.6,Forward Grand Staircase and lifts,A033 A005,model · 14b opening · fit inferred,1266,GrandSide,X784,Matching families
 X786,Moving assembly,A,132.0,-9.05,After Grand Staircase,A058 A018,model · 14b opening · fit inferred,1263,GrandSide,X787,Matching families
@@ -532,9 +530,8 @@ X901,Estimated access reservation,G,202.7704,-4.25,After third-class rooms · po
 X902,Estimated access reservation,G,202.7704,4.25,After third-class rooms · starboard,G066 G064,inferred,,,X901,Check both openings
 X903,Moving assembly,Boat,65.0762,8.46,Forward gym compartment,Boat078 Boat041,model,65,GymService,,No reflected match
 X1024,Moving assembly,Boat,111.25,5.89,Officers’ mess,Boat057 Boat061,model · 14b · threshold and swing inferred,1365,MessLeaf,,No reflected match
-X1032,Estimated access reservation,A,28.05,-3.65,Cabin pantry and baths,A030 A026,inferred,,,,No reflected match
-X1033,Estimated access reservation,A,48,0.0,Pantry and linen,A032 A033,inferred,,,,Centreline
-X1034,Estimated access reservation,A,72.7,-5.05,Service recess,A036 A008,inferred,,,,No reflected match
+X1032,Moving assembly,A,27.9,-3.05,Gentlemen’s lavatory,A026 A030,model · 14b · threshold and swing inferred,1374,HouseLeaf,,No reflected match
+X1033,Moving assembly,A,47.6666,0.0,Ladies’ lavatory,A032,model · 14b · threshold and swing inferred,1375,HouseLeaf,,Centreline
 X1035,Estimated access reservation,A,75.4,4.1,Starboard gallery by uptake,A038 A044,inferred,,,,No reflected match
 X1036,Estimated access reservation,A,115.0,3.15,Darkroom and service,A054 A053,inferred,,,,No reflected match
 X1040,Moving assembly,B,26.64,-3.06,Gentlemen’s lavatory · port,B010 B006,model · 14b forward cabins · fit inferred,1092,ForwardLeaf,X1317,Matching families
@@ -579,6 +576,8 @@ X1222,Moving assembly,B,50.68,-3.71,Baize door · port,B006 B011,model · 14b fo
 X1223,Moving assembly,B,50.68,3.71,Baize door · starboard,B007 B011,model · 14b forward cabins · fit inferred,1121,ForwardLeaf,X1222,Matching families
 X1224,Moving assembly,B,129.0,-3.96,After baize door · port,B022 B032,model · B Deck exhibit 14b · fit inferred,1127,MidLeaf,X1225,Matching families
 X1225,Moving assembly,B,129.0,3.96,After baize door · starboard,B023 B032,model · B Deck exhibit 14b · fit inferred,1181,MidLeaf,X1224,Matching families
+X1227,Moving assembly,A,49.86,-3.75,A Deck baize door · port,A026 A033,model · 14b · threshold and swing inferred,1376,HouseLeaf,X1228,Matching families
+X1228,Moving assembly,A,49.86,3.75,A Deck baize door · starboard,A027 A033,model · 14b · threshold and swing inferred,1395,HouseLeaf,X1227,Matching families
 X1239,Moving assembly,D,148.36,-9.94,Butcher shop,D079 D032,model · comparative service fit inferred,400,ServiceLeaf,,No reflected match
 X1240,Moving assembly,D,143.68,8.16,Ship’s hospital,D080 D039,model · comparative service fit inferred,403,ServiceLeaf,,No reflected match
 X1241,Moving assembly,C,95.51,-10.705,Bath passage 74,C076 C082,model · court plan · fit inferred,722,RoomLeaf,X583,Matching families
@@ -826,3 +825,39 @@ X1545,Moving assembly,B,117.5954,5.5,Narrow compartment · starboard,B025,model 
 X1546,Moving assembly,Boat,110.85,4.38,Officers’ pantry,Boat057 Boat095,model · 14b · threshold and swing inferred,1366,MessLeaf,,No reflected match
 X1547,Moving assembly,B,48.1938,-4.36,Forward strip · port,B006 B008,model · 14b narrow division · use unknown · swing inferred,1368,ForwardLeaf,X1548,Matching families
 X1548,Moving assembly,B,48.1938,4.36,Forward strip · starboard,B007 B009,model · 14b narrow division · use unknown · swing inferred,1369,ForwardLeaf,X1547,Matching families
+X1559,Moving assembly,A,48.1938,-4.45,A Deck strip · port,A026 A028,model · 14b · threshold and swing inferred,1391,HouseLeaf,X1560,Matching families
+X1560,Moving assembly,A,48.1938,4.45,A Deck strip · starboard,A027 A029,model · 14b · threshold and swing inferred,1410,HouseLeaf,X1559,Matching families
+X1561,Moving assembly,A,23.13,3.05,A-1,A027 A030,model · 14b · threshold and swing inferred,1393,HouseLeaf,X1571,Matching families
+X1562,Moving assembly,A,29.4236,-5.12,A-10,A028,model · 14b · threshold and swing inferred,1379,HouseLeaf,X1594,Matching families
+X1563,Moving assembly,A,29.4236,7.69,A-11,A029,model · 14b · threshold and swing inferred,1399,HouseLeaf,X1564,Matching families
+X1564,Moving assembly,A,29.4236,-7.69,A-12,A028,model · 14b · threshold and swing inferred,1380,HouseLeaf,X1563,Matching families
+X1565,Moving assembly,A,35.8244,-5.12,A-14,A028,model · 14b · threshold and swing inferred,1381,HouseLeaf,X1566,Matching families
+X1566,Moving assembly,A,35.8244,5.12,A-15,A029,model · 14b · threshold and swing inferred,1400,HouseLeaf,X1565,Matching families
+X1567,Moving assembly,A,35.8244,-7.69,A-16,A028,model · 14b · threshold and swing inferred,1382,HouseLeaf,X1568,Matching families
+X1568,Moving assembly,A,35.8244,7.69,A-17,A029,model · 14b · threshold and swing inferred,1401,HouseLeaf,X1567,Matching families
+X1569,Moving assembly,A,36.7388,-5.12,A-18,A028,model · 14b · threshold and swing inferred,1383,HouseLeaf,X1570,Matching families
+X1570,Moving assembly,A,36.7388,5.12,A-19,A029,model · 14b · threshold and swing inferred,1402,HouseLeaf,X1569,Matching families
+X1571,Moving assembly,A,23.13,-3.05,A-2,A026 A030,model · 14b · threshold and swing inferred,1372,HouseLeaf,X1561,Matching families
+X1572,Moving assembly,A,36.7388,-7.69,A-20,A028,model · 14b · threshold and swing inferred,1384,HouseLeaf,X1573,Matching families
+X1573,Moving assembly,A,36.7388,7.69,A-21,A029,model · 14b · threshold and swing inferred,1403,HouseLeaf,X1572,Matching families
+X1574,Moving assembly,A,43.1396,-5.12,A-22,A028,model · 14b · threshold and swing inferred,1385,HouseLeaf,X1575,Matching families
+X1575,Moving assembly,A,43.1396,5.12,A-23,A029,model · 14b · threshold and swing inferred,1404,HouseLeaf,X1574,Matching families
+X1576,Moving assembly,A,43.1396,-7.69,A-24,A028,model · 14b · threshold and swing inferred,1386,HouseLeaf,X1577,Matching families
+X1577,Moving assembly,A,43.1396,7.69,A-25,A029,model · 14b · threshold and swing inferred,1405,HouseLeaf,X1576,Matching families
+X1578,Moving assembly,A,44.054,-5.12,A-26,A028,model · 14b · threshold and swing inferred,1387,HouseLeaf,X1579,Matching families
+X1579,Moving assembly,A,44.054,5.12,A-27,A029,model · 14b · threshold and swing inferred,1406,HouseLeaf,X1578,Matching families
+X1580,Moving assembly,A,44.054,-7.69,A-28,A028,model · 14b · threshold and swing inferred,1388,HouseLeaf,X1581,Matching families
+X1581,Moving assembly,A,44.054,7.69,A-29,A029,model · 14b · threshold and swing inferred,1407,HouseLeaf,X1580,Matching families
+X1582,Moving assembly,A,24.13,4.45,A-3,A027 A029,model · 14b · threshold and swing inferred,1394,HouseLeaf,X1589,Matching families
+X1583,Moving assembly,A,52.2836,-5.12,A-30,A028 A033,model · 14b · threshold and swing inferred,1389,HouseLeaf,X1584,Matching families
+X1584,Moving assembly,A,52.2836,5.12,A-31,A029 A033,model · 14b · threshold and swing inferred,1408,HouseLeaf,X1583,Matching families
+X1585,Moving assembly,A,52.2836,-7.69,A-32,A028,model · 14b · threshold and swing inferred,1390,HouseLeaf,X1586,Matching families
+X1586,Moving assembly,A,52.2836,7.69,A-33,A029,model · 14b · threshold and swing inferred,1409,HouseLeaf,X1585,Matching families
+X1587,Moving assembly,A,53.198,-6.32,A-34,A028,model · 14b · threshold and swing inferred,1392,HouseLeaf,X1588,Matching families
+X1588,Moving assembly,A,53.198,6.32,A-35,A029,model · 14b · threshold and swing inferred,1411,HouseLeaf,X1587,Matching families
+X1589,Moving assembly,A,24.13,-4.45,A-4,A026 A028,model · 14b · threshold and swing inferred,1373,HouseLeaf,X1582,Matching families
+X1590,Moving assembly,A,28.5092,5.12,A-5,A029,model · 14b · threshold and swing inferred,1396,HouseLeaf,X1591,Matching families
+X1591,Moving assembly,A,28.5092,-5.12,A-6,A028,model · 14b · threshold and swing inferred,1377,HouseLeaf,X1590,Matching families
+X1592,Moving assembly,A,28.5092,7.69,A-7,A029,model · 14b · threshold and swing inferred,1397,HouseLeaf,X1593,Matching families
+X1593,Moving assembly,A,28.5092,-7.69,A-8,A028,model · 14b · threshold and swing inferred,1378,HouseLeaf,X1592,Matching families
+X1594,Moving assembly,A,29.4236,5.12,A-9,A029,model · 14b · threshold and swing inferred,1398,HouseLeaf,X1562,Matching families

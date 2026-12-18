@@ -84,10 +84,8 @@ def rooms(q,routes,solid,box,face):
     wall(6.748,start,step,side=True)
     wall(step,5.05,6.8)
     wall(4.998,step,fore,side=True)
-    wall(-4.998,step,alcove,side=True)
-    wall(step,-5.05,-3.3)
-    wall(-3.3,step,alcove,side=True)
-    routes['obstacles'].append(['A',step,alcove,-5.05,-3.3])
+    # 14b shows one continuous promenade up to the port casing. The
+    # vent and fan symbols are inboard of the existing solid at -3.30.
     wall(alcove,-8.65,-3.3,H=high)
     bays(-1,8.65,alcove,fore,q.readingBay)
     wall(-3.3,alcove,bend,side=True,H=high)

@@ -791,8 +791,8 @@ for i in [1143,1144]:
 # Study 282. Fit the two sides of No. 3 casing after the original
 # adjacency pass. Retain X779 and X1024, even though both have changed
 # face. Each return belongs to one reservation only.
-def fit282(number,box,*returns,name=None):
-    room=byid[f'Boat{number:03}']
+def fit282(number,box,*returns,name=None,deck='Boat'):
+    room=byid[f'{deck}{number:03}']
     boxes=(box,*returns)
     room.update(box=list(box),grade='14b · outline fitted')
     if name:room['name']=name
@@ -806,7 +806,7 @@ def fit282(number,box,*returns,name=None):
         spans=sorted((l,r) for u,v,l,r in boxes if u<=a and b<=v)
         assert spans and all(l==R for (_,R),(l,_) in zip(spans,spans[1:]))
         for t in (a if not strip else round(a+.0001,4),b):
-            strip.append([t,spans[0][0],spans[-1][1],round(floor('Boat',t),4)])
+            strip.append([t,spans[0][0],spans[-1][1],round(floor(deck,t),4)])
     room['strip']=strip
 
 fit282(54,(105.9,111.25,-13.18,-5.55),(109.75,111.25,-5.55,-3.15))
@@ -840,7 +840,60 @@ for d in forward:
         links.append(dict(kind='door',name=d['label'],width=d['w'],
                           points=[['B',round(d['s'],4),round(d['x'],4),'B']],
                           grade='model · 14b narrow division · use unknown · swing inferred'))
+# Study 289. Keep earlier IDs. Give each numbered room a door, even when
+# the room and the short branch both belong to one atlas reservation.
+house=nav['house289']
+banks=house['banks']
+for j,hand in enumerate((-1,1)):
+    def band(a,b,l,r):return (a,b,*sorted((hand*l,hand*r)))
+    fit282(4+j,band(55.92,65.8,8.6,13.32),band(48,55.92,9.53,13.32),deck='A')
+    fit282(26+j,band(22.1,50.37,3.05,4.45),deck='A')
+    fit282(28+j,band(22.1,banks[12],4.45,9.53),band(banks[12],55.92,5.65,9.53),deck='A')
+fit282(30,(22.1,29.72,-3.05,3.05),name='Cabins A-1 and A-2 · baths and service',deck='A')
+fit282(31,(29.72,44.12,-3.05,3.05),deck='A')
+fit282(32,(44.12,50.37,-3.05,3.05),name='Stewardess · ladies’ lavatory and baths',deck='A')
+fit282(33,(55.92,65.8,-8.6,8.6),(50.37,banks[12],-4.45,4.45),
+       (banks[12],55.92,-5.65,5.65),deck='A')
+assert links[1030]['spaces']==['A001','A026']
+links[1030].update(kind='review',name='Forward wall · no lookout door established',
+                   grade='14b · continuous wall · no through route',points=[['A',22.1,-3.75,'A']])
+def entrance289(number,kind,name,t,x,width,places=None):
+    if number is None:
+        links.append({})
+        number=len(links)
+    gate=links[number-1]
+    gate.clear()
+    gate.update(kind=kind,name=name,width=round(width,4),points=[['A',round(t,4),round(x,4),'A']],
+                grade='model · 14b · '+('threshold and swing inferred' if kind=='door' else 'passage fit'))
+    if places:gate['spaces']=places
+for j,hand in enumerate((-1,1)):
+    side='port' if hand<0 else 'starboard'
+    for i in (2,5,8,12):
+        entrance289(782+j if i==5 else None,'open edge','A Deck cabin branch '+str(i)+' · '+side,
+                    (banks[i]+banks[i+1])/2,hand*(5.65 if i==12 else 4.45),banks[i+1]-banks[i])
+    for a,b in [(26.22,27.20),banks[10:12]]:
+        entrance289(None,'open edge','A Deck cross passage · '+side,(a+b)/2,hand*3.05,b-a)
+for d in sorted((d for d in nav['leaves'] if d.get('study')==289),key=lambda d:d['label']):
+    label=d['label']
+    number={'Gentlemen’s lavatory':1032,'Ladies’ lavatory':1033}.get(label)
+    places=None
+    if label.startswith('A Deck baize'):
+        j=int(d['x']>0)
+        number=1227+j
+        # The baize separates the alley from the Grand at the end of
+        # the baths. The chart carries the alley to the back of the baths.
+        places=['A02'+str(6+j),'A033']
+    entrance289(number,'door',label,d['s'],d['x'],d['w'],places)
 for i,v in enumerate(links,1):v['id']='X%03d'%i
+# Study 295. Preserve the atlas boundary at the earlier recess
+# reservation. Both sides are continuous open promenade on exhibit 14b.
+strip295=next(o for o in spaces if o['id']=='A036')
+assert strip295['name']=='Service recess'
+strip295.update(kind='O',name='Port promenade beside No. 2 casing',grade='14b · outline fitted')
+edge295=links[1033]
+assert edge295['id']=='X1034' and edge295['kind']=='door' and edge295['name']=='Service recess'
+edge295.update(kind='open edge',name='Port promenade beside No. 2 casing',
+               grade='14b · continuous promenade · atlas boundary inferred',width=5.4)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

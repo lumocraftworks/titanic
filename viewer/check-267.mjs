@@ -30,7 +30,7 @@ for(const zone of ['shell','bridge','amidships','fine-bridge','fine-amidships'])
    const g=o.geometry,name=o.userData.name
    g.computeBoundingBox()
    const {min,max}=g.boundingBox
-   if(max.y<1||min.y>4.4||max.z<54||min.z>70||min.x> -3)return
+   if(max.y<1||min.y>4.4||max.z<54||min.z>75.4||min.x> -3)return
    glaze219(o)
    o.material.side=DoubleSide
    if(name?.includes('.A.Door.')&&sys.bind(group,name,g,o.material))return
@@ -52,9 +52,9 @@ function empty(...args){
  const hits=probe(...args)
  assert(!hits.length,[...args,hits.map(name)])
 }
-// Five cross-sections aft of the refitted staircase must be
+// Eleven cross-sections aft of the refitted staircase must be
 // clear across the whole former house, with the casing still continuous.
-for(const station of [66.6,67.02,67.53,68.23,68.94]){
+for(const station of [66.6,67.02,67.53,68.23,68.94,69.94,70.69,71.85,72.7,73.62,74.75]){
  for(const u of [-.31,0,.31]){
    const s=station+u
    for(const h of [.25,1.15,1.65,2.21]){
@@ -112,6 +112,10 @@ try{
    swing(false)
    go(-3.85,67.1)
    go(-3.85,69.4)
+   go(-3.85,74.75)
+   go(-4.2,74.75)
+   go(-4.2,72.7)
+   go(-10.5,72.7)
    go(-10.5,69.4)
    go(-10.5,67.1)
    go(d.x,67.1)
@@ -121,4 +125,4 @@ try{
    go(-5.8,64.8)
  }
 }finally{useDoorCollision(null)}
-console.log(rays,'A Deck probes, port vestibule, five open promenade sections and three return walks passed')
+console.log(rays,'A Deck probes, port vestibule, eleven open promenade sections and three return walks passed')

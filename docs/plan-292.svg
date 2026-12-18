@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 740" role="img" aria-labelledby="title desc">
+<title id="title">Forward Grand Staircase · five flights on one gate line</title>
+<desc id="desc">The D Deck footprint extends farther aft on the White Star plan. At E the foot is straight with an offset divider. Horizontal measurements are photograph pixels relative to the gate.</desc>
+<rect width="920" height="740" fill="#faf6ed"/>
+<g font-family="system-ui,sans-serif" fill="#143548">
+<text x="42" y="48" font-size="15" font-weight="600" letter-spacing="2">RMS TITANIC   /   STUDY 292</text>
+<text x="42" y="99" font-family="Georgia,serif" font-size="40">Where does the stair meet the deck?</text>
+<text x="42" y="137" font-size="17">White Star Line, c. 1912  ·  Gate at right  ·  Distance aft in photograph pixels</text>
+<g text-anchor="middle" font-size="15">
+<text x="817" y="191">0</text><path stroke="#d6ccb8" d="M817 200v375"/>
+<text x="737" y="191">20</text><path stroke="#d6ccb8" d="M737 200v375"/>
+<text x="657" y="191">40</text><path stroke="#d6ccb8" d="M657 200v375"/>
+<text x="577" y="191">60</text><path stroke="#d6ccb8" d="M577 200v375"/>
+<text x="497" y="191">80</text><path stroke="#d6ccb8" d="M497 200v375"/>
+<text x="417" y="191">100</text><path stroke="#d6ccb8" d="M417 200v375"/>
+<text x="337" y="191">120</text><path stroke="#d6ccb8" d="M337 200v375"/>
+<text x="257" y="191">140</text><path stroke="#d6ccb8" d="M257 200v375"/>
+<text x="177" y="191">160</text><path stroke="#d6ccb8" d="M177 200v375"/>
+</g>
+<text x="43" y="248" font-size="24" font-weight="700">A</text>
+ <rect x="645" y="221" width="172" height="36" fill="#e0d6c2"/>
+ <path d="M645 239H513" stroke="#736c60" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M513 239H341" stroke="#276772" stroke-width="8"/>
+ <rect x="289" y="225" width="52" height="28" fill="#276772" opacity=".24"/>
+ <path d="M341 225v28 M289 224v30" stroke="#276772" stroke-width="3"/>
+ <circle cx="513" cy="239" r="8" fill="#faf6ed" stroke="#276772" stroke-width="3"/>
+ <text x="274" y="245" font-size="18" font-weight="bold" text-anchor="end" fill="#276772">132</text>
+<text x="43" y="321" font-size="24" font-weight="700">B</text>
+ <rect x="649" y="294" width="168" height="36" fill="#e0d6c2"/>
+ <path d="M649 312H509" stroke="#736c60" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M509 312H349" stroke="#276772" stroke-width="8"/>
+ <rect x="289" y="298" width="60" height="28" fill="#276772" opacity=".24"/>
+ <path d="M349 298v28 M289 297v30" stroke="#276772" stroke-width="3"/>
+ <circle cx="509" cy="312" r="8" fill="#faf6ed" stroke="#276772" stroke-width="3"/>
+ <text x="274" y="318" font-size="18" font-weight="bold" text-anchor="end" fill="#276772">132</text>
+<text x="43" y="394" font-size="24" font-weight="700">C</text>
+ <rect x="641" y="367" width="176" height="36" fill="#e0d6c2"/>
+ <path d="M641 385H501" stroke="#736c60" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M501 385H329" stroke="#276772" stroke-width="8"/>
+ <rect x="277" y="371" width="52" height="28" fill="#276772" opacity=".24"/>
+ <path d="M329 371v28 M277 370v30" stroke="#276772" stroke-width="3"/>
+ <circle cx="501" cy="385" r="8" fill="#faf6ed" stroke="#276772" stroke-width="3"/>
+ <text x="262" y="391" font-size="18" font-weight="bold" text-anchor="end" fill="#276772">135</text>
+<text x="43" y="467" font-size="24" font-weight="700">D</text>
+ <rect x="649" y="440" width="168" height="36" fill="#e0d6c2"/>
+ <path d="M649 458H505" stroke="#736c60" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M505 458H289" stroke="#a43d24" stroke-width="8"/>
+ <rect x="201" y="444" width="88" height="28" fill="#a43d24" opacity=".24"/>
+ <path d="M289 444v28 M201 443v30" stroke="#a43d24" stroke-width="3"/>
+ <circle cx="505" cy="458" r="8" fill="#faf6ed" stroke="#a43d24" stroke-width="3"/>
+ <text x="186" y="464" font-size="18" font-weight="bold" text-anchor="end" fill="#a43d24">154</text>
+<text x="43" y="540" font-size="24" font-weight="700">E</text>
+ <rect x="641" y="513" width="176" height="36" fill="#e0d6c2"/>
+ <path d="M641 531H501" stroke="#736c60" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M501 531H281" stroke="#276772" stroke-width="8"/>
+ <rect x="281" y="517" width="1" height="28" fill="#276772" opacity=".24"/>
+ <path d="M281 517v28 M281 516v30" stroke="#276772" stroke-width="3"/>
+ <circle cx="501" cy="531" r="8" fill="#faf6ed" stroke="#276772" stroke-width="3"/>
+ <text x="266" y="537" font-size="18" font-weight="bold" text-anchor="end" fill="#276772">134</text>
+<path d="M817 200v375" stroke="#143548" stroke-width="3"/>
+<g font-size="16">
+<rect x="45" y="599" width="25" height="18" fill="#276772" opacity=".24"/>
+<text x="80" y="614">Foot beyond posts</text>
+<circle cx="370" cy="608" r="7" fill="#faf6ed" stroke="#276772" stroke-width="3"/>
+<text x="388" y="614">Turn</text>
+<rect x="632" y="598" width="25" height="18" fill="#e0d6c2"/>
+<text x="667" y="614">Lift bank</text>
+<text x="43" y="661">D projects 19 px farther aft than C. E has a straight foot and an offset divider.</text>
+<text x="43" y="703" font-size="14">Love Collection L2021.003.002  ·  Longitudinal comparison only  ·  Lumo Craftworks</text>
+</g></g></svg>

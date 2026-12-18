@@ -294,8 +294,6 @@ X337,1,C,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inf
 X337,2,Orlop,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inferred,,Confirm opening on plan
 X724,1,F,41.08,11.6272,inspection,Basin steps · inspection only,F025 F075,model · fit inferred,,Inspect basin edge without entering water
 X725,1,F,50.224,11.6272,inspection,Basin steps · inspection only,F025 F028,model · fit inferred,,Inspect basin edge without entering water
-X782,1,A,35.05,-4.95,door,First-class staterooms · port,A028 A026,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X783,1,A,35.05,4.95,door,First-class staterooms · starboard,A029 A027,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X792,1,B,58.23,-8.06,review,Forward Grand · continuous lobby wall,B011 B014,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
 X793,1,B,58.23,8.06,review,Forward Grand · continuous lobby wall,B011 B015,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
 X813,1,D,31.62,-6.45,door,First-class forward rooms · port,D009 D007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
@@ -397,10 +395,7 @@ X1015,1,E,14.32,11.576998180756286,shell,Gangway · starboard,E010,inferred,,Che
 X1018,1,Boat,22.1,0,open edge,Navigation shelter,Boat001 Boat006,inferred,,Confirm shared edge on plan
 X1029,1,Boat,156.3,-10.815,open edge,Port walk · Smoking room crown and fourth uptake,Boat071 Boat074,inferred,,Confirm shared edge on plan
 X1030,1,Boat,156.3,10.815,open edge,Starboard walk · Smoking room crown and fourth uptake,Boat073 Boat076,inferred,,Confirm shared edge on plan
-X1031,1,A,22.1,-4.3,open edge,Forward lookout promenade,A001 A026,inferred,,Confirm shared edge on plan
-X1032,1,A,28.05,-3.65,door,Cabin pantry and baths,A030 A026,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X1033,1,A,48,0,door,Pantry and linen,A032 A033,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X1034,1,A,72.7,-5.05,door,Service recess,A036 A008,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
+X1031,1,A,22.1,-3.75,review,Forward wall · no lookout door established,A001 A026,14b · continuous wall · no through route,,Confirm opening on plan
 X1036,1,A,115,3.15,door,Darkroom and service,A054 A053,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1044,1,B,108.9,-3.3,review,Third uptake · closed boundary,B027 B022,unconfirmed · no passage through casing,,Casing overlap · establish whether a passage exists
 X1056,1,D,34.71,-5.15,door,Baths and forward fan rooms,D011 D007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
@@ -484,8 +479,6 @@ X1212,1,E,123.17,-4.4846,review,Working passage 122.5 ↔ Reciprocating engine a
 X1214,1,E,123.17,6.18,review,Starboard passenger alley 122.5 ↔ Reciprocating engine access,E018 E061,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1215,1,E,147.47000000000003,6.18,review,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,E020 E065,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1226,1,D,48,-5.8,open edge,Longitudinal alley · port ↔ Forward Grand and lift landing,D007 D013,inferred · circulation study,,Confirm shared edge on plan
-X1227,1,A,48,-4.3,open edge,Longitudinal alley · port ↔ Forward Grand Staircase and lifts,A026 A033,inferred · circulation study,,Confirm shared edge on plan
-X1228,1,A,48,4.3,open edge,Longitudinal alley · starboard ↔ Forward Grand Staircase and lifts,A027 A033,inferred · circulation study,,Confirm shared edge on plan
 X1229,1,E,124.4654,-4.4846,review,Working passage 122.5 ↔ Reciprocating engine access,E012 E062,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1230,1,E,148.7654,-4.4846,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,E014 E066,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1231,1,E,124.4654,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E062,casing overlap · no through route established,,Casing overlap · establish whether a passage exists

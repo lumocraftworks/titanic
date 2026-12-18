@@ -55,9 +55,10 @@ for(const side of [-1,1])for(const s of [56.67,58.23,59.74,59.76,61.86]){
 
 for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B:7.35}]]){
  for(const [level,width] of Object.entries(widths)){
-   for(const sign of [-1,1])for(const s of [a,level==='T'?(sign<0?65.8:62):level==='A'&&a===48?q.publicA.forward[0]:b])for(const h of [.12,1.13,1.7,2.41]){
+   const first=level==='A'&&a===48?55.878:a // Study 289, aft wall of A-34/35
+   for(const sign of [-1,1])for(const s of [first,level==='T'?(sign<0?65.8:62):level==='A'&&a===48?q.publicA.forward[0]:b])for(const h of [.12,1.13,1.7,2.41]){
      const x=sign*((s===136.2&&level==='A'?q.smokeBase:width)-.42)
-     const dir=s===a?-1:1
+     const dir=s===first?-1:1
      const ray=new Raycaster(new Vector3(x,floor(x,-s,level)+h,s-dir*.22),new Vector3(0,0,dir),0,.19)
      // B now continues directly into the forward entrance return.
      const open=level==='B'&&(s===59.75||s===48) // the narrow strips now span station 48

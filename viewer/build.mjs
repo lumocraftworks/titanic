@@ -43,6 +43,10 @@ for(const [name,...box] of [...nav.forwardCabins,...nav.midRooms]){
  const door=nav.leaves.find(d=>['ForwardLeaf','MidLeaf'].includes(d.family)&&d.label===name)
  atlas.fitted.push({id:forwardCode(name),deck:'B',name,box,outline:forwardOutline([name,...box]),door:[door.s,door.x]})
 }
+for(const [name,...box] of nav.house289.rooms){
+ const door=nav.leaves.find(d=>d.study===289&&d.label===name)
+ atlas.fitted.push({id:name,deck:'A',name,box,door:[door.s,door.x]})
+}
 let revision='local'
 try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()}catch{}
 const result=await build({define:{__INVENTORY__:JSON.stringify(await inventory(atlas)),__LOCAL_NOTES__:String(!staticSite),__DECKS__:JSON.stringify(decks),__ROOMS__:JSON.stringify(rooms),__BUILD__:JSON.stringify(revision)},entryPoints:['viewer/main.js'],bundle:true,write:false,minify:true,target:'es2022'})

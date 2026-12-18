@@ -86,8 +86,8 @@ Boat077,Boat,Aft ladder platform,O,165.4,169.6,-9.84,9.84,5.6388,plan envelope,X
 A001,A,Forward lookout promenade,O,19,22.1,-13.32,13.32,2.7432,plan envelope,X1031 X1179 X1180
 A002,A,First-class promenade 22.1 · port,O,22.1,48,-13.32,-9.53,2.7432,plan envelope,X035 X037 X244 X1179 X1181
 A003,A,First-class promenade 22.1 · starboard,O,22.1,48,9.53,13.32,2.7432,plan envelope,X034 X036 X257 X1180 X1182
-A004,A,First-class promenade 48 · port,O,48,65.8,-13.32,-8.6,2.7432,plan envelope,X784 X922 X1181
-A005,A,First-class promenade 48 · starboard,O,48,65.8,8.6,13.32,2.7432,plan envelope,X785 X923 X1182
+A004,A,First-class promenade 48 · port,O,55.92,65.8,-13.32,-8.6,2.7432,14b · outline fitted,X784 X922 X1181
+A005,A,First-class promenade 48 · starboard,O,55.92,65.8,8.6,13.32,2.7432,14b · outline fitted,X785 X923 X1182
 A006,A,First-class promenade 65.8 · port,O,65.8,70,-13.32,-3.3,2.7432,plan envelope,X245 X922 X924
 A007,A,First-class promenade 65.8 · starboard,O,65.8,70,6.8,13.32,2.7432,plan envelope,X258 X923 X925
 A008,A,First-class promenade 70 · port,O,70,75.4,-13.32,-5.05,2.7432,plan envelope,X924 X942 X1034
@@ -108,17 +108,17 @@ A022,A,First-class promenade 136.2 · port,O,136.2,156.3,-13.32,-9.47,2.7432,pla
 A023,A,First-class promenade 136.2 · starboard,O,136.2,156.3,9.47,13.32,2.7432,plan envelope,X939 X941
 A024,A,First-class promenade 156.3 · port,O,156.3,164.6,-13.32,-9.75,2.7432,plan envelope,X940 X944
 A025,A,First-class promenade 156.3 · starboard,O,156.3,164.6,9.75,13.32,2.7432,plan envelope,X941 X945
-A026,A,Longitudinal alley · port,R,22.1,48,-4.95,-3.65,2.7432,plan envelope,X782 X1031 X1032 X1227
-A027,A,Longitudinal alley · starboard,R,22.1,48,3.65,4.95,2.7432,plan envelope,X783 X1228
-A028,A,First-class staterooms · port,C,22.1,48,-9.53,-4.95,2.7432,estimate,X782
-A029,A,First-class staterooms · starboard,C,22.1,48,4.95,9.53,2.7432,estimate,X783
-A030,A,Cabin pantry and baths,S,22.1,34,-3.65,3.65,2.7432,estimate,X1032
-A031,A,First uptake and fan trunk,V,34,45,-3.65,3.65,2.7432,plan envelope,
-A032,A,Pantry and linen,S,45,48,-3.65,3.65,2.7432,estimate,X1033
-A033,A,Forward Grand Staircase and lifts,R,48,65.8,-8.6,8.6,2.7432,plan envelope,X059 X060 X061 X062 X063 X133 X137 X141 X245 X258 X360 X784 X785 X1033 X1227 X1228
+A026,A,Longitudinal alley · port,R,22.1,50.37,-4.45,-3.05,2.7432,14b · outline fitted,X782 X1031 X1032 X1227 X1549 X1550 X1552 X1553 X1559 X1571 X1589
+A027,A,Longitudinal alley · starboard,R,22.1,50.37,3.05,4.45,2.7432,14b · outline fitted,X783 X1228 X1554 X1555 X1557 X1558 X1560 X1561 X1582
+A028,A,First-class staterooms · port,C,22.1,52.2836,-9.53,-4.45,2.7432,14b · outline fitted,X782 X1549 X1550 X1551 X1559 X1562 X1564 X1565 X1567 X1569 X1572 X1574 X1576 X1578 X1580 X1583 X1585 X1587 X1589 X1591 X1593
+A029,A,First-class staterooms · starboard,C,22.1,52.2836,4.45,9.53,2.7432,14b · outline fitted,X783 X1554 X1555 X1556 X1560 X1563 X1566 X1568 X1570 X1573 X1575 X1577 X1579 X1581 X1582 X1584 X1586 X1588 X1590 X1592 X1594
+A030,A,Cabins A-1 and A-2 · baths and service,S,22.1,29.72,-3.05,3.05,2.7432,14b · outline fitted,X1032 X1552 X1557 X1561 X1571
+A031,A,First uptake and fan trunk,V,29.72,44.12,-3.05,3.05,2.7432,14b · outline fitted,
+A032,A,Stewardess · ladies’ lavatory and baths,S,44.12,50.37,-3.05,3.05,2.7432,14b · outline fitted,X1033 X1553 X1558
+A033,A,Forward Grand Staircase and lifts,R,55.92,65.8,-8.6,8.6,2.7432,14b · outline fitted,X059 X060 X061 X062 X063 X133 X137 X141 X245 X258 X360 X784 X785 X1227 X1228 X1551 X1556 X1583 X1584
 A034,A,Second uptake and fan trunks,V,65.8,70,-3.3,3.15,2.7432,plan envelope,
 A035,A,Starboard forward gallery,R,65.8,70,3.15,6.8,2.7432,plan envelope,X360 X1200
-A036,A,Service recess,S,70,75.4,-5.05,-3.3,2.7432,estimate,X1034
+A036,A,Port promenade beside No. 2 casing,O,70,75.4,-5.05,-3.3,2.7432,14b · outline fitted,X1034
 A037,A,Second uptake,V,70,75.4,-3.3,3.15,2.7432,plan envelope,
 A038,A,Starboard gallery by uptake,R,70,75.4,3.15,5.05,2.7432,plan envelope,X1035 X1200 X1201
 A039,A,Port reading room walk,O,75.4,88.1,-13.32,-9.72,2.7432,plan envelope,X926 X942

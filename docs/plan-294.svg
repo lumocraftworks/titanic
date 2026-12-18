@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1800 2740 804 628" role="img" aria-labelledby="title desc">
+<title id="title">E Deck, forward Grand entrance and lift approach</title>
+<desc id="desc">The upward lane opposite the middle lift forks to both returns. The adjoining port lane appears to descend. An inferred starboard approach in front of the gates is blocked in the current model. The model's route behind the lifts crosses two planned cabins.</desc>
+<rect x="1800" y="2740" width="804" height="628" fill="#faf9f5"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#19374b">
+<text x="1849" y="2782" font-size="22" font-weight="bold">E DECK   /   Forward Grand and lifts</text>
+<text x="2548" y="2782" font-size="16" text-anchor="end">BOW  →</text>
+<text x="1849" y="2820" font-size="13">PORT</text>
+<g stroke="#37505c" stroke-width="1.6">
+<path d="M1849 3242V2840H2497V3086H2548V3242Z" fill="#fff"/>
+<path d="M1849 3193H2236V2840H2353V3193H2548V3242H1849Z" fill="#d0ebe5" stroke="none"/>
+<path d="M1956 2840H2066V2922H1956M1956 2922H2066" fill="#fbe7c6"/>
+<path d="M1952 2922H2066V2840H2143V3068H2073V3015L2066 3002H1952" fill="#d6e9f8"/>
+<path d="M2066 2922V3002M2066 2919H2143M2073 3015H2143" fill="none"/>
+<path d="M2236 2840H2143V3087H2236M2143 2922H2236M2143 3004H2236" fill="#e1e6e7"/>
+<path d="M1969 3193H1949V3087H2236V3193H2139M2114 3193H1996M2092 3087V3193" fill="#fff8e6"/>
+<path d="M2353 3193V2840H2497V3086H2548V3193ZM2353 3086H2497M2430 3086V3193M2462 3086V3193" fill="#e1e6e7"/>
+</g>
+<path d="M1899 3222V3112H2295V2963" fill="none" stroke="#b74931" stroke-width="4" stroke-dasharray="9 6"/>
+<path d="M2295 3222V2985" fill="none" stroke="#087162" stroke-width="5"/>
+<path d="M2285 2994L2295 2978L2305 2994Z" fill="#087162"/>
+<path d="M2284 3182L2306 3204M2306 3182L2284 3204" fill="none" stroke="#b74931" stroke-width="5"/>
+<g fill="none" stroke="#204960" stroke-width="3">
+<path d="M1962 2962H2077Q2104 2962 2104 2886M2077 2962Q2104 2962 2104 3036M2097 2896L2104 2886L2111 2896M2097 3026L2104 3036L2111 3026"/>
+<path d="M1967 2894H2055L2044 2888M2055 2894L2044 2900"/>
+</g>
+<g text-anchor="middle" font-size="15">
+<text x="1901" y="3015" transform="rotate(-90 1901 3015)">Entrance</text>
+<text x="2011" y="2877" font-weight="bold">Down?</text>
+<text x="2011" y="2950" font-weight="bold">Up</text>
+<text x="2189" y="2885">Lift</text><text x="2189" y="2968">Lift</text><text x="2189" y="3051">Lift</text>
+<text x="2425" y="2958">Ladies’</text><text x="2425" y="2978">lavatory</text>
+<text x="2391" y="3147">Bath</text><text x="2505" y="3147">Bath</text>
+<text x="2020" y="3158" font-size="19" font-weight="bold">E-27</text><text x="2164" y="3158" font-size="19" font-weight="bold">E-26</text>
+<text x="2091" y="3223">Starboard passenger alley</text>
+<text x="2308" y="2934" transform="rotate(-90 2308 2934)" fill="#087162">Lift lobby</text>
+<text x="2330" y="3223" fill="#087162" font-weight="bold">X1137</text>
+</g>
+<path d="M1849 3279h50" stroke="#b74931" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="1910" y="3284" font-size="14">Current bypass</text>
+<path d="M2074 3279h50" stroke="#087162" stroke-width="4"/>
+<text x="2132" y="3284" font-size="14">Plan approach</text>
+<path d="M2290 3271l16 16m0-16l-16 16" stroke="#b74931" stroke-width="4"/>
+<text x="2316" y="3284" font-size="14">Blocked in viewer</text>
+<text x="1849" y="3323" font-size="13">White Star Line, c. 1912   /   Love Collection, L2021.003.002, photo 004</text>
+<text x="1849" y="3344" font-size="13">Measured boxes with schematic routes. Bath doors, fittings and the turn below E are omitted.</text>
+</g></svg>

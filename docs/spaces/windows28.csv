@@ -296,16 +296,16 @@ F,port,21.700,-12.348,-10.127,0.212,0.212,0.250,shell.Lights.glass,surface,5,,
 F,starboard,21.700,12.348,-10.127,0.221,0.221,0.260,shell.Lights.glass,surface,5,,
 E,starboard,21.700,12.541,-7.317,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 D,starboard,21.700,13.131,-4.827,0.487,0.586,0.690,shell.Lights.glass,surface,5,,
-A,port,22.079,-7.580,3.782,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,port,22.079,-5.990,3.790,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,port,22.079,-3.560,3.799,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,port,22.079,-2.680,3.801,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,port,22.079,-1.130,3.803,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,starboard,22.079,1.130,3.803,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,starboard,22.079,2.680,3.801,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,starboard,22.079,3.560,3.799,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,starboard,22.079,5.990,3.790,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
-A,starboard,22.079,7.580,3.782,0.630,1.036,,shell.A.Front.glass,component,,skin,elevation treatment
+A,port,22.079,-7.580,3.782,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,22.079,-5.990,3.790,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,22.079,-3.560,3.799,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,22.079,-2.680,3.801,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,22.079,-1.130,3.803,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,22.079,1.130,3.803,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,22.079,2.680,3.801,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,22.079,3.560,3.799,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,22.079,5.990,3.790,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,22.079,7.580,3.782,0.630,1.036,,shell.A.Front.pane,through,8,sprint289,A Deck forward house · local fit
 T,port,22.140,-13.220,,0.783,0.877,,T.wing,open frame,,,
 T,starboard,22.140,13.220,,0.783,0.877,,T.wing,open frame,,,
 B,port,22.430,-9.551,0.919,0.540,0.940,,shell.StairLight.pane,component,4,sprint182,forward B fixed lights
@@ -357,15 +357,15 @@ D,starboard,28.100,13.377,-5.012,0.494,0.595,0.700,shell.Lights.glass,surface,5,
 C,starboard,28.100,13.614,-1.802,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 T+,port,28.550,-6.971,6.248,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 T+,starboard,28.550,6.971,6.248,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
-A,port,28.750,-9.551,3.370,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,28.750,9.551,3.370,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,28.966,-9.551,3.365,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,28.966,9.551,3.365,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 B,port,29.000,-13.471,0.492,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 E,port,29.000,-13.032,-7.546,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,port,29.000,-12.927,-10.356,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 B,starboard,29.000,13.471,0.492,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 F,starboard,29.050,12.930,-10.357,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
-A,port,29.650,-9.551,3.347,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,29.650,9.551,3.347,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,29.881,-9.551,3.341,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,29.881,9.551,3.341,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 T+,port,29.928,-6.971,6.212,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 D,port,29.950,-13.441,-5.060,0.487,0.586,0.690,shell.Lights.glass,surface,5,,
 E,starboard,29.950,13.083,-7.580,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
@@ -384,8 +384,8 @@ F,starboard,30.850,13.041,-10.413,0.255,0.255,0.300,shell.Lights.glass,surface,5
 T+,starboard,30.859,6.971,6.188,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 A,port,31.472,-13.120,3.367,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,31.472,13.120,3.367,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,31.500,-9.551,3.299,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,31.500,9.551,3.299,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,31.710,-9.551,3.294,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,31.710,9.551,3.294,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 C,port,31.750,-13.739,-1.907,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 D,port,31.750,-13.503,-5.107,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
 E,starboard,31.750,13.175,-7.637,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
@@ -403,8 +403,8 @@ E,starboard,32.700,13.221,-7.661,0.323,0.323,0.380,shell.Lights.glass,surface,5,
 D,starboard,32.700,13.533,-5.131,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
 A,port,32.843,-13.120,3.331,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,32.843,13.120,3.331,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,33.330,-9.551,3.252,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,33.330,9.551,3.252,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,33.538,-9.551,3.247,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,33.538,9.551,3.247,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 T+,port,33.575,-6.971,6.118,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 C,port,33.600,-13.791,-1.955,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 B,port,33.600,-13.471,0.373,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
@@ -417,8 +417,8 @@ F,port,34.500,-13.242,-10.518,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 F,starboard,34.500,13.242,-10.518,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 E,starboard,34.500,13.304,-7.718,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 D,starboard,34.500,13.586,-5.178,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
-A,port,35.160,-9.551,3.205,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,35.160,9.551,3.205,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,35.367,-9.551,3.199,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,35.367,9.551,3.199,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 T+,port,35.398,-6.971,6.071,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 T+,starboard,35.398,6.971,6.071,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 E,port,35.400,-13.344,-7.741,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
@@ -430,15 +430,15 @@ F,starboard,35.450,13.290,-10.542,0.255,0.255,0.300,shell.Lights.glass,surface,5
 C,starboard,35.450,13.831,-2.002,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 A,port,35.586,-13.120,3.261,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,35.586,13.120,3.261,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,36.100,-9.551,3.180,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,36.100,9.551,3.180,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,36.282,-9.551,3.176,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,36.282,9.551,3.176,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 D,starboard,36.350,13.635,-5.226,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
 D,port,36.350,-13.634,-5.226,0.487,0.586,0.690,shell.Lights.glass,surface,5,,
 E,starboard,36.350,13.384,-7.766,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 A,port,36.958,-13.120,3.225,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,36.958,13.120,3.225,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,37.000,-9.551,3.157,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,37.000,9.551,3.157,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,37.196,-9.551,3.152,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,37.196,9.551,3.152,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 B,port,37.200,-13.471,0.280,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 C,port,37.250,-13.856,-2.049,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 E,port,37.250,-13.422,-7.789,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
@@ -452,8 +452,8 @@ T+,port,38.152,-6.971,6.000,0.526,0.936,,shell.Officers.pane,component,4,sprint3
 T+,starboard,38.152,6.971,6.000,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 A,port,38.330,-13.120,3.190,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,38.330,13.120,3.190,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,38.830,-9.551,3.110,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,38.830,9.551,3.110,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,39.025,-9.551,3.105,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,39.025,9.551,3.105,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 C,port,39.050,-13.871,-2.085,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 E,port,39.050,-13.496,-7.835,0.332,0.331,0.390,shell.Lights.glass,surface,5,,
 B,port,39.100,-13.471,0.231,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
@@ -468,8 +468,8 @@ B,port,40.000,-13.471,0.207,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,f
 B,starboard,40.000,13.471,0.207,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 E,starboard,40.000,13.534,-7.870,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 D,starboard,40.000,13.720,-5.320,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
-A,port,40.650,-9.551,3.068,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,40.650,9.551,3.068,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,40.854,-9.551,3.064,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,40.854,9.551,3.064,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 D,port,40.900,-13.745,-5.337,0.487,0.586,0.690,shell.Lights.glass,surface,5,,
 E,port,40.900,-13.571,-7.887,0.332,0.332,0.390,shell.Lights.glass,surface,5,,
 F,port,40.900,-13.527,-10.687,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
@@ -486,8 +486,8 @@ B,port,41.800,-13.471,0.174,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,f
 B,starboard,41.800,13.471,0.174,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 A,port,42.444,-13.120,3.101,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,42.444,13.120,3.101,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,42.480,-9.551,3.034,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,42.480,9.551,3.034,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,42.682,-9.551,3.030,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,42.682,9.551,3.030,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 T+,port,42.691,-6.985,6.060,0.274,0.274,,shell.OfficersDoor.pane,component,,sprint32,officers’ house
 C,port,42.750,-13.912,-2.181,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 D,port,42.750,-13.792,-5.381,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
@@ -495,8 +495,8 @@ F,starboard,42.750,13.597,-10.741,0.323,0.323,0.380,shell.Lights.glass,surface,5
 E,starboard,42.750,13.645,-7.931,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 D,starboard,42.750,13.792,-5.381,0.494,0.595,0.700,shell.Lights.glass,surface,5,,
 C,starboard,42.750,13.912,-2.181,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
-A,port,43.400,-9.551,3.017,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,43.400,9.551,3.017,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,43.597,-9.551,3.013,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,43.597,9.551,3.013,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 B,port,43.600,-13.471,0.141,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 T+,port,43.623,-6.971,5.885,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 T+,starboard,43.623,6.971,5.885,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
@@ -504,8 +504,8 @@ E,port,43.700,-13.681,-7.948,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 B,starboard,43.700,13.471,0.139,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 A,port,43.816,-13.120,3.076,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,43.816,13.120,3.076,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,44.310,-9.551,3.000,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,44.310,9.551,3.000,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,44.511,-9.551,2.996,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,44.511,9.551,2.996,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 C,port,44.550,-13.936,-2.224,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 D,port,44.550,-13.839,-5.424,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
 F,starboard,44.550,13.661,-10.784,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
@@ -517,8 +517,8 @@ A,port,45.188,-13.120,3.051,0.928,1.100,,shell.Sash.pane,component,4,sprint219,e
 A,starboard,45.188,13.120,3.051,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 B,port,45.500,-13.471,0.106,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
 B,starboard,45.500,13.471,0.106,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint190,forward B through light
-A,port,46.140,-9.551,2.967,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,46.140,9.551,2.967,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,46.340,-9.551,2.963,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,46.340,9.551,2.963,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 T+,port,46.338,-6.971,5.835,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 T+,starboard,46.338,6.971,5.835,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
 D,port,46.400,-13.883,-5.468,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
@@ -534,8 +534,8 @@ B,port,47.300,-13.471,0.073,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint284,f
 B,starboard,47.300,13.471,0.073,0.500,0.895,,shell.B.Window.pane,B bay,4,sprint284,forward B returns and cross passage
 E,port,47.300,-13.806,-8.044,0.332,0.331,0.390,shell.Lights.glass,surface,5,,
 T+,starboard,47.347,6.971,5.817,0.526,0.936,,shell.Officers.pane,component,4,sprint32,officers’ house
-A,port,47.970,-9.551,2.933,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
-A,starboard,47.970,9.551,2.933,0.640,0.993,,shell.Cabin.glass,component,4,skin,elevation treatment
+A,port,47.970,-9.551,2.933,0.640,0.993,,former.Cabin,retired,,sprint289,former sash at expansion cover
+A,starboard,47.970,9.551,2.933,0.640,0.993,,former.Cabin,retired,,sprint289,former sash at expansion cover
 F,port,48.200,-13.772,-10.871,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,port,48.200,-13.980,-2.301,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
 D,port,48.200,-13.918,-5.511,0.487,0.587,0.690,shell.Lights.glass,surface,5,,
@@ -792,7 +792,7 @@ D,port,71.050,-13.269,-5.685,0.930,1.540,,shell.SaloonLights.glass,stacked pair,
 D,starboard,71.100,13.269,-5.686,0.930,1.540,,shell.SaloonLights.glass,stacked pair,4,,
 D,starboard,71.100,14.048,-6.046,0.442,0.442,0.520,shell.Lights.glass,surface,5,,
 D,starboard,71.100,14.049,-5.326,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
-A,port,71.700,-5.071,2.616,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
+A,port,71.700,-5.071,2.616,0.800,1.560,,former.Saloon,retired,,sprint295,open promenade beside casing
 A,starboard,71.700,4.919,2.616,0.800,1.560,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,71.700,5.071,2.616,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 T+,starboard,71.904,8.481,5.419,0.762,1.626,,shell.Gymnasium.pane,component,4,sprint31,gymnasium
@@ -828,7 +828,7 @@ C,port,73.800,-14.000,-2.745,0.203,0.203,0.260,shell.CabinReveal.pane,through,,,
 C,starboard,73.850,14.000,-2.746,0.195,0.195,0.250,shell.CabinReveal.pane,through,,,
 B,port,74.080,-9.630,-0.224,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 B,starboard,74.080,9.630,-0.224,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
-A,port,74.420,-5.071,2.587,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
+A,port,74.420,-5.071,2.587,0.800,1.560,,former.Saloon,retired,,sprint295,open promenade beside casing
 A,starboard,74.420,4.919,2.587,0.800,1.560,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,74.420,5.071,2.587,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 E,port,74.750,-14.051,-8.525,0.331,0.331,0.390,shell.Lights.glass,surface,5,,
@@ -2048,3 +2048,13 @@ C,starboard,230.862,1.176,-1.058,0.287,0.288,0.360,shell.CounterLight.glass,coun
 A,port,65.873,-5.610,2.677,0.800,1.560,,shell.GrandEnd.glass,component,,sprint274,forward staircase
 A,port,65.873,-4.100,2.682,0.800,1.560,,shell.GrandEnd.glass,component,,sprint274,forward staircase
 T+,centre,60.095,0.000,7.200,8.250,0.152,,shell.Grand.Skylight.glass,component,,sprint274,forward staircase
+A,port,27.138,-9.551,3.412,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,27.138,9.551,3.412,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,49.998,-9.551,2.896,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,49.998,9.551,2.896,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,51.826,-9.551,2.862,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,51.826,9.551,2.862,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,52.741,-9.551,2.845,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,52.741,9.551,2.845,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,port,54.570,-9.551,2.811,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+A,starboard,54.570,9.551,2.811,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit

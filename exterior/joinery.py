@@ -213,14 +213,13 @@ def joinery(batches,deck,register,q):
         # The Grand halls use a centred .128 m wall, unlike the solid
         # houses whose half breadth already lies on the outside face.
         # Recessed cabin sashes and the arched public room lights.
-        for x,stations in [(9.53,[28.75,29.65,31.5,33.33,35.16,36.1,37,38.83,40.65,42.48,43.4,44.31,46.14,47.97])]:
-            for s in stations:frame(part('Cabin',x,s,'A',1.005),.64,.993,False,2)
+        # The side and front sashes now share the cutouts in house289.
         from frontage274 import fit as frontage
         frontage(q,batches,deck,side)
         for x,start,end,stations in [(6.8,65.8,70,[66.65,68.94]),
                   (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),
                   (9.114,129,134.1,[130.5,133.5])]:
-            if x==6.8 and side<0:continue
+            if x in (6.8,5.05) and side<0:continue
             for s in stations:
                 if any(a<=s<=b for a,b in [(90.9,96),(97.4,102.65)]):continue
                 assert start<s<end
@@ -265,8 +264,6 @@ def joinery(batches,deck,register,q):
         glazing(side,batches,deck)
         def front(name,x,s,level,h):
             return Parts(batches,name,'bridge',(side*x,s,deck(x,s,level)+h))
-        for x in [1.13,2.68,3.56,5.99,7.58]:
-            frame(front('A.Front',x,22.1,'A',1.21),.63,1.036,False,2)
         for x in [1.94,5.18,8.01]:
             frame(front('B.Front',x,18.12,'B',1.19),.5,.9)
         door(front('B.FrontDoor',3.71,18.12,'B',0),.93,2.006,True)

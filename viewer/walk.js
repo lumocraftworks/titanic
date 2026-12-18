@@ -350,6 +350,9 @@ export function forwardOutline([name,a,b,l,r]){
  const pts=['B-14','B-15'].includes(name)?[[a,6.67],[a,8.39],[27.12,8.39],[27.12,9.53],[b,9.53],[b,6.67]]:null
  return pts?pts.map(([s,x])=>[s,x*side]):[[a,l],[a,r],[b,r],[b,l]]
 }
+export function houseRoom(x,s){
+ return nav.house289.rooms.find(([,a,b,l,r])=>s>a&&s<b&&x>l&&x<r)
+}
 const accommodationB=[...nav.forwardCabins,...nav.midRooms]
 const outlines=accommodationB.map(room=>{
  const pts=forwardOutline(room),stations=pts.map(([s])=>s)
@@ -643,6 +646,11 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
 const branchEnds=Object.entries(nav.branchReturns||{})
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
+ if(level==='A'&&s>22.1&&s<55.92&&ax<9.53){
+   const room=houseRoom(x,s)??nav.house289.service.find(([,a,b,l,r])=>s>a&&s<b&&x>l&&x<r)
+   if(room)return 'A Deck · '+room[0].replace(/^A Deck strip/,'Narrow compartment')+' · provisional layout'
+   if(s<49.86||ax>4.45)return 'A Deck · forward cabin passage'
+ }
  if(level==='i'&&nav.paint200){
    const {box:[a,b,l,r],label}=nav.paint200
    if(s>a&&s<b&&x>l&&x<r)return label+' · comparative enclosure, fittings inferred'
@@ -1162,6 +1170,14 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(pos.level==='A'&&pos.x< -3.3&&pos.x> -8.65&&s>65.9&&s<75.4)
+   return 'Forward for the Grand vestibule · outboard to pass the reading room'
+ if(pos.level==='A'&&s>=55.92&&s<=61.25&&a>3.2&&a<4.48)
+   return pos.x>0?'Starboard passage aft for the lounge · forward for the cabin alley':'Forward beside the lifts for the cabin alley · aft for the Grand Staircase'
+ if(pos.level==='A'&&s>22.1&&s<55.92&&a<9.53){
+   if(houseRoom(pos.x,s))return 'Return through the cabin door · aft to the Grand Staircase'
+   if(s<49.86||a>4.45)return 'Follow either alley aft through the baize door to the Grand Staircase'
+ }
  if(pos.level==='N'&&a>3.72&&a<4.82&&s>203.8&&s<208.27)
    return Math.abs(s-205.10)<.35?'Turn inboard to the stair landing':(s>205.1?'Forward':'Aft')+' to the inboard opening beside the lockers'
  if(pos.level==='N'&&s<203.65)
@@ -1428,5 +1444,23 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['PORT244','E Deck · second-class side light',12.10,80.25,'E',Math.PI/2,.14]
 ]){
  views.push([title,x,-s,yaw,pitch,k])
+ shortcuts.push(id)
+}
+for(const [name,a,b,l,r] of nav.house289.rooms){
+ // Aim the four forward starts between their two lights, including
+ // the narrow inner pair beside the alley. Keep each surveyed floor point.
+ const x=(l+r)/2,s=(a+b)/2,hand=Math.sign(x)
+ const mid=hand*(Math.abs(x)<3.05?(1.13+2.68)/2:(5.99+7.58)/2)
+ const yaw=a===22.1?Math.atan2(mid-x,s-a):hand*Math.PI/2
+ views.push(['A Deck · '+name+' · room volume',x,-s,yaw,a===22.1?.055:-.16,'A'])
+ shortcuts.push(name)
+}
+for(const [id,title,x,s,yaw] of [
+ ['ALLEY289','Forward cabin alley · port',-3.75,51.45,0],
+ ['ACROSS289','Second cross passage',3.75,48.1738,-Math.PI/2],
+ ['PORT295','Port promenade beside No. 2 casing',-4.2,72.7,-.44],
+ ['HOUSE289','Grand Staircase to staterooms',-4.12,60.92,0]
+]){
+ views.push(['A Deck · '+title,x,-s,yaw,-.085,'A'])
  shortcuts.push(id)
 }

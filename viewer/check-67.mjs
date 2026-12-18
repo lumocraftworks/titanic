@@ -27,10 +27,10 @@ assert.equal(expected.length,216)
 assert.equal(expected.filter(a=>a[3]).length,173)
 for(const cabin of ['C-24','C-25'])assert(expected.some(([n,x,s,back])=>n===cabin&&back&&Math.abs(Math.abs(x)-11.31)<.001&&Math.abs(s-37.85)<.001))
 assert.equal(baths.length,45)
-assert.equal(rows.length,241)
-assert.equal(rows.filter(r=>r.includes(',bedroom,')).length,234)
+assert.equal(rows.length,275)
+assert.equal(rows.filter(r=>r.includes(',bedroom,')).length,268)
 for(const [name,,,back] of expected){
  const row=rows.find(r=>r.startsWith(name+','))
  assert(row.includes(back?',cabinet,':',lower only,'),name)
 }
-console.log('241 audit entries, 216 washstands, 173 mirror backs, 45 baths checked')
+console.log('275 audit entries, 216 washstands, 173 mirror backs, 45 baths checked')

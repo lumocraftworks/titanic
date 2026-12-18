@@ -15,7 +15,7 @@ assert.equal(counts['Upper plate opened'].length,65)
 assert.equal(counts['Load line'].length,2)
 assert.equal(counts['Unidentified hull mark'].length,1)
 assert.equal(counts['Stern port opened'].length,6)
-assert.equal(counts['Retired frame'].length,18)
+assert.equal(counts['Retired frame'].length,22)
 assert.equal(counts['Screened through port'].length,187)
 // Count cabin reveals once, separately from the general profile register.
 const ports=groups.filter(g=>['shell.Lights.glass','shell.CabinReveal.pane'].includes(rows[g.id-1][8]))

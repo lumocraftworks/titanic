@@ -94,7 +94,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     centre=q.stewards[3]
     front,rear,turn=limits(q)
     # Stepped plan of the promenade houses. Stern entrance occupies a separate shaft.
-    solid('A',22.1,48,-9.53,9.53,2.765)
+    # The forward A accommodation is built with the operable leaves in house289.
     from public_a import rooms
     rooms(q,routes,solid,box,face)
     from courts import courts
@@ -168,8 +168,12 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         box('shell','chalk',side*11.365,27.41,Z['A']+2.16,3.73,.12,.6)
         # Screen crossing is restricted to the opening near the outer side.
 
-        for l,r in [(9.5,11.3),(12.55,13.23)]:
-            solid('A',27.35,27.47,*sorted([side*l,side*r]),2.16)
+        # Study 289. Return behind the stair light. Its 27.1376 m
+        # centre and 380 mm sill half-span require clearance to 27.5176.
+        # Leave the outer doorway and the stair landing in place.
+        for a,b,l,r in [(27.35,27.47,9.73,11.3),(27.35,27.47,12.55,13.23),
+                        (27.47,27.54,9.73,9.85),(27.54,27.66,9.53,9.85)]:
+            solid('A',a,b,*sorted([side*l,side*r]),2.16)
         for a,b in [(170.4,172.7),(172.7,176.3),(176.3,187.16)]:
             x=side*{170.4:10.95,172.7:7.45,176.3:3.06}[a]
             rail(sec(a),x,a,b,Z['A'])

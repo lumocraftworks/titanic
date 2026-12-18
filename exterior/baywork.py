@@ -71,7 +71,7 @@ def repeat(q,batches,deck,curve):
                 for x in [10.22,11.36]:
                     d.rod('chalk',pt('A',x,l,2.535),pt('A',x,r,2.535),.037,True,8)
                     d.rod('chalk',pt('A',x,l,2.535),pt('A',x,l+.055,2.535),.053,True,8)
-            wall=9.53 if a<48 else 8.6 if a<65.8 else 6.8 if a<70 else 5.05
+            wall=9.53 if a<55.92 else 8.6 if a<65.8 else 6.8 if a<70 else 5.05
             if side<0 and 65.8<=a<70:wall=CASING
             if side<0 and a>=75.4:wall=9.8 if 81.2<a<86.4 else 8.65
             beam('A','T',a,wall,13.055,.13)
@@ -97,13 +97,13 @@ def repeat(q,batches,deck,curve):
         from entrances54 import FORWARD,AFTER,LOBBY
         def stops_for(rows):return [(s-r,s+r) for s,r in rows]
         for start,end,x,stops in [
-                (27.47,q.expansion[0]-.11,9.53,()),(48.01,65.8,8.664,stops_for([FORWARD])),
+                (27.47,q.expansion[0]-.11,9.53,()),(48.01,55.92,9.53,()),(55.92,65.8,8.664,stops_for([FORWARD])),
                 (65.8,70,6.8,()),(70,75.4,5.05,()),
                 (75.4,81.2 if side<0 else 88.1,8.65 if side<0 else 5.05,()),
                 (88.1,90.9,8.65,()),(96,97.4,8.65,()),(102.65,105.9,8.65,()),
                 (105.9,110,5.35,()),(120,129,7.2,()),(129,134.1,9.114,stops_for([AFTER])),
                 (*q.court[:2],9.75,())]:
-            if side<0 and start==65.8:x,stops=CASING,()
+            if side<0 and start in (65.8,70):x,stops=CASING,()
             run('A',x,start,end,2.686,stops)
         for level,x,rows in [('A',8.6,[FORWARD]),('A',9.05,[AFTER]),('B',8.06,LOBBY),('T',7.65,[(58.23,.84)])]:
             for s,r in rows:casing(level,x,s,2*r,2.17)

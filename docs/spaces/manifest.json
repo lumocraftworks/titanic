@@ -5256,83 +5256,29 @@
    "name": "First-class promenade 48 · port",
    "kind": "O",
    "box": [
-    48,
+    55.92,
     65.8,
     -13.32,
     -8.6
    ],
    "strip": [
     [
-     48.0,
+     48,
      -13.32,
-     -8.6,
+     -9.53,
      1.466
     ],
     [
-     49.4833,
+     55.92,
      -13.32,
-     -8.6,
-     1.4387
+     -9.53,
+     1.3203
     ],
     [
-     50.9667,
+     55.9201,
      -13.32,
      -8.6,
-     1.4114
-    ],
-    [
-     52.45,
-     -13.32,
-     -8.6,
-     1.3841
-    ],
-    [
-     53.9333,
-     -13.32,
-     -8.6,
-     1.3568
-    ],
-    [
-     55.4167,
-     -13.32,
-     -8.6,
-     1.3295
-    ],
-    [
-     56.9,
-     -13.32,
-     -8.6,
-     1.3022
-    ],
-    [
-     58.3833,
-     -13.32,
-     -8.6,
-     1.2749
-    ],
-    [
-     59.8667,
-     -13.32,
-     -8.6,
-     1.2477
-    ],
-    [
-     61.35,
-     -13.32,
-     -8.6,
-     1.2204
-    ],
-    [
-     62.8333,
-     -13.32,
-     -8.6,
-     1.1931
-    ],
-    [
-     64.3167,
-     -13.32,
-     -8.6,
-     1.1658
+     1.3203
     ],
     [
      65.8,
@@ -5346,8 +5292,14 @@
     "X922",
     "X1181"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "14b · outline fitted",
+   "group": "D038",
+   "returnBox": [
+    48,
+    55.92,
+    -13.32,
+    -9.53
+   ]
   },
   {
    "id": "A005",
@@ -5355,83 +5307,29 @@
    "name": "First-class promenade 48 · starboard",
    "kind": "O",
    "box": [
-    48,
+    55.92,
     65.8,
     8.6,
     13.32
    ],
    "strip": [
     [
-     48.0,
-     8.6,
+     48,
+     9.53,
      13.32,
      1.466
     ],
     [
-     49.4833,
-     8.6,
+     55.92,
+     9.53,
      13.32,
-     1.4387
+     1.3203
     ],
     [
-     50.9667,
+     55.9201,
      8.6,
      13.32,
-     1.4114
-    ],
-    [
-     52.45,
-     8.6,
-     13.32,
-     1.3841
-    ],
-    [
-     53.9333,
-     8.6,
-     13.32,
-     1.3568
-    ],
-    [
-     55.4167,
-     8.6,
-     13.32,
-     1.3295
-    ],
-    [
-     56.9,
-     8.6,
-     13.32,
-     1.3022
-    ],
-    [
-     58.3833,
-     8.6,
-     13.32,
-     1.2749
-    ],
-    [
-     59.8667,
-     8.6,
-     13.32,
-     1.2477
-    ],
-    [
-     61.35,
-     8.6,
-     13.32,
-     1.2204
-    ],
-    [
-     62.8333,
-     8.6,
-     13.32,
-     1.1931
-    ],
-    [
-     64.3167,
-     8.6,
-     13.32,
-     1.1658
+     1.3203
     ],
     [
      65.8,
@@ -5445,8 +5343,14 @@
     "X923",
     "X1182"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "14b · outline fitted",
+   "group": "D038",
+   "returnBox": [
+    48,
+    55.92,
+    9.53,
+    13.32
+   ]
   },
   {
    "id": "A006",
@@ -6715,133 +6619,38 @@
    "kind": "R",
    "box": [
     22.1,
-    48,
-    -4.95,
-    -3.65
+    50.37,
+    -4.45,
+    -3.05
    ],
    "strip": [
     [
      22.1,
-     -4.95,
-     -3.65,
+     -4.45,
+     -3.05,
      2.0759
     ],
     [
-     23.5389,
-     -4.95,
-     -3.65,
-     2.0387
-    ],
-    [
-     24.9778,
-     -4.95,
-     -3.65,
-     2.0015
-    ],
-    [
-     26.4167,
-     -4.95,
-     -3.65,
-     1.9643
-    ],
-    [
-     27.8556,
-     -4.95,
-     -3.65,
-     1.9271
-    ],
-    [
-     29.2944,
-     -4.95,
-     -3.65,
-     1.8899
-    ],
-    [
-     30.7333,
-     -4.95,
-     -3.65,
-     1.8527
-    ],
-    [
-     32.1722,
-     -4.95,
-     -3.65,
-     1.8155
-    ],
-    [
-     33.6111,
-     -4.95,
-     -3.65,
-     1.7783
-    ],
-    [
-     35.05,
-     -4.95,
-     -3.65,
-     1.7411
-    ],
-    [
-     36.4889,
-     -4.95,
-     -3.65,
-     1.704
-    ],
-    [
-     37.9278,
-     -4.95,
-     -3.65,
-     1.6668
-    ],
-    [
-     39.3667,
-     -4.95,
-     -3.65,
-     1.6296
-    ],
-    [
-     40.8056,
-     -4.95,
-     -3.65,
-     1.5984
-    ],
-    [
-     42.2444,
-     -4.95,
-     -3.65,
-     1.5719
-    ],
-    [
-     43.6833,
-     -4.95,
-     -3.65,
-     1.5454
-    ],
-    [
-     45.1222,
-     -4.95,
-     -3.65,
-     1.519
-    ],
-    [
-     46.5611,
-     -4.95,
-     -3.65,
-     1.4925
-    ],
-    [
-     48.0,
-     -4.95,
-     -3.65,
-     1.466
+     50.37,
+     -4.45,
+     -3.05,
+     1.4224
     ]
    ],
    "access": [
     "X782",
     "X1031",
     "X1032",
-    "X1227"
+    "X1227",
+    "X1549",
+    "X1550",
+    "X1552",
+    "X1553",
+    "X1559",
+    "X1571",
+    "X1589"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · outline fitted",
    "group": "D038"
   },
   {
@@ -6851,131 +6660,36 @@
    "kind": "R",
    "box": [
     22.1,
-    48,
-    3.65,
-    4.95
+    50.37,
+    3.05,
+    4.45
    ],
    "strip": [
     [
      22.1,
-     3.65,
-     4.95,
+     3.05,
+     4.45,
      2.0759
     ],
     [
-     23.5389,
-     3.65,
-     4.95,
-     2.0387
-    ],
-    [
-     24.9778,
-     3.65,
-     4.95,
-     2.0015
-    ],
-    [
-     26.4167,
-     3.65,
-     4.95,
-     1.9643
-    ],
-    [
-     27.8556,
-     3.65,
-     4.95,
-     1.9271
-    ],
-    [
-     29.2944,
-     3.65,
-     4.95,
-     1.8899
-    ],
-    [
-     30.7333,
-     3.65,
-     4.95,
-     1.8527
-    ],
-    [
-     32.1722,
-     3.65,
-     4.95,
-     1.8155
-    ],
-    [
-     33.6111,
-     3.65,
-     4.95,
-     1.7783
-    ],
-    [
-     35.05,
-     3.65,
-     4.95,
-     1.7411
-    ],
-    [
-     36.4889,
-     3.65,
-     4.95,
-     1.704
-    ],
-    [
-     37.9278,
-     3.65,
-     4.95,
-     1.6668
-    ],
-    [
-     39.3667,
-     3.65,
-     4.95,
-     1.6296
-    ],
-    [
-     40.8056,
-     3.65,
-     4.95,
-     1.5984
-    ],
-    [
-     42.2444,
-     3.65,
-     4.95,
-     1.5719
-    ],
-    [
-     43.6833,
-     3.65,
-     4.95,
-     1.5454
-    ],
-    [
-     45.1222,
-     3.65,
-     4.95,
-     1.519
-    ],
-    [
-     46.5611,
-     3.65,
-     4.95,
-     1.4925
-    ],
-    [
-     48.0,
-     3.65,
-     4.95,
-     1.466
+     50.37,
+     3.05,
+     4.45,
+     1.4224
     ]
    ],
    "access": [
     "X783",
-    "X1228"
+    "X1228",
+    "X1554",
+    "X1555",
+    "X1557",
+    "X1558",
+    "X1560",
+    "X1561",
+    "X1582"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · outline fitted",
    "group": "D038"
   },
   {
@@ -6985,131 +6699,67 @@
    "kind": "C",
    "box": [
     22.1,
-    48,
+    52.2836,
     -9.53,
-    -4.95
+    -4.45
    ],
    "strip": [
     [
      22.1,
      -9.53,
-     -4.95,
+     -4.45,
      2.0759
     ],
     [
-     23.5389,
+     52.2836,
      -9.53,
-     -4.95,
-     2.0387
+     -4.45,
+     1.3872
     ],
     [
-     24.9778,
+     52.2837,
      -9.53,
-     -4.95,
-     2.0015
+     -5.65,
+     1.3872
     ],
     [
-     26.4167,
+     55.92,
      -9.53,
-     -4.95,
-     1.9643
-    ],
-    [
-     27.8556,
-     -9.53,
-     -4.95,
-     1.9271
-    ],
-    [
-     29.2944,
-     -9.53,
-     -4.95,
-     1.8899
-    ],
-    [
-     30.7333,
-     -9.53,
-     -4.95,
-     1.8527
-    ],
-    [
-     32.1722,
-     -9.53,
-     -4.95,
-     1.8155
-    ],
-    [
-     33.6111,
-     -9.53,
-     -4.95,
-     1.7783
-    ],
-    [
-     35.05,
-     -9.53,
-     -4.95,
-     1.7411
-    ],
-    [
-     36.4889,
-     -9.53,
-     -4.95,
-     1.704
-    ],
-    [
-     37.9278,
-     -9.53,
-     -4.95,
-     1.6668
-    ],
-    [
-     39.3667,
-     -9.53,
-     -4.95,
-     1.6296
-    ],
-    [
-     40.8056,
-     -9.53,
-     -4.95,
-     1.5984
-    ],
-    [
-     42.2444,
-     -9.53,
-     -4.95,
-     1.5719
-    ],
-    [
-     43.6833,
-     -9.53,
-     -4.95,
-     1.5454
-    ],
-    [
-     45.1222,
-     -9.53,
-     -4.95,
-     1.519
-    ],
-    [
-     46.5611,
-     -9.53,
-     -4.95,
-     1.4925
-    ],
-    [
-     48.0,
-     -9.53,
-     -4.95,
-     1.466
+     -5.65,
+     1.3203
     ]
    ],
    "access": [
-    "X782"
+    "X782",
+    "X1549",
+    "X1550",
+    "X1551",
+    "X1559",
+    "X1562",
+    "X1564",
+    "X1565",
+    "X1567",
+    "X1569",
+    "X1572",
+    "X1574",
+    "X1576",
+    "X1578",
+    "X1580",
+    "X1583",
+    "X1585",
+    "X1587",
+    "X1589",
+    "X1591",
+    "X1593"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "14b · outline fitted",
+   "group": "D038",
+   "returnBox": [
+    52.2836,
+    55.92,
+    -9.53,
+    -5.65
+   ]
   },
   {
    "id": "A029",
@@ -7118,203 +6768,101 @@
    "kind": "C",
    "box": [
     22.1,
-    48,
-    4.95,
+    52.2836,
+    4.45,
     9.53
    ],
    "strip": [
     [
      22.1,
-     4.95,
+     4.45,
      9.53,
      2.0759
     ],
     [
-     23.5389,
-     4.95,
+     52.2836,
+     4.45,
      9.53,
-     2.0387
+     1.3872
     ],
     [
-     24.9778,
-     4.95,
+     52.2837,
+     5.65,
      9.53,
-     2.0015
+     1.3872
     ],
     [
-     26.4167,
-     4.95,
+     55.92,
+     5.65,
      9.53,
-     1.9643
-    ],
-    [
-     27.8556,
-     4.95,
-     9.53,
-     1.9271
-    ],
-    [
-     29.2944,
-     4.95,
-     9.53,
-     1.8899
-    ],
-    [
-     30.7333,
-     4.95,
-     9.53,
-     1.8527
-    ],
-    [
-     32.1722,
-     4.95,
-     9.53,
-     1.8155
-    ],
-    [
-     33.6111,
-     4.95,
-     9.53,
-     1.7783
-    ],
-    [
-     35.05,
-     4.95,
-     9.53,
-     1.7411
-    ],
-    [
-     36.4889,
-     4.95,
-     9.53,
-     1.704
-    ],
-    [
-     37.9278,
-     4.95,
-     9.53,
-     1.6668
-    ],
-    [
-     39.3667,
-     4.95,
-     9.53,
-     1.6296
-    ],
-    [
-     40.8056,
-     4.95,
-     9.53,
-     1.5984
-    ],
-    [
-     42.2444,
-     4.95,
-     9.53,
-     1.5719
-    ],
-    [
-     43.6833,
-     4.95,
-     9.53,
-     1.5454
-    ],
-    [
-     45.1222,
-     4.95,
-     9.53,
-     1.519
-    ],
-    [
-     46.5611,
-     4.95,
-     9.53,
-     1.4925
-    ],
-    [
-     48.0,
-     4.95,
-     9.53,
-     1.466
+     1.3203
     ]
    ],
    "access": [
-    "X783"
+    "X783",
+    "X1554",
+    "X1555",
+    "X1556",
+    "X1560",
+    "X1563",
+    "X1566",
+    "X1568",
+    "X1570",
+    "X1573",
+    "X1575",
+    "X1577",
+    "X1579",
+    "X1581",
+    "X1582",
+    "X1584",
+    "X1586",
+    "X1588",
+    "X1590",
+    "X1592",
+    "X1594"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "14b · outline fitted",
+   "group": "D038",
+   "returnBox": [
+    52.2836,
+    55.92,
+    5.65,
+    9.53
+   ]
   },
   {
    "id": "A030",
    "deck": "A",
-   "name": "Cabin pantry and baths",
+   "name": "Cabins A-1 and A-2 · baths and service",
    "kind": "S",
    "box": [
     22.1,
-    34,
-    -3.65,
-    3.65
+    29.72,
+    -3.05,
+    3.05
    ],
    "strip": [
     [
      22.1,
-     -3.65,
-     3.65,
+     -3.05,
+     3.05,
      2.0759
     ],
     [
-     23.5875,
-     -3.65,
-     3.65,
-     2.0374
-    ],
-    [
-     25.075,
-     -3.65,
-     3.65,
-     1.999
-    ],
-    [
-     26.5625,
-     -3.65,
-     3.65,
-     1.9605
-    ],
-    [
-     28.05,
-     -3.65,
-     3.65,
-     1.9221
-    ],
-    [
-     29.5375,
-     -3.65,
-     3.65,
-     1.8836
-    ],
-    [
-     31.025,
-     -3.65,
-     3.65,
-     1.8452
-    ],
-    [
-     32.5125,
-     -3.65,
-     3.65,
-     1.8067
-    ],
-    [
-     34.0,
-     -3.65,
-     3.65,
-     1.7683
+     29.72,
+     -3.05,
+     3.05,
+     1.8789
     ]
    ],
    "access": [
-    "X1032"
+    "X1032",
+    "X1552",
+    "X1557",
+    "X1561",
+    "X1571"
    ],
-   "grade": "estimate",
+   "grade": "14b · outline fitted",
    "group": "D038"
   },
   {
@@ -7323,105 +6871,59 @@
    "name": "First uptake and fan trunk",
    "kind": "V",
    "box": [
-    34,
-    45,
-    -3.65,
-    3.65
+    29.72,
+    44.12,
+    -3.05,
+    3.05
    ],
    "strip": [
     [
-     34.0,
-     -3.65,
-     3.65,
-     1.7683
+     29.72,
+     -3.05,
+     3.05,
+     1.8789
     ],
     [
-     35.375,
-     -3.65,
-     3.65,
-     1.7327
-    ],
-    [
-     36.75,
-     -3.65,
-     3.65,
-     1.6972
-    ],
-    [
-     38.125,
-     -3.65,
-     3.65,
-     1.6617
-    ],
-    [
-     39.5,
-     -3.65,
-     3.65,
-     1.6261
-    ],
-    [
-     40.875,
-     -3.65,
-     3.65,
-     1.5971
-    ],
-    [
-     42.25,
-     -3.65,
-     3.65,
-     1.5718
-    ],
-    [
-     43.625,
-     -3.65,
-     3.65,
-     1.5465
-    ],
-    [
-     45.0,
-     -3.65,
-     3.65,
-     1.5212
+     44.12,
+     -3.05,
+     3.05,
+     1.5374
     ]
    ],
    "access": [],
-   "grade": "plan envelope"
+   "grade": "14b · outline fitted"
   },
   {
    "id": "A032",
    "deck": "A",
-   "name": "Pantry and linen",
+   "name": "Stewardess · ladies’ lavatory and baths",
    "kind": "S",
    "box": [
-    45,
-    48,
-    -3.65,
-    3.65
+    44.12,
+    50.37,
+    -3.05,
+    3.05
    ],
    "strip": [
     [
-     45.0,
-     -3.65,
-     3.65,
-     1.5212
+     44.12,
+     -3.05,
+     3.05,
+     1.5374
     ],
     [
-     46.5,
-     -3.65,
-     3.65,
-     1.4936
-    ],
-    [
-     48.0,
-     -3.65,
-     3.65,
-     1.466
+     50.37,
+     -3.05,
+     3.05,
+     1.4224
     ]
    ],
    "access": [
-    "X1033"
+    "X1033",
+    "X1553",
+    "X1558"
    ],
-   "grade": "estimate",
+   "grade": "14b · outline fitted",
    "group": "D038"
   },
   {
@@ -7430,83 +6932,41 @@
    "name": "Forward Grand Staircase and lifts",
    "kind": "R",
    "box": [
-    48,
+    55.92,
     65.8,
     -8.6,
     8.6
    ],
    "strip": [
     [
-     48.0,
-     -8.6,
-     8.6,
-     1.466
+     50.37,
+     -4.45,
+     4.45,
+     1.4224
     ],
     [
-     49.4833,
-     -8.6,
-     8.6,
-     1.4387
+     52.2836,
+     -4.45,
+     4.45,
+     1.3872
     ],
     [
-     50.9667,
-     -8.6,
-     8.6,
-     1.4114
+     52.2837,
+     -5.65,
+     5.65,
+     1.3872
     ],
     [
-     52.45,
-     -8.6,
-     8.6,
-     1.3841
+     55.92,
+     -5.65,
+     5.65,
+     1.3203
     ],
     [
-     53.9333,
+     55.9201,
      -8.6,
      8.6,
-     1.3568
-    ],
-    [
-     55.4167,
-     -8.6,
-     8.6,
-     1.3295
-    ],
-    [
-     56.9,
-     -8.6,
-     8.6,
-     1.3022
-    ],
-    [
-     58.3833,
-     -8.6,
-     8.6,
-     1.2749
-    ],
-    [
-     59.8667,
-     -8.6,
-     8.6,
-     1.2477
-    ],
-    [
-     61.35,
-     -8.6,
-     8.6,
-     1.2204
-    ],
-    [
-     62.8333,
-     -8.6,
-     8.6,
-     1.1931
-    ],
-    [
-     64.3167,
-     -8.6,
-     8.6,
-     1.1658
+     1.3203
     ],
     [
      65.8,
@@ -7529,12 +6989,27 @@
     "X360",
     "X784",
     "X785",
-    "X1033",
     "X1227",
-    "X1228"
+    "X1228",
+    "X1551",
+    "X1556",
+    "X1583",
+    "X1584"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "14b · outline fitted",
+   "group": "D038",
+   "returnBox": [
+    50.37,
+    52.2836,
+    -4.45,
+    4.45
+   ],
+   "aftBox": [
+    52.2836,
+    55.92,
+    -5.65,
+    5.65
+   ]
   },
   {
    "id": "A034",
@@ -7623,8 +7098,8 @@
   {
    "id": "A036",
    "deck": "A",
-   "name": "Service recess",
-   "kind": "S",
+   "name": "Port promenade beside No. 2 casing",
+   "kind": "O",
    "box": [
     70,
     75.4,
@@ -7666,7 +7141,7 @@
    "access": [
     "X1034"
    ],
-   "grade": "estimate",
+   "grade": "14b · outline fitted",
    "group": "D038"
   },
   {
@@ -76673,42 +76148,42 @@
    "face": "s"
   },
   {
-   "id": "X782",
-   "kind": "door",
-   "name": "First-class staterooms · port",
+   "kind": "open edge",
+   "name": "A Deck cabin branch 5 · port",
+   "width": 0.9144,
    "points": [
     [
      "A",
-     35.05,
-     -4.95
+     36.2816,
+     -4.45,
+     "A"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b · passage fit",
+   "id": "X782",
    "spaces": [
-    "A028",
-    "A026"
-   ],
-   "face": "s"
+    "A026",
+    "A028"
+   ]
   },
   {
-   "id": "X783",
-   "kind": "door",
-   "name": "First-class staterooms · starboard",
+   "kind": "open edge",
+   "name": "A Deck cabin branch 5 · starboard",
+   "width": 0.9144,
    "points": [
     [
      "A",
-     35.05,
-     4.95
+     36.2816,
+     4.45,
+     "A"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b · passage fit",
+   "id": "X783",
    "spaces": [
-    "A029",
-    "A027"
-   ],
-   "face": "p"
+    "A027",
+    "A029"
+   ]
   },
   {
    "id": "X784",
@@ -81373,16 +80848,17 @@
   },
   {
    "id": "X1031",
-   "kind": "open edge",
-   "name": "Forward lookout promenade",
+   "kind": "review",
+   "name": "Forward wall · no lookout door established",
    "points": [
     [
      "A",
      22.1,
-     -4.3
+     -3.75,
+     "A"
     ]
    ],
-   "grade": "inferred",
+   "grade": "14b · continuous wall · no through route",
    "width": null,
    "spaces": [
     "A001",
@@ -81391,47 +80867,46 @@
    "face": "a"
   },
   {
-   "id": "X1032",
    "kind": "door",
-   "name": "Cabin pantry and baths",
+   "name": "Gentlemen’s lavatory",
+   "width": 0.776,
    "points": [
     [
      "A",
-     28.05,
-     -3.65
+     27.9,
+     -3.05,
+     "A"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1032",
    "spaces": [
-    "A030",
-    "A026"
-   ],
-   "face": "p"
+    "A026",
+    "A030"
+   ]
   },
   {
-   "id": "X1033",
    "kind": "door",
-   "name": "Pantry and linen",
+   "name": "Ladies’ lavatory",
+   "width": 0.776,
    "points": [
     [
      "A",
-     48,
-     0.0
+     47.6666,
+     0.0,
+     "A"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1033",
    "spaces": [
-    "A032",
-    "A033"
-   ],
-   "face": "a"
+    "A032"
+   ]
   },
   {
    "id": "X1034",
-   "kind": "door",
-   "name": "Service recess",
+   "kind": "open edge",
+   "name": "Port promenade beside No. 2 casing",
    "points": [
     [
      "A",
@@ -81439,8 +80914,8 @@
      -5.05
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "14b · continuous promenade · atlas boundary inferred",
+   "width": 5.4,
    "spaces": [
     "A036",
     "A008"
@@ -85122,42 +84597,42 @@
    "face": "a"
   },
   {
-   "id": "X1227",
-   "kind": "open edge",
-   "name": "Longitudinal alley · port ↔ Forward Grand Staircase and lifts",
+   "kind": "door",
+   "name": "A Deck baize door · port",
+   "width": 0.956,
    "points": [
     [
      "A",
-     48,
-     -4.3
+     49.86,
+     -3.75,
+     "A"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "model · 14b · threshold and swing inferred",
    "spaces": [
     "A026",
     "A033"
    ],
-   "face": "a"
+   "id": "X1227"
   },
   {
-   "id": "X1228",
-   "kind": "open edge",
-   "name": "Longitudinal alley · starboard ↔ Forward Grand Staircase and lifts",
+   "kind": "door",
+   "name": "A Deck baize door · starboard",
+   "width": 0.956,
    "points": [
     [
      "A",
-     48,
-     4.3
+     49.86,
+     3.75,
+     "A"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "model · 14b · threshold and swing inferred",
    "spaces": [
     "A027",
     "A033"
    ],
-   "face": "a"
+   "id": "X1228"
   },
   {
    "id": "X1229",
@@ -91213,6 +90688,852 @@
    "spaces": [
     "B007",
     "B009"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cabin branch 2 · port",
+   "width": 0.9144,
+   "points": [
+    [
+     "A",
+     28.9664,
+     -4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1549",
+   "spaces": [
+    "A026",
+    "A028"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cabin branch 8 · port",
+   "width": 0.9144,
+   "points": [
+    [
+     "A",
+     43.5968,
+     -4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1550",
+   "spaces": [
+    "A026",
+    "A028"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cabin branch 12 · port",
+   "width": 0.9144,
+   "points": [
+    [
+     "A",
+     52.7408,
+     -5.65,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1551",
+   "spaces": [
+    "A028",
+    "A033"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cross passage · port",
+   "width": 0.98,
+   "points": [
+    [
+     "A",
+     26.71,
+     -3.05,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1552",
+   "spaces": [
+    "A026",
+    "A030"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cross passage · port",
+   "width": 1.0144,
+   "points": [
+    [
+     "A",
+     48.1738,
+     -3.05,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1553",
+   "spaces": [
+    "A026",
+    "A032"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cabin branch 2 · starboard",
+   "width": 0.9144,
+   "points": [
+    [
+     "A",
+     28.9664,
+     4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1554",
+   "spaces": [
+    "A027",
+    "A029"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cabin branch 8 · starboard",
+   "width": 0.9144,
+   "points": [
+    [
+     "A",
+     43.5968,
+     4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1555",
+   "spaces": [
+    "A027",
+    "A029"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cabin branch 12 · starboard",
+   "width": 0.9144,
+   "points": [
+    [
+     "A",
+     52.7408,
+     5.65,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1556",
+   "spaces": [
+    "A029",
+    "A033"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cross passage · starboard",
+   "width": 0.98,
+   "points": [
+    [
+     "A",
+     26.71,
+     3.05,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1557",
+   "spaces": [
+    "A027",
+    "A030"
+   ]
+  },
+  {
+   "kind": "open edge",
+   "name": "A Deck cross passage · starboard",
+   "width": 1.0144,
+   "points": [
+    [
+     "A",
+     48.1738,
+     3.05,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · passage fit",
+   "id": "X1558",
+   "spaces": [
+    "A027",
+    "A032"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A Deck strip · port",
+   "width": 0.651,
+   "points": [
+    [
+     "A",
+     48.1938,
+     -4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1559",
+   "spaces": [
+    "A026",
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A Deck strip · starboard",
+   "width": 0.651,
+   "points": [
+    [
+     "A",
+     48.1938,
+     4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1560",
+   "spaces": [
+    "A027",
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-1",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     23.13,
+     3.05,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1561",
+   "spaces": [
+    "A027",
+    "A030"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-10",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     29.4236,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1562",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-11",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     29.4236,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1563",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-12",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     29.4236,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1564",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-14",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     35.8244,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1565",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-15",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     35.8244,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1566",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-16",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     35.8244,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1567",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-17",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     35.8244,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1568",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-18",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     36.7388,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1569",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-19",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     36.7388,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1570",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-2",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     23.13,
+     -3.05,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1571",
+   "spaces": [
+    "A026",
+    "A030"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-20",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     36.7388,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1572",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-21",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     36.7388,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1573",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-22",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     43.1396,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1574",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-23",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     43.1396,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1575",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-24",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     43.1396,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1576",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-25",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     43.1396,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1577",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-26",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     44.054,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1578",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-27",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     44.054,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1579",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-28",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     44.054,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1580",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-29",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     44.054,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1581",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-3",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     24.13,
+     4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1582",
+   "spaces": [
+    "A027",
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-30",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     52.2836,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1583",
+   "spaces": [
+    "A028",
+    "A033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-31",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     52.2836,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1584",
+   "spaces": [
+    "A029",
+    "A033"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-32",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     52.2836,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1585",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-33",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     52.2836,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1586",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-34",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     53.198,
+     -6.32,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1587",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-35",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     53.198,
+     6.32,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1588",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-4",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     24.13,
+     -4.45,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1589",
+   "spaces": [
+    "A026",
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-5",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     28.5092,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1590",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-6",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     28.5092,
+     -5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1591",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-7",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     28.5092,
+     7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1592",
+   "spaces": [
+    "A029"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-8",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     28.5092,
+     -7.69,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1593",
+   "spaces": [
+    "A028"
+   ]
+  },
+  {
+   "kind": "door",
+   "name": "A-9",
+   "width": 0.776,
+   "points": [
+    [
+     "A",
+     29.4236,
+     5.12,
+     "A"
+    ]
+   ],
+   "grade": "model · 14b · threshold and swing inferred",
+   "id": "X1594",
+   "spaces": [
+    "A029"
    ]
   }
  ]

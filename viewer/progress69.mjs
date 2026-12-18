@@ -261,7 +261,7 @@ export function progress(rows,atlas,csv,add){
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      (components.length||lining150)?'Partial':'Open','Open']
-   const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':'B plan · inventory65'
+   const prior=c?c[10]:a?a[11]:id.startsWith('R36-')?'rooms36 · inventory65':d==='A'?'14b · White Star Line · inventory65':'B plan · inventory65'
    if(id==='G014'||[180,181,316].includes(lowerNumber))components.push('S174 · transverse sorting cases and registered letters · gate position inferred')
    if([180,181].includes(lowerNumber))components.push('S162 · sea post case and bag stand · registered letters division uncertain')
    if([232,245].includes(lowerNumber))components.push('S162 · first-class baggage · fitted racks inferred')
@@ -341,16 +341,31 @@ export function progress(rows,atlas,csv,add){
    if(['D044','D045','D046','D048'].includes(id))studies.push('S283')
    if(['B006','B007','B008','B009','B010','B011','B012','B013'].includes(id))studies.push('S284','S285')
    if(['A026','A027','A028','A029','A030','A031','A032'].includes(id))studies.push('S286')
+   if(/^A-(?:[1-9]|[12]\d|3[0-5])$|^A0(?:2[6-9]|3[0-3])$/.test(id))studies.push('S289')
    if(['F042','F043','F045','F046'].includes(id))studies.push('S287')
    if(['D081','D043'].includes(id))studies.push('S288')
+   if(['F020','F021','F029'].includes(id))studies.push('S290')
+   if(['D007','D008','D009','D010','D011'].includes(id))studies.push('S291')
+   if(['A033','B011','C017','D013','E054','E055'].includes(id))studies.push('S292')
+   if(/^A-\d+$/.test(id))studies.push('S293')
+   if(['E054','E055','F032'].includes(id))studies.push('S294')
+   if(['A008','A036','A037'].includes(id))studies.push('S295')
    const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
-   const scope=studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
-   const gap=[a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
+   const scope=studies.includes('S289')&&id!=='A033'?'Forward A Deck · provisional layout and working passages':studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
+   const gap=[
+     studies.includes('S290')?'Replace the two disputed bulkhead routes only after testing both service stairs':'',
+     studies.includes('S291')?'Check the D floor against the E ceiling before opening the cabin passage':'',
+     id==='D013'?'Compare the longer D stair foot with the reception headroom and piano':'',
+     ['E054','E055'].includes(id)?'Check the straight ascent and port descent beside E-26 and E-27':'',
+     a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
-   const next=review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
+   const next=studies.includes('S289')&&type==='Room'?'Check furniture symbols on the White Star plan against the room dimensions':
+     ['A030','A032'].includes(id)?'Resolve bath partitions, service entries and fixtures':
+     ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
+     review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
-   const citations=c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   const citations=studies.some(i=>['S289','S291','S292'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    for(const [i,k] of keys.entries()){
      const ref=key+'/'+k,r=reviews.get(ref)
      if(!r)continue

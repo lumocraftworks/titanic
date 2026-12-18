@@ -57,6 +57,8 @@ for(const pts of trips)for(const rev of [false,true])for(const speed of [1,3,6])
  for(let i=0;path.length&&i<2000;i++)assert(!stepRoute(pos,path,i%2?.016:.08,speed).blocked,[pts,speed,rev,pos.x,pos.y])
  assert(!path.length)
 }
+// Release the shared collision hook before loading meshes asynchronously.
+useDoorCollision(null)
 console.log('Two retained ward links, neighbouring divider trial and 36 directed service walks')
 const meshes=[]
 for(const zone of ['shell','amidships','after','fine-amidships','fine-after']){
@@ -105,6 +107,7 @@ assert(held===4&&ports===81)
 console.log(2*points.length*(held+ports),'two-way sightlines across',ports,'clear apertures and',held,'steel-backed holds')
 // Aim through the middle of the actual sleeve, including the upper tier.
 let views=0
+useDoorCollision(sys.blocks)
 for(const id of [1349,1354,1355,1356,1397,1510,1512,1526,1528,1613]){
  const [,,S,X,Z,,,D]=rows[id-1],s=+S,x=+X,z=+Z,hand=Math.sign(x)
  const inside=id===1613?12.865:s===123.1?13.290:13.255

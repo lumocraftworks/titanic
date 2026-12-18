@@ -3,6 +3,8 @@
 const inquiry=['British inquiry · Accommodation','https://titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']
 const compartments=['British inquiry · Compartments','https://titanicinquiry.org/BOTInq/BOTReport/botRepWC.php']
 const exhibit=['Court exhibit 14b · B Deck strip','https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg']
+const exhibitA=['Court exhibit 14b · A Deck strip',exhibit[1]]
+const love=['White Star Line · first class · Love Collection','https://shiphistory.org/first-class-deck-plan-steamship-titanic/']
 const boat=['Boat Deck plan · first-class entrance','https://www.encyclopedia-titanica.org/titanic-deckplans/boat-deck.html']
 const paper=['The Shipbuilder · passenger accommodation','https://www.encyclopedia-titanica.org/passenger-accommodation.html']
 const plans=d=>['Comparative '+d+' Deck plan','https://titanicverein.ch/wp-content/uploads/2012/12/plan'+d.toLowerCase()+'deck.pdf']
@@ -16,7 +18,18 @@ export function evidence(place,d){
    if(source)links.set(source[1],source[0])
  }
  const division=title.startsWith('B Deck · Narrow compartment · ')
- if(division){
+ const stripA=title.startsWith('A Deck · Narrow compartment · ')
+ if(stripA){
+   add('Use','The narrow space between the cabin rows has no established function.',exhibitA)
+   add('Layout','Both plans show this division. The opening and clearances follow a provisional fit.',love)
+ }else if(/^A Deck · A-\d+ · provisional layout$/.test(title)){
+   add('Use','The White Star plan places a first-class bedroom here.',love)
+   add('Layout','The room number follows the forward cabin rows. Wall positions and hinge locations are approximate.',exhibitA)
+   add('Furnishings','This is an empty room. The period illustrations are a comparison for a later furnishing study.',paper)
+ }else if(title==='A Deck · forward cabin passage'){
+   add('Layout','Two longitudinal alleys and short branches connect the bedrooms to the lift lobby.',love)
+   add('Access','The baize doors follow the plan. The front wall has no confirmed exit to the lookout.',exhibitA)
+ }else if(division){
    add('Use','Unknown. The B Deck strip shows a narrow division on each side without a legible use.',exhibit)
    add('Layout','The model fits a 1.05 m strip between the bedroom banks. The outer wall stays closed.')
  }else if(/second-class room/i.test(title)&&title.startsWith('F Deck')){
@@ -41,7 +54,12 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===202){
+   if(d.study===289){
+     add('Opening',d.label.includes('strip')?'The plan suggests a door at the inner end. The use of the space remains unknown.':
+       d.label.includes('baize')?'The plan labels baize doors on both sides of the after bath group.':
+       'The plan guides the entrance position. The exact jambs remain uncertain.',exhibitA)
+     add('Joinery','The width, swing, panel design and hardware are estimated.')
+   }else if(d.study===202){
      add('Opening','The plan shows an opening at the inboard end. The recess, 700 mm leaf and inward swing are estimates.',exhibit)
    }else if(d.gate55){
      const id=Number(d.gate55.slice(1))
@@ -90,7 +108,7 @@ export function evidence(place,d){
    if(d.roundLight)add('Glazing','One round pane passes through the panel. Its diameter and placement are estimated.')
  }
  if(!items.length)return null
- return {title,items,links:[...links],summary:d?'Door evidence':division?'Division shown · use unknown':items[0][1]===unreviewed?'Use unverified · layout estimated':
+ return {title,items,links:[...links],summary:d?'Door evidence':division||stripA?'Division shown · use unknown':items[0][1]===unreviewed?'Use unverified · layout estimated':
    items[0][1].startsWith('Proposed')?'Use and layout proposed':items[0][0]==='Access'?'Access estimated':
    title==='F Deck · Second-class room'?'Room group documented · layout estimated':'Use documented · layout estimated'}
 }
