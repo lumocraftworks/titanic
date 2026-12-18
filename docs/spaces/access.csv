@@ -207,8 +207,8 @@ X100,flight,Lounge starboard,model,0.84,Boat044 Roof005,1,Boat,87.2,6.65,T
 X100,flight,Lounge starboard,model,0.84,Boat044 Roof005,2,Roof,88.1,6.65,R
 X101,flight,Baths,White Star plan · two-stage stair and landing fit inferred,1.34,F032 F033 E055,1,F,56.9,1.55,Bath
 X101,flight,Baths,White Star plan · two-stage stair and landing fit inferred,1.34,F032 F033 E055,2,E,60.3,-2.03,e
-X102,flight,Racquets D,model · landings inferred,1.16,E088 D066,1,E,16.65,3.98,CourtE
-X102,flight,Racquets D,model · landings inferred,1.16,E088 D066,2,D,19.92,3.98,d
+X102,flight,Racquets D,Love 006 · stair in notch · lower end inferred,1.04,E088 D066,1,E,22.1,4.8,CourtE
+X102,flight,Racquets D,Love 006 · stair in notch · lower end inferred,1.04,E088 D066,2,D,25.88,4.8,d
 X103,flight,Racquets E,model · landings inferred,1.16,F078 E088,1,F,16.65,3.98,Gallery
 X103,flight,Racquets E,model · landings inferred,1.16,F078 E088,2,E,19.92,3.98,CourtE
 X104,flight,Racquets F,model · landings inferred,1.06,G012 F018,1,G,21.45,-1.92,Racquet
@@ -442,8 +442,8 @@ X219,proposed,Stokehold access E,inferred,,G020 Orlop011,1,G,43.6356,-4,
 X219,proposed,Stokehold access E,inferred,,G020 Orlop011,2,Orlop,43.6356,-4,
 X220,proposed,Stokehold access E,inferred,,Orlop011 Hold008,1,Orlop,43.6356,-4,
 X220,proposed,Stokehold access E,inferred,,Orlop011 Hold008,2,Hold,43.6356,-4,
-X221,proposed,Stokehold access F,inferred,,E056 F030 F031,1,E,61.0092,-4,
-X221,proposed,Stokehold access F,inferred,,E056 F030 F031,2,F,61.0092,-4,
+X221,review,Stokehold access F,review · upper projection falls inside Grand reserve · no passage established,,E055 F030 F031,1,E,61.0092,-4,
+X221,review,Stokehold access F,review · upper projection falls inside Grand reserve · no passage established,,E055 F030 F031,2,F,61.0092,-4,
 X222,proposed,Stokehold access F,inferred,,F030 F031 G027,1,F,61.0092,-4,
 X222,proposed,Stokehold access F,inferred,,F030 F031 G027,2,G,61.0092,-4,
 X223,proposed,Stokehold access F,inferred,,G027 Orlop013,1,G,61.0092,-4,
@@ -1023,7 +1023,7 @@ X696,open edge,Public room return,model · extent inferred,,C071 C074,1,C,206.75
 X697,open edge,Bar service,model · fit inferred,1.1,C073 C336,1,C,202.16,-8.36,
 X698,open edge,Port recess,model · extent inferred,,C338 C336,1,C,200,-8.36,
 X699,open edge,Longitudinal alley to entrance · starboard,Love 006 · continuous passage · boundary fitted,1.18,D008 D014,1,D,48.69,6.05,
-X700,open edge,Leisure passage,model · fit inferred,1.46,D066 D008,1,D,20.65,5.42,
+X700,open edge,Racquets stair head · open passage,Love 006 · landing division fitted,0.92,D066 D008,1,D,26.38,5.42,
 X701,open edge,Leisure passage,model · fit inferred,1.15,F017 F078,1,F,20.12,3.048,
 X702,open edge,Leisure passage,model · fit inferred,1.06,F018 F078,1,F,21.45,3.048,
 X703,open edge,Leisure passage,model · fit inferred,1.55,F017 F018,1,F,20.724,2.21,
@@ -1303,7 +1303,7 @@ X976,shell,Ash · port,model · closed,0.85,E029,1,E,86.5,-13.8996,
 X977,shell,Ash · port,model · closed,0.85,E036,1,E,139.5,-13.8989,
 X978,shell,Boarding · port,model · closed,1.36,B014,1,B,58.5,-13.45,
 X979,shell,Boarding · port,model · closed,1.36,B014,1,B,61.2,-13.45,
-X980,shell,Gangway · port,inferred,,C171,1,C,57.1,-13.24,
+X980,review,Former gangway estimate · port,review position only · 14b and White Star print show a branch end here,,C171,1,C,57.1,-13.24,
 X981,shell,Gangway · port,inferred,,E010,1,E,14.32,-11.577,
 X982,shell,Landing · starboard,model · closed,1.31,C053,1,C,166.7,13.3,
 X983,shell,Landing · starboard,model · closed,1.31,C053,1,C,169.4,13.3,
@@ -1337,7 +1337,7 @@ X1010,shell,Boarding · starboard,model · closed,1.36,B015,1,B,58.5,13.45,
 X1011,shell,Boarding · starboard,model · closed,1.36,B015,1,B,61.2,13.45,
 X1012,shell,Service · starboard,model · closed,0.78,B018,1,B,77.7,13.45,
 X1013,shell,Service · starboard,model · closed,0.78,B031,1,B,134.8,13.6,
-X1014,shell,Gangway · starboard,inferred,,C021,1,C,57.1,13.24,
+X1014,review,Former gangway estimate · starboard,review position only · 14b and White Star print show a branch end here,,C021,1,C,57.1,13.24,
 X1015,shell,Gangway · starboard,inferred,,E010,1,E,14.32,11.577,
 X1016,open edge,Wheelhouse roof,inferred,,Roof001 Roof002,1,Roof,27.04,0.0,
 X1017,open edge,Lounge roof approach,inferred,,Roof004 Roof005,1,Roof,88.1,-1.8,
@@ -1387,8 +1387,8 @@ X1060,door,Vegetable preparation,model · comparative service fit inferred,0.94,
 X1061,door,Bakehouse and bakers’ shop,model · comparative service fit inferred,0.94,D079 D031,1,D,140.4,-9.94,d
 X1062,door,Larder,model · comparative service fit inferred,0.94,D029 D035,1,D,126.11,8.4,d
 X1063,door,Dispensary and surgery,model · comparative service fit inferred,0.94,D080 D038,1,D,143,6.52,d
-X1064,door,Third-class after cabins · port,inferred,,D055 D057,1,D,205.28,-4.4,
-X1065,door,Third-class after cabins · starboard,inferred,,D056 D057,1,D,205.28,4.4,
+X1064,door,D Deck · Port after stair return,model · comparative D plan · swing and width inferred,0.86,D055 D057,1,D,208.58,-4.4,V
+X1065,door,D Deck · Starboard after stair return,model · comparative D plan · swing and width inferred,0.86,D056 D057,1,D,208.58,4.4,V
 X1066,door,Afterpeak stores,inferred,,D059 D058,1,D,217,0.0,
 X1067,door,Trimmers’ watch · forward,inferred,,E002 E003,1,E,-16.35,-2.97,
 X1068,door,Third-class permanent rooms,inferred,,E042 E010,1,E,15.7,10.76,
@@ -1409,7 +1409,7 @@ X1082,door,No. 5 forward coal pocket,inferred,,G023 G022,1,G,39.8578,7.97,
 X1083,door,Engineer store,model · comparative G store division · fit inferred,0.825,G038,1,G,125.79,-12.86,i
 X1084,door,Dry stores,model · G plate · opening inferred,0.825,G042 G043,1,G,148.45,-11.71,i
 X1085,door,Baggage hold,inferred,,Orlop004 Orlop005,1,Orlop,14.404,-4,
-X1086,door,Forward baths and inboard accommodation · reserve,inferred,,D065 D009,1,D,18.33,-5.51,
+X1086,review,Former X1086 · inside forward bank,Love 006 · old estimate conflicts with printed cabin bank · no through route,,D065,1,D,18.33,-5.51,d
 X1087,door,Forward service return,inferred,,E087 E053,1,E,21.42,-0.5823,
 X1088,open edge,Crew galley return,model · 14b crew fit inferred,2.725,C004 C335,1,C,-6.46,-8.14,L
 X1089,open edge,Working passage aft ↔ Port stair approach,model · passage approach inferred,,E070 E071,1,E,181.42,-4.86,E
@@ -1558,7 +1558,7 @@ X1231,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,ca
 X1232,review,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,,E021 E066,1,E,148.7654,6.18,
 X1233,open edge,Port stair approach ↔ After landing approach,inferred · circulation study,,E071 E081,1,E,198.96,-4.29,
 X1234,open edge,Port wash passage ↔ Starboard wash passage,inferred · circulation study,,C119 C156,1,C,22.75,0,
-X1235,proposed door,Third-class after stair hall ↔ Third-class after lavatories,inferred · circulation study,,D057 D058,1,D,209.32,0.0,
+X1235,proposed door,After landing centre · unconfirmed,review · solid partition in model · use side doors,,D057 D058,1,D,209.32,0.0,
 X1236,proposed door,Bridge ↔ Wheelhouse,inferred · circulation study,,Boat006 Boat007,1,Boat,24,0.0,
 X1237,open edge,Medical lobby return,model · comparative service fit inferred,0.94,D041 D083,1,D,153.14,3.88,d
 X1238,proposed door,Third-class rooms by court ↔ Court aft landing,inferred · circulation study,,G011 G012,1,G,21.4502,-3.048,
@@ -1810,7 +1810,7 @@ X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D071 C
 X1479,flight,Crew mess stair,model · comparative crew stair inferred,1.1,D071 C005,2,C,-8.24,5.1,L
 X1480,door,Windlass engines,model · machinery access inferred,0.9,C372 C002,1,C,-18.55,0,L
 X1481,door,Forepeak stores,model · machinery access inferred,0.9,C002 C001,1,C,-26.8,1.28,L
-X1482,door,Steering engines,model · machinery access inferred,0.9,C074 C075,1,C,214.52,0.66,C
+X1482,door,Steering engines,model · side disputed · comparative C starboard · exhibit 14b port · swing inferred,0.9,C074 C075,1,C,214.52,1.35,C
 X1483,door,Port watch quarters,model · comparative D plan · fit inferred,0.9,D071 D002,1,D,-11.72,-3.36,U
 X1484,door,Starboard watch quarters,model · comparative D plan · fit inferred,0.9,D071 D003,1,D,-11.72,3.36,U
 X1485,door,Wine steward,model · comparative pantry fit inferred,0.92,D022 D073,1,D,110.56,-10.62,d
@@ -1943,7 +1943,7 @@ X1592,door,A-7,model · 14b · threshold and swing inferred,0.776,A029,1,A,28.50
 X1593,door,A-8,model · 14b · threshold and swing inferred,0.776,A028,1,A,28.5092,-7.69,A
 X1594,door,A-9,model · 14b · threshold and swing inferred,0.776,A029,1,A,29.4236,5.12,A
 X1595,open edge,First-class forward cross passage,model · Love 006 · fit inferred,0.92,D084 D007,1,D,26.38,-5.51,
-X1596,open edge,First-class forward cross passage,model · Love 006 · fit inferred,0.92,D084 D008,1,D,26.38,5.42,
+X1596,open edge,Racquets stair head · open passage,Love 006 · landing division fitted,0.92,D084 D066,1,D,26.38,4.22,
 X1597,open edge,Second-class cross passage between hatches,model · D plate · crossing inferred,0.72,D085 D049,1,D,191.98,-2.9,
 X1598,open edge,Second-class cross passage between hatches,model · D plate · crossing inferred,0.72,D085 D050,1,D,191.98,2.9,
 X1599,threshold,Second-class side passage 1 · port,model · D plate · crossing mark · closure unresolved,0.81,D087 D049,1,D,179.8,-4.25,
@@ -1972,11 +1972,11 @@ X1621,door,D-32,Love 006 · fitted entry and hand,0.8,D105 D127,1,D,44.125,-12.2
 X1622,door,D-34,Love 006 · fitted entry and hand,0.8,D105 D106,1,D,44.975,-7.92,d
 X1623,door,D-36,Love 006 · fitted entry and hand,0.8,D105 D128,1,D,44.975,-12.24,d
 X1624,door,D-22,Love 006 · fitted entry and hand,0.8,D107 D129,1,D,35.935,-7.92,d
-X1625,door,D-24,Love 006 · fitted entry and hand,0.8,D107 D130,1,D,35.935,-11.935,d
+X1625,door,D-24,Love 006 · fitted entry and hand,0.8,D107 D130,1,D,35.935,-12.17,d
 X1626,door,D-26,Love 006 · fitted entry and hand,0.8,D107 D108,1,D,36.765,-7.92,d
 X1627,door,D-28,Love 006 · fitted entry and hand,0.8,D107 D131,1,D,36.765,-10.82,d
 X1628,door,D-14,Love 006 · fitted entry and hand,0.8,D109 D132,1,D,27.685,-7.92,d
-X1629,door,D-16,Love 006 · fitted entry and hand,0.8,D109 D133,1,D,27.685,-11.51,d
+X1629,door,D-16,Love 006 · fitted entry and hand,0.8,D109 D133,1,D,27.685,-11.78,d
 X1630,door,D-18,Love 006 · fitted entry and hand,0.8,D109 D110,1,D,28.515,-7.92,d
 X1631,door,D-20,Love 006 · fitted entry and hand,0.8,D109 D134,1,D,28.515,-10.69,d
 X1632,door,D-31,Love 006 · fitted entry and hand,0.8,D111 D135,1,D,44.125,7.86,d
@@ -1984,11 +1984,11 @@ X1633,door,D-33,Love 006 · fitted entry and hand,0.8,D111 D136,1,D,44.125,12.24
 X1634,door,D-35,Love 006 · fitted entry and hand,0.8,D111 D112,1,D,44.975,7.86,d
 X1635,door,D-37,Love 006 · fitted entry and hand,0.8,D111 D137,1,D,44.975,12.24,d
 X1636,door,D-23,Love 006 · fitted entry and hand,0.8,D113 D138,1,D,35.935,7.86,d
-X1637,door,D-25,Love 006 · fitted entry and hand,0.8,D113 D139,1,D,35.935,11.935,d
+X1637,door,D-25,Love 006 · fitted entry and hand,0.8,D113 D139,1,D,35.935,12.17,d
 X1638,door,D-27,Love 006 · fitted entry and hand,0.8,D113 D114,1,D,36.765,7.86,d
 X1639,door,D-29,Love 006 · fitted entry and hand,0.8,D113 D140,1,D,36.765,10.95,d
 X1640,door,D-15,Love 006 · fitted entry and hand,0.8,D115 D141,1,D,27.685,7.86,d
-X1641,door,D-17,Love 006 · fitted entry and hand,0.8,D115 D142,1,D,27.685,11.51,d
+X1641,door,D-17,Love 006 · fitted entry and hand,0.8,D115 D142,1,D,27.685,11.78,d
 X1642,door,D-19,Love 006 · fitted entry and hand,0.8,D115 D116,1,D,28.515,7.86,d
 X1643,door,D-21,Love 006 · fitted entry and hand,0.8,D115 D143,1,D,28.515,10.69,d
 X1644,review,Unresolved return beside D-43,reserve boundary only · access unknown,,D104 D084,1,D,26.88,4.52,
@@ -2011,6 +2011,27 @@ X1660,review,Tank room entrance unresolved,review position only · no door trace
 X1661,open edge,Return locker · port,14b · Love opening · clear width fitted · closure unknown,0.84,B064 B028,1,B,117.4716,-2.2,
 X1662,open edge,Return locker · middle,14b · Love opening · clear width fitted · closure unknown,0.84,B065 B028,1,B,117.4716,0.12,
 X1663,open edge,Return locker · starboard,14b · Love opening · clear width fitted · closure unknown,0.84,B066 B028,1,B,117.4716,2.27,
-X1664,review,Fourth starboard crossway · racquets fit unresolved,Love 006 · review at shell-light station only · no route,,D010 D008,1,D,19.9,6.68,
+X1664,open edge,Forward crossway · alley junction,Love 006 · continuous crossway · boundary fitted,0.845,D008 D149,1,D,19.9,6.68,d
 X1665,open edge,Arched opening to lift landing · port,"Love 006 · arch printed · span, height and profile fitted",2.4,D012 D013,1,D,50.7,-5.51,d
 X1666,open edge,Arched opening to lift landing · starboard,"Love 006 · arch printed · span, height and profile fitted",2.4,D014 D013,1,D,50.7,5.42,d
+X1667,door,D-41,Love 006 · opening printed · swing and width fitted,0.7,D008 D144,1,D,22.58,5.42,d
+X1668,open edge,D Deck · Port after stair return · aft,comparative D plan · open passage · width inferred,1.3,D055 D058,1,D,209.32,-5.1,V
+X1669,open edge,D Deck · Starboard after stair return · aft,comparative D plan · open passage · width inferred,1.3,D056 D058,1,D,209.32,5.1,V
+X1670,open edge,Forward crossway · alley junction,Love 006 · continuous crossway · boundary fitted,0.845,D147 D007,1,D,19.85,-6.74,d
+X1671,open edge,Forward crossway · alley junction,Love 006 · continuous crossway · boundary fitted,0.845,D007 D148,1,D,19.9025,-5.51,d
+X1672,open edge,Forward crossway · alley junction,Love 006 · continuous crossway · boundary fitted,0.845,D148 D008,1,D,19.9025,5.42,d
+X1673,door,D-40,Love 006 · door printed · swing and width fitted,0.7,D007 D145,1,D,22.805,-5.51,d
+X1674,review,D-10 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D009,1,D,20.365,-7.6821,d
+X1675,review,D-12 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D009,1,D,20.365,-10.6126,d
+X1676,review,D-9 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D010,1,D,20.365,7.5338,d
+X1677,review,D-11 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D010,1,D,20.365,10.7979,d
+X1678,review,D-8 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D065,1,D,19.44,-10.5795,d
+X1679,review,D-6 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D065,1,D,19.44,-7.4007,d
+X1680,review,D-4 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,-4.2881,d
+X1681,review,D-2 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,-1.1589,d
+X1682,review,D-1 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,1.2859,d
+X1683,review,D-3 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,4.4346,d
+X1684,review,D-5 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D065,1,D,19.44,7.3854,d
+X1685,review,D-7 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D065,1,D,19.44,10.7484,d
+X1686,review,D-38 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D146,1,D,20.365,-1.9868,d
+X1687,review,D-39 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D146,1,D,20.365,1.7474,d

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="t d">
+<title id="t">The C Deck steering entrance and the tunnel below</title>
+<desc id="d">Plan with stern to the left. The two drawings agree on the central projection but show the door on opposite sides. P lies forward of the projection and there is no hatch in the model.</desc>
+<rect width="1040" height="620" fill="#fbf8f1"/>
+<g font-family="Arial, sans-serif" fill="#18384a">
+<text x="36" y="45" font-size="26" font-weight="bold">C Deck · Entrance to the steering engines</text>
+<text x="1004" y="45" text-anchor="end" font-size="16">← Aft   /   Port above   /   Forward →</text>
+<rect x="40" y="112" width="304" height="390" fill="#d7e8e9"/>
+<rect x="344" y="112" width="648" height="194" fill="#e5e8de"/>
+<rect x="344" y="306" width="648" height="196" fill="#ece3d2"/>
+<rect x="634" y="112" width="129" height="390" fill="#cf9841" opacity=".15"/>
+<path d="M634 90 V526 M763 90 V526" fill="none" stroke="#915024" stroke-width="2.5" stroke-dasharray="5 6"/>
+<g stroke="#1e4151" stroke-width="5" fill="none">
+<path d="M344 112 V392 M344 479 V502 M434 306 H992"/>
+<rect x="344" y="239" width="90" height="134" fill="#cad4d7"/>
+<path d="M344 394 H427"/>
+</g>
+<g stroke="#9a4c30" fill="none" stroke-width="2.5" stroke-dasharray="7 5">
+<path d="M344 196 H426 A82 82 0 0 0 344 114"/>
+<path d="M427 394 A83 83 0 0 1 344 477"/>
+</g>
+<path d="M192 435 H520 V369 H930" fill="none" stroke="#0b716a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-size="17">
+<text x="54" y="148">Steering machinery</text>
+<text x="54" y="170">C075</text>
+<text x="446" y="154" fill="#9a4c30">14b · port</text>
+<text x="446" y="177" fill="#9a4c30">Closed in model</text>
+<text x="776" y="159">Third-class smoking room</text>
+<text x="776" y="473">Third-class general room</text>
+<text x="451" y="472">X1482 · starboard</text>
+<text x="451" y="494">Working door</text>
+<text x="389" y="302" text-anchor="middle" font-size="15">Use</text>
+<text x="389" y="322" text-anchor="middle" font-size="15">unknown</text>
+<text x="614" y="90" text-anchor="end" fill="#915024">P below · 211.46 m</text>
+<text x="774" y="91" fill="#915024">Cargo end · 210.11 m</text>
+<text x="646" y="210" fill="#915024">Possible</text>
+<text x="646" y="232" fill="#915024">rise below</text>
+<text x="646" y="254" fill="#915024">No hatch</text>
+<path d="M437 281 H631 M437 275 V287 M631 275 V287" stroke="#18384a" stroke-width="2"/>
+<text x="534" y="267" text-anchor="middle">2.08 m fitted</text>
+<text x="45" y="537">Model screen · 214.48 m</text>
+<path d="M271 531 H344 V506" fill="none" stroke="#18384a"/>
+<text x="45" y="588">The projection is closed. Neither drawing connects it to the shaft tunnel.</text>
+<path d="M824 567 V579 H920 V567" stroke="#18384a" stroke-width="3" fill="none"/>
+<text x="934" y="584">1 m</text>
+</g></g></svg>

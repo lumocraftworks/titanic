@@ -34,7 +34,7 @@ def partitions(nav,area,block,floor,cover,side,end,base,top,edge):
             end(s,cursor,x-GAP/2)
             cursor=x+GAP/2
         from forward299 import STBD
-        end(s,cursor,STBD[0])
+        end(s,cursor,BATHS[-1] if s==CROSS[0] else STBD[0])
 
 def leaves(q,batches,deck):
     from fittings import Parts

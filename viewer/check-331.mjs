@@ -28,7 +28,7 @@ for(const [i,[name,key,a,b,l,r,s,x,width,outer,hinge]] of rooms.entries()){
  const forward=s>b
  assert(Math.abs(+mark[7]- +branch[forward?4:3])<=6)
  const error=Math.abs((+mark[8]-2015)/(k<0?60.4:60.66)-x)
- assert(error<({'D-17':.558,'D-24':.467,'D-25':.414}[name]??.38),[name,error])
+ assert(error<.38,[name,error])
  residual=Math.max(residual,error)
  const room=atlas.spaces.find(o=>o.name===name&&o.deck==='D')
  const gate=atlas.links.find(o=>o.name===name&&o.spaces.includes(room.id))

@@ -6,8 +6,8 @@ export function routes33(q){
  const bay=(end-start)/13,stall=(front-end)/2
  const bath=points=>points.map(([x,s])=>[x,s,'Bath'])
  return [
- [[5.8,57.1,'d'],[4.65,57.1,'d'],[4.65,50.7,'d'],[5.8,50.7,'d'],[5.8,20.68,'d'],[3.98,20.68,'d'],
-  [3.98,16,'CourtE'],[5.26,16,'CourtE'],[5.26,20.68,'CourtE'],[3.98,20.68,'CourtE'],
+ [[5.8,57.1,'d'],[4.65,57.1,'d'],[4.65,50.7,'d'],[5.8,50.7,'d'],[5.8,26.38,'d'],[4.8,26.38,'d'],
+  [4.8,20.68,'CourtE'],[3.98,20.68,'CourtE'],
   [3.98,16,'Gallery'],[4.94,16,'Gallery'],[4.94,20.32,'Gallery'],[-2.32,20.32,'Gallery'],[2.21,20.32,'Gallery'],[2.21,21.45,'Gallery'],
   [-2.48,21.45,'Racquet'],[-2.48,18,'Racquet'],[2.5,18,'Racquet'],[2.5,12.23,'Racquet'],[-2.5,12.23,'Racquet']],
  [[0,cross,'e'],[descent,cross,'e'],[descent,axis,'8'],...bath([[2.35,axis],[inner,axis],[inner,line],[poolDoor,line],[poolDoor,51.08],[7.48,51.08],[7.48,39.91],[12.705,39.91],[12.705,51.00],[7.48,51.00],[7.48,51.08]])],

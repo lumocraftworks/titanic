@@ -17,7 +17,7 @@ const files=[...assets.filter(name=>!decks[name]),...pieces]
 const measurements=new Map()
 const targetDir='dist/pages/explore/'
 if(staticSite)fs.mkdirSync(targetDir,{recursive:true})
-const brotli=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}})
+const brotli=(data,quality=7)=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:quality}})
 for(const name of files){
  let data=fs.readFileSync('dist/form/'+name+'.glb')
  const packed=staticSite&&(name==='shell'||pieces.includes(name))
@@ -39,7 +39,8 @@ for(const name of files){
  fs.writeFileSync(targetDir+file,wire)
  if(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name)){
    if(packed)fs.writeFileSync('dist/form/'+file,data)
-   const compressed=brotli(wire)
+   // Spend extra build time once for the file fetched by every visitor.
+   const compressed=brotli(wire,name==='shell'?11:7)
    fs.writeFileSync(targetDir+file+'.br',compressed)
    fs.writeFileSync('dist/form/'+file+'.br',wire===data?compressed:brotli(data))
    console.log(name,compressed.length,'bytes (Brotli)')

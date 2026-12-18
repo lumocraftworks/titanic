@@ -18,7 +18,19 @@ for(const part of groups){
  const wire=await packShell(data)
  const report=await validator.validateBytes(wire)
  assert.equal(report.issues.numErrors+report.issues.numWarnings,0,JSON.stringify(report.issues))
- const values=measureAsset(part,data,report.info.totalTriangleCount,wire)
+ // Shared door meshes save bytes. Charge every rendered instance
+ // against the same triangle limit as individually exported panels.
+ const glb=Buffer.from(wire)
+ const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString('utf8'))
+ let triangles=0
+ for(const {mesh} of meta.nodes){
+   if(mesh==null)continue
+   for(const primitive of meta.meshes[mesh].primitives){
+     assert.equal(primitive.mode??4,4)
+     triangles+=meta.accessors[primitive.indices??primitive.attributes.POSITION].count/3
+   }
+ }
+ const values=measureAsset(part,data,Math.max(triangles,report.info.totalTriangleCount),wire)
  console.log(part,values.map(v=>+v.toFixed(3)),wire.length,'wire bytes')
  usage.set(part,values)
  parts[part]=[-10,10]

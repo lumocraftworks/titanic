@@ -1,3 +1,4 @@
+import {comparison350} from './compare350.js'
 import {locationMenu,locationLink,readLocation,walkLink,readWalk} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
 import {evidence,showEvidence} from './evidence.js'
@@ -596,6 +597,14 @@ async function init(){
    // Keep the inspection pose in the URL fragment, local to the atlas tab.
    const pose=new URLSearchParams({deck,level,x:x.toFixed(3),s:(-y).toFixed(3),yaw:yaw.toFixed(4)})
    const onFloor=!overview&&!climb&&typeof level==='string'
+   const trialLink=$('trialLink')
+   const cabin=onFloor&&level==='C'?zone(x,y,level).split(' · ')[1]:null
+   const trial=document.documentElement.hasAttribute('data-static')&&comparison350(cabin)
+   trialLink.hidden=!trial
+   if(trial){
+     trialLink.href=trial
+     trialLink.textContent='Compare '+cabin+' in the C Deck trial ↗'
+   }else trialLink.removeAttribute('href')
    $('planLink').href='Plan.html'+(onFloor?'#?'+pose:'')
    $('planLink').textContent=onFloor?'My position & walking routes ↗':'Explore deck plans & walking routes ↗'
  })

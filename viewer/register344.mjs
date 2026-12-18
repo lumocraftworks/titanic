@@ -35,15 +35,54 @@ for(const [id,[s,x,axis,width]] of Object.entries(trial.links)){
 // drawing. A lift centre or a shell face is not a walk destination.
 const others=atlas.links.filter(l=>{
  const [deck,s]=l.points[0]
- return deck==='C'&&s>=15.24&&s<=79.3&&!trial.links[l.id]
+ return deck==='C'&&s>=15.24&&s<88.45&&!trial.links[l.id]
 }).map(({id,name,kind,points:[[deck,s,x]]})=>({
  id,name,kind,s,x,at:room(x,s)??null,clear:clear(x,s)
 }))
 const selected=n=>Object.hasOwn(trial.cells,n)
+const replacements=new Map(trial.starts.map(([n,...v])=>[n,v]))
 const starts=nav.cabinStarts.filter(([name])=>selected(name)).map(([name,x,s])=>({
- name,x,s,at:room(x,s)??null,clear:clear(x,s)
+ name,x,s,at:room(x,s)??null,clear:clear(x,s),replacement:replacements.get(name)
 }))
 const misplaced=nav.fit28.filter(([name])=>selected(name)).filter(([name,k,x,s])=>room(x,s)!==name)
+// On the comparison, crossing locations move together with both
+// adjoining spaces. Retain the currently valid live X1140 until cutover.
+for(const id of ['X338','X339','X1140','X1234','X595','X642']){
+ const {s,x,leaf,was}=moved.find(q=>q.id===id)
+ assert(!leaf&&clear(x,s),id+' must be an open crossing')
+ if(['X1140','X1234'].includes(id))assert(!clear(was[1],was[0]),id+' old edge requires review')
+}
+// The bath and station doors change neighbours as well as position.
+// Keep them separate from the two open ends of the cross passage.
+for(const [id,first,second] of [
+ ['X620','First-class cross passage','Port bath by C-114'],
+ ['X635','First-class cross passage','Starboard bath by C-107'],
+ ['X621','Port bath approach','Port bath service'],
+ ['X594','Stewardess station','First-class cross passage'],
+ ['X622','Starboard ladies lavatory','First-class cross passage']
+]){
+ const match=moved.find(q=>q.id===id)
+ assert(match.leaf)
+ assert.deepEqual(match.next,[first,second],id)
+}
+assert.deepEqual(others.map(q=>q.id).sort(),['X055','X056','X057','X1014','X132','X136','X140','X980'])
+// Standing points for checking the stair and lift bank. These are
+// beside the structures, not replacement coordinates for the flights.
+for(const q of others.filter(q=>['flight','lift'].includes(q.kind))){
+ const x=q.kind==='lift'||q.id==='X055'?q.x:Math.sign(q.x)*4
+ const s=q.kind==='lift'?52.69:q.s
+ assert(clear(x,s)&&room(x,s)==='Forward Grand and lifts',q.id)
+ q.inspection=[x,s]
+}
+for(const id of ['X980','X1014']){
+ const {s,x}=others.find(q=>q.id===id)
+ const end=trial.fronts.find(([,a,b,u])=>s>a&&s<b&&u*x>0)
+ assert(end&&Math.abs(x)>=Math.abs(end[3]),id+' expected near a closed branch end')
+}
+for(const {name,replacement} of starts){
+ const [x,s]=replacement
+ assert(clear(x,s)&&room(x,s)===name,'Invalid replacement start '+name)
+}
 const result={moved,added,others,starts,misplaced}
 writeFileSync(root+'register344.json',JSON.stringify(result,null,2)+'\n')
 console.log(moved.length,'mapped links,',added.length,'trial openings,',others.length,'additional links in the C register interval')

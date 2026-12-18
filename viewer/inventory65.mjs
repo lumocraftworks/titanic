@@ -109,6 +109,15 @@ export async function inventory(atlas){
    const miss=([X,S,u,v,force=false])=>(force||Math.hypot(X-dx,S-ds)>.6)&&
      hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38,deck==='A'?'A':bank&&Math.abs(X)>13&&u!==0)==null
    const probes=[[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]]
+   if(k==='V'&&['R36-317','R36-318'].includes(id)){
+     // The inboard midpoint is the open return to D058. Expect clear air
+     // there and test the wall on each side of the door in the landing.
+     const inside=x>0?0:1
+     if(!miss(probes[inside]))flags.push('Wall review')
+     probes[inside][1]=ds-.54
+     probes[inside][4]=true
+     probes.push([dx,ds+.54,-Math.sign(x),0,true])
+   }
    if(bank){
      // The entrance station applies only inboard of the recess end.
      // Probe the outer divider, both entrance flanks and the return.

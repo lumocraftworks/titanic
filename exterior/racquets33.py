@@ -8,7 +8,8 @@ def build(q,nav,area,solid,box,face):
     z=q.levels
     a,b,r,edge,c=q.racquets
     end=22.1764
-    nav['stairs'].extend([['Racquets D',E,D,3.98,16.65,19.92,1.16],
+    import notch346 as upper
+    nav['stairs'].extend([['Racquets D',E,D,upper.AXIS,upper.FOOT,upper.TOP,upper.WIDTH],
                           ['Racquets E',F,E,3.98,16.65,19.92,1.16],
                           ['Racquets F',G,F,c,-1.92,1.38,1.06,'x']])
     def slab(d,u,v,l,h,walk=True):
@@ -32,7 +33,8 @@ def build(q,nav,area,solid,box,face):
     slab(F,b,end,1.38,r)
     slab(G,a,end,-r,r)
     slab(E,a,end,-r,r,False)
-    slab(E,21.42,end,r,5.29,False)
+    slab(E,21.42,end,r,5.95,False)
+    area(E,21.42,upper.FOOT,3.32,5.95)
     slab(E,15.4,21.42,r,3.32,False)
     height=z[E]-z[G]-.11
     low=z[F]-z[G]-.11
@@ -99,8 +101,13 @@ def fit(q,batches,deck):
         for wall,k in [(left,1),(right,-1)]:
             x=wall+k*.052
             inner=k*wall>0
-            start=21.46 if inner and wall>0 else forward299.FORE+.04
+            from cross353 import AFT,ROOM as port
+            start=AFT+.04
             spans=[(start,a-.04)]+[(u+.06,v-.06) for u,v in rooms326.solid_runs(-1 if wall<0 else 1,b,48)] if inner else [(s+.06,t-.06) for s,t in branches320.spans(start,47.94)]
+            if inner:
+                from notch346 import ROOM
+                door=(ROOM if wall>0 else port)[-1]
+                spans[:1]=[(start,door-.48),(door+.48,a-.04)]
             for u,v in spans:
                 n=ceil((v-u)/1.65)
                 for i in range(n):

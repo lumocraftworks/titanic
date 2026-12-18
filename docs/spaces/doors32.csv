@@ -750,7 +750,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 749,ThirdRear,General room,3.510,206.750,-3.917,X695,C070 C074,Complete,Clear centre line and fitted adjoining space
 750,EndLeaf,Windlass engines,0.000,-18.550,-1.984,X1480,C372 C002,Partial,"Machinery threshold clear, fit inferred"
 751,EndLeaf,Forepeak stores,1.280,-26.800,-1.647,X1481,C002 C001,Partial,"Machinery threshold clear, fit inferred"
-752,EndLeaf,Steering engines,0.660,214.520,-3.782,X1482,C074 C075,Partial,"Machinery threshold clear, fit inferred"
+752,EndLeaf,Steering engines,1.350,214.520,-3.783,X1482,C074 C075,Partial,"Comparative C starboard, exhibit 14b port. Door side disputed, clear of fitted enclosure."
 753,WatchLeaf,Port watch quarters,-3.360,-11.720,-5.011,X1483,D071 D002,Partial,"Watch threshold clear, fit inferred"
 754,WatchLeaf,Port crew washroom,-6.630,-11.720,-5.024,X1054,D002 D004,Partial,"Watch threshold clear, fit inferred"
 755,WatchLeaf,Starboard watch quarters,3.360,-11.720,-5.011,X1484,D071 D003,Partial,"Watch threshold clear, fit inferred"
@@ -1231,222 +1231,226 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1231,MidLeaf,Company office,3.060,141.100,-1.875,X1443,B037,Partial,"Fitted room with clear threshold, layout inferred"
 1232,MidLeaf,Smoking-room lavatory,4.500,175.693,-1.589,X1444,B044 B046,Partial,"Fitted room with clear threshold, layout inferred"
 1233,MidLeaf,Second-class vestibule · starboard,7.430,163.880,-1.718,X1445,B043,Partial,"Fitted room with clear threshold, layout inferred"
-1234,LowerLeaf,E Deck · Service pantry,6.180,118.720,-10.631,X1160,E017 E060,Partial,"Walked in both directions, partition and fittings inferred"
-1235,LowerLeaf,E Deck · Engine inspection landing,-7.245,139.550,-10.441,X1106,E013 E063,Partial,"Walked in both directions, partition and fittings inferred"
-1236,LowerLeaf,E Deck · Cooks’ quarters,-7.245,142.580,-10.394,X1151,E013 E064,Partial,"Walked in both directions, partition and fittings inferred"
-1237,LowerLeaf,E Deck · Crew wash and sanitary room,-7.245,145.450,-10.348,X1501,E013 E064,Partial,"Walked in both directions, partition and fittings inferred"
-1238,LowerLeaf,E Deck · Third-class cabin forward of turbine store,7.640,143.160,-10.387,X1152,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
-1239,LowerLeaf,E Deck · Third-class cabin beside turbine store,7.640,145.800,-10.344,X1502,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
-1240,LowerLeaf,E Deck · Service store beside turbine casing,-4.485,147.980,-10.294,X1213,E014 E065,Partial,"Walked in both directions, partition and fittings inferred"
-1241,PlantGate,Bulkhead N,2.095,177.624,-21.350,X173,Hold019 Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
-1242,PlantGate,Bulkhead O,2.299,194.084,-21.350,X178,Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
-1243,BunkerLeaf,Bunker 5 port,2.004,40.007,-21.350,X1503,Hold007,Partial,"Hinged bunker access, inspection recess and location inferred"
-1244,BunkerLeaf,Bunker 5 starboard,3.584,40.007,-21.350,X1504,Hold007,Partial,"Hinged bunker access, inspection recess and location inferred"
-1245,BunkerLeaf,Bunker 4 port,2.004,57.381,-21.350,X1505,Hold009,Partial,"Hinged bunker access, inspection recess and location inferred"
-1246,BunkerLeaf,Bunker 4 starboard,3.584,57.381,-21.350,X1506,Hold009,Partial,"Hinged bunker access, inspection recess and location inferred"
-1247,BunkerLeaf,Bunker 3 port,2.004,74.754,-21.350,X1507,Hold011,Partial,"Hinged bunker access, inspection recess and location inferred"
-1248,BunkerLeaf,Bunker 3 starboard,3.584,74.754,-21.350,X1508,Hold011,Partial,"Hinged bunker access, inspection recess and location inferred"
-1249,BunkerLeaf,Bunker 2 port,2.004,92.128,-21.350,X1509,Hold013,Partial,"Hinged bunker access, inspection recess and location inferred"
-1250,BunkerLeaf,Bunker 2 starboard,3.584,92.128,-21.350,X1510,Hold013,Partial,"Hinged bunker access, inspection recess and location inferred"
-1251,BunkerLeaf,Bunker 1 port,2.004,110.416,-21.350,X1511,Hold015,Partial,"Hinged bunker access, inspection recess and location inferred"
-1252,BunkerLeaf,Bunker 1 starboard,3.584,110.416,-21.350,X1512,Hold015,Partial,"Hinged bunker access, inspection recess and location inferred"
-1253,BunkerLeaf,Bunker 6 port,-0.760,23.548,-21.350,X1513,Hold005,Partial,"Hinged bunker access, inspection recess and location inferred"
-1254,BunkerLeaf,Bunker 6 starboard,0.760,23.548,-21.350,X1514,Hold005,Partial,"Hinged bunker access, inspection recess and location inferred"
-1255,LowerLeaf,E Deck · Forward service return,-4.485,18.100,-8.841,X1528,E011 E087,Partial,"Walked in both directions, partition and fittings inferred"
-1256,LowerLeaf,E Deck · Linen by first casing,-4.485,32.000,-9.395,X1529,E011 E053,Partial,"Walked in both directions, partition and fittings inferred"
-1257,LowerLeaf,E Deck · Second casing service,-4.485,70.600,-10.345,X1530,E011 E056,Partial,"Walked in both directions, partition and fittings inferred"
-1258,LowerLeaf,E Deck · Third casing service,-4.485,104.600,-10.611,X1531,E011 E058,Partial,"Walked in both directions, partition and fittings inferred"
-1259,LowerLeaf,E Deck · Forward engine access,-4.485,123.800,-10.601,X1532,E012 E061,Partial,"Walked in both directions, partition and fittings inferred"
-1260,LowerLeaf,E Deck · After linen room,-4.860,170.000,-10.041,X1533,E070 E071,Partial,"Walked in both directions, partition and fittings inferred"
-1261,LowerLeaf,E Deck · Port stern accommodation,-6.700,201.560,-9.656,X1534,E079 E080,Partial,"Walked in both directions, partition and fittings inferred"
-1262,GrandSide,Forward Grand · promenade,-8.600,60.920,1.200,X784,A033 A004,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1263,GrandSide,After Grand · promenade,-9.050,132.000,0.813,X786,A058 A018,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1264,GrandLobby,Forward Grand · boarding lobby,-8.060,56.279,-1.462,X1177,B011 B014,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1265,GrandLobby,Forward Grand · boarding lobby,-8.060,57.061,-1.462,X1177,B011 B014,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1266,GrandSide,Forward Grand · promenade,8.600,60.920,1.200,X785,A033 A005,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1267,GrandSide,After Grand · promenade,9.050,132.000,0.813,X787,A058 A019,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1268,GrandLobby,Forward Grand · boarding lobby,8.060,56.279,-1.462,X1178,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1269,GrandLobby,Forward Grand · boarding lobby,8.060,57.061,-1.462,X1178,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1270,GrandService,Forward Grand · working passage,-4.485,61.900,-10.228,X858,E055 E011,Partial,"Comparative E plan, swing and fit inferred"
-1271,Gallery55,Private promenade,-11.801,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
-1272,Gallery55,Private promenade,-11.139,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
-1273,Gallery55,Private promenade,11.139,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated
-1274,Gallery55,Private promenade,11.801,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated
-1275,Glazed55,Smoking room port,-4.240,136.200,0.847,X367,A061 A062,Partial,Study 55 · hinged opening · fit estimated
-1276,Glazed55,Smoking room starboard,4.240,136.200,0.847,X368,A061 A063,Partial,Study 55 · hinged opening · fit estimated
-1277,Glazed55,Smoking room forward port,-4.500,164.600,-1.699,X376,B043 B044,Partial,Study 55 · hinged opening · fit estimated
-1278,Glazed55,Smoking room forward starboard,4.500,164.600,-1.699,X377,B043 B044,Partial,Study 55 · hinged opening · fit estimated
-1279,Glazed55,Library forward port,-3.650,165.900,-4.430,X378,C057 C058,Partial,Study 55 · hinged opening · fit estimated
-1280,Glazed55,Library forward starboard,3.650,165.900,-4.430,X379,C057 C058,Partial,Study 55 · hinged opening · fit estimated
-1281,Glazed55,Restaurant,5.244,143.000,-1.868,X357,B038 B039,Partial,Study 55 · hinged opening · fit estimated
-1282,Glazed55,Restaurant,6.156,143.000,-1.872,X357,B038 B039,Partial,Study 55 · hinged opening · fit estimated
-1283,Glazed55,Café entrance,10.608,143.000,-1.901,X358,B038 B040,Partial,Study 55 · hinged opening · fit estimated
-1284,Glazed55,Café entrance,11.392,143.000,-1.907,X358,B038 B040,Partial,Study 55 · hinged opening · fit estimated
-1285,Screen55,Café crossover,8.958,148.604,-1.845,X359,B039 B040,Partial,Study 55 · sliding screen · fit estimated
-1286,Screen55,Café crossover,8.958,149.396,-1.839,X359,B039 B040,Partial,Study 55 · sliding screen · fit estimated
-1287,Panel55,Bar to smoking room,-3.150,155.650,0.979,X370,A066 A068,Partial,Study 55 · hinged opening · fit estimated
-1288,Panel55,Bar to port verandah,-3.150,157.080,0.990,X371,A068 A070,Partial,Study 55 · hinged opening · fit estimated
-1289,Panel55,Pantry to bar,0.780,157.080,0.994,X372,A068 A069,Partial,Study 55 · hinged opening · fit estimated
-1290,Panel55,Kitchen to pantry,-4.000,140.700,-1.881,X373,B033 B037,Partial,Study 55 · hinged opening · fit estimated
-1291,Panel55,Kitchen return,-7.450,143.000,-1.879,X374,B033 B039,Partial,Study 55 · hinged opening · fit estimated
-1292,Panel55,Waiters’ pantry,-1.850,143.000,-1.858,X375,B037 B039,Partial,Study 55 · hinged opening · fit estimated
-1293,Panel55,Class division,-7.680,157.850,-4.509,X344,C045 C054,Partial,Study 55 · hinged opening · fit estimated
-1294,Panel55,Class division,7.680,157.850,-4.509,X345,C046 C055,Partial,Study 55 · hinged opening · fit estimated
-1295,Panel55,Purser,9.380,53.390,-4.154,X348,C019 C334,Partial,Study 55 · hinged opening · fit estimated
-1296,Panel55,Enquiry,9.380,57.100,-4.222,X349,C021 C334,Partial,Study 55 · hinged opening · fit estimated
-1297,Panel55,Reading and writing room,3.150,82.350,0.962,X361,A043 A044,Partial,Study 55 · hinged opening · fit estimated
-1298,Panel55,Lounge bar lobby,4.070,105.900,0.815,X365,A047 A051,Partial,Study 55 · hinged opening · fit estimated
-1299,Panel55,Stewards’ return to pantry,-2.445,116.824,-7.880,X390,D025 D026,Partial,Study 55 · hinged opening · fit estimated
-1300,Panel55,Galley wash-up,8.400,132.550,-7.763,X391,D033 D034,Partial,Study 55 · hinged opening · fit estimated
-1301,Panel55,Port galley door,-5.900,124.510,-7.852,X392,D025 D029,Partial,Study 55 · hinged opening · fit estimated
-1302,Panel55,Starboard galley door,6.850,124.510,-7.857,X393,D027 D029,Partial,Study 55 · hinged opening · fit estimated
-1303,Panel55,Galley to pantry passage,-7.250,138.230,-7.683,X394,D033 D036,Partial,Study 55 · hinged opening · fit estimated
-1304,Panel55,Pantry return,-7.250,147.000,-7.534,X396,D036 D040,Partial,Study 55 · hinged opening · fit estimated
-1305,Panel55,Passage to second-class pantry,-4.880,149.300,-7.481,X397,D040 D060,Partial,Study 55 · hinged opening · fit estimated
-1306,Glazed55,Dining saloon,-5.567,73.298,-7.635,X352,D016 D019,Partial,Study 55 · hinged opening · fit estimated
-1307,Glazed55,Dining saloon,-4.433,73.298,-7.631,X352,D016 D019,Partial,Study 55 · hinged opening · fit estimated
-1308,Glazed55,Dining saloon,4.433,73.298,-7.631,X355,D017 D020,Partial,Study 55 · hinged opening · fit estimated
-1309,Glazed55,Dining saloon,5.567,73.298,-7.635,X355,D017 D020,Partial,Study 55 · hinged opening · fit estimated
-1310,Glazed55,Lounge forward doors,3.761,88.100,0.898,X363,A044 A045,Partial,Study 55 · hinged opening · fit estimated
-1311,Glazed55,Lounge forward doors,4.479,88.100,0.896,X363,A044 A045,Partial,Study 55 · hinged opening · fit estimated
-1312,Glazed55,Lounge after doors,-4.404,105.900,0.814,X364,A046 A049,Partial,Study 55 · hinged opening · fit estimated
-1313,Glazed55,Lounge after doors,-3.736,105.900,0.816,X364,A046 A049,Partial,Study 55 · hinged opening · fit estimated
-1314,Panel55,Saloon service lobby,-2.122,154.690,-7.408,X382,D041 D044,Partial,Study 55 · hinged opening · fit estimated
-1315,Panel55,Saloon service lobby,-1.479,154.690,-7.407,X382,D041 D044,Partial,Study 55 · hinged opening · fit estimated
-1316,Panel55,Dining port,-3.000,162.749,-7.348,X385,D045 D047,Partial,Study 55 · hinged opening · fit estimated
-1317,Panel55,Dining port,-3.000,163.452,-7.342,X385,D045 D047,Partial,Study 55 · hinged opening · fit estimated
-1318,Panel55,Dining starboard,3.000,162.749,-7.348,X386,D046 D047,Partial,Study 55 · hinged opening · fit estimated
-1319,Panel55,Dining starboard,3.000,163.452,-7.342,X386,D046 D047,Partial,Study 55 · hinged opening · fit estimated
-1320,Panel55,First-class pantry port,-4.797,107.436,-7.880,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
-1321,Panel55,First-class pantry port,-4.163,107.436,-7.878,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
-1322,Panel55,First-class pantry starboard,4.163,107.436,-7.878,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
-1323,Panel55,First-class pantry starboard,4.797,107.436,-7.880,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
-1324,Panel55,After stair lobby,-2.900,181.420,-9.897,X866,E077 E071,Partial,Study 55 · hinged opening · fit estimated
-1325,Panel55,After stair lobby,2.900,181.420,-9.897,X867,E077 E072,Partial,Study 55 · hinged opening · fit estimated
-1326,Panel55,After stair lobby,-3.720,203.040,-9.619,X871,E084 E081,Partial,Study 55 · hinged opening · fit estimated
-1327,Panel55,Stewards’ stair,-4.485,115.834,-10.631,X862,E059 E011,Partial,Study 55 · hinged opening · fit estimated
-1328,Screen55,Verandah café,-6.131,164.738,1.038,X788,A070 A073,Partial,Study 55 · sliding screen · fit estimated
-1329,Screen55,Verandah café,-5.069,164.738,1.043,X788,A070 A073,Partial,Study 55 · sliding screen · fit estimated
-1330,Panel55,Chart room,-2.190,28.320,4.809,X775,Boat016 Boat007,Partial,Study 55 · hinged opening · fit estimated
-1331,Panel55,Wheelhouse,-2.990,25.425,4.882,X772,Boat007 Boat008,Partial,Study 55 · hinged opening · fit estimated
-1332,Panel55,Second-class stair head,-3.050,162.151,3.925,X780,Boat075 Boat074,Partial,Study 55 · hinged opening · fit estimated
-1333,Panel55,Second-class stair head,-3.050,163.039,3.932,X780,Boat075 Boat074,Partial,Study 55 · hinged opening · fit estimated
-1334,Panel55,After well return,-12.015,182.850,-4.294,X803,C052 C066,Partial,Study 55 · hinged opening · fit estimated
-1335,Panel55,Forward screen,-11.925,27.410,1.884,X244,A002,Partial,Study 55 · hinged opening · fit estimated
-1336,Panel55,Third-class forward entrance,-6.460,0.000,-2.759,X801,C007 C011,Partial,Study 55 · hinged opening · fit estimated
-1337,Panel55,Second-class landing,-3.000,181.155,-1.519,X798,B047 B045,Partial,Study 55 · hinged opening · fit estimated
-1338,Panel55,Second-class landing,-8.850,162.600,-4.480,X805,C057 C052,Partial,Study 55 · hinged opening · fit estimated
-1339,Panel55,Second-class landing,-8.850,164.760,-4.464,X807,C057 C052,Partial,Study 55 · hinged opening · fit estimated
-1340,Panel55,Second-class landing,-7.250,181.720,-4.272,X809,C064 C062,Partial,Study 55 · hinged opening · fit estimated
-1341,Screen55,Verandah café,5.069,164.738,1.043,X789,A071 A073,Partial,Study 55 · sliding screen · fit estimated
-1342,Screen55,Verandah café,6.131,164.738,1.038,X789,A071 A073,Partial,Study 55 · sliding screen · fit estimated
-1343,Panel55,Pilot room,2.190,28.320,4.809,X774,Boat015 Boat007,Partial,Study 55 · hinged opening · fit estimated
-1344,Panel55,Wheelhouse,2.990,25.425,4.882,X773,Boat007 Boat009,Partial,Study 55 · hinged opening · fit estimated
-1345,Panel55,Second-class stair head,3.050,162.151,3.925,X781,Boat075 Boat076,Partial,Study 55 · hinged opening · fit estimated
-1346,Panel55,Second-class stair head,3.050,163.039,3.932,X781,Boat075 Boat076,Partial,Study 55 · hinged opening · fit estimated
-1347,Panel55,After well return,12.015,182.850,-4.294,X804,C053 C067,Partial,Study 55 · hinged opening · fit estimated
-1348,Panel55,Forward screen,11.925,27.410,1.884,X257,A003,Partial,Study 55 · hinged opening · fit estimated
-1349,Panel55,Third-class forward entrance,6.460,0.000,-2.759,X802,C009 C011,Partial,Study 55 · hinged opening · fit estimated
-1350,Panel55,Second-class landing,3.000,181.155,-1.519,X799,B047 B046,Partial,Study 55 · hinged opening · fit estimated
-1351,Panel55,Second-class landing,8.850,162.600,-4.480,X806,C057 C053,Partial,Study 55 · hinged opening · fit estimated
-1352,Panel55,Second-class landing,8.850,164.760,-4.464,X808,C057 C053,Partial,Study 55 · hinged opening · fit estimated
-1353,Panel55,Second-class landing,7.250,181.720,-4.272,X810,C064 C063,Partial,Study 55 · hinged opening · fit estimated
-1354,LowerLeaf,F Deck · Third-class galley · aft entrance,5.240,114.020,-13.229,,,Partial,"Walked in both directions, partition and fittings inferred"
-1355,LowerLeaf,F Deck · Third-class stewards’ quarters · aft entrance,-7.000,68.130,-12.920,,,Partial,"Walked in both directions, partition and fittings inferred"
-1356,LowerLeaf,F Deck · Turkish bath attendants,-10.620,59.760,-12.815,,,Partial,"Walked in both directions, partition and fittings inferred"
-1357,LowerLeaf,F Deck · Female Turkish bath attendants,-8.080,58.550,-12.774,,,Partial,"Walked in both directions, partition and fittings inferred"
-1358,LowerLeaf,F Deck · Baggage master and racquets instructor,-10.080,58.550,-12.788,,,Partial,"Walked in both directions, partition and fittings inferred"
-1359,LowerLeaf,F Deck · Second steward,-11.910,58.550,-12.804,,,Partial,"Walked in both directions, partition and fittings inferred"
-1360,LowerLeaf,G Deck · Registered letters,8.950,15.240,-13.780,,,Partial,"Walked in both directions, partition and fittings inferred"
-1361,LowerLeaf,G Deck · Brine return tank room,-12.470,140.020,-15.351,X1542,G038,Partial,"Walked in both directions, partition and fittings inferred"
-1362,LowerLeaf,G Deck · Paint store,-13.250,129.840,-15.383,X1543,G038,Partial,"Walked in both directions, partition and fittings inferred"
-1363,MidLeaf,Narrow compartment · port,-5.500,117.595,-1.944,X1544,B024,Partial,"Exhibit 14b narrow compartment, purpose unknown, swing estimated"
-1364,MidLeaf,Narrow compartment · starboard,5.500,117.595,-1.944,X1545,B025,Partial,"Exhibit 14b narrow compartment, purpose unknown, swing estimated"
-1365,MessLeaf,Officers’ mess,5.890,111.250,3.683,X1024,Boat057 Boat061,Partial,"Exhibit 14b aft entrance, width and swing fitted"
-1366,MessLeaf,Officers’ pantry,4.380,110.850,3.691,X1546,Boat057 Boat095,Partial,"Exhibit 14b aft entrance, width and swing fitted"
-1367,MessLeaf,Deck chair store,-4.350,109.750,3.695,X779,Boat055 Boat054,Partial,"Exhibit 14b aft entrance, width and swing fitted"
-1368,ForwardLeaf,Forward strip · port,-4.360,48.194,-1.288,X1547,B006 B008,Partial,Check room fit
-1369,ForwardLeaf,Forward strip · starboard,4.360,48.194,-1.288,X1548,B007 B009,Partial,Check room fit
-1370,SaloonSlide,H bulkhead,-6.629,94.615,-13.172,X158,F042 F045,Partial,"Two F Deck horizontal doors documented, divider station and gear fit inferred"
-1371,SaloonSlide,H bulkhead,6.629,94.615,-13.172,X159,F043 F046,Partial,"Two F Deck horizontal doors documented, divider station and gear fit inferred"
-1372,HouseLeaf,A-2,-3.050,23.130,2.046,X1571,A026 A030,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1373,HouseLeaf,A-4,-4.450,24.130,2.016,X1589,A026 A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1374,HouseLeaf,Gentlemen’s lavatory,-3.050,27.900,1.922,X1032,A026 A030,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1375,HouseLeaf,Ladies’ lavatory,0.000,47.667,1.472,X1033,A032,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1376,HouseLeaf,A Deck baize door · port,-3.750,49.860,1.426,X1227,A026 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1377,HouseLeaf,A-6,-5.120,28.509,1.900,X1591,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1378,HouseLeaf,A-8,-7.690,28.509,1.887,X1593,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1379,HouseLeaf,A-10,-5.120,29.424,1.876,X1562,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1380,HouseLeaf,A-12,-7.690,29.424,1.864,X1564,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1381,HouseLeaf,A-14,-5.120,35.824,1.711,X1565,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1382,HouseLeaf,A-16,-7.690,35.824,1.698,X1567,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1383,HouseLeaf,A-18,-5.120,36.739,1.687,X1569,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1384,HouseLeaf,A-20,-7.690,36.739,1.675,X1572,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1385,HouseLeaf,A-22,-5.120,43.140,1.545,X1574,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1386,HouseLeaf,A-24,-7.690,43.140,1.533,X1576,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1387,HouseLeaf,A-26,-5.120,44.054,1.528,X1578,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1388,HouseLeaf,A-28,-7.690,44.054,1.516,X1580,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1389,HouseLeaf,A-30,-5.120,52.284,1.377,X1583,A028 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1390,HouseLeaf,A-32,-7.690,52.284,1.364,X1585,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1391,HouseLeaf,A Deck strip · port,-4.450,48.194,1.455,X1559,A026 A028,Partial,"Court 14b narrow space, purpose unknown"
-1392,HouseLeaf,A-34,-6.320,53.198,1.355,X1587,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1393,HouseLeaf,A-1,3.050,23.130,2.046,X1561,A027 A030,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1394,HouseLeaf,A-3,4.450,24.130,2.016,X1582,A027 A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1395,HouseLeaf,A Deck baize door · starboard,3.750,49.860,1.426,X1228,A027 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1396,HouseLeaf,A-5,5.120,28.509,1.900,X1590,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1397,HouseLeaf,A-7,7.690,28.509,1.887,X1592,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1398,HouseLeaf,A-9,5.120,29.424,1.876,X1594,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1399,HouseLeaf,A-11,7.690,29.424,1.864,X1563,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1400,HouseLeaf,A-15,5.120,35.824,1.711,X1566,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1401,HouseLeaf,A-17,7.690,35.824,1.698,X1568,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1402,HouseLeaf,A-19,5.120,36.739,1.687,X1570,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1403,HouseLeaf,A-21,7.690,36.739,1.675,X1573,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1404,HouseLeaf,A-23,5.120,43.140,1.545,X1575,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1405,HouseLeaf,A-25,7.690,43.140,1.533,X1577,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1406,HouseLeaf,A-27,5.120,44.054,1.528,X1579,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1407,HouseLeaf,A-29,7.690,44.054,1.516,X1581,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1408,HouseLeaf,A-31,5.120,52.284,1.377,X1584,A029 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1409,HouseLeaf,A-33,7.690,52.284,1.364,X1586,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1410,HouseLeaf,A Deck strip · starboard,4.450,48.194,1.455,X1560,A027 A029,Partial,"Court 14b narrow space, purpose unknown"
-1411,HouseLeaf,A-35,6.320,53.198,1.355,X1588,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
-1412,SaloonSlide,F bulkhead,2.870,54.065,-12.672,X154,F023 F033,Partial,"F inboard lateral door documented, position and gear fit inferred"
-1413,BathLeaf316,Forward bath 1,-3.610,25.880,-6.405,X1609,D099 D084,Partial,"Love 006 bath passage, width and swing estimated"
-1414,BathLeaf316,Forward bath 2,-2.470,25.880,-6.402,X1610,D100 D084,Partial,"Love 006 bath passage, width and swing estimated"
-1415,BathLeaf316,Forward bath 3,-0.440,25.880,-6.400,X1611,D101 D084,Partial,"Love 006 bath passage, width and swing estimated"
-1416,BathLeaf316,Forward bath 4,1.625,25.880,-6.401,X1612,D102 D084,Partial,"Love 006 bath passage, width and swing estimated"
-1417,BathLeaf316,Forward gentlemen’s lavatory,-1.090,26.880,-6.440,X1613,D103 D084,Partial,"Love 006 bath passage, width and swing estimated"
-1418,Panel55,Lounge deck pantry,6.250,115.450,0.791,X1658,A054 A015,Partial,"Exhibit 14b starboard service opening, leaf and hand fitted"
-1419,Panel55,Aft cloakroom,6.250,127.350,0.819,X1659,A057 A017,Partial,"Exhibit 14b starboard service opening, leaf and hand fitted"
-1420,InnerLeaf326,D-50,-5.510,42.087,-7.041,X1645,D117 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1421,InnerLeaf326,D-48,-5.510,38.875,-6.929,X1646,D118 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1422,InnerLeaf326,D-46,-5.510,35.671,-6.801,X1647,D119 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1423,InnerLeaf326,D-44,-5.510,32.408,-6.672,X1648,D120 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1424,InnerLeaf326,D-42,-5.510,29.285,-6.547,X1649,D121 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1425,InnerLeaf326,D-49,5.420,40.697,-6.996,X1650,D122 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1426,InnerLeaf326,D-47,5.420,37.464,-6.872,X1651,D123 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1427,InnerLeaf326,D-45,5.420,34.322,-6.747,X1652,D124 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1428,InnerLeaf326,D-43,5.420,31.197,-6.623,X1653,D125 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1429,TandemLeaf331,D-30,-7.920,44.125,-7.120,X1620,D105 D126,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1430,TandemLeaf331,D-32,-12.240,44.125,-7.153,X1621,D105 D127,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1431,TandemLeaf331,D-34,-7.920,44.975,-7.147,X1622,D105 D106,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1432,TandemLeaf331,D-36,-12.240,44.975,-7.181,X1623,D105 D128,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1433,TandemLeaf331,D-22,-7.920,35.935,-6.824,X1624,D107 D129,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1434,TandemLeaf331,D-24,-11.935,35.935,-6.855,X1625,D107 D130,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1435,TandemLeaf331,D-26,-7.920,36.765,-6.857,X1626,D107 D108,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1436,TandemLeaf331,D-28,-10.820,36.765,-6.879,X1627,D107 D131,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1437,TandemLeaf331,D-14,-7.920,27.685,-6.496,X1628,D109 D132,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1438,TandemLeaf331,D-16,-11.510,27.685,-6.523,X1629,D109 D133,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1439,TandemLeaf331,D-18,-7.920,28.515,-6.529,X1630,D109 D110,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1440,TandemLeaf331,D-20,-10.690,28.515,-6.549,X1631,D109 D134,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1441,TandemLeaf331,D-31,7.860,44.125,-7.119,X1632,D111 D135,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1442,TandemLeaf331,D-33,12.240,44.125,-7.153,X1633,D111 D136,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1443,TandemLeaf331,D-35,7.860,44.975,-7.147,X1634,D111 D112,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1444,TandemLeaf331,D-37,12.240,44.975,-7.181,X1635,D111 D137,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1445,TandemLeaf331,D-23,7.860,35.935,-6.824,X1636,D113 D138,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1446,TandemLeaf331,D-25,11.935,35.935,-6.855,X1637,D113 D139,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1447,TandemLeaf331,D-27,7.860,36.765,-6.857,X1638,D113 D114,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1448,TandemLeaf331,D-29,10.950,36.765,-6.880,X1639,D113 D140,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1449,TandemLeaf331,D-15,7.860,27.685,-6.496,X1640,D115 D141,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1450,TandemLeaf331,D-17,11.510,27.685,-6.523,X1641,D115 D142,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1451,TandemLeaf331,D-19,7.860,28.515,-6.529,X1642,D115 D116,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
-1452,TandemLeaf331,D-21,10.690,28.515,-6.549,X1643,D115 D143,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1234,InnerLeaf326,D-41,5.420,22.580,-6.280,X1667,D008 D144,Partial,"Clear centre line, passage or furnishing unconfirmed"
+1235,InnerLeaf326,D-40,-5.510,22.805,-6.289,X1673,D007 D145,Partial,"Clear centre line, passage or furnishing unconfirmed"
+1236,LowerLeaf,E Deck · Service pantry,6.180,118.720,-10.631,X1160,E017 E060,Partial,"Walked in both directions, partition and fittings inferred"
+1237,LowerLeaf,E Deck · Engine inspection landing,-7.245,139.550,-10.441,X1106,E013 E063,Partial,"Walked in both directions, partition and fittings inferred"
+1238,LowerLeaf,E Deck · Cooks’ quarters,-7.245,142.580,-10.394,X1151,E013 E064,Partial,"Walked in both directions, partition and fittings inferred"
+1239,LowerLeaf,E Deck · Crew wash and sanitary room,-7.245,145.450,-10.348,X1501,E013 E064,Partial,"Walked in both directions, partition and fittings inferred"
+1240,LowerLeaf,E Deck · Third-class cabin forward of turbine store,7.640,143.160,-10.387,X1152,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
+1241,LowerLeaf,E Deck · Third-class cabin beside turbine store,7.640,145.800,-10.344,X1502,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
+1242,LowerLeaf,E Deck · Service store beside turbine casing,-4.485,147.980,-10.294,X1213,E014 E065,Partial,"Walked in both directions, partition and fittings inferred"
+1243,PlantGate,Bulkhead N,2.095,177.624,-21.350,X173,Hold019 Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
+1244,PlantGate,Bulkhead O,2.299,194.084,-21.350,X178,Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
+1245,BunkerLeaf,Bunker 5 port,2.004,40.007,-21.350,X1503,Hold007,Partial,"Hinged bunker access, inspection recess and location inferred"
+1246,BunkerLeaf,Bunker 5 starboard,3.584,40.007,-21.350,X1504,Hold007,Partial,"Hinged bunker access, inspection recess and location inferred"
+1247,BunkerLeaf,Bunker 4 port,2.004,57.381,-21.350,X1505,Hold009,Partial,"Hinged bunker access, inspection recess and location inferred"
+1248,BunkerLeaf,Bunker 4 starboard,3.584,57.381,-21.350,X1506,Hold009,Partial,"Hinged bunker access, inspection recess and location inferred"
+1249,BunkerLeaf,Bunker 3 port,2.004,74.754,-21.350,X1507,Hold011,Partial,"Hinged bunker access, inspection recess and location inferred"
+1250,BunkerLeaf,Bunker 3 starboard,3.584,74.754,-21.350,X1508,Hold011,Partial,"Hinged bunker access, inspection recess and location inferred"
+1251,BunkerLeaf,Bunker 2 port,2.004,92.128,-21.350,X1509,Hold013,Partial,"Hinged bunker access, inspection recess and location inferred"
+1252,BunkerLeaf,Bunker 2 starboard,3.584,92.128,-21.350,X1510,Hold013,Partial,"Hinged bunker access, inspection recess and location inferred"
+1253,BunkerLeaf,Bunker 1 port,2.004,110.416,-21.350,X1511,Hold015,Partial,"Hinged bunker access, inspection recess and location inferred"
+1254,BunkerLeaf,Bunker 1 starboard,3.584,110.416,-21.350,X1512,Hold015,Partial,"Hinged bunker access, inspection recess and location inferred"
+1255,BunkerLeaf,Bunker 6 port,-0.760,23.548,-21.350,X1513,Hold005,Partial,"Hinged bunker access, inspection recess and location inferred"
+1256,BunkerLeaf,Bunker 6 starboard,0.760,23.548,-21.350,X1514,Hold005,Partial,"Hinged bunker access, inspection recess and location inferred"
+1257,LowerLeaf,E Deck · Forward service return,-4.485,18.100,-8.841,X1528,E011 E087,Partial,"Walked in both directions, partition and fittings inferred"
+1258,LowerLeaf,E Deck · Linen by first casing,-4.485,32.000,-9.395,X1529,E011 E053,Partial,"Walked in both directions, partition and fittings inferred"
+1259,LowerLeaf,E Deck · Second casing service,-4.485,70.600,-10.345,X1530,E011 E056,Partial,"Walked in both directions, partition and fittings inferred"
+1260,LowerLeaf,E Deck · Third casing service,-4.485,104.600,-10.611,X1531,E011 E058,Partial,"Walked in both directions, partition and fittings inferred"
+1261,LowerLeaf,E Deck · Forward engine access,-4.485,123.800,-10.601,X1532,E012 E061,Partial,"Walked in both directions, partition and fittings inferred"
+1262,LowerLeaf,E Deck · After linen room,-4.860,170.000,-10.041,X1533,E070 E071,Partial,"Walked in both directions, partition and fittings inferred"
+1263,LowerLeaf,E Deck · Port stern accommodation,-6.700,201.560,-9.656,X1534,E079 E080,Partial,"Walked in both directions, partition and fittings inferred"
+1264,GrandSide,Forward Grand · promenade,-8.600,60.920,1.200,X784,A033 A004,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1265,GrandSide,After Grand · promenade,-9.050,132.000,0.813,X786,A058 A018,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1266,GrandLobby,Forward Grand · boarding lobby,-8.060,56.279,-1.462,X1177,B011 B014,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1267,GrandLobby,Forward Grand · boarding lobby,-8.060,57.061,-1.462,X1177,B011 B014,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1268,GrandSide,Forward Grand · promenade,8.600,60.920,1.200,X785,A033 A005,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1269,GrandSide,After Grand · promenade,9.050,132.000,0.813,X787,A058 A019,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1270,GrandLobby,Forward Grand · boarding lobby,8.060,56.279,-1.462,X1178,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1271,GrandLobby,Forward Grand · boarding lobby,8.060,57.061,-1.462,X1178,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1272,GrandService,Forward Grand · working passage,-4.485,61.900,-10.228,X858,E055 E011,Partial,"Comparative E plan, swing and fit inferred"
+1273,Gallery55,Private promenade,-11.801,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
+1274,Gallery55,Private promenade,-11.139,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
+1275,Gallery55,Private promenade,11.139,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated
+1276,Gallery55,Private promenade,11.801,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated
+1277,Glazed55,Smoking room port,-4.240,136.200,0.847,X367,A061 A062,Partial,Study 55 · hinged opening · fit estimated
+1278,Glazed55,Smoking room starboard,4.240,136.200,0.847,X368,A061 A063,Partial,Study 55 · hinged opening · fit estimated
+1279,Glazed55,Smoking room forward port,-4.500,164.600,-1.699,X376,B043 B044,Partial,Study 55 · hinged opening · fit estimated
+1280,Glazed55,Smoking room forward starboard,4.500,164.600,-1.699,X377,B043 B044,Partial,Study 55 · hinged opening · fit estimated
+1281,Glazed55,Library forward port,-3.650,165.900,-4.430,X378,C057 C058,Partial,Study 55 · hinged opening · fit estimated
+1282,Glazed55,Library forward starboard,3.650,165.900,-4.430,X379,C057 C058,Partial,Study 55 · hinged opening · fit estimated
+1283,Glazed55,Restaurant,5.244,143.000,-1.868,X357,B038 B039,Partial,Study 55 · hinged opening · fit estimated
+1284,Glazed55,Restaurant,6.156,143.000,-1.872,X357,B038 B039,Partial,Study 55 · hinged opening · fit estimated
+1285,Glazed55,Café entrance,10.608,143.000,-1.901,X358,B038 B040,Partial,Study 55 · hinged opening · fit estimated
+1286,Glazed55,Café entrance,11.392,143.000,-1.907,X358,B038 B040,Partial,Study 55 · hinged opening · fit estimated
+1287,Screen55,Café crossover,8.958,148.604,-1.845,X359,B039 B040,Partial,Study 55 · sliding screen · fit estimated
+1288,Screen55,Café crossover,8.958,149.396,-1.839,X359,B039 B040,Partial,Study 55 · sliding screen · fit estimated
+1289,Panel55,Bar to smoking room,-3.150,155.650,0.979,X370,A066 A068,Partial,Study 55 · hinged opening · fit estimated
+1290,Panel55,Bar to port verandah,-3.150,157.080,0.990,X371,A068 A070,Partial,Study 55 · hinged opening · fit estimated
+1291,Panel55,Pantry to bar,0.780,157.080,0.994,X372,A068 A069,Partial,Study 55 · hinged opening · fit estimated
+1292,Panel55,Kitchen to pantry,-4.000,140.700,-1.881,X373,B033 B037,Partial,Study 55 · hinged opening · fit estimated
+1293,Panel55,Kitchen return,-7.450,143.000,-1.879,X374,B033 B039,Partial,Study 55 · hinged opening · fit estimated
+1294,Panel55,Waiters’ pantry,-1.850,143.000,-1.858,X375,B037 B039,Partial,Study 55 · hinged opening · fit estimated
+1295,Panel55,Class division,-7.680,157.850,-4.509,X344,C045 C054,Partial,Study 55 · hinged opening · fit estimated
+1296,Panel55,Class division,7.680,157.850,-4.509,X345,C046 C055,Partial,Study 55 · hinged opening · fit estimated
+1297,Panel55,Purser,9.380,53.390,-4.154,X348,C019 C334,Partial,Study 55 · hinged opening · fit estimated
+1298,Panel55,Enquiry,9.380,57.100,-4.222,X349,C021 C334,Partial,Study 55 · hinged opening · fit estimated
+1299,Panel55,Reading and writing room,3.150,82.350,0.962,X361,A043 A044,Partial,Study 55 · hinged opening · fit estimated
+1300,Panel55,Lounge bar lobby,4.070,105.900,0.815,X365,A047 A051,Partial,Study 55 · hinged opening · fit estimated
+1301,Panel55,Stewards’ return to pantry,-2.445,116.824,-7.880,X390,D025 D026,Partial,Study 55 · hinged opening · fit estimated
+1302,Panel55,Galley wash-up,8.400,132.550,-7.763,X391,D033 D034,Partial,Study 55 · hinged opening · fit estimated
+1303,Panel55,Port galley door,-5.900,124.510,-7.852,X392,D025 D029,Partial,Study 55 · hinged opening · fit estimated
+1304,Panel55,Starboard galley door,6.850,124.510,-7.857,X393,D027 D029,Partial,Study 55 · hinged opening · fit estimated
+1305,Panel55,Galley to pantry passage,-7.250,138.230,-7.683,X394,D033 D036,Partial,Study 55 · hinged opening · fit estimated
+1306,Panel55,Pantry return,-7.250,147.000,-7.534,X396,D036 D040,Partial,Study 55 · hinged opening · fit estimated
+1307,Panel55,Passage to second-class pantry,-4.880,149.300,-7.481,X397,D040 D060,Partial,Study 55 · hinged opening · fit estimated
+1308,Glazed55,Dining saloon,-5.567,73.298,-7.635,X352,D016 D019,Partial,Study 55 · hinged opening · fit estimated
+1309,Glazed55,Dining saloon,-4.433,73.298,-7.631,X352,D016 D019,Partial,Study 55 · hinged opening · fit estimated
+1310,Glazed55,Dining saloon,4.433,73.298,-7.631,X355,D017 D020,Partial,Study 55 · hinged opening · fit estimated
+1311,Glazed55,Dining saloon,5.567,73.298,-7.635,X355,D017 D020,Partial,Study 55 · hinged opening · fit estimated
+1312,Glazed55,Lounge forward doors,3.761,88.100,0.898,X363,A044 A045,Partial,Study 55 · hinged opening · fit estimated
+1313,Glazed55,Lounge forward doors,4.479,88.100,0.896,X363,A044 A045,Partial,Study 55 · hinged opening · fit estimated
+1314,Glazed55,Lounge after doors,-4.404,105.900,0.814,X364,A046 A049,Partial,Study 55 · hinged opening · fit estimated
+1315,Glazed55,Lounge after doors,-3.736,105.900,0.816,X364,A046 A049,Partial,Study 55 · hinged opening · fit estimated
+1316,Panel55,Saloon service lobby,-2.122,154.690,-7.408,X382,D041 D044,Partial,Study 55 · hinged opening · fit estimated
+1317,Panel55,Saloon service lobby,-1.479,154.690,-7.407,X382,D041 D044,Partial,Study 55 · hinged opening · fit estimated
+1318,Panel55,Dining port,-3.000,162.749,-7.348,X385,D045 D047,Partial,Study 55 · hinged opening · fit estimated
+1319,Panel55,Dining port,-3.000,163.452,-7.342,X385,D045 D047,Partial,Study 55 · hinged opening · fit estimated
+1320,Panel55,Dining starboard,3.000,162.749,-7.348,X386,D046 D047,Partial,Study 55 · hinged opening · fit estimated
+1321,Panel55,Dining starboard,3.000,163.452,-7.342,X386,D046 D047,Partial,Study 55 · hinged opening · fit estimated
+1322,Panel55,First-class pantry port,-4.797,107.436,-7.880,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
+1323,Panel55,First-class pantry port,-4.163,107.436,-7.878,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
+1324,Panel55,First-class pantry starboard,4.163,107.436,-7.878,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
+1325,Panel55,First-class pantry starboard,4.797,107.436,-7.880,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
+1326,Panel55,After stair lobby,-2.900,181.420,-9.897,X866,E077 E071,Partial,Study 55 · hinged opening · fit estimated
+1327,Panel55,After stair lobby,2.900,181.420,-9.897,X867,E077 E072,Partial,Study 55 · hinged opening · fit estimated
+1328,Panel55,After stair lobby,-3.720,203.040,-9.619,X871,E084 E081,Partial,Study 55 · hinged opening · fit estimated
+1329,Panel55,Stewards’ stair,-4.485,115.834,-10.631,X862,E059 E011,Partial,Study 55 · hinged opening · fit estimated
+1330,Screen55,Verandah café,-6.131,164.738,1.038,X788,A070 A073,Partial,Study 55 · sliding screen · fit estimated
+1331,Screen55,Verandah café,-5.069,164.738,1.043,X788,A070 A073,Partial,Study 55 · sliding screen · fit estimated
+1332,Panel55,Chart room,-2.190,28.320,4.809,X775,Boat016 Boat007,Partial,Study 55 · hinged opening · fit estimated
+1333,Panel55,Wheelhouse,-2.990,25.425,4.882,X772,Boat007 Boat008,Partial,Study 55 · hinged opening · fit estimated
+1334,Panel55,Second-class stair head,-3.050,162.151,3.925,X780,Boat075 Boat074,Partial,Study 55 · hinged opening · fit estimated
+1335,Panel55,Second-class stair head,-3.050,163.039,3.932,X780,Boat075 Boat074,Partial,Study 55 · hinged opening · fit estimated
+1336,Panel55,After well return,-12.015,182.850,-4.294,X803,C052 C066,Partial,Study 55 · hinged opening · fit estimated
+1337,Panel55,Forward screen,-11.925,27.410,1.884,X244,A002,Partial,Study 55 · hinged opening · fit estimated
+1338,Panel55,Third-class forward entrance,-6.460,0.000,-2.759,X801,C007 C011,Partial,Study 55 · hinged opening · fit estimated
+1339,Panel55,Second-class landing,-3.000,181.155,-1.519,X798,B047 B045,Partial,Study 55 · hinged opening · fit estimated
+1340,Panel55,Second-class landing,-8.850,162.600,-4.480,X805,C057 C052,Partial,Study 55 · hinged opening · fit estimated
+1341,Panel55,Second-class landing,-8.850,164.760,-4.464,X807,C057 C052,Partial,Study 55 · hinged opening · fit estimated
+1342,Panel55,Second-class landing,-7.250,181.720,-4.272,X809,C064 C062,Partial,Study 55 · hinged opening · fit estimated
+1343,Screen55,Verandah café,5.069,164.738,1.043,X789,A071 A073,Partial,Study 55 · sliding screen · fit estimated
+1344,Screen55,Verandah café,6.131,164.738,1.038,X789,A071 A073,Partial,Study 55 · sliding screen · fit estimated
+1345,Panel55,Pilot room,2.190,28.320,4.809,X774,Boat015 Boat007,Partial,Study 55 · hinged opening · fit estimated
+1346,Panel55,Wheelhouse,2.990,25.425,4.882,X773,Boat007 Boat009,Partial,Study 55 · hinged opening · fit estimated
+1347,Panel55,Second-class stair head,3.050,162.151,3.925,X781,Boat075 Boat076,Partial,Study 55 · hinged opening · fit estimated
+1348,Panel55,Second-class stair head,3.050,163.039,3.932,X781,Boat075 Boat076,Partial,Study 55 · hinged opening · fit estimated
+1349,Panel55,After well return,12.015,182.850,-4.294,X804,C053 C067,Partial,Study 55 · hinged opening · fit estimated
+1350,Panel55,Forward screen,11.925,27.410,1.884,X257,A003,Partial,Study 55 · hinged opening · fit estimated
+1351,Panel55,Third-class forward entrance,6.460,0.000,-2.759,X802,C009 C011,Partial,Study 55 · hinged opening · fit estimated
+1352,Panel55,Second-class landing,3.000,181.155,-1.519,X799,B047 B046,Partial,Study 55 · hinged opening · fit estimated
+1353,Panel55,Second-class landing,8.850,162.600,-4.480,X806,C057 C053,Partial,Study 55 · hinged opening · fit estimated
+1354,Panel55,Second-class landing,8.850,164.760,-4.464,X808,C057 C053,Partial,Study 55 · hinged opening · fit estimated
+1355,Panel55,Second-class landing,7.250,181.720,-4.272,X810,C064 C063,Partial,Study 55 · hinged opening · fit estimated
+1356,LowerLeaf,F Deck · Third-class galley · aft entrance,5.240,114.020,-13.229,,,Partial,"Walked in both directions, partition and fittings inferred"
+1357,LowerLeaf,F Deck · Third-class stewards’ quarters · aft entrance,-7.000,68.130,-12.920,,,Partial,"Walked in both directions, partition and fittings inferred"
+1358,LowerLeaf,F Deck · Turkish bath attendants,-10.620,59.760,-12.815,,,Partial,"Walked in both directions, partition and fittings inferred"
+1359,LowerLeaf,F Deck · Female Turkish bath attendants,-8.080,58.550,-12.774,,,Partial,"Walked in both directions, partition and fittings inferred"
+1360,LowerLeaf,F Deck · Baggage master and racquets instructor,-10.080,58.550,-12.788,,,Partial,"Walked in both directions, partition and fittings inferred"
+1361,LowerLeaf,F Deck · Second steward,-11.910,58.550,-12.804,,,Partial,"Walked in both directions, partition and fittings inferred"
+1362,LowerLeaf,G Deck · Registered letters,8.950,15.240,-13.780,,,Partial,"Walked in both directions, partition and fittings inferred"
+1363,LowerLeaf,G Deck · Brine return tank room,-12.470,140.020,-15.351,X1542,G038,Partial,"Walked in both directions, partition and fittings inferred"
+1364,LowerLeaf,G Deck · Paint store,-13.250,129.840,-15.383,X1543,G038,Partial,"Walked in both directions, partition and fittings inferred"
+1365,MidLeaf,Narrow compartment · port,-5.500,117.595,-1.944,X1544,B024,Partial,"Exhibit 14b narrow compartment, purpose unknown, swing estimated"
+1366,MidLeaf,Narrow compartment · starboard,5.500,117.595,-1.944,X1545,B025,Partial,"Exhibit 14b narrow compartment, purpose unknown, swing estimated"
+1367,MessLeaf,Officers’ mess,5.890,111.250,3.683,X1024,Boat057 Boat061,Partial,"Exhibit 14b aft entrance, width and swing fitted"
+1368,MessLeaf,Officers’ pantry,4.380,110.850,3.691,X1546,Boat057 Boat095,Partial,"Exhibit 14b aft entrance, width and swing fitted"
+1369,MessLeaf,Deck chair store,-4.350,109.750,3.695,X779,Boat055 Boat054,Partial,"Exhibit 14b aft entrance, width and swing fitted"
+1370,ForwardLeaf,Forward strip · port,-4.360,48.194,-1.288,X1547,B006 B008,Partial,Check room fit
+1371,ForwardLeaf,Forward strip · starboard,4.360,48.194,-1.288,X1548,B007 B009,Partial,Check room fit
+1372,SaloonSlide,H bulkhead,-6.629,94.615,-13.172,X158,F042 F045,Partial,"Two F Deck horizontal doors documented, divider station and gear fit inferred"
+1373,SaloonSlide,H bulkhead,6.629,94.615,-13.172,X159,F043 F046,Partial,"Two F Deck horizontal doors documented, divider station and gear fit inferred"
+1374,HouseLeaf,A-2,-3.050,23.130,2.046,X1571,A026 A030,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1375,HouseLeaf,A-4,-4.450,24.130,2.016,X1589,A026 A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1376,HouseLeaf,Gentlemen’s lavatory,-3.050,27.900,1.922,X1032,A026 A030,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1377,HouseLeaf,Ladies’ lavatory,0.000,47.667,1.472,X1033,A032,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1378,HouseLeaf,A Deck baize door · port,-3.750,49.860,1.426,X1227,A026 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1379,HouseLeaf,A-6,-5.120,28.509,1.900,X1591,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1380,HouseLeaf,A-8,-7.690,28.509,1.887,X1593,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1381,HouseLeaf,A-10,-5.120,29.424,1.876,X1562,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1382,HouseLeaf,A-12,-7.690,29.424,1.864,X1564,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1383,HouseLeaf,A-14,-5.120,35.824,1.711,X1565,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1384,HouseLeaf,A-16,-7.690,35.824,1.698,X1567,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1385,HouseLeaf,A-18,-5.120,36.739,1.687,X1569,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1386,HouseLeaf,A-20,-7.690,36.739,1.675,X1572,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1387,HouseLeaf,A-22,-5.120,43.140,1.545,X1574,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1388,HouseLeaf,A-24,-7.690,43.140,1.533,X1576,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1389,HouseLeaf,A-26,-5.120,44.054,1.528,X1578,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1390,HouseLeaf,A-28,-7.690,44.054,1.516,X1580,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1391,HouseLeaf,A-30,-5.120,52.284,1.377,X1583,A028 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1392,HouseLeaf,A-32,-7.690,52.284,1.364,X1585,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1393,HouseLeaf,A Deck strip · port,-4.450,48.194,1.455,X1559,A026 A028,Partial,"Court 14b narrow space, purpose unknown"
+1394,HouseLeaf,A-34,-6.320,53.198,1.355,X1587,A028,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1395,HouseLeaf,A-1,3.050,23.130,2.046,X1561,A027 A030,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1396,HouseLeaf,A-3,4.450,24.130,2.016,X1582,A027 A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1397,HouseLeaf,A Deck baize door · starboard,3.750,49.860,1.426,X1228,A027 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1398,HouseLeaf,A-5,5.120,28.509,1.900,X1590,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1399,HouseLeaf,A-7,7.690,28.509,1.887,X1592,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1400,HouseLeaf,A-9,5.120,29.424,1.876,X1594,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1401,HouseLeaf,A-11,7.690,29.424,1.864,X1563,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1402,HouseLeaf,A-15,5.120,35.824,1.711,X1566,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1403,HouseLeaf,A-17,7.690,35.824,1.698,X1568,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1404,HouseLeaf,A-19,5.120,36.739,1.687,X1570,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1405,HouseLeaf,A-21,7.690,36.739,1.675,X1573,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1406,HouseLeaf,A-23,5.120,43.140,1.545,X1575,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1407,HouseLeaf,A-25,7.690,43.140,1.533,X1577,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1408,HouseLeaf,A-27,5.120,44.054,1.528,X1579,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1409,HouseLeaf,A-29,7.690,44.054,1.516,X1581,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1410,HouseLeaf,A-31,5.120,52.284,1.377,X1584,A029 A033,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1411,HouseLeaf,A-33,7.690,52.284,1.364,X1586,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1412,HouseLeaf,A Deck strip · starboard,4.450,48.194,1.455,X1560,A027 A029,Partial,"Court 14b narrow space, purpose unknown"
+1413,HouseLeaf,A-35,6.320,53.198,1.355,X1588,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1414,SaloonSlide,F bulkhead,2.870,54.065,-12.672,X154,F023 F033,Partial,"F inboard lateral door documented, position and gear fit inferred"
+1415,BathLeaf316,Forward bath 1,-3.610,25.880,-6.405,X1609,D099 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1416,BathLeaf316,Forward bath 2,-2.470,25.880,-6.402,X1610,D100 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1417,BathLeaf316,Forward bath 3,-0.440,25.880,-6.400,X1611,D101 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1418,BathLeaf316,Forward bath 4,1.625,25.880,-6.401,X1612,D102 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1419,BathLeaf316,Forward gentlemen’s lavatory,-1.090,26.880,-6.440,X1613,D103 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1420,Panel55,Lounge deck pantry,6.250,115.450,0.791,X1658,A054 A015,Partial,"Exhibit 14b starboard service opening, leaf and hand fitted"
+1421,Panel55,Aft cloakroom,6.250,127.350,0.819,X1659,A057 A017,Partial,"Exhibit 14b starboard service opening, leaf and hand fitted"
+1422,InnerLeaf326,D-50,-5.510,42.087,-7.041,X1645,D117 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1423,InnerLeaf326,D-48,-5.510,38.875,-6.929,X1646,D118 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1424,InnerLeaf326,D-46,-5.510,35.671,-6.801,X1647,D119 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1425,InnerLeaf326,D-44,-5.510,32.408,-6.672,X1648,D120 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1426,InnerLeaf326,D-42,-5.510,29.285,-6.547,X1649,D121 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1427,InnerLeaf326,D-49,5.420,40.697,-6.996,X1650,D122 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1428,InnerLeaf326,D-47,5.420,37.464,-6.872,X1651,D123 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1429,InnerLeaf326,D-45,5.420,34.322,-6.747,X1652,D124 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1430,InnerLeaf326,D-43,5.420,31.197,-6.623,X1653,D125 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1431,TandemLeaf331,D-30,-7.920,44.125,-7.120,X1620,D105 D126,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1432,TandemLeaf331,D-32,-12.240,44.125,-7.153,X1621,D105 D127,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1433,TandemLeaf331,D-34,-7.920,44.975,-7.147,X1622,D105 D106,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1434,TandemLeaf331,D-36,-12.240,44.975,-7.181,X1623,D105 D128,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1435,TandemLeaf331,D-22,-7.920,35.935,-6.824,X1624,D107 D129,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1436,TandemLeaf331,D-24,-12.170,35.935,-6.858,X1625,D107 D130,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1437,TandemLeaf331,D-26,-7.920,36.765,-6.857,X1626,D107 D108,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1438,TandemLeaf331,D-28,-10.820,36.765,-6.879,X1627,D107 D131,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1439,TandemLeaf331,D-14,-7.920,27.685,-6.496,X1628,D109 D132,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1440,TandemLeaf331,D-16,-11.780,27.685,-6.526,X1629,D109 D133,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1441,TandemLeaf331,D-18,-7.920,28.515,-6.529,X1630,D109 D110,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1442,TandemLeaf331,D-20,-10.690,28.515,-6.549,X1631,D109 D134,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1443,TandemLeaf331,D-31,7.860,44.125,-7.119,X1632,D111 D135,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1444,TandemLeaf331,D-33,12.240,44.125,-7.153,X1633,D111 D136,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1445,TandemLeaf331,D-35,7.860,44.975,-7.147,X1634,D111 D112,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1446,TandemLeaf331,D-37,12.240,44.975,-7.181,X1635,D111 D137,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1447,TandemLeaf331,D-23,7.860,35.935,-6.824,X1636,D113 D138,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1448,TandemLeaf331,D-25,12.170,35.935,-6.858,X1637,D113 D139,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1449,TandemLeaf331,D-27,7.860,36.765,-6.857,X1638,D113 D114,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1450,TandemLeaf331,D-29,10.950,36.765,-6.880,X1639,D113 D140,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1451,TandemLeaf331,D-15,7.860,27.685,-6.496,X1640,D115 D141,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1452,TandemLeaf331,D-17,11.780,27.685,-6.526,X1641,D115 D142,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1453,TandemLeaf331,D-19,7.860,28.515,-6.529,X1642,D115 D116,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1454,TandemLeaf331,D-21,10.690,28.515,-6.549,X1643,D115 D143,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1455,LowerLeaf,D Deck · Port after stair return,-4.400,208.580,-6.785,X1064,D055 D057,Partial,"D plan side swing, thresholds and rear returns tested, washroom access uncertain"
+1456,LowerLeaf,D Deck · Starboard after stair return,4.400,208.580,-6.785,X1065,D056 D057,Partial,"D plan side swing, thresholds and rear returns tested, washroom access uncertain"

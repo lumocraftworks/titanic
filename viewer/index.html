@@ -109,7 +109,7 @@ p{line-height:1.6;color:#dee8ec;font-size:14px}
 #results button:after{content:attr(data-context);font-size:12px;color:#bfd5df;margin-left:auto;white-space:nowrap}
 #results kbd{min-width:32px;text-align:center;background:#213f54;padding:4px;border-radius:5px;margin:0}
 #results button:is(:hover,:focus-visible,[aria-pressed=true]){background:#284b60;outline-offset:-2px;color:#ffe2b3}
-#picker a{display:inline-block;margin-top:16px;font-size:14px;color:#ffe0a5;text-underline-offset:4px}
+#picker a[hidden]{display:none} #picker a{display:inline-block;margin-top:16px;font-size:14px;color:#ffe0a5;text-underline-offset:4px}
 @media(max-height:570px){#picker{padding:12px}#picker small,#picker h2{display:none}#destination{width:calc(100% - 58px)}#categories{margin:6px 0}#results{max-height:40dvh}#picker a{margin-top:6px}}
 @media(max-width:570px){#picker{padding:15px}#results button{font-size:13px}#dry{bottom:4vh}}
 #walks{margin:10px 0;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
@@ -229,7 +229,7 @@ body:has(#destination:not(:placeholder-shown)) #walks{display:none}
 <div id="walks"><span id="departure">Guided walks from A Deck</span>
 <button data-trip="bow">Bow</button><button data-trip="stern">Stern · stairs</button><button data-trip="crew">Stern · crew ladder</button></div>
 <div id="results"><div id="list"></div><nav id="inspection" aria-label="Exterior views"></nav></div>
-<a id="planLink" href="Plan.html" target="_blank" rel="noopener">Explore the deck plans ↗</a> &nbsp; <a href="../research/" target="_blank" rel="noopener">Research archive ↗</a></dialog>
+<a id="trialLink" hidden target="_blank" rel="noopener"></a> <a id="planLink" href="Plan.html" target="_blank" rel="noopener">Explore the deck plans ↗</a> &nbsp; <a href="../research/" target="_blank" rel="noopener">Research archive ↗</a></dialog>
 <dialog id="lightPanel" aria-labelledby="lightTitle">
 <button class="close" aria-label="Close lighting">×</button>
 <h2 id="lightTitle">Inspection lighting</h2>

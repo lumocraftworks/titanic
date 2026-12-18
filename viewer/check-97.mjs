@@ -50,7 +50,8 @@ try{
      if(index<=0)continue
      const [u,v]=path[index-1],[U,V]=path[index]
      const dx=Math.sign(U-u),ds=Math.sign(V-v)
-     const gap=Math.min(.95,dx?Math.abs(leaf.x-u):Math.abs(leaf.s-v))
+     // Allow extra standing room for the inward opening after landing leaves.
+     const gap=Math.min(leaf.study===349?1.20:.95,dx?Math.abs(leaf.x-u):Math.abs(leaf.s-v))
      const A=dx?leaf.x-gap*dx:u,B=ds?leaf.s-gap*ds:v
      const eye={x:A,y:floor(A,-B,k)+1.6,z:B},r=Math.hypot(leaf.x-A,leaf.s-B)
      const dir={x:(leaf.x-A)/r,z:(leaf.s-B)/r}
@@ -113,7 +114,7 @@ try{
  }
 }finally{useDoorCollision(null)}
 console.log(used.size,'entrances and',used.size*3,'return walks')
-assert.equal(used.size,252)
+assert.equal(used.size,254)
 assert.equal(prior.size+used.size,read('rooms36').length)
 assert.equal(csv.slice(1).filter(r=>r.includes('open service door')).length,4)
 const data=csv.join('\n')+'\n'

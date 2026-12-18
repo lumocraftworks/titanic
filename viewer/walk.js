@@ -203,6 +203,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HALL','Port refrigeration engines',-11.89,130.15,2.55,-.25,'ER'],
  ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
  ['TAIL','After shaft tunnel · escape cutaway',1.18,199.6,-.23,-.3,'ER'],
+ ['AFTER349','D Deck · After stair passages',3.08,208.58,Math.PI/2,-.23,'V'],
+ ['STEER354','C Deck · Steering entrance',1.35,212.66,Math.PI,-.21,'C'],
  ['PEAK340','After shaft tunnel · inferred footway',.77,206.36,aft,-.38,'ER'],
  ['DYNAMO','Electrical generating room',1.25,160.12,2.61,.03,'ER'],
  ...nav.service48.map(([num,name,a,b,l,r,x,s])=>[
@@ -288,7 +290,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['GATES','First-class lift gates',3.5,48.52,-1.83,.03,'B'],
  ['COURT','Squash racquets court',1.92,13.12,-2.82,.07,'Racquet'],
  ['GALLERY','Spectators · squash gallery',-1.36,19.89,.28,-.46,'Gallery'],
- ['RACKETS','Racquets stair entrance',5.82,21.28,-.95,-.24,'d'],
+ ['RACKETS','Racquets stair entrance',4.8,26.47,0,-.62,'d'],
  ['POOL','Swimming bath',10.1,51.08,0,-.27,'Bath'],
  ['FOUNTAIN','Cooling room · fountain',7.48,56.9,0,-.32,'Bath'],
  ['BATHS','Turkish baths · cooling room',7.48,61.4,0,-.1,'Bath'],
@@ -757,10 +759,18 @@ export function zone(x,y,level='W'){
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'
  if(level==='d'&&s<nav.entrance337[0]){
+   if(s>=25.88&&s<=26.88&&x>=nav.notch346[1]&&x<5.42)return 'D Deck · Racquets stair head'
    if(s>=25.88&&s<=26.88&&x> -5.51&&x<5.42)return 'D Deck · Forward cross passage'
    if(s>=23.83&&s<25.88&&x> -5.51&&x<3.02)
      return 'D Deck · Forward bath '+(1+[-3.04,-1.01,1.055].filter(u=>x>u).length)
    if(s>26.88&&s<30.41&&x> -3.04&&x<3.02)return 'D Deck · Forward gentlemen’s lavatory'
+   const [,,portWall,partition,start,end]=nav.room353
+   if(x>portWall&&x<partition&&s>=start&&s<=end)return 'D Deck · D-40 · First-class cabin'
+   if(s<start&&s>=19.44)return 'D Deck · Forward crossway '+(x< -6.74?'P4':x>6.68?'S4':'between alleys')
+   const [corner,stair,wardrobe,step]=nav.notch346
+   const [,,out,back,a,b]=nav.room346
+   if(x>=back&&x<out&&s>=a&&s<step&&(s<corner||x<stair)&&(s<b||x>=wardrobe))return 'D Deck · D-41 · First-class cabin'
+   if(x>=back&&x<stair&&s>=b&&s<25.88)return 'D Deck · Forward cross passage'
    const room=nav.rooms326.find(([,a,b,l,r])=>x>=l&&x<=r&&s>=a&&s<=b)
    if(room)return 'D Deck · '+room[0]+' · First-class cabin'
    const tandem=nav.tandem331.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
@@ -923,6 +933,7 @@ export function zone(x,y,level='W'){
  if(((-y>48&&-y<({T:65.8,A:65.8,B:59.75,C:65.8,d:65.15,e:62.8})[level]&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
    return (s<q.publicA.forward[0]?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
+ if(level==='V'&&s>q.wellStairs.aft.stations[3])return 'D Deck · After sanitary passage · inferred'
  if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&s>q.thirdPublic[1]+.04)return s>222.2?'C Deck · After capstan gear':'C Deck · Steering engines'
@@ -1092,6 +1103,9 @@ export function clear(x,y,level='W'){
  if(!usable(x,s,level))return false
  return !nav.stairs.some(([,lo,hi,X,u,v,width,cross],i)=>{
    if(level!==lo&&level!==hi)return false
+   // D-41 floors the lower end of the flight. Only the open stairwell
+   // removes D Deck. Entry from D still requires crossing the top riser.
+   if(level==='d'&&nav.stairs[i][0]==='Racquets D'&&s<nav.notch346[0])return false
    const t=flight(i,x,s)
    return Math.abs((cross?s:x)-X)<span(i,t)+.055&&t>0&&t<1
  })
@@ -1345,7 +1359,7 @@ export function guidance(pos){
  if(pos.level==='f'&&s>22&&s<38.64&&pos.x> -3.73)return 'Cross to port at the forward end of the alley · use the port division door'
  if(pos.level==='i'&&s<178)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
- if(pos.level!=='B'&&label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
+ if(!['B','V'].includes(pos.level)&&label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'
  if(pos.level==='f'&&s>0&&pos.x>0)return 'Aft to the mail stair · forward to the third-class stair'
  if(pos.level==='f'&&pos.x<0)return 'Port stairs · from forward face aft for G · from aft face forward for E'
@@ -1353,7 +1367,8 @@ export function guidance(pos){
  if(pos.level==='m'&&s>109.74)return 'Forward to the dining saloon · E Deck stairs near the centre'
  if(pos.level==='C'&&s>=190&&s<=198.96)return 'Aft beside No. 6 hatch for third class · outside stairs to the poop deck'
  if(pos.level==='C'&&s>q.thirdPublic[1]+.04)return 'Forward between the engines · door just starboard of centre to the general room'
- if(pos.level==='C'&&s>211&&x>0)return 'Aft beside the centre partition for steering gear · forward to the well'
+ if(pos.level==='C'&&s>211&&pos.x>0)return 'Aft to the steering door, starboard of the centre enclosure · forward to the well'
+ if(pos.level==='C'&&s>211)return 'No door on this side in the model · forward to the stairs'
  if(pos.level==='C'&&s>198.96){
    if(s>=q.wellStairs.aft.stations[2]||a>4.4&&s>=q.thirdPublic[0])return 'Use the door beside the stairs, 3.5 m from centre · stair down to D or forward to the well'
    if(a>4.4)return 'Inboard doors to the after stairs · forward to the open well'
@@ -1366,12 +1381,15 @@ export function guidance(pos){
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='d'&&-pos.y<nav.entrance337[0]){
    if(label.includes('First-class cabin'))return 'Leave by the alley door · turn aft towards the Grand'
+   if(label.includes('Forward crossway'))return 'Both alleys lead aft to the Grand · starboard alley for racquets'
    if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'
-   if(Math.abs(pos.y+26.38)<=.5)return 'Starboard for the racquets stair · aft on either side to the Grand'
+   if(label.includes('Racquets stair head'))return 'Forward down to E · either alley aft to the Grand'
+   if(s<25.88)return pos.x<0?'Aft past D-40 · cross at the baths for racquets':'Aft past D-41 · turn inboard for the racquets stair'
+   if(Math.abs(pos.y+26.38)<=.5)return pos.x>5.42?'Port for the racquets stair · aft to the Grand':'Starboard for the racquets stair · aft on either side to the Grand'
    if(pos.x<0)return 'Aft then inboard through the arch to the Grand · cross for racquets'
    return 'Aft then inboard through the arch to the Grand · forward for racquets'
  }
- if(pos.level==='CourtE')return 'Forward end up to D · aft end down to spectators'
+ if(pos.level==='CourtE')return 'Aft for the stair to D · forward and inboard to descend to spectators'
  if(pos.level==='Gallery')return 'Across to port for gallery · down behind gallery to court · forward to climb'
  if(pos.level==='Racquet')return 'Aft door on port side · climb to starboard for spectators'
  if(pos.level==='8')return 'Turn to starboard for F Deck or aft for E Deck'
@@ -1504,7 +1522,10 @@ export function guidance(pos){
  if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
  if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
- if(pos.level==='V')return 'Around the stair · forward end down to E, after end up to C'
+ if(pos.level==='V'&&s>212.1)return 'Return forward beside the centre enclosure · the peak ladder is separate'
+ if(pos.level==='V'&&s>209.32)return 'Cross behind the baths near the centre · outboard and forward to the stair doors'
+ if(pos.level==='V'&&a>4.40)return 'Inboard door to the stair landing · aft to the sanitary passage'
+ if(pos.level==='V')return 'Side doors aft lead to the sanitary passage · stairs forward down to E, aft up to C'
  if(label==='C Deck · Lamp room')return 'Leave by the aft door to the forward well'
  if(pos.level==='L'&&s< -26.8)return 'Aft through the starboard door · keep clear of the hatch cover'
  if(pos.level==='L'&&s< -15.65)return 'Forward between the engines · starboard for the stores · aft around No. 1 to the well'
@@ -1625,3 +1646,12 @@ for(const [id,title,x,s,yaw] of [
 }
 views.push(['D Deck · Port arch from the lift landing',-2.1,-50.7,-Math.PI/2,-.09,'d'])
 shortcuts.push('DARCH337')
+views.push(['D Deck · D-41 beside the racquets stair',4.38,-22.48,-.04,-.48,'d'])
+shortcuts.push('D41')
+views.push(['D Deck · D-40 beside the forward crossway',-4.30,-22.805,.04,-.48,'d'])
+shortcuts.push('D40')
+for(const [key,,s,x] of nav.cross353){
+ // Face port from both ends to show a lined light and the through view.
+ views.push(['D Deck · Forward crossway '+key,x,-s,-Math.PI/2,-.11,'d'])
+ shortcuts.push('CROSS353'+key)
+}

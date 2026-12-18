@@ -8,10 +8,12 @@ import {floor,nav} from './walk.js'
 import validator from 'gltf-validator'
 const path='output/c-deck-323/'
 const site=process.argv.includes('--publish')?'dist/pages/research/c-deck-323/':path+'site/'
+import {cabins350} from './compare350.js'
 const data=JSON.parse(readFileSync(site+'trial.json'))
+assert.deepEqual(new Set(data.starts.map(([n])=>n)),cabins350)
 assert.deepEqual(data,JSON.parse(readFileSync(path+'trial.json')))
-assert.equal(Object.keys(data.doors).length,108)
-assert.equal(data.fixtures.length,367)
+assert.equal(Object.keys(data.doors).length,157)
+assert.equal(data.fixtures.length,525)
 const {doors,clear,room,advance,set}=walk323(data)
 let walks=0
 for(const id of Object.keys(data.links)){
@@ -30,7 +32,7 @@ for(const id of Object.keys(data.links)){
  }
  if(d)set(d,0)
 }
-assert.equal(walks,774)
+assert.equal(walks,1116)
 for(const d of Object.values(doors))set(d,1)
 const starts=[[-5.8,51],[5.8,51],[-7.68,65.55],[7.68,65.55]]
 // From a single crossing, test access to each berth with the leaves open.
@@ -56,12 +58,12 @@ while(todo.length){
 }
 const fits=Object.values(inventory).flat()
 const beds=fits.filter(([[,k]])=>k==='Bed')
-assert.equal(beds.length,104)
+assert.equal(beds.length,138)
 assert(beds.every(([,distance])=>distance<=.35))
-assert.equal(fits.length,367)
+assert.equal(fits.length,525)
 assert(fits.every(([,distance])=>distance<=.75))
-console.log('All 104 lower beds within 350 mm and 367 fittings within 750 mm of a reached location')
-assert.equal(rooms.size,128)
+console.log('All 138 lower beds within 350 mm and 525 fittings within 750 mm of a reached location')
+assert.equal(rooms.size,176)
 assert.deepEqual(Object.keys(data.cells).filter(r=>!rooms.has(r)).sort(),data.fronts.map(r=>r[0]).sort())
 for(const [x,s] of starts)assert(clear(x,s)&&room(x,s))
 for(const group of groups){
@@ -70,6 +72,24 @@ for(const group of groups){
  assert.equal(report.issues.numErrors+report.issues.numWarnings,0)
 }
 const scene=await load323(name=>readFileSync(site+name))
+// Check the decoded, transformed study after simplification, including
+// the midpoints of every camber chord. Keep the ceiling offset too.
+for(const [surface,offset] of [['floor',0],['ceiling',2.512]]){
+ const mesh=scene.getObjectByName('Study323_'+surface)
+ const {index,attributes:{position}}=mesh.geometry
+ const vertex=j=>new Vector3().fromBufferAttribute(position,index?index.getX(j):j).applyMatrix4(mesh.matrixWorld)
+ let worst=0
+ const count=index?.count??position.count
+ assert(count>0)
+ for(let i=0;i<count;i+=3)for(let j=0;j<3;j++){
+    const a=vertex(i+j),b=vertex(i+(j+1)%3)
+    for(const {x,y,z} of [a,a.clone().lerp(b,.5)]){
+       worst=Math.max(worst,Math.abs(y-offset-floor(x,-z,'C')))
+    }
+ }
+ console.log(surface,count/3,'triangles, greatest sampled departure',(worst*1e3).toFixed(4),'mm')
+ assert(worst<.0001,surface)
+}
 const all=[]
 scene.traverse(m=>{
  if(!m.isMesh)return
@@ -135,11 +155,87 @@ traverse(tandem.reverse())
 const suiteCircuit=[[7.68,68.4272],[9.475,68.4272],[9.475,68.697],[10.54,68.697],
  [10.54,69.26],[10.965,69.26],[10.965,71.27],[10.38,71.27],[10.38,76.74],[7.68,76.74]]
 const serviceTurn=[[10.38,73.887],[12.225,73.887],[11.38,73.887],[11.38,75.12]]
+// Follow the open wash crossing and its offset approach to all four
+// cubicles. Exercise the revised starboard return in both directions.
+for(const path of [
+ [[-5.8,24.4444],[5.8,24.4444]],
+ [[-.6,24.4444],[-.6,27.91],[1.85,27.91],[-1.305,27.91],[-1.305,29.3]],
+ [[4,57.3628],[11,57.3628]]
+]){
+ traverse(path)
+ traverse(path.reverse())
+}
+for(const id of ['T10','X470','T11','T12','T13','T14','T15']){
+ const [s,x]=passage323(id,data)
+ const path=[[x,s<25?24.4444:27.91],[x,s+.592]]
+ traverse(path)
+ traverse(path.reverse())
+}
 for(const sign of [-1,1])for(const list of [suiteCircuit,serviceTurn]){
  const points=list.map(([x,s])=>[sign*x,s])
  traverse(points)
  traverse(points.reverse())
 }
+// Continue down both inner alleys, crossing into each adjoining pair
+// of outside bedrooms through the opening between their settees.
+for(const sign of [-1,1]){
+ const route=[[7.68,71],[7.68,81.852],[10.028,81.852],[10.028,76.74],[7.68,76.74]]
+ const points=route.map(([x,s])=>[sign*x,s])
+ traverse(points)
+ traverse(points.reverse())
+}
+// Walk the complete cross passage and all five WC approaches. Return
+// through the outer bedrooms on each hand without crossing a partition.
+const crossRoutes=[
+ [[7.68,85.05],[7.68,82.185],[5.8,82.185],[5.8,83.31]],
+ [[-7.68,85.05],[7.68,85.05]],
+ [[-3.515,85.05],[-3.515,82.325],[-2.498,82.325]],
+ [[-5.79,85.05],[-5.79,83.714]],
+ [[-2.355,85.05],[-2.355,83.887]],
+ [[1.11,85.05],[1.11,83.34]]
+]
+for(const id of ['T19','X1462','X1463','X1464','X1465']){
+ const [s,x]=passage323(id,data)
+ crossRoutes.push([[1.11,83.34],[x,83.34],[x,s-.69]])
+}
+for(const sign of [-1,1]){
+ const suite=[[7.68,81.852],[10.315,81.852],[10.315,85.686],[7.68,85.686],[7.68,81.852]]
+ const bathing=[[10.38,83.015],[12.25,83.015],[11.38,83.015],[11.38,84.098],[12.15,84.098]]
+ for(const points of [suite,bathing])crossRoutes.push(points.map(([x,s])=>[sign*x,s]))
+}
+for(const route of crossRoutes){
+ traverse(route)
+ traverse(route.reverse())
+}
+for(const sign of [-1,1]){
+ const route=[[7.68,85.05],[7.68,87.915],[5.76,87.915],[5.76,86.755]]
+ const points=route.map(([x,s])=>[sign*x,s])
+ traverse(points)
+ traverse(points.reverse())
+}
+for(const id of ['X620','T22','X635']){
+ const [s,x]=passage323(id,data)
+ const points=[[x,85.05],[x,s+1.14]]
+ traverse(points)
+ traverse(points.reverse())
+}
+// The proposed starts are valid at every sampled leaf pose. The
+// single-source flood proves access with the doors fully open.
+assert.equal(data.starts.length,79)
+assert.equal(new Set(data.starts.map(row=>row[0])).size,79)
+for(const [name,x,s] of data.starts){
+ assert(seen.has(Math.round(x/grid)+1000*Math.round(s/grid))&&clear(x,s),name)
+ assert.equal(room(x,s),name)
+ const z=floor(x,-s,'C')
+ const ground=ray(x,z+.06,s,0,-1,0,.12)
+ assert(ground?.object.name==='Study323_floor'&&Math.abs(ground.distance-.06)<.003,name)
+ assert(ray(x,z+.06,s,0,1,0,3)?.distance>1.92,name)
+}
+for(let i=0;i<=45;i++){
+ for(const d of Object.values(doors))set(d,i/45)
+ for(const [name,x,s] of data.starts)assert(clear(x,s),name+' blocked at '+i)
+}
+console.log(data.starts.length,'cabin starts clear throughout each swing')
 for(const x of [-1.84,0,1.84]){
  const s=52.69
  for(const h of [1.15,1.65]){
@@ -153,7 +249,7 @@ for(const [h,name] of [[.8,'Study323_deck'],[1.15,undefined],[1.65,undefined],[2
  const hit=ray(x,floor(x,-s,'C')+h,s,1,0,0,2.7)
  assert.equal(hit?.object.name,name)
 }
-console.log(stations,'Grand route samples. Gates visible and counter open from both eye heights.')
+console.log(stations,'continuous route samples. Gates visible and counter open from both eye heights.')
 const bad=[]
 let supports=0
 for(const id of Object.keys(data.links)){
@@ -176,7 +272,7 @@ for(const id of Object.keys(data.links)){
   }
  }
 }
-assert.equal(supports,1161)
+assert.equal(supports,1674)
 assert.deepEqual(bad,[])
 console.log(walks,'directed walks,',rooms.size,'connected areas,',supports,'floor and ceiling checks')
 for(const f of all.filter(m=>m.name.startsWith('Fitted'))){
@@ -188,8 +284,8 @@ assert.deepEqual(contacts.adjacent,[])
 assert.deepEqual(contacts.wall_touches,contacts.joints)
 assert(contacts.joints.every(([,k,,,d])=>k==='Bed'?d>=.045:k==='WC'&&d>=.046))
 console.log(contacts.joints.length,'fitted wall contacts, no fixture pairs intersect')
-const lights=nav.cabinLights.filter(l=>l.s>18&&l.s<79.3)
-assert.equal(lights.length,69)
+const lights=nav.cabinLights.filter(l=>l.s>18&&l.s<88.45)
+assert.equal(lights.length,81)
 function sight(p,x,eye,station,blocked=[]){
  const range=station==null?3.4:7.8
  for(const dt of [0,-.2,.2])for(const dy of [0,-.35,-.2,.2,.35]){
@@ -206,9 +302,9 @@ function sight(p,x,eye,station,blocked=[]){
  }
  return false
 }
-function reachableEyes(){
+function reachableEyes(group=lights){
  const missed=[]
- for(const p of lights){
+ for(const p of group){
    const options=[]
    const owner=room(12.56*p.hand,p.s)
    for(const [x,s,n] of sides){
@@ -230,9 +326,9 @@ function reachableEyes(){
  }
  return missed
 }
-function evaluate(){
+function evaluate(group=lights){
  const obstruct=[]
- for(const p of lights){
+ for(const p of group){
   const x=11.1*p.hand
   for(const eye of [1.15,1.65]){
    const items=[]
@@ -246,8 +342,19 @@ const screen=scene.getObjectByName('Study323_screen')
 screen.visible=false
 const low=evaluate()
 assert.deepEqual(reachableEyes(),[])
+// The low pair are outside the 309 alignment row. Keep them separate
+// so the nine locker comparisons still describe the same fixed views.
+const lower=nav.cabinLights.filter(p=>p.s>=15.24&&p.s<18)
+assert.deepEqual(lower.map(p=>p.s).sort(),[15.8,15.85])
+assert.deepEqual(reachableEyes(lower),[])
+const lowMisses=evaluate(lower)
+for(const [,,eye,obstructions] of lowMisses){
+  assert.equal(eye,1.65)
+  assert.deepEqual(obstructions,['Study323_lining'])
+}
+console.log('Two low panes visible from reached positions at both heights.',lowMisses.length,'fixed standing views clipped by lining.')
 screen.visible=true
-console.log('Low fronts reveal 69 lights at both heights from reached eye points. High screens block',high.length/2,'lights at fixed stations.')
+console.log('Low fronts reveal 81 lights at both heights from reached eye points. High screens block',high.length/2,'lights at fixed stations.')
 assert.equal(high.length,18)
 assert.equal(data.fronts.length,9)
 for(const [,a,b,x] of data.fronts){
@@ -298,4 +405,4 @@ for(const [i,a] of motions.entries())for(const b of motions.slice(0,i)){
 }
 assert.deepEqual(nearby,[])
 assert.equal(combinations,pairs*46*46)
-console.log('108 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')
+console.log('157 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')

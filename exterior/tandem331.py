@@ -1,5 +1,5 @@
 """D Deck tandem cabins beside the six passage lights. Study 331."""
-from branches320 import lanes,W
+from branches320 import lanes,W,lining,FORWARD
 
 # Study 337. One fitted end wall for the central bath reserve and
 # the D-34 through D-37 cabins, aft of each final shell light.
@@ -11,14 +11,19 @@ def rooms():
     for key,k,entry,end,s,a,b in lanes():
         n=int(key[1])
         lo,hi=LIMITS[n-1]
-        div=min(9.48 if k<0 else 9.61,abs(end)-3.37)
+        div=min(9.48 if k<0 else 9.61,FORWARD[n-1]-3.37)
         for aft,door,u,v in [(False,a,lo+W,a-W),(True,b,b+W,hi-W)]:
             num=30-8*(n-1)+4*int(aft)+int(k>0)
             for outer in (False,True):
                 low,high=(div+W,abs(end)) if outer else (abs(entry)+.04,div-W)
                 out=outer and num not in (26,27,18,19)
-                x=high-1.21 if out else low+(1.29 if outer else 1.14)
-                yield ['D-'+str(num+2*outer),key,u,v,*sorted((k*low,k*high)),door,k*x,CLEAR,outer,-k if out else k]
+                tapered=out and n>1 and not aft
+                if out:x=high-(1.12 if tapered else 1.21)
+                else:x=low+(1.29 if outer else 1.14)
+                # Swing on the inboard jamb where the lining narrows
+                # behind berth 3. The print gives no hinge hand.
+                hinge=-k if out and not tapered else k
+                yield ['D-'+str(num+2*outer),key,u,v,*sorted((k*low,k*high)),door,k*x,CLEAR,outer,hinge]
 
 # Supplied registry already cuts these lights. Keep the survey 291
 # disagreement at port 29.95 documented rather than sealing the shell.
@@ -44,9 +49,11 @@ def layout(nav,area,wall,floor,cover,header,shared,key,k,entry,end,s,a,b):
     l,r=sorted((entry,end))
     # Floors and soffits fill only the space beyond the 320 slab and
     # already continuous E alley roof. End walls span lining steps.
+    def edge(x,t):
+        return lining(key,end,t) if abs(x-end)<1e-6 else x
     for u,v in ((lo,a),(b,hi)):
-        floor(*sorted((shared,end)),u,min(v,48))
-        cover(l,r,u,min(v,48))
+        floor(*sorted((shared,end)),u,min(v,48),edge)
+        cover(l,r,u,min(v,48),edge)
         if v>48:
             # Preserve the existing Grand and gangway slabs below
             # the extension. Add only the missing outer 110 mm.
@@ -55,8 +62,15 @@ def layout(nav,area,wall,floor,cover,header,shared,key,k,entry,end,s,a,b):
             cover(*strip,48,v)
         wall(div-W,div+W,u+W,v-W)
         area('d',u,v,l,r)
-        nav['obstacles'].append(['d',u,v,end-.02,end+.02])
-    wall(*sorted((entry+k*.04,end)),lo-W,lo+W)
+        # Keep collision inside the sloping face in <= 15 mm steps.
+        count=12 if v==a and i else 1
+        for step in range(count):
+            m,n=(u+(v-u)*p/count for p in (step,step+1))
+            x=lining(key,end,m)
+            nav['obstacles'].append(['d',m,n,x-.02,x+.02])
+    # Meet the lining at the after face of this transverse wall.
+    # Using the centreline here leaves a 2 mm slit on a taper.
+    wall(*sorted((entry+k*.04,lining(key,end,lo+W))),lo-W,lo+W)
     if i==0:
         wall(*sorted((entry-k*.04,end)),hi-W,hi+W)
     for at in (a,b):

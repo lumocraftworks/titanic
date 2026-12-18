@@ -134,3 +134,13 @@ Visit **CARGO338** to check [the aft end of No. 6](sprint338.md) against the cou
 From **DARCH337**, walk the [entrance arches](sprint337.md) and inspect the fitted boundary behind D-34 to D-37. From **PEAK340**, walk [toward the sealed peak](sprint340.md). The survey's After sample now falls at 199.3 m. The ladder foot remains at 199.6 m. The [shaft crossing tests](sprint343.md) found no route that fits without altering the walkway. The last part of the climb still needs evidence.
 
 In the [C Deck trial](sprint344.md), try both routes from a sitting room through a bedroom and bath lobby. Keep the comparison separate while fitting centres and existing room starts disagree. The [panel](sprint341.md) and [watch quarters](sprint342.md) checks cover permanent geometry and regional delivery independently.
+
+## Comparing cabins and tracing the stairs
+
+* Compare [the baths and branch passages](sprint348.md) and [cabins beside the casing](sprint352.md) in the C Deck research viewer. The two old gangway estimates at 57.1 m now carry review marks in the ship atlas.
+* On D Deck, start at **LANE320S3** for [the third-berth lining fit](sprint345.md). From **D41**, check the [offset racquets stair](sprint346.md) down to E. From **AFTER349**, try both [after landing doors](sprint349.md). No door to the steering ladder is implied.
+* Use [the atlas checks](sprint351.md) to distinguish separate reservations from breaks in the walking network. The [shell compression comparison](sprint347.md) accounts for the download separately from the decoded mesh.
+
+Use [the paired cabin links](sprint350.md) to compare the [extended C Deck cross passage](sprint356.md) with the main ship. On D Deck, **CROSS353S4** faces along [the forward crossway](sprint353.md) near D-40. The fourteen adjacent entry marks still require interiors. At the stern, **STEER354** shows the [projecting steering enclosure](sprint354.md). The working door side is disputed.
+
+Use [the C Deck transfer audit](sprint358.md) before moving room geometry into the explorer. In particular the C-39 light, upper berth and door cannot be transferred as one rigid group.

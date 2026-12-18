@@ -264,10 +264,10 @@ D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inq
 D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
 D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055
 D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
-D007,D,Longitudinal alley · port,R,19.44,48.69,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649 X1654
-D008,D,Longitudinal alley · starboard,R,19.44,48.69,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1596 X1617 X1618 X1619 X1650 X1651 X1652 X1653 X1664
-D009,D,First-class rooms forward of side passages · port,C,15.24,24.0,-14,-6.74,-5.9436,Love 006 · forward of third cabin group · division unresolved,X1086
-D010,D,First-class rooms forward of side passages · starboard,C,15.24,24.0,6.68,14,-5.9436,Love 006 · forward of third cabin group · division unresolved,X1664
+D007,D,Longitudinal alley · port,R,19.44,48.69,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649 X1654 X1670 X1671 X1673
+D008,D,Longitudinal alley · starboard,R,19.44,48.69,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1617 X1618 X1619 X1650 X1651 X1652 X1653 X1664 X1667 X1672
+D009,D,Port D-10 and D-12 · reserve,C,20.365,24,-14,-6.74,-5.9436,Love 006 · reserve only,X1674 X1675
+D010,D,Starboard D-9 and D-11 · reserve,C,20.365,24,6.68,14,-5.9436,Love 006 · reserve only,X1676 X1677
 D011,D,"Uptake, fan and aft bath reservations",S,30.41,48.69,-3.04,3.02,-5.9436,Love 006 · internal divisions unresolved,X1654
 D012,D,Port first-class gangway entrance,R,48.69,59.75,-14,-7.6,-5.9436,plan envelope,X350 X351 X950 X951 X1226 X1665
 D013,D,Forward Grand and lift landing,R,52.9,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X130 X131 X134 X135 X138 X139 X350 X353 X1665 X1666
@@ -312,10 +312,10 @@ D051,D,Second-class rooms between side passages 1 and 2 · port,C,180.305,187.49
 D052,D,Second-class rooms between side passages 1 and 2 · starboard,C,180.305,187.545,4.25,14,-5.9436,estimate · unentered accommodation,X821
 D053,D,After second-class staircase and landing,R,176.03,187.15,-2.9,2.9,-5.9436,model · stair enclosure · fit inferred,X076 X077 X079 X383 X1132 X1133
 D054,D,No. 5 hatch trunk and adjacent cabins · reserve,S,187.15,191.58,-2.9,2.9,-5.9436,estimate · projected hatch,X126 X822 X823
-D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X1064
-D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X1065
+D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X1064 X1668
+D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X1065 X1669
 D057,D,Third-class after stair hall,R,201.24,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X1064 X1065 X1235 X1250 X1251 X1252 X1253
-D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X202 X203 X1066 X1235
+D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X202 X203 X1066 X1235 X1668 X1669
 D059,D,Afterpeak stores,H,217,222,-14,14,-5.9436,plan envelope,X1066
 D060,D,Second-class pantry,S,147,151.6,-4.88,3.88,-5.9436,estimate,X389 X397
 D061,D,First-class dining saloon aft · port,P,98.75,107.436,-14,-3.05,-5.9436,plan envelope,X387 X909
@@ -374,10 +374,10 @@ E049,E,Second-class engine-side cabins,C,123.84,141,8.98,14,-8.6868,estimate,X28
 E050,E,Second-class turbine-side cabins,C,141,146.8,8.98,14,-8.6868,estimate,X855
 E051,E,Second-class turbine-side cabins,C,146.8,148.14,8.98,14,-8.6868,estimate,X856
 E052,E,Second-class turbine-side cabins,C,148.14,161.95,7.52,14,-8.6868,estimate,X857
-E053,E,"Forward service, linen and casing",R,21.42,48,-4.4846,6.18,-8.6868,plan envelope,X213 X217 X290 X1087 X1093 X1094 X1117 X1529
+E053,E,"Forward service, linen and casing",R,22.1,48,-4.4846,6.18,-8.6868,Love 006 · comparative D and E · fit inferred,X213 X217 X290 X1087 X1093 X1094 X1117 X1529
 E054,E,Forward Grand Staircase and lifts,R,48,56.79,-4.4846,6.18,-8.6868,plan envelope,X049 X050 X051 X130 X134 X138 X1117 X1136 X1137
-E055,E,Forward Grand Staircase and lifts,R,56.79,62.8,-4.4846,6.18,-8.6868,plan envelope,X049 X101 X111 X118 X858 X859 X1118 X1175 X1176
-E056,E,Baths and second uptake,R,62.8,88,-4.4846,6.18,-8.6868,plan envelope,X221 X225 X1090 X1091 X1118 X1119 X1530
+E055,E,Forward Grand Staircase and lifts,R,56.79,62.8,-4.4846,6.18,-8.6868,plan envelope,X049 X101 X111 X118 X221 X858 X859 X1118 X1175 X1176
+E056,E,Baths and second uptake,R,62.8,88,-4.4846,6.18,-8.6868,plan envelope,X225 X1090 X1091 X1118 X1119 X1530
 E057,E,Dining stair landing,R,88,101,-4.4846,6.18,-8.6868,plan envelope,X084 X085 X086 X087 X113 X114 X229 X860 X861 X1113 X1119 X1120
 E058,E,Third uptake and service,R,101,114.9,-4.4846,6.18,-8.6868,plan envelope,X233 X1111 X1112 X1120 X1121 X1531
 E059,E,Stewards’ stair foot,R,114.9,117.36,-4.4846,6.18,-8.6868,plan envelope,X088 X112 X862 X1121 X1122 X1198
@@ -606,10 +606,10 @@ Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,pla
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X707 X720 X722 X724
 F076,F,Swimming bath showers,S,49.6084,52.3516,5.48,6.85,-11.2776,F upper bath fit · frame and room boundaries inferred,X718 X719
 F077,F,Steam room,P,70.52,73.3828,11.16,14,-11.2776,plan envelope,X704
-D065,D,Forward inboard rooms and stair return · reserve,S,15.24,21.42,-5.51,3.32,-5.9436,Love 006 · reserve · divisions unresolved,X1086
-D066,D,Racquets stair head,R,15.24,21.42,3.32,5.42,-5.9436,estimate · forward partition study,X102 X700
+D065,D,Forward transverse bank D-1 to D-8 · reserve,C,15.24,19.44,-14,14,-5.9436,Love 006 · reserve only,X1086 X1678 X1679 X1680 X1681 X1682 X1683 X1684 X1685
+D066,D,Racquets stair head,R,25.88,26.88,4.22,5.42,-5.9436,Love 006 · comparative D and E · fit inferred,X102 X700 X1596
 E087,E,Forward service return,S,15.7,21.42,-4.4846,3.32,-8.6868,estimate,X1087 X1528
-E088,E,Racquets return landing,R,15.7,21.42,3.32,6.4,-8.6868,plan envelope,X102 X103
+E088,E,Racquets return landing,R,15.7,22.1,3.32,6.18,-8.6868,Love 006 · comparative D and E · fit inferred,X102 X103
 F078,F,Starboard racquets landing,R,15.4,22.1764,3.048,5.29,-11.2776,plan envelope,X103 X701 X702
 Boat078,Boat,Forward gym compartment,S,62,66.22,3.3,8.46,5.6388,estimate,X903
 Boat079,Boat,Pilot room trunk,V,28.32,30.44,0,0.61,5.6388,14b · fit inferred,
@@ -959,7 +959,7 @@ D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D 
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
 F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500
 Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline fitted,X1546
-D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,5.42,-5.9436,Love 006 · opening fitted,X1595 X1596 X1609 X1610 X1611 X1612 X1613 X1644
+D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,4.22,-5.9436,Love 006 · comparative D and E · fit inferred,X1595 X1596 X1609 X1610 X1611 X1612 X1613 X1644
 D085,D,Second-class cross passage between hatches,R,191.58,192.38,-2.9,2.9,-5.9436,D plate · opening fitted,X1597 X1598
 D086,D,No. 6 hatch trunk and adjacent cabins · reserve,S,192.38,198.96,-2.9,2.9,-5.9436,estimate · projected hatch,X127
 D087,D,Second-class side passage 1 · port,R,179.295,180.305,-12.75,-4.25,-5.9436,D plate · end and reveal inferred,X1599
@@ -982,15 +982,15 @@ D103,D,Forward gentlemen’s lavatory,S,26.88,30.41,-3.04,3.02,-5.9436,Love 006 
 D104,D,Starboard return forward of D-43 · reserve,C,26.88,28.792,3.02,5.42,-5.9436,Love 006 · limits uncertain,X1644
 D105,D,First-class side passage 1 · port,R,44.125,44.975,-13.45,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1614 X1620 X1621 X1622 X1623
 D106,D,D-34,C,44.975,48.69,-9.48,-6.74,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1622
-D107,D,First-class side passage 2 · port,R,35.935,36.765,-13.145,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1615 X1624 X1625 X1626 X1627
+D107,D,First-class side passage 2 · port,R,35.935,36.765,-13.29,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1615 X1624 X1625 X1626 X1627
 D108,D,D-26,C,36.765,40.45,-9.48,-6.74,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1626
-D109,D,First-class side passage 3 · port,R,27.685,28.515,-12.72,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1616 X1628 X1629 X1630 X1631
+D109,D,First-class side passage 3 · port,R,27.685,28.515,-12.9,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1616 X1628 X1629 X1630 X1631
 D110,D,D-18,C,28.515,32.2,-9.35,-6.74,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X813 X1630
 D111,D,First-class side passage 1 · starboard,R,44.125,44.975,6.68,13.45,-5.9436,Love 006 · position fitted to shell · closure unknown,X1617 X1632 X1633 X1634 X1635
 D112,D,D-35,C,44.975,48.69,6.68,9.61,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1634
-D113,D,First-class side passage 2 · starboard,R,35.935,36.765,6.68,13.145,-5.9436,Love 006 · position fitted to shell · closure unknown,X1618 X1636 X1637 X1638 X1639
+D113,D,First-class side passage 2 · starboard,R,35.935,36.765,6.68,13.29,-5.9436,Love 006 · position fitted to shell · closure unknown,X1618 X1636 X1637 X1638 X1639
 D114,D,D-27,C,36.765,40.45,6.68,9.61,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1638
-D115,D,First-class side passage 3 · starboard,R,27.685,28.515,6.68,12.72,-5.9436,Love 006 · position fitted to shell · closure unknown,X1619 X1640 X1641 X1642 X1643
+D115,D,First-class side passage 3 · starboard,R,27.685,28.515,6.68,12.9,-5.9436,Love 006 · position fitted to shell · closure unknown,X1619 X1640 X1641 X1642 X1643
 D116,D,D-19,C,28.515,32.2,6.68,9.35,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X814 X1642
 D117,D,D-50,C,39.682,42.845,-5.51,-3.04,-5.9436,Love 006 · fitted bedroom · geometry inferred,X1645
 D118,D,D-48,C,36.47,39.682,-5.51,-3.04,-5.9436,Love 006 · fitted bedroom · geometry inferred,X1646
@@ -1016,17 +1016,23 @@ D126,D,D-30,C,40.45,44.125,-9.48,-6.74,-5.9436,Love 006 · number and entry side
 D127,D,D-32,C,40.45,44.125,-13.45,-9.48,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1621
 D128,D,D-36,C,44.975,48.69,-13.45,-9.48,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1623
 D129,D,D-22,C,32.2,35.935,-9.48,-6.74,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1624
-D130,D,D-24,C,32.2,35.935,-13.145,-9.48,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1625
-D131,D,D-28,C,36.765,40.45,-13.145,-9.48,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1627
+D130,D,D-24,C,32.2,35.935,-13.29,-9.48,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1625
+D131,D,D-28,C,36.765,40.45,-13.29,-9.48,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1627
 D132,D,D-14,C,24.0,27.685,-9.35,-6.74,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1628
-D133,D,D-16,C,24.0,27.685,-12.72,-9.35,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1629
-D134,D,D-20,C,28.515,32.2,-12.72,-9.35,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1631
+D133,D,D-16,C,24.0,27.685,-12.9,-9.35,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1629
+D134,D,D-20,C,28.515,32.2,-12.9,-9.35,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1631
 D135,D,D-31,C,40.45,44.125,6.68,9.61,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1632
 D136,D,D-33,C,40.45,44.125,9.61,13.45,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1633
 D137,D,D-37,C,44.975,48.69,9.61,13.45,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1635
 D138,D,D-23,C,32.2,35.935,6.68,9.61,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1636
-D139,D,D-25,C,32.2,35.935,9.61,13.145,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1637
-D140,D,D-29,C,36.765,40.45,9.61,13.145,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1639
+D139,D,D-25,C,32.2,35.935,9.61,13.29,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1637
+D140,D,D-29,C,36.765,40.45,9.61,13.29,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1639
 D141,D,D-15,C,24.0,27.685,6.68,9.35,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1640
-D142,D,D-17,C,24.0,27.685,9.35,12.72,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1641
-D143,D,D-21,C,28.515,32.2,9.35,12.72,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1643
+D142,D,D-17,C,24.0,27.685,9.35,12.9,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1641
+D143,D,D-21,C,28.515,32.2,9.35,12.9,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1643
+D144,D,D-41,C,20.365,23.067,3.02,5.42,-5.9436,Love 006 · comparative D and E · fit inferred,X1667
+D145,D,D-40,C,20.365,23.83,-5.51,-3.04,-5.9436,Love 006 · lining fitted,X1673
+D146,D,D-38 and D-39 · reserve,C,20.365,23.83,-3.04,3.02,-5.9436,Love 006 · reserve only,X1686 X1687
+D147,D,Forward crossway P4,R,19.44,20.365,-14,-6.74,-5.9436,Love 006 · lining fitted,X1670 X1674 X1675 X1678 X1679
+D148,D,Forward crossway between alleys,R,19.44,20.365,-5.51,5.42,-5.9436,Love 006 · lining fitted,X1671 X1672 X1680 X1681 X1682 X1683 X1686 X1687
+D149,D,Forward crossway S4,R,19.44,20.365,6.68,14,-5.9436,Love 006 · lining fitted,X1664 X1676 X1677 X1684 X1685

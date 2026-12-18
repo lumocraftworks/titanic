@@ -4,6 +4,25 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Vector3} from 'three'
 
+import {q} from './walk.js'
+
+// Between successive sheer stations the deck is exactly linear in s.
+// Keep the original 550 mm maximum camber chord and split at every
+// change of longitudinal slope, including those inside a room.
+export function deckBand({data,triangle,base},a,l,b,r){
+ data.floor.push([a,l,b,r])
+ const rows=[a,...q.sheer.map(([s])=>s).filter(s=>s>a&&s<b),b]
+ const m=Math.ceil((r-l)/.55)
+ for(let j=1;j<rows.length;j++)for(let k=0;k<m;k++){
+   const s=rows[j-1],t=rows[j],x=l+(r-l)*k/m,y=l+(r-l)*(k+1)/m
+   for(const [key,h] of [['floor',0],['ceiling',2.512]]){
+     const [u,v,w,e]=[[s,x],[t,x],[t,y],[s,y]].map(([i,z])=>[z,-i,base(i,z)+h])
+     if(!h){triangle(key,u,v,w);triangle(key,u,w,e)}
+     else{triangle(key,u,e,w);triangle(key,u,w,v)}
+   }
+ }
+}
+
 export async function entrance336({data,triangle,base,officeWall}){
  const [screen]=data.links.X416,back=data.cells['Port Grand return'][1][0]
  const cells=data.cells,walls=data.walls
@@ -38,19 +57,7 @@ export async function entrance336({data,triangle,base,officeWall}){
                     [purser,'Seat',11.88,59.33,.49,.49,1,0])
  // Keep the actual deck opening for the stair. The central rectangle
  // is deliberately outside this one-level walker's supported surface.
- function band(a,l,b,r){
-   data.floor.push([a,l,b,r])
-   for(let j=0,n=Math.ceil((b-a)/.55);j<n;j++){
-     for(let k=0,m=Math.ceil((r-l)/.55);k<m;k++){
-       const s=a+(b-a)*j/n,t=a+(b-a)*(j+1)/n,x=l+(r-l)*k/m,y=l+(r-l)*(k+1)/m
-       for(const [key,h] of [['floor',0],['ceiling',2.512]]){
-         const vertices=[[s,x],[t,x],[t,y],[s,y]].map(([u,v])=>[v,-u,base(u,v)+h])
-         const [p,q,w,e]=vertices
-         triangle(key,p,q,w);triangle(key,p,w,e)
-       }
-     }
-   }
- }
+ const band=(...args)=>deckBand({data,triangle,base},...args)
  // Six chairs along the forward screen, three settees and two chairs along
  // the after bulkhead. Enlarge the named hall only where the returns widen.
  const hall='Forward Grand and lifts',step=64.6
@@ -70,10 +77,11 @@ export async function entrance336({data,triangle,base,officeWall}){
  band(60.9,-5.15,back,5.15)
  walls.push([53.205,-3.11,60.975,3.11],[61.03,-.15,61.33,.15])
  // Close the casing side up to the two aft alleys.
- panel(back-.05,-7.03,back+.05,7.03)
+ panel(back-.05,-3.05,back+.05,3.05)
  for(const sign of [-1,1]){
    const x=sign*7.03
-   panel(back+.05,x-.05,cells['Port suite alley'][1][0],x+.05)
+   const far=cells['C-114'][1][0]
+   band(cells['Port suite alley'][1][0],x<0?x:3.05,far,x<0?-3.05:x)
  }
  // The stair void has no lift shaft lining on its after edge.
  // Use the dimensions already fitted between the grilles and stair.

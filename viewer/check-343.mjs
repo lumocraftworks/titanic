@@ -133,10 +133,11 @@ console.log(probes,'vertical tests at the cargo return')
 let supported=0,blocked=0
 for(const offset of [-.77,0,.77,1.8])for(let i=0;i<=100;i++){
  const u=210.35+i*.05
- const h=floor(offset,-u,'V') // extrapolated D level only
+ const h=floor(offset,-u,'V') // D support added in study 349
  const v=vertical(offset,u,h-.15,h+1.82)
  if(v.some(o=>Math.abs(o.p.y-h)<.03))supported++
  if(v.some(o=>o.p.y>h+.03))blocked++
 }
 console.log('D offset samples of 404, within 30 mm of support',supported,'head obstructions',blocked)
-assert.equal(supported,0,'Review the newly fitted D surface against the steering return')
+// Study 349 fills the old support gap. Obstructions still matter.
+assert.equal(supported,404,'Check the D surface fitted in study 349')

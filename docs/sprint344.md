@@ -4,6 +4,8 @@
 
 The [336 entrance](sprint336.md) and the forward cabins remain a separate study. The after edge now meets the active C-59 and C-66 after wall at 79.30 m. The comparison retains the 0.9144 m frame interval and 50 mm fitting allowance of [309](sprint309.md).
 
+[Study 348](sprint348.md) continues into the washrooms and reviews four open crossings and the two former gangway estimates. The counts below record the suite stage.
+
 ## Placement evidence
 
 Use [inquiry exhibit 14b, NARA 5722336](https://catalog.archives.gov/id/5722336) and the [full scan, page 2](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_%28page_2%29.jpg). On the 13,249 × 11,481 image inspect 723 × 276 at (7230,10015) for the starboard run and the parallel row at the top of the C strip for port. The bow is right. The sitting-room door swings and the short wall between bath and WC are visible. The W.R. compartments sit between the bedrooms inboard of the bath passage.

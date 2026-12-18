@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 776" role="img" aria-labelledby="title desc">
+<title id="title">Study 353 · D Deck crossway between port and starboard</title>
+<desc id="desc">Continuous transverse route with a light at each end. Fourteen entrances along this route still have solid walls. D-40 and D-41 open independently to the alleys. The upper racquets stair occupies the notch in D-41.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#183753;text-anchor:middle}
+.h{font-size:29px;font-weight:bold}.s{font-size:15px}.b{font-weight:bold}.l{text-anchor:start}
+</style>
+<rect width="1280" height="776" fill="white"/>
+<text class="l h" x="65" y="48">D Deck   /   The forward crossway and the racquets stair</text>
+<text class="l" x="65" y="84">Study 353    ·    Bow up    ·    Port to the left    ·    Starboard to the right    ·    Metres aft of the forecastle break</text>
+<rect x="71.9" y="134" width="1136.2" height="158.24" fill="#eaf0f6" stroke="none" stroke-width="1.8"/>
+<rect x="71.9" y="292.24" width="1136.2" height="42.55" fill="#def3ec" stroke="#183753" stroke-width="1.8"/>
+<rect x="71.9" y="334.79" width="258.06" height="167.21" fill="#eaf0f6" stroke="#183753" stroke-width="1.8"/>
+<rect x="947.28" y="334.79" width="260.82" height="167.21" fill="#eaf0f6" stroke="#183753" stroke-width="1.8"/>
+<rect x="500.16" y="334.79" width="278.76" height="159.39" fill="#eaf0f6" stroke="#183753" stroke-width="1.8"/>
+<rect x="386.54" y="494.18" width="392.38" height="94.3" fill="#f3f4f5" stroke="#183753" stroke-width="1.8"/>
+<rect x="329.96" y="294.08" width="56.58" height="340.4" fill="#def3ec" stroke="none" stroke-width="1.8"/>
+<path d="M329.96 334.79 L329.96 588.48" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M386.54 334.79 L386.54 588.48" stroke="#183753" stroke-width="2" fill="none"/>
+<rect x="889.32" y="294.08" width="57.96" height="340.4" fill="#def3ec" stroke="none" stroke-width="1.8"/>
+<path d="M889.32 334.79 L889.32 588.48" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M947.28 334.79 L947.28 588.48" stroke="#183753" stroke-width="2" fill="none"/>
+<rect x="386.54" y="588.48" width="502.78" height="46.0" fill="#def3ec" stroke="none" stroke-width="1.8"/>
+<path d="M71.9 502 L329.96 502" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M947.28 502 L1208.1 502" stroke="#183753" stroke-width="2" fill="none"/>
+<text x="640" y="177.18" class="b">D-1 to D-8    /    Forward cabin bank reserved</text>
+<text x="640" y="210.76" class="">The printed thresholds are traceable. Partitions and doors still need fitting.</text>
+<text x="203.46" y="416.84" class="b">D-10 and D-12</text>
+<text x="1076.54" y="416.84" class="b">D-9 and D-11</text>
+<text x="640" y="416.84" class="b">D-38 and D-39</text>
+<text x="203.46" y="441.22" class="s">Reserved</text>
+<text x="640" y="441.22" class="s">Reserved</text>
+<text x="1076.54" y="441.22" class="s">Reserved</text>
+<circle cx="286.62" cy="334.79" r="5.8" fill="#ad4a09"/>
+<text x="286.62" y="360.03" class="s">D-10</text>
+<circle cx="151.82" cy="334.79" r="5.8" fill="#ad4a09"/>
+<text x="151.82" y="360.03" class="s">D-12</text>
+<circle cx="986.55" cy="334.79" r="5.8" fill="#ad4a09"/>
+<text x="986.55" y="360.03" class="s">D-9</text>
+<circle cx="1136.7" cy="334.79" r="5.8" fill="#ad4a09"/>
+<text x="1136.7" y="360.03" class="s">D-11</text>
+<circle cx="153.34" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="153.34" y="277.0" class="s">D-8</text>
+<circle cx="299.57" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="299.57" y="277.0" class="s">D-6</text>
+<circle cx="442.75" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="442.75" y="277.0" class="s">D-4</text>
+<circle cx="586.69" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="586.69" y="277.0" class="s">D-2</text>
+<circle cx="699.15" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="699.15" y="277.0" class="s">D-1</text>
+<circle cx="843.99" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="843.99" y="277.0" class="s">D-3</text>
+<circle cx="979.73" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="979.73" y="277.0" class="s">D-5</text>
+<circle cx="1134.43" cy="292.24" r="5.8" fill="#ad4a09"/>
+<text x="1134.43" y="277.0" class="s">D-7</text>
+<circle cx="548.61" cy="334.79" r="5.8" fill="#ad4a09"/>
+<text x="548.61" y="360.03" class="s">D-38</text>
+<circle cx="720.38" cy="334.79" r="5.8" fill="#ad4a09"/>
+<text x="720.38" y="360.03" class="s">D-39</text>
+<rect x="783.2" y="337.78" width="35.42" height="89.88" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="862.43" y="338.01" width="23.69" height="77.28" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="782.09" y="442.43" width="24.93" height="36.34" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="821.47" y="338.01" width="32.66" height="17.94" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="812.32" y="497.4" width="19.14" height="21.16" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<path d="M889.32 420.58 L889.32 452.78" stroke="#def3ec" stroke-width="5" fill="none"/>
+<path d="M889.32 452.78 L857.12 452.78" stroke="#006757" stroke-width="3" fill="none"/>
+<text x="834.12" y="410.4" class="b">D-41</text>
+<rect x="390.82" y="337.78" width="35.42" height="89.88" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="473.27" y="338.93" width="23.69" height="84.18" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="472.05" y="446.11" width="24.93" height="36.34" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="426.79" y="338.01" width="32.66" height="17.94" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<rect x="390.45" y="473.71" width="28.06" height="17.02" fill="#c3d2de" stroke="none" stroke-width="1.8"/>
+<path d="M386.54 430.93 L386.54 463.13" stroke="#def3ec" stroke-width="5" fill="none"/>
+<path d="M386.54 463.13 L418.74 463.13" stroke="#006757" stroke-width="3" fill="none"/>
+<text x="443.35" y="410.4" class="b">D-40</text>
+<path d="M778.92 494.18 L809.65 494.18" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M809.65 494.18 L809.65 521.78" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M809.65 521.78 L834.12 521.78" stroke="#183753" stroke-width="2" fill="none"/>
+<rect x="834.12" y="459.08" width="55.2" height="129.4" fill="#fff1d7" stroke="#183753" stroke-width="1.8"/>
+<path d="M834.12 460.97 L889.32 460.97" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 472.56 L889.32 472.56" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 484.15 L889.32 484.15" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 495.74 L889.32 495.74" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 507.34 L889.32 507.34" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 518.93 L889.32 518.93" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 530.52 L889.32 530.52" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 542.11 L889.32 542.11" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 553.7 L889.32 553.7" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 565.3 L889.32 565.3" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M834.12 576.89 L889.32 576.89" stroke="#956400" stroke-width="1" fill="none"/>
+<path d="M860.8 576.98 L860.8 474.4" stroke="#183753" stroke-width="4" fill="none"/>
+<path d="M851.14 489.12 L860.8 474.4" stroke="#183753" stroke-width="3" fill="none"/>
+<path d="M870.46 489.12 L860.8 474.4" stroke="#183753" stroke-width="3" fill="none"/>
+<path d="M71.9 300.06 L71.9 324.9" stroke="#1382ac" stroke-width="8" fill="none"/>
+<path d="M1208.1 300.06 L1208.1 324.9" stroke="#1382ac" stroke-width="8" fill="none"/>
+<text x="200.7" y="317.94" class="b">P4   ·   19.85 m</text>
+<text x="1079.3" y="317.94" class="b">S4   ·   19.90 m</text>
+<text x="640" y="317.94" class="b">Through crossway    /    0.845 m fitted clear</text>
+<text x="582.73" y="551.62" class="">Forward baths</text>
+<text x="640" y="616.48" class="">Cross passage to the stair</text>
+<path d="M386.54 634.48 L889.32 634.48" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M876.9 545.7 L997.42 576.52" stroke="#183753" stroke-width="2" fill="none"/>
+<text x="1082.98" y="587.04" class="">Down to E</text>
+<text x="1082.98" y="610.5" class="s">Four treads under D-41</text>
+<path d="M74.2 582.04 L166.2 582.04" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M74.2 576.52 L74.2 587.56" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M120.2 576.52 L120.2 587.56" stroke="#183753" stroke-width="2" fill="none"/>
+<path d="M166.2 576.52 L166.2 587.56" stroke="#183753" stroke-width="2" fill="none"/>
+<text x="120.2" y="612.8" class="s">2 m</text>
+<circle cx="76" cy="686" r="6" fill="#ad4a09"/>
+<text x="94" y="692" class="l">Printed opening, still closed</text>
+<path d="M365 686H397" stroke="#006757" stroke-width="4"/>
+<text x="410" y="692" class="l">Working door</text>
+<path d="M568 686H600" stroke="#1382ac" stroke-width="7"/>
+<text x="613" y="692" class="l">Existing light with new lining</text>
+<rect x="908" y="675" width="28" height="20" fill="#def3ec"/>
+<text x="948" y="692" class="l">Passage</text>
+<text x="65" y="742" class="l s">White Star Line    ·    Vincent M. Love Collection L2021.003.002, image 6    ·    Room dimensions are fitted. Other rooms and hull omitted.</text>
+</svg>

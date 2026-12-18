@@ -5,31 +5,14 @@ export function suites344(p,{gate,items}){
  for(const hand of [-1,1]){
    const port=hand<0,q=port?'Port':'Starboard',room=port?64:57
    const near='C-'+room,far='C-'+(room+2),suite=q+' suite alley'
-   const wardrobe=q+' wardrobe '+room,pass=q+' bath lobby '+room
-   const wc=q+' WC '+room,bath=q+' bath '+room
    const part=(name,u,v,x,y)=>cells[name]=[[u,hand*x],[v,hand*x],[v,hand*y],[u,hand*y]]
    const fit=(n,k,x,s,w,d,sign,axis)=>items.push([n,k,x*hand,s,w,d,sign,axis])
    const door=(id,s,x,axis,w,h,side)=>gate('X'+id,s,x*hand,axis,w,h,side)
    cells[suite][1][0]=cells[suite][2][0]=end
-   part(wardrobe+' fore',front,b,8.33,9.885)
-   part(wardrobe+' aft',b,back,8.33,9.885)
-   cells[pass]=[[front,hand*9.885],[back,hand*9.885],[back,hand*10.88],
-                [a,hand*10.88],[a,hand*11.82],[front,hand*11.82]]
-   part(wc,front,a,11.82,13.57)
-   part(bath,a,back,10.88,13.57)
+   sharedBath({cells,q,hand,room,part,fit,door},[front,a,b,back],
+              port?[518,517,522,521,525,526]:[519,520,523,524,574,575])
    part(far,back,end,8.33,13.57)
-   door(port?518:519,front,9.32,'s',.79,hand,1)
-   door(port?517:520,front,10.38,'s',.79,hand,-1)
-   door(port?522:523,back,9.32,'s',.79,hand,-1)
-   door(port?521:524,back,10.38,'s',.79,hand,1)
-   door(port?525:574,(front+a)/2,11.82,'x',.74,-1,hand)
-   door(port?526:575,a,11.38,'s',.77,-hand,1)
    door(port?499:552,76.74,8.33,'x',.86,1,hand)
-   fit(wardrobe+' fore','Press',8.59,74.064,.32,.68,hand,0)
-   fit(wardrobe+' aft','Press',8.59,75.393,.32,.68,hand,0)
-   fit(wc,'WC',13.08,73.822,.76,.57,-hand,0)
-   fit(bath,'Bath',13.046,75.194,.73,1.55,-hand,0)
-   fit(bath,'Basin',11.55,75.744,.73,.48,1,1)
    // The 1 and 3 berths are fore and aft, opposite one another.
    // Keep the existing 1.97 × 0.84 m lower beds on both sides.
    // Sitting-room furniture on the passenger plan. Preserve the working
@@ -55,8 +38,28 @@ export function suites344(p,{gate,items}){
    fit(near,'Seat',11.98,72.177,.49,.49,-1,1)
    fit(far,'Desk',11.314,76.475,.89,.46,-1,1)
    fit(far,'Basin',12.133,76.486,.73,.48,-1,1)
-   fit(far,'Seat',11.36,77.38,.49,.49,-1,1)
-   fit(far,'Sofa',11.087,end-.44,1.72,.66,1,1)
  }
  return end
+}
+
+export function sharedBath({cells,q,hand,room,part,fit,door},[front,a,b,back],ids,aftOpening=.79){
+   const wardrobe=q+' wardrobe '+room,pass=q+' bath lobby '+room
+   const wc=q+' WC '+room,bath=q+' bath '+room
+   part(wardrobe+' fore',front,b,8.33,9.885)
+   part(wardrobe+' aft',b,back,8.33,9.885)
+   cells[pass]=[[front,hand*9.885],[back,hand*9.885],[back,hand*10.88],
+                [a,hand*10.88],[a,hand*11.82],[front,hand*11.82]]
+   part(wc,front,a,11.82,13.57)
+   part(bath,a,back,10.88,13.57)
+   door(ids[0],front,9.32,'s',.79,hand,1)
+   door(ids[1],front,10.38,'s',.79,hand,-1)
+   door(ids[2],back,9.32,'s',.79,hand,-1)
+   door(ids[3],back,10.38,'s',aftOpening,hand,1)
+   door(ids[4],(front+a)/2,11.82,'x',.74,-1,hand)
+   door(ids[5],a,11.38,'s',.77,-hand,1)
+   fit(wardrobe+' fore','Press',8.59,(front+b)/2,.32,.68,hand,0)
+   fit(wardrobe+' aft','Press',8.59,(back+b)/2,.32,.68,hand,0)
+   fit(wc,'WC',13.08,(front+a)/2,.76,.57,-hand,0)
+   fit(bath,'Bath',13.046,(a+back)/2,.73,Math.min(1.55,back-a-.16),-hand,0)
+   fit(bath,'Basin',11.55,back-.364,.73,.48,1,1)
 }

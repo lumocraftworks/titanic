@@ -7,7 +7,9 @@ from doors29 import leaves
 from crew45 import END
 
 PEAK=-26.8
-GATE=.66
+# Study 354. Keep the working side provisional. Both C plans put
+# a central projection across the old opening. See third34.build.
+GATE=1.35
 
 def drive(d,count):
     # Vertical engine study. Crank, crossheads, paired standards and cylinder covers.
@@ -66,7 +68,9 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
             box('shell','chalk',(a+b)/2,s,q.levels[k]+h,b-a,.08,2.72-h)
             if not h:nav['obstacles'].append([k,s-.04,s+.04,a,b])
         door(part('EndLeaf',x,s),.86,2.02)
-        leaves[-1].update(label=label,kind='public',level=k,turn=1 if s<0 else -1)
+        # Both C swing marks lie on the public-room face of the screen.
+        # Use the inner jamb. The exact hinge is an estimate.
+        leaves[-1].update(label=label,kind='public',level=k,turn=1)
         gates.append([k,x,s,label,src,dst])
     def floor(k,a,b):
         last=None
@@ -164,6 +168,6 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
             for i in range(7):
                 d.pipe('buff',[(x+.44*cos(j*tau/24),.44*sin(j*tau/24),z+.13+i*.087) for j in range(25)],.043,True)
     walks.append([[x,s,'L'] for x,s in [(0,-16.38),(0,-24.4),(1.42,-24.4),(1.42,-26.45),(1.28,-26.45),(1.28,-30.8),(0,-30.8)]])
-    walks.append([[x,s,'C'] for x,s in [(q.thirdPublic[3],208.1),(GATE,208.1),(GATE,215.78),(4.8,215.78),(4.8,220)]])
+    walks.append([[x,s,'C'] for x,s in [(q.thirdPublic[3],208.1),(.66,208.1),(.66,212.66),(GATE,212.66),(GATE,215.78),(4.8,215.78),(4.8,220)]])
     for h in (-1,1):
         walks.append([[x,s,'C'] for x,s in [(4.8,215.78),(h*5.32,215.78),(h*5.32,226.66),(h*3.1,226.66)]])

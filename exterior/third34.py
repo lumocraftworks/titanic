@@ -18,7 +18,14 @@ def build(q,nav,box,width):
     def wall(l,r,a,b):
         nav['obstacles'].append(['C',a,b,l,r])
         box('shell','chalk',(l+r)/2,(a+b)/2,z,r-l,b-a,-z)
-    wall(-.045,.045,foot,back)
+    # Study 354. The exhibit and the comparative C plate agree on the
+    # small central projection. Its use and height remain uncertain.
+    nose=back-.94
+    wall(-.045,.045,foot,nose)
+    wall(-.70,.70,nose,nose+.08)
+    for j in [-1,1]:
+        wall(*sorted([j*.62,j*.70]),nose+.08,back)
+    nav['obstacles'].append(['C',nose+.08,back,-.62,.62])
     # The machinery entrance and its bulkhead are in ends46.
     wall(-2.55,2.55,foot-.04,foot+.04)
     for j in [-1,1]:
@@ -88,8 +95,11 @@ def fit(q,nav,batches,deck):
             settle(d,2.15)
     for x in [2.04,5.5,7.99]:
         for s in [209.3,211.64,213.62]:
-            d=furniture('Settle',x,s,1.88,.53)
-            settle(d,1.88)
+            # A shorter, estimated last settle leaves both the stair
+            # aisle and the approach to the displaced door clear.
+            u,length=(2.52,1.36) if x==2.04 and s==213.62 else (x,1.88)
+            d=furniture('Settle',u,s,length,.53)
+            settle(d,length)
     for x in [-2,-5.42,-7.96]:
         for s in [209.73,212.63]:
             d=furniture('Table',x,s,1.56,.75)

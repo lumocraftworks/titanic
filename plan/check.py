@@ -22,20 +22,36 @@ for i,v in links.items():
     assert all(i in rooms[j]['access'] for j in v['spaces'])
     for d,s,x,*_ in v['points']:
         def contains(r):
-            a,b,l,t=r['box']
-            return r['deck']==d and a-.001<=s<=b+.001 and l-.001<=x<=t+.001
+            def inside(box):
+                a,b,l,t=box
+                return a-.001<=s<=b+.001 and l-.001<=x<=t+.001
+            return r['deck']==d and any(inside(r[k]) for k in ('box','returnBox','aftBox') if k in r)
         assert any(contains(rooms[j]) for j in v['spaces']),(i,d,s,x)
-    if v['kind'] not in ['shell','bulkhead']:
+    if v['kind'] not in ['shell','bulkhead','closed boundary','review']:
         edges.append(occupied.intersection(v['spaces']))
-seen={next(iter(occupied))}
-while True:
-    previous=len(seen)
-    for edge in edges:
-        if seen&edge:seen.update(edge)
-    if previous==len(seen):break
-assert seen==occupied,occupied-seen
+# Reservation adjacency, excluding bulkhead doors even if operable.
+# Report each isolated component separately. Never invent an edge to pass.
+def component(seed):
+    seen={seed}
+    while True:
+        previous=len(seen)
+        for edge in edges:
+            if seen&edge:seen.update(edge)
+        if previous==len(seen):return seen
+bath={'F023','F024','F025','F026','F027','F028','F075','F076','G025'}
+unlinked=[{'A077'},{'D009'},{'D065'},{'D146'},bath]
+# These reservations have only review marks or their boundary is shut.
+unlinked.extend({key} for key in 'D010 D011 D051 D052 D095 D096 D097 D098 D104 E062 F052'.split())
+for group in unlinked:
+    assert component(min(group))==group,(group,component(min(group))-group)
+outside=occupied-component('C017')
+assert outside==set.union(*unlinked),sorted(outside)
+for key,other in [('X153','F080'),('X154','F033')]:
+    assert links[key]['kind']=='bulkhead' and set(links[key]['spaces'])=={'F023',other}
+    assert other not in outside
+print('Separate without bulkhead doors',sorted(outside))
 types=Counter(l['kind'] for l in links.values())
-assert types['bulkhead']==34 and types['flight']==117 and types['ladder']==23
+assert types['bulkhead']==32 and types['flight']==120 and types['ladder']==24,types
 points=sum(len(v['points']) for v in links.values())
 for filename,count in [('access',points),('spaces',len(rooms))]:
     with (root/(filename+'.csv')).open() as f:assert len(list(csv.DictReader(f)))==count
@@ -61,4 +77,8 @@ for kind,source in [('threshold','passenger'),('door','cabinLeaves')]:
         assert l['points']==[[d,s,x]] and len(l['spaces'])==2,l
         if kind=='threshold':
             assert l['width']==row[3]
-            assert not any(set(j['spaces'])==set(l['spaces']) and j['kind']=='open edge' for j in links.values())
+            for j in links.values():
+                if set(j['spaces'])==set(l['spaces']) and j['kind']=='open edge':
+                    # Study 337: an arch and an entrance on different walls.
+                    assert (l['id'],j['id']) in [('X350','X1665'),('X353','X1666')],(l,j)
+                    assert abs(l['points'][0][1]-j['points'][0][1])>6

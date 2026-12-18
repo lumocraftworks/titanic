@@ -130,6 +130,10 @@ for u,v in combinations(spaces,2):
     assert min(b,e)-max(a,c)<.001 or min(r,n)-max(l,m)<.001,(u['id'],v['id'])
 byid={o['id']:o for o in spaces}
 links=connections(q,nav,layout)
+# Preserve the original seed for the inferred links so later IDs are stable.
+racquets346=next(v for v in links if v['name']=='Racquets D')
+points346=racquets346['points']
+racquets346['points']=[['E',16.65,3.98,'CourtE'],['D',19.92,3.98,'d']]
 # Publish new machinery stairs after the existing door IDs.
 board=next(v for v in links if v['name']=='Switchboard gallery')
 links.remove(board)
@@ -465,7 +469,10 @@ for ident,a,b in [('C001',-36.5,-26.8),('C002',-26.8,-18.55),('C075',214.48,230.
     fit=spaces.pop()
     o.update(box=fit['box'],strip=fit['strip'],grade='14b · machinery envelope inferred')
 for k,x,s,name,src,dst in nav['endDoors']:
-    links.append(dict(kind='door',name=name,width=.9,grade='model · machinery access inferred',
+    basis='model · machinery access inferred'
+    if name=='Steering engines':
+        basis='model · side disputed · comparative C starboard · exhibit 14b port · swing inferred'
+    links.append(dict(kind='door',name=name,width=.9,grade=basis,
                       points=[['C',s,x,k]],spaces=[f'C{src:03}',f'C{dst:03}']))
 # Study 277. Allocate before extending the E hall so the automatic
 # adjacency proposals keep their established identifiers.
@@ -1352,6 +1359,9 @@ import casing328
 casing328.register(q,nav,spaces,byid,links,add)
 import tandem_chart331
 tandem_chart331.register(nav,byid,spaces,links,add)
+racquets346['points']=points346
+import notch_chart346
+notch_chart346.register(byid,links,spaces,add,fit282)
 # Study 300. Reuse the two projected service IDs without renumbering the ship.
 for i,name in [(192,'Linen service'),(320,'Galley staff')]:
     item=links[i-1]
@@ -1368,6 +1378,43 @@ edge295=links[1033]
 assert edge295['id']=='X1034' and edge295['kind']=='door' and edge295['name']=='Service recess'
 edge295.update(kind='open edge',name='Port promenade beside No. 2 casing',
                grade='14b · continuous promenade · atlas boundary inferred',width=5.4)
+# Study 348. Keep the old side markers available for review. At this
+# exact station exhibit 14b shows two short branches with L ends.
+# The passenger plan gives no passenger gangway through either one.
+for i348,x348 in [(980,-13.24),(1014,13.24)]:
+    former348=links[i348-1]
+    assert former348['id']==f'X{i348}' and former348['kind']=='shell'
+    assert former348['points']==[['C',57.1,x348]]
+    former348.update(kind='review',name='Former gangway estimate · '+('port' if x348<0 else 'starboard'),
+                     grade='review position only · 14b and White Star print show a branch end here')
+# Study 351. The E reservation moved with the forward Grand. Keep this
+# unverified projection for comparison only, never as a stair to F.
+mark351=links[220]
+assert mark351['id']=='X221' and mark351['kind']=='proposed'
+assert mark351['spaces']==['E056','F030','F031']
+assert mark351['points']==[['E',61.0092,-4],['F',61.0092,-4]]
+assert [r['id'] for r in locate(*mark351['points'][0])]==['E055']
+mark351.update(kind='review',spaces=['E055','F030','F031'],
+               grade='review · upper projection falls inside Grand reserve · no passage established')
+# Study 349. D055/056 include the passages beside the after landing.
+# Reuse the two projected side doors. The rear centre has no proven opening.
+for hand349,i349,side349 in [(-1,1064,'D055'),(1,1065,'D056')]:
+    door349=links[i349-1]
+    assert door349['id']==f'X{i349}' and door349['spaces']==[side349,'D057']
+    leaf349,=[d for d in nav['leaves'] if d.get('study')==349 and d['x']*hand349>0]
+    assert abs(leaf349['s']-208.58)<.001 and abs(leaf349['x']-4.40*hand349)<.001
+    door349.update(name=leaf349['label'],points=[['D',208.58,4.40*hand349,'V']],
+                   width=.86,grade='model · comparative D plan · swing and width inferred')
+    links.append(dict(id='X%03d'%(len(links)+1),kind='open edge',
+                      name=leaf349['label']+' · aft',spaces=[side349,'D058'],
+                      points=[['D',209.32,5.10*hand349,'V']],width=1.30,
+                      grade='comparative D plan · open passage · width inferred'))
+centre349=links[1234]
+assert centre349['id']=='X1235' and centre349['kind']=='proposed door'
+centre349.update(name='After landing centre · unconfirmed',
+                 grade='review · solid partition in model · use side doors')
+import cross_chart353
+cross_chart353.register(byid,spaces,links,add)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

@@ -3,8 +3,11 @@ from math import sin,cos,tau
 from forward299 import height,PORT,STBD
 
 # Station, inner lining, passage width between the wall centre planes.
-# Keep the last crossway beside the racquets stair for a separate study.
-STATIONS=((44.55,13.45,.85),(36.35,13.145,.83),(28.10,12.72,.83))
+# Study 353 treats the continuous fourth crossway separately.
+# Study 345. Branch and after room widths. The forward rooms open
+# towards these limits from narrower linings at the next bulkhead.
+STATIONS=((44.55,13.45,.85),(36.35,13.29,.83),(28.10,12.90,.83))
+FORWARD=(13.45,13.145,12.72)
 W=.05
 
 def lanes():
@@ -13,8 +16,19 @@ def lanes():
             key=('P' if hand<0 else 'S')+str(n)
             yield key,hand,wall,hand*x,s,s-width/2,s+width/2
 
+def lining(key,side,t):
+    from tandem331 import LIMITS
+    if key in ("P4","S4"):return side
+    i=int(key[1])-1
+    s,edge,width=STATIONS[i]
+    limit=LIMITS[i][0]
+    at=(t-limit)/(s-width/2-limit)
+    return (1 if side>0 else -1)*(FORWARD[i]+(edge-FORWARD[i])*min(1,max(0,at)))
+
 def spans(start,stop):
     # Clear breaks for the passage mouths including the casing returns.
+    from cross353 import AFT
+    start=max(start,AFT)
     for s,_,width in reversed(STATIONS):
         yield start,s-width/2+W
         start=s+width/2-W
@@ -42,8 +56,10 @@ def build(q,nav,area,wall,floor,cover,header):
 
 def reveals(q,skin,register,sheer,deck,absolute):
     from tandem331 import lights
-    for key,k,entry,end,s,a,b in [*lanes(),*lights()]:
-        def level(t):return deck(end,t,'d')+height(q,t)-q.levels['d']
+    from cross353 import ends
+    for key,k,entry,end,s,a,b in [*lanes(),*lights(),*ends()]:
+        def edge_at(t):return lining(key,end,t)
+        def level(t):return deck(edge_at(t),t,'d')+height(q,t)-q.levels['d']
         datum=level(s)-sheer(s)
         ports=register['port' if k<0 else 'starboard']['ports']
         [(h,D)]=[(h,D) for u,h,D in ports if u==s and 1.40<h-datum<1.9]
@@ -59,11 +75,11 @@ def reveals(q,skin,register,sheer,deck,absolute):
             # the glass or shrinking the clear aperture.
             t=s+((b-s) if u>0 else (s-a))*u/m
             low=level(t)
-            high=deck(end,t,'C')-.11
-            edge=(end,t,low+(high-low)*(.5+.5*v/m))
+            high=deck(edge_at(t),t,'C')-.11
+            edge=(edge_at(t),t,low+(high-low)*(.5+.5*v/m))
             collar=(k*(skin.x(s+lip*u,z+lip*v)-.036),s+lip*u,z+lip*v)
-            assert abs(collar[0])-abs(end)>.10
-            def ring(r,depth):return (end-k*depth,s+r*u,z-.09+r*v)
+            assert abs(collar[0])-abs(edge_at(s+lip*u))>.10
+            def ring(r,depth):return (edge_at(s+r*u)-k*depth,s+r*u,z-.09+r*v)
             rows.append([collar,ring(.302,0),ring(.311,.018),ring(.337,0),edge])
         for prev,curr in zip(rows[-1:]+rows[:-1],rows):
             for j,material in enumerate(('chalk','deck','deck','chalk')):

@@ -71,14 +71,14 @@ def shape(o):
 for o in spaces:shape(o)
 # Wire overlays can be shown independently of the broad room envelopes.
 from access import LEVELS
-fits={d:collection('Inferred subdivisions · '+d,decks[d]) for d in 'EFG'}
+fits={d:collection('Inferred subdivisions · '+d,decks[d]) for d in 'DEFG'}
 for i,(k,a,b,l,r,name) in enumerate(nav['lowerRooms'],1):
     d=LEVELS[k]
     verts=[]
     for h in (0,2.02):
         for x,s in ((l,a),(r,a),(r,b),(l,b)):
             z=floor(d,s)
-            if d!='E':
+            if d not in ('D','E'):
                 z+=q['levels'][k]-levels[d]
                 if k=='f':
                     u,v=q['forwardGrade']

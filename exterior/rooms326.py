@@ -68,11 +68,13 @@ def outfit(q,nav,batches,deck):
     from doors29 import leaves,record
     from math import cos,sin,tau
     def base(x,s):return deck(x,s,'d')+height(q,s)-q.levels['d']
-    for name,k,wall,back,a,b,s in ROOMS:
+    for name,k,wall,back,a,b,s in (*ROOMS,nav['room346'],nav['room353']):
+        notch=name=='D-41'
+        study=346 if notch else 353 if name=='D-40' else 326
         origin=(wall,s,base(wall,s))
         t=Parts(batches,'InnerLeaf326','bridge',origin,(0,-1))
         record(t,WIDTH,2.025,name,'public')
-        leaves[-1].update(level='d',turn=k,study=326)
+        leaves[-1].update(level='d',turn=k,study=study)
         j=Parts(batches,'InnerFrame326','bridge',origin,(0,-1))
         t.box('deck',0,0,.027,WIDTH,.041,1.998,True)
         j.box('chalk',0,0,2.023,GAP+.10,.118,.10,True)
@@ -82,11 +84,12 @@ def outfit(q,nav,batches,deck):
             for u in [-.307,.307]:t.box('deck',u,sign*.024,.174,.044,.008,1.74,True)
             t.rod('buff',(.265,.023*sign,.99),(.265,.082*sign,.99),.021,True,8)
             t.rod('buff',(.265,.082*sign,.99),(.172,.082*sign,.99),.015,True,8)
-        for ident,kind,x,s,w,d in nav['fit326']:
+        for ident,kind,x,s,w,d in nav['fit'+str(study)]:
             if ident!=name:continue
             # Local +Y is outboard. The bed and the couch have their
             # longer dimensions fore and aft on both sides.
-            t=Parts(batches,'D326'+kind.replace(' ',''),'bridge',(x,s,base(x,s)),(0,k))
+            if notch:k=-1 if kind=='Settee' else 1
+            t=Parts(batches,'D'+str(study)+kind.replace(' ',''),'bridge',(x,s,base(x,s)),(0,k))
             def leg(u,v,h):
                 z=base(x+k*v,s+k*u)-t.origin.z
                 t.rod('deck',(u,v,z-.003),(u,v,h),.024,True,8)
@@ -108,8 +111,8 @@ def outfit(q,nav,batches,deck):
                 cushion(t,'deck',0,0,.326,d-.057,w-.034,.115)
                 cushion(t,'deck',0,-.186,.441,d-.019,.126,.357)
                 for hand in [-1,1]:
-                    t.rod('deck',(hand*.866,-.196,.59),(hand*.866,.203,.545),.037,True,8)
-                    for v in [-.18,.18]:leg(.825*hand,v,.159)
+                    t.rod('deck',(hand*(d/2-.049),-.196,.59),(hand*(d/2-.049),.203,.545),.037,True,8)
+                    for v in [-.18,.18]:leg((d/2-.09)*hand,v,.159)
             elif kind=='Washstand':
                 t.box('deck',0,0,.104,d-.05,w-.044,.628,True)
                 t.box('chalk',0,0,.732,d,w,.054,True)
@@ -119,7 +122,7 @@ def outfit(q,nav,batches,deck):
                 t.box('deck',0,-.22,1.086,d-.075,.076,.724,True)
                 t.box('iron',0,-.171,1.124,d-.167,.021,.625,True)
                 from mirrors220 import plate
-                plate(t,-.1605,1.124,d-.167,.625,'D Deck inner washstand')
+                plate(t,-.1605,1.124,d-.167,.625,name+' washstand' if study!=326 else 'D Deck inner washstand')
                 for j in [-1,1]:
                     t.pipe('buff',[(j*.14,-.178,.786),(j*.14,-.178,.942),(j*.14,-.09,.942),(j*.14,-.09,.91)],.013,True)
                     t.box('deck',j*.18,.244,.148,.321,.021,.53,True)
@@ -130,6 +133,13 @@ def outfit(q,nav,batches,deck):
                 t.rod('buff',(.18*k,0,.673),(.213*k,0,.673),.021,True,8)
                 for u in [-.15,.15]:
                     for v in [-.304,.304]:leg(u,v,.642)
+            elif notch:
+                # The small wardrobe in the step faces forward, clear of
+                # the basin on its port side. The opening hand is unknown.
+                t.box('deck',0,0,.041,d-.024,w,1.794,True)
+                t.box('deck',0,0,1.835,d,w,.051,True)
+                t.box('deck',-d/2,.0,.155,.016,w-.053,1.591,True)
+                t.rod('buff',(-d/2,.12,.95),(-d/2-.036,.12,.95),.013,True,8)
             else:
                 t.box('deck',0,0,.041,d-.024,w,1.794,True)
                 t.box('deck',0,0,1.835,d,w,.051,True)

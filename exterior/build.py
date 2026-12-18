@@ -440,6 +440,12 @@ import tandem331
 tandem331.outfit(q,routes,batches,deck_z)
 import berths332
 berths332.outfit(q,routes,batches,deck_z)
+import support349
+support349.install(q,routes,box)
+import returns349
+first349=len(doors29.leaves)
+returns349.install(q,routes,box,batches,deck_z)
+routes['leaves'].extend(doors29.leaves[first349:])
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308

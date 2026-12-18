@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="785" viewBox="0 0 1060 785" role="img" aria-labelledby="title desc">
+<title id="title">D Deck behind the third-class stair</title>
+<desc id="desc">Plan looking down, with aft to the left. Port and starboard doors open beside the stair. Two passages run around the reserved baths. The peak ladder is separate and the projection of bulkhead P has no proven opening.</desc>
+<rect width="1060" height="785" fill="#fcfaf4"/>
+<g font-family="Arial,sans-serif" fill="#173d50">
+<text x="43" y="44" font-size="27" font-weight="bold">D Deck · Behind the third-class stair</text>
+<text x="1010" y="44" text-anchor="end" font-size="18">← Aft    /    Port above    /    Forward →</text>
+<g transform="translate(0 6)">
+<g fill="#e0ebe7">
+<rect x="255" y="160" width="315" height="432"/>
+<rect x="451" y="93" width="187" height="67"/>
+<rect x="451" y="592" width="187" height="67"/>
+</g>
+<path d="M570 160 H944 V592 H570Z" fill="#eee9db"/>
+<g fill="#cad4d6" stroke="#284b5c" stroke-width="3">
+<path d="M255 160 H434 V301 H255Z M255 451 H434 V592 H255Z"/>
+<path d="M255 344 H408 V408 H255Z M468 263 H570 V489 H468Z"/>
+<path d="M468 352 H570 M468 400 H570 M468 376 H570"/>
+</g>
+<g fill="none" stroke="#284b5c" stroke-width="4">
+<path d="M944 160 H627 M585 160 H570 V592 H585 M627 592 H944"/>
+<path d="M638 160 V93 H451 V160 H255 V592 H451 V659 H638 V592"/>
+<path d="M585 160 V200 M585 592 V552"/>
+<path d="M627 160 A42 42 0 0 1 585 202 M627 592 A42 42 0 0 0 585 550" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M696 246 H842 V506 H696Z M696 376 H842 M711 246 V506 M726 246 V506 M741 246 V506 M756 246 V506 M771 246 V506 M786 246 V506 M801 246 V506 M816 246 V506 M831 246 V506" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#087d79" stroke-width="6" stroke-linejoin="round">
+<path d="M649 282 V225 H606 V126 H515 V224 H451 V322 H282 M649 470 V527 H606 V626 H515 V528 H451 V430 H282 M451 322 V430"/>
+</g>
+<g fill="#087d79">
+<circle cx="282" cy="322" r="7"/><circle cx="282" cy="430" r="7"/><circle cx="649" cy="282" r="7"/><circle cx="649" cy="470" r="7"/>
+</g>
+<g stroke="#a25229" stroke-dasharray="6 5" stroke-width="2" fill="none">
+<path d="M465 68 V676"/>
+<rect x="190" y="377" width="46" height="46"/>
+</g>
+<g font-size="16" text-anchor="middle">
+<text x="771" y="224">Third-class stair</text>
+<text x="521" y="313">Bath</text><text x="521" y="455">Bath</text>
+<text x="331" y="382">Reserved</text>
+<text x="343" y="226">Unfitted</text><text x="343" y="530">Unfitted</text>
+<text x="772" y="553">Landing</text>
+</g>
+<g font-size="17">
+<text x="660" y="117">X1064 · port</text>
+<text x="660" y="643">X1065 · starboard</text>
+<text x="601" y="373">Solid</text>
+<text x="601" y="395">wall</text>
+<g fill="#a25229">
+<text x="43" y="355">C–E ladder</text>
+<text x="43" y="378">No D landing</text>
+<text x="43" y="401">s 216.60</text>
+<text x="43" y="111">P below D · s 211.46</text>
+<path d="M222 107 H462" stroke="#a25229"/>
+</g>
+<text x="43" y="620">Slab stops</text><text x="43" y="643">at s 215.75</text>
+<path d="M155 622 H255 V596" stroke="#294b5d" fill="none"/>
+</g>
+<path d="M44 700 V711 H142 V700" stroke="#294b5d" stroke-width="3" fill="none"/>
+<text x="157" y="714" font-size="17">2 m</text>
+<path d="M255 706 H315" stroke="#087d79" stroke-width="6"/>
+<text x="330" y="713" font-size="17">Tested walk</text>
+<text x="43" y="753" font-size="17">Fitted dimensions. Door swings, passage widths and centre enclosures remain estimates. No tunnel exit established.</text>
+</g></g></svg>

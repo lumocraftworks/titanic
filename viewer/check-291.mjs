@@ -94,7 +94,7 @@ for(const side of ['P','S']){
 assert(near(fit.P(2707),29.95,.02))
 assert(fit.P(2681)<q.funnels[0]&&q.funnels[0]<fit.P(1775))
 const stair=nav.stairs.find(r=>r[0]==='Racquets D')
-assert(fit.S(3131)>stair[5]+3&&fit.S(2954)>stair[5]+5.9)
+assert(Math.abs(fit.S(3131)-nav.notch346[0])<.07&&Math.abs(fit.S(2954)-stair[5])<.08)
 for(const id of ['D009','D010','D011','D065','D104']){
  const [a,b,l,r]=atlas.spaces.find(s=>s.id===id).box
  assert(!nav.areas.some(([k,c,d,u,v])=>k==='d'&&Math.min(b,d)>Math.max(a,c)&&Math.min(r,v)>Math.max(l,u)),id)
@@ -149,7 +149,7 @@ assert(near(q.levels.C-trial(15.24),9*.3048)&&near(trial(48),q.levels.d))
 assert(near(q.levels.C-trial(48),10.5*.3048))
 const rises=h=>Math.ceil((h-q.levels.CourtE)/q.maxRiser)
 assert.equal(rises(q.levels.d),14)
-assert.equal(rises(trial(stair[5])),16)
+assert.equal(rises(trial(stair[5])),15)
 const offsets=[]
 for(const sign of [-1,1]){
  const x=sign*5.8,point=(s,h)=>new Vector3(x,floor(x,-s,'d')+h,s)

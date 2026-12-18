@@ -31,7 +31,7 @@ def build(q,nav,area,face):
     p,i=PORT
     j,t=STBD
     a,b=CROSS
-    def block(mat,l,r,u,v,lower,upper,segments=1):
+    def block(mat,l,r,u,v,lower,upper,segments=1,edge=None):
         # face() adds sheer and camber once. Follow the sheer knuckle at 40.
         nx=ceil((r-l)/2.8)
         ns=max(segments,ceil((v-u)/3.1))
@@ -39,7 +39,7 @@ def build(q,nav,area,face):
         for U,V in zip(cuts,cuts[1:]):
             for k in range(nx):
                 L,R=(l+(r-l)*n/nx for n in (k,k+1))
-                def plane(f):return [(x,s,f(s)) for x,s in [(L,V),(R,V),(R,U),(L,U)]]
+                def plane(f):return [(edge(x,s) if edge else x,s,f(s)) for x,s in [(L,V),(R,V),(R,U),(L,U)]]
                 A,B=plane(lower),plane(upper)
                 face('shell',mat,A[::-1])
                 face('shell',mat,B)
@@ -50,8 +50,8 @@ def build(q,nav,area,face):
     def top(s):return q.levels['C']-.11
     def base(s):return height(q,s)
     def underside(s):return base(s)-.12
-    def floor(l,r,u,v):block('deck',l,r,u,v,underside,base)
-    def cover(l,r,u,v):block('deck',l,r,u,v,lambda s:top(s)-.035,top)
+    def floor(l,r,u,v,edge=None):block('deck',l,r,u,v,underside,base,edge=edge)
+    def cover(l,r,u,v,edge=None):block('deck',l,r,u,v,lambda s:top(s)-.035,top,edge=edge)
     def wall(l,r,u,v):
         nav['obstacles'].append(['d',u,v,l,r])
         block('chalk',l,r,u,v,base,top)
@@ -94,27 +94,12 @@ def build(q,nav,area,face):
     def header331(l,r,u,v):
         block('chalk',l,r,u,v,lambda t:base(t)+2.04,top)
     branches(q,nav,area,wall,floor,cover,header331)
-    for y,s in [(i,FORE),(j,21.42)]:
-        side(y,s,a)
+    for y in (i,j):
         import rooms326
         for start,stop in rooms326.solid_runs(-1 if y<0 else 1,b,48):
             side(y,start,stop)
     rooms326.build(q,nav,area,side,end,block,base,top,cover,floor,edge)
-    # Preserve the current stair footprint until D and E stair symbols can
-    # both be reconciled. Only the landing after the top tread is walkable.
-    area('d',19.92,21.42,3.32,j)
-    floor(3.32,j,19.92,21.42)
-    floor(3.32,5.95,15.4,16.65)
-    floor(4.56,5.95,16.65,FORE)
-    floor(4.56,j,FORE,19.92)
-    cover(3.32,j,15.4,21.42)
-    side(j,15.4,19.92)
-    side(3.32,15.4,21.42)
-    for s in (15.4,21.42):end(s,3.32,j)
-    # Bring the E return up to the new soffit. CourtE remains on its own datum.
-    for x in (3.32,5.95):
-        block('chalk',x-HALF,x+HALF,15.4,21.42,lambda s:q.levels['CourtE'],underside)
-        nav['obstacles'].append(['CourtE',15.4,21.42,x-HALF,x+HALF])
-    for s in (15.4,21.42):
-        block('chalk',3.32,5.95,s-HALF,s+HALF,lambda s:q.levels['CourtE'],underside)
-        nav['obstacles'].append(['CourtE',s-HALF,s+HALF,3.32,5.95])
+    from cross353 import build as crossing
+    crossing(q,nav,area,side,end,block,base,top,floor,cover,edge)
+    from notch346 import build as notch
+    notch(q,nav,area,block,base,top,underside,wall,side,end,cover,floor)

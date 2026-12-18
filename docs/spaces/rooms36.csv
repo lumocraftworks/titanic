@@ -315,3 +315,5 @@ R36-313,F,f,Female Turkish bath attendants,56.18,58.55,-9.01,-7,58.55,-8.08,0.82
 R36-314,F,f,Baggage master and racquets instructor,56.18,58.55,-11.1,-9.01,58.55,-10.08,0.825,2.6513,inferred
 R36-315,F,f,Second steward,56.18,58.55,-13.1,-11.1,58.55,-11.91,0.825,0.6513,inferred
 R36-316,G,g,Registered letters,12.47,15.24,7.56,9.64,15.24,8.95,0.825,0.6314,inferred
+R36-317,D,V,Port after stair return,207.94,211.75,-5.78,-4.4,208.58,-4.4,0.825,1.6821,inferred
+R36-318,D,V,Starboard after stair return,207.94,211.75,4.4,5.78,208.58,4.4,0.825,1.6821,inferred

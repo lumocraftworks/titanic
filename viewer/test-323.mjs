@@ -18,9 +18,10 @@ try{
    await p.screenshot({path:out+'/'+name+'.jpg',quality:85})
    console.log(name,await p.innerText('#where'))
  }
- assert.equal(await p.locator('#jump option').filter({hasText:/^X\d+/}).count(),98)
+ assert.equal(await p.locator('#jump option').filter({hasText:/^X\d+/}).count(),136)
  assert.equal(await p.locator('#jump option').filter({hasText:/^L ·/}).count(),9)
- assert.equal(await p.locator('#jump option').filter({hasText:/^T[PS]?\d+ ·/}).count(),10)
+ assert.equal(await p.locator('#jump option').filter({hasText:/^T[PS]?\d+ ·/}).count(),21)
+ assert.equal(await p.locator('#jump option').filter({hasText:/^C-\d+$/}).count(),79)
  await snap('plan')
  await p.click('#map')
  await snap('entrance')
@@ -29,10 +30,20 @@ try{
  await p.keyboard.up('w')
  await snap('grand')
  for(const [label,name] of [['Forward Grand · stair foot','stair'],['Three lift gates','lifts'],['Service cross passage','service'],['Enquiry counter','enquiry'],
+   ['Cross passage · aft of casing','passage356'],['Ladies’ lavatory · five stalls','lav356'],
+   ['Stewardess station','stewardess356'],['Bath by the cross passage','bath356'],
+   ['Central bath · passage side','centre356'],
+   ['Three baths · crossing','washCrossing'],['Gentlemen’s lavatory','washBasins'],
+   ['Forward bath 1','washBath'],['Starboard return · C-39','branch39'],
    ['C-55 · table and mantel','c55'],['C-62 · sitting room','c62'],['C-57 · bedroom','c57'],['C-64 · bedroom','c64'],
    ['C-57/59 · bath','bath57'],['C-64/66 · bath','bath64']]){
    await p.selectOption('#jump',{label})
    await snap(name)
+ }
+ for(const label of ['C-95','C-103','C-104','C-112','C-61','C-105','C-70','C-107','C-114']){
+   await p.selectOption('#jump',{label})
+   await p.waitForFunction(name=>document.querySelector('#where').innerText.startsWith(name+' ·'),label)
+   await snap(label)
  }
  await p.selectOption('#jump',{label:'X484 · C-35'})
  await p.getByRole('button',{name:'Open X484'}).waitFor()

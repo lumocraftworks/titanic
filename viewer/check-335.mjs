@@ -27,7 +27,7 @@ assert(cargo>O&&cargo<mid&&mid<P&&Math.abs(storeEnd-cargo)<.005)
 
 // Use the same complete offline objects as study 315. Do not infer solid
 // space from missing geometry or identify a hatch from a clear ray.
-const bounds=new Box3(new Vector3(-4,-25,176),new Vector3(4,1,216))
+const bounds=new Box3(new Vector3(-6,-25,176),new Vector3(6,1,217))
 const meshes=[]
 for(const asset of ['shell','after','fine-after','stern','fine-stern']){
  const buf=readFileSync('dist/form/'+asset+'.glb')
@@ -55,7 +55,7 @@ const frame=line.find(h=>h.id==='stern.HoldFrame204.iron')
 assert(!stop&&frame) // 340 removed the artificial stop. No. 6 still blocks the diagonal.
 assert(line.some(h=>h.id==='shell.Hold6.deck')&&line.some(h=>h.id==='shell.Hold6.chalk'))
 const cross=foot.clone().lerp(exit,(P-foot.z)/(exit.z-foot.z))
-const gap=floor(cross.x,-P,'V')-cross.y // V = aft D. Extrapolated, no continuous D floor here.
+const gap=floor(cross.x,-P,'V')-cross.y // V = aft D. Study 349 added support across P.
 assert(gap>1)
 console.log('Direct segment at P below fitted D by',fmt(gap),'m. Former tunnel stop removed.',
             'No. 6 frame',fmt(frame.p.z))

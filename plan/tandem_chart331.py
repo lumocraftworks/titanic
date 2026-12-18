@@ -1,6 +1,6 @@
 """Keep the 24 established opening IDs and resolve the old group envelopes."""
 from tandem331 import LIMITS
-from branches320 import W
+from branches320 import W,lining
 
 def register(nav,byid,spaces,links,add):
     def reserve(ident,a,b,l,r,name,grade):
@@ -26,7 +26,7 @@ def register(nav,byid,spaces,links,add):
         (branch,)= [i for i in gate['spaces'] if byid[i]['kind']=='R']
         (bank,)= [i for i in gate['spaces'] if byid[i]['kind']=='C']
         assert gate['kind']=='review' and abs(gate['points'][0][1]-t)<.001
-        assert abs(gate['points'][0][2]-x)<{'D-17':.558,'D-24':.467,'D-25':.414}.get(name,.38),(name,gate,x)
+        assert abs(gate['points'][0][2]-x)<.38,(name,gate,x)
         # Only the inner cabin immediately aft of each branch inherits
         # the former bank ID. D009/010 retain the unbuilt forward ends.
         keep=bank if not outer and t<a else None
@@ -34,6 +34,10 @@ def register(nav,byid,spaces,links,add):
              (l-.04,r+W) if not outer else (l,r+W) if key[0]=='P' else (l-W,r))
         room=reserve(keep,round(a-W,5),round(b+W,5),left,right,name,
                      'Love 006 · number and entry side printed · dimensions and swing fitted')
+        if outer:
+            for row in byid[room]['strip']:
+                i=1 if x<0 else 2
+                row[i]=round(lining(key,x,row[0]),4)
         gate.update(kind='door',name=name,points=[['D',t,x,'d']],width=width,
                     grade='Love 006 · fitted entry and hand',spaces=[branch,room])
     # Retire no earlier review marker. The starboard remainder had only

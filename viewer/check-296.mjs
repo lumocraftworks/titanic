@@ -1,7 +1,7 @@
 // Compare the two loader paths actually used by the local and published viewers.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {gzipSync} from 'node:zlib'
+import {gzipSync,brotliCompressSync,constants} from 'node:zlib'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {verifyShell} from './pack-shell.mjs'
@@ -44,6 +44,9 @@ assert(after<before&&wire.length<source.length)
 const rawBr=readFileSync('dist/form/shell.glb.br').length
 const packedBr=readFileSync('dist/pages/explore/shell.glb.br').length
 assert(packedBr<rawBr)
+const previousBr=brotliCompressSync(wire,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
+assert(packedBr<previousBr)
+console.log('Study 347 · shell transfer savings (bytes)',previousBr-packedBr)
 const [decoded]=measureAsset('shell',source,triangles,wire)
 assert.equal(decoded*1024*1024,source.length)
 console.log({views,meshes:original.length,triangles,before,after,rawBr,packedBr})

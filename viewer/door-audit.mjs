@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.study===349)return 349
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -63,6 +64,7 @@ for(const {d,level,closed,gate} of rows){
    status=pass?'Partial':'Incorrect'
    const group=d.family==='WatchLeaf'?'Watch':'Machinery'
    basis=pass?group+' threshold clear, fit inferred':'Check '+group.toLowerCase()+' entrance'
+   if(pass&&gate?.id==='X1482')basis='Comparative C starboard, exhibit 14b port. Door side disputed, clear of fitted enclosure.'
  }else if(d.family==='CrewLeaf'){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>
     clear(d.x+t*d.us,-d.s+t*d.ux,d.s===0&&t*d.ux<0?'W':'L'))
@@ -137,6 +139,9 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.family==='BunkerLeaf'){
      status='Partial'
      basis='Hinged bunker access, inspection recess and location inferred'
+   }else if(d.study===349){
+     status=gate?.kind==='door'?'Partial':'Incorrect'
+     basis='D plan side swing, thresholds and rear returns tested, washroom access uncertain'
    }else if(d.family==='LowerLeaf'){
      status='Partial'
      basis='Walked in both directions, partition and fittings inferred'

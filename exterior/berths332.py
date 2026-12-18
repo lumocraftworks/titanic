@@ -1,5 +1,6 @@
 """D Deck first-class tandem rooms. Love 006. Study 332."""
 from forward299 import height
+from branches320 import lining
 
 BED=1.974
 SPAN=.741
@@ -35,9 +36,11 @@ def layout(nav):
             continue
         # Two W symbols stand together, beyond the inboard berth.
         near_shell=abs(door)-start>beam/2
+        def width_at(v):
+            return abs(lining(key,k,(a if j>0 else b)+j*v))-start
         # Leave an aisle between the basin and whichever outer piece
         # faces it. The forward starboard cabin has the least beam.
-        edge=max(1.375,min(1.68,beam-2.15)) if near_shell else min(1.53,beam-2)
+        edge=max(1.375,min(1.68,width_at(length)-2.15)) if near_shell else min(1.53,beam-2)
         pitch=min(.49,(edge-.485)/2) if near_shell else .42
         for i in range(2):
             if compact:
@@ -58,10 +61,14 @@ def layout(nav):
             place('Return',1.63,length-.52,beam-1.65,.056,'door')
             place('Washstand',1.63,length-1.028,.812,.485,'door')
         else:
-            place('Berth 3',beam-SPAN-.021,.627 if near_shell else .035,SPAN,BED,'in')
-            place('Wardrobe',beam-.575,.025 if near_shell else 2.06,.535,.56,'in')
-            place('Drawers',beam-.565,length-.794,.525,.738,'in')
-            place('Return',edge,length-RECESS-.028,beam-edge-.02,.056,'door')
+            # A straight frame must clear the narrow end of its
+            # entire footprint, including its head beside the return.
+            foot=.627 if near_shell else .035
+            place('Berth 3',width_at(foot+BED)-SPAN-.021,foot,SPAN,BED,'in')
+            at=.025 if near_shell else 2.06
+            place('Wardrobe',width_at(at+.56)-.575,at,.535,.56,'in')
+            place('Drawers',width_at(length)-.565,length-.794,.525,.738,'in')
+            place('Return',edge,length-RECESS-.028,width_at(length-RECESS+.028)-edge-.02,.056,'door')
             place('Washstand',edge,length-RECESS-.536,.812 if near_shell else .748,.485,'door')
 
 def outfit(q,nav,batches,deck):

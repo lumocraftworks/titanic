@@ -22,11 +22,11 @@ for(const [id,hand,scale] of [['D007','P',60.40],['D008','S',60.66]]){
  const [start,end,left,right]=room(id).box
  assert(near(left,(ink[5]-2015)/scale,.01)&&near(right,(ink[6]-2015)/scale,.01))
  assert(near(start,19.44)&&end===48.69)
- assert(hand==='P'?right===l:left===r)
+ assert(hand==='P'?right===l:left===5.42&&r===4.22)
  assert(!clear((left+right)/2,-(start-.3),'d'))
 }
 for(const [id,one,two] of [['X1226','D007','D012'],['X699','D008','D014'],
- ['X700','D066','D008'],['X1595','D084','D007'],['X1596','D084','D008']]){
+ ['X700','D066','D008'],['X1595','D084','D007'],['X1596','D084','D066']]){
  const e=link(id)
  assert.equal(e.kind,'open edge')
  assert.deepEqual(e.spaces,[one,two])
@@ -41,7 +41,7 @@ for(const key of ['DPORT299','DCROSS299']){
 }
 assert.match(zone(0,-26.38,'d'),/cross passage/)
 assert.match(zone(-6.125,-40,'d'),/port alley/)
-const paths=[...routes299(),routes33(q)[0].slice(0,14)]
+const paths=[...routes299(),routes33(q)[0].slice(0,12)]
 for(const path of paths)for(const line of [path,[...path].reverse()])for(const speed of [1,3,6]){
  const [[x,s,k],...marks]=line,p={x,y:-s,level:k}
  for(const [u,v,level] of marks){
@@ -105,6 +105,11 @@ for(const id of ['X1226','X699','X700','X1595','X1596']){
      // lengthwise probe now lies inside that wall. Measure its face.
      const wall=cast(x,s-.10,floor(X,-S,'d')+1.6,side,0,0,width/2+.02)[0]
      assert(wall&&label(wall)==='shell.chalk'&&near(wall.distance,width/2,.002))
+   }else if(id==='X1596'&&side===1){
+     // Both sides join the same unbroken after lining. Probe normally
+     // from the landing since the transverse ray starts inside it.
+     const wall=cast(x,s,floor(X,-S,'d')+1.6,0,side,0,width/2+.02)[0]
+     assert(wall&&label(wall)==='shell.chalk'&&near(wall.distance,width/2,.002))
    }else assert(hits.length&&label(hits[0])==='shell.chalk',[id,side,d,hits.map(label)])
  }
 }
@@ -112,7 +117,7 @@ const n=nav.stairs.findIndex(row=>row[0]==='Racquets D')
 const [,lo,hi,x,u,v]=nav.stairs[n]
 const rise=floor(x,-v,hi)-floor(x,-v,lo)
 const steps=Math.ceil(rise/q.maxRiser)
-assert.equal(steps,16)
+assert.equal(steps,15)
 assert(near(floor(x,-v,n),floor(x,-v,hi))&&near(floor(x,-u,n),floor(x,-u,lo)))
 for(let i=0;i<steps;i++){
  for(const [f,mat,offset] of [[.5,'shell.deck',0],[.08,'bridge.Detail.Stair.'+n+'.port',.0085]]){
@@ -132,7 +137,7 @@ const start=node(-6.125,26.38)
 assert(start>=0)
 const reached=new Set([start])
 for(const i of reached)for(const j of graph[i].slice(4))reached.add(j)
-for(const anchor of [[-5.8,57.1],[5.8,57.1],[3.98,16,'CourtE'],[-6.125,19.94]]){
+for(const anchor of [[-5.8,57.1],[5.8,57.1],[4.8,20.68,'CourtE'],[-6.125,19.94]]){
  assert(reached.has(node(...anchor)),anchor)
 }
 // The forward return of D013 used to be more than 2 m from the

@@ -29,8 +29,8 @@ scene.add(lamp)
 const eye=new T.PerspectiveCamera(69,1,.035,110)
 const top=new T.OrthographicCamera(-35,35,20,-20,.1,140)
 top.up.set(-1,0,0)
-top.position.set(0,55,47)
-top.lookAt(0,-4,47)
+top.position.set(0,55,52)
+top.lookAt(0,-4,52)
 const roof=scene.getObjectByName('Study323_ceiling')
 const floor=scene.getObjectByName('Study323_floor')
 const ray=new T.Raycaster()
@@ -45,16 +45,25 @@ const group=label=>{
  selector.append(el)
  return el
 }
-const views=group('Passages'),ends=group('Compare locker heights'),entrances=group('Door approaches')
+const views=group('Passages'),cabins=group('Cabin interiors'),ends=group('Compare locker heights'),entrances=group('Door approaches')
 let blockedUntil=0
 let map=true,seated=false,near=null,drag
 const stops=[
+ ['Cross passage · aft of casing',-6.44,85.05,Math.PI/2,-.13],
+ ['Ladies’ lavatory · five stalls',1.108,83.999,0,-.193],
+ ['Stewardess station',-4.593,83.836,-.674,-.31],
+ ['Central bath · passage side',.42,86.9,-Math.PI/2,-.56],
+ ['Bath by the cross passage',-2.498,82.325,1.205,-.63],
  ['Forward Grand · stair foot',.88,63.5,0],['Three lift gates',0,51.35,Math.PI],
  ['Enquiry counter',7,63.4,Math.PI/2],['Service cross passage',-4.4,50.0476,Math.PI/2],
  ['Grand screen · port',-5.8,51.6,0],['Grand screen · starboard',5.8,51.6,0],
  ['C-55 · table and mantel',11.68,66.57,-2.57,-.29],['C-62 · sitting room',-9.45,68.43,Math.PI*-.41,-.28],
  ['C-57 · bedroom',10.38,72.31,.39],['C-64 · bedroom',-10.38,72.31,-.39],
  ['C-57/59 · bath',11.61,74.852,Math.PI/2,-.52],['C-64/66 · bath',-11.61,74.852,-Math.PI/2,-.52],
+ ['Three baths · crossing',-4.35,24.4444,Math.PI/2,-.15],
+ ['Gentlemen’s lavatory',-.18,27.635,-2.56,-.29],
+ ['Forward bath 1',-1.61,25.47,-2.33,-.66],
+ ['Starboard return · C-39',6.12,57.3628,Math.PI/2],
  ['Forward crossing',0,20.787,-Math.PI/2],['Bath and C-39',7.77,57.36,Math.PI/2],
  ['Port singles',-7.4,61.935,-Math.PI/2],['Sitting room 62',-7.68,68.42,-Math.PI/2],
  ['Sitting room 55',7.68,68.42,Math.PI/2]]
@@ -71,6 +80,7 @@ for(const [name,a,b,x] of data.fronts){
 for(const [n,...v] of stops){
  if(clear(v[0],v[1]))(n.startsWith('L ·')?ends:views).append(new Option(n,JSON.stringify(v)))
 }
+for(const [name,x,s,yaw] of data.starts)cabins.append(new Option(name,JSON.stringify([x,s,yaw,-.24])))
 for(const [id,d] of Object.entries(doors)){
  const sign=d.side,ds=d.axis==='s'?sign:0,dx=sign-ds
  const n=room(d.x+.4*dx,d.s+.4*ds)
@@ -83,7 +93,7 @@ function resize(){
  const a=innerWidth/innerHeight
  eye.aspect=a
  eye.updateProjectionMatrix()
- top.top=Math.max(20,35/a)
+ top.top=Math.max(20,40/a)
  top.bottom=-top.top
  top.right=top.top*a
  top.left=-top.right
@@ -98,6 +108,18 @@ function mode(v){
  $('pose').hidden=v
 }
 mode(true)
+// A trial position is accepted only via the set of checked starts.
+const requested=new URLSearchParams(location.search).get('cabin')
+const entry=data.starts.find(([n])=>n===requested)
+if(entry){
+ const [name,x,s,yaw]=entry
+ if(clear(x,s)&&room(x,s)===name){
+   Object.assign(p,{x,s,yaw,pitch:-.24})
+   mode(false)
+ }
+}
+const ship=$('ship350')
+let previousCabin=null
 $('map').onclick=()=>mode(!map)
 $('pose').onclick=()=>{seated=!seated;$('pose').textContent=seated?'Stand up':'Sit down'}
 $('all').onclick=()=>{
@@ -182,6 +204,15 @@ function run(now){
    lamp.position.copy(eye.position)
  }
  lamp.visible=!map
+ const current=map?null:room(p.x,p.s)
+ if(current!==previousCabin){
+   previousCabin=current
+   ship.hidden=!data.starts.some(([name])=>name===current)
+   if(!ship.hidden){
+     ship.href='../../explore/?start='+current.replace('-','')
+     ship.textContent='Main ship · '+current
+   }
+ }
  $('where').textContent=map?'C Deck · Forward accommodation':(room(p.x,p.s)||'C Deck')+' · '+(seated?'1.15':'1.65')+' m'
  $('hint').textContent=now<blockedUntil?'Approach blocked. Wait for the door to finish moving.':map?'Bow right · Select clear floor or choose a view. C Deck only. Stairs and lifts are shown in section.':navigator.maxTouchPoints?'Drag left side to walk · Drag right side to look':'WASD to walk · Drag to look · E for doors · Shift for 6× · M for plan'
  $('action').hidden=map||!near

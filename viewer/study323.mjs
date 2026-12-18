@@ -92,7 +92,12 @@ for(const [i,a,b,c] of [[40,57.82,60.5632,61.4776],[44,62.392,65.1352,66.0496]])
 import {service336} from './service336.mjs'
 import {suites344} from './suites344.mjs'
 const staff=service336(p)
-const end=suites344(p,staff)
+import {casing352} from './casing352.mjs'
+import {crossing356,crossingEdges356} from './crossing356.mjs'
+const crossing=crossing356(p,staff,casing352(p,staff,suites344(p,staff)))
+const {end}=crossing
+import {wash348,edges348} from './wash348.mjs'
+const wash=wash348(p,staff)
 const trial=pilot319({...p,layout:p.protected},{skinny:true})
 const data={cells:p.cells,links:p.links,doors:{},walls:[],fixtures:[],floor:[]}
 const base=(s,x)=>floor(x,-s,'C')
@@ -191,27 +196,19 @@ for(const m of [...trial.wall,...trial.frames]){
 if(count!==9)throw Error('Expected nine front screens, found '+count)
 // Give the review scene its own deck, stopping at the measured side bands.
 // The central opening and the lift bank are filled by study 336.
-import {entrance336} from './entrance336.mjs'
+import {entrance336,deckBand} from './entrance336.mjs'
 await entrance336({data,triangle,base,officeWall})
+edges348(data,wash)
+crossingEdges356(data,crossing)
 const {X416:[screen]}=p.links
-const cuts=[15.24,26.28,34.25,43.6,screen,56.9056,59.75,66.0496,73.3648,end]
+const cuts=[15.24,wash.back,34.25,44.5612,screen,56.9056,59.75,66.0496,73.3648,crossing.face,crossing.bathBack,end]
 for(let i=1;i<cuts.length;i++){
  const a=cuts[i-1],b=cuts[i]
- const inner=a>=66?7.03:a>=screen?5.15:a>=26.28&&a<43.6?2.8:0
+ const inner=a>=crossing.bathBack?3.05:a>=crossing.face?0:a>=66?3.05:a>=screen?5.15:a>=wash.back&&a<44.5612?2.8:0
  const outer=a>=59.75?13.57:a>=34.25?13.24:12.65
  for(const hand of [-1,1]){
    const l=hand<0?-outer:inner,r=hand<0?-inner:outer
-   data.floor.push([a,l,b,r])
-   const rows=Math.ceil((b-a)/.55),cols=Math.ceil((r-l)/.55)
-   const point=(u,v,h)=>{
-      const s=a+(b-a)*u/rows,x=l+(r-l)*v/cols
-      return [x,-s,base(s,x)+h]
-   }
-   for(let j=0;j<rows;j++)for(let k=0;k<cols;k++)for(const [group,h] of [['floor',0],['ceiling',2.512]]){
-      const u=point(j,k,h),v=point(j+1,k,h),w=point(j+1,k+1,h),t=point(j,k+1,h)
-      if(!h){triangle(group,u,v,w);triangle(group,u,w,t)}
-      else{triangle(group,u,t,w);triangle(group,u,w,v)}
-   }
+   deckBand({data,triangle,base},a,l,b,r)
  }
 }
 const raw=readFileSync('dist/form/shell.glb')
@@ -243,6 +240,8 @@ for(const [n,items] of Object.entries(p.protected)){
  }
 }
 data.fixtures.push(...staff.items)
+import {starts352} from './starts352.mjs'
+data.starts=starts352(data)
 for(const key in mesh)mesh[key]=mesh[key].map(x=>Math.round(x*1e6)/1e6)
 writeFileSync(out+'/structure.json',JSON.stringify(mesh))
 writeFileSync(out+'/trial.json',JSON.stringify(data))

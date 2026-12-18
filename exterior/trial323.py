@@ -9,7 +9,8 @@ out=root/'output/c-deck-323'
 assert bpy.app.background and not bpy.data.filepath,'Start a new background session with --factory-startup'
 sys.path.insert(0,str(root/'exterior'))
 sys.path.insert(0,str(root))
-from fit28 import loose
+from fit28 import loose, PULLMAN
+from unittest.mock import patch
 from fittings import Parts
 
 q=json.loads((root/'exterior/controls.json').read_text())
@@ -61,7 +62,7 @@ nav={'pullman':[],'upper29':[]}
 merged={}
 from mathutils.bvhtree import BVHTree
 from collections import defaultdict
-from math import hypot
+from math import hypot, sin, cos, tau
 from plan.layout313 import inside,edges
 wall=bpy.data.objects['Study323_wall'].data
 structure=BVHTree.FromPolygons([p.co for p in wall.vertices],[tuple(f.vertices) for f in wall.polygons])
@@ -72,10 +73,23 @@ diagnostics={'joints':[],'adjacent':[],'wall_touches':[]}
 # the shared partition. Their profiles here are provisional.
 def parlour(item,batches):
     name,kind,x,s,w,d,sign,axis=item
-    if kind not in ('Table','Mantel'):
+    # Only 1 and 3 are shown in these rooms. Suppress the generic
+    # optional upper for this comparison only. Leave fit28 untouched.
+    if name in ('C-97','C-103','C-105','C-107','C-114') and kind=='Bed':
+        with patch('fit28.PULLMAN',PULLMAN-{97,103,105,107,114}):
+            loose(nav,batches,deck,[item],'C')
+        return
+    if kind not in ('Table','Mantel','Oval'):
         loose(nav,batches,deck,[item],'C')
         return
     p=Parts(batches,'Suite344','C',(x,s,deck(x,s,'C')),(sign,0))
+    if kind=='Oval':
+        for a,b,r in ((0,.046,.16),(.046,.135,.112),(.135,.52,.057),
+                      (.52,.596,.083),(.596,.644,.123)):
+            p.rod('deck',(0,0,a),(0,0,b),r,True,20)
+        p.sweep('deck',[[(w*k*cos(tau*i/24)/2,d*k*sin(tau*i/24)/2,h)
+                         for i in range(24)] for k,h in ((.86,.644),(.99,.686),(1,.715))],True)
+        return
     if kind=='Table':
         for a,b,r in ((0,.037,.254),(.037,.073,.193),(.073,.142,.11),
                       (.142,.46,.078),(.46,.53,.124),(.53,.626,.099),
@@ -134,9 +148,7 @@ for (side,mat),(verts,faces) in merged.items():
 
 # Closed faces are centred at the measured opening, with a separate node
 # per leaf. The detailed panel needs a 44 mm pivot offset in the test viewer.
-for key,r in data['doors'].items():
-    w,h=r['w'],r['h']
-    axis=r['axis']=='s'
+def build_leaf(key,w,h,hand):
     # Keep the two-sided panel treatment used by doors29. Put the
     # handles on the latch edge and keep both sides on one moving node.
     moving={}
@@ -152,10 +164,10 @@ for key,r in data['doors'].items():
         door.box('port',0,face*.034,.18,w-.23,.007,.33)
         for j in range(8):
             door.box('deck',0,face*.041,.19+j*.04,w-.23,.016,.019)
-        u=-r['hand']*(w/2-.068)
+        u=-hand*(w/2-.068)
         door.box('buff',u,face*.026,.872,.054,.02,.198)
         door.rod('buff',(u,0,.99),(u,face*.073,.99),.021)
-        door.rod('buff',(u,face*.073,.99),(u+r['hand']*.115,face*.073,.99),.015)
+        door.rod('buff',(u,face*.073,.99),(u+hand*.115,face*.073,.99),.015)
     vv,ff,mm=[],[],[]
     for (_,mat,_),(verts,faces) in moving.items():
         offset=len(vv)
@@ -171,6 +183,21 @@ for key,r in data['doors'].items():
         obj.data.materials.append(mats[mat])
     for face,mat in zip(obj.data.polygons,mm):
         face.material_index=('deck','port','buff').index(mat)
+    return obj
+
+# Reuse only the local panel and hardware. Each moving node, its
+# cambered sill, head, location and live pivot still belong to one door.
+leaves={}
+for key,r in data['doors'].items():
+    w,h=r['w'],r['h']
+    axis=r['axis']=='s'
+    shape=w,h,r['hand']
+    if shape in leaves:
+        obj=bpy.data.objects.new(key,leaves[shape])
+        scene.collection.objects.link(obj)
+    else:
+        obj=build_leaf(key,*shape)
+        leaves[shape]=obj.data
     # Close the band above the leaf with an independent head.
     top=deck(r['x'],r['s'],'C')+2.195
     y=r['z']+h+.005
@@ -181,11 +208,14 @@ for key,r in data['doors'].items():
     if not axis:head.rotation_euler.z=-1.5707963267948966
     obj.location=(r['x'],-r['s'],r['z'])
     if not axis:obj.rotation_euler.z=-1.5707963267948966
-assert len(data['doors'])==108 and len(data['fixtures'])==367
+assert not set(nav['pullman']).intersection(('C-97','C-103','C-105','C-107','C-114'))
+assert len(data['doors'])==157 and len(data['fixtures'])==525
 print('Study 323',len(scene.objects),'objects',len(nav['upper29']),'usual upper berths',len(nav['pullman']),'optional')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'C-Deck-trial.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(out/'C-Deck-trial.blend'))
 assert all(bpy.context.scene.objects.get(n) for n in data['doors'])
+assert len({bpy.context.scene.objects[n].data.name for n in data['doors']})==len(leaves)
+print(len(leaves),'shared panel meshes for',len(data['doors']),'moving doors')
 for group in ('layout','port','starboard'):
     for o in bpy.context.scene.objects:
         piece=o.name.split('_')[1] if o.name.startswith('Fitted323_') else 'layout'

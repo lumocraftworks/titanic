@@ -20,7 +20,7 @@ export function routes332(nav){
    }
    const compact=length<3.1
    if(kind==='Berths 1 and 2')along(1.12,v)
-   else if(kind==='Berth 3')along(beam-1.12,v)
+   else if(kind==='Berth 3')along(u-w/2-.35,v)
    else if(kind==='Washstand')along(u,v-d/2-.35)
    else if(!outer)along(1.10,v)
    else if(kind==='Dressing table')along(u,.81)
@@ -36,7 +36,7 @@ export function routes332(nav){
      const [, ,X,,W]=nav.fit332.find(r=>r[0]===name&&r[1]==='Washstand')
      const right=Math.max(...nav.fit332.filter(r=>r[0]===name&&r[1]==='Wardrobe'&&Math.abs(r[2])-edge<1).map(r=>Math.abs(r[2])-edge+r[4]/2))
      along((Math.abs(X)-edge-W/2+right)/2,length-.43)
-     move(kind==='Drawers'?beam-.92:u,length-.43)
+     move(kind==='Drawers'?u-w/2-.355:u,length-.43)
    }
    return path
  })

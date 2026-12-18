@@ -21,7 +21,15 @@ export function evidence(place,d){
  }
  const division=title.startsWith('B Deck · Narrow compartment · ')
  const stripA=title.startsWith('A Deck · Narrow compartment · ')
- if(/^After shaft tunnel · /.test(title)){
+ if(/^C Deck · (Third-class (smoking|general) room|Steering engines|After capstan gear)$/.test(title)){
+   add('Use','The inquiry puts the steering machinery behind the two third-class rooms.',inquiry)
+   add('Layout','Both C plans show a central projection. Its function, height and the bench sizes are uncertain.', ['Exhibit 14b · Shelter deck',exhibit[1]])
+   add('Access','The exhibit shows the emergency door to port. The comparative plan shows it to starboard, as fitted here. The shaft tunnel landing remains unknown.',plans('C'))
+ }else if(/^D Deck · (after landing|After sanitary passage|(Port|Starboard) after stair return)$/.test(title)){
+   add('Use','The inquiry places third-class accommodation and lavatories aft and gives a landing at each deck.',inquiry)
+   add('Layout','The D plan suggests side doors and two baths behind the landing. Passage widths, door swings and the centre enclosures are estimated.', plans('D'))
+   add('Access','The two doors reach the rear cross passage. The centre of the landing remains closed. No connection to the steering escape is established.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }else if(/^After shaft tunnel · /.test(title)){
    add('Use','The after tunnel runs under the cargo hold. The inquiry lists no door through P to the peak tank.',compartments)
    add('Layout','The starboard side, rising footway, rails and shaft cover are fitted estimates. The profile shows the tunnel but gives no walkway details.', ['Exhibit 14b · Profile',exhibit[1]])
    add('Access','Wilding placed an escape to the steering gear house here. The cutaway shows its destination. The ladder and its landing remain unlocated.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])

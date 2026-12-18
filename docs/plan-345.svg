@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" role="img" aria-labelledby="title desc">
+<title id="title">D-17 entrance in plan and remaining measured offsets</title>
+<desc id="desc">The lining widens by 180 millimetres toward the door, whose new hinge faces inboard. All four entries lie closer to their marks on the White Star plan. The difference in D-17 is still 287 millimetres.</desc>
+<style>
+text{font-family:Arial,sans-serif;font-size:17px;fill:#183753;text-anchor:middle}
+.h{font-size:29px;font-weight:bold}.s{font-size:15px}.b{font-weight:bold}.caption{text-anchor:start}
+.w{stroke:#183753;stroke-width:3;fill:none}.g{stroke:#006757;stroke-width:4;fill:none}
+</style>
+<rect width="1140" height="800" fill="white"/>
+<text class="h caption" x="44" y="45">D-17   /   Moving the door beside the third berth</text>
+<text class="caption" x="44" y="79">Study 345   ·   Starboard   ·   Bow up   ·   Fitted plan at floor level</text>
+<!-- One metre = 128 units. Origin (166,152) at x=9.4, s=24.05. -->
+<text class="s" x="390" y="129">24.05 m aft of the forecastle break</text>
+<path fill="#eaf0f6" d="M166 152H591L614 611H166Z"/>
+<path fill="#bce3d9" d="M591 152L614 611H591Z"/>
+<path class="w" d="M166 611V152H591M166 611H419M522 611H614"/>
+<path class="g" d="M591 152L614 611"/>
+<g fill="white" stroke="#788b9a" stroke-width="1.5">
+<rect x="169" y="354" width="95" height="253" rx="4"/>
+<rect x="170" y="269" width="54" height="65"/>
+<rect x="227" y="269" width="54" height="65"/>
+<rect x="270" y="551" width="91" height="56"/>
+<rect x="500" y="278" width="95" height="253" rx="4"/>
+<rect x="536" y="536" width="69" height="72"/>
+<rect x="519" y="159" width="67" height="95"/>
+<rect x="342" y="259" width="252" height="7"/>
+<rect x="342" y="269" width="104" height="62"/>
+</g>
+<text x="216" y="469">Berths</text><text x="216" y="493" class="b">1 + 2</text>
+<text x="548" y="399">Berth</text><text x="548" y="424" class="b">3</text>
+<text x="196" y="308">W</text><text x="254" y="308">W</text><text x="571" y="579">W</text>
+<text class="s" x="315" y="584">Dressing</text><text class="s" x="394" y="305">Basin</text>
+<text class="s" x="552" y="211">Drawers</text>
+<text class="b" x="380" y="418">D-17</text>
+<path stroke="#ad3b24" stroke-width="2" stroke-dasharray="7 4" d="M591 152V611M436 600V639"/>
+<path stroke="#006757" stroke-width="2" stroke-dasharray="6 4" fill="none" d="M419 515A102 102 0 0 1 521 617M471 600V639"/>
+<path class="g" d="M419 515V617"/>
+<circle cx="419" cy="617" r="6" fill="#006757"/>
+<circle cx="507" cy="617" r="6" fill="#183753"/>
+<text class="s" x="294" y="639">Inboard hinge</text>
+<text class="b" x="379" y="686">Third passage  ·  28.10 m</text>
+<path class="w" d="M166 708H614"/>
+<path class="w" d="M68 308V180M61 308H75M61 180H75"/>
+<text class="s" x="68" y="333">1 m</text>
+<text class="b caption" x="676" y="154">Door centre to printed mark</text>
+<text class="s caption" x="676" y="181">Offsets in millimetres</text>
+<text class="b" x="737" y="230">Room</text><text class="b" x="873" y="230">Before</text><text class="b" x="1010" y="230">After</text>
+<path stroke="#c4d4d9" stroke-width="2" d="M676 245H1082M676 407H1082"/>
+<g>
+<text x="737" y="277">D-16</text><text x="873" y="277">328</text><text x="1010" y="277">58</text>
+<text class="b" x="737" y="313">D-17</text><text class="b" x="873" y="313">557</text><text class="b" x="1010" y="313">287</text>
+<text x="737" y="349">D-24</text><text x="873" y="349">466</text><text x="1010" y="349">231</text>
+<text x="737" y="385">D-25</text><text x="873" y="385">413</text><text x="1010" y="385">178</text>
+</g>
+<path stroke="#ad3b24" stroke-width="2" stroke-dasharray="7 4" d="M676 459H726"/>
+<text class="caption" x="744" y="465">Previous lining and door centre</text>
+<path class="g" d="M676 505H726"/>
+<text class="caption" x="744" y="511">Fitted lining and open leaf</text>
+<path stroke="#006757" stroke-width="2" stroke-dasharray="6 4" d="M676 551H726"/>
+<text class="caption" x="744" y="557">Swing and fitted door centre</text>
+<circle cx="701" cy="597" r="6" fill="#183753"/>
+<text class="caption" x="744" y="603">Printed centre on global fit</text>
+<text class="caption" x="676" y="675">The opening stays 800 mm wide.</text>
+<text class="caption" x="676" y="704">W marks a wardrobe.</text>
+<text class="s caption" x="45" y="765">White Star Line, Love Collection L2021.003.002, photo 6  ·  Lining, hinge hand and clearances fitted  ·  Doors shown from above</text>
+</svg>

@@ -18131,7 +18131,10 @@
     "X1647",
     "X1648",
     "X1649",
-    "X1654"
+    "X1654",
+    "X1670",
+    "X1671",
+    "X1673"
    ],
    "grade": "Love 006 · fitted alley · ends inferred",
    "group": "D038"
@@ -18279,7 +18282,6 @@
     "X699",
     "X700",
     "X814",
-    "X1596",
     "X1617",
     "X1618",
     "X1619",
@@ -18287,7 +18289,9 @@
     "X1651",
     "X1652",
     "X1653",
-    "X1664"
+    "X1664",
+    "X1667",
+    "X1672"
    ],
    "grade": "Love 006 · fitted alley · ends inferred",
    "group": "D038"
@@ -18295,50 +18299,32 @@
   {
    "id": "D009",
    "deck": "D",
-   "name": "First-class rooms forward of side passages · port",
+   "name": "Port D-10 and D-12 · reserve",
    "kind": "C",
    "box": [
-    15.24,
-    24.0,
+    20.365,
+    24,
     -14,
     -6.74
    ],
    "strip": [
     [
-     15.24,
-     -12.1162,
+     20.365,
+     -12.4838,
      -6.74,
-     -5.9764
+     -6.1804
     ],
     [
-     16.7,
-     -12.227,
+     21.5767,
+     -12.5632,
      -6.74,
-     -6.0345
+     -6.2286
     ],
     [
-     18.16,
-     -12.3322,
+     22.7883,
+     -12.6395,
      -6.74,
-     -6.0926
-    ],
-    [
-     19.62,
-     -12.4336,
-     -6.74,
-     -6.1507
-    ],
-    [
-     21.08,
-     -12.531,
-     -6.74,
-     -6.2089
-    ],
-    [
-     22.54,
-     -12.6241,
-     -6.74,
-     -6.267
+     -6.2769
     ],
     [
      24.0,
@@ -18348,64 +18334,40 @@
     ]
    ],
    "access": [
-    "X1086"
+    "X1674",
+    "X1675"
    ],
-   "grade": "Love 006 · forward of third cabin group · division unresolved",
-   "group": "D038",
-   "returnBox": [
-    15.24,
-    19.44,
-    -6.74,
-    -5.51
-   ]
+   "grade": "Love 006 · reserve only"
   },
   {
    "id": "D010",
    "deck": "D",
-   "name": "First-class rooms forward of side passages · starboard",
+   "name": "Starboard D-9 and D-11 · reserve",
    "kind": "C",
    "box": [
-    15.24,
-    24.0,
+    20.365,
+    24,
     6.68,
     14
    ],
    "strip": [
     [
-     15.24,
+     20.365,
      6.68,
-     12.1162,
-     -5.9764
+     12.4838,
+     -6.1804
     ],
     [
-     16.7,
+     21.5767,
      6.68,
-     12.227,
-     -6.0345
+     12.5632,
+     -6.2286
     ],
     [
-     18.16,
+     22.7883,
      6.68,
-     12.3322,
-     -6.0926
-    ],
-    [
-     19.62,
-     6.68,
-     12.4336,
-     -6.1507
-    ],
-    [
-     21.08,
-     6.68,
-     12.531,
-     -6.2089
-    ],
-    [
-     22.54,
-     6.68,
-     12.6241,
-     -6.267
+     12.6395,
+     -6.2769
     ],
     [
      24.0,
@@ -18415,16 +18377,10 @@
     ]
    ],
    "access": [
-    "X1664"
+    "X1676",
+    "X1677"
    ],
-   "grade": "Love 006 · forward of third cabin group · division unresolved",
-   "group": "D038",
-   "returnBox": [
-    15.24,
-    19.44,
-    5.42,
-    6.68
-   ]
+   "grade": "Love 006 · reserve only"
   },
   {
    "id": "D011",
@@ -21117,7 +21073,8 @@
     ]
    ],
    "access": [
-    "X1064"
+    "X1064",
+    "X1668"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -21184,7 +21141,8 @@
     ]
    ],
    "access": [
-    "X1065"
+    "X1065",
+    "X1669"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -21323,7 +21281,9 @@
     "X202",
     "X203",
     "X1066",
-    "X1235"
+    "X1235",
+    "X1668",
+    "X1669"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -25988,7 +25948,7 @@
    "name": "Forward service, linen and casing",
    "kind": "R",
    "box": [
-    21.42,
+    22.1,
     48,
     -4.4846,
     6.18
@@ -25997,113 +25957,23 @@
     [
      21.42,
      -4.4846,
-     6.18,
+     3.32,
      -8.9656
     ],
     [
-     22.8967,
+     22.1,
      -4.4846,
-     6.18,
-     -9.0244
+     3.32,
+     -8.9927
     ],
     [
-     24.3733,
+     22.1001,
      -4.4846,
      6.18,
-     -9.0831
+     -8.9927
     ],
     [
-     25.85,
-     -4.4846,
-     6.18,
-     -9.1419
-    ],
-    [
-     27.3267,
-     -4.4846,
-     6.18,
-     -9.2007
-    ],
-    [
-     28.8033,
-     -4.4846,
-     6.18,
-     -9.2595
-    ],
-    [
-     30.28,
-     -4.4846,
-     6.18,
-     -9.3183
-    ],
-    [
-     31.7567,
-     -4.4846,
-     6.18,
-     -9.377
-    ],
-    [
-     33.2333,
-     -4.4846,
-     6.18,
-     -9.4358
-    ],
-    [
-     34.71,
-     -4.4846,
-     6.18,
-     -9.4946
-    ],
-    [
-     36.1867,
-     -4.4846,
-     6.18,
-     -9.5534
-    ],
-    [
-     37.6633,
-     -4.4846,
-     6.18,
-     -9.6121
-    ],
-    [
-     39.14,
-     -4.4846,
-     6.18,
-     -9.6709
-    ],
-    [
-     40.6167,
-     -4.4846,
-     6.18,
-     -9.7251
-    ],
-    [
-     42.0933,
-     -4.4846,
-     6.18,
-     -9.7729
-    ],
-    [
-     43.57,
-     -4.4846,
-     6.18,
-     -9.8207
-    ],
-    [
-     45.0467,
-     -4.4846,
-     6.18,
-     -9.8684
-    ],
-    [
-     46.5233,
-     -4.4846,
-     6.18,
-     -9.9162
-    ],
-    [
-     48.0,
+     48,
      -4.4846,
      6.18,
      -9.964
@@ -26119,8 +25989,14 @@
     "X1117",
     "X1529"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Love 006 · comparative D and E · fit inferred",
+   "group": "D038",
+   "returnBox": [
+    21.42,
+    22.1,
+    -4.4846,
+    3.32
+   ]
   },
   {
    "id": "E054",
@@ -26245,6 +26121,7 @@
     "X101",
     "X111",
     "X118",
+    "X221",
     "X858",
     "X859",
     "X1118",
@@ -26376,7 +26253,6 @@
     ]
    ],
    "access": [
-    "X221",
     "X225",
     "X1090",
     "X1091",
@@ -44409,69 +44285,52 @@
   {
    "id": "D065",
    "deck": "D",
-   "name": "Forward inboard rooms and stair return · reserve",
-   "kind": "S",
+   "name": "Forward transverse bank D-1 to D-8 · reserve",
+   "kind": "C",
    "box": [
     15.24,
-    21.42,
-    -5.51,
-    3.32
+    19.44,
+    -14,
+    14
    ],
    "strip": [
     [
      15.24,
-     -5.51,
-     3.32,
+     -12.1162,
+     12.1162,
      -5.9764
     ],
     [
-     21.42,
-     -5.51,
-     3.32,
-     -6.2224
+     16.64,
+     -12.2225,
+     12.2225,
+     -6.0321
     ],
     [
-     21.4201,
-     -5.51,
-     5.42,
-     -6.2224
+     18.04,
+     -12.3237,
+     12.3237,
+     -6.0879
     ],
     [
-     23.83,
-     -5.51,
-     5.42,
-     -6.3183
-    ],
-    [
-     23.8301,
-     3.02,
-     5.42,
-     -6.3183
-    ],
-    [
-     25.88,
-     3.02,
-     5.42,
-     -6.3999
+     19.44,
+     -12.4213,
+     12.4213,
+     -6.1436
     ]
    ],
    "access": [
-    "X1086"
+    "X1086",
+    "X1678",
+    "X1679",
+    "X1680",
+    "X1681",
+    "X1682",
+    "X1683",
+    "X1684",
+    "X1685"
    ],
-   "grade": "Love 006 · reserve · divisions unresolved",
-   "group": "D038",
-   "returnBox": [
-    21.42,
-    23.83,
-    -5.51,
-    5.42
-   ],
-   "aftBox": [
-    23.83,
-    25.88,
-    3.02,
-    5.42
-   ]
+   "grade": "Love 006 · reserve only"
   },
   {
    "id": "D066",
@@ -44479,31 +44338,50 @@
    "name": "Racquets stair head",
    "kind": "R",
    "box": [
-    15.24,
-    21.42,
-    3.32,
+    25.88,
+    26.88,
+    4.22,
     5.42
    ],
    "strip": [
     [
-     15.24,
-     3.32,
+     23.067,
+     4.22,
      5.42,
-     -5.9764
+     -6.2879
     ],
     [
-     21.42,
-     3.32,
+     25.88,
+     4.22,
      5.42,
-     -6.2224
+     -6.3999
+    ],
+    [
+     25.8801,
+     4.22,
+     5.42,
+     -6.3999
+    ],
+    [
+     26.88,
+     4.22,
+     5.42,
+     -6.4397
     ]
    ],
    "access": [
     "X102",
-    "X700"
+    "X700",
+    "X1596"
    ],
-   "grade": "estimate · forward partition study",
-   "group": "D038"
+   "grade": "Love 006 · comparative D and E · fit inferred",
+   "group": "D038",
+   "returnBox": [
+    23.067,
+    25.88,
+    4.22,
+    5.42
+   ]
   },
   {
    "id": "E087",
@@ -44562,9 +44440,9 @@
    "kind": "R",
    "box": [
     15.7,
-    21.42,
+    22.1,
     3.32,
-    6.4
+    6.18
    ],
    "strip": [
     [
@@ -44574,36 +44452,36 @@
      -8.7379
     ],
     [
-     17.13,
-     3.32,
-     6.4,
-     -8.7948
-    ],
-    [
-     18.56,
-     3.32,
-     6.4,
-     -8.8517
-    ],
-    [
-     19.99,
-     3.32,
-     6.4,
-     -8.9087
-    ],
-    [
      21.42,
      3.32,
      6.4,
      -8.9656
+    ],
+    [
+     21.4201,
+     3.32,
+     6.18,
+     -8.9656
+    ],
+    [
+     22.1,
+     3.32,
+     6.18,
+     -8.9927
     ]
    ],
    "access": [
     "X102",
     "X103"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Love 006 · comparative D and E · fit inferred",
+   "group": "D038",
+   "returnBox": [
+    15.7,
+    21.42,
+    6.18,
+    6.4
+   ]
   },
   {
    "id": "F078",
@@ -59225,19 +59103,43 @@
     25.88,
     26.88,
     -5.51,
-    5.42
+    4.22
    ],
    "strip": [
     [
+     23.83,
+     3.02,
+     3.688,
+     -6.3183
+    ],
+    [
+     24.43,
+     3.02,
+     3.688,
+     -6.3422
+    ],
+    [
+     24.4301,
+     3.02,
+     4.22,
+     -6.3422
+    ],
+    [
      25.88,
+     3.02,
+     4.22,
+     -6.3999
+    ],
+    [
+     25.8801,
      -5.51,
-     5.42,
+     4.22,
      -6.3999
     ],
     [
      26.88,
      -5.51,
-     5.42,
+     4.22,
      -6.4397
     ]
    ],
@@ -59251,7 +59153,19 @@
     "X1613",
     "X1644"
    ],
-   "grade": "Love 006 · opening fitted"
+   "grade": "Love 006 · comparative D and E · fit inferred",
+   "returnBox": [
+    23.83,
+    24.43,
+    3.02,
+    3.688
+   ],
+   "aftBox": [
+    24.43,
+    25.88,
+    3.02,
+    4.22
+   ]
   },
   {
    "id": "D085",
@@ -60084,19 +59998,19 @@
    "box": [
     35.935,
     36.765,
-    -13.145,
+    -13.29,
     -6.74
    ],
    "strip": [
     [
      35.935,
-     -13.145,
+     -13.259,
      -6.74,
      -6.8001
     ],
     [
      36.765,
-     -13.145,
+     -13.2891,
      -6.74,
      -6.8332
     ]
@@ -60160,19 +60074,19 @@
    "box": [
     27.685000000000002,
     28.515,
-    -12.72,
+    -12.9,
     -6.74
    ],
    "strip": [
     [
      27.685,
-     -12.72,
+     -12.9,
      -6.74,
      -6.4718
     ],
     [
      28.515,
-     -12.72,
+     -12.9,
      -6.74,
      -6.5048
     ]
@@ -60314,19 +60228,19 @@
     35.935,
     36.765,
     6.68,
-    13.145
+    13.29
    ],
    "strip": [
     [
      35.935,
      6.68,
-     13.145,
+     13.259,
      -6.8001
     ],
     [
      36.765,
      6.68,
-     13.145,
+     13.2891,
      -6.8332
     ]
    ],
@@ -60390,19 +60304,19 @@
     27.685000000000002,
     28.515,
     6.68,
-    12.72
+    12.9
    ],
    "strip": [
     [
      27.685,
      6.68,
-     12.72,
+     12.9,
      -6.4718
     ],
     [
      28.515,
      6.68,
-     12.72,
+     12.9,
      -6.5048
     ]
    ],
@@ -61328,7 +61242,7 @@
    "strip": [
     [
      40.45,
-     -13.4222,
+     -13.45,
      -9.48,
      -6.9765
     ],
@@ -61448,31 +61362,31 @@
    "box": [
     32.2,
     35.935,
-    -13.145,
+    -13.29,
     -9.48
    ],
    "strip": [
     [
      32.2,
-     -13.1153,
+     -13.145,
      -9.48,
      -6.6515
     ],
     [
      33.445,
-     -13.145,
+     -13.1933,
      -9.48,
      -6.701
     ],
     [
      34.69,
-     -13.145,
+     -13.2417,
      -9.48,
      -6.7506
     ],
     [
      35.935,
-     -13.145,
+     -13.29,
      -9.48,
      -6.8001
     ]
@@ -61490,31 +61404,31 @@
    "box": [
     36.765,
     40.45,
-    -13.145,
+    -13.29,
     -9.48
    ],
    "strip": [
     [
      36.765,
-     -13.145,
+     -13.29,
      -9.48,
      -6.8332
     ],
     [
      37.9933,
-     -13.145,
+     -13.29,
      -9.48,
      -6.8821
     ],
     [
      39.2217,
-     -13.145,
+     -13.29,
      -9.48,
      -6.931
     ],
     [
      40.45,
-     -13.145,
+     -13.29,
      -9.48,
      -6.9765
     ]
@@ -61574,31 +61488,31 @@
    "box": [
     24.0,
     27.685,
-    -12.72,
+    -12.9,
     -9.350000000000001
    ],
    "strip": [
     [
      24.0,
-     -12.7126,
+     -12.72,
      -9.35,
      -6.3251
     ],
     [
      25.2283,
-     -12.72,
+     -12.78,
      -9.35,
      -6.374
     ],
     [
      26.4567,
-     -12.72,
+     -12.84,
      -9.35,
      -6.4229
     ],
     [
      27.685,
-     -12.72,
+     -12.9,
      -9.35,
      -6.4718
     ]
@@ -61616,31 +61530,31 @@
    "box": [
     28.515,
     32.2,
-    -12.72,
+    -12.9,
     -9.350000000000001
    ],
    "strip": [
     [
      28.515,
-     -12.72,
+     -12.9,
      -9.35,
      -6.5048
     ],
     [
      29.7433,
-     -12.72,
+     -12.9,
      -9.35,
      -6.5537
     ],
     [
      30.9717,
-     -12.72,
+     -12.9,
      -9.35,
      -6.6026
     ],
     [
      32.2,
-     -12.72,
+     -12.9,
      -9.35,
      -6.6515
     ]
@@ -61707,7 +61621,7 @@
     [
      40.45,
      9.61,
-     13.4222,
+     13.45,
      -6.9765
     ],
     [
@@ -61827,31 +61741,31 @@
     32.2,
     35.935,
     9.61,
-    13.145
+    13.29
    ],
    "strip": [
     [
      32.2,
      9.61,
-     13.1153,
+     13.145,
      -6.6515
     ],
     [
      33.445,
      9.61,
-     13.145,
+     13.1933,
      -6.701
     ],
     [
      34.69,
      9.61,
-     13.145,
+     13.2417,
      -6.7506
     ],
     [
      35.935,
      9.61,
-     13.145,
+     13.29,
      -6.8001
     ]
    ],
@@ -61869,31 +61783,31 @@
     36.765,
     40.45,
     9.61,
-    13.145
+    13.29
    ],
    "strip": [
     [
      36.765,
      9.61,
-     13.145,
+     13.29,
      -6.8332
     ],
     [
      37.9933,
      9.61,
-     13.145,
+     13.29,
      -6.8821
     ],
     [
      39.2217,
      9.61,
-     13.145,
+     13.29,
      -6.931
     ],
     [
      40.45,
      9.61,
-     13.145,
+     13.29,
      -6.9765
     ]
    ],
@@ -61953,31 +61867,31 @@
     24.0,
     27.685,
     9.350000000000001,
-    12.72
+    12.9
    ],
    "strip": [
     [
      24.0,
      9.35,
-     12.7126,
+     12.72,
      -6.3251
     ],
     [
      25.2283,
      9.35,
-     12.72,
+     12.78,
      -6.374
     ],
     [
      26.4567,
      9.35,
-     12.72,
+     12.84,
      -6.4229
     ],
     [
      27.685,
      9.35,
-     12.72,
+     12.9,
      -6.4718
     ]
    ],
@@ -61995,31 +61909,31 @@
     28.515,
     32.2,
     9.350000000000001,
-    12.72
+    12.9
    ],
    "strip": [
     [
      28.515,
      9.35,
-     12.72,
+     12.9,
      -6.5048
     ],
     [
      29.7433,
      9.35,
-     12.72,
+     12.9,
      -6.5537
     ],
     [
      30.9717,
      9.35,
-     12.72,
+     12.9,
      -6.6026
     ],
     [
      32.2,
      9.35,
-     12.72,
+     12.9,
      -6.6515
     ]
    ],
@@ -62027,6 +61941,262 @@
     "X1643"
    ],
    "grade": "Love 006 · number and entry side printed · dimensions and swing fitted"
+  },
+  {
+   "id": "D144",
+   "deck": "D",
+   "name": "D-41",
+   "kind": "C",
+   "box": [
+    20.365,
+    23.067,
+    3.02,
+    5.42
+   ],
+   "strip": [
+    [
+     20.365,
+     3.02,
+     5.42,
+     -6.1804
+    ],
+    [
+     23.067,
+     3.02,
+     5.42,
+     -6.2879
+    ],
+    [
+     23.0671,
+     3.02,
+     4.22,
+     -6.288
+    ],
+    [
+     23.83,
+     3.02,
+     4.22,
+     -6.3183
+    ],
+    [
+     23.8301,
+     3.688,
+     4.22,
+     -6.3183
+    ],
+    [
+     24.43,
+     3.688,
+     4.22,
+     -6.3422
+    ]
+   ],
+   "access": [
+    "X1667"
+   ],
+   "grade": "Love 006 · comparative D and E · fit inferred",
+   "returnBox": [
+    23.067,
+    23.83,
+    3.02,
+    4.22
+   ],
+   "aftBox": [
+    23.83,
+    24.43,
+    3.688,
+    4.22
+   ]
+  },
+  {
+   "id": "D145",
+   "deck": "D",
+   "name": "D-40",
+   "kind": "C",
+   "box": [
+    20.365,
+    23.83,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     20.365,
+     -5.51,
+     -3.04,
+     -6.1804
+    ],
+    [
+     21.52,
+     -5.51,
+     -3.04,
+     -6.2264
+    ],
+    [
+     22.675,
+     -5.51,
+     -3.04,
+     -6.2723
+    ],
+    [
+     23.83,
+     -5.51,
+     -3.04,
+     -6.3183
+    ]
+   ],
+   "access": [
+    "X1673"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D146",
+   "deck": "D",
+   "name": "D-38 and D-39 · reserve",
+   "kind": "C",
+   "box": [
+    20.365,
+    23.83,
+    -3.04,
+    3.02
+   ],
+   "strip": [
+    [
+     20.365,
+     -3.04,
+     3.02,
+     -6.1804
+    ],
+    [
+     21.52,
+     -3.04,
+     3.02,
+     -6.2264
+    ],
+    [
+     22.675,
+     -3.04,
+     3.02,
+     -6.2723
+    ],
+    [
+     23.83,
+     -3.04,
+     3.02,
+     -6.3183
+    ]
+   ],
+   "access": [
+    "X1686",
+    "X1687"
+   ],
+   "grade": "Love 006 · reserve only"
+  },
+  {
+   "id": "D147",
+   "deck": "D",
+   "name": "Forward crossway P4",
+   "kind": "R",
+   "box": [
+    19.44,
+    20.365,
+    -14,
+    -6.74
+   ],
+   "strip": [
+    [
+     19.44,
+     -12.4213,
+     -6.74,
+     -6.1436
+    ],
+    [
+     20.365,
+     -12.4838,
+     -6.74,
+     -6.1804
+    ]
+   ],
+   "access": [
+    "X1670",
+    "X1674",
+    "X1675",
+    "X1678",
+    "X1679"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D148",
+   "deck": "D",
+   "name": "Forward crossway between alleys",
+   "kind": "R",
+   "box": [
+    19.44,
+    20.365,
+    -5.51,
+    5.42
+   ],
+   "strip": [
+    [
+     19.44,
+     -5.51,
+     5.42,
+     -6.1436
+    ],
+    [
+     20.365,
+     -5.51,
+     5.42,
+     -6.1804
+    ]
+   ],
+   "access": [
+    "X1671",
+    "X1672",
+    "X1680",
+    "X1681",
+    "X1682",
+    "X1683",
+    "X1686",
+    "X1687"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D149",
+   "deck": "D",
+   "name": "Forward crossway S4",
+   "kind": "R",
+   "box": [
+    19.44,
+    20.365,
+    6.68,
+    14
+   ],
+   "strip": [
+    [
+     19.44,
+     6.68,
+     12.4213,
+     -6.1436
+    ],
+    [
+     20.365,
+     6.68,
+     12.4838,
+     -6.1804
+    ]
+   ],
+   "access": [
+    "X1664",
+    "X1676",
+    "X1677",
+    "X1684",
+    "X1685"
+   ],
+   "grade": "Love 006 · lining fitted"
   }
  ],
  "links": [
@@ -64586,19 +64756,19 @@
    "points": [
     [
      "E",
-     16.65,
-     3.98,
+     22.1,
+     4.8,
      "CourtE"
     ],
     [
      "D",
-     19.92,
-     3.98,
+     25.88,
+     4.8,
      "d"
     ]
    ],
-   "width": 1.16,
-   "grade": "model · landings inferred",
+   "width": 1.04,
+   "grade": "Love 006 · stair in notch · lower end inferred",
    "spaces": [
     "E088",
     "D066"
@@ -67413,7 +67583,7 @@
   },
   {
    "id": "X221",
-   "kind": "proposed",
+   "kind": "review",
    "name": "Stokehold access F",
    "points": [
     [
@@ -67428,9 +67598,9 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "review · upper projection falls inside Grand reserve · no passage established",
    "spaces": [
-    "E056",
+    "E055",
     "F030",
     "F031"
    ]
@@ -76586,16 +76756,16 @@
   {
    "id": "X700",
    "kind": "open edge",
-   "name": "Leisure passage",
+   "name": "Racquets stair head · open passage",
    "points": [
     [
      "D",
-     20.65,
+     26.38,
      5.42
     ]
    ],
-   "grade": "model · fit inferred",
-   "width": 1.46,
+   "grade": "Love 006 · landing division fitted",
+   "width": 0.92,
    "spaces": [
     "D066",
     "D008"
@@ -81908,8 +82078,8 @@
   },
   {
    "id": "X980",
-   "kind": "shell",
-   "name": "Gangway · port",
+   "kind": "review",
+   "name": "Former gangway estimate · port",
    "points": [
     [
      "C",
@@ -81917,7 +82087,7 @@
      -13.24
     ]
    ],
-   "grade": "inferred",
+   "grade": "review position only · 14b and White Star print show a branch end here",
    "width": null,
    "spaces": [
     "C171"
@@ -82520,8 +82690,8 @@
   },
   {
    "id": "X1014",
-   "kind": "shell",
-   "name": "Gangway · starboard",
+   "kind": "review",
+   "name": "Former gangway estimate · starboard",
    "points": [
     [
      "C",
@@ -82529,7 +82699,7 @@
      13.24
     ]
    ],
-   "grade": "inferred",
+   "grade": "review position only · 14b and White Star print show a branch end here",
    "width": null,
    "spaces": [
     "C021"
@@ -83478,16 +83648,17 @@
   {
    "id": "X1064",
    "kind": "door",
-   "name": "Third-class after cabins · port",
+   "name": "D Deck · Port after stair return",
    "points": [
     [
      "D",
-     205.28,
-     -4.4
+     208.58,
+     -4.4,
+     "V"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · comparative D plan · swing and width inferred",
+   "width": 0.86,
    "spaces": [
     "D055",
     "D057"
@@ -83497,16 +83668,17 @@
   {
    "id": "X1065",
    "kind": "door",
-   "name": "Third-class after cabins · starboard",
+   "name": "D Deck · Starboard after stair return",
    "points": [
     [
      "D",
-     205.28,
-     4.4
+     208.58,
+     4.4,
+     "V"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "model · comparative D plan · swing and width inferred",
+   "width": 0.86,
    "spaces": [
     "D056",
     "D057"
@@ -83899,20 +84071,20 @@
   },
   {
    "id": "X1086",
-   "kind": "door",
-   "name": "Forward baths and inboard accommodation · reserve",
+   "kind": "review",
+   "name": "Former X1086 · inside forward bank",
    "points": [
     [
      "D",
-     18.330000000000002,
-     -5.51
+     18.33,
+     -5.51,
+     "d"
     ]
    ],
-   "grade": "inferred",
+   "grade": "Love 006 · old estimate conflicts with printed cabin bank · no through route",
    "width": null,
    "spaces": [
-    "D065",
-    "D009"
+    "D065"
    ],
    "face": "p"
   },
@@ -86747,7 +86919,7 @@
   {
    "id": "X1235",
    "kind": "proposed door",
-   "name": "Third-class after stair hall ↔ Third-class after lavatories",
+   "name": "After landing centre · unconfirmed",
    "points": [
     [
      "D",
@@ -86755,7 +86927,7 @@
      0.0
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "review · solid partition in model · use side doors",
    "width": null,
    "spaces": [
     "D057",
@@ -91310,12 +91482,12 @@
    "kind": "door",
    "name": "Steering engines",
    "width": 0.9,
-   "grade": "model · machinery access inferred",
+   "grade": "model · side disputed · comparative C starboard · exhibit 14b port · swing inferred",
    "points": [
     [
      "C",
      214.51999999999998,
-     0.66,
+     1.35,
      "C"
     ]
    ],
@@ -93546,19 +93718,19 @@
   },
   {
    "kind": "open edge",
-   "name": "First-class forward cross passage",
+   "name": "Racquets stair head · open passage",
    "points": [
     [
      "D",
      26.38,
-     5.42
+     4.22
     ]
    ],
-   "grade": "model · Love 006 · fit inferred",
+   "grade": "Love 006 · landing division fitted",
    "width": 0.92,
    "spaces": [
     "D084",
-    "D008"
+    "D066"
    ],
    "face": "s",
    "id": "X1596"
@@ -94107,7 +94279,7 @@
     [
      "D",
      35.935,
-     -11.934999999999999,
+     -12.169999999999998,
      "d"
     ]
    ],
@@ -94187,7 +94359,7 @@
     [
      "D",
      27.685000000000002,
-     -11.510000000000002,
+     -11.780000000000001,
      "d"
     ]
    ],
@@ -94347,7 +94519,7 @@
     [
      "D",
      35.935,
-     11.934999999999999,
+     12.169999999999998,
      "d"
     ]
    ],
@@ -94427,7 +94599,7 @@
     [
      "D",
      27.685000000000002,
-     11.510000000000002,
+     11.780000000000001,
      "d"
     ]
    ],
@@ -94861,22 +95033,23 @@
   },
   {
    "id": "X1664",
-   "kind": "review",
-   "width": null,
-   "name": "Fourth starboard crossway · racquets fit unresolved",
-   "grade": "Love 006 · review at shell-light station only · no route",
+   "kind": "open edge",
+   "width": 0.845,
+   "name": "Forward crossway · alley junction",
+   "grade": "Love 006 · continuous crossway · boundary fitted",
    "spaces": [
-    "D010",
-    "D008"
+    "D008",
+    "D149"
    ],
    "points": [
     [
      "D",
      19.9,
-     6.68
+     6.68,
+     "d"
     ]
    ],
-   "face": "p"
+   "face": "s"
   },
   {
    "id": "X1665",
@@ -94917,6 +95090,424 @@
    ],
    "width": 2.4,
    "face": "p"
+  },
+  {
+   "id": "X1667",
+   "kind": "door",
+   "name": "D-41",
+   "face": "s",
+   "width": 0.7,
+   "spaces": [
+    "D008",
+    "D144"
+   ],
+   "points": [
+    [
+     "D",
+     22.58,
+     5.42,
+     "d"
+    ]
+   ],
+   "grade": "Love 006 · opening printed · swing and width fitted"
+  },
+  {
+   "id": "X1668",
+   "kind": "open edge",
+   "name": "D Deck · Port after stair return · aft",
+   "spaces": [
+    "D055",
+    "D058"
+   ],
+   "points": [
+    [
+     "D",
+     209.32,
+     -5.1,
+     "V"
+    ]
+   ],
+   "width": 1.3,
+   "grade": "comparative D plan · open passage · width inferred"
+  },
+  {
+   "id": "X1669",
+   "kind": "open edge",
+   "name": "D Deck · Starboard after stair return · aft",
+   "spaces": [
+    "D056",
+    "D058"
+   ],
+   "points": [
+    [
+     "D",
+     209.32,
+     5.1,
+     "V"
+    ]
+   ],
+   "width": 1.3,
+   "grade": "comparative D plan · open passage · width inferred"
+  },
+  {
+   "id": "X1670",
+   "kind": "open edge",
+   "name": "Forward crossway · alley junction",
+   "spaces": [
+    "D147",
+    "D007"
+   ],
+   "points": [
+    [
+     "D",
+     19.85,
+     -6.74,
+     "d"
+    ]
+   ],
+   "width": 0.845,
+   "face": "s",
+   "grade": "Love 006 · continuous crossway · boundary fitted"
+  },
+  {
+   "id": "X1671",
+   "kind": "open edge",
+   "name": "Forward crossway · alley junction",
+   "spaces": [
+    "D007",
+    "D148"
+   ],
+   "points": [
+    [
+     "D",
+     19.9025,
+     -5.51,
+     "d"
+    ]
+   ],
+   "width": 0.845,
+   "face": "s",
+   "grade": "Love 006 · continuous crossway · boundary fitted"
+  },
+  {
+   "id": "X1672",
+   "kind": "open edge",
+   "name": "Forward crossway · alley junction",
+   "spaces": [
+    "D148",
+    "D008"
+   ],
+   "points": [
+    [
+     "D",
+     19.9025,
+     5.42,
+     "d"
+    ]
+   ],
+   "width": 0.845,
+   "face": "s",
+   "grade": "Love 006 · continuous crossway · boundary fitted"
+  },
+  {
+   "id": "X1673",
+   "kind": "door",
+   "name": "D-40",
+   "spaces": [
+    "D007",
+    "D145"
+   ],
+   "points": [
+    [
+     "D",
+     22.805,
+     -5.51,
+     "d"
+    ]
+   ],
+   "width": 0.7,
+   "face": "s",
+   "grade": "Love 006 · door printed · swing and width fitted"
+  },
+  {
+   "id": "X1674",
+   "kind": "review",
+   "name": "D-10 · printed entrance only",
+   "spaces": [
+    "D147",
+    "D009"
+   ],
+   "points": [
+    [
+     "D",
+     20.365,
+     -7.6821,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "a",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1675",
+   "kind": "review",
+   "name": "D-12 · printed entrance only",
+   "spaces": [
+    "D147",
+    "D009"
+   ],
+   "points": [
+    [
+     "D",
+     20.365,
+     -10.6126,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "a",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1676",
+   "kind": "review",
+   "name": "D-9 · printed entrance only",
+   "spaces": [
+    "D149",
+    "D010"
+   ],
+   "points": [
+    [
+     "D",
+     20.365,
+     7.5338,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "a",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1677",
+   "kind": "review",
+   "name": "D-11 · printed entrance only",
+   "spaces": [
+    "D149",
+    "D010"
+   ],
+   "points": [
+    [
+     "D",
+     20.365,
+     10.7979,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "a",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1678",
+   "kind": "review",
+   "name": "D-8 · printed entrance only",
+   "spaces": [
+    "D147",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     -10.5795,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1679",
+   "kind": "review",
+   "name": "D-6 · printed entrance only",
+   "spaces": [
+    "D147",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     -7.4007,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1680",
+   "kind": "review",
+   "name": "D-4 · printed entrance only",
+   "spaces": [
+    "D148",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     -4.2881,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1681",
+   "kind": "review",
+   "name": "D-2 · printed entrance only",
+   "spaces": [
+    "D148",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     -1.1589,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1682",
+   "kind": "review",
+   "name": "D-1 · printed entrance only",
+   "spaces": [
+    "D148",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     1.2859,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1683",
+   "kind": "review",
+   "name": "D-3 · printed entrance only",
+   "spaces": [
+    "D148",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     4.4346,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1684",
+   "kind": "review",
+   "name": "D-5 · printed entrance only",
+   "spaces": [
+    "D149",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     7.3854,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1685",
+   "kind": "review",
+   "name": "D-7 · printed entrance only",
+   "spaces": [
+    "D149",
+    "D065"
+   ],
+   "points": [
+    [
+     "D",
+     19.44,
+     10.7484,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "f",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1686",
+   "kind": "review",
+   "name": "D-38 · printed entrance only",
+   "spaces": [
+    "D148",
+    "D146"
+   ],
+   "points": [
+    [
+     "D",
+     20.365,
+     -1.9868,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "a",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
+  },
+  {
+   "id": "X1687",
+   "kind": "review",
+   "name": "D-39 · printed entrance only",
+   "spaces": [
+    "D148",
+    "D146"
+   ],
+   "points": [
+    [
+     "D",
+     20.365,
+     1.7474,
+     "d"
+    ]
+   ],
+   "width": null,
+   "face": "a",
+   "grade": "Love 006 · opening position estimated · no fitted leaf"
   }
  ]
 }

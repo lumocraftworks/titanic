@@ -97,7 +97,12 @@ assert.equal(links[1076].kind,'threshold')
 assert.equal(links[1077].kind,'review')
 assert(clear(4.32,-109.74,'m')&&!clear(10,-109.74,'m'))
 const records=readFileSync('docs/spaces/doors32.csv','utf8').split('\n').filter(r=>r.includes('F Deck · Third-class galley,')||r.includes('F Deck · Third-class galley · aft entrance,'))
-assert.deepEqual(records.map(r=>+r.split(',')[0]),[929,1354])
+// Assembly numbers follow export order. Verify both actual leaves instead.
+assert.equal(new Set(records.map(r=>r.split(',')[0])).size,2)
+assert.deepEqual(records.map(r=>r.split(',').slice(1,5)),[
+ ['LowerLeaf','F Deck · Third-class galley','5.240','110.920'],
+ ['LowerLeaf','F Deck · Third-class galley · aft entrance','5.240','114.020']
+])
 for(const [index,column] of [2881,2802].entries()){
  const projected=120.0172-(column-2650)*(120.0172-109.74)/(2911-2650)
  assert(Math.abs(+records[index].split(',')[4]-projected)<.05)

@@ -65,7 +65,11 @@ def entrances(q,routes,box,width):
                     slab(high,step,foot,x-tread/2-.055,x-tread/2)
             for x in [l,r]:
                 base=floor if end=='aft' else z
-                box('shell','chalk',x,(s+limit)/2,base,.09,abs(limit-s),z-base if end=='aft' else -base)
+                if end=='aft':
+                    from returns349 import landing_side
+                    landing_side(box,x,s,limit,base,z-base)
+                else:
+                    box('shell','chalk',x,(s+limit)/2,base,.09,abs(limit-s),-base)
             box('shell','chalk',center,limit,base,r-l,.096,z-base if end=='aft' else -base)
             if end=='aft':box('shell','chalk',center,s,floor,r-l,.096,z-floor)
             for x in [center-span/2,center+span/2]:
