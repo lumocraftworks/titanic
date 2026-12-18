@@ -172,6 +172,7 @@ from skin import zone
 
 def furnish(q,batches,deck,register,sheer):
     from joinery import frame
+    from leading266 import leading
     p=q.passenger
     for hand,key in [(-1,'port'),(1,'starboard')]:
         # Interior window reveals track the existing exterior stations.
@@ -191,13 +192,17 @@ def furnish(q,batches,deck,register,sheer):
             w=min(.93,pitch-.14,2*abs(s-p['dining'][0])-.36)
             assert w>.42
             d=Parts(batches,'SaloonLights',zone(s),(hand*13.29,s,height-.77),(0,-hand))
-            frame(d,w,1.54,False,3)
-            for i in [-1,0,1]:
-                for k in range(5):
-                    u,z=i*w/3,.15+k*.3
-                    d.pipe('iron',[(u+dx,.064,z+dz) for dx,dz in
-                           [(0,-.14),(w*.141,0),(0,.14),(-w*.141,0),(0,-.14)]],.008,True,4)
-            for j in range(1,5):d.box('chalk',0,.058,.3*j,w,.03,.022,True)
+            if s>p['dining'][0]:
+                frame(d,w,1.54)
+                leading(d,w)
+            else:
+                frame(d,w,1.54,False,3)
+                for i in [-1,0,1]:
+                    for k in range(5):
+                        u,z=i*w/3,.15+k*.3
+                        d.pipe('iron',[(u+dx,.064,z+dz) for dx,dz in
+                               [(0,-.14),(w*.141,0),(0,.14),(-w*.141,0),(0,-.14)]],.008,True,4)
+                for j in range(1,5):d.box('chalk',0,.058,.3*j,w,.03,.022,True)
             d.box('chalk',0,.09,1.57,w+.12,.21,.085,True)
     for s in screen_bays(p):
         for face in [-1,1]:
