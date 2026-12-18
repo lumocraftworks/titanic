@@ -1032,7 +1032,8 @@ D142,D,D-17,C,24.0,27.685,9.35,12.9,-5.9436,Love 006 · number and entry side pr
 D143,D,D-21,C,28.515,32.2,9.35,12.9,-5.9436,Love 006 · number and entry side printed · dimensions and swing fitted,X1643
 D144,D,D-41,C,20.365,23.067,3.02,5.42,-5.9436,Love 006 · comparative D and E · fit inferred,X1667
 D145,D,D-40,C,20.365,23.83,-5.51,-3.04,-5.9436,Love 006 · lining fitted,X1673
-D146,D,D-38 and D-39 · reserve,C,20.365,23.83,-3.04,3.02,-5.9436,Love 006 · reserve only,X1686 X1687
+D146,D,D-38,C,20.365,23.83,-3.04,0,-5.9436,Love 006 · lining fitted,X1686
 D147,D,Forward crossway P4,R,19.44,20.365,-14,-6.74,-5.9436,Love 006 · lining fitted,X1670 X1674 X1675 X1678 X1679
 D148,D,Forward crossway between alleys,R,19.44,20.365,-5.51,5.42,-5.9436,Love 006 · lining fitted,X1671 X1672 X1680 X1681 X1682 X1683 X1686 X1687
 D149,D,Forward crossway S4,R,19.44,20.365,6.68,14,-5.9436,Love 006 · lining fitted,X1664 X1676 X1677 X1684 X1685
+D150,D,D-39,C,20.365,23.83,0,3.02,-5.9436,Love 006 · lining fitted,X1687

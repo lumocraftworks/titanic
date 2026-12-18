@@ -2,14 +2,15 @@
 from math import sin,cos,tau,hypot,sqrt
 from fittings import Parts
 
-def train(part,nav,hand):
+def train(part,nav,hand,stock):
+    from quadrant355 import OFFSET,SHAFT,pinion
     inch=.0254
     # Pitch radii, with the back shaft set high enough to clear the bed.
     small,large,cone,ring=[x*inch/2 for x in (14.25,69.75,24.5,70.5)]
     span=.88
     z=.38+sqrt((small+large)**2-span**2)
-    pin=.96
-    station=218.17
+    pin=OFFSET
+    station=SHAFT
     crank=station-span
     out=3.87
     p=part('SteeringTrain',0,station)
@@ -67,25 +68,21 @@ def train(part,nav,hand):
     u=hand*pin
     p.rod('iron',(u,0,0),(u,0,1.62),.121,True,20)
     p.rod('iron',(u,0,0),(u,0,.37),.245,True,20)
-    p.rod('buff',(u,0,1.21),(u,0,1.51),.284,True,32)
-    # Final bronze pinion. Match the existing fitted sector pitch.
-    for j in range(27):
-        a=j*tau/27
-        d.rod('buff',(u+.302*cos(a),.302*sin(a),1.22),
-              (u+.302*cos(a),.302*sin(a),1.5),.025,True,6)
+    pinion(p,hand,stock)
     nav['obstacles'].extend([['C',216.86,219.10,*sorted([hand*.04,hand*1.91])],
         ['C',216.83,219.1,*sorted([hand*1.91,hand*4.06])]])
     return crank
 
-def tiller(d):
-    def arm(a,r,z):return (sin(a)*r,cos(a)*r,z)
+def tiller(d,scale,angle):
+    def arm(a,r,z):return (sin(a)*r*scale,cos(a)*r*scale,z)
     for sign in (-1,1):
-        a=sign*18*.019
+        a=sign*angle
         d.girder('iron',arm(a,.22,1.69),arm(a,3.34,1.69),.17,.19,True)
         # Heavy spring links, with rods, compression plates and keepers.
         for side in (-1,1):
             def pos(t,h=0,y=0):
-                r=2.84+y
+                r=2.84*scale+y
+                t*=scale
                 return (sin(a)*r+side*t*cos(a),cos(a)*r-side*t*sin(a),1.69+h)
             d.rod('port',pos(0),pos(.84),.032,True)
             for t in [.16,.74]:
@@ -94,4 +91,4 @@ def tiller(d):
                            for j in range(97)],.023,True,6)
             d.rod('iron',pos(.82),pos(.82,-.34),.07,True)
             d.girder('iron',pos(.82,-.34),arm(a,2.84,1.36),.11,.11,True)
-    d.rod('port',arm(-.342,3.17,1.8),arm(.342,3.17,1.8),.065,True,12)
+    d.rod('port',arm(-angle,3.17,1.8),arm(angle,3.17,1.8),.065,True,12)

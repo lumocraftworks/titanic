@@ -40,17 +40,13 @@ def spindle(d,r):
         d.girder('port',((r-.09)*cos(a),(r-.09)*sin(a),.8),(r*cos(a),r*sin(a),.93),.04,.048,True)
     turn(d,'port',0,0,[(2.35,.18),(2.55,.25),(2.58,.34),(2.65,.34)])
 
-def quadrant(d):
+def quadrant(d,stock):
     d.rod('iron',(0,0,0),(0,0,2.4),.32,n=32)
     turn(d,'port',0,0,[(.5,.48),(.6,.48),(1.12,.41),(1.19,.5),(1.28,.5)])
     from steering71 import tiller
-    tiller(d)
-    def point(i,r):return (r*sin(i*.019),r*cos(i*.019),1.36)
-    for i in range(-36,36):
-        d.girder('iron',point(i,3.65),point(i+1,3.65),.25,.39)
-        d.girder('port',point(i,3.76),point(i,3.89),.04,.29,True)
-    for i in (-36,-18,0,18,36):
-        d.girder('iron',point(i,.32),point(i,3.57),.2,.31)
+    from quadrant355 import sector
+    scale,angle=sector(d,stock)
+    tiller(d,scale,angle)
 
 def build(q,p,nav,batches,deck,box,width,lower_width):
     from warp79 import warp,receiver_lines
@@ -120,7 +116,7 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
             for v in (-1.18,1.18):rack.box('iron',u,v,0,.056,.056,2.16)
         for j in range(4):rack.box('deck',0,0,.19+.57*j,.62,2.46,.062)
         from steering71 import train
-        crank=train(part,nav,hand)
+        crank=train(part,nav,hand,q.steering['axis'])
         from slide95 import steering_engine
         steering_engine(part('SteeringEngine',hand*2.69,crank,1.86,.88),hand)
         for s,x in [(215.65,6.48),(223.9,4.12)]:
@@ -153,12 +149,13 @@ def build(q,p,nav,batches,deck,box,width,lower_width):
             drum.girder('port',(.69*hand,0,h),(.69*hand,.76*cos(t),h+.76*sin(t)),.036,.06,True)
     part('PeakCover',0,-29.1,1.52,1.84).box('iron',0,0,0,1.52,1.84,.21)
     # Reserve the forward sweep, then narrow the collision area at the stock.
-    quadrant(part('SteeringSector',0,222.2))
+    stock=q.steering['axis']
+    quadrant(part('SteeringSector',0,stock),stock)
     from control75 import controls
-    controls(part,nav,deck)
-    nav['obstacles'].extend([['C',218.29,220.28,-2.55,2.55],
-                             ['C',220.28,221.36,-1.87,1.87],
-                             ['C',221.36,222.7,-.89,.89]])
+    controls(part,nav,deck,stock)
+    nav['obstacles'].extend([['C',218.29,stock-1.92,-2.55,2.55],
+                             ['C',stock-1.92,stock-.84,-1.87,1.87],
+                             ['C',stock-.84,stock+.50,-.89,.89]])
     d=part('WarpRack',0,227,3.62,1.14)
     for x in (-1.74,0,1.74):
         for y in (-.5,.5):d.box('iron',x,y,0,.09,.09,1.78)

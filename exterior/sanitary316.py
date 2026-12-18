@@ -18,6 +18,9 @@ def rooms():
     yield 'Forward gentlemen’s lavatory',b,AFT,-3.04,3.02,-1.09,b,1,1
 
 def partitions(nav,area,block,floor,cover,side,end,base,top,edge):
+    # One continuous backing across the bath fronts. Interior end caps at
+    # x=-1.01 and +1.055 read as bright seams in D-38 and D-39.
+    end(FORE,BATHS[0],BATHS[-1])
     for label,a,b,l,r,x,s,hand,into in rooms():
         area('d',a,b,l,r)
         floor(max(edge,l),r,a,b)
@@ -25,7 +28,7 @@ def partitions(nav,area,block,floor,cover,side,end,base,top,edge):
         # A single lining is shared between adjacent cubicles.
         if l!=PORT[1]:side(l,a,b)
         if r==BATHS[-1]:side(r,a,b)
-        end(a if into<0 else b,l,r)
+        if into>0:end(b,l,r)
         block('chalk',x-GAP/2,x+GAP/2,s-.04,s+.04,lambda v:base(v)+HEAD,top)
     for s in CROSS:
         cursor=PORT[1]

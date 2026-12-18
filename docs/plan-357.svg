@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900" role="img" aria-labelledby="title desc">
+<title id="title">D-38 and D-39 in the forward D Deck crossway</title>
+<desc id="desc">Two doors on the aft side of the crossing. The folding upper berths face inward, and the washstands sit on the after bulkhead. Red dots indicate the approximate centres on the White Star print.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#183753;text-anchor:middle}.h{font-size:30px;font-weight:bold}.l{text-anchor:start}.b{font-size:22px;font-weight:bold}.s{font-size:15px}
+</style>
+<rect width="1180" height="900" fill="white"/>
+<text x="78" y="44" class="h l">D-38 and D-39   /   The centreline cabins</text>
+<text x="78" y="78" class="l">Study 357   ·   Bow up   ·   Port to the left   ·   Fitted plan with printed centre marks</text>
+<rect x="76.44" y="116.0" width="1027.12" height="136.90" fill="#e1f4ed"/>
+<path d="M76.44 116.0 L1103.56 116.0" fill="none" stroke="#183753" stroke-width="3"/>
+<text x="225.92" y="192.04" class="b">← Port alley</text>
+<text x="590" y="192.04" class="b">Forward crossway</text>
+<text x="954.08" y="192.04" class="b">Starboard alley →</text>
+<path d="M140.08 252.9 L140.08 765.72" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M590 252.9 L590 765.72" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M1036.96 252.9 L1036.96 765.72" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M140.08 765.72 L1036.96 765.72" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M140.08 252.9 L244.15 252.9" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M347.75 252.9 L590.0 252.9" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M347.75 252.9 L347.75 356.5" fill="none" stroke="#006757" stroke-width="5"/>
+<path d="M244.15 252.9 A103.6 103.6 0 0 0 347.75 356.5" stroke="#006757" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="363.56" y="446.6" class="b">D-38</text>
+<rect x="149.7" y="463.8" width="109.67" height="292.15" fill="#dce7f1"/>
+<rect x="166.5" y="696.16" width="76.07" height="49.43" fill="#ffffff"/>
+<text x="204.53" y="564.56" class="b">1 + 2</text>
+<rect x="149.7" y="463.8" width="14.80" height="292.15" fill="#6686a1"/>
+<circle cx="198.38" cy="607.33" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="470.71" y="463.8" width="109.67" height="292.15" fill="#dce7f1"/>
+<rect x="487.51" y="696.16" width="76.07" height="49.43" fill="#ffffff"/>
+<text x="525.55" y="564.56" class="b">3</text>
+<circle cx="510.27" cy="607.33" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="479.89" y="289.9" width="100.34" height="116.03" fill="#eee5d6"/>
+<text x="530.06" y="380.3" class="s">D.T.</text>
+<circle cx="529.32" cy="353.21" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="287.19" y="683.06" width="120.18" height="71.78" fill="#eee5d6"/>
+<text x="347.28" y="702.94" class="s">W.B.</text>
+<circle cx="355.52" cy="711.4" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="150.29" y="262.89" width="81.99" height="111.74" fill="#eee5d6"/>
+<text x="191.29" y="351.14" class="s">W</text>
+<circle cx="191.24" cy="326.59" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<path d="M590.0 252.9 L796.82 252.9" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M900.42 252.9 L1036.96 252.9" fill="none" stroke="#183753" stroke-width="5"/>
+<path d="M796.82 252.9 L796.82 356.5" fill="none" stroke="#006757" stroke-width="5"/>
+<path d="M900.42 252.9 A103.6 103.6 0 0 1 796.82 356.5" stroke="#006757" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="816.44" y="446.6" class="b">D-39</text>
+<rect x="917.67" y="463.8" width="109.67" height="292.15" fill="#dce7f1"/>
+<rect x="934.47" y="696.16" width="76.07" height="49.43" fill="#ffffff"/>
+<text x="972.51" y="564.56" class="b">1 + 2</text>
+<rect x="1012.54" y="463.8" width="14.80" height="292.15" fill="#6686a1"/>
+<circle cx="979.57" cy="607.33" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="599.62" y="463.8" width="109.67" height="292.15" fill="#dce7f1"/>
+<rect x="616.42" y="696.16" width="76.07" height="49.43" fill="#ffffff"/>
+<text x="654.45" y="564.56" class="b">3</text>
+<circle cx="670.78" cy="607.33" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="599.77" y="289.9" width="100.34" height="116.03" fill="#eee5d6"/>
+<text x="649.94" y="380.3" class="s">D.T.</text>
+<circle cx="645.05" cy="353.21" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="772.63" y="683.06" width="120.18" height="71.78" fill="#eee5d6"/>
+<text x="832.72" y="702.94" class="s">W.B.</text>
+<circle cx="827.52" cy="711.4" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<rect x="944.76" y="262.89" width="81.99" height="111.74" fill="#eee5d6"/>
+<text x="985.75" y="351.14" class="s">W</text>
+<circle cx="981.91" cy="321.75" r="5" fill="#b33d0b" stroke="white" stroke-width="1.4"/>
+<path d="M516.0 796.06 L664.0 796.06" fill="none" stroke="#183753" stroke-width="3"/>
+<path d="M516.0 787.62 L516.0 804.64" fill="none" stroke="#183753" stroke-width="3"/>
+<path d="M664.0 787.62 L664.0 804.64" fill="none" stroke="#183753" stroke-width="3"/>
+<text x="702.48" y="801.06" class="s">1 m</text>
+<circle cx="88" cy="827" r="5" fill="#b33d0b"/>
+<text x="104" y="833" class="l">Printed centre</text>
+<path d="M275 827H305" stroke="#006757" stroke-width="4"/>
+<text x="318" y="833" class="l">Fitted swing</text>
+<rect x="470" y="817" width="25" height="19" fill="#6686a1"/>
+<text x="510" y="833" class="l">Upper berth 2 folded against the outboard wall</text>
+<text x="78" y="873" class="l s">W = wardrobe    ·    D.T. = dressing table    ·    W.B. = wash basin    ·    White Star Line, Love Collection L2021.003.002, image 6</text>
+</svg>

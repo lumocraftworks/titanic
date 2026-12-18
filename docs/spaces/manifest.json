@@ -62053,45 +62053,44 @@
   {
    "id": "D146",
    "deck": "D",
-   "name": "D-38 and D-39 · reserve",
+   "name": "D-38",
    "kind": "C",
    "box": [
     20.365,
     23.83,
     -3.04,
-    3.02
+    0
    ],
    "strip": [
     [
      20.365,
      -3.04,
-     3.02,
+     0,
      -6.1804
     ],
     [
      21.52,
      -3.04,
-     3.02,
+     0,
      -6.2264
     ],
     [
      22.675,
      -3.04,
-     3.02,
+     0,
      -6.2723
     ],
     [
      23.83,
      -3.04,
-     3.02,
+     0,
      -6.3183
     ]
    ],
    "access": [
-    "X1686",
-    "X1687"
+    "X1686"
    ],
-   "grade": "Love 006 · reserve only"
+   "grade": "Love 006 · lining fitted"
   },
   {
    "id": "D147",
@@ -62195,6 +62194,48 @@
     "X1677",
     "X1684",
     "X1685"
+   ],
+   "grade": "Love 006 · lining fitted"
+  },
+  {
+   "id": "D150",
+   "deck": "D",
+   "name": "D-39",
+   "kind": "C",
+   "box": [
+    20.365,
+    23.83,
+    0,
+    3.02
+   ],
+   "strip": [
+    [
+     20.365,
+     0,
+     3.02,
+     -6.1804
+    ],
+    [
+     21.52,
+     0,
+     3.02,
+     -6.2264
+    ],
+    [
+     22.675,
+     0,
+     3.02,
+     -6.2723
+    ],
+    [
+     23.83,
+     0,
+     3.02,
+     -6.3183
+    ]
+   ],
+   "access": [
+    "X1687"
    ],
    "grade": "Love 006 · lining fitted"
   }
@@ -95471,8 +95512,8 @@
   },
   {
    "id": "X1686",
-   "kind": "review",
-   "name": "D-38 · printed entrance only",
+   "kind": "door",
+   "name": "D-38",
    "spaces": [
     "D148",
     "D146"
@@ -95485,17 +95526,17 @@
      "d"
     ]
    ],
-   "width": null,
-   "face": "a",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "f",
+   "grade": "Love 006 · printed entry · width and swing fitted"
   },
   {
    "id": "X1687",
-   "kind": "review",
-   "name": "D-39 · printed entrance only",
+   "kind": "door",
+   "name": "D-39",
    "spaces": [
     "D148",
-    "D146"
+    "D150"
    ],
    "points": [
     [
@@ -95505,9 +95546,9 @@
      "d"
     ]
    ],
-   "width": null,
-   "face": "a",
-   "grade": "Love 006 · opening position estimated · no fitted leaf"
+   "width": 0.7,
+   "face": "f",
+   "grade": "Love 006 · printed entry · width and swing fitted"
   }
  ]
 }

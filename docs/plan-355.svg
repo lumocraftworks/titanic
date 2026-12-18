@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="626" viewBox="0 0 1060 626" role="img" aria-labelledby="t d">
+<title id="t">Titanic rudder and C Deck quadrant registration</title>
+<desc id="d">The original blade profile stays in place. A short addition to the central stock meets the shifted head under the poop deck. Both pinions stay in their previous positions as the quadrant radius changes.</desc>
+<rect width="1060" height="626" fill="#fcfaf4"/>
+<g font-family="Arial,sans-serif" fill="#183749">
+<text x="37" y="42" font-size="25" font-weight="bold">Stock and steering head · One axis at 221.70 m</text>
+<g transform="translate(0 46)">
+<path d="M503 18 V514" stroke="#bdc7c3"/>
+<path d="M30 53 H468 M50 108 H468" fill="none" stroke="#173649" stroke-width="3"/>
+<path d="M36 128 Q110 165 240 176 L320 196 Q405 201 468 278" fill="none" stroke="#183749" stroke-width="2"/>
+<g font-size="16">
+<text x="36" y="42">Poop deck</text>
+<text x="51" y="100">C Deck</text>
+<text x="50" y="180">Counter</text>
+<text x="305" y="78">Head and tillers</text>
+<text x="303" y="131">1.35 m addition</text>
+<path d="M296 125 H249" stroke="#007871" stroke-width="2"/>
+</g>
+<defs>
+ <path id="blade" d="M241 192 L235 192 229 207 217 227 196 259 183 279 170 304 162 325 158 348 156 376 156 397 158 420 163 446 171 466 183 482 197 494 211 500 226 504 238 505 H250 V135 H238 V192Z"/>
+ <clipPath id="wet"><rect x="20" y="313" width="450" height="232"/></clipPath>
+</defs>
+<use href="#blade" fill="#253949"/>
+<use href="#blade" fill="#a44736" clip-path="url(#wet)"/>
+<rect x="238" y="108" width="12" height="27" fill="#007871"/>
+<path d="M244 59 V108 M244 70 H303 M244 83 H323" stroke="#183749" stroke-width="12" fill="none"/>
+<path d="M244 55 V540" stroke="#c38a39" stroke-dasharray="6 5" stroke-width="1.7"/>
+<path d="M31 313 H467" stroke="#386a82" stroke-width="2" stroke-dasharray="8 4"/>
+<g font-size="16">
+<text x="277" y="303">Paint line retained</text>
+<text x="266" y="332">−13.8832 m</text>
+<text x="275" y="399">Blade width 4.648 m</text>
+<path d="M156 408 V416 H250 V408" stroke="#173649" fill="none"/>
+<text x="265" y="506">Foot −23.51 m</text>
+<text x="36" y="531">Side view · blade retained</text>
+</g>
+<g transform="translate(0 4)">
+<text x="532" y="35" font-size="18" font-weight="bold">C Deck · Looking down</text>
+<text x="1017" y="35" text-anchor="end" font-size="16">Forward →</text>
+<path d="M650 260 L826 115 A228 228 0 0 1 826 405Z" fill="#dfedea" stroke="#137872" stroke-width="2"/>
+<path d="M650 260 H878 M650 260 L865 183 M650 260 L865 337" fill="none" stroke="#557475" stroke-width="6"/>
+<path d="M616 179 V359" stroke="#a44736" stroke-dasharray="6 4" stroke-width="2"/>
+<path d="M650 170 V358" stroke="#183749" stroke-dasharray="6 4"/>
+<path d="M616 195 H650 M616 188 V202 M650 188 V202" stroke="#a44736" stroke-width="2"/>
+<circle cx="650" cy="260" r="18" fill="#173649"/>
+<circle cx="890" cy="195" r="20.54" fill="#bf8b44" stroke="#173649"/>
+<circle cx="890" cy="325" r="20.54" fill="#bf8b44" stroke="#173649"/>
+<g fill="none" stroke="#173649" stroke-width="1.5">
+<path d="M890 174 V105 H778 M890 347 V418 H778"/>
+</g>
+<g font-size="16">
+<text x="542" y="164" fill="#a44736">0.50 m shift</text>
+<text x="586" y="383">Old axis</text>
+<text x="540" y="265">Stock</text>
+<text x="743" y="250">3.356 m</text>
+<text x="728" y="92">Port pinion</text>
+<text x="725" y="442">Starboard pinion</text>
+<text x="535" y="493">Fixed pinion shafts · 218.17 m, ±0.96 m</text>
+<text x="535" y="520">The pitch radius follows from the fitted centres.</text>
+</g>
+</g>
+<text x="37" y="565" font-size="16">Views at different scales. Tooth counts, arm lengths and bearing details are estimates.</text>
+</g></g></svg>

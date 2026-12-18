@@ -256,7 +256,7 @@ export function progress(rows,atlas,csv,add){
    if(review145)flags.push('S145 · duplicate service approach under review')
    // Retire a queued action when a later survey supersedes its diagnosis.
    // P4 and S4 supersede the old fan-room and alley questions here.
-   const bank353=d==='D'&&(['D009','D010','D065'].includes(id)||name.startsWith('D-38 and D-39'))
+   const bank353=d==='D'&&['D009','D010','D065'].includes(id)
    const audit239=a&&!bank353&&access239.get(id)
    const review239=audit239&&(route===audit239[1]||(['Roof','Platform'].includes(d)&&route==='Main route group'))?audit239:null
    if(review239)flags.push('S239 · '+review239[2])
@@ -270,12 +270,17 @@ export function progress(rows,atlas,csv,add){
      Orlop026:'Trace the access down from G independently of the after tunnel escape'
    }[id]
    if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
-   const crossing353=d==='D'&&(['D007','D008','D009','D010','D065'].includes(id)||name==='D-40'||name.startsWith('Forward crossway')||name.startsWith('D-38 and D-39'))
-   if(crossing353)flags.push('S353 · forward crossway and D-40 fitted · fourteen adjacent entrances recorded only')
+   const cabin357=d==='D'&&/^D-(38|39|40|41)$/.test(name)
+   const pair357=d==='D'&&['D-38','D-39','Forward crossway between alleys'].includes(name)
+   if(cabin357)components.push(pair357?'Two beds and a folded upper · basin, wardrobe and dressing table':'Berth and settee · basin, wardrobe and dressing table')
+   const crossing353=d==='D'&&(['D007','D008','D009','D010','D065'].includes(id)||name==='D-40'||name.startsWith('Forward crossway')||pair357)
+   if(crossing353)flags.push('S353 · forward crossway and D-40 fitted · twelve adjacent entrances still reserved')
+   if(pair357)flags.push('S357 · D-38 and D-39 · paired berths outboard · pillow ends and hardware inferred')
    const notch346=['D144','D065','D066','D084','D008','E088','E053'].includes(id)
    if(notch346)flags.push('S346 · D-41 and racquets stair · landing and furniture dimensions inferred')
    const taper345=['D107','D109','D113','D115'].includes(id)||d==='D'&&/^D-(16|17|20|21|24|25|28|29)$/.test(name)
    if(taper345)flags.push('S345 · outer lining fitted to the hull · door centres and hinge hands inferred')
+   if(id==='C075')components.push('S355 · stock and tillers coaxial · tooth dimensions and full stock height unresolved')
    const steering354=['C072','C074','C075'].includes(id)
    if(steering354)components.push('S354 · steering partition projection · door side disputed · tunnel landing unknown')
    const after349=['D055','D056','D057','D058','R36-317','R36-318'].includes(id)
@@ -283,7 +288,7 @@ export function progress(rows,atlas,csv,add){
    const boundary337=['D007','D008','D011','D012','D013','D014'].includes(id)||d==='D'&&/^D-3[4-7]$/.test(name)
    if(boundary337)flags.push('S337 · D-34 to D-37 and bath reserve end at 48.69 m · entrance arches fitted')
    const observations=[local?'S97 · '+local[8]+' m from local start · return tested at 1×, 3× and 6×':'',walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
-   const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
+   const status=[candidate?'Pass':'Partial',!a||c||cabin357?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      (components.length||lining150)?'Partial':'Open','Open']
@@ -388,9 +393,11 @@ export function progress(rows,atlas,csv,add){
      components.push('S332 · two lower berths, folded upper, basin, dressing table and storage · working approaches tested')
    }
    if(boundary337)studies.push('S334','S337')
+   if(id==='C075')studies.push('S355')
    if(steering354)studies.push('S354')
    if(after349)studies.push('S349')
    if(crossing353)studies.push('S353')
+   if(pair357)studies.push('S357')
    if(notch346)studies.push('S346')
    if(taper345)studies.push('S345')
    if(/^D(11[7-9]|12[0-5])$/.test(id))studies.push('S291','S326')
@@ -426,7 +433,7 @@ export function progress(rows,atlas,csv,add){
    if(['F007','F011','F013','F020','F021','F030','F039'].includes(id))studies.push('S329')
    if(['C001','D001','E001'].includes(id))studies.push('S311')
    const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
-   const scope=studies.includes('S289')&&id!=='A033'?'Forward A Deck · provisional layout and working passages':studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
+   const scope=cabin357?'Love 006 · berth marks, door and fixture positions':studies.includes('S289')&&id!=='A033'?'Forward A Deck · provisional layout and working passages':studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
    const gap=[
      studies.includes('S290')||studies.includes('S300')?'Check the two disputed port crossings against the starboard pair':'',
      studies.includes('S291')?'Check individual cabin partitions and entrances along the fitted D alleys':'',
@@ -436,7 +443,7 @@ export function progress(rows,atlas,csv,add){
      a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
-   const next=bank353?'Fit the printed entrances and verify each clear width and hinge':
+   const next=cabin357?'Check hinge hand, mirror profiles and pillow ends against yard details':bank353?'Fit the printed entrances and verify each clear width and hinge':
      studies.includes('S332')?'Check hinge hand, partitions, pillow ends and cabinet widths against yard evidence':
      id==='A077'?'Trace a tank room entrance on an independent plan':
      studies.includes('S325')?'Confirm the stewards’ return and the positions of the starboard doors':
@@ -447,7 +454,9 @@ export function progress(rows,atlas,csv,add){
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
      access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
-   const citations=steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   const citations=steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   if(id==='C075')citations.push('https://titanic-cad-plans.website/titanic-plans/',
+     'https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html')
    for(const [i,k] of keys.entries()){
      const ref=key+'/'+k,r=reviews.get(ref)
      if(!r)continue

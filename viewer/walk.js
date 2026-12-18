@@ -204,6 +204,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['SHAFT','Shaft tunnel · N to O',2.2987,186.5,2.88,-.21,'ER'],
  ['TAIL','After shaft tunnel · escape cutaway',1.18,199.6,-.23,-.3,'ER'],
  ['AFTER349','D Deck · After stair passages',3.08,208.58,Math.PI/2,-.23,'V'],
+ ['RUDDER355','C Deck · Rudder head and steering quadrant',5.32,219.78,-1.606,-.065,'C'],
  ['STEER354','C Deck · Steering entrance',1.35,212.66,Math.PI,-.21,'C'],
  ['PEAK340','After shaft tunnel · inferred footway',.77,206.36,aft,-.38,'ER'],
  ['DYNAMO','Electrical generating room',1.25,160.12,2.61,.03,'ER'],
@@ -773,6 +774,8 @@ export function zone(x,y,level='W'){
    if(x>=back&&x<stair&&s>=b&&s<25.88)return 'D Deck · Forward cross passage'
    const room=nav.rooms326.find(([,a,b,l,r])=>x>=l&&x<=r&&s>=a&&s<=b)
    if(room)return 'D Deck · '+room[0]+' · First-class cabin'
+   const pair=nav.rooms357.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(pair)return 'D Deck · '+pair[0]+' · First-class cabin'
    const tandem=nav.tandem331.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(tandem)return 'D Deck · '+tandem[0]+' · First-class cabin'
    const branch=nav.forward320.find(([,edge,t])=>x/edge>=1&&Math.abs(s-t)<.43)
@@ -936,7 +939,7 @@ export function zone(x,y,level='W'){
  if(level==='V'&&s>q.wellStairs.aft.stations[3])return 'D Deck · After sanitary passage · inferred'
  if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
- if(level==='C'&&s>q.thirdPublic[1]+.04)return s>222.2?'C Deck · After capstan gear':'C Deck · Steering engines'
+ if(level==='C'&&s>q.thirdPublic[1]+.04)return s>q.steering.axis?'C Deck · After capstan gear':'C Deck · Steering engines'
  if(level==='C'&&s>198.96){
    if(s>=q.wellStairs.aft.stations[2]||ax>4.4&&s>=q.thirdPublic[0])return x>0?'C Deck · Third-class general room':'C Deck · Third-class smoking room'
    if(ax>4.4)return 'C Deck · Covered well recess'
@@ -1380,6 +1383,7 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='d'&&-pos.y<nav.entrance337[0]){
+   if(/D-3[89] · First-class cabin/.test(label))return 'Forward to the crossway · aft to the Grand'
    if(label.includes('First-class cabin'))return 'Leave by the alley door · turn aft towards the Grand'
    if(label.includes('Forward crossway'))return 'Both alleys lead aft to the Grand · starboard alley for racquets'
    if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'
@@ -1654,4 +1658,9 @@ for(const [key,,s,x] of nav.cross353){
  // Face port from both ends to show a lined light and the through view.
  views.push(['D Deck · Forward crossway '+key,x,-s,-Math.PI/2,-.11,'d'])
  shortcuts.push('CROSS353'+key)
+}
+for(const [name,,,,,,,x] of nav.rooms357){
+ const k=Math.sign(x)
+ views.push(['D Deck · '+name+' beside the centreline',1.21*k,-21.44,Math.atan2(.68*k,-1.46),-.28,'d'])
+ shortcuts.push(name.replace('-',''))
 }

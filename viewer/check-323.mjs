@@ -116,6 +116,39 @@ for(const d of Object.values(doors)){
  assert.equal(r?.object.parent.name,d.id)
 }
 for(const d of Object.values(doors))pose(d)
+// Both widths change on both sides. Check the four visible joints in
+// the decoded model, including the end cap of the forward lining.
+import {steps359,stepsViews359} from './lining359.mjs'
+const sideMesh=scene.getObjectByName('Study323_lining')
+let returns=0
+for(const [s,a,b] of steps359)for(const hand of [-1,1]){
+ const [l,r]=[hand*(a+.01),hand*(b-.05)].sort((u,v)=>u-v)
+ assert(data.walls.some(([v,x,t,y])=>v===s-.06&&x===l&&t===s&&y===r))
+ const box=new Box3(new Vector3(l,-10,s-.06),new Vector3(r,2,s))
+ for(const m of all.filter(t=>t.name.startsWith('Fitted323_'))){
+   assert(!m.geometry.boundsTree.intersectsBox(box,m.matrixWorld.clone().invert()),m.name+' crosses return')
+ }
+ for(let i=0;i<40;i++)for(const h of [.25,1.15,1.65]){
+   const x=hand*(a-.05+(b-a)*(i+.5)/40)
+   const hit=ray(x,floor(x,-s,'C')+h,s+.02,0,0,-1,.05)
+   assert(hit?.object===sideMesh&&Math.abs(hit.point.z-s)<.001,'Open lining at '+x+', '+s)
+   returns++
+ }
+}
+for(const {name,x,s,yaw,end} of stepsViews359){
+ assert(sides.some(([u,v,n])=>n===name&&Math.hypot(u-x,v-s)<.001),name+' viewpoint unreachable')
+ for(const h of [1.15,1.65]){
+   const hit=ray(x,floor(x,-s,'C')+h,s,Math.sin(yaw),0,-Math.cos(yaw),3)
+   assert(hit?.object===sideMesh&&Math.abs(hit.point.z-end)<.001,name+' return hidden at '+h)
+ }
+}
+// Keep the trim at the starboard 60.10 light behind the step.
+const p359=nav.cabinLights.find(p=>p.hand===1&&p.s===60.1)
+for(const x of [13.40,13.45,13.49]){
+ const hit=ray(x,p359.z-p359.h-.032,59.76,0,0,1,.1)
+ assert(hit?.object===sideMesh&&Math.abs(hit.point.z-59.80)<.001)
+}
+console.log(returns,'lining rays, four reachable views at both heights and three sill probes')
 // Walk continuously between the two screen openings, staff crossway,
 // lift gates, stair foot, Enquiry office and both suite approaches.
 // Check support and headroom against the decoded meshes every 100 mm.

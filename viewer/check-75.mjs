@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {clear,floor} from './walk.js'
+import {clear,floor,q} from './walk.js'
 
 const bounds={}
 for(const region of ['shell','stern','fine-stern']){
@@ -20,7 +20,7 @@ assert(!clear(0,-217.6,'P'))
 const valves=bounds['stern.Detail.Control75.buff']
 assert(Math.abs(valves.max[0]-3.076)<.002&&Math.abs(valves.min[0]+3.076)<.002)
 const eyes=bounds['stern.SpareTiller75.port']
-assert(eyes.min[0]<-.52&&eyes.max[0]>.52&&eyes.min[1]>floor(0,-222.2,'C')+1.92)
+assert(eyes.min[0]<-.52&&eyes.max[0]>.52&&eyes.min[1]>floor(0,-q.steering.axis,'C')+1.92)
 for(const hand of [-1,1]){
  assert(clear(hand*.9,-217.6,'P'))
  assert(!clear(hand*2.45,-216.8,'C'))

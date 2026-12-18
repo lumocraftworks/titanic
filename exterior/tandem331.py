@@ -86,11 +86,11 @@ def outfit(q,nav,batches,deck):
     from forward299 import height
     from fittings import Parts
     from doors29 import leaves,record
-    for name,key,a,b,l,r,s,x,w,outer,hinge in nav['tandem331']:
+    for name,key,a,b,l,r,s,x,w,outer,hinge in (*nav['tandem331'],*nav['rooms357']):
         origin=(x,s,deck(x,s,'d')+height(q,s)-q.levels['d'])
         t=Parts(batches,'TandemLeaf331','bridge',origin,(hinge,0))
         record(t,w,2.025,name,'public')
-        leaves[-1].update(level='d',turn=(-1 if s<a else 1)*hinge,study=331)
+        leaves[-1].update(level='d',turn=(-1 if s<a else 1)*hinge,study=357 if key=='centre' else 331)
         frame=Parts(batches,'TandemFrame331','bridge',origin,(hinge,0))
         frame.box('chalk',0,0,2.025,w+.17,.128,.105,True)
         t.box('deck',0,0,.026,w,.045,1.999,True)

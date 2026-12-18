@@ -23,6 +23,7 @@ sys.advance(1)
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
  if(d.study===349)return 349
+ if([346,353,357].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -106,7 +107,7 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
-   }else if(d.study===326||d.study===331){
+   }else if([326,331,346,353,357].includes(d.study)){
      status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
      basis='Love 006 · printed bedroom, hinge and cabinet details estimated'
    }else if(d.study===316){

@@ -2,7 +2,7 @@
 from math import sin, cos, tau
 from fittings import Parts
 
-def controls(part,nav,deck):
+def controls(part,nav,deck,stock):
     station=217.60
     p=part('DockLead75',0,station)
     rise=deck(0,station,'D')-p.origin.z
@@ -56,7 +56,7 @@ def controls(part,nav,deck):
         d.rod('port',at(2.55,.74,2.33),at(X,.74,1.34),.022,True)
         nav['obstacles'].append(['C',216.65,216.90,*sorted([1.70*hand,3.16*hand])])
     # Stowed standby tiller with two hauling eyes, no deployed purchases.
-    t=part('SpareTiller75',0,222.20)
+    t=part('SpareTiller75',0,stock)
     t.rod('iron',(0,0,1.96),(0,0,2.24),.411,True,24)
     t.girder('iron',(0,.25,2.09),(0,3.09,2.09),.22,.19,True)
     for hand in [-1,1]:

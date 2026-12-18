@@ -65,12 +65,18 @@ for(const [index,p] of nav.cabinLights.entries()){
  assert(margin>0,'Recess into partition '+index)
  const sill=round(margin-.084)
  const trimEnds=sill<0?[(s-a-.05)*hand,(s-b+.05)*hand].map(round).sort((u,v)=>u-v):null
+ // Trim axes reverse between sides. A breadth change can constrain a
+ // sill even when both parts of the lining belong to the same room.
+ const half=w+.084
+ const [left,right]=(p.trimEnds??[-half,half]).map(t=>-t*hand).sort((u,v)=>u-v)
+ const fitted=round(Math.min(s+Math.max(-half,left)-a,b-s-Math.min(half,right))-.05)
+ assert(fitted>=0,'Existing sill enters a partition or return at '+s)
  const actual=breadth(s)
  const raw=room(hand*(actual-.05),s)??null
  assert.equal(room(hand*12.56,s),owner)
- if(raw!==owner)assert(raw===null&&actual>nominal)
+ assert.equal(raw,owner,'Missing owner at lining face '+index)
  lights.push({index,hand,s,lower:s<18,was:p.room,owner,a,b,nominal,actual,raw,
-              margin,sill,oldTrim:p.trimEnds?.map(round)??null,trimEnds,
+              margin,sill,fitted,oldTrim:p.trimEnds?.map(round)??null,trimEnds,
               hold:data.fronts.some(([n])=>n===owner)})
 }
 
@@ -109,7 +115,11 @@ for(const l of lights){
 }
 console.log(lights.length,'decoded panes,',lights.filter(l=>l.was!==l.owner).length,'owner changes,',
             lights.filter(l=>l.raw!==l.owner).length,'nominal gaps,',lights.filter(l=>l.hold).length,'closed branches')
-console.log('Sill minimum',Math.min(...lights.map(l=>l.sill)),steps.length,'step intervals')
+assert.equal(steps.length,0,'Room extent differs from the floor profile')
+const clips=lights.filter(l=>l.trimEnds)
+assert.deepEqual(clips.map(l=>[l.hand,l.s]),[[1,60.1]])
+assert(clips[0].fitted===0,'Check the original forward trim at 60.10 m')
+console.log('Smallest full and fitted sill margins in metres',Math.min(...lights.map(l=>l.sill)),Math.min(...lights.map(l=>l.fitted)))
 
 // Test the full plan footprint. A centre can survive while a bed end
 // crosses a partition. A re-entrant corner can miss all four probes.
@@ -322,9 +332,9 @@ function snapshot(file,header,rows){
  if(process.argv.includes('--write'))writeFileSync(path,text)
  else assert.equal(readFileSync(path,'utf8'),text,'Review and regenerate '+path)
 }
-snapshot('lights358',['side','s_m','old_owner','trial_owner','sill_margin_mm','old_trim','review'],
- lights.map(l=>[l.hand<0?'port':'starboard',l.s,l.was,l.owner,round(l.sill*1000),l.oldTrim?'limited':'full',
- [l.lower?'low':'',l.hold?'locker':'',l.raw!==l.owner?'step':''].filter(Boolean).join('+')]))
+snapshot('lights358',['side','s_m','old_owner','trial_owner','full_sill_margin_mm','fitted_margin_mm','old_trim','review'],
+ lights.map(l=>[l.hand<0?'port':'starboard',l.s,l.was,l.owner,round(l.sill*1000),round(l.fitted*1000),l.oldTrim?'limited':'full',
+ [l.lower?'low':'',l.hold?'locker':'',l.trimEnds?'trim':''].filter(Boolean).join('+')]))
 const layout=(rows,ids)=>ids.map(i=>{
  const [,,,,w,d]=rows[i]
  return Math.round(1000*Math.max(w,d))+'x'+Math.round(1000*Math.min(w,d))

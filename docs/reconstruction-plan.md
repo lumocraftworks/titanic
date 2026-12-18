@@ -144,3 +144,9 @@ In the [C Deck trial](sprint344.md), try both routes from a sitting room through
 Use [the paired cabin links](sprint350.md) to compare the [extended C Deck cross passage](sprint356.md) with the main ship. On D Deck, **CROSS353S4** faces along [the forward crossway](sprint353.md) near D-40. The fourteen adjacent entry marks still require interiors. At the stern, **STEER354** shows the [projecting steering enclosure](sprint354.md). The working door side is disputed.
 
 Use [the C Deck transfer audit](sprint358.md) before moving room geometry into the explorer. In particular the C-39 light, upper berth and door cannot be transferred as one rigid group.
+
+## Steering gear and the centre cabins
+
+Use **RUDDER355** for the [stock, tiller and quadrant alignment](sprint355.md). The blade and its paint division stay in place. The published height still needs a datum check. **D38** opens one of the [paired centre cabins](sprint357.md) on the forward crossway. Twelve neighbouring door marks remain for review.
+
+In the [comparison viewer](sprint359.md) inspect both sides of the two changes in lining width. All 83 trial lights now have an owner. That resolves the boundary gaps within the trial. It does not reconcile the 47 ownership changes relative to the main ship.

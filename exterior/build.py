@@ -360,7 +360,7 @@ trace=[(16,0),(27,30),(51,70),(93,132),(118,172),(145,220),(160,263),
 profile=[(q.steering['axis']+x/39.37,q.steering['foot']+(617-y)/39.37) for x,y in trace]
 # Scale the traced outline from the leading stock tangent to the trailing extremity.
 from propulsion import rudder
-rudder(q,batches,profile)
+rudder(q,batches,profile,deck_z(0,q.steering['axis'],'C'))
 from propulsion import propulsion
 propulsion(q,batches)
 import plant26

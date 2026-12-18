@@ -48,7 +48,9 @@ const group=label=>{
 const views=group('Passages'),cabins=group('Cabin interiors'),ends=group('Compare locker heights'),entrances=group('Door approaches')
 let blockedUntil=0
 let map=true,seated=false,near=null,drag
+import {stepsViews359} from './lining359.mjs'
 const stops=[
+ ...stepsViews359.map(v=>[v.label,v.x,v.s,v.yaw,0]),
  ['Cross passage · aft of casing',-6.44,85.05,Math.PI/2,-.13],
  ['Ladies’ lavatory · five stalls',1.108,83.999,0,-.193],
  ['Stewardess station',-4.593,83.836,-.674,-.31],

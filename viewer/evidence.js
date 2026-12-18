@@ -53,6 +53,20 @@ export function evidence(place,d){
  }else if(division){
    add('Use','Unknown. The B Deck strip shows a narrow division on each side without a legible use.',exhibit)
    add('Layout','The model fits a 1.05 m strip between the bedroom banks. The outer wall stays closed.')
+ }else if(/^D Deck · D-(38|39|40|41) · First-class cabin$/.test(title)){
+   const pair=/D-3[89]/.test(title)
+   add('Use',pair?'The White Star print shows three berth marks and a door to the transverse passage.':'The print shows one berth. The key allows an upper berth on request. It is omitted here.',love)
+   add('Layout',pair?'The paired berths are on the outer wall. Berth 3 and the dressing table are against the centre partition.':
+     title.includes('D-40')?'The berth is beside the port alley, opposite the settee.':'The berth is inboard and the wardrobe fits beside the racquets stair.',
+     ['D Deck · White Star plan and berth key','https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])
+   add('Fittings','The plan marks a basin, wardrobe and dressing table. Hinge hand, precise dimensions, pillow end and joinery are estimated.')
+ }else if(title.startsWith('D Deck · Forward crossway ')){
+   add('Use','The White Star print shows an uninterrupted transverse passage between the cabin banks.',love)
+   add('Access','Both longitudinal alleys connect here. D-38 and D-39 open onto this passage. Twelve other printed entrances remain closed.')
+ }else if(title==='D Deck · Racquets stair head'){
+   add('Use','The stair is beside D-41, with the head at the bath cross passage.',love)
+   add('Layout','The comparative sheet agrees on the position but differs on the length of the opening. The fitted lower end extends under D-41.',plans('D'))
+   add('Access','The upper flight descends to a turn on E. Its riser count and exact alignment are estimated.',plans('E'))
  }else if(/^D Deck · D-(1[4-9]|2[0-9]|3[0-7]) · First-class cabin$/.test(title)){
    add('Use','The White Star plan shows the room number, three berth marks and an entrance from the side passage.',love)
    add('Layout','The partitions fit the surviving light pattern. Hinge hand, door width and the after boundary beside reception are estimates.')

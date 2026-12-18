@@ -101,17 +101,17 @@ def propulsion(q,batches):
             for k in range(2):
                 d.rod('red',(j*.207,-.44-.18*k,h),(j*.25,-.44-.18*k,h),.041,True,6)
 
-def rudder(q,batches,profile):
-    # Stock + five castings. The stock head finishes inside the hull.
+def rudder(q,batches,profile,head):
+    # Stock + five castings. The working quadrant carries the head above C.
     cfg=q.steering
     axis=cfg['axis']
     rad=.0127*cfg['stockIn']
     width=cfg['widthIn']*.0254
     foot=cfg['foot']
     d=SteeringParts(q,batches,'Rudder',(0,axis,foot))
-    # Clip inside the counter. The full 78 ft 8 in dimension on this trial
-    # datum would rise through the bench on P. No interior steering engine.
-    d.rod('red',(0,0,0),(0,0,min(cfg['heightIn']*.0254,-5-foot)),rad,n=32)
+    # Meet the steering boss on the C floor datum. The full reported
+    # rudder height conflicts with this trial foot and remains unresolved.
+    d.rod('red',(0,0,0),(0,0,head-foot),rad,n=32)
     # Piecewise linear aft edge of the old profile, sampled at all corners
     # as well as the four adjustable section boundaries.
     scale=(width-rad)/(max(s for s,z in profile)-axis)

@@ -240,6 +240,8 @@ for(const [n,items] of Object.entries(p.protected)){
  }
 }
 data.fixtures.push(...staff.items)
+import {lining359} from './lining359.mjs'
+lining359(data,triangle,base)
 import {starts352} from './starts352.mjs'
 data.starts=starts352(data)
 for(const key in mesh)mesh[key]=mesh[key].map(x=>Math.round(x*1e6)/1e6)

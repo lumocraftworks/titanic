@@ -38,7 +38,9 @@ def build(q,nav,area,side,end,block,base,top,floor,cover,edge):
     area('d',FORE,a,out,STBD[0])
     cover(out,STBD[0],FORE,a)
     end(FORE,out,STBD[0])
-    end(a,out,STARBOARD[3])
+    end(a,out,back)
+    from pair357 import build as pair
+    pair(nav,area,side,end,block,base,top,floor,cover,back,STARBOARD[3],a,b)
     nav['cross353']=[]
     for key,hand,entry,lining,s,u,v in ends():
         l,r=sorted((entry,lining))

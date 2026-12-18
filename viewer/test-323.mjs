@@ -1,3 +1,4 @@
+import {stepsViews359} from './lining359.mjs'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {mkdirSync} from 'node:fs'
@@ -29,6 +30,14 @@ try{
  await p.waitForTimeout(1300)
  await p.keyboard.up('w')
  await snap('grand')
+ for(const [i,{label,name}] of stepsViews359.entries()){
+   await p.selectOption('#jump',{label})
+   for(const height of ['1.65','1.15']){
+     await p.waitForFunction(([n,h])=>document.querySelector('#where').innerText.startsWith(n+' · '+h),[name,height])
+     await snap('step359-'+i+'-'+height)
+     await p.click('#pose')
+   }
+ }
  for(const [label,name] of [['Forward Grand · stair foot','stair'],['Three lift gates','lifts'],['Service cross passage','service'],['Enquiry counter','enquiry'],
    ['Cross passage · aft of casing','passage356'],['Ladies’ lavatory · five stalls','lav356'],
    ['Stewardess station','stewardess356'],['Bath by the cross passage','bath356'],

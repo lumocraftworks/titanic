@@ -78,14 +78,15 @@ def outfit(q,nav,batches,deck):
     def base(x,s):
         return deck(x,s,'d')+height(q,s)-q.levels['d']
     layout(nav)
-    rooms={row[0]:row for row in nav['tandem331']}
-    for name,label,x,s,w,d,facing in nav['fit332']:
+    rooms={row[0]:row for row in (*nav['tandem331'],*nav['rooms357'])}
+    for name,label,x,s,w,d,facing in (*nav['fit332'],*nav['fit357']):
+        centre=rooms[name][1]=='centre'
         _,_,a,b,l,r,wall,*_=rooms[name]
         k=1 if x>0 else -1
         j=1 if wall<a else -1
         fx,fs={'out':(k,0),'in':(-k,0),'door':(0,-j),'back':(0,j)}[facing]
         kind=label.split()[0]
-        part=Parts(batches,'D332'+kind,'bridge',(x,s,base(x,s)),(-fs,fx))
+        part=Parts(batches,('D357' if centre else 'D332')+kind,'bridge',(x,s,base(x,s)),(-fs,fx))
         span,depth=(d,w) if fx else (w,d)
         U,V=span/2,depth/2
         def box(m,u,v,z,width,deep,h):
@@ -148,7 +149,7 @@ def outfit(q,nav,batches,deck):
                 box('buff',u,-.152,.964,.088,.019,.018)
             box('deck',0,-V+.021,.838,span-.044,.042,1.05)
             box('iron',0,-V+.05,1.112,.454,.016,.688)
-            plate(part,-V+.058,1.112,.454,.688,'D Deck tandem washstand')
+            plate(part,-V+.058,1.112,.454,.688,'D Deck centre washstand' if centre else 'D Deck tandem washstand')
             for u in (-.291,.291):
                 for z in (1.237,1.536):
                     box('deck',u,-V+.102,z,.109,.124,.024)
