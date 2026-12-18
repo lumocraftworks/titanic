@@ -28,7 +28,9 @@ for(const [region,key] of [['bridge','forward'],['after','after']]){
    const wood=mesh('deck'),metal=mesh('buff')
    const rise=q.levels[hi]-q.levels[lo]
    const n=lo==='d'?q.grandCurves.reception.risers[0]:
-     lo==='2'?q.grandCurves.reception.risers[1]:Math.ceil(rise/q.maxRiser)
+     lo==='2'?q.grandCurves.reception.risers[1]:
+     key==='forward'&&['C','B'].includes(lo)?q.grandCurves.intermediateRisers[0]:
+     ['3','4'].includes(lo)?q.grandCurves.intermediateRisers[1]:Math.ceil(rise/q.maxRiser)
    assert(rise/n<=q.maxRiser)
    for(const side of cross?[Math.sign(start)]:[-1,1]){
      const pos=t=>{
@@ -65,6 +67,6 @@ for(const [region,key] of [['bridge','forward'],['after','after']]){
 }
 assert.equal(posts,42)
 assert.equal(joints,14)
-assert.equal(flowers,102)
-assert.equal(leaves,116)
+assert.equal(flowers,110)
+assert.equal(leaves,124)
 console.log(posts,'finials,',joints,'shared joints,',flowers,'flowers and',leaves,'leaves on both Grand Staircases')

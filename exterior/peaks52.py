@@ -17,31 +17,52 @@ def panels(a,b,l,r,x,s):
 def build(q,nav,box,batches,deck,face):
     paths=nav['paths52']=[]
     lifts=nav['lifts52']=[]
-    for key,(x,u,stations,levels,w) in ENDS.items():
+    for key,(X,U,stations,levels,w) in ENDS.items():
         fore=key=='L'
+        x,u=X,U
         name='Forepeak' if fore else 'Afterpeak'
         paths.append([[1.28,-27.945,key],[u,-27.945,key],[u,stations[0],key]] if fore else
                      [[u,215.78,key],[u,stations[0],key]])
         for i,s in enumerate(stations):
+            x,u=X,U
             hi,k=levels[i:i+2]
+            split=fore and i==0
+            if split:
+                # Retain the C scuttle, with a second aperture to starboard.
+                # This small D landing represents only the tested access area.
+                mid=Wing((q,nav,box,batches,deck,face),'U',1,q.levels['L']-q.levels['U']-.09)
+                a,b=s-.69,s+.69
+                mid.area(a,b,-w,w)
+                for m,n,l,r in panels(a,b,-w,w,-X,s):
+                    mid.piece(m,n,l,r,-.085,.085,'deck')
+                for j in [-w,w]:mid.side(j,a,b)
+                for j in [a,b]:mid.end(j,-w,w)
+                ladder(q,nav,box,'U',hi,X,s,U)
+                paths.append([[X,s,'U'],[X,s-.36,'U'],[-U,s-.36,'U'],[-U,s,'U']])
+                hi,x,u='U',-X,-U
             wing=Wing((q,nav,box,batches,deck,face),k,1,2.25)
             t=stations[i+1] if i<2 else s+(1 if fore else -1)
             a,b=min(s,t)-.69,max(s,t)+.69
             wing.area(a,b,-w,w)
-            for m,n,l,r in panels(a,b,-w,w,x,t if i<2 else b+1):
+            for m,n,l,r in panels(a,b,-w,w,X,t if i<2 else b+1):
                 wing.piece(m,n,l,r,-.085,.085,'deck')
             for j in [-w,w]:wing.side(j,a,b)
             for j in [a,b]:wing.end(j,-w,w)
             lifts.append([name+' '+wing.d,k,hi,x,s,u])
-            paths.append([[x,s,k],[u,s,k],[u,t,k]])
-            nav['obstacles'].append([hi,s-.47,s+.47,x-.47,x+.47])
-            z=q.levels[k]
-            rise=q.levels[hi]-z
-            back=x+(.36 if x>u else -.36)
-            nav['obstacles'].append([k,s-.41,s+.41,back-.03,back+.03])
-            for j in [-.365,.365]:
-                box('shell','iron',back,s+j,z,.055,.052,rise+.89)
-                box('shell','iron',x,s+j,z+rise+.83,.74,.046,.046)
-            count=ceil(rise/.29)
-            for j in range(1,count+1):
-                box('shell','iron',back,s,z+j*rise/count-.04,.09,.73,.04)
+            paths.append([[x,s,k],[U,s,k],[U,t,k]])
+            ladder(q,nav,box,k,hi,x,s,u)
+    # Preserve the order of all prior shortcuts and ladder records.
+    lifts.append(['Forepeak D','U','L',ENDS['L'][0],ENDS['L'][2][0],ENDS['L'][1]])
+
+def ladder(q,nav,box,k,hi,x,s,u):
+    nav['obstacles'].append([hi,s-.47,s+.47,x-.47,x+.47])
+    z=q.levels[k]
+    rise=q.levels[hi]-z
+    back=x+(.36 if x>u else -.36)
+    nav['obstacles'].append([k,s-.41,s+.41,back-.03,back+.03])
+    for j in [-.365,.365]:
+        box('shell','iron',back,s+j,z,.055,.052,rise+.89)
+        box('shell','iron',x,s+j,z+rise+.83,.74,.046,.046)
+    count=ceil(rise/.29)
+    for j in range(1,count+1):
+        box('shell','iron',back,s,z+j*rise/count-.04,.09,.73,.04)

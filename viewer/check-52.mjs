@@ -16,7 +16,7 @@ function verify(key){
  assert(graph.some(([a,b,t],i)=>network.has(i)&&t===k&&Math.hypot(a/10-x,b/10+y)<.57),key)
 }
 for(const key of ['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79','FANS','TANK'])verify(key)
-assert.equal(nav.lifts52.length,6)
+assert.equal(nav.lifts52.length,7)
 for(const [name,k,h,x,s,u] of nav.lifts52){
  verify(name.replace(' ','').toUpperCase())
  const low={x,y:-s,level:k},high={x:u,y:-s,level:h}

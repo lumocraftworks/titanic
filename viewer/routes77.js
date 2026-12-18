@@ -10,7 +10,7 @@ export function routes77(roundTrip){
    roundTrip([[6.7*h,206.8,'C'],[5.75*h,206.75,'C']])
  }
  roundTrip([[approach,137.81,'d'],[approach,137.96,'d']])
- roundTrip([[0,61.5,'B'],[0,63.9,'B']])
+ for(const hand of [-1,1])roundTrip([[hand*.79,61.5,'B'],[hand*.79,62.04,'B'],[0,62.04,'B'],[0,63.9,'B']])
  roundTrip([[-8.2,200.4,'C'],[-8.36,200,'C']])
  roundTrip([[2.2,21.4,'Gallery'],[3.048,21.45,'Gallery']])
  roundTrip([[3.6,27.7,'T'],[3.55,28.55,'T']])

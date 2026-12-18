@@ -45,10 +45,11 @@ def rooms(q,nav,wall,solid,area,box):
         deck(157.9,164.6,*sorted([hand*2.9,hand*w]))
         wall('j',3*hand,157.9,164.6,[(door,1.52,'Dining '+('port' if hand<0 else 'starboard'))],True,key)
         wall('j',hand*w,a,b,axis=True)
-        wall('j',hand*2.9,b,179.65,axis=True)
         box('shell','chalk',hand*(3+w)/2,(a+b)/2,z+2.68,w-3,b-a,.09)
     for u,v in [(a,157.9),(164.6,179.65)]:
         box('shell','chalk',0,(u+v)/2,z+2.68,6,v-u,.09)
+    import returns306
+    returns306.build(q,nav,area,solid,box)
     # The stair back divides the forward dining bay from the half landing.
     nav['obstacles'].append(['j',157.82,157.98,-3,3])
 

@@ -73,7 +73,7 @@ function show(s,terms){
  refs.className='refs'
  const filepath='/docs/'+s.slug+'.md'
  add(refs,'a','Read study',repo+'/blob/'+s.revisions[0]+filepath)
- if(s.diagram)add(refs,'a',s.sprint===291?'Open cabin plan':s.sprint===294?'Trace the E Deck stair':'Compare stair flights',s.diagram)
+ if(s.diagram)add(refs,'a',s.sprint===291?'Open cabin plan':s.sprint===294?'Trace the E Deck stair':s.sprint===292?'Compare stair flights':'Open diagram',s.diagram)
  if(s.view)add(refs,'a','View aboard ↗','../explore/?'+s.view)
  for(const n of s.links)if(numbers.has(n))add(refs,'a','Later study '+n,'?s='+n)
  const details=add(row,'details','')

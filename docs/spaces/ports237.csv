@@ -339,12 +339,12 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 561,E,starboard,50.950,-8.121,E044,0.183,,,Lining opened
 575,E,port,51.850,-8.138,E025,0.183,,,Lining opened
 576,F,port,51.900,-10.949,F020,0.212,,,Recessed through port
-578,F,starboard,51.950,-10.950,F028,0.211,,,Lining opened
+578,F,starboard,51.950,-10.950,F028,0.213,,,Lining opened
 581,E,starboard,52.800,-8.166,E044,0.182,,,Lining opened
 589,F,port,53.700,-10.992,F020,0.202,,,Recessed through port
-591,F,starboard,53.700,-10.992,F028,0.202,,,Lining opened
+591,F,starboard,53.700,-10.992,F028,0.203,,,Lining opened
 599,E,port,54.600,-8.199,E025,0.181,,,Lining opened
-600,F,starboard,54.650,-11.010,F028,0.198,,,Lining opened
+600,F,starboard,54.650,-11.010,F023,0.198,,,Lining opened
 601,E,starboard,54.650,-8.200,E044,0.181,,,Lining opened
 609,F,port,55.550,-11.026,F020,0.194,,,Recessed through port
 611,E,port,55.550,-8.216,E025,0.18,,,Lining opened
@@ -843,15 +843,15 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1819,F,port,177.950,-11.114,F066,0.521,,,Recessed through port
 1820,G,port,177.950,-13.604,G060,0.579,,,Recessed through port
 1821,F,starboard,177.950,-11.114,F067,0.521,,,Recessed through port
-1822,D,port,177.950,-5.744,D051,0.325,,,Recessed through port
+1822,D,port,177.950,-5.744,D093,0.325,,,Recessed through port
 1823,E,port,177.950,-8.304,E069,0.404,,,Recessed through port
 1824,G,starboard,177.950,-13.604,G061,0.579,,,Recessed through port
-1825,D,starboard,177.950,-5.744,D052,0.325,,,Recessed through port
+1825,D,starboard,177.950,-5.744,D094,0.325,,,Recessed through port
 1826,G,port,178.850,-13.593,G060,0.594,,,Recessed through port
 1827,E,port,178.850,-8.293,E069,0.421,,,Recessed through port
 1828,E,starboard,178.900,-8.293,E074,0.423,,,Recessed through port
-1831,D,port,179.800,-5.722,D051,0.355,,,Recessed through port
-1832,D,starboard,179.800,-5.722,D052,0.355,,,Recessed through port
+1831,D,port,179.800,-5.722,D087,0.457,,,Recessed through port
+1832,D,starboard,179.800,-5.722,D088,0.457,,,Recessed through port
 1833,F,port,179.800,-11.092,F066,0.566,,,Recessed through port
 1834,G,starboard,179.800,-13.572,G061,0.625,,,Recessed through port
 1835,F,starboard,179.800,-11.092,F067,0.566,,,Recessed through port
@@ -893,8 +893,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1873,G,starboard,187.100,-13.454,G061,0.796,,,Recessed through port
 1874,E,starboard,187.100,-8.194,E075,0.649,,,Recessed through port
 1875,F,port,187.100,-10.944,F066,0.776,,,Recessed through port
-1876,D,port,188.000,-5.593,D051,0.57,,,Recessed through port
-1877,D,starboard,188.050,-5.592,D052,0.571,,,Recessed through port
+1876,D,port,188.000,-5.593,D089,0.676,,,Recessed through port
+1877,D,starboard,188.050,-5.592,D090,0.672,,,Recessed through port
 1878,F,starboard,188.050,-10.942,F067,0.799,,,Recessed through port
 1879,E,port,188.950,-8.171,E069,0.718,,,Recessed through port
 1880,F,port,188.950,-10.921,F066,0.827,,,Recessed through port
@@ -903,41 +903,41 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1883,F,port,189.850,-10.910,F066,0.849,,,Recessed through port
 1884,G,starboard,189.850,-13.400,G061,0.856,,,Recessed through port
 1885,E,starboard,189.850,-8.180,E075,0.743,,,Recessed through port
-1886,D,starboard,189.850,-5.560,D052,0.638,,,Recessed through port
-1887,D,port,189.850,-5.560,D051,0.638,,,Recessed through port
+1886,D,starboard,189.850,-5.560,D096,0.637,,,Recessed through port
+1887,D,port,189.850,-5.560,D095,0.637,,,Recessed through port
 1888,F,starboard,189.850,-10.910,F067,0.849,,,Recessed through port
 1889,E,port,190.750,-8.180,E069,0.776,,,Recessed through port
-1890,D,port,191.650,-5.539,D051,0.709,,,Recessed through port
+1890,D,port,191.650,-5.539,D095,0.71,,,Recessed through port
 1891,F,port,191.650,-10.869,F066,0.899,,,Recessed through port
 1892,G,port,191.650,-13.369,G060,0.883,,,Recessed through port
 1893,F,starboard,191.700,-10.868,F067,0.899,,,Recessed through port
 1894,G,starboard,191.700,-13.368,G061,0.884,,,Recessed through port
 1895,E,starboard,191.700,-8.168,E075,0.814,,,Recessed through port
-1896,D,starboard,191.700,-5.538,D052,0.711,,,Recessed through port
-1897,D,starboard,192.600,-5.517,D052,0.756,,,Recessed through port
-1898,D,port,192.600,-5.517,D051,0.757,,,Recessed through port
+1896,D,starboard,191.700,-5.538,D096,0.712,,,Recessed through port
+1897,D,starboard,192.600,-5.517,D096,0.755,,,Recessed through port
+1898,D,port,192.600,-5.517,D095,0.756,,,Recessed through port
 1899,E,port,192.600,-8.177,E069,0.848,,,Recessed through port
 1900,F,port,192.600,-10.867,F066,0.914,,,Recessed through port
 1901,E,port,194.300,-8.167,E069,0.922,,,Recessed through port
-1902,D,port,194.300,-5.497,D051,0.837,,,Recessed through port
+1902,D,port,194.300,-5.497,D095,0.837,,,Recessed through port
 1903,F,port,194.300,-10.817,F071,0.962,,,Recessed through port
 1904,G,port,194.300,-13.267,G065,0.94,,,Recessed through port
 1905,G,starboard,194.300,-13.267,G066,0.94,,,Recessed through port
 1906,F,starboard,194.300,-10.817,F072,0.962,,,Recessed through port
 1907,E,starboard,194.300,-8.167,E075,0.922,,,Recessed through port
-1908,D,starboard,194.300,-5.497,D052,0.837,,,Recessed through port
-1909,D,port,196.000,-5.436,D051,0.975,,,Recessed through port
+1908,D,starboard,194.300,-5.497,D096,0.837,,,Recessed through port
+1909,D,port,196.000,-5.436,D091,1.128,,,Recessed through port
 1910,E,port,196.000,-8.126,E069,1.014,,,Recessed through port
 1911,F,port,196.000,-10.776,F071,1.001,,,Recessed through port
 1912,G,port,196.000,-13.276,G065,0.935,,,Recessed through port
 1913,G,starboard,196.000,-13.276,G066,0.935,,,Recessed through port
 1914,F,starboard,196.000,-10.776,F072,1.001,,,Recessed through port
 1915,E,starboard,196.000,-8.126,E075,1.014,,,Recessed through port
-1916,D,starboard,196.000,-5.436,D052,0.975,,,Recessed through port
+1916,D,starboard,196.000,-5.436,D092,1.128,,,Recessed through port
 1917,F,port,196.850,-12.006,F071,0.44,,,Recessed through port
 1918,F,starboard,196.900,-12.005,F072,0.44,,,Recessed through port
-1919,D,port,197.650,-5.386,D051,1.119,,,Recessed through port
-1920,D,starboard,197.650,-5.386,D052,1.119,,,Recessed through port
+1919,D,port,197.650,-5.386,D097,1.118,,,Recessed through port
+1920,D,starboard,197.650,-5.386,D098,1.118,,,Recessed through port
 1921,E,port,197.650,-8.086,E069,1.107,,,Recessed through port
 1922,F,port,197.650,-10.726,F071,1.04,,,Recessed through port
 1923,G,port,197.650,-13.236,G065,0.948,,,Recessed through port

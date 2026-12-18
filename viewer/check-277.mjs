@@ -29,7 +29,8 @@ const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(sys.blocks)
 const service=sys.leaves.find(d=>d.family==='GrandService')
 const pool=sys.leaves.find(d=>d.label==='Swimming bath')
-for(const leaf of [service,pool]){
+const inner=sys.leaves.find(d=>d.gate305==='X154')
+for(const leaf of [service,pool,inner]){
   assert(!clear(leaf.x,-leaf.s,leaf.level))
   for(const side of [-1,1]){
     const eye={x:leaf.x+leaf.us*.60*side,z:leaf.s+leaf.ux*.6*side,y:leaf.z+1.5}
@@ -44,7 +45,7 @@ for(const offset of [-.28,0,.28]){
   const t=s+offset
   const descent=[[port+offset,cross,'e'],[port+offset,t,'8'],[2.35,t,'Bath']]
   const routes=[
-    [[-5.78,cross,'E'],...descent,[5.98,t,'Bath'],[5.98,55.12,'Bath']],
+    [[-5.78,cross,'E'],...descent,[inner.x,t,'Bath'],[inner.x,55.12,'Bath'],[pool.x,55.12,'Bath'],[pool.x,53.2,'Bath']],
     [[6.85,cross,'E'],...descent,[7.36,t,'Bath'],[7.36,61.47,'Bath']]
   ]
   for(const path of routes)for(const route of [path,[...path].reverse()])for(const speed of [1,3,6]){

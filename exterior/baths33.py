@@ -28,10 +28,11 @@ def build(q,nav,area,solid,box):
         area('Bath',u,v,x,y)
         box('shell','deck',(x+y)/2,(u+v)/2,z-.105,y-x,v-u,.105)
     u,v=38.6356,56.0092
+    inner,poolDoor,front,edgeIn=q.passage['bathPassage']
     edge=13.065
     outer=13.52
     for start,end,L,R in [(u,a,5.48,edge),(b,v,5.48,edge),(a,b,5.48,l),(a,b,r,edge),
-                          (v,60.98,foot,outer),(60.98,73.3828,6,outer)]:
+                          (front,v,edgeIn,5.48),(v,60.98,foot,outer),(60.98,73.3828,6,outer)]:
         floor(start,end,L,R)
     # No solid floor spans the basin. The walking exclusion includes coping.
     nav['obstacles'].append(['Bath',a-.079,b+.079,l-.079,r+.079])
@@ -42,15 +43,20 @@ def build(q,nav,area,solid,box):
     for t in [a-.045,b+.045]:box('shell','chalk',(l+r)/2,t,z-depth,r-l+.18,.09,depth)
     # The E Grand slab now covers the whole inboard part of the lobby.
     # Stop the F ceiling at its edge until the cooling room.
-    for start,end,L,R in [(u,v,5.48,edge),(v,60.98,4.32,outer),
+    for start,end,L,R in [(front,v,4.32,5.48),(u,v,5.48,edge),(v,60.98,4.32,outer),
                           (60.98,73.3828,6,outer)]:
         box('shell','deck',(L+R)/2,(start+end)/2,z+2.445,R-L,end-start,.026)
     wall(u,5.48,edge)
     wall(edge,u,v,along=True)
+    wall(front,edgeIn,edge,[(poolDoor,.88,'Swimming bath')])
     edge=outer
     wall(edge,v,73.3828,along=True)
-    wall(5.48,u,54.47,along=True);wall(5.48,55.96,v,along=True)
-    wall(v,foot,edge,[(5.98,.88,'Swimming bath')])
+    wall(5.48,u,front,along=True)
+    wall(edgeIn,front,v,along=True)
+    # F inner slide behind the stair. Keep the outer steelwork solid until
+    # the inboard cooling room and outboard passage can be refitted together.
+    from slides287 import opening
+    opening(v,1,foot,edge,z,nav,solid,box,'Bath',inner,2.47)
     wall(foot,v,s-w/2,along=True)
     wall(foot,s+w/2,60.98,along=True)
     wall(60.98,foot,edge,[(7.36,1.36,''),(10.1,.91,'Changing room')])
@@ -70,11 +76,12 @@ def build(q,nav,area,solid,box):
     for j in range(14):
         t=39.1+j*.97
         solid('Bath',t-.021,t+.021,5.52,6.85,1.99,'deck')
-    for j in range(3):
+    # The new partition closes the after shower. Avoid a coplanar divider.
+    for j in range(2):
         t=52.16+j*1.09
         solid('Bath',t-.038,t+.038,5.52,6.85,2.21)
     # Low service bench clear of stair and both passage lines.
-    for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,54.12,.58,2.7)]:
+    for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,53.07,.58,2.40)]:
         nav['obstacles'].append(['Bath',t-S/2,t+S/2,x-X/2,x+X/2])
     # Study 298. Two runs turn at a single level landing below E. The
     # starboard end and F bulkhead are unchanged from the transverse study.
@@ -163,7 +170,7 @@ def fit(q,nav,batches,deck):
     for s in [52.705,53.795]:
         nav['leisureFit'].append(['Bath','Shower',5.62,s,.53,.25])
     bench(part('Waiting',3.6,60.52),2.7,.56)
-    bench(part('Pool bench',12.38,54.12,(0,1)),2.7,.58)
+    bench(part('Pool bench',12.38,53.07,(0,1)),2.40,.58)
     for i in range(3):
         d=piece('Column',8.85+i*1.7,63.07,.38,.38)
         turn(d,'deck',0,0,[(0,.186),(.12,.186),(.19,.136),(.22,.157),(.27,.129),

@@ -17,6 +17,10 @@ function cell(m){
 const at=([d,s,x,k])=>graph.findIndex(([u,v,l])=>cell(x)===u&&cell(s)===v&&k===l)
 for(const link of links){
  const {id,points}=link,n=Number(id.slice(1))
+ if(n===55||n===58){
+   assert.deepEqual(points.map(p=>p[2]),[-.79,-.79,.79,.79],id)
+   assert.deepEqual(points.map(p=>p[3]),n===55?['C','3','C','3']:['B','4','B','4'],id)
+ }
  if(!((n>=49&&n<=69)||(n>=105&&n<=110)||(n>=237&&n<=241)||(n>=250&&n<=254)||n===688))continue
  for(const [i,[deck,s,x,k]] of points.entries()){
    const key=id+'/'+(i+1),m=markers.get(key)

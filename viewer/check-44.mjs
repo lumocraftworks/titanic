@@ -46,9 +46,12 @@ useDoorCollision(null)
 console.log(paths.length*6,'C passage and branch walks, plus 12 with cabin doors shut')
 // Test C Deck connectivity independently of deck changes and adjacent decks.
 const [a,run,,landing]=q.grand.forward
-const reached=new Set([graph.findIndex(([x,s,l])=>x===0&&s===Math.round((a+run+landing+1.14)*10)&&l==='C')])
+// The central divider in study 304 separates the two approaches.
+const starts=[-8,8].map(side=>graph.findIndex(([x,s,l])=>x===side&&s===Math.round((a+run+landing+1.14)*10)&&l==='C'))
+const reached=new Set([starts[0]])
 assert(!reached.has(-1))
 for(const i of reached)for(const j of graph[i].slice(4))if(graph[j][2]==='C')reached.add(j)
+assert(reached.has(starts[1]),'C approaches must connect on this deck')
 const nodes=[...reached].map(i=>graph[i])
 const missing=[]
 for(const [name,x,s] of [['After Grand',0,135.41],...nav.cabinStarts,...nav.serviceStarts,

@@ -82,6 +82,8 @@ def disposition(gate):
         return 'Open circulation in model'
     if gate['id']=='X1077':
         return 'Open circulation in model'
+    if gate['id'] in ('X1599','X1600'):
+        return 'Side passage closure unresolved'
     if gate['id']=='X369':
         return 'Revolving door held open for inspection'
     return 'Opening needs review'

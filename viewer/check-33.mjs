@@ -32,6 +32,7 @@ for(const side of [-1,1]){
  assert.equal(doors.target(eye,{x:0,z:-side},side>0?'W':'L'),lamp)
 }
 doors.set(lamp,true)
+doors.set(doors.leaves.find(d=>d.gate305==='X154'),true)
 const leisure=doors.leaves.filter(d=>d.kind==='leisure')
 assert.equal(leisure.length,5)
 for(const d of leisure){

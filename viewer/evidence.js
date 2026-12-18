@@ -32,6 +32,13 @@ export function evidence(place,d){
  }else if(division){
    add('Use','Unknown. The B Deck strip shows a narrow division on each side without a legible use.',exhibit)
    add('Layout','The model fits a 1.05 m strip between the bedroom banks. The outer wall stays closed.')
+ }else if(title.startsWith('D Deck · Second-class side passage ')){
+   add('Access',title.includes('passage 1 ')?
+     'A line crosses the forward passage on the drawing. The model leaves its frame open. The closure is uncertain.':
+     'The drawing shows a passage here. Its width and the positions of the adjoining cabin doors remain uncertain.',plans('D'))
+   add('Layout','Passenger Lawrence Beesley describes his gangway near the saloon. The exact location of D-56 is unresolved.',
+     ['Lawrence Beesley · The Loss of the S. S. Titanic','https://www.gutenberg.org/files/6675/6675-h/6675-h.htm'])
+   add('Glazing','The lining flares toward the room to preserve a seated view. Its profile and the fittings at the side of the ship are estimated.')
  }else if(/second-class room/i.test(title)&&title.startsWith('F Deck')){
    add('Use','The inquiry records 64 second-class rooms in three compartments on F Deck. This individual assignment is estimated.',inquiry)
    add('Layout',layout,plans('F'))

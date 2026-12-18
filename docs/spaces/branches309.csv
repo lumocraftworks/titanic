@@ -1,0 +1,102 @@
+link,label,spaces_304,station_304_m,trial_frame_F,trial_station_m,action,review
+X348,Purser,C019 C334,53.39,,,review,Purser door at forward end of office near 38F. Check swing with branch access.
+X349,Enquiry,C021 C334,57.1,,,review,Dashed counter in front. Check transverse leaf to purser near 35F before retaining a public door.
+X402,C-8,C086 C090,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X403,C-6,C086 C089,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X404,C-4,C086 C088,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X405,C-2,C086 C087,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X406,C-1,C086 C129,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X407,C-3,C086 C130,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X408,C-5,C086 C131,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X409,C-7,C086 C132,18.45,79,20.2796,edge,C-1 through C-8 face the full transverse passage. Verify forward face independently.
+X410,Port forward alley,C086 C091,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X411,C-48,C086 C118,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X412,C-41,C086 C117,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X413,Starboard store,C086 C154,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X414,C-43,C086 C155,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X415,Starboard forward alley,C086 C133,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X416,Forward alley to Grand,C017 C091,48,46,50.4548,edge,New Grand screen ends. Test both door swings and keep the lift gates fixed.
+X417,Forward alley to Grand,C017 C133,48,46,50.4548,edge,New Grand screen ends. Test both door swings and keep the lift gates fixed.
+X418,Port branch 12,C091 C096,27.195,70.5,28.0520,axis,Outboard branch from fore alley. Test jamb allowance.
+X419,Port branch 18,C091 C101,34.5,62.5,35.3672,axis,Outboard branch from fore alley. Test jamb allowance.
+X420,Port branch 24,C091 C106,40.9,54.5,42.6824,axis,Outboard branch from fore alley. Test jamb allowance.
+X421,Port branch 30,C091 C111,46.7,46.5,49.9976,axis,Outboard branch from fore alley. Test jamb allowance.
+X422,Port wash passage,C091 C119,22.75,,,review,Wash cross passage and two lavatories. Register return to first uptake independently.
+X423,C-50,C091 C126,24.05,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X424,C-52,C091 C121,26.9,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X425,C-54,C091 C122,32.588,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X426,C-56,C091 C123,33.828,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X427,C-58,C091 C124,39.516,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X428,C-60,C091 C125,40.756,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X429,Port steward,C091 C127,45.6,,,review,Resolve staff offices and sanitary partitions against 47F before moving these links.
+X430,C-12,C086 C094,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X431,C-10,C086 C092,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X432,C-9,C086 C134,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X433,C-11,C086 C136,19.53,78,21.1940,edge,Aft wall of full transverse passage. Coordinate both alleys and centre rooms.
+X434,Port branch 36,C017 C116,53.68,38.5,57.3128,axis,Port passage into four rooms and an L mark. Confirm whether entrance is open.
+X435,Port single cabin passage,C017 C171,57.1,33.5,61.8848,axis,Second port passage at singles. Confirm whether entrance is open.
+X436,C-14,C095 C096,26.73,71,27.5948,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X437,Port bath and WC 14,C093 C096,26.73,71,27.5948,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X438,Starboard bath and WC 15,C135 C138,26.73,71,27.5948,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X439,C-15,C137 C138,26.73,71,27.5948,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X440,C-18,C096 C099,27.66,70,28.5092,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X441,C-16,C096 C097,27.66,70,28.5092,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X442,C-17,C138 C139,27.66,70,28.5092,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X443,C-19,C138 C141,27.66,70,28.5092,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X444,C-20,C100 C101,34.0,63,34.9100,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X445,Port bath and WC 20,C098 C101,34.0,63,34.9100,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X446,Starboard bath and WC 21,C140 C143,34.0,63,34.9100,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X447,C-21,C142 C143,34.0,63,34.9100,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X448,C-24,C101 C104,35.0,62,35.8244,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X449,C-22,C101 C102,35.0,62,35.8244,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X450,C-23,C143 C144,35.0,62,35.8244,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X451,C-25,C143 C146,35.0,62,35.8244,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X452,C-26,C105 C106,40.38,55,42.2252,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X453,Port bath and WC 26,C103 C106,40.38,55,42.2252,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X454,Starboard bath and WC 27,C145 C148,40.38,55,42.2252,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X455,C-27,C147 C148,40.38,55,42.2252,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X456,C-30,C106 C109,41.42,54,43.1396,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X457,C-28,C106 C107,41.42,54,43.1396,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X458,C-29,C148 C149,41.42,54,43.1396,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X459,C-31,C148 C151,41.42,54,43.1396,edge,Opens forward into branch. Check the long beds and slanted aft end.
+X460,C-32,C110 C111,46.0,47,49.5404,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X461,Port bath and WC 32,C108 C111,46.0,47,49.5404,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X462,Starboard bath and WC 33,C150 C153,46.0,47,49.5404,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X463,C-33,C152 C153,46.0,47,49.5404,edge,Opens aft into branch. Investigate slanted room end and the inboard bath connection.
+X464,Port light locker,C111 C330,46.7,46.5,49.9976,axis,L marks at outer ends. Locker use and leaf remain provisional.
+X465,C-36,C111 C114,47.35,46,50.4548,edge,Common aft face of crossing ahead of C-34 to C-37. Reconsider the jog.
+X466,C-34,C111 C112,48,46,50.4548,edge,Common aft face of crossing ahead of C-34 to C-37. Reconsider the jog.
+X467,C-38,C115 C116,53.16,39,56.8556,edge,Forward face of branch at C-38 and bathroom.
+X468,Port bath and WC 38,C113 C116,53.16,39,56.8556,edge,Forward face of branch at C-38 and bathroom.
+X469,Port lavatory,C119 C120,23.3,,,review,Wash cross passage and two lavatories. Register return to first uptake independently.
+X470,Starboard lavatory,C156 C157,23.3,,,review,Wash cross passage and two lavatories. Register return to first uptake independently.
+X471,Port service,C127 C128,46.7,,,review,Resolve staff offices and sanitary partitions against 47F before moving these links.
+X472,Starboard wash passage,C133 C156,22.75,,,review,Wash cross passage and two lavatories. Register return to first uptake independently.
+X473,Starboard linen,C133 C163,24.05,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X474,C-45,C133 C158,26.9,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X475,C-47,C133 C159,32.588,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X476,C-49,C133 C160,33.828,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X477,C-51,C133 C161,39.516,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X478,C-53,C133 C162,40.756,,,review,Alongside the first uptake. Review door offsets and opposite-handed staff arrangement.
+X479,Starboard purser,C133 C164,45.6,,,review,Resolve staff offices and sanitary partitions against 47F before moving these links.
+X480,Starboard branch 11,C133 C138,27.195,70.5,28.0520,axis,Outboard branch from fore alley. Test jamb allowance.
+X481,Starboard branch 19,C133 C143,34.5,62.5,35.3672,axis,Outboard branch from fore alley. Test jamb allowance.
+X482,Starboard branch 25,C133 C148,40.9,54.5,42.6824,axis,Outboard branch from fore alley. Test jamb allowance.
+X483,Starboard branch 31,C133 C153,46.7,46.5,49.9976,axis,Outboard branch from fore alley. Test jamb allowance.
+X484,C-35,C153 C173,48,46,50.4548,edge,Common aft face of crossing ahead of C-34 to C-37. Reconsider the jog.
+X485,Starboard bath and WC 39,C017 C332,51.51,,,review,Check access from C-35 across 42F. Present route is from Grand.
+X486,C-37,C153 C172,47.35,46,50.4548,edge,Common aft face of crossing ahead of C-34 to C-37. Reconsider the jog.
+X487,C-39,C174 C333,51.15,39,56.8556,reorient,Likely aft-facing entrance from branch. Check communication with bath separately.
+X488,Starboard light locker,C153 C331,46.7,46.5,49.9976,axis,L marks at outer ends. Locker use and leaf remain provisional.
+X489,Starboard forward pantry,C164 C165,46.7,,,review,Resolve staff offices and sanitary partitions against 47F before moving these links.
+X490,C-42,C116 C168,54.2,38,57.7700,edge,Aft side of first singles passage.
+X491,C-40,C116 C167,54.2,38,57.7700,edge,Aft side of first singles passage.
+X492,C-46,C170 C171,57.73,33,62.3420,edge,Aft side of second singles passage. Retain the step near 30F for further review.
+X493,C-44,C169 C171,57.73,33,62.3420,edge,Aft side of second singles passage. Retain the step near 30F for further review.
+X494,Starboard branch 39,C333 C334,52.62,38.5,57.3128,reorient,Branch between C-39 and purser. Check opening from Grand on longitudinal face and L mark.
+X495,Sitting room 62,C175 C176,64.66,25,69.6572,edge,Between sitting room and bedroom. Review contacts with fireplace and both side lights.
+X496,Sitting room 55,C213 C214,64.66,25,69.6572,edge,Between sitting room and bedroom. Review contacts with fireplace and both side lights.
+X497,C-62,C017 C175,60.43,,,review,Door should meet side alley aft of 29F. Review C022 or C023 in place of Grand return.
+X498,C-64,C022 C176,72.51,,,review,C-64 and C-57 face side alley. Keep inside the 25F to 21F bay.
+X550,C-55,C213 C334,60.43,,,review,Door should meet side alley aft of 29F. Review C022 or C023 in place of Grand return.
+X551,C-57,C023 C214,72.51,,,review,C-64 and C-57 face side alley. Keep inside the 25F to 21F bay.

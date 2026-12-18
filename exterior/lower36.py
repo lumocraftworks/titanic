@@ -12,7 +12,7 @@ class Wing:
     def __init__(self,ctx,level,hand,head):
         self.q,self.nav,self.box,self.batches,self.deck,self.navface=ctx
         self.k,self.hand,self.head=level,hand,head
-        self.d={'Bath':'F','h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
+        self.d={'U':'D','Bath':'F','h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
     def x(self,u):return self.hand*u
     def bounds(self,l,r):return sorted((self.x(l),self.x(r)))
     def z(self,s):

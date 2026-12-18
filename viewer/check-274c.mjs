@@ -63,7 +63,7 @@ try{
    assert.equal(zone(x,-wall-.4,'C'),'C Deck · first-class cabin alley')
    const c=(u,v)=>[hand*u,v,'C']
    const approach=[c(.45,passage),c(lane,passage),c(lane,shoulder)]
-   verify([...approach,c(0,shoulder),[0,mid,'3'],[hand*(w+.86),mid,'B']])
+   verify([...approach,c(.82,shoulder),[hand*.82,mid,'3'],[hand*(w+.86),mid,'B']])
    verify([...approach,c(w+.86,shoulder),c(w+.86,mid),[hand*.82,mid,'2'],[hand*.82,foot+1.09,'d']])
    verify([c(5.8,46.70),c(5.8,shoulder),c(lane,shoulder),c(lane,passage)])
  }

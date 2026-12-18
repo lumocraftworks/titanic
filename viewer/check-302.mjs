@@ -47,7 +47,7 @@ const space=(u,v)=>u-v-2.52-.106
 const levels=q.levels
 for(const [n,r] of [[11,6],[12,7],[11,7],[12,6]]){
  const trial=k=>levels[k]+9*ft*n/(n+r)
- const single=space(levels['4'],trial('C'))
+ const single=space(levels.B+.60*9*ft,trial('C'))
  const linked=[space(trial('C'),levels['2']),space(trial('B'),trial('C')),space(levels['5'],trial('B'))]
  if(n===11&&r===6)assert(single<0)
  assert(Math.min(...linked)>0)

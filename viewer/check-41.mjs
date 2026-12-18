@@ -33,8 +33,8 @@ for(const sign of [-1,1]){
  const x=3.71*sign
  for(const dest of ['A','C'])for(const back of [true,false])for(const speed of [1,3,6]){
    const path=[[x,16.35,'B'],[x,48.56,'B']]
-   if(dest==='A')path.push([x,foot,'B'],[0,foot,'B'],[0,mid,'4'],[sign*(width+.86),mid,'A'])
-   else path.push([x,mid,'B'],[0,mid,'3'],[0,foot,'C'])
+   if(dest==='A')path.push([x,foot,'B'],[sign*.82,foot,'B'],[sign*.82,mid,'4'],[sign*(width+.86),mid,'A'])
+   else path.push([x,mid,'B'],[sign*.82,mid,'3'],[sign*.82,foot,'C'])
    if(back)path.reverse()
    const [u,s,level]=path.shift(),pos={x:u,y:-s,level}
    for(let i=0;path.length&&i<8000;i++){

@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
- const gate=d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ const gate=d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -25,6 +25,7 @@ function edition({d}){
  if(d.study===289)return 289
  if(d.family==='MessLeaf')return 282
  if(d.label.startsWith('Forward strip'))return 284
+ if(d.study===305)return 305
  if(d.study===287)return 287
  if(d.study===202)return 202
  if(d.paint200)return 200
@@ -95,6 +96,9 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(d.study===305){
+     status=gate?.id==='X154'&&gate.spaces.length===2?'Partial':'Incorrect'
+     basis='F inboard lateral door documented, position and gear fit inferred'
    }else if(d.study===287){
      status=gate?.kind==='bulkhead'&&gate.spaces.length===2?'Partial':'Incorrect'
      basis='Two F Deck horizontal doors documented, divider station and gear fit inferred'

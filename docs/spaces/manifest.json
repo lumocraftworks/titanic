@@ -14021,8 +14021,7 @@
    "access": [
     "X206",
     "X291",
-    "X1481",
-    "X1535"
+    "X1481"
    ],
    "grade": "14b · machinery envelope inferred",
    "group": "D038"
@@ -17599,7 +17598,8 @@
    "doors": [],
    "access": [
     "X206",
-    "X207"
+    "X207",
+    "X1535"
    ],
    "grade": "inquiry · comparative D plan · fit inferred"
   },
@@ -20748,119 +20748,34 @@
    "box": [
     176.03,
     198.96,
-    -6.45,
-    -5.1499999999999995
+    -4.25,
+    -2.9
    ],
    "strip": [
     [
      176.03,
-     -6.45,
-     -5.15,
+     -4.25,
+     -2.9,
      -7.216
     ],
     [
-     177.4631,
-     -6.45,
-     -5.15,
-     -7.1987
-    ],
-    [
-     178.8963,
-     -6.45,
-     -5.15,
-     -7.1814
-    ],
-    [
-     180.3294,
-     -6.45,
-     -5.15,
-     -7.1641
-    ],
-    [
-     181.7625,
-     -6.45,
-     -5.15,
-     -7.1468
-    ],
-    [
-     183.1956,
-     -6.45,
-     -5.15,
-     -7.1295
-    ],
-    [
-     184.6287,
-     -6.45,
-     -5.15,
-     -7.1122
-    ],
-    [
-     186.0619,
-     -6.45,
-     -5.15,
-     -7.0949
-    ],
-    [
-     187.495,
-     -6.45,
-     -5.15,
-     -7.0777
-    ],
-    [
-     188.9281,
-     -6.45,
-     -5.15,
-     -7.0604
-    ],
-    [
-     190.3613,
-     -6.45,
-     -5.15,
-     -7.0431
-    ],
-    [
-     191.7944,
-     -6.45,
-     -5.15,
-     -7.0258
-    ],
-    [
-     193.2275,
-     -6.45,
-     -5.15,
-     -7.0085
-    ],
-    [
-     194.6606,
-     -6.45,
-     -5.15,
-     -6.9912
-    ],
-    [
-     196.0938,
-     -6.45,
-     -5.15,
-     -6.9739
-    ],
-    [
-     197.5269,
-     -6.45,
-     -5.15,
-     -6.9566
-    ],
-    [
      198.96,
-     -6.45,
-     -5.15,
+     -4.25,
+     -2.9,
      -6.9393
     ]
    ],
    "access": [
     "X820",
     "X822",
-    "X1132"
+    "X1132",
+    "X1597",
+    "X1599",
+    "X1601",
+    "X1603",
+    "X1605"
    ],
-   "grade": "plan envelope",
+   "grade": "D plate · fitted alley · ends inferred",
    "group": "D038"
   },
   {
@@ -20871,363 +20786,144 @@
    "box": [
     176.03,
     198.96,
-    5.1499999999999995,
-    6.45
+    2.9,
+    4.25
    ],
    "strip": [
     [
      176.03,
-     5.15,
-     6.45,
+     2.9,
+     4.25,
      -7.216
     ],
     [
-     177.4631,
-     5.15,
-     6.45,
-     -7.1987
-    ],
-    [
-     178.8963,
-     5.15,
-     6.45,
-     -7.1814
-    ],
-    [
-     180.3294,
-     5.15,
-     6.45,
-     -7.1641
-    ],
-    [
-     181.7625,
-     5.15,
-     6.45,
-     -7.1468
-    ],
-    [
-     183.1956,
-     5.15,
-     6.45,
-     -7.1295
-    ],
-    [
-     184.6287,
-     5.15,
-     6.45,
-     -7.1122
-    ],
-    [
-     186.0619,
-     5.15,
-     6.45,
-     -7.0949
-    ],
-    [
-     187.495,
-     5.15,
-     6.45,
-     -7.0777
-    ],
-    [
-     188.9281,
-     5.15,
-     6.45,
-     -7.0604
-    ],
-    [
-     190.3613,
-     5.15,
-     6.45,
-     -7.0431
-    ],
-    [
-     191.7944,
-     5.15,
-     6.45,
-     -7.0258
-    ],
-    [
-     193.2275,
-     5.15,
-     6.45,
-     -7.0085
-    ],
-    [
-     194.6606,
-     5.15,
-     6.45,
-     -6.9912
-    ],
-    [
-     196.0938,
-     5.15,
-     6.45,
-     -6.9739
-    ],
-    [
-     197.5269,
-     5.15,
-     6.45,
-     -6.9566
-    ],
-    [
      198.96,
-     5.15,
-     6.45,
+     2.9,
+     4.25,
      -6.9393
     ]
    ],
    "access": [
     "X821",
     "X823",
-    "X1133"
+    "X1133",
+    "X1598",
+    "X1600",
+    "X1602",
+    "X1604",
+    "X1606"
    ],
-   "grade": "plan envelope",
+   "grade": "D plate · fitted alley · ends inferred",
    "group": "D038"
   },
   {
    "id": "D051",
    "deck": "D",
-   "name": "Second-class after cabins · port",
+   "name": "Second-class rooms between side passages 1 and 2 · port",
    "kind": "C",
    "box": [
-    176.03,
-    198.96,
+    180.305,
+    187.495,
     -14,
-    -6.45
+    -4.25
    ],
    "strip": [
     [
-     176.03,
-     -13.1449,
-     -6.45,
-     -7.216
+     180.305,
+     -12.8094,
+     -4.25,
+     -7.1644
     ],
     [
-     177.4631,
-     -13.0379,
-     -6.45,
-     -7.1987
+     181.743,
+     -12.6775,
+     -4.25,
+     -7.1471
     ],
     [
-     178.8963,
-     -12.9281,
-     -6.45,
-     -7.1814
+     183.181,
+     -12.536,
+     -4.25,
+     -7.1297
     ],
     [
-     180.3294,
-     -12.8072,
-     -6.45,
-     -7.1641
+     184.619,
+     -12.3861,
+     -4.25,
+     -7.1124
     ],
     [
-     181.7625,
-     -12.6756,
-     -6.45,
-     -7.1468
-    ],
-    [
-     183.1956,
-     -12.5345,
-     -6.45,
-     -7.1295
-    ],
-    [
-     184.6287,
-     -12.3851,
-     -6.45,
-     -7.1122
-    ],
-    [
-     186.0619,
-     -12.2284,
-     -6.45,
-     -7.0949
+     186.057,
+     -12.229,
+     -4.25,
+     -7.095
     ],
     [
      187.495,
      -12.0656,
-     -6.45,
+     -4.25,
      -7.0777
-    ],
-    [
-     188.9281,
-     -11.8978,
-     -6.45,
-     -7.0604
-    ],
-    [
-     190.3613,
-     -11.7242,
-     -6.45,
-     -7.0431
-    ],
-    [
-     191.7944,
-     -11.5426,
-     -6.45,
-     -7.0258
-    ],
-    [
-     193.2275,
-     -11.3519,
-     -6.45,
-     -7.0085
-    ],
-    [
-     194.6606,
-     -11.1512,
-     -6.45,
-     -6.9912
-    ],
-    [
-     196.0938,
-     -10.9395,
-     -6.45,
-     -6.9739
-    ],
-    [
-     197.5269,
-     -10.7156,
-     -6.45,
-     -6.9566
-    ],
-    [
-     198.96,
-     -10.4786,
-     -6.45,
-     -6.9393
     ]
    ],
    "access": [
-    "X124",
     "X820"
    ],
-   "grade": "estimate",
+   "grade": "estimate · unentered accommodation",
    "group": "D038"
   },
   {
    "id": "D052",
    "deck": "D",
-   "name": "Second-class after cabins · starboard",
+   "name": "Second-class rooms between side passages 1 and 2 · starboard",
    "kind": "C",
    "box": [
-    176.03,
-    198.96,
-    6.45,
+    180.305,
+    187.545,
+    4.25,
     14
    ],
    "strip": [
     [
-     176.03,
-     6.45,
-     13.1449,
-     -7.216
+     180.305,
+     4.25,
+     12.8094,
+     -7.1644
     ],
     [
-     177.4631,
-     6.45,
-     13.0379,
-     -7.1987
+     181.753,
+     4.25,
+     12.6765,
+     -7.147
     ],
     [
-     178.8963,
-     6.45,
-     12.9281,
-     -7.1814
-    ],
-    [
-     180.3294,
-     6.45,
-     12.8072,
-     -7.1641
-    ],
-    [
-     181.7625,
-     6.45,
-     12.6756,
-     -7.1468
-    ],
-    [
-     183.1956,
-     6.45,
-     12.5345,
+     183.201,
+     4.25,
+     12.534,
      -7.1295
     ],
     [
-     184.6287,
-     6.45,
-     12.3851,
-     -7.1122
+     184.649,
+     4.25,
+     12.3829,
+     -7.112
     ],
     [
-     186.0619,
-     6.45,
-     12.2284,
-     -7.0949
+     186.097,
+     4.25,
+     12.2245,
+     -7.0945
     ],
     [
-     187.495,
-     6.45,
-     12.0656,
-     -7.0777
-    ],
-    [
-     188.9281,
-     6.45,
-     11.8978,
-     -7.0604
-    ],
-    [
-     190.3613,
-     6.45,
-     11.7242,
-     -7.0431
-    ],
-    [
-     191.7944,
-     6.45,
-     11.5426,
-     -7.0258
-    ],
-    [
-     193.2275,
-     6.45,
-     11.3519,
-     -7.0085
-    ],
-    [
-     194.6606,
-     6.45,
-     11.1512,
-     -6.9912
-    ],
-    [
-     196.0938,
-     6.45,
-     10.9395,
-     -6.9739
-    ],
-    [
-     197.5269,
-     6.45,
-     10.7156,
-     -6.9566
-    ],
-    [
-     198.96,
-     6.45,
-     10.4786,
-     -6.9393
+     187.545,
+     4.25,
+     12.0599,
+     -7.077
     ]
    ],
    "access": [
-    "X125",
     "X821"
    ],
-   "grade": "estimate",
+   "grade": "estimate · unentered accommodation",
    "group": "D038"
   },
   {
@@ -21237,52 +20933,22 @@
    "kind": "R",
    "box": [
     176.03,
-    185,
-    -5.15,
-    5.15
+    187.15,
+    -2.9,
+    2.9
    ],
    "strip": [
     [
      176.03,
-     -5.15,
-     5.15,
+     -2.9,
+     2.9,
      -7.216
     ],
     [
-     177.525,
-     -5.15,
-     5.15,
-     -7.198
-    ],
-    [
-     179.02,
-     -5.15,
-     5.15,
-     -7.1799
-    ],
-    [
-     180.515,
-     -5.15,
-     5.15,
-     -7.1619
-    ],
-    [
-     182.01,
-     -5.15,
-     5.15,
-     -7.1439
-    ],
-    [
-     183.505,
-     -5.15,
-     5.15,
-     -7.1258
-    ],
-    [
-     185.0,
-     -5.15,
-     5.15,
-     -7.1078
+     187.15,
+     -2.9,
+     2.9,
+     -7.0818
     ]
    ],
    "access": [
@@ -21293,95 +20959,40 @@
     "X1132",
     "X1133"
    ],
-   "grade": "plan envelope",
+   "grade": "model · stair enclosure · fit inferred",
    "group": "D038"
   },
   {
    "id": "D054",
    "deck": "D",
-   "name": "Hatch trunks, baths and lavatories",
+   "name": "No. 5 hatch trunk and adjacent cabins · reserve",
    "kind": "S",
    "box": [
-    185,
-    198.96,
-    -5.15,
-    5.15
+    187.15,
+    191.57999999999998,
+    -2.9,
+    2.9
    ],
    "strip": [
     [
-     185.0,
-     -5.15,
-     5.15,
-     -7.1078
+     187.15,
+     -2.9,
+     2.9,
+     -7.0818
     ],
     [
-     186.396,
-     -5.15,
-     5.15,
-     -7.0909
-    ],
-    [
-     187.792,
-     -5.15,
-     5.15,
-     -7.0741
-    ],
-    [
-     189.188,
-     -5.15,
-     5.15,
-     -7.0572
-    ],
-    [
-     190.584,
-     -5.15,
-     5.15,
-     -7.0404
-    ],
-    [
-     191.98,
-     -5.15,
-     5.15,
-     -7.0235
-    ],
-    [
-     193.376,
-     -5.15,
-     5.15,
-     -7.0067
-    ],
-    [
-     194.772,
-     -5.15,
-     5.15,
-     -6.9898
-    ],
-    [
-     196.168,
-     -5.15,
-     5.15,
-     -6.973
-    ],
-    [
-     197.564,
-     -5.15,
-     5.15,
-     -6.9561
-    ],
-    [
-     198.96,
-     -5.15,
-     5.15,
-     -6.9393
+     191.57999999999998,
+     -2.9,
+     2.9,
+     -7.0284
     ]
    ],
    "access": [
     "X126",
-    "X127",
     "X822",
     "X823"
    ],
-   "grade": "estimate",
+   "grade": "estimate · projected hatch",
    "group": "D038"
   },
   {
@@ -22107,7 +21718,6 @@
    "access": [
     "X207",
     "X208",
-    "X1535",
     "X1536"
    ],
    "grade": "plan envelope",
@@ -30803,7 +30413,7 @@
    "kind": "V",
    "box": [
     38.6356,
-    56.0092,
+    54.34,
     -4,
     4
    ],
@@ -30815,75 +30425,21 @@
      -12.3723
     ],
     [
-     40.0834,
+     54.34,
      -4,
      4,
-     -12.4091
+     -12.6715
     ],
     [
-     41.5312,
+     54.3401,
      -4,
-     4,
-     -12.4358
-    ],
-    [
-     42.979,
-     -4,
-     4,
-     -12.4624
-    ],
-    [
-     44.4268,
-     -4,
-     4,
-     -12.4891
-    ],
-    [
-     45.8746,
-     -4,
-     4,
-     -12.5157
-    ],
-    [
-     47.3224,
-     -4,
-     4,
-     -12.5423
-    ],
-    [
-     48.7702,
-     -4,
-     4,
-     -12.569
-    ],
-    [
-     50.218,
-     -4,
-     4,
-     -12.5956
-    ],
-    [
-     51.6658,
-     -4,
-     4,
-     -12.6223
-    ],
-    [
-     53.1136,
-     -4,
-     4,
-     -12.6489
-    ],
-    [
-     54.5614,
-     -4,
-     4,
-     -12.6755
+     2.05,
+     -12.6715
     ],
     [
      56.0092,
      -4,
-     4,
+     2.05,
      -12.7022
     ]
    ],
@@ -30891,18 +30447,24 @@
     "X217",
     "X218"
    ],
-   "grade": "plan envelope"
+   "grade": "F bath passage · boundary inferred",
+   "returnBox": [
+    54.34,
+    56.0092,
+    -4,
+    2.05
+   ]
   },
   {
    "id": "F023",
    "deck": "F",
-   "name": "Bath service strip",
+   "name": "Bath service strip and transverse passage",
    "kind": "S",
    "box": [
-    38.6356,
+    54.34,
     56.0092,
-    4,
-    5.48
+    2.05,
+    14
    ],
    "strip": [
     [
@@ -30912,83 +30474,37 @@
      -12.3723
     ],
     [
-     40.0834,
+     54.34,
      4,
      5.48,
-     -12.4091
+     -12.6715
     ],
     [
-     41.5312,
-     4,
-     5.48,
-     -12.4358
-    ],
-    [
-     42.979,
-     4,
-     5.48,
-     -12.4624
-    ],
-    [
-     44.4268,
-     4,
-     5.48,
-     -12.4891
-    ],
-    [
-     45.8746,
-     4,
-     5.48,
-     -12.5157
-    ],
-    [
-     47.3224,
-     4,
-     5.48,
-     -12.5423
-    ],
-    [
-     48.7702,
-     4,
-     5.48,
-     -12.569
-    ],
-    [
-     50.218,
-     4,
-     5.48,
-     -12.5956
-    ],
-    [
-     51.6658,
-     4,
-     5.48,
-     -12.6223
-    ],
-    [
-     53.1136,
-     4,
-     5.48,
-     -12.6489
-    ],
-    [
-     54.5614,
-     4,
-     5.48,
-     -12.6755
+     54.3401,
+     2.05,
+     13.7098,
+     -12.6715
     ],
     [
      56.0092,
-     4,
-     5.48,
+     2.05,
+     13.7477,
      -12.7022
     ]
    ],
    "access": [
+    "X154",
+    "X726",
     "X1075"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "F bath passage · boundary inferred",
+   "group": "F023",
+   "returnBox": [
+    38.6356,
+    54.34,
+    4,
+    5.48
+   ]
   },
   {
    "id": "F024",
@@ -31080,7 +30596,7 @@
     "X1075"
    ],
    "grade": "estimate",
-   "group": "D038"
+   "group": "F023"
   },
   {
    "id": "F025",
@@ -31148,7 +30664,7 @@
     "X725"
    ],
    "grade": "plan envelope",
-   "group": "D038"
+   "group": "F023"
   },
   {
    "id": "F026",
@@ -31225,7 +30741,7 @@
     "X721"
    ],
    "grade": "plan envelope",
-   "group": "D038"
+   "group": "F023"
   },
   {
    "id": "F027",
@@ -31294,7 +30810,7 @@
     "X723"
    ],
    "grade": "plan envelope",
-   "group": "D038"
+   "group": "F023"
   },
   {
    "id": "F028",
@@ -31303,7 +30819,7 @@
    "kind": "P",
    "box": [
     50.224,
-    56.0092,
+    54.34,
     6.85,
     14
    ],
@@ -31315,28 +30831,10 @@
      -12.5957
     ],
     [
-     51.6703,
+     54.34,
      6.85,
-     13.6414,
-     -12.6223
-    ],
-    [
-     53.1166,
-     6.85,
-     13.6794,
-     -12.6489
-    ],
-    [
-     54.5629,
-     6.85,
-     13.7151,
-     -12.6756
-    ],
-    [
-     56.0092,
-     6.85,
-     13.7477,
-     -12.7022
+     13.7098,
+     -12.6715
     ]
    ],
    "access": [
@@ -31347,10 +30845,11 @@
     "X721",
     "X723",
     "X725",
+    "X726",
     "X996"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "F bath passage · boundary inferred",
+   "group": "F023"
   },
   {
    "id": "F029",
@@ -31728,7 +31227,6 @@
    "access": [
     "X101",
     "X154",
-    "X726",
     "X727"
    ],
    "grade": "plan envelope",
@@ -37042,7 +36540,7 @@
     "X330"
    ],
    "grade": "estimate",
-   "group": "D038"
+   "group": "F023"
   },
   {
    "id": "G026",
@@ -44869,7 +44367,7 @@
     "X724"
    ],
    "grade": "plan envelope",
-   "group": "D038"
+   "group": "F023"
   },
   {
    "id": "F076",
@@ -44878,7 +44376,7 @@
    "kind": "S",
    "box": [
     51.71,
-    56.0092,
+    54.34,
     5.48,
     6.85
    ],
@@ -44890,32 +44388,18 @@
      -12.6231
     ],
     [
-     53.1431,
+     54.34,
      5.48,
      6.85,
-     -12.6494
-    ],
-    [
-     54.5761,
-     5.48,
-     6.85,
-     -12.6758
-    ],
-    [
-     56.0092,
-     5.48,
-     6.85,
-     -12.7022
+     -12.6715
     ]
    ],
    "access": [
-    "X154",
     "X718",
-    "X719",
-    "X726"
+    "X719"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "F bath passage · boundary inferred",
+   "group": "F023"
   },
   {
    "id": "F077",
@@ -59776,6 +59260,537 @@
     "X1596"
    ],
    "grade": "Love 006 · opening fitted"
+  },
+  {
+   "id": "D085",
+   "deck": "D",
+   "name": "Second-class cross passage between hatches",
+   "kind": "R",
+   "box": [
+    191.57999999999998,
+    192.38,
+    -2.9,
+    2.9
+   ],
+   "strip": [
+    [
+     191.58,
+     -2.9,
+     2.9,
+     -7.0284
+    ],
+    [
+     192.38,
+     -2.9,
+     2.9,
+     -7.0187
+    ]
+   ],
+   "access": [
+    "X1597",
+    "X1598"
+   ],
+   "grade": "D plate · opening fitted"
+  },
+  {
+   "id": "D086",
+   "deck": "D",
+   "name": "No. 6 hatch trunk and adjacent cabins · reserve",
+   "kind": "S",
+   "box": [
+    192.38,
+    198.96,
+    -2.9,
+    2.9
+   ],
+   "strip": [
+    [
+     192.38,
+     -2.9,
+     2.9,
+     -7.0187
+    ],
+    [
+     193.696,
+     -2.9,
+     2.9,
+     -7.0028
+    ],
+    [
+     195.012,
+     -2.9,
+     2.9,
+     -6.9869
+    ],
+    [
+     196.328,
+     -2.9,
+     2.9,
+     -6.971
+    ],
+    [
+     197.644,
+     -2.9,
+     2.9,
+     -6.9552
+    ],
+    [
+     198.96,
+     -2.9,
+     2.9,
+     -6.9393
+    ]
+   ],
+   "access": [
+    "X127"
+   ],
+   "grade": "estimate · projected hatch"
+  },
+  {
+   "id": "D087",
+   "deck": "D",
+   "name": "Second-class side passage 1 · port",
+   "kind": "R",
+   "box": [
+    179.295,
+    180.305,
+    -12.75,
+    -4.25
+   ],
+   "strip": [
+    [
+     179.295,
+     -12.75,
+     -4.25,
+     -7.1766
+    ],
+    [
+     180.305,
+     -12.75,
+     -4.25,
+     -7.1644
+    ]
+   ],
+   "access": [
+    "X1599"
+   ],
+   "grade": "D plate · end and reveal inferred"
+  },
+  {
+   "id": "D088",
+   "deck": "D",
+   "name": "Second-class side passage 1 · starboard",
+   "kind": "R",
+   "box": [
+    179.295,
+    180.305,
+    4.25,
+    12.75
+   ],
+   "strip": [
+    [
+     179.295,
+     4.25,
+     12.75,
+     -7.1766
+    ],
+    [
+     180.305,
+     4.25,
+     12.75,
+     -7.1644
+    ]
+   ],
+   "access": [
+    "X1600"
+   ],
+   "grade": "D plate · end and reveal inferred"
+  },
+  {
+   "id": "D089",
+   "deck": "D",
+   "name": "Second-class side passage 2 · port",
+   "kind": "R",
+   "box": [
+    187.495,
+    188.505,
+    -11.9,
+    -4.25
+   ],
+   "strip": [
+    [
+     187.495,
+     -11.9,
+     -4.25,
+     -7.0777
+    ],
+    [
+     188.505,
+     -11.9,
+     -4.25,
+     -7.0655
+    ]
+   ],
+   "access": [
+    "X1601"
+   ],
+   "grade": "D plate · end and reveal inferred"
+  },
+  {
+   "id": "D090",
+   "deck": "D",
+   "name": "Second-class side passage 2 · starboard",
+   "kind": "R",
+   "box": [
+    187.545,
+    188.555,
+    4.25,
+    11.9
+   ],
+   "strip": [
+    [
+     187.545,
+     4.25,
+     11.9,
+     -7.077
+    ],
+    [
+     188.555,
+     4.25,
+     11.9,
+     -7.0649
+    ]
+   ],
+   "access": [
+    "X1602"
+   ],
+   "grade": "D plate · end and reveal inferred"
+  },
+  {
+   "id": "D091",
+   "deck": "D",
+   "name": "Second-class side passage 3 · port",
+   "kind": "R",
+   "box": [
+    195.495,
+    196.505,
+    -10.8,
+    -4.25
+   ],
+   "strip": [
+    [
+     195.495,
+     -10.8,
+     -4.25,
+     -6.9811
+    ],
+    [
+     196.505,
+     -10.8,
+     -4.25,
+     -6.9689
+    ]
+   ],
+   "access": [
+    "X1603",
+    "X1607"
+   ],
+   "grade": "D plate · end and reveal inferred"
+  },
+  {
+   "id": "D092",
+   "deck": "D",
+   "name": "Second-class side passage 3 · starboard",
+   "kind": "R",
+   "box": [
+    195.495,
+    196.505,
+    4.25,
+    10.8
+   ],
+   "strip": [
+    [
+     195.495,
+     4.25,
+     10.8,
+     -6.9811
+    ],
+    [
+     196.505,
+     4.25,
+     10.8,
+     -6.9689
+    ]
+   ],
+   "access": [
+    "X1604",
+    "X1608"
+   ],
+   "grade": "D plate · end and reveal inferred"
+  },
+  {
+   "id": "D093",
+   "deck": "D",
+   "name": "Second-class rooms by No. 4 hatch · port",
+   "kind": "C",
+   "box": [
+    176.03,
+    179.295,
+    -14,
+    -4.25
+   ],
+   "strip": [
+    [
+     176.03,
+     -13.1449,
+     -4.25,
+     -7.216
+    ],
+    [
+     177.1183,
+     -13.0638,
+     -4.25,
+     -7.2029
+    ],
+    [
+     178.2067,
+     -12.982,
+     -4.25,
+     -7.1898
+    ],
+    [
+     179.295,
+     -12.8956,
+     -4.25,
+     -7.1766
+    ]
+   ],
+   "access": [
+    "X124"
+   ],
+   "grade": "estimate · unentered accommodation"
+  },
+  {
+   "id": "D094",
+   "deck": "D",
+   "name": "Second-class rooms by No. 4 hatch · starboard",
+   "kind": "C",
+   "box": [
+    176.03,
+    179.295,
+    4.25,
+    14
+   ],
+   "strip": [
+    [
+     176.03,
+     4.25,
+     13.1449,
+     -7.216
+    ],
+    [
+     177.1183,
+     4.25,
+     13.0638,
+     -7.2029
+    ],
+    [
+     178.2067,
+     4.25,
+     12.982,
+     -7.1898
+    ],
+    [
+     179.295,
+     4.25,
+     12.8956,
+     -7.1766
+    ]
+   ],
+   "access": [
+    "X125"
+   ],
+   "grade": "estimate · unentered accommodation"
+  },
+  {
+   "id": "D095",
+   "deck": "D",
+   "name": "Second-class rooms between side passages 2 and 3 · port",
+   "kind": "C",
+   "box": [
+    188.505,
+    195.495,
+    -14,
+    -4.25
+   ],
+   "strip": [
+    [
+     188.505,
+     -11.9478,
+     -4.25,
+     -7.0655
+    ],
+    [
+     189.903,
+     -11.7806,
+     -4.25,
+     -7.0486
+    ],
+    [
+     191.301,
+     -11.6061,
+     -4.25,
+     -7.0317
+    ],
+    [
+     192.699,
+     -11.4234,
+     -4.25,
+     -7.0148
+    ],
+    [
+     194.097,
+     -11.2314,
+     -4.25,
+     -6.998
+    ],
+    [
+     195.495,
+     -11.0294,
+     -4.25,
+     -6.9811
+    ]
+   ],
+   "access": [
+    "X1605"
+   ],
+   "grade": "estimate · unentered accommodation"
+  },
+  {
+   "id": "D096",
+   "deck": "D",
+   "name": "Second-class rooms between side passages 2 and 3 · starboard",
+   "kind": "C",
+   "box": [
+    188.555,
+    195.495,
+    4.25,
+    14
+   ],
+   "strip": [
+    [
+     188.555,
+     4.25,
+     11.9419,
+     -7.0649
+    ],
+    [
+     189.943,
+     4.25,
+     11.7757,
+     -7.0481
+    ],
+    [
+     191.331,
+     4.25,
+     11.6023,
+     -7.0314
+    ],
+    [
+     192.719,
+     4.25,
+     11.4207,
+     -7.0146
+    ],
+    [
+     194.107,
+     4.25,
+     11.23,
+     -6.9979
+    ],
+    [
+     195.495,
+     4.25,
+     11.0294,
+     -6.9811
+    ]
+   ],
+   "access": [
+    "X1606"
+   ],
+   "grade": "estimate · unentered accommodation"
+  },
+  {
+   "id": "D097",
+   "deck": "D",
+   "name": "After rooms and baths · limit unresolved · port",
+   "kind": "C",
+   "box": [
+    196.505,
+    198.96,
+    -14,
+    -4.25
+   ],
+   "strip": [
+    [
+     196.505,
+     -10.8765,
+     -4.25,
+     -6.9689
+    ],
+    [
+     197.7325,
+     -10.6825,
+     -4.25,
+     -6.9541
+    ],
+    [
+     198.96,
+     -10.4786,
+     -4.25,
+     -6.9393
+    ]
+   ],
+   "access": [
+    "X1607"
+   ],
+   "grade": "estimate · unentered accommodation"
+  },
+  {
+   "id": "D098",
+   "deck": "D",
+   "name": "After rooms and baths · limit unresolved · starboard",
+   "kind": "C",
+   "box": [
+    196.505,
+    198.96,
+    4.25,
+    14
+   ],
+   "strip": [
+    [
+     196.505,
+     4.25,
+     10.8765,
+     -6.9689
+    ],
+    [
+     197.7325,
+     4.25,
+     10.6825,
+     -6.9541
+    ],
+    [
+     198.96,
+     4.25,
+     10.4786,
+     -6.9393
+    ]
+   ],
+   "access": [
+    "X1608"
+   ],
+   "grade": "estimate · unentered accommodation"
   }
  ],
  "links": [
@@ -61145,19 +61160,31 @@
    "points": [
     [
      "C",
-     60.900000000000006,
-     0,
+     62.04,
+     -0.79,
      "C"
     ],
     [
      "C",
-     57.760000000000005,
-     0,
+     57.54,
+     -0.79,
+     "3"
+    ],
+    [
+     "C",
+     62.04,
+     0.79,
+     "C"
+    ],
+    [
+     "C",
+     57.54,
+     0.79,
      "3"
     ]
    ],
    "width": 2.7,
-   "grade": "model",
+   "grade": "model · White Star divided stair · approach positions inferred",
    "spaces": [
     "C017"
    ]
@@ -61219,19 +61246,31 @@
    "points": [
     [
      "B",
-     60.900000000000006,
-     0,
+     62.04,
+     -0.79,
      "B"
     ],
     [
      "B",
-     57.760000000000005,
-     0,
+     57.54,
+     -0.79,
+     "4"
+    ],
+    [
+     "B",
+     62.04,
+     0.79,
+     "B"
+    ],
+    [
+     "B",
+     57.54,
+     0.79,
      "4"
     ]
    ],
    "width": 2.7,
-   "grade": "model",
+   "grade": "model · White Star divided stair · approach positions inferred",
    "spaces": [
     "B016",
     "B011"
@@ -62975,7 +63014,7 @@
    "spaces": [
     "B045",
     "C059",
-    "D051",
+    "D093",
     "E069",
     "F061",
     "G055",
@@ -63029,7 +63068,7 @@
    "spaces": [
     "B046",
     "C061",
-    "D052",
+    "D094",
     "E073",
     "F062",
     "G057",
@@ -63125,7 +63164,7 @@
    "length": 3.048,
    "spaces": [
     "C068",
-    "D054",
+    "D086",
     "E078",
     "F073",
     "G067",
@@ -63707,14 +63746,15 @@
     [
      "F",
      56.0092,
-     5.78
+     2.8702,
+     "Bath"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "model · inboard slide · offset and gear fit inferred",
    "spaces": [
-    "F033",
-    "F076"
+    "F023",
+    "F033"
    ]
   },
   {
@@ -64784,48 +64824,52 @@
   },
   {
    "id": "X206",
-   "kind": "proposed",
-   "name": "Forepeak access",
+   "kind": "ladder",
+   "name": "Forepeak D",
    "points": [
     [
-     "C",
-     -27,
-     0
+     "D",
+     -27.58,
+     -1.22,
+     "U"
     ],
     [
-     "D",
-     -27,
-     0
+     "C",
+     -27.58,
+     -0.21,
+     "L"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 0.68,
+   "grade": "model · peak store descent attested · intermediate fit inferred",
    "spaces": [
-    "C001",
-    "D001"
+    "D001",
+    "C001"
    ]
   },
   {
    "id": "X207",
-   "kind": "proposed",
-   "name": "Forepeak access",
+   "kind": "ladder",
+   "name": "Forepeak E",
    "points": [
     [
-     "D",
-     -27,
-     0
+     "E",
+     -27.58,
+     1.22,
+     "E"
     ],
     [
-     "E",
-     -27,
-     0
+     "D",
+     -27.58,
+     0.21,
+     "U"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 0.68,
+   "grade": "model · peak store descent attested · intermediate fit inferred",
    "spaces": [
-    "D001",
-    "E001"
+    "E001",
+    "D001"
    ]
   },
   {
@@ -74802,15 +74846,15 @@
    "points": [
     [
      "F",
-     56.0092,
-     5.98
+     54.34,
+     9.4869
     ]
    ],
-   "grade": "model · fit inferred",
+   "grade": "model · separate pool entrance · station and swing inferred",
    "width": 0.88,
    "spaces": [
-    "F076",
-    "F033"
+    "F028",
+    "F023"
    ],
    "face": "a"
   },
@@ -76586,16 +76630,16 @@
   },
   {
    "id": "X820",
-   "kind": "door",
-   "name": "Second-class after cabins · port",
+   "kind": "review",
+   "name": "Second-class room access unresolved",
    "points": [
     [
      "D",
      187.495,
-     -6.45
+     -4.25
     ]
    ],
-   "grade": "inferred",
+   "grade": "former cabin-bank reservation · entrance unresolved",
    "width": null,
    "spaces": [
     "D051",
@@ -76605,16 +76649,16 @@
   },
   {
    "id": "X821",
-   "kind": "door",
-   "name": "Second-class after cabins · starboard",
+   "kind": "review",
+   "name": "Second-class room access unresolved",
    "points": [
     [
      "D",
      187.495,
-     6.45
+     4.25
     ]
    ],
-   "grade": "inferred",
+   "grade": "former cabin-bank reservation · entrance unresolved",
    "width": null,
    "spaces": [
     "D052",
@@ -76624,16 +76668,16 @@
   },
   {
    "id": "X822",
-   "kind": "door",
-   "name": "Hatch trunks, baths and lavatories",
+   "kind": "review",
+   "name": "Bath and lavatory access unresolved",
    "points": [
     [
      "D",
-     191.98000000000002,
-     -5.15
+     191.57999999999998,
+     -2.9
     ]
    ],
-   "grade": "inferred",
+   "grade": "former D054 service reservation · unresolved",
    "width": null,
    "spaces": [
     "D054",
@@ -76643,16 +76687,16 @@
   },
   {
    "id": "X823",
-   "kind": "door",
-   "name": "Hatch trunks, baths and lavatories",
+   "kind": "review",
+   "name": "Bath and lavatory access unresolved",
    "points": [
     [
      "D",
-     191.98000000000002,
-     5.15
+     191.57999999999998,
+     2.9
     ]
    ],
-   "grade": "inferred",
+   "grade": "former D054 service reservation · unresolved",
    "width": null,
    "spaces": [
     "D054",
@@ -81404,7 +81448,7 @@
   },
   {
    "id": "X1075",
-   "kind": "door",
+   "kind": "review",
    "name": "Bath service strip",
    "points": [
     [
@@ -81413,7 +81457,7 @@
      5.48
     ]
    ],
-   "grade": "inferred",
+   "grade": "no opening through cubicle wall · service extent unknown",
    "width": null,
    "spaces": [
     "F023",
@@ -82505,12 +82549,12 @@
    "points": [
     [
      "D",
-     180.515,
-     -5.1499999999999995
+     178.85,
+     -2.9
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "model · D plate · fit inferred",
+   "width": 1.2,
    "spaces": [
     "D049",
     "D053"
@@ -82524,12 +82568,12 @@
    "points": [
     [
      "D",
-     180.515,
-     5.1499999999999995
+     178.85,
+     2.9
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "model · D plate · fit inferred",
+   "width": 1.2,
    "spaces": [
     "D050",
     "D053"
@@ -90098,28 +90142,21 @@
    ]
   },
   {
-   "kind": "ladder",
-   "name": "Forepeak E",
-   "width": 0.68,
+   "kind": "review",
+   "width": null,
+   "name": "Forepeak descent · see X206 and X207",
    "points": [
     [
-     "E",
+     "D",
      -27.58,
-     -1.22,
-     "E"
-    ],
-    [
-     "C",
-     -27.58,
-     -0.21,
-     "L"
+     0,
+     "U"
     ]
    ],
-   "grade": "model · inferred peak access",
+   "grade": "superseded direct descent · shared landing",
    "id": "X1535",
    "spaces": [
-    "E001",
-    "C001"
+    "D001"
    ]
   },
   {
@@ -91287,6 +91324,234 @@
    ],
    "face": "s",
    "id": "X1596"
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class cross passage between hatches",
+   "points": [
+    [
+     "D",
+     191.98,
+     -2.9
+    ]
+   ],
+   "grade": "model · D plate · crossing inferred",
+   "width": 0.72,
+   "spaces": [
+    "D085",
+    "D049"
+   ],
+   "face": "p",
+   "id": "X1597"
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class cross passage between hatches",
+   "points": [
+    [
+     "D",
+     191.98,
+     2.9
+    ]
+   ],
+   "grade": "model · D plate · crossing inferred",
+   "width": 0.72,
+   "spaces": [
+    "D085",
+    "D050"
+   ],
+   "face": "s",
+   "id": "X1598"
+  },
+  {
+   "kind": "threshold",
+   "name": "Second-class side passage 1 · port",
+   "points": [
+    [
+     "D",
+     179.8,
+     -4.25
+    ]
+   ],
+   "grade": "model · D plate · crossing mark · closure unresolved",
+   "width": 0.81,
+   "spaces": [
+    "D087",
+    "D049"
+   ],
+   "face": "s",
+   "id": "X1599"
+  },
+  {
+   "kind": "threshold",
+   "name": "Second-class side passage 1 · starboard",
+   "points": [
+    [
+     "D",
+     179.8,
+     4.25
+    ]
+   ],
+   "grade": "model · D plate · crossing mark · closure unresolved",
+   "width": 0.81,
+   "spaces": [
+    "D088",
+    "D050"
+   ],
+   "face": "p",
+   "id": "X1600"
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class side passage 2 · port",
+   "points": [
+    [
+     "D",
+     188.0,
+     -4.25
+    ]
+   ],
+   "grade": "model · D plate · alignment to shell light inferred",
+   "width": 0.81,
+   "spaces": [
+    "D089",
+    "D049"
+   ],
+   "face": "s",
+   "id": "X1601"
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class side passage 2 · starboard",
+   "points": [
+    [
+     "D",
+     188.05,
+     4.25
+    ]
+   ],
+   "grade": "model · D plate · alignment to shell light inferred",
+   "width": 0.81,
+   "spaces": [
+    "D090",
+    "D050"
+   ],
+   "face": "p",
+   "id": "X1602"
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class side passage 3 · port",
+   "points": [
+    [
+     "D",
+     196.0,
+     -4.25
+    ]
+   ],
+   "grade": "model · D plate · alignment to shell light inferred",
+   "width": 0.81,
+   "spaces": [
+    "D091",
+    "D049"
+   ],
+   "face": "s",
+   "id": "X1603"
+  },
+  {
+   "kind": "open edge",
+   "name": "Second-class side passage 3 · starboard",
+   "points": [
+    [
+     "D",
+     196.0,
+     4.25
+    ]
+   ],
+   "grade": "model · D plate · alignment to shell light inferred",
+   "width": 0.81,
+   "spaces": [
+    "D092",
+    "D050"
+   ],
+   "face": "p",
+   "id": "X1604"
+  },
+  {
+   "kind": "review",
+   "name": "Second-class room access unresolved",
+   "points": [
+    [
+     "D",
+     191.98,
+     -4.25
+    ]
+   ],
+   "grade": "review position only · inferred",
+   "width": null,
+   "spaces": [
+    "D095",
+    "D049"
+   ],
+   "face": "s",
+   "id": "X1605"
+  },
+  {
+   "kind": "review",
+   "name": "Second-class room access unresolved",
+   "points": [
+    [
+     "D",
+     191.98,
+     4.25
+    ]
+   ],
+   "grade": "review position only · inferred",
+   "width": null,
+   "spaces": [
+    "D096",
+    "D050"
+   ],
+   "face": "p",
+   "id": "X1606"
+  },
+  {
+   "kind": "review",
+   "name": "After bath and room access unresolved",
+   "points": [
+    [
+     "D",
+     196.505,
+     -6.4
+    ]
+   ],
+   "grade": "review position only · inferred",
+   "width": null,
+   "spaces": [
+    "D097",
+    "D091"
+   ],
+   "face": "f",
+   "id": "X1607"
+  },
+  {
+   "kind": "review",
+   "name": "After bath and room access unresolved",
+   "points": [
+    [
+     "D",
+     196.505,
+     6.4
+    ]
+   ],
+   "grade": "review position only · inferred",
+   "width": null,
+   "spaces": [
+    "D098",
+    "D092"
+   ],
+   "face": "f",
+   "id": "X1608"
   }
  ]
 }

@@ -430,7 +430,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 429,PlantGate,Bulkhead K,2.591,120.017,-21.350,X163,Hold016 Hold017,Partial,"Inspection clearance raised, transverse offset from survey"
 430,PlantGate,Bulkhead L,1.219,141.048,-21.350,X166,Hold017 Hold018,Partial,"Inspection clearance raised, transverse offset from survey"
 431,PlantGate,Bulkhead M,3.353,158.422,-21.350,X169,Hold018 Hold019,Partial,"Inspection clearance raised, transverse offset from survey"
-432,LeisureLeaf,Swimming bath,5.980,56.009,-12.716,X726,F076 F033,Complete,Clear centre line and fitted adjoining space
+432,LeisureLeaf,Swimming bath,9.487,54.340,-12.706,X726,F028 F023,Partial,"Clear centre line, passage or furnishing unconfirmed"
 433,LeisureLeaf,Changing room,10.100,60.980,-12.833,X728,F034 F035,Complete,Clear centre line and fitted adjoining space
 434,LeisureLeaf,Hot room,9.300,70.520,-12.961,X730,F037 F038,Complete,Clear centre line and fitted adjoining space
 435,LeisureLeaf,Shampoo room,10.980,58.800,-12.800,X731,F036 F034,Complete,Clear centre line and fitted adjoining space
@@ -1410,3 +1410,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1409,HouseLeaf,A-33,7.690,52.284,1.364,X1586,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
 1410,HouseLeaf,A Deck strip · starboard,4.450,48.194,1.455,X1560,A027 A029,Partial,"Court 14b narrow space, purpose unknown"
 1411,HouseLeaf,A-35,6.320,53.198,1.355,X1588,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
+1412,SaloonSlide,F bulkhead,2.870,56.124,-12.705,X154,F023 F033,Partial,"F inboard lateral door documented, position and gear fit inferred"

@@ -17,13 +17,13 @@ const current=Array.from(letters,c=>doors.filter(l=>l.name===c+' bulkhead').leng
 assert.equal(printed.reduce((x,y)=>x+y),10)
 assert.deepEqual(Array.from(letters).filter((c,i)=>current[i]!==printed[i]),['E','G'])
 assert.deepEqual(doors.map(l=>l.id),[147,149,151,153,154,156,158,159,161,162,170,175].map(i=>'X'+i))
-for(const [i,c] of [[151,'E'],[153,'F'],[154,'F'],[156,'G'],[726,'F']]){
+for(const [i,c] of [[151,'E'],[153,'F'],[154,'F'],[156,'G']]){
  const [deck,s]=find(i).points[0]
  assert.equal(deck,'F')
  assert.equal(s,b[c])
 }
 assert(find(153).points[0][2]<0&&find(154).points[0][2]>0)
-assert.equal(find(726).points[0][2],5.98)
+assert.deepEqual(find(726).points[0].slice(0,3),['F',54.34,9.4869])
 for(const i of [192,320])assert.equal(find(i).kind,'flight')
 // Plate 4 in Halpern, PDF p9, 5x clip [170,505,439,689] points.
 // Use each compartment separately because the image scales differ.
@@ -42,10 +42,10 @@ assert(Math.abs(lateral(507)-x1)<.12&&Math.abs(lateral(696)-x2)<.16)
 assert(Math.abs(lin(1061)-41.19)<.02&&Math.abs(crewPlate(171)-70.73)<.02)
 const sections=x=>[-.53,0,.53].map(d=>clear(x,-(b.F+d),'Bath'))
 assert(nav.leisureFit.some(([k,n,x,s,w,h])=>k==='Bath'&&n==='Shampoo slab'&&Math.abs(x-x2)<w/2&&Math.abs(s-b.F-.53)<h/2))
-assert.deepEqual(sections(x1),[false,false,true])
+assert.deepEqual(sections(x1),[true,true,true])
 assert.deepEqual(sections(x2),[true,false,false])
-assert.deepEqual(sections(5.98),[true,true,true])
-console.log('F Deck printed',printed.join(''),'atlas',current.join(''),'F starboard trials',x1,x2)
+assert.deepEqual(sections(5.98),[true,false,true])
+console.log('F Deck printed',printed.join(''),'atlas',current.join(''),'F inner fitted and outer held',x1,x2)
 
 for(const i of [151,156])assert.match(find(i).grade,/no opening in printed inquiry/)
 assert.match(find(153).grade,/testimony places pair to starboard/)

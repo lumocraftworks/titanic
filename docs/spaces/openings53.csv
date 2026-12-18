@@ -379,7 +379,7 @@ X690,Moving assembly,C,201.14,-4.4,Recess pair,C070 C336,model · 14b · fit inf
 X691,Moving assembly,C,206.75,-3.51,Public room entrance,C070 C072,model · 14b · fit inferred,746,ThirdRear,X695,Matching families
 X694,Moving assembly,C,201.14,4.4,Recess pair,C070 C337,model · 14b · fit inferred,747 748,ThirdSide ThirdSide,X690,Matching families
 X695,Moving assembly,C,206.75,3.51,Public room entrance,C070 C074,model · 14b · fit inferred,749,ThirdRear,X691,Matching families
-X726,Moving assembly,F,56.0092,5.98,Swimming bath,F076 F033,model · fit inferred,432,LeisureLeaf,,No reflected match
+X726,Moving assembly,F,54.34,9.4869,Swimming bath,F028 F023,model · separate pool entrance · station and swing inferred,432,LeisureLeaf,,No reflected match
 X728,Moving assembly,F,60.98,10.1,Changing room,F034 F035,model · fit inferred,433,LeisureLeaf,,No reflected match
 X730,Moving assembly,F,70.52,9.3,Hot room,F037 F038,model · fit inferred,434,LeisureLeaf,,No reflected match
 X731,Moving assembly,F,58.8,10.98,Shampoo room,F036 F034,model · fit inferred,435,LeisureLeaf,,No reflected match
@@ -450,10 +450,6 @@ X816,Estimated access reservation,D,65.15,5.0,First-class reception room wing ·
 X817,Estimated access reservation,D,80.15,-5.0,First-class dining entrance · port,D019 D021,inferred,,,X818,Check both openings
 X818,Estimated access reservation,D,80.15,5.0,First-class dining entrance · starboard,D020 D021,inferred,,,X817,Check both openings
 X819,Moving assembly,D,152.72,8.16,Isolation ward,D080 D043,model · comparative service fit inferred,405,ServiceLeaf,,No reflected match
-X820,Estimated access reservation,D,187.495,-6.45,Second-class after cabins · port,D051 D049,inferred,,,X821,Check both openings
-X821,Estimated access reservation,D,187.495,6.45,Second-class after cabins · starboard,D052 D050,inferred,,,X820,Check both openings
-X822,Estimated access reservation,D,191.98000000000002,-5.15,"Hatch trunks, baths and lavatories",D054 D049,inferred,,,X823,Check both openings
-X823,Estimated access reservation,D,191.98000000000002,5.15,"Hatch trunks, baths and lavatories",D054 D050,inferred,,,X822,Check both openings
 X824,Estimated access reservation,E,-1.9566,-3,Firemen’s stair and hatch trunk,E006 E005,inferred,,,X825,Check both openings
 X825,Estimated access reservation,E,-1.9566,3,Firemen’s stair and hatch trunk,E006 E007,inferred,,,X824,Check both openings
 X826,Estimated access reservation,E,12.96,-8.0,Third-class forward lavatories · port,E008 E010,inferred,,,X827,Check both openings
@@ -555,7 +551,6 @@ X1067,Estimated access reservation,E,-16.35,-2.97,Trimmers’ watch · forward,E
 X1068,Estimated access reservation,E,15.7,10.76,Third-class permanent rooms,E042 E010,inferred,,,,No reflected match
 X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
 X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,inferred,,,,Centreline
-X1075,Estimated access reservation,F,45.172799999999995,5.48,Bath service strip,F023 F024,inferred,,,,No reflected match
 X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · forward door · comparative plan,1019,LowerLeaf,,No reflected match
 X1077,Open circulation in model,F,109.74,4.32,Galley and bakery approach,F051 F046,model · saloon to galley passage · historical width uncertain,,,,No reflected match
 X1081,Moving assembly,G,20.0,6.59,Sea post office,G015 G014,model · office entrance inferred,941,LowerLeaf,,No reflected match
@@ -861,3 +856,5 @@ X1591,Moving assembly,A,28.5092,-5.12,A-6,A028,model · 14b · threshold and swi
 X1592,Moving assembly,A,28.5092,7.69,A-7,A029,model · 14b · threshold and swing inferred,1397,HouseLeaf,X1593,Matching families
 X1593,Moving assembly,A,28.5092,-7.69,A-8,A028,model · 14b · threshold and swing inferred,1378,HouseLeaf,X1592,Matching families
 X1594,Moving assembly,A,29.4236,5.12,A-9,A029,model · 14b · threshold and swing inferred,1398,HouseLeaf,X1562,Matching families
+X1599,Side passage closure unresolved,D,179.8,-4.25,Second-class side passage 1 · port,D087 D049,model · D plate · crossing mark · closure unresolved,,,X1600,Check both openings
+X1600,Side passage closure unresolved,D,179.8,4.25,Second-class side passage 1 · starboard,D088 D050,model · D plate · crossing mark · closure unresolved,,,X1599,Check both openings

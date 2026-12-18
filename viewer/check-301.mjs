@@ -1,4 +1,4 @@
-// Aft D Deck, second-class circulation study. This test never changes live navigation.
+// Aft D Deck, second-class circulation study. Updated for the two study 306 returns.
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -52,22 +52,24 @@ function levels(id){
  return [...found].sort()
 }
 assert(levels('D048').includes('j')&&levels('D053').includes('j'))
-for(const id of ['D049','D050','D051','D052'])assert.deepEqual(levels(id),[],id)
-assert.deepEqual(levels('D054'),['o'])
+for(const id of ['D049','D050','D085'])assert.deepEqual(levels(id),['j'],id)
+for(const id of ['D051','D052','D054','D086'])assert.deepEqual(levels(id),[],id)
+assert(levels('D053').includes('o'))
+
 const turn=nav.stairs.find(([name,low,high,x,u])=>name==='Second class'&&low==='j'&&high==='o'&&u>170)
 assert(near(turn[4],183.18)&&near(turn[5],184.70))
-console.log('D053 connects to D048. D049–52 have no routed nodes. D054 is sampled only on the o half landing.')
+console.log('D053 connects to D048. D049, D050 and D085 connect. The o half landing stays in D053.')
 
 // The centreline at row 462 and the 3 ft frame pitch are local approximations.
-// Compare the inner lining (392/538) and the two visible outer steps.
+// Compare the inner lining (394/534) and the two visible outer steps.
 const scale=.9144/22.08461,wall=v=>Math.abs(v-462)*scale
 assert(near(wall(394),2.82,.01)&&near(wall(534),2.98,.01))
 const width=1.35,inside=2.9,outside=inside+width,axis=3.65
 assert([362,366,572,565].every(v=>Math.abs(wall(v)-outside)<.32))
 const branch=[1290,1092,901],lights=readFileSync('docs/spaces/windows28.csv','utf8')
  .trim().split('\n').slice(1).map(row=>row.split(',')).filter(row=>row[0]==='D'&&row[8]==='shell.Lights.glass')
-const sCross=link('X822').points[0][1]
-assert(near(sCross,link('X823').points[0][1])&&near(plate(990),sCross,.11))
+const sCross=link('X1597').points[0][1]
+assert(near(sCross,link('X1598').points[0][1])&&near(plate(990),sCross,.11))
 const crossHalf=.40
 const hatch=n=>nav.cargo37.find(([k])=>k===n).slice(6,10)
 const [a5,b5,,r5]=hatch(5),[a6,b6,,r6]=hatch(6)
@@ -80,15 +82,12 @@ assert(plate(990)+trialShift-crossHalf>b5&&plate(990)+trialShift+crossHalf<a6)
 console.log('Cross station, unshifted and hatch-relative',plate(990),plate(990)+trialShift,'existing reserve',sCross)
 
 // Evaluate real geometry with all route candidates kept local to this study.
-let probes=0,missing=0,shared=0,sweeps=0,rays=0
-function passage(name,x,s,X,S,cut=false){
+let probes=0,added=0,shared=0,sweeps=0,rays=0
+function passage(name,x,s,X,S){
  const length=Math.hypot(X-x,S-s),dx=(X-x)/length,ds=(S-s)/length
  for(const offset of [-.21,0,.21])for(const h of [.48,.95,1.65,1.9]){
    const hits=cast(x-offset*ds,s+offset*dx,h,dx,ds,0,length)
-   if(cut){
-     assert.equal(hits.length,2)
-     assert(hits.every(t=>label(t)==='shell.chalk'&&near(Math.abs(t.point.x),2.90,.051)))
-   }else assert(!hits.length,[name,offset,h,hits.map(label)])
+   assert(!hits.length,[name,offset,h,hits.map(label)])
    sweeps++
  }
  const count=Math.ceil(length/.05)
@@ -103,10 +102,10 @@ function passage(name,x,s,X,S,cut=false){
 for(const hand of [-1,1]){
  const side=hand<0?'port':'starboard'
  const [deck,s,x]=link(hand<0?'X1132':'X1133').points[0]
- assert(deck==='D'&&near(s,180.515)&&near(x,hand*5.15)&&!clear(x,-s,'j'))
+ assert(deck==='D'&&near(s,178.85)&&near(x,hand*2.9)&&clear(x,-s,'j'))
  assert(near(plate(1329),178.044)&&near(plate(1250),181.315))
- for(const [station,inner,outer] of [[s,2.79,3.01],[178.85,2.85,2.95]]){
-   const walls=cast(hand*2,station,1.62,hand,0,0,4)
+ for(const [station,inner,outer] of [[180.515,2.79,3.01],[177.70,2.85,2.95]]){
+   const walls=cast(hand*2,station,1.62,hand,0,0,1.4)
    assert.equal(walls.length,2)
    for(const [j,target] of [inner,outer].entries()){
      assert(label(walls[j])==='shell.chalk'&&near(Math.abs(walls[j].point.x),target))
@@ -117,13 +116,13 @@ for(const hand of [-1,1]){
  for(let i=0;i<390;i++){
    const station=178.875+i*.05,X=hand*axis
    const hit=cast(X,station,.22,0,0,-1,.45).find(t=>label(t)==='shell.deck'&&near(t.distance,.22))
-   assert.equal(!!hit,Math.abs(station-c)<w/2,[X,station,hit?.distance])
-   if(hit)shared++
-   else missing++
+   assert(hit)
+   if(Math.abs(station-c)<w/2)shared++
+   else added++
  }
  const centre=hand*axis
  passage('approach',1.85*hand,181.72,1.85*hand,178.85)
- passage('saloon return',1.85*hand,178.85,centre,178.85,true)
+ passage('saloon return',1.85*hand,178.85,centre,178.85)
  passage('long alley',centre,178.85,centre,198.40)
  for(const u of branch){
    const s=plate(u)
@@ -131,7 +130,8 @@ for(const hand of [-1,1]){
    assert(near(+nearest[2],s,.24))
    const tolerance=10*scale-.05-.383*1.14*nearest[7]
    assert(tolerance>.19)
-   passage('branch '+u,centre,+nearest[2],10.5*hand,+nearest[2])
+   assert(clear(hand*4.25,-nearest[2],'j'))
+   passage('branch '+u,centre,+nearest[2],10.35*hand,+nearest[2])
    // Keeping the apertures useful is a physical constraint on branch walls.
    const X=Math.abs(nearest[3])+.15
    for(const du of [-.05,0,.05])for(const dz of [-.05,0,.05])for(const sign of [-1,1]){
@@ -147,6 +147,6 @@ for(const hand of [-1,1]){
 }
 passage('inboard',-axis,sCross,axis,sCross)
 assert.equal(shared,54)
-assert.equal(missing,726)
+assert.equal(added,726)
 assert.equal(rays,108)
-console.log(rays,'light rays,',probes,'body columns,',sweeps,'horizontal rays,',shared,'floor samples shared with E,',missing,'require support')
+console.log(rays,'light rays,',probes,'body columns,',sweeps,'horizontal rays,',shared,'floor samples shared with E,',added,'new support')

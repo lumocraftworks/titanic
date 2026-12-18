@@ -13,6 +13,8 @@ import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
 import {routes33} from "./routes33.js"
 import {routes299} from './routes299.js'
+import {routes306} from './routes306.js'
+import {routes308} from './routes308.js'
 import {quarterPaths} from './quarters32.js'
 import {cabinPaths,gymPaths} from './cabins31.js'
 import {suitePaths} from './suites30.js'
@@ -124,7 +126,7 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
    if(fore)path.unshift([side<0?-5.78:6.85,eCross,'E'],[0,eCross,'e'])
    for(let i=0;i<turns.length;i++){
      const hi=levels[i+1]
-     const lane=fore&&[1,4].includes(i)?side*.79:0
+     const lane=fore&&i>=1?side*.79:0
      if(lane)path.push([lane,walk,levels[i]])
      path.push([lane,m,turns[i]],[x,m,hi])
      if(hi!=='T')path.push([x,walk,hi])
@@ -468,7 +470,8 @@ roundTrip([...grandApproach(q.grand.after,1,'7').reverse(),[0,135.41,'B'],
 roundTrip([[-7.45,153],[-7.45,140.7],[-1.85,140.7],[-1.85,153],[5.7,153]].map(([x,s])=>[x,s,'B']))
 function grandApproach([a,run,width,landing],sign,turn){
  const foot=a+run+landing+1.14,mid=a+landing/2,x=sign*(width+.86)
- return [[0,foot,'B'],[0,mid,turn],[x,mid,'A'],[x,foot,'A']]
+ const lane=turn==='4'?sign*.79:0
+ return [[lane,foot,'B'],[lane,mid,turn],[x,mid,'A'],[x,foot,'A']]
 }
 roundTrip([...grandApproach(q.grand.forward,1,'4'),[g,56.63,'A'],[g,93.85,'A'],
  [port,93.85,'A'],[port,135.41,'A'],...grandApproach(q.grand.after,-1,'7').reverse()])
@@ -527,7 +530,7 @@ for(const side of [-1,1]){
  const x=side*3.71,entry=[[x,16.35,'B'],[x,52.69,'B']]
  const ascent=grandApproach(q.grand.forward,side,'4')
  roundTrip([...entry,[x,ascent[0][1],'B'],...ascent])
- roundTrip([...entry,[x,forwardTurn,'B'],[0,forwardTurn,'3'],[0,ascent[0][1],'C']])
+ roundTrip([...entry,[x,forwardTurn,'B'],[side*.79,forwardTurn,'3'],[side*.79,ascent[0][1],'C']])
 }
 for(const path of nav.lowerPaths)roundTrip(path)
 routes77(roundTrip)
@@ -548,6 +551,9 @@ for(const dx of [-.12,.12]){
 }
 roundTrip([[-5.78,38.3,'E'],[-5.36,38.3,'E'],[-5.36,42.45,'f'],[-5.155,42.45,'f']])
 roundTrip([[-5.78,73.55,'E'],[-5.58,73.55,'E'],[-5.58,69.7,'f'],[-5.655,69.7,'f']])
+for(const path of routes306())roundTrip(path)
+for(const path of routes308(nav))roundTrip(path)
+
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

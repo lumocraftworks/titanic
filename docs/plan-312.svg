@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" width="1120" height="590" role="img" aria-labelledby="title description">
+<title id="title">Where the two tunnel escapes should be sought</title>
+<desc id="description">A longitudinal station chart. Both current proposals start in N to O at 184 metres. No lower escape is recorded between O and P. The afterpeak ladder stops at G, aft of P. Only the horizontal axis is to scale.</desc>
+<rect width="1120" height="590" fill="#faf9f4"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#15364a">
+<text x="44" y="50" font-size="30" font-weight="bold">The after tunnel needs a separate escape survey</text>
+<text x="44" y="84" font-size="18">Looking along the ship   /   Stations in metres increase aft   /   Deck spacing schematic</text>
+<!-- x = 130 + (station − 177.6244) × 20 -->
+<g fill="#d9e9ee">
+<rect x="130" y="190" width="521.712" height="43"/>
+<rect x="867.112" y="127" width="207" height="43"/>
+<rect x="130" y="350" width="329.184" height="90"/>
+</g>
+<rect x="459.184" y="350" width="347.472" height="90" fill="#f3dfba"/>
+<rect x="806.656" y="350" width="267.344" height="90" fill="#e5e4de"/>
+<g stroke="#708894" stroke-width="1.4" stroke-dasharray="4 5">
+<path d="M130 122V451 M459.184 122V451 M806.656 122V451"/>
+</g>
+<g font-size="18">
+<text x="46" y="155">C</text><text x="46" y="218">E</text><text x="46" y="306">G</text><text x="46" y="400">Hold</text>
+<text x="970" y="154" text-anchor="middle">Steering machinery</text>
+<text x="276" y="218">Working passage</text>
+<text x="661" y="218">203.71</text>
+<text x="275" y="292">Both proposals</text><text x="275" y="315">at 184 m</text>
+<text x="866" y="305">Ladder ends at G</text>
+<text x="294" y="399" text-anchor="middle">Tunnel · 54 ft</text>
+<text x="633" y="387" text-anchor="middle" font-weight="bold">After tunnel · 57 ft</text>
+<text x="633" y="414" text-anchor="middle">No escape start recorded</text>
+<text x="940" y="399" text-anchor="middle">Afterpeak tank</text>
+<g font-size="17" text-anchor="middle">
+<text x="130" y="476">N · 177.6244</text><text x="459.184" y="476">O · 194.0836</text><text x="806.656" y="476">P · 211.4572</text>
+</g>
+</g>
+<g fill="#006c76"><circle cx="257.512" cy="211" r="7"/><circle cx="257.512" cy="362" r="7"/><circle cx="847.112" cy="299" r="7"/></g>
+<path d="M847.112 299V246H878.312V191H909.512V160" stroke="#006c76" fill="none" stroke-width="4"/>
+<path d="M257.512 224V351" stroke="#006c76" stroke-dasharray="2 6" stroke-width="2"/>
+<path d="M44 504H1075" stroke="#acb8b9"/>
+<g font-size="17">
+<text x="44" y="536">Dots mark model positions. The dotted line aligns stations only. The solid line shows the modelled peak ladders.</text>
+<text x="44" y="564">Study 312   /   British inquiry, questions 19923–19928 and 5554–5561   /   Exact escape paths unresolved</text>
+</g></g></svg>

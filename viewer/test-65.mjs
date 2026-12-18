@@ -21,7 +21,7 @@ try{
    }
    await click('#views')
    await click('#reviewOpen')
-   assert.match(await p.innerText('#reviewCount'),/961 records/)
+   assert.match(await p.innerText('#reviewCount'),/975 records/)
    await p.selectOption('#reviewFlag','Located passed')
    await p.fill('#reviewSearch','C129')
    await click('#reviewList details:first-child summary')
@@ -38,8 +38,8 @@ try{
    await click('#reviewGroups button:nth-child(5)')
    await p.fill('#reviewSearch','X049/2')
    assert.match(await p.innerText('#reviewCount'),/^0 records/)
-   for(const i of [1,2,3,4]){
-     await p.fill('#reviewSearch','X052/'+i)
+   for(const gate of ['X052','X055','X058'])for(const i of [1,2,3,4]){
+     await p.fill('#reviewSearch',gate+'/'+i)
      assert.match(await p.innerText('#reviewCount'),/^0 records/)
    }
    await p.fill('#reviewSearch','X061/2')
@@ -57,7 +57,7 @@ try{
    assert(await p.locator('#reviewList details:first-child button').isVisible())
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(3)')
-   assert.match(await p.innerText('#reviewCount'),/1411 records/)
+   assert.match(await p.innerText('#reviewCount'),/1412 records/)
    await click('#reviewGroups button:nth-child(4)')
    assert.match(await p.innerText('#reviewCount'),/2059 records/)
    assert.equal(await p.locator('#reviewFlag option[value="Partition conflict"]').count(),0)

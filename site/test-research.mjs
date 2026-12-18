@@ -16,7 +16,7 @@ try{
    const input=page.locator('input'),select=page.locator('select')
    await select.selectOption(String(latest))
    assert(await page.locator('li').count()>0)
-   for(const n of [291,292,294])if(n<=latest){
+   for(const n of [22,23,24,25,291,292,294,303,305,309,310,312])if(n<=latest){
      await select.selectOption(String(n))
      const diagram=page.locator('a[href="plan-'+n+'.svg"]')
      await diagram.waitFor()
@@ -42,7 +42,7 @@ try{
    await page.locator('#empty').waitFor({state:'hidden'})
    await select.selectOption('20')
    await page.getByText('Later study 21').waitFor()
-   for(const [number,query] of [[58,'view=Hawse'],[59,'start=BERTH59'],[60,'start=HALL']]){
+   for(const [number,query] of [[58,'view=Hawse'],[59,'start=BERTH59'],[60,'start=HALL'],[297,'start=G8'],[298,'start=G4'],[309,'review=C017'],[311,'start=FOREPEAKD'],[312,'start=SEAL161']]){
      await select.selectOption(String(number))
      assert.equal(await row.getByText('View aboard').getAttribute('href'),'../explore/?'+query)
    }

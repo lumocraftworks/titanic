@@ -18,13 +18,15 @@ for(const region of ['amidships']){
  })
 }
 // Project duct centrelines without claiming a historical upper route.
-const rooms=readFileSync('docs/spaces/spaces.csv','utf8').split('\n')
+// The CSV has only the main rectangle. Study 305 retained the forward
+// service strip as the return of the L-shaped bath passage.
+const rooms=JSON.parse(readFileSync('docs/spaces/manifest.json','utf8')).spaces
 const expected={6:[11,12],5:[21,23],4:[30,33],3:[39,40],2:[42,43],1:[49,51]}
 assert.equal(nav.drops80.length,12)
 for(const [n,x,s] of nav.drops80){
  const id='F0'+expected[n][Number(x>0)]
- const row=rooms.find(line=>line.startsWith(id+','))
- const [,a,b,l,r]=row.match(/,F,.*,[A-Z],([\d.-]+),([\d.-]+),([\d.-]+),([\d.-]+),/).map(Number)
+ const room=rooms.find(v=>v.id===id)
+ const [a,b,l,r]=id==='F023'?room.returnBox:room.box
  assert(a<s&&s<b&&l<x&&x<r,id)
 }
 for(const x of [-6.48,-4.23,4.23,6.48]){

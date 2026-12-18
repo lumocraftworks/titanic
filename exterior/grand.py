@@ -18,9 +18,12 @@ def curve(q,key,low):
 
 def risers(q,name,lo,hi,minimum):
     # At D the passenger plan gives distinct central and return counts.
-    if (name,lo,hi) not in [('Grand forward','d','2'),('Grand return','2','C')]:
-        return minimum
-    count=q.grandCurves['reception']['risers'][0 if lo=='d' else 1]
+    if (name,lo,hi) in [('Grand forward','d','2'),('Grand return','2','C')]:
+        count=q.grandCurves['reception']['risers'][0 if lo=='d' else 1]
+    elif (name,lo,hi) in [('Grand forward','C','3'),('Grand forward','B','4'),
+                          ('Grand return','3','B'),('Grand return','4','A')]:
+        count=q.grandCurves['intermediateRisers'][0 if lo in ('C','B') else 1]
+    else:return minimum
     assert count>=minimum
     return count
 
@@ -75,14 +78,15 @@ def halls(q,routes,area,solid,box,face):
         for low,high,turn in zip(levels,levels[1:],turns):
             # Use more risers on the longer centre stair.
             lower=curve(q,key,low)
-            steps=lower.get('risers',(3,2))
+            steps=(q.grandCurves['intermediateRisers'] if fore and low in ('C','B')
+                   else lower.get('risers',(3,2)))
             mid=Z[low]+(Z[high]-Z[low])*steps[0]/sum(steps)
             assert abs(mid-Z[turn])<.0001
             half=lower.get('half',r)
             foot=lower.get('foot',b)
             area(turn,a+.21,m,-half,half)
             box('shell','deck',0,(a+m)/2,mid-.106,2*half,m-a,.106)
-            if fore and low in ('A','d'):
+            if fore and low in ('A','B','C','d'):
                 routes.setdefault('divided',[]).append(len(routes['stairs']))
                 endpost=foot+lower['bow']
                 envelope=.53 if low=='d' else .15
@@ -413,6 +417,13 @@ def divider(batches,level,point,rise,n):
         d.rod('buff',p(t,.514),p(t,.62),.041,True)
         d.pipe('iron',[p(t+(.5+.471*cos(i*pi/8))/n,.59+.312*sin(i*pi/8)) for i in range(17)],.014,True,6)
     d.rod('deck',p(1,0),p(1,1.12),.09)
+    if level in ('C','B'):
+        # A division is visible on both plans. The lamp type is not.
+        for lo,hi,radius in [(0,.24,.132),(.24,.84,.098),(.84,.92,.118),
+                             (.92,1.07,.105),(1.07,1.13,.137),(1.13,1.18,.073)]:
+            d.rod('deck',p(0,lo),p(0,hi),radius,True,8)
+        d.rod('buff',p(0,1.03),p(0,1.06),.11,True,8)
+        return
     x,y,z=p(0,0)
     f=Parts(batches,'Grand.Lamp.'+level,'bridge',(x,-y,z))
     def turn(m,X,Y,rows):
@@ -445,3 +456,37 @@ def divider(batches,level,point,rise,n):
     f.pipe('buff',[(.072,0,1.553),(.145,-.04,1.655),(.151,-.082,1.799)],.026,True)
     turn('buff',.151,-.082,[(1.74,.016),(1.866,.018),(1.908,.057)])
     turn('chalk',.151,-.082,[(1.908,.051),(1.981,.067),(2.048,.015)])
+
+
+def heads304(q,face,curve):
+    """Close the C Grand under the six transverse chords of the B floor.
+    Never bridge the stair opening. The B floor supplies the top itself.
+    """
+    rear,_,span,_,_=q.grand['forward']
+    after=q.publicA['forward'][0]
+    alley,width=q.passenger['alley']
+    def band(a,b,half,mat):
+        def row(s):
+            step=curve(s)/6
+            assert 3*step>half-.1 and 4*step>half
+            # The deck generator adds the analytic sheer and camber to
+            # each vertex. Interpolate the last partial chord explicitly.
+            xs=sorted({-half,half}|{i*step for i in range(-3,4) if abs(i*step)<half})
+            def top(x):
+                delta=abs(x)%step
+                correction=q.camber*(2/q.beam)**2*delta*(step-delta)
+                return (x,s,q.levels['B']-correction)
+            return [top(x) for x in xs]
+        def base(pt):return (*pt[:2],q.levels['B']-.076)
+        f,r=row(a),row(b)
+        assert len(f)==len(r)
+        for i in range(len(f)-1):
+            a,b,c,d=f[i],f[i+1],r[i+1],r[i]
+            face('shell',mat,[a,b,base(b),base(a)])
+            face('shell',mat,[d,base(d),base(c),c])
+            face('shell',mat,[base(a),base(b),base(c),base(d)])
+        for x,y in [(r[0],f[0]),(f[-1],r[-1])]:
+            face('shell',mat,[x,y,base(y),base(x)])
+    band(47.936,48.064,5.17,'chalk')
+    band(q.liftFront-.014,rear,span+.014,'deck')
+    band(after-.064,after+.064,alley-width/2,'chalk')

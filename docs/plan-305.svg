@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 595" role="img" aria-labelledby="title desc">
+<title id="title">The new walking route from the stair to the swimming bath</title>
+<desc id="desc">Bow up. Walk through the inboard sliding door, turn to starboard along the new transverse passage, then turn forward through a separate swimming bath door. There is no route aft from the pool door across the outer side of bulkhead F.</desc>
+<rect width="960" height="595" fill="#fbfaf5"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#163447">
+<text x="32" y="35" font-size="22" font-weight="bold">F DECK   /   From the Grand to the swimming bath</text>
+<text x="929" y="34" text-anchor="end" font-size="15">↑ FORWARD    ·    STARBOARD →</text>
+<g transform="translate(0 34)" fill="#fff" stroke="#456475" stroke-width="2">
+<path d="M154 52H930V443H154V381H32V274H154Z"/>
+<path d="M154 52H356V123H194V256H154Z" fill="#dfe4e4"/>
+<path d="M356 52H468V123H356Z" fill="#dfe4e4"/>
+<path d="M468 52V123" fill="none" stroke-width="5"/>
+<path d="M706 256V443H930V256Z" fill="#e2edf4"/>
+<path d="M735 288H800V443H735Z" fill="#b7cad4"/>
+<path d="M194 256V123H754M824 123H930" fill="none" stroke-width="7"/>
+<path d="M755 123V55M755 55Q823 55 823 123" fill="none" stroke="#b58b44" stroke-width="2"/>
+<path d="M755 123V55" stroke-width="5"/>
+<path d="M154 256H223M297 256H930" fill="none" stroke-width="9"/>
+<rect x="304" y="262" width="79" height="7" fill="#b58b44" stroke="#845c24"/>
+<path d="M37 274V381M57 274V381M77 274V381M97 274V381M117 274V381M137 274V381" fill="none"/>
+<path d="M55 327H619V427M260 327V185H789V74" fill="none" stroke="#067764" stroke-width="6"/>
+<path d="M779 77L789 57L799 77ZM609 425L619 441L629 425ZM250 245L260 225L270 245ZM508 175L528 185L508 195Z" stroke="none" fill="#067764"/>
+<path d="M775 242L803 270M803 242L775 270" stroke="#ad3c23" stroke-width="5"/>
+</g>
+<g font-size="16">
+<text x="171" y="124">No. 5 casing</text>
+<text x="379" y="124">Service</text>
+<text x="489" y="124">Shower</text>
+<text x="591" y="118">Swimming bath</text>
+<text x="591" y="145" fill="#067764">X726  ·  +9.49 m</text>
+<text x="346" y="201" fill="#067764">F023   /   Transverse passage</text>
+<text x="32" y="280">Bulkhead F</text>
+<text x="32" y="302">s 56.009 m</text>
+<text x="302" y="264" fill="#067764">X154  ·  +2.87 m</text>
+<text x="302" y="329">Sliding door</text>
+<text x="32" y="444">From E</text>
+<text x="228" y="413">F033   /   Stair lobby</text>
+<text x="594" y="458" text-anchor="end">To cooling</text>
+<text x="810" y="355">Shampoo</text>
+<text x="810" y="376">slab</text>
+<text x="813" y="431">F036</text>
+<text x="805" y="269" fill="#a23923">Solid wall</text>
+</g>
+<g font-size="15">
+<path d="M32 534H88" stroke="#067764" stroke-width="6"/>
+<text x="100" y="540">Walkable route</text>
+<path d="M286 524L306 544M306 524L286 544" stroke="#ad3c23" stroke-width="4"/>
+<text x="323" y="540">No outer crossing in this model</text>
+<text x="32" y="570">Offsets measured to starboard of centre. Selected boundaries and fittings only.</text>
+<path d="M767 531V541H927V531M847 531V541" fill="none" stroke="#163447" stroke-width="2"/>
+<text x="764" y="562">0</text>
+<text x="844" y="562">1</text>
+<text x="915" y="562">2 m</text>
+</g>
+</g>
+</svg>

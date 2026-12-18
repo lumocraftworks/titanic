@@ -1,5 +1,5 @@
-// Study 303. Compare the two proposed F closures with the single present-day
-// opening and walk both branches from the bath stair. No asset edits.
+// Study 303. Study 305 now fits the inner crossing. Recheck the outer
+// projection and both approaches without treating it as an open door.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,DoubleSide,Group,Raycaster,Vector3} from 'three'
@@ -14,22 +14,22 @@ const box=id=>spaces.find(o=>o.id==='F'+id).box
 const F=bulkheads.F,[station,foot]=q.bathStair
 const [[,a,b]]=link(154).points,[[,s,p]]=link(726).points,[[,t,c]]=link(727).points
 const near=(u,v,tol=.001)=>Math.abs(u-v)<tol
-assert(near(a,F)&&near(s,F)&&near(p-b,.20))
-assert.deepEqual(link(154).spaces.toSorted(),link(726).spaces.toSorted())
-assert(Math.abs(p-b)<link(726).width/2)
+assert(near(a,F)&&s<F&&near(s,54.34)&&near(b,2.8702)&&near(p,9.4869))
+assert.deepEqual(link(154).spaces,['F023','F033'])
+assert.deepEqual(link(726).spaces,['F028','F023'])
 const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
-const pool=doors.leaves.filter(d=>d.level==='Bath'&&near(d.s,F))
-assert.equal(pool.length,1)
-const [leaf]=pool
-assert(near(leaf.x,p)&&leaf.label==='Swimming bath')
+const leaf=doors.leaves.find(d=>d.gate305==='X154')
+const pool=doors.leaves.find(d=>d.label==='Swimming bath')
+assert(near(leaf.x,b)&&near(pool.x,p)&&near(pool.s,s))
 useDoorCollision(doors.blocks)
 assert(!clear(p,-s,'Bath')&&!clear(b,-a,'Bath'))
 doors.set(leaf,true)
 doors.advance(1)
-assert(clear(p,-s,'Bath'))
-// The abstract count marker is just inside the open leaf's collision strip.
-assert(!clear(b,-a,'Bath')&&clear(b+.01,-a,'Bath'))
-assert(near(b-leaf.hx,.224))
+assert(!clear(p,-s,'Bath')&&clear(b,-a,'Bath'))
+doors.set(pool,true)
+doors.advance(1)
+assert(clear(p,-s,'Bath')&&clear(b,-a,'Bath'))
+assert(!clear(5.98,-F,'Bath'))
 
 // The lateral door study gives offsets to centres, then height and width.
 // Use both as trial dimensions only, retaining the reported low outer door.
@@ -41,8 +41,8 @@ for(const [door,row] of [[inner,507],[outer,696]]){
  const {x,w,h}=door
  const fit=(row-425)*14.02/396
  assert(near(fit,x,.11))
- const interval=[x-w/2,x+w/2]
- assert(interval[1]<p-link(726).width/2||interval[0]>p+link(726).width/2)
+ if(door===inner)assert(near(leaf.w,w)&&near(leaf.h,h))
+ else assert(near(x,p)&&!clear(x,-F,'Bath'))
  assert(h>1.82&&w>.42)
  console.log('Projected door',door,'metres, Fig 4',fit,'nominal margin',h-1.82)
 }
@@ -91,7 +91,7 @@ for(const name of ['shell','bridge','fine-bridge','bridge-deck-lower','bridge-de
  const group=new Group()
  scene.traverse(o=>{
    if(!o.isMesh)return
-   if(/[.](LeisureLeaf|LowerLeaf)[.]/.test(o.userData.name)&&doors.bind(group,o.userData.name,o.geometry,o.material))return
+   if(/[.](LeisureLeaf|LowerLeaf|SaloonSlide)[.]/.test(o.userData.name)&&doors.bind(group,o.userData.name,o.geometry,o.material))return
    index(o)
  })
  doors.sync(group)
@@ -102,31 +102,26 @@ function cast(x,y,s,dx,dy,ds,d){
  ray.firstHitOnly=true
  return ray.intersectObjects(meshes,false)[0]
 }
-for(const {x,w,h} of [inner,outer])for(const dx of [-w*.4,0,w*.4]){
+// Keep the outer projection and the superseded 5.98 m opening solid.
+// The new inboard passage crosses the former return at x 4.07 m.
+for(const [x,w,h] of [[outer.x,outer.w,outer.h],[5.98,.88,2.04]])for(const dx of [-w*.4,0,w*.4]){
  for(const z of [.12,.95,h-.05]){
   const hit=cast(x+dx,floor(x+dx,-F,'Bath')+z,F-.18,0,0,1,.36)
-  assert(hit&&near(hit.point.z,F-.045,.006),[x,dx,z,hit?.point.z])
+  assert(hit&&near(hit.point.z,F-.046,.006),[x,dx,z,hit?.point.z])
  }
 }
-// A transverse strip ahead of F would need both support and access into it.
-// Probe outside the current opening on its forward side. The line at 55.12
-// passes through the fitted service recess and between the shower and sill.
 const line=55.12
 const passage=F-(703-649)*(F-bulkheads.E)/(1132-649)
-assert(passage<54.34&&54.34<line&&line<F)
-const shaft=nav.obstacles.find(([k,start,end,l,r])=>
- k==='Bath'&&near(start,54.47)&&near(end,55.96)&&near((l+r)/2,4.07))
-assert(shaft)
+assert(passage<s&&near(s,54.34)&&s<line&&line<F)
+assert(!nav.obstacles.some(([k,start,end,l,r])=>
+ k==='Bath'&&start<line&&line<end&&l<4.07&&r>4.07))
 const slab=nav.leisureFit.find(([k,label,x])=>k==='Bath'&&label==='Shampoo slab'&&x<10)
 assert(slab&&slab[2]-slab[4]/2<outer.x&&outer.x<slab[2]+slab[4]/2)
 for(const dx of [-.21,0,.21]){
  const x=inner.x+dx,y=floor(x,-line,'Bath')
- assert(!cast(x,y+.15,line,0,-1,0,.3))
+ assert(near(cast(x,y+.15,line,0,-1,0,.3).distance,.15,.03))
  assert(near(cast(x,y+.10,line,0,1,0,3).distance+.1,2.47,.02))
- for(const z of [.30,.93,1.8]){
-  const hit=cast(x,y+z,line,1,0,0,2)
-  assert(hit&&near(hit.point.x,shaft[3],.005))
- }
+ for(const z of [.30,.93,1.8])assert(!cast(x,y+z,line,1,0,0,outer.x-x))
 }
 const seated=cast(outer.x,floor(outer.x,-56.73,'Bath')+.10,56.73,0,1,0,2)
 assert(seated?.object.userData.name.includes('Shampoo slab')&&near(seated.distance+.10,.398,.006))
@@ -159,7 +154,7 @@ function probe(x,s,key){
 for(const off of [-.10,0,.10]){
  const y=station+off
  for(const [key,route] of Object.entries({
-  pool:[[foot+.8,y],[p+off,y],[p+off,55.10],[7.45+off,55.10],[7.45+off,50.65]],
+  pool:[[foot+.8,y],[b+off,y],[b+off,line+off],[p+off,line+off],[p+off,53.2],[7.45+off,53.2],[7.45+off,50.65]],
   cooling:[[foot+.8,y],[c+off,y],[c+off,t+.55],[7.84+off,t+.55],[7.84+off,63.2]]
  })){
   for(let i=1;i<route.length;i++){

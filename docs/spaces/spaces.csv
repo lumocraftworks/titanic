@@ -208,7 +208,7 @@ B046,B,Stores hatches and well approach · starboard,O,175.6928,182.88,3.05,13.1
 B047,B,Second-class after entrance,R,175.6928,187.12,-3.05,3.05,0,plan envelope,X031 X798 X799
 B048,B,Poop deck and warping machinery,O,198.96,217.78,-14,14,0,plan envelope,X042 X043 X1092
 B049,B,Stern capstans and rail,O,217.78,229.8,-14,14,0,plan envelope,X032 X1092
-C001,C,Forepeak stores,H,-36.5,-26.8,-14,14,-2.7432,14b · machinery envelope inferred,X206 X291 X1481 X1535
+C001,C,Forepeak stores,H,-36.5,-26.8,-14,14,-2.7432,14b · machinery envelope inferred,X206 X291 X1481
 C002,C,Chain handling and forepeak return,S,-26.8,-18.55,-14,14,-2.7432,14b · machinery envelope inferred,X326 X1480 X1481
 C003,C,Seamen’s mess,P,-15.65,-8.55,-9.16,-4.315,-2.7432,14b · crew arrangement inferred,X1049
 C004,C,Crew galley,S,-8.55,-6.46,-10.05,-4.315,-2.7432,14b · crew arrangement inferred,X1050 X1088 X1478
@@ -258,7 +258,7 @@ C072,C,Third-class smoke room aft,P,206.75,214.48,-14,0,-2.7432,plan envelope,X6
 C073,C,Third-class bar,S,201.53,203.62,-14,-8.36,-2.7432,estimate,X697
 C074,C,Third-class general room aft,P,206.75,214.48,0,14,-2.7432,plan envelope,X695 X696 X1482
 C075,C,Steam steering and capstan machinery,M,214.48,230.5,-14,14,-2.7432,14b · machinery envelope inferred,X202 X1482 X1538
-D001,D,Forepeak store,H,-36,-26.8,-14,14,-5.4864,inquiry · comparative D plan · fit inferred,X206 X207
+D001,D,Forepeak store,H,-36,-26.8,-14,14,-5.4864,inquiry · comparative D plan · fit inferred,X206 X207 X1535
 D002,D,Firemen’s watch quarters · port,C,-26.8,-11.72,-7.99,0,-5.4864,inquiry · comparative D plan · fit inferred,X1054 X1483
 D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055 X1484
 D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
@@ -306,12 +306,12 @@ D045,D,Second-class dining saloon · port,P,157.8,164.6,-14,-3,-5.9436,plan enve
 D046,D,Second-class dining saloon · starboard,P,157.8,164.6,3,14,-5.9436,plan envelope,X386 X906 X908
 D047,D,Second-class lift and stair landing,R,157.8,164.6,-3,3,-5.9436,plan envelope,X070 X071 X073 X143 X144 X384 X385 X386
 D048,D,Second-class dining saloon aft,P,164.6,176.03,-14,14,-5.9436,plan envelope,X383 X384 X907 X908
-D049,D,Longitudinal alley · port,R,176.03,198.96,-6.45,-5.15,-5.9436,plan envelope,X820 X822 X1132
-D050,D,Longitudinal alley · starboard,R,176.03,198.96,5.15,6.45,-5.9436,plan envelope,X821 X823 X1133
-D051,D,Second-class after cabins · port,C,176.03,198.96,-14,-6.45,-5.9436,estimate,X124 X820
-D052,D,Second-class after cabins · starboard,C,176.03,198.96,6.45,14,-5.9436,estimate,X125 X821
-D053,D,After second-class staircase and landing,R,176.03,185,-5.15,5.15,-5.9436,plan envelope,X076 X077 X079 X383 X1132 X1133
-D054,D,"Hatch trunks, baths and lavatories",S,185,198.96,-5.15,5.15,-5.9436,estimate,X126 X127 X822 X823
+D049,D,Longitudinal alley · port,R,176.03,198.96,-4.25,-2.9,-5.9436,D plate · fitted alley · ends inferred,X820 X822 X1132 X1597 X1599 X1601 X1603 X1605
+D050,D,Longitudinal alley · starboard,R,176.03,198.96,2.9,4.25,-5.9436,D plate · fitted alley · ends inferred,X821 X823 X1133 X1598 X1600 X1602 X1604 X1606
+D051,D,Second-class rooms between side passages 1 and 2 · port,C,180.305,187.495,-14,-4.25,-5.9436,estimate · unentered accommodation,X820
+D052,D,Second-class rooms between side passages 1 and 2 · starboard,C,180.305,187.545,4.25,14,-5.9436,estimate · unentered accommodation,X821
+D053,D,After second-class staircase and landing,R,176.03,187.15,-2.9,2.9,-5.9436,model · stair enclosure · fit inferred,X076 X077 X079 X383 X1132 X1133
+D054,D,No. 5 hatch trunk and adjacent cabins · reserve,S,187.15,191.58,-2.9,2.9,-5.9436,estimate · projected hatch,X126 X822 X823
 D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X1064
 D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X1065
 D057,D,Third-class after stair hall,R,201.24,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X1064 X1065 X1235 X1250 X1251 X1252 X1253
@@ -322,7 +322,7 @@ D061,D,First-class dining saloon aft · port,P,98.75,107.436,-14,-3.05,-5.9436,p
 D062,D,First-class dining saloon aft · starboard,P,98.75,107.436,3.05,14,-5.9436,plan envelope,X388 X910
 D063,D,No. 3 uptake and fans,V,98.75,115,-3.05,3.05,-5.9436,plan envelope,
 D064,D,First-class pantry and serving room · starboard,S,107.436,115,3.05,8.4,-5.9436,estimate,X388 X912 X1058
-E001,E,Forepeak stores,H,-36,-22.6292,-14,14,-8.6868,plan envelope,X207 X208 X1535 X1536
+E001,E,Forepeak stores,H,-36,-22.6292,-14,14,-8.6868,plan envelope,X207 X208 X1536
 E002,E,Trimmers’ watch · forward,C,-22.6292,-16.35,-14,14,-8.6868,estimate,X1067
 E003,E,Trimmers’ watch · port,C,-16.35,-8.9132,-14,0,-8.6868,estimate,X121 X237 X238 X1067
 E004,E,Trimmers’ watch · starboard,C,-16.35,-8.9132,0,14,-8.6868,estimate,X121 X250 X251
@@ -429,18 +429,18 @@ F018,F,Racquets stair,R,20.724,22.1764,-3.048,3.048,-11.2776,plan envelope,X104 
 F019,F,No. 6 boiler casing,V,24.18,38.6356,-3.65,3.65,-11.2776,comparative plate · extent inferred,
 F020,F,Main linen room,S,38.6356,56.0092,-14,-6,-11.2776,estimate,X192 X962 X963
 F021,F,Linen service and mending,S,38.6356,56.0092,-6,-4,-11.2776,estimate,X151 X153 X192 X217 X218
-F022,F,No. 5 boiler casing,V,38.6356,56.0092,-4,4,-11.2776,plan envelope,X217 X218
-F023,F,Bath service strip,S,38.6356,56.0092,4,5.48,-11.2776,estimate,X1075
+F022,F,No. 5 boiler casing,V,38.6356,54.34,-4,4,-11.2776,F bath passage · boundary inferred,X217 X218
+F023,F,Bath service strip and transverse passage,S,54.34,56.0092,2.05,14,-11.2776,F bath passage · boundary inferred,X154 X726 X1075
 F024,F,Swimming bath changing cubicles,S,38.6356,51.71,5.48,6.85,-11.2776,estimate,X705 X706 X707 X708 X709 X710 X711 X712 X713 X714 X715 X716 X717 X1075
 F025,F,Swimming bath · basin,P,41.08,50.224,7.97,12.2372,-11.2776,plan envelope,X724 X725
 F026,F,Poolside walk,R,41.08,50.224,6.85,7.97,-11.2776,plan envelope,X707 X708 X709 X710 X711 X712 X713 X714 X715 X720 X721
 F027,F,Outboard bath surround,R,41.08,50.224,12.2372,14,-11.2776,plan envelope,X330 X722 X723
-F028,F,Bath entrance and showers,P,50.224,56.0092,6.85,14,-11.2776,plan envelope,X716 X717 X718 X719 X721 X723 X725 X996
+F028,F,Bath entrance and showers,P,50.224,54.34,6.85,14,-11.2776,F bath passage · boundary inferred,X716 X717 X718 X719 X721 X723 X725 X726 X996
 F029,F,Stewards’ accommodation,C,56.0092,73.3828,-14,-7,-11.2776,estimate,X964 X965 X966 X1076
 F030,F,Electrical stores and bake service,S,56.0092,73.3828,-7,-4,-11.2776,estimate,X153 X156 X221 X222 X320 X1076
 F031,F,No. 4 casing,V,60.98,73.3828,-4,6,-11.2776,plan envelope,X221 X222
 F032,F,Bath stair,R,56.0092,60.98,-4,1.55,-11.2776,plan envelope,X101
-F033,F,Bath stair landing and lobby,R,56.0092,60.98,1.55,8.45,-11.2776,plan envelope,X101 X154 X726 X727
+F033,F,Bath stair landing and lobby,R,56.0092,60.98,1.55,8.45,-11.2776,plan envelope,X101 X154 X727
 F034,F,Turkish bath changing room,P,58.8,60.98,8.45,14,-11.2776,plan envelope,X728 X731
 F035,F,Turkish cooling room,P,60.98,67.2,6,14,-11.2776,plan envelope,X727 X728 X729 X998
 F036,F,Massage and shampoo room,P,56.0092,58.8,8.45,14,-11.2776,plan envelope,X731 X997
@@ -604,7 +604,7 @@ Lower002,Lower,No. 1 cargo lower,H,-22.6292,-8.9132,-14,14,-18.45,estimate,X188 
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-11.73,22.1764,-0.76,0.76,-21.35,estimate,X241 X254 X263 X316
 Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,plan envelope,X092
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X720 X722 X724
-F076,F,Swimming bath showers,S,51.71,56.0092,5.48,6.85,-11.2776,estimate,X154 X718 X719 X726
+F076,F,Swimming bath showers,S,51.71,54.34,5.48,6.85,-11.2776,F bath passage · boundary inferred,X718 X719
 F077,F,Steam room,P,70.52,73.3828,11.16,14,-11.2776,plan envelope,X704
 D065,D,Forward baths and inboard accommodation · reserve,S,15.24,21.42,-5.51,3.32,-5.9436,estimate · forward partition study,X1086
 D066,D,Racquets stair head,R,15.24,21.42,3.32,5.42,-5.9436,estimate · forward partition study,X102 X700
@@ -960,3 +960,17 @@ D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparat
 F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500
 Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline fitted,X1546
 D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,5.42,-5.9436,Love 006 · opening fitted,X1595 X1596
+D085,D,Second-class cross passage between hatches,R,191.58,192.38,-2.9,2.9,-5.9436,D plate · opening fitted,X1597 X1598
+D086,D,No. 6 hatch trunk and adjacent cabins · reserve,S,192.38,198.96,-2.9,2.9,-5.9436,estimate · projected hatch,X127
+D087,D,Second-class side passage 1 · port,R,179.295,180.305,-12.75,-4.25,-5.9436,D plate · end and reveal inferred,X1599
+D088,D,Second-class side passage 1 · starboard,R,179.295,180.305,4.25,12.75,-5.9436,D plate · end and reveal inferred,X1600
+D089,D,Second-class side passage 2 · port,R,187.495,188.505,-11.9,-4.25,-5.9436,D plate · end and reveal inferred,X1601
+D090,D,Second-class side passage 2 · starboard,R,187.545,188.555,4.25,11.9,-5.9436,D plate · end and reveal inferred,X1602
+D091,D,Second-class side passage 3 · port,R,195.495,196.505,-10.8,-4.25,-5.9436,D plate · end and reveal inferred,X1603 X1607
+D092,D,Second-class side passage 3 · starboard,R,195.495,196.505,4.25,10.8,-5.9436,D plate · end and reveal inferred,X1604 X1608
+D093,D,Second-class rooms by No. 4 hatch · port,C,176.03,179.295,-14,-4.25,-5.9436,estimate · unentered accommodation,X124
+D094,D,Second-class rooms by No. 4 hatch · starboard,C,176.03,179.295,4.25,14,-5.9436,estimate · unentered accommodation,X125
+D095,D,Second-class rooms between side passages 2 and 3 · port,C,188.505,195.495,-14,-4.25,-5.9436,estimate · unentered accommodation,X1605
+D096,D,Second-class rooms between side passages 2 and 3 · starboard,C,188.555,195.495,4.25,14,-5.9436,estimate · unentered accommodation,X1606
+D097,D,After rooms and baths · limit unresolved · port,C,196.505,198.96,-14,-4.25,-5.9436,estimate · unentered accommodation,X1607
+D098,D,After rooms and baths · limit unresolved · starboard,C,196.505,198.96,4.25,14,-5.9436,estimate · unentered accommodation,X1608

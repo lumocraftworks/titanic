@@ -479,6 +479,14 @@ assert (lo,hi)==('d','2')
 centre.update(points=[['D',round(s,4),hand*.79,k] for hand in (-1,1)
                       for s,k in [(foot+1.14,lo),(turn-.22,hi)]],
               grade='model · White Star divided stair · approach positions inferred')
+# Both intermediate flights now have handrails down the centre.
+for n,deck,landing in [(55,'C','3'),(58,'B','4')]:
+    main=links[n-1]
+    (_,foot,_,lo),(_,turn,_,hi)=main['points']
+    assert main['name']=='Grand forward' and (lo,hi)==(deck,landing)
+    main.update(points=[[deck,round(s,4),hand*.79,k] for hand in (-1,1)
+                         for s,k in [(foot+1.14,lo),(turn-.22,hi)]],
+                grade='model · White Star divided stair · approach positions inferred')
 # The first flight runs to a shared landing spanning the two E reservations.
 assert links[48]['name']=='Grand forward' and links[48]['spaces']==['E055']
 links[48]['spaces'].append('E054')
@@ -666,7 +674,20 @@ links.append(dict(kind='ladder',name='Port engine inspection landing',width=.68,
 for label,x,t,u,s in nav['services52']:
     links.append(dict(kind='door',name=label,width=.885,points=[['E',s,u,'E']],grade='model · service space inferred'))
 for label,k,h,x,s,u in nav['lifts52']:
-    d=dict(zip('LEfgCNhi','CEFGCEFG'))
+    d=dict(zip('LEfgCNhiU','CEFGCEFGD'))
+    # The D landing replaces the former direct C to E descent. Keep
+    # X1535 as a review reference so existing links never change IDs.
+    if label in ('Forepeak D','Forepeak E'):
+        old=links[205 if k=='U' else 206]
+        assert old['name']=='Forepeak access'
+        old.update(kind='ladder',name=label,width=.68,
+                   points=[[d[k],s,x,k],[d[h],s,u,h]],
+                   grade='model · peak store descent attested · intermediate fit inferred',
+                   spaces=['D001','C001'] if k=='U' else ['E001','D001'])
+        if k=='E':
+            links.append(dict(kind='review',width=None,name='Forepeak descent · see X206 and X207',
+                              points=[['D',s,0,'U']],grade='superseded direct descent · shared landing'))
+        continue
     links.append(dict(kind='ladder',name=label,width=.68,points=[[d[k],s,x,k],[d[h],s,u,h]],grade='model · inferred peak access'))
 links.append(board)
 # Keep historic IDs on the after set of B hall openings.
@@ -822,6 +843,34 @@ def fit282(number,box,*returns,name=None,deck='Boat'):
             strip.append([t,spans[0][0],spans[-1][1],round(floor(deck,t),4)])
     room['strip']=strip
 
+# Study 305. Preserve existing link numbers through the proposal pass.
+# Reserve the end of F022 once, leaving the forward service strip unfitted.
+inner305,pool305,front305,side305=q['passage']['bathPassage']
+aft305=LIMITS['F']
+for number305 in [22,23,28,76]:
+    room305=byid[f'F{number305:03}']
+    a305,b305,l305,r305=room305['box']
+    assert b305==aft305
+    primary305=(a305,front305,l305,r305)
+    if number305==22:
+        fit282(22,primary305,(front305,aft305,l305,side305),deck='F')
+    elif number305==23:
+        fit282(23,(front305,aft305,side305,14),primary305,
+               name='Bath service strip and transverse passage',deck='F')
+    else:
+        fit282(number305,primary305,deck='F')
+    room305['grade']='F bath passage · boundary inferred'
+    for strip305 in room305['strip']:
+        strip305[2]=min(strip305[2],round(boundary('F',strip305[0]),4))
+leaf305,=[d for d in nav['leaves'] if d.get('gate305')=='X154']
+assert abs(leaf305['x']-inner305)<.001 and links[153]['name']=='F bulkhead'
+links[153].update(points=[['F',aft305,inner305,'Bath']],width=round(leaf305['w'],4),
+                  grade='model · inboard slide · offset and gear fit inferred',spaces=['F023','F033'])
+assert links[725]['name']=='Swimming bath'
+links[725].update(spaces=['F028','F023'],grade='model · separate pool entrance · station and swing inferred')
+assert links[1074]['spaces']==['F023','F024']
+links[1074].update(kind='review',grade='no opening through cubicle wall · service extent unknown')
+
 fit282(54,(105.9,111.25,-13.18,-5.55),(109.75,111.25,-5.55,-3.15))
 fit282(55,(105.9,109.75,-5.55,-3.15))
 fit282(57,(105.9,110.85,3.15,5.55),(109.83,111.25,5.55,6.90),
@@ -951,6 +1000,100 @@ for x,f,alley in [(i299,'p','D007'),(j299,'s','D008')]:
     links.append(dict(kind='open edge',name=cross299['name'],points=[['D',s,x]],
         grade='model · Love 006 · fit inferred',width=round(b299-a299-2*forward299.HALF,3),
         spaces=['D084',alley],face=f))
+
+# Study 306. Separate the hatch projections from the passage between
+# them. The D–C half landing was giving a misleading D054 route sample.
+import returns306 as aft306
+i306,t306=aft306.INNER,aft306.OUTER
+a306,b306=aft306.CROSS-aft306.BAND/2,aft306.CROSS+aft306.BAND/2
+start306,end306=q['secondClass']['saloon'][1],q['wellStairs']['aft']['stations'][0]
+fit282(53,(start306,aft306.CASE,-i306,i306),deck='D')
+fit282(54,(aft306.CASE,a306,-i306,i306),name='No. 5 hatch trunk and adjacent cabins · reserve',deck='D')
+byid['D053']['grade']='model · stair enclosure · fit inferred'
+byid['D054']['grade']='estimate · projected hatch'
+for id306,u,v,k,label in [('D085',a306,b306,'R','Second-class cross passage between hatches'),
+                           ('D086',b306,end306,'S','No. 6 hatch trunk and adjacent cabins · reserve')]:
+    add('D',u,v,-i306,i306,k,label)
+    room=spaces[-1]
+    assert room['id']==id306
+    room.pop('doors')
+    room['grade']='D plate · opening fitted' if k=='R' else 'estimate · projected hatch'
+    byid[id306]=room
+assert links[126]['name']=='No. 6' and 'D054' in links[126]['spaces']
+links[126]['spaces'][links[126]['spaces'].index('D054')]='D086'
+assert len(links)==1596
+for j,sign in enumerate([-1,1]):
+    alley=f'D0{49+j}'
+    fit282(49+j,(start306,end306,*sorted((sign*i306,sign*t306))),deck='D')
+    byid[alley]['grade']='D plate · fitted alley · ends inferred'
+    room=byid[f'D0{51+j}']
+    x=sign*t306
+    room['box'][3-j]=x
+    for row in room['strip']:row[2-j]=x
+    links[819+j]['points'][0][2]=x # unbuilt outboard branch
+    x=sign*i306
+    edge=links[1131+j]
+    assert edge['kind']=='open edge' and edge['spaces']==[alley,'D053']
+    edge.update(points=[['D',aft306.ENTRY,x]],width=aft306.MOUTH,grade='model · D plate · fit inferred')
+    # X822/823 were guesses for sanitary access. Keep the review distinct
+    # from the transverse connection. No built leaf at this partition.
+    review=links[821+j]
+    assert review['spaces']==['D054',alley]
+    review.update(points=[['D',a306,x]],kind='review',grade='former D054 service reservation · unresolved',
+                  name='Bath and lavatory access unresolved')
+    links.append(dict(kind='open edge',name=byid['D085']['name'],points=[['D',aft306.CROSS,x]],
+        grade='model · D plate · crossing inferred',width=round(aft306.BAND-aft306.LINING,3),
+        spaces=['D085',alley],face='ps'[j]))
+
+# Study 308. Assign a corridor separately from each unopened room bank.
+import branches308
+assert len(links)==1598
+def reserve308(number,u,v,hand,r,kind,name):
+    l,r=sorted((hand*t306,hand*r))
+    add('D',u,v,l,r,kind,name+(' · port' if hand<0 else ' · starboard'))
+    o=spaces[-1]
+    assert o['id']==f'D{number:03}'
+    o.pop('doors')
+    o['grade']='D plate · end and reveal inferred' if kind=='R' else 'estimate · unentered accommodation'
+    byid[o['id']]=o
+    return o
+for i,d in enumerate(branches308.BRANCHES):
+    branch=reserve308(87+i,d.a,d.b,d.hand,d.lining,'R','Second-class side passage '+d.key[1:])
+    alley='D049' if d.hand<0 else 'D050'
+    framed=d.key.endswith('1')
+    links.append(dict(kind='threshold' if framed else 'open edge',name=branch['name'],
+        points=[['D',d.s,d.hand*t306]],
+        grade='model · D plate · crossing mark · closure unresolved' if framed else
+              'model · D plate · alignment to shell light inferred',
+        width=round(d.b-d.a-2*branches308.WALL,3),spaces=[branch['id'],alley],face='p' if d.hand>0 else 's'))
+for j,hand in enumerate([-1,1]):
+    one,two,three=[d for d in branches308.BRANCHES if d.hand==hand]
+    reserve308(93+j,start306,one.a,hand,14,'C','Second-class rooms by No. 4 hatch')
+    bank=f'D0{51+j}'
+    # D051/2 keep the original middle-branch review. Transfer the hatch
+    # association to the newly separate forwardmost bank at station 176.89.
+    o=byid[bank]
+    add('D',one.b,two.a,*o['box'][2:],'C',o['name'])
+    fitted=spaces.pop()
+    o.update(box=fitted['box'],strip=fitted['strip'],grade='estimate · unentered accommodation',
+             name='Second-class rooms between side passages 1 and 2'+(' · port' if hand<0 else ' · starboard'))
+    hatch=links[123+j]
+    assert hatch['name']=='No. 4'
+    hatch['spaces'][hatch['spaces'].index(bank)]=f'D0{93+j}'
+    links[819+j].update(kind='review',grade='former cabin-bank reservation · entrance unresolved',
+                        name='Second-class room access unresolved')
+for j,hand in enumerate([-1,1]):
+    _,two,three=[d for d in branches308.BRANCHES if d.hand==hand]
+    room=reserve308(95+j,two.b,three.a,hand,14,'C','Second-class rooms between side passages 2 and 3')
+    links.append(dict(kind='review',name='Second-class room access unresolved',
+        points=[['D',191.98,hand*t306]],grade='review position only · inferred',width=None,
+        spaces=[room['id'],f'D0{49+j}'],face='sp'[j]))
+for j,hand in enumerate([-1,1]):
+    three=next(d for d in branches308.BRANCHES if d.hand==hand and d.key.endswith('3'))
+    room=reserve308(97+j,three.b,end306,hand,14,'C','After rooms and baths · limit unresolved')
+    links.append(dict(kind='review',name='After bath and room access unresolved',
+        points=[['D',three.b,hand*6.4]],grade='review position only · inferred',width=None,
+        spaces=[room['id'],f'D0{91+j}'],face='f'))
 
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 # Study 300. Reuse the two projected service IDs without renumbering the ship.

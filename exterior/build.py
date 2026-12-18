@@ -128,7 +128,7 @@ def upper(s):
 # The eight square lights on each side open to the covered C promenades.
 from covered import reveals
 reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
-from grand import wells
+from grand import wells,heads304
 shaftCuts={v for key,a,m,b,w,r in wells(q) for v in (a,b)}
 _,_,_,service_s,_,service_x,service_w,_=q.stewards
 service_a,service_b=service_s-service_w/2,service_s+service_w/2
@@ -220,6 +220,7 @@ for s,t in zip(cuts,cuts[1:]):
             for i in range(6):
                 def pt(u,r,k):return sign*(start+(r-start)*k/6),u,z
                 face('shell','deck',[pt(s,w,i),pt(t,v,i),pt(t,v,i+1),pt(s,w,i+1)][::sign])
+heads304(q,face,curve)
 # W includes both fore decks in walk.js. Keep these physical flights out of
 # the deck switch table while sharing all construction with the other stairs.
 fore=[['Forecastle','W','B',side*p['stair_offset'],p['stair_run'],0,p['stair_width']] for side in (-1,1)]
@@ -416,12 +417,18 @@ routes['leaves']=sorted(doors29.leaves,key=lambda d:3 if d.get('secondary') else
 # Study 287. Append after all existing door families and retain their IDs.
 import slides287
 slides287.slides(q,batches,deck_z)
-routes['leaves'].extend(doors29.leaves[-2:])
+routes['leaves'].extend(row for row in doors29.leaves if row.get('gate287'))
 # Study 289. Keep assembly and animation IDs in the published order.
 import house289
 first289=len(doors29.leaves)
 house289.build(q,routes,box,batches,deck_z)
 routes['leaves'].extend(doors29.leaves[first289:])
+# Append the new bath slide after all existing numbered assemblies.
+routes['leaves'].extend(row for row in doors29.leaves if row.get('gate305'))
+assert len(routes['leaves'])==len(doors29.leaves)
+# Match the D after branch linings to the existing study 244 collars.
+import branches308
+branches308.reveals(skin,register,sheer,deck_z,absolute)
 import mirrors220
 routes['mirrors220']=mirrors220.plates
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

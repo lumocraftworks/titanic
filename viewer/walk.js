@@ -564,6 +564,14 @@ shortcuts.push('DPORT299','DCROSS299')
 views.push(['E Deck · Linen stair to F',-5.36,-38.3,Math.PI,-.52,'E'],
            ['E Deck · Galley staff stair to F',-5.58,-73.55,0,-.52,'E'])
 shortcuts.push('LINEN300','COOKS300')
+views.push(['D Deck · After second-class alleys',0,-178.85,Math.PI/2,-.12,'j'],
+           ['D Deck · Between hatches 5 and 6',-3.65,-191.98,Math.PI/2,-.12,'j'])
+shortcuts.push('AFTER306','CROSS306')
+for(const [key,,s,x] of nav.branches308){
+ const hand=Math.sign(x)
+ views.push(['D Deck · Second-class side passage '+key.slice(1)+(hand<0?' · port':' · starboard'),x-hand*.79,-s,hand*Math.PI/2,.04,'j'])
+ shortcuts.push('SIDE308'+key)
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -714,7 +722,7 @@ export function zone(x,y,level='W'){
    return x<0?'D Deck · Forward port alley':'D Deck · Racquets passage'
  }
  if(level==='8')return 'Bath stair · intermediate landing'
- if(level==='Bath')return 'F Deck · '+(s<56.0092?'Swimming bath':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
+ if(level==='Bath')return 'F Deck · '+(s<q.passage.bathPassage[2]?'Swimming bath':s<56.0092?'Bath passage':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
@@ -782,7 +790,15 @@ export function zone(x,y,level='W'){
    if(room)return 'B Deck · '+room[0]
  }
  if(level==='B'&&s>=161.5&&s<164.5&&ax<3)return 'B Deck · second-class forward staircase'
- if(level==='j'&&s>=176.03&&ax<3)return 'D Deck · second-class after staircase'
+ if(level==='j'&&s>=176.03){
+   if(ax>4.25){
+     const run=nav.branches308.find(([,u,t])=>u*x>0&&Math.abs(s-t)<.51)
+     if(run)return 'D Deck · Second-class side passage '+run[0].slice(1)+(x<0?' · port':' · starboard')
+   }
+   if(ax>=2.90)return 'D Deck · second-class alley · '+(x<0?'port':'starboard')
+   if(s>=191.58&&s<=192.38)return 'D Deck · second-class cross passage'
+   return 'D Deck · second-class after staircase'
+ }
  if(level==='B'&&s>smoke[0]&&s<smoke[1]&&ax<smoke[2])return 'B Deck · second-class smoking room'
  if(level==='C'&&s>library[0]&&s<library[1]&&ax<library[2])return 'C Deck · second-class library'
  if(level==='j'&&s<saloon[0])return 'D Deck · second-class service lobby'
@@ -808,7 +824,7 @@ export function zone(x,y,level='W'){
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
  if(level==='L'){
-   if(Math.abs(s-q.hawser62[0])<2.6&&ax<1.55)return 'C Deck · Centre hawser reel'
+   if(s>= -26.8&&Math.abs(s-q.hawser62[0])<2.6&&ax<1.55)return 'C Deck · Centre hawser reel'
    if(s< -18.55)return s< -26.8?'C Deck · Forepeak stores':'C Deck · Windlass engines'
    const room=nav.crew45.find(([id,,,a,b,l,r])=>![2,7,9].includes(id)&&s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[2]
@@ -1208,6 +1224,7 @@ export function guidance(pos){
  if(pos.level==='ER'&&ladder(pos))return 'Press E to climb to the inferred bunker landing'
  if(pos.level==='Pipe'&&s>24.92)return 'Aft into No. 6 · forward through the two sliding doors to crew stairs'
  if(pos.level==='Pipe')return s> -9?'Forward to crew stairs · aft through two sliding doors to No. 6':'Cross to either stair and face aft on the inner side to climb'
+ if(pos.level==='U'&&s< -26.8)return 'Port ladder up to C · starboard down to E'
  if(pos.level==='U'&&s< -6.46){
    if(s< -11.72)return 'Aft beside No. 1 hatch · inboard door to the stairs · outboard door to washroom'
    if(a>5.94)return 'Forward through the watch quarters · turn inboard for the stairs'
@@ -1272,7 +1289,12 @@ export function guidance(pos){
  if(pos.level==='Racquet')return 'Aft door on port side · climb to starboard for spectators'
  if(pos.level==='8')return 'Turn to starboard for F Deck or aft for E Deck'
  if(pos.level==='e'&&s>q.grandCurves.lower.foot)return 'Centre stair up to D Deck · port stair down to the baths'
- if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
+ if(pos.level==='Bath'){
+   if(s<q.passage.bathPassage[2])return 'Aft door by the showers · turn to port for the sliding door to the stair'
+   if(s<56.0092)return 'Pool door forward near the starboard end · sliding door aft near the port end'
+   if(s<60.98&&pos.x<8.45)return 'Forward through the sliding door to the pool · aft for cooling · climb to port for the Grand'
+   return 'Forward to the stair lobby · aft to the temperate and hot rooms'
+ }
  if(pos.level==='ER'){
    const [K,L,M]=q.plant.limits
    if(s<K)return 'Side doors in the transverse passages lead to bunkers · ladders beside the firing floors'
@@ -1315,6 +1337,12 @@ export function guidance(pos){
  if(label.includes('cabin alley')&&s>136)return 'Forward to after Grand · class division ahead going aft'
  if(label.includes('cabin alley'))return 'Forward and after Grand Staircases at either end'
  if(pos.level==='d'&&s>=59.75&&s<107.44)return 'Forward to the Grand · pass either side of the uptake'
+ if(pos.level==='j'&&s>=176.03){
+   if(a>4.25)return 'Back inboard to the alley · forward for the second-class stair'
+   if(Math.abs(s-191.98)<.40)return 'Cross between hatches 5 and 6 · forward on either side to the staircase'
+   if(a>=2.9)return s<178.25?'Aft then inboard for the staircase':'Forward to the staircase · cross between hatches 5 and 6'
+   return 'Forward for dining · outboard for the alleys · aft to the stairs'
+ }
  if(label.includes('second-class smoking'))return 'Forward doors lead to the B Deck stair and promenade'
  if(label.includes('second-class library'))return 'Use either end of the library to reach a staircase'
  if(label.includes('second-class dining'))return 'Centre aisle aft to the after staircase · forward around the lift'
@@ -1451,6 +1479,7 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
  ['MESS282','Boat Deck · Officers’ mess',5.89,112.72,'T',0,-.14],
  ['BATH277','E Deck · port descent to the baths',q.bathStair[2]-q.bathStair[3]/2,eCross,'e',0,-.56],
+ ['BATH305','F Deck · sliding door to the bath passage',3.18,57.19,'Bath',-.27,-.24],
  ['LOBBY277','F Deck · baths landing',3.5,q.bathStair[0],'Bath',-Math.PI/2,.15],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
  ['DOORS273','D Deck · glazed saloon entrance',5,71,'d',Math.PI,-.15],

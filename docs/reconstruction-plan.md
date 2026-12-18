@@ -73,3 +73,17 @@ No complete-room sign-off follows from these component checks. The [access queue
 * [Two new port stairs](sprint300.md) keep the linen and staff areas reachable without X151 or X153. Both disputed crossings remain in the geometry pending reconciliation of the original bulkhead schedule. The [starboard study](sprint303.md) separates the pool entrance from the two watertight positions. Preserve the swimming and cooling room walks during any correction.
 * [Aft D](sprint301.md) needs actual alley floors and two open returns. A nearby stair turn can create a misleading sample. On the [forward Grand](sprint302.md), resolve the wall heads and divided flights independently of the forward C wall’s position relative to cabin entrances.
 * The main network still reaches 850 broad records. The two stairs make existing spaces independently accessible. The survey has 484 unmatched access markers and 52 priority reviews.
+
+## Where to inspect after studies 304–312
+
+1. Search for **Forward Grand** on B and C. [Divided stairs](sprint304.md) and the C wall heads are fitted. [The C registration study](sprint309.md) puts the forward screen near 50.455 m, about 2.45 m aft of the current line. Move the screen, cabin fronts, partitions and furniture as one group after testing the [101 affected access records](spaces/branches309.csv). Moving just the screen would break the cabin entrances.
+2. Try **BATH305**. [The inner sliding plate and pool door](sprint305.md) operate independently. The outer watertight position remains blocked. [Study 310](sprint310.md) places the upper F division near 54.18 m, roughly 1.83 m forward of the fitted station. Test the stepped bulkhead and bath arrangement together. Check the shampoo slab and the slide’s parking space before opening the second route.
+3. Use **AFTER306** to follow [the second-class alleys](sprint306.md) behind the stair and cross between hatches 5 and 6. The [six side passages](sprint307.md) now have [walkable floors and splayed window openings](sprint308.md). Eight accommodation areas remain closed. Reconcile the competing room counts, the position of No. 4 hatch and the possible closures at the forward pair.
+4. Use **FOREPEAKD** at the C scuttle. [Study 311](sprint311.md) adds a D landing between the C and E stores. The exact ladder positions, space beyond the landing and descent to the tank top are unresolved.
+5. [Trace the two tunnel escapes](sprint312.md) by compartment. Both existing proposals share an E Deck endpoint. The escape to the steering house from the aftermost tunnel needs its own survey with the door at O closed.
+
+### Reading the survey
+
+The main group reached **859 of 975** broad records. Eight more have separate samples and 57 are voids. Of the remaining 51, 45 lack a walking area and four lack a clear sample. The pool basin and a flight account for the last two.
+
+The [priority queue](spaces/queue230.csv) grew from 52 to 57. D001, D049 and D050 joined the main group. D054 lost a misleading sample at a stair turn. D086 and D093–D098 now expose seven unwalked reservations that were previously grouped with other spaces. Ten newly reachable records and one corrected false positive give nine net additions to the main group. Of 1,957 markers, 483 remain unmatched within 35 cm.

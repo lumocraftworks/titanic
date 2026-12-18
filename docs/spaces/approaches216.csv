@@ -139,7 +139,7 @@ X1071,1,E,review,E064 E065,Turbine access and sanitary rooms,casing overlap · n
 X1072,1,E,review,E066 E067,Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
 X1073,1,E,door,E076 E071,"Linen, sanitary rooms and hatch trunk",inferred,Check leaf and adjoining partitions
 X1074,1,E,door,E085 E084,After lavatories,inferred,Check leaf and adjoining partitions
-X1075,1,F,door,F023 F024,Bath service strip,inferred,Check leaf and adjoining partitions
+X1075,1,F,review,F023 F024,Bath service strip,no opening through cubicle wall · service extent unknown,Closed pending evidence · study 305
 X1078,1,F,review,F052 F046,Galley · closed face beside X1077,no direct galley opening shown · check pantry division,Hold for plan comparison
 X1087,1,E,door,E087 E053,Forward service return,inferred,Check leaf and adjoining partitions
 X1090,1,E,review,E011 E056,Working passage · duplicate approach to X1530,superseded midpoint · no separate opening established,Hold for plan comparison
