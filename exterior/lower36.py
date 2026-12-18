@@ -316,7 +316,16 @@ def working(ctx):
         else:
             lane=6.85 if l<8 else 8.31
             start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
-        w.row(a,b,l,r,count,name,[(lane,start)],lane,True)
+        # Study 263. Only the inboard passage wall turns at 146.8.
+        # Close the paired ends outboard, keeping both e_openings fixed.
+        door_station=None
+        if name=='Aft service compartment':
+            door_station=(a+b)/2
+            b=146.64
+        elif name=='Aft service compartment return':
+            door_station=(a+b)/2
+            a=146.72
+        w.row(a,b,l,r,count,name,[(lane,start)],lane,True,door_station=door_station)
         if name=='First saloon waiters':
             from waiters155 import fit
             fit(w,a,b,l,r,count)

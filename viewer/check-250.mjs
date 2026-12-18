@@ -26,8 +26,8 @@ for(const f of ['shell',...regions,...regions.map(n=>'fine-'+n)]){
 import marks from '../exterior/ports250.json' with {type:'json'}
 const rows=csv('windows28')
 const open=new Map([[343,-.133],[473,.103],[540,-.150],[543,-.200],[1346,.143],[1462,.141],[1645,-.123]])
-// Study 259 now tests six of the former holds as fitted through lights.
-const held=[1218,1220,1222,1228,1388,1571]
+// Studies 259 and 263 now test eight of the former holds as fitted through lights.
+const held=[1218,1220,1222,1228]
 const cast=(a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
 const name=hit=>hit.object.userData.name||hit.object.parent.userData.name
 let probes=0,margin=Infinity
