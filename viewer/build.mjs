@@ -16,13 +16,14 @@ const files=[...assets.filter(name=>!decks[name]),...pieces]
 const measurements=new Map()
 for(const name of files){
  let data=fs.readFileSync('dist/form/'+name+'.glb')
- if(staticSite&&name==='shell')data=packNormals(data)
+ const packed=staticSite&&(name==='shell'||pieces.includes(name))
+ if(packed)data=packNormals(data)
  const report=await validator.validateBytes(data)
  if(report.issues.numErrors||report.issues.numWarnings)throw Error(JSON.stringify(report.issues))
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
  if(staticSite)measurements.set(name,measureAsset(name,data,report.info.totalTriangleCount))
  if(staticSite&&(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name))){
-   if(name==='shell')fs.writeFileSync('dist/form/shell.glb',data)
+   if(packed)fs.writeFileSync('dist/form/'+name+'.glb',data)
    const compressed=brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}})
    fs.writeFileSync('dist/form/'+name+'.glb.br',compressed)
    console.log(name,compressed.length,'bytes (Brotli)')

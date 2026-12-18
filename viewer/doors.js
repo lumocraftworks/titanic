@@ -35,7 +35,6 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    // The two compact bath bays have less depth than a door sweep in
    // front of the tubs. Keep the existing hinges and open into the bedrooms.
    if(d.label==='Port private bath 120'||d.label==='Starboard private bath 113')d.turn=1
-   if(d.label==='C-38')d.turn=1 // Out into the branch, clear of the inboard bunk.
    if(!families.has(d.family))families.set(d.family,[])
    families.get(d.family).push(d)
  }
@@ -137,6 +136,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    group.userData.revision=revision
    for(const batch of group.userData.doors){
      const {p,n,position,normal,original:o,normals:v}=batch
+     // Signed normalized shorts can wrap at a rotation maximum when
+     // the quantized source normal is a fraction longer than one.
+     const short=normal.normalized&&n instanceof Int16Array
      let dirty=false
      for(const span of batch.ranges){
        const {leaf:d,start,end}=span
@@ -151,8 +153,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
          if(d.lift)p[i+1]=o[i+1]+(d.raise||0)
          p[i]=d.hx+c*a+s*b-(d.shift||0)*d.ux
          p[i+2]=d.hs+c*b-s*a-(d.shift||0)*d.us
-         n[i]=c*v[i]+s*v[i+2]
-         n[i+2]=c*v[i+2]-s*v[i]
+         const nx=c*v[i]+s*v[i+2],nz=c*v[i+2]-s*v[i]
+         n[i]=short?Math.max(-32767,Math.min(32767,Math.round(nx))):nx
+         n[i+2]=short?Math.max(-32767,Math.min(32767,Math.round(nz))):nz
        }
        position.addUpdateRange(start,end-start)
        normal.addUpdateRange(start,end-start)
