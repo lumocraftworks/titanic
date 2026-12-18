@@ -5,10 +5,10 @@ from doors29 import leaves
 from skin import zone
 
 # Centre and half opening, metres. Aft B pair belongs to suites.py (study 101).
-FORWARD=(54.35,.56)
+FORWARD=(60.92,.56)
 AFTER=(132.,.56)
 LOBBY=[(56.67,.84)]
-PORT=(57.1,.61)
+PORT=(61.9,.61)
 
 def fit(batches,deck):
     def leaf(k,x,s,centre,name,width,mirror,turn,label):

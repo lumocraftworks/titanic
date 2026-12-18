@@ -56,7 +56,7 @@ for(const [id,prior,review,task] of audit){
 // A successful local walk still needs a return connection in the published atlas.
 // Start from the forward Grand Staircase on E and follow only recorded edges.
 const graph=JSON.parse(readFileSync('docs/spaces/paths37.json','utf8'))
-const start=graph.findIndex(([x,s,k])=>x===0&&s===571&&k==='e')
+const start=graph.findIndex(([x,s,k])=>x===0&&s===619&&k==='e')
 assert(start>=0)
 const reachable=new Set([start]),found=new Set()
 for(const i of reachable){

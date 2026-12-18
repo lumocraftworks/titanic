@@ -14,12 +14,12 @@ const near=(x,y)=>assert(Math.abs(x-y)<.001,[x,y])
 assert.equal(d.label,'Port Grand vestibule')
 assert(d.family==='A.Door'&&d.roundLight&&d.level==='A'&&d.kind==='public')
 near(d.x,-7.62)
-near(d.s,59.75)
+near(d.s,65.8)
 near(d.hx,-7.23)
 near(d.ux,-1)
 assert(gallery.family==='A.Door'&&gallery.roundLight)
-near(gallery.x,6.8)
-near(gallery.s,62.5)
+near(gallery.x,7.60)
+near(gallery.s,65.8)
 const group=new Group(),fixed=[]
 for(const zone of ['shell','bridge','amidships','fine-bridge','fine-amidships']){
  const b=readFileSync('dist/form/'+zone+'.glb')
@@ -52,9 +52,9 @@ function empty(...args){
  const hits=probe(...args)
  assert(!hits.length,[...args,hits.map(name)])
 }
-// The four superseded window locations and the old threshold must be
+// Five cross-sections aft of the refitted staircase must be
 // clear across the whole former house, with the casing still continuous.
-for(const station of [60.7,62.5,64.36,66.2,68.94]){
+for(const station of [66.6,67.02,67.53,68.23,68.94]){
  for(const u of [-.31,0,.31]){
    const s=station+u
    for(const h of [.25,1.15,1.65,2.21]){
@@ -68,16 +68,16 @@ for(const station of [60.7,62.5,64.36,66.2,68.94]){
 // Test both jambs, the forward wall, the open inner panel and its lining.
 for(const h of [.35,1.15,1.65]){
  for(const x of [-8.18,-7.04]){
-   near(probe(x,59.3,h,0,.7).find(t=>name(t)==='shell.chalk')?.point.z,59.698)
-   near(probe(x,58,h,0,-.7).find(t=>name(t)==='shell.chalk')?.point.z,57.692)
+   near(probe(x,65.35,h,0,.7).find(t=>name(t)==='shell.chalk')?.point.z,65.748)
+   near(probe(x,64.05,h,0,-.7).find(t=>name(t)==='shell.chalk')?.point.z,63.742)
  }
- for(const s of [58,59.46]){
+ for(const s of [64.05,65.51]){
    near(probe(-6.2,s,h,-.6,0).find(t=>name(t)==='shell.chalk')?.point.x,-6.488)
  }
- assert(probe(-7,58.6,h,0,-.45).some(t=>name(t)==='bridge.Vestibule267.deck'))
- for(const shift of [-.21,0,.21])empty(-5.8,58.75+shift,h,-1.94,0)
+ assert(probe(-7,64.65,h,0,-.45).some(t=>name(t)==='amidships.Vestibule267.deck'))
+ for(const shift of [-.21,0,.21])empty(-5.8,64.8+shift,h,-1.94,0)
 }
-assert(!clear(-7,-58.33,'A'))
+assert(!clear(-7,-64.38,'A'))
 useDoorCollision(sys.blocks)
 try{
  for(const sign of [-1,1]){
@@ -87,7 +87,7 @@ try{
    assert(hits.length&&hits.every(t=>name(t)==='shell.A.Door.pane'&&t.object.material.transparent),hits.map(name))
  }
  for(const speed of [1,3,6]){
-   const pos={level:'A',x:-5.8,y:-58.75}
+   const pos={level:'A',x:-5.8,y:-64.8}
    function go(x,s){
      const dx=x-pos.x,dy=-s-pos.y,time=Math.hypot(dx,dy)/travelSpeed(speed),n=Math.ceil(time*30)
      for(let i=0;i<n;i++)walk(pos,1,0,Math.atan2(dx,dy),time/n,speed)
@@ -101,24 +101,24 @@ try{
      assert(!gallery.open)
      if(open){
        near(d.ds,1)
-       for(const h of [.25,1,1.65,1.91])for(const shift of [-.21,0,.21])empty(d.x+shift,58.75,h,0,2.25)
-       assert(probe(-7.6,60.10,1.605,.65,0).some(t=>name(t)==='shell.A.Door.pane'))
-     }else assert(probe(d.x,59.43,1.22,0,.61).some(t=>name(t)==='shell.A.Door.deck'))
+       for(const h of [.25,1,1.65,1.91])for(const shift of [-.21,0,.21])empty(d.x+shift,64.8,h,0,2.25)
+       assert(probe(-7.6,66.15,1.605,.65,0).some(t=>name(t)==='shell.A.Door.pane'))
+     }else assert(probe(d.x,65.48,1.22,0,.61).some(t=>name(t)==='shell.A.Door.deck'))
    }
-   go(d.x,58.75)
+   go(d.x,64.8)
    assert(!clear(d.x,-d.s,'A'))
    swing(true)
-   go(d.x,61.05)
+   go(d.x,67.1)
    swing(false)
-   go(-3.85,61.05)
+   go(-3.85,67.1)
    go(-3.85,69.4)
    go(-10.5,69.4)
-   go(-10.5,61.05)
-   go(d.x,61.05)
+   go(-10.5,67.1)
+   go(d.x,67.1)
    swing(true)
-   go(d.x,58.75)
+   go(d.x,64.8)
    swing(false)
-   go(-5.8,58.75)
+   go(-5.8,64.8)
  }
 }finally{useDoorCollision(null)}
-console.log(rays,'A Deck probes, port vestibule, five retired frontage positions and three return walks passed')
+console.log(rays,'A Deck probes, port vestibule, five open promenade sections and three return walks passed')

@@ -11,6 +11,8 @@ def schedule(q):
 def walls(q,nav,solid,box):
     g=nav['gym']=schedule(q)
     z=q.levels['T']
+    # The Grand and service room share this return to the No. 2 casing.
+    solid('T',62,65.8,3.255,3.345,2.88)
     for s in [62,g['start']]:solid('T',s-.045,s+.045,3.3,8.46,2.88)
     # Cut the rectangular opening up to the crown. The two corner
     # spandrels use the very same arc as the window in outfit18.

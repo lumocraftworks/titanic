@@ -99,7 +99,7 @@ def hall(q,batches,deck):
         gaps={'A':[FORWARD],'B':LOBBY,'T':[(58.23,.84)]}[level]
         start=53.56 if level=='B' else 48.04
         panels=[]
-        for centre,r in gaps+[(59.77,0)]:
+        for centre,r in gaps+[(q.publicA['forward'][0] if level=='A' else 59.77,0)]:
             span=centre-r-.12-start
             if span>.33:
                 count=max(1,round(span/1.02))
@@ -110,8 +110,12 @@ def hall(q,batches,deck):
             if level=='T':
                 from entrance241 import inner
                 inner(q,batches,deck,hand,hand*(width-.067),panel)
+                first,last=59.19,65.68 if hand<0 else 61.88
+                count=round((last-first)/1.02)
+                pitch=(last-first)/count
+                panels=[(first+(i+.5)*pitch,pitch) for i in range(count)]
             for s,pitch in panels:
-                if level=='T' and s<58.23:continue
+                if level=='A' and s+pitch/2>56.75:continue
                 x=hand*(width-.067)
                 d=Parts(batches,'Detail.Hall.'+level,'bridge',(x,s,deck(x,s,level)),(0,-hand))
                 for z,h in [(.166,.535),(.903,1.084)]:panel(d,0,0,z,pitch-.113,h)

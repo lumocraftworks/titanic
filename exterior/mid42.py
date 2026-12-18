@@ -9,7 +9,16 @@ from skin import zone
 LANE=(ALLEY+CORE)/2
 HALL=START
 CROSSES=(83.10,88.40,93.70)
-BANKS=(79.84,87.55,95.26,102.97,110.68,118.39,129)
+# Study 276. Match the three intermediate partitions to the court
+# section ticks, measured from the midpoint of the opposing first frames.
+# Keep both neighbouring banks fixed pending the after Grand survey.
+def frame_aft(n):
+    return round(92.06+(n-.5)*.9144,4)
+
+BANKS=(79.84,87.55,95.26,frame_aft(12),110.68,118.39,129)
+VESTIBULES={2:frame_aft(8),3:frame_aft(16)}
+DIVIDERS=tuple(VESTIBULES.get(i,(a+b)/2)
+               for i,(a,b) in enumerate(zip(BANKS,BANKS[1:])))
 # Study 202. The last pair starts after a narrow compartment. Keep
 # the existing vestibule centre independent of this fitted partition.
 RETURN=BANKS[-2]+1.05
@@ -21,11 +30,10 @@ def lining(s,w):
     return (w-.064,.024) if s in (124,135.9) else (w,.06)
 
 def side_light(s,w):
-    # Study 194. Beyond x 8.85 the paired rooms meet at the middle
-    # of each bank. Their shorter entrance bounds end at the recess.
+    # Beyond x 8.85 the rooms meet on the vestibule centreline.
+    # Their shorter entrance bounds end at the recess.
     if not BANKS[0]+w/2<s<END-w/2:return False
-    dividers=[(a+b)/2 for a,b in zip(BANKS,BANKS[1:])]
-    walls=[*BANKS,*dividers,RETURN,START+PITCH,START+2*PITCH,END]
+    walls=[*BANKS,*DIVIDERS,RETURN,START+PITCH,START+2*PITCH,END]
     # Never allow the outside pane to straddle a transverse wall.
     clear=min(abs(s-t) for t in walls)-.05
     span,overhang=lining(s,w)
@@ -35,6 +43,8 @@ def build(q,nav,box,batches,deck):
     from joinery import door
     fore,aft,turn=limits(q)
     start=q.privateB[2]
+    # Leave room for the open baize leaves behind the stair.
+    cross_grand=q.privateB[1]-2.55
     paths=nav['midWalks']=[]
     openings=nav['midOpenings']=[]
     rooms=nav['midRooms']=[]
@@ -64,7 +74,7 @@ def build(q,nav,box,batches,deck):
             door(d,w-.036,2.02)
             leaves[-1].update(level='B',kind='public',label=label,turn=side*turn)
         def route(points):paths.append([[side*x,s,'B'] for x,s in points])
-        def approach(s):return [(LANE,58.23),(LANE,s)]
+        def approach(s):return [(LANE,cross_grand),(LANE,s)]
         # Preserve the open stairwell in the overhead and the service stair return.
         for a,b,l in [(start,fore,0),(fore,aft,turn),(aft,HALL,0)]:
             box('shell','chalk',side*(13.4+l)/2,(a+b)/2,2.54,13.4-l,b-a,.08)
@@ -81,7 +91,7 @@ def build(q,nav,box,batches,deck):
             openings.append(['Inner cross passage',s,side*CORE,1.10])
         openings.append(['Stewards’ stair return',aft-.57,side*CORE,1.14])
         route(approach(aft-.57)+[(0,aft-.57)])
-        route([(0,57.31),(LANE,57.31),(LANE,135.41),(0,135.41)])
+        route([(0,cross_grand),(LANE,cross_grand),(LANE,135.41),(0,135.41)])
         # Cross bulkhead behind the B-55/56 bedrooms and private promenades.
         wall('s',start,ALLEY,13.4)
         wall('s',HALL,7.35,13.4)
@@ -162,7 +172,7 @@ def build(q,nav,box,batches,deck):
         # bedrooms. Retain the entrance lane between the wardrobe and vestibule.
         for i,(a,b) in enumerate(zip(BANKS,BANKS[1:])):
             base=57+6*i+(side<0)
-            m=(a+b)/2
+            m=DIVIDERS[i]
             p=approach(m)+[(8.07,m)]
             openings.append(['Cabin vestibule',m,side*ALLEY,1.12])
             if i:wall('s',a,ALLEY,13.36)

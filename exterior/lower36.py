@@ -315,7 +315,7 @@ def working(ctx):
             start=14.32 if a<122.5 else 123.8 if a<146.8 else 148.1 if a<165 else 181.42
         else:
             lane=6.85 if l<8 else 8.31
-            start=57.1 if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
+            start=next(s for key,s,*_ in w.q.passage['doors'] if key=='e') if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
         # Study 263. Only the inboard passage wall turns at 146.8.
         # Close the paired ends outboard, keeping both e_openings fixed.
         door_station=None

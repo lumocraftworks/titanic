@@ -7,7 +7,7 @@ STATEROOM=(17*.0254,22*.0254)
 def apertures(q,register,sheer):
     from accommodation import layout
     a,b,c,d,e,f=q.passenger['cabinBounds']
-    rooms=layout(q.passenger)[0]+[
+    rooms=layout(q.passenger,q.publicA['forward'][0])[0]+[
         [name,u,v,-13.57,-8.33,'C'] for name,u,v in
         [('C-74',a,b),('Bath',b,c-.94),('WC',c-.94,c),('C-76',c,d),('C-78',d,e),('C-80',e,f)]]
     rooms.extend([['Purser',52.62,54.2,9.38,13.24,'S'],['Enquiry',54.2,59.75,9.38,13.24,'S']])

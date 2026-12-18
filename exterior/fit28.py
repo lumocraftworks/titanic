@@ -61,9 +61,9 @@ def study(nav):
                     nav['obstacles'].append(['C',s-h/2,s+h/2,x-w/2,x+w/2])
                     return True
             return False
-        def fixed(style,x,s,w,h,sign,axis):
+        def fixed(style,x,s,w,h,sign,axis,*,aft=None):
             nav['fit28'].append([name,style,x,s,w,h,sign,axis])
-            nav['obstacles'].append(['C',s-h/2,s+h/2,x-w/2,x+w/2])
+            nav['obstacles'].append(['C',s-h/2,s+(h/2 if aft is None else aft),x-w/2,x+w/2])
         if name.endswith('shared washroom') or name.endswith('ladies lavatory'):
             fixed('Basin',r-.33 if l>0 else l+.33,(a+b)/2,.46,.62,-1 if l>0 else 1,0)
             return
@@ -74,7 +74,10 @@ def study(nav):
             fixed('WC',(l+r)/2,b-.48,.55,.75,1,1)
             return
         if 'aft WC ' in name or 'ladies WC ' in name:
-            fixed('WC',(l+r)/2,a+.48,.55,.75,-1,1)
+            # Study 277. Keep the full fitting reservation. The aft-bank
+            # rim projects .075 + .206 m toward the doorway, leaving
+            # at least .019 m inside the walking obstacle.
+            fixed('WC',(l+r)/2,a+.48,.55,.75,-1,1,aft=.30 if 'aft WC ' in name else None)
             return
         if name.endswith('sanitary lobby'):
             fixed('Basin',r-.33 if l>0 else l+.33,b-.49,.46,.62,-1 if l>0 else 1,0)
@@ -311,6 +314,21 @@ def study(nav):
             fixed('Bed',l+.4665,b-1.05,.733,1.90,1,0)
             fixed('Basin',r-.34,b-.465,.48,.73,-1,0)
             fixed('Seat',r-.31,b-1.145,.44,.49,-1,0)
+            return
+        if name in ('C-95','C-97','C-99','C-101','C-103','C-105',
+                    'C-104','C-106','C-108','C-110','C-112'):
+            # Study 274. The new casing leaves a 3.17 m pitch. Keep both
+            # berth lengths across the room and the entry end free. The
+            # sofa provision and hinged berths still follow study 28.
+            hand=1 if l>0 else -1
+            end,d=(a,-1) if s>(a+b)/2 else (b,1)
+            fixed('Bed',hand*4.135,a+.52,1.97,.84,-1,1)
+            if int(name[2:]) in PULLMAN:
+                fixed('Sofa',hand*4.04,b-.43,1.78,.66,1,1)
+            else:fixed('Bed',hand*4.135,b-.52,1.97,.84,1,1)
+            fixed('Basin',hand*6.69,(a+b)/2,.48,.73,-hand,0)
+            fixed('Press',hand*6.675,end-d*.495,.51,.79,-hand,0)
+            fixed('Seat',hand*5.56,end-d*.345,.49,.49,d,1)
             return
         if name=='C-38':
             for j in [-1,1]:

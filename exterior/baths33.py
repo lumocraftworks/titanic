@@ -31,7 +31,7 @@ def build(q,nav,area,solid,box):
     edge=13.065
     outer=13.52
     for start,end,L,R in [(u,a,5.48,edge),(b,v,5.48,edge),(a,b,5.48,l),(a,b,r,edge),
-                          (v,60.98,1.55,outer),(60.98,73.3828,6,outer)]:
+                          (v,60.98,foot,outer),(60.98,73.3828,6,outer)]:
         floor(start,end,L,R)
     # No solid floor spans the basin. The walking exclusion includes coping.
     nav['obstacles'].append(['Bath',a-.079,b+.079,l-.079,r+.079])
@@ -40,8 +40,9 @@ def build(q,nav,area,solid,box):
     for x in [l-.045,r+.045]:
         box('shell','chalk',x,(a+b)/2,z-depth,.09,b-a,depth)
     for t in [a-.045,b+.045]:box('shell','chalk',(l+r)/2,t,z-depth,r-l+.18,.09,depth)
-    # Landing lies immediately under the E Deck Grand floor cut.
-    for start,end,L,R in [(u,v,5.48,edge),(v,60.98,4.32,outer),(59.75,60.98,1.55,4.32),
+    # The E Grand slab now covers the whole inboard part of the lobby.
+    # Stop the F ceiling at its edge until the cooling room.
+    for start,end,L,R in [(u,v,5.48,edge),(v,60.98,4.32,outer),
                           (60.98,73.3828,6,outer)]:
         box('shell','deck',(L+R)/2,(start+end)/2,z+2.445,R-L,end-start,.026)
     wall(u,5.48,edge)
@@ -49,10 +50,10 @@ def build(q,nav,area,solid,box):
     edge=outer
     wall(edge,v,73.3828,along=True)
     wall(5.48,u,54.47,along=True);wall(5.48,55.96,v,along=True)
-    wall(v,1.55,edge,[(5.98,.88,'Swimming bath')])
-    wall(1.55,v,s-w/2,along=True)
-    wall(1.55,s+w/2,60.98,along=True)
-    wall(60.98,1.55,edge,[(7.36,1.36,''),(10.1,.91,'Changing room')])
+    wall(v,foot,edge,[(5.98,.88,'Swimming bath')])
+    wall(foot,v,s-w/2,along=True)
+    wall(foot,s+w/2,60.98,along=True)
+    wall(60.98,foot,edge,[(7.36,1.36,''),(10.1,.91,'Changing room')])
     wall(6,60.98,73.3828,along=True)
     wall(67.2,6,edge,[(9.3,1.28,'')])
     wall(70.52,6,edge,[(9.3,.89,'Hot room')])
@@ -75,7 +76,14 @@ def build(q,nav,area,solid,box):
     # Low service bench clear of stair and both passage lines.
     for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,54.12,.58,2.7)]:
         nav['obstacles'].append(['Bath',t-S/2,t+S/2,x-X/2,x+X/2])
-    # Steep stair end guards at both levels.
+    # Study 277. A transverse flight sheltered by the return above.
+    # The E slab is cut down to its sides. Line the two exposed cheeks
+    # and close the space behind the top riser, clear of the stair width.
+    soffit=q.levels['e']-.12
+    box('shell','chalk',head-.045,s,z,.09,w+.18,soffit-z)
+    for hand in [-1,1]:
+        box('shell','chalk',(foot+head)/2,s+hand*(w/2+.045),z,foot-head,.09,soffit-z)
+    # Guard the slot at E level. Sloped rails are supplied by decks.py.
     for j in [-1,1]:
         t=s+j*w/2
         nav['obstacles'].append(['e',t-.039,t+.039,head,foot])

@@ -15,7 +15,11 @@ def rooms(q,nav,area,solid,box):
     nav['bOpen']=[]
     solid('B',start,end,-CORE,CORE,2.62)
     area('B',59.75,start,-lobby,lobby)
-    box('shell','chalk',0,(59.75+start)/2,2.54,2*lobby,start-59.75,.08)
+    # Keep the underside of A open above the centre flight.
+    a,run,w,landing,_=q.grand['forward']
+    foot=a+landing+run
+    for k in [-1,1]:box('shell','chalk',k*(w+lobby)/2,(59.75+foot)/2,2.54,lobby-w,foot-59.75,.08)
+    box('shell','chalk',0,(foot+start)/2,2.54,2*lobby,start-foot,.08)
     for side in (-1,1):
         tag='port' if side<0 else 'starboard'
         sit,fore,aft=['B-'+str(n+(side<0)) for n in (51,53,55)]

@@ -33,7 +33,7 @@ function view(id){
 // Each endpoint must be an actual sample. Never connect across a bulkhead
 // by adding a graph edge from a nearby camera or an escape illustration.
 const anchors={
- Boat:[8.9,58.4,'T'],GrandA:[-.4,58.2,'A'],Reception:[.9,58.4,'d'],
+ Boat:[8.9,58.4,'T'],GrandA:[-.8,62.0,'A'],Reception:[.8,62.0,'d'],
  Port:[-11.9,35.9,'A'],Starboard:[11.9,35.9,'A'],Bow:[-.6,-30.6,'W'],
  Stern:[1.2,211,'P'],Scotland:[-5.8,17,'E'],Wash:[-5.8,145.4,'E'],Forward:[-.3,-11.3,'E'],Crew:[-.3,-11.3,'g'],
  Engine:[-1,139.6,'ER'],Shaft:[2.3,186.7,'ER'],After:[1.2,199.6,'ER'],

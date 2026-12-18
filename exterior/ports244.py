@@ -7,8 +7,21 @@ from skin import zone
 
 def collars(q,skin,register,sheer):
     marks=json.loads(Path(__file__).with_name('ports244.json').read_text())
-    holes=make(q,skin,register,sheer,[row+[13.463 if row[-1]=='lining13.463' else None]
-            for row in marks if row[-1] in ('clear','lining13.463')])
+    # The starboard hospital lining stands beyond the original 1 m survey
+    # depth. Keep the original survey as evidence. Do not bore the return at
+    # 150.55 m, where the ward and isolation-room divider touches the lining.
+    medical={138.65,140.50,142.30,144.15,145.95,146.90,148.70,152.35,154.20}
+    prepared=[]
+    for row in marks:
+        hand,s,z,d,band,note=row
+        if note not in ('clear','lining13.463'):continue
+        face=13.463 if note=='lining13.463' else None
+        if hand==1 and band=='D' and s in medical:
+            assert note=='clear'
+            face=12.865
+        prepared.append(row+[face])
+    assert sum(r[-1]==12.865 for r in prepared)==12
+    holes=make(q,skin,register,sheer,prepared)
     assert len(holes)==530,len(holes)
     return holes
 

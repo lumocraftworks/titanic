@@ -17,7 +17,7 @@ def extend(hand,nav,box,batches,deck,part,along,across,room,item,route,shell_pan
     shell_panel(hand*9.525,50.73,2.57,7.75,5.46,.05)
     def approach(s):
         return [(3.71,16.35),(3.71,s)]
-    route(approach(57.1)+[(0,57.1)])
+    route(approach(62.04)+[(0,62.04)])
     route(approach(46.47)+[(0,46.47)])
     # B-18..41 are in two banks of three pairs on each side. B-42..49
     # have two wider triple rooms per row alongside the forward lift lobby.

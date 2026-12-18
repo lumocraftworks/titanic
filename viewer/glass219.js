@@ -4,7 +4,7 @@ import {DoubleSide} from 'three'
 const clear=new Set([
  'Sash','B.Window','B.Front','A.Front','Cabin','InnerLight','StairLight','CabinReveal',
  'A.Door','Officers','OfficersDoor','Gymnasium','GymService','GymAft','B.FrontDoor',
- 'GrandEntry','GrandLobby','SuiteLeaf','LobbyLeaf','SuiteLight','GrandEntrance',
+ 'GrandBay','GrandEnd','Grand.Skylight','GrandEntry','GrandLobby','SuiteLeaf','LobbyLeaf','SuiteLight','GrandEntrance',
  'Reading','Lounge','Verandah','Saloon','Utley','RestaurantWindow','Second.PictureWindow',
  'Salon.PictureWindow','Salon.Sash','Salon.Drum','Glazed55','Screen55','Gallery55',
  'CourtEntry','ParkLight','ParkVent','DoorLights','CounterLight','EngineLight','PoopLight',

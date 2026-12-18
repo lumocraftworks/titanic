@@ -52,7 +52,7 @@ def halls(q,routes,area,solid,box,face):
         fore=key=='forward'
         levels=['e','d','C','B','A','T'] if fore else ['C','B','A']
         turns='12345' if fore else '67'
-        end=59.75 if fore else 136.2
+        end=q.publicA['forward'][0] if fore else 136.2
         start=48 if fore else 129
         for low,high,turn in zip(levels,levels[1:],turns):
             # Use more risers on the longer centre stair.
@@ -70,6 +70,10 @@ def halls(q,routes,area,solid,box,face):
             for side in [-1,1]:
                 routes['stairs'].append(['Grand return',turn,high,(a+m)/2,side*r,side*w,m-a,'x'])
         for level in levels:
+            if fore:
+                # The B baize doors, D reception wings and E baths are
+                # independently registered. Do not translate the whole house.
+                end={'e':62.80,'d':q.passenger['uptake'][0],'B':59.75}.get(level,q.publicA['forward'][0])
             z=Z[level]
             top=level==levels[-1]
             bottom=level==levels[0]
@@ -81,6 +85,13 @@ def halls(q,routes,area,solid,box,face):
             # Stair openings on A and T use decks.deck, B uses the hull grid.
             if level not in ('T','A','B'):
                 def slab(l,x,u,v):
+                    if fore and level=='C' and u<59.75<v:
+                        slab(l,x,u,59.75)
+                        slab(l,x,59.75,v)
+                        return
+                    if fore and level=='C' and u>=59.75:
+                        l,x=max(l,-7.03),min(x,7.03)
+                    if x<=l or v<=u:return
                     box('shell','deck',(l+x)/2,(u+v)/2,z-.12,x-l,v-u,.12)
                 if level=='e':
                     s,foot,head,span=q.bathStair
@@ -118,6 +129,9 @@ def halls(q,routes,area,solid,box,face):
                 if level=='A' and (not fore or s==end):continue
                 if level in ('C','d') or (s==end and level in ('d','B')):continue
                 if level=='T' and s==start:continue # Officers’ house return in quarters32
+                if level=='T' and s==end:
+                    routes['obstacles'].append([level,s-.04,s+.04,-width,3.3])
+                    continue
                 if level!='e' or s==start:routes['obstacles'].append([level,s-.04,s+.04,-width,width])
             if level in ['T','B','A']:
                 # Side entrance. Forward B connects to the existing boarding lobby.
@@ -131,6 +145,12 @@ def halls(q,routes,area,solid,box,face):
                     if limit<end:
                         solid(level,limit,end,sign*q.smokeBase-.05,sign*q.smokeBase+.05,h)
                         solid(level,limit-.07,limit,*sorted([sign*q.smokeBase,x]),h)
+                    if level=='T' and sign>0:limit=62
+                    def side_panel(u,v):
+                        if fore and level=='A':
+                            from frontage274 import side_wall
+                            side_wall(x,u,v,z,h,box,face,routes)
+                        else:solid(level,u,v,x-.064,x+.064,h)
                     side_start=53.46 if fore and level=='B' else start
                     from entrances54 import FORWARD,AFTER,LOBBY
                     gaps=[(door,.60 if level=='B' else .84)]
@@ -140,25 +160,29 @@ def halls(q,routes,area,solid,box,face):
                         if level=='T' and fore:
                             from entrance241 import wall
                             wall(q,box,routes,x,side_start,centre-half,z,h)
-                        else:solid(level,side_start,centre-half,x-.064,x+.064,h)
+                        else:side_panel(side_start,centre-half)
                         head=2.12 if level=='B' and fore else 2.17
                         box('shell','chalk',x,centre,z+head,.135,2*half,h-head)
                         for k in [-1,1]:
                             box('shell','deck',x,centre+k*(half-.017),z,.203,.085,2.17)
                         side_start=centre+half
-                    solid(level,side_start,limit,x-.064,x+.064,h)
+                    side_panel(side_start,limit)
                 # Return the side walls across both blocked boundaries. At the
                 # aft A landing the shell steps in before meeting the smoking room.
                 for u,hand in [(start,1),(end,-1)]:
                     if level=='T' and u==start:continue
                     if level=='B':continue
                     if level=='A' and (not fore or u==end):continue
+                    if level=='T' and u==end:
+                        box('shell','chalk',(3.3-width)/2,u-.044,z-.012,width+3.3,.096,h+.012)
+                        continue
                     span=q.smokeBase if not fore and level=='A' and hand<0 else width
                     n=round(span)
                     for j in range(-n,n):
                         box('shell','chalk',(j+.5)*span/n,u+hand*.044,z-.012,span/n,.096,h+.012)
                 if level=='T':
-                    box('shell','deck',0,(start+end)/2,z+h,width*2+.22,end-start,.123)
+                    from roof274 import perimeter
+                    perimeter(q,box,start,end,z+h,width+.11)
             # Panelled architraves on the three gated lifts, E through A.
             # Keep a clear strip between the lift fronts and forward partition.
             # Lift backs and clock partition on the forward face of the turn.
@@ -179,6 +203,7 @@ def halls(q,routes,area,solid,box,face):
                 routes['obstacles'].append([level,a+.21,b-.21,-w+.21,w-.21])
         # E side doors connect to the working passage and accommodation alley.
         if fore:
+            end=62.80
             from passage import openings
             for x in [-4.32,4.32]:
                 for u,v in openings(q,'e',x,start,end):solid('e',u,v,x-.046,x+.046,Z['d']-Z['e']-.035)
@@ -229,6 +254,11 @@ def finish(q,batches,deck):
         if not fore:
             from reception242 import after_well
             after_well(batches,deck,a,b,w)
+        if fore:
+            from roof274 import glazing
+            glazing(q,batches,deck)
+            stair_bounds=a,b,w
+            a,b,w=q.entranceRoof
         centre=(a+b)/2
         roof=Parts(batches,'Grand.Cupola.'+key,zone(a),(0,centre,deck(0,centre,top)))
         def pt(i,j):
@@ -264,10 +294,11 @@ def finish(q,batches,deck):
         roof.rod('buff',(0,0,2.36),(0,0,2.65),.064,True)
         roof.rod('chalk',(0,0,2.29),(0,0,2.38),.22,True,20)
         width=7.65 if fore else 7.95
-        start,end=(48,59.75) if fore else (129,136.2)
+        start,end=(48,65.8) if fore else (129,136.2)
         if fore:
             from entrance241 import ceiling
             ceiling(roof,w,a,b,start,end,centre)
+            a,b,w=stair_bounds
         else:
             for side in [-1,1]:
                 roof.box('chalk',side*(width+w)/2,0,2.11,width-w,b-a,.1,True)

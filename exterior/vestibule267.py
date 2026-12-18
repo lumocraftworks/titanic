@@ -9,9 +9,9 @@ from skin import zone
 CASING=3.30
 OUTER=-7.62
 INNER=-6.54
-ENTRY=58.75
-FRONT=57.64
-HINGE=58.33
+ENTRY=64.80
+FRONT=63.69
+HINGE=64.38
 WIDTH=.82
 
 def recess(start,z,head,solid,box,wall,routes):

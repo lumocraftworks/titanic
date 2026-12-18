@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import {clear,floor,nav,q,shortcuts,views,walk} from './walk.js'
+import {clear,floor,nav,q,shortcuts,views,walk,useDoorCollision} from './walk.js'
+import {doorSystem} from './doors.js'
 
 const [c,run,width]=q.passage.dining
 const flights=nav.stairs.filter(([name])=>name==='Dining')
@@ -12,9 +13,23 @@ for(const [,lo,hi,x,bottom,top,w] of flights){
 }
 // Check both sides of each shared threshold against the same datum.
 assert.equal(nav.portals.filter(([room])=>room!=='w').length,9)
+// Five once-fixed leaves now move. Test them closed, then swing them
+// against the reveals before measuring the remaining width.
+const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
+useDoorCollision(doors.blocks)
+const entries=doors.leaves.filter(d=>d.across==='E'||d.family==='GrandService')
+assert.equal(entries.length,5)
+for(const d of entries){
+ assert(!clear(d.x,-d.s,'E'))
+ doors.set(d,true)
+}
+doors.advance(1)
 for(const [room,x,a,b] of nav.portals){
- // A parked leaf occupies 128 mm of the reveal, plus body clearance.
- if(room!=='z')assert(!clear(x+Math.sign(x)*.31,-a-.26,'E'))
+ // Both dining arches and the starboard Grand passage have no leaf.
+ const open=room==='z'||(room==='e'&&x>0)
+ const outside=x+Math.sign(x)*.31
+ assert.equal(clear(outside,-a-.26,'E'),open,[room,x,a])
+ if(room==='e'&&x>0)assert(!clear(outside,-a-.24,'E'))
  for(const s of [a+.34,(a+b)/2,b-.34]){
    assert(Math.abs(floor(x,-s,room)-floor(x,-s,'E'))<.001)
    assert(clear(x+Math.sign(x)*.31,-s,'E'))
@@ -31,6 +46,7 @@ for(const [id,target] of [['E1','e'],['E2','N'],['E3','m'],['E6','k']]){
    if(id==='E3')assert(-pos.y>c+run/2)
  }
 }
+useDoorCollision()
 console.log('Verified flush thresholds, opposed dining flights, F bulkhead and twelve approach walks')
 
 // Shared-mesh draw batching assumes that the GLB contains one chair design.

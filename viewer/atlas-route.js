@@ -6,9 +6,12 @@ const located=Object.hasOwn(levels,here.deck)&&[here.x,here.s,here.yaw].every(Nu
 function containsPoint(room,x,s){
  const [a,b,l,r]=room.box
  if(s>a&&s<b&&x>l&&x<r)return true
- if(!room.returnBox)return false
- const [start,end,u,v]=room.returnBox
- return s>=start&&s<end&&x>u&&x<v
+ for(const box of [room.returnBox,room.aftBox]){
+   if(!box)continue
+   const [start,end,u,v]=box
+   if(s>=start&&s<end&&x>u&&x<v)return true
+ }
+ return false
 }
 function roomAt(deck,x,s){
  return spaces.find(o=>o.deck===deck&&o.kind!=='V'&&containsPoint(o,x,s))

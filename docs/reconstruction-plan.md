@@ -21,7 +21,7 @@ At study 230, 959 atlas reservations and 480 fitted entries had 136 location pas
 | Work | Delivered | Next decision and evidence needed |
 | --- | --- | --- |
 | [Movement](sprint229.md) | Checked machinery bases and screened collision boxes | Inspect offset approaches and obtain a height profile before relaxing another obstruction |
-| [Access](sprint230.md) | Three-speed route replays, door approaches and automatic transition checks | Trace D007 from a confirmed landing, compare adjacent D Deck reservations against the plan and inspect the 11 tight returns individually |
+| [Access](sprint230.md) | Three-speed route replays, door approaches and automatic transition checks | Trace D007 from a confirmed landing, compare adjacent D Deck reservations against the plan and trace the two wardrobe door approaches on B Deck |
 | [Cabins](sprint231.md) | Registered two bath layouts and fitted joinery | Fit C092, C094, C095, C134, C136 and C137 together and test bath access without moving a conflict into the next cabin |
 | [Staircases](sprint232.md) | Compared forward widths and inspected both sets of railings | Find a dimensioned section identifying the ends of the 16 ft line at A033 before changing the span |
 
@@ -38,9 +38,9 @@ Run `python3 plan/check69.py` and `python3 plan/review230.py` to check the regis
 
 No complete-room sign-off follows from these component checks. The [access queue](spaces/queue230.csv) remains open.
 
-## Next placement checks after study 273
+## Next placement checks after study 277
 
-1. Reconcile the forward Grand before moving walls. [Study 269](sprint269.md) compares the lift gates, shafts, flight and casing across decks. Start with the baths stair, D Deck piano and Boat Deck skylight. A single translation cannot match all four controls. Check the port windows on the house after registration.
-2. Test the D Deck dining end and pantry together. [Study 270](sprint270.md) checks the four held ports against the serving doors and spiral. Preserve the working pair at each of the [two saloon entrances](sprint273.md).
-3. Recheck the two B Deck windows at 99.30 m against an independent frame reference before refitting the bedrooms. [Study 271](sprint271.md) documents the door and furniture clearances and why one scale cannot resolve all six conflicts.
-4. Keep checking the nine [tight door returns](spaces/turns230.csv). Check the remaining 61 [access reviews](spaces/queue230.csv) against the actual compartment use. The [deck file savings](sprint272.md) leave the existing triangle limits in force.
+1. Check the Boat Deck turn past the gym and the bath stair beneath the new [forward Grand](sprint274.md). Measure clearances at the curved guard with a full body radius. Verify the room returns at the second uptake independently.
+2. Check chair backs and pillars against the D dining plan. Keep the four disputed ports at the dining and pantry boundary on hold until the [serving doors and spiral](sprint275.md) can move together.
+3. Revisit the four remaining B Deck conflicts at 49.10 and 118.50 m. [Study 276](sprint276.md) aligns the six middle bays. Follow the next cabin divisions and test the lobby branches and service stair before cutting any lining.
+4. Check the two remaining [wardrobe returns](spaces/turns230.csv) against adjoining cabin doors. [Study 277](sprint277.md) resolved the seven aft WC returns and relocated the baths stair. Check the remaining 61 [access reviews](spaces/queue230.csv) against the actual compartment use. The [deck file savings](sprint272.md) leave the existing triangle limits in force.

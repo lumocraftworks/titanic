@@ -51,8 +51,8 @@ useDoorCollision(doors.blocks)
 const gallery=doors.leaves.filter(d=>d.family==='A.Door')
 assert.equal(gallery.length,2)
 for(const d of gallery){
- const dx=d.x<0?0:1,ds=1-dx
- assert(Math.abs(d.s-(dx?62.5:59.75))<.01)
+ const dx=0,ds=1
+ assert(Math.abs(d.s-65.8)<.01)
  assert(!clear(d.x,-d.s,'A'))
  for(const side of [-1,1]){
    assert.equal(doors.target({x:d.x-.5*side*dx,y:d.z+1.5,z:d.s-.5*side*ds},{x:side*dx,z:side*ds},'A'),d)

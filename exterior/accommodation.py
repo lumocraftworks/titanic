@@ -1,7 +1,7 @@
 """Shelter Deck. Local readings of exhibit 14b. See docs/sprint28.md."""
 from collections import defaultdict
 
-def layout(p):
+def layout(p,casing):
     rooms=[]
     doors=[]
     # Study 257. Respect the adjacent Grand and retain fore-and-aft beds.
@@ -153,7 +153,15 @@ def layout(p):
     g=p['crossWidth']/2
     for k in (-1,1):
         port=k<0
-        row(k,59.75,u-g,3.05,7.03,[104,106,108,110,112,'steward station'] if port else [95,97,99,101,103,105],'o')
+        # Study 274. The first inner pair and the fan room share an end
+        # wall. Court exhibit 14b puts the two banks' doors in different
+        # groups. Preserve the established opening width and edge setback.
+        names=[104,106,108,110,112,'steward station'] if port else [95,97,99,101,103,105]
+        pitch=(u-g-casing)/len(names)
+        for i,n in enumerate(names):
+            a,b=casing+i*pitch,casing+(i+1)*pitch
+            aft_entry=n in (104,108,112,95,97,99)
+            side(k,a,b,3.05,7.03,n,('o',b-.62 if aft_entry else a+.62))
         side(k,80.15 if port else 82.12,u-g,0,3.05,'ladies lavatory' if not port else 'bath service',('a',1.65))
         for i,(a,b) in enumerate([(u+g,v-g),(v+g,w-g)]):
             n=114 if port else 107
@@ -185,7 +193,7 @@ def layout(p):
         else:
             side(k,aft+g,155.64,3.18,7.03,'assistant doctor',('o',154.3))
             side(k,155.64,157.85,5.08,7.03,'doctor',('o',157.23))
-    cell('Second uptake and fans',59.75,80.15,-3.05,3.05,'V')
+    cell('Second uptake and fans',casing,80.15,-3.05,3.05,'V')
     cell('Fourth casing and tanks',136.2,149.2,-3.18,3.18,'V')
     # Keep the shelf below the 46.40 light at each branch end.
     for k in [-1,1]:
@@ -214,7 +222,8 @@ def layout(p):
     return rooms,doors
 
 def build(q,nav,floor,wall,box):
-    rooms,doors=layout(q.passenger)
+    casing=q.publicA['forward'][0]
+    rooms,doors=layout(q.passenger,casing)
     nav['accommodation']=rooms
     nav['service44']=[r[0] for r in rooms[248:]]
     nav['roomDoors']=[]
@@ -262,7 +271,7 @@ def build(q,nav,floor,wall,box):
     nav['bathReserve115']=['C',95.76,97.36,3.05,5.26]
     # Close the rest of the uptake and stair envelopes along both alleys.
     for k in (-1,1):
-        for a,b in [(59.75,129),(136.2,157.85)]:
+        for a,b in [(casing,129),(136.2,157.85)]:
             edge('x',k*7.03,a,b)
             for s in q.passenger['crossings']+[q.passenger['afterCross']]:
                 if a<s<b:doors.append(['C',s,k*7.03,q.passenger['crossWidth'],'Cross passage','x'])

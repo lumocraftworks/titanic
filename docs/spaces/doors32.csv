@@ -65,11 +65,11 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 64,GymEntry,Gymnasium,8.460,66.900,4.001,X778,Boat040 Boat041,Complete,Clear centre line and fitted adjoining space
 65,GymService,Forward gym compartment,8.460,65.076,4.020,X903,Boat078 Boat041,Complete,Clear centre line and fitted adjoining space
 66,B.Gangway,B.Gangway,13.450,134.800,-1.962,,,Unresolved,"Hull closure, not a passenger walk"
-67,A.Door,Starboard gallery,6.800,62.500,1.181,X258,A007 A035,Partial,"Clear centre line, passage or furnishing unconfirmed"
+67,A.Door,Starboard Grand exit,7.600,65.800,1.122,X258,A007 A033,Partial,"Clear centre line, passage or furnishing unconfirmed"
 68,B.FrontDoor,Forward B Deck entrance,3.710,18.120,-0.570,X259,B002 B005,Partial,"Clear passage between foredeck and lift hall, door swing inferred"
 69,OfficersDoor,Chief officer,-6.950,27.550,4.812,X242,Boat010 Boat014,Complete,Clear centre line and fitted adjoining space
 70,OfficersDoor,Port exit,-6.950,42.691,4.441,X243,Boat010 Boat080,Partial,"Clear centre line, passage or furnishing unconfirmed"
-71,A.Door,Port Grand vestibule,-7.620,59.750,1.227,X245,A006 A033,Partial,"Clear centre line, passage or furnishing unconfirmed"
+71,A.Door,Port Grand vestibule,-7.620,65.800,1.122,X245,A006 A033,Partial,"Clear centre line, passage or furnishing unconfirmed"
 72,B.FrontDoor,Forward B Deck entrance,-3.710,18.120,-0.570,X246,B002 B005,Partial,"Clear passage between foredeck and lift hall, door swing inferred"
 73,BoardingDoor,BoardingDoor,-13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 74,BoardingDoor,BoardingDoor,-13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
@@ -274,18 +274,18 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 273,PressLeaf,C-93 wardrobe,13.031,150.291,-4.449,,,Complete,"Storage only, shelves behind paired panels"
 274,PressLeaf,Starboard surgery wardrobe,8.869,157.111,-4.358,,,Complete,"Storage only, shelves behind paired panels"
 275,PressLeaf,Starboard surgery wardrobe,8.869,157.499,-4.358,,,Complete,"Storage only, shelves behind paired panels"
-276,PressLeaf,C-104 wardrobe,-6.491,61.646,-4.130,,,Complete,"Storage only, shelves behind paired panels"
-277,PressLeaf,C-104 wardrobe,-6.491,62.033,-4.130,,,Complete,"Storage only, shelves behind paired panels"
-278,PressLeaf,C-106 wardrobe,-6.491,65.824,-4.199,,,Complete,"Storage only, shelves behind paired panels"
-279,PressLeaf,C-106 wardrobe,-6.491,66.211,-4.199,,,Complete,"Storage only, shelves behind paired panels"
-280,PressLeaf,C-108 wardrobe,-6.491,70.002,-4.245,,,Complete,"Storage only, shelves behind paired panels"
-281,PressLeaf,C-108 wardrobe,-6.491,70.389,-4.245,,,Complete,"Storage only, shelves behind paired panels"
-282,PressLeaf,C-110 wardrobe,-6.491,74.181,-4.290,,,Complete,"Storage only, shelves behind paired panels"
-283,PressLeaf,C-110 wardrobe,-6.491,74.568,-4.290,,,Complete,"Storage only, shelves behind paired panels"
-284,PressLeaf,C-112 wardrobe,-6.491,78.359,-4.335,,,Complete,"Storage only, shelves behind paired panels"
-285,PressLeaf,C-112 wardrobe,-6.491,78.746,-4.335,,,Complete,"Storage only, shelves behind paired panels"
-286,PressLeaf,Port steward station wardrobe,-3.589,82.924,-4.367,,,Complete,"Storage only, shelves behind paired panels"
-287,PressLeaf,Port steward station wardrobe,-3.589,82.537,-4.367,,,Complete,"Storage only, shelves behind paired panels"
+276,PressLeaf,C-104 wardrobe,-6.491,66.101,-4.202,,,Complete,"Storage only, shelves behind paired panels"
+277,PressLeaf,C-104 wardrobe,-6.491,66.489,-4.202,,,Complete,"Storage only, shelves behind paired panels"
+278,PressLeaf,C-106 wardrobe,-6.491,71.451,-4.260,,,Complete,"Storage only, shelves behind paired panels"
+279,PressLeaf,C-106 wardrobe,-6.491,71.839,-4.260,,,Complete,"Storage only, shelves behind paired panels"
+280,PressLeaf,C-108 wardrobe,-6.491,72.441,-4.271,,,Complete,"Storage only, shelves behind paired panels"
+281,PressLeaf,C-108 wardrobe,-6.491,72.829,-4.271,,,Complete,"Storage only, shelves behind paired panels"
+282,PressLeaf,C-110 wardrobe,-6.491,77.791,-4.329,,,Complete,"Storage only, shelves behind paired panels"
+283,PressLeaf,C-110 wardrobe,-6.491,78.179,-4.329,,,Complete,"Storage only, shelves behind paired panels"
+284,PressLeaf,C-112 wardrobe,-6.491,78.781,-4.339,,,Complete,"Storage only, shelves behind paired panels"
+285,PressLeaf,C-112 wardrobe,-6.491,79.169,-4.339,,,Complete,"Storage only, shelves behind paired panels"
+286,PressLeaf,Port steward station wardrobe,-6.491,84.131,-4.397,,,Complete,"Storage only, shelves behind paired panels"
+287,PressLeaf,Port steward station wardrobe,-6.491,84.519,-4.397,,,Complete,"Storage only, shelves behind paired panels"
 288,PressLeaf,C-114 wardrobe,-5.769,87.976,-4.433,,,Complete,"Storage only, shelves behind paired panels"
 289,PressLeaf,C-114 wardrobe,-5.381,87.976,-4.433,,,Complete,"Storage only, shelves behind paired panels"
 290,PressLeaf,C-116 wardrobe,-4.846,89.054,-4.439,,,Complete,"Storage only, shelves behind paired panels"
@@ -332,18 +332,18 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 331,PressLeaf,Port restaurant manager wardrobe,-3.719,153.981,-4.357,,,Complete,"Storage only, shelves behind paired panels"
 332,PressLeaf,Port chief steward wardrobe,-3.719,156.454,-4.341,,,Complete,"Storage only, shelves behind paired panels"
 333,PressLeaf,Port chief steward wardrobe,-3.719,156.066,-4.341,,,Complete,"Storage only, shelves behind paired panels"
-334,PressLeaf,C-95 wardrobe,3.589,63.240,-4.147,,,Complete,"Storage only, shelves behind paired panels"
-335,PressLeaf,C-95 wardrobe,3.589,63.627,-4.147,,,Complete,"Storage only, shelves behind paired panels"
-336,PressLeaf,C-97 wardrobe,3.589,67.418,-4.204,,,Complete,"Storage only, shelves behind paired panels"
-337,PressLeaf,C-97 wardrobe,3.589,67.805,-4.204,,,Complete,"Storage only, shelves behind paired panels"
-338,PressLeaf,C-99 wardrobe,3.589,71.596,-4.249,,,Complete,"Storage only, shelves behind paired panels"
-339,PressLeaf,C-99 wardrobe,3.589,71.984,-4.249,,,Complete,"Storage only, shelves behind paired panels"
-340,PressLeaf,C-101 wardrobe,3.589,75.775,-4.294,,,Complete,"Storage only, shelves behind paired panels"
-341,PressLeaf,C-101 wardrobe,3.589,76.162,-4.294,,,Complete,"Storage only, shelves behind paired panels"
-342,PressLeaf,C-103 wardrobe,3.589,79.953,-4.339,,,Complete,"Storage only, shelves behind paired panels"
-343,PressLeaf,C-103 wardrobe,3.589,80.340,-4.339,,,Complete,"Storage only, shelves behind paired panels"
-344,PressLeaf,C-105 wardrobe,3.589,84.131,-4.384,,,Complete,"Storage only, shelves behind paired panels"
-345,PressLeaf,C-105 wardrobe,3.589,84.519,-4.384,,,Complete,"Storage only, shelves behind paired panels"
+334,PressLeaf,C-95 wardrobe,6.491,66.489,-4.202,,,Complete,"Storage only, shelves behind paired panels"
+335,PressLeaf,C-95 wardrobe,6.491,66.101,-4.202,,,Complete,"Storage only, shelves behind paired panels"
+336,PressLeaf,C-97 wardrobe,6.491,69.659,-4.237,,,Complete,"Storage only, shelves behind paired panels"
+337,PressLeaf,C-97 wardrobe,6.491,69.271,-4.237,,,Complete,"Storage only, shelves behind paired panels"
+338,PressLeaf,C-99 wardrobe,6.491,72.829,-4.271,,,Complete,"Storage only, shelves behind paired panels"
+339,PressLeaf,C-99 wardrobe,6.491,72.441,-4.271,,,Complete,"Storage only, shelves behind paired panels"
+340,PressLeaf,C-101 wardrobe,6.491,78.179,-4.329,,,Complete,"Storage only, shelves behind paired panels"
+341,PressLeaf,C-101 wardrobe,6.491,77.791,-4.329,,,Complete,"Storage only, shelves behind paired panels"
+342,PressLeaf,C-103 wardrobe,6.491,81.349,-4.363,,,Complete,"Storage only, shelves behind paired panels"
+343,PressLeaf,C-103 wardrobe,6.491,80.961,-4.363,,,Complete,"Storage only, shelves behind paired panels"
+344,PressLeaf,C-105 wardrobe,6.491,84.519,-4.397,,,Complete,"Storage only, shelves behind paired panels"
+345,PressLeaf,C-105 wardrobe,6.491,84.131,-4.397,,,Complete,"Storage only, shelves behind paired panels"
 346,PressLeaf,C-107 wardrobe,5.381,87.976,-4.433,,,Complete,"Storage only, shelves behind paired panels"
 347,PressLeaf,C-107 wardrobe,5.769,87.976,-4.433,,,Complete,"Storage only, shelves behind paired panels"
 348,PressLeaf,C-109 wardrobe,5.234,89.054,-4.439,,,Complete,"Storage only, shelves behind paired panels"
@@ -537,7 +537,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 536,RoomLeaf,C-44,-9.970,57.730,-4.238,X493,C169 C171,Complete,Clear centre line and fitted adjoining space
 537,RoomLeaf,Sitting room 62,-10.650,64.660,-4.371,X495,C175 C176,Complete,Clear centre line and fitted adjoining space
 538,RoomLeaf,Sitting room 55,10.650,64.660,-4.371,X496,C213 C214,Complete,Clear centre line and fitted adjoining space
-539,RoomLeaf,C-62,-8.330,60.430,-4.276,X497,C022 C175,Complete,Clear centre line and fitted adjoining space
+539,RoomLeaf,C-62,-8.330,60.430,-4.276,X497,C017 C175,Complete,Clear centre line and fitted adjoining space
 540,RoomLeaf,C-64,-8.330,72.510,-4.441,X498,C022 C176,Complete,Clear centre line and fitted adjoining space
 541,RoomLeaf,C-66,-8.330,78.620,-4.507,X499,C022 C182,Complete,Clear centre line and fitted adjoining space
 542,RoomLeaf,C-68,-8.330,79.980,-4.522,X500,C022 C183,Complete,Clear centre line and fitted adjoining space
@@ -590,7 +590,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 589,RoomLeaf,Port WC 90,-8.850,129.930,-4.677,X547,C044 C203,Complete,Clear centre line and fitted adjoining space
 590,RoomLeaf,Port bath 90,-8.850,131.790,-4.673,X548,C044 C204,Complete,Clear centre line and fitted adjoining space
 591,RoomLeaf,C-92,-8.850,133.400,-4.669,X549,C044 C205,Complete,Clear centre line and fitted adjoining space
-592,RoomLeaf,C-55,8.330,60.430,-4.276,X550,C023 C213,Complete,Clear centre line and fitted adjoining space
+592,RoomLeaf,C-55,8.330,60.430,-4.276,X550,C213 C334,Complete,Clear centre line and fitted adjoining space
 593,RoomLeaf,C-57,8.330,72.510,-4.441,X551,C023 C214,Complete,Clear centre line and fitted adjoining space
 594,RoomLeaf,C-59,8.330,78.620,-4.507,X552,C023 C220,Complete,Clear centre line and fitted adjoining space
 595,RoomLeaf,C-61,8.330,79.980,-4.522,X553,C023 C221,Complete,Clear centre line and fitted adjoining space
@@ -629,12 +629,12 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 628,RoomLeaf,Starboard WC 83,8.850,129.930,-4.677,X586,C044 C250,Complete,Clear centre line and fitted adjoining space
 629,RoomLeaf,Starboard bath 83,8.850,131.790,-4.673,X587,C044 C251,Complete,Clear centre line and fitted adjoining space
 630,RoomLeaf,C-85,8.850,133.400,-4.669,X588,C044 C252,Complete,Clear centre line and fitted adjoining space
-631,RoomLeaf,C-104,-7.030,60.370,-4.267,X589,C022 C260,Complete,Clear centre line and fitted adjoining space
-632,RoomLeaf,C-106,-7.030,67.487,-4.379,X590,C022 C261,Complete,Clear centre line and fitted adjoining space
-633,RoomLeaf,C-108,-7.030,68.727,-4.393,X591,C022 C262,Complete,Clear centre line and fitted adjoining space
-634,RoomLeaf,C-110,-7.030,75.843,-4.469,X592,C022 C263,Complete,Clear centre line and fitted adjoining space
-635,RoomLeaf,C-112,-7.030,77.083,-4.483,X593,C022 C264,Complete,Clear centre line and fitted adjoining space
-636,RoomLeaf,Port steward station,-7.030,84.200,-4.560,X594,C022 C265,Complete,Clear centre line and fitted adjoining space
+631,RoomLeaf,C-104,-7.030,68.350,-4.389,X589,C022 C260,Complete,Clear centre line and fitted adjoining space
+632,RoomLeaf,C-106,-7.030,69.590,-4.402,X590,C022 C261,Complete,Clear centre line and fitted adjoining space
+633,RoomLeaf,C-108,-7.030,74.690,-4.457,X591,C022 C262,Complete,Clear centre line and fitted adjoining space
+634,RoomLeaf,C-110,-7.030,75.930,-4.470,X592,C022 C263,Complete,Clear centre line and fitted adjoining space
+635,RoomLeaf,C-112,-7.030,81.030,-4.525,X593,C022 C264,Complete,Clear centre line and fitted adjoining space
+636,RoomLeaf,Port steward station,-7.030,82.270,-4.539,X594,C022 C265,Complete,Clear centre line and fitted adjoining space
 637,RoomLeaf,C-114,-7.030,87.740,-4.598,X596,C022 C267,Complete,Clear centre line and fitted adjoining space
 638,RoomLeaf,C-116,-5.450,91.210,-4.619,X597,C031 C268,Complete,Clear centre line and fitted adjoining space
 639,RoomLeaf,C-122,-5.180,92.210,-4.622,X599,C031 C272,Complete,Clear centre line and fitted adjoining space
@@ -686,12 +686,12 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 685,RoomLeaf,Port service closet,-1.560,153.680,-4.519,X633,C050 C292,Complete,Clear centre line and fitted adjoining space
 686,RoomLeaf,Starboard linen locker,1.560,153.680,-4.519,X634,C050 C325,Complete,Clear centre line and fitted adjoining space
 687,RoomLeaf,Starboard private bath 107,3.050,86.710,-4.571,X635,C302 C304,Complete,Clear centre line and fitted adjoining space
-688,RoomLeaf,C-95,7.030,60.370,-4.267,X636,C023 C295,Complete,Clear centre line and fitted adjoining space
-689,RoomLeaf,C-97,7.030,67.487,-4.379,X637,C023 C296,Complete,Clear centre line and fitted adjoining space
-690,RoomLeaf,C-99,7.030,68.727,-4.393,X638,C023 C297,Complete,Clear centre line and fitted adjoining space
-691,RoomLeaf,C-101,7.030,75.843,-4.469,X639,C023 C298,Complete,Clear centre line and fitted adjoining space
-692,RoomLeaf,C-103,7.030,77.083,-4.483,X640,C023 C299,Complete,Clear centre line and fitted adjoining space
-693,RoomLeaf,C-105,7.030,84.200,-4.560,X641,C023 C300,Complete,Clear centre line and fitted adjoining space
+688,RoomLeaf,C-95,7.030,68.350,-4.389,X636,C023 C295,Complete,Clear centre line and fitted adjoining space
+689,RoomLeaf,C-97,7.030,71.520,-4.423,X637,C023 C296,Complete,Clear centre line and fitted adjoining space
+690,RoomLeaf,C-99,7.030,74.690,-4.457,X638,C023 C297,Complete,Clear centre line and fitted adjoining space
+691,RoomLeaf,C-101,7.030,75.930,-4.470,X639,C023 C298,Complete,Clear centre line and fitted adjoining space
+692,RoomLeaf,C-103,7.030,79.100,-4.505,X640,C023 C299,Complete,Clear centre line and fitted adjoining space
+693,RoomLeaf,C-105,7.030,82.270,-4.539,X641,C023 C300,Complete,Clear centre line and fitted adjoining space
 694,RoomLeaf,C-107,7.030,87.740,-4.598,X643,C023 C302,Complete,Clear centre line and fitted adjoining space
 695,RoomLeaf,C-109,5.450,91.210,-4.619,X644,C031 C303,Complete,Clear centre line and fitted adjoining space
 696,RoomLeaf,C-115,7.030,93.130,-4.634,X646,C023 C307,Complete,Clear centre line and fitted adjoining space
@@ -1144,18 +1144,18 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1143,MidLeaf,Wardrobe B-66,-8.140,93.770,-1.900,X1407,B024,Partial,"Fitted room with clear threshold, layout inferred"
 1144,MidLeaf,Bath 64 / 66,-6.450,90.845,-1.879,X1333,B024,Partial,"Fitted room with clear threshold, layout inferred"
 1145,MidLeaf,B-68,-4.620,93.613,-1.882,X1334,B022 B024,Partial,"Fitted room with clear threshold, layout inferred"
-1146,MidLeaf,B-70,-8.070,98.555,-1.918,X1335,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1146,MidLeaf,B-70,-8.070,98.358,-1.918,X1335,B024,Partial,"Fitted room with clear threshold, layout inferred"
 1147,MidLeaf,Wardrobe B-70,-8.140,96.750,-1.912,X1408,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1148,MidLeaf,B-72,-8.070,99.675,-1.923,X1336,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1149,MidLeaf,Wardrobe B-72,-8.140,101.480,-1.930,X1409,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1150,MidLeaf,Bath 70 / 72,-6.450,98.555,-1.909,X1337,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1151,MidLeaf,B-74,-4.620,101.323,-1.912,X1338,B022 B024,Partial,"Fitted room with clear threshold, layout inferred"
-1152,MidLeaf,B-76,-8.070,106.265,-1.948,X1339,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1153,MidLeaf,Wardrobe B-76,-8.140,104.460,-1.942,X1410,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1154,MidLeaf,B-78,-8.070,107.385,-1.953,X1340,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1148,MidLeaf,B-72,-8.070,99.478,-1.922,X1336,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1149,MidLeaf,Wardrobe B-72,-8.140,101.086,-1.929,X1409,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1150,MidLeaf,Bath 70 / 72,-6.450,98.358,-1.908,X1337,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1151,MidLeaf,B-74,-4.620,101.027,-1.911,X1338,B022 B024,Partial,"Fitted room with clear threshold, layout inferred"
+1152,MidLeaf,B-76,-8.070,105.673,-1.946,X1339,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1153,MidLeaf,Wardrobe B-76,-8.140,104.066,-1.940,X1410,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1154,MidLeaf,B-78,-8.070,106.793,-1.950,X1340,B024,Partial,"Fitted room with clear threshold, layout inferred"
 1155,MidLeaf,Wardrobe B-78,-8.140,109.190,-1.960,X1411,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1156,MidLeaf,Bath 76 / 78,-6.450,106.265,-1.939,X1341,B024,Partial,"Fitted room with clear threshold, layout inferred"
-1157,MidLeaf,B-80,-4.620,109.033,-1.942,X1342,B022 B024,Partial,"Fitted room with clear threshold, layout inferred"
+1156,MidLeaf,Bath 76 / 78,-6.450,105.673,-1.937,X1341,B024,Partial,"Fitted room with clear threshold, layout inferred"
+1157,MidLeaf,B-80,-4.620,108.737,-1.941,X1342,B022 B024,Partial,"Fitted room with clear threshold, layout inferred"
 1158,MidLeaf,B-82,-8.070,113.975,-1.966,X1343,B024,Partial,"Fitted room with clear threshold, layout inferred"
 1159,MidLeaf,Wardrobe B-82,-8.140,112.170,-1.970,X1412,B024,Partial,"Fitted room with clear threshold, layout inferred"
 1160,MidLeaf,B-84,-8.070,115.095,-1.963,X1344,B024,Partial,"Fitted room with clear threshold, layout inferred"
@@ -1199,18 +1199,18 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1198,MidLeaf,Wardrobe B-65,8.140,93.770,-1.900,X1431,B025,Partial,"Fitted room with clear threshold, layout inferred"
 1199,MidLeaf,Bath 63 / 65,6.450,90.845,-1.879,X1359,B025,Partial,"Fitted room with clear threshold, layout inferred"
 1200,MidLeaf,B-67,4.620,93.613,-1.882,X1360,B023 B025,Partial,"Fitted room with clear threshold, layout inferred"
-1201,MidLeaf,B-69,8.070,98.555,-1.918,X1361,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1201,MidLeaf,B-69,8.070,98.358,-1.918,X1361,B025,Partial,"Fitted room with clear threshold, layout inferred"
 1202,MidLeaf,Wardrobe B-69,8.140,96.750,-1.912,X1432,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1203,MidLeaf,B-71,8.070,99.675,-1.923,X1362,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1204,MidLeaf,Wardrobe B-71,8.140,101.480,-1.930,X1433,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1205,MidLeaf,Bath 69 / 71,6.450,98.555,-1.909,X1363,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1206,MidLeaf,B-73,4.620,101.323,-1.912,X1364,B023 B025,Partial,"Fitted room with clear threshold, layout inferred"
-1207,MidLeaf,B-75,8.070,106.265,-1.948,X1365,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1208,MidLeaf,Wardrobe B-75,8.140,104.460,-1.942,X1434,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1209,MidLeaf,B-77,8.070,107.385,-1.953,X1366,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1203,MidLeaf,B-71,8.070,99.478,-1.922,X1362,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1204,MidLeaf,Wardrobe B-71,8.140,101.086,-1.929,X1433,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1205,MidLeaf,Bath 69 / 71,6.450,98.358,-1.908,X1363,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1206,MidLeaf,B-73,4.620,101.027,-1.911,X1364,B023 B025,Partial,"Fitted room with clear threshold, layout inferred"
+1207,MidLeaf,B-75,8.070,105.673,-1.946,X1365,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1208,MidLeaf,Wardrobe B-75,8.140,104.066,-1.940,X1434,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1209,MidLeaf,B-77,8.070,106.793,-1.950,X1366,B025,Partial,"Fitted room with clear threshold, layout inferred"
 1210,MidLeaf,Wardrobe B-77,8.140,109.190,-1.960,X1435,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1211,MidLeaf,Bath 75 / 77,6.450,106.265,-1.939,X1367,B025,Partial,"Fitted room with clear threshold, layout inferred"
-1212,MidLeaf,B-79,4.620,109.033,-1.942,X1368,B023 B025,Partial,"Fitted room with clear threshold, layout inferred"
+1211,MidLeaf,Bath 75 / 77,6.450,105.673,-1.937,X1367,B025,Partial,"Fitted room with clear threshold, layout inferred"
+1212,MidLeaf,B-79,4.620,108.737,-1.941,X1368,B023 B025,Partial,"Fitted room with clear threshold, layout inferred"
 1213,MidLeaf,B-81,8.070,113.975,-1.966,X1369,B025,Partial,"Fitted room with clear threshold, layout inferred"
 1214,MidLeaf,Wardrobe B-81,8.140,112.170,-1.970,X1436,B025,Partial,"Fitted room with clear threshold, layout inferred"
 1215,MidLeaf,B-83,8.070,115.095,-1.963,X1370,B025,Partial,"Fitted room with clear threshold, layout inferred"
@@ -1260,15 +1260,15 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1259,LowerLeaf,E Deck · Forward engine access,-4.485,123.800,-10.601,X1532,E012 E061,Partial,"Walked in both directions, partition and fittings inferred"
 1260,LowerLeaf,E Deck · After linen room,-4.860,170.000,-10.041,X1533,E070 E071,Partial,"Walked in both directions, partition and fittings inferred"
 1261,LowerLeaf,E Deck · Port stern accommodation,-6.700,201.560,-9.656,X1534,E079 E080,Partial,"Walked in both directions, partition and fittings inferred"
-1262,GrandSide,Forward Grand · promenade,-8.600,54.350,1.320,X784,A033 A004,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1262,GrandSide,Forward Grand · promenade,-8.600,60.920,1.200,X784,A033 A004,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1263,GrandSide,After Grand · promenade,-9.050,132.000,0.813,X786,A058 A018,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1264,GrandLobby,Forward Grand · boarding lobby,-8.060,56.279,-1.462,X1177,B011 B014,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1265,GrandLobby,Forward Grand · boarding lobby,-8.060,57.061,-1.462,X1177,B011 B014,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1266,GrandSide,Forward Grand · promenade,8.600,54.350,1.320,X785,A033 A005,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
+1266,GrandSide,Forward Grand · promenade,8.600,60.920,1.200,X785,A033 A005,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1267,GrandSide,After Grand · promenade,9.050,132.000,0.813,X787,A058 A019,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1268,GrandLobby,Forward Grand · boarding lobby,8.060,56.279,-1.462,X1178,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
 1269,GrandLobby,Forward Grand · boarding lobby,8.060,57.061,-1.462,X1178,B011 B015,Partial,"Exhibit 14b, fitted entrance, hardware inferred"
-1270,GrandService,Forward Grand · working passage,-4.485,57.100,-10.139,X858,E055 E011,Partial,"Comparative E plan, swing and fit inferred"
+1270,GrandService,Forward Grand · working passage,-4.485,61.900,-10.228,X858,E055 E011,Partial,"Comparative E plan, swing and fit inferred"
 1271,Gallery55,Private promenade,-11.801,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
 1272,Gallery55,Private promenade,-11.139,64.600,-1.634,X794,B014 B017,Partial,Study 55 · hinged opening · fit estimated
 1273,Gallery55,Private promenade,11.139,64.600,-1.634,X795,B015 B018,Partial,Study 55 · hinged opening · fit estimated

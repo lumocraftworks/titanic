@@ -1,8 +1,8 @@
 id,point,deck,finding,level,starboard_m,station_m,offset_m
-X052,1,D,Paired stair lanes,d,0.79,56.17,0.79
-X052,2,D,Paired stair lanes,2,0.79,53.03,0.79
-X061,1,A,Paired stair lanes,A,0.79,56.17,0.79
-X061,2,A,Paired stair lanes,5,0.79,53.03,0.79
+X052,1,D,Paired stair lanes,d,0.79,60.900000000000006,0.79
+X052,2,D,Paired stair lanes,2,0.79,57.760000000000005,0.79
+X061,1,A,Paired stair lanes,A,0.79,60.900000000000006,0.79
+X061,2,A,Paired stair lanes,5,0.79,57.760000000000005,0.79
 X1000,1,F,No paired offset established,,,,
 X1001,1,F,No paired offset established,,,,
 X1002,1,F,No paired offset established,,,,
@@ -20,7 +20,6 @@ X1013,1,B,No paired offset established,,,,
 X1014,1,C,No paired offset established,,,,
 X1015,1,E,No paired offset established,,,,
 X1018,1,Boat,Offset crossing in both directions,T,-1.35,22.1,1.35
-X1019,1,Boat,No paired offset established,,,,
 X1024,1,Boat,No paired offset established,,,,
 X1029,1,Boat,Offset crossing in both directions,T,-8.9,156.3,1.915
 X1030,1,Boat,Offset crossing in both directions,T,8.9,156.3,1.915
@@ -84,14 +83,13 @@ X1153,1,C,No paired offset established,,,,
 X1154,1,C,No paired offset established,,,,
 X1155,1,Boat,Offset crossing in both directions,T,-8.9,48,1.547
 X1156,1,Boat,Offset crossing in both directions,T,8.9,48,1.547
-X1157,1,Boat,Offset crossing in both directions,T,-8.9,59.75,1.547
-X1158,1,Boat,Offset crossing in both directions,T,8.9,59.75,1.547
+X1157,1,Boat,No paired offset established,,,,
+X1158,1,Boat,No paired offset established,,,,
 X1159,1,E,No paired offset established,,,,
 X1161,1,F,No paired offset established,,,,
 X1162,1,F,No paired offset established,,,,
 X1164,1,Boat,Offset crossing in both directions,T,-8.9,136.2,1.915
 X1165,1,Boat,Offset crossing in both directions,T,8.9,136.2,1.915
-X1166,1,Boat,Offset crossing in both directions,T,8.9,62,1.92
 X1168,1,C,Offset crossing in both directions,C,-7.25,181.72,1.176
 X1169,1,C,Offset crossing in both directions,C,7.25,181.72,1.176
 X1173,1,C,Offset crossing in both directions,C,-11.95,182.88,0.875
@@ -275,7 +273,6 @@ X219,1,G,No paired offset established,,,,
 X219,2,Orlop,No paired offset established,,,,
 X220,1,Orlop,No paired offset established,,,,
 X220,2,Hold,No paired offset established,,,,
-X221,1,E,No paired offset established,,,,
 X221,2,F,No paired offset established,,,,
 X222,1,F,No paired offset established,,,,
 X222,2,G,No paired offset established,,,,

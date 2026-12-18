@@ -71,13 +71,17 @@ def rooms(q,routes,solid,box,face):
     # Forward reach, port recess and two sides of the No. 2 casing.
     from vestibule267 import CASING,OUTER,recess
     recess(start,z,low,solid,box,wall,routes)
-    wall(start,OUTER+.45,8.6,[(g,1.53,'Forward Grand gallery')])
+    from frontage274 import wall as arch_wall,END
+    arch_wall(start,OUTER+.45,-CASING,z,low,.104,END,False,box,face,routes)
+    wall(start,-CASING,7.15,[(g,1.53,'Forward Grand gallery')])
+    wall(start,8.05,8.6)
+    box('shell','chalk',7.60,start,z+2.06,.90,.104,low-2.06)
+    for jamb in [7.16,8.04]:box('shell','deck',jamb,start,z,.066,.113,2.09)
+    box('shell','deck',7.60,start,z+2.04,.962,.064,.097)
     # Port opens to the casing. The registered gallery belongs to starboard.
     solid('A',start+.052,step,-CASING,3.15,low)
     solid('A',step,bend,-CASING,3.15,low)
-    wall(6.748,start,62.07,side=True)
-    wall(6.748,62.93,step,side=True)
-    box('shell','chalk',6.748,62.5,z+2.05,.104,.86,low-2.05)
+    wall(6.748,start,step,side=True)
     wall(step,5.05,6.8)
     wall(4.998,step,fore,side=True)
     wall(-4.998,step,alcove,side=True)

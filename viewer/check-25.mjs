@@ -45,10 +45,11 @@ for(const [station,x,stops] of [[161.5,0,['F','E','D','C','B','Boat']],
 assert(q.grand.forward[0]-q.liftFront>=6*.3048)
 assert(1.84>=(5+4/12)*.3048)
 for(const level of 'edCBA')for(const x of [-1.84,0,1.84]){
- assert(clear(x,-48.56,level))
- assert(!clear(x,-49.4,level))
+ assert(clear(x,.58-q.liftFront,level))
+ assert(!clear(x,-q.liftFront-.26,level))
 }
-for(const [x,s] of [[3.48,60.02],[3.48,59.16],[-3.53,67.1],[3.53,70.55],[-3.36,101.9],[3.36,76.7]])assert(!clear(x,-s,'d'))
+const [pianoX,pianoS]=q.passenger.grandPiano
+for(const [x,s] of [[pianoX,pianoS],[pianoX,pianoS-.86],[-3.53,67.1],[3.53,70.55],[-3.36,101.9],[3.36,76.7]])assert(!clear(x,-s,'d'))
 for(const key of ['D1','D2','D3','D4']){
  const [,x,y,,,level]=views[shortcuts.indexOf(key)]
  assert(clear(x,y,level))

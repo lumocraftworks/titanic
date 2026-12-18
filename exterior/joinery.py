@@ -213,10 +213,11 @@ def joinery(batches,deck,register,q):
         # The Grand halls use a centred .128 m wall, unlike the solid
         # houses whose half breadth already lies on the outside face.
         # Recessed cabin sashes and the arched public room lights.
-        for x,stations in [(9.53,[28.75,29.65,31.5,33.33,35.16,36.1,37,38.83,40.65,42.48,43.4,44.31,46.14,47.97]),
-                           (8.664,[51.6,53.43,56.18,58.23])]:
+        for x,stations in [(9.53,[28.75,29.65,31.5,33.33,35.16,36.1,37,38.83,40.65,42.48,43.4,44.31,46.14,47.97])]:
             for s in stations:frame(part('Cabin',x,s,'A',1.005),.64,.993,False,2)
-        for x,start,end,stations in [(6.8,57,70,[60.7,64.36,66.2,68.94]),
+        from frontage274 import fit as frontage
+        frontage(q,batches,deck,side)
+        for x,start,end,stations in [(6.8,65.8,70,[66.65,68.94]),
                   (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),
                   (9.114,129,134.1,[130.5,133.5])]:
             if x==6.8 and side<0:continue
@@ -233,7 +234,11 @@ def joinery(batches,deck,register,q):
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
         for s in q.courtLights:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
-        if side>0:door(part('A.Door',6.8,62.5,'A'),.78,2.035,True)
+        if side>0:
+            from doors29 import leaves
+            s=q.publicA['forward'][0]
+            door(Parts(batches,'A.Door',zone(s),(7.60,s,deck(7.60,s,'A')),(1,0)),.78,2.035,True)
+            leaves[-1].update(turn=-1,label='Starboard Grand exit')
         else:
             from vestibule267 import fit
             fit(batches,deck,q.publicA['forward'][0])

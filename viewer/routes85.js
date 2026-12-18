@@ -4,7 +4,10 @@ export function routes85(roundTrip){
    roundTrip([[from,s-span,k],[x,s-span,k],[x,s+span,k],[from,s+span,k]])
  }
  cross('R',-5.66,-1.8,88.1,.35)
- cross('T',-8.9,-8.24,62)
+ cross('T',-8.9,-8.24,65.8)
+ // X1019 lies inside the stepped Grand return. Approach through the
+ // port entrance, round the gallery and cross behind the handrail.
+ roundTrip([[-8.15,58.23,'T'],[-4.2,58.23,'T'],[-4.2,64.92,'T'],[2.42,64.92,'T']])
  roundTrip([[5.9,57.1,'C'],[5.9,56.185,'C'],[7,56.185,'C'],[7,57.1,'C']])
  for(const h of [-1,1]){
    for(const s of [90.9,102.65])cross('T',h*11.1,h*11.49,s)

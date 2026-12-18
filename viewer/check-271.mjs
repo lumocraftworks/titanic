@@ -20,8 +20,10 @@ const report=[]
 for(const {side,hand,pixels,fore,aft} of readings){
  const walls=nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&a>95&&b<111&&
    Math.max(hand*l,hand*r)>=13.30&&Math.min(hand*l,hand*r)<=13.20).sort((a,b)=>a[1]-b[1])
- const current=walls.map(([,a,b])=>(a+b)/2)
- assert.deepEqual(current.map(metres),[95.26,99.115,102.97,106.825,110.68])
+ const actual=walls.map(([,a,b])=>(a+b)/2)
+ assert.deepEqual(actual.map(metres),[95.26,98.918,102.5756,106.2332,110.68])
+ // Replay the original trials with 271's partitions and fixture anchors.
+ const current=[95.26,99.115,102.97,106.825,110.68]
  assert(walls.every(([,a,b])=>close(b-a,.1)))
  const marks=schedule[side].bays.filter(([s])=>s>95&&s<111)
  assert.equal(marks.length,9)
@@ -38,7 +40,7 @@ for(const {side,hand,pixels,fore,aft} of readings){
  }
  const present=glazing(current)
  assert.deepEqual(present.filter(o=>!o.clear).map(o=>o.s),held)
- for(const {s,margin,clear} of present){
+ for(const {s,margin,clear} of glazing(actual)){
    const row=links.find(([k,v])=>k===side&&+v===s)
    assert.equal(+row[4],mm(margin))
    assert.equal(row[5]==='through',clear)
@@ -96,15 +98,20 @@ for(const {side,hand,pixels,fore,aft} of readings){
      const leaf=nav.leaves.find(o=>o.family==='MidLeaf'&&o.label===name)
      const doorAt=bounds=>kind==='inner'?(bounds[edge]+bounds[mid]-d*.56)/2:
        kind==='press'?bounds[edge]+d*1.49:bounds[mid]-d*.56
-     assert(close(leaf.s,doorAt(current)),name)
-     assert(close(d===1?a:b,current[edge]))
-     assert(close(d===1?b:a,kind==='press'?doorAt(current):current[mid]-d*.56))
-     const fit=nav.midFit.filter(r=>r[0]===name)
+     assert(close(leaf.s,doorAt(actual)),name)
+     assert(close(d===1?a:b,actual[edge]))
+     assert(close(d===1?b:a,kind==='press'?doorAt(actual):actual[mid]-d*.56))
+     const fit=nav.midFit.filter(r=>r[0]===name).map(row=>{
+       const copy=row.slice()
+       const k=Math.abs(row[3]-actual[edge])<Math.abs(row[3]-actual[mid])?edge:mid
+       copy[3]+=current[k]-actual[k]
+       return copy
+     })
      assert(fit.length>0)
      if(kind==='outer'){
        assert(fit.every(([,t,x,,w])=>Math.abs(x)-w/2>8.85))
-       const path=nav.midWalks.find(line=>line.at(-1)[0]===hand*10.18&&close(line[1][1],current[mid])&&
-         close(line.at(-1)[1],current[mid]-d*1.74))
+       const path=nav.midWalks.find(line=>line.at(-1)[0]===hand*10.18&&close(line[1][1],actual[mid])&&
+         close(line.at(-1)[1],actual[mid]-d*1.74))
        assert(path,name)
      }
      units.push({name,kind,edge,mid,d,leaf,doorAt,fit})
@@ -169,7 +176,9 @@ for(const {side,hand,pixels,fore,aft} of readings){
    if(overlap.length||swing.length)console.log(side,label,'clashes after relocation',overlap,[...new Set(swing)])
    return row
  }
- const baseline=trial('model',current)
+ const revised=trial('276',actual)
+ assert.deepEqual([revised.lit,revised.counts,revised.slack,revised.overlap,revised.swing],[9,'2/2/2/3',7,0,0])
+ const baseline=trial('271',current)
  assert.equal(baseline.fixed+baseline.overlap+baseline.swing,0)
  trial('local',local)
  // Test the first divider separately. Other partitions and their unresolved

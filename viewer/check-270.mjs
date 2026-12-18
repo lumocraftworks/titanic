@@ -29,23 +29,28 @@ const planGate=station(4334)
 const gateDelta=planGate-q.liftFront
 const courtScale=(9770-4204)/(156.30-18.12)
 const court=u=>18.12+(9770-u)/courtScale
-const hall=nav.obstacles.find(([k,a,b,l,r])=>k==='A'&&l<0&&r>0&&near(a,59.698))
-const grandEnd=(hall[1]+hall[2])/2
+const grandEnd=q.publicA.forward[0]
 const well=nav.wells.find(([k])=>k==='d')
-const piano=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&near((l+r)/2,q.passenger.grandPiano[0])&&b-a>2)
-assert(near(station(4165)-planGate,well[2]-q.liftFront,.05))
+const [x,s]=q.passenger.grandPiano
+const piano=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&near((l+r)/2,x)&&a<s&&b>s&&b-a>2)
 assert(Math.abs(planGate-court(8379))<1)
 assert(Math.abs(station(4034)-court(7879))<1)
 assert(near(station(4034)-planGate,court(7879)-court(8379),.02))
 assert(near(station(4342),53.198,.10))
 assert(near(station(3834)-station(4232),54*ft,.04))
-assert(near(grandEnd,wing)&&station(4034)-station(4232)>8)
-assert(gateDelta>4&&court(7879)-grandEnd>5&&frames-aft<1.5)
-// The full-width part of the well alone would enter the piano reservation.
-const squareEnd=well[5].at(-1)[1]+gateDelta
-assert(squareEnd>piano[1]+.7&&squareEnd<piano[2]&&well[4]-piano[3]>.31)
-assert(well[2]+gateDelta>hall[2]&&well[1]+gateDelta<hall[1])
-console.log('D frame fit', {pitch,centre,rms,frames,planGate,squareEnd})
+// Preserve the original fit as a historical comparison. Its projected
+// square section hit the old piano and the former 59.75 m A return.
+const oldGate=49.14,oldToe=56.17,oldCorner=oldToe-.44+planGate-oldGate
+assert(near(station(4165)-planGate,oldToe-oldGate,.05))
+assert(oldCorner>59.495+.7&&oldCorner<61.6405&&3.05-2.73>.31)
+assert(oldToe+planGate-oldGate>59.802&&51.08+planGate-oldGate<59.698)
+assert(near(wing,59.75)&&station(4034)-station(4232)>8&&frames-aft<1.5)
+assert(near(grandEnd,court(7879),1)&&Math.abs(gateDelta)<.25)
+assert(Math.abs(well[2]-station(4165))<.31&&grandEnd>well[2]+4)
+const stool=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&near((l+r)/2,x)&&near((a+b)/2,s-.86))
+assert(stool[1]>well[2]+1.14+.21&&piano[4]<5-.21)
+assert(piano[1]>stool[2]&&piano[2]<q.passenger.uptake[0]-.0785)
+console.log('D frame fit', {pitch,centre,rms,frames,planGate,oldCorner,gateDelta})
 
 // Independent of the frame fit, hold the inquiry length between the two
 // drawn partitions and tie to Read's two side doors as in study 258.

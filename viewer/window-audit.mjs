@@ -100,7 +100,7 @@ for(const [side,k] of [['port',-1],['starboard',1]]){
  for(const [s,w] of bays){
   const [a,,b]=q.privateB
   const mid=79.84+w/2<s&&s<136.20-w/2
-  const held=mid&&[99.3,103,106.6,118.5].includes(s)
+  const held=mid&&s===118.5
   const through=mid?!held:26.08+w/2<s&&s<53.46-w/2&&s!==49.1
   if(held)assert.equal(match('shell.InnerLight.glass',s).length,1)
   const pane=match(a<s&&s<b?'shell.Utley.glass':through?'shell.B.Window.pane':'shell.B.Window.glass',s)
@@ -121,7 +121,7 @@ wall.geometry.boundsTree=new MeshBVH(wall.geometry)
 wall.raycast=acceleratedRaycast
 for(const r of rows){
  const {x,s,z,w,h,group}=r
- if(!/^shell\.(Cabin|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow)\.glass$|^shell\.(Officers|SuiteLight|Gymnasium|GymAft)\.pane$/.test(group))continue
+ if(!/^shell\.(Cabin|GrandBay|Saloon|Reading|Lounge|B\.Window|RestaurantWindow|Verandah|SaloonLights|Second\.DiningLight|Second\.PictureWindow)\.glass$|^shell\.(Officers|SuiteLight|Gymnasium|GymAft)\.pane$/.test(group))continue
  const dir=Math.sign(x)*(/RestaurantWindow|SaloonLights|Second\./.test(group)?1:-1)
  let visible=0
  for(const u of [-.24,.24])for(const v of [-.2,.2]){
@@ -145,8 +145,8 @@ for(const r of rows.filter(r=>r.group==='shell.Sash.pane')){
 }
 const sides=rows.filter(r=>r.group==='shell.B.Window.pane')
 assert.equal(sides.filter(r=>r.s<53.46).length,28)
-assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,47)
-assert.equal(sides.length,75)
+assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,53)
+assert.equal(sides.length,81)
 for(const r of sides){
  r.probes=0
  for(const u of [-.24,.24])for(const v of [-.2,.2]){
@@ -270,12 +270,13 @@ assert.equal(tally['profile mark'],3)
 assert.equal(tally['counter recess'],8)
 assert.equal(tally['B bay'],140)
 assert.equal(tally['single aligned'],75)
-assert.equal(tally['A inner'],22)
+assert.equal(tally['A inner'],20)
 assert.equal(tally['A bevel or flat'],18)
 assert.equal(tally['B inner'],21)
 // Source families for the former unclassified remainder. These identify
 // the comparative study, not the provenance of every individual pane.
 const families=[
+ [/GrandBay|GrandEnd|Grand[.]Skylight/,'sprint274','forward staircase'],
  [/^shell[.]Sash[.]pane$/,'sprint219','enclosed promenade'],
  [/Grand[.]Cupola/,'sprint14','dome envelope'],
  [/Hatch1|EngineLight|PoopLight|FanLight/,'foredeck','deck light'],
@@ -304,32 +305,60 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
    Math.hypot(d.s-r.s,d.x-r.x)<.25&&Math.abs(d.z+d.h*.75-r.z)<.42)
  assert.equal(faces.length,d.family==='Gallery55'?2:1,d.family+' '+d.label)
 }
-for(const [name,count] of [['InnerLight.glass',10],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
+for(const [name,count] of [['InnerLight.glass',4],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
 assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
-assert.equal(tally.component,338+84)
+assert.equal(tally.component,333+84)
 // Retain the coordinates of superseded observations in the public ledger.
-// Sort the relocated vestibule light at its original register station only.
-const vestibule=rows.filter(r=>r.group==='shell.A.Door.pane'&&r.x<0)
-assert.equal(vestibule.length,1)
-assert(Math.abs(vestibule[0].s-59.785)<.005)
-vestibule[0].sourceStation=62.50
-for(const [s,z] of [[60.70,2.759],[64.36,2.692],[66.20,2.667],[68.94,2.638]]){
- // Match the original float precision so the opposed sashes retain order.
- const paired=rows.find(r=>r.group==='shell.Saloon.glass'&&r.x>0&&Math.abs(s-r.s)<.001)
- assert(paired,s)
- rows.push({group:'former.Saloon',x:-6.821,s,z,w:.8,h:1.56,status:'retired',sourceStation:paired.s})
+// Window numbers are cited by the port surveys. Keep relocated assemblies in
+// their original slots, record removals, and append newly observed lights.
+const slots=new Map()
+function relocate(id,group,s,x){
+ const pairs=rows.filter(r=>r.group===group&&near(s,r.s)&&near(x,r.x,.008))
+ assert.equal(pairs.length,1,group+' '+s+' '+x)
+ slots.set(id,pairs[0])
 }
+function retire(id,group,s,x,z,w=.8,h=1.56){
+ slots.set(id,{group:'former.'+group,s,x,z,w,h,status:'retired'})
+}
+for(const [id,s] of [[568,57.28],[586,59.1],[616,62.75],[633,64.60]]){
+ relocate(id,'shell.GrandBay.glass',s,-8.685)
+ relocate(id+1,'shell.GrandBay.glass',s,8.685)
+}
+relocate(588,'bridge.Grand.Cupola.forward.glass',60.095,0)
+relocate(680,'shell.A.Door.pane',65.835,-7.62)
+relocate(681,'shell.A.Door.pane',65.765,7.60)
+for(const [id,s,z] of [[658,60.70,2.759],[702,64.36,2.692],[731,66.20,2.667],[761,68.94,2.638]]){
+ retire(id,'Saloon',s,-6.821,z)
+ if(s<65.8){
+  retire(id+1,'Sash',s,6.669,z)
+  retire(id+2,'Saloon',s,6.821,z)
+ }
+}
+relocate(732,'amidships.Salon.Sash.glass',66.65,6.669)
+relocate(733,'shell.Saloon.glass',66.65,6.821)
+for(const [l,r,s,z] of [[1132,1135,99.3,-.557],[1171,1174,103,-.572],[1208,1209,106.6,-.586]]){
+ retire(l,'InnerLight',s,-13.299,z,.5,.895)
+ retire(r,'InnerLight',s,13.299,z,.5,.895)
+}
+relocate(2047,'shell.GrandEnd.glass',65.873,-5.61)
+relocate(2048,'shell.GrandEnd.glass',65.873,-4.10)
+relocate(2049,'shell.Grand.Skylight.glass',60.095,0)
+const moved=new Set(slots.values())
+const ordered=rows.filter(r=>r.status!=='other glass'&&!moved.has(r)).sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)
+for(const [id,r] of [...slots].sort(([a],[b])=>a-b))ordered.splice(id-1,0,r)
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
-for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)){
+for(const r of ordered){
  const {group,x,s,z,w,h,status,mark,probes}=r
  const side=x==null?group.split('.')[0]:Math.abs(x)<.001?'centre':x<0?'port':'starboard'
  const height=z-sheer(s)
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=status==='retired'?[null,'sprint268','open promenade · superseded frame']:
+ const ref=group==='former.InnerLight'?[null,'sprint276','superseded lining']:
+   status==='retired'&&(x>0||s<65.8)?[null,'sprint274','superseded gallery frame']:
+   status==='retired'?[null,'sprint268','open promenade · superseded frame']:
    group==='shell.B.Window.pane'&&(near(s,124)||near(s,135.9))?[null,'sprint198','B stepped reveal trial']:
    group==='shell.B.Window.pane'&&s>79.84?[null,'sprint194','B cabin through light']:
    79.84<s&&s<136.2&&['shell.B.Window.glass','shell.InnerLight.glass'].includes(group)?

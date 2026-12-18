@@ -10,7 +10,7 @@ def deck_joints(q,batches,deck):
     pitch,gap,length=q.boardStock
     for side in [-1,1]:
         # Split at both expansion strips, sheer changes and house setbacks.
-        cuts=sorted(set(q.walkwayCuts+[48,59.75,70,75.4,81.2,86.4,105.9,110,120,129,
+        cuts=sorted(set(q.walkwayCuts+[48,65.8,70,75.4,81.2,86.4,105.9,110,120,129,
                       134.1,*q.court[:2]]+[s for s,_ in q.sheer if 27.5<s<165.4]+
                       [s+d for s in q.expansion for d in (-.09,.09)]))
         for a,b in zip(cuts,cuts[1:]):
@@ -22,11 +22,11 @@ def deck_joints(q,batches,deck):
                 d.add('port',[(side*x,-s,deck(x,s,'A')+.004)
                             for x,s in [(l,u),(r,u),(r,v),(l,v)]],[(0,1,2,3)],True)
             # Do not draw joints through the midships stair or across a lobby.
-            wall=(9.53 if a<48 else 8.67 if a<59.75 else 6.8 if a<70 else
+            wall=(9.53 if a<48 else 8.67 if a<65.8 else 6.8 if a<70 else
                   8.65 if side<0 and 75.4<=a<81.2 else 5.05 if a<81.2 else
                   9.82 if a<105.9 else 6.76 if a<110 else 5.1 if a<120 else
                   7.2 if a<129 else 9.56 if a<q.court[0] else 9.78 if a<q.court[1] else 9.35)
-            if side<0 and 59.75<=a<70:wall=CASING
+            if side<0 and 65.8<=a<70:wall=CASING
             for i in range(int((12.91-wall)/pitch)+1):
                 x=12.91-i*pitch
                 strip(x-gap/2,x+gap/2,a,b)

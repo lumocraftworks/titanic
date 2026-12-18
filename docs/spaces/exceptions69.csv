@@ -1,8 +1,8 @@
 link,point,deck,station_m,starboard_m,type,name,spaces,basis,opening,next_check
-X052,1,D,56.17,0,flight,Grand forward,D013,model,,Review offset landings around central fittings
-X052,2,D,53.03,0,flight,Grand forward,D013,model,,Review offset landings around central fittings
-X061,1,A,56.17,0,flight,Grand forward,A033,model,,Review offset landings around central fittings
-X061,2,A,53.03,0,flight,Grand forward,A033,model,,Review offset landings around central fittings
+X052,1,D,60.900000000000006,0,flight,Grand forward,D015 D013,model,,Review offset landings around central fittings
+X052,2,D,57.760000000000005,0,flight,Grand forward,D015 D013,model,,Review offset landings around central fittings
+X061,1,A,60.900000000000006,0,flight,Grand forward,A033,model,,Review offset landings around central fittings
+X061,2,A,57.760000000000005,0,flight,Grand forward,A033,model,,Review offset landings around central fittings
 X121,1,B,-13.75,0,hatch,No. 1,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X121,2,C,-13.75,0,hatch,No. 1,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X121,3,D,-13.75,0,hatch,No. 1,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
@@ -52,30 +52,30 @@ X128,1,Orlop,2.69,0,hatch,No. 2 lower reach,Orlop003 Hold003,inferred,,Trace hat
 X128,2,Hold,2.69,0,hatch,No. 2 lower reach,Orlop003 Hold003,inferred,,Trace hatch trunk and protected edges
 X129,1,Orlop,9.3,0,hatch,No. 3 lower reach,Orlop005 Hold004,inferred,,Trace hatch trunk and protected edges
 X129,2,Hold,9.3,0,hatch,No. 3 lower reach,Orlop005 Hold004,inferred,,Trace hatch trunk and protected edges
-X130,1,E,49.14,-1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
-X130,2,D,49.14,-1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
-X131,1,D,49.14,-1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
-X131,2,C,49.14,-1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
-X132,1,C,49.14,-1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
-X132,2,B,49.14,-1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
-X133,1,B,49.14,-1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
-X133,2,A,49.14,-1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
-X134,1,E,49.14,0,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
-X134,2,D,49.14,0,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
-X135,1,D,49.14,0,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
-X135,2,C,49.14,0,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
-X136,1,C,49.14,0,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
-X136,2,B,49.14,0,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
-X137,1,B,49.14,0,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
-X137,2,A,49.14,0,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
-X138,1,E,49.14,1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
-X138,2,D,49.14,1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
-X139,1,D,49.14,1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
-X139,2,C,49.14,1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
-X140,1,C,49.14,1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
-X140,2,B,49.14,1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
-X141,1,B,49.14,1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
-X141,2,A,49.14,1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
+X130,1,E,53.4,-1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
+X130,2,D,53.4,-1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
+X131,1,D,53.4,-1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
+X131,2,C,53.4,-1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
+X132,1,C,53.4,-1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
+X132,2,B,53.4,-1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
+X133,1,B,53.4,-1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
+X133,2,A,53.4,-1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
+X134,1,E,53.4,0,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
+X134,2,D,53.4,0,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
+X135,1,D,53.4,0,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
+X135,2,C,53.4,0,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
+X136,1,C,53.4,0,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
+X136,2,B,53.4,0,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
+X137,1,B,53.4,0,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
+X137,2,A,53.4,0,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
+X138,1,E,53.4,1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
+X138,2,D,53.4,1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
+X139,1,D,53.4,1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
+X139,2,C,53.4,1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
+X140,1,C,53.4,1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
+X140,2,B,53.4,1.84,lift,First class,C017 B011,inferred,,Check lift stop and fixed gate
+X141,1,B,53.4,1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
+X141,2,A,53.4,1.84,lift,First class,B011 A033,inferred,,Check lift stop and fixed gate
 X142,1,F,161.5,0,lift,Second class · no A stop,F063 E067,inferred,,Check lift stop and fixed gate
 X142,2,E,161.5,0,lift,Second class · no A stop,F063 E067,inferred,,Check lift stop and fixed gate
 X143,1,E,161.5,0,lift,Second class · no A stop,E067 D047,inferred,,Check lift stop and fixed gate
@@ -155,7 +155,6 @@ X219,1,G,43.6356,-4,proposed,Stokehold access E,G020 Orlop011,inferred,,Confirm 
 X219,2,Orlop,43.6356,-4,proposed,Stokehold access E,G020 Orlop011,inferred,,Confirm opening on plan
 X220,1,Orlop,43.6356,-4,proposed,Stokehold access E,Orlop011 Hold008,inferred,,Confirm opening on plan
 X220,2,Hold,43.6356,-4,proposed,Stokehold access E,Orlop011 Hold008,inferred,,Confirm opening on plan
-X221,1,E,61.0092,-4,proposed,Stokehold access F,E056 F030 F031,inferred,,Confirm opening on plan
 X221,2,F,61.0092,-4,proposed,Stokehold access F,E056 F030 F031,inferred,,Confirm opening on plan
 X222,1,F,61.0092,-4,proposed,Stokehold access F,F030 F031 G027,inferred,,Confirm opening on plan
 X222,2,G,61.0092,-4,proposed,Stokehold access F,F030 F031 G027,inferred,,Confirm opening on plan
@@ -403,7 +402,6 @@ X1013,1,B,134.8,13.6,shell,Service · starboard,B031,model · closed,,Closed hul
 X1014,1,C,57.1,13.24,shell,Gangway · starboard,C021,inferred,,Check hull opening against profile
 X1015,1,E,14.32,11.576998180756286,shell,Gangway · starboard,E010,inferred,,Check hull opening against profile
 X1018,1,Boat,22.1,0,open edge,Navigation shelter,Boat001 Boat006,inferred,,Confirm shared edge on plan
-X1019,1,Boat,59.75,0,open edge,First-class crosswalk,Boat037 Boat034,inferred,,Confirm shared edge on plan
 X1024,1,Boat,108.575,5.55,door,Starboard service room,Boat057 Boat058,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1029,1,Boat,156.3,-10.815,open edge,Port walk · Smoking room crown and fourth uptake,Boat071 Boat074,inferred,,Confirm shared edge on plan
 X1030,1,Boat,156.3,10.815,open edge,Starboard walk · Smoking room crown and fourth uptake,Boat073 Boat076,inferred,,Confirm shared edge on plan
@@ -444,7 +442,7 @@ X1114,1,E,155.6704,-4.4846,open edge,Working passage 149.39 ↔ Turbine access a
 X1115,1,E,155.6704,6.18,open edge,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,E021 E067,inferred · circulation study,,Confirm shared edge on plan
 X1116,1,E,125.0908,1.5777,review,Reciprocating engine access ↔ Reciprocating engine access,E062 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1117,1,E,48,0.8476999999999997,open edge,"Forward service, linen and casing ↔ Forward Grand Staircase and lifts",E053 E054,inferred · circulation study,,Confirm shared edge on plan
-X1118,1,E,59.75,0.8476999999999997,open edge,Forward Grand Staircase and lifts ↔ Baths and second uptake,E055 E056,inferred · circulation study,,Confirm shared edge on plan
+X1118,1,E,62.8,0.8477,review,Forward Grand · closed aft wall,E055 E056,model · no through opening established,,Confirm opening on plan
 X1119,1,E,88,0.8476999999999997,open edge,Baths and second uptake ↔ Dining stair landing,E056 E057,inferred · circulation study,,Confirm shared edge on plan
 X1120,1,E,101,0.8476999999999997,open edge,Dining stair landing ↔ Third uptake and service,E057 E058,inferred · circulation study,,Confirm shared edge on plan
 X1121,1,E,114.9,0.8476999999999997,open edge,Third uptake and service ↔ Stewards’ stair foot,E058 E059,inferred · circulation study,,Confirm shared edge on plan
@@ -467,14 +465,13 @@ X1153,1,C,160.505,-5.955,open edge,Class division lobby · port ↔ Library forw
 X1154,1,C,160.505,5.955,open edge,Class division lobby · starboard ↔ Library forward stair and lift,C055 C057,inferred · circulation study,,Confirm shared edge on plan
 X1155,1,Boat,48,-10.447,open edge,Officers’ walk and forward boats · port ↔ Forward first-class promenade · port,Boat010 Boat035,inferred · circulation study,,Confirm shared edge on plan
 X1156,1,Boat,48,10.447,open edge,Officers’ walk and forward boats · starboard ↔ Forward first-class promenade · starboard,Boat011 Boat036,inferred · circulation study,,Confirm shared edge on plan
-X1157,1,Boat,59.75,-10.447,open edge,Forward first-class promenade · port ↔ First-class crosswalk,Boat035 Boat037,inferred · circulation study,,Confirm shared edge on plan
-X1158,1,Boat,59.75,10.447,open edge,Forward first-class promenade · starboard ↔ First-class crosswalk,Boat036 Boat037,inferred · circulation study,,Confirm shared edge on plan
+X1157,1,Boat,59.75,-10.447,review,Former crosswalk · continuous side deck,Boat035 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
+X1158,1,Boat,59.75,10.447,review,Former crosswalk · continuous side deck,Boat036 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
 X1159,1,E,119.93,-4.4846,review,Working passage 15.7 ↔ Reciprocating engine access,E011 E060,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1161,1,F,9.105,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F007 F015,inferred · circulation study,,Confirm shared edge on plan
 X1162,1,F,9.105,3.65,open edge,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,F008 F015,inferred · circulation study,,Confirm shared edge on plan
 X1164,1,Boat,136.2,-10.815,open edge,Port walk · After stair skylight ↔ Port walk · Smoking room crown and fourth uptake,Boat068 Boat071,inferred · circulation study,,Confirm shared edge on plan
 X1165,1,Boat,136.2,10.815,open edge,Starboard walk · After stair skylight ↔ Starboard walk · Smoking room crown and fourth uptake,Boat070 Boat073,inferred · circulation study,,Confirm shared edge on plan
-X1166,1,Boat,62,10.82,open edge,First-class crosswalk ↔ Gymnasium walk,Boat037 Boat041,inferred · circulation study,,Confirm shared edge on plan
 X1168,1,C,180.54399999999998,-7.25,open edge,Stores hatch recess · port ↔ After stair approach,C062 C064,inferred · circulation study,,Confirm shared edge on plan
 X1169,1,C,180.54399999999998,7.25,open edge,Stores hatch recess · starboard ↔ After stair approach,C063 C064,inferred · circulation study,,Confirm shared edge on plan
 X1173,1,C,182.88,-11.075,open edge,Second-class covered promenade · port ↔ Aft well side walk · port,C052 C066,inferred · circulation study,,Confirm shared edge on plan

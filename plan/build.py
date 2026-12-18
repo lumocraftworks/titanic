@@ -77,10 +77,15 @@ for o,i in zip((o for o in spaces if o['deck']=='C'),retained):
 grand261=next(o for o in spaces if o['id']=='C017')
 _,end,left,right=grand261['box']
 grand261['box'][2]=-6.45
-grand261['returnBox']=[50.45,end,left,-6.45]
+grand261['returnBox']=[50.45,59.75,left,-6.45]
+# Study 274. From the side offices aft to the casing, both sides
+# step in to the inner faces of the C-55/62 sitting rooms.
+grand261['aftBox']=[59.75,end,-8.33,-6.45]
 for row in grand261['strip']:
     if row[0]<50.45:row[1]=-6.45
-grand261['strip'].extend([[s,x,right,round(floor('C',s),4)] for s,x in [(50.4499,-6.45),(50.45,left)]])
+    elif row[0]>=59.75:row[1]=-8.33
+grand261['strip'].extend([[s,x,right,round(floor('C',s),4)] for s,x in
+    [(50.4499,-6.45),(50.45,left),(59.7499,left),(59.75,-8.33)]])
 grand261['strip'].sort()
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     add('C',a,b,l,r,k,label)
@@ -95,6 +100,9 @@ for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
             spaces[-1]['strip'].append([round(t,4),u,v,round(floor('C',t),4)])
 add('C',52.62,59.75,6.45,9.38,'R','Starboard Grand return')
 spaces[-1]['id']='C334'
+end274=q['publicA']['forward'][0]
+spaces[-1]['returnBox']=[59.75,end274,6.45,8.33]
+spaces[-1]['strip'].extend([[s,6.45,8.33,round(floor('C',s),4)] for s in (59.7501,end274)])
 add('C',-6.46,q['lamp'][0],-14,q['lamp'][2],'S','Crew galley return')
 spaces[-1]['id']='C335'
 wall,back,sideDoor,gateX=q['thirdPublic']
@@ -132,7 +140,7 @@ def locate(d,s,x):
     def inside(box):
         a,b,l,r=box
         return a-.001<=s<=b+.001 and l-.001<=x<=r+.001
-    return [o for o in spaces if o['deck']==d and (inside(o['box']) or ('returnBox' in o and inside(o['returnBox'])))]
+    return [o for o in spaces if o['deck']==d and any(k in o and inside(o[k]) for k in ('box','returnBox','aftBox'))]
 def gate(o,s,x,face,grade,kind='door',width=None,name=''):
     d=o['deck']
     dx,ds={'p':(-1,0),'s':(1,0),'f':(0,-1),'a':(0,1),'v':(0,0)}[face]
@@ -452,6 +460,44 @@ for ident,a,b in [('C001',-36.5,-26.8),('C002',-26.8,-18.55),('C075',214.48,230.
 for k,x,s,name,src,dst in nav['endDoors']:
     links.append(dict(kind='door',name=name,width=.9,grade='model · machinery access inferred',
                       points=[['C',s,x,k]],spaces=[f'C{src:03}',f'C{dst:03}']))
+# Study 277. Allocate before extending the E hall so the automatic
+# adjacency proposals keep their established identifiers.
+for ident,start,end in [('E054',48,56.79),('E055',56.79,62.8),('E056',62.8,88)]:
+    o=byid[ident]
+    add('E',start,end,*o['box'][2:],o['kind'],o['name'])
+    fit=spaces.pop()
+    o.update(box=fit['box'],strip=fit['strip'])
+for i in (49,50,51,111,118):
+    link=links[i-1]
+    link['spaces']=list(dict.fromkeys(o['id'] for d,s,x,*_ in link['points'] for o in locate(d,s,x)))
+# The first flight runs to a shared landing spanning the two E reservations.
+assert links[48]['name']=='Grand forward' and links[48]['spaces']==['E055']
+links[48]['spaces'].append('E054')
+links[1117].update(kind='review',name='Forward Grand · closed aft wall',
+                   points=[['E',62.8,.8477]],grade='model · no through opening established')
+for i in (858,859):
+    links[i-1]['points'][0][1]=next(s for key,s,*_ in q['passage']['doors'] if key=='e')
+# Study 274. Preserve the original allocation order while replacing
+# the full-width exterior crosswalk with the enclosed aft return.
+for i,a,b,l,r in [(34,48,62,-7.714,7.714),(35,48,65.8,-13.18,-7.714),
+                  (36,48,62,7.714,13.18),(37,62,65.8,-7.714,3.3),
+                  (38,65.8,80.4,-13.18,-3.3),(39,65.8,80.4,-3.3,3.3)]:
+    o=byid[f'Boat{i:03}']
+    if i==37:o.update(kind='R',name='Forward Grand · after return')
+    add('Boat',a,b,l,r,o['kind'],o['name'])
+    fit=spaces.pop()
+    o.update(box=fit['box'],strip=fit['strip'],grade='14b · stepped house fit inferred')
+for i,src,dst,t,x,name in [
+    (1019,37,34,62,-4.2,'Forward Grand · after return'),
+    (1131,35,38,65.8,-8.24,'Port promenade beside the Grand'),
+    (1166,36,41,62,8.9,'Starboard promenade to gymnasium')]:
+    assert links[i-1]['kind']=='open edge' and 'Boat037' in links[i-1]['spaces']
+    links[i-1].update(points=[['Boat',t,x,'T']],spaces=[f'Boat{src:03}',f'Boat{dst:03}'],
+                      name=name,grade='model · circulation fit inferred')
+for i in [1157,1158]:
+    assert 'Boat037' in links[i-1]['spaces']
+    links[i-1].update(kind='review',name='Former crosswalk · continuous side deck',
+                      grade='14b · no opening to the enclosed return here')
 # Refit after allocating legacy IDs. No passage to the third-class promenade.
 def fitted_d_space(number,name,kind,a,b,l,r):
     add('D',a,b,l,r,kind,name)
@@ -631,6 +677,8 @@ for mouth,door_id in [(1089,866),(1097,867),(1163,871)]:
 for old,current in [(1175,858),(1176,859)]:
     candidate=links[old-1]
     assert set(candidate['spaces'])==set(links[current-1]['spaces'])
+    # Study 277. Keep the original review marker when the hall changes length.
+    candidate['points'][0][1]=57.825
     candidate.update(kind='review',name=f'Forward Grand · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
 # Study 174. Move the provisional marker off the mail stair cheek.

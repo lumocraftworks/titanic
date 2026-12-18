@@ -65,17 +65,17 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     d='A'
     drum,exitA,cafe,_=court
     one(d,19,22.1,-13.32,13.32,'O|Forward lookout promenade')
-    for a,b,r in [(22.1,48,9.53),(48,59.75,8.6),(59.75,70,6.8),(70,75.4,5.05),(88.1,105.9,9.8),(105.9,110,5.35),(110,120,5),(120,129,7.2),(129,134.1,9.05),(134.1,136.2,9.05),(136.2,drum,9.47),(drum,exitA,9.75)]:
-        if a==59.75:
-            one(d,a,b,-13.32,-3.30,'O|First-class promenade 59.75 · port')
-            one(d,a,b,r,13.32,'O|First-class promenade 59.75 · starboard')
+    for a,b,r in [(22.1,48,9.53),(48,65.8,8.6),(65.8,70,6.8),(70,75.4,5.05),(88.1,105.9,9.8),(105.9,110,5.35),(110,120,5),(120,129,7.2),(129,134.1,9.05),(134.1,136.2,9.05),(136.2,drum,9.47),(drum,exitA,9.75)]:
+        if a==65.8:
+            one(d,a,b,-13.32,-3.30,'O|First-class promenade 65.8 · port')
+            one(d,a,b,r,13.32,'O|First-class promenade 65.8 · starboard')
         else:
             pair(d,a,b,r,13.32,'O|First-class promenade '+str(a))
     cabins(d,22.1,48,'First-class staterooms',4.3,9.53)
     one(d,22.1,34,-3.65,3.65,'S|Cabin pantry and baths')
     one(d,34,45,-3.65,3.65,'V|First uptake and fan trunk')
     one(d,45,48,-3.65,3.65,'S|Pantry and linen')
-    one(d,48,59.75,-8.6,8.6,'R|Forward Grand Staircase and lifts|!p54.35|!s54.35')
+    one(d,48,65.8,-8.6,8.6,'R|Forward Grand Staircase and lifts|!p60.92|!s60.92')
     start,step,alcove,bend,fore=p['forward']
     aft=p['loungeEnd']
     hall,smoke=p['afterHall']
@@ -148,12 +148,12 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     full(d,0,15.24,'O|Forward well and third-class promenade')
     # Replaced broad cabin reservations are retired. build.py maps retained IDs.
     front,rear=passenger['hallC']
-    one(d,48,59.75,-front,6.45,'R|Forward Grand and lifts')
+    one(d,48,p['forward'][0],-front,6.45,'R|Forward Grand and lifts')
     one(d,52.62,54.2,front,13.24,'S|Purser’s office')
     one(d,54.2,59.75,front,13.24,'S|Enquiry and telegram office')
     c,w=passenger['alley']
     edge=c-w/2
-    pair(d,59.75,129,edge,c+w/2,'R|First-class cabin alley')
+    pair(d,p['forward'][0],129,edge,c+w/2,'R|First-class cabin alley')
     t=passenger['crossWidth']/2
     for station in passenger['crossings']:
         one(d,station-t,station+t,-edge,edge,'R|First-class cross passage')

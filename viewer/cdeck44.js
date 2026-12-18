@@ -5,8 +5,11 @@ export function cDeckPaths(nav,q){
   const add=(...points)=>paths.push(points.map(([x,s])=>[hand*x,s,'C']))
   const lane=q.passenger.alley[0],aft=q.passenger.afterCross
   const [fore,,mid]=q.passenger.crossings
-  add([0,57.1],[lane,57.1],[lane,135.41],[0,135.41])
-  add([5.8,57.1],[5.8,18.99],[0,18.99])
+  const [a,run,,landing]=q.grand.forward
+  const cross=a+landing+run+1.14
+  add([0,cross],[5.8,cross],[lane,cross],[lane,135.41],[0,135.41])
+  add([5.8,cross],[5.8,57.1],[5.8,18.99],[0,18.99])
+  add([lane,cross],[lane,57.1],[5.8,57.1])
   add([5.8,18.99],[11.015,18.99])
   // Include explicit turns at the aft doors so decimetre sampling
   // cannot skip their junction on the long after passage.

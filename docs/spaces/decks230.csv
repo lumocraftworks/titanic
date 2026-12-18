@@ -1,12 +1,12 @@
 deck,register,records,pass_Located,pass_Enclosed,pass_Accessible,pass_Furnished,pass_Detailed,pass_Verified,open_access,separate_route,unmatched_deck_points
 Roof,Atlas,7,0,0,0,0,0,0,0,0,0
-Boat,Atlas,94,0,0,0,0,0,0,1,0,25
+Boat,Atlas,94,0,0,0,0,0,0,1,0,23
 A,Atlas,76,6,0,0,0,0,0,9,0,17
 B,Atlas,63,0,0,0,0,0,0,2,0,28
 B,Room,164,0,58,0,0,0,0,0,0,
 C,Atlas,346,136,137,0,0,0,0,0,0,42
 D,Atlas,83,0,0,0,0,0,0,14,0,43
-E,Atlas,88,0,0,0,0,0,0,0,0,89
+E,Atlas,88,0,0,0,0,0,0,0,0,88
 E,Room,114,0,112,0,0,0,0,0,0,
 F,Atlas,79,0,0,0,0,0,0,1,0,97
 F,Room,138,0,138,0,0,0,0,0,0,

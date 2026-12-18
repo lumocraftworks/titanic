@@ -55,7 +55,7 @@ for(const side of [-1,1])for(const s of [56.67,58.23,59.74,59.76,61.86]){
 
 for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B:7.35}]]){
  for(const [level,width] of Object.entries(widths)){
-   for(const s of [a,b])for(const sign of [-1,1])for(const h of [.12,1.13,1.7,2.41]){
+   for(const sign of [-1,1])for(const s of [a,level==='T'?(sign<0?65.8:62):level==='A'&&a===48?q.publicA.forward[0]:b])for(const h of [.12,1.13,1.7,2.41]){
      const x=sign*((s===136.2&&level==='A'?q.smokeBase:width)-.42)
      const dir=s===a?-1:1
      const ray=new Raycaster(new Vector3(x,floor(x,-s,level)+h,s-dir*.22),new Vector3(0,0,dir),0,.19)
@@ -66,7 +66,7 @@ for(const [a,b,widths] of [[48,59.75,{A:8.6,B:8.06,T:7.65}],[129,136.2,{A:9.05,B
    }
    if(a===129&&level==='B')continue
    for(const sign of [-1,1])for(const h of [1.12,1.68]){
-     const s=a===48?(level==="A"?54.35:level==="B"?56.67:58.23):132,x=sign*width
+     const s=a===48?(level==="A"?60.92:level==="B"?56.67:58.23):132,x=sign*width
      const ray=new Raycaster(new Vector3(x-.25,floor(x,-s,level)+h,s),new Vector3(1,0,0),0,.5)
      assert(!ray.intersectObject(wall).length,'Door '+[x,s,h])
    }
@@ -95,15 +95,21 @@ for(const side of [-1,1]){
 console.log(fittings,'sash pulls and paired wall trims on A, B, C and D passed')
 // A narrow return can occlude all the glass even when its arch is visible.
 let panes=0
-for(const [kind,x,stations] of [['Cabin',8.6,[51.6,53.43,56.18,58.23]],['Saloon',9.05,[130.5,133.5]]]){
+for(const [kind,x,stations] of [['GrandBay',8.6,[57.28,59.10,62.75,64.60]],['Saloon',9.05,[130.5,133.5]]]){
  const glass=meshes.get('shell.'+kind+'.glass')
  for(const sign of [-1,1])for(const s of stations){
    const ray=new Raycaster(new Vector3(sign*(x+.35),floor(x,-s,'A')+1.42,s),new Vector3(-sign,0,0),0,.5)
    const pane=ray.intersectObject(glass)[0],face=ray.intersectObject(wall)[0]
-   assert(pane&&face&&pane.distance<face.distance-.015,kind+' obscured at '+s)
+   assert(pane&&(kind==='GrandBay'?!face:face&&pane.distance<face.distance-.015),kind+' obscured at '+s)
    if(kind==='Saloon')assert(Math.abs(s-132)>.84+.4+.1)
    panes++
  }
+}
+for(const x of [-5.61,-4.10]){
+ const s=q.publicA.forward[0]
+ const ray=new Raycaster(new Vector3(x,floor(x,-s,'A')+1.42,s+.35),new Vector3(0,0,-1),0,.5)
+ assert(ray.intersectObject(meshes.get('shell.GrandEnd.glass')).length&&!ray.intersectObject(wall).length)
+ panes++
 }
 console.log(panes,'Grand Staircase panes clear the exterior walls')
 // Cross the forward streaming seam in compact mode. The pull on each

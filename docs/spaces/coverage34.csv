@@ -39,10 +39,10 @@ Boat030,Boat,Marconi silent room,sampled,T,-1.42,47.23
 Boat031,Boat,Wireless operating room,sampled,T,0,46.195
 Boat032,Boat,Officers’ exit,sampled,T,6.52,41.799
 Boat033,Boat,Wireless operators,sampled,T,1.225,47.23
-Boat034,Boat,Forward Grand Staircase head,sampled,T,-3.13,52.055
-Boat035,Boat,Forward first-class promenade · port,sampled,T,-7.908,58.23
-Boat036,Boat,Forward first-class promenade · starboard,sampled,T,7.935,58.23
-Boat037,Boat,First-class crosswalk,sampled,T,-8.9,59.933
+Boat034,Boat,Forward Grand Staircase head,sampled,T,-3.076,56.68
+Boat035,Boat,Forward first-class promenade · port,sampled,T,-7.962,58.23
+Boat036,Boat,Forward first-class promenade · starboard,sampled,T,7.882,58.23
+Boat037,Boat,Forward Grand · after return,sampled,T,-4.2,62.249
 Boat038,Boat,Port first-class deck,sampled,T,-4.55,74.03
 Boat039,Boat,No. 2 funnel casing and fans,void,,,
 Boat040,Boat,Gymnasium,sampled,T,8.3,66.9
@@ -86,10 +86,10 @@ Boat077,Boat,Aft ladder platform,sampled,T,-9.35,169
 A001,A,Forward lookout promenade,sampled,A,-11.425,21.922
 A002,A,First-class promenade 22.1 · port,sampled,A,-10.18,24.079
 A003,A,First-class promenade 22.1 · starboard,sampled,A,10.18,24.079
-A004,A,First-class promenade 48 · port,sampled,A,-8.75,54.35
-A005,A,First-class promenade 48 · starboard,sampled,A,8.75,54.35
-A006,A,First-class promenade 59.75 · port,sampled,A,-11.9,59.971
-A007,A,First-class promenade 59.75 · starboard,sampled,A,11.9,59.971
+A004,A,First-class promenade 48 · port,sampled,A,-8.777,60.92
+A005,A,First-class promenade 48 · starboard,sampled,A,8.777,60.92
+A006,A,First-class promenade 65.8 · port,sampled,A,-11.9,66.018
+A007,A,First-class promenade 65.8 · starboard,sampled,A,11.9,66.018
 A008,A,First-class promenade 70 · port,sampled,A,-11.9,70.23
 A009,A,First-class promenade 70 · starboard,sampled,A,11.9,70.23
 A010,A,First-class promenade 88.1 · port,sampled,A,-11.9,88.264
@@ -115,40 +115,40 @@ A029,A,First-class staterooms · starboard,unconfirmed,,,
 A030,A,Cabin pantry and baths,unconfirmed,,,
 A031,A,First uptake and fan trunk,void,,,
 A032,A,Pantry and linen,unconfirmed,,,
-A033,A,Forward Grand Staircase and lifts,sampled,A,-3.155,52.055
+A033,A,Forward Grand Staircase and lifts,sampled,A,-3.101,56.68
 A034,A,Second uptake and fan trunks,void,,,
-A035,A,Starboard forward gallery,sampled,A,6.624,62.5
+A035,A,Starboard forward gallery,sampled,A,4.12,66.006
 A036,A,Service recess,unconfirmed,,,
 A037,A,Second uptake,void,,,
-A038,A,Starboard gallery by uptake,sampled,A,4.12,70.184
+A038,A,Starboard gallery by uptake,sampled,A,4.12,70.215
 A039,A,Port reading room walk,sampled,A,-11.9,75.629
 A040,A,Starboard open walk,sampled,A,11.9,75.629
 A041,A,Reading room raised recess,sampled,A,-6.0,80.171
 A042,A,Second uptake return,void,,,
 A043,A,Reading and writing room,sampled,A,2.933,82.35
-A044,A,Starboard lounge passage,sampled,A,4.12,75.581
-A045,A,First-class lounge,sampled,A,4.12,88.318
-A046,A,Lounge after bay · port,sampled,A,-4.07,99.871
+A044,A,Starboard lounge passage,sampled,A,4.12,75.611
+A045,A,First-class lounge,sampled,A,4.12,88.346
+A046,A,Lounge after bay · port,sampled,A,-4.07,99.898
 A047,A,Lounge after bay · starboard,sampled,A,4.12,99.897
 A048,A,Lounge bookcase and casing,void,,,
-A049,A,Port lounge vestibule,sampled,A,-4.07,106.135
+A049,A,Port lounge vestibule,sampled,A,-4.07,106.054
 A050,A,Casing,void,,,
 A051,A,Lounge bar lobby,sampled,A,4.12,106.052
 A052,A,Port through gallery,sampled,A,-4.788,115.634
 A053,A,Stewards’ stairs and service lobby,sampled,A,1.383,115.834
 A054,A,Darkroom and service,unconfirmed,,,
-A055,A,Port after gallery,sampled,A,-4.07,120.174
+A055,A,Port after gallery,sampled,A,-4.07,120.201
 A056,A,Engine casing,void,,,
 A057,A,Tank room and gallery,unconfirmed,,,
 A058,A,After Grand Staircase,sampled,A,-2.634,130.825
 A059,A,Smoking room bay · port,void,,,
 A060,A,Smoking room bay · starboard,void,,,
 A061,A,After entrance return,sampled,A,-3.44,134.331
-A062,A,Smoking room forward bay · port,sampled,A,-4.24,136.399
+A062,A,Smoking room forward bay · port,sampled,A,-4.24,136.426
 A063,A,Smoking room forward bay · starboard,sampled,A,4.24,136.366
 A064,A,Fourth funnel base and services,void,,,
-A065,A,First-class smoking room and hearth,sampled,A,-4.24,145.898
-A066,A,Smoking room after return · port,sampled,A,-5.6,154.882
+A065,A,First-class smoking room and hearth,sampled,A,-4.24,145.925
+A066,A,Smoking room after return · port,sampled,A,-5.6,154.802
 A067,A,Smoking room after return · starboard,sampled,A,4.24,154.823
 A068,A,Smoking room bar,sampled,A,-2.928,155.65
 A069,A,Smoking room pantry,sampled,A,1.034,157.08
@@ -169,22 +169,22 @@ B007,B,Longitudinal alley · starboard,sampled,B,3.71,26.135
 B008,B,First-class cabins · port,sampled,B,-5.1,26.136
 B009,B,First-class cabins · starboard,sampled,B,5.1,26.136
 B010,B,Cabin service and first uptake,sampled,B,-2.85,46.47
-B011,B,Forward Grand Staircase and lifts,sampled,B,-3.155,52.055
+B011,B,Forward Grand Staircase and lifts,sampled,B,-3.101,56.68
 B012,B,Forward suites · port,sampled,B,-8.24,49.7
 B013,B,Forward suites · starboard,sampled,B,8.24,49.7
-B014,B,Boarding lobby · port,sampled,B,-8.293,56.67
-B015,B,Boarding lobby · starboard,sampled,B,8.293,56.67
-B016,B,Forward entrance return,sampled,B,-4.12,59.975
+B014,B,Boarding lobby · port,sampled,B,-8.212,56.67
+B015,B,Boarding lobby · starboard,sampled,B,8.212,56.67
+B016,B,Forward entrance return,sampled,B,-3.91,59.966
 B017,B,Private promenade · port,sampled,B,-9.804,66.8
 B018,B,Private promenade · starboard,sampled,B,9.804,66.8
 B019,B,B-52 sitting room,sampled,B,-4.87,66.05
 B020,B,B-51 sitting room,sampled,B,4.87,66.05
 B021,B,Second uptake,void,,,
-B022,B,Longitudinal alley · port,sampled,B,-3.96,80.025
-B023,B,Longitudinal alley · starboard,sampled,B,3.96,80.025
-B024,B,First-class rooms and suites · port,sampled,B,-4.82,83.695
-B025,B,First-class rooms and suites · starboard,sampled,B,4.82,83.695
-B026,B,"Inner cabins, baths and service core",sampled,B,-3.044,83.1
+B022,B,Longitudinal alley · port,sampled,B,-3.96,80.077
+B023,B,Longitudinal alley · starboard,sampled,B,3.96,80.077
+B024,B,First-class rooms and suites · port,sampled,B,-4.873,83.695
+B025,B,First-class rooms and suites · starboard,sampled,B,4.873,83.695
+B026,B,"Inner cabins, baths and service core",sampled,B,-3.098,83.1
 B027,B,Third uptake and pantry,unconfirmed,,,
 B028,B,Stewards’ through stair,sampled,B,1.329,115.834
 B029,B,Engine casing,unconfirmed,,,
@@ -196,9 +196,9 @@ B034,B,Restaurant pantry port,sampled,B,-3.65,139.377
 B035,B,Restaurant service casing,void,,,
 B036,B,Restaurant pantry starboard,sampled,B,1.89,139.382
 B037,B,Restaurant pantry,sampled,B,-2.71,140.53
-B038,B,Restaurant reception lounge,sampled,B,5.7,136.381
+B038,B,Restaurant reception lounge,sampled,B,5.7,136.435
 B039,B,À la carte restaurant,sampled,B,-1.85,143.209
-B040,B,Café Parisien,sampled,B,9.036,149.0
+B040,B,Café Parisien,sampled,B,8.982,149.0
 B041,B,Second-class promenade · port,sampled,B,-9.694,162.6
 B042,B,Second-class promenade · starboard,sampled,B,9.695,162.6
 B043,B,Second-class forward entrance and lift,sampled,B,-1.85,161.578
@@ -219,10 +219,10 @@ C008,C,Galley store,sampled,L,-2.08,-3.65
 C009,C,Third-class starboard entrance,sampled,L,6.46,-0.213
 C010,C,Firemen’s mess return,sampled,L,8.16,-6.302
 C011,C,Forward well and third-class promenade,sampled,W,-6.46,2.9
-C017,C,Forward Grand and lifts,sampled,C,-3.157,52.055
+C017,C,Forward Grand and lifts,sampled,C,-3.103,56.68
 C019,C,Purser’s office,sampled,C,9.558,53.39
 C021,C,Enquiry and telegram office,sampled,C,12,57.1
-C022,C,First-class cabin alley · port,sampled,C,-7.68,59.934
+C022,C,First-class cabin alley · port,sampled,C,-7.68,66.035
 C023,C,First-class cabin alley · starboard,sampled,C,7.275,85.32
 C085,C,First-class cross passage,sampled,C,-6.87,85.32
 C031,C,First-class cross passage,sampled,C,-6.87,91.71
@@ -269,10 +269,10 @@ D008,D,Longitudinal alley · starboard,sampled,d,5.8,47.813
 D009,D,First-class forward rooms · port,unconfirmed,,,
 D010,D,First-class forward rooms · starboard,unconfirmed,,,
 D011,D,Baths and forward fan rooms,unconfirmed,,,
-D012,D,Port first-class gangway entrance,sampled,d,-7.782,56.95
-D013,D,Forward Grand and lift landing,sampled,d,3.064,52.055
-D014,D,Starboard first-class gangway entrance,sampled,d,7.782,56.95
-D015,D,First-class reception room,sampled,d,-5,64.898
+D012,D,Port first-class gangway entrance,sampled,d,-7.785,56.95
+D013,D,Forward Grand and lift landing,sampled,d,3.091,56.68
+D014,D,Starboard first-class gangway entrance,sampled,d,7.785,56.95
+D015,D,First-class reception room,sampled,d,-3.91,59.993
 D016,D,First-class reception room wing · port,sampled,d,-5,69
 D017,D,First-class reception room wing · starboard,sampled,d,5,69
 D018,D,No. 2 uptake and fans,void,,,
@@ -337,12 +337,12 @@ E012,E,Working passage 122.5,sampled,E,-5.78,122.747
 E013,E,Working passage 125.09,sampled,E,-8.54,125.258
 E014,E,Working passage 146.8,sampled,E,-8.54,146.966
 E015,E,Working passage 149.39,sampled,E,-5.78,149.585
-E016,E,Starboard passenger alley 15.7,sampled,E,6.85,55.696
-E017,E,Starboard passenger alley 55.9,sampled,E,6.392,57.1
-E018,E,Starboard passenger alley 122.5,sampled,E,6.85,122.711
-E019,E,Starboard passenger alley 123.84,sampled,E,8.31,124.034
-E020,E,Starboard passenger alley 146.8,sampled,E,8.31,147.038
-E021,E,Starboard passenger alley 148.14,sampled,E,6.85,148.361
+E016,E,Starboard passenger alley 15.7,sampled,E,6.85,55.745
+E017,E,Starboard passenger alley 55.9,sampled,E,6.392,61.9
+E018,E,Starboard passenger alley 122.5,sampled,E,6.85,122.657
+E019,E,Starboard passenger alley 123.84,sampled,E,8.31,124.088
+E020,E,Starboard passenger alley 146.8,sampled,E,8.31,146.984
+E021,E,Starboard passenger alley 148.14,sampled,E,6.85,148.307
 E022,E,Petty officers,sampled,E,-7.231,17.5
 E023,E,Deck crew and mess,sampled,E,-7.285,28.56
 E024,E,Kitchen staff,sampled,E,-7.231,38.56
@@ -363,20 +363,20 @@ E038,E,Aft service compartment,sampled,E,-9.991,148.895
 E039,E,Aft service compartment,sampled,E,-10.99,149.566
 E040,E,Medical staff and facilities,sampled,E,-7.231,152.56
 E041,E,Potato store,sampled,E,-10.28,159.433
-E042,E,Third-class permanent rooms,sampled,E,7.68,23.27
-E043,E,Alternate first and second-class cabins,sampled,E,7.706,26.433
-E044,E,First-class cabins,sampled,E,7.68,51.91
-E045,E,First-class cabins,sampled,E,7.68,59.82
-E046,E,Second-class forward cabins,sampled,E,7.76,80.996
-E047,E,Second-class engine-side cabins,sampled,E,7.706,120.69
+E042,E,Third-class permanent rooms,sampled,E,7.733,23.27
+E043,E,Alternate first and second-class cabins,sampled,E,7.76,26.432
+E044,E,First-class cabins,sampled,E,7.733,51.91
+E045,E,First-class cabins,sampled,E,7.76,59.82
+E046,E,Second-class forward cabins,sampled,E,7.706,80.996
+E047,E,Second-class engine-side cabins,sampled,E,7.76,120.69
 E048,E,Second-class engine-side cabins,sampled,E,10.13,123.642
 E049,E,Second-class engine-side cabins,sampled,E,9.875,140.08
 E050,E,Second-class turbine-side cabins,sampled,E,9.166,144.55
 E051,E,Second-class turbine-side cabins,sampled,E,10.13,147.012
 E052,E,Second-class turbine-side cabins,sampled,E,7.68,150.52
 E053,E,"Forward service, linen and casing",sampled,E,-4.255,32.0
-E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,55.645
-E055,E,Forward Grand Staircase and lifts,sampled,e,-4.275,57.1
+E054,E,Forward Grand Staircase and lifts,sampled,e,-3.82,56.568
+E055,E,Forward Grand Staircase and lifts,sampled,e,-4.275,61.9
 E056,E,Baths and second uptake,sampled,E,-4.309,70.6
 E057,E,Dining stair landing,sampled,z,-4.269,91.905
 E058,E,Third uptake and service,sampled,E,-4.282,104.6
@@ -392,13 +392,13 @@ E067,E,Turbine access and sanitary rooms,sampled,k,1.85,161.789
 E068,E,"After cross passage, lift and class division",sampled,E,-5.78,162.112
 E069,E,Third-class after cabins · port,sampled,E,-6.909,166.575
 E070,E,Working passage aft,sampled,E,-5.78,165.351
-E071,E,Port stair approach,sampled,E,-3.145,181.42
-E072,E,Starboard stair approach,sampled,E,6.014,181.42
-E073,E,Starboard passenger alley aft,sampled,E,6.85,165.309
+E071,E,Port stair approach,sampled,E,-3.199,181.42
+E072,E,Starboard stair approach,sampled,E,5.96,181.42
+E073,E,Starboard passenger alley aft,sampled,E,6.85,165.255
 E074,E,Third-class after cabins · starboard,sampled,E,7.76,166.575
 E075,E,Third-class after cabins · starboard,sampled,N,4.27,198.767
 E076,E,"Linen, sanitary rooms and hatch trunk",sampled,E,-2.754,170.0
-E077,E,After second-class stair lobby,sampled,k,2.778,181.42
+E077,E,After second-class stair lobby,sampled,k,2.724,181.42
 E078,E,"Hatch trunks, ladders and stores",sampled,p,-1.85,184.703
 E079,E,Third-class stern accommodation · port,sampled,E,-6.911,201.56
 E080,E,Working passage end,sampled,E,-5.78,199.152
@@ -440,12 +440,12 @@ F029,F,Stewards’ accommodation,sampled,f,-7.22,59.15
 F030,F,Electrical stores and bake service,sampled,f,-5.655,56.94
 F031,F,No. 4 casing,void,,,
 F032,F,Bath stair,unconfirmed,,,
-F033,F,Bath stair landing and lobby,sampled,Bath,1.87,58.61
+F033,F,Bath stair landing and lobby,sampled,Bath,1.87,56.9
 F034,F,Turkish bath changing room,sampled,Bath,10.1,60.812
-F035,F,Turkish cooling room,sampled,Bath,7.36,61.2
+F035,F,Turkish cooling room,sampled,Bath,7.36,61.228
 F036,F,Massage and shampoo room,sampled,Bath,10.98,58.579
-F037,F,Temperate room,sampled,Bath,9.3,67.416
-F038,F,Hot room,sampled,Bath,9.3,70.758
+F037,F,Temperate room,sampled,Bath,9.3,67.443
+F038,F,Hot room,sampled,Bath,9.3,70.677
 F039,F,Dining forward service and fans · port,sampled,m,-6.91,77.66
 F040,F,Dining forward service and fans · starboard,sampled,m,6.91,77.66
 F041,F,Uptake and dining access 73.3828,sampled,m,-3.229,77.66
@@ -604,8 +604,8 @@ Lower002,Lower,No. 1 cargo lower,sampled,ForeLower,-1.1,-21.77
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,sampled,Pipe,0,-11.29
 Platform001,Platform,Standard compass platform,sampled,Q,0,91.567
 F075,F,Forward bath surround,sampled,Bath,7.48,40.881
-F076,F,Swimming bath showers,sampled,Bath,5.98,55.764
-F077,F,Steam room,sampled,Bath,11.398,71.89
+F076,F,Swimming bath showers,sampled,Bath,5.98,55.767
+F077,F,Steam room,sampled,Bath,11.318,71.89
 D065,D,Forward fan room return,unconfirmed,,,
 D066,D,Racquets stair head,sampled,d,3.98,19.997
 E087,E,Forward service return,sampled,E,-4.313,18.1
@@ -811,12 +811,12 @@ C256,C,Starboard bath 89,sampled,C,8.489,144.815
 C257,C,C-91,sampled,C,8.489,146.18
 C258,C,C-93,sampled,C,8.489,149.37
 C259,C,Starboard surgery,sampled,C,8.489,152.6
-C260,C,C-104,sampled,C,-6.871,60.37
-C261,C,C-106,sampled,C,-6.871,67.487
-C262,C,C-108,sampled,C,-6.871,68.727
-C263,C,C-110,sampled,C,-6.871,75.843
-C264,C,C-112,sampled,C,-6.871,77.083
-C265,C,Port steward station,sampled,C,-6.871,84.2
+C260,C,C-104,sampled,C,-6.871,68.35
+C261,C,C-106,sampled,C,-6.871,69.59
+C262,C,C-108,sampled,C,-6.871,74.69
+C263,C,C-110,sampled,C,-6.871,75.93
+C264,C,C-112,sampled,C,-6.871,81.03
+C265,C,Port steward station,sampled,C,-6.871,82.27
 C266,C,Port bath service,sampled,C,-1.65,84.45
 C267,C,C-114,sampled,C,-6.871,87.74
 C268,C,C-116,sampled,C,-5.45,90.84
@@ -846,12 +846,12 @@ C291,C,Port sanitary lobby,sampled,C,-1.5,152.31
 C292,C,Port service closet,sampled,C,-1.56,153.839
 C293,C,Port restaurant manager,sampled,C,-6.871,154.3
 C294,C,Port chief steward,sampled,C,-6.871,157.23
-C295,C,C-95,sampled,C,6.66,60.37
-C296,C,C-97,sampled,C,6.66,67.487
-C297,C,C-99,sampled,C,6.66,68.727
-C298,C,C-101,sampled,C,6.66,75.843
-C299,C,C-103,sampled,C,6.66,77.083
-C300,C,C-105,sampled,C,6.66,84.2
+C295,C,C-95,sampled,C,6.66,68.35
+C296,C,C-97,sampled,C,6.66,71.52
+C297,C,C-99,sampled,C,6.66,74.69
+C298,C,C-101,sampled,C,6.66,75.93
+C299,C,C-103,sampled,C,6.66,79.1
+C300,C,C-105,sampled,C,6.66,82.27
 C301,C,Starboard ladies lavatory,sampled,C,1.65,84.45
 C302,C,C-107,sampled,C,3.209,86.71
 C303,C,C-109,sampled,C,5.45,90.84
@@ -906,7 +906,7 @@ C356,C,Starboard ladies WC 1,sampled,C,0.381,81.75
 C357,C,Starboard ladies WC 2,sampled,C,1.144,81.75
 C358,C,Starboard ladies WC 3,sampled,C,1.906,81.75
 C359,C,Starboard ladies WC 4,sampled,C,2.669,81.75
-C334,C,Starboard Grand return,sampled,C,6.63,57.1
+C334,C,Starboard Grand return,sampled,C,9.192,57.1
 C335,C,Crew galley return,sampled,L,-8.12,-6.274
 C336,C,Covered well recess port,sampled,C,-6,199.196
 C337,C,Covered well recess starboard,sampled,C,6,199.196

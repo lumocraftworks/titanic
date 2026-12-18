@@ -2,9 +2,9 @@
 // Never derive the historical gate or aft wall from the modeled stair.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {Vector3,DoubleSide,Raycaster} from 'three'
+import {Vector3,DoubleSide,Raycaster,Box3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {q,nav,clear,floor} from './walk.js'
+import {q,nav,clear,floor,views} from './walk.js'
 
 const ft=.3048,fore=125*ft,poop=105*ft,well=50*ft
 const near=(a,b,t=.001)=>assert(Math.abs(a-b)<t,[a,b,t])
@@ -138,14 +138,16 @@ scene.traverse(o=>{
  }
 })
 let rays=0
-const measured=[]
-for(const k of ['A','B','C','d']){
+// Casing, baize return and baths passage are separate boundaries. Keep
+// their offsets explicit instead of projecting one wall onto every deck.
+const boundaries={A:65.8,B:64.6,C:65.8,d:65.15,e:62.8}
+for(const k of Object.keys(boundaries)){
  const lift=nav.obstacles.find(([level,a,b,l,r])=>level===k&&l<0&&r>0&&Math.abs(a-q.liftFront)<.01)
  const well=nav.wells.find(([level,a])=>level===k&&a===lift[2])
  const stair=nav.stairs.find(([name,level])=>level===k&&name==='Grand forward')
  const rows=nav.obstacles.filter(([lev,a,b,l,r])=>lev===k&&l<.43&&r>.43&&a>stair[4]&&a<67)
  const [,a,b]=rows.sort((u,v)=>u[1]-v[1])[0]
- const wall=b-a<.15?(a+b)/2:a
+ const wall=k==='e'||b-a>=.15?a:(a+b)/2
  function hit(x,s,mat,max){
    rays++
    const ray=new Raycaster(new Vector3(x,floor(x,-s,k)+1.44,s),new Vector3(0,0,1),0,max)
@@ -159,21 +161,30 @@ for(const k of ['A','B','C','d']){
    near(hit(x,lift[2]-.2,'deck',.3),lift[2])
  }
  near(hit(.43,stair[4]+.75,'chalk',10),a)
- near(well[2],stair[4])
+ if(k==='e')assert(!well)
+ else near(well[2],stair[4])
  const current=[lift[1],lift[2],stair[4],wall]
- measured.push(current)
+ near(wall,boundaries[k])
+ near(lift[1],q.liftFront)
+ for(let j=0;j<3;j++)near(current[j],trial[j])
  console.log(k,'model',fmt(current),'span',fmt([wall-lift[1]]),'trial minus model',fmt(current.map((v,j)=>trial[j]-v)))
 }
-console.log(rays,'shell rays verified against A–D navigation')
-for(const row of measured)near(row[0],q.liftFront)
+console.log(rays,'shell rays verified against A–E navigation')
 const apron=nav.wells.find(([k,s])=>k==='T'&&s===q.grand.forward[0])
-console.log('Boat Deck current opening limits',fmt(apron.slice(1,3)))
+near(apron[1],trial[1])
+near(apron[2]-apron[1],(8285-7958)/profilePitch,.05)
+const faceT=nav.obstacles.find(([k,a,b,l,r])=>k==='T'&&a>apron[2]&&a<66&&l<0&&r>0)
+near((faceT[1]+faceT[2])/2,trial[3])
+const wallT=new Raycaster(new Vector3(.43,floor(.43,-64,'T')+1.44,64),new Vector3(0,0,1),0,2)
+const aftFace=wallT.intersectObject(meshes['shell.chalk'],false)
+assert(aftFace.length)
+near(aftFace[0].point.z,trial[3],.12)
+console.log('Boat Deck opening limits, aft wall face',fmt([...apron.slice(1,3),aftFace[0].point.z]))
 for(const s of [72,76,78]){
  for(const x of [-1.5,.42,1.5])assert(!clear(x,-s,'A'),['open route inside casing',x,s])
 }
-// Before applying a trial to shared controls, list existing obstacles
-// which would enter the revised well. This is an envelope check, not
-// authorization to trim a return or delete furniture.
+// List footprint intersections for inspection. Includes the fixed
+// centre newel and bath guards below the upper landing.
 const [gate,rear,nosing,casing]=trial
 const [,run,halfWidth]=q.grand.forward
 const overlap=(a,b,u,v)=>Math.max(0,Math.min(b,v)-Math.max(a,u))
@@ -189,6 +200,49 @@ const bath=nav.stairs.find(([label,,dest])=>label==='Baths'&&dest==='e')
 const [,,,axis,,,width]=bath
 const piano=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&l<q.passenger.grandPiano[0]&&r>q.passenger.grandPiano[0]&&a<q.passenger.grandPiano[1]&&b>q.passenger.grandPiano[1])
 const [,pa,pb,pl,pr]=piano
+near(overlap(pa,pb,rear,nosing),0)
+near(nosing-rear-run,q.grand.forward[3])
+near(axis,q.bathStair[0])
 console.log('E bath opening alongship overlap with trial stair',fmt([overlap(axis-width/2,axis+width/2,rear,nosing)]))
 console.log('D piano overlap with trial well bounds, transverse and alongship',fmt([overlap(pl,pr,-halfWidth,halfWidth),overlap(pa,pb,rear,nosing)]))
 console.log('Current run retained would leave a landing length',fmt([nosing-rear-run]))
+
+// A false slab in either deck can leave routes enabled through a solid
+// surface. Check both the actual holes and the adjacent single floor.
+const bridge=readFileSync('dist/form/bridge.glb')
+const instrument=new Box3()
+const detail=await new GLTFLoader().parseAsync(bridge.buffer.slice(bridge.byteOffset,bridge.byteOffset+bridge.length),'')
+detail.scene.updateMatrixWorld(true)
+detail.scene.traverse(o=>{
+ if(o.isMesh&&(o.userData.name||o.parent.userData.name||'').startsWith('bridge.Steinway.'))
+   instrument.expandByObject(o,true)
+})
+const down=new Vector3(0,-1,0)
+const at=(x,s,h,depth)=>new Raycaster(new Vector3(x,h,s),down,0,depth).intersectObjects([meshes['shell.chalk'],meshes['shell.deck']],false)
+let tested=0
+for(const level of ['d','C']){
+ for(const hand of [-1,1])for(const v of [1.66,1.84,2.11]){
+   for(const s of [59.89,60.03,60.31,60.5]){
+     const x=hand*v
+     const hits=at(x,s,floor(x,-s,level)+.025,.34)
+     assert(!hits.length,[level,x,s,hits.map(t=>[t.object.userData.name,t.point.y-floor(x,-s,level)])])
+     tested++
+   }
+ }
+ for(const sign of [-1,1])for(const s of [59.831,60.427,61.921,63.7,65.112]){
+   const x=4.974*sign
+   const hits=at(x,s,floor(x,-s,level)+.012,.024)
+   assert(hits.length===1&&hits[0].object.userData.name==='shell.deck',[level,x,s,hits.length])
+   tested++
+ }
+}
+const [x,s]=q.passenger.grandPiano
+const seat=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&a<s-.86&&b>s-.86&&l<x&&r>x)
+const caseBox=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&a<s&&b>s&&l<x&&r>x)
+assert(!instrument.isEmpty()&&instrument.min.x>caseBox[3]&&instrument.max.x<caseBox[4])
+assert(Math.abs(instrument.min.z-seat[1])<.001&&Math.abs(instrument.max.z-caseBox[2])<.004)
+assert(Math.abs(instrument.min.y-floor(x,-s,'d'))<.001)
+assert(instrument.max.z<q.passenger.uptake[0]-.0785)
+assert(instrument.min.z>62.04+.21)
+for(const [label,x,y,,,k] of views)if(k==='d')assert(clear(x,y,k),label)
+console.log(tested,'D/C stair void and floor rays and Steinway footprint passed')

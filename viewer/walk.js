@@ -7,6 +7,7 @@ export {p,q,nav}
 export const escapes=sections(nav)
 export const escapeAt=pos=>sectionAt(escapes,pos)
 const aft=Math.PI
+const eCross=q.passage.doors.find(([k])=>k==='e')[1]
 const [cabA,cabB,cabC,cabD,cabE,cabF]=q.passenger.cabinBounds
 export const views=[
  ['Bow · looking aft',...p.bow_xy,aft+.035,-.135,'W'],
@@ -48,15 +49,15 @@ export const views=[
  ['D Deck · forward to E',5.1829,1,0,-.29,'U'],
  ['B Deck · port boarding entrance',-11.47,-57.7,aft,-.07,'B'],
  ['B Deck · starboard boarding entrance',11.47,-57.7,aft,-.07,'B'],
- ['Forward Grand · A Deck',-.79,-58.16,0,.14,'A'],
- ['Forward Grand · Boat Deck',2.27,-59.13,-.36,-.28,'T'],
+ ['Forward Grand · A Deck',-.79,-62.89,0,.14,'A'],
+ ['Forward Grand · Boat Deck',-2.1,-64.9,.23,-.30,'T'],
  ['After Grand · A Deck',-1.86,-135.78,.51,-.53,'A'],
- ['Forward Grand · E Deck',0,-57.23,0,.06,'e'],
+ ['Forward Grand · E Deck',0,-eCross,0,.06,'e'],
  ['Working passage · port',-5.78,-17,aft,-.04,'E'],
  ['Library · down to D',-1.85,-164.1,0,-.24,'C'],
  ['Forward · F to G',5.1829,1.37,0,-.27,'f'],
- ['Forward Grand · D Deck lamps',-.92,-58.93,0,.066,'d'],
- ['Working passage · Grand door',-6.46,-57.1,Math.PI/2,-.06,'E'],
+ ['Forward Grand · D Deck lamps',-.92,-63.66,0,.066,'d'],
+ ['Working passage · Grand door',-6.46,-eCross,Math.PI/2,-.06,'E'],
  ['Working passage · aft entrance',-6.2,-203.04,Math.PI/2,-.06,'E'],
  ['E Deck · dining descent',-2.286,-91.65,aft,-.41,'z'],
  ['Third class · forward dining',-12.35,-91.98,.99,-.08,'m'],
@@ -71,7 +72,7 @@ export const views=[
  ['Chart table · fan trunk lights',q.chart[0]*1.49,-28.82,-q.chart[0]*2.60,-.21,'T'],
  ['Port · verandah entrance',-q.court[2],-167.2,0,-.065,'A'],
  ['Starboard · verandah entrance',q.court[2],-167.2,0,-.065,'A'],
- ['Reception · from the D staircase',2.33,-58.76,aft-.61,-.08,'d'],
+ ['Reception · from the D staircase',1.41,-62.1,aft-.75,-.08,'d'],
  ['Reception · looking to the Grand',5,-68,-.21,-.06,'d'],
  ['First class · dining saloon',5,-79.3,aft+.18,-.08,'d'],
  ['C Deck · first-class cabin alley',-7.68,-60.6,aft,-.05,'C'],
@@ -114,7 +115,7 @@ export const views=[
  ['Starboard scullery',9.18,-130.55,aft-.58,-.37,'d'],
  ['Restaurant spiral · lower entrance',nav.spiral.x-nav.spiral.path,-137,aft,-.17,'d'],
  ['Restaurant spiral · upper landing',nav.spiral.x-nav.spiral.path,-141.55,0,-.5,'B'],
- ['Reception · Steinway grand',1.31,-58.48,aft-.76,-.26,'d'],
+ ['Reception · Steinway grand',1.17,-61.96,2.20,-.26,'d'],
  ['Reception · settees and saloon doors',5,-69.9,aft,-.16,'d'],
  ['First class · starboard gangway',10.32,-53.32,1.57,-.14,'d'],
  ['Dining saloon · aft casing and sideboard',5,-99.1,aft+.47,-.19,'d'],
@@ -263,9 +264,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['SMOKE55','A Deck · Smoking room entrance',-4.24,134.65,Math.PI,-.18,'A'],
  ['DINE55','B Deck · À la carte restaurant doors',5.7,141.45,Math.PI,-.18,'B'],
  ['CAFE55','B Deck · Café Parisien sliding doors',7.28,149,Math.PI/2,-.18,'B'],
- ['GRANDA','A Deck · Forward Grand entrance',-10.18,54.35,Math.PI/2,-.22,'A'],
+ ['GRANDA','A Deck · Forward Grand entrance',-10.18,60.92,Math.PI/2,-.22,'A'],
  ['GRANDB','B Deck · Forward lobby doors',-6.45,56.67,-Math.PI/2,-.21,'B'],
- ['GRANDE','E Deck · Working passage door',-5.78,57.1,Math.PI/2,-.26,'E'],
+ ['GRANDE','E Deck · Working passage door',-5.78,eCross,Math.PI/2,-.26,'E'],
  ['ENTRY35','Boat Deck · Forward Grand doors',9.36,58.23,-Math.PI/2,-.2,'T'],
  ['CHAIR34','Open promenade · deck chairs',11.98,136.18,-2.14,-.44,'A'],
  ['AFTRECESS','C Deck · Aft well entrance',4.86348258306386,194.34494996555648,2.860186403589788,-.16017187499999985,'C'],
@@ -273,9 +274,9 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['PIANO','Third class · upright piano',6.8,206.77,.14,-.27,'C'],
  ['SMOKE3','Third class · smoking room',-3.58,208.06,-2.61,-.19,'C'],
  ['WELL3','Third class · after entrance',3.52,200.05,Math.PI,-.035,'C'],
- ['CLOCK','Grand Staircase · Honour and Glory',0,52.61,0,-.04,'5'],
- ['DOME','Grand Staircase · dome',.14,59.1,-.03,.59,'T'],
- ['LIFT218','Forward lifts · B Deck',1.84,48.43,Math.PI,-.08,'B'],
+ ['CLOCK','Grand Staircase · Honour and Glory',0,57.13,0,-.04,'5'],
+ ['DOME','Grand Staircase · dome',.14,64.92,-.03,.24,'T'],
+ ['LIFT218','Forward lifts · B Deck',1.84,q.liftFront-.71,Math.PI,-.08,'B'],
  ['SECOND218','Second-class lift · B Deck',0,162.63,0,-.08,'B'],
  ['WC221','C Deck · Bath and WC 15',7.95,25.5,.795,-.57,'C'],
  ['ALLEY223','E Deck · After stair side opening',4.27,204.16,-2.40,-.11,'N'],
@@ -292,7 +293,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
  ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
  ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
- ['CPORT','C Deck · port passage from forward Grand Staircase',-7.68,58.68,Math.PI,-.13,'C'],
+ ['CPORT','C Deck · port passage from forward Grand Staircase',-7.68,58.6,Math.PI,-.13,'C'],
  ['CSTBD','C Deck · starboard passage from after Grand Staircase',7.68,133.8,0,-.13,'C'],
  ['CAFT','C Deck · after Grand to doctors and staff',7.68,135.41,Math.PI,-.13,'C'],
  ['BAFT','B Deck · aft cabin branches',3.96,129.84,Math.PI/2,-.15,'B'],
@@ -518,7 +519,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['BRAKE99','Forecastle · Remote brakes',0,-19.5,2.73,-.39,'W'],
  ['FEED100','Engine room · Feed pump controls',10.34,124.33,2.1,-.26,'ER'],
  ['CHEST100','Turbine room · Condenser flanges',4.05,149.97,Math.PI/2,.91,'ER'],
- ['WALL101','B Deck · Forward Grand boarding wall',-3.97,58.98,-Math.PI/2,-.09,'B'],
+ ['WALL101','B Deck · Forward Grand boarding wall',-3.97,59.1,-Math.PI/2,-.09,'B'],
  ['CABIN94','C-90 · Berth and washstand',-10.95,127.7,-1.5,-.34,'C'],
  ['STEER95','C Deck · Steering engine slides',2.45,215.78,Math.PI,-.36,'C'],
  ['RIMS95','C Deck · Steering gear rims',4.8,218.60,-1.19,-.36,'C'],
@@ -634,7 +635,7 @@ export function zone(x,y,level='W'){
  if(bay)return bay[5]+' · inferred'
  if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
- if(level==='A'&&x< -6.54&&x> -8.6&&s>57.64&&s<59.75)return 'A Deck · Port Grand vestibule'
+ if(level==='A'&&x< -6.54&&x> -8.6&&s>63.69&&s<65.8)return 'A Deck · Port Grand vestibule'
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'
  const peak=nav.lifts52.find(([,k,,u,t])=>level===k&&Math.abs(s-t)<2.4&&Math.abs(x)<2)
  if(peak)return peak[0]+' · inferred store'
@@ -716,7 +717,8 @@ export function zone(x,y,level='W'){
    if(x<0)return 'C Deck · cloakroom and baths'
    return s>54.2?'C Deck · enquiry office':'C Deck · purser’s office'
  }
- if(level==='C'&&((s>=59.75&&s<=129)||(s>=136.2&&s<157.85))&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
+ if(level==='C'&&s>=59.75&&s<q.publicA.forward[0]&&ax<8.33)return 'Forward Grand · C Deck'
+ if(level==='C'&&((s>=q.publicA.forward[0]&&s<=129)||(s>=136.2&&s<157.85))&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
  if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · class division lobby'
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  const {smoke,library,saloon}=q.secondClass
@@ -776,9 +778,11 @@ export function zone(x,y,level='W'){
  if(level==='E'&&Math.abs(-y-q.passage.doors[1][1])<1.37)return 'E Deck · cross passage'
  if(level==='E'&&x>0&&-y>15.24)return 'E Deck · starboard alley'
  if(level==='E'&&-y>=15.24)return 'E Deck · working passage'
+ if(level==='e')return 'Forward Grand · E Deck'
+ if(level==='T'&&s>=48&&s<65.8&&x> -7.65&&x<(s<62?7.65:3.3))return 'Forward Grand · Boat Deck'
  if('1234567'.includes(level))return 'Grand Staircase · half landing'
- if(((-y>48&&-y<59.75&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
-   return (-y<60?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
+ if(((-y>48&&-y<({T:65.8,A:65.8,B:59.75,C:65.8,d:65.15,e:62.8})[level]&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
+   return (s<q.publicA.forward[0]?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
@@ -1208,7 +1212,7 @@ export function guidance(pos){
    if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'
    if(s>=136.2)return 'Follow the passage forward to the after Grand · continue forward for the other staircase'
    if(s>=129)return 'Return inboard to the after Grand · forward for the cabin passages'
-   if(s>=59.75)return 'Return to the passage · Grand Staircases at both ends'
+   if(s>=q.publicA.forward[0])return 'Return to the passage · Grand Staircases at both ends'
    if(s>=48)return 'Return inboard to the forward Grand · side passages lead aft to the after Grand'
    return 'Follow the cabin passage aft to the forward Grand Staircase'
  }
@@ -1263,10 +1267,10 @@ export function guidance(pos){
    if(pos.level==='B'&&s<51)return 'Forward through the baize door for cabins · aft past the lifts for the Grand Staircase'
    if(pos.level==='B'&&s>120)return 'Forward through either baize door to the forward Grand · aft on starboard to the restaurant and café'
    if(pos.level==='d')return 'Aft to reception and dining · side flights down to E'
-   if(pos.level==='C'&&s<60)return 'Aft via either alley to the after Grand · offices to starboard'
-   if(pos.level==='A')return s<60?'Starboard passage aft to reading room and lounge':'Port gallery forward to lounge · smoking room on both sides aft'
+   if(pos.level==='C'&&s<q.publicA.forward[0])return 'Aft via either alley to the after Grand · offices to starboard'
+   if(pos.level==='A')return s<q.publicA.forward[0]?'Starboard passage aft to reading room and lounge':'Port gallery forward to lounge · smoking room on both sides aft'
    if(pos.level==='T')return 'Walk alongside the opening and turn inboard to descend'
-   if(pos.level==='e')return 'Centre stair up · cross stair down to starboard for baths · port to working passage · starboard to accommodation alley'
+   if(pos.level==='e')return 'Centre stair up · for baths go forward on port, then descend toward starboard under the landing'
    if(pos.level==='C'&&s>120)return 'Face forward and climb the broad centre stair'
    return 'Centre flight up · side flights down'
  }
@@ -1359,14 +1363,16 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['ARCH241','Boat Deck · forward Grand windows',-6.2,52.88,'T',-Math.PI/2,-.06],
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
+ ['BATH277','E Deck · under the Grand return',-3.68,q.bathStair[0],'e',Math.PI/2,-.65],
+ ['LOBBY277','F Deck · baths landing',3.5,q.bathStair[0],'Bath',-Math.PI/2,.15],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
  ['DOORS273','D Deck · glazed saloon entrance',5,71,'d',Math.PI,-.15],
- ['AXIS269','A Deck · forward Grand landing',0,58.65,'A',0,-.15],
+ ['AXIS269','A Deck · forward Grand landing',0,63.17,'A',0,-.15],
  ['ENDS270','D Deck · aft dining bays',9.6,106.1,'d',1.84,.05],
  ['BAY271','B Deck · B-72 partition',-10.5,101.1,'B',-1.0,-.06],
  ['LEAD266','D Deck · leaded dining bay',11.1,103,'d',Math.PI/2,.16],
  ['PROM267','A Deck · port walk by the uptake',-4.2,68.9,'A',-.46,-.10],
- ['VEST268','A Deck · port Grand vestibule',-7.62,61.05,'A',0,-.11],
+ ['VEST268','A Deck · port Grand vestibule',-7.62,67.10,'A',0,-.11],
  ['PORT263','E Deck · Scotland Road side light',-12.20,126.10438,'E',-1.434297,.108071],
  ['PORT264','F Deck · Cairo screen',12.30,61.55774011,'Bath',1.26217283,.08569773],
  ['PORT260','F Deck · forward third-class bunks',-8.30,15.71973,'f',-1.4485,-.07233],

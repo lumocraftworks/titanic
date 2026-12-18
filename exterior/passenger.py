@@ -60,7 +60,12 @@ def rooms(q,routes,area,solid,box):
     # Beyond the after stair there is a third transverse passage.
     t=p['afterCross']
     floor('C',t-gap/2,t+gap/2,-c+w/2,c-w/2)
-    for s,width in [(59.75,front),(129,rear),(136.2,rear)]:
+    # Study 274. Both alley gates flank the casing. The accommodation
+    # builder closes the centre at the same station as C-95 and C-104.
+    for sign in [-1,1]:
+        wall('C',q.publicA['forward'][0],*sorted([sign*(c-w/2),sign*(c+w/2)]),
+             [(sign*c,w,'Cabin alley')])
+    for s,width in [(129,rear),(136.2,rear)]:
         wall('C',s,-width,width,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
     wall('C',157.85,-rear,rear,[(sign*c,1.12,'Class division') for sign in [-1,1]])
     for sign in [-1,1]:
@@ -83,10 +88,12 @@ def rooms(q,routes,area,solid,box):
     # entrance halls flank the landing and lead aft to the reception room.
     mid,end,width=p['dining']
     a,b,r=p['uptake']
-    floor('d',59.75,end,-width,width)
+    # Grand provides the centre of D to the casing. Keep both entrance
+    # wings independent of that central slab and its opening to E.
+    floor('d',a,end,-7.6,7.6)
     for sign in [-1,1]:
         l,t=sorted([sign*7.6,sign*width])
-        floor('d',48,59.75,l,t)
+        floor('d',48,end,l,t)
         wall('d',48,l,t)
         wall('d',sign*7.6,48,59.75,[(p['gangwayDoor'],2.25,'D entrance')],True)
         wall('d',59.75,l,t,[(sign*9.4,1.92,'Reception side')])
@@ -99,7 +106,7 @@ def rooms(q,routes,area,solid,box):
          for sign,side in [(-1,'port'),(1,'starboard')]],group='serviceD')
     # C deck underside outside the two corridors and landing.
     for l,t in [(-width,-c-w/2),(-c+w/2,c-w/2),(c+w/2,width)]:
-        runs=[(59.75,end)] if l*t>0 else [(59.75,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,cross[2]-gap/2),(cross[2]+gap/2,end)]
+        runs=[(59.75,end)] if l*t>0 else [(65.80,cross[0]-gap/2),(cross[0]+gap/2,cross[1]-gap/2),(cross[1]+gap/2,cross[2]-gap/2),(cross[2]+gap/2,end)]
         for u,v in runs:box('shell','chalk',(l+t)/2,(u+v)/2,Z['C']-.12,t-l,v-u,.06)
     # B after landing. Service rooms occupy the port side forward of
     # the restaurant. The café is to starboard, behind a glazed screen.
@@ -287,17 +294,23 @@ def lining(q,routes,box,batches,deck):
     for s in p['crossings']+[p['afterCross']]:
         ceiling('C',s-p['crossWidth']/2,s+p['crossWidth']/2,-c+w/2+.05,c-w/2-.05,2.537)
     ceiling('B',136.2,154.6,-13.34,13.34,2.547)
-    ceiling('d',59.75,p['dining'][1],-13.34,13.34,2.986)
+    # Do not seal over the D to C stair or run a girder through its
+    # guard standard. The C landing supplies the soffit forward of it.
+    start,run,_,landing,_=q.grand['forward']
+    toe=start+run+landing
+    ceiling('d',toe,p['dining'][1],-7.6,7.6,2.986)
     # Tie the beams into ceiling girders on either side of the uptake.
     for s in [63.4,81.2,86.7,92.2,97.7,103.2]:
         box('amidships','chalk',0,s,q.levels['d']+2.86,6.2,.21,.21)
     for hand in [-1,1]:
         for x in [3.03,6.04,10.71]:
-            box('amidships','chalk',hand*x,83.59,q.levels['d']+2.80,.194,47.68,.201)
-            box('amidships','deck',hand*x,83.59,q.levels['d']+2.787,.213,47.68,.023)
+            end=p['dining'][1]
+            begin=toe+.5 if x<3.1 else 59.75
+            box('amidships','chalk',hand*x,(begin+end)/2,q.levels['d']+2.80,.194,end-begin,.201)
+            box('amidships','deck',hand*x,(begin+end)/2,q.levels['d']+2.787,.213,end-begin,.023)
     for hand in [-1,1]:
         if hand>0:ceiling('C',52.62,59.75,9.38,13.24,2.537)
-        ceiling('d',48,59.75,*sorted([hand*7.6,hand*13.34]),2.986)
+        ceiling('d',48,p['dining'][1],*sorted([hand*7.6,hand*13.34]),2.986)
     # Panel rails and fluted pilasters. Each run is registered against
     # a visible wall face with its local +Y normal pointing into the room.
     def panels(level,x,s,dx,ds,length,height,pitch=1.16):

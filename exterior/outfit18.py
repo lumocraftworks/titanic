@@ -56,7 +56,7 @@ def outfit(q,batches,deck):
         positions=q.entranceLights['port' if side<0 else 'starboard']
         row(q,batches,deck,side,7.714,positions,'GrandEntrance')
         # Raised gutter, downpipes and shoes. Follow the falling roof edge.
-        for x,a,b,h in [(6.95,28.32,47.78,2.87),(7.714,48.14,59.75,2.88),
+        for x,a,b,h in [(6.95,28.32,47.78,2.87),(7.714,48.14,65.8 if side<0 else 62,2.88),
                         (6.1,119,129.97,2.84),(3.1,136.2,150.85,2.89)]:
             d=Parts(batches,'Eaves',zone((a+b)/2),(0,0,0))
             def at(s,z,dx):return side*(x+dx),-s,deck(x,s,'T')+z

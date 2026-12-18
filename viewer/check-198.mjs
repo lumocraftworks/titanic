@@ -101,4 +101,4 @@ for(const [hand,s,name,station,toward,margin] of [[-1,124,'B-90',125.70,-1,.013]
 }
 assert.equal(rays,300)
 assert(!schedule.starboard.bays.some(([s])=>s===135.9))
-console.log(rays,'sightlines at three stepped windows, 24 vestibule returns and ten held lights in the study 194 audit')
+console.log(rays,'sightlines at three stepped windows, 24 vestibule returns and four held lights in the study 194 audit')

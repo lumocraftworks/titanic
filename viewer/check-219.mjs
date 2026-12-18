@@ -61,12 +61,13 @@ for(const j of [-1,1]){
      test(j*(u+(v-u)*t),a+(b-a)*t,'shell.glass')
    }
  }
- for(const [x,stations] of [[6.748,[60.7,64.36,66.2,68.94]],[4.998,[71.7,74.42,...(j>0?[77.15,79.9,82.65,85.4]:[])]],[8.598,[89.6,103.58]]]){
+ for(const [x,stations] of [[6.748,[66.65,68.94]],[4.998,[71.7,74.42,...(j>0?[77.15,79.9,82.65,85.4]:[])]],[8.598,[89.6,103.58]]]){
    for(const s of stations)test(j*x,s+.077,'shell.Saloon.glass')
  }
 }
 for(const s of [77.1,80.1])test(-8.598,s+.14,'shell.Reading.glass')
 for(const s of [111.5,113.6,121.2,123.35,125.45,127.5])test(s<117?-4.948:-7.148,s+.14,'shell.Lounge.glass')
-assert.equal(count,504)
-assert.equal(air,16)
+for(const j of [-1,1])for(const s of [57.28,59.10,62.75,64.60])test(j*8.6,s+.077,"shell.GrandBay.glass")
+assert.equal(count,528)
+assert.equal(air,8)
 console.log(count,'clear sightlines,',glazing.size,'glazing batches')

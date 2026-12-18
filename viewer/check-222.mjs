@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Vector3,Raycaster} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {q,floor,clear} from './walk.js'
+import {q,floor,clear,views,shortcuts} from './walk.js'
 
 const bytes=readFileSync('dist/form/fine-bridge.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
@@ -32,5 +32,6 @@ for(let i=0;i<16;i++){
  for(const s of [-1,1])face(-.72+(.119+s*.014)*Math.cos(a)-.009*Math.sin(a),
    .915+(.065+s*.014)*Math.sin(a)+.009*Math.cos(a),.203,.008)
 }
-assert(clear(0,-52.61,'5'))
+const [,x,y,,,deck]=views[shortcuts.indexOf('CLOCK')]
+assert(deck==='5'&&clear(x,y,deck)&&-y>station&&-y<station+q.grand.forward[3])
 console.log(probes,'clock relief probes, both allegorical groups and the CLOCK landing checked')

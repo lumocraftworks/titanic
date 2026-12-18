@@ -1,11 +1,11 @@
 // Waygood passenger lifts. Dimensions and nominal speed in study 218.
 import * as T from 'three'
-import {floor,clear} from './walk.js'
+import {floor,clear,q} from './walk.js'
 
 const first=['A','B','C','d','e'],second=['T','B','C','j','k','l']
 export const cars218=[-1,0,1,2].map(j=>j===2?
  {name:'Second class',levels:second,x:0,s:161.5,dir:-1}:
- {name:['Port','Centre','Starboard'][j+1],levels:first,x:j*1.84,s:49.14,dir:1})
+ {name:['Port','Centre','Starboard'][j+1],levels:first,x:j*1.84,s:q.liftFront,dir:1})
 const deck=k=>({T:'Boat',j:'D',k:'E',l:'F'}[k]||k.toUpperCase())
 const ease=x=>x*x*(3-2*x)
 const mix=(a,b,t)=>a+(b-a)*t

@@ -118,7 +118,7 @@ def connections(q,nav,layout):
             ('Boat',27.55,6.95,.788,'Officers’ door'),
             ('Boat',47.89+(909-(1066 if hand>0 else 1043))*.9144/23.57,6.95,.788,'Officers’ door'),
             ('A',27.41,11.925,1.25,'Forward screen'),
-            ('A',62.5,6.8,.78,'Gallery door') if hand>0 else ('A',59.75,7.62,.78,'Port Grand vestibule'),
+            ('A',65.8,7.60,.78,'Starboard Grand exit') if hand>0 else ('A',65.8,7.62,.78,'Port Grand vestibule'),
             ('B',18.12,3.71,.93,'Forward entrance'),('B',163.095,3.05,2.89,'Second-class landing'),
             ('B',61.86,8.06,1.75,'Boarding lobby'),('C',182.85,12.015,1.19,'Well return')]:
             link('threshold',role,[level,s,x*hand],None,w,'model · opening or closed leaf')
@@ -196,7 +196,7 @@ def connections(q,nav,layout):
     for _,s,x,width,label,axis in nav['roomDoors']:
         if label in nav['service44']:continue
         link('threshold',label,['C',s,x],None,width,'model · 14b · inferred')
-    link('open edge','Forward Grand entrance return',['B',59.75,0],None,16.12,'model · B suite fit inferred')
+    link('open edge','Forward Grand entrance return',['B',59.75,4.12],None,1.5,'model · B suite fit inferred')
     for level,s,x,w,label,axis in nav['bDoors']+nav['bOpen']:
         link('threshold',label,[level,s,x],None,w,'model · B suite fit inferred')
     spiral=nav['spiral']

@@ -85,14 +85,17 @@ def ceiling(roof,w,a,b,start,end,centre):
     width=7.65
     edge=5.36
     for side in [-1,1]:
-        roof.box('chalk',side*(edge+w)/2,0,2.11,edge-w,b-a,.1,True)
-        mid=centre-(start+end)/2
-        roof.box('chalk',side*edge,mid,2.11,.078,end-start,.42,True)
-        roof.box('chalk',side*(width+edge)/2,mid,2.53,width-edge,end-start,.09,True)
+        outer=b if side<0 else 62
+        roof.box('chalk',side*(edge+w)/2,centre-(a+outer)/2,2.11,edge-w,outer-a,.1,True)
+        if side>0:roof.box('chalk',(3.3+w)/2,centre-(62+b)/2,2.11,3.3-w,b-62,.1,True)
+        limit=end if side<0 else 62
+        mid=centre-(start+limit)/2
+        roof.box('chalk',side*edge,mid,2.11,.078,limit-start,.42,True)
+        roof.box('chalk',side*(width+edge)/2,mid,2.53,width-edge,limit-start,.09,True)
         for x,z,span in [(edge+.029,2.114,.085),(edge+.054,2.156,.051),(edge+.069,2.475,.078)]:
-            roof.box('deck',side*x,mid,z,span,end-start,.034,True)
-    for u,v in [(start,a),(b,end)]:
-        roof.box('chalk',0,centre-(u+v)/2,2.11,edge*2,v-u,.1,True)
+            roof.box('deck',side*x,mid,z,span,limit-start,.034,True)
+    for u,v,x in [(start,a,edge),(b,end,3.3)]:
+        roof.box('chalk',(x-edge)/2,centre-(u+v)/2,2.11,edge+x,v-u,.1,True)
 
 def collars(d,point,n):
     # Carry the turned necks of the flight castings round the landing.

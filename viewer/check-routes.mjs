@@ -20,6 +20,7 @@ for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,le
 const traces=[],spiralSamples=[]
 // Through walks from the exposed wells. E side doors open for inspection.
 const forwardTurn=q.grand.forward[0]+q.grand.forward[3]/2
+const eCross=q.passage.doors.find(([k])=>k==='e')[1]
 const serviceStation=q.stewards[3]
 const servicePath=[[-5.78,serviceStation,'E'],[-1.92,serviceStation,'w']]
 for(const destination of 'dCBA'){
@@ -31,11 +32,11 @@ const portRun=[[-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.
  [-5.78,148.1,'E'],[-5.78,203.04,'E'],[-3.08,203.04,'N']]
 roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,
  [-3.08,207.7,'N'],[-1.9113,207.7,'N'],[-1.9113,202.6,'V']])
-roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[6.85,57.1,'E'],[6.85,123.17,'E'],
+roundTrip([[-5.78,eCross,'E'],[0,eCross,'e'],[6.85,eCross,'E'],[6.85,123.17,'E'],
  [8.31,123.17,'E'],[8.31,147.47,'E'],[6.85,147.47,'E'],[6.85,181.42,'E'],
  [0,181.42,'k'],[-5.78,181.42,'E']])
 roundTrip([[-12.41,163.32,'E'],[0,163.32,'k'],[12.41,163.32,'E']])
-roundTrip([[-5.78,57.1,'E'],[0,57.1,'e'],[0,forwardTurn,'1'],[3.87,forwardTurn,'d']])
+roundTrip([[-5.78,eCross,'E'],[0,eCross,'e'],[0,forwardTurn,'1'],[3.87,forwardTurn,'d']])
 for(const side of [-1,1]){
  roundTrip([[side<0?-5.78:6.85,163.32,'E'],[1.85,163.32,'k'],[1.85,158.7,'p'],
    [-1.85,158.7,'p'],[-1.85,162.6,'j'],[1.85,162.6,'j'],[1.85,158.7,'o'],
@@ -78,7 +79,7 @@ for(const [axis,x,s,,id] of nav.quarterDoors)if(id>=92&&axis==='s')
 for(const hand of [-1,1]){
  roundTrip([[hand*3.96,66.05,'B'],[hand*3.96,69.51,'B'],[hand*7.05,69.51,'B'],
    [hand*7.05,73.54,'B'],[hand*5.94,73.54,'B']])
- roundTrip([[0,57.1,'e'],[hand*3.82,57.1,'e'],[hand*3.82,48.56,'e']])
+ roundTrip([[0,eCross,'e'],[hand*3.82,eCross,'e'],[hand*3.82,52.69,'e']])
 }
 // Cross between the banks on actual landing floors. Exercise the
 // outboard returns on F and G without suggesting a route into cabins.
@@ -112,12 +113,13 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
  const b=a+landing+run,m=a+landing/2,walk=b+1.14
  for(const side of [-1,1]){
    const x=side*(w+.86),path=[[0,walk,levels[0]]]
-   if(fore)path.unshift([side<0?-5.78:6.85,57.1,'E'],[0,57.1,'e'])
+   if(fore)path.unshift([side<0?-5.78:6.85,eCross,'E'],[0,eCross,'e'])
    for(let i=0;i<turns.length;i++){
      const hi=levels[i+1]
      const lane=fore&&[1,4].includes(i)?side*.79:0
      if(lane)path.push([lane,walk,levels[i]])
-     path.push([lane,m,turns[i]],[x,m,hi],[x,walk,hi])
+     path.push([lane,m,turns[i]],[x,m,hi])
+     if(hi!=='T')path.push([x,walk,hi])
      if(i+1<turns.length)path.push([0,walk,hi])
    }
    const door=fore?58.23:132,top=levels.at(-1)
@@ -126,7 +128,7 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
    if(fore){
      for(const s of [56.67,61.86])
        roundTrip([[0,walk,'B'],[side*4.12,walk,'B'],[side*4.12,s,'B'],[side*11.47,s,'B']])
-     roundTrip([[0,walk,'A'],[0,door,'A'],[side*4.12,door,'A'],[side*4.12,54.35,'A'],[side*11.9,54.35,'A']])
+     roundTrip([[0,walk,'A'],[side*4.12,walk,'A'],[side*4.12,60.92,'A'],[side*11.9,60.92,'A']])
    }
  }
 }
@@ -351,21 +353,23 @@ for(const side of [-1,1]){
  const c=q.passenger.alley[0]
  for(const level of ['e','d','C','B','A']){
    const x=q.grand.forward[2]+.77
-   path(level,[[x,forwardTurn],[x,48.56],[0,48.56]])
+   path(level,[[x,forwardTurn],[x,52.69],[0,52.69]])
  }
  // One continuous journey with both stairs. No viewpoint reset at the landings.
- roundTrip([[side*5,69,'d'],[side*5,57.1,'d'],[side*.79,57.1,'d'],
-   [side*.79,forwardTurn,'2'],[side*3.91,forwardTurn,'C'],[side*3.91,57.1,'C'],
-   [side*c,57.1,'C'],[side*c,135.41,'C'],[0,135.41,'C'],
+ roundTrip([[side*5,69,'d'],[side*5,61.96,'d'],[side*.79,61.96,'d'],
+   [side*.79,forwardTurn,'2'],[side*3.91,forwardTurn,'C'],[side*3.91,62.04,'C'],
+   [side*c,62.04,'C'],[side*c,135.41,'C'],[0,135.41,'C'],
    [0,130.825,'6'],[side*3.44,130.825,'B'],[side*3.44,135.41,'B'],
    [5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B']])
- path('C',[[0,57.1],[c,57.1],[c,134.98],[0,134.98]])
+ // Cross behind the flight. The enquiry and singles entrances stay at 57.10.
+ const crossC=q.publicA.forward[0]-2.45
+ path('C',[[0,crossC],[c,crossC],[c,134.98],[0,134.98]])
  path('C',[[0,135.41],[c,135.41],[c,159.18],[11.95,159.18],[11.95,191]])
  for(const s of [...q.passenger.crossings,q.passenger.afterCross])path('C',[[c,s-1],[c,s],[-c,s],[-c,s+1]])
  path('C',[[12,57.1],[c,57.1],[c,side<0?53.68:53.39],[12,side<0?53.68:53.39]])
- path('d',[[.88,56.95],[9.4,56.95],[9.4,61],[5,61],[5,97.97],[0,97.97]])
+ path('d',[[3.91,56.95],[9.4,56.95],[9.4,61],[5,61],[5,97.97],[0,97.97]])
  path('d',[[9.4,56.95],[11.9,56.95],[11.9,51.5]])
- path('d',[[.92,57.4],[.92,62],[5,62]])
+ path('d',[[.92,61.96],[5,61.96]])
 }
 roundTrip([[0,135.41,'B'],[5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B'],[11,141,'B'],[5.7,141,'B']])
 roundTrip([[5.7,149,'B'],[5.7,153,'B'],[-11,153,'B']])
@@ -438,9 +442,9 @@ roundTrip([[-1.365,121,'ER'],[-1.365,127,'EP'],[1.45,127,'EP'],[1.45,137.5,'EP']
 // the port gallery past the crew crossing and both ways to the palm court.
 const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
 const {galleryX:g,aftX:port,smokeDoor:door,readingDoor:read}=q.publicA
-publicWalk([[-11.9,62.5],[-3.90,62.5],[-7.62,62.5],[-7.62,58.75],[-5.5,58.75]])
-publicWalk([[11.9,62.5],[g,62.5]])
-publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
+publicWalk([[-11.9,67.7],[-3.90,67.7],[-7.62,67.7],[-7.62,64.8],[-5.5,64.8]])
+publicWalk([[11.9,67.7],[7.60,67.7],[7.60,64.8],[g,64.8]])
+publicWalk([[0,62.04],[g,62.04],[g,93.85],[port,93.85],[port,132],
             [-door,132],[-door,150.62],[-5.6,150.62],[-5.6,165.08]])
 // Climb from B, change sides through the lounge and descend to B by the
 // other Grand. Carry the same visitor across both half landings.
@@ -504,7 +508,7 @@ for(const path of nav.midWalks){
 }
 // Carry the same walker through the baize doors and onto either landing.
 for(const side of [-1,1]){
- const x=side*3.71,entry=[[x,16.35,'B'],[x,48.56,'B']]
+ const x=side*3.71,entry=[[x,16.35,'B'],[x,52.69,'B']]
  const ascent=grandApproach(q.grand.forward,side,'4')
  roundTrip([...entry,[x,ascent[0][1],'B'],...ascent])
  roundTrip([...entry,[x,forwardTurn,'B'],[0,forwardTurn,'3'],[0,ascent[0][1],'C']])
