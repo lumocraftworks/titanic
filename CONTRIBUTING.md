@@ -8,6 +8,21 @@ Every new commit needs an `Evidence:` line explaining what supports the change a
 
 Write a short subject in everyday language. An optional `Update:` line gives visitors a separate one-sentence summary for What’s New. Use a `Topic:` line to select Rooms, Routes, Exterior, Explorer, Research or Project. Source URLs appear publicly alongside the update.
 
+### Show the change aboard
+
+For a visible change, frame the feature in the explorer, then right-click and choose **Copy location**. While walking you can also use **Viewpoints → Copy location**. Paste the public explorer URL after a short label in the commit body. Use a separate line for each distinct place. A named viewpoint works too.
+
+```text
+View: Cabin D-38 | https://rmstitanic.app/explore/?start=D38
+View: Rudder quadrant | https://rmstitanic.app/explore/?start=RUDDER355
+```
+
+Leave space around the feature, keep the horizon level and check the sightline with doors in their default positions. Reopen each link at desktop and phone widths. Check that it shows the change immediately. Use the public site address even if you captured the query string locally. The links show the current ship and may change as research advances.
+
+Explicit views take precedence. Without them, What’s New uses up to three distinct walking or exterior starts from newly published studies in the research archive. It skips review screens and plans. Keep nonvisual updates free of unrelated views. To correct an older entry, add its full commit ID and views to `site/change-views.mjs`. Keep the evidence and sources with every update.
+
+### Checking commits
+
 Install the local check with `git config --local core.hooksPath .githooks` if you have no custom hooks. Otherwise call `node tools/evidence.mjs --message "$1"` from your commit-msg hook. Run `node tools/evidence.mjs` before opening a PR. CI checks all commits after `24535b2` without rewriting earlier history. The check validates structure. Reviewers still need to open the links and confirm support for each claim. Preserve the fields when squashing or merging.
 
 Include the detailed evidence below in the same commit or point to a specific section of a tracked study in the commit body.

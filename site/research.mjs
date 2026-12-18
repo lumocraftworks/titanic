@@ -15,7 +15,7 @@ Object.assign(views,{
  326:'start=DROOM326',327:'start=BATH327',328:'start=LOCKERS328',329:'start=LINEN300',330:'start=PORT330',331:'start=D37',332:'start=D14',333:'start=DPORT333',334:'start=D37',335:'start=TAILEXIT',
  337:'start=DARCH337',338:'start=CARGO338',339:'start=W27',340:'start=PEAK340',341:'start=DBATH316',342:'start=WATCH',343:'start=PEAK340',345:'start=LANE320S3',346:'start=D41',349:'start=AFTER349',351:'start=DARCH337',353:'start=CROSS353S4',354:'start=STEER354',355:'start=RUDDER355',357:'start=D38'
 })
-const studies=[]
+export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
  const slug=file.match(/^docs\/([a-z0-9-]+)\.md$/)?.[1]
  if(!slug)continue
