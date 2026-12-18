@@ -13,20 +13,25 @@ function counts(file){
 }
 const shell=counts('shell')
 assert(![...shell.keys()].some(k=>k.includes('CabinGear226')||/CabinReveal\.(iron|buff)$/.test(k)))
-for(const [key,n] of Object.entries({chalk:324,port:384,hull:96,pane:46,deck:24})){
- assert.equal(shell.get('shell.CabinReveal.'+key),lights.length*n,key)
+const samples=o=>o.width===o.height?48:30
+assert.equal(lights.filter(o=>samples(o)===30).length,131)
+const n=lights.reduce((a,o)=>a+samples(o),0),m=lights.length
+for(const [key,expected] of Object.entries({chalk:6*n+36*m,port:8*n,hull:2*n,pane:n-2*m,deck:24*m})){
+ assert.equal(shell.get('shell.CabinReveal.'+key),expected,key)
 }
 const groups=new Map()
-for(const {s} of lights){
+for(const light of lights){
+ const {s}=light
  const zone=s<65?'bridge':s<128?'amidships':'after'
  const file='room-'+zone+'-'+Math.floor(s/16)
- groups.set(file,(groups.get(file)??0)+1)
+ if(!groups.has(file))groups.set(file,[])
+ groups.get(file).push(light)
 }
-for(const [file,n] of groups){
+for(const [file,group] of groups){
  assert(file in fine,file)
  const mesh=counts(file)
- for(const [key,m] of [['buff',304],['iron',56]])
-   assert.equal(mesh.get(file+'.CabinGear226.'+key),n*m,file+' '+key)
+ for(const [key,total] of [['buff',group.reduce((a,o)=>a+4*samples(o)+112,0)],['iron',56*group.length]])
+   assert.equal(mesh.get(file+'.CabinGear226.'+key),total,file+' '+key)
 }
 const prom='after-deck-prom'
 const members=counts(prom)

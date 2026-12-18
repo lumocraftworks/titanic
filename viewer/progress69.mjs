@@ -342,6 +342,10 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold017')components.push('S224 · Hall plate and covers · figure 72 comparison')
    // Link later field studies without promoting a partially surveyed room.
    const studies=[]
+   if(id==='Orlop026'){
+     studies.push('S338')
+     components.push('S338 · cargo end fitted from profile · full-width division inferred')
+   }
    if(access318)studies.push('S318')
    if(['Boat034','Boat037','A033','B011','B016','C017','D013','E054','E055'].includes(id))studies.push('S274')
    if(['D015','D043','D081'].includes(id))studies.push('S275')

@@ -72,6 +72,13 @@ def build(ctx):
             cold_bank(batches,b,z,H)
             cold208.fit(t,nav,k,stations,sections,H,u,v,r)
         for edge in [a,b]:nav['obstacles'].append([k,edge-.02,edge+.02,-15,15])
+        if no==6:
+            # 338. Close the Orlop flat to P independently of the
+            # shortened cargo lining. No floor navigation in this strip.
+            from return338 import PEAK
+            for hand in (-1,1):
+                wall([(0,b,0),(hand*breadth(b,0),b,0),
+                      (hand*breadth(PEAK,0),PEAK,0),(0,PEAK,0)],'deck')
     equipment(ctx)
 
 def cold_bank(batches,s,z,H):

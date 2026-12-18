@@ -599,6 +599,8 @@ for(const {key,view} of covers318){
 // The orlop door is documented, its transverse station is a trial.
 views.push(['No. 5 · Bulkhead N · refrigerator door study',-1.2192,-179.90,0,-.29,'AftStore'])
 shortcuts.push('COLD321')
+views.push(['No. 6 · Cargo end before the peak tank',-.72,-207.8,Math.PI,-.16,'AftStore'])
+shortcuts.push('CARGO338')
 for(const [i,[,s,x,,label]] of nav.pantry325.entries()){
  views.push(['A Deck · '+label,x+1.8,-s,-Math.PI/2,-.12,'A'])
  shortcuts.push(i?'CLOAK325':'PANTRY325')
@@ -1282,6 +1284,8 @@ export function guidance(pos){
    return Math.abs(s-205.10)<.35?'Turn inboard to the stair landing':(s>205.1?'Forward':'Aft')+' to the inboard opening beside the lockers'
  if(pos.level==='N'&&s<203.65)
    return 'Port door to Scotland Road · face aft on an inner flight for F Deck'
+ if(pos.level==='AftStore'&&s>207)
+   return 'No. 6 cargo end · closed before the peak tank · leave via Viewpoints'
  if(pos.level==='AftStore'&&s>178.2&&s<180.4&&Math.abs(pos.x+1.2192)<.6)
    return 'Refrigerator door study · route closed · leave via Viewpoints'
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · no exit through hatch · leave via Viewpoints'

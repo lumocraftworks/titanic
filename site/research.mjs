@@ -12,7 +12,8 @@ Object.assign(views,{
  312:'start=SEAL161',313:'review=C017',314:'start=BATH305',315:'start=TAILEXIT',
  316:'start=DBATH316',317:'start=BATH305',318:'start=COVER4P',319:'review=C017',320:'start=LANE320P1',321:'start=COLD321',
  322:'start=ELECTRIC322',323:'review=C017',324:'start=DBATH316',325:'start=PANTRY325',
- 326:'start=DROOM326',327:'start=BATH327',328:'start=LOCKERS328',329:'start=LINEN300',330:'start=PORT330',331:'start=D37',332:'start=D14',333:'start=DPORT333',334:'start=D37',335:'start=TAILEXIT'
+ 326:'start=DROOM326',327:'start=BATH327',328:'start=LOCKERS328',329:'start=LINEN300',330:'start=PORT330',331:'start=D37',332:'start=D14',333:'start=DPORT333',334:'start=D37',335:'start=TAILEXIT',
+ 338:'start=CARGO338',339:'start=W27'
 })
 const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

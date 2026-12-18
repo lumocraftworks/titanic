@@ -49,6 +49,8 @@ const views=group('Passages'),ends=group('Compare locker heights'),entrances=gro
 let blockedUntil=0
 let map=true,seated=false,near=null,drag
 const stops=[
+ ['Forward Grand · stair foot',.88,63.5,0],['Three lift gates',0,51.35,Math.PI],
+ ['Enquiry counter',7,63.4,Math.PI/2],['Service cross passage',-4.4,50.0476,Math.PI/2],
  ['Grand screen · port',-5.8,51.6,0],['Grand screen · starboard',5.8,51.6,0],
  ['Forward crossing',0,20.787,-Math.PI/2],['Bath and C-39',7.77,57.36,Math.PI/2],
  ['Port singles',-7.4,61.935,-Math.PI/2],['Sitting room 62',-7.68,68.42,-Math.PI/2],
@@ -178,7 +180,7 @@ function run(now){
  }
  lamp.visible=!map
  $('where').textContent=map?'C Deck · Forward accommodation':(room(p.x,p.s)||'C Deck')+' · '+(seated?'1.15':'1.65')+' m'
- $('hint').textContent=now<blockedUntil?'Approach blocked. Wait for the door to finish moving.':map?'Bow right · Select clear floor or choose a view. The Grand and machinery are outside this trial.':navigator.maxTouchPoints?'Drag left side to walk · Drag right side to look':'WASD to walk · Drag to look · E for doors · Shift for 6× · M for plan'
+ $('hint').textContent=now<blockedUntil?'Approach blocked. Wait for the door to finish moving.':map?'Bow right · Select clear floor or choose a view. C Deck only. Stairs and lifts are shown in section.':navigator.maxTouchPoints?'Drag left side to walk · Drag right side to look':'WASD to walk · Drag to look · E for doors · Shift for 6× · M for plan'
  $('action').hidden=map||!near
  if(near)$('action').textContent=(near.target?'Close ':'Open ')+near.id
  renderer.render(scene,map?top:eye)

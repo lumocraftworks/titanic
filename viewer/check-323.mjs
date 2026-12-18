@@ -10,8 +10,8 @@ const path='output/c-deck-323/'
 const site=process.argv.includes('--publish')?'dist/pages/research/c-deck-323/':path+'site/'
 const data=JSON.parse(readFileSync(site+'trial.json'))
 assert.deepEqual(data,JSON.parse(readFileSync(path+'trial.json')))
-assert.equal(Object.keys(data.doors).length,84)
-assert.equal(data.fixtures.length,319)
+assert.equal(Object.keys(data.doors).length,94)
+assert.equal(data.fixtures.length,343)
 const {doors,clear,room,advance,set}=walk323(data)
 let walks=0
 for(const id of Object.keys(data.links)){
@@ -30,7 +30,7 @@ for(const id of Object.keys(data.links)){
  }
  if(d)set(d,0)
 }
-assert.equal(walks,606)
+assert.equal(walks,690)
 for(const d of Object.values(doors))set(d,1)
 const starts=[[-5.8,51],[5.8,51],[-7.68,65.55],[7.68,65.55]]
 // From a single crossing, test access to each berth with the leaves open.
@@ -58,10 +58,10 @@ const fits=Object.values(inventory).flat()
 const beds=fits.filter(([[,k]])=>k==='Bed')
 assert.equal(beds.length,100)
 assert(beds.every(([,distance])=>distance<=.35))
-assert.equal(fits.length,319)
+assert.equal(fits.length,343)
 assert(fits.every(([,distance])=>distance<=.75))
-console.log('All 100 lower beds within 350 mm and 319 fittings within 750 mm of a reached location')
-assert.equal(rooms.size,104)
+console.log('All 100 lower beds within 350 mm and 343 fittings within 750 mm of a reached location')
+assert.equal(rooms.size,116)
 assert.deepEqual(Object.keys(data.cells).filter(r=>!rooms.has(r)).sort(),data.fronts.map(r=>r[0]).sort())
 for(const [x,s] of starts)assert(clear(x,s)&&room(x,s))
 for(const group of groups){
@@ -96,6 +96,54 @@ for(const d of Object.values(doors)){
  assert.equal(r?.object.parent.name,d.id)
 }
 for(const d of Object.values(doors))pose(d)
+// Walk continuously between the two screen openings, staff crossway,
+// lift gates, stair foot, Enquiry office and both suite approaches.
+// Check support and headroom against the decoded meshes every 100 mm.
+let stations=0
+function traverse(points){
+ const [[x,s]]=points,p={x,s}
+ assert(clear(x,s))
+ for(const [u,v] of points.slice(1)){
+    const n=Math.ceil(Math.hypot(u-p.x,v-p.s)/.1),dx=(u-p.x)/n,ds=(v-p.s)/n
+    for(let j=1;j<=n;j++){
+      advance(p,dx,ds)
+      const {x,s}=p,y=floor(x,-s,'C')
+      const lo=ray(x,y+.06,s,0,-1,0,.12),hi=ray(x,y+.06,s,0,1,0,3)
+      assert(Math.hypot(x-u+dx*(n-j),s-v+ds*(n-j))<.001,'Blocked '+x+' '+s)
+      assert(lo?.object.name==='Study323_floor'&&Math.abs(lo.distance-.06)<.003,'Support '+x+' '+s)
+      assert(hi?.distance>1.92,'Headroom '+x+' '+s)
+      stations++
+    }
+ }
+}
+for(const sign of [-1,1]){
+ const points=[[sign*5.8,50.0476],[sign*5.8,52],[0,52],[0,52.69],
+      [sign*4,52.69],[sign*4,63.2],[sign*.88,63.2],[sign*7.68,63.2],[sign*7.68,71]]
+ traverse(points)
+ traverse(points.reverse())
+}
+traverse([[-5.8,50.0476],[5.8,50.0476]])
+traverse([[7.68,63.4],[8.86,63.4]])
+// Walk between the adjacent passages through C-35, the shared bath
+// and C-39. The opening alongside the foot of the bed is deliberately
+// narrow, with the same body radius as the rest of the trial.
+const tandem=[[7.915,50.04],[7.915,56.509],[10.79,56.509],[10.79,57.36],[7.4,57.36]]
+traverse(tandem)
+traverse(tandem.reverse())
+for(const x of [-1.84,0,1.84]){
+ const s=52.69
+ for(const h of [1.15,1.65]){
+  const hit=ray(x,floor(x,-s,'C')+h,s,0,0,1,1.5)
+  assert.equal(hit?.object.name,'Study323_hall_iron')
+  assert(Math.abs(hit.point.z-53.3735)<.001)
+ }
+}
+for(const [h,name] of [[.8,'Study323_deck'],[1.15,undefined],[1.65,undefined],[2.35,'Study323_header']]){
+ const x=8,s=63.4
+ const hit=ray(x,floor(x,-s,'C')+h,s,1,0,0,2.7)
+ assert.equal(hit?.object.name,name)
+}
+console.log(stations,'Grand route samples. Gates visible and counter open from both eye heights.')
 const bad=[]
 let supports=0
 for(const id of Object.keys(data.links)){
@@ -118,7 +166,7 @@ for(const id of Object.keys(data.links)){
   }
  }
 }
-assert.equal(supports,909)
+assert.equal(supports,1035)
 assert.deepEqual(bad,[])
 console.log(walks,'directed walks,',rooms.size,'connected areas,',supports,'floor and ceiling checks')
 for(const f of all.filter(m=>m.name.startsWith('Fitted'))){
@@ -240,4 +288,4 @@ for(const [i,a] of motions.entries())for(const b of motions.slice(0,i)){
 }
 assert.deepEqual(nearby,[])
 assert.equal(combinations,pairs*46*46)
-console.log('84 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')
+console.log('94 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')

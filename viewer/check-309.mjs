@@ -138,7 +138,7 @@ for(const side of sides){
  const seen=[]
  for(const [i,p] of lamps.entries()){
    const pts=glass.filter(v=>v.x*hand>0&&Math.abs(v.z-src[i])<.35)
-   assert(pts.length>=40,[i,pts.length])
+   assert.equal(pts.length,p.width===p.height?48:30,name+" light "+i)
    const [s0,s1]=range(pts.map(v=>v.z)),[y0,y1]=range(pts.map(v=>v.y))
    const s=(s0+s1)/2,y=(y0+y1)/2
    near(s1-s0,p.width,.001)

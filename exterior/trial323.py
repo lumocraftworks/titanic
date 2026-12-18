@@ -47,7 +47,7 @@ def make(name,mat,verts,faces):
 
 for group,points in json.loads((out/'structure.json').read_text()).items():
     verts=[points[i:i+3] for i in range(0,len(points),3)]
-    make('Study323_'+group,group,verts,[(i,i+1,i+2) for i in range(0,len(verts),3)])
+    make('Study323_'+group,group.removeprefix('hall_'),verts,[(i,i+1,i+2) for i in range(0,len(verts),3)])
 
 def deck(x,s,level):
     for (a,low),(b,high) in zip(q['sheer'],q['sheer'][1:]):
@@ -156,7 +156,7 @@ for key,r in data['doors'].items():
     if not axis:head.rotation_euler.z=-1.5707963267948966
     obj.location=(r['x'],-r['s'],r['z'])
     if not axis:obj.rotation_euler.z=-1.5707963267948966
-assert len(data['doors'])==84 and len(data['fixtures'])==319
+assert len(data['doors'])==94 and len(data['fixtures'])==343
 print('Study 323',len(scene.objects),'objects',len(nav['upper29']),'usual upper berths',len(nav['pullman']),'optional')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'C-Deck-trial.blend'))
 bpy.ops.wm.open_mainfile(filepath=str(out/'C-Deck-trial.blend'))

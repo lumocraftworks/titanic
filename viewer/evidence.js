@@ -21,7 +21,11 @@ export function evidence(place,d){
  }
  const division=title.startsWith('B Deck · Narrow compartment · ')
  const stripA=title.startsWith('A Deck · Narrow compartment · ')
- if(/^A Deck · (lounge deck pantry|aft cloakroom)$/i.test(title)){
+ if(title==='Cargo inspection · No. 6'){
+   add('Use','The longitudinal profile places cargo over the after shaft tunnel.', ['Exhibit 14b · Profile',exhibit[1]])
+   add('Layout','The aft lining stops an estimated 1.35 m before the peak tank. Its width and framing are inferred. The flat over the tunnel remains closed.', ['British inquiry · Structure','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepStructure.php'])
+   add('Access','Wilding described an escape to the steering gear house. The location and shape of the climb are uncertain. Use the After tunnel cutaway to inspect the destination.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }else if(/^A Deck · (lounge deck pantry|aft cloakroom)$/i.test(title)){
    add('Use','The A Deck plan labels this room and shows its door to the starboard promenade.',exhibitA)
    add('Layout','The dimensions are fitted. The adjoining tank room remains closed pending evidence for an entrance.')
  }else if(stripA){

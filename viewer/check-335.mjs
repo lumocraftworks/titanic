@@ -1,4 +1,5 @@
-// Independent section study. Run after export. No change to navigation or the atlas.
+// Repeat study 335 against the 338 cargo end and clipped fairing.
+// The historical observations remain in docs/sprint335.md.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,DoubleSide,Raycaster,Vector3} from 'three'
@@ -22,7 +23,7 @@ const cargo=P-(664-609)/pitch,mid=(P+cargo)/2
 const storeEnd=Math.max(...nav.areas.filter(r=>r[0]==='AftStore').map(r=>r[2]))
 console.log('px/m O–P and N–O',fmt(pitch),fmt(control),'cargo end',fmt(cargo),
             'model excess',fmt(storeEnd-cargo),'mid-strip station',fmt(mid))
-assert(cargo>O&&cargo<mid&&mid<P&&storeEnd>mid)
+assert(cargo>O&&cargo<mid&&mid<P&&Math.abs(storeEnd-cargo)<.005)
 
 // Use the same complete offline objects as study 315. Do not infer solid
 // space from missing geometry or identify a hatch from a clear ray.
@@ -35,7 +36,7 @@ for(const asset of ['shell','after','fine-after','stern','fine-stern']){
  scene.traverse(o=>{
    if(!o.isMesh||!bounds.intersectsBox(new Box3().setFromObject(o)))return
    o.material.side=DoubleSide
-   o.geometry.boundsTree=new MeshBVH(o.geometry)
+   o.geometry.boundsTree=new MeshBVH(o.geometry,{indirect:true})
    o.raycast=acceleratedRaycast
    meshes.push(o)
  })
@@ -72,22 +73,20 @@ for(const side of [-1,1]){
  const toe=along(side*(foot.x+pad)).find(hull)
  assert(toe&&toe.p.z>stop.p.z&&toe.p.z<mid)
  const rise=vertical(side*foot.x,mid)
- assert(rise.some(hull)&&rise.some(h=>h.id==='shell.Hold6.deck')&&rise.some(h=>h.id==='shell.Hold6.chalk'))
+ assert(rise.some(hull)&&rise.some(h=>h.id==='shell.Hold6.deck')&&!rise.some(h=>h.id==='shell.Hold6.chalk'))
  console.log(side<0?'Port':'Starboard','floor edge meets hull',fmt(toe.p.z),
              'at mid-strip hull is',fmt(rise.find(hull).p.y-foot.y),'m above foot')
- // At shaft-axis height a 420 mm wide vertical envelope must fit on
- // one side of the internal bossing surface. Neither side works at mid.
+ // The red shell fairing no longer runs through either sampled section.
  for(const s of [208.2,mid]){
    const h=axis(s)
    assert(h-foot.y>.65&&h-foot.y<1.65)
    const row=cast(new Vector3(0,h,s),new Vector3(side*2,h,s))
    const shaft=Math.max(...row.filter(v=>v.id.startsWith('after.ShaftRun.')).map(v=>Math.abs(v.p.x)))
-   const boss=Math.abs(row.find(v=>v.id==='shell.red').p.x)
+   assert(!row.some(v=>v.id==='shell.red'))
    const skin=Math.abs(row.find(hull).p.x)
-   assert(shaft>0&&shaft<boss&&boss<skin)
-   if(s===mid)assert(Math.max(boss-shaft,skin-boss)<2*pad)
-   console.log('s',fmt(s),'axis above walk',fmt(h-foot.y),'shaft, boss, skin half-widths',
-               ...[shaft,boss,skin].map(fmt),'gaps',fmt(boss-shaft),fmt(skin-boss))
+   assert(shaft>0&&skin-shaft>2*pad)
+   console.log('s',fmt(s),'axis above walk',fmt(h-foot.y),'shaft and skin half-widths',
+               fmt(shaft),fmt(skin),'gap',fmt(skin-shaft))
  }
 }
 
@@ -115,7 +114,7 @@ for(const side of [-1,1]){
    height=Math.min(height,roof-h)
    rise=Math.max(rise,h-foot.y)
  }
- assert(height>1.82&&contacts>0&&!marked)
+ assert(height>1.82&&contacts===0&&!marked)
  console.log(side<0?'Port':'Starboard','trial rise',fmt(rise),'m. Minimum to hold floor',fmt(height),
              'm. Bossing above trial surface at',contacts,'of',sections+1,'stations')
 }
@@ -141,3 +140,5 @@ try{
  }
 }finally{useDoorCollision(null)}
 console.log('Projected P on E Deck',tests,'/24 short traversals and',rays,'/12 clear rays')
+
+export {cast,hull,meshes,P,storeEnd,vertical}

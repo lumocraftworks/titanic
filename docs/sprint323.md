@@ -4,6 +4,8 @@
 
 ![Four single cabins around two short passages on the port side](plan-323.svg)
 
+[Study 336](sprint336.md) extends the same comparison with the central stair, lift gates, service rooms and the bath link at C-39. The scope and counts below record the original study.
+
 ## Scope
 
 This separate Blender model tests the registration in [309](sprint309.md), the fitted plan in [313](sprint313.md) and the physical door study in [319](sprint319.md). Stations increase aft from the forecastle break. The proposed screen is 50.5048 m aft, including the 50 mm fitting allowance on 46F. The trial spans stations 15.24 to 73.3648 m. It uses the ship’s existing side lining, reveals, clear panes, sheer and camber. It leaves space for the central Grand, lift bank and uptake. Its floor and ceiling stop at the trial edges. The main explorer retains its existing routes.

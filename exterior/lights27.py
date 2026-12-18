@@ -56,11 +56,17 @@ def lining(batches,lights,deck,curve,hand,lo,hi,inner):
         depth=x-inner
         assert .21<depth<1.45,(s,depth)
         t=Parts(batches,'CabinReveal','shell',(hand*inner,s,z),(0,-hand))
-        n=48
+        # Study 339. At 17:22 the samples at ±5 steps (37.5°)
+        # still lie on the clipped jamb. All intervening samples
+        # lie on straight lines on every ring, including the outer
+        # rectangle. Keep the adjoining points and every curved edge.
+        indices=range(48) if W==H else (*range(5,20),*range(29,44))
+        assert W==H or W/H==STATEROOM[0]/STATEROOM[1]
+        n=len(indices)
         def ring(y,k=1,rect=False):
             pts=[]
-            for i in range(n):
-                u,v=cos(i*tau/n),sin(i*tau/n)
+            for i in indices:
+                u,v=cos(i*tau/48),sin(i*tau/48)
                 if rect:
                     a=max(abs(u),abs(v))
                     pts.append((u*w/a*k,y,v*h/a*k))

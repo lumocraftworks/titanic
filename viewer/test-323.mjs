@@ -20,6 +20,7 @@ try{
  }
  assert.equal(await p.locator('#jump option').filter({hasText:/^X\d+/}).count(),84)
  assert.equal(await p.locator('#jump option').filter({hasText:/^L ·/}).count(),9)
+ assert.equal(await p.locator('#jump option').filter({hasText:/^T[PS]?\d+ ·/}).count(),10)
  await snap('plan')
  await p.click('#map')
  await snap('entrance')
@@ -27,6 +28,10 @@ try{
  await p.waitForTimeout(1300)
  await p.keyboard.up('w')
  await snap('grand')
+ for(const [label,name] of [['Forward Grand · stair foot','stair'],['Three lift gates','lifts'],['Service cross passage','service'],['Enquiry counter','enquiry']]){
+   await p.selectOption('#jump',{label})
+   await snap(name)
+ }
  await p.selectOption('#jump',{label:'X484 · C-35'})
  await p.getByRole('button',{name:'Open X484'}).waitFor()
  await p.keyboard.press('e')

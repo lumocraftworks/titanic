@@ -47,10 +47,18 @@ for(const [name,hand,a] of [['C-16',-1,28.5592],['C-17',1,28.5592],['C-35',1,50.
    q[i][1]=[a+s,hand*x,l,h]
  }
 }
-p.protected['C-39'][2][1]=[56.49,11.45,.31,.215]
-p.protected['C-39'][3][1]=[55.71,9.735,.52,.255]
-p.protected['C-39'][4][1][1]=9.795
-p.links.X487[1]=10.61
+// C-39 has a second communication beside the end of the upper/lower
+// pair on the White Star print. Keep the full length of both lower beds.
+const bathroom='Starboard bath and WC 39'
+p.protected[bathroom][0][1]=[55.10,6.965,.775,.365]
+p.protected[bathroom][1][1]=[54.66,8.93,.38,.285]
+const berth39=p.protected['C-39']
+berth39[0][1]=[55.248,9.98,.985,.42]
+berth39[1][1]=[55.812,12.22,.985,.42]
+berth39[2][1]=[56.49,11.49,.31,.215]
+berth39[3][1]=[54.53,10.997,.255,.52]
+berth39[4][1]=[55.114,10.866,.245,.245]
+p.links.X487[1]=10.79
 // Bring the suite chairs out from behind the furniture. Do not
 // reassign a sitting room as a cabin merely to accommodate a basin.
 for(const [n,hand] of [['C-55',1],['C-62',-1]]){
@@ -65,7 +73,6 @@ for(const [n,hand] of [['C-55',1],['C-62',-1]]){
 }
 // Restore the 50 mm backing space used by the detailed upper brackets.
 for(const n of ['C-30','C-31','C-37'])p.protected[n][0][1][1]+=n==='C-30'?-.02:.02
-p.protected['C-39'][1][1][0]+=.02
 // Stepped after ends. The inner singles keep the full fourth frame
 // around the shorter outboard neighbours. See 14b and Love 2, port C.
 delete p.cells['Port C-46 recess']
@@ -94,15 +101,19 @@ for(const [i,a,b,c] of [[40,57.82,60.5632,61.4776],[44,62.392,65.1352,66.0496]])
    ['Sofa',[b-1,-12.81,.89,.33]]
  ]
 }
+import {service336} from './service336.mjs'
+const staff=service336(p)
 const trial=pilot319({...p,layout:p.protected},{skinny:true})
 const data={cells:p.cells,links:p.links,doors:{},walls:[],fixtures:[],floor:[]}
 const base=(s,x)=>floor(x,-s,'C')
 for(const line of readFileSync('docs/spaces/swings319.csv','utf8').trim().split('\n').slice(1)){
  const [id,s,x,axis,opening,w,h,hand,side,lift]=line.split(',')
+ if(id in staff.panels)continue
  if(p.links[id][0]!==+s||p.links[id][2]!==axis||p.links[id][3]!==+opening)throw Error('Changed opening '+id)
  const X=p.links[id][1]
  data.doors[id]={s:+s,x:X,axis,w:+w,h:+h,hand:+hand,side:+side,z:base(+s,X)+Number(lift)}
 }
+for(const [id,d] of Object.entries(staff.panels))data.doors[id]={...d,z:base(d.s,d.x)+.005}
 // 319 checked static furniture against the swing. A visitor must also
 // get around the leaf to the bed. Rehang five doors and recompute the
 // bottom rail over the camber for the new offset hinge.
@@ -159,12 +170,15 @@ function panel(front,m){
     triangle('locker',vs[i],vs[k],vs[l])
  }
 }
-let count=0
+let count=0,officeWall
 for(const m of [...trial.wall,...trial.frames]){
  const box=m.geometry.boundingBox
  const front=data.fronts.find(([,a,b,x])=>m.name==='x:'+x&&Math.abs(box.min.z-a)<.001&&Math.abs(box.max.z-b)<.001)
  if(front){panel(front,m);count++}
- else sample(m.userData.kind,m)
+ else if(m.name==='x:9.38'&&box.min.z<=60.5632&&box.max.z>66){
+   if(officeWall)throw Error('More than one enquiry frontage')
+   officeWall=[box.min.z,box.max.z]
+ }else sample(m.userData.kind,m)
 
  if(m.userData.kind==='header')continue
  if(m.userData.kind==='trim'){
@@ -185,7 +199,9 @@ for(const m of [...trial.wall,...trial.frames]){
 }
 if(count!==9)throw Error('Expected nine front screens, found '+count)
 // Give the review scene its own deck, stopping at the measured side bands.
-// The unstudied centre at the Grand and the uptake are deliberately absent.
+// The central opening and the lift bank are filled by study 336.
+import {entrance336} from './entrance336.mjs'
+await entrance336({data,triangle,base,officeWall})
 const {X416:[screen]}=p.links
 const cuts=[15.24,26.28,34.25,43.6,screen,56.9056,59.75,66.0496,73.3648]
 for(let i=1;i<cuts.length;i++){
@@ -235,9 +251,7 @@ for(const [n,items] of Object.entries(p.protected)){
    data.fixtures.push([n,kind,x,s,2*e,2*d,sign,axis])
  }
 }
-// Put the folded berth on the transverse bed against the bath wall.
-const ix=data.fixtures.findIndex(([n,k])=>n==='C-39'&&k==='Bed')
-;[data.fixtures[ix],data.fixtures[ix+1]]=[data.fixtures[ix+1],data.fixtures[ix]]
+data.fixtures.push(...staff.items)
 for(const key in mesh)mesh[key]=mesh[key].map(x=>Math.round(x*1e6)/1e6)
 writeFileSync(out+'/structure.json',JSON.stringify(mesh))
 writeFileSync(out+'/trial.json',JSON.stringify(data))

@@ -342,9 +342,13 @@ def boss(x,sections):
     for u,c,z,rx,rz in sections:
         ring=[(x*c+rx*math.cos(t*math.tau/32),u,q.keel+z+rz*math.sin(t*math.tau/32)) for t in range(32)]
         if prev:
-            for i in range(32):
-                absolute('red',[prev[i-1],prev[i],ring[i],ring[i-1]])
-        else:absolute('red',ring[::-1])
+            if x==0 and prev[0][1]==207:
+                from return338 import clip
+                clip(prev,ring,absolute)
+            else:
+                for i in range(32):
+                    absolute('red',[prev[i-1],prev[i],ring[i],ring[i-1]])
+        elif x!=0:absolute('red',ring[::-1])
         prev=ring
     absolute('red',prev)
 for sign in (-1,1):

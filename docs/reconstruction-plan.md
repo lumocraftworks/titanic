@@ -120,3 +120,11 @@ From **DPORT333**, operate the [port slide through D bulkhead](sprint333.md) on 
 Use **TAILEXIT** to inspect the after tunnel. The [section through the peak tank and cargo hold](sprint335.md) explains why the illustrative transfer to the steering flat cannot yet be replaced with a walk through the hull.
 
 The survey now places 911 of 1,031 atlas records in the main group, with 55 priority reviews and 480 of 2,013 marks beyond 35 cm from a survey sample. The 24 newly accessible rooms retain the printed entry IDs. There are 1,076 tested walkable leaves. None of those counts alone establishes historical completeness.
+
+## Study 336 · The C Deck comparison
+
+Open [the extended trial](sprint336.md) from the archive. Check the forward Grand landing and the three lift gates, then trace the C-35 to C-39 communication. The trial can be loaded separately while the adjoining rooms and services are checked against the main ship.
+
+## Studies 338 and 339
+
+Visit **CARGO338** to check [the aft end of No. 6](sprint338.md) against the court profile. The flat above the possible escape stays closed. **TAILEXIT** still uses the cutaway. Use **W27** to compare [the optimized window jambs](sprint339.md) at seated and standing eye height. All 170 fitted cabin lights stay in the shell.
