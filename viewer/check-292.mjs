@@ -1,6 +1,6 @@
 // Compare two photographs of the same plan. Only a ratio within a single
 // photograph enters the test. The metre estimates inherit the model scale.
-import {nav,q} from './walk.js'
+import {nav,q,grandCurve} from './walk.js'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const entries=readFileSync('docs/spaces/grand292.csv','utf8').trim().split('\n').slice(1)
@@ -16,7 +16,7 @@ const rows=entries.map(line=>{
  assert(bank&&nav.wells.some(([k,s])=>k===level&&s===bank[2])===(deck!=='E'))
  const width=hi-lo
  return {deck,span:g-f,turn:g-t,bow:e-f,ratio:(G-F)/width,offset:(j-(hi+lo)/2)/width,
-  model:foot+q.grandCurves.forward.bow-bank[1],centre,divided:nav.divided.some(i=>nav.stairs[i][1]===level)}
+  model:foot+grandCurve('forward',level).bow-bank[1],centre,divided:nav.divided.some(i=>nav.stairs[i][1]===level)}
 })
 assert.equal(rows.map(r=>r.deck).join(''),'ABCDE')
 const [a,b,c,d,e]=rows
@@ -32,5 +32,7 @@ for(const r of rows){
  const delta=mean('model')*r.span/mean('span')-r.model
  console.log(r.deck,'gate–turn',r.turn,'gate–foot',r.span,'detail ratio',r.ratio.toFixed(3),'relative shift m',delta.toFixed(2))
 }
-assert(rows.every(r=>r.centre===0&&r.model===a.model))
+assert(rows.every(r=>r.centre===0))
+assert(a.model===b.model&&b.model===c.model)
+assert(e.model<a.model&&d.model>a.model)
 assert(!e.divided&&d.divided)

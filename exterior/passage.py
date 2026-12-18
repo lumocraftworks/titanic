@@ -10,6 +10,11 @@ def height(q,s):
     return rows[-1][1]
 
 def branches(q):
+    # X1137 is a passenger approach on starboard only. Process it before
+    # the after entrance because openings() walks forward to aft.
+    s=q.passage['liftApproach']
+    _,_,x,w=q.passage['doors'][0]
+    yield 'e',x,s-w/2,s+w/2
     for level,s,r,width in q.passage['doors']:
         for side in ([-1] if level=='N' else [-1,1]):
             yield level,side*r,s-width/2,s+width/2
@@ -93,7 +98,11 @@ def passage(q,routes,area,solid,box,face):
                 # The dining opening shares the passage wall plane.
                 if abs(x-inside)>.001:
                     l,r=sorted((inside,x))
-                    corridor(u,v,l,r)
+                    if level=='e' and bank and u<cfg['liftApproach']<v:
+                        # X1137 already has a ceiling from the D lobby slab.
+                        area('E',u,v,l,r)
+                        block('deck',l,r,u,v,-.12,.12)
+                    else:corridor(u,v,l,r)
                     for s in [u,v]:wall(s-.04,s+.04,l,r)
                 routes['portals'].append([level,x,u,v])
                 area(level,u+.22,v-.22,x-.32,x+.32)
@@ -105,7 +114,11 @@ def passage(q,routes,area,solid,box,face):
                     gaps[outside].append((u,v))
                     end=cfg['gangway'][3]*(1 if bank else -1)
                     l,r=sorted((outside,end))
-                    corridor(u,v,l,r)
+                    if level=='e' and bank and u<cfg['liftApproach']<v:
+                        # X1137 already has a ceiling from the D lobby slab.
+                        area('E',u,v,l,r)
+                        block('deck',l,r,u,v,-.12,.12)
+                    else:corridor(u,v,l,r)
                     for s in [u,v]:wall(s-.04,s+.04,l,r)
                     wall(u,v,end-.06,end+.06)
             from casing50 import BAYS,WIDTH

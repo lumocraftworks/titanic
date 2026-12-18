@@ -13,7 +13,7 @@ DOORS={'C':'0010','D':'1010','E':'1010','F':'1020','G':'1010',
 LEVELS={'Bunker':'G','ForeLower':'Lower','Cargo':'Hold','AftStore':'Orlop','Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
         **dict.fromkeys('EewkNz','E'),**dict.fromkeys('fhlm','F'),**dict.fromkeys('gin','G'),
-        **dict(zip('1234567','EDCBACB')),
+        **dict(zip('12345678','EDCBACBF')),
         'j':'D','B':'B','P':'B','R':'Roof','S':'Roof','Q':'Platform','D':'Roof','F':'Roof',
         'H':'B','J':'A','K':'A','I':'C','M':'C','o':'D','p':'E','q':'F','r':'G'}
 def connections(q,nav,layout):
@@ -24,6 +24,13 @@ def connections(q,nav,layout):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
         if low=='ER' or name in ('Oil stores descent','Workshop descent') or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Court return','Crew mess stair'):continue
+        if name=='Baths upper':continue
+        if name=='Baths':
+            # X101 is the complete E–F stair, including its change of direction.
+            upper=next(row for row in nav['stairs'] if row[0]=='Baths upper')
+            link('flight',name,point(low,c,a),point('e',upper[5],upper[3]),w,
+                 'White Star plan · two-stage stair and landing fit inferred')
+            continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
         link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
     for sign in [-1,1]:
@@ -37,6 +44,8 @@ def connections(q,nav,layout):
                  point(hi,round(s+.60*direction,4),sign*x),None,'model · ladder approaches inferred')
     assert len(links)==110
     for l,x,a,b in nav['portals']:
+        # The new opening revives existing X1137 below the historical IDs.
+        if l=='e' and abs((a+b)/2-q['passage']['liftApproach'])<.001:continue
         link('threshold','Passage transfer',point(l,(a+b)/2,x-.05),point(l,(a+b)/2,x+.05),b-a)
     for i,(s,length,width) in enumerate(zip(q['hatchStations'],[12,16.5,12,6.5,12,10],[14,20,20,9,18,18]),1):
         s+=length*FT/2*(1 if i in (4,5) else -1 if i==6 else 0)

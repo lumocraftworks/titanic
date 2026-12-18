@@ -1,4 +1,4 @@
-// Independent pixel traces. No change to the running model.
+// Independent pixel traces. Study 298 implements the screened passage and two runs.
 import assert from 'node:assert/strict'
 import {Box3,DoubleSide,Raycaster,Vector3} from 'three'
 import {readFileSync} from 'node:fs'
@@ -67,34 +67,36 @@ assert(L.forwardBath<48&&A.forwardBath<48)
 assert.equal(along[3],0)
 assert(!nav.divided.includes(nav.stairs.indexOf(along)))
 assert.equal(nav.stairs.filter(([label,k])=>label==='Grand return'&&k===along[2]).length,2)
-assert.deepEqual(nav.stairs.find(([label])=>label==='Baths'),['Baths','Bath','e',s,foot,head,width,'x'])
+assert.deepEqual(nav.stairs.find(([label])=>label==='Baths'),['Baths','Bath','8',s,foot,head,width,'x'])
 const position=u=>bank[1]+(traces[0].lifts.r-u)*(hall[2]-bank[1])/(traces[0].lifts.r-traces[0].entry.l)
 const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const marker=atlas.links.find(l=>l.id==='X1137')
-assert.equal(marker.kind,'review')
+assert.equal(marker.kind,'open edge')
+assert.equal(marker.width,1.22)
 assert.deepEqual(marker.spaces,['E016','E054'])
 const [[,projected,wall]]=marker.points
 assert(near(projected,L.front,.04)&&near(projected,A.front,.18)&&wall===6.18)
 // An opening on this axis fits between both drawings' gate and lavatory limits.
-// The central span presently lacks a continuous floor. The D slab is overhead.
+// Test the new bridge between the previous supports under the D slab.
 for(const [r,fit] of [[traces[0],L],[traces[1],A]]){
  const stem=r['gate-crossing']
  const half=(stem.r-stem.l)/2*(hall[2]-bank[1])/(r.lifts.r-r.entry.l)
  assert(Math.abs(fit.front-projected)+.61<half)
 }
-for(const delta of [-.60,0,.60]){
+for(const delta of [-.50,0,.50]){
  const t=projected+delta
  for(const x of [4.56,4.92,5.2]){
-  assert(!cast(x,t,.5,0,-1,0,.75).length)
+  const support=cast(x,t,.5,0,-1,0,.75)[0]
+  assert(support&&n(support)==='shell.deck'&&near(support.distance,.5,.004))
   const above=cast(x,t,.5,0,1,0,3)[0]
   assert(above&&near(above.distance+.5,2.623,.004))
  }
 }
 const doors=[position(2126.5),position(1982.5)]
 assert(doors[0]>q.liftFront&&doors[0]<L.divider&&doors[1]>L.divider&&doors[1]<L.foot)
-// Trace current obstructions, including the missing opening opposite the gates.
+// The E-26 and E-27 openings still await room geometry.
 let probes=0
-for(const centre of [...doors,L.front])for(const offset of [-.2,0,.2]){
+for(const centre of doors)for(const offset of [-.2,0,.2]){
  const t=centre+offset
  assert(clear(3.68,-t,'e')&&clear(6.85,-t,'E'))
  assert(!clear(5.2,-t,'e')&&!clear(5.2,-t,'E'))
@@ -113,36 +115,35 @@ assert(near(p.x,3.68)&&p.level==='e')
 move(p,0,-L.front-p.y)
 assert(near(-p.y,L.front)&&p.level==='e')
 console.log(doors,'projected entries,',probes,'blocked approaches. Existing approach from aft',p)
-// Trial 9 + 7 steps. Test only where a replacement might fit. Nothing is cut.
-const rise=(q.levels.e-q.levels.Bath)/16,side=-2.03,exit=side+width/2
-assert(rise<q.maxRiser&&side-width/2>head)
+// Study 298. The previously obstructed samples should now clear the new flight.
+const rise=(q.levels.e-q.levels.Bath)/16,side=head-width/2,tail=along[4]
+assert.deepEqual(nav.stairs.find(([name])=>name==='Baths upper'),['Baths upper','8','e',side,s+width/2,tail,width])
+for(const fit of fits){
+ assert(near(side,fit.down,.06)&&near(tail,fit.foot,.03)&&near(along[6],fit.span,.02))
+ assert(near(fit.up,along[3],.12))
+}
+assert(rise<q.maxRiser&&near(q.levels['8'],q.levels.e-rise*9))
 const [start,end,left,right]=atlas.spaces.find(r=>r.id==='F032').box
-assert(s-width/2>start&&L.foot<end&&side-width/2>left&&foot===right)
-assert(exit< -Math.max(L.span,A.span)/2-.25)
-assert(w>0&&q.grandCurves.forward.flare+along[6]/2>Math.abs(side))
-const collision=[]
+assert(s-width/2>start&&tail<end&&side-width/2>left&&foot===right)
+assert(head< -Math.max(L.span,A.span)/2-.25)
+assert(w>0&&q.grandCurves.lower.flare===0&&q.grandCurves.lower.bow===0)
 let count=0,min=Infinity
 for(const off of [-.4,0,.4]){
  for(let i=0;i<9;i++){
-   const x=side+off,t=L.foot-(L.foot-s-width/2)*(i+.5)/9
-   // A first descent would have to replace this continuous E slab.
-   const slab=cast(x,t,-.14,0,1,0,.17)
-   assert(slab.some(h=>n(h)==='shell.deck'&&near(h.distance,.02,.005)))
-   assert(!cast(x,t,-.14,0,-1,0,2).length)
-   const upper=cast(x,t,.01,0,1,0,4)[0]
-   if(upper&&upper.distance+.01+rise*(i+1)<2){
-     assert((n(upper)==='shell.deck'||n(upper).includes('Detail.Stair.48.'))&&off===.4)
-     collision.push(t)
-   }
+   const x=side+off,t=tail-(tail-s-width/2)*(i+.5)/9
+   const bottom=-rise*i
+   const tread=cast(x,t,bottom+.16,0,-1,0,.20)[0]
+   assert(tread&&near(tread.distance,.16,.015),[x,t,tread?.distance])
+   assert(!cast(x,t,bottom+.025,0,1,0,1.975).length)
    count++
  }
  for(let i=0;i<7;i++){
-   const x=exit+(foot-exit)*(i+.5)/7
+   const x=head+(foot-head)*(i+.5)/7
    const upper=cast(x,s+off,0,0,1,0,4)[0]
    assert(upper&&n(upper)==='shell.deck')
-   min=Math.min(min,upper.distance+(i+10)*rise)
+   min=Math.min(min,upper.distance+(i+9)*rise)
    count++
  }
 }
-assert(min>3.1&&collision.length===4)
-console.log(count,'trial samples. Existing flare conflicts at',collision,'transverse min overhead',min)
+assert(min>2.95&&count===48)
+console.log(count,'stair samples without a collision. Transverse minimum overhead',min)

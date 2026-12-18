@@ -572,7 +572,7 @@ async function init(){
  // Choose the smallest containing register envelope. Overlaps are estimates.
  const decks={T:'Boat',P:'B',U:'D',V:'D',d:'D',j:'D',L:'C',I:'C',M:'C',e:'E',k:'E',N:'E',z:'E',w:'E',
    CourtE:'E',Gallery:'F',Bath:'F',Racquet:'G',f:'F',l:'F',m:'F',h:'F',g:'G',i:'G',n:'G',Bunker:'G',ER:'Hold',EP:'Hold',Pipe:'Tunnel',ForeLower:'Lower',Cargo:'Hold',AftStore:'Orlop',
-   o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B'}
+   o:'D',p:'E',q:'F',r:'G',R:'Roof',S:'Roof',Q:'Platform',D:'Roof',F:'Roof',H:'B',J:'A',K:'A',1:'E',2:'D',3:'C',4:'B',5:'A',6:'C',7:'B',8:'F'}
  const copyWalk=$('copyWalk')
  copyWalk.onclick=async()=>{
    const url=walkingURL()

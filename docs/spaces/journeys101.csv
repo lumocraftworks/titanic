@@ -1,9 +1,9 @@
 from,to,start_x,start_s,start_level,end_x,end_s,end_level,edges,levels,scope
-Boat,GrandA,8.9,58.4,T,-0.8,62,A,195,T 35 A,survey
-Boat,WALL101,8.9,58.4,T,-4,59.1,B,249,T 35 A 59 4 57 B,survey
-Boat,CPORT,8.9,58.4,T,-7.7,58.6,C,331,T 35 A 59 4 57 B 56 3 54 C,survey
-Boat,Reception,8.9,58.4,T,0.8,62,d,355,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d,survey
-Boat,G4,8.9,58.4,T,0,61.9,e,422,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e,survey
+Boat,GrandA,8.9,58.4,T,-0.8,62,A,196,T 35 A,survey
+Boat,WALL101,8.9,58.4,T,-4,59.1,B,253,T 35 A 59 4 57 B,survey
+Boat,CPORT,8.9,58.4,T,-7.7,58.6,C,328,T 35 A 59 4 57 B 55 3 54 C,survey
+Boat,Reception,8.9,58.4,T,0.8,62,d,361,T 35 A 59 4 57 B 55 3 54 C 53 2 51 d,survey
+Boat,G4,8.9,58.4,T,0,61.9,e,420,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e,survey
 Boat,BERTH59,8.9,58.4,T,4.7,190.2,n,565,T 47 A 90 B 89 C 88 d j 78 p 77 k 80 q 79 l 82 r 81 n,survey
 WALL101,BGRAND,-4,59.1,B,-3.7,46.1,B,51,B,survey
 WALL101,BPORT,-4,59.1,B,-4,62.7,B,11,B,survey
@@ -118,11 +118,11 @@ Boat,R36-089,8.9,58.4,T,-8.2,33.5,E,379,T 35 A 33 B 32 W L 1 U 14 E,survey and l
 Boat,R36-090,8.9,58.4,T,-8.2,38.6,E,410,T 35 A 33 B 32 W L 1 U 14 E,survey and local return
 Boat,R36-091,8.9,58.4,T,-8.2,43.5,E,440,T 35 A 33 B 32 W L 1 U 14 E,survey and local return
 Boat,R36-092,8.9,58.4,T,-8.2,48.6,E,466,T 35 A 33 B 32 W L 1 U 14 E,survey and local return
-Boat,R36-093,8.9,58.4,T,-8.2,53.5,E,495,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-094,8.9,58.4,T,-8.2,58.1,E,470,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-095,8.9,58.4,T,-8.2,62,E,451,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-096,8.9,58.4,T,-8.2,66.8,E,474,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-097,8.9,58.4,T,-8.2,72.3,E,506,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
+Boat,R36-093,8.9,58.4,T,-8.2,53.5,E,492,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-094,8.9,58.4,T,-8.2,58.1,E,467,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-095,8.9,58.4,T,-8.2,62,E,448,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-096,8.9,58.4,T,-8.2,66.8,E,471,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-097,8.9,58.4,T,-8.2,72.3,E,503,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
 Boat,R36-098,8.9,58.4,T,-8.2,77.8,E,483,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-099,8.9,58.4,T,-8.2,83.3,E,455,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-100,8.9,58.4,T,-8.2,88.3,E,425,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
@@ -153,30 +153,30 @@ Boat,R36-124,8.9,58.4,T,-7.9,187.8,E,533,T 47 A 90 B 89 C 88 d j 78 p 77 k E,sur
 Boat,R36-125,8.9,58.4,T,-7.7,190.9,E,551,T 47 A 90 B 89 C 88 d j 78 p 77 k E,survey and local return
 Boat,R36-126,8.9,58.4,T,-7.7,194.1,E,566,T 47 A 90 B 89 C 88 d j 78 p 77 k E,survey and local return
 Boat,R36-127,8.9,58.4,T,-7.7,197.3,E,586,T 47 A 90 B 89 C 88 d j 78 p 77 k E,survey and local return
-Boat,R36-128,8.9,58.4,T,8.7,23.3,E,538,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-129,8.9,58.4,T,8.7,26.4,E,534,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-130,8.9,58.4,T,8.7,29.3,E,528,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-131,8.9,58.4,T,8.7,32.2,E,524,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-132,8.9,58.4,T,8.7,35,E,516,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-133,8.9,58.4,T,8.7,37.9,E,511,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-134,8.9,58.4,T,8.7,40.8,E,502,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-135,8.9,58.4,T,8.7,43.6,E,496,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-136,8.9,58.4,T,8.7,46.5,E,487,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-137,8.9,58.4,T,8.7,51.9,E,474,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-138,8.9,58.4,T,8.7,59.8,E,457,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-139,8.9,58.4,T,8.7,67.5,E,470,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-140,8.9,58.4,T,8.7,75.1,E,496,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-141,8.9,58.4,T,8.7,81,E,512,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-142,8.9,58.4,T,8.7,85,E,526,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-143,8.9,58.4,T,8.7,89,E,541,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-144,8.9,58.4,T,8.7,93,E,555,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-145,8.9,58.4,T,8.7,97,E,568,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-146,8.9,58.4,T,8.7,101,E,579,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-147,8.9,58.4,T,8.7,104.9,E,589,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-148,8.9,58.4,T,8.7,108.9,E,599,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-149,8.9,58.4,T,8.7,112.9,E,609,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-150,8.9,58.4,T,8.7,116.9,E,618,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
-Boat,R36-151,8.9,58.4,T,8.7,120.7,E,622,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
+Boat,R36-128,8.9,58.4,T,8.7,23.3,E,537,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-129,8.9,58.4,T,8.7,26.4,E,533,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-130,8.9,58.4,T,8.7,29.3,E,527,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-131,8.9,58.4,T,8.7,32.2,E,523,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-132,8.9,58.4,T,8.7,35,E,515,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-133,8.9,58.4,T,8.7,37.9,E,510,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-134,8.9,58.4,T,8.7,40.8,E,501,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-135,8.9,58.4,T,8.7,43.6,E,495,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-136,8.9,58.4,T,8.7,46.5,E,486,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-137,8.9,58.4,T,8.7,51.9,E,473,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-138,8.9,58.4,T,8.7,59.8,E,456,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-139,8.9,58.4,T,8.7,67.5,E,469,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-140,8.9,58.4,T,8.7,75.1,E,495,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-141,8.9,58.4,T,8.7,81,E,511,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-142,8.9,58.4,T,8.7,85,E,525,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-143,8.9,58.4,T,8.7,89,E,540,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-144,8.9,58.4,T,8.7,93,E,554,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-145,8.9,58.4,T,8.7,97,E,567,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-146,8.9,58.4,T,8.7,101,E,578,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-147,8.9,58.4,T,8.7,104.9,E,588,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-148,8.9,58.4,T,8.7,108.9,E,598,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-149,8.9,58.4,T,8.7,112.9,E,608,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-150,8.9,58.4,T,8.7,116.9,E,617,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
+Boat,R36-151,8.9,58.4,T,8.7,120.7,E,621,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
 Boat,R36-152,8.9,58.4,T,10.1,123.2,E,608,T 47 A 90 B 89 C 88 d j 72 p 71 k E,survey and local return
 Boat,R36-153,8.9,58.4,T,10.1,128.9,E,583,T 47 A 90 B 89 C 88 d j 72 p 71 k E,survey and local return
 Boat,R36-154,8.9,58.4,T,10.1,133.1,E,560,T 47 A 90 B 89 C 88 d j 72 p 71 k E,survey and local return
@@ -323,7 +323,7 @@ Boat,R36-294,8.9,58.4,T,0,-17.6,E,247,T 35 A 33 B 32 W L 110 U E,survey and loca
 Boat,R36-295,8.9,58.4,T,0,-17.6,f,246,T 35 A 33 B 32 W L 110 U E f,survey and local return
 Boat,R36-296,8.9,58.4,T,-1.4,-17.6,g,244,T 35 A 33 B 32 W L 110 U E f g,survey and local return
 Boat,R36-297,8.9,58.4,T,1.4,-17.6,g,251,T 35 A 33 B 32 W L 110 U E f g,survey and local return
-Boat,R36-298,8.9,58.4,T,3.5,118.7,E,630,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
+Boat,R36-298,8.9,58.4,T,3.5,118.7,E,629,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
 Boat,R36-299,8.9,58.4,T,-4.5,139.6,E,389,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-300,8.9,58.4,T,-4.3,142.6,E,406,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-301,8.9,58.4,T,-4.3,145.4,E,424,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
@@ -332,7 +332,7 @@ Boat,R36-303,8.9,58.4,T,4.3,145.3,E,510,T 47 A 90 B 89 C 88 d j 72 p 71 k E,surv
 Boat,R36-304,8.9,58.4,T,0.6,148.7,E,450,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-305,8.9,58.4,T,-3.6,18.1,E,286,T 35 A 33 B 32 W L 1 U 14 E,survey and local return
 Boat,R36-306,8.9,58.4,T,-3.3,32,E,367,T 35 A 33 B 32 W L 1 U 14 E,survey and local return
-Boat,R36-307,8.9,58.4,T,-3.4,70.6,E,496,T 35 A 59 4 57 B 56 3 54 C 53 2 51 d 50 1 48 e E,survey and local return
+Boat,R36-307,8.9,58.4,T,-3.4,70.6,E,493,T 35 A 59 4 57 B 55 3 54 C 52 2 51 d 49 1 48 e E,survey and local return
 Boat,R36-308,8.9,58.4,T,-3.3,104.6,E,340,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-309,8.9,58.4,T,-3.3,124.5,E,317,T 47 A 90 B 89 C 88 d 87 w E,survey and local return
 Boat,R36-310,8.9,58.4,T,-2.3,170,E,502,T 47 A 90 B 89 C 88 d j 72 p 71 k E,survey and local return

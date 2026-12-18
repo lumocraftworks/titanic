@@ -264,11 +264,11 @@ D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inq
 D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
 D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055
 D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
-D007,D,Longitudinal alley · port,R,15.24,48,-6.45,-5.15,-5.9436,plan envelope,X813 X1056 X1086 X1226
-D008,D,Longitudinal alley · starboard,R,15.24,48,5.15,6.45,-5.9436,plan envelope,X699 X700 X814
-D009,D,First-class forward rooms · port,C,15.24,48,-14,-6.45,-5.9436,estimate,X813
-D010,D,First-class forward rooms · starboard,C,15.24,48,6.45,14,-5.9436,estimate,X814
-D011,D,Baths and forward fan rooms,S,21.42,48,-5.15,5.15,-5.9436,estimate,X1056
+D007,D,Longitudinal alley · port,R,19.44,48,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595
+D008,D,Longitudinal alley · starboard,R,19.44,48,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1596
+D009,D,First-class forward rooms · port,C,15.24,48,-14,-6.74,-5.9436,estimate,X813 X1086
+D010,D,First-class forward rooms · starboard,C,15.24,48,6.68,14,-5.9436,estimate,X814
+D011,D,Baths and lavatories · uptake and fan reserve,S,26.88,48,-5.51,5.42,-5.9436,estimate · forward partition study,X1056
 D012,D,Port first-class gangway entrance,R,48,59.75,-14,-7.6,-5.9436,plan envelope,X350 X351 X950 X951
 D013,D,Forward Grand and lift landing,R,48,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X130 X131 X134 X135 X138 X139 X350 X353 X699 X1226
 D014,D,Starboard first-class gangway entrance,R,48,59.75,7.6,14,-5.9436,plan envelope,X353 X354 X984 X985
@@ -606,8 +606,8 @@ Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,pla
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X720 X722 X724
 F076,F,Swimming bath showers,S,51.71,56.0092,5.48,6.85,-11.2776,estimate,X154 X718 X719 X726
 F077,F,Steam room,P,70.52,73.3828,11.16,14,-11.2776,plan envelope,X704
-D065,D,Forward fan room return,S,15.24,21.42,-5.15,3.32,-5.9436,estimate,X1086
-D066,D,Racquets stair head,R,15.24,21.42,3.32,5.15,-5.9436,plan envelope,X102 X700
+D065,D,Forward baths and inboard accommodation · reserve,S,15.24,21.42,-5.51,3.32,-5.9436,estimate · forward partition study,X1086
+D066,D,Racquets stair head,R,15.24,21.42,3.32,5.42,-5.9436,estimate · forward partition study,X102 X700
 E087,E,Forward service return,S,15.7,21.42,-4.4846,3.32,-8.6868,estimate,X1087 X1528
 E088,E,Racquets return landing,R,15.7,21.42,3.32,6.4,-8.6868,plan envelope,X102 X103
 F078,F,Starboard racquets landing,R,15.4,22.1764,3.048,5.29,-11.2776,plan envelope,X103 X701 X702
@@ -959,3 +959,4 @@ D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D 
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
 F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500
 Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline fitted,X1546
+D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,5.42,-5.9436,Love 006 · opening fitted,X1595 X1596

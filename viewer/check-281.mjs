@@ -8,6 +8,8 @@ import {doorSystem} from './doors.js'
 
 const [s,foot,head,width]=q.bathStair
 const index=nav.stairs.findIndex(([label])=>label==='Baths')
+const upper=nav.stairs.findIndex(([label])=>label==='Baths upper')
+const port=head-width/2,tail=q.grandCurves.lower.foot,back=s+width/2
 const cross=q.passage.doors.find(([k])=>k==='e')[1]
 // Check the actual guard radius on all seven gallery levels. Some
 // corners also contain standards, so use the straight runs to prove
@@ -30,7 +32,7 @@ for(const [level,a,,,w,arc] of nav.wells){
 assert.equal(arcSamples,336)
 assert.equal(returns,14)
 const {links}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
-for(const id of [1117,1136,1137]){
+for(const id of [1117,1136]){
  const link=links[id-1],[[,t,x]]=link.points
  assert.equal(link.kind,'review')
  assert(link.spaces.includes('E054'))
@@ -40,7 +42,10 @@ for(const id of [858,859]){
  const link=links[id-1],[[,t]]=link.points
  assert(['door','open edge'].includes(link.kind)&&Math.abs(t-cross)<.001,link.id)
 }
-console.log(arcSamples,'guard normals,',returns,'straight returns and three unresolved lift approaches')
+assert.equal(links[1136].id,'X1137')
+assert.equal(links[1136].kind,'open edge')
+assert(clear(6.18,-q.passage.liftApproach,'E'))
+console.log(arcSamples,'guard normals,',returns,'straight returns and two unresolved lift approaches')
 
 // Cast from the real tread or landing surface. Each visitor position
 // has one central overhead ray plus eight around its 210 mm envelope.
@@ -66,7 +71,7 @@ function cast(x,y,t,dx,dy,dz,range){
  return ray.intersectObjects(meshes,false)[0]
 }
 
-const rise=q.levels.e-q.levels.Bath,n=Math.ceil(rise/q.maxRiser)
+const n=q.bathRisers.Baths,m=q.bathRisers['Baths upper']
 const sector={}
 function probe(category,x,t,level){
  const h=floor(x,-t,level)
@@ -76,7 +81,12 @@ function probe(category,x,t,level){
  for(let k=0;k<=8;k++){
    const a=Math.PI*k/4,r=k===8?0:.21
    const upper=cast(x+r*Math.sin(a),top.point.y+.35,t+r*Math.cos(a),0,1,0,6)
-   assert(upper,JSON.stringify({category,x,t,k,h}))
+   if(!upper){
+     // Some samples now look up through the open well above E.
+     assert(['upper','head','approach'].includes(category),JSON.stringify({category,x,t,k,h}))
+     entry.probes++
+     continue
+   }
    const gap=upper.point.y-top.point.y
    if(gap<entry.min)Object.assign(entry,{min:gap,x,t,k,name:upper.object.userData.name,base:top.object.userData.name})
    entry.probes++
@@ -85,8 +95,11 @@ function probe(category,x,t,level){
 for(const off of [-.28,0,.28]){
  const t=s+off
  for(let i=0;i<n;i++)for(const f of [.1,.5,.9])probe('treads',foot+(head-foot)*(i+f)/n,t,index)
- for(let x=head-.025;x>=-3.69;x-=.05)probe('head',x,t,'e')
- for(let u=t;u<=cross;u+=.05)probe('approach',-3.68+off,u,'e')
+ for(let i=0;i<m;i++)for(const f of [.1,.5,.9])probe('upper',port+off,back+(tail-back)*(i+f)/m,upper)
+ for(let x=head-.025;x>=port-.28;x-=.05)probe('turn',x,t,'8')
+ for(let u=back-.025;u>=t;u-=.05)probe('turn',port+off,u,'8')
+ for(let u=tail+.025;u<=cross;u+=.05)probe('head',port+off,u,'e')
+ for(let x=port-.025;x>=-3.69;x-=.05)probe('approach',x,cross+off,'e')
  for(let x=foot+.025;x<=5;x+=.05)probe('foot',x,t,'Bath')
 }
 for(const [area,v] of Object.entries(sector)){

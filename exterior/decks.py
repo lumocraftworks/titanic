@@ -243,7 +243,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     import baths33
     baths33.build(q,routes,area,solid,box)
     import racquets33
-    racquets33.build(q,routes,area,solid,box)
+    racquets33.build(q,routes,area,solid,box,face)
     routes['stairs'].append(['Mail stair','g','f',6,16.96,14.02,1.12])
     lane=next(row for row in routes['stairs'] if row[1:3]==['f','E'] and -6<row[3]<0)
     routes['stairs'].append(['Court return','g','f',*lane[3:]])
@@ -256,18 +256,29 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     offset,a,b,w=q.shop49
     for hand,label in [(-1,'Oil stores'),(1,'Workshop')]:
         routes['stairs'].append([label+' descent','i','l',hand*offset,a,b,w])
+    # Append the extra run so every other numbered flight keeps its index.
+    s,_,head,span=q.bathStair
+    routes['stairs'].append(['Baths upper','8','e',head-span/2,s+span/2,q.grandCurves['lower']['foot'],span])
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
         Z={**q.levels,'E':q.levels['k']} if name=='Provisions upper' else q.levels
         if name.startswith('Engineers '):
             from passage import height
             Z={**Z,'E':height(q,x if axis else v)}
+        if name=='Racquets D':
+            from forward299 import height as landing299
+            Z={**Z,'d':landing299(q,v)}
         stock=q.stairStock
         grip=stock['railHeight']
         def point(c,s,z):return (s,c,z) if axis else (c,s,z)
         def tread(mat,c,s,z,width,depth,h):
             if axis:box('shell',mat,s,c,z,depth,width,h)
             else:box('shell',mat,c,s,z,width,depth,h)
-        n=math.ceil((Z[hi]-Z[lo])/q.maxRiser)
+        n=q.bathRisers.get(name,math.ceil((Z[hi]-Z[lo])/q.maxRiser))
+        if name.startswith('Grand '):
+            from grand import risers
+            n=risers(q,name,lo,hi,n)
+        if name in q.bathRisers:
+            assert 0<(Z[hi]-Z[lo])/n<=q.maxRiser
         if name.startswith('Grand ') and not axis:
             from grand import treads
             treads(q,face,name.split()[1],lo,hi,u,v,w,n)
@@ -286,7 +297,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         for j in [-1,1]:
             if name=='Grand return' and j<0:continue
             X=x+j*w/2
-            for s,z in [(u,Z[lo]),(v,Z[hi])]:tread('iron',X,s,z,.054,.054,grip+.01)
+            for s,z in [(u,Z[lo]),(v,Z[hi])]:
+                if name=='Baths upper' and j>0 and s==u:continue # shared corner post
+                tread('iron',X,s,z,.054,.054,grip+.01)
             for h in [-.08,grip-.029]:
                 # Give the stringers and handrails thickness from the stair axis.
                 c=X-.025

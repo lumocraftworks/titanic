@@ -58,8 +58,9 @@ for room in atlas['spaces']:
     if key=='F025' and not status:status='Pool basin'
     if key=='F032' and not status:
         flights=json.loads((root/'dist/form/routes.json').read_text())['stairs']
-        stair=next(i for i,row in enumerate(flights) if row[:3]==['Baths','Bath','e'])
-        if any(any(k==stair for x,s,k in line) and {'Bath','e'}<={p[2] for p in line} for line in routes):
+        stairs={i for i,row in enumerate(flights) if row[0] in ('Baths','Baths upper')}
+        assert len(stairs)==2
+        if any(stairs|{'Bath','8','e'}<={p[2] for p in line} for line in routes):
             status='Flight sampled'
     records.append(dict(id=key,deck=room['deck'],box=room['box'],status=status))
 subprocess.run(['node','viewer/survey-35.mjs'],cwd=root,check=True,input=json.dumps(dict(levels=levels,rooms=records)),text=True)

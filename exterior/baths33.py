@@ -8,7 +8,7 @@ from doors29 import leaves
 def build(q,nav,area,solid,box):
     z=q.levels['Bath']
     s,foot,head,w=q.bathStair
-    nav['stairs'].append(['Baths','Bath','e',s,foot,head,w,'x'])
+    nav['stairs'].append(['Baths','Bath','8',s,foot,head,w,'x'])
     a,b,l,r=q.basin
     cuts=nav['leisureDoors']=[]
     nav['leisureFit']=[]
@@ -76,21 +76,39 @@ def build(q,nav,area,solid,box):
     # Low service bench clear of stair and both passage lines.
     for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,54.12,.58,2.7)]:
         nav['obstacles'].append(['Bath',t-S/2,t+S/2,x-X/2,x+X/2])
-    # Study 277. A transverse flight sheltered by the return above.
-    # The E slab is cut down to its sides. Line the two exposed cheeks
-    # and close the space behind the top riser, clear of the stair width.
-    soffit=q.levels['e']-.12
-    box('shell','chalk',head-.045,s,z,.09,w+.18,soffit-z)
-    for hand in [-1,1]:
-        box('shell','chalk',(foot+head)/2,s+hand*(w/2+.045),z,foot-head,.09,soffit-z)
-    # Guard the slot at E level. Sloped rails are supplied by decks.py.
-    for j in [-1,1]:
-        t=s+j*w/2
-        nav['obstacles'].append(['e',t-.039,t+.039,head,foot])
-        box('shell','iron',(foot+head)/2,t,q.levels['e']+.914,foot-head,.063,.068)
-        for i in range(11):
-            box('shell','iron',head+(foot-head)*i/10,t,q.levels['e'],.032,.032,.914)
-    solid('e',s-w/2,s+w/2,foot,foot+.065,.99,'deck')
+    # Study 298. Two runs turn at a single level landing below E. The
+    # starboard end and F bulkhead are unchanged from the transverse study.
+    left=head-w
+    front,back=s-w/2,s+w/2
+    tail=q.grandCurves['lower']['foot']
+    deck,mid=q.levels['e'],q.levels['8']
+    assert abs((deck-mid)/q.bathRisers['Baths upper']-(mid-z)/q.bathRisers['Baths'])<.00001
+    area('8',front+.24,back,left+.24,head)
+    # Guard the three newel positions around the landing and both mouths.
+    for k,x,t in [('8',head,front),('8',head,back),('8',left,back),
+                  ('e',left,tail),('e',head,tail),('Bath',foot,front),('Bath',foot,back)]:
+        nav['obstacles'].append([k,t-.05,t+.05,x-.05,x+.05])
+    box('shell','deck',head-w/2,s,mid-.105,w,w,.105)
+    # Close off the unsurveyed void along the whole stepped recess.
+    def lining(l,r,u,v):
+        box('shell','chalk',(l+r)/2,(u+v)/2,z,r-l,v-u,deck-.12-z)
+    lining(left-.09,left,front,tail)
+    lining(left-.09,foot,front-.09,front)
+    lining(head,foot,back,back+.09)
+    lining(head,head+.09,back+.09,tail)
+    lining(left-.09,head+.09,tail,tail+.09)
+    # Keep a guard at E deck level above each exposed cheek. The two
+    # sloping rails are generated along with the treads in decks.py.
+    def guard(l,r,u,v):
+        n=max(1,round(((r-l)+(v-u))/.32))
+        box('shell','iron',(l+r)/2,(u+v)/2,deck+.914,r-l+.063,v-u+.063,.068)
+        for j in range(n+1):
+            box('shell','iron',l+(r-l)*j/n,u+(v-u)*j/n,deck,.032,.032,.914)
+    guard(left-.045,foot+.045,front-.045,front-.045)
+    guard(head+.045,foot+.045,back+.045,back+.045)
+    guard(foot+.045,foot+.045,front,back)
+    guard(left-.045,left-.045,front,tail)
+    guard(head+.045,head+.045,back+.09,tail)
 
 def fit(q,nav,batches,deck):
     def part(name,x,s,axis=(1,0)):

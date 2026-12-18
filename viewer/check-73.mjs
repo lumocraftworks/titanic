@@ -20,7 +20,7 @@ for(const link of links){
  if(!((n>=49&&n<=69)||(n>=105&&n<=110)||(n>=237&&n<=241)||(n>=250&&n<=254)||n===688))continue
  for(const [i,[deck,s,x,k]] of points.entries()){
    const key=id+'/'+(i+1),m=markers.get(key)
-   if([52,61].includes(n)||deck==='Orlop'){
+   if(n===61||deck==='Orlop'){
      assert.equal(m.near,'no',key)
      continue
    }

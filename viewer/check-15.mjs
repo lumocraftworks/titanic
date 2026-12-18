@@ -12,7 +12,7 @@ for(const [,lo,hi,x,bottom,top,w] of flights){
  assert.equal(top,c+Math.sign(x)*run/2)
 }
 // Check both sides of each shared threshold against the same datum.
-assert.equal(nav.portals.filter(([room])=>room!=='w').length,9)
+assert.equal(nav.portals.filter(([room])=>room!=='w').length,10)
 // Five once-fixed leaves now move. Test them closed, then swing them
 // against the reveals before measuring the remaining width.
 const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
@@ -25,7 +25,7 @@ for(const d of entries){
 }
 doors.advance(1)
 for(const [room,x,a,b] of nav.portals){
- // Both dining arches and the starboard Grand passage have no leaf.
+ // Both dining arches and both starboard Grand passages have no leaf.
  const open=room==='z'||(room==='e'&&x>0)
  const outside=x+Math.sign(x)*.31
  assert.equal(clear(outside,-a-.26,'E'),open,[room,x,a])

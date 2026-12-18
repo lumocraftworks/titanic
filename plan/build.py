@@ -9,6 +9,7 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'exterior'))
 from loft import ROWS
 from dining_profile import height as dining_height
+import forward299
 out=root/'docs/spaces'
 out.mkdir(exist_ok=True)
 def read(file):return json.loads((root/file).read_text())
@@ -22,9 +23,7 @@ def floor(d,s):
     h=levels[d]
     if d=='Roof':h=2.42 if s>200 else 6.2484 if s>50 else 8.6288
     if d=='D':
-        # Match the forward nine-foot headroom and converge at the well break.
-        h=dining_height(q,s)
-        h+=(q['levels']['U']-h)*min(1,max(0,-s/6.46))
+        h=forward299.height(q,s) if s<48 else dining_height(q,s)
     if d=='E':h=interp(q['passage']['profile'],s)
     if d in ('Hold','Lower','Orlop','Tunnel'):return h
     return h+interp(q['sheer'],s)
@@ -468,15 +467,29 @@ for ident,start,end in [('E054',48,56.79),('E055',56.79,62.8),('E056',62.8,88)]:
     add('E',start,end,*o['box'][2:],o['kind'],o['name'])
     fit=spaces.pop()
     o.update(box=fit['box'],strip=fit['strip'])
-for i in (49,50,51,111,118):
+for i in (49,50,51,101,111,118):
     link=links[i-1]
     link['spaces']=list(dict.fromkeys(o['id'] for d,s,x,*_ in link['points'] for o in locate(d,s,x)))
+# Study 297. Use the paired reception approaches, retaining the common
+# stair ID and nominal width. The axis itself hits the lamp and divider.
+centre=links[52-1]
+assert centre['name']=='Grand forward' and centre['spaces']==['D015','D013']
+(_,foot,_,lo),(_,turn,_,hi)=centre['points']
+assert (lo,hi)==('d','2')
+centre.update(points=[['D',round(s,4),hand*.79,k] for hand in (-1,1)
+                      for s,k in [(foot+1.14,lo),(turn-.22,hi)]],
+              grade='model · White Star divided stair · approach positions inferred')
 # The first flight runs to a shared landing spanning the two E reservations.
 assert links[48]['name']=='Grand forward' and links[48]['spaces']==['E055']
 links[48]['spaces'].append('E054')
 # Study 281. Midpoint adjacency alone does not open the lift hall.
-# Keep IDs and points until the forward transverse approach is resolved.
-for i,side,other in [(1117,'fore','E053'),(1136,'port','E011'),(1137,'starboard','E016')]:
+# Study 298. The White Star print supports the starboard crossing alone.
+gate=links[1137-1]
+assert gate['kind']=='open edge' and set(gate['spaces'])=={'E016','E054'}
+gate.update(name='Starboard passenger alley to lift lobby',width=q['passage']['doors'][0][3],
+            points=[['E',q['passage']['liftApproach'],byid['E016']['box'][2],'E']],
+            grade='White Star plan · approach shown, opening width inferred')
+for i,side,other in [(1117,'fore','E053'),(1136,'port','E011')]:
     gate=links[i-1]
     assert gate['kind']=='open edge' and set(gate['spaces'])=={other,'E054'}
     gate.update(kind='review',name='E lift hall · '+side+' approach unresolved',
@@ -884,6 +897,61 @@ for d in sorted((d for d in nav['leaves'] if d.get('study')==289),key=lambda d:d
         # the baths. The chart carries the alley to the back of the baths.
         places=['A02'+str(6+j),'A033']
     entrance289(number,'door',label,d['s'],d['x'],d['w'],places)
+# Study 299. Keep the original opening IDs and fit the two D alleys before
+# assigning new cross-passage edges. Leave unresolved cabin doors closed.
+p299,i299=forward299.PORT
+j299,t299=forward299.STBD
+a299,b299=forward299.CROSS
+fore299=forward299.FORE
+for n,band in [(7,forward299.PORT),(8,forward299.STBD)]:
+    fit282(n,(fore299,48,*band),deck='D')
+    room=byid[f'D{n:03}']
+    room['grade']='Love 006 · fitted alley · ends inferred'
+    # Follow the sheer knuckle rather than interpolating the entire strip.
+    room['strip'].insert(1,[40,*band,round(floor('D',40),4)])
+for n,l,r,edge,wing in [(9,-14,p299,2,i299),(10,t299,14,1,j299)]:
+    # Preserve the hull clipping of the outboard room bands.
+    room=byid[f'D{n:03}']
+    room['box']=[15.24,48,l,r]
+    room['returnBox']=[15.24,fore299,min(wing,room['box'][edge+1]),max(wing,room['box'][edge+1])]
+    for s in [fore299,fore299+.0001]:
+        w=round(boundary('D',s),4)
+        room['strip'].append([s,-w,w,round(floor('D',s),4)])
+    room['strip'].sort()
+    for row in room['strip']:row[edge]=wing if row[0]<=fore299 else room['box'][edge+1]
+fit282(65,(15.24,21.42,i299,3.32),(21.42,a299,i299,j299),
+       name='Forward baths and inboard accommodation · reserve',deck='D')
+fit282(66,(15.24,21.42,3.32,j299),deck='D')
+fit282(11,(b299,48,i299,j299),name='Baths and lavatories · uptake and fan reserve',deck='D')
+for n,key in [(1086,'D065'),(1056,'D011')]:
+    links[n-1]['name']=byid[key]['name']
+for n in (11,65,66):byid[f'D{n:03}']['grade']='estimate · forward partition study'
+add('D',a299,b299,i299,j299,'R','First-class forward cross passage')
+cross299=spaces[-1]
+assert cross299['id']=='D084'
+cross299.pop('doors')
+cross299['grade']='Love 006 · opening fitted'
+byid['D084']=cross299
+for n,(l,r) in zip((1226,699),forward299.mouths()):
+    edge=links[n-1]
+    assert edge['kind']=='open edge' and edge['points'][0][:2]==['D',48]
+    edge.update(points=[['D',48,(l+r)/2]],width=round(r-l,3),grade='model · Love 006 · end inferred')
+links[699].update(points=[['D',20.65,j299]],width=1.46)
+for n,x in [(813,p299),(814,t299),(1056,i299),(1086,i299)]:
+    point=links[n-1]['points'][0]
+    assert point[0]=='D' and abs(point[2]-x)<.4
+    point[2]=x
+# X1086 is still a theoretical access. The new terminus puts the cabin
+# bank, not the approach alley, on the far side of this unresolved wall.
+links[1085]['spaces']=['D065','D009']
+assert len(links)==1594
+for x,f,alley in [(i299,'p','D007'),(j299,'s','D008')]:
+    s=round((a299+b299)/2,3)
+    assert {o['id'] for o in locate('D',s,x)}=={'D084',alley}
+    links.append(dict(kind='open edge',name=cross299['name'],points=[['D',s,x]],
+        grade='model · Love 006 · fit inferred',width=round(b299-a299-2*forward299.HALF,3),
+        spaces=['D084',alley],face=f))
+
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 # Study 295. Preserve the atlas boundary at the earlier recess
 # reservation. Both sides are continuous open promenade on exhibit 14b.

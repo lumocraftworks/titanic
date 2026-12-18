@@ -7,7 +7,7 @@ import {assets} from './sections.js'
 
 const service=nav.stairs.filter(([n])=>n==='Service')
 assert.equal(service.length,4)
-assert.equal(nav.portals.length,10)
+assert.equal(nav.portals.length,11)
 for(const [i,[,lo,hi,...dimensions]] of service.entries()){
  assert.equal(lo+hi,'wdCBA'.slice(i,i+2))
  assert.deepEqual(dimensions,q.stewards.slice(3))

@@ -4,10 +4,9 @@ A,A057,Tank room and gallery,Open,No clear sample,Separate gallery and equipment
 B,B027,Third uptake and pantry,Open,No clear sample,Distinguish service floor from vertical casing in section,S18 · S239,https://rmstitanic.app/explore/?review=B027
 B,B029,Engine casing,Open,No clear sample,Distinguish service floor from vertical casing in section,S18 · S239,https://rmstitanic.app/explore/?review=B029
 D,D001,Forepeak store,Open,No walking area,Check the D stop of the C to E store ladder in section,S18 · S239,https://rmstitanic.app/explore/?review=D001
-D,D007,Longitudinal alley · port,Open,No walking area,Locate cabin passage between fore service spaces and D reception,S18 · S291 · S239,https://rmstitanic.app/explore/?review=D007
-D,D009,First-class forward rooms · port,Open,No walking area,Locate cabin passage between fore service spaces and D reception,S18 · S291 · S239,https://rmstitanic.app/explore/?review=D009
-D,D010,First-class forward rooms · starboard,Open,No walking area,Locate cabin passage between fore service spaces and D reception,S18 · S291 · S239,https://rmstitanic.app/explore/?review=D010
-D,D011,Baths and forward fan rooms,Open,No walking area,Trace fan trunks and bath access around the landing,S18 · S291 · S239,https://rmstitanic.app/explore/?review=D011
+D,D009,First-class forward rooms · port,Open,No walking area,Locate cabin passage between fore service spaces and D reception,S18 · S291 · S299 · S239,https://rmstitanic.app/explore/?review=D009
+D,D010,First-class forward rooms · starboard,Open,No walking area,Locate cabin passage between fore service spaces and D reception,S18 · S291 · S299 · S239,https://rmstitanic.app/explore/?review=D010
+D,D011,Baths and lavatories · uptake and fan reserve,Open,No walking area,Trace fan trunks and bath access around the landing,S18 · S291 · S299 · S239,https://rmstitanic.app/explore/?review=D011
 D,D049,Longitudinal alley · port,Open,No walking area,Trace the passage to second class stair landings and check the class boundary,S18 · S239,https://rmstitanic.app/explore/?review=D049
 D,D050,Longitudinal alley · starboard,Open,No walking area,Trace the passage to second class stair landings and check the class boundary,S18 · S239,https://rmstitanic.app/explore/?review=D050
 D,D051,Second-class after cabins · port,Open,No walking area,Trace the passage to second class stair landings and check the class boundary,S18 · S239,https://rmstitanic.app/explore/?review=D051
@@ -16,7 +15,7 @@ D,D055,Third-class after cabins · port,Open,No walking area,Check the third cla
 D,D056,Third-class after cabins · starboard,Open,No walking area,Check the third class stair return against the sanitary divisions,S18 · S239,https://rmstitanic.app/explore/?review=D056
 D,D058,Third-class after lavatories,Open,No walking area,Check the third class stair return against the sanitary divisions,S18 · S239,https://rmstitanic.app/explore/?review=D058
 D,D059,Afterpeak stores,Open,No walking area,Check the D stop of the C to E store ladder in section,S18 · S239,https://rmstitanic.app/explore/?review=D059
-D,D065,Forward fan room return,Open,No walking area,Trace fan trunks and bath access around the landing,S18 · S239,https://rmstitanic.app/explore/?review=D065
+D,D065,Forward baths and inboard accommodation · reserve,Open,No walking area,Trace fan trunks and bath access around the landing,S18 · S299 · S239,https://rmstitanic.app/explore/?review=D065
 F,F025,Swimming bath · basin,Open,Pool basin,Check X724 and X725 from dry land and keep the basin out of ordinary walking,SB87–89 S33 · S239,https://rmstitanic.app/explore/?review=F025
 Orlop,Orlop001,Forepeak stores,Open,No walking area,Establish where storage ends and the trimming tank begins in section,S18 · S239,https://rmstitanic.app/explore/?review=Orlop001
 Orlop,Orlop002,No. 1 cargo orlop,Open,No walking area,Check hatch trunk and ladder stops before placing a tween deck,S18 · S239,https://rmstitanic.app/explore/?review=Orlop002

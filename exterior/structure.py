@@ -31,13 +31,19 @@ def structure(q,batches,deck,nav,fore):
         if name.startswith('Engineers '):
             from passage import height
             rise=height(q,x if axis else v)-q.levels[lo]
-        n=ceil(rise/q.maxRiser)
+        if name=='Racquets D':
+            from forward299 import height as landing299
+            rise=landing299(q,v)-q.levels[lo]
+        n=q.bathRisers.get(name,ceil(rise/q.maxRiser))
+        if name.startswith('Grand '):
+            from grand import risers
+            n=risers(q,name,lo,hi,n)
         def point(c,t,z):
             a=u+(v-u)*t
             X,S=(a,c) if axis else (c,a)
             if not axis and name.startswith('Grand '):
-                from grand import fan
-                X,S=fan(q.grandCurves[name.split()[1]],w,u,v,t,c*2/w)
+                from grand import fan,curve
+                X,S=fan(curve(q,name.split()[1],lo),w,u,v,t,c*2/w)
             return X,-S,deck(X,S,lo)+z
         if name.startswith('Grand'):
             from grand import balustrade,divider
@@ -77,6 +83,7 @@ def structure(q,batches,deck,nav,fore):
                     z=t*rise
                     d.rod('iron',point(c,t,z),point(c,t,z+.486),.021,True)
             for t in [0,1]:
+                if name=='Baths upper' and j>0 and t==0:continue
                 d.rod('iron',point(c,t,t*rise-.018),point(c,t,t*rise+.082),.055,True)
                 d.rod('deck',point(c,t,t*rise+stock['railHeight']-.009),point(c,t,t*rise+stock['railHeight']+.045),.043,True)
     from grand import finish

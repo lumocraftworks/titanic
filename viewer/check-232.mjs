@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Vector3,Raycaster} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {q,nav,sheer,views,shortcuts,clear} from './walk.js'
+import {q,nav,grandCurve,sheer,views,shortcuts,clear} from './walk.js'
 
 const [,,half,,r]=q.grand.forward, published=16*.3048
 assert(2*(r+q.grandCurves.forward.flare+q.newelRadius)<published&&2*half>published)
@@ -15,9 +15,9 @@ for(const [region,key] of [['bridge','forward'],['after','after']]){
  const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
  scene.updateMatrixWorld(true)
  const [a,run,w,len,radius]=q.grand[key]
- const {flare}=q.grandCurves[key]
  for(const [index,[name,lo,hi,x,start,end,width,cross]] of nav.stairs.entries()){
    if(!name.startsWith('Grand')||Math.abs((cross?x:start)-a)>run+len+.01)continue
+   const {flare}=grandCurve(key,lo)
    const prefix=region+'.Detail.Craft.Detail.Stair.'+String(index).padStart(2,'0')+'.'
    function mesh(mat){
      const m=scene.children.find(o=>o.userData.name===prefix+mat)
@@ -26,11 +26,14 @@ for(const [region,key] of [['bridge','forward'],['after','after']]){
      return m
    }
    const wood=mesh('deck'),metal=mesh('buff')
-   const rise=q.levels[hi]-q.levels[lo],n=Math.ceil(rise/q.maxRiser)
+   const rise=q.levels[hi]-q.levels[lo]
+   const n=lo==='d'?q.grandCurves.reception.risers[0]:
+     lo==='2'?q.grandCurves.reception.risers[1]:Math.ceil(rise/q.maxRiser)
+   assert(rise/n<=q.maxRiser)
    for(const side of cross?[Math.sign(start)]:[-1,1]){
      const pos=t=>{
-       const X=cross?start+t*(end-start):side*(radius+flare*(1-t)**1.55)
-       const S=cross?a+len:a+len+(1-t)*run
+       const X=cross?start+t*(end-start):side*(width/2+flare*(1-t)**1.55)
+       const S=cross?x+width/2:end+(1-t)*(start-end)
        return new Vector3(X,q.levels[lo]+t*rise+sheer(S)-q.camber*(2*X/q.beam)**2,S)
      }
      for(const t of [0,1]){
@@ -62,6 +65,6 @@ for(const [region,key] of [['bridge','forward'],['after','after']]){
 }
 assert.equal(posts,42)
 assert.equal(joints,14)
-assert.equal(flowers,100)
+assert.equal(flowers,102)
 assert.equal(leaves,116)
 console.log(posts,'finials,',joints,'shared joints,',flowers,'flowers and',leaves,'leaves on both Grand Staircases')

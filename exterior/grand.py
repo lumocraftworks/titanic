@@ -10,6 +10,20 @@ def wells(q):
         a,run,width,landing,half=data
         yield key,a,a+landing,a+landing+run,width,half
 
+def curve(q,key,low):
+    # The upward run from E has square ends. D extends into reception.
+    if key=='forward' and low in ('e','d'):
+        key='lower' if low=='e' else 'reception'
+    return q.grandCurves[key]
+
+def risers(q,name,lo,hi,minimum):
+    # At D the passenger plan gives distinct central and return counts.
+    if (name,lo,hi) not in [('Grand forward','d','2'),('Grand return','2','C')]:
+        return minimum
+    count=q.grandCurves['reception']['risers'][0 if lo=='d' else 1]
+    assert count>=minimum
+    return count
+
 def fan(curve,w,u,v,t,f):
     # t runs up the flight, f goes from port (-1) to starboard (+1).
     return (f*(w/2+curve['flare']*(1-t)**1.55),
@@ -18,17 +32,21 @@ def fan(curve,w,u,v,t,f):
 def treads(q,face,key,lo,hi,u,v,w,n):
     z=q.levels[lo]
     rise=(q.levels[hi]-z)/n
+    shape=curve(q,key,lo)
+    # Only flared steps need twenty chords. On E keep the centre seam
+    # so both panels follow the crown of the deck.
+    half=10 if shape['flare'] or shape['bow'] else 1
     def point(i,j,h):
-        return (*fan(q.grandCurves[key],w,u,v,i/n,j/10),z+h)
+        return (*fan(shape,w,u,v,i/n,j/half),z+h)
     for i in range(n):
         h=(i+1)*rise
-        for j in range(-10,10):
+        for j in range(-half,half):
             a,b,c,d=[point(k,l,h) for k,l in [(i,j),(i,j+1),(i+1,j+1),(i+1,j)]]
             face('shell','deck',[a,b,c,d])
             face('shell','deck',[b,a,point(i,j,h-rise),point(i,j+1,h-rise)])
             face('shell','deck',[point(k,l,k*rise-.092) for k,l in
                   [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]])
-        for j in [-10,10]:
+        for j in [-half,half]:
             face('shell','deck',[point(i,j,h),point(i+1,j,h),
                 point(i+1,j,h-.092),point(i,j,h-rise-.092)])
 
@@ -56,19 +74,23 @@ def halls(q,routes,area,solid,box,face):
         start=48 if fore else 129
         for low,high,turn in zip(levels,levels[1:],turns):
             # Use more risers on the longer centre stair.
-            mid=Z[low]+(Z[high]-Z[low])*.60
+            lower=curve(q,key,low)
+            steps=lower.get('risers',(3,2))
+            mid=Z[low]+(Z[high]-Z[low])*steps[0]/sum(steps)
             assert abs(mid-Z[turn])<.0001
-            area(turn,a+.21,m,-r,r)
-            box('shell','deck',0,(a+m)/2,mid-.106,2*r,m-a,.106)
+            half=lower.get('half',r)
+            foot=lower.get('foot',b)
+            area(turn,a+.21,m,-half,half)
+            box('shell','deck',0,(a+m)/2,mid-.106,2*half,m-a,.106)
             if fore and low in ('A','d'):
                 routes.setdefault('divided',[]).append(len(routes['stairs']))
-                endpost=b+q.grandCurves[key]['bow']
+                endpost=foot+lower['bow']
                 envelope=.53 if low=='d' else .15
                 routes['obstacles'].extend([[low,endpost-envelope,endpost+envelope,-envelope,envelope],
                                             [turn,m-.095,m+.095,-.095,.095]])
-            routes['stairs'].append(['Grand '+key,low,turn,0,b,m,2*r])
+            routes['stairs'].append(['Grand '+key,low,turn,0,foot,m,2*half])
             for side in [-1,1]:
-                routes['stairs'].append(['Grand return',turn,high,(a+m)/2,side*r,side*w,m-a,'x'])
+                routes['stairs'].append(['Grand return',turn,high,(a+m)/2,side*half,side*w,m-a,'x'])
         for level in levels:
             if fore:
                 # The B baize doors, D reception wings and E baths are
@@ -95,10 +117,15 @@ def halls(q,routes,area,solid,box,face):
                     box('shell','deck',(l+x)/2,(u+v)/2,z-.12,x-l,v-u,.12)
                 if level=='e':
                     s,foot,head,span=q.bathStair
+                    # The port flight drops forward through E, then turns
+                    # under the landing. Cut both runs and the square turn.
+                    tail=curve(q,key,'e')['foot']
+                    left=head-span
                     slab(-width,width,start,s-span/2)
-                    slab(-width,width,s+span/2,end)
-                    slab(-width,head,s-span/2,s+span/2)
+                    slab(-width,left,s-span/2,tail)
                     slab(foot,width,s-span/2,s+span/2)
+                    slab(head,width,s+span/2,tail)
+                    slab(-width,width,tail,end)
                 elif bottom:slab(-width,width,start,end)
                 else:
                     slab(-width,width,start,a)
@@ -119,10 +146,8 @@ def halls(q,routes,area,solid,box,face):
                         face('shell','deck',[P(x,u),P(y,v),P(y,v,-.12),P(x,u,-.12)])
             if level in ('C','d','e'):
                 if level=='d':
-                    for left,right in [(-width,5.19),(6.41,width)]:
-                        box('shell','chalk',(left+right)/2,start,z,right-left,.105,h)
-                        routes['obstacles'].append([level,start-.04,start+.04,left,right])
-                    box('shell','chalk',5.8,start,z+2.18,1.22,.105,h-2.18)
+                    from forward299 import entrance
+                    entrance(routes,box,width,start,z,h)
                 elif level=='e':box('shell','chalk',0,start,z,2*width,.105,h)
             for s in [start,end]:
                 if level=='B':continue # B entrances in cabins41 and mid42
@@ -201,7 +226,8 @@ def halls(q,routes,area,solid,box,face):
                     for k in range(10):
                         box('bridge','buff',x+(k-4.5)*.134,back-.031,z,.021,.025,2.16)
             if level!='T' and level!='A' and bottom:
-                routes['obstacles'].append([level,a+.21,b-.21,-w+.21,w-.21])
+                stop=curve(q,key,level).get('foot',b)
+                routes['obstacles'].append([level,a+.21,stop-.21,-w+.21,w-.21])
         # E side doors connect to the working passage and accommodation alley.
         if fore:
             end=62.80

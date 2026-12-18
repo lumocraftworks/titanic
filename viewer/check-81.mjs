@@ -17,7 +17,7 @@ for(const [id,n,d,kind,k,x,s,gap] of offsets){
  assert.equal(d,deck)
  if(!gap)continue
  assert(Math.abs(Math.hypot(x-u,s-station)-Number(gap))<.002,key)
- if(kind==='Paired stair lanes')assert(['X052','X061'].includes(id))
+ if(kind==='Paired stair lanes')assert.equal(id,'X061')
  else assert.equal(kind,'Offset crossing in both directions')
 }
 assert.equal(pending.size,0)

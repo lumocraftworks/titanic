@@ -145,7 +145,7 @@ for(const k of Object.keys(boundaries)){
  const lift=nav.obstacles.find(([level,a,b,l,r])=>level===k&&l<0&&r>0&&Math.abs(a-q.liftFront)<.01)
  const well=nav.wells.find(([level,a])=>level===k&&a===lift[2])
  const stair=nav.stairs.find(([name,level])=>level===k&&name==='Grand forward')
- const rows=nav.obstacles.filter(([lev,a,b,l,r])=>lev===k&&l<.43&&r>.43&&a>stair[4]&&a<67)
+ const rows=nav.obstacles.filter(([lev,a,b,l,r])=>lev===k&&l<.43&&r>.43&&a>stair[4]+(k==='d'?q.grandCurves.reception.bow:0)&&a<67)
  const [,a,b]=rows.sort((u,v)=>u[1]-v[1])[0]
  const wall=k==='e'||b-a>=.15?a:(a+b)/2
  function hit(x,s,mat,max){
@@ -166,7 +166,7 @@ for(const k of Object.keys(boundaries)){
  const current=[lift[1],lift[2],stair[4],wall]
  near(wall,boundaries[k])
  near(lift[1],q.liftFront)
- for(let j=0;j<3;j++)near(current[j],trial[j])
+ for(let j=0;j<3;j++)near(current[j],k==='e'&&j===2?q.grandCurves.lower.foot:trial[j])
  console.log(k,'model',fmt(current),'span',fmt([wall-lift[1]]),'trial minus model',fmt(current.map((v,j)=>trial[j]-v)))
 }
 console.log(rays,'shell rays verified against A–E navigation')
@@ -196,7 +196,7 @@ for(const deck of ['T','A','B','C','d','e']){
  const hits=proposed.map(([name,u,v])=>name+' '+blockers.filter(([,a,b])=>overlap(a,b,u,v)>0).length)
  console.log('Current footprint intersections',deck,hits.join(', '))
 }
-const bath=nav.stairs.find(([label,,dest])=>label==='Baths'&&dest==='e')
+const bath=nav.stairs.find(([label])=>label==='Baths')
 const [,,,axis,,,width]=bath
 const piano=nav.obstacles.find(([k,a,b,l,r])=>k==='d'&&l<q.passenger.grandPiano[0]&&r>q.passenger.grandPiano[0]&&a<q.passenger.grandPiano[1]&&b>q.passenger.grandPiano[1])
 const [,pa,pb,pl,pr]=piano

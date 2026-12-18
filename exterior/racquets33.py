@@ -1,8 +1,9 @@
 """Squash court and spectator route. Stations in metres aft of the break."""
 from fittings import Parts
+import forward299
 from detail33 import turn
 
-def build(q,nav,area,solid,box):
+def build(q,nav,area,solid,box,face):
     D,E,F,G='d','CourtE','Gallery','Racquet'
     z=q.levels
     a,b,r,edge,c=q.racquets
@@ -17,27 +18,12 @@ def build(q,nav,area,solid,box):
         solid(d,u,v,x-.04,x+.04,h)
     def cross(d,s,l,t,h):
         solid(d,s-.04,s+.04,l,t,h)
-    slab(D,15.24,48,5.15,6.45)
-    slab(D,19.92,21.42,3.32,5.15)
-    slab(D,15.4,16.65,3.32,5.15,False)
-    slab(D,16.65,19.92,4.56,5.15,False)
-    side(D,6.45,15.24,48,3.09)
-    side(D,5.15,15.24,19.92,3.09)
-    side(D,5.15,21.42,48,3.09)
-    side(D,3.32,15.4,21.42,3.09)
-    cross(D,15.4,3.32,5.15,3.09)
-    cross(D,21.42,3.32,5.15,3.09)
-    cross(D,15.28,5.15,6.45,3.09)
-    box('shell','deck',5.8,31.62,z[D]+3.055,1.3,32.76,.035)
-    box('shell','deck',4.235,18.41,z[D]+3.055,1.83,6.02,.035)
-    for d,right,last in [(E,5.95,21.42),(F,5.29,end)]:
-        h=z[D if d==E else E]-z[d]-.11
-        side(d,right,15.4,last,h)
-        cross(d,15.4,3.32 if d==E else r,right,h)
-        cross(d,last,3.32 if d==E else r,right,h)
-        # Guard the narrow return beside both flights.
-        solid(d,16.65,19.92,4.54,4.6,1,'deck')
-    side(E,3.32,15.4,21.42,2.64)
+    forward299.build(q,nav,area,face)
+    h=z[E]-z[F]-.11
+    side(F,5.29,15.4,end,h)
+    for s in (15.4,end):cross(F,s,r,5.29,h)
+    # Guard the narrow return beside both flights.
+    for d in (E,F):solid(d,16.65,19.92,4.54,4.6,1,'deck')
     slab(E,15.4,16.65,3.32,5.95)
     slab(E,16.65,19.92,4.56,5.95)
     slab(E,19.92,21.42,3.32,5.95)
@@ -106,13 +92,24 @@ def fit(q,batches,deck):
             p=part('Bracket',x,s,'Racquet')
             k=1 if x<0 else -1
             p.pipe('iron',[(0,0,4.01),(.06*k,0,4.21),(.19*k,0,4.37),(.44*k,0,4.53)],.029,True)
-    # Handrail and skirting, skirting and continuous handrail in the D approach.
-    for i in range(15):
-        s=22.32+1.65*i
-        for x,k in [(5.205,1),(6.395,-1)]:
-            p=part('Rail',x,s,'d')
-            dz=deck(x,s+1.65,'d')-deck(x,s,'d')
-            p.rod('deck',(k*.053,0,.94),(k*.053,-1.65,.94+dz),.03,True,12)
-            p.rod('buff',(0,0,.87),(k*.053,0,.92),.013,True)
-            p.box('deck',0,0,0,.023,.047,.84,True)
-            p.girder('deck',(0,0,.071),(0,-1.65,.071+dz),.03,.14,True)
+    # Provisional rail and skirting. Keep both cross-alley openings clear.
+    from math import ceil
+    a,b=forward299.CROSS
+    for left,right in (forward299.PORT,forward299.STBD):
+        for wall,k in [(left,1),(right,-1)]:
+            x=wall+k*.052
+            inner=k*wall>0
+            start=21.46 if inner and wall>0 else forward299.FORE+.04
+            spans=[(start,a-.04),(b+.04,47.94)] if inner else [(start,47.94)]
+            for u,v in spans:
+                n=ceil((v-u)/1.65)
+                for i in range(n):
+                    s,t=(u+(v-u)*j/n for j in (i,i+1))
+                    def level(y):
+                        return deck(x,y,'d')+forward299.height(q,y)-q.levels['d']
+                    p=Parts(batches,'Racquets.Rail','bridge',(x,s,level(s)))
+                    dz=level(t)-level(s)
+                    p.rod('deck',(k*.053,0,.94),(k*.053,s-t,.94+dz),.03,True,10)
+                    p.rod('buff',(0,0,.87),(k*.053,0,.92),.013,True)
+                    p.box('deck',0,0,0,.023,.047,.84,True)
+                    p.girder('deck',(0,0,.071),(0,s-t,.071+dz),.03,.14,True)

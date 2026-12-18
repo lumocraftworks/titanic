@@ -1,0 +1,91 @@
+"""Forward D first-class alleys. Love 006 fitted controls, see study 299."""
+from math import ceil
+
+# Reference planes at the centres of the linings, before 40 mm half thickness.
+PORT=(-6.74,-5.51)
+STBD=(5.42,6.68)
+CROSS=(25.88,26.88)
+FORE=19.44
+HALF=.04
+
+def height(q,s):
+    # Share E's inclined overhead. Endpoint stations and linearity inferred.
+    cfg=q['passage'] if isinstance(q,dict) else q.passage
+    (a,h),(b,k)=cfg['profile'][:2]
+    return h+(k-h)*min(1,max(0,(s-a)/(b-a)))+9*.3048
+
+def mouths():
+    return [(l+HALF,r-HALF) for l,r in (PORT,STBD)]
+
+def entrance(nav,box,width,start,z,h):
+    (l,r),(u,v)=mouths()
+    for a,b in [(-width,l),(r,u),(v,width)]:
+        box('shell','chalk',(a+b)/2,start,z,b-a,.105,h)
+        nav['obstacles'].append(['d',start-.0525,start+.0525,a,b])
+    for a,b in mouths():
+        box('shell','chalk',(a+b)/2,start,z+2.18,b-a,.105,h-2.18)
+
+def build(q,nav,area,face):
+    p,i=PORT
+    j,t=STBD
+    a,b=CROSS
+    def block(mat,l,r,u,v,lower,upper):
+        # face() adds sheer and camber once. Follow the sheer knuckle at 40.
+        nx=ceil((r-l)/2.8)
+        ns=ceil((v-u)/3.1)
+        cuts=sorted(set([u+(v-u)*k/ns for k in range(ns+1)]+[s for s,_ in q.sheer if u<s<v]))
+        for U,V in zip(cuts,cuts[1:]):
+            for k in range(nx):
+                L,R=(l+(r-l)*n/nx for n in (k,k+1))
+                def plane(f):return [(x,s,f(s)) for x,s in [(L,V),(R,V),(R,U),(L,U)]]
+                A,B=plane(lower),plane(upper)
+                face('shell',mat,A[::-1])
+                face('shell',mat,B)
+                for m in range(4):face('shell',mat,[A[m-1],A[m],B[m],B[m-1]])
+    def top(s):return q.levels['C']-.11
+    def base(s):return height(q,s)
+    def underside(s):return base(s)-.12
+    def floor(l,r,u,v):block('deck',l,r,u,v,underside,base)
+    def cover(l,r,u,v):block('deck',l,r,u,v,lambda s:top(s)-.035,top)
+    def wall(l,r,u,v):
+        nav['obstacles'].append(['d',u,v,l,r])
+        block('chalk',l,r,u,v,base,top)
+    def side(x,u,v):wall(x-HALF,x+HALF,u,v)
+    def end(s,l,r):wall(l,r,s-HALF,s+HALF)
+    # passage.corridor already builds the shared 120 mm slab along both E
+    # passages. Fill only the missing spans to avoid double floors.
+    edge=q.passage['centre']+q.passage['width']/2
+    x,w,_=q.passage['starboard']
+    assert q.passage['centre']-q.passage['width']/2<p<i<edge<j<x-w/2<t<x+w/2
+    floor(j,t,FORE,21.52)
+    floor(j,x-w/2,21.52,48)
+    floor(edge,j,a,b)
+    for l,r in [PORT,STBD]:
+        area('d',FORE,48,l,r)
+        cover(l,r,FORE,48)
+        end(FORE,l,r)
+    area('d',a,b,i,j)
+    cover(i,j,a,b)
+    for y in (a,b):end(y,i,j)
+    for y in (p,t):side(y,FORE,48)
+    for y,s in [(i,FORE),(j,21.42)]:
+        side(y,s,a)
+        side(y,b,48)
+    # Preserve the current stair footprint until D and E stair symbols can
+    # both be reconciled. Only the landing after the top tread is walkable.
+    area('d',19.92,21.42,3.32,j)
+    floor(3.32,j,19.92,21.42)
+    floor(3.32,5.95,15.4,16.65)
+    floor(4.56,5.95,16.65,FORE)
+    floor(4.56,j,FORE,19.92)
+    cover(3.32,j,15.4,21.42)
+    side(j,15.4,19.92)
+    side(3.32,15.4,21.42)
+    for s in (15.4,21.42):end(s,3.32,j)
+    # Bring the E return up to the new soffit. CourtE remains on its own datum.
+    for x in (3.32,5.95):
+        block('chalk',x-HALF,x+HALF,15.4,21.42,lambda s:q.levels['CourtE'],underside)
+        nav['obstacles'].append(['CourtE',15.4,21.42,x-HALF,x+HALF])
+    for s in (15.4,21.42):
+        block('chalk',3.32,5.95,s-HALF,s+HALF,lambda s:q.levels['CourtE'],underside)
+        nav['obstacles'].append(['CourtE',s-HALF,s+HALF,3.32,5.95])

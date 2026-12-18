@@ -1,6 +1,4 @@
 id,point,deck,finding,level,starboard_m,station_m,offset_m
-X052,1,D,Paired stair lanes,d,0.79,60.900000000000006,0.79
-X052,2,D,Paired stair lanes,2,0.79,57.760000000000005,0.79
 X061,1,A,Paired stair lanes,A,0.79,60.900000000000006,0.79
 X061,2,A,Paired stair lanes,5,0.79,57.760000000000005,0.79
 X1000,1,F,No paired offset established,,,,
@@ -70,7 +68,6 @@ X1133,1,D,No paired offset established,,,,
 X1134,1,Boat,Offset crossing in both directions,T,-5.45,24,2.815
 X1135,1,Boat,Offset crossing in both directions,T,5.45,24,2.815
 X1136,1,E,No paired offset established,,,,
-X1137,1,E,No paired offset established,,,,
 X1143,1,F,No paired offset established,,,,
 X1144,1,F,No paired offset established,,,,
 X1149,1,C,No paired offset established,,,,
@@ -118,7 +115,6 @@ X122,3,E,No paired offset established,,,,
 X122,4,F,No paired offset established,,,,
 X122,5,G,No paired offset established,,,,
 X122,6,Orlop,No paired offset established,,,,
-X1226,1,D,No paired offset established,,,,
 X1229,1,E,No paired offset established,,,,
 X123,1,C,No paired offset established,,,,
 X123,2,D,No paired offset established,,,,

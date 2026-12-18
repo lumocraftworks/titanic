@@ -21,7 +21,7 @@ try{
    }
    await click('#views')
    await click('#reviewOpen')
-   assert.match(await p.innerText('#reviewCount'),/960 records/)
+   assert.match(await p.innerText('#reviewCount'),/961 records/)
    await p.selectOption('#reviewFlag','Located passed')
    await p.fill('#reviewSearch','C129')
    await click('#reviewList details:first-child summary')
@@ -38,7 +38,11 @@ try{
    await click('#reviewGroups button:nth-child(5)')
    await p.fill('#reviewSearch','X049/2')
    assert.match(await p.innerText('#reviewCount'),/^0 records/)
-   await p.fill('#reviewSearch','X052/2')
+   for(const i of [1,2,3,4]){
+     await p.fill('#reviewSearch','X052/'+i)
+     assert.match(await p.innerText('#reviewCount'),/^0 records/)
+   }
+   await p.fill('#reviewSearch','X061/2')
    assert.match(await p.innerText('#reviewList'),/landings/)
    // Study 216 reaches the lift approach, while the port F alley
    // still crosses away from the registered midpoint.

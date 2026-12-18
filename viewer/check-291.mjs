@@ -1,4 +1,4 @@
-// Measured controls only. No new walk surfaces or access edges.
+// Measured controls with the study 299 approach and combined D/E surface.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -95,18 +95,18 @@ assert(near(fit.P(2707),29.95,.02))
 assert(fit.P(2681)<q.funnels[0]&&q.funnels[0]<fit.P(1775))
 const stair=nav.stairs.find(r=>r[0]==='Racquets D')
 assert(fit.S(3131)>stair[5]+3&&fit.S(2954)>stair[5]+5.9)
-for(const id of ['D007','D009','D010','D011']){
+for(const id of ['D009','D010','D011']){
  const [a,b,l,r]=atlas.spaces.find(s=>s.id===id).box
  assert(!nav.areas.some(([k,c,d,u,v])=>k==='d'&&Math.min(b,d)>Math.max(a,c)&&Math.min(r,v)>Math.max(l,u)),id)
 }
 for(const id of ['X699','X700','X813','X814','X1056','X1086','X1226']){
  const [,s,x]=atlas.links.find(l=>l.id===id).points[0]
- assert.equal(clear(x,-s,'d'),['X699','X700'].includes(id),id)
+ assert.equal(clear(x,-s,'d'),['X699','X700','X1226'].includes(id),id)
 }
 for(const sign of [-1,1]){
  const p={x:sign*5.80,y:-49,level:'d'}
  move(p,0,29)
- assert(sign<0 ? -p.y>48.24 : near(-p.y,20),JSON.stringify(p))
+ assert(near(-p.y,20),JSON.stringify(p))
 }
 
 const layers=[]
@@ -155,16 +155,16 @@ const offsets=[]
 for(const sign of [-1,1]){
  const x=sign*5.8,point=(s,h)=>new Vector3(x,floor(x,-s,'d')+h,s)
  const wall=cast(point(48.5,1.65),point(47.5,1.65))
- if(sign<0)assert(wall.length&&name(wall[0])==='shell.chalk'&&near(wall[0].point.z,48.0525))
- else assert(!wall.length)
+ assert(!wall.length)
  for(let i=0;i<112;i++){
    const s=19.90+i*.25
-   assert.equal(clear(x,-s,'d'),sign>0)
+   assert(clear(x,-s,'d'))
    const hit=cast(point(s,1.90),point(s,-.1))[0]
    assert(hit&&name(hit)==='shell.deck',[sign,s])
    const dz=hit.point.y-floor(x,-s,'d')
-   assert(near(dz,sign<0?trial(s)-q.levels.d:0,.003),[sign,s,dz])
-   if(sign<0)offsets.push(dz)
+   assert(near(floor(x,-s,'d')-floor(x,-s,'E'),9*.3048))
+   assert(near(dz,0,.003),[sign,s,dz])
+   offsets.push(dz)
  }
 }
-console.log(rays,'aperture rays, 224 floor samples, port overhead offset range',Math.min(...offsets),Math.max(...offsets))
+console.log(rays,'aperture rays, 224 floor samples, D deck floor error range',Math.min(...offsets),Math.max(...offsets))

@@ -62,7 +62,7 @@ def report(atlas,routes,levels,out,near):
             if samples:
                 gap,k,u,v=min(samples)
                 write([key,j,d,'Offset crossing in both directions',k,round(u,3),round(v,3),round(gap,3)])
-            elif key in ('X052','X061'):
+            elif key=='X061':
                 # Preserve the geometric centre. Check both 790 mm lanes
                 # on the named landing, excluding numeric flight levels.
                 for hand in (-1,1):

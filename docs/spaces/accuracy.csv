@@ -264,13 +264,13 @@ D003,D,Firemen’s watch quarters · starboard,inquiry · comparative D plan · 
 D004,D,Crew washroom · port,inquiry · comparative D plan · fit inferred,5.26,2.05,X1054,,,,unreviewed,S18,,,,individual boundaries and access,,
 D005,D,Crew washroom · starboard,inquiry · comparative D plan · fit inferred,5.26,2.05,X1055,,,,unreviewed,S18,,,,individual boundaries and access,,
 D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X122 X123,unreviewed,S18,,,,individual boundaries and access,,
-D007,D,Longitudinal alley · port,plan envelope,32.76,1.3,,,,X813 X1056 X1086 X1226,unreviewed,S18,,,,individual boundaries and access,,
-D008,D,Longitudinal alley · starboard,plan envelope,32.76,1.3,X699 X700,,,X814,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
-D009,D,First-class forward rooms · port,estimate,32.76,7.55,,,,X813,unreviewed,S18,,,,individual boundaries and access,,
-D010,D,First-class forward rooms · starboard,estimate,32.76,7.55,,,,X814,unreviewed,S18,,,,individual boundaries and access,,
-D011,D,Baths and forward fan rooms,estimate,26.58,10.3,,,,X1056,unreviewed,S18,,,,individual boundaries and access,,
+D007,D,Longitudinal alley · port,Love 006 · fitted alley · ends inferred,28.56,1.23,X1226 X1595,,,X813 X1056,unreviewed,S18,,,,individual boundaries and access,,
+D008,D,Longitudinal alley · starboard,Love 006 · fitted alley · ends inferred,28.56,1.26,X699 X700 X1596,,,X814,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
+D009,D,First-class forward rooms · port,estimate,32.76,7.26,,,,X813 X1086,unreviewed,S18,,,,individual boundaries and access,,
+D010,D,First-class forward rooms · starboard,estimate,32.76,7.32,,,,X814,unreviewed,S18,,,,individual boundaries and access,,
+D011,D,Baths and lavatories · uptake and fan reserve,estimate · forward partition study,21.12,10.93,,,,X1056,unreviewed,S18,,,,individual boundaries and access,,
 D012,D,Port first-class gangway entrance,plan envelope,11.75,6.4,X350 X351,X950 X951,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
-D013,D,Forward Grand and lift landing,plan envelope,11.75,15.2,X050 X051 X052 X053 X054 X350 X353 X699,,X130 X131 X134 X135 X138 X139,X1226,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+D013,D,Forward Grand and lift landing,plan envelope,11.75,15.2,X050 X051 X052 X053 X054 X350 X353 X699 X1226,,X130 X131 X134 X135 X138 X139,,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
 D014,D,Starboard first-class gangway entrance,plan envelope,11.75,6.4,X353 X354,X984 X985,,,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
 D015,D,First-class reception room,plan envelope,5.4,28,X052 X351 X354,,,X815 X816,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
 D016,D,First-class reception room wing · port,plan envelope,8.1484,10.95,X352,,,X815,reception,INQ SB77 PIANO S25,83 ft incl stair,25.2984 m incl stair,,furniture offsets and orientation,2026-12-15,2026-12-15
@@ -337,7 +337,7 @@ E012,E,Working passage 122.5,plan envelope,2.5908,5.3508,X840 X1532,,,X1188 X119
 E013,E,Working passage 125.09,plan envelope,21.7092,2.5908,X842 X1106 X1151 X1501,,,X167 X841 X843 X1192 X1193,unreviewed,S18,,,,individual boundaries and access,,
 E014,E,Working passage 146.8,plan envelope,2.5908,5.3508,X1213,,,X844 X1189 X1193 X1196 X1230,unreviewed,S18,,,,individual boundaries and access,,
 E015,E,Working passage 149.39,plan envelope,12.5592,2.5908,X846 X847,,,X171 X197 X323 X845 X1114 X1196 X1197,unreviewed,S18,,,,individual boundaries and access,,
-E016,E,Starboard passenger alley 15.7,plan envelope,34.48,1.34,X848 X849 X1137,,,X1094,unreviewed,S18,,,,individual boundaries and access,,
+E016,E,Starboard passenger alley 15.7,plan envelope,34.48,1.34,X848 X849,,,X1094 X1137,unreviewed,S18,,,,individual boundaries and access,,
 E017,E,Starboard passenger alley 55.9,plan envelope,66.6,1.34,X850 X851 X852 X859 X1160,,,X165 X1091 X1112 X1113 X1176 X1198 X1216,unreviewed,S18,,,,individual boundaries and access,,
 E018,E,Starboard passenger alley 122.5,plan envelope,1.34,2.8,,,,X853 X1209 X1214 X1216 X1217,unreviewed,S18,,,,individual boundaries and access,,
 E019,E,Starboard passenger alley 123.84,plan envelope,22.96,1.34,X854 X855 X1152 X1502,,,X168 X1107 X1217 X1218 X1231,unreviewed,S18,,,,individual boundaries and access,,
@@ -375,8 +375,8 @@ E050,E,Second-class turbine-side cabins,estimate,5.8,5.02,X855,,,,unreviewed,S18
 E051,E,Second-class turbine-side cabins,estimate,1.34,5.02,,,,X856,unreviewed,S18,,,,individual boundaries and access,,
 E052,E,Second-class turbine-side cabins,estimate,13.81,6.48,X857,,,,unreviewed,S18,,,,individual boundaries and access,,
 E053,E,"Forward service, linen and casing",plan envelope,26.58,10.6646,X1117 X1529,,,X213 X217 X290 X1087 X1093 X1094,unreviewed,S18,,,,individual boundaries and access,,
-E054,E,Forward Grand Staircase and lifts,plan envelope,8.79,10.6646,X049 X050 X051 X1117 X1136 X1137,,X130 X134 X138,,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-E055,E,Forward Grand Staircase and lifts,plan envelope,6.01,10.6646,X049 X101 X111 X118 X858 X859 X1118,,,X1175 X1176,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+E054,E,Forward Grand Staircase and lifts,plan envelope,8.79,10.6646,X049 X050 X051 X1117 X1136,,X130 X134 X138,X1137,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+E055,E,Forward Grand Staircase and lifts,plan envelope,6.01,10.6646,X049 X111 X118 X858 X859 X1118,,,X101 X1175 X1176,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
 E056,E,Baths and second uptake,plan envelope,25.2,10.6646,X1118 X1530,,,X221 X225 X1090 X1091 X1119,unreviewed,S18,,,,individual boundaries and access,,
 E057,E,Dining stair landing,plan envelope,13,10.6646,X084 X085 X086 X087 X113 X114 X860 X861,,,X229 X1113 X1119 X1120,unreviewed,S18,,,,individual boundaries and access,,
 E058,E,Third uptake and service,plan envelope,13.9,10.6646,X1531,,,X233 X1111 X1112 X1120 X1121,unreviewed,S18,,,,individual boundaries and access,,
@@ -439,8 +439,8 @@ F028,F,Bath entrance and showers,plan envelope,5.7852,7.15,X716 X717 X718 X719 X
 F029,F,Stewards’ accommodation,estimate,17.3736,7,X1076,X964 X965 X966,,,unreviewed,S18,,,,individual boundaries and access,,
 F030,F,Electrical stores and bake service,estimate,17.3736,3,X153 X1076,,,X156 X221 X222 X320,unreviewed,S18,,,,individual boundaries and access,,
 F031,F,No. 4 casing,plan envelope,12.4028,10,,,,X221 X222,unreviewed,S18,,,,individual boundaries and access,,
-F032,F,Bath stair,plan envelope,4.9708,5.55,X101,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-F033,F,Bath stair landing and lobby,plan envelope,4.9708,6.9,X101 X726 X727,,,X154,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F032,F,Bath stair,plan envelope,4.9708,5.55,,,,X101,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
+F033,F,Bath stair landing and lobby,plan envelope,4.9708,6.9,X726 X727,,,X101 X154,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F034,F,Turkish bath changing room,plan envelope,2.18,5.55,X728 X731,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F035,F,Turkish cooling room,plan envelope,6.22,8,X727 X728 X729,X998,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F036,F,Massage and shampoo room,plan envelope,2.7908,5.55,X731,X997,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
@@ -606,8 +606,8 @@ Platform001,Platform,Standard compass platform,plan envelope,1.76,1.8,X092,,,,un
 F075,F,Forward bath surround,plan envelope,2.4444,7.15,X705 X706 X720 X722 X724,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F076,F,Swimming bath showers,estimate,4.2992,1.37,X718 X719 X726,,,X154,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F077,F,Steam room,plan envelope,2.8628,2.84,X704,,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
-D065,D,Forward fan room return,estimate,6.18,8.47,,,,X1086,unreviewed,S18,,,,individual boundaries and access,,
-D066,D,Racquets stair head,plan envelope,6.18,1.83,X102 X700,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
+D065,D,Forward baths and inboard accommodation · reserve,estimate · forward partition study,6.18,8.83,,,,X1086,unreviewed,S18,,,,individual boundaries and access,,
+D066,D,Racquets stair head,estimate · forward partition study,6.18,2.1,X102 X700,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 E087,E,Forward service return,estimate,5.72,7.8046,X1528,,,X1087,unreviewed,S18,,,,individual boundaries and access,,
 E088,E,Racquets return landing,plan envelope,5.72,3.08,X102 X103,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 F078,F,Starboard racquets landing,plan envelope,6.7764,2.242,X103 X701 X702,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
@@ -959,3 +959,4 @@ D082,D,Galley return,inquiry · comparative D plan · fit inferred,8.93,4.9,X149
 D083,D,Medical lobby return,inquiry · comparative D plan · fit inferred,3.09,2.64,X1237 X1495,,,,unreviewed,S18,,,,individual boundaries and access,,
 F079,F,Cross passage forward of fans,comparative plate · extent inferred,2.0036,7.3,X1499 X1500,,,,unreviewed,S18,,,,individual boundaries and access,,
 Boat095,Boat,Officers’ pantry,14b · outline fitted,2.63,1.95,X1546,,,,unreviewed,S18,,,,individual boundaries and access,,
+D084,D,First-class forward cross passage,Love 006 · opening fitted,1.0,10.93,X1595 X1596,,,,unreviewed,S18,,,,individual boundaries and access,,

@@ -95,14 +95,16 @@ X047,flight,Second class 4,model,1.64,A072 Boat075,1,A,159.5,-1.85,K
 X047,flight,Second class 4,model,1.64,A072 Boat075,2,Boat,161.5,-1.85,T
 X048,flight,Stewards,model,0.9144,A053 Boat063,1,A,115.8344,-1.2954,A
 X048,flight,Stewards,model,0.9144,A053 Boat063,2,Boat,115.8344,1.2954,T
-X049,flight,Grand forward,model,2.7,E055 E054,1,E,60.9,0,e
-X049,flight,Grand forward,model,2.7,E055 E054,2,E,57.76,0,1
-X050,flight,Grand return,model,2.1600000000000037,E054 D013,1,E,56.68,-1.35,1
+X049,flight,Grand forward,model,2.0,E055 E054,1,E,60.3,0,e
+X049,flight,Grand forward,model,2.0,E055 E054,2,E,57.76,0,1
+X050,flight,Grand return,model,2.1600000000000037,E054 D013,1,E,56.68,-1.0,1
 X050,flight,Grand return,model,2.1600000000000037,E054 D013,2,D,56.68,-3.05,d
-X051,flight,Grand return,model,2.1600000000000037,E054 D013,1,E,56.68,1.35,1
+X051,flight,Grand return,model,2.1600000000000037,E054 D013,1,E,56.68,1.0,1
 X051,flight,Grand return,model,2.1600000000000037,E054 D013,2,D,56.68,3.05,d
-X052,flight,Grand forward,model,2.7,D015 D013,1,D,60.9,0,d
-X052,flight,Grand forward,model,2.7,D015 D013,2,D,57.76,0,2
+X052,flight,Grand forward,model · White Star divided stair · approach positions inferred,2.7,D015 D013,1,D,62.04,-0.79,d
+X052,flight,Grand forward,model · White Star divided stair · approach positions inferred,2.7,D015 D013,2,D,57.54,-0.79,2
+X052,flight,Grand forward,model · White Star divided stair · approach positions inferred,2.7,D015 D013,3,D,62.04,0.79,d
+X052,flight,Grand forward,model · White Star divided stair · approach positions inferred,2.7,D015 D013,4,D,57.54,0.79,2
 X053,flight,Grand return,model,2.1600000000000037,D013 C017,1,D,56.68,-1.35,2
 X053,flight,Grand return,model,2.1600000000000037,D013 C017,2,C,56.68,-3.05,C
 X054,flight,Grand return,model,2.1600000000000037,D013 C017,1,D,56.68,1.35,2
@@ -199,8 +201,8 @@ X099,flight,Lounge port,model,0.84,Boat038 Roof003,1,Boat,74.35,-4.55,T
 X099,flight,Lounge port,model,0.84,Boat038 Roof003,2,Roof,75.4,-4.55,R
 X100,flight,Lounge starboard,model,0.84,Boat044 Roof005,1,Boat,87.2,6.65,T
 X100,flight,Lounge starboard,model,0.84,Boat044 Roof005,2,Roof,88.1,6.65,R
-X101,flight,Baths,model · landings inferred,1.34,F032 F033 E055,1,F,56.9,1.55,Bath
-X101,flight,Baths,model · landings inferred,1.34,F032 F033 E055,2,E,56.9,-3.08,e
+X101,flight,Baths,White Star plan · two-stage stair and landing fit inferred,1.34,F032 F033 E055,1,F,56.9,1.55,Bath
+X101,flight,Baths,White Star plan · two-stage stair and landing fit inferred,1.34,F032 F033 E055,2,E,60.3,-2.03,e
 X102,flight,Racquets D,model · landings inferred,1.16,E088 D066,1,E,16.65,3.98,CourtE
 X102,flight,Racquets D,model · landings inferred,1.16,E088 D066,2,D,19.92,3.98,d
 X103,flight,Racquets E,model · landings inferred,1.16,F078 E088,1,F,16.65,3.98,Gallery
@@ -1016,8 +1018,8 @@ X695,threshold,Public room entrance,model · 14b · fit inferred,0.93,C070 C074,
 X696,open edge,Public room return,model · extent inferred,,C071 C074,1,C,206.75,6,
 X697,open edge,Bar service,model · fit inferred,1.1,C073 C336,1,C,202.16,-8.36,
 X698,open edge,Port recess,model · extent inferred,,C338 C336,1,C,200,-8.36,
-X699,open edge,Leisure passage,model · fit inferred,1.22,D008 D013,1,D,48,5.8,
-X700,open edge,Leisure passage,model · fit inferred,1.5,D066 D008,1,D,20.68,5.15,
+X699,open edge,Leisure passage,model · Love 006 · end inferred,1.18,D008 D013,1,D,48,6.05,
+X700,open edge,Leisure passage,model · fit inferred,1.46,D066 D008,1,D,20.65,5.42,
 X701,open edge,Leisure passage,model · fit inferred,1.15,F017 F078,1,F,20.12,3.048,
 X702,open edge,Leisure passage,model · fit inferred,1.06,F018 F078,1,F,21.45,3.048,
 X703,open edge,Leisure passage,model · fit inferred,1.55,F017 F018,1,F,20.724,2.21,
@@ -1130,8 +1132,8 @@ X809,door,After stair approach,model,,C064 C062,1,C,181.72,-7.25,
 X810,door,After stair approach,model,,C064 C063,1,C,181.72,7.25,
 X811,door,Third-class after entrance,model,,C070 C068,1,C,198.96,-3.54,
 X812,door,Third-class after entrance,model,,C070 C068,1,C,198.96,3.54,
-X813,door,First-class forward rooms · port,inferred,,D009 D007,1,D,31.62,-6.45,
-X814,door,First-class forward rooms · starboard,inferred,,D010 D008,1,D,31.62,6.45,
+X813,door,First-class forward rooms · port,inferred,,D009 D007,1,D,31.62,-6.74,
+X814,door,First-class forward rooms · starboard,inferred,,D010 D008,1,D,31.62,6.68,
 X815,door,First-class reception room wing · port,inferred,,D016 D015,1,D,65.15,-5.0,
 X816,door,First-class reception room wing · starboard,inferred,,D017 D015,1,D,65.15,5.0,
 X817,door,First-class dining entrance · port,inferred,,D019 D021,1,D,80.15,-5.0,
@@ -1373,7 +1375,7 @@ X1052,door,Galley store,model · 14b crew fit inferred,0.9,C361 C008,1,C,-3.65,-
 X1053,door,Starboard crew hospital,model · 14b crew fit inferred,0.9,C362 C364,1,C,-1.5,2.32,L
 X1054,door,Port crew washroom,model · comparative D plan · fit inferred,0.9,D002 D004,1,D,-11.72,-6.63,U
 X1055,door,Starboard crew washroom,model · comparative D plan · fit inferred,0.9,D003 D005,1,D,-11.72,6.63,U
-X1056,door,Baths and forward fan rooms,inferred,,D011 D007,1,D,34.71,-5.15,
+X1056,door,Baths and lavatories · uptake and fan reserve,inferred,,D011 D007,1,D,34.71,-5.51,
 X1057,open edge,Port forward pantry opening,model · comparative pantry fit inferred,1.36,D023 D022,1,D,109.0,-8.4,d
 X1058,open edge,Starboard forward pantry opening,model · comparative pantry fit inferred,1.36,D064 D024,1,D,109.0,8.4,d
 X1059,door,Pantry scullery,model · comparative service fit inferred,0.94,D029 D028,1,D,126.11,-8.4,d
@@ -1403,7 +1405,7 @@ X1082,door,No. 5 forward coal pocket,inferred,,G023 G022,1,G,39.8578,7.97,
 X1083,door,Engineer store,model · comparative G store division · fit inferred,0.825,G038,1,G,125.79,-12.86,i
 X1084,door,Dry stores,model · G plate · opening inferred,0.825,G042 G043,1,G,148.45,-11.71,i
 X1085,door,Baggage hold,inferred,,Orlop004 Orlop005,1,Orlop,14.404,-4,
-X1086,door,Forward fan room return,inferred,,D065 D007,1,D,18.33,-5.15,
+X1086,door,Forward baths and inboard accommodation · reserve,inferred,,D065 D009,1,D,18.33,-5.51,
 X1087,door,Forward service return,inferred,,E087 E053,1,E,21.42,-0.5823,
 X1088,open edge,Crew galley return,model · 14b crew fit inferred,2.725,C004 C335,1,C,-6.46,-8.14,L
 X1089,open edge,Working passage aft ↔ Port stair approach,model · passage approach inferred,,E070 E071,1,E,181.42,-4.86,E
@@ -1454,7 +1456,7 @@ X1133,open edge,Longitudinal alley · starboard ↔ After second-class staircase
 X1134,open edge,Bridge wing · port ↔ Bridge access · port,inferred · circulation study,,Boat004 Boat008,1,Boat,24,-8.265,
 X1135,open edge,Bridge wing · starboard ↔ Bridge access · starboard,inferred · circulation study,,Boat005 Boat009,1,Boat,24,8.265,
 X1136,review,E lift hall · port approach unresolved,model · solid wall at inferred midpoint,,E011 E054,1,E,51.95,-4.4846,
-X1137,review,E lift hall · starboard approach unresolved,model · solid wall at inferred midpoint,,E016 E054,1,E,51.95,6.18,
+X1137,open edge,Starboard passenger alley to lift lobby,"White Star plan · approach shown, opening width inferred",1.22,E016 E054,1,E,51.95,6.18,E
 X1138,open edge,Port stair landing ↔ Port fidley walk,inferred · circulation study,,Boat054 Boat059,1,Boat,111.25,-9.365,
 X1139,open edge,Starboard stair landing ↔ Starboard fidley walk,inferred · circulation study,,Boat058 Boat061,1,Boat,111.25,9.365,
 X1140,open edge,Forward Grand and lifts ↔ Starboard Grand return,inferred · circulation study,,C017 C334,1,C,56.185,6.45,
@@ -1543,7 +1545,7 @@ X1222,door,Baize door · port,model · 14b forward cabins · fit inferred,1.005,
 X1223,door,Baize door · starboard,model · 14b forward cabins · fit inferred,1.005,B007 B011,1,B,50.68,3.71,B
 X1224,door,After baize door · port,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B022 B032,1,B,129.0,-3.96,B
 X1225,door,After baize door · starboard,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B023 B032,1,B,129.0,3.96,B
-X1226,open edge,Longitudinal alley · port ↔ Forward Grand and lift landing,inferred · circulation study,,D007 D013,1,D,48,-5.8,
+X1226,open edge,Longitudinal alley · port ↔ Forward Grand and lift landing,model · Love 006 · end inferred,1.15,D007 D013,1,D,48,-6.125,
 X1227,door,A Deck baize door · port,model · 14b · threshold and swing inferred,0.956,A026 A033,1,A,49.86,-3.75,A
 X1228,door,A Deck baize door · starboard,model · 14b · threshold and swing inferred,0.956,A027 A033,1,A,49.86,3.75,A
 X1229,review,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E012 E062,1,E,124.4654,-4.4846,
@@ -1937,3 +1939,5 @@ X1591,door,A-6,model · 14b · threshold and swing inferred,0.776,A028,1,A,28.50
 X1592,door,A-7,model · 14b · threshold and swing inferred,0.776,A029,1,A,28.5092,7.69,A
 X1593,door,A-8,model · 14b · threshold and swing inferred,0.776,A028,1,A,28.5092,-7.69,A
 X1594,door,A-9,model · 14b · threshold and swing inferred,0.776,A029,1,A,29.4236,5.12,A
+X1595,open edge,First-class forward cross passage,model · Love 006 · fit inferred,0.92,D084 D007,1,D,26.38,-5.51,
+X1596,open edge,First-class forward cross passage,model · Love 006 · fit inferred,0.92,D084 D008,1,D,26.38,5.42,

@@ -558,6 +558,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['FRUIT64','G Deck · Refrigerated stores',-6.6,173.73,-1.57,-.25,'i'],
  ['REEL62','C Deck · Centre hawser reel',.85,-23.02,-.33,-.25,'L']
 ]){views.push([name,x,-s,yaw,pitch,k]);shortcuts.push(id)}
+views.push(['D Deck · Forward port alley',-6.125,-48.82,0,-.14,'d'],
+           ['D Deck · Cross passage to racquets',-6.125,-26.38,Math.PI/2,-.14,'d'])
+shortcuts.push('DPORT299','DCROSS299')
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -570,8 +573,10 @@ export function sheer(s){return interp(q.sheer,clamp(s,-38.1,q.widths.at(-1)[0])
 const stairLane=x=>Math.abs(Math.abs(x)-o)<w/2
 // A flared flight has a curved first riser. Invert the same parameterisation
 // used to generate the steps, so the eye follows them even off centre.
-const fans=nav.stairs.map(([name,,,,,,width,axis])=>
- !axis&&name.startsWith('Grand ')?{...q.grandCurves[name.split(' ')[1]],r:width/2}:null)
+export const grandCurve=(key,lo)=>q.grandCurves[key==='forward'&&lo==='e'?'lower':
+ key==='forward'&&lo==='d'?'reception':key]
+const fans=nav.stairs.map(([name,lo,,,,,width,axis])=>
+ !axis&&name.startsWith('Grand ')?{...grandCurve(name.split(' ')[1],lo),r:width/2}:null)
 function flight(i,x,s){
  const [,,,,u,v,,axis]=nav.stairs[i],fan=fans[i]
  if(!fan)return ((axis?x:s)-u)/(v-u)
@@ -619,6 +624,7 @@ export function floor(x,y,level='W'){
    const fraction=clamp(flight(level,x,s),0,1)
    const name=nav.stairs[level][0]
    const top=name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
+     :name==='Racquets D'?interp(q.passage.profile,end)+9*.3048
      :q.levels[name==='Provisions upper'?'k':hi]
    const h=(1-fraction)*q.levels[lo]+fraction*top
    return lo==='ER'?h:base+h
@@ -627,6 +633,7 @@ export function floor(x,y,level='W'){
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='d'){
+   if(s<48)return base+interp(q.passage.profile,Math.max(s,q.passage.profile[0][0]))+9*.3048
    const [a,b]=q.diningTaper
    return base+q.levels.d+(q.levels.j-q.levels.d)*clamp((s-a)/(b-a),0,1)
  }
@@ -698,7 +705,11 @@ export function zone(x,y,level='W'){
  if(level==='Racquet')return 'G Deck · '+(s<q.racquets[1]?'Squash court':'Court entrance')
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'
- if(level==='d'&&s<48)return 'D Deck · Racquets passage'
+ if(level==='d'&&s<48){
+   if(s>=25.88&&s<=26.88&&x> -5.51&&x<5.42)return 'D Deck · Forward cross passage'
+   return x<0?'D Deck · Forward port alley':'D Deck · Racquets passage'
+ }
+ if(level==='8')return 'Bath stair · intermediate landing'
  if(level==='Bath')return 'F Deck · '+(s<56.0092?'Swimming bath':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
@@ -942,9 +953,11 @@ function usable(x,s,level){
    }
  }
  if(['1','2','3','4','5','6','7'].includes(level)){
-   const [a,,,len,r]=q.grand[level<'6'?'forward':'after']
+   const [a,,,len,r0]=q.grand[level<'6'?'forward':'after']
+   const r=level==='1'?q.grandCurves.lower.half:r0
    if(Math.hypot(Math.abs(x)-r,s-a-len)<pad+q.newelRadius)return false
  }
+ if(level==='e'&&Math.hypot(Math.abs(x)-q.grandCurves.lower.half,s-q.grandCurves.lower.foot)<pad+q.newelRadius)return false
  // Timber standards flank each well on the upper storeys.
  if(nav.wells.some(row=>{
    if(row[0]!==level||!row[5])return false
@@ -978,7 +991,8 @@ export function clear(x,y,level='W'){
      const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
      if(Math.abs(x)<pad+radius)return false
    }
-   return Math.abs((cross?s:x)-X)<=span(level,t)-pad&&t>=0&&t<=1
+   const rail=nav.stairs[level][0].startsWith('Baths') ? .045 : 0
+   return Math.abs((cross?s:x)-X)<=span(level,t)-pad-rail&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
  return !nav.stairs.some(([,lo,hi,X,u,v,width,cross],i)=>{
@@ -1238,10 +1252,16 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=27.04&&s<48&&a>=3.04&&a<6.95)return 'Forward to the wheelhouse · aft to wireless · side exits beside the funnel'
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
- if(pos.level==='d'&&-pos.y<48)return 'Aft to Grand Staircase · turn inboard near forward end for racquets stair'
+ if(pos.level==='d'&&-pos.y<48){
+   if(Math.abs(pos.y+26.38)<=.5)return 'Starboard for the racquets stair · aft on either side to the Grand'
+   if(pos.x<0)return 'Aft to the Grand · cross to starboard for the racquets stair'
+   return 'Aft to Grand Staircase · turn inboard near forward end for racquets stair'
+ }
  if(pos.level==='CourtE')return 'Forward end up to D · aft end down to spectators'
  if(pos.level==='Gallery')return 'Across to port for gallery · down behind gallery to court · forward to climb'
  if(pos.level==='Racquet')return 'Aft door on port side · climb to starboard for spectators'
+ if(pos.level==='8')return 'Turn to starboard for F Deck or aft for E Deck'
+ if(pos.level==='e'&&s>q.grandCurves.lower.foot)return 'Centre stair up to D Deck · port stair down to the baths'
  if(pos.level==='Bath')return 'Forward to pool · aft to cooling and hot rooms · climb to port from lobby for Grand Staircase'
  if(pos.level==='ER'){
    const [K,L,M]=q.plant.limits
@@ -1420,7 +1440,7 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
  ['MESS282','Boat Deck · Officers’ mess',5.89,112.72,'T',0,-.14],
- ['BATH277','E Deck · under the Grand return',-3.68,q.bathStair[0],'e',Math.PI/2,-.65],
+ ['BATH277','E Deck · port descent to the baths',q.bathStair[2]-q.bathStair[3]/2,eCross,'e',0,-.56],
  ['LOBBY277','F Deck · baths landing',3.5,q.bathStair[0],'Bath',-Math.PI/2,.15],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
  ['DOORS273','D Deck · glazed saloon entrance',5,71,'d',Math.PI,-.15],

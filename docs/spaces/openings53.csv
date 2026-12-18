@@ -443,8 +443,8 @@ X809,Moving assembly,C,181.72,-7.25,After stair approach,C064 C062,model,1340,Pa
 X810,Moving assembly,C,181.72,7.25,After stair approach,C064 C063,model,1353,Panel55,X809,Matching families
 X811,Moving assembly,C,198.96,-3.54,Third-class after entrance,C070 C068,model,406,ThirdFront,X812,Matching families
 X812,Moving assembly,C,198.96,3.54,Third-class after entrance,C070 C068,model,407,ThirdFront,X811,Matching families
-X813,Estimated access reservation,D,31.62,-6.45,First-class forward rooms · port,D009 D007,inferred,,,X814,Check both openings
-X814,Estimated access reservation,D,31.62,6.45,First-class forward rooms · starboard,D010 D008,inferred,,,X813,Check both openings
+X813,Estimated access reservation,D,31.62,-6.74,First-class forward rooms · port,D009 D007,inferred,,,X814,Check both openings
+X814,Estimated access reservation,D,31.62,6.68,First-class forward rooms · starboard,D010 D008,inferred,,,X813,Check both openings
 X815,Estimated access reservation,D,65.15,-5.0,First-class reception room wing · port,D016 D015,inferred,,,X816,Check both openings
 X816,Estimated access reservation,D,65.15,5.0,First-class reception room wing · starboard,D017 D015,inferred,,,X815,Check both openings
 X817,Estimated access reservation,D,80.15,-5.0,First-class dining entrance · port,D019 D021,inferred,,,X818,Check both openings
@@ -542,7 +542,7 @@ X1052,Moving assembly,C,-3.65,-2.32,Galley store,C361 C008,model · 14b crew fit
 X1053,Moving assembly,C,-1.5,2.32,Starboard crew hospital,C362 C364,model · 14b crew fit inferred,417,CrewLeaf,X1469,Matching families
 X1054,Moving assembly,D,-11.72,-6.63,Port crew washroom,D002 D004,model · comparative D plan · fit inferred,754,WatchLeaf,X1055,Matching families
 X1055,Moving assembly,D,-11.72,6.63,Starboard crew washroom,D003 D005,model · comparative D plan · fit inferred,756,WatchLeaf,X1054,Matching families
-X1056,Estimated access reservation,D,34.71,-5.15,Baths and forward fan rooms,D011 D007,inferred,,,,No reflected match
+X1056,Estimated access reservation,D,34.71,-5.51,Baths and lavatories · uptake and fan reserve,D011 D007,inferred,,,,No reflected match
 X1059,Moving assembly,D,126.11,-8.4,Pantry scullery,D029 D028,model · comparative service fit inferred,396,ServiceLeaf,X1062,Matching families
 X1060,Moving assembly,D,136.8,8.4,Vegetable preparation,D033 D030,model · comparative service fit inferred,398,ServiceLeaf,,No reflected match
 X1061,Moving assembly,D,140.4,-9.94,Bakehouse and bakers’ shop,D079 D031,model · comparative service fit inferred,399,ServiceLeaf,,No reflected match
@@ -563,7 +563,7 @@ X1082,Estimated access reservation,G,39.8578,7.97,No. 5 forward coal pocket,G023
 X1083,Moving assembly,G,125.79,-12.86,Engineer store,G038,model · comparative G store division · fit inferred,984,LowerLeaf,X1259,Matching families
 X1084,Moving assembly,G,148.45,-11.71,Dry stores,G042 G043,model · G plate · opening inferred,987,LowerLeaf,,No reflected match
 X1085,Estimated access reservation,Orlop,14.404,-4,Baggage hold,Orlop004 Orlop005,inferred,,,,No reflected match
-X1086,Estimated access reservation,D,18.330000000000002,-5.15,Forward fan room return,D065 D007,inferred,,,,No reflected match
+X1086,Estimated access reservation,D,18.330000000000002,-5.51,Forward baths and inboard accommodation · reserve,D065 D009,inferred,,,,No reflected match
 X1087,Estimated access reservation,E,21.42,-0.5823000000000003,Forward service return,E087 E053,inferred,,,,No reflected match
 X1106,Moving assembly,E,139.55,-7.2446,Engine inspection landing,E013 E063,model · comparative E plate · fit inferred,1235,LowerLeaf,,No reflected match
 X1151,Moving assembly,E,142.58,-7.2446,Cooks’ quarters,E013 E064,model · comparative E plate · fit inferred,1236,LowerLeaf,,No reflected match

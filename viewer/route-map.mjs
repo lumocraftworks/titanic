@@ -13,7 +13,7 @@ export function drawRoutes(traces){
    ['ENekzw','E Deck · working passage, starboard alley and connections',-7,210],
    ['fhlm','F Deck · third-class dining landings and end stairs',-7,210],
    ['gin','G Deck · lower landings',-7,210],
-   ['1234567opqr','Intermediate turns · Grand and second class',48,188],
+   ['12345678opqr','Intermediate turns · Grand and second class',48,188],
    ['CPDMI','C Deck, after well, poop and docking bridge',48,231],
  ]
  const legend=1818+(panels.length-8)*207, rows=Math.ceil((nav.stairs.length+6)/4)

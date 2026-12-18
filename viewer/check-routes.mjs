@@ -11,6 +11,7 @@ import {bow,midships,ladderFoot,ladderHead,second,stern} from './promenade.js'
 import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
 import {routes33} from "./routes33.js"
+import {routes299} from './routes299.js'
 import {quarterPaths} from './quarters32.js'
 import {cabinPaths,gymPaths} from './cabins31.js'
 import {suitePaths} from './suites30.js'
@@ -33,6 +34,7 @@ const portRun=[[-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.
  [-5.78,148.1,'E'],[-5.78,203.04,'E'],[-3.08,203.04,'N']]
 roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,
  [-3.08,207.7,'N'],[-1.9113,207.7,'N'],[-1.9113,202.6,'V']])
+roundTrip([[6.85,q.passage.liftApproach,'E'],[0,q.passage.liftApproach,'e'],[0,52.69,'e']])
 roundTrip([[-5.78,eCross,'E'],[0,eCross,'e'],[6.85,eCross,'E'],[6.85,123.17,'E'],
  [8.31,123.17,'E'],[8.31,147.47,'E'],[6.85,147.47,'E'],[6.85,181.42,'E'],
  [0,181.42,'k'],[-5.78,181.42,'E']])
@@ -124,7 +126,9 @@ for(const [name,[a,run,w,landing]] of Object.entries(q.grand)){
      if(lane)path.push([lane,walk,levels[i]])
      path.push([lane,m,turns[i]],[x,m,hi])
      if(hi!=='T')path.push([x,walk,hi])
-     if(i+1<turns.length)path.push([0,walk,hi])
+     // D Deck's deeper bow places the reception lamp on this crossing.
+     // Approach either lane directly from the clear strip ahead of the stool.
+     if(i+1<turns.length&&hi!=='d')path.push([0,walk,hi])
    }
    const door=fore?58.23:132,top=levels.at(-1)
    path.push([x,door,top],[side*(fore?8.15:11.88),door,top])
@@ -191,7 +195,9 @@ for(const [idx,[name,lo,hi,center,u,v,width,cross]] of nav.stairs.entries())
 for(const offset of (nav.divided.includes(idx)?[-1,-.8,.8,1]:[0,-.12,.12])){
  const x=center+offset
  const d=Math.sign(v-u)*.32
- const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,u-d,lo],[x,v+d,hi]]
+ // Start on level D beyond the full sweep of the reception tread.
+ const foot=name==='Grand forward'&&lo==='d'?u+q.grandCurves.reception.bow:u
+ const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,foot-d,lo],[x,v+d,hi]]
  trace(path,lo);trace(path.reverse(),hi)
 }
 roundTrip([[-4.65,22.45,'T'],[-4.65,25.425,'T'],[-1.24,25.425,'T'],[-1.24,26.65,'T'],
@@ -360,7 +366,7 @@ for(const side of [-1,1]){
    path(level,[[x,forwardTurn],[x,52.69],[0,52.69]])
  }
  // One continuous journey with both stairs. No viewpoint reset at the landings.
- roundTrip([[side*5,69,'d'],[side*5,61.96,'d'],[side*.79,61.96,'d'],
+ roundTrip([[side*5,69,'d'],[side*5,62.04,'d'],[side*.79,62.04,'d'],
    [side*.79,forwardTurn,'2'],[side*3.91,forwardTurn,'C'],[side*3.91,62.04,'C'],
    [side*c,62.04,'C'],[side*c,135.41,'C'],[0,135.41,'C'],
    [0,130.825,'6'],[side*3.44,130.825,'B'],[side*3.44,135.41,'B'],
@@ -373,7 +379,7 @@ for(const side of [-1,1]){
  path('C',[[12,57.1],[c,57.1],[c,side<0?53.68:53.39],[12,side<0?53.68:53.39]])
  path('d',[[3.91,56.95],[9.4,56.95],[9.4,61],[5,61],[5,97.97],[0,97.97]])
  path('d',[[9.4,56.95],[11.9,56.95],[11.9,51.5]])
- path('d',[[.92,61.96],[5,61.96]])
+ path('d',[[0,63.1],[.92,63.1],[.92,62.04],[5,62.04]])
 }
 roundTrip([[0,135.41,'B'],[5.7,135.41,'B'],[5.7,149,'B'],[11,149,'B'],[11,141,'B'],[5.7,141,'B']])
 roundTrip([[5.7,149,'B'],[5.7,153,'B'],[-11,153,'B']])
@@ -532,6 +538,7 @@ checkCrew(traces)
 roundTrip([[-10.5,67.1,'A'],[-3.85,67.1,'A'],[-3.85,74.75,'A'],
  [-4.2,74.75,'A'],[-4.2,72.7,'A'],[-10.5,72.7,'A']])
 for(const path of routes239)roundTrip(path)
+for(const path of routes299())roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){
