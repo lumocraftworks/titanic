@@ -9,8 +9,8 @@ console.log(rows.length,groups.length,Object.fromEntries(Object.entries(counts).
 assert.equal(counts['Partition conflict'].length,10)
 assert.equal(counts['Frame alignment tested'].length,22)
 assert.equal(counts['Recessed through port'].length,530)
-assert.equal(counts['Lining opened'].length,241)
-assert.equal(counts['Lining conflict'].length,8)
+assert.equal(counts['Lining opened'].length,245)
+assert.equal(counts['Lining conflict'].length,4)
 assert.equal(counts['Upper plate opened'].length,65)
 assert.equal(counts['Load line'].length,2)
 assert.equal(counts['Unidentified hull mark'].length,1)
@@ -21,7 +21,7 @@ assert.equal(counts['Screened through port'].length,187)
 const ports=groups.filter(g=>['shell.Lights.glass','shell.CabinReveal.pane'].includes(rows[g.id-1][8]))
 assert.equal(ports.length,1207)
 const open=new Set(['Through opening tested','Screened through port','Recessed through port','Lining opened','Upper plate opened','Stern port opened'])
-assert.equal(ports.filter(g=>open.has(g.status)).length,1199)
+assert.equal(ports.filter(g=>open.has(g.status)).length,1203)
 const out=['primary_light,band,side,station_m,mesh,review,member_lights,related_lights']
 for(const {id,members,status,links} of groups){
  const [band,side,s,,,,,,mesh]=rows[id-1]

@@ -1,5 +1,7 @@
 import e259 from '../exterior/ports259.json' with {type:'json'}
 import fg260 from '../exterior/ports260.json' with {type:'json'}
+import e263 from '../exterior/ports263.json' with {type:'json'}
+import fg264 from '../exterior/ports264.json' with {type:'json'}
 import fg255 from '../exterior/ports255.json' with {type:'json'}
 import de250 from '../exterior/ports250.json' with {type:'json'}
 import fg251 from '../exterior/ports251.json' with {type:'json'}
@@ -13,7 +15,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {floor,nav} from './walk.js'
 
-const liningPorts=[...de245,...fg246,...de250,...fg251,...fg255,...e259,...fg260]
+const liningPorts=[...de245,...fg246,...de250,...fg251,...fg255,...e259,...fg260,...e263,...fg264]
 export async function inspectBank(level,ids,regions,margin=.2){
  const parts=new Map()
  for(const region of ['shell',...regions]){

@@ -148,8 +148,8 @@ def fit(q,nav,batches,deck):
             bench(d,2.12,.83)
             seat(d,'chalk',0,0,.463,2.08,.79,.146,.12,.044)
             seat(d,'chalk',-.73,0,.61,.48,.66,.162,.17,.058)
-    # Independent screen bays. Study 246 retains this screen inboard
-    # of the new ports and holds the interference at station 61.05.
+    # Independent screen bays. Studies 246 and 264 keep the lattice
+    # in front of the lights, including the angled mouth at 61.05.
     for i in range(4):
         d=part('Cairo screen',13.392,61.84+1.48*i,(0,-1))
         for sign in [-1,1]:

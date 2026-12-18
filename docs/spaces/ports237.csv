@@ -204,7 +204,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 226,D,port,11.650,-4.515,D006,0.946,,224,Screened through port
 230,D,starboard,11.650,-4.515,D006,0.946,,225,Screened through port
 227,F,port,11.650,-9.775,F009,0.621,,,Recessed through port
-228,G,port,11.650,-12.265,G011,0.585,,,Lining conflict
+228,G,port,11.650,-12.265,G011,0.585,,,Lining opened
 229,F,starboard,11.650,-9.775,F010,0.621,,,Recessed through port
 231,E,port,12.550,-7.004,E008,0.331,,,Recessed through port
 232,E,starboard,12.550,-7.004,E009,0.331,,,Recessed through port
@@ -365,7 +365,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 661,D,port,61.000,-5.166,D015,0.157,,665,Screened through port
 662,D,port,61.000,-5.886,D015,0.152,,665,Screened through port
 664,F,port,61.000,-11.126,F029,0.177,,,Lining opened
-667,F,starboard,61.050,-11.127,F035,0.177,,,Lining conflict
+667,F,starboard,61.050,-11.127,F035,0.177,,,Lining opened
 668,D,starboard,61.050,-5.887,D015,0.152,,666,Screened through port
 669,D,starboard,61.050,-5.167,D015,0.157,,666,Screened through port
 674,E,port,61.950,-8.334,E026,0.172,,,Lining opened
@@ -652,7 +652,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1378,E,starboard,124.950,-8.785,E049,0.152,,,Lining opened
 1379,D,starboard,124.950,-5.625,D035,0.752,,,Lining opened
 1387,F,port,125.850,-11.583,F053,0.152,,,Lining opened
-1388,E,port,125.850,-8.773,E035,0.152,,,Lining conflict
+1388,E,port,125.850,-8.773,E035,0.152,,,Lining opened
 1391,F,starboard,125.850,-11.583,F055,0.152,,,Lining opened
 1397,D,port,126.750,-6.331,D028,0.752,,,Lining opened
 1398,D,port,126.750,-5.621,D028,0.752,,,Lining opened
@@ -735,7 +735,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1568,D,starboard,145.950,-6.234,D039,1.141,,,Recessed through port
 1569,D,port,146.850,-5.507,D032,0.751,,,Lining opened
 1570,D,port,146.850,-6.227,D032,0.751,,,Lining opened
-1571,E,port,146.850,-8.657,E038,0.155,,,Lining conflict
+1571,E,port,146.850,-8.657,E038,0.155,,,Lining opened
 1574,E,starboard,146.900,-8.657,E051,0.156,,,Recessed through port
 1575,D,starboard,146.900,-6.227,D081,1.141,,,Recessed through port
 1582,F,port,147.800,-11.460,F056,0.165,,,Lining opened
