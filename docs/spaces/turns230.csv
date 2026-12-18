@@ -1,6 +1,4 @@
 level,family,name,x,station,side
-C,RoomLeaf,"Port light locker",-12.020,44.600,-1
-C,RoomLeaf,"Starboard light locker",12.020,44.600,1
 C,RoomLeaf,"Port aft WC 4",-2.783,151.020,1
 C,RoomLeaf,"Port aft WC 3",-1.987,151.020,1
 C,RoomLeaf,"Port aft WC 2",-1.192,151.020,1
