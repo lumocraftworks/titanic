@@ -34,19 +34,18 @@ for(const zone of ['shell','bridge','amidships','after']){
 }
 for(const name of ['shell.Utley.glass','shell.CabinReveal.pane','shell.Lights.glass','shell.CounterLight.glass','shell.Sash.pane','after.Glazed55.glass','after.Screen55.glass','bridge.Grand.Cupola.forward.glass'])assert(glazing.has(name),name)
 for(const name of ['bridge.BasinMirror.glass','well.ThirdWash59.glass','shell.Signal.glass','amidships.Dining25.glass','bridge.Gallery.glass'])assert(!glassType219(name))
-let count=0,backed=0
+let count=0,air=0
 function test(x,s,label,D=.21){
  for(const h of [1.29,1.61])for(const d of [-1,1]){
    const start=new Vector3(x-d*D,floor(x,-s,'A')+h,s)
    const hits=new Raycaster(start,new Vector3(d,0,0),0,D*2).intersectObjects(layers,false)
    const names=hits.map(r=>r.object.userData.name)
-   assert(names.includes(label),[x,s,h,names])
    if(x===-6.748){
-     // Four recesses terminate at a service reservation. Do not certify them.
-     assert(names.includes('shell.chalk'))
-     backed++
+     // Exhibit 14b leaves this breadth of promenade open to the casing.
+     assert.equal(names.length,0,[x,s,h,names])
+     air++
    }else{
-     assert(hits.every(r=>r.object.material.transparent),[x,s,h,names])
+     assert(names.includes(label)&&hits.every(r=>r.object.material.transparent),[x,s,h,names])
      count++
    }
  }
@@ -69,5 +68,5 @@ for(const j of [-1,1]){
 for(const s of [77.1,80.1])test(-8.598,s+.14,'shell.Reading.glass')
 for(const s of [111.5,113.6,121.2,123.35,125.45,127.5])test(s<117?-4.948:-7.148,s+.14,'shell.Lounge.glass')
 assert.equal(count,504)
-assert.equal(backed,16)
+assert.equal(air,16)
 console.log(count,'clear sightlines,',glazing.size,'glazing batches')

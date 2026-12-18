@@ -88,7 +88,7 @@ A002,A,First-class promenade 22.1 · port,plan envelope,25.9,3.79,X035 X037 X244
 A003,A,First-class promenade 22.1 · starboard,plan envelope,25.9,3.79,X034 X036 X257,,,X1180 X1182,unreviewed,S18,,,,individual boundaries and access,,
 A004,A,First-class promenade 48 · port,plan envelope,11.75,4.72,X784 X922,,,X1181,unreviewed,S18,,,,individual boundaries and access,,
 A005,A,First-class promenade 48 · starboard,plan envelope,11.75,4.72,X785 X923,,,X1182,unreviewed,S18,,,,individual boundaries and access,,
-A006,A,First-class promenade 59.75 · port,plan envelope,10.25,6.52,X245 X922 X924,,,,unreviewed,S18,,,,individual boundaries and access,,
+A006,A,First-class promenade 59.75 · port,plan envelope,10.25,10.02,X245 X922 X924,,,,unreviewed,S18,,,,individual boundaries and access,,
 A007,A,First-class promenade 59.75 · starboard,plan envelope,10.25,6.52,X258 X923 X925,,,,unreviewed,S18,,,,individual boundaries and access,,
 A008,A,First-class promenade 70 · port,plan envelope,5.4,8.27,X924 X942,,,X1034,unreviewed,S18,,,,individual boundaries and access,,
 A009,A,First-class promenade 70 · starboard,plan envelope,5.4,8.27,X925 X943,,,,unreviewed,S18,,,,individual boundaries and access,,
@@ -115,8 +115,8 @@ A029,A,First-class staterooms · starboard,estimate,25.9,4.58,,,,X783,unreviewed
 A030,A,Cabin pantry and baths,estimate,11.9,7.3,,,,X1032,unreviewed,S18,,,,individual boundaries and access,,
 A031,A,First uptake and fan trunk,plan envelope,11,7.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
 A032,A,Pantry and linen,estimate,3,7.3,,,,X1033,unreviewed,S18,,,,individual boundaries and access,,
-A033,A,Forward Grand Staircase and lifts,plan envelope,11.75,17.2,X059 X060 X061 X062 X063 X360 X784 X785,,X133 X137 X141,X1033 X1227 X1228,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
-A034,A,Stewards’ service and fan trunks,estimate,10.25,9.95,X245,,,,unreviewed,S18,,,,individual boundaries and access,,
+A033,A,Forward Grand Staircase and lifts,plan envelope,11.75,17.2,X059 X060 X061 X062 X063 X245 X360 X784 X785,,X133 X137 X141,X1033 X1227 X1228,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+A034,A,Second uptake and fan trunks,plan envelope,10.25,6.45,,,,,unreviewed,S18,,,,individual boundaries and access,,
 A035,A,Starboard forward gallery,plan envelope,10.25,3.65,X258 X360,,,X1200,unreviewed,S18,,,,individual boundaries and access,,
 A036,A,Service recess,estimate,5.4,1.75,,,,X1034,unreviewed,S18,,,,individual boundaries and access,,
 A037,A,Second uptake,plan envelope,5.4,6.45,,,,,unreviewed,S18,,,,individual boundaries and access,,
@@ -219,7 +219,7 @@ C008,C,Galley store,14b · crew arrangement inferred,2.22,2.32,X1052,,,,unreview
 C009,C,Third-class starboard entrance,14b · crew arrangement inferred,6.46,3.01,X003 X004 X802,,,,unreviewed,S18,,,,individual boundaries and access,,
 C010,C,Firemen’s mess return,14b · crew arrangement inferred,6.46,2.225,X1477,,,,unreviewed,S18,,,,individual boundaries and access,,
 C011,C,Forward well and third-class promenade,plan envelope,15.24,28,X033 X105 X108 X800 X801 X802 X1467 X1472,,,X122 X123 X332 X333,unreviewed,S18,,,,individual boundaries and access,,
-C017,C,Forward Grand and lifts,plan envelope,11.75,15.83,X053 X054 X055 X056 X057 X338 X416 X417 X434 X435 X484 X485,,X131 X132 X135 X136 X139 X140,X1140,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
+C017,C,Forward Grand and lifts,plan envelope,11.75,12.9,X053 X054 X055 X056 X057 X338 X416 X417 X434 X435 X485,,X131 X132 X135 X136 X139 X140,X1140,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
 C019,C,Purser’s office,estimate,1.58,3.86,X348,,,,unreviewed,S18,,,,individual boundaries and access,,
 C021,C,Enquiry and telegram office,estimate,5.55,3.86,X349,,,X1014,unreviewed,S18,,,,individual boundaries and access,,
 C022,C,First-class cabin alley · port,plan envelope,69.25,1.3,X338 X340 X398 X399 X400 X401 X497 X498 X499 X500 X501 X502 X503 X504 X505 X506 X507 X508 X509 X589 X590 X591 X592 X593 X594 X595 X596 X598 X600 X601 X602 X603 X604 X605 X606 X607 X608 X609 X610 X611,,,,unreviewed,S18,,,,individual boundaries and access,,
@@ -637,37 +637,37 @@ C081,C,C-76 wardrobe,Exhibit 14b · fit inferred,1.235,1.9,X1244,,,,private serv
 C082,C,Bath passage,Exhibit 14b · fit inferred,2.47,0.95,X1241 X1243 X1247 X1248,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
 C083,C,Private bath,Exhibit 14b · fit inferred,1.53,2.39,X1247,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
 C084,C,Private WC,Exhibit 14b · fit inferred,0.94,2.39,X1248,,,,private service spaces,NARA14B S26 S27,,,,small light sizes and door swings,2026-12-15,2026-12-15
-C086,C,Forward transverse passage,14b · arrangement inferred,1.08,25.3,X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414 X415 X431 X432,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C086,C,Forward transverse passage,14b · arrangement inferred,1.08,25.3,X402 X403 X404 X405 X406 X407 X408 X409 X410 X411 X412 X413 X414 X415 X430 X431 X432 X433,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C087,C,C-2,14b · arrangement inferred,3.21,3.1625,X405,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C088,C,C-4,14b · arrangement inferred,3.21,3.1625,X404,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C089,C,C-6,14b · arrangement inferred,3.21,3.1625,X403,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C090,C,C-8,14b · arrangement inferred,3.21,3.1625,X402,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C091,C,Port forward alley,14b · arrangement inferred,28.47,1.3,X410 X416 X418 X419 X420 X421 X422 X423 X424 X425 X426 X427 X428 X429,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C092,C,C-10,14b · arrangement inferred,3.43,2.93,X431,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C093,C,Port bath and WC 14,14b · arrangement inferred,2.96,2.93,X437,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C094,C,C-12,14b · arrangement inferred,3.43,3.27,X430,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C095,C,C-14,14b · arrangement inferred,2.96,3.27,X436,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C096,C,Port branch 12,14b · arrangement inferred,1.04,6.2,X418 X430 X436 X437,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C097,C,C-16,14b · arrangement inferred,3.37,2.93,X441,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C098,C,Port bath and WC 20,14b · arrangement inferred,2.88,2.93,X445,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C099,C,C-18,14b · arrangement inferred,3.37,3.27,X440,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C100,C,C-20,14b · arrangement inferred,2.88,3.27,X444,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C101,C,Port branch 18,14b · arrangement inferred,1.04,6.2,X419 X440 X441 X444 X445,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C102,C,C-22,14b · arrangement inferred,3.38,2.93,X449,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C103,C,Port bath and WC 26,14b · arrangement inferred,3.13,2.93,X453,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C104,C,C-24,14b · arrangement inferred,3.38,3.86,X448,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C105,C,C-26,14b · arrangement inferred,3.13,3.86,X452,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C106,C,Port branch 24,14b · arrangement inferred,1.04,6.79,X420 X448 X449 X452 X453,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C107,C,C-28,14b · arrangement inferred,2.28,2.93,X457,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C108,C,Port bath and WC 32,14b · arrangement inferred,2.88,2.93,X461,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C109,C,C-30,14b · arrangement inferred,2.28,3.86,X456,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C110,C,C-32,14b · arrangement inferred,2.23,3.86,X460,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C111,C,Port branch 30,14b · arrangement inferred,1.04,5.57,X421 X456 X457 X460 X461 X464,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C112,C,C-34,14b · arrangement inferred,3.1,1.95,X466,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C092,C,C-10,14b · arrangement inferred,3.95,2.93,X431,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C093,C,Port bath and WC 14,14b · arrangement inferred,3.25,2.93,X437,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C094,C,C-12,14b · arrangement inferred,3.95,3.27,X430,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C095,C,C-14,14b · arrangement inferred,3.25,3.27,X436,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C096,C,Port branch 12,14b · arrangement inferred,0.93,6.2,X418 X436 X437 X440 X441,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C097,C,C-16,14b · arrangement inferred,2.8,2.93,X441,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C098,C,Port bath and WC 20,14b · arrangement inferred,3.54,2.93,X445,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C099,C,C-18,14b · arrangement inferred,2.8,3.27,X440,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C100,C,C-20,14b · arrangement inferred,3.54,3.27,X444,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C101,C,Port branch 18,14b · arrangement inferred,1.0,6.2,X419 X444 X445 X448 X449,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C102,C,C-22,14b · arrangement inferred,3.19,2.93,X449,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C103,C,Port bath and WC 26,14b · arrangement inferred,2.19,2.93,X453,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C104,C,C-24,14b · arrangement inferred,3.19,3.86,X448,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C105,C,C-26,14b · arrangement inferred,2.19,3.86,X452,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C106,C,Port branch 24,14b · arrangement inferred,1.04,6.79,X420 X452 X453 X456 X457,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C107,C,C-28,14b · arrangement inferred,2.3,2.93,X457,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C108,C,Port bath and WC 32,14b · arrangement inferred,2.28,2.93,X461,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C109,C,C-30,14b · arrangement inferred,2.3,3.86,X456,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C110,C,C-32,14b · arrangement inferred,2.28,3.86,X460,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C111,C,Port branch 30,14b · arrangement inferred,1.35,5.57,X421 X460 X461 X464 X465 X466,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C112,C,C-34,14b · arrangement inferred,2.45,2.93,X466,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C113,C,Port bath and WC 38,14b · arrangement inferred,2.71,1.6,X468,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C114,C,C-36,14b · arrangement inferred,3.1,1.91,X465,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C114,C,C-36,14b · arrangement inferred,3.1,3.86,X465,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C115,C,C-38,14b · arrangement inferred,2.71,2.26,X467,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C116,C,Port branch 36,14b · arrangement inferred,1.04,3.86,X434 X465 X466 X467 X468,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C116,C,Port branch 36,14b · arrangement inferred,1.04,3.86,X434 X467 X468 X490 X491,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C117,C,C-41,14b · arrangement inferred,2.67,2.0,X412,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C118,C,C-48,14b · arrangement inferred,2.67,3.15,X411,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C119,C,Port wash passage,14b · arrangement inferred,1.1,5.15,X422 X469,,,X1234,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -685,26 +685,26 @@ C130,C,C-3,14b · arrangement inferred,3.21,3.1625,X407,,,,C accommodation,NARA1
 C131,C,C-5,14b · arrangement inferred,3.21,3.1625,X408,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C132,C,C-7,14b · arrangement inferred,3.21,3.1625,X409,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C133,C,Starboard forward alley,14b · arrangement inferred,28.47,1.3,X415 X417 X472 X473 X474 X475 X476 X477 X478 X479 X480 X481 X482 X483,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C134,C,C-9,14b · arrangement inferred,3.43,2.93,X432,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C135,C,Starboard bath and WC 15,14b · arrangement inferred,2.96,2.93,X438,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C136,C,C-11,14b · arrangement inferred,3.43,3.27,X433,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C137,C,C-15,14b · arrangement inferred,2.96,3.27,X439,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C138,C,Starboard branch 11,14b · arrangement inferred,1.04,6.2,X433 X438 X439 X480,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C139,C,C-17,14b · arrangement inferred,3.37,2.93,X442,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C140,C,Starboard bath and WC 21,14b · arrangement inferred,2.88,2.93,X446,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C141,C,C-19,14b · arrangement inferred,3.37,3.27,X443,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C142,C,C-21,14b · arrangement inferred,2.88,3.27,X447,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C143,C,Starboard branch 19,14b · arrangement inferred,1.04,6.2,X442 X443 X446 X447 X481,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C144,C,C-23,14b · arrangement inferred,3.38,2.93,X450,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C145,C,Starboard bath and WC 27,14b · arrangement inferred,3.13,2.93,X454,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C146,C,C-25,14b · arrangement inferred,3.38,3.86,X451,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C147,C,C-27,14b · arrangement inferred,3.13,3.86,X455,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C148,C,Starboard branch 25,14b · arrangement inferred,1.04,6.79,X450 X451 X454 X455 X482,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C149,C,C-29,14b · arrangement inferred,2.28,2.93,X458,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C150,C,Starboard bath and WC 33,14b · arrangement inferred,2.88,2.93,X462,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C151,C,C-31,14b · arrangement inferred,2.28,3.86,X459,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C152,C,C-33,14b · arrangement inferred,2.23,3.86,X463,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C153,C,Starboard branch 31,14b · arrangement inferred,1.04,5.57,X458 X459 X462 X463 X483 X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C134,C,C-9,14b · arrangement inferred,3.95,2.93,X432,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C135,C,Starboard bath and WC 15,14b · arrangement inferred,3.25,2.93,X438,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C136,C,C-11,14b · arrangement inferred,3.95,3.27,X433,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C137,C,C-15,14b · arrangement inferred,3.25,3.27,X439,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C138,C,Starboard branch 11,14b · arrangement inferred,0.93,6.2,X438 X439 X442 X443 X480,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C139,C,C-17,14b · arrangement inferred,2.8,2.93,X442,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C140,C,Starboard bath and WC 21,14b · arrangement inferred,3.54,2.93,X446,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C141,C,C-19,14b · arrangement inferred,2.8,3.27,X443,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C142,C,C-21,14b · arrangement inferred,3.54,3.27,X447,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C143,C,Starboard branch 19,14b · arrangement inferred,1.0,6.2,X446 X447 X450 X451 X481,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C144,C,C-23,14b · arrangement inferred,3.19,2.93,X450,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C145,C,Starboard bath and WC 27,14b · arrangement inferred,2.19,2.93,X454,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C146,C,C-25,14b · arrangement inferred,3.19,3.86,X451,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C147,C,C-27,14b · arrangement inferred,2.19,3.86,X455,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C148,C,Starboard branch 25,14b · arrangement inferred,1.04,6.79,X454 X455 X458 X459 X482,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C149,C,C-29,14b · arrangement inferred,2.3,2.93,X458,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C150,C,Starboard bath and WC 33,14b · arrangement inferred,2.28,2.93,X462,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C151,C,C-31,14b · arrangement inferred,2.3,3.86,X459,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C152,C,C-33,14b · arrangement inferred,2.28,3.86,X463,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C153,C,Starboard branch 31,14b · arrangement inferred,1.35,5.57,X462 X463 X483 X484 X486 X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C154,C,Starboard store,14b · arrangement inferred,2.67,2.0,X413,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C155,C,C-43,14b · arrangement inferred,2.67,3.15,X414,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C156,C,Starboard wash passage,14b · arrangement inferred,1.1,5.15,X470 X472,,,X1234,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -722,9 +722,9 @@ C167,C,C-40,14b · arrangement inferred,2.46,1.93,X491,,,,C accommodation,NARA14
 C168,C,C-42,14b · arrangement inferred,2.46,1.93,X490,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C169,C,C-44,14b · arrangement inferred,2.02,1.93,X493,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C170,C,C-46,14b · arrangement inferred,2.02,1.93,X492,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C171,C,Port single cabin passage,14b · arrangement inferred,1.07,3.86,X435 X490 X491 X492 X493,,,X980,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C171,C,Port single cabin passage,14b · arrangement inferred,1.07,3.86,X435 X492 X493,,,X980,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C172,C,C-37,14b · arrangement inferred,2.33,3.86,X486,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C173,C,C-35,14b · arrangement inferred,2.57,2.17,X484,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C173,C,C-35,14b · arrangement inferred,2.57,2.93,X484,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C174,C,C-39,14b · arrangement inferred,2.94,3.86,X487,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C175,C,C-62,14b · arrangement inferred,4.91,5.24,X495 X497,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C176,C,C-64,14b · arrangement inferred,8.53,5.24,X495 X498 X517 X518,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -881,10 +881,10 @@ C326,C,Starboard assistant doctor,14b · arrangement inferred,1.96,3.85,X663,,,,
 C327,C,Starboard doctor,14b · arrangement inferred,2.21,1.95,X664 X1466,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C328,C,Second uptake and fans,14b · arrangement inferred,20.4,6.1,,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,
 C329,C,Fourth casing and tanks,14b · arrangement inferred,13.0,6.36,,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,
-C330,C,Port light locker,14b · arrangement inferred,1.04,1.22,X464,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C331,C,Starboard light locker,14b · arrangement inferred,1.04,1.22,X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C330,C,Port light locker,14b · arrangement inferred,1.35,1.22,X464,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C331,C,Starboard light locker,14b · arrangement inferred,1.35,1.22,X488,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C332,C,Starboard bath and WC 39,14b · arrangement inferred,2.05,2.17,X485,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C333,C,Starboard branch 39,14b · arrangement inferred,4.62,0.76,X486 X487 X494,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C333,C,Starboard branch 39,14b · arrangement inferred,2.05,0.76,X487 X494,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C339,C,Port inner bathroom,14b · arrangement inferred,3.48,1.92,X1453,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C340,C,Port aft WC 1,14b · arrangement inferred,1.82,0.795,X1458,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C341,C,Port aft WC 2,14b · arrangement inferred,1.82,0.795,X1457,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -944,8 +944,8 @@ C371,C,Lamp trimmer and storekeeper,14b · crew arrangement inferred,2.9,4.015,X
 C372,C,Crew passage around No. 1,14b · crew arrangement inferred,2.9,4.64,X1468 X1473 X1480,,,,unreviewed,S18,,,,individual boundaries and access,,
 D071,D,Crew landing and spiral heads,inquiry · comparative D plan · fit inferred,2.72,11.88,X237 X250 X1478 X1479 X1483 X1484,,,,unreviewed,S18,,,,individual boundaries and access,,
 D072,D,No. 1 hatch trunk,inquiry · comparative D plan · fit inferred,3.93,4.64,,,,X121,unreviewed,S18,,,,individual boundaries and access,,
-D073,D,Wine steward,inquiry · comparative D plan · fit inferred,3.214,2.72,X1485,,,,unreviewed,S18,,,,individual boundaries and access,,
-D074,D,First-class saloon bar,inquiry · comparative D plan · fit inferred,5.304,2.72,X1486,,,,unreviewed,S18,,,,individual boundaries and access,,
+D073,D,Wine steward,inquiry · comparative D plan · fit inferred,2.45,2.72,X1485,,,,unreviewed,S18,,,,individual boundaries and access,,
+D074,D,First-class saloon bar,inquiry · comparative D plan · fit inferred,3.65,2.72,X1486,,,,unreviewed,S18,,,,individual boundaries and access,,
 D075,D,Salad pantry,inquiry · comparative D plan · fit inferred,1.84,2.72,X1487,,,,unreviewed,S18,,,,individual boundaries and access,,
 D076,D,Glass pantry,inquiry · comparative D plan · fit inferred,2.88,2.72,X1488,,,,unreviewed,S18,,,,individual boundaries and access,,
 D077,D,Port pantry return aft,inquiry · comparative D plan · fit inferred,9.51,4.94,X1487 X1489 X1490,,,,unreviewed,S18,,,,individual boundaries and access,,

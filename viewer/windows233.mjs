@@ -90,7 +90,7 @@ export function windows233(rows){
    else if(a.mesh==='shell.GrandEntrance.glass'||a.type==='A paired face'||a.mesh==='shell.Verandah.glass'||a.mesh==='shell.Sash.pane'||a.type==='A bevel or flat')status='Sightline tested'
    else if(members.some(b=>b.type==='A inner'))status='Frame alignment tested'
    else if(a.type==='B bay'&&members.some(b=>b.mesh==='shell.InnerLight.glass'))status='Partition conflict'
-   else if(a.mesh==='shell.Saloon.glass'&&a.side==='port'&&a.s<70)status='Service backing'
+   else if(a.type==='retired')status='Retired frame'
    else if(a.type==='open frame'||a.type==='suppressed'||a.type==='counter recess')status=a.type
    else if(links.has(id))status='Shared inner screen'
    else if(a.tests)status='Partial probes'

@@ -51,16 +51,18 @@ useDoorCollision(doors.blocks)
 const gallery=doors.leaves.filter(d=>d.family==='A.Door')
 assert.equal(gallery.length,2)
 for(const d of gallery){
+ const dx=d.x<0?0:1,ds=1-dx
+ assert(Math.abs(d.s-(dx?62.5:59.75))<.01)
  assert(!clear(d.x,-d.s,'A'))
  for(const side of [-1,1]){
-   assert.equal(doors.target({x:d.x-.5*side,y:d.z+1.5,z:d.s},{x:side,z:0},'A'),d)
+   assert.equal(doors.target({x:d.x-.5*side*dx,y:d.z+1.5,z:d.s-.5*side*ds},{x:side*dx,z:side*ds},'A'),d)
  }
  doors.set(d,true)
  doors.advance(1)
  for(const side of [-1,1])for(const speed of [1,3,6]){
-   const pos={x:d.x-side,y:-d.s,level:'A'}
-   for(let i=0;i<100;i++)walk(pos,1,0,side*Math.PI/2,.02/(1.4*speed),speed)
-   assert(Math.abs(pos.x-d.x-side)<.01)
+   const pos={x:d.x-side*dx,y:-d.s+side*ds,level:'A'}
+   for(let i=0;i<100;i++)walk(pos,1,0,Math.atan2(side*dx,-side*ds),.02/(1.4*speed),speed)
+   assert(Math.hypot(pos.x-d.x-side*dx,pos.y+d.s+side*ds)<.01)
  }
 }
 useDoorCollision(null)
@@ -69,4 +71,4 @@ assert.match(evidence('F Deck · Second-class room · inferred').summary,/group 
 assert.match(evidence('E Deck · Forward service return · inferred').summary,/proposed/)
 assert.match(evidence('E Deck · Other · inferred').summary,/unverified/)
 for(const d of lights)assert(evidence('Landing',d).items.some(([key])=>key==='Glazing'))
-console.log('A Deck gallery and service door approaches and evidence labels passed')
+console.log('A Deck gallery and port vestibule approaches and evidence labels passed')

@@ -12,7 +12,7 @@ X120,Floor transition,E,181.42,2.85,Passage transfer,E077 E072,model,,,X116 X866
 X242,Moving assembly,Boat,27.55,-6.95,Officers’ door,Boat010 Boat014,model · opening or closed leaf,69,OfficersDoor,X255,Matching families
 X243,Moving assembly,Boat,42.69145948239287,-6.95,Officers’ door,Boat010 Boat080,model · opening or closed leaf,70,OfficersDoor,,No reflected match
 X244,Moving assembly,A,27.41,-11.925,Forward screen,A002,model · opening or closed leaf,1335,Panel55,X257,Matching families
-X245,Moving assembly,A,62.5,-6.8,Gallery door,A006 A034,model · opening or closed leaf,71,A.Door,X258,Matching families
+X245,Moving assembly,A,59.75,-7.62,Port Grand vestibule,A006 A033,model · opening or closed leaf,71,A.Door,,No reflected match
 X246,Moving assembly,B,18.12,-3.71,Forward entrance,B002 B005,model · opening or closed leaf,72,B.FrontDoor,X259,Matching families
 X247,Open landing in model,B,163.095,-3.05,Second-class landing,B043,model · opening or closed leaf,,,X260,Check both openings
 X248,Moving assembly,B,61.86,-8.06,Boarding lobby,B014 B016,model · opening or closed leaf,76 77,LobbyLeaf LobbyLeaf,X261,Matching families
@@ -20,7 +20,7 @@ X249,Shared assembly with X803,C,182.85,-12.015,Well return,C052,model · openin
 X255,Moving assembly,Boat,27.55,6.95,Officers’ door,Boat011 Boat017,model · opening or closed leaf,62,OfficersDoor,X242,Matching families
 X256,Moving assembly,Boat,41.79917267713195,6.95,Officers’ door,Boat011 Boat032,model · opening or closed leaf,63,OfficersDoor,,No reflected match
 X257,Moving assembly,A,27.41,11.925,Forward screen,A003,model · opening or closed leaf,1348,Panel55,X244,Matching families
-X258,Moving assembly,A,62.5,6.8,Gallery door,A007 A035,model · opening or closed leaf,67,A.Door,X245,Matching families
+X258,Moving assembly,A,62.5,6.8,Gallery door,A007 A035,model · opening or closed leaf,67,A.Door,,No reflected match
 X259,Moving assembly,B,18.12,3.71,Forward entrance,B002 B005,model · opening or closed leaf,68,B.FrontDoor,X246,Matching families
 X260,Open landing in model,B,163.095,3.05,Second-class landing,B043,model · opening or closed leaf,,,X247,Check both openings
 X261,Moving assembly,B,61.86,8.06,Boarding lobby,B015 B016,model · opening or closed leaf,82 83,LobbyLeaf LobbyLeaf,X248,Matching families
@@ -122,7 +122,7 @@ X430,Moving assembly,C,19.53,-11.015,C-12,C086 C094,model · 14b · inferred,480
 X431,Moving assembly,C,19.53,-7.915,C-10,C086 C092,model · 14b · inferred,481,RoomLeaf,X432,Matching families
 X432,Moving assembly,C,19.53,7.915,C-9,C086 C134,model · 14b · inferred,482,RoomLeaf,X431,Matching families
 X433,Moving assembly,C,19.53,11.015,C-11,C086 C136,model · 14b · inferred,483,RoomLeaf,X430,Matching families
-X434,Open circulation in model,C,50.97,-9.38,Port branch 36,C017 C116,model · 14b · inferred,,,,No reflected match
+X434,Open circulation in model,C,53.68,-9.38,Port branch 36,C017 C116,model · 14b · inferred,,,,No reflected match
 X435,Open circulation in model,C,57.1,-9.38,Port single cabin passage,C017 C171,model · 14b · inferred,,,X349,One side unlinked
 X436,Moving assembly,C,26.73,-11.015,C-14,C095 C096,model · 14b · inferred,484,RoomLeaf,X439,Matching families
 X437,Moving assembly,C,26.73,-7.915,Port bath and WC 14,C093 C096,model · 14b · inferred,485,RoomLeaf,X438,Matching families
@@ -155,8 +155,8 @@ X463,Moving assembly,C,46.0,11.31,C-33,C152 C153,model · 14b · inferred,511,Ro
 X464,Moving assembly,C,46.7,-12.02,Port light locker,C111 C330,model · 14b · inferred,512,RoomLeaf,X488,Matching families
 X465,Moving assembly,C,47.35,-11.31,C-36,C111 C114,model · 14b · inferred,513,RoomLeaf,X486,Matching families
 X466,Moving assembly,C,48,-7.915,C-34,C111 C112,model · 14b · inferred,514,RoomLeaf,X484,Matching families
-X467,Moving assembly,C,51.49,-12.11,C-38,C115 C116,model · 14b · inferred,515,RoomLeaf,,No reflected match
-X468,Moving assembly,C,51.49,-10.18,Port bath and WC 38,C113 C116,model · 14b · inferred,516,RoomLeaf,,No reflected match
+X467,Moving assembly,C,53.16,-12.02,C-38,C115 C116,model · 14b · inferred,515,RoomLeaf,,No reflected match
+X468,Moving assembly,C,53.16,-10.18,Port bath and WC 38,C113 C116,model · 14b · inferred,516,RoomLeaf,,No reflected match
 X469,Moving assembly,C,23.3,-1.4,Port lavatory,C119 C120,model · 14b · inferred,517,RoomLeaf,X470,Matching families
 X470,Moving assembly,C,23.3,1.4,Starboard lavatory,C156 C157,model · 14b · inferred,518,RoomLeaf,X469,Matching families
 X471,Moving assembly,C,46.7,-2.8,Port service,C127 C128,model · 14b · inferred,519,RoomLeaf,X489,Matching families
@@ -178,8 +178,8 @@ X486,Moving assembly,C,47.35,11.31,C-37,C153 C172,model · 14b · inferred,529,R
 X487,Moving assembly,C,51.15,9.38,C-39,C174 C333,model · 14b · inferred,530,RoomLeaf,,No reflected match
 X488,Moving assembly,C,46.7,12.02,Starboard light locker,C153 C331,model · 14b · inferred,531,RoomLeaf,X464,Matching families
 X489,Moving assembly,C,46.7,2.8,Starboard forward pantry,C164 C165,model · 14b · inferred,532,RoomLeaf,X471,Matching families
-X490,Moving assembly,C,56.66,-11.9,C-42,C168 C171,model · 14b · inferred,533,RoomLeaf,,No reflected match
-X491,Moving assembly,C,56.66,-9.97,C-40,C167 C171,model · 14b · inferred,534,RoomLeaf,,No reflected match
+X490,Moving assembly,C,54.2,-11.95,C-42,C116 C168,model · 14b · inferred,533,RoomLeaf,,No reflected match
+X491,Moving assembly,C,54.2,-10.02,C-40,C116 C167,model · 14b · inferred,534,RoomLeaf,,No reflected match
 X492,Moving assembly,C,57.73,-11.9,C-46,C170 C171,model · 14b · inferred,535,RoomLeaf,,No reflected match
 X493,Moving assembly,C,57.73,-9.97,C-44,C169 C171,model · 14b · inferred,536,RoomLeaf,,No reflected match
 X494,Open circulation in model,C,52.62,9.0,Starboard branch 39,C333 C334,model · 14b · inferred,,,,No reflected match

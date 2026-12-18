@@ -69,7 +69,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 68,B.FrontDoor,Forward B Deck entrance,3.710,18.120,-0.570,X259,B002 B005,Partial,"Clear passage between foredeck and lift hall, door swing inferred"
 69,OfficersDoor,Chief officer,-6.950,27.550,4.812,X242,Boat010 Boat014,Complete,Clear centre line and fitted adjoining space
 70,OfficersDoor,Port exit,-6.950,42.691,4.441,X243,Boat010 Boat080,Partial,"Clear centre line, passage or furnishing unconfirmed"
-71,A.Door,Port service recess,-6.800,62.500,1.181,X245,A006 A034,Partial,"Clear centre line, passage or furnishing unconfirmed"
+71,A.Door,Port Grand vestibule,-7.620,59.750,1.227,X245,A006 A033,Partial,"Clear centre line, passage or furnishing unconfirmed"
 72,B.FrontDoor,Forward B Deck entrance,-3.710,18.120,-0.570,X246,B002 B005,Partial,"Clear passage between foredeck and lift hall, door swing inferred"
 73,BoardingDoor,BoardingDoor,-13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 74,BoardingDoor,BoardingDoor,-13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
@@ -513,8 +513,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 512,RoomLeaf,Port light locker,-12.020,46.700,-4.052,X464,C111 C330,Complete,Clear centre line and fitted adjoining space
 513,RoomLeaf,C-36,-11.310,47.350,-4.058,X465,C111 C114,Complete,Clear centre line and fitted adjoining space
 514,RoomLeaf,C-34,-7.915,48.000,-4.045,X466,C111 C112,Complete,Clear centre line and fitted adjoining space
-515,RoomLeaf,C-38,-12.110,51.490,-4.141,X467,C115 C116,Complete,Clear centre line and fitted adjoining space
-516,RoomLeaf,Port bath and WC 38,-10.180,51.490,-4.125,X468,C113 C116,Complete,Clear centre line and fitted adjoining space
+515,RoomLeaf,C-38,-12.020,53.160,-4.171,X467,C115 C116,Complete,Clear centre line and fitted adjoining space
+516,RoomLeaf,Port bath and WC 38,-10.180,53.160,-4.156,X468,C113 C116,Complete,Clear centre line and fitted adjoining space
 517,RoomLeaf,Port lavatory,-1.400,23.300,-3.442,X469,C119 C120,Complete,Clear centre line and fitted adjoining space
 518,RoomLeaf,Starboard lavatory,1.400,23.300,-3.442,X470,C156 C157,Complete,Clear centre line and fitted adjoining space
 519,RoomLeaf,Port service,-2.800,46.700,-4.000,X471,C127 C128,Complete,Clear centre line and fitted adjoining space
@@ -531,8 +531,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 530,RoomLeaf,C-39,9.380,51.150,-4.112,X487,C174 C333,Complete,Clear centre line and fitted adjoining space
 531,RoomLeaf,Starboard light locker,12.020,46.700,-4.052,X488,C153 C331,Complete,Clear centre line and fitted adjoining space
 532,RoomLeaf,Starboard forward pantry,2.800,46.700,-4.000,X489,C164 C165,Complete,Clear centre line and fitted adjoining space
-533,RoomLeaf,C-42,-11.900,56.660,-4.235,X490,C168 C171,Complete,Clear centre line and fitted adjoining space
-534,RoomLeaf,C-40,-9.970,56.660,-4.218,X491,C167 C171,Complete,Clear centre line and fitted adjoining space
+533,RoomLeaf,C-42,-11.950,54.200,-4.190,X490,C116 C168,Complete,Clear centre line and fitted adjoining space
+534,RoomLeaf,C-40,-10.020,54.200,-4.173,X491,C116 C167,Complete,Clear centre line and fitted adjoining space
 535,RoomLeaf,C-46,-11.900,57.730,-4.254,X492,C170 C171,Complete,Clear centre line and fitted adjoining space
 536,RoomLeaf,C-44,-9.970,57.730,-4.238,X493,C169 C171,Complete,Clear centre line and fitted adjoining space
 537,RoomLeaf,Sitting room 62,-10.650,64.660,-4.371,X495,C175 C176,Complete,Clear centre line and fitted adjoining space

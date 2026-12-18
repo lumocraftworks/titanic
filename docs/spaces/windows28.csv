@@ -656,7 +656,7 @@ A,port,59.843,-13.120,2.781,0.928,1.100,,shell.Sash.pane,component,4,sprint219,e
 A,starboard,59.843,13.120,2.781,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 C,starboard,60.100,14.000,-2.540,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 E,starboard,60.100,14.026,-8.300,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-A,port,60.700,-6.821,2.759,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
+A,port,60.700,-6.821,2.759,0.800,1.560,,former.Saloon,retired,,sprint268,open promenade · superseded frame
 A,starboard,60.700,6.669,2.759,0.800,1.560,,bridge.Salon.Sash.glass,A inner,,,
 A,starboard,60.700,6.821,2.759,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 D,port,61.000,-14.040,-5.166,0.374,0.374,0.440,shell.Lights.glass,surface,5,,
@@ -678,7 +678,7 @@ C,starboard,61.950,14.000,-2.574,0.432,0.559,0.700,shell.CabinReveal.pane,throug
 E,starboard,61.950,14.032,-8.334,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 B,port,62.298,-8.095,0.094,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
 B,starboard,62.298,8.095,0.094,0.274,0.274,,shell.LobbyLeaf.pane,component,,sprint30,suite joinery
-A,port,62.500,-6.835,2.786,0.274,0.274,,shell.A.Door.pane,component,,skin,elevation treatment
+A,port,59.785,-7.620,2.832,0.274,0.274,,shell.A.Door.pane,component,,skin,elevation treatment
 A,starboard,62.500,6.835,2.786,0.274,0.274,,shell.A.Door.pane,component,,skin,elevation treatment
 A,port,62.586,-13.120,2.731,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,62.586,13.120,2.731,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
@@ -700,7 +700,7 @@ B,port,63.900,-13.380,-0.117,0.780,1.104,,shell.Utley.glass,B bay,,,
 B,starboard,63.900,13.380,-0.117,0.780,1.104,,shell.Utley.glass,B bay,,,
 A,port,63.958,-13.120,2.706,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,63.958,13.120,2.706,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
-A,port,64.360,-6.821,2.692,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
+A,port,64.360,-6.821,2.692,0.800,1.560,,former.Saloon,retired,,sprint268,open promenade · superseded frame
 A,starboard,64.360,6.669,2.692,0.800,1.560,,bridge.Salon.Sash.glass,A inner,,,
 A,starboard,64.360,6.821,2.692,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 B,port,64.567,-11.801,-0.166,0.473,0.901,,bridge.Gallery55.glass,component,,sprint55,operable public screen
@@ -729,7 +729,7 @@ A,starboard,65.329,13.120,2.683,0.928,1.100,,shell.Sash.pane,component,4,sprint2
 B,port,65.470,-9.630,-0.131,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 B,starboard,65.470,9.630,-0.131,0.720,1.360,,shell.SuiteLight.pane,component,4,sprint30,suite joinery
 C,port,65.600,-14.000,-2.636,0.432,0.559,0.690,shell.CabinReveal.pane,through,,,
-A,port,66.200,-6.821,2.667,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
+A,port,66.200,-6.821,2.667,0.800,1.560,,former.Saloon,retired,,sprint268,open promenade · superseded frame
 A,starboard,66.200,6.669,2.667,0.800,1.560,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,66.200,6.821,2.667,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 E,port,66.500,-14.041,-8.406,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
@@ -759,7 +759,7 @@ T+,starboard,68.257,8.481,5.459,0.762,1.626,,shell.Gymnasium.pane,component,4,sp
 E,port,68.350,-14.044,-8.436,0.331,0.332,0.390,shell.Lights.glass,surface,5,,
 F,port,68.350,-14.029,-11.256,0.298,0.297,0.350,shell.Lights.glass,surface,5,,
 E,starboard,68.350,14.044,-8.436,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-A,port,68.940,-6.821,2.638,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
+A,port,68.940,-6.821,2.638,0.800,1.560,,former.Saloon,retired,,sprint268,open promenade · superseded frame
 A,starboard,68.940,6.669,2.638,0.800,1.560,,amidships.Salon.Sash.glass,A inner,,,
 A,starboard,68.940,6.821,2.638,0.800,1.560,,shell.Saloon.glass,component,4,sprint20,A frontage
 D,port,69.250,-14.047,-5.296,0.374,0.374,0.440,shell.Lights.glass,surface,5,,

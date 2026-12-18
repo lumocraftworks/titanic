@@ -307,7 +307,19 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
 for(const [name,count] of [['InnerLight.glass',10],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
 assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
-assert.equal(tally.component,342+84)
+assert.equal(tally.component,338+84)
+// Retain the coordinates of superseded observations in the public ledger.
+// Sort the relocated vestibule light at its original register station only.
+const vestibule=rows.filter(r=>r.group==='shell.A.Door.pane'&&r.x<0)
+assert.equal(vestibule.length,1)
+assert(Math.abs(vestibule[0].s-59.785)<.005)
+vestibule[0].sourceStation=62.50
+for(const [s,z] of [[60.70,2.759],[64.36,2.692],[66.20,2.667],[68.94,2.638]]){
+ // Match the original float precision so the opposed sashes retain order.
+ const paired=rows.find(r=>r.group==='shell.Saloon.glass'&&r.x>0&&Math.abs(s-r.s)<.001)
+ assert(paired,s)
+ rows.push({group:'former.Saloon',x:-6.821,s,z,w:.8,h:1.56,status:'retired',sourceStation:paired.s})
+}
 const lines=['band,side,station_m,x_m,z_m,span_m,rise_m,profile_diameter_m,group,check,clear_probes,study,review_family']
 const fmt=v=>v==null?'':v.toFixed(3)
 for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)){
@@ -317,7 +329,8 @@ for(const r of rows.filter(r=>r.status!=='other glass').sort((a,b)=>(a.sourceSta
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=group==='shell.B.Window.pane'&&(near(s,124)||near(s,135.9))?[null,'sprint198','B stepped reveal trial']:
+ const ref=status==='retired'?[null,'sprint268','open promenade · superseded frame']:
+   group==='shell.B.Window.pane'&&(near(s,124)||near(s,135.9))?[null,'sprint198','B stepped reveal trial']:
    group==='shell.B.Window.pane'&&s>79.84?[null,'sprint194','B cabin through light']:
    79.84<s&&s<136.2&&['shell.B.Window.glass','shell.InnerLight.glass'].includes(group)?
      [null,'sprint194','backed · partition or trim conflict']:

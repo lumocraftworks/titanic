@@ -66,7 +66,11 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     drum,exitA,cafe,_=court
     one(d,19,22.1,-13.32,13.32,'O|Forward lookout promenade')
     for a,b,r in [(22.1,48,9.53),(48,59.75,8.6),(59.75,70,6.8),(70,75.4,5.05),(88.1,105.9,9.8),(105.9,110,5.35),(110,120,5),(120,129,7.2),(129,134.1,9.05),(134.1,136.2,9.05),(136.2,drum,9.47),(drum,exitA,9.75)]:
-        pair(d,a,b,r,13.32,'O|First-class promenade '+str(a))
+        if a==59.75:
+            one(d,a,b,-13.32,-3.30,'O|First-class promenade 59.75 · port')
+            one(d,a,b,r,13.32,'O|First-class promenade 59.75 · starboard')
+        else:
+            pair(d,a,b,r,13.32,'O|First-class promenade '+str(a))
     cabins(d,22.1,48,'First-class staterooms',4.3,9.53)
     one(d,22.1,34,-3.65,3.65,'S|Cabin pantry and baths')
     one(d,34,45,-3.65,3.65,'V|First uptake and fan trunk')
@@ -75,7 +79,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     start,step,alcove,bend,fore=p['forward']
     aft=p['loungeEnd']
     hall,smoke=p['afterHall']
-    band(d,start,step,-6.8,(3.15,'S|Stewards’ service and fan trunks'),(6.8,'R|Starboard forward gallery'))
+    band(d,start,step,-3.3,(3.15,'V|Second uptake and fan trunks'),(6.8,'R|Starboard forward gallery'))
     band(d,step,alcove,-5.05,(-3.3,'S|Service recess'),(3.15,'V|Second uptake'),(5.05,'R|Starboard gallery by uptake'))
     one(d,alcove,fore,-13.32,-9.72,'O|Port reading room walk')
     one(d,alcove,fore,5.05,13.32,'O|Starboard open walk')

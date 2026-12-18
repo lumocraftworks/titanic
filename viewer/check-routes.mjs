@@ -362,7 +362,7 @@ for(const side of [-1,1]){
  path('C',[[0,57.1],[c,57.1],[c,134.98],[0,134.98]])
  path('C',[[0,135.41],[c,135.41],[c,159.18],[11.95,159.18],[11.95,191]])
  for(const s of [...q.passenger.crossings,q.passenger.afterCross])path('C',[[c,s-1],[c,s],[-c,s],[-c,s+1]])
- path('C',[[12,57.1],[c,57.1],[c,side<0?50.97:53.39],[12,side<0?50.97:53.39]])
+ path('C',[[12,57.1],[c,57.1],[c,side<0?53.68:53.39],[12,side<0?53.68:53.39]])
  path('d',[[.88,56.95],[9.4,56.95],[9.4,61],[5,61],[5,97.97],[0,97.97]])
  path('d',[[9.4,56.95],[11.9,56.95],[11.9,51.5]])
  path('d',[[.92,57.4],[.92,62],[5,62]])
@@ -438,7 +438,7 @@ roundTrip([[-1.365,121,'ER'],[-1.365,127,'EP'],[1.45,127,'EP'],[1.45,137.5,'EP']
 // the port gallery past the crew crossing and both ways to the palm court.
 const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
 const {galleryX:g,aftX:port,smokeDoor:door,readingDoor:read}=q.publicA
-publicWalk([[-11.9,62.5],[-5.51,62.5]])
+publicWalk([[-11.9,62.5],[-3.90,62.5],[-7.62,62.5],[-7.62,58.75],[-5.5,58.75]])
 publicWalk([[11.9,62.5],[g,62.5]])
 publicWalk([[0,58.23],[g,58.23],[g,93.85],[port,93.85],[port,132],
             [-door,132],[-door,150.62],[-5.6,150.62],[-5.6,165.08]])

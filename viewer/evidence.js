@@ -34,7 +34,7 @@ export function evidence(place,d){
  }else if(/bunker landing|pool inspection flat|descent|engine ladder/i.test(title)){
    add('Access','The route and landing shown here are estimates. The inquiry describes the surrounding machinery spaces.',compartments)
  }else if(place.includes('inferred')){
-   add('Use',/Port service recess|Forward service return|Pool tank inspection/.test(title)?'Proposed use. The precise function of this space is unknown.':unreviewed)
+   add('Use',/Forward service return|Pool tank inspection/.test(title)?'Proposed use. The precise function of this space is unknown.':unreviewed)
    add('Layout',layout)
    if(/^[A-G] Deck/.test(title))add('Comparison','Check the surrounding compartment on the plan. It may group several rooms.',plans(title[0]))
  }
@@ -84,7 +84,8 @@ export function evidence(place,d){
    }else if(d.family==='OfficersDoor'){
      add('Opening','Side elevations guide the door positions. The exits are staggered. Glazing and hardware are estimates.',['Read · Sheet 6','https://titanic-cad-plans.website/titanic-plans/'])
    }else if(d.family==='A.Door'){
-     add('Opening','Trial opening. The starboard side reaches the gallery. The port recess has no confirmed continuation.',plans('A'))
+     if(d.x<0)add('Opening','Exhibit 14b shows the vestibule facing aft onto the open port promenade. The width, round pane and hardware are estimates.',exhibit)
+     else add('Opening','Trial opening on the starboard gallery. The door type and swing remain provisional.',plans('A'))
    }else add('Opening','The exact style and swing have not been verified for this opening.')
    if(d.roundLight)add('Glazing','One round pane passes through the panel. Its diameter and placement are estimated.')
  }

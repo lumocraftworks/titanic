@@ -74,6 +74,7 @@ def rooms(q,routes,solid,box,face):
     wall(start,OUTER+.45,8.6,[(g,1.53,'Forward Grand gallery')])
     # Port opens to the casing. The registered gallery belongs to starboard.
     solid('A',start+.052,step,-CASING,3.15,low)
+    solid('A',step,bend,-CASING,3.15,low)
     wall(6.748,start,62.07,side=True)
     wall(6.748,62.93,step,side=True)
     box('shell','chalk',6.748,62.5,z+2.05,.104,.86,low-2.05)
