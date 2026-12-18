@@ -16,8 +16,8 @@ function check(label,values,limits){
  if(Math.max(...usage)>=.9)console.warn('Approaching streaming limit: '+summary)
 }
 
-export function measureAsset(name,data,triangles){
- const values=[data.length/MiB,gzipSync(data).length/MiB,triangles]
+export function measureAsset(name,data,triangles,wire=data){
+ const values=[data.length/MiB,gzipSync(wire).length/MiB,triangles]
  check(name,values,name==='shell'?shellLimit:assetLimit)
  return values
 }

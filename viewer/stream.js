@@ -1,3 +1,4 @@
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {glaze219} from './glass219.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -90,7 +91,7 @@ function release(group){
 }
 export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=true,covered=true}={}){
  const identity=new T.Matrix4()
- const loader=new GLTFLoader(),live=new Map(),parked=new Map(),pending=new Map(),retry=new Map()
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),live=new Map(),parked=new Map(),pending=new Map(),retry=new Map()
  const decks=typeof __DECKS__==='undefined'?{}:__DECKS__
  const compressed=globalThis.document?.documentElement.hasAttribute('data-static')&&brotliAvailable()
  const bounds=Object.entries(fine).map(([name,rows])=>[name,rows.map(([a,b])=>

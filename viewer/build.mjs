@@ -1,3 +1,4 @@
+import {packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 import {inventory} from './inventory65.mjs'
 import {forwardCode,forwardOutline} from './walk.js'
@@ -14,6 +15,9 @@ const decks=staticSite?JSON.parse(read('dist/form/decks.json')):{}
 const pieces=Object.values(decks).flatMap(Object.keys)
 const files=[...assets.filter(name=>!decks[name]),...pieces]
 const measurements=new Map()
+const targetDir='dist/pages/explore/'
+if(staticSite)fs.mkdirSync(targetDir,{recursive:true})
+const brotli=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}})
 for(const name of files){
  let data=fs.readFileSync('dist/form/'+name+'.glb')
  const packed=staticSite&&(name==='shell'||pieces.includes(name))
@@ -21,11 +25,23 @@ for(const name of files){
  const report=await validator.validateBytes(data)
  if(report.issues.numErrors||report.issues.numWarnings)throw Error(JSON.stringify(report.issues))
  console.log(name,data.length,'bytes',report.info.totalTriangleCount,'triangles')
- if(staticSite)measurements.set(name,measureAsset(name,data,report.info.totalTriangleCount))
- if(staticSite&&(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name))){
-   if(packed)fs.writeFileSync('dist/form/'+name+'.glb',data)
-   const compressed=brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}})
-   fs.writeFileSync('dist/form/'+name+'.glb.br',compressed)
+ if(!staticSite)continue
+ // Preserve the inspection GLB for direct accessor and mesh tests. Charge
+ // the full decoded file and original triangle count against their limits.
+ const wire=name==='shell'?await packShell(data):data
+ if(wire!==data){
+   const encoded=await validator.validateBytes(wire)
+   if(encoded.issues.numErrors||encoded.issues.numWarnings)throw Error(JSON.stringify(encoded.issues))
+   console.log(name,wire.length,'bytes in delivery GLB')
+ }
+ measurements.set(name,measureAsset(name,data,report.info.totalTriangleCount,wire))
+ const file=name+'.glb'
+ fs.writeFileSync(targetDir+file,wire)
+ if(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name)){
+   if(packed)fs.writeFileSync('dist/form/'+file,data)
+   const compressed=brotli(wire)
+   fs.writeFileSync(targetDir+file+'.br',compressed)
+   fs.writeFileSync('dist/form/'+file+'.br',wire===data?compressed:brotli(data))
    console.log(name,compressed.length,'bytes (Brotli)')
  }
 }
@@ -58,7 +74,7 @@ if(staticSite){
    .replace(/\/\*local\*\/[\s\S]*?\/\*\/local\*\//g,'')
 }
 const page=(staticSite?template.replace('<html lang="en">','<html lang="en" data-static>'):template)
- .replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n-->'
+ .replace('/*bundle*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script'))+'\n<!--\n'+read('node_modules/three/LICENSE')+'\n'+read('node_modules/meshoptimizer/LICENSE.md')+'\n-->'
 if(staticSite&&/id="(?:comment|observation)"|observationText|saveComment|Notebook|titanic\.notes/.test(page)){
  throw Error('Local notebook leaked into the hosted explorer')
 }
@@ -120,3 +136,8 @@ if(marker!==markers.length||survey.length!==atlas.spaces.length)throw Error('Sta
 const data=JSON.stringify(atlas).replaceAll('<','\\u003c')
 fs.writeFileSync('dist/form/Plan.html',read('viewer/atlas.html').replace('/*data*/',()=>data)
  .replace('/*route*/',()=>read('viewer/atlas-route.js').replace('/*graph*/[]',()=>read('docs/spaces/paths37.json').trim())))
+
+if(staticSite){
+ for(const file of ['index.html','Plan.html'])fs.copyFileSync('dist/form/'+file,targetDir+file)
+ fs.copyFileSync('node_modules/meshoptimizer/LICENSE.md','dist/pages/meshoptimizer-license.txt')
+}

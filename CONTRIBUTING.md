@@ -56,6 +56,8 @@ After exporting from Blender, run `npm run build -- --static` before pushing geo
 | Required pieces in one region at any walking height | 52 | 10 | 1,050,000 |
 | Shared ship shell | 48 | 9 | 900,000 |
 
+The [streaming build](docs/sprint296.md) writes a delivery copy to `dist/pages/explore`. Keep the original geometry and triangle count for the decoded limits and use the delivered GLB for transfer size. Run `node viewer/check-296.mjs` and `node viewer/verify-225.mjs --published` after the static build. Copying the local inspection files over the published folder would undo the compression.
+
 Keep batches local to a deck and region. Blender automatically assigns whole objects in the bridge, amidships and after regions by elevation. A batch spanning many decks loads at every height. Separate those batches at the source and keep moving assemblies intact. Put small decorative fittings in room or close-detail groups. Reserve the shared shell for shipwide geometry.
 
 If a check fails, use the reported file or region to find the expensive geometry. Check the affected route at 1× and 6× in both directions with an empty browser cache, including adjacent stairs. Record loading stops and visible gaps with the contribution. Changes to limits should include before-and-after measurements in Chrome and Safari or WebKit.

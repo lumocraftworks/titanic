@@ -1,4 +1,5 @@
-/*! Three.js and addons distributed under the MIT license. See ./three-license.txt */
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+/*! Three.js and addons distributed under the MIT license. See ./three-license.txt and ./meshoptimizer-license.txt */
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Water } from 'three/addons/objects/Water.js'
@@ -18,9 +19,9 @@ async function exterior() {
     const response = await fetch(url + '.br', { priority: 'low' })
     if (!response.ok) throw Error(response.status)
     const data = await new Response(response.body.pipeThrough(decoder)).arrayBuffer()
-    return (await new GLTFLoader().parseAsync(data, './explore/')).scene
+    return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data, './explore/')).scene
   } catch {
-    return (await new GLTFLoader().loadAsync(url)).scene
+    return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)).scene
   }
 }
 

@@ -49,8 +49,8 @@ jobs:
           node_modules/.bin/esbuild site/cinematic.js --bundle --minify --target=es2022 --outfile=dist/pages/cinematic.js
           cp node_modules/three/LICENSE dist/pages/three-license.txt
           node viewer/door-audit.mjs
-          mkdir -p dist/pages/explore
-          cp dist/form/index.html dist/form/Plan.html dist/form/*.glb dist/form/*.glb.br dist/pages/explore/
+          node viewer/verify-225.mjs --published
+          node viewer/check-296.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/pages
