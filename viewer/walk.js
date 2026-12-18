@@ -570,6 +570,10 @@ for(const [key,entry,s,eye] of nav.forward320){
  views.push(['D Deck · First-class side passage '+key,eye,-s,Math.sign(entry)*Math.PI/2,.03,'d'])
  shortcuts.push('LANE320'+key)
 }
+for(const [name,key,a,b,l,r,t,x] of nav.tandem331){
+ views.push(['D Deck · '+name+' · First-class cabin',x,-(t+(t<a?1.10:-1.10)),x<(l+r)/2?Math.PI/2:-Math.PI/2,-.20,'d'])
+ shortcuts.push(name.replace('-',''))
+}
 views.push(['E Deck · Linen stair to F',-5.36,-38.3,Math.PI,-.52,'E'],
            ['E Deck · Galley staff stair to F',-5.58,-73.55,0,-.52,'E'])
 shortcuts.push('LINEN300','COOKS300')
@@ -751,6 +755,8 @@ export function zone(x,y,level='W'){
    if(s>26.88&&s<30.41&&x> -3.04&&x<3.02)return 'D Deck · Forward gentlemen’s lavatory'
    const room=nav.rooms326.find(([,a,b,l,r])=>x>=l&&x<=r&&s>=a&&s<=b)
    if(room)return 'D Deck · '+room[0]+' · First-class cabin'
+   const tandem=nav.tandem331.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(tandem)return 'D Deck · '+tandem[0]+' · First-class cabin'
    const branch=nav.forward320.find(([,edge,t])=>x/edge>=1&&Math.abs(s-t)<.43)
    if(branch)return 'D Deck · First-class side passage '+branch[0]
    return x<0?'D Deck · Forward port alley':'D Deck · Racquets passage'
@@ -1552,6 +1558,7 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['MESS282','Boat Deck · Officers’ mess',5.89,112.72,'T',0,-.14],
  ['BATH277','E Deck · port descent to the baths',q.bathStair[2]-q.bathStair[3]/2,eCross,'e',0,-.56],
  ['ELECTRIC322','F Deck · Electric bath',10.72,55.31,'Bath',1.74,-.31],
+ ['DPORT333','F Deck · D bulkhead sliding door',-3.7846,23.56,'f',0,-.42],
  ['BATH327','F Deck · outer watertight door',9.4869,55.44,'Bath',0,-.44],
  ['BATH305','F Deck · sliding door to the bath passage',3.18,57.19,'Bath',-.27,-.24],
  ['LOBBY277','F Deck · baths landing',3.5,q.bathStair[0],'Bath',-Math.PI/2,.15],

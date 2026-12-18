@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 930" role="img" aria-labelledby="title desc">
+<title id="title">D Deck, the boundary between the cabins and the forward entrance</title>
+<desc id="desc">The proposed cabin boundary moves aft 690 millimetres. Two existing lights then face the cabins. Enlargements show the projected gaps between each circular frame, the dressing return and the end wall.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#183753}</style>
+<rect x="0" y="0" width="1160" height="930" fill="#ffffff"/>
+<text x="48" y="47" font-size="32" font-weight="700" text-anchor="start" style="fill:#183753">D Deck   /   Where should the cabins end?</text>
+<text x="48" y="79" font-size="18" font-weight="500" text-anchor="start" style="fill:#183753">Study 334   ·   Fit trial only   ·   Stations in metres aft of the forecastle break   ·   Bow up</text>
+<path d="M49 112 L100 112" fill="none" stroke="#ad3b24" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="112" y="118" font-size="17" font-weight="500" text-anchor="start" style="fill:#ad3b24">Existing wall 48.00</text>
+<path d="M352 112 L401 112" fill="none" stroke="#006757" stroke-width="4" stroke-dasharray="none"/>
+<text x="413" y="118" font-size="17" font-weight="500" text-anchor="start" style="fill:#006757">Trial wall 48.69</text>
+<rect x="655" y="103" width="40" height="18" fill="#a8ddd3"/>
+<text x="705" y="118" font-size="17" font-weight="500" text-anchor="start" style="fill:#183753">Proposed extension</text>
+<path d="M956 112 L1026 112" fill="none" stroke="#183753" stroke-width="4" stroke-dasharray="none"/>
+<text x="1036" y="118" font-size="17" font-weight="500" text-anchor="start" style="fill:#183753">2 m</text>
+<text x="70" y="190" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">45</text>
+<path d="M78 185 L88 185" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="225" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">46</text>
+<path d="M78 220 L88 220" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="295" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">48</text>
+<path d="M78 290 L88 290" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="365" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">50</text>
+<path d="M78 360 L88 360" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="435" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">52</text>
+<path d="M78 430 L88 430" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="505" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">54</text>
+<path d="M78 500 L88 500" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="575" font-size="15" font-weight="500" text-anchor="end" style="fill:#183753">56</text>
+<path d="M78 570 L88 570" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="211.8" y="165" font-size="16" font-weight="700" text-anchor="middle" style="fill:#183753">PORT</text>
+<rect x="249.95" y="185.87499999999972" width="92.74999999999999" height="104.1250000000003" fill="#ecf2f6"/>
+<text x="296.325" y="238.99999999999994" font-size="17" font-weight="700" text-anchor="middle" style="fill:#183753">D-34</text>
+<path d="M249.95 185.87499999999972 L249.95 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M342.7 185.87499999999972 L342.7 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="109.25" y="185.87499999999972" width="137.19999999999993" height="104.1250000000003" fill="#ecf2f6"/>
+<text x="177.84999999999997" y="238.99999999999994" font-size="17" font-weight="700" text-anchor="middle" style="fill:#183753">D-36</text>
+<path d="M109.25 185.87499999999972 L109.25 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M246.44999999999993 185.87499999999972 L246.44999999999993 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="109.25" y="290" width="234.84999999999997" height="24.14999999999992" fill="#a8ddd3"/>
+<path d="M344.1 290 L109.25 290" fill="none" stroke="#ad3b24" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M344.1 314.1499999999999 L109.25 314.1499999999999" fill="none" stroke="#006757" stroke-width="4" stroke-dasharray="none"/>
+<path d="M109.25 314.1499999999999 L113.10000000000002 314.1499999999999" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<path d="M113.10000000000002 314.1499999999999 L113.10000000000002 631.5999999999999" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<path d="M314 314.1499999999999 L314 563.8750000000001" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="109.25" cy="233.99999999999994" r="7" stroke="white" stroke-width="2" fill="#006757"/>
+<circle cx="109.25" cy="297.0000000000001" r="7" stroke="white" stroke-width="2" fill="#006757"/>
+<text x="164.2" y="304.70000000000005" font-size="14" font-weight="700" text-anchor="middle" style="fill:#006757">540 · 48.20</text>
+<path d="M367.9 192.0000000000001 L367.9 366.29999999999995" fill="none" stroke="#006757" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="367.9" y="386.25" font-size="15" font-weight="500" text-anchor="middle" style="fill:#006757">X1226</text>
+<path d="M94.90000000000003 387.65 L94.90000000000003 437.35" fill="none" stroke="#183753" stroke-width="7" stroke-dasharray="none"/>
+<text x="151.95" y="412.7" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X950</text>
+<text x="151.95" y="430.5" font-size="14" font-weight="500" text-anchor="middle" style="fill:#183753">51.50</text>
+<path d="M94.90000000000003 513.6500000000001 L94.90000000000003 563.3500000000001" fill="none" stroke="#183753" stroke-width="7" stroke-dasharray="none"/>
+<text x="151.95" y="538.7" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X951</text>
+<text x="151.95" y="556.5" font-size="14" font-weight="500" text-anchor="middle" style="fill:#183753">55.10</text>
+<text x="233.5" y="480.7500000000001" font-size="17" font-weight="700" text-anchor="middle" style="fill:#183753">Gangway</text>
+<text x="233.5" y="500.7000000000001" font-size="17" font-weight="500" text-anchor="middle" style="fill:#183753">entrance</text>
+<path d="M314 563.8750000000001 L274.625 563.8750000000001" fill="none" stroke="#183753" stroke-width="3" stroke-dasharray="none"/>
+<text x="314" y="608.8499999999999" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X350</text>
+<text x="409.9" y="608.8499999999999" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X050</text>
+<text x="948.2" y="165" font-size="16" font-weight="700" text-anchor="middle" style="fill:#183753">STARBOARD</text>
+<rect x="815.2" y="185.87499999999972" width="99.39999999999996" height="104.1250000000003" fill="#ecf2f6"/>
+<text x="864.9" y="238.99999999999994" font-size="17" font-weight="700" text-anchor="middle" style="fill:#183753">D-35</text>
+<path d="M815.2 185.87499999999972 L815.2 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M914.5999999999999 185.87499999999972 L914.5999999999999 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="918.1" y="185.87499999999972" width="132.64999999999998" height="104.1250000000003" fill="#ecf2f6"/>
+<text x="984.425" y="238.99999999999994" font-size="17" font-weight="700" text-anchor="middle" style="fill:#183753">D-37</text>
+<path d="M918.1 185.87499999999972 L918.1 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<path d="M1050.75 185.87499999999972 L1050.75 290" fill="none" stroke="#183753" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="813.8" y="290" width="236.95" height="24.14999999999992" fill="#a8ddd3"/>
+<path d="M813.8 290 L1050.75 290" fill="none" stroke="#ad3b24" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M813.8 314.1499999999999 L1050.75 314.1499999999999" fill="none" stroke="#006757" stroke-width="4" stroke-dasharray="none"/>
+<path d="M1050.75 314.1499999999999 L1046.9 314.1499999999999" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<path d="M1046.9 314.1499999999999 L1046.9 631.5999999999999" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<path d="M846 314.1499999999999 L846 563.8750000000001" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="1050.75" cy="233.99999999999994" r="7" stroke="white" stroke-width="2" fill="#006757"/>
+<circle cx="1050.75" cy="298.75" r="7" stroke="white" stroke-width="2" fill="#006757"/>
+<text x="995.8" y="304.70000000000005" font-size="14" font-weight="700" text-anchor="middle" style="fill:#006757">543 · 48.25</text>
+<path d="M792.1 192.0000000000001 L792.1 366.29999999999995" fill="none" stroke="#006757" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="792.1" y="386.25" font-size="15" font-weight="500" text-anchor="middle" style="fill:#006757">X699</text>
+<path d="M1065.1 387.65 L1065.1 437.35" fill="none" stroke="#183753" stroke-width="7" stroke-dasharray="none"/>
+<text x="1008.05" y="412.7" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X984</text>
+<text x="1008.05" y="430.5" font-size="14" font-weight="500" text-anchor="middle" style="fill:#183753">51.50</text>
+<path d="M1065.1 513.6500000000001 L1065.1 563.3500000000001" fill="none" stroke="#183753" stroke-width="7" stroke-dasharray="none"/>
+<text x="1008.05" y="538.7" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X985</text>
+<text x="1008.05" y="556.5" font-size="14" font-weight="500" text-anchor="middle" style="fill:#183753">55.10</text>
+<text x="926.5" y="480.7500000000001" font-size="17" font-weight="700" text-anchor="middle" style="fill:#183753">Gangway</text>
+<text x="926.5" y="500.7000000000001" font-size="17" font-weight="500" text-anchor="middle" style="fill:#183753">entrance</text>
+<path d="M846 563.8750000000001 L885.375 563.8750000000001" fill="none" stroke="#183753" stroke-width="3" stroke-dasharray="none"/>
+<text x="846" y="608.8499999999999" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X353</text>
+<text x="750.1" y="608.8499999999999" font-size="15" font-weight="500" text-anchor="middle" style="fill:#183753">X051</text>
+<rect x="387.15" y="185" width="382.55" height="105" fill="#ecf2f6"/>
+<text x="580" y="228.75" font-size="17" font-weight="500" text-anchor="middle" style="fill:#183753">Central block</text>
+<text x="580" y="253.2500000000001" font-size="14" font-weight="500" text-anchor="middle" style="fill:#183753">internal divisions omitted</text>
+<path d="M385.75 290 L771.1 290" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<text x="580" y="370.4999999999999" font-size="21" font-weight="700" text-anchor="middle" style="fill:#183753">Forward Grand entrance</text>
+<text x="580" y="399.90000000000003" font-size="16" font-weight="500" text-anchor="middle" style="fill:#183753">Gate and stair stay fixed</text>
+<rect x="473.25" y="478.99999999999994" width="213.5" height="77.0000000000001" fill="#183753"/>
+<text x="580" y="521.6999999999999" font-size="18" font-weight="500" text-anchor="middle" style="fill:#ffffff">Lift gates 53.40</text>
+<rect x="473.25" y="556" width="213.5" height="75.59999999999988" fill="#ecf2f6"/>
+<text x="580" y="599.75" font-size="17" font-weight="500" text-anchor="middle" style="fill:#183753">Stair returns</text>
+<path d="M532.75 631.6000000000001 L627.25 631.6000000000001" fill="none" stroke="#183753" stroke-width="2" stroke-dasharray="none"/>
+<rect x="0" y="660" width="1160" height="270" fill="#ecf2f6"/>
+<text x="48" y="699" font-size="23" font-weight="700" text-anchor="start" style="fill:#183753">At the cabin lining   /   674 mm outside diameter</text>
+<text x="48" y="729" font-size="17" font-weight="500" text-anchor="start" style="fill:#183753">Station increases to the right. Gaps are projected along the lining, from the outside of the frame.</text>
+<text x="65" y="769" font-size="18" font-weight="700" text-anchor="start" style="fill:#183753">D-36  ·  light 540 at 48.20 m</text>
+<rect x="94.52000000000112" y="787" width="22.96" height="36" fill="#183753"/>
+<rect x="140.02999999999992" y="787" width="276.34000000000003" height="36" fill="#006757"/>
+<text x="278.2000000000013" y="811" font-size="16" font-weight="500" text-anchor="middle" style="fill:#ffffff">Frame</text>
+<rect x="458.60000000000036" y="787" width="41" height="36" fill="#183753"/>
+<path d="M128.75499999999852 810 L128.75499999999852 841" fill="none" stroke="#ad3b24" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="128.75499999999852" y="862" font-size="17" font-weight="700" text-anchor="middle" style="fill:#ad3b24">55 mm</text>
+<path d="M437.4850000000015 810 L437.4850000000015 841" fill="none" stroke="#ad3b24" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="437.4850000000015" y="862" font-size="17" font-weight="700" text-anchor="middle" style="fill:#ad3b24">103 mm</text>
+<text x="65" y="903" font-size="16" font-weight="500" text-anchor="start" style="fill:#183753">Dressing return</text>
+<text x="499.59999999999803" y="903" font-size="16" font-weight="500" text-anchor="end" style="fill:#183753">Cabin wall</text>
+<text x="620" y="769" font-size="18" font-weight="700" text-anchor="start" style="fill:#183753">D-37  ·  light 543 at 48.25 m</text>
+<rect x="649.5200000000011" y="787" width="22.96" height="36" fill="#183753"/>
+<rect x="715.5299999999987" y="787" width="276.34000000000003" height="36" fill="#006757"/>
+<text x="853.7" y="811" font-size="16" font-weight="500" text-anchor="middle" style="fill:#ffffff">Frame</text>
+<rect x="1013.6000000000004" y="787" width="41" height="36" fill="#183753"/>
+<path d="M694.0050000000009 810 L694.0050000000009 841" fill="none" stroke="#ad3b24" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="694.0050000000009" y="862" font-size="17" font-weight="700" text-anchor="middle" style="fill:#ad3b24">105 mm</text>
+<path d="M1002.7350000000009 810 L1002.7350000000009 841" fill="none" stroke="#ad3b24" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="1002.7350000000009" y="862" font-size="17" font-weight="700" text-anchor="middle" style="fill:#ad3b24">53 mm</text>
+<text x="620" y="903" font-size="16" font-weight="500" text-anchor="start" style="fill:#183753">Dressing return</text>
+<text x="1054.599999999998" y="903" font-size="16" font-weight="500" text-anchor="end" style="fill:#183753">Cabin wall</text>
+</svg>

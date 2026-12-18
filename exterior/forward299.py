@@ -72,7 +72,9 @@ def build(q,nav,area,face):
     from sanitary316 import partitions
     partitions(nav,area,block,floor,cover,side,end,base,top,edge)
     from branches320 import build as branches
-    branches(q,nav,area,wall,floor,cover)
+    def header331(l,r,u,v):
+        block('chalk',l,r,u,v,lambda t:base(t)+2.04,top)
+    branches(q,nav,area,wall,floor,cover,header331)
     for y,s in [(i,FORE),(j,21.42)]:
         side(y,s,a)
         import rooms326

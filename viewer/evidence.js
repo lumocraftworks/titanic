@@ -37,6 +37,14 @@ export function evidence(place,d){
  }else if(division){
    add('Use','Unknown. The B Deck strip shows a narrow division on each side without a legible use.',exhibit)
    add('Layout','The model fits a 1.05 m strip between the bedroom banks. The outer wall stays closed.')
+ }else if(/^D Deck · D-(1[4-9]|2[0-9]|3[0-7]) · First-class cabin$/.test(title)){
+   add('Use','The White Star plan shows the room number, three berth marks and an entrance from the side passage.',love)
+   add('Layout','The partitions fit the surviving light pattern. Hinge hand, door width and the after boundary beside reception are estimates.')
+   add('Fittings','Berth 2 folded above 1. Berth 3 stood opposite. The plan also marks a basin, dressing table and storage.',
+     ['White Star Line · D Deck and cabin photograph','https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])
+   add('Reconstruction',/D-3[4-7]/.test(title)?
+     'The fitted room is shorter beside reception. Cupboards are compressed. Pillow direction, bed ends and mirror details are estimates.':
+     'The C-9 photograph guides the bed ends and mirror. Pillow direction, cabinet sizes and finishes remain uncertain.')
  }else if(title.startsWith('D Deck · Second-class side passage ')){
    add('Access',title.includes('passage 1 ')?
      'A line crosses the forward passage on the drawing. The model leaves its frame open. The closure is uncertain.':
@@ -83,7 +91,14 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.gate327==='X153'){
+   if(d.study===331){
+     add('Opening','The White Star plan shows this side passage entrance. The solid leaf and its inward swing are fitted.',love)
+   }else if(d.gate333==='X149'){
+     add('Opening','The inquiry records one F Deck crossing at D and hand-worked horizontal doors outside the machinery spaces.',
+       ['British inquiry · Watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])
+     add('Mechanism','The port offset and opening size follow a secondary table. The aft face, travel direction and gearing are fitted.',
+       ['Lateral door table','https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html'])
+   }else if(d.gate327==='X153'){
      add('Opening','Wheat identified both doors to starboard. The outer one was shut from E Deck. Its control plate location is unknown.',wheat)
      add('Mechanism','Travel, sill elevation and head clearance are model fits. Local operation here previews the motion.',
        ['British inquiry · Watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])

@@ -436,6 +436,10 @@ baths324.build(q,routes,batches,deck_z)
 first326=len(doors29.leaves)
 rooms326.outfit(q,routes,batches,deck_z)
 routes['leaves'].extend(doors29.leaves[first326:])
+import tandem331
+tandem331.outfit(q,routes,batches,deck_z)
+import berths332
+berths332.outfit(q,routes,batches,deck_z)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308

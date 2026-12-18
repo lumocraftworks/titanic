@@ -110,3 +110,13 @@ The main group now includes 870 of 993 records. The [priority list](spaces/queue
 * Visit **PANTRY325** behind the A Deck lounge and approach [the stewards’ landing](sprint325.md). On B, compare [the tank and locker boundaries](sprint328.md) at **LOCKERS328** to [the side lockers](sprint330.md) at **PORT330**.
 
 The main route group includes 887 of 1,013 records. The survey flags 61 priority spaces and 503 of 2,012 access marks without a sample within 35 cm. The 1,052 tested leaves include the two independent sliding doors at the baths. The separate C Deck trial adds no rooms or doors to these totals.
+
+## Studies 331–335
+
+The [six forward side passages](sprint331.md) now serve all 24 first-class cabins from D-14 to D-37. Try **D14** or **D37** and compare the [berths, washstands and short returns](sprint332.md). The four cabins against reception are shorter than the Love registration suggests. [Study 334](sprint334.md) tests a different end wall and records where support runs out.
+
+From **DPORT333**, operate the [port slide through D bulkhead](sprint333.md) on F Deck. The proposed aft mounting clears the cabin return. Its hand and control location still need yard evidence.
+
+Use **TAILEXIT** to inspect the after tunnel. The [section through the peak tank and cargo hold](sprint335.md) explains why the illustrative transfer to the steering flat cannot yet be replaced with a walk through the hull.
+
+The survey now places 911 of 1,031 atlas records in the main group, with 55 priority reviews and 480 of 2,013 marks beyond 35 cm from a survey sample. The 24 newly accessible rooms retain the printed entry IDs. There are 1,076 tested walkable leaves. None of those counts alone establishes historical completeness.

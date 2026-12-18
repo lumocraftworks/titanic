@@ -93,9 +93,10 @@ def connections(q,nav,layout):
                     # starboard fit with the F080 return in build.py.
                     link('bulkhead','F bulkhead',[d,s,-5.23,'f'],None,.92,'superseded port marker')
                 elif d=='F' and letter=='D':
-                    leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
-                    link('bulkhead','D bulkhead',[d,s,leaf['x'],'f'],None,.92,
-                         'model · count documented · position inferred · hinged stand-in')
+                    leaf,=[t for t in nav['leaves'] if t.get('gate333')=='X149']
+                    assert abs(leaf['s']-s-.115)<.001
+                    link('bulkhead','D bulkhead',[d,s,round(leaf['x'],4),'f'],None,round(leaf['w'],4),
+                         'model · horizontal slide documented · port offset comparative · travel inferred')
                 else:link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0,'Pipe'],None,.96,'model · documented pair · fit inferred')

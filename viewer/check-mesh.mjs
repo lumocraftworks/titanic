@@ -34,7 +34,7 @@ for(const n of assets){
  scene.updateMatrixWorld(true)
  const group=new Group()
  scene.traverse(o=>{
-   if(o.isMesh&&(!/[.](SaloonSlide|Gallery55|Screen55|Glazed55|Panel55|RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdFront|ThirdSide|AfterAccess|PipeGate|BunkerLeaf|PlantGate|InnerLeaf326|BathLeaf316|HouseLeaf|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|PantryLeaf|ServiceLeaf|MidLeaf|B\.FrontDoor|MessLeaf|LowerLeaf|A\.Door|GrandSide|GrandLobby|GrandService|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
+   if(o.isMesh&&(!/[.](SaloonSlide|Gallery55|Screen55|Glazed55|Panel55|RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdFront|ThirdSide|AfterAccess|PipeGate|BunkerLeaf|PlantGate|TandemLeaf331|InnerLeaf326|BathLeaf316|HouseLeaf|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|PantryLeaf|ServiceLeaf|MidLeaf|B\.FrontDoor|MessLeaf|LowerLeaf|A\.Door|GrandSide|GrandLobby|GrandService|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
  })
  doors.sync(group)
  for(const o of group.children)index(o)

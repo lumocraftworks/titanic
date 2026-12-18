@@ -429,7 +429,13 @@ def forward(ctx):
         w.slab(a,b,3.65,5.05)
         if a<0:
             w.side(3.65,a,5.42);w.side(3.65,7.13,b)
-        else:w.side(3.65,a,b)
+        else:
+            # Study 333. Return beside the court to meet the D door.
+            from slides287 import D_WALL
+            w.side(3.65,a,19.80)
+            w.end(19.80,D_WALL,3.65)
+            w.slab(19.80,b,D_WALL,3.65)
+            w.side(D_WALL,19.80,b)
         w.area(b if s>b else s,s if s>b else a,4.06,4.92)
         if s>b:
             w.end(a,3.65,5.05)
@@ -613,16 +619,15 @@ def stores(ctx):
         # Cross ahead of the fans, aft of the single port opening in D.
         w.side(3.73,24.18,b)
         w.slab(a,24.18,0,3.73)
-        w.end(a,0,3.73)
+        from slides287 import D_WALL,D_CENTRE,port_d
+        w.end(a,0,3.73 if hand>0 else D_WALL)
         w.end(24.18,0,3.73)
         if hand>0:w.path([(-4.43,23.1),(-4.43,23.57),(4.43,23.57),(4.43,23.1)])
         w.branches(a,b,5.75,11.47,3,2,'Third-class permanent room',[(4.43,23.1)],4.43)
         if hand>0:
             w.end(a,3.73,5.75);w.end(b,3.73,5.75)
             continue
-        w.end(a,3.65,4.43-.46)
-        w.end(a,4.43+.46,5.75)
-        w.opening(a,4.43,False,1,'F Deck · Service division',.92)
+        port_d(w,a)
         # Study 329. The printed F-to-E column is blank here. Keep
         # independent walks from the forward cabins and the linen stair.
         w.end(b,3.73,6)
@@ -631,10 +636,10 @@ def stores(ctx):
         w.end(56.0092,4.31,7)
         from slides287 import outer_bath
         outer_bath(w.q,w.batches,w.deck)
-        for a,b,l,r in [(22.08,22.1764,3.65,5.05),(38.6356,38.82,4.31,6),
+        for a,b,l,r in [(22.08,22.1764,D_WALL,5.05),(38.6356,38.82,4.31,6),
                         (55.88,56.0092,4.31,6),(56.0092,56.18,4.31,7)]:
             w.slab(a,b,l,r);w.side(l,a,b);w.side(r,a,b)
-        w.path([(4.43,14.32),(4.43,23.1),(4.43,38.19)])
+        w.path([(4.43,14.32),(4.43,20.40),(D_CENTRE,21.32),(D_CENTRE,22.87),(4.43,23.1),(4.43,38.19)])
         w.path([(4.61,39.05),(4.61,42.45),
                 (5.155,42.45),(5.155,55.2)])
         w.path([(5.655,56.94),(5.655,69.7),(6.54,69.7),(6.54,72.65)])

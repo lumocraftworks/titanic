@@ -330,7 +330,7 @@ X146,lift,Second class · no A stop,inferred,,B043 Boat075,1,B,161.5,0,
 X146,lift,Second class · no A stop,inferred,,B043 Boat075,2,Boat,161.5,0,
 X147,bulkhead,C bulkhead,count documented · position inferred,,F009,1,F,6.6316,-5.78,
 X148,bulkhead,D bulkhead,model · documented pair · fit inferred,0.96,Hold004 Hold005,1,Hold,22.1764,0,Pipe
-X149,bulkhead,D bulkhead,model · count documented · position inferred · hinged stand-in,0.92,F007 F011,1,F,22.1764,-4.43,f
+X149,bulkhead,D bulkhead,model · horizontal slide documented · port offset comparative · travel inferred,0.9144,F007 F011,1,F,22.1764,-3.7846,f
 X150,bulkhead,E bulkhead,model · published offset · raised opening inferred,1.2192,Hold007 Hold008,1,Hold,41.3788,2.794,ER
 X151,closed boundary,E bulkhead · solid division,closed · no opening in printed inquiry · former marker only,,F013 F021,1,F,38.6356,-5.03,f
 X152,bulkhead,F bulkhead,model · published offset · raised opening inferred,1.2192,Hold009 Hold010,1,Hold,58.7524,2.794,ER
@@ -1967,30 +1967,30 @@ X1616,open edge,First-class side passage 3 · port,model · Love 006 · width an
 X1617,open edge,First-class side passage 1 · starboard,model · Love 006 · width and treatment inferred,0.75,D111 D008,1,D,44.55,6.68,
 X1618,open edge,First-class side passage 2 · starboard,model · Love 006 · width and treatment inferred,0.73,D113 D008,1,D,36.35,6.68,
 X1619,open edge,First-class side passage 3 · starboard,model · Love 006 · width and treatment inferred,0.73,D115 D008,1,D,28.1,6.68,
-X1620,review,D-30 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D105 D108,1,D,44.125,-7.8146,
-X1621,review,D-32 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D105 D108,1,D,44.125,-12.3344,
-X1622,review,D-34 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D105 D106,1,D,44.975,-7.8477,
-X1623,review,D-36 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D105 D106,1,D,44.975,-12.351,
-X1624,review,D-22 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D107 D110,1,D,35.935,-7.8642,
-X1625,review,D-24 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D107 D110,1,D,35.935,-12.4007,
-X1626,review,D-26 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D107 D108,1,D,36.765,-7.8311,
-X1627,review,D-28 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D107 D108,1,D,36.765,-10.6954,
-X1628,review,D-14 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D009 D109,1,D,27.685,-7.7483,
-X1629,review,D-16 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D009 D109,1,D,27.685,-11.8377,
-X1630,review,D-18 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D109 D110,1,D,28.515,-7.6987,
-X1631,review,D-20 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D109 D110,1,D,28.515,-10.7285,
-X1632,review,D-31 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D111 D114,1,D,44.125,7.8305,
-X1633,review,D-33 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D111 D114,1,D,44.125,12.5783,
-X1634,review,D-35 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D111 D112,1,D,44.975,7.7976,
-X1635,review,D-37 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D111 D112,1,D,44.975,12.6113,
-X1636,review,D-23 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D113 D116,1,D,35.935,7.7976,
-X1637,review,D-25 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D113 D116,1,D,35.935,12.3475,
-X1638,review,D-27 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D113 D114,1,D,36.765,7.7481,
-X1639,review,D-29 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D113 D114,1,D,36.765,10.9298,
-X1640,review,D-15 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D010 D115,1,D,27.685,7.7646,
-X1641,review,D-17 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D010 D115,1,D,27.685,12.0673,
-X1642,review,D-19 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D115 D116,1,D,28.515,7.7646,
-X1643,review,D-21 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D115 D116,1,D,28.515,11.0617,
+X1620,door,D-30,Love 006 · fitted entry and hand,0.8,D105 D126,1,D,44.125,-7.92,d
+X1621,door,D-32,Love 006 · fitted entry and hand,0.8,D105 D127,1,D,44.125,-12.24,d
+X1622,door,D-34,Love 006 · fitted entry and hand,0.8,D105 D106,1,D,44.975,-7.92,d
+X1623,door,D-36,Love 006 · fitted entry and hand,0.8,D105 D128,1,D,44.975,-12.24,d
+X1624,door,D-22,Love 006 · fitted entry and hand,0.8,D107 D129,1,D,35.935,-7.92,d
+X1625,door,D-24,Love 006 · fitted entry and hand,0.8,D107 D130,1,D,35.935,-11.935,d
+X1626,door,D-26,Love 006 · fitted entry and hand,0.8,D107 D108,1,D,36.765,-7.92,d
+X1627,door,D-28,Love 006 · fitted entry and hand,0.8,D107 D131,1,D,36.765,-10.82,d
+X1628,door,D-14,Love 006 · fitted entry and hand,0.8,D109 D132,1,D,27.685,-7.92,d
+X1629,door,D-16,Love 006 · fitted entry and hand,0.8,D109 D133,1,D,27.685,-11.51,d
+X1630,door,D-18,Love 006 · fitted entry and hand,0.8,D109 D110,1,D,28.515,-7.92,d
+X1631,door,D-20,Love 006 · fitted entry and hand,0.8,D109 D134,1,D,28.515,-10.69,d
+X1632,door,D-31,Love 006 · fitted entry and hand,0.8,D111 D135,1,D,44.125,7.86,d
+X1633,door,D-33,Love 006 · fitted entry and hand,0.8,D111 D136,1,D,44.125,12.24,d
+X1634,door,D-35,Love 006 · fitted entry and hand,0.8,D111 D112,1,D,44.975,7.86,d
+X1635,door,D-37,Love 006 · fitted entry and hand,0.8,D111 D137,1,D,44.975,12.24,d
+X1636,door,D-23,Love 006 · fitted entry and hand,0.8,D113 D138,1,D,35.935,7.86,d
+X1637,door,D-25,Love 006 · fitted entry and hand,0.8,D113 D139,1,D,35.935,11.935,d
+X1638,door,D-27,Love 006 · fitted entry and hand,0.8,D113 D114,1,D,36.765,7.86,d
+X1639,door,D-29,Love 006 · fitted entry and hand,0.8,D113 D140,1,D,36.765,10.95,d
+X1640,door,D-15,Love 006 · fitted entry and hand,0.8,D115 D141,1,D,27.685,7.86,d
+X1641,door,D-17,Love 006 · fitted entry and hand,0.8,D115 D142,1,D,27.685,11.51,d
+X1642,door,D-19,Love 006 · fitted entry and hand,0.8,D115 D116,1,D,28.515,7.86,d
+X1643,door,D-21,Love 006 · fitted entry and hand,0.8,D115 D143,1,D,28.515,10.69,d
 X1644,review,Unresolved return beside D-43,reserve boundary only · access unknown,,D104 D084,1,D,26.88,4.52,
 X1645,door,D-50,model · Love 006 · width and hinge inferred,0.7,D117 D007,1,D,42.087,-5.51,
 X1646,door,D-48,model · Love 006 · width and hinge inferred,0.7,D118 D007,1,D,38.875,-5.51,
@@ -2011,3 +2011,4 @@ X1660,review,Tank room entrance unresolved,review position only · no door trace
 X1661,open edge,Return locker · port,14b · Love opening · clear width fitted · closure unknown,0.84,B064 B028,1,B,117.4716,-2.2,
 X1662,open edge,Return locker · middle,14b · Love opening · clear width fitted · closure unknown,0.84,B065 B028,1,B,117.4716,0.12,
 X1663,open edge,Return locker · starboard,14b · Love opening · clear width fitted · closure unknown,0.84,B066 B028,1,B,117.4716,2.27,
+X1664,review,Fourth starboard crossway · racquets fit unresolved,Love 006 · review at shell-light station only · no route,,D010 D008,1,D,19.9,6.68,

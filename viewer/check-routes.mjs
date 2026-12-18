@@ -13,6 +13,8 @@ import {bow,midships,ladderFoot,ladderHead,second,stern} from './promenade.js'
 import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
 import {routes33} from "./routes33.js"
+import {routes331} from './routes331.js'
+import {routes332} from './routes332.js'
 import {routes320} from './routes320.js'
 import {routes324} from './routes324.js'
 import {routes326} from './routes326.js'
@@ -569,6 +571,8 @@ for(const path of routes325(nav))roundTrip(path)
 for(const path of routes308(nav))roundTrip(path)
 for(const path of routes328(nav))roundTrip(path)
 for(const path of routes330(nav))roundTrip(path)
+for(const path of routes331(nav))roundTrip(path)
+for(const path of routes332(nav))roundTrip(path)
 
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)

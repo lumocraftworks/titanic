@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="832" viewBox="0 0 1200 832" role="img" aria-labelledby="title note">
+<title id="title">After shaft tunnel, longitudinal and transverse clearance trials</title>
+<desc id="note">The model straight line passes through No. 6 hold and falls below projected D at P. A narrow strip on the exhibit comes before P. A cut at its midpoint shows gaps on either side of the internal bossing too small for the walking envelope.</desc>
+<style>
+text{font-family:system-ui,sans-serif;fill:#173542;font-size:16px}
+.h{font-size:29px;font-weight:bold}.sec{font-size:21px;font-weight:bold}.key{fill:#006654;font-weight:bold}.dim{fill:#445e69;font-size:15px}.bad{fill:#a63726;font-weight:bold}.white{fill:white;font-weight:bold}.bold{font-weight:bold}
+</style>
+<rect x="0.0" y="0.0" width="1200.0" height="832.0" fill="#fcfbf7"/>
+<text x="42.0" y="44.0" class="h" text-anchor="start">After shaft tunnel    /    Testing a route to the steering engines</text>
+<text x="42.0" y="77.0" class="dim" text-anchor="start">Study 335    ·    Model stations increase aft to the right. Section heights are compressed. Red marks a rejected alignment.</text>
+<rect x="34.0" y="98.0" width="1132.0" height="495.0" fill="#f0f4f4"/>
+<rect x="759.5" y="268.3" width="53.8" height="225.3" fill="#a6e3d4"/>
+<text x="88.0" y="171.5" class="bold" text-anchor="end">C</text>
+<path d="M118.3 166.5 L1015.0 159.2" fill="none" stroke="#a5b9c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="88.0" y="226.5" class="bold" text-anchor="end">D</text>
+<path d="M118.3 221.5 L1015.0 214.3" fill="none" stroke="#a5b9c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="88.0" y="278.6" class="bold" text-anchor="end">E</text>
+<path d="M118.3 273.6 L1015.0 266.4" fill="none" stroke="#a5b9c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="88.0" y="327.8" class="bold" text-anchor="end">F</text>
+<path d="M118.3 322.8 L1015.0 315.6" fill="none" stroke="#a5b9c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="88.0" y="374.2" class="bold" text-anchor="end">G</text>
+<path d="M118.3 369.2 L1015.0 361.9" fill="none" stroke="#a5b9c0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="88.0" y="498.7" class="bold" text-anchor="end">Tunnel</text>
+<path d="M118.3 493.7 L365.0 493.7" fill="none" stroke="#173542" stroke-width="3"/>
+<path d="M365.0 493.7 L365.0 442.0" fill="none" stroke="#173542" stroke-width="3"/>
+<rect x="121.8" y="388.8" width="678.8" height="49.8" fill="#c0cdd4"/>
+<rect x="759.5" y="388.8" width="41.1" height="49.8" fill="#eeb89b"/>
+<text x="168.0" y="420.0" class="bold" text-anchor="start">No. 6 cargo  ·  modeled extent</text>
+<text x="828.6" y="413.0" class="bad" text-anchor="start">1.03 m overlap</text>
+<path d="M823.6 409.0 L782.2 409.0" fill="none" stroke="#a63726" stroke-width="1.6"/>
+<path d="M625.0 365.6 L506.2 319.2" fill="none" stroke="#567886" stroke-width="5"/>
+<path d="M625.0 319.2 L506.2 270.0" fill="none" stroke="#567886" stroke-width="5"/>
+<path d="M625.0 270.0 L506.2 218.0" fill="none" stroke="#567886" stroke-width="5"/>
+<path d="M625.0 218.0 L506.2 162.9" fill="none" stroke="#567886" stroke-width="5"/>
+<text x="488.2" y="239.0" class="bold" text-anchor="end">After third-class stair</text>
+<path d="M569.4 372.0 L569.4 156.4" fill="none" stroke="#005062" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="569.4" y="132.0" class="bold" text-anchor="middle">20 ft before P</text>
+<path d="M118.3 493.7 L118.3 268.1" fill="none" stroke="#006654" stroke-width="3"/>
+<path d="M118.3 268.1 L118.3 215.9" fill="none" stroke="#006654" stroke-width="2"/>
+<text x="118.3" y="523.0" class="key" text-anchor="middle">O</text>
+<path d="M813.3 493.7 L813.3 268.1" fill="none" stroke="#006654" stroke-width="3"/>
+<path d="M813.3 268.1 L813.3 215.9" fill="none" stroke="#006654" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="813.3" y="523.0" class="key" text-anchor="middle">P</text>
+<text x="885.0" y="374.0" class="key" text-anchor="start">Unlabelled strip on exhibit</text>
+<path d="M875.0 369.0 L786.4 369.0" fill="none" stroke="#006654" stroke-width="1.7"/>
+<path d="M759.5 268.1 L759.5 438.6" fill="none" stroke="#006654" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="208.0" y="314.0" class="dim" text-anchor="start">Dashed levels show projected elevations.</text>
+<text x="208.0" y="336.0" class="dim" text-anchor="start">They do not establish a continuous deck.</text>
+<path d="M339.0 493.7 L971.0 159.6" fill="none" stroke="#b5412a" stroke-width="3"/>
+<circle cx="339.0" cy="493.7" r="6" fill="#a63726"/>
+<circle cx="971.0" cy="159.6" r="6" fill="#a63726"/>
+<text x="339.0" y="522.0" class="bad" text-anchor="middle">Inspection marker</text>
+<text x="971.0" y="135.0" class="bad" text-anchor="middle">Steering marker</text>
+<circle cx="813.3" cy="243.0" r="5" fill="#a63726"/>
+<path d="M813.3 243.0 L878.0 263.0" fill="none" stroke="#b5412a" stroke-width="2"/>
+<text x="885.0" y="268.0" class="bad" text-anchor="start">1.43 m below projected D</text>
+<text x="885.0" y="297.0" class="dim" text-anchor="start">Green dashes mark a test</text>
+<text x="885.0" y="317.0" class="dim" text-anchor="start">projection of P above E.</text>
+<text x="885.0" y="337.0" class="dim" text-anchor="start">Any upper step is unknown.</text>
+<path d="M118.3 537.0 L118.3 546.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="118.3" y="566.0" class="dim" text-anchor="middle">194.08</text>
+<path d="M339.0 537.0 L339.0 546.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="339.0" y="566.0" class="dim" text-anchor="middle">199.60</text>
+<path d="M569.4 537.0 L569.4 546.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="569.4" y="566.0" class="dim" text-anchor="middle">205.36</text>
+<path d="M786.4 537.0 L786.4 546.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="781.4" y="566.0" class="dim" text-anchor="end">210.79</text>
+<path d="M813.3 537.0 L813.3 546.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="818.3" y="566.0" class="dim" text-anchor="start">211.46</text>
+<path d="M971.0 537.0 L971.0 546.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="971.0" y="566.0" class="dim" text-anchor="middle">215.40 m</text>
+<path d="M118.3 537.0 L1015.0 537.0" fill="none" stroke="#8aa2ac" stroke-width="1"/>
+<text x="43.0" y="633.0" class="sec" text-anchor="start">Starboard half-sections at the centre shaft axis</text>
+<text x="1155.0" y="633.0" class="bold" text-anchor="end">420 mm walking width</text>
+<path d="M824.0 627.0 L950.0 627.0" fill="none" stroke="#173542" stroke-width="5"/>
+<text x="60.0" y="673.0" class="bold" text-anchor="start">208.200 m   ·   coupling</text>
+<rect x="60.0" y="689.0" width="139.2" height="43.0" fill="#344e5e"/>
+<rect x="199.2" y="689.0" width="58.8" height="43.0" fill="#f2cab8"/>
+<rect x="258.0" y="689.0" width="189.0" height="43.0" fill="#cfdfdf"/>
+<path d="M258.0 684.0 L258.0 747.0" fill="none" stroke="#ad3d27" stroke-width="3"/>
+<path d="M447.0 684.0 L447.0 747.0" fill="none" stroke="#173542" stroke-width="3"/>
+<text x="129.6" y="717.0" class="white" text-anchor="middle">Shaft</text>
+<text x="228.6" y="717.0" class="bold" text-anchor="middle">196</text>
+<text x="352.5" y="717.0" class="bold" text-anchor="middle">631</text>
+<text x="254.0" y="767.0" class="bad" text-anchor="end">Bossing</text>
+<text x="451.0" y="767.0" class="bold" text-anchor="start">Hull</text>
+<text x="646.0" y="673.0" class="bold" text-anchor="start">210.785 m   ·   midpoint of the strip</text>
+<rect x="646.0" y="689.0" width="102.9" height="43.0" fill="#344e5e"/>
+<rect x="748.9" y="689.0" width="119.4" height="43.0" fill="#f2cab8"/>
+<rect x="868.3" y="689.0" width="63.3" height="43.0" fill="#f2cab8"/>
+<path d="M868.3 684.0 L868.3 747.0" fill="none" stroke="#ad3d27" stroke-width="3"/>
+<path d="M931.6 684.0 L931.6 747.0" fill="none" stroke="#173542" stroke-width="3"/>
+<text x="697.5" y="717.0" class="white" text-anchor="middle">Shaft</text>
+<text x="808.6" y="717.0" class="bold" text-anchor="middle">398</text>
+<text x="900.0" y="717.0" class="bold" text-anchor="middle">212</text>
+<text x="864.3" y="767.0" class="bad" text-anchor="end">Bossing</text>
+<text x="935.6" y="767.0" class="bold" text-anchor="start">Hull</text>
+<text x="43.0" y="805.0" class="dim" text-anchor="start">Gap widths in millimetres. The internal bossing surface is an artifact of the exterior mesh. Neither gap proves a passage.</text>
+</svg>

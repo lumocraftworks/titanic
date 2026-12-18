@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
- const gate=d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ const gate=d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
  if(d.study===325)return 325
@@ -103,12 +104,15 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
-   }else if(d.study===326){
+   }else if(d.study===326||d.study===331){
      status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
      basis='Love 006 · printed bedroom, hinge and cabinet details estimated'
    }else if(d.study===316){
      status=gate?.kind==='door'&&gate.spaces.includes('D084')?'Partial':'Incorrect'
      basis='Love 006 bath passage, width and swing estimated'
+   }else if(d.study===333){
+     status=gate?.id==='X149'&&gate.spaces.length===2?'Partial':'Incorrect'
+     basis='F Deck D bulkhead horizontal slide documented, port centre comparative, runout and face fitted'
    }else if(d.study===327){
      status=gate?.id==='X153'&&gate.spaces.length===2?'Partial':'Incorrect'
      basis='F outer starboard slide documented, sill, position and gear fit inferred'
@@ -135,8 +139,7 @@ for(const {d,level,closed,gate} of rows){
      basis='Hinged bunker access, inspection recess and location inferred'
    }else if(d.family==='LowerLeaf'){
      status='Partial'
-     basis=gate?.id==='X149'?'F Deck D bulkhead location estimated, hinged stand-in for lateral door':
-       'Walked in both directions, partition and fittings inferred'
+     basis='Walked in both directions, partition and fittings inferred'
    }else if(!gate){
      status='Partial'
      basis='Centre line clear, atlas match needs review'

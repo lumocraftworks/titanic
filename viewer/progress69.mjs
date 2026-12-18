@@ -361,6 +361,10 @@ export function progress(rows,atlas,csv,add){
    if(['D081','D043'].includes(id))studies.push('S288')
    if(['F020','F021','F029'].includes(id))studies.push('S290')
    if(/^D(00[789]|010|10[5-9]|11[0-6])$/.test(id))studies.push('S320')
+   if(d==='D'&&/^D-(1[4-9]|2[0-9]|3[0-7])$/.test(name)){
+     studies.push('S291','S331','S332')
+     components.push('S332 · two lower berths, folded upper, basin, dressing table and storage · working approaches tested')
+   }
    if(/^D(11[7-9]|12[0-5])$/.test(id))studies.push('S291','S326')
    if(/^D(099|10[0-3])$/.test(id))studies.push('S324')
    if(/^D(099|10[0-4]|011|065|084)$/.test(id))studies.push('S291','S316')
@@ -390,6 +394,7 @@ export function progress(rows,atlas,csv,add){
    if(['F022','F023','F024','F026','F028','F032','F033','F036','F075','F076'].includes(id))studies.push('S314')
    if(['F033','F034','F035','F036','F037','F080','F081','F082','F083'].includes(id))studies.push('S322')
    if(['F021','F023','F030','F033','F080'].includes(id))studies.push('S327')
+   if(['F007','F011','F079'].includes(id))studies.push('S333')
    if(['F007','F011','F013','F020','F021','F030','F039'].includes(id))studies.push('S329')
    if(['C001','D001','E001'].includes(id))studies.push('S311')
    const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
@@ -402,7 +407,8 @@ export function progress(rows,atlas,csv,add){
      a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
-   const next=id==='A077'?'Trace a tank room entrance on an independent plan':
+   const next=studies.includes('S332')?'Check hinge hand, partitions, pillow ends and cabinet widths against yard evidence':
+     id==='A077'?'Trace a tank room entrance on an independent plan':
      studies.includes('S325')?'Confirm the stewards’ return and the positions of the starboard doors':
      studies.includes('S289')&&type==='Room'?'Check furniture symbols on the White Star plan against the room dimensions':
      ['B064','B065','B066'].includes(id)?'Confirm locker closures, internal shelves and clear widths':

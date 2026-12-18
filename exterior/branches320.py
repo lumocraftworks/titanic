@@ -4,7 +4,7 @@ from forward299 import height,PORT,STBD
 
 # Station, inner lining, passage width between the wall centre planes.
 # Keep the last crossway beside the racquets stair for a separate study.
-STATIONS=((44.55,13.45,.85),(36.35,13.24,.83),(28.10,12.98,.83))
+STATIONS=((44.55,13.45,.85),(36.35,13.145,.83),(28.10,12.72,.83))
 W=.05
 
 def lanes():
@@ -20,7 +20,9 @@ def spans(start,stop):
         start=s+width/2-W
     yield start,stop
 
-def build(q,nav,area,wall,floor,cover):
+def build(q,nav,area,wall,floor,cover,header):
+    import tandem331
+    nav['tandem331']=list(tandem331.rooms())
     nav['forward320']=[]
     for key,k,entry,end,s,a,b in lanes():
         if key.endswith('1'):
@@ -33,13 +35,14 @@ def build(q,nav,area,wall,floor,cover):
         # Join the existing E passage deckhead exactly at its outboard edge.
         floor(*sorted((shared,end)),a,b)
         cover(inner,outer,a,b)
-        for v in [a,b]:wall(*sorted((entry+k*.04,end)),v-W,v+W)
+        tandem331.layout(nav,area,wall,floor,cover,header,shared,key,k,entry,end,s,a,b)
         area('d',a,b,inner,outer)
         nav['obstacles'].append(['d',a,b,end-.02,end+.02])
         nav['forward320'].append([key,entry,s,end-k*.98])
 
 def reveals(q,skin,register,sheer,deck,absolute):
-    for key,k,entry,end,s,a,b in lanes():
+    from tandem331 import lights
+    for key,k,entry,end,s,a,b in [*lanes(),*lights()]:
         def level(t):return deck(end,t,'d')+height(q,t)-q.levels['d']
         datum=level(s)-sheer(s)
         ports=register['port' if k<0 else 'starboard']['ports']
@@ -51,7 +54,10 @@ def reveals(q,skin,register,sheer,deck,absolute):
         for i in range(24):
             u,v=cos(i*tau/24),sin(i*tau/24)
             m=max(abs(u),abs(v))
-            t=s+(b-a)*u/(2*m)
+            # Cabin lights are rarely centred on the room. Splay the
+            # outer ring to each actual lining end rather than shifting
+            # the glass or shrinking the clear aperture.
+            t=s+((b-s) if u>0 else (s-a))*u/m
             low=level(t)
             high=deck(end,t,'C')-.11
             edge=(end,t,low+(high-low)*(.5+.5*v/m))

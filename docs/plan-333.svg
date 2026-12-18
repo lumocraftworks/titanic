@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 745" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif" fill="#123449">
+<title id="title">Study 333 · F Deck at D bulkhead, port side</title>
+<desc id="desc">Plan looking down with the bow up and the centreline to the right. The sliding leaf opens to port on the aft face of the transverse bulkhead. A reflected forward slide would hit the end of the cabin bank.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#0d7471"/></marker>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V9" stroke="#ad5039" stroke-width="3"/></pattern>
+</defs>
+<rect width="1120" height="745" fill="#f7f4ec"/>
+<text x="52" y="55" font-size="32" font-weight="600">F Deck  /  Port passage at D</text>
+<text x="52" y="90" font-size="20">Study 333   ·   Plan of the proposed slide   ·   Metres aft of the forecastle break</text>
+<g font-size="17" text-anchor="middle">
+<text x="108" y="141">← PORT</text>
+<text x="524" y="141">BOW ↑</text>
+</g>
+<rect x="50" y="165" width="655" height="443" fill="#fffdf8"/>
+<path d="M50 165H290V326H50ZM50 345H150V608H50Z" fill="#dfdfd3"/>
+<path d="M667 165H705V345H667Z" fill="#b7cbd4"/>
+<path d="M290 165V326H50M150 608V345M667 165V345" fill="none" stroke="#556971" stroke-width="14.8"/>
+<path d="M50 345H440M646 345H705" stroke="#264153" stroke-width="15"/>
+<g font-size="18" text-anchor="middle">
+<text x="161" y="219">Forward</text><text x="161" y="244">berths</text>
+<text x="469" y="208">F007</text>
+<text x="471" y="543">F011</text>
+<text x="634" y="543">F079 →</text>
+</g>
+<path d="M543 226V505" fill="none" stroke="#76909c" stroke-dasharray="6 7" stroke-width="2"/>
+<path d="M543 465H334" fill="none" stroke="#0d7471" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="438" y="451" font-size="17" text-anchor="middle">1.0464 m travel</text>
+<path d="M451.6 271H634.5" stroke="#264153" stroke-width="1.5"/>
+<path d="M451.6 263V330M634.5 263V330" fill="none" stroke="#264153" stroke-width="1.5"/>
+<text x="543" y="259" font-size="18" text-anchor="middle">0.9144 m clear</text>
+<path d="M445.6 330V360M640.5 330V360" stroke="#394d56" stroke-width="12"/>
+<rect x="235.16" y="317.6" width="197.28" height="8.8" fill="url(#hatch)" stroke="#ad5039" stroke-width="2"/>
+<rect x="444.44" y="363.6" width="197.28" height="8.8" fill="#fff8dc" stroke="#a36a2c" stroke-dasharray="7 4" stroke-width="2"/>
+<rect x="235.16" y="363.6" width="197.28" height="8.8" fill="#0d7471" stroke="#0d7471" stroke-width="2"/>
+<path d="M426 379H241" stroke="#0d7471" stroke-width="4"/>
+<circle cx="442.04" cy="393.8" r="9.8" stroke="#364952" fill="#bd8744" stroke-width="2"/>
+<text x="168" y="406" font-size="17">Parked</text>
+<text x="555" y="406" font-size="17">Shut</text>
+<text x="593" y="316" font-size="16" text-anchor="middle">X149</text>
+<text x="63" y="578" font-size="15">Cabins</text>
+<g font-size="19">
+<text x="751" y="174" font-size="22" font-weight="600">Assembly 1033</text>
+<text x="751" y="215">Bulkhead at 22.1764 m</text>
+<text x="751" y="244">Centre 3.7846 m to port</text>
+<text x="751" y="273">Leaf midplane 115 mm aft</text>
+<text x="751" y="330" font-weight="600" fill="#ad5039">Rejected forward trial</text>
+<text x="751" y="360">The striped plate hits the</text>
+<text x="751" y="388">end of the forward berths.</text>
+<text x="751" y="449" font-weight="600" fill="#0d7471">Proposed aft trial</text>
+<text x="751" y="479">At the open stop the leaf</text>
+<text x="751" y="507">clears the jamb by 96 mm.</text>
+<text x="751" y="535">The spindle sits outside</text>
+<text x="751" y="563">the walking lane.</text>
+</g>
+<path d="M52 659H252M52 651V667M152 651V667M252 651V667" fill="none" stroke="#173545" stroke-width="2"/>
+<text x="52" y="687">0</text><text x="139" y="687">0.5</text><text x="241" y="687">1 m</text>
+<text x="323" y="660" font-size="17">Secondary measurements set the opening. Face, hand and travel are estimates.</text>
+<text x="323" y="690" font-size="17">The two trial plates show alternative positions of the same door.</text>
+</svg>

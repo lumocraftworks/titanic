@@ -981,17 +981,17 @@ D102,D,Forward bath 4,sampled,d,1.625,25.688
 D103,D,Forward gentlemen’s lavatory,sampled,d,-1.09,27.103
 D104,D,Starboard return forward of D-43 · reserve,unconfirmed,,,
 D105,D,First-class side passage 1 · port,sampled,d,-6.962,44.55
-D106,D,First-class rooms aft of side passage 1 · port,unconfirmed,,,
-D107,D,First-class side passage 2 · port,sampled,d,-6.932,36.35
-D108,D,First-class rooms aft of side passage 2 · port,unconfirmed,,,
-D109,D,First-class side passage 3 · port,sampled,d,-6.987,28.1
-D110,D,First-class rooms aft of side passage 3 · port,unconfirmed,,,
+D106,D,D-34,sampled,d,-7.92,45.219
+D107,D,First-class side passage 2 · port,sampled,d,-6.934,36.35
+D108,D,D-26,sampled,d,-7.92,37.014
+D109,D,First-class side passage 3 · port,sampled,d,-6.989,28.1
+D110,D,D-18,sampled,d,-7.92,28.764
 D111,D,First-class side passage 1 · starboard,sampled,d,6.886,44.55
-D112,D,First-class rooms aft of side passage 1 · starboard,unconfirmed,,,
-D113,D,First-class side passage 2 · starboard,sampled,d,6.86,36.35
-D114,D,First-class rooms aft of side passage 2 · starboard,unconfirmed,,,
-D115,D,First-class side passage 3 · starboard,sampled,d,6.912,28.1
-D116,D,First-class rooms aft of side passage 3 · starboard,unconfirmed,,,
+D112,D,D-35,sampled,d,7.86,45.192
+D113,D,First-class side passage 2 · starboard,sampled,d,6.858,36.35
+D114,D,D-27,sampled,d,7.86,36.988
+D115,D,First-class side passage 3 · starboard,sampled,d,6.913,28.1
+D116,D,D-19,sampled,d,7.86,28.738
 D117,D,D-50,sampled,d,-5.318,42.087
 D118,D,D-48,sampled,d,-5.345,38.875
 D119,D,D-46,sampled,d,-5.291,35.671
@@ -1012,3 +1012,21 @@ B066,B,Return locker · starboard,sampled,B,2.27,117.677
 B067,B,"Forward vent, fan and tank strip at third uptake",void,,,
 B068,B,"After vent, fan and tank strip at third uptake",void,,,
 B069,B,Engine light and air trunk,void,,,
+D126,D,D-30,sampled,d,-7.92,43.881
+D127,D,D-32,sampled,d,-12.24,43.881
+D128,D,D-36,sampled,d,-12.24,45.219
+D129,D,D-22,sampled,d,-7.92,35.686
+D130,D,D-24,sampled,d,-11.935,35.712
+D131,D,D-28,sampled,d,-10.82,36.935
+D132,D,D-14,sampled,d,-7.92,27.436
+D133,D,D-16,sampled,d,-11.51,27.462
+D134,D,D-20,sampled,d,-10.69,28.685
+D135,D,D-31,sampled,d,7.86,43.908
+D136,D,D-33,sampled,d,12.24,43.961
+D137,D,D-37,sampled,d,12.24,45.139
+D138,D,D-23,sampled,d,7.86,35.712
+D139,D,D-25,sampled,d,11.935,35.765
+D140,D,D-29,sampled,d,10.95,36.935
+D141,D,D-15,sampled,d,7.86,27.462
+D142,D,D-17,sampled,d,11.51,27.436
+D143,D,D-21,sampled,d,10.69,28.738

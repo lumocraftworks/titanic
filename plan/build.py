@@ -1195,7 +1195,7 @@ for side320,k320 in enumerate((-1,1)):
                           grade='study 320 · verify via the side passage')
 
 # Record the 24 printed entries against the two sides of each passage.
-# These are checks on the reserved fronts. The partitions remain solid.
+# Chart 331 assigns these same IDs to the fitted cabin entrances below.
 with (out/'d291.csv').open() as source320:
     rows320=list(csv.DictReader(source320))
 for key,k,entry,end,s,a,b in f320.lanes():
@@ -1338,6 +1338,11 @@ for key329,index329 in [('F007',-1),('F011',0)]:
     room329['box'][1 if index329 else 0]=LIMITS['D']
     room329['strip'][index329][0]=LIMITS['D']
     room329['strip'][index329][3]=round(floor('F',LIMITS['D']),4)
+# Study 333. Short inboard return to D beside the racquet court.
+# The aft landing already opens on F079, the cross passage.
+alley333=byid['F007']
+alley333['returnBox']=[19.80,LIMITS['D'],-3.65,-3.165]
+alley333['grade']='D slide · alley return fitted'
 gate329=links[148]
 assert gate329['name']=='D bulkhead'
 gate329['spaces']=[o['id'] for o in locate(*gate329['points'][0][:3])]
@@ -1345,6 +1350,8 @@ assert gate329['spaces']==['F007','F011']
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 import casing328
 casing328.register(q,nav,spaces,byid,links,add)
+import tandem_chart331
+tandem_chart331.register(nav,byid,spaces,links,add)
 # Study 300. Reuse the two projected service IDs without renumbering the ship.
 for i,name in [(192,'Linen service'),(320,'Galley staff')]:
     item=links[i-1]

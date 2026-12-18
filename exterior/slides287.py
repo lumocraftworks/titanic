@@ -1,4 +1,4 @@
-"""F Deck dining and bath passages. Hand-worked lateral pattern, studies 287, 305 and 327."""
+"""F Deck dining and bath passages. Hand-worked lateral pattern, studies 287, 305, 327 and 333."""
 from fittings import Parts
 
 # Centre off the centreline, clear width, height. Published secondary
@@ -45,9 +45,28 @@ def outer_bath(q,batches,deck):
     lateral(batches,deck,q.passage['bathUpperF'],q.passage['bathPassage'][1],
             'Bath','bridge','F bulkhead',327,'X153',face=-1)
 
+# F Deck at D, 12 ft 5 in from centre to port (secondary table).
+D_CENTRE=149*.0254
+D_WALL=3.165
+
+def port_d(w,c):
+    # The crossing sits beside the closed return of the racquet court.
+    # Keep guide and lintel level as one assembly over the graded deck.
+    half=WIDTH/2
+    left,right=D_CENTRE-half,D_CENTRE+half
+    w.end(c,D_WALL,left-.06)
+    w.end(c,right+.06,5.75)
+    for u in (left-.03,right+.03):
+        w.nav['obstacles'].append(['f',c-.075,c+.075,*w.bounds(u-.03,u+.03)])
+        w.piece(c-.075,c+.075,u-.03,u+.03,0,HEIGHT+SILL+.064,'iron')
+    w.piece(c-.037,c+.037,left-.06,right+.06,HEIGHT+SILL+.06,w.head-HEIGHT-SILL-.06)
+    w.nav['obstacles'].append(['f',c+.046,c+.30,*w.bounds(right,right+WIDTH+RUNOUT+.08)])
+    lateral(w.batches,w.deck,c,-D_CENTRE,'f','bridge','D bulkhead',333,'X149')
+
 def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     from doors29 import record,leaves
     narrow=study==327
+    covered=study in (327,333)
     width,height=(OUTER_WIDTH,OUTER_HEIGHT) if narrow else (WIDTH,HEIGHT)
     travel=width+RUNOUT
     sign=1 if x>0 else -1
@@ -59,11 +78,11 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     d=Parts(batches,'SaloonSlide',region,(x,c+face*OFFSET,z),(-sign,0))
     record(d,width,height,label,'public')
     leaves[-1].update(level=level,study=study,slide=travel)
-    if not narrow:leaves[-1]['secondary']=True
+    if not covered:leaves[-1]['secondary']=True
     leaves[-1]['gate'+str(study)]=gate
     half=width/2
     outer=width+.072
-    d.box('iron',0,0,.019,outer,.044,height+(.012 if narrow else -.006))
+    d.box('iron',0,0,.019,outer,.044,height+(.012 if covered else -.006))
     # Plate ribs and the moving racks follow the door.
     for j in range(-2,3):d.box('iron',j*(.171 if narrow else .209),side*.037,.173,.027,.034,height-.3462,True)
     for h in [.115,height-.1162]:
@@ -73,12 +92,13 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
         d.rod('iron',(u,side*.026,.069),(u,side*.06,.069),.047,True,12)
         d.rod('buff',(u,side*.06,.069),(u,side*.07,.069),.016,True)
     f=Parts(batches,'SaloonGuide',region,(x,c,z),(-sign,0))
-    if narrow:
+    if covered:
         f.box('iron',0,0,height+SILL,width,.15,.064)
-        f.box('iron',-travel/2,side*OFFSET,-.014,outer+travel+.082,.12,SILL-COVER+.014)
+        depth=.032 if study==333 else .014
+        f.box('iron',-travel/2,side*OFFSET,-depth,outer+travel+.082,.12,SILL-COVER+depth)
         f.box('iron',-travel/2,side*OFFSET,SILL-COVER,outer+travel+.082,.12,COVER)
     else:f.box('iron',-travel/2,side*OFFSET,.004,outer+travel+.082,.12,.014)
-    f.box('iron',-travel/2,side*OFFSET,height+.017+(SILL if narrow else 0),outer+travel+.082,.12,.014)
+    f.box('iron',-travel/2,side*OFFSET,height+.017+(SILL if covered else 0),outer+travel+.082,.12,.014)
     # Fixed frame bolts, pinions and spindle. The upper drive
     # disappears at the lining. The wrench remains in its clip.
     for u in [-half-.03,half+.03]:
@@ -86,14 +106,14 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
             bolt=.13+j*(.197 if narrow else .216)
             f.rod('buff',(u,-side*.074,bolt),(u,-side*.085,bolt),.013,True,6)
     U=-half-.048;V=side*.244
-    f.rod('iron',(U,V,.058),(U,V,2.412),.017,True)
+    f.rod('iron',(U,V,.058),(U,V,2.19 if study==333 else 2.412),.017,True)
     for h in [.115,height-.1162]:
         f.rod('buff',(U,V,h-.032),(U,V,h+.032),.049,True,12)
     f.rod('buff',(U,V,.245),(U,V,.292),.033,True,6)
-    for h in [2.10,2.31]:
+    for h in ([2.10] if study==333 else [2.10,2.31]):
         f.box('iron',U-.115,side*.16,h,.04,.24,.043,True)
         f.box('iron',U-.055,V,h,.18,.055,.043,True)
-    a=half+.094
+    a=half+(.061 if study==333 else .094)
     f.rod('iron',(a,-side*.092,.68),(a,-side*.092,1.11),.013,True)
     for j in [-1,1]:
         f.pipe('iron',[(a,-side*.092,1.11),(a+j*.04,-side*.092,1.14),(a+j*.04,-side*.092,1.19)],.012,True)
