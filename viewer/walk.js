@@ -241,7 +241,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BAGS','G Deck · Starboard baggage and mail passage',3.91,7.41,Math.PI,-.14,'g'],
  ['COURT7','G Deck · Third-class rooms by court',-3.9,12.32,Math.PI,-.12,'g'],
  ['FPERM','F Deck · Starboard permanent rooms',4.43,23.1,Math.PI,-.1,'f'],
- ['LINEN','F Deck · Linen room',-5.15,39.58,Math.PI,-.14,'f'],
+ ['LINEN','F Deck · Linen room',-5.15,42.45,Math.PI,-.14,'f'],
  ['FSTAFF','F Deck · Stewards’ quarters',-5.65,56.94,Math.PI,-.14,'f'],
  ...nav.casing50.map(([name,h,a,b,l,r,s],i)=>[
    ['EPANTRY','ENGINELOOK','COOKS','CREWWASH','ETWIN','ETWINAFT','ESTORE'][i],
@@ -504,7 +504,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['STORES157','G Deck · Facing store doors',-3.95,171.80,2.88,-.16,'i'],
  ['FRUIT153','G Deck · Fruit store entrance',-3.95,172.30,-2.48,-.20,'i'],
  ['AIR148','Auxiliary air pump · Twin barrels',8.54,132.23,2.02,-.44,'ER'],
- ['STAFF149','E Deck · Kitchen staff entrance',-5.78,39.85,-.84,-.31,'E'],
+ ['STAFF149','E Deck · Kitchen staff entrance',-6.40,39.85,-.48,-.31,'E'],
  ['DOOR145','E Deck · Starboard passenger door',8.31,134.49,.54,-.29,'E'],
  ['BERTH138','E Deck · Second-class trial bay',9.15,150.52,Math.PI/2,-.18,'E'],
  ['PAIR139','F Deck · Two-berth forward trial',-5.64,2.17,-2.02,-.40,'f'],
@@ -561,6 +561,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
 views.push(['D Deck · Forward port alley',-6.125,-48.82,0,-.14,'d'],
            ['D Deck · Cross passage to racquets',-6.125,-26.38,Math.PI/2,-.14,'d'])
 shortcuts.push('DPORT299','DCROSS299')
+views.push(['E Deck · Linen stair to F',-5.36,-38.3,Math.PI,-.52,'E'],
+           ['E Deck · Galley staff stair to F',-5.58,-73.55,0,-.52,'E'])
+shortcuts.push('LINEN300','COOKS300')
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -623,10 +626,11 @@ export function floor(x,y,level='W'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
    const fraction=clamp(flight(level,x,s),0,1)
    const name=nav.stairs[level][0]
-   const top=name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
+   const staff=lo==='f'&&hi==='E'&&u>=q.forwardGrade[1]
+   const top=staff||name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
      :name==='Racquets D'?interp(q.passage.profile,end)+9*.3048
      :q.levels[name==='Provisions upper'?'k':hi]
-   const h=(1-fraction)*q.levels[lo]+fraction*top
+   const h=(1-fraction)*q.levels[staff?'m':lo]+fraction*top
    return lo==='ER'?h:base+h
  }
  if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
@@ -1230,6 +1234,12 @@ export function guidance(pos){
  if(pos.level==='i'&&s>158.5&&s<176)return 'Forward end of alley · turn to port and face aft to climb to F'
  if(pos.level==='E'&&s>157.9&&s<159.51&&pos.x< -5)return 'Through the port opening · face aft for the provisions stairs'
  if(pos.level==='g'&&pos.x>0&&s>6.6&&s<11.58)return 'Aft through the service door to the mail stair'
+ if(pos.x< -4.25&&pos.x> -7.05){
+   if(pos.level==='E'&&s>35&&s<44)return 'Face aft at the forward end for the linen stair · stay outboard for Scotland Road'
+   if(pos.level==='E'&&s>68&&s<76)return 'Face forward at the aft end for the cooks’ stair · stay outboard for Scotland Road'
+   if(pos.level==='f'&&s>38.64&&s<56.01)return 'Linen stair near the forward end · face forward to climb to E'
+   if(pos.level==='f'&&s>56.01&&s<73.21)return 'Galley staff stair near the aft end · face aft to climb to E'
+ }
  if(pos.level==='f'&&s>22&&s<38.64&&pos.x> -3.73)return 'Cross to port at the forward end of the alley · use the port division door'
  if(pos.level==='i'&&s<178)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'

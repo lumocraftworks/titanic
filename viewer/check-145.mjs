@@ -59,8 +59,12 @@ try{
     assert(clear(x,-s,'E'))
     const start=cabin?x-.67:-5.78,end=cabin?x+1.15:-3.2923
     for(const speed of [1,3,6])for(const dir of [1,-1]){
-      const pos={x:dir>0?start:end,y:-s,level:'E'}
-      const steps=[[dir>0?end:start,s,'E']]
+      // X1530 opens beside the new galley stair. Turn inboard before its foot.
+      const route=id===1530?[[start,69.7],[-4.81,69.7],[-4.81,s],[end,s]]:[[start,s],[end,s]]
+      if(dir<0)route.reverse()
+      const [[x0,s0],...destinations]=route
+      const pos={x:x0,y:-s0,level:'E'}
+      const steps=destinations.map(([u,v])=>[u,v,'E'])
       for(let i=0;i<400&&steps.length;i++)assert(!stepRoute(pos,steps,1/60,speed).blocked,id)
       assert(!steps.length,id)
       trials++

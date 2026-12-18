@@ -87,7 +87,7 @@ try{
  for(const door of leaves){
    const {level:k,s,x}=door
    for(const speed of [1,3,6]){
-     const p={level:k,x:-5.155,y:-39.58}
+     const p={level:k,x:-5.155,y:-42.45}
      function go(offset,station){
        const X=-offset,dx=X-p.x,dy=-station-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)
        for(let i=0;i<steps;i++)walk(p,1,0,Math.atan2(dx,dy),time/steps,speed)
@@ -135,7 +135,7 @@ try{
      go(4.85,s)
      swing(false)
      go(5.155,s)
-     go(5.155,39.58)
+     go(5.155,42.45)
    }
  }
 }finally{useDoorCollision(null)}

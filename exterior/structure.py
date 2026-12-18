@@ -31,6 +31,10 @@ def structure(q,batches,deck,nav,fore):
         if name.startswith('Engineers '):
             from passage import height
             rise=height(q,x if axis else v)-q.levels[lo]
+        import staff300
+        foot='m' if name in staff300.names else lo
+        if name in staff300.names:
+            rise=staff300.height(q,v)-q.levels[foot]
         if name=='Racquets D':
             from forward299 import height as landing299
             rise=landing299(q,v)-q.levels[lo]
@@ -44,7 +48,7 @@ def structure(q,batches,deck,nav,fore):
             if not axis and name.startswith('Grand '):
                 from grand import fan,curve
                 X,S=fan(curve(q,name.split()[1],lo),w,u,v,t,c*2/w)
-            return X,-S,deck(X,S,lo)+z
+            return X,-S,deck(X,S,foot)+z
         if name.startswith('Grand'):
             from grand import balustrade,divider
             if num in nav['divided']:

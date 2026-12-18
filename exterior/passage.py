@@ -67,7 +67,9 @@ def passage(q,routes,area,solid,box,face):
             for i in range(4):face('shell',mat,[A[i-1],A[i],B[i],B[i-1]])
     def corridor(a,b,l,r):
         area('E',a,b,l,r)
-        block('deck',l,r,a,b,-.12,.12)
+        from staff300 import strips
+        for u,v,L,R in strips(a,b,l,r):
+            block('deck',L,R,u,v,-.12,.12)
         # The new D Deck floor carries the walking face here. Keep the
         # passage ceiling below it to avoid coplanar surfaces at the sheer.
         start,end=48,q.secondClass['saloon'][1]

@@ -259,11 +259,16 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     # Append the extra run so every other numbered flight keeps its index.
     s,_,head,span=q.bathStair
     routes['stairs'].append(['Baths upper','8','e',head-span/2,s+span/2,q.grandCurves['lower']['foot'],span])
+    import staff300
+    routes['stairs'].extend(staff300.flights)
+    staff300.guards(q,box,face)
     for name,lo,hi,x,u,v,w,*axis in routes['stairs']+fore:
         Z={**q.levels,'E':q.levels['k']} if name=='Provisions upper' else q.levels
         if name.startswith('Engineers '):
             from passage import height
             Z={**Z,'E':height(q,x if axis else v)}
+        if name in staff300.names:
+            Z={**Z,'f':Z['m'],'E':staff300.height(q,v)}
         if name=='Racquets D':
             from forward299 import height as landing299
             Z={**Z,'d':landing299(q,v)}
@@ -289,7 +294,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*(i+.5)/n,z-rise-.025,w,abs(v-u)/n,rise+.025)
                 continue
-            if name.startswith(('Engineers ','Provisions','Court return','Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
+            if name in staff300.names or name.startswith(('Engineers ','Provisions','Court return','Mail stair','Racquets','Baths','Second class','Library ','Aft entrance ')):
                 rise=(Z[hi]-Z[lo])/n
                 tread('deck',x,u+(v-u)*i/n,z-rise-.025,w,.047,rise+.025)
                 tread('buff',x,u+(v-u)*i/n,z-.026,w,.068,.023)

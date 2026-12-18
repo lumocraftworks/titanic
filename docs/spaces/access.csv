@@ -328,12 +328,12 @@ X147,bulkhead,C bulkhead,count documented · position inferred,,F009,1,F,6.6316,
 X148,bulkhead,D bulkhead,model · documented pair · fit inferred,0.96,Hold004 Hold005,1,Hold,22.1764,0,Pipe
 X149,bulkhead,D bulkhead,model · count documented · position inferred,0.92,F007,1,F,22.1764,-4.43,f
 X150,bulkhead,E bulkhead,model · published offset · raised opening inferred,1.2192,Hold007 Hold008,1,Hold,41.3788,2.794,ER
-X151,bulkhead,E bulkhead,model · count documented · position inferred,0.92,F013 F021,1,F,38.6356,-5.03,f
+X151,bulkhead,E bulkhead,temporary crossing · no opening in printed inquiry,0.92,F013 F021,1,F,38.6356,-5.03,f
 X152,bulkhead,F bulkhead,model · published offset · raised opening inferred,1.2192,Hold009 Hold010,1,Hold,58.7524,2.794,ER
-X153,bulkhead,F bulkhead,model · count documented · position inferred,0.92,F021 F030,1,F,56.0092,-5.23,f
+X153,bulkhead,F bulkhead,temporary crossing · testimony places pair to starboard,0.92,F021 F030,1,F,56.0092,-5.23,f
 X154,bulkhead,F bulkhead,count documented · position inferred,,F033 F076,1,F,56.0092,5.78,
 X155,bulkhead,G bulkhead,model · published offset · raised opening inferred,1.2192,Hold011 Hold012,1,Hold,76.126,2.794,ER
-X156,bulkhead,G bulkhead,count documented · position inferred,,F030 F039,1,F,73.3828,-5.78,
+X156,bulkhead,G bulkhead,closed · no opening in printed inquiry,,F030 F039,1,F,73.3828,-5.78,
 X157,bulkhead,H bulkhead,model · published offset · raised opening inferred,1.2192,Hold013 Hold014,1,Hold,93.4996,2.794,ER
 X158,bulkhead,H bulkhead,model · count and lateral type documented · station and offset inferred,0.9144,F042 F045,1,F,94.5,-6.6294,m
 X159,bulkhead,H bulkhead,model · count and lateral type documented · station and offset inferred,0.9144,F043 F046,1,F,94.5,6.6294,m
@@ -380,8 +380,8 @@ X190,proposed,Galley service,inferred,,D023 E011,1,D,114,-6,
 X190,proposed,Galley service,inferred,,D023 E011,2,E,114,-6,
 X191,proposed,Galley service,inferred,,E011 F048 F049,1,E,114,-6,
 X191,proposed,Galley service,inferred,,E011 F048 F049,2,F,114,-6,
-X192,proposed,Linen service,inferred,,E011 F020 F021,1,E,46,-6,
-X192,proposed,Linen service,inferred,,E011 F020 F021,2,F,46,-6,
+X192,flight,Linen service,model · comparative plans · alignment and fit inferred,0.86,E011 F020 F021,1,F,41.86,-5.36,f
+X192,flight,Linen service,model · comparative plans · alignment and fit inferred,0.86,E011 F020 F021,2,E,39.14,-5.36,E
 X193,flight,Engineers port,model · comparative stair · fit inferred,1.08,E036 F053,1,E,139,-11.09,E
 X193,flight,Engineers port,model · comparative stair · fit inferred,1.08,E036 F053,2,F,136.1,-11.09,l
 X194,flight,Oil stores descent,model · inferred casing stair,1.08,F053 G039 G069,1,F,132.6,-9.78,l
@@ -620,8 +620,8 @@ X318,escape,Starboard shaft tunnel to working passage,route described · landing
 X318,escape,Starboard shaft tunnel to working passage,route described · landings inferred,,Hold021 E070,2,E,184,-5.78,
 X319,proposed,Forward cabins local ladder,inferred,,F003 E005,1,F,2,-4.3,
 X319,proposed,Forward cabins local ladder,inferred,,F003 E005,2,E,2,-5.78,
-X320,proposed,Stewards local ladder,inferred,,F030 E011,1,F,65,-6,
-X320,proposed,Stewards local ladder,inferred,,F030 E011,2,E,65,-5.78,
+X320,flight,Galley staff,model · comparative plans · alignment and fit inferred,0.86,F030 E011,1,F,70.36,-5.58,f
+X320,flight,Galley staff,model · comparative plans · alignment and fit inferred,0.86,F030 E011,2,E,72.92,-5.58,E
 X321,proposed,Forward dining local ladder,inferred,,F044 E011,1,F,87,-3,
 X321,proposed,Forward dining local ladder,inferred,,F044 E011,2,E,87,-5.78,
 X322,proposed,After dining local ladder,inferred,,F047 E011,1,F,99,-3,

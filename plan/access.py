@@ -7,7 +7,9 @@ FT=.3048
 START=-36.65
 LENGTHS=[46,45,51,51,54,57,57,57,60,36,69,57,63,54,57,36]
 LIMITS=dict(zip('^ABCDEFGHJKLMNOP$', [START]+[round(START+v*FT,4) for v in accumulate(LENGTHS)]))
-# Hold, Orlop, F and E door counts. The additional D tunnel door is separate.
+# Legacy atlas slots, in Hold, Orlop, F and E order. F Deck E and G
+# are disputed placeholders (studies 290, 300), not historical counts.
+# The additional D tunnel door is separate.
 DOORS={'C':'0010','D':'1010','E':'1010','F':'1020','G':'1010',
        'H':'1020','J':'1020','K':'1002','L':'1002','M':'1012','N':'1112','O':'1001'}
 LEVELS={'Bunker':'G','ForeLower':'Lower','Cargo':'Hold','AftStore':'Orlop','Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
@@ -24,7 +26,7 @@ def connections(q,nav,layout):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
         if low=='ER' or name in ('Oil stores descent','Workshop descent') or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Court return','Crew mess stair'):continue
-        if name=='Baths upper':continue
+        if name in ('Baths upper','Linen service','Galley staff'):continue
         if name=='Baths':
             # X101 is the complete E–F stair, including its change of direction.
             upper=next(row for row in nav['stairs'] if row[0]=='Baths upper')
@@ -83,7 +85,12 @@ def connections(q,nav,layout):
                          'count documented · passage centre inferred')
                 elif d=='F' and x<0 and letter in 'DEF':
                     leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
-                    link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,'model · count documented · position inferred')
+                    grade={'D':'model · count documented · position inferred',
+                           'E':'temporary crossing · no opening in printed inquiry',
+                           'F':'temporary crossing · testimony places pair to starboard'}[letter]
+                    link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,grade)
+                elif d=='F' and letter=='G':
+                    link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'closed · no opening in printed inquiry')
                 else:link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0,'Pipe'],None,.96,'model · documented pair · fit inferred')

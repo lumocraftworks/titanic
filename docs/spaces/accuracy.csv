@@ -332,7 +332,7 @@ E007,E,Crew washrooms and lavatories,estimate,13.9132,11,X009 X010 X011 X012,,,X
 E008,E,Third-class forward lavatories · port,estimate,7.96,14,X016 X017,,,X123 X826,unreviewed,S18,,,,individual boundaries and access,,
 E009,E,Third-class forward lavatories · starboard,estimate,7.96,14,,,,X123 X827,unreviewed,S18,,,,individual boundaries and access,,
 E010,E,Forward cross passage and gangways,plan envelope,2.74,28,X014 X015 X018 X019,,,X826 X827 X981 X1015 X1068 X1194,unreviewed,S18,,,,individual boundaries and access,,
-E011,E,Working passage 15.7,plan envelope,106.8,2.5908,X112 X113 X114 X829 X830 X831 X832 X833 X834 X835 X836 X837 X838 X858 X860 X861 X862 X1136 X1528 X1529 X1530 X1531,,,X164 X190 X191 X192 X296 X299 X302 X305 X308 X311 X316 X320 X321 X322 X828 X839 X1090 X1093 X1111 X1159 X1175 X1194 X1195,unreviewed,S18,,,,individual boundaries and access,,
+E011,E,Working passage 15.7,plan envelope,106.8,2.5908,X112 X113 X114 X192 X320 X829 X830 X831 X832 X833 X834 X835 X836 X837 X838 X858 X860 X861 X862 X1136 X1528 X1529 X1530 X1531,,,X164 X190 X191 X296 X299 X302 X305 X308 X311 X316 X321 X322 X828 X839 X1090 X1093 X1111 X1159 X1175 X1194 X1195,unreviewed,S18,,,,individual boundaries and access,,
 E012,E,Working passage 122.5,plan envelope,2.5908,5.3508,X840 X1532,,,X1188 X1192 X1195 X1212 X1229,unreviewed,S18,,,,individual boundaries and access,,
 E013,E,Working passage 125.09,plan envelope,21.7092,2.5908,X842 X1106 X1151 X1501,,,X167 X841 X843 X1192 X1193,unreviewed,S18,,,,individual boundaries and access,,
 E014,E,Working passage 146.8,plan envelope,2.5908,5.3508,X1213,,,X844 X1189 X1193 X1196 X1230,unreviewed,S18,,,,individual boundaries and access,,
@@ -420,15 +420,15 @@ F009,F,Third-class open and closed berths · port,estimate,15.55,9.05,X016 X017 
 F010,F,Third-class open and closed berths · starboard,estimate,15.55,8.71,X181,X988 X989 X990,,X875,unreviewed,S18,,,,individual boundaries and access,,
 F011,F,Longitudinal alley · port,plan envelope,16.4556,1.3,X1499,,,X213 X214 X876,unreviewed,S18,,,,individual boundaries and access,,
 F012,F,Longitudinal alley · starboard,plan envelope,16.4556,1.3,X1500,,,X290 X877,unreviewed,S18,,,,individual boundaries and access,,
-F013,F,Third-class permanent rooms · port,estimate,16.4556,9.05,X151,X957 X958 X959 X960 X961,,X876,unreviewed,S18,,,,individual boundaries and access,,
+F013,F,Third-class permanent rooms · port,estimate,16.4556,9.05,,X957 X958 X959 X960 X961,,X151 X876,unreviewed,S18,,,,individual boundaries and access,,
 F014,F,Third-class permanent rooms · starboard,estimate,16.4556,9.05,,X991 X992 X993 X994 X995,,X877,unreviewed,S18,,,,individual boundaries and access,,
 F015,F,Hatches and third-class stair landing,plan envelope,20.4932,7.3,,,,X122 X123 X1109 X1110 X1161 X1162,unreviewed,S18,,,,individual boundaries and access,,
 F016,F,Squash court upper airspace,plan envelope,7.74,6.096,,,,,unreviewed,S18,,,,individual boundaries and access,,
 F017,F,Racquets gallery,plan envelope,1.404,6.096,X701 X703,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 F018,F,Racquets stair,plan envelope,1.4524,6.096,X104 X702 X703,,,,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
 F019,F,No. 6 boiler casing,comparative plate · extent inferred,14.4556,7.3,,,,,unreviewed,S18,,,,individual boundaries and access,,
-F020,F,Main linen room,estimate,17.3736,8,,X962 X963,,X192,unreviewed,S18,,,,individual boundaries and access,,
-F021,F,Linen service and mending,estimate,17.3736,2,X151 X153,,,X192 X217 X218,unreviewed,S18,,,,individual boundaries and access,,
+F020,F,Main linen room,estimate,17.3736,8,X192,X962 X963,,,unreviewed,S18,,,,individual boundaries and access,,
+F021,F,Linen service and mending,estimate,17.3736,2,X192,,,X151 X153 X217 X218,unreviewed,S18,,,,individual boundaries and access,,
 F022,F,No. 5 boiler casing,plan envelope,17.3736,8,,,,X217 X218,unreviewed,S18,,,,individual boundaries and access,,
 F023,F,Bath service strip,estimate,17.3736,1.48,,,,X1075,unreviewed,S18,,,,individual boundaries and access,,
 F024,F,Swimming bath changing cubicles,estimate,13.0744,1.37,X705 X706 X707 X708 X709 X710 X711 X712 X713 X714 X715 X716 X717,,,X1075,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
@@ -437,7 +437,7 @@ F026,F,Poolside walk,plan envelope,9.144,1.12,X707 X708 X709 X710 X711 X712 X713
 F027,F,Outboard bath surround,plan envelope,9.144,1.7628,X722 X723,,,X330,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F028,F,Bath entrance and showers,plan envelope,5.7852,7.15,X716 X717 X718 X719 X721 X723 X725,X996,,,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F029,F,Stewards’ accommodation,estimate,17.3736,7,X1076,X964 X965 X966,,,unreviewed,S18,,,,individual boundaries and access,,
-F030,F,Electrical stores and bake service,estimate,17.3736,3,X153 X1076,,,X156 X221 X222 X320,unreviewed,S18,,,,individual boundaries and access,,
+F030,F,Electrical stores and bake service,estimate,17.3736,3,X320 X1076,,,X153 X156 X221 X222,unreviewed,S18,,,,individual boundaries and access,,
 F031,F,No. 4 casing,plan envelope,12.4028,10,,,,X221 X222,unreviewed,S18,,,,individual boundaries and access,,
 F032,F,Bath stair,plan envelope,4.9708,5.55,,,,X101,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15
 F033,F,Bath stair landing and lobby,plan envelope,4.9708,6.9,X726 X727,,,X101 X154,bathing suite,SB87–89 S33,,,,"door positions, furniture and stair run inferred",2026-12-15,2026-12-15

@@ -104,7 +104,8 @@ class Wing:
         self.path(path)
         return name
     def path(self,path):
-        self.nav['lowerPaths'].append([[self.x(x),s,self.k] for x,s in path])
+        from staff300 import bypass
+        self.nav['lowerPaths'].append(bypass([[self.x(x),s,self.k] for x,s in path]))
     def row(self,a,b,l,r,count,name,start,lane,existing=False,door_station=None):
         """Direct openings along a common passage wall."""
         # Study 178. At the final bays below the counter, end the lining
@@ -589,11 +590,16 @@ def stores(ctx):
     for a,b,l,r,n,name in [(38.82,55.88,4.31,6,2,'Linen and mending'),
                             (56.18,73.21,4.31,7,3,'Stewards’ accommodation')]:
         w=Wing(ctx,'f',-1,2.29)
-        w.slab(a,b,l,r);w.side(l,a,b)
+        from staff300 import strips
+        w.area(a,b,l,r)
+        w.piece(a,b,l,r,-.085,.085,'deck')
+        for u,v,L,R in strips(a,b,-r,-l):
+            w.piece(u,v,-R,-L,w.head,.04)
+        w.side(l,a,b)
         if b>70:w.end(b,l,r)
         # Study 167. Draw the linen lining inside the forward turn of the hull.
         if n==2:
-            w.row(a,b,r,12.82,n,name,[((l+r)/2,a+.76)],(l+r)/2)
+            w.row(a,b,r,12.82,n,name,[((l+r)/2,42.45)],(l+r)/2)
             from linen167 import fit as fit_linen
             fit_linen(w)
         else:
@@ -617,12 +623,13 @@ def stores(ctx):
             continue
         for s,x,l,r in [(a,4.43,3.65,5.75),(b,5.03,3.73,6),(56.0092,5.23,4.31,7)]:
             w.end(s,l,x-.46);w.end(s,x+.46,r)
-            w.opening(s,x,False,1,'F Deck · Service division',.92)
+            # The disputed X151 must swing away from the linen stair.
+            w.opening(s,x,False,-1 if s==38.6356 else 1,'F Deck · Service division',.92)
         for a,b,l,r in [(22.08,22.1764,3.65,5.05),(38.6356,38.82,4.31,6),
                         (55.88,56.0092,4.31,6),(56.0092,56.18,4.31,7)]:
             w.slab(a,b,l,r);w.side(l,a,b);w.side(r,a,b)
-        w.path([(4.43,14.32),(4.43,23.1),(4.43,37.91),(5.03,37.91),(5.03,39.58),
-                (5.155,39.58),(5.155,55.2),(5.23,55.2),(5.23,56.94),(5.655,56.94),(5.655,72.65)])
+        w.path([(4.43,14.32),(4.43,23.1),(4.43,37.26),(5.03,37.26),(5.03,38.91),(4.61,38.91),(4.61,42.45),
+                (5.155,42.45),(5.155,55.2),(5.23,55.2),(5.23,56.94),(5.655,56.94),(5.655,69.7),(6.54,69.7),(6.54,72.65)])
 
 def stern_e(ctx):
     for hand in (-1,1):

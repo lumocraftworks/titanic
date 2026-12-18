@@ -56,9 +56,18 @@ export function cutaway({row,up,to},floor){
 
 // From an E Deck landing, follow Scotland Road around the engine casing.
 // The port passage jogs outboard between stations 123.8 and 148.1.
+// Follow the outboard side of each service opening from the current
+// landing. WORK5 already emerges on the aft side of the linen stair.
+export function serviceTurns(s){
+ const turns=[]
+ for(const [a,b,x] of [[38.3,42.5,-6.40],[69.7,73.55,-6.54]]){
+   if(s<=a)turns.push([-5.78,a,'E'],[x,a,'E'],[x,b,'E'],[-5.78,b,'E'])
+ }
+ return turns
+}
 export function workingPassage(landing){
  const s=-landing.y
- const path=[[landing.x,s,'E']]
+ const path=[[landing.x,s,'E'],...serviceTurns(s)]
  if(s>148.1)path.push([-5.78,148.1,'E'],[-8.54,148.1,'E'],[-8.54,123.8,'E'],[-5.78,123.8,'E'])
  path.push([-5.78,119.1,'E'])
  return path

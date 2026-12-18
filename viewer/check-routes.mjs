@@ -1,3 +1,4 @@
+import {serviceTurns} from './escape52.js'
 import {routes282} from './routes282.js'
 import {routes239} from './routes239.js'
 import {routes223} from './routes223.js'
@@ -30,7 +31,8 @@ for(const destination of 'dCBA'){
    [-1.92,serviceStation+1,destination],[-1.92,serviceStation,destination])
 }
 roundTrip([...servicePath,[8.9,serviceStation,'T']])
-const portRun=[[-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.1,'E'],
+const portService=[[-5.78,14.32,'E'],...serviceTurns(14.32),[-5.78,123.8,'E']]
+const portRun=[...portService,[-8.54,123.8,'E'],[-8.54,148.1,'E'],
  [-5.78,148.1,'E'],[-5.78,203.04,'E'],[-3.08,203.04,'N']]
 roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,
  [-3.08,207.7,'N'],[-1.9113,207.7,'N'],[-1.9113,202.6,'V']])
@@ -73,7 +75,7 @@ for(const i of nav.divided){
 roundTrip([[5.1829,-5.46,'E'],[3.91,-5.46,'E'],[3.91,-1.41,'E'],[5.1829,-1.41,'E'],
  [5.1829,-5.46,'f'],[3.91,-5.46,'f'],[3.91,-1.41,'f'],[5.1829,-1.41,'f'],[5.1829,-5.46,'g']])
 roundTrip([[-5.7029,14.32,'f'],[-5.7029,9.55,'E'],[-4.43,9.55,'E'],[-4.43,14.32,'E'],
- [-5.78,14.32,'E'],[-5.78,123.8,'E'],[-8.54,123.8,'E'],[-8.54,148.1,'E'],[-5.78,148.1,'E'],[-5.78,164,'E']])
+ ...portService,[-8.54,123.8,'E'],[-8.54,148.1,'E'],[-5.78,148.1,'E'],[-5.78,164,'E']])
 for(const side of [-1,1]){
  const x=side*.6371,y=side*3.08
  roundTrip([[x,207.7,'N'],[y,207.7,'N'],[y,203,'N'],[x,203,'N'],[x,207.7,'h'],
@@ -539,6 +541,13 @@ roundTrip([[-10.5,67.1,'A'],[-3.85,67.1,'A'],[-3.85,74.75,'A'],
  [-4.2,74.75,'A'],[-4.2,72.7,'A'],[-10.5,72.7,'A']])
 for(const path of routes239)roundTrip(path)
 for(const path of routes299())roundTrip(path)
+// Join the edge lanes at each landing by walking the turns.
+for(const dx of [-.12,.12]){
+ roundTrip([[-5.36,38.3,'E'],[-5.36+dx,38.3,'E'],[-5.36+dx,42.45,'f'],[-5.36,42.45,'f']])
+ roundTrip([[-5.58,73.55,'E'],[-5.58+dx,73.55,'E'],[-5.58+dx,69.7,'f'],[-5.58,69.7,'f']])
+}
+roundTrip([[-5.78,38.3,'E'],[-5.36,38.3,'E'],[-5.36,42.45,'f'],[-5.155,42.45,'f']])
+roundTrip([[-5.78,73.55,'E'],[-5.58,73.55,'E'],[-5.58,69.7,'f'],[-5.655,69.7,'f']])
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

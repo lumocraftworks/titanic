@@ -85,7 +85,7 @@ X145,2,B,161.5,0,lift,Second class · no A stop,C057 B043,inferred,,Check lift s
 X146,1,B,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lift stop and fixed gate
 X146,2,Boat,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lift stop and fixed gate
 X147,1,F,6.6316,-5.78,bulkhead,C bulkhead,F009,count documented · position inferred,,Check watertight door schedule
-X156,1,F,73.3828,-5.78,bulkhead,G bulkhead,F030 F039,count documented · position inferred,,Check watertight door schedule
+X156,1,F,73.3828,-5.78,bulkhead,G bulkhead,F030 F039,closed · no opening in printed inquiry,,Check watertight door schedule
 X170,1,F,158.422,-5.78,bulkhead,M bulkhead,F057 F061,count documented · position inferred,,Check watertight door schedule
 X174,1,Orlop,177.6244,0,bulkhead,N bulkhead,Orlop023 Orlop025,count documented · position inferred,,Check watertight door schedule
 X175,1,F,177.6244,-5.78,bulkhead,N bulkhead,F061 F066,count documented · position inferred,,Check watertight door schedule
@@ -106,7 +106,6 @@ X189,1,Lower,-13.75,0,proposed,Forward cargo access,Lower002 Hold002,inferred,,C
 X189,2,Hold,-13.75,0,proposed,Forward cargo access,Lower002 Hold002,inferred,,Confirm opening on plan
 X190,1,D,114,-6,proposed,Galley service,D023 E011,inferred,,Confirm opening on plan
 X191,2,F,114,-6,proposed,Galley service,E011 F048 F049,inferred,,Confirm opening on plan
-X192,2,F,46,-6,proposed,Linen service,E011 F020 F021,inferred,,Confirm opening on plan
 X195,2,Orlop,136,-6,proposed,Engineering access,G039 Orlop020,inferred,,Confirm opening on plan
 X196,1,Orlop,136,-6,proposed,Engineering access,Orlop020 Hold017,inferred,,Confirm opening on plan
 X196,2,Hold,136,-6,proposed,Engineering access,Orlop020 Hold017,inferred,,Confirm opening on plan

@@ -41,7 +41,10 @@ def build(q,nav,area,face):
                 A,B=plane(lower),plane(upper)
                 face('shell',mat,A[::-1])
                 face('shell',mat,B)
-                for m in range(4):face('shell',mat,[A[m-1],A[m],B[m],B[m-1]])
+                # Adjacent cells already share an edge. Interior end caps read
+                # as bright vertical lines when looking along the port alley.
+                for m,outside in enumerate((k==0,V==cuts[-1],k==nx-1,U==cuts[0])):
+                    if outside:face('shell',mat,[A[m-1],A[m],B[m],B[m-1]])
     def top(s):return q.levels['C']-.11
     def base(s):return height(q,s)
     def underside(s):return base(s)-.12

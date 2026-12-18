@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" role="img" aria-labelledby="title desc">
+<title id="title">F Deck bath approaches at bulkhead F</title>
+<desc id="desc">Looking down with forward up and starboard right, the current central swimming bath door falls between two trial watertight openings. The inner doorway would lead to a missing floor and the outer strikes a shampoo slab. The proposed transverse route also crosses a service wall.</desc>
+<rect width="960" height="790" fill="#fbfaf5"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#163447">
+<text x="32" y="38" font-size="23" font-weight="bold">F DECK    /    Bath approaches</text>
+<text x="928" y="36" text-anchor="end" font-size="16">↑ FORWARD      ·      STARBOARD →</text>
+<g fill="#fff" stroke="#456475" stroke-width="2">
+<path d="M154 76H930V695H154V381H32V274H154Z"/>
+<path d="M154 76H356V256H154Z" fill="#f9e3c9"/>
+<path d="M356 76H468V133H356Z" fill="#dfe4e4"/>
+<path d="M356 133V252H468" fill="none" stroke-width="6"/>
+<path d="M468 122H578M468 76V133" fill="none" stroke-width="5"/>
+<path d="M706 256V479H930V256Z" fill="#e2edf4"/>
+<path d="M735 288H800V453H735Z" fill="#b7cad4"/>
+<path d="M210 594H426V639H210Z" fill="#dfe4e4"/>
+<path d="M154 654H564M673 654H801M874 654H930" fill="none" stroke-width="7"/>
+<path d="M154 256H473M544 256H930" fill="none" stroke-width="9"/>
+<path d="M475 256V188" stroke-width="5"/>
+<path d="M37 274V381M57 274V381M77 274V381M97 274V381M117 274V381M137 274V381" fill="none"/>
+</g>
+<path d="M56 327H619V684M508 327V185H626V97" fill="none" stroke="#067764" stroke-width="6"/>
+<path d="M616 101L626 81L636 101ZM609 678L619 695L629 678Z" fill="#067764"/>
+<path d="M260 301V185H789V339" fill="none" stroke="#b04129" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M223 256H297M759 256H819" stroke="#b04129" stroke-width="9"/>
+<path d="M348 177L364 193M364 177L348 193M781 332L797 348M797 332L781 348" stroke="#b04129" stroke-width="5"/>
+<g font-size="16">
+<text x="170" y="102">No. 5 casing</text>
+<text x="170" y="124">No walking floor</text>
+<text x="378" y="104">Service</text>
+<text x="481" y="103">Shower</text>
+<text x="654" y="106">Swimming bath</text>
+<text x="651" y="167" fill="#a23923">Trial at s 55.12 m</text>
+<text x="32" y="241">Bulkhead F</text>
+<text x="32" y="262">s 56.009 m</text>
+<text x="176" y="286" fill="#a23923">+2.87</text>
+<text x="522" y="285" fill="#067764">+5.98</text>
+<text x="808" y="282" fill="#a23923">+9.49</text>
+<text x="32" y="408">From E</text>
+<text x="239" y="380">F033   /   Stair lobby</text>
+<text x="812" y="331">Shampoo</text>
+<text x="812" y="352">slab</text>
+<text x="809" y="420">F036</text>
+<text x="724" y="534">F034   /   Changing</text>
+<text x="256" y="622">Waiting bench</text>
+<text x="638" y="684">To cooling</text>
+</g>
+<g font-size="15">
+<rect x="196" y="419" width="356" height="136" rx="6" fill="#f0f4f4"/>
+<text x="212" y="445" font-weight="bold">One fitted opening, two records</text>
+<text x="212" y="474">X726 at +5.98 m is passable.</text>
+<text x="212" y="497">X154 at +5.78 m falls just inside</text>
+<text x="212" y="520">the open hinge’s collision limit.</text>
+<path d="M32 738H88" stroke="#067764" stroke-width="6"/>
+<text x="100" y="744">Current walk</text>
+<path d="M268 738H324" stroke="#b04129" stroke-width="4" stroke-dasharray="10 6"/>
+<text x="336" y="744">Unbuilt trial</text>
+<text x="32" y="770">Offsets in metres to starboard of centre. Selected boundaries and fittings only.</text>
+<path d="M767 733V743H927V733M847 733V743" fill="none" stroke="#163447" stroke-width="2"/>
+<text x="764" y="764">0</text>
+<text x="844" y="764">1</text>
+<text x="915" y="764">2 m</text>
+</g>
+</g>
+</svg>

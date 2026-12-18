@@ -333,9 +333,9 @@ E008,E,Third-class forward lavatories · port,sampled,E,-5.703,10.439
 E009,E,Third-class forward lavatories · starboard,sampled,E,4.43,12.703
 E010,E,Forward cross passage and gangways,sampled,E,-5.703,13.432
 E011,E,Working passage 15.7,sampled,E,-5.78,115.834
-E012,E,Working passage 122.5,sampled,E,-5.78,122.747
-E013,E,Working passage 125.09,sampled,E,-8.54,125.258
-E014,E,Working passage 146.8,sampled,E,-8.54,146.966
+E012,E,Working passage 122.5,sampled,E,-5.78,122.667
+E013,E,Working passage 125.09,sampled,E,-8.54,125.283
+E014,E,Working passage 146.8,sampled,E,-8.54,146.967
 E015,E,Working passage 149.39,sampled,E,-5.78,149.585
 E016,E,Starboard passenger alley 15.7,sampled,E,6.85,51.95
 E017,E,Starboard passenger alley 55.9,sampled,E,6.392,61.9
@@ -346,15 +346,15 @@ E021,E,Starboard passenger alley 148.14,sampled,E,6.85,148.307
 E022,E,Petty officers,sampled,E,-7.231,17.5
 E023,E,Deck crew and mess,sampled,E,-7.285,28.56
 E024,E,Kitchen staff,sampled,E,-7.231,38.56
-E025,E,First-class stewards,sampled,E,-7.258,48.56
+E025,E,First-class stewards,sampled,E,-7.285,48.56
 E026,E,Bath and linen stewards,sampled,E,-7.285,58.06
-E027,E,Stewardesses,sampled,E,-7.258,66.81
-E028,E,First saloon waiters,sampled,E,-7.285,77.81
-E029,E,Second saloon waiters,sampled,E,-7.258,88.31
-E030,E,Third saloon waiters,sampled,E,-7.231,97.31
-E031,E,Restaurant staff,sampled,E,-7.231,106.06
-E032,E,Cooks and bakers,sampled,E,-7.312,114.06
-E033,E,Storekeepers,sampled,E,-7.285,121.235
+E027,E,Stewardesses,sampled,E,-7.285,66.81
+E028,E,First saloon waiters,sampled,E,-7.231,77.81
+E029,E,Second saloon waiters,sampled,E,-7.312,88.31
+E030,E,Third saloon waiters,sampled,E,-7.285,97.31
+E031,E,Restaurant staff,sampled,E,-7.258,106.06
+E032,E,Cooks and bakers,sampled,E,-7.258,114.06
+E033,E,Storekeepers,sampled,E,-7.312,121.235
 E034,E,Storekeepers,sampled,E,-10.072,124.197
 E035,E,Storekeepers,sampled,E,-10.018,127.372
 E036,E,Engine staff mess,sampled,E,-11.09,139.105
@@ -377,9 +377,9 @@ E052,E,Second-class turbine-side cabins,sampled,E,7.68,150.52
 E053,E,"Forward service, linen and casing",sampled,E,-4.255,32.0
 E054,E,Forward Grand Staircase and lifts,sampled,E,5.987,51.95
 E055,E,Forward Grand Staircase and lifts,sampled,e,-4.275,61.9
-E056,E,Baths and second uptake,sampled,E,-4.309,70.6
+E056,E,Baths and second uptake,sampled,E,-4.304,70.6
 E057,E,Dining stair landing,sampled,z,-4.269,91.905
-E058,E,Third uptake and service,sampled,E,-4.282,104.6
+E058,E,Third uptake and service,sampled,E,-4.229,104.6
 E059,E,Stewards’ stair foot,sampled,w,-4.268,115.834
 E060,E,Reciprocating engine access,sampled,E,5.997,118.72
 E061,E,Reciprocating engine access,sampled,E,-3.342,123.589
@@ -427,8 +427,8 @@ F016,F,Squash court upper airspace,void,,,
 F017,F,Racquets gallery,sampled,Gallery,2.862,20.32
 F018,F,Racquets stair,sampled,Gallery,1.43,21.45
 F019,F,No. 6 boiler casing,void,,,
-F020,F,Main linen room,sampled,f,-6.179,43.085
-F021,F,Linen service and mending,sampled,f,-5.155,39.58
+F020,F,Main linen room,sampled,f,-6.233,43.085
+F021,F,Linen service and mending,sampled,f,-5.36,42.18
 F022,F,No. 5 boiler casing,void,,,
 F023,F,Bath service strip,sampled,Bath,5.252,54.89
 F024,F,Swimming bath changing cubicles,sampled,Bath,6.619,39.685
@@ -437,7 +437,7 @@ F026,F,Poolside walk,sampled,Bath,7.48,49.996
 F027,F,Outboard bath surround,sampled,Bath,12.705,41.313
 F028,F,Bath entrance and showers,sampled,Bath,7.105,55.12
 F029,F,Stewards’ accommodation,sampled,f,-7.22,59.15
-F030,F,Electrical stores and bake service,sampled,f,-5.655,56.94
+F030,F,Electrical stores and bake service,sampled,f,-5.58,70.04
 F031,F,No. 4 casing,void,,,
 F032,F,Bath stair,unconfirmed,,,
 F033,F,Bath stair landing and lobby,sampled,Bath,1.87,56.9

@@ -953,6 +953,13 @@ for x,f,alley in [(i299,'p','D007'),(j299,'s','D008')]:
         spaces=['D084',alley],face=f))
 
 for i,v in enumerate(links,1):v['id']='X%03d'%i
+# Study 300. Reuse the two projected service IDs without renumbering the ship.
+for i,name in [(192,'Linen service'),(320,'Galley staff')]:
+    item=links[i-1]
+    assert item['id']=='X%d'%i and item['kind']=='proposed'
+    _,lo,hi,x,f,e,w=next(row for row in nav['stairs'] if row[0]==name)
+    item.update(kind='flight',name=name,points=[['F',f,x,lo],['E',e,x,hi]],width=w,
+                grade='model · comparative plans · alignment and fit inferred')
 # Study 295. Preserve the atlas boundary at the earlier recess
 # reservation. Both sides are continuous open promenade on exhibit 14b.
 strip295=next(o for o in spaces if o['id']=='A036')

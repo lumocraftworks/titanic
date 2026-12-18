@@ -37,7 +37,7 @@ try{
      }
    }
    for(const speed of [1,3,6]){
-     const lane=r< -8?-8.54:-5.78
+     const lane=r< -8?-8.54:s>70.36&&s<72.92?-6.54:s>39.14&&s<41.86?-6.40:-5.78
      const p={x:lane,y:-s,level:k}
      for(const end of [r-1.15,lane]){
        const dx=end-p.x,dir=Math.sign(dx)

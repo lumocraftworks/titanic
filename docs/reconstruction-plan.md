@@ -67,3 +67,9 @@ No complete-room sign-off follows from these component checks. The [access queue
 * [The D Deck cross passage](sprint299.md) connects the two alleys and the racquets stair. The individual cabins still need partitions and doors. The shared floor and ceiling have been checked against both routes.
 * The new survey places 850 of 961 broad records in the main group, eight in separate samples and 57 in voids. Of the remaining 46, 40 lack a walking area and four lack a clear sample. The pool basin and a flight account for the last two. The [priority list](spaces/queue230.csv) has 52 reviews. Of 1,942 access markers, 485 still lack a sample within 35 cm. A walk near a marker does not establish a doorway.
 * Next test independent routes to the two port service compartments on F. Keep X151 and X153 until proving access with both crossings excluded. Check the registration of C and B relative to the Grand and distinguish second-class landings from the missing D passages aft.
+
+## Which routes can we rely on after 300–303?
+
+* [Two new port stairs](sprint300.md) keep the linen and staff areas reachable without X151 or X153. Both disputed crossings remain in the geometry pending reconciliation of the original bulkhead schedule. The [starboard study](sprint303.md) separates the pool entrance from the two watertight positions. Preserve the swimming and cooling room walks during any correction.
+* [Aft D](sprint301.md) needs actual alley floors and two open returns. A nearby stair turn can create a misleading sample. On the [forward Grand](sprint302.md), resolve the wall heads and divided flights independently of the forward C wall’s position relative to cabin entrances.
+* The main network still reaches 850 broad records. The two stairs make existing spaces independently accessible. The survey has 484 unmatched access markers and 52 priority reviews.
