@@ -266,8 +266,8 @@ D005,D,Crew washroom · starboard,inquiry · comparative D plan · fit inferred,
 D006,D,Third-class enclosed promenade and ladder banks,plan envelope,21.7,28,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019,,,X122 X123,unreviewed,S18,,,,individual boundaries and access,,
 D007,D,Longitudinal alley · port,Love 006 · fitted alley · ends inferred,29.25,1.23,X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649,,,X813 X1056 X1226 X1654 X1670 X1671 X1673,unreviewed,S18,,,,individual boundaries and access,,
 D008,D,Longitudinal alley · starboard,Love 006 · fitted alley · ends inferred,29.25,1.26,X1617 X1618 X1619 X1650 X1651 X1652 X1653,,,X699 X700 X814 X1664 X1667 X1672,racquets route,WHEAT SB89 S33,,,,"offsets, landing turns and gallery overhang inferred",2026-12-15,2026-12-15
-D009,D,Port D-10 and D-12 · reserve,Love 006 · reserve only,3.635,7.26,,,,X1674 X1675,unreviewed,S18,,,,individual boundaries and access,,
-D010,D,Starboard D-9 and D-11 · reserve,Love 006 · reserve only,3.635,7.32,,,,X1676 X1677,unreviewed,S18,,,,individual boundaries and access,,
+D009,D,D-10,Love 006 · lining fitted,3.635,2.69,,,,X1674,unreviewed,S18,,,,individual boundaries and access,,
+D010,D,D-9,Love 006 · lining fitted,3.635,2.75,,,,X1676,unreviewed,S18,,,,individual boundaries and access,,
 D011,D,"Uptake, fan and aft bath reservations",Love 006 · internal divisions unresolved,18.28,6.06,,,,X1654,unreviewed,S18,,,,individual boundaries and access,,
 D012,D,Port first-class gangway entrance,plan envelope,11.06,6.4,X350 X351,X950 X951,,X1226 X1665,gangway hall,INQ S19 S25,,,,"shell doors closed, fittings inferred",2026-12-15,2026-12-15
 D013,D,Forward Grand and lift landing,plan envelope,6.85,15.2,X050 X051 X052 X053 X054 X350 X353,,X130 X131 X134 X135 X138 X139,X1665 X1666,forward Grand,INQ SB74 S25,8 ft minimum effective stair width,2.46 m between caps before subdivision,,"well offset, shaft clearance, fixed gates E to A",2026-12-15,2026-12-15
@@ -1037,3 +1037,5 @@ D147,D,Forward crossway P4,Love 006 · lining fitted,0.925,7.26,,,,X1670 X1674 X
 D148,D,Forward crossway between alleys,Love 006 · lining fitted,0.925,10.93,,,,X1671 X1672 X1680 X1681 X1682 X1683 X1686 X1687,unreviewed,S18,,,,individual boundaries and access,,
 D149,D,Forward crossway S4,Love 006 · lining fitted,0.925,7.32,,,,X1664 X1676 X1677 X1684 X1685,unreviewed,S18,,,,individual boundaries and access,,
 D150,D,D-39,Love 006 · lining fitted,3.465,3.02,,,,X1687,unreviewed,S18,,,,individual boundaries and access,,
+D151,D,D-12,Love 006 · lining fitted,3.635,2.92,,,,X1675,unreviewed,S18,,,,individual boundaries and access,,
+D152,D,D-11,Love 006 · lining fitted,3.635,2.92,,,,X1677,unreviewed,S18,,,,individual boundaries and access,,

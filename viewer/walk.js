@@ -578,6 +578,12 @@ for(const [name,key,a,b,l,r,t,x] of nav.tandem331){
  views.push(['D Deck · '+name+' · First-class cabin',x,-(t+(t<a?1.10:-1.10)),x<(l+r)/2?Math.PI/2:-Math.PI/2,-.20,'d'])
  shortcuts.push(name.replace('-',''))
 }
+const crosswayCabins=[...nav.rooms357,...nav.rooms360]
+for(const [name,,,,l,r,t,x] of nav.rooms360){
+ // Look aft down the aisle so the berths frame the room on arrival.
+ views.push(['D Deck · '+name+' · First-class cabin',x,-(t+.98),Math.atan2((l+r)/2-x,-1.9),-.32,'d'])
+ shortcuts.push(name.replace('-',''))
+}
 views.push(['E Deck · Linen stair to F',-5.36,-38.3,Math.PI,-.52,'E'],
            ['E Deck · Galley staff stair to F',-5.58,-73.55,0,-.52,'E'])
 shortcuts.push('LINEN300','COOKS300')
@@ -774,7 +780,7 @@ export function zone(x,y,level='W'){
    if(x>=back&&x<stair&&s>=b&&s<25.88)return 'D Deck · Forward cross passage'
    const room=nav.rooms326.find(([,a,b,l,r])=>x>=l&&x<=r&&s>=a&&s<=b)
    if(room)return 'D Deck · '+room[0]+' · First-class cabin'
-   const pair=nav.rooms357.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   const pair=crosswayCabins.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(pair)return 'D Deck · '+pair[0]+' · First-class cabin'
    const tandem=nav.tandem331.find(([,key,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(tandem)return 'D Deck · '+tandem[0]+' · First-class cabin'
@@ -1383,7 +1389,7 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='d'&&-pos.y<nav.entrance337[0]){
-   if(/D-3[89] · First-class cabin/.test(label))return 'Forward to the crossway · aft to the Grand'
+   if(/D-(9|10|11|12|38|39) · First-class cabin/.test(label))return 'Forward to the crossway · aft to the Grand'
    if(label.includes('First-class cabin'))return 'Leave by the alley door · turn aft towards the Grand'
    if(label.includes('Forward crossway'))return 'Both alleys lead aft to the Grand · starboard alley for racquets'
    if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'

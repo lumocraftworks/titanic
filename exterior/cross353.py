@@ -47,7 +47,10 @@ def build(q,nav,area,side,end,block,base,top,floor,cover,edge):
         shared=q.passage['centre']-q.passage['width']/2 if hand<0 else entry
         floor(*sorted((shared,lining)),u,v)
         cover(l,r,u,v)
-        for station in (u,v):end(station,l,r)
+        end(u,l,r)
+        from bank360 import build as bank
+        bank(nav,area,side,end,block,base,top,floor,cover,entry,
+             shared if hand<0 else q.passage['starboard'][0]+q.passage['starboard'][1]/2,hand)
         area('d',u,v,l,r)
         nav['obstacles'].append(['d',u,v,lining-.02,lining+.02])
         nav['cross353'].append([key,entry,s,lining-hand*.98])

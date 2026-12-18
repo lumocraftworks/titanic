@@ -2,18 +2,18 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {nav,zone,clear,useDoorCollision,floor,views,shortcuts,walk,travelSpeed} from './walk.js'
 import {doorSystem} from './doors.js'
-import {routes331} from './routes331.js'
+import {routes331,routes360} from './routes331.js'
 import {stepRoute} from './promenade.js'
 import {evidence} from './evidence.js'
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 const csv=name=>readFileSync('docs/spaces/'+name+'.csv','utf8').trim().split('\n').slice(1).map(r=>r.split(','))
 const print=csv('d291'),windows=csv('windows28')
 const near=(a,b,epsilon=.0001)=>assert(Math.abs(a-b)<epsilon,[a,b,epsilon])
-const rooms=nav.tandem331
+const rooms=[...nav.tandem331,...nav.rooms360]
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const leaves=doors.leaves.filter(d=>d.study===331)
-const paths=routes331(nav)
-assert(rooms.length===24&&paths.length===24&&leaves.length===24)
+const leaves=doors.leaves.filter(d=>d.study===331||d.study===360)
+const paths=[...routes331(nav),...routes360(nav)]
+assert(rooms.length===28&&paths.length===28&&leaves.length===28)
 const seen=new Set(),gates=new Set(),tags=new Set()
 let walks=0,residual=0
 useDoorCollision(doors.blocks)
@@ -33,7 +33,7 @@ for(const [i,[name,key,a,b,l,r,s,x,width,outer,hinge]] of rooms.entries()){
  const room=atlas.spaces.find(o=>o.name===name&&o.deck==='D')
  const gate=atlas.links.find(o=>o.name===name&&o.spaces.includes(room.id))
  assert(gate.kind==='door'&&gate.face===(forward?'a':'f')&&gate.spaces.length===2)
- assert.equal(gate.spaces[0],atlas.spaces.find(o=>o.name==='First-class side passage '+key[1]+' · '+(k<0?'port':'starboard')).id)
+ assert.equal(gate.spaces[0],atlas.spaces.find(o=>o.name===(key.endsWith('4')?'Forward crossway '+key:'First-class side passage '+key[1]+' · '+(k<0?'port':'starboard'))).id)
  near(gate.points[0][1],s);near(gate.points[0][2],x);near(gate.width,width)
  assert(room.box[0]<a&&room.box[1]>b&&room.box[2]<=l&&room.box[3]>=r)
  for(const o of atlas.spaces)if(o.deck==='D'&&o.id!==room.id){
@@ -74,7 +74,9 @@ for(const [i,[name,key,a,b,l,r,s,x,width,outer,hinge]] of rooms.entries()){
  doors.advance(1)
 }
 useDoorCollision(null)
-assert(seen.size===24&&tags.size===24&&gates.size===24)
+assert(seen.size===28&&tags.size===28&&gates.size===28)
+for(let i=9;i<=12;i++)assert(seen.has('D-'+i))
+for(let i=1674;i<=1677;i++)assert(gates.has('X'+i))
 for(let i=14;i<=37;i++)assert(seen.has('D-'+i))
 for(let i=1620;i<=1643;i++)assert(gates.has('X'+i))
 console.log(walks,'directed walks on foot and guided ·',gates.size,'printed thresholds · largest fitted offset',residual.toFixed(3),'m')
@@ -101,7 +103,7 @@ for(const file of ['shell','bridge','fine-bridge']){
    if(!o.isMesh)return
    o.geometry.computeBoundingBox()
    const box=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
-   if(box.max.z<23.8||box.min.z>48.2||box.min.y>-2||box.max.y< -10)return
+   if(box.max.z<20.3||box.min.z>48.2||box.min.y>-2||box.max.y< -10)return
    index(o)
  })
 }
@@ -142,5 +144,5 @@ for(const [name,key,a,b,l,r,t,x,w,outer] of rooms){
    }
  }
 }
-assert.equal(lights,24)
+assert.equal(lights,28)
 console.log(checks,'clear floor and overhead pairs · minimum',minimum,'m ·',rays,'two-way light probes')

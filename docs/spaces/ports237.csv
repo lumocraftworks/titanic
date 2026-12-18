@@ -240,18 +240,18 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 285,E,starboard,19.900,-7.260,E042,0.272,,,Recessed through port
 289,G,port,20.800,-12.574,G011,0.45,,,Recessed through port
 290,G,starboard,20.800,-12.574,G015,0.45,,,Recessed through port
-292,D,port,21.700,-4.827,D009,0.56,,,Recessed through port
+292,D,port,21.700,-4.827,D151,0.781,,,Recessed through port
 293,E,port,21.700,-7.317,E022,0.255,,,Recessed through port
 294,F,port,21.700,-10.127,F009,0.477,,,Recessed through port
 295,F,starboard,21.700,-10.127,F010,0.477,,,Recessed through port
 296,E,starboard,21.700,-7.317,E042,0.256,,,Lining opened
-297,D,starboard,21.700,-4.827,D010,0.56,,,Recessed through port
-316,D,port,23.550,-4.875,D009,0.525,,,Recessed through port
+297,D,starboard,21.700,-4.827,D152,0.781,,,Recessed through port
+316,D,port,23.550,-4.875,D151,0.86,,,Recessed through port
 317,E,port,23.550,-7.375,E022,0.239,,,Recessed through port
 318,F,port,23.550,-10.185,F013,0.454,,,Recessed through port
 319,F,starboard,23.550,-10.185,F014,0.454,,,Recessed through port
 320,E,starboard,23.550,-7.375,E042,0.238,,,Lining opened
-321,D,starboard,23.550,-4.875,D010,0.525,,,Recessed through port
+321,D,starboard,23.550,-4.875,D152,0.86,,,Recessed through port
 329,D,port,24.450,-4.908,D133,0.5,,,Recessed through port
 330,E,port,24.450,-7.408,E022,0.231,,,Recessed through port
 331,E,starboard,24.450,-7.408,E042,0.231,,,Lining opened

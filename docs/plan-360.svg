@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610" role="img" aria-labelledby="title desc">
+<title id="title">D Deck · Four three-berth cabins</title>
+<desc id="desc">Two details of the forward crossway, with berth numbers and opening arcs. The central rooms are omitted.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#193849} .title{font-size:28px;font-weight:bold} .key{font-size:16px} .label{font-size:14px;text-anchor:middle;dominant-baseline:middle}</style>
+<rect width="1100" height="610" fill="#fbf7ee"/>
+<text x="40" y="46" class="title">D Deck  /  Forward crossway</text>
+<text x="1060" y="45" class="key" text-anchor="end">BOW ↑   ·   central section omitted</text>
+<rect x="40.0" y="104.0" width="465.6" height="76.8" fill="#d6e9e9" stroke="none" stroke-width="1"/>
+<text x="272.8" y="81.0" class="label">P4  /  PORT</text>
+<rect x="285.7" y="184.1" width="216.6" height="294.2" fill="#ffffff" stroke="#1d4357" stroke-width="4"/>
+<text x="416.0" y="147.8" class="label">D-10</text>
+<rect x="386.9" y="181.1" width="58.1" height="7.0" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M445.0 184.1v58.1 A 58.1 58.1 0 0 1 386.9 184.1" fill="none" stroke="#b36732" stroke-width="2"/>
+<rect x="438.8" y="312.3" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="469.6" y="394.3" class="label">1 + 2</text>
+<rect x="287.7" y="186.9" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="318.4" y="268.8" class="label">3</text>
+<rect x="455.0" y="186.2" width="45.2" height="45.7" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="477.6" y="209.0" class="label">W</text>
+<rect x="457.9" y="233.9" width="42.3" height="62.2" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="479.1" y="265.0" class="label">DT</text>
+<rect x="355.2" y="435.2" width="67.4" height="40.3" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="388.9" y="455.3" class="label">WB</text>
+<rect x="40.0" y="184.1" width="239.0" height="294.2" fill="#ffffff" stroke="#1d4357" stroke-width="4"/>
+<text x="174.5" y="147.8" class="label">D-12</text>
+<rect x="145.4" y="181.1" width="58.1" height="7.0" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M203.5 184.1v58.1 A 58.1 58.1 0 0 1 145.4 184.1" fill="none" stroke="#b36732" stroke-width="2"/>
+<rect x="36.0" y="275.6" width="8.0" height="32.0" fill="#078793" stroke="none" stroke-width="1"/>
+<rect x="36.0" y="429.1" width="8.0" height="32.0" fill="#078793" stroke="none" stroke-width="1"/>
+<rect x="215.5" y="187.0" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="246.3" y="268.9" class="label">1 + 2</text>
+<rect x="42.1" y="235.6" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="72.8" y="317.5" class="label">3</text>
+<rect x="42.5" y="187.0" width="42.3" height="44.0" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="63.7" y="209.0" class="label">D</text>
+<rect x="42.5" y="431.0" width="42.3" height="44.0" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="63.7" y="453.0" class="label">D</text>
+<rect x="247.2" y="354.7" width="29.9" height="41.1" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="262.1" y="375.2" class="label">W</text>
+<rect x="215.6" y="354.7" width="29.9" height="41.1" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="230.6" y="375.2" class="label">W</text>
+<rect x="41.7" y="402.8" width="130.3" height="4.6" fill="#193849" stroke="#415665" stroke-width="1"/>
+<text x="106.8" y="405.1" class="label"></text>
+<rect x="108.5" y="360.1" width="61.8" height="40.3" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="139.4" y="380.2" class="label">WB</text>
+<rect x="585.0" y="104.0" width="470.6" height="76.8" fill="#d6e9e9" stroke="none" stroke-width="1"/>
+<text x="820.3" y="81.0" class="label">S4  /  STARBOARD</text>
+<rect x="588.3" y="184.1" width="221.6" height="294.2" fill="#ffffff" stroke="#1d4357" stroke-width="4"/>
+<text x="674.6" y="147.8" class="label">D-9</text>
+<rect x="645.6" y="181.1" width="58.1" height="7.0" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M645.6 184.1v58.1 A 58.1 58.1 0 0 0 703.7 184.1" fill="none" stroke="#b36732" stroke-width="2"/>
+<rect x="590.3" y="312.3" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="621.1" y="394.3" class="label">1 + 2</text>
+<rect x="746.4" y="186.9" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="777.2" y="268.8" class="label">3</text>
+<rect x="590.4" y="186.2" width="45.2" height="45.7" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="613.0" y="209.0" class="label">W</text>
+<rect x="590.4" y="233.9" width="42.3" height="62.2" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="611.6" y="265.0" class="label">DT</text>
+<rect x="668.0" y="435.2" width="67.4" height="40.3" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="701.7" y="455.3" class="label">WB</text>
+<rect x="816.6" y="184.1" width="239.0" height="294.2" fill="#ffffff" stroke="#1d4357" stroke-width="4"/>
+<text x="921.1" y="147.8" class="label">D-11</text>
+<rect x="892.1" y="181.1" width="58.1" height="7.0" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M892.1 184.1v58.1 A 58.1 58.1 0 0 0 950.2 184.1" fill="none" stroke="#b36732" stroke-width="2"/>
+<rect x="1051.6" y="275.6" width="8.0" height="32.0" fill="#078793" stroke="none" stroke-width="1"/>
+<rect x="1051.6" y="429.1" width="8.0" height="32.0" fill="#078793" stroke="none" stroke-width="1"/>
+<rect x="818.6" y="187.0" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="849.3" y="268.9" class="label">1 + 2</text>
+<rect x="992.0" y="235.6" width="61.5" height="163.8" fill="#c4d7e2" stroke="#415665" stroke-width="1"/>
+<text x="1022.8" y="317.5" class="label">3</text>
+<rect x="1010.8" y="187.0" width="42.3" height="44.0" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="1032.0" y="209.0" class="label">D</text>
+<rect x="1010.8" y="431.0" width="42.3" height="44.0" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="1032.0" y="453.0" class="label">D</text>
+<rect x="818.6" y="354.7" width="29.9" height="41.1" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="833.5" y="375.2" class="label">W</text>
+<rect x="850.1" y="354.7" width="29.9" height="41.1" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="865.0" y="375.2" class="label">W</text>
+<rect x="923.6" y="402.8" width="130.3" height="4.6" fill="#193849" stroke="#415665" stroke-width="1"/>
+<text x="988.8" y="405.1" class="label"></text>
+<rect x="925.3" y="360.1" width="61.8" height="40.3" fill="#eed6ac" stroke="#415665" stroke-width="1"/>
+<text x="956.2" y="380.2" class="label">WB</text>
+<path d="M40 524v-10m0 5h83m0 5v-10" fill="none" stroke="#193849" stroke-width="2"/>
+<text x="140" y="525" class="key">1 m</text>
+<text x="225" y="525" class="key">1 + 2   Lower and folded upper     ·     3   Lower berth     ·     Teal marks   Portholes</text>
+<text x="40" y="558" class="key">W   Wardrobe     ·     WB   Washstand     ·     DT   Dressing table     ·     D   Drawers</text>
+<text x="40" y="589" class="key">Study 360   /   White Star print, Love Collection L2021.003.002   ·   Dimensions and swings fitted to the model</text>
+</svg>

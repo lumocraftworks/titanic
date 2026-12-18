@@ -32,8 +32,10 @@ def register(byid,spaces,links,add):
     p,i=PORT
     j,k=STBD
     space((15.24,FORE,-14,14),'C','Forward transverse bank D-1 to D-8 · reserve','D065')
-    space((a,24,-14,p),'C','Port D-10 and D-12 · reserve','D009')
-    space((a,24,k,14),'C','Starboard D-9 and D-11 · reserve','D010')
+    import bank360
+    space((a,24,-bank360.DIV,p),'C','D-10','D009')
+    space((a,24,k,bank360.DIV),'C','D-9','D010')
+    for ident in ('D009','D010'):byid[ident]['grade']='Love 006 · lining fitted'
     room=space((a,b,out,back),'C',name)
     left=space((a,b,back,0),'C','D-38')
     P=space((FORE,a,-14,p),'R','Forward crossway P4')
@@ -49,7 +51,9 @@ def register(byid,spaces,links,add):
         point('open edge','Forward crossway · alley junction',[u,v],s,x,'s',
               'continuous crossway · boundary fitted',round(a-FORE-2*HALF,4),old)
     point('door',name,['D007',room],t,out,'s','door printed · swing and width fitted',WIDTH)
-    groups={**dict.fromkeys(range(1,9),'D065'),9:'D010',10:'D009',11:'D010',12:'D009',38:left,39:right}
+    port=space((a,24,-bank360.LIMIT,-bank360.DIV),'C','D-12')
+    star=space((a,24,bank360.DIV,bank360.LIMIT),'C','D-11')
+    groups={**dict.fromkeys(range(1,9),'D065'),9:'D010',10:'D009',11:star,12:port,38:left,39:right}
     with (Path(__file__).resolve().parents[1]/'docs/spaces/d291.csv').open() as f:
         for row in DictReader(f):
             label=row['ref']
@@ -59,6 +63,10 @@ def register(byid,spaces,links,add):
             x=round((int(row['entry_v'])-2015)/(60.40 if row['side']=='P' else 60.66),4)
             junction=P if x<p else S if x>k else C
             assert byid[junction]['box'][2]<x<byid[junction]['box'][3]
+            if 9<=n<=12:
+                fitted=next(r[7] for r in bank360.rooms() if r[0]==label)
+                point('door',label,[junction,groups[n]],a,fitted,'f','printed entry · centre and swing fitted',bank360.WIDTH)
+                continue
             if n in (38,39):
                 point('door',label,[junction,groups[n]],a,x,'f','printed entry · width and swing fitted',PAIR_WIDTH)
                 continue

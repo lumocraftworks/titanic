@@ -266,8 +266,8 @@ D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · co
 D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
 D007,D,Longitudinal alley · port,R,19.44,48.69,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649 X1654 X1670 X1671 X1673
 D008,D,Longitudinal alley · starboard,R,19.44,48.69,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1617 X1618 X1619 X1650 X1651 X1652 X1653 X1664 X1667 X1672
-D009,D,Port D-10 and D-12 · reserve,C,20.365,24,-14,-6.74,-5.9436,Love 006 · reserve only,X1674 X1675
-D010,D,Starboard D-9 and D-11 · reserve,C,20.365,24,6.68,14,-5.9436,Love 006 · reserve only,X1676 X1677
+D009,D,D-10,C,20.365,24,-9.43,-6.74,-5.9436,Love 006 · lining fitted,X1674
+D010,D,D-9,C,20.365,24,6.68,9.43,-5.9436,Love 006 · lining fitted,X1676
 D011,D,"Uptake, fan and aft bath reservations",S,30.41,48.69,-3.04,3.02,-5.9436,Love 006 · internal divisions unresolved,X1654
 D012,D,Port first-class gangway entrance,R,48.69,59.75,-14,-7.6,-5.9436,plan envelope,X350 X351 X950 X951 X1226 X1665
 D013,D,Forward Grand and lift landing,R,52.9,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X130 X131 X134 X135 X138 X139 X350 X353 X1665 X1666
@@ -1037,3 +1037,5 @@ D147,D,Forward crossway P4,R,19.44,20.365,-14,-6.74,-5.9436,Love 006 · lining f
 D148,D,Forward crossway between alleys,R,19.44,20.365,-5.51,5.42,-5.9436,Love 006 · lining fitted,X1671 X1672 X1680 X1681 X1682 X1683 X1686 X1687
 D149,D,Forward crossway S4,R,19.44,20.365,6.68,14,-5.9436,Love 006 · lining fitted,X1664 X1676 X1677 X1684 X1685
 D150,D,D-39,C,20.365,23.83,0,3.02,-5.9436,Love 006 · lining fitted,X1687
+D151,D,D-12,C,20.365,24,-12.35,-9.43,-5.9436,Love 006 · lining fitted,X1675
+D152,D,D-11,C,20.365,24,9.43,12.35,-5.9436,Love 006 · lining fitted,X1677

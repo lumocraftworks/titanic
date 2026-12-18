@@ -266,8 +266,8 @@ D005,D,Crew washroom · starboard,sampled,U,6.63,-11.491
 D006,D,Third-class enclosed promenade and ladder banks,sampled,U,-5.703,6.22
 D007,D,Longitudinal alley · port,sampled,d,-6.125,48.433
 D008,D,Longitudinal alley · starboard,sampled,d,5.8,48.433
-D009,D,Port D-10 and D-12 · reserve,unconfirmed,,,
-D010,D,Starboard D-9 and D-11 · reserve,unconfirmed,,,
+D009,D,D-10,sampled,d,-7.82,20.575
+D010,D,D-9,sampled,d,7.76,20.548
 D011,D,"Uptake, fan and aft bath reservations",unconfirmed,,,
 D012,D,Port first-class gangway entrance,sampled,d,-7.785,56.95
 D013,D,Forward Grand and lift landing,sampled,d,3.091,56.68
@@ -1037,3 +1037,5 @@ D147,D,Forward crossway P4,sampled,d,-11.37,19.85
 D148,D,Forward crossway between alleys,sampled,d,-5.288,19.9
 D149,D,Forward crossway S4,sampled,d,6.91,19.9
 D150,D,D-39,sampled,d,1.747,20.617
+D151,D,D-12,sampled,d,-10.73,20.575
+D152,D,D-11,sampled,d,10.73,20.602

@@ -78,15 +78,15 @@ def outfit(q,nav,batches,deck):
     def base(x,s):
         return deck(x,s,'d')+height(q,s)-q.levels['d']
     layout(nav)
-    rooms={row[0]:row for row in (*nav['tandem331'],*nav['rooms357'])}
-    for name,label,x,s,w,d,facing in (*nav['fit332'],*nav['fit357']):
+    rooms={row[0]:row for row in (*nav['tandem331'],*nav['rooms357'],*nav['rooms360'])}
+    for name,label,x,s,w,d,facing in (*nav['fit332'],*nav['fit357'],*nav['fit360']):
         centre=rooms[name][1]=='centre'
         _,_,a,b,l,r,wall,*_=rooms[name]
         k=1 if x>0 else -1
         j=1 if wall<a else -1
         fx,fs={'out':(k,0),'in':(-k,0),'door':(0,-j),'back':(0,j)}[facing]
         kind=label.split()[0]
-        part=Parts(batches,('D357' if centre else 'D332')+kind,'bridge',(x,s,base(x,s)),(-fs,fx))
+        part=Parts(batches,('D357' if centre else 'D360' if rooms[name][1].endswith('4') else 'D332')+kind,'bridge',(x,s,base(x,s)),(-fs,fx))
         span,depth=(d,w) if fx else (w,d)
         U,V=span/2,depth/2
         def box(m,u,v,z,width,deep,h):

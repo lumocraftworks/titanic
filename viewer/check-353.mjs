@@ -40,7 +40,7 @@ for(const {points:[[,s,x]],spaces,width} of mouths){
 }
 const reviews=atlas.links.filter(o=>o.name.endsWith(' · printed entrance only')&&o.points[0][0]==='D')
 // Study 357 fits the last two entrances to the same centre crossing.
-assert.equal(reviews.length,12)
+assert.equal(reviews.length,8)
 const paired=atlas.links.filter(o=>o.points[0][0]==='D'&&['D-38','D-39'].includes(o.name))
 assert.equal(paired.length,2)
 for(const door of paired){

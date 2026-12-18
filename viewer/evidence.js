@@ -53,6 +53,10 @@ export function evidence(place,d){
  }else if(division){
    add('Use','Unknown. The B Deck strip shows a narrow division on each side without a legible use.',exhibit)
    add('Layout','The model fits a 1.05 m strip between the bedroom banks. The outer wall stays closed.')
+ }else if(/^D Deck · D-(9|10|11|12) · First-class cabin$/.test(title)){
+   add('Use','The White Star print shows an entrance from the crossway and three berth numbers. The upper berth is folded here.',love)
+   add('Layout','Berths 1 and 2 share the inboard wall. Berth 3 is opposite. The hinges, door width and joinery dimensions are estimated.',
+     ['D Deck · White Star plan and berth key','https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])
  }else if(/^D Deck · D-(38|39|40|41) · First-class cabin$/.test(title)){
    const pair=/D-3[89]/.test(title)
    add('Use',pair?'The White Star print shows three berth marks and a door to the transverse passage.':'The print shows one berth. The key allows an upper berth on request. It is omitted here.',love)
@@ -121,7 +125,7 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===331){
+   if(d.study===331||d.study===360){
      add('Opening','The White Star plan shows this side passage entrance. The solid leaf and its inward swing are fitted.',love)
    }else if(d.gate333==='X149'){
      add('Opening','The inquiry records one F Deck crossing at D and hand-worked horizontal doors outside the machinery spaces.',

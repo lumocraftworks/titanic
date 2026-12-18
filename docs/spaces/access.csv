@@ -2021,10 +2021,10 @@ X1670,open edge,Forward crossway · alley junction,Love 006 · continuous crossw
 X1671,open edge,Forward crossway · alley junction,Love 006 · continuous crossway · boundary fitted,0.845,D007 D148,1,D,19.9025,-5.51,d
 X1672,open edge,Forward crossway · alley junction,Love 006 · continuous crossway · boundary fitted,0.845,D148 D008,1,D,19.9025,5.42,d
 X1673,door,D-40,Love 006 · door printed · swing and width fitted,0.7,D007 D145,1,D,22.805,-5.51,d
-X1674,review,D-10 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D009,1,D,20.365,-7.6821,d
-X1675,review,D-12 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D009,1,D,20.365,-10.6126,d
-X1676,review,D-9 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D010,1,D,20.365,7.5338,d
-X1677,review,D-11 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D149 D010,1,D,20.365,10.7979,d
+X1674,door,D-10,Love 006 · printed entry · centre and swing fitted,0.7,D147 D009,1,D,20.365,-7.82,d
+X1675,door,D-12,Love 006 · printed entry · centre and swing fitted,0.7,D147 D151,1,D,20.365,-10.73,d
+X1676,door,D-9,Love 006 · printed entry · centre and swing fitted,0.7,D149 D010,1,D,20.365,7.76,d
+X1677,door,D-11,Love 006 · printed entry · centre and swing fitted,0.7,D149 D152,1,D,20.365,10.73,d
 X1678,review,D-8 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D065,1,D,19.44,-10.5795,d
 X1679,review,D-6 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D147 D065,1,D,19.44,-7.4007,d
 X1680,review,D-4 · printed entrance only,Love 006 · opening position estimated · no fitted leaf,,D148 D065,1,D,19.44,-4.2881,d

@@ -150,3 +150,5 @@ Use [the C Deck transfer audit](sprint358.md) before moving room geometry into t
 Use **RUDDER355** for the [stock, tiller and quadrant alignment](sprint355.md). The blade and its paint division stay in place. The published height still needs a datum check. **D38** opens one of the [paired centre cabins](sprint357.md) on the forward crossway. Twelve neighbouring door marks remain for review.
 
 In the [comparison viewer](sprint359.md) inspect both sides of the two changes in lining width. All 83 trial lights now have an owner. That resolves the boundary gaps within the trial. It does not reconcile the 47 ownership changes relative to the main ship.
+
+Open **D12** or **D9** for the [four three-berth cabins](sprint360.md) off the forward D Deck crossway. D-1 through D-8 across the passage still need door and room fits.
