@@ -116,7 +116,7 @@ A030,A,Cabin pantry and baths,unconfirmed,,,
 A031,A,First uptake and fan trunk,void,,,
 A032,A,Pantry and linen,unconfirmed,,,
 A033,A,Forward Grand Staircase and lifts,sampled,A,-3.155,52.055
-A034,A,Stewards’ service and fan trunks,sampled,A,-6.615,62.5
+A034,A,Second uptake and fan trunks,void,,,
 A035,A,Starboard forward gallery,sampled,A,6.624,62.5
 A036,A,Service recess,unconfirmed,,,
 A037,A,Second uptake,void,,,
@@ -664,10 +664,10 @@ C109,C,C-30,sampled,C,-11.31,41.579
 C110,C,C-32,sampled,C,-11.31,45.63
 C111,C,Port branch 30,sampled,C,-6.82,46.7
 C112,C,C-34,sampled,C,-7.915,48.159
-C113,C,Port bath and WC 38,sampled,C,-10.18,51.649
+C113,C,Port bath and WC 38,sampled,C,-10.18,52.79
 C114,C,C-36,sampled,C,-11.31,47.509
-C115,C,C-38,sampled,C,-12.11,51.649
-C116,C,Port branch 36,sampled,C,-9.612,50.97
+C115,C,C-38,sampled,C,-12.02,52.79
+C116,C,Port branch 36,sampled,C,-9.531,53.68
 C117,C,C-41,sampled,C,-0.62,19.689
 C118,C,C-48,sampled,C,-3.5,19.689
 C119,C,Port wash passage,sampled,C,-4.991,22.75
@@ -718,8 +718,8 @@ C163,C,Starboard linen,sampled,C,4.78,24.05
 C164,C,Starboard purser,sampled,C,4.78,45.6
 C165,C,Starboard forward pantry,sampled,C,2.43,46.7
 C166,C,First uptake and fans,void,,,
-C167,C,C-40,sampled,C,-9.97,56.29
-C168,C,C-42,sampled,C,-11.9,56.29
+C167,C,C-40,sampled,C,-10.02,54.359
+C168,C,C-42,sampled,C,-11.95,54.359
 C169,C,C-44,sampled,C,-9.97,57.889
 C170,C,C-46,sampled,C,-11.9,57.889
 C171,C,Port single cabin passage,sampled,C,-12,57.1

@@ -133,7 +133,7 @@ export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L',
 for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0].slice(2))){
  const use=['C-55','C-62'].includes(name)?'sitting room':'cabin'
  // Include the folded upper in the first view of the compact triples.
- const angle={'C-7':-.93,'C-32':1.02,'C-33':-1.02,'C-38':2.23,'C-34':2.32,'C-35':-2.32,'C-36':2.15,'C-37':-2.15,'C-39':1.18}[name]
+ const angle={'C-7':-.93,'C-32':1.02,'C-33':-1.02,'C-38':.88,'C-34':2.32,'C-35':-2.32,'C-36':2.15,'C-37':-2.15,'C-39':1.98}[name]
  views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,angle??yaw,angle?-.36:-.26,'C'])
  shortcuts.push(name.replace('-',''))
 }
@@ -472,7 +472,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['BENCH188','G Deck · Workshop bench',12.13,130.57,2.80,-.77,'i'],
  ['TANK189','Turbine room · Feed tank by bulkhead L',4,141.99,Math.PI/2,-.28,'ER'],
  ['LIGHT182','B Deck · Forward cabin lights',-1.50,20.73,-.17,-.04,'B'],
- ['HEAT183','C Deck · Electric cabin heater',-11.78,56.34,-1.64,-.92,'C'],
+ ['HEAT183','C Deck · Electric cabin heater',-11.78,54.52,-1.50,-.92,'C'],
  ['TIER184','E Deck · Forward of turbine store',5.99,142.50,-1.57,-.29,'E'],
  ['HOT185','Engine room · Hotwell pump trial',-11.30,127.74,-.91,-.37,'ER'],
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
@@ -634,7 +634,7 @@ export function zone(x,y,level='W'){
  if(bay)return bay[5]+' · inferred'
  if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
- if(level==='A'&&x< -4.91&&x> -6.8&&s>61.55&&s<63.45)return 'A Deck · Port service recess · inferred'
+ if(level==='A'&&x< -6.54&&x> -8.6&&s>57.64&&s<59.75)return 'A Deck · Port Grand vestibule'
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'
  const peak=nav.lifts52.find(([,k,,u,t])=>level===k&&Math.abs(s-t)<2.4&&Math.abs(x)<2)
  if(peak)return peak[0]+' · inferred store'
@@ -1360,6 +1360,13 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
+ ['DOORS273','D Deck · glazed saloon entrance',5,71,'d',Math.PI,-.15],
+ ['AXIS269','A Deck · forward Grand landing',0,58.65,'A',0,-.15],
+ ['ENDS270','D Deck · aft dining bays',9.6,106.1,'d',1.84,.05],
+ ['BAY271','B Deck · B-72 partition',-10.5,101.1,'B',-1.0,-.06],
+ ['LEAD266','D Deck · leaded dining bay',11.1,103,'d',Math.PI/2,.16],
+ ['PROM267','A Deck · port walk by the uptake',-4.2,68.9,'A',-.46,-.10],
+ ['VEST268','A Deck · port Grand vestibule',-7.62,61.05,'A',0,-.11],
  ['PORT263','E Deck · Scotland Road side light',-12.20,126.10438,'E',-1.434297,.108071],
  ['PORT264','F Deck · Cairo screen',12.30,61.55774011,'Bath',1.26217283,.08569773],
  ['PORT260','F Deck · forward third-class bunks',-8.30,15.71973,'f',-1.4485,-.07233],
