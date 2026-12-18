@@ -17,7 +17,14 @@ try{
    for(const [dest,label] of [[/to steering gear/,/Steering engines/],[/return to After tunnel/,/After shaft tunnel/]]){
      await control.filter({hasText:dest}).waitFor()
      assert(!await p.locator('#followEscape').isVisible())
+     // Study 354 puts the steering door in reach on arrival. E operates
+     // that door. Follow the displayed cutaway control for the return.
      if(touch)await control.tap()
+     else if(await p.locator('#doorAction').isVisible()){
+       assert.match(await p.locator('#doorAction').textContent(),/Steering engines/)
+       assert.match(await p.locator('#tip').textContent(),/Tap the cutaway/)
+       await control.click()
+     }
      else await p.keyboard.press('e')
      await p.locator('#zone').filter({hasText:label}).waitFor()
      console.log(width,await p.locator('#zone').textContent())
