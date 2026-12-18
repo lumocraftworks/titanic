@@ -7,6 +7,8 @@ import {DoubleSide,Vector3,Raycaster} from 'three'
 import assert from 'node:assert/strict'
 import de from '../exterior/ports250.json' with {type:'json'}
 import fg from '../exterior/ports251.json' with {type:'json'}
+import e259 from '../exterior/ports259.json' with {type:'json'}
+import fg260 from '../exterior/ports260.json' with {type:'json'}
 import later from '../exterior/ports255.json' with {type:'json'}
 const rows=readFileSync('docs/spaces/windows28.csv','utf8').trim().split('\n').slice(1).map(x=>x.split(','))
 const data=readFileSync('dist/form/shell.glb')
@@ -17,7 +19,7 @@ lining.material.side=DoubleSide
 lining.geometry.boundsTree=new MeshBVH(lining.geometry)
 lining.raycast=acceleratedRaycast
 let total=0
-for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later]){
+for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260]){
  const [row]=rows.filter(([b,,S,x,Z,,,,mesh])=>b===band&&+S===s&&Math.sign(x)===k&&+Z===z&&mesh==='shell.Lights.glass')
  const skin=Math.abs(+row[3])
  for(let i=0;i<192;i++){
@@ -31,5 +33,5 @@ for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later]){
    }
  }
 }
-assert.equal(total,16320)
+assert.equal(total,16320+960*(e259.length+fg260.length))
 console.log(total,'angled perimeter samples clear of the lining')

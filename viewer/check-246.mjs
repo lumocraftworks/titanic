@@ -5,6 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Raycaster,Vector3} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {glaze219} from './glass219.js'
+import batch260 from '../exterior/ports260.json' with {type:'json'}
 import batch255 from '../exterior/ports255.json' with {type:'json'}
 import batch251 from '../exterior/ports251.json' with {type:'json'}
 import marks from '../exterior/ports246.json' with {type:'json'}
@@ -29,7 +30,7 @@ for(const region of ['shell','well','bridge','amidships','after','bow']){
   })
  }
 }
-const later=[...batch251,...batch255]
+const later=[...batch251,...batch255,...batch260]
 const candidates=survey.filter(r=>'FG'.includes(r[4])&&r[5].includes('shell.chalk'))
 assert.equal(candidates.length,92)
 const key=row=>row.slice(0,5).join(',')

@@ -7,9 +7,11 @@ import de from '../exterior/ports245.json' with {type:'json'}
 import fg from '../exterior/ports246.json' with {type:'json'}
 import upper from '../exterior/ports247.json' with {type:'json'}
 import de250 from '../exterior/ports250.json' with {type:'json'}
+import e259 from '../exterior/ports259.json' with {type:'json'}
+import fg260 from '../exterior/ports260.json' with {type:'json'}
 import fg255 from '../exterior/ports255.json' with {type:'json'}
 import fg251 from '../exterior/ports251.json' with {type:'json'}
-const marks=[...original.filter(r=>['clear','lining13.463'].includes(r[5])),...de,...fg,...de250,...fg251,...fg255,...upper]
+const marks=[...original.filter(r=>['clear','lining13.463'].includes(r[5])),...de,...fg,...de250,...fg251,...fg255,...e259,...fg260,...upper]
 export function portEnvelope(ray,pane){
  const hit=ray.intersectObject(pane,false)[0]
  if(!hit)return
