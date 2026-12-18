@@ -8,7 +8,7 @@ assert.deepEqual(next.map(r=>r.split(',')[0]),Array.from({length:13},(_,i)=>'C-'
 const passages=nav.cabinLights.filter(o=>['Port branch 24','Starboard branch 25'].includes(o.room))
 assert.equal(passages.length,2)
 const result=inspect(next,passages)
-assert.deepEqual(result,{lights:15,fixtures:55,count:15749})
+assert.deepEqual(result,{lights:15,fixtures:55,count:15751})
 
 import {doorSystem} from './doors.js'
 import {clear,useDoorCollision} from './walk.js'

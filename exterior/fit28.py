@@ -132,7 +132,8 @@ def study(nav):
             # Paired fore-and-aft beds on either hand of the branch door.
             for j in [1,-1]:
                 fixed('Bed',(9.855 if j==1 else 12.765)*(1 if l>0 else -1),(a+b)/2,.75,1.97,j*(1 if l>0 else -1),0)
-            fixed('Basin',(l+r)/2,b-.315,.62,.43,1,1)
+            aft=name in ('C-32','C-33')
+            fixed('Basin',(l+r)/2,a+.315 if aft else b-.315,.62,.43,-1 if aft else 1,1)
             return
         if name in ('C-35','C-37','C-39'):
             # The upper folds against the transverse partition, clear of the lights.

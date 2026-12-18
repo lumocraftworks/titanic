@@ -31,6 +31,7 @@ with (folder/'cabins28.csv').open('w',newline='') as f:
             note='berth layout comparative / basin marked / exact fittings inferred'
         if 9<=n<=19:evidence+=' / passage S238'
         if 20<=n<=31:evidence+=' / passage S253'
+        if 28<=n<=33:evidence+=' / Grand approach S257'
         out.writerow([name,o['id'],'port' if l<0 else 'starboard',a,b,' '.join(links),' '.join(lights),places(n),
             int(n in PULLMAN),' '.join(f'{k}({v})' for k,v in sorted(fixtures.items())),evidence,note])
 print(Counter(places(n) for n in rooms),sum(map(places,rooms)),'places in the conditional reading')

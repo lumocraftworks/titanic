@@ -4,6 +4,9 @@ from collections import defaultdict
 def layout(p):
     rooms=[]
     doors=[]
+    # Study 257. Respect the adjacent Grand and retain fore-and-aft beds.
+    divide,cross,back=43.72,46.00,47.35
+    entry=round((cross+back)/2,1)
     def cell(name,a,b,l,r,kind='S'):
         assert a<b and l<r,(name,a,b,l,r)
         rooms.append([name,round(a,5),round(b,5),round(l,5),round(r,5),kind])
@@ -59,14 +62,14 @@ def layout(p):
                 side(k,split,end,9.38,top,m,('a',x))
                 side(k,end,alley,6.45,top,'branch '+str(n),('i',(end+alley)/2),'R')
                 continue
-            # Retain the provisional approach to C-32/33 pending the
-            # registration of the Grand boundary and C-34 through C-39.
+            # The final bath and C-32/33 discharge aft, just forward
+            # of the Grand. The branch has an inboard return, see build().
             if i==3:
-                side(k,41.42,44.08,6.45,9.38,inner,('f',7.915))
-                side(k,45.12,48,6.45,9.38,'bath and WC '+str(m),('f',7.915))
-                side(k,41.42,44.08,9.38,13.24,n,('f',11.31))
-                side(k,45.12,47.35,9.38,13.24,m,('f',11.31))
-                side(k,44.08,45.12,6.45,12.02,'branch '+str(n),('i',44.6),'R')
+                side(k,41.42,divide,6.45,9.38,inner,('f',7.915))
+                side(k,divide,cross,6.45,9.38,'bath and WC '+str(m),('a',7.915))
+                side(k,41.42,divide,9.38,13.24,n,('f',11.31))
+                side(k,divide,cross,9.38,13.24,m,('a',11.31))
+                side(k,cross,back,6.45,12.02,'branch '+str(n),('i',entry),'R')
                 continue
             if k>0:continue
             side(k,47.35,50.45,9.38,11.33,inner,('a',10.355))
@@ -181,9 +184,9 @@ def layout(p):
             side(k,155.64,157.85,5.08,7.03,'doctor',('o',157.23))
     cell('Second uptake and fans',59.75,80.15,-3.05,3.05,'V')
     cell('Fourth casing and tanks',136.2,149.2,-3.18,3.18,'V')
-    # Keep the light at 44.55 clear of both branch-end partitions.
+    # Keep the shelf below the 46.40 light at each branch end.
     for k in [-1,1]:
-        side(k,44.08,45.12,12.02,13.24,'light locker',('i',44.6))
+        side(k,cross,back,12.02,13.24,'light locker',('i',entry))
     side(1,split,52.62,in35,branch,'bath and WC 39',('i',51.51))
     side(1,48,52.62,branch,out39,'branch 39',kind='R')
     door(52.62,(branch+out39)/2,'s','Starboard branch 39',.70)
@@ -212,6 +215,7 @@ def build(q,nav,floor,wall,box):
     nav['accommodation']=rooms
     nav['service44']=[r[0] for r in rooms[248:]]
     nav['roomDoors']=[]
+    nav['branchReturns']={}
     edges=defaultdict(list)
     portals=defaultdict(list)
     def edge(axis,c,a,b):edges[axis,c].append((a,b))
@@ -221,7 +225,17 @@ def build(q,nav,floor,wall,box):
             if not (a>=48 and b<=52.62 and l>=6.45 and r<=9.38):
                 floor('C',a,b,l,r)
             box('shell','chalk',(l+r)/2,(a+b)/2,q.levels['C']+2.537,r-l,b-a,.05)
-        for s in (a,b):edge('s',s,l,r)
+        edge('s',a,l,r)
+        if name in ('Port branch 30','Starboard branch 31'):
+            # Continue only the inboard arm to the Grand boundary.
+            # The fore alley and C-34/37 already provide both side walls.
+            u,v=(-9.38,-6.45) if l<0 else (6.45,9.38)
+            nav['branchReturns'][name]=[b,48,u,v]
+            floor('C',b,48,u,v)
+            box('shell','chalk',(u+v)/2,(b+48)/2,q.levels['C']+2.537,v-u,48-b,.05)
+            edge('s',48,u,v)
+            edge('s',b,l if l<0 else v,u if l<0 else r)
+        else:edge('s',b,l,r)
         for x in (l,r):
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])

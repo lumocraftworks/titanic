@@ -24,7 +24,9 @@ export function cDeckPaths(nav,q){
     branchAt.set(b,t)
     const xs=nav.roomDoors.filter(([,s,x,,,axis])=>axis==='s'&&(s===a||s===b)&&x*hand>6.45)
       .map(([,s,x])=>x*hand)
-    add([5.8,t],[Math.max(...xs,label.endsWith('30')||label.endsWith('31')?11.54:0),t])
+    const turn=nav.branchReturns[label]
+    add([5.8,t],[Math.max(...xs,turn?11.54:0),t])
+    if(turn)add([7.915,t],[7.915,(turn[0]+turn[1])/2])
   }
   if(hand<0)add([5.8,50.97],[12.11,50.97])
   else add([9,53.39],[9,48.515])
