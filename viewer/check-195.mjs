@@ -31,7 +31,7 @@ function probe(part,x,s,h,dx,ds,dy,target,tol=.002){
  assert(Math.abs(dist-target)<tol,[part,x,s,h,dist,target])
 }
 const trims=nav.cabinLights.filter(o=>o.trimEnds)
-assert(trims.some(o=>o.room==='C-38')&&trims.some(o=>o.room==='Port single cabin passage'))
+assert(!trims.some(o=>o.room==='C-38')&&trims.some(o=>o.room==='Port single cabin passage'))
 const reveals=[...parts.entries()].filter(([n])=>n.startsWith('shell.CabinReveal.')||n==='shell.chalk'||n==='shell.CabinLining.chalk').map(([,p])=>p)
 let caps=0
 for(const o of trims){

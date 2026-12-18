@@ -1,0 +1,30 @@
+# Study 265 · The port crossing between C-38 and C-42
+
+## Read the passage from both ends
+
+On the [Titanic court plan](https://catalog.archives.gov/id/5722336), use the [exhibit 14b scan](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_%28page_2%29.jpg). Repeat the [study 191 crop](sprint191.md) at x 7730, y 9070, 650 × 1100 px, bow right. At columns 457–494 follow the narrow blank strip from the Grand to the L mark. Facing door symbols pair the bath and WC with C-40, and C-38 with C-42. The next passage at 275–310 serves C-44/46. The older reconstruction sent all four singles to that second passage.
+
+[Study 195](sprint195.md) found no room to add another passage while retaining the lengths of C-38 through C-46. [Study 261](sprint261.md) moved the two entrances directly forward of C-38 to the C-32 crossing. This freed a 1.04 m strip. Move that strip 2.71 m aft across C-38 and the bath. Keep its C116 identifier and historical project label “Port branch 36” so existing links still resolve. The label refers to the old model arrangement. It does not identify a 1912 branch name.
+
+| Threshold | Connection | Station aft, m | Signed x, m |
+| --- | --- | --- | --- |
+| X434 | Grand to C116 | 53.68 | −9.38 |
+| X467 | C116 forward into C-38 | 53.16 | −12.02 |
+| X468 | C116 forward into bath and WC | 53.16 | −10.18 |
+| X490 | C116 aft into C-42 | 54.20 | −11.95 |
+| X491 | C116 aft into C-40 | 54.20 | −10.02 |
+
+The station trial 27.195 + (1675 − x) × 20.805 / 914 gives 54.08–54.92 m and 58.27–59.06 m. The model uses 53.16–54.20 m and 56.66–57.73 m. The differences grow aft. The retained C-62 boundary at 59.75 m would leave only 690 mm behind a literal second crossing. Keep both branches provisional. The 51.85 m light stays with C-38 and its sill now clears both walls. The 53.70 m light belongs to the crossing. A locker at its end, the tapered tails adjoining C-34/36, possible private communicating doors, the stepped single-cabin ends and the precise bath connections remain open.
+
+## Inside the rooms
+
+* C-38 has its two lowers forward, leaving 640 mm clear at the door end. Offset the doorway 90 mm inboard of the centreline of the 780 mm aisle to clear the outer bed as the leaf opens. The washstand against the forward partition gains a mirror cabinet. Its wall has no light.
+* In the study 261 export, 39 of 289 rays through the 50.05 m light in C-39 intersected streamed geometry within 1.50 m, the nearest at 67.5 mm. The 51.90 m light was clear. Use a 17 × 17 grid centred on each light with spacing of one eighteenth the clear width and height. Cast inboard from x 13.19 m against room-bridge-3. Stow it above the aft bed. Keep the two transverse lowers, writing table, chair and low stand. The room still opens off the provisional spur on the starboard side. Compare the [first registration](sprint31.md).
+* The bath next to C-38 was labelled for a bath and WC but contained a basin and WC. Place a 1.54 × 0.71 m tub along the outboard wall and turn the [study 221 closet](sprint221.md) aft. The 1.60 m strip leaves an inboard approach to both. Omit the speculative separate basin. No maker, supply line, cistern height or precise sanitary arrangement is established.
+* Mirror the positions of the stands and chairs in C-40 and C-42 fore to aft. The first export left a pinch between the doors and chairs. Move the entrances 50 mm outboard and use a 440 mm seat depth at 90 mm from the partition centre. Keep both single beds at 1.90 × 0.733 m. A 1.97 m trial left 340 mm between the foot and lining. Retain the [study 183 heaters](sprint183.md) in the 410 mm forward pocket with 65 mm to each bed and 45 mm to the lining. The [deck key](https://www.encyclopedia-titanica.org/deck-plan-key.html) allows an extra sofa berth in these two rooms and C-44/46. A 660 mm sofa opposite either bed would leave 337 mm at best with the [study 191](sprint191.md) setbacks. Its placement remains unresolved.
+
+The [1911 account](https://www.encyclopedia-titanica.org/passenger-accommodation.html) and photographs of [an A Deck single](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/95-FirstClassSingleBerthStateroomOnADeck-500.jpg), [a B Deck single](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/96a-FirstClassSingleBerthStateroomOnBDeck-500.jpg) and [a C Deck three-berth room](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/96b-FirstClassThreeBerthStateroomOnCDeck-500.jpg) support comparisons of the bed ends, upper, chair and joinery. The [Project 401 gallery](https://titanichg.com/project-401) [first-class view 31](https://titanichg.com/img/p401_gallery/1/image31.webp) shows guarded glass shelves and a divided rack. Fit guards at backed stands. Leave the outer walls free at the side lights. All furnishing dimensions and exact positions are estimates.
+
+Inspect the [C-42 heater](https://rmstitanic.app/explore/?start=HEAT183) with the door closed, at x −11.78 and station 54.52 m. Repeat check 183 to verify the grille from the new position and 117/121 for lights and headboard fittings. Inspect [C-38](https://rmstitanic.app/explore/?start=C38) and [C-39](https://rmstitanic.app/explore/?start=C39). Run `node viewer/check-265.mjs` after export for threshold sweeps, walks at three speeds, window clearance and fitting probes. Repeat checks 44, 67, 86, 195, 220, 221 and 261 after rebuilding the registries.
+
+The revised export passed four door sweeps, 132 branch walk legs and 642 fitting and window probes. Both C-39 grids were clear across all 289 rays each. Check 86 passed 25,355 rays, 132 threshold trials and 83 fixture approaches. Check 183 passed 6,524 enclosure probes and 2,284 door, trim and heater rays. With room doors open, the C Deck grid reached every target in 146,234 samples. These checks concern geometry and circulation. The placement of the next crossing and the furnishing choices remain provisional.

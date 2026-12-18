@@ -38,8 +38,10 @@ def fit(nav,batches,deck):
         # them is only 60 mm. Retain all bed, light and washstand positions.
         gap=b-.05-S-L/2
         if name in ('C-40','C-42'):
+            # Study 265. The crossing moved forward of the singles.
+            gap=S-L/2-a-.05
             assert .409<gap<.411
-            heater(nav,batches,deck,name,region,l+.405,b-.245)
+            heater(nav,batches,deck,name,region,l+.405,a+.245)
         else:
             assert .059<gap<.061
 

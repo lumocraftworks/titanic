@@ -90,7 +90,7 @@ try{
    sys.set(leaf,false)
    sys.advance(1)
  }
- for(const [n,path] of [[38,[[-5.8,53.2],[-5.8,50.97],[-12.11,50.97],[-12.11,51.97]]],
+ for(const [n,path] of [[38,[[-5.8,53.2],[-5.8,53.68],[-12.02,53.68],[-12.02,52.68]]],
      [39,[[5.8,53.18],[9,53.18],[9,51.15],[10.24,51.15]]]]){
    const leaf=sys.leaves.find(d=>d.kind==='room'&&d.label==='C-'+n)
    sys.set(leaf,true)

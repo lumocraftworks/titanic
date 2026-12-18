@@ -98,7 +98,7 @@ def bedside(nav,batches,deck,name,section,study,across=False,outer=False):
             # Centre the group across the bed, above the crowned panel.
             u=x+.47-offset
             station=b-.05
-            assert d==1 and .05<station-head<.42 and l+.23<u<r-.23
+            assert d==1 and .05-1e-8<=station-head<.42 and l+.23<u<r-.23
             return Parts(batches,kind+study,section,(u,station,deck(u,station,'C')))
         station=head-d*offset
         assert a+.2<station<b-.2

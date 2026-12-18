@@ -97,11 +97,11 @@ for(const [id,x,s,w,h] of nav.heaters183){
  const d=doors.leaves.find(t=>t.label===id)
  const H=floor(x,-s,'C')
  assert(!clear(x,-s,'C'))
- assert(x+w/2<d.hx-.1&&s+h/2<b-.073&&x-w/2>l+.073)
+ assert(x+w/2<d.hx-.1&&s-h/2>a+.073&&x-w/2>l+.073)
  const [,,,S,,length]=nav.fit28.find(t=>t[0]===id&&t[1]==='Bed')
- near(s-h/2-S-length/2,.065,.001,id)
- assert(clear(x+1.055,-56.34,'C'))
- const eye=new Vector3(x+1.055,floor(x+1.055,-56.34,'C')+1.60,56.34)
+ near(S-length/2-s-h/2,.065,.001,id)
+ assert(clear(x+1.055,-54.52,'C'))
+ const eye=new Vector3(x+1.055,floor(x+1.055,-54.52,'C')+1.60,54.52)
  for(const h of [.0675,.09,.18,.25,.32,.396])for(const v of [-.1,-.05,0,.05,.1]){
    const ray=new Raycaster(eye,new Vector3(x+.06,floor(x,-s,'C')+h,s+v).sub(eye).normalize(),0,2.2)
    ray.firstHitOnly=true

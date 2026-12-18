@@ -136,10 +136,10 @@ def study(nav):
             fixed('Basin',(l+r)/2,a+.315 if aft else b-.315,.62,.43,-1 if aft else 1,1)
             return
         if name=='C-39':
-            # The upper folds against the transverse partition, clear of the lights.
+            # The upper now folds aft, clear of the light at 50.05.
             width=.84
             centre=r-1.085
-            for j in [-1,1]:
+            for j in [1,-1]:
                 fixed('Bed',centre,a+.1+width/2 if j<0 else b-.1-width/2,1.97,width,j,1)
             fixed('Basin',r-.315,(a+b)/2,.43,.62,-1,0)
             fixed('Desk',l+1.10,a+.355,1.04,.51,-1,1)
@@ -301,10 +301,21 @@ def study(nav):
             fixed('Desk',r-.33,(a+b)/2,.46,.89,-1,0)
             fixed('Seat',r-.945,b-.345,.49,.49,1,1)
             return
+        if name=='Port bath and WC 38':
+            # The court label specifies a tub and WC. The compact
+            # footprint leaves the approach to both on the inboard side.
+            fixed('Bath',l+.455,a+.87,.71,1.54,1,0)
+            fixed('WC',r-.385,a+.48,.57,.76,-1,1)
+            return
+        if name in ('C-40','C-42'):
+            fixed('Bed',l+.4665,b-1.05,.733,1.90,1,0)
+            fixed('Basin',r-.34,b-.465,.48,.73,-1,0)
+            fixed('Seat',r-.31,b-1.145,.44,.49,-1,0)
+            return
         if name=='C-38':
             for j in [-1,1]:
                 fixed('Bed',l+.42 if j>0 else r-.42,a+1.1,.64,1.97,j,0)
-            fixed('Basin',(l+r)/2,b-.315,.62,.43,1,1)
+            fixed('Basin',(l+r)/2,a+.315,.62,.43,-1,1)
             return
         if k=='C':
             n=int(name[2:])
@@ -427,7 +438,7 @@ THREE235=('C-9','C-10','C-11','C-12','C-14','C-15','C-16','C-17','C-18','C-19')
 # Study 248. Extend the fitted type only through C-29.
 THREE248=THREE235+tuple('C-'+str(i) for i in range(20,30))
 
-THREE261=THREE248+tuple('C-'+str(i) for i in range(30,38))
+FITTED265=THREE248+tuple('C-'+str(i) for i in range(30,41))+('C-42',)
 
 def loose(nav,batches,deck,inventory,level):
     from fittings import Parts
@@ -448,13 +459,13 @@ def loose(nav,batches,deck,inventory,level):
         def box(m,u,v,z,l,d,H):part.box(m,u,v,z,l,d,H,True)
         def rod(m,u,v,z,H,r):part.rod(m,(u,v,z),(u,v,z+H),r,True,10)
         L,D=length/2,depth/2
-        if level=='C' and name in THREE261:
+        if level=='C' and name in FITTED265:
             from cab243 import dress
             dress(part,style,L,D,'Joinery243' if name in THREE235 else 'Joinery248' if name in THREE248 else 'Joinery252')
             if style=='Basin':
                 from cab248 import fittings
                 fittings(part,L,D)
-                if name in ('C-28','C-29','C-30','C-31','C-32','C-33','C-34','C-35','C-36','C-37'):
+                if name in ('C-28','C-29','C-30','C-31','C-32','C-33','C-34','C-35','C-36','C-37','C-38','C-40'):
                     from cab252 import guard
                     guard(part,L,D)
         if style=='Shelf':
@@ -484,7 +495,7 @@ def loose(nav,batches,deck,inventory,level):
                     for z in [1.74,1.89]:box('iron',j*(L-.265),-D+.148,z,.021,.008,.021)
                 for z in [1.32,1.81]:box('deck',0,-D+.129,z,length-.25,.03,.035)
                 part.rod('buff',(-.092,-D+.138,1.82),(.092,-D+.138,1.82),.014,True)
-                if name in THREE261:
+                if name in FITTED265:
                     from cab214 import brackets
                     brackets(part,L,D)
                     from cab231 import lining
@@ -507,7 +518,7 @@ def loose(nav,batches,deck,inventory,level):
                 for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
             for j in [-1,1]:
                 H=.92 if j==1 and bed else .66
-                openwork=bed and name in THREE261
+                openwork=bed and name in FITTED265
                 if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
@@ -520,9 +531,9 @@ def loose(nav,batches,deck,inventory,level):
                     rod('buff',u,v,H,.041,.037)
                 if bed:
                     if openwork and D<.42:
-                        # C-16/17 and C-30–33 retain 620 or 670 mm post
-                        # centres. Fit the open end and top buttons to them.
-                        assert abs(D-(.35 if name in ('C-16','C-17') else .375))<.001
+                        # Scale end joinery to the two existing post centres.
+                        expected=.35 if name in ('C-16','C-17') else .32 if name=='C-38' else .3665 if name in ('C-40','C-42') else .375
+                        assert abs(D-expected)<.001
                         end=Parts(batches,group,section,part.origin,part.axis[:2])
                         end.left*=(D-.04)/.38
                         bed_trim(end,L,.42,H,j,True)
@@ -558,7 +569,7 @@ def loose(nav,batches,deck,inventory,level):
             for j in [-1,1]:
                 for k in [-1,1]:
                     foot=0
-                    if name in THREE261 or name in ('C-7','C-8'):
+                    if name in FITTED265 or name in ('C-7','C-8'):
                         u,v=sign*j*(L-.06),sign*k*(D-.055)
                         dx,ds=(u,-v) if axis else (v,u)
                         foot=deck(x+dx,s+ds,'C')-deck(x,s,'C')-.002
@@ -568,16 +579,16 @@ def loose(nav,batches,deck,inventory,level):
             numbered=style=='Basin' and level in ('B','C') and name.startswith(level+'-') and name[2:].isdigit()
             if numbered:
                 # Do not put a cupboard across outboard windows or B15/16's existing mirrors.
-                back=abs(x)<11.5 and name not in ('B-15','B-16')
+                back=(abs(x)<11.5 or name=='C-38') and name not in ('B-15','B-16')
                 if name in ('C-9','C-10'):
                     from cab214 import glass
                     washstand(part,L,D,False)
                     glass(part,L,D)
                 else:
-                    washstand(part,L,D,back,compact=name in THREE261 and D<.23)
+                    washstand(part,L,D,back,compact=name in FITTED265 and D<.23)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
-                if name in THREE261:
+                if name in FITTED265:
                     from cab231 import chair
                     chair(part)
                 else:
@@ -610,7 +621,7 @@ def loose(nav,batches,deck,inventory,level):
                           (j*.12,-.084,1.037),(j*.12,-.072,1.026),(j*.12,-.07,1.008)],.013,True,8)
                     rod('buff',j*.12,-.173,1.04,.048,.012)
                     part.rod('buff',(j*.12-.045,-.173,1.088),(j*.12+.045,-.173,1.088),.009,True,8)
-        elif style=='WC' and name in ('Port bath and WC 14','Starboard bath and WC 15'):
+        elif style=='WC' and name in ('Port bath and WC 14','Starboard bath and WC 15','Port bath and WC 38'):
             from cabin221 import closet
             closet(part,L,D)
         elif style=='WC':

@@ -1,11 +1,11 @@
-"""Two bath and WC envelopes behind C-9/C-10. All fixture dimensions estimated."""
+"""First-class C Deck bath and WC compartments. All fixture dimensions estimated."""
 from math import cos, sin, tau
 from fittings import Parts
 
 def closet(part,L,D):
     assert abs(L-.285)<.001 and abs(D-.38)<.001
-    assert part.axis.y==-1 and abs(part.origin.y-23.865)<.001
-    p=Parts(part.batches,'Closet221',part.section,part.origin,(0,-1))
+    # Studies 221 and 265. The same stand can face a transverse wall.
+    p=Parts(part.batches,'Closet221',part.section,part.origin,part.axis[:2])
     # Replace the solid cylinder with an outer shell, rolled edge, inner
     # bowl and a small dark outlet. Keep the existing floor footprint.
     def ring(u,v,h):
@@ -27,7 +27,7 @@ def closet(part,L,D):
             v=(u+1)%20
             faces.append((20*i+u,20*i+v,20*j+v,20*j+u))
     p.add('deck',[point for row in rows for point in row],faces,True)
-    # Both backing walls are 430 mm behind the fixture centre. Seat the
+    # The backing walls are 430 mm behind the fixture centre. Seat the
     # shelf brackets in the partition and bridge the former 97 mm gap.
     p.box('chalk',0,-.253,.434,.45,.16,.39,True)
     p.box('chalk',0,-.253,.824,.468,.176,.023,True)

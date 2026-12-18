@@ -11,7 +11,7 @@ def dress(part,kind,L,D,group='Joinery243'):
     if kind=='Bed':
         # Pleated aisle edge, behind the posts. The top tucks in under
         # the side rail. Stop above the deck even at the steepest sheer.
-        assert abs(L-.985)<.001
+        assert min(abs(L-.985),abs(L-.95))<.001
         rows=[]
         for i in range(49):
             x=(i-24)*.036

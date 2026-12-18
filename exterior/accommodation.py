@@ -74,10 +74,12 @@ def layout(p):
             if k>0:continue
             # Court 14b. Both pairs enter from the same branch as C-32/33.
             side(k,48,50.45,6.45,9.38,inner,('f',7.915))
-            side(k,51.49,54.2,9.38,10.98,'bath and WC '+str(m),('f',10.18))
+            # Study 265. Preserve the C116 identifier and label after moving
+            # its crossing aft, between the bath and C-40/42.
+            side(k,50.45,53.16,9.38,10.98,'bath and WC '+str(m),('a',10.18))
             side(k,back,50.45,9.38,13.24,n,('f',11.31))
-            side(k,51.49,54.2,10.98,13.24,m,('f',12.11))
-            side(k,50.45,51.49,9.38,13.24,'branch '+str(n),('i',50.97),'R')
+            side(k,50.45,53.16,10.98,13.24,m,('a',12.02))
+            side(k,53.16,54.2,9.38,13.24,'branch '+str(n),('i',53.68),'R')
         side(k,19.53,22.2,0,2.00,41 if k<0 else 'store',('f',.62))
         side(k,19.53,22.2,2.00,5.15,48 if k<0 else 43,('f',3.5))
         side(k,22.2,23.3,0,5.15,'wash passage',('o',22.75),'R')
@@ -87,10 +89,10 @@ def layout(p):
         side(k,43.6,48,2.8,5.15,'steward' if k<0 else 'purser',('o',45.6))
         side(k,43.6,48,0,2.8,'forward pantry' if k>0 else 'service',('o',46.7))
     cell('First uptake and fans',26.28,43.6,-2.8,2.8,'V')
-    # Two outboard singles and two inner singles off a branch.
+    # Two pairs of singles, each entered from a separate forward branch.
     for n,a,b in [(40,54.2,56.66),(44,57.73,59.75)]:
         for j in range(2):
-            side(-1,a,b,9.38+j*1.93,11.31+j*1.93,n+2*j,('a' if n==40 else 'f',9.97+j*1.93))
+            side(-1,a,b,9.38+j*1.93,11.31+j*1.93,n+2*j,('f',(10.02 if n==40 else 9.97)+j*1.93))
     side(-1,56.66,57.73,9.38,13.24,'single cabin passage',('i',57.1),'R')
     # Retain the starboard offices. Three rooms around the forward hall
     # occupy the short frontage ahead of the purser.
@@ -296,9 +298,10 @@ def build(q,nav,floor,wall,box):
     c122=next(d for d in scheduled if d[4]=='C-122')
     scheduled.remove(c122)
     scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]=='C-124'),c122)
-    # Keep X465/466 and X484/486 stable across the four new door cuts.
+    # Keep X465/466, X484/486 and X490/491 stable across studies 261 and 265.
     for name,before in [('C-36','C-38'),('C-34','C-38'),
-                        ('C-35','Starboard bath and WC 39'),('C-37','C-39')]:
+                        ('C-35','Starboard bath and WC 39'),('C-37','C-39'),
+                        ('C-42','C-46'),('C-40','C-46')]:
         leaf=next(d for d in scheduled if d[4]==name)
         scheduled.remove(leaf)
         scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]==before),leaf)

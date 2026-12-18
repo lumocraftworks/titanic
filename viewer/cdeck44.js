@@ -28,7 +28,13 @@ export function cDeckPaths(nav,q){
     add([5.8,t],[Math.max(...xs,turn?11.54:0),t])
     if(turn)branchAt.set(turn[1],t)
   }
-  if(hand<0)add([5.8,50.97],[12.11,50.97])
+  if(hand<0){
+   const [,a,b]=nav.accommodation.find(r=>r[0]==='Port branch 36')
+   const [,t]=nav.roomDoors.find(r=>r[4]==='Port branch 36')
+   branchAt.set(a,t)
+   branchAt.set(b,t)
+   add([5.8,t],[12.02,t])
+  }
   else add([9,53.39],[9,51.15])
   if(hand<0){
    for(const [,s,x,,name] of nav.suiteDoors){
@@ -71,7 +77,7 @@ export function cDeckPaths(nav,q){
    else if(t===23.3)add([x,22.75],[x,s])
    else if(branchAt.has(t))add([x,branchAt.get(t)],[x,s])
    else if(t<=51.5)add([x,t+(s<t?.52:-.52)],[x,s])
-   else if(t===56.66||t===57.73)add([x,57.1],[x,s])
+   else if(t===57.73)add([x,57.1],[x,s])
    else if(t===151.02)add([1.5,aft],[1.5,151.47],[x,151.47],[x,s])
    else if(t===100.6)add([1.54,mid],[1.54,100.12],[x,100.12],[x,s])
    else if(t===82.12)add([1.65,fore],[1.65,82.57],[x,82.57],[x,s])
