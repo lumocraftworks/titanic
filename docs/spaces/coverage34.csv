@@ -663,9 +663,9 @@ C108,C,Port bath and WC 32,sampled,C,-7.915,45.63
 C109,C,C-30,sampled,C,-11.31,41.579
 C110,C,C-32,sampled,C,-11.31,45.63
 C111,C,Port branch 30,sampled,C,-6.82,46.7
-C112,C,C-34,sampled,C,-10.355,50.08
+C112,C,C-34,sampled,C,-7.915,48.159
 C113,C,Port bath and WC 38,sampled,C,-10.18,51.649
-C114,C,C-36,sampled,C,-12.08,50.08
+C114,C,C-36,sampled,C,-11.31,47.509
 C115,C,C-38,sampled,C,-12.11,51.649
 C116,C,Port branch 36,sampled,C,-9.612,50.97
 C117,C,C-41,sampled,C,-0.62,19.689
@@ -723,8 +723,8 @@ C168,C,C-42,sampled,C,-11.9,56.29
 C169,C,C-44,sampled,C,-9.97,57.889
 C170,C,C-46,sampled,C,-11.9,57.889
 C171,C,Port single cabin passage,sampled,C,-12,57.1
-C172,C,C-37,sampled,C,9.539,48.515
-C173,C,C-35,sampled,C,6.609,49.285
+C172,C,C-37,sampled,C,11.31,47.509
+C173,C,C-35,sampled,C,7.915,48.159
 C174,C,C-39,sampled,C,9.539,51.15
 C175,C,C-62,sampled,C,-10.65,64.29
 C176,C,C-64,sampled,C,-10.65,64.819
@@ -884,7 +884,7 @@ C329,C,Fourth casing and tanks,void,,,
 C330,C,Port light locker,sampled,C,-12.39,46.7
 C331,C,Starboard light locker,sampled,C,12.179,46.7
 C332,C,Starboard bath and WC 39,sampled,C,6.609,51.51
-C333,C,Starboard branch 39,sampled,C,9.01,48.515
+C333,C,Starboard branch 39,sampled,C,9.01,51.15
 C339,C,Port inner bathroom,sampled,C,-4.14,152.31
 C340,C,Port aft WC 1,sampled,C,-0.398,150.65
 C341,C,Port aft WC 2,sampled,C,-1.192,150.65

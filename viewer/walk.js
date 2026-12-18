@@ -133,7 +133,7 @@ export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L',
 for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0].slice(2))){
  const use=['C-55','C-62'].includes(name)?'sitting room':'cabin'
  // Include the folded upper in the first view of the compact triples.
- const angle={'C-7':-.93,'C-32':1.02,'C-33':-1.02,'C-38':2.23,'C-35':.96,'C-37':1.25,'C-39':1.18}[name]
+ const angle={'C-7':-.93,'C-32':1.02,'C-33':-1.02,'C-38':2.23,'C-34':2.32,'C-35':-2.32,'C-36':2.15,'C-37':-2.15,'C-39':1.18}[name]
  views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,angle??yaw,angle?-.36:-.26,'C'])
  shortcuts.push(name.replace('-',''))
 }
@@ -526,7 +526,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['CABIN90','C-41 · Wardrobe approach',-.88,19.95,3.04,-.46,'C'],
  ['BITTS91','C Deck · Forepeak bitts',0,-30.45,.56,-.54,'L'],
  ['FIRE92','Boiler room 5 · Furnace fronts',0,42.15,Math.PI,-.09,'ER'],
- ['CABIN86','C-34 · Lower berth aisle',-9.7,50.1,-.37,-.35,'C'],
+ ['CABIN86','C-34 · Lower berth aisle',-7.915,49.46,-.78,-.35,'C'],
  ['DRIVE87','C Deck · Windlass controls',0,-22.8,1.27,-.05,'L'],
  ['FAN88','F Deck · Fan bearings',6.60,77.55,0,-.36,'m'],
  ['CABIN82','C-12 · Washstand and wardrobe',-10,22,-1.8,-.35,'C'],
@@ -1360,6 +1360,8 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
+ ['PORT263','E Deck · Scotland Road side light',-12.20,126.10438,'E',-1.434297,.108071],
+ ['PORT264','F Deck · Cairo screen',12.30,61.55774011,'Bath',1.26217283,.08569773],
  ['PORT260','F Deck · forward third-class bunks',-8.30,15.71973,'f',-1.4485,-.07233],
  ['PORT255','F Deck · assistant engineer’s side light',12,120.45,'l',1.52205,-.14125],
  ['PORT250','D Deck · entrance sidelight',12.29,48.275,'d',Math.PI/2,.10],
