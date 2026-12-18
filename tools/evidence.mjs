@@ -1,3 +1,4 @@
+import {changeViews} from './change-views.mjs'
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -15,6 +16,7 @@ export function sources(body){
 }
 export function check(message){
  const body=message.split(/\r?\n/).slice(1).join('\n')
+ changeViews(body)
  if(!/^Evidence:[ \t]+\S.+/im.test(body)||!sources(body).length)
    throw Error('Include Evidence: <what supports this change> and Source: <public URL> in the commit body. See CONTRIBUTING.md.')
 }

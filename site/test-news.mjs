@@ -5,7 +5,7 @@ import {mkdirSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 mkdirSync('output',{recursive:true})
-const browser=await chromium.launch()
+const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL})
 try{
  const page=await browser.newPage()
  const errors=[]
@@ -21,7 +21,15 @@ try{
   assert.deepEqual((await page.locator('.hash').evaluateAll(links=>links.map(a=>a.href.split('/').pop()))).sort(),commits.slice().sort())
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
   await page.screenshot({path:'output/news'+width+'.png'})
-  const input=page.locator('input'), visible=page.locator('li:visible')
+  const input=page.locator('input[type=search]'), visible=page.locator('li:visible')
+  const views=page.getByLabel('With views')
+  await views.check()
+  assert(await visible.count()>0)
+  assert.equal(await page.locator('li:visible:not(:has(.aboard a))').count(),0)
+  const steering=page.locator('[id^="change-b2a7417"] .aboard a')
+  assert.equal(await steering.count(),2)
+  assert((await steering.first().getAttribute('href')).startsWith('../explore/?walk='))
+  await views.uncheck()
   await input.fill('C-39')
   assert(await visible.count()>0)
   await page.locator('select').selectOption('Exterior')

@@ -1,3 +1,5 @@
+import {changeViews} from '../tools/change-views.mjs'
+import {studyViews} from './change-views.mjs'
 import {execFileSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {sources,verify} from '../tools/evidence.mjs'
@@ -5,7 +7,8 @@ import {sources,verify} from '../tools/evidence.mjs'
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024}).trimEnd()
 if(git('rev-parse','--is-shallow-repository')==='true')throw Error('What’s New requires full Git history')
 verify()
-await import('./research.mjs')
+const {studies}=await import('./research.mjs')
+const forCommit=studyViews(studies)
 const repo='https://github.com/lumocraftworks/titanic'
 const topics={R:'Rooms',A:'Routes',E:'Exterior',V:'Explorer',H:'Research',P:'Project'}
 const archive=new Map(readFileSync('site/archive.txt','utf8').trim().split('\n').map(line=>{
@@ -26,8 +29,12 @@ for(let i=0;i<rows.length-1;i+=4){
  const links=note?[]:sources(body).map((url,index)=>'<a href="'+esc(url)+'">Source '+(index+1)+' · '+esc(new URL(url).hostname.replace(/^www\./,''))+'</a>')
  const study=body.match(/\bdocs\/sprint\d+\.md\b/)?.[0]
  if(study&&git('ls-tree','--name-only',id,'--',study))links.push('<a href="'+repo+'/blob/'+id+'/'+study+'">Study notes</a>')
+ const explicit=changeViews(body)
+ const shots=explicit.length?explicit:forCommit(id)
+ const aboard=shots.length?'<div class="aboard">'+shots.map(({label,query})=>
+   '<a href="../explore/?'+esc(query)+'"><span aria-hidden="true">↗</span> '+esc(label)+'</a>').join('')+'</div>':''
  const date=dates.format(new Date(Number(time)*1000))
- const html='<li id="change-'+id+'" data-topic="'+topic+'"><span class="topic">'+topic+'</span><div><p>'+esc(title)+'</p><div class="refs">'+links.join('')+'</div></div><a class="hash" href="'+repo+'/commit/'+id+'" aria-label="View commit '+id.slice(0,7)+'">'+id.slice(0,7)+' ↗</a></li>'
+ const html='<li id="change-'+id+'" data-topic="'+topic+'"><span class="topic">'+topic+'</span><div><p>'+esc(title)+'</p>'+aboard+'<div class="refs">'+links.join('')+'</div></div><a class="hash" href="'+repo+'/commit/'+id+'" aria-label="View commit '+id.slice(0,7)+'">'+id.slice(0,7)+' ↗</a></li>'
  entries.push({date,html,time:Number(time)})
  archive.delete(id)
 }

@@ -238,7 +238,7 @@ nav {
 .news h1 { font-size: clamp(3rem,7vw,5rem) }
 .news form:not([hidden]) {
   display: grid;
-  grid-template-columns: 1fr minmax(10rem,25%) auto;
+  grid-template-columns: 1fr minmax(10rem,25%) auto auto;
   align-items: end;
   gap: 1rem;
   margin-top: 1.5rem;
@@ -258,6 +258,8 @@ nav {
   box-sizing: border-box;
   margin-top: .35rem;
 }
+.news .has-view { display:flex; align-items:center; gap:.5rem; min-height:2.9rem; cursor:pointer }
+.news .has-view input { margin:0; width:1.15rem; height:1.15rem; accent-color:#f1d8a7 }
 .news button { color: #f1d8a7; cursor: pointer; padding-inline: 1.4rem }
 .news button:hover { background: #20414e }
 .news :focus-visible { outline: 2px solid #f1d8a7; outline-offset: 3px }
@@ -280,14 +282,32 @@ nav {
 }
 .news li p { margin: 0; font-size: 1.05rem }
 .topic { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #9ec9cb }
+.aboard { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.7rem }
+.aboard a {
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.5rem .8rem;
+  min-height:1.7rem;
+  border:1px solid #53747a;
+  border-radius:.4rem;
+  background:#122e39;
+  font-size:.92rem;
+  font-weight:550;
+  text-decoration:none;
+}
+.aboard a:hover,.aboard a:focus-visible { background:#254958; border-color:currentColor }
+.aboard span { color:#f1d8a7; font-size:1.05rem }
 .refs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .85rem }
 .refs:not(:empty) { margin-top: .5rem }
 .hash { font: .88rem monospace; color: #b2c7ce }
 .back { display: inline-block; margin-bottom: 3rem }
 @media (max-width: 43rem) {
   .banner { background-image: linear-gradient(90deg,#0a171fe8,#0a171fb5 55%,#0a171f22),url(./titanic-aerial.webp); background-size: cover, cover; background-position: center; text-shadow: 0 2px 5px #0a171f }
-  .news form:not([hidden]) { grid-template-columns: 1fr auto; gap: .6rem }
-  .news label:first-child { grid-column: 1/-1 }
+  .news form:not([hidden]) { grid-template-columns: minmax(0,1fr) minmax(7.2rem,36%); gap: .6rem; margin-top: .8rem }
+  .news .has-view { align-self: center }
+  .news .summary { padding-block: .8rem }
+  .news h2 { margin-top: .35rem }
   .news li:not([hidden]) { grid-template-columns: 1fr auto; gap: .45rem }
   .news li > div { grid-column: 1/-1; grid-row: 2 }
   .news li p { font-size: 1rem }
