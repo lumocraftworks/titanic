@@ -263,7 +263,7 @@ D002,D,Firemen’s watch quarters · port,C,-26.8,-11.72,-7.99,0,-5.4864,inquiry
 D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055 X1484
 D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
 D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055
-D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
+D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,16.68,-14,14,-5.9436,Inquiry · covered promenade · aft wall and light ownership fitted,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
 D007,D,Longitudinal alley · port,R,19.44,48.69,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649 X1654 X1670 X1671 X1673
 D008,D,Longitudinal alley · starboard,R,19.44,48.69,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1617 X1618 X1619 X1650 X1651 X1652 X1653 X1664 X1667 X1672
 D009,D,D-10,C,20.365,24,-9.43,-6.74,-5.9436,Love 006 · lining fitted,X1674

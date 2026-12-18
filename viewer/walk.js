@@ -582,6 +582,10 @@ for(const [name,,,,l,r,t,x] of nav.rooms361){
  views.push(['D Deck · '+name+' · First-class cabin',x,-(t-.91),Math.atan2((l+r)/2-x,1.4),-.33,'d'])
  shortcuts.push(name.replace('-','0'))
 }
+for(const k of [-1,1]){
+ views.push(['D Deck · covered promenade · '+(k<0?'port':'starboard')+' aft light',k*10.18,-nav.shelter362[3],k*Math.PI/2,-.16,'U'])
+ shortcuts.push(k<0?'PORT362':'STBD362')
+}
 const crosswayCabins=[...nav.rooms357,...nav.rooms360,...nav.rooms361]
 for(const [name,,,,l,r,t,x] of nav.rooms360){
  // Look aft down the aisle so the berths frame the room on arrival.
@@ -696,6 +700,8 @@ export function floor(x,y,level='W'){
  if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
+ if(level==='U'&&s>nav.shelter362[0]&&s<=nav.shelter362[1])
+   return base+interp(q.passage.profile,s)+9*.3048
  if(level==='d'){
    if(s<48)return base+interp(q.passage.profile,Math.max(s,q.passage.profile[0][0]))+9*.3048
    const [a,b]=q.diningTaper
@@ -948,6 +954,7 @@ export function zone(x,y,level='W'){
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='V'&&s>q.wellStairs.aft.stations[3])return 'D Deck · After sanitary passage · inferred'
  if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
+ if(level==='U'&&s>=14.72&&Math.abs(x)>9)return 'D Deck · covered promenade · '+(x<0?'port':'starboard')+' aft light'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&s>q.thirdPublic[1]+.04)return s>q.steering.axis?'C Deck · After capstan gear':'C Deck · Steering engines'
  if(level==='C'&&s>198.96){
@@ -1535,6 +1542,7 @@ export function guidance(pos){
  if(['f','g','i'].includes(pos.level))return 'Lowest landing · return up the stair'
  if(pos.level==='B'&&s>=64.6&&s<79.84&&Math.abs(pos.x)<9.63)return 'Suite alley inboard · private promenade through the sitting room'
  if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
+ if(pos.level==='U'&&s>=14.72)return 'Forward around the stair rails · both sides lead down to E'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
  if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
  if(pos.level==='V'&&s>212.1)return 'Return forward beside the centre enclosure · the peak ladder is separate'

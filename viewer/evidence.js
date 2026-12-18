@@ -19,6 +19,11 @@ export function evidence(place,d){
    items.push([key,text])
    if(source)links.set(source[1],source[0])
  }
+ if(title.startsWith('D Deck · covered promenade')){
+   add('Use','The inquiry puts the covered third-class promenade immediately ahead of the first-class cabins.',inquiry)
+   add('Boundary','The D Deck comparison shows a continuous wall here. Its station and the two aft light assignments are estimates.',plans('D'))
+   add('Cabins','The eight cabins open on the far side of the partition.',love)
+ }
  const division=title.startsWith('B Deck · Narrow compartment · ')
  const stripA=title.startsWith('A Deck · Narrow compartment · ')
  if(/^C Deck · (Third-class (smoking|general) room|Steering engines|After capstan gear)$/.test(title)){

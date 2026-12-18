@@ -451,6 +451,8 @@ assert len(routes['leaves'])==len(doors29.leaves)
 import branches308
 branches308.reveals(skin,register,sheer,deck_z,absolute)
 import branches320
+import shelter362
+shelter362.reveals(q,skin,register,sheer,deck_z,absolute)
 branches320.reveals(q,skin,register,sheer,deck_z,absolute)
 import mirrors220
 routes['mirrors220']=mirrors220.plates

@@ -67,6 +67,16 @@ for(const side of ['P','S']){
  assert(rms<.23&&Math.abs(1/slope+60)<.6)
  assert(at(1568)>48.8&&at(3496)>16.75)
  console.log(side,pts.length,'marks, metres per px',slope,'origin',at(0),'RMS',rms,'transverse px/m',across,'aisle',lo,hi)
+ // 362. These are separate registrations, not two exact wall dimensions.
+ const [,wall,,light]=nav.shelter362
+ const plate=frame(5228)
+ const projected=at(3496)
+ const local=group('fore-bank').filter(r=>r[2]===side).map(r=>19.44+slope*(r[4]-r[3]))
+ assert(local.length===4&&local.every(s=>Math.abs(s-wall)<.13))
+ assert(Math.abs(plate-wall)<.08&&Math.abs(projected-wall)<.30)
+ const ahead=L.filter(r=>r[6]==='ahead')
+ assert(ahead.length===1&&+ahead[0][5]===light&&light+.18<Math.min(plate,projected,...local))
+ console.log('362',side,'D wall stations, comparative / global / local',plate,projected,local[0])
  const bands=group('branch').filter(r=>r[2]===side)
  const branch=bands.map(r=>at((+r[3]+ +r[4])/2))
  const nearest=branch.map(s=>pts.reduce((a,b)=>Math.abs(a.s-s)<Math.abs(b.s-s)?a:b))

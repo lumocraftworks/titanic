@@ -154,3 +154,5 @@ In the [comparison viewer](sprint359.md) inspect both sides of the two changes i
 Open **D12** or **D9** for the [four three-berth cabins](sprint360.md) off the forward D Deck crossway. D-1 through D-8 across the passage still need door and room fits.
 
 Open **D08** and **D01** for the [eight cabins forward of the crossway](sprint361.md). The two outer cabins have folded uppers. Check the forward boundary and the two lights at station 15.30 before extending this row.
+
+Open **PORT362** or **STBD362** at the [covered promenade boundary](sprint362.md). Light ownership is inferred from the room sequence and plan registration. The wall separates the promenade from D-1 through D-8.

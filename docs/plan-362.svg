@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="490" viewBox="0 0 1060 490" role="img" aria-labelledby="title">
+<title id="title">Covered promenade and forward cabin boundary, bow up</title>
+<style>text{font:16px Arial,sans-serif;fill:#193849} .head{font-size:25px;font-weight:bold} .lab{text-anchor:middle}</style>
+<rect width="1060" height="490" fill="#fbf7ee"/>
+<text x="44" y="42" class="head">D Deck  /  Aft end of the covered promenade</text>
+<text x="1016" y="41" text-anchor="end">PORT   ·   BOW ↑   ·   STARBOARD</text>
+<rect x="105.25" y="85.12" width="849.49" height="81.32" fill="#e5eff2" stroke="none" stroke-width="2"/>
+<rect x="105.25" y="166.44" width="849.49" height="54.72" fill="#bbded9" stroke="none" stroke-width="2"/>
+<text x="530.0" y="126.9" class="lab">Third-class promenade</text>
+<text x="530.0" y="172.5" class="lab">15.24 m   ·   former limit</text>
+<text x="530.0" y="197.2" class="lab">1.44 m added</text>
+<path d="M105.3 85.1V221.2" stroke="#193849" stroke-width="3"/>
+<path d="M105.3 168.7H41.9" stroke="#097575" stroke-width="7"/><circle cx="41.9" cy="168.7" r="7" fill="#097575"/>
+<text x="170.9" y="152.8" class="lab">15.30 m</text>
+<path d="M954.7 85.1V221.2" stroke="#193849" stroke-width="3"/>
+<path d="M954.7 168.7H1018.1" stroke="#097575" stroke-width="7"/><circle cx="1018.1" cy="168.7" r="7" fill="#097575"/>
+<text x="889.1" y="152.8" class="lab">15.30 m</text>
+<rect x="67.92" y="219.64" width="924.16" height="3.04" fill="#193849" stroke="none" stroke-width="2"/>
+<rect x="413.72" y="222.68" width="114.76" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="470.34" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="471.1" y="278.5" class="lab">D-2</text>
+<rect x="294.40" y="222.68" width="116.28" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="351.02" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="352.5" y="278.5" class="lab">D-4</text>
+<rect x="175.08" y="222.68" width="116.28" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="232.84" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="233.2" y="278.5" class="lab">D-6</text>
+<rect x="67.92" y="222.68" width="104.12" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="110.86" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="120.0" y="278.5" class="lab">D-8</text>
+<rect x="531.52" y="222.68" width="114.76" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="563.06" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="588.9" y="278.5" class="lab">D-1</text>
+<rect x="649.32" y="222.68" width="116.28" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="682.38" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="707.5" y="278.5" class="lab">D-3</text>
+<rect x="768.64" y="222.68" width="116.28" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="800.56" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="826.8" y="278.5" class="lab">D-5</text>
+<rect x="887.96" y="222.68" width="104.12" height="101.84" fill="#fff" stroke="#193849" stroke-width="2"/>
+<rect x="922.54" y="323.00" width="26.60" height="3.04" fill="white" stroke="none" stroke-width="2"/>
+<text x="940.0" y="278.5" class="lab">D-7</text>
+<text x="530.0" y="356.1" class="lab">Forward first-class crossway</text>
+<path d="M45 398v-10m0 5h190m0 5v-10" stroke="#193849" stroke-width="2"/>
+<text x="247" y="399">5 m</text>
+<text x="355" y="399">16.68 m   ·   fitted transverse partition   /   no opening modelled</text>
+<text x="45" y="456">Study 362   /   Teal lines mark the two light axes. The assignment to the promenade is provisional.</text>
+</svg>

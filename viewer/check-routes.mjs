@@ -200,6 +200,7 @@ for(const side of [-1,1]){
  const X=side*q.privateB[5]
  roundTrip([[X,57.7,'B'],[X,78.98,'B'],[side*11.66,78.98,'B'],[side*11.66,65.44,'B']])
  for(const s of [58.5,61.2,77.7])assert(!clear(side*13.2,-s,'B'))
+ roundTrip([[side*3.85,6.22,'U'],[side*9.6,6.22,'U'],[side*9.6,15.3,'U'],[side*10.18,15.3,'U']])
  const x=side*5.1829
  roundTrip([[x,-5.48,'U'],[side*3.85,-5.48,'U'],[side*3.85,6.22,'U'],
    [side*5.7029,6.22,'U'],[side*5.7029,14.32,'E']])
@@ -578,6 +579,7 @@ for(const path of routes308(nav))roundTrip(path)
 for(const path of routes328(nav))roundTrip(path)
 for(const path of routes330(nav))roundTrip(path)
 for(const path of [...routes331(nav),...routes360(nav),...routes361(nav)])roundTrip(path)
+roundTrip([[-10.18,15.3,'U'],[-10.18,16.02,'U'],[10.18,16.02,'U'],[10.18,15.3,'U']])
 for(const path of routes332(nav))roundTrip(path)
 
 results()

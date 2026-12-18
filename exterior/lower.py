@@ -7,6 +7,7 @@ def lower(q,routes,box):
     Z=q.levels
     fore=q.wellStairs['fore']
     aft=q.wellStairs['aft']
+    from shelter362 import FRONT, JOIN
     cfg=q.lower
     _,step,foot,start=fore['stations']
     rear,top,bottom,end=aft['stations']
@@ -56,7 +57,8 @@ def lower(q,routes,box):
             if a==b:
                 for sign in [-1,1]:bulk(level,sign*(w+W)/2,a-.04,a+.04,W-w)
                 continue
-            routes['areas'].append([level,a+.28*(a==edges[0][0]),b-.28*(b==edges[-1][0]),.29-w,w-.29])
+            stop=FRONT if level=='U' and b==last else b
+            routes['areas'].append([level,a+.28*(a==edges[0][0]),stop-.28*(b==edges[-1][0]),.29-w,w-.29])
             cuts=sorted({a,b}|{k for hole in holes for k in hole[:2] if a<k<b})
             for i,j in zip(cuts,cuts[1:]):
                 l=-w
@@ -64,9 +66,14 @@ def lower(q,routes,box):
                     deck(level,i,j,l,x)
                     l=y
             if level=='U':
-                for sign in [-1,1]:bulk(level,sign*w,a,b,.085)
+                for sign in [-1,1]:
+                    bulk(level,sign*w,a,JOIN if b==last else b,.085)
+                    if b==last:barrier(level,sign*w-.0425,sign*w+.0425,JOIN,FRONT)
         if level=='U':
-            for u,w in [edges[0],edges[-1]]:bulk(level,0,u-.04,u+.04,2*w)
+            u,w=edges[0]
+            bulk(level,0,u-.04,u+.04,2*w)
+            # D-1 through D-8 already own the transverse partition.
+            barrier(level,-edges[-1][1],edges[-1][1],FRONT-.04,FRONT+.04)
     # Paired compartments on the after side of No. 6 hatch. Keep the two
     # side returns separate from the second-class accommodation forward.
     t,w,x,gap=cfg['aftRooms']

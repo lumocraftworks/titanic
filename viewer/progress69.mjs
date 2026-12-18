@@ -270,6 +270,8 @@ export function progress(rows,atlas,csv,add){
      Orlop026:'Trace the access down from G independently of the after tunnel escape'
    }[id]
    if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
+   const shelter362=id==='D006'
+   if(shelter362)components.push('Aft return and two glazed side lights · ownership inferred')
    const bank361=d==='D'&&/^D-[1-8]$/.test(name)
    const cabin357=d==='D'&&/^D-([1-9]|10|11|12|38|39|40|41)$/.test(name)
    const pair357=d==='D'&&['D-38','D-39','Forward crossway between alleys'].includes(name)
@@ -401,6 +403,7 @@ export function progress(rows,atlas,csv,add){
    if(steering354)studies.push('S354')
    if(after349)studies.push('S349')
    if(crossing353)studies.push('S353')
+   if(shelter362||bank361)studies.push('S362')
    if(bank361)studies.push('S361')
    if(bank360)studies.push('S360')
    if(pair357)studies.push('S357')
@@ -439,7 +442,7 @@ export function progress(rows,atlas,csv,add){
    if(['F007','F011','F013','F020','F021','F030','F039'].includes(id))studies.push('S329')
    if(['C001','D001','E001'].includes(id))studies.push('S311')
    const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
-   const scope=cabin357?'Love 006 · berth marks, door and fixture positions':studies.includes('S289')&&id!=='A033'?'Forward A Deck · provisional layout and working passages':studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
+   const scope=shelter362?'Inquiry · promenade and ladderways · comparison plate and fitted boundary':cabin357?'Love 006 · berth marks, door and fixture positions':studies.includes('S289')&&id!=='A033'?'Forward A Deck · provisional layout and working passages':studies.includes('S282')?'Plan outline and working entrance, contents unverified':a?a[10]:'Fitted plan and selected probes'
    const gap=[
      studies.includes('S290')||studies.includes('S300')?'Check the two disputed port crossings against the starboard pair':'',
      studies.includes('S291')?'Check individual cabin partitions and entrances along the fitted D alleys':'',
@@ -449,7 +452,7 @@ export function progress(rows,atlas,csv,add){
      a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
-   const next=cabin357?'Check hinge hand, mirror profiles and pillow ends against yard details':bank353?'Fit the printed entrances and verify each clear width and hinge':
+   const next=shelter362?'Check the two aft light assignments and partition station against yard sections':cabin357?'Check hinge hand, mirror profiles and pillow ends against yard details':bank353?'Fit the printed entrances and verify each clear width and hinge':
      studies.includes('S332')?'Check hinge hand, partitions, pillow ends and cabinet widths against yard evidence':
      id==='A077'?'Trace a tank room entrance on an independent plan':
      studies.includes('S325')?'Confirm the stewards’ return and the positions of the starboard doors':
@@ -460,7 +463,7 @@ export function progress(rows,atlas,csv,add){
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
      access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
-   const citations=steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357','S360','S361'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   const citations=shelter362?['https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357','S360','S361'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    if(id==='C075')citations.push('https://titanic-cad-plans.website/titanic-plans/',
      'https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html')
    for(const [i,k] of keys.entries()){

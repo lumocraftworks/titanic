@@ -32,6 +32,8 @@ def register(byid,spaces,links,add):
     p,i=PORT
     j,k=STBD
     import fore361
+    byid['D006']['box'][1]=fore361.FRONT
+    byid['D006']['grade']='Inquiry · covered promenade · aft wall and light ownership fitted'
     import bank360
     space((a,24,-bank360.DIV,p),'C','D-10','D009')
     space((a,24,k,bank360.DIV),'C','D-9','D010')

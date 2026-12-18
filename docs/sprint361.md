@@ -1,5 +1,7 @@
 # D-1 through D-8 on the forward crossway
 
+See [study 362](sprint362.md) for the later promenade fit and reassignment of the two lights at 15.30 m.
+
 Enter [D-8](https://rmstitanic.app/explore/?start=D08) and face the washstand. The folded upper is on your right. Compare [D-1](https://rmstitanic.app/explore/?start=D01), where the print omits berth 2. Use D01 through D08 for these cabins. Older links D1 through D4 still open public spaces.
 
 ![Eight cabins looking forward, showing the berth numbers, door swings and two side lights](plan-361.svg)

@@ -218,12 +218,12 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 242,F,port,14.400,-9.873,F009,0.58,,,Recessed through port
 243,G,starboard,14.400,-12.753,G015,0.435,,,Recessed through port
 244,F,starboard,14.400,-9.873,F010,0.58,,,Recessed through port
-245,D,port,15.300,-4.632,,,,,Recessed through port
+245,D,port,15.300,-4.632,D006,0,,,Recessed through port
 246,G,starboard,15.300,-12.392,G015,0.523,,,Recessed through port
 247,F,port,15.300,-9.902,F009,0.567,,,Lining opened
 248,G,port,15.300,-12.392,G011,0.523,,,Recessed through port
 249,F,starboard,15.300,-9.902,F010,0.567,,,Recessed through port
-250,D,starboard,15.300,-4.632,,,,,Recessed through port
+250,D,starboard,15.300,-4.632,D006,0,,,Recessed through port
 253,E,port,16.200,-7.135,E022,0.302,,,Lining opened
 254,E,starboard,16.250,-7.136,E042,0.302,,,Recessed through port
 255,D,port,18.050,-4.713,D155,0.809,,,Recessed through port

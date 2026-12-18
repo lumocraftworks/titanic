@@ -51,6 +51,8 @@ def build(q,nav,area,face):
     def base(s):return height(q,s)
     def underside(s):return base(s)-.12
     def floor(l,r,u,v,edge=None):block('deck',l,r,u,v,underside,base,edge=edge)
+    from shelter362 import extension
+    extension(q,nav,floor)
     def cover(l,r,u,v,edge=None):block('deck',l,r,u,v,lambda s:top(s)-.035,top,edge=edge)
     def wall(l,r,u,v):
         nav['obstacles'].append(['d',u,v,l,r])
