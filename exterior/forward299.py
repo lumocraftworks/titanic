@@ -75,7 +75,10 @@ def build(q,nav,area,face):
     branches(q,nav,area,wall,floor,cover)
     for y,s in [(i,FORE),(j,21.42)]:
         side(y,s,a)
-        side(y,b,48)
+        import rooms326
+        for start,stop in rooms326.solid_runs(-1 if y<0 else 1,b,48):
+            side(y,start,stop)
+    rooms326.build(q,nav,area,side,end,block,base,top,cover,floor,edge)
     # Preserve the current stair footprint until D and E stair symbols can
     # both be reconciled. Only the landing after the top tread is walkable.
     area('d',19.92,21.42,3.32,j)

@@ -16,13 +16,13 @@ for(const [k,s,z,d,band,,face,r,shift] of marks){
  assert(z-d/2>q.water)
  const centre=s+shift
  const bath=band==='F'
- const station=bath?60.98:11.66
+ const station=bath?q.turkish.breaks[2]:11.66
  if(!bath)assert(nav.lowerRooms[246].includes(station))
  const thickness=bath?.090:.074
- const gap=centre-station-thickness/2-1.14*r
+ const gap=Math.abs(centre-station)-thickness/2-1.14*r
  assert(gap>.006)
- // Include the dog stud at 36 mm from the lining and the nearest screen post.
- if(bath)assert(face-.036>13.392+.091/2)
+ // Since 322 this port is in the forward shampoo room, clear of the slab.
+ if(bath)assert(face-.036>nav.leisureFit.find(([k,n])=>k==='Bath'&&n==='Shampoo slab')[2]+.44)
  const pos=(x,u=0,v=0)=>new Vector3(k*x,z+v,s+shift*(skin-x)/(skin-face+.008)+u)
  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
    const a=pos(face-.035,i*r*.25,j*r*.25)
@@ -49,13 +49,13 @@ console.log(total,'two-way screened and berth-light samples and',edges,'collars 
 import {clear,floor,zone} from './walk.js'
 for(const [x,s,level,height,yaw,pitch] of [
  [12.30,61.55774011,'Bath',1.65,1.26217283,.08569773],
- [8.50,61.96071563,'Bath',1.15,1.41259587,.10669348],
+ [10.55,61.52,'Bath',1.15,1.4550763324511973,.1664465976357197],
  [-9.135,11.96784247,'g',1.40,-1.37433871,-.02772741]
 ]){
- assert(clear(x,-s,level)&&zone(x,-s,level).includes(level==='g'?'Third-class':'Cooling'))
+ assert(clear(x,-s,level)&&zone(x,-s,level).includes(level==='g'?'Third-class':'Forward shampoo'))
  const eye=new Vector3(x,floor(x,-s,level)+height,s)
  const direction=new Vector3(Math.sin(yaw),Math.tan(pitch),-Math.cos(yaw))
  const hits=projected(eye,eye.clone().addScaledVector(direction,6))
  assert(hits.some(h=>h.object.userData.name==='shell.Lights.glass')&&hits.every(h=>h.object.material.transparent),[x,s,hits.map(h=>h.object.userData.name)])
 }
-console.log('Two cooling-room eye heights and one intermediate berth height passed')
+console.log('Two shampoo-room eye heights and one intermediate berth height passed')

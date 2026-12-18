@@ -330,14 +330,14 @@ X146,lift,Second class · no A stop,inferred,,B043 Boat075,1,B,161.5,0,
 X146,lift,Second class · no A stop,inferred,,B043 Boat075,2,Boat,161.5,0,
 X147,bulkhead,C bulkhead,count documented · position inferred,,F009,1,F,6.6316,-5.78,
 X148,bulkhead,D bulkhead,model · documented pair · fit inferred,0.96,Hold004 Hold005,1,Hold,22.1764,0,Pipe
-X149,bulkhead,D bulkhead,model · count documented · position inferred,0.92,F007,1,F,22.1764,-4.43,f
+X149,bulkhead,D bulkhead,model · count documented · position inferred · hinged stand-in,0.92,F007 F011,1,F,22.1764,-4.43,f
 X150,bulkhead,E bulkhead,model · published offset · raised opening inferred,1.2192,Hold007 Hold008,1,Hold,41.3788,2.794,ER
-X151,bulkhead,E bulkhead,temporary crossing · no opening in printed inquiry,0.92,F013 F021,1,F,38.6356,-5.03,f
+X151,closed boundary,E bulkhead · solid division,closed · no opening in printed inquiry · former marker only,,F013 F021,1,F,38.6356,-5.03,f
 X152,bulkhead,F bulkhead,model · published offset · raised opening inferred,1.2192,Hold009 Hold010,1,Hold,58.7524,2.794,ER
-X153,bulkhead,F bulkhead,temporary crossing · testimony places pair to starboard,0.92,F021 F030,1,F,56.0092,-5.23,f
+X153,bulkhead,F bulkhead,"model · starboard pair documented · outer slide, sill datum and gear fit inferred",0.762,F023 F080,1,F,54.1804,9.4869,Bath
 X154,bulkhead,F bulkhead,model · inboard slide · offset and gear fit inferred,0.9144,F023 F033,1,F,54.1804,2.8702,Bath
 X155,bulkhead,G bulkhead,model · published offset · raised opening inferred,1.2192,Hold011 Hold012,1,Hold,76.126,2.794,ER
-X156,bulkhead,G bulkhead,closed · no opening in printed inquiry,,F030 F039,1,F,73.3828,-5.78,
+X156,closed boundary,G bulkhead · solid division,closed · no opening in printed inquiry · former marker only,,F030 F039,1,F,73.3828,-5.78,f
 X157,bulkhead,H bulkhead,model · published offset · raised opening inferred,1.2192,Hold013 Hold014,1,Hold,93.4996,2.794,ER
 X158,bulkhead,H bulkhead,model · count and lateral type documented · station and offset inferred,0.9144,F042 F045,1,F,94.5,-6.6294,m
 X159,bulkhead,H bulkhead,model · count and lateral type documented · station and offset inferred,0.9144,F043 F046,1,F,94.5,6.6294,m
@@ -370,12 +370,12 @@ X183,proposed,Emergency engine access,inferred,,E063 D029,1,E,128,5,
 X183,proposed,Emergency engine access,inferred,,E063 D029,2,D,128,5,
 X184,proposed,Emergency engine access,inferred,,D029 C318,1,D,128,5,
 X184,proposed,Emergency engine access,inferred,,D029 C318,2,C,128,5,
-X185,proposed,Emergency engine access,inferred,,C318 B029,1,C,128,5,
-X185,proposed,Emergency engine access,inferred,,C318 B029,2,B,128,2.95,
-X186,proposed,Emergency engine access,inferred,,B029 A057,1,B,128,2.95,
-X186,proposed,Emergency engine access,inferred,,B029 A057,2,A,128,5,
-X187,proposed,Emergency engine access,inferred,,A057 Boat066,1,A,128,5,
-X187,proposed,Emergency engine access,inferred,,A057 Boat066,2,Boat,128,5,
+X185,review,Emergency engine access,projected route conflicts with B Deck light and air trunk · no opening traced,,C318 B069,1,C,128,5,
+X185,review,Emergency engine access,projected route conflicts with B Deck light and air trunk · no opening traced,,C318 B069,2,B,128,2.95,
+X186,review,Emergency engine access,projected route conflicts with B Deck light and air trunk · no opening traced,,B069 A057,1,B,128,2.95,
+X186,review,Emergency engine access,projected route conflicts with B Deck light and air trunk · no opening traced,,B069 A057,2,A,128,5,
+X187,review,Emergency engine access,unconfirmed · projected landing conflicts with cloakroom on 14b,,A057 Boat066,1,A,128,5,
+X187,review,Emergency engine access,unconfirmed · projected landing conflicts with cloakroom on 14b,,A057 Boat066,2,Boat,128,5,
 X188,proposed,Forward cargo access,inferred,,Orlop002 Lower002,1,Orlop,-13.75,0,
 X188,proposed,Forward cargo access,inferred,,Orlop002 Lower002,2,Lower,-13.75,0,
 X189,proposed,Forward cargo access,inferred,,Lower002 Hold002,1,Lower,-13.75,0,
@@ -1050,11 +1050,11 @@ X723,open edge,Bath surround,model · fit inferred,,F027 F028,1,F,50.224,12.705,
 X724,inspection,Basin steps · inspection only,model · fit inferred,0.53,F025 F075,1,F,41.08,11.6272,
 X725,inspection,Basin steps · inspection only,model · fit inferred,0.53,F025 F028,1,F,50.224,11.6272,
 X726,threshold,Swimming bath,model · separate pool entrance · station and swing inferred,0.88,F028 F023,1,F,52.3516,9.4869,
-X727,open edge,Bath arch,model · fit inferred,1.36,F033 F035,1,F,60.98,7.36,
-X728,threshold,Changing room,model · fit inferred,0.91,F034 F035,1,F,60.98,10.1,
-X729,open edge,Bath arch,model · fit inferred,1.28,F035 F037,1,F,67.2,9.3,
-X730,threshold,Hot room,model · fit inferred,0.89,F037 F038,1,F,70.52,9.3,
-X731,threshold,Shampoo room,model · fit inferred,0.88,F036 F034,1,F,58.8,10.98,
+X727,open edge,Bath opening,model · F layout · opening and closure inferred,1.66,F033 F035,1,F,56.9,3.7719,
+X728,threshold,Aft shampoo room,model · F layout · opening and closure inferred,0.88,F080 F083,1,F,62.58,10.0203,
+X729,open edge,Bath opening,model · F layout · opening and closure inferred,0.92,F080 F037,1,F,65.14,9.48,
+X730,threshold,Hot room,model · F layout · opening and closure inferred,0.89,F037 F038,1,F,70.52,9.3,
+X731,threshold,Forward shampoo room,model · F layout · opening and closure inferred,0.88,F080 F036,1,F,59.38,10.0203,
 X732,threshold,Squash court,model · fit inferred,0.84,G010 G012,1,G,20.724,-2.48,
 X733,open edge,Officers’ passage,model · 14b · fit inferred,0.86,Boat012 Boat007,1,Boat,27.69,-3.04,
 X734,open edge,Officers’ passage,model · 14b · fit inferred,0.86,Boat007 Boat013,1,Boat,27.69,3.04,
@@ -1254,7 +1254,7 @@ X927,open edge,First-class promenade 88.1 · starboard,model,,A011 A040,1,A,88.1
 X928,open edge,First-class promenade 105.9 · port,model,,A012 A010,1,A,105.9,-11.55,
 X929,open edge,First-class promenade 105.9 · starboard,model,,A013 A011,1,A,105.9,11.55,
 X930,open edge,First-class promenade 110 · port,model,,A014 A012,1,A,110,-11.55,
-X931,open edge,First-class promenade 110 · starboard,model,,A015 A013,1,A,110,11.55,
+X931,open edge,First-class promenade 111.5 · starboard,model,,A015 A013,1,A,111.5,11.55,
 X932,open edge,First-class promenade 120 · port,model,,A016 A014,1,A,120,-11.55,
 X933,open edge,First-class promenade 120 · starboard,model,,A017 A015,1,A,120,11.55,
 X934,open edge,First-class promenade 129 · port,model,,A018 A016,1,A,129,-11.55,
@@ -1320,8 +1320,8 @@ X993,shell,Coal · starboard,model · closed,0.56,F014,1,F,31.8,12.7271,
 X994,shell,Coal · starboard,model · closed,0.56,F014,1,F,36.3,12.9997,
 X995,shell,Coal · starboard,model · closed,0.56,F014,1,F,38.2,13.1006,
 X996,shell,Coal · starboard,model · closed,0.56,F023,1,F,52.8,13.6712,
-X997,shell,Coal · starboard,model · closed,0.56,F036,1,F,57.4,13.775,
-X998,shell,Coal · starboard,model · closed,0.56,F035,1,F,65.6,13.8503,
+X997,shell,Coal · starboard,model · closed,0.56,F082,1,F,57.4,13.775,
+X998,shell,Coal · starboard,model · closed,0.56,F037,1,F,65.6,13.8503,
 X999,shell,Coal · starboard,model · closed,0.56,F037,1,F,70.2,13.8745,
 X1000,shell,Coal · starboard,model · closed,0.56,F040,1,F,73.8,13.888,
 X1001,shell,Coal · starboard,model · closed,0.56,F043,1,F,81.1,13.8972,
@@ -1359,7 +1359,7 @@ X1032,door,Gentlemen’s lavatory,model · 14b · threshold and swing inferred,0
 X1033,door,Ladies’ lavatory,model · 14b · threshold and swing inferred,0.776,A032,1,A,47.6666,0.0,A
 X1034,open edge,Port promenade beside No. 2 casing,14b · continuous promenade · atlas boundary inferred,5.4,A036 A008,1,A,72.7,-5.05,
 X1035,door,Starboard gallery by uptake,inferred,,A038 A044,1,A,75.4,4.1,
-X1036,door,Darkroom and service,inferred,,A054 A053,1,A,115.0,3.15,
+X1036,open edge,Stewards’ return to lounge deck pantry,14b · open return · width fitted,2.2344,A054 A053,1,A,116.3344,3.15,
 X1037,open edge,Aft promenade 170.4,inferred,,A074 A073,1,A,170.4,0.0,
 X1038,open edge,Aft promenade 172.7,inferred,,A075 A074,1,A,172.7,0.0,
 X1039,open edge,Aft promenade 176.3,inferred,,A076 A075,1,A,176.3,0.0,
@@ -1367,7 +1367,7 @@ X1040,door,Gentlemen’s lavatory · port,model · 14b forward cabins · fit inf
 X1041,open edge,Cabin cross passage · port,model · 14b forward cabins · fit inferred,0.9144,B012 B014,1,B,52.7408,-8.06,B
 X1042,open edge,Cabin cross passage · starboard,model · 14b forward cabins · fit inferred,0.9144,B013 B015,1,B,52.7408,8.06,B
 X1043,open edge,Inner cross passage,model · B Deck exhibit 14b · fit inferred,1.1,B022 B026,1,B,83.1,-3.3,B
-X1044,review,Third uptake · closed boundary,unconfirmed · no passage through casing,,B027 B022,1,B,108.9,-3.3,
+X1044,review,Third uptake · closed boundary,14b and Love · continuous casing boundary · no opening traced,,B027 B022,1,B,108.9,-3.3,
 X1045,open edge,After cabin passage · port,model · B Deck exhibit 14b · fit inferred,1.2,B030 B032,1,B,129.84,-7.35,B
 X1046,open edge,After cabin passage · starboard,model · B Deck exhibit 14b · fit inferred,1.2,B031 B032,1,B,129.84,7.35,B
 X1047,open edge,Second-class promenade · port,model · B Deck exhibit 14b · fit inferred,1.1,B041 B043,1,B,162.6,-9.509,B
@@ -1379,7 +1379,7 @@ X1052,door,Galley store,model · 14b crew fit inferred,0.9,C361 C008,1,C,-3.65,-
 X1053,door,Starboard crew hospital,model · 14b crew fit inferred,0.9,C362 C364,1,C,-1.5,2.32,L
 X1054,door,Port crew washroom,model · comparative D plan · fit inferred,0.9,D002 D004,1,D,-11.72,-6.63,U
 X1055,door,Starboard crew washroom,model · comparative D plan · fit inferred,0.9,D003 D005,1,D,-11.72,6.63,U
-X1056,door,Baths and lavatories · uptake and fan reserve,inferred,,D011 D007,1,D,34.71,-5.51,
+X1056,review,Former bath point within D-46 · closed,old reservation · use the printed bedroom entrance,,D119 D007,1,D,34.71,-5.51,
 X1057,open edge,Port forward pantry opening,model · comparative pantry fit inferred,1.36,D023 D022,1,D,109.0,-8.4,d
 X1058,open edge,Starboard forward pantry opening,model · comparative pantry fit inferred,1.36,D064 D024,1,D,109.0,8.4,d
 X1059,door,Pantry scullery,model · comparative service fit inferred,0.94,D029 D028,1,D,126.11,-8.4,d
@@ -1992,3 +1992,22 @@ X1641,review,D-17 · entry on printed plan,Love 006 · transverse fit estimated 
 X1642,review,D-19 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D115 D116,1,D,28.515,7.7646,
 X1643,review,D-21 · entry on printed plan,Love 006 · transverse fit estimated · unbuilt,,D115 D116,1,D,28.515,11.0617,
 X1644,review,Unresolved return beside D-43,reserve boundary only · access unknown,,D104 D084,1,D,26.88,4.52,
+X1645,door,D-50,model · Love 006 · width and hinge inferred,0.7,D117 D007,1,D,42.087,-5.51,
+X1646,door,D-48,model · Love 006 · width and hinge inferred,0.7,D118 D007,1,D,38.875,-5.51,
+X1647,door,D-46,model · Love 006 · width and hinge inferred,0.7,D119 D007,1,D,35.671,-5.51,
+X1648,door,D-44,model · Love 006 · width and hinge inferred,0.7,D120 D007,1,D,32.408,-5.51,
+X1649,door,D-42,model · Love 006 · width and hinge inferred,0.7,D121 D007,1,D,29.285,-5.51,
+X1650,door,D-49,model · Love 006 · width and hinge inferred,0.7,D122 D008,1,D,40.697,5.42,
+X1651,door,D-47,model · Love 006 · width and hinge inferred,0.7,D123 D008,1,D,37.464,5.42,
+X1652,door,D-45,model · Love 006 · width and hinge inferred,0.7,D124 D008,1,D,34.322,5.42,
+X1653,door,D-43,model · Love 006 · width and hinge inferred,0.7,D125 D008,1,D,31.197,5.42,
+X1654,review,Uptake and after bath divisions,Love 006 · unresolved,,D011 D007,1,D,46.47,-5.51,
+X1655,open edge,Bath opening,model · F layout · opening and closure inferred,1.04,F035 F080,1,F,55.98,8.9535,
+X1656,open edge,Bath opening,model · F layout · opening and closure inferred,0.86,F080 F081,1,F,55.31,10.0203,
+X1657,open edge,Dressing recess,model · F layout · entry inferred,1.15,F034 F035,1,F,63.34,7.15,
+X1658,door,Lounge deck pantry,14b · clear width and hand fitted,0.98,A054 A015,1,A,115.45,6.25,
+X1659,door,Aft cloakroom,14b · clear width and hand fitted,0.98,A057 A017,1,A,127.35,6.25,
+X1660,review,Tank room entrance unresolved,review position only · no door traced on 14b,,A077,1,A,122.875,6.25,
+X1661,open edge,Return locker · port,14b · Love opening · clear width fitted · closure unknown,0.84,B064 B028,1,B,117.4716,-2.2,
+X1662,open edge,Return locker · middle,14b · Love opening · clear width fitted · closure unknown,0.84,B065 B028,1,B,117.4716,0.12,
+X1663,open edge,Return locker · starboard,14b · Love opening · clear width fitted · closure unknown,0.84,B066 B028,1,B,117.4716,2.27,

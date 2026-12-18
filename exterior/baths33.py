@@ -20,9 +20,12 @@ def build(q,nav,area,solid,box):
         for x,width,label in openings:
             fill(left,x-width/2)
             left=x+width/2
-            assert not along
-            box('shell','chalk',x,t,z+2.075,width,.09,.395)
-            cuts.append(['Bath',x,t,width,label])
+            if along:
+                box('shell','chalk',t,x,z+2.075,.09,width,.395)
+                cuts.append(['Bath',t,x,width,label,'along'])
+            else:
+                box('shell','chalk',x,t,z+2.075,width,.09,.395)
+                cuts.append(['Bath',x,t,width,label])
         fill(left,right)
     def floor(u,v,x,y):
         area('Bath',u,v,x,y)
@@ -55,21 +58,29 @@ def build(q,nav,area,solid,box):
     wall(edge,v,73.3828,along=True)
     wall(5.48,u,front,along=True)
     wall(edgeIn,front,v,along=True)
-    # F inner slide behind the stair. Keep the outer steelwork solid until
-    # the inboard cooling room and outboard passage can be refitted together.
+    # Both lateral closures park in the transverse passage, clear of the aft partitions.
     from slides287 import opening
-    opening(v,1,foot,edge,z,nav,solid,box,'Bath',inner,2.47,face=-1)
+    seam=(inner+poolDoor)/2
+    opening(v,1,foot,seam,z,nav,solid,box,'Bath',inner,2.47,face=-1)
+    opening(v,1,seam,edge,z,nav,solid,box,'Bath',poolDoor,2.47,face=-1,outer=True)
     wall(foot,v,s-w/2,along=True)
     wall(foot,s+w/2,60.98,along=True)
-    wall(60.98,foot,edge,[(7.36,1.36,''),(10.1,.91,'Changing room')])
-    wall(6,60.98,73.3828,along=True)
-    wall(67.2,6,edge,[(9.3,1.28,'')])
+    # Study 322. Refit the starboard bath wing around the retained casing.
+    t=q.turkish
+    left,right=t['lane']
+    electric,trunk,split,hot=t['breaks']
+    wall(t['casing'],foot,6)
+    wall(6,t['casing'],73.3828,along=True)
+    wall(t['lining'],v,t['casing'],[(s,1.66,'')],True)
+    wall(left,v,hot,[(t['arch'],1.04,'')],True)
+    # The two marble rooms have independent thresholds. A separate opening
+    # leads into the electric room. The hoist is reserved, without an exit.
+    wall(right,v,hot,[(t['electric'],.86,''),(t['wash'][0],.88,'Forward shampoo room'),(t['wash'][1],.88,'Aft shampoo room')],True)
+    for y in [electric,trunk,split]:wall(y,right,edge)
+    nav['obstacles'].append(['Bath',electric,trunk,right,edge])
+    wall(hot,6,edge,[(9.48,.92,'')])
     wall(70.52,6,edge,[(9.3,.89,'Hot room')])
     wall(73.3828,6,edge)
-    # A central lobby with the shampoo room on the forward side of cooling.
-    wall(8.45,v,60.98,along=True)
-    wall(58.8,8.45,edge,[(10.98,.88,'Shampoo room')])
-    # The changing vestibule and shampoo room share a door into cooling.
     # Split off the steam compartment, entered from the hot room.
     wall(11.16,70.52,71.41,along=True)
     wall(11.16,72.37,73.3828,along=True)
@@ -84,7 +95,7 @@ def build(q,nav,area,solid,box):
         t=cubicleEnd+j*(front-cubicleEnd)/2
         solid('Bath',t-.038,t+.038,5.52,6.85,2.21)
     # Low service bench clear of stair and both passage lines.
-    for x,t,X,S in [(3.6,60.52,2.7,.56),(12.38,51.76,.58,.90)]:
+    for x,t,X,S in [(2.65,60.52,1.59,.56),(12.38,51.76,.58,.90)]:
         nav['obstacles'].append(['Bath',t-S/2,t+S/2,x-X/2,x+X/2])
     # Study 298. Two runs turn at a single level landing below E. The
     # starboard end and F bulkhead are unchanged from the transverse study.
@@ -123,11 +134,14 @@ def build(q,nav,area,solid,box):
 def fit(q,nav,batches,deck):
     def part(name,x,s,axis=(1,0)):
         return Parts(batches,'Baths.'+name,'bridge' if s<65 else 'amidships',(x,s,deck(x,s,'Bath')),axis)
-    for level,x,s,w,label in nav['leisureDoors']:
-        if not label:continue
-        d=Parts(batches,'LeisureLeaf','bridge' if s<65 else 'amidships',(x,s,deck(x,s,level)))
+    # Keep assembly order 432–435 even though the two shampoo walls now
+    # run fore and aft. The separate route list follows the walls.
+    order=['Swimming bath','Aft shampoo room','Hot room','Forward shampoo room','Squash court']
+    doors=[row for row in nav['leisureDoors'] if row[4]]
+    for level,x,s,w,label,*along in sorted(doors,key=lambda row:order.index(row[4])):
+        d=Parts(batches,'LeisureLeaf','bridge' if s<65 else 'amidships',(x,s,deck(x,s,level)),(0,1) if along else (1,0))
         door(d,w-.032,1.975 if level=='Racquet' else 2.04)
-        leaves[-1].update(label=label,kind='leisure',level=level,turn=1 if s<60 else -1)
+        leaves[-1].update(label=label,kind='leisure',level=level,turn=1 if along or s<60 else -1)
     def piece(name,x,s,L,D,axis=False):
         w,h=(D,L) if axis else (L,D)
         nav['obstacles'].append(['Bath',s-h/2,s+h/2,x-w/2,x+w/2])
@@ -175,22 +189,21 @@ def fit(q,nav,batches,deck):
         d.rod('buff',(-.081,.11,.98),(.081,.11,.98),.013,True)
     for s in [end+.5*stall,end+1.5*stall]:
         nav['leisureFit'].append(['Bath','Shower',5.62,s,.53,.25])
-    bench(part('Waiting',3.6,60.52),2.7,.56)
+    bench(part('Waiting',2.65,60.52),1.59,.56)
     bench(part('Pool bench',12.38,51.76,(0,1)),.90,.58)
-    for i in range(3):
-        d=piece('Column',8.85+i*1.7,63.07,.38,.38)
+    for s in [57.54,59.21,60.88]:
+        d=piece('Column',8.54,s,.38,.38)
         turn(d,'deck',0,0,[(0,.186),(.12,.186),(.19,.136),(.22,.157),(.27,.129),
              (.34,.087),(1.86,.078),(1.9,.116),(1.94,.093),(2.04,.16),(2.11,.18),(2.44,.18)])
-    for s in [62.92,65.67]:
-        for x in [6.74,12.84]:
-            d=piece('Couch',x,s,2.12,.83,True)
-            bench(d,2.12,.83)
-            seat(d,'chalk',0,0,.463,2.08,.79,.146,.12,.044)
-            seat(d,'chalk',-.73,0,.61,.48,.66,.162,.17,.058)
-    # Independent screen bays. Studies 246 and 264 keep the lattice
-    # in front of the lights, including the angled mouth at 61.05.
+    # Long axes across the ship keep the through lane open beside the screen.
+    for x,s in [(5.10,54.98),(5.10,55.92),(5.10,58.31),(5.10,59.33)]:
+        d=piece('Couch',x,s,2.12,.83)
+        bench(d,2.12,.83)
+        seat(d,'chalk',0,0,.463,2.08,.79,.146,.12,.044)
+        seat(d,'chalk',-.73,0,.61,.48,.66,.162,.17,.058)
+    # Move the comparative screen off the shell and onto the cooling side.
     for i in range(4):
-        d=part('Cairo screen',13.392,61.84+1.48*i,(0,-1))
+        d=part('Cairo screen',8.836,57.62+1.48*i,(0,-1))
         for sign in [-1,1]:
             d.box('deck',sign*.702,0,.68,.064,.091,1.63,True)
         for z in [.68,2.24]:
@@ -201,7 +214,7 @@ def fit(q,nav,batches,deck):
                 u,z=(j-2.5)*.224,.84+.254*k
                 d.pipe('deck',[(u+du,.015,z+dz) for du,dz in [(0,.127),(.112,0),(0,-.127),(-.112,0),(0,.127)]],.012,True,6)
     # Dressing table, framed mirror and a small valuables locker.
-    d=piece('Dressing table',11.6,66.8,1.38,.55)
+    d=piece('Dressing table',7.55,64.76,1.38,.55)
     seat(d,'deck',0,0,.78,1.38,.55,.065,.054,.015)
     for j in [-1,1]:
         for k in [-1,1]:
@@ -214,21 +227,21 @@ def fit(q,nav,batches,deck):
     d.box('iron',0,-.208,.98,1.1,.028,1.04,True)
     from mirrors220 import plate
     plate(d,-.194,.98,1.1,1.04,'Bath dressing table')
-    d=piece('Locker',10.42,66.87,.65,.48)
+    d=piece('Locker',6.45,60.63,.65,.48)
     d.box('deck',0,0,.05,.65,.48,1.24,True)
     for i in range(3):
         d.box('deck',0,.249,.103+.38*i,.58,.026,.349,True)
         d.rod('buff',(.205,.254,.27+.38*i),(.205,.306,.27+.38*i),.021,True)
-    for s in [64.05,65.95]:
-        d=part('Pierced shade',9.99,s)
+    for s in [58.03,61.52]:
+        d=part('Pierced shade',7.28,s)
         turn(d,'buff',0,0,[(1.92,.036),(2,.111),(2.19,.145),(2.31,.067),(2.324,.12),(2.35,.102),(2.37,.02),(2.45,.02)])
         for j in range(12):
             a=j*pi/6
             d.rod('iron',(.114*cos(a),.114*sin(a),2),(.149*cos(a),.149*sin(a),2.202),.007,True)
-    d=piece('Fountain',7.94,66.83,.96,.54)
+    d=piece('Fountain',7.48,54.58,.96,.54)
     turn(d,'chalk',0,0,[(0,.231),(.11,.228),(.193,.137),(.62,.111),(.77,.237),(.832,.259),(.86,.243),(.81,.206),(.75,.035)])
     d.pipe('buff',[(0,-.201,.75),(0,-.201,1.16),(0,-.16,1.21),(0,.015,1.21),(0,.015,1.15)],.014,True)
-    for s in [67.2,70.52]:
+    for s in [70.52]:
         d=part('Arch',9.3,s)
         for u in [-1,1]:
             d.box('deck',u*.69,.065,.02,.114,.179,1.93,True)
@@ -242,10 +255,58 @@ def fit(q,nav,batches,deck):
                 d.rod('deck',(u,0,.41),(u,0,1.14),.027,True,10)
             for z in [.64,.82,1]:
                 seat(d,'deck',0,0,z,2.14,.061,.125,.024,.012)
-    for x in [9.22,12.6]:
-        bench(piece('Shampoo slab',x,57.44,2.06,.81,True),2.06,.81)
-        seat(part('Marble',x,57.44),'chalk',0,0,.46,.88,2.11,.15,.096,.036)
-        bench(piece('Changing',x,59.87,1.49,.53,True),1.49,.53)
+    # Dressing recess against the after inboard return.
+    for s in [63.03,64.27]:
+        bench(piece('Changing',6.38,s,1.08,.49,True),1.08,.49)
+    for s in [60.32,63.54]:
+        x=11.50
+        bench(piece('Shampoo slab',x,s,2.06,.81,True),2.06,.81)
+        seat(part('Marble',x,s),'chalk',0,0,.46,.88,2.11,.15,.096,.036)
+    electric_bath(piece('Electric bath',12.08,55.54,1.97,1.00,True))
+
+def electric_bath(d):
+    # The Shipbuilder, figures 132–133. Closed for inspection. Keep the
+    # whole couch in the base layer and its mouldings and cases nearby.
+    for u in [-.699,.839]:
+        for v in [-.35,.35]:
+            d.girder('deck',(u,v,.36),(u+.04*(1 if u>0 else -1),v,.01),.047,.053)
+        d.box('deck',u,0,.125,.031,.69,.044,True)
+    for sign in [-1,1]:
+        d.box('deck',.07,.35*sign,.125,1.54,.027,.044,True)
+        for x in [-.324,.464]:
+            d.box('iron',x,sign*.389,.395,.713,.012,.214,True)
+            d.box('deck',x,sign*.398,.41,.68,.012,.184,True)
+    d.box('deck',.07,0,.34,1.62,.77,.311)
+    d.box('deck',.07,0,.651,1.67,.819,.041)
+    d.girder('deck',(-.76,0,.68),(-.973,0,.77),.72,.037)
+    for y in [-.30,.30]:
+        d.rod('iron',(-.71,y,.40),(-.946,y,.76),.012,True)
+    seat(d,'chalk',-.817,0,.775,.295,.42,.075,.053,.01)
+    # Low arched cover with an inclined head end and paired framed ports.
+    d.sweep('iron',[[((-.735+.185*sin(a)) if u<0 else u,
+                    .383*cos(a),1.079+.195*sin(a))
+                    for a in (pi*i/12 for i in range(13))] for u in [-1,.887]])
+    d.box('iron',.875,0,.697,.024,.763,.382)
+    for v in [-.377,.377]:
+        for a,b in [(-.735,-.102),(.148,.887)]:
+            d.box('iron',(a+b)/2,v,.697,b-a,.016,.382)
+        for z in [.697,1.016]:
+            d.box('iron',.023,v,z,.25,.016,.063)
+        for z in [.746,1.016]:
+            d.box('buff',.023,v,z,.292,.037,.014,True)
+        for u in [-.112,.158]:
+            d.box('buff',u,v,.76,.018,.037,.256,True)
+        sign=1 if v>0 else -1
+        d.rod('iron',(.475,.442*sign,.707),(.475,.442*sign,1.217),.056,True,12)
+        for h in [.74,1.084,1.205]:
+            d.rod('buff',(.475,.442*sign,h),(.475,.442*sign,h+.012),.059,True,12)
+        d.pipe('iron',[(.475,.445*sign,.83),(.54,.466*sign,.66),(.486,.42*sign,.46)],.009,True)
+        d.girder('deck',(-.735,v,.702),(-.548,v,1.246),.023,.029,True)
+        d.rod('iron',(-.705,v,.732),(-.705,sign*.18,.732),.038)
+    # The head end stays open. No heat, light or powered effect.
+    for y in [-.277,.277]:
+        d.box('iron',-.718,y,.697,.029,.198,.324)
+    d.box('iron',-.711,0,1.021,.034,.746,.059)
 
 def bench(t,length,depth):
     for j in [-1,1]:

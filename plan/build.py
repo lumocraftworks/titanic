@@ -176,7 +176,14 @@ for key,x in [('F026',7.48),('F027',12.705)]:
         gate(byid[key],s,x,face,'model · fit inferred','open edge',name='Bath surround')
 for face,s in zip('fa',q['basin'][:2]):
     gate(byid['F025'],s,q['basin'][3]-.61,face,'model · fit inferred','inspection',.53,'Basin steps · inspection only')
-for level,x,s,w,name in nav['leisureDoors']:
+# Keep the original X726–732 ordinal slots during the automatic proposal pass.
+# Replace the bath rows with the measured door set after earlier IDs settle.
+pool322,*rest322=nav['leisureDoors']
+assert pool322[-1]=='Swimming bath' and rest322[-1][0]=='Racquet'
+for level,x,s,w,name in [pool322,('Bath',7.36,60.98,1.36,''),
+                         ('Bath',10.1,60.98,.91,'Changing room'),
+                         ('Bath',9.3,67.2,1.28,''),('Bath',9.3,70.52,.89,'Hot room'),
+                         ('Bath',10.98,58.8,.88,'Shampoo room'),rest322[-1]]:
     d={'Bath':'F','Racquet':'G'}[level]
     room,=locate(d,s-.05,x)
     gate(room,s,x,'a','model · fit inferred','threshold' if name else 'open edge',w,name or 'Bath arch')
@@ -1208,7 +1215,136 @@ links.append(dict(kind='review',name='Unresolved return beside D-43',
                   points=[['D',b299,j299-.9]],grade='reserve boundary only · access unknown',
                   width=None,spaces=['D104','D084'],face='f'))
 
+# Study 326. D011 retains the central uptake, with the two unbuilt bath returns.
+import rooms326
+portEnd=max(b for _,k,_,_,a,b,s in rooms326.ROOMS if k<0)
+stbdEnd=max(b for _,k,_,_,a,b,s in rooms326.ROOMS if k>0)
+fit282(11,(san.AFT,48,-3.04,3.02),(portEnd,48,i299,-3.04),(stbdEnd,48,3.02,j299),
+       name='Uptake, fan and aft bath reservations',deck='D')
+byid['D011']['grade']='Love 006 · internal divisions unresolved'
+fit282(104,(b299,min(a for _,k,_,_,a,b,s in rooms326.ROOMS if k>0),3.02,j299),
+       name='Starboard return forward of D-43 · reserve',deck='D')
+byid['D104']['grade']='Love 006 · limits uncertain'
+for name,k,wall,back,a,b,s in rooms326.ROOMS:
+    add('D',a,b,*sorted((wall,back)),'C',name)
+    o=spaces[-1]
+    o.pop('doors')
+    byid[o['id']]=o
+    o['grade']='Love 006 · fitted bedroom · geometry inferred'
+    alley='D007' if k<0 else 'D008'
+    assert {item['id'] for item in locate('D',s,wall)}=={o['id'],alley}
+    links.append(dict(kind='door',name=name,points=[['D',s,wall]],grade='model · Love 006 · width and hinge inferred',
+                      width=rooms326.WIDTH,spaces=[o['id'],alley],face='p' if k<0 else 's'))
+    if name=='D-46':
+        links[1055].update(name='Former bath point within D-46 · closed',spaces=[o['id'],alley],
+                           kind='review',grade='old reservation · use the printed bedroom entrance')
+links.append(dict(kind='review',name='Uptake and after bath divisions',points=[['D',46.47,i299]],
+                  grade='Love 006 · unresolved',width=None,spaces=['D011','D007'],face='p'))
+# Study 322. Keep the F031 casing. The cooling-room narrowing at the
+# casing is provisional. The service trunk is a reservation only.
+wing322=q['turkish']
+line322=q['passage']['bathUpperF']
+left322,right322=wing322['lane']
+wall322=wing322['lining']
+elec322,service322,part322,rear322=wing322['breaks']
+casing322,dress322=wing322['casing'],wing322['dress']
+fit282(33,(line322,casing322,1.55,wall322),deck='F')
+fit282(34,(dress322,rear322,6,7.15),name='Turkish bath dressing recess',deck='F')
+fit282(35,(line322,casing322,wall322,left322),(casing322,dress322,6,left322),(dress322,rear322,7.15,left322),deck='F')
+fit282(36,(service322,part322,right322,14),name='Forward shampoo room',deck='F')
+fit282(37,(rear322,70.52,6,14),deck='F')
+for n322 in range(33,38):
+    space322=byid[f'F{n322:03}']
+    space322['grade']='F plan · fitted · partitions inferred'
+    for sample322 in space322['strip']:
+        sample322[2]=min(sample322[2],round(boundary('F',sample322[0]),4))
+for n322,a322,b322,l322,r322,k322,name322 in [
+        (80,line322,rear322,left322,right322,'R','Bath side passage'),
+        (81,line322,elec322,right322,14,'P','Electric bath'),
+        (82,elec322,service322,right322,14,'V','Service trunk by the electric bath'),
+        (83,part322,rear322,right322,14,'P','Aft shampoo room')]:
+    add('F',a322,b322,l322,r322,k322,name322)
+    o322=spaces[-1]
+    assert o322['id']==f'F{n322:03}'
+    o322.pop('doors')
+    o322['grade']='F plan · fitted · equipment and access inferred'
+    byid[o322['id']]=o322
+assert len(rest322)==8
+for row322,(i322,l322,r322) in zip(rest322[:-1],[
+        (727,33,35),(None,35,80),(None,80,81),(731,80,36),
+        (728,80,83),(729,80,37),(730,37,38)]):
+    _,x322,s322,w322,label322,*along322=row322
+    ids322=[f'F{k:03}' for k in (l322,r322)]
+    assert {o['id'] for o in locate('F',s322,x322)}==set(ids322),ids322
+    link322=dict(kind='threshold' if label322 else 'open edge',name=label322 or 'Bath opening',
+                grade='model · F layout · opening and closure inferred',width=w322,
+                points=[['F',s322,x322]],spaces=ids322,face='s' if along322 else 'a')
+    if i322:links[i322-1]=link322
+    else:links.append(link322)
+links.append(dict(kind='open edge',name='Dressing recess',width=1.15,
+                  grade='model · F layout · entry inferred',points=[['F',63.34,7.15]],
+                  spaces=['F034','F035'],face='s'))
+links[996]['spaces']=['F082']
+links[997]['spaces']=['F037']
+# Study 327. Transfer the former port crossing after F080 is registered.
+outer327,=[d for d in nav['leaves'] if d.get('gate327')=='X153']
+assert links[152]['name']=='F bulkhead' and abs(outer327['x']-q['passage']['bathPassage'][1])<.001
+links[152].update(points=[['F',line322,q['passage']['bathPassage'][1],'Bath']],
+                  width=round(outer327['w'],4),spaces=['F023','F080'],
+                  grade='model · starboard pair documented · outer slide, sill datum and gear fit inferred')
+# Study 325. Preserve the established IDs while splitting the old tank
+# and gallery reservation. Keep suggested engine escape markers unwalkable.
+import pantry325 as pantry
+def reserve325(i,a,b,l,r,name):
+    o=byid['A%03d'%i]
+    add('A',a,b,l,r,o['kind'],name)
+    fitted=spaces.pop()
+    o.update(box=fitted['box'],strip=fitted['strip'],name=name,grade='14b · boundaries fitted')
+out325=pantry.OUTER
+start325=pantry.BAR_END
+end325=pantry.TANK_END
+reserve325(13,105.9,start325,5.35,13.32,byid['A013']['name'])
+reserve325(15,start325,120,out325,13.32,'First-class promenade 111.5 · starboard')
+reserve325(17,120,129,out325,13.32,byid['A017']['name'])
+reserve325(51,105.9,start325,3.15,5.35,'Lounge bar lobby')
+reserve325(54,start325,120,3.15,out325,'Lounge deck pantry')
+reserve325(57,end325,129,3.15,out325,'Aft cloakroom')
+assert set(links[930]['spaces'])=={'A013','A015'}
+links[930].update(points=[['A',start325,11.55]],name=byid['A015']['name'])
+for i in (185,186):
+    assert 'A057' in links[i]['spaces']
+    links[i].update(kind='review',grade='unconfirmed · projected landing conflicts with cloakroom on 14b')
+assert set(links[1035]['spaces'])=={'A054','A053'}
+links[1035].update(kind='open edge',name='Stewards’ return to lounge deck pantry',
+    points=[['A',q['stewards'][3]+.5,3.15]],width=q['stewards'][6]+.14+q['serviceReturn'][0],
+    grade='14b · open return · width fitted')
+add('A',120,end325,3.15,out325,'S','Tank room')
+tank325=spaces[-1]
+assert tank325['id']=='A077'
+byid['A077']=tank325
+tank325.update(grade='14b · boundaries fitted · no entrance traced')
+for (deck,s,x,w,name,axis),rooms in zip(nav['pantry325'],[['A054','A015'],['A057','A017']]):
+    assert name==byid[rooms[0]]['name']
+    links.append(dict(kind='door',name=name,points=[[deck,s,x]],grade='14b · clear width and hand fitted',
+                      width=w,spaces=rooms,face='s'))
+links.append(dict(kind='review',name='Tank room entrance unresolved',points=[['A',(120+end325)/2,out325]],
+                  grade='review position only · no door traced on 14b',width=None,spaces=['A077'],face='s'))
+
+# Study 329. End both alley reservations at D's exact model station.
+# Centimetre rounding put the door 3.6 mm outside F011.
+for key329,index329 in [('F007',-1),('F011',0)]:
+    room329=byid[key329]
+    assert room329['strip'][index329][0]==22.18
+    room329['box'][1 if index329 else 0]=LIMITS['D']
+    room329['strip'][index329][0]=LIMITS['D']
+    room329['strip'][index329][3]=round(floor('F',LIMITS['D']),4)
+gate329=links[148]
+assert gate329['name']=='D bulkhead'
+gate329['spaces']=[o['id'] for o in locate(*gate329['points'][0][:3])]
+assert gate329['spaces']==['F007','F011']
 for i,v in enumerate(links,1):v['id']='X%03d'%i
+import casing328
+casing328.register(q,nav,spaces,byid,links,add)
 # Study 300. Reuse the two projected service IDs without renumbering the ship.
 for i,name in [(192,'Linen service'),(320,'Galley staff')]:
     item=links[i-1]

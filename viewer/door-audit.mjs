@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
- const gate=d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ const gate=d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -22,7 +22,9 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.study===326)return 326
  if(d.study===316)return 316
+ if(d.study===325)return 325
  if(d.study===289)return 289
  if(d.family==='MessLeaf')return 282
  if(d.label.startsWith('Forward strip'))return 284
@@ -65,6 +67,10 @@ for(const {d,level,closed,gate} of rows){
     clear(d.x+t*d.us,-d.s+t*d.ux,d.s===0&&t*d.ux<0?'W':'L'))
    status=pass?'Partial':'Incorrect'
    basis=pass?'Crew threshold clear, swing and fit inferred':'Check crew passage and well transition'
+ }else if(d.gate325){
+   const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
+   status=pass?'Partial':'Incorrect'
+   basis='Exhibit 14b starboard service opening, leaf and hand fitted'
  }else if(d.gate55){
    const [,s,x]=gate.points[0]
    const pass=closed&&gate.spaces.length>=1&&[-.31,0,.31].every(t=>clear(x+t*d.us,-s+t*d.ux,d.across&&x*t*d.us>0?d.across:level==='L'&&t*d.ux<0?'W':level))
@@ -97,9 +103,15 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(d.study===326){
+     status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
+     basis='Love 006 · printed bedroom, hinge and cabinet details estimated'
    }else if(d.study===316){
      status=gate?.kind==='door'&&gate.spaces.includes('D084')?'Partial':'Incorrect'
      basis='Love 006 bath passage, width and swing estimated'
+   }else if(d.study===327){
+     status=gate?.id==='X153'&&gate.spaces.length===2?'Partial':'Incorrect'
+     basis='F outer starboard slide documented, sill, position and gear fit inferred'
    }else if(d.study===305){
      status=gate?.id==='X154'&&gate.spaces.length===2?'Partial':'Incorrect'
      basis='F inboard lateral door documented, position and gear fit inferred'
@@ -123,7 +135,8 @@ for(const {d,level,closed,gate} of rows){
      basis='Hinged bunker access, inspection recess and location inferred'
    }else if(d.family==='LowerLeaf'){
      status='Partial'
-     basis='Walked in both directions, partition and fittings inferred'
+     basis=gate?.id==='X149'?'F Deck D bulkhead location estimated, hinged stand-in for lateral door':
+       'Walked in both directions, partition and fittings inferred'
    }else if(!gate){
      status='Partial'
      basis='Centre line clear, atlas match needs review'
@@ -162,7 +175,11 @@ for(const {d,level,closed,gate} of rows){
    }
  }
  counts[status]=(counts[status]||0)+1
- table.push([table.length,d.family,d.label,...[d.x,d.s,d.z].map(n=>n.toFixed(3)),gate?.id||'',gate?.spaces.join(' ')||'',status,basis])
+ // Study 329 retires the former port E hinge. Leave assembly 1034
+ // unused so all later citations still refer to the same fittings.
+ const number=table.length+(table.length>=1034?1:0)
+ if(number===1035)assert.equal(gate?.id,'X153')
+ table.push([number,d.family,d.label,...[d.x,d.s,d.z].map(n=>n.toFixed(3)),gate?.id||'',gate?.spaces.join(' ')||'',status,basis])
 }
 const csv=table.map(row=>row.map(x=>/[",\n]/.test(x)?'"'+x.replaceAll('"','""')+'"':x).join(',')).join('\n')+'\n'
 const path='docs/spaces/doors32.csv'

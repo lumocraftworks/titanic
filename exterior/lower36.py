@@ -605,8 +605,7 @@ def stores(ctx):
         else:
             from port170 import fit as fit_port
             fit_port(w)
-    # One port opening per D and E division, and the port one of the two
-    # F openings. Locations and leaf styles remain provisional.
+    # Port crossing at D. The pair at F are starboard.
     for hand in [-1,1]:
         w=Wing(ctx,'f',hand,2.19)
         a,b=22.1764,38.6356
@@ -621,15 +620,24 @@ def stores(ctx):
         if hand>0:
             w.end(a,3.73,5.75);w.end(b,3.73,5.75)
             continue
-        for s,x,l,r in [(a,4.43,3.65,5.75),(b,5.03,3.73,6),(56.0092,5.23,4.31,7)]:
-            w.end(s,l,x-.46);w.end(s,x+.46,r)
-            # The disputed X151 must swing away from the linen stair.
-            w.opening(s,x,False,-1 if s==38.6356 else 1,'F Deck · Service division',.92)
+        w.end(a,3.65,4.43-.46)
+        w.end(a,4.43+.46,5.75)
+        w.opening(a,4.43,False,1,'F Deck · Service division',.92)
+        # Study 329. The printed F-to-E column is blank here. Keep
+        # independent walks from the forward cabins and the linen stair.
+        w.end(b,3.73,6)
+        # Study 327. Close the old port marker and replace its assembly
+        # here, preserving the published order. Both stair routes remain.
+        w.end(56.0092,4.31,7)
+        from slides287 import outer_bath
+        outer_bath(w.q,w.batches,w.deck)
         for a,b,l,r in [(22.08,22.1764,3.65,5.05),(38.6356,38.82,4.31,6),
                         (55.88,56.0092,4.31,6),(56.0092,56.18,4.31,7)]:
             w.slab(a,b,l,r);w.side(l,a,b);w.side(r,a,b)
-        w.path([(4.43,14.32),(4.43,23.1),(4.43,37.26),(5.03,37.26),(5.03,38.91),(4.61,38.91),(4.61,42.45),
-                (5.155,42.45),(5.155,55.2),(5.23,55.2),(5.23,56.94),(5.655,56.94),(5.655,69.7),(6.54,69.7),(6.54,72.65)])
+        w.path([(4.43,14.32),(4.43,23.1),(4.43,38.19)])
+        w.path([(4.61,39.05),(4.61,42.45),
+                (5.155,42.45),(5.155,55.2)])
+        w.path([(5.655,56.94),(5.655,69.7),(6.54,69.7),(6.54,72.65)])
 
 def stern_e(ctx):
     for hand in (-1,1):

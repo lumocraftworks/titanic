@@ -15,14 +15,14 @@ const printed=[0,0,1,1,0,2,0,2,2,0,0,1,1,0,0]
 const doors=links.filter(l=>l.kind==='bulkhead'&&l.points[0][0]==='F')
 const current=Array.from(letters,c=>doors.filter(l=>l.name===c+' bulkhead').length)
 assert.equal(printed.reduce((x,y)=>x+y),10)
-assert.deepEqual(Array.from(letters).filter((c,i)=>current[i]!==printed[i]),['E','G'])
-assert.deepEqual(doors.map(l=>l.id),[147,149,151,153,154,156,158,159,161,162,170,175].map(i=>'X'+i))
+assert.deepEqual(current,printed)
+assert.deepEqual(doors.map(l=>l.id),[147,149,153,154,158,159,161,162,170,175].map(i=>'X'+i))
 for(const [i,c] of [[151,'E'],[153,'F'],[154,'F'],[156,'G']]){
  const [deck,s]=find(i).points[0]
  assert.equal(deck,'F')
- assert.equal(s,i===154?54.1804:b[c])
+ assert.equal(s,c==='F'?54.1804:b[c])
 }
-assert(find(153).points[0][2]<0&&find(154).points[0][2]>0)
+assert(find(153).points[0][2]>find(154).points[0][2]&&find(154).points[0][2]>0)
 assert.deepEqual(find(726).points[0].slice(0,3),['F',52.3516,9.4869])
 for(const i of [192,320])assert.equal(find(i).kind,'flight')
 // Plate 4 in Halpern, PDF p9, 5x clip [170,505,439,689] points.
@@ -40,28 +40,28 @@ console.log('Exhibit 14b projection',[882,790].map(profile),'existing X101',find
 const x1=(9+5/12)*.3048,x2=(31+1.5/12)*.3048
 assert(Math.abs(lateral(507)-x1)<.12&&Math.abs(lateral(696)-x2)<.16)
 assert(Math.abs(lin(1061)-41.19)<.02&&Math.abs(crewPlate(171)-70.73)<.02)
+useDoorCollision()
 const sections=x=>[-.53,0,.53].map(d=>clear(x,-(find(154).points[0][1]+d),'Bath'))
-assert(nav.leisureFit.some(([k,n,x,s,w,h])=>k==='Bath'&&n==='Shampoo slab'&&Math.abs(x-x2)<w/2&&Math.abs(s-b.F-.53)<h/2))
+assert(!nav.leisureFit.some(([k,n,x,s,w,h])=>k==='Bath'&&n==='Shampoo slab'&&Math.abs(x-x2)<w/2))
 assert.deepEqual(sections(x1),[true,true,true])
-assert.deepEqual(sections(x2),[true,false,true])
-assert.deepEqual(sections(5.98),[true,false,true])
-console.log('F Deck printed',printed.join(''),'atlas',current.join(''),'F inner fitted and outer held',x1,x2)
+assert.deepEqual(sections(x2),[true,true,true])
+assert.deepEqual(sections(5.98),[true,false,false])
+console.log('F Deck printed',printed.join(''),'atlas',current.join(''),'F Deck starboard pair',x1,x2)
 
-for(const i of [151,156])assert.match(find(i).grade,/no opening in printed inquiry/)
-assert.match(find(153).grade,/testimony places pair to starboard/)
+for(const i of [151,156]){
+ assert.equal(find(i).kind,'closed boundary')
+ assert.equal(find(i).width,null)
+ assert.match(find(i).grade,/no opening in printed inquiry/)
+}
+assert.match(find(153).grade,/starboard pair documented/)
 
-// Test the real survey graph with two cuts made in memory only.
+// Studies 327 and 329 close the port crossings. Test the two stair routes separately.
 const g=json('docs/spaces/paths37.json')
 const bands=[[b.E,b.F],[b.F,b.G]].map(([a,c])=>new Set(
  g.flatMap(([x,s,k],i)=>k==='f'&&x< -40&&s/10>a&&s/10<c?[i]:[])))
-const region=new Set([...bands[0],...bands[1]])
 const exits=band=>[...band].flatMap(i=>g[i].slice(4).filter(j=>!band.has(j)).map(j=>[i,j]))
-const cuts=exits(bands[0]).filter(([,i])=>g[i][2]==='f')
-assert.equal(cuts.length,2)
-const stairs=bands.map(band=>exits(band).filter(([,i])=>g[i][2]!=='f'))
-assert(stairs.every(a=>a.length>0))
-const [[linenStart,previous],[linen,crew]]=cuts.sort(([i],[j])=>g[i][1]-g[j][1])
-assert(g[linenStart][1]/10>b.E&&g[previous][1]/10<b.E&&g[linen][1]/10<b.F&&g[crew][1]/10>b.F)
+const stairs=bands.map(exits)
+assert(stairs.every(a=>a.length>0&&a.every(([,i])=>g[i][2]!=='f')))
 const trials=[[39.14,41.86,-5.36],[72.92,70.36,-5.58]]
 function nearest(level,s,x){
  let best=Infinity,idx
@@ -74,10 +74,10 @@ function nearest(level,s,x){
  return idx
 }
 const pairs=trials.map(([e,f,x])=>[nearest('E',e,x),nearest('f',f,x)])
-function reach(remove,add=[]){
+function reach(remove){
  const todo=[pairs[0][0]],seen=new Set(todo)
  for(const i of todo){
-   const adj=g[i].slice(4).concat(add.flatMap(([a,c])=>i===a?[c]:i===c?[a]:[]))
+   const adj=g[i].slice(4)
    for(const j of adj){
      if(seen.has(j)||remove.some(([a,c])=>a===i&&c===j||a===j&&c===i))continue
      todo.push(j);seen.add(j)
@@ -87,11 +87,10 @@ function reach(remove,add=[]){
 }
 const total=bands.map(band=>band.size)
 assert.deepEqual(reach([]),total)
-for(const cut of [[cuts[0]],[cuts[1]],cuts])assert.deepEqual(reach(cut),total)
-assert.deepEqual(reach([...cuts,...stairs[0]]),[0,total[1]])
-assert.deepEqual(reach([...cuts,...stairs[1]]),[total[0],0])
-assert.deepEqual(reach([...cuts,...stairs.flat()]),[0,0])
-console.log('Verified bypasses for',total,'survey vertices, cuts',cuts,'actual stair edges',stairs)
+assert.deepEqual(reach(stairs[0]),[0,total[1]])
+assert.deepEqual(reach(stairs[1]),[total[0],0])
+assert.deepEqual(reach(stairs.flat()),[0,0])
+console.log('Verified bypasses for',total,'survey vertices, actual stair edges',stairs)
 // Project an 860 mm stair with 48 mm guards and 232 mm walking radius.
 // Stair ends are deliberately excluded from the bypass paths.
 function occupied(x,s,k){

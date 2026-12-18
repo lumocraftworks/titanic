@@ -102,7 +102,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     from walkway import smoking
     smoking(q,routes,face,box)
     # A-side access from the port promenade. Leave the service door open.
-    solid('A',front,rear,turn,5,2.765)
+    # 14b shows the opposite landing opening into the lounge deck pantry.
     solid('A',centre+.65,rear,-3.15,-turn,2.765)
     for u in (front,rear):
         box('shell','chalk',-4.98,u,2.7432,.18,.14,2.28)

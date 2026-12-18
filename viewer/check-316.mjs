@@ -55,7 +55,7 @@ for(const file of ['shell','bridge','fine-bridge']){
  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{
-   if(!o.isMesh||o.userData.name?.includes('BathLeaf316'))return
+   if(!o.isMesh||o.userData.name?.includes('BathLeaf316')||o.userData.name?.includes('.D324'))return
    o.geometry.computeBoundingBox()
    const box=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
    if(box.max.z<23||box.min.z>31||box.min.x>4||box.max.x< -6||box.min.y>-2||box.max.y< -10)return

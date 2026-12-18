@@ -19,9 +19,10 @@ for(const region of ['amidships']){
 }
 // Project duct centrelines without claiming a historical upper route.
 // The CSV has only the main rectangle. Study 305 retained the forward
-// service strip as the return of the L-shaped bath passage.
+// service strip as the return of the L-shaped bath passage. Study 322
+// places +4.23 m in the cooling room beyond the landing wall at +3.7719.
 const rooms=JSON.parse(readFileSync('docs/spaces/manifest.json','utf8')).spaces
-const expected={6:[11,12],5:[21,23],4:[30,33],3:[39,40],2:[42,43],1:[49,51]}
+const expected={6:[11,12],5:[21,23],4:[30,35],3:[39,40],2:[42,43],1:[49,51]}
 assert.equal(nav.drops80.length,12)
 for(const [n,x,s] of nav.drops80){
  const id='F0'+expected[n][Number(x>0)]

@@ -1,7 +1,7 @@
 // Independent E / F registration. Study 317. No edits to exported doors.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {nav,q,clear} from './walk.js'
+import {nav,q,clear,useDoorCollision} from './walk.js'
 const read=p=>readFileSync(p,'utf8')
 const csv=p=>read('docs/spaces/'+p+'.csv').trim().split('\n').slice(1).map(line=>line.split(','))
 const marks=JSON.parse(read('exterior/ports244.json'))
@@ -45,6 +45,15 @@ for(const u of [725,765]){
 assert(line>room('E044').box[0]&&line<room('E044').box[1])
 console.log('E lift and aft wall',lift,after,'E-25',e25,'E-24 span',e24,'offset',line-centre)
 const row=(x,half)=>202+x*(860-202)/half
+// Study 327. Even at Harder's larger 12 in estimate, the entire circle
+// sits inside the E cabin bay if raised directly over the model spindle.
+const slide=nav.leaves.find(o=>o.gate327==='X153')
+const spindle={x:slide.x+slide.w/2+.048,s:line-.244}
+const radius=.3048/2
+assert(spindle.s-radius>e24[0]&&spindle.s+radius<e24[1])
+assert(spindle.s-radius-e25[1]>.55)
+for(const half of [13.75,14.02])assert(row(spindle.x-radius,half)>653)
+console.log('Spindle projection',spindle,'12 in plate edge to E-25 passage',spindle.s-radius-e25[1])
 const projected=[]
 for(const half of [13.75,14.02]){
  const rows=[-.429,0,.429].map(dx=>row(axis+dx,half))
@@ -70,12 +79,14 @@ assert(left<watertight[0]&&right>watertight[1])
 const casing=room('F031').box
 assert(casing[0]<F.at(407)&&casing[3]>left-17*foot)
 const fittings=nav.leisureFit.filter(([k,label,x,s,w,h])=>k==='Bath'&&x-w/2<right&&x+w/2>left&&s-h/2<end&&s+h/2>start)
-assert.deepEqual(fittings.map(r=>r[1]).sort(),['Changing','Column','Shampoo slab'])
+assert.deepEqual(fittings,[])
 const walls=nav.obstacles.filter(([k,a,b,l,r])=>k==='Bath'&&a<end&&b>start&&l<right&&r>left&&b-a<.11)
-assert.equal(walls.length,3)
+assert.equal(walls.length,4)
+assert(walls.every(([,a,b])=>a<start||b>end))
 console.log('Proposed passage',left,right,'existing conflicts',fittings.map(r=>r[1]),walls.map(([,a,b])=>(a+b)/2))
 // Evaluate a full-scale trial on the available slab. Count surviving
 // conflicts separately. No collision geometry is removed in the viewer.
+useDoorCollision()
 let points=0,conflicts=0
 for(let i=0;i<=440;i++){
  const s=start+(end-start)*i/440
@@ -87,8 +98,8 @@ for(let i=0;i<=440;i++){
   points++
  }
 }
-assert(conflicts>0&&conflicts<points)
-assert(!clear(axis,-start,'Bath')&&clear(inner,-start,'Bath'))
+assert.equal(conflicts,0)
+assert(clear(axis,-start,'Bath')&&clear(inner,-start,'Bath'))
 const spare=6*foot-1.82
 assert(spare>0&&spare<.01&&spare-.035<0)
 const eBay=F.at(569)-F.at(649)

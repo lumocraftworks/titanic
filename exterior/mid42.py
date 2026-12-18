@@ -51,6 +51,10 @@ def build(q,nav,box,batches,deck):
     rooms=nav['midRooms']=[]
     fit=nav['midFit']=[]
     nav['areas'].append(['B',start,HALL,-13.4,13.4])
+    import lockers328
+    lockers328.fit(q,nav,box)
+    import side330
+    side330.fit(q,nav,box,CORE)
     for side in (-1,1):
         tag='port' if side<0 else 'starboard'
         def edges(l,r):return sorted((side*l,side*r))
@@ -85,8 +89,7 @@ def build(q,nav,box,batches,deck):
         # Centreline trunks leave three transverse passages around B-99–102.
         x1,x2,x3=CROSSES
         block(98.15,fore,0,CORE)
-        block(aft,HALL,0,CORE)
-        block(fore,aft-1.14,turn,CORE)
+        block(lockers328.BACK,HALL,0,CORE)
         for s in CROSSES:
             route(approach(s)+[(0,s)])
             openings.append(['Inner cross passage',s,side*CORE,1.10])

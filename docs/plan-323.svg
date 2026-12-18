@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 836" font-family="system-ui, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Study 323 · C Deck, four port singles</title>
+<desc id="desc">C-44 and C-40 extend around C-46 and C-42 to the ship’s side. Two passage ends marked L meet lights. The trial shows the alignment of the openings, berths, seats and washstands.</desc>
+<rect width="1060" height="836" fill="#f7f3e9"/>
+<text x="64" y="52" font-size="31" text-anchor="start" fill="#153447">C Deck   /   Four port singles</text>
+<text x="64" y="84" font-size="18" text-anchor="start" fill="#153447">Study 323   ·   Measured frame pitch, trial furniture and locker depths</text>
+<text x="980" y="52" font-size="17" text-anchor="end" fill="#153447">BOW  →</text>
+<polygon points="978.4,666.0 887.0,666.0 887.0,258.0 978.4,258.0" fill="#dfe7e9" stroke="#354d58" stroke-width="3"/>
+<polygon points="521.2,666.0 429.8,666.0 429.8,258.0 521.2,258.0" fill="#dfe7e9" stroke="#354d58" stroke-width="3"/>
+<polygon points="978.4,258.0 887.0,258.0 887.0,175.0 978.4,175.0" fill="#edc586" stroke="#354d58" stroke-width="3"/>
+<polygon points="521.2,258.0 429.8,258.0 429.8,142.0 521.2,142.0" fill="#edc586" stroke="#354d58" stroke-width="3"/>
+<polygon points="887.0,666.0 521.2,666.0 521.2,142.0 612.6,142.0 612.6,430.0 887.0,430.0" fill="#fffdf8" stroke="#354d58" stroke-width="3"/>
+<polygon points="887.0,430.0 612.6,430.0 612.6,142.0 694.0,142.0 694.0,175.0 887.0,175.0" fill="#fffdf8" stroke="#354d58" stroke-width="3"/>
+<polygon points="429.8,666.0 64.0,666.0 64.0,142.0 155.4,142.0 155.4,430.0 429.8,430.0" fill="#fffdf8" stroke="#354d58" stroke-width="3"/>
+<polygon points="429.8,430.0 155.4,430.0 155.4,142.0 429.8,142.0" fill="#fffdf8" stroke="#354d58" stroke-width="3"/>
+<rect x="531.2" y="582.7" width="190.0" height="73.3" fill="#89bdb5" rx="3"/>
+<text x="626.2" y="627.4" font-size="23" text-anchor="middle" fill="#153447">C-40</text>
+<rect x="801.5" y="608.0" width="73.0" height="48.0" fill="#a6bfd7" rx="3"/>
+<ellipse cx="838.0" cy="632.0" rx="21" ry="14" fill="#f5f9fc"/>
+<rect x="622.6" y="440.0" width="172.0" height="66.0" fill="#dfb494" rx="3"/>
+<rect x="622.6" y="346.7" width="190.0" height="73.3" fill="#89bdb5" rx="3"/>
+<text x="717.6" y="391.4" font-size="23" text-anchor="middle" fill="#153447">C-42</text>
+<rect x="801.5" y="184.0" width="73.0" height="48.0" fill="#a6bfd7" rx="3"/>
+<ellipse cx="838.0" cy="208.0" rx="21" ry="14" fill="#f5f9fc"/>
+<rect x="623.6" y="185.0" width="178.0" height="66.0" fill="#dfb494" rx="3"/>
+<rect x="74.0" y="587.0" width="181.0" height="69.0" fill="#89bdb5" rx="3"/>
+<text x="164.5" y="629.5" font-size="23" text-anchor="middle" fill="#153447">C-44</text>
+<rect x="344.3" y="608.0" width="73.0" height="48.0" fill="#a6bfd7" rx="3"/>
+<ellipse cx="380.8" cy="632.0" rx="21" ry="14" fill="#f5f9fc"/>
+<rect x="165.4" y="440.0" width="172.0" height="66.0" fill="#dfb494" rx="3"/>
+<rect x="165.4" y="351.0" width="181.0" height="69.0" fill="#89bdb5" rx="3"/>
+<text x="255.9" y="393.5" font-size="23" text-anchor="middle" fill="#153447">C-46</text>
+<rect x="344.3" y="184.0" width="73.0" height="48.0" fill="#a6bfd7" rx="3"/>
+<ellipse cx="380.8" cy="208.0" rx="21" ry="14" fill="#f5f9fc"/>
+<rect x="166.4" y="185.0" width="178.0" height="66.0" fill="#dfb494" rx="3"/>
+<text x="932.7" y="225.5" font-size="25" text-anchor="middle" fill="#153447">L</text>
+<text x="475.5" y="209.0" font-size="25" text-anchor="middle" fill="#153447">L</text>
+<rect x="884.0" y="271.0" width="6.0" height="86.0" fill="#f3f5ef" rx="3"/>
+<rect x="884.0" y="501.0" width="6.0" height="86.0" fill="#f3f5ef" rx="3"/>
+<rect x="426.8" y="271.0" width="6.0" height="86.0" fill="#f3f5ef" rx="3"/>
+<rect x="426.8" y="501.0" width="6.0" height="86.0" fill="#f3f5ef" rx="3"/>
+<rect x="893.7" y="663.0" width="78.0" height="6.0" fill="#f3f5ef" rx="3"/>
+<rect x="436.5" y="663.0" width="78.0" height="6.0" fill="#f3f5ef" rx="3"/>
+<circle cx="934.0" cy="175.0" r="10" fill="#276c99" stroke="#fff" stroke-width="2"/>
+<text x="934.0" y="122" font-size="15" text-anchor="middle" fill="#153447">57.35</text>
+<circle cx="749.0" cy="175.0" r="10" fill="#276c99" stroke="#fff" stroke-width="2"/>
+<text x="749.0" y="122" font-size="15" text-anchor="middle" fill="#153447">59.20</text>
+<circle cx="569.0" cy="142.0" r="10" fill="#276c99" stroke="#fff" stroke-width="2"/>
+<text x="569.0" y="122" font-size="15" text-anchor="middle" fill="#153447">61.00</text>
+<circle cx="474.0" cy="142.0" r="10" fill="#276c99" stroke="#fff" stroke-width="2"/>
+<text x="474.0" y="122" font-size="15" text-anchor="middle" fill="#153447">61.95</text>
+<circle cx="294.0" cy="142.0" r="10" fill="#276c99" stroke="#fff" stroke-width="2"/>
+<text x="294.0" y="122" font-size="15" text-anchor="middle" fill="#153447">63.75</text>
+<circle cx="109.0" cy="142.0" r="10" fill="#276c99" stroke="#fff" stroke-width="2"/>
+<text x="109.0" y="122" font-size="15" text-anchor="middle" fill="#153447">65.60</text>
+<text x="64" y="702" font-size="19" text-anchor="start" fill="#153447">Grand Staircase side passage   ·   Port</text>
+<rect x="64" y="739" width="21" height="21" rx="3" fill="#89bdb5"/>
+<text x="96" y="756" font-size="17" text-anchor="start" fill="#153447">Bed</text>
+<rect x="237" y="739" width="21" height="21" rx="3" fill="#dfb494"/>
+<text x="269" y="756" font-size="17" text-anchor="start" fill="#153447">Seat</text>
+<rect x="410" y="739" width="21" height="21" rx="3" fill="#a6bfd7"/>
+<text x="442" y="756" font-size="17" text-anchor="start" fill="#153447">Basin</text>
+<rect x="583" y="739" width="21" height="21" rx="3" fill="#edc586"/>
+<text x="615" y="756" font-size="17" text-anchor="start" fill="#153447">Likely locker</text>
+<rect x="756" y="739" width="21" height="21" rx="3" fill="#276c99"/>
+<text x="788" y="756" font-size="17" text-anchor="start" fill="#153447">Light station, m</text>
+<text x="64" y="802" font-size="16" text-anchor="start" fill="#153447">Upper edge follows the trial plan. The liner steps inboard 330 mm forward of station 59.75 m.</text>
+</svg>

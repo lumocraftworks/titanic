@@ -197,7 +197,7 @@ assert(near(lateral(678),axis-pass/2,.05)&&near(lateral(709),axis+pass/2,.05))
 assert(near(lateral(533),cool,.07))
 const d=system.leaves.find(v=>v.slide),limit=d.x+d.slide+d.w/2+.036
 assert(d.x+d.slide-d.w/2<cool&&cool<limit&&near(d.s,trial.F-.115))
-assert(nav.leisureFit.some(([k,label,x])=>k==='Bath'&&label==='Shampoo slab'&&Math.abs(x-axis)<.40))
+assert(!nav.leisureFit.some(([k,label,x])=>k==='Bath'&&label==='Shampoo slab'&&Math.abs(x-axis)<.40))
 console.log('Predicted cooling boundary',cool,'slide reaches',limit,'aft-face trial conflict averted',limit-cool)
 
 

@@ -21,7 +21,10 @@ export function evidence(place,d){
  }
  const division=title.startsWith('B Deck · Narrow compartment · ')
  const stripA=title.startsWith('A Deck · Narrow compartment · ')
- if(stripA){
+ if(/^A Deck · (lounge deck pantry|aft cloakroom)$/i.test(title)){
+   add('Use','The A Deck plan labels this room and shows its door to the starboard promenade.',exhibitA)
+   add('Layout','The dimensions are fitted. The adjoining tank room remains closed pending evidence for an entrance.')
+ }else if(stripA){
    add('Use','The narrow space between the cabin rows has no established function.',exhibitA)
    add('Layout','Both plans show this division. The opening and clearances follow a provisional fit.',love)
  }else if(/^A Deck · A-\d+ · provisional layout$/.test(title)){
@@ -47,15 +50,26 @@ export function evidence(place,d){
  }else if(/^B Deck · B-\d+$/.test(title)){
    add('Use','The cabin number and accommodation bank follow the B Deck passenger plan.',exhibit)
    add('Layout','Partitions are fitted to the plan. Furniture positions and door swings are estimates.',paper)
+ }else if(title.startsWith('B Deck · Stair locker')){
+   add('Use','The B Deck plan marks a locker at each end of the stewards’ stair.',exhibit)
+   add('Layout','The openings face aft to the crossing. The height, shelving and closure arrangements are uncertain.',love)
+ }else if(title.startsWith('B Deck · Return locker')||title==='B Deck · Stewards’ return lockers'){
+   add('Use','The court plan marks three L compartments at the crossing beside the engine casing.',exhibit)
+   add('Layout','The White Star plan shows three mouths facing the crossing. Closures, shelf heights and contents are unknown.',love)
  }else if(/peak stores/i.test(title)){
    add('Use','The compartment schedule supports storage at this end of the ship.',compartments)
    add('Access','The store limits, ladder positions and landings are estimated.')
+ }else if(/^F Deck · (Cooling room|Electric bath|Bath side passage|Dressing recess|Forward shampoo room|Aft shampoo room)$/.test(title)){
+   add('Use','The plan separates cooling and dressing from the electric bath and two shampoo rooms.',bathPlan)
+   add('Layout','The partition offsets and door swings are estimated. The side passage runs forward to the outer watertight door.',bathPlan)
+   if(title.endsWith('Electric bath'))add('Cabinet','The Shipbuilder shows the bath type. Its orientation and dimensions here are estimated.',
+     ['The Shipbuilder · figures 132 and 133','https://www.ggarchives.com/OT/Titanic/25-ImageLibrary/TheShipbuilder-07-ElectricalEquipment.html'])
  }else if(title==='F Deck · Swimming bath'){
    add('Use','The Shipbuilder gives a 30 by 14 ft pool forward of the Turkish baths.',paper)
    add('Layout','The changing bays and showers follow the plan sequence. Their spacing and the bench length are estimates.',bathPlan)
  }else if(/^F Deck · Bath (passage|lobby)$/.test(title)){
    add('Use','The passage connects the stairs and swimming bath. Its position follows a fit to the side lights.',bathPlan)
-   add('Access','Wheat described two watertight doors. Only the inner crossing is fitted. The outer approach still needs study.',wheat)
+   add('Access','Wheat described two watertight doors. Their positions, slide direction and sill profiles are estimated.',wheat)
  }else if(/Grand · |Grand Staircase/.test(title)){
    add('Use','First-class circulation is documented. The illustrations are comparative evidence for the joinery.',paper)
    add('Layout','Hall dimensions, individual door finishes and fittings are reconstructed.')
@@ -69,7 +83,11 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.gate305==='X154'){
+   if(d.gate327==='X153'){
+     add('Opening','Wheat identified both doors to starboard. The outer one was shut from E Deck. Its control plate location is unknown.',wheat)
+     add('Mechanism','Travel, sill elevation and head clearance are model fits. Local operation here previews the motion.',
+       ['British inquiry · Watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])
+   }else if(d.gate305==='X154'){
      add('Opening','Wheat described closing the inner watertight door. The exact position is estimated.',wheat)
      add('Mechanism','The plate parks on the forward face to clear a possible partition. Its travel direction and gearing are provisional.',bathPlan)
    }else if(d.level==='Bath'&&d.label==='Swimming bath'){
@@ -81,6 +99,8 @@ export function evidence(place,d){
      add('Joinery','The width, swing, panel design and hardware are estimated.')
    }else if(d.study===202){
      add('Opening','The plan shows an opening at the inboard end. The recess, 700 mm leaf and inward swing are estimates.',exhibit)
+   }else if(d.gate325){
+     add('Opening','Exhibit 14b shows the starboard door and room. The width, hinge hand and solid panel are estimates.',exhibitA)
    }else if(d.gate55){
      const id=Number(d.gate55.slice(1))
      const k=d.across||({d:'D',j:'D',L:'C',T:'Boat'})[d.level]||d.level

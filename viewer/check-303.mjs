@@ -1,5 +1,4 @@
-// Study 303. Study 305 now fits the inner crossing. Recheck the outer
-// projection and both approaches without treating it as an open door.
+// Study 327 fits the outer trial. Check the plate closed while the inner remains open.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,DoubleSide,Group,Raycaster,Vector3} from 'three'
@@ -36,7 +35,7 @@ assert(!clear(5.98,-F,'Bath'))
 const inches=n=>n*.0254
 const inner={x:inches(113),h:inches(78),w:inches(36)}
 const outer={x:inches(373.5),h:inches(72),w:inches(30)}
-const lobby=box('033'),casing=box('022'),massage=box('036')
+const lobby=box('033'),casing=box('022'),passage322=box('080')
 for(const [door,row] of [[inner,507],[outer,696]]){
  const {x,w,h}=door
  const fit=(row-425)*14.02/396
@@ -47,7 +46,7 @@ for(const [door,row] of [[inner,507],[outer,696]]){
  console.log('Projected door',door,'metres, Fig 4',fit,'nominal margin',h-1.82)
 }
 assert(inner.x-inner.w/2>lobby[2]&&inner.x+inner.w/2<casing[3])
-assert(outer.x-outer.w/2>massage[2]&&outer.x+outer.w/2<massage[3])
+assert(outer.x-outer.w/2>passage322[2]&&outer.x+outer.w/2<passage322[3])
 // The revised outer axis now reaches clear floor on E. No control is implied.
 assert(!clear(inner.x,-F,'e')&&clear(outer.x,-F,'E'))
 assert(clear(inner.x,-q.passage.liftApproach,'e'))
@@ -75,7 +74,7 @@ doors.advance(1)
 assert(clear(cabin.x,-gate,'E'))
 
 const meshes=[]
-const bounds=new Box3(new Vector3(1,-14,49),new Vector3(11,-7,64))
+const bounds=new Box3(new Vector3(1,-14,49),new Vector3(13,-7,65))
 function index(o){
  if(!o.isMesh||!bounds.intersectsBox(new Box3().setFromObject(o)))return
  o.material.side=DoubleSide
@@ -102,12 +101,14 @@ function cast(x,y,s,dx,dy,ds,d){
  ray.firstHitOnly=true
  return ray.intersectObjects(meshes,false)[0]
 }
-// Keep the outer projection and the superseded 5.98 m opening solid.
+// The outer plate is closed. The superseded 5.98 m opening remains solid.
 // The new inboard passage crosses the former return at x 4.07 m.
 for(const [x,w,h] of [[outer.x,outer.w,outer.h],[5.98,.88,2.04]])for(const dx of [-w*.4,0,w*.4]){
  for(const z of [.12,.95,h-.05]){
-  const hit=cast(x+dx,floor(x+dx,-F,'Bath')+z,F-.18,0,0,1,.36)
-  assert(hit&&near(hit.point.z,F-.046,.006),[x,dx,z,hit?.point.z])
+  const hit=cast(x+dx,floor(x+dx,-F,'Bath')+z,F-.30,0,0,1,.60)
+  if(x===outer.x){
+    assert(hit&&hit.object.name.includes('SaloonSlide'),[x,dx,z,hit?.point.z])
+  }else assert(hit&&near(hit.point.z,F-.046,.006),[x,dx,z,hit?.point.z])
  }
 }
 const line=(F+s)/2
@@ -115,16 +116,19 @@ const passage=F-(703-649)*.9144/((1132-649)/18)
 assert(near(passage,s,.02)&&near(s,52.3516)&&s<line&&line<F)
 assert(!nav.obstacles.some(([k,start,end,l,r])=>
  k==='Bath'&&start<line&&line<end&&l<4.07&&r>4.07))
-const slab=nav.leisureFit.find(([k,label,x])=>k==='Bath'&&label==='Shampoo slab'&&x<10)
-assert(slab&&slab[2]-slab[4]/2<outer.x&&outer.x<slab[2]+slab[4]/2)
+const slabs=nav.leisureFit.filter(([k,label])=>k==='Bath'&&label==='Shampoo slab')
+assert.equal(slabs.length,2)
+assert(slabs.every(([, ,x,,w])=>x-w/2>q.turkish.lane[1]))
 for(const dx of [-.21,0,.21]){
  const x=inner.x+dx,y=floor(x,-line,'Bath')
  assert(near(cast(x,y+.15,line,0,-1,0,.3).distance,.15,.03))
  assert(near(cast(x,y+.10,line,0,1,0,3).distance+.1,2.47,.02))
  for(const z of [.30,.93,1.8])assert(!cast(x,y+z,line,1,0,0,outer.x-x))
 }
-const seated=cast(outer.x,floor(outer.x,-56.73,'Bath')+.10,56.73,0,1,0,2)
-assert(seated?.object.userData.name.includes('Shampoo slab')&&near(seated.distance+.10,.398,.006))
+for(const [,,x,s] of slabs){
+ const seated=cast(x,floor(x,-s,'Bath')+.10,s,0,1,0,2)
+ assert(seated?.object.userData.name.includes('Shampoo slab')&&near(seated.distance+.10,.409,.006))
+}
 // Just outside the candidate aperture the existing 35 mm threshold profile
 // would consume the outer nominal margin if carried below a fixed lintel.
 const sill=cast(p,floor(p,-s,'Bath')+.08,s,0,-1,0,.1)
@@ -155,7 +159,7 @@ for(const off of [-.10,0,.10]){
  const y=station+off
  for(const [key,route] of Object.entries({
   pool:[[foot+.8,y],[b+off,y],[b+off,line+off],[p+off,line+off],[p+off,51.08],[7.45+off,51.08],[7.45+off,50.65]],
-  cooling:[[foot+.8,y],[c+off,y],[c+off,t+.55],[7.84+off,t+.55],[7.84+off,63.2]]
+  cooling:[[foot+.8,y],[7.36+off,y],[7.36+off,61.47],[7.84+off,61.47],[7.84+off,63.2]]
  })){
   for(let i=1;i<route.length;i++){
    const [x,u]=route[i-1],[l,v]=route[i],n=Math.ceil(Math.hypot(l-x,v-u)/.05)

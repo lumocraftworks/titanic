@@ -14,10 +14,15 @@ import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
 import {routes33} from "./routes33.js"
 import {routes320} from './routes320.js'
+import {routes324} from './routes324.js'
+import {routes326} from './routes326.js'
 import {routes316} from './routes316.js'
 import {routes299} from './routes299.js'
 import {routes306} from './routes306.js'
+import {routes325} from './routes325.js'
 import {routes308} from './routes308.js'
+import {routes330} from './routes330.js'
+import {routes328} from './routes328.js'
 import {quarterPaths} from './quarters32.js'
 import {cabinPaths,gymPaths} from './cabins31.js'
 import {suitePaths} from './suites30.js'
@@ -549,6 +554,8 @@ roundTrip([[-10.5,67.1,'A'],[-3.85,67.1,'A'],[-3.85,74.75,'A'],
 for(const path of routes239)roundTrip(path)
 for(const path of routes299())roundTrip(path)
 for(const path of routes316())roundTrip(path)
+for(const path of routes324(nav))roundTrip(path)
+for(const path of routes326(nav))roundTrip(path)
 for(const path of routes320(nav))roundTrip(path)
 // Join the edge lanes at each landing by walking the turns.
 for(const dx of [-.12,.12]){
@@ -558,7 +565,10 @@ for(const dx of [-.12,.12]){
 roundTrip([[-5.78,38.3,'E'],[-5.36,38.3,'E'],[-5.36,42.45,'f'],[-5.155,42.45,'f']])
 roundTrip([[-5.78,73.55,'E'],[-5.58,73.55,'E'],[-5.58,69.7,'f'],[-5.655,69.7,'f']])
 for(const path of routes306())roundTrip(path)
+for(const path of routes325(nav))roundTrip(path)
 for(const path of routes308(nav))roundTrip(path)
+for(const path of routes328(nav))roundTrip(path)
+for(const path of routes330(nav))roundTrip(path)
 
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)

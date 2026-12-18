@@ -321,7 +321,7 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
 for(const [name,count] of [['InnerLight.glass',0],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
 assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
-assert.equal(tally.component,289+84)
+assert.equal(tally.component,289+84-7)
 // Retain the coordinates of superseded observations in the public ledger.
 // Window numbers are cited by the port surveys. Keep relocated assemblies in
 // their original slots, record removals, and append newly observed lights.
@@ -372,6 +372,16 @@ for(const [i,x] of [1.13,2.68,3.56,5.99,7.58].entries()){
  relocate(303+i,'shell.A.Front.pane',22.079,x)
 }
 for(const j of [0,1])retire(536+j,'Cabin',47.97,j?9.551:-9.551,2.933,.64,.993)
+// Study 325. Retain the seven obsolete mirror copies as review records.
+for(const [id,s,x,z] of [
+ [1252, 111.5, 5.021, 2.345],
+ [1267, 113.6, 5.021, 2.347],
+ [1278, 115.6, 5.021, 2.352],
+ [1328, 121.2, 7.221, 2.354],
+ [1363, 123.35, 7.221, 2.359],
+ [1382, 125.45, 7.221, 2.364],
+ [1403, 127.5, 7.221, 2.369]
+])retire(id,'Lounge',s,x,z,1.19,1.59)
 const moved=new Set(slots.values())
 const ordered=rows.filter(r=>r.status!=='other glass'&&!moved.has(r)).sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)
 for(const [id,r] of [...slots].sort(([a],[b])=>a-b))ordered.splice(id-1,0,r)
@@ -384,7 +394,8 @@ for(const r of ordered){
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=group==='former.Cabin'?[null,'sprint289','former sash at expansion cover']:
+ const ref=group==='former.Lounge'?[null,'sprint325','unsupported starboard copy of port gallery']:
+   group==='former.Cabin'?[null,'sprint289','former sash at expansion cover']:
    forwardA.includes(r)?[null,'sprint289','A Deck forward house · local fit']:
    group==='former.InnerLight'?[null,near(s,49.1)?'sprint284':near(s,118.5)?'sprint280':'sprint276','superseded lining']:
    status==='retired'&&s>70&&s<75.4?[null,'sprint295','open promenade beside casing']:

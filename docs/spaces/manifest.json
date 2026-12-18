@@ -5791,7 +5791,7 @@
    "kind": "O",
    "box": [
     105.9,
-    110,
+    111.5,
     5.35,
     13.32
    ],
@@ -5803,22 +5803,28 @@
      0.8216
     ],
     [
-     107.2667,
+     107.3,
      5.35,
      13.32,
-     0.8163
+     0.8162
     ],
     [
-     108.6333,
+     108.7,
      5.35,
      13.32,
-     0.811
+     0.8108
     ],
     [
-     110.0,
+     110.1,
      5.35,
      13.32,
-     0.8057
+     0.8054
+    ],
+    [
+     111.5,
+     5.35,
+     13.32,
+     0.7999
     ]
    ],
    "access": [
@@ -5826,7 +5832,7 @@
     "X929",
     "X931"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · boundaries fitted",
    "group": "D038"
   },
   {
@@ -5901,69 +5907,64 @@
   {
    "id": "A015",
    "deck": "A",
-   "name": "First-class promenade 110 · starboard",
+   "name": "First-class promenade 111.5 · starboard",
    "kind": "O",
    "box": [
-    110,
+    111.5,
     120,
-    5,
+    6.25,
     13.32
    ],
    "strip": [
     [
-     110.0,
-     5,
+     111.5,
+     6.25,
      13.32,
-     0.8057
+     0.7999
     ],
     [
-     111.4286,
-     5,
+     112.9167,
+     6.25,
      13.32,
-     0.8002
+     0.8001
     ],
     [
-     112.8571,
-     5,
+     114.3333,
+     6.25,
      13.32,
-     0.8
+     0.8034
     ],
     [
-     114.2857,
-     5,
+     115.75,
+     6.25,
      13.32,
-     0.8033
+     0.8067
     ],
     [
-     115.7143,
-     5,
-     13.32,
-     0.8066
-    ],
-    [
-     117.1429,
-     5,
+     117.1667,
+     6.25,
      13.32,
      0.81
     ],
     [
-     118.5714,
-     5,
+     118.5833,
+     6.25,
      13.32,
      0.8133
     ],
     [
      120.0,
-     5,
+     6.25,
      13.32,
      0.8166
     ]
    ],
    "access": [
     "X931",
-    "X933"
+    "X933",
+    "X1658"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · boundaries fitted",
    "group": "D038"
   },
   {
@@ -6036,58 +6037,59 @@
    "box": [
     120,
     129,
-    7.2,
+    6.25,
     13.32
    ],
    "strip": [
     [
      120.0,
-     7.2,
+     6.25,
      13.32,
      0.8166
     ],
     [
      121.5,
-     7.2,
+     6.25,
      13.32,
      0.8201
     ],
     [
      123.0,
-     7.2,
+     6.25,
      13.32,
      0.8236
     ],
     [
      124.5,
-     7.2,
+     6.25,
      13.32,
      0.8271
     ],
     [
      126.0,
-     7.2,
+     6.25,
      13.32,
      0.8306
     ],
     [
      127.5,
-     7.2,
+     6.25,
      13.32,
      0.8341
     ],
     [
      129.0,
-     7.2,
+     6.25,
      13.32,
      0.8376
     ]
    ],
    "access": [
     "X933",
-    "X935"
+    "X935",
+    "X1659"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · boundaries fitted",
    "group": "D038"
   },
   {
@@ -7970,7 +7972,7 @@
    "kind": "R",
    "box": [
     105.9,
-    110,
+    111.5,
     3.15,
     5.35
    ],
@@ -7982,28 +7984,34 @@
      0.8216
     ],
     [
-     107.2667,
+     107.3,
      3.15,
      5.35,
-     0.8163
+     0.8162
     ],
     [
-     108.6333,
+     108.7,
      3.15,
      5.35,
-     0.811
+     0.8108
     ],
     [
-     110.0,
+     110.1,
      3.15,
      5.35,
-     0.8057
+     0.8054
+    ],
+    [
+     111.5,
+     3.15,
+     5.35,
+     0.7999
     ]
    ],
    "access": [
     "X365"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · boundaries fitted",
    "group": "D038"
   },
   {
@@ -8149,68 +8157,63 @@
   {
    "id": "A054",
    "deck": "A",
-   "name": "Darkroom and service",
+   "name": "Lounge deck pantry",
    "kind": "S",
    "box": [
-    110,
+    111.5,
     120,
     3.15,
-    5
+    6.25
    ],
    "strip": [
     [
-     110.0,
+     111.5,
      3.15,
-     5,
-     0.8057
+     6.25,
+     0.7999
     ],
     [
-     111.4286,
+     112.9167,
      3.15,
-     5,
-     0.8002
+     6.25,
+     0.8001
     ],
     [
-     112.8571,
+     114.3333,
      3.15,
-     5,
-     0.8
+     6.25,
+     0.8034
     ],
     [
-     114.2857,
+     115.75,
      3.15,
-     5,
-     0.8033
+     6.25,
+     0.8067
     ],
     [
-     115.7143,
+     117.1667,
      3.15,
-     5,
-     0.8066
-    ],
-    [
-     117.1429,
-     3.15,
-     5,
+     6.25,
      0.81
     ],
     [
-     118.5714,
+     118.5833,
      3.15,
-     5,
+     6.25,
      0.8133
     ],
     [
      120.0,
      3.15,
-     5,
+     6.25,
      0.8166
     ]
    ],
    "access": [
-    "X1036"
+    "X1036",
+    "X1658"
    ],
-   "grade": "estimate",
+   "grade": "14b · boundaries fitted",
    "group": "D038"
   },
   {
@@ -8336,63 +8339,46 @@
   {
    "id": "A057",
    "deck": "A",
-   "name": "Tank room and gallery",
+   "name": "Aft cloakroom",
    "kind": "S",
    "box": [
-    120,
+    125.75,
     129,
     3.15,
-    7.2
+    6.25
    ],
    "strip": [
     [
-     120.0,
+     125.75,
      3.15,
-     7.2,
-     0.8166
+     6.25,
+     0.83
     ],
     [
-     121.5,
+     126.8333,
      3.15,
-     7.2,
-     0.8201
+     6.25,
+     0.8325
     ],
     [
-     123.0,
+     127.9167,
      3.15,
-     7.2,
-     0.8236
-    ],
-    [
-     124.5,
-     3.15,
-     7.2,
-     0.8271
-    ],
-    [
-     126.0,
-     3.15,
-     7.2,
-     0.8306
-    ],
-    [
-     127.5,
-     3.15,
-     7.2,
-     0.8341
+     6.25,
+     0.8351
     ],
     [
      129.0,
      3.15,
-     7.2,
+     6.25,
      0.8376
     ]
    ],
    "access": [
     "X186",
-    "X187"
+    "X187",
+    "X1659"
    ],
-   "grade": "estimate",
+   "grade": "14b · boundaries fitted",
    "group": "D038"
   },
   {
@@ -12241,7 +12227,7 @@
    "kind": "S",
    "box": [
     79.84,
-    103,
+    98.15,
     -3.3,
     3.3
    ],
@@ -12253,100 +12239,82 @@
      -1.7503
     ],
     [
-     81.2875,
+     81.2485,
      -3.3,
      3.3,
-     -1.7659
+     -1.7655
     ],
     [
-     82.735,
+     82.6569,
      -3.3,
      3.3,
-     -1.7815
+     -1.7807
     ],
     [
-     84.1825,
+     84.0654,
      -3.3,
      3.3,
-     -1.7972
+     -1.7959
     ],
     [
-     85.63,
+     85.4738,
      -3.3,
      3.3,
-     -1.8128
+     -1.8111
     ],
     [
-     87.0775,
+     86.8823,
      -3.3,
      3.3,
-     -1.8284
+     -1.8263
     ],
     [
-     88.525,
+     88.2908,
      -3.3,
      3.3,
-     -1.8441
+     -1.8415
     ],
     [
-     89.9725,
+     89.6992,
      -3.3,
      3.3,
-     -1.8597
+     -1.8568
     ],
     [
-     91.42,
+     91.1077,
      -3.3,
      3.3,
-     -1.8655
+     -1.8643
     ],
     [
-     92.8675,
+     92.5162,
      -3.3,
      3.3,
-     -1.8711
+     -1.8697
     ],
     [
-     94.315,
+     93.9246,
      -3.3,
      3.3,
-     -1.8767
+     -1.8752
     ],
     [
-     95.7625,
+     95.3331,
      -3.3,
      3.3,
-     -1.8823
+     -1.8807
     ],
     [
-     97.21,
+     96.7415,
      -3.3,
      3.3,
-     -1.8879
+     -1.8861
     ],
     [
-     98.6575,
+     98.15,
      -3.3,
      3.3,
-     -1.8935
-    ],
-    [
-     100.105,
-     -3.3,
-     3.3,
-     -1.8991
-    ],
-    [
-     101.5525,
-     -3.3,
-     3.3,
-     -1.9047
-    ],
-    [
-     103.0,
-     -3.3,
-     3.3,
-     -1.9103
+     -1.8916
     ]
    ],
    "access": [
@@ -12370,194 +12338,194 @@
     "X1426",
     "X1427"
    ],
-   "grade": "estimate",
+   "grade": "14b and Love · extent fitted",
    "group": "D038"
   },
   {
    "id": "B027",
    "deck": "B",
-   "name": "Third uptake and pantry",
-   "kind": "S",
+   "name": "Third boiler casing",
+   "kind": "V",
    "box": [
-    103,
-    114.8,
+    100.88,
+    113.38,
     -3.3,
     3.3
    ],
    "strip": [
     [
-     103.0,
+     100.88,
      -3.3,
      3.3,
-     -1.9103
+     -1.9021
     ],
     [
-     104.475,
+     102.2689,
      -3.3,
      3.3,
-     -1.9161
+     -1.9075
     ],
     [
-     105.95,
+     103.6578,
      -3.3,
      3.3,
-     -1.9218
+     -1.9129
     ],
     [
-     107.425,
+     105.0467,
      -3.3,
      3.3,
-     -1.9275
+     -1.9183
     ],
     [
-     108.9,
+     106.4356,
      -3.3,
      3.3,
-     -1.9332
+     -1.9237
     ],
     [
-     110.375,
+     107.8244,
      -3.3,
      3.3,
-     -1.9389
+     -1.929
     ],
     [
-     111.85,
+     109.2133,
      -3.3,
      3.3,
-     -1.9446
+     -1.9344
     ],
     [
-     113.325,
+     110.6022,
      -3.3,
      3.3,
-     -1.9421
+     -1.9398
     ],
     [
-     114.8,
+     111.9911,
      -3.3,
      3.3,
-     -1.9387
+     -1.9452
+    ],
+    [
+     113.38,
+     -3.3,
+     3.3,
+     -1.942
     ]
    ],
    "access": [
     "X1044"
    ],
-   "grade": "estimate",
+   "grade": "14b and Love · extent fitted",
    "group": "D038"
   },
   {
    "id": "B028",
    "deck": "B",
-   "name": "Stewards’ through stair",
+   "name": "Stewards’ through stair and return",
    "kind": "S",
    "box": [
-    114.8,
-    117.36,
+    115.2372,
+    117.47160000000001,
     -3.3,
     3.3
    ],
    "strip": [
     [
-     114.8,
+     115.2372,
      -3.3,
      3.3,
-     -1.9387
+     -1.9377
     ],
     [
-     116.08,
+     116.3544,
      -3.3,
      3.3,
-     -1.9357
+     -1.9351
     ],
     [
-     117.36,
+     117.4716,
      -3.3,
      3.3,
-     -1.9327
+     -1.9325
     ]
    ],
    "access": [
     "X090",
     "X091",
     "X1379",
-    "X1388"
+    "X1388",
+    "X1661",
+    "X1662",
+    "X1663"
    ],
-   "grade": "estimate",
+   "grade": "14b and Love · extent fitted",
    "group": "D038"
   },
   {
    "id": "B029",
    "deck": "B",
-   "name": "Engine casing",
-   "kind": "S",
+   "name": "Reciprocating engine casing",
+   "kind": "V",
    "box": [
-    117.36,
-    129,
+    118.64,
+    127.71,
     -3.3,
     3.3
    ],
    "strip": [
     [
-     117.36,
+     118.64,
      -3.3,
      3.3,
-     -1.9327
+     -1.9297
     ],
     [
-     118.815,
+     119.9357,
      -3.3,
      3.3,
-     -1.9293
+     -1.9267
     ],
     [
-     120.27,
+     121.2314,
      -3.3,
      3.3,
-     -1.9259
+     -1.9237
     ],
     [
-     121.725,
+     122.5271,
      -3.3,
      3.3,
-     -1.9226
+     -1.9207
     ],
     [
-     123.18,
+     123.8229,
      -3.3,
      3.3,
-     -1.9192
+     -1.9177
     ],
     [
-     124.635,
+     125.1186,
      -3.3,
      3.3,
-     -1.9158
+     -1.9147
     ],
     [
-     126.09,
+     126.4143,
      -3.3,
      3.3,
-     -1.9124
+     -1.9116
     ],
     [
-     127.545,
+     127.71,
      -3.3,
      3.3,
-     -1.909
-    ],
-    [
-     129.0,
-     -3.3,
-     3.3,
-     -1.9056
+     -1.9086
     ]
    ],
-   "access": [
-    "X185",
-    "X186"
-   ],
-   "grade": "estimate",
+   "access": [],
+   "grade": "14b and Love · extent fitted",
    "group": "D038"
   },
   {
@@ -18049,7 +18017,13 @@
     "X1595",
     "X1614",
     "X1615",
-    "X1616"
+    "X1616",
+    "X1645",
+    "X1646",
+    "X1647",
+    "X1648",
+    "X1649",
+    "X1654"
    ],
    "grade": "Love 006 · fitted alley · ends inferred",
    "group": "D038"
@@ -18092,7 +18066,11 @@
     "X1596",
     "X1617",
     "X1618",
-    "X1619"
+    "X1619",
+    "X1650",
+    "X1651",
+    "X1652",
+    "X1653"
    ],
    "grade": "Love 006 · fitted alley · ends inferred",
    "group": "D038"
@@ -18297,32 +18275,44 @@
   {
    "id": "D011",
    "deck": "D",
-   "name": "Forward inboard rooms, uptake and fan reserve",
+   "name": "Uptake, fan and aft bath reservations",
    "kind": "S",
    "box": [
     30.41,
     48,
-    -5.51,
-    5.42
+    -3.04,
+    3.02
    ],
    "strip": [
     [
-     26.88,
-     -5.51,
-     -3.04,
-     -6.4397
-    ],
-    [
      30.41,
-     -5.51,
      -3.04,
+     3.02,
      -6.5802
     ],
     [
-     30.4101,
+     41.441,
+     -3.04,
+     3.02,
+     -7.0086
+    ],
+    [
+     41.4411,
+     -3.04,
+     5.42,
+     -7.0086
+    ],
+    [
+     42.845,
+     -3.04,
+     5.42,
+     -7.054
+    ],
+    [
+     42.8451,
      -5.51,
      5.42,
-     -6.5802
+     -7.054
     ],
     [
      48,
@@ -18332,15 +18322,21 @@
     ]
    ],
    "access": [
-    "X1056"
+    "X1654"
    ],
-   "grade": "Love 006 · reserve · divisions unresolved",
+   "grade": "Love 006 · internal divisions unresolved",
    "group": "D038",
    "returnBox": [
-    26.88,
-    30.41,
+    42.845,
+    48,
     -5.51,
     -3.04
+   ],
+   "aftBox": [
+    41.441,
+    48,
+    3.02,
+    5.42
    ]
   },
   {
@@ -29035,7 +29031,7 @@
    "kind": "R",
    "box": [
     6.63,
-    22.18,
+    22.1764,
     -4.95,
     -3.65
    ],
@@ -29107,10 +29103,10 @@
      -11.9104
     ],
     [
-     22.18,
+     22.1764,
      -4.95,
      -3.65,
-     -11.947
+     -11.9469
     ]
    ],
    "access": [
@@ -29382,17 +29378,17 @@
    "name": "Longitudinal alley · port",
    "kind": "R",
    "box": [
-    22.18,
+    22.1764,
     38.6356,
     -4.95,
     -3.65
    ],
    "strip": [
     [
-     22.18,
+     22.1764,
      -4.95,
      -3.65,
-     -11.947
+     -11.9469
     ],
     [
      23.676,
@@ -29462,6 +29458,7 @@
     ]
    ],
    "access": [
+    "X149",
     "X213",
     "X214",
     "X876",
@@ -30268,7 +30265,6 @@
    ],
    "access": [
     "X151",
-    "X153",
     "X192",
     "X217",
     "X218"
@@ -30363,6 +30359,7 @@
     ]
    ],
    "access": [
+    "X153",
     "X154",
     "X726",
     "X996",
@@ -30864,7 +30861,6 @@
     ]
    ],
    "access": [
-    "X153",
     "X156",
     "X221",
     "X222",
@@ -30993,19 +30989,19 @@
     54.1804,
     60.98,
     1.55,
-    8.45
+    3.7719
    ],
    "strip": [
     [
      54.1804,
      1.55,
-     8.45,
+     3.7719,
      -12.6685
     ],
     [
      60.98,
      1.55,
-     8.45,
+     3.7719,
      -12.7936
     ]
    ],
@@ -31014,45 +31010,38 @@
     "X154",
     "X727"
    ],
-   "grade": "F upper bath fit · frame and room boundaries inferred",
+   "grade": "F plan · fitted · partitions inferred",
    "group": "D038"
   },
   {
    "id": "F034",
    "deck": "F",
-   "name": "Turkish bath changing room",
+   "name": "Turkish bath dressing recess",
    "kind": "P",
    "box": [
-    58.8,
-    60.98,
-    8.45,
-    14
+    62.42,
+    65.14,
+    6,
+    7.15
    ],
    "strip": [
     [
-     58.8,
-     8.45,
-     13.7976,
-     -12.7535
+     62.42,
+     6,
+     7.15,
+     -12.8201
     ],
     [
-     59.89,
-     8.45,
-     13.8112,
-     -12.7736
-    ],
-    [
-     60.98,
-     8.45,
-     13.8208,
-     -12.7936
+     65.14,
+     6,
+     7.15,
+     -12.8691
     ]
    ],
    "access": [
-    "X728",
-    "X731"
+    "X1657"
    ],
-   "grade": "plan envelope",
+   "grade": "F plan · fitted · partitions inferred",
    "group": "D038"
   },
   {
@@ -31061,88 +31050,98 @@
    "name": "Turkish cooling room",
    "kind": "P",
    "box": [
-    60.98,
-    67.2,
-    6,
-    14
-   ],
-   "strip": [
-    [
-     60.98,
-     6,
-     13.8208,
-     -12.7936
-    ],
-    [
-     62.224,
-     6,
-     13.8291,
-     -12.8165
-    ],
-    [
-     63.468,
-     6,
-     13.8372,
-     -12.8394
-    ],
-    [
-     64.712,
-     6,
-     13.8449,
-     -12.8623
-    ],
-    [
-     65.956,
-     6,
-     13.8524,
-     -12.8779
-    ],
-    [
-     67.2,
-     6,
-     13.8595,
-     -12.8914
-    ]
-   ],
-   "access": [
-    "X727",
-    "X728",
-    "X729",
-    "X998"
-   ],
-   "grade": "plan envelope",
-   "group": "D038"
-  },
-  {
-   "id": "F036",
-   "deck": "F",
-   "name": "Massage and shampoo room",
-   "kind": "P",
-   "box": [
     54.1804,
-    58.8,
-    8.45,
-    14
+    60.98,
+    3.7719,
+    8.9535
    ],
    "strip": [
     [
      54.1804,
-     8.45,
-     13.7059,
+     3.7719,
+     8.9535,
      -12.6685
     ],
     [
-     58.8,
-     8.45,
-     13.7976,
-     -12.7535
+     60.98,
+     3.7719,
+     8.9535,
+     -12.7936
+    ],
+    [
+     60.9801,
+     6,
+     8.9535,
+     -12.7936
+    ],
+    [
+     62.42,
+     6,
+     8.9535,
+     -12.8201
+    ],
+    [
+     62.4201,
+     7.15,
+     8.9535,
+     -12.8201
+    ],
+    [
+     65.14,
+     7.15,
+     8.9535,
+     -12.8691
     ]
    ],
    "access": [
-    "X731",
-    "X997"
+    "X727",
+    "X1655",
+    "X1657"
    ],
-   "grade": "F upper bath fit · frame and room boundaries inferred",
+   "grade": "F plan · fitted · partitions inferred",
+   "group": "D038",
+   "returnBox": [
+    60.98,
+    62.42,
+    6,
+    8.9535
+   ],
+   "aftBox": [
+    62.42,
+    65.14,
+    7.15,
+    8.9535
+   ]
+  },
+  {
+   "id": "F036",
+   "deck": "F",
+   "name": "Forward shampoo room",
+   "kind": "P",
+   "box": [
+    58.71,
+    61.94,
+    10.0203,
+    14
+   ],
+   "strip": [
+    [
+     58.71,
+     10.0203,
+     13.7963,
+     -12.7519
+    ],
+    [
+     61.94,
+     10.0203,
+     13.8273,
+     -12.8113
+    ]
+   ],
+   "access": [
+    "X731"
+   ],
+   "grade": "F plan · fitted · partitions inferred",
    "group": "D038"
   },
   {
@@ -31151,29 +31150,17 @@
    "name": "Temperate room",
    "kind": "P",
    "box": [
-    67.2,
+    65.14,
     70.52,
     6,
     14
    ],
    "strip": [
     [
-     67.2,
+     65.14,
      6,
-     13.8595,
-     -12.8914
-    ],
-    [
-     68.3067,
-     6,
-     13.8654,
-     -12.9033
-    ],
-    [
-     69.4133,
-     6,
-     13.8708,
-     -12.9153
+     13.8475,
+     -12.8691
     ],
     [
      70.52,
@@ -31185,9 +31172,10 @@
    "access": [
     "X729",
     "X730",
+    "X998",
     "X999"
    ],
-   "grade": "plan envelope",
+   "grade": "F plan · fitted · partitions inferred",
    "group": "D038"
   },
   {
@@ -59785,11 +59773,11 @@
   {
    "id": "D104",
    "deck": "D",
-   "name": "Inboard starboard accommodation beside lavatory · reserve",
+   "name": "Starboard return forward of D-43 · reserve",
    "kind": "C",
    "box": [
     26.88,
-    30.41,
+    28.792,
     3.02,
     5.42
    ],
@@ -59801,28 +59789,16 @@
      -6.4397
     ],
     [
-     28.0567,
+     28.792,
      3.02,
      5.42,
-     -6.4866
-    ],
-    [
-     29.2333,
-     3.02,
-     5.42,
-     -6.5334
-    ],
-    [
-     30.41,
-     3.02,
-     5.42,
-     -6.5802
+     -6.5158
     ]
    ],
    "access": [
     "X1644"
    ],
-   "grade": "Love 006 · cabin boundary unresolved"
+   "grade": "Love 006 · limits uncertain"
   },
   {
    "id": "D105",
@@ -60343,6 +60319,820 @@
     "X1643"
    ],
    "grade": "Love 006 · cabin divisions unresolved"
+  },
+  {
+   "id": "D117",
+   "deck": "D",
+   "name": "D-50",
+   "kind": "C",
+   "box": [
+    39.682,
+    42.845,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     39.682,
+     -5.51,
+     -3.04,
+     -6.9493
+    ],
+    [
+     40.7363,
+     -5.51,
+     -3.04,
+     -6.9858
+    ],
+    [
+     41.7907,
+     -5.51,
+     -3.04,
+     -7.0199
+    ],
+    [
+     42.845,
+     -5.51,
+     -3.04,
+     -7.054
+    ]
+   ],
+   "access": [
+    "X1645"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D118",
+   "deck": "D",
+   "name": "D-48",
+   "kind": "C",
+   "box": [
+    36.47,
+    39.682,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     36.47,
+     -5.51,
+     -3.04,
+     -6.8214
+    ],
+    [
+     37.5407,
+     -5.51,
+     -3.04,
+     -6.8641
+    ],
+    [
+     38.6113,
+     -5.51,
+     -3.04,
+     -6.9067
+    ],
+    [
+     39.682,
+     -5.51,
+     -3.04,
+     -6.9493
+    ]
+   ],
+   "access": [
+    "X1646"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D119",
+   "deck": "D",
+   "name": "D-46",
+   "kind": "C",
+   "box": [
+    33.191,
+    36.47,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     33.191,
+     -5.51,
+     -3.04,
+     -6.6909
+    ],
+    [
+     34.284,
+     -5.51,
+     -3.04,
+     -6.7344
+    ],
+    [
+     35.377,
+     -5.51,
+     -3.04,
+     -6.7779
+    ],
+    [
+     36.47,
+     -5.51,
+     -3.04,
+     -6.8214
+    ]
+   ],
+   "access": [
+    "X1056",
+    "X1647"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D120",
+   "deck": "D",
+   "name": "D-44",
+   "kind": "C",
+   "box": [
+    29.995,
+    33.191,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     29.995,
+     -5.51,
+     -3.04,
+     -6.5637
+    ],
+    [
+     31.0603,
+     -5.51,
+     -3.04,
+     -6.6061
+    ],
+    [
+     32.1257,
+     -5.51,
+     -3.04,
+     -6.6485
+    ],
+    [
+     33.191,
+     -5.51,
+     -3.04,
+     -6.6909
+    ]
+   ],
+   "access": [
+    "X1648"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D121",
+   "deck": "D",
+   "name": "D-42",
+   "kind": "C",
+   "box": [
+    26.88,
+    29.995,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     26.88,
+     -5.51,
+     -3.04,
+     -6.4397
+    ],
+    [
+     27.9183,
+     -5.51,
+     -3.04,
+     -6.4811
+    ],
+    [
+     28.9567,
+     -5.51,
+     -3.04,
+     -6.5224
+    ],
+    [
+     29.995,
+     -5.51,
+     -3.04,
+     -6.5637
+    ]
+   ],
+   "access": [
+    "X1649"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D122",
+   "deck": "D",
+   "name": "D-49",
+   "kind": "C",
+   "box": [
+    38.233,
+    41.441,
+    3.02,
+    5.42
+   ],
+   "strip": [
+    [
+     38.233,
+     3.02,
+     5.42,
+     -6.8916
+    ],
+    [
+     39.3023,
+     3.02,
+     5.42,
+     -6.9342
+    ],
+    [
+     40.3717,
+     3.02,
+     5.42,
+     -6.974
+    ],
+    [
+     41.441,
+     3.02,
+     5.42,
+     -7.0086
+    ]
+   ],
+   "access": [
+    "X1650"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D123",
+   "deck": "D",
+   "name": "D-47",
+   "kind": "C",
+   "box": [
+    35.059,
+    38.233,
+    3.02,
+    5.42
+   ],
+   "strip": [
+    [
+     35.059,
+     3.02,
+     5.42,
+     -6.7653
+    ],
+    [
+     36.117,
+     3.02,
+     5.42,
+     -6.8074
+    ],
+    [
+     37.175,
+     3.02,
+     5.42,
+     -6.8495
+    ],
+    [
+     38.233,
+     3.02,
+     5.42,
+     -6.8916
+    ]
+   ],
+   "access": [
+    "X1651"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D124",
+   "deck": "D",
+   "name": "D-45",
+   "kind": "C",
+   "box": [
+    31.917,
+    35.059,
+    3.02,
+    5.42
+   ],
+   "strip": [
+    [
+     31.917,
+     3.02,
+     5.42,
+     -6.6402
+    ],
+    [
+     32.9643,
+     3.02,
+     5.42,
+     -6.6819
+    ],
+    [
+     34.0117,
+     3.02,
+     5.42,
+     -6.7236
+    ],
+    [
+     35.059,
+     3.02,
+     5.42,
+     -6.7653
+    ]
+   ],
+   "access": [
+    "X1652"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "D125",
+   "deck": "D",
+   "name": "D-43",
+   "kind": "C",
+   "box": [
+    28.792,
+    31.917,
+    3.02,
+    5.42
+   ],
+   "strip": [
+    [
+     28.792,
+     3.02,
+     5.42,
+     -6.5158
+    ],
+    [
+     29.8337,
+     3.02,
+     5.42,
+     -6.5573
+    ],
+    [
+     30.8753,
+     3.02,
+     5.42,
+     -6.5988
+    ],
+    [
+     31.917,
+     3.02,
+     5.42,
+     -6.6402
+    ]
+   ],
+   "access": [
+    "X1653"
+   ],
+   "grade": "Love 006 · fitted bedroom · geometry inferred"
+  },
+  {
+   "id": "F080",
+   "deck": "F",
+   "name": "Bath side passage",
+   "kind": "R",
+   "box": [
+    54.1804,
+    65.14,
+    8.9535,
+    10.0203
+   ],
+   "strip": [
+    [
+     54.1804,
+     8.9535,
+     10.0203,
+     -12.6685
+    ],
+    [
+     55.5504,
+     8.9535,
+     10.0203,
+     -12.6937
+    ],
+    [
+     56.9203,
+     8.9535,
+     10.0203,
+     -12.7189
+    ],
+    [
+     58.2903,
+     8.9535,
+     10.0203,
+     -12.7441
+    ],
+    [
+     59.6602,
+     8.9535,
+     10.0203,
+     -12.7693
+    ],
+    [
+     61.0301,
+     8.9535,
+     10.0203,
+     -12.7946
+    ],
+    [
+     62.4001,
+     8.9535,
+     10.0203,
+     -12.8198
+    ],
+    [
+     63.77,
+     8.9535,
+     10.0203,
+     -12.845
+    ],
+    [
+     65.14,
+     8.9535,
+     10.0203,
+     -12.8691
+    ]
+   ],
+   "access": [
+    "X153",
+    "X728",
+    "X729",
+    "X731",
+    "X1655",
+    "X1656"
+   ],
+   "grade": "F plan · fitted · equipment and access inferred"
+  },
+  {
+   "id": "F081",
+   "deck": "F",
+   "name": "Electric bath",
+   "kind": "P",
+   "box": [
+    54.1804,
+    56.91,
+    10.0203,
+    14
+   ],
+   "strip": [
+    [
+     54.1804,
+     10.0203,
+     13.7059,
+     -12.6685
+    ],
+    [
+     55.5452,
+     10.0203,
+     13.7376,
+     -12.6936
+    ],
+    [
+     56.91,
+     10.0203,
+     13.7659,
+     -12.7187
+    ]
+   ],
+   "access": [
+    "X1656"
+   ],
+   "grade": "F plan · fitted · equipment and access inferred"
+  },
+  {
+   "id": "F082",
+   "deck": "F",
+   "name": "Service trunk by the electric bath",
+   "kind": "V",
+   "box": [
+    56.91,
+    58.71,
+    10.0203,
+    14
+   ],
+   "strip": [
+    [
+     56.91,
+     10.0203,
+     13.7659,
+     -12.7187
+    ],
+    [
+     57.81,
+     10.0203,
+     13.7822,
+     -12.7353
+    ],
+    [
+     58.71,
+     10.0203,
+     13.7963,
+     -12.7519
+    ]
+   ],
+   "access": [
+    "X997"
+   ],
+   "grade": "F plan · fitted · equipment and access inferred"
+  },
+  {
+   "id": "F083",
+   "deck": "F",
+   "name": "Aft shampoo room",
+   "kind": "P",
+   "box": [
+    61.94,
+    65.14,
+    10.0203,
+    14
+   ],
+   "strip": [
+    [
+     61.94,
+     10.0203,
+     13.8273,
+     -12.8113
+    ],
+    [
+     63.0067,
+     10.0203,
+     13.8342,
+     -12.8309
+    ],
+    [
+     64.0733,
+     10.0203,
+     13.841,
+     -12.8505
+    ],
+    [
+     65.14,
+     10.0203,
+     13.8475,
+     -12.8691
+    ]
+   ],
+   "access": [
+    "X728"
+   ],
+   "grade": "F plan · fitted · equipment and access inferred"
+  },
+  {
+   "id": "A077",
+   "deck": "A",
+   "name": "Tank room",
+   "kind": "S",
+   "box": [
+    120,
+    125.75,
+    3.15,
+    6.25
+   ],
+   "strip": [
+    [
+     120.0,
+     3.15,
+     6.25,
+     0.8166
+    ],
+    [
+     121.4375,
+     3.15,
+     6.25,
+     0.82
+    ],
+    [
+     122.875,
+     3.15,
+     6.25,
+     0.8233
+    ],
+    [
+     124.3125,
+     3.15,
+     6.25,
+     0.8267
+    ],
+    [
+     125.75,
+     3.15,
+     6.25,
+     0.83
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1660"
+   ],
+   "grade": "14b · boundaries fitted · no entrance traced"
+  },
+  {
+   "id": "B064",
+   "deck": "B",
+   "name": "Return locker · port",
+   "kind": "S",
+   "box": [
+    117.47160000000001,
+    118.64,
+    -3.3,
+    -1.05
+   ],
+   "strip": [
+    [
+     117.4716,
+     -3.3,
+     -1.05,
+     -1.9325
+    ],
+    [
+     118.64,
+     -3.3,
+     -1.05,
+     -1.9297
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1661"
+   ],
+   "grade": "14b and Love · extent fitted"
+  },
+  {
+   "id": "B065",
+   "deck": "B",
+   "name": "Return locker · middle",
+   "kind": "S",
+   "box": [
+    117.47160000000001,
+    118.64,
+    -1.05,
+    1.25
+   ],
+   "strip": [
+    [
+     117.4716,
+     -1.05,
+     1.25,
+     -1.9325
+    ],
+    [
+     118.64,
+     -1.05,
+     1.25,
+     -1.9297
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1662"
+   ],
+   "grade": "14b and Love · extent fitted"
+  },
+  {
+   "id": "B066",
+   "deck": "B",
+   "name": "Return locker · starboard",
+   "kind": "S",
+   "box": [
+    117.47160000000001,
+    118.64,
+    1.25,
+    3.3
+   ],
+   "strip": [
+    [
+     117.4716,
+     1.25,
+     3.3,
+     -1.9325
+    ],
+    [
+     118.64,
+     1.25,
+     3.3,
+     -1.9297
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1663"
+   ],
+   "grade": "14b and Love · extent fitted"
+  },
+  {
+   "id": "B067",
+   "deck": "B",
+   "name": "Forward vent, fan and tank strip at third uptake",
+   "kind": "V",
+   "box": [
+    98.15,
+    100.88,
+    -3.3,
+    3.3
+   ],
+   "strip": [
+    [
+     98.15,
+     -3.3,
+     3.3,
+     -1.8916
+    ],
+    [
+     99.515,
+     -3.3,
+     3.3,
+     -1.8968
+    ],
+    [
+     100.88,
+     -3.3,
+     3.3,
+     -1.9021
+    ]
+   ],
+   "doors": [],
+   "access": [],
+   "grade": "14b and Love · extent fitted"
+  },
+  {
+   "id": "B068",
+   "deck": "B",
+   "name": "After vent, fan and tank strip at third uptake",
+   "kind": "V",
+   "box": [
+    113.38,
+    115.2372,
+    -3.3,
+    3.3
+   ],
+   "strip": [
+    [
+     113.38,
+     -3.3,
+     3.3,
+     -1.942
+    ],
+    [
+     114.3086,
+     -3.3,
+     3.3,
+     -1.9398
+    ],
+    [
+     115.2372,
+     -3.3,
+     3.3,
+     -1.9377
+    ]
+   ],
+   "doors": [],
+   "access": [],
+   "grade": "14b and Love · extent fitted"
+  },
+  {
+   "id": "B069",
+   "deck": "B",
+   "name": "Engine light and air trunk",
+   "kind": "V",
+   "box": [
+    127.71,
+    129,
+    -3.3,
+    3.3
+   ],
+   "strip": [
+    [
+     127.71,
+     -3.3,
+     3.3,
+     -1.9086
+    ],
+    [
+     129.0,
+     -3.3,
+     3.3,
+     -1.9056
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X185",
+    "X186"
+   ],
+   "grade": "14b and Love · extent fitted"
   }
  ],
  "links": [
@@ -64209,9 +64999,10 @@
     ]
    ],
    "width": 0.92,
-   "grade": "model · count documented · position inferred",
+   "grade": "model · count documented · position inferred · hinged stand-in",
    "spaces": [
-    "F007"
+    "F007",
+    "F011"
    ]
   },
   {
@@ -64235,18 +65026,18 @@
   },
   {
    "id": "X151",
-   "kind": "bulkhead",
-   "name": "E bulkhead",
+   "kind": "closed boundary",
+   "name": "E bulkhead · solid division",
    "points": [
     [
      "F",
      38.6356,
-     -5.03000020980835,
+     -5.03,
      "f"
     ]
    ],
-   "width": 0.92,
-   "grade": "temporary crossing · no opening in printed inquiry",
+   "width": null,
+   "grade": "closed · no opening in printed inquiry · former marker only",
    "spaces": [
     "F013",
     "F021"
@@ -64278,16 +65069,16 @@
    "points": [
     [
      "F",
-     56.0092,
-     -5.230000019073486,
-     "f"
+     54.1804,
+     9.4869,
+     "Bath"
     ]
    ],
-   "width": 0.92,
-   "grade": "temporary crossing · testimony places pair to starboard",
+   "width": 0.762,
+   "grade": "model · starboard pair documented · outer slide, sill datum and gear fit inferred",
    "spaces": [
-    "F021",
-    "F030"
+    "F023",
+    "F080"
    ]
   },
   {
@@ -64330,17 +65121,18 @@
   },
   {
    "id": "X156",
-   "kind": "bulkhead",
-   "name": "G bulkhead",
+   "kind": "closed boundary",
+   "name": "G bulkhead · solid division",
    "points": [
     [
      "F",
      73.3828,
-     -5.78
+     -5.78,
+     "f"
     ]
    ],
    "width": null,
-   "grade": "closed · no opening in printed inquiry",
+   "grade": "closed · no opening in printed inquiry · former marker only",
    "spaces": [
     "F030",
     "F039"
@@ -64882,7 +65674,7 @@
   },
   {
    "id": "X185",
-   "kind": "proposed",
+   "kind": "review",
    "name": "Emergency engine access",
    "points": [
     [
@@ -64897,15 +65689,15 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "projected route conflicts with B Deck light and air trunk · no opening traced",
    "spaces": [
     "C318",
-    "B029"
+    "B069"
    ]
   },
   {
    "id": "X186",
-   "kind": "proposed",
+   "kind": "review",
    "name": "Emergency engine access",
    "points": [
     [
@@ -64920,15 +65712,15 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "projected route conflicts with B Deck light and air trunk · no opening traced",
    "spaces": [
-    "B029",
+    "B069",
     "A057"
    ]
   },
   {
    "id": "X187",
-   "kind": "proposed",
+   "kind": "review",
    "name": "Emergency engine access",
    "points": [
     [
@@ -64943,7 +65735,7 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "unconfirmed · projected landing conflicts with cloakroom on 14b",
    "spaces": [
     "A057",
     "Boat066"
@@ -75411,66 +76203,67 @@
    "face": "a"
   },
   {
-   "id": "X727",
    "kind": "open edge",
-   "name": "Bath arch",
+   "name": "Bath opening",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 1.66,
    "points": [
     [
      "F",
-     60.98,
-     7.36
+     56.9,
+     3.7719
     ]
    ],
-   "grade": "model · fit inferred",
-   "width": 1.36,
    "spaces": [
     "F033",
     "F035"
    ],
-   "face": "a"
+   "face": "s",
+   "id": "X727"
   },
   {
-   "id": "X728",
    "kind": "threshold",
-   "name": "Changing room",
+   "name": "Aft shampoo room",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 0.88,
    "points": [
     [
      "F",
-     60.98,
-     10.1
+     62.58,
+     10.0203
     ]
    ],
-   "grade": "model · fit inferred",
-   "width": 0.91,
    "spaces": [
-    "F034",
-    "F035"
+    "F080",
+    "F083"
    ],
-   "face": "a"
+   "face": "s",
+   "id": "X728"
   },
   {
-   "id": "X729",
    "kind": "open edge",
-   "name": "Bath arch",
+   "name": "Bath opening",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 0.92,
    "points": [
     [
      "F",
-     67.2,
-     9.3
+     65.14,
+     9.48
     ]
    ],
-   "grade": "model · fit inferred",
-   "width": 1.28,
    "spaces": [
-    "F035",
+    "F080",
     "F037"
    ],
-   "face": "a"
+   "face": "a",
+   "id": "X729"
   },
   {
-   "id": "X730",
    "kind": "threshold",
    "name": "Hot room",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 0.89,
    "points": [
     [
      "F",
@@ -75478,32 +76271,31 @@
      9.3
     ]
    ],
-   "grade": "model · fit inferred",
-   "width": 0.89,
    "spaces": [
     "F037",
     "F038"
    ],
-   "face": "a"
+   "face": "a",
+   "id": "X730"
   },
   {
-   "id": "X731",
    "kind": "threshold",
-   "name": "Shampoo room",
+   "name": "Forward shampoo room",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 0.88,
    "points": [
     [
      "F",
-     58.8,
-     10.98
+     59.38,
+     10.0203
     ]
    ],
-   "grade": "model · fit inferred",
-   "width": 0.88,
    "spaces": [
-    "F036",
-    "F034"
+    "F080",
+    "F036"
    ],
-   "face": "a"
+   "face": "s",
+   "id": "X731"
   },
   {
    "id": "X732",
@@ -79324,11 +80116,11 @@
   {
    "id": "X931",
    "kind": "open edge",
-   "name": "First-class promenade 110 · starboard",
+   "name": "First-class promenade 111.5 · starboard",
    "points": [
     [
      "A",
-     110,
+     111.5,
      11.55
     ]
    ],
@@ -80540,7 +81332,7 @@
    "grade": "model · closed",
    "width": 0.56,
    "spaces": [
-    "F036"
+    "F082"
    ],
    "face": "s"
   },
@@ -80558,7 +81350,7 @@
    "grade": "model · closed",
    "width": 0.56,
    "spaces": [
-    "F035"
+    "F037"
    ],
    "face": "s"
   },
@@ -81252,17 +82044,17 @@
   },
   {
    "id": "X1036",
-   "kind": "door",
-   "name": "Darkroom and service",
+   "kind": "open edge",
+   "name": "Stewards’ return to lounge deck pantry",
    "points": [
     [
      "A",
-     115.0,
+     116.3344,
      3.15
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "14b · open return · width fitted",
+   "width": 2.2344,
    "spaces": [
     "A054",
     "A053"
@@ -81416,7 +82208,7 @@
      -3.3
     ]
    ],
-   "grade": "unconfirmed · no passage through casing",
+   "grade": "14b and Love · continuous casing boundary · no opening traced",
    "width": null,
    "spaces": [
     "B027",
@@ -81639,8 +82431,8 @@
   },
   {
    "id": "X1056",
-   "kind": "door",
-   "name": "Baths and lavatories · uptake and fan reserve",
+   "kind": "review",
+   "name": "Former bath point within D-46 · closed",
    "points": [
     [
      "D",
@@ -81648,10 +82440,10 @@
      -5.51
     ]
    ],
-   "grade": "inferred",
+   "grade": "old reservation · use the printed bedroom entrance",
    "width": null,
    "spaces": [
-    "D011",
+    "D119",
     "D007"
    ],
    "face": "p"
@@ -92788,6 +93580,366 @@
    ],
    "face": "f",
    "id": "X1644"
+  },
+  {
+   "kind": "door",
+   "name": "D-50",
+   "points": [
+    [
+     "D",
+     42.087,
+     -5.51
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D117",
+    "D007"
+   ],
+   "face": "p",
+   "id": "X1645"
+  },
+  {
+   "kind": "door",
+   "name": "D-48",
+   "points": [
+    [
+     "D",
+     38.875,
+     -5.51
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D118",
+    "D007"
+   ],
+   "face": "p",
+   "id": "X1646"
+  },
+  {
+   "kind": "door",
+   "name": "D-46",
+   "points": [
+    [
+     "D",
+     35.671,
+     -5.51
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D119",
+    "D007"
+   ],
+   "face": "p",
+   "id": "X1647"
+  },
+  {
+   "kind": "door",
+   "name": "D-44",
+   "points": [
+    [
+     "D",
+     32.408,
+     -5.51
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D120",
+    "D007"
+   ],
+   "face": "p",
+   "id": "X1648"
+  },
+  {
+   "kind": "door",
+   "name": "D-42",
+   "points": [
+    [
+     "D",
+     29.285,
+     -5.51
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D121",
+    "D007"
+   ],
+   "face": "p",
+   "id": "X1649"
+  },
+  {
+   "kind": "door",
+   "name": "D-49",
+   "points": [
+    [
+     "D",
+     40.697,
+     5.42
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D122",
+    "D008"
+   ],
+   "face": "s",
+   "id": "X1650"
+  },
+  {
+   "kind": "door",
+   "name": "D-47",
+   "points": [
+    [
+     "D",
+     37.464,
+     5.42
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D123",
+    "D008"
+   ],
+   "face": "s",
+   "id": "X1651"
+  },
+  {
+   "kind": "door",
+   "name": "D-45",
+   "points": [
+    [
+     "D",
+     34.322,
+     5.42
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D124",
+    "D008"
+   ],
+   "face": "s",
+   "id": "X1652"
+  },
+  {
+   "kind": "door",
+   "name": "D-43",
+   "points": [
+    [
+     "D",
+     31.197,
+     5.42
+    ]
+   ],
+   "grade": "model · Love 006 · width and hinge inferred",
+   "width": 0.7,
+   "spaces": [
+    "D125",
+    "D008"
+   ],
+   "face": "s",
+   "id": "X1653"
+  },
+  {
+   "kind": "review",
+   "name": "Uptake and after bath divisions",
+   "points": [
+    [
+     "D",
+     46.47,
+     -5.51
+    ]
+   ],
+   "grade": "Love 006 · unresolved",
+   "width": null,
+   "spaces": [
+    "D011",
+    "D007"
+   ],
+   "face": "p",
+   "id": "X1654"
+  },
+  {
+   "kind": "open edge",
+   "name": "Bath opening",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 1.04,
+   "points": [
+    [
+     "F",
+     55.98,
+     8.9535
+    ]
+   ],
+   "spaces": [
+    "F035",
+    "F080"
+   ],
+   "face": "s",
+   "id": "X1655"
+  },
+  {
+   "kind": "open edge",
+   "name": "Bath opening",
+   "grade": "model · F layout · opening and closure inferred",
+   "width": 0.86,
+   "points": [
+    [
+     "F",
+     55.31,
+     10.0203
+    ]
+   ],
+   "spaces": [
+    "F080",
+    "F081"
+   ],
+   "face": "s",
+   "id": "X1656"
+  },
+  {
+   "kind": "open edge",
+   "name": "Dressing recess",
+   "width": 1.15,
+   "grade": "model · F layout · entry inferred",
+   "points": [
+    [
+     "F",
+     63.34,
+     7.15
+    ]
+   ],
+   "spaces": [
+    "F034",
+    "F035"
+   ],
+   "face": "s",
+   "id": "X1657"
+  },
+  {
+   "kind": "door",
+   "name": "Lounge deck pantry",
+   "points": [
+    [
+     "A",
+     115.45,
+     6.25
+    ]
+   ],
+   "grade": "14b · clear width and hand fitted",
+   "width": 0.98,
+   "spaces": [
+    "A054",
+    "A015"
+   ],
+   "face": "s",
+   "id": "X1658"
+  },
+  {
+   "kind": "door",
+   "name": "Aft cloakroom",
+   "points": [
+    [
+     "A",
+     127.35,
+     6.25
+    ]
+   ],
+   "grade": "14b · clear width and hand fitted",
+   "width": 0.98,
+   "spaces": [
+    "A057",
+    "A017"
+   ],
+   "face": "s",
+   "id": "X1659"
+  },
+  {
+   "kind": "review",
+   "name": "Tank room entrance unresolved",
+   "points": [
+    [
+     "A",
+     122.875,
+     6.25
+    ]
+   ],
+   "grade": "review position only · no door traced on 14b",
+   "width": null,
+   "spaces": [
+    "A077"
+   ],
+   "face": "s",
+   "id": "X1660"
+  },
+  {
+   "id": "X1661",
+   "kind": "open edge",
+   "name": "Return locker · port",
+   "points": [
+    [
+     "B",
+     117.47160000000001,
+     -2.2
+    ]
+   ],
+   "grade": "14b · Love opening · clear width fitted · closure unknown",
+   "width": 0.84,
+   "spaces": [
+    "B064",
+    "B028"
+   ],
+   "face": "f"
+  },
+  {
+   "id": "X1662",
+   "kind": "open edge",
+   "name": "Return locker · middle",
+   "points": [
+    [
+     "B",
+     117.47160000000001,
+     0.12
+    ]
+   ],
+   "grade": "14b · Love opening · clear width fitted · closure unknown",
+   "width": 0.84,
+   "spaces": [
+    "B065",
+    "B028"
+   ],
+   "face": "f"
+  },
+  {
+   "id": "X1663",
+   "kind": "open edge",
+   "name": "Return locker · starboard",
+   "points": [
+    [
+     "B",
+     117.47160000000001,
+     2.27
+    ]
+   ],
+   "grade": "14b · Love opening · clear width fitted · closure unknown",
+   "width": 0.84,
+   "spaces": [
+    "B066",
+    "B028"
+   ],
+   "face": "f"
   }
  ]
 }

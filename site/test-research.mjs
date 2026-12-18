@@ -16,10 +16,15 @@ try{
    const input=page.locator('input'),select=page.locator('select')
    await select.selectOption(String(latest))
    assert(await page.locator('li').count()>0)
-   for(const n of [22,23,24,25,291,292,294,303,305,309,310,312,313,315,317,321])if(n<=latest){
+   for(const n of [22,23,24,25,291,292,294,303,305,309,310,312,313,315,317,321,323])if(n<=latest){
      await select.selectOption(String(n))
      const diagram=page.locator('a[href="plan-'+n+'.svg"]')
      await diagram.waitFor()
+     if(n===323){
+       const trial=page.locator('a.trial323')
+       assert.equal(await trial.getAttribute('href'),'c-deck-323/')
+       assert.equal(await trial.locator('img').getAttribute('src'),'plan-323.svg')
+     }
      assert.equal(await diagram.evaluate(a=>new Promise(resolve=>{
        const img=new Image()
        img.onload=()=>resolve(img.naturalWidth>0&&img.naturalHeight>0)

@@ -3,6 +3,7 @@ from math import pi,sin,cos
 from service_stair import limits
 from skin import zone
 from fittings import Parts
+import pantry325 as service
 
 def rooms(q,routes,solid,box,face):
     p=q.publicA
@@ -20,7 +21,7 @@ def rooms(q,routes,solid,box,face):
     for a,b,l,r in q.lounge+[(smoke,end,-q.smokeBase,q.smokeBase)]:
         box('shell','chalk',(l+r)/2,(a+b)/2,z+high-.061,r-l,b-a,.046)
     for a,b,l,r in [(start,step,3.15,6.8),(step,fore,3.15,5.05),
-                    (aft,110,-5.35,-3.15),(aft,110,3.15,5.35),(120,hall,-7.2,-3.15)]:
+                    (aft,110,-5.35,-3.15),(aft,service.BAR_END,3.15,5.35),(120,hall,-7.2,-3.15)]:
         box('shell','chalk',(l+r)/2,(a+b)/2,z+low-.085,r-l,b-a,.055)
     routes['publicA']=[]
     routes['barService']=[]
@@ -112,14 +113,22 @@ def rooms(q,routes,solid,box,face):
     wall(110,-5.35,-5)
     wall(-4.948,110,q.stewards[3]-.65,side=True)
     wall(-4.948,q.stewards[3]+.65,120,side=True)
-    # Starboard bar and darkroom are not a second passenger corridor.
-    solid('A',109.9,110,3.15,5.35,low)
-    solid('A',110,a,3.15,5,low)
-    solid('A',b,120,3.15,5,low)
-    wall(5.298,aft,110,side=True)
+    # 14b. The lounge deck pantry opens at the stewards’ return.
+    # Separate it from the cloakroom by the full tank room.
+    routes['pantry325']=[]
+    start325,outer,divide=service.BAR_END,service.OUTER,service.TANK_END
+    wall(5.298,aft,start325,side=True)
+    wall(start325,3.15,outer)
+    wall(outer,start325,120,[(service.PANTRY,service.WIDTH,'Lounge deck pantry')],
+         side=True,group='pantry325')
+    wall(outer,divide,hall,[(service.CLOAK,service.WIDTH,'Aft cloakroom')],
+         side=True,group='pantry325')
+    for u,v in [(start325,120),(divide,hall)]:
+        box('shell','chalk',(3.15+outer)/2,(u+v)/2,z+low-.085,outer-3.15,v-u,.055)
     wall(120,-7.2,-5)
     wall(-7.148,120,hall,side=True)
-    solid('A',120,hall,-3.15,7.2,low)
+    solid('A',120,hall,-3.15,3.15,low)
+    solid('A',120,divide,3.15,outer+.052,low)
     wall(hall,-9.05,9.05,[(x,1.49,'After Grand gallery')])
     # Two independent plate-glass doorways to the U-shaped smoking room.
     wall(smoke,-q.smokeBase,q.smokeBase,[(sign*p['smokeDoor'],1.49,'Smoking room '+name)

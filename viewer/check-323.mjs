@@ -1,0 +1,243 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {walk323,passage323} from './walk323.js'
+import {load323,groups} from './load323.js'
+import {DoubleSide,Raycaster,Vector3,Matrix4,Box3} from 'three'
+import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
+import {floor,nav} from './walk.js'
+import validator from 'gltf-validator'
+const path='output/c-deck-323/'
+const site=process.argv.includes('--publish')?'dist/pages/research/c-deck-323/':path+'site/'
+const data=JSON.parse(readFileSync(site+'trial.json'))
+assert.deepEqual(data,JSON.parse(readFileSync(path+'trial.json')))
+assert.equal(Object.keys(data.doors).length,84)
+assert.equal(data.fixtures.length,319)
+const {doors,clear,room,advance,set}=walk323(data)
+let walks=0
+for(const id of Object.keys(data.links)){
+ const [s,x,axis]=passage323(id,data)
+ const d=doors[id]
+ assert.equal(clear(x,s),!d,id)
+ if(d)set(d,1)
+ for(const sign of [-1,1])for(const speed of [1,3,6]){
+   const dx=axis==='x'?sign*.4:0,ds=axis==='s'?sign*.4:0
+   const p={x:x-dx,s:s-ds}
+   assert(clear(p.x,p.s),id)
+   const n=Math.ceil(.8/(speed*1.4*.08))
+   for(let j=0;j<n;j++)advance(p,2*dx/n,2*ds/n)
+   assert(Math.hypot(p.x-x-dx,p.s-s-ds)<.001,id)
+   walks++
+ }
+ if(d)set(d,0)
+}
+assert.equal(walks,606)
+for(const d of Object.values(doors))set(d,1)
+const starts=[[-5.8,51],[5.8,51],[-7.68,65.55],[7.68,65.55]]
+// From a single crossing, test access to each berth with the leaves open.
+// Keep the same flooded positions for physically reachable eye probes.
+const inventory={},sides=[]
+for(const t of data.fixtures)(inventory[t[0]]??=[]).push([t,100])
+const grid=.05
+const seen=new Set(),todo=[[0,20.8]],rooms=new Set()
+while(todo.length){
+ const [x,s]=todo.pop()
+ const key=Math.round(s/grid)*1000+Math.round(x/grid)
+ if(seen.has(key))continue
+ seen.add(key)
+ if(!clear(x,s))continue
+ const n=room(x,s)
+ if(n)rooms.add(n)
+ if(Math.abs(x)>6.4)sides.push([x,s,n])
+ for(const item of inventory[n]??[]){
+   const [,,u,v,w,d]=item[0]
+   item[1]=Math.min(item[1],Math.hypot(Math.max(0,Math.abs(x-u)-w/2),Math.max(0,Math.abs(s-v)-d/2)))
+ }
+ todo.push([x+grid,s],[x-grid,s],[x,s+grid],[x,s-grid])
+}
+const fits=Object.values(inventory).flat()
+const beds=fits.filter(([[,k]])=>k==='Bed')
+assert.equal(beds.length,100)
+assert(beds.every(([,distance])=>distance<=.35))
+assert.equal(fits.length,319)
+assert(fits.every(([,distance])=>distance<=.75))
+console.log('All 100 lower beds within 350 mm and 319 fittings within 750 mm of a reached location')
+assert.equal(rooms.size,104)
+assert.deepEqual(Object.keys(data.cells).filter(r=>!rooms.has(r)).sort(),data.fronts.map(r=>r[0]).sort())
+for(const [x,s] of starts)assert(clear(x,s)&&room(x,s))
+for(const group of groups){
+ const raw=readFileSync(path+group+'.glb')
+ const report=await validator.validateBytes(new Uint8Array(raw))
+ assert.equal(report.issues.numErrors+report.issues.numWarnings,0)
+}
+const scene=await load323(name=>readFileSync(site+name))
+const all=[]
+scene.traverse(m=>{
+ if(!m.isMesh)return
+ m.material.side=DoubleSide
+ m.geometry.boundsTree=new MeshBVH(m.geometry)
+ m.raycast=acceleratedRaycast
+ all.push(m)
+})
+const ray=(x,y,s,a,b,c,d)=>{
+ const cast=new Raycaster(new Vector3(x,y,s),new Vector3(a,b,c),0,d)
+ cast.firstHitOnly=true
+ return cast.intersectObjects(all,false).find(hit=>hit.object.visible)
+}
+function pose(d){
+ const m=scene.getObjectByName(d.id)
+ m.position.set(d.pose.x,d.z,d.pose.s)
+ m.rotation.set(0,d.pose.angle,0)
+ m.updateMatrixWorld(true)
+}
+for(const d of Object.values(doors)){
+ const {x,s,z,axis}=d
+ const ds=axis==='s'?1:0,dx=1-ds
+ const r=ray(x-dx*.32,z+1.45,s-ds*.32,dx,0,ds,.64)
+ assert.equal(r?.object.parent.name,d.id)
+}
+for(const d of Object.values(doors))pose(d)
+const bad=[]
+let supports=0
+for(const id of Object.keys(data.links)){
+ const [s,x,axis]=passage323(id,data)
+ const ds=axis==='s'?1:0,dx=1-ds
+ for(const step of [-.26,0,.26]){
+  const a=x-ds*step,b=s+dx*step
+  const h=floor(a,-b,'C')
+  for(const height of [.18,.46,.75,1.15,1.44,1.65,1.92]){
+    const r=ray(a-dx*.4,h+height,b-ds*.4,dx,0,ds,.8)
+    if(r)bad.push([id,r.object.name,step,height])
+  }
+  for(const dist of [-.35,0,.35]){
+   const u=a+dx*dist,v=b+ds*dist
+   const y=floor(u,-v,'C')
+   const lower=ray(u,y+.06,v,0,-1,0,.12)
+   const upper=ray(u,y+.06,v,0,1,0,3)
+   if(!(lower&&upper&&Math.abs(lower.distance-.06)<.003&&upper.distance>1.92))bad.push([id,u,v,lower?.object.name,upper?.object.name])
+   supports++
+  }
+ }
+}
+assert.equal(supports,909)
+assert.deepEqual(bad,[])
+console.log(walks,'directed walks,',rooms.size,'connected areas,',supports,'floor and ceiling checks')
+for(const f of all.filter(m=>m.name.startsWith('Fitted'))){
+ const flags=all.filter(m=>!m.name.startsWith('Fitted')&&!m.name.endsWith('floor')).filter(m=>f.geometry.boundsTree.intersectsGeometry(m.geometry,m.matrixWorld))
+ assert(flags.every(m=>m.name==='Study323_wall'))
+}
+const contacts=JSON.parse(readFileSync(path+'contacts.json'))
+assert.deepEqual(contacts.adjacent,[])
+assert.deepEqual(contacts.wall_touches,contacts.joints)
+assert(contacts.joints.every(([,k,,,d])=>k==='Bed'?d>=.045:k==='WC'&&d>=.046))
+console.log(contacts.joints.length,'fitted wall contacts, no fixture pairs intersect')
+const lights=nav.cabinLights.filter(l=>l.s>18&&l.s<73)
+assert.equal(lights.length,61)
+function sight(p,x,eye,station,blocked=[]){
+ const range=station==null?3.4:7.8
+ for(const dt of [0,-.2,.2])for(const dy of [0,-.35,-.2,.2,.35]){
+   const s=p.s+dt*p.width
+   const v=station??s
+   const h=floor(x,-v,'C')+eye
+   const cast=new Raycaster(new Vector3(x,p.z+p.height*dy,s),new Vector3(p.hand,0,0),0,range)
+   const pane=cast.intersectObject(scene.getObjectByName('Study323_glass'),false)[0]
+   if(!pane)continue
+   const d=pane.point.clone().sub(new Vector3(x,h,v)).normalize()
+   const hit=ray(x,h,v,d.x,d.y,d.z,range)
+   if(hit?.object===pane.object&&hit.point.distanceTo(pane.point)<.001)return true
+   blocked.push(hit?.object.name)
+ }
+ return false
+}
+function reachableEyes(){
+ const missed=[]
+ for(const p of lights){
+   const options=[]
+   const owner=room(12.56*p.hand,p.s)
+   for(const [x,s,n] of sides){
+     const ds=Math.abs(s-p.s)
+     if(x*p.hand<6.4||ds>1.98||(!owner?.includes('locker')&&n!==owner))continue
+     const score=ds+Math.abs(x*p.hand-11.1)
+     options.push([score,x,s,n])
+   }
+   options.sort((a,b)=>a[0]-b[0])
+   const probes=[]
+   for(const [,x,s,n] of options){
+      if(probes.some(([u,v])=>Math.hypot(u-x,v-s)<.23))continue
+      probes.push([x,s,n])
+      if(probes.length>=66)break
+   }
+   for(const eye of [1.15,1.65]){
+      if(!probes.some(([x,s])=>sight(p,x,eye,s)))missed.push([p.hand,p.s,eye,probes[0]?.[2]])
+   }
+ }
+ return missed
+}
+function evaluate(){
+ const obstruct=[]
+ for(const p of lights){
+  const x=11.1*p.hand
+  for(const eye of [1.15,1.65]){
+   const items=[]
+   if(!sight(p,x,eye,null,items))obstruct.push([p.hand,p.s,eye,[...new Set(items)]])
+  }
+ }
+ return obstruct
+}
+const high=evaluate()
+const screen=scene.getObjectByName('Study323_screen')
+screen.visible=false
+const low=evaluate()
+assert.deepEqual(reachableEyes(),[])
+screen.visible=true
+console.log('Low fronts reveal 61 lights at both heights from reached eye points. High screens block',high.length/2,'lights at fixed stations.')
+assert.equal(high.length,18)
+assert.equal(data.fronts.length,9)
+for(const [,a,b,x] of data.fronts){
+  const obs=high.filter(([hand,s])=>s>a&&s<b&&hand===Math.sign(x))
+  assert.deepEqual(obs.map(r=>r[2]),[1.15,1.65])
+  for(const r of obs)assert.deepEqual(r[3],['Study323_screen'])
+}
+assert.deepEqual(low,[])
+const sweep=[]
+for(const d of Object.values(doors)){
+ const group=scene.getObjectByName(d.id)
+ for(let i=0;i<=45;i++){
+   set(d,i/45)
+   pose(d)
+   for(const m of group.children){
+    for(const body of all){
+      if(body.parent!==scene)continue
+      if(body.geometry.boundsTree.intersectsGeometry(m.geometry,m.matrixWorld)){
+        sweep.push([d.id,i,body.name,m.name])
+      }
+    }
+   }
+ }
+}
+assert.deepEqual(sweep,[])
+let pairs=0,combinations=0
+const nearby=[]
+const motions=Object.values(doors).map(d=>{
+ const group=scene.getObjectByName(d.id)
+ const steps=[]
+ for(let i=0;i<=45;i++){
+   set(d,i/45)
+   pose(d)
+   const box=new Box3().setFromObject(group)
+   steps.push({box,matrix:group.matrixWorld.clone(),inverse:group.matrixWorld.clone().invert()})
+ }
+ return {d,group,steps}
+})
+for(const [i,a] of motions.entries())for(const b of motions.slice(0,i)){
+ if(Math.hypot(a.d.s-b.d.s,a.d.x-b.d.x)>1.2*(data.links[a.d.id][3]+data.links[b.d.id][3]))continue
+ pairs++
+ for(const [i,u] of a.steps.entries())for(const [j,v] of b.steps.entries()){
+  combinations++
+  if(!u.box.intersectsBox(v.box))continue
+  const inverse=new Matrix4().multiplyMatrices(u.inverse,v.matrix)
+  if(a.group.children.some(l=>b.group.children.some(r=>l.geometry.boundsTree.intersectsGeometry(r.geometry,inverse))))nearby.push([a.d.id,b.d.id,i,j])
+ }
+}
+assert.deepEqual(nearby,[])
+assert.equal(combinations,pairs*46*46)
+console.log('84 leaves × 46 poses,',pairs,'pairs,',combinations,'comparisons clear')

@@ -7,10 +7,10 @@ FT=.3048
 START=-36.65
 LENGTHS=[46,45,51,51,54,57,57,57,60,36,69,57,63,54,57,36]
 LIMITS=dict(zip('^ABCDEFGHJKLMNOP$', [START]+[round(START+v*FT,4) for v in accumulate(LENGTHS)]))
-# Legacy atlas slots, in Hold, Orlop, F and E order. F Deck E and G
-# are disputed placeholders (studies 290, 300), not historical counts.
+# Hold, Orlop, F and E order. The printed F Deck column has ten doors.
+# Keep the superseded E and G slots separately as closed boundaries.
 # The additional D tunnel door is separate.
-DOORS={'C':'0010','D':'1010','E':'1010','F':'1020','G':'1010',
+DOORS={'C':'0010','D':'1010','E':'1000','F':'1020','G':'1000',
        'H':'1020','J':'1020','K':'1002','L':'1002','M':'1012','N':'1112','O':'1001'}
 LEVELS={'Bunker':'G','ForeLower':'Lower','Cargo':'Hold','AftStore':'Orlop','Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
@@ -64,6 +64,11 @@ def connections(q,nav,layout):
     # passages through the bunkers carry their closures at the aft end.
     for letter,counts in DOORS.items():
         for d,count in zip(['Hold','Orlop','F','E'],counts):
+            if d=='F' and letter in 'EG':
+                assert count=='0'
+                x=-5.03 if letter=='E' else -5.78
+                link('closed boundary',letter+' bulkhead · solid division',[d,LIMITS[letter],x,'f'],
+                     None,None,'closed · no opening in printed inquiry · former marker only')
             for x in {0:[],1:[0 if d in ('Hold','Orlop') else -5.78],2:[-5.78,5.78]}[int(count)]:
                 s=LIMITS[letter]+(9*FT if d=='Hold' and letter in 'EFGHJ' else 0)
                 if letter=='D' and d=='Hold':
@@ -83,14 +88,14 @@ def connections(q,nav,layout):
                     else:x=passage['starboard'][2 if bypass else 0]
                     link('bulkhead',letter+' bulkhead',[d,s,x,'E'],None,None,
                          'count documented · passage centre inferred')
-                elif d=='F' and x<0 and letter in 'DEF':
+                elif d=='F' and letter=='F' and x<0:
+                    # Preserve X153 during automatic proposals. Apply its
+                    # starboard fit with the F080 return in build.py.
+                    link('bulkhead','F bulkhead',[d,s,-5.23,'f'],None,.92,'superseded port marker')
+                elif d=='F' and letter=='D':
                     leaf=next(t for t in nav['leaves'] if t['label']=='F Deck · Service division' and abs(t['s']-s)<.001)
-                    grade={'D':'model · count documented · position inferred',
-                           'E':'temporary crossing · no opening in printed inquiry',
-                           'F':'temporary crossing · testimony places pair to starboard'}[letter]
-                    link('bulkhead',letter+' bulkhead',[d,s,leaf['x'],'f'],None,.92,grade)
-                elif d=='F' and letter=='G':
-                    link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'closed · no opening in printed inquiry')
+                    link('bulkhead','D bulkhead',[d,s,leaf['x'],'f'],None,.92,
+                         'model · count documented · position inferred · hinged stand-in')
                 else:link('bulkhead',letter+' bulkhead',[d,s,x],None,None,'count documented · position inferred')
     s=LIMITS['D']+9*FT
     link('bulkhead','D second tunnel closure',['Hold',s,0,'Pipe'],None,.96,'model · documented pair · fit inferred')

@@ -228,8 +228,10 @@ def joinery(batches,deck,register,q):
             for s in [77.1,80.1]:frame(part('Reading',8.65,s,'A',.78),1.17,1.53,False,4)
         else:
             for s in [77.15,79.9,82.65,85.4]:frame(part('Saloon',5.05,s,'A',.765),.8,1.56,True,3)
-        for s in [111.5,113.6,115.6,121.2,123.35,125.45,127.5]:
-            if side<0 and abs(s-q.stewards[3])<1.3:continue
+        # Only the port wall has the Lounge cutouts in glazing219.
+        # Mirroring them left floating frames across the pantry threshold.
+        for s in ([111.5,113.6,115.6,121.2,123.35,125.45,127.5] if side<0 else []):
+            if abs(s-q.stewards[3])<1.3:continue
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
         for s in q.courtLights:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)

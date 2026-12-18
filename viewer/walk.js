@@ -289,8 +289,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['GALLERY','Spectators · squash gallery',-1.36,19.89,.28,-.46,'Gallery'],
  ['RACKETS','Racquets stair entrance',5.82,21.28,-.95,-.24,'d'],
  ['POOL','Swimming bath',10.1,51.08,0,-.27,'Bath'],
- ['FOUNTAIN','Cooling room · fountain and dressing table',9.7,63.66,Math.PI,-.17,'Bath'],
- ['BATHS','Turkish baths · cooling room',9.85,66.55,0,-.1,'Bath'],
+ ['FOUNTAIN','Cooling room · fountain',7.48,56.9,0,-.32,'Bath'],
+ ['BATHS','Turkish baths · cooling room',7.48,61.4,0,-.1,'Bath'],
  ['BENTRY','B Deck · forward entrance',-3.71,16.35,Math.PI,-.15,'B'],
  ['B16','B-16 · port forward cabin',-11.41,26.54,Math.PI,-.27,'B'],
  ['B17','B-17 · starboard forward cabin',11.41,26.54,Math.PI,-.27,'B'],
@@ -564,6 +564,8 @@ views.push(['D Deck · Forward port alley',-6.125,-48.82,0,-.14,'d'],
 shortcuts.push('DPORT299','DCROSS299')
 views.push(['D Deck · First-class baths',-.44,-26.38,0,-.11,'d'])
 shortcuts.push('DBATH316')
+views.push(['D Deck · D-46 entrance',-6.125,-35.671,Math.PI/2,-.13,'d'])
+shortcuts.push('DROOM326')
 for(const [key,entry,s,eye] of nav.forward320){
  views.push(['D Deck · First-class side passage '+key,eye,-s,Math.sign(entry)*Math.PI/2,.03,'d'])
  shortcuts.push('LANE320'+key)
@@ -571,6 +573,12 @@ for(const [key,entry,s,eye] of nav.forward320){
 views.push(['E Deck · Linen stair to F',-5.36,-38.3,Math.PI,-.52,'E'],
            ['E Deck · Galley staff stair to F',-5.58,-73.55,0,-.52,'E'])
 shortcuts.push('LINEN300','COOKS300')
+views.push(['B Deck · Stewards’ return lockers',.12,-(nav.lockers328[0][1]-.57),Math.PI,-.37,'B'])
+shortcuts.push('LOCKERS328')
+for(const [name,,s,,,x] of nav.side330){
+ views.push(['B Deck · '+name,x,-(s+.65),0,-.41,'B'])
+ shortcuts.push(x<0?'PORT330':'STBD330')
+}
 views.push(['D Deck · After second-class alleys',0,-178.85,Math.PI/2,-.12,'j'],
            ['D Deck · Between hatches 5 and 6',-3.65,-191.98,Math.PI/2,-.12,'j'])
 shortcuts.push('AFTER306','CROSS306')
@@ -587,6 +595,10 @@ for(const {key,view} of covers318){
 // The orlop door is documented, its transverse station is a trial.
 views.push(['No. 5 · Bulkhead N · refrigerator door study',-1.2192,-179.90,0,-.29,'AftStore'])
 shortcuts.push('COLD321')
+for(const [i,[,s,x,,label]] of nav.pantry325.entries()){
+ views.push(['A Deck · '+label,x+1.8,-s,-Math.PI/2,-.12,'A'])
+ shortcuts.push(i?'CLOAK325':'PANTRY325')
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -737,12 +749,26 @@ export function zone(x,y,level='W'){
    if(s>=23.83&&s<25.88&&x> -5.51&&x<3.02)
      return 'D Deck · Forward bath '+(1+[-3.04,-1.01,1.055].filter(u=>x>u).length)
    if(s>26.88&&s<30.41&&x> -3.04&&x<3.02)return 'D Deck · Forward gentlemen’s lavatory'
+   const room=nav.rooms326.find(([,a,b,l,r])=>x>=l&&x<=r&&s>=a&&s<=b)
+   if(room)return 'D Deck · '+room[0]+' · First-class cabin'
    const branch=nav.forward320.find(([,edge,t])=>x/edge>=1&&Math.abs(s-t)<.43)
    if(branch)return 'D Deck · First-class side passage '+branch[0]
    return x<0?'D Deck · Forward port alley':'D Deck · Racquets passage'
  }
  if(level==='8')return 'Bath stair · intermediate landing'
- if(level==='Bath')return 'F Deck · '+(s<q.passage.bathPassage[2]?'Swimming bath':s<q.passage.bathUpperF?'Bath passage':s<60.98?x<8.45?'Bath lobby':s<58.8?'Shampoo room':'Changing room':s<67.2?'Cooling room':s<70.52?'Temperate room':x>11.16?'Steam room':'Hot room')
+ if(level==='Bath'){
+   const t=q.turkish,[electric,trunk,split,hot]=t.breaks
+   const label=s<q.passage.bathPassage[2]?'Swimming bath':
+     s<q.passage.bathUpperF?'Bath passage':
+     s>=70.52?x>11.16?'Steam room':'Hot room':
+     s>=hot?'Temperate room':
+     x<t.lining?'Bath lobby':
+     x<t.lane[0]?s>=t.dress&&x<7.15?'Dressing recess':'Cooling room':
+     x<t.lane[1]?'Bath side passage':
+     s<electric?'Electric bath':s<trunk?'Service trunk':
+     s<split?'Forward shampoo room':'Aft shampoo room'
+   return 'F Deck · '+label
+ }
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
@@ -800,6 +826,14 @@ export function zone(x,y,level='W'){
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  const {smoke,library,saloon}=q.secondClass
  if(level==='B'){
+   if(s>nav.side330[0][2]&&s<nav.lockers328[0][1]){
+     const side=nav.side330.find(([,,,l,r])=>x>l&&x<r)
+     if(side)return 'B Deck · '+side[0]+' approach'
+   }
+   if(s>=nav.lockers328[0][1]&&s<nav.lockers328[0][2]){
+     const locker=nav.lockers328.find(([,,,l,r])=>x>l&&x<r)
+     if(locker)return 'B Deck · '+locker[0]
+   }
    const forward=forwardRoom(x,s)
    if(forward)return 'B Deck · '+forward[0]+' · inferred'
    if(s>18.12&&s<48&&(ax<9.53||s>26.08))return 'B Deck · forward passage'
@@ -830,7 +864,7 @@ export function zone(x,y,level='W'){
    return x>8.82?'B Deck · Café Parisien':'B Deck · À la carte restaurant'
  }
  if(typeof level==='number')return nav.stairs[level][0]+' stairs'
- if('wdCBA'.includes(level)&&Math.abs(y+q.stewards[3])<1.7&&Math.abs(x)<4.5)
+ if('wdCBA'.includes(level)&&Math.abs(y+q.stewards[3])<1.7&&Math.abs(x)<4.5&&!(level==='A'&&x>3.15))
    return 'Crew stair · '+(level==='w'?'E':level.toUpperCase())+' Deck'
  if(level==='A'){
    const {forward:[start,step,alcove,bend,fore],loungeEnd,afterHall:[hall,smoke]}=q.publicA
@@ -839,7 +873,11 @@ export function zone(x,y,level='W'){
    if(s>=start&&s<fore&&x>3.15&&x<(s<step?6.8:5.05))return 'A Deck · starboard gallery'
    if(s>=fore&&s<loungeEnd&&ax<8.65)return 'A Deck · first-class lounge'
    if(s>=loungeEnd&&s<hall&&x< -3.15&&ax<(s<110?5.35:s<120?5:7.2))return 'A Deck · port gallery'
-   if(s>=loungeEnd&&s<110&&x>3.15&&x<5.35)return 'A Deck · bar lobby'
+   if(s>=loungeEnd&&s<111.5&&x>3.15&&x<5.35)return 'A Deck · bar lobby'
+   if(x>3.15&&x<nav.pantry325[0][2]){
+     if(s>=111.5&&s<120)return 'A Deck · lounge deck pantry'
+     if(s>=125.75&&s<hall)return 'A Deck · aft cloakroom'
+   }
    if(s>=q.publicA.hearth&&s<157.8&&ax<3.15)return x<q.smokeBar.divide?'A Deck · smokeroom bar':'A Deck · smokeroom pantry'
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
@@ -1224,6 +1262,8 @@ export function ladder(pos){
 export function guidance(pos){
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(label==='A Deck · lounge deck pantry')return 'Starboard to the promenade · inboard to the stewards’ stair'
+ if(label==='A Deck · aft cloakroom')return 'Return to the starboard promenade · no passage through the tank room'
  if(pos.level==='A'&&pos.x< -3.3&&pos.x> -8.65&&s>65.9&&s<75.4)
    return 'Forward for the Grand vestibule · outboard to pass the reading room'
  if(pos.level==='A'&&s>=55.92&&s<=61.25&&a>3.2&&a<4.48)
@@ -1302,6 +1342,7 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='d'&&-pos.y<48){
+   if(label.includes('First-class cabin'))return 'Leave by the alley door · turn aft towards the Grand'
    if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'
    if(Math.abs(pos.y+26.38)<=.5)return 'Starboard for the racquets stair · aft on either side to the Grand'
    if(pos.x<0)return 'Aft to the Grand · cross to starboard for the racquets stair'
@@ -1313,9 +1354,14 @@ export function guidance(pos){
  if(pos.level==='8')return 'Turn to starboard for F Deck or aft for E Deck'
  if(pos.level==='e'&&s>q.grandCurves.lower.foot)return 'Centre stair up to D Deck · port stair down to the baths'
  if(pos.level==='Bath'){
-   if(s<q.passage.bathPassage[2])return 'Aft door by the showers · turn to port for the sliding door to the stair'
-   if(s<q.passage.bathUpperF)return 'Pool door forward near the starboard end · sliding door aft near the port end'
-   if(s<60.98&&pos.x<8.45)return 'Forward through the sliding door to the pool · aft for cooling · climb to port for the Grand'
+   if(s<q.passage.bathPassage[2])return 'Aft door by the showers · straight on for the baths or turn to port for the stair'
+   if(s<q.passage.bathUpperF)return 'Two sliding doors aft · stair to port, bath side passage to starboard'
+   if(pos.x<q.turkish.lining)return 'Sliding door forward for the pool · cooling to starboard · stairs to port'
+   if(s<q.turkish.breaks[3]){
+     if(pos.x>q.turkish.lane[1])return 'Return to port to reach the side passage'
+     if(pos.x>q.turkish.lane[0])return 'Pool forward through the sliding door · cooling to port · temperate room aft'
+     return 'Stair lobby to port · side passage to starboard near the forward end'
+   }
    return 'Forward to the stair lobby · aft to the temperate and hot rooms'
  }
  if(pos.level==='ER'){
@@ -1354,6 +1400,9 @@ export function guidance(pos){
  if(label.includes('verandah café'))return 'Return aft through the opening to the promenade and boat deck ladders'
  if(label==='Boat Deck · wing cab')return 'Return inboard along the bridge wing to the wheelhouse'
  if(label==='Chart room'||label==='Pilot’s room')return 'Return forward through the doorway to the wheelhouse'
+ if(label.startsWith('B Deck · Stair locker'))
+   return 'Side locker toward the bow · cross between the cabin alleys behind the stair'
+ if(label.startsWith('B Deck · Return locker'))return 'Step forward to the stewards’ crossing · both cabin alleys are open'
  if(label.startsWith('Crew stair'))return pos.level==='w'?'Cross to starboard to climb · exit port to E passage':'Climb from port · descend from starboard · walk around the aft rail to change sides'
  if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
  if(label.includes('class division'))return 'Door open for inspection · first class forward · second-class promenade outboard'
@@ -1502,6 +1551,8 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
  ['MESS282','Boat Deck · Officers’ mess',5.89,112.72,'T',0,-.14],
  ['BATH277','E Deck · port descent to the baths',q.bathStair[2]-q.bathStair[3]/2,eCross,'e',0,-.56],
+ ['ELECTRIC322','F Deck · Electric bath',10.72,55.31,'Bath',1.74,-.31],
+ ['BATH327','F Deck · outer watertight door',9.4869,55.44,'Bath',0,-.44],
  ['BATH305','F Deck · sliding door to the bath passage',3.18,57.19,'Bath',-.27,-.24],
  ['LOBBY277','F Deck · baths landing',3.5,q.bathStair[0],'Bath',-Math.PI/2,.15],
  ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
@@ -1513,7 +1564,7 @@ for(const [id,title,x,s,k,yaw,pitch] of [
  ['PROM267','A Deck · port walk by the uptake',-4.2,68.9,'A',-.46,-.10],
  ['VEST268','A Deck · port Grand vestibule',-7.62,67.10,'A',0,-.11],
  ['PORT263','E Deck · Scotland Road side light',-12.20,126.10438,'E',-1.434297,.108071],
- ['PORT264','F Deck · Cairo screen',12.30,61.55774011,'Bath',1.26217283,.08569773],
+ ['PORT264','F Deck · forward shampoo room light',12.30,61.55774011,'Bath',1.26217283,.08569773],
  ['PORT260','F Deck · forward third-class bunks',-8.30,15.71973,'f',-1.4485,-.07233],
  ['PORT255','F Deck · assistant engineer’s side light',12,120.45,'l',1.52205,-.14125],
  ['PORT250','D Deck · entrance sidelight',12.29,48.275,'d',Math.PI/2,.10],

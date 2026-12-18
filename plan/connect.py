@@ -8,7 +8,7 @@ def propose(spaces,links,gate,boundary):
         while parent[k]!=k:k=parent[k]
         return k
     def merge(link):
-        if link['kind'] in ('shell','bulkhead'):return
+        if link['kind'] in ('shell','bulkhead','closed boundary'):return
         ids=[k for k in link['spaces'] if k in parent]
         for k in ids[1:]:parent[root(k)]=root(ids[0])
     fitted=set()

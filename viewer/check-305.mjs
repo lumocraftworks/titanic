@@ -1,5 +1,5 @@
 // Study 305. Validate the inner F slide, a separate swimming bath door and
-// the full width of the new passage. The outboard F steelwork remains shut.
+// the full width of the new passage. Hold the outer F plate shut for this check.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,DoubleSide,Group,Raycaster,Vector3} from 'three'
@@ -11,6 +11,7 @@ import {doorSystem} from './doors.js'
 const {spaces,links,bulkheads:{F:lowerF}}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const F=q.passage.bathUpperF
 assert(Math.abs(lowerF-F-1.8288)<.0001)
+useDoorCollision()
 const gate=n=>links.find(o=>o.id==='X'+n)
 const near=(x,y,limit=.001)=>Math.abs(x-y)<limit
 const [inner,outer,front,left]=q.passage.bathPassage
@@ -24,7 +25,7 @@ assert.deepEqual(covers(left-.10,53.266),['F022'])
 assert.deepEqual(covers(4.55,front-.10),['F023'])
 assert.deepEqual(covers(6,front-.10),['F076'])
 assert.deepEqual(covers(outer,front-.10),['F028'])
-assert.deepEqual(covers(outer,F+.10),['F036'])
+assert.deepEqual(covers(outer,F+.10),['F080'])
 assert.equal(zone(inner,-53.266,'Bath'),'F Deck · Bath passage')
 for(let i=0;i<=100;i++)assert.deepEqual(covers(left+.1+.105*i,53.266),['F023'])
 // The full partition replaces the final shower divider and must clear
@@ -32,7 +33,7 @@ for(let i=0;i<=100;i++)assert.deepEqual(covers(left+.1+.105*i,53.266),['F023'])
 assert(near(front,49.6084+2*1.3716)&&near(front-.045,gate(719).points[0][1]+gate(719).width/2))
 const lip=1.14*.383*.30
 assert(front-.045-(51.95+lip)>.22)
-assert(!clear(outer,-F,'Bath')&&!clear(5.98,-F,'Bath')&&!clear(5.48,-45.173,'Bath'))
+assert(clear(outer,-F,'Bath')&&!clear(5.98,-F,'Bath')&&!clear(5.48,-45.173,'Bath'))
 
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 const d=sys.leaves.find(o=>o.gate305==='X154')

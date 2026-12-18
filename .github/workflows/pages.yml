@@ -51,6 +51,13 @@ jobs:
           node viewer/door-audit.mjs
           node viewer/verify-225.mjs --published
           node viewer/check-296.mjs
+      - name: Build and verify the separate C Deck research trial
+        run: |
+          node viewer/study323.mjs
+          "$RUNNER_TEMP/blender-4.5.17-linux-x64/blender" \
+            -b --factory-startup --python-exit-code 1 -P exterior/trial323.py
+          node viewer/publish323.mjs --publish
+          node viewer/check-323.mjs --publish
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/pages

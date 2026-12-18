@@ -101,3 +101,12 @@ Start at **DBATH316** to try the four forward bathrooms and adjacent lavatory. F
 [Hatch inspection](sprint318.md) establishes where a visitor can approach the coamings. It gives no permission to pass through a closed cover. See the [cold store study](sprint321.md) for the lower service approach.
 
 The main group now includes 870 of 993 records. The [priority list](spaces/queue230.csv) has 64 entries. Of 1,993 markers, 500 lack a sample within 35 cm. New room divisions and tentative door marks can increase that total even when a route opens.
+
+## Studies 322–330
+
+* Try **ELECTRIC322** and **BATH327** on F Deck. The [side passage](sprint322.md) now continues through [the outer sliding door](sprint327.md) to the swimming bath entrance. On port, [two divisions remain solid](sprint329.md). Use the separate service stairs instead.
+* Compare the [C Deck trial](sprint323.md) from the research archive. Switch locker heights and check the changing sight lines. The alternate cabins stay outside the main walk until their adjoining spaces and services can be reconciled.
+* Try the [bath fittings](sprint324.md) at **DBATH316**, then visit [D-42 through D-50](sprint326.md) along the two inner alleys. **DROOM326** starts opposite D-46.
+* Visit **PANTRY325** behind the A Deck lounge and approach [the stewards’ landing](sprint325.md). On B, compare [the tank and locker boundaries](sprint328.md) at **LOCKERS328** to [the side lockers](sprint330.md) at **PORT330**.
+
+The main route group includes 887 of 1,013 records. The survey flags 61 priority spaces and 503 of 2,012 access marks without a sample within 35 cm. The 1,052 tested leaves include the two independent sliding doors at the baths. The separate C Deck trial adds no rooms or doors to these totals.

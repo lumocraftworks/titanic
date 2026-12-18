@@ -1,0 +1,53 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+
+const url=process.argv[2]||'http://127.0.0.1:4323/'
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+const out='output/review323'
+mkdirSync(out,{recursive:true})
+try{
+ const errors=[]
+ const p=await browser.newPage({viewport:{width:1100,height:660}})
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+ await p.goto(url)
+ await p.waitForFunction(()=>document.querySelector('#hint')?.innerText.includes('Bow'),null,{timeout:90000})
+ const snap=async name=>{
+   await p.waitForTimeout(950)
+   await p.screenshot({path:out+'/'+name+'.jpg',quality:85})
+   console.log(name,await p.innerText('#where'))
+ }
+ assert.equal(await p.locator('#jump option').filter({hasText:/^X\d+/}).count(),84)
+ assert.equal(await p.locator('#jump option').filter({hasText:/^L ·/}).count(),9)
+ await snap('plan')
+ await p.click('#map')
+ await snap('entrance')
+ await p.keyboard.down('w')
+ await p.waitForTimeout(1300)
+ await p.keyboard.up('w')
+ await snap('grand')
+ await p.selectOption('#jump',{label:'X484 · C-35'})
+ await p.getByRole('button',{name:'Open X484'}).waitFor()
+ await p.keyboard.press('e')
+ await p.getByRole('button',{name:'Close X484'}).waitFor()
+ await p.waitForTimeout(2300)
+ await p.keyboard.down('w')
+ await p.waitForFunction(()=>document.querySelector('#where').innerText.includes('C-35'),null,{timeout:20000})
+ await p.waitForTimeout(1100)
+ await p.keyboard.up('w')
+ await snap('c35')
+ await p.keyboard.press('Space')
+ await p.waitForFunction(()=>document.querySelector('#where').innerText.includes('1.15'))
+ await snap('c35seat')
+ await p.selectOption('#jump',{label:'L · Port 61.9 m'})
+ await snap('solid')
+ await p.click('#locker')
+ assert.equal(await p.textContent('#locker'),'Try solid fronts')
+ await snap('low')
+ await p.setViewportSize({width:390,height:844})
+ await p.keyboard.press('Space')
+ await snap('mobile')
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390)
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

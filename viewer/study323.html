@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>C Deck · RMS Titanic · Study 323</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#142936;color:#fff;font:15px system-ui,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none}
+header,footer{position:fixed;left:18px;right:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;pointer-events:none}
+header{top:18px}footer{bottom:18px}
+h1{font:24px Georgia,serif;margin:0}
+main,button,select,#hint{border:1px solid #ffffff45;color:#eef3f5;background:#112c3ef2;border-radius:12px;pointer-events:auto;padding:12px 15px;box-shadow:0 2px 10px #0a1f2922}
+main{margin-right:auto}
+small{color:#ebca8d;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:700}
+a{color:inherit}select,button{cursor:pointer;font:inherit;font-weight:600}
+button:enabled:hover,button:focus-visible,select:focus-visible{background:#24516b}
+#hint{margin-right:auto;max-width:min(630px,95vw)}
+#action{color:#142936;background:#f5d69d}
+button:disabled{opacity:.6}
+@media(max-width:760px){header,footer{left:8px;right:8px;gap:5px}header{top:8px}footer{bottom:8px}h1{font-size:18px}small{font-size:9px}main,button,select,#hint{padding:8px;font-size:12px}main{width:100%}select{max-width:40vw}#hint{max-width:100%}}
+</style>
+<header>
+<main><small><a href="../?s=323">Research</a> · Study 323 · Trial geometry</small><h1 id="where">C Deck · Forward accommodation</h1></main>
+<select aria-label="Jump to a place" id="jump"><option value="">Jump to…</option></select>
+<button id="locker" aria-pressed="false">Try low lockers</button>
+<button id="map">Walk</button><button id="all">Open all doors</button>
+</header>
+<footer>
+<div id="hint" role="status">Loading the Blender study…</div>
+<button id="action" hidden>Open</button><button id="pose">Sit down</button>
+</footer>
+<script type="module" src="./visit.js"></script>
+</html>

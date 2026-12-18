@@ -431,9 +431,9 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 430,PlantGate,Bulkhead L,1.219,141.048,-21.350,X166,Hold017 Hold018,Partial,"Inspection clearance raised, transverse offset from survey"
 431,PlantGate,Bulkhead M,3.353,158.422,-21.350,X169,Hold018 Hold019,Partial,"Inspection clearance raised, transverse offset from survey"
 432,LeisureLeaf,Swimming bath,9.487,52.352,-12.670,X726,F028 F023,Partial,"Clear centre line, passage or furnishing unconfirmed"
-433,LeisureLeaf,Changing room,10.100,60.980,-12.833,X728,F034 F035,Complete,Clear centre line and fitted adjoining space
+433,LeisureLeaf,Aft shampoo room,10.020,62.580,-12.862,X728,F080 F083,Complete,Clear centre line and fitted adjoining space
 434,LeisureLeaf,Hot room,9.300,70.520,-12.961,X730,F037 F038,Complete,Clear centre line and fitted adjoining space
-435,LeisureLeaf,Shampoo room,10.980,58.800,-12.800,X731,F036 F034,Complete,Clear centre line and fitted adjoining space
+435,LeisureLeaf,Forward shampoo room,10.020,59.380,-12.803,X731,F080 F036,Complete,Clear centre line and fitted adjoining space
 436,LeisureLeaf,Squash court,-2.480,20.724,-14.045,X732,G010 G012,Complete,Clear centre line and fitted adjoining space
 437,QuarterLeaf,Chief officer,-4.050,29.490,4.774,X735,Boat014 Boat019,Complete,Clear centre line and fitted adjoining space
 438,QuarterLeaf,First officer,-4.050,31.030,4.734,X736,Boat018 Boat019,Complete,Clear centre line and fitted adjoining space
@@ -1031,9 +1031,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1030,LowerLeaf,F Deck · Third-class permanent room,-10.040,35.332,-12.234,,,Partial,"Walked in both directions, partition and fittings inferred"
 1031,LowerLeaf,F Deck · Third-class permanent room,-7.180,36.452,-12.275,,,Partial,"Walked in both directions, partition and fittings inferred"
 1032,LowerLeaf,F Deck · Third-class permanent room,-10.040,36.452,-12.294,,,Partial,"Walked in both directions, partition and fittings inferred"
-1033,LowerLeaf,F Deck · Service division,-4.430,22.176,-11.497,X149,F007,Partial,"Walked in both directions, partition and fittings inferred"
-1034,LowerLeaf,F Deck · Service division,-5.030,38.636,-12.382,X151,F013 F021,Partial,"Walked in both directions, partition and fittings inferred"
-1035,LowerLeaf,F Deck · Service division,-5.230,56.009,-12.713,X153,F021 F030,Partial,"Walked in both directions, partition and fittings inferred"
+1033,LowerLeaf,F Deck · Service division,-4.430,22.176,-11.497,X149,F007 F011,Partial,"F Deck D bulkhead location estimated, hinged stand-in for lateral door"
+1035,SaloonSlide,F bulkhead,9.487,54.065,-12.703,X153,F023 F080,Partial,"F outer starboard slide documented, sill, position and gear fit inferred"
 1036,LowerLeaf,F Deck · Third-class permanent room,7.180,24.360,-11.627,,,Partial,"Walked in both directions, partition and fittings inferred"
 1037,LowerLeaf,F Deck · Third-class permanent room,10.040,24.360,-11.646,,,Partial,"Walked in both directions, partition and fittings inferred"
 1038,LowerLeaf,F Deck · Third-class permanent room,7.180,25.480,-11.687,,,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1416,3 +1415,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1415,BathLeaf316,Forward bath 3,-0.440,25.880,-6.400,X1611,D101 D084,Partial,"Love 006 bath passage, width and swing estimated"
 1416,BathLeaf316,Forward bath 4,1.625,25.880,-6.401,X1612,D102 D084,Partial,"Love 006 bath passage, width and swing estimated"
 1417,BathLeaf316,Forward gentlemen’s lavatory,-1.090,26.880,-6.440,X1613,D103 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1418,Panel55,Lounge deck pantry,6.250,115.450,0.791,X1658,A054 A015,Partial,"Exhibit 14b starboard service opening, leaf and hand fitted"
+1419,Panel55,Aft cloakroom,6.250,127.350,0.819,X1659,A057 A017,Partial,"Exhibit 14b starboard service opening, leaf and hand fitted"
+1420,InnerLeaf326,D-50,-5.510,42.087,-7.041,X1645,D117 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1421,InnerLeaf326,D-48,-5.510,38.875,-6.929,X1646,D118 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1422,InnerLeaf326,D-46,-5.510,35.671,-6.801,X1647,D119 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1423,InnerLeaf326,D-44,-5.510,32.408,-6.672,X1648,D120 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1424,InnerLeaf326,D-42,-5.510,29.285,-6.547,X1649,D121 D007,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1425,InnerLeaf326,D-49,5.420,40.697,-6.996,X1650,D122 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1426,InnerLeaf326,D-47,5.420,37.464,-6.872,X1651,D123 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1427,InnerLeaf326,D-45,5.420,34.322,-6.747,X1652,D124 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
+1428,InnerLeaf326,D-43,5.420,31.197,-6.623,X1653,D125 D008,Partial,"Love 006 · printed bedroom, hinge and cabinet details estimated"
