@@ -2,6 +2,7 @@
 from math import ceil,cos,sin,pi,hypot
 from fittings import Parts
 from skin import zone
+from vestibule267 import CASING
 
 def deck_joints(q,batches,deck):
     # Lay flush strips in the actual deck planes. Carry the joints along the
@@ -25,6 +26,7 @@ def deck_joints(q,batches,deck):
                   8.65 if side<0 and 75.4<=a<81.2 else 5.05 if a<81.2 else
                   9.82 if a<105.9 else 6.76 if a<110 else 5.1 if a<120 else
                   7.2 if a<129 else 9.56 if a<q.court[0] else 9.78 if a<q.court[1] else 9.35)
+            if side<0 and 59.75<=a<70:wall=CASING
             for i in range(int((12.91-wall)/pitch)+1):
                 x=12.91-i*pitch
                 strip(x-gap/2,x+gap/2,a,b)

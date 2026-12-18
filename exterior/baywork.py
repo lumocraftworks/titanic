@@ -2,6 +2,7 @@
 from fittings import Parts
 from joinery import screen_stations
 from skin import zone
+from vestibule267 import CASING
 
 def repeat(q,batches,deck,curve):
     # Always reference an actual deck plane. The forward and after walks
@@ -71,6 +72,7 @@ def repeat(q,batches,deck,curve):
                     d.rod('chalk',pt('A',x,l,2.535),pt('A',x,r,2.535),.037,True,8)
                     d.rod('chalk',pt('A',x,l,2.535),pt('A',x,l+.055,2.535),.053,True,8)
             wall=9.53 if a<48 else 8.6 if a<59.75 else 6.8 if a<70 else 5.05
+            if side<0 and 59.75<=a<70:wall=CASING
             if side<0 and a>=75.4:wall=9.8 if 81.2<a<86.4 else 8.65
             beam('A','T',a,wall,13.055,.13)
             if i%2==0:
@@ -101,6 +103,7 @@ def repeat(q,batches,deck,curve):
                 (88.1,90.9,8.65,()),(96,97.4,8.65,()),(102.65,105.9,8.65,()),
                 (105.9,110,5.35,()),(120,129,7.2,()),(129,134.1,9.114,stops_for([AFTER])),
                 (*q.court[:2],9.75,())]:
+            if side<0 and start==59.75:x,stops=CASING,()
             run('A',x,start,end,2.686,stops)
         for level,x,rows in [('A',8.6,[FORWARD]),('A',9.05,[AFTER]),('B',8.06,LOBBY),('T',7.65,[(58.23,.84)])]:
             for s,r in rows:casing(level,x,s,2*r,2.17)

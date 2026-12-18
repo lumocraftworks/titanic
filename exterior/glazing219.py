@@ -7,7 +7,7 @@ def lights(at):
     hand=1 if at>0 else -1
     x=round(abs(at),3)
     # Only where the public room actually reaches the registered sash.
-    if x==6.748:return [60.7,64.36,66.2,68.94],.8,.765,1.56,True
+    if x==6.748 and hand>0:return [60.7,64.36,66.2,68.94],.8,.765,1.56,True
     if x==4.998:return [71.7,74.42]+([77.15,79.9,82.65,85.4] if hand>0 else []),.8,.765,1.56,True
     if x==8.598:
         return ([77.1,80.1],1.17,.78,1.53,False) if hand<0 else ([89.6,103.58],.8,.765,1.56,True)

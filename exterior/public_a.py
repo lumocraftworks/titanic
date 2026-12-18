@@ -69,18 +69,14 @@ def rooms(q,routes,solid,box,face):
             last=v
         if last<b:wall(sign*(base-.052),last,b,side=True,H=high)
     # Forward reach, port recess and two sides of the No. 2 casing.
-    wall(start,-8.6,8.6,[(g,1.53,'Forward Grand gallery')])
-    # X245 and X258. Only the starboard side meets the through gallery.
-    # Bound the provisional port recess before the service trunk.
-    solid('A',start+.052,61.55,-6.696,3.15,low)
-    solid('A',61.55,63.45,-4.91,3.15,low)
-    solid('A',63.45,step,-6.696,3.15,low)
-    box('shell','chalk',-5.803,62.5,z+low-.06,1.786,1.9,.055)
-    solid('A',step,bend,-3.3,3.15,low)
-    for hand in [-1,1]:
-        wall(hand*6.748,start,62.07,side=True)
-        wall(hand*6.748,62.93,step,side=True)
-        box('shell','chalk',hand*6.748,62.5,z+2.05,.104,.86,low-2.05)
+    from vestibule267 import CASING,OUTER,recess
+    recess(start,z,low,solid,box,wall,routes)
+    wall(start,OUTER+.45,8.6,[(g,1.53,'Forward Grand gallery')])
+    # Port opens to the casing. The registered gallery belongs to starboard.
+    solid('A',start+.052,step,-CASING,3.15,low)
+    wall(6.748,start,62.07,side=True)
+    wall(6.748,62.93,step,side=True)
+    box('shell','chalk',6.748,62.5,z+2.05,.104,.86,low-2.05)
     wall(step,5.05,6.8)
     wall(4.998,step,fore,side=True)
     wall(-4.998,step,alcove,side=True)

@@ -115,7 +115,7 @@ def door(d,w,h,light=False,*,reverse=False):
             leaf=leaves[-1]
             leaf.update(kind='suite',label='Boarding lobby' if d.name=='LobbyLeaf' else ('B-52' if d.origin.x<0 else 'B-51')+' promenade')
             if d.name=='A.Door':
-                leaf.update(kind='public',level='A',label='Starboard gallery' if d.origin.x>0 else 'Port service recess')
+                leaf.update(kind='public',level='A',label='Starboard gallery' if d.origin.x>0 else 'Port Grand vestibule')
             if d.name.startswith('Gym'):leaf.update(kind='gym',label='Gymnasium' if d.name=='GymEntry' else 'Forward gym compartment')
             leaf['turn']*=-1
             # The room side now needs a grip as well as the gallery face.
@@ -219,6 +219,7 @@ def joinery(batches,deck,register,q):
         for x,start,end,stations in [(6.8,57,70,[60.7,64.36,66.2,68.94]),
                   (5.05,70,75.4,[71.7,74.42]),(8.65,88.1,105.9,[89.6,91.0,93.75,95.12,98,99.35,102.18,103.58]),
                   (9.114,129,134.1,[130.5,133.5])]:
+            if x==6.8 and side<0:continue
             for s in stations:
                 if any(a<=s<=b for a,b in [(90.9,96),(97.4,102.65)]):continue
                 assert start<s<end
@@ -232,7 +233,10 @@ def joinery(batches,deck,register,q):
             frame(part('Lounge',5 if s<117 else 7.2,s,'A',.76),1.19,1.59,False,2)
         for s in q.courtLights:
             frame(part('Verandah',9.75,s,'A',.66),1.04,1.68,True,2)
-        door(part('A.Door',6.8,62.5,'A'),.78,2.035,True)
+        if side>0:door(part('A.Door',6.8,62.5,'A'),.78,2.035,True)
+        else:
+            from vestibule267 import fit
+            fit(batches,deck,q.publicA['forward'][0])
         # Parked behind the jamb so the crew landing remains open.
         slide=part('Sliding',10.785,25.46,'A')
         slide.box('chalk',0,.046,.038,.86,.079,2.015)
