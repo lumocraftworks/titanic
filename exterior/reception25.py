@@ -34,6 +34,7 @@ def piano(d,L):
         d.rod('deck',(0,.86,z),(0,.86,z+h),r,True,16)
 
 def fit(q,nav,batches,deck):
+    from saloon258 import joinery
     def part(name,x,s,axis=(1,0),level='d'):
         return Parts(batches,name,zone(s),(x,s,deck(x,s,level)),axis)
     def block(x,s,w,l):
@@ -60,6 +61,7 @@ def fit(q,nav,batches,deck):
         for s in [76.7,101.9]:
             x=hand*(r+.31)
             d=part('Sideboard',x,s,axis)
+            joinery(batches,hand,x,s,deck(x,s,'d'))
             block(x,s,.6,1.96)
             d.box('deck',0,0,.09,1.84,.52,.78,True)
             for z in [.035,.86]:d.box('deck',0,0,z,1.94,.58,.075,True)
