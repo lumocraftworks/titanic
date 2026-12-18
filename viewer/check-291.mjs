@@ -95,7 +95,7 @@ assert(near(fit.P(2707),29.95,.02))
 assert(fit.P(2681)<q.funnels[0]&&q.funnels[0]<fit.P(1775))
 const stair=nav.stairs.find(r=>r[0]==='Racquets D')
 assert(fit.S(3131)>stair[5]+3&&fit.S(2954)>stair[5]+5.9)
-for(const id of ['D009','D010','D011']){
+for(const id of ['D009','D010','D011','D065','D104']){
  const [a,b,l,r]=atlas.spaces.find(s=>s.id===id).box
  assert(!nav.areas.some(([k,c,d,u,v])=>k==='d'&&Math.min(b,d)>Math.max(a,c)&&Math.min(r,v)>Math.max(l,u)),id)
 }

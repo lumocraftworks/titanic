@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="766" viewBox="0 0 1120 766" role="img" aria-labelledby="title desc">
+<title id="title">No. 4 hatch registration at bulkhead N</title>
+<desc id="desc">Each row shows two outlines on the same longitudinal scale relative to bulkhead N. The present upper opening extends abaft N. Moving forward clears that line but overlaps fitted rooms.</desc>
+<rect width="1120" height="766" fill="#faf9f4"/>
+<g fill="#143448" font-family="Helvetica,Arial,sans-serif">
+<text x="40" y="53" font-size="31" font-weight="bold">Where the stores hatches meet bulkhead N</text>
+<text x="40" y="89" font-size="18">Distances forward of the division in metres   /   All rows face forward to the right</text>
+<rect x="40" y="117" width="26" height="12" fill="#196975"/><text x="76" y="129" font-size="17">Port</text>
+<rect x="160" y="117" width="26" height="12" fill="#e1a646"/><text x="196" y="129" font-size="17">Starboard</text>
+<text x="390" y="129" font-size="17">B and C from court exhibit 14b   /   D to G from comparative plans</text>
+<path d="M235.0 189V633" stroke="#c6ced1"/><text x="235.0" y="176" text-anchor="middle" font-size="18">-0.5</text>
+<path d="M347.0 189V633" stroke="#c6ced1"/><text x="347.0" y="176" text-anchor="middle" font-size="18">0</text>
+<path d="M459.0 189V633" stroke="#c6ced1"/><text x="459.0" y="176" text-anchor="middle" font-size="18">0.5</text>
+<path d="M571.0 189V633" stroke="#c6ced1"/><text x="571.0" y="176" text-anchor="middle" font-size="18">1</text>
+<path d="M683.0 189V633" stroke="#c6ced1"/><text x="683.0" y="176" text-anchor="middle" font-size="18">1.5</text>
+<path d="M795.0 189V633" stroke="#c6ced1"/><text x="795.0" y="176" text-anchor="middle" font-size="18">2</text>
+<path d="M907.0 189V633" stroke="#c6ced1"/><text x="907.0" y="176" text-anchor="middle" font-size="18">2.5</text>
+<path d="M1019.0 189V633" stroke="#c6ced1"/><text x="1019.0" y="176" text-anchor="middle" font-size="18">3</text>
+<text x="40" y="220" font-size="18">B</text>
+<rect x="460.8" y="200" width="521.9" height="11" fill="#196975"/>
+<rect x="449.8" y="214" width="521.9" height="11" fill="#e1a646"/>
+<text x="40" y="266" font-size="18">C</text>
+<rect x="317.9" y="246" width="601.4" height="11" fill="#196975"/>
+<rect x="323.5" y="260" width="596.1" height="11" fill="#e1a646"/>
+<text x="40" y="312" font-size="18">D</text>
+<rect x="365.6" y="292" width="633.0" height="11" fill="#196975"/>
+<rect x="375.0" y="306" width="633.0" height="11" fill="#e1a646"/>
+<text x="40" y="358" font-size="18">E</text>
+<rect x="347.0" y="338" width="666.0" height="11" fill="#196975"/>
+<rect x="347.0" y="352" width="667.5" height="11" fill="#e1a646"/>
+<text x="40" y="404" font-size="18">F  ·  unlabelled</text>
+<rect x="347.0" y="384" width="621.2" height="11" fill="none" stroke="#196975" stroke-dasharray="4 3" stroke-width="2"/>
+<rect x="347.0" y="398" width="622.5" height="11" fill="none" stroke="#e1a646" stroke-dasharray="4 3" stroke-width="2"/>
+<text x="40" y="450" font-size="18">G</text>
+<rect x="347.0" y="430" width="574.8" height="11" fill="#196975"/>
+<rect x="347.0" y="444" width="557.3" height="11" fill="#e1a646"/>
+<path d="M40 479H1080" stroke="#c6ced1"/>
+<text x="40" y="512" font-size="18">B · fitted</text>
+<rect x="289.5" y="500" width="443.8" height="11" fill="#833d39"/>
+<text x="40" y="560" font-size="18">Orlop · fitted</text>
+<rect x="377.1" y="548" width="356.2" height="11" fill="#50697b"/>
+<text x="40" y="608" font-size="18">Trial only</text>
+<rect x="375.8" y="596" width="614.5" height="11" fill="none" stroke="#50697b" stroke-dasharray="4 3" stroke-width="2"/>
+<path d="M347 187V633" stroke="#143448" stroke-width="2"/>
+<text x="347" y="656" text-anchor="middle" font-size="17">N · 177.6244 m in the lower model</text>
+<text x="40" y="704" font-size="18">The trial clears N by 128 mm. It still crosses seven rooms on E, F and G and the D saloon envelope.</text>
+<text x="40" y="739" font-size="17">Study 321   /   These are outline readings. The clear openings and coaming thicknesses remain uncertain.</text>
+</g></svg>

@@ -194,7 +194,7 @@ def anchors(p,a,b,span):
                   key=lambda t:abs(t-p))
 
 
-def fit(poly,old,furniture,free,entry,glass):
+def fit(poly,old,furniture,free,entry,glass,protect=False):
     from collections import defaultdict
     offers=defaultdict(list)
     a,b,l,r=old[1:5]
@@ -218,7 +218,7 @@ def fit(poly,old,furniture,free,entry,glass):
                     if min(t-first-d,last-t-d,min(abs(z-j)-e for j in xx))>.081 and (t,z)!=(rows[0],cols[0]):continue
                     candidate=(t,z,d,e)
                     if any(close(candidate,k,.03) for k in free):continue
-                    if kind in ('Press','Shelf') and any(close(candidate,k,.03) for k in glass):continue
+                    if (kind in ('Press','Shelf') or protect and kind in ('Basin','Desk')) and any(close(candidate,k,.03) for k in glass):continue
                     if not inside(poly,t,z) or meets(poly,t,z,d+.075,e+.075):continue
                     score=abs(t-u)+abs(z-v)+(d!=h/2)*.4
                     offers[i].append((score,candidate))
@@ -247,7 +247,7 @@ def fit(poly,old,furniture,free,entry,glass):
     return best
 
 
-def furnish(cells,links,nav):
+def furnish(cells,links,nav,protect=False):
     from collections import defaultdict
     old={r[0]:r for r in nav['accommodation']}
     free=defaultdict(list)
@@ -277,10 +277,10 @@ def furnish(cells,links,nav):
                 extra=[[reserve(a,k),reserve(k,b)] for k in [(a[0],b[1]),(b[0],a[1])]]
             s,x,d,e=free[n][0]
             entry=approach(poly,(s,x,'s' if d>e else 'x',None))
-            glass=[(h['s'],x,h['w'],.2) for (a,x),(b,y) in edges(poly)
+            glass=[(h['s'],x,h['w']+(.084 if protect else 0),2.55 if protect else .2) for (a,x),(b,y) in edges(poly)
                    if x==y and abs(x)>12.5 for h in nav['cabinLights']
                    if h['hand']*x>0 and min(a,b)<h['s']<max(a,b)]
-            chosen=max((fit(poly,old[n],ff,free[n]+g,entry,glass) for g in extra),key=len)
+            chosen=max((fit(poly,old[n],ff,free[n]+g,entry,glass,protect) for g in extra),key=len)
             layout[n]=[(f[1],chosen.get(i)) for i,f in enumerate(ff)]
     return layout
 

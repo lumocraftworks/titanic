@@ -18046,7 +18046,10 @@
     "X813",
     "X1056",
     "X1226",
-    "X1595"
+    "X1595",
+    "X1614",
+    "X1615",
+    "X1616"
    ],
    "grade": "Love 006 · fitted alley · ends inferred",
    "group": "D038"
@@ -18086,7 +18089,10 @@
     "X699",
     "X700",
     "X814",
-    "X1596"
+    "X1596",
+    "X1617",
+    "X1618",
+    "X1619"
    ],
    "grade": "Love 006 · fitted alley · ends inferred",
    "group": "D038"
@@ -18094,11 +18100,11 @@
   {
    "id": "D009",
    "deck": "D",
-   "name": "First-class forward rooms · port",
+   "name": "First-class rooms forward of side passages · port",
    "kind": "C",
    "box": [
     15.24,
-    48,
+    27.685000000000002,
     -14,
     -6.74
    ],
@@ -18170,93 +18176,16 @@
      -6.4506
     ],
     [
-     28.6418,
-     -12.9593,
+     27.685000000000002,
+     -12.91308125244072,
      -6.74,
-     -6.5098
-    ],
-    [
-     30.1309,
-     -13.0274,
-     -6.74,
-     -6.5691
-    ],
-    [
-     31.62,
-     -13.0914,
-     -6.74,
-     -6.6284
-    ],
-    [
-     33.1091,
-     -13.1518,
-     -6.74,
-     -6.6877
-    ],
-    [
-     34.5982,
-     -13.2093,
-     -6.74,
-     -6.7469
-    ],
-    [
-     36.0873,
-     -13.2645,
-     -6.74,
-     -6.8062
-    ],
-    [
-     37.5764,
-     -13.3182,
-     -6.74,
-     -6.8655
-    ],
-    [
-     39.0655,
-     -13.3713,
-     -6.74,
-     -6.9248
-    ],
-    [
-     40.5545,
-     -13.4262,
-     -6.74,
-     -6.9799
-    ],
-    [
-     42.0436,
-     -13.4831,
-     -6.74,
-     -7.0281
-    ],
-    [
-     43.5327,
-     -13.5395,
-     -6.74,
-     -7.0763
-    ],
-    [
-     45.0218,
-     -13.5937,
-     -6.74,
-     -7.1244
-    ],
-    [
-     46.5109,
-     -13.6437,
-     -6.74,
-     -7.1726
-    ],
-    [
-     48.0,
-     -13.689,
-     -6.74,
-     -7.2208
+     -6.4718
     ]
    ],
    "access": [
-    "X813",
-    "X1086"
+    "X1086",
+    "X1628",
+    "X1629"
    ],
    "grade": "estimate",
    "group": "D038",
@@ -18270,11 +18199,11 @@
   {
    "id": "D010",
    "deck": "D",
-   "name": "First-class forward rooms · starboard",
+   "name": "First-class rooms forward of side passages · starboard",
    "kind": "C",
    "box": [
     15.24,
-    48,
+    27.685000000000002,
     6.68,
     14
    ],
@@ -18346,92 +18275,15 @@
      -6.4506
     ],
     [
-     28.6418,
+     27.685000000000002,
      6.68,
-     12.9593,
-     -6.5098
-    ],
-    [
-     30.1309,
-     6.68,
-     13.0274,
-     -6.5691
-    ],
-    [
-     31.62,
-     6.68,
-     13.0914,
-     -6.6284
-    ],
-    [
-     33.1091,
-     6.68,
-     13.1518,
-     -6.6877
-    ],
-    [
-     34.5982,
-     6.68,
-     13.2093,
-     -6.7469
-    ],
-    [
-     36.0873,
-     6.68,
-     13.2645,
-     -6.8062
-    ],
-    [
-     37.5764,
-     6.68,
-     13.3182,
-     -6.8655
-    ],
-    [
-     39.0655,
-     6.68,
-     13.3713,
-     -6.9248
-    ],
-    [
-     40.5545,
-     6.68,
-     13.4262,
-     -6.9799
-    ],
-    [
-     42.0436,
-     6.68,
-     13.4831,
-     -7.0281
-    ],
-    [
-     43.5327,
-     6.68,
-     13.5395,
-     -7.0763
-    ],
-    [
-     45.0218,
-     6.68,
-     13.5937,
-     -7.1244
-    ],
-    [
-     46.5109,
-     6.68,
-     13.6437,
-     -7.1726
-    ],
-    [
-     48.0,
-     6.68,
-     13.689,
-     -7.2208
+     12.91308125244072,
+     -6.4718
     ]
    ],
    "access": [
-    "X814"
+    "X1640",
+    "X1641"
    ],
    "grade": "estimate",
    "group": "D038",
@@ -18445,10 +18297,10 @@
   {
    "id": "D011",
    "deck": "D",
-   "name": "Baths and lavatories · uptake and fan reserve",
+   "name": "Forward inboard rooms, uptake and fan reserve",
    "kind": "S",
    "box": [
-    26.88,
+    30.41,
     48,
     -5.51,
     5.42
@@ -18457,8 +18309,20 @@
     [
      26.88,
      -5.51,
-     5.42,
+     -3.04,
      -6.4397
+    ],
+    [
+     30.41,
+     -5.51,
+     -3.04,
+     -6.5802
+    ],
+    [
+     30.4101,
+     -5.51,
+     5.42,
+     -6.5802
     ],
     [
      48,
@@ -18470,8 +18334,14 @@
    "access": [
     "X1056"
    ],
-   "grade": "estimate · forward partition study",
-   "group": "D038"
+   "grade": "Love 006 · reserve · divisions unresolved",
+   "group": "D038",
+   "returnBox": [
+    26.88,
+    30.41,
+    -5.51,
+    -3.04
+   ]
   },
   {
    "id": "D012",
@@ -44351,7 +44221,7 @@
   {
    "id": "D065",
    "deck": "D",
-   "name": "Forward baths and inboard accommodation · reserve",
+   "name": "Forward inboard rooms and stair return · reserve",
    "kind": "S",
    "box": [
     15.24,
@@ -44379,8 +44249,20 @@
      -6.2224
     ],
     [
-     25.88,
+     23.83,
      -5.51,
+     5.42,
+     -6.3183
+    ],
+    [
+     23.8301,
+     3.02,
+     5.42,
+     -6.3183
+    ],
+    [
+     25.88,
+     3.02,
      5.42,
      -6.3999
     ]
@@ -44388,12 +44270,18 @@
    "access": [
     "X1086"
    ],
-   "grade": "estimate · forward partition study",
+   "grade": "Love 006 · reserve · divisions unresolved",
    "group": "D038",
    "returnBox": [
     21.42,
-    25.88,
+    23.83,
     -5.51,
+    5.42
+   ],
+   "aftBox": [
+    23.83,
+    25.88,
+    3.02,
     5.42
    ]
   },
@@ -59167,7 +59055,13 @@
    ],
    "access": [
     "X1595",
-    "X1596"
+    "X1596",
+    "X1609",
+    "X1610",
+    "X1611",
+    "X1612",
+    "X1613",
+    "X1644"
    ],
    "grade": "Love 006 · opening fitted"
   },
@@ -59701,6 +59595,754 @@
     "X1608"
    ],
    "grade": "estimate · unentered accommodation"
+  },
+  {
+   "id": "D099",
+   "deck": "D",
+   "name": "Forward bath 1",
+   "kind": "S",
+   "box": [
+    23.83,
+    25.88,
+    -5.51,
+    -3.04
+   ],
+   "strip": [
+    [
+     23.83,
+     -5.51,
+     -3.04,
+     -6.3183
+    ],
+    [
+     24.855,
+     -5.51,
+     -3.04,
+     -6.3591
+    ],
+    [
+     25.88,
+     -5.51,
+     -3.04,
+     -6.3999
+    ]
+   ],
+   "access": [
+    "X1609"
+   ],
+   "grade": "Love 006 · printed use · geometry inferred"
+  },
+  {
+   "id": "D100",
+   "deck": "D",
+   "name": "Forward bath 2",
+   "kind": "S",
+   "box": [
+    23.83,
+    25.88,
+    -3.04,
+    -1.01
+   ],
+   "strip": [
+    [
+     23.83,
+     -3.04,
+     -1.01,
+     -6.3183
+    ],
+    [
+     24.855,
+     -3.04,
+     -1.01,
+     -6.3591
+    ],
+    [
+     25.88,
+     -3.04,
+     -1.01,
+     -6.3999
+    ]
+   ],
+   "access": [
+    "X1610"
+   ],
+   "grade": "Love 006 · printed use · geometry inferred"
+  },
+  {
+   "id": "D101",
+   "deck": "D",
+   "name": "Forward bath 3",
+   "kind": "S",
+   "box": [
+    23.83,
+    25.88,
+    -1.01,
+    1.055
+   ],
+   "strip": [
+    [
+     23.83,
+     -1.01,
+     1.055,
+     -6.3183
+    ],
+    [
+     24.855,
+     -1.01,
+     1.055,
+     -6.3591
+    ],
+    [
+     25.88,
+     -1.01,
+     1.055,
+     -6.3999
+    ]
+   ],
+   "access": [
+    "X1611"
+   ],
+   "grade": "Love 006 · printed use · geometry inferred"
+  },
+  {
+   "id": "D102",
+   "deck": "D",
+   "name": "Forward bath 4",
+   "kind": "S",
+   "box": [
+    23.83,
+    25.88,
+    1.055,
+    3.02
+   ],
+   "strip": [
+    [
+     23.83,
+     1.055,
+     3.02,
+     -6.3183
+    ],
+    [
+     24.855,
+     1.055,
+     3.02,
+     -6.3591
+    ],
+    [
+     25.88,
+     1.055,
+     3.02,
+     -6.3999
+    ]
+   ],
+   "access": [
+    "X1612"
+   ],
+   "grade": "Love 006 · printed use · geometry inferred"
+  },
+  {
+   "id": "D103",
+   "deck": "D",
+   "name": "Forward gentlemen’s lavatory",
+   "kind": "S",
+   "box": [
+    26.88,
+    30.41,
+    -3.04,
+    3.02
+   ],
+   "strip": [
+    [
+     26.88,
+     -3.04,
+     3.02,
+     -6.4397
+    ],
+    [
+     28.0567,
+     -3.04,
+     3.02,
+     -6.4866
+    ],
+    [
+     29.2333,
+     -3.04,
+     3.02,
+     -6.5334
+    ],
+    [
+     30.41,
+     -3.04,
+     3.02,
+     -6.5802
+    ]
+   ],
+   "access": [
+    "X1613"
+   ],
+   "grade": "Love 006 · printed use · geometry inferred"
+  },
+  {
+   "id": "D104",
+   "deck": "D",
+   "name": "Inboard starboard accommodation beside lavatory · reserve",
+   "kind": "C",
+   "box": [
+    26.88,
+    30.41,
+    3.02,
+    5.42
+   ],
+   "strip": [
+    [
+     26.88,
+     3.02,
+     5.42,
+     -6.4397
+    ],
+    [
+     28.0567,
+     3.02,
+     5.42,
+     -6.4866
+    ],
+    [
+     29.2333,
+     3.02,
+     5.42,
+     -6.5334
+    ],
+    [
+     30.41,
+     3.02,
+     5.42,
+     -6.5802
+    ]
+   ],
+   "access": [
+    "X1644"
+   ],
+   "grade": "Love 006 · cabin boundary unresolved"
+  },
+  {
+   "id": "D105",
+   "deck": "D",
+   "name": "First-class side passage 1 · port",
+   "kind": "R",
+   "box": [
+    44.125,
+    44.974999999999994,
+    -13.45,
+    -6.74
+   ],
+   "strip": [
+    [
+     44.125,
+     -13.45,
+     -6.74,
+     -7.0954
+    ],
+    [
+     44.975,
+     -13.45,
+     -6.74,
+     -7.1229
+    ]
+   ],
+   "access": [
+    "X1614",
+    "X1620",
+    "X1621",
+    "X1622",
+    "X1623"
+   ],
+   "grade": "Love 006 · position fitted to shell · closure unknown"
+  },
+  {
+   "id": "D106",
+   "deck": "D",
+   "name": "First-class rooms aft of side passage 1 · port",
+   "kind": "C",
+   "box": [
+    44.974999999999994,
+    48,
+    -14,
+    -6.74
+   ],
+   "strip": [
+    [
+     44.975,
+     -13.592,
+     -6.74,
+     -7.1229
+    ],
+    [
+     45.9833,
+     -13.6266,
+     -6.74,
+     -7.1555
+    ],
+    [
+     46.9917,
+     -13.6591,
+     -6.74,
+     -7.1882
+    ],
+    [
+     48.0,
+     -13.689,
+     -6.74,
+     -7.2208
+    ]
+   ],
+   "access": [
+    "X1622",
+    "X1623"
+   ],
+   "grade": "Love 006 · cabin divisions unresolved"
+  },
+  {
+   "id": "D107",
+   "deck": "D",
+   "name": "First-class side passage 2 · port",
+   "kind": "R",
+   "box": [
+    35.935,
+    36.765,
+    -13.24,
+    -6.74
+   ],
+   "strip": [
+    [
+     35.935,
+     -13.24,
+     -6.74,
+     -6.8001
+    ],
+    [
+     36.765,
+     -13.24,
+     -6.74,
+     -6.8332
+    ]
+   ],
+   "access": [
+    "X1615",
+    "X1624",
+    "X1625",
+    "X1626",
+    "X1627"
+   ],
+   "grade": "Love 006 · position fitted to shell · closure unknown"
+  },
+  {
+   "id": "D108",
+   "deck": "D",
+   "name": "First-class rooms aft of side passage 2 · port",
+   "kind": "C",
+   "box": [
+    36.765,
+    44.125,
+    -14,
+    -6.74
+   ],
+   "strip": [
+    [
+     36.765,
+     -13.2891,
+     -6.74,
+     -6.8332
+    ],
+    [
+     38.237,
+     -13.3418,
+     -6.74,
+     -6.8918
+    ],
+    [
+     39.709,
+     -13.3946,
+     -6.74,
+     -6.9504
+    ],
+    [
+     41.181,
+     -13.4501,
+     -6.74,
+     -7.0002
+    ],
+    [
+     42.653,
+     -13.5063,
+     -6.74,
+     -7.0478
+    ],
+    [
+     44.125,
+     -13.5614,
+     -6.74,
+     -7.0954
+    ]
+   ],
+   "access": [
+    "X1620",
+    "X1621",
+    "X1626",
+    "X1627"
+   ],
+   "grade": "Love 006 · cabin divisions unresolved"
+  },
+  {
+   "id": "D109",
+   "deck": "D",
+   "name": "First-class side passage 3 · port",
+   "kind": "R",
+   "box": [
+    27.685000000000002,
+    28.515,
+    -12.98,
+    -6.74
+   ],
+   "strip": [
+    [
+     27.685,
+     -12.9131,
+     -6.74,
+     -6.4718
+    ],
+    [
+     28.515,
+     -12.9533,
+     -6.74,
+     -6.5048
+    ]
+   ],
+   "access": [
+    "X1616",
+    "X1628",
+    "X1629",
+    "X1630",
+    "X1631"
+   ],
+   "grade": "Love 006 · position fitted to shell · closure unknown"
+  },
+  {
+   "id": "D110",
+   "deck": "D",
+   "name": "First-class rooms aft of side passage 3 · port",
+   "kind": "C",
+   "box": [
+    28.515,
+    35.935,
+    -14,
+    -6.74
+   ],
+   "strip": [
+    [
+     28.515,
+     -12.9533,
+     -6.74,
+     -6.5048
+    ],
+    [
+     29.999,
+     -13.0215,
+     -6.74,
+     -6.5639
+    ],
+    [
+     31.483,
+     -13.0857,
+     -6.74,
+     -6.6229
+    ],
+    [
+     32.967,
+     -13.1462,
+     -6.74,
+     -6.682
+    ],
+    [
+     34.451,
+     -13.2038,
+     -6.74,
+     -6.7411
+    ],
+    [
+     35.935,
+     -13.259,
+     -6.74,
+     -6.8001
+    ]
+   ],
+   "access": [
+    "X813",
+    "X1624",
+    "X1625",
+    "X1630",
+    "X1631"
+   ],
+   "grade": "Love 006 · cabin divisions unresolved"
+  },
+  {
+   "id": "D111",
+   "deck": "D",
+   "name": "First-class side passage 1 · starboard",
+   "kind": "R",
+   "box": [
+    44.125,
+    44.974999999999994,
+    6.68,
+    13.45
+   ],
+   "strip": [
+    [
+     44.125,
+     6.68,
+     13.45,
+     -7.0954
+    ],
+    [
+     44.975,
+     6.68,
+     13.45,
+     -7.1229
+    ]
+   ],
+   "access": [
+    "X1617",
+    "X1632",
+    "X1633",
+    "X1634",
+    "X1635"
+   ],
+   "grade": "Love 006 · position fitted to shell · closure unknown"
+  },
+  {
+   "id": "D112",
+   "deck": "D",
+   "name": "First-class rooms aft of side passage 1 · starboard",
+   "kind": "C",
+   "box": [
+    44.974999999999994,
+    48,
+    6.68,
+    14
+   ],
+   "strip": [
+    [
+     44.975,
+     6.68,
+     13.592,
+     -7.1229
+    ],
+    [
+     45.9833,
+     6.68,
+     13.6266,
+     -7.1555
+    ],
+    [
+     46.9917,
+     6.68,
+     13.6591,
+     -7.1882
+    ],
+    [
+     48.0,
+     6.68,
+     13.689,
+     -7.2208
+    ]
+   ],
+   "access": [
+    "X1634",
+    "X1635"
+   ],
+   "grade": "Love 006 · cabin divisions unresolved"
+  },
+  {
+   "id": "D113",
+   "deck": "D",
+   "name": "First-class side passage 2 · starboard",
+   "kind": "R",
+   "box": [
+    35.935,
+    36.765,
+    6.68,
+    13.24
+   ],
+   "strip": [
+    [
+     35.935,
+     6.68,
+     13.24,
+     -6.8001
+    ],
+    [
+     36.765,
+     6.68,
+     13.24,
+     -6.8332
+    ]
+   ],
+   "access": [
+    "X1618",
+    "X1636",
+    "X1637",
+    "X1638",
+    "X1639"
+   ],
+   "grade": "Love 006 · position fitted to shell · closure unknown"
+  },
+  {
+   "id": "D114",
+   "deck": "D",
+   "name": "First-class rooms aft of side passage 2 · starboard",
+   "kind": "C",
+   "box": [
+    36.765,
+    44.125,
+    6.68,
+    14
+   ],
+   "strip": [
+    [
+     36.765,
+     6.68,
+     13.2891,
+     -6.8332
+    ],
+    [
+     38.237,
+     6.68,
+     13.3418,
+     -6.8918
+    ],
+    [
+     39.709,
+     6.68,
+     13.3946,
+     -6.9504
+    ],
+    [
+     41.181,
+     6.68,
+     13.4501,
+     -7.0002
+    ],
+    [
+     42.653,
+     6.68,
+     13.5063,
+     -7.0478
+    ],
+    [
+     44.125,
+     6.68,
+     13.5614,
+     -7.0954
+    ]
+   ],
+   "access": [
+    "X1632",
+    "X1633",
+    "X1638",
+    "X1639"
+   ],
+   "grade": "Love 006 · cabin divisions unresolved"
+  },
+  {
+   "id": "D115",
+   "deck": "D",
+   "name": "First-class side passage 3 · starboard",
+   "kind": "R",
+   "box": [
+    27.685000000000002,
+    28.515,
+    6.68,
+    12.98
+   ],
+   "strip": [
+    [
+     27.685,
+     6.68,
+     12.9131,
+     -6.4718
+    ],
+    [
+     28.515,
+     6.68,
+     12.9533,
+     -6.5048
+    ]
+   ],
+   "access": [
+    "X1619",
+    "X1640",
+    "X1641",
+    "X1642",
+    "X1643"
+   ],
+   "grade": "Love 006 · position fitted to shell · closure unknown"
+  },
+  {
+   "id": "D116",
+   "deck": "D",
+   "name": "First-class rooms aft of side passage 3 · starboard",
+   "kind": "C",
+   "box": [
+    28.515,
+    35.935,
+    6.68,
+    14
+   ],
+   "strip": [
+    [
+     28.515,
+     6.68,
+     12.9533,
+     -6.5048
+    ],
+    [
+     29.999,
+     6.68,
+     13.0215,
+     -6.5639
+    ],
+    [
+     31.483,
+     6.68,
+     13.0857,
+     -6.6229
+    ],
+    [
+     32.967,
+     6.68,
+     13.1462,
+     -6.682
+    ],
+    [
+     34.451,
+     6.68,
+     13.2038,
+     -6.7411
+    ],
+    [
+     35.935,
+     6.68,
+     13.259,
+     -6.8001
+    ]
+   ],
+   "access": [
+    "X814",
+    "X1636",
+    "X1637",
+    "X1642",
+    "X1643"
+   ],
+   "grade": "Love 006 · cabin divisions unresolved"
   }
  ],
  "links": [
@@ -76407,8 +77049,8 @@
   },
   {
    "id": "X813",
-   "kind": "door",
-   "name": "First-class forward rooms · port",
+   "kind": "review",
+   "name": "Former cabin access · no alley door",
    "points": [
     [
      "D",
@@ -76416,18 +77058,18 @@
      -6.74
     ]
    ],
-   "grade": "inferred",
+   "grade": "study 320 · verify via the side passage",
    "width": null,
    "spaces": [
-    "D009",
+    "D110",
     "D007"
    ],
    "face": "s"
   },
   {
    "id": "X814",
-   "kind": "door",
-   "name": "First-class forward rooms · starboard",
+   "kind": "review",
+   "name": "Former cabin access · no alley door",
    "points": [
     [
      "D",
@@ -76435,10 +77077,10 @@
      6.68
     ]
    ],
-   "grade": "inferred",
+   "grade": "study 320 · verify via the side passage",
    "width": null,
    "spaces": [
-    "D010",
+    "D116",
     "D008"
    ],
    "face": "p"
@@ -91462,6 +92104,690 @@
    ],
    "face": "f",
    "id": "X1608"
+  },
+  {
+   "kind": "door",
+   "name": "Forward bath 1",
+   "points": [
+    [
+     "D",
+     25.88,
+     -3.61
+    ]
+   ],
+   "width": 0.79,
+   "grade": "model · Love 006 · width and swing inferred",
+   "spaces": [
+    "D099",
+    "D084"
+   ],
+   "face": "a",
+   "id": "X1609"
+  },
+  {
+   "kind": "door",
+   "name": "Forward bath 2",
+   "points": [
+    [
+     "D",
+     25.88,
+     -2.47
+    ]
+   ],
+   "width": 0.79,
+   "grade": "model · Love 006 · width and swing inferred",
+   "spaces": [
+    "D100",
+    "D084"
+   ],
+   "face": "a",
+   "id": "X1610"
+  },
+  {
+   "kind": "door",
+   "name": "Forward bath 3",
+   "points": [
+    [
+     "D",
+     25.88,
+     -0.44
+    ]
+   ],
+   "width": 0.79,
+   "grade": "model · Love 006 · width and swing inferred",
+   "spaces": [
+    "D101",
+    "D084"
+   ],
+   "face": "a",
+   "id": "X1611"
+  },
+  {
+   "kind": "door",
+   "name": "Forward bath 4",
+   "points": [
+    [
+     "D",
+     25.88,
+     1.625
+    ]
+   ],
+   "width": 0.79,
+   "grade": "model · Love 006 · width and swing inferred",
+   "spaces": [
+    "D102",
+    "D084"
+   ],
+   "face": "a",
+   "id": "X1612"
+  },
+  {
+   "kind": "door",
+   "name": "Forward gentlemen’s lavatory",
+   "points": [
+    [
+     "D",
+     26.88,
+     -1.09
+    ]
+   ],
+   "width": 0.79,
+   "grade": "model · Love 006 · width and swing inferred",
+   "spaces": [
+    "D103",
+    "D084"
+   ],
+   "face": "f",
+   "id": "X1613"
+  },
+  {
+   "kind": "open edge",
+   "name": "First-class side passage 1 · port",
+   "points": [
+    [
+     "D",
+     44.55,
+     -6.74
+    ]
+   ],
+   "grade": "model · Love 006 · width and treatment inferred",
+   "spaces": [
+    "D105",
+    "D007"
+   ],
+   "face": "s",
+   "width": 0.75,
+   "id": "X1614"
+  },
+  {
+   "kind": "open edge",
+   "name": "First-class side passage 2 · port",
+   "points": [
+    [
+     "D",
+     36.35,
+     -6.74
+    ]
+   ],
+   "grade": "model · Love 006 · width and treatment inferred",
+   "spaces": [
+    "D107",
+    "D007"
+   ],
+   "face": "s",
+   "width": 0.73,
+   "id": "X1615"
+  },
+  {
+   "kind": "open edge",
+   "name": "First-class side passage 3 · port",
+   "points": [
+    [
+     "D",
+     28.1,
+     -6.74
+    ]
+   ],
+   "grade": "model · Love 006 · width and treatment inferred",
+   "spaces": [
+    "D109",
+    "D007"
+   ],
+   "face": "s",
+   "width": 0.73,
+   "id": "X1616"
+  },
+  {
+   "kind": "open edge",
+   "name": "First-class side passage 1 · starboard",
+   "points": [
+    [
+     "D",
+     44.55,
+     6.68
+    ]
+   ],
+   "grade": "model · Love 006 · width and treatment inferred",
+   "spaces": [
+    "D111",
+    "D008"
+   ],
+   "face": "p",
+   "width": 0.75,
+   "id": "X1617"
+  },
+  {
+   "kind": "open edge",
+   "name": "First-class side passage 2 · starboard",
+   "points": [
+    [
+     "D",
+     36.35,
+     6.68
+    ]
+   ],
+   "grade": "model · Love 006 · width and treatment inferred",
+   "spaces": [
+    "D113",
+    "D008"
+   ],
+   "face": "p",
+   "width": 0.73,
+   "id": "X1618"
+  },
+  {
+   "kind": "open edge",
+   "name": "First-class side passage 3 · starboard",
+   "points": [
+    [
+     "D",
+     28.1,
+     6.68
+    ]
+   ],
+   "grade": "model · Love 006 · width and treatment inferred",
+   "spaces": [
+    "D115",
+    "D008"
+   ],
+   "face": "p",
+   "width": 0.73,
+   "id": "X1619"
+  },
+  {
+   "kind": "review",
+   "name": "D-30 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.125,
+     -7.8146
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D105",
+    "D108"
+   ],
+   "face": "a",
+   "id": "X1620"
+  },
+  {
+   "kind": "review",
+   "name": "D-32 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.125,
+     -12.3344
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D105",
+    "D108"
+   ],
+   "face": "a",
+   "id": "X1621"
+  },
+  {
+   "kind": "review",
+   "name": "D-34 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.974999999999994,
+     -7.8477
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D105",
+    "D106"
+   ],
+   "face": "f",
+   "id": "X1622"
+  },
+  {
+   "kind": "review",
+   "name": "D-36 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.974999999999994,
+     -12.351
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D105",
+    "D106"
+   ],
+   "face": "f",
+   "id": "X1623"
+  },
+  {
+   "kind": "review",
+   "name": "D-22 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     35.935,
+     -7.8642
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D107",
+    "D110"
+   ],
+   "face": "a",
+   "id": "X1624"
+  },
+  {
+   "kind": "review",
+   "name": "D-24 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     35.935,
+     -12.4007
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D107",
+    "D110"
+   ],
+   "face": "a",
+   "id": "X1625"
+  },
+  {
+   "kind": "review",
+   "name": "D-26 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     36.765,
+     -7.8311
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D107",
+    "D108"
+   ],
+   "face": "f",
+   "id": "X1626"
+  },
+  {
+   "kind": "review",
+   "name": "D-28 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     36.765,
+     -10.6954
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D107",
+    "D108"
+   ],
+   "face": "f",
+   "id": "X1627"
+  },
+  {
+   "kind": "review",
+   "name": "D-14 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     27.685000000000002,
+     -7.7483
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D009",
+    "D109"
+   ],
+   "face": "a",
+   "id": "X1628"
+  },
+  {
+   "kind": "review",
+   "name": "D-16 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     27.685000000000002,
+     -11.8377
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D009",
+    "D109"
+   ],
+   "face": "a",
+   "id": "X1629"
+  },
+  {
+   "kind": "review",
+   "name": "D-18 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     28.515,
+     -7.6987
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D109",
+    "D110"
+   ],
+   "face": "f",
+   "id": "X1630"
+  },
+  {
+   "kind": "review",
+   "name": "D-20 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     28.515,
+     -10.7285
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D109",
+    "D110"
+   ],
+   "face": "f",
+   "id": "X1631"
+  },
+  {
+   "kind": "review",
+   "name": "D-31 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.125,
+     7.8305
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D111",
+    "D114"
+   ],
+   "face": "a",
+   "id": "X1632"
+  },
+  {
+   "kind": "review",
+   "name": "D-33 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.125,
+     12.5783
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D111",
+    "D114"
+   ],
+   "face": "a",
+   "id": "X1633"
+  },
+  {
+   "kind": "review",
+   "name": "D-35 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.974999999999994,
+     7.7976
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D111",
+    "D112"
+   ],
+   "face": "f",
+   "id": "X1634"
+  },
+  {
+   "kind": "review",
+   "name": "D-37 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     44.974999999999994,
+     12.6113
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D111",
+    "D112"
+   ],
+   "face": "f",
+   "id": "X1635"
+  },
+  {
+   "kind": "review",
+   "name": "D-23 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     35.935,
+     7.7976
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D113",
+    "D116"
+   ],
+   "face": "a",
+   "id": "X1636"
+  },
+  {
+   "kind": "review",
+   "name": "D-25 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     35.935,
+     12.3475
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D113",
+    "D116"
+   ],
+   "face": "a",
+   "id": "X1637"
+  },
+  {
+   "kind": "review",
+   "name": "D-27 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     36.765,
+     7.7481
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D113",
+    "D114"
+   ],
+   "face": "f",
+   "id": "X1638"
+  },
+  {
+   "kind": "review",
+   "name": "D-29 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     36.765,
+     10.9298
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D113",
+    "D114"
+   ],
+   "face": "f",
+   "id": "X1639"
+  },
+  {
+   "kind": "review",
+   "name": "D-15 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     27.685000000000002,
+     7.7646
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D010",
+    "D115"
+   ],
+   "face": "a",
+   "id": "X1640"
+  },
+  {
+   "kind": "review",
+   "name": "D-17 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     27.685000000000002,
+     12.0673
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D010",
+    "D115"
+   ],
+   "face": "a",
+   "id": "X1641"
+  },
+  {
+   "kind": "review",
+   "name": "D-19 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     28.515,
+     7.7646
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D115",
+    "D116"
+   ],
+   "face": "f",
+   "id": "X1642"
+  },
+  {
+   "kind": "review",
+   "name": "D-21 · entry on printed plan",
+   "points": [
+    [
+     "D",
+     28.515,
+     11.0617
+    ]
+   ],
+   "grade": "Love 006 · transverse fit estimated · unbuilt",
+   "width": null,
+   "spaces": [
+    "D115",
+    "D116"
+   ],
+   "face": "f",
+   "id": "X1643"
+  },
+  {
+   "kind": "review",
+   "name": "Unresolved return beside D-43",
+   "points": [
+    [
+     "D",
+     26.88,
+     4.52
+    ]
+   ],
+   "grade": "reserve boundary only · access unknown",
+   "width": null,
+   "spaces": [
+    "D104",
+    "D084"
+   ],
+   "face": "f",
+   "id": "X1644"
   }
  ]
 }

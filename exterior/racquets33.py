@@ -1,6 +1,6 @@
 """Squash court and spectator route. Stations in metres aft of the break."""
 from fittings import Parts
-import forward299
+import forward299,branches320
 from detail33 import turn
 
 def build(q,nav,area,solid,box,face):
@@ -100,7 +100,7 @@ def fit(q,batches,deck):
             x=wall+k*.052
             inner=k*wall>0
             start=21.46 if inner and wall>0 else forward299.FORE+.04
-            spans=[(start,a-.04),(b+.04,47.94)] if inner else [(start,47.94)]
+            spans=[(start,a-.04),(b+.04,47.94)] if inner else [(s+.06,t-.06) for s,t in branches320.spans(start,47.94)]
             for u,v in spans:
                 n=ceil((v-u)/1.65)
                 for i in range(n):

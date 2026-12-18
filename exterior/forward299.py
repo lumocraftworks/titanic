@@ -69,8 +69,10 @@ def build(q,nav,area,face):
         end(FORE,l,r)
     area('d',a,b,i,j)
     cover(i,j,a,b)
-    for y in (a,b):end(y,i,j)
-    for y in (p,t):side(y,FORE,48)
+    from sanitary316 import partitions
+    partitions(nav,area,block,floor,cover,side,end,base,top,edge)
+    from branches320 import build as branches
+    branches(q,nav,area,wall,floor,cover)
     for y,s in [(i,FORE),(j,21.42)]:
         side(y,s,a)
         side(y,b,48)

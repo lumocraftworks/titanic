@@ -96,6 +96,7 @@ export function progress(rows,atlas,csv,add){
    assert.equal(m[5],'no')
    const opening=openings.get(link.id)?.[1]||''
    const next=deck==='Orlop'&&link.grade.includes('sealed through Orlop')?'Sealed trunk · no landing':
+     /^X33[1-7]$/.test(link.id)?'Proposed hold access only · locate a deck aperture and stanchion or ladder':
      link.id==='X061'?'Review offset landings around central fittings':task(link,opening)
    for(const id of link.spaces)issues.set(id,[...issues.get(id)||[],key])
    pending.push([link.id,i+1,deck,s,x,link.kind,link.name,link.spaces.join(' '),link.grade,opening,next])
@@ -256,6 +257,16 @@ export function progress(rows,atlas,csv,add){
    const audit239=a&&access239.get(id)
    const review239=audit239&&(route===audit239[1]||(['Roof','Platform'].includes(d)&&route==='Main route group'))?audit239:null
    if(review239)flags.push('S239 · '+review239[2])
+   const access318={
+     Lower002:'Distinguish lower orlop access from X331 which targets the hold below',
+     Hold003:'Find the crew aperture beside No. 2 and identify which side of the pipe tunnel it served',
+     Hold004:'Trace the descent from the mail level without entering the pipe tunnel',
+     Orlop022:'Check the port No. 4 trunk at N and separate the provisions route from cargo handling',
+     Orlop024:'Check the starboard No. 4 trunk at N and resolve cold store access X201',
+     Orlop025:'Locate the insulated access cover and keep the shaft tunnel roof sealed',
+     Orlop026:'Trace the access down from G independently of the after tunnel escape'
+   }[id]
+   if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
    const observations=[local?'S97 · '+local[8]+' m from local start · return tested at 1×, 3× and 6×':'',walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
    const status=[candidate?'Pass':'Partial',!a||c?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
@@ -330,6 +341,7 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold017')components.push('S224 · Hall plate and covers · figure 72 comparison')
    // Link later field studies without promoting a partially surveyed room.
    const studies=[]
+   if(access318)studies.push('S318')
    if(['Boat034','Boat037','A033','B011','B016','C017','D013','E054','E055'].includes(id))studies.push('S274')
    if(['D015','D043','D081'].includes(id))studies.push('S275')
    if(['B024','B025'].includes(id))studies.push('S276','S280')
@@ -345,7 +357,9 @@ export function progress(rows,atlas,csv,add){
    if(['F042','F043','F045','F046'].includes(id))studies.push('S287')
    if(['D081','D043'].includes(id))studies.push('S288')
    if(['F020','F021','F029'].includes(id))studies.push('S290')
-   if(['D007','D008','D009','D010','D011'].includes(id))studies.push('S291')
+   if(/^D(00[789]|010|10[5-9]|11[0-6])$/.test(id))studies.push('S320')
+   if(/^D(099|10[0-4]|011|065|084)$/.test(id))studies.push('S291','S316')
+   else if(['D007','D008','D009','D010'].includes(id))studies.push('S291')
    if(['D007','D008','D009','D010','D011','D013','D065','D066','D084','E088'].includes(id))studies.push('S299')
    if(['D049','D050','D051','D052','D053','D054','D085','D086'].includes(id))studies.push('S301','S306')
    if(/^D0(49|50|51|52|8[7-9]|9[0-8])$/.test(id))studies.push('S307','S308')
@@ -382,9 +396,9 @@ export function progress(rows,atlas,csv,add){
    const next=studies.includes('S289')&&type==='Room'?'Check furniture symbols on the White Star plan against the room dimensions':
      ['A030','A032'].includes(id)?'Resolve bath partitions, service entries and fixtures':
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
-     review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
+     access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
-   const citations=studies.some(i=>['S289','S291','S292','S297','S298','S299'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   const citations=access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    for(const [i,k] of keys.entries()){
      const ref=key+'/'+k,r=reviews.get(ref)
      if(!r)continue

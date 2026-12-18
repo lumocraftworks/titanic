@@ -266,9 +266,9 @@ D005,D,Crew washroom · starboard,sampled,U,6.63,-11.491
 D006,D,Third-class enclosed promenade and ladder banks,sampled,U,-5.703,6.22
 D007,D,Longitudinal alley · port,sampled,d,-6.125,47.758
 D008,D,Longitudinal alley · starboard,sampled,d,5.8,47.813
-D009,D,First-class forward rooms · port,unconfirmed,,,
-D010,D,First-class forward rooms · starboard,unconfirmed,,,
-D011,D,Baths and lavatories · uptake and fan reserve,unconfirmed,,,
+D009,D,First-class rooms forward of side passages · port,unconfirmed,,,
+D010,D,First-class rooms forward of side passages · starboard,unconfirmed,,,
+D011,D,"Forward inboard rooms, uptake and fan reserve",unconfirmed,,,
 D012,D,Port first-class gangway entrance,sampled,d,-7.785,56.95
 D013,D,Forward Grand and lift landing,sampled,d,3.091,56.68
 D014,D,Starboard first-class gangway entrance,sampled,d,7.785,56.95
@@ -606,7 +606,7 @@ Platform001,Platform,Standard compass platform,sampled,Q,0,91.567
 F075,F,Forward bath surround,sampled,Bath,7.48,40.881
 F076,F,Swimming bath showers,sampled,Bath,6.619,50.294
 F077,F,Steam room,sampled,Bath,11.318,71.89
-D065,D,Forward baths and inboard accommodation · reserve,unconfirmed,,,
+D065,D,Forward inboard rooms and stair return · reserve,unconfirmed,,,
 D066,D,Racquets stair head,sampled,d,3.98,19.997
 E087,E,Forward service return,sampled,E,-4.313,18.1
 E088,E,Racquets return landing,sampled,CourtE,3.98,16.33
@@ -974,3 +974,21 @@ D095,D,Second-class rooms between side passages 2 and 3 · port,unconfirmed,,,
 D096,D,Second-class rooms between side passages 2 and 3 · starboard,unconfirmed,,,
 D097,D,After rooms and baths · limit unresolved · port,unconfirmed,,,
 D098,D,After rooms and baths · limit unresolved · starboard,unconfirmed,,,
+D099,D,Forward bath 1,sampled,d,-3.61,25.635
+D100,D,Forward bath 2,sampled,d,-2.47,25.688
+D101,D,Forward bath 3,sampled,d,-0.44,25.661
+D102,D,Forward bath 4,sampled,d,1.625,25.688
+D103,D,Forward gentlemen’s lavatory,sampled,d,-1.09,27.107
+D104,D,Inboard starboard accommodation beside lavatory · reserve,unconfirmed,,,
+D105,D,First-class side passage 1 · port,sampled,d,-6.962,44.55
+D106,D,First-class rooms aft of side passage 1 · port,unconfirmed,,,
+D107,D,First-class side passage 2 · port,sampled,d,-6.932,36.35
+D108,D,First-class rooms aft of side passage 2 · port,unconfirmed,,,
+D109,D,First-class side passage 3 · port,sampled,d,-6.987,28.1
+D110,D,First-class rooms aft of side passage 3 · port,unconfirmed,,,
+D111,D,First-class side passage 1 · starboard,sampled,d,6.886,44.55
+D112,D,First-class rooms aft of side passage 1 · starboard,unconfirmed,,,
+D113,D,First-class side passage 2 · starboard,sampled,d,6.86,36.35
+D114,D,First-class rooms aft of side passage 2 · starboard,unconfirmed,,,
+D115,D,First-class side passage 3 · starboard,sampled,d,6.912,28.1
+D116,D,First-class rooms aft of side passage 3 · starboard,unconfirmed,,,

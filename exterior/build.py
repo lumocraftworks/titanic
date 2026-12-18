@@ -425,10 +425,16 @@ house289.build(q,routes,box,batches,deck_z)
 routes['leaves'].extend(doors29.leaves[first289:])
 # Append the new bath slide after all existing numbered assemblies.
 routes['leaves'].extend(row for row in doors29.leaves if row.get('gate305'))
+import sanitary316
+first316=len(doors29.leaves)
+sanitary316.leaves(q,batches,deck_z)
+routes['leaves'].extend(doors29.leaves[first316:])
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308
 branches308.reveals(skin,register,sheer,deck_z,absolute)
+import branches320
+branches320.reveals(q,skin,register,sheer,deck_z,absolute)
 import mirrors220
 routes['mirrors220']=mirrors220.plates
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

@@ -1411,3 +1411,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1410,HouseLeaf,A Deck strip · starboard,4.450,48.194,1.455,X1560,A027 A029,Partial,"Court 14b narrow space, purpose unknown"
 1411,HouseLeaf,A-35,6.320,53.198,1.355,X1588,A029,Partial,"Court 14b, position and swing fitted, no furnishings assumed"
 1412,SaloonSlide,F bulkhead,2.870,54.065,-12.672,X154,F023 F033,Partial,"F inboard lateral door documented, position and gear fit inferred"
+1413,BathLeaf316,Forward bath 1,-3.610,25.880,-6.405,X1609,D099 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1414,BathLeaf316,Forward bath 2,-2.470,25.880,-6.402,X1610,D100 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1415,BathLeaf316,Forward bath 3,-0.440,25.880,-6.400,X1611,D101 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1416,BathLeaf316,Forward bath 4,1.625,25.880,-6.401,X1612,D102 D084,Partial,"Love 006 bath passage, width and swing estimated"
+1417,BathLeaf316,Forward gentlemen’s lavatory,-1.090,26.880,-6.440,X1613,D103 D084,Partial,"Love 006 bath passage, width and swing estimated"

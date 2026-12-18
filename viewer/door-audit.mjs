@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.study===316)return 316
  if(d.study===289)return 289
  if(d.family==='MessLeaf')return 282
  if(d.label.startsWith('Forward strip'))return 284
@@ -96,6 +97,9 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(d.study===316){
+     status=gate?.kind==='door'&&gate.spaces.includes('D084')?'Partial':'Incorrect'
+     basis='Love 006 bath passage, width and swing estimated'
    }else if(d.study===305){
      status=gate?.id==='X154'&&gate.spaces.length===2?'Partial':'Incorrect'
      basis='F inboard lateral door documented, position and gear fit inferred'

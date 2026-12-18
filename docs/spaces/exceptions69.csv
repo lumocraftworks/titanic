@@ -26,14 +26,12 @@ X124,3,D,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mou
 X124,4,E,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,5,F,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,6,G,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X124,7,Orlop,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X125,1,B,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X125,2,C,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X125,3,D,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X125,4,E,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X125,5,F,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X125,6,G,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,7,Orlop,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X126,1,C,189.1188,0,hatch,No. 5,C068 D054 E078 F068 G062 Orlop025,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X126,2,D,189.1188,0,hatch,No. 5,C068 D054 E078 F068 G062 Orlop025,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X126,3,E,189.1188,0,hatch,No. 5,C068 D054 E078 F068 G062 Orlop025,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
@@ -272,26 +270,20 @@ X328,1,G,51,6,proposed,Stores manhole,G022 Orlop011,inferred,,Confirm opening on
 X328,2,Orlop,51,6,proposed,Stores manhole,G022 Orlop011,inferred,,Confirm opening on plan
 X329,1,G,54,9,proposed,Coal pocket access,G024 Orlop011,inferred,,Confirm opening on plan
 X329,2,Orlop,54,9,proposed,Coal pocket access,G024 Orlop011,inferred,,Confirm opening on plan
-X331,1,B,-13.75,1.8135999999999999,proposed,No. 1 hold ladder,B001 Hold002,inferred,,Confirm opening on plan
-X331,2,Hold,-13.75,1.8135999999999999,proposed,No. 1 hold ladder,B001 Hold002,inferred,,Confirm opening on plan
-X332,1,C,2.69,2.728,proposed,No. 2 hold ladder,C011 Hold003,inferred,,Confirm opening on plan
-X332,2,Hold,2.69,2.728,proposed,No. 2 hold ladder,C011 Hold003,inferred,,Confirm opening on plan
-X333,1,C,9.3,2.728,proposed,No. 3 hold ladder,C011 Hold004,inferred,,Confirm opening on plan
-X333,2,Hold,9.3,2.728,proposed,No. 3 hold ladder,C011 Hold004,inferred,,Confirm opening on plan
-X334,1,B,176.8906,-8.5432,proposed,No. 4 hold ladder,B045 Orlop022,inferred,,Confirm opening on plan
-X334,2,Orlop,176.8906,-8.5432,proposed,No. 4 hold ladder,B045 Orlop022,inferred,,Confirm opening on plan
-X335,1,B,176.8906,8.5432,proposed,No. 4 hold ladder,B046 Orlop024,inferred,,Confirm opening on plan
-X335,2,Orlop,176.8906,8.5432,proposed,No. 4 hold ladder,B046 Orlop024,inferred,,Confirm opening on plan
-X336,1,C,189.1188,2.4232000000000005,proposed,No. 5 hold ladder,C068 Orlop025,inferred,,Confirm opening on plan
-X336,2,Orlop,189.1188,2.4232000000000005,proposed,No. 5 hold ladder,C068 Orlop025,inferred,,Confirm opening on plan
-X337,1,C,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inferred,,Confirm opening on plan
-X337,2,Orlop,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inferred,,Confirm opening on plan
+X331,1,B,-13.75,1.8135999999999999,proposed,No. 1 hold ladder,B001 Hold002,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X331,2,Hold,-13.75,1.8135999999999999,proposed,No. 1 hold ladder,B001 Hold002,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X332,1,C,2.69,2.728,proposed,No. 2 hold ladder,C011 Hold003,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X333,1,C,9.3,2.728,proposed,No. 3 hold ladder,C011 Hold004,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X334,1,B,176.8906,-8.5432,proposed,No. 4 hold ladder,B045 Orlop022,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X335,1,B,176.8906,8.5432,proposed,No. 4 hold ladder,B046 Orlop024,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X336,1,C,189.1188,2.4232000000000005,proposed,No. 5 hold ladder,C068 Orlop025,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X337,1,C,197.436,2.4232000000000005,proposed,No. 6 hold ladder,C068 Orlop026,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
 X724,1,F,41.08,11.6272,inspection,Basin steps · inspection only,F025 F075,model · fit inferred,,Inspect basin edge without entering water
 X725,1,F,50.224,11.6272,inspection,Basin steps · inspection only,F025 F028,model · fit inferred,,Inspect basin edge without entering water
 X792,1,B,58.23,-8.06,review,Forward Grand · continuous lobby wall,B011 B014,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
 X793,1,B,58.23,8.06,review,Forward Grand · continuous lobby wall,B011 B015,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
-X813,1,D,31.62,-6.74,door,First-class forward rooms · port,D009 D007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X814,1,D,31.62,6.68,door,First-class forward rooms · starboard,D010 D008,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
+X813,1,D,31.62,-6.74,review,Former cabin access · no alley door,D110 D007,study 320 · verify via the side passage,,Confirm opening on plan
+X814,1,D,31.62,6.68,review,Former cabin access · no alley door,D116 D008,study 320 · verify via the side passage,,Confirm opening on plan
 X820,1,D,187.495,-4.25,review,Second-class room access unresolved,D051 D049,former cabin-bank reservation · entrance unresolved,,Confirm opening on plan
 X821,1,D,187.495,4.25,review,Second-class room access unresolved,D052 D050,former cabin-bank reservation · entrance unresolved,,Confirm opening on plan
 X822,1,D,191.57999999999998,-2.9,review,Bath and lavatory access unresolved,D054 D049,former D054 service reservation · unresolved,,Confirm opening on plan
@@ -482,3 +474,28 @@ X1605,1,D,191.98,-4.25,review,Second-class room access unresolved,D095 D049,revi
 X1606,1,D,191.98,4.25,review,Second-class room access unresolved,D096 D050,review position only · inferred,,Confirm opening on plan
 X1607,1,D,196.505,-6.4,review,After bath and room access unresolved,D097 D091,review position only · inferred,,Confirm opening on plan
 X1608,1,D,196.505,6.4,review,After bath and room access unresolved,D098 D092,review position only · inferred,,Confirm opening on plan
+X1620,1,D,44.125,-7.8146,review,D-30 · entry on printed plan,D105 D108,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1621,1,D,44.125,-12.3344,review,D-32 · entry on printed plan,D105 D108,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1622,1,D,44.974999999999994,-7.8477,review,D-34 · entry on printed plan,D105 D106,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1623,1,D,44.974999999999994,-12.351,review,D-36 · entry on printed plan,D105 D106,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1624,1,D,35.935,-7.8642,review,D-22 · entry on printed plan,D107 D110,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1625,1,D,35.935,-12.4007,review,D-24 · entry on printed plan,D107 D110,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1626,1,D,36.765,-7.8311,review,D-26 · entry on printed plan,D107 D108,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1627,1,D,36.765,-10.6954,review,D-28 · entry on printed plan,D107 D108,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1628,1,D,27.685000000000002,-7.7483,review,D-14 · entry on printed plan,D009 D109,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1629,1,D,27.685000000000002,-11.8377,review,D-16 · entry on printed plan,D009 D109,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1630,1,D,28.515,-7.6987,review,D-18 · entry on printed plan,D109 D110,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1631,1,D,28.515,-10.7285,review,D-20 · entry on printed plan,D109 D110,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1632,1,D,44.125,7.8305,review,D-31 · entry on printed plan,D111 D114,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1633,1,D,44.125,12.5783,review,D-33 · entry on printed plan,D111 D114,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1634,1,D,44.974999999999994,7.7976,review,D-35 · entry on printed plan,D111 D112,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1635,1,D,44.974999999999994,12.6113,review,D-37 · entry on printed plan,D111 D112,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1636,1,D,35.935,7.7976,review,D-23 · entry on printed plan,D113 D116,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1637,1,D,35.935,12.3475,review,D-25 · entry on printed plan,D113 D116,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1638,1,D,36.765,7.7481,review,D-27 · entry on printed plan,D113 D114,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1639,1,D,36.765,10.9298,review,D-29 · entry on printed plan,D113 D114,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1640,1,D,27.685000000000002,7.7646,review,D-15 · entry on printed plan,D010 D115,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1641,1,D,27.685000000000002,12.0673,review,D-17 · entry on printed plan,D010 D115,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1642,1,D,28.515,7.7646,review,D-19 · entry on printed plan,D115 D116,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1643,1,D,28.515,11.0617,review,D-21 · entry on printed plan,D115 D116,Love 006 · transverse fit estimated · unbuilt,,Confirm opening on plan
+X1644,1,D,26.88,4.52,review,Unresolved return beside D-43,D104 D084,reserve boundary only · access unknown,,Confirm opening on plan

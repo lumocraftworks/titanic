@@ -443,8 +443,6 @@ X809,Moving assembly,C,181.72,-7.25,After stair approach,C064 C062,model,1340,Pa
 X810,Moving assembly,C,181.72,7.25,After stair approach,C064 C063,model,1353,Panel55,X809,Matching families
 X811,Moving assembly,C,198.96,-3.54,Third-class after entrance,C070 C068,model,406,ThirdFront,X812,Matching families
 X812,Moving assembly,C,198.96,3.54,Third-class after entrance,C070 C068,model,407,ThirdFront,X811,Matching families
-X813,Estimated access reservation,D,31.62,-6.74,First-class forward rooms · port,D009 D007,inferred,,,X814,Check both openings
-X814,Estimated access reservation,D,31.62,6.68,First-class forward rooms · starboard,D010 D008,inferred,,,X813,Check both openings
 X815,Estimated access reservation,D,65.15,-5.0,First-class reception room wing · port,D016 D015,inferred,,,X816,Check both openings
 X816,Estimated access reservation,D,65.15,5.0,First-class reception room wing · starboard,D017 D015,inferred,,,X815,Check both openings
 X817,Estimated access reservation,D,80.15,-5.0,First-class dining entrance · port,D019 D021,inferred,,,X818,Check both openings
@@ -858,3 +856,8 @@ X1593,Moving assembly,A,28.5092,-7.69,A-8,A028,model · 14b · threshold and swi
 X1594,Moving assembly,A,29.4236,5.12,A-9,A029,model · 14b · threshold and swing inferred,1398,HouseLeaf,X1562,Matching families
 X1599,Side passage closure unresolved,D,179.8,-4.25,Second-class side passage 1 · port,D087 D049,model · D plate · crossing mark · closure unresolved,,,X1600,Check both openings
 X1600,Side passage closure unresolved,D,179.8,4.25,Second-class side passage 1 · starboard,D088 D050,model · D plate · crossing mark · closure unresolved,,,X1599,Check both openings
+X1609,Moving assembly,D,25.88,-3.61,Forward bath 1,D099 D084,model · Love 006 · width and swing inferred,1413,BathLeaf316,,No reflected match
+X1610,Moving assembly,D,25.88,-2.47,Forward bath 2,D100 D084,model · Love 006 · width and swing inferred,1414,BathLeaf316,,No reflected match
+X1611,Moving assembly,D,25.88,-0.44,Forward bath 3,D101 D084,model · Love 006 · width and swing inferred,1415,BathLeaf316,,No reflected match
+X1612,Moving assembly,D,25.88,1.625,Forward bath 4,D102 D084,model · Love 006 · width and swing inferred,1416,BathLeaf316,,No reflected match
+X1613,Moving assembly,D,26.88,-1.09,Forward gentlemen’s lavatory,D103 D084,model · Love 006 · width and swing inferred,1417,BathLeaf316,,No reflected match

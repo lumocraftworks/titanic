@@ -1,3 +1,4 @@
+import {covers318} from './routes318.js'
 import {crewTrip} from './crew37.js'
 import p from '../dist/form/layout.json' with {type:'json'}
 import q from '../exterior/controls.json' with {type:'json'}
@@ -561,6 +562,12 @@ for(const [id,name,x,s,yaw,pitch,k] of [
 views.push(['D Deck · Forward port alley',-6.125,-48.82,0,-.14,'d'],
            ['D Deck · Cross passage to racquets',-6.125,-26.38,Math.PI/2,-.14,'d'])
 shortcuts.push('DPORT299','DCROSS299')
+views.push(['D Deck · First-class baths',-.44,-26.38,0,-.11,'d'])
+shortcuts.push('DBATH316')
+for(const [key,entry,s,eye] of nav.forward320){
+ views.push(['D Deck · First-class side passage '+key,eye,-s,Math.sign(entry)*Math.PI/2,.03,'d'])
+ shortcuts.push('LANE320'+key)
+}
 views.push(['E Deck · Linen stair to F',-5.36,-38.3,Math.PI,-.52,'E'],
            ['E Deck · Galley staff stair to F',-5.58,-73.55,0,-.52,'E'])
 shortcuts.push('LINEN300','COOKS300')
@@ -572,6 +579,14 @@ for(const [key,,s,x] of nav.branches308){
  views.push(['D Deck · Second-class side passage '+key.slice(1)+(hand<0?' · port':' · starboard'),x-hand*.79,-s,hand*Math.PI/2,.04,'j'])
  shortcuts.push('SIDE308'+key)
 }
+for(const {key,view} of covers318){
+ views.push(view)
+ shortcuts.push('COVER'+key)
+}
+// Study 321. The camera faces the closed lining from inside No. 5.
+// The orlop door is documented, its transverse station is a trial.
+views.push(['No. 5 · Bulkhead N · refrigerator door study',-1.2192,-179.90,0,-.29,'AftStore'])
+shortcuts.push('COLD321')
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -719,6 +734,11 @@ export function zone(x,y,level='W'){
  if(level==='Gallery')return 'F Deck · Squash gallery'
  if(level==='d'&&s<48){
    if(s>=25.88&&s<=26.88&&x> -5.51&&x<5.42)return 'D Deck · Forward cross passage'
+   if(s>=23.83&&s<25.88&&x> -5.51&&x<3.02)
+     return 'D Deck · Forward bath '+(1+[-3.04,-1.01,1.055].filter(u=>x>u).length)
+   if(s>26.88&&s<30.41&&x> -3.04&&x<3.02)return 'D Deck · Forward gentlemen’s lavatory'
+   const branch=nav.forward320.find(([,edge,t])=>x/edge>=1&&Math.abs(s-t)<.43)
+   if(branch)return 'D Deck · First-class side passage '+branch[0]
    return x<0?'D Deck · Forward port alley':'D Deck · Racquets passage'
  }
  if(level==='8')return 'Bath stair · intermediate landing'
@@ -1216,7 +1236,9 @@ export function guidance(pos){
    return Math.abs(s-205.10)<.35?'Turn inboard to the stair landing':(s>205.1?'Forward':'Aft')+' to the inboard opening beside the lockers'
  if(pos.level==='N'&&s<203.65)
    return 'Port door to Scotland Road · face aft on an inner flight for F Deck'
- if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · crew ladder unconfirmed · leave via Viewpoints'
+ if(pos.level==='AftStore'&&s>178.2&&s<180.4&&Math.abs(pos.x+1.2192)<.6)
+   return 'Refrigerator door study · route closed · leave via Viewpoints'
+ if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · no exit through hatch · leave via Viewpoints'
  if(storeStep(pos))return 'Peak stores · E to use ladder · inferred'
  if(pos.level==='E'&&ladder(pos))return 'Walk toward the opening to descend'
  if(pos.level==='ER'&&ladder(pos)?.level==='E')return 'Press E to climb to the port landing on E Deck · inferred route'
@@ -1280,6 +1302,7 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='d'&&-pos.y<48){
+   if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'
    if(Math.abs(pos.y+26.38)<=.5)return 'Starboard for the racquets stair · aft on either side to the Grand'
    if(pos.x<0)return 'Aft to the Grand · cross to starboard for the racquets stair'
    return 'Aft to Grand Staircase · turn inboard near forward end for racquets stair'

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="838" viewBox="0 0 1160 838" role="img" aria-labelledby="title description">
+<title id="title">Where does the outer bath door project on E Deck?</title>
+<desc id="description">Two strips share a station axis. The vertical through the F Deck watertight door falls in the E-24 and E-23 bay. The E-25 branch is farther forward. The candidate corridor is blocked in the current model.</desc>
+<rect width="1160" height="838" fill="#faf9f4"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#15364a">
+<text x="45" y="53" font-size="31" font-weight="bold">The passage beside the cooling room</text>
+<text x="45" y="88" font-size="18">Study 317   /   Candidate plan, starboard side   /   Bow to left   /   Stations in metres aft</text>
+<!-- x = 130 + (s−52) × 70 -->
+<g stroke="#ccd6d7" stroke-width="1.2">
+<path d="M130 141V680 M270 141V680 M410 141V680 M550 141V680 M690 141V680 M830 141V680 M970 141V680"/>
+</g>
+<g font-size="16" text-anchor="middle">
+<text x="130" y="134">52</text><text x="270" y="134">54</text><text x="410" y="134">56</text>
+<text x="550" y="134">58</text><text x="690" y="134">60</text><text x="830" y="134">62</text><text x="970" y="134">64</text>
+</g>
+<g font-size="18">
+<text x="45" y="203" font-size="29" font-weight="bold">E</text>
+<rect x="130" y="170" width="920" height="47" fill="#d9e9ee"/>
+<rect x="156" y="216" width="59" height="119" fill="#d9e9ee"/>
+<rect x="215" y="217" width="256" height="118" fill="#f3dfba" stroke="#a47a42"/>
+<path stroke="#a47a42" d="M215 276H471"/>
+<text x="185" y="281" text-anchor="middle" transform="rotate(-90 185 281)">E-25 alley</text>
+<text x="358" y="255">E-24</text>
+<text x="358" y="313">E-23</text>
+<text x="350" y="199">Starboard alley outside E-26 and E-27</text>
+<text x="506" y="254">The projection falls in this pair of cabins.</text>
+<text x="506" y="284">Small changes in transverse scale put the axis</text>
+<text x="506" y="314">on either side of their shared partition.</text>
+<path d="M185 347V362H283V347" fill="none" stroke="#944328" stroke-width="2"/>
+<text x="309" y="368" fill="#944328">1.39 m from the middle of the branch to the projected door</text>
+<text x="45" y="459" font-size="29" font-weight="bold">F</text>
+<path d="M283 418H684V469H1050V518H283Z" fill="#d9e9ee" stroke="#5e8795"/>
+<rect x="283" y="518" width="767" height="47" fill="#f3dfba"/>
+<text x="415" y="469">Cooling room</text>
+<text x="780" y="502">Dressing recess</text>
+<text x="541" y="549">Proposed passage · 1.07 m wide</text>
+<g stroke="#5e8795" fill="#e6eef1">
+<path d="M283 565H473V675H283Z M473 565H600V675H473Z M600 565H826V675H600Z M826 565H1050V675H826Z"/>
+</g>
+<g text-anchor="middle">
+<text x="378" y="626">Electric bath</text>
+<text x="536" y="614">Service</text><text x="536" y="637">trunk</text>
+<text x="713" y="626">Shampoo room</text>
+<text x="938" y="626">Shampoo room</text>
+<text x="283" y="702">54.18</text><text x="473" y="702">56.91</text><text x="600" y="702">58.71</text><text x="826" y="702">61.94</text><text x="1050" y="702">65.14</text>
+</g>
+<path d="M283 161V542" stroke="#944328" stroke-width="2" stroke-dasharray="5 5"/>
+<g fill="#944328"><circle cx="283" cy="276" r="6"/><circle cx="283" cy="542" r="7"/></g>
+<text x="258" y="538" text-anchor="end">Outer door</text><text x="258" y="560" text-anchor="end">trial axis</text>
+<path stroke="#acb8b9" d="M45 739H1115"/>
+<text x="45" y="774">The horizontal scale is shared. Transverse spacing is schematic. The dashed line is a projection only.</text>
+<text x="45" y="804">Halpern, figures 4 and 5   /   The control position, drive and exact wall thicknesses remain unknown.</text>
+</g></g></svg>

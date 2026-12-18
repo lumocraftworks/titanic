@@ -1,3 +1,4 @@
+import {covers318} from './routes318.js'
 import {serviceTurns} from './escape52.js'
 import {routes282} from './routes282.js'
 import {routes239} from './routes239.js'
@@ -12,6 +13,8 @@ import {bow,midships,ladderFoot,ladderHead,second,stern} from './promenade.js'
 import {checkCrew} from './check-37.mjs'
 import {routes34} from "./routes34.js"
 import {routes33} from "./routes33.js"
+import {routes320} from './routes320.js'
+import {routes316} from './routes316.js'
 import {routes299} from './routes299.js'
 import {routes306} from './routes306.js'
 import {routes308} from './routes308.js'
@@ -533,6 +536,7 @@ for(const side of [-1,1]){
  roundTrip([...entry,[x,forwardTurn,'B'],[side*.79,forwardTurn,'3'],[side*.79,ascent[0][1],'C']])
 }
 for(const path of nav.lowerPaths)roundTrip(path)
+for(const {path} of covers318)roundTrip(path)
 routes77(roundTrip)
 routes81(roundTrip)
 routes85(roundTrip)
@@ -544,6 +548,8 @@ roundTrip([[-10.5,67.1,'A'],[-3.85,67.1,'A'],[-3.85,74.75,'A'],
  [-4.2,74.75,'A'],[-4.2,72.7,'A'],[-10.5,72.7,'A']])
 for(const path of routes239)roundTrip(path)
 for(const path of routes299())roundTrip(path)
+for(const path of routes316())roundTrip(path)
+for(const path of routes320(nav))roundTrip(path)
 // Join the edge lanes at each landing by walking the turns.
 for(const dx of [-.12,.12]){
  roundTrip([[-5.36,38.3,'E'],[-5.36+dx,38.3,'E'],[-5.36+dx,42.45,'f'],[-5.36,42.45,'f']])

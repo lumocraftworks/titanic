@@ -1,0 +1,13 @@
+deck,raster_px,side,N_col,reference_col,reference_span_m,aft_col,fore_col,centre_row,inner_row,outer_row,reading
+B,13249,port,3380,4158,19.2024,3392,3487,8073,7764,7682,Court exhibit 14b · transfer to profile
+B,13249,starboard,3380,4158,19.2024,3390,3485,8073,8383,8463,Court exhibit 14b · transfer to profile
+C,13249,port,3380,4158,19.2024,3374,3482,9642,9336,9246,Court exhibit 14b · transfer to profile
+C,13249,starboard,3380,4158,19.2024,3375,3482,9642,9946,10052,Court exhibit 14b · transfer to profile
+D,6600,port,1367,1389,0.9144,1369,1437,461,286,240,Comparative · frame ruler 93A to 92A
+D,6600,starboard,1367,1389,0.9144,1370,1438,461,648,696,Comparative · frame ruler 93A to 92A
+E,6500,port,1209,1674,19.2024,1209,1281,400,220,180,Comparative · M to N
+E,6500,starboard,1210,1674,19.2024,1210,1282,400,582,619,Comparative · M to N
+F,6500,port,1274,1731,19.2024,1274,1340,376,196,146,Comparative · unlabelled cell only
+F,6500,starboard,1275,1731,19.2024,1275,1341,376,548,598,Comparative · unlabelled cell only
+G,6500,port,1162,1656,19.2024,1162,1228,390,215,162,Comparative · M to N
+G,6500,starboard,1162,1656,19.2024,1162,1226,390,568,620,Comparative · M to N

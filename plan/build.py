@@ -1126,6 +1126,88 @@ for j,hand in enumerate([-1,1]):
         points=[['D',three.b,hand*6.4]],grade='review position only · inferred',width=None,
         spaces=[room['id'],f'D0{91+j}'],face='f'))
 
+# Love 006. Cut the actual bath rectangles out of the reservations so
+# a route to the lavatory cannot stand in for a route into the casing.
+import sanitary316 as san
+fit282(65,(15.24,21.42,i299,3.32),(21.42,san.FORE,i299,j299),
+       (san.FORE,a299,3.02,j299),deck='D',name='Forward inboard rooms and stair return · reserve')
+fit282(11,(san.AFT,48,i299,j299),(b299,san.AFT,i299,-3.04),
+       deck='D',name='Forward inboard rooms, uptake and fan reserve')
+for ident in ['D065','D011']:
+    byid[ident]['grade']='Love 006 · reserve · divisions unresolved'
+for label,a,b,l,r,x,s,hand,into in san.rooms():
+    add('D',a,b,l,r,'S',label)
+    o=spaces[-1]
+    o.pop('doors')
+    o['grade']='Love 006 · printed use · geometry inferred'
+    byid[o['id']]=o
+    assert {item['id'] for item in locate('D',s,x)}=={o['id'],'D084'}
+    links.append(dict(kind='door',name=label,points=[['D',s,x]],width=san.WIDTH,
+             grade='model · Love 006 · width and swing inferred',spaces=[o['id'],'D084'],
+             face='a' if into<0 else 'f'))
+add('D',b299,san.AFT,3.02,j299,'C','Inboard starboard accommodation beside lavatory · reserve')
+o=spaces[-1]
+assert o['id']=='D104'
+o.pop('doors')
+o['grade']='Love 006 · cabin boundary unresolved'
+byid[o['id']]=o
+
+# 320. Preserve the original forwardmost bands and split at each side lane.
+import branches320 as f320
+for side320,k320 in enumerate((-1,1)):
+    label='port' if k320<0 else 'starboard'
+    group=[row for row in f320.lanes() if row[1]==k320]
+    room=byid['D009' if k320<0 else 'D010']
+    last=group[-1][-2]
+    room['box'][1]=last
+    l,r=room['box'][2:]
+    room['strip']=[row for row in room['strip'] if row[0]<last]
+    w=boundary('D',last)
+    room['strip'].append([last,max(-w,l),min(w,r),round(floor('D',last),4)])
+    room['name']='First-class rooms forward of side passages · '+label
+    alley='D007' if k320<0 else 'D008'
+    for j,(key,hand,entry,end,s,a,b) in enumerate(group):
+        add('D',a,b,*sorted((entry,end)),'R','First-class side passage '+key[1:]+' · '+label)
+        branch=spaces[-1]
+        branch.pop('doors')
+        branch['grade']='Love 006 · position fitted to shell · closure unknown'
+        byid[branch['id']]=branch
+        links.append(dict(kind='open edge',name=branch['name'],points=[['D',s,entry]],
+                grade='model · Love 006 · width and treatment inferred',
+                spaces=[branch['id'],alley],face='s' if k320<0 else 'p',width=round(b-a-2*f320.W,3)))
+        add('D',b,48 if j==0 else group[j-1][-2],l,r,'C',
+            'First-class rooms aft of side passage '+key[1:]+' · '+label)
+        bank=spaces[-1]
+        bank.pop('doors')
+        bank['grade']='Love 006 · cabin divisions unresolved'
+        byid[bank['id']]=bank
+        if j==2:
+            marker=links[812+side320]
+            assert b<marker['points'][0][1]<bank['box'][1]
+            marker.update(kind='review',spaces=[bank['id'],alley],name='Former cabin access · no alley door',
+                          grade='study 320 · verify via the side passage')
+
+# Record the 24 printed entries against the two sides of each passage.
+# These are checks on the reserved fronts. The partitions remain solid.
+with (out/'d291.csv').open() as source320:
+    rows320=list(csv.DictReader(source320))
+for key,k,entry,end,s,a,b in f320.lanes():
+    mark=next(r for r in rows320 if r['ref']=='branch-'+key)
+    for face,t,col in [('a',a,'box_fore_u'),('f',b,'box_aft_u')]:
+        names=[r for r in rows320 if r['side']==key[0] and r['group'].startswith('tandem')
+               and abs(int(r['entry_u'])-int(mark[col]))<=6]
+        assert len(names)==2
+        for row in names:
+            x=round((float(row['entry_v'])-2015)/(60.4 if k<0 else 60.66),4)
+            adjacent=locate('D',t,x)
+            assert len(adjacent)==2 and {o['kind'] for o in adjacent}=={'C','R'}
+            links.append(dict(kind='review',name=row['ref']+' · entry on printed plan',
+                 points=[['D',t,x]],grade='Love 006 · transverse fit estimated · unbuilt',
+                 width=None,spaces=[o['id'] for o in adjacent],face=face))
+links.append(dict(kind='review',name='Unresolved return beside D-43',
+                  points=[['D',b299,j299-.9]],grade='reserve boundary only · access unknown',
+                  width=None,spaces=['D104','D084'],face='f'))
+
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 # Study 300. Reuse the two projected service IDs without renumbering the ship.
 for i,name in [(192,'Linen service'),(320,'Galley staff')]:

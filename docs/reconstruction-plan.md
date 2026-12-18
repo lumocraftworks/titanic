@@ -93,3 +93,11 @@ The [priority queue](spaces/queue230.csv) grew from 52 to 57. D001, D049 and D05
 1. Compare [the C Deck trial](sprint313.md) to the current C017 entrance. The drawing moves the screen with adjoining walls and furniture. The viewer keeps the earlier registration until the shelves, returns and moving doors have been tested in three dimensions.
 2. Enter **BATH305**. The [F Deck refit](sprint314.md) moves the upper starboard division and the inboard sliding gear. Use the pool door separately. The second outer crossing remains closed.
 3. Start at **TAILEXIT**. [The after tunnel cutaway](sprint315.md) now arrives beside the steering machinery. **SHAFTEXIT** in the adjacent compartment still reaches E. Both are illustrative transfers. Neither establishes the precise physical route.
+
+## Studies 316–321
+
+Start at **DBATH316** to try the four forward bathrooms and adjacent lavatory. From **LANE320P1** check a side light and follow the passage back to the port alley. [Study 316](sprint316.md) and [study 320](sprint320.md) distinguish functioning doors from marks for future doors. The [bath control projection](sprint317.md) lands in an E Deck cabin bay. Its actual control position is unknown. The [C Deck furniture and screen trial](sprint319.md) remains a separate comparison.
+
+[Hatch inspection](sprint318.md) establishes where a visitor can approach the coamings. It gives no permission to pass through a closed cover. See the [cold store study](sprint321.md) for the lower service approach.
+
+The main group now includes 870 of 993 records. The [priority list](spaces/queue230.csv) has 64 entries. Of 1,993 markers, 500 lack a sample within 35 cm. New room divisions and tentative door marks can increase that total even when a route opens.

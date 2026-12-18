@@ -264,11 +264,11 @@ D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inq
 D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
 D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055
 D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,15.24,-14,14,-5.9436,plan envelope,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
-D007,D,Longitudinal alley · port,R,19.44,48,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595
-D008,D,Longitudinal alley · starboard,R,19.44,48,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1596
-D009,D,First-class forward rooms · port,C,15.24,48,-14,-6.74,-5.9436,estimate,X813 X1086
-D010,D,First-class forward rooms · starboard,C,15.24,48,6.68,14,-5.9436,estimate,X814
-D011,D,Baths and lavatories · uptake and fan reserve,S,26.88,48,-5.51,5.42,-5.9436,estimate · forward partition study,X1056
+D007,D,Longitudinal alley · port,R,19.44,48,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616
+D008,D,Longitudinal alley · starboard,R,19.44,48,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1596 X1617 X1618 X1619
+D009,D,First-class rooms forward of side passages · port,C,15.24,27.685,-14,-6.74,-5.9436,estimate,X1086 X1628 X1629
+D010,D,First-class rooms forward of side passages · starboard,C,15.24,27.685,6.68,14,-5.9436,estimate,X1640 X1641
+D011,D,"Forward inboard rooms, uptake and fan reserve",S,30.41,48,-5.51,5.42,-5.9436,Love 006 · reserve · divisions unresolved,X1056
 D012,D,Port first-class gangway entrance,R,48,59.75,-14,-7.6,-5.9436,plan envelope,X350 X351 X950 X951
 D013,D,Forward Grand and lift landing,R,48,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X130 X131 X134 X135 X138 X139 X350 X353 X699 X1226
 D014,D,Starboard first-class gangway entrance,R,48,59.75,7.6,14,-5.9436,plan envelope,X353 X354 X984 X985
@@ -606,7 +606,7 @@ Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,pla
 F075,F,Forward bath surround,R,38.6356,41.08,6.85,14,-11.2776,plan envelope,X705 X706 X707 X720 X722 X724
 F076,F,Swimming bath showers,S,49.6084,52.3516,5.48,6.85,-11.2776,F upper bath fit · frame and room boundaries inferred,X718 X719
 F077,F,Steam room,P,70.52,73.3828,11.16,14,-11.2776,plan envelope,X704
-D065,D,Forward baths and inboard accommodation · reserve,S,15.24,21.42,-5.51,3.32,-5.9436,estimate · forward partition study,X1086
+D065,D,Forward inboard rooms and stair return · reserve,S,15.24,21.42,-5.51,3.32,-5.9436,Love 006 · reserve · divisions unresolved,X1086
 D066,D,Racquets stair head,R,15.24,21.42,3.32,5.42,-5.9436,estimate · forward partition study,X102 X700
 E087,E,Forward service return,S,15.7,21.42,-4.4846,3.32,-8.6868,estimate,X1087 X1528
 E088,E,Racquets return landing,R,15.7,21.42,3.32,6.4,-8.6868,plan envelope,X102 X103
@@ -959,7 +959,7 @@ D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D 
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
 F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500
 Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline fitted,X1546
-D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,5.42,-5.9436,Love 006 · opening fitted,X1595 X1596
+D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,5.42,-5.9436,Love 006 · opening fitted,X1595 X1596 X1609 X1610 X1611 X1612 X1613 X1644
 D085,D,Second-class cross passage between hatches,R,191.58,192.38,-2.9,2.9,-5.9436,D plate · opening fitted,X1597 X1598
 D086,D,No. 6 hatch trunk and adjacent cabins · reserve,S,192.38,198.96,-2.9,2.9,-5.9436,estimate · projected hatch,X127
 D087,D,Second-class side passage 1 · port,R,179.295,180.305,-12.75,-4.25,-5.9436,D plate · end and reveal inferred,X1599
@@ -974,3 +974,21 @@ D095,D,Second-class rooms between side passages 2 and 3 · port,C,188.505,195.49
 D096,D,Second-class rooms between side passages 2 and 3 · starboard,C,188.555,195.495,4.25,14,-5.9436,estimate · unentered accommodation,X1606
 D097,D,After rooms and baths · limit unresolved · port,C,196.505,198.96,-14,-4.25,-5.9436,estimate · unentered accommodation,X1607
 D098,D,After rooms and baths · limit unresolved · starboard,C,196.505,198.96,4.25,14,-5.9436,estimate · unentered accommodation,X1608
+D099,D,Forward bath 1,S,23.83,25.88,-5.51,-3.04,-5.9436,Love 006 · printed use · geometry inferred,X1609
+D100,D,Forward bath 2,S,23.83,25.88,-3.04,-1.01,-5.9436,Love 006 · printed use · geometry inferred,X1610
+D101,D,Forward bath 3,S,23.83,25.88,-1.01,1.055,-5.9436,Love 006 · printed use · geometry inferred,X1611
+D102,D,Forward bath 4,S,23.83,25.88,1.055,3.02,-5.9436,Love 006 · printed use · geometry inferred,X1612
+D103,D,Forward gentlemen’s lavatory,S,26.88,30.41,-3.04,3.02,-5.9436,Love 006 · printed use · geometry inferred,X1613
+D104,D,Inboard starboard accommodation beside lavatory · reserve,C,26.88,30.41,3.02,5.42,-5.9436,Love 006 · cabin boundary unresolved,X1644
+D105,D,First-class side passage 1 · port,R,44.125,44.975,-13.45,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1614 X1620 X1621 X1622 X1623
+D106,D,First-class rooms aft of side passage 1 · port,C,44.975,48,-14,-6.74,-5.9436,Love 006 · cabin divisions unresolved,X1622 X1623
+D107,D,First-class side passage 2 · port,R,35.935,36.765,-13.24,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1615 X1624 X1625 X1626 X1627
+D108,D,First-class rooms aft of side passage 2 · port,C,36.765,44.125,-14,-6.74,-5.9436,Love 006 · cabin divisions unresolved,X1620 X1621 X1626 X1627
+D109,D,First-class side passage 3 · port,R,27.685,28.515,-12.98,-6.74,-5.9436,Love 006 · position fitted to shell · closure unknown,X1616 X1628 X1629 X1630 X1631
+D110,D,First-class rooms aft of side passage 3 · port,C,28.515,35.935,-14,-6.74,-5.9436,Love 006 · cabin divisions unresolved,X813 X1624 X1625 X1630 X1631
+D111,D,First-class side passage 1 · starboard,R,44.125,44.975,6.68,13.45,-5.9436,Love 006 · position fitted to shell · closure unknown,X1617 X1632 X1633 X1634 X1635
+D112,D,First-class rooms aft of side passage 1 · starboard,C,44.975,48,6.68,14,-5.9436,Love 006 · cabin divisions unresolved,X1634 X1635
+D113,D,First-class side passage 2 · starboard,R,35.935,36.765,6.68,13.24,-5.9436,Love 006 · position fitted to shell · closure unknown,X1618 X1636 X1637 X1638 X1639
+D114,D,First-class rooms aft of side passage 2 · starboard,C,36.765,44.125,6.68,14,-5.9436,Love 006 · cabin divisions unresolved,X1632 X1633 X1638 X1639
+D115,D,First-class side passage 3 · starboard,R,27.685,28.515,6.68,12.98,-5.9436,Love 006 · position fitted to shell · closure unknown,X1619 X1640 X1641 X1642 X1643
+D116,D,First-class rooms aft of side passage 3 · starboard,C,28.515,35.935,6.68,14,-5.9436,Love 006 · cabin divisions unresolved,X814 X1636 X1637 X1642 X1643
