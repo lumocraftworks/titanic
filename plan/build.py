@@ -76,6 +76,14 @@ for o,i in zip((o for o in spaces if o['deck']=='C'),retained):
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     add('C',a,b,l,r,k,label)
     spaces[-1].update(id=f'C{i if i<334 else i+5:03}',grade='14b · arrangement inferred')
+    if label in nav['branchReturns']:
+        # Keep the primary box for portal matching. The map strip narrows
+        # at the jog so the route never claims part of C-34 or C-37.
+        start,end,u,v=nav['branchReturns'][label]
+        assert start==b and l<=u<v<=r
+        spaces[-1]['returnBox']=[start,end,u,v]
+        for t in (start+.0001,end):
+            spaces[-1]['strip'].append([round(t,4),u,v,round(floor('C',t),4)])
 add('C',52.62,59.75,6.45,9.38,'R','Starboard Grand return')
 spaces[-1]['id']='C334'
 add('C',-6.46,q['lamp'][0],-14,q['lamp'][2],'S','Crew galley return')
@@ -641,8 +649,8 @@ def representative_door(gate,room,port=False,stores=False):
     deck='G' if stores else 'E'
     assert level==('i' if stores else 'E') and entry['kind']=='door'
     assert entry['points'][0][0]==deck and entry['points'][0][2]==x
-    if stores:
-        # Study 157. Register each actual leaf even when offset within its room.
+    if stores or gate==851:
+        # Studies 157 and 259. Register the actual leaf for an offset entrance.
         leaf,=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and d['label']==label
                and d['level']==level and a<d['s']<b and abs(d['x']-x)<.001]
         centre=round(leaf['s'],4)

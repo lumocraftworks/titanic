@@ -506,11 +506,11 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 505,RoomLeaf,C-28,-7.915,41.420,-3.924,X457,C106 C107,Complete,Clear centre line and fitted adjoining space
 506,RoomLeaf,C-29,7.915,41.420,-3.924,X458,C148 C149,Complete,Clear centre line and fitted adjoining space
 507,RoomLeaf,C-31,11.310,41.420,-3.949,X459,C148 C151,Complete,Clear centre line and fitted adjoining space
-508,RoomLeaf,C-32,-11.310,45.120,-4.017,X460,C110 C111,Complete,Clear centre line and fitted adjoining space
-509,RoomLeaf,Port bath and WC 32,-7.915,45.120,-3.992,X461,C108 C111,Complete,Clear centre line and fitted adjoining space
-510,RoomLeaf,Starboard bath and WC 33,7.915,45.120,-3.992,X462,C150 C153,Complete,Clear centre line and fitted adjoining space
-511,RoomLeaf,C-33,11.310,45.120,-4.017,X463,C152 C153,Complete,Clear centre line and fitted adjoining space
-512,RoomLeaf,Port light locker,-12.020,44.600,-4.014,X464,C111 C330,Complete,Clear centre line and fitted adjoining space
+508,RoomLeaf,C-32,-11.310,46.000,-4.033,X460,C110 C111,Complete,Clear centre line and fitted adjoining space
+509,RoomLeaf,Port bath and WC 32,-7.915,46.000,-4.008,X461,C108 C111,Complete,Clear centre line and fitted adjoining space
+510,RoomLeaf,Starboard bath and WC 33,7.915,46.000,-4.008,X462,C150 C153,Complete,Clear centre line and fitted adjoining space
+511,RoomLeaf,C-33,11.310,46.000,-4.033,X463,C152 C153,Complete,Clear centre line and fitted adjoining space
+512,RoomLeaf,Port light locker,-12.020,46.700,-4.052,X464,C111 C330,Complete,Clear centre line and fitted adjoining space
 513,RoomLeaf,C-36,-12.080,50.450,-4.122,X465,C114 C116,Complete,Clear centre line and fitted adjoining space
 514,RoomLeaf,C-34,-10.355,50.450,-4.107,X466,C112 C116,Complete,Clear centre line and fitted adjoining space
 515,RoomLeaf,C-38,-12.110,51.490,-4.141,X467,C115 C116,Complete,Clear centre line and fitted adjoining space
@@ -529,7 +529,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 528,RoomLeaf,Starboard bath and WC 39,6.450,51.510,-4.101,X485,C017 C332,Complete,Clear centre line and fitted adjoining space
 529,RoomLeaf,C-37,9.380,48.515,-4.064,X486,C172 C333,Complete,Clear centre line and fitted adjoining space
 530,RoomLeaf,C-39,9.380,51.150,-4.112,X487,C174 C333,Complete,Clear centre line and fitted adjoining space
-531,RoomLeaf,Starboard light locker,12.020,44.600,-4.014,X488,C153 C331,Complete,Clear centre line and fitted adjoining space
+531,RoomLeaf,Starboard light locker,12.020,46.700,-4.052,X488,C153 C331,Complete,Clear centre line and fitted adjoining space
 532,RoomLeaf,Starboard forward pantry,2.800,46.700,-4.000,X489,C164 C165,Complete,Clear centre line and fitted adjoining space
 533,RoomLeaf,C-42,-11.900,56.660,-4.235,X490,C168 C171,Complete,Clear centre line and fitted adjoining space
 534,RoomLeaf,C-40,-9.970,56.660,-4.218,X491,C167 C171,Complete,Clear centre line and fitted adjoining space

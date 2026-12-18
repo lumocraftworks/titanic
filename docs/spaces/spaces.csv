@@ -658,11 +658,11 @@ C103,C,Port bath and WC 26,S,38.19,40.38,-9.38,-6.45,-2.7432,14b · arrangement 
 C104,C,C-24,C,35.0,38.19,-13.24,-9.38,-2.7432,14b · arrangement inferred,X448
 C105,C,C-26,C,38.19,40.38,-13.24,-9.38,-2.7432,14b · arrangement inferred,X452
 C106,C,Port branch 24,R,40.38,41.42,-13.24,-6.45,-2.7432,14b · arrangement inferred,X420 X452 X453 X456 X457
-C107,C,C-28,C,41.42,44.08,-9.38,-6.45,-2.7432,14b · arrangement inferred,X457
-C108,C,Port bath and WC 32,S,45.12,48,-9.38,-6.45,-2.7432,14b · arrangement inferred,X461
-C109,C,C-30,C,41.42,44.08,-13.24,-9.38,-2.7432,14b · arrangement inferred,X456
-C110,C,C-32,C,45.12,47.35,-13.24,-9.38,-2.7432,14b · arrangement inferred,X460
-C111,C,Port branch 30,R,44.08,45.12,-12.02,-6.45,-2.7432,14b · arrangement inferred,X421 X460 X461 X464
+C107,C,C-28,C,41.42,43.72,-9.38,-6.45,-2.7432,14b · arrangement inferred,X457
+C108,C,Port bath and WC 32,S,43.72,46.0,-9.38,-6.45,-2.7432,14b · arrangement inferred,X461
+C109,C,C-30,C,41.42,43.72,-13.24,-9.38,-2.7432,14b · arrangement inferred,X456
+C110,C,C-32,C,43.72,46.0,-13.24,-9.38,-2.7432,14b · arrangement inferred,X460
+C111,C,Port branch 30,R,46.0,47.35,-12.02,-6.45,-2.7432,14b · arrangement inferred,X421 X460 X461 X464
 C112,C,C-34,C,47.35,50.45,-11.33,-9.38,-2.7432,14b · arrangement inferred,X466
 C113,C,Port bath and WC 38,S,51.49,54.2,-10.98,-9.38,-2.7432,14b · arrangement inferred,X468
 C114,C,C-36,C,47.35,50.45,-13.24,-11.33,-2.7432,14b · arrangement inferred,X465
@@ -700,11 +700,11 @@ C145,C,Starboard bath and WC 27,S,38.19,40.38,6.45,9.38,-2.7432,14b · arrangeme
 C146,C,C-25,C,35.0,38.19,9.38,13.24,-2.7432,14b · arrangement inferred,X451
 C147,C,C-27,C,38.19,40.38,9.38,13.24,-2.7432,14b · arrangement inferred,X455
 C148,C,Starboard branch 25,R,40.38,41.42,6.45,13.24,-2.7432,14b · arrangement inferred,X454 X455 X458 X459 X482
-C149,C,C-29,C,41.42,44.08,6.45,9.38,-2.7432,14b · arrangement inferred,X458
-C150,C,Starboard bath and WC 33,S,45.12,48,6.45,9.38,-2.7432,14b · arrangement inferred,X462
-C151,C,C-31,C,41.42,44.08,9.38,13.24,-2.7432,14b · arrangement inferred,X459
-C152,C,C-33,C,45.12,47.35,9.38,13.24,-2.7432,14b · arrangement inferred,X463
-C153,C,Starboard branch 31,R,44.08,45.12,6.45,12.02,-2.7432,14b · arrangement inferred,X462 X463 X483 X488
+C149,C,C-29,C,41.42,43.72,6.45,9.38,-2.7432,14b · arrangement inferred,X458
+C150,C,Starboard bath and WC 33,S,43.72,46.0,6.45,9.38,-2.7432,14b · arrangement inferred,X462
+C151,C,C-31,C,41.42,43.72,9.38,13.24,-2.7432,14b · arrangement inferred,X459
+C152,C,C-33,C,43.72,46.0,9.38,13.24,-2.7432,14b · arrangement inferred,X463
+C153,C,Starboard branch 31,R,46.0,47.35,6.45,12.02,-2.7432,14b · arrangement inferred,X462 X463 X483 X488
 C154,C,Starboard store,S,19.53,22.2,0,2.0,-2.7432,14b · arrangement inferred,X413
 C155,C,C-43,C,19.53,22.2,2.0,5.15,-2.7432,14b · arrangement inferred,X414
 C156,C,Starboard wash passage,R,22.2,23.3,0,5.15,-2.7432,14b · arrangement inferred,X470 X472 X1234
@@ -881,8 +881,8 @@ C326,C,Starboard assistant doctor,S,153.68,155.64,3.18,7.03,-2.7432,14b · arran
 C327,C,Starboard doctor,S,155.64,157.85,5.08,7.03,-2.7432,14b · arrangement inferred,X664 X1466
 C328,C,Second uptake and fans,V,59.75,80.15,-3.05,3.05,-2.7432,14b · arrangement inferred,
 C329,C,Fourth casing and tanks,V,136.2,149.2,-3.18,3.18,-2.7432,14b · arrangement inferred,
-C330,C,Port light locker,S,44.08,45.12,-13.24,-12.02,-2.7432,14b · arrangement inferred,X464
-C331,C,Starboard light locker,S,44.08,45.12,12.02,13.24,-2.7432,14b · arrangement inferred,X488
+C330,C,Port light locker,S,46.0,47.35,-13.24,-12.02,-2.7432,14b · arrangement inferred,X464
+C331,C,Starboard light locker,S,46.0,47.35,12.02,13.24,-2.7432,14b · arrangement inferred,X488
 C332,C,Starboard bath and WC 39,S,50.57,52.62,6.45,8.62,-2.7432,14b · arrangement inferred,X485
 C333,C,Starboard branch 39,R,48,52.62,8.62,9.38,-2.7432,14b · arrangement inferred,X486 X487 X494
 C339,C,Port inner bathroom,S,149.2,152.68,-5.1,-3.18,-2.7432,14b · arrangement inferred,X1453

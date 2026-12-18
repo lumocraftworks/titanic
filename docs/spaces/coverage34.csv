@@ -659,10 +659,10 @@ C104,C,C-24,sampled,C,-11.31,35.159
 C105,C,C-26,sampled,C,-11.05,40.01
 C106,C,Port branch 24,sampled,C,-6.82,40.9
 C107,C,C-28,sampled,C,-7.915,41.579
-C108,C,Port bath and WC 32,sampled,C,-7.915,45.279
+C108,C,Port bath and WC 32,sampled,C,-7.915,45.63
 C109,C,C-30,sampled,C,-11.31,41.579
-C110,C,C-32,sampled,C,-11.31,45.279
-C111,C,Port branch 30,sampled,C,-6.82,44.6
+C110,C,C-32,sampled,C,-11.31,45.63
+C111,C,Port branch 30,sampled,C,-6.82,46.7
 C112,C,C-34,sampled,C,-10.355,50.08
 C113,C,Port bath and WC 38,sampled,C,-10.18,51.649
 C114,C,C-36,sampled,C,-12.08,50.08
@@ -701,10 +701,10 @@ C146,C,C-25,sampled,C,11.31,35.159
 C147,C,C-27,sampled,C,11.05,40.01
 C148,C,Starboard branch 25,sampled,C,7.915,40.539
 C149,C,C-29,sampled,C,7.915,41.579
-C150,C,Starboard bath and WC 33,sampled,C,7.915,45.279
+C150,C,Starboard bath and WC 33,sampled,C,7.915,45.63
 C151,C,C-31,sampled,C,11.31,41.579
-C152,C,C-33,sampled,C,11.31,45.279
-C153,C,Starboard branch 31,sampled,C,7.915,44.75
+C152,C,C-33,sampled,C,11.31,45.63
+C153,C,Starboard branch 31,sampled,C,7.915,46.159
 C154,C,Starboard store,sampled,C,0.62,19.689
 C155,C,C-43,sampled,C,3.5,19.689
 C156,C,Starboard wash passage,sampled,C,1.4,22.93
@@ -881,8 +881,8 @@ C326,C,Starboard assistant doctor,sampled,C,6.66,154.3
 C327,C,Starboard doctor,sampled,C,6.66,157.23
 C328,C,Second uptake and fans,void,,,
 C329,C,Fourth casing and tanks,void,,,
-C330,C,Port light locker,sampled,C,-12.39,44.6
-C331,C,Starboard light locker,sampled,C,12.179,44.6
+C330,C,Port light locker,sampled,C,-12.39,46.7
+C331,C,Starboard light locker,sampled,C,12.179,46.7
 C332,C,Starboard bath and WC 39,sampled,C,6.609,51.51
 C333,C,Starboard branch 39,sampled,C,9.01,48.515
 C339,C,Port inner bathroom,sampled,C,-4.14,152.31

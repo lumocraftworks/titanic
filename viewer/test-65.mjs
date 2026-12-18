@@ -56,7 +56,7 @@ try{
    assert.match(await p.innerText('#reviewCount'),/1364 records/)
    await click('#reviewGroups button:nth-child(4)')
    assert.match(await p.innerText('#reviewCount'),/2046 records/)
-   for(const [label,count] of [['Frame alignment tested',22],['Partition conflict',10],['Recessed through port',530],['Lining opened',232],['Lining conflict',17],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',144]]){
+   for(const [label,count] of [['Frame alignment tested',22],['Partition conflict',10],['Recessed through port',530],['Lining opened',241],['Lining conflict',8],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',144]]){
      await p.selectOption('#reviewFlag',label)
      assert((await p.innerText('#reviewCount')).startsWith(count+' records'))
    }

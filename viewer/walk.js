@@ -133,7 +133,7 @@ export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L',
 for(const [name,x,s,yaw] of [...nav.cabinStarts].sort((a,b)=>+a[0].slice(2)-b[0].slice(2))){
  const use=['C-55','C-62'].includes(name)?'sitting room':'cabin'
  // Include the folded upper in the first view of the compact triples.
- const angle={'C-7':-.93,'C-32':2.12,'C-33':-2.12,'C-38':2.23,'C-35':.96,'C-37':1.25,'C-39':1.18}[name]
+ const angle={'C-7':-.93,'C-32':1.02,'C-33':-1.02,'C-38':2.23,'C-35':.96,'C-37':1.25,'C-39':1.18}[name]
  views.push([name+' · '+(x<0?'port':'starboard')+' '+use,x,-s,angle??yaw,angle?-.36:-.26,'C'])
  shortcuts.push(name.replace('-',''))
 }
@@ -618,6 +618,7 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  j:'Second class · D Deck',k:'Second class · E Deck',l:'Second class · F Deck',n:'Second class · G Deck',
  o:'C–D landing',p:'D–E landing',q:'E–F landing',r:'F–G landing',E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
+const branchEnds=Object.entries(nav.branchReturns||{})
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  if(level==='i'&&nav.paint200){
@@ -702,6 +703,8 @@ export function zone(x,y,level='W'){
    if(ax>7.6)return 'D Deck · first-class entrance'
  }
  if(level==='C'){
+   for(const [name,[a,b,l,r]] of branchEnds)
+     if(s>=a&&s<=b&&x>=l&&x<=r)return 'C Deck · '+name
    const room=nav.accommodation.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[0]+(['C-55','C-62'].includes(room[0])?' · sitting room':'')
  }
@@ -1355,6 +1358,9 @@ shortcuts.push('PORT237')
 for(const [id,title,x,s,k,yaw,pitch] of [
  ['ARCH241','Boat Deck · forward Grand windows',-6.2,52.88,'T',-Math.PI/2,-.06],
  ['RETURN241','Boat Deck · looking into the Grand entrance',9,51.10,'T',-Math.PI/2,-.08],
+ ['FAN258','D Deck · saloon sideboard',5.85,76.7,'d',-Math.PI/2,-.10],
+ ['PORT259','E Deck · port crew side light',-12.063,103.664,'E',-1.6891,.11537],
+ ['PORT260','F Deck · forward third-class bunks',-8.30,15.71973,'f',-1.4485,-.07233],
  ['PORT255','F Deck · assistant engineer’s side light',12,120.45,'l',1.52205,-.14125],
  ['PORT250','D Deck · entrance sidelight',12.29,48.275,'d',Math.PI/2,.10],
  ['PORT251','F Deck · third-class stewards',-11.5,116.866,'m',-1.5057,.0034],
