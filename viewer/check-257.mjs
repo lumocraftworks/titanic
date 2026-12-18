@@ -56,7 +56,7 @@ try{
    assert.equal(branch.strip.at(-1)[0],b)
    assert.deepEqual(branch.strip.at(-1).slice(1,3),[l,r])
    assert(zone(hand*8,-47.65,'C').includes(branch.name))
-   assert(zone(hand*10.4,-47.65,'C').includes(port?'C-34':'C-37'))
+   assert(zone(hand*10.4,-47.65,'C').includes(port?'C-36':'C-37'))
    const link=(id,first,second,s,x)=>{
      const gate=atlas.links.find(o=>o.id==='X'+id)
      assert.deepEqual(gate.spaces.slice().sort(),[first.id,second.id].sort())
@@ -75,14 +75,14 @@ try{
      for(const u of [-.25,0,.25])for(const v of [-.25,0,.25])
        checkRay(hand*13.19,s+u*o.width,o.z+v*o.height,-hand,0,0,1.55,owner===locker.name&&u<0?1.08:null)
    }
-   for(const x of [6.9,7.5,8,8.8,9.05]){
+   for(const x of [6.9,7.7,8,8.8,9.05]){
      for(const s of [47.22,47.42,47.62,47.84]){
        const h=floor(hand*x,-s,'C')
        checkRay(hand*x,s,h+.5,0,0,-1,.6,.5)
        checkRay(hand*x,s,h+2.1,0,0,1,.6,.437)
      }
-     for(const h of [.3,1.15,1.65,2.05])
-       checkRay(hand*x,47.18,floor(hand*x,-47.18,'C')+h,0,1,0,1,.77)
+     for(const h of [.3,1.15,1.65,2.15])
+       checkRay(hand*x,47.18,floor(hand*x,-47.18,'C')+h,0,1,0,1,Math.abs(x-7.915)>.43?.77:h<2?null:.7795)
    }
    const start=[[hand*5.8,49],[hand*5.8,46.7]]
    trial([...start,[hand*7.915,46.7],[hand*7.915,47.65]])

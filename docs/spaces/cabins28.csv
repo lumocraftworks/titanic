@@ -31,10 +31,10 @@ C-30,C109,port,41.42,43.72,X456,42.75,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28
 C-31,C151,starboard,41.42,43.72,X459,42.75,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30 / passage S253 / Grand approach S257,berth arrangement inferred
 C-32,C110,port,43.72,46.0,X460,44.55,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30 / Grand approach S257,berth arrangement inferred
 C-33,C152,starboard,43.72,46.0,X463,44.55,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30 / Grand approach S257,berth arrangement inferred
-C-34,C112,port,47.35,50.45,X466,,3,0,Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
-C-35,C173,starboard,48,50.57,X484,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S31,berth arrangement inferred
-C-36,C114,port,47.35,50.45,X465,48.2 50.05,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
-C-37,C172,starboard,47.35,49.68,X486,48.25,3,0,Basin(1) Bed(2) Desk(1) HingedUpper(1) Seat(1),14b S31,berth arrangement inferred
+C-34,C112,port,48,50.45,X466,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S261 / comparative fittings S261,berth arrangement inferred
+C-35,C173,starboard,48,50.57,X484,,3,0,Basin(1) Bed(2) HingedUpper(1),14b S261 / comparative fittings S261,berth arrangement inferred
+C-36,C114,port,47.35,50.45,X465,48.2 50.05,3,0,Basin(1) Bed(2) HingedUpper(1),14b S261 / comparative fittings S261,berth arrangement inferred
+C-37,C172,starboard,47.35,49.68,X486,48.25,3,0,Basin(1) Bed(2) HingedUpper(1),14b S261 / comparative fittings S261,berth arrangement inferred
 C-38,C115,port,51.49,54.2,X467,51.85 53.7,3,0,Basin(1) Bed(2) HingedUpper(1),14b S28 / fittings S30,berth arrangement inferred
 C-39,C174,starboard,49.68,52.62,X487,50.05 51.9,3,0,Basin(1) Bed(2) Desk(1) HingedUpper(1) Seat(1),14b S31,berth arrangement inferred
 C-40,C167,port,54.2,56.66,X491,,1,0,Basin(1) Bed(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred

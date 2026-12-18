@@ -72,9 +72,10 @@ def layout(p):
                 side(k,cross,back,6.45,12.02,'branch '+str(n),('i',entry),'R')
                 continue
             if k>0:continue
-            side(k,47.35,50.45,9.38,11.33,inner,('a',10.355))
+            # Court 14b. Both pairs enter from the same branch as C-32/33.
+            side(k,48,50.45,6.45,9.38,inner,('f',7.915))
             side(k,51.49,54.2,9.38,10.98,'bath and WC '+str(m),('f',10.18))
-            side(k,47.35,50.45,11.33,13.24,n,('a',12.08))
+            side(k,back,50.45,9.38,13.24,n,('f',11.31))
             side(k,51.49,54.2,10.98,13.24,m,('f',12.11))
             side(k,50.45,51.49,9.38,13.24,'branch '+str(n),('i',50.97),'R')
         side(k,19.53,22.2,0,2.00,41 if k<0 else 'store',('f',.62))
@@ -96,8 +97,8 @@ def layout(p):
     # Court 14b, fore end of the purser's office. Study 31.
     in35,branch,out39=6.45,8.62,9.38
     division,split=49.68,50.57
-    side(1,47.35,division,out39,13.24,37,('i',48.515))
-    side(1,48,split,in35,branch,35,('i',(48+split)/2))
+    side(1,back,division,out39,13.24,37,('f',11.31))
+    side(1,48,split,in35,out39,35,('f',7.915))
     side(1,division,52.62,out39,13.24,39,('i',(division+52.62)/2))
     # Outer cabins in pairs or threes between the small round service lights.
     for k in [-1,1]:
@@ -188,7 +189,7 @@ def layout(p):
     for k in [-1,1]:
         side(k,cross,back,12.02,13.24,'light locker',('i',entry))
     side(1,split,52.62,in35,branch,'bath and WC 39',('i',51.51))
-    side(1,48,52.62,branch,out39,'branch 39',kind='R')
+    side(1,split,52.62,branch,out39,'branch 39',kind='R')
     door(52.62,(branch+out39)/2,'s','Starboard branch 39',.70)
     # Append subdivisions so existing room IDs survive the refit.
     for k,count in [(-1,4),(1,3)]:
@@ -222,13 +223,13 @@ def build(q,nav,floor,wall,box):
     for name,a,b,l,r,kind in rooms:
         if kind!='V':
             # The forward Grand slab already spans the inner strip.
-            if not (a>=48 and b<=52.62 and l>=6.45 and r<=9.38):
+            if not (a>=48 and b<=52.62 and 6.45<=abs(l)<=9.38 and 6.45<=abs(r)<=9.38):
                 floor('C',a,b,l,r)
             box('shell','chalk',(l+r)/2,(a+b)/2,q.levels['C']+2.537,r-l,b-a,.05)
         edge('s',a,l,r)
         if name in ('Port branch 30','Starboard branch 31'):
             # Continue only the inboard arm to the Grand boundary.
-            # The fore alley and C-34/37 already provide both side walls.
+            # The fore alley and C-36/37 already provide both side walls.
             u,v=(-9.38,-6.45) if l<0 else (6.45,9.38)
             nav['branchReturns'][name]=[b,48,u,v]
             floor('C',b,48,u,v)
@@ -295,4 +296,10 @@ def build(q,nav,floor,wall,box):
     c122=next(d for d in scheduled if d[4]=='C-122')
     scheduled.remove(c122)
     scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]=='C-124'),c122)
+    # Keep X465/466 and X484/486 stable across the four new door cuts.
+    for name,before in [('C-36','C-38'),('C-34','C-38'),
+                        ('C-35','Starboard bath and WC 39'),('C-37','C-39')]:
+        leaf=next(d for d in scheduled if d[4]==name)
+        scheduled.remove(leaf)
+        scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]==before),leaf)
     assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

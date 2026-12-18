@@ -73,12 +73,21 @@ retained=[*range(1,12),17,19,21,22,23,85,31,32,36,38,40,44,45,46,50,*range(52,85
 assert sum(o['deck']=='C' for o in spaces)==len(retained)
 for o,i in zip((o for o in spaces if o['deck']=='C'),retained):
     o['id']=f'C{i:03}'
+# Study 261. C-34 occupies the port fore corner of the Grand slab.
+grand261=next(o for o in spaces if o['id']=='C017')
+_,end,left,right=grand261['box']
+grand261['box'][2]=-6.45
+grand261['returnBox']=[50.45,end,left,-6.45]
+for row in grand261['strip']:
+    if row[0]<50.45:row[1]=-6.45
+grand261['strip'].extend([[s,x,right,round(floor('C',s),4)] for s,x in [(50.4499,-6.45),(50.45,left)]])
+grand261['strip'].sort()
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     add('C',a,b,l,r,k,label)
     spaces[-1].update(id=f'C{i if i<334 else i+5:03}',grade='14b · arrangement inferred')
     if label in nav['branchReturns']:
         # Keep the primary box for portal matching. The map strip narrows
-        # at the jog so the route never claims part of C-34 or C-37.
+        # at the jog so the route never claims part of C-36 or C-37.
         start,end,u,v=nav['branchReturns'][label]
         assert start==b and l<=u<v<=r
         spaces[-1]['returnBox']=[start,end,u,v]
@@ -120,7 +129,10 @@ links.remove(board)
 board['points'][1][0]='Orlop'
 board['grade']='model · electrical account · gallery stair inferred'
 def locate(d,s,x):
-    return [o for o in spaces if o['deck']==d and o['box'][0]-.001<=s<=o['box'][1]+.001 and o['box'][2]-.001<=x<=o['box'][3]+.001]
+    def inside(box):
+        a,b,l,r=box
+        return a-.001<=s<=b+.001 and l-.001<=x<=r+.001
+    return [o for o in spaces if o['deck']==d and (inside(o['box']) or ('returnBox' in o and inside(o['returnBox'])))]
 def gate(o,s,x,face,grade,kind='door',width=None,name=''):
     d=o['deck']
     dx,ds={'p':(-1,0),'s':(1,0),'f':(0,-1),'a':(0,1),'v':(0,0)}[face]

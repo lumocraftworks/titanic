@@ -26,10 +26,10 @@ export function cDeckPaths(nav,q){
       .map(([,s,x])=>x*hand)
     const turn=nav.branchReturns[label]
     add([5.8,t],[Math.max(...xs,turn?11.54:0),t])
-    if(turn)add([7.915,t],[7.915,(turn[0]+turn[1])/2])
+    if(turn)branchAt.set(turn[1],t)
   }
   if(hand<0)add([5.8,50.97],[12.11,50.97])
-  else add([9,53.39],[9,48.515])
+  else add([9,53.39],[9,51.15])
   if(hand<0){
    for(const [,s,x,,name] of nav.suiteDoors){
     if(name.startsWith('Wardrobe ')){
