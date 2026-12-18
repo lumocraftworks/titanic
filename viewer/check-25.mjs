@@ -61,10 +61,10 @@ for(const [level,s,x,w,name,axis] of nav.passenger.filter(row=>row[0]==='d')){
    assert(Math.abs((p.x-x)*dx-(p.y+s)*ds-dir*.55)<.002,name)
  }
 }
-for(const [region,parts] of [['bridge',['Steinway','GangwayDogs','LiftArch']],['amidships',['Sideboard','Settee']]]){
+for(const [region,parts] of [['bridge',['Steinway','GangwayDogs','LiftArch','FoldedLeaf']],['amidships',['Sideboard','Settee','Glazed55']]]){
  const buf=readFileSync('dist/form/'+region+'.glb')
  const scene=JSON.parse(buf.toString('utf8',20,20+buf.readUInt32LE(12)))
- for(const part of [...parts,'FoldedLeaf','SaloonLights']){
+ for(const part of [...parts,'SaloonLights']){
    assert(scene.nodes.some(o=>o.name.startsWith(region+'.'+part+'.')),part)
  }
 }
