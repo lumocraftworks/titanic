@@ -67,7 +67,9 @@ def schedule(p):
                 X=x
                 if row=='outer':
                     X=11.67 if n==6 else 11.42
-                    s=at({242:235,272:274,298:309,411:402,440:436,471:474,509:511}.get(u,u))
+                    # Keep the comparative source pixel u in the register.
+                    # Fit the two ends to the finished panel faces (study 262).
+                    s=at({52:55,242:235,272:274,298:309,411:402,440:436,471:474,509:511,661:654}.get(u,u))
                 if row=='aisle' and u==118:s+=.095
                 if row=='bay' and n==4:s=74.49
                 yield Table(f'{side}-{row.replace(" ","-")}-{i+1:02}',row,u,hand*X,s,kind,*setting(n,kind,hand))

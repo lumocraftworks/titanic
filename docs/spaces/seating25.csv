@@ -5,7 +5,7 @@ P-wall-03,wall,298,-12.78,93.3542,rectangle,0.51,0.7,2
 P-wall-04,wall,416,-12.78,87.0601,rectangle,0.51,0.7,2
 P-wall-05,wall,478,-12.78,83.753,rectangle,0.51,0.7,2
 P-wall-06,wall,653,-12.78,74.4185,rectangle,0.51,0.7,2
-P-outer-01,outer,52,-11.42,106.4759,rectangle,1.09,0.78,4
+P-outer-01,outer,52,-11.42,106.3159,rectangle,1.09,0.78,4
 P-outer-02,outer,93,-11.42,104.2889,rectangle,1.09,0.78,5
 P-outer-03,outer,145,-11.67,101.5153,rectangle,1.09,0.78,6
 P-outer-04,outer,198,-11.67,98.6882,rectangle,1.09,0.78,6
@@ -19,7 +19,7 @@ P-outer-11,outer,471,-11.42,83.9664,rectangle,1.09,0.78,4
 P-outer-12,outer,509,-11.67,81.9928,rectangle,1.09,0.78,6
 P-outer-13,outer,562,-11.67,79.2725,rectangle,1.09,0.78,6
 P-outer-14,outer,618,-11.42,76.2854,rectangle,1.09,0.78,5
-P-outer-15,outer,661,-11.42,73.9918,rectangle,0.51,0.7,2
+P-outer-15,outer,661,-11.42,74.3652,rectangle,0.51,0.7,2
 P-bay-01,bay,107,-9.4,103.5422,round,1.34,1.34,8
 P-bay-02,bay,170,-9.4,100.1818,round,1.34,1.34,8
 P-bay-03,bay,355,-9.4,90.3139,oval,1.36,2.04,10
@@ -59,7 +59,7 @@ S-wall-03,wall,298,12.78,93.3542,rectangle,0.51,0.7,2
 S-wall-04,wall,416,12.78,87.0601,rectangle,0.51,0.7,2
 S-wall-05,wall,478,12.78,83.753,rectangle,0.51,0.7,2
 S-wall-06,wall,653,12.78,74.4185,rectangle,0.51,0.7,2
-S-outer-01,outer,52,11.42,106.4759,rectangle,1.09,0.78,4
+S-outer-01,outer,52,11.42,106.3159,rectangle,1.09,0.78,4
 S-outer-02,outer,93,11.42,104.2889,rectangle,1.09,0.78,5
 S-outer-03,outer,145,11.67,101.5153,rectangle,1.09,0.78,6
 S-outer-04,outer,198,11.67,98.6882,rectangle,1.09,0.78,6
@@ -73,7 +73,7 @@ S-outer-11,outer,471,11.42,83.9664,rectangle,1.09,0.78,4
 S-outer-12,outer,509,11.67,81.9928,rectangle,1.09,0.78,6
 S-outer-13,outer,562,11.67,79.2725,rectangle,1.09,0.78,6
 S-outer-14,outer,618,11.42,76.2854,rectangle,1.09,0.78,5
-S-outer-15,outer,661,11.42,73.9918,rectangle,0.51,0.7,2
+S-outer-15,outer,661,11.42,74.3652,rectangle,0.51,0.7,2
 S-bay-01,bay,107,9.4,103.5422,round,1.34,1.34,8
 S-bay-02,bay,170,9.4,100.1818,round,1.34,1.34,8
 S-bay-03,bay,355,9.4,90.3139,oval,1.36,2.04,10

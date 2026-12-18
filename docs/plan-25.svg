@@ -45,12 +45,12 @@
 <rect x="1109.16" y="118.88" width="22.4" height="16.32" fill="#fffdf7"/>
 <text x="1120.36" y="131.04000000000002" text-anchor="middle" font-size="12" font-weight="600">2</text></g>
 <g><title>P-outer-01 · 4 places</title>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(113.69 161.79) rotate(-90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(113.69 179.33) rotate(-90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(75.35 161.79) rotate(90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(75.35 179.33) rotate(90.00)"/>
-<rect x="82.04" y="153.12" width="24.96" height="34.88" fill="#fffdf7"/>
-<text x="94.52" y="174.56" text-anchor="middle" font-size="12" font-weight="600">4</text></g>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(118.81 161.79) rotate(-90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(118.81 179.33) rotate(-90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(80.47 161.79) rotate(90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(80.47 179.33) rotate(90.00)"/>
+<rect x="87.16" y="153.12" width="24.96" height="34.88" fill="#fffdf7"/>
+<text x="99.64" y="174.56" text-anchor="middle" font-size="12" font-weight="600">4</text></g>
 <g><title>P-outer-02 · 5 places</title>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(183.67 161.79) rotate(-90.00)"/>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(183.67 179.33) rotate(-90.00)"/>
@@ -157,10 +157,10 @@
 <rect x="1048.14" y="153.12" width="24.96" height="34.88" fill="#fffdf7"/>
 <text x="1060.62" y="174.56" text-anchor="middle" font-size="12" font-weight="600">5</text></g>
 <g><title>P-outer-15 · 2 places</title>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1152.03 170.56) rotate(-90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1116.0 170.56) rotate(90.00)"/>
-<rect x="1122.81" y="162.4" width="22.4" height="16.32" fill="#fffdf7"/>
-<text x="1134.01" y="174.56" text-anchor="middle" font-size="12" font-weight="600">2</text></g>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1140.08 170.56) rotate(-90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1104.05 170.56) rotate(90.00)"/>
+<rect x="1110.86" y="162.4" width="22.4" height="16.32" fill="#fffdf7"/>
+<text x="1122.06" y="174.56" text-anchor="middle" font-size="12" font-weight="600">2</text></g>
 <g><title>P-bay-01 · 8 places</title>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(188.4 263.84) rotate(-0.00)"/>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(208.65 255.45) rotate(-45.00)"/>
@@ -458,12 +458,12 @@
 <rect x="1109.16" y="936.8" width="22.4" height="16.32" fill="#fffdf7"/>
 <text x="1120.36" y="948.96" text-anchor="middle" font-size="12" font-weight="600">2</text></g>
 <g><title>S-outer-01 · 4 places</title>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(113.69 892.67) rotate(-90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(113.69 910.21) rotate(-90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(75.35 892.67) rotate(90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(75.35 910.21) rotate(90.00)"/>
-<rect x="82.04" y="884.0" width="24.96" height="34.88" fill="#fffdf7"/>
-<text x="94.52" y="905.44" text-anchor="middle" font-size="12" font-weight="600">4</text></g>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(118.81 892.67) rotate(-90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(118.81 910.21) rotate(-90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(80.47 892.67) rotate(90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(80.47 910.21) rotate(90.00)"/>
+<rect x="87.16" y="884.0" width="24.96" height="34.88" fill="#fffdf7"/>
+<text x="99.64" y="905.44" text-anchor="middle" font-size="12" font-weight="600">4</text></g>
 <g><title>S-outer-02 · 5 places</title>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(183.67 892.67) rotate(-90.00)"/>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(183.67 910.21) rotate(-90.00)"/>
@@ -570,10 +570,10 @@
 <rect x="1048.14" y="884.0" width="24.96" height="34.88" fill="#fffdf7"/>
 <text x="1060.62" y="905.44" text-anchor="middle" font-size="12" font-weight="600">5</text></g>
 <g><title>S-outer-15 · 2 places</title>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1152.03 901.44) rotate(-90.00)"/>
-<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1116.0 901.44) rotate(90.00)"/>
-<rect x="1122.81" y="893.28" width="22.4" height="16.32" fill="#fffdf7"/>
-<text x="1134.01" y="905.44" text-anchor="middle" font-size="12" font-weight="600">2</text></g>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1140.08 901.44) rotate(-90.00)"/>
+<rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(1104.05 901.44) rotate(90.00)"/>
+<rect x="1110.86" y="893.28" width="22.4" height="16.32" fill="#fffdf7"/>
+<text x="1122.06" y="905.44" text-anchor="middle" font-size="12" font-weight="600">2</text></g>
 <g><title>S-bay-01 · 8 places</title>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(188.4 865.44) rotate(-0.00)"/>
 <rect x="-6.9" y="-6.7" width="13.8" height="13.4" rx="2" fill="#365d68" transform="translate(208.65 857.05) rotate(-45.00)"/>

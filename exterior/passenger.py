@@ -317,8 +317,10 @@ def lining(q,routes,box,batches,deck):
     for hand in [-1,1]:
         panels('d',hand*r,p['aftUptake'] if hand>0 else end,0,hand,end-p['aftUptake'],2.97)
     t=q.galley['saloonDoor']
-    for u,v in [(-width,-t-.86),(-t+.86,t-.86),(t+.86,width)]:
-        panels('d',v,end,-1,0,v-u,2.97)
+    # The dining finish faces forward from the near face of the pantry
+    # partition. Stop at the No. 3 casing and leave both service doors clear.
+    for u,v in [(-width,-t-.86),(-t+.86,-r),(r,t-.86),(t+.86,width)]:
+        panels('d',u,end-.05,1,0,v-u,2.97)
     for hand in [-1,1]:
         for u,v in [(a,mid-.06),(mid+.06,b)]:
             panels('d',r*hand,u if hand>0 else v,0,hand,v-u,2.97)
