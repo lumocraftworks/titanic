@@ -1,0 +1,56 @@
+space,atlas_context,side,role,berths,fore_col,aft_col,via_B_fore_m,via_B_aft_m,via_C_fore_m,via_C_aft_m,access_reading
+A026,A026,port,longitudinal alley,,9654,8523,21.683,49.804,21.773,49.887,baize symbol to Grand
+A-4,A028,port,outboard,3,9654,9537,21.683,24.592,21.773,24.681,main alley
+A-2,A030,port,centre pair,1,9654,9565,21.683,23.896,21.773,23.985,main alley
+A-8,A028,port,outboard,1,9537,9405,24.592,27.874,24.681,27.962,aft wall from spur
+A-6,A028,port,inboard,1,9537,9405,24.592,27.874,24.681,27.962,aft wall from spur
+L1,A028,port,spur and L mark,,9405,9371,27.874,28.720,27.962,28.807,unresolved closure at end of spur
+A-12,A028,port,outboard,1,9371,9239,28.720,32.002,28.807,32.089,forward wall from spur
+A-10,A028,port,inboard,1,9371,9239,28.720,32.002,28.807,32.089,forward wall from spur
+A-16,A028,port,outboard,1,9239,9108,32.002,35.259,32.089,35.345,aft wall from spur
+A-14,A028,port,inboard,1,9239,9108,32.002,35.259,32.089,35.345,aft wall from spur
+L2,A028,port,spur and L mark,,9108,9069,35.259,36.228,35.345,36.314,unresolved closure at end of spur
+A-20,A028,port,outboard,1,9069,8940,36.228,39.436,36.314,39.521,forward wall from spur
+A-18,A028,port,inboard,1,9069,8940,36.228,39.436,36.314,39.521,forward wall from spur
+A-24,A028,port,outboard,1,8940,8812,39.436,42.618,39.521,42.703,aft wall from spur
+A-22,A028,port,inboard,1,8940,8812,39.436,42.618,39.521,42.703,aft wall from spur
+L3,A028,port,spur and L mark,,8812,8780,42.618,43.414,42.703,43.498,unresolved closure at end of spur
+A-28,A028,port,outboard,1,8780,8622,43.414,47.342,43.498,47.426,forward wall from spur
+A-26,A028,port,inboard,1,8780,8622,43.414,47.342,43.498,47.426,forward wall from spur
+strip,A028,port,unlettered strip,,8622,8581,47.342,48.362,47.426,48.445,short return from main alley
+A-32,A028,port,outboard,1,8581,8440,48.362,51.868,48.445,51.950,aft wall from spur
+A-30,A028,port,inboard,1,8581,8440,48.362,51.868,48.445,51.950,aft wall from spur
+L4,A028,port,spur and L mark,,8440,8407,51.868,52.688,51.950,52.770,unresolved closure at end of spur
+A-34,A028,port,outboard,3,8407,8298,52.688,55.398,52.770,55.480,forward wall from spur
+A027,A027,starboard,longitudinal alley,,9654,8523,21.683,49.804,21.773,49.887,baize symbol to Grand
+A-3,A029,starboard,outboard,3,9654,9532,21.683,24.716,21.773,24.805,main alley
+A-1,A030,starboard,centre pair,1,9654,9565,21.683,23.896,21.773,23.985,main alley
+A-7,A029,starboard,outboard,1,9532,9400,24.716,27.999,24.805,28.086,aft wall from spur
+A-5,A029,starboard,inboard,1,9532,9400,24.716,27.999,24.805,28.086,aft wall from spur
+L1,A029,starboard,spur and L mark,,9400,9368,27.999,28.794,28.086,28.882,unresolved closure at end of spur
+A-11,A029,starboard,outboard,1,9368,9239,28.794,32.002,28.882,32.089,forward wall from spur
+A-9,A029,starboard,inboard,1,9368,9239,28.794,32.002,28.882,32.089,forward wall from spur
+A-17,A029,starboard,outboard,1,9239,9111,32.002,35.184,32.089,35.270,aft wall from spur
+A-15,A029,starboard,inboard,1,9239,9111,32.002,35.184,32.089,35.270,aft wall from spur
+L2,A029,starboard,spur and L mark,,9111,9068,35.184,36.253,35.270,36.339,unresolved closure at end of spur
+A-21,A029,starboard,outboard,1,9068,8940,36.253,39.436,36.339,39.521,forward wall from spur
+A-19,A029,starboard,inboard,1,9068,8940,36.253,39.436,36.339,39.521,forward wall from spur
+A-25,A029,starboard,outboard,1,8940,8807,39.436,42.743,39.521,42.827,aft wall from spur
+A-23,A029,starboard,inboard,1,8940,8807,39.436,42.743,39.521,42.827,aft wall from spur
+L3,A029,starboard,spur and L mark,,8807,8777,42.743,43.489,42.827,43.573,unresolved closure at end of spur
+A-29,A029,starboard,outboard,1,8777,8619,43.489,47.417,43.573,47.500,forward wall from spur
+A-27,A029,starboard,inboard,1,8777,8619,43.489,47.417,43.573,47.500,forward wall from spur
+strip,A029,starboard,unlettered strip,,8619,8575,47.417,48.511,47.500,48.594,short return from main alley
+A-33,A029,starboard,outboard,1,8575,8436,48.511,51.967,48.594,52.049,aft wall from spur
+A-31,A029,starboard,inboard,1,8575,8436,48.511,51.967,48.594,52.049,aft wall from spur
+L4,A029,starboard,spur and L mark,,8436,8404,51.967,52.763,52.049,52.845,unresolved closure at end of spur
+A-35,A029,starboard,outboard,3,8404,8295,52.763,55.473,52.845,55.554,forward wall from spur
+A030,A030,centre,three bath marks and pantry,,9565,9477,23.896,26.084,23.985,26.172,thresholds unclear
+A030,A030,centre,forward cross passage,,9477,9440,26.084,27.004,26.172,27.092,between alleys
+A030,A030,centre,gentlemen’s lavatory and service,,9440,9333,27.004,29.664,27.092,29.752,lavatory symbol to port alley
+A031,A031,centre,vent and fan trunk,,9333,9254,29.664,31.629,29.752,31.716,mechanical reserve
+A031,A031,centre,boiler casing,,9254,8850,31.629,41.674,31.716,41.758,mechanical reserve
+A031,A031,centre,vent and fan trunk,,8850,8753,41.674,44.085,41.758,44.169,mechanical reserve
+A032,A032,centre,stewardess and ladies’ lavatory,,8753,8622,44.085,47.342,44.169,47.426,lavatory symbol on aft wall
+A032,A032,centre,aft cross passage,,8622,8588,47.342,48.188,47.426,48.271,between alleys
+A032,A032,centre,three bath marks,,8588,8502,48.188,50.326,48.271,50.409,thresholds unclear

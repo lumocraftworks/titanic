@@ -89,7 +89,7 @@ def fit(nav,box,batches,deck,sheer,bays):
         windows(18.12,25.9,[20.42,22.43,24.46],.54,1.16,.94,True)
         # Study 190. Split the lining while retaining continuous low
         # collision and the offset where B-16/17 meet B-22/23.
-        for x,start,end in [(13.398,25.9,END),(13.36,END,53.46)]:
+        for x,start,end in [(13.398,25.9,END),(13.36,END,55.70)]:
             for s,w in sorted(bays[hand]):
                 if not start<s<end or not forward_b_light(s,w):continue
                 assert start<s-w/2<s+w/2<end

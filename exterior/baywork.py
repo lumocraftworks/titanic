@@ -109,7 +109,7 @@ def repeat(q,batches,deck,curve):
             for s,r in rows:casing(level,x,s,2*r,2.17)
         # B. Follow the boarding lobby step, preserving the single starboard door.
         a,b,c,inner,lobby,_=q.privateB
-        run('B',lobby+.064,53.62,b,2.55,stops_for(LOBBY)+[(61.81,63.67)])
+        run('B',lobby+.064,55.742,b,2.55,stops_for(LOBBY)+[(61.81,63.67)])
         run('B',inner,b,c,2.55,[(66.32,67.28),(76.97,77.93)])
         doors=[(57.78,59.22),(60.48,61.92)]
         if side>0:doors.append((77.26,78.14))

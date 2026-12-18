@@ -9,11 +9,10 @@ def suites(q,routes,area,solid,box):
     from forward40 import end_wall
     end_wall(routes,box,solid)
     for side in [-1,1]:
-        # Extend only the inner lobby to the second doorway. Keep the
-        # exterior light register and the B-48/49 cabin end intact.
-        solid('B',53.46,53.62,*sorted([side*lobby,side*13.45]),2.62)
-        solid('B',53.62,a,*sorted([side*11.12,side*13.45]),2.62)
-        area('B',53.62,a,*sorted([side*lobby,side*11.12]))
+        # Study 284. B-48/49 supply the transverse end wall. Close
+        # the small outer return between it and the boarding lobby.
+        solid('B',55.742,a,*sorted([side*11.12,side*13.45]),2.62)
+        area('B',55.742,a,*sorted([side*lobby,side*11.12]))
     import parlour30
     parlour30.rooms(q,routes,area,solid,box)
     for side in [-1,1]:

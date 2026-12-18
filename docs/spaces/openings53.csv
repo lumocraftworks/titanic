@@ -511,10 +511,6 @@ X876,Estimated access reservation,F,30.407799999999998,-4.95,Third-class permane
 X877,Estimated access reservation,F,30.407799999999998,4.95,Third-class permanent rooms · starboard,F014 F012,inferred,,,X876,Check both openings
 X878,Estimated access reservation,F,76.32140000000001,-3.38,Dining forward service and fans · port,F039 F041,inferred,,,X879,Check both openings
 X879,Estimated access reservation,F,76.32140000000001,3.38,Dining forward service and fans · starboard,F040 F041,inferred,,,X878,Check both openings
-X880,Estimated access reservation,F,86.88,-3.38,Third-class forward dining saloon · port,F042 F044,inferred,,,X881,Check both openings
-X881,Estimated access reservation,F,86.88,3.38,Third-class forward dining saloon · starboard,F043 F044,inferred,,,X880,Check both openings
-X882,Estimated access reservation,F,102.12,-3.38,Third-class after dining saloon · port,F045 F047,inferred,,,X883,Check both openings
-X883,Estimated access reservation,F,102.12,3.38,Third-class after dining saloon · starboard,F046 F047,inferred,,,X882,Check both openings
 X884,Estimated access reservation,F,168.0232,-4.25,Second-class forward rooms · port,F061 F059,inferred,,,X885,Check both openings
 X885,Estimated access reservation,F,168.0232,4.25,Second-class forward rooms · starboard,F062 F060,inferred,,,X884,Check both openings
 X886,Estimated access reservation,F,185.85399999999998,-4.25,Second-class after rooms · port,F066 F064,inferred,,,X887,Check both openings
@@ -579,8 +575,8 @@ X1160,Moving assembly,E,118.72,6.18,Service pantry,E017 E060,model · comparativ
 X1177,Moving assembly,B,56.67,-8.06,Forward Grand · forward lobby pair,B011 B014,model · 14b opening · fit inferred,1264 1265,GrandLobby GrandLobby,X1178,Matching families
 X1178,Moving assembly,B,56.67,8.06,Forward Grand · forward lobby pair,B011 B015,model · 14b opening · fit inferred,1268 1269,GrandLobby GrandLobby,X1177,Matching families
 X1213,Moving assembly,E,147.98,-4.4846,Service store beside turbine casing,E014 E065,model · comparative E plate · fit inferred,1240,LowerLeaf,,No reflected match
-X1222,Moving assembly,B,48.0,-3.71,Baize door · port,B006 B011,model · 14b forward cabins · fit inferred,1091,ForwardLeaf,X1223,Matching families
-X1223,Moving assembly,B,48.0,3.71,Baize door · starboard,B007 B011,model · 14b forward cabins · fit inferred,1121,ForwardLeaf,X1222,Matching families
+X1222,Moving assembly,B,50.68,-3.71,Baize door · port,B006 B011,model · 14b forward cabins · fit inferred,1091,ForwardLeaf,X1223,Matching families
+X1223,Moving assembly,B,50.68,3.71,Baize door · starboard,B007 B011,model · 14b forward cabins · fit inferred,1121,ForwardLeaf,X1222,Matching families
 X1224,Moving assembly,B,129.0,-3.96,After baize door · port,B022 B032,model · B Deck exhibit 14b · fit inferred,1127,MidLeaf,X1225,Matching families
 X1225,Moving assembly,B,129.0,3.96,After baize door · starboard,B023 B032,model · B Deck exhibit 14b · fit inferred,1181,MidLeaf,X1224,Matching families
 X1239,Moving assembly,D,148.36,-9.94,Butcher shop,D079 D032,model · comparative service fit inferred,400,ServiceLeaf,,No reflected match
@@ -633,13 +629,13 @@ X1290,Moving assembly,B,41.37,-10.99,B-34,B008,model · 14b forward cabins · fi
 X1291,Moving assembly,B,42.43,-5.09,B-36,B008,model · 14b forward cabins · fit inferred,1084,ForwardLeaf,X1310,Matching families
 X1292,Moving assembly,B,42.43,-7.58,B-38,B008,model · 14b forward cabins · fit inferred,1085,ForwardLeaf,X1311,Matching families
 X1293,Moving assembly,B,42.43,-10.99,B-40,B008,model · 14b forward cabins · fit inferred,1086,ForwardLeaf,X1312,Matching families
-X1294,Moving assembly,B,49.17,-7.11,B-42,B011,model · 14b forward cabins · fit inferred,1087,ForwardLeaf,X1313,Matching families
-X1295,Moving assembly,B,49.17,-10.99,B-44,B012,model · 14b forward cabins · fit inferred,1088,ForwardLeaf,X1314,Matching families
-X1296,Moving assembly,B,50.23,-7.11,B-46,B011,model · 14b forward cabins · fit inferred,1089,ForwardLeaf,X1315,Matching families
-X1297,Moving assembly,B,50.23,-10.99,B-48,B012,model · 14b forward cabins · fit inferred,1090,ForwardLeaf,X1316,Matching families
-X1298,Moving assembly,B,45.94,-1.93,B-50,B010,model · 14b forward cabins · fit inferred,1093,ForwardLeaf,X1318,Matching families
-X1299,Moving assembly,B,47.0,-2.32,Lift lobby bath · port,B010,model · 14b forward cabins · fit inferred,1094,ForwardLeaf,X1319,Matching families
-X1300,Moving assembly,B,47.5,-4.36,Wardrobe room · port,B006 B008,model · 14b forward cabins · fit inferred,1095,ForwardLeaf,X1320,Matching families
+X1294,Moving assembly,B,52.2836,-7.59,B-42,B011,model · 14b forward cabins · fit inferred,1087,ForwardLeaf,X1313,Matching families
+X1295,Moving assembly,B,52.2836,-11.445,B-44,B012,model · 14b forward cabins · fit inferred,1088,ForwardLeaf,X1314,Matching families
+X1296,Moving assembly,B,53.198,-7.59,B-46,B011,model · 14b forward cabins · fit inferred,1089,ForwardLeaf,X1315,Matching families
+X1297,Moving assembly,B,53.198,-11.445,B-48,B012,model · 14b forward cabins · fit inferred,1090,ForwardLeaf,X1316,Matching families
+X1298,Moving assembly,B,47.6666,-1.93,B-50,B010,model · 14b forward cabins · fit inferred,1093,ForwardLeaf,,No reflected match
+X1299,Moving assembly,B,48.681,-1.53,Lift lobby bath · port,B010,model · 14b forward cabins · fit inferred,1094,ForwardLeaf,X1319,Matching families
+X1300,Moving assembly,B,49.18,-5.65,Wardrobe room · port,B008,model · 14b forward cabins · fit inferred,1095,ForwardLeaf,X1320,Matching families
 X1301,Moving assembly,B,33.28,5.09,B-19,B009,model · 14b forward cabins · fit inferred,1105,ForwardLeaf,X1282,Matching families
 X1302,Moving assembly,B,33.28,7.58,B-21,B009,model · 14b forward cabins · fit inferred,1106,ForwardLeaf,X1283,Matching families
 X1303,Moving assembly,B,33.28,10.99,B-23,B009,model · 14b forward cabins · fit inferred,1107,ForwardLeaf,X1284,Matching families
@@ -652,14 +648,14 @@ X1309,Moving assembly,B,41.37,10.99,B-35,B009,model · 14b forward cabins · fit
 X1310,Moving assembly,B,42.43,5.09,B-37,B009,model · 14b forward cabins · fit inferred,1114,ForwardLeaf,X1291,Matching families
 X1311,Moving assembly,B,42.43,7.58,B-39,B009,model · 14b forward cabins · fit inferred,1115,ForwardLeaf,X1292,Matching families
 X1312,Moving assembly,B,42.43,10.99,B-41,B009,model · 14b forward cabins · fit inferred,1116,ForwardLeaf,X1293,Matching families
-X1313,Moving assembly,B,49.17,7.11,B-43,B011,model · 14b forward cabins · fit inferred,1117,ForwardLeaf,X1294,Matching families
-X1314,Moving assembly,B,49.17,10.99,B-45,B013,model · 14b forward cabins · fit inferred,1118,ForwardLeaf,X1295,Matching families
-X1315,Moving assembly,B,50.23,7.11,B-47,B011,model · 14b forward cabins · fit inferred,1119,ForwardLeaf,X1296,Matching families
-X1316,Moving assembly,B,50.23,10.99,B-49,B013,model · 14b forward cabins · fit inferred,1120,ForwardLeaf,X1297,Matching families
+X1313,Moving assembly,B,52.2836,7.59,B-43,B011,model · 14b forward cabins · fit inferred,1117,ForwardLeaf,X1294,Matching families
+X1314,Moving assembly,B,52.2836,11.445,B-45,B013,model · 14b forward cabins · fit inferred,1118,ForwardLeaf,X1295,Matching families
+X1315,Moving assembly,B,53.198,7.59,B-47,B011,model · 14b forward cabins · fit inferred,1119,ForwardLeaf,X1296,Matching families
+X1316,Moving assembly,B,53.198,11.445,B-49,B013,model · 14b forward cabins · fit inferred,1120,ForwardLeaf,X1297,Matching families
 X1317,Moving assembly,B,26.64,3.06,Pantry · starboard,B007 B010,model · 14b forward cabins · fit inferred,1122,ForwardLeaf,X1040,Matching families
-X1318,Moving assembly,B,45.94,1.93,Ladies’ lavatory · starboard,B010,model · 14b forward cabins · fit inferred,1123,ForwardLeaf,X1298,Matching families
-X1319,Moving assembly,B,47.0,2.32,Lift lobby bath · starboard,B010,model · 14b forward cabins · fit inferred,1124,ForwardLeaf,X1299,Matching families
-X1320,Moving assembly,B,47.5,4.36,Wardrobe room · starboard,B007 B009,model · 14b forward cabins · fit inferred,1125,ForwardLeaf,X1300,Matching families
+X1318,Moving assembly,B,47.6666,-0.43,Ladies’ lavatory · starboard,B010,model · 14b forward cabins · fit inferred,1123,ForwardLeaf,,No reflected match
+X1319,Moving assembly,B,48.681,1.53,Lift lobby bath · starboard,B010,model · 14b forward cabins · fit inferred,1124,ForwardLeaf,X1299,Matching families
+X1320,Moving assembly,B,49.18,5.65,Wardrobe room · starboard,B009,model · 14b forward cabins · fit inferred,1125,ForwardLeaf,X1300,Matching families
 X1325,Moving assembly,B,87.85,-1.63,B-100,B026,model · B Deck exhibit 14b · fit inferred,1131,MidLeaf,X1351,Matching families
 X1326,Moving assembly,B,88.95,-1.63,B-102,B026,model · B Deck exhibit 14b · fit inferred,1133,MidLeaf,X1352,Matching families
 X1327,Moving assembly,B,83.135,-8.07,B-58,B024,model · B Deck exhibit 14b · fit inferred,1134,MidLeaf,X1353,Matching families
@@ -828,3 +824,5 @@ X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G pl
 X1544,Moving assembly,B,117.5954,-5.5,Narrow compartment · port,B024,model · 14b narrow division · use unknown · swing inferred,1363,MidLeaf,X1545,Matching families
 X1545,Moving assembly,B,117.5954,5.5,Narrow compartment · starboard,B025,model · 14b narrow division · use unknown · swing inferred,1364,MidLeaf,X1544,Matching families
 X1546,Moving assembly,Boat,110.85,4.38,Officers’ pantry,Boat057 Boat095,model · 14b · threshold and swing inferred,1366,MessLeaf,,No reflected match
+X1547,Moving assembly,B,48.1938,-4.36,Forward strip · port,B006 B008,model · 14b narrow division · use unknown · swing inferred,1368,ForwardLeaf,X1548,Matching families
+X1548,Moving assembly,B,48.1938,4.36,Forward strip · starboard,B007 B009,model · 14b narrow division · use unknown · swing inferred,1369,ForwardLeaf,X1547,Matching families

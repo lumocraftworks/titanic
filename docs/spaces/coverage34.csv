@@ -168,10 +168,10 @@ B006,B,Longitudinal alley · port,sampled,B,-3.71,26.135
 B007,B,Longitudinal alley · starboard,sampled,B,3.71,26.135
 B008,B,First-class cabins · port,sampled,B,-5.1,26.136
 B009,B,First-class cabins · starboard,sampled,B,5.1,26.136
-B010,B,Cabin service and first uptake,sampled,B,-2.85,46.47
+B010,B,Cabin service and first uptake,sampled,B,-2.823,48.174
 B011,B,Forward Grand Staircase and lifts,sampled,B,-3.101,56.68
-B012,B,Forward suites · port,sampled,B,-8.24,49.7
-B013,B,Forward suites · starboard,sampled,B,8.24,49.7
+B012,B,Forward suites · port,sampled,B,-8.238,52.741
+B013,B,Forward suites · starboard,sampled,B,8.238,52.741
 B014,B,Boarding lobby · port,sampled,B,-8.212,56.67
 B015,B,Boarding lobby · starboard,sampled,B,8.212,56.67
 B016,B,Forward entrance return,sampled,B,-3.91,59.966
@@ -449,10 +449,10 @@ F038,F,Hot room,sampled,Bath,9.3,70.677
 F039,F,Dining forward service and fans · port,sampled,m,-6.91,77.66
 F040,F,Dining forward service and fans · starboard,sampled,m,6.91,77.66
 F041,F,Uptake and dining access 73.3828,sampled,m,-3.229,77.66
-F042,F,Third-class forward dining saloon · port,sampled,m,-3.592,91.905
-F043,F,Third-class forward dining saloon · starboard,sampled,m,3.569,91.905
+F042,F,Third-class forward dining saloon · port,sampled,m,-6.91,91.905
+F043,F,Third-class forward dining saloon · starboard,sampled,m,6.91,91.905
 F044,F,Uptake and dining access 79.26,sampled,m,0.762,92.873
-F045,F,Third-class after dining saloon · port,sampled,m,-3.596,97.095
+F045,F,Third-class after dining saloon · port,sampled,m,-6.629,94.729
 F046,F,Third-class after dining saloon · starboard,sampled,m,3.619,97.095
 F047,F,Uptake and dining access 94.5,sampled,m,-0.762,96.154
 F048,F,Third-class stewards,sampled,m,-6.256,111.475

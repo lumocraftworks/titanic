@@ -33,7 +33,8 @@ def rooms(q,routes,area,solid,box):
             for hand in [-1,1]:
                 solid('m',s-.048,s+.048,*sorted((hand*4.90,hand*wall)),2.59)
                 box('shell','chalk',hand*4.32,s,z+2.08,1.16,.096,.51)
-        solid('m',c-.046,c+.046,*sorted([sign*width/2,x]),2.59)
+        from slides287 import opening
+        opening(c,sign,width/2,wall,z,routes,solid,box)
         a,b=sorted([c+sign*3.595,s])
         solid('m',a,b,-case,case,2.59)
         # Cap the outboard dining bays. The stair flights penetrate the

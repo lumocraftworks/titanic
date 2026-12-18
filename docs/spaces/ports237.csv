@@ -751,7 +751,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1604,F,starboard,149.650,-11.446,F058,0.171,,,Lining opened
 1607,D,port,150.500,-5.469,D032,0.746,,,Lining opened
 1612,D,port,150.550,-6.199,D032,0.744,,,Lining opened
-1613,D,starboard,150.550,-6.189,D043 D081,1.134,,,Recessed through port
+1613,D,starboard,150.550,-6.189,D081,1.134,,,Recessed through port
 1618,E,port,151.450,-8.622,E040,0.165,,,Recessed through port
 1621,F,starboard,151.450,-11.432,F058,0.178,,,Lining opened
 1622,E,starboard,151.450,-8.622,E052,0.165,,,Lining opened

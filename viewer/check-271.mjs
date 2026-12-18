@@ -77,8 +77,8 @@ for(const {side,hand,pixels,fore,aft} of readings){
  assert(reach<full)
  if(hand>0)assert(reach<full-.10)
  console.log(side,'maximum common-scale separation and full-stool shortfall, mm',mm(reach),mm(full-reach))
- // Keep two other conflicts separate from the four-bedroom fit.
- for(const [s,expected] of [[49.1,-222],[118.5,80]]){
+ // Keep two further banks separate from the four-bedroom fit.
+ for(const [s,expected] of [[49.1,127],[118.5,80]]){
    const width=schedule[side].bays.find(([x])=>x===s)[1]
    const faces=nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&a>s-1&&b<s+1&&
      Math.max(l*hand,r*hand)>13.30&&Math.min(l*hand,r*hand)<13.20)

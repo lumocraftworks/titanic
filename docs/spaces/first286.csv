@@ -1,0 +1,37 @@
+side,profile_x_pt,station_m,symbol,via_B,via_C,local,agreement
+port,3224.40,27.138,dashed,A-8,A-8,A-8,same in three trials
+port,3188.46,28.963,solid,A-12,A-12,L1,varies
+port,3170.46,29.878,solid,A-12,A-12,A-12,same in three trials
+port,3134.46,31.707,solid,A-12,A-12,A-12,same in three trials
+port,3098.46,33.535,solid,A-16,A-16,A-16,same in three trials
+port,3062.46,35.364,solid,L2,L2,A-16,varies
+port,3044.46,36.279,solid,A-20,A-20,L2,varies
+port,3026.46,37.193,solid,A-20,A-20,A-20,same in three trials
+port,2990.46,39.022,solid,A-20,A-20,A-20,same in three trials
+port,2954.46,40.851,solid,A-24,A-24,A-24,same in three trials
+port,2918.46,42.679,solid,L3,A-24,A-24,varies
+port,2900.46,43.594,solid,A-28,L3,L3,varies
+port,2882.46,44.508,solid,A-28,A-28,A-28,same in three trials
+port,2846.46,46.337,solid,A-28,A-28,A-28,same in three trials
+port,2774.46,49.995,solid,A-32,A-32,A-32,same in three trials
+port,2738.46,51.823,solid,A-32,A-32,A-32,same in three trials
+port,2720.46,52.738,solid,L4,L4,L4,same in three trials
+port,2684.46,54.567,solid,A-34,A-34,A-34,same in three trials
+starboard,3224.40,27.138,dashed,A-7,A-7,A-7,same in three trials
+starboard,3188.46,28.963,solid,A-11,A-11,L1,varies
+starboard,3170.46,29.878,solid,A-11,A-11,A-11,same in three trials
+starboard,3134.46,31.707,solid,A-11,A-11,A-11,same in three trials
+starboard,3098.46,33.535,solid,A-17,A-17,A-17,same in three trials
+starboard,3062.46,35.364,solid,L2,L2,A-17,varies
+starboard,3044.46,36.279,solid,A-21,A-21,L2,varies
+starboard,3026.46,37.193,solid,A-21,A-21,A-21,same in three trials
+starboard,2990.46,39.022,solid,A-21,A-21,A-21,same in three trials
+starboard,2954.46,40.851,solid,A-25,A-25,A-25,same in three trials
+starboard,2918.46,42.679,solid,L3,A-25,A-25,varies
+starboard,2900.46,43.594,solid,A-29,L3,L3,varies
+starboard,2882.46,44.508,solid,A-29,A-29,A-29,same in three trials
+starboard,2846.46,46.337,solid,A-29,A-29,A-29,same in three trials
+starboard,2774.46,49.995,solid,A-33,A-33,A-33,same in three trials
+starboard,2738.46,51.823,solid,A-33,A-33,A-33,same in three trials
+starboard,2720.46,52.738,solid,L4,L4,L4,same in three trials
+starboard,2684.46,54.567,solid,A-35,A-35,A-35,same in three trials

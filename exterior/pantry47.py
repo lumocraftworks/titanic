@@ -44,7 +44,6 @@ def rooms(q,nav,slab,block):
             path((9.51,s),(11.68,s))
 
 def fit(nav,part,table):
-    from detail33 import turn
     from joinery import door
     from doors29 import leaves
     for hand,num,name,u,v,s in ROOMS:
@@ -55,30 +54,16 @@ def fit(nav,part,table):
         leaves[-1].update(label=name,level='d',turn=1,kind='public')
         length=v-u-.36
         p=table(hand*12.86,(u+v)/2,.67,length,'PantryDresser')
-        # Leave both tiers of D side lights clear above continuous counters.
-        # Use the gap between the lights for the two bottle racks.
+        # Leave both tiers of D lights clear above continuous worktops.
         if num in (73,74):
-            start=110.64
-            stop=v-.18 if num==73 else 112.15-.34
-            centre=(u+v-start-stop)/2  # positive local Y points forward
-            length=stop-start
-        else:centre=0
-        for j in (-1,1):p.box('deck',0,centre+j*(length/2-.045),.9,.61,.064,1.27,True)
-        for h in (1.45,2.1):
-            p.box('deck',0,centre,h,.6,length,.045,True)
-            p.rod('buff',(-hand*.28,centre-length/2,h+.104),(-hand*.28,centre+length/2,h+.104),.013,True)
-        count=int((length-.25)/.32)
-        for j in range(count):
-            y=centre+(j-(count-1)/2)*.32
-            for h in (.904,1.495):
-                if num in (73,74):
-                    turn(p,'port',0,y,[(h,.059),(h+.22,.059),(h+.27,.024),(h+.36,.024)],12)
-                    turn(p,'buff',0,y,[(h+.34,.029),(h+.374,.029)],12)
-                elif num==75:
-                    turn(p,'chalk',0,y,[(h,.07),(h+.1,.145),(h+.12,.145),(h+.12,.131),(h+.02,.069)],16)
-                else:
-                    turn(p,'chalk',0,y,[(h,.045),(h+.015,.045),(h+.02,.01),(h+.09,.01),
-                         (h+.13,.051),(h+.2,.044),(h+.2,.038),(h+.14,.04),(h+.11,.01)],12)
+            spans=[(110.64,v-.18 if num==73 else 112.15-.34)]
+        else:
+            # The salad counter begins under the paired lights. The longer
+            # glass counter also has space for a forward rack.
+            spans=[(123.42,v-.18)]
+            if num==76:spans.insert(0,(u+.18,122.78))
+        for start,stop in spans:
+            rack(p,num,hand,(u+v-start-stop)/2,stop-start)
     for hand in (-1,1):
         for s in (114.48,118.25):
             p=table(hand*12.06,s,2.01,.86,'PlateBench')
@@ -86,3 +71,29 @@ def fit(nav,part,table):
                 for j in range(5):
                     z=.904+j*.023
                     p.rod('chalk',(i*.36,0,z),(i*.36,0,z+.021),.151,True,20)
+
+
+def rack(p,num,hand,centre,length):
+    from detail33 import turn
+    for j in (-1,1):p.box('deck',0,centre+j*(length/2-.045),.9,.61,.064,1.27,True)
+    for h in (1.45,2.1):
+        p.box('deck',0,centre,h,.6,length,.045,True)
+        p.rod('buff',(-hand*.28,centre-length/2,h+.104),(-hand*.28,centre+length/2,h+.104),.013,True)
+    if num==76:
+        # Keep the same fourteen stems in the two banks.
+        pitch=.18
+        count=4 if centre>0 else 3
+    else:
+        pitch=.32
+        count=int((length-.25)/pitch)
+    for j in range(count):
+        y=centre+(j-(count-1)/2)*pitch
+        for h in (.904,1.495):
+            if num in (73,74):
+                turn(p,'port',0,y,[(h,.059),(h+.22,.059),(h+.27,.024),(h+.36,.024)],12)
+                turn(p,'buff',0,y,[(h+.34,.029),(h+.374,.029)],12)
+            elif num==75:
+                turn(p,'chalk',0,y,[(h,.07),(h+.1,.145),(h+.12,.145),(h+.12,.131),(h+.02,.069)],16)
+            else:
+                turn(p,'chalk',0,y,[(h,.045),(h+.015,.045),(h+.02,.01),(h+.09,.01),
+                     (h+.13,.051),(h+.2,.044),(h+.2,.038),(h+.14,.04),(h+.11,.01)],12)

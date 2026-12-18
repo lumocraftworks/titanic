@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Raycaster,Vector3,Box3} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
-import {p,nav,floor,clear} from './walk.js'
+import {p,nav,floor,clear,forwardRoom} from './walk.js'
 import {assets} from './sections.js'
 
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
@@ -17,7 +17,7 @@ for(const zone of assets){
  scene.traverse(o=>{
    if(!o.isMesh)return
    const b=new Box3().setFromObject(o)
-   if(b.min.y>1.8||b.max.y< -1.6||b.min.z>53.46||b.max.z<26||b.min.x>-12.98&&b.max.x<12.98)return
+   if(b.min.y>1.8||b.max.y< -1.6||b.min.z>55.70||b.max.z<26||b.min.x>-12.98&&b.max.x<12.98)return
    o.material.side=DoubleSide
    o.geometry.boundsTree=new MeshBVH(o.geometry)
    o.raycast=acceleratedRaycast
@@ -31,17 +31,17 @@ assert(clear(-11.30,-31.30,'B'))
 let rays=0,reveals=0
 for(const hand of [-1,1]){
  const side=hand<0?'port':'starboard'
- const bays=schedule[side].bays.filter(([s])=>s>=26.08&&s<=53.46)
- const numbers=hand<0?[16,22,22,null,28,28,34,34,null,40,40,44,44,48,48]:
-                        [17,23,23,null,29,29,35,35,null,41,41,45,45,49,49]
+ const bays=schedule[side].bays.filter(([s])=>s>=26.08&&s<=55.70)
+ const numbers=hand<0?[16,22,22,null,28,28,34,34,null,40,40,38,42,44,null,48]:
+                        [17,23,23,null,29,29,35,35,null,41,41,39,43,45,null,49]
  assert.deepEqual(bays.map(([s])=>s),[29,30.8,31.8,33.6,35.4,hand<0?37.2:37.3,39.1,40,
-   41.8,hand<0?43.6:43.7,45.5,47.3,49.1,51,52.8])
+   41.8,hand<0?43.6:43.7,45.5,47.3,49.1,51,52.8,54.6])
  const rooms=nav.forwardCabins.filter(([,a,b,l,r])=>Math.max(l*hand,r*hand)>13)
  for(const [i,[s,w]] of bays.entries()){
    const id=side+' '+s
    assert.equal(w,.5,id)
-   const bay=rooms.filter(([,a,b])=>s>a&&s<b)
-   assert.deepEqual(bay.map(r=>r[0]),numbers[i]?['B-'+numbers[i]]:[],id)
+   const bay=forwardRoom(hand*13.12,s)
+   assert.equal(bay?.[0],numbers[i]?'B-'+numbers[i]:undefined,id)
    const nearest=Math.min(...rooms.flatMap(([,a,b])=>[Math.abs(a-s),Math.abs(b-s)]))-w/2-.042
    const inner=s<29.76?13.356:13.318
    const z=floor(hand*13.45,-s,'B')+.96
@@ -50,13 +50,6 @@ for(const hand of [-1,1]){
      const ray=new Raycaster(p,new Vector3(hand*dir,0,0),0,.55)
      ray.firstHitOnly=true
      return ray
-   }
-   if(s===49.1){
-     // Retain an explicit exception until stationing can be resolved.
-     assert(Math.abs(nearest+.222)<.001,id)
-     assert(cast(1,0,.45).intersectObject(part('shell.chalk'),false).length,id)
-     assert(!cast(1,0,.45).intersectObject(pane,false).length,id)
-     continue
    }
    assert(nearest>.027,id)
    if(s===33.6){
@@ -94,6 +87,6 @@ for(const hand of [-1,1]){
    }
  }
 }
-assert.equal(rays,1400)
-assert.equal(reveals,224)
-console.log(rays,'two-way rays,',reveals,'reveal checks, 56 eye rays, 28 through lights, both 49.10 m conflicts retained')
+assert.equal(rays,1600)
+assert.equal(reveals,256)
+console.log(rays,'two-way rays,',reveals,'reveal checks, 64 eye rays, 32 through lights')

@@ -151,7 +151,7 @@ def halls(q,routes,area,solid,box,face):
                             from frontage274 import side_wall
                             side_wall(x,u,v,z,h,box,face,routes)
                         else:solid(level,u,v,x-.064,x+.064,h)
-                    side_start=53.46 if fore and level=='B' else start
+                    side_start=55.742 if fore and level=='B' else start
                     from entrances54 import FORWARD,AFTER,LOBBY
                     gaps=[(door,.60 if level=='B' else .84)]
                     if level=='A':gaps=[FORWARD if fore else AFTER]

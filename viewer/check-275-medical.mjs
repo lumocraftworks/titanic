@@ -46,20 +46,15 @@ for(const [i,r] of rows.entries()){
 }
 assert.equal(ports,85)
 assert.deepEqual(holds,[1218,1220,1222,1228])
-assert.deepEqual(medical,[1613])
-assert.deepEqual(furniture,[1349,1512,1526])
+assert.deepEqual(medical,[])
+assert.deepEqual(furniture,[])
 console.log('Full-depth D service sector', {ports,holds,medical,furniture})
-let count=0,held=0,probes=0
+let count=0,probes=0
 for(const [i,r] of rows.entries()){
  const [deck,side,S,X,Z,,,D,mesh]=r
  if(deck!=='D'||side!=='starboard'||mesh!==glass||+S<138.65||+S>154.20)continue
  const id=i+1,s=+S,x=+X,z=+Z,radius=.383*D
  const point=(a,u=0,v=0)=>new Vector3(a,z+v*radius,s+u*radius)
- if(s===150.55){
-   assert(cast(point(12.70),point(13.0)).some(t=>name(t)==='shell.chalk'))
-   held++
-   continue
- }
  for(const u of [-.5,0,.5])for(const v of [-.5,0,.5]){
    const inside=point(12.75,u,v),outside=point(x+.18,u,v)
    for(const ray of [cast(inside,outside),cast(outside,inside)]){
@@ -77,6 +72,5 @@ for(const [i,r] of rows.entries()){
  }
  count++
 }
-assert.equal(count,12)
-assert.equal(held,1)
-console.log(count,'deeper D medical sleeves,',probes,'two-way aperture and rim probes, one backed ward divider')
+assert.equal(count,13)
+console.log(count,'deeper D medical sleeves,',probes,'two-way aperture and rim probes')

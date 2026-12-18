@@ -44,3 +44,10 @@ No complete-room sign-off follows from these component checks. The [access queue
 2. Keep the four disputed D Deck ports on hold. The [saloon furniture](sprint279.md) and [second-class dining study](sprint283.md) expose a separate conflict at the hatch trunks. Confirm the B and C Deck limits before revising the serving doors and spiral.
 3. Resolve the last two B Deck conflicts at 49.10 m by tracing the entire forward cabin branch. The [after bank](sprint280.md) now has an opening on each side at 118.50 m. Check the two [wardrobe returns](spaces/turns230.csv) against adjoining cabin doors.
 4. Check the 60 [access reviews](spaces/queue230.csv) against the actual compartment use. The [mess, pantry and chair store](sprint282.md) have tested entrances. Their contents still need study. Keep the [deck file limits](sprint272.md) in force.
+
+## Placement checks after studies 284–288
+
+* [B Deck](sprint284.md) has no remaining partition conflicts in the window register. Ten old B marks are retired. Keep the original IDs and check new work from both sides. The [wardrobe doors](sprint285.md) now open from the cabins. All 996 walkable leaves passed six approaches each. The two tight returns cleared, with 111 short straight approaches still worth checking.
+* Start the next accommodation group with the [A Deck trace](sprint286.md). Keep room use, window assignment and furniture certainty separate. Verify jambs, adjacent deckheads, access to both alleys and the stair approaches before fitting the cabins.
+* [D Deck](sprint288.md) has 81 clear lights in the 85-light hospital and service survey. Keep four openings near the hatch and pantry blocked until the trunk alignment is resolved. Check the forward passage against the Grand and the porthole rows.
+* Both [F dining slides](sprint287.md) work. The outstanding fore-and-aft registration of H still needs a common datum. Trace the starboard service routes before changing any egress. The [access queue](spaces/queue230.csv) still has 60 reviews, including spaces without a confirmed walking area.

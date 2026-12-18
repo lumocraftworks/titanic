@@ -109,8 +109,10 @@ function trial(end,exact){
  move(140.40,141.08,[-.47,.47])
  move(124.33,pantry-.18)
  move(139.90,141.25,[-.43,.43])
+ // Study 288. The oven bank now follows the forward bakery partition.
+ move(oldKitchen,kitchen,[.06,1.06])
  for(const [a,b,c,d] of [[oldPantry,129.3,pantry,129.3],[oldPantry,130,pantry,130],
-  [134.8,oldKitchen,134.8,kitchen],[oldKitchen,144.35,kitchen,144.35],[oldKitchen,147,kitchen,147]]){
+  [134.8,oldKitchen,134.8,kitchen],[oldKitchen,147,kitchen,147]]){
   for(const h of sides)move((a+b+h*Math.min(3.04,b-a-.56))/2,(c+d+h*Math.min(3.04,d-c-.56))/2)
  }
  const D=nav.obstacles.filter(([k])=>k==='d')

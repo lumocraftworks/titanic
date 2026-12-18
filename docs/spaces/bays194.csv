@@ -1,5 +1,5 @@
 side,station_m,centre_room,nearest_partition_m,margin_mm,result
-port,49.10,,49.170,-222,held - partition
+port,49.10,B-42,48.681,127,through
 port,81.10,B-58,79.840,960,through
 port,83.00,B-58,83.695,395,through
 port,84.80,B-60,83.695,805,through
@@ -28,7 +28,7 @@ port,126.70,B-90,129.000,2000,through
 port,129.50,B-94,129.000,200,through
 port,132.20,B-96,131.400,500,through
 port,135.90,B-98,136.200,0,through - stepped reveal
-starboard,49.10,,49.170,-222,held - partition
+starboard,49.10,B-43,48.681,127,through
 starboard,81.10,B-57,79.840,960,through
 starboard,83.00,B-57,83.695,395,through
 starboard,84.80,B-59,83.695,805,through

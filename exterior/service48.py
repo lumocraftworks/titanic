@@ -2,6 +2,9 @@
 from doors29 import leaves
 from joinery import door
 
+# Study 288. The last outboard partition is tied to the local D plate,
+# independently of the end of the inboard accommodation.
+WARD_END=151.60
 # ID, label, fore, aft, left, right, door x, door station, approach, old marker.
 ROOMS=[
  (28,'Pantry scullery',124.51,129.3,-13.3,-8.4,-8.4,126.11,29,1059),
@@ -12,8 +15,8 @@ ROOMS=[
  (38,'Dispensary and surgery',138.23,147,4,6.52,6.52,143,80,1063),
  (42,'Hospital attendants',147,151.6,3.88,6.52,6.52,149.5,80,0),
  (39,'Ship’s hospital',138.23,146.25,8.16,12.91,8.16,143.68,80,1240),
- (81,'Hospital side ward',146.25,150.55,8.16,12.91,8.16,148.24,80,0),
- (43,'Isolation ward',150.55,154.69,8.16,12.91,8.16,152.72,80,819)]
+ (81,'Hospital side ward',146.25,WARD_END,8.16,12.91,8.16,148.24,80,0),
+ (43,'Isolation ward',WARD_END,154.69,8.16,12.91,8.16,152.72,80,819)]
 
 def rooms(nav,slab,block):
     nav['service48']=ROOMS
@@ -49,7 +52,7 @@ def rooms(nav,slab,block):
     end(147,3.88,6.52)
     end(151.6,3.88,6.52)
     end(146.25,8.16,12.91)
-    end(150.55,8.16,12.91)
+    end(WARD_END,8.16,12.91)
     end(154.69,3.88,12.91)
     opening(3.88,151.6,154.69,153.14)
     paths.append([[-1.8,153.14,'j'],[3.5,153.14,'j'],[7.34,153.14,'d'],[7.34,139.22,'d']])
@@ -82,15 +85,21 @@ def fit(part,table):
                 p.box('chalk',0,0,.51,1.93,.79,.17,True)
                 p.box('chalk',.68,0,.68,.45,.64,.089,True)
             continue
+        if num==31:
+            # Stand the bakery ovens across the forward return, clear of
+            # both pairs of side lights. Local negative y faces aft.
+            p=table((l+r)/2,a+.56,3.04,1,'ShopBench')
+            for j in (-1,0,1):
+                p.box('iron',j,0,.9,.96,.81,1.22,True)
+                for h in (1.24,1.78):
+                    p.box('port',j,-.42,h-.2,.79,.046,.39,True)
+                    p.rod('buff',(j-.23,-.47,h+.1),(j+.23,-.47,h+.1),.023,True)
+                    for u in (j-.2,j+.2):
+                        p.rod('buff',(u,-.44,h+.1),(u,-.47,h+.1),.016,True,6)
+            continue
         X=l+.51 if x==r else r-.51
         p=table(X,(a+b)/2,.83,min(3.04,b-a-.56),'ShopBench')
-        if num==31:
-            for j in (-1,0,1):
-                p.box('iron',0,j,.9,.81,.96,1.22,True)
-                for h in (1.24,1.78):
-                    p.box('port',.42,j,h-.2,.046,.79,.39,True)
-                    p.rod('buff',(.47,j-.23,h+.1),(.47,j+.23,h+.1),.023,True)
-        elif num in (35,38):
+        if num in (35,38):
             for h in (1.37,1.84):
                 p.box('deck',0,0,h,.76,2.94,.048,True)
                 for j in range(-4,5):
@@ -101,6 +110,7 @@ def fit(part,table):
             for j in (-1,1):
                 p.box('iron',j*.36,0,.9,.045,2.9,.25,True)
                 p.box('iron',0,j*1.425,.9,.72,.045,.25,True)
-            p.pipe('buff',[(-.32,0,.9),(-.32,0,1.42),(0,0,1.42),(0,0,1.3)],.029,True)
+            # Set the tap aft within the basin, clear of the 126.75 m light.
+            p.pipe('buff',[(-.32,-.2,.9),(-.32,-.2,1.42),(0,-.2,1.42),(0,-.2,1.3)],.029,True)
         else:
             for i in (-1,1):p.box('deck',0,i*.68,.91,.68,1.14,.13,True)

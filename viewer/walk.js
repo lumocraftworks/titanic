@@ -324,6 +324,13 @@ for(const [name,x,s,yaw] of nav.serviceStarts){
 // Keep the two short access lobbies out of adjacent rooms.
 export function forwardOutline([name,a,b,l,r]){
  const side=l<0?-1:1
+ const wing=nav.forwardReturns284[name]
+ if(wing){
+   const [lo,hi,u,v]=wing,inside=side<0?r:l,shoulder=side<0?l:r,outer=side<0?u:v
+   return lo===a?
+     [[a,inside],[b,inside],[b,shoulder],[hi,shoulder],[hi,outer],[a,outer]]:
+     [[a,inside],[b,inside],[b,outer],[lo,outer],[lo,shoulder],[a,shoulder]]
+ }
  const closet=nav.midRooms.find(([label])=>label==='Wardrobe '+name)
  if(closet){
    const [,start,end,x,y]=closet
@@ -371,7 +378,7 @@ export function forwardCode(name){
  if(name.startsWith('Bath '))return 'BT'+name.split(' ')[1]
  if(name.startsWith('B-'))return 'B'+name.slice(2).padStart(2,'0')
  const [room,side]=name.split(' · ')
- const code={'Narrow compartment':'BSTRIP','Second-class vestibule':'BVEST','Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
+ const code={'Forward strip':'FSTRIP','Narrow compartment':'BSTRIP','Second-class vestibule':'BVEST','Forward bath':'BBATH','Lift lobby bath':'BTUB','Wardrobe room':'BWARD',
    'Gentlemen’s lavatory':'BWC','Ladies’ lavatory':'BWC',Pantry:'BPAN'}[room]
  if(!code)throw Error('Missing B Deck shortcut for '+name)
  return code+(side==='port'?'P':'S')
@@ -380,7 +387,7 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
  const code=forwardCode(name)
  if(shortcuts.includes(code))continue
  const [x,s]=paths.map(path=>path.at(-1)).find(([x,s])=>s>a&&s<b&&x>l&&x<r)
- if(code==='BSTRIPP'||code==='BSTRIPS'){
+ if(code.startsWith('FSTRIP')||code==='BSTRIPP'||code==='BSTRIPS'){
    // Look back at the existing passage. No fixtures assumed here.
    views.push([name,x,-s,Math.sign(x)*-Math.PI/2,-.11,'B'])
    shortcuts.push(code)
@@ -468,7 +475,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['PAIR191','C Deck · C-113 lower berths',1.49,95.28,0,-.47,'C'],
  ['STORE192','G Deck · Oil bay to engineers’ stores',-12.87,127.97,0,-.29,'i'],
  ['NECK193','Engine room · Auxiliary condenser inlet',8.36,132.54,1.35,.44,'ER'],
- ['LIFT186','B Deck · Forward cabin deckhead',-1.09,45.52,-.32,-.074,'B'],
+ ['LIFT186','B Deck · Forward cabin deckhead',-1.60,45.90,-.32,-.074,'B'],
  ['CENTRE187','C Deck · Centreline heater pair',1.25,94.575,-1.57,-.90,'C'],
  ['BENCH188','G Deck · Workshop bench',12.13,130.57,2.80,-.77,'i'],
  ['TANK189','Turbine room · Feed tank by bulkhead L',4,141.99,Math.PI/2,-.28,'ER'],
@@ -1309,7 +1316,7 @@ export function guidance(pos){
    return s<170?'Port down · starboard up':'Starboard down · port up'
  }
  if(pos.level==='z')return 'Port pair down aft · starboard pair down forward'
- if(pos.level==='m')return s<q.passage.dining[0]?'Starboard pair up to E · return by the stair to change rooms':'Port pair up to E · return by the stair to change rooms'
+ if(pos.level==='m')return s<q.passage.dining[0]?'Starboard stairs up to E · sliding doors aft beside the stairs':'Port stairs up to E · sliding doors forward beside the stairs'
  if(pos.level==='E'&&s>=15.24){
    if(Math.abs(s-163.32)<1.37)return 'Cross passage · second class inboard · gangway closed outboard'
    if(pos.x>0)return 'Starboard alley · forward Grand and both second-class stairs'
@@ -1349,7 +1356,12 @@ export function guidance(pos){
  if(pos.level==='C'&&s<186&&a>9.8)return 'Third-class well · raised gate to second-class promenade'
  if(pos.level==='W'&&s>=0&&s<5&&a>5.89&&a<7.15)return 'Third class · through the doorway to D Deck'
  if(pos.level==='W'&&s>5)return 'B Deck · single port stair, left when facing the bow'
- if(pos.level==='B'&&s>18.12&&s<53.46&&(a<9.53||s>26.08)){
+ if(pos.level==='B'&&s>18.12&&s<55.70&&(a<9.53||s>26.08)){
+   if(s>48&&s<52.29){
+     const room=forwardRoom(pos.x,s)?.[0]
+     if(room?.startsWith('Wardrobe room · '))return 'Outboard through '+(pos.x<0?'B-42':'B-43')+' · turn aft for the passage'
+     if(room==='B-42'||room==='B-43')return 'Forward recess for the window · inboard for the wardrobe · aft for the passage'
+   }
    if(label.endsWith(' · inferred'))return 'Return to the passage · forward for the open deck, aft for the Grand Staircase'
    if(s>=48)return 'Go inboard to the lifts · forward through the baize door for the open deck'
    if(s>27)return a>4.36?'Go inboard to the main passage':'Aft through the baize door for the Grand Staircase · forward for the open deck'

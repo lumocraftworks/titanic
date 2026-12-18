@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Raycaster,Vector3,Box3} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
-import {p,nav,floor,clear} from './walk.js'
+import {p,nav,floor,clear,forwardRoom} from './walk.js'
 import {assets} from './sections.js'
 
 const schedule=JSON.parse(readFileSync('exterior/openings.json'))
@@ -30,7 +30,7 @@ assert(pane?.material.transparent&&pane.material.opacity<.2)
 assert(clear(-11.30,-81.10,'B'))
 const table=['side,station_m,centre_room,nearest_partition_m,margin_mm,result']
 const abs=Math.abs
-let through=0,held=0
+let through=0,forward=0
 for(const hand of [-1,1]){
  const side=hand<0?'port':'starboard'
  // Inspect the full-width dividers where the rooms actually meet the
@@ -57,19 +57,20 @@ for(const hand of [-1,1]){
    assert.equal(w,.5)
    const id=side+' '+s
    const early=s===49.1
-   const limits=early?nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&a<49.17&&b>49.17&&
+   const limits=early?nav.obstacles.filter(([k,a,b,l,r])=>k==='B'&&a>48&&b<50&&
       Math.max(l*hand,r*hand)>13.30&&Math.min(l*hand,r*hand)<13.20):walls
    const [[gap,partition]]=limits.map(([,a,b])=>[Math.max(a-s,s-b)-w/2,(a+b)/2]).sort((a,b)=>a[0]-b[0])
    const margin=Math.round(gap*1000)
    const inset=s===124||s===135.9
    const blocked=inset?margin<0:margin<=(s===113.9?24:60)
-   assert.equal(blocked,s===49.1,id)
+   assert(!blocked,id)
    const i=walls.findIndex(([,a])=>a>s)-1
-   const room=blocked?'':rooms[i][0]
-   const result=inset?'through - stepped reveal':s===113.9?'through - short stool':!blocked?'through':margin<=0?'held - partition':'held - stool'
+   const room=early?forwardRoom(hand*13.12,s)[0]:rooms[i][0]
+   const result=inset?'through - stepped reveal':s===113.9?'through - short stool':'through'
    table.push([side,s.toFixed(2),room,partition.toFixed(3),margin,result].join(','))
-   if(blocked)held++
-   else through++
+   // Study 190 probes both faces of the thinner forward lining.
+   if(early){assert.equal(room,hand<0?'B-42':'B-43');forward++;continue}
+   through++
    const z=floor(hand*13.45,-s,'B')+.96
    function cast(dir,u,h){
      const start=new Vector3(hand*(dir===1?13:13.55),z+h,s+u)
@@ -78,12 +79,6 @@ for(const hand of [-1,1]){
      return ray
    }
    for(const u of [-.23,0,.23])assert(!clear(hand*13.36,-s-u,'B'),id)
-   if(blocked){
-     const hits=cast(-1,0,.45).intersectObjects(layers,false).map(v=>v.object.userData.name)
-     for(const name of ['shell.chalk','shell.B.Window.glass','shell.InnerLight.glass'])assert(hits.includes(name),id)
-     assert(!hits.includes('shell.B.Window.pane'),id)
-     continue
-   }
    const [,a,b]=rooms[i]
    // The first light of B-77/78 is oblique from the room centre.
    // Stand in the bed aisle just forward of centre to clear the trim.
@@ -127,7 +122,7 @@ for(const hand of [-1,1]){
  }
 }
 assert.equal(through,55)
-assert.equal(held,2)
+assert.equal(forward,2)
 const leaves=nav.leaves.filter(d=>d.family==='MidLeaf'&&(abs(d.w-.824)<.001||d.study===202)&&
    !d.label.startsWith('Smoking-room '))
 assert.equal(leaves.length,104)
@@ -150,4 +145,4 @@ console.log(leaves.length,'MidLeaf thresholds, panels, jambs and heads')
 const csv=table.join('\n')+'\n',file='docs/spaces/bays194.csv'
 if(process.argv.includes('--write194'))writeFileSync(file,csv)
 assert.equal(readFileSync(file,'utf8'),csv)
-console.log(through,'through B lights,',held,'retained conflicts,',50*through,'aperture and',2*through,'eye rays')
+console.log(through,'through B lights,',forward,'registered forward lights,',50*through,'aperture and',2*through,'eye rays')

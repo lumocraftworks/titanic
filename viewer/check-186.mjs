@@ -33,7 +33,7 @@ function hit(group,x,s,h,dx,ds,dy,max=.45){
  return ray.intersectObject(parts.get(group),false)[0]?.distance
 }
 const cabins=nav.forwardCabins.filter(([n])=>!/^B-(?:[1-9]|10)$/.test(n))
-assert.equal(cabins.length,48)
+assert.equal(cabins.length,50)
 
 let samples=0
 const abs=Math.abs
@@ -48,8 +48,11 @@ for(const [name,a,b,l,r] of cabins){
    assert(abs(low-.11)<.001,[name,x,s,'floor',low])
  }
  const leaf=nav.leaves.find(d=>d.label===name)
+ const doors=[leaf]
+ if(name==='B-42'||name==='B-43')doors.push(nav.leaves.find(d=>d.label==='Wardrobe room · '+(name==='B-42'?'port':'starboard')))
  const hand=Math.sign(l+r)
  const step=name==='B-14'||name==='B-15'
+ const wing=nav.forwardReturns284[name]
  const end=name==='B-16'||name==='B-17'
  for(const along of [true,false])for(const sign of [-1,1]){
    const line=along?(sign===-1?l:r):(sign===-1?a:b)
@@ -58,10 +61,13 @@ for(const [name,a,b,l,r] of cabins){
    for(let i=0;i<=40;i++){
      const t=low+.10+(high-low-.20)*i/40
      const out=step&&((along&&edge===9.53&&t<27.12)||(!along&&line===a&&abs(t)>8.39))
-     const axis=out?(along?8.39*hand:27.12):end&&along&&edge===13.4?hand*13.398:line
+     // Continue across the outboard returns of B-38/39 and B-42/43.
+     // The transverse face at x > 9.53 is sampled in the strip loop.
+     const inWing=wing&&along&&edge===9.53&&t>wing[0]&&t<wing[1]
+     const axis=inWing?hand*13.36:out?(along?8.39*hand:27.12):end&&along&&edge===13.4?hand*13.398:line
      const x=along?axis:t,s=along?t:axis
      const dx=along?sign:0,ds=along?0:sign
-     const door=abs((along?leaf.x:leaf.s)-axis)<.001&&abs(t-(along?leaf.s:leaf.x))<=(leaf.w+.035)/2+.002
+     const door=doors.some(d=>abs((along?d.x:d.s)-axis)<.001&&abs(t-(along?d.s:d.x))<=(d.w+.035)/2+.002)
      for(const h of [.005,.40,1.30,1.72,2.10,2.545]){
        if(door&&h<2.065)continue
        for(const side of [-1,1]){
@@ -70,18 +76,16 @@ for(const [name,a,b,l,r] of cabins){
          if(front&&abs(abs(x)-11.86)<.298&&h>1.16&&h<2.13)continue
          // Study 190. At side lights require the outer pane instead
          // of the removed lining. Keep testing both faces of all sills.
-         if(along&&edge>=13.36&&h>.96&&h<1.855&&
-            schedule[hand>0?'starboard':'port'].bays.some(([c,w])=>c!==49.1&&abs(s-c)<w/2)){
+         if(along&&abs(axis)>=13.36&&h>.96&&h<1.855&&
+            schedule[hand>0?'starboard':'port'].bays.some(([c,w])=>abs(s-c)<w/2)){
            const d=hit('shell.B.Window.pane',x-side*dx*.21,s,h,dx*side,0,0,.41)
            assert(abs(d-.21-side*(13.471-abs(x)))<.001,[name,x,s,h,side,d])
            samples++
            continue
          }
-         // The casing face coincides with the boundary. At the final
-         // lavatory screen start between the screen and after wall.
-         const casing=!along&&(line===29.76||line===43)&&abs(x)<3.06
-         const screen=!along&&line===45.94&&side===1&&x>0&&x<1.16
-         const start=front && side<0 ? .012 : screen ? .05 : .11
+         // The casing face coincides with the boundary.
+         const casing=!along&&(line===29.76||line===44.45)&&abs(x)<3.06
+         const start=front && side<0 ? .012 : .11
          const pos=side*start-(front&&side<0 ? .18 : 0)
          const d=hit('shell.chalk',x-pos*dx,s-pos*ds,h,dx*side,ds*side,0,.24)
          const want=front||casing?start:start-.042

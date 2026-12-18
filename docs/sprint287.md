@@ -1,0 +1,20 @@
+# Study 287 · Between the third-class dining rooms
+
+Descend either pair of dining stairs from E Deck. On F, walk out from the landing toward either side. Beside the stair there is a ribbed iron plate. Open it and pass into the other dining room. The opposite plate stays closed. This connects the rooms locally while retaining both existing E Deck routes.
+
+## Evidence for the doors
+
+* The [1912 inquiry accommodation description](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) puts the dining rooms in successive watertight compartments. Its [door table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) gives **two** between F and E at H. The separate machinery opening below is accounted for elsewhere.
+* The [description of the ship](https://titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php) describes horizontal movement and hand operation at these levels. The vertical remotely released doors belong to machinery spaces. Nothing in this change operates those doors.
+* On the comparative [Swiss F plate](https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf), use the 6,500 × 797 deck strip with the bow right. Take 1,370 × 750 from column 2,690. The central divider near column 661 in the crop carries two W.T.D. marks flanking the stair. The lettering near rows 229 and 546 lies about 151 and 166 pixels from the centreline at 380. With the sides near 51 and 709 and half beam 14.02 m the estimates are about 6.4 m to port and 7.1 m to starboard. Lettering is a coarse check. It does not fix either jamb.
+* The [analysis of lateral watertight doors](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html) lists two H centres at 21 ft 9 in and clear sizes of 6 ft 6 in by 3 ft. Use these secondary estimates on both sides, giving offsets ±6.6294 m, height 1.9812 m and width 0.9144 m. Its description of F Deck cast plates, ribs, rack and pinion, two rollers, spindle and local spanner guides the modeled fittings. The guides, ribs, screw positions, mounting face and outboard parking directions are inferred. The pinions and spanner are fixed details. Interaction translates the plate, racks and rollers together. The timing and starting position are inspection choices. No operational flooding simulation or remote controls are implied.
+
+## Why the stations disagree
+
+The model's [bulkhead schedule](../plan/access.py) puts H at 90.7564 m from the forecastle break using an assumed forward waterline origin. The [dining study](sprint15.md) places the existing stair and its partition at 94.50 m. Cutting at the first station alone would open the uptake casing and leave the divider intact. Attach X158 and X159 to the modeled partition so that the markers, openings and walk agree. The **3.7436 m** registration discrepancy remains unresolved. Tie a future shift to the four stairs, two uptake ends, tables, service approaches, E passage and the structures below. Keep the nominal H control independent. This work does not certify watertight continuity through the ship.
+
+## Which openings are genuine?
+
+The inferred doors X880–883 fell at station 86.88 or 102.12 on the solid uptake walls. The plan allows circulation around their ends. Retain their IDs for the four open aisle crossings at absolute x 3.38 m on the current landing walks, stations 91.905 and 97.095 m. These are waypoints without leaves. X1143 at the forward casing centre and X1144 inside the divided stair had no traversable open edge. Keep those two proposals for review. The two H doors meet the port and starboard dining rooms directly. Their access links stay separate from the stair and from any proposed local ladder.
+
+Run `node viewer/check-287.mjs` against a fresh export and atlas. The check operates one door at a time, approaches from both rooms, verifies the partial and parked stops, tests the old obstruction and walks three lanes at 1×, 3× and 6×. The four open aisles bring the total to 60 directed walks. The mesh check follows both faces of each leaf. Repeat checks 15 and 29, the whole-route survey and the door audit.

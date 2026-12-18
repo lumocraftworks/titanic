@@ -24,7 +24,7 @@ for(const [level,items] of [['B',nav.forwardFit],['B',nav.midFit],['C',nav.fit28
 assert.deepEqual(expected.sort(),[...nav.washstands67].sort())
 assert.deepEqual(baths.sort(),[...nav.baths67].sort())
 assert.equal(expected.length,216)
-assert.equal(expected.filter(a=>a[3]).length,169)
+assert.equal(expected.filter(a=>a[3]).length,173)
 for(const cabin of ['C-24','C-25'])assert(expected.some(([n,x,s,back])=>n===cabin&&back&&Math.abs(Math.abs(x)-11.31)<.001&&Math.abs(s-37.85)<.001))
 assert.equal(baths.length,45)
 assert.equal(rows.length,241)
@@ -33,4 +33,4 @@ for(const [name,,,back] of expected){
  const row=rows.find(r=>r.startsWith(name+','))
  assert(row.includes(back?',cabinet,':',lower only,'),name)
 }
-console.log('241 audit entries, 216 washstands, 169 mirror backs, 45 baths checked')
+console.log('241 audit entries, 216 washstands, 173 mirror backs, 45 baths checked')

@@ -4,8 +4,8 @@ from fittings import Parts
 from skin import zone
 
 def forward_b_light(s,w):
-    # Study 190. The 49.10 m mark straddles the 49.17 m partition.
-    return 26.08+w/2<s<53.46-w/2 and s!=49.1
+    # Study 284. The last forward cabin reaches the boarding lobby.
+    return 26.08+w/2<s<55.70-w/2
 
 def b_side_frame(d,w,span):
     # One fixed sash at the elevation mark. The frame and deep lining
@@ -203,7 +203,7 @@ def joinery(batches,deck,register,q):
                     frame(d,span,.895,glazed=False,overhang=.024 if s==33.6 else overhang)
                     continue
                 frame(part('B.Window',13.45,s,'B',.96),w,.895)
-                if 26.08+w/2<s<53.46-w/2 or 79.84+w/2<s<136.2-w/2:
+                if 79.84+w/2<s<136.2-w/2:
                     # Place the pane just inside the 13.31 m lining, in its own streaming zone.
                     x=13.32 if s>79.84 else 13.356
                     d=Parts(batches,'InnerLight',zone(s),(side*x,s,deck(x,s,'B')+.96),(0,-side))

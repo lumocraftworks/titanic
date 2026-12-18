@@ -71,10 +71,10 @@ X872,1,F,door,F005 F003,Forward third-class cabins · port,inferred,Check leaf a
 X875,1,F,door,F010 F008,Third-class open and closed berths · starboard,inferred,Check leaf and adjoining partitions
 X878,1,F,door,F039 F041,Dining forward service and fans · port,inferred,Approach only
 X879,1,F,door,F040 F041,Dining forward service and fans · starboard,inferred,Check leaf and adjoining partitions
-X880,1,F,door,F042 F044,Third-class forward dining saloon · port,inferred,Check leaf and adjoining partitions
-X881,1,F,door,F043 F044,Third-class forward dining saloon · starboard,inferred,Check leaf and adjoining partitions
-X882,1,F,door,F045 F047,Third-class after dining saloon · port,inferred,Check leaf and adjoining partitions
-X883,1,F,door,F046 F047,Third-class after dining saloon · starboard,inferred,Check leaf and adjoining partitions
+X880,1,F,open edge,F042 F044,Third-class forward dining saloon · port,inferred,Open side aisle · study 287
+X881,1,F,open edge,F043 F044,Third-class forward dining saloon · starboard,inferred,Open side aisle · study 287
+X882,1,F,open edge,F045 F047,Third-class after dining saloon · port,inferred,Open side aisle · study 287
+X883,1,F,open edge,F046 F047,Third-class after dining saloon · starboard,inferred,Open side aisle · study 287
 X884,1,F,door,F061 F059,Second-class forward rooms · port,inferred,Check leaf and adjoining partitions
 X886,1,F,door,F066 F064,Second-class after rooms · port,inferred,Check leaf and adjoining partitions
 X887,1,F,door,F067 F065,Second-class after rooms · starboard,inferred,Check leaf and adjoining partitions

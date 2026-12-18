@@ -48,6 +48,9 @@ for(const side of [-1,1]){
  roundTrip([[side<0?-5.78:6.85,181.42,'E'],[-1.85,181.42,'k'],[-1.85,185.43,'p'],
    [1.85,185.43,'p'],[1.85,181.72,'j']])
  const [c,run,width]=q.passage.dining
+ const gate=nav.leaves.find(d=>d.study===287&&Math.sign(d.x)===side)
+ const offset=run/2+1.04
+ roundTrip([[side*6.91,c-offset,'m'],[gate.x,c-offset,'m'],[gate.x,c+offset,'m'],[side*6.91,c+offset,'m']])
  for(const lane of [.5,1.5]){
    const x=side*lane*width/4,t=side*(run/2+1.04)
    roundTrip([[-5.78,c+t,'E'],[x,c+t,'z'],[x,c-t,'m'],

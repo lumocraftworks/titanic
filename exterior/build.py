@@ -413,6 +413,10 @@ post174.registered((q,routes,box,batches,deck_z,face))
 import mess282
 mess282.fit(batches,deck_z)
 routes['leaves']=sorted(doors29.leaves,key=lambda d:3 if d.get('secondary') else 2 if d['family']=='BunkerLeaf' else int(d['label'] in ('Bulkhead N','Bulkhead O')))
+# Study 287. Append after all existing door families and retain their IDs.
+import slides287
+slides287.slides(q,batches,deck_z)
+routes['leaves'].extend(doors29.leaves[-2:])
 import mirrors220
 routes['mirrors220']=mirrors220.plates
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))

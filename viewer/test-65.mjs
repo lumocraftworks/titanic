@@ -53,10 +53,11 @@ try{
    assert(await p.locator('#reviewList details:first-child button').isVisible())
    await click('#reviewReset')
    await click('#reviewGroups button:nth-child(3)')
-   assert.match(await p.innerText('#reviewCount'),/1367 records/)
+   assert.match(await p.innerText('#reviewCount'),/1371 records/)
    await click('#reviewGroups button:nth-child(4)')
    assert.match(await p.innerText('#reviewCount'),/2049 records/)
-   for(const [label,count] of [['Frame alignment tested',20],['Partition conflict',2],['Recessed through port',530],['Lining opened',245],['Lining conflict',4],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',134]]){
+   assert.equal(await p.locator('#reviewFlag option[value="Partition conflict"]').count(),0)
+   for(const [label,count] of [['Frame alignment tested',20],['Retired frame',18],['Recessed through port',530],['Lining opened',245],['Lining conflict',4],['Upper plate opened',65],['Load line',2],['Unidentified hull mark',1],['Stern port opened',6],['Screened through port',187],['Linked treatment',132]]){
      await p.selectOption('#reviewFlag',label)
      assert((await p.innerText('#reviewCount')).startsWith(count+' records'))
    }

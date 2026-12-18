@@ -164,16 +164,16 @@ B002,B,Forward assembly space,O,15.24,18.12,-14,14,0,plan envelope,X033 X246 X25
 B003,B,Officers’ ladder approach · port,R,18.12,25.9,-13.2,-9.53,0,plan envelope,X035
 B004,B,Officers’ ladder approach · starboard,R,18.12,25.9,9.53,13.2,0,plan envelope,X034
 B005,B,Forward first-class rooms,C,18.12,25.9,-9.53,9.53,0,estimate,X246 X259 X1264 X1265 X1266 X1267 X1268 X1269 X1270 X1271 X1273 X1274 X1275 X1276 X1277 X1278 X1279 X1280
-B006,B,Longitudinal alley · port,R,25.9,48,-4.36,-3.06,0,plan envelope,X790 X1040 X1222 X1300 X1321
-B007,B,Longitudinal alley · starboard,R,25.9,48,3.06,4.36,0,plan envelope,X791 X1223 X1317 X1320 X1322
-B008,B,First-class cabins · port,C,25.9,48,-14,-4.36,0,estimate,X790 X1270 X1271 X1272 X1282 X1283 X1284 X1285 X1286 X1287 X1288 X1289 X1290 X1291 X1292 X1293 X1300 X1321
-B009,B,First-class cabins · starboard,C,25.9,48,4.36,14,0,estimate,X791 X1279 X1280 X1281 X1301 X1302 X1303 X1304 X1305 X1306 X1307 X1308 X1309 X1310 X1311 X1312 X1320 X1322
-B010,B,Cabin service and first uptake,S,25.9,48,-3.06,3.06,0,estimate,X1040 X1298 X1299 X1317 X1318 X1319
-B011,B,Forward Grand Staircase and lifts,R,48,59.75,-8.06,8.06,0,plan envelope,X056 X057 X058 X059 X060 X132 X133 X136 X137 X140 X141 X665 X792 X793 X1041 X1042 X1177 X1178 X1222 X1223 X1294 X1296 X1313 X1315
-B012,B,Forward suites · port,C,48,53.62,-13.5,-8.06,0,estimate,X1041 X1295 X1297
-B013,B,Forward suites · starboard,C,48,53.62,8.06,13.5,0,estimate,X1042 X1314 X1316
-B014,B,Boarding lobby · port,R,53.62,64.6,-13.45,-8.06,0,plan envelope,X248 X792 X794 X978 X979 X1177
-B015,B,Boarding lobby · starboard,R,53.62,64.6,8.06,13.45,0,plan envelope,X261 X793 X795 X1010 X1011 X1178
+B006,B,Longitudinal alley · port,R,25.9,50.68,-4.36,-3.06,0,plan envelope,X790 X1040 X1222 X1321 X1547
+B007,B,Longitudinal alley · starboard,R,25.9,50.68,3.06,4.36,0,plan envelope,X791 X1223 X1317 X1322 X1548
+B008,B,First-class cabins · port,C,25.9,50.68,-14,-4.36,0,estimate,X790 X1270 X1271 X1272 X1282 X1283 X1284 X1285 X1286 X1287 X1288 X1289 X1290 X1291 X1292 X1293 X1300 X1321 X1547
+B009,B,First-class cabins · starboard,C,25.9,50.68,4.36,14,0,estimate,X791 X1279 X1280 X1281 X1301 X1302 X1303 X1304 X1305 X1306 X1307 X1308 X1309 X1310 X1311 X1312 X1320 X1322 X1548
+B010,B,Cabin service and first uptake,S,25.9,50.68,-3.06,3.06,0,estimate,X1040 X1298 X1299 X1317 X1318 X1319
+B011,B,Forward Grand Staircase and lifts,R,50.68,59.75,-8.06,8.06,0,plan envelope,X056 X057 X058 X059 X060 X132 X133 X136 X137 X140 X141 X665 X792 X793 X1177 X1178 X1222 X1223 X1294 X1296 X1313 X1315
+B012,B,Forward suites · port,C,50.68,55.7,-13.5,-8.06,0,estimate,X1041 X1295 X1297
+B013,B,Forward suites · starboard,C,50.68,55.7,8.06,13.5,0,estimate,X1042 X1314 X1316
+B014,B,Boarding lobby · port,R,55.7,64.6,-13.45,-8.06,0,plan envelope,X248 X792 X794 X978 X979 X1041 X1177
+B015,B,Boarding lobby · starboard,R,55.7,64.6,8.06,13.45,0,plan envelope,X261 X793 X795 X1010 X1011 X1042 X1178
 B016,B,Forward entrance return,R,59.75,64.6,-8.06,8.06,0,plan envelope,X058 X248 X261 X665 X680 X684
 B017,B,Private promenade · port,P,64.6,79.84,-13.45,-9.63,0,plan envelope,X681 X794
 B018,B,Private promenade · starboard,P,64.6,79.84,9.63,13.45,0,plan envelope,X685 X795 X1012
@@ -300,7 +300,7 @@ D039,D,Ship’s hospital,S,138.23,146.25,8.16,12.91,-5.9436,inquiry · comparati
 D040,D,Second-class pantry return,S,147,151.6,-8.4,-4.88,-5.9436,inquiry · comparative D plan · fit inferred,X396 X397 X1498
 D041,D,Second-class service lobby,R,151.6,154.69,-4.88,3.88,-5.9436,plan envelope,X382 X389 X1237
 D042,D,Hospital attendants,S,147,151.6,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1493
-D043,D,Isolation ward,S,150.55,154.69,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X819
+D043,D,Isolation ward,S,151.6,154.69,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X819
 D044,D,Second-class dining saloon forward,P,154.69,157.8,-14,14,-5.9436,plan envelope,X382 X905 X906
 D045,D,Second-class dining saloon · port,P,157.8,164.6,-14,-3,-5.9436,plan envelope,X385 X905 X907
 D046,D,Second-class dining saloon · starboard,P,157.8,164.6,3,14,-5.9436,plan envelope,X386 X906 X908
@@ -452,8 +452,8 @@ F041,F,Uptake and dining access 73.3828,R,73.3828,79.26,-3.38,3.38,-11.2776,plan
 F042,F,Third-class forward dining saloon · port,P,79.26,94.5,-14,-3.38,-11.2776,plan envelope,X158 X880 X968 X969 X970
 F043,F,Third-class forward dining saloon · starboard,P,79.26,94.5,3.38,14,-11.2776,plan envelope,X159 X881 X1001 X1002 X1003
 F044,F,Uptake and dining access 79.26,R,79.26,94.5,-3.38,3.38,-11.2776,plan envelope,X086 X087 X321 X880 X881 X1143 X1144
-F045,F,Third-class after dining saloon · port,P,94.5,109.74,-14,-3.38,-11.2776,plan envelope,X161 X229 X230 X882 X971 X972 X973
-F046,F,Third-class after dining saloon · starboard,P,94.5,109.74,3.38,14,-11.2776,plan envelope,X162 X883 X1004 X1005 X1006 X1077 X1078
+F045,F,Third-class after dining saloon · port,P,94.5,109.74,-14,-3.38,-11.2776,plan envelope,X158 X161 X229 X230 X882 X971 X972 X973
+F046,F,Third-class after dining saloon · starboard,P,94.5,109.74,3.38,14,-11.2776,plan envelope,X159 X162 X883 X1004 X1005 X1006 X1077 X1078
 F047,F,Uptake and dining access 94.5,R,94.5,109.74,-3.38,3.38,-11.2776,plan envelope,X084 X085 X322 X882 X883 X1144
 F048,F,Third-class stewards,C,109.74,120.0172,-14,-6,-11.2776,estimate,X191 X974
 F049,F,Pantry and stewards’ approach,S,109.74,120.0172,-6,-3,-11.2776,estimate,X191 X233 X234
@@ -954,7 +954,7 @@ G069,G,Oil stores descent landing,R,128.74,130,-10.51,-9.08,-13.4112,model · in
 G070,G,Workshop descent landing,R,128.74,130,9.08,10.51,-13.4112,model · inferred casing stair,X283
 D079,D,Stores passage,R,138.23,151.6,-9.94,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1061 X1239 X1497 X1498
 D080,D,Medical passage,R,138.23,154.69,6.52,8.16,-5.9436,inquiry · comparative D plan · fit inferred,X819 X1063 X1240 X1493 X1494 X1495
-D081,D,Hospital side ward,S,146.25,150.55,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494
+D081,D,Hospital side ward,S,146.25,151.6,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494
 D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1496
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
 F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500

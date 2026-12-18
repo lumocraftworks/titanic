@@ -88,8 +88,6 @@ X146,1,B,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lif
 X146,2,Boat,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lift stop and fixed gate
 X147,1,F,6.6316,-5.78,bulkhead,C bulkhead,F009,count documented · position inferred,,Check watertight door schedule
 X156,1,F,73.3828,-5.78,bulkhead,G bulkhead,F030 F039,count documented · position inferred,,Check watertight door schedule
-X158,1,F,90.7564,-5.78,bulkhead,H bulkhead,F042,count documented · position inferred,,Check watertight door schedule
-X159,1,F,90.7564,5.78,bulkhead,H bulkhead,F043,count documented · position inferred,,Check watertight door schedule
 X170,1,F,158.422,-5.78,bulkhead,M bulkhead,F057 F061,count documented · position inferred,,Check watertight door schedule
 X174,1,Orlop,177.6244,0,bulkhead,N bulkhead,Orlop023 Orlop025,count documented · position inferred,,Check watertight door schedule
 X175,1,F,177.6244,-5.78,bulkhead,N bulkhead,F061 F066,count documented · position inferred,,Check watertight door schedule
@@ -318,10 +316,6 @@ X865,1,E,190.82,2.95,door,Third-class after cabins · starboard,E075 E078,inferr
 X872,1,F,-1.1416,-4.95,door,Forward third-class cabins · port,F005 F003,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X875,1,F,14.405,5.29,door,Third-class open and closed berths · starboard,F010 F008,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X879,1,F,76.32140000000001,3.38,door,Dining forward service and fans · starboard,F040 F041,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X880,1,F,86.88,-3.38,door,Third-class forward dining saloon · port,F042 F044,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X881,1,F,86.88,3.38,door,Third-class forward dining saloon · starboard,F043 F044,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X882,1,F,102.12,-3.38,door,Third-class after dining saloon · port,F045 F047,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X883,1,F,102.12,3.38,door,Third-class after dining saloon · starboard,F046 F047,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X884,1,F,168.0232,-4.25,door,Second-class forward rooms · port,F061 F059,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X886,1,F,185.85399999999998,-4.25,door,Second-class after rooms · port,F066 F064,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X887,1,F,185.85399999999998,4.25,door,Second-class after rooms · starboard,F067 F065,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
@@ -455,8 +449,8 @@ X1134,1,Boat,24,-8.265,open edge,Bridge wing · port ↔ Bridge access · port,B
 X1135,1,Boat,24,8.265,open edge,Bridge wing · starboard ↔ Bridge access · starboard,Boat005 Boat009,inferred · circulation study,,Confirm shared edge on plan
 X1136,1,E,51.95,-4.4846,review,E lift hall · port approach unresolved,E011 E054,model · solid wall at inferred midpoint,,Confirm opening on plan
 X1137,1,E,51.95,6.18,review,E lift hall · starboard approach unresolved,E016 E054,model · solid wall at inferred midpoint,,Confirm opening on plan
-X1143,1,F,79.26,0,open edge,Uptake and dining access 73.3828 ↔ Uptake and dining access 79.26,F041 F044,inferred · circulation study,,Confirm shared edge on plan
-X1144,1,F,94.5,0,open edge,Uptake and dining access 79.26 ↔ Uptake and dining access 94.5,F044 F047,inferred · circulation study,,Confirm shared edge on plan
+X1143,1,F,79.26,0,review,Uptake and dining access 73.3828 ↔ Uptake and dining access 79.26,F041 F044,model · no through route at casing or stair centre,,Casing overlap · establish whether a passage exists
+X1144,1,F,94.5,0,review,Uptake and dining access 79.26 ↔ Uptake and dining access 94.5,F044 F047,model · no through route at casing or stair centre,,Casing overlap · establish whether a passage exists
 X1149,1,C,160.505,0,open edge,Second-class lift and turn ↔ Library forward stair and lift,C056 C057,inferred · circulation study,,Confirm shared edge on plan
 X1150,1,C,182.88,0,open edge,After stair approach ↔ After stair landing,C064 C065,inferred · circulation study,,Confirm shared edge on plan
 X1153,1,C,160.505,-5.955,open edge,Class division lobby · port ↔ Library forward stair and lift,C054 C057,inferred · circulation study,,Confirm shared edge on plan

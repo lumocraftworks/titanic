@@ -352,6 +352,7 @@ for v in hall:links.remove(v)
 links[1221:1221]=sorted(hall,key=lambda v:v['spaces'][0])
 grade='model · 14b forward cabins · fit inferred'
 for leaf in sorted(forward,key=original_forward,reverse=True):
+    if leaf['label'].startswith('Forward strip'):continue
     fit=dict(kind='door',name=leaf['label'],points=[['B',round(leaf['s'],4),round(leaf['x'],4),'B']],
              width=leaf['w'],grade=grade)
     old={'Baize door · port':1222,'Baize door · starboard':1223,'Gentlemen’s lavatory · port':1040}.get(leaf['label'])
@@ -362,9 +363,9 @@ for leaf in sorted(forward,key=original_forward,reverse=True):
     else:links.append(fit)
 # The cross alleys have open ends. Do not leave a midpoint door in a cabin wall.
 for side,offset in [(-1,0),(1,1)]:
-    for key,station,x in [(790,33.81,4.36),(1041,49.7,8.06),(None,41.9,4.36)]:
+    for key,station,x in [(790,33.81,4.36),(1041,52.7408,8.06),(None,41.9,4.36)]:
         fit=dict(kind='open edge',name='Cabin cross passage · '+('port' if side<0 else 'starboard'),
-                 points=[['B',station,side*x,'B']],width=1.06,grade=grade)
+                 points=[['B',station,side*x,'B']],width=.9144 if key==1041 else 1.06,grade=grade)
         if key:
             link=links[key+offset-1]
             assert link['spaces'][0]=='B%03d'%((8 if key==790 else 12)+offset)
@@ -763,6 +764,30 @@ for d in nav['leaves']:
         links.append(dict(kind='door',name=d['label'],width=d['w'],
                           points=[['B',round(d['s'],4),round(d['x'],4),'B']],
                           grade='model · 14b narrow division · use unknown · swing inferred'))
+# Study 287. Keep the H controls as bulkhead markers. The F rendering
+# uses the fitted stair divider. Retain the independent limits table.
+for i,foreRoom,aftRoom in [(158,'F042','F045'),(159,'F043','F046')]:
+    label=f'X{i}'
+    leaf,=[d for d in nav['leaves'] if d.get('gate287')==label]
+    gate=links[i-1]
+    assert gate['kind']=='bulkhead' and gate['name']=='H bulkhead'
+    gate.update(width=round(leaf['w'],4),spaces=[foreRoom,aftRoom],
+                points=[['F',q['passage']['dining'][0],round(leaf['x'],4),'m']],
+                grade='model · count and lateral type documented · station and offset inferred')
+# Four former proposals lay inside the uptake walls. The service aisles
+# beside the stair are open. Preserve the two rejected centre proposals.
+c287,run287,_=q['passage']['dining']
+for i,hand,end in [(880,-1,-1),(881,1,-1),(882,-1,1),(883,1,1)]:
+    gate=links[i-1]
+    assert gate['kind']=='door' and gate['name'].startswith('Third-class')
+    gate.update(kind='open edge',points=[['F',round(c287+end*(run287/2+1.04),4),
+                                            hand*q['passage']['saloon']['case'],'m']],
+                grade='model · open saloon aisle · exact fit inferred')
+for i in [1143,1144]:
+    gate=links[i-1]
+    assert gate['kind']=='open edge' and gate['name'].startswith('Uptake and dining access')
+    gate.update(kind='review',grade='model · no through route at casing or stair centre')
+
 # Study 282. Fit the two sides of No. 3 casing after the original
 # adjacency pass. Retain X779 and X1024, even though both have changed
 # face. Each return belongs to one reservation only.
@@ -809,6 +834,12 @@ for i,src,dst,t,x in [(779,55,54,109.75,-4.35),(1024,57,61,111.25,5.89),(1546,57
     gate282.update(kind='door',name=byid[ids[-1] if i==1546 else ids[0]]['name'],
                    width=.82,points=[['Boat',t,x,'T']],spaces=ids,face='a',
                    grade='model · 14b · threshold and swing inferred')
+# Append the two 284 thresholds without changing previous link IDs.
+for d in forward:
+    if d['label'].startswith('Forward strip'):
+        links.append(dict(kind='door',name=d['label'],width=d['w'],
+                          points=[['B',round(d['s'],4),round(d['x'],4),'B']],
+                          grade='model · 14b narrow division · use unknown · swing inferred'))
 for i,v in enumerate(links,1):v['id']='X%03d'%i
 for o in spaces:o['access']=[]
 for link in links:index(link)
