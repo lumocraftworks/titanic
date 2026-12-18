@@ -39,7 +39,9 @@ try{
     assert(markers.includes(['X'+id,1,'E',s,x,'yes','E',''].join(',')),id)
     if(cabin){
       const [level,a,b,left]=nav.lowerRooms[cabin-1]
-      assert(level==='E'&&left===x&&Math.abs((a+b)/2-s)<.0001)
+      // Study 259 keeps X851 at its original station as the room narrows.
+      const station=cabin===146?100.956:(a+b)/2
+      assert(level==='E'&&left===x&&Math.abs(station-s)<.0001&&a+.43<s&&s<b-.43)
     }else{
       const record=atlas.links[duplicate-1]
       assert.equal(record.kind,'review')

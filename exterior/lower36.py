@@ -135,6 +135,13 @@ class Wing:
             u=a+(b-a)*i/count
             v=a+(b-a)*(i+1)/count
             s=(u+v)/2 if door_station is None else door_station
+            # Study 259. Adjust only the internal room divisions. Scotland
+            # Road, the starboard passage, doors and path origins stay put.
+            if self.k=='E' and self.hand>0 and name=='Second class':
+                fitted={102.952:102.80,126.8125:126.55}
+                u=fitted.get(round(u,4),u)
+                v=fitted.get(round(v,4),v)
+                assert u+.43<s<v-.43
             if door_station is not None:
                 assert count==1 and u+.43<s<v-.43
             self.end(v,l,r)

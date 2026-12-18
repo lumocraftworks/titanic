@@ -26,7 +26,8 @@ for(const f of ['shell',...regions,...regions.map(n=>'fine-'+n)]){
 import marks from '../exterior/ports250.json' with {type:'json'}
 const rows=csv('windows28')
 const open=new Map([[343,-.133],[473,.103],[540,-.150],[543,-.200],[1346,.143],[1462,.141],[1645,-.123]])
-const held=[296,436,696,1177,1186,1218,1220,1222,1228,1388,1399,1571]
+// Study 259 now tests six of the former holds as fitted through lights.
+const held=[1218,1220,1222,1228,1388,1571]
 const cast=(a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
 const name=hit=>hit.object.userData.name||hit.object.parent.userData.name
 let probes=0,margin=Infinity
@@ -72,3 +73,6 @@ assert(clear(12.29,-48.275,'d'))
 const eye=new Vector3(12.29,floor(12.29,-48.275,'d')+1.65,48.275)
 const sight=cast(eye,eye.clone().add(new Vector3(2,2*Math.tan(.1),0)))
 assert(sight.some(h=>name(h)==='shell.Lights.glass')&&sight.every(h=>h.object.material.transparent),sight.map(name))
+
+// Share the full streamed ray scene with the adjoining E Deck study.
+export {cast,name,rows}
