@@ -2,9 +2,14 @@
 // never an input to the geometry. See docs/sprint371.md for plate coordinates.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
-import {nav,clear} from './walk.js'
+import {nav,clear,shortcuts,views} from './walk.js'
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 
+// Opening the room should frame the basin down the aisle at either eye height.
+const [,eyeX,eyeY,yaw]=views[shortcuts.indexOf('P2C365')]
+const [,,basinX,basinS]=nav.fit365.find(([n,k])=>n.endsWith('port 2C')&&k==='Basin')
+const distance=(basinS+eyeY)/(-Math.cos(yaw))
+assert(distance>0&&Math.abs(eyeX+distance*Math.sin(yaw)-basinX)<.1)
 const keyed=new Map()
 const plate={
   SC367P1:2,SC367P2:4,

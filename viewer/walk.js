@@ -611,9 +611,10 @@ for(const [code,label,x,s,yaw] of [...nav.starts364,...nav.starts365,...nav.star
  const bath=label.includes('bath')
  const hand=Math.sign(x)
  const inner=code.endsWith('368')
- const facing=inner?yaw-.82*Math.cos(yaw):outboard?hand*(Math.PI/2+(Math.cos(yaw)>0?-.12:.12)):
+ // In port 2C the second tier now lies between the aisle and the side light.
+ const facing=code==='P2C365'?Math.PI-.075:inner?yaw-.82*Math.cos(yaw):outboard?hand*(Math.PI/2+(Math.cos(yaw)>0?-.12:.12)):
    bath?-hand*2.18:yaw
- const pitch=/^SC367[PS]2$/.test(code)?-.09:bath?-.73:outboard?-.19:-.4
+ const pitch=code==='P2C365'?-.39:/^SC367[PS]2$/.test(code)?-.09:bath?-.73:outboard?-.19:-.4
  views.push(['D Deck · '+label,x,-s,facing,pitch,'j'])
  shortcuts.push(code)
 }
