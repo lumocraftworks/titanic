@@ -75,7 +75,10 @@ for(const [key,label] of nav.starts365.filter(([k])=>['S2C365','P3F365','S3F365'
  const [,,end,l,r]=keyed.get(key).boxes[0]
  const door=nav.leaves.find(d=>d.label===label)
  assert.equal(door.ux,-door.turn)
- const x=Math.max(Math.abs(l),Math.abs(r))-outer[4]-(Math.abs(door.x)-door.w/2)
+ // Reconstruct the original 371 door trial. Study 376 now compares it
+ // with a refit of both 3F doors against the adjacent bath partition.
+ const axis=key.endsWith('3F365')?9.55:Math.abs(door.x)
+ const x=Math.max(Math.abs(l),Math.abs(r))-outer[4]-(axis-door.w/2)
  const t=end-outer[5]-door.s
  assert(x>0&&t>0)
  reserves[key]=Math.round((Math.hypot(x,t)-door.w-.04)*1000)

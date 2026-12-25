@@ -1138,10 +1138,10 @@ X811,door,Third-class after entrance,model,,C070 C068,1,C,198.96,-3.54,
 X812,door,Third-class after entrance,model,,C070 C068,1,C,198.96,3.54,
 X813,review,Former cabin access · no alley door,study 320 · verify via the side passage,,D110 D007,1,D,31.62,-6.74,
 X814,review,Former cabin access · no alley door,study 320 · verify via the side passage,,D116 D008,1,D,31.62,6.68,
-X815,door,First-class reception room wing · port,inferred,,D016 D015,1,D,65.15,-5.0,
-X816,door,First-class reception room wing · starboard,inferred,,D017 D015,1,D,65.15,5.0,
-X817,door,First-class dining entrance · port,inferred,,D019 D021,1,D,80.15,-5.0,
-X818,door,First-class dining entrance · starboard,inferred,,D020 D021,1,D,80.15,5.0,
+X815,open edge,First-class reception room wing · port,Study 377 · open room division at casing end · comparative plan,,D016 D015,1,D,65.15,-5.0,
+X816,open edge,First-class reception room wing · starboard,Study 377 · open room division at casing end · comparative plan,,D017 D015,1,D,65.15,5.0,
+X817,open edge,First-class dining entrance · port,Study 377 · open room division at casing end · comparative plan,,D019 D021,1,D,80.15,-5.0,
+X818,open edge,First-class dining entrance · starboard,Study 377 · open room division at casing end · comparative plan,,D020 D021,1,D,80.15,5.0,
 X819,door,Isolation ward,model · comparative service fit inferred,0.94,D080 D043,1,D,152.72,8.16,d
 X820,review,Superseded cabin-bank mark · use X1701,Study 372 · passage entrance replaces former cabin estimate,,D051 D049,1,D,187.495,-4.25,
 X821,review,Superseded cabin-bank mark · use X1708,Study 372 · passage entrance replaces former cabin estimate,,D052 D050,1,D,187.495,4.25,
@@ -2066,7 +2066,7 @@ X1715,door,Second-class cabin · port 3A,Comparative D plate · working position
 X1716,door,Second-class cabin · port 3B,Comparative D plate · working position and swing inferred,0.7,D091 D185,1,D,195.545,-7.75,j
 X1717,door,Second-class cabin · port 3C,Comparative D plate · working position and swing inferred,0.7,D091 D186,1,D,195.545,-10.0,j
 X1718,door,Second-class bath · port 3E,Comparative D plate · working position and swing inferred,0.7,D091 D187,1,D,196.455,-7.51,j
-X1719,door,Second-class cabin · port 3F,Comparative D plate · working position and swing inferred,0.7,D091 D188,1,D,196.455,-9.55,j
+X1719,door,Second-class cabin · port 3F,Comparative D plate · working position and swing inferred,0.7,D091 D188,1,D,196.455,-9.37,j
 X1720,door,Second-class cabin · starboard 2A,Comparative D plate · working position and swing inferred,0.7,D090 D189,1,D,188.505,5.55,j
 X1721,door,Second-class cabin · starboard 2B,Comparative D plate · working position and swing inferred,0.7,D090 D190,1,D,188.505,7.75,j
 X1722,door,Second-class cabin · starboard 2C,Comparative D plate · working position and swing inferred,0.7,D090 D191,1,D,188.505,10.0,j
@@ -2074,7 +2074,7 @@ X1723,door,Second-class cabin · starboard 3A,Comparative D plate · working pos
 X1724,door,Second-class cabin · starboard 3B,Comparative D plate · working position and swing inferred,0.7,D092 D193,1,D,195.545,7.75,j
 X1725,door,Second-class cabin · starboard 3C,Comparative D plate · working position and swing inferred,0.7,D092 D194,1,D,195.545,10.0,j
 X1726,door,Second-class bath · starboard 3E,Comparative D plate · working position and swing inferred,0.7,D092 D195,1,D,196.455,7.51,j
-X1727,door,Second-class cabin · starboard 3F,Comparative D plate · working position and swing inferred,0.7,D092 D196,1,D,196.455,9.55,j
+X1727,door,Second-class cabin · starboard 3F,Comparative D plate · working position and swing inferred,0.7,D092 D196,1,D,196.455,9.37,j
 X1728,door,Second-class cabin · port 1A,Comparative D plate · branch-side axis and swing fitted,0.7,D087 D197,1,D,179.345,-8.3,j
 X1729,door,Second-class cabin · port 1B,Comparative D plate · branch-side axis and swing fitted,0.7,D087 D198,1,D,179.345,-10.43,j
 X1730,door,Second-class cabin · starboard 1A,Comparative D plate · branch-side axis and swing fitted,0.7,D088 D199,1,D,179.345,8.3,j
@@ -2087,3 +2087,5 @@ X1736,door,Third-class inner pair · port forward,D comparison · offset and han
 X1737,door,Third-class inner pair · port aft,D comparison · offset and hand fitted,0.7,D058 D208,1,D,215.75,-2.48,V
 X1738,door,Third-class inner pair · starboard forward,D comparison · offset and hand fitted,0.7,D058 D209,1,D,212.1,2.48,V
 X1739,door,Third-class inner pair · starboard aft,D comparison · offset and hand fitted,0.7,D058 D210,1,D,215.75,2.48,V
+X1740,door,Third-class aft bath · port,Access trial · lateral opening and hinge side inferred,0.7,D058 D211,1,D,210.45,-2.3,V
+X1741,door,Third-class aft bath · starboard,Access trial · lateral opening and hinge side inferred,0.7,D058 D212,1,D,210.45,2.3,V

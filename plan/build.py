@@ -1420,9 +1420,16 @@ trace363.register(byid,spaces,links,add)
 import chart364, chart365
 chart364.register(byid,spaces,links,add)
 chart365.register(byid,spaces,links,add)
-import chart367, chart368, chart369, chart370, chart374, chart372
-for study in (chart367,chart368,chart369,chart370,chart374,chart372):
+import chart367, chart368, chart369, chart370, chart374, chart372, chart378
+for study in (chart367,chart368,chart369,chart370,chart374,chart372,chart378):
     study.register(byid,spaces,links,add)
+# Study 377. The ends of the No. 2 casing split each room in the atlas.
+# The saloon door pairs are at X352 and X355, between these open crossings.
+for n,station,space in [(815,65.15,'D015'),(816,65.15,'D015'),(817,80.15,'D021'),(818,80.15,'D021')]:
+    crossing=links[n-1]
+    assert crossing['id']=='X'+str(n) and crossing['kind']=='door' and space in crossing['spaces']
+    assert crossing['points']==[['D',station,-5 if n%2 else 5]]
+    crossing.update(kind='open edge',grade='Study 377 · open room division at casing end · comparative plan')
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

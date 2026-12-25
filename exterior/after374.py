@@ -12,6 +12,7 @@ def cells():
 def install(q,nav,box,batches,deck):
     from fittings import Parts
     from berths59 import stack,wash
+    import baths378
     from third104 import edge,hardware
     from peak370 import entrance
     z=q.levels['V']
@@ -39,14 +40,16 @@ def install(q,nav,box,batches,deck):
         # Across ship. Face the open side towards the cabin entrance.
         t=M-d*.41
         bed=part('Berth',3.08,t,1.95,.64,(d,0))
-        stack(bed,lambda u,v:deck(k*3.08+u*d,t-v*d,'V')-bed.origin.z,k*d)
+        stack(bed,lambda u,v:deck(k*3.08+u*d,t-v*d,'V')-bed.origin.z,k*d,baths378.web)
         edge(batches,bed.origin,(d,0),'BerthEdge374')
         basin=part('BasinMirror',4.25,s+d*.54,.48,.65,(0,-k))
         wash(basin)
         hardware(basin,.11)
+        baths378.waste(basin)
         # Start opposite the hand basin and approach from an existing route.
         key='PAIR374'+('P' if k<0 else 'S')+('F' if d>0 else 'A')
         nav['starts374'].append([key,name,k*2.93,s+d*.54,k*pi/2,-.34])
         outside=211.75 if d>0 else 216.43
         nav['routes374'].append([[k*u,v,'V'] for u,v in [
             (1.41,outside),(X,outside),(X,s+d*.54),(3.42,s+d*.54)]])
+    baths378.install(q,nav,box,batches,deck)

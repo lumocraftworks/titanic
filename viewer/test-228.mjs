@@ -4,12 +4,14 @@ import {chromium} from 'playwright'
 
 const args=process.argv.slice(2)
 const url=new URL(args.find(a=>!a.startsWith('--'))||'http://127.0.0.1:4176/')
-url.searchParams.set('start','GRANDE')
+const aft=args.includes('--aft'),compact=args.includes('--compact')
+const level=aft?'l':'E'
+url.searchParams.set('start',aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
  for(const speed of args.includes('--quick')?[6]:[6,1]){
-   const page=await browser.newPage({viewport:{width:640,height:400},permissions:['clipboard-read','clipboard-write']})
+   const page=await browser.newPage({viewport:compact?{width:390,height:760}:{width:900,height:600},hasTouch:compact,permissions:['clipboard-read','clipboard-write']})
    page.setDefaultTimeout(180000)
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
@@ -31,7 +33,7 @@ try{
      const frames=[]
      function sample(){
        const s=JSON.parse(el.dataset.stream)
-       frames.push({station:s.point.station,level:s.point.level,ready:s.ready,
+       frames.push({bays:s.required.filter(n=>n.includes('-fit-')),station:s.point.station,level:s.point.level,ready:s.ready,
          blocked:!document.getElementById('notice').hidden,missing:s.missing,
          uncovered:s.required.filter(n=>!s.loaded.includes(n)),pending:s.pending.length,
          geometries:s.geometryCount,textures:s.textureCount,lost:s.contextLost,wait:s.waitMs})
@@ -42,13 +44,15 @@ try{
    })
    // GRANDE looks starboard. Strafe along Scotland Road through the
    // bridge/amidships boundary at 65 m, then return in the opposite direction.
-   for(const [key,end] of [['d',68],['a',61]]){
+   // The F Deck aisle traverses three furniture boundaries in both directions.
+   const route=aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   for(const [key,end] of route){
      await page.keyboard.down(key)
      try{
        await page.waitForFunction(([sign,s])=>{
          const frame=document.getElementById('stats').walkFrames.at(-1)
          return frame.ready&&sign*(frame.station-s)>=0
-       },[key==='d'?1:-1,end])
+       },[['w','d'].includes(key)?1:-1,end])
      }finally{await page.keyboard.up(key)}
    }
    await page.waitForFunction(()=>{
@@ -63,10 +67,16 @@ try{
      peakPending:peak('pending'),longestWaitMs:peak('wait'),processedBytes:state.processedBytes,
      totalWaitMs:state.totalWaitMs,evictions:state.unloaded,failures:state.failures}))
    for(const f of frames){
-     assert(!f.lost&&f.level==='E'&&f.pending<=2,JSON.stringify(f))
+     assert(!f.lost&&f.level===level&&f.pending<=2,JSON.stringify(f))
      assert.deepEqual(f.missing,f.uncovered)
      assert.equal(f.ready,!f.blocked)
      if(f.ready)assert.equal(f.uncovered.length,0)
+   }
+   if(aft){
+     const groups=new Set(frames.flatMap(f=>f.bays))
+     assert(groups.size>=3&&frames.every(f=>f.bays.length>0&&f.bays.length<15),[...groups])
+     assert(new Set(frames.map(f=>f.bays.join())).size>=2)
+     console.log('F Deck bay transitions',compact?'compact':'desktop',groups.size)
    }
    assert(peak('geometries')>0&&peak('textures')>0)
    assert.deepEqual(errors,[])
@@ -76,7 +86,7 @@ try{
    await page.click('#copyStream')
    await page.getByText('Report copied',{exact:true}).waitFor()
    const report=JSON.parse(await page.evaluate(()=>navigator.clipboard.readText()))
-   assert(report.build&&report.streaming.loaded.includes('shell')&&report.streaming.point.level==='E')
+   assert(report.build&&report.streaming.loaded.includes('shell')&&report.streaming.point.level===level)
    assert.equal(report.streaming.speed,speed)
    await page.close()
  }

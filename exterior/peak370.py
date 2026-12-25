@@ -17,6 +17,7 @@ def install(q,nav,box,batches,deck):
     from fittings import Parts
     from third104 import edge,hardware
     from berths59 import stack,wash
+    import baths378
     from support349 import END
     z=q.levels['V']
     H=q.levels['C']-z-.11
@@ -66,24 +67,25 @@ def install(q,nav,box,batches,deck):
             s=218.205
             dy=k*sign
             t=part('Berth',u,s,.64,1.95,(0,dy))
-            stack(t,lambda a,b:floor(k*u+b*dy,s+a*dy)-t.origin.z,dy)
+            stack(t,lambda a,b:floor(k*u+b*dy,s+a*dy)-t.origin.z,dy,baths378.web)
             edge(batches,t.origin,(0,dy),'BerthEdge374')
         basin=part('BasinMirror',2.26,219.85,.65,.48,(1,0))
         wash(basin)
         hardware(basin,.11)
+        baths378.waste(basin)
         for a,b,r in [(FRONT,STEP,SIDE),(STEP,REAR,TAIL)]:
             nav['rooms370'].append([name,a,b,*edges(CORE,r)])
         nav['starts370'].append(['PEAK370'+('P' if k<0 else 'S'),name,x,217.92,pi,-.32])
         nav['routes370'].append([[k*u,s,'V'] for u,s in [(1.10,215.2),(1.10,215.52),(1.41,215.52),(1.41,216.43),(DOOR,216.43),(DOOR,217.92),(DOOR,219.08)]])
 
-def entrance(batches,nav,k,name,origin,study,turn):
+def entrance(batches,nav,k,name,origin,study,turn,axis=None):
     from fittings import Parts
     from doors29 import record,leaves
-    leaf=Parts(batches,'TandemLeaf331','stern',origin,(k,0))
+    leaf=Parts(batches,'TandemLeaf331','stern',origin,axis or (k,0))
     record(leaf,W,2.025,name,'public')
     leaves[-1].update(study=study,level='V',turn=turn)
     nav['leaves'].append(leaves[-1])
-    frame=Parts(batches,'PeakFrame370','stern',origin,(k,0))
+    frame=Parts(batches,'PeakFrame370','stern',origin,axis or (k,0))
     leaf.box('deck',0,0,.024,W,.042,2.001,True)
     for j in [-1,1]:
         frame.box('chalk',j*.375,0,0,.042,.116,2.04,True)

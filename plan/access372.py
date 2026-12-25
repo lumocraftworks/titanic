@@ -87,10 +87,10 @@ rect(x(end),y(-3.3),x(start)-x(end),330,'#e6efef')
 rect(x(aft),y(l),x(fore)-x(aft),50*(r-l),'#b1ded6')
 for off,station_m in aux["sets"]:
     a,b=x(station_m),y(off)
-    rect(a-25,b-58.5,50,117,teal)
+    rect(a-58.5,b-25,117,50,teal)
     for u,bore in zip((.18,.75),aux['bores']):
-        svg.append(f'<circle cx="{a}" cy="{b+u*50}" r="{(bore/2+.069)*50}" fill="#edf3ee" stroke="{ink}"/>')
-    rect(a-24,b-50,48,27,'#40636a')
+        svg.append(f'<circle cx="{a-u*50}" cy="{b}" r="{(bore/2+.069)*50}" fill="#edf3ee" stroke="{ink}"/>')
+    rect(a+24,b-24,27,48,'#40636a')
 line(x(fore),y(-3.1),x(fore),y(-.5),ink,5)
 line(x(fore),y(.5),x(fore),y(3.1),ink,5)
 line(x(end),y(-3.3),x(end),y(3.3),ink,5)

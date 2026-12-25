@@ -277,14 +277,17 @@ export function progress(rows,atlas,csv,add){
    const aft365=/^D(09[5-8]|18[1-9]|19[0-6])$/.test(id)
    const fore367=/^D(19[789]|200)$/.test(id)
    const inner368=/^D20[1-4]$/.test(id)
+   const bath378=['D211','D212'].includes(id)
    const pair374=['D207','D208','D209','D210'].includes(id)
    const stern370=['D205','D206'].includes(id)
-   const peak370=pair374||stern370||id==='D059'
+   const peak370=bath378||pair374||stern370||id==='D059'
    const hatch370=['D093','D094','D054','D086'].includes(id)
    const bank=cabins364||aft365||fore367||inner368
    if(id==='D183')components.push('S371 · two port stacks, four places · comparative mark')
    if(bank)components.push('S373 · Olympic washstand fittings and door plates · layout estimated')
    if(id==='D037')components.push('S372 · two steam emergency sets · placement inferred')
+   if(bath378)components.push('S378 · bath labels on comparative D sheet · lateral door and tub location inferred')
+   if(['D188','D196'].includes(id))components.push('S376 · entrance offset corrected · four-berth alternative unconfirmed')
    if(pair374)components.push('S374 · transverse iron berths and tank washstand · port occupancy comparative')
    if(stern370)components.push('S370 · opposed iron berths and tank washstand · occupancy uncertain')
    if(id==='D104')components.push('S369 · separate room with working doorway · use unknown')
@@ -432,6 +435,9 @@ export function progress(rows,atlas,csv,add){
    if(id==='D183')studies.push('S371')
    if(bank)studies.push('S373')
    if(id==='D059')studies.push('S372')
+   if(['D037','D059'].includes(id))studies.push('S377')
+   if(['D188','D196'].includes(id))studies.push('S376')
+   if(bath378)studies.push('S378')
    if(bank)flags.push('Study labels only · door swing and fittings inferred')
    if(id==='D164')flags.push('Port recess · use unknown')
    if(bank361)studies.push('S361')
@@ -490,7 +496,7 @@ export function progress(rows,atlas,csv,add){
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
    const next=id==='D059'?'Seek a section through the centre enclosure before adding any D stop to the C–E ladder':
-     pair374?'Check starboard numerals and the transverse berth fit':stern370?'Verify stern breadth, berth count and the two doorway offsets':
+     bath378?'Verify bath threshold and service connections':pair374?'Check starboard numerals and the transverse berth fit':stern370?'Verify stern breadth, berth count and the two doorway offsets':
      id==='D104'?'Identify the compartment forward of D-43 before fitting furniture':
      hatch370?'Check coaming and deck opening against a yard section':bank?'Check room assignments, berth count, basin positions and swings against Titanic yard details':
      core363?(id==='D011'?'Trace service access to the trunks':id==='D164'?'Identify the use of the port recess':'Confirm doors, swing and fixtures against a sanitary plan'):shelter362?'Check the two aft light assignments and partition station, guard profiles and branch wiring':cabin357?'Check hinge hand, mirror profiles and pillow ends against yard details':bank353?'Fit the printed entrances and verify each clear width and hinge':

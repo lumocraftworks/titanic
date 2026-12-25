@@ -22,7 +22,9 @@ def doors():
             for code,x in [('A',5.55),('B',7.75),('C',10.00)]:
                 yield title(k,row+code),k,k*x,station,face,k
         yield title(k,'M'),k,k*4.25,MID,'alley',1
-        for code,x in [('3D',5.55),('3E',7.51),('3F',9.55)]:
+        # Study 376. The printed swings lie nearer the next partition.
+        # Preserve the handle sweep at the head of the inner stack.
+        for code,x in [('3D',5.55),('3E',7.51),('3F',9.37)]:
             yield title(k,code),k,k*x,c.b-.05,'fore',k
 
 # Each B room continues in a short return behind the end wall of C.

@@ -13,10 +13,15 @@ class Parts:
         key=(self.section if near else 'shell',m,self.name)
         v,f=self.batches.setdefault(key,([],[]))
         base=len(v)
+        first_face=len(f)
         for x,y,z in points:
             a,b,c=self.origin+self.axis*x+self.left*y+V((0,0,z))
             v.append((a,-b,c))
         f.extend(tuple(base+i for i in poly) for poly in faces)
+        if near and self.section=='after':
+            from stream375 import families,remember
+            if self.name in families:
+                remember(key,self.origin,v,f,base,first_face)
     def sweep(self,m,rows,near=False):
         n=len(rows[0])
         faces=[tuple(reversed(range(n)))]

@@ -1074,7 +1074,7 @@ D184,D,Second-class cabin · port 3A,sampled,j,-5.55,195.33
 D185,D,Second-class cabin · port 3B,sampled,j,-7.75,195.356
 D186,D,Second-class cabin · port 3C,sampled,j,-10,195.356
 D187,D,Second-class bath · port 3E,sampled,j,-7.51,196.67
-D188,D,Second-class cabin · port 3F,sampled,j,-9.55,196.67
+D188,D,Second-class cabin · port 3F,sampled,j,-9.37,196.644
 D189,D,Second-class cabin · starboard 2A,sampled,j,5.55,188.72
 D190,D,Second-class cabin · starboard 2B,sampled,j,7.75,188.694
 D191,D,Second-class cabin · starboard 2C,sampled,j,10,188.694
@@ -1082,7 +1082,7 @@ D192,D,Second-class cabin · starboard 3A,sampled,j,5.55,195.33
 D193,D,Second-class cabin · starboard 3B,sampled,j,7.75,195.356
 D194,D,Second-class cabin · starboard 3C,sampled,j,10,195.356
 D195,D,Second-class bath · starboard 3E,sampled,j,7.51,196.67
-D196,D,Second-class cabin · starboard 3F,sampled,j,9.55,196.67
+D196,D,Second-class cabin · starboard 3F,sampled,j,9.37,196.644
 D197,D,Second-class cabin · port 1A,sampled,j,-8.3,179.193
 D198,D,Second-class cabin · port 1B,sampled,j,-10.43,179.157
 D199,D,Second-class cabin · starboard 1A,sampled,j,8.3,179.193
@@ -1097,3 +1097,5 @@ D207,D,Third-class inner pair · port forward,sampled,V,-2.48,212.289
 D208,D,Third-class inner pair · port aft,sampled,V,-2.48,215.581
 D209,D,Third-class inner pair · starboard forward,sampled,V,2.48,212.289
 D210,D,Third-class inner pair · starboard aft,sampled,V,2.48,215.581
+D211,D,Third-class aft bath · port,sampled,V,-2.121,210.45
+D212,D,Third-class aft bath · starboard,sampled,V,2.121,210.45

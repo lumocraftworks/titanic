@@ -30,6 +30,9 @@ export function evidence(place,d){
  }else if(title==='D Deck · Starboard recess · use unknown'){
    add('Use','The plan shows an opening just forward of D-43. The space has no clear label. Its use is unknown.',sheetD)
    add('Layout','The comparison supports a separate compartment. Door width, trim and hinge side are estimates.',plans('D'))
+ }else if(title.startsWith('D Deck · Third-class aft bath')){
+   add('Use','The comparison drawing labels two baths behind the stair hall.',plans('D'))
+   add('Layout','The side entrance, bath position, plumbing and fittings are estimated. The inquiry places the main third-class lavatories aft.',inquiry)
  }else if(title.startsWith('D Deck · Third-class inner pair')){
    add('Use','Third-class accommodation aft is documented. These are local labels.',inquiry)
    add('Layout','The D comparison sheet shows two places in each port cell. The mirrored count, door offsets and bunk positions are estimates.',plans('D'))
@@ -53,6 +56,8 @@ export function evidence(place,d){
    }else{
      if(title.includes(' inner '))add('Fit','The drawing suggests four places on the port side and two on starboard. The crossing is centred between the existing hatch faces. The narrow middle strips are unresolved.',plans('D'))
      else if(/ 1[AB]$/.test(title))add('Fit','Two compartments on each side fit around No. 4. Port berth marks guide the starboard fit. The cabin numbers and relation to D-56 are unknown.',plans('D'))
+     else if(title.endsWith(' 3F'))add('Layout','The plan suggests an entrance closer to the bath partition. The fitted swing clears the inner berth frame. Two places are shown here. A second pair fits in a trial, but the capacity mark is unclear.',plans('D'))
+     else if(title.endsWith('starboard 2C'))add('Layout','The port room carries a four. This side has no legible number. The second pair remains a study option.',plans('D'))
      else add('Layout',title.endsWith('port 2C')?'The port drawing marks four places. Two pairs fit, with the porthole clear. The starboard numeral remains uncertain.':
        'Partitions and berth counts follow a reading of the comparative plan. Starboard markings are less clear. The porthole assignments are fitted.',plans('D'))
      add('Furniture','Olympic E-89 guides the stacked bunks and washstand. Their placement here is estimated.',['Royal Museums Greenwich · Olympic E-89','https://www.rmg.co.uk/collections/objects/rmgc-object-20503'])
@@ -166,6 +171,8 @@ export function evidence(place,d){
    add('Door',d.label+' · '+where)
    if(d.study===363||d.study===369){
      add('Opening','The passenger sheet shows the passage openings. The fitted leaves, width, hinge side and handles are estimates.',sheetD)
+   }else if(d.study===378){
+     add('Opening','A lateral opening from the sanitary passage is inferred. The threshold and hinge hand are fitted.',plans('D'))
    }else if([364,365,367,368,370,374].includes(d.study)){
      add('Opening','The approach follows the comparative D plan. The exact centre, 0.70 m width, swing and hardware are fitted.',plans('D'))
    }else if(d.study===331||d.study===360||d.study===361){

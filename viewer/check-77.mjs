@@ -17,7 +17,12 @@ function geometry(dir,name){
 }
 for(const [region,parts] of Object.entries(decks)){
  const partition=Object.keys(parts).flatMap(n=>geometry(current,n))
- assert.deepEqual(partition.sort(),geometry(current,region).sort(),region)
+ // Fit packs split one mesh across several files. Check every triangle
+ // separately in study 375 and retain the original whole-object test here.
+ const split=new Set(Object.keys(parts).filter(n=>n.includes('-fit-')).flatMap(n=>geometry(current,n)).map(v=>JSON.parse(v)[0]))
+ const whole=v=>!split.has(JSON.parse(v)[0])
+ assert.deepEqual(partition.filter(whole).sort(),geometry(current,region).filter(whole).sort(),region)
+ if(split.size)await import('./check-375.mjs')
  for(const [file,[low,high]] of Object.entries(parts)){
    for(const h of [low,high])assert(deckPieces(decks,region,h).includes(file),file)
  }

@@ -1,5 +1,7 @@
 # D Deck second-class cabins and the berth discrepancy
 
+[Study 376](sprint376.md) revises the 3F door axes and tests an alternative four-place fit. The sweep figures below describe the earlier 9.55 m axes.
+
 Visit [port 2C](https://rmstitanic.app/explore/?start=P2C365) and turn outboard. There are now two stacked pairs. Compare the single pair in [starboard 2C](https://rmstitanic.app/explore/?start=S2C365). The port cell carries a **4** on the [comparative D plan](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf). Its counterpart has no legible capacity. The [collection notes](https://titanicverein.ch/titanic/bauplane-olympic-titanic/) caution that these early drawings can predate changes. The labels on this sheet are study codes. Historical cabin numbers remain uncertain.
 
 ![Berth counts and their basis in the 38 rooms and four bath candidates](plan-371.svg)

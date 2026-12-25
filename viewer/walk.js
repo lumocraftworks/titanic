@@ -612,9 +612,10 @@ for(const [code,label,x,s,yaw] of [...nav.starts364,...nav.starts365,...nav.star
  const hand=Math.sign(x)
  const inner=code.endsWith('368')
  // In port 2C the second tier now lies between the aisle and the side light.
- const facing=code==='P2C365'?Math.PI-.075:inner?yaw-.82*Math.cos(yaw):outboard?hand*(Math.PI/2+(Math.cos(yaw)>0?-.12:.12)):
+ const entrance=code==='P3F365'||code==='S3F365'
+ const facing=entrance?-hand*.12:code==='P2C365'?Math.PI-.075:inner?yaw-.82*Math.cos(yaw):outboard?hand*(Math.PI/2+(Math.cos(yaw)>0?-.12:.12)):
    bath?-hand*2.18:yaw
- const pitch=code==='P2C365'?-.39:/^SC367[PS]2$/.test(code)?-.09:bath?-.73:outboard?-.19:-.4
+ const pitch=entrance?-.43:code==='P2C365'?-.39:/^SC367[PS]2$/.test(code)?-.09:bath?-.73:outboard?-.19:-.4
  views.push(['D Deck · '+label,x,-s,facing,pitch,'j'])
  shortcuts.push(code)
 }
@@ -623,7 +624,7 @@ views.push(['D Deck · Port bath passage',-3.74,-46.24,-1.41,-.28,'d'],
            ['D Deck · No. 2 hatch and framing',-4.55,-.38,2.68,-.06,'U'],
            ['D Deck · Third-class ladder guards',8.5,-9.45,-2.5,-.29,'U'])
 shortcuts.push('DBATH363','LADIES363','HATCH366','RAILS366')
-for(const [code,label,x,s,yaw,pitch] of [...nav.starts369,...nav.starts370,...nav.starts374]){
+for(const [code,label,x,s,yaw,pitch] of [...nav.starts369,...nav.starts370,...nav.starts374,...nav.starts378]){
  views.push(['D Deck · '+label,x,-s,yaw,pitch??-.18,code==='RETURN369'?'d':'V'])
  shortcuts.push(code)
 }
@@ -979,6 +980,10 @@ export function zone(x,y,level='W'){
  if(((-y>48&&-y<({T:65.8,A:65.8,B:59.75,C:65.8,d:65.15,e:62.8})[level]&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
    return (s<q.publicA.forward[0]?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
+ if(level==='V'&&s>=209.32&&s<211.41){
+   const bath=nav.rooms378.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(bath)return 'D Deck · '+bath[0]
+ }
  if(level==='V'&&s>=212.10){
    const room=(s>=217?nav.rooms370:nav.rooms374).find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'D Deck · '+room[0]
@@ -1582,6 +1587,7 @@ export function guidance(pos){
  if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
  if(pos.level==='V'&&s>=217)return 'Forward through the door · turn inboard beside the ladder casing and continue to the after stair'
  if(pos.level==='V'&&s>212.1)return 'Return forward beside the centre enclosure · the peak ladder is separate'
+ if(pos.level==='V'&&s>209.32&&s<211.40&&a<2.3)return 'Outboard to the sanitary passage · forward via the side return to the stairs'
  if(pos.level==='V'&&s>209.32)return 'Cross behind the baths near the centre · outboard and forward to the stair doors'
  if(pos.level==='V'&&a>4.40)return 'Inboard door to the stair landing · aft to the sanitary passage'
  if(pos.level==='V')return 'Side doors aft lead to the sanitary passage · stairs forward down to E, aft up to C'

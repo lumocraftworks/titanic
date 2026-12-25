@@ -443,10 +443,6 @@ X809,Moving assembly,C,181.72,-7.25,After stair approach,C064 C062,model,1340,Pa
 X810,Moving assembly,C,181.72,7.25,After stair approach,C064 C063,model,1353,Panel55,X809,Matching families
 X811,Moving assembly,C,198.96,-3.54,Third-class after entrance,C070 C068,model,406,ThirdFront,X812,Matching families
 X812,Moving assembly,C,198.96,3.54,Third-class after entrance,C070 C068,model,407,ThirdFront,X811,Matching families
-X815,Estimated access reservation,D,65.15,-5.0,First-class reception room wing · port,D016 D015,inferred,,,X816,Check both openings
-X816,Estimated access reservation,D,65.15,5.0,First-class reception room wing · starboard,D017 D015,inferred,,,X815,Check both openings
-X817,Estimated access reservation,D,80.15,-5.0,First-class dining entrance · port,D019 D021,inferred,,,X818,Check both openings
-X818,Estimated access reservation,D,80.15,5.0,First-class dining entrance · starboard,D020 D021,inferred,,,X817,Check both openings
 X819,Moving assembly,D,152.72,8.16,Isolation ward,D080 D043,model · comparative service fit inferred,405,ServiceLeaf,,No reflected match
 X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D085 D201,Comparative D plate · cross passage entrance · axis and swing estimated,1517,TandemLeaf331,,No reflected match
 X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1518,TandemLeaf331,,No reflected match
@@ -944,7 +940,7 @@ X1715,Moving assembly,D,195.545,-5.55,Second-class cabin · port 3A,D091 D184,Co
 X1716,Moving assembly,D,195.545,-7.75,Second-class cabin · port 3B,D091 D185,Comparative D plate · working position and swing inferred,1497,TandemLeaf331,X1724,Matching families
 X1717,Moving assembly,D,195.545,-10.0,Second-class cabin · port 3C,D091 D186,Comparative D plate · working position and swing inferred,1498,TandemLeaf331,X1725,Matching families
 X1718,Moving assembly,D,196.455,-7.51,Second-class bath · port 3E,D091 D187,Comparative D plate · working position and swing inferred,1501,TandemLeaf331,X1726,Matching families
-X1719,Moving assembly,D,196.455,-9.55,Second-class cabin · port 3F,D091 D188,Comparative D plate · working position and swing inferred,1502,TandemLeaf331,X1727,Matching families
+X1719,Moving assembly,D,196.455,-9.37,Second-class cabin · port 3F,D091 D188,Comparative D plate · working position and swing inferred,1502,TandemLeaf331,X1727,Matching families
 X1720,Moving assembly,D,188.505,5.55,Second-class cabin · starboard 2A,D090 D189,Comparative D plate · working position and swing inferred,1503,TandemLeaf331,X1712,Matching families
 X1721,Moving assembly,D,188.505,7.75,Second-class cabin · starboard 2B,D090 D190,Comparative D plate · working position and swing inferred,1504,TandemLeaf331,X1713,Matching families
 X1722,Moving assembly,D,188.505,10.0,Second-class cabin · starboard 2C,D090 D191,Comparative D plate · working position and swing inferred,1505,TandemLeaf331,X1714,Matching families
@@ -952,7 +948,7 @@ X1723,Moving assembly,D,195.545,5.55,Second-class cabin · starboard 3A,D092 D19
 X1724,Moving assembly,D,195.545,7.75,Second-class cabin · starboard 3B,D092 D193,Comparative D plate · working position and swing inferred,1507,TandemLeaf331,X1716,Matching families
 X1725,Moving assembly,D,195.545,10.0,Second-class cabin · starboard 3C,D092 D194,Comparative D plate · working position and swing inferred,1508,TandemLeaf331,X1717,Matching families
 X1726,Moving assembly,D,196.455,7.51,Second-class bath · starboard 3E,D092 D195,Comparative D plate · working position and swing inferred,1511,TandemLeaf331,X1718,Matching families
-X1727,Moving assembly,D,196.455,9.55,Second-class cabin · starboard 3F,D092 D196,Comparative D plate · working position and swing inferred,1512,TandemLeaf331,X1719,Matching families
+X1727,Moving assembly,D,196.455,9.37,Second-class cabin · starboard 3F,D092 D196,Comparative D plate · working position and swing inferred,1512,TandemLeaf331,X1719,Matching families
 X1728,Moving assembly,D,179.345,-8.3,Second-class cabin · port 1A,D087 D197,Comparative D plate · branch-side axis and swing fitted,1513,TandemLeaf331,X1730,Matching families
 X1729,Moving assembly,D,179.345,-10.43,Second-class cabin · port 1B,D087 D198,Comparative D plate · branch-side axis and swing fitted,1514,TandemLeaf331,X1731,Matching families
 X1730,Moving assembly,D,179.345,8.3,Second-class cabin · starboard 1A,D088 D199,Comparative D plate · branch-side axis and swing fitted,1515,TandemLeaf331,X1728,Matching families
@@ -965,3 +961,5 @@ X1736,Moving assembly,D,212.1,-2.48,Third-class inner pair · port forward,D058 
 X1737,Moving assembly,D,215.75,-2.48,Third-class inner pair · port aft,D058 D208,D comparison · offset and hand fitted,1525,TandemLeaf331,X1739,Matching families
 X1738,Moving assembly,D,212.1,2.48,Third-class inner pair · starboard forward,D058 D209,D comparison · offset and hand fitted,1526,TandemLeaf331,X1736,Matching families
 X1739,Moving assembly,D,215.75,2.48,Third-class inner pair · starboard aft,D058 D210,D comparison · offset and hand fitted,1527,TandemLeaf331,X1737,Matching families
+X1740,Moving assembly,D,210.45,-2.3,Third-class aft bath · port,D058 D211,Access trial · lateral opening and hinge side inferred,1528,TandemLeaf331,X1741,Matching families
+X1741,Moving assembly,D,210.45,2.3,Third-class aft bath · starboard,D058 D212,Access trial · lateral opening and hinge side inferred,1529,TandemLeaf331,X1740,Matching families

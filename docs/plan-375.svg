@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670" role="img" aria-labelledby="title">
+<title id="title">Aft streaming peak and fitted furniture ranges</title>
+<rect width="1120" height="670" fill="#faf8f1"/>
+<g font-family="Arial,sans-serif" fill="#173c49" font-size="18">
+<text x="48" y="55" font-size="30" font-weight="bold">Aft streaming   /   Required geometry</text>
+<text x="1060" y="52" text-anchor="end">STUDY 375</text>
+<text x="48" y="92">Peak triangles across eye heights and stations. Excludes the hull shell, optional details and prefetched assets.</text>
+<text x="48" y="155">Previous</text>
+<text x="48" y="211">First split</text>
+<text x="48" y="267">Final split</text>
+<path d="M190 149h805.526 M190 205h624.843" stroke="#9baeb3" stroke-width="30"/>
+<path d="M190 261h589.683" stroke="#1b746d" stroke-width="30"/>
+<path d="M790 112v176" stroke="#b44b27" stroke-dasharray="4 4" stroke-width="2"/>
+<g text-anchor="end" font-weight="bold"><text x="1060" y="155">1,006,908</text><text x="1060" y="211">781,054</text><text x="1060" y="267">737,104</text></g>
+<text x="790" y="310" text-anchor="middle" fill="#a7401c">750,000 target</text>
+<path d="M48 335H1060" stroke="#9baeb3"/>
+<text x="48" y="386" font-size="23" font-weight="bold">Cabin fittings   /   Actual station ranges in metres</text>
+<text x="1060" y="385" text-anchor="end">BOW LEFT</text>
+<g stroke="#d4dddb"><path d="M190 410v171 M430 410v171 M670 410v171 M910 410v171 M1030 410v171"/></g>
+<text x="48" y="440">E Deck</text><text x="48" y="496">F Deck</text><text x="48" y="552">G Deck</text>
+<rect x="202.4" width="94.6" y="419" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="298.4" width="130.5" y="419" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="427.1" width="133.9" y="419" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="562.4" width="134.2" y="419" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="750.1" width="88.6" y="419" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="842.5" width="130.5" y="419" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="971.2" width="51.7" y="419" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="389.1" width="31.3" y="475" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="442.7" width="126.6" y="475" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="563.2" width="137.4" y="475" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="719.2" width="117.6" y="475" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="822.3" width="141.4" y="475" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="991.4" width="34.5" y="475" height="28" fill="#478a89" stroke="#faf8f1"/>
+<rect x="941.8" width="29.3" y="531" height="28" fill="#245966" stroke="#faf8f1"/>
+<rect x="991.1" width="43.0" y="531" height="28" fill="#478a89" stroke="#faf8f1"/>
+<text text-anchor="middle" x="190" y="603">128</text>
+<text text-anchor="middle" x="430" y="603">144</text>
+<text text-anchor="middle" x="670" y="603">160</text>
+<text text-anchor="middle" x="910" y="603">176</text>
+<text text-anchor="middle" x="1030" y="603">184</text>
+<text x="48" y="645">Each bar is one file. Whole fittings stay together at bay boundaries. Nearby files load ahead of travel.</text></g></svg>

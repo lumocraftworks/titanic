@@ -9,7 +9,7 @@ LENGTH=1.95
 DEPTH=.64
 OFFSET=.40
 
-def stack(t,floor,head):
+def stack(t,floor,head,base=None):
     # Fit the four feet to the local floor, keeping the frames square.
     for i in (-1,1):
         for j in (-1,1):
@@ -19,7 +19,8 @@ def stack(t,floor,head):
             t.rod('iron',(u,v,foot-.01),(u,v,foot+.024),.031,True)
             t.rod('iron',(u,v,1.77),(u,v,1.80),.026,True)
     for z in (.33,1.23):
-        t.box('iron',0,0,z,LENGTH,.605,.058,True)
+        if base:base(t,z)
+        else:t.box('iron',0,0,z,LENGTH,.605,.058,True)
         cushion(t,'chalk',0,0,z+.058,1.87,.574,.112)
         cushion(t,'chalk',head*.69,0,z+.17,.38,.47,.092)
         for i in (-1,1):

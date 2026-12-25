@@ -21291,7 +21291,9 @@
     "X1736",
     "X1737",
     "X1738",
-    "X1739"
+    "X1739",
+    "X1740",
+    "X1741"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -64520,6 +64522,78 @@
     "X1739"
    ],
    "grade": "Comparative D plate · two berths, mirror fit provisional"
+  },
+  {
+   "id": "D211",
+   "deck": "D",
+   "name": "Third-class aft bath · port",
+   "kind": "S",
+   "box": [
+    209.32,
+    211.4,
+    -2.3,
+    -0.5
+   ],
+   "strip": [
+    [
+     209.32,
+     -2.3,
+     -0.5,
+     -6.765
+    ],
+    [
+     210.36,
+     -2.3,
+     -0.5,
+     -6.7475
+    ],
+    [
+     211.4,
+     -2.3,
+     -0.5,
+     -6.73
+    ]
+   ],
+   "access": [
+    "X1740"
+   ],
+   "grade": "D comparison · BATH label · fitted tub and side entrance inferred"
+  },
+  {
+   "id": "D212",
+   "deck": "D",
+   "name": "Third-class aft bath · starboard",
+   "kind": "S",
+   "box": [
+    209.32,
+    211.4,
+    0.5,
+    2.3
+   ],
+   "strip": [
+    [
+     209.32,
+     0.5,
+     2.3,
+     -6.765
+    ],
+    [
+     210.36,
+     0.5,
+     2.3,
+     -6.7475
+    ],
+    [
+     211.4,
+     0.5,
+     2.3,
+     -6.73
+    ]
+   ],
+   "access": [
+    "X1741"
+   ],
+   "grade": "D comparison · BATH label · fitted tub and side entrance inferred"
   }
  ],
  "links": [
@@ -81266,7 +81340,7 @@
   },
   {
    "id": "X815",
-   "kind": "door",
+   "kind": "open edge",
    "name": "First-class reception room wing · port",
    "points": [
     [
@@ -81275,7 +81349,7 @@
      -5.0
     ]
    ],
-   "grade": "inferred",
+   "grade": "Study 377 · open room division at casing end · comparative plan",
    "width": null,
    "spaces": [
     "D016",
@@ -81285,7 +81359,7 @@
   },
   {
    "id": "X816",
-   "kind": "door",
+   "kind": "open edge",
    "name": "First-class reception room wing · starboard",
    "points": [
     [
@@ -81294,7 +81368,7 @@
      5.0
     ]
    ],
-   "grade": "inferred",
+   "grade": "Study 377 · open room division at casing end · comparative plan",
    "width": null,
    "spaces": [
     "D017",
@@ -81304,7 +81378,7 @@
   },
   {
    "id": "X817",
-   "kind": "door",
+   "kind": "open edge",
    "name": "First-class dining entrance · port",
    "points": [
     [
@@ -81313,7 +81387,7 @@
      -5.0
     ]
    ],
-   "grade": "inferred",
+   "grade": "Study 377 · open room division at casing end · comparative plan",
    "width": null,
    "spaces": [
     "D019",
@@ -81323,7 +81397,7 @@
   },
   {
    "id": "X818",
-   "kind": "door",
+   "kind": "open edge",
    "name": "First-class dining entrance · starboard",
    "points": [
     [
@@ -81332,7 +81406,7 @@
      5.0
     ]
    ],
-   "grade": "inferred",
+   "grade": "Study 377 · open room division at casing end · comparative plan",
    "width": null,
    "spaces": [
     "D020",
@@ -98470,7 +98544,7 @@
     [
      "D",
      196.455,
-     -9.55,
+     -9.37,
      "j"
     ]
    ],
@@ -98630,7 +98704,7 @@
     [
      "D",
      196.455,
-     9.55,
+     9.37,
      "j"
     ]
    ],
@@ -98878,6 +98952,46 @@
    "face": "f",
    "width": 0.7,
    "grade": "D comparison · offset and hand fitted"
+  },
+  {
+   "id": "X1740",
+   "kind": "door",
+   "name": "Third-class aft bath · port",
+   "spaces": [
+    "D058",
+    "D211"
+   ],
+   "points": [
+    [
+     "D",
+     210.45,
+     -2.3,
+     "V"
+    ]
+   ],
+   "face": "p",
+   "width": 0.7,
+   "grade": "Access trial · lateral opening and hinge side inferred"
+  },
+  {
+   "id": "X1741",
+   "kind": "door",
+   "name": "Third-class aft bath · starboard",
+   "spaces": [
+    "D058",
+    "D212"
+   ],
+   "points": [
+    [
+     "D",
+     210.45,
+     2.3,
+     "V"
+    ]
+   ],
+   "face": "s",
+   "width": 0.7,
+   "grade": "Access trial · lateral opening and hinge side inferred"
   }
  ]
 }

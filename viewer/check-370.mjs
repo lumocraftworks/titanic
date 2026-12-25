@@ -109,12 +109,13 @@ console.log(cabins,'candidate cabins with',places,'modeled places. No D ladder s
 // A nearby sample alone cannot tell an open crossing from a fitted door.
 const assemblies=new Set((await import('node:fs')).readFileSync('docs/spaces/doors32.csv','utf8').match(/\bX\d+(?=,)/g))
 const gateMarks=atlas.links.filter(o=>o.kind==='door'&&o.points.some(([k])=>k==='D'))
-const inferred=gateMarks.filter(o=>!assemblies.has(o.id))
-assert.deepEqual(inferred.map(o=>o.id),['X815','X816','X817','X818'])
+assert.deepEqual(gateMarks.filter(o=>!assemblies.has(o.id)),[])
+const inferred=['X815','X816','X817','X818'].map(link)
 for(const o of inferred){
  const [,s,x]=o.points[0]
  const z=floor(x,-s,'d')
- assert.equal(o.grade,'inferred')
+ assert.equal(o.kind,'open edge')
+ assert(!assemblies.has(o.id))
  for(const offset of [-.4,0,.4])assert(clear(x,-s+offset,'d'))
  for(const h of [.18,1.15,1.65,1.94]){
    const p=t=>new Vector3(x,z+h,t)

@@ -315,7 +315,7 @@ D054,D,No. 5 hatch trunk,Cargo opening projected from C · adjacent enclosed str
 D055,D,Third-class after cabins · port,estimate,10.36,9.6,X1064,,,X1668,unreviewed,S18,,,,individual boundaries and access,,
 D056,D,Third-class after cabins · starboard,estimate,10.36,9.6,X1065,,,X1669,unreviewed,S18,,,,individual boundaries and access,,
 D057,D,Third-class after stair hall,plan envelope,8.08,8.8,X005 X006 X007 X008 X020 X021 X022 X023 X1064 X1065 X1250 X1251 X1252 X1253,,,X1235,third-class after landing,D plate S35,,,,"room functions, fittings and door swings unconfirmed",2026-12-15,
-D058,D,Third-class after lavatories,estimate,7.68,28,,,,X1066 X1235 X1668 X1669 X1734 X1735 X1736 X1737 X1738 X1739,unreviewed,S18,,,,individual boundaries and access,,
+D058,D,Third-class after lavatories,estimate,7.68,28,,,,X1066 X1235 X1668 X1669 X1734 X1735 X1736 X1737 X1738 X1739 X1740 X1741,unreviewed,S18,,,,individual boundaries and access,,
 D059,D,Stern centre enclosure · use unknown,D plate · C–E ladder passes through · D landing unconfirmed,3.98,2.16,,,,X202 X203 X1066,unreviewed,S18,,,,individual boundaries and access,,
 D060,D,Second-class pantry,estimate,4.6,8.76,X389 X397,,,,unreviewed,S18,,,,individual boundaries and access,,
 D061,D,First-class dining saloon aft · port,plan envelope,8.686,10.95,X387 X909,,,,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
@@ -1097,3 +1097,5 @@ D207,D,Third-class inner pair · port forward,"Comparative D plate · two berths
 D208,D,Third-class inner pair · port aft,"Comparative D plate · two berths, mirror fit provisional",1.825,2.62,,,,X1737,unreviewed,S18,,,,individual boundaries and access,,
 D209,D,Third-class inner pair · starboard forward,"Comparative D plate · two berths, mirror fit provisional",1.825,2.62,,,,X1738,unreviewed,S18,,,,individual boundaries and access,,
 D210,D,Third-class inner pair · starboard aft,"Comparative D plate · two berths, mirror fit provisional",1.825,2.62,,,,X1739,unreviewed,S18,,,,individual boundaries and access,,
+D211,D,Third-class aft bath · port,D comparison · BATH label · fitted tub and side entrance inferred,2.08,1.8,,,,X1740,unreviewed,S18,,,,individual boundaries and access,,
+D212,D,Third-class aft bath · starboard,D comparison · BATH label · fitted tub and side entrance inferred,2.08,1.8,,,,X1741,unreviewed,S18,,,,individual boundaries and access,,

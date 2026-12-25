@@ -315,7 +315,7 @@ D054,D,No. 5 hatch trunk,V,187.15,190.9476,-2.9,2.9,-5.9436,Cargo opening projec
 D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X1064 X1668
 D056,D,Third-class after cabins · starboard,C,198.96,209.32,4.4,14,-5.9436,estimate,X1065 X1669
 D057,D,Third-class after stair hall,R,201.24,209.32,-4.4,4.4,-5.9436,plan envelope,X005 X006 X007 X008 X020 X021 X022 X023 X1064 X1065 X1235 X1250 X1251 X1252 X1253
-D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X1066 X1235 X1668 X1669 X1734 X1735 X1736 X1737 X1738 X1739
+D058,D,Third-class after lavatories,S,209.32,217,-14,14,-5.9436,estimate,X1066 X1235 X1668 X1669 X1734 X1735 X1736 X1737 X1738 X1739 X1740 X1741
 D059,D,Stern centre enclosure · use unknown,S,216.02,220.0,-1.08,1.08,-5.9436,D plate · C–E ladder passes through · D landing unconfirmed,X202 X203 X1066
 D060,D,Second-class pantry,S,147,151.6,-4.88,3.88,-5.9436,estimate,X389 X397
 D061,D,First-class dining saloon aft · port,P,98.75,107.436,-14,-3.05,-5.9436,plan envelope,X387 X909
@@ -1097,3 +1097,5 @@ D207,D,Third-class inner pair · port forward,C,212.1,213.925,-4.4,-1.78,-5.9436
 D208,D,Third-class inner pair · port aft,C,213.925,215.75,-4.4,-1.78,-5.9436,"Comparative D plate · two berths, mirror fit provisional",X1737
 D209,D,Third-class inner pair · starboard forward,C,212.1,213.925,1.78,4.4,-5.9436,"Comparative D plate · two berths, mirror fit provisional",X1738
 D210,D,Third-class inner pair · starboard aft,C,213.925,215.75,1.78,4.4,-5.9436,"Comparative D plate · two berths, mirror fit provisional",X1739
+D211,D,Third-class aft bath · port,S,209.32,211.4,-2.3,-0.5,-5.9436,D comparison · BATH label · fitted tub and side entrance inferred,X1740
+D212,D,Third-class aft bath · starboard,S,209.32,211.4,0.5,2.3,-5.9436,D comparison · BATH label · fitted tub and side entrance inferred,X1741

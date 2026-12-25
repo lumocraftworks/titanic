@@ -47,14 +47,14 @@ def install(q,nav,box,batches,deck):
         end(START,w,OUT)
         side(OUT,START,CORNER)
         end(CORNER,w,OUT)
-        # Keep the unconfirmed bath doors and adjoining cabins reserved.
+        # Preserve the side approach to the baths and inner cabin crossings.
         area(a,212.10,*span(2.30,w))
         area(211.40,212.10,*span(0,2.30))
         area(212.10,END,*span(.66,1.78))
         area(212.10,212.62,*span(0,.66))
         side(.50,a,211.40)
         side(.66,212.62,END)
-        side(2.30,a,211.40)
+        # baths378 supplies the outboard wall and the side entrance.
         end(211.40,.50,2.30)
         side(w,CORNER,END)
         # after374 supplies the two end walls and the inner cabin division.

@@ -1499,7 +1499,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1499,TandemLeaf331,Second-class cabin · port M,-4.250,191.980,-7.031,X1605,D049 D095,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1500,TandemLeaf331,Second-class bath · port 3D,-5.550,196.455,-6.981,X1607,D091 D097,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1501,TandemLeaf331,Second-class bath · port 3E,-7.510,196.455,-6.991,X1718,D091 D187,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
-1502,TandemLeaf331,Second-class cabin · port 3F,-9.550,196.455,-7.005,X1719,D091 D188,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1502,TandemLeaf331,Second-class cabin · port 3F,-9.370,196.455,-7.004,X1719,D091 D188,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1503,TandemLeaf331,Second-class cabin · starboard 2A,5.550,188.505,-7.077,X1720,D090 D189,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1504,TandemLeaf331,Second-class cabin · starboard 2B,7.750,188.505,-7.089,X1721,D090 D190,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1505,TandemLeaf331,Second-class cabin · starboard 2C,10.000,188.505,-7.104,X1722,D090 D191,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
@@ -1509,7 +1509,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1509,TandemLeaf331,Second-class cabin · starboard M,4.250,191.980,-7.031,X1606,D050 D096,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1510,TandemLeaf331,Second-class bath · starboard 3D,5.550,196.455,-6.981,X1608,D092 D098,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1511,TandemLeaf331,Second-class bath · starboard 3E,7.510,196.455,-6.991,X1726,D092 D195,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
-1512,TandemLeaf331,Second-class cabin · starboard 3F,9.550,196.455,-7.005,X1727,D092 D196,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1512,TandemLeaf331,Second-class cabin · starboard 3F,9.370,196.455,-7.004,X1727,D092 D196,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1513,TandemLeaf331,Second-class cabin · port 1A,-8.300,179.345,-7.203,X1728,D087 D197,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1514,TandemLeaf331,Second-class cabin · port 1B,-10.430,179.345,-7.218,X1729,D087 D198,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1515,TandemLeaf331,Second-class cabin · starboard 1A,8.300,179.345,-7.203,X1730,D088 D199,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
@@ -1525,3 +1525,5 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1525,TandemLeaf331,Third-class inner pair · port aft,-2.480,215.750,-6.659,X1737,D058 D208,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1526,TandemLeaf331,Third-class inner pair · starboard forward,2.480,212.100,-6.721,X1738,D058 D209,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1527,TandemLeaf331,Third-class inner pair · starboard aft,2.480,215.750,-6.659,X1739,D058 D210,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1528,TandemLeaf331,Third-class aft bath · port,-2.300,210.450,-6.748,X1740,D058 D211,Partial,D sheet bath · side entry and swing inferred
+1529,TandemLeaf331,Third-class aft bath · starboard,2.300,210.450,-6.748,X1741,D058 D212,Partial,D sheet bath · side entry and swing inferred

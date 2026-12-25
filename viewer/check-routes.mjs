@@ -581,6 +581,9 @@ for(const path of routes306())roundTrip(path)
 for(const path of routes325(nav))roundTrip(path)
 for(const path of routes308(nav))roundTrip(path)
 for(const path of [...routes363(),...routes364(nav),...nav.routes365,...nav.routes367,...nav.routes368,...nav.routes369,...nav.routes370,...nav.routes374])roundTrip(path)
+// Include the common approach. A short perpendicular stub ending at
+// 210.45 m can round to a different grid row from the stair return.
+for(const path of nav.routes378)roundTrip([[Math.sign(path[0][0])*5.10,path[0][1],'V'],...path])
 for(const path of routes328(nav))roundTrip(path)
 for(const path of routes330(nav))roundTrip(path)
 for(const path of [...routes331(nav),...routes360(nav),...routes361(nav)])roundTrip(path)

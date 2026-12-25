@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="816" viewBox="0 0 1180 816" role="img">
+<title>D Deck 3F door correction and four-berth trial</title>
+<defs>
+<g id="room">
+<rect width="348.8" height="380" fill="#fafaf6" stroke="#17384a" stroke-width="4"/>
+<rect x="6" y="14.88" width="104.64" height="311.04" rx="3" fill="#97d2c9" stroke="#216260"/>
+<path d="M14 36h88M14 304h88" stroke="#216260"/>
+<path d="M348.8 152v63" stroke="#629abb" stroke-width="7"/>
+<path d="M130 0H242" stroke="#fafaf6" stroke-width="7"/>
+<path d="M129.6 -8v112a112 112 0 0 0 112 -112Z" stroke="#17384a" stroke-width="1.4" fill="#d7e4ed"/>
+<path d="M129.6 -8v112" stroke="#17384a" stroke-width="5"/>
+<circle cx="129.6" cy="-8" r="5" fill="#17384a"/>
+</g>
+</defs>
+<rect width="1180" height="816" fill="#fbf7ee"/>
+<g font-family="Arial,sans-serif" fill="#17384a" font-size="17">
+<text x="44" y="54" font-size="30" font-weight="bold">D Deck   /   The last outer cabins</text>
+<text x="1138" y="52" text-anchor="end">STUDY 376   ·   BOW UP</text>
+<text x="44" y="91">Starboard 3F shown at 160 pixels per metre. Port is reflected. The blue sector is the inward swing of a 700 mm leaf.</text>
+<g transform="translate(46 193)">
+<text y="-40" font-size="22" font-weight="bold">Current model   ·   2 places</text>
+<use href="#room"/>
+<rect x="217.12" y="305.28" width="116.16" height="68.8" fill="#ddc09b" stroke="#906943"/>
+<text x="275" y="345" text-anchor="middle">Basin</text>
+<text x="57" y="173" transform="rotate(-90 57 173)" text-anchor="middle">Two stacked berths</text>
+<path d="M158.4 -8v112a112 112 0 0 0 112 -112Z" stroke="#ab552a" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+<path d="M256 139l-32 -48" stroke="#ab552a"/>
+<text x="246" y="162" text-anchor="middle" fill="#ab552a">Old swing</text>
+<text x="252" y="214" text-anchor="middle">Porthole →</text>
+</g>
+<g transform="translate(447 193)">
+<text y="-40" font-size="22" font-weight="bold">Trial only   ·   4 places</text>
+<use href="#room"/>
+<rect x="240.16" y="62.56" width="104.64" height="311.04" fill="#f7ddc3" stroke="#ab552a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="294" y="218" transform="rotate(-90 294 218)" text-anchor="middle">Additional pair</text>
+<text x="176" y="188" text-anchor="middle">810 mm</text>
+<path d="M111 201H240" stroke="#17384a"/>
+<rect x="117.32" y="305.28" width="116.16" height="68.8" fill="#ddc09b" stroke="#906943"/>
+<text x="175" y="345" text-anchor="middle">Basin</text>
+</g>
+<g transform="translate(842 153)">
+<text font-size="22" font-weight="bold">Opening centre</text>
+<text y="39">Distance off centreline</text>
+<text y="82">Old fit</text><text x="286" y="82" text-anchor="end">9.55 m</text>
+<text y="112" font-weight="bold">Revised fit</text><text x="286" y="112" text-anchor="end" font-weight="bold">9.37 m</text>
+<text y="142">Port reading</text><text x="286" y="142" text-anchor="end">≈ 9.28 m</text>
+<text y="172">Starboard reading</text><text x="286" y="172" text-anchor="end">≈ 9.15 m</text>
+<text y="232" font-size="21" font-weight="bold">Remaining uncertainty</text>
+<text y="274">The handle clears the inner</text>
+<text y="299">stack by 23 mm in this fit.</text>
+<text y="343">The other stack requires a</text>
+<text y="368">moved basin and a reversed</text>
+<text y="393">upper lip to keep the view.</text>
+<text y="435">No legible berth numeral.</text>
+</g>
+<path d="M46 617h160" stroke="#17384a" stroke-width="5"/>
+<text x="218" y="623">1 m</text>
+<text x="447" y="623">Each stack occupies 1,944 × 654 mm.</text>
+<path d="M46 661H1135" stroke="#b8c6c1"/>
+<text x="46" y="705" font-size="22" font-weight="bold">38 cabins   /   110 sleeping places retained</text>
+<text x="46" y="743">To match the 1911 table, fit second stacks in both 3F cabins and S2C and convert the S3D bath to a two-berth cabin.</text>
+<text x="46" y="773">That would make 39 cabins. The 1912 inquiry records 38, with baths counted separately.</text>
+</g>
+</svg>

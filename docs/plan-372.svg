@@ -15,14 +15,14 @@
 <rect x="44.00" y="237.00" width="96.00" height="330.00" fill="#e7e4da" stroke="#183c4c"/>
 <rect x="140.00" y="237.00" width="438.50" height="330.00" fill="#e6efef" stroke="#183c4c"/>
 <rect x="142.50" y="247.00" width="144.50" height="310.00" fill="#b1ded6" stroke="#183c4c"/>
-<rect x="181.25" y="269.50" width="50.00" height="117.00" fill="#107072" stroke="#183c4c"/>
-<circle cx="206.25000000000085" cy="337.0" r="9.165000000000001" fill="#edf3ee" stroke="#183c4c"/>
-<circle cx="206.25000000000085" cy="365.5" r="11.07" fill="#edf3ee" stroke="#183c4c"/>
-<rect x="182.25" y="278.00" width="48.00" height="27.00" fill="#40636a" stroke="#183c4c"/>
-<rect x="181.25" y="417.50" width="50.00" height="117.00" fill="#107072" stroke="#183c4c"/>
-<circle cx="206.25000000000085" cy="485.0" r="9.165000000000001" fill="#edf3ee" stroke="#183c4c"/>
-<circle cx="206.25000000000085" cy="513.5" r="11.07" fill="#edf3ee" stroke="#183c4c"/>
-<rect x="182.25" y="426.00" width="48.00" height="27.00" fill="#40636a" stroke="#183c4c"/>
+<rect x="156.25" y="284.50" width="117.00" height="50.00" fill="#107072" stroke="#183c4c"/>
+<circle cx="205.75000000000023" cy="309.5" r="9.165000000000001" fill="#edf3ee" stroke="#183c4c"/>
+<circle cx="177.25000000000023" cy="309.5" r="11.07" fill="#edf3ee" stroke="#183c4c"/>
+<rect x="238.75" y="285.50" width="27.00" height="48.00" fill="#40636a" stroke="#183c4c"/>
+<rect x="156.25" y="469.50" width="117.00" height="50.00" fill="#107072" stroke="#183c4c"/>
+<circle cx="205.75000000000023" cy="494.5" r="9.165000000000001" fill="#edf3ee" stroke="#183c4c"/>
+<circle cx="177.25000000000023" cy="494.5" r="11.07" fill="#edf3ee" stroke="#183c4c"/>
+<rect x="238.75" y="470.50" width="27.00" height="48.00" fill="#40636a" stroke="#183c4c"/>
 <path d="M287.00 247.00 L287.00 377.00" fill="none" stroke="#183c4c" stroke-width="5"/>
 <path d="M287.00 427.00 L287.00 557.00" fill="none" stroke="#183c4c" stroke-width="5"/>
 <path d="M140.00 237.00 L140.00 567.00" fill="none" stroke="#183c4c" stroke-width="5"/>

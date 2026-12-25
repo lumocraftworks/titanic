@@ -3,7 +3,7 @@ import {glaze219} from './glass219.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {sections,fine,deckPieces} from './sections.js'
+import {sections,fine,deckPieces,fittingReach} from './sections.js'
 
 function brotliAvailable(){
  try{new DecompressionStream('brotli');return true}
@@ -242,8 +242,11 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
  scene.add(shell)
  // Preload adjacent levels and keep them longer during stair reversals.
  const preloadMargin=name=>live.has(name)?6:4
- const pieces=(region,height,preload=false)=>
-   deckPieces(decks,region,height,preload?preloadMargin:undefined)
+ // Keep the last few metres through a reversal without doubling the
+ // vertical radius of every furniture pack on the neighbouring decks.
+ const reach=name=>fittingReach+(live.has(name)?4:1)
+ const pieces=(region,height,s,preload=false)=>
+   deckPieces(decks,region,height,preload?name=>name.includes('-fit-')?2.5:preloadMargin(name):undefined,s,preload?reach:undefined)
  function update(s,overview,compact,eye,velocity=0,section=null,height=eye?.y,{x=eye?.x,lateral=0,level,target}={}){
    const now=performance.now()
    if(overview||previous!==null&&Math.abs(previous-s)>4)heading=0
@@ -257,22 +260,30 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    if(section&&!regions.includes(section))regions.push(section)
    const walking=overview?[]:[...new Set([...regions,...wanted])].slice(0,3)
    const neighbours=walking.filter(n=>!regions.includes(n))
-   required=overview?[]:regions.flatMap(n=>pieces(n,height))
+   required=overview?[]:regions.flatMap(n=>pieces(n,height,s))
    const ahead=neighbours.filter(region=>{
      const [start,end]=sections[region]
      return heading>0?start>s:heading<0&&end<s
    })
-   const upcoming=(ahead.length?ahead:neighbours.slice(0,1)).flatMap(n=>pieces(n,height))
+   const upcoming=(ahead.length?ahead:neighbours.slice(0,1)).flatMap(n=>pieces(n,height,s+lookAhead(heading,compact)))
    // The camera can still be at the old station after a jump or in the
    // lift car during a ride. Predict from the destination floor and station.
    if(eye&&!overview&&Number.isFinite(height))eye=new T.Vector3(x,height,s)
    const stair=eye&&!overview&&stairAhead(stairs,floor,eye,level,lateral,velocity)
-   const landings=stair?regions.flatMap(n=>pieces(n,stair.y)):[]
+   const landings=stair?regions.flatMap(n=>pieces(n,stair.y,stair.z)):[]
    requested=new Set([...required,...landings,...upcoming])
    if(!overview)for(const region of regions){
-     for(const name of pieces(region,height,true))requested.add(name)
+     for(const name of pieces(region,height,s,true))requested.add(name)
    }
    const projected=stair||project227(eye,heading,lateral,compact,target)
+   // Sweep from the present station to the predicted one, including
+   // intermediate bays when a 6× walk spans more than one pack.
+   if(projected&&!overview)for(const region of walking){
+     const mid=(s+projected.z)/2
+     for(const name of deckPieces(decks,region,projected.y,undefined,mid,fittingReach+Math.abs(projected.z-s)/2)){
+       if(name.includes('-fit-'))requested.add(name)
+     }
+   }
    let urgent
    // Keep nearby cabins responsive while reserving priority for the next
    // walking section.
@@ -288,7 +299,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
      urgent=rooms.find(([n,d])=>d<3&&!live.has(n)&&!pending.has(n)&&!retry.has(n))?.[0]
      for(const [name] of rooms)requested.add(name)
    }
-   for(const region of neighbours)for(const name of pieces(region,height))requested.add(name)
+   for(const region of neighbours)for(const name of pieces(region,height,s))requested.add(name)
    // Optional detail never blocks entry into the parent walking section.
    if(eye&&!overview)for(const [name,boxes] of bounds){
      if(name.startsWith('room-')||!walking.includes(name.slice(5)))continue

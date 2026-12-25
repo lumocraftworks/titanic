@@ -1,5 +1,5 @@
 import {gzipSync} from 'node:zlib'
-import {deckMargin,deckPieces} from './sections.js'
+import {deckMargin,deckPieces,fittingReach} from './sections.js'
 
 const MiB=1024*1024
 // [decoded MiB, approximate gzip MiB, triangles]. Account for both
@@ -22,17 +22,26 @@ export function measureAsset(name,data,triangles,wire=data){
  return values
 }
 
-export function checkRegions(decks,measurements){
- for(const [region,parts] of Object.entries(decks)){
-   // The active set can only grow at the lower edge of a vertical interval.
-   const peak=[0,0,0]
-   for(const [bottom] of Object.values(parts)){
-     const names=deckPieces(decks,region,bottom-deckMargin)
-     for(let i=0;i<peak.length;i++){
-       const total=names.reduce((sum,name)=>sum+measurements.get(name)[i],0)
-       peak[i]=Math.max(peak[i],total)
-     }
+// A positive sum of closed intervals reaches its maximum at a lower
+// endpoint on each axis. Include unsliced structure in every sample.
+export function regionPeak(decks,region,measurements){
+ const parts=Object.values(decks[region])
+ const stations=new Set(parts.map(([, ,start])=>start==null?0:start-fittingReach))
+ const peak=[0,0,0]
+ for(const [bottom] of parts)for(const s of stations){
+   const names=deckPieces(decks,region,bottom-deckMargin,undefined,s)
+   for(let i=0;i<peak.length;i++){
+     const total=names.reduce((sum,name)=>sum+measurements.get(name)[i],0)
+     peak[i]=Math.max(peak[i],total)
    }
-   check(region+' peak across eye heights',peak,regionLimit)
+ }
+ return peak
+}
+
+export function checkRegions(decks,measurements){
+ for(const region of Object.keys(decks)){
+   const peak=regionPeak(decks,region,measurements)
+   console.log(region,'peak required triangles',peak[2])
+   check(region+' peak across eye heights and stations',peak,regionLimit)
  }
 }

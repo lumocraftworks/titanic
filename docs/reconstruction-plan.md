@@ -177,3 +177,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Emergency machinery and the peak ladder](sprint372.md) records all 33 remote markers. Seek the turbine casing ladder section and evidence of a D059 landing.
 * [Second-class fittings](sprint373.md) applies the Olympic photographic comparisons. Verify service runs and the arrangements specific to Titanic.
 * [Third-class pairs](sprint374.md) connects four rooms beside the ladder screen. Survey the two outboard banks, confirm the hull lining and trace the lavatory entrances.
+
+## Aft streaming and D Deck evidence, studies 375–378
+
+* [Streaming](sprint375.md) splits E, F and G Deck cabin fittings by station, with separate weather and service assets. Check the bridge peak before extending the method to the next region.
+* [Second-class 3F entrances](sprint376.md) move inboard. Keep the 118-place alternative separate until the 3F capacity and starboard 3D use are documented.
+* [Emergency generators](sprint377.md) follow the transverse machinery section. Seek a ladder section through the turbine casing and a plan of the enclosure beside the steering escape. The four dining and reception divisions are clear passages.
+* [Third-class baths](sprint378.md) open into the sanitary passages. Reconcile hull width, the outboard rooms and the divided WC banks before furnishing the six-berth alternatives.

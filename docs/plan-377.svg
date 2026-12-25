@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="814" viewBox="0 0 1210 814" role="img" aria-labelledby="title desc">
+<title id="title">D Deck emergency generating flat and service approach</title>
+<desc id="desc">Two end elevations registered to figure 51. A plan below shows the engine foundations and the blocked vertical test area beyond the forward edge. The two separate trials at the stern find no landing.</desc>
+<defs>
+<style>
+text {font-family:Arial,sans-serif; fill:#183b4b; font-size:17px}
+.heading {font-size:28px;font-weight:700}
+.sub {font-size:21px;font-weight:700}
+.small {font-size:15px}
+.line {fill:none; stroke:#183b4b;stroke-width:2}
+.pipe {fill:none;stroke:#20766e;stroke-width:6;stroke-linejoin:round}
+.dash {fill:none;stroke:#627783;stroke-width:2;stroke-dasharray:5 5}
+.test {fill:#984325;font-weight:700}
+</style>
+<g id="end">
+ <rect x="-50" y="-14" width="100" height="14" fill="#224858"/>
+ <rect x="-35" y="-104" width="70" height="84" fill="#a4cdc6" stroke="#183b4b"/>
+ <rect x="-21" y="-151" width="42" height="46" rx="5" fill="#488983" stroke="#183b4b" stroke-width="2"/>
+ <path class="line" d="M-38 -107H38 M-22 -146H22 M-22 -113H22"/>
+ <circle cy="-66" r="50" fill="#cee6dd" stroke="#183b4b" stroke-width="2"/>
+ <circle cy="-66" r="42" class="line"/>
+ <path d="M-17 -14L-8 -68H8L17 -14Z" fill="#488983" stroke="#183b4b" stroke-width="2"/>
+ <circle cy="-66" r="12" fill="#dfb575" stroke="#183b4b" stroke-width="2"/>
+</g>
+<g id="set">
+ <rect x="-82" y="-35" width="164" height="70" fill="#20766e"/>
+ <rect x="32" y="-32" width="40" height="64" fill="#cee6dd"/>
+ <circle cx="-52" r="15" fill="#cee6dd"/>
+ <circle cx="-13" r="12" fill="#cee6dd"/>
+</g>
+<pattern id="grid" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.5" fill="#a14b2c"/></pattern>
+</defs>
+<rect width="1210" height="814" fill="#fbf8f0"/>
+<text x="46" y="51" class="heading">Emergency dynamos on D Deck</text>
+<text x="1164" y="49" text-anchor="end">MACHINERY   /   STUDY 377</text>
+<path class="line" d="M46 72H1164"/>
+<text x="46" y="114" class="sub">01   /   End elevation</text>
+<text x="46" y="144">Fitted machinery at 100 pixels per metre</text>
+<path class="dash" d="M302 262V331 M302 392V471 M-8 452H612" transform="translate(30 0)"/>
+<path class="pipe" d="M147 301V221H618V452 M147 246H517V301 M147 246H600V452"/>
+<use href="#end" x="147" y="452"/><use href="#end" x="517" y="452"/>
+<path class="line" d="M46 452H642 M147 460V484 M517 460V484 M147 476H517"/>
+<text x="332" y="503" text-anchor="middle">3.70 m between shafts</text>
+<text x="332" y="204" text-anchor="middle" class="small">Two line heights fitted from the print</text>
+<text x="332" y="354" text-anchor="middle" class="small">Centreline</text>
+<text x="332" y="378" text-anchor="middle" class="small">0.90 m clear trial</text>
+<text x="46" y="551" class="sub">02   /   Compare the section</text>
+<text x="46" y="590">Figure 51 shows the round ends at about 64 pixels</text>
+<text x="46" y="616">either side of centre. At 28.04 m across 968 pixels</text>
+<text x="46" y="642">that implies 1.85 m to each shaft.</text>
+<text x="46" y="694">Both axes run fore and aft. The leading end, valve</text>
+<text x="46" y="720">positions and pipe functions remain provisional.</text>
+<path d="M652 95V739" stroke="#c2c7c5"/>
+<text x="688" y="114" class="sub">03   /   Ladder approach</text>
+<text x="688" y="144">Plan at 70 pixels per metre. Bow right, port above.</text>
+<rect x="703" y="181" width="202" height="434" fill="#d8e9df" stroke="#183b4b"/>
+<rect x="905" y="181" width="211" height="434" fill="#fbecdc" stroke="#183b4b"/>
+<rect x="898" y="363" width="15" height="70" fill="#fbf8f0"/>
+<use href="#set" x="804" y="268.5"/><use href="#set" x="804" y="527.5"/>
+<rect x="916" y="195" width="196" height="406" fill="url(#grid)"/>
+<rect x="930" y="357" width="167" height="82" fill="#fbecdc"/>
+<text x="1014" y="391" class="test" text-anchor="middle">406 of 406 rays</text>
+<text x="1014" y="416" class="test" text-anchor="middle">hit F Deck cap</text>
+<text x="804" y="390" text-anchor="middle">D037</text>
+<text x="804" y="416" text-anchor="middle">Two sets</text>
+<text x="703" y="642" text-anchor="middle" class="small">146.95</text>
+<text x="905" y="642" text-anchor="middle" class="small">144.06</text>
+<text x="1116" y="642" text-anchor="middle" class="small">141.05</text>
+<text x="688" y="683">Stations in metres aft of the forecastle break.</text>
+<text x="688" y="711" class="test">The forward gap has no walkable approach.</text>
+<path class="line" d="M46 753H1164"/>
+<text x="46" y="787" class="small">Separate stern review   /   Neither the D059 marker nor the C–E service ladder has a D Deck landing in the model.</text>
+</svg>

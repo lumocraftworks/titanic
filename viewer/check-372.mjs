@@ -47,8 +47,8 @@ for(let i=-30;i<=30;i++)for(let j=0;j<28;j++){
  count++
 }
 for(const [x,s] of aux.sets){
- for(const off of [.18,.75])assert(up(x+off,s,z,z+1.55).some(([k,h])=>k.includes('AuxSet372.port')&&Math.abs(h-z-1.51)<.001))
- assert(up(x-.70,s,z,z+1.55).some(([k])=>k.includes('AuxSet372.iron')))
+ for(const off of [.18,.75])assert(up(x,s+off,z,z+1.55).some(([k,h])=>k.includes('AuxSet372.port')&&Math.abs(h-z-1.51)<.001))
+ assert(up(x,s-.70,z,z+1.55).some(([k])=>k.includes('AuxSet372.iron')))
  assert(!clear(x,-s,'d'))
 }
 // The projected ladder hits the turbine cap. A stair through this slab needs separate study.

@@ -536,10 +536,15 @@ bpy.context.view_layer.update()
 # Keep complete regional exports for offline files and geometry audits.
 # For the hosted viewer, partition whole objects in world coordinates.
 # Batches spanning multiple levels stay in the always-visible structure.
+import stream375
 decks={}
 for region in ('bridge','amidships','after'):
     parts={key:[] for key in ('main','upper','cabins','lower','hold')}
+    fittings=[]
     for ob in sections[region]:
+        if region=='after' and ob.name.partition('.')[2].partition('.')[0] in stream375.families:
+            fittings.append(ob)
+            continue
         heights=[(ob.matrix_world @ Vector(corner)).z for corner in ob.bound_box]
         lo,hi=min(heights),max(heights)
         key='main'
@@ -552,6 +557,13 @@ for region in ('bridge','amidships','after'):
         if region=='after' and ob.name.startswith(('after.Grand.Cupola.','after.A.Wire.','after.Salon.')):
             key='prom'
             parts.setdefault(key,[])
+        if region=='after' and key=='lower' and lo>=-8:
+            # D Deck dining and pantry fixtures do not extend to the turbine spaces.
+            key='service'
+            parts.setdefault(key,[])
+        if region=='after' and key=='main' and lo>=0:
+            key='weather'
+            parts.setdefault(key,[])
         parts[key].append(ob)
     decks[region]={}
     for key,objects in parts.items():
@@ -560,8 +572,12 @@ for region in ('bridge','amidships','after'):
         export(name,objects)
         heights=[(ob.matrix_world @ Vector(corner)).z for ob in objects for corner in ob.bound_box]
         decks[region][name]=[min(heights),max(heights)]
+        if key=='weather':
+            # Keep the exposed upper works from C and D, even looking up.
+            decks[region][name][0]=min(-6,min(heights))
         if key=='prom':
             decks[region][name]=[min(-3,min(heights)),max(8,max(heights))]
+    if fittings:stream375.export_fittings(region,fittings,export,decks[region])
 (out/'decks.json').write_text(json.dumps(decks))
 fine={}
 for name,obs in sections.items():
