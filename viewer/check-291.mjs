@@ -107,7 +107,7 @@ const stair=nav.stairs.find(r=>r[0]==='Racquets D')
 assert(Math.abs(fit.S(3131)-nav.notch346[0])<.07&&Math.abs(fit.S(2954)-stair[5])<.08)
 for(const id of ['D011','D104']){
  const [a,b,l,r]=atlas.spaces.find(s=>s.id===id).box
- assert(!nav.areas.some(([k,c,d,u,v])=>k==='d'&&Math.min(b,d)>Math.max(a,c)&&Math.min(r,v)>Math.max(l,u)),id)
+ assert.equal(nav.areas.some(([k,c,d,u,v])=>k==='d'&&Math.min(b,d)>Math.max(a,c)&&Math.min(r,v)>Math.max(l,u)),id==='D104',id)
 }
 for(const id of ['X699','X700','X813','X814','X1056','X1086','X1226']){
  const [,s,x]=atlas.links.find(l=>l.id===id).points[0]

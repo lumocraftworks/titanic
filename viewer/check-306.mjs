@@ -15,20 +15,20 @@ for(const [id,space] of [['X126','D054'],['X127','D086']]){
  assert(e.spaces.includes(space)&&room(space).access.includes(id))
  const [a,b,l,r]=room(space).box
  const [,s,x]=e.points.find(p=>p[0]==='D')
- assert(s-e.length/2>a&&s+e.length/2<=b+.0001&&x-e.width/2>l&&x+e.width/2<r)
+ assert(s-e.length/2>=a-.0001&&s+e.length/2<=b+.0001&&x-e.width/2>l&&x+e.width/2<r)
  assert(!clear(x,-s,'j'))
 }
 for(const id of ['X822','X823']){
  const e=link(id)
- assert.equal(e.kind,'review')
- assert(e.spaces.includes('D054'))
- assert(!clear(e.points[0][2],-e.points[0][1],'j'))
+ assert.equal(e.kind,'door')
+ assert(e.spaces.includes('D085')&&!e.spaces.includes('D054'))
+ assert(clear(e.points[0][2],-e.points[0][1],'j'))
 }
 for(const key of ['AFTER306','CROSS306']){
  const [,x,y,,,k]=views[shortcuts.indexOf(key)]
  assert(clear(x,y,k))
 }
-assert.match(zone(0,-191.98,'j'),/cross passage/)
+assert.match(zone(0,-193.43,'j'),/cross passage/)
 for(const hand of [-1,1]){
  assert(zone(3.65*hand,-193,'j').includes(hand<0?'port':'starboard'))
  assert(!clear(3.65*hand,-199,'j')&&!clear(3.65*hand,-175.998,'j'))
@@ -75,7 +75,7 @@ for(const hand of [-1,1])for(const x of [3.39,3.65,3.91]){
  for(let i=0;i<108;i++)probe(x*hand,176.39+i*.2073)
  for(const s of [180.74,180.78,182.06,182.10])probe(x*hand,s)
 }
-for(let i=0;i<36;i++)probe(-2.72+.155*i,191.98)
+for(let i=0;i<36;i++)probe(-2.72+.155*i,193.43)
 for(const id of ['X1132','X1133','X1597','X1598']){
  const e=link(id),[,s,x]=e.points[0]
  assert(e.kind==='open edge'&&e.spaces.every(k=>room(k).access.includes(id)))

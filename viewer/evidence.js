@@ -20,13 +20,20 @@ export function evidence(place,d){
    if(source)links.set(source[1],source[0])
  }
  const sheetD=['White Star Line · D Deck','https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg']
- const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|2[ABC]|3[A-F]))$/.test(title)
+ const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|1[AB]|2[ABC]|3[A-F]|inner forward|inner after))$/.test(title)
  const recess=title==='D Deck · Port recess · use unknown'
  if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
    add('Use','The inquiry puts the covered third-class promenade immediately ahead of the first-class cabins.',inquiry)
    add('Boundary','The D Deck comparison shows a continuous wall here. Its station and the two aft light assignments are estimates.',plans('D'))
    add('Cabins','The eight cabins open on the far side of the partition.',love)
    add('Framing','The drawing locates the hatch trunks. Beam spacing, stiffeners, rivet patterns and ladder guards are estimates.',plans('D'))
+ }else if(title==='D Deck · Starboard recess · use unknown'){
+   add('Use','The plan shows an opening just forward of D-43. The space has no clear label. Its use is unknown.',sheetD)
+   add('Layout','The comparison supports a separate compartment. Door width, trim and hinge side are estimates.',plans('D'))
+ }else if(title.startsWith('D Deck · Third-class stern cabin')){
+   add('Use','The inquiry places third-class accommodation aft. The stores lie below this deck on the court profile.',inquiry)
+   add('Layout','The comparative plan shows two side entrances. The tapered ends, number of beds and door swings are estimates. There is no confirmed landing on the peak ladder.',plans('D'))
+   add('Furnishings','Iron bunks and a tank washstand follow a brochure example. Their positions in this room are inferred.', ['Olympic and Titanic · brochure, scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
  }else if(recess){
    add('Use','The sheet shows an opening aft of D-50. The room has no legible designation.',sheetD)
    add('Layout','The recess depth and swing are estimated. The room is left unfurnished.')
@@ -40,7 +47,9 @@ export function evidence(place,d){
    if(title.includes('bath')){
      add('Layout','The short outlines on the comparison plan suggest baths. Lavatories remain possible. The partition positions, tubs and taps are estimates.',plans('D'))
    }else{
-     add('Layout',title.endsWith('port 2C')?'The port plan appears to mark four places. One pair fits here with the porthole clear. Capacity remains unresolved.':
+     if(title.includes(' inner '))add('Fit','The drawing suggests four places on the port side and two on starboard. The crossing is centred between the existing hatch faces. The narrow middle strips are unresolved.',plans('D'))
+     else if(/ 1[AB]$/.test(title))add('Fit','Two compartments on each side fit around No. 4. Port berth marks guide the starboard fit. The cabin numbers and relation to D-56 are unknown.',plans('D'))
+     else add('Layout',title.endsWith('port 2C')?'The port plan appears to mark four places. One pair fits here with the porthole clear. Capacity remains unresolved.':
        'Partitions and berth counts follow a reading of the comparative plan. Starboard markings are less clear. The porthole assignments are fitted.',plans('D'))
      add('Furniture','Olympic E-89 guides the stacked bunks and washstand. Their placement here is estimated.',['Royal Museums Greenwich · Olympic E-89','https://www.rmg.co.uk/collections/objects/rmgc-object-20503'])
    }
@@ -151,9 +160,9 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===363){
+   if(d.study===363||d.study===369){
      add('Opening','The passenger sheet shows the passage openings. The fitted leaves, width, hinge side and handles are estimates.',sheetD)
-   }else if(d.study===364||d.study===365){
+   }else if([364,365,367,368,370].includes(d.study)){
      add('Opening','The approach follows the comparative D plan. The exact centre, 0.70 m width, swing and hardware are fitted.',plans('D'))
    }else if(d.study===331||d.study===360||d.study===361){
      add('Opening','The White Star plan shows this cabin entrance. The solid leaf and its inward swing are fitted.',love)

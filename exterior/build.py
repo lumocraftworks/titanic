@@ -451,6 +451,11 @@ core363.outfit(q,routes,batches,deck_z)
 import rooms364, rooms365
 rooms364.outfit(q,routes,batches,deck_z)
 rooms365.outfit(q,routes,batches,deck_z)
+import rooms367, rooms368, core369, peak370
+rooms367.outfit(q,routes,batches,deck_z)
+rooms368.outfit(q,routes,batches,deck_z)
+core369.outfit(q,routes,batches,deck_z)
+peak370.install(q,routes,box,batches,deck_z)
 prom366.build(q,batches,deck_z)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
@@ -458,6 +463,7 @@ import branches308
 branches308.reveals(skin,register,sheer,deck_z,absolute)
 rooms364.reveals(skin,register,sheer,deck_z,absolute)
 rooms365.reveals(skin,register,sheer,deck_z,absolute)
+rooms367.reveals(skin,register,sheer,deck_z,absolute)
 import branches320
 import shelter362
 shelter362.reveals(q,skin,register,sheer,deck_z,absolute)

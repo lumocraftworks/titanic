@@ -110,6 +110,8 @@ def fit(q,batches,deck):
                 door=(ROOM if wall>0 else port)[-1]
                 spans[:1]=[(start,door-.48),(door+.48,a-.04)]
             for u,v in spans:
+                # The D-43 return leaves only 8 mm between the two stops.
+                if v-u<.06:continue
                 n=ceil((v-u)/1.65)
                 for i in range(n):
                     s,t=(u+(v-u)*j/n for j in (i,i+1))

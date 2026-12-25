@@ -38,7 +38,9 @@ def doors():
 
 def schedule():
     from rooms365 import doors as later
-    for study,fn in [(364,doors),(365,later)]:
+    from rooms367 import doors as fore
+    from rooms368 import doors as inner
+    for study,fn in [(364,doors),(365,later),(367,fore),(368,inner)]:
         for row in fn():yield study,row
 
 def build(q,nav,area,solid,box):

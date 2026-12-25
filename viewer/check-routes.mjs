@@ -580,7 +580,7 @@ roundTrip([[-5.78,73.55,'E'],[-5.58,73.55,'E'],[-5.58,69.7,'f'],[-5.655,69.7,'f'
 for(const path of routes306())roundTrip(path)
 for(const path of routes325(nav))roundTrip(path)
 for(const path of routes308(nav))roundTrip(path)
-for(const path of [...routes363(),...routes364(nav),...nav.routes365])roundTrip(path)
+for(const path of [...routes363(),...routes364(nav),...nav.routes365,...nav.routes367,...nav.routes368,...nav.routes369,...nav.routes370])roundTrip(path)
 for(const path of routes328(nav))roundTrip(path)
 for(const path of routes330(nav))roundTrip(path)
 for(const path of [...routes331(nav),...routes360(nav),...routes361(nav)])roundTrip(path)

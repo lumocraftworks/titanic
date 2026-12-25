@@ -268,7 +268,7 @@ D007,D,Longitudinal alley · port,sampled,d,-6.125,48.433
 D008,D,Longitudinal alley · starboard,sampled,d,5.8,48.433
 D009,D,D-10,sampled,d,-7.82,20.569
 D010,D,D-9,sampled,d,7.76,20.542
-D011,D,Forward uptake and ventilation trunks,unconfirmed,,,
+D011,D,Forward uptake and ventilation trunks,void,,,
 D012,D,Port first-class gangway entrance,sampled,d,-7.785,56.95
 D013,D,Forward Grand and lift landing,sampled,d,3.091,56.68
 D014,D,Starboard first-class gangway entrance,sampled,d,7.785,56.95
@@ -311,12 +311,12 @@ D050,D,Longitudinal alley · starboard,sampled,j,3.059,178.85
 D051,D,Second-class cabin P5 · 2 berths,sampled,j,-5.15,187.386
 D052,D,Second-class cabin S5 · 2 berths,sampled,j,5.15,187.383
 D053,D,After second-class staircase and landing,sampled,j,1.85,183.091
-D054,D,No. 5 hatch trunk and adjacent cabins · reserve,unconfirmed,,,
+D054,D,No. 5 hatch trunk,void,,,
 D055,D,Third-class after cabins · port,sampled,V,-4.561,208.58
 D056,D,Third-class after cabins · starboard,sampled,V,4.561,208.58
 D057,D,Third-class after stair hall,sampled,V,-1.911,203.76
 D058,D,Third-class after lavatories,sampled,V,-5.1,209.542
-D059,D,Afterpeak stores,unconfirmed,,,
+D059,D,Stern centre enclosure · use unknown,unconfirmed,,,
 D060,D,Second-class pantry,sampled,d,-4.687,149.3
 D061,D,First-class dining saloon aft · port,sampled,d,-5,98.901
 D062,D,First-class dining saloon aft · starboard,sampled,d,5,98.901
@@ -960,16 +960,16 @@ D083,D,Medical lobby return,sampled,d,4.118,153.14
 F079,F,Cross passage forward of fans,sampled,f,-3.407,23.57
 Boat095,Boat,Officers’ pantry,sampled,T,4.38,111.1
 D084,D,First-class forward cross passage,sampled,d,-5.288,26.38
-D085,D,Second-class cross passage between hatches,sampled,j,-2.653,191.98
-D086,D,No. 6 hatch trunk and adjacent cabins · reserve,unconfirmed,,,
+D085,D,Second-class cross passage between hatches,sampled,j,-2.707,193.43
+D086,D,No. 6 hatch trunk,void,,,
 D087,D,Second-class side passage 1 · port,sampled,j,-4.458,179.8
 D088,D,Second-class side passage 1 · starboard,sampled,j,4.458,179.8
 D089,D,Second-class side passage 2 · port,sampled,j,-4.486,188.0
 D090,D,Second-class side passage 2 · starboard,sampled,j,4.432,188.05
 D091,D,Second-class side passage 3 · port,sampled,j,-4.457,196.0
 D092,D,Second-class side passage 3 · starboard,sampled,j,4.457,196.0
-D093,D,Second-class rooms by No. 4 hatch · port,unconfirmed,,,
-D094,D,Second-class rooms by No. 4 hatch · starboard,unconfirmed,,,
+D093,D,No. 4 hatch trunk · port,void,,,
+D094,D,No. 4 hatch trunk · starboard,void,,,
 D095,D,Second-class cabin · port M,sampled,j,-4.503,191.98
 D096,D,Second-class cabin · starboard M,sampled,j,4.503,191.98
 D097,D,Second-class bath · port 3D,sampled,j,-5.55,196.67
@@ -979,7 +979,7 @@ D100,D,Forward bath 2,sampled,d,-2.47,25.688
 D101,D,Forward bath 3,sampled,d,-0.44,25.661
 D102,D,Forward bath 4,sampled,d,1.625,25.688
 D103,D,Forward gentlemen’s lavatory,sampled,d,-1.09,27.103
-D104,D,Starboard return forward of D-43 · reserve,unconfirmed,,,
+D104,D,Starboard recess · use unknown,sampled,d,5.243,27.4
 D105,D,First-class side passage 1 · port,sampled,d,-6.962,44.55
 D106,D,D-34,sampled,d,-7.92,45.219
 D107,D,First-class side passage 2 · port,sampled,d,-6.932,36.35
@@ -1083,3 +1083,13 @@ D193,D,Second-class cabin · starboard 3B,sampled,j,7.75,195.356
 D194,D,Second-class cabin · starboard 3C,sampled,j,10,195.356
 D195,D,Second-class bath · starboard 3E,sampled,j,7.51,196.67
 D196,D,Second-class cabin · starboard 3F,sampled,j,9.55,196.67
+D197,D,Second-class cabin · port 1A,sampled,j,-8.3,179.193
+D198,D,Second-class cabin · port 1B,sampled,j,-10.43,179.157
+D199,D,Second-class cabin · starboard 1A,sampled,j,8.3,179.193
+D200,D,Second-class cabin · starboard 1B,sampled,j,10.43,179.157
+D201,D,Second-class cabin · port inner forward,sampled,j,-1.46,192.839
+D202,D,Second-class cabin · starboard inner forward,sampled,j,2.235,192.812
+D203,D,Second-class cabin · port inner after,sampled,j,-1.46,194.021
+D204,D,Second-class cabin · starboard inner after,sampled,j,2.235,194.048
+D205,D,Third-class stern cabin · port,sampled,V,-2.29,217.202
+D206,D,Third-class stern cabin · starboard,sampled,V,2.29,217.202

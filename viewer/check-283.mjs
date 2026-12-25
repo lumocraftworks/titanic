@@ -14,7 +14,7 @@ const ends=J.filter(([,a,b,l,r])=>near(b-a,.48)&&near(r-l,.556))
 assert.equal(tables.length,16)
 assert.equal(ends.length,2)
 const system=doorSystem(nav.leaves.filter(d=>d.level==='j'),[],J)
-assert.equal(system.leaves.length,40)
+assert.equal(system.leaves.length,48)
 assert.equal(system.leaves.filter(d=>d.study===364||d.study===365).length,34)
 for(const d of system.leaves)system.set(d,true)
 for(let i=0;i<20;i++){
@@ -44,7 +44,7 @@ for(const path of paths)for(const way of [path,[...path].reverse()]){
    }
  }
 }
-console.log(paths.length,'two-way paths and six saloon and 34 accommodation leaves, including both side entrances')
+console.log(paths.length,'two-way paths and six saloon and 42 accommodation leaves, including both side entrances')
 
 const chairs=[],fittings=[]
 for(const zone of ['shell','after','fine-after']){

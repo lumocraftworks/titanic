@@ -31,7 +31,7 @@ def install(q,nav,box,batches,deck):
     # The hall's transverse wall remains intact. No new threshold on
     # the centreline and no intersection with the C to E ladder.
     nav['obstacles'].append(['V',a-.048,a+.048,-w,w])
-    wall(END-.04,END+.04,-w,w)
+    # The two outboard ends and the ladder screen continue in peak370.
     # Closed, hollow reservations. Do not infer a trunk through the deck.
     wall(211.36,211.44,-.5,.5)
     wall(212.58,212.66,-.66,.66)
@@ -50,15 +50,15 @@ def install(q,nav,box,batches,deck):
         # Keep the unconfirmed bath doors and adjoining cabins reserved.
         area(a,212.10,*span(2.30,w))
         area(211.40,212.10,*span(0,2.30))
-        area(212.10,END,*span(.66,1.53))
+        area(212.10,END,*span(.66,1.78))
         area(212.10,212.62,*span(0,.66))
         side(.50,a,211.40)
         side(.66,212.62,END)
         side(2.30,a,211.40)
         end(211.40,.50,2.30)
         side(w,CORNER,END)
-        end(212.10,1.53,w)
-        side(1.53,212.10,END)
+        end(212.10,1.78,w)
+        side(1.78,212.10,END)
         label='D Deck · '+name+' after stair return'
         nav['lowerRooms'].append(['V',START,CORNER,*span(w,OUT),label])
         d=Parts(batches,'LowerLeaf','stern',(hand*w,STATION,deck(hand*w,STATION,'V')),(0,1))

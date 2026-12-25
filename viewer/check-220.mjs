@@ -9,7 +9,7 @@ const rows=nav.mirrors220
 const count=family=>rows.filter(r=>r.family===family).length
 assert.equal(new Set(rows.map(r=>r.center.join())).size,rows.length)
 assert.equal(count('Washstand')+count('Racked washstand'),nav.washstands67.filter(r=>r[3]).length)
-assert.equal(count('Tank washstand'),nav.thirdWash59.length+nav.fittings63.filter(r=>r[5]==='wash').length)
+assert.equal(count('Tank washstand'),nav.fit370.filter(r=>r[1]==='BasinMirror').length+nav.thirdWash59.length+nav.fittings63.filter(r=>r[5]==='wash').length)
 assert.equal(count('B Deck side stand'),2)
 assert.equal(count('Clipped dresser'),8)
 assert.equal(count('Compact dresser'),4)
@@ -92,4 +92,4 @@ for(const key of ['BASIN214','BERTH59']){
 assert.equal(disposed,4)
 assert(draws>=8)
 console.log(rows.length,'mirror plates,',hits,'surface and off-axis probes,',disposed,'stream releases')
-assert.equal(count('Second-class D washstand'),34)
+assert.equal(count('Second-class D washstand'),42)

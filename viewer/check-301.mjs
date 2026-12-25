@@ -69,17 +69,18 @@ assert([362,366,572,565].every(v=>Math.abs(wall(v)-outside)<.32))
 const branch=[1290,1092,901],lights=readFileSync('docs/spaces/windows28.csv','utf8')
  .trim().split('\n').slice(1).map(row=>row.split(',')).filter(row=>row[0]==='D'&&row[8]==='shell.Lights.glass')
 const sCross=link('X1597').points[0][1]
-assert(near(sCross,link('X1598').points[0][1])&&near(plate(990),sCross,.11))
+assert(near(sCross,link('X1598').points[0][1])&&near(plate(990),191.98,.11))
 const crossHalf=.40
 const hatch=n=>nav.cargo37.find(([k])=>k===n).slice(6,10)
 const [a5,b5,,r5]=hatch(5),[a6,b6,,r6]=hatch(6)
-assert(sCross-crossHalf>b5+.6&&sCross+crossHalf<a6-2)
+assert(sCross-crossHalf>b5+2&&sCross+crossHalf<a6-2)
 assert(inside-.05>Math.max(r5,r6))
 assert(near(b6,q.wellStairs.aft.stations[0]))
 const trialShift=((a5+b5+a6+b6)/4)-[1148,1060,920,848].reduce((sum,u)=>sum+plate(u),0)/4
 assert(trialShift>1.3&&trialShift<1.5)
+assert(near(sCross,plate(990)+trialShift,.02)&&near(sCross,(b5+a6)/2))
 assert(plate(990)+trialShift-crossHalf>b5&&plate(990)+trialShift+crossHalf<a6)
-console.log('Cross station, unshifted and hatch-relative',plate(990),plate(990)+trialShift,'existing reserve',sCross)
+console.log('Cross station, unshifted and hatch-relative',plate(990),plate(990)+trialShift,'fitted centre',sCross)
 
 // Evaluate real geometry with all route candidates kept local to this study.
 let probes=0,added=0,shared=0,sweeps=0,rays=0

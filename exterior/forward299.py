@@ -102,6 +102,8 @@ def build(q,nav,area,face):
         for start,stop in core363.solid_runs(-1 if y<0 else 1,b,48):
             side(y,start,stop)
     rooms326.build(q,nav,area,side,end,block,base,top,cover,floor,edge)
+    import core369
+    core369.build(nav,area,block,base,top,floor,cover)
     from cross353 import build as crossing
     crossing(q,nav,area,side,end,block,base,top,floor,cover,edge)
     from notch346 import build as notch

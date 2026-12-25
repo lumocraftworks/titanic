@@ -77,9 +77,9 @@ for(const n of [820,821]){
 }
 for(const n of [1605,1606,1607,1608])assert.equal(link('X'+n).kind,'door')
 // Compare clear room rectangles. Atlas envelopes include half a branch wall at the door.
-const banks=[...nav.rooms364,...nav.rooms365]
+const banks=[...nav.rooms367,...nav.rooms364,...nav.rooms365]
 const names=new Set(banks.map(row=>row[0]))
-assert.equal(names.size,34)
+assert.equal(names.size,38)
 for(const name of names){
  const room=atlas.spaces.find(o=>o.deck==='D'&&o.name===name)
  assert.equal(room.access.filter(id=>link(id).kind==='door').length,1,name)
@@ -88,21 +88,23 @@ for(const name of names){
 }
 for(const j of [0,1]){
  const [first,one,two,three,alley]=[93,87,89,91,49].map(n=>atlas.spaces.find(o=>o.id==='D0'+(n+j)))
- assert(first.access.includes('X'+(124+j))&&near(first.box[0],alley.box[0])&&near(first.box[1],one.box[0]))
- const intervals=[[one.box[1],two.box[0]],[two.box[1],three.box[0]],[three.box[1],alley.box[1]]]
- const counts=[0,0,0]
- for(const {box:[a,b,l,r]} of [first,one,two,three])
+ assert(first.access.includes('X'+(124+j))&&near(first.box[0],alley.box[0])&&first.kind==='V'&&first.box[1]<one.box[0])
+ const intervals=[[alley.box[0],one.box[0]],[one.box[1],two.box[0]],[two.box[1],three.box[0]],[three.box[1],alley.box[1]]]
+ const counts=[0,0,0,0]
+ for(const {box:[a,b,l,r]} of [one,two,three])
    assert(a<b&&l<r&&near(j?l:r,j?4.25:-4.25))
  for(const [i,[name,a,b,l,r]] of banks.entries()){
    if((l>0)!==Boolean(j))continue
    assert(a<b&&l<r&&Math.min(Math.abs(l),Math.abs(r))>=4.30,name)
    const index=intervals.findIndex(([u,v])=>a>=u-.001&&b<=v+.001)
    assert(index>=0,name)
+   const [u,v,L,R]=first.box
+   assert(a>=v||b<=u||l>=R||r<=L,name)
    if(banks.findIndex(row=>row[0]===name)===i)counts[index]++
    for(const [other,u,v,L,R] of banks.slice(i+1))
      assert(a>=v||b<=u||l>=R||r<=L,[name,other])
  }
- assert.deepEqual(counts,[7,7,3])
+ assert.deepEqual(counts,[2,7,7,3])
 }
 for(const path of paths)for(const line of [path,[...path].reverse()])for(const speed of [1,3,6]){
  const [[x,s,k],...marks]=line,pos={x,y:-s,level:k}
@@ -196,4 +198,4 @@ for(const [i,[key,...fields]] of table.entries()){
    }
  }
 }
-console.log(paths.length*6,'walks,',sections,'slab and ceiling sections,',trim,'reveal probes,',eyes,'seated and standing rays. 34 rooms connected. Two forward reserves still closed.')
+console.log(paths.length*6,'walks,',sections,'slab and ceiling sections,',trim,'reveal probes,',eyes,'seated and standing rays. 38 spaces connected. Both No. 4 trunks remain closed.')

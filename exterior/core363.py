@@ -37,6 +37,9 @@ def gates():
         yield ('Port recess · use unknown' if k<0 else 'Stewardess room'),alley,n+3,wall,s,0,1,-k,'p' if k<0 else 's'
 
 def passages(k):
+    if k>0:
+        from core369 import STATION
+        yield STATION-GAP/2,STATION+GAP/2
     yield next(s for hand,_,_,s in WINGS if hand==k)-GAP/2,next(s for hand,_,_,s in WINGS if hand==k)+GAP/2
     yield U+HALF,V-HALF
 
@@ -77,7 +80,8 @@ def build(nav,area,side,end,block,base,top,floor,edge):
     nav['trunks363']=[30.41,32.39,41.78,LADIES]
     for s in nav['trunks363'][1:3]:end(s,L+HALF,R-HALF)
     for a,b in ((30.41,32.39),(41.78,LADIES)):
-        for x in (-1.5,0,1.5):side(x,a+HALF,b-HALF)
+        from core369 import WEBS
+        for x in WEBS:side(x,a+HALF,b-HALF)
 
 def outfit(q,nav,batches,deck):
     from fittings import Parts
@@ -86,12 +90,15 @@ def outfit(q,nav,batches,deck):
     from cabin221 import closet
     from math import cos,sin,tau
     def floor(x,s):return deck(x,s,'d')+height(q,s)-q.levels['d']
-    for label,_,_,x,s,u,v,turn,_ in gates():
+    from core369 import NAME, STATION
+    # Reuse this casing and leaf type for the starboard return by D-43.
+    extra=(NAME,None,None,STBD[0],STATION,0,1,-1,'s')
+    for label,_,_,x,s,u,v,turn,_ in (*gates(),extra):
         if not turn:continue
         origin=(x,s,floor(x,s))
         p=Parts(batches,'BathLeaf363','bridge',origin,(u,v))
         record(p,WIDTH,2.025,label,'public')
-        leaves[-1].update(level='d',turn=turn,study=363)
+        leaves[-1].update(level='d',turn=turn,study=369 if label==NAME else 363)
         nav['leaves'].append(leaves[-1])
         j=Parts(batches,'BathJamb363','bridge',origin,(u,v))
         j.box('chalk',0,0,2.025,GAP+.09,.114,.084,True)

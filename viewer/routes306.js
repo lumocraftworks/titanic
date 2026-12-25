@@ -6,7 +6,7 @@ export function routes306(){
  for(const hand of [-1,1])for(const s of [176.54,198.4])routes.push(path([...arm(hand),[hand*3.65,s]]))
  // C to E without cutting across the central landing on D.
  routes.push([[1.85,181.72,'C'],[1.85,185.43,'o'],[-1.85,185.43,'o'],
-   ...path([...arm(-1),[-3.65,191.98],[3.65,191.98],...arm(1).reverse()]),
+   ...path([...arm(-1),[-3.65,193.43],[3.65,193.43],...arm(1).reverse()]),
    [1.85,185.43,'p'],[-1.85,185.43,'p'],[-1.85,181.72,'k']])
  return routes
 }

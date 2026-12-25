@@ -41,7 +41,9 @@ def component(seed):
 bath={'F023','F024','F025','F026','F027','F028','F075','F076','G025'}
 unlinked=[{'A077'},bath]
 # These reservations have only review marks or their boundary is shut.
-unlinked.extend({key} for key in 'D011 D104 E062 F052'.split())
+assert all(rooms[key]['kind']=='V' for key in 'D011 D054 D086 D093 D094'.split())
+assert rooms['D104']['kind']=='S' and 'D104' in component('D008')
+unlinked.extend({key} for key in 'D059 E062 F052'.split())
 for group in unlinked:
     assert component(min(group))==group,(group,component(min(group))-group)
 outside=occupied-component('C017')

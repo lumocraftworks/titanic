@@ -448,6 +448,8 @@ X816,Estimated access reservation,D,65.15,5.0,First-class reception room wing ·
 X817,Estimated access reservation,D,80.15,-5.0,First-class dining entrance · port,D019 D021,inferred,,,X818,Check both openings
 X818,Estimated access reservation,D,80.15,5.0,First-class dining entrance · starboard,D020 D021,inferred,,,X817,Check both openings
 X819,Moving assembly,D,152.72,8.16,Isolation ward,D080 D043,model · comparative service fit inferred,405,ServiceLeaf,,No reflected match
+X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D085 D201,Comparative D plate · cross passage entrance · axis and swing estimated,1517,TandemLeaf331,,No reflected match
+X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1518,TandemLeaf331,,No reflected match
 X824,Estimated access reservation,E,-1.9566,-3,Firemen’s stair and hatch trunk,E006 E005,inferred,,,X825,Check both openings
 X825,Estimated access reservation,E,-1.9566,3,Firemen’s stair and hatch trunk,E006 E007,inferred,,,X824,Check both openings
 X826,Estimated access reservation,E,12.96,-8.0,Third-class forward lavatories · port,E008 E010,inferred,,,X827,Check both openings
@@ -542,7 +544,6 @@ X1062,Moving assembly,D,126.11,8.4,Larder,D029 D035,model · comparative service
 X1063,Moving assembly,D,143,6.52,Dispensary and surgery,D080 D038,model · comparative service fit inferred,401,ServiceLeaf,,No reflected match
 X1064,Moving assembly,D,208.58,-4.4,D Deck · Port after stair return,D055 D057,model · comparative D plan · swing and width inferred,1454,LowerLeaf,X1065,Matching families
 X1065,Moving assembly,D,208.58,4.4,D Deck · Starboard after stair return,D056 D057,model · comparative D plan · swing and width inferred,1455,LowerLeaf,X1064,Matching families
-X1066,Estimated access reservation,D,217,0.0,Afterpeak stores,D059 D058,inferred,,,,Centreline
 X1067,Estimated access reservation,E,-16.35,-2.97,Trimmers’ watch · forward,E002 E003,inferred,,,,No reflected match
 X1068,Estimated access reservation,E,15.7,10.76,Third-class permanent rooms,E042 E010,inferred,,,,No reflected match
 X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
@@ -886,6 +887,7 @@ X1640,Moving assembly,D,27.685000000000002,7.859999999999999,D-15,D115 D141,Love
 X1641,Moving assembly,D,27.685000000000002,11.780000000000001,D-17,D115 D142,Love 006 · fitted entry and hand,1450,TandemLeaf331,X1629,Matching families
 X1642,Moving assembly,D,28.515,7.859999999999999,D-19,D115 D116,Love 006 · fitted entry and hand,1451,TandemLeaf331,X1630,Matching families
 X1643,Moving assembly,D,28.515,10.690000000000001,D-21,D115 D143,Love 006 · fitted entry and hand,1452,TandemLeaf331,X1631,Matching families
+X1644,Moving assembly,D,27.4,5.42,Starboard recess · use unknown,D104 D008,Love 006 · opening at alley · width and swing estimated,1521,BathLeaf363,,No reflected match
 X1645,Moving assembly,D,42.087,-5.51,D-50,D117 D007,model · Love 006 · width and hinge inferred,1420,InnerLeaf326,,No reflected match
 X1646,Moving assembly,D,38.875,-5.51,D-48,D118 D007,model · Love 006 · width and hinge inferred,1421,InnerLeaf326,,No reflected match
 X1647,Moving assembly,D,35.671,-5.51,D-46,D119 D007,model · Love 006 · width and hinge inferred,1422,InnerLeaf326,,No reflected match
@@ -951,3 +953,11 @@ X1724,Moving assembly,D,195.545,7.75,Second-class cabin · starboard 3B,D092 D19
 X1725,Moving assembly,D,195.545,10.0,Second-class cabin · starboard 3C,D092 D194,Comparative D plate · working position and swing inferred,1508,TandemLeaf331,X1717,Matching families
 X1726,Moving assembly,D,196.455,7.51,Second-class bath · starboard 3E,D092 D195,Comparative D plate · working position and swing inferred,1511,TandemLeaf331,X1718,Matching families
 X1727,Moving assembly,D,196.455,9.55,Second-class cabin · starboard 3F,D092 D196,Comparative D plate · working position and swing inferred,1512,TandemLeaf331,X1719,Matching families
+X1728,Moving assembly,D,179.345,-8.3,Second-class cabin · port 1A,D087 D197,Comparative D plate · branch-side axis and swing fitted,1513,TandemLeaf331,X1730,Matching families
+X1729,Moving assembly,D,179.345,-10.43,Second-class cabin · port 1B,D087 D198,Comparative D plate · branch-side axis and swing fitted,1514,TandemLeaf331,X1731,Matching families
+X1730,Moving assembly,D,179.345,8.3,Second-class cabin · starboard 1A,D088 D199,Comparative D plate · branch-side axis and swing fitted,1515,TandemLeaf331,X1728,Matching families
+X1731,Moving assembly,D,179.345,10.43,Second-class cabin · starboard 1B,D088 D200,Comparative D plate · branch-side axis and swing fitted,1516,TandemLeaf331,X1729,Matching families
+X1732,Moving assembly,D,193.83,-1.46,Second-class cabin · port inner after,D085 D203,Comparative D plate · cross passage entrance · axis and swing estimated,1519,TandemLeaf331,,No reflected match
+X1733,Moving assembly,D,193.83,2.235,Second-class cabin · starboard inner after,D085 D204,Comparative D plate · cross passage entrance · axis and swing estimated,1520,TandemLeaf331,,No reflected match
+X1734,Moving assembly,D,217.0,-2.29,Third-class stern cabin · port,D058 D205,D plate · swing and offset fitted,1522,TandemLeaf331,X1735,Matching families
+X1735,Moving assembly,D,217.0,2.29,Third-class stern cabin · starboard,D058 D206,D plate · swing and offset fitted,1523,TandemLeaf331,X1734,Matching families

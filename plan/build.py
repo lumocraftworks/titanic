@@ -1420,6 +1420,9 @@ trace363.register(byid,spaces,links,add)
 import chart364, chart365
 chart364.register(byid,spaces,links,add)
 chart365.register(byid,spaces,links,add)
+import chart367, chart368, chart369, chart370
+for study in (chart367,chart368,chart369,chart370):
+    study.register(byid,spaces,links,add)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

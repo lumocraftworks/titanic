@@ -91,7 +91,11 @@ const root=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)
 const reach=new Set([root])
 for(const i of reach)for(const j of graph[i].slice(4))reach.add(j)
 const aft=[...reach].map(i=>graph[i]).filter(([,s,k])=>k===level&&s>2093)
-for(const x of [-11,11])assert(aft.some(([u,s])=>u===x&&s===2152))
+// The former dead end at 215.2 now lies on a compressed edge to the next turn.
+for(const x of [-11,11])assert(aft.some(([u,s,,, ...links])=>u===x&&s<=2152&&links.some(i=>{
+ const [v,t,k]=graph[i]
+ return v===x&&k===level&&t>2152
+})))
 assert(aft.every(([,,,d,...links])=>d==='D'&&links.every(i=>graph[i][2]===level)))
 assert(sills>0)
 console.log(head,'headroom tests, 30 traversals and',aft.length,'D nodes. No ladder shortcut.')

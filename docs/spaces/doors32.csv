@@ -1510,3 +1510,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1510,TandemLeaf331,Second-class bath · starboard 3D,5.550,196.455,-6.981,X1608,D092 D098,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1511,TandemLeaf331,Second-class bath · starboard 3E,7.510,196.455,-6.991,X1726,D092 D195,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
 1512,TandemLeaf331,Second-class cabin · starboard 3F,9.550,196.455,-7.005,X1727,D092 D196,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1513,TandemLeaf331,Second-class cabin · port 1A,-8.300,179.345,-7.203,X1728,D087 D197,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1514,TandemLeaf331,Second-class cabin · port 1B,-10.430,179.345,-7.218,X1729,D087 D198,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1515,TandemLeaf331,Second-class cabin · starboard 1A,8.300,179.345,-7.203,X1730,D088 D199,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1516,TandemLeaf331,Second-class cabin · starboard 1B,10.430,179.345,-7.218,X1731,D088 D200,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1517,TandemLeaf331,Second-class cabin · port inner forward,-1.460,193.030,-7.012,X822,D085 D201,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1518,TandemLeaf331,Second-class cabin · starboard inner forward,2.235,193.030,-7.013,X823,D085 D202,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1519,TandemLeaf331,Second-class cabin · port inner after,-1.460,193.830,-7.002,X1732,D085 D203,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1520,TandemLeaf331,Second-class cabin · starboard inner after,2.235,193.830,-7.003,X1733,D085 D204,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1521,BathLeaf363,Starboard recess · use unknown,5.420,27.400,-6.472,X1644,D104 D008,Partial,"Love 006 · recess door fitted, function unknown"
+1522,TandemLeaf331,Third-class stern cabin · port,-2.290,217.000,-6.638,X1734,D058 D205,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted
+1523,TandemLeaf331,Third-class stern cabin · starboard,2.290,217.000,-6.638,X1735,D058 D206,Partial,Comparative D plate · cabin or bath opening and hinge hand fitted

@@ -18286,6 +18286,7 @@
     "X1617",
     "X1618",
     "X1619",
+    "X1644",
     "X1650",
     "X1651",
     "X1652",
@@ -18387,7 +18388,7 @@
    "id": "D011",
    "deck": "D",
    "name": "Forward uptake and ventilation trunks",
-   "kind": "S",
+   "kind": "V",
    "box": [
     30.41,
     45.25,
@@ -18465,7 +18466,7 @@
    "access": [
     "X1654"
    ],
-   "grade": "Comparative D plate · fan divisions provisional"
+   "grade": "Comparative C D E plates · sealed casing · duct details inferred"
   },
   {
    "id": "D012",
@@ -20801,7 +20802,6 @@
    ],
    "access": [
     "X820",
-    "X822",
     "X1132",
     "X1597",
     "X1599",
@@ -20840,7 +20840,6 @@
    ],
    "access": [
     "X821",
-    "X823",
     "X1133",
     "X1598",
     "X1600",
@@ -20965,11 +20964,11 @@
   {
    "id": "D054",
    "deck": "D",
-   "name": "No. 5 hatch trunk and adjacent cabins · reserve",
-   "kind": "S",
+   "name": "No. 5 hatch trunk",
+   "kind": "V",
    "box": [
     187.15,
-    191.57999999999998,
+    190.9476,
     -2.9,
     2.9
    ],
@@ -20981,19 +20980,34 @@
      -7.0818
     ],
     [
-     191.57999999999998,
+     188.4159,
      -2.9,
      2.9,
-     -7.0284
+     -7.0665
+    ],
+    [
+     189.6817,
+     -2.9,
+     2.9,
+     -7.0513
+    ],
+    [
+     190.9476,
+     -2.9,
+     2.9,
+     -7.036
     ]
    ],
    "access": [
-    "X126",
-    "X822",
-    "X823"
+    "X126"
    ],
-   "grade": "estimate · projected hatch",
-   "group": "D038"
+   "grade": "Cargo opening projected from C · adjacent enclosed strip unidentified",
+   "returnBox": [
+    190.9476,
+    193.03,
+    0,
+    0.9
+   ]
   },
   {
    "id": "D055",
@@ -21262,12 +21276,12 @@
     ]
    ],
    "access": [
-    "X202",
-    "X203",
     "X1066",
     "X1235",
     "X1668",
-    "X1669"
+    "X1669",
+    "X1734",
+    "X1735"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -21275,51 +21289,46 @@
   {
    "id": "D059",
    "deck": "D",
-   "name": "Afterpeak stores",
-   "kind": "H",
+   "name": "Stern centre enclosure · use unknown",
+   "kind": "S",
    "box": [
-    217,
-    222,
-    -14,
-    14
+    216.02,
+    220.0,
+    -1.08,
+    1.08
    ],
    "strip": [
     [
-     217.0,
-     -5.3012,
-     5.3012,
-     -6.6356
+     216.02,
+     -1.08,
+     1.08,
+     -6.6521
     ],
     [
-     218.25,
-     -4.7091,
-     4.7091,
-     -6.6139
+     217.3467,
+     -1.08,
+     1.08,
+     -6.6298
     ],
     [
-     219.5,
-     -3.9949,
-     3.9949,
-     -6.5894
+     218.6733,
+     -1.08,
+     1.08,
+     -6.6056
     ],
     [
-     220.75,
-     -2.8693,
-     2.8693,
-     -6.5649
-    ],
-    [
-     222.0,
-     -1.8162,
-     1.8162,
-     -6.5404
+     220.0,
+     -1.08,
+     1.08,
+     -6.5796
     ]
    ],
    "access": [
+    "X202",
+    "X203",
     "X1066"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "D plate · C–E ladder passes through · D landing unconfirmed"
   },
   {
    "id": "D060",
@@ -59121,8 +59130,7 @@
     "X1610",
     "X1611",
     "X1612",
-    "X1613",
-    "X1644"
+    "X1613"
    ],
    "grade": "Love 006 · comparative D and E · fit inferred",
    "returnBox": [
@@ -59144,72 +59152,64 @@
    "name": "Second-class cross passage between hatches",
    "kind": "R",
    "box": [
-    191.57999999999998,
-    192.38,
+    193.03,
+    193.83,
     -2.9,
     2.9
    ],
    "strip": [
     [
-     191.58,
+     193.03,
      -2.9,
      2.9,
-     -7.0284
+     -7.0109
     ],
     [
-     192.38,
+     193.83,
      -2.9,
      2.9,
-     -7.0187
+     -7.0012
     ]
    ],
    "access": [
+    "X822",
+    "X823",
     "X1597",
-    "X1598"
+    "X1598",
+    "X1732",
+    "X1733"
    ],
-   "grade": "D plate · opening fitted"
+   "grade": "Comparative D plate · fitted between the projected hatch faces"
   },
   {
    "id": "D086",
    "deck": "D",
-   "name": "No. 6 hatch trunk and adjacent cabins · reserve",
-   "kind": "S",
+   "name": "No. 6 hatch trunk",
+   "kind": "V",
    "box": [
-    192.38,
+    195.912,
     198.96,
     -2.9,
     2.9
    ],
    "strip": [
     [
-     192.38,
+     195.912,
      -2.9,
      2.9,
-     -7.0187
+     -6.9761
     ],
     [
-     193.696,
+     196.928,
      -2.9,
      2.9,
-     -7.0028
+     -6.9638
     ],
     [
-     195.012,
+     197.944,
      -2.9,
      2.9,
-     -6.9869
-    ],
-    [
-     196.328,
-     -2.9,
-     2.9,
-     -6.971
-    ],
-    [
-     197.644,
-     -2.9,
-     2.9,
-     -6.9552
+     -6.9515
     ],
     [
      198.96,
@@ -59221,7 +59221,13 @@
    "access": [
     "X127"
    ],
-   "grade": "estimate · projected hatch"
+   "grade": "Cargo opening projected from C · adjacent enclosed strip unidentified",
+   "returnBox": [
+    193.83,
+    195.912,
+    0,
+    0.9
+   ]
   },
   {
    "id": "D087",
@@ -59252,7 +59258,9 @@
     "X1599",
     "X1698",
     "X1699",
-    "X1700"
+    "X1700",
+    "X1728",
+    "X1729"
    ],
    "grade": "D plate · end and reveal inferred"
   },
@@ -59285,7 +59293,9 @@
     "X1600",
     "X1705",
     "X1706",
-    "X1707"
+    "X1707",
+    "X1730",
+    "X1731"
    ],
    "grade": "D plate · end and reveal inferred"
   },
@@ -59436,86 +59446,74 @@
   {
    "id": "D093",
    "deck": "D",
-   "name": "Second-class rooms by No. 4 hatch · port",
-   "kind": "C",
+   "name": "No. 4 hatch trunk · port",
+   "kind": "V",
    "box": [
     176.03,
-    179.295,
-    -14,
-    -4.25
+    177.8812,
+    -8.8632,
+    -6.12
    ],
    "strip": [
     [
      176.03,
-     -13.1449,
-     -4.25,
+     -8.8632,
+     -6.12,
      -7.216
     ],
     [
-     177.1183,
-     -13.0638,
-     -4.25,
-     -7.2029
+     176.9556,
+     -8.8632,
+     -6.12,
+     -7.2049
     ],
     [
-     178.2067,
-     -12.982,
-     -4.25,
-     -7.1898
-    ],
-    [
-     179.295,
-     -12.8956,
-     -4.25,
-     -7.1766
+     177.8812,
+     -8.8632,
+     -6.12,
+     -7.1937
     ]
    ],
    "access": [
     "X124"
    ],
-   "grade": "estimate · unentered accommodation"
+   "grade": "Study 321 · closed cargo projection · alignment unresolved"
   },
   {
    "id": "D094",
    "deck": "D",
-   "name": "Second-class rooms by No. 4 hatch · starboard",
-   "kind": "C",
+   "name": "No. 4 hatch trunk · starboard",
+   "kind": "V",
    "box": [
     176.03,
-    179.295,
-    4.25,
-    14
+    177.8812,
+    6.12,
+    8.8632
    ],
    "strip": [
     [
      176.03,
-     4.25,
-     13.1449,
+     6.12,
+     8.8632,
      -7.216
     ],
     [
-     177.1183,
-     4.25,
-     13.0638,
-     -7.2029
+     176.9556,
+     6.12,
+     8.8632,
+     -7.2049
     ],
     [
-     178.2067,
-     4.25,
-     12.982,
-     -7.1898
-    ],
-    [
-     179.295,
-     4.25,
-     12.8956,
-     -7.1766
+     177.8812,
+     6.12,
+     8.8632,
+     -7.1937
     ]
    ],
    "access": [
     "X125"
    ],
-   "grade": "estimate · unentered accommodation"
+   "grade": "Study 321 · closed cargo projection · alignment unresolved"
   },
   {
    "id": "D095",
@@ -59850,8 +59848,8 @@
   {
    "id": "D104",
    "deck": "D",
-   "name": "Starboard return forward of D-43 · reserve",
-   "kind": "C",
+   "name": "Starboard recess · use unknown",
+   "kind": "S",
    "box": [
     26.88,
     28.792,
@@ -59875,7 +59873,7 @@
    "access": [
     "X1644"
    ],
-   "grade": "Love 006 · limits uncertain"
+   "grade": "Love 006 · alley opening · use unknown"
   },
   {
    "id": "D105",
@@ -63960,6 +63958,414 @@
     "X1727"
    ],
    "grade": "Comparative D plate · fit and berth layout inferred"
+  },
+  {
+   "id": "D197",
+   "deck": "D",
+   "name": "Second-class cabin · port 1A",
+   "kind": "C",
+   "box": [
+    177.96120000000002,
+    179.345,
+    -8.8632,
+    -4.3
+   ],
+   "strip": [
+    [
+     176.09,
+     -6.04,
+     -4.3,
+     -7.2153
+    ],
+    [
+     177.9611,
+     -6.04,
+     -4.3,
+     -7.1927
+    ],
+    [
+     177.9612,
+     -8.8632,
+     -4.3,
+     -7.1927
+    ],
+    [
+     179.345,
+     -8.8632,
+     -4.3,
+     -7.176
+    ]
+   ],
+   "access": [
+    "X1728"
+   ],
+   "grade": "Comparative D plate · candidate cabin · fit around No. 4 inferred",
+   "returnBox": [
+    176.09,
+    177.9612,
+    -6.04,
+    -4.3
+   ]
+  },
+  {
+   "id": "D198",
+   "deck": "D",
+   "name": "Second-class cabin · port 1B",
+   "kind": "C",
+   "box": [
+    176.09,
+    179.345,
+    -12.75,
+    -8.943200000000001
+   ],
+   "strip": [
+    [
+     176.09,
+     -12.75,
+     -8.9432,
+     -7.2153
+    ],
+    [
+     177.175,
+     -12.75,
+     -8.9432,
+     -7.2022
+    ],
+    [
+     178.26,
+     -12.75,
+     -8.9432,
+     -7.1891
+    ],
+    [
+     179.345,
+     -12.75,
+     -8.9432,
+     -7.176
+    ]
+   ],
+   "access": [
+    "X1729"
+   ],
+   "grade": "Comparative D plate · candidate cabin · fit around No. 4 inferred"
+  },
+  {
+   "id": "D199",
+   "deck": "D",
+   "name": "Second-class cabin · starboard 1A",
+   "kind": "C",
+   "box": [
+    177.96120000000002,
+    179.345,
+    4.3,
+    8.8632
+   ],
+   "strip": [
+    [
+     176.09,
+     4.3,
+     6.04,
+     -7.2153
+    ],
+    [
+     177.9611,
+     4.3,
+     6.04,
+     -7.1927
+    ],
+    [
+     177.9612,
+     4.3,
+     8.8632,
+     -7.1927
+    ],
+    [
+     179.345,
+     4.3,
+     8.8632,
+     -7.176
+    ]
+   ],
+   "access": [
+    "X1730"
+   ],
+   "grade": "Comparative D plate · candidate cabin · fit around No. 4 inferred",
+   "returnBox": [
+    176.09,
+    177.9612,
+    4.3,
+    6.04
+   ]
+  },
+  {
+   "id": "D200",
+   "deck": "D",
+   "name": "Second-class cabin · starboard 1B",
+   "kind": "C",
+   "box": [
+    176.09,
+    179.345,
+    8.943200000000001,
+    12.75
+   ],
+   "strip": [
+    [
+     176.09,
+     8.9432,
+     12.75,
+     -7.2153
+    ],
+    [
+     177.175,
+     8.9432,
+     12.75,
+     -7.2022
+    ],
+    [
+     178.26,
+     8.9432,
+     12.75,
+     -7.1891
+    ],
+    [
+     179.345,
+     8.9432,
+     12.75,
+     -7.176
+    ]
+   ],
+   "access": [
+    "X1731"
+   ],
+   "grade": "Comparative D plate · candidate cabin · fit around No. 4 inferred"
+  },
+  {
+   "id": "D201",
+   "deck": "D",
+   "name": "Second-class cabin · port inner forward",
+   "kind": "C",
+   "box": [
+    190.9476,
+    193.03,
+    -2.85,
+    -0.04
+   ],
+   "strip": [
+    [
+     190.9476,
+     -2.85,
+     -0.04,
+     -7.036
+    ],
+    [
+     191.9888,
+     -2.85,
+     -0.04,
+     -7.0234
+    ],
+    [
+     193.03,
+     -2.85,
+     -0.04,
+     -7.0109
+    ]
+   ],
+   "access": [
+    "X822"
+   ],
+   "grade": "Comparative D plate · berth numeral read · fit and swing inferred"
+  },
+  {
+   "id": "D202",
+   "deck": "D",
+   "name": "Second-class cabin · starboard inner forward",
+   "kind": "C",
+   "box": [
+    190.9476,
+    193.03,
+    0.9400000000000001,
+    2.85
+   ],
+   "strip": [
+    [
+     190.9476,
+     0.94,
+     2.85,
+     -7.036
+    ],
+    [
+     191.9888,
+     0.94,
+     2.85,
+     -7.0234
+    ],
+    [
+     193.03,
+     0.94,
+     2.85,
+     -7.0109
+    ]
+   ],
+   "access": [
+    "X823"
+   ],
+   "grade": "Comparative D plate · berth numeral read · fit and swing inferred"
+  },
+  {
+   "id": "D203",
+   "deck": "D",
+   "name": "Second-class cabin · port inner after",
+   "kind": "C",
+   "box": [
+    193.83,
+    195.912,
+    -2.85,
+    -0.04
+   ],
+   "strip": [
+    [
+     193.83,
+     -2.85,
+     -0.04,
+     -7.0012
+    ],
+    [
+     194.871,
+     -2.85,
+     -0.04,
+     -6.9886
+    ],
+    [
+     195.912,
+     -2.85,
+     -0.04,
+     -6.9761
+    ]
+   ],
+   "access": [
+    "X1732"
+   ],
+   "grade": "Comparative D plate · berth numeral read · fit and swing inferred"
+  },
+  {
+   "id": "D204",
+   "deck": "D",
+   "name": "Second-class cabin · starboard inner after",
+   "kind": "C",
+   "box": [
+    193.83,
+    195.912,
+    0.9400000000000001,
+    2.85
+   ],
+   "strip": [
+    [
+     193.83,
+     0.94,
+     2.85,
+     -7.0012
+    ],
+    [
+     194.871,
+     0.94,
+     2.85,
+     -6.9886
+    ],
+    [
+     195.912,
+     0.94,
+     2.85,
+     -6.9761
+    ]
+   ],
+   "access": [
+    "X1733"
+   ],
+   "grade": "Comparative D plate · berth numeral read · fit and swing inferred"
+  },
+  {
+   "id": "D205",
+   "deck": "D",
+   "name": "Third-class stern cabin · port",
+   "kind": "C",
+   "box": [
+    217.0,
+    219.3,
+    -3.56,
+    -1.08
+   ],
+   "strip": [
+    [
+     217.0,
+     -3.56,
+     -1.08,
+     -6.6356
+    ],
+    [
+     218.15,
+     -3.56,
+     -1.08,
+     -6.6159
+    ],
+    [
+     219.3,
+     -3.56,
+     -1.08,
+     -6.5933
+    ]
+   ],
+   "access": [
+    "X1734"
+   ],
+   "grade": "D plate and inquiry · stern cabin inferred · capacity unknown",
+   "returnBox": [
+    219.3,
+    220.0,
+    -3.02,
+    -1.08
+   ]
+  },
+  {
+   "id": "D206",
+   "deck": "D",
+   "name": "Third-class stern cabin · starboard",
+   "kind": "C",
+   "box": [
+    217.0,
+    219.3,
+    1.08,
+    3.56
+   ],
+   "strip": [
+    [
+     217.0,
+     1.08,
+     3.56,
+     -6.6356
+    ],
+    [
+     218.15,
+     1.08,
+     3.56,
+     -6.6159
+    ],
+    [
+     219.3,
+     1.08,
+     3.56,
+     -6.5933
+    ]
+   ],
+   "access": [
+    "X1735"
+   ],
+   "grade": "D plate and inquiry · stern cabin inferred · capacity unknown",
+   "returnBox": [
+    219.3,
+    220.0,
+    1.08,
+    3.02
+   ]
   }
  ],
  "links": [
@@ -68903,8 +69309,8 @@
   },
   {
    "id": "X202",
-   "kind": "proposed",
-   "name": "Steering access",
+   "kind": "review",
+   "name": "Peak ladder · no D landing established",
    "points": [
     [
      "C",
@@ -68918,16 +69324,16 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Exhibit 14b · store below D · passage through D unproven",
    "spaces": [
     "C075",
-    "D058"
+    "D059"
    ]
   },
   {
    "id": "X203",
-   "kind": "proposed",
-   "name": "Steering access",
+   "kind": "review",
+   "name": "Peak ladder · no D landing established",
    "points": [
     [
      "D",
@@ -68941,9 +69347,9 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Exhibit 14b · store below D · passage through D unproven",
    "spaces": [
-    "D058",
+    "D059",
     "E086"
    ]
   },
@@ -80839,41 +81245,43 @@
   },
   {
    "id": "X822",
-   "kind": "review",
-   "name": "Bath and lavatory access unresolved",
+   "kind": "door",
+   "name": "Second-class cabin · port inner forward",
    "points": [
     [
      "D",
-     191.57999999999998,
-     -2.9
+     193.03,
+     -1.46,
+     "j"
     ]
    ],
-   "grade": "former D054 service reservation · unresolved",
-   "width": null,
+   "grade": "Comparative D plate · cross passage entrance · axis and swing estimated",
+   "width": 0.7,
    "spaces": [
-    "D054",
-    "D049"
+    "D085",
+    "D201"
    ],
-   "face": "p"
+   "face": "a"
   },
   {
    "id": "X823",
-   "kind": "review",
-   "name": "Bath and lavatory access unresolved",
+   "kind": "door",
+   "name": "Second-class cabin · starboard inner forward",
    "points": [
     [
      "D",
-     191.57999999999998,
-     2.9
+     193.03,
+     2.235,
+     "j"
     ]
    ],
-   "grade": "former D054 service reservation · unresolved",
-   "width": null,
+   "grade": "Comparative D plate · cross passage entrance · axis and swing estimated",
+   "width": 0.7,
    "spaces": [
-    "D054",
-    "D050"
+    "D085",
+    "D202"
    ],
-   "face": "s"
+   "face": "a"
   },
   {
    "id": "X824",
@@ -85450,20 +85858,20 @@
   },
   {
    "id": "X1066",
-   "kind": "door",
-   "name": "Afterpeak stores",
+   "kind": "review",
+   "name": "Stern centre enclosure · closure unresolved",
    "points": [
     [
      "D",
-     217,
-     0.0
+     216.02,
+     0
     ]
    ],
-   "grade": "inferred",
+   "grade": "Comparative D plate · no through door established",
    "width": null,
    "spaces": [
-    "D059",
-    "D058"
+    "D058",
+    "D059"
    ],
    "face": "f"
   },
@@ -95504,7 +95912,7 @@
    "points": [
     [
      "D",
-     191.98,
+     193.43,
      -2.9
     ]
    ],
@@ -95523,7 +95931,7 @@
    "points": [
     [
      "D",
-     191.98,
+     193.43,
      2.9
     ]
    ],
@@ -96420,22 +96828,23 @@
    "id": "X1643"
   },
   {
-   "kind": "review",
-   "name": "Unresolved return beside D-43",
+   "kind": "door",
+   "name": "Starboard recess · use unknown",
    "points": [
     [
      "D",
-     26.88,
-     4.52
+     27.4,
+     5.42,
+     "d"
     ]
    ],
-   "grade": "reserve boundary only · access unknown",
-   "width": null,
+   "grade": "Love 006 · opening at alley · width and swing estimated",
+   "width": 0.7,
    "spaces": [
     "D104",
-    "D084"
+    "D008"
    ],
-   "face": "f",
+   "face": "s",
    "id": "X1644"
   },
   {
@@ -96620,7 +97029,7 @@
      "d"
     ]
    ],
-   "grade": "Comparative plate only · no passenger way",
+   "grade": "No D Deck approach established · maintenance review only",
    "width": null,
    "spaces": [
     "D011"
@@ -98075,6 +98484,166 @@
    "face": "f",
    "grade": "Comparative D plate · working position and swing inferred",
    "id": "X1727"
+  },
+  {
+   "id": "X1728",
+   "kind": "door",
+   "name": "Second-class cabin · port 1A",
+   "spaces": [
+    "D087",
+    "D197"
+   ],
+   "points": [
+    [
+     "D",
+     179.345,
+     -8.3,
+     "j"
+    ]
+   ],
+   "face": "a",
+   "width": 0.7,
+   "grade": "Comparative D plate · branch-side axis and swing fitted"
+  },
+  {
+   "id": "X1729",
+   "kind": "door",
+   "name": "Second-class cabin · port 1B",
+   "spaces": [
+    "D087",
+    "D198"
+   ],
+   "points": [
+    [
+     "D",
+     179.345,
+     -10.43,
+     "j"
+    ]
+   ],
+   "face": "a",
+   "width": 0.7,
+   "grade": "Comparative D plate · branch-side axis and swing fitted"
+  },
+  {
+   "id": "X1730",
+   "kind": "door",
+   "name": "Second-class cabin · starboard 1A",
+   "spaces": [
+    "D088",
+    "D199"
+   ],
+   "points": [
+    [
+     "D",
+     179.345,
+     8.3,
+     "j"
+    ]
+   ],
+   "face": "a",
+   "width": 0.7,
+   "grade": "Comparative D plate · branch-side axis and swing fitted"
+  },
+  {
+   "id": "X1731",
+   "kind": "door",
+   "name": "Second-class cabin · starboard 1B",
+   "spaces": [
+    "D088",
+    "D200"
+   ],
+   "points": [
+    [
+     "D",
+     179.345,
+     10.43,
+     "j"
+    ]
+   ],
+   "face": "a",
+   "width": 0.7,
+   "grade": "Comparative D plate · branch-side axis and swing fitted"
+  },
+  {
+   "kind": "door",
+   "name": "Second-class cabin · port inner after",
+   "points": [
+    [
+     "D",
+     193.83,
+     -1.46,
+     "j"
+    ]
+   ],
+   "width": 0.7,
+   "grade": "Comparative D plate · cross passage entrance · axis and swing estimated",
+   "spaces": [
+    "D085",
+    "D203"
+   ],
+   "face": "f",
+   "id": "X1732"
+  },
+  {
+   "kind": "door",
+   "name": "Second-class cabin · starboard inner after",
+   "points": [
+    [
+     "D",
+     193.83,
+     2.235,
+     "j"
+    ]
+   ],
+   "width": 0.7,
+   "grade": "Comparative D plate · cross passage entrance · axis and swing estimated",
+   "spaces": [
+    "D085",
+    "D204"
+   ],
+   "face": "f",
+   "id": "X1733"
+  },
+  {
+   "id": "X1734",
+   "kind": "door",
+   "name": "Third-class stern cabin · port",
+   "spaces": [
+    "D058",
+    "D205"
+   ],
+   "points": [
+    [
+     "D",
+     217.0,
+     -2.29,
+     "V"
+    ]
+   ],
+   "face": "f",
+   "width": 0.7,
+   "grade": "D plate · swing and offset fitted"
+  },
+  {
+   "id": "X1735",
+   "kind": "door",
+   "name": "Third-class stern cabin · starboard",
+   "spaces": [
+    "D058",
+    "D206"
+   ],
+   "points": [
+    [
+     "D",
+     217.0,
+     2.29,
+     "V"
+    ]
+   ],
+   "face": "f",
+   "width": 0.7,
+   "grade": "D plate · swing and offset fitted"
   }
  ]
 }

@@ -404,10 +404,10 @@ X200,proposed,Turbine access,inferred,,Orlop021 Hold018,1,Orlop,151,-6,
 X200,proposed,Turbine access,inferred,,Orlop021 Hold018,2,Hold,151,-6,
 X201,proposed,Cold stores,inferred,,G054 Orlop024,1,G,170,5,
 X201,proposed,Cold stores,inferred,,G054 Orlop024,2,Orlop,170,5,
-X202,proposed,Steering access,inferred,,C075 D058,1,C,216.5,0,
-X202,proposed,Steering access,inferred,,C075 D058,2,D,216.5,0,
-X203,proposed,Steering access,inferred,,D058 E086,1,D,216.5,0,
-X203,proposed,Steering access,inferred,,D058 E086,2,E,216.5,0,
+X202,review,Peak ladder · no D landing established,Exhibit 14b · store below D · passage through D unproven,,C075 D059,1,C,216.5,0,
+X202,review,Peak ladder · no D landing established,Exhibit 14b · store below D · passage through D unproven,,C075 D059,2,D,216.5,0,
+X203,review,Peak ladder · no D landing established,Exhibit 14b · store below D · passage through D unproven,,D059 E086,1,D,216.5,0,
+X203,review,Peak ladder · no D landing established,Exhibit 14b · store below D · passage through D unproven,,D059 E086,2,E,216.5,0,
 X204,proposed,Steering access,inferred,,E086 F074,1,E,216.5,0,
 X204,proposed,Steering access,inferred,,E086 F074,2,F,216.5,0,
 X205,proposed,Steering access,inferred,,F074 G068,1,F,216.5,0,
@@ -1145,8 +1145,8 @@ X818,door,First-class dining entrance · starboard,inferred,,D020 D021,1,D,80.15
 X819,door,Isolation ward,model · comparative service fit inferred,0.94,D080 D043,1,D,152.72,8.16,d
 X820,review,Second-class room access unresolved,former cabin-bank reservation · entrance unresolved,,D051 D049,1,D,187.495,-4.25,
 X821,review,Second-class room access unresolved,former cabin-bank reservation · entrance unresolved,,D052 D050,1,D,187.495,4.25,
-X822,review,Bath and lavatory access unresolved,former D054 service reservation · unresolved,,D054 D049,1,D,191.58,-2.9,
-X823,review,Bath and lavatory access unresolved,former D054 service reservation · unresolved,,D054 D050,1,D,191.58,2.9,
+X822,door,Second-class cabin · port inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D201,1,D,193.03,-1.46,j
+X823,door,Second-class cabin · starboard inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D202,1,D,193.03,2.235,j
 X824,door,Firemen’s stair and hatch trunk,inferred,,E006 E005,1,E,-1.9566,-3,
 X825,door,Firemen’s stair and hatch trunk,inferred,,E006 E007,1,E,-1.9566,3,
 X826,door,Third-class forward lavatories · port,inferred,,E008 E010,1,E,12.96,-8.0,
@@ -1389,7 +1389,7 @@ X1062,door,Larder,model · comparative service fit inferred,0.94,D029 D035,1,D,1
 X1063,door,Dispensary and surgery,model · comparative service fit inferred,0.94,D080 D038,1,D,143,6.52,d
 X1064,door,D Deck · Port after stair return,model · comparative D plan · swing and width inferred,0.86,D055 D057,1,D,208.58,-4.4,V
 X1065,door,D Deck · Starboard after stair return,model · comparative D plan · swing and width inferred,0.86,D056 D057,1,D,208.58,4.4,V
-X1066,door,Afterpeak stores,inferred,,D059 D058,1,D,217,0.0,
+X1066,review,Stern centre enclosure · closure unresolved,Comparative D plate · no through door established,,D058 D059,1,D,216.02,0,
 X1067,door,Trimmers’ watch · forward,inferred,,E002 E003,1,E,-16.35,-2.97,
 X1068,door,Third-class permanent rooms,inferred,,E042 E010,1,E,15.7,10.76,
 X1069,review,Reciprocating engine access,casing overlap · no through route established,,E060 E061,1,E,122.5,0.8477,
@@ -1944,8 +1944,8 @@ X1593,door,A-8,model · 14b · threshold and swing inferred,0.776,A028,1,A,28.50
 X1594,door,A-9,model · 14b · threshold and swing inferred,0.776,A029,1,A,29.4236,5.12,A
 X1595,open edge,First-class forward cross passage,model · Love 006 · fit inferred,0.92,D084 D007,1,D,26.38,-5.51,
 X1596,open edge,Racquets stair head · open passage,Love 006 · landing division fitted,0.92,D084 D066,1,D,26.38,4.22,
-X1597,open edge,Second-class cross passage between hatches,model · D plate · crossing inferred,0.72,D085 D049,1,D,191.98,-2.9,
-X1598,open edge,Second-class cross passage between hatches,model · D plate · crossing inferred,0.72,D085 D050,1,D,191.98,2.9,
+X1597,open edge,Second-class cross passage between hatches,model · D plate · crossing inferred,0.72,D085 D049,1,D,193.43,-2.9,
+X1598,open edge,Second-class cross passage between hatches,model · D plate · crossing inferred,0.72,D085 D050,1,D,193.43,2.9,
 X1599,threshold,Second-class side passage 1 · port,model · D plate · crossing mark · closure unresolved,0.81,D087 D049,1,D,179.8,-4.25,
 X1600,threshold,Second-class side passage 1 · starboard,model · D plate · crossing mark · closure unresolved,0.81,D088 D050,1,D,179.8,4.25,
 X1601,open edge,Second-class side passage 2 · port,model · D plate · alignment to shell light inferred,0.81,D089 D049,1,D,188.0,-4.25,
@@ -1991,7 +1991,7 @@ X1640,door,D-15,Love 006 · fitted entry and hand,0.8,D115 D141,1,D,27.685,7.86,
 X1641,door,D-17,Love 006 · fitted entry and hand,0.8,D115 D142,1,D,27.685,11.78,d
 X1642,door,D-19,Love 006 · fitted entry and hand,0.8,D115 D116,1,D,28.515,7.86,d
 X1643,door,D-21,Love 006 · fitted entry and hand,0.8,D115 D143,1,D,28.515,10.69,d
-X1644,review,Unresolved return beside D-43,reserve boundary only · access unknown,,D104 D084,1,D,26.88,4.52,
+X1644,door,Starboard recess · use unknown,Love 006 · opening at alley · width and swing estimated,0.7,D104 D008,1,D,27.4,5.42,d
 X1645,door,D-50,model · Love 006 · width and hinge inferred,0.7,D117 D007,1,D,42.087,-5.51,
 X1646,door,D-48,model · Love 006 · width and hinge inferred,0.7,D118 D007,1,D,38.875,-5.51,
 X1647,door,D-46,model · Love 006 · width and hinge inferred,0.7,D119 D007,1,D,35.671,-5.51,
@@ -2001,7 +2001,7 @@ X1650,door,D-49,model · Love 006 · width and hinge inferred,0.7,D122 D008,1,D,
 X1651,door,D-47,model · Love 006 · width and hinge inferred,0.7,D123 D008,1,D,37.464,5.42,
 X1652,door,D-45,model · Love 006 · width and hinge inferred,0.7,D124 D008,1,D,34.322,5.42,
 X1653,door,D-43,model · Love 006 · width and hinge inferred,0.7,D125 D008,1,D,31.197,5.42,
-X1654,review,Forward uptake · service access unresolved,Comparative plate only · no passenger way,,D011,1,D,41.78,0,d
+X1654,review,Forward uptake · service access unresolved,No D Deck approach established · maintenance review only,,D011,1,D,41.78,0,d
 X1655,open edge,Bath opening,model · F layout · opening and closure inferred,1.04,F035 F080,1,F,55.98,8.9535,
 X1656,open edge,Bath opening,model · F layout · opening and closure inferred,0.86,F080 F081,1,F,55.31,10.0203,
 X1657,open edge,Dressing recess,model · F layout · entry inferred,1.15,F034 F035,1,F,63.34,7.15,
@@ -2075,3 +2075,11 @@ X1724,door,Second-class cabin · starboard 3B,Comparative D plate · working pos
 X1725,door,Second-class cabin · starboard 3C,Comparative D plate · working position and swing inferred,0.7,D092 D194,1,D,195.545,10.0,j
 X1726,door,Second-class bath · starboard 3E,Comparative D plate · working position and swing inferred,0.7,D092 D195,1,D,196.455,7.51,j
 X1727,door,Second-class cabin · starboard 3F,Comparative D plate · working position and swing inferred,0.7,D092 D196,1,D,196.455,9.55,j
+X1728,door,Second-class cabin · port 1A,Comparative D plate · branch-side axis and swing fitted,0.7,D087 D197,1,D,179.345,-8.3,j
+X1729,door,Second-class cabin · port 1B,Comparative D plate · branch-side axis and swing fitted,0.7,D087 D198,1,D,179.345,-10.43,j
+X1730,door,Second-class cabin · starboard 1A,Comparative D plate · branch-side axis and swing fitted,0.7,D088 D199,1,D,179.345,8.3,j
+X1731,door,Second-class cabin · starboard 1B,Comparative D plate · branch-side axis and swing fitted,0.7,D088 D200,1,D,179.345,10.43,j
+X1732,door,Second-class cabin · port inner after,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D203,1,D,193.83,-1.46,j
+X1733,door,Second-class cabin · starboard inner after,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D204,1,D,193.83,2.235,j
+X1734,door,Third-class stern cabin · port,D plate · swing and offset fitted,0.7,D058 D205,1,D,217.0,-2.29,V
+X1735,door,Third-class stern cabin · starboard,D plate · swing and offset fitted,0.7,D058 D206,1,D,217.0,2.29,V

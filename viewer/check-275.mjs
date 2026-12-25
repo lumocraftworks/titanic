@@ -153,9 +153,14 @@ function trial(end,exact){
  function overlap([k,a,b,l,r],[K,c,d,u,v]){
   return k===K&&Math.min(d,b)>Math.max(a,c)+.001&&Math.min(v,r)>Math.max(l,u)+.001
  }
- const old=[...D,...B,...J]
+ const old=[...D,...B,...J], contacts=[]
  for(let i=0;i<old.length;i++)for(let j=0;j<i;j++)if(overlap(boxes[i],boxes[j])&&!overlap(old[i],old[j]))
-  assert.fail('New overlap '+[boxes[i],boxes[j]])
+  contacts.push([boxes[i],boxes[j]])
+ // Only the 176.90 m counterfactual cuts across both forward beds beside No. 4.
+ assert.deepEqual(contacts,exact?[
+  [['j',176.248,178.192,-9.647,-8.993],['j',176.84,176.96,-12.94,-.86]],
+  [['j',176.248,178.192,8.993,9.647],['j',176.84,176.96,.86,12.94]]
+ ]:[])
  const leaves=nav.leaves.filter(d=>['B','d','j'].includes(d.level)).map(d=>{
   const byID={X352:front,X355:front,X387:end,X388:end,X392:pantry,X393:pantry,X394:kitchen,X373:kitchenDoor,X382:second}
   const byName={'Wine steward':110.86,'Bakehouse and bakers’ shop':141.08,'Larder':126.76,'Pantry scullery':126.76}

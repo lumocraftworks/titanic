@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="800" viewBox="0 0 1210 800" role="img">
+<title>D Deck · Inboard cabins and the stepped after boundary</title>
+<rect width="1210" height="800" fill="#fcfaf4"/>
+<style>text {font-family:Arial,sans-serif;fill:#17394a;font-size:16px}.heading {font-size:25px;font-weight:bold}.tag {font-size:15px;font-weight:bold}.small {font-size:14px}</style>
+<text x="44.0" y="48.0" text-anchor="start" class="heading">D Deck   /   Four rooms between the hatch trunks</text>
+<text x="1165.0" y="46.0" text-anchor="end" class="tag">PORT     ·     BOW ↑     ·     STARBOARD</text>
+<text x="380.0" y="91.0" text-anchor="middle" class="tag">FITTED PLAN     /     SCALE IN METRES</text>
+<rect x="48.2" y="390.4" width="663.6" height="63.2" fill="#c9e6e2" stroke="none"/>
+<rect x="48.2" y="129.7" width="102.7" height="584.6" fill="#c9e6e2" stroke="none"/>
+<rect x="609.1" y="129.7" width="102.7" height="584.6" fill="#c9e6e2" stroke="none"/>
+<rect x="163.3" y="129.7" width="433.4" height="96.2" fill="#ebdec8" stroke="#17394a"/>
+<text x="380.0" y="182.8" text-anchor="middle" class="tag">NO. 5     /     PROJECTED HATCH</text>
+<rect x="383.2" y="225.9" width="64.8" height="164.5" fill="#e3e9eb" stroke="none"/>
+<text x="415.6" y="314.1" text-anchor="middle" class="heading">?</text>
+<rect x="163.3" y="618.1" width="433.4" height="96.2" fill="#ebdec8" stroke="#17394a"/>
+<text x="380.0" y="671.2" text-anchor="middle" class="tag">NO. 6     /     PROJECTED HATCH</text>
+<rect x="383.2" y="453.6" width="64.8" height="164.5" fill="#e3e9eb" stroke="none"/>
+<text x="415.6" y="541.8" text-anchor="middle" class="heading">?</text>
+<rect x="154.8" y="230.6" width="222.0" height="156.6" fill="#fff" stroke="#17394a"/>
+<text x="265.4" y="313.9" text-anchor="middle" class="heading">4</text>
+<rect x="454.3" y="230.6" width="150.9" height="156.6" fill="#fff" stroke="#17394a"/>
+<text x="557.8" y="313.9" text-anchor="middle" class="heading">2</text>
+<rect x="154.8" y="456.8" width="222.0" height="156.6" fill="#fff" stroke="#17394a"/>
+<text x="265.4" y="540.0" text-anchor="middle" class="heading">4</text>
+<rect x="454.3" y="456.8" width="150.9" height="156.6" fill="#fff" stroke="#17394a"/>
+<text x="557.8" y="540.0" text-anchor="middle" class="heading">2</text>
+<rect x="158.2" y="232.1" width="51.7" height="153.6" fill="#557989" stroke="#17394a"/>
+<rect x="321.9" y="232.1" width="51.7" height="153.6" fill="#557989" stroke="#17394a"/>
+<rect x="236.0" y="234.2" width="57.4" height="34.0" fill="#a4d5c9" stroke="#17394a"/>
+<rect x="457.6" y="232.1" width="51.7" height="153.6" fill="#557989" stroke="#17394a"/>
+<rect x="527.9" y="234.2" width="57.4" height="34.0" fill="#a4d5c9" stroke="#17394a"/>
+<rect x="158.2" y="458.3" width="51.7" height="153.6" fill="#557989" stroke="#17394a"/>
+<rect x="321.9" y="458.3" width="51.7" height="153.6" fill="#557989" stroke="#17394a"/>
+<rect x="236.0" y="575.8" width="57.4" height="34.0" fill="#a4d5c9" stroke="#17394a"/>
+<rect x="457.6" y="458.3" width="51.7" height="153.6" fill="#557989" stroke="#17394a"/>
+<rect x="527.9" y="575.8" width="57.4" height="34.0" fill="#a4d5c9" stroke="#17394a"/>
+<path d="M237.0 390.4 H292.3" stroke="#ae4f1d" stroke-width="5"/>
+<path d="M528.9 390.4 H584.2" stroke="#ae4f1d" stroke-width="5"/>
+<path d="M237.0 453.6 H292.3" stroke="#ae4f1d" stroke-width="5"/>
+<path d="M528.9 453.6 H584.2" stroke="#ae4f1d" stroke-width="5"/>
+<text x="380.0" y="428.0" text-anchor="middle" class="normal">←     Cross passage     /     193.43 m     →</text>
+<path d="M48.2 742.0 H206.2" stroke="#17394a" stroke-width="4"/>
+<text x="127.2" y="765.0" text-anchor="middle" class="normal">2 m</text>
+<text x="710.0" y="751.0" text-anchor="end" class="small">Numbers give modeled sleeping places</text>
+<text x="710.0" y="771.0" text-anchor="end" class="small">?   Unidentified enclosed strip</text>
+<text x="765.0" y="92.0" text-anchor="start" class="tag">HOW TO READ THE FIT</text>
+<rect x="766.0" y="120.0" width="24.0" height="14.0" fill="#c9e6e2" stroke="none"/>
+<text x="807.0" y="133.0" text-anchor="start" class="normal">Alley or cross passage</text>
+<rect x="766.0" y="151.0" width="24.0" height="14.0" fill="#ae4f1d" stroke="none"/>
+<text x="807.0" y="164.0" text-anchor="start" class="normal">Opening with working door</text>
+<rect x="766.0" y="182.0" width="24.0" height="14.0" fill="#557989" stroke="none"/>
+<text x="807.0" y="195.0" text-anchor="start" class="normal">Two stacked berths</text>
+<rect x="766.0" y="213.0" width="24.0" height="14.0" fill="#a4d5c9" stroke="none"/>
+<text x="807.0" y="226.0" text-anchor="start" class="normal">Washstand against the end wall</text>
+<text x="765.0" y="285.0" text-anchor="start" class="tag">AFTER LIMITS     /     STATIONS IN METRES</text>
+<text x="765.0" y="315.0" text-anchor="start" class="normal">Frame projection and current model</text>
+<text x="765.0" y="363.0" text-anchor="start" class="tag">Outboard sanitary rooms</text>
+<rect x="765.0" y="380.0" width="67.0" height="12.0" fill="#ae4f1d" stroke="none"/>
+<text x="842.0" y="392.0" text-anchor="start" class="small">198.79</text>
+<rect x="765.0" y="405.0" width="81.6" height="12.0" fill="#557989" stroke="none"/>
+<text x="856.6" y="417.0" text-anchor="start" class="small">198.96</text>
+<text x="765.0" y="482.0" text-anchor="start" class="tag">Third-class entrance hall</text>
+<rect x="765.0" y="499.0" width="200.7" height="12.0" fill="#ae4f1d" stroke="none"/>
+<text x="975.7" y="511.0" text-anchor="start" class="small">200.36</text>
+<rect x="765.0" y="524.0" width="275.4" height="12.0" fill="#557989" stroke="none"/>
+<text x="1050.4" y="536.0" text-anchor="start" class="small">201.24</text>
+<text x="765.0" y="583.0" text-anchor="start" class="small">Orange   /   plate      •      Blue   /   model</text>
+<text x="765.0" y="612.0" text-anchor="start" class="small">Bar lengths measured from station 198.00 m.</text>
+<text x="765.0" y="662.0" text-anchor="start" class="normal">The bath end and the hall are different features.</text>
+<text x="765.0" y="687.0" text-anchor="start" class="normal">Shifting the entire after row to the hall would</text>
+<text x="765.0" y="712.0" text-anchor="start" class="normal">erase the stepped arrangement. Both limits</text>
+<text x="765.0" y="737.0" text-anchor="start" class="normal">remain provisional.</text>
+</svg>

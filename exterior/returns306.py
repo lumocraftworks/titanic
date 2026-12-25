@@ -3,7 +3,8 @@ INNER=2.90
 OUTER=4.25
 ENTRY=178.85
 MOUTH=1.20
-CROSS=191.98
+# Study 368 aligns the passage to the midpoint between projected hatch edges.
+CROSS=193.43
 BAND=.80
 LINING=.08
 CASE=187.15
@@ -54,9 +55,10 @@ def build(q,nav,area,solid,box):
     floor(-INNER,INNER,a,b)
     lid(-INNER,0,a,b)
     lid(0,INNER,a,b)
-    for s in (a,b):
-        surround(-INNER,INNER,s-LINING/2,s+LINING/2)
-        block('deck',-INNER,INNER,s-.06,s+.06,0,.105)
+    from rooms367 import build as fore_rooms
+    from rooms368 import build as inner_rooms
+    fore_rooms(q,nav,area,solid,box)
+    inner_rooms(q,nav,area,solid,box)
     from rooms364 import build as middle
     from rooms365 import build as after
     middle(q,nav,area,solid,box)

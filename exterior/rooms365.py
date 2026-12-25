@@ -119,23 +119,26 @@ def reveals(skin,register,sheer,deck,absolute):
     for k,b,c in banks():
         for s,u,v,x in [(189.85,b.b,191.03,L),(191.65 if k<0 else 191.70,191.03,MID,L),
                         (192.60,MID,193.05,L),(194.30,193.05,c.a,L),(197.65,c.b,END,LAST)]:
-            ports=register['port' if k<0 else 'starboard']['ports']
-            datum=deck(k*x,s,'j')-sheer(s)
-            [(h,d)]=[(h,d) for t,h,d in ports if t==s and 1.30<h-datum<1.80]
-            z=h+sheer(s)
-            lip=1.14*.383*d
-            rows=[]
-            for i in range(24):
-                p,r=cos(tau*i/24),sin(tau*i/24)
-                m=max(abs(p),abs(r))
-                t=s+p/m*((v-s) if p>0 else (s-u))
-                edge=(k*x,t,deck(k*x,t,'j')+1.325+1.445*r/m)
-                collar=(k*(skin.x(s+lip*p,z+lip*r)-.036),s+lip*p,z+lip*r)
-                def ring(W,H):return (k*(x-H),s+W*p,z-.097+W*r)
-                rows.append([collar,ring(.226,0),ring(.233,.018),ring(.237,0),edge])
-            for a,e in zip(rows[-1:]+rows[:-1],rows):
-                for j,mat in enumerate(('chalk','deck','deck','chalk')):
-                    absolute(mat,[a[j],a[j+1],e[j+1],e[j]][::k])
+            reveal(skin,register,sheer,deck,absolute,k,s,u,v,x)
+
+def reveal(skin,register,sheer,deck,absolute,k,s,u,v,x):
+    ports=register['port' if k<0 else 'starboard']['ports']
+    datum=deck(k*x,s,'j')-sheer(s)
+    [(h,d)]=[(h,d) for t,h,d in ports if t==s and 1.30<h-datum<1.80]
+    z=h+sheer(s)
+    lip=1.14*.383*d
+    rows=[]
+    for i in range(24):
+        p,r=cos(tau*i/24),sin(tau*i/24)
+        m=max(abs(p),abs(r))
+        t=s+p/m*((v-s) if p>0 else (s-u))
+        edge=(k*x,t,deck(k*x,t,'j')+1.325+1.445*r/m)
+        collar=(k*(skin.x(s+lip*p,z+lip*r)-.036),s+lip*p,z+lip*r)
+        def ring(W,H):return (k*(x-H),s+W*p,z-.097+W*r)
+        rows.append([collar,ring(.226,0),ring(.233,.018),ring(.237,0),edge])
+    for a,e in zip(rows[-1:]+rows[:-1],rows):
+        for j,mat in enumerate(('chalk','deck','deck','chalk')):
+            absolute(mat,[a[j],a[j+1],e[j+1],e[j]][::k])
 
 def outfit(q,nav,batches,deck):
     from fittings import Parts
@@ -148,25 +151,7 @@ def outfit(q,nav,batches,deck):
         part=Parts(batches,'Second365'+kind,'stern',(x,s,base),(k,0))
         def box(m,X,Y,Z,W,D,H):part.box(m,X,Y,Z,W,D,H,True)
         if kind=='Pair':
-            # Olympic E-89 and E-90 show open tiers, raised ends and
-            # a longitudinal privacy curtain runner. Length and rise fitted.
-            box('deck',0,0,.042,w-.07,d-.12,.258)
-            for j in (-1,1):
-                box('deck',w/2-.033,j*.45,.065,.02,.868,.21)
-                box('buff',w/2-.013,j*.45,.166,.019,.109,.023)
-            for h in (.30,1.36):
-                box('deck',0,0,h,w,d,.12)
-                box('chalk',0,0,h+.12,w-.032,d-.064,.127)
-                box('chalk',0,d/2-.251,h+.247,w-.111,.362,.087)
-                for j in (-1,1):
-                    y=j*(d/2-.024)
-                    box('deck',0,y,h+.12,w,.046,.252)
-                    box('deck',0,y,h+.372,w*.56,.046,.071)
-            for j in (-1,1):
-                y=j*(d/2-.027)
-                for u in (-1,1):box('deck',u*(w/2-.028),y,-.027,.052,.052,1.902)
-                box('buff',w/2-.027,y,2.415,.024,.024,.235)
-            part.rod('iron',(w/2-.027,-d/2+.02,2.42),(w/2-.027,d/2-.02,2.42),.013,True,6)
+            berth(part,w,d)
         elif kind=='Bath':
             # Curved enamel bath with a rolled rim and flared head.
             rings=[]
@@ -179,3 +164,25 @@ def outfit(q,nav,batches,deck):
         else:
             from rooms364 import washstand
             washstand(part,w,d)
+
+def berth(part,w,d):
+    def box(m,X,Y,Z,W,D,H):part.box(m,X,Y,Z,W,D,H,True)
+    # Olympic E-89 and E-90 show open tiers, raised ends and
+    # a longitudinal privacy curtain runner. Length and rise fitted.
+    box('deck',0,0,.042,w-.07,d-.12,.258)
+    for j in (-1,1):
+        box('deck',w/2-.033,j*.45,.065,.02,.868,.21)
+        box('buff',w/2-.013,j*.45,.166,.019,.109,.023)
+    for h in (.30,1.36):
+        box('deck',0,0,h,w,d,.12)
+        box('chalk',0,0,h+.12,w-.032,d-.064,.127)
+        box('chalk',0,d/2-.251,h+.247,w-.111,.362,.087)
+        for j in (-1,1):
+            y=j*(d/2-.024)
+            box('deck',0,y,h+.12,w,.046,.252)
+            box('deck',0,y,h+.372,w*.56,.046,.071)
+    for j in (-1,1):
+        y=j*(d/2-.027)
+        for u in (-1,1):box('deck',u*(w/2-.028),y,-.027,.052,.052,1.902)
+        box('buff',w/2-.027,y,2.415,.024,.024,.235)
+    part.rod('iron',(w/2-.027,-d/2+.02,2.42),(w/2-.027,d/2-.02,2.42),.013,True,6)

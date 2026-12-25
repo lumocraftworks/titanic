@@ -162,3 +162,11 @@ Use **DBATH363** or **LADIES363** for the [forward sanitary group](sprint363.md)
 Start at **SC364P3** in the [first tandem bank](sprint364.md), then **P2B365** and **P3D365** in the [after cabins and baths](sprint365.md). Check the rear boundary and reconcile the room count before assigning cabin numbers.
 
 Follow **HATCH366** to **RAILS366** on the [forward third-class promenade](sprint366.md). A section and an electrical plan are still needed to check the guard and fitting details.
+
+## D Deck access review, studies 367–370
+
+Walk from **SC367P2** beside [No. 4](sprint367.md) to **PF368** at the [inboard crossing](sprint368.md). The modeled count matches the inquiry’s 38 second-class rooms. Cabin identity, capacity and the inboard fit remain under review. The 1911 table and the 1912 inquiry differ.
+
+Inspect **RETURN369** for the [doorway forward of D-43](sprint369.md). Keep the uptake sealed. Check the upper casing against C-49, C-51, C-56 and C-58 before extending it through C.
+
+Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey](sprint370.md). The [point register](spaces/d370.csv) distinguishes route samples from door assemblies and historical evidence. Seek a stern section through the centre enclosure before considering a D ladder stop.
