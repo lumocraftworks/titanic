@@ -1,0 +1,34 @@
+id,point,kind,station_m,starboard_m,spaces,disposition,decision,comparison_horizontal_offset,study
+X121,3,hatch,-13.75,0.0,B001 C360 D072 E003 E004 F002 G002 G003 Orlop002,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X122,2,hatch,2.69,0.0,C011 D006 E006 F015 G005 Orlop003,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X123,2,hatch,9.3,0.0,C011 D006 E008 E009 F015 G008 Orlop005,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X124,3,hatch,176.8906,-7.4916,B045 C059 D093 E069 F061 G055 Orlop022,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X125,3,hatch,176.8906,7.4916,B046 C061 D094 E073 F062 G057 Orlop024,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X126,2,hatch,189.1188,0.0,C068 D054 E078 F068 G062 Orlop025,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X127,2,hatch,197.436,0.0,C068 D086 E078 F073 G067 Orlop026,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X130,2,lift,53.4,-1.84,E054 D013,Lift,Use call position 0.71 m forward of gate,,218
+X131,1,lift,53.4,-1.84,D013 C017,Lift,Use call position 0.71 m forward of gate,,218
+X134,2,lift,53.4,0.0,E054 D013,Lift,Use call position 0.71 m forward of gate,,218
+X135,1,lift,53.4,0.0,D013 C017,Lift,Use call position 0.71 m forward of gate,,218
+X138,2,lift,53.4,1.84,E054 D013,Lift,Use call position 0.71 m forward of gate,,218
+X139,1,lift,53.4,1.84,D013 C017,Lift,Use call position 0.71 m forward of gate,,218
+X143,2,lift,161.5,0.0,E067 D047,Lift,Use call position 1.13 m aft of gate,,218
+X144,1,lift,161.5,0.0,D047 C057,Lift,Use call position 1.13 m aft of gate,,218
+X183,2,proposed,128.0,5.0,E063 D029,Proposal,Unconfirmed emergency crossing in galley. Distinct from D037,,372
+X184,1,proposed,128.0,5.0,D029 C318,Proposal,Unconfirmed emergency crossing in galley. Distinct from D037,,372
+X190,1,proposed,114.0,-6.0,D023 E011,Proposal,Galley connection unproven. Nearby steward stair for comparison only,X390 (4.540 m),24
+X202,2,review,216.5,0.0,C075 D059,Peak,C to E ladder crosses D without a landing. Route inferred,,370
+X203,1,review,216.5,0.0,D059 E086,Peak,C to E ladder crosses D without a landing. Route inferred,,370
+X813,1,review,31.62,-6.74,D110 D007,Superseded,Use current passage door,X1630 (3.322 m),331
+X814,1,review,31.62,6.68,D116 D008,Superseded,Use current passage door,X1642 (3.322 m),331
+X820,1,review,187.495,-4.25,D051 D049,Superseded,Use current passage door,X1701 (0.901 m),364
+X821,1,review,187.495,4.25,D052 D050,Superseded,Use current passage door,X1708 (0.906 m),364
+X950,1,shell,51.5,-13.765218278706307,D012,Shell,Closed side door. No gangway to sea,,372
+X951,1,shell,55.1,-13.827880003074585,D012,Shell,Closed side door. No gangway to sea,,372
+X984,1,shell,51.5,13.765218278706307,D014,Shell,Closed side door. No gangway to sea,,372
+X985,1,shell,55.1,13.827880003074585,D014,Shell,Closed side door. No gangway to sea,,372
+X1056,1,review,34.71,-5.51,D119 D007,Superseded,Use current passage door,X1647 (0.961 m),326
+X1066,1,review,216.02,0.0,D058 D059,Peak,D059 closed. Centre door unresolved,,370
+X1086,1,review,18.33,-5.51,D065,Superseded,Use current passage door,X1680 (1.598 m),361
+X1235,1,proposed door,209.32,0.0,D057 D058,Bypass,Use both side returns around partition,X1668 (5.100 m) / X1669 (5.100 m),349
+X1654,1,review,41.78,0.0,D011,Uptake,No D passenger floor. Maintenance access unresolved,,369

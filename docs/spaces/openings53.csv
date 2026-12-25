@@ -961,3 +961,7 @@ X1732,Moving assembly,D,193.83,-1.46,Second-class cabin · port inner after,D085
 X1733,Moving assembly,D,193.83,2.235,Second-class cabin · starboard inner after,D085 D204,Comparative D plate · cross passage entrance · axis and swing estimated,1520,TandemLeaf331,,No reflected match
 X1734,Moving assembly,D,217.0,-2.29,Third-class stern cabin · port,D058 D205,D plate · swing and offset fitted,1522,TandemLeaf331,X1735,Matching families
 X1735,Moving assembly,D,217.0,2.29,Third-class stern cabin · starboard,D058 D206,D plate · swing and offset fitted,1523,TandemLeaf331,X1734,Matching families
+X1736,Moving assembly,D,212.1,-2.48,Third-class inner pair · port forward,D058 D207,D comparison · offset and hand fitted,1524,TandemLeaf331,X1738,Matching families
+X1737,Moving assembly,D,215.75,-2.48,Third-class inner pair · port aft,D058 D208,D comparison · offset and hand fitted,1525,TandemLeaf331,X1739,Matching families
+X1738,Moving assembly,D,212.1,2.48,Third-class inner pair · starboard forward,D058 D209,D comparison · offset and hand fitted,1526,TandemLeaf331,X1736,Matching families
+X1739,Moving assembly,D,215.75,2.48,Third-class inner pair · starboard aft,D058 D210,D comparison · offset and hand fitted,1527,TandemLeaf331,X1737,Matching families

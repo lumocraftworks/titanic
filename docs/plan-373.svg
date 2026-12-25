@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="790" viewBox="0 0 1210 790" role="img" aria-labelledby="title desc">
+<title id="title">Second-class D Deck cabin fittings, study 373</title>
+<desc id="desc">Aisle elevations of two stacked berths with an open curtain and a washstand with a right-hand bowl. The model dimensions are estimates guided by photographs of Olympic.</desc>
+<rect width="1210" height="790" fill="#fcfaf4"/>
+<style>
+ text{font:16px Arial,sans-serif;fill:#17394a}
+ .title{font-size:25px;font-weight:bold}.tag{font-size:15px;font-weight:bold}
+ .small{font-size:14px}.wood{fill:#e9d5b6;stroke:#17394a}
+ .pale{fill:#fff;stroke:#17394a}.trim{fill:#bc8b4a;stroke:#704d25}
+ .fabric{fill:#b4dcd5;stroke:#246f69}.line{fill:none;stroke:#17394a}
+ .lead{fill:none;stroke:#427f7a;stroke-width:1.5}
+</style>
+<text x="42" y="46" class="title">D Deck   /   Second-class cabin fittings</text>
+<text x="1165" y="44" text-anchor="end" class="tag">373    ·    AISLE ELEVATIONS</text>
+<text x="42" y="77">Olympic negatives G10779 and G10780 guide the forms. Dimensions in metres refer to the reconstruction.</text>
+<path d="M42 99H1165" stroke="#acbbb8"/>
+<text x="265" y="133" text-anchor="middle" class="tag">STACKED BERTHS</text>
+<text x="785" y="133" text-anchor="middle" class="tag">WASHSTAND</text>
+<!-- Both elevations share a 180 px/m scale with deck at y=646. -->
+<g transform="translate(265 646)">
+<path class="line" d="M-189 -482H189M-169 -481V-436H169V-481" stroke-width="3"/>
+<path class="trim" d="M-174 -482H-164V-474H-174ZM164 -482H174V-474H164Z"/>
+<rect class="wood" x="-164" y="-54" width="328" height="47"/>
+<g id="drawer"><rect class="wood" x="-159" y="-49" width="156" height="38"/><rect class="trim" x="-91" y="-32" width="20" height="4"/></g>
+<use href="#drawer" x="162"/>
+<g id="tier"><rect class="wood" x="-175" y="-76" width="350" height="22"/>
+<rect class="pale" x="-169" y="-98" width="338" height="22"/>
+<rect class="pale" x="97" y="-114" width="65" height="16"/>
+<rect class="wood" x="-175" y="-134" width="9" height="58"/>
+<rect class="wood" x="166" y="-134" width="9" height="58"/></g>
+<use href="#tier" y="-191"/>
+<rect class="wood" x="-83" y="-301" width="245" height="21"/>
+<g id="post"><rect class="wood" x="-175" y="-338" width="9" height="338"/><path class="wood" d="M-175 -338L-173 -347L-175 -354L-172 -357H-169L-166 -354L-168 -347L-166 -338Z"/></g>
+<use href="#post" x="341"/>
+<path class="fabric" d="M49 -430H154L148 -288L151 -215L151 -119H98L134 -215L110 -288Z"/>
+<path fill="none" stroke="#427f7a" d="M72 -430L119 -288L137 -215L111 -119M99 -430L129 -288L141 -215L127 -119M125 -430L138 -288L145 -215L142 -119"/>
+<rect class="wood" x="132" y="-219" width="20" height="8"/>
+<path class="line" d="M52 -430V-438M76 -430V-438M101 -430V-438M126 -430V-438M151 -430V-438" stroke-width="2"/>
+</g>
+<g transform="translate(785 646)">
+<rect class="wood" x="-63" y="-349" width="126" height="201"/>
+<rect class="wood" x="-62" y="-139" width="124" height="139"/>
+<rect class="pale" x="-65" y="-149" width="130" height="10"/>
+<rect class="wood" x="-58" y="-124" width="116" height="38"/>
+<rect class="wood" x="-58" y="-75" width="116" height="38"/>
+<path class="trim" d="M-8 -107H8V-103H-8ZM-8 -58H8V-54H-8Z"/>
+<rect class="wood" x="-32" y="-341" width="64" height="132"/>
+<rect x="-29" y="-337" width="58" height="124" fill="#d9e7ea" stroke="#17394a"/>
+<g id="rack"><path class="pale" d="M40 -281V-296L45 -303V-310H51V-303L55 -296V-281ZM43 -240L42 -254H54L53 -240Z"/>
+<rect class="wood" x="32" y="-288" width="31" height="11"/><rect class="wood" x="32" y="-247" width="31" height="11"/></g>
+<use href="#rack" x="-95"/>
+<rect class="wood" x="0" y="-186" width="62" height="37"/>
+<path class="trim" d="M14 -176H23V-173H14ZM28 -177H33V-171H28ZM39 -176H48V-173H39Z"/>
+<path class="pale" d="M0 -165H60L50 -149H10ZM-37 -161H-22L-25 -151H-35ZM-43 -151H-17V-149H-43Z"/>
+</g>
+<path class="line" d="M54 646H1158M90 665V677M90 671H440M440 665V677M720 665V677M720 671H850M850 665V677"/>
+<text x="265" y="697" text-anchor="middle">1.944</text>
+<text x="785" y="697" text-anchor="middle">0.726</text>
+<path class="lead" d="M393 209L459 182H480M425 348L458 322H480M411 431H480M836 345L892 310H913M807 405H913M822 489L889 466H913M753 492L862 550H913"/>
+<g class="small">
+<text x="488" y="187">Curtain rod at 2.42</text>
+<text x="488" y="327">Upper rail</text>
+<text x="488" y="436">Tie at 1.19</text>
+<text x="921" y="315">Carafe and shelf guard</text>
+<text x="921" y="410">Looking glass</text>
+<text x="921" y="471">Bowl on the occupant’s right</text>
+<text x="921" y="555">Dry tray and cup</text>
+</g>
+<path d="M42 719H1165" stroke="#acbbb8"/>
+<text x="42" y="750" class="small">Typical fit. The port 2C outer stack has a shorter upper rail beside the side light. Exact hardware and curtain positions remain uncertain.</text>
+</svg>

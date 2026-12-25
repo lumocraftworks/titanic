@@ -44,8 +44,11 @@ record('Boat034 A033 B011 C017 D013 E054 E055','forward Grand','INQ SB74 S25',
 record('C044 B032 A058','after Grand','S14 S19 S25','return profile and openings')
 record('Boat063 A053 B028 C038 D026 E059','service stair','INQ S24 S25',
        'landing offsets',model='0.9144 m flight')
-record('D037 B034','spiral only','S24 S25','C mouth and continuation above B unknown',
+record('B034','spiral only','S24 S25','C mouth and continuation above B unknown',
        model='1.88 m well')
+record('D037','spiral access and emergency generating flat','S24 S25 S372',
+       'turbine ladder and exact flat limits unresolved',historic='two 30 kW steam generating sets',
+       model='1.88 m spiral well and two provisional machines')
 record('D029 D033','galley passage','SB S24 S25','cold store hoist unlocated')
 record('Orlop024','store reservation','SB S25','hoist and passage unknown',walk=False)
 record('Hold017 Hold018','engine and turbine inspection','MACH SB51 SB53 S26',

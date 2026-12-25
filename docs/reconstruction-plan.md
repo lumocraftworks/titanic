@@ -170,3 +170,10 @@ Walk from **SC367P2** beside [No. 4](sprint367.md) to **PF368** at the [inboard 
 Inspect **RETURN369** for the [doorway forward of D-43](sprint369.md). Keep the uptake sealed. Check the upper casing against C-49, C-51, C-56 and C-58 before extending it through C.
 
 Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey](sprint370.md). The [point register](spaces/d370.csv) distinguishes route samples from door assemblies and historical evidence. Seek a stern section through the centre enclosure before considering a D ladder stop.
+
+## D Deck occupancy and fittings, studies 371–374
+
+* [Port 2C and the 1911 berth comparison](sprint371.md) brings the current fit to 38 rooms and 110 places. Resolve the 3F doors and the use of starboard 3D before changing the count again.
+* [Emergency machinery and the peak ladder](sprint372.md) records all 33 remote markers. Seek the turbine casing ladder section and evidence of a D059 landing.
+* [Second-class fittings](sprint373.md) applies the Olympic photographic comparisons. Verify service runs and the arrangements specific to Titanic.
+* [Third-class pairs](sprint374.md) connects four rooms beside the ladder screen. Survey the two outboard banks, confirm the hull lining and trace the lavatory entrances.

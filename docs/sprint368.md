@@ -2,6 +2,8 @@
 
 Start in the [port forward cabin](https://rmstitanic.app/explore/?start=PF368). Turn to the door and walk into the short cross passage. A second four-berth cabin faces you. Cross to starboard to visit the [two-berth cabin](https://rmstitanic.app/explore/?start=SA368). Either end of the passage leads to the after second-class staircase. The route follows the alleys around the cargo trunks.
 
+[Study 371](sprint371.md) revises the running total below to 110 sleeping places in 38 rooms after adding a second pair in port 2C. The four inboard rooms in this study are unchanged.
+
 ![D Deck inboard rooms, the two cargo trunks and a comparison of the stepped after limits](plan-368.svg)
 
 ## Four doors and a new crossing

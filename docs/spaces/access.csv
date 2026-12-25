@@ -1143,8 +1143,8 @@ X816,door,First-class reception room wing · starboard,inferred,,D017 D015,1,D,6
 X817,door,First-class dining entrance · port,inferred,,D019 D021,1,D,80.15,-5.0,
 X818,door,First-class dining entrance · starboard,inferred,,D020 D021,1,D,80.15,5.0,
 X819,door,Isolation ward,model · comparative service fit inferred,0.94,D080 D043,1,D,152.72,8.16,d
-X820,review,Second-class room access unresolved,former cabin-bank reservation · entrance unresolved,,D051 D049,1,D,187.495,-4.25,
-X821,review,Second-class room access unresolved,former cabin-bank reservation · entrance unresolved,,D052 D050,1,D,187.495,4.25,
+X820,review,Superseded cabin-bank mark · use X1701,Study 372 · passage entrance replaces former cabin estimate,,D051 D049,1,D,187.495,-4.25,
+X821,review,Superseded cabin-bank mark · use X1708,Study 372 · passage entrance replaces former cabin estimate,,D052 D050,1,D,187.495,4.25,
 X822,door,Second-class cabin · port inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D201,1,D,193.03,-1.46,j
 X823,door,Second-class cabin · starboard inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D202,1,D,193.03,2.235,j
 X824,door,Firemen’s stair and hatch trunk,inferred,,E006 E005,1,E,-1.9566,-3,
@@ -2083,3 +2083,7 @@ X1732,door,Second-class cabin · port inner after,Comparative D plate · cross p
 X1733,door,Second-class cabin · starboard inner after,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D204,1,D,193.83,2.235,j
 X1734,door,Third-class stern cabin · port,D plate · swing and offset fitted,0.7,D058 D205,1,D,217.0,-2.29,V
 X1735,door,Third-class stern cabin · starboard,D plate · swing and offset fitted,0.7,D058 D206,1,D,217.0,2.29,V
+X1736,door,Third-class inner pair · port forward,D comparison · offset and hand fitted,0.7,D058 D207,1,D,212.1,-2.48,V
+X1737,door,Third-class inner pair · port aft,D comparison · offset and hand fitted,0.7,D058 D208,1,D,215.75,-2.48,V
+X1738,door,Third-class inner pair · starboard forward,D comparison · offset and hand fitted,0.7,D058 D209,1,D,212.1,2.48,V
+X1739,door,Third-class inner pair · starboard aft,D comparison · offset and hand fitted,0.7,D058 D210,1,D,215.75,2.48,V

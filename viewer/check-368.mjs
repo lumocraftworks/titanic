@@ -130,5 +130,5 @@ for(const study of [364,365,367,368]){
    else fours++
  }
 }
-assert.deepEqual([doubles,fours,doubles+fours,2*doubles+4*fours],[22,16,38,108])
+assert.deepEqual([doubles,fours,doubles+fours,2*doubles+4*fours],[21,17,38,110])
 console.log(doubles,'two-berth and',fours,'four-berth cabin candidates · model fit only')

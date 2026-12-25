@@ -91,7 +91,13 @@ def build(q,nav,area,solid,box):
             forward=key[0]=='2' or key=='3F'
             s=a+1.065 if forward else b-1.065
             place('Pair',l+.364,s,.654,1.944)
-            if key.endswith('B'):
+            if key=='2C' and k<0:
+                # The comparative plate shows a 4 on port only. Stagger
+                # the outboard stack beyond the door arc and centre the
+                # washstand on the aisle to keep both tier pairs usable.
+                place('Pair',r-.34,a+1.412,.654,1.944,-1)
+                place('Basin',9.907,b-.252,.726,.43)
+            elif key.endswith('B'):
                 s=a+1.862 if forward else b-1.862
                 place('Pair',r-.364,s,.654,1.944,-1)
                 place('Basin',r-.295,a+.26 if forward else b-.26,.54,.43)
@@ -186,3 +192,5 @@ def berth(part,w,d):
         for u in (-1,1):box('deck',u*(w/2-.028),y,-.027,.052,.052,1.902)
         box('buff',w/2-.027,y,2.415,.024,.024,.235)
     part.rod('iron',(w/2-.027,-d/2+.02,2.42),(w/2-.027,d/2-.02,2.42),.013,True,6)
+    from detail373 import curtain
+    curtain(part,w,d)

@@ -622,7 +622,7 @@ views.push(['D Deck · Port bath passage',-3.74,-46.24,-1.41,-.28,'d'],
            ['D Deck · No. 2 hatch and framing',-4.55,-.38,2.68,-.06,'U'],
            ['D Deck · Third-class ladder guards',8.5,-9.45,-2.5,-.29,'U'])
 shortcuts.push('DBATH363','LADIES363','HATCH366','RAILS366')
-for(const [code,label,x,s,yaw,pitch] of [...nav.starts369,...nav.starts370]){
+for(const [code,label,x,s,yaw,pitch] of [...nav.starts369,...nav.starts370,...nav.starts374]){
  views.push(['D Deck · '+label,x,-s,yaw,pitch??-.18,code==='RETURN369'?'d':'V'])
  shortcuts.push(code)
 }
@@ -978,8 +978,8 @@ export function zone(x,y,level='W'){
  if(((-y>48&&-y<({T:65.8,A:65.8,B:59.75,C:65.8,d:65.15,e:62.8})[level]&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
    return (s<q.publicA.forward[0]?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
- if(level==='V'&&s>=217){
-   const room=nav.rooms370.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+ if(level==='V'&&s>=212.10){
+   const room=(s>=217?nav.rooms370:nav.rooms374).find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'D Deck · '+room[0]
  }
  if(level==='V'&&s>q.wellStairs.aft.stations[3])return 'D Deck · After sanitary passage · inferred'

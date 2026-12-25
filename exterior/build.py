@@ -295,6 +295,8 @@ import second_class
 second_class.furnish(q,routes,batches,deck_z,register,sheer)
 import galley
 galley.fit(q,routes,batches,deck_z)
+import reserve372
+reserve372.install(q,routes,box,batches,deck_z)
 import restaurant
 restaurant.fit(q,routes,batches,deck_z,register)
 import salon
@@ -456,6 +458,8 @@ rooms367.outfit(q,routes,batches,deck_z)
 rooms368.outfit(q,routes,batches,deck_z)
 core369.outfit(q,routes,batches,deck_z)
 peak370.install(q,routes,box,batches,deck_z)
+import after374
+after374.install(q,routes,box,batches,deck_z)
 prom366.build(q,batches,deck_z)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.

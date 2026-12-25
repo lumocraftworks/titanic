@@ -285,8 +285,8 @@ X792,1,B,58.23,-8.06,review,Forward Grand · continuous lobby wall,B011 B014,14b
 X793,1,B,58.23,8.06,review,Forward Grand · continuous lobby wall,B011 B015,14b · superseded opening · closed boundary,,Closed wall between paired doors · exclude from route suggestions
 X813,1,D,31.62,-6.74,review,Former cabin access · no alley door,D110 D007,study 320 · verify via the side passage,,Confirm opening on plan
 X814,1,D,31.62,6.68,review,Former cabin access · no alley door,D116 D008,study 320 · verify via the side passage,,Confirm opening on plan
-X820,1,D,187.495,-4.25,review,Second-class room access unresolved,D051 D049,former cabin-bank reservation · entrance unresolved,,Confirm opening on plan
-X821,1,D,187.495,4.25,review,Second-class room access unresolved,D052 D050,former cabin-bank reservation · entrance unresolved,,Confirm opening on plan
+X820,1,D,187.495,-4.25,review,Superseded cabin-bank mark · use X1701,D051 D049,Study 372 · passage entrance replaces former cabin estimate,,Confirm opening on plan
+X821,1,D,187.495,4.25,review,Superseded cabin-bank mark · use X1708,D052 D050,Study 372 · passage entrance replaces former cabin estimate,,Confirm opening on plan
 X824,1,E,-1.9566,-3,door,Firemen’s stair and hatch trunk,E006 E005,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X825,1,E,-1.9566,3,door,Firemen’s stair and hatch trunk,E006 E007,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X826,1,E,12.96,-8,door,Third-class forward lavatories · port,E008 E010,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf

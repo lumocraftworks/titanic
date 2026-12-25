@@ -14,7 +14,7 @@ const leaves=sys.leaves.filter(d=>d.study===365)
 assert.equal(leaves.length,20)
 assert.equal(nav.starts365.length,20)
 assert.equal(nav.mirrors220.filter(d=>d.owner.includes('.Second365Basin.')&&d.family==='Second-class D washstand').length,20)
-for(const [kind,n] of [['Pair',20],['Bath',4],['Basin',20]])assert.equal(nav.fit365.filter(f=>f[1]===kind).length,n)
+for(const [kind,n] of [['Pair',21],['Bath',4],['Basin',20]])assert.equal(nav.fit365.filter(f=>f[1]===kind).length,n)
 useDoorCollision(sys.blocks)
 let count=0,margin=Infinity
 for(const [i,[code,label,x,s]] of nav.starts365.entries()){

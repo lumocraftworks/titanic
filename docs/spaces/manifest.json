@@ -20165,8 +20165,14 @@
    "access": [
     "X395"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Inquiry and Shipbuilder · two emergency sets · flat extent inferred · turbine access unresolved",
+   "group": "D038",
+   "auxFlat372": [
+    144.06,
+    146.95,
+    -3.1,
+    3.1
+   ]
   },
   {
    "id": "D038",
@@ -21281,7 +21287,11 @@
     "X1668",
     "X1669",
     "X1734",
-    "X1735"
+    "X1735",
+    "X1736",
+    "X1737",
+    "X1738",
+    "X1739"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -64366,6 +64376,150 @@
     1.08,
     3.02
    ]
+  },
+  {
+   "id": "D207",
+   "deck": "D",
+   "name": "Third-class inner pair · port forward",
+   "kind": "C",
+   "box": [
+    212.1,
+    213.925,
+    -4.4,
+    -1.78
+   ],
+   "strip": [
+    [
+     212.1,
+     -4.4,
+     -1.78,
+     -6.7182
+    ],
+    [
+     213.0125,
+     -4.4,
+     -1.78,
+     -6.7028
+    ],
+    [
+     213.925,
+     -4.4,
+     -1.78,
+     -6.6874
+    ]
+   ],
+   "access": [
+    "X1736"
+   ],
+   "grade": "Comparative D plate · two berths, mirror fit provisional"
+  },
+  {
+   "id": "D208",
+   "deck": "D",
+   "name": "Third-class inner pair · port aft",
+   "kind": "C",
+   "box": [
+    213.925,
+    215.75,
+    -4.4,
+    -1.78
+   ],
+   "strip": [
+    [
+     213.925,
+     -4.4,
+     -1.78,
+     -6.6874
+    ],
+    [
+     214.8375,
+     -4.4,
+     -1.78,
+     -6.6721
+    ],
+    [
+     215.75,
+     -4.4,
+     -1.78,
+     -6.6567
+    ]
+   ],
+   "access": [
+    "X1737"
+   ],
+   "grade": "Comparative D plate · two berths, mirror fit provisional"
+  },
+  {
+   "id": "D209",
+   "deck": "D",
+   "name": "Third-class inner pair · starboard forward",
+   "kind": "C",
+   "box": [
+    212.1,
+    213.925,
+    1.78,
+    4.4
+   ],
+   "strip": [
+    [
+     212.1,
+     1.78,
+     4.4,
+     -6.7182
+    ],
+    [
+     213.0125,
+     1.78,
+     4.4,
+     -6.7028
+    ],
+    [
+     213.925,
+     1.78,
+     4.4,
+     -6.6874
+    ]
+   ],
+   "access": [
+    "X1738"
+   ],
+   "grade": "Comparative D plate · two berths, mirror fit provisional"
+  },
+  {
+   "id": "D210",
+   "deck": "D",
+   "name": "Third-class inner pair · starboard aft",
+   "kind": "C",
+   "box": [
+    213.925,
+    215.75,
+    1.78,
+    4.4
+   ],
+   "strip": [
+    [
+     213.925,
+     1.78,
+     4.4,
+     -6.6874
+    ],
+    [
+     214.8375,
+     1.78,
+     4.4,
+     -6.6721
+    ],
+    [
+     215.75,
+     1.78,
+     4.4,
+     -6.6567
+    ]
+   ],
+   "access": [
+    "X1739"
+   ],
+   "grade": "Comparative D plate · two berths, mirror fit provisional"
   }
  ],
  "links": [
@@ -81208,7 +81362,7 @@
   {
    "id": "X820",
    "kind": "review",
-   "name": "Second-class room access unresolved",
+   "name": "Superseded cabin-bank mark · use X1701",
    "points": [
     [
      "D",
@@ -81216,7 +81370,7 @@
      -4.25
     ]
    ],
-   "grade": "former cabin-bank reservation · entrance unresolved",
+   "grade": "Study 372 · passage entrance replaces former cabin estimate",
    "width": null,
    "spaces": [
     "D051",
@@ -81227,7 +81381,7 @@
   {
    "id": "X821",
    "kind": "review",
-   "name": "Second-class room access unresolved",
+   "name": "Superseded cabin-bank mark · use X1708",
    "points": [
     [
      "D",
@@ -81235,7 +81389,7 @@
      4.25
     ]
    ],
-   "grade": "former cabin-bank reservation · entrance unresolved",
+   "grade": "Study 372 · passage entrance replaces former cabin estimate",
    "width": null,
    "spaces": [
     "D052",
@@ -98644,6 +98798,86 @@
    "face": "f",
    "width": 0.7,
    "grade": "D plate · swing and offset fitted"
+  },
+  {
+   "id": "X1736",
+   "kind": "door",
+   "name": "Third-class inner pair · port forward",
+   "spaces": [
+    "D058",
+    "D207"
+   ],
+   "points": [
+    [
+     "D",
+     212.1,
+     -2.48,
+     "V"
+    ]
+   ],
+   "face": "f",
+   "width": 0.7,
+   "grade": "D comparison · offset and hand fitted"
+  },
+  {
+   "id": "X1737",
+   "kind": "door",
+   "name": "Third-class inner pair · port aft",
+   "spaces": [
+    "D058",
+    "D208"
+   ],
+   "points": [
+    [
+     "D",
+     215.75,
+     -2.48,
+     "V"
+    ]
+   ],
+   "face": "f",
+   "width": 0.7,
+   "grade": "D comparison · offset and hand fitted"
+  },
+  {
+   "id": "X1738",
+   "kind": "door",
+   "name": "Third-class inner pair · starboard forward",
+   "spaces": [
+    "D058",
+    "D209"
+   ],
+   "points": [
+    [
+     "D",
+     212.1,
+     2.48,
+     "V"
+    ]
+   ],
+   "face": "f",
+   "width": 0.7,
+   "grade": "D comparison · offset and hand fitted"
+  },
+  {
+   "id": "X1739",
+   "kind": "door",
+   "name": "Third-class inner pair · starboard aft",
+   "spaces": [
+    "D058",
+    "D210"
+   ],
+   "points": [
+    [
+     "D",
+     215.75,
+     2.48,
+     "V"
+    ]
+   ],
+   "face": "f",
+   "width": 0.7,
+   "grade": "D comparison · offset and hand fitted"
   }
  ]
 }

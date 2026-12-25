@@ -107,19 +107,16 @@ def washstand(part,w,d):
     def box(m,x,y,z,W,D,H):part.box(m,x,y,z,W,D,H,True)
     box('deck',0,0,-.013,w-.035,d-.041,.785)
     box('chalk',0,0,.772,w,d,.055)
-    part.sweep('chalk',[[(a*cos(tau*i/12),b*sin(tau*i/12),z) for i in range(12)]
-                         for a,b,z in ((.172,.11,.826),(.23,.16,.904),(.208,.14,.904),(.123,.08,.837))],True)
+    from detail373 import basin
+    basin(part,w,d)
     from mirrors220 import plate
     box('deck',0,-.188,.827,w-.03,.048,1.112)
     box('iron',0,-.156,1.183,.324,.016,.692)
     plate(part,-.148,1.183,.324,.692,'Second-class D washstand')
-    if w>=.552:
-        for h in (-1,1):
-            for z in (1.312,1.539):box('deck',h*(w/2-.06),-.108,z,.092,.132,.024)
     for z in (.203,.477):
         box('deck',0,d/2-.010,z,w-.081,.021,.213)
         box('buff',0,d/2+.002,z+.093,.092,.022,.024)
-    part.pipe('buff',[(0,-.154,.832),(0,-.154,1.019),(0,-.012,1.019),(0,-.012,.988)],.014,True,5)
+
 
 def outfit(q,nav,batches,deck):
     from fittings import Parts
@@ -133,6 +130,8 @@ def outfit(q,nav,batches,deck):
         turn=hinge*(k if side=='alley' else -1 if side=='fore' else 1)
         leaves[-1].update(level='j',turn=turn,study=study)
         nav['leaves'].append(leaves[-1])
+        from detail373 import escutcheons
+        escutcheons(leaf)
         frame=Parts(batches,'SecondFrame364',zone(s),origin,axis)
         frame.box('chalk',0,0,2.025,WIDTH+.10,.128,.08,True)
         leaf.box('deck',0,0,.026,WIDTH,.045,1.999,True)
@@ -167,6 +166,9 @@ def outfit(q,nav,batches,deck):
             member(sign*.46,side*.316,.088,.895,.023,.227)
             member(sign*.46,side*.332,.21,.113,.015,.024,'buff')
         member(0,side*.312,2.412,1.878,.023,.023,'iron')
+        from detail373 import curtain
+        axis=(side,0) if long else (0,side)
+        curtain(Parts(batches,p.name,p.section,p.origin,axis),.68,1.96,side if long else -side,1.914)
         member(0,0,.049,1.86,.613,.306)
         for z in (.354,1.46):
             member(0,0,z,1.88,.656,.075)

@@ -1093,3 +1093,7 @@ D203,D,Second-class cabin · port inner after,sampled,j,-1.46,194.021
 D204,D,Second-class cabin · starboard inner after,sampled,j,2.235,194.048
 D205,D,Third-class stern cabin · port,sampled,V,-2.29,217.202
 D206,D,Third-class stern cabin · starboard,sampled,V,2.29,217.202
+D207,D,Third-class inner pair · port forward,sampled,V,-2.48,212.289
+D208,D,Third-class inner pair · port aft,sampled,V,-2.48,215.581
+D209,D,Third-class inner pair · starboard forward,sampled,V,2.48,212.289
+D210,D,Third-class inner pair · starboard aft,sampled,V,2.48,215.581

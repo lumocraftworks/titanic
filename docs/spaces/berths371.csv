@@ -1,0 +1,43 @@
+shortcut,atlas,entrance,plate_reading,model_places,occupancy_basis,layout_basis,primary_floor_m2,return_m2
+SC367P1,D197,X1728,2,2,comparative mark,estimated,6.086,3.256
+SC367P2,D198,X1729,4,4,comparative mark,estimated,12.201,0
+SC367S1,D199,X1730,unclear,2,port comparison,estimated,6.086,3.256
+SC367S2,D200,X1731,unclear,4,port comparison,estimated,12.201,0
+SC364P1,D169,X1698,2,2,comparative mark,estimated,5.290,0
+SC364P2,D170,X1699,4,4,comparative mark,estimated,8.354,2.081
+SC364P3,D171,X1700,4,4,comparative mark,estimated,7.673,0
+SC364P5,D051,X1701,2,2,comparative mark,estimated,5.290,0
+SC364P6,D172,X1702,4,4,comparative mark,estimated,8.354,2.081
+SC364P7,D173,X1703,4,4,comparative mark,estimated,7.673,0
+SC364P4,D174,X1704,2,2,comparative mark,estimated,5.589,0
+SC364S1,D175,X1705,unclear,2,port comparison,estimated,5.290,0
+SC364S2,D176,X1706,unclear,4,port comparison,estimated,8.354,2.081
+SC364S3,D177,X1707,unclear,4,port comparison,estimated,7.673,0
+SC364S5,D052,X1708,unclear,2,port comparison,estimated,5.290,0
+SC364S6,D178,X1709,unclear,4,port comparison,estimated,8.472,2.224
+SC364S7,D179,X1710,unclear,4,port comparison,estimated,7.673,0
+SC364S4,D180,X1711,unclear,2,port comparison,estimated,5.704,0
+P2A365,D181,X1712,2,2,comparative mark,estimated,5.094,0
+P2B365,D182,X1713,4,4,comparative mark,estimated,7.420,1.923
+P2C365,D183,X1714,4,4,comparative mark,estimated,5.293,0
+P3A365,D184,X1715,2,2,comparative mark,estimated,5.182,0
+P3B365,D185,X1716,4,4,comparative mark,estimated,7.506,2.188
+P3C365,D186,X1717,2,2,comparative mark,estimated,5.123,0
+PM365,D095,X1605,2,2,comparative mark,estimated,4.818,0
+P3D365,D097,X1607,bath,0,comparative mark,estimated,4.441,0
+P3E365,D187,X1718,bath,0,comparative mark,estimated,4.465,0
+P3F365,D188,X1719,unclear,2,unresolved,estimated,5.177,0
+S2A365,D189,X1720,unclear,2,port comparison,estimated,4.984,0
+S2B365,D190,X1721,unclear,4,port comparison,estimated,7.312,1.923
+S2C365,D191,X1722,unclear,2,single pair retained,estimated,5.187,0
+S3A365,D192,X1723,unclear,2,port comparison,estimated,5.182,0
+S3B365,D193,X1724,unclear,4,port comparison,estimated,7.506,2.188
+S3C365,D194,X1725,unclear,2,port comparison,estimated,5.123,0
+SM365,D096,X1606,unclear,2,port comparison,estimated,4.818,0
+S3D365,D098,X1608,unclear,0,unresolved,estimated,4.441,0
+S3E365,D195,X1726,bath,0,comparative mark,estimated,4.465,0
+S3F365,D196,X1727,unclear,2,unresolved,estimated,5.177,0
+PF368,D201,X822,4,4,comparative mark,estimated,5.571,0
+SF368,D202,X823,2,2,comparative mark,estimated,3.786,0
+PA368,D203,X1732,4,4,comparative mark,estimated,5.569,0
+SA368,D204,X1733,2,2,comparative mark,estimated,3.786,0

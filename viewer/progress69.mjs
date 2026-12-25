@@ -277,10 +277,15 @@ export function progress(rows,atlas,csv,add){
    const aft365=/^D(09[5-8]|18[1-9]|19[0-6])$/.test(id)
    const fore367=/^D(19[789]|200)$/.test(id)
    const inner368=/^D20[1-4]$/.test(id)
+   const pair374=['D207','D208','D209','D210'].includes(id)
    const stern370=['D205','D206'].includes(id)
-   const peak370=stern370||id==='D059'
+   const peak370=pair374||stern370||id==='D059'
    const hatch370=['D093','D094','D054','D086'].includes(id)
    const bank=cabins364||aft365||fore367||inner368
+   if(id==='D183')components.push('S371 · two port stacks, four places · comparative mark')
+   if(bank)components.push('S373 · Olympic washstand fittings and door plates · layout estimated')
+   if(id==='D037')components.push('S372 · two steam emergency sets · placement inferred')
+   if(pair374)components.push('S374 · transverse iron berths and tank washstand · port occupancy comparative')
    if(stern370)components.push('S370 · opposed iron berths and tank washstand · occupancy uncertain')
    if(id==='D104')components.push('S369 · separate room with working doorway · use unknown')
    if(hatch370)components.push('Hatch projection · no passenger floor')
@@ -424,6 +429,9 @@ export function progress(rows,atlas,csv,add){
    if(core363)studies.push('S363')
    if(cabins364)studies.push('S364')
    if(aft365)studies.push('S365')
+   if(id==='D183')studies.push('S371')
+   if(bank)studies.push('S373')
+   if(id==='D059')studies.push('S372')
    if(bank)flags.push('Study labels only · door swing and fittings inferred')
    if(id==='D164')flags.push('Port recess · use unknown')
    if(bank361)studies.push('S361')
@@ -444,6 +452,7 @@ export function progress(rows,atlas,csv,add){
    if(['D011','D104'].includes(id))studies.push('S369')
    if(peak370||id==='D058')studies.push('S370')
    if(id==='D059')flags.push('S370 · access at D and function unresolved · store on E')
+   if(pair374){studies.push('S374');flags.push('S374 · room numbers, mirrored occupancy and furniture arrangement uncertain')}
    if(stern370)flags.push('S370 · extent and capacity inferred')
    if(id==='D011')flags.push('S363 · sealed trunk · service access unresolved')
    if(['A033','B011','C017','D013','E054','E055'].includes(id))studies.push('S292')
@@ -481,7 +490,7 @@ export function progress(rows,atlas,csv,add){
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
    const next=id==='D059'?'Seek a section through the centre enclosure before adding any D stop to the C–E ladder':
-     stern370?'Verify stern breadth, berth count and the two doorway offsets':
+     pair374?'Check starboard numerals and the transverse berth fit':stern370?'Verify stern breadth, berth count and the two doorway offsets':
      id==='D104'?'Identify the compartment forward of D-43 before fitting furniture':
      hatch370?'Check coaming and deck opening against a yard section':bank?'Check room assignments, berth count, basin positions and swings against Titanic yard details':
      core363?(id==='D011'?'Trace service access to the trunks':id==='D164'?'Identify the use of the port recess':'Confirm doors, swing and fixtures against a sanitary plan'):shelter362?'Check the two aft light assignments and partition station, guard profiles and branch wiring':cabin357?'Check hinge hand, mirror profiles and pillow ends against yard details':bank353?'Fit the printed entrances and verify each clear width and hinge':
@@ -498,6 +507,8 @@ export function progress(rows,atlas,csv,add){
    const citations=peak370?['https://catalog.archives.gov/id/5722336','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:
      hatch370?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:bank||core363||id==='D104'?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf',...(bank?['https://www.rmg.co.uk/collections/objects/rmgc-object-20504','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:['https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])]:
      shelter362?['https://www.encyclopedia-titanica.org/the-electrical-equipment.html','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357','S360','S361'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
+   if(id==='D037')citations.push('https://www.encyclopedia-titanica.org/the-electrical-equipment.html','https://www.ssrichardmontgomery.com/download/Starting-RMS-Titanic-Rev-21.pdf#page=15')
+   if(bank)citations.push('https://www.rmg.co.uk/collections/objects/rmgc-object-20504')
    if(id==='C075')citations.push('https://titanic-cad-plans.website/titanic-plans/',
      'https://www.encyclopedia-titanica.org/working-arrangements-of-the-ships.html')
    for(const [i,k] of keys.entries()){

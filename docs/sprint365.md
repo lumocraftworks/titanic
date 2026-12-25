@@ -2,6 +2,8 @@
 
 Walk into [port 2B](https://rmstitanic.app/explore/?start=P2B365) and turn outboard beyond the two pairs of berths. A private passage leads to a light behind 2C. Compare the [alley cabin](https://rmstitanic.app/explore/?start=PM365), [starboard bath](https://rmstitanic.app/explore/?start=S3D365) and [last outer cabin](https://rmstitanic.app/explore/?start=P3F365). These are local model codes. Historical room numbers remain unresolved.
 
+[Study 371](sprint371.md) supersedes the initial berth count below. Port 2C now has two stacked pairs. The updated diagram shows 42 sleeping places in this bank. The identification of starboard 3D as a bath remains provisional.
+
 ![Second-class cabins and provisional baths](plan-365.svg)
 
 ## From the plate to the model

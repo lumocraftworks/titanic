@@ -57,7 +57,7 @@ def install(q,nav,box,batches,deck):
         side(2.30,a,211.40)
         end(211.40,.50,2.30)
         side(w,CORNER,END)
-        end(212.10,1.78,w)
+        # after374 supplies the two end walls and the inner cabin division.
         side(1.78,212.10,END)
         label='D Deck · '+name+' after stair return'
         nav['lowerRooms'].append(['V',START,CORNER,*span(w,OUT),label])

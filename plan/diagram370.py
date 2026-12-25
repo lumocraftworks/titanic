@@ -83,10 +83,10 @@ bay(-1.08,1.08,216.02,220,sand)
 for k,a,b,l,r,*rest in nav['obstacles']:
     if k=='V' and b>208 and a<220 and max(abs(l),abs(r))<6 and min(r-l,b-a)<.15:
         bay(l,r,max(207.8,a),b,ink)
-for _,kind,u,s,w,d in nav['fit370']:
+for _,kind,u,s,w,d in nav['fit370']+nav.get('fit374',[]):
     bay(u-w/2,u+w/2,s-d/2,s+d/2,'#799ba4' if kind=='Berth' else paper,ink)
 for d in nav['leaves']:
-    if d.get('study')==370:bay(d['x']-.35,d['x']+.35,216.94,217.06,orange)
+    if d.get('study') in (370,374):bay(d['x']-.35,d['x']+.35,d['s']-.06,d['s']+.06,orange)
 for k in [-1,1]:
     bay(*sorted([k*4.34,k*4.46]),208.15,209.01,orange)
     line=[(k*u,s) for u,s in [(3.15,208.58),(5.1,208.58),(5.1,210.45),(3.1,210.45),(3.1,211.75),(1.1,211.75)]]

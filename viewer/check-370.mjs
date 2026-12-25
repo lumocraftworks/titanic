@@ -101,7 +101,7 @@ for(const study of [364,365,367,368,369,370]){
    if(pairs===1)two++
  }
 }
-assert.deepEqual([cabins,two,places],[38,22,108])
+assert.deepEqual([cabins,two,places],[38,21,110])
 assert(!reached.some(([u,s,k])=>k==='V'&&s>=2161&&Math.abs(u)<10))
 console.log(cabins,'candidate cabins with',places,'modeled places. No D ladder shortcut.')
 

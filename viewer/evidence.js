@@ -30,6 +30,10 @@ export function evidence(place,d){
  }else if(title==='D Deck · Starboard recess · use unknown'){
    add('Use','The plan shows an opening just forward of D-43. The space has no clear label. Its use is unknown.',sheetD)
    add('Layout','The comparison supports a separate compartment. Door width, trim and hinge side are estimates.',plans('D'))
+ }else if(title.startsWith('D Deck · Third-class inner pair')){
+   add('Use','Third-class accommodation aft is documented. These are local labels.',inquiry)
+   add('Layout','The D comparison sheet shows two places in each port cell. The mirrored count, door offsets and bunk positions are estimates.',plans('D'))
+   add('Furnishings','The berth boards and basin follow a brochure example. Their exact fittings are uncertain.', ['Olympic and Titanic · scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
  }else if(title.startsWith('D Deck · Third-class stern cabin')){
    add('Use','The inquiry places third-class accommodation aft. The stores lie below this deck on the court profile.',inquiry)
    add('Layout','The comparative plan shows two side entrances. The tapered ends, number of beds and door swings are estimates. There is no confirmed landing on the peak ladder.',plans('D'))
@@ -49,7 +53,7 @@ export function evidence(place,d){
    }else{
      if(title.includes(' inner '))add('Fit','The drawing suggests four places on the port side and two on starboard. The crossing is centred between the existing hatch faces. The narrow middle strips are unresolved.',plans('D'))
      else if(/ 1[AB]$/.test(title))add('Fit','Two compartments on each side fit around No. 4. Port berth marks guide the starboard fit. The cabin numbers and relation to D-56 are unknown.',plans('D'))
-     else add('Layout',title.endsWith('port 2C')?'The port plan appears to mark four places. One pair fits here with the porthole clear. Capacity remains unresolved.':
+     else add('Layout',title.endsWith('port 2C')?'The port drawing marks four places. Two pairs fit, with the porthole clear. The starboard numeral remains uncertain.':
        'Partitions and berth counts follow a reading of the comparative plan. Starboard markings are less clear. The porthole assignments are fitted.',plans('D'))
      add('Furniture','Olympic E-89 guides the stacked bunks and washstand. Their placement here is estimated.',['Royal Museums Greenwich · Olympic E-89','https://www.rmg.co.uk/collections/objects/rmgc-object-20503'])
    }
@@ -162,7 +166,7 @@ export function evidence(place,d){
    add('Door',d.label+' · '+where)
    if(d.study===363||d.study===369){
      add('Opening','The passenger sheet shows the passage openings. The fitted leaves, width, hinge side and handles are estimates.',sheetD)
-   }else if([364,365,367,368,370].includes(d.study)){
+   }else if([364,365,367,368,370,374].includes(d.study)){
      add('Opening','The approach follows the comparative D plan. The exact centre, 0.70 m width, swing and hardware are fitted.',plans('D'))
    }else if(d.study===331||d.study===360||d.study===361){
      add('Opening','The White Star plan shows this cabin entrance. The solid leaf and its inward swing are fitted.',love)
