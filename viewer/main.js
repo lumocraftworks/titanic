@@ -401,6 +401,12 @@ async function init(){
    const [name,x,y,a,b]=views[i]
    climb=null;Object.assign(pos,{x,y,level:views[i][5]});yaw=a;pitch=b
    // The wide view also includes the berth. Keep the glass inside a portrait crop.
+   if(camera.aspect<.85&&['BATH378P','BATH378S'].includes(shortcuts[i])){
+     // A narrow crop looking squarely across the bath hides both controls.
+     const [,u,s,,length]=nav.fit378.find(([label])=>name.endsWith(label))
+     yaw=Math.atan2(u-x,-y-s-length/2+.14)
+     pitch=-.70
+   }
    if(shortcuts[i]==='BASIN214'&&camera.aspect<.85){
      const plate=nav.mirrors220.find(r=>r.family==='Racked washstand'&&r.center[0]>0)
      if(plate)yaw=Math.atan2(plate.center[0]-x,-y-plate.center[2])
