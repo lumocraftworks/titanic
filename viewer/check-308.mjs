@@ -64,27 +64,45 @@ assert(root>=0)
 const reached=new Set([root])
 for(const i of reached)for(const j of graph[i].slice(4))reached.add(j)
 const nodes=[...reached].map(i=>graph[i]).filter(row=>row[2]==='j')
-for(const n of [51,52,93,94,95,96,97,98]){
+for(const n of [93,94]){
  const space=atlas.spaces.find(room=>room.id==='D0'+n)
  const [a,b,l,r]=space.box
  assert(space.access.every(id=>['hatch','review'].includes(link(id).kind)),space.id)
  assert(!nodes.some(([x,s])=>x/10>l+.15&&x/10<r-.15&&s/10>a+.15&&s/10<b-.15),space.id)
 }
-for(const n of [820,821,1605,1606,1607,1608]){
+for(const n of [820,821]){
  const {kind,points:[[,s,x]]}=link('X'+n)
  assert.equal(kind,'review')
  assert(!clear(x,-s,'j'))
 }
-// Verify the banks partition each side and share only boundaries.
+for(const n of [1605,1606,1607,1608])assert.equal(link('X'+n).kind,'door')
+// Compare clear room rectangles. Atlas envelopes include half a branch wall at the door.
+const banks=[...nav.rooms364,...nav.rooms365]
+const names=new Set(banks.map(row=>row[0]))
+assert.equal(names.size,34)
+for(const name of names){
+ const room=atlas.spaces.find(o=>o.deck==='D'&&o.name===name)
+ assert.equal(room.access.filter(id=>link(id).kind==='door').length,1,name)
+ const [,a,b,l,r]=banks.find(row=>row[0]===name)
+ assert(nodes.some(([x,s])=>x/10>l+.15&&x/10<r-.15&&s/10>a+.15&&s/10<b-.15),name)
+}
 for(const j of [0,1]){
- const rooms=[93,87,51,89,95,91,97].map(n=>atlas.spaces.find(o=>o.id==='D0'+(n+j)))
- const alley=atlas.spaces.find(o=>o.id==='D0'+(49+j))
- let last=alley.box[0]
- for(const {box:[a,b,l,r]} of rooms){
-   assert(near(a,last)&&a<b&&l<r&&near(j?l:r,j?4.25:-4.25))
-   last=b
+ const [first,one,two,three,alley]=[93,87,89,91,49].map(n=>atlas.spaces.find(o=>o.id==='D0'+(n+j)))
+ assert(first.access.includes('X'+(124+j))&&near(first.box[0],alley.box[0])&&near(first.box[1],one.box[0]))
+ const intervals=[[one.box[1],two.box[0]],[two.box[1],three.box[0]],[three.box[1],alley.box[1]]]
+ const counts=[0,0,0]
+ for(const {box:[a,b,l,r]} of [first,one,two,three])
+   assert(a<b&&l<r&&near(j?l:r,j?4.25:-4.25))
+ for(const [i,[name,a,b,l,r]] of banks.entries()){
+   if((l>0)!==Boolean(j))continue
+   assert(a<b&&l<r&&Math.min(Math.abs(l),Math.abs(r))>=4.30,name)
+   const index=intervals.findIndex(([u,v])=>a>=u-.001&&b<=v+.001)
+   assert(index>=0,name)
+   if(banks.findIndex(row=>row[0]===name)===i)counts[index]++
+   for(const [other,u,v,L,R] of banks.slice(i+1))
+     assert(a>=v||b<=u||l>=R||r<=L,[name,other])
  }
- assert(near(last,alley.box[1])&&rooms[0].access.includes('X'+(124+j)))
+ assert.deepEqual(counts,[7,7,3])
 }
 for(const path of paths)for(const line of [path,[...path].reverse()])for(const speed of [1,3,6]){
  const [[x,s,k],...marks]=line,pos={x,y:-s,level:k}
@@ -123,8 +141,8 @@ for(const [i,[key,...fields]] of table.entries()){
  assert.equal(record.items[0][1].includes('closure'),first)
  assert(!clear(hand*(lining-.10),-s,k))
  for(const d of [-1,1]){
-   // No branch through the walls to a neighbouring room bank.
-   for(const h of [.06,1.0,2.4])for(const fraction of [.02,.52,.99]){
+   // Check uncut piers between the doors and at both ends.
+   for(const h of [.06,1.0,2.4])for(const fraction of [.02,.30,.99]){
      const u=hand*(4.30+(lining-4.30)*fraction)
      const hits=cast(u,s,h,0,d,0,.60)
      assert(hits.length&&near(hits[0].distance,h<.10?.385:.405),[key,h,fraction])
@@ -178,4 +196,4 @@ for(const [i,[key,...fields]] of table.entries()){
    }
  }
 }
-console.log(paths.length*6,'walks,',sections,'slab and ceiling sections,',trim,'reveal probes,',eyes,'seated and standing rays. Eight accommodation bands still closed.')
+console.log(paths.length*6,'walks,',sections,'slab and ceiling sections,',trim,'reveal probes,',eyes,'seated and standing rays. 34 rooms connected. Two forward reserves still closed.')

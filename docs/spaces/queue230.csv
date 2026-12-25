@@ -1,17 +1,11 @@
 deck,id,space,access,survey,next_check,study,review
 A,A077,Tank room,Open,No clear sample,Trace a tank room entrance on an independent plan,S18 · S325,https://rmstitanic.app/explore/?review=A077
-D,D011,"Uptake, fan and aft bath reservations",Open,No walking area,Trace fan trunks and bath access around the landing,S18 · S334 · S337 · S291 · S316 · S299 · S239,https://rmstitanic.app/explore/?review=D011
-D,D051,Second-class rooms between side passages 1 and 2 · port,Open,No walking area,Trace the passage to second class stair landings and check the class boundary,S18 · S301 · S306 · S307 · S308 · S301 · S239,https://rmstitanic.app/explore/?review=D051
-D,D052,Second-class rooms between side passages 1 and 2 · starboard,Open,No walking area,Trace the passage to second class stair landings and check the class boundary,S18 · S301 · S306 · S307 · S308 · S301 · S239,https://rmstitanic.app/explore/?review=D052
-D,D054,No. 5 hatch trunk and adjacent cabins · reserve,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S301 · S306 · S301,https://rmstitanic.app/explore/?review=D054
+D,D011,Forward uptake and ventilation trunks,Open,No walking area,Trace service access to the trunks,S18 · S334 · S337 · S363 · S291 · S316 · S299 · S239,https://rmstitanic.app/explore/?review=D011
+D,D054,No. 5 hatch trunk and adjacent cabins · reserve,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S301 · S306,https://rmstitanic.app/explore/?review=D054
 D,D059,Afterpeak stores,Open,No walking area,Check the D stop of the C to E store ladder in section,S18 · S239,https://rmstitanic.app/explore/?review=D059
 D,D086,No. 6 hatch trunk and adjacent cabins · reserve,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S301 · S306,https://rmstitanic.app/explore/?review=D086
 D,D093,Second-class rooms by No. 4 hatch · port,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S307 · S308,https://rmstitanic.app/explore/?review=D093
 D,D094,Second-class rooms by No. 4 hatch · starboard,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S307 · S308,https://rmstitanic.app/explore/?review=D094
-D,D095,Second-class rooms between side passages 2 and 3 · port,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S307 · S308,https://rmstitanic.app/explore/?review=D095
-D,D096,Second-class rooms between side passages 2 and 3 · starboard,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S307 · S308,https://rmstitanic.app/explore/?review=D096
-D,D097,After rooms and baths · limit unresolved · port,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S307 · S308,https://rmstitanic.app/explore/?review=D097
-D,D098,After rooms and baths · limit unresolved · starboard,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S307 · S308,https://rmstitanic.app/explore/?review=D098
 D,D104,Starboard return forward of D-43 · reserve,Open,No walking area,Compare boundaries to the plan before adding walkable floor,S18 · S291 · S316,https://rmstitanic.app/explore/?review=D104
 F,F025,Swimming bath · basin,Open,Pool basin,Check X724 and X725 from dry land and keep the basin out of ordinary walking,SB87–89 S33 · S239,https://rmstitanic.app/explore/?review=F025
 Orlop,Orlop001,Forepeak stores,Open,No walking area,Establish where storage ends and the trimming tank begins in section,S18 · S239,https://rmstitanic.app/explore/?review=Orlop001

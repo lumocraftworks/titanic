@@ -264,11 +264,11 @@ D003,D,Firemen’s watch quarters · starboard,C,-26.8,-11.72,0,7.99,-5.4864,inq
 D004,D,Crew washroom · port,S,-11.72,-6.46,-7.99,-5.94,-5.4864,inquiry · comparative D plan · fit inferred,X1054
 D005,D,Crew washroom · starboard,S,-11.72,-6.46,5.94,7.99,-5.4864,inquiry · comparative D plan · fit inferred,X1055
 D006,D,Third-class enclosed promenade and ladder banks,P,-6.46,16.68,-14,14,-5.9436,Inquiry · covered promenade · aft wall and light ownership fitted,X001 X002 X003 X004 X009 X010 X014 X015 X018 X019 X122 X123
-D007,D,Longitudinal alley · port,R,19.44,48.69,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649 X1654 X1670 X1671 X1673
-D008,D,Longitudinal alley · starboard,R,19.44,48.69,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1617 X1618 X1619 X1650 X1651 X1652 X1653 X1664 X1667 X1672
+D007,D,Longitudinal alley · port,R,19.44,48.69,-6.74,-5.51,-5.9436,Love 006 · fitted alley · ends inferred,X813 X1056 X1226 X1595 X1614 X1615 X1616 X1645 X1646 X1647 X1648 X1649 X1670 X1671 X1673 X1688 X1692
+D008,D,Longitudinal alley · starboard,R,19.44,48.69,5.42,6.68,-5.9436,Love 006 · fitted alley · ends inferred,X699 X700 X814 X1617 X1618 X1619 X1650 X1651 X1652 X1653 X1664 X1667 X1672 X1693 X1697
 D009,D,D-10,C,20.365,24,-9.43,-6.74,-5.9436,Love 006 · lining fitted,X1674
 D010,D,D-9,C,20.365,24,6.68,9.43,-5.9436,Love 006 · lining fitted,X1676
-D011,D,"Uptake, fan and aft bath reservations",S,30.41,48.69,-3.04,3.02,-5.9436,Love 006 · internal divisions unresolved,X1654
+D011,D,Forward uptake and ventilation trunks,S,30.41,45.25,-3.04,3.02,-5.9436,Comparative D plate · fan divisions provisional,X1654
 D012,D,Port first-class gangway entrance,R,48.69,59.75,-14,-7.6,-5.9436,plan envelope,X350 X351 X950 X951 X1226 X1665
 D013,D,Forward Grand and lift landing,R,52.9,59.75,-7.6,7.6,-5.9436,plan envelope,X050 X051 X052 X053 X054 X130 X131 X134 X135 X138 X139 X350 X353 X1665 X1666
 D014,D,Starboard first-class gangway entrance,R,48.69,59.75,7.6,14,-5.9436,plan envelope,X353 X354 X699 X984 X985 X1666
@@ -306,10 +306,10 @@ D045,D,Second-class dining saloon · port,P,157.8,164.6,-14,-3,-5.9436,plan enve
 D046,D,Second-class dining saloon · starboard,P,157.8,164.6,3,14,-5.9436,plan envelope,X386 X906 X908
 D047,D,Second-class lift and stair landing,R,157.8,164.6,-3,3,-5.9436,plan envelope,X070 X071 X073 X143 X144 X384 X385 X386
 D048,D,Second-class dining saloon aft,P,164.6,176.03,-14,14,-5.9436,plan envelope,X383 X384 X907 X908
-D049,D,Longitudinal alley · port,R,176.03,198.96,-4.25,-2.9,-5.9436,D plate · fitted alley · ends inferred,X820 X822 X1132 X1597 X1599 X1601 X1603 X1605
-D050,D,Longitudinal alley · starboard,R,176.03,198.96,2.9,4.25,-5.9436,D plate · fitted alley · ends inferred,X821 X823 X1133 X1598 X1600 X1602 X1604 X1606
-D051,D,Second-class rooms between side passages 1 and 2 · port,C,180.305,187.495,-14,-4.25,-5.9436,estimate · unentered accommodation,X820
-D052,D,Second-class rooms between side passages 1 and 2 · starboard,C,180.305,187.545,4.25,14,-5.9436,estimate · unentered accommodation,X821
+D049,D,Longitudinal alley · port,R,176.03,198.96,-4.25,-2.9,-5.9436,D plate · fitted alley · ends inferred,X820 X822 X1132 X1597 X1599 X1601 X1603 X1605 X1704
+D050,D,Longitudinal alley · starboard,R,176.03,198.96,2.9,4.25,-5.9436,D plate · fitted alley · ends inferred,X821 X823 X1133 X1598 X1600 X1602 X1604 X1606 X1711
+D051,D,Second-class cabin P5 · 2 berths,C,185.195,187.545,-6.6,-4.3,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X820 X1701
+D052,D,Second-class cabin S5 · 2 berths,C,185.245,187.595,4.3,6.6,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X821 X1708
 D053,D,After second-class staircase and landing,R,176.03,187.15,-2.9,2.9,-5.9436,model · stair enclosure · fit inferred,X076 X077 X079 X383 X1132 X1133
 D054,D,No. 5 hatch trunk and adjacent cabins · reserve,S,187.15,191.58,-2.9,2.9,-5.9436,estimate · projected hatch,X126 X822 X823
 D055,D,Third-class after cabins · port,C,198.96,209.32,-14,-4.4,-5.9436,estimate,X1064 X1668
@@ -962,18 +962,18 @@ Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline f
 D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,4.22,-5.9436,Love 006 · comparative D and E · fit inferred,X1595 X1596 X1609 X1610 X1611 X1612 X1613 X1644
 D085,D,Second-class cross passage between hatches,R,191.58,192.38,-2.9,2.9,-5.9436,D plate · opening fitted,X1597 X1598
 D086,D,No. 6 hatch trunk and adjacent cabins · reserve,S,192.38,198.96,-2.9,2.9,-5.9436,estimate · projected hatch,X127
-D087,D,Second-class side passage 1 · port,R,179.295,180.305,-12.75,-4.25,-5.9436,D plate · end and reveal inferred,X1599
-D088,D,Second-class side passage 1 · starboard,R,179.295,180.305,4.25,12.75,-5.9436,D plate · end and reveal inferred,X1600
-D089,D,Second-class side passage 2 · port,R,187.495,188.505,-11.9,-4.25,-5.9436,D plate · end and reveal inferred,X1601
-D090,D,Second-class side passage 2 · starboard,R,187.545,188.555,4.25,11.9,-5.9436,D plate · end and reveal inferred,X1602
-D091,D,Second-class side passage 3 · port,R,195.495,196.505,-10.8,-4.25,-5.9436,D plate · end and reveal inferred,X1603 X1607
-D092,D,Second-class side passage 3 · starboard,R,195.495,196.505,4.25,10.8,-5.9436,D plate · end and reveal inferred,X1604 X1608
+D087,D,Second-class side passage 1 · port,R,179.295,180.305,-12.75,-4.25,-5.9436,D plate · end and reveal inferred,X1599 X1698 X1699 X1700
+D088,D,Second-class side passage 1 · starboard,R,179.295,180.305,4.25,12.75,-5.9436,D plate · end and reveal inferred,X1600 X1705 X1706 X1707
+D089,D,Second-class side passage 2 · port,R,187.495,188.505,-11.9,-4.25,-5.9436,D plate · end and reveal inferred,X1601 X1701 X1702 X1703 X1712 X1713 X1714
+D090,D,Second-class side passage 2 · starboard,R,187.545,188.555,4.25,11.9,-5.9436,D plate · end and reveal inferred,X1602 X1708 X1709 X1710 X1720 X1721 X1722
+D091,D,Second-class side passage 3 · port,R,195.495,196.505,-10.8,-4.25,-5.9436,D plate · end and reveal inferred,X1603 X1607 X1715 X1716 X1717 X1718 X1719
+D092,D,Second-class side passage 3 · starboard,R,195.495,196.505,4.25,10.8,-5.9436,D plate · end and reveal inferred,X1604 X1608 X1723 X1724 X1725 X1726 X1727
 D093,D,Second-class rooms by No. 4 hatch · port,C,176.03,179.295,-14,-4.25,-5.9436,estimate · unentered accommodation,X124
 D094,D,Second-class rooms by No. 4 hatch · starboard,C,176.03,179.295,4.25,14,-5.9436,estimate · unentered accommodation,X125
-D095,D,Second-class rooms between side passages 2 and 3 · port,C,188.505,195.495,-14,-4.25,-5.9436,estimate · unentered accommodation,X1605
-D096,D,Second-class rooms between side passages 2 and 3 · starboard,C,188.555,195.495,4.25,14,-5.9436,estimate · unentered accommodation,X1606
-D097,D,After rooms and baths · limit unresolved · port,C,196.505,198.96,-14,-4.25,-5.9436,estimate · unentered accommodation,X1607
-D098,D,After rooms and baths · limit unresolved · starboard,C,196.505,198.96,4.25,14,-5.9436,estimate · unentered accommodation,X1608
+D095,D,Second-class cabin · port M,C,190.89,193.07,-6.51,-4.25,-5.9436,Comparative D plate · fit and berth layout inferred,X1605
+D096,D,Second-class cabin · starboard M,C,190.89,193.07,4.25,6.51,-5.9436,Comparative D plate · fit and berth layout inferred,X1606
+D097,D,Second-class bath · port 3D,S,196.455,198.88,-6.17,-4.3,-5.9436,Comparative D plate · fitted bath and after limit inferred,X1607
+D098,D,Second-class bath · starboard 3D,S,196.455,198.88,4.3,6.17,-5.9436,Comparative D plate · fitted bath and after limit inferred,X1608
 D099,D,Forward bath 1,S,23.83,25.88,-5.51,-3.04,-5.9436,Love 006 · printed use · geometry inferred,X1609
 D100,D,Forward bath 2,S,23.83,25.88,-3.04,-1.01,-5.9436,Love 006 · printed use · geometry inferred,X1610
 D101,D,Forward bath 3,S,23.83,25.88,-1.01,1.055,-5.9436,Love 006 · printed use · geometry inferred,X1611
@@ -1046,3 +1046,40 @@ D156,D,D-1,C,16.68,19.44,0.04,3.06,-5.9436,Love 006 · lining fitted,X1682
 D157,D,D-3,C,16.68,19.44,3.14,6.2,-5.9436,Love 006 · lining fitted,X1683
 D158,D,D-5,C,16.68,19.44,6.28,9.34,-5.9436,Love 006 · lining fitted,X1684
 D159,D,D-7,C,16.68,19.44,9.42,12.16,-5.9436,Love 006 · lining fitted,X1685
+D160,D,Ladies’ lavatory,P,45.25,48.69,-3.04,3.02,-5.9436,Love 006 · position fitted,X1691 X1696
+D161,D,Port bath passage,R,45.78,46.7,-5.51,-3.04,-5.9436,Love 006 · position fitted,X1688 X1689 X1690 X1691
+D162,D,Port forward tub room,P,43.84,45.78,-5.51,-3.04,-5.9436,Love 006 · position fitted,X1689
+D163,D,Port after tub room,P,46.7,48.69,-5.51,-3.04,-5.9436,Love 006 · position fitted,X1690
+D164,D,Port recess · use unknown,S,42.845,43.84,-5.51,-3.04,-5.9436,Love 006 · entry and room fitted · purpose unknown,X1692
+D165,D,Starboard bath passage,R,45.78,46.7,3.02,5.42,-5.9436,Love 006 · position fitted,X1693 X1694 X1695 X1696
+D166,D,Starboard forward tub room,P,43.84,45.78,3.02,5.42,-5.9436,Love 006 · position fitted,X1694
+D167,D,Starboard after tub room,P,46.7,48.69,3.02,5.42,-5.9436,Love 006 · position fitted,X1695
+D168,D,Stewardess room,S,41.441,43.84,3.02,5.42,-5.9436,Love 006 · position fitted,X1697
+D169,D,Second-class cabin P1 · 2 berths,C,180.255,182.605,-6.6,-4.3,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1698
+D170,D,Second-class cabin P2 · 4 berths,C,180.255,183.86,-9.03,-6.68,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1699
+D171,D,Second-class cabin P3 · 4 berths,C,180.255,183.055,-11.9,-9.11,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1700
+D172,D,Second-class cabin P6 · 4 berths,C,183.94,187.545,-9.03,-6.68,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1702
+D173,D,Second-class cabin P7 · 4 berths,C,184.745,187.545,-11.9,-9.11,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1703
+D174,D,Second-class cabin P4 · 2 berths,C,182.685,185.115,-6.6,-4.25,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1704
+D175,D,Second-class cabin S1 · 2 berths,C,180.255,182.605,4.3,6.6,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1705
+D176,D,Second-class cabin S2 · 4 berths,C,180.255,183.86,6.68,9.03,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1706
+D177,D,Second-class cabin S3 · 4 berths,C,180.255,183.055,9.11,11.9,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1707
+D178,D,Second-class cabin S6 · 4 berths,C,183.94,187.595,6.68,9.03,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1709
+D179,D,Second-class cabin S7 · 4 berths,C,184.795,187.595,9.11,11.9,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1710
+D180,D,Second-class cabin S4 · 2 berths,C,182.685,185.165,4.25,6.6,-5.9436,"Comparative D plate · shell fit, berths and swings inferred",X1711
+D181,D,Second-class cabin · port 2A,C,188.455,190.81,-6.51,-4.3,-5.9436,Comparative D plate · fit and berth layout inferred,X1712
+D182,D,Second-class cabin · port 2B,C,188.455,191.94,-8.75,-6.59,-5.9436,Comparative D plate · fit and berth layout inferred,X1713
+D183,D,Second-class cabin · port 2C,C,188.455,190.99,-10.96,-8.83,-5.9436,Comparative D plate · fit and berth layout inferred,X1714
+D184,D,Second-class cabin · port 3A,C,193.15,195.545,-6.51,-4.3,-5.9436,Comparative D plate · fit and berth layout inferred,X1715
+D185,D,Second-class cabin · port 3B,C,192.02,195.545,-8.75,-6.59,-5.9436,Comparative D plate · fit and berth layout inferred,X1716
+D186,D,Second-class cabin · port 3C,C,193.09,195.545,-10.96,-8.83,-5.9436,Comparative D plate · fit and berth layout inferred,X1717
+D187,D,Second-class bath · port 3E,S,196.455,198.88,-8.13,-6.25,-5.9436,Comparative D plate · fitted bath and after limit inferred,X1718
+D188,D,Second-class cabin · port 3F,C,196.455,198.88,-10.39,-8.21,-5.9436,Comparative D plate · fit and berth layout inferred,X1719
+D189,D,Second-class cabin · starboard 2A,C,188.505,190.81,4.3,6.51,-5.9436,Comparative D plate · fit and berth layout inferred,X1720
+D190,D,Second-class cabin · starboard 2B,C,188.505,191.94,6.59,8.75,-5.9436,Comparative D plate · fit and berth layout inferred,X1721
+D191,D,Second-class cabin · starboard 2C,C,188.505,190.99,8.83,10.96,-5.9436,Comparative D plate · fit and berth layout inferred,X1722
+D192,D,Second-class cabin · starboard 3A,C,193.15,195.545,4.3,6.51,-5.9436,Comparative D plate · fit and berth layout inferred,X1723
+D193,D,Second-class cabin · starboard 3B,C,192.02,195.545,6.59,8.75,-5.9436,Comparative D plate · fit and berth layout inferred,X1724
+D194,D,Second-class cabin · starboard 3C,C,193.09,195.545,8.83,10.96,-5.9436,Comparative D plate · fit and berth layout inferred,X1725
+D195,D,Second-class bath · starboard 3E,S,196.455,198.88,6.25,8.13,-5.9436,Comparative D plate · fitted bath and after limit inferred,X1726
+D196,D,Second-class cabin · starboard 3F,C,196.455,198.88,8.21,10.39,-5.9436,Comparative D plate · fit and berth layout inferred,X1727

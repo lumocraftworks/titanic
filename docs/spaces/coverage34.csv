@@ -268,7 +268,7 @@ D007,D,Longitudinal alley · port,sampled,d,-6.125,48.433
 D008,D,Longitudinal alley · starboard,sampled,d,5.8,48.433
 D009,D,D-10,sampled,d,-7.82,20.569
 D010,D,D-9,sampled,d,7.76,20.542
-D011,D,"Uptake, fan and aft bath reservations",unconfirmed,,,
+D011,D,Forward uptake and ventilation trunks,unconfirmed,,,
 D012,D,Port first-class gangway entrance,sampled,d,-7.785,56.95
 D013,D,Forward Grand and lift landing,sampled,d,3.091,56.68
 D014,D,Starboard first-class gangway entrance,sampled,d,7.785,56.95
@@ -308,8 +308,8 @@ D047,D,Second-class lift and stair landing,sampled,j,-1.85,161.578
 D048,D,Second-class dining saloon aft,sampled,j,-0.0,175.787
 D049,D,Longitudinal alley · port,sampled,j,-3.059,178.85
 D050,D,Longitudinal alley · starboard,sampled,j,3.059,178.85
-D051,D,Second-class rooms between side passages 1 and 2 · port,unconfirmed,,,
-D052,D,Second-class rooms between side passages 1 and 2 · starboard,unconfirmed,,,
+D051,D,Second-class cabin P5 · 2 berths,sampled,j,-5.15,187.386
+D052,D,Second-class cabin S5 · 2 berths,sampled,j,5.15,187.383
 D053,D,After second-class staircase and landing,sampled,j,1.85,183.091
 D054,D,No. 5 hatch trunk and adjacent cabins · reserve,unconfirmed,,,
 D055,D,Third-class after cabins · port,sampled,V,-4.561,208.58
@@ -970,10 +970,10 @@ D091,D,Second-class side passage 3 · port,sampled,j,-4.457,196.0
 D092,D,Second-class side passage 3 · starboard,sampled,j,4.457,196.0
 D093,D,Second-class rooms by No. 4 hatch · port,unconfirmed,,,
 D094,D,Second-class rooms by No. 4 hatch · starboard,unconfirmed,,,
-D095,D,Second-class rooms between side passages 2 and 3 · port,unconfirmed,,,
-D096,D,Second-class rooms between side passages 2 and 3 · starboard,unconfirmed,,,
-D097,D,After rooms and baths · limit unresolved · port,unconfirmed,,,
-D098,D,After rooms and baths · limit unresolved · starboard,unconfirmed,,,
+D095,D,Second-class cabin · port M,sampled,j,-4.503,191.98
+D096,D,Second-class cabin · starboard M,sampled,j,4.503,191.98
+D097,D,Second-class bath · port 3D,sampled,j,-5.55,196.67
+D098,D,Second-class bath · starboard 3D,sampled,j,5.55,196.67
 D099,D,Forward bath 1,sampled,d,-3.61,25.635
 D100,D,Forward bath 2,sampled,d,-2.47,25.688
 D101,D,Forward bath 3,sampled,d,-0.44,25.661
@@ -1046,3 +1046,40 @@ D156,D,D-1,sampled,d,1.22,19.228
 D157,D,D-3,sampled,d,4.36,19.228
 D158,D,D-5,sampled,d,7.47,19.282
 D159,D,D-7,sampled,d,10.68,19.255
+D160,D,Ladies’ lavatory,sampled,d,-2.875,46.24
+D161,D,Port bath passage,sampled,d,-5.348,46.24
+D162,D,Port forward tub room,sampled,d,-3.74,45.602
+D163,D,Port after tub room,sampled,d,-3.74,46.88
+D164,D,Port recess · use unknown,sampled,d,-5.352,43.34
+D165,D,Starboard bath passage,sampled,d,5.164,46.24
+D166,D,Starboard forward tub room,sampled,d,3.74,45.628
+D167,D,Starboard after tub room,sampled,d,3.74,46.853
+D168,D,Stewardess room,sampled,d,5.168,43.21
+D169,D,Second-class cabin P1 · 2 berths,sampled,j,-5.15,180.494
+D170,D,Second-class cabin P2 · 4 berths,sampled,j,-7.855,180.494
+D171,D,Second-class cabin P3 · 4 berths,sampled,j,-10.48,180.467
+D172,D,Second-class cabin P6 · 4 berths,sampled,j,-7.855,187.386
+D173,D,Second-class cabin P7 · 4 berths,sampled,j,-10.48,187.306
+D174,D,Second-class cabin P4 · 2 berths,sampled,j,-4.483,183.57
+D175,D,Second-class cabin S1 · 2 berths,sampled,j,5.15,180.494
+D176,D,Second-class cabin S2 · 4 berths,sampled,j,7.855,180.494
+D177,D,Second-class cabin S3 · 4 berths,sampled,j,10.48,180.467
+D178,D,Second-class cabin S6 · 4 berths,sampled,j,7.855,187.383
+D179,D,Second-class cabin S7 · 4 berths,sampled,j,10.48,187.409
+D180,D,Second-class cabin S4 · 2 berths,sampled,j,4.483,183.57
+D181,D,Second-class cabin · port 2A,sampled,j,-5.55,188.67
+D182,D,Second-class cabin · port 2B,sampled,j,-7.75,188.644
+D183,D,Second-class cabin · port 2C,sampled,j,-10,188.644
+D184,D,Second-class cabin · port 3A,sampled,j,-5.55,195.33
+D185,D,Second-class cabin · port 3B,sampled,j,-7.75,195.356
+D186,D,Second-class cabin · port 3C,sampled,j,-10,195.356
+D187,D,Second-class bath · port 3E,sampled,j,-7.51,196.67
+D188,D,Second-class cabin · port 3F,sampled,j,-9.55,196.67
+D189,D,Second-class cabin · starboard 2A,sampled,j,5.55,188.72
+D190,D,Second-class cabin · starboard 2B,sampled,j,7.75,188.694
+D191,D,Second-class cabin · starboard 2C,sampled,j,10,188.694
+D192,D,Second-class cabin · starboard 3A,sampled,j,5.55,195.33
+D193,D,Second-class cabin · starboard 3B,sampled,j,7.75,195.356
+D194,D,Second-class cabin · starboard 3C,sampled,j,10,195.356
+D195,D,Second-class bath · starboard 3E,sampled,j,7.51,196.67
+D196,D,Second-class cabin · starboard 3F,sampled,j,9.55,196.67

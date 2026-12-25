@@ -604,6 +604,22 @@ for(const [name,,s,,,x] of nav.side330){
 views.push(['D Deck · After second-class alleys',0,-178.85,Math.PI/2,-.12,'j'],
            ['D Deck · Between hatches 5 and 6',-3.65,-191.98,Math.PI/2,-.12,'j'])
 shortcuts.push('AFTER306','CROSS306')
+const secondCabins=[...nav.rooms364,...nav.rooms365]
+for(const [code,label,x,s,yaw] of [...nav.starts364,...nav.starts365]){
+ // Look along the opening towards the side light, or down into the tub.
+ const outboard=/^SC364[PS][37]$|^[PS](2C|3C|3F)365$/.test(code)
+ const bath=label.includes('bath')
+ const hand=Math.sign(x)
+ const facing=outboard?hand*(Math.PI/2+(Math.cos(yaw)>0?-.12:.12)):
+   bath?-hand*2.18:yaw
+ views.push(['D Deck · '+label,x,-s,facing,bath?-.73:outboard?-.19:-.4,'j'])
+ shortcuts.push(code)
+}
+views.push(['D Deck · Port bath passage',-3.74,-46.24,-1.41,-.28,'d'],
+           ['D Deck · Ladies’ lavatory',0,-47.41,1.19,-.32,'d'],
+           ['D Deck · No. 2 hatch and framing',-4.55,-.38,2.68,-.06,'U'],
+           ['D Deck · Third-class ladder guards',8.5,-9.45,-2.5,-.29,'U'])
+shortcuts.push('DBATH363','LADIES363','HATCH366','RAILS366')
 for(const [key,,s,x] of nav.branches308){
  const hand=Math.sign(x)
  views.push(['D Deck · Second-class side passage '+key.slice(1)+(hand<0?' · port':' · starboard'),x-hand*.79,-s,hand*Math.PI/2,.04,'j'])
@@ -776,6 +792,8 @@ export function zone(x,y,level='W'){
  if(level==='CourtE')return 'E Deck · Racquets landing'
  if(level==='Gallery')return 'F Deck · Squash gallery'
  if(level==='d'&&s<nav.entrance337[0]){
+   const room363=nav.rooms363.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(room363)return 'D Deck · '+room363[0]
    if(s>=25.88&&s<=26.88&&x>=nav.notch346[1]&&x<5.42)return 'D Deck · Racquets stair head'
    if(s>=25.88&&s<=26.88&&x> -5.51&&x<5.42)return 'D Deck · Forward cross passage'
    if(s>=23.83&&s<25.88&&x> -5.51&&x<3.02)
@@ -890,6 +908,8 @@ export function zone(x,y,level='W'){
  }
  if(level==='B'&&s>=161.5&&s<164.5&&ax<3)return 'B Deck · second-class forward staircase'
  if(level==='j'&&s>=176.03){
+   const cabin=secondCabins.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
+   if(cabin)return 'D Deck · '+cabin[0]
    if(ax>4.25){
      const run=nav.branches308.find(([,u,t])=>u*x>0&&Math.abs(s-t)<.51)
      if(run)return 'D Deck · Second-class side passage '+run[0].slice(1)+(x<0?' · port':' · starboard')
@@ -1400,11 +1420,12 @@ export function guidance(pos){
  if(pos.level==='T'&&s>=42.65&&s<48&&a<3.04)return 'Cross passage between the officers’ alleys at the wireless room'
  if(/Gymnasium|gym compartment/.test(label))return 'Exit to starboard near the forward end · forward to the Grand'
  if(pos.level==='d'&&-pos.y<nav.entrance337[0]){
+   if(nav.rooms363.some(([name])=>label==='D Deck · '+name))return 'Out to the first-class alley · aft to the Grand'
    if(/D-[1-8] · First-class cabin/.test(label))return 'Aft to the crossway · take either alley to the Grand'
    if(/D-(9|10|11|12|38|39) · First-class cabin/.test(label))return 'Forward to the crossway · aft to the Grand'
    if(label.includes('First-class cabin'))return 'Leave by the alley door · turn aft towards the Grand'
    if(label.includes('Forward crossway'))return 'Both alleys lead aft to the Grand · starboard alley for racquets'
-   if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand · adjoining cabins reserved'
+   if(label.includes('First-class side passage'))return 'Inboard to the alley · aft to the Grand'
    if(label.includes('Racquets stair head'))return 'Forward down to E · either alley aft to the Grand'
    if(s<25.88)return pos.x<0?'Aft past D-40 · cross at the baths for racquets':'Aft past D-41 · turn inboard for the racquets stair'
    if(Math.abs(pos.y+26.38)<=.5)return pos.x>5.42?'Port for the racquets stair · aft to the Grand':'Starboard for the racquets stair · aft on either side to the Grand'
@@ -1475,6 +1496,7 @@ export function guidance(pos){
  if(label.includes('cabin alley'))return 'Forward and after Grand Staircases at either end'
  if(pos.level==='d'&&s>=59.75&&s<107.44)return 'Forward to the Grand · pass either side of the uptake'
  if(pos.level==='j'&&s>=176.03){
+   if(/^D Deck · Second-class (bath|cabin)/.test(label))return 'Return through the door · inboard to the alley and forward to the stair'
    if(a>4.25)return 'Back inboard to the alley · forward for the second-class stair'
    if(Math.abs(s-191.98)<.40)return 'Cross between hatches 5 and 6 · forward on either side to the staircase'
    if(a>=2.9)return s<178.25?'Aft then inboard for the staircase':'Forward to the staircase · cross between hatches 5 and 6'

@@ -13,7 +13,7 @@ const lamp=atlas.spaces.find(o=>o.id==='C006')
 const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
- const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d'].includes(level)?'D':level==='L'?'C':level
+ const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d','j'].includes(level)?'D':level==='L'?'C':level
  const gate=d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
@@ -23,7 +23,7 @@ sys.advance(1)
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
  if(d.study===349)return 349
- if([346,353,357,360,361].includes(d.study))return d.study
+ if([346,353,357,360,361,363,364,365].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -107,6 +107,9 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if([363,364,365].includes(d.study)){
+     status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
+     basis=d.study===363?'Love 006 · bath and staff entrances fitted, hinge hand estimated':'Comparative D plate · cabin or bath opening and hinge hand fitted'
    }else if([326,331,346,353,357,360,361].includes(d.study)){
      status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
      basis='Love 006 · printed bedroom, hinge and cabinet details estimated'

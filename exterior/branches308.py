@@ -18,11 +18,21 @@ def load():
 BRANCHES=tuple(load())
 WALL=.10
 def passages(q,nav,area,solid,box,hand,entry,fore,aft):
+    from rooms364 import schedule,JAMB
+    openings=[(abs(x),s,side) for study,(_,k,x,s,side,_) in schedule() if k==hand]
     z=q.levels['j']
     def span(l,r):return sorted((hand*l,hand*r))
     def block(mat,l,r,u,v,h,H):
         box('shell',mat,hand*(l+r)/2,(u+v)/2,z+h,r-l,v-u,H)
     def run(u,v,start_trim=0,end_trim=0):
+        for x,s,side in openings:
+            if side!='alley' or not u<s<v:continue
+            assert u<s-JAMB<s+JAMB<v and abs(x-entry)<.001
+            rail(u,s-JAMB,start_trim,.030)
+            block('chalk',entry-.05,entry+.05,s-JAMB,s+JAMB,2.04,.73)
+            u,start_trim=s+JAMB,.030
+        rail(u,v,start_trim,end_trim)
+    def rail(u,v,start_trim,end_trim):
         # Stop the rail and skirting before the first pair of casings.
         solid('j',u,v,*span(entry-.05,entry+.05),2.77)
         for h,H,w in [(0,.112,.023),(.91,.052,.066)]:
@@ -54,9 +64,17 @@ def passages(q,nav,area,solid,box,hand,entry,fore,aft):
         for l,r in [(entry,(entry+x)/2),((entry+x)/2,x)]:
             block('chalk',l,r,a,b,2.68,.09)
         for u,v,k in [(a,a+WALL,1),(b-WALL,b,-1)]:
-            solid('j',u,v,*span(entry+.05,x),2.68)
             edge=v if k==1 else u
-            block('deck',entry+.05,x,*sorted((edge,edge+k*.020)),0,.105)
+            start=entry+.05
+            cuts=sorted(t for t,s,side in openings if side!='alley' and abs(s-(u+v)/2)<.001)
+            for t in cuts:
+                assert start<t-JAMB<t+JAMB<x
+                solid('j',u,v,*span(start,t-JAMB),2.68)
+                block('deck',start,t-JAMB,*sorted((edge,edge+k*.020)),0,.105)
+                block('chalk',t-JAMB,t+JAMB,u,v,2.04,.64)
+                start=t+JAMB
+            solid('j',u,v,*span(start,x),2.68)
+            block('deck',start,x,*sorted((edge,edge+k*.020)),0,.105)
         # The lining itself is built around the real shell aperture below.
         nav['obstacles'].append(['j',a,b,*span(x-.018,x+.02)])
     run(last,aft,trim)

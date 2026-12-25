@@ -1415,6 +1415,11 @@ centre349.update(name='After landing centre · unconfirmed',
                  grade='review · solid partition in model · use side doors')
 import cross_chart353
 cross_chart353.register(byid,spaces,links,add)
+import trace363
+trace363.register(byid,spaces,links,add)
+import chart364, chart365
+chart364.register(byid,spaces,links,add)
+chart365.register(byid,spaces,links,add)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

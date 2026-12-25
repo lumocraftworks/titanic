@@ -25,6 +25,8 @@ import {routes316} from './routes316.js'
 import {routes299} from './routes299.js'
 import {routes306} from './routes306.js'
 import {routes325} from './routes325.js'
+import {routes363} from './routes363.js'
+import {routes364} from './routes364.js'
 import {routes308} from './routes308.js'
 import {routes330} from './routes330.js'
 import {routes328} from './routes328.js'
@@ -207,6 +209,8 @@ for(const side of [-1,1]){
  roundTrip([[side*1.9113,207.66,'V'],[side*3.45,207.66,'V'],
    [side*3.45,202.6,'V'],[side*1.9113,202.6,'V'],[side*1.9113,207.66,'N']])
 }
+roundTrip([[-3.85,6.22,'U'],[-4.55,6.22,'U'],[-4.55,.38,'U']])
+roundTrip([[9.6,6.22,'U'],[8.5,6.22,'U'],[8.5,9.45,'U']])
 roundTrip([[-4.12,6.22,'U'],[4.12,6.22,'U'],[4.12,-1,'U'],[5.1829,-1,'U'],[5.1829,-5.46,'E']])
 roundTrip([[-3.54,196,'C'],[-3.54,202,'C'],[3.54,202,'C'],[3.54,196,'C']])
 for(const [idx,[name,lo,hi,center,u,v,width,cross]] of nav.stairs.entries())
@@ -576,6 +580,7 @@ roundTrip([[-5.78,73.55,'E'],[-5.58,73.55,'E'],[-5.58,69.7,'f'],[-5.655,69.7,'f'
 for(const path of routes306())roundTrip(path)
 for(const path of routes325(nav))roundTrip(path)
 for(const path of routes308(nav))roundTrip(path)
+for(const path of [...routes363(),...routes364(nav),...nav.routes365])roundTrip(path)
 for(const path of routes328(nav))roundTrip(path)
 for(const path of routes330(nav))roundTrip(path)
 for(const path of [...routes331(nav),...routes360(nav),...routes361(nav)])roundTrip(path)

@@ -52,8 +52,8 @@ function levels(id){
  return [...found].sort()
 }
 assert(levels('D048').includes('j')&&levels('D053').includes('j'))
-for(const id of ['D049','D050','D085'])assert.deepEqual(levels(id),['j'],id)
-for(const id of ['D051','D052','D054','D086'])assert.deepEqual(levels(id),[],id)
+for(const id of ['D049','D050','D085','D051','D052','D095','D096','D097','D098'])assert.deepEqual(levels(id),['j'],id)
+for(const id of ['D054','D086'])assert.deepEqual(levels(id),[],id)
 assert(levels('D053').includes('o'))
 
 const turn=nav.stairs.find(([name,low,high,x,u])=>name==='Second class'&&low==='j'&&high==='o'&&u>170)

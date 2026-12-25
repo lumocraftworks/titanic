@@ -156,3 +156,9 @@ Open **D12** or **D9** for the [four three-berth cabins](sprint360.md) off the f
 Open **D08** and **D01** for the [eight cabins forward of the crossway](sprint361.md). The two outer cabins have folded uppers. Check the forward boundary and the two lights at station 15.30 before extending this row.
 
 Open **PORT362** or **STBD362** at the [covered promenade boundary](sprint362.md). Light ownership is inferred from the room sequence and plan registration. The wall separates the promenade from D-1 through D-8.
+
+Use **DBATH363** or **LADIES363** for the [forward sanitary group](sprint363.md). The service entrance to the trunk and the function of the port recess remain open questions.
+
+Start at **SC364P3** in the [first tandem bank](sprint364.md), then **P2B365** and **P3D365** in the [after cabins and baths](sprint365.md). Check the rear boundary and reconcile the room count before assigning cabin numbers.
+
+Follow **HATCH366** to **RAILS366** on the [forward third-class promenade](sprint366.md). A section and an electrical plan are still needed to check the guard and fitting details.

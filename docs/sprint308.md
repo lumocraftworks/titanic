@@ -1,5 +1,7 @@
 # Study 308 · D Deck second-class side passages
 
+**Update from studies [364](sprint364.md) and [365](sprint365.md)** — 34 adjoining rooms now have working entrances. X1605–1608 have been resolved as doors. The following account describes the earlier survey.
+
 Choose **D Deck · Second-class side passage** and a number and side. Number 1 is nearest the dining saloon. Face outboard to inspect the port, then turn around and walk inboard. Turn forward along the alley to the after staircase, or cross between hatches 5 and 6 to the other side. The six passages are open for inspection. The adjoining accommodation remains closed.
 
 ## Which passages and which rooms?

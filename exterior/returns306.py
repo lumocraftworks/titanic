@@ -57,3 +57,7 @@ def build(q,nav,area,solid,box):
     for s in (a,b):
         surround(-INNER,INNER,s-LINING/2,s+LINING/2)
         block('deck',-INNER,INNER,s-.06,s+.06,0,.105)
+    from rooms364 import build as middle
+    from rooms365 import build as after
+    middle(q,nav,area,solid,box)
+    after(q,nav,area,solid,box)

@@ -19,10 +19,31 @@ export function evidence(place,d){
    items.push([key,text])
    if(source)links.set(source[1],source[0])
  }
- if(title.startsWith('D Deck · covered promenade')){
+ const sheetD=['White Star Line · D Deck','https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg']
+ const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|2[ABC]|3[A-F]))$/.test(title)
+ const recess=title==='D Deck · Port recess · use unknown'
+ if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
    add('Use','The inquiry puts the covered third-class promenade immediately ahead of the first-class cabins.',inquiry)
    add('Boundary','The D Deck comparison shows a continuous wall here. Its station and the two aft light assignments are estimates.',plans('D'))
    add('Cabins','The eight cabins open on the far side of the partition.',love)
+   add('Framing','The drawing locates the hatch trunks. Beam spacing, stiffeners, rivet patterns and ladder guards are estimates.',plans('D'))
+ }else if(recess){
+   add('Use','The sheet shows an opening aft of D-50. The room has no legible designation.',sheetD)
+   add('Layout','The recess depth and swing are estimated. The room is left unfurnished.')
+ }else if(/^D Deck · ((Port|Starboard) (bath passage|(forward|after) tub room)|Ladies’ lavatory|Stewardess room)$/.test(title)){
+   add('Use','The passenger plan shows the four baths, their two passages, the ladies’ lavatory and the stewardess room aft of D-49.',sheetD)
+   add('Layout',title.endsWith('Stewardess room')?'The room is left unfurnished pending evidence. The doorway width and swing are estimates.':
+     title.endsWith('lavatory')?'Five closet symbols are visible. The two corner ovals are interpreted as basins. Cisterns and pipework are estimated. Cubicle doors remain unresolved.':
+     'The tubs follow the outer walls. Door centres shift inboard by about half a metre to clear them. Dimensions and fittings are estimated.')
+ }else if(second){
+   add('Use','The inquiry records 38 second-class rooms and sanitary facilities aft of the saloon. The room codes here are model references.',inquiry)
+   if(title.includes('bath')){
+     add('Layout','The short outlines on the comparison plan suggest baths. Lavatories remain possible. The partition positions, tubs and taps are estimates.',plans('D'))
+   }else{
+     add('Layout',title.endsWith('port 2C')?'The port plan appears to mark four places. One pair fits here with the porthole clear. Capacity remains unresolved.':
+       'Partitions and berth counts follow a reading of the comparative plan. Starboard markings are less clear. The porthole assignments are fitted.',plans('D'))
+     add('Furniture','Olympic E-89 guides the stacked bunks and washstand. Their placement here is estimated.',['Royal Museums Greenwich · Olympic E-89','https://www.rmg.co.uk/collections/objects/rmgc-object-20503'])
+   }
  }
  const division=title.startsWith('B Deck · Narrow compartment · ')
  const stripA=title.startsWith('A Deck · Narrow compartment · ')
@@ -130,7 +151,11 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===331||d.study===360||d.study===361){
+   if(d.study===363){
+     add('Opening','The passenger sheet shows the passage openings. The fitted leaves, width, hinge side and handles are estimates.',sheetD)
+   }else if(d.study===364||d.study===365){
+     add('Opening','The approach follows the comparative D plan. The exact centre, 0.70 m width, swing and hardware are fitted.',plans('D'))
+   }else if(d.study===331||d.study===360||d.study===361){
      add('Opening','The White Star plan shows this cabin entrance. The solid leaf and its inward swing are fitted.',love)
    }else if(d.gate333==='X149'){
      add('Opening','The inquiry records one F Deck crossing at D and hand-worked horizontal doors outside the machinery spaces.',
@@ -202,9 +227,9 @@ export function evidence(place,d){
    if(d.roundLight)add('Glazing','One round pane passes through the panel. Its diameter and placement are estimated.')
  }
  if(!items.length)return null
- return {title,items,links:[...links],summary:d?'Door evidence':division||stripA?'Division shown · use unknown':items[0][1]===unreviewed?'Use unverified · layout estimated':
+ return {title,items,links:[...links],summary:d?'Door evidence':division||stripA||recess?'Division shown · use unknown':items[0][1]===unreviewed?'Use unverified · layout estimated':
    items[0][1].startsWith('Proposed')?'Use and layout proposed':items[0][0]==='Access'?'Access estimated':
-   title==='F Deck · Second-class room'?'Room group documented · layout estimated':'Use documented · layout estimated'}
+   second||title==='F Deck · Second-class room'?'Room group documented · layout estimated':'Use documented · layout estimated'}
 }
 export function showEvidence(record){
  const body=document.getElementById('sources')

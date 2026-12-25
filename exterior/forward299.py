@@ -95,9 +95,11 @@ def build(q,nav,area,face):
     def header331(l,r,u,v):
         block('chalk',l,r,u,v,lambda t:base(t)+2.04,top)
     branches(q,nav,area,wall,floor,cover,header331)
+    import core363
+    core363.build(nav,area,side,end,block,base,top,floor,edge)
     for y in (i,j):
         import rooms326
-        for start,stop in rooms326.solid_runs(-1 if y<0 else 1,b,48):
+        for start,stop in core363.solid_runs(-1 if y<0 else 1,b,48):
             side(y,start,stop)
     rooms326.build(q,nav,area,side,end,block,base,top,cover,floor,edge)
     from cross353 import build as crossing

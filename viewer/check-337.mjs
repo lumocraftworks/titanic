@@ -67,7 +67,7 @@ for(const [k,wall,u,v,w,y,scale] of [
    for(const id of [a,b])assert(room(id).access.includes(gate.id))
  }
  for(const [X,s,id] of [[lane,end-.3,alley],[lane,end+.3,wing],[lane,mid,wing],
-     [x-k*.8,mid,'D013'],[x-k*.8,end-.3,'D011'],[lane,step+.3,'D013'],[9*k,step-.3,wing]]){
+     [x-k*.8,mid,'D013'],[x-k*.8,end-.3,p?'D163':'D167'],[lane,step+.3,'D013'],[9*k,step-.3,wing]]){
    assert.deepEqual(at(X,s),[id],[X,s,id])
  }
  assert.match(zone(lane,-mid,'d'),/first-class entrance/)

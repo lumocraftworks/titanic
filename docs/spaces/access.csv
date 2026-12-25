@@ -1952,10 +1952,10 @@ X1601,open edge,Second-class side passage 2 · port,model · D plate · alignmen
 X1602,open edge,Second-class side passage 2 · starboard,model · D plate · alignment to shell light inferred,0.81,D090 D050,1,D,188.05,4.25,
 X1603,open edge,Second-class side passage 3 · port,model · D plate · alignment to shell light inferred,0.81,D091 D049,1,D,196.0,-4.25,
 X1604,open edge,Second-class side passage 3 · starboard,model · D plate · alignment to shell light inferred,0.81,D092 D050,1,D,196.0,4.25,
-X1605,review,Second-class room access unresolved,review position only · inferred,,D095 D049,1,D,191.98,-4.25,
-X1606,review,Second-class room access unresolved,review position only · inferred,,D096 D050,1,D,191.98,4.25,
-X1607,review,After bath and room access unresolved,review position only · inferred,,D097 D091,1,D,196.505,-6.4,
-X1608,review,After bath and room access unresolved,review position only · inferred,,D098 D092,1,D,196.505,6.4,
+X1605,door,Second-class cabin · port M,Comparative D plate · working position and swing inferred,0.7,D049 D095,1,D,191.98,-4.25,j
+X1606,door,Second-class cabin · starboard M,Comparative D plate · working position and swing inferred,0.7,D050 D096,1,D,191.98,4.25,j
+X1607,door,Second-class bath · port 3D,Comparative D plate · working position and swing inferred,0.7,D091 D097,1,D,196.455,-5.55,j
+X1608,door,Second-class bath · starboard 3D,Comparative D plate · working position and swing inferred,0.7,D092 D098,1,D,196.455,5.55,j
 X1609,door,Forward bath 1,model · Love 006 · width and swing inferred,0.79,D099 D084,1,D,25.88,-3.61,
 X1610,door,Forward bath 2,model · Love 006 · width and swing inferred,0.79,D100 D084,1,D,25.88,-2.47,
 X1611,door,Forward bath 3,model · Love 006 · width and swing inferred,0.79,D101 D084,1,D,25.88,-0.44,
@@ -2001,7 +2001,7 @@ X1650,door,D-49,model · Love 006 · width and hinge inferred,0.7,D122 D008,1,D,
 X1651,door,D-47,model · Love 006 · width and hinge inferred,0.7,D123 D008,1,D,37.464,5.42,
 X1652,door,D-45,model · Love 006 · width and hinge inferred,0.7,D124 D008,1,D,34.322,5.42,
 X1653,door,D-43,model · Love 006 · width and hinge inferred,0.7,D125 D008,1,D,31.197,5.42,
-X1654,review,Uptake and after bath divisions,Love 006 · unresolved,,D011 D007,1,D,46.47,-5.51,
+X1654,review,Forward uptake · service access unresolved,Comparative plate only · no passenger way,,D011,1,D,41.78,0,d
 X1655,open edge,Bath opening,model · F layout · opening and closure inferred,1.04,F035 F080,1,F,55.98,8.9535,
 X1656,open edge,Bath opening,model · F layout · opening and closure inferred,0.86,F080 F081,1,F,55.31,10.0203,
 X1657,open edge,Dressing recess,model · F layout · entry inferred,1.15,F034 F035,1,F,63.34,7.15,
@@ -2035,3 +2035,43 @@ X1684,door,D-5,Love 006 · printed entry · centre and swing fitted,0.7,D149 D15
 X1685,door,D-7,Love 006 · printed entry · centre and swing fitted,0.7,D149 D159,1,D,19.44,10.68,d
 X1686,door,D-38,Love 006 · printed entry · width and swing fitted,0.7,D148 D146,1,D,20.365,-1.9868,d
 X1687,door,D-39,Love 006 · printed entry · width and swing fitted,0.7,D148 D150,1,D,20.365,1.7474,d
+X1688,open edge,Port bath passage,Love 006 · passage width fitted,0.84,D007 D161,1,D,46.24,-5.51,d
+X1689,door,Port forward tub room,Love 006 · transverse fit and swing estimated,0.7,D161 D162,1,D,45.78,-3.74,d
+X1690,door,Port after tub room,Love 006 · transverse fit and swing estimated,0.7,D161 D163,1,D,46.7,-3.74,d
+X1691,door,Port entry to ladies’ lavatory,Love 006 · transverse fit and swing estimated,0.7,D161 D160,1,D,46.24,-3.04,d
+X1692,door,Port recess · use unknown,Love 006 · transverse fit and swing estimated,0.7,D007 D164,1,D,43.34,-5.51,d
+X1693,open edge,Starboard bath passage,Love 006 · passage width fitted,0.84,D008 D165,1,D,46.24,5.42,d
+X1694,door,Starboard forward tub room,Love 006 · transverse fit and swing estimated,0.7,D165 D166,1,D,45.78,3.74,d
+X1695,door,Starboard after tub room,Love 006 · transverse fit and swing estimated,0.7,D165 D167,1,D,46.7,3.74,d
+X1696,door,Starboard entry to ladies’ lavatory,Love 006 · transverse fit and swing estimated,0.7,D165 D160,1,D,46.24,3.02,d
+X1697,door,Stewardess room,Love 006 · transverse fit and swing estimated,0.7,D008 D168,1,D,43.21,5.42,d
+X1698,door,Second-class cabin P1 · 2 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D087 D169,1,D,180.255,-5.15,j
+X1699,door,Second-class cabin P2 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D087 D170,1,D,180.255,-7.855,j
+X1700,door,Second-class cabin P3 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D087 D171,1,D,180.255,-10.48,j
+X1701,door,Second-class cabin P5 · 2 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D089 D051,1,D,187.545,-5.15,j
+X1702,door,Second-class cabin P6 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D089 D172,1,D,187.545,-7.855,j
+X1703,door,Second-class cabin P7 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D089 D173,1,D,187.545,-10.48,j
+X1704,door,Second-class cabin P4 · 2 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D049 D174,1,D,183.57,-4.25,j
+X1705,door,Second-class cabin S1 · 2 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D088 D175,1,D,180.255,5.15,j
+X1706,door,Second-class cabin S2 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D088 D176,1,D,180.255,7.855,j
+X1707,door,Second-class cabin S3 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D088 D177,1,D,180.255,10.48,j
+X1708,door,Second-class cabin S5 · 2 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D090 D052,1,D,187.595,5.15,j
+X1709,door,Second-class cabin S6 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D090 D178,1,D,187.595,7.855,j
+X1710,door,Second-class cabin S7 · 4 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D090 D179,1,D,187.595,10.48,j
+X1711,door,Second-class cabin S4 · 2 berths,"Comparative D plate doorway · centre, width and swing fitted",0.7,D050 D180,1,D,183.57,4.25,j
+X1712,door,Second-class cabin · port 2A,Comparative D plate · working position and swing inferred,0.7,D089 D181,1,D,188.455,-5.55,j
+X1713,door,Second-class cabin · port 2B,Comparative D plate · working position and swing inferred,0.7,D089 D182,1,D,188.455,-7.75,j
+X1714,door,Second-class cabin · port 2C,Comparative D plate · working position and swing inferred,0.7,D089 D183,1,D,188.455,-10.0,j
+X1715,door,Second-class cabin · port 3A,Comparative D plate · working position and swing inferred,0.7,D091 D184,1,D,195.545,-5.55,j
+X1716,door,Second-class cabin · port 3B,Comparative D plate · working position and swing inferred,0.7,D091 D185,1,D,195.545,-7.75,j
+X1717,door,Second-class cabin · port 3C,Comparative D plate · working position and swing inferred,0.7,D091 D186,1,D,195.545,-10.0,j
+X1718,door,Second-class bath · port 3E,Comparative D plate · working position and swing inferred,0.7,D091 D187,1,D,196.455,-7.51,j
+X1719,door,Second-class cabin · port 3F,Comparative D plate · working position and swing inferred,0.7,D091 D188,1,D,196.455,-9.55,j
+X1720,door,Second-class cabin · starboard 2A,Comparative D plate · working position and swing inferred,0.7,D090 D189,1,D,188.505,5.55,j
+X1721,door,Second-class cabin · starboard 2B,Comparative D plate · working position and swing inferred,0.7,D090 D190,1,D,188.505,7.75,j
+X1722,door,Second-class cabin · starboard 2C,Comparative D plate · working position and swing inferred,0.7,D090 D191,1,D,188.505,10.0,j
+X1723,door,Second-class cabin · starboard 3A,Comparative D plate · working position and swing inferred,0.7,D092 D192,1,D,195.545,5.55,j
+X1724,door,Second-class cabin · starboard 3B,Comparative D plate · working position and swing inferred,0.7,D092 D193,1,D,195.545,7.75,j
+X1725,door,Second-class cabin · starboard 3C,Comparative D plate · working position and swing inferred,0.7,D092 D194,1,D,195.545,10.0,j
+X1726,door,Second-class bath · starboard 3E,Comparative D plate · working position and swing inferred,0.7,D092 D195,1,D,196.455,7.51,j
+X1727,door,Second-class cabin · starboard 3F,Comparative D plate · working position and swing inferred,0.7,D092 D196,1,D,196.455,9.55,j

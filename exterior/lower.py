@@ -43,14 +43,9 @@ def lower(q,routes,box):
                 routes['stairs'].append(['Third class to E',low,high,x,v,u,run])
                 holes.append((a,b,x-run/2,x+run/2))
             lower_bank(q,routes,box,deck,panel,barrier,low,c,n,u,v,stop,run)
-            # Guard the closed end only on the unstacked D-to-E flights.
-            if u==s:
-                for x in [left,right]:
-                    for station in [u,(u+v)/2,v]:
-                        panel(x,station-.025,station+.025,.05,Z[high]-.025,1.047,'iron')
-                    for h in [.48,.96]:
-                        panel(x,u,v,.046,Z[high]+h,.046,'iron')
-                for h in [.48,.96]:panel(c,v-.023,v+.023,span,Z[high]+h,.046,'iron')
+            # The paired guards in prom366 follow these limits. Keep
+            # the head open. The return over the lower landing is closed.
+            if u==s:barrier(high,left,right,v-.028,v+.028)
             for x in [left,right]:
                 barrier(high,x-.045,x+.045,a,b)
         for (a,w),(b,W) in zip(edges,edges[1:]):

@@ -1,6 +1,6 @@
 """Squash court and spectator route. Stations in metres aft of the break."""
 from fittings import Parts
-import forward299,branches320,rooms326
+import forward299,branches320
 from detail33 import turn
 
 def build(q,nav,area,solid,box,face):
@@ -96,6 +96,7 @@ def fit(q,batches,deck):
             p.pipe('iron',[(0,0,4.01),(.06*k,0,4.21),(.19*k,0,4.37),(.44*k,0,4.53)],.029,True)
     # Provisional rail and skirting. Keep both cross-alley openings clear.
     from math import ceil
+    import core363
     a,b=forward299.CROSS
     for left,right in (forward299.PORT,forward299.STBD):
         for wall,k in [(left,1),(right,-1)]:
@@ -103,7 +104,7 @@ def fit(q,batches,deck):
             inner=k*wall>0
             from cross353 import AFT,ROOM as port
             start=AFT+.04
-            spans=[(start,a-.04)]+[(u+.06,v-.06) for u,v in rooms326.solid_runs(-1 if wall<0 else 1,b,48)] if inner else [(s+.06,t-.06) for s,t in branches320.spans(start,47.94)]
+            spans=[(start,a-.04)]+[(u+.06,v-.06) for u,v in core363.solid_runs(-1 if wall<0 else 1,b,48)] if inner else [(s+.06,t-.06) for s,t in branches320.spans(start,47.94)]
             if inner:
                 from notch346 import ROOM
                 door=(ROOM if wall>0 else port)[-1]

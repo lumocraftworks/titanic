@@ -92,3 +92,4 @@ for(const key of ['BASIN214','BERTH59']){
 assert.equal(disposed,4)
 assert(draws>=8)
 console.log(rows.length,'mirror plates,',hits,'surface and off-axis probes,',disposed,'stream releases')
+assert.equal(count('Second-class D washstand'),34)
