@@ -47,8 +47,11 @@ try{
    // GRANDE looks starboard. Strafe along Scotland Road through the
    // bridge/amidships boundary at 65 m, then return in the opposite direction.
    // The F Deck aisle traverses three furniture boundaries in both directions.
-   const route=bridge?[['s',21],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
-   for(const [key,end] of route){
+   // Open the two real port baize doors on approach. Holding forward at
+   // either closed leaf correctly stops the walker short of the boundary.
+   const route=bridge?[['s',33],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   for(const [key,end,door] of route){
+     if(bridge)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
      try{
        await page.waitForFunction(([sign,s])=>{
@@ -56,6 +59,11 @@ try{
          return frame.ready&&sign*(frame.station-s)>=0
        },[['w','d'].includes(key)?1:-1,end])
      }finally{await page.keyboard.up(key)}
+     if(door){
+       const button=page.locator('#doorAction')
+       await button.filter({hasText:'Open · '+door}).click()
+       await button.filter({hasText:'Close · '+door}).waitFor()
+     }
    }
    await page.waitForFunction(()=>{
      const s=JSON.parse(document.getElementById('stats').dataset.stream)

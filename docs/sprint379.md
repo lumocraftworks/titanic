@@ -1,6 +1,6 @@
 # Streaming the bridge region by station
 
-Start in the [forward B Deck passage](https://rmstitanic.app/explore/?start=BGRAND). Back up towards the bow, walk aft past the 65 m boundary and return to the Grand Staircase. Open Stats to inspect the requested groups.
+Start in the [forward B Deck passage](https://rmstitanic.app/explore/?start=BGRAND). Back up to station 33 m and walk aft. Open the two port baize doors at 50.68 m and 64.60 m, cross the 65 m boundary and return to the Grand Staircase. Open Stats to inspect the requested groups.
 
 ![Peak required bridge geometry and the spans of the five B Deck fitting groups](plan-379.svg)
 
@@ -16,4 +16,4 @@ Sixteen groups cover Boat and B Deck furniture, lower bunks, washstands and bath
 
 ## Reproduction
 
-After the Blender export run `node viewer/check-77.mjs`. It compares the complete regional GLB with the partitions, including 433,810 bridge fitting triangles checked for vertex positions, winding, normals at delivery precision, material and multiplicity. It checks both sides of each station boundary. For a hosted build run `node viewer/test-228.mjs https://rmstitanic.app/explore/ --bridge --quick` and repeat with `--compact`. These runs exercise the five B Deck groups at 6×, standing on desktop and seated in a phone-sized Chromium viewport.
+After the Blender export run `node viewer/check-77.mjs`. It compares the complete regional GLB with the partitions, including 433,810 bridge fitting triangles checked for vertex positions, winding, normals at delivery precision, material and multiplicity. It checks both sides of each station boundary. For a hosted build run `node viewer/test-228.mjs https://rmstitanic.app/explore/ --bridge --quick` and repeat with `--compact`. An initial uninterrupted walk stopped at the first closed leaf at 50.42 m. The revised test verifies that each door offers Close after the walker selects Open. These runs exercise the five B Deck groups at 6×, standing on desktop and seated in a phone-sized Chromium viewport.
