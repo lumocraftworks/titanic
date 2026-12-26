@@ -34,3 +34,7 @@ for(const [name,,,back] of expected){
  assert(row.includes(back?',cabinet,':',lower only,'),name)
 }
 console.log('275 audit entries, 220 washstands, 180 mirror backs, 47 baths checked')
+for(const [cabin,style] of nav.fit392){
+ const row=rows.find(r=>r.startsWith(cabin+','))
+ assert(row.includes((style==='Wardrobe'?'Press':style)+'(1)'),cabin+' '+style)
+}

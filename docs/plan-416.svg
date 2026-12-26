@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="810" viewBox="0 0 1050 810" role="img" aria-labelledby="title desc">
+<title id="title">Seven lower berths and three upper positions on E Deck</title>
+<desc id="desc">The forward pair face the after cabins across a branch passage. E-3 and E-4 have staggered beds.</desc>
+<rect width="1050" height="810" fill="#fbf9f2"/><g font-family="Arial,sans-serif">
+<text x="44.00" y="54.00" text-anchor="start" font-size="31" font-weight="700" fill="#16394d">E Deck   /   Seven bedsteads in four cabins</text>
+<text x="44.00" y="93.00" text-anchor="start" font-size="17" font-weight="400" fill="#026760">Bow above    ·    Starboard to the right    ·    White Star berth numbers shown inside each frame</text>
+<rect x="51.00" y="145.00" width="395.20" height="552.65" fill="#e7e5dc" stroke="none"/>
+<rect x="51.00" y="340.64" width="395.20" height="78.85" fill="#c9e8de" stroke="none"/>
+<rect x="57.18" y="147.32" width="70.40" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="69.53" y="153.97" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<rect x="57.18" y="147.32" width="9.50" height="187.53" fill="#9d4f20" stroke="none"/>
+<text x="96.17" y="246.08" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">1 + 2</text>
+<rect x="222.95" y="147.32" width="70.39" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="235.30" y="153.97" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<text x="258.15" y="246.08" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">1</text>
+<rect x="374.76" y="147.32" width="70.39" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="387.11" y="153.97" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<text x="409.96" y="246.08" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">3</text>
+<rect x="57.18" y="505.47" width="70.40" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="69.53" y="655.00" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<rect x="57.18" y="505.47" width="9.50" height="187.53" fill="#9d4f20" stroke="none"/>
+<text x="96.17" y="604.23" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">1 + 2</text>
+<rect x="174.50" y="423.77" width="70.39" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="186.85" y="430.42" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<text x="209.70" y="522.53" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">3</text>
+<rect x="256.20" y="423.77" width="70.39" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="268.55" y="430.42" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<rect x="256.20" y="423.77" width="9.50" height="187.53" fill="#9d4f20" stroke="none"/>
+<text x="295.20" y="522.53" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">1 + 2</text>
+<rect x="373.81" y="505.47" width="70.39" height="187.53" fill="#fff" stroke="#026760"/>
+<rect x="386.16" y="655.00" width="45.69" height="31.35" fill="#c9e8de" stroke="none"/>
+<text x="409.01" y="604.23" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">3</text>
+<polyline stroke="#16394d" stroke-width="5" stroke-dasharray="none" fill="none" points="51.00,340.64 51.00,145.00 446.20,145.00 446.20,697.65 51.00,697.65 51.00,419.49"/>
+<polyline stroke="#16394d" stroke-width="5" stroke-dasharray="none" fill="none" points="217.25,145.00 217.25,340.64"/>
+<polyline stroke="#16394d" stroke-width="5" stroke-dasharray="none" fill="none" points="250.50,419.49 250.50,615.67 279.95,672.67 279.95,697.65"/>
+<polyline stroke="#16394d" stroke-width="5" stroke-dasharray="none" fill="none" points="51.00,340.64 446.20,340.64"/>
+<polyline stroke="#16394d" stroke-width="5" stroke-dasharray="none" fill="none" points="51.00,419.49 446.20,419.49"/>
+<polyline stroke="#c9e8de" stroke-width="6" stroke-dasharray="none" fill="none" points="144.57,340.64 206.32,340.64"/>
+<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="144.57,340.64 144.57,278.89"/>
+<polyline stroke="#9d4f20" stroke-width="1.4" stroke-dasharray="4 3" fill="none" points="206.32,340.64 206.09,335.26 205.39,329.92 204.22,324.66 202.60,319.52 200.54,314.55 198.05,309.77 195.16,305.22 191.88,300.95 188.24,296.98 184.27,293.34 179.99,290.06 175.45,287.17 170.67,284.68 165.69,282.62 160.56,281.00 155.30,279.83 149.96,279.13 144.57,278.89"/>
+<polyline stroke="#c9e8de" stroke-width="6" stroke-dasharray="none" fill="none" points="306.55,340.64 368.30,340.64"/>
+<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="306.55,340.64 306.55,278.89"/>
+<polyline stroke="#9d4f20" stroke-width="1.4" stroke-dasharray="4 3" fill="none" points="368.30,340.64 368.07,335.26 367.36,329.92 366.20,324.66 364.58,319.52 362.51,314.55 360.03,309.77 357.13,305.22 353.85,300.95 350.21,296.98 346.24,293.34 341.97,290.06 337.42,287.17 332.65,284.68 327.67,282.62 322.53,281.00 317.27,279.83 311.93,279.13 306.55,278.89"/>
+<polyline stroke="#c9e8de" stroke-width="6" stroke-dasharray="none" fill="none" points="101.82,419.49 167.37,419.49"/>
+<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="101.82,419.49 101.82,485.04"/>
+<polyline stroke="#9d4f20" stroke-width="1.4" stroke-dasharray="4 3" fill="none" points="167.37,419.49 167.13,425.21 166.38,430.88 165.14,436.46 163.42,441.91 161.23,447.20 158.59,452.27 155.52,457.09 152.04,461.63 148.18,465.84 143.96,469.71 139.42,473.19 134.60,476.26 129.53,478.90 124.24,481.09 118.79,482.81 113.21,484.05 107.54,484.79 101.82,485.04"/>
+<polyline stroke="#c9e8de" stroke-width="6" stroke-dasharray="none" fill="none" points="399.17,419.49 337.42,419.49"/>
+<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="399.17,419.49 399.17,481.24"/>
+<polyline stroke="#9d4f20" stroke-width="1.4" stroke-dasharray="4 3" fill="none" points="337.42,419.49 337.66,424.87 338.36,430.22 339.53,435.48 341.15,440.61 343.21,445.59 345.70,450.37 348.59,454.91 351.87,459.19 355.51,463.16 359.48,466.80 363.76,470.08 368.30,472.97 373.08,475.46 378.06,477.52 383.19,479.14 388.45,480.30 393.79,481.01 399.17,481.24"/>
+<polyline stroke="#389ec6" stroke-width="6" stroke-dasharray="none" fill="none" points="446.20,177.72 446.20,204.32"/>
+<polyline stroke="#389ec6" stroke-width="6" stroke-dasharray="none" fill="none" points="446.20,348.72 446.20,375.32"/>
+<polyline stroke="#389ec6" stroke-width="6" stroke-dasharray="none" fill="none" points="446.20,524.47 446.20,551.07"/>
+<text x="172.60" y="224.52" text-anchor="middle" font-size="16" font-weight="700" fill="#16394d">E-1</text>
+<text x="334.10" y="224.52" text-anchor="middle" font-size="16" font-weight="700" fill="#16394d">E-2</text>
+<text x="149.80" y="652.97" text-anchor="middle" font-size="16" font-weight="700" fill="#16394d">E-3</text>
+<text x="319.85" y="652.97" text-anchor="middle" font-size="16" font-weight="700" fill="#16394d">E-4</text>
+<text x="248.60" y="385.07" text-anchor="middle" font-size="16" font-weight="700" fill="#026760">From alley   →    756 mm clear</text>
+<text x="510.00" y="160.00" text-anchor="start" font-size="20" font-weight="700" fill="#026760">Reading the White Star plan</text>
+<text x="510.00" y="192.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">E-1 has two positions in one footprint. E-2 has</text>
+<text x="510.00" y="217.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">two lower beds, numbered 1 and 3. E-3 and E-4</text>
+<text x="510.00" y="242.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">each add an upper berth above position 1.</text>
+<text x="510.00" y="267.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">Brown edges show folded uppers. The mechanism</text>
+<text x="510.00" y="292.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">in E-1 is an inference. Blue marks show side lights.</text>
+<text x="510.00" y="370.00" text-anchor="start" font-size="20" font-weight="700" fill="#026760">Testing the fit</text>
+<text x="510.00" y="402.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">Each lower frame measures 1,974 × 741 mm.</text>
+<text x="510.00" y="427.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">The branch moves 90 mm aft to retain full length.</text>
+<text x="510.00" y="452.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">The after beds are staggered by 860 mm, leaving</text>
+<text x="510.00" y="477.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">494 mm between frames in E-3 and 497 mm in E-4.</text>
+<text x="510.00" y="502.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">E-4 opens on its outboard hinge.</text>
+<text x="510.00" y="575.00" text-anchor="start" font-size="20" font-weight="700" fill="#026760">What remains uncertain</text>
+<text x="510.00" y="607.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">Door hands, widths, pillow ends, exact partitions</text>
+<text x="510.00" y="632.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">and frame sizes are fit trials. Additional furniture</text>
+<text x="510.00" y="657.00" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">and a possible link to E-5 remain under review.</text>
+<polyline stroke="#16394d" stroke-width="4" stroke-dasharray="none" fill="none" points="51.00,742.02 146.00,742.02"/>
+<text x="156.00" y="747.02" text-anchor="start" font-size="16" font-weight="400" fill="#16394d">1 m</text>
+<text x="510.00" y="748.00" text-anchor="start" font-size="15" font-weight="700" fill="#026760">416    /    Love collection L2021.003.002    /    Sheet 004</text>
+</g></svg>

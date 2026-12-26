@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945 725" font-family="system-ui,sans-serif" font-size="18" fill="#173742">
+<title>Plan of B-9 showing the mirrored wardrobe between the doorway and the bed, and clearances measured on the model</title>
+<rect width="945" height="725" fill="#faf7ed"/>
+<text x="48" y="54" font-weight="bold" font-size="28">B-9   ·   A mirror door beside the bed</text>
+<text x="48" y="91">Forward ↑    /    Starboard →    /    B-10 reverses the arrangement</text>
+<g transform="translate(53 143)">
+ <g transform="scale(157)">
+  <path d="M.315 2.9H0V0H2.86V2.9H1.145" fill="#fff" stroke="#304957" stroke-width=".084"/>
+  <g stroke-width=".014" fill="#eadcc8" stroke="#936c44">
+   <rect x=".06" y=".10" width="1.82" height=".57" rx=".04"/>
+   <rect x=".042" y=".71" width=".49" height=".66"/>
+   <circle cx=".311" cy="1.04" r=".176" fill="#f9f2e7"/>
+   <rect x="1.935" y=".85" width=".77" height="1.97" rx=".04"/>
+   <rect x="2.03" y="2.35" width=".58" height=".38" rx=".05" fill="#f9f2e7"/>
+  </g>
+  <g fill="#e7f0f5" stroke="#345e7a" stroke-width=".013">
+   <path d="M.3325 2.9V2.105A.795 .795 0 0 1 1.1275 2.9Z" stroke-dasharray=".04 .03"/>
+   <path d="M.3325 2.9V2.105" stroke-width=".032"/>
+  </g>
+  <rect x="1.2208" y="2.338" width=".6604" height=".51" fill="#8bcbbd" stroke="#155950" stroke-width=".014"/>
+  <path d="M1.262 2.363A.578 .578 0 0 1 1.84 1.785V2.363Z" fill="#daefea" stroke="#155950" stroke-width=".013" stroke-dasharray=".045 .03"/>
+  <path d="M1.84 1.785V2.363H1.262" fill="none" stroke="#155950" stroke-width=".024"/>
+  <circle cx="1.84" cy="2.363" r=".034" fill="#155950"/>
+  <path d="M.73 3.12V2.13" stroke="#245994" stroke-width=".022"/>
+  <path d="M.73 2.13V1.70H1.19V1.45H1.551" stroke="#245994" stroke-width=".022" stroke-dasharray=".05 .03" fill="none"/>
+  <circle cx=".73" cy="2.13" r=".03" fill="#245994"/>
+  <circle cx="1.551" cy="1.45" r=".04" fill="#245994"/>
+  <path d="M1.551 1.475V1.715M1.501 1.655L1.551 1.715L1.601 1.655" fill="none" stroke="#245994" stroke-width=".015"/>
+ </g>
+ <text x="122" y="66">Settee</text>
+ <text x="17" y="237">Basin</text>
+ <text x="343" y="306">Bed</text>
+ <text x="206" y="413" font-size="15" font-weight="bold">Wardrobe</text>
+ <text x="15" y="518">Entrance</text>
+ <path d="M278 502H435M278 495V509M435 495V509" stroke="#173742" stroke-width="2"/>
+ <text x="341" y="529">1 m</text>
+</g>
+<g transform="translate(550 167)">
+ <text font-weight="bold" font-size="21" fill="#155950">Available width</text>
+ <text y="37">Door opening to bed   ·   790 mm</text>
+ <text y="67">Wardrobe   ·   660.4 mm</text>
+ <text y="109">The case sits 11 mm outboard</text>
+ <text y="135">of the midpoint to make room</text>
+ <text y="161">for the projecting door frame.</text>
+ <text y="228" font-size="21" font-weight="bold" fill="#155950">Clearance in B-9</text>
+ <text y="266">Case to frame   ·   23 mm</text>
+ <text y="296">Case to bed   ·   22 mm</text>
+ <text y="326">Moving mirror to bed   ·   182 mm</text>
+ <text y="369">Model minima rounded down.</text>
+ <text y="426" font-size="21" font-weight="bold" fill="#245994">Try the door</text>
+ <text y="464">Follow the dashed path. Face aft</text>
+ <text y="490">at the blue dot to open the mirror.</text>
+</g>
+</svg>

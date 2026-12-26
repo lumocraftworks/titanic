@@ -27,7 +27,7 @@ function edition({d}){
  if(d.label==="Starboard bath 91"||d.label==="Starboard WC 91")return 407
  if(d.label==="E Deck · Starboard gangway compartment")return 409
  if(d.study===349)return 349
- if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401,407,408,409,410,411,412,413].includes(d.study))return d.study
+ if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401,407,408,409,410,411,412,413,415,417].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -57,7 +57,7 @@ const branch413=new Set(['X1753','X1754','X1755','X1756'])
 const baths=new Set(['X569','X570','X586','X587','X1745','X1746','X1750','X1751'])
 for(const {d,level,closed,gate} of rows){
  let status='Unresolved',basis='Exterior front, no confirmed destination'
- if([392,408,412].includes(d.study)){
+ if([392,408,412,417].includes(d.study)){
    status='Partial'
    basis='Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred'
  }else if(d.kind==='press'||d.family==='ChartLocker'){
@@ -120,10 +120,10 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
-   }else if([410,411].includes(d.study)||gate?.id==='X827'||baths.has(gate?.id)||branch413.has(gate?.id)){
+   }else if([410,411,415].includes(d.study)||gate?.id==='X827'||baths.has(gate?.id)||branch413.has(gate?.id)){
      status=gate?.spaces.length===2?'Partial':'Incorrect'
      if(branch413.has(gate?.id))basis='White Star plan · entrance position and swing fitted'
-     else if([410,411].includes(d.study))basis='14b private link, panel and width fitted'
+     else if([410,411,415].includes(d.study))basis='14b private link, panel and width fitted'
      else if(gate?.id==='X827')basis='Comparative E compartment, function unknown'
      else basis='14b paired baths, WC openings and hardware inferred'
    }else if([363,364,365,367,368,369,370,374,378,392].includes(d.study)){

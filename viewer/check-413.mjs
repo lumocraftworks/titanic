@@ -53,7 +53,7 @@ for(const area of ['shell','well','fine-well','bridge','fine-bridge']){
  })
 }
 group.updateMatrixWorld(true)
-const parts=fixed.concat(group.children)
+const parts=fixed.filter(o=>!o.userData.name?.includes('.Berth416.')).concat(group.children)
 const ray=(p,d,n)=>new Raycaster(new Vector3(...p),new Vector3(...d),0,n).intersectObjects(parts,false)[0]
 const hit=(X,S,h,dx,ds,n)=>ray([X,floor(X,-S,'E')+h,S],[dx,0,ds],n)
 let windows=0,sections=0,walls=0,walks=0
@@ -70,7 +70,9 @@ for(const [t,h,D] of ports){
 }
 for(const [,a,b,l,r] of [...rooms,['E',c,d,L,R]]){
  for(let X=l+.18;X<r-.18;X+=.13)for(let T=a+.17;T<b-.16;T+=.13){
-   if(!clear(X,-T,'E'))continue
+   // Probe walls, floor and overhead independently of the 416 furniture.
+   // Check 416 separately measures the assembled beds and walkable aisles.
+   if(!clear(X,-T,'E')&&!nav.fit416.some(([,,x,t,w,h])=>Math.abs(X-x)<w/2+.21&&Math.abs(T-t)<h/2+.21))continue
    const p=[X,floor(X,-T,'E')+.1,T]
    const foot=ray(p,[0,-1,0],.2),head=ray(p,[0,1,0],2.65)
    assert(foot&&head,[X,T])
@@ -118,7 +120,9 @@ try{
    for(const h of [.12,1,1.86])for(const off of [-.18,0,.18])
      assert(!hit(x+off,s,h,0,door.ds,1.5))
    for(const path of branches)for(const speed of [1,3,6])for(const reverse of [false,true]){
-     const points=[...path,[6.85,s,'E'],[x,s,'E'],[x,t<s?16.68:20.43,'E']]
+     const approach=nav.lowerPaths.find(p=>p[0][0]===6.85&&p[0][1]===s&&p[1][0]===Math.round(x*1000)/1000&&
+       (p[2][1]<s)===(t<s))
+     const points=[...path,...approach]
      if(reverse)points.reverse()
      const [X,S,level]=points.shift(),pos={x:X,y:-S,level}
      assert(clear(X,-S,level))
@@ -169,7 +173,7 @@ rect(6.18,L,15.7,aft,green)
 rect(L,R,c,d,green)
 line([[6.18,aft],[6.18,15.7],[L,15.7],[L,c]])
 line([[L,d],[L,aft],[R,aft],[R,fore],[L,fore]])
-line([[9.47,fore],[9.47,c]])
+line([[rooms[0][4],fore],[rooms[0][4],c]])
 line([[l,d],[l,u],[r,v],[r,aft]])
 line([[6.4,15.7],[7.3,15.7]],brown,4)
 caption(6.85,15.29,'X1744',brown)
@@ -179,14 +183,14 @@ for(const y of [c,d]){
  let prev=L
  for(const door of doors.filter(p=>Math.abs(p.s-y)<.001)){
    const dir=y<s?-1:1
-   line([[prev,y],[door.x-.41,y]])
-   prev=door.x+.41
+   line([[prev,y],[door.x-(door.w+.035)/2,y]])
+   prev=door.x+(door.w+.035)/2
    line([[door.hx,y],[door.hx,y+dir*door.w]],brown,3)
-   line(Array.from({length:16},(_,i)=>[door.hx+door.w*Math.cos(i*Math.PI/30),y+dir*door.w*Math.sin(i*Math.PI/30)]),brown,1.2,'4 3')
+   line(Array.from({length:16},(_,i)=>[door.hx+door.ux*door.w*Math.cos(i*Math.PI/30),y+dir*door.w*Math.sin(i*Math.PI/30)]),brown,1.2,'4 3')
  }
  line([[prev,y],[R,y]])
 }
-for(const [i,[x,y]] of [[8.51,16.25],[10.45,16.25],[8.51,20.14],[10.45,20.14]].entries()){
+for(const [i,[x,y]] of [[8.40,16.25],[10.45,16.25],[8.56,20.14],[10.67,20.14]].entries()){
  caption(x,y,'E-'+(i+1),ink,22)
  caption(x,y+.39,'X'+(1753+i),brown,14)
 }
@@ -212,7 +216,7 @@ note(460,'a recess. Its treatment remains uncertain.')
 note(532,'Branch centre',23,ink,true)
 note(573,'18.22 m    White Star photo fit')
 note(601,'19.30 m    Comparative stair fit')
-note(629,'18.15 m    Model position',17,teal,true)
+note(629,'18.24 m    Study 416 fit',17,teal,true)
 note(694,'Door widths and swings are estimates.',16,brown)
 note(721,'The hull openings have stayed in place.',16,brown)
 svg+='</g></svg>\n'

@@ -6,15 +6,15 @@ import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 import {Group,Vector3,Raycaster} from 'three'
 import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-export async function checkLink(study,id,rooms,cabins,centre,station,route){
+export async function checkLink(study,id,rooms,cabins,centre,station,route,hinge=-1){
  const gate=atlas.links.find(g=>g.id===id)
  const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
  const leaf=system.leaves.find(d=>d.study===study)
  assert.deepEqual(gate.spaces,rooms)
  assert.equal(leaf.label,gate.name)
- assert.equal(leaf.ux,-1)
+ assert.equal(leaf.ux,hinge)
  assert.equal(gate.width,.76)
- assert.equal(leaf.turn,1)
+ assert.equal(leaf.turn,-hinge)
  assert(Math.abs(leaf.x-centre)<.025)
  assert(Math.abs(leaf.s-station)<.0001)
  useDoorCollision(system.blocks)
@@ -39,7 +39,7 @@ export async function checkLink(study,id,rooms,cabins,centre,station,route){
  useDoorCollision(null)
  console.log(walks,leaf.label,'walks with both corridor doors closed')
 
- // The scan suggests a hinge outboard and an aft swing. Check the actual
+ // The hinges differ but all three doors swing aft. Check the actual
  // exported panel, handles and trim against the nearest furniture footprints.
  const group=new Group()
  for(const section of ['amidships','after']){
@@ -56,7 +56,7 @@ export async function checkLink(study,id,rooms,cabins,centre,station,route){
  const fittings=nav.fit28.filter(([name])=>cabins.includes(name))
  let min=Infinity
  for(let i=0;i<=180;i++){
-  leaf.angle=i*Math.PI/360
+  leaf.angle=leaf.turn*i*Math.PI/360
   // Reconstruct the swing from the closed geometry rather than sampling
   // the eased animation at arbitrary frame times.
   const c=Math.cos(leaf.angle),r=Math.sin(leaf.angle)

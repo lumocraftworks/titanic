@@ -22,7 +22,19 @@ export function evidence(place,d){
  const sheetD=['White Star Line · D Deck','https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg']
  const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|1[AB]|2[ABC]|3[A-F]|inner forward|inner after))$/.test(title)
  const recess=title==='D Deck · Port recess · use unknown'
- if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
+ const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
+ if(/^E Deck · E-[1-4]$/.test(title)){
+   const n=Number(title.at(-1))
+   add('Use','White Star lists this numbered first-class cabin on the starboard branch.',sheetE)
+   add('Berths',['','Positions 1 and 2 share a footprint. A folding upper is inferred.','Positions 1 and 3 are separate lower beds. No upper is shown.','Two lower beds and an upper over the inboard bed.','Two lower beds and an upper against the divider.'][n],love)
+   add('Layout','Frame dimensions, hinge details and partition positions are estimates.'+(n>2?' Turn slightly between the beds after entering.':''))
+ }else if(/^C Deck · C-(81|83)$/.test(title)){
+   add('Use','The cabin number and private connection appear on the C Deck plan.',['Court exhibit 14b · C Deck',exhibit[1]])
+   add('Layout','The connecting door swings into C-83. Furniture positions and door width are fitted estimates.')
+ }else if(/^B Deck · B-(9|10)$/.test(title)){
+   add('Use','The cabin appears on the passenger plan.',exhibit)
+   add('Layout','The mirrored wardrobe uses a 26-inch Olympic comparison. Its position is estimated.',['Olympic auction · page 13','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=13'])
+ }else if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
    add('Use','The inquiry puts the covered third-class promenade immediately ahead of the first-class cabins.',inquiry)
    add('Boundary','The D Deck comparison shows a continuous wall here. Its station and the two aft light assignments are estimates.',plans('D'))
    add('Cabins','The eight cabins open on the far side of the partition.',love)
@@ -169,7 +181,11 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===363||d.study===369){
+   if(d.study===413){
+     add('Opening','The passenger plan gives the branch entrances. Hinge side and dimensions are fitted.',sheetE)
+   }else if(d.study===415){
+     add('Opening','The arc opens into C-83 on the inboard hinge. Width and trim are estimates.',['Court exhibit 14b · C Deck',exhibit[1]])
+   }else if(d.study===363||d.study===369){
      add('Opening','The passenger sheet shows the passage openings. The fitted leaves, width, hinge side and handles are estimates.',sheetD)
    }else if(d.study===378){
      add('Opening','A lateral opening from the sanitary passage is inferred. The threshold and hinge hand are fitted.',plans('D'))

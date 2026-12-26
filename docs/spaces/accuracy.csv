@@ -799,8 +799,8 @@ C244,C,C-77,14b · arrangement inferred,3.62,5.24,X561,,,,C accommodation,NARA14
 C245,C,C-79,14b · arrangement inferred,3.24,5.24,X562,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C246,C,Starboard WC 79,14b · arrangement inferred,1.385,5.24,X563,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C247,C,Starboard bath 79,14b · arrangement inferred,1.385,5.24,X564,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C248,C,C-81,14b · arrangement inferred,3.22,5.24,X565,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C249,C,C-83,14b · starboard lining and entries fitted,3.17,5.24,X566 X587,,,,unreviewed,S18,,,,individual boundaries and access,,
+C248,C,C-81,14b · arrangement inferred,3.22,5.24,X565,,,X1758,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C249,C,C-83,14b · starboard lining and entries fitted,3.17,5.24,X566 X587,,,X1758,unreviewed,S18,,,,individual boundaries and access,,
 C250,C,Starboard WC 83,14b · WC doorway inferred,0.83,1.89,X586,,,,unreviewed,S18,,,,individual boundaries and access,,
 C251,C,Starboard bath 83,14b · private bath · diagonal fitted,0.8,3.52,X586 X587,,,,unreviewed,S18,,,,individual boundaries and access,,
 C252,C,C-85,14b · starboard lining and entries fitted,3.48,5.24,X588 X1750,,,X1749,unreviewed,S18,,,,individual boundaries and access,,
@@ -1104,8 +1104,8 @@ C374,C,Starboard WC 91,14b · WC doorway inferred,0.88,1.89,X1746,,,,unreviewed,
 E089,E,Starboard gangway compartment · use unknown,Comparative E · opening shown · position inferred · function unknown,2.6714,3.25,,,,X827,unreviewed,S18,,,,individual boundaries and access,,
 C375,C,Starboard bath 85,14b · private bath · diagonal fitted,0.83,3.35,X1750 X1751,,,,unreviewed,S18,,,,individual boundaries and access,,
 C376,C,Starboard WC 85,14b · WC doorway inferred,0.8,1.72,X1751,,,,unreviewed,S18,,,,individual boundaries and access,,
-E090,E,E-1 to E-4 branch,White Star 004 · width and axis inferred,0.87,4.04,,,,X1752 X1753 X1754 X1755 X1756,unreviewed,S18,,,,individual boundaries and access,,
-E091,E,E-1,White Star 004 · numbered cabin · boundaries and door swing inferred,1.9494,1.95,,,,X1753,unreviewed,S18,,,,individual boundaries and access,,
-E092,E,E-2,White Star 004 · numbered cabin · boundaries and door swing inferred,1.9494,2.09,,,,X1068 X1754,unreviewed,S18,,,,individual boundaries and access,,
-E093,E,E-3,White Star 004 · numbered cabin · boundaries and door swing inferred,2.998,1.95,,,,X1755,unreviewed,S18,,,,individual boundaries and access,,
-E094,E,E-4,White Star 004 · numbered cabin · boundaries and door swing inferred,2.998,2.09,,,,X1756,unreviewed,S18,,,,individual boundaries and access,,
+E090,E,E-1 to E-4 branch,White Star 004 · width and axis inferred,0.83,4.16,,,,X1752 X1753 X1754 X1755 X1756,unreviewed,S18,,,,individual boundaries and access,,
+E091,E,E-1,White Star 004 · numbered cabin · boundaries and door swing inferred,2.0594,1.75,,,,X1753,unreviewed,S18,,,,individual boundaries and access,,
+E092,E,E-2,White Star 004 · numbered cabin · boundaries and door swing inferred,2.0594,2.41,,,,X1068 X1754,unreviewed,S18,,,,individual boundaries and access,,
+E093,E,E-3,White Star 004 · numbered cabin · boundaries and door swing inferred,2.928,2.1,,,,X1755,unreviewed,S18,,,,individual boundaries and access,,
+E094,E,E-4,White Star 004 · numbered cabin · boundaries and door swing inferred,2.928,2.06,,,,X1756,unreviewed,S18,,,,individual boundaries and access,,

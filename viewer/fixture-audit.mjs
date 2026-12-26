@@ -1,10 +1,11 @@
 // GLB clearances for the B Deck single-room wardrobe and dressing table tests.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {BufferGeometry,Float32BufferAttribute,Group,Matrix4} from 'three'
+import {BufferGeometry,Float32BufferAttribute,Group,Matrix4,Raycaster,Vector3} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {nav} from './walk.js'
+import {nav,clear} from './walk.js'
+import {stepRoute} from './promenade.js'
 import {doorSystem} from './doors.js'
 
 function geometry(v,count){
@@ -36,11 +37,13 @@ export async function fixtureAudit(...packs){
   scene.traverse(o=>{
     if(!o.isMesh)return
     const name=o.userData.name
-    if(!/\.ForwardLeaf\.|\.GlassPress392\.|\.Wardrobe392\.|\.Dresser392\.|\.Settee386\.|\.Accommodation.Sofa.B\./.test(name))return
+    if(!/\.ForwardLeaf\.|\.GlassPress392\.|\.Wardrobe392\.|\.Dresser392\.|\.Settee386\.|\.Accommodation\.(Sofa|Bed)\.B\.|\.Bed382\.|\.Rack386\./.test(name))return
     const geo=o.geometry.clone().applyMatrix4(o.matrixWorld)
     plates.add(name)
     if(sys.bind(group,name,geo,o.material))return
-    fixtures.push([name.includes('.Wardrobe392.')?'Wardrobe':name.includes('.Dresser392.')?'Dresser':'Sofa',(geo.index?geo.toNonIndexed():geo).attributes.position.array])
+    const kind=name.includes('.Wardrobe392.')?'Wardrobe':name.includes('.Dresser392.')?'Dresser':
+      name.includes('FixedJamb.')?'Jamb':/Bed|Rack386/.test(name)?'Bed':'Sofa'
+    fixtures.push([kind,(geo.index?geo.toNonIndexed():geo).attributes.position.array])
   })
  }
  function moving(d,count){
@@ -58,4 +61,35 @@ export async function fixtureAudit(...packs){
   return geometry(vertices,count)
  }
  return {sys,group,moving,fixed}
+}
+
+// Prune distant triangles once a pair can no longer violate the clearance.
+export function beyond(a,b,transform,limit){
+ const hit=a.boundsTree.closestPointToGeometry(b,transform,{},undefined,limit,limit+.000001)
+ return !hit||hit.distance>limit
+}
+export function walkBothWays(sys,guide,name){
+ let walks=0
+ for(const speed of [1,3,6])for(const reverse of [false,true]){
+   const path=guide.slice()
+   if(reverse)path.reverse()
+   const [x,s]=path.shift(),pos={x,y:-s,level:'B'}
+   assert(clear(x,-s,'B'),name)
+   for(let i=0;i<500&&path.length;i++){
+     const result=stepRoute(pos,path,i%2?.016:.08,speed,sys)
+     assert(!result.blocked,JSON.stringify({name,speed,reverse,pos}))
+   }
+   assert(!path.length,name)
+   walks++
+ }
+ return walks
+}
+
+export function probeGlass(group,d,plate){
+ const ray=new Raycaster()
+ const center=new Vector3(...plate.center).applyMatrix4(hinge(d))
+ const normal=new Vector3(...plate.normal).applyAxisAngle(new Vector3(0,1,0),d.angle)
+ ray.set(center.addScaledVector(normal,.02),normal.negate())
+ const hit=ray.intersectObjects(group.children,false).find(v=>v.object.name===plate.owner)
+ assert(hit&&Math.abs(hit.distance-.02)<1e-5,d.label)
 }

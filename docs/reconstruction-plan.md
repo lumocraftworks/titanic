@@ -245,3 +245,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Six B Deck singles](sprint412.md) now have three fitted arrangements. Seek room-specific joinery and mirror evidence.
 * [E-1 to E-4](sprint413.md) open off the starboard alley. Resolve the 1.912 m wall before placing berths.
 * [Shipwide reuse](sprint414.md) tracks every streamed geometry file. Refresh both registers after geometry changes. Test Dining25 first, then moving leaves and cross-region machinery with independent interaction and streaming checks.
+
+* [C-81 to C-83](sprint415.md) restores the inboard hinge and corrects the C-81 passage swing. Continue to the C-79 and C-81 baths.
+* [E-1 through E-4](sprint416.md) adds the seven lower frames and three upper positions. Seek better evidence for E-1 and the construction of the folded berths.
+* [B-9 and B-10](sprint417.md) adds two mirrored wardrobes. The shorter B-7 and B-8 need another layout. The cabin index now counts close-up wardrobes and dressing tables separately from desks.
+* [Saloon and cabin downloads](sprint418.md) measures four complete files with lossless mesh compression. Compare any future template sharing against the encoded files, including its decode and memory costs. Lower decks and furnace rooms remain candidates.

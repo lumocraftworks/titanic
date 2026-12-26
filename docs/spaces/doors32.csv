@@ -1545,7 +1545,10 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1547,GlassPress392,B-38 wardrobe,-8.417,42.967,-0.533,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
 1548,GlassPress392,B-11 wardrobe,6.111,26.940,-0.133,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
 1549,GlassPress392,B-39 wardrobe,8.417,42.967,-0.533,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
-1550,LowerLeaf,E Deck · E-1,8.510,17.715,-8.846,X1753,E090 E091,Partial,White Star plan · entrance position and swing fitted
-1551,LowerLeaf,E Deck · E-2,10.450,17.715,-8.860,X1754,E090 E092,Partial,White Star plan · entrance position and swing fitted
-1552,LowerLeaf,E Deck · E-3,8.510,18.585,-8.881,X1755,E090 E093,Partial,White Star plan · entrance position and swing fitted
-1553,LowerLeaf,E Deck · E-4,10.450,18.585,-8.895,X1756,E090 E094,Partial,White Star plan · entrance position and swing fitted
+1550,LowerLeaf,E Deck · E-1,8.830,17.825,-8.853,X1753,E090 E091,Partial,White Star plan · entrance position and swing fitted
+1551,LowerLeaf,E Deck · E-2,10.535,17.825,-8.866,X1754,E090 E092,Partial,White Star plan · entrance position and swing fitted
+1552,LowerLeaf,E Deck · E-3,8.400,18.655,-8.883,X1755,E090 E093,Partial,White Star plan · entrance position and swing fitted
+1553,LowerLeaf,E Deck · E-4,10.860,18.655,-8.901,X1756,E090 E094,Partial,White Star plan · entrance position and swing fitted
+1554,RoomLeaf,C-81 to C-83,10.950,126.780,-4.700,X1758,C248 C249,Partial,"14b private link, panel and width fitted"
+1555,GlassPress392,B-10 wardrobe,-8.221,24.223,-0.079,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1556,GlassPress392,B-9 wardrobe,8.221,24.223,-0.079,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"

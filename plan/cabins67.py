@@ -15,6 +15,9 @@ for name,a,b,l,r in nav['house289']['rooms']:
     rows.append([name,'bedroom',*[round(x,4) for x in [a,b,l,r]],1,'','',
                  '14b fit / empty volume','Bed | Basin | Sofa | Desk | Press | verify individual fit'])
 furniture=nav['fit28']+nav['forwardFit']+nav['midFit']
+# Optional close-up joinery lives outside forwardFit. Keep a dressing
+# table distinct from a writing desk in this register.
+furniture += [(n,'Press' if style=='Wardrobe' else style,x,s) for n,style,x,s,*_ in nav['fit392']]
 for k in ('forwardCabins','midRooms','parlours','accommodation','suiteRooms'):
     for label,a,b,l,r,*rest in nav[k]:
         if not re.fullmatch('[BC]-[0-9]+( bedroom| sitting room)?',label):continue

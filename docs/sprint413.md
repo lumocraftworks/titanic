@@ -14,6 +14,8 @@ The atlas retains X1068 at its old position behind the gangway as a review point
 
 ## Fitting the branch between two existing walls
 
+[Study 416](sprint416.md) supersedes the initial fit below. The diagram and route checks now use the furnished layout.
+
 The four side marks near columns 815, 730, 653 and 557 in the larger Love crop correspond provisionally to model stations 16.25, 18.05, 19.90 and 21.70 m. A straight-line fit gives station = 18.975 − 0.02134356 × (column − 688.75). The largest residual is 162 mm. Column 724 gives a branch centre of 18.22 m. The comparative drawing’s stair ends at columns 1480 and 1750 project its branch at column 923 to 19.30 m. Even the 180 ft bow annotation would put the forward wall at 16.76 m if read against our 38.10 m origin, nearly a metre aft of the [gangway wall](sprint405.md).
 
 Keep the walls at 15.7656 and 21.583 m, with the passage centred at **18.15 m** to keep the 18.05 light clear of the partition. The short line at the end of the branch might indicate a recess. Its treatment is unresolved. All three original lights retain their shell positions. The next light at 21.70 m retains its [study 259](sprint259.md) offset. The passage measures 796 mm between wall faces before door furniture. Openings are 820 mm with 785 mm leaves. Those values and the swing directions are estimates. The atlas strips follow the sloping divider. The fitted schedule uses rectangular bounds at the entrances.

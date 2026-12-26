@@ -85,11 +85,11 @@ def passage(q,routes,area,solid,box,face):
         if b-a<.0001 or r-l<.0001:return
         block('chalk',l,r,a,b,0,2.624)
         routes['obstacles'].append(['E',a,b,l,r])
-    def lining(x,u,v):
+    def lining(x,u,v,*,alley_only=False):
         if v<=u:return
         wall(u,v,x-.041,x+.041)
         for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
-            block(mat,x-w,x+w,u,v,h,H)
+            block(mat,x-w,x if alley_only else x+w,u,v,h,H)
         for i in range(int((v-u)/3.65)):
             s=u+(i+.5)*3.65
             box('shell','chalk',x,s,height(q,s),.174,.075,2.624)
@@ -161,8 +161,8 @@ def passage(q,routes,area,solid,box,face):
                 block('deck',L,R,fore,a,-.12,.12)
                 lining(L,fore,a)
                 from branch413 import FRONT, BACK
-                lining(R,fore,FRONT+.037)
-                lining(R,BACK-.037,a)
+                lining(R,fore,FRONT+.037,alley_only=True)
+                lining(R,BACK-.037,a,alley_only=True)
                 block('chalk',R-.041,R+.041,FRONT+.037,BACK-.037,2.38,.244)
                 x=cfg['starboard'][0]
                 u,v=x-FORWARD_WIDTH/2,x+FORWARD_WIDTH/2

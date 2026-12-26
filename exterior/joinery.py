@@ -104,7 +104,7 @@ def glazed_leaf(d,w,h):
                       (.165,.091),(.137,.091)])
     d.add('pane',[(.137*u,.035,z+.137*v) for u,v in angles],[tuple(range(n))])
 
-def door(d,w,h,light=False,*,reverse=False):
+def door(d,w,h,light=False,*,reverse=False,sill=.16):
     from doors29 import record
     two_sided = d.name in ('GrandSide','GrandLobby','GrandService','A.Door','SuiteLeaf','LobbyLeaf','GymEntry','GymService','QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf')
     if d.name!='ChartDoor' and (d.name!='BoardingDoor' or abs(d.origin.x)>13.4):
@@ -125,7 +125,7 @@ def door(d,w,h,light=False,*,reverse=False):
     fixed=Parts(d.batches,'FixedJamb.'+d.name,d.section,d.origin,d.axis[:2])
     if light:glazed_leaf(d,w,h)
     else:d.box('deck',0,.035,.015,w,.065,h)
-    fixed.box('iron',0,.075,0,w+.16,.18,.035,True)
+    fixed.box('iron',0,.075,0,w+sill,.18,.035,True)
     for j in [-1,1]:
         if d.name not in ('ThirdSide','GrandEntry','GrandLobby','LobbyLeaf','ChartLocker') or j<0:fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)

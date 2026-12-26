@@ -26,7 +26,8 @@ Object.assign(views,{
  399:'start=B20',400:'start=C125',401:'start=ECROSS',402:'start=CSTARBOARDMARCONIANDPOSTALSTAFF',
  403:'start=C69',404:'start=C87',405:'start=EGATE405',406:'start=B36',
  407:'start=CSTARBOARDBATH89',408:'start=B37',409:'start=EGANGWAY409',410:'start=CLINK410',
- 411:'start=CLINK411',412:'start=BPRESS412',413:'start=EBRANCH413',414:'start=C69'
+ 411:'start=CLINK411',412:'start=BPRESS412',413:'start=EBRANCH413',414:'start=C69',
+ 415:'start=CLINK415',416:'start=EBED416B',417:'start=BPRESS417',418:'start=SALOON418'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
@@ -52,7 +53,7 @@ writeFileSync(folder+'/index.html',readFileSync('site/research.html','utf8')
 console.log('Indexed',studies.length,'public studies')
 
 // The register is loaded only on demand. Keep it out of the explorer.
-const register=['reuse414','savings414'].map(name=>{
+const register=['reuse414','savings414','codec418'].map(name=>{
  const csv=git('show','HEAD:docs/spaces/'+name+'.csv')
  writeFileSync(folder+'/'+name+'.csv',csv+'\n')
  return csv.split('\n').slice(1).map(line=>line.split(','))

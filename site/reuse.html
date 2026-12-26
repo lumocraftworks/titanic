@@ -11,6 +11,9 @@
 <section><strong>Already in the viewer</strong><p id="saved"></p>
 <details><summary>Compare complete files</summary>
 <table id="verified"><thead><tr><th>File</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody></tbody></table></details></section>
+<section><strong>Lossless mesh compression</strong><p id="reduced"></p>
+<details><summary>Compare Brotli downloads</summary>
+<table id="coded"><thead><tr><th>File</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody></tbody></table></details></section>
 <h2>Candidate parts</h2>
 <p>Both columns show trial savings in decimal kB. “Local” reuses parts inside one file. “Across” also allows earlier files as sources. Each trial compresses separate groups of attributes with gzip. The two scenarios overlap. Negative values mean an increase. Actual download savings require testing complete files.</p>
 <form role="search">
@@ -23,14 +26,15 @@
 <button id="more">Show more</button>
 <p class="links"><a href="reuse414.csv">Download candidates</a><a href="savings414.csv">Download file comparison</a></p>
 <script>
-const [all,files]=/*register*/
+const [all,files,codec]=/*register*/
 const get=id=>document.getElementById(id)
 const add=(p,t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;p.append(e);return e}
 const kb=n=>(n/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})
 const sum=i=>files.reduce((n,r)=>n+Number(r[i]),0)
 get('saved').textContent='Shared washstands, tubs and bed frames save '+kb(sum(3))+' kB across '+files.length+' complete files in the gzip comparison. Each walk loads a subset. The site also uses Brotli, so transfer sizes vary.'
-for(const [name,...sizes] of files){
- const r=add(document.querySelector('#verified tbody'),'tr')
+get('reduced').textContent='Encoding positions and indices saves '+kb(codec.reduce((n,r)=>n+Number(r[3]),0))+' kB across '+codec.length+' Brotli files. Groups marked pre-codec include these files. Their candidate estimates overlap with this saving.'
+for(const [id,rows] of [['verified',files],['coded',codec]])for(const [name,...sizes] of rows){
+ const r=add(get(id).querySelector('tbody'),'tr')
  add(r,'td',name)
  for(const n of sizes)add(r,'td',kb(n))
 }

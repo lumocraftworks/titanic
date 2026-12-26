@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" role="img" aria-labelledby="title"><title id="title">Brotli bytes before and after mesh compression in four independent ship files</title>
+ <rect width="800" height="416" fill="#faf6ea"/><g font-family="sans-serif" fill="#183546" font-size="18"><text x="26" y="42" font-size="25">Cabin and dining areas · download size in kB</text>
+ <text x="26" y="78" fill="#87421c">Before</text><text x="226" y="78" fill="#12625f">After mesh compression</text>
+<text x="26" y="129">Dining and service</text>
+<rect x="210" y="101" width="318.06" height="19" fill="#87421c"/><text x="538.06" y="117">837</text>
+<rect x="210" y="125" width="48.64" height="19" fill="#12625f"/><text x="268.64" y="141">128</text>
+<text x="26" y="195">Forward cabins</text>
+<rect x="210" y="167" width="471.2" height="19" fill="#87421c"/><text x="691.2" y="183">1240</text>
+<rect x="210" y="191" width="161.88" height="19" fill="#12625f"/><text x="381.88" y="207">426</text>
+<text x="26" y="261">Amidships cabins</text>
+<rect x="210" y="233" width="481.84000000000003" height="19" fill="#87421c"/><text x="701.84" y="249">1268</text>
+<rect x="210" y="257" width="116.28" height="19" fill="#12625f"/><text x="336.28" y="273">306</text>
+<text x="26" y="327">After cabins</text>
+<rect x="210" y="299" width="324.52" height="19" fill="#87421c"/><text x="544.52" y="315">854</text>
+<rect x="210" y="323" width="91.58" height="19" fill="#12625f"/><text x="311.58" y="339">241</text>
+<text x="26" y="388">Brotli quality 7 · same geometry, face order and deck boundaries</text></g></svg>

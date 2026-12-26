@@ -92,14 +92,15 @@ export async function inventory(atlas){
    add(id,deck,name,'Atlas',grade,flags,box)
  }
  const existing=nav.thirdBerths59.map(([k,x,s,w,d])=>[k,x,s,w,d,'bunk'])
- const furniture=[...existing,...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
+ const forward416=nav.fit416.map(([,,x,s,w,h,,upper])=>['E',x,s,w,h,upper?'bed with folded upper':'bed'])
+ const furniture=[...existing,...forward416,...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
  for(const room of atlas.fitted){
    const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
    const lower=id.startsWith('R36-')
    const k=lower?nav.lowerRooms[Number(id.slice(4))-1][0]:deck
    const flags=[],x=(l+r)/2,s=(a+b)/2,h=floor(x,-s,k)
    const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&X>=l&&X<=r&&S>=a&&S<=b):
-     [...nav.midFit,...nav.forwardFit].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
+     [...nav.midFit,...nav.forwardFit,...nav.fit392].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
        .map(([,type,X,S,w,d])=>[k,X,S,w,d,type])
    if(!fixtures.length&&/room|berth|cabin|quarters|[AB]-\d/i.test(name))flags.push('Furniture unverified')
    if(!clear(dx,-ds,k))flags.push('Threshold review')

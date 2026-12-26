@@ -1,33 +1,12 @@
 // B Deck singles. Test the actual guides with the mirror doors open and shut.
 import assert from 'node:assert/strict'
-import {Raycaster,Vector3} from 'three'
+import {Vector3} from 'three'
 import {nav,p,clear,floor,useDoorCollision} from './walk.js'
-import {stepRoute} from './promenade.js'
-import {fixtureAudit,hinge,measure} from './fixture-audit.mjs'
+import {fixtureAudit,hinge,measure,beyond,walkBothWays,probeGlass} from './fixture-audit.mjs'
 
 const {sys,group,moving,fixed}=await fixtureAudit('room-bridge-392-5','room-bridge-392-8')
 assert.equal(sys.leaves.filter(d=>d.study===412).length,4)
 let walks=0,probes=0
-const ray=new Raycaster()
-// Prune distant triangles once a pair can no longer violate the clearance.
-function beyond(a,b,transform,limit){
- const hit=a.boundsTree.closestPointToGeometry(b,transform,{},undefined,limit,limit+.000001)
- return !hit||hit.distance>limit
-}
-function walkBothWays(guide,name){
- for(const speed of [1,3,6])for(const reverse of [false,true]){
-   const path=guide.slice()
-   if(reverse)path.reverse()
-   const [x,s]=path.shift(),pos={x,y:-s,level:'B'}
-   assert(clear(x,-s,'B'),name)
-   for(let i=0;i<500&&path.length;i++){
-     const result=stepRoute(pos,path,i%2?.016:.08,speed,sys)
-     assert(!result.blocked,JSON.stringify({name,speed,reverse,pos}))
-   }
-   assert(!path.length,name)
-   walks++
- }
-}
 useDoorCollision(sys.blocks)
 for(const n of [11,12,14,15,38,39]){
  const name='B-'+n,hand=n%2?1:-1,first=n<14,window=n>=38
@@ -49,7 +28,7 @@ for(const n of [11,12,14,15,38,39]){
  if(first)assert(guide.some(([u,t])=>u===hand*5.29&&t===27.24))
  sys.set(entrance,true)
  sys.advance(1)
- walkBothWays(guide,name)
+ walks+=walkBothWays(sys,guide,name)
  for(let i=0;i<=180;i++)assert(beyond(table,door,hinge(entrance,i),window?.94:first?.139:.105),name)
  if(!first&&!window){
    assert(!d&&!fit('Wardrobe'))
@@ -70,7 +49,7 @@ for(const n of [11,12,14,15,38,39]){
        const eye=new Vector3(X,floor(X,-S,'B')+height,S)
        assert.equal(sys.target(eye,dir,'B')?.label,d.label)
      }
-     walkBothWays(approach,name)
+     walks+=walkBothWays(sys,approach,name)
    }
    operate()
    sys.set(d,true)
@@ -82,16 +61,12 @@ for(const n of [11,12,14,15,38,39]){
      if(i)sys.advance(1/540)
      sys.sync(group)
      assert(clear(X,-S,'B'),name)
-     const center=new Vector3(...plate.center).applyMatrix4(hinge(d))
-     const normal=new Vector3(...plate.normal).applyAxisAngle(new Vector3(0,1,0),d.angle)
-     ray.set(center.addScaledVector(normal,.02),normal.negate())
-     const hit=ray.intersectObjects(group.children,false).find(v=>v.object.name===plate.owner)
-     assert(hit&&Math.abs(hit.distance-.02)<1e-5,name)
+     probeGlass(group,d,plate)
      probes++
    }
    assert(Math.abs(d.angle)>1.57)
    operate()
-   walkBothWays(guide,name)
+   walks+=walkBothWays(sys,guide,name)
    sys.set(d,false)
  }
  sys.set(entrance,false)

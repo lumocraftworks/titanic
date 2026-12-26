@@ -2,7 +2,9 @@
 // as the hosted build. Never transform viewer assets during this survey.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
-import {gzipSync} from 'node:zlib'
+import {coded418} from './codec418.mjs'
+import {packShell} from './pack-shell.mjs'
+import {brotliCompressSync,constants,gzipSync} from 'node:zlib'
 import {assets} from './sections.js'
 import {packFixtures} from './pack-fixtures.mjs'
 import {packNormals} from './pack-normals.mjs'
@@ -13,6 +15,8 @@ const decks=json('decks'),fixtures=json('fixtures395')
 const pieces=new Set(Object.values(decks).flatMap(Object.keys))
 const files=[...assets.filter(k=>!decks[k]),...pieces].sort()
 const families=new Map()
+const coded=['file,brotli_before,brotli_after,brotli_saved']
+const br=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
 const savings=['file,gzip_before,gzip_after,gzip_saved']
 function register(name,csv){
  const path='docs/spaces/'+name+'.csv'
@@ -31,6 +35,11 @@ for(const file of files){
   b=packFixtures(b,fixtures[file])
   const packed=size(b)
   savings.push([file,original,packed,original-packed].join(','))
+ }
+ if(coded418.has(file)){
+  const before=br(b),after=br(await packShell(b))
+  assert(after<before,file)
+  coded.push([file,before,after,before-after].join(','))
  }
  const end=20+b.readUInt32LE(12)
  const doc=JSON.parse(b.toString('utf8',20,end))
@@ -159,6 +168,7 @@ for(const [family,meshes] of families){
  }
  if(row.policy==='Review'&&!row.within&&!row.across)row.policy='No match'
  if(row.files.includes('shell'))row.policy='Shell codec review'
+ if(row.files.some(f=>coded418.has(f)))row.policy+=' · pre-codec'
  rows.push(row)
 }
 rows.sort((a,b)=>Math.max(b.local,b.combined)-Math.max(a.local,a.combined)||a.family.localeCompare(b.family,'en'))
@@ -166,6 +176,8 @@ assert.equal(rows.reduce((n,r)=>n+r.triangles,0),triangles)
 
 const csv=['family,policy,meshes,triangles,blocks,within_file_matches,other_file_matches,gzip_baseline,local_trial_saved,combined_trial_saved,files',
  ...rows.map(r=>[r.family,r.policy,r.meshes,r.triangles,r.blocks,r.within,r.across,r.baseline,r.local,r.combined,r.files.join(' ')].map(v=>{assert(!/[,\n"]/.test(v));return v}).join(','))].join('\n')+'\n'
+assert.equal(coded.length,coded418.size+1)
+register('codec418',coded.join('\n')+'\n')
 register('reuse414',csv)
 register('savings414',savings.join('\n')+'\n')
 console.log(files.length,'files',families.size,'families',triangles,'triangles',rows.filter(r=>r.local>0).length,'positive local trials')

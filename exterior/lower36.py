@@ -74,11 +74,12 @@ class Wing:
         if b-a>1:self.piece(a,b,l-.014,r+.014,.015,.093,'iron')
     def end(self,s,l,r):self.wall(s-.037,s+.037,l,r)
     def side(self,u,a,b):self.wall(a,b,u-.037,u+.037)
-    def opening(self,s,u,along,sign,label,w=.86):
+    def opening(self,s,u,along,sign,label,w=.86,*,reverse=False,sill=.16):
         x=self.x(u)
         z=self.deck(x,s,self.k)+self.z(s)-self.q.levels[self.k]
-        part=Parts(self.batches,'LowerLeaf',zone(s),(x,s,z),(0,1) if along else (self.hand,0))
-        door(part,w-.035,1.96)
+        hand=-self.hand if reverse else self.hand
+        part=Parts(self.batches,'LowerLeaf',zone(s),(x,s,z),(0,1) if along else (hand,0))
+        door(part,w-.035,1.96,sill=sill)
         if self.k=='E' and label.endswith(' · Trimmers’ watch'):
             seat=Parts(self.batches,'WatchSeat179',zone(s),(x,s,z),(0,1))
             seat.box('iron',0,.075,-.026,w+.125,.18,.027,True)
@@ -86,7 +87,7 @@ class Wing:
             # Study 119. Level sill over a steeply sheered deck.
             seat=Parts(self.batches,'SillSeat119',zone(s),(x,s,z),(0,1))
             seat.box('iron',0,.075,-.024,w+.125,.18,.025,True)
-        leaves[-1].update(kind='public',level=self.k,label=label,turn=self.hand*sign*(1 if along else -1))
+        leaves[-1].update(kind='public',level=self.k,label=label,turn=hand*sign*(1 if along else -1))
         a,b=(w/2,.045) if along else (.045,w/2)
         self.piece(s-a,s+a,u-b,u+b,2.013,self.head-2.013)
     def lining150(self,a,b,l,r):
