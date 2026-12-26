@@ -30,6 +30,12 @@ export function evidence(place,d){
    add('Layout','Frame dimensions, hinge details and partition positions are estimates.'+(n>2?' Turn slightly between the beds after entering.':''))
    if(n===2)add('Light','The forward light at 16.25 m falls inside this room in the model. Its original use remains unknown.')
    if(n>2&&n%2)add('Light','The room widens behind its neighbour to reach a side light. The shape of this return is fitted to the paired marks.',sheetE)
+ }else if(/^C Deck · C-(69|71|73)$/.test(title)){
+   add('Use','The plan shows two places in each cabin and private links between the three rooms.',['Court exhibit 14b · C Deck',exhibit[1]])
+   add('Layout','Furniture positions and connecting door widths are fitted estimates.')
+ }else if(/^B Deck · B-(14|15|18|19|24|25|30|31)$/.test(title)){
+   add('Use','The numbered room appears on the passenger plan.',exhibit)
+   add('Wardrobe',(/B-1[45]$/.test(title)?'A 20-inch angle case':'A 24-inch mirror case')+' follows an Olympic comparison. Depth, placement and hinge hand are estimates.',['Olympic sale · lot 470','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=20'])
  }else if(/^C Deck · C-(81|83)$/.test(title)){
    add('Use','The cabin number and private connection appear on the C Deck plan.',['Court exhibit 14b · C Deck',exhibit[1]])
    add('Layout','The connecting door swings into C-83. Furniture positions and door width are fitted estimates.')
@@ -189,6 +195,8 @@ export function evidence(place,d){
    add('Door',d.label+' · '+where)
    if(/^E Deck · E-[1-8]$/.test(d.label)){
      add('Opening','The passenger plan gives the branch entrances. Hinge side and dimensions are fitted.',sheetE)
+   }else if(d.study===431){
+     add('Opening','The C Deck plan shows this private link opening aft. Width and hardware are estimated.',['Court exhibit 14b · C Deck',exhibit[1]])
    }else if(d.study===419){
      add('Opening','The plan shows a connecting door into C-79. Width and hardware are estimates.',['Court exhibit 14b · C Deck',exhibit[1]])
    }else if(d.study===415){

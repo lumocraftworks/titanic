@@ -59,11 +59,20 @@ export function packFixtures(source,ranges){
  }
  const key=r=>r.variant??'basin'
  const groups=Object.groupBy(ranges,key)
- // A bed frame has one fixed joinery span. Sanitary fittings have
- // separate porcelain and metal spans from the same placement.
+ // Require every material in the original assembly, even when a
+ // placement is unique and will remain in the residual mesh.
+ function profile(variant){
+   if(variant==='basin')return {chalk:276,buff:460}
+   if(/^tub-\d+x\d+$/.test(variant))return {chalk:620,buff:468}
+   if(/^frame-\d+x\d+$/.test(variant))return {deck:726}
+   if(/^case-(24|26)$/.test(variant))return {deck:156,buff:340}
+   if(/^glass-(24|26)-[01]$/.test(variant))return {deck:60,buff:52,iron:12}
+   throw Error('Unknown fixture '+variant)
+ }
+ const repeated=r=>groups[key(r)].length>Object.keys(profile(key(r))).length
  const pairs=Object.groupBy(ranges,r=>[r.owner.slice(0,r.owner.lastIndexOf('.')),key(r),...r.origin,...r.axis].join('|'))
  for(const pair of Object.values(pairs)){
-   const materials=key(pair[0]).startsWith('frame-')?['deck']:['buff','chalk']
+   const materials=Object.keys(profile(key(pair[0]))).sort()
    assert.deepEqual(pair.map(r=>r.owner.split('.').at(-1)).sort(),materials,'incomplete fixture')
  }
  const templates=new Map()
@@ -80,21 +89,19 @@ export function packFixtures(source,ranges){
    const P=read(q.attributes.POSITION),N=read(q.attributes.NORMAL),I=read(q.indices)
    assert(P instanceof Float32Array&&N instanceof Float32Array&&P.length===N.length)
    const cut=new Uint8Array(I.length/3)
-   // A dedicated bath batch may have no residual triangles. Use its
-   // first tub as a prototype on the original node to avoid an empty mesh.
-   const whole=rows.every(r=>key(r).startsWith('tub-')&&groups[key(r)].length>2)
+   // A dedicated fixture batch may have no residual triangles. Use its
+   // first instance as a prototype on the original node to avoid an empty mesh.
+   const whole=rows.every(repeated)
      &&rows.reduce((s,r)=>s+r.count,0)===cut.length
    let removed=0
    for(const r of rows.toSorted((a,b)=>a.first-b.first)){
      const {first,count,axis:[u,v],origin:[x,y,z]}=r
      const variant=key(r)
-     const frame=/^frame-\d+x\d+$/.test(variant)
-     assert(frame||variant==='basin'||/^tub-\d+x\d+$/.test(variant))
-     const expected=frame?{deck:726}:variant==='basin'?{chalk:276,buff:460}:{chalk:620,buff:468}
+     const expected=profile(variant)
      assert.equal(count,expected[mat],name)
      assert(Number.isInteger(first)&&first>=0&&first+count<=cut.length,name)
      assert([x,y,z].every(Number.isFinite)&&Number.isInteger(u)&&Number.isInteger(v)&&u*u+v*v===1)
-     if(groups[variant].length===(frame?1:2))continue // Unique size in this pack.
+     if(!repeated(r))continue // Unique size in this pack.
      for(let i=first;i<first+count;i++){
        assert(!cut[i],'overlapping fixture ranges in '+name)
        cut[i]=1

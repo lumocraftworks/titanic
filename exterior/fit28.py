@@ -378,6 +378,29 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            if n in (69,71,73):
+                # 431. Each connecting door swings aft on the outboard jamb.
+                # Keep the path past all six berths and the two lobby returns.
+                fixed('Bed',12.485,b-.52,1.97,.84,1,1)
+                fixed('Bed',12.485,a+.52,1.97,.84,-1,1)
+                if n==69:
+                    fixed('Basin',8.67,100.63,.48,.73,1,0)
+                    fixed('Press',13.215,99.365,.51,.79,-1,0)
+                    fixed('Desk',8.66,99.625,.46,.89,1,0)
+                    fixed('Seat',11.21,100.805,.49,.49,1,1)
+                elif n==71:
+                    fixed('Basin',13.23,102.51,.48,.73,-1,0)
+                    fixed('Press',13.215,103.34,.51,.79,-1,0)
+                    fixed('Desk',8.98,101.48,.89,.46,-1,1)
+                    fixed('Sofa',8.76,102.68,.66,1.78,1,0)
+                    fixed('Seat',11.23,104.455,.49,.49,1,1)
+                else:
+                    fixed('Basin',13.23,106.42,.48,.73,-1,0)
+                    fixed('Press',8.685,106.435,.51,.79,1,0)
+                    fixed('Desk',11.20,105.345,.46,.89,-1,0)
+                    fixed('Sofa',9.08,105.23,1.30,.66,-1,1)
+                    fixed('Seat',11.88,106.75,.49,.49,1,1)
+                return
             if n==75:
                 # 423. Keep the second berth inboard and clear the aft connection.
                 fixed('Bed',12.485,110.79,1.97,.84,-1,1)
@@ -532,7 +555,7 @@ def study(nav):
                 # Mirror C-83 to leave the basin front clear.
                 fixed('Seat',-9.675,a+.345,.49,.49,-1,1)
                 return
-            if n in (67,73):
+            if n==67:
                 # Leave room for both wardrobe leaves at the forward end.
                 fixed('Sofa',10.50,a+.43,1.78,.66,-1,1)
                 fixed('Seat',11.88,b-1.29,.49,.49,1,1)
@@ -589,7 +612,7 @@ def furnish(nav,batches,deck):
     nav['upper29']=[]
     loose(nav,batches,deck,nav['fit28'],'C')
     # Threshold plates and door stops. Leave the swing clear in inspection mode.
-    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415'],nav['link419'],nav['link423']]:
+    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415'],nav['link419'],nav['link423'],*nav['links431']]:
         d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
         d.box('buff',0,0,.003,width,.145,.009,True)
         for j in [-1,1]:

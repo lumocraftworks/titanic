@@ -9,7 +9,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 export async function checkLink(study,id,rooms,cabins,centre,station,route,hinge=-1){
  const gate=atlas.links.find(g=>g.id===id)
  const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
- const leaf=system.leaves.find(d=>d.study===study)
+ const leaf=system.leaves.find(d=>d.study===study&&d.label===gate.name)
  assert.deepEqual(gate.spaces,rooms)
  assert.equal(leaf.label,gate.name)
  assert.equal(leaf.ux,hinge)

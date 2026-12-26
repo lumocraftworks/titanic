@@ -51526,7 +51526,8 @@
    "access": [
     "X557",
     "X584",
-    "X585"
+    "X585",
+    "X1767"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -51569,7 +51570,9 @@
     ]
    ],
    "access": [
-    "X558"
+    "X558",
+    "X1767",
+    "X1768"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -51614,7 +51617,8 @@
    "access": [
     "X541",
     "X542",
-    "X559"
+    "X559",
+    "X1768"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -100050,6 +100054,44 @@
    ],
    "width": 0.685,
    "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1767",
+   "kind": "door",
+   "name": "C-69 to C-71",
+   "spaces": [
+    "C235",
+    "C236"
+   ],
+   "points": [
+    [
+     "C",
+     101.15,
+     10.46,
+     "C"
+    ]
+   ],
+   "width": 0.76,
+   "grade": "14b · private interconnection · centre and width fitted"
+  },
+  {
+   "id": "X1768",
+   "kind": "door",
+   "name": "C-71 to C-73",
+   "spaces": [
+    "C236",
+    "C237"
+   ],
+   "points": [
+    [
+     "C",
+     104.8,
+     10.32,
+     "C"
+    ]
+   ],
+   "width": 0.76,
+   "grade": "14b · private interconnection · centre and width fitted"
   }
  ]
 }

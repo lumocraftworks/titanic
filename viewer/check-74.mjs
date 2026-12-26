@@ -64,7 +64,7 @@ for(const row of rooms){
    assert.equal(deck,'C')
    const lateral=x===l||x===r
    assert(lateral||s===a||s===b)
-   assert.equal(link.width,['X1747','X1749','X1758','X1761','X1762'].includes(id)?.76:.86)
+   assert.equal(link.width,['X1747','X1749','X1758','X1761','X1762','X1767','X1768'].includes(id)?.76:.86)
    const door=doors.leaves.find(o=>o.kind==='room'&&Math.hypot(o.x-x,o.s-s)<.001)
    assert(door,name)
    return {door,x,s,lateral,half:link.width/2}

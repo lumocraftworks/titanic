@@ -31,7 +31,7 @@ for(const n of [11,12,14,15,38,39]){
  walks+=walkBothWays(sys,guide,name)
  for(let i=0;i<=180;i++)assert(beyond(table,door,hinge(entrance,i),window?.94:first?.139:.105),name)
  if(!first&&!window){
-   assert(!d&&!fit('Wardrobe'))
+   assert(d?.study===434&&fit('Wardrobe'))
    assert(Math.abs(x-hand*8.108)<1e-5&&s===26.52)
  }else{
    const cupboard=fit('Wardrobe'),[,,a,b,wd,ht]=cupboard

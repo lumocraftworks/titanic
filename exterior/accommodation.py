@@ -350,6 +350,8 @@ def build(q,nav,floor,wall,box):
         for k in (-1,1):edge('s',round(s+k*q.passenger['crossWidth']/2,5),-7.03,7.03)
     # Study 410. This is a second entrance in both rooms. It has
     # its own schedule so corridor labels and door IDs remain stable.
+    portals['s',101.15].append((10.46,.76,'C-69 to C-71'))
+    portals['s',104.80].append((10.32,.76,'C-71 to C-73'))
     portals['s',113.93].append((11.21,.76,'C-75 to C-77'))
     portals['s',117.55].append((10.95,.76,'C-77 to C-79'))
     portals['s',126.78].append((10.95,.76,'C-81 to C-83'))
@@ -387,6 +389,11 @@ def build(q,nav,floor,wall,box):
     link423,=[r for r in scheduled if r[4]=='C-75 to C-77']
     scheduled.remove(link423)
     nav['link423']=link423
+    nav['links431']=[]
+    for label in ('C-69 to C-71','C-71 to C-73'):
+        link,=[r for r in scheduled if r[4]==label]
+        scheduled.remove(link)
+        nav['links431'].append(link)
     link419,=[r for r in scheduled if r[4]=='C-77 to C-79']
     scheduled.remove(link419)
     nav['link419']=link419

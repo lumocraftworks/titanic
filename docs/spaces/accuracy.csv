@@ -786,9 +786,9 @@ C231,C,Starboard wardrobe 67 aft,14b · arrangement inferred,0.94,1.77,X584,,,,C
 C232,C,Starboard bath lobby 67,14b · arrangement inferred,2.47,1.08,X583 X585,,,X578 X579,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C233,C,Starboard WC 67,14b · bath and WC arrangement · divider and gates fitted,1.04,1.65,,,,X578,unreviewed,S18,,,,individual boundaries and access,,
 C234,C,Starboard bath 67,14b · bath and WC arrangement · divider and gates fitted,1.43,2.39,,,,X579,unreviewed,S18,,,,individual boundaries and access,,
-C235,C,C-69,14b · arrangement inferred,3.17,5.24,X557 X584 X585,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C236,C,C-71,14b · arrangement inferred,3.65,5.24,X558,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C237,C,C-73,14b · arrangement inferred,3.24,5.24,X541 X542 X559,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C235,C,C-69,14b · arrangement inferred,3.17,5.24,X557 X584 X585,,,X1767,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C236,C,C-71,14b · arrangement inferred,3.65,5.24,X558,,,X1767 X1768,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C237,C,C-73,14b · arrangement inferred,3.24,5.24,X541 X542 X559,,,X1768,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C238,C,Starboard wardrobe 73 fore,14b · arrangement inferred,1.115,1.77,X541,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C239,C,Starboard wardrobe 73 aft,14b · arrangement inferred,1.115,1.77,X545,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C240,C,Starboard bath lobby 73,14b · arrangement inferred,2.23,1.08,X542 X546,,,X580 X581,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15

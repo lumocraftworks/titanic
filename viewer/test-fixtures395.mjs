@@ -4,8 +4,10 @@ import {build} from 'esbuild'
 import {chromium} from 'playwright'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const pack=process.argv.includes('--b-deck')?'bridge-deck-fit-b6':'room-bridge-2'
-const fixture=JSON.parse(readFileSync('dist/form/fixtures395.json'))[pack].find(f=>f.variant==='basin'&&f.owner.endsWith('.chalk'))
+const wardrobe=process.argv.find(v=>v.startsWith('--wardrobe='))?.split('=')[1]
+if(wardrobe)assert(['4','5','6','8'].includes(wardrobe))
+const pack=wardrobe?'room-bridge-392-'+wardrobe:process.argv.includes('--b-deck')?'bridge-deck-fit-b6':'room-bridge-2'
+const fixture=JSON.parse(readFileSync('dist/form/fixtures395.json'))[pack].find(f=>wardrobe?f.variant.startsWith('glass-')&&f.owner.endsWith('.iron'):f.variant==='basin'&&f.owner.endsWith('.chalk'))
 const {outputFiles}=await build({bundle:true,write:false,stdin:{resolveDir:process.cwd(),contents:`
  import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
  import {Vector3,Raycaster,DoubleSide} from 'three'
@@ -24,17 +26,24 @@ const {outputFiles}=await build({bundle:true,write:false,stdin:{resolveDir:proce
    const hits=[]
    for(const r of [.08,.13,.155]){
      const from=new Vector3(x+r*u+.024*v,z+1.16,s+r*v-.024*u)
-     const hit=new Raycaster(from,new Vector3(0,-1,0),0,.45).intersectObject(owner)[0]
+     const direction=new Vector3(0,-1,0)
+     if(row.variant.startsWith('glass-')){
+       from.set(x+r*u+.10*v,z+.62,s+r*v-.10*u)
+       direction.set(-v,0,u)
+     }
+     const hit=new Raycaster(from,direction,0,.45).intersectObject(owner)[0]
      hits.push(hit?.faceIndex)
    }
-   const result={ms:end-start,expansion:end-parsed,hits,draws:scene.children.length}
+   const bytes=scene.children.reduce((n,o)=>n+[o.geometry.index,...Object.values(o.geometry.attributes)].reduce((t,a)=>t+a.array.byteLength,0),0)
+   const result={bytes,ms:end-start,expansion:end-parsed,hits,draws:scene.children.length}
    scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
    return result
  }
 `}})
 const browser=await chromium.launch()
 try{
- const page=await browser.newPage()
+ const width=process.argv.includes('--compact')?390:1200
+ const page=await browser.newPage({viewport:{width,height:800},hasTouch:width===390})
  const sizes={}
  for(const [id,root] of [['original','dist/form'],['shared','dist/pages/explore']]){
    const body=readFileSync(root+'/'+pack+'.glb')
@@ -54,15 +63,16 @@ try{
    }
    return samples
  },fixture)
- const [{hits,draws}]=rows[0]
+ const [{hits,draws,bytes}]=rows[0]
  assert(hits.every(f=>f>=fixture.first&&f<fixture.first+fixture.count))
  for(const [i,list] of rows.entries()){
    for(const r of list){
      assert.deepEqual(r.hits,hits)
      assert.equal(r.draws,draws)
+     assert.equal(r.bytes,bytes)
    }
    const ms=list.map(r=>r.ms).sort((a,b)=>a-b)
    const expand=list.map(r=>r.expansion).sort((a,b)=>a-b)
-   console.log(i?'shared':'original',fixture.room,hits,draws,'owners, median / P95 parse + restore ms',ms[9],ms[18],'median restore ms',expand[9])
+   console.log(width,pack,bytes,i?'shared':'original',fixture.room,hits,draws,'owners, median / P95 parse + restore ms',ms[9],ms[18],'median restore ms',expand[9])
  }
 }finally{await browser.close()}

@@ -48,8 +48,8 @@ B-9,bedroom,21.86,24.76,6.67,9.53,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),
 B-10,bedroom,21.86,24.76,-9.53,-6.67,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
 B-11,bedroom,25.9,29.76,4.36,6.67,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
 B-12,bedroom,25.9,29.76,-6.67,-4.36,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
-B-14,bedroom,25.9,29.76,-9.53,-6.67,1,Basin(1) Bed(1) Dresser(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | Press | verify individual fit
-B-15,bedroom,25.9,29.76,6.67,9.53,1,Basin(1) Bed(1) Dresser(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | Press | verify individual fit
+B-14,bedroom,25.9,29.76,-9.53,-6.67,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
+B-15,bedroom,25.9,29.76,6.67,9.53,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
 B-16,bedroom,26.08,29.76,-13.4,-9.53,1,Basin(1) Bed(2) Sofa(1),lower only,14b fit / comparative fixtures,Desk | Press | verify individual fit
 B-17,bedroom,26.08,29.76,9.53,13.4,1,Basin(1) Bed(2) Sofa(1),lower only,14b fit / comparative fixtures,Desk | Press | verify individual fit
 B-18,bedroom,29.76,33.28,-6.85,-4.36,1,Basin(1) Bed(1) Dresser(1) Press(1) Sofa(1),cabinet,14b fit / comparative fixtures,Desk | verify individual fit
@@ -204,7 +204,7 @@ C-65,bedroom,88.45,92.06,8.33,13.57,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) S
 C-66,bedroom,75.65,79.3,-13.57,-8.33,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | verify individual fit
 C-67,bedroom,92.06,95.51,8.33,13.57,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),lower only,14b fit / comparative fixtures,verify individual fit
 C-68,bedroom,79.3,82.5,-13.57,-8.33,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | verify individual fit
-C-69,bedroom,97.98,101.15,8.33,13.57,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),lower only,14b fit / comparative fixtures,Sofa | verify individual fit
+C-69,bedroom,97.98,101.15,8.33,13.57,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | verify individual fit
 C-70,bedroom,85.05,88.45,-13.57,-8.33,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1),cabinet,14b fit / comparative fixtures,Sofa | verify individual fit
 C-71,bedroom,101.15,104.8,8.33,13.57,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),lower only,14b fit / comparative fixtures,verify individual fit
 C-72,bedroom,88.45,92.06,-13.57,-8.33,1,Basin(1) Bed(2) Desk(1) Press(1) Seat(1) Sofa(1),cabinet,14b fit / comparative fixtures,verify individual fit

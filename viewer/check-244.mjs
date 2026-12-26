@@ -30,8 +30,9 @@ let ports=0,probes=0,bunk=0
 for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
- // The hospital has a deeper inboard sleeve than the original survey.
- const depth=band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:1
+ // The hospital and forward E bank have deeper sleeves than the original survey.
+ const depth=band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:
+   band==='E'&&k===1&&[38.15,40,40.9,42.75,44.55,46.4].includes(+s)?+x-12.273:1
  const test=(u,v,dir)=>{
    const origin=new Vector3(+x+(dir>0?-depth:.1)*k,+z+v*h,+s+u*w)
    return new Raycaster(origin,new Vector3(dir*k,0,0),0,depth+.1).intersectObjects(objects,false)

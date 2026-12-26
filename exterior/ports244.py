@@ -19,7 +19,12 @@ def collars(q,skin,register,sheer):
         if hand==1 and band=='D' and s in medical:
             assert note=='clear'
             face=12.865
+        # Study 433. The 1 m survey stopped short of the R36-133…136 lining.
+        if hand==1 and band=='E' and s in (38.15,40.0,40.90,42.75,44.55,46.40):
+            assert note=='clear'
+            face=12.313
         prepared.append(row+[face])
+    assert sum(r[-1]==12.313 for r in prepared)==6
     assert sum(r[-1]==12.865 for r in prepared)==13
     holes=make(q,skin,register,sheer,prepared)
     assert len(holes)==530,len(holes)

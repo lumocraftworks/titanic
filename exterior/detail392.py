@@ -1,5 +1,6 @@
 """Single-room furniture. Olympic lots 273 and 297/300 for widths, fig 108 for table."""
 from fittings import Parts
+from fixtures395 import capture
 from detail33 import seat,turn
 from doors29 import leaves,record
 from mirrors220 import plate,plates
@@ -14,32 +15,34 @@ def wardrobe(p,label,reverse,study=392,inches=26):
     # Keep the hinge on the outer face
     # and the stiles slightly behind it so the return clears at full swing.
     def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
-    box(0,-.242,.05,.624-trim,.026,1.876)
-    for i in [-1,1]:
-        box(i*(.306-trim/2),-.003,.05,.028,.456,1.882)
-    box(0,-.006,-.012,.622-trim,.454,.094)
-    box(0,-.006,.632,.626-trim,.454,.038)
-    box(0,-.008,1.911,.643-trim,.480,.048)
-    box(0,-.006,1.959,.6604-trim,.492,.033)
-    p.rod('buff',(-(.299-trim/2),0,1.785),((.299-trim/2),0,1.785),.013,True,8)
-    for k in range(3):
-        z=.082+.183*k
-        box(0,-.007,z,.578-trim,.444,.178)
-        box(0,.219,z+.016,.539-trim,.014,.146)
-        for i in [-1,1]:knob(p,i*.169,.225,z+.089)
+    with capture(p,label,f'case-{inches}'):
+        box(0,-.242,.05,.624-trim,.026,1.876)
+        for i in [-1,1]:
+            box(i*(.306-trim/2),-.003,.05,.028,.456,1.882)
+        box(0,-.006,-.012,.622-trim,.454,.094)
+        box(0,-.006,.632,.626-trim,.454,.038)
+        box(0,-.008,1.911,.643-trim,.480,.048)
+        box(0,-.006,1.959,.6604-trim,.492,.033)
+        p.rod('buff',(-(.299-trim/2),0,1.785),((.299-trim/2),0,1.785),.013,True,8)
+        for k in range(3):
+            z=.082+.183*k
+            box(0,-.007,z,.578-trim,.444,.178)
+            box(0,.219,z+.016,.539-trim,.014,.146)
+            for i in [-1,1]:knob(p,i*.169,.225,z+.089)
     panel=Parts(p.batches,'GlassPress392',p.section,p.origin+p.left*.230,p.axis[:2])
     panel.origin.z+=.675
     record(panel,.578-trim,1.231,label+' wardrobe','wardrobe',reverse)
     leaves[-1].update(level='B',study=study)
-    panel.box('deck',0,-.023,0,.578-trim,.022,1.231,True)
-    for i in [-1,1]:
-        panel.box('deck',i*(.259-trim/2),-.006,0,.060,.012,1.231,True)
-    for z in [0,1.157]:
-        panel.box('deck',0,-.006,z,.458-trim,.012,.074,True)
-    panel.box('iron',0,-.007,.074,.458-trim,.010,1.083,True)
-    plate(panel,-.002,.074,.458-trim,1.083,'Single wardrobe')
-    plates[-1]['hinge']=leaves[-1]['label']
-    knob(panel,-(.255-trim/2) if reverse else (.255-trim/2),0,.421)
+    with capture(panel,label,f'glass-{inches}-{int(reverse)}'):
+        panel.box('deck',0,-.023,0,.578-trim,.022,1.231,True)
+        for i in [-1,1]:
+            panel.box('deck',i*(.259-trim/2),-.006,0,.060,.012,1.231,True)
+        for z in [0,1.157]:
+            panel.box('deck',0,-.006,z,.458-trim,.012,.074,True)
+        panel.box('iron',0,-.007,.074,.458-trim,.010,1.083,True)
+        plate(panel,-.002,.074,.458-trim,1.083,'Single wardrobe')
+        plates[-1]['hinge']=leaves[-1]['label']
+        knob(panel,-(.255-trim/2) if reverse else (.255-trim/2),0,.421)
 
 def table(p,deck):
     def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
@@ -115,7 +118,9 @@ def furnish(batches,nav,deck,name,inventory):
         table(item('Dresser',hand*6.055,26.19,.8382,.460,(-1,0)),deck)
         return
     if name in ('B-14','B-15'):
-        # The return beside B-16/17 can take the table alone.
+        # Use the aft inboard corner, clear of the table and settee.
+        from detail434 import corner
+        corner(item,deck,name,hand,knob)
         table(item('Dresser',hand*8.108,26.52,.460,.8382,(0,-hand)),deck)
         return
     compact=name in ('B-18','B-19','B-24','B-25','B-30','B-31')

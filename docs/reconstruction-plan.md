@@ -265,3 +265,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Alternative cabin assignments](sprint429.md) remain open. Five provisional candidates survive and three of the eight assignments are unlocated.
 * [Eleven sightlines](sprint430.md) keep the shell fixed. The opening at 16.25 m still needs an independent identification.
 * [Six narrow B Deck wardrobes](sprint432.md) use the 24-inch case in Olympic lot 470 as a comparison. Placement and handing remain provisional.
+* [C-69 through C-73](sprint431.md) retain three alley entrances and gain two private connecting doors.
+* [Six starboard lights](sprint433.md) now clear the E Deck lining. Review 217 deeper sightline candidates individually.
+* [B-14 and B-15](sprint434.md) use corner wardrobes with provisional placement based on Olympic comparisons.
+* [Wardrobe delivery](sprint435.md) saves 68,241 gzip bytes across four files while retaining separate hinges and mirror targets.

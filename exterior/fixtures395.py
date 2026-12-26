@@ -34,7 +34,10 @@ def capture(p,room,variant='basin'):
         else:
             faces=p.batches.get((p.section,material,p.name),([],[]))[1]
         return sum(len(f)-2 for f in faces)
-    materials=('deck',) if variant.startswith('frame-') else ('chalk','buff')
+    if variant.startswith('case-'):materials=('deck','buff')
+    elif variant.startswith('glass-'):materials=('deck','buff','iron')
+    elif variant.startswith('frame-'):materials=('deck',)
+    else:materials=('chalk','buff')
     offsets={m:size(m) for m in materials}
     yield
     x,s,h=p.origin

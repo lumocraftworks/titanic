@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 330" role="img" aria-label="Wardrobe files before and after sharing in gzip bytes">
+<rect width="770" height="330" fill="#f9f6ed"/>
+<g font-family="sans-serif" fill="#163342"><text x="24" y="39" font-size="23" font-weight="bold">B Deck wardrobe files · gzip bytes</text>
+<text x="24" y="72">Bridge file</text><text x="510" y="72">Original</text><text x="600" y="72" fill="#006a67">Shared</text><text x="685" y="72">Saved</text>
+<g transform="translate(0 100)"><text x="26" y="12">392-4</text><rect x="116" y="-7" width="121.9860465116279" height="12" fill="#526675"/><rect x="116" y="8" width="91.4" height="12" fill="#006a67"/><text x="510" y="12">52,454</text><text x="600" y="12" fill="#006a67">39,302</text><text x="685" y="12">13,152</text></g>
+<g transform="translate(0 149)"><text x="26" y="12">392-5</text><rect x="116" y="-7" width="210.03255813953487" height="12" fill="#526675"/><rect x="116" y="8" width="201.72093023255815" height="12" fill="#006a67"/><text x="510" y="12">90,314</text><text x="600" y="12" fill="#006a67">86,740</text><text x="685" y="12">3,574</text></g>
+<g transform="translate(0 198)"><text x="26" y="12">392-6</text><rect x="116" y="-7" width="367.9953488372093" height="12" fill="#526675"/><rect x="116" y="8" width="308.6767441860465" height="12" fill="#006a67"/><text x="510" y="12">158,238</text><text x="600" y="12" fill="#006a67">132,731</text><text x="685" y="12">25,507</text></g>
+<g transform="translate(0 247)"><text x="26" y="12">392-8</text><rect x="116" y="-7" width="374.4046511627907" height="12" fill="#526675"/><rect x="116" y="8" width="313.92093023255813" height="12" fill="#006a67"/><text x="510" y="12">160,994</text><text x="600" y="12" fill="#006a67">134,986</text><text x="685" y="12">26,008</text></g>
+<text x="24" y="307">22 fixed cases and 18 moving leaves share geometry within their own files.</text></g></svg>

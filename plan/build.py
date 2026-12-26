@@ -1699,6 +1699,14 @@ links.append(dict(id='X1762',kind='door',name=label423,spaces=['C243','C244'],
                   points=[[k423,s423,x423,k423]],width=w423,
                   grade='14b · private interconnection · centre and width fitted'))
 for n427 in range(5,9):cabin427(n427)
+# Study 431. Retain all three direct entrances alongside the private links.
+assert len(nav['links431'])==2 and len(links)==1766
+for i431,(k,s,x,w,label,axis) in enumerate(nav['links431']):
+    fore,after='C'+str(235+i431),'C'+str(236+i431)
+    assert axis=='s' and byid[fore]['box'][1]==s==byid[after]['box'][0]
+    links.append(dict(id=f'X{1767+i431}',kind='door',name=label,spaces=[fore,after],
+                      points=[[k,s,x,k]],width=w,
+                      grade='14b · private interconnection · centre and width fitted'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

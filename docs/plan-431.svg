@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 814" role="img" aria-labelledby="title desc">
+<title id="title">Three connected rooms, C-69 to C-73</title>
+<desc id="desc">A private route through C-71, with all alley doors shut. Both connecting doors swing aft from their outboard jamb. Furniture and door sizes are estimates.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#213944;text-anchor:middle}.label{font-weight:650;font-size:23px}.sm{font-size:14px}path{fill:none;stroke:#213944;stroke-width:4}.swing{stroke:#ab4c16;stroke-width:3}.route{stroke:#08705e;stroke-dasharray:9 5;stroke-width:3}.gap{stroke:#faf8f1;stroke-width:6}.shut{stroke:#788b95;stroke-width:3}</style>
+<rect width="1190" height="814" fill="#faf8f1"/>
+<text x="248" y="39" class="label">Private links on C Deck</text><text x="883" y="39">← Forward   ·   Starboard outboard ↓</text>
+<text x="590" y="90">Passenger alley</text>
+<path d="M66.0 125H398.85V675.2H66.0Z"/><text class="label" x="232.42" y="243">C-69</text>
+<path class="gap" d="M1122.3 188.0V278.3"/>
+<path class="gap" d="M1122.3 322.4V412.7"/>
+<path class="shut" d="M92.25 125H182.55"/><text class="sm" x="137.4" y="111">Closed</text>
+<path class="gap" d="M66.0 188.0V278.3"/>
+<path class="gap" d="M66.0 322.4V412.7"/>
+<rect x="300.15" y="457.85" width="88.2" height="206.85" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="344.25" y="566.27">Bed</text>
+<rect x="76.5" y="457.85" width="88.2" height="206.85" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="120.6" y="566.27">Bed</text>
+<rect x="305.92" y="135.5" width="76.65" height="50.4" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="344.25" y="165.7">Basin</text>
+<rect x="169.95" y="611.15" width="82.95" height="53.55" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="211.42" y="642.92">Press</text>
+<rect x="192.0" y="135.5" width="93.45" height="48.3" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="238.72" y="164.65">Desk</text>
+<rect x="336.9" y="401.68" width="51.45" height="51.45" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="362.63" y="432.4">Seat</text>
+<circle cx="110.1" cy="675.2" r="8" fill="#1b789c"/><text class="sm" x="110.1" y="707">98.40</text>
+<circle cx="304.35" cy="675.2" r="8" fill="#1b789c"/><text class="sm" x="304.35" y="707">100.25</text>
+<path d="M398.85 125H782.1V675.2H398.85Z"/><text class="label" x="590.47" y="243">C-71</text>
+<path class="gap" d="M1122.3 188.0V278.3"/>
+<path class="gap" d="M1122.3 322.4V412.7"/>
+<path class="shut" d="M669.75 125H760.05"/><text class="sm" x="714.9" y="111">Closed</text>
+<path class="gap" d="M66.0 188.0V278.3"/>
+<path class="gap" d="M66.0 322.4V412.7"/>
+<rect x="683.4" y="457.85" width="88.2" height="206.85" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="727.5" y="566.27">Bed</text>
+<rect x="409.35" y="457.85" width="88.2" height="206.85" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="453.45" y="566.27">Bed</text>
+<rect x="503.33" y="614.3" width="76.65" height="50.4" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="541.65" y="644.5">Basin</text>
+<rect x="587.33" y="611.15" width="82.95" height="53.55" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="628.8" y="642.92">Press</text>
+<rect x="409.35" y="146.53" width="48.3" height="93.45" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="433.5" y="198.25">Desk</text>
+<rect x="466.05" y="135.5" width="186.9" height="69.3" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="559.5" y="175.15">Sofa</text>
+<rect x="720.15" y="403.78" width="51.45" height="51.45" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="745.87" y="434.5">Seat</text>
+<circle cx="498.6" cy="675.2" r="8" fill="#1b789c"/><text class="sm" x="498.6" y="707">102.10</text>
+<circle cx="687.6" cy="675.2" r="8" fill="#1b789c"/><text class="sm" x="687.6" y="707">103.90</text>
+<path d="M782.1 125H1122.3V675.2H782.1Z"/><text class="label" x="952.2" y="243">C-73</text>
+<path class="gap" d="M1122.3 188.0V278.3"/>
+<path class="gap" d="M1122.3 322.4V412.7"/>
+<path class="shut" d="M1009.95 125H1100.25"/><text class="sm" x="1055.1" y="111">Closed</text>
+<path class="gap" d="M66.0 188.0V278.3"/>
+<path class="gap" d="M66.0 322.4V412.7"/>
+<rect x="1023.6" y="457.85" width="88.2" height="206.85" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="1067.7" y="566.27">Bed</text>
+<rect x="792.6" y="457.85" width="88.2" height="206.85" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="836.7" y="566.27">Bed</text>
+<rect x="913.88" y="614.3" width="76.65" height="50.4" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="952.2" y="644.5">Basin</text>
+<rect x="912.3" y="135.5" width="82.95" height="53.55" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="953.77" y="167.28">Press</text>
+<rect x="792.6" y="402.2" width="93.45" height="48.3" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="839.32" y="431.35">Desk</text>
+<rect x="792.6" y="135.5" width="69.3" height="136.5" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="827.25" y="208.75">Sofa</text>
+<rect x="961.12" y="472.03" width="51.45" height="51.45" fill="#d9e4df" stroke="#7a928e" rx="5"/><text class="sm" x="986.85" y="502.75">Seat</text>
+<circle cx="881.85" cy="675.2" r="8" fill="#1b789c"/><text class="sm" x="881.85" y="707">105.75</text>
+<circle cx="1070.85" cy="675.2" r="8" fill="#1b789c"/><text class="sm" x="1070.85" y="707">107.55</text>
+<path class="gap" d="M398.85 388.55v-79.8"/><path class="swing" d="M398.85 388.55h79.8 M398.85 388.55m0 -79.8a79.8 79.8 0 0 1 79.8 79.8"/><text x="450.85" y="412.55">X1767</text>
+<path class="gap" d="M782.1 373.85v-79.8"/><path class="swing" d="M782.1 373.85h79.8 M782.1 373.85m0 -79.8a79.8 79.8 0 0 1 79.8 79.8"/><text x="834.1" y="397.85">X1768</text>
+<path class="route" d="M137.4 175.4 L137.4 266.75 L232.95 266.75 L232.95 348.65 L596.25 348.65 L596.25 333.95 L952.2 333.95 L952.2 266.75 L1055.1 266.75 L1055.1 175.4"/>
+<path d="M66 755h105m-105 -6v12m105 -12v12"/><text x="118" y="784">1 m</text>
+<text x="675" y="758">Orange arcs follow exhibit 14b. The dashed line traces a walk between the outer rooms.</text>
+<text x="675" y="785">Blue dots show sidelights at stations in metres. The green furniture footprints are fitted.</text></svg>

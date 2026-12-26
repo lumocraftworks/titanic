@@ -38,7 +38,7 @@ for(const [name,rows] of Object.entries(records)){
  expandFixtures(decoded)
  for(const [i,o] of decoded.children.entries())assert.equal(o.geometry,before[i])
  for(const r of rows){
-   if(r.variant.startsWith('frame-'))continue // Registered separately in 403.
+   if(/^(frame|case|glass)-/.test(r.variant))continue // Registered separately in 403 and 435.
    const [x,,s]=r.origin
    const [label,style,,,w,h,d,axis]=fit28.find(([id,kind,a,b])=>id===r.room&&
      kind===(r.variant==='basin'?'Basin':'Bath')&&Math.abs(a-x)<.00002&&Math.abs(b-s)<.00002)
@@ -50,7 +50,7 @@ for(const [name,rows] of Object.entries(records)){
      assert(!seen.has(key))
      seen.add(key)
      const copies=rows.filter(t=>t.variant===r.variant&&t.owner.endsWith('.chalk')).length
-     const basis=label==='C-75'||/^(?:Port bath (?:64|68|80)|Starboard bath (?:57|61|67|73))$/.test(label)?'423':
+     const basis=['C-69','C-71'].includes(label)?'431':label==='C-75'||/^(?:Port bath (?:64|68|80)|Starboard bath (?:57|61|67|73))$/.test(label)?'423':
        ['C-77','C-79'].includes(label)||label in bathStrips407&&/ (79|81)$/.test(label)?'419':
        ['C-83','C-85'].includes(label)||label in bathStrips407&&/ (83|85)$/.test(label)?'411':
        label in bathStrips407?'407':label==='Port barber shop'?'398':['C-87','C-89'].includes(label)?'404':

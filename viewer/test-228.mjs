@@ -111,6 +111,9 @@ try{
      assert(groups.size>=3&&frames.every(f=>(f.bays.length>0||bridge&&f.station>=64.5)&&f.bays.length<15),[...groups])
      assert(new Set(frames.map(f=>f.bays.join())).size>=2)
      if(bridge){
+       // The four independently loaded wardrobe files span the B passage.
+       const files=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname.split('/').pop().split('.glb')[0]))
+       for(const bay of [4,5,6,8])assert(files.includes('room-bridge-392-'+bay),'wardrobe bay '+bay)
        assert.equal([...groups].filter(n=>n.startsWith('bridge-deck-fit-b')).length,9)
        assert(groups.has('amidships-deck-fit-b13'))
      }

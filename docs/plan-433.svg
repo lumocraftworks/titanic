@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="title desc">
+<title id="title">Why a clear pane still looked like a wall</title>
+<desc id="desc">A transverse section at station 40.90 m. The one metre check fell 184 millimetres short of the outer face of the lining. Two eye rays now pass through the opening. The table lists 217 remaining observations by deck.</desc>
+<style>
+text {font-family:Arial,sans-serif;fill:#193642;font-size:17px}
+.head{font-size:31px;font-weight:bold}.label{font-size:14px;font-weight:bold;letter-spacing:1px}
+.bold{font-weight:bold}.sea{fill:#117367}.small{font-size:15px}.rust{fill:#ac462d}
+</style>
+<rect width="1100" height="620" fill="#f6f4ed"/>
+<text x="40" y="46" class="head">E Deck · Six deep reveals on the starboard side</text>
+<text x="40" y="80">Light 476 at station 40.90 m aft of the forecastle break. Vertical dimensions doubled for clarity.</text>
+<rect x="40" y="105" width="670" height="415" rx="8" fill="#fff"/>
+<path d="M536.3 152H543.7V253H536.3Z M536.3 307H543.7V485H536.3Z M659 152H665V248H659Z M659 312H665V485H659Z" fill="#344d5c"/>
+<path d="M535.5 253H663 M535.5 307H663" stroke="#344d5c" stroke-width="4"/>
+<path d="M662 248V312" stroke="#74c4dc" stroke-width="6"/>
+<path d="M542 190H662 M542 184V196 M662 184V196" stroke="#344d5c" stroke-width="1.6"/>
+<text x="603" y="181" text-anchor="middle" class="small">1.184 m</text>
+<path d="M562 238V215H662" stroke="#ac462d" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/>
+<path d="M562 215H544" stroke="#ac462d" stroke-width="3"/>
+<text x="70" y="150" class="label">THE OLD CHECK</text>
+<text x="70" y="180">The probe reached 1 m inboard of the pane.</text>
+<text x="70" y="211" class="rust bold">It stopped 184 mm short of the wall.</text>
+<path d="M425 206L550 212" stroke="#ac462d" stroke-width="1.5"/>
+<text x="612" y="236" text-anchor="middle" class="small rust">1.000 m</text>
+<path d="M250 326.4L662 280 M100 426.4L662 254.8" fill="none" stroke="#117367" stroke-width="2.5"/>
+<g fill="#117367"><circle cx="250" cy="326.4" r="5"/><circle cx="100" cy="426.4" r="5"/></g>
+<text x="75" y="310" class="bold sea">Standing · centre</text>
+<text x="75" y="337" class="small">x = 9.45 m</text>
+<text x="75" y="458" class="bold sea">Seated · 126 mm above centre</text>
+<text x="75" y="485" class="small">x = 7.95 m</text>
+<text x="520" y="425" text-anchor="end" class="small">Room side</text>
+<text x="520" y="447" text-anchor="end" class="small">x = 12.313 m</text>
+<text x="646" y="425" text-anchor="end" class="small">Glass</text>
+<text x="646" y="447" text-anchor="end" class="small">13.571 m</text>
+<rect x="726" y="105" width="334" height="415" rx="8" fill="#e4ece9"/>
+<text x="750" y="150" class="label">AFTER THE SIX CUTS</text>
+<text x="750" y="185" class="bold">217 observations to review</text>
+<g text-anchor="end">
+<text x="803" y="235" class="small">Deck</text><text x="926" y="235" class="small">Wall match</text><text x="1023" y="235" class="small">Other</text>
+<path d="M753 249H1032 M753 406H1032" stroke="#63807c"/>
+<text x="803" y="279">D</text><text x="926" y="279">0</text><text x="1023" y="279">12</text>
+<text x="803" y="316">E</text><text x="926" y="316">53</text><text x="1023" y="316">6</text>
+<text x="803" y="353">F</text><text x="926" y="353">56</text><text x="1023" y="353">28</text>
+<text x="803" y="390">G</text><text x="926" y="390">43</text><text x="1023" y="390">19</text>
+<text x="803" y="438" class="bold">Total</text><text x="926" y="438" class="bold">152</text><text x="1023" y="438" class="bold">65</text>
+</g>
+<text x="750" y="475" class="small">A matching plane alone cannot tell us</text>
+<text x="750" y="496" class="small">which room a light served.</text>
+<text x="40" y="561" class="bold">Opened at 38.15, 40.00, 40.90, 42.75, 44.55 and 46.40 m. All six exterior centres stay in place.</text>
+<text x="40" y="592" class="small">Study 433 · Distances from the centreline are model measurements. The rooms behind this bank remain provisional.</text>
+</svg>

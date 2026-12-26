@@ -33,7 +33,9 @@ let hits=0
 for(const row of rows){
  const m=surface220(row),obj=parts.get(m.owner)
  assert(obj,m.owner)
- assert.equal(m.normal.length(),1)
+ // A 45° press stores two single-precision components of 1/√2.
+ if(m.normal.x&&m.normal.z)assert(Math.abs(m.normal.length()-1)<2e-8,m.owner)
+ else assert.equal(m.normal.length(),1)
  for(const u of [-.29,0,.29]){
    const face=m.center.clone().addScaledVector(m.right,m.width*u)
    face.y+=u*m.height
