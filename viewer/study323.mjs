@@ -10,6 +10,12 @@ import {floor,nav} from './walk.js'
 const out='output/c-deck-323'
 mkdirSync(out,{recursive:true})
 const p=JSON.parse(execFileSync('python3',['plan/refit319.py']))
+// Only the comparison layout has this moulding behind the C-50 chair.
+// Study 498 moved the chair forward. Clear the trim with an 80 mm shift
+// toward the centreline, retaining the production seat footprint.
+const chair50=p.protected['C-50'].find(([kind])=>kind==='Seat')[1]
+if(Math.abs(chair50[1]+4.825)>.0001)throw Error('Review C-50 chair against trial trim')
+chair50[1]+=.08
 // Love 2 and 4 show paired longitudinal lower beds 1 and 3 here.
 // Keep full existing dimensions. Resolve the tapered bay between
 // the outer berth, forward wardrobe and sloping after partition.

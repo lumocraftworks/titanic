@@ -27,3 +27,7 @@ For the other fittings it uses the same furniture families as [study 486](sprint
 The test opens and shuts all twelve pairs from standing points at least a body radius outside both swept cylinders. Cupboard doors do not block the viewer’s walking capsule, so a successful walk alone would miss these collisions. In C-45 the walker also enters from the corridor, turns aft, opens and closes the cupboard, then retraces the route at 1×, 3× and 6×. These checks cover selected furniture and standing points. Wall trim and arbitrary visitor positions still need separate checks.
 
 The [86 approach register](spaces/returns86.csv) and [90 approach register](spaces/returns90.csv) record separate routes from the forward Grand Staircase, including approaches to the newly placed desks. Recheck with `node viewer/check-86.mjs` and `node viewer/check-90.mjs`.
+
+## C-50 in the separate comparison
+
+The [C Deck trial](sprint323.md) uses different partition stations and mouldings. Transferring the new layout put the back of the C-50 chair through the trim at stations 25.99–26.44 m. Moving the trial chair 80 mm toward the centreline keeps its 490 mm square footprint. The offset is a modelling allowance. The [court exhibit](https://catalog.archives.gov/id/5722336) does not fix the position of a loose chair. The walk-through ship keeps its own arrangement.
