@@ -93,7 +93,7 @@ export async function inventory(atlas){
  }
  const existing=nav.thirdBerths59.map(([k,x,s,w,d])=>[k,x,s,w,d,'bunk'])
  const forward416=[...nav.fit416,...nav.fit436].map(([,,x,s,w,h,,upper])=>['E',x,s,w,h,upper?'bed with folded upper':'bed'])
- const furniture=[...existing,...forward416,...[...nav.fit437,...nav.fit441,...nav.fit442,...nav.fit444,...nav.fit446].map(([,kind,x,s,w,h])=>['E',x,s,w,h,kind]),...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...nav.wash450,...nav.wash454,...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
+ const furniture=[...existing,...forward416,...[...nav.fit437,...nav.fit441,...nav.fit442,...nav.fit444,...nav.fit446].map(([,kind,x,s,w,h])=>['E',x,s,w,h,kind]),...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...nav.wash450,...nav.wash454,...nav.wash458,...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
  for(const room of atlas.fitted){
    const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
    const lower=id.startsWith('R36-')
@@ -108,6 +108,11 @@ export async function inventory(atlas){
    }
    if(id==='R36-295')boxes.push(atlas.spaces.find(o=>o.id==='F002').box)
    if(['R36-335','R36-336'].includes(id))boxes.push(atlas.spaces.find(o=>o.id===(x<0?'F087':'F088')).returnBox)
+   const watch456=['R36-296','R36-297'].includes(id)
+   if(watch456){
+     const space=atlas.spaces.find(o=>o.id===(x<0?'G002':'G003'))
+     boxes.push(space.box,space.returnBox)
+   }
    const contains=(X,S,w=0,d=0,t=0)=>boxes.some(([A,B,L,R])=>X-w/2>=L-t&&X+w/2<=R+t&&S-d/2>=A-t&&S+d/2<=B+t)
    const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&contains(X,S)):
      [...nav.midFit,...nav.forwardFit,...nav.fit392].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
@@ -122,6 +127,13 @@ export async function inventory(atlas){
    const probes=[[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]]
    // The port aisle opens into the watch. Test the shoulder and the
    // actual room perimeter instead of treating the box seam as a wall.
+   if(watch456){
+     const hand=Math.sign(x)
+     if(!miss([hand*2.93,a,0,-1,true]))flags.push('Wall review')
+     probes[2][0]=hand*4.05
+     probes.push([hand*3.39,-17.60,hand,0],[-.60,-19.20,-hand,0],
+       [-1.38,-16.94,0,-hand],[hand*2.90,boxes[1][0],0,-1])
+   }
    if(id==='R36-295'){
      if(!miss([-2.93,a,0,-1,true]))flags.push('Wall review')
      probes[2][0]=-4.26
@@ -163,7 +175,8 @@ export async function inventory(atlas){
        break
      }
    }
-   const grade=id==='R36-295'?'Inquiry · third watch · fitted positions':
+   const grade=['R36-337','R36-338'].includes(id)?'Comparative G · wash place proposed':
+     id==='R36-295'?'Inquiry · third watch · fitted positions':
      id==='R36-334'?'Comparative F · crew annex · assignment unresolved':
      ['R36-335','R36-336'].includes(id)?'Comparative F · WC count and fit inferred':
      wing448||id==='R36-294'?'Inquiry · trimmers · comparative E fit':

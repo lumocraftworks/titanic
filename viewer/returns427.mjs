@@ -6,8 +6,12 @@ const returns=new Map([['R36-322','E093'],['R36-128','E095'],['R36-130','E097'],
  .map(([id,key])=>[id,atlas.spaces.find(o=>o.id===key).returnBox]))
 // R36-295 records the doorway flank. The forward room is the atlas core.
 returns.set('R36-295',atlas.spaces.find(o=>o.id==='F002').box)
+const watches=new Map([['R36-296','G002'],['R36-297','G003']]
+ .map(([id,key])=>[id,atlas.spaces.find(o=>o.id===key)]))
 export function inRoom(id,a,b,l,r){
  const boxes=[[a,b,l,r]]
  if(returns.has(id))boxes.push(returns.get(id))
+ const watch=watches.get(id)
+ if(watch)boxes.push(watch.box,watch.returnBox)
  return (x,s)=>boxes.some(([u,v,L,R])=>x>L&&x<R&&s>u&&s<v)
 }

@@ -73,7 +73,7 @@ def fit(ctx):
         t.rod('buff',(u,.258,.72),(u,.258,.854),.010,True)
 
     for hand in (-1,1):
-        for k,centres in [('E',(.37,1.61,2.79)),('f',(.59,1.98,3.34)),('g',(.505,1.715,2.925))]:
+        for k,centres in [('E',(.37,1.61,2.79)),('f',(.59,1.98,3.34))]:
             for i,u in enumerate(centres):
                 rack(k,hand*u,-25.07 if k=='E' else -20.72,hand if i==0 else -hand)
                 if k=='f':rack(k,hand*u,-18.60,hand if i==0 else -hand)
@@ -85,3 +85,16 @@ def fit(ctx):
             rack('E',hand*5.32,s,-hand)
     for s in (-15.15,-13.11):
         rack('f',-4.19,s,1)
+
+    # G Deck. Keep the two forward rows on either side of the offset wall.
+    for s in (-21.32,-19.20):
+        rack('g',-1.06,s,-1)
+        rack('g',-2.925,s,1)
+    for s in (-20.72,-18.60):
+        for x,hand in [(-.17,1),(1.035,-1),(1.765,1),(2.965,-1)]:
+            rack('g',x,s,hand)
+    for j in range(3):locker('g',-.91-.45*j,-17.26)
+    for j in range(5):locker('g',-.105+.45*j,-16.59)
+    for hand in (-1,1):
+        for s in (-15.15,-13.11):
+            rack('g',hand*4.19,s,-hand)

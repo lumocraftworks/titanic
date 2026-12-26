@@ -43,6 +43,8 @@ const rooms=[]
 function inRoom({id,k,a,b,l,r,x:X},level,x,s,w=0,d=0){
  if(k!==level)return false
  const boxes=[[a,b,l,r]]
+ if(id===296)boxes.push([-22.6292,-16.94,-3.39,-.60],[-16.94,-16.27,-3.39,-2.15])
+ if(id===297)boxes.push([-22.6292,-16.94,-.60,3.39],[-16.94,-16.27,-2.15,3.39])
  if(id===295)boxes.push([-22.6292,-16.27,-3.88,3.88])
  if(id<=293)boxes.push([-21.65,-16.45,...[.67*Math.sign(X),4.11*Math.sign(X)].sort((m,n)=>m-n)])
  return boxes.some(([u,v,L,R])=>x-w/2>L+.037&&x+w/2<R-.037&&s-d/2>u+.037&&s+d/2<v-.037)
@@ -67,13 +69,14 @@ for(let id=292;id<=297;id++){
      }
    }
  }
- if(id===295){
-   for(const j of [-1,1])for(let i=0;i<=80;i++){
+ if(id>=295){
+   const edge=(id===295?3.88:3.39)+.051
+   for(const j of id===295?[-1,1]:[hand])for(let i=0;i<=80;i++){
      const S=-22.6662+(6.3592+.074)*i/80
      for(const h of [-.085,0,.1,.4,.8,1.2,1.6,2,head,head+.04]){
-       const d=probe(loft,0,S,floor(j*3.931,-S,k)+h,j,0,0,15)
+       const d=probe(loft,0,S,floor(j*edge,-S,k)+h,j,0,0,15)
        assert(d,[id,'fore loft',j,S,h])
-       min=Math.min(min,d-3.931)
+       min=Math.min(min,d-edge)
      }
    }
  }
@@ -100,16 +103,33 @@ for(let id=292;id<=297;id++){
      // actual walls separately below, including both faces of the stem.
      if(side&&((entry&&S< -14.35)||(!cross&&sign<0&&Math.abs(X)<4.11)))continue
      if(id===295&&!cross&&sign<0&&X> -3.88)continue
+     if(id>=296&&!cross&&sign<0&&Math.abs(X)<3.39)continue
      if(entry&&Math.abs(along-(side?s:x))<=.43)continue
      for(const offset of [-.075,.075]){
-       // The G partitions have only 6 mm between their outer faces.
-       const d=offset>0&&cross&&Math.abs(line)===.04?.04:offset
+       const d=offset
        const u=X+dx*d,v=S+ds*d,dir=-Math.sign(d)
        for(const h of [.006,1.40,head-.006]){
          match(probe(['shell.chalk'],u,v,floor(u,-v,k)+h,dx*dir,ds*dir,0),
            Math.abs(d)-.037,.001,[id,'wall',X,S,h,d])
        }
      }
+   }
+ }
+ if(id>=296){
+   const L=id===296?-3.39:-.60,R=id===296?-.60:3.39
+   for(let i=0;i<40;i++){
+     const f=(i+.5)/40
+     // The G001 landing panel is only 101 mm forward of lower A.
+     const lines=[[hand*3.39,-22.6292+6.3592*f,1,0],[L+(R-L)*f,-22.6292,0,1]]
+     if(id===296)lines.push([-.60,-22.6292+5.6892*f,1,0],[-2.15,-16.94+.67*f,1,0],
+       [-2.15+1.55*f,-16.94,0,1],[-2.25+4.50*f,-16.27,0,1])
+     for(const [u,v,dx,ds] of lines){
+       for(const offset of [v===-22.6292?-.055:-.075,.075])for(const h of [.006,1.40,head-.006]){
+         const X=u+offset*dx,S=v+offset*ds,dir=-Math.sign(offset)
+         match(probe(['shell.chalk'],X,S,floor(X,-S,k)+h,dx*dir,ds*dir,0),Math.abs(offset)-.037,.001,[id,'G return',X,S,h])
+       }
+     }
+     for(let j=0;j<20;j++)surfaces(L+(R-L)*f,-22.6292+5.6892*(j+.5)/20)
    }
  }
  if(id===295){
@@ -163,7 +183,7 @@ for(let id=292;id<=297;id++){
 }
 console.log(rays,'watch enclosure probes')
 const inventory=nav.watch179
-assert.equal(inventory.length,56)
+assert.equal(inventory.length,66)
 const bed='bow.WatchBerth179.',locker='bow.WatchLocker179.'
 for(const [k,x,s,w,l,kind,facing] of inventory){
  const h=floor(x,-s,k)
@@ -189,7 +209,7 @@ for(const [k,x,s,w,l,kind,facing] of inventory){
  }
 }
 const beds=inventory.filter(t=>t[5]==='tiered berth')
-assert.equal(beds.length,32)
+assert.equal(beds.length,42)
 console.log(rays,'combined watch probes')
 useDoorCollision(doors.blocks)
 try{
@@ -213,7 +233,7 @@ try{
    }
    go(hand*2.93,-11.29)
    const roomBeds=beds.filter(([K,X,S])=>inRoom({id,k,a,b,l,r,x},K,X,S))
-   assert.equal(roomBeds.length,id===295?14:l<0&&r>0?6:3)
+   assert.equal(roomBeds.length,id===295?14:id===296?6:id===297?10:l<0&&r>0?6:3)
    if(side){
      go(hand*2.93,s)
      go(hand*2.65,s)
@@ -279,33 +299,25 @@ try{
      go(x,-10.78)
      swing(false)
    }else{
-     go(hand*2.93,-15.20)
-     go(x,-15.20)
+     const turn=hand<0?-17.88:-17.24
+     go(x,-10.78)
      swing(true)
-     go(x,-17.55)
+     go(x,-12.94)
      swing(false)
-     for(const sign of [hand]){
-       go(sign*.39,-17.55)
-       go(sign*.39,-17.22)
-       go(sign*1.74,-17.22)
-       go(sign*1.74,-17.55)
-       const half=roomBeds.filter(t=>Math.sign(t[1])===sign).sort((a,b)=>Math.abs(a[1])-Math.abs(b[1]))
-       assert.deepEqual(half.map(t=>t[6]),[sign,-sign,-sign])
-       for(let i=0;i<2;i++){
-         const lane=(half[i][1]+half[i+1][1])/2
-         go(lane,-17.55)
-         go(lane,-21.38)
-         go(lane,-17.55)
-       }
+     go(x,turn)
+     for(const lane of hand<0?[-2.05]:[.4325,2.365]){
+       go(lane,turn)
+       go(lane,-21.38)
+       go(lane,turn)
      }
-     go(x,-17.55)
+     go(x,turn)
+     go(x,-12.94)
      swing(true)
-     go(x,-15.20)
+     go(x,-10.78)
      swing(false)
-     go(hand*2.93,-15.20)
    }
    go(hand*2.93,-11.29)
    go(0,-11.29)
  }
 }finally{useDoorCollision(null)}
-console.log('Six forward watches, 32 stacks, 24 lockers and 18 landing returns')
+console.log('Six forward watches, 42 stacks, 24 lockers and 18 landing returns')

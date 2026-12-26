@@ -23,3 +23,7 @@ export const cabins455=[
  ...Array.from({length:6},(_,i)=>'after-deck-fit-f'+(15+i))
 ]
 for(const name of cabins455)coded418.add(name)
+
+// Study 459. These undivided regions retain the original Blender normals.
+export const forward459=['bow','well']
+for(const name of forward459)coded418.add(name)

@@ -1,5 +1,5 @@
 id,point,kind,station_m,starboard_m,spaces,disposition,decision,comparison_horizontal_offset,study
-X121,3,hatch,-13.75,0.0,B001 C360 D072 E113 F084 G002 G003 Orlop002,Cargo,Keep vertical cargo projection separate from passenger floor,,321
+X121,3,hatch,-13.75,0.0,B001 C360 D072 E113 F084 G071 Orlop002,Cargo,Keep vertical cargo projection separate from passenger floor,,321
 X122,2,hatch,2.69,0.0,C011 D006 E006 F015 G005 Orlop003,Cargo,Keep vertical cargo projection separate from passenger floor,,321
 X123,2,hatch,9.3,0.0,C011 D006 E008 E009 F015 G008 Orlop005,Cargo,Keep vertical cargo projection separate from passenger floor,,321
 X124,3,hatch,176.8906,-7.4916,B045 C059 D093 E069 F061 G055 Orlop022,Cargo,Keep vertical cargo projection separate from passenger floor,,321

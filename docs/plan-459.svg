@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 498" role="img" aria-labelledby="title desc">
+<title id="title">Bow and forward well transfer sizes</title>
+<desc id="desc">The bow file now uses 1,088,493 bytes and the well 490,554. Both are loaded independently. Bars start at zero on one scale.</desc>
+<rect width="880" height="498" fill="#f6f4ec"/>
+<g font-family="system-ui,sans-serif" fill="#163144">
+<text x="42" y="55" font-size="28" font-weight="650">The crossing at the forecastle stairs</text>
+<text x="42" y="91" font-size="18">Study 459   /   Brotli bytes delivered for each region</text>
+<g stroke="#c6cece"><path d="M212 141v253M412 141v253M612 141v253"/></g>
+<g font-size="15" text-anchor="middle"><text x="212" y="130">0</text><text x="412" y="130">1 MB</text><text x="612" y="130">2 MB</text></g>
+<path fill="#586f81" d="M212 163h467.871v31H212zM212 292h217.764v31H212z"/>
+<path fill="#0e776d" d="M212 203h217.699v31H212zM212 332h98.111v31H212z"/>
+<g font-size="20" font-weight="600"><text x="42" y="207">Bow</text><text x="42" y="336">Forward well</text></g>
+<g font-size="17"><text x="692" y="185">2,339,356</text><text x="442" y="225">1,088,493</text><text x="442" y="314">1,088,819</text><text x="323" y="354">490,554</text></g>
+<g font-size="16"><rect x="42" y="425" width="20" height="16" fill="#586f81"/><text x="74" y="440">Previous</text><rect x="178" y="425" width="20" height="16" fill="#0e776d"/><text x="210" y="440">With Meshopt</text><text x="429" y="440" font-weight="600">1,849,128 bytes saved across both files</text>
+<text x="42" y="474">1 MB = 1,000,000 bytes. Both versions use the same geometry and original normals.</text></g>
+</g></svg>

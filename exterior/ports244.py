@@ -29,6 +29,14 @@ def collars(q,skin,register,sheer):
         1:{-20.70:.23,-18.65:.23,-16.60:.23,-14.50:.23,-13.85:.23,
            -13.10:.35,-12.35:.23,-10.85:.23,-10.05:.23}
     }
+    # 457. Seven G lights per side. The landing and wash places share
+    # the hatch flank's lining, but the forward wall is farther inboard.
+    lower_crew={
+        -1:{-20.70:.23,-18.65:.22,-16.60:.23,-14.55:.22,
+            -12.35:.23,-10.85:.23,-9.30:.23},
+        1:{-20.70:.23,-18.65:.23,-16.60:.23,-14.50:.23,
+           -12.35:.23,-10.85:.23,-10.05:.23}
+    }
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -44,13 +52,15 @@ def collars(q,skin,register,sheer):
         if band=='E' and (hand,s) in watches:
             assert note=='clear' and d==.25
             face=watches.pop((hand,s))
-        if band=='F' and s in firemen[hand]:
-            expected=firemen[hand].pop(s)
-            assert note=='clear' and d==expected
-            face=3.843 if s< -16.27 else 4.633
+        for deck,schedule,forward in [('F',firemen,3.843),('G',lower_crew,3.353)]:
+            if band==deck and s in schedule[hand]:
+                expected=schedule[hand].pop(s)
+                assert note=='clear' and d==expected
+                face=forward if s< -16.27 else 4.633
         prepared.append(row+[face])
     assert not watches,watches
     assert not any(firemen.values()),firemen
+    assert not any(lower_crew.values()),lower_crew
     assert sum(r[-1]==12.313 for r in prepared)==6
     assert sum(r[-1]==12.865 for r in prepared)==13
     holes=make(q,skin,register,sheer,prepared)

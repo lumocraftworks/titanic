@@ -77,7 +77,7 @@ assert(tree(portStart,['A',67,'7',66,'B',64,'6',63,'C',41,'P']).has(sternEnd))
 assert(tree(portStart,['A',90,'B',89,'C',41,'P']).has(sternEnd))
 for(let i=1;i<=6;i++)journey('BOILER'+i,'Boat','network only · X'+(313-3*i)+' escape unverified')
 const local=new Set([...rows('returns97').map(r=>r[0]),...rows('branches93').map(r=>r[2])])
-assert.equal(local.size,336)
+assert.equal(local.size,338)
 for(const [id,,k,,a,b,l,r] of rows('rooms36')){
  assert(local.delete(id))
  const inside=inRoom(id,+a,+b,+l,+r)
@@ -107,4 +107,4 @@ for(const hand of [-1,1]){
 const file='docs/spaces/journeys101.csv',data=csv.join('\n')+'\n'
 if(process.argv.includes('--write101'))writeFileSync(file,data)
 assert.equal(readFileSync(file,'utf8'),data)
-console.log(csv.length-1,'bidirectional graph connections including 336 local returns and both B lobby walls checked')
+console.log(csv.length-1,'bidirectional graph connections including 338 local returns and both B lobby walls checked')

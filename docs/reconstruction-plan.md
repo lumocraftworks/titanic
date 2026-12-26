@@ -289,3 +289,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Seventeen F Deck lights](sprint453.md) give 15 standing and two seated sightlines. Reconcile the G Deck openings with its crew quarters next.
 * [Firemen’s WCs](sprint454.md) preserve both spiral approaches. Find an inventory for the number and type of closets.
 * [F Deck delivery](sprint455.md) saves 1,384,215 bytes in twelve independent downloads. Compare larger exterior packs and their browser costs before further changes.
+* [G Deck watch spaces](sprint456.md) now show 12 of 15 leading firemen’s places and 20 of 30 greasers’ places. Check the divider and tier spacing before inferring the last 13.
+* [G Deck sightlines](sprint457.md) clear fourteen standing views. The narrow opening by the hinge needs special care if the adjacent fittings change.
+* [Wash places by the G Deck stairs](sprint458.md) use an Olympic comparison. Verify the use on Titanic and the equipment separately.
+* [Bow and well downloads](sprint459.md) remain independent. Test splitting the stern before adding the same compression there.

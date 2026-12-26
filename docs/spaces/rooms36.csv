@@ -294,8 +294,8 @@ R36-292,E,E,Trimmers’ watch,-16.27,-11.73,-5.79,-3.69,-12.695,-3.69,0.825,0.23
 R36-293,E,E,Trimmers’ watch,-16.27,-11.73,3.69,5.79,-12.695,3.69,0.825,0.2385,Inquiry · comparative E · watch boundaries and doors fitted
 R36-294,E,E,Trimmers’ forward watch,-26.2868,-21.65,-3.2,3.2,-21.65,0.0,0.825,0.1063,Inquiry · comparative E · watch boundaries and doors fitted
 R36-295,F,f,Firemen’s third watch,-16.27,-11.73,-4.67,-2.25,-11.73,-2.93,0.825,0.9386,Inquiry · 53 firemen · comparative F · port return and threshold inferred
-R36-296,G,g,Leading firemen,-21.94,-16.27,-3.39,-0.04,-16.27,-2.85,0.825,0.3967,Inquiry G · Q4928 · port by opposition · fit estimated
-R36-297,G,g,Greasers,-21.94,-16.27,0.04,3.39,-16.27,2.85,0.825,0.3967,Inquiry G · Q4928 · starboard stated · fit estimated
+R36-296,G,g,Leading firemen,-16.27,-11.73,-4.67,-2.25,-11.73,-2.93,0.825,0.404,Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated
+R36-297,G,g,Greasers,-16.27,-11.73,2.25,4.67,-11.73,2.93,0.825,0.404,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated
 R36-298,E,E,Service pantry,117.5,119.88,2.52,6.18,118.72,6.18,0.885,7.72,inferred
 R36-299,E,E,Engine inspection landing,138.58,140.84,-7.2446,-3.1,139.55,-7.2446,0.885,6.654,inferred
 R36-300,E,E,Cooks’ quarters,141.24,144.19,-7.2446,-3.32,142.58,-7.2446,0.885,6.6535,inferred
@@ -335,3 +335,5 @@ R36-333,E,E,Starboard crew wash place,-11.73,-9.12,3.69,5.79,-11.14,3.69,0.825,1
 R36-334,F,f,Starboard crew annex,-16.27,-11.73,2.25,4.67,-11.73,2.93,0.825,0.9386,Comparative F · separate starboard room · allocation uncertain
 R36-335,F,f,Port firemen’s WC,-11.73,-9.12,-4.67,-3.42,-11.14,-3.42,0.765,1.9301,Comparative F · firemen’s WC · count and dimensions inferred
 R36-336,F,f,Starboard firemen’s WC,-11.73,-9.12,3.42,4.67,-11.14,3.42,0.765,1.9301,Comparative F · firemen’s WC · count and dimensions inferred
+R36-337,G,g,Port crew wash place,-10.49,-9.12,-4.67,-2.2,-10.49,-2.91,0.825,1.5428,Comparative G · service bays · wash places and equipment inferred
+R36-338,G,g,Starboard crew wash place,-10.49,-9.12,2.2,4.67,-10.49,2.91,0.825,1.5428,Comparative G · service bays · wash places and equipment inferred

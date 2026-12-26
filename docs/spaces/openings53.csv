@@ -1004,3 +1004,7 @@ X1790,Moving assembly,F,-11.73,-2.93,Firemen’s third watch,F002 F085,Inquiry �
 X1791,Moving assembly,F,-11.73,2.93,Starboard crew annex,F086 F085,Comparative F · separate starboard room · allocation uncertain,1583,LowerLeaf,X1790,Matching families
 X1792,Moving assembly,F,-11.14,-3.42,Port firemen’s WC,F087 F085,Comparative F · firemen’s WC · count and dimensions inferred,1584,LowerLeaf,X1793,Matching families
 X1793,Moving assembly,F,-11.14,3.42,Starboard firemen’s WC,F088 F085,Comparative F · firemen’s WC · count and dimensions inferred,1585,LowerLeaf,X1792,Matching families
+X1794,Moving assembly,G,-11.73,-2.93,Leading firemen · port,G002 G072,Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated,1062,LowerLeaf,X1795,Matching families
+X1795,Moving assembly,G,-11.73,2.93,Greasers · starboard,G003 G072,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated,1063,LowerLeaf,X1794,Matching families
+X1796,Moving assembly,G,-10.49,-2.91,Port crew wash place,G073 G072,Comparative G · service bays · wash places and equipment inferred,1586,LowerLeaf,X1797,Matching families
+X1797,Moving assembly,G,-10.49,2.91,Starboard crew wash place,G074 G072,Comparative G · service bays · wash places and equipment inferred,1587,LowerLeaf,X1796,Matching families

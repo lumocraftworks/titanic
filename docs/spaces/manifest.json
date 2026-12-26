@@ -34397,85 +34397,65 @@
    "kind": "C",
    "box": [
     -22.6292,
-    -8.9132,
-    -14,
-    0
+    -16.94,
+    -3.39,
+    -0.6
    ],
    "strip": [
     [
      -22.6292,
-     -3.6212,
-     0,
+     -3.39,
+     -0.6,
      -12.4847
     ],
     [
-     -21.2576,
-     -3.949,
-     0,
-     -12.5408
+     -16.94,
+     -3.39,
+     -0.6,
+     -12.7176
     ],
     [
-     -19.886,
-     -4.27,
-     0,
-     -12.597
+     -16.9399,
+     -3.39,
+     -2.15,
+     -12.7176
     ],
     [
-     -18.5144,
-     -4.583,
-     0,
-     -12.6531
+     -16.27,
+     -3.39,
+     -2.15,
+     -12.745
     ],
     [
-     -17.1428,
-     -4.8865,
-     0,
-     -12.7093
+     -16.2699,
+     -4.67,
+     -2.25,
+     -12.745
     ],
     [
-     -15.7712,
-     -5.1791,
-     0,
-     -12.7655
-    ],
-    [
-     -14.3996,
-     -5.4604,
-     0,
-     -12.8216
-    ],
-    [
-     -13.028,
-     -5.7317,
-     0,
-     -12.8778
-    ],
-    [
-     -11.6564,
-     -5.9946,
-     0,
-     -12.9339
-    ],
-    [
-     -10.2848,
-     -6.2508,
-     0,
-     -12.9901
-    ],
-    [
-     -8.9132,
-     -6.5024,
-     0,
-     -13.0463
+     -11.73,
+     -4.67,
+     -2.25,
+     -12.9309
     ]
    ],
    "access": [
-    "X121",
-    "X239",
-    "X240"
+    "X1794"
    ],
-   "grade": "Inquiry G · Q4928 · port by opposition · envelope estimated",
-   "group": "D038"
+   "grade": "Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated",
+   "group": "D038",
+   "returnBox": [
+    -16.94,
+    -16.27,
+    -3.39,
+    -2.15
+   ],
+   "aftBox": [
+    -16.27,
+    -11.73,
+    -4.67,
+    -2.25
+   ]
   },
   {
    "id": "G003",
@@ -34484,85 +34464,65 @@
    "kind": "C",
    "box": [
     -22.6292,
-    -8.9132,
-    0,
-    14
+    -16.94,
+    -0.6,
+    3.39
    ],
    "strip": [
     [
      -22.6292,
-     0,
-     3.6212,
+     -0.6,
+     3.39,
      -12.4847
     ],
     [
-     -21.2576,
-     0,
-     3.949,
-     -12.5408
+     -16.94,
+     -0.6,
+     3.39,
+     -12.7176
     ],
     [
-     -19.886,
-     0,
-     4.27,
-     -12.597
+     -16.9399,
+     -2.15,
+     3.39,
+     -12.7176
     ],
     [
-     -18.5144,
-     0,
-     4.583,
-     -12.6531
+     -16.27,
+     -2.15,
+     3.39,
+     -12.745
     ],
     [
-     -17.1428,
-     0,
-     4.8865,
-     -12.7093
+     -16.2699,
+     2.25,
+     4.67,
+     -12.745
     ],
     [
-     -15.7712,
-     0,
-     5.1791,
-     -12.7655
-    ],
-    [
-     -14.3996,
-     0,
-     5.4604,
-     -12.8216
-    ],
-    [
-     -13.028,
-     0,
-     5.7317,
-     -12.8778
-    ],
-    [
-     -11.6564,
-     0,
-     5.9946,
-     -12.9339
-    ],
-    [
-     -10.2848,
-     0,
-     6.2508,
-     -12.9901
-    ],
-    [
-     -8.9132,
-     0,
-     6.5024,
-     -13.0463
+     -11.73,
+     2.25,
+     4.67,
+     -12.9309
     ]
    ],
    "access": [
-    "X121",
-    "X252",
-    "X253"
+    "X1795"
    ],
-   "grade": "Inquiry G · Q4928 · starboard stated · envelope estimated",
-   "group": "D038"
+   "grade": "Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated",
+   "group": "D038",
+   "returnBox": [
+    -16.94,
+    -16.27,
+    -2.15,
+    3.39
+   ],
+   "aftBox": [
+    -16.27,
+    -11.73,
+    2.25,
+    4.67
+   ]
   },
   {
    "id": "G004",
@@ -66341,6 +66301,155 @@
     2.2,
     3.42
    ]
+  },
+  {
+   "id": "G071",
+   "deck": "G",
+   "name": "No. 1 hatch clearance",
+   "kind": "V",
+   "box": [
+    -16.27,
+    -11.73,
+    -2.25,
+    2.25
+   ],
+   "strip": [
+    [
+     -16.27,
+     -2.25,
+     2.25,
+     -12.745
+    ],
+    [
+     -15.135,
+     -2.25,
+     2.25,
+     -12.7915
+    ],
+    [
+     -14.0,
+     -2.25,
+     2.25,
+     -12.838
+    ],
+    [
+     -12.865,
+     -2.25,
+     2.25,
+     -12.8844
+    ],
+    [
+     -11.73,
+     -2.25,
+     2.25,
+     -12.9309
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X121"
+   ],
+   "grade": "Projected mouth · casing extent fitted"
+  },
+  {
+   "id": "G072",
+   "deck": "G",
+   "name": "Firemen’s spiral landing",
+   "kind": "R",
+   "box": [
+    -11.73,
+    -10.49,
+    -4.67,
+    4.67
+   ],
+   "strip": [
+    [
+     -11.73,
+     -4.67,
+     4.67,
+     -12.9309
+    ],
+    [
+     -10.49,
+     -4.67,
+     4.67,
+     -12.9817
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X239",
+    "X240",
+    "X252",
+    "X253",
+    "X1794",
+    "X1795",
+    "X1796",
+    "X1797"
+   ],
+   "grade": "Inquiry · stair locations fitted"
+  },
+  {
+   "id": "G073",
+   "deck": "G",
+   "name": "Port crew wash place",
+   "kind": "S",
+   "box": [
+    -10.49,
+    -9.12,
+    -4.67,
+    -2.2
+   ],
+   "strip": [
+    [
+     -10.49,
+     -4.67,
+     -2.2,
+     -12.9817
+    ],
+    [
+     -9.12,
+     -4.67,
+     -2.2,
+     -13.0378
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1796"
+   ],
+   "grade": "Comparative G · service bays · wash places and equipment inferred"
+  },
+  {
+   "id": "G074",
+   "deck": "G",
+   "name": "Starboard crew wash place",
+   "kind": "S",
+   "box": [
+    -10.49,
+    -9.12,
+    2.2,
+    4.67
+   ],
+   "strip": [
+    [
+     -10.49,
+     2.2,
+     4.67,
+     -12.9817
+    ],
+    [
+     -9.12,
+     2.2,
+     4.67,
+     -13.0378
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1797"
+   ],
+   "grade": "Comparative G · service bays · wash places and equipment inferred"
   }
  ],
  "links": [
@@ -69414,8 +69523,7 @@
     "D072",
     "E113",
     "F084",
-    "G002",
-    "G003",
+    "G071",
     "Orlop002"
    ]
   },
@@ -72166,7 +72274,7 @@
    "grade": "model · fit inferred",
    "spaces": [
     "F085",
-    "G002"
+    "G072"
    ]
   },
   {
@@ -72189,7 +72297,7 @@
    "width": null,
    "grade": "model · fit inferred · sealed through Orlop",
    "spaces": [
-    "G002",
+    "G072",
     "Orlop002"
    ]
   },
@@ -72429,7 +72537,7 @@
    "grade": "model · fit inferred",
    "spaces": [
     "F085",
-    "G003"
+    "G072"
    ]
   },
   {
@@ -72452,7 +72560,7 @@
    "width": null,
    "grade": "model · fit inferred · sealed through Orlop",
    "spaces": [
-    "G003",
+    "G072",
     "Orlop002"
    ]
   },
@@ -101720,6 +101828,82 @@
    ],
    "width": 0.8,
    "grade": "Comparative F · firemen’s WC · count and dimensions inferred"
+  },
+  {
+   "id": "X1794",
+   "kind": "door",
+   "name": "Leading firemen · port",
+   "spaces": [
+    "G002",
+    "G072"
+   ],
+   "points": [
+    [
+     "G",
+     -11.73,
+     -2.93,
+     "g"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated"
+  },
+  {
+   "id": "X1795",
+   "kind": "door",
+   "name": "Greasers · starboard",
+   "spaces": [
+    "G003",
+    "G072"
+   ],
+   "points": [
+    [
+     "G",
+     -11.73,
+     2.93,
+     "g"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated"
+  },
+  {
+   "id": "X1796",
+   "kind": "door",
+   "name": "Port crew wash place",
+   "spaces": [
+    "G073",
+    "G072"
+   ],
+   "points": [
+    [
+     "G",
+     -10.49,
+     -2.91,
+     "g"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Comparative G · service bays · wash places and equipment inferred"
+  },
+  {
+   "id": "X1797",
+   "kind": "door",
+   "name": "Starboard crew wash place",
+   "spaces": [
+    "G074",
+    "G072"
+   ],
+   "points": [
+    [
+     "G",
+     -10.49,
+     2.91,
+     "g"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Comparative G · service bays · wash places and equipment inferred"
   }
  ]
 }

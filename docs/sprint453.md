@@ -27,7 +27,9 @@ The glass centres and nominal diameters follow [Bob Read’s modern profile shee
 
 The [sightline register](spaces/sightlines453.csv) records a clear view through each opening in the assembled bow. Fifteen use standing height. Lights 75 and 76 use seated height. The new bunks rule out some positions that worked in an empty room. At 46 and 49 the test now uses the standing aisle 1.30 m off centre. At 103 the eye is 90 mm forward of the mark to clear the aft wall. These are tested positions, without a claim that both heights work everywhere.
 
-The [original 223 observations](spaces/lining433.csv) include six of these lights against the old room rectangle and five at previously unassigned walls. Six more fell beyond the 2.25 m search depth. After [433](sprint433.md), [449](sprint449.md) and these eleven closures, **195 observations remain**. Of those, 42 on E, 50 on F and 43 on G align with room walls. The other 60 need individual inspection. The original ledger keeps the old room associations for comparison.
+The [original 223 observations](spaces/lining433.csv) include six of these lights against the old room rectangle and five at previously unassigned walls. Six more fell beyond the 2.25 m search depth. After [433](sprint433.md), [449](sprint449.md) and these eleven closures, 195 observations remained at that stage. Of those, 42 on E, 50 on F and 43 on G align with room walls. The other 60 need individual inspection. The original ledger keeps the old room associations for comparison.
+
+[Study 457](sprint457.md) subsequently cleared twelve G Deck flags, leaving 183 observations.
 
 Run the checks after export.
 

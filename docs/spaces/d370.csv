@@ -36,7 +36,7 @@ X079,2,flight,Second class,183.18,1.85,E078 D053,,yes,model
 X088,2,flight,Service,115.8344,1.2954,E059 D026,,yes,model
 X089,1,flight,Service,115.8344,-1.2954,D026 C038,,yes,model
 X102,2,flight,Racquets D,25.88,4.8,E088 D066,,yes,Love 006 · stair in notch · lower end inferred
-X121,3,hatch,No. 1,-13.75,0,B001 C360 D072 E113 F084 G002 G003 Orlop002,,no,mouth modeled · lower reach inferred
+X121,3,hatch,No. 1,-13.75,0,B001 C360 D072 E113 F084 G071 Orlop002,,no,mouth modeled · lower reach inferred
 X122,2,hatch,No. 2,2.69,0,C011 D006 E006 F015 G005 Orlop003,,no,mouth modeled · lower reach inferred
 X123,2,hatch,No. 3,9.3,0,C011 D006 E008 E009 F015 G008 Orlop005,,no,mouth modeled · lower reach inferred
 X124,3,hatch,No. 4,176.8906,-7.4916,B045 C059 D093 E069 F061 G055 Orlop022,,no,mouth modeled · lower reach inferred

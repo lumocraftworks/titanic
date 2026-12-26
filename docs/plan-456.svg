@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 735" role="img" aria-labelledby="title desc">
+<title id="title">G Deck · The leading firemen and greasers</title>
+<desc id="desc">Bow above. The divider lies to port of the centreline and steps farther to port at the forward edge of the first hatch. Six berth stacks fit the leading firemen’s side. Ten fit the greasers’ side. Both doors lead to the spiral landing.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a}.h{font-size:28px;font-weight:700}.sub{font-size:21px;font-weight:650}.mid{text-anchor:middle}.p{fill:#075f54;font-weight:650}.s{fill:#36547b;font-weight:650}.rust{fill:#9a4529;font-weight:650}.small{font-size:14px}
+</style>
+<rect width="1120" height="735" fill="#faf9f3"/>
+<text class="h" x="37" y="47">G Deck · The offset partition</text>
+<text x="37" y="80">Bow above · Port left · 40 px/m · Fitted geometry</text>
+<g transform="translate(300 1025.168) scale(40)">
+ <path fill="#d8efe8" d="M-3.39-22.6292H-.60V-16.94H-2.15V-16.27H-2.25V-11.73H-4.67V-16.27H-3.39Z"/>
+ <path fill="#e0e9f6" d="M-.60-22.6292H3.39V-16.27H4.67V-11.73H2.25V-16.27H-2.15V-16.94H-.60Z"/>
+ <rect x="-2.25" y="-16.27" width="4.5" height="4.54" fill="#dfe2e1"/>
+ <rect x="-2.1336" y="-15.5788" width="4.2672" height="3.6576" stroke="#819099" stroke-width=".04" stroke-dasharray=".18 .10" fill="none"/>
+ <g id="side">
+  <rect x="2.2" y="-10.49" width="2.47" height="1.37" fill="#ebdfc9"/>
+  <path d="M0-22.6292H3.39V-16.27H4.67V-9.12H0M0-16.27H2.25V-11.73M0-11.73H2.50M3.36-11.73H4.67M2.2-9.12V-10.86M2.2-10.49H2.48M3.34-10.49H4.67" fill="none" stroke="#183a4c" stroke-width=".074"/>
+  <circle cx="1.28" cy="-10.12" r=".70" stroke="#62787d" stroke-width=".07" fill="none"/>
+  <path stroke="#42647b" stroke-width=".70" d="M4.19-16.12V-14.18M4.19-14.08V-12.14"/>
+ </g>
+ <use href="#side" transform="scale(-1 1)"/>
+ <g stroke="#42647b" stroke-width=".70">
+  <path id="port" d="M-2.925-22.29V-20.35M-1.06-22.29V-20.35"/>
+  <use href="#port" y="2.12"/>
+  <path id="stbd" d="M-.17-21.69V-19.75M1.035-21.69V-19.75M1.765-21.69V-19.75M2.965-21.69V-19.75"/>
+  <use href="#stbd" y="2.12"/>
+ </g>
+ <path stroke="#a18556" stroke-width=".54" d="M-2.03-17.26H-.69M-.325-16.59H1.915"/>
+ <path stroke="#a54524" stroke-width=".10" fill="none" d="M-.60-22.6292V-16.94H-2.15V-16.27"/>
+ <path stroke="#087355" stroke-width=".10" stroke-dasharray=".19 .09" fill="none" d="M-1.28-11.29H-2.93V-17.88H-2.05V-21.38"/>
+ <path stroke="#36547b" stroke-width=".10" stroke-dasharray=".19 .09" fill="none" d="M1.28-11.29H2.93V-17.24H2.365V-21.38"/>
+</g>
+<g class="mid">
+ <text class="p" x="220" y="109">Port</text>
+ <text class="s" x="356" y="109">Starboard</text>
+ <text x="300" y="470">No. 1 hatch</text><text x="300" y="493">G071</text>
+ <text class="small" x="163" y="642">G073</text><text class="small" x="437" y="642">G074</text>
+ <text x="300" y="698">G072 · Paired spirals</text>
+</g>
+<path d="M542 110V685" stroke="#bcc7c8"/>
+<g transform="translate(582 0)">
+ <text class="sub p" y="144">Port · Leading firemen</text>
+ <text y="179">12 places shown of 15 recorded · 27.69 m² gross</text>
+ <text class="sub s" y="235">Starboard · Greasers</text>
+ <text y="270">20 places shown of 30 recorded · 37.40 m² gross</text>
+ <text class="sub rust" y="346">The divider steps around the lockers</text>
+ <text y="382">The red line lies 0.60 m to port of centre. At the</text>
+ <text y="406">forward edge of the hatch it turns farther to port,</text>
+ <text y="430">giving the greasers a small recess. Both offsets</text>
+ <text y="454">are estimates from the comparison drawing.</text>
+ <text class="sub" y="522">Reading the plan</text>
+ <rect y="549" width="16" height="28" fill="#42647b"/>
+ <text x="36" y="569">One trial stack represents two berths.</text>
+ <rect y="599" width="22" height="14" fill="#a18556"/>
+ <text x="36" y="613">Lockers · fitted positions</text>
+ <rect y="644" width="22" height="18" fill="#ebdfc9"/>
+ <text x="36" y="659">Provisional wash places · study 458</text>
+</g>
+</svg>

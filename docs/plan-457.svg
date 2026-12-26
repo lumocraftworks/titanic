@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 940" role="img" aria-labelledby="title desc">
+<title id="title">G Deck · Fourteen clear lines to the glass</title>
+<desc id="desc">Plan with the bow to the left, the leading firemen on the port side, greasers opposite, and two flanking wash spaces. The short offset in the dividing wall next to light 55 leaves little room for a standing viewer. Fourteen amber dots identify the tested positions.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#16334e;text-anchor:middle}.label{font-weight:650}.small{font-size:14px}</style>
+<rect width="960" height="940" fill="#fbfaf5"/>
+<text x="480" y="39" style="font-size:26px;font-weight:650">G Deck · From the aisles to the glass</text>
+<text x="480" y="70">Bow to the left  ·  Port above  ·  Lights numbered by profile ID</text>
+<g transform="translate(480 462) scale(46)" stroke="#31485f" stroke-width=".05">
+<path d="M-6.6292 -3.39 H-.27 V-4.67 H4.27 V-2.25 H-.27 V-2.15 H-.94 V-.60 H-6.6292 Z" fill="#cfe8e6"/>
+<path d="M-6.6292 -.60 H-.94 V-2.15 H-.27 V2.25 H4.27 V4.67 H-.27 V3.39 H-6.6292 Z" fill="#dee7f4"/>
+<rect x="-.27" y="-2.25" width="4.54" height="4.50" fill="#f2f0e8"/>
+<rect x="4.27" y="-4.67" width="1.24" height="9.34" fill="#f4e3c7"/>
+<rect x="5.51" y="-4.67" width="1.37" height="2.47" fill="#f4e3c7"/>
+<rect x="5.51" y="2.2" width="1.37" height="2.47" fill="#f4e3c7"/>
+<rect x="-6.290" y="-1.410" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-4.170" y="-1.410" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-6.290" y="-3.275" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-4.170" y="-3.275" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-5.690" y="-0.520" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-3.570" y="-0.520" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-5.690" y="0.685" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-3.570" y="0.685" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-5.690" y="1.415" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-3.570" y="1.415" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-5.690" y="2.615" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-3.570" y="2.615" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-0.120" y="-4.540" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="1.920" y="-4.540" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="-0.120" y="3.840" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+<rect x="1.920" y="3.840" width="1.94" height=".7" rx=".05" stroke-width=".025" fill="#fff"/>
+</g>
+<text x="145" y="293" class="label">Leading firemen</text>
+<text x="145" y="655" class="label">Greasers</text>
+<text x="570" y="456" class="label">No. 1 hatch</text>
+<text x="570" y="480">clearance</text>
+<text x="707" y="462" class="small" transform="rotate(-90 707 462)">Landing</text>
+<text x="817" y="430" class="small">Wash places</text>
+<path d="M817 416 V365 H779 M817 443 V560 H779" fill="none" stroke="#31485f"/>
+<path d="M78 733 V743 H308 V733" stroke="#31485f" stroke-width="2" fill="none"/>
+<text x="193" y="767">5 m</text>
+<path d="M263.8 307.8V247.0" stroke="#16766b" stroke-width="6"/>
+<path d="M263.8 307.8L263.8 367.7" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="263.8" cy="367.7" r="5" fill="#ad4b15"/>
+<circle cx="263.8" cy="247.0" r="6" fill="#16766b"/>
+<text x="263.8" y="230.0" class="label">33</text>
+<path d="M263.8 616.2V677.0" stroke="#16766b" stroke-width="6"/>
+<path d="M263.8 616.2L263.8 570.6" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="263.8" cy="570.6" r="5" fill="#ad4b15"/>
+<circle cx="263.8" cy="677.0" r="6" fill="#16766b"/>
+<text x="263.8" y="706.0" class="label">34</text>
+<path d="M358.1 307.8V224.3" stroke="#16766b" stroke-width="6"/>
+<path d="M358.1 307.8L358.1 367.7" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="358.1" cy="367.7" r="5" fill="#ad4b15"/>
+<circle cx="358.1" cy="224.3" r="6" fill="#16766b"/>
+<text x="358.1" y="207.3" class="label">47</text>
+<path d="M358.1 616.2V699.7" stroke="#16766b" stroke-width="6"/>
+<path d="M358.1 616.2L358.1 570.6" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="358.1" cy="570.6" r="5" fill="#ad4b15"/>
+<circle cx="358.1" cy="699.7" r="6" fill="#16766b"/>
+<text x="358.1" y="728.7" class="label">48</text>
+<path d="M452.4 307.8V202.5" stroke="#16766b" stroke-width="6"/>
+<path d="M452.4 307.8L452.4 350.7" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="452.4" cy="350.7" r="5" fill="#ad4b15"/>
+<circle cx="452.4" cy="202.5" r="6" fill="#16766b"/>
+<text x="452.4" y="185.5" class="label">55</text>
+<path d="M452.4 616.2V721.5" stroke="#16766b" stroke-width="6"/>
+<path d="M452.4 616.2L452.4 570.6" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="452.4" cy="570.6" r="5" fill="#ad4b15"/>
+<circle cx="452.4" cy="721.5" r="6" fill="#16766b"/>
+<text x="452.4" y="750.5" class="label">56</text>
+<path d="M546.7 248.9V181.5" stroke="#16766b" stroke-width="6"/>
+<path d="M546.7 248.9L546.7 307.9" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="546.7" cy="307.9" r="5" fill="#ad4b15"/>
+<circle cx="546.7" cy="181.5" r="6" fill="#16766b"/>
+<text x="546.7" y="164.5" class="label">65</text>
+<path d="M549.0 675.1V742.9" stroke="#16766b" stroke-width="6"/>
+<path d="M549.0 675.1L549.0 616.1" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="549.0" cy="616.1" r="5" fill="#ad4b15"/>
+<circle cx="549.0" cy="742.9" r="6" fill="#16766b"/>
+<text x="549.0" y="771.9" class="label">69</text>
+<path d="M647.9 248.9V160.1" stroke="#16766b" stroke-width="6"/>
+<path d="M647.9 248.9L647.9 307.9" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="647.9" cy="307.9" r="5" fill="#ad4b15"/>
+<circle cx="647.9" cy="160.1" r="6" fill="#16766b"/>
+<text x="647.9" y="143.1" class="label">83</text>
+<path d="M647.9 675.1V763.9" stroke="#16766b" stroke-width="6"/>
+<path d="M647.9 675.1L647.9 616.1" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="647.9" cy="616.1" r="5" fill="#ad4b15"/>
+<circle cx="647.9" cy="763.9" r="6" fill="#16766b"/>
+<text x="647.9" y="792.9" class="label">84</text>
+<path d="M716.9 248.9V146.2" stroke="#16766b" stroke-width="6"/>
+<path d="M716.9 248.9L716.9 333.2" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="716.9" cy="333.2" r="5" fill="#ad4b15"/>
+<circle cx="716.9" cy="146.2" r="6" fill="#16766b"/>
+<text x="716.9" y="129.2" class="label">92</text>
+<path d="M716.9 675.1V777.8" stroke="#16766b" stroke-width="6"/>
+<path d="M716.9 675.1L716.9 590.8" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="716.9" cy="590.8" r="5" fill="#ad4b15"/>
+<circle cx="716.9" cy="777.8" r="6" fill="#16766b"/>
+<text x="716.9" y="806.8" class="label">93</text>
+<path d="M753.7 675.1V785.2" stroke="#16766b" stroke-width="6"/>
+<path d="M753.7 675.1L753.7 590.8" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="753.7" cy="590.8" r="5" fill="#ad4b15"/>
+<circle cx="753.7" cy="785.2" r="6" fill="#16766b"/>
+<text x="753.7" y="814.2" class="label">98</text>
+<path d="M788.2 248.9V132.0" stroke="#16766b" stroke-width="6"/>
+<path d="M788.2 248.9L784.1 340.1" stroke="#ad4b15" stroke-width="2"/>
+<circle cx="784.1" cy="340.1" r="5" fill="#ad4b15"/>
+<circle cx="788.2" cy="132.0" r="6" fill="#16766b"/>
+<text x="788.2" y="115.0" class="label">104</text>
+<circle cx="134" cy="862" r="6" fill="#ad4b15"/><text x="224" y="868">Standing eye</text>
+<path d="M341 862h38" stroke="#16766b" stroke-width="6"/><text x="462" y="868">Lining to glass</text>
+<rect x="581" y="852" width="42" height="18" fill="#fff" stroke="#31485f"/><text x="722" y="868">Trial berth stack</text>
+<text x="480" y="907">Plan projection. Line widths enlarged. Door leaves, lockers, basins and stair openings omitted.</text>
+</svg>

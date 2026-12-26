@@ -4,19 +4,26 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {coded418,hold447,cabins455} from './codec418.mjs'
+import {coded418,hold447,cabins455,forward459} from './codec418.mjs'
 import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
-const trial=process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
+const stern=process.argv.includes('--stern-trial')
+const trial=stern||process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
 const cabins=process.argv.includes('--cabins455')
-const selected=cabins?cabins455:hold?hold447:coded418
-const extended=hold||cabins,warm=extended?4:1,runs=extended?20:5
+const fore=process.argv.includes('--forward459')
+const selected=stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
+const extended=hold||cabins||fore,warm=extended?4:1,runs=extended?20:5
 const sources=new Map()
 for(const name of selected){
  const path=name+'.glb'
- const raw=packNormals(readFileSync('dist/form/'+path))
+ const src=readFileSync('dist/form/'+path),raw=stern||forward459.includes(name)?src:packNormals(src)
  const packed=trial?await packShell(raw):readFileSync('dist/pages/explore/'+path)
  await verifyShell(raw,packed)
+ if(stern){
+   const {brotliCompressSync,constants}=await import('node:zlib')
+   const size=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
+   console.log('Stern trial only',size(raw),size(packed))
+ }
  sources.set('/'+name+'-0',raw)
  sources.set('/'+name+'-1',packed)
 }

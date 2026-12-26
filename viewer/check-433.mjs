@@ -58,9 +58,14 @@ const watches=new Map([[37,294],[38,294],[43,294],[44,294],[59,294],
 // The five formerly unassigned observations now fall in fitted returns.
 const firemen=new Map([[32,295],[35,295],[46,295],[49,295],[54,295],[57,295],
  [64,null],[70,null],[73,null],[75,null],[76,null]])
+// 457 resolves the G watch rectangles and six flank or landing hits.
+const lowerCrew=new Map([[33,296],[34,297],[47,296],[48,297],[55,296],[56,297],
+ [65,null],[69,null],[83,null],[84,null],[92,null],[93,null]])
+const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew])
+assert.equal(resolved.size,40)
 assert.equal(baseline.length,223)
-assert.deepEqual(now,baseline.filter(([id])=>!fitted.has(+id)&&!watches.has(+id)&&!firemen.has(+id)))
-assert.equal(now.length,195)
+assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)))
+assert.equal(now.length,183)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -68,14 +73,14 @@ for(const row of baseline){
  const [id,deck,side,S,atlas,,wall,material,n,c]=row,k=Math.sign(wall),s=+S
  const room=fitted.get(+id)
  // Preserve the six old rectangles as the uncut survey found them.
- const former=room??watches.get(+id)??firemen.get(+id)
+ const former=resolved.get(+id)
  const matches=former===null?[]:former?['R36-'+former]:material==='shell.chalk'&&c==='9'&&+n===1?rooms.filter(r=>r[1]===deck&&+r[4]<=s&&+r[5]>=s&&Math.abs(+r[k>0?7:6]+.037*k-wall)<.005).map(r=>r[0]):[]
  if(matches.length&&!former)counts[deck]++
  output.push([...row,matches.join('|'),room?'opened':matches.length?'review lining':'inspect separately'].join(','))
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:42,F:50,G:43})
+assert.deepEqual(counts,{E:42,F:50,G:37})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']
@@ -136,4 +141,4 @@ for(const [id,s,atlas,label,x,aim,sx,sa] of [
 const file='docs/spaces/sightlines439.csv',data=live.join('\n')+'\n'
 if(process.argv.includes('--write439'))writeFileSync(file,data)
 assert.equal(readFileSync(file,'utf8'),data)
-console.log(now.length,'deep candidates remain, 135 with room planes.',rays,'clear rays, 240 lip probes and',seated,'seated views.')
+console.log(now.length,'deep candidates remain, 129 with room planes.',rays,'clear rays, 240 lip probes and',seated,'seated views.')

@@ -224,11 +224,17 @@ export function evidence(place,d){
  }else if(/^F Deck · (Port|Starboard) firemen’s WC$/.test(title)){
    add('Use','Proposed firemen’s WC based on the comparative F plan. The assignment aboard Titanic remains provisional.',plans('F'))
    add('Fit','One trial closet per side. Count, plumbing, dimensions and door hands are uncertain.')
+ }else if(title==='G Deck · Spiral landing'){
+   add('Access','Both watches face the landing. The model fits the doors to the comparative drawing. Their precise positions are estimates.',plans('G'))
+ }else if(/^G Deck · (Port|Starboard) crew wash place$/.test(title)){
+   add('Use','Proposed wash place. The comparison suggests a service room but the label is unclear.',plans('G'))
+   add('Comparison','Pounder identifies wash places beside the stairs on Olympic. The corresponding arrangement aboard Titanic is uncertain.',['C. C. Pounder · Olympic · figure 14','https://library.imarest.org/record/246/files/233.pdf#page=15'])
+   add('Fit','One trial basin per side. The number, use and water supply remain unconfirmed.')
  }else if(/^G Deck · (Leading firemen|Greasers)$/.test(title)){
    const grease=title.endsWith('Greasers')
    add('Use','The inquiry report places '+(grease?'30 greasers':'15 leading firemen')+' forward on G Deck.',inquiry)
    add('Side',grease?'Leading fireman Charles Hendrickson places the greasers to starboard.':'Hendrickson places the greasers opposite his quarters to starboard. That puts his group to port by inference.',['Charles Hendrickson · questions 4924–4929','https://www.titanicinquiry.org/BOTInq/BOTInq05Hendrickson01.php'])
-   add('Fit','Six trial berths here leave '+(grease?'24':'nine')+' places unresolved. The division, door and berth spacing are estimates.',plans('G'))
+   add('Fit',(grease?'20 of 30 places shown. Ten remain unresolved.':'12 of 15 places shown. Three remain unresolved.')+' The stepped division, doors and berth spacing are estimates.',plans('G'))
  }else if(/bunker landing|pool inspection flat|descent|engine ladder/i.test(title)){
    add('Access','The route and landing shown here are estimates. The inquiry describes the surrounding machinery spaces.',compartments)
  }else if(place.includes('inferred')){

@@ -483,8 +483,8 @@ F072,F,Third-class stern rooms · starboard,C,194.0836,211.4572,4.25,14,-11.2776
 F073,F,Landing and sanitary spaces 194.1,R,194.0836,211.4572,-2.95,2.95,-11.2776,plan envelope,X024 X025 X026 X027 X127 X1098 X1099
 F074,F,Afterpeak stores,H,211.4572,219,-14,14,-11.2776,plan envelope,X204 X205 X1539 X1540
 G001,G,Forepeak store and chain space,H,-35,-22.6292,-14,14,-13.4112,plan envelope,X209 X210 X1537
-G002,G,Leading firemen · port,C,-22.6292,-8.9132,-14,0,-13.4112,Inquiry G · Q4928 · port by opposition · envelope estimated,X121 X239 X240
-G003,G,Greasers · starboard,C,-22.6292,-8.9132,0,14,-13.4112,Inquiry G · Q4928 · starboard stated · envelope estimated,X121 X252 X253
+G002,G,Leading firemen · port,C,-22.6292,-16.94,-3.39,-0.6,-13.4112,Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated,X1794
+G003,G,Greasers · starboard,C,-22.6292,-16.94,-0.6,3.39,-13.4112,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated,X1795
 G004,G,Third-class enclosed cabins,C,-8.9132,6.6316,-14,-3,-13.4112,estimate,X286
 G005,G,No. 2 hatch trunk,H,-8.9132,6.6316,-3,3,-13.4112,plan envelope,X122
 G006,G,Third-class accommodation · berth divisions uncertain,C,-8.9132,6.6316,3,14,-13.4112,estimate,X013
@@ -1141,3 +1141,7 @@ F085,F,Firemen’s spiral landing,R,-11.73,-10.49,-3.42,3.42,-11.2776,Inquiry ·
 F086,F,Starboard crew annex,S,-16.27,-11.73,2.25,4.67,-11.2776,Comparative F · separate starboard room · allocation uncertain,X1791
 F087,F,Port firemen’s WC,S,-11.73,-9.12,-4.67,-3.42,-11.2776,Comparative F · firemen’s WC · count and dimensions inferred,X1792
 F088,F,Starboard firemen’s WC,S,-11.73,-9.12,3.42,4.67,-11.2776,Comparative F · firemen’s WC · count and dimensions inferred,X1793
+G071,G,No. 1 hatch clearance,V,-16.27,-11.73,-2.25,2.25,-13.4112,Projected mouth · casing extent fitted,X121
+G072,G,Firemen’s spiral landing,R,-11.73,-10.49,-4.67,4.67,-13.4112,Inquiry · stair locations fitted,X239 X240 X252 X253 X1794 X1795 X1796 X1797
+G073,G,Port crew wash place,S,-10.49,-9.12,-4.67,-2.2,-13.4112,Comparative G · service bays · wash places and equipment inferred,X1796
+G074,G,Starboard crew wash place,S,-10.49,-9.12,2.2,4.67,-13.4112,Comparative G · service bays · wash places and equipment inferred,X1797
