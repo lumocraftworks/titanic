@@ -1733,6 +1733,8 @@ import chart476
 chart476.register(nav,byid,links,spaces,add,fit282)
 import chart480
 chart480.register(nav,byid,links,spaces,add,fit282)
+import chart484
+chart484.register(nav,byid,links,spaces,add,fit282)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

@@ -58,7 +58,7 @@ export const shared475=[
 for(const name of shared475)coded418.add(name)
 
 // Fine geometry retains Blender's full-precision source normals.
-// The two largest packs stay on the normal GLB parser pending a split.
+// The two largest packs are subdivided in study 487.
 export const fine479=['fine-bow','fine-well','fine-stern','fine-amidships']
 for(const name of fine479)coded418.add(name)
 
@@ -72,3 +72,7 @@ export const shared483=[
  ...[4,5,6,8].map(n=>'room-bridge-392-'+n)
 ]
 for(const name of shared483)coded418.add(name)
+
+// Study 487. Mid-height selects the file, complete mesh bounds select visibility.
+export const detail487=['bridge','after'].flatMap(region=>['low','high'].map(key=>'fine-'+region+'-'+key))
+for(const name of detail487)coded418.add(name)

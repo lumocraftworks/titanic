@@ -51,6 +51,11 @@ export function evidence(place,d){
    add('Layout','Frame dimensions, hinge details and partition positions are estimates.'+(n>2?' Turn slightly between the beds after entering.':''))
    if(n===2)add('Light','The forward light at 16.25 m falls inside this room in the model. Its original use remains unknown.')
    if(n>2&&n%2)add('Light','The room widens behind its neighbour to reach a side light. The shape of this return is fitted to the paired marks.',sheetE)
+ }else if(/^C Deck · (C-(38|40|42)|Starboard linen press)$/.test(title)){
+   add('Layout','Exhibit 14b locates these spaces. Furniture offsets and door clearances are fitted to the model.', ['Court exhibit 14b · C Deck',exhibit[1]])
+ }else if(title==='E Deck · Third-class after cabin'){
+   add('Use','The inquiry records third-class rooms aft. Their individual limits remain provisional.',inquiry)
+   add('Openings','The shell drawings locate the side lights. Lining depths and offsets around furniture are estimates.', ['Read · shell drawings','https://titanic-cad-plans.website/titanic-plans/'])
  }else if(/^C Deck · C-(69|71|73)$/.test(title)){
    add('Use','The plan shows two places in each cabin and private links between the three rooms.',['Court exhibit 14b · C Deck',exhibit[1]])
    add('Layout','Furniture positions and connecting door widths are fitted estimates.')
@@ -90,10 +95,10 @@ export function evidence(place,d){
  }else if(title==='G Deck · Sea post office'){
    add('Use','The inquiry places the post office in the compartment with baggage and the racquets court.',inquiry)
    add('Layout','The forward light angles aft inside the lining to clear the corner. The offset is estimated.',plans('G'))
- }else if(/^G Deck · (Central third-class cabin|Central cabin passage|Forward third-class cabin|Third-class cabin abaft B)$/.test(title)){
-   add('Use','The inquiry gives 26 rooms for 106 people in this compartment. The trial fits 86 places in 22 rooms. Four rooms and 20 places remain unresolved.',inquiry)
+ }else if(/^G Deck · (Central third-class cabin|Central cabin passage|Forward third-class cabin|Third-class cabin abaft B|Third-class cabin beside stair)$/.test(title)){
+   add('Use','The inquiry gives 26 rooms for 106 people in this compartment. The trial fits 90 places in 23 rooms. Three rooms and 16 places remain unresolved.',inquiry)
    add('Layout','The comparative G sheet shows open accommodation. Cabin divisions, berth directions and door swings remain provisional.',plans('G'))
-   add('Divisions','The Titanic panel suggests two central rows of four rooms and a forward row of six. Eight more rooms flank the hatch. Individual capacities are provisional.', ['Lee · G Deck comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
+   add('Divisions','The Titanic panel suggests two central rows of four rooms and a forward row of six. Eight more rooms flank the hatch and one sits beside the stair. Individual capacities are provisional.', ['Lee · G Deck comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
    add('Furnishings','The joint brochure illustrates paired tiers. It does not locate these particular beds.', ['Olympic and Titanic · scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
  }else if(title==='F Deck · No. 2 hatch crossing'){
    add('Access','The inquiry describes the forward starboard stair down to F and a single stair on to G.',inquiry)

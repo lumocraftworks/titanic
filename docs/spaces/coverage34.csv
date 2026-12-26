@@ -1159,7 +1159,7 @@ F092,F,Port return between hatch casings,sampled,f,-3.494,6.29
 G075,G,Port third-class aisle,sampled,g,-3.322,-0.33
 G076,G,Starboard third-class aisle,sampled,g,4.23,-0.546
 G077,G,Cross passage forward of No. 2 hatch,sampled,g,2.935,-0.33
-G078,G,Forward third-class stair landing,sampled,g,5.183,-4.758
+G078,G,Forward third-class stair landing,sampled,g,5.183,-5.19
 G079,G,Forward third-class cross passage,sampled,g,-4.56,-5.234
 G080,G,Central third-class cabin · forward row 1,sampled,g,-3.07,-4.757
 G081,G,Central third-class cabin · forward row 2,sampled,g,-0.865,-4.81
@@ -1181,3 +1181,4 @@ G096,G,Third-class cabin · starboard inner aft,sampled,g,5.56,4.034
 G097,G,Third-class cabin · port inner forward,sampled,g,-4.145,0.34
 G098,G,Third-class cabin · port outer aft,sampled,g,-7.45,4.033
 G099,G,Third-class cabin · port inner aft,sampled,g,-5.56,4.007
+G100,G,Third-class cabin beside stair,sampled,g,6.95,-1.018

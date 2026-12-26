@@ -66593,8 +66593,20 @@
     [
      -0.78,
      3.17,
-     5.99,
+     7.49,
      -13.3793
+    ],
+    [
+     -0.07,
+     3.17,
+     7.49,
+     -13.4083
+    ],
+    [
+     -0.0699,
+     3.17,
+     5.99,
+     -13.4083
     ],
     [
      0.115,
@@ -66634,9 +66646,10 @@
     "X1816",
     "X1817",
     "X1818",
-    "X1838"
+    "X1838",
+    "X1840"
    ],
-   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted",
+   "grade": "Titanic comparison · passage extended to stair-side door · dimensions fitted",
    "returnBox": [
     0.115,
     3.82,
@@ -66648,6 +66661,12 @@
     3.82,
     5.99,
     8.6
+   ],
+   "thirdBox": [
+    -0.78,
+    -0.07,
+    5.99,
+    7.49
    ]
   },
   {
@@ -66693,7 +66712,7 @@
    "kind": "R",
    "box": [
     -6.08,
-    -0.78,
+    -4.98,
     3.29,
     7
    ],
@@ -66717,9 +66736,21 @@
      -13.1623
     ],
     [
-     -0.78,
+     -4.98,
      3.29,
      7,
+     -13.2073
+    ],
+    [
+     -4.9799,
+     3.29,
+     5.91,
+     -13.2073
+    ],
+    [
+     -0.78,
+     3.29,
+     5.91,
      -13.3793
     ]
    ],
@@ -66730,12 +66761,18 @@
     "X1822",
     "X1837"
    ],
-   "grade": "Inquiry · single flight to F · outer return fitted around sidelight",
+   "grade": "Inquiry · one flight · outline beside cabin inferred",
    "returnBox": [
     -6.46,
     -6.08,
     5.92,
     7
+   ],
+   "aftBox": [
+    -4.98,
+    -0.78,
+    3.29,
+    5.91
    ]
   },
   {
@@ -67530,6 +67567,55 @@
     "X1839"
    ],
    "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
+  },
+  {
+   "id": "G100",
+   "deck": "G",
+   "name": "Third-class cabin beside stair",
+   "kind": "C",
+   "box": [
+    -2.88,
+    -0.78,
+    5.91,
+    7.49
+   ],
+   "strip": [
+    [
+     -4.98,
+     5.91,
+     7.11,
+     -13.2073
+    ],
+    [
+     -2.88,
+     5.91,
+     7.11,
+     -13.2933
+    ],
+    [
+     -2.8799,
+     5.91,
+     7.49,
+     -13.2933
+    ],
+    [
+     -0.78,
+     5.91,
+     7.49,
+     -13.3793
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1840"
+   ],
+   "grade": "Titanic comparison · berth pair beside stair · outline and hand fitted",
+   "returnBox": [
+    -4.98,
+    -2.88,
+    5.91,
+    7.11
+   ]
   }
  ],
  "links": [
@@ -103790,6 +103876,25 @@
     "G099",
     "G075"
    ]
+  },
+  {
+   "id": "X1840",
+   "kind": "door",
+   "name": "Third-class cabin beside stair",
+   "spaces": [
+    "G100",
+    "G076"
+   ],
+   "grade": "Titanic comparison · berth pair beside stair · outline and hand fitted",
+   "points": [
+    [
+     "G",
+     -0.78,
+     6.95,
+     "g"
+    ]
+   ],
+   "width": 0.71
   }
  ]
 }

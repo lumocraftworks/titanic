@@ -4,7 +4,7 @@ import {glaze219} from './glass219.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {sections,fine,deckPieces,fittingReach} from './sections.js'
+import {sections,fine,detailGroup,detailRegion,deckPieces,fittingReach} from './sections.js'
 
 function brotliAvailable(){
  try{new DecompressionStream('brotli');return true}
@@ -150,7 +150,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    const decoded=performance.now()
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
-   group.name=name
+   group.name=detailGroup(name)
    group.userData.plates220=new Set()
    const close=[],chairSets=new Map(),frames=[]
    group.userData.close=close
@@ -313,7 +313,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    for(const region of neighbours)for(const name of pieces(region,height,s))requested.add(name)
    // Optional detail never blocks entry into the parent walking section.
    if(eye&&!overview)for(const [name,boxes] of bounds){
-     if(name.startsWith('room-')||!walking.includes(name.slice(5)))continue
+     if(name.startsWith('room-')||!walking.includes(detailRegion(name)))continue
      const limit=name.startsWith('caps-')?(live.has(name)?11:8):(live.has(name)?24:compact?17:20)
      if(boxes.some(box=>box.distanceToPoint(eye)<limit||box.distanceToPoint(projected)<limit))requested.add(name)
    }

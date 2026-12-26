@@ -1,3 +1,4 @@
+import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
 import {marks469} from './marks469.mjs'
@@ -31,12 +32,12 @@ for(const f of ['shell',...regions,...regions.map(n=>'fine-'+n)]){
 // Repeat the survey volume on both faces of the newly cut panels. Include
 // nearby detail files so the hinge and ears cannot silently close the bore.
 const rows=csv('windows28')
-let ports=0,probes=0,bunk=0,forward=0
+let ports=0,probes=0,bunk=0,forward=0,held=0
 for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
  // The hospital and forward E–G banks have deeper sleeves than the original survey.
- const court=marks473.find(row=>row[0]===+id)??marks477.find(row=>row[0]===+id)
+ const court=marks485.find(row=>row[0]===+id)??marks473.find(row=>row[0]===+id)??marks477.find(row=>row[0]===+id)
  const lining=court??marks461.find(row=>row[0]===+id)??marks465.find(row=>row[0]===+id)??marks469.find(row=>row[0]===+id)
  const depth=lining?Math.abs(x)-lining[4]+.04:
    band==='G'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.353:4.633)+.04:
@@ -62,10 +63,18 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
    assert(names.includes('shell.Lights.glass'),[id,s,u,v,names])
    const opaque=hits.filter(r=>!r.object.material.transparent)
    if(opaque.length){
+     if(+id===151){
+       // The low double crescent remains unidentified. In study 484
+       // the stepped lining moved inside this one-metre shell survey.
+       // Preserve both wall faces until the symbol is identified.
+       assert(k===1&&band==='G'&&+s===-2.25)
+       assert(opaque.every(h=>h.object.userData.name==='shell.chalk'))
+       assert.deepEqual(opaque.map(h=>h.point.x.toFixed(3)).sort(),['7.453','7.527'])
+       held++
+     }else if(+id===120){
      // Study 478. The endpost hides three aim points from the room,
      // 38 mm inboard of the wall. Check the physical opening separately
      // in 477 from a point between the post and the retaining rim.
-     if(+id===120){
        assert(k===-1&&band==='G'&&u===.2)
        assert(opaque.every(r=>r.object.userData.name==='bow.ForwardBerth478.iron'&&Math.abs(r.point.x+6.40519)<.001))
        forward++
@@ -91,4 +100,5 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
 assert.equal(ports,530)
 assert.equal(bunk,2)
 assert.equal(forward,6)
-console.log(ports,'through ports and',probes,'two-way rays plus both retaining edges,',bunk+forward,'room-side bunk occlusions')
+assert.equal(held,18)
+console.log(ports,'recessed shell marks and',probes,'two-way rays plus both retaining edges,',bunk+forward,'room-side bunk occlusions,',held,'checks of the held lining at 151')

@@ -21,9 +21,9 @@ const list=doors.map(d=>{
  return {id,d,v:[]}
 })
 assert.deepEqual(new Set(list.map(t=>t.id)),new Set([...census,...aft]))
-assert.equal(list.length,130)
+assert.equal(list.length,131)
 const parts=new Map()
-const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474|Forward(Berth|Edge)478|Hatch(Berth|Edge)482)\./
+const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474|Forward(Berth|Edge)478|Hatch(Berth|Edge)482|Stair(Berth|Edge)484)\./
 const names=new Set()
 for(const region of ['shell','bow','well','bridge','amidships','after','stern']){
  for(const pack of region==='shell'?[region]:[region,'fine-'+region]){
@@ -63,7 +63,7 @@ for(const region of ['shell','bow','well','bridge','amidships','after','stern'])
    })
  }
 }
-for(const name of ['CabinBunk63','ThirdBerth59','CentralBerth474','CentralEdge474','ForwardBerth478','ForwardEdge478','HatchBerth482','HatchEdge482','BasinMirrorWash63','ThirdWash59','Berth370','Berth374','Edge131'])assert(names.has(name),name)
+for(const name of ['CabinBunk63','ThirdBerth59','CentralBerth474','CentralEdge474','ForwardBerth478','ForwardEdge478','HatchBerth482','HatchEdge482','StairBerth484','StairEdge484','BasinMirrorWash63','ThirdWash59','Berth370','Berth374','Edge131'])assert(names.has(name),name)
 
 function mesh(v){
  const g=new BufferGeometry()
@@ -81,7 +81,7 @@ for(const {d,id,v} of list){
  for(let i=0;i<p.length;i+=3){
    assert(Math.hypot(p[i]-d.hx,p[i+2]-d.hs)<1.30&&p[i+1]>d.z-.20&&p[i+1]<d.z+2.15,id)
  }
- const newBerths=id>=339&&id<=354||id>=177&&id<=179||id>=215&&id<=217
+ const newBerths=id>=339&&id<=355||id>=177&&id<=179||id>=215&&id<=217
  if(!v.length){assert(!newBerths);distant++;continue}
  const panel=mesh(p),furniture=mesh(v)
  let first=null,gap=Infinity
@@ -111,7 +111,7 @@ for(const {d,id,v} of list){
 }
 // Study 478 corrects the aft court leaves and adds the six bays abaft B.
 assert.deepEqual(held,[])
-assert.equal(gaps.length,22)
+assert.equal(gaps.length,23)
 assert(Math.min(...gaps)>.01)
 
 const near=(a,b,t=.0001)=>assert(Math.abs(a-b)<t,[a,b])

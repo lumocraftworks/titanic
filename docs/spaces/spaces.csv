@@ -1157,9 +1157,9 @@ F090,F,No. 3 hatch clearance,V,7.13,11.58,-3.65,3.52,-11.2776,Projected opening 
 F091,F,Forward third-class stair landing,R,-6.46,-0.78,3.29,7.31,-11.2776,Inquiry · double stair to E and single to G · landing fitted,X011 X012 X013 X1807
 F092,F,Port return between hatch casings,R,5.42,7.13,-3.65,-1.48,-11.2776,Comparative F · fitted approach · C division unresolved,X1161 X1812
 G075,G,Port third-class aisle,R,-0.78,0.115,-5.99,-3.17,-13.4112,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,X286 X1815 X1819 X1820 X1821 X1823 X1839
-G076,G,Starboard third-class aisle,R,-0.78,0.115,3.17,5.99,-13.4112,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,X1813 X1814 X1816 X1817 X1818 X1838
+G076,G,Starboard third-class aisle,R,-0.78,0.115,3.17,5.99,-13.4112,Titanic comparison · passage extended to stair-side door · dimensions fitted,X1813 X1814 X1816 X1817 X1818 X1838 X1840
 G077,G,Cross passage forward of No. 2 hatch,R,-0.78,0.115,-3.17,3.17,-13.4112,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,X1814 X1815 X1828 X1829 X1830 X1831
-G078,G,Forward third-class stair landing,R,-6.08,-0.78,3.29,7,-13.4112,Inquiry · single flight to F · outer return fitted around sidelight,X013 X1813 X1822 X1837
+G078,G,Forward third-class stair landing,R,-6.08,-4.98,3.29,7,-13.4112,Inquiry · one flight · outline beside cabin inferred,X013 X1813 X1822 X1837
 G079,G,Forward third-class cross passage,R,-6.08,-4.98,-6.48,3.29,-13.4112,Titanic comparison · port end doorway and passage inferred,X1822 X1823 X1824 X1825 X1826 X1827 X1832 X1833 X1834 X1835 X1836
 G080,G,Central third-class cabin · forward row 1,C,-4.98,-2.88,-4.17,-1.97,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1824
 G081,G,Central third-class cabin · forward row 2,C,-4.98,-2.88,-1.97,-0.44,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1825
@@ -1181,3 +1181,4 @@ G096,G,Third-class cabin · starboard inner aft,C,3.82,6.56,3.17,6.3,-13.4112,"T
 G097,G,Third-class cabin · port inner forward,C,0.115,3.82,-5.12,-3.17,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1820
 G098,G,Third-class cabin · port outer aft,C,3.82,6.56,-8.6,-6.3,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1821
 G099,G,Third-class cabin · port inner aft,C,3.82,6.56,-6.3,-3.17,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1839
+G100,G,Third-class cabin beside stair,C,-2.88,-0.78,5.91,7.49,-13.4112,Titanic comparison · berth pair beside stair · outline and hand fitted,X1840

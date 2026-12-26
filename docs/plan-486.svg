@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 824" role="img" aria-labelledby="t d">
+<title id="t">C Deck · Testing the full door swing</title>
+<desc id="d">The three beds move toward port to clear the grips. The starboard linen shelf slides toward the bath division, clearing the entrance without crossing into the reserved bath.</desc>
+<style>text{font:17px Arial,sans-serif;fill:#1d3b48}.big{font-weight:bold;font-size:28px}.h{font-weight:bold;font-size:21px}.small{font-size:15px}.room{fill:white;stroke:#1d3b48;stroke-width:3}.bed{fill:#b8d7dd;stroke:#255e73;stroke-width:1.2}.pad{stroke:#255e73;fill:white}.old{fill:none;stroke:#b25127;stroke-width:2;stroke-dasharray:6 3}.open{stroke:#096b59;stroke-width:4;fill:none}.arc{stroke:#096b59;stroke-width:1.6;stroke-dasharray:4 3;fill:none}</style>
+<rect width="1080" height="824" fill="#f7f5ee"/>
+<text class="big" x="44" y="49">C Deck · Clearing four entrances</text>
+<text x="1034" y="49" text-anchor="end">Bow ↑ · Model dimensions</text>
+<text class="h" x="44" y="100">Port crossing</text>
+<text class="h" x="510" y="100">Starboard linen press</text>
+<rect class="room" x="45" y="140" width="203.4" height="243.9"/>
+<rect class="room" x="248.4" y="140" width="144" height="243.9" style="fill:#ece9e1"/>
+<text x="320" y="244" text-anchor="middle">Bath</text>
+<text x="320" y="268" text-anchor="middle">and WC</text>
+<rect class="room" x="45" y="477.5" width="173.7" height="221.4"/>
+<rect class="room" x="218.7" y="477.5" width="173.7" height="221.4"/>
+<text x="218" y="436" text-anchor="middle">C116 · 1.04 m crossing</text>
+<g transform="translate(51.3 150.35)"><rect class="bed" width="57.6" height="177.3"/><rect class="pad" x="7" y="138.3" width="43.6" height="31"/><path class="old" d="M60.3 0 v177.3"/></g>
+<g transform="translate(181.8 150.35)"><rect class="bed" width="57.6" height="177.3"/><rect class="pad" x="7" y="8" width="43.6" height="31"/></g>
+<g transform="translate(52.65 518.9)"><rect class="bed" width="65.97" height="171.0"/><rect class="pad" x="7" y="132.0" width="52.0" height="31"/><path class="old" d="M67.32 0 v171.0"/></g>
+<g transform="translate(226.35 518.9)"><rect class="bed" width="65.97" height="171.0"/><rect class="pad" x="7" y="132.0" width="52.0" height="31"/><path class="old" d="M67.32 0 v171.0"/></g>
+<g transform="translate(117.54 383.9) scale(1 -1)"><path stroke="white" stroke-width="5" d="M0 0 H74.52"/><path class="arc" d="M74.52 0 A74.52 74.52 0 0 1 0 74.52"/><path class="open" d="M0 0 V74.52 M-7 61 h14"/></g>
+<g transform="translate(123.84 477.5) scale(1 1)"><path stroke="white" stroke-width="5" d="M0 0 H74.52"/><path class="arc" d="M74.52 0 A74.52 74.52 0 0 1 0 74.52"/><path class="open" d="M0 0 V74.52 M-7 61 h14"/></g>
+<g transform="translate(297.54 477.5) scale(1 1)"><path stroke="white" stroke-width="5" d="M0 0 H74.52"/><path class="arc" d="M74.52 0 A74.52 74.52 0 0 1 0 74.52"/><path class="open" d="M0 0 V74.52 M-7 61 h14"/></g>
+
+<text x="147" y="228" text-anchor="middle">C-38</text>
+<text x="166" y="617" text-anchor="middle">C-42</text>
+<text x="340" y="617" text-anchor="middle">C-40</text>
+<path d="M45 745 h90 m-90 -6 v12 m90 -12 v12" class="room"/><text x="148" y="751">1 m</text>
+<g transform="translate(510 140)">
+<rect class="room" width="398" height="160"/>
+<rect class="room" width="221" height="160" style="fill:#ece9e1"/>
+<text x="110" y="74" text-anchor="middle">Reserved bath</text>
+<text x="110" y="100" text-anchor="middle">to x 5.26 m</text>
+<rect class="bed" x="231" y="10" width="51" height="79"/>
+<rect class="bed" x="231" y="113" width="118" height="37"/>
+<rect class="old" x="270" y="113" width="118" height="37"/>
+<path d="M398 37.6 v82.8" stroke="white" stroke-width="5"/>
+<path class="open" d="M398 37.6 h-82.8 M327 30 v15"/>
+<path class="arc" d="M398 120.4 A82.8 82.8 0 0 1 315.2 37.6"/>
+<text x="411" y="83">X647</text>
+<text x="290" y="137" class="small" text-anchor="middle">Shelf</text>
+<text x="257" y="56" class="small" text-anchor="middle">Press</text>
+<path class="room" d="M0 199 h100 m-100 -6 v12 m100 -12 v12"/>
+<text x="114" y="205">1 m</text>
+</g>
+<text x="510" y="412" class="h">Minimum sampled gap</text>
+<text x="510" y="450">C-38</text><text x="712" y="450">13.4 mm</text>
+<text x="510" y="484">C-40</text><text x="712" y="484">16.7 mm</text>
+<text x="510" y="518">C-42</text><text x="712" y="518">17.0 mm</text>
+<text x="510" y="552">Linen press</text><text x="712" y="552">71.0 mm</text>
+<path class="open" d="M510 612 h56"/><text x="580" y="618">Open leaf · grip shown schematically</text>
+<path class="arc" d="M510 648 h56"/><text x="580" y="654">Outer edge through 90°</text>
+<path class="old" d="M510 684 h56"/><text x="580" y="690">Former bed edge or shelf outline</text>
+<text x="510" y="751">Only relevant furniture and doors shown.</text>
+<text x="44" y="793">The drawings show two distinct locations. Furniture offsets are fit trials within the current room boundaries.</text>
+</svg>

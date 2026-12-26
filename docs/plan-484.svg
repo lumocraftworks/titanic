@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 736" role="img" aria-labelledby="title desc">
+  <title id="title">The G Deck cabin beside the starboard stair</title>
+  <desc id="desc">The model fits two pairs of berths along the stair partition. A step in the outer wall accommodates the narrow hull forward. An aft-facing door leads to the crossing ahead of No. 2 hatch.</desc>
+  <defs>
+    <pattern id="steps" width="121.92" height="17.79" patternUnits="userSpaceOnUse"><rect width="121.92" height="17.79" fill="#cbd7d8"/><path d="M0 0H122" stroke="#668088" stroke-width="2"/></pattern>
+    <g id="berth">
+      <rect x="-29.5" y="-97.5" width="59" height="195" rx="4" fill="#d1b285" stroke="#76522b" stroke-width="1.5"/>
+      <rect x="-21" y="-89" width="42" height="36" rx="6" fill="#f9ecdb"/>
+    </g>
+  </defs>
+  <rect width="1080" height="736" fill="#fbf9f5"/>
+  <g font-family="Arial,sans-serif" fill="#1a3742">
+    <text x="51" y="48" font-size="29" font-weight="bold">G Deck  /  Four places beside the stair</text>
+    <text x="1024" y="47" text-anchor="end" font-size="16">STUDY 484</text>
+    <text x="72" y="96" font-size="16">↑ FORWARD</text>
+    <text x="438" y="96" text-anchor="end" font-size="16">STARBOARD →</text>
+    <path fill="#e1f0ee" d="M72 125H334V545H492V616H72Z"/>
+    <path fill="#f4e9d4" d="M334 125H454V335H492V545H334Z"/>
+    <rect x="200.33" y="156" width="121.92" height="249" fill="url(#steps)" stroke="#56747e" stroke-width="2"/>
+    <path d="M261 202V355m-11-14 11 14 11-14" stroke="#28444e" stroke-width="3" fill="none"/>
+    <text x="261" y="381" text-anchor="middle" font-weight="bold" font-size="17">UP</text>
+    <path d="M72 125V545H116 M224 545H402.5 M473.5 545H492V335H454V125H334V545 M492 545V616H342 M72 616H255" fill="none" stroke="#1a3742" stroke-width="5"/>
+    <use href="#berth" transform="translate(368.7 230)"/>
+    <use href="#berth" transform="translate(368.7 440) rotate(180)"/>
+    <path d="M395.8 140V320 M395.8 350V530" stroke="#815a31" stroke-width="3"/>
+    <path d="M471.75 545V477.5a67.5 67.5 0 0 0 -67.5 67.5" stroke="#ae5d2c" stroke-width="2.5" fill="none"/>
+    <path d="M166 482V580.5H438V400H424V230m-6 11 6-11 6 11" stroke="#007973" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
+    <text x="131" y="338" transform="rotate(-90 131 338)" font-size="17">Landing</text>
+    <text x="111" y="659" font-size="16">Crossing ahead of No. 2 hatch</text>
+    <path d="M72 684v10h200v-10M172 685v9" stroke="#1a3742" stroke-width="2" fill="none"/>
+    <text x="72" y="718" font-size="15">0</text><text x="272" y="718" text-anchor="end" font-size="15">2 m</text>
+    <g stroke="#819898" stroke-width="1.5" fill="none">
+      <path d="M454 186H566"/><path d="M492 335H566"/><path d="M492 513H566"/>
+    </g>
+    <g font-weight="bold" font-size="20">
+      <text x="588" y="145">Two stacks, four berths</text>
+      <text x="588" y="302">A wider after end</text>
+      <text x="588" y="480">Door to the crossing</text>
+    </g>
+    <g font-size="17">
+      <text x="588" y="178">Each brown frame represents two berths.</text>
+      <text x="588" y="204">The forward aisle is 521 mm wide between</text>
+      <text x="588" y="230">the frame and lining, 507 mm at the skirting.</text>
+      <text x="588" y="335">The lining steps out 380 mm as the hull widens.</text>
+      <text x="588" y="361">The 39.5 mm gap between the stair rail and</text>
+      <text x="588" y="387">skirting keeps the existing single flight</text>
+      <text x="588" y="413">clear of the new partition.</text>
+      <text x="588" y="513">The 710 mm opening faces aft. Its door</text>
+      <text x="588" y="539">swings towards the hull-side lining.</text>
+      <text x="588" y="565">The dashed route follows the working aisle.</text>
+    </g>
+    <path d="M588 612H1024" stroke="#9bb0b0"/>
+    <g font-size="16">
+      <text x="588" y="645">Fitted dimensions. The printed plan supports the</text>
+      <text x="588" y="668">location and paired berths. The partition step,</text>
+      <text x="588" y="691">door swing and pillow ends remain provisional.</text>
+    </g>
+  </g>
+</svg>

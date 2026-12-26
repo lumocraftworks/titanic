@@ -4,13 +4,14 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {coded418,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479,shared483} from './codec418.mjs'
+import {coded418,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479,shared483,detail487} from './codec418.mjs'
 import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 import {packFixtures} from './pack-fixtures.mjs'
 const fixtures=JSON.parse(readFileSync('dist/form/fixtures395.json'))
 const stern=process.argv.includes('--stern-trial')
-const trial=stern||process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
+const whole=process.argv.includes('--whole487')
+const trial=whole||stern||process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
 const cabins=process.argv.includes('--cabins455')
 const fore=process.argv.includes('--forward459')
 const split=process.argv.includes('--stern463')
@@ -19,12 +20,13 @@ const regional=process.argv.includes('--regional471')
 const shared=process.argv.includes('--shared475')
 const fine=process.argv.includes('--fine479')
 const rooms=process.argv.includes('--rooms483')
-const selected=rooms?shared483:fine?fine479:shared?shared475:regional?regional471:upper?upper467:split?stern463:stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
-const extended=rooms||hold||cabins||fore||split||upper||regional||shared||fine,warm=extended?4:1,runs=extended?20:5
+const detail=process.argv.includes('--detail487')
+const selected=whole?['fine-bridge','fine-after']:detail?detail487:rooms?shared483:fine?fine479:shared?shared475:regional?regional471:upper?upper467:split?stern463:stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
+const extended=detail||rooms||hold||cabins||fore||split||upper||regional||shared||fine,warm=extended?4:1,runs=extended?20:5
 const sources=new Map()
 for(const name of selected){
  const path=name+'.glb'
- const src=readFileSync('dist/form/'+path),normal=stern||forward459.includes(name)||fine479.includes(name)||shared483.includes(name)?src:packNormals(src)
+ const src=readFileSync('dist/form/'+path),normal=whole||stern||forward459.includes(name)||fine479.includes(name)||shared483.includes(name)||detail487.includes(name)?src:packNormals(src)
  const raw=fixtures[name]?packFixtures(normal,fixtures[name]):normal
  const packed=trial?await packShell(raw):readFileSync('dist/pages/explore/'+path)
  await verifyShell(raw,packed)

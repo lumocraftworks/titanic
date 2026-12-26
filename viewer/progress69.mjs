@@ -244,6 +244,12 @@ export function progress(rows,atlas,csv,add){
    const watch448=/^(E00[234]|R36-29[234])$/.test(id)
    const route448=/^E11[3-7]$/.test(id)
    const wash450=/^(E11[89]|R36-33[23])$/.test(id)
+   const after485=/^(E0(69|74)|R36-(12[1-7]|16[0135]))$/.test(id)
+   const fit486=['C115','C167','C168','C309'].includes(id)
+   if(after485)components.push('S485 · after cabin lining and light axes')
+   if(fit486)components.push('S486 · furniture clearance through door swing')
+   const stair484=['G100','R36-355'].includes(id)
+   if(stair484)components.push('S484 · four trial places beside the stair','S485 · fitted lining')
    const fore476=/^(G0(8[89]|9[0-3])|R36-(34[789]|35[012]))$/.test(id)
    const stern477=/^(R36-(00[1-8]|04[3-9]|050)|F07[12]|G06[56])$/.test(id)
    const door478=['R36-248','R36-249'].includes(id)
@@ -500,6 +506,9 @@ export function progress(rows,atlas,csv,add){
    if(central472||['R36-248','R36-249'].includes(id))studies.push('S474')
    if(route468||bank468)studies.push('S468')
    if(baggage469)studies.push('S469')
+   if(after485)studies.push('S485')
+   if(fit486)studies.push('S486')
+   if(stair484)studies.push('S484','S485')
    if(route468||bank468)studies.push('S480')
    if(lights481)studies.push('S481')
    if(bank468)studies.push('S482')
@@ -608,7 +617,7 @@ export function progress(rows,atlas,csv,add){
    if(['F007','F011','F013','F020','F021','F030','F039'].includes(id))studies.push('S329')
    if(['C001','D001','E001'].includes(id))studies.push('S311')
    const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
-   const scope=fore476?'Titanic comparison · capacities and dimensions provisional':stern477?'Shell drawing · fitted lining':central472||path472?'Titanic comparison · central room partitions and doors estimated':lights473?'G Deck · opening through fitted lining':route468?'Comparative G · forward passage fitted':bank468?'Inquiry compartment total · trial divisions':baggage469?'Comparative G · lining offsets fitted':passage464?'Comparative F · passage dimensions estimated':lining465||fit466?'Inquiry · third class · room fit provisional':sea460?'Inquiry complement · comparative boundaries and trial racks':route460?'Approach estimated around hatch and stairs':sanitary462?'Comparative E · fixture count provisional':wash458?'Comparative G · wash place provisional':approach456?'Comparative G · landing fitted':
+   const scope=stair484||fore476?'Titanic comparison · capacities and dimensions provisional':stern477?'Shell drawing · fitted lining':central472||path472?'Titanic comparison · central room partitions and doors estimated':lights473?'G Deck · opening through fitted lining':route468?'Comparative G · forward passage fitted':bank468?'Inquiry compartment total · trial divisions':baggage469?'Comparative G · lining offsets fitted':passage464?'Comparative F · passage dimensions estimated':lining465||fit466?'Inquiry · third class · room fit provisional':sea460?'Inquiry complement · comparative boundaries and trial racks':route460?'Approach estimated around hatch and stairs':sanitary462?'Comparative E · fixture count provisional':wash458?'Comparative G · wash place provisional':approach456?'Comparative G · landing fitted':
      watch452?'Inquiry F · comparative watch arrangement':annex452?'Comparative F · assignment disputed':landing452?'Comparative F · landing fitted':wash454?'Comparative F · sanitary fit provisional':
      crew451?'Inquiry accommodation and Q4928 · arrangement estimated':wash450?'Comparative E · sanitary fit provisional':
      route448||watch448?'Inquiry and comparative E · fitted turn and boundaries':peak445?'British inquiry and exhibit 14b · step reconstructed · ladder axes inferred':study438&&!allocation438?'White Star 004 · registered rooms and passages · fitted geometry':forward427||branch427?'White Star plan 004 · branch order and numbered cabins · fitted stations':
@@ -625,7 +634,7 @@ export function progress(rows,atlas,csv,add){
      a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
-   const next=door478?'Confirm the compact pull and hinge pattern':stern477?'Check the two angled sleeves against lining details':fore476||central472||path472?'Reconcile the remaining four rooms and 20 places':lights473?'Verify the lining section and working sightlines':route468?'Verify landing dimensions and branch alleys':bank468?'Reconcile all 26 rooms and 106 places before placing more berths':baggage469?'Verify lining and glazing sections':passage464?'Resolve C bulkhead alignment':lining465||fit466?'Verify compartment assignments and berth plan':sea460?'Verify tier plan and pillow directions':route460?'Confirm landing and hatch clearance':sanitary462?'Verify fixture runs and entrances':wash458?'Verify room function and fittings':approach456?'Check landing dimensions against the stair section':
+   const next=door478?'Confirm the compact pull and hinge pattern':stern477?'Check the two angled sleeves against lining details':stair484||fore476||central472||path472?'Reconcile the remaining three rooms and 16 places':lights473?'Verify the lining section and working sightlines':route468?'Verify landing dimensions and branch alleys':bank468?'Reconcile all 26 rooms and 106 places before placing more berths':baggage469?'Verify lining and glazing sections':passage464?'Resolve C bulkhead alignment':lining465||fit466?'Verify compartment assignments and berth plan':sea460?'Verify tier plan and pillow directions':route460?'Confirm landing and hatch clearance':sanitary462?'Verify fixture runs and entrances':wash458?'Verify room function and fittings':approach456?'Check landing dimensions against the stair section':
      watch452?'Locate remaining 25 places and check tier spacing':annex452?'Reconcile the starboard label with the G allocation':landing452?'Verify the landing and door hands':wash454?'Confirm closet count and plumbing':
      crew451?'Verify the stepped partition and locate 13 outstanding places':wash450?'Verify sanitary fixture types and count':
      watch448?'Locate 48 outstanding trimmers’ places':route448?'Verify hatch enclosure and door hands':peak445?'Check the ladder axes and crew partitions against the chain locker section':crew438?'Find a contemporary stewardess room inventory':
@@ -652,7 +661,9 @@ export function progress(rows,atlas,csv,add){
      shelter362?['https://www.encyclopedia-titanica.org/the-electrical-equipment.html','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357','S360','S361'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    if((outer438||inner438)&&['E-12','E-17'].includes(name))citations.push('https://www.encyclopedia-titanica.org/cave-list.html')
    if(watch452||annex452||landing452||wash454)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf')
-   if(fore476)citations.push('https://paullee.com/titanic/g_deck_comp.jpg','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
+   if(stair484||after485)citations.push('https://titanic-cad-plans.website/titanic-plans/')
+   if(fit486)citations.push('https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_(page_2).jpg')
+   if(stair484||fore476)citations.push('https://paullee.com/titanic/g_deck_comp.jpg','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
    if(stern477)citations.push('https://titanic-cad-plans.website/titanic-plans/')
    if(door478)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf')
    if(central472||path472||lights473)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')

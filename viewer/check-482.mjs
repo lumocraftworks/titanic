@@ -57,6 +57,6 @@ for(const [key,port,starboard] of groups)for(const j of [-1,1]){
  }
 }
 assert.equal(tiers,38)
-assert.equal(nav.fit478.length+nav.fit474.length+nav.fit482.length,43)
-assert.equal(nav.lowerRooms.filter(([k,a,b,,,label])=>k==='g'&&a> -8.91&&b<6.60&&/third-class cabin/i.test(label)).length,22)
-console.log('482 · G Deck, 19 stacks / 38 tiers, heads, guards and rails. 22 rooms / 86 places total.')
+assert.equal(nav.fit478.length+nav.fit474.length+nav.fit482.length+nav.fit484.length,45)
+assert.equal(nav.lowerRooms.filter(([k,a,b,,,label])=>k==='g'&&a> -8.91&&b<6.60&&/third-class cabin/i.test(label)).length,23)
+console.log('482 · G Deck, 19 stacks / 38 tiers, heads, guards and rails. 23 rooms / 90 places total.')

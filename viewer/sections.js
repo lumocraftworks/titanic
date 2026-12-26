@@ -2,6 +2,9 @@
 export const sections={bow:[-38.1,0],well:[0,15.24],bridge:[15.24,65],amidships:[65,128],after:[128,184],stern:[184,231]}
 import bounds from '../dist/form/fine.json' with {type:'json'}
 export const fine=bounds
+// Keep the object label in saved notes stable across the height split.
+export const detailGroup=name=>name.replace(/^(fine-(?:bridge|after))-(?:low|high)$/,'$1')
+export const detailRegion=name=>detailGroup(name).slice(5)
 export const assets=['shell',...Object.keys(sections),...Object.keys(fine)]
 
 // Cover standing eye height and use the same boundaries in the build budget.

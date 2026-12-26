@@ -66,7 +66,7 @@ function trip(path){
  }
 }
 
-export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,extra=[]}){
+export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,extra=[],outline=key=>room(key).box}){
  useDoorCollision(sys.blocks)
  trips=0
  rays=0
@@ -86,7 +86,7 @@ export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,ext
   const entry=Array.isArray(linkStart)?linkStart[j]:linkStart+j
   const [level,a,b,l,r,label]=nav.lowerRooms[row-1]
   assert.equal(label,title)
-  assert.deepEqual(room(key).box,[a,b,l,r])
+  assert.deepEqual(outline(key),[a,b,l,r])
   for(const id of keys){
     const {box,returnBox,aftBox,thirdBox}=room(id)
     for(const [u,v,L,R] of [box,returnBox,aftBox,thirdBox].filter(Boolean))

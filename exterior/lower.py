@@ -181,7 +181,12 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
             R=7.0
         z=Z[l]
         h=(Z[stack[i-1]] if i else Z['V' if aft else 'U'])-z-.12
-        routes['areas'].append([l,lo+.24,hi-.24,L+.26,R-.26])
+        cabin=l=='g' and u<0
+        if cabin:
+            from stair484 import INNER,FORE
+            routes['areas'].append([l,lo+.24,FORE,L+.26,R-.26])
+            routes['areas'].append([l,FORE,hi-.24,L+.26,INNER-.26])
+        else:routes['areas'].append([l,lo+.24,hi-.24,L+.26,R-.26])
         if i+1<len(stack):
             lanes=1 if stack[i+1]=='g' else 2
             centre=c if lanes==2 else c-pitch/2
@@ -208,12 +213,17 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
                 # 476. The last cabin steps into the landing inboard of
                 # the existing light. Leave the stair and its axis alone.
                 from forward476 import FRONT,RETURN
-                deck(l,FRONT,hi,L,R)
+                deck(l,FRONT,FORE,L,R)
+                deck(l,FORE,hi,L,INNER)
                 deck(l,lo,FRONT,RETURN,R)
             else:deck(l,lo,hi,L,R)
-            barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
+            # 484. The third-class flight uses one lane below F. End the
+            # barrier at the cabin wall instead of blocking the berth aisle.
+            barrier(l,c-1.22,INNER-.037 if cabin else c+1.22,min(u,v)+.21,max(u,v)-.21)
         for x in [L,R]:
-            if l=='g' and u<0 and x==L:
+            if cabin and x==R:
+                panel(x,lo,FORE,.08,z,h)
+            elif cabin and x==L:
                 # 472. The cross passage opens onto the lower landing.
                 from central472 import FRONT,FORE
                 panel(x,FORE,hi,.08,z,h)
@@ -250,7 +260,7 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
                 barrier(l,RETURN,R,s-.04,s+.04)
             elif (l in ('E','f','g') and u<0 and s==hi) or (u>0 and (l=='f' or l=='E' and s==lo)):
                 x=4.27 if u<0 else (4.43 if c>0 else -4.43)
-                for y,t in [(L,x-.54),(x+.54,R)]:panel((y+t)/2,s-.04,s+.04,t-y,z,h)
+                for y,t in [(L,x-.54),(x+.54,INNER if cabin else R)]:panel((y+t)/2,s-.04,s+.04,t-y,z,h)
                 panel(x,s-.04,s+.04,1.08,z+2.05,h-2.05)
             elif l=='N' and s==hi:
                 panel(0,s-.04,s+.04,4.86,z,h)

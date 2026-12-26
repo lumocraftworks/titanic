@@ -295,7 +295,9 @@ def study(nav):
         if name=='Starboard linen press':
             # Keep both cabinets out of the separate 14b bath reservation.
             fixed('Press',5.615,a+.495,.51,.79,1,0)
-            fixed('Shelf',6.34,b-.285,1.18,.37,1,1)
+            # Study 486. Align the inboard ends so the entrance clears
+            # the shelf while retaining the bath reservation.
+            fixed('Shelf',5.95,b-.285,1.18,.37,1,1)
             return
         if name=='C-115':
             # X646 moved aft. Preserve the two full length beds.
@@ -352,7 +354,8 @@ def study(nav):
             fixed('WC',r-.385,a+.48,.57,.76,-1,1)
             return
         if name in ('C-40','C-42'):
-            fixed('Bed',l+.4665,b-1.05,.733,1.90,1,0)
+            # Study 486. Leave the complete handle sweep clear of the foot.
+            fixed('Bed',l+.4515,b-1.05,.733,1.90,1,0)
             fixed('Basin',r-.34,b-.465,.48,.73,-1,0)
             fixed('Seat',r-.31,b-1.145,.44,.49,-1,0)
             return
@@ -373,7 +376,8 @@ def study(nav):
             return
         if name=='C-38':
             for j in [-1,1]:
-                fixed('Bed',l+.42 if j>0 else r-.42,a+1.1,.64,1.97,j,0)
+                # Study 486. Shift only the outboard lower toward the lining.
+                fixed('Bed',l+.39 if j>0 else r-.42,a+1.1,.64,1.97,j,0)
             fixed('Basin',(l+r)/2,a+.315,.62,.43,-1,1)
             return
         if k=='C':

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 560" font-family="system-ui,sans-serif" fill="#152f40">
+<title>Two regions before and after splitting and encoding</title>
+<rect width="910" height="560" fill="#f8f5eb"/>
+<text x="34" y="47" font-weight="bold" font-size="25">Optional details · bytes at Brotli quality 7</text>
+<g font-size="16">
+<text x="34" y="86" fill="#176463">■ Lower</text><text x="142" y="86" fill="#99600b">■ Upper</text>
+<text x="245" y="86" fill="#536676">■ Single file</text>
+<text x="34" y="128" font-weight="bold" font-size="20">Bridge</text>
+<text x="34" y="168">Previous</text>
+<rect x="222" y="150" width="536.2038888888889" height="23" fill="#97a9b5"/>
+<text x="866" y="168" text-anchor="end">2,895,501</text>
+<text x="34" y="208">Encoded whole</text>
+<rect x="222" y="190" width="284.5475925925926" height="23" fill="#97a9b5"/>
+<text x="866" y="208" text-anchor="end">1,536,557</text>
+<text x="34" y="248">Split and encoded</text>
+<rect x="222" y="230" width="165.34907407407408" height="23" fill="#176463"/>
+<text x="304.67453703703706" y="247" text-anchor="middle" fill="#fff">892,885</text>
+<rect x="387.3490740740741" y="230" width="141.34444444444443" height="23" fill="#99600b"/>
+<text x="458.0212962962963" y="247" text-anchor="middle" fill="#fff">763,260</text>
+<text x="866" y="248" text-anchor="end">1,656,145</text>
+<text x="34" y="322" font-weight="bold" font-size="20">After</text>
+<text x="34" y="362">Previous</text>
+<rect x="222" y="344" width="519.0935185185185" height="23" fill="#97a9b5"/>
+<text x="866" y="362" text-anchor="end">2,803,105</text>
+<text x="34" y="402">Encoded whole</text>
+<rect x="222" y="384" width="218.91425925925927" height="23" fill="#97a9b5"/>
+<text x="866" y="402" text-anchor="end">1,182,137</text>
+<text x="34" y="442">Split and encoded</text>
+<rect x="222" y="424" width="99.78185185185185" height="23" fill="#176463"/>
+<text x="271.8909259259259" y="441" text-anchor="middle" fill="#fff">538,822</text>
+<rect x="321.78185185185185" y="424" width="128.9337037037037" height="23" fill="#99600b"/>
+<text x="386.2487037037037" y="441" text-anchor="middle" fill="#fff">696,242</text>
+<text x="866" y="442" text-anchor="end">1,235,064</text>
+<text x="34" y="520">2,807,397 bytes saved overall · four files can be parsed separately</text></g></svg>

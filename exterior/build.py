@@ -617,6 +617,20 @@ for region in ('bridge','amidships','after','stern'):
             decks[region][name]=[min(-3,min(heights)),max(8,max(heights))]
     if fittings:stream375.export_fittings(region,fittings,export,decks[region])
 (out/'decks.json').write_text(json.dumps(decks))
+# Retain the two originals for geometry audits only. A whole object
+# remains in one file even if its extents straddle the height boundary.
+# The viewer still uses both corners for visibility and prefetching.
+for region in ('bridge','after'):
+    name='fine-'+region
+    original=sections.pop(name)
+    export(name,original)
+    halves={'low':[],'high':[]}
+    for ob in original:
+        zs=[(ob.matrix_world @ Vector(c)).z for c in ob.bound_box]
+        halves['low' if min(zs)+max(zs)<0 else 'high'].append(ob)
+    for part,obs in halves.items():
+        assert obs
+        sections[name+'-'+part]=obs
 fine={}
 for name,obs in sections.items():
     export(name,obs)

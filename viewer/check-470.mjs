@@ -11,30 +11,30 @@ import {hinge,beyond,measure} from './fixture-audit.mjs'
 
 const near=(a,b,t=.0001)=>assert(Math.abs(a-b)<t,[a,b])
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
-const doors=sys.leaves.filter(d=>d.label==='G Deck · Forward third-class cabin')
-const beds=nav.fit482
+const doors=sys.leaves.filter(d=>d.label==='G Deck · Forward third-class cabin'||d.label==='G Deck · Third-class cabin beside stair')
+const beds=[...nav.fit482,...nav.fit484]
 const height=(x,s)=>floor(x,-s,'g')
 const [ ,X,Y,,,level]=views[shortcuts.indexOf('GBUNK470')]
 near(X,7.10);near(-Y,1.46);assert(level==='g'&&clear(X,Y,level))
-assert.equal(doors.length,8)
-assert.equal(beds.length,19)
+assert.equal(doors.length,9)
+assert.equal(beds.length,21)
 
 const verts=new Map(beds.map(row=>[row,[]]))
 const roomMeshes=[]
-for(const pack of ['well','fine-well','shell']){
+for(const pack of ['well','fine-well','bow','fine-bow','shell']){
  const b=readFileSync('dist/form/'+pack+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{
    const name=o.userData.name??''
    if(!o.isMesh)return
-   if(/^shell\.(chalk|deck)$|^well\.HatchBerth482\.iron$/.test(name)){
+   if(/^shell\.(chalk|deck)$|^(well\.HatchBerth482|bow\.StairBerth484)\.iron$/.test(name)){
      o.material.side=DoubleSide
      o.geometry.boundsTree=new MeshBVH(o.geometry,{indirect:true})
      o.raycast=acceleratedRaycast
      roomMeshes.push(o)
    }
-   if(!/(LowerLeaf|HatchBerth482|HatchEdge482)\./.test(name))return
+   if(!/(LowerLeaf|HatchBerth482|HatchEdge482|StairBerth484|StairEdge484)\./.test(name))return
    const g=o.geometry.clone().applyMatrix4(o.matrixWorld)
    if(sys.bind(group,name,g,o.material)||name.includes('LowerLeaf'))return
    const pos=(g.index?g.toNonIndexed():g).attributes.position.array
@@ -74,7 +74,7 @@ for(const [bed,v] of verts){
  // The model feet extend 8 mm into the deck to follow the rising floor.
  for(const i of [-1,1])for(const j of [-1,1]){
    const u=x+i*(w/2-.032),t=s+j*(d/2-.032),h=height(u,t)
-   const underside=distance('well.HatchBerth482.iron',u,t,h-.08,0,0,1)
+   const underside=distance(s<0?'bow.StairBerth484.iron':'well.HatchBerth482.iron',u,t,h-.08,0,0,1)
    const deck=distance('shell.deck',u,t,h+.08,0,0,-1)
    near(underside,.072,.001);near(deck,.08,.007)
    assert(.16-underside-deck>0)
@@ -96,5 +96,5 @@ for(const d of doors){
    sweeps++
  }
 }
-assert.deepEqual([feet,sweeps],[76,1448])
-console.log('470 · G Deck by No. 2',{feet,sweeps,minimum,triangles:current.length/9})
+assert.deepEqual([feet,sweeps],[84,1629])
+console.log('470 · G Deck by No. 2 and stair',{feet,sweeps,minimum,triangles:current.length/9})

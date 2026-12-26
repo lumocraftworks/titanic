@@ -2,12 +2,12 @@ file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_ma
 room-bridge-1,1368760,496219,872541,0,0,10,1081,room-after-8 room-amidships-5
 room-bridge-2,1086104,394418,691686,0,0,6,-6,room-after-8 room-bridge-1
 room-amidships-5,851237,365935,485302,3,-74,10,8573,room-after-8 room-amidships-4
-room-bridge-3,834101,382940,451161,0,0,15,1282,room-after-8 room-amidships-5 room-bridge-0 room-bridge-2
+room-bridge-3,834554,383029,451525,0,0,15,1003,room-after-8 room-amidships-5 room-bridge-0 room-bridge-2
 room-amidships-7,729952,299730,430222,0,0,8,11857,room-after-8 room-amidships-4 room-amidships-5 room-amidships-6
 room-amidships-4,578424,241535,336889,0,0,5,62,room-after-8
 caps-amidships,590064,290835,299229,0,0,0,0,
 room-after-8,519801,245031,274770,0,0,0,0,
-room-amidships-6,498381,230793,267588,2,11,9,432,room-after-8 room-amidships-4
+room-amidships-6,498728,230782,267946,2,102,9,326,room-after-8 room-amidships-4
 room-after-9,433989,209818,224171,1,-129,7,3124,room-after-8
 caps-after,355034,179382,175652,0,0,0,0,
 caps-bridge,314803,142021,172782,0,0,1,-115,caps-amidships

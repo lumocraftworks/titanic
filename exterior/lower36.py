@@ -38,7 +38,7 @@ class Wing:
         watch=self.k in ('E','f','g') and (-26.33 if self.k=='E' else -22.68)<a and b<=-9.08
         # 480. At No. 2 the fore casing cheeks and lining cross the
         # change in sheer at s=0. Use the same break in the adjoining deck.
-        hatch_g=self.k=='g' and self.head==2.21 and -.82<=a and b<6.60
+        hatch_g=self.k=='g' and self.head==2.21 and (-.82<=a or (-5.02<=a and l>=5.85)) and b<6.60
         graded=watch or hatch_g or mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
@@ -90,7 +90,7 @@ class Wing:
         if self.k=='E' and label.endswith(' · Trimmers’ watch'):
             seat=Parts(self.batches,'WatchSeat179',zone(s),(x,s,z),(0,1))
             seat.box('iron',0,.075,-.026,w+.125,.18,.027,True)
-        if self.k=='g' and label.endswith(' · Forward third-class cabin'):
+        if self.k=='g' and label.endswith((' · Forward third-class cabin',' · Third-class cabin beside stair')):
             # Study 119. Level sill over a steeply sheered deck.
             seat=Parts(self.batches,'SillSeat119',zone(s),(x,s,z),(hand,0))
             seat.box('iron',0,.075,-.024,w+.125,.18,.025,True)

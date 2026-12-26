@@ -33,13 +33,17 @@ def side(w):
         w.end(.115,-3.17,3.17)
         w.area(-1.17,-.68,3.7,4.86)
         # Existing landing panels in lower_bank close this side.
-        w.nav['obstacles'].append(['g',-.82,-.74,4.81,7])
+        from stair484 import INNER,RETURN
+        w.nav['obstacles'].append(['g',-.82,-.74,4.81,INNER])
+        # The head passage continues to the aft-facing cabin door.
+        w.slab(-.78,-.07,5.99,RETURN)
+        w.side(RETURN,-.78,-.07)
     else:w.end(-.78,4.95,5.99)
     for a,b,r in [(-.78,-.07,5.99),(-.07,.115,8.05),(.115,2.85,8.05),
                   (2.85,3.82,8.60),(3.82,6.56,8.60)]:
         cuts=(3.17,5.12,5.99,r) if r>5.99 else (3.17,5.12,r)
         for l,u in zip(cuts,cuts[1:]):w.slab(a,b,l,u)
-    for x,a,b in [(3.17,.115,6.56),(5.12,.115,3.82),(5.99,-.78,2.85),
+    for x,a,b in [(3.17,.115,6.56),(5.12,.115,3.82),(5.99,-.07 if w.hand>0 else -.78,2.85),
                   (6.30,3.82,6.56),(8.05,-.07,2.85),(8.60,2.85,6.56)]:
         w.side(x,a,b)
     w.end(-.07,5.99,8.05)

@@ -5,7 +5,9 @@ from pathlib import Path
 def face(hand,s,deck,upper_f):
     # Inboard planes measured against both faces of the exported panels.
     if deck=='G':
-        return 6.960
+        # 485. The light at -6.25 remains in the landing return.
+        # The next one belongs to the forward face of stair cabin G100.
+        return 7.073 if hand>0 and s==-4.75 else 6.960
     # The study 314 step affects starboard only. The 54.65 m light now
     # belongs to the cooling-side lining, 455 mm farther outboard.
     if s<(upper_f if hand>0 else 55):

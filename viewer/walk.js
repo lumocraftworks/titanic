@@ -538,6 +538,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['GCAB484','G Deck · Cabin beside the stair',6.95,-.425,0,-.14,'g'],
+ ['EPORT485','E Deck · Port after cabin light',-7.02,181.60,-Math.PI/2,.001974,'E'],
+ ['LINEN486','C Deck · Starboard linen press',7.63,96.55,-Math.PI/2,-.25,'C'],
  ['GHATCH480','G Deck · No. 2 hatch branch',5.56,3.335,Math.PI/2,-.12,'g'],
  ['GSPUR481','G Deck · Port spur light',-5.56,3.55,-1.5833,-.05951,'g'],
  ['BUNK482','G Deck · Aft transverse berth',7.45,5,Math.PI,-.25,'g'],
@@ -851,7 +854,7 @@ export function zone(x,y,level='W'){
  if(bay)return bay[5]+' · inferred'
  if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-6.48&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=5.99)return 'G Deck · No. 2 hatch crossing · inferred'
- if(level==='g'&&((s>.115&&s<3.82&&ax>5.12&&ax<5.99)||(s>2.85&&s<3.82&&ax>=5.99&&ax<8.6)))return 'G Deck · No. 2 hatch branch · inferred'
+ if(level==='g'&&((s>=-.78&&s<-.07&&x>5.99&&x<7.49)||(s>.115&&s<3.82&&ax>5.12&&ax<5.99)||(s>2.85&&s<3.82&&ax>=5.99&&ax<8.6)))return 'G Deck · No. 2 hatch branch · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'
  if(level==='E'&&s>=-5.58&&s< -4.20&&x>=-3.80&&x<3.29)return 'E Deck · Seamen’s approach · inferred'

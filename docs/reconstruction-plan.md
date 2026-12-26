@@ -317,3 +317,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Hatch-side openings](sprint481.md) retain eight shell axes. Resolve berth placement before changing the three restricted views.
 * [Nineteen paired stacks](sprint482.md) include a provisional orientation on starboard. Check competing readings of the forward outer room.
 * [Optional room downloads](sprint483.md) retain shared fixture identities. Next test splitting the two largest remaining fine-detail groups by deck height.
+* [G Deck beside the stair](sprint484.md) places four berths outboard of the single flight. Three port-side rooms and 16 places remain unresolved. Reconcile their footprints before further subdivision.
+* [After E Deck lights](sprint485.md) open 18 cabin sightlines and check three smaller G Deck openings at inspection height. Keep 151 closed until the paired marks are identified.
+* [C Deck furniture clearance](sprint486.md) checks 282 room doors and 121 second-class doors. Extend the hardware tests to D Deck wardrobes.
+* [Bridge and after loading](sprint487.md) preserves face order and bounds in smaller groups. Compare the remaining geometry reuse opportunities against cold fetch costs.
