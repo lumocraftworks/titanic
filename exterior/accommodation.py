@@ -207,7 +207,13 @@ def layout(p,casing):
             side(k,115,117.36,2.8,7.03,'maids and valets station',('i',115.8344))
             side(k,117.36,129,2.8,7.03,'maids and valets saloon',('a',3.60),'P')
         aft=p['afterCross']
-        row(k,136.2,149.2,3.18,7.03,[142,144,146,148] if port else [123,125,127,'steward'],'o')
+        if port:row(k,136.2,149.2,3.18,7.03,[142,144,146,148],'o')
+        else:
+            # Study 400. Scale the 14b wall pitches to the hall and bath.
+            # C-123 and C-125 enter beside their common partition.
+            for name,a,b,t in [(123,136.2,139.94,138.85),(125,139.94,143.31,140.95),
+                               (127,143.31,146.73,145.96),('steward',146.73,149.2,148.24)]:
+                side(k,a,b,3.18,7.03,name,('o',t))
         side(k,149.2,aft-g,5.10,7.03,'bathroom',('o',150.2))
         side(k,151.02,aft-g,0,3.18,'sanitary lobby',('a',1.5))
         side(k,aft+g,157.85,0,3.18,'service closet' if port else 'linen locker',('f',1.56))

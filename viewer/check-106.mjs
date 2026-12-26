@@ -5,7 +5,7 @@ import {doorSystem} from './doors.js'
 import {inspect} from './check-98.mjs'
 const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(1).filter(line=>/^C-(11[7-9]|1[2-4][0-9]),/.test(line))
 assert.equal(rows.length,22)
-assert.deepEqual(inspect(rows),{lights:0,count:24552,fixtures:111})
+assert.deepEqual(inspect(rows),{lights:0,count:24547,fixtures:111})
 // Study 111. Keep the alley opening and the transverse crossing distinct.
 for(const [name,a,b,s,x,axis] of [['C-122',92.21,94.90,92.21,-5.18,'s'],['C-124',94.90,97.36,95.56,-7.03,'x']]){
  assert.deepEqual(nav.accommodation.find(o=>o[0]===name),[name,a,b,-7.03,-3.05,'C'])

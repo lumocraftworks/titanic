@@ -1,6 +1,7 @@
 // Study 395. Factor only ranges recorded during generation. The inspection
 // meshes and all performance accounting use the original, expanded geometry.
 import assert from 'node:assert/strict'
+import {packNormals} from './pack-normals.mjs'
 
 export function packFixtures(source,ranges){
  if(!ranges.length)return source
@@ -10,9 +11,27 @@ export function packFixtures(source,ranges){
  assert.equal(doc.buffers.length,1)
  assert.equal(bin.length,doc.buffers[0].byteLength)
  assert.equal(doc.scenes.length,1)
- assert(!doc.animations&&!doc.skins&&!doc.images&&!doc.extensionsRequired)
+ assert(!doc.animations&&!doc.skins&&!doc.images)
+ // Required B packs already have normalized, padded short normals.
+ // Compare in the same local axes as C and repack after template averaging.
+ const packed=!!doc.extensionsRequired
+ if(packed){
+   assert.deepEqual(doc.extensionsRequired,['KHR_mesh_quantization'])
+   assert.deepEqual(doc.extensionsUsed,doc.extensionsRequired)
+   delete doc.extensionsRequired
+   delete doc.extensionsUsed
+ }
  const data=doc.accessors.map(a=>{
    const v=doc.bufferViews[a.bufferView]
+   if(a.componentType===5122){
+     assert(packed&&!a.byteOffset&&!a.sparse&&a.normalized&&v.byteStride===8&&a.type==='VEC3'&&v.buffer===0)
+     const shorts=new Int16Array(bin.buffer,bin.byteOffset+(v.byteOffset||0),a.count*4)
+     a.componentType=5126
+     delete a.normalized
+     const floats=new Float32Array(a.count*3)
+     for(let i=0;i<a.count;i++)for(let j=0;j<3;j++)floats[i*3+j]=shorts[i*4+j]/32767
+     return Buffer.from(floats.buffer)
+   }
    assert(!a.byteOffset&&!a.sparse&&!v.byteStride&&v.buffer===0)
    return bin.subarray(v.byteOffset??0,(v.byteOffset??0)+v.byteLength)
  })
@@ -58,8 +77,12 @@ export function packFixtures(source,ranges){
    const P=read(q.attributes.POSITION),N=read(q.attributes.NORMAL),I=read(q.indices)
    assert(P instanceof Float32Array&&N instanceof Float32Array&&P.length===N.length)
    const cut=new Uint8Array(I.length/3)
+   // A dedicated bath batch may have no residual triangles. Use its
+   // first tub as a prototype on the original node to avoid an empty mesh.
+   const whole=rows.every(r=>key(r).startsWith('tub-')&&groups[key(r)].length>2)
+     &&rows.reduce((s,r)=>s+r.count,0)===cut.length
    let removed=0
-   for(const r of rows){
+   for(const r of rows.toSorted((a,b)=>a.first-b.first)){
      const {first,count,axis:[u,v],origin:[x,y,z]}=r
      const variant=key(r)
      assert(variant==='basin'||/^tub-\d+x\d+$/.test(variant))
@@ -85,7 +108,8 @@ export function packFixtures(source,ranges){
      const pos=local(P,true),norm=local(N,false),tag=variant+'.'+mat
      if(!templates.has(tag)){
        const primitive={attributes:{POSITION:add(pos,true),NORMAL:add(norm)},indices:add(indices),material:q.material}
-       const index=doc.meshes.push({name:'Reuse395.'+tag,primitives:[primitive]})-1
+       const index=whole&&first===0?node.mesh:doc.meshes.push({name:'Reuse395.'+tag,primitives:[primitive]})-1
+       if(whole&&first===0)mesh.primitives=[primitive]
        templates.set(tag,{index,indices,material:q.material,pos,norm,samples:[]})
      }
      const model=templates.get(tag)
@@ -94,6 +118,13 @@ export function packFixtures(source,ranges){
      for(let j=0;j<pos.length;j++)assert(Math.abs(pos[j]-model.pos[j])<.000025,name+' fixture positions')
      model.samples.push({name,values:norm.slice()})
      const angle=Math.atan2(-v,u)
+     if(whole&&first===0){
+       assert.equal(model.index,node.mesh)
+       node.translation=r.origin
+       node.rotation=[0,Math.sin(angle/2),0,Math.cos(angle/2)]
+       node.extras={...node.extras,whole395:true,first395:0}
+       continue
+     }
      const id=doc.nodes.push({name:name+'.reuse.'+first,mesh:model.index,
        translation:r.origin,rotation:[0,Math.sin(angle/2),0,Math.cos(angle/2)],
        extras:{owner395:name,first395:first}})-1
@@ -102,6 +133,7 @@ export function packFixtures(source,ranges){
    if(!removed)continue
    const a=doc.accessors[q.attributes.POSITION]
    node.extras={...node.extras,gate395:[...a.min,...a.max],size395:[a.count,I.length]}
+   if(whole){assert(cut.every(Boolean)&&removed===a.count); continue}
    // Compact only the residual mesh. Leave shared source accessors alone.
    const used=new Uint8Array(a.count),ids=[],map=new Uint32Array(a.count)
    const keep=I.filter((id,j)=>!cut[Math.floor(j/3)])
@@ -127,7 +159,9 @@ export function packFixtures(source,ranges){
        assert(Math.hypot(x/length-v[i],y/length-v[i+1],z/length-v[i+2])<.004,name+' fixture normals')
    }
  }
- return templates.size?encode(doc,data,source):source
+ if(!templates.size)return source
+ const result=encode(doc,data,source)
+ return packed?packNormals(result):result
 }
 
 // Blender may share an index accessor between opposite sides. Rebuild

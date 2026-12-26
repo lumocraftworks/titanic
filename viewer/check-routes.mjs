@@ -20,6 +20,7 @@ import {routes324} from './routes324.js'
 import {routes357} from './routes357.js'
 import {routes353} from './routes353.js'
 import {routes346} from './routes346.js'
+import {routes401} from './routes401.js'
 import {routes326} from './routes326.js'
 import {routes316} from './routes316.js'
 import {routes299} from './routes299.js'
@@ -567,6 +568,7 @@ for(const path of routes316())roundTrip(path)
 for(const path of routes324(nav))roundTrip(path)
 for(const path of routes326(nav))roundTrip(path)
 for(const path of routes346(nav))roundTrip(path)
+for(const path of routes401(q))roundTrip(path)
 for(const path of routes353(nav))roundTrip(path)
 for(const path of routes357(nav))roundTrip(path)
 for(const path of routes320(nav))roundTrip(path)

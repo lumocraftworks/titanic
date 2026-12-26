@@ -25,6 +25,7 @@ async function scene(buf){
  return scene
 }
 for(const [name,rows] of Object.entries(records)){
+ if(!name.startsWith('room-'))continue // Required B Deck packs are checked by 399.
  const source=read(name+'.glb')
  const wire=packFixtures(source,rows)
  if(process.argv.includes('--published'))assert(wire.equals(readFileSync('dist/pages/explore/'+name+'.glb')),name)
@@ -48,7 +49,8 @@ for(const [name,rows] of Object.entries(records)){
      assert(!seen.has(key))
      seen.add(key)
      const copies=rows.filter(t=>t.variant===r.variant&&t.owner.endsWith('.chalk')).length
-     const basis=label==='Port barber shop'?'398':'67'
+     const basis=label==='Port barber shop'?'398':
+       ['C-123','C-125','C-127','Starboard steward'].includes(label)?'400':'67'
      register.push(['C','"'+label.replaceAll('"','""')+'"',x.toFixed(3),s.toFixed(3),
        r.variant,name,copies,copies>1?'shared':'unique','sprint'+basis+'.md','fitted'].join(','))
      if(style==='Bath'){

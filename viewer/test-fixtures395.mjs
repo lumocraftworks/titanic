@@ -4,7 +4,7 @@ import {build} from 'esbuild'
 import {chromium} from 'playwright'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const pack='room-bridge-2'
+const pack=process.argv.includes('--b-deck')?'bridge-deck-fit-b6':'room-bridge-2'
 const fixture=JSON.parse(readFileSync('dist/form/fixtures395.json'))[pack].find(f=>f.variant==='basin'&&f.owner.endsWith('.chalk'))
 const {outputFiles}=await build({bundle:true,write:false,stdin:{resolveDir:process.cwd(),contents:`
  import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'

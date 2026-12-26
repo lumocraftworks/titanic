@@ -173,8 +173,8 @@ C,"C-89",13.230,140.005,basin,room-after-8,14,shared,sprint67.md,fitted
 C,"Starboard WC 89",13.160,143.815,basin,room-after-8,14,shared,sprint67.md,fitted
 C,"C-142",-5.100,136.540,basin,room-after-8,14,shared,sprint67.md,fitted
 C,"C-144",-3.520,142.235,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-123",3.520,138.985,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-125",3.520,142.235,basin,room-after-8,14,shared,sprint67.md,fitted
+C,"C-123",3.520,139.475,basin,room-after-8,14,shared,sprint400.md,fitted
+C,"C-125",3.520,142.845,basin,room-after-8,14,shared,sprint400.md,fitted
 C,"Port bath 96",-12.695,145.035,tub-1550x730,room-after-9,6,shared,sprint67.md,fitted
 C,"C-98",-8.670,148.225,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"C-100",-8.670,151.455,basin,room-after-9,19,shared,sprint67.md,fitted
@@ -190,8 +190,8 @@ C,"Port bathroom",-5.415,152.270,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"Port sanitary lobby",-2.850,152.190,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"Port restaurant manager",-3.495,155.355,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"Port chief steward",-6.715,156.175,basin,room-after-9,19,shared,sprint67.md,fitted
-C,"C-127",3.520,145.485,basin,room-after-9,19,shared,sprint67.md,fitted
-C,"Starboard steward",3.495,148.790,basin,room-after-9,19,shared,sprint67.md,fitted
+C,"C-127",3.520,146.265,basin,room-after-9,19,shared,sprint400.md,fitted
+C,"Starboard steward",5.550,148.885,basin,room-after-9,19,shared,sprint400.md,fitted
 C,"Starboard bathroom",6.565,151.805,tub-1550x730,room-after-9,6,shared,sprint67.md,fitted
 C,"Starboard bathroom",5.415,149.610,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"Starboard sanitary lobby",0.330,152.190,basin,room-after-9,19,shared,sprint67.md,fitted

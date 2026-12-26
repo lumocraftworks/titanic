@@ -19,7 +19,7 @@ const files=[...assets.filter(name=>!decks[name]),...pieces]
 // triangle and decoded-size accounting independent of wire reuse.
 const fixtureRanges=staticSite?JSON.parse(read('dist/form/fixtures395.json')):{}
 for(const name of Object.keys(fixtureRanges)){
- if(!files.includes(name)||!name.startsWith('room-'))throw Error('Unexpected fixture pack '+name)
+ if(!files.includes(name)||!(name.startsWith('room-')||/^(bridge|amidships)-deck-fit-b\d+$/.test(name)||name==='after-deck-upper'))throw Error('Unexpected fixture pack '+name)
 }
 const measurements=new Map()
 const targetDir='dist/pages/explore/'

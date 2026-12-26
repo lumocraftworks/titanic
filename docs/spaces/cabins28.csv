@@ -120,11 +120,11 @@ C-119,C314,starboard,104.54,107.57,X652,,3,0,Basin(1) Bed(2) HingedUpper(1) Pres
 C-120,C271,port,92.21,95.76,X625 X627,,2,0,Basin(1) Bed(2) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
 C-121,C315,starboard,107.57,110.61,X653,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / starboard service row S396,three places marked / berth arrangement and fittings inferred
 C-122,C272,port,92.21,94.9,X599,,2,1,Basin(1) Bed(1) Press(1) Seat(1) Sofa(1),14b S111 / fittings S111,berth arrangement inferred
-C-123,C319,starboard,136.2,139.45,X657,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-123,C319,starboard,136.2,139.94,X657,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / starboard aft row S400,three places marked / berth arrangement and fittings inferred
 C-124,C274,port,94.9,97.36,X600,,1,1,Basin(1) Bed(1) Desk(1) Press(1) Seat(1),14b S111 / fittings S111,berth arrangement inferred
-C-125,C320,starboard,139.45,142.7,X658,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-125,C320,starboard,139.94,143.31,X658,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / starboard aft row S400,three places marked / berth arrangement and fittings inferred
 C-126,C276,port,98.36,101.47,X602,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / port pantry row S391,three places marked / berth arrangement and fittings inferred
-C-127,C321,starboard,142.7,145.95,X659,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b S28 / fittings S30,berth arrangement inferred
+C-127,C321,starboard,143.31,146.73,X659,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / starboard aft row S400,three places marked / berth arrangement and fittings inferred
 C-128,C277,port,101.47,104.61,X603,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / port pantry row S391,three places marked / berth arrangement and fittings inferred
 C-130,C278,port,104.61,107.77,X604,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / port pantry row S391,three places marked / berth arrangement and fittings inferred
 C-132,C279,port,107.77,110.84,X605,,3,0,Basin(1) Bed(2) HingedUpper(1) Press(1) Seat(1),14b / port pantry row S391,three places marked / berth arrangement and fittings inferred

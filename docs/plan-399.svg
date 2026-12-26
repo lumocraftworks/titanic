@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="592" viewBox="0 0 1080 592" role="img" aria-labelledby="title desc">
+<title id="title">B Deck baths and washstands around station 88.63</title>
+<desc id="desc">Two 2.81 by 3.295 metre bath spaces in the model. The port taps are forward, the starboard taps aft. Both rooms share one bathtub template in the download. A strip chart compares delivery sizes.</desc>
+<defs>
+<style>text{font:16px system-ui,sans-serif;fill:#203d47}.head{font-size:26px;font-weight:650}.sub{font-size:19px;font-weight:620}.small{font-size:14px}.accent{fill:#965025}</style>
+<g id="room">
+ <path d="M55 329.5H0V0H281V329.5H141" fill="#fffdf7" stroke="#31505b" stroke-width="6"/>
+ <rect x="39" y="18" width="74" height="56" rx="4" fill="#e4ca98" stroke="#6f5534"/>
+ <circle cx="76" cy="48.4" r="17.6" fill="#e4f2f3" stroke="#377482"/>
+ <g fill="#955924"><circle cx="64" cy="28.7" r="3"/><circle cx="88" cy="28.7" r="3"/></g>
+ <rect x="181" y="232" width="78" height="55" rx="6" fill="#e1e9ea" stroke="#6b848b"/>
+</g>
+<g id="bath">
+ <rect x="-37.5" y="-85" width="75" height="170" rx="30" fill="#d3edef" stroke="#315d69" stroke-width="1.5"/>
+ <rect x="-31" y="-78" width="62" height="156" rx="25" fill="#f8ffff" stroke="#6c9ba3"/>
+ <rect x="-21" y="-68" width="42" height="136" rx="19" fill="#e6f4f5" stroke="#abc5ca"/>
+ <circle cy="-62" r="3.6" fill="#7b9da2"/>
+ <g stroke="#965025" stroke-width="3" stroke-linecap="round"><path d="M-15-81.5h9m12 0h9"/></g>
+</g>
+</defs>
+<rect width="1080" height="592" fill="#faf8f1"/>
+<text class="head" x="40" y="46">B Deck · same bath, controls at opposite ends</text>
+<text x="40" y="79">Forward is up. The two room plans use the same scale. The space between them is omitted.</text>
+<text class="sub" x="40" y="126">Port · bath 64 / 66</text>
+<text class="sub" x="365" y="126">Starboard · bath 63 / 65</text>
+<use href="#room" transform="translate(40 150)"/>
+<use href="#room" transform="translate(646 150) scale(-1 1)"/>
+<use href="#bath" transform="translate(264 258)"/>
+<use href="#bath" transform="translate(422 258) rotate(180)"/>
+<g fill="none" stroke="#965025"><path d="M182 256h19l34-79h12M501 315h-30l-24 24h-9"/></g>
+<text class="accent" x="79" y="261">Forward taps</text>
+<text class="accent" x="508" y="320">Aft taps</text>
+<text x="244" y="414">WC</text><text x="391" y="414">WC</text>
+<text class="small" x="80" y="343">1,700 × 750 mm</text><text class="small" x="490" y="263">1,700 × 750 mm</text>
+<path d="M40 522h100M40 515v14m100-14v14" stroke="#203d47" stroke-width="2"/>
+<text x="154" y="528">1 m</text><text x="240" y="528">Bounds and fittings from the model</text>
+<path d="M685 110V555" stroke="#b0bfbd"/>
+<text class="sub" x="715" y="136">B Deck delivery</text>
+<text x="715" y="174">18 files · Brotli, quality 7</text>
+<text x="715" y="220">Separate copies · 4.39 MB</text>
+<rect x="715" y="230" width="311" height="22" rx="3" fill="#a7bbb9"/>
+<text x="715" y="289">Shared shapes · 3.79 MB</text>
+<rect x="715" y="299" width="268.5" height="22" rx="3" fill="#28787a"/>
+<text class="sub" x="715" y="363">Where the saving comes from</text>
+<text x="715" y="401">107 bowls with taps and plugs</text>
+<text x="715" y="429">20 tubs in four sizes</text>
+<text x="715" y="457">74 static batches after loading</text>
+<text class="small" x="715" y="509">Bytes are totals for the affected files.</text>
+<text class="small" x="715" y="531">A single visit can load fewer files.</text>
+<text class="small" x="40" y="566">Study 399 · Positions and tap directions are fitted estimates. The drawing omits door leaves and high fittings.</text>
+</svg>

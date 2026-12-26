@@ -22,7 +22,8 @@ Object.assign(views,{
  383:'start=BMID',384:'start=PEAK370S',385:'start=TUR',386:'start=B24',
  387:'start=B07',388:'start=B18',389:'start=PAIR374SA',390:'start=CSTARBOARDMAIDSANDVALETSSTATION',
  391:'start=CPORTPANTRYPASSAGE',392:'start=B20',393:'start=LANE393',394:'start=CSTARBOARDMAIDSANDVALETSSALOON',
- 395:'start=C20',396:'start=CSTARBOARDMARCONIANDPOSTALSTAFF',397:'start=E3',398:'start=CPORTBARBERSHOP'
+ 395:'start=C20',396:'start=CSTARBOARDMARCONIANDPOSTALSTAFF',397:'start=E3',398:'start=CPORTBARBERSHOP',
+ 399:'start=B20',400:'start=C125',401:'start=ECROSS',402:'start=CSTARBOARDMARCONIANDPOSTALSTAFF'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

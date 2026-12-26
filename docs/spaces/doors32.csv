@@ -370,14 +370,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 371,PressLeaf,Starboard maids and valets station wardrobe,3.339,117.059,-4.519,,,Complete,"Storage only, shelves behind paired panels"
 372,PressLeaf,Starboard maids and valets saloon wardrobe,3.339,117.661,-4.517,,,Complete,"Storage only, shelves behind paired panels"
 373,PressLeaf,Starboard maids and valets saloon wardrobe,3.339,118.049,-4.517,,,Complete,"Storage only, shelves behind paired panels"
-374,PressLeaf,C-123 wardrobe,4.911,138.911,-4.473,,,Complete,"Storage only, shelves behind paired panels"
-375,PressLeaf,C-123 wardrobe,5.299,138.911,-4.473,,,Complete,"Storage only, shelves behind paired panels"
-376,PressLeaf,C-125 wardrobe,4.911,142.161,-4.453,,,Complete,"Storage only, shelves behind paired panels"
-377,PressLeaf,C-125 wardrobe,5.299,142.161,-4.453,,,Complete,"Storage only, shelves behind paired panels"
-378,PressLeaf,C-127 wardrobe,4.911,145.411,-4.428,,,Complete,"Storage only, shelves behind paired panels"
-379,PressLeaf,C-127 wardrobe,5.299,145.411,-4.428,,,Complete,"Storage only, shelves behind paired panels"
-380,PressLeaf,Starboard steward wardrobe,3.719,146.251,-4.417,,,Complete,"Storage only, shelves behind paired panels"
-381,PressLeaf,Starboard steward wardrobe,3.719,146.639,-4.417,,,Complete,"Storage only, shelves behind paired panels"
+374,PressLeaf,C-123 wardrobe,4.911,139.401,-4.472,,,Complete,"Storage only, shelves behind paired panels"
+375,PressLeaf,C-123 wardrobe,5.299,139.401,-4.472,,,Complete,"Storage only, shelves behind paired panels"
+376,PressLeaf,C-125 wardrobe,5.299,140.479,-4.469,,,Complete,"Storage only, shelves behind paired panels"
+377,PressLeaf,C-125 wardrobe,4.911,140.479,-4.469,,,Complete,"Storage only, shelves behind paired panels"
+378,PressLeaf,C-127 wardrobe,4.911,146.191,-4.422,,,Complete,"Storage only, shelves behind paired panels"
+379,PressLeaf,C-127 wardrobe,5.299,146.191,-4.422,,,Complete,"Storage only, shelves behind paired panels"
+380,PressLeaf,Starboard steward wardrobe,5.024,147.269,-4.416,,,Complete,"Storage only, shelves behind paired panels"
+381,PressLeaf,Starboard steward wardrobe,4.636,147.269,-4.416,,,Complete,"Storage only, shelves behind paired panels"
 382,PressLeaf,Starboard linen locker wardrobe,2.641,154.369,-4.356,,,Complete,"Storage only, shelves behind paired panels"
 383,PressLeaf,Starboard linen locker wardrobe,2.641,153.981,-4.356,,,Complete,"Storage only, shelves behind paired panels"
 384,PressLeaf,Starboard assistant doctor wardrobe,3.719,153.981,-4.357,,,Complete,"Storage only, shelves behind paired panels"
@@ -702,10 +702,10 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 703,RoomLeaf,Starboard Marconi and postal staff,6.080,111.060,-4.699,X654,C023 C316,Complete,Clear centre line and fitted adjoining space
 704,RoomLeaf,Starboard maids and valets station,2.800,115.834,-4.683,X655,C038 C317,Complete,Clear centre line and fitted adjoining space
 705,RoomLeaf,Starboard maids and valets saloon,3.600,129.000,-4.654,X656,C044 C318,Complete,Clear centre line and fitted adjoining space
-706,RoomLeaf,C-123,7.030,136.820,-4.650,X657,C046 C319,Complete,Clear centre line and fitted adjoining space
-707,RoomLeaf,C-125,7.030,142.080,-4.626,X658,C046 C320,Complete,Clear centre line and fitted adjoining space
-708,RoomLeaf,C-127,7.030,143.320,-4.617,X659,C046 C321,Complete,Clear centre line and fitted adjoining space
-709,RoomLeaf,Starboard steward,7.030,148.580,-4.577,X660,C046 C322,Complete,Clear centre line and fitted adjoining space
+706,RoomLeaf,C-123,7.030,138.850,-4.645,X657,C046 C319,Complete,Clear centre line and fitted adjoining space
+707,RoomLeaf,C-125,7.030,140.950,-4.635,X658,C046 C320,Complete,Clear centre line and fitted adjoining space
+708,RoomLeaf,C-127,7.030,145.960,-4.597,X659,C046 C321,Complete,Clear centre line and fitted adjoining space
+709,RoomLeaf,Starboard steward,7.030,148.240,-4.579,X660,C046 C322,Complete,Clear centre line and fitted adjoining space
 710,RoomLeaf,Starboard bathroom,7.030,150.200,-4.564,X661,C046 C323,Complete,Clear centre line and fitted adjoining space
 711,RoomLeaf,Starboard assistant doctor,7.030,154.300,-4.533,X663,C046 C326,Complete,Clear centre line and fitted adjoining space
 712,RoomLeaf,Starboard doctor,7.030,157.230,-4.510,X664,C046 C327,Complete,Clear centre line and fitted adjoining space
@@ -1531,3 +1531,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1533,GlassPress392,B-21 wardrobe,8.417,32.743,-0.301,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
 1534,GlassPress392,B-27 wardrobe,8.417,34.877,-0.344,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
 1535,GlassPress392,B-33 wardrobe,8.417,40.833,-0.502,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1536,ThirdFront,Forward starboard passage,6.850,15.700,-8.756,X1744,E010 E016,Partial,"Forward cross passage in inquiry, position and swing fitted to comparative E plan"

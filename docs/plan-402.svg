@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 730" font-family="system-ui,sans-serif" fill="#193745">
+<title>Postal and wireless staff saloon, C Deck, looking down with bow right</title>
+<rect width="860" height="730" fill="#fbf6e9"/>
+<text x="44" y="50" font-size="26" font-weight="bold">C316  ·  Postal and wireless staff</text>
+<text x="44" y="80" font-size="17">C Deck    /    starboard    /    fitted model in metres</text>
+<g transform="translate(65 120)">
+<path d="M444 389V522H318V389" fill="#d5e7eb"/>
+<path d="M427 389H444V0H0V522H318V389H335" fill="none" stroke="#193745" stroke-width="6"/>
+<path d="M427 389v92M335 389a92 92 0 0 0 92 92" fill="none" stroke="#193745" stroke-dasharray="5 5" stroke-width="2"/>
+<g fill="#edd5b0" stroke="#85532d" stroke-width="2">
+<rect x="40" y="41" width="245" height="92" rx="6"/>
+<rect x="40" y="382" width="245" height="92" rx="6"/>
+<rect x="325" y="14" width="111" height="71"/>
+<rect x="13" y="227" width="61" height="61" rx="5"/>
+<rect x="80" y="200" width="218" height="115" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="18">
+<text x="162" y="93">Settee</text><text x="162" y="434">Settee</text>
+<text x="380" y="56">Press</text><text x="189" y="264">Dining table</text>
+</g>
+<path d="M381 551V167H53M381 349H53" stroke="#087874" fill="none" stroke-dasharray="8 5" stroke-width="4"/>
+</g>
+<g font-size="17">
+<text x="558" y="148">Forward →</text>
+<text x="558" y="284" fill="#087874">Two tested routes</text>
+<text x="558" y="310">0.48 m beside the table</text>
+<text x="558" y="487">X654  ·  0.66 m leaf</text>
+<text x="558" y="513">Door swings into recess</text>
+<path d="M560 623h140m-140 -6v12m140 -12v12" stroke="#193745" stroke-width="3"/>
+<text x="615" y="610">1 m</text>
+<text x="65" y="693">Court exhibit 14b   ·   fitted walls in blue   /   estimated furniture in ochre</text>
+</g></svg>

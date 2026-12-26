@@ -136,6 +136,13 @@ def finish(q,batches,deck):
         x=side*offset
         door(Parts(batches,'AfterAccess','stern',(x,s,deck(x,s,'V')),(-side,0)),gap-.06,2.04)
         leaves[-1].update(kind='public',label='After compartment',level='V',turn=-side)
+    # Hinge outboard so the open leaf clears the cross passage and both
+    # foot approaches. The inclined E landing follows the passage profile.
+    from passage import FORWARD_GATE,FORWARD_WIDTH,FORWARD_HEIGHT,height
+    x,s=q.passage['starboard'][0],FORWARD_GATE
+    z=deck(x,s,'E')+height(q,s)-q.levels['E']
+    door(Parts(batches,'ThirdFront',zone(s),(x,s,z),(-1,0)),FORWARD_WIDTH-.035,FORWARD_HEIGHT)
+    leaves[-1].update(kind='public',label='Forward starboard passage',level='E',turn=-1,study=401)
 
 def sidelights(batches,register,sheer):
     # Reuse each side's individual exterior light centres. The linings sit
@@ -226,6 +233,14 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
                 for y,t in [(L,x-q.passage['width']/2),(x+q.passage['width']/2,R)]:
                     panel((y+t)/2,s-.04,s+.04,t-y,z,h)
                 routes['areas'].append([l,hi-.31,hi+.1,x-1,x+1])
+            elif c>0 and u>0 and l=='E' and s==hi:
+                # The threshold lies just aft, in the inclined passage.
+                x,w,_=q.passage['starboard']
+                a,b=x-w/2,x+w/2
+                for y,t in [(L,a),(b,R)]:
+                    panel((y+t)/2,s-.04,s+.04,t-y,z,h)
+                    barrier(l,y,t,s-.04,s+.04)
+                routes['areas'].append([l,hi-.31,hi+.1,a,b])
             else:panel((L+R)/2,s-.04,s+.04,R-L,z,h)
 
 def second(q,routes,area,solid,box):

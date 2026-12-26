@@ -219,3 +219,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Mail clerks and wireless staff](sprint396.md) restores a recessed entrance and three cabin fronts. Keep the exact pantry divisions open for better drawings.
 * [Dining stairs](sprint397.md) retains X321 and X322 as rejected ladder leads. Test further proposed routes against physical openings before adding them to the network.
 * [Barber shop](sprint398.md) fits two chairs opposite a waiting bench. Seek a dated Titanic interior view or inventory to confirm the basin count, furniture and orientation.
+
+### Studies 399–402
+
+* [B Deck washstands and baths](sprint399.md) share matching components within each download. Measure savings before extending reuse to bedroom furniture.
+* [C-123 to C-127](sprint400.md) realigns the cabin and steward doors. Resolve the bath face discrepancy of 1.01 m and recheck C-87 and C-89.
+* [Forward starboard passage](sprint401.md) connects two D Deck descents with E Deck. Look for a detail drawing of the doorway at X1744 to settle its swing.
+* [Staff dining](sprint402.md) replaces desks and berth-shaped seats in two saloons and revises the barber bench. Seek inventories or photographs for the actual seating arrangement.

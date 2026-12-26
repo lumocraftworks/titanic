@@ -300,10 +300,10 @@ X608,Moving assembly,C,117.46,-2.8,Port pantry passage,C038 C282,model · 14b ·
 X609,Moving assembly,C,120.26,-7.03,C-138,C022 C283,model · 14b · inferred,648,RoomLeaf,,No reflected match
 X610,Moving assembly,C,122.06,-7.03,C-140,C022 C284,model · 14b · inferred,649,RoomLeaf,,No reflected match
 X611,Moving assembly,C,129,-4.26,Port barber shop,C044 C285,model · 14b · inferred,650,RoomLeaf,,No reflected match
-X612,Moving assembly,C,136.82,-7.03,C-142,C045 C286,model · 14b · inferred,651,RoomLeaf,X657,Matching families
-X613,Moving assembly,C,142.08,-7.03,C-144,C045 C287,model · 14b · inferred,652,RoomLeaf,X658,Matching families
-X614,Moving assembly,C,143.32,-7.03,C-146,C045 C288,model · 14b · inferred,653,RoomLeaf,X659,Matching families
-X615,Moving assembly,C,148.58,-7.03,C-148,C045 C289,model · 14b · inferred,654,RoomLeaf,X660,Matching families
+X612,Moving assembly,C,136.82,-7.03,C-142,C045 C286,model · 14b · inferred,651,RoomLeaf,,No reflected match
+X613,Moving assembly,C,142.08,-7.03,C-144,C045 C287,model · 14b · inferred,652,RoomLeaf,,No reflected match
+X614,Moving assembly,C,143.32,-7.03,C-146,C045 C288,model · 14b · inferred,653,RoomLeaf,,No reflected match
+X615,Moving assembly,C,148.58,-7.03,C-148,C045 C289,model · 14b · inferred,654,RoomLeaf,,No reflected match
 X616,Moving assembly,C,150.2,-7.03,Port bathroom,C045 C290,model · 14b · inferred,655,RoomLeaf,X661,Matching families
 X617,Open circulation in model,C,153.18,-7.03,Cross passage,C045 C050,model · 14b · inferred,,,X662,Check both openings
 X618,Moving assembly,C,154.3,-7.03,Port restaurant manager,C045 C293,model · 14b · inferred,656,RoomLeaf,X663,Matching families
@@ -345,10 +345,10 @@ X653,Moving assembly,C,108.54,7.03,C-121,C023 C315,model · 14b · inferred,702,
 X654,Moving assembly,C,111.06,6.08,Starboard Marconi and postal staff,C023 C316,model · 14b · inferred,703,RoomLeaf,,No reflected match
 X655,Moving assembly,C,115.8344,2.8,Starboard maids and valets station,C038 C317,model · 14b · inferred,704,RoomLeaf,,No reflected match
 X656,Moving assembly,C,129,3.6,Starboard maids and valets saloon,C044 C318,model · 14b · inferred,705,RoomLeaf,,No reflected match
-X657,Moving assembly,C,136.82,7.03,C-123,C046 C319,model · 14b · inferred,706,RoomLeaf,X612,Matching families
-X658,Moving assembly,C,142.08,7.03,C-125,C046 C320,model · 14b · inferred,707,RoomLeaf,X613,Matching families
-X659,Moving assembly,C,143.32,7.03,C-127,C046 C321,model · 14b · inferred,708,RoomLeaf,X614,Matching families
-X660,Moving assembly,C,148.58,7.03,Starboard steward,C046 C322,model · 14b · inferred,709,RoomLeaf,X615,Matching families
+X657,Moving assembly,C,138.85,7.03,C-123,C046 C319,model · 14b · inferred,706,RoomLeaf,,No reflected match
+X658,Moving assembly,C,140.95,7.03,C-125,C046 C320,model · 14b · inferred,707,RoomLeaf,,No reflected match
+X659,Moving assembly,C,145.96,7.03,C-127,C046 C321,model · 14b · inferred,708,RoomLeaf,,No reflected match
+X660,Moving assembly,C,148.24,7.03,Starboard steward,C046 C322,model · 14b · inferred,709,RoomLeaf,,No reflected match
 X661,Moving assembly,C,150.2,7.03,Starboard bathroom,C046 C323,model · 14b · inferred,710,RoomLeaf,X616,Matching families
 X662,Open circulation in model,C,153.18,7.03,Cross passage,C046 C050,model · 14b · inferred,,,X617,Check both openings
 X663,Moving assembly,C,154.3,7.03,Starboard assistant doctor,C046 C326,model · 14b · inferred,711,RoomLeaf,X618,Matching families
@@ -963,3 +963,4 @@ X1738,Moving assembly,D,212.1,2.48,Third-class inner pair · starboard forward,D
 X1739,Moving assembly,D,215.75,2.48,Third-class inner pair · starboard aft,D058 D210,D comparison · offset and hand fitted,1527,TandemLeaf331,X1737,Matching families
 X1740,Moving assembly,D,210.45,-2.3,Third-class aft bath · port,D058 D211,Access trial · lateral opening and hinge side inferred,1528,TandemLeaf331,X1741,Matching families
 X1741,Moving assembly,D,210.45,2.3,Third-class aft bath · starboard,D058 D212,Access trial · lateral opening and hinge side inferred,1529,TandemLeaf331,X1740,Matching families
+X1744,Moving assembly,E,15.7,6.85,Forward starboard passage,E010 E016,Inquiry · E plan doorway · centre and swing inferred,1536,ThirdFront,,No reflected match

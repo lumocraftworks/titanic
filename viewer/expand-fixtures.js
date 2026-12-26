@@ -1,6 +1,6 @@
 // Study 395. Restore one mesh per original owner before stream culling,
 // picking and mirror registration. Feedback face IDs are original offsets.
-import {Box3,BufferAttribute,BufferGeometry,Vector3} from 'three'
+import {InterleavedBuffer,InterleavedBufferAttribute,Box3,BufferAttribute,BufferGeometry,Vector3} from 'three'
 
 export function expandFixtures(scene){
  if(!scene.children.some(o=>o.userData.gate395||o.userData.owner395))return
@@ -18,12 +18,21 @@ export function expandFixtures(scene){
    const base=owners.get(name)
    if(!base)throw Error('Missing fixture owner '+name)
    const {gate395,size395:[vertices,length]}=base.userData
-   const attr=base.geometry.attributes,source=base.geometry.index.array
-   const positions=new Float32Array(vertices*3),normals=new Float32Array(vertices*3)
-   positions.set(attr.position.array)
-   normals.set(attr.normal.array)
+   const whole=base.userData.whole395
+   if(whole)parts.unshift(base)
+   const attr=base.geometry.attributes,source=whole?base.geometry.index.array.subarray(0,0):base.geometry.index.array
+   // Keep the original packed B or float C normal layout. The material
+   // merger must see the same attributes on every adjacent fitting.
+   const packed=attr.normal.isInterleavedBufferAttribute
+   const positions=new Float32Array(vertices*3)
+   const normals=packed?new Int16Array(vertices*4):new Float32Array(vertices*3)
+   if(!whole){
+     positions.set(attr.position.array)
+     normals.set(attr.normal.array)
+   }
+   const normalOut=packed?new InterleavedBufferAttribute(new InterleavedBuffer(normals,4),3,0,true):new BufferAttribute(normals,3)
    const indices=new source.constructor(length)
-   let write=0,read=0,offset=attr.position.count
+   let write=0,read=0,offset=whole?0:attr.position.count
    const pt=new Vector3()
    for(const obj of parts.sort((a,b)=>a.userData.first395-b.userData.first395)){
      const dest=obj.userData.first395*3,skip=dest-write
@@ -38,17 +47,22 @@ export function expandFixtures(scene){
      obj.updateMatrix()
      for(let i=0;i<position.count;i++){
        pt.fromBufferAttribute(position,i).applyMatrix4(obj.matrix).toArray(positions,(offset+i)*3)
-       pt.fromBufferAttribute(normal,i).transformDirection(obj.matrix).toArray(normals,(offset+i)*3)
+       pt.fromBufferAttribute(normal,i).transformDirection(obj.matrix)
+       normalOut.setXYZ(offset+i,pt.x,pt.y,pt.z)
      }
      offset+=position.count
-     scene.remove(obj)
+     if(obj!==base)scene.remove(obj)
    }
    if(write+source.length-read!==length||offset!==vertices)throw Error('Incomplete fixture geometry in '+name)
    indices.set(source.subarray(read),write)
    const geo=base.geometry=new BufferGeometry()
    geo.setIndex(new BufferAttribute(indices,1))
    geo.setAttribute('position',new BufferAttribute(positions,3))
-   geo.setAttribute('normal',new BufferAttribute(normals,3))
+   geo.setAttribute('normal',normalOut)
+   if(whole){
+     base.position.set(0,0,0);base.quaternion.identity();base.updateMatrix()
+     delete base.userData.first395;delete base.userData.whole395
+   }
    geo.boundingBox=new Box3(new Vector3().fromArray(gate395),new Vector3().fromArray(gate395,3))
    delete base.userData.gate395
    delete base.userData.size395

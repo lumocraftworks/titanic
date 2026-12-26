@@ -3,6 +3,12 @@ from math import ceil,cos,sin,pi
 from fittings import Parts
 from skin import zone
 
+# Study 401. Comparative E shows a door on the forward cross passage.
+# Hold the existing alley centre and hull-side partition. Fit and hand estimated.
+FORWARD_GATE = 15.70
+FORWARD_WIDTH = .90
+FORWARD_HEIGHT = 2.04
+
 def height(q,s):
     rows=q.passage['profile']
     for (a,h),(b,k) in zip(rows,rows[1:]):
@@ -147,7 +153,20 @@ def passage(q,routes,area,solid,box,face):
                 for j in [2,3]:
                     l,r=sorted([strips[i-1][j],strips[i][j]])
                     wall(a-.04,a+.04,l,r)
-            elif bank:wall(a-.04,a+.04,L,R)
+            elif bank:
+                # Continue the starboard alley to the forward stair landing.
+                # The D floor already supplies the full overhead in this bay.
+                fore=q.lower['afterPair'][2]
+                area('E',fore,a,L,R)
+                block('deck',L,R,fore,a,-.12,.12)
+                lining(L,fore,a)
+                lining(R,fore,a)
+                x=cfg['starboard'][0]
+                u,v=x-FORWARD_WIDTH/2,x+FORWARD_WIDTH/2
+                s=FORWARD_GATE
+                wall(s-.04,s+.04,L,u)
+                wall(s-.04,s+.04,v,R)
+                block('chalk',u,v,s-.04,s+.04,FORWARD_HEIGHT,2.624-FORWARD_HEIGHT)
             if i==len(strips)-1:wall(b-.04,b+.04,L,R)
     dining(q,routes,area,solid,box)
     # Only the wide cross passage retains fixed-open leaves. See public55.

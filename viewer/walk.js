@@ -319,7 +319,7 @@ export function serviceCode(name){
 }
 for(const [name,x,s,yaw] of nav.serviceStarts){
  // Look along the bed or towards the table group in the larger saloon.
- const angle=name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
+ const angle=name==='Starboard Marconi and postal staff'?[yaw,-.47]:name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
    name.endsWith('valets saloon')?[yaw,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
  views.push(['C Deck · '+name,x,-s,...angle,'C'])
  shortcuts.push(serviceCode(name))
@@ -1570,6 +1570,8 @@ export function guidance(pos){
  }
  if(pos.level==='z')return 'Port pair down aft · starboard pair down forward'
  if(pos.level==='m')return s<q.passage.dining[0]?'Starboard stairs up to E · sliding doors aft beside the stairs':'Port stairs up to E · sliding doors forward beside the stairs'
+ if(pos.level==='E'&&s>13.6&&s<15.19&&Math.abs(pos.x)<3.81)return 'Starboard · turn aft for the cabins and lifts · port for Scotland Road'
+ if(pos.level==='E'&&s>13.6&&s<21.52&&pos.x>5.9)return 'Aft through the starboard passage · forward for the stairs to D'
  if(pos.level==='E'&&s>=15.24){
    if(Math.abs(s-163.32)<1.37)return 'Cross passage · second class inboard · gangway closed outboard'
    if(pos.x>0)return 'Starboard alley · forward Grand and both second-class stairs'

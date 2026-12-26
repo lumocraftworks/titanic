@@ -33,7 +33,7 @@ def study(nav):
         X,S=x+.48*dx,s+.48*ds
         if name=='Starboard Marconi and postal staff':
             # The entrance steps in from the rectangular room envelope.
-            nav['serviceStarts'].append([name,5.60,S,-1.15])
+            nav['serviceStarts'].append([name,5.60,S,-2.72])
         elif name=='Starboard maids and valets station':
             nav['serviceStarts'].append([name,4.85,S,-1.57079632679])
         elif name=='Starboard maids and valets saloon':
@@ -80,10 +80,10 @@ def study(nav):
         if name=='Starboard Marconi and postal staff':
             # Shared dining, opposing settees and an end chair. The table
             # uses the same geometry as the adjoining staff saloon.
-            fixed('Desk',5.14,112.10,.78,1.28,-1,0)
+            fixed('Dining table',5.14,112.43,.82,1.56,-1,0)
             fixed('Press',3.655,111.11,.51,.79,1,0)
-            fixed('Sofa',3.73,112.62,.66,1.75,1,0)
-            fixed('Sofa',6.60,112.62,.66,1.75,-1,0)
+            fixed('Sofa',3.92,112.62,.66,1.75,1,0)
+            fixed('Sofa',6.36,112.62,.66,1.75,-1,0)
             fixed('Seat',5.14,113.47,.44,.44,1,1)
             return
         if name=='Port barber shop':
@@ -111,7 +111,15 @@ def study(nav):
         if name=='Starboard doctor bedroom':
             fixed('Bed',l+.49,(a+b)/2,.76,1.97,1,0)
             return
-        if name in ['Port restaurant manager','Port chief steward','Starboard assistant doctor','Starboard steward']:
+        if name=='Starboard steward':
+            # Study 400. Keep the seat and full-length bed in the shorter bay.
+            fixed('Bed',l+.49,(a+b)/2,.78,1.97,1,0)
+            fixed('Press',4.83,a+.355,.79,.51,-1,1)
+            fixed('Desk',5.85,a+.33,.88,.46,-1,1)
+            fixed('Seat',4.8,b-.33,.46,.46,1,1)
+            fixed('Basin',5.55,b-.315,.62,.43,1,1)
+            return
+        if name in ['Port restaurant manager','Port chief steward','Starboard assistant doctor']:
             assert place('Bed',1.97,.78),name
             place('Press',.79,.51,True)
             place('Basin',.62,.43)
@@ -363,6 +371,14 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            if n==125:
+                # Study 400. Keep the press away from the aft-hinged door.
+                fixed('Bed',l+.52,a+1.085,.84,1.97,1,0)
+                fixed('Bed',r-1.085,b-.52,1.97,.84,1,1)
+                fixed('Basin',l+.34,b-.465,.48,.73,1,0)
+                fixed('Press',(l+r)/2,a+.355,.79,.51,-1,1)
+                fixed('Seat',r-.345,(a+b)/2+.34,.49,.49,-1,0)
+                return
             # 396. C-117 and C-119 enter aft, C-121 forward. Offset the
             # chairs from the swing and leave the washstands accessible.
             if n in (117,119,121):
@@ -475,7 +491,7 @@ def study(nav):
                     fixed('Sofa',4.915-1.685*hand,123.18,.66,1.78,hand,0)
                 fixed('Sofa',5.115,128.57,1.78,.66,1,1)
                 for station in (120.28,125.55):
-                    fixed('Desk',4.85,station,.86,2.1,1,0)
+                    fixed('Dining table',4.85,station,.86,2.1,1,0)
                     for hand in (-1,1):
                         for delta in (-.65,0,.65):
                             fixed('Seat',4.85+hand*.87,station+delta,.45,.46,-hand,0)
@@ -538,7 +554,13 @@ def loose(nav,batches,deck,inventory,level):
                 if name in ('C-28','C-29','C-30','C-31','C-32','C-33','C-34','C-35','C-36','C-37','C-38','C-40'):
                     from cab252 import guard
                     guard(part,L,D)
-        if style in ('Barber counter','Barber chair'):
+        if style=='Dining table':
+            from dining402 import table
+            table(part,length,depth)
+        elif style=='Sofa' and name in ('Starboard Marconi and postal staff','Starboard maids and valets saloon','Port barber shop'):
+            from dining402 import settee
+            settee(part,length,depth)
+        elif style in ('Barber counter','Barber chair'):
             from barber398 import counter,chair
             (counter if style=='Barber counter' else chair)(part)
         elif style=='Shelf':

@@ -35,3 +35,4 @@ if(base){
 }
 // Check the exact delivered room packs before Pages uploads them.
 if(published)await import('./check-395.mjs')
+if(published)await import('./check-399.mjs')

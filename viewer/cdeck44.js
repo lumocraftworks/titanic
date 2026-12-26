@@ -13,7 +13,9 @@ export function cDeckPaths(nav,q){
   add([5.8,18.99],[11.015,18.99])
   // Include explicit turns at the aft doors so decimetre sampling
   // cannot skip their junction on the long after passage.
-  add([lane,135.41],[lane,148.58],[6.55,148.58])
+  const lastDoor=hand<0?'C-148':'Starboard steward'
+  const lastStation=nav.roomDoors.find(row=>row[4]===lastDoor)[1]
+  add([lane,135.41],[lane,lastStation],[6.55,lastStation])
   if(hand<0)for(const [,station] of nav.suiteDoors.slice(0,4))
    add([lane,station-1],[lane,station],[8.81,station])
   add([5.8,22.75],[1.4,22.75])

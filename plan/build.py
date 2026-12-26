@@ -1466,6 +1466,23 @@ links.append(dict(id='X%03d'%(len(links)+1),kind='open edge',
                   name='Port alley to pantry passage',spaces=['C022','C282'],
                   points=[['C',117.46,-7.03]],width=.96,
                   grade='14b · open mouth · fitted width'))
+# Study 401. Fit after the original adjacency pass to keep all earlier
+# link IDs. The racquets landing keeps its own wall and both flights.
+leaf401,=[d for d in nav['leaves'] if d.get('study')==401]
+s401,x401=round(leaf401['s'],4),round(leaf401['x'],4)
+assert s401==byid['E010']['box'][1] and leaf401['level']=='E'
+court401,alley401=byid['E088'],byid['E016']
+assert court401['box'][3]==alley401['box'][2] and court401['returnBox'][2:] == [6.18,6.4]
+courtGrade401=court401['grade']
+court401.pop('returnBox')
+fit282(88,court401['box'],deck='E')
+court401['grade']=courtGrade401
+fit282(16,(s401,*alley401['box'][1:]),deck='E')
+alley401['grade']='Inquiry · comparative E passage · offsets inferred'
+links.append(dict(id='X%03d'%(len(links)+1),kind='door',
+                  name=leaf401['label'],spaces=['E010','E016'],
+                  points=[['E',s401,x401,'E']],width=round(leaf401['w']+.035,4),
+                  grade='Inquiry · E plan doorway · centre and swing inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

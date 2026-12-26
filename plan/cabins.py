@@ -37,6 +37,9 @@ with (folder/'cabins28.csv').open('w',newline='') as f:
         if n in (117,119,121):
             evidence='14b / starboard service row S396'
             note='three places marked / berth arrangement and fittings inferred'
+        if n in (123,125,127):
+            evidence='14b / starboard aft row S400'
+            note='three places marked / berth arrangement and fittings inferred'
         if n in range(126,141,2):
             evidence='14b / port pantry row S391'
             note='three places marked / berth arrangement and fittings inferred'

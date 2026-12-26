@@ -23,7 +23,7 @@ sys.advance(1)
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
  if(d.study===349)return 349
- if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392].includes(d.study))return d.study
+ if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -74,6 +74,10 @@ for(const {d,level,closed,gate} of rows){
     clear(d.x+t*d.us,-d.s+t*d.ux,d.s===0&&t*d.ux<0?'W':'L'))
    status=pass?'Partial':'Incorrect'
    basis=pass?'Crew threshold clear, swing and fit inferred':'Check crew passage and well transition'
+ }else if(d.study===401){
+   const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x,-d.s+t,level))
+   status=pass?'Partial':'Incorrect'
+   basis='Forward cross passage in inquiry, position and swing fitted to comparative E plan'
  }else if(d.gate325){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
    status=pass?'Partial':'Incorrect'
