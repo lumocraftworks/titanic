@@ -8,7 +8,7 @@ Start in [C-125](https://rmstitanic.app/explore/?start=C125) and step into the s
 
 [The Cave List](https://www.encyclopedia-titanica.org/cave-list.html) assigns Margaret Graham and her governess Elizabeth Shutes to C-125 and her mother to C-91. The list was printed ahead of the voyage. [Graham’s biography](https://www.encyclopedia-titanica.org/titanic-survivor/margaret-edith-graham.html) also records these assignments. [Shutes’s account](https://www.encyclopedia-titanica.org/titanic-survivor/elizabeth-weed-shutes.html) describes a knock, a passing officer and a visit to another cabin. A friend reported seeing the iceberg pass a window. That account gives no reason to cut a window in C-125, which lies inboard across the passage from the outer cabins.
 
-The green line tests the connection between two documented assignments. The exact route anyone took that night remains unknown.
+[Steward Andrew Cunningham’s evidence](https://www.titanicinquiry.org/USInq2/AmInq09Cunningham01.php) in answer 12107 places Miss Graham with her mother in C-91 and Shutes in C-125. See [study 404](sprint404.md) for the conflicting assignments. The green line tests the connection between these two cabins. The exact route anyone took that night remains unknown.
 
 ## Reading the four door swings
 
@@ -23,7 +23,7 @@ On [exhibit 14b](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titan
 
 The model distributes 13 m from the stair hall to the existing baths over 490 pixels. Each pixel represents 26.53 mm locally. Several pixels of ink contribute to each estimate. The doors retain the 860 mm openings at x +7.03 m. The forward and aft ends of each doorway are better supported than the hinge details.
 
-A second fit from the hall at column 5046 to the after crossing at column 4352, station 153.18 m, gives 24.47 mm per pixel. It puts the forward face of the baths at 148.19 m, **1.01 m forward** of the current boundary. Keep that discrepancy open for the two baths, apparent access passage and linen space. Across the alley, the marks for C-87 and C-89 appear near their aft ends. Their current forward entrances still need review.
+A second fit from the hall at column 5046 to the after crossing at column 4352, station 153.18 m, gives 24.47 mm per pixel. It puts the forward face of the baths at 148.19 m, **1.01 m forward** of the current boundary. Keep that discrepancy open for the two baths, apparent access passage and linen space. Across the alley, the marks for C-87 and C-89 appear near their aft ends. [Study 404](sprint404.md) revisits both openings.
 
 ## Fittings and checks
 

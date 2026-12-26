@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 825" role="img" aria-labelledby="title desc">
+ <title id="title">C Deck · Cabins 87 and 89 beside the private baths</title>
+ <desc id="desc">Bow left. The two alley doors move aft within their own bays. Reserve the space for interconnecting doors and the approach to the outboard bath. The dashed partition in the shaded area shows the historical plan reading, pending a separate bath refit.</desc>
+ <style>
+ text{font:16px system-ui,sans-serif;fill:#17394c}.title{font-size:25px;font-weight:700}.bold{font-weight:650}.small{font-size:14px}.wall{stroke:#17394c;stroke-width:3;fill:none}.swing{stroke:#17394c;stroke-width:1.8;fill:none}.reserve{fill:#c8e9de}.ink{stroke:#895b25;stroke-width:2.5;fill:none;stroke-dasharray:7 5}.bed{fill:#ccdfea}.fit{fill:#f2d8ab}.glass{stroke:#358aaf;stroke-width:8}
+ </style>
+ <defs>
+  <g id="door"><path stroke="#faf9f3" stroke-width="7" d="M-38.7 0h77.4"/><path class="swing" d="M-37.26 0v74.52M37.26 0A74.52 74.52 0 0 1-37.26 74.52"/></g>
+  <g id="beds">
+   <rect class="bed" x="9" y="174" width="177.3" height="75.6" rx="5"/>
+   <rect class="bed" x="9" y="450.3" width="75.6" height="177.3" rx="5"/>
+   <rect class="fit" x="98.55" y="442.65" width="44.1" height="44.1" rx="7"/>
+  </g>
+  <g id="press"><rect class="fit" width="71.1" height="45.9"/><text x="35.55" y="28" text-anchor="middle">P</text></g>
+  <g id="basin"><rect class="fit" width="43.2" height="65.7"/><ellipse cx="21.6" cy="32.85" rx="13" ry="23" fill="#faf9f3"/></g>
+  <path id="previous" fill="#ac5437" d="M-7 -10L0 0 7 -10Z"/>
+ </defs>
+ <rect width="1040" height="825" fill="#faf9f3"/>
+ <text x="100" y="43" class="title">C Deck  /  The two outer entrances aft of the Grand</text>
+ <text class="bold" x="100" y="88">← Forward</text><text x="400" y="88">Starboard passage</text><text class="bold" text-anchor="end" x="937" y="88">Aft →</text>
+ <g class="small" text-anchor="middle">
+  <text x="343" y="142">138.90 m</text><text x="634.6" y="142">142.14 m</text>
+ </g>
+ <use href="#previous" x="161.2" y="159"/><use href="#previous" x="461.8" y="159"/>
+ <path class="reserve" d="M100 253.2h88.2V345H100ZM312.4 288.3h176.4v91.8H312.4ZM602.2 426.9h88.2v91.8h-88.2Z"/>
+ <use href="#beds" x="100"/><use href="#beds" x="400.6"/>
+ <use href="#basin" x="109" y="351.75"/><use href="#basin" x="409.6" y="381.45"/>
+ <use href="#press" x="199" y="581.7"/><use href="#press" x="526.6" y="581.7"/>
+ <rect class="fit" x="332.2" y="384.6" width="59.4" height="160.2" rx="6"/>
+ <rect class="fit" x="622" y="295.5" width="59.4" height="129.6" rx="6"/>
+ <rect class="fit" x="283.15" y="586.2" width="80.1" height="41.4"/>
+ <rect class="fit" x="640" y="530.85" width="41.4" height="80.1"/>
+ <rect fill="#f1e8d8" x="690.4" y="165" width="246.6" height="471.6"/>
+ <path class="ink" d="M769.6 165V335.1H690.4M769.6 335.1L864.1 481.8V636.6M864.1 481.8H937"/>
+ <path class="wall" d="M100 165H937V636.6H100ZM400.6 165V636.6M690.4 165V636.6"/>
+ <use href="#door" x="343" y="165"/><use href="#door" x="634.6" y="165"/>
+ <path class="glass" d="M134.57 636.6h38.86M301.07 636.6h38.86M467.57 636.6h38.86M629.57 636.6h38.86"/>
+ <g text-anchor="middle">
+  <text class="title" x="249" y="339">C-87</text><text class="title" x="547" y="339">C-89</text>
+  <text x="323" y="612">Desk</text><text transform="translate(666 571) rotate(-90)">Desk</text>
+  <text transform="translate(367 464) rotate(-90)">Settee</text><text transform="translate(657 360) rotate(-90)">Settee</text>
+  <text x="729" y="251">WC</text><text x="901" y="562">WC</text>
+  <text x="855" y="254">Bath</text><text x="855" y="279">to C-91 →</text>
+  <text x="773" y="518">Bath</text><text x="773" y="543">← to C-89</text>
+  <text x="814" y="141" class="bold">Plan only</text>
+ </g>
+ <path class="ink" d="M690.4 434.1v77.4M937 272.1v77.4"/>
+ <text x="100" y="669" class="small">Four retained sidelights</text>
+ <path class="wall" d="M757 661v10h180v-10M847 671v-10"/>
+ <g class="small"><text x="752" y="691">0</text><text x="841" y="691">1</text><text x="913" y="691">2 m</text></g>
+ <use href="#previous" x="109" y="725"/><text x="132" y="725">Former door centre</text>
+ <rect class="reserve" x="350" y="710" width="24" height="17"/><text x="386" y="725">Reserved interior approach</text>
+ <path class="ink" d="M671 719h35"/><text x="716" y="725">Bath plan under review</text>
+ <text x="100" y="771">Blue beds and ochre fittings are inferred. P marks the wardrobe between the lights.</text>
+ <text x="100" y="797">The cabin connections and the two private bath entrances remain closed in this study.</text>
+</svg>

@@ -262,9 +262,13 @@ def thresholds(q,batches,deck):
             d.rod('buff',(X,Y+.129*direction,.99),(X-side*.134,Y+.129*direction,.99),.017,True)
     # Match both shell entries in station and width. Keep the hull closed.
     s,w,h,limit=q.passage['gangway']
-    for side in [-1,1]:
-        x=side*(limit-.067)
-        d=Parts(batches,'GangwayInside','after',(x,s,deck(x,s,'k')),(0,-side))
+    # Study 405. The inquiry confirms side doors at the forward cross
+    # passage. Borrow the after fitting dimensions for the closed inside
+    # faces. Preserve the shell and do not add a route to open water.
+    for s,level,region,radius in [(s,'k','after',limit-.067),(14.32,'E','well',11.42)]:
+      for side in [-1,1]:
+        x=side*radius
+        d=Parts(batches,'GangwayInside',region,(x,s,deck(x,s,level)),(0,-side))
         d.box('port',0,.029,.12,w,.061,h,True)
         for j in [-1,1]:
             d.box('chalk',j*w/2,.06,.081,.098,.141,h+.136,True)

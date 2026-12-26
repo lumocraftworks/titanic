@@ -371,6 +371,21 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            # 404. Keep the approaches to the connecting and private
+            # bath doors clear. The two presses stay between the lights.
+            if n in (87,89):
+                fixed('Bed',12.485,a+.52,1.97,.84,-1,1)
+                fixed('Bed',8.85,a+1.085,.84,1.97,1,0)
+                fixed('Basin',10.77 if n==87 else 11.10,a+.34,.73,.48,-1,1)
+                fixed('Press',13.215,137.695 if n==87 else 141.335,.51,.79,-1,0)
+                if n==87:
+                    fixed('Desk',13.24,b-.86,.46,.89,-1,0)
+                    fixed('Sofa',11.66,b-.43,1.78,.66,1,1)
+                else:
+                    fixed('Desk',12.84,b-.33,.89,.46,1,1)
+                    fixed('Sofa',10.5,b-.43,1.44,.66,1,1)
+                fixed('Seat',11.66,a+1.34,.49,.49,-1,0)
+                return
             if n==125:
                 # Study 400. Keep the press away from the aft-hinged door.
                 fixed('Bed',l+.52,a+1.085,.84,1.97,1,0)
@@ -619,39 +634,44 @@ def loose(nav,batches,deck,inventory,level):
             else:
                 box('deck',0,.014-D,.42,length-.07,.084,.48)
                 for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
-            for j in [-1,1]:
-                H=.92 if j==1 and bed else .66
-                single=bed and level=="B" and name in SINGLES
-                openwork=single or (bed and name in FITTED265)
-                if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
-                for k in [-1,1]:
-                    u,v=j*(L-.04),k*(D-.04)
-                    foot=0
-                    if openwork or name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-111','C-118','C-113','C-120'):
-                        assert bed
-                        dx,ds=(u,-v) if axis else (v,u)
-                        foot=deck(x+sign*dx,s+sign*ds,level)-deck(x,s,level)-.002
-                    rod('deck',u,v,foot,H-foot,.032)
-                    rod('buff',u,v,H,.041,.037)
-                if bed:
-                    if single:bed_end(part,name,inventory,L,D,H,j)
-                    elif openwork and D<.42:
-                        # Scale end joinery to the two existing post centres.
-                        expected=.35 if name in ('C-16','C-17') else .32 if name=='C-38' else .3665 if name in ('C-40','C-42') else .375
-                        assert abs(D-expected)<.001
-                        end=Parts(batches,group,section,part.origin,part.axis[:2])
-                        end.left*=(D-.04)/.38
-                        bed_trim(end,L,.42,H,j,True)
-                    else:bed_trim(part,L,D,H,j,openwork)
-                    if not openwork:
-                        box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
-                        box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
+            single=bed and level=='B' and name in SINGLES
+            openwork=single or (bed and name in FITTED265)
+            scribed=openwork or name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-111','C-118','C-113','C-120')
+            # Study 403. The standard ends are rigid. Retain the individual
+            # deck contact and end fittings on openwork and scribed beds.
+            frame=f'frame-{round(length*1000)}x{round(depth*1000)}' if bed and not scribed and level in ('B','C') else None
+            with capture(part,name,frame):
+                for j in [-1,1]:
+                    H=.92 if j==1 and bed else .66
+                    if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                     for k in [-1,1]:
-                        rod('deck',u,k*(D-.04),H-.12,.04,.039)
-                    if name.startswith('C-') and 55<=int(name[2:])<=94:
-                        box('chalk',0,j*(D-.04),.052,length-.17,.024,.196)
-                        for i in range(-10,11):
-                            box('chalk',i*.083,j*(D-.025),.052,.038,.017,.193)
+                        u,v=j*(L-.04),k*(D-.04)
+                        foot=0
+                        if scribed:
+                            assert bed
+                            dx,ds=(u,-v) if axis else (v,u)
+                            foot=deck(x+sign*dx,s+sign*ds,level)-deck(x,s,level)-.002
+                        rod('deck',u,v,foot,H-foot,.032)
+                        rod('buff',u,v,H,.041,.037)
+                    if bed:
+                        if single:bed_end(part,name,inventory,L,D,H,j)
+                        elif openwork and D<.42:
+                            # Scale end joinery to the two existing post centres.
+                            expected=.35 if name in ('C-16','C-17') else .32 if name=='C-38' else .3665 if name in ('C-40','C-42') else .375
+                            assert abs(D-expected)<.001
+                            end=Parts(batches,group,section,part.origin,part.axis[:2])
+                            end.left*=(D-.04)/.38
+                            bed_trim(end,L,.42,H,j,True)
+                        else:bed_trim(part,L,D,H,j,openwork)
+                        if not openwork:
+                            box('deck',j*(L-.068),0,.407,.021,depth-.21,H-.485)
+                            box('deck',j*(L-.04),0,H-.064,.074,depth-.08,.057)
+                        for k in [-1,1]:
+                            rod('deck',u,k*(D-.04),H-.12,.04,.039)
+                        if name.startswith('C-') and 55<=int(name[2:])<=94:
+                            box('chalk',0,j*(D-.04),.052,length-.17,.024,.196)
+                            for i in range(-10,11):
+                                box('chalk',i*.083,j*(D-.025),.052,.038,.017,.193)
         elif style=='Press':
             from doors29 import record
             box('deck',0,-D+.026,0,length-.058,.038,1.95)

@@ -59,10 +59,13 @@ export function packFixtures(source,ranges){
  }
  const key=r=>r.variant??'basin'
  const groups=Object.groupBy(ranges,key)
- // Each recorded fitting consists of one chalk surface and one buff set.
+ // A bed frame has one fixed joinery span. Sanitary fittings have
+ // separate porcelain and metal spans from the same placement.
  const pairs=Object.groupBy(ranges,r=>[r.owner.slice(0,r.owner.lastIndexOf('.')),key(r),...r.origin,...r.axis].join('|'))
- for(const pair of Object.values(pairs))
-   assert.deepEqual(pair.map(r=>r.owner.split('.').at(-1)).sort(),['buff','chalk'],'incomplete fixture pair')
+ for(const pair of Object.values(pairs)){
+   const materials=key(pair[0]).startsWith('frame-')?['deck']:['buff','chalk']
+   assert.deepEqual(pair.map(r=>r.owner.split('.').at(-1)).sort(),materials,'incomplete fixture')
+ }
  const templates=new Map()
  for(const [name,rows] of Object.entries(Object.groupBy(ranges,r=>r.owner))){
    const node=doc.nodes.find(o=>o.name===name)
@@ -85,12 +88,13 @@ export function packFixtures(source,ranges){
    for(const r of rows.toSorted((a,b)=>a.first-b.first)){
      const {first,count,axis:[u,v],origin:[x,y,z]}=r
      const variant=key(r)
-     assert(variant==='basin'||/^tub-\d+x\d+$/.test(variant))
-     const expected=variant==='basin'?{chalk:276,buff:460}:{chalk:620,buff:468}
+     const frame=/^frame-\d+x\d+$/.test(variant)
+     assert(frame||variant==='basin'||/^tub-\d+x\d+$/.test(variant))
+     const expected=frame?{deck:726}:variant==='basin'?{chalk:276,buff:460}:{chalk:620,buff:468}
      assert.equal(count,expected[mat],name)
      assert(Number.isInteger(first)&&first>=0&&first+count<=cut.length,name)
      assert([x,y,z].every(Number.isFinite)&&Number.isInteger(u)&&Number.isInteger(v)&&u*u+v*v===1)
-     if(groups[variant].length===2)continue // Single tub in this pack.
+     if(groups[variant].length===(frame?1:2))continue // Unique size in this pack.
      for(let i=first;i<first+count;i++){
        assert(!cut[i],'overlapping fixture ranges in '+name)
        cut[i]=1

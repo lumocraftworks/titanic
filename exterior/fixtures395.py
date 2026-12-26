@@ -7,9 +7,12 @@ _ranges={}
 
 @contextmanager
 def capture(p,room,variant='basin'):
+    if variant is None:
+        yield
+        return
     pack=p.section
     spatial=None
-    if p.name in ('Accommodation.Basin.B','Accommodation.Bath.B'):
+    if p.name in ('Accommodation.Basin.B','Accommodation.Bath.B','Accommodation.Bed.B'):
         if p.section=='after':
             pack='after-deck-upper'
         else:
@@ -31,7 +34,8 @@ def capture(p,room,variant='basin'):
         else:
             faces=p.batches.get((p.section,material,p.name),([],[]))[1]
         return sum(len(f)-2 for f in faces)
-    offsets={m:size(m) for m in ('chalk','buff')}
+    materials=('deck',) if variant.startswith('frame-') else ('chalk','buff')
+    offsets={m:size(m) for m in materials}
     yield
     x,s,h=p.origin
     for material,first in offsets.items():

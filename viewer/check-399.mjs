@@ -27,7 +27,13 @@ const fits=[...nav.forwardFit,...nav.midFit].filter(([,t])=>t==='Bath'||t==='Bas
 })
 const records=JSON.parse(readFileSync(root+'fixtures395.json'))
 const grouped=Object.groupBy(fits,f=>f.file)
-assert.deepEqual(Object.keys(records).filter(k=>!k.startsWith('room-')).sort(),Object.keys(grouped).sort())
+// A five-metre bay may carry only lower bed joinery. Include its
+// actual delivery in the merged face checks and keep the bath audit intact.
+for(const [file,rows] of Object.entries(records)){
+ if(file.startsWith('room-')||grouped[file])continue
+ assert(rows.every(r=>r.variant.startsWith('frame-')))
+ grouped[file]=[]
+}
 const parse=async b=>(await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')).scene
 const results=[]
 const register=['deck,room,starboard_m,station_m,variant,pack,copies_in_pack,delivery,comparison,placement']
@@ -40,7 +46,7 @@ for(const [file,items] of Object.entries(grouped)){
  const before=await parse(data)
  before.updateMatrixWorld(true)
  const rows=records[file]
- assert.equal(rows.length,items.length*2)
+ assert.equal(rows.filter(r=>!r.variant.startsWith('frame-')).length,items.length*2)
  for(const f of items)for(const material of ['chalk','buff']){
    const found=rows.filter(r=>r.owner===f.stem+'.'+material&&r.room===f.room&&r.variant===f.variant&&
      r.origin.every((v,i)=>Math.abs(v-f.origin[i])<.00002))

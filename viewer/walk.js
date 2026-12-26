@@ -234,6 +234,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['TRIMMERS','E Deck · Trimmers’ inspection',0,-11.29,-.91,-.1,'E'],
  ['FIREMEN','F Deck · Firemen’s inspection',0,-11.29,-.91,-.1,'f'],
  ['GREASERS','G Deck · Greasers’ inspection',0,-11.29,.91,-.1,'g'],
+ ['EGATE405','E Deck · Forward starboard gangway',8.18,14.32,Math.PI/2,-.14,'E'],
  ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
  ['STORES','E Deck · Stores stair',-10.28,158.64,Math.PI,-.59,'E'],
  ['GSTORES','G Deck · Cold stores',-3.95,159.1,Math.PI,-.1,'i'],
@@ -785,6 +786,7 @@ export function zone(x,y,level='W'){
    if(ax>5.94)return 'D Deck · '+side+' crew washroom'
  }
  if(['U','E','f','g'].includes(level)&&s< -9)return ({U:'D',E:'E',f:'F',g:'G'})[level]+' Deck · Crew quarters'
+ if(level==='E'&&Math.abs(s-14.32)<1.3716&&ax>7.83&&ax<11.42)return 'E Deck · Forward '+(x>0?'starboard':'port')+' gangway'
  if(level==='E'&&s>13.6&&s<15.19&&ax<3.81)return 'E Deck · Forward cross passage'
  if(level==='E'&&x< -9.8354&&s>=139&&s<140)return 'E Deck · Port engineers’ stair'
  if(level==='E'&&x>8.98&&Math.abs(s-140.08)<.61)return 'E Deck · Starboard engineers’ stair'
@@ -1570,6 +1572,7 @@ export function guidance(pos){
  }
  if(pos.level==='z')return 'Port pair down aft · starboard pair down forward'
  if(pos.level==='m')return s<q.passage.dining[0]?'Starboard stairs up to E · sliding doors aft beside the stairs':'Port stairs up to E · sliding doors forward beside the stairs'
+ if(pos.level==='E'&&Math.abs(s-14.32)<1.3716&&Math.abs(pos.x)>7.83)return 'Gangway closed · return inboard to the stairs and cross passage'
  if(pos.level==='E'&&s>13.6&&s<15.19&&Math.abs(pos.x)<3.81)return 'Starboard · turn aft for the cabins and lifts · port for Scotland Road'
  if(pos.level==='E'&&s>13.6&&s<21.52&&pos.x>5.9)return 'Aft through the starboard passage · forward for the stairs to D'
  if(pos.level==='E'&&s>=15.24){

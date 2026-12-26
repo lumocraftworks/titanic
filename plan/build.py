@@ -1483,6 +1483,22 @@ links.append(dict(id='X%03d'%(len(links)+1),kind='door',
                   name=leaf401['label'],spaces=['E010','E016'],
                   points=[['E',s401,x401,'E']],width=round(leaf401['w']+.035,4),
                   grade='Inquiry · E plan doorway · centre and swing inferred'))
+# Study 405. The centre reaches No. 3 hatch before the stairs.
+# Keep the two earlier gangway shell points separate from the lining.
+fore405=round(q['hatchStations'][2]+6*.3048,4)
+for i405 in (8,9):
+    room405=byid[f'E{i405:03}']
+    _,_,l405,r405=room405['box']
+    fit282(i405,(5,fore405,l405,r405),
+           (fore405,12.96,l405,-3.81) if i405==8 else (fore405,12.96,3.81,r405),deck='E')
+    room405['grade']='Inquiry · lavatory limits around bunker hatch inferred'
+fit282(10,(12.96,15.70,-14,14),(fore405,12.96,-3.81,3.81),deck='E')
+byid['E010']['grade']='Inquiry · central and side widths · stair returns inferred'
+for i405 in (981,1015):
+    port405=links[i405-1]
+    assert port405['id']==f'X{i405}' and port405['spaces']==['E010'] and port405['kind']=='shell'
+    port405.update(width=q['passage']['gangway'][1],
+                   grade='Inquiry · closed gangway · centre and fittings inferred')
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

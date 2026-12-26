@@ -8,7 +8,7 @@ import {doorSystem} from './doors.js'
 const rows=readFileSync('docs/spaces/cabins28.csv','utf8').trim().split('\n').slice(72,94)
 assert.deepEqual(rows.map(t=>t.split(',')[0]),Array.from({length:22},(_,i)=>'C-'+(73+i)))
 const regular=rows.filter(t=>!/^C-(74|76|78|80),/.test(t))
-assert.deepEqual(inspect(regular),{lights:34,fixtures:122,count:22968})
+assert.deepEqual(inspect(regular),{lights:34,fixtures:122,count:22963})
 
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 function target(d,x,s){

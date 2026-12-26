@@ -211,6 +211,13 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
                 panel(x,lo,13.80,.08,z,h)
                 panel(x,14.99,hi,.08,z,h)
                 panel(x,13.8,14.99,.08,z+2.09,h-2.09)
+            elif l=='E' and u>0:
+                # Study 405. Leave both gangway approaches clear of the
+                # stair foot. The side passage carries its own soffit.
+                for a,b in [(lo,13.50),(15.00,hi)]:
+                    panel(x,a,b,.08,z,h)
+                    barrier(l,x-.04,x+.04,a,b)
+                panel(x,13.50,15.00,.08,z+2.38,h-2.38)
             elif l=='N':
                 from passage import openings
                 for start,end in openings(q,l,x,lo,204.56):panel(x,start,end,.08,z,h)

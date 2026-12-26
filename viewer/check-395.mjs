@@ -38,6 +38,7 @@ for(const [name,rows] of Object.entries(records)){
  expandFixtures(decoded)
  for(const [i,o] of decoded.children.entries())assert.equal(o.geometry,before[i])
  for(const r of rows){
+   if(r.variant.startsWith('frame-'))continue // Registered separately in 403.
    const [x,,s]=r.origin
    const [label,style,,,w,h,d,axis]=fit28.find(([id,kind,a,b])=>id===r.room&&
      kind===(r.variant==='basin'?'Basin':'Bath')&&Math.abs(a-x)<.00002&&Math.abs(b-s)<.00002)
@@ -49,7 +50,7 @@ for(const [name,rows] of Object.entries(records)){
      assert(!seen.has(key))
      seen.add(key)
      const copies=rows.filter(t=>t.variant===r.variant&&t.owner.endsWith('.chalk')).length
-     const basis=label==='Port barber shop'?'398':
+     const basis=label==='Port barber shop'?'398':['C-87','C-89'].includes(label)?'404':
        ['C-123','C-125','C-127','Starboard steward'].includes(label)?'400':'67'
      register.push(['C','"'+label.replaceAll('"','""')+'"',x.toFixed(3),s.toFixed(3),
        r.variant,name,copies,copies>1?'shared':'unique','sprint'+basis+'.md','fitted'].join(','))

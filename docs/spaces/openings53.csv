@@ -198,8 +198,8 @@ X506,Moving assembly,C,121.4825,-8.33,Port WC 86,C022 C199,model · 14b · infer
 X507,Moving assembly,C,122.8675,-8.33,Port bath 86,C022 C200,model · 14b · inferred,549,RoomLeaf,X564,Matching families
 X508,Moving assembly,C,124.24,-8.33,C-88,C022 C201,model · 14b · inferred,550,RoomLeaf,X565,Matching families
 X509,Moving assembly,C,127.46,-8.33,C-90,C022 C202,model · 14b · inferred,551,RoomLeaf,X566,Matching families
-X510,Moving assembly,C,136.88,-8.33,C-94,C045 C206,model · 14b · inferred,552,RoomLeaf,X567,Matching families
-X511,Moving assembly,C,140.22,-8.33,C-96,C045 C207,model · 14b · inferred,553,RoomLeaf,X568,Matching families
+X510,Moving assembly,C,136.88,-8.33,C-94,C045 C206,model · 14b · inferred,552,RoomLeaf,,No reflected match
+X511,Moving assembly,C,140.22,-8.33,C-96,C045 C207,model · 14b · inferred,553,RoomLeaf,,No reflected match
 X512,Moving assembly,C,143.445,-8.33,Port WC 96,C045 C208,model · 14b · inferred,554,RoomLeaf,X569,Matching families
 X513,Moving assembly,C,144.815,-8.33,Port bath 96,C045 C209,model · 14b · inferred,555,RoomLeaf,X570,Matching families
 X514,Moving assembly,C,146.18,-8.33,C-98,C045 C210,model · 14b · inferred,556,RoomLeaf,X571,Matching families
@@ -255,8 +255,8 @@ X563,Moving assembly,C,121.4825,8.33,Starboard WC 79,C023 C246,model · 14b · i
 X564,Moving assembly,C,122.8675,8.33,Starboard bath 79,C023 C247,model · 14b · inferred,606,RoomLeaf,X507,Matching families
 X565,Moving assembly,C,124.24,8.33,C-81,C023 C248,model · 14b · inferred,607,RoomLeaf,X508,Matching families
 X566,Moving assembly,C,127.46,8.33,C-83,C023 C249,model · 14b · inferred,608,RoomLeaf,X509,Matching families
-X567,Moving assembly,C,136.88,8.33,C-87,C046 C253,model · 14b · inferred,609,RoomLeaf,X510,Matching families
-X568,Moving assembly,C,140.22,8.33,C-89,C046 C254,model · 14b · inferred,610,RoomLeaf,X511,Matching families
+X567,Moving assembly,C,138.9,8.33,C-87,C046 C253,model · 14b · inferred,609,RoomLeaf,,No reflected match
+X568,Moving assembly,C,142.14,8.33,C-89,C046 C254,model · 14b · inferred,610,RoomLeaf,,No reflected match
 X569,Moving assembly,C,143.445,8.33,Starboard WC 89,C046 C255,model · 14b · inferred,611,RoomLeaf,X512,Matching families
 X570,Moving assembly,C,144.815,8.33,Starboard bath 89,C046 C256,model · 14b · inferred,612,RoomLeaf,X513,Matching families
 X571,Moving assembly,C,146.18,8.33,C-91,C046 C257,model · 14b · inferred,613,RoomLeaf,X514,Matching families

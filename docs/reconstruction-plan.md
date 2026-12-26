@@ -226,3 +226,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [C-123 to C-127](sprint400.md) realigns the cabin and steward doors. Resolve the bath face discrepancy of 1.01 m and recheck C-87 and C-89.
 * [Forward starboard passage](sprint401.md) connects two D Deck descents with E Deck. Look for a detail drawing of the doorway at X1744 to settle its swing.
 * [Staff dining](sprint402.md) replaces desks and berth-shaped seats in two saloons and revises the barber bench. Seek inventories or photographs for the actual seating arrangement.
+
+### Studies 403–406
+
+* [Shared bed ends](sprint403.md) preserve room positions and surface references. Test the cost of restoring other components in the browser before expanding the set.
+* [C-87 and C-89](sprint404.md) move two entrances aft. Fit the paired baths and WC corners between C-89 and C-91, then revisit the interconnecting doors.
+* [Forward E Deck gangways](sprint405.md) restore both approaches. The shell doors stay closed pending evidence for their construction and operating arrangements.
+* [Narrow single rooms](sprint406.md) gain eight dressing tables. Test the longer B-36 and B-37 side walls for wardrobes before trying shorter rooms.

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="594" viewBox="0 0 1080 594" role="img" aria-labelledby="title desc">
+<title id="title">C-69 bed ends and the effect of sharing geometry</title>
+<desc id="desc">A head and a foot elevation of the 1970 by 840 millimetre lower bed. Only the matching fixed frame pieces share geometry. Marked points show the test heights for selecting the panels.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#203d47}.head{font-size:26px;font-weight:650}.sub{font-size:19px;font-weight:620}.small{font-size:14px}.note{fill:#995234}</style>
+<defs>
+ <g id="footpost" stroke="#294c54" fill="#97bfb8">
+  <rect x="-9.6" y="-198" width="19.2" height="198" rx="2"/>
+  <rect x="-11.7" y="-174" width="23.4" height="12"/>
+  <path d="M-11-198v-12h3l-2-4 7-8h6l7 8-2 4h3v12Z" fill="#e4c797"/>
+ </g>
+ <g id="headpost" stroke="#294c54" fill="#97bfb8">
+  <rect x="-9.6" y="-276" width="19.2" height="276" rx="2"/>
+  <rect x="-11.7" y="-252" width="23.4" height="12"/>
+  <path d="M-11-276v-12h3l-2-4 7-8h6l7 8-2 4h3v12Z" fill="#e4c797"/>
+ </g>
+</defs>
+<rect width="1080" height="594" fill="#faf8f1"/>
+<text class="head" x="38" y="46">C-69 · which parts of the lower bed repeat?</text>
+<text x="38" y="78">Two fitted elevations of one model size · 1,970 × 840 mm</text>
+<text class="sub" x="136" y="127">Head</text>
+<text class="sub" x="452" y="127">Foot</text>
+<g transform="translate(166 468)" stroke="#294c54">
+ <rect x="-109.5" y="-264" width="219" height="156" fill="#97bfb8"/>
+ <rect x="-94.5" y="-252.6" width="189" height="130.5" fill="#d6e8e3"/>
+ <rect x="-114" y="-274" width="228" height="17" fill="#97bfb8"/>
+ <path d="M-108-261V-268Q0-307 108-268V-261Z" fill="#97bfb8"/>
+ <path d="M-108-268Q0-307 108-268" stroke-width="9" stroke="#477f79" fill="none"/>
+ <use href="#headpost" x="-114"/><use href="#headpost" x="114"/>
+ <circle cx="9.3" cy="-221.4" r="5" stroke="white" fill="#985030"/>
+</g>
+<g transform="translate(474 468)" stroke="#294c54">
+ <rect x="-109.5" y="-187.5" width="219" height="79.5" fill="#97bfb8"/>
+ <rect x="-94.5" y="-174.6" width="189" height="52.5" fill="#d6e8e3"/>
+ <rect x="-114" y="-196" width="228" height="17" fill="#97bfb8"/>
+ <use href="#footpost" x="-114"/><use href="#footpost" x="114"/>
+ <circle cx="9.3" cy="-160.5" r="5" stroke="white" fill="#985030"/>
+</g>
+<path d="M38 468H609M52 477V494M280 477V494M52 485H280" stroke="#294c54" fill="none"/>
+<text class="small" x="77" y="516">760 mm between posts</text>
+<text class="note" x="194" y="251">738 mm</text>
+<text class="note" x="501" y="313">535 mm</text>
+<circle cx="46" cy="553" r="5" fill="#985030"/>
+<text class="small" x="60" y="558">Pick test</text>
+<rect x="180" y="544" width="16" height="16" fill="#97bfb8"/>
+<text class="small" x="206" y="558">Shared joinery</text>
+<rect x="379" y="544" width="16" height="16" fill="#e4c797"/>
+<text class="small" x="405" y="558">Separate brass fittings</text>
+<path d="M635 108V558" stroke="#b6c1bc"/>
+<text class="sub" x="670" y="130">287 beds share their ends</text>
+<text x="670" y="163">133 on B Deck · 154 on C Deck</text>
+<text x="670" y="201">Each file keeps its own matching shapes.</text>
+<text x="670" y="226">Beds with individually fitted posts or</text>
+<text x="670" y="251">openwork ends keep their own geometry.</text>
+<text class="sub" x="670" y="310">All 26 affected files</text>
+<text x="670" y="352">Before · 74.64 MB</text>
+<rect x="670" y="364" width="350" height="20" fill="#b6c8c6"/>
+<text x="670" y="419">Shared ends · 66.71 MB</text>
+<rect x="670" y="431" width="313" height="20" fill="#397972"/>
+<text class="small" x="670" y="491">Raw file sizes before HTTP compression.</text>
+<text class="small" x="670" y="516">Dimensions are estimates in the model.</text>
+</svg>

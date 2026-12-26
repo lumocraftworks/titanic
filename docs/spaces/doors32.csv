@@ -605,8 +605,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 606,RoomLeaf,Starboard bath 79,8.330,122.868,-4.690,X564,C023 C247,Complete,Clear centre line and fitted adjoining space
 607,RoomLeaf,C-81,8.330,124.240,-4.687,X565,C023 C248,Complete,Clear centre line and fitted adjoining space
 608,RoomLeaf,C-83,8.330,127.460,-4.679,X566,C023 C249,Complete,Clear centre line and fitted adjoining space
-609,RoomLeaf,C-87,8.330,136.880,-4.657,X567,C046 C253,Complete,Clear centre line and fitted adjoining space
-610,RoomLeaf,C-89,8.330,140.220,-4.648,X568,C046 C254,Complete,Clear centre line and fitted adjoining space
+609,RoomLeaf,C-87,8.330,138.900,-4.653,X567,C046 C253,Complete,Clear centre line and fitted adjoining space
+610,RoomLeaf,C-89,8.330,142.140,-4.634,X568,C046 C254,Complete,Clear centre line and fitted adjoining space
 611,RoomLeaf,Starboard WC 89,8.330,143.445,-4.624,X569,C046 C255,Complete,Clear centre line and fitted adjoining space
 612,RoomLeaf,Starboard bath 89,8.330,144.815,-4.613,X570,C046 C256,Complete,Clear centre line and fitted adjoining space
 613,RoomLeaf,C-91,8.330,146.180,-4.603,X571,C046 C257,Complete,Clear centre line and fitted adjoining space

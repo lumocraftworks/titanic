@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 740" font-family="system-ui,sans-serif" font-size="18" fill="#173742">
+<title>B-18, port, with forward at the top</title>
+<rect width="850" height="740" fill="#faf7ed"/>
+<text font-size="27" font-weight="bold" x="55" y="53">B-18  ·  Dressing table beside the basin</text>
+<text x="55" y="86">Port outboard wall at left   /   forward ↑</text>
+<g transform="translate(55 118)">
+<path d="M198 528H0V0H373.5V528H329" fill="#fff" stroke="#304957" stroke-width="6"/>
+<g stroke="#956c42" fill="#eedac1" stroke-width="2">
+<rect x="39" y="19.5" width="295.5" height="120" rx="8"/>
+<rect x="17.25" y="195.75" width="88.5" height="292.5" rx="6"/>
+<rect x="280.5" y="159" width="78" height="99"/>
+<rect x="297.45" y="264" width="69" height="125.73" fill="#84c4b8"/>
+</g>
+<text x="163" y="88">Bed</text>
+<text transform="translate(67 372) rotate(-90)">Settee</text>
+<text x="295" y="215">Basin</text>
+<path d="M201 528A124 124 0 0 1 325 404" stroke="#87603e" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M325 528V404" stroke="#87603e" stroke-width="6"/>
+<path d="M264 570V327H210V208H255" fill="none" stroke="#11685c" stroke-width="4" stroke-dasharray="8 6"/>
+<g stroke="#304957" fill="none" stroke-width="2">
+<path d="M334 327H411M106 492V506M106 499H199V492M152 499V548H410"/>
+<path d="M428 63H578M428 56V70M578 56V70"/>
+</g>
+<text x="474" y="47">1 m</text>
+<text x="425" y="321" font-weight="bold">Dressing table</text>
+<text x="425" y="349">838 × 460 mm</text>
+<text x="425" y="379">40 mm to basin</text>
+<text x="425" y="430">100 mm minimum to door</text>
+<text x="425" y="458" fill="#11685c">Dashed green walk</text>
+<text x="425" y="544">625 mm beside the door</text>
+<text x="425" y="571">Wardrobe unresolved</text>
+</g></svg>

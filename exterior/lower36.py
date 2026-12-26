@@ -466,8 +466,27 @@ def fore_cross(ctx):
     for hand in (-1,1):
         w=Wing(ctx,'E',hand,2.38)
         w.area(13.92,14.83,3.17,4.21)
-        w.slab(13.62,15.19,0,3.81)
-        w.end(13.62,0,3.81);w.end(15.19,0,3.81)
+        # Study 405. The central 15 ft starts abaft the 12 ft bunker
+        # hatch. Step in at the aft corners to leave the court intact.
+        a=w.q.hatchStations[2]+6*.3048
+        b=a+15*.3048
+        w.slab(a,b,0,3.048)
+        w.slab(a,15.19,3.048,3.81)
+        w.end(a-.037,0,3.81)
+        w.end(b+.037,0,3.048)
+        w.end(15.227,3.048,3.81)
+        w.side(3.085,15.19,b+.074)
+        # The 9 ft side bays end against a closed lining inside the hull.
+        a,b=14.32-4.5*.3048,14.32+4.5*.3048
+        w.area(13.50,15.00,7.24,8.05)
+        w.slab(a,b,7.83,11.42)
+        w.end(a-.037,7.83,11.494)
+        w.end(b+.037,7.83,11.494)
+        w.side(11.457,a,b)
+        # Reserve the projecting bar and dogs as well as the lining.
+        span=w.q.passage['gangway'][1]/2+.05
+        w.nav['obstacles'].append(['E',14.32-span,14.32+span,*w.bounds(11.26,11.42)])
+        w.side(7.83,15.24,b+.074)
         w.slab(-.78,9.08,3.42,4.92)
         w.side(3.42,.115 if hand<0 else -.78,5.38);w.side(3.42,7.21,9.08)
         w.slab(5.38,7.21,0,3.42)

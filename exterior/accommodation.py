@@ -143,8 +143,9 @@ def layout(p,casing):
         # The after hall flanks have their own entries.
         services(129,132.72,90 if even else 83,False)
         outer(132.72,136.2,92 if even else 85)
-        outer(136.2,139.54,94 if even else 87)
-        outer(139.54,142.76,96 if even else 89)
+        # 404. Both starboard entries are aft in their own bays.
+        outer(136.2,139.54,94 if even else 87,None if even else 138.90)
+        outer(139.54,142.76,96 if even else 89,None if even else 142.14)
         services(142.76,145.5,96 if even else 89,False)
         outer(145.5,148.69,98 if even else 91)
         outer(148.69,151.92,100 if even else 93)
