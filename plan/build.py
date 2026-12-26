@@ -48,6 +48,10 @@ def add(d,a,b,l,r,k,n,*doors):
     spaces.append(dict(id=d+str(1+sum(o['deck']==d for o in spaces)).zfill(3),deck=d,name=n,
       kind=k,box=[a,b,l,r],strip=strip,doors=list(doors),access=[],grade='estimate' if k in 'CS' or d in ('Lower','Tunnel') else 'plan envelope'))
 catalog(add,q['passage'],q['passenger'],q['publicA'],q['court'],q['smokeBar'],q['secondClass'],q['galley'],q['stewards'][5]+q['serviceReturn'][1],nav['gym'],nav['quarters'],q['lamp'],q['basin'],q['racquets'],q['thirdPublic'],q['wellStairs']['aft']['stations'][2],q['lower']['aftRooms'])
+for o in spaces:
+    if o['id'] in ('G002','G003'):
+        side='port by opposition' if o['id']=='G002' else 'starboard stated'
+        o['grade']='Inquiry G · Q4928 · '+side+' · envelope estimated'
 add('F',38.6356,q['basin'][0],6.85,14,'R','Forward bath surround')
 add('F',51.71,56.0092,5.48,6.85,'S','Swimming bath showers')
 add('F',70.52,73.3828,11.16,14,'P','Steam room')
@@ -1714,6 +1718,8 @@ for i431,(k,s,x,w,label,axis) in enumerate(nav['links431']):
                       grade='14b · private interconnection · centre and width fitted'))
 import chart438
 chart438.register(nav,byid,links,spaces,add,fit282,floor)
+import chart448
+chart448.register(nav,byid,links,spaces,add,fit282)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

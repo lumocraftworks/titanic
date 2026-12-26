@@ -28,6 +28,10 @@ for group in groups:
     candidates = []
     for room in spaces:
         a, b, l, r = room['box']
+        # Study 449. The first three lights in each side watch are in
+        # its forward return alongside the narrow central passage.
+        if room['id'] in ('E003','E004') and s < a:
+            a, b, l, r = room['returnBox']
         if room['deck'] != row['band'] or not a <= s <= b:
             continue
         if 'strip' in room:

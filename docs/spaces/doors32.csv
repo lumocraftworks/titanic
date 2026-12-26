@@ -1053,9 +1053,9 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1055,LowerLeaf,E Deck · After third-class room,4.820,197.777,-9.706,,,Partial,"Walked in both directions, partition and fittings inferred"
 1056,LowerLeaf,E Deck · After third-class room,4.820,200.200,-9.671,,,Partial,"Walked in both directions, partition and fittings inferred"
 1057,LowerLeaf,E Deck · After third-class room,4.820,202.560,-9.631,,,Partial,"Walked in both directions, partition and fittings inferred"
-1058,LowerLeaf,E Deck · Trimmers’ watch,-3.690,-12.695,-7.715,,,Partial,"Walked in both directions, partition and fittings inferred"
-1059,LowerLeaf,E Deck · Trimmers’ watch,3.690,-12.695,-7.715,,,Partial,"Walked in both directions, partition and fittings inferred"
-1060,LowerLeaf,E Deck · Trimmers’ forward watch,-2.930,-16.270,-7.567,,,Partial,"Walked in both directions, partition and fittings inferred"
+1058,LowerLeaf,E Deck · Trimmers’ watch,-3.690,-12.695,-7.715,X1783,E003 E115,Partial,"Walked in both directions, partition and fittings inferred"
+1059,LowerLeaf,E Deck · Trimmers’ watch,3.690,-12.695,-7.715,X1784,E004 E116,Partial,"Walked in both directions, partition and fittings inferred"
+1060,LowerLeaf,E Deck · Trimmers’ forward watch,0.000,-21.650,-7.343,X1067,E002 E114,Partial,"Walked in both directions, partition and fittings inferred"
 1061,LowerLeaf,F Deck · Firemen’s third watch,-2.930,-16.270,-10.158,,,Partial,"Walked in both directions, partition and fittings inferred"
 1062,LowerLeaf,G Deck · Leading firemen,-2.850,-16.270,-12.596,,,Partial,"Walked in both directions, partition and fittings inferred"
 1063,LowerLeaf,G Deck · Greasers,2.850,-16.270,-12.596,,,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1576,3 +1576,5 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1578,LowerLeaf,E Deck · E-14,6.180,39.500,-9.700,X1780,E016 E110,Partial,White Star plan · entrance position and swing fitted
 1579,LowerLeaf,E Deck · E-15,6.180,42.600,-9.804,X1781,E016 E111,Partial,White Star plan · entrance position and swing fitted
 1580,LowerLeaf,E Deck · Stewardess,6.180,45.480,-9.897,X1782,E016 E112,Partial,White Star plan · entrance position and swing fitted
+1581,LowerLeaf,E Deck · Port crew wash place,-3.690,-11.140,-7.779,X1788,E117 E118,Partial,"Walked in both directions, partition and fittings inferred"
+1582,LowerLeaf,E Deck · Starboard crew wash place,3.690,-11.140,-7.779,X1789,E117 E119,Partial,"Walked in both directions, partition and fittings inferred"

@@ -281,3 +281,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Forepeak landing and collision bulkhead](sprint445.md) follow the forward step above the chain locker. Reconcile the watch rooms with the new boundary.
 * [First branch fittings](sprint446.md) add the E-1 dressing table and E-2 washstand. Seven other candidates still obstruct door swings.
 * [Machinery delivery](sprint447.md) saves 2,397,725 bytes across three independently loaded files. Compare the F Deck files next.
+* [Trimmers’ approaches](sprint448.md) turn to port beside No. 1 hatch. Locate the remaining 48 places without blocking the doors or filling the hatch.
+* [Twenty watch sidelights](sprint449.md) now give standing views. Reconcile the forward F Deck lining with the third watch next.
+* [Wash places](sprint450.md) retain the paired spiral landing. Confirm sanitary fixtures and doors against a crew arrangement drawing.
+* [G Deck assignments](sprint451.md) follow Hendrickson and the inquiry report. The two equal trial rooms still leave 33 places unresolved.

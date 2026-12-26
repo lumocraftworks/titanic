@@ -34,7 +34,8 @@ Object.assign(views,{
  433:'start=ELINING433',434:'start=BANGLE434',435:'start=BCASE432',
  436:'start=EBRANCH436',437:'start=EINNER437',438:'start=EBRANCH436B',439:'start=ELIGHT439',
  440:'start=EBED416D',441:'start=EBASIN441',442:'start=ECASE442',443:'start=EWINDOW443',
- 444:'start=EBASIN444',445:'start=FOREPEAKF',446:'start=EBASIN446',447:'start=TUR'
+ 444:'start=EBASIN444',445:'start=FOREPEAKF',446:'start=EBASIN446',447:'start=TUR',
+ 448:'start=EWATCH448',449:'start=EWATCH449',450:'start=EWASH450',451:'start=GREASE451'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

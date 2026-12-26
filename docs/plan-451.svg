@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 635" role="img" aria-labelledby="title desc">
+<title id="title">G Deck forward watch rooms</title>
+<desc id="desc">Bow up. Port leading firemen and starboard greasers. Each room shows three pairs of berths. Two paths run beside hatch one and end at the spirals.</desc>
+<rect width="900" height="635" fill="#f9f6ed"/>
+<g font-family="system-ui,sans-serif" fill="#193342">
+<text x="36" y="46" font-size="27" font-weight="bold">G Deck  /  Forward watch rooms</text>
+<text x="36" y="77" font-size="17">Study 451    ·    Model plan in metres    ·    Bow ↑</text>
+<g transform="translate(213 110) scale(34)" stroke="#193342" stroke-width=".055" fill="#dce9e8">
+<g id="half">
+<path d="M.04 5.67V0H3.39V5.67H3.28M2.42 5.67H.04" fill="none"/>
+<path d="M.155 .25h.7v1.94h-.7z M1.365 .25h.7v1.94h-.7z M2.575 .25h.7v1.94h-.7z"/>
+<circle cx="1.28" cy="11.92" r=".84"/>
+<path d="M1.28 11.92h.45a.45 .45 0 1 1-.45-.45" fill="none"/>
+<path d="M1.28 11.07V10.65H2.93V6.74H2.85V4.39H1.11V.56" stroke="#ad4a1e" stroke-width=".10" fill="none"/>
+</g>
+<use href="#half" transform="scale(-1 1)"/>
+<rect x="-2.1336" y="6.3612" width="4.2672" height="3.6576" fill="#ecdfc8"/>
+<path d="M-2.1336 6.36L2.1336 10.02M2.1336 6.36L-2.1336 10.02" opacity=".4"/>
+</g>
+<g text-anchor="middle" font-size="16"><text x="213" y="395">Hatch 1</text><text x="213" y="580">Paired spirals</text><text x="143" y="224">Port</text><text x="285" y="224">Starboard</text></g>
+<g transform="translate(407 135)" font-size="18">
+<text font-size="22" font-weight="bold">Port  /  Leading firemen</text>
+<text y="33">Side inferred from Hendrickson’s account</text>
+<text y="62">6 shown of 15 reported  ·  9 unresolved</text>
+<text y="136" font-size="22" font-weight="bold">Starboard  /  Greasers</text>
+<text y="169">Side stated in question 4928</text>
+<text y="198">6 shown of 30 reported  ·  24 unresolved</text>
+<path d="M0 242H430" stroke="#8ea2a7"/>
+<path d="M0 288H50" stroke="#ad4a1e" stroke-width="4"/>
+<text x="70" y="294">Tested route via the inner aisle</text>
+<rect y="320" width="50" height="18" fill="#dce9e8" stroke="#193342"/>
+<text x="70" y="336">Two trial berths per stack</text>
+<path d="M0 389v10h68v-10" fill="none" stroke="#193342" stroke-width="2"/>
+<text x="83" y="404">2 m</text>
+<text y="449" font-size="16">Room limits and doors remain estimates.</text>
+</g></g></svg>

@@ -3,6 +3,7 @@ import csv
 from itertools import combinations
 from build import boundary,nav,out
 from access import LEVELS
+from chart448 import WATCH,WASH
 
 rooms=nav['lowerRooms']
 doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d.get('secondary') and not d['label'].endswith('Service division') and d['label']!='G Deck · Baggage service']
@@ -32,6 +33,11 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
         basis='White Star 004 · inboard '+('stewardess' if i==331 else 'cabin number')+' · geometry inferred'
     elif 137<=i<=140:
         basis='Inquiry · allocation unresolved · direct room inferred'
+    if 292<=i<=294:basis=WATCH
+    if i in (296,297):
+        side='port by opposition' if i==296 else 'starboard stated'
+        basis='Inquiry G · Q4928 · '+side+' · fit estimated'
+    if 332<=i<=333:basis=WASH
     rows.append([f'R36-{i:03}',deck,level,label.split(' · ')[-1],*[round(v,4) for v in (a,b,l,r,s,x,door['w'],clearance)],basis])
 with (out/'rooms36.csv').open('w',newline='') as f:
     writer=csv.writer(f,lineterminator='\n')

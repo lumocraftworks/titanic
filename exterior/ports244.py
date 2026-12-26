@@ -11,6 +11,16 @@ def collars(q,skin,register,sheer):
     # depth. Study 288 releases 150.55 m after relocating the ward
     # divider. Keep the original survey as evidence.
     medical={138.65,140.50,142.30,144.15,145.95,146.90,148.70,150.55,152.35,154.20}
+    # 449. Read each side separately. Use the inner face of the stepped
+    # watch and washroom lining, not the outer hull or the old room box.
+    watches={}
+    for k in (-1,1):
+        for face,stations in (
+            (3.163,(-24.70,-23.45,-22.10 if k<0 else -22.05)),
+            (4.073,(-20,-18.65,-16.60)),
+            (5.753,(-14.55 if k<0 else -14.50,-12.35,-10.85 if k<0 else -10.80,-9.30))
+        ):
+            for station in stations:watches[k,station]=face
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -23,7 +33,11 @@ def collars(q,skin,register,sheer):
         if hand==1 and band=='E' and s in (38.15,40.0,40.90,42.75,44.55,46.40):
             assert note=='clear'
             face=12.313
+        if band=='E' and (hand,s) in watches:
+            assert note=='clear' and d==.25
+            face=watches.pop((hand,s))
         prepared.append(row+[face])
+    assert not watches,watches
     assert sum(r[-1]==12.313 for r in prepared)==6
     assert sum(r[-1]==12.865 for r in prepared)==13
     holes=make(q,skin,register,sheer,prepared)

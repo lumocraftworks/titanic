@@ -11,8 +11,9 @@ const saloon=args.includes('--saloon'),cabin=args.includes('--cabins')
 const branch=args.includes('--branch')
 const lower=args.includes('--lower'),fire=args.includes('--fire')
 const machinery=args.includes('--machinery')
+const watches=args.includes('--watches')
 const level=fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+url.searchParams.set('start',watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -34,7 +35,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
-   if((bridge||mid)&&compact)await page.keyboard.press('Space')
+   if((bridge||mid||watches)&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -57,7 +58,7 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   const route=machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -65,7 +66,7 @@ try{
        await page.waitForFunction(([sign,s])=>{
          const frame=document.getElementById('stats').walkFrames.at(-1)
          return frame.ready&&sign*(frame.station-s)>=0
-       },[['w','d'].includes(key)?1:-1,end])
+       },[(['w','d'].includes(key)?1:-1)*(watches?-1:1),end])
      }finally{await page.keyboard.up(key)}
      if(door){
        const button=page.locator('#doorAction')
@@ -79,6 +80,11 @@ try{
    })
    const frames=await stats.evaluate(el=>el.walkFrames)
    const state=JSON.parse(await stats.getAttribute('data-stream'))
+   if(watches){
+     assert(frames.some(f=>f.ready&&f.station<=-15))
+     assert(state.point.station>=-11.7)
+     console.log('Trimmers’ port approach',compact?'compact':'desktop',frames.length,'samples')
+   }
    if(branch){
      // The new E-5 to E-8 branch replaces the last generic fit in bay 2.
      assert(frames.some(f=>f.ready&&f.station>=44.55))

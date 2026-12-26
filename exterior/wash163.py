@@ -3,6 +3,30 @@ from math import cos,sin,tau
 from fittings import Parts
 from skin import zone
 
+def shell(t,y,aspect,profile):
+    t.sweep('chalk',[[(r*cos(i*tau/24),y+aspect*r*sin(i*tau/24),z)
+                       for i in range(24)] for r,z in profile],True)
+
+def basin_fittings(t,*,single=False):
+    t.box('chalk',0,-.25,.64,.68,.05,.43,True)
+    t.box('chalk',0,0,.775,.68,.537,.045,True)
+    shell(t,.044,.94,[(.14,.82),(.202,.902),(.207,.933),(.19,.938),(.164,.892),(.105,.846),(.025,.835)])
+    t.rod('buff',(0,.044,.832),(0,.044,.841),.024,True,12)
+    # The origin is 312 mm from the wall centre. Meet the 37 mm
+    # half-lining, including the back edges of both mounting plates.
+    back=.312-.037
+    t.pipe('iron',[(0,.044,.78),(0,.044,.56),(0,-back,.56)],.026,True)
+    for i in (-1,1):
+        u=i*.225
+        t.girder('iron',(u,-.236,.46),(u,.175,.756),.03,.03,True)
+        t.box('iron',u,-.02,.75,.032,.46,.028,True)
+        t.box('iron',u,-back+.026,.425,.065,.052,.35,True)
+        if single and i<0:continue
+        u=0 if single else i*.123
+        t.pipe('buff',[(u,-.171,.82),(u,-.171,1.025),(u,-.067,1.025),(u,-.067,.993)],.013,True)
+        t.rod('buff',(u,-.171,1.025),(u,-.171,1.083),.012,True)
+        t.rod('buff',(u-.049,-.171,1.083),(u+.049,-.171,1.083),.009,True)
+
 def fit(w):
     def unit(kind,x,s,width,depth,dx,ds):
         X=w.x(x)
@@ -15,29 +39,9 @@ def fit(w):
         z=floor(0,0)
         return Parts(w.batches,'Forward'+kind+'163',zone(s),(X,s,z),(dx,ds)),floor(0,.05)-z
 
-    def shell(t,y,aspect,profile):
-        t.sweep('chalk',[[(r*cos(i*tau/24),y+aspect*r*sin(i*tau/24),z)
-                           for i in range(24)] for r,z in profile],True)
-
     def basin(x,s,dx,ds):
         t,_=unit('Basin',x,s,.70,.55,dx,ds)
-        t.box('chalk',0,-.25,.64,.68,.05,.43,True)
-        t.box('chalk',0,0,.775,.68,.537,.045,True)
-        shell(t,.044,.94,[(.14,.82),(.202,.902),(.207,.933),(.19,.938),(.164,.892),(.105,.846),(.025,.835)])
-        t.rod('buff',(0,.044,.832),(0,.044,.841),.024,True,12)
-        # The origin is 312 mm from the wall centre. Meet the 37 mm
-        # half-lining, including the back edges of both mounting plates.
-        back=.312-.037
-        t.pipe('iron',[(0,.044,.78),(0,.044,.56),(0,-back,.56)],.026,True)
-        for i in (-1,1):
-            u=i*.225
-            t.girder('iron',(u,-.236,.46),(u,.175,.756),.03,.03,True)
-            t.box('iron',u,-.02,.75,.032,.46,.028,True)
-            t.box('iron',u,-back+.026,.425,.065,.052,.35,True)
-            u=i*.123
-            t.pipe('buff',[(u,-.171,.82),(u,-.171,1.025),(u,-.067,1.025),(u,-.067,.993)],.013,True)
-            t.rod('buff',(u,-.171,1.025),(u,-.171,1.083),.012,True)
-            t.rod('buff',(u-.049,-.171,1.083),(u+.049,-.171,1.083),.009,True)
+        basin_fittings(t)
 
     def bank(wall,direction,first):
         # Screens mark a partial row. No unverified stall leaves or through routes.

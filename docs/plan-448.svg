@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 820" role="img" aria-labelledby="title desc">
+<title id="title">E Deck trimmers’ watches and the forward approach</title>
+<desc id="desc">Bow above. The route from the spiral landing follows the port passage alongside No. 1 hatch and turns right into the central stem. The forward room and two side rooms contain twelve illustrative pairs of berths.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a}
+.h{font-weight:650;font-size:22px}.big{font-weight:700;font-size:29px}.mid{text-anchor:middle}.note{font-size:14px}.green{fill:#076653;font-weight:600}.rust{fill:#984422;font-weight:600}
+</style>
+<rect width="1110" height="820" fill="#faf9f3"/>
+<text class="big" x="38" y="48">E Deck · Three trimmers’ watches</text>
+<text x="38" y="80">Bow above · Port left · 36 px/m · Dimensions fitted</text>
+<g transform="translate(320 1058.3248) scale(36)">
+ <path fill="#e1f0ea" d="M-3.2-26.2868H3.2V-21.65H4.11V-16.27H5.79V-9.12H-5.79V-16.27H-4.11V-21.65H-3.2Z"/>
+ <g id="side">
+  <path fill="#f0ddc3" d="M.67-21.65H4.11V-16.27H5.79V-11.73H3.69V-14.35H3.28V-16.45H.67Z"/>
+  <path fill="#c8dbe7" d="M3.69-11.73H5.79V-9.12H3.69Z"/>
+  <g stroke="#19384a" stroke-width=".075" fill="none">
+   <path d="M0-26.2868H3.2V-21.65M.43-21.65H4.11V-16.27H5.79V-9.12H0"/>
+   <path d="M.67-21.65V-16.45H3.28V-14.35H3.69V-13.125M3.69-12.265V-11.57M3.69-10.71V-9.12M3.69-11.73H5.79M2.2-10.86V-9.12"/>
+  </g>
+  <g fill="#577387">
+   <rect x=".02" y="-26.04" width=".7" height="1.94"/>
+   <rect x="1.26" y="-26.04" width=".7" height="1.94"/>
+   <rect x="2.44" y="-26.04" width=".7" height="1.94"/>
+   <rect x="1.01" y="-20.47" width=".7" height="1.94"/>
+   <rect x="4.97" y="-15.94" width=".7" height="1.94"/>
+   <rect x="4.97" y="-13.83" width=".7" height="1.94"/>
+  </g>
+  <path fill="#ac8757" d="M.86-22.24H2.65V-21.7H.86Z"/>
+  <circle cx="1.28" cy="-10.12" r=".69" stroke="#617980" fill="none" stroke-width=".085"/>
+ </g>
+ <use href="#side" transform="scale(-1 1)"/>
+ <path fill="#d7dcdc" stroke="#19384a" stroke-width=".075" d="M-2.25-15.73H2.25V-11.73H-2.25Z"/>
+ <path stroke="#a94d2a" stroke-width=".14" d="M2.25-15.73H3.28"/>
+ <path stroke="#087355" stroke-width=".115" stroke-dasharray=".23 .1" fill="none" d="M-1.28-11.29H-2.93V-16.09H0V-22.88"/>
+ <circle cy="-22.88" r=".16" fill="#087355"/>
+</g>
+<g class="mid">
+ <text x="320" y="226">Forward · E002</text>
+ <text x="217" y="426">Port</text><text x="217" y="447">E003</text>
+ <text x="423" y="426">Starboard</text><text x="423" y="447">E004</text>
+ <text x="320" y="562">No. 1 hatch</text><text x="320" y="585">E113</text>
+ <text x="150" y="694">E118</text><text x="490" y="694">E119</text>
+ <text x="320" y="760">Spiral landing · E117</text>
+</g>
+<path d="M575 110V765" stroke="#b7c7cb"/>
+<g transform="translate(612 0)">
+ <text class="h" y="134">Above the chain locker</text>
+ <text y="166">Upper bulkhead A at −26.29 m closes the</text>
+ <text y="190">forward room. No door leads into the stores.</text>
+ <text y="226">The trial division at −21.65 m leaves a central</text>
+ <text y="250">entrance between the two banks of lockers.</text>
+ <text class="h green" y="320">A turn to port</text>
+ <text y="352">From the spiral landing, follow the dashed line</text>
+ <text y="376">beside the hatch, then turn inboard. The narrow</text>
+ <text y="400">crossing reaches the forward passage E114.</text>
+ <text class="rust" y="450">Fitted starboard stop at −15.73 m</text>
+ <text y="479">The side entrances at −12.695 m remain</text>
+ <text y="503">accessible from their own hatch passages.</text>
+ <text class="h" y="570">How many places?</text>
+ <rect y="597" width="20" height="30" fill="#577387"/>
+ <text x="33" y="616">One stack represents two berths.</text>
+ <text y="651">The inquiry records 24 people per watch.</text>
+ <text y="675">This arrangement shows 12 places forward</text>
+ <text y="699">and six per side. Another 48 remain unresolved.</text>
+ <rect y="733" width="20" height="20" fill="#c8dbe7"/>
+ <text x="33" y="749">Provisional wash places · study 450</text>
+</g>
+</svg>

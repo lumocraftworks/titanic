@@ -39,6 +39,13 @@ function match(value,target,tol,context){
 const loft=[...parts.keys()].filter(n=>n.startsWith('loft'))
 const rows=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n')
 const rooms=[]
+// A fitted side watch continues forward of the schedule's doorway box.
+function inRoom({id,k,a,b,l,r,x:X},level,x,s,w=0,d=0){
+ if(k!==level)return false
+ const boxes=[[a,b,l,r]]
+ if(id<=293)boxes.push([-21.65,-16.45,...[.67*Math.sign(X),4.11*Math.sign(X)].sort((m,n)=>m-n)])
+ return boxes.some(([u,v,L,R])=>x-w/2>L+.037&&x+w/2<R-.037&&s-d/2>u+.037&&s+d/2<v-.037)
+}
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 for(let id=292;id<=297;id++){
  const [,,k,,...vs]=rows.find(r=>r.startsWith('R36-'+id+',')).split(',')
@@ -78,6 +85,9 @@ for(let id=292;id<=297;id++){
      const along=cross?a+.085+(b-a-.17)*j/40:l+.085+(r-l-.17)*j/40
      const X=cross?line:along,S=cross?along:line
      surfaces(X-.055*dx,S-.055*ds)
+     // These edges are interior to the stepped return. Check its
+     // actual walls separately below, including both faces of the stem.
+     if(side&&((entry&&S< -14.35)||(!cross&&sign<0&&Math.abs(X)<4.11)))continue
      if(entry&&Math.abs(along-(side?s:x))<=.43)continue
      for(const offset of [-.075,.075]){
        // The G partitions have only 6 mm between their outer faces.
@@ -91,6 +101,23 @@ for(let id=292;id<=297;id++){
    }
  }
  if(side){
+   for(let i=0;i<24;i++){
+     const f=(i+.5)/24
+     for(const [u,v,dx,ds] of [[.67,-21.65+5.20*f,1,0],[4.11,-21.65+5.38*f,1,0],
+         [3.28,-16.45+2.10*f,1,0],[.67+2.61*f,-16.45,0,1],[3.28+.41*f,-14.35,0,1],
+         [.67+3.44*f,-21.65,0,1]]){
+       for(const offset of [-.075,.075])for(const h of [.006,1.40,head-.006]){
+         const X=hand*(u+offset*dx),S=v+offset*ds,dir=-Math.sign(offset)
+         match(probe(['shell.chalk'],X,S,floor(X,-S,k)+h,hand*dx*dir,ds*dir,0),.038,.001,[id,'return',X,S,h])
+       }
+     }
+     for(let j=0;j<16;j++)surfaces(hand*(.67+3.44*f),-21.65+5.20*(j+.5)/16)
+     for(const h of [-.085,0,.1,.4,.8,1.2,1.6,2,head,head+.04]){
+       const S=-21.65+5.38*f
+       const d=probe(loft,0,S,floor(hand*4.161,-S,k)+h,hand,0,0,15)
+       assert(d>4.311,[id,'hull return',S,h,d])
+     }
+   }
    const sill=floor(x,-s,k)
    for(const offset of [-.485,-.23,0,.23,.485]){
      const X=x+.075,S=s+offset
@@ -116,7 +143,7 @@ const bed='bow.WatchBerth179.',locker='bow.WatchLocker179.'
 for(const [k,x,s,w,l,kind,facing] of inventory){
  const h=floor(x,-s,k)
  assert(!clear(x,-s,k))
- const room=rooms.find(t=>t.k===k&&x-w/2>t.l+.037&&x+w/2<t.r-.037&&s-l/2>t.a+.037&&s+l/2<t.b-.037)
+ const room=rooms.find(t=>inRoom(t,k,x,s,w,l))
  assert(room,[k,x,s])
  if(kind==='tiered berth'){
    for(const i of [-1,1])for(const j of [-1,1]){
@@ -142,7 +169,7 @@ console.log(rays,'combined watch probes')
 useDoorCollision(doors.blocks)
 try{
  for(const speed of [1,3,6])for(const {id,k,a,b,l,r,x,s,door} of rooms){
-   const hand=Math.sign(x),side=id<=293
+   const hand=id===294?-1:Math.sign(x),side=id<=293
    const p={level:k,x:0,y:11.29}
    function go(X,S){
      const dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)
@@ -160,7 +187,7 @@ try{
      doors.advance(1)
    }
    go(hand*2.93,-11.29)
-   const roomBeds=beds.filter(([K,X,S])=>K===k&&X>l&&X<r&&S>a&&S<b)
+   const roomBeds=beds.filter(([K,X,S])=>inRoom({id,k,a,b,l,r,x},K,X,S))
    assert.equal(roomBeds.length,l<0&&r>0?6:3)
    if(side){
      go(hand*2.93,s)
@@ -169,12 +196,41 @@ try{
      go(hand*4.74,s)
      swing(false)
      go(hand*4.74,-15.63)
-     go(hand*4.74,-9.87)
+     go(hand*3.695,-15.63)
+     go(hand*3.695,-17.55)
+     go(hand*2.40,-17.55)
+     go(hand*2.40,-20)
+     go(hand*2.40,-17.55)
+     go(hand*3.695,-17.55)
+     go(hand*3.695,-15.63)
+     go(hand*4.74,-15.63)
      go(hand*4.74,s)
      swing(true)
      go(hand*2.65,s)
      swing(false)
      go(hand*2.93,s)
+   }else if(id===294){
+     go(-2.93,-16.09)
+     go(0,-16.09)
+     go(0,-20.54)
+     swing(true)
+     go(0,-22.88)
+     swing(false)
+     for(const sign of [-1,1]){
+       const half=roomBeds.filter(t=>Math.sign(t[1])===sign).sort((a,b)=>Math.abs(a[1])-Math.abs(b[1]))
+       assert.deepEqual(half.map(t=>t[6]),[sign,-sign,-sign])
+       for(const lane of [.99,2.20]){
+         go(sign*lane,-22.88)
+         go(sign*lane,-25.82)
+         go(sign*lane,-22.88)
+       }
+     }
+     go(0,-22.88)
+     swing(true)
+     go(0,-20.54)
+     swing(false)
+     go(0,-16.09)
+     go(-2.93,-16.09)
    }else{
      go(hand*2.93,-15.20)
      go(x,-15.20)

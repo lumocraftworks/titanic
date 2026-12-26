@@ -31,7 +31,8 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
  // The hospital and forward E bank have deeper sleeves than the original survey.
- const depth=band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:
+ const depth=band==='E'&&+s>=-24.70&&+s<=-9.30?Math.abs(x)-(+s< -21.65?3.163:+s< -16.27?4.073:5.753)+.04:
+   band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:
    band==='E'&&k===1&&[38.15,40,40.9,42.75,44.55,46.4].includes(+s)?+x-12.273:1
  const test=(u,v,dir)=>{
    const origin=new Vector3(+x+(dir>0?-depth:.1)*k,+z+v*h,+s+u*w)

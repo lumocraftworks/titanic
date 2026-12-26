@@ -204,6 +204,20 @@ export function evidence(place,d){
  }else if(/Grand · |Grand Staircase/.test(title)){
    add('Use','First-class circulation is documented. The illustrations are comparative evidence for the joinery.',paper)
    add('Layout','Hall dimensions, individual door finishes and fittings are reconstructed.')
+ }else if(/^E Deck · (Firemen’s spiral landing|Forward trimmers’ passage|(Port|Starboard) hatch passage)$/.test(title)){
+   add('Access','Hendrickson describes the stairs and the hatch beside the crew quarters.',['Charles Hendrickson · questions 4859–4869 and 4912–4918','https://www.titanicinquiry.org/BOTInq/BOTInq05Hendrickson01.php'])
+   add('Route','The port turn follows the comparative E plan. The width and door positions are estimated.',plans('E'))
+ }else if(/^E Deck · Trimmers’/.test(title)){
+   add('Use','The inquiry records three separate compartments for 24 trimmers each.',inquiry)
+   add('Layout','The port turn and forward entrance follow the comparative plan. Only 24 of 72 places are fitted across the three rooms.',plans('E'))
+ }else if(/^E Deck · (Port|Starboard) crew wash place$/.test(title)){
+   add('Use','Proposed wash place beside the crew stairs. The comparison suggests sanitary use but the equipment is uncertain.',plans('E'))
+   add('Fit','One trial basin. The door position and individual fittings are estimates.')
+ }else if(/^G Deck · (Leading firemen|Greasers)$/.test(title)){
+   const grease=title.endsWith('Greasers')
+   add('Use','The inquiry report places '+(grease?'30 greasers':'15 leading firemen')+' forward on G Deck.',inquiry)
+   add('Side',grease?'Leading fireman Charles Hendrickson places the greasers to starboard.':'Hendrickson places the greasers opposite his quarters to starboard. That puts his group to port by inference.',['Charles Hendrickson · questions 4924–4929','https://www.titanicinquiry.org/BOTInq/BOTInq05Hendrickson01.php'])
+   add('Fit','Six trial berths here leave '+(grease?'24':'nine')+' places unresolved. The division, door and berth spacing are estimates.',plans('G'))
  }else if(/bunker landing|pool inspection flat|descent|engine ladder/i.test(title)){
    add('Access','The route and landing shown here are estimates. The inquiry describes the surrounding machinery spaces.',compartments)
  }else if(place.includes('inferred')){

@@ -29,6 +29,8 @@ The scan tests all 1,037 [registered centres](spaces/ports237.csv) for a first o
 
 Of 158 matches, six opened here. **53 E, 56 F and 43 G** still need a room-side check against the plans, dividers, stairs, furnishings and adjacent spaces. Another 65 observations need individual inspection. A hit can be an intentional partition or fitting. Angled paths, nearer obstacles, deeper linings and lights outside this register can escape this screen. These counts measure candidates, not confirmed defects.
 
+[Study 449](sprint449.md) later cleared eleven E Deck observations, leaving 42 E, 56 F and 43 G matches and 65 other candidates. The ledger retains the original observations.
+
 ## Reproducing the check
 
 Run `node viewer/check-433.mjs` after export. It repeats the shell scan and compares every remaining observation to the saved baseline. For the six cuts it includes nearby streamed meshes and checks 288 two-way aperture rays, 144 rim samples and 12 eye paths. All six centres are visible standing at x = 9.45 m. Seated at x = 7.95 m the test aims 126 mm above centre to see over the sill. These are selected clear positions. [Study 430](sprint430.md) covers the previous eleven views.

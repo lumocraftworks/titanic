@@ -98,3 +98,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     from detail442 import install as fit442
     outer441(ctx)
     fit442(ctx)
+    from detail450 import install as crew_wash
+    crew_wash(ctx)

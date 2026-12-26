@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 846" role="img" aria-labelledby="title desc">
+ <title id="title">E Deck crew wash places and spiral landing</title>
+ <desc id="desc">Bow to the right, port at the top. From the shared cross landing a route on each side goes through an inward-opening door to a provisional basin on the forward partition. The two trimmers’ compartments have separate doors.</desc>
+ <style>
+ text{font:16px system-ui,sans-serif;fill:#163445}
+ .title{font-size:27px;font-weight:bold}
+ .head{font-size:21px;font-weight:bold}
+ .note{font-size:14px}
+ .wall{fill:none;stroke:#163445;stroke-width:4;stroke-linecap:square}
+ .route{fill:none;stroke:#007768;stroke-width:4;stroke-linejoin:round}
+ </style>
+ <defs>
+  <!-- Station −9.12 at 54. 60 pixels per metre. Centreline at 435. -->
+  <g id="wing">
+   <path d="M54 88H211V214H54Z" fill="#d5ece7"/>
+   <path d="M211 88H383V214H211Z" fill="#e7e6e0"/>
+   <path d="M54 435V88H383M211 88V214H250M301 214H383M54 214H149M201 214H211M54 303H158M211 300H383" class="wall"/>
+   <g stroke="#346c91" stroke-width="7"><path d="M61 88h8M153 88h10M240 88h16"/></g>
+   <g stroke="#7a654d" stroke-width="2" fill="none">
+    <path d="M200 214v-49M294 214v-49"/>
+    <path d="M200 165a49 49 0 0 0-49 49M294 165a49 49 0 0 0-49 49" stroke-dasharray="4 4"/>
+   </g>
+   <g stroke="#935629" stroke-width="2">
+    <path d="M176 103h32v40h-32z" fill="#f8d6aa"/>
+    <ellipse cx="189" cy="123" rx="10" ry="12" fill="white"/>
+    <path d="M203 123h-8"/>
+   </g>
+   <g stroke="#617d89" stroke-width="2" fill="#dfebee">
+    <circle cx="108" cy="358" r="50"/>
+    <circle cx="108" cy="358" r="5" fill="#617d89"/>
+    <path d="M58 358h100M108 308v100M73 323l70 70M73 393l70-70M65 333l86 50M65 383l86-50M83 315l50 86M83 401l50-86"/>
+   </g>
+  </g>
+ </defs>
+ <rect width="950" height="846" fill="#fcfbf8"/>
+ <text class="title" x="39" y="40">E Deck  ·  A wash place on each side of the spiral landing</text>
+ <text class="note" x="54" y="70">PORT</text><text class="note" x="308" y="70">BOW →</text>
+ <use href="#wing"/><use href="#wing" transform="translate(0 870) scale(1 -1)"/>
+ <path stroke="#346c91" stroke-width="7" d="M151 782h10"/>
+ <path d="M211 300V570H383V300Z" fill="#e5e2dc"/>
+ <path d="M211 300V570" class="wall"/>
+ <path d="M145 123V161H175V259H184V611H175V709H145V747" class="route"/>
+ <g fill="#007768"><circle cx="145" cy="123" r="5"/><circle cx="145" cy="747" r="5"/><circle cx="184" cy="435" r="6"/></g>
+ <text x="70" y="138">E118</text><text x="70" y="736">E119</text>
+ <text x="243" y="129">Trimmers</text><text x="243" y="751">Trimmers</text>
+ <text class="note" x="64" y="242">X1788</text><text class="note" x="64" y="641">X1789</text>
+ <text class="note" x="248" y="246">Watch door</text><text class="note" x="248" y="633">Watch door</text>
+ <text class="note" x="70" y="441">Spirals</text>
+ <text x="239" y="432">No. 1 hatch</text><text x="239" y="455">casing</text>
+ <text class="note" x="54" y="813">STARBOARD</text>
+ <text x="421" y="108" class="head">Two routes from E117</text>
+ <text x="421" y="145">Follow the green line from the spiral landing.</text>
+ <text x="421" y="171">Each door opens into a wash place. The separate</text>
+ <text x="421" y="197">doors farther forward lead to the sleeping spaces.</text>
+ <text x="421" y="265" class="head">What the plate supports</text>
+ <text x="421" y="303">The comparative E Deck plan shows sanitary</text>
+ <text x="421" y="329">spaces on both sides of the stairs. Their outlines</text>
+ <text x="421" y="355">differ. The matching bays shown here are a trial.</text>
+ <text x="421" y="414" class="head">What the model tests</text>
+ <text x="421" y="453">Each suspended basin faces aft. Its back plates</text>
+ <text x="421" y="479">and waste reach the wall. The moving door clears</text>
+ <text x="421" y="505">the basin’s reserved footprint by at least 337 mm.</text>
+ <text x="421" y="550">The WC layout and fixture counts remain open.</text>
+ <path d="M421 610h41" class="route"/><text x="482" y="615">Tested walking route</text>
+ <rect x="422" y="642" width="39" height="16" fill="#f8d6aa" stroke="#935629"/>
+ <text x="482" y="656">Provisional basin</text>
+ <path d="M421 690h41" stroke="#346c91" stroke-width="7"/><text x="482" y="695">Side light</text>
+ <path d="M421 747v12m0-6h60m0-6v12" stroke="#163445" stroke-width="3"/>
+ <text x="498" y="759">1 m</text>
+ <text class="note" x="421" y="805">Study 450  ·  Working dimensions from the model</text>
+</svg>

@@ -52,8 +52,8 @@ def fit(ctx):
             z=.23+i*.255
             t.rod('iron',(.35*facing,.329,z),(.72*facing,.329,z),.016,True,10)
 
-    def locker(k,x):
-        t,base=unit(k,x,-16.59,.44,.54,'Locker',(1,0),-1)
+    def locker(k,x,s=-16.59):
+        t,base=unit(k,x,s,.44,.54,'Locker',(1,0),-1)
         for i in (-1,1):
             for j in (-1,1):
                 u,v=i*.175,j*.184
@@ -73,10 +73,12 @@ def fit(ctx):
         t.rod('buff',(u,.258,.72),(u,.258,.854),.010,True)
 
     for hand in (-1,1):
-        for k,centres in [('E',(.59,2.05,3.58)),('f',(.59,1.98,3.34)),('g',(.505,1.715,2.925))]:
+        for k,centres in [('E',(.37,1.61,2.79)),('f',(.59,1.98,3.34)),('g',(.505,1.715,2.925))]:
             for i,u in enumerate(centres):
-                rack(k,hand*u,-20.72,hand if i==0 else -hand)
+                rack(k,hand*u,-25.07 if k=='E' else -20.72,hand if i==0 else -hand)
             for j in range(4):
-                locker(k,hand*(.39+j*.45))
-        for s in (-14.97,-12.86,-10.53):
+                if k=='E':locker(k,hand*(1.08+j*.45),-21.97)
+                else:locker(k,hand*(.39+j*.45))
+        rack('E',hand*1.36,-19.50,hand)
+        for s in (-14.97,-12.86):
             rack('E',hand*5.32,s,-hand)

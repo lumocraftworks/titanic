@@ -35,7 +35,7 @@ class Wing:
         # The extended office shares the stair cheek. Match the lining
         # and floor vertices at each change in sheer across that junction.
         mail=self.k=='g' and self.hand>0 and 11.53<a<22.10 and b<=22.10
-        watch=self.k in ('E','f','g') and -22.0<a and b<=-9.08
+        watch=self.k in ('E','f','g') and (-26.33 if self.k=='E' else -22.0)<a and b<=-9.08
         graded=watch or mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
@@ -738,7 +738,9 @@ def stern_e(ctx):
 def watches(ctx):
     # Fore crew inspection. Keep a 4.5 m wide clearance for No. 1, wider
     # than its 14 ft mouth. See crew37 for the paired spiral wells.
-    for k,head in [('E',2.42),('f',2.22),('g',2.21)]:
+    import watch448
+    watch448.install(ctx)
+    for k,head in [('f',2.22),('g',2.21)]:
         for hand in (-1,1):
             w=Wing(ctx,k,hand,head)
             edge=w.q.crew37['s']-w.q.crew37['radius']
@@ -750,15 +752,11 @@ def watches(ctx):
             w.slab(-16.27,-11.73,2.25,3.69)
             w.side(2.25,-16.27,-11.73)
             w.path([(0,-11.29),(2.93,-11.29),(2.93,-15.81)])
-            if k=='E':
-                w.row(-16.27,-9.12,3.69,5.79,1,'Trimmers’ watch',[(2.93,-11.29)],2.93)
-                if hand>0:w.end(-16.27,2.25,3.69)
-            else:
-                # Wings beside the trunk and the larger sleeping space ahead.
-                w.slab(-16.27,-9.12,3.69,4.67)
-                w.side(4.67,-16.27,-9.12)
-                w.end(-9.12,3.69,4.67);w.end(-16.27,3.69,4.67)
-                if hand>0 and k=='f':w.end(-16.27,2.25,3.69)
+            # Wings beside the trunk and the larger sleeping space ahead.
+            w.slab(-16.27,-9.12,3.69,4.67)
+            w.side(4.67,-16.27,-9.12)
+            w.end(-9.12,3.69,4.67);w.end(-16.27,3.69,4.67)
+            if hand>0 and k=='f':w.end(-16.27,2.25,3.69)
         if k=='g':
             for hand in (-1,1):
                 r=3.39
@@ -772,11 +770,11 @@ def watches(ctx):
                 w.opening(-16.27,2.85,False,-1,label)
         else:
             w=Wing(ctx,k,-1,head)
-            r=3.88 if k=='f' else 4.11
+            r=3.88
             w.slab(-21.94,-16.27,-r,r)
             for x in (-r,r):w.side(x,-21.94,-16.27)
             w.end(-21.94,-r,r)
             w.end(-16.27,-r,2.50);w.end(-16.27,3.36,r)
-            label=w.room(-21.94,-16.27,-r,r,'Firemen’s third watch' if k=='f' else 'Trimmers’ forward watch',
+            label=w.room(-21.94,-16.27,-r,r,'Firemen’s third watch',
                          [(2.93,-11.29),(2.93,-17.55),(0,-17.55)])
             w.opening(-16.27,2.93,False,-1,label)

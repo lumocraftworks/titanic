@@ -3,6 +3,7 @@ from math import ceil
 from lower36 import Wing
 
 # Axis, upper landing, stations from C down to G, levels, half breadth.
+UPPER_A=(round(-22.6292-12*.3048,4),3.20)
 ENDS={'L':(-1.22,-.21,[-27.58,-27.12,-24.42],'LEfg',1.86),
       'C':(.49,-.55,[216.6,215.04,213.48],'CNhi',1.09)}
 
@@ -17,8 +18,7 @@ def panels(a,b,l,r,x,s):
 def build(q,nav,box,batches,deck,face):
     # Study 445. The collision bulkhead steps six 24-inch frames forward
     # over the chain locker. Lower A retains the fitted inquiry station.
-    upper=round(-22.6292-12*.3048,4)
-    half=3.20
+    upper,half=UPPER_A
     nav['peak445']=[upper,half]
     paths=nav['paths52']=[]
     lifts=nav['lifts52']=[]

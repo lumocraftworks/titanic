@@ -21774,64 +21774,28 @@
    "kind": "C",
    "box": [
     -26.2868,
-    -16.35,
-    -14,
-    14
+    -21.65,
+    -3.2,
+    3.2
    ],
    "strip": [
     [
      -26.2868,
-     -3.3063,
-     3.3063,
+     -3.2,
+     3.2,
      -7.1533
     ],
     [
-     -24.8673,
-     -3.7176,
-     3.7176,
-     -7.2114
-    ],
-    [
-     -23.4477,
-     -4.1207,
-     4.1207,
-     -7.2695
-    ],
-    [
-     -22.0282,
-     -4.515,
-     4.515,
-     -7.3277
-    ],
-    [
-     -20.6086,
-     -4.9008,
-     4.9008,
-     -7.3858
-    ],
-    [
-     -19.1891,
-     -5.2781,
-     5.2781,
-     -7.4439
-    ],
-    [
-     -17.7695,
-     -5.6473,
-     5.6473,
-     -7.502
-    ],
-    [
-     -16.35,
-     -6.0084,
-     6.0084,
-     -7.5602
+     -21.65,
+     -3.2,
+     3.2,
+     -7.3431
     ]
    ],
    "access": [
     "X1067"
    ],
-   "grade": "Inquiry and 14b · upper A fitted · internal division provisional",
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
    "group": "D038"
   },
   {
@@ -21840,57 +21804,84 @@
    "name": "Trimmers’ watch · port",
    "kind": "C",
    "box": [
-    -16.35,
-    -8.9132,
-    -14,
-    0
+    -16.27,
+    -11.73,
+    -5.79,
+    -3.69
    ],
    "strip": [
     [
-     -16.35,
-     -6.0084,
-     0,
-     -7.5602
+     -21.65,
+     -4.11,
+     -0.67,
+     -7.3431
     ],
     [
-     -14.8626,
-     -6.3801,
-     0,
-     -7.6211
+     -16.45,
+     -4.11,
+     -0.67,
+     -7.5561
     ],
     [
-     -13.3753,
-     -6.7481,
-     0,
-     -7.682
+     -16.4499,
+     -4.11,
+     -3.28,
+     -7.5561
     ],
     [
-     -11.8879,
-     -7.1095,
-     0,
-     -7.7429
+     -16.27,
+     -4.11,
+     -3.28,
+     -7.5634
     ],
     [
-     -10.4006,
-     -7.4618,
-     0,
-     -7.8038
+     -16.2699,
+     -5.79,
+     -3.28,
+     -7.5634
     ],
     [
-     -8.9132,
-     -7.8024,
-     0,
-     -7.8647
+     -14.35,
+     -5.79,
+     -3.28,
+     -7.642
+    ],
+    [
+     -14.3499,
+     -5.79,
+     -3.69,
+     -7.642
+    ],
+    [
+     -11.73,
+     -5.79,
+     -3.69,
+     -7.7493
     ]
    ],
    "access": [
-    "X121",
-    "X237",
-    "X238",
-    "X1067"
+    "X1783"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
+   "group": "D038",
+   "returnBox": [
+    -21.65,
+    -16.45,
+    -4.11,
+    -0.67
+   ],
+   "aftBox": [
+    -16.45,
+    -16.27,
+    -4.11,
+    -3.28
+   ],
+   "thirdBox": [
+    -16.27,
+    -14.35,
+    -3.69,
+    -3.28
+   ]
   },
   {
    "id": "E004",
@@ -21898,56 +21889,84 @@
    "name": "Trimmers’ watch · starboard",
    "kind": "C",
    "box": [
-    -16.35,
-    -8.9132,
-    0,
-    14
+    -16.27,
+    -11.73,
+    3.69,
+    5.79
    ],
    "strip": [
     [
-     -16.35,
-     0,
-     6.0084,
-     -7.5602
+     -21.65,
+     0.67,
+     4.11,
+     -7.3431
     ],
     [
-     -14.8626,
-     0,
-     6.3801,
-     -7.6211
+     -16.45,
+     0.67,
+     4.11,
+     -7.5561
     ],
     [
-     -13.3753,
-     0,
-     6.7481,
-     -7.682
+     -16.4499,
+     3.28,
+     4.11,
+     -7.5561
     ],
     [
-     -11.8879,
-     0,
-     7.1095,
-     -7.7429
+     -16.27,
+     3.28,
+     4.11,
+     -7.5634
     ],
     [
-     -10.4006,
-     0,
-     7.4618,
-     -7.8038
+     -16.2699,
+     3.28,
+     5.79,
+     -7.5634
     ],
     [
-     -8.9132,
-     0,
-     7.8024,
-     -7.8647
+     -14.35,
+     3.28,
+     5.79,
+     -7.642
+    ],
+    [
+     -14.3499,
+     3.69,
+     5.79,
+     -7.642
+    ],
+    [
+     -11.73,
+     3.69,
+     5.79,
+     -7.7493
     ]
    ],
    "access": [
-    "X121",
-    "X250",
-    "X251"
+    "X1784"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
+   "group": "D038",
+   "returnBox": [
+    -21.65,
+    -16.45,
+    0.67,
+    4.11
+   ],
+   "aftBox": [
+    -16.45,
+    -16.27,
+    3.28,
+    4.11
+   ],
+   "thirdBox": [
+    -16.27,
+    -14.35,
+    3.28,
+    3.69
+   ]
   },
   {
    "id": "E005",
@@ -34495,7 +34514,7 @@
     "X239",
     "X240"
    ],
-   "grade": "estimate",
+   "grade": "Inquiry G · Q4928 · port by opposition · envelope estimated",
    "group": "D038"
   },
   {
@@ -34582,7 +34601,7 @@
     "X252",
     "X253"
    ],
-   "grade": "estimate",
+   "grade": "Inquiry G · Q4928 · starboard stated · envelope estimated",
    "group": "D038"
   },
   {
@@ -65816,6 +65835,318 @@
     "X1782"
    ],
    "grade": "White Star 004 · stewardess · geometry and swing inferred"
+  },
+  {
+   "id": "E113",
+   "deck": "E",
+   "name": "No. 1 hatch clearance",
+   "kind": "V",
+   "box": [
+    -15.73,
+    -11.73,
+    -2.25,
+    2.25
+   ],
+   "strip": [
+    [
+     -15.73,
+     -2.25,
+     2.25,
+     -7.5855
+    ],
+    [
+     -14.3967,
+     -2.25,
+     2.25,
+     -7.6401
+    ],
+    [
+     -13.0633,
+     -2.25,
+     2.25,
+     -7.6947
+    ],
+    [
+     -11.73,
+     -2.25,
+     2.25,
+     -7.7493
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X121"
+   ],
+   "grade": "No. 1 hatch · vertical clearance fitted"
+  },
+  {
+   "id": "E114",
+   "deck": "E",
+   "name": "Forward trimmers’ passage",
+   "kind": "R",
+   "box": [
+    -21.65,
+    -16.45,
+    -0.67,
+    0.67
+   ],
+   "strip": [
+    [
+     -21.65,
+     -0.67,
+     0.67,
+     -7.3431
+    ],
+    [
+     -16.45,
+     -0.67,
+     0.67,
+     -7.5561
+    ],
+    [
+     -16.4499,
+     -3.28,
+     3.28,
+     -7.5561
+    ],
+    [
+     -15.73,
+     -3.28,
+     3.28,
+     -7.5855
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1067",
+    "X1787"
+   ],
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
+   "returnBox": [
+    -16.45,
+    -15.73,
+    -3.28,
+    3.28
+   ]
+  },
+  {
+   "id": "E115",
+   "deck": "E",
+   "name": "Port hatch passage",
+   "kind": "R",
+   "box": [
+    -15.73,
+    -14.35,
+    -3.28,
+    -2.25
+   ],
+   "strip": [
+    [
+     -15.73,
+     -3.28,
+     -2.25,
+     -7.5855
+    ],
+    [
+     -14.35,
+     -3.28,
+     -2.25,
+     -7.642
+    ],
+    [
+     -14.3499,
+     -3.69,
+     -2.25,
+     -7.642
+    ],
+    [
+     -11.73,
+     -3.69,
+     -2.25,
+     -7.7493
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1783",
+    "X1785",
+    "X1787"
+   ],
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
+   "returnBox": [
+    -14.35,
+    -11.73,
+    -3.69,
+    -2.25
+   ]
+  },
+  {
+   "id": "E116",
+   "deck": "E",
+   "name": "Starboard hatch passage",
+   "kind": "R",
+   "box": [
+    -15.73,
+    -14.35,
+    2.25,
+    3.28
+   ],
+   "strip": [
+    [
+     -15.73,
+     2.25,
+     3.28,
+     -7.5855
+    ],
+    [
+     -14.35,
+     2.25,
+     3.28,
+     -7.642
+    ],
+    [
+     -14.3499,
+     2.25,
+     3.69,
+     -7.642
+    ],
+    [
+     -11.73,
+     2.25,
+     3.69,
+     -7.7493
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1784",
+    "X1786"
+   ],
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
+   "returnBox": [
+    -14.35,
+    -11.73,
+    2.25,
+    3.69
+   ]
+  },
+  {
+   "id": "E117",
+   "deck": "E",
+   "name": "Firemen’s spiral landing",
+   "kind": "R",
+   "box": [
+    -11.73,
+    -9.12,
+    -3.69,
+    3.69
+   ],
+   "strip": [
+    [
+     -11.73,
+     -3.69,
+     3.69,
+     -7.7493
+    ],
+    [
+     -10.425,
+     -3.69,
+     3.69,
+     -7.8027
+    ],
+    [
+     -9.12,
+     -3.69,
+     3.69,
+     -7.8562
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X237",
+    "X238",
+    "X250",
+    "X251",
+    "X1785",
+    "X1786",
+    "X1788",
+    "X1789"
+   ],
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted"
+  },
+  {
+   "id": "E118",
+   "deck": "E",
+   "name": "Port crew wash place",
+   "kind": "S",
+   "box": [
+    -11.73,
+    -9.12,
+    -5.79,
+    -3.69
+   ],
+   "strip": [
+    [
+     -11.73,
+     -5.79,
+     -3.69,
+     -7.7493
+    ],
+    [
+     -10.425,
+     -5.79,
+     -3.69,
+     -7.8027
+    ],
+    [
+     -9.12,
+     -5.79,
+     -3.69,
+     -7.8562
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1788"
+   ],
+   "grade": "Comparative E · crew wash place inferred · fittings and door estimated"
+  },
+  {
+   "id": "E119",
+   "deck": "E",
+   "name": "Starboard crew wash place",
+   "kind": "S",
+   "box": [
+    -11.73,
+    -9.12,
+    3.69,
+    5.79
+   ],
+   "strip": [
+    [
+     -11.73,
+     3.69,
+     5.79,
+     -7.7493
+    ],
+    [
+     -10.425,
+     3.69,
+     5.79,
+     -7.8027
+    ],
+    [
+     -9.12,
+     3.69,
+     5.79,
+     -7.8562
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1789"
+   ],
+   "grade": "Comparative E · crew wash place inferred · fittings and door estimated"
   }
  ],
  "links": [
@@ -68887,8 +69218,7 @@
     "B001",
     "C360",
     "D072",
-    "E003",
-    "E004",
+    "E113",
     "F002",
     "G002",
     "G003",
@@ -71592,7 +71922,7 @@
    "grade": "model · fit inferred",
    "spaces": [
     "D071",
-    "E003"
+    "E117"
    ]
   },
   {
@@ -71616,7 +71946,7 @@
    "width": null,
    "grade": "model · fit inferred",
    "spaces": [
-    "E003",
+    "E117",
     "F002"
    ]
   },
@@ -71855,7 +72185,7 @@
    "grade": "model · fit inferred",
    "spaces": [
     "D071",
-    "E004"
+    "E117"
    ]
   },
   {
@@ -71879,7 +72209,7 @@
    "width": null,
    "grade": "model · fit inferred",
    "spaces": [
-    "E004",
+    "E117",
     "F002"
    ]
   },
@@ -87333,15 +87663,16 @@
    "points": [
     [
      "E",
-     -16.35,
-     -2.97
+     -21.65,
+     0,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted",
+   "width": 0.86,
    "spaces": [
     "E002",
-    "E003"
+    "E114"
    ],
    "face": "a"
   },
@@ -100986,6 +101317,139 @@
    ],
    "width": 0.725,
    "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1783",
+   "name": "Trimmers’ watch · port",
+   "kind": "door",
+   "spaces": [
+    "E003",
+    "E115"
+   ],
+   "points": [
+    [
+     "E",
+     -12.695,
+     -3.69,
+     "E"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted"
+  },
+  {
+   "id": "X1784",
+   "name": "Trimmers’ watch · starboard",
+   "kind": "door",
+   "spaces": [
+    "E004",
+    "E116"
+   ],
+   "points": [
+    [
+     "E",
+     -12.695,
+     3.69,
+     "E"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted"
+  },
+  {
+   "id": "X1785",
+   "name": "Port hatch passage to spirals",
+   "kind": "open edge",
+   "spaces": [
+    "E115",
+    "E117"
+   ],
+   "points": [
+    [
+     "E",
+     -11.73,
+     -2.93,
+     "E"
+    ]
+   ],
+   "width": 1.366,
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted"
+  },
+  {
+   "id": "X1786",
+   "name": "Starboard hatch passage to spirals",
+   "kind": "open edge",
+   "spaces": [
+    "E116",
+    "E117"
+   ],
+   "points": [
+    [
+     "E",
+     -11.73,
+     2.93,
+     "E"
+    ]
+   ],
+   "width": 1.366,
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted"
+  },
+  {
+   "id": "X1787",
+   "name": "Port turn to forward trimmers",
+   "kind": "open edge",
+   "spaces": [
+    "E114",
+    "E115"
+   ],
+   "points": [
+    [
+     "E",
+     -15.73,
+     -2.93,
+     "E"
+    ]
+   ],
+   "width": 0.956,
+   "grade": "Inquiry · comparative E · watch boundaries and doors fitted"
+  },
+  {
+   "id": "X1788",
+   "name": "Port crew wash place",
+   "kind": "door",
+   "spaces": [
+    "E117",
+    "E118"
+   ],
+   "points": [
+    [
+     "E",
+     -11.14,
+     -3.69,
+     "E"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Comparative E · crew wash place inferred · fittings and door estimated"
+  },
+  {
+   "id": "X1789",
+   "name": "Starboard crew wash place",
+   "kind": "door",
+   "spaces": [
+    "E117",
+    "E119"
+   ],
+   "points": [
+    [
+     "E",
+     -11.14,
+     3.69,
+     "E"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Comparative E · crew wash place inferred · fittings and door estimated"
   }
  ]
 }

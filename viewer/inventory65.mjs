@@ -93,14 +93,21 @@ export async function inventory(atlas){
  }
  const existing=nav.thirdBerths59.map(([k,x,s,w,d])=>[k,x,s,w,d,'bunk'])
  const forward416=[...nav.fit416,...nav.fit436].map(([,,x,s,w,h,,upper])=>['E',x,s,w,h,upper?'bed with folded upper':'bed'])
- const furniture=[...existing,...forward416,...[...nav.fit437,...nav.fit441,...nav.fit442,...nav.fit444,...nav.fit446].map(([,kind,x,s,w,h])=>['E',x,s,w,h,kind]),...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
+ const furniture=[...existing,...forward416,...[...nav.fit437,...nav.fit441,...nav.fit442,...nav.fit444,...nav.fit446].map(([,kind,x,s,w,h])=>['E',x,s,w,h,kind]),...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...nav.wash450,...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
  for(const room of atlas.fitted){
    const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
    const lower=id.startsWith('R36-')
    const k=lower?nav.lowerRooms[Number(id.slice(4))-1][0]:deck
    const flags=[],x=(l+r)/2,s=(a+b)/2,h=floor(x,-s,k)
    if(id==='R36-331')flags.push('Furniture unverified')
-   const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&X>=l&&X<=r&&S>=a&&S<=b):
+   const wing448=['R36-292','R36-293'].includes(id)
+   const boxes=[[a,b,l,r]]
+   if(wing448){
+     const wing=atlas.spaces.find(o=>o.id===(x<0?'E003':'E004'))
+     boxes.push(wing.returnBox,wing.aftBox,wing.thirdBox)
+   }
+   const contains=(X,S,w=0,d=0,t=0)=>boxes.some(([A,B,L,R])=>X-w/2>=L-t&&X+w/2<=R+t&&S-d/2>=A-t&&S+d/2<=B+t)
+   const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&contains(X,S)):
      [...nav.midFit,...nav.forwardFit,...nav.fit392].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
        .map(([,type,X,S,w,d])=>[k,X,S,w,d,type])
    if(!fixtures.length&&/room|berth|cabin|quarters|[AB]-\d/i.test(name))flags.push('Furniture unverified')
@@ -135,13 +142,16 @@ export async function inventory(atlas){
    if(hit(x,h+1.45,s,0,1,0,2.45)==null)flags.push('Ceiling review')
    if(hit(x,h+.16,s,0,-1,0,.34)==null)flags.push('Floor review')
    for(const [i,[,X,S,w,d]] of fixtures.entries()){
-     if(X-w/2<l-.02||X+w/2>r+.02||S-d/2<a-.02||S+d/2>b+.02||
+     if(!contains(X,S,w,d,.02)||
         fixtures.slice(i+1).some(([,U,V,W,D])=>Math.abs(U-X)<(w+W)/2-.02&&Math.abs(V-S)<(d+D)/2-.02)){
        flags.push('Footprint review')
        break
      }
    }
-   const grade=deck==='E'&&/^E-([1-9]|1[0-24-9]|2[01])$/.test(name)?'White Star 004 · numbered room · width and swing inferred':
+   const grade=wing448||id==='R36-294'?'Inquiry · trimmers · comparative E fit':
+     id==='R36-296'?'Inquiry G · port by opposition · fit estimated':id==='R36-297'?'Inquiry G · starboard stated · fit estimated':
+     ['R36-332','R36-333'].includes(id)?'Comparative E · wash place proposed':
+     deck==='E'&&/^E-([1-9]|1[0-24-9]|2[01])$/.test(name)?'White Star 004 · numbered room · width and swing inferred':
      id==='R36-331'?'White Star 004 · stewardess · furnishings unknown':/^R36-1(3[7-9]|40)$/.test(id)?'Provisional direct room · allocation unresolved':deck==='A'?'14b · A Deck volume · furnishing pending':lower?'Fitted lower compartment':'B Deck fitted plan'
    const counts={}
    for(const row of fixtures)counts[row[5]]=(counts[row[5]]||0)+1

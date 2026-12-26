@@ -323,9 +323,9 @@ D062,D,First-class dining saloon aft · starboard,sampled,d,5,98.901
 D063,D,No. 3 uptake and fans,void,,,
 D064,D,First-class pantry and serving room · starboard,sampled,d,4.48,107.646
 E001,E,Forepeak stores,sampled,E,1.22,-27.58
-E002,E,Trimmers’ watch · forward,sampled,E,-2.93,-16.579
-E003,E,Trimmers’ watch · port,sampled,E,-0.215,-11.29
-E004,E,Trimmers’ watch · starboard,sampled,E,0.215,-11.29
+E002,E,Trimmers’ watch · forward,sampled,E,-0.0,-21.829
+E003,E,Trimmers’ watch · port,sampled,E,-3.862,-12.695
+E004,E,Trimmers’ watch · starboard,sampled,E,3.862,-12.695
 E005,E,Seamen’s quarters,sampled,E,-4.43,4.806
 E006,E,Firemen’s stair and hatch trunk,sampled,E,-2.745,-0.32
 E007,E,Crew washrooms and lavatories,sampled,E,5.183,-5.46
@@ -1129,3 +1129,10 @@ E109,E,E-12,sampled,E,5.988,36.4
 E110,E,E-14,sampled,E,5.934,39.5
 E111,E,E-15,sampled,E,5.961,42.6
 E112,E,Stewardess,sampled,E,5.988,45.48
+E113,E,No. 1 hatch clearance,void,,,
+E114,E,Forward trimmers’ passage,sampled,E,-0.0,-16.656
+E115,E,Port hatch passage,sampled,E,-2.93,-14.594
+E116,E,Starboard hatch passage,sampled,E,2.93,-14.594
+E117,E,Firemen’s spiral landing,sampled,E,0,-11.29
+E118,E,Port crew wash place,sampled,E,-3.919,-11.14
+E119,E,Starboard crew wash place,sampled,E,3.919,-11.14

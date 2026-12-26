@@ -539,7 +539,7 @@ X1062,Moving assembly,D,126.11,8.4,Larder,D029 D035,model · comparative service
 X1063,Moving assembly,D,143,6.52,Dispensary and surgery,D080 D038,model · comparative service fit inferred,401,ServiceLeaf,,No reflected match
 X1064,Moving assembly,D,208.58,-4.4,D Deck · Port after stair return,D055 D057,model · comparative D plan · swing and width inferred,1454,LowerLeaf,X1065,Matching families
 X1065,Moving assembly,D,208.58,4.4,D Deck · Starboard after stair return,D056 D057,model · comparative D plan · swing and width inferred,1455,LowerLeaf,X1064,Matching families
-X1067,Estimated access reservation,E,-16.35,-2.97,Trimmers’ watch · forward,E002 E003,inferred,,,,No reflected match
+X1067,Moving assembly,E,-21.65,0,Trimmers’ watch · forward,E002 E114,Inquiry · comparative E · watch boundaries and doors fitted,1060,LowerLeaf,,Centreline
 X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
 X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,inferred,,,,Centreline
 X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · forward door · comparative plan,1019,LowerLeaf,,No reflected match
@@ -996,3 +996,7 @@ X1779,Moving assembly,E,36.4,6.18,E Deck · E-12,E016 E109,White Star 004 · doo
 X1780,Moving assembly,E,39.5,6.18,E Deck · E-14,E016 E110,White Star 004 · doorway position and hand fitted,1578,LowerLeaf,,No reflected match
 X1781,Moving assembly,E,42.6,6.18,E Deck · E-15,E016 E111,White Star 004 · doorway position and hand fitted,1579,LowerLeaf,,No reflected match
 X1782,Moving assembly,E,45.48,6.18,E Deck · Stewardess,E016 E112,White Star 004 · doorway position and hand fitted,1580,LowerLeaf,,No reflected match
+X1783,Moving assembly,E,-12.695,-3.69,Trimmers’ watch · port,E003 E115,Inquiry · comparative E · watch boundaries and doors fitted,1058,LowerLeaf,X1784,Matching families
+X1784,Moving assembly,E,-12.695,3.69,Trimmers’ watch · starboard,E004 E116,Inquiry · comparative E · watch boundaries and doors fitted,1059,LowerLeaf,X1783,Matching families
+X1788,Moving assembly,E,-11.14,-3.69,Port crew wash place,E117 E118,Comparative E · crew wash place inferred · fittings and door estimated,1581,LowerLeaf,X1789,Matching families
+X1789,Moving assembly,E,-11.14,3.69,Starboard crew wash place,E117 E119,Comparative E · crew wash place inferred · fittings and door estimated,1582,LowerLeaf,X1788,Matching families
