@@ -26,3 +26,9 @@ Each fitting stays with its origin, even across a nominal boundary. The loader u
 ## Checks
 
 After exporting, run `node viewer/check-77.mjs` for the partition comparison. All 478,472 regrouped amidships triangles must match the unsplit export in position, winding, material, multiplicity and delivered normals. Run `node viewer/check-383.mjs` for stokehold coverage, open rooms and three walking time steps at both eye heights. For cold-cache browser walks run `node viewer/test-228.mjs https://rmstitanic.app/explore/ --quick --amidships` and repeat with `--compact`. The tests check the requests, loading guard, reversals and movement at 6×.
+
+## Crossing the forward boundary in No. 4 boiler room
+
+The [boiler schedule](https://github.com/lumocraftworks/titanic/blob/d7a41385b2814de510bc36825bcf647d9c980777/exterior/machinery48.py) puts the centre of the fourth bank at station 66.0676 m. The [forward firing floor](https://rmstitanic.app/explore/?start=BOILER4) starts its inspection at 59.8124 m, beyond the usual two-metre overlap at 65 m. Require the bank's amidships group as soon as the walker enters the compartment. This prevents the loading guard clearing before the firing fronts are available.
+
+The original tests for studies 92, 96 and 100 opened only the hold files. After the split, the first test missed the 45-inch bores. The revised checks use the viewer's engine-level selection across all stations and retain the measurements for all 159 bores, 318 pulls, 53 dial and tube pairs and 11 receivers.

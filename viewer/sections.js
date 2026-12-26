@@ -22,3 +22,15 @@ export function deckPieces(decks,region,height,margin=()=>deckMargin,station,rea
    return height>=bottom-distance&&height<=top+distance
  })
 }
+
+// The owner of a boiler bank follows its centre, not its forward
+// bulkhead. Require the owner on entry, including the forward stokehold.
+export function plantRegion(nav,level,s){
+ if(level==='ER'){
+   if(s>=116)return 'after'
+   const bank=nav.boilerBanks.find(([,start,end])=>s>=start&&s<=end)
+   if(bank&&bank[3]>=sections.amidships[0])return 'amidships'
+ }
+ if(level==='EP'||(typeof level==='number'&&nav.stairs[level][1]==='ER'))return 'after'
+ return null
+}

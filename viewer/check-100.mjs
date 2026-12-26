@@ -3,9 +3,11 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Vector3} from 'three'
 import {nav,q,clear,move} from './walk.js'
+import {deckPieces} from './sections.js'
+const decks=JSON.parse(readFileSync('dist/form/decks.json'))
 const meshes=[]
-for(const region of ['bridge','amidships','after']){
- const b=readFileSync('dist/form/'+region+'-deck-hold.glb')
+for(const region of ['bridge','amidships','after'])for(const file of deckPieces(decks,region,q.levels.ER+1.65)){
+ const b=readFileSync('dist/form/'+file+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{

@@ -1,3 +1,4 @@
+import {plantRegion} from './sections.js'
 import {comparison350} from './compare350.js'
 import {locationMenu,locationLink,readLocation,walkLink,readWalk} from './location.js'
 import {departure as walkStart,instruction,stepRoute} from './promenade.js'
@@ -718,12 +719,12 @@ async function init(){
    const guiding=tour&&!tour.paused&&!dialog()&&!climb
    const velocity=guiding?-Math.cos(yaw)*travelSpeed(paceNow):overview||climb?0:travelSpeed(paceNow)*(s*Math.sin(yaw)-f*Math.cos(yaw))/Math.max(1,Math.hypot(f,s))
    // The engine floor starts 8 m before the rest of the after section.
-   const plant=(pos.level==='ER'&&-pos.y>=116)||pos.level==='EP'||(typeof pos.level==='number'&&nav.stairs[pos.level][1]==='ER')
+   const plant=plantRegion(nav,pos.level,-pos.y)
    // A jump changes the walking position before this frame updates the camera.
    lifts.step(Math.min(.33,elapsed),overview||climb||tour,dialog()||document.hidden)
    const height=lifts.loadingHeight(eye)??(overview?null:climb?camera.position.y:floor(pos.x,pos.y,pos.level)+eye)
    const lateral=overview||climb||lifts.active?0:travelSpeed(paceNow)*(s*Math.cos(yaw)+f*Math.sin(yaw))/Math.max(1,Math.hypot(f,s))
-   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant?'after':null,height,{x:pos.x,lateral,level:pos.level,target})
+   const ready=manager.update(detail?focus:-pos.y,overview&&!detail,compact,camera.position,velocity,plant,height,{x:pos.x,lateral,level:pos.level,target})
    lifts.ready(ready)
    $('notice').hidden=ready
    if(!$('stats').hidden)$('stats').dataset.stream=JSON.stringify(streamReport())

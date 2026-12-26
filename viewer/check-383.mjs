@@ -1,7 +1,7 @@
 // Check the player's selection as well as the byte comparison in check-375.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {deckPieces} from './sections.js'
+import {deckPieces,plantRegion} from './sections.js'
 import {floor,nav,walk,useDoorCollision,views,shortcuts} from './walk.js'
 import {doorSystem} from './doors.js'
 
@@ -23,6 +23,16 @@ for(const [name,[lo,hi,a,b]] of Object.entries(decks.amidships)){
  }
 }
 assert(faces>=5)
+// Require No. 4's firing fronts before dismissing the loading guard.
+// The forward floor lies outside the normal two-metre overlap.
+for(const code of ['BOILER4','FIRE76','LADDER4P','LADDER4S']){
+ const [,x,y,,,level]=views[shortcuts.indexOf(code)]
+ assert.equal(plantRegion(nav,level,-y),'amidships')
+ for(const eye of [1.15,1.65])
+   assert(select(floor(x,y,level)+eye,-y).includes(prefix+'fit-fire7'))
+}
+assert.equal(plantRegion(nav,'B',59.81),null)
+assert.equal(plantRegion(nav,'ER',120),'after')
 for(const s of [76,90,105]){
  for(const eye of [1.15,1.65]){
    const lounge=select(floor(0,-s,'A')+eye,s)
