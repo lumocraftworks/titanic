@@ -192,6 +192,14 @@ def generate(q,box,face,rings,rail,sec,width,fore):
         for z,h in [(Z['A'],1.01),(4.92,.6)]:
             box('shell','chalk',side*13.12,(a+b)/2,z,.12,b-a,h)
         box('shell','chalk',side*13.12,(b+170.4)/2,Z['A'],.128,170.4-b,1.051)
+        # Open promenade fascia. Return the lower edge at the transverse
+        # beam flanges and stop against the expansion joint cover.
+        joint=q.expansion[1]
+        for first,last in [(b,joint-.092),(joint+.092,165.4)]:
+            cuts=[first]+[s for s,_ in q.sheer if first<s<last]+[last]
+            for u,v in zip(cuts,cuts[1:]):
+                box('shell','chalk',side*13.174,(u+v)/2,Z['T']-.256,.026,v-u,.256)
+                box('shell','chalk',side*13.137,(u+v)/2,Z['T']-.268,.104,v-u,.014)
         for i in range(q.promenadeBays+1):
             station=b+i*(165.4-b)/q.promenadeBays
             if abs(station-q.expansion[1])<.4:continue

@@ -45,7 +45,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     pair(d,24,27.04,3.04,13.18,'O|Bridge access')
     pair(d,27.04,48,6.95,13.18,'O|Officers’ walk and forward boats')
     for i,name,k,a,b,l,r in sorted(quarters):
-        if i<=33:one(d,a,b,l,r,k+'|'+name+('' if i not in (15,16) else '|!f'+str(2.19 if i==15 else -2.19)))
+        if i<=33:one(d,a,b,l,r,k+'|'+name+('' if i not in (15,16) else '|!f'+str(1.89 if i==15 else -2.19)))
     one(d,48,59.75,-7.714,7.714,'R|Forward Grand Staircase head|!p58.23|!s58.23')
     pair(d,48,59.75,7.714,13.18,'O|Forward first-class promenade')
     full(d,59.75,62,'O|First-class crosswalk')

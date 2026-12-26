@@ -325,3 +325,5 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Forward F Deck lights](sprint489.md) reveal a discrepancy between the fitted side passages and the comparative plate. Register both sides alongside the berth counts before moving partitions.
 * [D-42 grip clearance](sprint490.md) checks full door hardware against furniture. Extend the paired sweeps to cabinet doors in connected suites.
 * [Compressed family rankings](sprint491.md) put furnace fittings first among local candidates. Trial complete files and restored face references before changing delivery.
+
+* [Forward stair headroom, pilot door and A Deck beam ends](boat-deck-review.md) records the three viewer reports. A dimensioned longitudinal section is still needed to establish the historic ceiling heights.

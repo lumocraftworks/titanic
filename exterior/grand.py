@@ -335,6 +335,11 @@ def finish(q,batches,deck):
         if fore:
             from entrance241 import ceiling
             ceiling(roof,w,a,b,start,end,centre)
+            # The approach rises toward the bow. Carry both soffits, ribs
+            # and the springing together, like the weather cover in roof274.
+            for (region,material,*names),(verts,faces) in batches.items():
+                if names and names[0] in (roof.name,ribs.name):
+                    verts[:]=[(x,y,z+deck(0,-y,top)-roof.origin.z) for x,y,z in verts]
             a,b,w=stair_bounds
         else:
             for side in [-1,1]:

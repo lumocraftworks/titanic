@@ -226,8 +226,12 @@ for(const offset of (nav.divided.includes(idx)?[-1,-.8,.8,1]:[0,-.12,.12])){
 }
 roundTrip([[-4.65,22.45,'T'],[-4.65,25.425,'T'],[-1.24,25.425,'T'],[-1.24,26.65,'T'],
            [1.24,26.65,'T'],[1.24,25.425,'T'],[4.65,25.425,'T'],[4.65,22.45,'T']])
-for(const sign of [-1,1])roundTrip([[sign*13.22,q.wingCab,'T'],[sign*4.81,q.wingCab,'T'],
- [sign*4.81,25.425,'T'],[sign*2.10,25.425,'T'],[sign*2.10,29.57,'T']])
+for(const sign of [-1,1]){
+ // Approach the chart table 90 mm inboard of the doorway centre to clear the locker handle.
+ const x=sign>0?nav.leaves.find(d=>d.gate55==='X774').x:-2.10
+ roundTrip([[sign*13.22,q.wingCab,'T'],[sign*4.81,q.wingCab,'T'],
+  [sign*4.81,25.425,'T'],[x,25.425,'T'],[x,29.57,'T']])
+}
 for(const sign of [-1,1])roundTrip([[sign*1.24,25.425,'T'],[sign*4.81,25.425,'T'],
  [sign*4.81,q.wingCab,'T'],[sign*13.22,q.wingCab,'T']])
 for(const sign of [-1,1])assert(!clear(sign*8.9,-24.32,'T'))

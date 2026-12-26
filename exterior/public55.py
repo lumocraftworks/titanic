@@ -1,5 +1,6 @@
 """Moving public-room screens. Sources and assumptions in Study 55."""
 from fittings import Parts
+from officers import wheel_door
 from doors29 import record, leaves
 from dining_profile import height
 from passage import branches
@@ -77,7 +78,7 @@ def fit(q,nav,batches,deck):
     for j,side in enumerate((-1,1)):
         _,end,x,w=q.court
         opening(788+j,('A',end,side*x,w,'Verandah café','s'),'slide',True)
-        opening(775-j,('T',28.32,side*2.19,.84,'Pilot room' if j else 'Chart room','s'),hand=-side,h=1.99)
+        opening(775-j,('T',28.32,wheel_door(side),.84,'Pilot room' if j else 'Chart room','s'),hand=-side,h=1.99)
         opening(772+j,('T',25.425,side*2.99,.99,'Wheelhouse','x'),toward=-side,h=1.99)
         opening(780+j,('T',162.595,side*3.05,1.89,'Second-class stair head','x'),'pair',toward=side,h=1.95)
         opening(803+j,('C',182.85,side*12.015,1.19,'After well return','s'),hand=-side,toward=-1,h=2.06)

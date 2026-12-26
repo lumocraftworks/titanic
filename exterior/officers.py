@@ -2,13 +2,18 @@
 from fittings import Parts
 from joinery import door, frame, paired_door
 
+# Pilot door swings inboard of the berth. Its centre is a fit, not a surveyed offset.
+def wheel_door(side):
+    return 1.89 if side>0 else -2.19
+
 def rooms(q,solid,box):
     hand,depth=q.chart
     a,b=28.32,28.32+depth
-    for l,r in [(-3.04,-2.61),(-1.77,1.77),(2.61,3.04)]:
+    port,starboard=wheel_door(-1),wheel_door(1)
+    for l,r in [(-3.04,port-.42),(port+.42,starboard-.42),(starboard+.42,3.04)]:
         solid('T',a-.052,a+.052,l,r,2.87)
     for side in [-1,1]:
-        box('shell','chalk',side*2.19,a,q.levels['T']+2.04,.84,.104,.83)
+        box('shell','chalk',wheel_door(side),a,q.levels['T']+2.04,.84,.104,.83)
     solid('T',a,b,-.045,.045,2.87)
     solid('T',a,b,*sorted([-.61*hand,-.04*hand]),2.87)
     # Chart table, shallow locker and pilot berth share their walking footprints.
@@ -23,7 +28,7 @@ def fit(q,batches,deck):
     def part(name,x,s,z=0,axis=(1,0)):
         return Parts(batches,name,'bridge',(x,s,deck(x,s,'T')+z),axis)
     for side in (-1,1):
-        jamb=part('WheelDoor',side*2.19,a)
+        jamb=part('WheelDoor',wheel_door(side),a)
         jamb.box('iron',0,0,0,.93,.168,.03,True)
         jamb.box('deck',0,0,2.036,.98,.169,.075,True)
         for j in (-1,1):

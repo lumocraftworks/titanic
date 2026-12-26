@@ -128,7 +128,7 @@ for(const s of [64.9,65.1])for(const sign of [-1,1])for(const h of [1.12,1.68]){
    await new Promise(resolve=>setTimeout(resolve,20))
  }
  manager.closeDetail(eye)
- for(const [file,i] of [['fine-bridge',11],['fine-amidships',12]]){
+ for(const [file,i] of [['fine-bridge-high',11],['fine-amidships',12]]){
    const t=48.87+1.3716*i
    const p=new Vector3(sign*12.77,floor(13.12,-t,'A')+1.052,t+.32)
    const ray=new Raycaster(p,new Vector3(sign,0,0),0,.28)

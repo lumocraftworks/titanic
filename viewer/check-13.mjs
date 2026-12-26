@@ -1,3 +1,4 @@
+import {detailGroup} from './sections.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DoubleSide,Raycaster,Vector3} from 'three'
@@ -17,7 +18,7 @@ for(const file of assets){
  scene.traverse(mesh=>{
    if(!mesh.isMesh)return
    if(mesh.userData.name)names.set(mesh.userData.name,file)
-   if(file==='fine-bridge'&&mesh.userData.name?.includes('.Detail.Stair.')){
+   if(detailGroup(file)==='fine-bridge'&&mesh.userData.name?.includes('.Detail.Stair.')){
      mesh.material.side=DoubleSide
      rails.push(mesh)
    }
@@ -41,7 +42,7 @@ for(const part of ['Caulking','Face','Housing','Chairs']){
 }
 for(const section of ['bridge','after']){
  for(const part of ['Retainers','Quadrant']){
-   assert([...names].some(([n,file])=>n.includes('.Detail.'+part+'.')&&file==='fine-'+section),part)
+   assert([...names].some(([n,file])=>n.includes('.Detail.'+part+'.')&&detailGroup(file)==='fine-'+section),part)
  }
 }
 for(const [key,[a,run,w,len]] of Object.entries(q.grand)){

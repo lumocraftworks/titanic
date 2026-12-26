@@ -586,7 +586,7 @@ A,port,52.985,-13.120,2.908,0.928,1.100,,shell.Sash.pane,component,4,sprint219,e
 A,starboard,52.985,13.120,2.908,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,port,59.100,-8.685,2.778,0.800,1.560,,shell.GrandBay.glass,component,4,sprint274,forward staircase
 A,starboard,59.100,8.685,2.778,0.800,1.560,,shell.GrandBay.glass,component,4,sprint274,forward staircase
-T+,centre,60.095,0.000,6.519,8.085,0.540,,bridge.Grand.Cupola.forward.glass,component,,sprint14,dome envelope
+T+,centre,60.095,0.000,6.484,8.085,0.619,,bridge.Grand.Cupola.forward.glass,component,,sprint14,dome envelope
 F,port,53.700,-13.896,-10.992,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 C,port,53.700,-14.000,-2.422,0.432,0.559,0.700,shell.CabinReveal.pane,through,,,
 F,starboard,53.700,13.896,-10.992,0.323,0.323,0.380,shell.Lights.glass,surface,5,,

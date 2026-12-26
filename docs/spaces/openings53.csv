@@ -412,8 +412,8 @@ X770,Open cab arch,Boat,22.915,-12.33,Wing cab · port,Boat002 Boat004,model,,,X
 X771,Open cab arch,Boat,22.915,12.33,Wing cab · starboard,Boat003 Boat005,model,,,X770,Check both openings
 X772,Moving assembly,Boat,25.425,-3.04,Wheelhouse,Boat007 Boat008,model,1348,Panel55,X773,Matching families
 X773,Moving assembly,Boat,25.425,3.04,Wheelhouse,Boat007 Boat009,model,1361,Panel55,X772,Matching families
-X774,Moving assembly,Boat,28.32,2.19,Pilot room,Boat015 Boat007,model,1360,Panel55,X775,Matching families
-X775,Moving assembly,Boat,28.32,-2.19,Chart room,Boat016 Boat007,model,1347,Panel55,X774,Matching families
+X774,Moving assembly,Boat,28.32,1.89,Pilot room,Boat015 Boat007,model,1360,Panel55,,No reflected match
+X775,Moving assembly,Boat,28.32,-2.19,Chart room,Boat016 Boat007,model,1347,Panel55,,No reflected match
 X776,Moving assembly,Boat,58.23,-7.714,Forward Grand Staircase head,Boat034 Boat035,model,757 758,GrandEntry GrandEntry,X777,Matching families
 X777,Moving assembly,Boat,58.23,7.714,Forward Grand Staircase head,Boat034 Boat036,model,759 760,GrandEntry GrandEntry,X776,Matching families
 X778,Moving assembly,Boat,66.8996,8.46,Gymnasium,Boat040 Boat041,model,64,GymEntry,,No reflected match

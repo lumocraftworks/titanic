@@ -51,7 +51,7 @@ const manager=await stream(new Scene(),{shadowMap:{}})
 for(const [section,id] of [['bridge',3],['after',11]]){
  const [,x,s]=nav.boats.find(([n])=>n===id)
  const eye=new Vector3(x,6,s)
- const key='fine-'+section
+ const key='fine-'+section+'-high'
  for(let n=0;n<150&&!manager.live.has(key);n++){
    manager.update(s,false,true,eye)
    await new Promise(r=>setTimeout(r,15))

@@ -23,10 +23,10 @@ Port244.E,88813,4786,5514
 HallDuplex,45715,4596,4596
 Accommodation.Press.C,20882,4551,4267
 BoilerFeed64,40332,4549,4878
+Panel55,47002,4470,5597
 AshEjector,18274,4387,5406
 Seamen171,41928,4293,6589
 Dresser195,71739,4269,5912
-Panel55,46780,4264,5425
 PlantTurbine,38301,4134,4134
 Accommodation.Sofa.B,45749,4105,5412
 LiftArch,23102,3893,3893
@@ -183,7 +183,6 @@ Detail.NapierBrake,13483,889,889
 Funnel.4,18613,884,884
 FanPlate80,1679,879,879
 FanLight,1973,871,871
-Grand.Cupola.forward,136420,870,870
 OilBank166,5658,862,862
 Windlass,10415,860,860
 Detail.Sockets.176,1706,859,859
@@ -434,6 +433,7 @@ Cabin26Threshold,1063,328,328
 Detail.DoorTrim.ThirdSide,3834,327,327
 GangwayDogs,3359,327,327
 Funnel.2,18509,324,324
+Grand.Cupola.forward,141205,324,324
 ShelterStringer,4254,323,323
 Detail.Quadrant.Davit.07.1,3097,322,322
 Parlour.TeaTable,1795,322,322
@@ -473,7 +473,6 @@ Detail.Tackle.Davit.06.1,5687,293,293
 Detail.Craft.Detail.Stair.68,11289,292,292
 Detail.Quadrant.Davit.06.1,3058,292,292
 Detail.DoorTrim.EndLeaf,5291,291,666
-WheelDoor,657,291,291
 BasinMirror370,8095,289,289
 D357Berths,3891,289,289
 Shell / Funnel.1,32569,289,289
@@ -487,6 +486,7 @@ Gudgeons,3909,281,281
 Shell / HouseLeaf,1576,281,281
 Detail.Tackle.Davit.06.-1,5709,280,280
 EngineLight,2830,278,278
+WheelDoor,668,278,278
 Detail.Quadrant.Davit.04.-1,2956,275,275
 Detail.Tackle.Davit.08.-1,5533,275,275
 GrandService,2039,275,275
@@ -1047,7 +1047,7 @@ Detail.Craft.Detail.Stair.61,11229,0,0
 Detail.Craft.Detail.Stair.62,11179,0,0
 Detail.Craft.Detail.Stair.63,33965,0,0
 Detail.Craft.Detail.Stair.66,34399,0,0
-Detail.Craft.Grand.Cupola.forward,113156,0,0
+Detail.Craft.Grand.Cupola.forward,116612,0,0
 Detail.Gunwale.Boat.09,9308,0,0
 Detail.Gunwale.Boat.10,9361,0,0
 Detail.Gunwale.Boat.11,9081,0,0
@@ -1164,7 +1164,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1219204,0,0
+Shell / chalk,1222814,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
