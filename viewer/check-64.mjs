@@ -6,8 +6,8 @@ import {Vector3,Box3} from 'three'
 import {nav,clear,q,floor,move} from './walk.js'
 
 const groups=new Map()
-for(const zone of ['after','amidships','bridge']){
- const b=readFileSync('dist/form/'+zone+'-deck-hold.glb')
+for(const zone of ['after-deck-hold','after-deck-engine','amidships-deck-hold','bridge-deck-hold']){
+ const b=readFileSync('dist/form/'+zone+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{

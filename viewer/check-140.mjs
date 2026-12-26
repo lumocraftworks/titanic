@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Vector3} from 'three'
 import {clear,move,q} from './walk.js'
 
-const bytes=readFileSync('dist/form/after-deck-hold.glb')
+const bytes=readFileSync('dist/form/after-deck-engine.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
 scene.updateMatrixWorld(true)
 const parts=new Map()

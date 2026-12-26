@@ -463,9 +463,9 @@ F052,F,Third-class galley,sampled,m,6.175,110.92
 F053,F,Engineering officers,sampled,l,-11.09,135.78
 F054,F,Reciprocating engine casing,void,,,
 F055,F,Assistant engineers,sampled,l,12.88,140.08
-F056,F,Second-class port cabins,sampled,l,-6.78,158.239
+F056,F,Second-class port cabins,sampled,l,-6.217,157.39
 F057,F,Turbine casing,void,,,
-F058,F,Second-class starboard cabins,sampled,l,6.78,158.239
+F058,F,Second-class starboard cabins,sampled,l,6.186,157.39
 F059,F,Longitudinal alley · port,sampled,l,-3.154,163.32
 F060,F,Longitudinal alley · starboard,sampled,l,3.154,163.32
 F061,F,Second-class forward rooms · port,sampled,l,-10.28,162.13
@@ -1195,3 +1195,4 @@ F102,F,Third-class cabin beside casing · starboard 4,sampled,f,4.03,33.328
 F103,F,Third-class cabin beside casing · starboard 5,sampled,f,4.03,36.655
 F104,F,Unassigned cell beside fans · port,void,,,
 F105,F,Unassigned cell beside fans · starboard,void,,,
+F106,F,Locker passage ahead of M,sampled,l,-3.696,157.658

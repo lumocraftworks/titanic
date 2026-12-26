@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 845" role="img" aria-labelledby="title desc">
+<title id="title">F Deck port linen rooms · six lights and two bulkhead alignments</title>
+<desc id="desc">The upper F estimate crosses the last shelf. Light 609 would fall outside these rooms in that interpretation. The openings stay at fixed hull stations in both readings.</desc>
+<rect width="1100" height="845" fill="#fbfaf5"/>
+<g font-family="system-ui, sans-serif" fill="#173547">
+<text x="52" y="48" font-size="29" font-weight="700">Linen rooms · F Deck port</text>
+<text x="52" y="80" font-size="16">Bow to left · Stations in metres aft · Openings share the same positions in both readings</text>
+<text x="52" y="120" font-size="17" font-weight="650">Upper bulkhead reading</text>
+<rect x="74.5" y="135" width="427.94" height="40" fill="#d7e6e8" stroke="#fff"/><text x="288.47" y="161" font-size="15" text-anchor="middle">Drying room</text>
+<rect x="502.44" y="135" width="151.30" height="40" fill="#f3dfbe" stroke="#fff"/><text x="578.09" y="161" font-size="15" text-anchor="middle">Soiled linen</text>
+<rect x="653.74" y="135" width="136.16" height="40" fill="#c9dcce" stroke="#fff"/><text x="721.8199999999999" y="161" font-size="15" text-anchor="middle">Linen</text>
+<rect x="789.9" y="135" width="140.48" height="40" fill="#b4d3c1" stroke="#fff"/><text x="860.14" y="161" font-size="15" text-anchor="middle">Linen</text>
+<text x="74.5" y="196" font-size="14" text-anchor="middle">E 37.72</text>
+<text x="502.44" y="196" font-size="14" text-anchor="middle">45.95</text>
+<text x="653.74" y="196" font-size="14" text-anchor="middle">48.86</text>
+<text x="789.9" y="196" font-size="14" text-anchor="middle">51.48</text>
+<text x="930.38" y="196" font-size="14" text-anchor="middle">F 54.18</text>
+<circle cx="239.8" cy="175" r="5" fill="#126478"/>
+<circle cx="619.4" cy="175" r="5" fill="#126478"/>
+<circle cx="715.6" cy="175" r="5" fill="#126478"/>
+<circle cx="811.8" cy="175" r="5" fill="#126478"/>
+<circle cx="905.4" cy="175" r="5" fill="#126478"/>
+<circle cx="1001.6" cy="175" r="5" fill="#9f4625"/>
+<text x="52" y="241" font-size="17" font-weight="650">Lower bulkhead reading</text>
+<rect x="122.05" y="256" width="451.71" height="40" fill="#d7e6e8" stroke="#fff"/><text x="347.905" y="282" font-size="15" text-anchor="middle">Drying room</text>
+<rect x="573.76" y="256" width="159.70" height="40" fill="#f3dfbe" stroke="#fff"/><text x="653.61" y="282" font-size="15" text-anchor="middle">Soiled linen</text>
+<rect x="733.46" y="256" width="143.73" height="40" fill="#c9dcce" stroke="#fff"/><text x="805.325" y="282" font-size="15" text-anchor="middle">Linen</text>
+<rect x="877.19" y="256" width="148.29" height="40" fill="#b4d3c1" stroke="#fff"/><text x="951.335" y="282" font-size="15" text-anchor="middle">Linen</text>
+<text x="122.05" y="317" font-size="14" text-anchor="middle">E 38.64</text>
+<text x="573.76" y="317" font-size="14" text-anchor="middle">47.32</text>
+<text x="733.46" y="317" font-size="14" text-anchor="middle">50.39</text>
+<text x="877.19" y="317" font-size="14" text-anchor="middle">53.16</text>
+<text x="1025.48" y="317" font-size="14" text-anchor="middle">F 56.01</text>
+<circle cx="239.8" cy="296" r="5" fill="#126478"/>
+<circle cx="619.4" cy="296" r="5" fill="#126478"/>
+<circle cx="715.6" cy="296" r="5" fill="#126478"/>
+<circle cx="811.8" cy="296" r="5" fill="#126478"/>
+<circle cx="905.4" cy="296" r="5" fill="#126478"/>
+<circle cx="1001.6" cy="296" r="5" fill="#9f4625"/>
+<text x="52" y="368" font-size="17" font-weight="650">Current model · Aisle between shelves and ship’s side</text>
+<rect x="131.64" y="434" width="887.12" height="354.64" fill="#fff" stroke="#173547" stroke-width="3"/><path d="M575.2 434 V788.64" stroke="#173547" stroke-width="3"/>
+<rect x="216.92" y="480.28" width="77.0" height="167.4" fill="#d7e6e8"/><text x="255.4" y="569.0" font-size="14" text-anchor="middle">Drying</text>
+<rect x="412.96" y="480.28" width="77.0" height="167.4" fill="#d7e6e8"/><text x="451.44" y="569.0" font-size="14" text-anchor="middle">Drying</text>
+<rect x="770.72" y="489.12" width="100.9" height="35.4" fill="#c9dcce"/><text x="821.16" y="511.8" font-size="14" text-anchor="middle">Shelf</text>
+<rect x="901.76" y="489.12" width="100.9" height="35.4" fill="#c9dcce"/><text x="952.2" y="511.8" font-size="14" text-anchor="middle">Shelf</text>
+<rect x="653.2" y="626.92" width="48.9" height="58.2" fill="#f3dfbe"/><text x="677.64" y="661.04" font-size="14" text-anchor="middle">Bin</text>
+<rect x="653.2" y="503.68" width="48.9" height="58.2" fill="#f3dfbe"/><text x="677.64" y="537.8" font-size="14" text-anchor="middle">Bin</text>
+<path d="M331.97 788.64h42.9" stroke="#fff" stroke-width="6"/><path d="M331.97 788.64v-42.9" stroke="#173547" stroke-width="2"/>
+<path d="M775.53 788.64h42.9" stroke="#fff" stroke-width="6"/><path d="M775.53 788.64v-42.9" stroke="#173547" stroke-width="2"/>
+<text x="239.8" y="418" font-size="16" font-weight="700" fill="#126478" text-anchor="middle">474</text><circle cx="239.8" cy="434" r="7" fill="#126478"/>
+<text x="619.4" y="418" font-size="16" font-weight="700" fill="#126478" text-anchor="middle">538</text><circle cx="619.4" cy="434" r="7" fill="#126478"/>
+<text x="715.6" y="418" font-size="16" font-weight="700" fill="#126478" text-anchor="middle">558</text><circle cx="715.6" cy="434" r="7" fill="#126478"/>
+<text x="811.8" y="418" font-size="16" font-weight="700" fill="#126478" text-anchor="middle">576</text><circle cx="811.8" cy="434" r="7" fill="#126478"/>
+<text x="905.4" y="418" font-size="16" font-weight="700" fill="#126478" text-anchor="middle">589</text><circle cx="905.4" cy="434" r="7" fill="#126478"/>
+<text x="1001.6" y="418" font-size="16" font-weight="700" fill="#9f4625" text-anchor="middle">609</text><circle cx="1001.6" cy="434" r="7" fill="#9f4625"/>
+<path d="M930.38 423V791" stroke="#a34d29" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="920.38" y="757" text-anchor="end" fill="#a34d29" font-size="15">Upper F estimate</text>
+<path d="M796.98 812V728.84H725.48V462.6H811.8" stroke="#126478" stroke-width="3" fill="none"/>
+<circle cx="811.8" cy="462.6" r="6" fill="#126478"/>
+<text x="150" y="755" font-size="15">R36-253</text><text x="605" y="755" font-size="15">R36-254</text>
+<text x="781.98" y="819" text-anchor="end" font-size="15" fill="#126478">Walk to light 576</text>
+</g></svg>

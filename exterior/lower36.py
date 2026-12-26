@@ -269,11 +269,12 @@ def build(q,nav,box,batches,deck,face):
         from after159 import fit as aft_fit
         aft_fit(w)
         w.slab(158.43,160.04,4.33,7.5)
-        w.end(158.43,2.9,6.08);w.end(160.04,4.33,7.5);w.side(7.5,158.43,160.04)
+        w.end(160.04,4.33,7.5);w.side(7.5,158.43,160.04)
         w.slab(141.24,158.43,6.08,7.5)
-        w.side(6.08,141.24,158.43);w.end(141.24,6.08,7.5)
+        w.end(141.24,6.08,7.5)
+        from m504 import approach
         w.branches(141.24,158.43,7.5,13.36,3,2,'Second-class room',
-                   fore+[(3.58,163.32),(3.58,159.21),(6.78,159.21)],6.78)
+                   approach(w),6.78)
     working(ctx)
     service(ctx)
     forward(ctx)

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">The transverse F Deck passage ahead of bulkhead M</title>
+<desc id="desc">Forward is up. Both banks of second-class rooms join a single port door. Seven locker fronts face the stair enclosure.</desc>
+<rect width="960" height="520" fill="#faf7ef"/>
+<g fill="#193845" font-family="system-ui,sans-serif">
+<text x="60" y="44" font-size="25" font-weight="650">504   /   One crossing for two cabin banks</text>
+<g font-size="16"><text x="60" y="78">PORT</text><text x="480" y="78" text-anchor="middle">↑ FORWARD</text><text x="900" y="78" text-anchor="end">STARBOARD</text></g>
+<g transform="translate(480 268) scale(56)" stroke="#193845" stroke-width=".055" fill="#dee4e4">
+<path d="M-7.5 -3V1.6H-4.33V2.8M7.5 -3V1.6H4.33V2.8" fill="none"/>
+<path d="M-6.08 -3V-1.97H6.08V-3M-2.98 2.8V-.61H2.98V2.8"/>
+<g fill="#f0cc88" stroke-width=".03"><path d="M-3.15 -1.97H5.46V-1.46H-3.15ZM-1.92 -1.97V-1.46M-.69 -1.97V-1.46M.54 -1.97V-1.46M1.77 -1.97V-1.46M3 -1.97V-1.46M4.23 -1.97V-1.46"/></g>
+<path d="M-7.5 0H-4.153M-3.239 0H-2.98M2.98 0H7.5" stroke-width=".105"/>
+<path d="M-5.235 .115H-4.249" stroke="#b34b27" stroke-width=".1"/>
+<path d="M-3.58 2.75V.78H-3.696V-1.04M-6.78 -3V-1.04H6.78V-3" stroke="#00776e" fill="none" stroke-dasharray=".19 .075" stroke-width=".075"/>
+</g>
+<g font-size="16" text-anchor="middle">
+<text x="480" y="138">Turbine casing</text><text x="544" y="178">Seven locker fronts</text>
+<text x="480" y="310">Second-class stair</text>
+<text x="480" y="334">enclosure</text>
+<text x="150" y="301" fill="#b34b27">Parked plate</text><path d="M175 287L204 276" stroke="#b34b27"/>
+<text x="764" y="299">M · solid return</text>
+<text x="207" y="399" fill="#00776e">X170</text><path d="M234 393H273" stroke="#00776e"/>
+</g>
+<path stroke="#193845" stroke-width="2" d="M60 457V465H172V457M116 457V465"/>
+<text x="185" y="469" font-size="15">2 m</text>
+<text x="290" y="469" font-size="15">Passage fitted to the existing stairs. Door travel inferred.</text>
+<text x="60" y="498" font-size="14">Sources   ·   1912 inquiry, US printing p. 14   /   comparative F Deck plate   /   lateral-door table no. 12</text>
+</g></svg>

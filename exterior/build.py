@@ -558,6 +558,9 @@ stern463={
              'Case130','Trim130','SternBerth181','SternEdge181','BerthEdge104','Edge124','WashMount104'},
     'hold':{'HoldFrame204','Brine165','Cold208','Seal161','Hold5','Hold6','TunnelFrame'}
 }
+# Keep whole stationary sets together, including their control faces.
+# The gallery is open to the engine room, so use height alone here.
+engine507={'Protection140','Feeder64','Allen123','Dynamo','Field132','HallDuplex'}
 for region in ('bridge','amidships','after','stern'):
     parts={key:[] for key in ('main','upper','cabins','lower','hold')}
     fittings=[]
@@ -577,6 +580,10 @@ for region in ('bridge','amidships','after','stern'):
             if bottom<=lo and hi<=top:
                 key=label
                 break
+        if region=='after' and ob.name.partition('.')[2].rsplit('.',1)[0] in engine507:
+            assert key=='hold' and hi<=-15.5,ob.name
+            key='engine'
+            parts.setdefault(key,[])
         # Keep the after promenade fittings together over the full B to
         # Boat viewing range, but do not load them in the machinery spaces.
         if region=='after' and ob.name.startswith(('after.Grand.Cupola.','after.A.Wire.','after.Salon.')):
@@ -612,6 +619,8 @@ for region in ('bridge','amidships','after','stern'):
         export(name,objects)
         heights=[(ob.matrix_world @ Vector(corner)).z for ob in objects for corner in ob.bound_box]
         decks[region][name]=[min(heights),max(heights)]
+        if key=='engine':
+            decks[region][name]=[-30,-15.5]
         if key=='weather':
             # Keep the exposed upper works from C and D, even looking up.
             decks[region][name][0]=min(-6,min(heights))

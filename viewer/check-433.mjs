@@ -1,3 +1,4 @@
+import {linen505} from './marks505.mjs'
 import {marks497} from './marks497.mjs'
 import {marks489} from './marks489.mjs'
 import {marks485} from './marks485.mjs'
@@ -116,8 +117,9 @@ const stern=new Map([[1911,1],[1912,5],[1913,47],[1914,43],[1922,2],[1923,6],[19
 const afterE=marks485.filter(([id])=>![1827,1889,1899].includes(id)).map(([id,,,,,atlas,room])=>[id,atlas[0]==='G'?null:room])
 // 489. Six end walls had no assigned room in 433.
 const spurs=marks489.map(([id,,,,,,room])=>[id,room])
-const resolved=new Map([...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
-assert.equal(resolved.size,129)
+const linen=linen505.map(([id,,,,,,room])=>[id,room])
+const resolved=new Map([...linen,...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
+assert.equal(resolved.size,132)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  if(row[0]==='151'){
@@ -132,7 +134,7 @@ assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,94)
+assert.equal(now.length,91)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -147,7 +149,7 @@ for(const row of baseline){
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:14,F:24,G:11})
+assert.deepEqual(counts,{E:14,F:21,G:11})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']

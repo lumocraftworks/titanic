@@ -1,3 +1,4 @@
+import {linen505} from './marks505.mjs'
 import {marks497} from './marks497.mjs'
 import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
@@ -38,7 +39,7 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
  // The hospital and forward E–G banks have deeper sleeves than the original survey.
- const court=marks497.find(row=>row[0]===+id)??marks485.find(row=>row[0]===+id)??marks473.find(row=>row[0]===+id)??marks477.find(row=>row[0]===+id)
+ const court=linen505.find(row=>row[0]===+id)??marks497.find(row=>row[0]===+id)??marks485.find(row=>row[0]===+id)??marks473.find(row=>row[0]===+id)??marks477.find(row=>row[0]===+id)
  const lining=court??marks461.find(row=>row[0]===+id)??marks465.find(row=>row[0]===+id)??marks469.find(row=>row[0]===+id)
  const depth=lining?Math.abs(x)-lining[4]+.04:
    band==='G'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.353:4.633)+.04:

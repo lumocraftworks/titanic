@@ -1743,6 +1743,22 @@ chart492.register(nav,byid,links,spaces,add,fit282)
 assert links[174]['id']=='X175' and links[174]['name']=='N bulkhead'
 links[174].update(spaces=['F059','F064'],points=[['F',177.6244,-3.7338,'l']],width=.9144,
                   grade='Inquiry · single lateral door · port offset and size secondary · parking fitted')
+# 504. The casing ends forward of the stair, with a single gate on port.
+assert links[169]['id']=='X170' and links[169]['name']=='M bulkhead'
+fit282(57,[141.0484,156.46,-6,6],deck='F')
+byid['F057']['grade']='Comparative F · casing step fitted'
+add('F',156.46,157.82,-6,6,'P','Locker passage ahead of M')
+cross=spaces[-1]
+assert cross['id']=='F106'
+byid['F106']=cross
+# The stair intervenes between the two returns. Keep the plot strip rectangular.
+cross.update(returnBox=[157.82,158.422,-6,-3.01],aftBox=[157.82,158.422,3.01,6])
+cross['grade']='Comparative F · passage and lockers · projection fitted'
+links[169].update(spaces=['F106','F059'],points=[['F',158.422,-3.6957,'l']],width=.9144,
+                  grade='Inquiry · single lateral door · port offset and size secondary · parking fitted')
+for code,bank,x in [('X1851','F056',-6),('X1852','F058',6)]:
+    links.append(dict(id=code,kind='open edge',name='Locker passage to '+byid[bank]['name'],
+                      spaces=['F106',bank],points=[['F',157.39,x,'l']],width=.85,grade=cross['grade']))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

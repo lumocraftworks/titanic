@@ -21,6 +21,10 @@ function follow(path,speed){
 }
 useDoorCollision(doors.blocks)
 try{
+ // All 24 turbine-bank rooms approach via the port plate at M.
+ const m=doors.leaves.find(d=>d.gate504==='X170')
+ assert(doors.set(m,true))
+ doors.advance(1)
  for(const line of read('rooms36.csv').trim().split('\n').slice(1)){
    const [id,d,k,use,...fields]=line.split(',')
    if(d!=='F'||use!=='Second-class room')continue
@@ -37,6 +41,10 @@ try{
    assert.equal(paths.length,1,id)
    const [path]=paths,[[X,S]]=path,[u,v]=path.at(-2)
    const [U,V]=path.at(-1)
+   if(group==='F056'||group==='F058'){
+     assert.equal(X,-1.85,id)
+     assert(path.some(([u,s])=>Math.abs(u-m.x)<.0001&&s===157.39),id)
+   }
    assert(Math.abs(X)===1.85&&[162.6,181.72].includes(S)&&path.every(p=>p[2]===k))
    assert(Math.abs(u-x)<.001&&Math.abs(U-x)<.001&&Math.abs(Math.abs(v-s)-.56)<.001&&(V-s)*(v-s)<0,id)
    const leaves=doors.leaves.filter(o=>o.family==='LowerLeaf'&&o.level===k&&Math.hypot(o.x-x,o.s-s)<.001)

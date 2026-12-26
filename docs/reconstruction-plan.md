@@ -346,3 +346,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Four starboard E Deck washstands](sprint501.md) now leave five straight sightlines. Continue with the F Deck working spaces, recording any uncertain room assignment separately.
 * [C-80](sprint502.md) keeps its documented hinge side and clears the bed foot. Continue testing moving furniture against its neighbours in the open position.
 * [Shared furnace parts](sprint503.md) do not recover the extra download against local repetition in any of the seven trials. Measure the local alternative in the browser before changing the viewer.
+
+## Studies 504–507
+
+* [Crossing at M](sprint504.md) gives 24 second-class rooms a route to the stair through one port opening. Reconcile the two reported doors at J against both the galley and passenger approaches.
+* [Linen and mending rooms](sprint505.md) have six direct lights. Keep the ownership of light 609 open until the F partition and frame evidence agree.
+* [Chart locker](sprint506.md) follows the fixed hinge hardware. Check the remaining moving cases against both the adjacent room structure and loose furniture.
+* [After machinery](sprint507.md) now loads independently of the F Deck passages. Keep lengthwise visibility on the gallery and continue comparing actual download and assembly costs.

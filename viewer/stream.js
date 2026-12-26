@@ -4,7 +4,7 @@ import {glaze219} from './glass219.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {sections,fine,detailGroup,detailRegion,deckPieces,fittingReach} from './sections.js'
+import {sections,fine,detailGroup,detailRegion,deckPieces,fittingReach,preloadHeight} from './sections.js'
 
 function brotliAvailable(){
  try{new DecompressionStream('brotli');return true}
@@ -245,7 +245,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
  const shell=await load('shell')
  scene.add(shell)
  // Preload adjacent levels and keep them longer during stair reversals.
- const preloadMargin=name=>live.has(name)?6:4
+ const preloadMargin=name=>preloadHeight(name,live.has(name))
  // Keep the last few metres through a reversal without doubling the
  // vertical radius of every furniture pack on the neighbouring decks.
  const reach=name=>fittingReach+(live.has(name)?4:1)

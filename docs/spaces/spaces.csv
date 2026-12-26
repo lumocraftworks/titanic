@@ -463,12 +463,12 @@ F052,F,Third-class galley,S,109.74,120.0172,6,14,-11.2776,estimate,X1007 X1078
 F053,F,Engineering officers,C,120.0172,141.0484,-14,-6,-11.2776,estimate,X193 X194
 F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,
 F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X282 X283
-F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X197 X198 X323
-F057,F,Turbine casing,V,141.0484,158.422,-6,6,-11.2776,plan envelope,X170 X197 X198
-F058,F,Second-class starboard cabins,C,141.0484,158.422,6,14,-11.2776,estimate,X285
-F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X175 X884 X1095
+F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X197 X198 X323 X1851
+F057,F,Turbine casing,V,141.0484,156.46,-6,6,-11.2776,Comparative F · casing step fitted,X197 X198
+F058,F,Second-class starboard cabins,C,141.0484,158.422,6,14,-11.2776,estimate,X285 X1852
+F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X170 X175 X884 X1095
 F060,F,Longitudinal alley · starboard,R,158.422,177.6244,2.95,4.25,-11.2776,plan envelope,X885 X1096
-F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X124 X170 X293 X884 X1255
+F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X124 X293 X884 X1255
 F062,F,Second-class forward rooms · starboard,C,158.422,177.6244,4.25,14,-11.2776,estimate,X125 X885
 F063,F,Landing and sanitary spaces 158.4,R,158.422,177.6244,-2.95,2.95,-11.2776,plan envelope,X074 X075 X142 X1095 X1096
 F064,F,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-11.2776,plan envelope,X175 X886 X1102
@@ -1195,3 +1195,4 @@ F102,F,Third-class cabin beside casing · starboard 4,C,33.1492,34.978,2.82,4.95
 F103,F,Third-class cabin beside casing · starboard 5,C,34.978,36.8068,2.82,4.95,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1850
 F104,F,Unassigned cell beside fans · port,V,24.0052,25.834,-4.95,-2.82,-11.2776,Comparative F · no legible swing · access unresolved,
 F105,F,Unassigned cell beside fans · starboard,V,24.0052,25.834,2.82,4.95,-11.2776,Comparative F · no legible swing · access unresolved,
+F106,F,Locker passage ahead of M,P,156.46,157.82,-6,6,-11.2776,Comparative F · passage and lockers · projection fitted,X170 X1851 X1852

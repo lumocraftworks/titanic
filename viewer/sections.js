@@ -9,6 +9,9 @@ export const assets=['shell',...Object.keys(sections),...Object.keys(fine)]
 
 // Cover standing eye height and use the same boundaries in the build budget.
 export const deckMargin=2
+// The seated F passage sits just inside the normal four-metre preload
+// envelope above machinery. Keep the extra retention on reversals.
+export const preloadHeight=(name,resident)=>resident?6:name==='after-deck-engine'?3.5:4
 // Extra entries on spatial packs bound the actual fittings along the hull.
 // Callers with no station (whole-section inspections) retain all bays.
 export const fittingReach=9

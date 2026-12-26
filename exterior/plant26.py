@@ -27,9 +27,10 @@ def install(q,nav,batches):
     t=part('Frames')
     nav['plant']={'bores':[],'shaftLines':[]}
     nav['areas'].append(['ER',K,M,-9.6,9.6])
-    # Recess the top beneath the adjacent second-class F stair landing.
-    plate(t,0,157.72,M,11.21,21,.09,'chalk')
-    plate(t,0,157.63,157.72,11.21,12,2.46,'chalk')
+    # 504. Recess the casing beneath the locker passage ahead of M.
+    step=156.40
+    plate(t,0,step,M,11.21,21,.09,'chalk')
+    plate(t,0,step-.09,step,11.21,12,2.46,'chalk')
     from machinery48 import build as machinery,OFFSETS
     machinery(q,nav,batches)
     from wings201 import ENDS,TOP,install as wing_install
@@ -48,7 +49,7 @@ def install(q,nav,batches):
         frame=8.98 if turbine else 11.73
         _,u0,u1,_=q.shop49
         fore,aft=u0-1.26,u1+1.26
-        if turbine:plate(t,0,a,min(b,157.72),13.55,width,.11,'chalk')
+        if turbine:plate(t,0,a,min(b,step),13.55,width,.11,'chalk')
         else:
             for start,stop,hull in [(a,fore,width),(fore,aft,18.16),(aft,138.58,width),(140.84,b,width)]:
                 plate(t,0,start,stop,13.55,hull,.11,'chalk')
@@ -57,7 +58,7 @@ def install(q,nav,batches):
                 plate(t,hand*6.8,138.58,140.84,13.55,7.4,.11,'chalk')
             if turbine:
                 plate(t,hand*8.16,a,M-.14,10.93,4.32,.1,'chalk')
-                plate(t,hand*5.97,a,157.72,10.93,.06,2.62,'chalk')
+                plate(t,hand*5.97,a,step,10.93,.06,2.62,'chalk')
             # Step the casing inboard for the two F/G ladderways.
             spans=[(a,b,frame+.09)] if turbine else [(a,fore,frame+.09),(fore,aft,8.84-floor),(aft,b,frame+.09)]
             for start,stop,height in spans:
@@ -80,7 +81,7 @@ def install(q,nav,batches):
                     continue
                 t.box('port',hand*9.94,-u,floor,.63,.164,frame,True)
                 t.box('port',hand*9.63,-u,floor,.095,.32,frame,True)
-                t.box('port',hand*width*.24,-u,13.28,width*.48,.18,.28,True)
+                t.box('port',hand*width*.24,-u,10.93 if turbine and u>step else 13.28,width*.48,.18,.28,True)
     # Engine feet, columns and visible cylinder covers.
     e=part('Main')
     r=cfg['stroke']/2

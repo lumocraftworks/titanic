@@ -1,3 +1,4 @@
+import {linen505} from './marks505.mjs'
 import {marks497} from './marks497.mjs'
 import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
@@ -27,6 +28,7 @@ const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
  ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise]),
+ ...linen505.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks497.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks485.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks477.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),

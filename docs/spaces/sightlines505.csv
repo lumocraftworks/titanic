@@ -1,0 +1,7 @@
+id,side,station_m,atlas,room,diameter_mm,lining_x,glass_x,mouth_aft_mm,primary_eye,eye_x,eye_station,aim_aft_mm,aim_up_mm,primary_samples,seated_x,seated_station,seated_aft_mm,seated_up_mm,seated_samples
+474,port,40.90,F020,R36-253,300,-12.783,-13.527,0,standing,-12.27,40.9,0,30,152,-6.38,40.9,0,30,154
+538,port,48.20,F020,R36-254,300,-12.783,-13.772,0,standing,-7.15,48.2,0,0,213,-6.38,48.2,0,35,143
+558,port,50.05,F020,R36-254,300,-12.783,-13.819,0,standing,-7.15,50.05,0,0,213,-6.38,50.05,0,40,141
+576,port,51.90,F020,R36-254,300,-12.783,-13.859,0,standing,-12.27,51.9,0,0,213,-6.38,51.9,0,40,139
+589,port,53.70,F020,R36-254,300,-12.783,-13.896,0,standing,-12.27,53.7,0,0,212,-6.38,53.8,0,40,135
+609,port,55.55,F020,R36-254,350,-12.783,-13.931,0,standing,-7.15,55.55,0,0,248,-6.38,55.55,0,40,173

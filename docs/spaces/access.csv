@@ -351,7 +351,7 @@ X166,bulkhead,L bulkhead,model · published offset · raised opening inferred,0.
 X167,bulkhead,L bulkhead,count documented · passage centre inferred,,E013,1,E,141.0484,-8.54,E
 X168,bulkhead,L bulkhead,count documented · passage centre inferred,,E019,1,E,141.0484,8.31,E
 X169,bulkhead,M bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold018 Hold019,1,Hold,158.422,3.3528,ER
-X170,bulkhead,M bulkhead,count documented · position inferred,,F057 F061,1,F,158.422,-5.78,
+X170,bulkhead,M bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F106 F059,1,F,158.422,-3.6957,l
 X171,bulkhead,M bulkhead,count documented · passage centre inferred,,E015,1,E,158.422,-5.78,E
 X172,bulkhead,M bulkhead,count documented · passage centre inferred,,E021,1,E,158.422,6.85,E
 X173,bulkhead,N bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold019 Hold021,1,Hold,177.6244,2.0955,ER
@@ -2198,3 +2198,5 @@ X1847,door,Third-class cabin beside casing · starboard 2,"Comparative F · inbo
 X1848,door,Third-class cabin beside casing · starboard 3,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F101 F012,1,F,32.2348,4.03,f
 X1849,door,Third-class cabin beside casing · starboard 4,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F102 F012,1,F,33.1492,4.03,f
 X1850,door,Third-class cabin beside casing · starboard 5,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F103 F012,1,F,36.8068,4.03,f
+X1851,open edge,Locker passage to Second-class port cabins,Comparative F · passage and lockers · projection fitted,0.85,F106 F056,1,F,157.39,-6,l
+X1852,open edge,Locker passage to Second-class starboard cabins,Comparative F · passage and lockers · projection fitted,0.85,F106 F058,1,F,157.39,6,l

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+<title id="title">Chart house locker and chart table</title>
+<desc id="desc">Plan looking down, bow above. The door toward the port wall opens eighty degrees. The door by the chart table opens ninety. The earlier and corrected hinge stations are indicated.</desc>
+<rect width="1100" height="760" fill="#faf8ef"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#173d4e">
+ <text x="72" y="54" font-size="16" letter-spacing="3">506    /    BOAT DECK    •    PORT    •    BOW UP</text>
+ <text x="72" y="107" font-size="40" font-family="Georgia,serif">Two fronts, two opening limits</text>
+ <path d="M72 136H1028" stroke="#b8b5a6"/>
+ <g transform="translate(102 168)">
+  <path d="M0 0V402H900" fill="none" stroke="#173d4e" stroke-width="9"/>
+  <text transform="translate(-18 290)rotate(-90)" text-anchor="middle">Port lining</text>
+  <rect x="1" y="243" width="346" height="157" fill="#add1c7"/>
+  <path d="M7 244V400M174 244V400M341 244V400" stroke="#638d84" stroke-width="13"/>
+  <rect x="356.7" y="195.45" width="534" height="207" fill="#d6bf9e"/>
+  <path d="M356.7 202H890.7M356.7 396H890.7" stroke="#936d45" stroke-width="8"/>
+  <g text-anchor="middle" font-weight="bold">
+   <text x="88" y="325">Shelves</text><text x="260" y="325">Shelves</text>
+   <text x="623" y="305">Chart table</text>
+  </g>
+  <path d="M10.5 229.5H163.5M184.5 229.5H337.5" stroke="#578b80" stroke-dasharray="8 6" stroke-width="5"/>
+  <path d="M163.5 229.5A154.44 154.44 0 0 0 57.75 61.47M184.5 229.5A154.44 154.44 0 0 1 316.5 55.5" stroke="#256d63" stroke-dasharray="7 5" stroke-width="2" fill="none"/>
+  <path d="M31.18 212.14L57.75 61.47M316.5 208.5V55.5" stroke="#11665b" stroke-width="19.5"/>
+  <path d="M51 85L19 79L14 117M316 78H352V117" stroke="#936d45" stroke-width="7" fill="none"/>
+  <path d="M10.5 208.5H31M337.5 208.5H316" stroke="#173d4e" stroke-width="5"/>
+  <g fill="#faf8ef" stroke="#173d4e" stroke-width="3">
+   <circle cx="10.5" cy="208.5" r="6"/><circle cx="337.5" cy="208.5" r="6"/>
+  </g>
+  <g font-size="23" font-weight="bold" fill="#11665b"><text x="81" y="170">80°</text><text x="226" y="170">90°</text></g>
+  <path d="M337.5 240V255H422M337.5 208.5H392V148H422" fill="none" stroke="#173d4e" stroke-width="1.7"/>
+  <circle cx="337.5" cy="240" r="5" fill="#ab461e"/>
+  <text x="434" y="154">Hinge barrel · 29.795 m</text>
+  <text x="434" y="261">Earlier pivot · 29.900 m</text>
+  <text x="434" y="45" font-weight="bold" fill="#11665b">At the table</text>
+  <text x="434" y="77">The earlier turn struck the edge at 50.5°.</text>
+  <text x="434" y="103">The revised swing leaves at least 64 mm in samples.</text>
+ </g>
+ <path d="M72 614H1028" stroke="#b8b5a6"/>
+ <path d="M74 654h46" stroke="#11665b" stroke-width="10"/><text x="133" y="660">Open</text>
+ <path d="M226 654h51" stroke="#578b80" stroke-dasharray="8 6" stroke-width="5"/><text x="290" y="660">Closed</text>
+ <path d="M404 654h46" stroke="#936d45" stroke-width="7"/><text x="463" y="660">Lever</text>
+ <path d="M816 646v16m0-8h150m0-8v16" stroke="#173d4e" stroke-width="3"/><text x="978" y="660">0.5 m</text>
+ <text x="72" y="711">Dimensions refer to the reconstruction. The ship’s exact locker arrangement and opening limits remain uncertain.</text>
+</g>
+</svg>

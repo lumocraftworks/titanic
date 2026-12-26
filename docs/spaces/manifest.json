@@ -32262,7 +32262,8 @@
    "access": [
     "X197",
     "X198",
-    "X323"
+    "X323",
+    "X1851"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -32274,7 +32275,7 @@
    "kind": "V",
    "box": [
     141.0484,
-    158.422,
+    156.46,
     -6,
     6
    ],
@@ -32286,84 +32287,17 @@
      -13.1496
     ],
     [
-     142.4962,
+     156.46,
      -6,
      6,
-     -13.1385
-    ],
-    [
-     143.944,
-     -6,
-     6,
-     -13.1274
-    ],
-    [
-     145.3918,
-     -6,
-     6,
-     -13.1163
-    ],
-    [
-     146.8396,
-     -6,
-     6,
-     -13.1052
-    ],
-    [
-     148.2874,
-     -6,
-     6,
-     -13.0941
-    ],
-    [
-     149.7352,
-     -6,
-     6,
-     -13.083
-    ],
-    [
-     151.183,
-     -6,
-     6,
-     -13.0719
-    ],
-    [
-     152.6308,
-     -6,
-     6,
-     -13.0608
-    ],
-    [
-     154.0786,
-     -6,
-     6,
-     -13.0497
-    ],
-    [
-     155.5264,
-     -6,
-     6,
-     -13.0386
-    ],
-    [
-     156.9742,
-     -6,
-     6,
-     -13.0275
-    ],
-    [
-     158.422,
-     -6,
-     6,
-     -13.0164
+     -13.0314
     ]
    ],
    "access": [
-    "X170",
     "X197",
     "X198"
    ],
-   "grade": "plan envelope"
+   "grade": "Comparative F · casing step fitted"
   },
   {
    "id": "F058",
@@ -32457,7 +32391,8 @@
     ]
    ],
    "access": [
-    "X285"
+    "X285",
+    "X1852"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -32560,6 +32495,7 @@
     ]
    ],
    "access": [
+    "X170",
     "X175",
     "X884",
     "X1095"
@@ -32770,7 +32706,6 @@
    ],
    "access": [
     "X124",
-    "X170",
     "X293",
     "X884",
     "X1255"
@@ -68073,6 +68008,51 @@
    "doors": [],
    "access": [],
    "grade": "Comparative F · no legible swing · access unresolved"
+  },
+  {
+   "id": "F106",
+   "deck": "F",
+   "name": "Locker passage ahead of M",
+   "kind": "P",
+   "box": [
+    156.46,
+    157.82,
+    -6,
+    6
+   ],
+   "strip": [
+    [
+     156.46,
+     -6,
+     6,
+     -13.0314
+    ],
+    [
+     157.82,
+     -6,
+     6,
+     -13.021
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X170",
+    "X1851",
+    "X1852"
+   ],
+   "grade": "Comparative F · passage and lockers · projection fitted",
+   "returnBox": [
+    157.82,
+    158.422,
+    -6,
+    -3.01
+   ],
+   "aftBox": [
+    157.82,
+    158.422,
+    3.01,
+    6
+   ]
   }
  ],
  "links": [
@@ -72325,14 +72305,15 @@
     [
      "F",
      158.422,
-     -5.78
+     -3.6957,
+     "l"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · single lateral door · port offset and size secondary · parking fitted",
    "spaces": [
-    "F057",
-    "F061"
+    "F106",
+    "F059"
    ]
   },
   {
@@ -104547,6 +104528,44 @@
     ]
    ],
    "width": 0.71
+  },
+  {
+   "id": "X1851",
+   "kind": "open edge",
+   "name": "Locker passage to Second-class port cabins",
+   "spaces": [
+    "F106",
+    "F056"
+   ],
+   "points": [
+    [
+     "F",
+     157.39,
+     -6,
+     "l"
+    ]
+   ],
+   "width": 0.85,
+   "grade": "Comparative F · passage and lockers · projection fitted"
+  },
+  {
+   "id": "X1852",
+   "kind": "open edge",
+   "name": "Locker passage to Second-class starboard cabins",
+   "spaces": [
+    "F106",
+    "F058"
+   ],
+   "points": [
+    [
+     "F",
+     157.39,
+     6,
+     "l"
+    ]
+   ],
+   "width": 0.85,
+   "grade": "Comparative F · passage and lockers · projection fitted"
   }
  ]
 }
