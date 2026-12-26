@@ -21,7 +21,7 @@ let min=Infinity,walks=0
 for(const n of [18,19,24,25,30,31,36,37]){
  const name='B-'+n
  const leaf=sys.leaves.find(d=>d.label===name&&d.family==='ForwardLeaf')
- const [[,type,x,s,w,h]]=nav.fit392.filter(r=>r[0]===name)
+ const [[,type,x,s,w,h]]=nav.fit392.filter(r=>r[0]===name&&r[1]==='Dresser')
  assert.equal(type,'Dresser')
  const hand=Math.sign(x),into=Math.sign(s-leaf.s)
  const [,,,bs,,bh]=nav.forwardFit.find(r=>r[0]===name&&r[1]==='Basin')

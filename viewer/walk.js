@@ -235,6 +235,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FIREMEN','F Deck · Firemen’s inspection',0,-11.29,-.91,-.1,'f'],
  ['GREASERS','G Deck · Greasers’ inspection',0,-11.29,.91,-.1,'g'],
  ['EGATE405','E Deck · Forward starboard gangway',8.18,14.32,Math.PI/2,-.14,'E'],
+ ['EGANGWAY409','E Deck · Inside the starboard gangway compartment',8.88,11.32,Math.PI/2,-.15,'E'],
+ ['CLINK410','C-87 · Connecting door to C-89',10.21,138.27,Math.PI,-.35,'C'],
  ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
  ['STORES','E Deck · Stores stair',-10.28,158.64,Math.PI,-.59,'E'],
  ['GSTORES','G Deck · Cold stores',-3.95,159.1,Math.PI,-.1,'i'],
@@ -320,7 +322,9 @@ export function serviceCode(name){
 }
 for(const [name,x,s,yaw] of nav.serviceStarts){
  // Look along the bed or towards the table group in the larger saloon.
- const angle=name==='Starboard Marconi and postal staff'?[yaw,-.47]:name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
+ const bath=name in nav.bathStrips407&&nav.fit28.find(([id,type])=>name===id&&type==='Bath')
+ const angle=bath?[Math.atan2(bath[2]-x,s-bath[3]),-.68]:
+   name==='Starboard Marconi and postal staff'?[yaw,-.47]:name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
    name.endsWith('valets saloon')?[yaw,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
  views.push(['C Deck · '+name,x,-s,...angle,'C'])
  shortcuts.push(serviceCode(name))
@@ -882,6 +886,12 @@ export function zone(x,y,level='W'){
    if(s<step?(x<port||x>starboard):ax>screen)return 'D Deck · first-class entrance'
  }
  if(level==='C'){
+   // 407. Disambiguate the overlapping bounds using the actual diagonal.
+   const [,start,end]=nav.bathStrips407['Starboard bath 89']
+   if(s>=start[0]&&s<=end[0]&&x>=start[1]&&x<=end[1]){
+     const edge=start[1]+(end[1]-start[1])*(s-start[0])/(end[0]-start[0])
+     return 'C Deck · Starboard bath '+(x<edge?'91':'89')
+   }
    for(const [name,[a,b,l,r]] of branchEnds)
      if(s>=a&&s<=b&&x>=l&&x<=r)return 'C Deck · '+name
    const room=nav.accommodation.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)

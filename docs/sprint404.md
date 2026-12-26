@@ -27,11 +27,11 @@ Moving the entrances alone left beds across likely connecting doors. Each cabin 
 | C-87 / C-89 | 139.54 | 10.21 | Both sides |
 | C-89 / outer bath | 142.76 | 11.75 | C-89 only |
 
-These connections remain uncut. C-85 still has a bed against the first wall. Reserving an approach does not establish who could pass through a connecting door.
+At study 404 these connections remained uncut. C-85 still has a bed against the first wall. Reserving an approach does not establish who could pass through a connecting door.
 
-## The baths still need work
+## The baths identified for follow-up
 
-Between C-89 and [C-91](https://rmstitanic.app/explore/?start=C91), columns 4742–4630 show two bath labels, two WC corners and a diagonal partition. One door leads from C-89 to the outboard bath. Another leads from C-91 to the inboard bath at about x +9.95 m. The model still has a WC and bath entered from the passage through X569 and X570. The shaded part of the diagram shows the plan reading for a later correction.
+Between C-89 and [C-91](https://rmstitanic.app/explore/?start=C91), columns 4742–4630 show two bath labels, two WC corners and a diagonal partition. One door leads from C-89 to the outboard bath. Another leads from C-91 to the inboard bath at about x +9.95 m. At study 404 the model had a WC and bath entered from the passage through X569 and X570. [Study 407](sprint407.md) replaces them with the paired private layout. The shaded part of the diagram shows the plan reading for a later correction.
 
 The projected diagonal runs from station 143.64 m at x +10.22 m to 144.69 m at x +11.85 m. Interior WC access remains uncertain. Reconcile the two small lights at 143.25 and 145.05 m, C-91’s settee, the cabin doors, service routes and room register before closing the passage openings. This pair is distinct from the [inboard baths aft of the steward](sprint400.md).
 

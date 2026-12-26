@@ -86,7 +86,14 @@ for row in grand261['strip']:
 grand261['strip'].extend([[s,x,right,round(floor('C',s),4)] for s,x in
     [(50.4499,-6.45),(50.45,left),(59.7499,left),(59.75,-8.33)]])
 grand261['strip'].sort()
+# 407. Retain the original two rectangles for the adjacency inference pass.
+# Fit the surveyed diagonal and extra rooms after existing IDs are allocated.
+import baths407 as bath407
+extra407=(bath407.B91,bath407.WC91)
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
+    if label in extra407:continue
+    if label==bath407.WC89:a,b,l,r=142.76,144.13,8.33,13.57
+    if label==bath407.B89:a,b,l,r=144.13,145.5,8.33,13.57
     add('C',a,b,l,r,k,label)
     spaces[-1].update(id=f'C{i if i<334 else i+5:03}',grade='14b · arrangement inferred')
     if label in nav['branchReturns']:
@@ -150,6 +157,8 @@ staff396['returnBox']=[a,b,l,r]
 staff396['strip'].extend([[t,l,r,round(floor('C',t),4)] for t in (a,b-.0001)])
 staff396['strip'].sort()
 links=connections(q,nav,layout)
+for i407,s407 in ((569,143.445),(570,144.815)):
+    links[i407-1].update(points=[['C',s407,8.33]],width=.86)
 # Preserve the original seed for the inferred links so later IDs are stable.
 racquets346=next(v for v in links if v['name']=='Racquets D')
 points346=racquets346['points']
@@ -316,7 +325,7 @@ for o in spaces:
 # their public identifiers after the existing X1447.
 service44=[]
 for _,s,x,width,label,axis in nav['roomDoors']:
-    if label in nav['service44']:
+    if label in nav['service44'] and label not in extra407:
         service44.append(dict(kind='threshold',name=label,width=width,grade='model · 14b · inferred',
                           points=[['C',s,x]]))
 for door in service44:
@@ -1499,6 +1508,55 @@ for i405 in (981,1015):
     assert port405['id']==f'X{i405}' and port405['spaces']==['E010'] and port405['kind']=='shell'
     port405.update(width=q['passage']['gangway'][1],
                    grade='Inquiry · closed gangway · centre and fittings inferred')
+# Study 407. Non-overlapping primary rectangles for survey sampling.
+# The two strips extend to opposite sides of the same oblique wall.
+for key407,number407,owner407,label407 in (
+        ('C255',569,'C256',bath407.WC89),('C256',570,'C254',bath407.B89),
+        ('C373',1745,'C257',bath407.B91),('C374',1746,'C373',bath407.WC91)):
+    rows407=nav['bathStrips407'][label407]
+    first407,last407=rows407[0],rows407[-1]
+    if label407==bath407.B89:last407=rows407[1]
+    if label407==bath407.B91:first407=rows407[1]
+    box407=[first407[0],last407[0],first407[1],last407[2]]
+    if label407 in extra407:
+        assert key407 not in byid and len(links)+1==number407
+        add('C',*box407,'S',label407)
+        byid[key407]=spaces[-1]
+        spaces[-1]['id']=key407
+        spaces[-1].pop('doors')
+        links.append(dict(id='X'+str(number407),name=label407,kind='threshold',grade='model · 14b · inferred'))
+    room407=byid[key407]
+    item407=links[number407-1]
+    assert room407['name']==item407['name']==label407
+    room407.update(box=box407,strip=[[s,l,r,round(floor('C',s),4)] for s,l,r in rows407],
+                   grade='14b · WC doorway inferred' if 'WC' in label407 else '14b · private bath · diagonal fitted')
+    gate407,=[d for d in nav['roomDoors'] if d[4]==label407]
+    item407.update(points=[gate407[:3]],width=gate407[3],spaces=[owner407,key407])
+# Study 410. Append after the baths, without changing earlier X numbers.
+k410,s410,x410,w410,label410,axis410=nav['link410']
+assert byid['C253']['box'][1]==s410==byid['C254']['box'][0]
+links.append(dict(id='X1747',kind='door',name=label410,spaces=['C253','C254'],
+                  points=[[k410,s410,x410,k410]],width=w410,
+                  grade='14b · private interconnection · centre and width fitted'))
+# Study 409. The comparative drawing separates a small room from
+# the lavatory. Keep the washroom approach open beside the stair bank.
+k409,a409,b409,l409,r409,name409=nav['lowerRooms'][318]
+assert k409=='E' and name409=='E Deck · Starboard gangway compartment'
+fit282(9,(5,fore405,0,l409),(5,a409,l409,14),(fore405,12.96,3.81,l409),deck='E')
+byid['E009']['grade']='Inquiry · E sheet · stair and lavatory boundaries inferred'
+add('E',a409,b409,l409,r409,'S','Starboard gangway compartment · use unknown')
+assert spaces[-1]['id']=='E089'
+byid['E089']=spaces[-1]
+byid['E089']['grade']='Comparative E · opening shown · position inferred · function unknown'
+leaf409,=[d for d in nav['leaves'] if d['label']==name409]
+assert abs(leaf409['s']-b409)<.001 and links[826]['id']=='X827'
+links[826].update(name=name409,spaces=['E010','E089'],points=[['E',b409,round(leaf409['x'],4),'E']],
+                  width=round(leaf409['w']+.035,4),
+                  grade='Comparative E · starboard doorway · position and swing inferred')
+assert len(links)==1747
+links.append(dict(id='X1748',kind='open edge',name='Aisle beside forward starboard stairs',
+                  spaces=['E009','E010'],points=[['E',12.96,4.43,'E']],width=None,
+                  grade='Model · existing washroom approach · boundary inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

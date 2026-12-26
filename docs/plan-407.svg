@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 880" role="img" aria-labelledby="title desc">
+ <title id="title">Starboard private baths between C-89 and C-91</title>
+ <desc id="desc">The passage lies above and the hull below. C-89 enters the lower, outboard bath. C-91 enters the upper, inboard bath. A diagonal separates them. Dashed swings indicate the inferred WC entrances.</desc>
+ <style>
+ text{font:17px system-ui,sans-serif;fill:#193849}.title{font-size:26px;font-weight:700}.label{font-size:19px;font-weight:650}.small{font-size:15px}.wall{stroke:#193849;stroke-width:4;fill:none}.leaf{stroke:#193849;stroke-width:2;fill:none}.trial{stroke:#a15220;stroke-width:2.5;stroke-dasharray:7 4;fill:none}.fit{fill:#fffdf7;stroke:#628394;stroke-width:2}.route{stroke:#00735d;stroke-width:3;fill:none;stroke-linejoin:round}.leader{stroke:#628394;stroke-width:1.5;fill:none}
+ </style>
+ <defs>
+  <g id="door"><path d="M0 -2v78" stroke="#faf9f3" stroke-width="8"/><path class="leaf" d="M0 0h74.52M0 74.52A74.52 74.52 0 0 0 74.52 0"/></g>
+  <g id="wcdoor"><path d="M0 -2v73" stroke="#faf9f3" stroke-width="8"/><path class="trial" d="M0 0h69.08M0 69.08A69.08 69.08 0 0 0 69.08 0"/></g>
+  <g id="bath" class="fit"><rect x="-85.25" y="-40.15" width="170.5" height="80.3" rx="32"/><rect x="-76" y="-32" width="152" height="64" rx="25"/><circle cx="-58" r="4"/></g>
+  <g id="wc" class="fit"><ellipse cy="9" rx="26" ry="32"/><ellipse cy="9" rx="17" ry="22"/><rect x="-31" y="-41" width="62" height="25" rx="4"/></g>
+ </defs>
+ <rect width="1160" height="880" fill="#faf9f3"/>
+ <text x="64" y="49" class="title">C Deck  /  Two baths between the outer cabins</text>
+ <text x="64" y="105">← Forward</text><text class="label" x="580" y="105" text-anchor="middle">Starboard passage</text><text x="1096" y="105" text-anchor="end">Aft →</text>
+ <path fill="#dcebef" d="M430 165H731.4V741.4H430Z"/>
+ <path fill="#e0eee5" d="M430 165H526.8V372.9L642.3 552.2V741.4H430Z"/>
+ <path class="wall" d="M64 165H1096M64 741.4H1096M430 165V741.4M731.4 165V741.4M526.8 165V372.9H430M526.8 372.9L642.3 552.2H731.4M642.3 552.2V741.4"/>
+ <use href="#door" transform="translate(430 495.66)"/><use href="#door" transform="translate(731.4 297.66) scale(-1 1)"/>
+ <use href="#wcdoor" transform="translate(526.8 275.66)"/><use href="#wcdoor" transform="translate(642.3 580.36) scale(-1 1)"/>
+ <use href="#bath" transform="translate(629.1 216.15)"/><use href="#bath" transform="translate(536.15 690.25) rotate(180)"/>
+ <use href="#wc" transform="translate(478.4 217.8)"/><use href="#wc" transform="translate(686.85 688.6) rotate(180)"/>
+ <path stroke="#429bb1" stroke-width="9" d="M473.18 741.4h21.45M671.18 741.4h21.45"/>
+ <path stroke="#ac5437" stroke-width="6" d="M458 165h94.6M608.7 165h94.6"/>
+ <path class="route" d="M377 541.2H500.4V614.9H695.1M784.2 343.2H607.1V310.2H474"/>
+ <g fill="#00735d"><circle cx="377" cy="541.2" r="5"/><circle cx="695.1" cy="614.9" r="5"/><circle cx="784.2" cy="343.2" r="5"/><circle cx="474" cy="310.2" r="5"/></g>
+ <g text-anchor="middle" class="label">
+  <text x="478.4" y="281">WC</text><text x="686.85" y="586">WC</text>
+  <text x="653" y="409">Bath 91</text><text x="503" y="458">Bath 89</text>
+ </g>
+ <g transform="translate(64 0)">
+  <text y="236" class="label">Two former alley doors</text>
+  <text y="267">The wall now runs across both.</text>
+  <path class="leader" d="M253 230H315L416 170"/>
+  <text y="456" class="title">C-89</text><text y="490">Enter the outboard bath</text><text y="517">at station 142.76 m.</text>
+  <text y="611" class="label">Starboard shell</text><text y="639">Both small lights remain glazed.</text>
+ </g>
+ <g transform="translate(802 0)">
+  <text y="258" class="title">C-91</text><text y="292">Enter the inboard bath</text><text y="319">at station 145.50 m.</text>
+  <text y="446" class="label">Diagonal partition</text><text y="477">The centre line follows the</text><text y="502">two opposite WC corners.</text>
+  <path class="leader" d="M-10 439H-233"/>
+  <text y="585" class="label">WC access is inferred</text><text y="616">Each leaf swings into its bath.</text>
+ </g>
+ <g transform="translate(0 50)">
+ <path class="route" d="M64 741h48"/><text x="124" y="747">Walk tested</text><path class="trial" d="M267 741h48"/><text x="327" y="747">Inferred WC gate</text>
+ <path stroke="#ac5437" stroke-width="6" d="M528 741h48"/><text x="588" y="747">Former opening</text>
+ <path class="wall" d="M876 739v11h220v-11M986 739v11"/>
+ <g class="small"><text x="871" y="773">0</text><text x="981" y="773">1</text><text x="1071" y="773">2 m</text></g>
+ <text class="small" x="64" y="798">Room purposes and bath entrances follow exhibit 14b. Fixtures and swing clearances are model fits.</text>
+ </g>
+</svg>

@@ -53,6 +53,8 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     halls(q,routes,area,solid,box,face)
     from passenger import rooms
     rooms(q,routes,area,solid,box)
+    from baths407 import diagonal
+    diagonal(q,face)
     from lower import second
     from passage import passage
     second(q,routes,area,solid,box)

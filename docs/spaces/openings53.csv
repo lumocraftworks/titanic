@@ -200,8 +200,8 @@ X508,Moving assembly,C,124.24,-8.33,C-88,C022 C201,model · 14b · inferred,550,
 X509,Moving assembly,C,127.46,-8.33,C-90,C022 C202,model · 14b · inferred,551,RoomLeaf,X566,Matching families
 X510,Moving assembly,C,136.88,-8.33,C-94,C045 C206,model · 14b · inferred,552,RoomLeaf,,No reflected match
 X511,Moving assembly,C,140.22,-8.33,C-96,C045 C207,model · 14b · inferred,553,RoomLeaf,,No reflected match
-X512,Moving assembly,C,143.445,-8.33,Port WC 96,C045 C208,model · 14b · inferred,554,RoomLeaf,X569,Matching families
-X513,Moving assembly,C,144.815,-8.33,Port bath 96,C045 C209,model · 14b · inferred,555,RoomLeaf,X570,Matching families
+X512,Moving assembly,C,143.445,-8.33,Port WC 96,C045 C208,model · 14b · inferred,554,RoomLeaf,,No reflected match
+X513,Moving assembly,C,144.815,-8.33,Port bath 96,C045 C209,model · 14b · inferred,555,RoomLeaf,,No reflected match
 X514,Moving assembly,C,146.18,-8.33,C-98,C045 C210,model · 14b · inferred,556,RoomLeaf,X571,Matching families
 X515,Moving assembly,C,149.37,-8.33,C-100,C045 C211,model · 14b · inferred,557,RoomLeaf,X572,Matching families
 X516,Moving assembly,C,152.6,-8.33,C-102,C045 C212,model · 14b · inferred,558,RoomLeaf,X573,Matching families
@@ -257,8 +257,8 @@ X565,Moving assembly,C,124.24,8.33,C-81,C023 C248,model · 14b · inferred,607,R
 X566,Moving assembly,C,127.46,8.33,C-83,C023 C249,model · 14b · inferred,608,RoomLeaf,X509,Matching families
 X567,Moving assembly,C,138.9,8.33,C-87,C046 C253,model · 14b · inferred,609,RoomLeaf,,No reflected match
 X568,Moving assembly,C,142.14,8.33,C-89,C046 C254,model · 14b · inferred,610,RoomLeaf,,No reflected match
-X569,Moving assembly,C,143.445,8.33,Starboard WC 89,C046 C255,model · 14b · inferred,611,RoomLeaf,X512,Matching families
-X570,Moving assembly,C,144.815,8.33,Starboard bath 89,C046 C256,model · 14b · inferred,612,RoomLeaf,X513,Matching families
+X569,Moving assembly,C,144.69,12.42,Starboard WC 89,C256 C255,model · 14b · inferred,611,RoomLeaf,,No reflected match
+X570,Moving assembly,C,142.76,11.75,Starboard bath 89,C254 C256,model · 14b · inferred,612,RoomLeaf,,No reflected match
 X571,Moving assembly,C,146.18,8.33,C-91,C046 C257,model · 14b · inferred,613,RoomLeaf,X514,Matching families
 X572,Moving assembly,C,149.37,8.33,C-93,C046 C258,model · 14b · inferred,614,RoomLeaf,X515,Matching families
 X573,Moving assembly,C,152.6,8.33,Starboard surgery,C046 C259,model · 14b · inferred,615,RoomLeaf,X516,Matching families
@@ -448,8 +448,8 @@ X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D08
 X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1518,TandemLeaf331,,No reflected match
 X824,Estimated access reservation,E,-1.9566,-3,Firemen’s stair and hatch trunk,E006 E005,inferred,,,X825,Check both openings
 X825,Estimated access reservation,E,-1.9566,3,Firemen’s stair and hatch trunk,E006 E007,inferred,,,X824,Check both openings
-X826,Estimated access reservation,E,12.96,-8.0,Third-class forward lavatories · port,E008 E010,inferred,,,X827,Check both openings
-X827,Estimated access reservation,E,12.96,8.0,Third-class forward lavatories · starboard,E009 E010,inferred,,,X826,Check both openings
+X826,Estimated access reservation,E,12.96,-8.0,Third-class forward lavatories · port,E008 E010,inferred,,,,No reflected match
+X827,Moving assembly,E,12.9114,8.88,E Deck · Starboard gangway compartment,E010 E089,Comparative E · starboard doorway · position and swing inferred,1541,LowerLeaf,,No reflected match
 X828,Moving assembly,E,20.85,-7.0754,Petty officers,E022 E011,inferred,846,LowerLeaf,,No reflected match
 X829,Moving assembly,E,28.56,-7.0754,Deck crew and mess,E023 E011,model · representative service entrance inferred,848,LowerLeaf,,No reflected match
 X830,Moving assembly,E,38.56,-7.0754,Kitchen staff,E024 E011,model · representative service entrance inferred,850,LowerLeaf,,No reflected match
@@ -964,3 +964,6 @@ X1739,Moving assembly,D,215.75,2.48,Third-class inner pair · starboard aft,D058
 X1740,Moving assembly,D,210.45,-2.3,Third-class aft bath · port,D058 D211,Access trial · lateral opening and hinge side inferred,1528,TandemLeaf331,X1741,Matching families
 X1741,Moving assembly,D,210.45,2.3,Third-class aft bath · starboard,D058 D212,Access trial · lateral opening and hinge side inferred,1529,TandemLeaf331,X1740,Matching families
 X1744,Moving assembly,E,15.7,6.85,Forward starboard passage,E010 E016,Inquiry · E plan doorway · centre and swing inferred,1536,ThirdFront,,No reflected match
+X1745,Moving assembly,C,145.5,9.95,Starboard bath 91,C257 C373,model · 14b · inferred,1537,RoomLeaf,,No reflected match
+X1746,Moving assembly,C,143.64,9.65,Starboard WC 91,C373 C374,model · 14b · inferred,1538,RoomLeaf,,No reflected match
+X1747,Moving assembly,C,139.54,10.21,C-87 to C-89,C253 C254,14b · private interconnection · centre and width fitted,1542,RoomLeaf,,No reflected match

@@ -82,7 +82,8 @@ for(const x of [-2.9,-1.5,0,1.5,2.9]){
  for(let i=0;i<=44;i++)section(x,11.2+i*.1)
 }
 for(const k of signs){
- for(const r of [8.1,9.1,10.1,11.1]){
+ // Keep the depth measurement on lining clear of the X827 leaf and jambs.
+ for(const r of [8.1,9.6,10.1,11.1]){
    measure(k*r,s,a,b)
    for(let i=0;i<=26;i++)section(k*r,13+i*.1)
  }

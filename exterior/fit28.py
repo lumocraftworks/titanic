@@ -12,6 +12,7 @@ def places(n):
     return 3
 
 def study(nav):
+    import baths407
     nav['cabinStarts']=[]
     nav['fit28']=[]
     nav['serviceStarts']=[]
@@ -71,6 +72,9 @@ def study(nav):
         def fixed(style,x,s,w,h,sign,axis,*,aft=None):
             nav['fit28'].append([name,style,x,s,w,h,sign,axis])
             nav['obstacles'].append(['C',s-h/2,s+(h/2 if aft is None else aft),x-w/2,x+w/2])
+        if name in baths407.FITS:
+            fixed(*baths407.FITS[name])
+            return
         # 396. The service room beside this narrow pantry keeps one press.
         if name=='Starboard pantry':
             fixed('Press',3.655,b-.42,.51,.64,1,0)
@@ -462,6 +466,11 @@ def study(nav):
                 return
             if n in SINGLES:place('Sofa',1.78,.66)
             if n in SINGLES or 55<n<95 and n!=62:place('Desk',.89,.46)
+            if n==91:
+                # 407. Clear the approach to the private bath.
+                fixed('Sofa',11.53,a+.43,1.78,.66,-1,1)
+                fixed('Seat',10.95,b-.345,.49,.49,1,1)
+                return
             if n==90:
                 # Mirror C-83 to leave the basin front clear.
                 fixed('Seat',-9.675,a+.345,.49,.49,-1,1)
@@ -523,7 +532,7 @@ def furnish(nav,batches,deck):
     nav['upper29']=[]
     loose(nav,batches,deck,nav['fit28'],'C')
     # Threshold plates and door stops. Leave the swing clear in inspection mode.
-    for _,s,x,width,name,axis in nav['roomDoors']:
+    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410']]:
         d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
         d.box('buff',0,0,.003,width,.145,.009,True)
         for j in [-1,1]:

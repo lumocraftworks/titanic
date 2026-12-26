@@ -7,7 +7,7 @@ import graph from '../docs/spaces/paths37.json' with {type:'json'}
 
 const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 useDoorCollision(system.blocks)
-assert.equal(nav.serviceStarts.length,108)
+assert.equal(nav.serviceStarts.length,110)
 assert.equal(new Set([...nav.cabinStarts,...nav.suiteRooms].map(([name])=>name).filter(n=>/^C-\d+$/.test(n))).size,137)
 for(const [name,x,s] of nav.serviceStarts){
  const id=serviceCode(name)

@@ -16066,8 +16066,6 @@
     "X345",
     "X567",
     "X568",
-    "X569",
-    "X570",
     "X571",
     "X572",
     "X573",
@@ -22278,7 +22276,7 @@
     5,
     11.1288,
     0,
-    14
+    7.83
    ],
    "strip": [
     [
@@ -22288,35 +22286,53 @@
      -8.3904
     ],
     [
-     11.1288,
+     10.24,
      0,
      14,
+     -8.5588
+    ],
+    [
+     10.2401,
+     0,
+     7.83,
+     -8.5588
+    ],
+    [
+     11.1288,
+     0,
+     7.83,
      -8.5874
     ],
     [
      11.1289,
      3.81,
-     14,
+     7.83,
      -8.5874
     ],
     [
      12.96,
      3.81,
-     14,
+     7.83,
      -8.6463
     ]
    ],
    "access": [
     "X123",
-    "X827"
+    "X1748"
    ],
-   "grade": "Inquiry · lavatory limits around bunker hatch inferred",
+   "grade": "Inquiry · E sheet · stair and lavatory boundaries inferred",
    "group": "D038",
    "returnBox": [
+    5,
+    10.24,
+    7.83,
+    14
+   ],
+   "aftBox": [
     11.1288,
     12.96,
     3.81,
-    14
+    7.83
    ]
   },
   {
@@ -22367,7 +22383,8 @@
     "X1015",
     "X1068",
     "X1194",
-    "X1744"
+    "X1744",
+    "X1748"
    ],
    "grade": "Inquiry · central and side widths · stair returns inferred",
    "group": "D038",
@@ -52264,7 +52281,8 @@
     ]
    ],
    "access": [
-    "X567"
+    "X567",
+    "X1747"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -52307,7 +52325,9 @@
     ]
    ],
    "access": [
-    "X568"
+    "X568",
+    "X570",
+    "X1747"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -52318,29 +52338,29 @@
    "name": "Starboard WC 89",
    "kind": "S",
    "box": [
-    142.76,
-    144.13,
-    8.33,
+    144.69,
+    145.5,
+    11.85,
     13.57
    ],
    "strip": [
     [
-     142.76,
-     8.33,
+     144.69,
+     11.85,
      13.57,
-     -4.602
+     -4.5872
     ],
     [
-     144.13,
-     8.33,
+     145.5,
+     11.85,
      13.57,
-     -4.5915
+     -4.581
     ]
    ],
    "access": [
     "X569"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · WC doorway inferred",
    "group": "D038"
   },
   {
@@ -52349,29 +52369,36 @@
    "name": "Starboard bath 89",
    "kind": "S",
    "box": [
-    144.13,
-    145.5,
-    8.33,
+    142.76,
+    143.64,
+    10.22,
     13.57
    ],
    "strip": [
     [
-     144.13,
-     8.33,
+     142.76,
+     10.22,
      13.57,
-     -4.5915
+     -4.602
     ],
     [
-     145.5,
-     8.33,
+     143.64,
+     10.22,
      13.57,
-     -4.581
+     -4.5953
+    ],
+    [
+     144.69,
+     11.85,
+     13.57,
+     -4.5872
     ]
    ],
    "access": [
+    "X569",
     "X570"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · private bath · diagonal fitted",
    "group": "D038"
   },
   {
@@ -52412,7 +52439,8 @@
     ]
    ],
    "access": [
-    "X571"
+    "X571",
+    "X1745"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -64564,6 +64592,110 @@
     "X1741"
    ],
    "grade": "D comparison · BATH label · fitted tub and side entrance inferred"
+  },
+  {
+   "id": "C373",
+   "deck": "C",
+   "name": "Starboard bath 91",
+   "kind": "S",
+   "box": [
+    144.69,
+    145.5,
+    8.33,
+    11.85
+   ],
+   "strip": [
+    [
+     143.64,
+     8.33,
+     10.22,
+     -4.5953
+    ],
+    [
+     144.69,
+     8.33,
+     11.85,
+     -4.5872
+    ],
+    [
+     145.5,
+     8.33,
+     11.85,
+     -4.581
+    ]
+   ],
+   "access": [
+    "X1745",
+    "X1746"
+   ],
+   "grade": "14b · private bath · diagonal fitted"
+  },
+  {
+   "id": "C374",
+   "deck": "C",
+   "name": "Starboard WC 91",
+   "kind": "S",
+   "box": [
+    142.76,
+    143.64,
+    8.33,
+    10.22
+   ],
+   "strip": [
+    [
+     142.76,
+     8.33,
+     10.22,
+     -4.602
+    ],
+    [
+     143.64,
+     8.33,
+     10.22,
+     -4.5953
+    ]
+   ],
+   "access": [
+    "X1746"
+   ],
+   "grade": "14b · WC doorway inferred"
+  },
+  {
+   "id": "E089",
+   "deck": "E",
+   "name": "Starboard gangway compartment · use unknown",
+   "kind": "S",
+   "box": [
+    10.24,
+    12.9114,
+    7.83,
+    11.08
+   ],
+   "strip": [
+    [
+     10.24,
+     7.83,
+     11.08,
+     -8.5588
+    ],
+    [
+     11.5757,
+     7.83,
+     11.08,
+     -8.6018
+    ],
+    [
+     12.9114,
+     7.83,
+     11.08,
+     -8.6447
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X827"
+   ],
+   "grade": "Comparative E · opening shown · position inferred · function unknown"
   }
  ],
  "links": [
@@ -76749,14 +76881,14 @@
    "points": [
     [
      "C",
-     143.445,
-     8.33
+     144.69,
+     12.42
     ]
    ],
-   "width": 0.86,
+   "width": 0.66,
    "grade": "model · 14b · inferred",
    "spaces": [
-    "C046",
+    "C256",
     "C255"
    ]
   },
@@ -76767,14 +76899,14 @@
    "points": [
     [
      "C",
-     144.815,
-     8.33
+     142.76,
+     11.75
     ]
    ],
    "width": 0.86,
    "grade": "model · 14b · inferred",
    "spaces": [
-    "C046",
+    "C254",
     "C256"
    ]
   },
@@ -81541,19 +81673,20 @@
   {
    "id": "X827",
    "kind": "door",
-   "name": "Third-class forward lavatories · starboard",
+   "name": "E Deck · Starboard gangway compartment",
    "points": [
     [
      "E",
-     12.96,
-     8.0
+     12.9114,
+     8.88,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Comparative E · starboard doorway · position and swing inferred",
+   "width": 0.86,
    "spaces": [
-    "E009",
-    "E010"
+    "E010",
+    "E089"
    ],
    "face": "a"
   },
@@ -99017,6 +99150,80 @@
    ],
    "width": 0.9,
    "grade": "Inquiry · E plan doorway · centre and swing inferred"
+  },
+  {
+   "id": "X1745",
+   "name": "Starboard bath 91",
+   "kind": "threshold",
+   "grade": "model · 14b · inferred",
+   "points": [
+    [
+     "C",
+     145.5,
+     9.95
+    ]
+   ],
+   "width": 0.86,
+   "spaces": [
+    "C257",
+    "C373"
+   ]
+  },
+  {
+   "id": "X1746",
+   "name": "Starboard WC 91",
+   "kind": "threshold",
+   "grade": "model · 14b · inferred",
+   "points": [
+    [
+     "C",
+     143.64,
+     9.65
+    ]
+   ],
+   "width": 0.66,
+   "spaces": [
+    "C373",
+    "C374"
+   ]
+  },
+  {
+   "id": "X1747",
+   "kind": "door",
+   "name": "C-87 to C-89",
+   "spaces": [
+    "C253",
+    "C254"
+   ],
+   "points": [
+    [
+     "C",
+     139.54,
+     10.21,
+     "C"
+    ]
+   ],
+   "width": 0.76,
+   "grade": "14b · private interconnection · centre and width fitted"
+  },
+  {
+   "id": "X1748",
+   "kind": "open edge",
+   "name": "Aisle beside forward starboard stairs",
+   "spaces": [
+    "E009",
+    "E010"
+   ],
+   "points": [
+    [
+     "E",
+     12.96,
+     4.43,
+     "E"
+    ]
+   ],
+   "width": null,
+   "grade": "Model · existing washroom approach · boundary inferred"
   }
  ]
 }

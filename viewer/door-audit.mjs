@@ -22,8 +22,10 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
+ if(d.label==="Starboard bath 91"||d.label==="Starboard WC 91")return 407
+ if(d.label==="E Deck · Starboard gangway compartment")return 409
  if(d.study===349)return 349
- if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401].includes(d.study))return d.study
+ if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401,407,408,409,410].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -51,7 +53,7 @@ const table=[['assembly','family','label','starboard_m','station_m','elevation_m
 const counts={}
 for(const {d,level,closed,gate} of rows){
  let status='Unresolved',basis='Exterior front, no confirmed destination'
- if(d.study===392){
+ if(d.study===392||d.study===408){
    status='Partial'
    basis='Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred'
  }else if(d.kind==='press'||d.family==='ChartLocker'){
@@ -114,6 +116,9 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
+   }else if(d.study===410||gate?.id==='X827'||['X569','X570','X1745','X1746'].includes(gate?.id)){
+     status=gate?.spaces.length===2?'Partial':'Incorrect'
+     basis=d.study===410?'14b private link, panel and width fitted':gate.id==='X827'?'Comparative E compartment, function unknown':'14b paired baths, WC openings and hardware inferred'
    }else if([363,364,365,367,368,369,370,374,378,392].includes(d.study)){
      status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
      basis=d.study===378?'D sheet bath · side entry and swing inferred':d.study===369?'Love 006 · recess door fitted, function unknown':d.study===363?'Love 006 · bath and staff entrances fitted, hinge hand estimated':'Comparative D plate · cabin or bath opening and hinge hand fitted'

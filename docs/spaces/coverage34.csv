@@ -806,8 +806,8 @@ C251,C,Starboard bath 83,sampled,C,9.009,131.79
 C252,C,C-85,sampled,C,9.009,133.4
 C253,C,C-87,sampled,C,8.489,138.9
 C254,C,C-89,sampled,C,8.489,142.14
-C255,C,Starboard WC 89,sampled,C,8.489,143.445
-C256,C,Starboard bath 89,sampled,C,8.489,144.815
+C255,C,Starboard WC 89,sampled,C,12.42,144.849
+C256,C,Starboard bath 89,sampled,C,11.75,142.919
 C257,C,C-91,sampled,C,8.489,146.18
 C258,C,C-93,sampled,C,8.489,149.37
 C259,C,Starboard surgery,sampled,C,8.489,152.6
@@ -1099,3 +1099,6 @@ D209,D,Third-class inner pair · starboard forward,sampled,V,2.48,212.289
 D210,D,Third-class inner pair · starboard aft,sampled,V,2.48,215.581
 D211,D,Third-class aft bath · port,sampled,V,-2.121,210.45
 D212,D,Third-class aft bath · starboard,sampled,V,2.121,210.45
+C373,C,Starboard bath 91,sampled,C,9.95,145.13
+C374,C,Starboard WC 91,sampled,C,9.65,143.27
+E089,E,Starboard gangway compartment · use unknown,sampled,E,8.88,12.713

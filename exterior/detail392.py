@@ -8,7 +8,7 @@ def knob(p,u,v,z):
     p.rod('buff',(u,v,z),(u,v+.018,z),.007,True,7)
     p.rod('buff',(u,v+.015,z),(u,v+.024,z),.014,True,8)
 
-def wardrobe(p,label,reverse):
+def wardrobe(p,label,reverse,study=392):
     # 26 inches including the cornice. Keep the hinge on the outer face
     # and the stiles slightly behind it so the return clears at full swing.
     def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
@@ -28,7 +28,7 @@ def wardrobe(p,label,reverse):
     panel=Parts(p.batches,'GlassPress392',p.section,p.origin+p.left*.230,p.axis[:2])
     panel.origin.z+=.675
     record(panel,.578,1.231,label+' wardrobe','wardrobe',reverse)
-    leaves[-1].update(level='B',study=392)
+    leaves[-1].update(level='B',study=study)
     panel.box('deck',0,-.023,0,.578,.022,1.231,True)
     for i in [-1,1]:
         panel.box('deck',i*.259,-.006,0,.060,.012,1.231,True)
@@ -92,3 +92,8 @@ def furnish(batches,nav,deck,name,inventory):
         wardrobe(case,name,case.axis.x==hand)
     centre=bs-direction*(bh/2+.04+.8382/2)
     table(item('Dresser',hand*(4.637 if narrow else 7.127),centre,.460,.8382,(0,hand)),deck)
+    # Study 408. These longer cabins have room aft of the settee.
+    # Both doors hinge at the forward end and swing into the cabin.
+    if name in ('B-36','B-37'):
+        case=item('Wardrobe',hand*6.543,45.04,.510,.6604,(0,-hand))
+        wardrobe(case,name,hand>0,study=408)

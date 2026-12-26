@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 820" font-family="system-ui,sans-serif" font-size="18" fill="#173742">
+<title>Starboard cabins C-89 and C-87 at the private connecting door</title>
+<rect width="798" height="820" fill="#fbf7ed"/>
+<text x="60" y="49" font-size="26" font-weight="bold">C Deck  ·  Through the partition</text>
+<text x="60" y="82">Aft ←</text><text x="618" y="82">Forward →</text>
+<rect x="60" y="153" width="656" height="524" fill="#fff"/>
+<text x="349" y="123">Passage</text>
+<path d="M60 452V153H79M165 153H403M489 153H716V677H60V538M382 153V303M382 379V677" stroke="#193745" fill="none" stroke-width="6"/>
+<g fill="#ebd8b6" stroke="#945e32" stroke-width="1.5">
+<rect x="115" y="163" width="197" height="84" rx="7"/>
+<rect x="509" y="163" width="197" height="84" rx="7"/>
+<rect x="288" y="470" width="84" height="197" rx="7"/>
+<rect x="622" y="470" width="84" height="197" rx="7"/>
+<rect x="324" y="393" width="48" height="73"/>
+<rect x="658" y="360" width="48" height="73"/>
+<rect x="220" y="462" width="49" height="49" rx="4"/>
+<rect x="557" y="462" width="49" height="49" rx="4"/>
+<rect x="66" y="559.5" width="46" height="89"/>
+<rect x="423.5" y="621" width="89" height="46"/>
+<rect x="163" y="616" width="79" height="51"/>
+<rect x="527" y="616" width="79" height="51"/>
+<rect x="70" y="298" width="66" height="144" rx="7"/>
+<rect x="392" y="397" width="66" height="178" rx="7"/>
+</g>
+<g stroke="#476574" fill="none" stroke-width="2">
+<path d="M79 153H165M403 153H489M60 452V538" stroke-dasharray="5 6"/>
+</g>
+<path d="M382 305A73 73 0 0 0 309 378" stroke="#b64e26" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<path d="M382 378H309" stroke="#b64e26" stroke-width="5"/>
+<path d="M124 201V275H190V341H446V201" fill="none" stroke="#007c75" stroke-width="4" stroke-dasharray="9 6"/>
+<text x="192" y="396" font-size="27">C-89</text><text x="510" y="396" font-size="27">C-87</text>
+<text x="283" y="293" fill="#a3441f">X1747</text><text x="74" y="498">Bath ←</text>
+<text x="291" y="713">Starboard shell</text>
+<text x="60" y="757" fill="#007c75">Dashed walk inside the cabins</text>
+<text x="60" y="789">Ochre furniture footprints are estimates</text>
+<path d="M610 762H710M610 754V770M710 754V770" fill="none" stroke="#193745" stroke-width="3"/>
+<text x="646" y="796">1 m</text>
+</svg>

@@ -21,7 +21,7 @@ with (folder/'cabins28.csv').open('w',newline='') as f:
         if n in [74,76,78,80]:fixtures.update(Bed=2,Sofa=1,Seat=1,Table=1,Vanity=1)
         if name in nav['upper29']:fixtures['HingedUpper']=1
         lights=[str(t['s']) for t in nav['cabinLights'] if t['room']==name]
-        links=[v['id'] for v in atlas['links'] if o['id'] in v['spaces'] and v['kind']=='threshold']
+        links=[v['id'] for v in atlas['links'] if o['id'] in v['spaces'] and v['kind'] in ('threshold','door')]
         assert links and fixtures and (not places(n) or fixtures['Bed']),name
         note='number uncertain' if n==19 else 'sitting room' if places(n)==0 else 'berth arrangement inferred'
         if places(n)==3 and name not in nav['upper29']:note+=' / upper unresolved'
@@ -35,8 +35,10 @@ with (folder/'cabins28.csv').open('w',newline='') as f:
         if 34<=n<=37:evidence='14b S261 / comparative fittings S261'
         if n in (38,39,40,42):evidence='14b / comparative fittings S265'
         if n in (87,89):
-            evidence='14b / starboard outer row S404'
+            evidence='14b / starboard outer row S404 / connection S410'
             note='two places marked / berth arrangement and fittings inferred'
+        if n in (89,91):
+            evidence+=' / private bath S407'
         if n in (117,119,121):
             evidence='14b / starboard service row S396'
             note='three places marked / berth arrangement and fittings inferred'

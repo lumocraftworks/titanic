@@ -1,5 +1,6 @@
 """Shelter Deck. Local readings of exhibit 14b. See docs/sprint28.md."""
 from collections import defaultdict
+import baths407
 
 def layout(p,casing):
     rooms=[]
@@ -146,7 +147,8 @@ def layout(p,casing):
         # 404. Both starboard entries are aft in their own bays.
         outer(136.2,139.54,94 if even else 87,None if even else 138.90)
         outer(139.54,142.76,96 if even else 89,None if even else 142.14)
-        services(142.76,145.5,96 if even else 89,False)
+        if even:services(142.76,145.5,96,False)
+        else:baths407.pair(cell,door,(baths407.WC89,baths407.B89))
         outer(145.5,148.69,98 if even else 91)
         outer(148.69,151.92,100 if even else 93)
         outer(151.92,157.8,102 if even else 'surgery')
@@ -248,6 +250,7 @@ def layout(p,casing):
         pitch=3.05/4
         side(1,80.15,82.12,i*pitch,(i+1)*pitch,'ladies WC '+str(i+1))
         door(82.12,(i+.5)*pitch,'s',rooms[-1][0],.65)
+    baths407.pair(cell,door,(baths407.B91,baths407.WC91))
     return rooms,doors
 
 def build(q,nav,floor,wall,box):
@@ -261,6 +264,9 @@ def build(q,nav,floor,wall,box):
     portals=defaultdict(list)
     def edge(axis,c,a,b):edges[axis,c].append((a,b))
     for name,a,b,l,r,kind in rooms:
+        if name in baths407.STRIPS:
+            if name==baths407.WC89:baths407.walls(q,nav,floor,box,edge)
+            continue
         if kind!='V':
             # The forward Grand slab already spans the inner strip.
             if not (a>=48 and b<=52.62 and 6.45<=abs(l)<=9.38 and 6.45<=abs(r)<=9.38):
@@ -327,6 +333,9 @@ def build(q,nav,floor,wall,box):
         edge('x',k*8.85,129,136.2)
     for s in q.passenger['crossings']+[q.passenger['afterCross']]:
         for k in (-1,1):edge('s',round(s+k*q.passenger['crossWidth']/2,5),-7.03,7.03)
+    # Study 410. This is a second entrance in both rooms. It has
+    # its own schedule so corridor labels and door IDs remain stable.
+    portals['s',139.54].append((10.21,.76,'C-87 to C-89'))
     for _,s,x,width,label,axis in doors+nav['suiteDoors'][:4]:
         c,t=(x,s) if axis=='x' else (s,x)
         portals[axis,c].append((t,width,label))
@@ -347,6 +356,9 @@ def build(q,nav,floor,wall,box):
     nav['roomDoors']=[r for r in nav['roomDoors'] if r not in nav['suiteDoors']]
     # Keep the existing link and leaf order after switching C-122 to a transverse wall.
     scheduled=nav['roomDoors']
+    link410,=[r for r in scheduled if r[4]=='C-87 to C-89']
+    scheduled.remove(link410)
+    nav['link410']=link410
     # Keep X431/432 between X430 and X433 after moving both doors forward.
     crossing=[next(r for r in scheduled if r[4]==name) for name in ('C-12','C-10','C-9','C-11')]
     for leaf in crossing:scheduled.remove(leaf)
@@ -381,4 +393,5 @@ def build(q,nav,floor,wall,box):
     postal=next(d for d in scheduled if d[4]=='Starboard Marconi and postal staff')
     scheduled.remove(postal)
     scheduled.insert(scheduled.index(station),postal)
+    baths407.schedule(scheduled)
     assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

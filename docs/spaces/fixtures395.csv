@@ -159,27 +159,26 @@ C,"C-136",-3.640,114.220,basin,room-amidships-7,16,shared,sprint67.md,fitted
 C,"C-138",-6.690,118.405,basin,room-amidships-7,16,shared,sprint67.md,fitted
 C,"C-140",-3.140,123.895,basin,room-amidships-7,16,shared,sprint67.md,fitted
 C,"Port barber shop",-6.640,126.600,basin,room-amidships-7,16,shared,sprint398.md,fitted
-C,"Port WC 90",-13.255,130.450,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"Port bath 90",-13.105,131.735,tub-1550x730,room-after-8,2,shared,sprint67.md,fitted
-C,"C-92",-9.190,134.460,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-94",-8.670,137.870,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-96",-8.670,142.295,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"Port WC 96",-13.160,143.815,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"Starboard WC 83",13.255,130.450,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"Starboard bath 83",13.105,131.735,tub-1550x730,room-after-8,2,shared,sprint67.md,fitted
-C,"C-85",13.230,133.185,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-87",10.770,136.540,basin,room-after-8,14,shared,sprint404.md,fitted
-C,"C-89",11.100,139.880,basin,room-after-8,14,shared,sprint404.md,fitted
-C,"Starboard WC 89",13.160,143.815,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-142",-5.100,136.540,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-144",-3.520,142.235,basin,room-after-8,14,shared,sprint67.md,fitted
-C,"C-123",3.520,139.475,basin,room-after-8,14,shared,sprint400.md,fitted
-C,"C-125",3.520,142.845,basin,room-after-8,14,shared,sprint400.md,fitted
+C,"Port WC 90",-13.255,130.450,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"Port bath 90",-13.105,131.735,tub-1550x730,room-after-8,3,shared,sprint67.md,fitted
+C,"C-92",-9.190,134.460,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"C-94",-8.670,137.870,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"C-96",-8.670,142.295,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"Port WC 96",-13.160,143.815,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"Starboard WC 83",13.255,130.450,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"Starboard bath 83",13.105,131.735,tub-1550x730,room-after-8,3,shared,sprint67.md,fitted
+C,"C-85",13.230,133.185,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"C-87",10.770,136.540,basin,room-after-8,13,shared,sprint404.md,fitted
+C,"C-89",11.100,139.880,basin,room-after-8,13,shared,sprint404.md,fitted
+C,"Starboard bath 89",13.105,143.725,tub-1550x730,room-after-8,3,shared,sprint407.md,fitted
+C,"C-142",-5.100,136.540,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"C-144",-3.520,142.235,basin,room-after-8,13,shared,sprint67.md,fitted
+C,"C-123",3.520,139.475,basin,room-after-8,13,shared,sprint400.md,fitted
+C,"C-125",3.520,142.845,basin,room-after-8,13,shared,sprint400.md,fitted
 C,"Port bath 96",-12.695,145.035,tub-1550x730,room-after-9,6,shared,sprint67.md,fitted
 C,"C-98",-8.670,148.225,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"C-100",-8.670,151.455,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"C-102",-13.230,152.385,basin,room-after-9,19,shared,sprint67.md,fitted
-C,"Starboard bath 89",12.695,145.035,tub-1550x730,room-after-9,6,shared,sprint67.md,fitted
 C,"C-91",13.230,145.965,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"C-93",13.230,149.155,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"Starboard surgery",8.650,154.860,basin,room-after-9,19,shared,sprint67.md,fitted
@@ -200,3 +199,4 @@ C,"Port inner bathroom",-3.645,150.075,tub-1550x730,room-after-9,6,shared,sprint
 C,"Port inner bathroom",-4.785,149.610,basin,room-after-9,19,shared,sprint67.md,fitted
 C,"Starboard inner bathroom",4.635,150.075,tub-1550x730,room-after-9,6,shared,sprint67.md,fitted
 C,"Starboard inner bathroom",3.495,149.610,basin,room-after-9,19,shared,sprint67.md,fitted
+C,"Starboard bath 91",8.795,144.570,tub-1550x730,room-after-9,6,shared,sprint407.md,fitted

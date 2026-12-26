@@ -233,3 +233,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [C-87 and C-89](sprint404.md) move two entrances aft. Fit the paired baths and WC corners between C-89 and C-91, then revisit the interconnecting doors.
 * [Forward E Deck gangways](sprint405.md) restore both approaches. The shell doors stay closed pending evidence for their construction and operating arrangements.
 * [Narrow single rooms](sprint406.md) gain eight dressing tables. Test the longer B-36 and B-37 side walls for wardrobes before trying shorter rooms.
+
+### Studies 407–410
+
+* [Paired C Deck baths](sprint407.md) open privately from C-89 and C-91. Seek joinery evidence for the WC swings and compare the neighbouring pairs before fitting them.
+* [Mirrored wardrobes](sprint408.md) fit B-36 and B-37. Six shorter rooms still need a layout that respects their furniture and door clearances.
+* [E Deck gangway compartment](sprint409.md) opens to the starboard approach and has three light returns. Its purpose and the port division remain open.
+* [Private cabin connection](sprint410.md) restores the swing between C-87 and C-89. Work back toward C-85 with the berth layouts and plan marks together.

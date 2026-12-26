@@ -232,7 +232,7 @@ C038,C,Service stair landing,R,115,118.05,-2.8,2.8,-2.7432,plan envelope,X089 X0
 C040,C,Engine trunk,V,118.05,129,-2.8,2.8,-2.7432,plan envelope,
 C044,C,After Grand Staircase,R,129,136.2,-8.85,8.85,-2.7432,plan envelope,X064 X065 X066 X340 X341 X342 X343 X547 X548 X549 X586 X587 X588 X611 X656
 C045,C,First-class after cabin alley · port,R,136.2,157.85,-8.33,-7.03,-2.7432,plan envelope,X342 X344 X510 X511 X512 X513 X514 X515 X516 X612 X613 X614 X615 X616 X617 X618 X619
-C046,C,First-class after cabin alley · starboard,R,136.2,157.85,7.03,8.33,-2.7432,plan envelope,X343 X345 X567 X568 X569 X570 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664
+C046,C,First-class after cabin alley · starboard,R,136.2,157.85,7.03,8.33,-2.7432,plan envelope,X343 X345 X567 X568 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664
 C050,C,First-class after cross passage,R,152.68,153.68,-7.03,7.03,-2.7432,plan envelope,X617 X631 X632 X633 X634 X662 X1453 X1454
 C052,C,Second-class covered promenade · port,O,157.8,182.88,-13.3,-8.85,-2.7432,plan envelope,X249 X346 X803 X805 X807 X948 X949 X1173
 C053,C,Second-class covered promenade · starboard,O,157.8,182.88,8.85,13.3,-2.7432,plan envelope,X262 X347 X804 X806 X808 X982 X983 X1174
@@ -330,8 +330,8 @@ E005,E,Seamen’s quarters,C,-8.9132,5,-14,-3,-8.6868,estimate,X319 X824
 E006,E,Firemen’s stair and hatch trunk,R,-8.9132,5,-3,3,-8.6868,plan envelope,X122 X824 X825
 E007,E,Crew washrooms and lavatories,S,-8.9132,5,3,14,-8.6868,estimate,X009 X010 X011 X012 X825
 E008,E,Third-class forward lavatories · port,S,5,11.1288,-14,0,-8.6868,Inquiry · lavatory limits around bunker hatch inferred,X016 X017 X123 X826
-E009,E,Third-class forward lavatories · starboard,S,5,11.1288,0,14,-8.6868,Inquiry · lavatory limits around bunker hatch inferred,X123 X827
-E010,E,Forward cross passage and gangways,R,12.96,15.7,-14,14,-8.6868,Inquiry · central and side widths · stair returns inferred,X014 X015 X018 X019 X826 X827 X981 X1015 X1068 X1194 X1744
+E009,E,Third-class forward lavatories · starboard,S,5,11.1288,0,7.83,-8.6868,Inquiry · E sheet · stair and lavatory boundaries inferred,X123 X1748
+E010,E,Forward cross passage and gangways,R,12.96,15.7,-14,14,-8.6868,Inquiry · central and side widths · stair returns inferred,X014 X015 X018 X019 X826 X827 X981 X1015 X1068 X1194 X1744 X1748
 E011,E,Working passage 15.7,R,15.7,122.5,-7.0754,-4.4846,-8.6868,plan envelope,X112 X113 X114 X164 X190 X191 X192 X296 X299 X302 X305 X308 X311 X316 X320 X321 X322 X828 X829 X830 X831 X832 X833 X834 X835 X836 X837 X838 X839 X858 X860 X861 X862 X1090 X1093 X1111 X1136 X1159 X1175 X1194 X1195 X1528 X1529 X1530 X1531
 E012,E,Working passage 122.5,R,122.5,125.0908,-9.8354,-4.4846,-8.6868,plan envelope,X840 X1188 X1192 X1195 X1212 X1229 X1532
 E013,E,Working passage 125.09,R,125.0908,146.8,-9.8354,-7.2446,-8.6868,plan envelope,X167 X841 X842 X843 X1106 X1151 X1192 X1193 X1501
@@ -804,11 +804,11 @@ C249,C,C-83,C,126.78,129,8.33,13.57,-2.7432,14b · arrangement inferred,X566
 C250,C,Starboard WC 83,S,129,130.86,8.85,13.57,-2.7432,14b · arrangement inferred,X586
 C251,C,Starboard bath 83,S,130.86,132.72,8.85,13.57,-2.7432,14b · arrangement inferred,X587
 C252,C,C-85,C,132.72,136.2,8.85,13.57,-2.7432,14b · arrangement inferred,X588
-C253,C,C-87,C,136.2,139.54,8.33,13.57,-2.7432,14b · arrangement inferred,X567
-C254,C,C-89,C,139.54,142.76,8.33,13.57,-2.7432,14b · arrangement inferred,X568
-C255,C,Starboard WC 89,S,142.76,144.13,8.33,13.57,-2.7432,14b · arrangement inferred,X569
-C256,C,Starboard bath 89,S,144.13,145.5,8.33,13.57,-2.7432,14b · arrangement inferred,X570
-C257,C,C-91,C,145.5,148.69,8.33,13.57,-2.7432,14b · arrangement inferred,X571
+C253,C,C-87,C,136.2,139.54,8.33,13.57,-2.7432,14b · arrangement inferred,X567 X1747
+C254,C,C-89,C,139.54,142.76,8.33,13.57,-2.7432,14b · arrangement inferred,X568 X570 X1747
+C255,C,Starboard WC 89,S,144.69,145.5,11.85,13.57,-2.7432,14b · WC doorway inferred,X569
+C256,C,Starboard bath 89,S,142.76,143.64,10.22,13.57,-2.7432,14b · private bath · diagonal fitted,X569 X570
+C257,C,C-91,C,145.5,148.69,8.33,13.57,-2.7432,14b · arrangement inferred,X571 X1745
 C258,C,C-93,C,148.69,151.92,8.33,13.57,-2.7432,14b · arrangement inferred,X572
 C259,C,Starboard surgery,S,151.92,157.8,8.33,13.57,-2.7432,14b · arrangement inferred,X573
 C260,C,C-104,C,65.8,68.97,-7.03,-3.05,-2.7432,14b · arrangement inferred,X589
@@ -1099,3 +1099,6 @@ D209,D,Third-class inner pair · starboard forward,C,212.1,213.925,1.78,4.4,-5.9
 D210,D,Third-class inner pair · starboard aft,C,213.925,215.75,1.78,4.4,-5.9436,"Comparative D plate · two berths, mirror fit provisional",X1739
 D211,D,Third-class aft bath · port,S,209.32,211.4,-2.3,-0.5,-5.9436,D comparison · BATH label · fitted tub and side entrance inferred,X1740
 D212,D,Third-class aft bath · starboard,S,209.32,211.4,0.5,2.3,-5.9436,D comparison · BATH label · fitted tub and side entrance inferred,X1741
+C373,C,Starboard bath 91,S,144.69,145.5,8.33,11.85,-2.7432,14b · private bath · diagonal fitted,X1745 X1746
+C374,C,Starboard WC 91,S,142.76,143.64,8.33,10.22,-2.7432,14b · WC doorway inferred,X1746
+E089,E,Starboard gangway compartment · use unknown,S,10.24,12.9114,7.83,11.08,-8.6868,Comparative E · opening shown · position inferred · function unknown,X827

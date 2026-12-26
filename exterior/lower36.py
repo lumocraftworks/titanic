@@ -480,7 +480,12 @@ def fore_cross(ctx):
         a,b=14.32-4.5*.3048,14.32+4.5*.3048
         w.area(13.50,15.00,7.24,8.05)
         w.slab(a,b,7.83,11.42)
-        w.end(a-.037,7.83,11.494)
+        if hand>0:
+            from gangway409 import DOOR,AXIS
+            assert abs(a-.037-DOOR)<.00001
+            w.end(DOOR,7.83,AXIS-.43)
+            w.end(DOOR,AXIS+.43,11.494)
+        else:w.end(a-.037,7.83,11.494)
         w.end(b+.037,7.83,11.494)
         w.side(11.457,a,b)
         # Reserve the projecting bar and dogs as well as the lining.

@@ -37,6 +37,10 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    if(d.label==='Port private bath 120'||d.label==='Starboard private bath 113')d.turn=1
    // Study 390. Exhibit 14b shows the forward hinge returning into the pantry.
    if(d.label==='Starboard maids and valets station')d.turn=-1
+   // Study 407. Both WC doors open into their bath so an occupant
+   // can shut the door without standing inside the sweep.
+   if(d.label==='Starboard WC 89')d.turn=1
+   if(d.label==='Starboard WC 91')d.turn=-1
    // Study 396. X654 swings into the recess, clear of the alley.
    if(d.label==='Starboard Marconi and postal staff')d.turn=1
    if(!families.has(d.family))families.set(d.family,[])

@@ -12,15 +12,16 @@ def record(d,w,h,label='',kind='front',reverse=False):
 
 def accommodation(routes,batches,deck):
     from skin import zone
-    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']:
+    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']+[routes['link410']]:
         if any(t in label.lower() for t in ['cross passage','branch','alley','wash passage','single cabin passage']):continue
         w=width-.032
         # Keep the turn between each cabin entrance and wardrobe clear.
         # Study 111. C-124 hinges aft, C-122 on its inboard jamb.
         hand=-1 if label in ('C-59','C-63','C-66','C-69','C-70','C-75','Starboard service','C-121','C-124','C-125','C-126','C-130','C-134','C-140') else 1
-        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-2','C-3','C-6','C-8','C-10','C-18','C-41','C-109','C-113','C-118','C-122','Port barber shop') else 1,0))
+        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-87 to C-89','C-2','C-3','C-6','C-8','C-10','C-18','C-41','C-109','C-113','C-118','C-122','Port barber shop') else 1,0))
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')
+        if label=='C-87 to C-89':leaves[-1].update(study=410,level='C')
         if level=='C':
             # Study 70. Fixed head between the 2.04 m moving panel and
             # the 2.17 m rough opening. The face is a provisional fit.

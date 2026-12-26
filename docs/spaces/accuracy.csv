@@ -232,7 +232,7 @@ C038,C,Service stair landing,plan envelope,3.05,5.6,X089 X090 X608 X655,,,,servi
 C040,C,Engine trunk,plan envelope,10.95,5.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
 C044,C,After Grand Staircase,plan envelope,7.2,17.7,X064 X065 X066 X340 X341 X342 X343 X547 X548 X549 X586 X587 X588 X611 X656,,,,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
 C045,C,First-class after cabin alley · port,plan envelope,21.65,1.3,X342 X344 X510 X511 X512 X513 X514 X515 X516 X612 X613 X614 X615 X616 X617 X618 X619,,,,unreviewed,S18,,,,individual boundaries and access,,
-C046,C,First-class after cabin alley · starboard,plan envelope,21.65,1.3,X343 X345 X567 X568 X569 X570 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664,,,,unreviewed,S18,,,,individual boundaries and access,,
+C046,C,First-class after cabin alley · starboard,plan envelope,21.65,1.3,X343 X345 X567 X568 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664,,,,unreviewed,S18,,,,individual boundaries and access,,
 C050,C,First-class after cross passage,plan envelope,1.0,14.06,X617 X631 X632 X633 X634 X662 X1453 X1454,,,,unreviewed,S18,,,,individual boundaries and access,,
 C052,C,Second-class covered promenade · port,plan envelope,25.08,4.45,X249 X346 X803 X805 X807,X948 X949,,X1173,unreviewed,S18,,,,individual boundaries and access,,
 C053,C,Second-class covered promenade · starboard,plan envelope,25.08,4.45,X262 X347 X804 X806 X808,X982 X983,,X1174,unreviewed,S18,,,,individual boundaries and access,,
@@ -330,8 +330,8 @@ E005,E,Seamen’s quarters,estimate,13.9132,11,,,,X319 X824,unreviewed,S18,,,,in
 E006,E,Firemen’s stair and hatch trunk,plan envelope,13.9132,6,,,,X122 X824 X825,unreviewed,S18,,,,individual boundaries and access,,
 E007,E,Crew washrooms and lavatories,estimate,13.9132,11,X009 X010 X011 X012,,,X825,unreviewed,S18,,,,individual boundaries and access,,
 E008,E,Third-class forward lavatories · port,Inquiry · lavatory limits around bunker hatch inferred,6.1288,14,X016 X017,,,X123 X826,unreviewed,S18,,,,individual boundaries and access,,
-E009,E,Third-class forward lavatories · starboard,Inquiry · lavatory limits around bunker hatch inferred,6.1288,14,,,,X123 X827,unreviewed,S18,,,,individual boundaries and access,,
-E010,E,Forward cross passage and gangways,Inquiry · central and side widths · stair returns inferred,2.74,28,X014 X015 X018 X019,,,X826 X827 X981 X1015 X1068 X1194 X1744,unreviewed,S18,,,,individual boundaries and access,,
+E009,E,Third-class forward lavatories · starboard,Inquiry · E sheet · stair and lavatory boundaries inferred,6.1288,7.83,,,,X123 X1748,unreviewed,S18,,,,individual boundaries and access,,
+E010,E,Forward cross passage and gangways,Inquiry · central and side widths · stair returns inferred,2.74,28,X014 X015 X018 X019,,,X826 X827 X981 X1015 X1068 X1194 X1744 X1748,unreviewed,S18,,,,individual boundaries and access,,
 E011,E,Working passage 15.7,plan envelope,106.8,2.5908,X112 X113 X114 X192 X320 X829 X830 X831 X832 X833 X834 X835 X836 X837 X838 X858 X860 X861 X862 X1136 X1528 X1529 X1530 X1531,,,X164 X190 X191 X296 X299 X302 X305 X308 X311 X316 X321 X322 X828 X839 X1090 X1093 X1111 X1159 X1175 X1194 X1195,unreviewed,S18,,,,individual boundaries and access,,
 E012,E,Working passage 122.5,plan envelope,2.5908,5.3508,X840 X1532,,,X1188 X1192 X1195 X1212 X1229,unreviewed,S18,,,,individual boundaries and access,,
 E013,E,Working passage 125.09,plan envelope,21.7092,2.5908,X842 X1106 X1151 X1501,,,X167 X841 X843 X1192 X1193,unreviewed,S18,,,,individual boundaries and access,,
@@ -804,11 +804,11 @@ C249,C,C-83,14b · arrangement inferred,2.22,5.24,X566,,,,C accommodation,NARA14
 C250,C,Starboard WC 83,14b · arrangement inferred,1.86,4.72,X586,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C251,C,Starboard bath 83,14b · arrangement inferred,1.86,4.72,X587,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C252,C,C-85,14b · arrangement inferred,3.48,4.72,X588,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C253,C,C-87,14b · arrangement inferred,3.34,5.24,X567,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C254,C,C-89,14b · arrangement inferred,3.22,5.24,X568,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C255,C,Starboard WC 89,14b · arrangement inferred,1.37,5.24,X569,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C256,C,Starboard bath 89,14b · arrangement inferred,1.37,5.24,X570,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C257,C,C-91,14b · arrangement inferred,3.19,5.24,X571,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C253,C,C-87,14b · arrangement inferred,3.34,5.24,X567,,,X1747,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C254,C,C-89,14b · arrangement inferred,3.22,5.24,X568 X570,,,X1747,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C255,C,Starboard WC 89,14b · WC doorway inferred,0.81,1.72,X569,,,,unreviewed,S18,,,,individual boundaries and access,,
+C256,C,Starboard bath 89,14b · private bath · diagonal fitted,0.88,3.35,X569 X570,,,,unreviewed,S18,,,,individual boundaries and access,,
+C257,C,C-91,14b · arrangement inferred,3.19,5.24,X571 X1745,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C258,C,C-93,14b · arrangement inferred,3.23,5.24,X572,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C259,C,Starboard surgery,14b · arrangement inferred,5.88,5.24,X573,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C260,C,C-104,14b · arrangement inferred,3.17,3.98,X589,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -1099,3 +1099,6 @@ D209,D,Third-class inner pair · starboard forward,"Comparative D plate · two b
 D210,D,Third-class inner pair · starboard aft,"Comparative D plate · two berths, mirror fit provisional",1.825,2.62,,,,X1739,unreviewed,S18,,,,individual boundaries and access,,
 D211,D,Third-class aft bath · port,D comparison · BATH label · fitted tub and side entrance inferred,2.08,1.8,,,,X1740,unreviewed,S18,,,,individual boundaries and access,,
 D212,D,Third-class aft bath · starboard,D comparison · BATH label · fitted tub and side entrance inferred,2.08,1.8,,,,X1741,unreviewed,S18,,,,individual boundaries and access,,
+C373,C,Starboard bath 91,14b · private bath · diagonal fitted,0.81,3.52,X1745 X1746,,,,unreviewed,S18,,,,individual boundaries and access,,
+C374,C,Starboard WC 91,14b · WC doorway inferred,0.88,1.89,X1746,,,,unreviewed,S18,,,,individual boundaries and access,,
+E089,E,Starboard gangway compartment · use unknown,Comparative E · opening shown · position inferred · function unknown,2.6714,3.25,,,,X827,unreviewed,S18,,,,individual boundaries and access,,

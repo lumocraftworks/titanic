@@ -64,10 +64,10 @@ for(const row of rooms){
    assert.equal(deck,'C')
    const lateral=x===l||x===r
    assert(lateral||s===a||s===b)
-   assert.equal(link.width,.86)
+   assert.equal(link.width,id==='X1747'?.76:.86)
    const door=doors.leaves.find(o=>o.kind==='room'&&Math.hypot(o.x-x,o.s-s)<.001)
    assert(door,name)
-   return {door,x,s,lateral}
+   return {door,x,s,lateral,half:link.width/2}
  })
  assert(openings.some(o=>o.door.label===name),name)
  const lateral=openings.some(o=>o.lateral)
@@ -80,7 +80,7 @@ for(const row of rooms){
    const X=l+(r-l)*(j+.5)/12,S=a+(b-a)*(k+.5)/12
    // The 150 × 200 mm jamb blocks in passenger.py stand 220 mm high.
    // Test their tops where they cover a sample, then the floor below.
-   if(openings.some(({x,s,lateral})=>Math.abs(lateral?X-x:S-s)<.10&&Math.abs(Math.abs(lateral?S-s:X-x)-.43)<.075)){
+   if(openings.some(({x,s,lateral,half})=>Math.abs(lateral?X-x:S-s)<.10&&Math.abs(Math.abs(lateral?S-s:X-x)-half)<.075)){
      near(X,S,.25,0,0,-1,.03,.005)
      near(X,S,.15,0,0,-1,.15,.025)
    }else near(X,S,.25,0,0,-1,.25,.025)
@@ -104,9 +104,9 @@ for(const row of rooms){
          else if(gap<.32)near(edge-dir*.18,S,h,dir,0,0,null)
        }
        const station=dir<0?a:b
-       const gap=Math.min(...openings.filter(o=>o.s===station).map(o=>Math.abs(X-o.x)))
-       if(gap>.54||h>2.04)near(X,station-dir*.18,h,0,dir,0,.13,.06)
-       else if(gap<.32)near(X,station-dir*.18,h,0,dir,0,null)
+       const gap=Math.min(...openings.filter(o=>o.s===station).map(o=>Math.abs(X-o.x)-o.half))
+       if(gap>.11||h>2.04)near(X,station-dir*.18,h,0,dir,0,.13,.06)
+       else if(gap<-.11)near(X,station-dir*.18,h,0,dir,0,null)
      }
    }
  }

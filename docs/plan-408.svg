@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 740" font-family="system-ui,sans-serif" font-size="17" fill="#173742">
+<title>B-36, port, forward at top. The mirrored wardrobe opens into the aisle aft of the settee.</title>
+<rect width="830" height="740" fill="#faf7ed"/>
+<text x="48" y="49" font-size="27" font-weight="bold">B-36  ·  A wardrobe along the outboard wall</text>
+<text x="48" y="81">Forward ↑   /   Port to the left   /   B-37 reverses this arrangement</text>
+<g transform="translate(55 128)">
+<g transform="scale(108)" stroke-width=".016">
+<path d="M1.33 0H0V5.2366H2.49V0H2.19" fill="#fff" stroke="#334b57" stroke-width=".084"/>
+<g fill="#eddac1" stroke="#94663a">
+<rect x=".115" y=".265" width=".59" height="1.95" rx=".06"/>
+<rect x="1.983" y="2.6384" width=".46" height=".8382"/>
+<rect x="1.87" y="3.5166" width=".52" height=".66"/>
+<rect x=".26" y="4.3066" width="1.97" height=".8" rx=".07"/>
+</g>
+<path d="M1.3475 0A.825 .825 0 0 0 2.1725 .825" fill="none" stroke="#80613b" stroke-dasharray=".04 .04"/>
+<path d="M2.1725 0V.825" stroke="#80613b" stroke-width=".03"/>
+<rect x=".052" y="2.2798" width=".510" height=".6604" fill="#9cddd2" stroke="#125e62"/>
+<path d="M.537 2.899A.578 .578 0 0 0 1.115 2.321H.537Z" fill="#d9f1eb" stroke="#125e62" stroke-dasharray=".045 .03"/>
+<path d="M.537 2.321H1.115" stroke="#125e62" stroke-width=".03"/>
+<circle cx=".537" cy="2.321" r=".034" fill="#125e62"/>
+<path d="M1.76 -.16V2.61H1.4M1.76 2.61V3.0575H1.55V3.8466" fill="none" stroke="#426995" stroke-width=".020" stroke-dasharray=".06 .035"/>
+<circle cx="1.4" cy="2.61" r=".041" fill="#426995"/>
+<path d="M1.925 2.8545V3.2605M.535 2.381V2.839" stroke="#487fb6" stroke-width=".035"/>
+</g>
+<text transform="translate(50 161) rotate(-90)">Settee</text>
+<text transform="translate(244 361) rotate(-90)">Dresser</text>
+<text transform="translate(235 438) rotate(-90)">Basin</text>
+<text x="118" y="516">Bed</text>
+<text x="58" y="-12">Entrance</text>
+</g>
+<g transform="translate(381 165)">
+<text fill="#125e62" font-weight="bold" font-size="21">The comparison</text>
+<text y="35">Olympic auction lots 297 and 300</text>
+<text y="61">give a 26-inch wardrobe with a mirror</text>
+<text y="87">door and three drawers beneath.</text>
+<text y="154" fill="#125e62" font-weight="bold" font-size="21">The proposed position</text>
+<text y="189">Case width 660.4 mm, depth 510 mm.</text>
+<text y="215">The hinge is at the forward end.</text>
+<text y="241">The green arc shows the door swing.</text>
+<text y="267">The blue dot marks a viewing position.</text>
+<text y="334" fill="#125e62" font-weight="bold" font-size="21">Clearance to the settee</text>
+<text y="369">Fixed case   ·   78 mm or more</text>
+<text y="395">Moving leaf   ·   109 mm or more</text>
+<text y="434">Model measurements only. The exact</text>
+<text y="460">Titanic layout remains uncertain.</text>
+<path d="M0 511H108M0 504V518M108 504V518" stroke="#173742" stroke-width="2"/>
+<text x="123" y="517">1 m</text>
+</g>
+</svg>

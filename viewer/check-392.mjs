@@ -12,7 +12,7 @@ import {stepRoute} from './promenade.js'
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
 const list=sys.leaves.filter(d=>d.study===392)
 assert.equal(list.length,6)
-assert.equal(nav.fit392.length,20)
+assert.equal(nav.fit392.length,22)
 const packs=Object.keys(fine).filter(k=>k.startsWith('room-bridge-392-'))
 assert.equal(packs.length,2)
 const g=new Group(),plates=g.userData.plates220=new Set()
@@ -40,8 +40,8 @@ for(const key of ['bridge',...packs]){
    }
  })
 }
-assert.equal(staticFit.size,20)
-assert.equal(g.userData.mirrorHinges.size,6)
+assert.equal(staticFit.size,22)
+assert.equal(g.userData.mirrorHinges.size,8)
 useDoorCollision(sys.blocks)
 const target=new PerspectiveCamera(68,1,.035,60)
 const ray=new Raycaster(),renderer={shadowMap:{needsUpdate:false},getRenderTarget(){},setRenderTarget(){},render(){}}

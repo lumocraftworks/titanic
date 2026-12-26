@@ -891,8 +891,8 @@ X565,threshold,C-81,model · 14b · inferred,0.86,C023 C248,1,C,124.24,8.33,
 X566,threshold,C-83,model · 14b · inferred,0.86,C023 C249,1,C,127.46,8.33,
 X567,threshold,C-87,model · 14b · inferred,0.86,C046 C253,1,C,138.9,8.33,
 X568,threshold,C-89,model · 14b · inferred,0.86,C046 C254,1,C,142.14,8.33,
-X569,threshold,Starboard WC 89,model · 14b · inferred,0.86,C046 C255,1,C,143.445,8.33,
-X570,threshold,Starboard bath 89,model · 14b · inferred,0.86,C046 C256,1,C,144.815,8.33,
+X569,threshold,Starboard WC 89,model · 14b · inferred,0.66,C256 C255,1,C,144.69,12.42,
+X570,threshold,Starboard bath 89,model · 14b · inferred,0.86,C254 C256,1,C,142.76,11.75,
 X571,threshold,C-91,model · 14b · inferred,0.86,C046 C257,1,C,146.18,8.33,
 X572,threshold,C-93,model · 14b · inferred,0.86,C046 C258,1,C,149.37,8.33,
 X573,threshold,Starboard surgery,model · 14b · inferred,0.86,C046 C259,1,C,152.6,8.33,
@@ -1150,7 +1150,7 @@ X823,door,Second-class cabin · starboard inner forward,Comparative D plate · c
 X824,door,Firemen’s stair and hatch trunk,inferred,,E006 E005,1,E,-1.9566,-3,
 X825,door,Firemen’s stair and hatch trunk,inferred,,E006 E007,1,E,-1.9566,3,
 X826,door,Third-class forward lavatories · port,inferred,,E008 E010,1,E,12.96,-8.0,
-X827,door,Third-class forward lavatories · starboard,inferred,,E009 E010,1,E,12.96,8.0,
+X827,door,E Deck · Starboard gangway compartment,Comparative E · starboard doorway · position and swing inferred,0.86,E010 E089,1,E,12.9114,8.88,E
 X828,door,Petty officers,inferred,,E022 E011,1,E,20.85,-7.0754,
 X829,door,Deck crew and mess,model · representative service entrance inferred,0.86,E023 E011,1,E,28.56,-7.0754,E
 X830,door,Kitchen staff,model · representative service entrance inferred,0.86,E024 E011,1,E,38.56,-7.0754,E
@@ -2092,3 +2092,7 @@ X1741,door,Third-class aft bath · starboard,Access trial · lateral opening and
 X1742,open edge,Maids and valets saloon · forward end,14b · common saloon · furniture and clearances inferred,4.23,C317 C318,1,C,117.36,4.85,
 X1743,open edge,Port alley to pantry passage,14b · open mouth · fitted width,0.96,C022 C282,1,C,117.46,-7.03,
 X1744,door,Forward starboard passage,Inquiry · E plan doorway · centre and swing inferred,0.9,E010 E016,1,E,15.7,6.85,E
+X1745,threshold,Starboard bath 91,model · 14b · inferred,0.86,C257 C373,1,C,145.5,9.95,
+X1746,threshold,Starboard WC 91,model · 14b · inferred,0.66,C373 C374,1,C,143.64,9.65,
+X1747,door,C-87 to C-89,14b · private interconnection · centre and width fitted,0.76,C253 C254,1,C,139.54,10.21,C
+X1748,open edge,Aisle beside forward starboard stairs,Model · existing washroom approach · boundary inferred,,E009 E010,1,E,12.96,4.43,E

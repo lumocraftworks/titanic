@@ -11,7 +11,7 @@ import {expandFixtures} from './expand-fixtures.js'
 
 const read=name=>readFileSync('dist/form/'+name)
 const records=JSON.parse(read('fixtures395.json'))
-const {fit28}=JSON.parse(read('routes.json'))
+const {fit28,bathStrips407}=JSON.parse(read('routes.json'))
 const loader=new GLTFLoader()
 const br=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
 const total={packs:0,draws:0,faces:0,bytes:0,wire:0,gzipSaved:0,brSaved:0,basins:0,tubs:0,sharedTubs:0}
@@ -50,7 +50,7 @@ for(const [name,rows] of Object.entries(records)){
      assert(!seen.has(key))
      seen.add(key)
      const copies=rows.filter(t=>t.variant===r.variant&&t.owner.endsWith('.chalk')).length
-     const basis=label==='Port barber shop'?'398':['C-87','C-89'].includes(label)?'404':
+     const basis=label in bathStrips407?'407':label==='Port barber shop'?'398':['C-87','C-89'].includes(label)?'404':
        ['C-123','C-125','C-127','Starboard steward'].includes(label)?'400':'67'
      register.push(['C','"'+label.replaceAll('"','""')+'"',x.toFixed(3),s.toFixed(3),
        r.variant,name,copies,copies>1?'shared':'unique','sprint'+basis+'.md','fitted'].join(','))

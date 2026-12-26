@@ -59,7 +59,7 @@ X725,1,F,inspection,F025 F028,Basin steps · inspection only,model · fit inferr
 X824,1,E,door,E006 E005,Firemen’s stair and hatch trunk,inferred,Check leaf and adjoining partitions
 X825,1,E,door,E006 E007,Firemen’s stair and hatch trunk,inferred,Check leaf and adjoining partitions
 X826,1,E,door,E008 E010,Third-class forward lavatories · port,inferred,Check leaf and adjoining partitions
-X827,1,E,door,E009 E010,Third-class forward lavatories · starboard,inferred,Check leaf and adjoining partitions
+X827,1,E,door,E010 E089,Starboard gangway compartment,Comparative E · position and swing inferred,Operable compartment door · study 409
 X844,1,E,door,E038 E014,Aft service compartment,inferred,Check leaf and adjoining partitions
 X845,1,E,door,E039 E015,Aft service compartment,inferred,Check leaf and adjoining partitions
 X853,1,E,door,E048 E018,Second-class engine-side cabins,inferred,Check leaf and adjoining partitions
