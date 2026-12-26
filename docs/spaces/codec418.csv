@@ -7,6 +7,12 @@ after-deck-fit-e17,53736,27683,26053
 after-deck-fit-e18,121998,32448,89550
 after-deck-fit-e19,124804,35623,89181
 after-deck-fit-e20,66760,28368,38392
+after-deck-fit-f15,74063,23361,50702
+after-deck-fit-f16,235460,41870,193590
+after-deck-fit-f17,166953,40311,126642
+after-deck-fit-f18,245595,55818,189777
+after-deck-fit-f19,211563,55369,156194
+after-deck-fit-f20,76854,25800,51054
 after-deck-hold,2019435,815052,1204383
 after-deck-lower,453519,143063,310456
 amidships-deck-cabins,1299637,311866,987771
@@ -17,6 +23,8 @@ amidships-deck-fit-e13,46406,24241,22165
 amidships-deck-fit-e14,25719,15996,9723
 amidships-deck-fit-e8,79428,17154,62274
 amidships-deck-fit-e9,78064,31177,46887
+amidships-deck-fit-f7,91344,20722,70622
+amidships-deck-fit-f8,23295,9408,13887
 amidships-deck-fit-fire10,105317,47556,57761
 amidships-deck-fit-fire11,105681,48320,57361
 amidships-deck-fit-fire12,105765,48668,57097
@@ -27,5 +35,9 @@ amidships-deck-hold,1075236,384335,690901
 amidships-deck-lower,506265,153908,352357
 amidships-deck-service,836869,127569,709300
 bridge-deck-cabins,1239826,426290,813536
+bridge-deck-fit-f1,62009,28554,33455
+bridge-deck-fit-f2,232354,55694,176660
+bridge-deck-fit-f3,306610,53072,253538
+bridge-deck-fit-f4,96247,28153,68094
 bridge-deck-hold,791914,289473,502441
 bridge-deck-lower,801423,343704,457719

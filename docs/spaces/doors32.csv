@@ -1056,7 +1056,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1058,LowerLeaf,E Deck · Trimmers’ watch,-3.690,-12.695,-7.715,X1783,E003 E115,Partial,"Walked in both directions, partition and fittings inferred"
 1059,LowerLeaf,E Deck · Trimmers’ watch,3.690,-12.695,-7.715,X1784,E004 E116,Partial,"Walked in both directions, partition and fittings inferred"
 1060,LowerLeaf,E Deck · Trimmers’ forward watch,0.000,-21.650,-7.343,X1067,E002 E114,Partial,"Walked in both directions, partition and fittings inferred"
-1061,LowerLeaf,F Deck · Firemen’s third watch,-2.930,-16.270,-10.158,,,Partial,"Walked in both directions, partition and fittings inferred"
+1061,LowerLeaf,F Deck · Firemen’s third watch,-2.930,-11.730,-10.343,X1790,F002 F085,Partial,"Walked in both directions, partition and fittings inferred"
 1062,LowerLeaf,G Deck · Leading firemen,-2.850,-16.270,-12.596,,,Partial,"Walked in both directions, partition and fittings inferred"
 1063,LowerLeaf,G Deck · Greasers,2.850,-16.270,-12.596,,,Partial,"Walked in both directions, partition and fittings inferred"
 1064,PipeGate,Bulkhead D,0.000,22.176,-21.350,X148,Hold004 Hold005,Partial,"Clear centre line, passage or furnishing unconfirmed"
@@ -1578,3 +1578,6 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1580,LowerLeaf,E Deck · Stewardess,6.180,45.480,-9.897,X1782,E016 E112,Partial,White Star plan · entrance position and swing fitted
 1581,LowerLeaf,E Deck · Port crew wash place,-3.690,-11.140,-7.779,X1788,E117 E118,Partial,"Walked in both directions, partition and fittings inferred"
 1582,LowerLeaf,E Deck · Starboard crew wash place,3.690,-11.140,-7.779,X1789,E117 E119,Partial,"Walked in both directions, partition and fittings inferred"
+1583,LowerLeaf,F Deck · Starboard crew annex,2.930,-11.730,-10.343,X1791,F086 F085,Partial,"Walked in both directions, partition and fittings inferred"
+1584,LowerLeaf,F Deck · Port firemen’s WC,-3.420,-11.140,-10.369,X1792,F087 F085,Partial,"Walked in both directions, partition and fittings inferred"
+1585,LowerLeaf,F Deck · Starboard firemen’s WC,3.420,-11.140,-10.369,X1793,F088 F085,Partial,"Walked in both directions, partition and fittings inferred"

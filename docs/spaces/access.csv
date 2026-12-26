@@ -245,13 +245,13 @@ X119,threshold,Passage transfer,model,2.7432000000000016,E068,1,E,163.32,2.85,k
 X119,threshold,Passage transfer,model,2.7432000000000016,E068,2,E,163.32,2.95,k
 X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,1,E,181.42,2.85,k
 X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,2,E,181.42,2.95,k
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,1,B,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,2,C,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,3,D,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,4,E,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,5,F,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,6,G,-13.75,0,
-X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F002 G002 G003 Orlop002,7,Orlop,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,1,B,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,2,C,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,3,D,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,4,E,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,5,F,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,6,G,-13.75,0,
+X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G002 G003 Orlop002,7,Orlop,-13.75,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,1,C,2.69,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,2,D,2.69,0,
 X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,3,E,2.69,0,
@@ -476,10 +476,10 @@ X236,proposed,Stokehold access J,inferred,,Orlop019 Hold016,1,Orlop,114.0444,-4,
 X236,proposed,Stokehold access J,inferred,,Orlop019 Hold016,2,Hold,114.0444,-4,
 X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E117,1,D,-11.29,-1.28,U
 X237,spiral,Firemen’s spiral,model · fit inferred,,D071 E117,2,E,-11.29,-1.28,E
-X238,spiral,Firemen’s spiral,model · fit inferred,,E117 F002,1,E,-11.29,-1.28,E
-X238,spiral,Firemen’s spiral,model · fit inferred,,E117 F002,2,F,-11.29,-1.28,f
-X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,1,F,-11.29,-1.28,f
-X239,spiral,Firemen’s spiral,model · fit inferred,,F002 G002,2,G,-11.29,-1.28,g
+X238,spiral,Firemen’s spiral,model · fit inferred,,E117 F085,1,E,-11.29,-1.28,E
+X238,spiral,Firemen’s spiral,model · fit inferred,,E117 F085,2,F,-11.29,-1.28,f
+X239,spiral,Firemen’s spiral,model · fit inferred,,F085 G002,1,F,-11.29,-1.28,f
+X239,spiral,Firemen’s spiral,model · fit inferred,,F085 G002,2,G,-11.29,-1.28,g
 X240,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G002 Orlop002,1,G,-11.29,-1.28,g
 X240,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G002 Orlop002,2,Orlop,-10.02,-1.28,
 X241,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,Orlop002 Tunnel001,1,Orlop,-10.02,-1.28,
@@ -494,10 +494,10 @@ X248,threshold,Boarding lobby,model · opening or closed leaf,1.75,B014 B016,1,B
 X249,threshold,Well return,model · opening or closed leaf,1.19,C052,1,C,182.85,-12.015,
 X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E117,1,D,-11.29,1.28,U
 X250,spiral,Firemen’s spiral,model · fit inferred,,D071 E117,2,E,-11.29,1.28,E
-X251,spiral,Firemen’s spiral,model · fit inferred,,E117 F002,1,E,-11.29,1.28,E
-X251,spiral,Firemen’s spiral,model · fit inferred,,E117 F002,2,F,-11.29,1.28,f
-X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,1,F,-11.29,1.28,f
-X252,spiral,Firemen’s spiral,model · fit inferred,,F002 G003,2,G,-11.29,1.28,g
+X251,spiral,Firemen’s spiral,model · fit inferred,,E117 F085,1,E,-11.29,1.28,E
+X251,spiral,Firemen’s spiral,model · fit inferred,,E117 F085,2,F,-11.29,1.28,f
+X252,spiral,Firemen’s spiral,model · fit inferred,,F085 G003,1,F,-11.29,1.28,f
+X252,spiral,Firemen’s spiral,model · fit inferred,,F085 G003,2,G,-11.29,1.28,g
 X253,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G003 Orlop002,1,G,-11.29,1.28,g
 X253,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,G003 Orlop002,2,Orlop,-10.02,1.28,
 X254,spiral,Firemen’s spiral,model · fit inferred · sealed through Orlop,,Orlop002 Tunnel001,1,Orlop,-10.02,1.28,
@@ -2137,3 +2137,7 @@ X1786,open edge,Starboard hatch passage to spirals,Inquiry · comparative E · w
 X1787,open edge,Port turn to forward trimmers,Inquiry · comparative E · watch boundaries and doors fitted,0.956,E114 E115,1,E,-15.73,-2.93,E
 X1788,door,Port crew wash place,Comparative E · crew wash place inferred · fittings and door estimated,0.86,E117 E118,1,E,-11.14,-3.69,E
 X1789,door,Starboard crew wash place,Comparative E · crew wash place inferred · fittings and door estimated,0.86,E117 E119,1,E,-11.14,3.69,E
+X1790,door,Firemen’s third watch,Inquiry · 53 firemen · comparative F · port return and threshold inferred,0.86,F002 F085,1,F,-11.73,-2.93,f
+X1791,door,Starboard crew annex,Comparative F · separate starboard room · allocation uncertain,0.86,F086 F085,1,F,-11.73,2.93,f
+X1792,door,Port firemen’s WC,Comparative F · firemen’s WC · count and dimensions inferred,0.8,F087 F085,1,F,-11.14,-3.42,f
+X1793,door,Starboard firemen’s WC,Comparative F · firemen’s WC · count and dimensions inferred,0.8,F088 F085,1,F,-11.14,3.42,f

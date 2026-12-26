@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 890" role="img" aria-labelledby="title desc">
+ <title id="title">Firemen’s WCs flanking the F Deck spiral landing</title>
+ <desc id="desc">The bow points right and port is up. Each door opens into a narrow compartment that wraps around a corner. One provisional WC backs onto the short partition in each compartment.</desc>
+ <style>
+ text{font:17px system-ui,sans-serif;fill:#153649}
+ .title{font-size:27px;font-weight:bold}.head{font-size:21px;font-weight:bold}.small{font-size:14px}
+ .wall{fill:none;stroke:#18374b;stroke-width:5;stroke-linecap:square}
+ .path{fill:none;stroke:#007461;stroke-width:4;stroke-linejoin:round}
+ .port{stroke:#377da7;stroke-width:7}
+ </style>
+ <defs>
+  <!-- 75 px/m. Aft wall at 55. Mirror the room, not the lights. -->
+  <g id="side">
+   <path d="M55 110H251V204H158V295H55Z" fill="#e2f2ef"/>
+   <path d="M251 110H352V291H251Z" fill="#e6e5df"/>
+   <path class="wall" d="M55 460V110H352M251 110V208M251 273V291H352M55 295H185M158 295V204H176M236 204H251"/>
+   <g fill="#ffdda8" stroke="#96632a" stroke-width="2">
+    <rect x="141" y="232" width="14" height="36" rx="2"/>
+    <ellipse cx="122" cy="250" rx="19" ry="15"/>
+    <ellipse cx="122" cy="250" rx="12" ry="9" fill="white"/>
+   </g>
+   <g stroke="#6f8189" stroke-width="2" fill="#e9eff1">
+    <circle cx="122.5" cy="364" r="63"/>
+    <path d="M60 364h125M122.5 301v126M78 319l89 90M78 409l89-90M68 333l109 62M68 395l109-62M91 310l63 108M91 418l63-108"/>
+    <circle cx="122.5" cy="364" r="5" fill="#6f8189"/>
+   </g>
+   <path stroke="#9b6123" stroke-width="3" d="M235 204v-57"/>
+   <path stroke="#9b6123" stroke-width="2" stroke-dasharray="5 4" fill="none" d="M235 147a57 57 0 0 0-57 57"/>
+   <path class="path" d="M218 460V240H207V164H76V250H92"/>
+   <circle cx="76" cy="250" r="6" fill="#007461"/>
+  </g>
+ </defs>
+ <rect width="960" height="890" fill="#fcfbf8"/>
+ <text x="40" y="43" class="title">Firemen’s WCs on the F Deck spiral landing</text>
+ <text x="55" y="79" class="small">PORT</text><text x="282" y="79" class="small">BOW →</text>
+ <use href="#side"/><use href="#side" transform="translate(0 920) scale(1 -1)"/>
+ <path class="port" d="M60 110h16M177 110h16M117 810h16M177 810h16"/>
+ <path d="M251 291V629H352V291Z" fill="#e6e5df"/>
+ <path class="wall" d="M251 291V629"/>
+ <circle cx="218" cy="460" r="6" fill="#007461"/>
+ <text x="98" y="144">F087</text><text x="98" y="788">F088</text>
+ <text x="267" y="222" class="small">To watch</text><text x="267" y="706" class="small">To annex</text>
+ <text x="77" y="466">Spirals</text>
+ <text x="276" y="454">No. 1</text><text x="276" y="480">hatch</text>
+ <text x="55" y="849" class="small">STARBOARD</text>
+ <text x="415" y="136" class="head">Doors off the landing</text>
+ <text x="415" y="172">The comparative F Deck plan marks a WC area</text>
+ <text x="415" y="198">for firemen beside each stair. The doors on the</text>
+ <text x="415" y="224">inboard walls keep the forward routes clear.</text>
+ <text x="415" y="291" class="head">Around the corner</text>
+ <text x="415" y="329">The short partition carries the cistern and the</text>
+ <text x="415" y="355">flush pipe supports. Each pan faces aft. The</text>
+ <text x="415" y="381">513 mm aisle is the gap from the reserved</text>
+ <text x="415" y="407">footprint to the lining in this trial.</text>
+ <text x="415" y="471">The plan leaves the fixture count, hinges and</text>
+ <text x="415" y="497">plumbing unresolved. The matching rooms are</text>
+ <text x="415" y="523">an estimate. The side lights differ by side.</text>
+ <path class="path" d="M415 604h42"/><text x="479" y="610">Tested route</text>
+ <path class="port" d="M415 649h42"/><text x="479" y="655">Side light</text>
+ <rect x="415" y="685" width="42" height="19" fill="#ffdda8" stroke="#96632a"/>
+ <text x="479" y="702">Provisional WC</text>
+ <path stroke="#18374b" stroke-width="3" d="M415 773v14m0-7h75m0-7v14"/>
+ <text x="510" y="786">1 m</text>
+ <text x="415" y="849" class="small">Study 454  ·  Model dimensions    /    Room outlines inferred</text>
+</svg>

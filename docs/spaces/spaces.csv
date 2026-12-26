@@ -409,7 +409,7 @@ E084,E,After third-class landing,R,198.96,209.32,-3.72,3.72,-8.6868,plan envelop
 E085,E,After lavatories,S,209.32,216,-14,14,-8.6868,estimate,X1074 X1539
 E086,E,Afterpeak stores,H,216,221,-14,14,-8.6868,plan envelope,X203 X204 X1538
 F001,F,Forepeak stores,H,-36,-22.6292,-14,14,-11.2776,plan envelope,X208 X209 X1536 X1537
-F002,F,Firemen’s third watch,C,-22.6292,-8.9132,-14,14,-11.2776,estimate,X121 X238 X239 X251 X252
+F002,F,Firemen’s third watch,C,-22.6292,-16.27,-3.88,3.88,-11.2776,Inquiry · 53 firemen · comparative F · port return and threshold inferred,X1790
 F003,F,Longitudinal alley · port,R,-8.9132,6.63,-4.95,-3.65,-11.2776,plan envelope,X286 X319 X872 X1109
 F004,F,Longitudinal alley · starboard,R,-8.9132,6.63,3.65,4.95,-11.2776,plan envelope,X873 X1110
 F005,F,Forward third-class cabins · port,C,-8.9132,6.63,-14,-4.95,-11.2776,estimate,X872
@@ -1136,3 +1136,8 @@ E116,E,Starboard hatch passage,R,-15.73,-14.35,2.25,3.28,-8.6868,Inquiry · comp
 E117,E,Firemen’s spiral landing,R,-11.73,-9.12,-3.69,3.69,-8.6868,Inquiry · comparative E · watch boundaries and doors fitted,X237 X238 X250 X251 X1785 X1786 X1788 X1789
 E118,E,Port crew wash place,S,-11.73,-9.12,-5.79,-3.69,-8.6868,Comparative E · crew wash place inferred · fittings and door estimated,X1788
 E119,E,Starboard crew wash place,S,-11.73,-9.12,3.69,5.79,-8.6868,Comparative E · crew wash place inferred · fittings and door estimated,X1789
+F084,F,No. 1 hatch clearance,V,-16.27,-11.73,-2.25,2.25,-11.2776,Projected mouth · casing extent fitted,X121
+F085,F,Firemen’s spiral landing,R,-11.73,-10.49,-3.42,3.42,-11.2776,Inquiry · paired firemen’s spirals · landing fitted,X238 X239 X251 X252 X1790 X1791 X1792 X1793
+F086,F,Starboard crew annex,S,-16.27,-11.73,2.25,4.67,-11.2776,Comparative F · separate starboard room · allocation uncertain,X1791
+F087,F,Port firemen’s WC,S,-11.73,-9.12,-4.67,-3.42,-11.2776,Comparative F · firemen’s WC · count and dimensions inferred,X1792
+F088,F,Starboard firemen’s WC,S,-11.73,-9.12,3.42,4.67,-11.2776,Comparative F · firemen’s WC · count and dimensions inferred,X1793

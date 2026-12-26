@@ -293,7 +293,7 @@ R36-291,E,N,After third-class room,201.38,203.74,4.82,7.07,202.56,4.82,0.825,0.3
 R36-292,E,E,Trimmers’ watch,-16.27,-11.73,-5.79,-3.69,-12.695,-3.69,0.825,0.2385,Inquiry · comparative E · watch boundaries and doors fitted
 R36-293,E,E,Trimmers’ watch,-16.27,-11.73,3.69,5.79,-12.695,3.69,0.825,0.2385,Inquiry · comparative E · watch boundaries and doors fitted
 R36-294,E,E,Trimmers’ forward watch,-26.2868,-21.65,-3.2,3.2,-21.65,0.0,0.825,0.1063,Inquiry · comparative E · watch boundaries and doors fitted
-R36-295,F,f,Firemen’s third watch,-21.94,-16.27,-3.88,3.88,-16.27,-2.93,0.825,0.3605,inferred
+R36-295,F,f,Firemen’s third watch,-16.27,-11.73,-4.67,-2.25,-11.73,-2.93,0.825,0.9386,Inquiry · 53 firemen · comparative F · port return and threshold inferred
 R36-296,G,g,Leading firemen,-21.94,-16.27,-3.39,-0.04,-16.27,-2.85,0.825,0.3967,Inquiry G · Q4928 · port by opposition · fit estimated
 R36-297,G,g,Greasers,-21.94,-16.27,0.04,3.39,-16.27,2.85,0.825,0.3967,Inquiry G · Q4928 · starboard stated · fit estimated
 R36-298,E,E,Service pantry,117.5,119.88,2.52,6.18,118.72,6.18,0.885,7.72,inferred
@@ -332,3 +332,6 @@ R36-330,E,E,E-15,40.15,43.25,3.65,6.18,42.6,6.18,0.69,7.1963,White Star 004 · i
 R36-331,E,E,Stewardess,43.25,46.1,3.65,6.18,45.48,6.18,0.69,7.3154,White Star 004 · inboard stewardess · geometry inferred
 R36-332,E,E,Port crew wash place,-11.73,-9.12,-5.79,-3.69,-11.14,-3.69,0.825,1.3574,Comparative E · crew wash place inferred · fittings and door estimated
 R36-333,E,E,Starboard crew wash place,-11.73,-9.12,3.69,5.79,-11.14,3.69,0.825,1.3574,Comparative E · crew wash place inferred · fittings and door estimated
+R36-334,F,f,Starboard crew annex,-16.27,-11.73,2.25,4.67,-11.73,2.93,0.825,0.9386,Comparative F · separate starboard room · allocation uncertain
+R36-335,F,f,Port firemen’s WC,-11.73,-9.12,-4.67,-3.42,-11.14,-3.42,0.765,1.9301,Comparative F · firemen’s WC · count and dimensions inferred
+R36-336,F,f,Starboard firemen’s WC,-11.73,-9.12,3.42,4.67,-11.14,3.42,0.765,1.9301,Comparative F · firemen’s WC · count and dimensions inferred

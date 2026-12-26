@@ -27,6 +27,18 @@ def basin_fittings(t,*,single=False):
         t.rod('buff',(u,-.171,1.025),(u,-.171,1.083),.012,True)
         t.rod('buff',(u-.049,-.171,1.083),(u+.049,-.171,1.083),.009,True)
 
+def closet_fittings(t,h,*,back=.391):
+    shell(t,.05,1.21,[(.146,h-.01),(.152,.047),(.103,.145),(.192,.31),
+                     (.203,.385),(.175,.398),(.146,.339),(.076,.16),(.051,.145)])
+    t.pipe('deck',[(.193*cos(i*tau/24),.05+.235*sin(i*tau/24),.412)
+                   for i in range(25)],.022,True)
+    t.box('chalk',0,-.295,.10,.20,.182,.24,True)
+    t.pipe('iron',[(0,-.326,1.50),(0,-.326,.266),(0,-.093,.266)],.027,True)
+    t.box('chalk',0,-.283,1.47,.46,.216+2*(back-.391),.33,True)
+    t.box('chalk',0,-.28,1.8,.476,.22,.028,True)
+    for z in (.49,1.24):
+        t.rod('iron',(0,-back,z),(0,-.316,z),.037,True)
+
 def fit(w):
     def unit(kind,x,s,width,depth,dx,ds):
         X=w.x(x)
@@ -53,16 +65,7 @@ def fit(w):
             t.rod('iron',(0,.46,-.024),(0,.46,.164),.021,True)
         for j in range(3):
             t,h=unit('Closet',first+j*.88,wall+direction*.43,.48,.78,-direction,0)
-            shell(t,.05,1.21,[(.146,h-.01),(.152,.047),(.103,.145),(.192,.31),
-                             (.203,.385),(.175,.398),(.146,.339),(.076,.16),(.051,.145)])
-            t.pipe('deck',[(.193*cos(i*tau/24),.05+.235*sin(i*tau/24),.412)
-                           for i in range(25)],.022,True)
-            t.box('chalk',0,-.295,.10,.20,.182,.24,True)
-            t.pipe('iron',[(0,-.326,1.50),(0,-.326,.266),(0,-.093,.266)],.027,True)
-            t.box('chalk',0,-.283,1.47,.46,.216,.33,True)
-            t.box('chalk',0,-.28,1.8,.476,.22,.028,True)
-            for z in (.49,1.24):
-                t.rod('iron',(0,-.391,z),(0,-.316,z),.037,True)
+            closet_fittings(t,h)
 
     bank(5.35,1,6.94)
     for x in (6.65,7.74,8.83):basin(x,9.08-.312,1,0)

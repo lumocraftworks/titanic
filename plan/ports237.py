@@ -32,6 +32,9 @@ for group in groups:
         # its forward return alongside the narrow central passage.
         if room['id'] in ('E003','E004') and s < a:
             a, b, l, r = room['returnBox']
+        # Study 453. The port arm continues aft beside the first hatch.
+        if room['id']=='F002' and s > b:
+            a, b, l, r = room['returnBox']
         if room['deck'] != row['band'] or not a <= s <= b:
             continue
         if 'strip' in room:

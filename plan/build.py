@@ -1720,6 +1720,8 @@ import chart438
 chart438.register(nav,byid,links,spaces,add,fit282,floor)
 import chart448
 chart448.register(nav,byid,links,spaces,add,fit282)
+import chart452
+chart452.register(nav,byid,links,spaces,add,fit282)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

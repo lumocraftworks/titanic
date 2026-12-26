@@ -285,3 +285,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Twenty watch sidelights](sprint449.md) now give standing views. Reconcile the forward F Deck lining with the third watch next.
 * [Wash places](sprint450.md) retain the paired spiral landing. Confirm sanitary fixtures and doors against a crew arrangement drawing.
 * [G Deck assignments](sprint451.md) follow Hendrickson and the inquiry report. The two equal trial rooms still leave 33 places unresolved.
+* [Third watch](sprint452.md) has 28 of 53 places. Check the starboard assignment separately before expanding into the annex.
+* [Seventeen F Deck lights](sprint453.md) give 15 standing and two seated sightlines. Reconcile the G Deck openings with its crew quarters next.
+* [Firemen’s WCs](sprint454.md) preserve both spiral approaches. Find an inventory for the number and type of closets.
+* [F Deck delivery](sprint455.md) saves 1,384,215 bytes in twelve independent downloads. Compare larger exterior packs and their browser costs before further changes.

@@ -100,3 +100,7 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     fit442(ctx)
     from detail450 import install as crew_wash
     crew_wash(ctx)
+    from watch452 import annex
+    from detail454 import install as firemen_wc
+    annex(ctx)
+    firemen_wc(ctx)

@@ -409,7 +409,7 @@ E084,E,After third-class landing,sampled,N,-3.534,203.04
 E085,E,After lavatories,sampled,N,-0.55,215.82
 E086,E,Afterpeak stores,sampled,N,0.49,216.6
 F001,F,Forepeak stores,sampled,f,-1.22,-27.12
-F002,F,Firemen’s third watch,sampled,f,0,-11.29
+F002,F,Firemen’s third watch,sampled,f,-2.93,-16.513
 F003,F,Longitudinal alley · port,sampled,f,-4.43,6.422
 F004,F,Longitudinal alley · starboard,sampled,f,4.785,-5.46
 F005,F,Forward third-class cabins · port,sampled,f,-5.154,0.57
@@ -1136,3 +1136,8 @@ E116,E,Starboard hatch passage,sampled,E,2.93,-14.594
 E117,E,Firemen’s spiral landing,sampled,E,0,-11.29
 E118,E,Port crew wash place,sampled,E,-3.919,-11.14
 E119,E,Starboard crew wash place,sampled,E,3.919,-11.14
+F084,F,No. 1 hatch clearance,void,,,
+F085,F,Firemen’s spiral landing,sampled,f,0,-11.29
+F086,F,Starboard crew annex,sampled,f,2.93,-11.881
+F087,F,Port firemen’s WC,sampled,f,-3.601,-11.14
+F088,F,Starboard firemen’s WC,sampled,f,3.601,-11.14

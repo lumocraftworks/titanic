@@ -27,7 +27,9 @@ The 250 mm profile marks come from [Bob Read’s modern elevations](https://tita
 
 The [original survey](spaces/lining433.csv) stopped 2.25 m from the glass. The outer face of the old wall behind light 59 was 2.248 m away. Behind 60 it was 2.251 m away. That 3 mm difference explains why only one appeared in the list. Lights 100 and 101 were also beyond the limit at 2.402 m. These distances use rounded model coordinates.
 
-Of 223 observations, [study 433](sprint433.md) cleared six and this study clears eleven. **206 candidates remain**. Of those, 42 on E, 56 on F and 43 on G align with room walls. Another 65 need individual inspection. Neither the three deeper finds nor the six openings in new walls count against that earlier list.
+Of 223 observations, [study 433](sprint433.md) cleared six and this study clears eleven. 206 candidates remained at this stage. Of those, 42 on E, 56 on F and 43 on G align with room walls. Another 65 need individual inspection. Neither the three deeper finds nor the six openings in new walls count against that earlier list.
+
+[Study 453](sprint453.md) later resolved eleven more observations on F, leaving 195.
 
 After export, run the following checks from the project root.
 

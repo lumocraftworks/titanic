@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 770" role="img" aria-labelledby="title desc">
+<title id="title">F Deck · Seventeen sidelights ahead of the boiler rooms</title>
+<desc id="desc">The two sides shown with the bow left share six forward lights. On the hatch flanks two larger lights are lower. The starboard side has one extra opening. Bar lengths below show measured sleeve depths.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#193955;text-anchor:middle}.label{font-weight:650}.small{font-size:14px}.left{text-anchor:start}</style>
+<rect width="1060" height="770" fill="#f8f8f4"/>
+<text x="530" y="40" style="font-size:26px;font-weight:650">F Deck · Third watch and adjacent rooms</text>
+<text x="530" y="70">Both elevations face bow left. The numbers identify individual lights in the profile register.</text>
+<circle cx="340" cy="103" r="7" fill="#12685b"/><text x="360" y="109" class="left">Standing view</text>
+<circle cx="590" cy="103" r="10" fill="#b24f22"/><text x="612" y="109" class="left">Seated view</text>
+<rect x="155" y="136" width="394.3" height="151" fill="#dfece9" stroke="#fff"/>
+<text x="352.15" y="162" class="label">Third watch</text>
+<rect x="549.3" y="136" width="281.5" height="151" fill="#e5eaf2" stroke="#fff"/>
+<text x="690.05" y="162" class="label">Third watch return</text>
+<rect x="830.8" y="136" width="161.8" height="151" fill="#eee7dd" stroke="#fff"/>
+<text x="911.7" y="162" class="label">WC trial</text>
+<text x="74" y="206" class="label">Port</text>
+<text x="74" y="314">Depth (m)</text>
+<circle cx="274.6" cy="206.1" r="7.13" fill="#12685b"/><text x="274.6" y="191.1" class="small">32</text>
+<path d="M274.6 297v28.8" stroke="#466585" stroke-width="10"/>
+<text x="274.6" y="342.8" class="small">1.11</text>
+<circle cx="401.7" cy="212" r="6.82" fill="#12685b"/><text x="401.7" y="197" class="small">46</text>
+<path d="M401.7 297v42.7" stroke="#466585" stroke-width="10"/>
+<text x="401.7" y="356.7" class="small">1.64</text>
+<circle cx="528.8" cy="217.8" r="7.13" fill="#12685b"/><text x="528.8" y="202.8" class="small">54</text>
+<path d="M528.8 297v56.1" stroke="#466585" stroke-width="10"/>
+<text x="528.8" y="370.1" class="small">2.16</text>
+<circle cx="655.9" cy="224.2" r="6.82" fill="#12685b"/><text x="655.9" y="209.2" class="small">64</text>
+<path d="M655.9 297v48.6" stroke="#466585" stroke-width="10"/>
+<text x="655.9" y="362.6" class="small">1.87</text>
+<circle cx="742.7" cy="246.4" r="11.16" fill="#b24f22"/><text x="742.7" y="231.4" class="small">75</text>
+<path d="M742.7 297v56.5" stroke="#466585" stroke-width="10"/>
+<text x="742.7" y="370.5" class="small">2.17</text>
+<circle cx="792.3" cy="230.4" r="7.13" fill="#12685b"/><text x="792.3" y="215.4" class="small">82</text>
+<path d="M792.3 297v62.3" stroke="#466585" stroke-width="10"/>
+<text x="792.3" y="376.3" class="small">2.39</text>
+<circle cx="885.3" cy="234.9" r="7.13" fill="#12685b"/><text x="885.3" y="219.9" class="small">91</text>
+<path d="M885.3 297v71.3" stroke="#466585" stroke-width="10"/>
+<text x="885.3" y="385.3" class="small">2.74</text>
+<circle cx="981.4" cy="238.8" r="7.13" fill="#12685b"/><text x="981.4" y="223.8" class="small">103</text>
+<path d="M981.4 297v80.4" stroke="#466585" stroke-width="10"/>
+<text x="981.4" y="394.4" class="small">3.09</text>
+<path d="M155 297 H992.6" stroke="#466585"/>
+<rect x="155" y="408" width="394.3" height="151" fill="#dfece9" stroke="#fff"/>
+<text x="352.15" y="434" class="label">Third watch</text>
+<rect x="549.3" y="408" width="281.5" height="151" fill="#e5eaf2" stroke="#fff"/>
+<text x="690.05" y="434" class="label">Crew annex</text>
+<rect x="830.8" y="408" width="161.8" height="151" fill="#eee7dd" stroke="#fff"/>
+<text x="911.7" y="434" class="label">WC trial</text>
+<text x="74" y="478" class="label">Starboard</text>
+<text x="74" y="586">Depth (m)</text>
+<circle cx="274.6" cy="478.1" r="7.13" fill="#12685b"/><text x="274.6" y="463.1" class="small">35</text>
+<path d="M274.6 569v28.8" stroke="#466585" stroke-width="10"/>
+<text x="274.6" y="614.8" class="small">1.11</text>
+<circle cx="401.7" cy="484" r="7.13" fill="#12685b"/><text x="401.7" y="469" class="small">49</text>
+<path d="M401.7 569v42.7" stroke="#466585" stroke-width="10"/>
+<text x="401.7" y="628.7" class="small">1.64</text>
+<circle cx="528.8" cy="489.8" r="7.13" fill="#12685b"/><text x="528.8" y="474.8" class="small">57</text>
+<path d="M528.8 569v56.1" stroke="#466585" stroke-width="10"/>
+<text x="528.8" y="642.1" class="small">2.16</text>
+<circle cx="659" cy="496.4" r="7.13" fill="#12685b"/><text x="659" y="481.4" class="small">70</text>
+<path d="M659 569v48.9" stroke="#466585" stroke-width="10"/>
+<text x="659" y="634.9" class="small">1.88</text>
+<circle cx="699.3" cy="498" r="7.13" fill="#12685b"/><text x="699.3" y="483" class="small">73</text>
+<path d="M699.3 569v53.0" stroke="#466585" stroke-width="10"/>
+<text x="699.3" y="639.0" class="small">2.04</text>
+<circle cx="745.8" cy="518.5" r="10.85" fill="#b24f22"/><text x="745.8" y="503.5" class="small">76</text>
+<path d="M745.8 569v56.8" stroke="#466585" stroke-width="10"/>
+<text x="745.8" y="642.8" class="small">2.18</text>
+<circle cx="792.3" cy="502.4" r="7.13" fill="#12685b"/><text x="792.3" y="487.4" class="small">85</text>
+<path d="M792.3 569v62.3" stroke="#466585" stroke-width="10"/>
+<text x="792.3" y="648.3" class="small">2.39</text>
+<circle cx="885.3" cy="506.3" r="7.13" fill="#12685b"/><text x="885.3" y="491.3" class="small">94</text>
+<path d="M885.3 569v71.3" stroke="#466585" stroke-width="10"/>
+<text x="885.3" y="657.3" class="small">2.74</text>
+<circle cx="934.9" cy="508.9" r="7.13" fill="#12685b"/><text x="934.9" y="493.9" class="small">99</text>
+<path d="M934.9 569v76.0" stroke="#466585" stroke-width="10"/>
+<text x="934.9" y="662.0" class="small">2.92</text>
+<path d="M155 569 H992.6" stroke="#466585"/>
+<path d="M155 666v10h124v-10" stroke="#193955" stroke-width="2" fill="none"/>
+<text x="217" y="700">2 m</text>
+<text x="651" y="685">Scale applies to glass elevations and nominal diameters.</text>
+<text x="530" y="742">Bar labels give lining-to-glass depth in the model. Room boundaries are fitted.</text></svg>

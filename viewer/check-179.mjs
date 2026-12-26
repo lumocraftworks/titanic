@@ -43,6 +43,7 @@ const rooms=[]
 function inRoom({id,k,a,b,l,r,x:X},level,x,s,w=0,d=0){
  if(k!==level)return false
  const boxes=[[a,b,l,r]]
+ if(id===295)boxes.push([-22.6292,-16.27,-3.88,3.88])
  if(id<=293)boxes.push([-21.65,-16.45,...[.67*Math.sign(X),4.11*Math.sign(X)].sort((m,n)=>m-n)])
  return boxes.some(([u,v,L,R])=>x-w/2>L+.037&&x+w/2<R-.037&&s-d/2>u+.037&&s+d/2<v-.037)
 }
@@ -63,6 +64,16 @@ for(let id=292;id<=297;id++){
        const d=probe(loft,0,S,floor(sign*edge,-S,k)+h,sign,0,0,15)
        assert(d,[id,'hull',sign,S,h])
        min=Math.min(min,d-edge)
+     }
+   }
+ }
+ if(id===295){
+   for(const j of [-1,1])for(let i=0;i<=80;i++){
+     const S=-22.6662+(6.3592+.074)*i/80
+     for(const h of [-.085,0,.1,.4,.8,1.2,1.6,2,head,head+.04]){
+       const d=probe(loft,0,S,floor(j*3.931,-S,k)+h,j,0,0,15)
+       assert(d,[id,'fore loft',j,S,h])
+       min=Math.min(min,d-3.931)
      }
    }
  }
@@ -88,6 +99,7 @@ for(let id=292;id<=297;id++){
      // These edges are interior to the stepped return. Check its
      // actual walls separately below, including both faces of the stem.
      if(side&&((entry&&S< -14.35)||(!cross&&sign<0&&Math.abs(X)<4.11)))continue
+     if(id===295&&!cross&&sign<0&&X> -3.88)continue
      if(entry&&Math.abs(along-(side?s:x))<=.43)continue
      for(const offset of [-.075,.075]){
        // The G partitions have only 6 mm between their outer faces.
@@ -98,6 +110,19 @@ for(let id=292;id<=297;id++){
            Math.abs(d)-.037,.001,[id,'wall',X,S,h,d])
        }
      }
+   }
+ }
+ if(id===295){
+   for(let i=0;i<40;i++){
+     const f=(i+.5)/40
+     for(const [u,v,dx,ds] of [[-3.88,-22.6292+6.3592*f,1,0],[3.88,-22.6292+6.3592*f,1,0],
+         [-2.25+6.13*f,-16.27,0,1],[-3.88+7.76*f,-22.6292,0,1]]){
+       for(const offset of [-.075,.075])for(const h of [.006,1.40,head-.006]){
+         const X=u+offset*dx,S=v+offset*ds,dir=-Math.sign(offset)
+         match(probe(['shell.chalk'],X,S,floor(X,-S,k)+h,dx*dir,ds*dir,0),.038,.001,[id,'third watch',X,S,h])
+       }
+     }
+     for(let j=0;j<20;j++)surfaces(-3.88+7.76*f,-22.6292+6.3592*(j+.5)/20)
    }
  }
  if(side){
@@ -138,7 +163,7 @@ for(let id=292;id<=297;id++){
 }
 console.log(rays,'watch enclosure probes')
 const inventory=nav.watch179
-assert.equal(inventory.length,48)
+assert.equal(inventory.length,56)
 const bed='bow.WatchBerth179.',locker='bow.WatchLocker179.'
 for(const [k,x,s,w,l,kind,facing] of inventory){
  const h=floor(x,-s,k)
@@ -164,7 +189,7 @@ for(const [k,x,s,w,l,kind,facing] of inventory){
  }
 }
 const beds=inventory.filter(t=>t[5]==='tiered berth')
-assert.equal(beds.length,24)
+assert.equal(beds.length,32)
 console.log(rays,'combined watch probes')
 useDoorCollision(doors.blocks)
 try{
@@ -188,7 +213,7 @@ try{
    }
    go(hand*2.93,-11.29)
    const roomBeds=beds.filter(([K,X,S])=>inRoom({id,k,a,b,l,r,x},K,X,S))
-   assert.equal(roomBeds.length,l<0&&r>0?6:3)
+   assert.equal(roomBeds.length,id===295?14:l<0&&r>0?6:3)
    if(side){
      go(hand*2.93,s)
      go(hand*2.65,s)
@@ -231,13 +256,35 @@ try{
      swing(false)
      go(0,-16.09)
      go(-2.93,-16.09)
+   }else if(id===295){
+     go(x,-10.78)
+     swing(true)
+     go(x,-12.94)
+     swing(false)
+     go(x,-17.24)
+     for(const sign of [-1,1]){
+       for(const row of [-20.72,-18.60]){
+         const half=roomBeds.filter(t=>Math.sign(t[1])===sign&&t[2]===row).sort((a,b)=>Math.abs(a[1])-Math.abs(b[1]))
+         assert.deepEqual(half.map(t=>t[6]),[sign,-sign,-sign])
+       }
+       for(const lane of [1.285,2.66]){
+         go(sign*lane,-17.24)
+         go(sign*lane,-21.38)
+         go(sign*lane,-17.24)
+       }
+     }
+     go(x,-17.24)
+     go(x,-12.94)
+     swing(true)
+     go(x,-10.78)
+     swing(false)
    }else{
      go(hand*2.93,-15.20)
      go(x,-15.20)
      swing(true)
      go(x,-17.55)
      swing(false)
-     for(const sign of k==='g'?[hand]:[-1,1]){
+     for(const sign of [hand]){
        go(sign*.39,-17.55)
        go(sign*.39,-17.22)
        go(sign*1.74,-17.22)
@@ -261,4 +308,4 @@ try{
    go(0,-11.29)
  }
 }finally{useDoorCollision(null)}
-console.log('Six forward watches, 24 stacks, 24 lockers and 18 landing returns')
+console.log('Six forward watches, 32 stacks, 24 lockers and 18 landing returns')

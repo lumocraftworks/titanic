@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 736" role="img" aria-labelledby="title desc">
+<title id="title">F Deck plan of the third watch and its route past No. 1 hatch</title>
+<desc id="desc">The port door opens beside the stairs into an L-shaped watch room containing fourteen paired stacks. The facing starboard room immediately beside the hatch is isolated from the main sleeping area. A WC lies on each side of the spiral landing.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a}.head{font-size:28px;font-weight:700}.sub{font-size:21px;font-weight:650}.mid{text-anchor:middle}.green{fill:#006855;font-weight:650}.brown{fill:#914522;font-weight:650}.small{font-size:14px}
+</style>
+<rect width="1120" height="736" fill="#faf9f3"/>
+<text class="head" x="37" y="47">F Deck · The third watch</text>
+<text x="37" y="80">Bow above · Port left · 39 px/m · Fitted geometry</text>
+<g transform="translate(300 1002.54) scale(39)">
+ <path fill="#def0e9" d="M-3.88-22.6292H3.88V-16.27H-2.25V-11.73H-4.67V-16.27H-3.88Z"/>
+ <path fill="#efdfc8" d="M2.25-16.27H4.67V-11.73H2.25Z"/>
+ <rect x="-2.25" y="-16.27" width="4.5" height="4.54" fill="#dee2e1"/>
+ <g id="edge">
+  <path fill="#cfdee5" d="M3.42-11.73H4.67V-9.12H2.2V-10.49H3.42Z"/>
+  <path d="M0-22.6292H3.88V-16.27H4.67V-9.12H0M2.25-16.27V-11.73M0-11.73H2.50M3.36-11.73H4.67M3.42-11.73V-11.54M3.42-10.74V-10.49H2.2V-9.12" fill="none" stroke="#1b3e49" stroke-width=".074"/>
+  <circle cx="1.27" cy="-10.12" r=".7" stroke="#5f747b" stroke-width=".07" fill="none"/>
+  <rect x=".17" y="-16.86" width="1.79" height=".54" fill="#aa8753"/>
+  <g fill="#476884" id="pairs">
+   <rect x=".24" y="-21.69" width=".7" height="1.94"/>
+   <rect x="1.63" y="-21.69" width=".7" height="1.94"/>
+   <rect x="2.99" y="-21.69" width=".7" height="1.94"/>
+  </g>
+  <use href="#pairs" y="2.12"/>
+ </g>
+ <use href="#edge" transform="scale(-1 1)"/>
+ <g fill="#476884">
+  <rect x="-4.54" y="-16.12" width=".7" height="1.94"/>
+  <rect x="-4.54" y="-14.08" width=".7" height="1.94"/>
+ </g>
+ <path stroke="#1b3e49" stroke-width=".074" d="M-2.25-16.27H4.67"/>
+ <path stroke="#087355" fill="none" stroke-width=".11" stroke-dasharray=".19 .10" d="M-1.28-11.29H-2.93V-17.24H-1.285V-21.4"/>
+ <circle cx="-1.285" cy="-21.4" r=".16" fill="#087355"/>
+ <path stroke="#ae5328" stroke-width=".135" d="M2.25-16.27H3.88"/>
+</g>
+<g class="mid">
+ <text class="green" x="300" y="146">F002 · 24 trial places here</text>
+ <text x="300" y="450">No. 1 hatch</text>
+ <text x="300" y="474">F084</text>
+ <text class="brown" x="435" y="446">F086</text><text x="435" y="468">Annex</text>
+ <text class="small" x="163" y="629">WC</text><text class="small" x="437" y="629">WC</text>
+ <text x="300" y="682">F085 · Spiral landing</text>
+</g>
+<path d="M546 110V682" stroke="#bdccca"/>
+<g transform="translate(584 0)">
+ <text class="sub" y="141">28 places shown of 53 recorded</text>
+ <rect y="168" width="22" height="32" fill="#476884"/>
+ <text x="36" y="190">One stack represents two berths.</text>
+ <text y="230">Six pairs per row forward of the hatch leave four</text>
+ <text y="254">walking lanes between them. Two more pairs fit</text>
+ <text y="278">along the port side. Their exact positions are unknown.</text>
+ <text class="sub brown" y="348">The two sides differ</text>
+ <text y="383">The comparison drawing shows a divider on the</text>
+ <text y="407">starboard side. The small room behind it has its own</text>
+ <text y="431">door. Its original occupants remain uncertain.</text>
+ <text class="sub green" y="501">Follow the port passage</text>
+ <text y="536">Open X1790 from the landing. Walk forward alongside</text>
+ <text y="560">the hatch. Turn inboard just beyond the lockers to</text>
+ <text y="584">reach the first pair of central bunks.</text>
+ <rect y="630" width="25" height="19" fill="#cfdee5"/>
+ <text x="36" y="646">Firemen’s WCs · Study 454</text>
+</g>
+</svg>

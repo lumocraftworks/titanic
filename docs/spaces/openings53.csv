@@ -1000,3 +1000,7 @@ X1783,Moving assembly,E,-12.695,-3.69,Trimmers’ watch · port,E003 E115,Inquir
 X1784,Moving assembly,E,-12.695,3.69,Trimmers’ watch · starboard,E004 E116,Inquiry · comparative E · watch boundaries and doors fitted,1059,LowerLeaf,X1783,Matching families
 X1788,Moving assembly,E,-11.14,-3.69,Port crew wash place,E117 E118,Comparative E · crew wash place inferred · fittings and door estimated,1581,LowerLeaf,X1789,Matching families
 X1789,Moving assembly,E,-11.14,3.69,Starboard crew wash place,E117 E119,Comparative E · crew wash place inferred · fittings and door estimated,1582,LowerLeaf,X1788,Matching families
+X1790,Moving assembly,F,-11.73,-2.93,Firemen’s third watch,F002 F085,Inquiry · 53 firemen · comparative F · port return and threshold inferred,1061,LowerLeaf,X1791,Matching families
+X1791,Moving assembly,F,-11.73,2.93,Starboard crew annex,F086 F085,Comparative F · separate starboard room · allocation uncertain,1583,LowerLeaf,X1790,Matching families
+X1792,Moving assembly,F,-11.14,-3.42,Port firemen’s WC,F087 F085,Comparative F · firemen’s WC · count and dimensions inferred,1584,LowerLeaf,X1793,Matching families
+X1793,Moving assembly,F,-11.14,3.42,Starboard firemen’s WC,F088 F085,Comparative F · firemen’s WC · count and dimensions inferred,1585,LowerLeaf,X1792,Matching families

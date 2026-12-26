@@ -22,6 +22,8 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d,gate}){
+ if(gate?.id==='X1791')return 452
+ if(['X1792','X1793'].includes(gate?.id))return 454
  if(['X1788','X1789'].includes(gate?.id))return 450
  if(Number(gate?.id.slice(1))>=1775&&Number(gate?.id.slice(1))<=1782)return 436
  if(['Starboard bath 81','Starboard WC 81'].includes(d.label))return 419

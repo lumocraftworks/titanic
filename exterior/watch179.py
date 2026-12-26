@@ -1,4 +1,4 @@
-"""Partial forward crew fit. Preserve the 24 trial stacks and 24 lockers."""
+"""Partial forward crew fit. Trial stacks in three levels of accommodation."""
 from fittings import Parts
 from craft34 import cushion
 
@@ -76,9 +76,12 @@ def fit(ctx):
         for k,centres in [('E',(.37,1.61,2.79)),('f',(.59,1.98,3.34)),('g',(.505,1.715,2.925))]:
             for i,u in enumerate(centres):
                 rack(k,hand*u,-25.07 if k=='E' else -20.72,hand if i==0 else -hand)
+                if k=='f':rack(k,hand*u,-18.60,hand if i==0 else -hand)
             for j in range(4):
                 if k=='E':locker(k,hand*(1.08+j*.45),-21.97)
                 else:locker(k,hand*(.39+j*.45))
         rack('E',hand*1.36,-19.50,hand)
         for s in (-14.97,-12.86):
             rack('E',hand*5.32,s,-hand)
+    for s in (-15.15,-13.11):
+        rack('f',-4.19,s,1)

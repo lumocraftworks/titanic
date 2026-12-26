@@ -15,3 +15,11 @@ for(const name of lower426)coded418.add(name)
 // Study 447. Keep each machinery region independently streamable.
 export const hold447=['bridge-deck-hold','amidships-deck-hold','after-deck-hold']
 for(const name of hold447)coded418.add(name)
+
+// Study 455. Only F cabin bays measured independently of machinery.
+export const cabins455=[
+ ...Array.from({length:4},(_,i)=>'bridge-deck-fit-f'+(1+i)),
+ 'amidships-deck-fit-f7','amidships-deck-fit-f8',
+ ...Array.from({length:6},(_,i)=>'after-deck-fit-f'+(15+i))
+]
+for(const name of cabins455)coded418.add(name)

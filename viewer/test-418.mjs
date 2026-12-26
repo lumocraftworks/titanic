@@ -4,12 +4,13 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {coded418,hold447} from './codec418.mjs'
+import {coded418,hold447,cabins455} from './codec418.mjs'
 import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 const trial=process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
-const selected=hold?hold447:coded418
-const warm=hold?4:1,runs=hold?20:5
+const cabins=process.argv.includes('--cabins455')
+const selected=cabins?cabins455:hold?hold447:coded418
+const extended=hold||cabins,warm=extended?4:1,runs=extended?20:5
 const sources=new Map()
 for(const name of selected){
  const path=name+'.glb'
@@ -61,7 +62,7 @@ try{
     if(i>=warm)times[mode].push(ms)
    }
    const median=times.map(t=>t.sort((a,b)=>a-b)[Math.floor((runs-1)/2)].toFixed(1))
-   if(hold)console.log('P95 ms',width,name,...times.map(t=>t[Math.ceil(.95*runs)-1].toFixed(1)))
+   if(extended)console.log('P95 ms',width,name,...times.map(t=>t[Math.ceil(.95*runs)-1].toFixed(1)))
    console.log(width,name,before.nodes.length,before.bytes,...median)
   }
   await page.close()

@@ -213,6 +213,17 @@ export function evidence(place,d){
  }else if(/^E Deck · (Port|Starboard) crew wash place$/.test(title)){
    add('Use','Proposed wash place beside the crew stairs. The comparison suggests sanitary use but the equipment is uncertain.',plans('E'))
    add('Fit','One trial basin. The door position and individual fittings are estimates.')
+ }else if(title==='F Deck · Firemen’s third watch'){
+   add('Use','The inquiry places 53 firemen of the third watch forward on F Deck.',inquiry)
+   add('Fit','The port approach follows the comparative plan. Fourteen paired stacks show 28 places. The remaining 25 and exact arrangement are unresolved.',plans('F'))
+ }else if(title==='F Deck · Starboard crew annex'){
+   add('Use','Proposed crew space. The comparative sheet suggests a leading group here. The inquiry places the leading firemen one deck lower.',inquiry)
+   add('Layout','The room size and entrance are estimates. The model leaves it unfurnished.',plans('F'))
+ }else if(title==='F Deck · Spiral landing'){
+   add('Access','The port door leads around the hatch to the third watch. The comparative drawing guides the turn. Door positions are estimates.',plans('F'))
+ }else if(/^F Deck · (Port|Starboard) firemen’s WC$/.test(title)){
+   add('Use','Proposed firemen’s WC based on the comparative F plan. The assignment aboard Titanic remains provisional.',plans('F'))
+   add('Fit','One trial closet per side. Count, plumbing, dimensions and door hands are uncertain.')
  }else if(/^G Deck · (Leading firemen|Greasers)$/.test(title)){
    const grease=title.endsWith('Greasers')
    add('Use','The inquiry report places '+(grease?'30 greasers':'15 leading firemen')+' forward on G Deck.',inquiry)

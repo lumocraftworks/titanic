@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 758" role="img" aria-labelledby="title desc">
+<title id="title">Twelve F Deck cabin downloads before and after compression</title>
+<desc id="desc">All bars start at zero. The largest saving is 253,538 bytes in forward bay 3. All twelve files remain independent.</desc>
+<rect width="860" height="758" fill="#f6f4ec"/><g font-family="system-ui,sans-serif">
+<text x="34" y="50" font-size="29" fill="#142f42" font-weight="670" text-anchor="start">F Deck   /   Smaller cabin downloads</text>
+<text x="35" y="84" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Study 455    ·    Brotli bytes, ranked by saving    ·    1 kB = 1,000 bytes</text>
+<text x="35" y="142" font-size="16" fill="#142f42" font-weight="400" text-anchor="start">Bay</text>
+<text x="212" y="142" font-size="15" fill="#142f42" font-weight="400" text-anchor="start">0</text>
+<text x="339" y="142" font-size="15" fill="#142f42" font-weight="400" text-anchor="start">100 kB</text>
+<text x="471" y="142" font-size="15" fill="#142f42" font-weight="400" text-anchor="start">200 kB</text>
+<text x="603" y="142" font-size="15" fill="#142f42" font-weight="400" text-anchor="start">300 kB</text>
+<text x="729" y="142" font-size="16" fill="#556d7d" font-weight="600" text-anchor="end">Before</text>
+<text x="821" y="142" font-size="16" fill="#0e605a" font-weight="600" text-anchor="end">After</text>
+<path d="M213 154v531" stroke="#c9cfc9"/>
+<path d="M345 154v531" stroke="#c9cfc9"/>
+<path d="M477 154v531" stroke="#c9cfc9"/>
+<path d="M609 154v531" stroke="#c9cfc9"/>
+<text x="35" y="181" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Forward 3</text>
+<rect x="213" y="161" width="404.73" height="10" fill="#61798d"/>
+<text x="729" y="181" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">306,610</text>
+<rect x="213" y="174" width="70.06" height="10" fill="#0b7067"/>
+<text x="821" y="181" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">53,072</text>
+<text x="35" y="225" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Aft 16</text>
+<rect x="213" y="205" width="310.81" height="10" fill="#61798d"/>
+<text x="729" y="225" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">235,460</text>
+<rect x="213" y="218" width="55.27" height="10" fill="#0b7067"/>
+<text x="821" y="225" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">41,870</text>
+<text x="35" y="269" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Aft 18</text>
+<rect x="213" y="249" width="324.19" height="10" fill="#61798d"/>
+<text x="729" y="269" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">245,595</text>
+<rect x="213" y="262" width="73.68" height="10" fill="#0b7067"/>
+<text x="821" y="269" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">55,818</text>
+<text x="35" y="313" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Forward 2</text>
+<rect x="213" y="293" width="306.71" height="10" fill="#61798d"/>
+<text x="729" y="313" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">232,354</text>
+<rect x="213" y="306" width="73.52" height="10" fill="#0b7067"/>
+<text x="821" y="313" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">55,694</text>
+<text x="35" y="357" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Aft 19</text>
+<rect x="213" y="337" width="279.26" height="10" fill="#61798d"/>
+<text x="729" y="357" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">211,563</text>
+<rect x="213" y="350" width="73.09" height="10" fill="#0b7067"/>
+<text x="821" y="357" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">55,369</text>
+<text x="35" y="401" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Aft 17</text>
+<rect x="213" y="381" width="220.38" height="10" fill="#61798d"/>
+<text x="729" y="401" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">166,953</text>
+<rect x="213" y="394" width="53.21" height="10" fill="#0b7067"/>
+<text x="821" y="401" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">40,311</text>
+<text x="35" y="445" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Amidships 7</text>
+<rect x="213" y="425" width="120.57" height="10" fill="#61798d"/>
+<text x="729" y="445" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">91,344</text>
+<rect x="213" y="438" width="27.35" height="10" fill="#0b7067"/>
+<text x="821" y="445" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">20,722</text>
+<text x="35" y="489" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Forward 4</text>
+<rect x="213" y="469" width="127.05" height="10" fill="#61798d"/>
+<text x="729" y="489" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">96,247</text>
+<rect x="213" y="482" width="37.16" height="10" fill="#0b7067"/>
+<text x="821" y="489" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">28,153</text>
+<text x="35" y="533" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Aft 20</text>
+<rect x="213" y="513" width="101.45" height="10" fill="#61798d"/>
+<text x="729" y="533" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">76,854</text>
+<rect x="213" y="526" width="34.06" height="10" fill="#0b7067"/>
+<text x="821" y="533" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">25,800</text>
+<text x="35" y="577" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Aft 15</text>
+<rect x="213" y="557" width="97.76" height="10" fill="#61798d"/>
+<text x="729" y="577" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">74,063</text>
+<rect x="213" y="570" width="30.84" height="10" fill="#0b7067"/>
+<text x="821" y="577" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">23,361</text>
+<text x="35" y="621" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Forward 1</text>
+<rect x="213" y="601" width="81.85" height="10" fill="#61798d"/>
+<text x="729" y="621" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">62,009</text>
+<rect x="213" y="614" width="37.69" height="10" fill="#0b7067"/>
+<text x="821" y="621" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">28,554</text>
+<text x="35" y="665" font-size="17" fill="#142f42" font-weight="400" text-anchor="start">Amidships 8</text>
+<rect x="213" y="645" width="30.75" height="10" fill="#61798d"/>
+<text x="729" y="665" font-size="16" fill="#61798d" font-weight="550" text-anchor="end">23,295</text>
+<rect x="213" y="658" width="12.42" height="10" fill="#0b7067"/>
+<text x="821" y="665" font-size="16" fill="#0b7067" font-weight="550" text-anchor="end">9,408</text>
+<text x="35" y="724" font-size="19" fill="#142f42" font-weight="600" text-anchor="start">Total saved    1,384,215 bytes    ·    76.0% across these twelve files</text>
+</g></svg>
