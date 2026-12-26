@@ -75,7 +75,8 @@ for(const n of packs){
    for(const y of [lo-2,hi+2])assert(deckPieces(decks,region,y,undefined,s).includes(n),n)
  for(const s of [a-fittingReach-.01,b+fittingReach+.01])assert(!deckPieces(decks,region,lo,undefined,s).includes(n))
 }
-console.log(region,packs.length,'furniture packs,',checked,'matched triangles, peak',peak[2])
+console.log(region,packs.length,'fitting packs,',checked,'matched triangles, peak',peak[2])
 }
 verify('after')
 verify('bridge')
+verify('amidships')

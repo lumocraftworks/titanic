@@ -1,0 +1,54 @@
+// Check the player's selection as well as the byte comparison in check-375.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {deckPieces} from './sections.js'
+import {floor,nav,walk,useDoorCollision,views,shortcuts} from './walk.js'
+import {doorSystem} from './doors.js'
+
+const decks=JSON.parse(readFileSync('dist/form/decks.json'))
+const prefix='amidships-deck-'
+const select=(h,s)=>deckPieces(decks,'amidships',h,undefined,s)
+let faces=0
+for(const [name,[lo,hi,a,b]] of Object.entries(decks.amidships)){
+ if(a==null)continue
+ const glb=readFileSync('dist/form/'+name+'.glb')
+ const g=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
+ const nodes=g.nodes.map(n=>n.name)
+ assert(!nodes.some(n=>/Leaf|Sash|Pane|Scuttles/.test(n)),name)
+ if(name.startsWith(prefix+'fit-fire')){
+   for(const family of ['Pressure96','Level96','Furnace92','Smokebox92','Order96'])
+     assert(nodes.some(n=>n.startsWith('amidships.'+family+'.')),name+' '+family)
+   for(const h of [-21,-18,-15])for(const s of [a,b])assert(select(h,s).includes(name))
+   faces++
+ }
+}
+assert(faces>=5)
+for(const s of [76,90,105]){
+ for(const eye of [1.15,1.65]){
+   const lounge=select(floor(0,-s,'A')+eye,s)
+   assert(lounge.includes(prefix+'lounge')&&lounge.includes(prefix+'prom'))
+   const dining=select(floor(0,-s,'d')+eye,s)
+   assert(dining.includes(prefix+'service')&&!dining.includes(prefix+'lounge'))
+ }
+}
+const [,x,y,yaw,,level]=views[shortcuts.indexOf('BMID')]
+const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
+useDoorCollision(sys.blocks)
+try{
+ for(const dt of [.016,.05,.1]){
+   const pos={x,y,level},seen=new Set()
+   for(const [dir,end] of [[-1,76],[1,117],[-1,89]]){
+     for(let i=0;i<500&&dir*(-pos.y-end)<0;i++){
+       walk(pos,0,dir,yaw,dt,6)
+       for(const eye of [1.15,1.65]){
+         const bays=select(floor(pos.x,pos.y,level)+eye,-pos.y).filter(n=>n.includes('-fit-b'))
+         assert(bays.length>0&&bays.length<8)
+         bays.forEach(n=>seen.add(n))
+       }
+     }
+     assert(dir*(-pos.y-end)>=0)
+   }
+   assert.equal(seen.size,12)
+ }
+}finally{useDoorCollision()}
+console.log('Amidships 12 B Deck groups, both eye heights, open-room views and',faces,'firing groups')

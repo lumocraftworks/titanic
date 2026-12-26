@@ -6,8 +6,9 @@ const args=process.argv.slice(2)
 const url=new URL(args.find(a=>!a.startsWith('--'))||'http://127.0.0.1:4176/')
 const aft=args.includes('--aft'),compact=args.includes('--compact')
 const bridge=args.includes('--bridge')
-const level=bridge?'B':aft?'l':'E'
-url.searchParams.set('start',bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const mid=args.includes('--amidships')
+const level=bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -26,7 +27,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
-   if(bridge&&compact)await page.keyboard.press('Space')
+   if((bridge||mid)&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -49,9 +50,9 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   const route=bridge?[['s',33],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=mid?[['a',76],['d',117],['a',89]]:bridge?[['s',33],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
-     if(bridge)console.log('B Deck',key,end,door||'')
+     if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
      try{
        await page.waitForFunction(([sign,s])=>{
@@ -82,13 +83,17 @@ try{
      assert.equal(f.ready,!f.blocked)
      if(f.ready)assert.equal(f.uncovered.length,0)
    }
-   if(aft||bridge){
+   if(aft||bridge||mid){
      const groups=new Set(frames.flatMap(f=>f.bays))
      // Beyond the last fitting's 9 m reach the passage into amidships
      // deliberately has no required bridge furniture.
      assert(groups.size>=3&&frames.every(f=>(f.bays.length>0||bridge&&f.station>=64.5)&&f.bays.length<15),[...groups])
      assert(new Set(frames.map(f=>f.bays.join())).size>=2)
-     if(bridge)assert(groups.size>=5&&[...groups].every(n=>n.startsWith('bridge-deck-fit-b')))
+     if(bridge){
+       assert.equal([...groups].filter(n=>n.startsWith('bridge-deck-fit-b')).length,5)
+       assert(groups.has('amidships-deck-fit-b13'))
+     }
+     if(mid)assert(groups.size===12&&[...groups].every(n=>/^amidships-deck-fit-b[0-9]+$/.test(n)),[...groups])
      console.log(level,'bay transitions',compact?'compact':'desktop',groups.size)
    }
    assert(peak('geometries')>0&&peak('textures')>0)

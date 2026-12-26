@@ -463,6 +463,7 @@ def loose(nav,batches,deck,inventory,level):
     from skin import zone
     from craft34 import cushion,bed_trim
     from detail382 import SINGLES,bed_end
+    import detail386
     from sanitary67 import washstand,bath
     from detail33 import seat,turn
     for name,style,x,s,w,h,sign,axis in inventory:
@@ -492,6 +493,9 @@ def loose(nav,batches,deck,inventory,level):
             for j in (-1,1):box('deck',j*(L-.019),0,0,.038,depth,.89)
         elif style in ('Bed','Sofa'):
             bed=style=='Bed'
+            if level=='B' and name in SINGLES:
+                if bed:detail386.rack(part,name,inventory,D,nav['obstacles'])
+                else:detail386.settee(part,L,D)
             box('deck',0,0,.21,length-.06,depth-.06,.13)
             cushion(part,'chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
             cabin=int(name[2:]) if name.startswith('C-') and name[2:].isdigit() else None
@@ -599,14 +603,15 @@ def loose(nav,batches,deck,inventory,level):
             seat(part,'chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049,.041,.008)
             numbered=style=='Basin' and level in ('B','C') and name.startswith(level+'-') and name[2:].isdigit()
             if numbered:
-                # Do not put a cupboard across outboard windows or B15/16's existing mirrors.
-                back=(abs(x)<11.5 or name=='C-38') and name not in ('B-15','B-16')
+                # Do not put a cupboard across outboard windows or B16/17's existing mirrors.
+                back=(abs(x)<11.5 or name=='C-38') and name not in ('B-16','B-17')
                 if name in ('C-9','C-10'):
                     from cab214 import glass
                     washstand(part,L,D,False)
                     glass(part,L,D)
                 else:
                     washstand(part,L,D,back,compact=name in FITTED265 and D<.23)
+                if level=='B' and name in SINGLES:detail386.cabinet(part,L,D,back)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
                 if name in FITTED265:

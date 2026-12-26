@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="696" viewBox="0 0 1080 696" role="img" aria-labelledby="title desc">
+<title id="title">Single cabin fittings and trial washstand clearances</title>
+<desc id="desc">A longitudinal elevation shows two rack bays above a bed, a reading light and a pocket. A plan of B-7 shows the pad conflict at the end of the walk when a basin is inserted.</desc>
+<defs>
+ <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M0 16L16 0" stroke="#916635" fill="none"/></pattern>
+ <style>text{font-family:Arial,sans-serif;font-size:18px;fill:#173a45}.title{font-size:29px;font-weight:bold}.sub{font-size:22px;font-weight:bold}.warm{fill:#984933}.label{font-size:16px}</style>
+</defs>
+<rect width="1080" height="696" fill="#faf8f2"/>
+<text x="36" y="51" class="title">B Deck · fittings in 24 single rooms</text>
+<path d="M36 72H1044M575 99V649" fill="none" stroke="#bcb7aa"/>
+<text x="36" y="117" class="sub">Bed wall · model elevation</text>
+<text x="36" y="147">Head to left, viewed across the aisle</text>
+<g fill="none" stroke="#7b522d" stroke-width="5">
+ <path d="M143 199V260M293 199V260M443 199V260"/>
+ <rect x="143" y="204" width="300" height="33" fill="url(#mesh)"/>
+ <path d="M293 204V237M140 240H446"/>
+ <path d="M56 200H132M56 240H132M69 200V240" stroke-width="1.5"/>
+</g>
+<text x="84" y="227" class="label">188</text>
+<text x="293" y="187" text-anchor="middle">1,394 mm</text>
+<text x="293" y="287" text-anchor="middle">Three wall brackets</text>
+<path d="M84 393V339M76 339H92" stroke="#916635" stroke-width="4"/>
+<path d="M84 320L65 333L77 351H91L103 333Z" fill="#d1af71" stroke="#916635"/>
+<text x="122" y="340">Reading fitting</text>
+<rect x="338" y="367" width="52" height="28" fill="url(#mesh)" stroke="#32535b" stroke-width="3"/>
+<text x="398" y="387">Pocket</text>
+<g fill="#906c4b">
+ <rect x="76" y="380" width="15" height="235" rx="6"/>
+ <rect x="495" y="436" width="15" height="179" rx="6"/>
+ <rect x="84" y="542" width="417" height="24"/>
+</g>
+<g fill="#d6e5df" stroke="#57756f" stroke-width="2">
+ <rect x="92" y="505" width="403" height="36" rx="12"/>
+ <rect x="95" y="477" width="88" height="27" rx="13"/>
+ <rect x="185" y="491" width="299" height="14" rx="6"/>
+</g>
+<path d="M38 615H542" stroke="#173a45" stroke-width="3"/>
+<text x="36" y="651">20 racks · B-9, 10, 38 and 39 excluded</text>
+<text x="610" y="117" class="sub">B-7 · trial basin in plan</text>
+<text x="610" y="147">Forward at top · starboard to right</text>
+<g transform="translate(665 179) scale(117)">
+ <path d="M0 2.9V0H2.31V2.9H1.155M.325 2.9H0" stroke="#173a45" fill="none" stroke-width=".055"/>
+ <rect x=".195" y=".110" width="1.91" height=".55" rx=".045" fill="#9cc4ba"/>
+ <rect x="1.37" y=".785" width=".76" height="1.97" rx=".045" fill="#9cc4ba"/>
+ <rect x=".042" y=".70" width=".49" height=".66" stroke="#984933" fill="#edc3ae" stroke-width=".018"/>
+ <path d="M.74 3.025V1.56" stroke="#12665b" stroke-width=".026" stroke-dasharray=".07 .038"/>
+ <rect x=".53" y="1.35" width=".42" height=".42" stroke="#12665b" fill="#e4f3ec" stroke-width=".018"/>
+ <circle cx=".74" cy="1.56" r=".036" fill="#12665b"/>
+ <circle cx=".53" cy="1.35" r=".066" fill="#984933"/>
+</g>
+<text x="795" y="231" text-anchor="middle">Sofa</text>
+<text x="869" y="397" text-anchor="middle">Bed</text>
+<text x="673" y="304" class="label">Trial</text>
+<path d="M727 337L640 395V433" stroke="#984933" fill="none" stroke-width="2"/>
+<text x="611" y="457" class="warm">Overlap</text>
+<text x="611" y="557">The square around the route endpoint</text>
+<text x="611" y="582">overlaps the basin by 2 × 10 mm.</text>
+<text x="611" y="620" class="warm">Trial only. The existing B-7 room</text>
+<text x="611" y="645" class="warm">remains unchanged at this location.</text>
+</svg>

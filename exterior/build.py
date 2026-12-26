@@ -557,7 +557,21 @@ for region in ('bridge','amidships','after'):
         if region=='after' and ob.name.startswith(('after.Grand.Cupola.','after.A.Wire.','after.Salon.')):
             key='prom'
             parts.setdefault(key,[])
-        if region=='after' and key=='lower' and lo>=-8:
+        if region=='amidships' and ob.name.startswith(('amidships.Salon.','amidships.ChairFrames.')):
+            # Preserve long sightlines across open rooms, even at the door.
+            key='prom'
+            parts.setdefault(key,[])
+        if region=='amidships' and ob.name.startswith(('amidships.Salon.Armchair.',
+                'amidships.Salon.Settee.','amidships.Salon.Library.','amidships.Salon.Plaster.',
+                'amidships.ChairFrames.')):
+            # The opaque deck hides these fittings from C. Leave the windows
+            # and outer panelling with the wider promenade viewing envelope.
+            key='lounge'
+            parts.setdefault(key,[])
+        if region=='amidships' and ob.name.startswith(('amidships.Gymnasium.','amidships.Exercise.')):
+            key='gym'
+            parts.setdefault(key,[])
+        if (region=='after' and lo>=-8 or region=='amidships' and lo>=-8.1) and key=='lower':
             # D Deck dining and pantry fixtures do not extend to the turbine spaces.
             key='service'
             parts.setdefault(key,[])

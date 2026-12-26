@@ -8,11 +8,19 @@ import bpy
 # surfaces retain their original owners. Do not split at a material boundary.
 families={'CabinBunk63','BasinMirrorWash63','Trim130','Case130','CabinSettee63',
           'CabinLocker63','ThirdBerth59','BerthEdge135','ThirdWash59','WashMount135'}
-bridge={'Bed382','CabinBunk63','BasinMirrorWash63','Edge134','WashMount134','ThirdBerth59',
+bedroom={'Bed382','Rack386','Settee386','Cabinet386'}
+bridge=bedroom|{'CabinBunk63','BasinMirrorWash63','Edge134','WashMount134','ThirdBerth59',
         'BerthEdge139','ThirdWash59','Baths.Cubicle seat','Baths.Curtain','Baths.Cairo screen'}
 bridge.update('Accommodation.'+kind+'.'+deck for deck in ('B','T')
               for kind in ('Bed','Basin','Sofa','Bath','Desk','Seat'))
-spatial={'after':families,'bridge':bridge}
+# Boiler faces and instruments use one common origin on the firing side.
+firing={'Furnace92','Smokebox92','Pressure96','Level96','Order96'}
+mid_b={'Parlour.Bed','GalleryFurniture','Wardrobe43'} | {
+    'Accommodation.'+kind+'.B' for kind in ('Bed','Basin','Sofa','Bath','Desk','Seat')}
+mid_c={'Cabin26Bed'}
+mid_crew={'CabinBunk63','CabinSettee63','BasinMirrorWash63','CabinLocker63',
+          'Waiters155','WaitersEdge155','Steward170','CrewEdge170','Cook170'}
+spatial={'after':families,'bridge':bridge,'amidships':mid_b|mid_c|mid_crew|firing}
 packs=defaultdict(lambda:defaultdict(dict))
 
 def remember(key,origin,v,f,first,face):
@@ -21,13 +29,20 @@ def remember(key,origin,v,f,first,face):
     name='.'.join((key[0],key[2],key[1]))
     tier='e' if origin.z>-11 else 'f' if origin.z>-14 else 'g'
     if key[0]=='bridge':
-        if key[2]=='Bed382':
+        if key[2] in bedroom:
             tier='b'
         elif key[2].startswith('Accommodation.'):
             tier=key[2][-1].lower()
         elif key[2].startswith('Baths.'):
             tier='bath'
-    group='fit-'+tier+str(floor(origin.y/9))
+    elif key[0]=='amidships':
+        if key[2] in mid_b:tier='b'
+        elif key[2] in mid_c:tier='c'
+        elif key[2] in firing:tier='fire'
+    # Dense B Deck bays otherwise bring four nine-metre blocks into
+    # view at once. Keep the same nine-metre reach in the viewer.
+    width=5 if key[0]=='amidships' and tier=='b' else 9
+    group='fit-'+tier+str(floor(origin.y/width))
     vertices,faces=packs[key[0]][group].setdefault(name,([],[]))
     offset=len(vertices)-first
     vertices.extend(v[first:])
@@ -55,6 +70,9 @@ def export_fittings(region,objects,export,decks):
             export(name,list(original))
             decks[name]=[min(p[2] for p in points),max(p[2] for p in points),
                          min(-p[1] for p in points),max(-p[1] for p in points)]
+            if tag.startswith('fit-fire'):
+                # Keep the whole face in view from the stokehold and galleries.
+                decks[name][:2]=[-22.5,-15]
         finally:
             for ob,base in original.items():
                 piece=ob.data

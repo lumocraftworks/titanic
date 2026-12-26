@@ -191,3 +191,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Third-class capacity](sprint380.md) separates the D Deck aft comparison from second-class counts. Resolve the outer partition lines, washstands and seventh six-berth room before adopting the trial.
 * [Machinery and access](sprint381.md) records a beam conflict at the proposed turbine escape and adds auxiliary generator and exhaust details. D037 and D059 still need documented landings.
 * [Single beds](sprint382.md) use the B Deck photograph as a type reference for 24 rooms. Room-specific joinery and spindle counts remain open.
+
+## Amidships and the after accommodation, studies 383–386
+
+* [Streaming](sprint383.md) puts all three regional peaks below 750,000 required triangles. Continue cold-cache testing as fittings are added. Open-room furniture needs a longer view than enclosed cabins.
+* [D Deck Section O](sprint384.md) retains eleven rooms and 50 places across two schedules. Find a numbered drawing to assign the seventh six-berth room before shifting the stern partition.
+* [Staggered escape](sprint385.md) separates the working alley testimony from the generating flat trial. Find a grating plan, casing exit and deck cuts before opening the route.
+* [B Deck fittings](sprint386.md) link new furniture to the room axes. Check the four omitted racks, washstand clearances and cabin-specific joinery against additional photographs.
