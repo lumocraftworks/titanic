@@ -69,6 +69,11 @@ journey('Scotland','Crew','via forward well · historical permissions unverified
 journey('Engine','Shaft')
 journey('Shaft','After')
 for(const side of ['Port','Starboard'])for(const end of ['Bow','Stern'])journey(side,end)
+// The service stair can shorten the survey. Keep a passenger alternative
+// through the aft Grand Staircase even if that working route is unavailable.
+const portStart=nearest(anchors.Port)[0],sternEnd=nearest(anchors.Stern)[0]
+assert(tree(portStart,['A',67,'7',66,'B',64,'6',63,'C',41,'P']).has(sternEnd))
+assert(tree(portStart,['A',90,'B',89,'C',41,'P']).has(sternEnd))
 for(let i=1;i<=6;i++)journey('BOILER'+i,'Boat','network only · X'+(313-3*i)+' escape unverified')
 const local=new Set([...rows('returns97').map(r=>r[0]),...rows('branches93').map(r=>r[2])])
 assert.equal(local.size,318)

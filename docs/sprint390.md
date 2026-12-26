@@ -29,3 +29,5 @@ The [study 28](sprint28.md) bath control gives 97.025 + (6621 − 5838) × 0.024
 ## Reproduction
 
 After export, run `node viewer/check-390.mjs`. With only X390, X655 and X656 open it walks the route in both directions at 1×, 3× and 6×. It checks the closed leaf, swing, room links, 18 clear rays and three solid-wall probes through the former alley doorway. Run `node viewer/check-28.mjs` and `node viewer/check-44.mjs` against the regenerated route graph for the C Deck regression checks.
+
+The updated survey from the port A Deck promenade to the poop deck takes 410 graph edges via the stewards’ stair. The 417-edge route through the aft Grand Staircase remains available. These counts describe the walking graph, not metres or historical passenger permissions. Run `node viewer/check-101.mjs` to check the two stair choices independently.
