@@ -139,7 +139,8 @@ for(const {d,v} of list){
  console.log(d.label,{gap,wall,prior})
 }
 assert(controls.every(c=>c.verified))
-assert.deepEqual([distant,sweeps],[15,48327])
+// Rehanding the starboard wardrobe entrances in 494 brings one more room within range.
+assert.deepEqual([distant,sweeps],[14,48508])
 console.log('486 · C Deck',{doors:list.length,distant,sweeps})
 
 // Extend the same check to identified second-class cabin groups.

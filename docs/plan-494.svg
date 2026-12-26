@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" role="img" aria-labelledby="title desc">
+<title id="title">The forward wardrobe room by C-57</title>
+<desc id="desc">Plan looking down. An entrance hinged to port crossed both open cupboard fronts. Moving its hinge to starboard and the cabinet inboard separates the swings.</desc>
+<defs>
+ <g id="walls" fill="none" stroke="#243f50" stroke-width="11">
+  <path d="M144 0H0V295.2H424.8V0H350.4"/>
+ </g>
+ <g id="pair" fill="none" stroke="#087970">
+  <path d="M0 101.98A72.72 72.72 0 0 0 72.72 29.26M0 109.22A72.72 72.72 0 0 1 72.72 181.94" stroke-dasharray="6 4" stroke-width="2"/>
+  <path d="M0 29.26h72.72M0 181.94h72.72" stroke-width="8"/>
+  <circle cx="0" cy="29.26" r="6" fill="#fff"/><circle cx="0" cy="181.94" r="6" fill="#fff"/>
+ </g>
+</defs>
+<rect width="1100" height="680" fill="#fbf8ef"/>
+<g font-family="Arial,sans-serif" fill="#243f50" font-size="18">
+ <text x="68" y="52" letter-spacing="3" font-size="15">494   /   C DECK      •      STARBOARD      •      BOW UP</text>
+ <text x="68" y="103" font-family="Georgia,serif" font-size="38">The forward wardrobe room by C-57</text>
+ <g transform="translate(72 205)">
+  <text y="-42" font-weight="bold">Earlier model</text>
+  <use href="#walls"/>
+  <rect x="24" y="24" width="59.76" height="163.2" fill="#b5dad3"/>
+  <use href="#pair" x="83.76"/>
+  <path d="M346.56 0A198.72 198.72 0 0 1 147.84 198.72" stroke="#526a97" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+  <path d="M147.84 0V198.72" stroke="#526a97" stroke-width="9"/>
+  <circle cx="147.84" r="7" fill="white" stroke="#526a97" stroke-width="2"/>
+  <g stroke="#c9532c" stroke-width="4" fill="none"><circle cx="147.84" cy="29.26" r="13"/><circle cx="147.84" cy="181.94" r="13"/></g>
+  <text x="212" y="253" text-anchor="middle" fill="#a3421e">Two contacts at full opening</text>
+ </g>
+ <g transform="translate(600 205)">
+  <text y="-42" font-weight="bold">Revised fit · hinge on outboard jamb</text>
+  <use href="#walls"/>
+  <rect x="15.6" y="24" width="54.96" height="163.2" fill="#b5dad3"/>
+  <use href="#pair" x="70.56"/>
+  <path d="M147.84 0A198.72 198.72 0 0 0 346.56 198.72" stroke="#526a97" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+  <path d="M346.56 0V198.72" stroke="#526a97" stroke-width="9"/>
+  <circle cx="346.56" r="7" fill="white" stroke="#526a97" stroke-width="2"/>
+  <text x="212" y="253" text-anchor="middle" fill="#087970">Both fronts clear the entrance</text>
+ </g>
+ <path d="M68 558h46" stroke="#526a97" stroke-width="8"/><text x="130" y="564">Entrance</text>
+ <path d="M248 558h46" stroke="#087970" stroke-width="8"/><text x="310" y="564">Cupboard fronts</text>
+ <path d="M494 558h46" stroke="#243f50" stroke-width="2" stroke-dasharray="6 4"/><text x="556" y="564">Swing arcs</text>
+ <path d="M836 550v16m0-8h120m0-8v16" stroke="#243f50" stroke-width="3"/><text x="972" y="564">0.5 m</text>
+ <text x="68" y="618">The plan identifies the wardrobe rooms. Cabinet depths and hinge positions are estimates.</text>
+ <text x="68" y="647">Lines show open panels. The 3D clearance check includes the projecting hardware.</text>
+</g>
+</svg>

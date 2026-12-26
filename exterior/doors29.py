@@ -18,7 +18,9 @@ def accommodation(routes,batches,deck):
         # Keep the turn between each cabin entrance and wardrobe clear.
         # Study 111. C-124 hinges aft, C-122 on its inboard jamb.
         hand=-1 if label in ('C-59','C-63','C-66','C-69','C-70','C-75','C-81','Starboard service','C-121','C-124','C-125','C-126','C-130','C-134','C-140') else 1
-        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-69 to C-71','C-71 to C-73','C-85 to C-87','Starboard bath 79','Starboard bath 85','C-87 to C-89','C-2','C-3','C-6','C-8','C-10','C-18','C-41','C-109','C-113','C-118','C-122','Port barber shop') else 1,0))
+        # Study 494. Open the starboard wardrobe entrances about their
+        # outboard jambs, mirroring the six on the port side.
+        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label.startswith('Starboard wardrobe ') or label in ('C-69 to C-71','C-71 to C-73','C-85 to C-87','Starboard bath 79','Starboard bath 85','C-87 to C-89','C-2','C-3','C-6','C-8','C-10','C-18','C-41','C-109','C-113','C-118','C-122','Port barber shop') else 1,0))
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')
         # 415. This leaf hinges inboard, still opening aft into the next room.

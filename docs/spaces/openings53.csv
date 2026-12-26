@@ -494,8 +494,6 @@ X872,Moving assembly,F,0.57,-5.05,Forward third-class cabin · port,F005 F003,In
 X873,Moving assembly,F,0.4433,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,932,LowerLeaf,X872,Matching families
 X874,Estimated access reservation,F,14.405,-4.95,Third-class open and closed berths · port,F009 F007,inferred,,,,No reflected match
 X875,Estimated access reservation,F,14.405,5.29,Third-class open and closed berths · starboard,F010 F008,inferred,,,,No reflected match
-X876,Estimated access reservation,F,30.407799999999998,-4.95,Third-class permanent rooms · port,F013 F011,inferred,,,X877,Check both openings
-X877,Estimated access reservation,F,30.407799999999998,4.95,Third-class permanent rooms · starboard,F014 F012,inferred,,,X876,Check both openings
 X878,Estimated access reservation,F,76.32140000000001,-3.38,Dining forward service and fans · port,F039 F041,inferred,,,X879,Check both openings
 X879,Estimated access reservation,F,76.32140000000001,3.38,Dining forward service and fans · starboard,F040 F041,inferred,,,X878,Check both openings
 X884,Estimated access reservation,F,168.0232,-4.25,Second-class forward rooms · port,F061 F059,inferred,,,X885,Check both openings
@@ -1038,3 +1036,13 @@ X1837,Moving assembly,G,-6.08,4.605,Third-class cabin abaft B · bay 6,G093 G078
 X1838,Moving assembly,G,3.82,5.56,Third-class cabin · starboard inner aft,G096 G076,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",1248,LowerLeaf,X1839,Matching families
 X1839,Moving assembly,G,3.82,-5.56,Third-class cabin · port inner aft,G099 G075,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",1249,LowerLeaf,X1838,Matching families
 X1840,Moving assembly,G,-0.78,6.95,Third-class cabin beside stair,G100 G076,Titanic comparison · berth pair beside stair · outline and hand fitted,1250,LowerLeaf,,No reflected match
+X1841,Moving assembly,F,27.6628,-4.03,Third-class cabin beside casing · port 1,F094 F011,"Comparative F · inboard range · assignment, doors and tiers inferred",1606,LowerLeaf,X1846,Matching families
+X1842,Moving assembly,F,28.5772,-4.03,Third-class cabin beside casing · port 2,F095 F011,"Comparative F · inboard range · assignment, doors and tiers inferred",1607,LowerLeaf,X1847,Matching families
+X1843,Moving assembly,F,32.2348,-4.03,Third-class cabin beside casing · port 3,F096 F011,"Comparative F · inboard range · assignment, doors and tiers inferred",1608,LowerLeaf,X1848,Matching families
+X1844,Moving assembly,F,33.1492,-4.03,Third-class cabin beside casing · port 4,F097 F011,"Comparative F · inboard range · assignment, doors and tiers inferred",1609,LowerLeaf,X1849,Matching families
+X1845,Moving assembly,F,35.538,-4.95,Third-class cabin beside casing · port 5,F098 F011,"Comparative F · inboard range · assignment, doors and tiers inferred",1610,LowerLeaf,,No reflected match
+X1846,Moving assembly,F,27.6628,4.03,Third-class cabin beside casing · starboard 1,F099 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1611,LowerLeaf,X1841,Matching families
+X1847,Moving assembly,F,28.5772,4.03,Third-class cabin beside casing · starboard 2,F100 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1612,LowerLeaf,X1842,Matching families
+X1848,Moving assembly,F,32.2348,4.03,Third-class cabin beside casing · starboard 3,F101 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1613,LowerLeaf,X1843,Matching families
+X1849,Moving assembly,F,33.1492,4.03,Third-class cabin beside casing · starboard 4,F102 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1614,LowerLeaf,X1844,Matching families
+X1850,Moving assembly,F,36.8068,4.03,Third-class cabin beside casing · starboard 5,F103 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1615,LowerLeaf,,No reflected match

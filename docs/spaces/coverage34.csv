@@ -418,10 +418,10 @@ F007,F,Longitudinal alley · port,sampled,f,-4.748,14.32
 F008,F,Longitudinal alley · starboard,sampled,f,4.23,7.666
 F009,F,Third-class open and closed berths · port,sampled,f,-5.703,14.32
 F010,F,Third-class open and closed berths · starboard,sampled,f,6,13.942
-F011,F,Longitudinal alley · port,sampled,f,-4.43,23.1
-F012,F,Longitudinal alley · starboard,sampled,f,3.811,23.57
-F013,F,Third-class permanent rooms · port,sampled,f,-5.185,24.92
-F014,F,Third-class permanent rooms · starboard,sampled,f,5.185,24.92
+F011,F,Longitudinal alley · port,sampled,f,-5.166,23.1
+F012,F,Longitudinal alley · starboard,sampled,f,5.166,23.1
+F013,F,Third-class permanent rooms · port,sampled,f,-5.915,24.92
+F014,F,Third-class permanent rooms · starboard,sampled,f,5.915,24.92
 F015,F,Cross passage forward of No. 2 hatch,sampled,f,3.313,-0.3
 F016,F,Squash court upper airspace,void,,,
 F017,F,Racquets gallery,sampled,Gallery,2.808,20.32
@@ -957,7 +957,7 @@ D080,D,Medical passage,sampled,d,6.696,153.14
 D081,D,Hospital side ward,sampled,d,8.417,148.24
 D082,D,Galley return,sampled,d,-8.648,136.8
 D083,D,Medical lobby return,sampled,d,4.118,153.14
-F079,F,Cross passage forward of fans,sampled,f,-3.407,23.57
+F079,F,Cross passage forward of fans,sampled,f,-3.514,23.57
 Boat095,Boat,Officers’ pantry,sampled,T,4.38,111.1
 D084,D,First-class forward cross passage,sampled,d,-5.288,26.38
 D085,D,Second-class cross passage between hatches,sampled,j,-2.707,193.43
@@ -1183,3 +1183,15 @@ G098,G,Third-class cabin · port outer aft,sampled,g,-7.45,4.033
 G099,G,Third-class cabin · port inner aft,sampled,g,-5.56,4.007
 G100,G,Third-class cabin beside stair,sampled,g,6.95,-1.018
 F093,F,Cross passage ahead of No. 3 hatch,sampled,f,-3.002,7.02
+F094,F,Third-class cabin beside casing · port 1,sampled,f,-4.03,27.431
+F095,F,Third-class cabin beside casing · port 2,sampled,f,-4.03,28.809
+F096,F,Third-class cabin beside casing · port 3,sampled,f,-4.03,32.056
+F097,F,Third-class cabin beside casing · port 4,sampled,f,-4.03,33.328
+F098,F,Third-class cabin beside casing · port 5,sampled,f,-4.708,35.538
+F099,F,Third-class cabin beside casing · starboard 1,sampled,f,4.03,27.431
+F100,F,Third-class cabin beside casing · starboard 2,sampled,f,4.03,28.809
+F101,F,Third-class cabin beside casing · starboard 3,sampled,f,4.03,32.056
+F102,F,Third-class cabin beside casing · starboard 4,sampled,f,4.03,33.328
+F103,F,Third-class cabin beside casing · starboard 5,sampled,f,4.03,36.655
+F104,F,Unassigned cell beside fans · port,void,,,
+F105,F,Unassigned cell beside fans · starboard,void,,,

@@ -418,15 +418,15 @@ F007,F,Longitudinal alley · port,R,6.6316,22.1764,-4.95,-3.65,-11.2776,Comparat
 F008,F,Longitudinal alley · starboard,R,7.41,15.4,3.65,5.29,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X875 X1162
 F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X874 X954 X955 X956 X1254
 F010,F,Third-class open and closed berths · starboard,C,6.63,22.18,5.29,14,-11.2776,estimate,X181 X875 X988 X989 X990
-F011,F,Longitudinal alley · port,R,22.1764,38.6356,-4.95,-3.65,-11.2776,plan envelope,X149 X213 X214 X876 X1499
-F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X290 X877 X1500
-F013,F,Third-class permanent rooms · port,C,22.18,38.6356,-14,-4.95,-11.2776,estimate,X151 X876 X957 X958 X959 X960 X961
-F014,F,Third-class permanent rooms · starboard,C,22.18,38.6356,4.95,14,-11.2776,estimate,X877 X991 X992 X993 X994 X995
+F011,F,Longitudinal alley · port,R,22.1764,38.6356,-5.75,-4.95,-11.2776,Comparative F · casing alley · dimensions inferred,X149 X213 X214 X876 X1499 X1841 X1842 X1843 X1844 X1845
+F012,F,Longitudinal alley · starboard,R,22.1764,38.6356,4.95,5.75,-11.2776,Comparative F · casing alley · dimensions inferred,X290 X877 X1500 X1846 X1847 X1848 X1849 X1850
+F013,F,Third-class permanent rooms · port,C,22.18,38.6356,-14,-5.75,-11.2776,estimate,X151 X876 X957 X958 X959 X960 X961
+F014,F,Third-class permanent rooms · starboard,C,22.18,38.6356,5.75,14,-11.2776,estimate,X877 X991 X992 X993 X994 X995
 F015,F,Cross passage forward of No. 2 hatch,R,-0.73,0.115,-3.65,3.52,-11.2776,Comparative F · crossing ahead of No. 2 · width and position fitted,X1109 X1110
 F016,F,Squash court upper airspace,V,11.58,19.32,-3.048,3.048,-11.2776,plan envelope,
 F017,F,Racquets gallery,R,19.32,20.724,-3.048,3.048,-11.2776,plan envelope,X701 X703
 F018,F,Racquets stair,R,20.724,22.1764,-3.048,3.048,-11.2776,plan envelope,X104 X702 X703
-F019,F,No. 6 boiler casing,V,24.18,38.6356,-3.65,3.65,-11.2776,comparative plate · extent inferred,
+F019,F,No. 6 boiler casing,V,24.0052,38.6356,-2.82,2.82,-11.2776,Comparative F · casing alley · dimensions inferred,
 F020,F,Main linen room,S,38.6356,56.0092,-14,-6,-11.2776,estimate,X192 X962 X963
 F021,F,Linen service and mending,S,38.6356,56.0092,-6,-4,-11.2776,estimate,X151 X192 X217 X218
 F022,F,No. 5 boiler casing,V,38.6356,52.3516,-4,4,-11.2776,F upper bath fit · frame and room boundaries inferred,X217 X218
@@ -957,7 +957,7 @@ D080,D,Medical passage,R,138.23,154.69,6.52,8.16,-5.9436,inquiry · comparative 
 D081,D,Hospital side ward,S,146.25,151.6,8.16,12.91,-5.9436,inquiry · comparative D plan · fit inferred,X1494
 D082,D,Galley return,S,129.3,138.23,-13.3,-8.4,-5.9436,inquiry · comparative D plan · fit inferred,X1496
 D083,D,Medical lobby return,R,151.6,154.69,3.88,6.52,-5.9436,inquiry · comparative D plan · fit inferred,X1237 X1495
-F079,F,Cross passage forward of fans,R,22.1764,24.18,-3.65,3.65,-11.2776,comparative plate · extent inferred,X1499 X1500
+F079,F,Cross passage forward of fans,R,22.1764,24.0052,-3.73,4.95,-11.2776,Comparative F · casing alley · dimensions inferred,X1499 X1500
 Boat095,Boat,Officers’ pantry,S,110.85,113.48,3.15,5.1,5.6388,14b · outline fitted,X1546
 D084,D,First-class forward cross passage,R,25.88,26.88,-5.51,4.22,-5.9436,Love 006 · comparative D and E · fit inferred,X1595 X1596 X1609 X1610 X1611 X1612 X1613
 D085,D,Second-class cross passage between hatches,R,193.03,193.83,-2.9,2.9,-5.9436,Comparative D plate · fitted between the projected hatch faces,X822 X823 X1597 X1598 X1732 X1733
@@ -1183,3 +1183,15 @@ G098,G,Third-class cabin · port outer aft,C,3.82,6.56,-8.6,-6.3,-13.4112,"Titan
 G099,G,Third-class cabin · port inner aft,C,3.82,6.56,-6.3,-3.17,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1839
 G100,G,Third-class cabin beside stair,C,-2.88,-0.78,5.91,7.49,-13.4112,Titanic comparison · berth pair beside stair · outline and hand fitted,X1840
 F093,F,Cross passage ahead of No. 3 hatch,R,6.6316,7.41,-3.165,3.52,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X1161 X1162
+F094,F,Third-class cabin beside casing · port 1,C,25.834,27.6628,-4.95,-2.82,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1841
+F095,F,Third-class cabin beside casing · port 2,C,28.5772,30.406,-4.95,-2.82,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1842
+F096,F,Third-class cabin beside casing · port 3,C,30.406,32.2348,-4.95,-2.82,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1843
+F097,F,Third-class cabin beside casing · port 4,C,33.1492,34.978,-4.95,-2.82,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1844
+F098,F,Third-class cabin beside casing · port 5,C,34.978,38.6356,-4.95,-2.82,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1845
+F099,F,Third-class cabin beside casing · starboard 1,C,25.834,27.6628,2.82,4.95,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1846
+F100,F,Third-class cabin beside casing · starboard 2,C,28.5772,30.406,2.82,4.95,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1847
+F101,F,Third-class cabin beside casing · starboard 3,C,30.406,32.2348,2.82,4.95,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1848
+F102,F,Third-class cabin beside casing · starboard 4,C,33.1492,34.978,2.82,4.95,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1849
+F103,F,Third-class cabin beside casing · starboard 5,C,34.978,36.8068,2.82,4.95,-11.2776,"Comparative F · inboard range · assignment, doors and tiers inferred",X1850
+F104,F,Unassigned cell beside fans · port,V,24.0052,25.834,-4.95,-2.82,-11.2776,Comparative F · no legible swing · access unresolved,
+F105,F,Unassigned cell beside fans · starboard,V,24.0052,25.834,2.82,4.95,-11.2776,Comparative F · no legible swing · access unresolved,

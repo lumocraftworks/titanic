@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 710" role="img" aria-labelledby="title desc">
+<title id="title">F Deck · Comparing passage positions against seventeen profile lights</title>
+<desc id="desc">The same openings appear twice on one station scale. The three pairs of proposed passages are forward of the existing passages. They line up with six different profile marks. The final turn is uncertain.</desc>
+<rect width="1100" height="710" fill="#fcfbf7"/>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle">
+<text x="550.0" y="37" font-size="25" fill="#183445" font-weight="700">F Deck · Which lights served the cross passages?</text>
+<text x="550.0" y="65" font-size="16" fill="#183445" font-weight="400">Forward ←     ·     Station in metres     ·     Only the outer range is shown</text>
+<text x="550.0" y="105" font-size="19" fill="#183445" font-weight="600">Current rooms and passages</text>
+<rect x="112.0" y="148" width="872.3" height="44" fill="#e1e7e9" stroke="#b8c5c9"/>
+<text x="53.0" y="174" font-size="14" fill="#183445" font-weight="400">PORT</text>
+<line x1="402.8" y1="148" x2="402.8" y2="192" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<line x1="693.6" y1="148" x2="693.6" y2="192" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<rect x="227.7" y="148" width="59.4" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="518.5" y="148" width="59.4" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="809.3" y="148" width="59.4" height="44" fill="#b8ded5" stroke="#16706d"/>
+<circle cx="184.8" cy="170" r="5" fill="#526477"/>
+<text x="184.8" y="137" font-size="13" fill="#526477" font-weight="400">318</text>
+<circle cx="280.2" cy="170" r="7" fill="#096965"/>
+<text x="280.2" y="137" font-size="13" fill="#096965" font-weight="650">337</text>
+<circle cx="426.0" cy="170" r="5" fill="#526477"/>
+<text x="426.0" y="137" font-size="13" fill="#526477" font-weight="400">353</text>
+<circle cx="473.7" cy="170" r="5" fill="#526477"/>
+<text x="473.7" y="137" font-size="13" fill="#526477" font-weight="400">363</text>
+<circle cx="571.7" cy="170" r="7" fill="#096965"/>
+<text x="571.7" y="137" font-size="13" fill="#096965" font-weight="650">381</text>
+<circle cx="667.1" cy="170" r="5" fill="#526477"/>
+<text x="667.1" y="137" font-size="13" fill="#526477" font-weight="400">398</text>
+<circle cx="765.2" cy="170" r="5" fill="#526477"/>
+<text x="765.2" y="137" font-size="13" fill="#526477" font-weight="400">415</text>
+<circle cx="812.9" cy="170" r="7" fill="#096965"/>
+<text x="812.9" y="137" font-size="13" fill="#096965" font-weight="650">424</text>
+<rect x="112.0" y="236" width="872.3" height="44" fill="#e1e7e9" stroke="#b8c5c9"/>
+<text x="53.0" y="262" font-size="14" fill="#183445" font-weight="400">STBD</text>
+<line x1="402.8" y1="236" x2="402.8" y2="280" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<line x1="693.6" y1="236" x2="693.6" y2="280" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<rect x="227.7" y="236" width="59.4" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="518.5" y="236" width="59.4" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="809.3" y="236" width="59.4" height="44" fill="#b8ded5" stroke="#16706d"/>
+<circle cx="184.8" cy="258" r="5" fill="#526477"/>
+<text x="184.8" y="299" font-size="13" fill="#526477" font-weight="400">319</text>
+<circle cx="280.2" cy="258" r="7" fill="#096965"/>
+<text x="280.2" y="299" font-size="13" fill="#096965" font-weight="650">338</text>
+<circle cx="426.0" cy="258" r="5" fill="#526477"/>
+<text x="426.0" y="299" font-size="13" fill="#526477" font-weight="400">354</text>
+<circle cx="476.3" cy="258" r="5" fill="#526477"/>
+<text x="476.3" y="299" font-size="13" fill="#526477" font-weight="400">365</text>
+<circle cx="571.7" cy="258" r="7" fill="#096965"/>
+<text x="571.7" y="299" font-size="13" fill="#096965" font-weight="650">382</text>
+<circle cx="669.8" cy="258" r="5" fill="#526477"/>
+<text x="669.8" y="299" font-size="13" fill="#526477" font-weight="400">400</text>
+<circle cx="765.2" cy="258" r="5" fill="#526477"/>
+<text x="765.2" y="299" font-size="13" fill="#526477" font-weight="400">416</text>
+<circle cx="815.5" cy="258" r="7" fill="#096965"/>
+<text x="815.5" y="299" font-size="13" fill="#096965" font-weight="650">428</text>
+<circle cx="910.9" cy="258" r="5" fill="#526477"/>
+<text x="910.9" y="299" font-size="13" fill="#526477" font-weight="400">444</text>
+<text x="257.4" y="219" font-size="15" fill="#096965" font-weight="650">24.920</text>
+<text x="548.2" y="219" font-size="15" fill="#096965" font-weight="650">30.406</text>
+<text x="838.9" y="219" font-size="15" fill="#096965" font-weight="650">35.892</text>
+<line x1="257.4" y1="337" x2="184.7" y2="337" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<line x1="184.7" y1="337" x2="191.7" y2="332" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<line x1="184.7" y1="337" x2="191.7" y2="342" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<text x="221.0" y="360" font-size="14" fill="#983e1f" font-weight="400">1.37 m</text>
+<line x1="548.2" y1="337" x2="427.0" y2="337" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<line x1="427.0" y1="337" x2="434.0" y2="332" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<line x1="427.0" y1="337" x2="434.0" y2="342" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<text x="487.6" y="360" font-size="14" fill="#983e1f" font-weight="400">2.29 m</text>
+<line x1="838.9" y1="337" x2="669.3" y2="337" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<line x1="669.3" y1="337" x2="676.3" y2="332" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<line x1="669.3" y1="337" x2="676.3" y2="342" stroke="#983e1f" stroke-width="2" stroke-dasharray="none"/>
+<text x="754.1" y="360" font-size="14" fill="#983e1f" font-weight="400">3.20 m</text>
+<text x="550.0" y="395" font-size="19" fill="#183445" font-weight="600">Trial on the upper frame grid</text>
+<rect x="112.0" y="438" width="872.3" height="44" fill="#e1e7e9" stroke="#b8c5c9"/>
+<text x="53.0" y="464" font-size="14" fill="#183445" font-weight="400">PORT</text>
+<rect x="935.9" y="438" width="48.5" height="44" fill="#ecd4af" stroke="#b8c5c9"/>
+<text x="960.2" y="466" font-size="18" fill="#183445" font-weight="600">?</text>
+<line x1="548.2" y1="438" x2="548.2" y2="482" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<line x1="790.5" y1="438" x2="790.5" y2="482" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<rect x="160.5" y="438" width="48.5" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="402.8" y="438" width="48.5" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="645.1" y="438" width="48.5" height="44" fill="#b8ded5" stroke="#16706d"/>
+<circle cx="184.8" cy="460" r="7" fill="#096965"/>
+<text x="184.8" y="427" font-size="13" fill="#096965" font-weight="650">318</text>
+<circle cx="280.2" cy="460" r="5" fill="#526477"/>
+<text x="280.2" y="427" font-size="13" fill="#526477" font-weight="400">337</text>
+<circle cx="426.0" cy="460" r="7" fill="#096965"/>
+<text x="426.0" y="427" font-size="13" fill="#096965" font-weight="650">353</text>
+<circle cx="473.7" cy="460" r="5" fill="#526477"/>
+<text x="473.7" y="427" font-size="13" fill="#526477" font-weight="400">363</text>
+<circle cx="571.7" cy="460" r="5" fill="#526477"/>
+<text x="571.7" y="427" font-size="13" fill="#526477" font-weight="400">381</text>
+<circle cx="667.1" cy="460" r="7" fill="#096965"/>
+<text x="667.1" y="427" font-size="13" fill="#096965" font-weight="650">398</text>
+<circle cx="765.2" cy="460" r="5" fill="#526477"/>
+<text x="765.2" y="427" font-size="13" fill="#526477" font-weight="400">415</text>
+<circle cx="812.9" cy="460" r="5" fill="#526477"/>
+<text x="812.9" y="427" font-size="13" fill="#526477" font-weight="400">424</text>
+<rect x="112.0" y="526" width="872.3" height="44" fill="#e1e7e9" stroke="#b8c5c9"/>
+<text x="53.0" y="552" font-size="14" fill="#183445" font-weight="400">STBD</text>
+<rect x="935.9" y="526" width="48.5" height="44" fill="#ecd4af" stroke="#b8c5c9"/>
+<text x="960.2" y="554" font-size="18" fill="#183445" font-weight="600">?</text>
+<line x1="548.2" y1="526" x2="548.2" y2="570" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<line x1="790.5" y1="526" x2="790.5" y2="570" stroke="#425b6b" stroke-width="1" stroke-dasharray="none"/>
+<rect x="160.5" y="526" width="48.5" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="402.8" y="526" width="48.5" height="44" fill="#b8ded5" stroke="#16706d"/>
+<rect x="645.1" y="526" width="48.5" height="44" fill="#b8ded5" stroke="#16706d"/>
+<circle cx="184.8" cy="548" r="7" fill="#096965"/>
+<text x="184.8" y="589" font-size="13" fill="#096965" font-weight="650">319</text>
+<circle cx="280.2" cy="548" r="5" fill="#526477"/>
+<text x="280.2" y="589" font-size="13" fill="#526477" font-weight="400">338</text>
+<circle cx="426.0" cy="548" r="7" fill="#096965"/>
+<text x="426.0" y="589" font-size="13" fill="#096965" font-weight="650">354</text>
+<circle cx="476.3" cy="548" r="5" fill="#526477"/>
+<text x="476.3" y="589" font-size="13" fill="#526477" font-weight="400">365</text>
+<circle cx="571.7" cy="548" r="5" fill="#526477"/>
+<text x="571.7" y="589" font-size="13" fill="#526477" font-weight="400">382</text>
+<circle cx="669.8" cy="548" r="7" fill="#096965"/>
+<text x="669.8" y="589" font-size="13" fill="#096965" font-weight="650">400</text>
+<circle cx="765.2" cy="548" r="5" fill="#526477"/>
+<text x="765.2" y="589" font-size="13" fill="#526477" font-weight="400">416</text>
+<circle cx="815.5" cy="548" r="5" fill="#526477"/>
+<text x="815.5" y="589" font-size="13" fill="#526477" font-weight="400">428</text>
+<circle cx="910.9" cy="548" r="5" fill="#526477"/>
+<text x="910.9" y="589" font-size="13" fill="#526477" font-weight="400">444</text>
+<text x="184.7" y="509" font-size="15" fill="#096965" font-weight="650">23.548</text>
+<text x="427.0" y="509" font-size="15" fill="#096965" font-weight="650">28.120</text>
+<text x="669.3" y="509" font-size="15" fill="#096965" font-weight="650">32.692</text>
+<text x="550.0" y="639" font-size="16" fill="#183445" font-weight="400">Teal bands mark passage widths. The gold band is an unresolved turn beside the bath compartment.</text>
+<text x="550.0" y="676" font-size="16" fill="#183445" font-weight="400">The trial changes which rooms the openings serve. It leaves the exterior glass in place.</text>
+</g></svg>

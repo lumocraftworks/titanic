@@ -27,7 +27,7 @@ class Wing:
         # Study 130. Long chords miss the sheer at the berth partitions.
         # Split lining and partitions together, preserving their plan edges.
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
-        permanent=self.k=='f' and self.head==2.19 and l>=5.70
+        permanent=self.k=='f' and self.head==2.19 and (l>=5.70 or 22.17<=a<38.68)
         forward=self.k=='f' and self.head==2.21 and b<=22.12
         bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
@@ -688,16 +688,15 @@ def stores(ctx):
     # Port crossing at D. The pair at F are starboard.
     for hand in [-1,1]:
         w=Wing(ctx,'f',hand,2.19)
-        a,b=22.1764,38.6356
-        w.slab(a,b,3.73,5.75)
+        from casing492 import D,E,ROW,LANE,station
+        a,b=D,E
+        w.slab(a,b,ROW,5.75)
         # Cross ahead of the fans, aft of the single port opening in D.
-        w.side(3.73,24.18,b)
-        w.slab(a,24.18,0,3.73)
+        w.slab(a,station(2),0,ROW)
         from slides287 import D_WALL,D_CENTRE,port_d
         w.end(a,0,3.73 if hand>0 else D_WALL)
-        w.end(24.18,0,3.73)
         if hand>0:w.path([(-4.43,23.1),(-4.43,23.57),(4.43,23.57),(4.43,23.1)])
-        w.branches(a,b,5.75,11.47,3,2,'Third-class permanent room',[(4.43,23.1)],4.43)
+        w.branches(a,b,5.75,11.47,3,2,'Third-class permanent room',[(4.43,23.1),(LANE,23.1)],LANE)
         if hand>0:
             w.end(a,3.73,5.75);w.end(b,3.73,5.75)
             continue
@@ -713,7 +712,7 @@ def stores(ctx):
         for a,b,l,r in [(22.08,22.1764,D_WALL,5.05),(38.6356,38.82,4.31,6),
                         (55.88,56.0092,4.31,6),(56.0092,56.18,4.31,7)]:
             w.slab(a,b,l,r);w.side(l,a,b);w.side(r,a,b)
-        w.path([(4.43,14.32),(4.43,20.40),(D_CENTRE,21.32),(D_CENTRE,22.87),(4.43,23.1),(4.43,38.19)])
+        w.path([(4.43,14.32),(4.43,20.40),(D_CENTRE,21.32),(D_CENTRE,22.87),(4.43,23.1),(LANE,23.1),(LANE,38.19)])
         w.path([(4.61,39.05),(4.61,42.45),
                 (5.155,42.45),(5.155,55.2)])
         w.path([(5.655,56.94),(5.655,69.7),(6.54,69.7),(6.54,72.65)])

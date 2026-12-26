@@ -530,7 +530,9 @@ for (section,key,*part),(v,f) in batches.items():
     ob=bpy.data.objects.new(name,mesh);scene.collection.objects.link(ob)
     if '.FunnelStuds.' in name:
         section='caps-'+section
-    elif '.Rivets.' in name or '.Detail.' in name:
+    # Keep the full berth and guards in the region. Caps, collars and
+    # bolts load at inspection range, with their original picking names.
+    elif '.Rivets.' in name or '.Detail.' in name or '.CasingEdge492.' in name:
         assert section!='shell'
         section='fine-'+section
     sections.setdefault(section,[]).append(ob)

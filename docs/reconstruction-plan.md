@@ -327,3 +327,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Compressed family rankings](sprint491.md) put furnace fittings first among local candidates. Trial complete files and restored face references before changing delivery.
 
 * [Forward stair headroom, pilot door and A Deck beam ends](boat-deck-review.md) records the three viewer reports. A dimensioned longitudinal section is still needed to establish the historic ceiling heights.
+
+* [Inboard third-class cabins](sprint492.md) restore ten entrances. Keep the two cells beside the fans closed until their access is established.
+* [Cross-passage registration](sprint493.md) tests a six-light alignment. Resolve the middle range, terminal return and hatched port space together before replacing the fitted outer divisions.
+* [Paired wardrobe motion](sprint494.md) checks fourteen rooms against their own entrances. Carry the same independent motion tests to adjoining cupboard and passage doors.
+* [Complete file tests](sprint495.md) reverse the earlier cabin estimate. Compare shared downloads against actual visits across regions before adding new browser dependencies.

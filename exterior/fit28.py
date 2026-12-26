@@ -575,7 +575,10 @@ def study(nav):
             place('Bath',1.55,.73) or place('Basin',.62,.43)
             if name.endswith('bathroom'):place('Basin',.62,.43)
         elif 'wardrobe' in name:
-            place('Press',.68,.32,True)
+            # Study 494. Leave room for the swinging entrance even with
+            # both shallow cupboard fronts open. Keep the 680 mm frontage.
+            hand=1 if l>0 else -1
+            fixed('Press',hand*8.545,a+.44,.30,.68,hand,0)
         elif any(t in name for t in ['wardrobe','linen','store','closet','pantry','service']):
             place('Press',.79,.51,True)
             if 'pantry' in name:

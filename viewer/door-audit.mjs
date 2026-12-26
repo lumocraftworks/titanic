@@ -22,6 +22,7 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d,gate}){
+ if(d.study===492)return 492
  if(d.study===488)return 488
  if(['X1796','X1797'].includes(gate?.id))return 458
  if(gate?.id==='X1791')return 452
@@ -150,6 +151,9 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.study===316){
      status=gate?.kind==='door'&&gate.spaces.includes('D084')?'Partial':'Incorrect'
      basis='Love 006 bath passage, width and swing estimated'
+   }else if(d.study===492){
+     status=gate?.kind==="door"&&gate.spaces.length===2?"Partial":"Incorrect"
+     basis="Comparative F inboard cell, entry locations and swing inferred"
    }else if(d.study===488){
      status=gate?.id==='X147'&&gate.spaces.join(' ')==='F003 F007'?'Partial':'Incorrect'
      basis='C bulkhead lateral operation documented, port centre and size secondary, slide hand fitted'

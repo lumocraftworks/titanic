@@ -127,10 +127,8 @@ X211,1,Orlop,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm 
 X211,2,Lower,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm opening on plan
 X212,1,Lower,-27,0,proposed,Forepeak access,Lower001 Hold001,inferred,,Confirm opening on plan
 X212,2,Hold,-27,0,proposed,Forepeak access,Lower001 Hold001,inferred,,Confirm opening on plan
-X213,1,E,27.1764,-4,proposed,Stokehold access D,E053 F011,inferred,,Confirm opening on plan
-X213,2,F,27.1764,-4,proposed,Stokehold access D,E053 F011,inferred,,Confirm opening on plan
-X214,1,F,27.1764,-4,proposed,Stokehold access D,F011 G017,inferred,,Confirm opening on plan
-X214,2,G,27.1764,-4,proposed,Stokehold access D,F011 G017,inferred,,Confirm opening on plan
+X213,1,E,27.1764,-4,proposed,Stokehold access D,E053 F011,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
+X214,2,G,27.1764,-4,proposed,Stokehold access D,F011 G017,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
 X215,1,G,27.1764,-4,proposed,Stokehold access D,G017 Orlop009,inferred,,Confirm opening on plan
 X215,2,Orlop,27.1764,-4,proposed,Stokehold access D,G017 Orlop009,inferred,,Confirm opening on plan
 X216,1,Orlop,27.1764,-4,proposed,Stokehold access D,Orlop009 Hold006,inferred,,Confirm opening on plan
@@ -212,7 +210,7 @@ X288,1,Orlop,213,0,proposed,Tank inspection,Orlop027 Hold022,inferred,,Confirm o
 X288,2,Hold,213,0,proposed,Tank inspection,Orlop027 Hold022,inferred,,Confirm opening on plan
 X289,1,G,213,0,proposed,Afterpeak inspection,G068 Orlop027,inferred,,Confirm opening on plan
 X289,2,Orlop,213,0,proposed,Afterpeak inspection,G068 Orlop027,inferred,,Confirm opening on plan
-X290,1,E,30,4.3,proposed,Forward accommodation stair,E053 F012,inferred,,Confirm opening on plan
+X290,1,E,30,4.3,proposed,Forward accommodation stair,E053 F012,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
 X291,1,C,-27,0,proposed,Forepeak stores hatch,C001 B001,inferred,,Confirm opening on plan
 X291,2,B,-27,0,proposed,Forepeak stores hatch,C001 B001,inferred,,Confirm opening on plan
 X292,1,G,11,2,proposed,Baggage service,G008 Orlop006,inferred,,Confirm opening on plan
@@ -455,5 +453,6 @@ X1234,1,C,22.75,0,open edge,Port wash passage ↔ Starboard wash passage,C119 C1
 X1235,1,D,209.32,0,proposed door,After landing centre · unconfirmed,D057 D058,review · solid partition in model · use side doors,,Confirm opening on plan
 X1236,1,Boat,24,0,proposed door,Bridge ↔ Wheelhouse,Boat006 Boat007,inferred · circulation study,,Confirm opening on plan
 X1238,1,G,21.450200000000002,-3.048,proposed door,Third-class rooms by court ↔ Court aft landing,G011 G012,inferred · circulation study,,Confirm opening on plan
+X1500,1,F,23.57,4.95,open edge,Cross passage forward of fans,F012 F079,Comparative F · casing alley · dimensions inferred,,Confirm shared edge on plan
 X1654,1,D,41.78,0,review,Forward uptake · service access unresolved,D011,No D Deck approach established · maintenance review only,,Confirm opening on plan
 X1660,1,A,122.875,6.25,review,Tank room entrance unresolved,A077,review position only · no door traced on 14b,,Confirm opening on plan

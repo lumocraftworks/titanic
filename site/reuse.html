@@ -18,6 +18,11 @@
 <details><summary>Compare repeated data after compression</summary>
 <p>Figures are additional kB saved in two separate tests. A negative value means the file grew. Open a filename to see which other files the second test assumes are already loaded.</p>
 <table id="blocks"><thead><tr><th>File</th><th>Local</th><th>Across</th></tr></thead><tbody></tbody></table></details></section>
+<section><strong>Testing whole files</strong>
+<p>How much would one group save after recompressing each complete file? Compare ordinary records with the same data arranged in columns. Negative numbers mean larger downloads. These trials are independent and have no effect on the live explorer.</p>
+<details id="whole"><summary>Compare seven groups in kB</summary>
+<table><thead><tr><th>Group or file</th><th>Records</th><th>Columns</th></tr></thead><tbody></tbody></table>
+<p><a href="./?s=495">How the test works</a> · <a href="whole495.csv">Download exact byte counts</a></p></details></section>
 <h2>Candidate parts</h2>
 <p>Both columns show trial savings in decimal kB. “Local” reuses parts inside one file. “Across” also allows earlier files as sources. The default trial uses Meshopt and Brotli for each group. Select gzip to compare the earlier estimates before encoding. The two scenarios overlap. Negative values mean an increase. Actual download savings require testing complete files.</p>
 <form role="search">
@@ -31,7 +36,7 @@
 <button id="more">Show more</button>
 <p class="links"><a href="compressed491.csv">Encoded trials</a><a href="reuse414.csv">Original candidates</a><a href="savings414.csv">Download file comparison</a><a href="codec418.csv">Download compression results</a><a href="fine479.csv">Optional files comparison</a><a href="blocks487.csv">Split detail trial</a><a href="blocks483.csv">Optional room trial</a><a href="blocks479.csv">Fine geometry trial</a><a href="blocks475.csv">Shared fittings trial</a><a href="blocks471.csv">Regional files trial</a><a href="blocks467.csv">Upper decks trial</a><a href="blocks463.csv">Stern trial</a><a href="blocks459.csv">Bow and well trial</a><a href="blocks455.csv">F Deck cabin trial</a><a href="blocks447.csv">Machinery trial</a><a href="blocks426.csv">Download lower deck trial</a></p>
 <script>
-const [all,files,codec,lower,holds,cabins,fore,stern,upper,regional,shared,detail,optional,halves,compressed]=/*register*/
+const [all,files,codec,lower,holds,cabins,fore,stern,upper,regional,shared,detail,optional,halves,compressed,,whole]=/*register*/
 const byName=new Map(compressed.map(([family,...sizes])=>[family,sizes]))
 const encoded=all.map(row=>[...row.slice(0,7),...byName.get(row[0]),row[10]])
 const blocks=[...lower,...holds,...cabins,...fore,...stern,...upper,...regional,...shared,...detail,...optional,...halves]
@@ -54,6 +59,15 @@ for(const [id,rows] of [['verified',files],['coded',codec]])for(const [name,...s
  const r=add(get(id).querySelector('tbody'),'tr')
  add(r,'td',name)
  for(const n of sizes)add(r,'td',kb(n))
+}
+for(const name of [...new Set(whole.map(r=>r[0]))].sort()){
+ const data=whole.filter(r=>r[0]===name)
+ const tr=add(get('whole').querySelector('tbody'),'tr')
+ const d=add(add(tr,'td'),'details')
+ add(d,'summary',name)
+ const total=i=>data.reduce((n,r)=>n+Number(r[4])-Number(r[i]),0)
+ for(const i of [5,6])add(tr,'td',kb(total(i)))
+ for(const r of data)add(d,'p',r[1]+' · '+kb(r[4]-r[5])+' / '+kb(r[7])+' kB')
 }
 const policy=r=>r[1].replace(' · pre-codec','')
 for(const label of [...new Set(all.map(policy))].sort())get('filter').add(new Option(label,label))

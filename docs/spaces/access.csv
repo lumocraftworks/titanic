@@ -426,10 +426,10 @@ X211,proposed,Forepeak access,inferred,,Orlop001 Lower001,1,Orlop,-27,0,
 X211,proposed,Forepeak access,inferred,,Orlop001 Lower001,2,Lower,-27,0,
 X212,proposed,Forepeak access,inferred,,Lower001 Hold001,1,Lower,-27,0,
 X212,proposed,Forepeak access,inferred,,Lower001 Hold001,2,Hold,-27,0,
-X213,proposed,Stokehold access D,inferred,,E053 F011,1,E,27.1764,-4,
-X213,proposed,Stokehold access D,inferred,,E053 F011,2,F,27.1764,-4,
-X214,proposed,Stokehold access D,inferred,,F011 G017,1,F,27.1764,-4,
-X214,proposed,Stokehold access D,inferred,,F011 G017,2,G,27.1764,-4,
+X213,proposed,Stokehold access D,Inferred · F marker moved to alley · flight unlocated,,E053 F011,1,E,27.1764,-4,
+X213,proposed,Stokehold access D,Inferred · F marker moved to alley · flight unlocated,,E053 F011,2,F,27.1764,-5.35,
+X214,proposed,Stokehold access D,Inferred · F marker moved to alley · flight unlocated,,F011 G017,1,F,27.1764,-5.35,
+X214,proposed,Stokehold access D,Inferred · F marker moved to alley · flight unlocated,,F011 G017,2,G,27.1764,-4,
 X215,proposed,Stokehold access D,inferred,,G017 Orlop009,1,G,27.1764,-4,
 X215,proposed,Stokehold access D,inferred,,G017 Orlop009,2,Orlop,27.1764,-4,
 X216,proposed,Stokehold access D,inferred,,Orlop009 Hold006,1,Orlop,27.1764,-4,
@@ -564,8 +564,8 @@ X288,proposed,Tank inspection,inferred,,Orlop027 Hold022,1,Orlop,213,0,
 X288,proposed,Tank inspection,inferred,,Orlop027 Hold022,2,Hold,213,0,
 X289,proposed,Afterpeak inspection,inferred,,G068 Orlop027,1,G,213,0,
 X289,proposed,Afterpeak inspection,inferred,,G068 Orlop027,2,Orlop,213,0,
-X290,proposed,Forward accommodation stair,inferred,,E053 F012,1,E,30,4.3,
-X290,proposed,Forward accommodation stair,inferred,,E053 F012,2,F,30,4.3,
+X290,proposed,Forward accommodation stair,Inferred · F marker moved to alley · flight unlocated,,E053 F012,1,E,30,4.3,
+X290,proposed,Forward accommodation stair,Inferred · F marker moved to alley · flight unlocated,,E053 F012,2,F,30,5.35,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,1,C,-27,0,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,2,B,-27,0,
 X292,proposed,Baggage service,inferred,,G008 Orlop006,1,G,11,2,
@@ -1199,8 +1199,8 @@ X872,door,Forward third-class cabin · port,Inquiry · third class · forward ro
 X873,door,Forward third-class cabin · starboard,Inquiry · third class · forward rooms and doorway divisions inferred,0.86,F006 F004,1,F,0.4433,4.95,f
 X874,door,Third-class open and closed berths · port,inferred,,F009 F007,1,F,14.405,-4.95,
 X875,door,Third-class open and closed berths · starboard,inferred,,F010 F008,1,F,14.405,5.29,
-X876,door,Third-class permanent rooms · port,inferred,,F013 F011,1,F,30.4078,-4.95,
-X877,door,Third-class permanent rooms · starboard,inferred,,F014 F012,1,F,30.4078,4.95,
+X876,open edge,Third-class permanent rooms · port,Comparative F · casing alley · dimensions inferred,1.12,F013 F011,1,F,30.406,-5.75,f
+X877,open edge,Third-class permanent rooms · starboard,Comparative F · casing alley · dimensions inferred,1.12,F014 F012,1,F,30.406,5.75,f
 X878,door,Dining forward service and fans · port,inferred,,F039 F041,1,F,76.3214,-3.38,
 X879,door,Dining forward service and fans · starboard,inferred,,F040 F041,1,F,76.3214,3.38,
 X880,open edge,Third-class forward dining saloon · port,model · open saloon aisle · exact fit inferred,,F042 F044,1,F,91.905,-3.38,m
@@ -1827,8 +1827,8 @@ X1495,open edge,Medical passage,model · comparative service fit inferred,0.94,D
 X1496,open edge,Galley return,model · comparative service fit inferred,0.94,D033 D082,1,D,136.8,-8.4,d
 X1497,open edge,Stores passage forward,model · comparative service fit inferred,0.94,D036 D079,1,D,140.4,-8.4,d
 X1498,open edge,Stores passage aft,model · comparative service fit inferred,0.94,D040 D079,1,D,149.3,-8.4,d
-X1499,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F011 F079,1,F,23.57,-3.73,f
-X1500,open edge,Cross passage forward of fans,model · comparative plate · fit inferred,2.0036,F012 F079,1,F,23.57,3.73,f
+X1499,open edge,Cross passage forward of fans,Comparative F · casing alley · dimensions inferred,1.8288,F011 F079,1,F,23.57,-3.73,f
+X1500,open edge,Cross passage forward of fans,Comparative F · casing alley · dimensions inferred,1.8288,F012 F079,1,F,23.57,4.95,f
 X1501,door,Crew wash and sanitary room,model · comparative E plate · fit inferred,0.885,E013 E064,1,E,145.45,-7.2446,E
 X1502,door,Third-class cabin beside turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,145.8,7.64,E
 X1503,door,Bunker 5 port,model · coal access inferred,0.94,Hold007,1,Hold,40.0072,2.004,ER
@@ -2188,3 +2188,13 @@ X1837,door,Third-class cabin abaft B · bay 6,Titanic comparison · six rooms ab
 X1838,door,Third-class cabin · starboard inner aft,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",0.71,G096 G076,1,G,3.82,5.56,g
 X1839,door,Third-class cabin · port inner aft,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",0.71,G099 G075,1,G,3.82,-5.56,g
 X1840,door,Third-class cabin beside stair,Titanic comparison · berth pair beside stair · outline and hand fitted,0.71,G100 G076,1,G,-0.78,6.95,g
+X1841,door,Third-class cabin beside casing · port 1,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F094 F011,1,F,27.6628,-4.03,f
+X1842,door,Third-class cabin beside casing · port 2,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F095 F011,1,F,28.5772,-4.03,f
+X1843,door,Third-class cabin beside casing · port 3,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F096 F011,1,F,32.2348,-4.03,f
+X1844,door,Third-class cabin beside casing · port 4,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F097 F011,1,F,33.1492,-4.03,f
+X1845,door,Third-class cabin beside casing · port 5,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F098 F011,1,F,35.538,-4.95,f
+X1846,door,Third-class cabin beside casing · starboard 1,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F099 F012,1,F,27.6628,4.03,f
+X1847,door,Third-class cabin beside casing · starboard 2,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F100 F012,1,F,28.5772,4.03,f
+X1848,door,Third-class cabin beside casing · starboard 3,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F101 F012,1,F,32.2348,4.03,f
+X1849,door,Third-class cabin beside casing · starboard 4,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F102 F012,1,F,33.1492,4.03,f
+X1850,door,Third-class cabin beside casing · starboard 5,"Comparative F · inboard range · assignment, doors and tiers inferred",0.71,F103 F012,1,F,36.8068,4.03,f

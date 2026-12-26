@@ -22,13 +22,18 @@ for(const region of ['amidships']){
 // service strip as the return of the L-shaped bath passage. Study 322
 // places +4.23 m in the cooling room beyond the landing wall at +3.7719.
 const rooms=JSON.parse(readFileSync('docs/spaces/manifest.json','utf8')).spaces
-const expected={6:[11,12],5:[21,23],4:[30,35],3:[39,40],2:[42,43],1:[49,51]}
+const expected={6:[98,12],5:[21,23],4:[30,35],3:[39,40],2:[42,43],1:[49,51]}
 assert.equal(nav.drops80.length,12)
 for(const [n,x,s] of nav.drops80){
  const id='F0'+expected[n][Number(x>0)]
  const room=rooms.find(v=>v.id===id)
- const [a,b,l,r]=id==='F023'?room.returnBox:room.box
+ const [a,b,l,r]=['F012','F023'].includes(id)?room.returnBox:room.box
  assert(a<s&&s<b&&l<x&&x<r,id)
+ // Only project. The physical No. 6 trunk ends below the F Deck cabin.
+ if(n===6&&x<0){
+   assert(nav.fit492.some(([,u,t,w,h])=>Math.abs(x-u)<w/2&&Math.abs(s-t)<h/2))
+   assert(nav.drops80.find(row=>row[0]===6&&row[1]===x)[3]<room.strip[0][3]-.5)
+ }
 }
 for(const x of [-6.48,-4.23,4.23,6.48]){
  const oil=x+.551

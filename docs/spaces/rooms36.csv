@@ -354,3 +354,13 @@ R36-352,G,g,Third-class cabin abaft B,-8.84,-6.08,3.29,5.92,-6.08,4.605,0.675,0.
 R36-353,G,g,Forward third-class cabin,3.82,6.56,3.17,6.3,3.82,5.56,0.675,2.5684,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
 R36-354,G,g,Forward third-class cabin,3.82,6.56,-6.3,-3.17,3.82,-5.56,0.675,2.5684,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
 R36-355,G,g,Third-class cabin beside stair,-4.98,-0.78,5.91,7.11,-0.78,6.95,0.675,0.1071,Titanic comparison · berth pair beside stair · outline and hand fitted
+R36-356,F,f,Third-class cabin beside casing,25.834,27.6628,-4.95,-2.82,27.6628,-4.03,0.675,7.3266,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-357,F,f,Third-class cabin beside casing,28.5772,30.406,-4.95,-2.82,28.5772,-4.03,0.675,7.5499,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-358,F,f,Third-class cabin beside casing,30.406,32.2348,-4.95,-2.82,32.2348,-4.03,0.675,7.6823,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-359,F,f,Third-class cabin beside casing,33.1492,34.978,-4.95,-2.82,33.1492,-4.03,0.675,7.864,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-360,F,f,Third-class cabin beside casing,34.978,38.6356,-4.95,-2.82,35.538,-4.95,0.675,7.9746,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-361,F,f,Third-class cabin beside casing,25.834,27.6628,2.82,4.95,27.6628,4.03,0.675,7.3266,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-362,F,f,Third-class cabin beside casing,28.5772,30.406,2.82,4.95,28.5772,4.03,0.675,7.5499,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-363,F,f,Third-class cabin beside casing,30.406,32.2348,2.82,4.95,32.2348,4.03,0.675,7.6823,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-364,F,f,Third-class cabin beside casing,33.1492,34.978,2.82,4.95,33.1492,4.03,0.675,7.864,"Comparative F · inboard range · assignment, doors and tiers inferred"
+R36-365,F,f,Third-class cabin beside casing,34.978,36.8068,2.82,4.95,36.8068,4.03,0.675,7.9746,"Comparative F · inboard range · assignment, doors and tiers inferred"

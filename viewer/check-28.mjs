@@ -58,7 +58,11 @@ for(const [name,a,b,l,r,kind] of nav.accommodation){
  const list=fit.filter(row=>row[0]===name)
  assert(list.length,name)
  for(const [i,[,style,x,s,w,h]] of list.entries()){
-  assert(x-w/2>=l+.08&&x+w/2<=r-.08&&s-h/2>=a+.08&&s+h/2<=b-.08,name)
+  // Studies 486 and 494 measure the actual lining at these wall faces.
+  const press=style==='Press'&&/^(Port wardrobe (64|68|80)|Starboard wardrobe (57|61|67|73)) (fore|aft)$/.test(name)
+  const left=press&&name.startsWith('Starboard')?.065:name==='C-38'&&style==='Bed'?.070:.080
+  const right=press&&name.startsWith('Port')?.065:.080
+  assert(x-w/2>=l+left-1e-9&&x+w/2<=r-right+1e-9&&s-h/2>=a+.08&&s+h/2<=b-.08,name)
   assert(!clear(x,-s,'C'),name+' '+style)
   for(const [,,u,v,W,H] of list.slice(i+1)){
    assert(Math.abs(x-u)>=(w+W)/2||Math.abs(s-v)>=(h+H)/2,name+' '+style)

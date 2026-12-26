@@ -29009,80 +29009,80 @@
    "box": [
     22.1764,
     38.6356,
-    -4.95,
-    -3.65
+    -5.75,
+    -4.95
    ],
    "strip": [
     [
      22.1764,
-     -4.95,
-     -3.65,
+     -5.75,
+     -3.73,
      -11.9469
     ],
     [
-     23.676,
-     -4.95,
-     -3.65,
-     -11.9857
+     24.0052,
+     -5.75,
+     -3.73,
+     -11.9942
     ],
     [
-     25.1719,
+     24.0053,
+     -5.75,
      -4.95,
-     -3.65,
-     -12.0243
+     -11.9942
     ],
     [
-     26.6679,
+     27.6628,
+     -5.75,
      -4.95,
-     -3.65,
-     -12.063
+     -12.0887
     ],
     [
-     28.1639,
-     -4.95,
-     -3.65,
-     -12.1017
+     27.6629,
+     -5.75,
+     -3.29,
+     -12.0887
     ],
     [
-     29.6598,
-     -4.95,
-     -3.65,
-     -12.1403
+     28.5772,
+     -5.75,
+     -3.29,
+     -12.1123
     ],
     [
-     31.1558,
+     28.5773,
+     -5.75,
      -4.95,
-     -3.65,
-     -12.179
+     -12.1123
     ],
     [
-     32.6517,
+     32.2348,
+     -5.75,
      -4.95,
-     -3.65,
-     -12.2177
+     -12.2069
     ],
     [
-     34.1477,
-     -4.95,
-     -3.65,
-     -12.2563
+     32.2349,
+     -5.75,
+     -3.29,
+     -12.2069
     ],
     [
-     35.6437,
-     -4.95,
-     -3.65,
-     -12.295
+     33.1492,
+     -5.75,
+     -3.29,
+     -12.2305
     ],
     [
-     37.1396,
+     33.1493,
+     -5.75,
      -4.95,
-     -3.65,
-     -12.3337
+     -12.2305
     ],
     [
      38.6356,
+     -5.75,
      -4.95,
-     -3.65,
      -12.3723
     ]
    ],
@@ -29091,10 +29091,33 @@
     "X213",
     "X214",
     "X876",
-    "X1499"
+    "X1499",
+    "X1841",
+    "X1842",
+    "X1843",
+    "X1844",
+    "X1845"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Comparative F · casing alley · dimensions inferred",
+   "group": "D038",
+   "returnBox": [
+    22.1764,
+    24.0052,
+    -4.95,
+    -3.73
+   ],
+   "aftBox": [
+    27.6628,
+    28.5772,
+    -4.95,
+    -3.29
+   ],
+   "thirdBox": [
+    32.2348,
+    33.1492,
+    -4.95,
+    -3.29
+   ]
   },
   {
    "id": "F012",
@@ -29102,92 +29125,115 @@
    "name": "Longitudinal alley · starboard",
    "kind": "R",
    "box": [
-    22.18,
+    22.1764,
     38.6356,
-    3.65,
-    4.95
+    4.95,
+    5.75
    ],
    "strip": [
     [
-     22.18,
-     3.65,
+     22.1764,
      4.95,
-     -11.947
+     5.75,
+     -11.9469
     ],
     [
-     23.676,
-     3.65,
+     27.6628,
      4.95,
-     -11.9857
+     5.75,
+     -12.0887
     ],
     [
-     25.1719,
-     3.65,
-     4.95,
-     -12.0243
+     27.6629,
+     3.29,
+     5.75,
+     -12.0887
     ],
     [
-     26.6679,
-     3.65,
-     4.95,
-     -12.063
+     28.5772,
+     3.29,
+     5.75,
+     -12.1123
     ],
     [
-     28.1639,
-     3.65,
+     28.5773,
      4.95,
-     -12.1017
+     5.75,
+     -12.1123
     ],
     [
-     29.6598,
-     3.65,
+     32.2348,
      4.95,
-     -12.1403
+     5.75,
+     -12.2069
     ],
     [
-     31.1558,
-     3.65,
-     4.95,
-     -12.179
+     32.2349,
+     3.29,
+     5.75,
+     -12.2069
     ],
     [
-     32.6517,
-     3.65,
-     4.95,
-     -12.2177
+     33.1492,
+     3.29,
+     5.75,
+     -12.2305
     ],
     [
-     34.1477,
-     3.65,
+     33.1493,
      4.95,
-     -12.2563
+     5.75,
+     -12.2305
     ],
     [
-     35.6437,
-     3.65,
+     36.8068,
      4.95,
-     -12.295
+     5.75,
+     -12.3251
     ],
     [
-     37.1396,
-     3.65,
-     4.95,
-     -12.3337
+     36.8069,
+     2.82,
+     5.75,
+     -12.3251
     ],
     [
      38.6356,
-     3.65,
-     4.95,
+     2.82,
+     5.75,
      -12.3723
     ]
    ],
    "access": [
     "X290",
     "X877",
-    "X1500"
+    "X1500",
+    "X1846",
+    "X1847",
+    "X1848",
+    "X1849",
+    "X1850"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Comparative F · casing alley · dimensions inferred",
+   "group": "D038",
+   "returnBox": [
+    36.8068,
+    38.6356,
+    2.82,
+    4.95
+   ],
+   "aftBox": [
+    27.6628,
+    28.5772,
+    3.29,
+    4.95
+   ],
+   "thirdBox": [
+    32.2348,
+    33.1492,
+    3.29,
+    4.95
+   ]
   },
   {
    "id": "F013",
@@ -29198,7 +29244,7 @@
     22.18,
     38.6356,
     -14,
-    -4.95
+    -5.75
    ],
    "strip": [
     [
@@ -29294,7 +29340,7 @@
    "box": [
     22.18,
     38.6356,
-    4.95,
+    5.75,
     14
    ],
    "strip": [
@@ -29543,82 +29589,28 @@
    "name": "No. 6 boiler casing",
    "kind": "V",
    "box": [
-    24.18,
+    24.0052,
     38.6356,
-    -3.65,
-    3.65
+    -2.82,
+    2.82
    ],
    "strip": [
     [
-     24.18,
-     -3.65,
-     3.65,
-     -11.9987
-    ],
-    [
-     25.6256,
-     -3.65,
-     3.65,
-     -12.036
-    ],
-    [
-     27.0711,
-     -3.65,
-     3.65,
-     -12.0734
-    ],
-    [
-     28.5167,
-     -3.65,
-     3.65,
-     -12.1108
-    ],
-    [
-     29.9622,
-     -3.65,
-     3.65,
-     -12.1481
-    ],
-    [
-     31.4078,
-     -3.65,
-     3.65,
-     -12.1855
-    ],
-    [
-     32.8534,
-     -3.65,
-     3.65,
-     -12.2229
-    ],
-    [
-     34.2989,
-     -3.65,
-     3.65,
-     -12.2602
-    ],
-    [
-     35.7445,
-     -3.65,
-     3.65,
-     -12.2976
-    ],
-    [
-     37.19,
-     -3.65,
-     3.65,
-     -12.335
+     24.0052,
+     -2.82,
+     2.82,
+     -11.9942
     ],
     [
      38.6356,
-     -3.65,
-     3.65,
+     -2.82,
+     2.82,
      -12.3723
     ]
    ],
    "doors": [],
    "access": [],
-   "grade": "comparative plate · extent inferred"
+   "grade": "Comparative F · casing alley · dimensions inferred"
   },
   {
    "id": "F020",
@@ -58471,28 +58463,22 @@
    "kind": "R",
    "box": [
     22.1764,
-    24.18,
-    -3.65,
-    3.65
+    24.0052,
+    -3.73,
+    4.95
    ],
    "strip": [
     [
      22.1764,
-     -3.65,
-     3.65,
+     -3.73,
+     4.95,
      -11.9469
     ],
     [
-     23.1782,
-     -3.65,
-     3.65,
-     -11.9728
-    ],
-    [
-     24.18,
-     -3.65,
-     3.65,
-     -11.9987
+     24.0052,
+     -3.73,
+     4.95,
+     -11.9942
     ]
    ],
    "doors": [],
@@ -58500,7 +58486,7 @@
     "X1499",
     "X1500"
    ],
-   "grade": "comparative plate · extent inferred"
+   "grade": "Comparative F · casing alley · dimensions inferred"
   },
   {
    "id": "Boat095",
@@ -67641,6 +67627,452 @@
     "X1162"
    ],
    "grade": "Comparative F · alley and turn fitted to projected hatch limits"
+  },
+  {
+   "id": "F094",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · port 1",
+   "kind": "C",
+   "box": [
+    25.834,
+    27.6628,
+    -4.95,
+    -2.82
+   ],
+   "strip": [
+    [
+     25.834,
+     -4.95,
+     -2.82,
+     -12.0414
+    ],
+    [
+     26.7484,
+     -4.95,
+     -2.82,
+     -12.0651
+    ],
+    [
+     27.6628,
+     -4.95,
+     -2.82,
+     -12.0887
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1841"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F095",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · port 2",
+   "kind": "C",
+   "box": [
+    28.5772,
+    30.406,
+    -4.95,
+    -2.82
+   ],
+   "strip": [
+    [
+     28.5772,
+     -4.95,
+     -2.82,
+     -12.1123
+    ],
+    [
+     29.4916,
+     -4.95,
+     -2.82,
+     -12.136
+    ],
+    [
+     30.406,
+     -4.95,
+     -2.82,
+     -12.1596
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1842"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F096",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · port 3",
+   "kind": "C",
+   "box": [
+    30.406,
+    32.2348,
+    -4.95,
+    -2.82
+   ],
+   "strip": [
+    [
+     30.406,
+     -4.95,
+     -2.82,
+     -12.1596
+    ],
+    [
+     31.3204,
+     -4.95,
+     -2.82,
+     -12.1832
+    ],
+    [
+     32.2348,
+     -4.95,
+     -2.82,
+     -12.2069
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1843"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F097",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · port 4",
+   "kind": "C",
+   "box": [
+    33.1492,
+    34.978,
+    -4.95,
+    -2.82
+   ],
+   "strip": [
+    [
+     33.1492,
+     -4.95,
+     -2.82,
+     -12.2305
+    ],
+    [
+     34.0636,
+     -4.95,
+     -2.82,
+     -12.2542
+    ],
+    [
+     34.978,
+     -4.95,
+     -2.82,
+     -12.2778
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1844"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F098",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · port 5",
+   "kind": "C",
+   "box": [
+    34.978,
+    38.6356,
+    -4.95,
+    -2.82
+   ],
+   "strip": [
+    [
+     34.978,
+     -4.95,
+     -2.82,
+     -12.2778
+    ],
+    [
+     36.1972,
+     -4.95,
+     -2.82,
+     -12.3093
+    ],
+    [
+     37.4164,
+     -4.95,
+     -2.82,
+     -12.3408
+    ],
+    [
+     38.6356,
+     -4.95,
+     -2.82,
+     -12.3723
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1845"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F099",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · starboard 1",
+   "kind": "C",
+   "box": [
+    25.834,
+    27.6628,
+    2.82,
+    4.95
+   ],
+   "strip": [
+    [
+     25.834,
+     2.82,
+     4.95,
+     -12.0414
+    ],
+    [
+     26.7484,
+     2.82,
+     4.95,
+     -12.0651
+    ],
+    [
+     27.6628,
+     2.82,
+     4.95,
+     -12.0887
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1846"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F100",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · starboard 2",
+   "kind": "C",
+   "box": [
+    28.5772,
+    30.406,
+    2.82,
+    4.95
+   ],
+   "strip": [
+    [
+     28.5772,
+     2.82,
+     4.95,
+     -12.1123
+    ],
+    [
+     29.4916,
+     2.82,
+     4.95,
+     -12.136
+    ],
+    [
+     30.406,
+     2.82,
+     4.95,
+     -12.1596
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1847"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F101",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · starboard 3",
+   "kind": "C",
+   "box": [
+    30.406,
+    32.2348,
+    2.82,
+    4.95
+   ],
+   "strip": [
+    [
+     30.406,
+     2.82,
+     4.95,
+     -12.1596
+    ],
+    [
+     31.3204,
+     2.82,
+     4.95,
+     -12.1832
+    ],
+    [
+     32.2348,
+     2.82,
+     4.95,
+     -12.2069
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1848"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F102",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · starboard 4",
+   "kind": "C",
+   "box": [
+    33.1492,
+    34.978,
+    2.82,
+    4.95
+   ],
+   "strip": [
+    [
+     33.1492,
+     2.82,
+     4.95,
+     -12.2305
+    ],
+    [
+     34.0636,
+     2.82,
+     4.95,
+     -12.2542
+    ],
+    [
+     34.978,
+     2.82,
+     4.95,
+     -12.2778
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1849"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F103",
+   "deck": "F",
+   "name": "Third-class cabin beside casing · starboard 5",
+   "kind": "C",
+   "box": [
+    34.978,
+    36.8068,
+    2.82,
+    4.95
+   ],
+   "strip": [
+    [
+     34.978,
+     2.82,
+     4.95,
+     -12.2778
+    ],
+    [
+     35.8924,
+     2.82,
+     4.95,
+     -12.3014
+    ],
+    [
+     36.8068,
+     2.82,
+     4.95,
+     -12.3251
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1850"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred"
+  },
+  {
+   "id": "F104",
+   "deck": "F",
+   "name": "Unassigned cell beside fans · port",
+   "kind": "V",
+   "box": [
+    24.0052,
+    25.834,
+    -4.95,
+    -2.82
+   ],
+   "strip": [
+    [
+     24.0052,
+     -4.95,
+     -2.82,
+     -11.9942
+    ],
+    [
+     24.9196,
+     -4.95,
+     -2.82,
+     -12.0178
+    ],
+    [
+     25.834,
+     -4.95,
+     -2.82,
+     -12.0414
+    ]
+   ],
+   "doors": [],
+   "access": [],
+   "grade": "Comparative F · no legible swing · access unresolved"
+  },
+  {
+   "id": "F105",
+   "deck": "F",
+   "name": "Unassigned cell beside fans · starboard",
+   "kind": "V",
+   "box": [
+    24.0052,
+    25.834,
+    2.82,
+    4.95
+   ],
+   "strip": [
+    [
+     24.0052,
+     2.82,
+     4.95,
+     -11.9942
+    ],
+    [
+     24.9196,
+     2.82,
+     4.95,
+     -12.0178
+    ],
+    [
+     25.834,
+     2.82,
+     4.95,
+     -12.0414
+    ]
+   ],
+   "doors": [],
+   "access": [],
+   "grade": "Comparative F · no legible swing · access unresolved"
   }
  ],
  "links": [
@@ -72852,11 +73284,11 @@
     [
      "F",
      27.1764,
-     -4
+     -5.35
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Inferred · F marker moved to alley · flight unlocated",
    "spaces": [
     "E053",
     "F011"
@@ -72870,7 +73302,7 @@
     [
      "F",
      27.1764,
-     -4
+     -5.35
     ],
     [
      "G",
@@ -72879,7 +73311,7 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Inferred · F marker moved to alley · flight unlocated",
    "spaces": [
     "F011",
     "G017"
@@ -74563,11 +74995,11 @@
     [
      "F",
      30,
-     4.3
+     5.35
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Inferred · F marker moved to alley · flight unlocated",
    "spaces": [
     "E053",
     "F012"
@@ -85576,17 +86008,18 @@
   },
   {
    "id": "X876",
-   "kind": "door",
+   "kind": "open edge",
    "name": "Third-class permanent rooms · port",
    "points": [
     [
      "F",
-     30.407799999999998,
-     -4.95
+     30.406,
+     -5.75,
+     "f"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Comparative F · casing alley · dimensions inferred",
+   "width": 1.12,
    "spaces": [
     "F013",
     "F011"
@@ -85595,17 +86028,18 @@
   },
   {
    "id": "X877",
-   "kind": "door",
+   "kind": "open edge",
    "name": "Third-class permanent rooms · starboard",
    "points": [
     [
      "F",
-     30.407799999999998,
-     4.95
+     30.406,
+     5.75,
+     "f"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Comparative F · casing alley · dimensions inferred",
+   "width": 1.12,
    "spaces": [
     "F014",
     "F012"
@@ -97260,7 +97694,7 @@
   {
    "kind": "open edge",
    "name": "Cross passage forward of fans",
-   "width": 2.0036,
+   "width": 1.8288,
    "points": [
     [
      "F",
@@ -97273,18 +97707,18 @@
     "F011",
     "F079"
    ],
-   "grade": "model · comparative plate · fit inferred",
+   "grade": "Comparative F · casing alley · dimensions inferred",
    "id": "X1499"
   },
   {
    "kind": "open edge",
    "name": "Cross passage forward of fans",
-   "width": 2.0036,
+   "width": 1.8288,
    "points": [
     [
      "F",
      23.57,
-     3.73,
+     4.95,
      "f"
     ]
    ],
@@ -97292,7 +97726,7 @@
     "F012",
     "F079"
    ],
-   "grade": "model · comparative plate · fit inferred",
+   "grade": "Comparative F · casing alley · dimensions inferred",
    "id": "X1500"
   },
   {
@@ -103919,6 +104353,196 @@
      -0.78,
      6.95,
      "g"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1841",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · port 1",
+   "spaces": [
+    "F094",
+    "F011"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     27.6628,
+     -4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1842",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · port 2",
+   "spaces": [
+    "F095",
+    "F011"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     28.5772,
+     -4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1843",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · port 3",
+   "spaces": [
+    "F096",
+    "F011"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     32.2348,
+     -4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1844",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · port 4",
+   "spaces": [
+    "F097",
+    "F011"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     33.1492,
+     -4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1845",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · port 5",
+   "spaces": [
+    "F098",
+    "F011"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     35.538,
+     -4.95,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1846",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · starboard 1",
+   "spaces": [
+    "F099",
+    "F012"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     27.6628,
+     4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1847",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · starboard 2",
+   "spaces": [
+    "F100",
+    "F012"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     28.5772,
+     4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1848",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · starboard 3",
+   "spaces": [
+    "F101",
+    "F012"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     32.2348,
+     4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1849",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · starboard 4",
+   "spaces": [
+    "F102",
+    "F012"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     33.1492,
+     4.03,
+     "f"
+    ]
+   ],
+   "width": 0.71
+  },
+  {
+   "id": "X1850",
+   "kind": "door",
+   "name": "Third-class cabin beside casing · starboard 5",
+   "spaces": [
+    "F103",
+    "F012"
+   ],
+   "grade": "Comparative F · inboard range · assignment, doors and tiers inferred",
+   "points": [
+    [
+     "F",
+     36.8068,
+     4.03,
+     "f"
     ]
    ],
    "width": 0.71

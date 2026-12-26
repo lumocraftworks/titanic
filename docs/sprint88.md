@@ -18,12 +18,14 @@ room edges have been surveyed on an as-built drawing.
 
 | Boiler room | Station m | Port | Starboard |
 | --- | ---: | --- | --- |
-| 6 | 38.3816 | F011 alley | F012 alley |
+| 6 | 38.3816 | F098 cabin | F012 alley return |
 | 5 | 41.6328 | F021 linen | F023 bath service |
 | 4 | 59.0064 | F030 electrical and bake service | F033 bath lobby |
 | 3 | 76.3800 | F039 fans | F040 fans |
 | 2 | 93.7536 | F042 dining | F043 dining |
 | 1 | 112.0416 | F049 pantry approach | F051 galley approach |
+
+[Study 492](sprint492.md) replaces the earlier port alley projection with the after cabin. A vertical continuation would meet the transverse berth. The modelled duct stops below F Deck. Do not open a passage through the berth or assume the entire casing extended vertically. The starboard projection falls within the return of F012.
 
 Only No. 3 reaches the existing fan spaces directly. Keep the other ten
 upper connections open. Seek an F Deck machinery plan and trunk sections,

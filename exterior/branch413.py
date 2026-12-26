@@ -116,3 +116,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     stair_g(ctx)
     from c488 import install as port_c
     port_c(ctx)
+    from casing492 import install as casing_f
+    casing_f(ctx)

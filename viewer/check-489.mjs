@@ -83,12 +83,12 @@ for(const [id,hand,station,,,,n,,high,low] of marks489){
  const row=rooms.find(a=>a[0]===roomId(n))
  const door=n&&doors.leaves.find(d=>d.level==='f'&&Math.abs(d.x-row[9])<.001&&Math.abs(d.s-row[8])<.001)
  const lane=spurs.find(t=>Math.abs(t-station)<.56)
- const {x,s,level}=n?door:{x:hand*4.43,s:lane,level:'f'}
+ const {x,s,level}=n?door:{x:hand*5.35,s:lane,level:'f'}
  const into=n?(Math.abs(s-row[4])<.001?1:-1):0
  for(const mode of [high,low].filter(Boolean)){
   const [u,t]=mode,entry=s+into*1.04
   for(const speed of [1,3,6])for(const hz of [20,30,60]){
-   const p={x:hand*4.43,y:-(s-into*.56),level}
+   const p={x:hand*5.35,y:-(s-into*.56),level}
    function go(tx,ts){
      const dx=hand*tx-p.x,dy=-ts-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*hz)
      for(let i=0;i<steps;i++)walk(p,1,0,Math.atan2(dx,dy),time/steps,speed)
@@ -120,12 +120,12 @@ for(const [id,hand,station,,,,n,,high,low] of marks489){
      swing(true)
      go(Math.abs(x),s-into*.56)
      swing(false)
-     go(4.43,s-into*.56)
+     go(5.35,s-into*.56)
    }else{
      go(u,lane)
      go(u,t)
      go(u,lane)
-     go(4.43,lane)
+     go(5.35,lane)
    }
   }
  }

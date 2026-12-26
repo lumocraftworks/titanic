@@ -1,11 +1,11 @@
 family,policy,meshes,triangles,blocks,within_file_matches,other_file_matches,gzip_baseline,local_trial_saved,combined_trial_saved,files
 Cabin,Review · pre-codec,151,710592,18142,8962,6775,6848633,913974,994956,bridge-deck-weather room-after-8 room-after-9 room-amidships-4 room-amidships-5 room-amidships-6 room-amidships-7 room-bridge-0 room-bridge-1 room-bridge-2 room-bridge-3 room-bridge-4
-RoomLeaf,Check movement · pre-codec,9,204168,15510,14735,4419,1304071,958686,955601,after-deck-cabins amidships-deck-cabins bridge-deck-cabins
-LowerLeaf,Check movement · pre-codec,12,110048,6516,5583,2463,811039,521550,526791,after-deck-lower amidships-deck-lower bow bridge-deck-lower stern-deck-main well
+RoomLeaf,Check movement · pre-codec,9,204168,15510,14711,4418,1304719,955685,952158,after-deck-cabins amidships-deck-cabins bridge-deck-cabins
+LowerLeaf,Check movement · pre-codec,12,113088,6696,5744,2557,834078,538312,543293,after-deck-lower amidships-deck-lower bow bridge-deck-lower stern-deck-main well
 Dining25,Review · pre-codec,4,99172,3455,2634,0,679177,428459,428459,amidships-deck-service
 CabinBunk63,Review · pre-codec,74,225680,7076,2875,1917,1783230,319418,362283,after-deck-fit-e14 after-deck-fit-e15 after-deck-fit-e16 after-deck-fit-e17 after-deck-fit-f15 after-deck-fit-f16 after-deck-fit-f17 after-deck-fit-f18 after-deck-fit-f19 after-deck-fit-f20 amidships-deck-fit-e10 amidships-deck-fit-e11 amidships-deck-fit-e12 amidships-deck-fit-e13 amidships-deck-fit-e14 amidships-deck-fit-e9 bridge-deck-fit-f1 bridge-deck-fit-f2 bridge-deck-fit-f3 bridge-deck-fit-f4 stern-deck-lower well
 Furnace92,Review · pre-codec,21,82044,3339,2970,1990,565006,348845,354649,amidships-deck-fit-fire10 amidships-deck-fit-fire11 amidships-deck-fit-fire12 amidships-deck-fit-fire7 amidships-deck-fit-fire8 amidships-deck-fit-fire9 bridge-deck-hold
-Detail.DoorTrim.LowerLeaf,Check movement · pre-codec,12,127424,7240,3845,1881,990703,332610,333629,fine-after-low fine-amidships fine-bow fine-bridge-low fine-stern fine-well
+Detail.DoorTrim.LowerLeaf,Check movement · pre-codec,12,130944,7440,3939,1959,1020359,342764,344139,fine-after-low fine-amidships fine-bow fine-bridge-low fine-stern fine-well
 WatchRack,Review · pre-codec,3,42120,1998,1774,0,283422,199783,199783,bow
 WatchBerth179,Review · pre-codec,3,92904,2730,1525,0,684296,193622,193622,bow
 Second.LongTable,Review · pre-codec,3,31504,964,917,0,212689,178313,178313,after-deck-service
@@ -32,8 +32,8 @@ RestaurantService,Review · pre-codec,3,29616,684,350,0,211847,95385,95385,after
 Edge134,Review · pre-codec,9,28800,864,472,137,197804,90062,91674,bridge-deck-fit-f2 bridge-deck-fit-f3 bridge-deck-fit-f4
 PlantMain,Review · pre-codec,4,23432,734,510,0,182731,91550,91550,after-deck-hold after-deck-main
 Parlour.Bed,Review · pre-codec,6,20160,864,676,576,160383,74041,90617,amidships-deck-fit-b13 amidships-deck-fit-b14 amidships-deck-fit-b15
-PressLeaf,Check movement · pre-codec,6,19328,1208,1016,564,146353,89393,89795,after-deck-cabins amidships-deck-cabins bridge-deck-cabins
-FixedJamb.LowerLeaf,Check movement · pre-codec,12,17376,1448,1319,666,120652,83122,84816,after-deck-lower amidships-deck-lower bow bridge-deck-lower stern-deck-main well
+PressLeaf,Check movement · pre-codec,6,19328,1208,1016,564,146331,89389,89794,after-deck-cabins amidships-deck-cabins bridge-deck-cabins
+FixedJamb.LowerLeaf,Check movement · pre-codec,12,17856,1488,1352,668,124046,85143,86866,after-deck-lower amidships-deck-lower bow bridge-deck-lower stern-deck-main well
 Feed177,Review · pre-codec,3,19328,464,290,0,141008,81303,81303,amidships-deck-hold
 Cabin26Bed,Review · pre-codec,4,23488,864,690,271,189852,77580,80874,amidships-deck-fit-c10 amidships-deck-fit-c11
 Second.Dado,Review · pre-codec,1,14352,1196,1132,0,104506,79107,79107,after-deck-main
@@ -41,7 +41,7 @@ Shell / Fixed,Shell codec review,2,19636,650,402,0,186318,75520,75520,shell
 PassengerTable,Review · pre-codec,3,11680,240,215,32,89335,70625,72897,after-deck-cabins amidships-deck-service bridge-deck-lower
 Case130,Review · pre-codec,24,16848,972,717,596,130008,62765,69583,after-deck-fit-e14 after-deck-fit-e15 after-deck-fit-e16 after-deck-fit-e17 after-deck-fit-f15 after-deck-fit-f16 after-deck-fit-f17 after-deck-fit-f18 after-deck-fit-f19 after-deck-fit-f20 amidships-deck-lower stern-deck-lower
 Port244.E,Review · pre-codec,12,25920,540,179,74,270179,65631,69255,after-deck-lower amidships-deck-lower bow bridge-deck-lower stern-deck-main well
-Accommodation.Press.C,Check movement · pre-codec,3,12684,1057,954,470,95521,68275,68635,after-deck-cabins amidships-deck-cabins bridge-deck-cabins
+Accommodation.Press.C,Check movement · pre-codec,3,12684,1057,954,470,95554,68285,68650,after-deck-cabins amidships-deck-cabins bridge-deck-cabins
 Boiler,Review · pre-codec,4,22452,251,155,20,133838,67246,67629,amidships-deck-hold bridge-deck-hold
 Level96,Review · pre-codec,28,25440,742,390,155,207145,62880,67441,amidships-deck-fit-fire10 amidships-deck-fit-fire11 amidships-deck-fit-fire12 amidships-deck-fit-fire7 amidships-deck-fit-fire8 amidships-deck-fit-fire9 bridge-deck-hold
 BerthEdge104,Review · pre-codec,6,19200,576,357,10,132717,66723,67330,after-deck-hold stern-deck-lower
@@ -144,8 +144,8 @@ Weir185,Review · pre-codec,6,9488,228,93,3,75822,24081,24289,after-deck-hold am
 Circulator,Review · pre-codec,3,10864,332,96,0,85221,24115,24115,after-deck-hold
 Shell / B.Window,Shell codec review,2,4296,378,338,0,32198,24103,24103,shell
 Detail.Chairs.148,Check movement · pre-codec,3,14616,810,286,0,119172,24019,24019,fine-after-high
+Shell / LowerLeaf,Shell codec review,1,4464,372,330,0,34562,23475,23475,shell
 Second.ServiceDresser,Review · pre-codec,2,3592,86,83,0,25419,23301,23301,after-deck-cabins
-Shell / LowerLeaf,Shell codec review,1,4344,362,322,0,33623,22940,22940,shell
 Cooling64,Review · pre-codec,3,11004,245,164,0,100675,22687,22687,after-deck-hold
 ForwardEdge478,Review · pre-codec,3,7200,216,109,0,51623,22484,22484,bow
 Sash,Review · pre-codec,6,6048,504,488,300,31503,21926,22481,amidships-deck-weather bridge-deck-weather
@@ -158,6 +158,7 @@ BerthEdge374,Review · pre-codec,3,4800,144,98,0,34846,21884,21884,stern-deck-ca
 A.Edge,Review · pre-codec,2,11040,392,112,1,96468,21724,21847,after-deck-weather amidships-deck-weather
 FanFace88,Review · pre-codec,3,12272,164,71,0,135110,21752,21752,amidships-deck-lower
 Girders193,Review · pre-codec,3,3768,186,173,0,27867,21598,21598,amidships-deck-hold
+CasingBerth492,Review · pre-codec,4,10912,264,131,0,85738,21586,21586,bridge-deck-lower
 Salon.Library,Review · pre-codec,4,8736,728,323,0,63144,21548,21548,amidships-deck-lounge
 Edge131,Review · pre-codec,6,6000,180,104,0,43885,21484,21484,bridge-deck-hold well
 Steward170,Review · pre-codec,8,13248,384,155,46,102940,20114,21404,amidships-deck-fit-f7 bridge-deck-lower
@@ -175,7 +176,7 @@ Feeder64,Review · pre-codec,3,5480,146,100,0,39992,20190,20190,after-deck-hold
 Detail.Hatch3,Review · pre-codec,3,4396,313,282,0,32151,20054,20054,fine-well
 PassageBeams,Review · pre-codec,4,4440,370,248,129,38202,19081,19819,after-deck-lower amidships-deck-lower bridge-deck-lower stern-deck-main
 CrewLeaf,Check movement · pre-codec,2,3952,234,194,0,31402,19733,19733,bow
-Shell / CabinHead70,Shell codec review,1,3384,282,267,0,26541,19689,19689,shell
+Shell / CabinHead70,Shell codec review,1,3384,282,267,0,26597,19692,19692,shell
 StoresRack,Review · pre-codec,4,5856,408,258,48,46166,19394,19449,after-deck-hold amidships-deck-hold
 Salon.Sash,Review · pre-codec,3,6076,512,266,0,51162,18927,18927,amidships-deck-prom
 Flutes,Review · pre-codec,2,6880,360,170,9,53289,18680,18908,amidships-deck-cabins bridge-deck-cabins
@@ -406,6 +407,7 @@ Funnel.4,Review · pre-codec,2,3808,148,47,0,39188,7244,7244,after-deck-weather
 Detail.WingCab,Review · pre-codec,4,2048,88,50,0,17387,7224,7224,fine-bridge-high
 Detail.MooringPlate,Review · pre-codec,6,4800,192,45,0,45258,7208,7208,fine-bow fine-stern
 CafeTrellis,Review · pre-codec,3,3528,266,75,0,42982,7197,7197,after-deck-upper
+CasingEdge492,Review · pre-codec,3,6600,198,48,0,48652,7168,7168,fine-bridge-low
 Detail.Stair.41,Review · pre-codec,3,2112,128,70,0,21745,7153,7153,fine-stern
 Order96,Review · pre-codec,28,9416,198,22,13,67152,5663,7145,amidships-deck-fit-fire10 amidships-deck-fit-fire11 amidships-deck-fit-fire12 amidships-deck-fit-fire7 amidships-deck-fit-fire8 amidships-deck-fit-fire9 bridge-deck-hold
 Second.Pillar,Review · pre-codec,2,1408,32,24,0,10676,7129,7129,after-deck-cabins after-deck-upper
@@ -475,9 +477,9 @@ A.Wire.Upper,Review · pre-codec,2,27888,420,15,0,310087,5817,5817,after-deck-pr
 Detail.SteamBranch,Review · pre-codec,3,2352,54,32,0,24599,5781,5781,fine-bow
 Detail.Sockets.176,Review · pre-codec,2,960,48,46,0,6935,5755,5755,fine-after-high
 Detail.DoorTrim.WatchLeaf,Check movement · pre-codec,2,1408,80,55,0,10996,5754,5754,fine-bow
-Shell / iron,Shell codec review,1,42330,20483,95,0,410407,5732,5732,shell
 Accommodation.Seat.T,Review · pre-codec,3,9672,130,28,26,89501,4452,5730,bridge-deck-fit-t3 bridge-deck-fit-t4 bridge-deck-fit-t5
 D326Settee,Review · pre-codec,1,3708,81,31,0,31447,5671,5671,bridge-deck-cabins
+Shell / iron,Shell codec review,1,42426,20531,95,0,411243,5664,5664,shell
 EngineerLocker143,Review · pre-codec,4,1800,110,54,32,14578,4469,5624,after-deck-hold amidships-deck-hold
 Detail.DockGear,Review · pre-codec,2,5628,145,45,0,74007,5615,5615,fine-stern
 MessBench147,Review · pre-codec,3,1680,108,75,0,12197,5602,5602,after-deck-lower
@@ -1648,7 +1650,7 @@ Shell / Canvas.Boat.16,Shell codec review,1,982,1,0,0,11653,0,0,shell
 Shell / Capstan,Shell codec review,1,2288,4,0,0,21644,0,0,shell
 Shell / Cargo,Shell codec review,2,16,8,0,0,331,0,0,shell
 Shell / CentreAnchor,Shell codec review,2,296,6,0,0,3914,0,0,shell
-Shell / chalk,Shell codec review,1,202084,2045,0,0,1891470,0,0,shell
+Shell / chalk,Shell codec review,1,204748,2045,0,0,1911915,0,0,shell
 Shell / ChartLocker,Shell codec review,1,24,2,0,0,260,0,0,shell
 Shell / Coal,Shell codec review,2,164,82,0,0,2454,0,0,shell
 Shell / CounterLight,Shell codec review,2,300,10,0,0,3199,0,0,shell
@@ -1687,7 +1689,7 @@ Shell / Davit.11.1,Shell codec review,2,196,11,0,0,2217,0,0,shell
 Shell / Davit.12.-1,Shell codec review,2,196,11,0,0,2223,0,0,shell
 Shell / Davit.12.1,Shell codec review,2,196,11,0,0,2231,0,0,shell
 Shell / Davit.15.-1,Shell codec review,2,196,11,0,0,2208,0,0,shell
-Shell / deck,Shell codec review,1,133176,66613,0,0,1256003,0,0,shell
+Shell / deck,Shell codec review,1,133200,66625,0,0,1256212,0,0,shell
 Shell / DockLead75,Shell codec review,1,60,1,0,0,662,0,0,shell
 Shell / DoorLights,Shell codec review,1,16,8,0,0,337,0,0,shell
 Shell / EngineEnds,Shell codec review,1,8,4,0,0,133,0,0,shell
