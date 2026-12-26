@@ -179,14 +179,25 @@ def layout(p,casing):
                 side(k,b-1.6,b,0,3.05,'private bath '+str(n+6),('f',1.62))
                 side(k,partition111,b,3.05,7.03,124 if port else 'linen press',('o',partition111+.66 if port else b-.81))
         side(k,w+g,100.6,0,3.3,'shared washroom',('f',1.54))
-        row(k,w+g,115,3.3,7.03,[126,128,130,132,134,136] if port else ['pantry','service',117,119,121,'Marconi and postal staff'],'o')
-        # Court 14b, shelter deck, col. 5838. The starboard end of the
-        # transverse stair opens into the forward part of the staff saloon.
-        side(k,115,117.36,2.8,7.03,'maids and valets station',
-             ('o',116.17) if port else ('i',115.8344))
         if port:
-            row(k,117.36,129,2.8,7.03,[138,140,'barber shop'],'o')
-        else:side(k,117.36,129,2.8,7.03,'maids and valets saloon',('o',123),'P')
+            # 391. Court 14b. Pin the cabin row to the crossing, pantry
+            # stair and after hall. Preserve C276–285 in their old order.
+            start=w+g
+            for n,end,gate in [(126,101.47,99.24),(128,104.61,103.88),
+                               (130,107.77,105.37),(132,110.84,109.96),
+                               (134,113.86,111.51),(136,116.98,116.25)]:
+                side(k,start,end,3.3,7.03,n,('o',gate))
+                start=end
+            side(k,start,117.94,2.8,7.03,'pantry passage',kind='R')
+            door(117.46,-2.8,'x','Port pantry passage',.76)
+            side(k,117.94,121.18,2.8,7.03,138,('o',120.26))
+            side(k,121.18,124.36,2.8,7.03,140,('o',122.06))
+            side(k,124.36,129,2.8,7.03,'barber shop',('a',4.26))
+        else:
+            row(k,w+g,115,3.3,7.03,['pantry','service',117,119,121,'Marconi and postal staff'],'o')
+            # The saloon opens into the pantry and the after hall.
+            side(k,115,117.36,2.8,7.03,'maids and valets station',('i',115.8344))
+            side(k,117.36,129,2.8,7.03,'maids and valets saloon',('a',3.60),'P')
         aft=p['afterCross']
         row(k,136.2,149.2,3.18,7.03,[142,144,146,148] if port else [123,125,127,'steward'],'o')
         side(k,149.2,aft-g,5.10,7.03,'bathroom',('o',150.2))
@@ -296,6 +307,11 @@ def build(q,nav,floor,wall,box):
         for a,b in sorted(runs):
             if merged and merged[-1][1]>=a-.001:merged[-1][1]=max(b,merged[-1][1])
             else:merged.append([a,b])
+        if (axis,c)==('x',-7.03):
+            # The port alley turns into the pantry passage without a leaf.
+            i=next(i for i,(a,b) in enumerate(merged) if a<116.98 and b>117.94)
+            a,b=merged[i]
+            merged[i:i+1]=[(a,116.98),(117.94,b)]
         for a,b in merged:
             cuts=sorted(d for d in portals[axis,c] if a<d[0]<b)
             wall('C',c,a,b,cuts,axis=='x','roomDoors')
@@ -318,6 +334,12 @@ def build(q,nav,floor,wall,box):
     for name,before in [('C-36','C-38'),('C-34','C-38'),
                         ('C-35','Starboard bath and WC 39'),('C-37','C-39'),
                         ('C-42','C-46'),('C-40','C-46')]:
+        leaf=next(d for d in scheduled if d[4]==name)
+        scheduled.remove(leaf)
+        scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]==before),leaf)
+    # Preserve X608, X611 and X656 when changing the serving wall.
+    for name,before in [('Port pantry passage','C-138'),('Port barber shop','C-142'),
+                        ('Starboard maids and valets saloon','C-123')]:
         leaf=next(d for d in scheduled if d[4]==name)
         scheduled.remove(leaf)
         scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]==before),leaf)

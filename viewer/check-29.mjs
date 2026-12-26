@@ -9,7 +9,7 @@ const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
 assert.equal(rooms.length,269)
-assert.equal(leaves.length,762+leaves.filter(d=>d.gate55||d.gate325||d.study===316||d.study===326||d.study===331||d.study===346||d.study===353||d.study===357||d.study===360||d.study===361||[363,364,365,367,368,369,370,374,378].includes(d.study)).length+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+leaves.filter(d=>d.secondary).length+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
+assert.equal(leaves.length,760+leaves.filter(d=>d.gate55||d.gate325||d.study===316||d.study===326||d.study===331||d.study===346||d.study===353||d.study===357||d.study===360||d.study===361||[363,364,365,367,368,369,370,374,378,392].includes(d.study)).length+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+leaves.filter(d=>d.secondary).length+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
 // Some B and C doorways share a footprint. Only a B leaf may stop a B walk.
 const withoutC=doorSystem(nav.leaves.filter(d=>d.kind!=='room'),[],nav.obstacles)
@@ -25,7 +25,7 @@ const grips=new Set(),hinges=new Set(),pulls=new Set()
 const paired=['ThirdSide','GrandEntry','GrandLobby','LobbyLeaf','ChartLocker']
 const groups=Object.groupBy(leaves.filter(d=>paired.includes(d.family)||d.kind==='press'),
  d=>d.kind==='press'?d.label:d.family+Math.sign(d.x)+(d.entrance54??""))
-assert.equal(Object.keys(groups).length,161)
+assert.equal(Object.keys(groups).length,160)
 for(const pair of Object.values(groups)){
  assert.equal(pair.length,2)
  const [a,b]=pair.sort((a,b)=>a.s-b.s||a.x-b.x)
@@ -96,8 +96,8 @@ for(const d of leaves)if(d.roundLight!==undefined&&d.kind!=='front')assert.equal
 console.log(rails.size,'joinery leaves with rails on both faces')
 assert.equal(grips.size,18)
 assert.equal(hinges.size,18)
-assert.equal(pulls.size,304)
-console.log('161 hinge and cupboard pairs passed (Study 55 pairs checked separately)')
+assert.equal(pulls.size,302)
+console.log('160 hinge and cupboard pairs passed (Study 55 pairs checked separately)')
 assert.deepEqual(leaves.filter(d=>!bound.has(d)).map(d=>d.label),[])
 console.log(bound.size,'registered leaves recovered from GLBs, moved rigidly and restored')
 for(const d of rooms){
@@ -147,11 +147,11 @@ for(const d of leaves.filter(d=>d.kind==='press')){
  set(d,false)
  cupboards.add(d.label)
 }
-assert.equal(cupboards.size,152)
+assert.equal(cupboards.size,151)
 for(const d of rooms)for(const side of [-1,1]){
  const dx=d.us*side,ds=-d.ux*side
  const eye={x:d.x+.37*dx,z:d.s+.37*ds,y:d.z+1.5}
  const dir={x:-dx,z:-ds}
  assert.equal(system.target(eye,dir,'C')?.label,d.label)
 }
-console.log('152 paired cupboards and room targeting from both sides passed')
+console.log('151 paired cupboards and room targeting from both sides passed')

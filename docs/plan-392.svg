@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
+<title id="title">B-20 door swings and single-room furniture</title>
+<desc id="desc">Entrance at the top. A 660 mm wardrobe fits between the jamb and sofa. A second mirror stands on an open-legged dressing table along the inboard wall.</desc>
+<style>text{font:17px system-ui,sans-serif;fill:#203d47}.head{font-weight:650;font-size:26px}.sub{font-weight:600;font-size:20px}.note{font-size:15px}</style>
+<rect width="1080" height="640" fill="#faf8f1"/>
+<text class="head" x="46" y="47">B-20 · a narrower wardrobe clears both door swings</text>
+<text x="46" y="81">Entrance end · looking down with aft at the top and port to the right</text>
+<g stroke="#445c61" fill="none">
+<path d="M110 549V157H164M319 157H582" stroke-width="15"/>
+<path d="M167 157H315.5A148.5 148.5 0 0 1 167 305.5Z" fill="#e7ebe6" stroke-dasharray="5 4"/>
+<path d="M167 157V305.5" stroke-width="6"/>
+<path d="M465.5 550V204.7H571.7V550M128 550V481H221V550" fill="#dee8e6"/>
+<g fill="#f0d6b5">
+<rect x="332.7" y="166.4" width="118.9" height="91.8"/>
+<rect x="118.5" y="322.9" width="82.8" height="150.9"/>
+</g>
+<path d="M340.1 253.7A104 104 0 0 0 444.2 357.7V253.7Z" fill="#fbebd8" stroke-dasharray="5 4"/>
+<path d="M444.2 253.7V357.7" stroke-width="5" stroke="#ad652e"/>
+<path d="M241.4 118V418H392.2" stroke-dasharray="6 5" stroke="#157d76" stroke-width="3"/>
+<circle cx="392.2" cy="418" r="37.8" stroke="#157d76"/>
+<path d="M319 140V123M465.5 140V123M319 131H465.5"/>
+<path d="M110 577V591M110 584H290M290 577V591" stroke-width="2"/>
+</g>
+<text x="337" y="121">815 mm bay</text>
+<text x="339" y="206">Wardrobe</text><text class="note" x="349" y="232">660.4 mm</text>
+<text transform="translate(166 448) rotate(-90)">Dresser</text>
+<text x="147" y="522">Basin</text><text x="494" y="390">Sofa</text>
+<text x="302" y="486">Turn at 1.45 m</text><text x="180" y="611">1 m</text>
+<path d="M609 104V598" stroke="#b4c1be"/>
+<text class="sub" x="645" y="135">Two sources, two mirrors</text>
+<g fill="#f0d6b5" stroke="#735a42" stroke-width="2">
+<rect x="655" y="188" width="122" height="358"/>
+<rect x="650" y="179" width="132" height="9"/>
+<rect x="663" y="201" width="106" height="221"/>
+<rect x="674" y="214" width="84" height="195" fill="#c4dde2"/>
+<rect x="663" y="432" width="106" height="30"/>
+<rect x="663" y="465" width="106" height="30"/>
+<rect x="663" y="498" width="106" height="30"/>
+<path d="M842 546V448H855V546ZM966 546V448H979V546Z"/>
+<rect x="838" y="402" width="145" height="46"/>
+<path d="M876 404V448M945 404V448M838 425H876M945 425H983"/>
+<rect x="834" y="394" width="153" height="9"/>
+<path d="M862 394V238M959 394V238" stroke-width="7"/>
+<path d="M877 217H944L952 225V371L944 379H877L869 371V225Z"/>
+<path d="M882 224H939L947 232V364L939 372H882L874 364V232Z" fill="#c4dde2"/>
+</g>
+<text class="note" x="650" y="581">Olympic · lot 297</text>
+<text class="note" x="830" y="581">Shipbuilder · fig. 108</text>
+<text class="note" x="645" y="610">Proposed elevations · exact profiles uncertain</text>
+</svg>

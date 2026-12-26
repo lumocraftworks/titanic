@@ -6,11 +6,12 @@ def limits(q):
 
 def service(q,routes,area,solid,box):
     _,_,_,s,l,r,w,_=q.stewards
-    a,b,x=limits(q)
+    a,back,x=limits(q)
     z=q.levels
     u,v=s-w/2,s+w/2
     # A and B floor apertures are cut in the general deck meshes.
     for level,hi in zip('wdCB','dCBA'):
+        b=118.05 if level=='C' else back
         routes['stairs'].append(['Service',level,hi,s,l,r,w,'x'])
         L=q.passage['centre']+q.passage['width']/2 if level=='w' else -x
         area(level,a,b,L,x)
@@ -39,6 +40,15 @@ def service(q,routes,area,solid,box):
             if level=='w':
                 for start,end in [(a,s-w/2-.06),(s+w/2+.06,b)]:
                     solid(level,start,end,L-.04,L+.04,height)
+            elif level=='C':
+                # 391. The port return reaches the pantry door at x -2.80.
+                # Follow the step in the lining beside C-136.
+                for lo,hi,X in [(a,116.98,-3.3),(116.98,b,-2.8)]:
+                    area(level,lo,hi,X,L)
+                    slab(lo,hi,X,L)
+                    box('shell','chalk',(X+L)/2,(lo+hi)/2,z[level]+2.537,L-X,hi-lo,.05)
+                for station,X in [(a,-3.3),(b,-2.8)]:
+                    solid(level,station-.04,station+.04,X,L,height)
             elif level!="d":solid(level,a,b,L-.04,L+.04,height)
     # Prevent a sideways fall onto the stacked flights on the return walks.
     for level in 'dCBA':

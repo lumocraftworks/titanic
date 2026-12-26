@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 610" role="img" aria-labelledby="t d">
+<title id="t">C Deck • Aft entrance of the maids’ and valets’ saloon</title>
+<desc id="d">Bow right. A route from the stair lobby passes through a door near the inboard wall, around two tables and between two sofas, then into the pantry.</desc>
+<style>text{fill:#18394a;font:16px system-ui,sans-serif}.b{font-weight:650}.h{font-size:26px;font-weight:700}.s{font-size:14px}.wall{fill:none;stroke:#18394a;stroke-width:5}.f{fill:#e8d0ae;stroke:#9d754b;stroke-width:1.5}.path{stroke:#087969;stroke-width:6;fill:none;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="1040" height="610" fill="#faf9f4"/>
+<text x="40" y="45" class="h">394   /   From the aft lobby to the pantry</text>
+<text x="997" y="44" text-anchor="end" class="b">C DECK     •     BOW →</text>
+<path fill="#e2eaee" d="M100 85H940V175H100Z"/>
+<path fill="#d6e8e4" d="M40 85H100V429H940V507H40Z M799 85H940V175H799Z"/>
+<text x="400" y="134" class="b">Engine casing</text><text x="812" y="112" class="b">Pantry</text>
+<rect x="100" y="175" width="840" height="254" fill="#fffdf8"/>
+<path class="wall" d="M100 197V175H864M915 175H940V429H100V249M799 85V175"/>
+<g class="f">
+<rect x="106" y="261" width="40" height="107" rx="6"/><rect x="106" y="393" width="30" height="30" rx="4"/>
+<rect x="396" y="181" width="107" height="40" rx="5"/><rect x="396" y="383" width="107" height="40" rx="5"/>
+<rect x="744" y="181" width="47" height="31"/><rect x="804" y="181" width="47" height="31"/>
+<rect x="724" y="389" width="68" height="34"/><rect x="805" y="394" width="30" height="29"/><rect x="866" y="389" width="68" height="34"/>
+<g id="table">
+<rect x="244" y="272" width="126" height="52" rx="3"/>
+<path d="M254 232h27v27h-27zM293 232h27v27h-27zM332 232h27v27h-27zM254 337h27v27h-27zM293 337h27v27h-27zM332 337h27v27h-27z"/>
+</g><use href="#table" x="316"/>
+</g>
+<g fill="none" stroke="#18394a" stroke-width="3">
+<path d="M100 198h50M914 175v-50"/><path stroke-dasharray="4 4" d="M150 198a50 50 0 0 1-50 50M864 175a50 50 0 0 1 50-50"/>
+</g>
+<path class="path" d="M58 468V223H189V395H378V342H524V395H708V298H890V125"/>
+<path fill="#087969" d="M880 134l10-18 10 18z"/><circle cx="58" cy="468" r="7" fill="#087969"/>
+<text x="111" y="121" class="b">X656</text><path d="M132 130L118 189" fill="none" stroke="#18394a"/>
+<text x="948" y="180" class="b">X655</text>
+<text x="75" y="474" class="b">Aft Grand lobby</text>
+<text x="418" y="259" class="s">Sofas</text>
+<text x="553" y="474" class="b">Starboard cabin passage</text>
+<path stroke="#bd5343" stroke-width="7" d="M434 429h52"/><path stroke="#bd5343" d="M460 429v60H330" fill="none"/>
+<text x="276" y="477" class="s">Former side door closed</text>
+<path d="M40 552H160M40 545v14m60-14v14m60-14v14" stroke="#18394a" stroke-width="3"/>
+<text x="40" y="581" class="s">0</text><text x="96" y="581" class="s">1</text><text x="150" y="581" class="s">2 m</text>
+<text x="220" y="552" class="b">Exhibit 14b   /   Door faces and swing directions</text>
+<text x="220" y="579">Wall positions and door sizes fitted to the model. Furniture and walking line estimated.</text>
+</svg>

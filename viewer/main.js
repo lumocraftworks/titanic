@@ -440,7 +440,9 @@ async function init(){
    $('list').append(button)
  })
  const initial=Object.keys(angles).find(name=>name.toLowerCase()===params.get('view')?.toLowerCase())
- const startIndex=shortcuts.indexOf(params.get('start')?.toUpperCase().replace(/^C[ -]+(?=\d)/,'C'))
+ const startCode=params.get('start')?.toUpperCase().replace(/^C[ -]+(?=\d)/,'C')
+ // Preserve links to the former C282 reservation after the plan correction.
+ const startIndex=shortcuts.indexOf(startCode==='CPORTMAIDSANDVALETSSTATION'?'CPORTPANTRYPASSAGE':startCode)
  jump(initial?9:Math.max(0,startIndex))
  const startWalk=!initial&&readWalk(params,q.levels,nav.stairs)
  if(startWalk){

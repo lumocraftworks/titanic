@@ -23,7 +23,7 @@ sys.advance(1)
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d}){
  if(d.study===349)return 349
- if([346,353,357,360,361,363,364,365,367,368,369,370,374,378].includes(d.study))return d.study
+ if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -51,7 +51,10 @@ const table=[['assembly','family','label','starboard_m','station_m','elevation_m
 const counts={}
 for(const {d,level,closed,gate} of rows){
  let status='Unresolved',basis='Exterior front, no confirmed destination'
- if(d.kind==='press'||d.family==='ChartLocker'){
+ if(d.study===392){
+   status='Partial'
+   basis='Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred'
+ }else if(d.kind==='press'||d.family==='ChartLocker'){
    status='Complete'
    basis='Storage only, shelves behind paired panels'
  }else if(d.kind==='shell'||['BoardingDoor','GangwayDogs','B.Gangway'].includes(d.family)){
@@ -107,7 +110,7 @@ for(const {d,level,closed,gate} of rows){
    if(!closed||!through){
      status='Incorrect'
      basis=closed?'Opening blocked at sampled centre line':'No closed stop'
-   }else if([363,364,365,367,368,369,370,374,378].includes(d.study)){
+   }else if([363,364,365,367,368,369,370,374,378,392].includes(d.study)){
      status=gate?.kind==='door'&&gate.name===d.label?'Partial':'Incorrect'
      basis=d.study===378?'D sheet bath · side entry and swing inferred':d.study===369?'Love 006 · recess door fitted, function unknown':d.study===363?'Love 006 · bath and staff entrances fitted, hinge hand estimated':'Comparative D plate · cabin or bath opening and hinge hand fitted'
    }else if([326,331,346,353,357,360,361].includes(d.study)){
@@ -189,7 +192,10 @@ for(const {d,level,closed,gate} of rows){
  counts[status]=(counts[status]||0)+1
  // Study 329 retires the former port E hinge. Leave assembly 1034
  // unused so all later citations still refer to the same fittings.
- const number=table.length+(table.length>=1034?1:0)
+ // Study 391 replaces the station with an open passage. Retire its
+ // two cupboard fronts 312–313 without changing later assembly IDs.
+ const retained=table.length+(table.length>=312?2:0)
+ const number=retained+(retained>=1034?1:0)
  if(number===1035)assert.equal(gate?.id,'X153')
  table.push([number,d.family,d.label,...[d.x,d.s,d.z].map(n=>n.toFixed(3)),gate?.id||'',gate?.spaces.join(' ')||'',status,basis])
 }

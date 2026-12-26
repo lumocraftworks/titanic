@@ -1,6 +1,6 @@
 # A working stair from D Deck to the maids’ and valets’ saloon
 
-Enter the [forward end of the saloon](https://rmstitanic.app/explore/?start=CSTARBOARDMAIDSANDVALETSSTATION). Turn inboard, open the door and descend to port. Turn aft on the landing for the D Deck pantry. In the opposite direction, the saloon now continues aft past the first table without an intervening bulkhead.
+Enter the [forward end of the saloon](https://rmstitanic.app/explore/?start=CSTARBOARDMAIDSANDVALETSSTATION). Open the door and descend to port. Turn aft on the landing for the D Deck pantry. In the opposite direction, the saloon now continues aft past the first table without an intervening bulkhead.
 
 ![C Deck above the D pantry, showing the transverse flight, forward saloon door and provisional return to the starboard passage](plan-390.svg)
 
@@ -31,3 +31,5 @@ The [study 28](sprint28.md) bath control gives 97.025 + (6621 − 5838) × 0.024
 After export, run `node viewer/check-390.mjs`. With only X390, X655 and X656 open it walks the route in both directions at 1×, 3× and 6×. It checks the closed leaf, swing, room links, 18 clear rays and three solid-wall probes through the former alley doorway. Run `node viewer/check-28.mjs` and `node viewer/check-44.mjs` against the regenerated route graph for the C Deck regression checks.
 
 The updated survey from the port A Deck promenade to the poop deck takes 410 graph edges via the stewards’ stair. The 417-edge route through the aft Grand Staircase remains available. These counts describe the walking graph, not metres or historical passenger permissions. Run `node viewer/check-101.mjs` to check the two stair choices independently.
+
+**Update from [study 394](sprint394.md)**  The aft entrance now opens directly onto the Grand landing. The latest survey takes the 417-edge Grand Staircase route first. The longer stewards’ route remains available. The diagram above records the earlier side entrance for comparison.

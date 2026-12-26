@@ -69,10 +69,18 @@ export function cDeckPaths(nav,q){
      add([6.55,at],[6.55,at-.06],[5.67,at-.06],[5.67,86.91],[3.78,86.91],[3.78,s],[x,s])
     }
     else add([x,q.passenger.crossings[1]],[x,s])
+   }else if(name==='Port pantry passage'){
+    add([lane,s],[x,s],[1.92,s],[1.92,q.stewards[3]])
+   }else if(name==='Port barber shop'){
+    add([lane,129.7],[x,129.7],[x,s])
    }else if(name==='Starboard maids and valets station'){
-    // Two table groups leave the outboard aisle open. X655 serves the
-    // stair landing, not the accommodation passage through the desk.
-    add([lane,123],[5.80,123],[5.80,122],[6.46,122],[6.46,118.87],[4.85,118.87],[4.85,s],[x,s],[1.92,s])
+    // The aisle steps in around the outboard sofa. Enter from the
+    // aft stair lobby and leave by the pantry at the forward end.
+    add([lane,129.7],[3.60,129.7],[3.60,127.51],[6.46,127.51],
+        [6.46,124.36],[5.58,124.36],[5.58,121.94],[6.46,121.94],
+        [6.46,118.87],[x,118.87],[x,s],[1.92,s])
+   }else if(name==='Starboard maids and valets saloon'){
+    add([lane,129.7],[x,129.7],[x,s])
    }else if(Math.abs(v)===2.8)add([4.67,45.6],[4.08,45.6],[4.08,s],[x,s])
    else if(axis==='x'){
     if([7.03,8.33,8.85].includes(Math.abs(v)))add([lane,s],[x,s])

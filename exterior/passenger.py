@@ -65,8 +65,12 @@ def rooms(q,routes,area,solid,box):
     for sign in [-1,1]:
         wall('C',q.publicA['forward'][0],*sorted([sign*(c-w/2),sign*(c+w/2)]),
              [(sign*c,w,'Cabin alley')])
-    for s,width in [(129,rear),(136.2,rear)]:
-        wall('C',s,-width,width,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
+    # 391 / 394. The barber and saloon walls at 129, including both
+    # openings, are supplied by accommodation.build. Avoid a second skin.
+    for sign in [-1,1]:
+        wall('C',129,*sorted([sign*rear,sign*(c-w/2)]),[(sign*c,w,'Cabin alley')])
+    wall('C',129,-2.8,2.8)
+    wall('C',136.2,-rear,rear,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
     wall('C',157.85,-rear,rear,[(sign*c,1.12,'Class division') for sign in [-1,1]])
     for sign in [-1,1]:
         l,r=sorted([sign*(c-w/2),sign*(c+w/2)])

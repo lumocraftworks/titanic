@@ -22,7 +22,7 @@ for(const label of [gate.label,'Starboard maids and valets saloon','Stewards’ 
  system.set(system.leaves.find(d=>d.label===label),true)
 system.advance(1)
 assert(gate.hs<s&&gate.dx<-.9&&!system.blocks(2.8,s,'C'))
-const line=cDeckPaths(nav,q).find(p=>p[0][1]===123&&p.at(-1)[0]===1.92)
+const line=cDeckPaths(nav,q).find(p=>p[0][1]===129.7&&p.at(-1)[0]===1.92)
 line.push([-1.92,s,'d'],[-1.92,s+.99,'d'],[-4.48,s+.99,'d'])
 for(const speed of [1,3,6])for(const path of [line,line.toReversed()]){
  const [x,t,level]=path[0],pos={x,y:-t,level},steps=path.slice(1)
@@ -36,7 +36,7 @@ for(const speed of [1,3,6])for(const path of [line,line.toReversed()]){
 useDoorCollision(null)
 console.log('X390 → X089 → X655 → X1742 → X656 passed both ways at 1, 3 and 6×')
 const meshes=[]
-const bounds=new Box3(new Vector3(1,-5,115),new Vector3(8,-1,124))
+const bounds=new Box3(new Vector3(1,-5,115),new Vector3(8,-1,130))
 for(const part of ['shell','amidships','fine-amidships','room-amidships-7']){
  const file=readFileSync('dist/form/'+part+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(file.buffer.slice(file.byteOffset,file.byteOffset+file.length),'')
@@ -60,3 +60,10 @@ for(const h of [.24,1.15,1.65]){
  assert(ray(6.95,116.17,h,.22,0).length,'former X655 should be solid')
 }
 console.log('18 clear sightlines and 3 sealed-alley checks passed')
+// Study 394. Probe both former overlapping walls at the new aft threshold.
+for(const h of [.24,1.15,1.65,1.92]){
+ for(const x of [3.36,3.60,3.84])assert.deepEqual(ray(x,128.60,h,0,.80),[])
+ for(const x of [3.02,4.16])assert(ray(x,128.93,h,0,.14).length)
+ assert(ray(6.95,123,h,.22,0).length)
+}
+console.log('12 clear X656 rays, 8 solid jamb returns and 4 sealed alley rays')

@@ -1437,6 +1437,14 @@ links.append(dict(id='X%03d'%(len(links)+1),kind='open edge',
                   name='Maids and valets saloon · forward end',spaces=['C317','C318'],
                   points=[['C',117.36,4.85]],width=4.23,
                   grade='14b · common saloon · furniture and clearances inferred'))
+# 391 / 394. Maintain the registered door IDs as their lining changes.
+for number,ids in [(608,{'C038','C282'}),(611,{'C044','C285'}),(656,{'C044','C318'})]:
+    item=links[number-1]
+    assert item['id']=='X'+str(number) and set(item['spaces'])==ids,item
+links.append(dict(id='X%03d'%(len(links)+1),kind='open edge',
+                  name='Port alley to pantry passage',spaces=['C022','C282'],
+                  points=[['C',117.46,-7.03]],width=.96,
+                  grade='14b · open mouth · fitted width'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

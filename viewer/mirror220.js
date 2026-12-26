@@ -45,7 +45,11 @@ function shape(p){
 }
 
 export function mirrorPool(scene,rows,manager,renderer){
- const surfaces=rows.map(surface220)
+ const surfaces=rows.map(row=>{
+   const p=surface220(row)
+   if(row.hinge)p.rest=row
+   return p
+ })
  const slots=[],virtual=new T.PerspectiveCamera(),frustum=new T.Frustum(),matrix=new T.Matrix4()
  function allocate(p,size){
    const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace})
@@ -68,6 +72,23 @@ export function mirrorPool(scene,rows,manager,renderer){
      camera.updateMatrixWorld()
      frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
      for(const p of surfaces){
+       if(p.hinge){
+         // The rendered leaf and reflection share the same hinge after streaming.
+         let d
+         for(const group of manager.live.values()){
+           d=group.userData.mirrorHinges?.get(p.hinge)
+           if(d)break
+         }
+         if(!d)continue
+         if(d.angle!==p.angle){
+           p.angle=d.angle
+           const [x,,s]=p.rest.center,c=Math.cos(d.angle),r=Math.sin(d.angle)
+           p.center.x=d.hx+c*(x-d.hx)+r*(s-d.hs)
+           p.center.z=d.hs+c*(s-d.hs)-r*(x-d.hx)
+           p.normal.fromArray(p.rest.normal).applyAxisAngle(up,d.angle)
+           p.right.crossVectors(up,p.normal)
+         }
+       }
        delta.subVectors(camera.position,p.center)
        const distance=delta.lengthSq(),depth=delta.dot(p.normal)
        if(distance>16||Math.abs(delta.y)>1.6||depth<=.015||!frustum.intersectsSphere(p.sphere))continue
@@ -96,11 +117,12 @@ export function mirrorPool(scene,rows,manager,renderer){
        const {face,target}=slot
        // Door motion and streaming invalidate shadows. Reuse a stationary
        // reflection between those events even on slow software renderers.
-       if(slot.p===p&&slot.eye?.equals(camera.position)&&!shadow){
+       if(slot.p===p&&slot.angle===p.angle&&slot.eye?.equals(camera.position)&&!shadow){
          slot.idle++
          if(slot.idle<6||now-slot.stamp<100)continue
        }
        slot.idle=0
+       slot.angle=p.angle
        if(slot.p!==p){
          face.geometry.dispose()
          face.geometry=shape(p)

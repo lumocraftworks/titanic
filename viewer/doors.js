@@ -91,7 +91,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  }
  const wellDoor=d=>d.s===0&&(d.family==='CrewLeaf'||d.level==='L')
  const lamp=leaves.filter(d=>d.kind==='lamp')
- const rooms={E:leaves.filter(d=>d.across==='E'),e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(wellDoor)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite')}
+ const rooms={E:leaves.filter(d=>d.across==='E'),e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(wellDoor)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite'||d.kind==='wardrobe')}
  for(const d of leaves)if(['leisure','public'].includes(d.kind))(rooms[d.level]??=[]).push(d)
  function blocks(x,s,level){return !!blockingLeaf(x,s,level)}
  function blockingLeaf(x,s,level){
@@ -121,6 +121,10 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(!leaf)throw Error('Unassigned door in '+name)
      if(ranges.at(-1)?.leaf!==leaf)ranges.push({leaf,start:i})
      ranges.at(-1).end=i+9
+   }
+   for(const {leaf} of ranges)if(leaf.kind==='wardrobe'){
+     const map=group.userData.mirrorHinges??=new Map()
+     map.set(leaf.label,leaf)
    }
    const original=p.slice(),normals=n.slice()
    const mesh=new T.Mesh(geo,material)
@@ -173,9 +177,9 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if((d.kind==='gym'||d.kind==='officer')&&level!=='T')continue
      if(['leisure','public'].includes(d.kind)&&d.level!==level&&d.across!==level&&!(level==='e'&&d.family==='GrandService')&&!(level==='W'&&wellDoor(d)))continue
      if(d.kind==='lamp'&&level!=='L'&&level!=='W')continue
-     if(d.kind==='suite'&&level!=='B')continue
+     if((d.kind==='suite'||d.kind==='wardrobe')&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
-     if(d.kind==='press'&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
+     if((d.kind==='press'||d.kind==='wardrobe')&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
      // Aim at the leaf or the original opening to shut it from either side.
      for(const [x,s] of [[d.hx+d.dx*d.w*.55-(d.shift||0)*d.ux,d.hs+d.ds*d.w*.55-(d.shift||0)*d.us],[d.x,d.s]]){
        const a=x-eye.x,b=s-eye.z,r=Math.hypot(a,b)
@@ -183,7 +187,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
        const along=a*dir.x+b*dir.z,lateral=Math.abs(a*dir.z-b*dir.x)
        if(r>.26&&(along<=0||lateral>d.w*.48+along*.23))continue
        const score=r+2*lateral
-       if(score>=best||(['leisure','public'].includes(d.kind)||level==='C'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&behindWall(level,eye,a,b))continue
+       if(score>=best||(['leisure','public'].includes(d.kind)||level==='C'||d.kind==='suite'||d.kind==='wardrobe'||(d.kind==='gym'||d.kind==='officer'))&&behindWall(level,eye,a,b))continue
        best=score
        result=d
      }

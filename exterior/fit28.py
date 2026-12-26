@@ -31,7 +31,11 @@ def study(nav):
             blocked.append((x+.47*dx,s+.47*ds,1.04 if dx else .9,1.04 if ds else .9))
         _,x,s,dx,ds=access[0]
         X,S=x+.48*dx,s+.48*ds
-        if k=='C':
+        if name=='Starboard maids and valets station':
+            nav['serviceStarts'].append([name,4.85,S,-1.57079632679])
+        elif name=='Starboard maids and valets saloon':
+            nav['serviceStarts'].append([name,X,127.51,.28])
+        elif k=='C':
             nav['cabinStarts'].append([name,X,S,atan2((r+l)/2-X,S-(a+b)/2)])
         else:
             nav['serviceStarts'].append([name,X,S,atan2((r+l)/2-X,S-(a+b)/2)])
@@ -337,6 +341,18 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            # 391. Keep the fore-and-aft berth first for the hinged upper.
+            # Reflect the transverse bed and press around the cabin centre
+            # when the entrance shifts aft. Leave the doorway sweep clear.
+            if n in (126,128,130,132,134,136):
+                d=1 if n in (126,130,134) else -1
+                fore,after=(a,b) if d==1 else (b,a)
+                fixed('Bed',-3.82,fore+d*1.085,.84,1.97,-1,0)
+                fixed('Bed',-5.945,after-d*.52,1.97,.84,d,1)
+                fixed('Basin',-3.64,after-d*.36,.48,.55,-1,0)
+                fixed('Press',-5.165,fore+d*.355,.79,.51,-d,1)
+                fixed('Seat',-6.685,(a+b)/2+d*.10,.49,.49,1,0)
+                return
             if n in [55,62]:
                 place('Sofa',1.85,.72)
                 place('Desk',1.06,.55)
@@ -368,11 +384,11 @@ def study(nav):
                 fixed('Desk',l+.33,(a+b)/2,.46,.89,1,0)
                 fixed('Seat',-5.65,b-.345,.49,.49,1,1)
                 return
-            if n in (117,119,121,126,128,130,132,134,136):
+            if n in (117,119,121):
                 fixed('Basin',hand*3.64,b-.36,.48,.55,hand,0)
                 blocked.append((hand*3.64,b-.36,.48,.55))
             else:place('Basin',.73,.48)
-            if n in (117,121,126,130,134):
+            if n in (117,121):
                 # Keep the facing strip at the washstand free of the wardrobe.
                 fixed('Press',hand*5.165,a+.355,.79,.51,-1,1)
                 fixed('Seat',hand*6.685,(a+b)/2,.49,.49,-hand,0)
@@ -420,20 +436,29 @@ def study(nav):
         else:
             place('Desk',1.14,.56)
             place('Seat',.49,.49)
-            place('Press',.79,.51,True)
+            if name=='Starboard maids and valets saloon':
+                # Keep the existing press by the forward survey line.
+                fixed('Press',3.155,117.855,.51,.79,1,0)
+            else:place('Press',.79,.51,True)
             if 'doctor' in name or 'surgery' in name:place('Bed',1.97,.84)
             if 'barber' in name or 'surgery' in name:place('Basin',.64,.44)
             if 'Marconi' in name:place('Sofa',1.75,.64)
             if 'saloon' in name:
-                for i in range(3):place('Sofa',1.78,.66)
-                # Two groups leave the approach from the passenger alley clear.
+                # Study 394. The aft entrance needs a clear return. Pair the
+                # two side sofas across the room between the tables.
+                assert name=='Starboard maids and valets saloon'
+                for hand in (-1,1):
+                    fixed('Sofa',4.915-1.685*hand,123.18,.66,1.78,hand,0)
+                fixed('Sofa',5.115,128.57,1.78,.66,1,1)
                 for station in (120.28,125.55):
                     fixed('Desk',4.85,station,.86,2.1,1,0)
                     for hand in (-1,1):
                         for delta in (-.65,0,.65):
                             fixed('Seat',4.85+hand*.87,station+delta,.45,.46,-hand,0)
     for room in nav['accommodation']:
-        if room[-1] not in 'RV':pieces(*room)
+        if room[0]=='Port pantry passage':
+            nav['serviceStarts'].append([room[0],-5.50,117.46,tau/4])
+        elif room[-1] not in 'RV':pieces(*room)
 
 def furnish(nav,batches,deck):
     from fittings import Parts
@@ -498,6 +523,8 @@ def loose(nav,batches,deck,inventory,level):
                     from detail388 import trim
                     detail386.rack(part,name,inventory,D,nav['obstacles'])
                     trim(part,name,deck,nav)
+                    from detail392 import furnish as single_furniture
+                    single_furniture(batches,nav,deck,name,inventory)
                 else:detail386.settee(part,L,D)
             box('deck',0,0,.21,length-.06,depth-.06,.13)
             cushion(part,'chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)

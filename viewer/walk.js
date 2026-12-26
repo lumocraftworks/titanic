@@ -320,7 +320,7 @@ export function serviceCode(name){
 for(const [name,x,s,yaw] of nav.serviceStarts){
  // Look along the bed or towards the table group in the larger saloon.
  const angle=name==='Starboard doctor bedroom'?[-.66,-.73]:
-   name.endsWith('valets saloon')?[-.64,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
+   name.endsWith('valets saloon')?[yaw,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
  views.push(['C Deck · '+name,x,-s,...angle,'C'])
  shortcuts.push(serviceCode(name))
 }
@@ -1725,3 +1725,5 @@ for(const [name,,,,,,,x] of nav.rooms357){
  views.push(['D Deck · '+name+' beside the centreline',1.21*k,-21.44,Math.atan2(.68*k,-1.46),-.28,'d'])
  shortcuts.push(name.replace('-',''))
 }
+views.push(['E Deck · Port working passage by the aft third-class cabins',-5.78,-172.75,-.55,-.14,'E'])
+shortcuts.push('LANE393')

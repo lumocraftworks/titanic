@@ -158,8 +158,8 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     for station in passenger['crossings']:
         one(d,station-t,station+t,-edge,edge,'R|First-class cross passage')
     one(d,104,115,-3.3,3.3,'V|No. 3 casing')
-    one(d,115,117.36,-2.8,2.8,'R|Service stair landing')
-    one(d,117.36,129,-2.8,2.8,'V|Engine trunk')
+    one(d,115,118.05,-2.8,2.8,'R|Service stair landing')
+    one(d,118.05,129,-2.8,2.8,'V|Engine trunk')
     one(d,129,136.2,-rear,rear,'R|After Grand Staircase')
     pair(d,136.2,157.85,edge,c+w/2,'R|First-class after cabin alley')
     aft=passenger['afterCross']

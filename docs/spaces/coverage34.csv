@@ -827,16 +827,16 @@ C272,C,C-122,sampled,C,-5.18,92.369
 C273,C,Port private bath 120,sampled,C,-1.62,95.919
 C274,C,C-124,sampled,C,-6.871,95.56
 C275,C,Port shared washroom,sampled,C,-1.54,98.519
-C276,C,C-126,sampled,C,-6.871,98.98
-C277,C,C-128,sampled,C,-6.871,103.287
-C278,C,C-130,sampled,C,-6.871,104.527
-C279,C,C-132,sampled,C,-6.871,108.833
-C280,C,C-134,sampled,C,-6.871,110.073
-C281,C,C-136,sampled,C,-6.871,114.38
-C282,C,Port maids and valets station,sampled,C,-6.871,116.17
-C283,C,C-138,sampled,C,-6.871,117.98
-C284,C,C-140,sampled,C,-6.871,124.5
-C285,C,Port barber shop,sampled,C,-6.871,125.74
+C276,C,C-126,sampled,C,-6.871,99.24
+C277,C,C-128,sampled,C,-6.871,103.88
+C278,C,C-130,sampled,C,-6.871,105.37
+C279,C,C-132,sampled,C,-6.871,109.96
+C280,C,C-134,sampled,C,-6.871,111.51
+C281,C,C-136,sampled,C,-6.871,116.25
+C282,C,Port pantry passage,sampled,C,-3.17,117.46
+C283,C,C-138,sampled,C,-6.871,120.26
+C284,C,C-140,sampled,C,-6.871,122.06
+C285,C,Port barber shop,sampled,C,-4.26,128.63
 C286,C,C-142,sampled,C,-6.871,136.82
 C287,C,C-144,sampled,C,-6.871,142.08
 C288,C,C-146,sampled,C,-6.871,143.32
@@ -869,7 +869,7 @@ C314,C,C-119,sampled,C,6.66,108.833
 C315,C,C-121,sampled,C,6.66,110.073
 C316,C,Starboard Marconi and postal staff,sampled,C,6.66,114.38
 C317,C,Starboard maids and valets station,sampled,C,2.959,115.834
-C318,C,Starboard maids and valets saloon,sampled,C,6.66,123
+C318,C,Starboard maids and valets saloon,sampled,C,3.6,128.63
 C319,C,C-123,sampled,C,6.66,136.82
 C320,C,C-125,sampled,C,6.66,142.08
 C321,C,C-127,sampled,C,6.66,143.32

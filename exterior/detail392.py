@@ -1,0 +1,90 @@
+"""Single-room furniture. Olympic sale lots 297/300 for widths, fig 108 for table."""
+from fittings import Parts
+from detail33 import seat,turn
+from doors29 import leaves,record
+from mirrors220 import plate,plates
+
+def knob(p,u,v,z):
+    p.rod('buff',(u,v,z),(u,v+.018,z),.007,True,7)
+    p.rod('buff',(u,v+.015,z),(u,v+.024,z),.014,True,8)
+
+def wardrobe(p,label,reverse):
+    # 26 inches including the cornice. Keep the hinge on the outer face
+    # and the stiles slightly behind it so the return clears at full swing.
+    def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
+    box(0,-.242,.05,.624,.026,1.876)
+    for i in [-1,1]:
+        box(i*.306,-.003,.05,.028,.456,1.882)
+    box(0,-.006,-.012,.622,.454,.094)
+    box(0,-.006,.632,.626,.454,.038)
+    box(0,-.008,1.911,.643,.480,.048)
+    box(0,-.006,1.959,.6604,.492,.033)
+    p.rod('buff',(-.299,0,1.785),(.299,0,1.785),.013,True,8)
+    for k in range(3):
+        z=.082+.183*k
+        box(0,-.007,z,.578,.444,.178)
+        box(0,.219,z+.016,.539,.014,.146)
+        for i in [-1,1]:knob(p,i*.169,.225,z+.089)
+    panel=Parts(p.batches,'GlassPress392',p.section,p.origin+p.left*.230,p.axis[:2])
+    panel.origin.z+=.675
+    record(panel,.578,1.231,label+' wardrobe','wardrobe',reverse)
+    leaves[-1].update(level='B',study=392)
+    panel.box('deck',0,-.023,0,.578,.022,1.231,True)
+    for i in [-1,1]:
+        panel.box('deck',i*.259,-.006,0,.060,.012,1.231,True)
+    for z in [0,1.157]:
+        panel.box('deck',0,-.006,z,.458,.012,.074,True)
+    panel.box('iron',0,-.007,.074,.458,.010,1.083,True)
+    plate(panel,-.002,.074,.458,1.083,'Single wardrobe')
+    plates[-1]['hinge']=leaves[-1]['label']
+    knob(panel,-.255 if reverse else .255,0,.421)
+
+def table(p,deck):
+    def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
+    for i in [-1,1]:
+        for j in [-1,1]:
+            u,v=i*.362,j*.172
+            x,s=(p.origin+p.axis*u+p.left*v)[:2]
+            foot=deck(x,s,'B')-p.origin.z-.002
+            turn(p,'deck',u,v,[(foot,.024),(.029,.03),(.083,.016),(.127,.032),
+                 (.173,.021),(.396,.02),(.445,.034),(.488,.024),(.544,.035)],8)
+    box(0,-.012,.539,.791,.392,.241)
+    seat(p,'deck',0,0,.78,.8382,.46,.046,.026,.008)
+    for u,w,count in [(0,.343,1),(-.278,.194,2),(.278,.194,2)]:
+        for j in range(count):
+            z=.551+.215*j/count
+            box(u,.191,z,w,.019,.215/count-.006)
+            knob(p,u,.200,z+.1075/count)
+    for i in [-1,1]:
+        turn(p,'deck',i*.27,-.168,[(.826,.032),(.913,.034),(.957,.022),
+             (1.59,.018),(1.65,.029),(1.68,.018),(1.72,.033),(1.748,.01)],8)
+    p.rod('buff',(-.27,-.168,1.374),(.27,-.168,1.374),.013,True)
+    def frame(a,b,v):
+        return [(x,v,1.374+y) for x,y in [(-a+.045,-b),(a-.045,-b),(a,-b+.045),
+            (a,b-.045),(a-.045,b),(-a+.045,b),(-a,b-.045),(-a,-b+.045)]]
+    p.sweep('deck',[frame(.235,.453,v) for v in [-.194,-.141]],True)
+    p.sweep('iron',[frame(.203,.417,v) for v in [-.141,-.132]],True)
+    plate(p,-.132,.957,.406,.834,'Single dresser',corner=.045)
+    path=frame(.215,.430,-.138)
+    p.pipe('deck',path+path[:1],.01,True,7)
+
+def furnish(batches,nav,deck,name,inventory):
+    if name not in ('B-20','B-21','B-26','B-27','B-32','B-33'):return
+    leaf,=[d for d in leaves if d['label']==name and d['family']=='ForwardLeaf']
+    x,s=leaf['x'],leaf['s']
+    hand=1 if x>0 else -1
+    _,_,sx,ss,sw,*_=next(r for r in inventory if r[:2]==[name,'Sofa'])
+    _,_,_,bs,_,bh,*_=next(r for r in inventory if r[:2]==[name,'Basin'])
+    direction=1 if ss>s else -1
+    edge=abs(x)+(leaf['w']+.035)/2
+    span=abs(sx)-sw/2-edge
+    assert abs(span-.815)<.00001,name
+    section='room-bridge-392-'+str(int(s//5))
+    def item(kind,X,S,w,h,axis):
+        nav.setdefault('fit392',[]).append([name,kind,X,S,w,h])
+        nav['obstacles'].append(['B',S-h/2,S+h/2,X-w/2,X+w/2])
+        return Parts(batches,kind+'392',section,(X,S,deck(X,S,'B')),axis)
+    case=item('Wardrobe',hand*(edge+span/2),s+direction*.307,.6604,.510,(-direction,0))
+    wardrobe(case,name,case.axis.x==hand)
+    centre=bs-direction*(bh/2+.04+.8382/2)
+    table(item('Dresser',hand*7.127,centre,.460,.8382,(0,hand)),deck)

@@ -205,3 +205,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [B Deck panels](sprint388.md) follow the available bed walls. Check the three remaining wardrobe sites against working doors and approaches.
 * [Section O](sprint389.md) tests how much area the eleven rooms could occupy. Seek a measured boundary and numbered schedule before moving the partitions.
 * [Service stair](sprint390.md) connects the D landing to the starboard staff saloon on C. Resolve pantry and port-side boundaries separately.
+
+## Working stairs and cabin fittings, studies 391–394
+
+* [Port C Deck](sprint391.md) aligns eight cabin fronts and connects the alley to the pantry stair. Trace the adjoining starboard cabins against the same landmarks before moving more partitions.
+* [B Deck singles](sprint392.md) tests six operable wardrobes and dressing tables. Check the eight narrower rooms for a documented alternative. Compare opportunities to share identical fixture geometry within the current streaming limits.
+* [E Deck sixes](sprint393.md) keeps the working passage open. A numbered plan with a transverse control is needed to resolve the conflict with the linen and sanitary spaces.
+* [Saloon entrance](sprint394.md) restores access at the aft Grand lobby. Check the table and sofa arrangement against period inventories and photographs. The doorway is better supported than the seating.
