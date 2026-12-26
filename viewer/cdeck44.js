@@ -69,6 +69,8 @@ export function cDeckPaths(nav,q){
      add([6.55,at],[6.55,at-.06],[5.67,at-.06],[5.67,86.91],[3.78,86.91],[3.78,s],[x,s])
     }
     else add([x,q.passenger.crossings[1]],[x,s])
+   }else if(name==='Starboard Marconi and postal staff'){
+    add([lane,s],[x,s])
    }else if(name==='Port pantry passage'){
     add([lane,s],[x,s],[1.92,s],[1.92,q.stewards[3]])
    }else if(name==='Port barber shop'){

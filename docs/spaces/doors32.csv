@@ -314,8 +314,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 315,PressLeaf,C-138 wardrobe,-6.491,119.429,-4.527,,,Complete,"Storage only, shelves behind paired panels"
 316,PressLeaf,C-140 wardrobe,-6.491,122.781,-4.518,,,Complete,"Storage only, shelves behind paired panels"
 317,PressLeaf,C-140 wardrobe,-6.491,123.169,-4.518,,,Complete,"Storage only, shelves behind paired panels"
-318,PressLeaf,Port barber shop wardrobe,-3.339,126.874,-4.496,,,Complete,"Storage only, shelves behind paired panels"
-319,PressLeaf,Port barber shop wardrobe,-3.339,126.486,-4.496,,,Complete,"Storage only, shelves behind paired panels"
+318,PressLeaf,Port barber shop wardrobe,-3.339,125.224,-4.500,,,Complete,"Storage only, shelves behind paired panels"
+319,PressLeaf,Port barber shop wardrobe,-3.339,124.836,-4.500,,,Complete,"Storage only, shelves behind paired panels"
 320,PressLeaf,C-142 wardrobe,-6.729,138.911,-4.480,,,Complete,"Storage only, shelves behind paired panels"
 321,PressLeaf,C-142 wardrobe,-6.341,138.911,-4.480,,,Complete,"Storage only, shelves behind paired panels"
 322,PressLeaf,C-144 wardrobe,-5.299,142.161,-4.453,,,Complete,"Storage only, shelves behind paired panels"
@@ -354,18 +354,18 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 355,PressLeaf,C-115 wardrobe,5.234,95.221,-4.472,,,Complete,"Storage only, shelves behind paired panels"
 356,PressLeaf,Starboard linen press wardrobe,5.799,96.061,-4.478,,,Complete,"Storage only, shelves behind paired panels"
 357,PressLeaf,Starboard linen press wardrobe,5.799,96.449,-4.478,,,Complete,"Storage only, shelves behind paired panels"
-358,PressLeaf,Starboard pantry wardrobe,6.491,100.832,-4.500,,,Complete,"Storage only, shelves behind paired panels"
-359,PressLeaf,Starboard pantry wardrobe,6.491,100.445,-4.500,,,Complete,"Storage only, shelves behind paired panels"
-360,PressLeaf,Starboard service wardrobe,6.491,101.822,-4.504,,,Complete,"Storage only, shelves behind paired panels"
-361,PressLeaf,Starboard service wardrobe,6.491,101.435,-4.504,,,Complete,"Storage only, shelves behind paired panels"
-362,PressLeaf,C-117 wardrobe,5.359,104.446,-4.507,,,Complete,"Storage only, shelves behind paired panels"
-363,PressLeaf,C-117 wardrobe,4.971,104.446,-4.507,,,Complete,"Storage only, shelves behind paired panels"
-364,PressLeaf,C-119 wardrobe,4.971,108.914,-4.526,,,Complete,"Storage only, shelves behind paired panels"
-365,PressLeaf,C-119 wardrobe,5.359,108.914,-4.526,,,Complete,"Storage only, shelves behind paired panels"
-366,PressLeaf,C-121 wardrobe,5.359,109.992,-4.528,,,Complete,"Storage only, shelves behind paired panels"
-367,PressLeaf,C-121 wardrobe,4.971,109.992,-4.528,,,Complete,"Storage only, shelves behind paired panels"
-368,PressLeaf,Starboard Marconi and postal staff wardrobe,3.839,114.311,-4.526,,,Complete,"Storage only, shelves behind paired panels"
-369,PressLeaf,Starboard Marconi and postal staff wardrobe,3.839,114.699,-4.526,,,Complete,"Storage only, shelves behind paired panels"
+358,PressLeaf,Starboard pantry wardrobe,3.839,99.383,-4.483,,,Complete,"Storage only, shelves behind paired panels"
+359,PressLeaf,Starboard pantry wardrobe,3.839,99.697,-4.483,,,Complete,"Storage only, shelves behind paired panels"
+360,PressLeaf,Starboard service wardrobe,3.839,100.261,-4.487,,,Complete,"Storage only, shelves behind paired panels"
+361,PressLeaf,Starboard service wardrobe,3.839,100.649,-4.487,,,Complete,"Storage only, shelves behind paired panels"
+362,PressLeaf,C-117 wardrobe,4.971,104.001,-4.506,,,Complete,"Storage only, shelves behind paired panels"
+363,PressLeaf,C-117 wardrobe,5.359,104.001,-4.506,,,Complete,"Storage only, shelves behind paired panels"
+364,PressLeaf,C-119 wardrobe,4.971,107.031,-4.518,,,Complete,"Storage only, shelves behind paired panels"
+365,PressLeaf,C-119 wardrobe,5.359,107.031,-4.518,,,Complete,"Storage only, shelves behind paired panels"
+366,PressLeaf,C-121 wardrobe,5.359,108.109,-4.521,,,Complete,"Storage only, shelves behind paired panels"
+367,PressLeaf,C-121 wardrobe,4.971,108.109,-4.521,,,Complete,"Storage only, shelves behind paired panels"
+368,PressLeaf,Starboard Marconi and postal staff wardrobe,3.839,110.916,-4.528,,,Complete,"Storage only, shelves behind paired panels"
+369,PressLeaf,Starboard Marconi and postal staff wardrobe,3.839,111.304,-4.528,,,Complete,"Storage only, shelves behind paired panels"
 370,PressLeaf,Starboard maids and valets station wardrobe,3.339,116.671,-4.519,,,Complete,"Storage only, shelves behind paired panels"
 371,PressLeaf,Starboard maids and valets station wardrobe,3.339,117.059,-4.519,,,Complete,"Storage only, shelves behind paired panels"
 372,PressLeaf,Starboard maids and valets saloon wardrobe,3.339,117.661,-4.517,,,Complete,"Storage only, shelves behind paired panels"
@@ -694,12 +694,12 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 695,RoomLeaf,C-109,5.450,91.210,-4.619,X644,C031 C303,Complete,Clear centre line and fitted adjoining space
 696,RoomLeaf,C-115,7.030,93.130,-4.634,X646,C023 C307,Complete,Clear centre line and fitted adjoining space
 697,RoomLeaf,Starboard linen press,7.030,96.550,-4.648,X647,C023 C309,Complete,Clear centre line and fitted adjoining space
-698,RoomLeaf,Starboard pantry,7.030,98.980,-4.657,X649,C023 C311,Complete,Clear centre line and fitted adjoining space
-699,RoomLeaf,Starboard service,7.030,103.287,-4.674,X650,C023 C312,Complete,Clear centre line and fitted adjoining space
-700,RoomLeaf,C-117,7.030,104.527,-4.679,X651,C023 C313,Complete,Clear centre line and fitted adjoining space
-701,RoomLeaf,C-119,7.030,108.833,-4.695,X652,C023 C314,Complete,Clear centre line and fitted adjoining space
-702,RoomLeaf,C-121,7.030,110.073,-4.700,X653,C023 C315,Complete,Clear centre line and fitted adjoining space
-703,RoomLeaf,Starboard Marconi and postal staff,7.030,114.380,-4.702,X654,C023 C316,Complete,Clear centre line and fitted adjoining space
+698,RoomLeaf,Starboard pantry,7.030,99.270,-4.658,X649,C023 C311,Complete,Clear centre line and fitted adjoining space
+699,RoomLeaf,Starboard service,7.030,100.890,-4.665,X650,C023 C312,Complete,Clear centre line and fitted adjoining space
+700,RoomLeaf,C-117,7.030,103.530,-4.675,X651,C023 C313,Complete,Clear centre line and fitted adjoining space
+701,RoomLeaf,C-119,7.030,106.640,-4.687,X652,C023 C314,Complete,Clear centre line and fitted adjoining space
+702,RoomLeaf,C-121,7.030,108.540,-4.694,X653,C023 C315,Complete,Clear centre line and fitted adjoining space
+703,RoomLeaf,Starboard Marconi and postal staff,6.080,111.060,-4.699,X654,C023 C316,Complete,Clear centre line and fitted adjoining space
 704,RoomLeaf,Starboard maids and valets station,2.800,115.834,-4.683,X655,C038 C317,Complete,Clear centre line and fitted adjoining space
 705,RoomLeaf,Starboard maids and valets saloon,3.600,129.000,-4.654,X656,C044 C318,Complete,Clear centre line and fitted adjoining space
 706,RoomLeaf,C-123,7.030,136.820,-4.650,X657,C046 C319,Complete,Clear centre line and fitted adjoining space

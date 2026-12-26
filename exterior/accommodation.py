@@ -194,7 +194,15 @@ def layout(p,casing):
             side(k,121.18,124.36,2.8,7.03,140,('o',122.06))
             side(k,124.36,129,2.8,7.03,'barber shop',('a',4.26))
         else:
-            row(k,w+g,115,3.3,7.03,['pantry','service',117,119,121,'Marconi and postal staff'],'o')
+            # 396. Pantry and service share the first bay. Register the
+            # starboard row between the crossing and the pantry stair.
+            start=w+g
+            for label,end,gate in [('pantry',99.96,99.27),('service',101.51,100.89),
+                                   (117,104.54,103.53),(119,107.57,106.64),(121,110.61,108.54)]:
+                side(k,start,end,3.3,7.03,label,('o',gate))
+                start=end
+            side(k,start,113.78,3.3,7.03,'Marconi and postal staff')
+            door(111.06,6.08,'x','Starboard Marconi and postal staff',.66)
             # The saloon opens into the pantry and the after hall.
             side(k,115,117.36,2.8,7.03,'maids and valets station',('i',115.8344))
             side(k,117.36,129,2.8,7.03,'maids and valets saloon',('a',3.60),'P')
@@ -251,7 +259,20 @@ def build(q,nav,floor,wall,box):
             if not (a>=48 and b<=52.62 and 6.45<=abs(l)<=9.38 and 6.45<=abs(r)<=9.38):
                 floor('C',a,b,l,r)
             box('shell','chalk',(l+r)/2,(a+b)/2,q.levels['C']+2.537,r-l,b-a,.05)
-        edge('s',a,l,r)
+        if name=='Starboard maids and valets station':
+            # 396. Carry the saloon forward around the casing, keeping
+            # its inner stair door and the two existing survey areas.
+            nav['staffReturn396']=[113.78,a,3.30,r]
+            floor('C',113.78,a,3.30,r)
+            box('shell','chalk',(3.30+r)/2,(113.78+a)/2,q.levels['C']+2.537,r-3.30,a-113.78,.05)
+            edge('x',3.30,113.78,a)
+            edge('s',a,l,3.30)
+        else:edge('s',a,l,r)
+        if name=='Starboard Marconi and postal staff':
+            # X654 is recessed from the cabin alley.
+            nav['postalEntry396']=[a,111.51,6.08,r]
+            edge('x',6.08,a,111.51)
+            edge('s',111.51,6.08,r)
         if name in ('Port branch 30','Starboard branch 31'):
             # Continue only the inboard arm to the Grand boundary.
             # The fore alley and C-36/37 already provide both side walls.
@@ -307,11 +328,12 @@ def build(q,nav,floor,wall,box):
         for a,b in sorted(runs):
             if merged and merged[-1][1]>=a-.001:merged[-1][1]=max(b,merged[-1][1])
             else:merged.append([a,b])
-        if (axis,c)==('x',-7.03):
-            # The port alley turns into the pantry passage without a leaf.
-            i=next(i for i,(a,b) in enumerate(merged) if a<116.98 and b>117.94)
+        if axis=='x' and abs(c)==7.03:
+            # Open the alley to the port passage and starboard recess.
+            fore,aft=(116.98,117.94) if c<0 else nav['postalEntry396'][:2]
+            i=next(i for i,(a,b) in enumerate(merged) if a<fore and b>aft)
             a,b=merged[i]
-            merged[i:i+1]=[(a,116.98),(117.94,b)]
+            merged[i:i+1]=[(a,fore),(aft,b)]
         for a,b in merged:
             cuts=sorted(d for d in portals[axis,c] if a<d[0]<b)
             wall('C',c,a,b,cuts,axis=='x','roomDoors')
@@ -348,4 +370,8 @@ def build(q,nav,floor,wall,box):
     scheduled.remove(station)
     scheduled.insert(next(i for i,d in enumerate(scheduled)
                           if d[4]=='Starboard maids and valets saloon'),station)
+    # 396. Preserve X654 after the door moves into the recess.
+    postal=next(d for d in scheduled if d[4]=='Starboard Marconi and postal staff')
+    scheduled.remove(postal)
+    scheduled.insert(scheduled.index(station),postal)
     assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

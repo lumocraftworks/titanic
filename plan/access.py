@@ -184,11 +184,17 @@ def connections(q,nav,layout):
                             ('Port shaft tunnel','Hold',184,-3,184,-5.78),
                             ('Starboard shaft tunnel','Hold',184,3,184,-5.78)]:
         link('escape',name+' to working passage',[d,s,x],['E',t,end],None,basis)
-    # Allow for local F to E exits independent of the watertight doors.
+    # Study 397. The proposed dining ladders start inside the F casings.
+    # Keep both original points for research. The four central flights
+    # serve the saloons independently even with both H doors closed.
+    dining_exits = {'Forward dining': 'X086 or X087 then X114',
+                    'After dining': 'X084 or X085 then X113'}
     for name,s,x,t in [('Forward cabins',2,-4.3,-5.78),('Stewards',65,-6,-5.78),
                        ('Forward dining',87,-3,-5.78),('After dining',99,-3,-5.78),
                        ('Second class port',151,-7,-5.78)]:
-        link('proposed',name+' local ladder',['F',s,x],['E',s,t],None,'inferred')
+        route=dining_exits.get(name)
+        link('review' if route else 'proposed',name+' local ladder',['F',s,x],['E',s,t],None,
+             'F point inside casing · use '+route if route else 'inferred')
     link('shaft','Generator access',['G',166,0],['Hold',166,0],None,'inferred')
     link('proposed','Shaft tunnel service',['Hold',LIMITS['N']-.25,0],['Hold',LIMITS['N']+.25,0],None,'inferred')
     link('proposed','Chain locker inspection',['C',-14,1.7],['B',-14,1.7],None,'inferred')

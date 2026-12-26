@@ -1,4 +1,5 @@
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {expandFixtures} from './expand-fixtures.js'
 import {glaze219} from './glass219.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -143,6 +144,9 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    const received=performance.now()
    bytes+=buf.byteLength
    const model=(await loader.parseAsync(buf,'')).scene
+   // Reassemble the original material batches before picking, close
+   // visibility, mirror registration and feedback use their indices.
+   expandFixtures(model)
    const decoded=performance.now()
    model.updateMatrixWorld(true)
    const groups=new Map(),group=new T.Group()
@@ -174,7 +178,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
      if(doors?.bind(group,obj.userData.name,geo,obj.material))return
      if(name in fine){
        obj.material.side=T.DoubleSide
-       geo.computeBoundingBox()
+       if(!geo.boundingBox)geo.computeBoundingBox()
        const detail=new T.Mesh(geo,obj.material)
        detail.userData.range=name.startsWith('room-')?12:name.startsWith('caps-')?6:
           /\.(Rivets|Gunwale|WelinBed|Brake|Controls)\./.test(obj.userData.name)?9:16

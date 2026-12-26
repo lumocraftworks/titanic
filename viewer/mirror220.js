@@ -35,12 +35,17 @@ export function reflected220(cam,p,eye){
 // The octagon also handles rectangular faces (zero corner cut).
 function shape(p){
  const a=p.width/2,b=p.height/2,c=p.corner
- const points=c?[[-a+c,-b],[a-c,-b],[a,-b+c],[a,b-c],[a-c,b],[-a+c,b],[-a,b-c],[-a,-b+c]]:
+ const points=p.panes?p.panes.flatMap(({x,y,w,h})=>[
+   [x-w,y-h],[x+w,y-h],[x+w,y+h],[x-w,y+h]
+ ]):c?[[-a+c,-b],[a-c,-b],[a,-b+c],[a,b-c],[a-c,b],[-a+c,b],[-a,b-c],[-a,-b+c]]:
    [[-a,-b],[a,-b],[a,b],[-a,b]]
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(points.flatMap(([x,y])=>[x,y,0]),3))
  geo.setAttribute('uv',new T.Float32BufferAttribute(points.flatMap(([x,y])=>[.5-x/p.width,.5+y/p.height]),2))
- geo.setIndex(points.slice(2).flatMap((_,i)=>[0,i+1,i+2]))
+ geo.setIndex(p.panes?p.panes.flatMap((_,i)=>{
+   const j=i*4
+   return [j,j+1,j+2,j,j+2,j+3]
+ }):points.slice(2).flatMap((_,i)=>[0,i+1,i+2]))
  return geo
 }
 
@@ -50,6 +55,24 @@ export function mirrorPool(scene,rows,manager,renderer){
    if(row.hinge)p.rest=row
    return p
  })
+ // Study 398. A single off-axis view covers both coplanar barber
+ // glasses. Two separate quads leave the wall over the basin untouched.
+ const pair=surfaces.filter(p=>p.family==='Barber glass')
+ if(pair.length===2){
+   const [a,b]=pair
+   if(a.owner===b.owner&&a.normal.equals(b.normal)&&
+       Math.abs(a.center.clone().sub(b.center).dot(a.normal))<1e-6){
+     const center=a.center.clone().lerp(b.center,.5)
+     const panes=pair.map(p=>({
+       x:p.center.clone().sub(center).dot(a.right),y:p.center.y-center.y,
+       w:p.width/2,h:p.height/2
+     }))
+     const width=2*Math.max(...panes.map(p=>Math.abs(p.x)+p.w))
+     const height=2*Math.max(...panes.map(p=>Math.abs(p.y)+p.h))
+     surfaces.splice(surfaces.indexOf(b),1)
+     Object.assign(a,{center,panes,width,height,sphere:new T.Sphere(center,Math.hypot(width,height)/2)})
+   }
+ }
  const slots=[],virtual=new T.PerspectiveCamera(),frustum=new T.Frustum(),matrix=new T.Matrix4()
  function allocate(p,size){
    const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace})

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 678" role="img" aria-labelledby="t d">
+<title id="t">Washstand parts and sharing by C Deck section</title>
+<desc id="d">The bowl, taps and plug use one template. The slab, feet, cupboard and mirror remain local. Two bath sizes are unique in their section. The new files total 52.58 MB.</desc>
+<style>text{font:17px system-ui,sans-serif;fill:#173749}.title{font-size:28px;font-weight:700}.bold{font-weight:700}.mini{font-size:15px}.green{fill:#096e64;font-weight:700}.inv{fill:white;font-weight:650}.frame{fill:#e9d5b7;stroke:#8d6d4c;stroke-width:2}.link{stroke:#536d75;stroke-width:1.6;fill:none}</style>
+<rect width="1040" height="678" fill="#faf9f4"/>
+<text x="38" y="49" class="title">395   /   One bowl, many washstands</text>
+<text x="1000" y="48" text-anchor="end" class="bold">C DECK    •    10 SECTIONS</text>
+<path d="M38 73H1002M38 450H1002" stroke="#adb9b5"/>
+<g class="frame">
+<rect x="66" y="106" width="156" height="133" rx="3"/>
+<rect x="79" y="118" width="130" height="109" fill="#dfe8e9"/>
+<rect x="66" y="304" width="156" height="98"/>
+<rect x="58" y="302" width="172" height="15" rx="4" fill="#fffef6"/>
+<rect x="78" y="328" width="63" height="64"/><rect x="147" y="328" width="63" height="64"/>
+<path d="M66 401h12v21H66ZM210 401h12v21h-12Z"/>
+</g>
+<g fill="#08796d"><path d="M88 272h112l-19 31h-74Z"/>
+<circle cx="132" cy="351" r="3" fill="#866544"/><circle cx="156" cy="351" r="3" fill="#866544"/>
+</g>
+<path stroke="#08796d" stroke-width="7" fill="none" d="M98 273v-21h24v11m68 10v-21h-24v11"/>
+<path class="link" d="M196 165H259M188 284H259M219 310H259M203 367H259"/>
+<text x="270" y="170">Mirror and case</text>
+<text x="270" y="278" class="green">Bowl, taps and plug</text>
+<text x="270" y="315">Slab</text>
+<text x="270" y="372">Cupboard and feet</text>
+<text x="540" y="122" class="bold">What repeats inside the same file?</text>
+<text x="540" y="161" class="mini">FITTING</text>
+<text x="866" y="161" text-anchor="end" class="mini">SHARED</text>
+<text x="982" y="161" text-anchor="end" class="mini">UNIQUE</text>
+<path d="M540 176H987M540 338H987" stroke="#acb7b4"/>
+<text x="540" y="205" class="green">Washstand set</text>
+<text x="540" y="243">Bath   1,540 × 710 mm</text>
+<text x="540" y="281">Bath   1,550 × 730 mm</text>
+<text x="540" y="319">Bath   1,650 × 710 mm</text>
+<g text-anchor="end">
+<text x="866" y="205" class="green">176</text><text x="982" y="205">0</text>
+<text x="866" y="243">8</text><text x="982" y="243">1</text>
+<text x="866" y="281">13</text><text x="982" y="281">1</text>
+<text x="866" y="319">2</text><text x="982" y="319">0</text>
+</g>
+<text x="540" y="374">A room loads without asking for a second file.</text>
+<text x="540" y="404">Cabinet shapes and heights can still vary.</text>
+<text x="39" y="491" class="bold">Total GLB size before network compression</text>
+<text x="39" y="538">Original</text><text x="39" y="590">Shared</text>
+<rect x="159" y="511" width="800" height="38" rx="3" fill="#38566a"/>
+<rect x="159" y="563" width="708" height="38" rx="3" fill="#08796d"/>
+<text x="179" y="537" class="inv">59.40 MB</text><text x="179" y="589" class="inv">52.58 MB</text>
+<text x="39" y="642" class="mini">Each restored face retains its address. Geometry and placements are fitted reconstructions. See studies 67 and 398.</text>
+</svg>

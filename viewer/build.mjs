@@ -1,3 +1,4 @@
+import {packFixtures} from './pack-fixtures.mjs'
 import {packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 import {inventory} from './inventory65.mjs'
@@ -14,6 +15,12 @@ const staticSite=process.argv.includes('--static')
 const decks=staticSite?JSON.parse(read('dist/form/decks.json')):{}
 const pieces=Object.values(decks).flatMap(Object.keys)
 const files=[...assets.filter(name=>!decks[name]),...pieces]
+// Blender records exact face spans. Keep inspection GLBs and all
+// triangle and decoded-size accounting independent of wire reuse.
+const fixtureRanges=staticSite?JSON.parse(read('dist/form/fixtures395.json')):{}
+for(const name of Object.keys(fixtureRanges)){
+ if(!files.includes(name)||!name.startsWith('room-'))throw Error('Unexpected fixture pack '+name)
+}
 const measurements=new Map()
 const targetDir='dist/pages/explore/'
 if(staticSite)fs.mkdirSync(targetDir,{recursive:true})
@@ -28,7 +35,8 @@ for(const name of files){
  if(!staticSite)continue
  // Preserve the inspection GLB for direct accessor and mesh tests. Charge
  // the full decoded file and original triangle count against their limits.
- const wire=name==='shell'?await packShell(data):data
+ const wire=name==='shell'?await packShell(data):
+   fixtureRanges[name]?packFixtures(data,fixtureRanges[name]):data
  if(wire!==data){
    const encoded=await validator.validateBytes(wire)
    if(encoded.issues.numErrors||encoded.issues.numWarnings)throw Error(JSON.stringify(encoded.issues))

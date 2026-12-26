@@ -474,6 +474,8 @@ shelter362.reveals(q,skin,register,sheer,deck_z,absolute)
 branches320.reveals(q,skin,register,sheer,deck_z,absolute)
 import mirrors220
 routes['mirrors220']=mirrors220.plates
+import fixtures395
+fixtures395.write(out)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),

@@ -31,7 +31,10 @@ def study(nav):
             blocked.append((x+.47*dx,s+.47*ds,1.04 if dx else .9,1.04 if ds else .9))
         _,x,s,dx,ds=access[0]
         X,S=x+.48*dx,s+.48*ds
-        if name=='Starboard maids and valets station':
+        if name=='Starboard Marconi and postal staff':
+            # The entrance steps in from the rectangular room envelope.
+            nav['serviceStarts'].append([name,5.60,S,-1.15])
+        elif name=='Starboard maids and valets station':
             nav['serviceStarts'].append([name,4.85,S,-1.57079632679])
         elif name=='Starboard maids and valets saloon':
             nav['serviceStarts'].append([name,X,127.51,.28])
@@ -68,6 +71,25 @@ def study(nav):
         def fixed(style,x,s,w,h,sign,axis,*,aft=None):
             nav['fit28'].append([name,style,x,s,w,h,sign,axis])
             nav['obstacles'].append(['C',s-h/2,s+(h/2 if aft is None else aft),x-w/2,x+w/2])
+        # 396. The service room beside this narrow pantry keeps one press.
+        if name=='Starboard pantry':
+            fixed('Press',3.655,b-.42,.51,.64,1,0)
+            fixed('Basin',3.625,a+.44,.45,.68,1,0)
+            fixed('Desk',5.14,b-.405,1.42,.61,1,1)
+            return
+        if name=='Starboard Marconi and postal staff':
+            # Shared dining, opposing settees and an end chair. The table
+            # uses the same geometry as the adjoining staff saloon.
+            fixed('Desk',5.14,112.10,.78,1.28,-1,0)
+            fixed('Press',3.655,111.11,.51,.79,1,0)
+            fixed('Sofa',3.73,112.62,.66,1.75,1,0)
+            fixed('Sofa',6.60,112.62,.66,1.75,-1,0)
+            fixed('Seat',5.14,113.47,.44,.44,1,1)
+            return
+        if name=='Port barber shop':
+            from barber398 import layout
+            layout(fixed)
+            return
         if name.endswith('shared washroom') or name.endswith('ladies lavatory'):
             fixed('Basin',r-.33 if l>0 else l+.33,(a+b)/2,.46,.62,-1 if l>0 else 1,0)
             return
@@ -341,6 +363,17 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            # 396. C-117 and C-119 enter aft, C-121 forward. Offset the
+            # chairs from the swing and leave the washstands accessible.
+            if n in (117,119,121):
+                d=1 if n==121 else -1
+                fore,after=(a,b) if d==1 else (b,a)
+                fixed('Bed',3.82,fore+d*1.085,.84,1.97,1,0)
+                fixed('Bed',5.945,after-d*.52,1.97,.84,d,1)
+                fixed('Basin',3.64,after-d*.36,.48,.55,1,0)
+                fixed('Press',5.165,fore+d*.355,.79,.51,-d,1)
+                fixed('Seat',6.685,(a+b)/2+d*.26,.49,.49,-1,0)
+                return
             # 391. Keep the fore-and-aft berth first for the hinged upper.
             # Reflect the transverse bed and press around the cabin centre
             # when the entrance shifts aft. Leave the doorway sweep clear.
@@ -384,15 +417,7 @@ def study(nav):
                 fixed('Desk',l+.33,(a+b)/2,.46,.89,1,0)
                 fixed('Seat',-5.65,b-.345,.49,.49,1,1)
                 return
-            if n in (117,119,121):
-                fixed('Basin',hand*3.64,b-.36,.48,.55,hand,0)
-                blocked.append((hand*3.64,b-.36,.48,.55))
-            else:place('Basin',.73,.48)
-            if n in (117,121):
-                # Keep the facing strip at the washstand free of the wardrobe.
-                fixed('Press',hand*5.165,a+.355,.79,.51,-1,1)
-                fixed('Seat',hand*6.685,(a+b)/2,.49,.49,-hand,0)
-                return
+            place('Basin',.73,.48)
             place('Press',.79,.51,True)
             if n in (123,125,127,144,146,148):
                 fixed('Seat',hand*5.105,a+.345,.49,.49,-1,1)
@@ -441,8 +466,7 @@ def study(nav):
                 fixed('Press',3.155,117.855,.51,.79,1,0)
             else:place('Press',.79,.51,True)
             if 'doctor' in name or 'surgery' in name:place('Bed',1.97,.84)
-            if 'barber' in name or 'surgery' in name:place('Basin',.64,.44)
-            if 'Marconi' in name:place('Sofa',1.75,.64)
+            if 'surgery' in name:place('Basin',.64,.44)
             if 'saloon' in name:
                 # Study 394. The aft entrance needs a clear return. Pair the
                 # two side sofas across the room between the tables.
@@ -490,6 +514,7 @@ def loose(nav,batches,deck,inventory,level):
     from detail382 import SINGLES,bed_end
     import detail386
     from sanitary67 import washstand,bath
+    from fixtures395 import capture
     from detail33 import seat,turn
     for name,style,x,s,w,h,sign,axis in inventory:
         length,depth=(w,h) if axis else (h,w)
@@ -513,7 +538,10 @@ def loose(nav,batches,deck,inventory,level):
                 if name in ('C-28','C-29','C-30','C-31','C-32','C-33','C-34','C-35','C-36','C-37','C-38','C-40'):
                     from cab252 import guard
                     guard(part,L,D)
-        if style=='Shelf':
+        if style in ('Barber counter','Barber chair'):
+            from barber398 import counter,chair
+            (counter if style=='Barber counter' else chair)(part)
+        elif style=='Shelf':
             for z in [.13,.49,.85]:box('deck',0,0,z,length,depth,.035)
             for j in (-1,1):box('deck',j*(L-.019),0,0,.038,depth,.89)
         elif style in ('Bed','Sofa'):
@@ -667,16 +695,17 @@ def loose(nav,batches,deck,inventory,level):
                     plate(part,-.1535,1.045,.28,.706,'Compact dresser')
                     for z in (1.006,1.752):box('deck',0,-.181,z,.39,.066,.042)
             if style=='Basin':
-                profile=[(.125,.829),(.169,.909),(.176,.936),(.159,.943),(.145,.911),(.108,.86),(.019,.85)]
-                part.sweep('chalk',[[(r*cos(i*tau/20),.024+r*sin(i*tau/20),z)
-                                     for i in range(20)] for r,z in profile],True)
-                rod('buff',0,.024,.848,.005,.021)
-                for j in [-1,1]:
-                    turn(part,'buff',j*.12,-.173,[(.829,.032),(.84,.031),(.856,.017)],10)
-                    part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.103,1.04),
-                          (j*.12,-.084,1.037),(j*.12,-.072,1.026),(j*.12,-.07,1.008)],.013,True,8)
-                    rod('buff',j*.12,-.173,1.04,.048,.012)
-                    part.rod('buff',(j*.12-.045,-.173,1.088),(j*.12+.045,-.173,1.088),.009,True,8)
+                with capture(part,name):
+                    profile=[(.125,.829),(.169,.909),(.176,.936),(.159,.943),(.145,.911),(.108,.86),(.019,.85)]
+                    part.sweep('chalk',[[(r*cos(i*tau/20),.024+r*sin(i*tau/20),z)
+                                         for i in range(20)] for r,z in profile],True)
+                    rod('buff',0,.024,.848,.005,.021)
+                    for j in [-1,1]:
+                        turn(part,'buff',j*.12,-.173,[(.829,.032),(.84,.031),(.856,.017)],10)
+                        part.pipe('buff',[(j*.12,-.173,.82),(j*.12,-.173,1.04),(j*.12,-.103,1.04),
+                              (j*.12,-.084,1.037),(j*.12,-.072,1.026),(j*.12,-.07,1.008)],.013,True,8)
+                        rod('buff',j*.12,-.173,1.04,.048,.012)
+                        part.rod('buff',(j*.12-.045,-.173,1.088),(j*.12+.045,-.173,1.088),.009,True,8)
         elif style=='WC' and name in ('Port bath and WC 14','Starboard bath and WC 15','Port bath and WC 38'):
             from cabin221 import closet
             closet(part,L,D)
@@ -685,7 +714,8 @@ def loose(nav,batches,deck,inventory,level):
             for z,r,H in [(0,.13,.28),(.28,.193,.13),(.41,.206,.046)]:
                 rod('deck' if z>.4 else 'chalk',0,.075,z,H,r)
         elif style=='Bath' and level in ('B','C'):
-            bath(part,L,D)
+            with capture(part,name,f'tub-{round(length*1000)}x{round(depth*1000)}'):
+                bath(part,L,D)
             nav.setdefault('baths67',[]).append([level,name,x,s])
         elif style=='Bath':
             box('chalk',0,0,.128,length,depth,.075)

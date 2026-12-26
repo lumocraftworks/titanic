@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 840" role="img" aria-labelledby="title desc">
+ <title id="title">C Deck · The starboard service row</title>
+ <desc id="desc">The pantry and service room share one cabin bay. Three three-berth cabins and a dining saloon with a recessed entrance follow aft. Enlargements show fitted furniture in the saloon and C-117.</desc>
+ <style>
+ text{font:16px system-ui,sans-serif;fill:#193849}.title{font-size:24px;font-weight:700}.bold{font-weight:650}.small{font-size:14px}.wall{stroke:#193849;stroke-width:3;fill:none}.swing{stroke:#193849;stroke-width:1.7;fill:none}.path{stroke:#007964;stroke-width:4;fill:none}
+ </style>
+ <defs>
+  <g id="door"><path stroke="#faf9f3" stroke-width="7" d="M-25.8 0h51.6"/><path class="swing" d="M25 0v-50M-25 0A50 50 0 0 1 25-50"/></g>
+  <g id="pocket"><path stroke="#faf9f3" stroke-width="7" d="M-19.8 0h39.6"/><path class="swing" d="M19 0v38M-19 0A38 38 0 0 0 19 38"/></g>
+ </defs>
+ <rect width="1140" height="840" fill="#faf9f3"/>
+ <text x="53" y="41" class="title">396   /   C Deck · starboard service row</text>
+ <text x="849" y="41" class="bold">Starboard ↓　 Bow →</text>
+ <text x="55" y="88" class="small">Aft</text>
+ <text x="161" y="88" class="small">113.78 m</text>
+ <text x="351" y="88" class="small">110.61</text>
+ <text x="534" y="88" class="small">107.57</text>
+ <text x="716" y="88" class="small">104.54</text>
+ <text x="897" y="88" class="small">101.51</text>
+ <text x="991" y="88" class="small">99.96</text>
+ <text x="1061" y="88" class="small">98.36</text>
+ <path fill="#f3ead7" d="M55 110H1083V334H55Z"/>
+ <path fill="#dae6eb" d="M55 110H348V334H55ZM894 110H1083V334H894Z"/>
+ <path fill="#dcefe7" d="M55 334H294V277H348V334H1083V412H55Z"/>
+ <path class="wall" d="M55 110H1083V334H348V277H294V334H55M55 412H1083M158 110V334M348 110V277M531 110V334M713 110V334M894 110V334M987 110V334"/>
+ <use href="#pocket" transform="translate(321 277)"/>
+ <use href="#door" transform="translate(473 334) scale(-1 1)"/>
+ <use href="#door" transform="translate(587 334)"/>
+ <use href="#door" transform="translate(773 334)"/>
+ <use href="#door" transform="translate(932 334) scale(-1 1)"/>
+ <use href="#door" transform="translate(1029 334)"/>
+ <g text-anchor="middle">
+  <text x="106" y="177" class="small">Maids</text><text x="106" y="198" class="small">and valets</text>
+  <text x="106" y="219" class="small">saloon</text>
+  <text x="253" y="177" class="bold">Postal and</text><text x="253" y="198" class="bold">Marconi dining</text>
+  <text x="253" y="225">C316</text>
+  <text x="440" y="189" class="bold">C-121</text><text x="440" y="215">3 places</text>
+  <text x="622" y="189" class="bold">C-119</text><text x="622" y="215">3 places</text>
+  <text x="803" y="189" class="bold">C-117</text><text x="803" y="215">3 places</text>
+  <text x="941" y="189" class="bold">Service</text><text x="941" y="215">C312</text>
+  <text x="1035" y="189" class="bold">Pantry</text><text x="1035" y="215">C311</text>
+ </g>
+ <path class="path" d="M1029 373H321V247"/>
+ <path fill="#007964" d="M314 252L321 238L328 252Z"/>
+ <text x="64" y="379" class="bold">X654 · recessed entry</text>
+ <text x="527" y="399" class="small">First-class cabin alley</text>
+ <text x="60" y="451" class="bold">Dining saloon</text>
+ <text x="400" y="451" class="bold">C-117</text>
+ <path fill="#dae6eb" d="M60 470H314V692H242V768H60Z"/>
+ <path class="wall" d="M60 470H314V692H242V768H60Z"/>
+ <path fill="#dcefe7" d="M244 694H314V768H244Z"/>
+ <use href="#pocket" transform="translate(278 692) scale(1.33)"/>
+ <g fill="#d2a876">
+  <rect x="83" y="478" width="140" height="53" rx="6"/>
+  <rect x="83" y="708" width="140" height="53" rx="6"/>
+  <rect x="67" y="600" width="35" height="35" rx="4"/>
+  <rect x="242" y="478" width="63" height="41"/>
+  <rect x="143" y="586" width="102" height="62" rx="3"/>
+ </g>
+ <text x="173" y="622" class="small">Table</text>
+ <rect x="400" y="470" width="242" height="298" fill="#f3ead7" stroke="#193849" stroke-width="3"/>
+ <use href="#door" transform="translate(481 768) scale(1.33)"/>
+ <rect x="408" y="478" width="158" height="67" rx="5" fill="#8ab4c8"/>
+ <rect x="567" y="603" width="67" height="158" rx="5" fill="#8ab4c8"/>
+ <path d="M414 484h24v55h-24ZM573 609h55v24h-55Z" fill="#f9f6ea"/>
+ <rect x="408" y="588" width="41" height="63" fill="#d2a876"/>
+ <rect x="522" y="721" width="39" height="39" rx="4" fill="#d2a876"/>
+ <rect x="592" y="478" width="44" height="39" fill="#faf9f3" stroke="#896337"/>
+ <ellipse cx="614" cy="498" rx="16" ry="11" fill="none" stroke="#896337"/>
+ <text x="700" y="491" class="title">Fitted interiors</text>
+ <text x="700" y="532">The plan gives the room boundaries,</text>
+ <text x="700" y="556">door positions and cabin capacities.</text>
+ <text x="700" y="600">The table, settees and chair illustrate</text>
+ <text x="700" y="624">one possible dining arrangement.</text>
+ <text x="700" y="668">Each cabin has two lower beds and</text>
+ <text x="700" y="692">a hinged upper over the bed along</text>
+ <text x="700" y="716">the inner wall. The fit is provisional.</text>
+ <path class="wall" d="M700 752v10h160v-10M780 752v10"/>
+ <text x="880" y="766" class="small">2 m in the enlargements</text>
+ <text x="58" y="813" class="small">Court exhibit 14b · stations measured aft in metres · row 60 drawing units/m · enlargements 80 drawing units/m</text>
+</svg>

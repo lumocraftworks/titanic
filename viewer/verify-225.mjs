@@ -33,3 +33,5 @@ if(base){
  }
  console.log(parts.length,'GLBs and',compressed.length,'Brotli pairs verified')
 }
+// Check the exact delivered room packs before Pages uploads them.
+if(published)await import('./check-395.mjs')

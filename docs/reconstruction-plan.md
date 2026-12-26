@@ -212,3 +212,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [B Deck singles](sprint392.md) tests six operable wardrobes and dressing tables. Check the eight narrower rooms for a documented alternative. Compare opportunities to share identical fixture geometry within the current streaming limits.
 * [E Deck sixes](sprint393.md) keeps the working passage open. A numbered plan with a transverse control is needed to resolve the conflict with the linen and sanitary spaces.
 * [Saloon entrance](sprint394.md) restores access at the aft Grand lobby. Check the table and sofa arrangement against period inventories and photographs. The doorway is better supported than the seating.
+
+## Shared fixtures and working spaces, studies 395–398
+
+* [Shared fixture register](sprint395.md) records the standard C Deck basin sets and three bath sizes. Next, test the packed B Deck variants. Preserve separately scribed feet, mirrored and low backs, exceptional suites, room visibility and comment face numbers. Evaluate beds, wardrobes and door hardware family by family, measuring compressed bytes and browser costs before extending reuse.
+* [Mail clerks and wireless staff](sprint396.md) restores a recessed entrance and three cabin fronts. Keep the exact pantry divisions open for better drawings.
+* [Dining stairs](sprint397.md) retains X321 and X322 as rejected ladder leads. Test further proposed routes against physical openings before adding them to the network.
+* [Barber shop](sprint398.md) fits two chairs opposite a waiting bench. Seek a dated Titanic interior view or inventory to confirm the basin count, furniture and orientation.

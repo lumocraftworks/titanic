@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 640" role="img" aria-labelledby="t d">
+<title id="t">First-class barber shop beside the aft Grand Staircase</title>
+<desc id="d">Plan with bow to the right. Two chairs face an outboard counter. A gap between the chairs gives access to the single basin. The waiting bench is on the opposite side.</desc>
+<style>text{fill:#19384a;font:17px system-ui,sans-serif}.h{font-weight:700;font-size:27px}.b{font-weight:700}.small{font-size:14px}.wall{fill:none;stroke:#19384a;stroke-width:5}.wood{fill:#ead4af;stroke:#966839;stroke-width:2}.chair{fill:#e3e9ed;stroke:#375567;stroke-width:2}.route{fill:none;stroke:#087668;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1020" height="640" fill="#faf9f4"/>
+<text x="40" y="46" class="h">398   /   First-class barber shop</text>
+<text x="966" y="46" text-anchor="end" class="b">C DECK    •    PORT ↑    •    BOW →</text>
+<path fill="#deece9" d="M36 100H116V523H36Z M116 100H580V523H116Z"/>
+<rect x="116" y="100" width="464" height="423" fill="#fff"/>
+<path class="wall" d="M116 334V100H580V523H116V420"/>
+<text x="218" y="87" class="small">Outboard wall   /   cabin alley beyond</text>
+<g class="wood">
+<rect x="182" y="111" width="350" height="56" rx="4"/>
+<rect x="223" y="446" width="186" height="66" rx="8"/>
+<rect x="473" y="462" width="79" height="51"/>
+</g>
+<rect x="321" y="111" width="70" height="56" fill="#f8f6ef" stroke="#375567"/>
+<circle cx="356" cy="140" r="18" class="chair"/>
+<g id="station">
+<rect x="198" y="114" width="106" height="8" rx="2" fill="#346784"/>
+<g class="chair"><rect x="217" y="243" width="68" height="57" rx="11"/><rect x="225" y="265" width="52" height="40" rx="8"/><rect x="228" y="212" width="46" height="20"/><path d="M239 232V243M263 232V243" fill="none"/></g>
+</g>
+<use href="#station" x="210"/>
+<path d="M116 334h82M116 420A86 86 0 0 0 202 334" fill="none" stroke="#19384a" stroke-width="2" stroke-dasharray="5 4"/>
+<path class="route" d="M64 377H513M356 377V201"/>
+<circle cx="64" cy="377" r="8" fill="#087668"/>
+<text x="47" y="357" class="small">X611</text>
+<text x="227" y="413" class="b">Working aisle</text>
+<text x="253" y="486">Waiting bench</text>
+<text x="478" y="493" class="small">Cupboard</text>
+<text x="623" y="134" class="b">What the plan establishes</text>
+<text x="623" y="166">The doorway faces the aft Grand</text>
+<text x="623" y="191">Staircase lobby, at left.</text>
+<text x="623" y="249" class="b">Olympic comparison</text>
+<text x="623" y="281">Two chairs face a counter with</text>
+<text x="623" y="306">mirrors. Waiting seats face them.</text>
+<text x="623" y="364" class="b">Estimated for this fit</text>
+<text x="623" y="396">One basin serves both workstations.</text>
+<text x="623" y="421">The count, wall choice and furniture</text>
+<text x="623" y="446">dimensions remain open.</text>
+<path class="route" d="M623 503h42"/><text x="677" y="509">Tested walk</text>
+<path d="M116 570H316M116 562v16m100-16v16m100-16v16" class="wall"/>
+<text x="111" y="602">0</text><text x="211" y="602">1</text><text x="304" y="602">2 m</text>
+<text x="623" y="588" class="small">Court exhibit 14b   /   C285   /   Study 398</text>
+</svg>

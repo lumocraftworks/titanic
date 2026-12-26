@@ -862,12 +862,12 @@ C307,C,C-115,C,92.21,95.76,3.05,7.03,-2.7432,14b · arrangement inferred,X646
 C308,C,Starboard private bath 113,S,95.76,97.36,0,3.05,-2.7432,14b · arrangement inferred,X628
 C309,C,Starboard linen press,S,95.76,97.36,3.05,7.03,-2.7432,14b · arrangement inferred,X647
 C310,C,Starboard shared washroom,S,98.36,100.6,0,3.3,-2.7432,14b · arrangement inferred,X630 X1451 X1452
-C311,C,Starboard pantry,S,98.36,101.1333,3.3,7.03,-2.7432,14b · arrangement inferred,X649
-C312,C,Starboard service,S,101.1333,103.9067,3.3,7.03,-2.7432,14b · arrangement inferred,X650
-C313,C,C-117,C,103.9067,106.68,3.3,7.03,-2.7432,14b · arrangement inferred,X651
-C314,C,C-119,C,106.68,109.4533,3.3,7.03,-2.7432,14b · arrangement inferred,X652
-C315,C,C-121,C,109.4533,112.2267,3.3,7.03,-2.7432,14b · arrangement inferred,X653
-C316,C,Starboard Marconi and postal staff,S,112.2267,115.0,3.3,7.03,-2.7432,14b · arrangement inferred,X654
+C311,C,Starboard pantry,S,98.36,99.96,3.3,7.03,-2.7432,14b · arrangement inferred,X649
+C312,C,Starboard service,S,99.96,101.51,3.3,7.03,-2.7432,14b · arrangement inferred,X650
+C313,C,C-117,C,101.51,104.54,3.3,7.03,-2.7432,14b · arrangement inferred,X651
+C314,C,C-119,C,104.54,107.57,3.3,7.03,-2.7432,14b · arrangement inferred,X652
+C315,C,C-121,C,107.57,110.61,3.3,7.03,-2.7432,14b · arrangement inferred,X653
+C316,C,Starboard Marconi and postal staff,S,110.61,113.78,3.3,6.08,-2.7432,14b · arrangement inferred,X654
 C317,C,Starboard maids and valets station,S,115,117.36,2.8,7.03,-2.7432,14b · arrangement inferred,X655 X1742
 C318,C,Starboard maids and valets saloon,P,117.36,129,2.8,7.03,-2.7432,14b · arrangement inferred,X184 X185 X656 X1742
 C319,C,C-123,C,136.2,139.45,3.18,7.03,-2.7432,14b · arrangement inferred,X657

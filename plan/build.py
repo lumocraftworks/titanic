@@ -129,6 +129,26 @@ for u,v in combinations(spaces,2):
     a,b,l,r=u['box'];c,e,m,n=v['box']
     assert min(b,e)-max(a,c)<.001 or min(r,n)-max(l,m)<.001,(u['id'],v['id'])
 byid={o['id']:o for o in spaces}
+# 396. Register the postal saloon recess as part of the alley. The
+# adjoining maids' saloon continues forward around the casing step.
+alley396,post396,staff396=[byid[i] for i in ('C023','C316','C317')]
+a,b,l,r=nav['postalEntry396']
+alley396['returnBox']=[a,b,l,r]
+post396['box'][3]=l
+post396['aftBox']=[b,post396['box'][1],l,r]
+for space,index in ((alley396,1),(post396,2)):
+    for sample in space['strip']:
+        if a<=sample[0]<=b:sample[index]=l
+    for t,x in ((a-.0001,r),(a,l),(b,l),(b+.0001,r)):
+        if t<space['box'][0]:continue
+        row=[round(t,4),*space['box'][2:],round(floor('C',t),4)]
+        row[index]=x
+        if row not in space['strip']:space['strip'].append(row)
+    space['strip'].sort()
+a,b,l,r=nav['staffReturn396']
+staff396['returnBox']=[a,b,l,r]
+staff396['strip'].extend([[t,l,r,round(floor('C',t),4)] for t in (a,b-.0001)])
+staff396['strip'].sort()
 links=connections(q,nav,layout)
 # Preserve the original seed for the inferred links so later IDs are stable.
 racquets346=next(v for v in links if v['name']=='Racquets D')
@@ -1432,6 +1452,7 @@ for n,station,space in [(815,65.15,'D015'),(816,65.15,'D015'),(817,80.15,'D021')
     crossing.update(kind='open edge',grade='Study 377 · open room division at casing end · comparative plan')
 # 390. X655 now serves the C landing. Preserve both survey areas of
 # the continuous staff saloon, with an explicit internal crossing.
+assert links[653]['id']=='X654' and set(links[653]['spaces'])=={'C023','C316'}
 assert links[654]['id']=='X655' and set(links[654]['spaces'])=={'C038','C317'}
 links.append(dict(id='X%03d'%(len(links)+1),kind='open edge',
                   name='Maids and valets saloon · forward end',spaces=['C317','C318'],

@@ -319,7 +319,7 @@ export function serviceCode(name){
 }
 for(const [name,x,s,yaw] of nav.serviceStarts){
  // Look along the bed or towards the table group in the larger saloon.
- const angle=name==='Starboard doctor bedroom'?[-.66,-.73]:
+ const angle=name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
    name.endsWith('valets saloon')?[yaw,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
  views.push(['C Deck · '+name,x,-s,...angle,'C'])
  shortcuts.push(serviceCode(name))
@@ -412,7 +412,7 @@ for(const [rooms,paths,fits] of [[nav.forwardCabins,nav.forwardWalks,nav.forward
 views.push(['G Deck · Third-class four-berth cabin',4.73,-190.1525,Math.PI/2,-.14,'n'])
 shortcuts.push('BERTH59')
 for(const [id,name,x,s,yaw,pitch,k] of [
- ['CABIN106','C-117 · Washstand approach',4.6,105,-2.55,-.31,'C'],
+ ['CABIN106','C-117 · Washstand approach',4.6,103.45,-.55,-.31,'C'],
  ['SUITE107','C-80 · Ceiling rings and side lights',-10.51,107.34,-1.12,.28,'C'],
  ['PORT108','G Deck · Port four-berth cabin',-4.73,190.1525,-Math.PI/2,-.14,'n'],
  ['PUMP109','Turbine room · Air pump glands',3.96,148.39,Math.PI/2,.65,'ER'],
@@ -745,6 +745,8 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  o:'C–D landing',p:'D–E landing',q:'E–F landing',r:'F–G landing',E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
 const branchEnds=Object.entries(nav.branchReturns||{})
+branchEnds.push(['first-class cabin alley',nav.postalEntry396],
+                ['Starboard maids and valets station',nav.staffReturn396])
 export function zone(x,y,level='W'){
  const s=-y,ax=Math.abs(x)
  if(level==='A'&&s>22.1&&s<55.92&&ax<9.53){
