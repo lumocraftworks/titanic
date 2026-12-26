@@ -353,3 +353,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Linen and mending rooms](sprint505.md) have six direct lights. Keep the ownership of light 609 open until the F partition and frame evidence agree.
 * [Chart locker](sprint506.md) follows the fixed hinge hardware. Check the remaining moving cases against both the adjacent room structure and loose furniture.
 * [After machinery](sprint507.md) now loads independently of the F Deck passages. Keep lengthwise visibility on the gallery and continue comparing actual download and assembly costs.
+
+* [Bulkhead J](sprint508.md) has two working F Deck service crossings. Find a dimensioned plan to resolve the width between their centres and check the E Deck continuation separately.
+* [Scotland Road](sprint509.md) has eleven clear port lights across five working compartments. Recheck the partitions and sightlines as furniture arrives.
+* [Boarding lobby](sprint510.md) has two outward-swinging aft pairs. Audit the forward pairs separately against the entrance plan.
+* [Fixture deliveries](sprint511.md) rank sharing by final compressed bytes. Recheck each exception after changes to the fittings or the encoder.

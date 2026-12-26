@@ -380,6 +380,7 @@ X1072,1,E,149.3908,0.8476999999999997,review,Turbine access and sanitary rooms,E
 X1073,1,E,172.05,-2.95,door,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1074,1,E,209.32,0,door,After lavatories,E085 E084,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1075,1,F,45.172799999999995,5.48,review,Bath service strip,F023 F024,no opening through cubicle wall · service extent unknown,,Confirm opening on plan
+X1077,1,F,109.74,4.32,review,Former saloon opening · use X162,F051 F046,508 · fitted return closed at J,,Confirm opening on plan
 X1078,1,F,109.74,10,review,Galley · closed face beside X1077,F052 F046,no direct galley opening shown · check pantry division,,Confirm opening on plan
 X1085,1,Orlop,14.404,-4,door,Baggage hold,Orlop004 Orlop005,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1086,1,D,18.33,-5.51,review,Former X1086 · inside forward bank,D065,Love 006 · old estimate conflicts with printed cabin bank · no through route,,Confirm opening on plan

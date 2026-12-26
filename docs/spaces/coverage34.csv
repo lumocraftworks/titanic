@@ -455,11 +455,11 @@ F044,F,Uptake and dining access 79.26,sampled,m,0.762,92.873
 F045,F,Third-class after dining saloon · port,sampled,m,-6.629,94.729
 F046,F,Third-class after dining saloon · starboard,sampled,m,3.619,97.095
 F047,F,Uptake and dining access 94.5,sampled,m,-0.762,96.154
-F048,F,Third-class stewards,sampled,m,-6.256,111.475
-F049,F,Pantry and stewards’ approach,sampled,m,-4.32,109.982
+F048,F,Third-class stewards,sampled,m,-5.395,111.475
+F049,F,Pantry and stewards’ approach,sampled,m,-5.048,110.11
 F050,F,No. 1 casing,void,,,
-F051,F,Galley and bakery approach,sampled,m,4.32,109.982
-F052,F,Third-class galley,sampled,m,6.175,110.92
+F051,F,Galley and bakery approach,sampled,m,5.048,110.11
+F052,F,Third-class galley,sampled,m,5.395,110.92
 F053,F,Engineering officers,sampled,l,-11.09,135.78
 F054,F,Reciprocating engine casing,void,,,
 F055,F,Assistant engineers,sampled,l,12.88,140.08

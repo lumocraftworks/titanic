@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 370" role="img" aria-labelledby="title desc">
+<title id="title">One small wardrobe file costs more to share</title>
+<desc id="desc">Paired bars show bytes after mesh compression and Brotli. In bay 5 the original file is smaller. In bay 6 sharing wins.</desc>
+<rect width="790" height="370" fill="#0e2935"/>
+<g font-family="system-ui,sans-serif" fill="#eef6f6">
+<text x="32" y="43" font-size="24" font-weight="600">B Deck · The cost of sharing wardrobe parts</text>
+<text x="32" y="74" font-size="16">Both versions carry the same fittings. Each bar starts at zero.</text>
+<g font-size="17">
+<text x="32" y="117" fill="#fac97d">Bay 5 · Keep the original · 1,615 bytes smaller</text>
+<text x="32" y="151">Original</text><text x="32" y="182">Shared</text>
+<rect x="126" y="134" width="420.42" height="20" fill="#fac97d"/><text x="558" y="151">42,042 B</text>
+<rect x="126" y="165" width="436.57" height="20" fill="#90bcce"/><text x="575" y="182">43,657 B</text>
+<text x="32" y="232" fill="#fac97d">Bay 6 · Share the parts · 4,289 bytes smaller</text>
+<text x="32" y="266">Original</text><text x="32" y="297">Shared</text>
+<rect x="126" y="249" width="567.96" height="20" fill="#90bcce"/><text x="704" y="266">56,796 B</text>
+<rect x="126" y="280" width="525.07" height="20" fill="#fac97d"/><text x="663" y="297">52,507 B</text>
+<text x="32" y="344" font-size="15">Study 511 · Meshopt and Brotli quality 7 · Gold marks the version sent by the viewer.</text>
+</g></g></svg>

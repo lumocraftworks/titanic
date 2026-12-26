@@ -243,6 +243,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['BDESK425','B-9 · Pedestal dressing table',7.85,23.596,-Math.PI/2,-.43,'B'],
  ['BDESK425P','B-10 · Pedestal dressing table',-7.85,23.596,Math.PI/2,-.43,'B'],
  ['BPRESS417','B-9 · Mirrored wardrobe',8.221,23.31,Math.PI,-.22,'B'],
+ ['BPRESS511','B-12 · Mirrored wardrobe',-5.29,27.24,-1.22,-.28,'B'],
  ['BPRESS412','B-11 · Mirrored wardrobe',5.29,27.24,1.22,-.28,'B'],
  ['EBRANCH413','E Deck · E-1 through E-4',6.85,nav.eBranch413[0],Math.PI/2,-.09,'E'],
  ['EBED416A','E-1 · Inboard berth',8.83,18.66,-.83,-.49,'E'],
@@ -302,7 +303,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['GROOMS','G Deck · Third-class cabin branches',-3.55,181.42,Math.PI,-.1,'n'],
  ['EMESS','E Deck · Engineers’ mess',-8.54,132.49,-Math.PI/2,-.12,'E'],
  ['ECABINS','E Deck · Alternate cabins',6.85,26.43,Math.PI/2,-.14,'E'],
- ['FGALLEY','F Deck · Third-class galley approach',4.32,109.12,Math.PI,-.14,'m'],
+ ['FGALLEY','F Deck · Third-class galley approach',6.91,107.80,Math.PI,-.29,'m'],
  ['FROOMS','F Deck · Second-class cabin branches',3.58,163.32,Math.PI,-.12,'l'],
  ['FTURBINE','F Deck · Turbine-side cabins',-6.78,157.45,0,-.14,'l'],
  ['FSTERN','F Deck · Third-class stern alley',-3.08,203,0,-.16,'h'],
@@ -490,7 +491,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['PORT154','E Deck · Working passage by crew quarters',-5.78,86.60,-.29,-.18,'E'],
  ['WAITERS155','E Deck · Waiters’ quarters',-8.36,77.81,-Math.PI/2,-.33,'E'],
  ['REG156','Evaporators · Feed regulator',4.15,155.85,2.42,.72,'ER'],
- ['RANGE158','F Deck · Third-class range',6.87,110.62,2.10,-.39,'m'],
+ ['RANGE158','F Deck · Third-class range',6.87,110.86,2.10,-.39,'m'],
  ['BAY159','F Deck · Outboard accommodation',-5.55,189.53,-1.42,-.38,'l'],
  ['FILTER160','Feed filters · Port pair',-9.21,123.82,-.11,-.33,'ER'],
  ['LINEN167','F Deck · Drying room',-7.46,43.085,-2.10,-.29,'f'],
@@ -538,6 +539,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['FPORT508','F Deck · Port pantry approach',-6.91,107.80,Math.PI,-.29,'m'],
+ ['EPORT509','E Deck · Port cabin light',-7.46,23.55,-Math.PI/2,.008991257,'E'],
+ ['BOARD510','B Deck · Port boarding pair',-9.26,61.86,Math.PI/2,-.18,'B'],
  ['FM504','F Deck · Bulkhead M door',-3.6957,159.21,0,-.15,'l'],
  ['FTURN504','F Deck · Transverse passage by M',-3.6957,157.39,Math.PI/2,-.12,'l'],
  ['FLINEN505','F Deck · Linen room light',-12.27,51.9,-Math.PI/2,.054017724,'f'],
@@ -878,6 +882,7 @@ export function zone(x,y,level='W'){
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=5.99)return 'G Deck · No. 2 hatch crossing · inferred'
  if(level==='g'&&((s>=-.78&&s<-.07&&x>5.99&&x<7.49)||(s>.115&&s<3.82&&ax>5.12&&ax<5.99)||(s>2.85&&s<3.82&&ax>=5.99&&ax<8.6)))return 'G Deck · No. 2 hatch branch · inferred'
  if(level==='f'&&ax>=6.07&&ax<=(s<27.66?11.47:12.36)&&[23.548,28.12,32.692,38.1784].some(c=>Math.abs(s-c)<=.4572))return 'F Deck · Third-class side passage · inferred'
+ if(level==='m'&&s>=107.7&&s<110.42&&Math.abs(ax-6.91)<.56)return 'F Deck · Bulkhead J door · position estimated'
  if(level==='l'&&Math.abs(s-158.43)<.85&&Math.abs(x+3.6957)<.56)return 'F Deck · Bulkhead M door · position estimated'
  if(level==='l'&&Math.abs(s-157.39)<.87&&ax<6)return 'F Deck · Transverse passage by M · estimated'
  if(level==='l'&&Math.abs(s-177.6244)<1.28&&Math.abs(x+3.7338)<.53)return 'F Deck · Bulkhead N door · position estimated'
@@ -1537,6 +1542,7 @@ export function guidance(pos){
  if(label.startsWith('G Deck · No. 2 hatch branch'))return 'Follow the passage forward to the crossing and starboard stairs'
  if(label.startsWith('G Deck · No. 2 hatch crossing'))return 'Forward starboard to climb to F · turn aft for either cabin aisle'
  if(label.startsWith('F Deck · Third-class side passage'))return 'Return inboard to the main alley'
+ if(label.startsWith('F Deck · Bulkhead J door'))return pos.x<0?"Aft through the sliding door · turn inboard for the pantry":"Aft through the sliding door · turn inboard for the galley"
  if(label.startsWith('F Deck · Bulkhead M door'))return 'Forward to the transverse passage · aft to the second-class stair'
  if(label.startsWith('F Deck · Transverse passage by M'))return 'Follow the passage to either cabin alley'
  if(label.startsWith('F Deck · Bulkhead N door'))return 'Follow the port alley between the second-class stairs'

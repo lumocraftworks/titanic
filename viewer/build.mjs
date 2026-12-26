@@ -1,5 +1,5 @@
 import {coded418} from './codec418.mjs'
-import {packFixtures} from './pack-fixtures.mjs'
+import {deliveryFixtures} from './pack-fixtures.mjs'
 import {packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 import {inventory} from './inventory65.mjs'
@@ -36,7 +36,7 @@ for(const name of files){
  if(!staticSite)continue
  // Preserve the inspection GLB for direct accessor and mesh tests. Charge
  // the full decoded file and original triangle count against their limits.
- const shared=fixtureRanges[name]?packFixtures(data,fixtureRanges[name]):data
+ const shared=deliveryFixtures(name,data,fixtureRanges[name])
  const wire=name==='shell'||coded418.has(name)?await packShell(shared):shared
  if(wire!==data){
    const encoded=await validator.validateBytes(wire)

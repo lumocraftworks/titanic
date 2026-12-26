@@ -580,23 +580,23 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1237,E,starboard,109.400,-8.785,E046,0.152,,,Lining opened
 1238,D,port,110.300,-5.629,D022 D073,0.712,,,Lining opened
 1239,D,starboard,110.300,-5.629,D024 D074,0.712,,,Lining opened
-1240,F,port,110.300,-11.599,F048,0.152,,,Lining opened
+1240,F,port,110.300,-11.599,F049,6.545,,,Lining opened
 1241,D,port,110.300,-6.349,D022 D073,0.712,,,Lining opened
-1244,F,starboard,110.300,-11.599,F052,0.152,,,Lining opened
+1244,F,starboard,110.300,-11.599,F051,6.545,,,Lining opened
 1245,D,starboard,110.300,-6.349,D024 D074,0.712,,,Lining opened
 1248,E,port,111.200,-8.792,E031,0.152,,,Recessed through port
 1249,E,starboard,111.200,-8.792,E046,0.152,,,Recessed through port
-1253,F,port,112.100,-11.595,F048,0.152,,,Lining opened
+1253,F,port,112.100,-11.595,F048,0.052,,,Lining opened
 1254,D,port,112.100,-6.355,D022,0.712,,,Lining opened
 1257,D,port,112.100,-5.635,D022,0.712,,,Lining opened
 1258,D,starboard,112.150,-5.635,D024 D074,0.712,,,Lining opened
-1259,F,starboard,112.150,-11.595,F052,0.152,,,Lining opened
+1259,F,starboard,112.150,-11.595,F052,0.052,,,Lining opened
 1260,E,starboard,112.150,-8.795,E046,0.152,,,Recessed through port
 1261,D,starboard,112.150,-6.355,D024 D074,0.712,,,Lining opened
 1262,E,port,113.050,-8.793,E032,0.152,,,Recessed through port
-1269,F,port,113.950,-11.601,F048,0.152,,,Lining opened
+1269,F,port,113.950,-11.601,F048,0.052,,,Lining opened
 1270,D,port,113.950,-6.351,D022,0.712,,,Lining opened
-1271,F,starboard,113.950,-11.601,F052,0.152,,,Lining opened
+1271,F,starboard,113.950,-11.601,F052,0.052,,,Lining opened
 1272,D,port,113.950,-5.641,D022,0.712,,,Lining opened
 1273,E,starboard,113.950,-8.791,E046,0.152,,,Recessed through port
 1275,E,port,114.850,-8.789,E032,0.152,,,Recessed through port
@@ -605,18 +605,18 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1281,E,starboard,115.800,-8.796,E046,0.152,,,Recessed through port
 1282,D,starboard,115.800,-5.636,D078,0.712,,,Lining opened
 1283,D,port,115.800,-6.356,D077,0.712,,,Lining opened
-1286,F,starboard,115.800,-11.596,F052,0.152,,,Lining opened
+1286,F,starboard,115.800,-11.596,F052,0.052,,,Lining opened
 1287,D,starboard,115.800,-6.356,D078,0.712,,,Lining opened
-1288,F,port,116.700,-11.604,F048,0.152,,,Lining opened
+1288,F,port,116.700,-11.604,F048,0.052,,,Lining opened
 1291,E,port,117.600,-8.792,E032,0.152,,,Recessed through port
 1292,D,port,117.600,-6.352,D077,0.712,,,Lining opened
 1293,D,starboard,117.600,-6.352,D078,0.712,,,Lining opened
 1294,E,starboard,117.600,-8.792,E046,0.152,,,Recessed through port
 1295,D,port,117.600,-5.632,D077,0.712,,,Lining opened
 1296,D,starboard,117.600,-5.632,D078,0.712,,,Lining opened
-1297,F,port,118.500,-11.600,F048,0.152,,,Lining opened
+1297,F,port,118.500,-11.600,F048,0.052,,,Lining opened
 1298,E,port,118.500,-8.790,E032,0.152,,,Recessed through port
-1305,F,port,119.450,-11.598,F048,0.152,,,Lining opened
+1305,F,port,119.450,-11.598,F048,0.052,,,Lining opened
 1306,D,port,119.450,-6.358,D077,0.712,,,Lining opened
 1307,D,starboard,119.450,-6.358,D078,0.712,,,Lining opened
 1308,E,port,119.450,-8.788,E032,0.152,,,Recessed through port

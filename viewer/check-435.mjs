@@ -4,7 +4,8 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {Group,Vector3,Raycaster} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {packFixtures} from './pack-fixtures.mjs'
+import {verifyShell} from './pack-shell.mjs'
+import {packFixtures,deliveryFixtures} from './pack-fixtures.mjs'
 import {expandFixtures} from './expand-fixtures.js'
 import {nav} from './walk.js'
 import {doorSystem} from './doors.js'
@@ -32,7 +33,7 @@ for(const [pack,rows] of Object.entries(records)){
  const leaf=rows.filter(r=>r.variant.startsWith('glass-'))
  const src=readFileSync('dist/form/'+pack+'.glb')
  const first=packFixtures(src,fixed),all=packFixtures(src,rows)
- if(process.argv.includes('--published'))assert(all.equals(readFileSync('dist/pages/explore/'+pack+'.glb')))
+ if(process.argv.includes('--published'))await verifyShell(deliveryFixtures(pack,src,rows),readFileSync('dist/pages/explore/'+pack+'.glb'))
  assert(size(first)<size(src)&&size(all)<=size(first),pack)
  const a=await bind(src),b=await bind(all)
  assert.deepEqual(a.userData.doors.map(o=>o.ranges),b.userData.doors.map(o=>o.ranges))

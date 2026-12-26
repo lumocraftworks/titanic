@@ -50,6 +50,8 @@ const doors=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(doors.blocks)
 let trips=0
 try{
+ for(const d of doors.leaves.filter(d=>d.gate508))assert(doors.set(d,true))
+ doors.advance(1)
  for(const id of ids){
    const [k,a,b,l,r,label]=nav.lowerRooms[id-1],side=Math.sign(l)
    for(const s of id===169?[110.92,114.02]:[(a+b)/2]){
@@ -73,7 +75,8 @@ try{
        doors.advance(1)
        assert(!clear(leaf.x,-s,k))
      }
-     go(4.32,109.12)
+     go(6.91,110.11)
+     go(4.32,110.11)
      go(4.32,s)
      pass(1,6.39)
      if(id===169){
@@ -82,7 +85,8 @@ try{
      }else go(12.50,s)
      go(6.39,s)
      pass(-1,4.32)
-     go(4.32,109.12)
+     go(4.32,110.11)
+     go(6.91,110.11)
      go(6.91,109.12)
      trips++
    }
@@ -91,13 +95,14 @@ try{
 }finally{useDoorCollision(null)}
 console.log(rays,'range and bench probes and',trips,'saloon round trips passed')
 
-// Separate the open service throat from the two moving galley doors.
+// The former open throat is now closed. Enter at X162, then turn to the galley.
 const links=JSON.parse(readFileSync('docs/spaces/manifest.json')).links
-assert.equal(links[1076].kind,'threshold')
+assert.equal(links[1076].kind,'review')
 assert.equal(links[1077].kind,'review')
-assert(clear(4.32,-109.74,'m')&&!clear(10,-109.74,'m'))
+assert(!clear(4.32,-109.74,'m')&&!clear(10,-109.74,'m'))
 const records=readFileSync('docs/spaces/doors32.csv','utf8').split('\n').filter(r=>r.includes('F Deck · Third-class galley,')||r.includes('F Deck · Third-class galley · aft entrance,'))
 // Assembly numbers follow export order. Verify both actual leaves instead.
+assert.deepEqual(records.map(row=>row.split(',')[6]),['X1853','X1854'])
 assert.equal(new Set(records.map(r=>r.split(',')[0])).size,2)
 assert.deepEqual(records.map(r=>r.split(',').slice(1,5)),[
  ['LowerLeaf','F Deck · Third-class galley','5.240','110.920'],

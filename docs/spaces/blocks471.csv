@@ -2,7 +2,7 @@ file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_ma
 after-deck-weather,504036,249141,254895,26,-255,27,-175,after-deck-service
 after-deck-service,263668,59068,204600,3,-46,3,-46,
 amidships-deck-main,314297,128972,185325,0,0,2,-90,after-deck-service
-bridge-deck-upper,284366,140182,144184,9,-132,22,1015,after-deck-fit-g19 after-deck-service after-deck-weather amidships-deck-main amidships-deck-prom
+bridge-deck-upper,284403,140742,143661,8,1,21,1234,after-deck-fit-g19 after-deck-service after-deck-weather amidships-deck-main amidships-deck-prom
 amidships-deck-prom,222374,95906,126468,0,0,4,62,after-deck-service after-deck-weather amidships-deck-main
 bridge-deck-fit-bath4,158700,39229,119471,0,0,0,0,
 bridge-deck-fit-bath5,102186,29978,72208,0,0,0,0,

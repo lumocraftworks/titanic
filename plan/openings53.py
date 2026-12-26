@@ -80,8 +80,6 @@ def disposition(gate):
         return 'Estimated access reservation'
     if gate['grade'] in ('model · 14b · inferred', 'model · B suite fit inferred'):
         return 'Open circulation in model'
-    if gate['id']=='X1077':
-        return 'Open circulation in model'
     if gate['id'] in ('X1599','X1600'):
         return 'Side passage closure unresolved'
     if gate['id']=='X369':

@@ -1,4 +1,4 @@
-"""F Deck dining and bath passages. Hand-worked lateral pattern, studies 287, 305, 327, 333, 488, 500 and 504."""
+"""F Deck dining and bath passages. Hand-worked lateral pattern, studies 287, 305, 327, 333, 488, 500, 504 and 508."""
 from fittings import Parts
 
 # Centre off the centreline, clear width, height. Published secondary
@@ -68,7 +68,7 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     from doors29 import record,leaves
     narrow=study==327
     low=study==488
-    covered=study in (327,333,488,500,504)
+    covered=study in (327,333,488,500,504,508)
     width,height=(OUTER_WIDTH,OUTER_HEIGHT) if narrow else (WIDTH,HEIGHT)
     travel=width+RUNOUT
     if low:height=C_HEIGHT
@@ -97,7 +97,7 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     f=Parts(batches,'SaloonGuide',region,(x,c,z),(-sign,0))
     if covered:
         f.box('iron',0,0,height+SILL,width,.15,.064)
-        depth=.032 if study in (333,488,500,504) else .014
+        depth=.032 if study in (333,488,500,504,508) else .014
         f.box('iron',-travel/2,side*OFFSET,-depth,outer+travel+.082,.12,SILL-COVER+depth)
         f.box('iron',-travel/2,side*OFFSET,SILL-COVER,outer+travel+.082,.12,COVER)
     else:f.box('iron',-travel/2,side*OFFSET,.004,outer+travel+.082,.12,.014)
@@ -113,7 +113,7 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     for h in [.115,height-.1162]:
         f.rod('buff',(U,V,h-.032),(U,V,h+.032),.049,True,12)
     f.rod('buff',(U,V,.245),(U,V,.292),.033,True,6)
-    for h in ([2.05] if low else [2.10] if study in (333,500,504) else [2.10,2.31]):
+    for h in ([2.05] if low else [2.10] if study in (333,500,504,508) else [2.10,2.31]):
         f.box('iron',U-.115,side*.16,h,.04,.24,.043,True)
         f.box('iron',U-.055,V,h,.18,.055,.043,True)
     a=half+(.045 if study in (500,504) else .061 if study in (333,488) else .094)

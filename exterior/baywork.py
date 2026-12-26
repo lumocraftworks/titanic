@@ -107,9 +107,9 @@ def repeat(q,batches,deck,curve):
             run('A',x,start,end,2.686,stops)
         for level,x,rows in [('A',8.6,[FORWARD]),('A',9.05,[AFTER]),('B',8.06,LOBBY),('T',7.65,[(58.23,.84)])]:
             for s,r in rows:casing(level,x,s,2*r,2.17)
-        # B. Follow the boarding lobby step, preserving the single starboard door.
+        # 510. Clip the skirting around both 1.75 m openings at station 61.86.
         a,b,c,inner,lobby,_=q.privateB
-        run('B',lobby+.064,55.742,b,2.55,stops_for(LOBBY)+[(61.81,63.67)])
+        run('B',lobby+.064,55.742,b,2.55,stops_for(LOBBY)+[(60.94,62.78)])
         run('B',inner,b,c,2.55,[(66.32,67.28),(76.97,77.93)])
         doors=[(57.78,59.22),(60.48,61.92)]
         if side>0:doors.append((77.26,78.14))

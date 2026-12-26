@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 765" role="img" aria-labelledby="title desc">
+<title id="title">Boarding lobby doors on B Deck</title>
+<desc id="desc">As on court exhibit 14b, the bow is right and port is above. All four pairs swing toward the boarding spaces. An enlarged detail shows the bevel and gap between the closed aft leaves.</desc>
+<defs>
+ <g id="pair" fill="none" stroke="currentColor">
+  <path d="M-65.76 -5.2v-65.6M65.76 -5.2v-65.6" stroke-width="6"/>
+  <path d="M-.16 -5.2A65.6 65.6 0 0 0 -65.76 -70.8M.16 -5.2A65.6 65.6 0 0 1 65.76 -70.8" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="-65.76" cy="-5.2" r="5" stroke-width="3" fill="#fffdf6"/>
+  <circle cx="65.76" cy="-5.2" r="5" stroke-width="3" fill="#fffdf6"/>
+ </g>
+ <g id="front">
+  <path d="M70 0H122M262 0H540M674.4 0H722" fill="none" stroke="#243f50" stroke-width="10"/>
+  <use href="#pair" x="192" color="#047764"/>
+  <use href="#pair" transform="translate(607.2 0) scale(.948 .948)" color="#547592"/>
+ </g>
+</defs>
+<rect width="1160" height="765" fill="#faf8ef"/>
+<g font-family="Arial,sans-serif" fill="#173d4e" font-size="18">
+ <text x="70" y="51" font-size="16" letter-spacing="3">510    /    B DECK     •     FORWARD FIRST-CLASS ENTRANCE</text>
+ <text x="70" y="105" font-family="Georgia,serif" font-size="40">Four pairs open toward the ship’s sides</text>
+ <path d="M70 136H1090" stroke="#c5c4b6"/>
+ <text x="70" y="178" font-weight="bold">Lobby plan</text>
+ <text x="562" y="178">Bow</text>
+ <path d="M612 172H715m-13-7 13 7-13 7" stroke="#173d4e" stroke-width="2" fill="none"/>
+ <path d="M70 220H722V320H70ZM70 460H722V560H70Z" fill="#e1ede9"/>
+ <use href="#front" y="320"/><use href="#front" transform="translate(0 460)scale(1 -1)"/>
+ <g text-anchor="middle">
+  <text x="396" y="270">Port boarding space</text>
+  <text x="396" y="516">Starboard boarding space</text>
+  <text x="396" y="392" font-size="23" font-family="Georgia,serif">First-class entrance</text>
+  <text x="192" y="371" font-weight="bold" fill="#047764">Aft pairs</text>
+  <text x="192" y="407">61.86 m</text>
+  <text x="607" y="371" font-weight="bold" fill="#547592">Forward pairs</text>
+  <text x="607" y="407">56.67 m</text>
+ </g>
+ <path d="M765 174V589" stroke="#c5c4b6"/>
+ <text x="808" y="178" font-weight="bold">Aft meeting edges</text>
+ <text x="808" y="224">Outboard face</text>
+ <path d="M808 252H940L929.17 512H808M1090 252H956L966.83 512H1090" fill="#b5d8cf" stroke="#047764" stroke-width="2"/>
+ <path d="M940 242V225H956V242" stroke="#173d4e" fill="none"/>
+ <text x="970" y="232">4 mm</text>
+ <g font-size="17">
+  <text x="828" y="371">65 mm</text>
+  <text x="828" y="395">timber</text>
+  <text x="986" y="371">1 in 24</text>
+  <text x="986" y="395">bevel</text>
+ </g>
+ <text x="808" y="550">Inboard face</text>
+ <text x="808" y="589" font-size="16">Detail enlarged · doors closed</text>
+ <text x="70" y="590" font-size="16">Longitudinal positions to scale · width compressed between walls</text>
+ <path d="M70 625H1090" stroke="#c5c4b6"/>
+ <text x="70" y="669">Court exhibit 14b shows the swing direction. The section through the meeting edges is a fitted reconstruction.</text>
+ <text x="70" y="709">Each 1.75 m aft opening includes two 820 mm leaves, a 4 mm joint and 53 mm at each jamb.</text>
+</g>
+</svg>

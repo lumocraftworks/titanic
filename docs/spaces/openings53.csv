@@ -539,7 +539,6 @@ X1067,Moving assembly,E,-21.65,0,Trimmers’ watch · forward,E002 E114,Inquiry 
 X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
 X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,inferred,,,,Centreline
 X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · forward door · comparative plan,1019,LowerLeaf,,No reflected match
-X1077,Open circulation in model,F,109.74,4.32,Galley and bakery approach,F051 F046,model · saloon to galley passage · historical width uncertain,,,,No reflected match
 X1081,Moving assembly,G,20.0,6.59,Sea post office,G015 G014,model · office entrance inferred,941,LowerLeaf,,No reflected match
 X1082,Estimated access reservation,G,39.8578,7.97,No. 5 forward coal pocket,G023 G022,inferred,,,,No reflected match
 X1083,Moving assembly,G,125.79,-12.86,Engineer store,G038,model · comparative G store division · fit inferred,984,LowerLeaf,X1259,Matching families
@@ -1046,3 +1045,5 @@ X1847,Moving assembly,F,28.5772,4.03,Third-class cabin beside casing · starboar
 X1848,Moving assembly,F,32.2348,4.03,Third-class cabin beside casing · starboard 3,F101 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1613,LowerLeaf,X1843,Matching families
 X1849,Moving assembly,F,33.1492,4.03,Third-class cabin beside casing · starboard 4,F102 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1614,LowerLeaf,X1844,Matching families
 X1850,Moving assembly,F,36.8068,4.03,Third-class cabin beside casing · starboard 5,F103 F012,"Comparative F · inboard range · assignment, doors and tiers inferred",1615,LowerLeaf,,No reflected match
+X1853,Moving assembly,F,110.92,5.24,Third-class galley · forward,F051 F052,Comparative F · galley side doors · swings inferred,929,LowerLeaf,,No reflected match
+X1854,Moving assembly,F,114.02,5.24,Third-class galley · aft,F051 F052,Comparative F · galley side doors · swings inferred,1371,LowerLeaf,,No reflected match

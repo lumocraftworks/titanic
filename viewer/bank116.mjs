@@ -1,3 +1,4 @@
+import {crew509} from './marks509.mjs'
 import {linen505} from './marks505.mjs'
 import {marks497} from './marks497.mjs'
 import {marks485} from './marks485.mjs'
@@ -28,6 +29,7 @@ const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
  ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise]),
+ ...crew509.map(([,k,s,d,,,room])=>['E',k,s,d,room]),
  ...linen505.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks497.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks485.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
@@ -130,7 +132,11 @@ export async function inspectBank(level,ids,regions,margin=.2){
     const inset=level==='N'?.075:level==='E'&&!across?.095:.055
     for(let j=0;j<=32;j++){
       const along=across?a+.055+(b-a-.11)*j/32:l+inset+(r-l-2*inset)*j/32
-      const X=across?line:along,S=across?along:line
+      // 508. At J the inboard corner of each service bay steps around
+      // the new lateral doorway. Trace both legs of that return.
+      const jog=(i===166||i===169)
+      const X=across?(jog&&entry&&along<110.453?hand*7.507:line):along
+      const S=across?along:(jog&&sign<0&&Math.abs(along)<7.507?110.453:line)
       const dx=across?sign:0,ds=across?0:sign
       const inner=level==='N'?.075:.05
       const u=X-inner*dx,v=S-inner*ds
@@ -158,7 +164,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
           // The mail stair foot closes 50 mm forward of its station on the sorting side.
           const crewEnd=!across&&((i===212&&sign<0&&X<7.34)||([211,214].includes(i)&&sign>0&&Math.abs(X)<7.85))
           // The N rooms share the landing's 80 mm forward wall.
-          const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
+          const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&S===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
                      !across&&sign<0&&(i===172&&X<7.34) ? .040 : .037
           const checkFace=height=>probe(wall,X+dx*offset,S+ds*offset,height,d*dx,d*ds,0)

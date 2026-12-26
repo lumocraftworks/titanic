@@ -49,7 +49,8 @@ Object.assign(views,{
  492:'start=FINNER492',493:'start=FALLEY492',494:'start=PRESS494',495:'start=BOILER6',
  496:'start=FD496',497:'start=FPORT497',498:'start=PRESS498',499:'start=BOILER5',
  500:'start=NPORT500',501:'start=EPORT501',502:'start=GRILLE502',503:'start=BOILER6',
- 504:'start=FM504',505:'start=FLINEN505',506:'start=LOCKER506',507:'start=FEEDER140'
+ 504:'start=FM504',505:'start=FLINEN505',506:'start=LOCKER506',507:'start=FEEDER140',
+ 508:'start=FGALLEY',509:'start=EPORT509',510:'start=BOARD510',511:'start=BPRESS511'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
@@ -75,7 +76,7 @@ writeFileSync(folder+'/index.html',readFileSync('site/research.html','utf8')
 console.log('Indexed',studies.length,'public studies')
 
 // The register is loaded only on demand. Keep it out of the explorer.
-const register=['reuse414','savings414','codec418','blocks426','blocks447','blocks455','blocks459','blocks463','blocks467','blocks471','blocks475','blocks479','blocks483','blocks487','compressed491','fine479','whole495','furnace503'].map(name=>{
+const register=['reuse414','savings414','codec418','blocks426','blocks447','blocks455','blocks459','blocks463','blocks467','blocks471','blocks475','blocks479','blocks483','blocks487','compressed491','fine479','whole495','furnace503','delivery511'].map(name=>{
  const csv=git('show','HEAD:docs/spaces/'+name+'.csv')
  writeFileSync(folder+'/'+name+'.csv',csv+'\n')
  return csv.split('\n').slice(1).map(line=>line.split(','))

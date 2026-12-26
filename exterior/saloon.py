@@ -29,10 +29,8 @@ def rooms(q,routes,area,solid,box):
                 solid('m',s-.048,s+.048,l,r,2.59)
             for side in (-1,1):box('shell','chalk',side*6.91,s,z+2.07,1.1,.096,.52)
         else:
-            solid('m',s-.048,s+.048,-3.74,3.74,2.59)
-            for hand in [-1,1]:
-                solid('m',s-.048,s+.048,*sorted((hand*4.90,hand*wall)),2.59)
-                box('shell','chalk',hand*4.32,s,z+2.08,1.16,.096,.51)
+            from j508 import stop as close_j
+            close_j(s,wall,solid)
         from slides287 import opening
         opening(c,sign,width/2,wall,z,routes,solid,box)
         a,b=sorted([c+sign*3.595,s])

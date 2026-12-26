@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import {coded418,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479,shared483,detail487} from './codec418.mjs'
 import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
-import {packFixtures} from './pack-fixtures.mjs'
+import {deliveryFixtures} from './pack-fixtures.mjs'
 const fixtures=JSON.parse(readFileSync('dist/form/fixtures395.json'))
 const stern=process.argv.includes('--stern-trial')
 const whole=process.argv.includes('--whole487')
@@ -27,7 +27,7 @@ const sources=new Map()
 for(const name of selected){
  const path=name+'.glb'
  const src=readFileSync('dist/form/'+path),normal=whole||stern||forward459.includes(name)||fine479.includes(name)||shared483.includes(name)||detail487.includes(name)?src:packNormals(src)
- const raw=fixtures[name]?packFixtures(normal,fixtures[name]):normal
+ const raw=deliveryFixtures(name,normal,fixtures[name])
  const packed=trial?await packShell(raw):readFileSync('dist/pages/explore/'+path)
  await verifyShell(raw,packed)
  if(stern){

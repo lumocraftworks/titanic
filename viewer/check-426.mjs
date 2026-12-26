@@ -6,7 +6,7 @@ import {brotliCompressSync,constants} from 'node:zlib'
 import {lower426,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479,shared483,detail487} from './codec418.mjs'
 import {packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
-import {packFixtures} from './pack-fixtures.mjs'
+import {deliveryFixtures} from './pack-fixtures.mjs'
 const fixtures=JSON.parse(readFileSync('dist/form/fixtures395.json'))
 const size=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
 const rows=[],earlier=new Map(),files=[]
@@ -52,7 +52,7 @@ rows.length=files.length=0
 earlier.clear()
 for(const name of [...group].sort()){
  const src=readFileSync('dist/form/'+name+'.glb'),normal=forward459.includes(name)||fine479.includes(name)||shared483.includes(name)||detail487.includes(name)?src:packNormals(src)
- const input=fixtures[name]?packFixtures(normal,fixtures[name]):normal
+ const input=deliveryFixtures(name,normal,fixtures[name])
  const data=await packShell(input),index=files.length
  const packed=size(data),before=size(input)
  assert(packed<before)

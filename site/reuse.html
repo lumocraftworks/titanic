@@ -9,7 +9,10 @@
 <h1>Object reuse</h1>
 <p>Search the ship’s geometry by model name or download file. Open a row to see where its parts occur. A matching piece can be as small as a drawer pull or the end of a bed.</p>
 <section><strong>Already in the viewer</strong><p id="saved"></p>
-<details><summary>Compare complete files</summary>
+<details id="delivery"><summary>Compare delivery choices in kB</summary>
+<p>Each row compares the same geometry with and without shared parts after mesh encoding and Brotli compression. Negative savings mean we keep the original. <a href="./?s=511">Method</a> · <a href="delivery511.csv">Exact bytes</a></p>
+<table><thead><tr><th>File</th><th>Original</th><th>Shared</th><th>Saving</th><th>In use</th></tr></thead><tbody></tbody></table></details>
+<details><summary>Earlier gzip comparison before mesh encoding</summary><p id="gzip"></p>
 <table id="verified"><thead><tr><th>File</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody></tbody></table></details></section>
 <section><strong>Lossless mesh compression</strong><p id="reduced"></p>
 <details><summary>Compare Brotli downloads</summary>
@@ -36,7 +39,7 @@
 <button id="more">Show more</button>
 <p class="links"><a href="compressed491.csv">Encoded trials</a><a href="reuse414.csv">Original candidates</a><a href="savings414.csv">Download file comparison</a><a href="codec418.csv">Download compression results</a><a href="fine479.csv">Optional files comparison</a><a href="blocks487.csv">Split detail trial</a><a href="blocks483.csv">Optional room trial</a><a href="blocks479.csv">Fine geometry trial</a><a href="blocks475.csv">Shared fittings trial</a><a href="blocks471.csv">Regional files trial</a><a href="blocks467.csv">Upper decks trial</a><a href="blocks463.csv">Stern trial</a><a href="blocks459.csv">Bow and well trial</a><a href="blocks455.csv">F Deck cabin trial</a><a href="blocks447.csv">Machinery trial</a><a href="blocks426.csv">Download lower deck trial</a></p>
 <script>
-const [all,files,codec,lower,holds,cabins,fore,stern,upper,regional,shared,detail,optional,halves,compressed,,whole]=/*register*/
+const [all,files,codec,lower,holds,cabins,fore,stern,upper,regional,shared,detail,optional,halves,compressed,,whole,,delivery]=/*register*/
 const byName=new Map(compressed.map(([family,...sizes])=>[family,sizes]))
 const encoded=all.map(row=>[...row.slice(0,7),...byName.get(row[0]),row[10]])
 const blocks=[...lower,...holds,...cabins,...fore,...stern,...upper,...regional,...shared,...detail,...optional,...halves]
@@ -44,7 +47,12 @@ const get=id=>document.getElementById(id)
 const add=(p,t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;p.append(e);return e}
 const kb=n=>(n/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})
 const sum=i=>files.reduce((n,r)=>n+Number(r[i]),0)
-get('saved').textContent='Shared washstands, tubs, bed frames and wardrobes save '+kb(sum(3))+' kB across '+files.length+' complete files in the gzip comparison. Each walk loads a subset. The site also uses Brotli, so transfer sizes vary.'
+get('saved').textContent='Sharing washstands, tubs, bed frames and wardrobes saves '+kb(delivery.reduce((n,r)=>n+Number(r[2])-Number(r[6]),0))+' kB across '+delivery.length+' files in the Brotli test. Each walk loads a subset.'
+for(const [file,,plain,shared,saved,choice] of delivery){
+ const tr=add(get('delivery').querySelector('tbody'),'tr')
+ for(const value of [file,kb(plain),kb(shared),kb(saved),choice])add(tr,'td',value)
+}
+get('gzip').textContent='Applying sharing everywhere would save '+kb(sum(3))+' kB across '+files.length+' complete files in the gzip comparison. Each walk loads a subset. The site also uses Brotli, so transfer sizes vary.'
 get('reduced').textContent='Encoding positions and indices saves '+kb(codec.reduce((n,r)=>n+Number(r[3]),0))+' kB across '+codec.length+' Brotli files. The earlier gzip estimates overlap with this saving. Compare them separately.'
 const trialSum=i=>blocks.reduce((n,r)=>n+Number(r[i]),0)
 get('trial').textContent='Among '+blocks.length+' files in eleven separate trials, reusing identical data across files could save '+kb(trialSum(7))+' kB if every dependency were already in memory. These files still load independently.'

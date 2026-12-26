@@ -1,5 +1,8 @@
 // Browser parse and feedback check. Run after npm run build -- --static.
 // Keep network time separate. Compare the same GLB before and after reuse.
+import {packShell} from './pack-shell.mjs'
+import {packFixtures} from './pack-fixtures.mjs'
+const compare=process.argv.includes('--comparison511')
 import {build} from 'esbuild'
 import {packNormals} from './pack-normals.mjs'
 import {chromium} from 'playwright'
@@ -8,7 +11,8 @@ import assert from 'node:assert/strict'
 const wardrobe=process.argv.find(v=>v.startsWith('--wardrobe='))?.split('=')[1]
 if(wardrobe)assert(['4','5','6','8'].includes(wardrobe))
 const pack=wardrobe?'room-bridge-392-'+wardrobe:process.argv.includes('--b-deck')?'bridge-deck-fit-b6':'room-bridge-2'
-const fixture=JSON.parse(readFileSync('dist/form/fixtures395.json'))[pack].find(f=>wardrobe?f.variant.startsWith('glass-')&&f.owner.endsWith('.iron'):f.variant==='basin'&&f.owner.endsWith('.chalk'))
+const records=JSON.parse(readFileSync('dist/form/fixtures395.json'))[pack]
+const fixture=records.find(f=>wardrobe?f.variant.startsWith('glass-')&&f.owner.endsWith('.iron'):f.variant==='basin'&&f.owner.endsWith('.chalk'))
 const {outputFiles}=await build({bundle:true,write:false,stdin:{resolveDir:process.cwd(),contents:`
  import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
  import {Vector3,Raycaster,DoubleSide} from 'three'
@@ -49,12 +53,13 @@ try{
  const page=await browser.newPage({viewport:{width,height:800},hasTouch:width===390})
  const sizes={}
  for(const [id,root] of [['original','dist/form'],['shared','dist/pages/explore']]){
-   let body=readFileSync(root+'/'+pack+'.glb')
-   if(id==='original'&&pack.includes('-deck-'))body=packNormals(body)
+   let body=readFileSync((compare?'dist/form':root)+'/'+pack+'.glb')
+   if((compare||id==='original')&&pack.includes('-deck-'))body=packNormals(body)
+   if(compare)body=await packShell(id==='shared'?packFixtures(body,records):body)
    sizes[id]=body.length
    await page.route('http://localhost/'+id,route=>route.fulfill({body,headers:{'access-control-allow-origin':'*'}}))
  }
- assert(sizes.shared<sizes.original)
+ if(!compare)assert(sizes.shared<sizes.original)
  await page.route('http://localhost/',route=>route.fulfill({contentType:'text/html',body:'<title>Fixture test</title>'}))
  await page.goto('http://localhost/')
  await page.addScriptTag({content:outputFiles[0].text})

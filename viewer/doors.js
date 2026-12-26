@@ -13,7 +13,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    }
    return false
  }
- const leaves=schedule.map(d=>({...d,hx:d.x-d.ux*d.w/2,hs:d.hingeStation??(d.s-d.us*d.w/2),
+ const leaves=schedule.map(d=>({...d,hx:d.hingeX??(d.x-d.ux*d.w/2),hs:d.hingeStation??(d.s-d.us*d.w/2),
    angle:0,open:false,progress:0,dx:d.ux,ds:d.us}))
  const families=new Map()
  for(const d of leaves){
@@ -211,7 +211,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170')||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508)||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

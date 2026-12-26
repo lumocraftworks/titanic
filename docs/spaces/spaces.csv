@@ -455,11 +455,11 @@ F044,F,Uptake and dining access 79.26,R,79.26,94.5,-3.38,3.38,-11.2776,plan enve
 F045,F,Third-class after dining saloon · port,P,94.5,109.74,-14,-3.38,-11.2776,plan envelope,X158 X161 X229 X230 X882 X971 X972 X973
 F046,F,Third-class after dining saloon · starboard,P,94.5,109.74,3.38,14,-11.2776,plan envelope,X159 X162 X883 X1004 X1005 X1006 X1077 X1078
 F047,F,Uptake and dining access 94.5,R,94.5,109.74,-3.38,3.38,-11.2776,plan envelope,X084 X085 X322 X882 X883 X1144
-F048,F,Third-class stewards,C,109.74,120.0172,-14,-6,-11.2776,estimate,X191 X974
-F049,F,Pantry and stewards’ approach,S,109.74,120.0172,-6,-3,-11.2776,estimate,X191 X233 X234
+F048,F,Third-class stewards,C,110.453,120.0172,-14,-5.24,-11.2776,Comparative F · fitted service return and casing width,X191 X974
+F049,F,Pantry and stewards’ approach,S,109.74,120.0172,-5.24,-3,-11.2776,Comparative F · fitted service return and casing width,X161 X191 X233 X234
 F050,F,No. 1 casing,V,109.74,120.0172,-3,3,-11.2776,plan envelope,
-F051,F,Galley and bakery approach,S,109.74,120.0172,3,6,-11.2776,estimate,X1077
-F052,F,Third-class galley,S,109.74,120.0172,6,14,-11.2776,estimate,X1007 X1078
+F051,F,Galley and bakery approach,S,109.74,120.0172,3,5.24,-11.2776,Comparative F · fitted service return and casing width,X162 X1077 X1853 X1854
+F052,F,Third-class galley,S,110.453,120.0172,5.24,14,-11.2776,Comparative F · fitted service return and casing width,X1007 X1078 X1853 X1854
 F053,F,Engineering officers,C,120.0172,141.0484,-14,-6,-11.2776,estimate,X193 X194
 F054,F,Reciprocating engine casing,V,120.0172,141.0484,-6,6,-11.2776,plan envelope,
 F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X282 X283

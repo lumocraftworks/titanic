@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" role="img" aria-labelledby="title desc">
+<title id="title">Service returns at bulkhead J</title>
+<desc id="desc">From either side of the third-class dining saloon, walk aft through a sliding plate, turn inward, then turn aft into a service alley. Both galley entrances remain on the inboard wall.</desc>
+<rect width="1060" height="520" fill="#faf7ef"/>
+<g fill="#193845" font-family="system-ui,sans-serif">
+<text x="48" y="43" font-size="25" font-weight="650">508   /   The service routes through J</text>
+<text x="48" y="82">PORT</text><text x="530" y="82" text-anchor="middle">↑ FORWARD</text><text x="1012" y="82" text-anchor="end">STARBOARD</text>
+<g transform="translate(530 195) scale(35)" stroke="#193845" stroke-width=".073" fill="none">
+<g id="passage">
+<path d="M0 0H6.453M7.367 0H13.32V5.30H5.24V4.71M5.24 3.85V1.61M5.24 .75V.713H7.507V0M3.44 0V5.30"/>
+<path d="M7.463 -.115H8.45" stroke="#b34b27" stroke-width=".115"/>
+<path d="M6.91 -1.92V.37H4.32V5.30" stroke="#00776e" stroke-width=".085" stroke-dasharray=".19 .08"/>
+<path d="M8.534 -1.18V.21" stroke="#936598" stroke-dasharray=".13 .05"/>
+<path d="M4.05 -.22L4.59 .22M4.05 .22L4.59 -.22" stroke="#b34b27"/>
+</g>
+<path d="M0 0H-6.453M-7.367 0H-13.32V5.30M-13.32 3.47H-5.24V2.165M-5.24 1.305V.713H-7.507V0M-3.44 0V5.30"/>
+<path d="M-7.463 -.115H-8.45" stroke="#b34b27" stroke-width=".115"/>
+<path d="M-6.91 -1.92V.37H-4.32V5.30" stroke="#00776e" stroke-width=".085" stroke-dasharray=".19 .08"/>
+<path d="M-8.534 -1.18V.21" stroke="#936598" stroke-dasharray=".13 .05"/>
+<path d="M-4.05 -.22L-4.59 .22M-4.05 .22L-4.59 -.22" stroke="#b34b27"/>
+<g fill="#dbe5e7" stroke-width=".04"><rect x="8.63" y="1.02" width="1.28" height="3.12"/><rect x="11.145" y="1.04" width=".95" height="3.08"/></g>
+<path stroke="#00776e" stroke-width=".085" d="M4.32 1.18H6.28M4.32 4.28H6.28M-4.32 1.735H-6.28"/>
+</g>
+<g text-anchor="middle" font-size="16">
+<text x="530" y="115">Third-class after dining saloon</text>
+<text x="288" y="115">X161</text><text x="772" y="115">X162</text>
+<text x="530" y="230">Bulkhead J</text>
+<text x="530" y="293">No. 1 casing</text>
+<text x="184" y="267">Service bay</text><text x="164" y="367">Stewards</text>
+<text x="790" y="242">X1853</text><text x="790" y="352">X1854</text>
+<text x="901" y="367">Galley</text>
+</g>
+<path stroke="#193845" stroke-width="2" d="M48 420V428H118V420M83 420V428"/>
+<text x="128" y="432">2 m</text>
+<text x="234" y="432" fill="#00776e">Routes at ±6.91 m</text>
+<text x="482" y="432" fill="#936598">Table at ±8.53 m</text>
+<text x="733" y="432" fill="#b34b27">× Former openings at ±4.32 m</text>
+<text x="48" y="467" font-size="15">The two port and starboard passages are fitted to existing spaces. The exact door offsets remain uncertain.</text>
+<text x="48" y="497" font-size="14">Sources   ·   1912 inquiry, US printing p. 14   /   comparative F Deck plate   /   lateral-door table no. 9</text>
+</g></svg>

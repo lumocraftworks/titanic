@@ -538,7 +538,8 @@ roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.
 // Link the port fan gangway back through the forward dining aisle.
 roundTrip([[-6.91,79.88,"m"],[-6.91,91.905,"m"]])
-roundTrip([[6.91,97.095,'m'],[6.91,109.12,'m']])
+for(const j of [-1,1])roundTrip([[j*6.91,97.095,'m'],[j*6.91,109.12,'m'],[j*6.91,110.11,'m'],
+ [j*4.32,110.11,'m'],[j*4.32,119.3,'m']])
 // Trace the turn from each forecastle stair across the full crew approach.
 // Without the overlap a decimetre rounding tie can isolate the entire mess circuit.
 for(const hand of [-1,1])roundTrip([[hand*p.stair_offset,6.3,'W'],

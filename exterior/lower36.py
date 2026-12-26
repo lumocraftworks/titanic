@@ -179,7 +179,8 @@ class Wing:
                 end=r-1.15
             label=self.room(u,v,l,r,name,start+[(lane,approach),(end,approach)])
             if not existing:
-                self.side(l,u,s-.43);self.side(l,s+.43,v)
+                begin=110.49 if self.k=="m" and name=="Pantry service bay" else u
+                self.side(l,begin,s-.43);self.side(l,s+.43,v)
             self.opening(s,l,True,1,label)
             if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
                 fit_third(self,u,v,l,r)
@@ -397,7 +398,8 @@ def service(ctx):
         a,b=109.74,119.86
         w.slab(a,b,3.44,5.24)
         w.side(3.44,a,b);w.end(b,3.44,5.24)
-        start=[(6.91,109.12),(4.32,109.12)]
+        from j508 import approach
+        start=approach(w)
         w.path(start+[(4.32,119.3)])
         if hand==1:
             # The F sheet shows two independent door strokes on the
@@ -407,7 +409,7 @@ def service(ctx):
             w.side(13.32,a,115.04)
             w.wall(a-.048,a+.048,w.q.passage['saloon']['wall'],13.32)
             w.end(115.04,5.24,13.32)
-            for u,v in [(a,front-.43),(front+.43,back-.43),(back+.43,115.04)]:
+            for u,v in [(front+.43,back-.43),(back+.43,115.04)]:
                 w.side(5.24,u,v)
             label=w.room(a,115.04,5.24,13.32,'Third-class galley',start+[(4.32,front),(6.39,front)])
             w.opening(front,5.24,True,1,label)

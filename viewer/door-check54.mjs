@@ -56,6 +56,16 @@ for(const d of sys.leaves){
      return p.level===a.level&&Math.hypot(p.x-a.x,p.y-a.y)<.001
    })
    if(!options[0])turn++
+   // 508. On J's service side the 360 mm probe is still beside the
+   // projecting jamb. Test the full dogleg from that same position,
+   // out to the longitudinal alley and back, before recording a failure.
+   if(d.gate508&&-a.y>109.74&&!options.some(Boolean)){
+     const p={...a},x=Math.sign(a.x)*4.32,y=-110.11
+     options.push([[a.x,y],[x,y],[a.x,y],[a.x,a.y]].every(([u,v])=>{
+       move(p,u-p.x,v-p.y)
+       return p.level===a.level&&Math.hypot(p.x-u,p.y-v)<.001&&clear(p.x,p.y,a.level)
+     }))
+   }
    if(!options.some(Boolean))returns.push([a.level,d.family,JSON.stringify(d.label.replaceAll('"','""')),d.x.toFixed(3),d.s.toFixed(3),dir])
    for(const pace of [1,3,6]){
      const p={...a}
@@ -72,7 +82,7 @@ for(const d of sys.leaves){
 }
 useDoorCollision(null)
 assert.deepEqual(issues,[])
-assert.deepEqual(counts,{closed:1217,target:2434,released:1217,cross:2434})
+assert.deepEqual(counts,{closed:1219,target:2438,released:1219,cross:2438})
 console.log('Walkable door checks',counts)
 results()
 

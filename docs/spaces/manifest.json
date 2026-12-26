@@ -31494,58 +31494,34 @@
    "name": "Third-class stewards",
    "kind": "C",
    "box": [
-    109.74,
+    110.453,
     120.0172,
     -14,
-    -6
+    -5.24
    ],
    "strip": [
     [
      109.74,
-     -13.9,
-     -6,
+     -14,
+     -7.507,
      -13.214
     ],
     [
-     111.2082,
-     -13.9,
-     -6,
-     -13.2197
+     110.453,
+     -14,
+     -7.507,
+     -13.2168
     ],
     [
-     112.6763,
-     -13.9,
-     -6,
-     -13.2212
-    ],
-    [
-     114.1445,
-     -13.9,
-     -6,
-     -13.2178
-    ],
-    [
-     115.6127,
-     -13.9,
-     -6,
-     -13.2144
-    ],
-    [
-     117.0809,
-     -13.9,
-     -6,
-     -13.211
-    ],
-    [
-     118.549,
-     -13.9,
-     -6,
-     -13.2076
+     110.4531,
+     -14,
+     -5.24,
+     -13.2168
     ],
     [
      120.0172,
-     -13.9,
-     -6,
+     -14,
+     -5.24,
      -13.2041
     ]
    ],
@@ -31553,8 +31529,14 @@
     "X191",
     "X974"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Comparative F · fitted service return and casing width",
+   "group": "D038",
+   "returnBox": [
+    109.74,
+    110.453,
+    -14,
+    -7.507
+   ]
   },
   {
    "id": "F049",
@@ -31564,66 +31546,49 @@
    "box": [
     109.74,
     120.0172,
-    -6,
+    -5.24,
     -3
    ],
    "strip": [
     [
      109.74,
-     -6,
+     -7.507,
      -3,
      -13.214
     ],
     [
-     111.2082,
-     -6,
+     110.453,
+     -7.507,
      -3,
-     -13.2197
+     -13.2168
     ],
     [
-     112.6763,
-     -6,
+     110.4531,
+     -5.24,
      -3,
-     -13.2212
-    ],
-    [
-     114.1445,
-     -6,
-     -3,
-     -13.2178
-    ],
-    [
-     115.6127,
-     -6,
-     -3,
-     -13.2144
-    ],
-    [
-     117.0809,
-     -6,
-     -3,
-     -13.211
-    ],
-    [
-     118.549,
-     -6,
-     -3,
-     -13.2076
+     -13.2168
     ],
     [
      120.0172,
-     -6,
+     -5.24,
      -3,
      -13.2041
     ]
    ],
    "access": [
+    "X161",
     "X191",
     "X233",
     "X234"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Comparative F · fitted service return and casing width",
+   "group": "D038",
+   "returnBox": [
+    109.74,
+    110.453,
+    -7.507,
+    -5.24
+   ]
   },
   {
    "id": "F050",
@@ -31698,63 +31663,48 @@
     109.74,
     120.0172,
     3,
-    6
+    5.24
    ],
    "strip": [
     [
      109.74,
      3,
-     6,
+     7.507,
      -13.214
     ],
     [
-     111.2082,
+     110.453,
      3,
-     6,
-     -13.2197
+     7.507,
+     -13.2168
     ],
     [
-     112.6763,
+     110.4531,
      3,
-     6,
-     -13.2212
-    ],
-    [
-     114.1445,
-     3,
-     6,
-     -13.2178
-    ],
-    [
-     115.6127,
-     3,
-     6,
-     -13.2144
-    ],
-    [
-     117.0809,
-     3,
-     6,
-     -13.211
-    ],
-    [
-     118.549,
-     3,
-     6,
-     -13.2076
+     5.24,
+     -13.2168
     ],
     [
      120.0172,
      3,
-     6,
+     5.24,
      -13.2041
     ]
    ],
    "access": [
-    "X1077"
+    "X162",
+    "X1077",
+    "X1853",
+    "X1854"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Comparative F · fitted service return and casing width",
+   "group": "D038",
+   "returnBox": [
+    109.74,
+    110.453,
+    5.24,
+    7.507
+   ]
   },
   {
    "id": "F052",
@@ -31762,67 +31712,51 @@
    "name": "Third-class galley",
    "kind": "S",
    "box": [
-    109.74,
+    110.453,
     120.0172,
-    6,
+    5.24,
     14
    ],
    "strip": [
     [
      109.74,
-     6,
-     13.9,
+     7.507,
+     14,
      -13.214
     ],
     [
-     111.2082,
-     6,
-     13.9,
-     -13.2197
+     110.453,
+     7.507,
+     14,
+     -13.2168
     ],
     [
-     112.6763,
-     6,
-     13.9,
-     -13.2212
-    ],
-    [
-     114.1445,
-     6,
-     13.9,
-     -13.2178
-    ],
-    [
-     115.6127,
-     6,
-     13.9,
-     -13.2144
-    ],
-    [
-     117.0809,
-     6,
-     13.9,
-     -13.211
-    ],
-    [
-     118.549,
-     6,
-     13.9,
-     -13.2076
+     110.4531,
+     5.24,
+     14,
+     -13.2168
     ],
     [
      120.0172,
-     6,
-     13.9,
+     5.24,
+     14,
      -13.2041
     ]
    ],
    "access": [
     "X1007",
-    "X1078"
+    "X1078",
+    "X1853",
+    "X1854"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Comparative F · fitted service return and casing width",
+   "group": "D038",
+   "returnBox": [
+    109.74,
+    110.453,
+    7.507,
+    14
+   ]
   },
   {
    "id": "F053",
@@ -72141,14 +72075,16 @@
    "points": [
     [
      "F",
-     109.0444,
-     -5.78
+     109.74,
+     -6.91,
+     "m"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · paired lateral doors · size secondary · position fitted to passage",
    "spaces": [
-    "F045"
+    "F045",
+    "F049"
    ]
   },
   {
@@ -72158,14 +72094,16 @@
    "points": [
     [
      "F",
-     109.0444,
-     5.78
+     109.74,
+     6.91,
+     "m"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · paired lateral doors · size secondary · position fitted to passage",
    "spaces": [
-    "F046"
+    "F046",
+    "F051"
    ]
   },
   {
@@ -89765,8 +89703,8 @@
   },
   {
    "id": "X1077",
-   "kind": "threshold",
-   "name": "Galley and bakery approach",
+   "kind": "review",
+   "name": "Former saloon opening · use X162",
    "points": [
     [
      "F",
@@ -89775,8 +89713,8 @@
      "m"
     ]
    ],
-   "grade": "model · saloon to galley passage · historical width uncertain",
-   "width": 1.16,
+   "grade": "508 · fitted return closed at J",
+   "width": null,
    "spaces": [
     "F051",
     "F046"
@@ -104566,6 +104504,44 @@
    ],
    "width": 0.85,
    "grade": "Comparative F · passage and lockers · projection fitted"
+  },
+  {
+   "id": "X1853",
+   "kind": "door",
+   "name": "Third-class galley · forward",
+   "spaces": [
+    "F051",
+    "F052"
+   ],
+   "points": [
+    [
+     "F",
+     110.92,
+     5.24,
+     "m"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Comparative F · galley side doors · swings inferred"
+  },
+  {
+   "id": "X1854",
+   "kind": "door",
+   "name": "Third-class galley · aft",
+   "spaces": [
+    "F051",
+    "F052"
+   ],
+   "points": [
+    [
+     "F",
+     114.02,
+     5.24,
+     "m"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Comparative F · galley side doors · swings inferred"
   }
  ]
 }

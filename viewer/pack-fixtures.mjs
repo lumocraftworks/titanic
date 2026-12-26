@@ -209,3 +209,9 @@ function encode(doc,data,source){
  prefix.writeUInt32LE(0x004e4942,len+24)
  return Buffer.concat([prefix,...pieces])
 }
+
+// Study 511. Price the final compressed file, including the fixture metadata.
+export const shareFixtures=name=>name!=='room-bridge-392-5'
+export function deliveryFixtures(name,data,rows){
+ return !rows||!shareFixtures(name)?data:packFixtures(data,rows)
+}

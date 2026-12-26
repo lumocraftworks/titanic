@@ -74,14 +74,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 73,BoardingDoor,BoardingDoor,-13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 74,BoardingDoor,BoardingDoor,-13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
 75,SuiteLeaf,B-52 promenade,-9.630,66.800,-1.645,X681,B017 B019,Complete,Clear centre line and fitted adjoining space
-76,LobbyLeaf,Boarding lobby,-8.060,61.422,-1.557,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
-77,LobbyLeaf,Boarding lobby,-8.060,62.298,-1.557,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+76,LobbyLeaf,Boarding lobby,-8.060,61.448,-1.557,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+77,LobbyLeaf,Boarding lobby,-8.060,62.272,-1.557,X248,B014 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
 78,BoardingDoor,BoardingDoor,13.450,58.500,-1.541,,,Unresolved,"Hull closure, not a passenger walk"
 79,BoardingDoor,BoardingDoor,13.450,61.200,-1.590,,,Unresolved,"Hull closure, not a passenger walk"
 80,BoardingDoor,BoardingDoor,13.450,77.700,-1.797,,,Unresolved,"Hull closure, not a passenger walk"
 81,SuiteLeaf,B-51 promenade,9.630,66.800,-1.645,X685,B018 B020,Complete,Clear centre line and fitted adjoining space
-82,LobbyLeaf,Boarding lobby,8.060,61.422,-1.557,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
-83,LobbyLeaf,Boarding lobby,8.060,62.298,-1.557,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+82,LobbyLeaf,Boarding lobby,8.060,61.448,-1.557,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
+83,LobbyLeaf,Boarding lobby,8.060,62.272,-1.557,X261,B015 B016,Partial,"Clear centre line, passage or furnishing unconfirmed"
 84,PressLeaf,C-2 wardrobe,-0.644,17.911,-3.145,,,Complete,"Storage only, shelves behind paired panels"
 85,PressLeaf,C-2 wardrobe,-0.286,17.911,-3.145,,,Complete,"Storage only, shelves behind paired panels"
 86,PressLeaf,C-4 wardrobe,-6.039,17.911,-3.158,,,Complete,"Storage only, shelves behind paired panels"
@@ -925,7 +925,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 926,LowerLeaf,F Deck · Pantry service bay,-5.240,111.475,-13.231,,,Partial,"Walked in both directions, partition and fittings inferred"
 927,LowerLeaf,F Deck · Third-class stewards,-5.240,114.933,-13.227,,,Partial,"Walked in both directions, partition and fittings inferred"
 928,LowerLeaf,F Deck · Third-class stewards,-5.240,118.217,-13.219,,,Partial,"Walked in both directions, partition and fittings inferred"
-929,LowerLeaf,F Deck · Third-class galley,5.240,110.920,-13.229,,,Partial,"Walked in both directions, partition and fittings inferred"
+929,LowerLeaf,F Deck · Third-class galley,5.240,110.920,-13.229,X1853,F051 F052,Partial,"Walked in both directions, partition and fittings inferred"
 930,LowerLeaf,F Deck · Aft food service,5.240,116.305,-13.223,,,Partial,"Walked in both directions, partition and fittings inferred"
 931,LowerLeaf,F Deck · Aft food service,5.240,118.675,-13.218,,,Partial,"Walked in both directions, partition and fittings inferred"
 932,LowerLeaf,F Deck · Forward third-class cabin,4.950,0.443,-10.844,X873,F006 F004,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1366,7 +1366,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1368,Panel55,Second-class landing,8.850,162.600,-4.480,X806,C057 C053,Partial,Study 55 · hinged opening · fit estimated
 1369,Panel55,Second-class landing,8.850,164.760,-4.464,X808,C057 C053,Partial,Study 55 · hinged opening · fit estimated
 1370,Panel55,Second-class landing,7.250,181.720,-4.272,X810,C064 C063,Partial,Study 55 · hinged opening · fit estimated
-1371,LowerLeaf,F Deck · Third-class galley · aft entrance,5.240,114.020,-13.229,,,Partial,"Walked in both directions, partition and fittings inferred"
+1371,LowerLeaf,F Deck · Third-class galley · aft entrance,5.240,114.020,-13.229,X1854,F051 F052,Partial,"Walked in both directions, partition and fittings inferred"
 1372,LowerLeaf,F Deck · Third-class stewards’ quarters · aft entrance,-7.000,68.130,-12.920,,,Partial,"Walked in both directions, partition and fittings inferred"
 1373,LowerLeaf,F Deck · Turkish bath attendants,-10.620,59.760,-12.815,,,Partial,"Walked in both directions, partition and fittings inferred"
 1374,LowerLeaf,F Deck · Female Turkish bath attendants,-8.080,58.550,-12.774,,,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1613,3 +1613,5 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1615,LowerLeaf,F Deck · Third-class cabin beside casing,4.030,36.807,-12.281,X1850,F103 F012,Partial,"Comparative F inboard cell, entry locations and swing inferred"
 1616,SaloonSlide,N bulkhead,-3.734,177.509,-12.536,X175,F059 F064,Partial,"Inquiry F at N, port centre and size secondary, pocket and hand inferred"
 1617,SaloonSlide,M bulkhead,-3.696,158.545,-12.717,X170,F106 F059,Partial,"Inquiry F at M, port offset and width secondary, parking estimated"
+1618,SaloonSlide,J bulkhead,-6.910,109.625,-13.233,X161,F045 F049,Partial,"Inquiry F at J, service passage offset fitted, hand and parking inferred"
+1619,SaloonSlide,J bulkhead,6.910,109.625,-13.233,X162,F046 F051,Partial,"Inquiry F at J, service passage offset fitted, hand and parking inferred"

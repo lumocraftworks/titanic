@@ -95,10 +95,10 @@ def collars(q,skin,register,sheer):
     # symbol at -2.25 remains uncut, like the pair at 14.40.
     # 497. All seventeen forward F room and passage liners now run square.
     room_lights={(atlas[0],k,t):(face,diameter/1000,offset)
-                 for study in (485,497,505)
+                 for study in (485,497,505,509)
                  for _,k,t,diameter,face,atlas,_,offset in
                  json.loads(Path(__file__).with_name(f'ports{study}.json').read_text())}
-    assert len(room_lights)==42
+    assert len(room_lights)==46
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row

@@ -6,7 +6,7 @@ import {brotliCompressSync,constants,gzipSync} from 'node:zlib'
 import {fine479,shared483,detail487} from './codec418.mjs'
 import {fine} from './sections.js'
 import {clear,zone,views,shortcuts} from './walk.js'
-import {packFixtures} from './pack-fixtures.mjs'
+import {deliveryFixtures} from './pack-fixtures.mjs'
 import {packShell,verifyShell} from './pack-shell.mjs'
 
 const read=name=>readFileSync('dist/form/'+name)
@@ -17,7 +17,7 @@ const blocks=new Map(readFileSync('docs/spaces/blocks479.csv','utf8').trim().spl
 assert.deepEqual([...blocks.keys()].sort(),[...fine479].sort())
 for(const name of Object.keys(fine).sort()){
  const src=read(name+'.glb')
- const base=fixtures[name]?packFixtures(src,fixtures[name]):src
+ const base=deliveryFixtures(name,src,fixtures[name])
  const test=await packShell(base)
  await verifyShell(base,test)
  const first=br(base),second=br(test)

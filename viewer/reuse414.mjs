@@ -8,7 +8,7 @@ import {coded418} from './codec418.mjs'
 import {packShell} from './pack-shell.mjs'
 import {brotliCompressSync,constants,gzipSync} from 'node:zlib'
 import {assets} from './sections.js'
-import {packFixtures} from './pack-fixtures.mjs'
+import {packFixtures,deliveryFixtures} from './pack-fixtures.mjs'
 import {packNormals} from './pack-normals.mjs'
 
 await MeshoptEncoder.ready
@@ -21,6 +21,7 @@ const files=[...assets.filter(k=>!decks[k]),...pieces].sort()
 const families=new Map()
 const coded=['file,brotli_before,brotli_after,brotli_saved']
 const br=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
+const delivery=[]
 const savings=['file,gzip_before,gzip_after,gzip_saved']
 function register(name,csv){
  const path='docs/spaces/'+name+'.csv'
@@ -36,8 +37,13 @@ for(const file of files){
  if(file==='shell'||pieces.has(file))b=packNormals(b)
  if(fixtures[file]){
   const original=size(b)
-  b=packFixtures(b,fixtures[file])
-  const packed=size(b)
+  const candidate=packFixtures(b,fixtures[file])
+  const packed=size(candidate)
+  assert(coded418.has(file))
+  const plain=br(await packShell(b)),shared=br(await packShell(candidate))
+  const selected=deliveryFixtures(file,b,fixtures[file])
+  delivery.push([file,fixtures[file].length,plain,shared,plain-shared,selected===b?'Original':'Shared',selected===b?plain:shared])
+  b=selected
   savings.push([file,original,packed,original-packed].join(','))
  }
  if(coded418.has(file)){
@@ -173,6 +179,8 @@ register('reuse414',csv)
 const ranked=rows.toSorted((a,b)=>b.local491-a.local491||a.family.localeCompare(b.family,'en'))
 register('compressed491',['family,baseline_br,local_trial_saved,combined_trial_saved',
  ...ranked.map(r=>[r.family,r.encoded,r.local491,r.combined491].join(','))].join('\n')+'\n')
+register('delivery511',['file,ranges,original_br,shared_br,sharing_saved,choice,delivery_br',
+ ...delivery.sort((a,b)=>b[4]-a[4]||a[0].localeCompare(b[0])).map(row=>row.join(','))].join('\n')+'\n')
 register('savings414',savings.join('\n')+'\n')
 console.log(files.length,'files',families.size,'families',triangles,'triangles',rows.filter(r=>r.local>0).length,'positive local trials')
 

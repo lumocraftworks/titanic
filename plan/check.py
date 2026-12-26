@@ -45,7 +45,9 @@ assert all(rooms[key]['kind']=='V' for key in 'D011 D054 D086 D093 D094'.split()
 assert rooms['D104']['kind']=='S' and 'D104' in component('D008')
 # Study 468. Use the actual starboard landing and keep the local ladder unconfirmed.
 assert 'G004' in component('G078') and links['X286']['kind']=='review'
-unlinked.extend({key} for key in 'D059 E062 F052'.split())
+unlinked.extend({key} for key in 'D059 E062'.split())
+# 508. Both galley side doors lead to the service passage behind J.
+unlinked.append({'F051','F052'})
 for group in unlinked:
     assert component(min(group))==group,(group,component(min(group))-group)
 outside=occupied-component('C017')

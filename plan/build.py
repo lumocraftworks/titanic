@@ -805,8 +805,8 @@ for n,space in [(1077,'F051'),(1078,'F052')]:
     gate=links[n-1]
     assert set(gate['spaces'])=={space,'F046'} and gate['points'][0][:2]==['F',109.74]
     if n==1077:
-        gate.update(points=[['F',109.74,4.32,'m']],width=1.16,kind='threshold',
-                    grade='model · saloon to galley passage · historical width uncertain')
+        gate.update(points=[['F',109.74,4.32,'m']],width=None,kind='review',
+                    name='Former saloon opening · use X162',grade='508 · fitted return closed at J')
     else:
         gate.update(kind='review',name='Galley · closed face beside X1077',
                     grade='no direct galley opening shown · check pantry division')
@@ -1759,6 +1759,21 @@ links[169].update(spaces=['F106','F059'],points=[['F',158.422,-3.6957,'l']],widt
 for code,bank,x in [('X1851','F056',-6),('X1852','F058',6)]:
     links.append(dict(id=code,kind='open edge',name='Locker passage to '+byid[bank]['name'],
                       spaces=['F106',bank],points=[['F',157.39,x,'l']],width=.85,grade=cross['grade']))
+# Study 508. Match the two service returns to the saloon seam.
+for hand,number,saloon,approach,room in [(-1,161,45,49,48),(1,162,46,51,52)]:
+    def side508(a,b,l,r):
+        return [a,b,*sorted((hand*l,hand*r))]
+    fit282(room,side508(110.453,120.0172,5.24,14),side508(109.74,110.453,7.507,14),deck='F')
+    fit282(approach,side508(109.74,120.0172,3,5.24),side508(109.74,110.453,5.24,7.507),deck='F')
+    for identifier in (room,approach):
+        byid[f'F{identifier:03}']['grade']='Comparative F · fitted service return and casing width'
+    gate=links[number-1]
+    assert gate['id']==f'X{number}' and gate['name']=='J bulkhead'
+    gate.update(spaces=[f'F{saloon:03}',f'F{approach:03}'],points=[['F',109.74,hand*6.91,'m']],
+                width=.9144,grade='Inquiry · paired lateral doors · size secondary · position fitted to passage')
+for code,s,which in [('X1853',110.92,'forward'),('X1854',114.02,'aft')]:
+    links.append(dict(id=code,kind='door',name='Third-class galley · '+which,spaces=['F051','F052'],
+                      points=[['F',s,5.24,'m']],width=.86,grade='Comparative F · galley side doors · swings inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:
