@@ -28448,81 +28448,21 @@
    "name": "Longitudinal alley · port",
    "kind": "R",
    "box": [
-    -8.9132,
+    -0.73,
     6.63,
-    -4.95,
+    -5.05,
     -3.65
    ],
    "strip": [
     [
-     -8.9132,
-     -4.95,
+     -0.73,
+     -5.05,
      -3.65,
-     -10.9127
-    ],
-    [
-     -7.5002,
-     -4.95,
-     -3.65,
-     -10.9705
-    ],
-    [
-     -6.0872,
-     -4.95,
-     -3.65,
-     -11.0284
-    ],
-    [
-     -4.6741,
-     -4.95,
-     -3.65,
-     -11.0862
-    ],
-    [
-     -3.2611,
-     -4.95,
-     -3.65,
-     -11.1441
-    ],
-    [
-     -1.8481,
-     -4.95,
-     -3.65,
-     -11.2019
-    ],
-    [
-     -0.4351,
-     -4.95,
-     -3.65,
-     -11.2598
-    ],
-    [
-     0.9779,
-     -4.95,
-     -3.65,
-     -11.309
-    ],
-    [
-     2.3909,
-     -4.95,
-     -3.65,
-     -11.3545
-    ],
-    [
-     3.804,
-     -4.95,
-     -3.65,
-     -11.3999
-    ],
-    [
-     5.217,
-     -4.95,
-     -3.65,
-     -11.4453
+     -11.2477
     ],
     [
      6.63,
-     -4.95,
+     -5.05,
      -3.65,
      -11.4908
     ]
@@ -28531,9 +28471,12 @@
     "X286",
     "X319",
     "X872",
-    "X1109"
+    "X1109",
+    "X1808",
+    "X1809",
+    "X1812"
    ],
-   "grade": "plan envelope",
+   "grade": "Comparative F · fitted approach · C division unresolved",
    "group": "D038"
   },
   {
@@ -28542,90 +28485,34 @@
    "name": "Longitudinal alley · starboard",
    "kind": "R",
    "box": [
-    -8.9132,
+    -0.78,
     6.63,
-    3.65,
+    3.52,
     4.95
    ],
    "strip": [
     [
-     -8.9132,
-     3.65,
+     -0.78,
+     3.52,
      4.95,
-     -10.9127
-    ],
-    [
-     -7.5002,
-     3.65,
-     4.95,
-     -10.9705
-    ],
-    [
-     -6.0872,
-     3.65,
-     4.95,
-     -11.0284
-    ],
-    [
-     -4.6741,
-     3.65,
-     4.95,
-     -11.0862
-    ],
-    [
-     -3.2611,
-     3.65,
-     4.95,
-     -11.1441
-    ],
-    [
-     -1.8481,
-     3.65,
-     4.95,
-     -11.2019
-    ],
-    [
-     -0.4351,
-     3.65,
-     4.95,
-     -11.2598
-    ],
-    [
-     0.9779,
-     3.65,
-     4.95,
-     -11.309
-    ],
-    [
-     2.3909,
-     3.65,
-     4.95,
-     -11.3545
-    ],
-    [
-     3.804,
-     3.65,
-     4.95,
-     -11.3999
-    ],
-    [
-     5.217,
-     3.65,
-     4.95,
-     -11.4453
+     -11.2457
     ],
     [
      6.63,
-     3.65,
+     3.52,
      4.95,
      -11.4908
     ]
    ],
    "access": [
     "X873",
-    "X1110"
+    "X1110",
+    "X1162",
+    "X1807",
+    "X1810",
+    "X1811"
    ],
-   "grade": "plan envelope",
+   "grade": "Comparative F · fitted approach · C division unresolved",
    "group": "D038"
   },
   {
@@ -28634,90 +28521,68 @@
    "name": "Forward third-class cabins · port",
    "kind": "C",
    "box": [
-    -8.9132,
-    6.63,
-    -14,
-    -4.95
+    -0.62,
+    6.52,
+    -7.59,
+    -5.05
    ],
    "strip": [
     [
      -8.9132,
-     -7.1737,
-     -4.95,
+     -7.59,
+     0,
      -10.9127
     ],
     [
-     -7.5002,
-     -7.4508,
-     -4.95,
-     -10.9705
+     -0.73,
+     -7.59,
+     0,
+     -11.2477
     ],
     [
-     -6.0872,
-     -7.7217,
-     -4.95,
-     -11.0284
+     -0.7299,
+     -7.59,
+     -5.05,
+     -11.2477
     ],
     [
-     -4.6741,
-     -7.9877,
-     -4.95,
-     -11.0862
+     -0.62,
+     -7.59,
+     -5.05,
+     -11.2522
     ],
     [
-     -3.2611,
-     -8.2532,
-     -4.95,
-     -11.1441
+     -0.6199,
+     -7.59,
+     -5.05,
+     -11.2522
     ],
     [
-     -1.8481,
-     -8.5183,
-     -4.95,
-     -11.2019
-    ],
-    [
-     -0.4351,
-     -8.7804,
-     -4.95,
-     -11.2598
-    ],
-    [
-     0.9779,
-     -9.0401,
-     -4.95,
-     -11.309
-    ],
-    [
-     2.3909,
-     -9.2931,
-     -4.95,
-     -11.3545
-    ],
-    [
-     3.804,
-     -9.5357,
-     -4.95,
-     -11.3999
-    ],
-    [
-     5.217,
-     -9.7653,
-     -4.95,
-     -11.4453
-    ],
-    [
-     6.63,
-     -9.9804,
-     -4.95,
-     -11.4908
+     6.52,
+     -7.59,
+     -5.05,
+     -11.4872
     ]
    ],
    "access": [
-    "X872"
+    "X872",
+    "X1808",
+    "X1809"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "group": "D038",
+   "returnBox": [
+    -8.9132,
+    -0.73,
+    -7.59,
+    0
+   ],
+   "aftBox": [
+    -0.73,
+    -0.62,
+    -7.59,
+    -5.05
+   ]
   },
   {
    "id": "F006",
@@ -28725,93 +28590,68 @@
    "name": "Forward third-class cabins · starboard",
    "kind": "C",
    "box": [
-    -8.9132,
-    6.63,
+    -0.78,
+    6.56,
     4.95,
-    14
+    7.68
    ],
    "strip": [
     [
      -8.9132,
-     4.95,
-     7.1737,
+     0,
+     7.31,
      -10.9127
     ],
     [
-     -7.5002,
-     4.95,
-     7.4508,
-     -10.9705
+     -6.46,
+     0,
+     7.31,
+     -11.0131
     ],
     [
-     -6.0872,
-     4.95,
-     7.7217,
-     -11.0284
+     -6.4599,
+     0,
+     3.29,
+     -11.0131
     ],
     [
-     -4.6741,
-     4.95,
-     7.9877,
-     -11.0862
+     -0.78,
+     0,
+     3.29,
+     -11.2457
     ],
     [
-     -3.2611,
+     -0.7799,
      4.95,
-     8.2532,
-     -11.1441
+     7.68,
+     -11.2457
     ],
     [
-     -1.8481,
+     6.56,
      4.95,
-     8.5183,
-     -11.2019
-    ],
-    [
-     -0.4351,
-     4.95,
-     8.7804,
-     -11.2598
-    ],
-    [
-     0.9779,
-     4.95,
-     9.0401,
-     -11.309
-    ],
-    [
-     2.3909,
-     4.95,
-     9.2931,
-     -11.3545
-    ],
-    [
-     3.804,
-     4.95,
-     9.5357,
-     -11.3999
-    ],
-    [
-     5.217,
-     4.95,
-     9.7653,
-     -11.4453
-    ],
-    [
-     6.63,
-     4.95,
-     9.9804,
-     -11.4908
+     7.68,
+     -11.4885
     ]
    ],
    "access": [
-    "X011",
-    "X012",
-    "X013",
-    "X873"
+    "X873",
+    "X1810",
+    "X1811"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "group": "D038",
+   "returnBox": [
+    -8.9132,
+    -6.46,
+    0,
+    7.31
+   ],
+   "aftBox": [
+    -6.46,
+    -0.78,
+    0,
+    3.29
+   ]
   },
   {
    "id": "F007",
@@ -29551,115 +29391,33 @@
   {
    "id": "F015",
    "deck": "F",
-   "name": "Hatches and third-class stair landing",
+   "name": "Cross passage forward of No. 2 hatch",
    "kind": "R",
    "box": [
-    -8.9132,
-    11.58,
+    -0.73,
+    0.115,
     -3.65,
-    3.65
+    3.52
    ],
    "strip": [
     [
-     -8.9132,
+     -0.73,
      -3.65,
-     3.65,
-     -10.9127
+     3.52,
+     -11.2477
     ],
     [
-     -7.4494,
+     0.115,
      -3.65,
-     3.65,
-     -10.9726
-    ],
-    [
-     -5.9856,
-     -3.65,
-     3.65,
-     -11.0325
-    ],
-    [
-     -4.5218,
-     -3.65,
-     3.65,
-     -11.0925
-    ],
-    [
-     -3.058,
-     -3.65,
-     3.65,
-     -11.1524
-    ],
-    [
-     -1.5942,
-     -3.65,
-     3.65,
-     -11.2123
-    ],
-    [
-     -0.1304,
-     -3.65,
-     3.65,
-     -11.2723
-    ],
-    [
-     1.3334,
-     -3.65,
-     3.65,
-     -11.3205
-    ],
-    [
-     2.7972,
-     -3.65,
-     3.65,
-     -11.3675
-    ],
-    [
-     4.261,
-     -3.65,
-     3.65,
-     -11.4146
-    ],
-    [
-     5.7248,
-     -3.65,
-     3.65,
-     -11.4617
-    ],
-    [
-     7.1886,
-     -3.65,
-     3.65,
-     -11.5087
-    ],
-    [
-     8.6524,
-     -3.65,
-     3.65,
-     -11.5558
-    ],
-    [
-     10.1162,
-     -3.65,
-     3.65,
-     -11.6029
-    ],
-    [
-     11.58,
-     -3.65,
-     3.65,
-     -11.6499
+     3.52,
+     -11.2813
     ]
    ],
    "access": [
-    "X122",
-    "X123",
     "X1109",
-    "X1110",
-    "X1161",
-    "X1162"
+    "X1110"
    ],
-   "grade": "plan envelope",
+   "grade": "Comparative F · crossing ahead of No. 2 · width and position fitted",
    "group": "D038"
   },
   {
@@ -66690,6 +66448,188 @@
     "X1806"
    ],
    "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted"
+  },
+  {
+   "id": "F089",
+   "deck": "F",
+   "name": "No. 2 hatch clearance",
+   "kind": "V",
+   "box": [
+    0.115,
+    5.42,
+    -3.65,
+    3.52
+   ],
+   "strip": [
+    [
+     0.115,
+     -3.65,
+     3.52,
+     -11.2813
+    ],
+    [
+     1.4412,
+     -3.65,
+     3.52,
+     -11.3239
+    ],
+    [
+     2.7675,
+     -3.65,
+     3.52,
+     -11.3666
+    ],
+    [
+     4.0938,
+     -3.65,
+     3.52,
+     -11.4092
+    ],
+    [
+     5.42,
+     -3.65,
+     3.52,
+     -11.4519
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X122"
+   ],
+   "grade": "Projected opening · casing inferred"
+  },
+  {
+   "id": "F090",
+   "deck": "F",
+   "name": "No. 3 hatch clearance",
+   "kind": "V",
+   "box": [
+    7.13,
+    11.58,
+    -3.65,
+    3.52
+   ],
+   "strip": [
+    [
+     7.13,
+     -3.65,
+     3.52,
+     -11.5068
+    ],
+    [
+     8.6133,
+     -3.65,
+     3.52,
+     -11.5545
+    ],
+    [
+     10.0967,
+     -3.65,
+     3.52,
+     -11.6022
+    ],
+    [
+     11.58,
+     -3.65,
+     3.52,
+     -11.6499
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X123"
+   ],
+   "grade": "Projected opening · casing inferred"
+  },
+  {
+   "id": "F091",
+   "deck": "F",
+   "name": "Forward third-class stair landing",
+   "kind": "R",
+   "box": [
+    -6.46,
+    -0.78,
+    3.29,
+    7.31
+   ],
+   "strip": [
+    [
+     -6.46,
+     3.29,
+     7.31,
+     -11.0131
+    ],
+    [
+     -5.04,
+     3.29,
+     7.31,
+     -11.0712
+    ],
+    [
+     -3.62,
+     3.29,
+     7.31,
+     -11.1294
+    ],
+    [
+     -2.2,
+     3.29,
+     7.31,
+     -11.1875
+    ],
+    [
+     -0.78,
+     3.29,
+     7.31,
+     -11.2457
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X011",
+    "X012",
+    "X013",
+    "X1807"
+   ],
+   "grade": "Inquiry · double stair to E and single to G · landing fitted"
+  },
+  {
+   "id": "F092",
+   "deck": "F",
+   "name": "Port return between hatch casings",
+   "kind": "R",
+   "box": [
+    5.42,
+    7.13,
+    -3.65,
+    -1.48
+   ],
+   "strip": [
+    [
+     5.42,
+     -3.65,
+     -1.48,
+     -11.4519
+    ],
+    [
+     6.275,
+     -3.65,
+     -1.48,
+     -11.4794
+    ],
+    [
+     7.13,
+     -3.65,
+     -1.48,
+     -11.5068
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1161",
+    "X1812"
+   ],
+   "grade": "Comparative F · fitted approach · C division unresolved"
   }
  ],
  "links": [
@@ -66964,7 +66904,7 @@
    "width": 1.2192,
    "grade": "model",
    "spaces": [
-    "F006",
+    "F091",
     "E121"
    ]
   },
@@ -66989,7 +66929,7 @@
    "width": 1.2192,
    "grade": "model",
    "spaces": [
-    "F006",
+    "F091",
     "E121"
    ]
   },
@@ -67015,7 +66955,7 @@
    "grade": "model",
    "spaces": [
     "G006",
-    "F006"
+    "F091"
    ]
   },
   {
@@ -69810,7 +69750,7 @@
     "C011",
     "D006",
     "E120",
-    "F015",
+    "F089",
     "G005",
     "Orlop003"
    ]
@@ -69859,7 +69799,7 @@
     "D006",
     "E008",
     "E009",
-    "F015",
+    "F090",
     "G008",
     "Orlop005"
    ]
@@ -73507,7 +73447,7 @@
   },
   {
    "id": "X286",
-   "kind": "proposed",
+   "kind": "review",
    "name": "Forward accommodation",
    "points": [
     [
@@ -73522,7 +73462,7 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Local ladder unconfirmed · use starboard third-class stairs",
    "spaces": [
     "F003",
     "G004"
@@ -84546,16 +84486,17 @@
   {
    "id": "X872",
    "kind": "door",
-   "name": "Forward third-class cabins · port",
+   "name": "Forward third-class cabin · port",
    "points": [
     [
      "F",
-     -1.1416,
-     -4.95
+     0.57,
+     -5.05,
+     "f"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "width": 0.86,
    "spaces": [
     "F005",
     "F003"
@@ -84565,16 +84506,17 @@
   {
    "id": "X873",
    "kind": "door",
-   "name": "Forward third-class cabins · starboard",
+   "name": "Forward third-class cabin · starboard",
    "points": [
     [
      "F",
-     -1.1416,
-     4.95
+     0.4433,
+     4.95,
+     "f"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "width": 0.86,
    "spaces": [
     "F006",
     "F004"
@@ -89014,16 +88956,17 @@
   {
    "id": "X1109",
    "kind": "open edge",
-   "name": "Longitudinal alley · port ↔ Hatches and third-class stair landing",
+   "name": "Cross passage to port",
    "points": [
     [
      "F",
-     -1.1416,
-     -3.65
+     -0.3,
+     -3.65,
+     "f"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "Comparative F · crossing ahead of No. 2 · width and position fitted",
+   "width": 0.771,
    "spaces": [
     "F003",
     "F015"
@@ -89033,16 +88976,17 @@
   {
    "id": "X1110",
    "kind": "open edge",
-   "name": "Longitudinal alley · starboard ↔ Hatches and third-class stair landing",
+   "name": "Cross passage to starboard",
    "points": [
     [
      "F",
-     -1.1416,
-     3.65
+     -0.3,
+     3.52,
+     "f"
     ]
    ],
-   "grade": "inferred · circulation study",
-   "width": null,
+   "grade": "Comparative F · crossing ahead of No. 2 · width and position fitted",
+   "width": 0.771,
    "spaces": [
     "F004",
     "F015"
@@ -90004,38 +89948,40 @@
   {
    "id": "X1161",
    "kind": "open edge",
-   "name": "Longitudinal alley · port ↔ Hatches and third-class stair landing",
+   "name": "Port return aft approach",
    "points": [
     [
      "F",
-     9.105,
-     -3.65
+     6.85,
+     -3.65,
+     "f"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "Comparative F · fitted approach · C division unresolved",
    "width": null,
    "spaces": [
     "F007",
-    "F015"
+    "F092"
    ],
    "face": "s"
   },
   {
    "id": "X1162",
    "kind": "open edge",
-   "name": "Longitudinal alley · starboard ↔ Hatches and third-class stair landing",
+   "name": "Starboard aisle at C",
    "points": [
     [
      "F",
-     9.105,
-     3.65
+     6.63,
+     4.23,
+     "f"
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "Comparative F · fitted approach · C division unresolved",
    "width": null,
    "spaces": [
     "F008",
-    "F015"
+    "F004"
    ],
    "face": "p"
   },
@@ -102317,6 +102263,120 @@
      "E"
     ]
    ]
+  },
+  {
+   "id": "X1807",
+   "kind": "open edge",
+   "name": "Forward stair to starboard aisle",
+   "spaces": [
+    "F091",
+    "F004"
+   ],
+   "points": [
+    [
+     "F",
+     -0.78,
+     4.23,
+     "f"
+    ]
+   ],
+   "grade": "Comparative F · crossing ahead of No. 2 · width and position fitted",
+   "width": null
+  },
+  {
+   "id": "X1808",
+   "kind": "door",
+   "name": "Forward third-class cabin · port",
+   "spaces": [
+    "F005",
+    "F003"
+   ],
+   "points": [
+    [
+     "F",
+     2.95,
+     -5.05,
+     "f"
+    ]
+   ],
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1809",
+   "kind": "door",
+   "name": "Forward third-class cabin · port",
+   "spaces": [
+    "F005",
+    "F003"
+   ],
+   "points": [
+    [
+     "F",
+     5.33,
+     -5.05,
+     "f"
+    ]
+   ],
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1810",
+   "kind": "door",
+   "name": "Forward third-class cabin · starboard",
+   "spaces": [
+    "F006",
+    "F004"
+   ],
+   "points": [
+    [
+     "F",
+     2.89,
+     4.95,
+     "f"
+    ]
+   ],
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1811",
+   "kind": "door",
+   "name": "Forward third-class cabin · starboard",
+   "spaces": [
+    "F006",
+    "F004"
+   ],
+   "points": [
+    [
+     "F",
+     5.3367,
+     4.95,
+     "f"
+    ]
+   ],
+   "grade": "Inquiry · third class · forward rooms and doorway divisions inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1812",
+   "kind": "open edge",
+   "name": "Port return forward approach",
+   "spaces": [
+    "F003",
+    "F092"
+   ],
+   "points": [
+    [
+     "F",
+     6.29,
+     -3.65,
+     "f"
+    ]
+   ],
+   "grade": "Comparative F · fitted approach · C division unresolved",
+   "width": null
   }
  ]
 }

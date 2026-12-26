@@ -1,3 +1,4 @@
+import {marks465} from './marks465.mjs'
 import {marks461} from './marks461.mjs'
 import original244 from '../exterior/ports244.json' with {type:'json'}
 import e259 from '../exterior/ports259.json' with {type:'json'}
@@ -17,8 +18,11 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {floor,nav} from './walk.js'
 
-const fitted461=marks461.map(([,k,s,,,,room])=>{
- const mark=original244.find(([hand,t,,D,band])=>hand===k&&t===s&&D===.30&&band==='E')
+const registered=[
+ ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
+ ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room])
+].map(([deck,k,s,diameter,room])=>{
+ const mark=original244.find(([hand,t,,D,band])=>hand===k&&t===s&&D===diameter/1000&&band===deck)
  assert(mark)
  return {mark,room}
 })
@@ -148,11 +152,11 @@ export async function inspectBank(level,ids,regions,margin=.2){
             // pane and check the original face both above and below the bore.
             const z=floor(X+dx*offset,-S,level)+h
             const atGap=([hand,s,y,D,,,,r=.383*D,shift=0])=>hand===Math.sign(X)&&Math.hypot(s+shift-S,y-z)<=r+.001
-            const extra=fitted461.find(({mark,room})=>i===room&&atGap(mark))
+            const extra=registered.find(({mark,room})=>i===room&&atGap(mark))
             const port=extra?.mark??liningPorts.find(atGap)
             assert(port,[id,'unexpected gap',X,S,z])
             const [hand,,y,D,,,,,shift=0]=port
-            const ray=new Raycaster(new Vector3(X,z,S-shift),new Vector3(hand,0,0),0,extra?2.15:1.6)
+            const ray=new Raycaster(new Vector3(X,z,S-shift),new Vector3(hand,0,0),0,extra?3.10:1.6)
             assert(ray.intersectObject(parts.get('shell.Lights.glass'),false).length,[id,'missing glass',S])
             for(const v of [-.46,.46])check(checkFace(h+y-z+v*D),Math.abs(offset)-half,'partition')
           }else check(distance,Math.abs(offset)-half,'partition')

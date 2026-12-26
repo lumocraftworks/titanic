@@ -75,6 +75,13 @@ export function evidence(place,d){
  }else if(title==='D Deck · Starboard recess · use unknown'){
    add('Use','The plan shows an opening just forward of D-43. The space has no clear label. Its use is unknown.',sheetD)
    add('Layout','The comparison supports a separate compartment. Door width, trim and hinge side are estimates.',plans('D'))
+ }else if(title==='F Deck · No. 2 hatch crossing'){
+   add('Access','The inquiry describes the forward starboard stair down to F and a single stair on to G.',inquiry)
+   add('Layout','The comparative drawing supports a crossing ahead of No. 2 hatch. Its width and offsets are estimated.',plans('F'))
+ }else if(/^F Deck · (Forward third-class cabin|Third-class forward berths)/.test(title)){
+   add('Use','The inquiry describes third-class accommodation abaft the third watch.',inquiry)
+   add('Layout','These cabins follow the comparative F plan. Positions of the dividers and fittings are estimated to keep the sidelights clear.',plans('F'))
+   add('Furnishings','A joint brochure illustrates tiered berths and a washstand. It does not establish the individual cabins’ bed counts or orientations.', ['Olympic and Titanic · scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
  }else if(title.startsWith('D Deck · Third-class aft bath')){
    add('Use','The comparison drawing labels two baths behind the stair hall.',plans('D'))
    add('Layout','The side entrance, bath position, plumbing and fittings are estimated. The inquiry places the main third-class lavatories aft.',inquiry)

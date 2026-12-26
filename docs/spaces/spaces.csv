@@ -410,10 +410,10 @@ E085,E,After lavatories,S,209.32,216,-14,14,-8.6868,estimate,X1074 X1539
 E086,E,Afterpeak stores,H,216,221,-14,14,-8.6868,plan envelope,X203 X204 X1538
 F001,F,Forepeak stores,H,-36,-22.6292,-14,14,-11.2776,plan envelope,X208 X209 X1536 X1537
 F002,F,Firemen’s third watch,C,-22.6292,-16.27,-3.88,3.88,-11.2776,Inquiry · 53 firemen · comparative F · port return and threshold inferred,X1790
-F003,F,Longitudinal alley · port,R,-8.9132,6.63,-4.95,-3.65,-11.2776,plan envelope,X286 X319 X872 X1109
-F004,F,Longitudinal alley · starboard,R,-8.9132,6.63,3.65,4.95,-11.2776,plan envelope,X873 X1110
-F005,F,Forward third-class cabins · port,C,-8.9132,6.63,-14,-4.95,-11.2776,estimate,X872
-F006,F,Forward third-class cabins · starboard,C,-8.9132,6.63,4.95,14,-11.2776,estimate,X011 X012 X013 X873
+F003,F,Longitudinal alley · port,R,-0.73,6.63,-5.05,-3.65,-11.2776,Comparative F · fitted approach · C division unresolved,X286 X319 X872 X1109 X1808 X1809 X1812
+F004,F,Longitudinal alley · starboard,R,-0.78,6.63,3.52,4.95,-11.2776,Comparative F · fitted approach · C division unresolved,X873 X1110 X1162 X1807 X1810 X1811
+F005,F,Forward third-class cabins · port,C,-0.62,6.52,-7.59,-5.05,-11.2776,Inquiry · third class · forward rooms and doorway divisions inferred,X872 X1808 X1809
+F006,F,Forward third-class cabins · starboard,C,-0.78,6.56,4.95,7.68,-11.2776,Inquiry · third class · forward rooms and doorway divisions inferred,X873 X1810 X1811
 F007,F,Longitudinal alley · port,R,6.63,22.1764,-4.95,-3.65,-11.2776,D slide · alley return fitted,X149 X874 X1161
 F008,F,Longitudinal alley · starboard,R,6.63,15.4,3.65,5.29,-11.2776,plan envelope,X875 X1162
 F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X147 X874 X954 X955 X956 X1254
@@ -422,7 +422,7 @@ F011,F,Longitudinal alley · port,R,22.1764,38.6356,-4.95,-3.65,-11.2776,plan en
 F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X290 X877 X1500
 F013,F,Third-class permanent rooms · port,C,22.18,38.6356,-14,-4.95,-11.2776,estimate,X151 X876 X957 X958 X959 X960 X961
 F014,F,Third-class permanent rooms · starboard,C,22.18,38.6356,4.95,14,-11.2776,estimate,X877 X991 X992 X993 X994 X995
-F015,F,Hatches and third-class stair landing,R,-8.9132,11.58,-3.65,3.65,-11.2776,plan envelope,X122 X123 X1109 X1110 X1161 X1162
+F015,F,Cross passage forward of No. 2 hatch,R,-0.73,0.115,-3.65,3.52,-11.2776,Comparative F · crossing ahead of No. 2 · width and position fitted,X1109 X1110
 F016,F,Squash court upper airspace,V,11.58,19.32,-3.048,3.048,-11.2776,plan envelope,
 F017,F,Racquets gallery,R,19.32,20.724,-3.048,3.048,-11.2776,plan envelope,X701 X703
 F018,F,Racquets stair,R,20.724,22.1764,-3.048,3.048,-11.2776,plan envelope,X104 X702 X703
@@ -1152,3 +1152,7 @@ E123,E,Port forward WC bank,S,5.35,7.32,-9.94,-4.92,-8.6868,Comparative E · lav
 E124,E,Port forward washbasins,S,7.32,9.08,-9.94,-4.92,-8.6868,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,X1803
 E125,E,Starboard forward WC bank,S,5.35,7.32,4.92,9.94,-8.6868,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,X1805
 E126,E,Starboard forward washbasins,S,7.32,9.08,4.92,9.94,-8.6868,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,X1806
+F089,F,No. 2 hatch clearance,V,0.115,5.42,-3.65,3.52,-11.2776,Projected opening · casing inferred,X122
+F090,F,No. 3 hatch clearance,V,7.13,11.58,-3.65,3.52,-11.2776,Projected opening · casing inferred,X123
+F091,F,Forward third-class stair landing,R,-6.46,-0.78,3.29,7.31,-11.2776,Inquiry · double stair to E and single to G · landing fitted,X011 X012 X013 X1807
+F092,F,Port return between hatch casings,R,5.42,7.13,-3.65,-1.48,-11.2776,Comparative F · fitted approach · C division unresolved,X1161 X1812

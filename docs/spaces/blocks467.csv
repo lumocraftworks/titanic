@@ -1,0 +1,8 @@
+file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
+after-deck-main,926483,344057,582426,0,0,0,0,
+after-deck-prom,983562,428760,554802,1,-129,2,61,after-deck-main
+amidships-deck-weather,808044,330523,477521,7,97,16,260,after-deck-prom amidships-deck-upper
+amidships-deck-upper,528014,152344,375670,3,88,5,-34,after-deck-prom
+amidships-deck-lounge,619523,250516,369007,0,0,0,0,
+bridge-deck-main,909897,547942,361955,0,0,5,251,after-deck-main after-deck-prom amidships-deck-weather
+bridge-deck-weather,684455,352665,331790,52,73,68,-160,after-deck-prom amidships-deck-upper amidships-deck-weather

@@ -48,6 +48,17 @@ def collars(q,skin,register,sheer):
         1:{-20.70:.23,-18.65:.23,-16.60:.23,-14.50:.23,
            -12.35:.23,-10.85:.23,-10.05:.23}
     }
+    # 465. Individual stations grouped by the actual F cabin lining.
+    # The mail stair flank at 13.50 shares the starboard cabin wall.
+    cabins={}
+    for k,face,marks_at_face in (
+        (-1,7.553,((.25,.22),(1.90,.22),(4.45,.23),(6.15,.25))),
+        ( 1,7.643,((.25,.23),(1.95,.23),(4.45,.23),(6.15,.25))),
+        (-1,9.523,((8,.25),)),
+        ( 1,9.603,((8,.25),(10.75,.25),(11.65,.25),(13.50,.25))),
+        (-1,10.893,((19.85,.25),(21.70,.25))),
+    ):
+        for station,diameter in marks_at_face: cabins[k,station]=(face,diameter)
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -66,6 +77,9 @@ def collars(q,skin,register,sheer):
         if band=='E' and (hand,s) in seamen:
             assert note=='clear' and d==.30
             face=seamen.pop((hand,s))
+        if band=='F' and (hand,s) in cabins:
+            face,expected=cabins.pop((hand,s))
+            assert note=='clear' and d==expected
         for deck,schedule,forward in [('F',firemen,3.843),('G',lower_crew,3.353)]:
             if band==deck and s in schedule[hand]:
                 expected=schedule[hand].pop(s)
@@ -74,6 +88,7 @@ def collars(q,skin,register,sheer):
         prepared.append(row+[face])
     assert not watches,watches
     assert not seamen,seamen
+    assert not cabins,cabins
     assert not any(firemen.values()),firemen
     assert not any(lower_crew.values()),lower_crew
     assert sum(r[-1]==12.313 for r in prepared)==6

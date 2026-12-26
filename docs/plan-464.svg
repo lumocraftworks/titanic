@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 765" role="img" aria-labelledby="title desc">
+<title id="title">F Deck crossing ahead of No. 2 hatch</title>
+<desc id="desc">Bow to the right. The starboard stair connects to the port alley through a fitted cross passage. No passage passes through the hatch or the short return aft.</desc>
+<defs>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#a9bac6"/></pattern>
+ <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#006a62"/></marker>
+</defs>
+<rect width="1130" height="765" fill="#faf9f4"/>
+<g font-family="system-ui,sans-serif" fill="#163344" font-size="16">
+<text x="35" y="36" font-weight="bold" font-size="22">F Deck · Ahead of No. 2 hatch</text>
+<text x="565" y="36" text-anchor="end">PORT</text>
+<text x="1090" y="36" text-anchor="end">BOW →</text>
+<g stroke="#284b5c" stroke-width="3" fill="#e8edf0">
+ <path d="M279 173V71H565V173H279ZM472 71V173M374 71V173"/>
+ <path d="M278 573V682H571V573ZM473 573V682M375 573V682"/>
+ <path d="M571 507H798V667H571Z"/>
+ <path d="M571 453H798M571 465H798" stroke="none"/>
+ <path d="M159 173H279M159 229H255V316H323V229H535V516H278M565 173H569V516H571" fill="none"/>
+</g>
+<path d="M535 229H569V516H535Z" fill="#a8dfd0"/>
+<rect x="332" y="253" width="201" height="244" fill="url(#hatch)" stroke="#647e8f" stroke-width="2"/>
+<g stroke="#006a62" stroke-width="6">
+ <path d="M306 173h34M405 173h34M500 173h34M309 573h34M407 573h34M505 573h34M571 524v34"/>
+</g>
+<g text-anchor="middle">
+ <text x="327" y="122">184</text><text x="423" y="122">183</text><text x="517" y="122">182</text>
+ <text x="327" y="631">174</text><text x="424" y="631">173</text><text x="521" y="631">172</text>
+ <text x="433" y="368" font-weight="bold">No. 2</text><text x="433" y="391">projected opening</text>
+ <text x="685" y="577">Forward stair</text><text x="685" y="601">E ↔ F ↔ G</text>
+</g>
+<path d="M596 544H552V198H158" stroke="#006a62" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+<circle cx="596" cy="544" r="6" fill="#006a62"/>
+<text x="35" y="151">To port stairs</text>
+<text x="35" y="279">Short return</text>
+<path d="M146 275H280" stroke="#526a78"/>
+<path d="M551 339H590" stroke="#006a62"/>
+<text x="600" y="336" fill="#006a62" font-weight="bold">F015</text>
+<text x="600" y="362">771 mm clear</text>
+<text x="600" y="385">between walls</text>
+<path d="M274 60V245M274 345V565" stroke="#a45b2d" stroke-dasharray="5 5"/>
+<text x="35" y="363" fill="#a45b2d">C bulkhead</text><text x="35" y="385" fill="#a45b2d">alignment unresolved</text>
+<path d="M831 75V680" stroke="#bdc9cb"/>
+<g transform="translate(862,108)">
+ <text font-weight="bold">Fitted model</text>
+ <text y="36">R36 cabin numbers</text><text y="58">identify model rooms.</text>
+ <text y="107">Six working doors</text><text y="130">shown in green.</text>
+ <text y="184">The comparison plan</text><text y="207">shows a passage here.</text><text y="230">The width is inferred.</text>
+ <text y="285">The arrow traces one</text><text y="308">tested walking line.</text>
+ <text y="364">Other rooms and</text><text y="387">fittings omitted.</text>
+ <path d="M0 500v12M0 506h160M80 500v12M160 500v12" stroke="#163344" stroke-width="2"/>
+ <text y="535">0</text><text x="75" y="535">2</text><text x="150" y="535">4 m</text>
+</g>
+<text x="35" y="731">Study 464 · Comparative F Deck sheet and British inquiry accommodation report</text>
+<text x="1090" y="731" text-anchor="end">STARBOARD</text>
+</g>
+</svg>

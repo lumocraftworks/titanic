@@ -65,15 +65,22 @@ const lowerCrew=new Map([[33,296],[34,297],[47,296],[48,297],[55,296],[56,297],
 // stair walls still need review, now assigned to a dedicated landing.
 const sanitary=new Map([[166,209],[167,212],[178,212],[180,209],[186,212],
  [189,209],[192,212],[201,210],[202,213],[210,211],[211,214]])
-const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew,...sanitary])
-assert.equal(resolved.size,51)
+// 465. The return at the mail stair had no assigned room rectangle.
+const cabins=new Map([[164,182],[169,172],[177,173],[204,185],[206,175],
+ [222,176],[229,176],[239,null],[281,188],[294,188]])
+const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins])
+assert.equal(resolved.size,61)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
+ if(['122','133','143','152'].includes(row[0])){
+   assert.equal(row[4],'F006')
+   return [...row.slice(0,4),'F091',...row.slice(5)]
+ }
  if(!['125','144'].includes(row[0]))return row
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,172)
+assert.equal(now.length,162)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -88,7 +95,7 @@ for(const row of baseline){
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:31,F:50,G:37})
+assert.deepEqual(counts,{E:31,F:41,G:37})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']
@@ -149,4 +156,4 @@ for(const [id,s,atlas,label,x,aim,sx,sa] of [
 const file='docs/spaces/sightlines439.csv',data=live.join('\n')+'\n'
 if(process.argv.includes('--write439'))writeFileSync(file,data)
 assert.equal(readFileSync(file,'utf8'),data)
-console.log(now.length,'deep candidates remain, 118 with room planes.',rays,'clear rays, 240 lip probes and',seated,'seated views.')
+console.log(now.length,'deep candidates remain, 109 with room planes.',rays,'clear rays, 240 lip probes and',seated,'seated views.')

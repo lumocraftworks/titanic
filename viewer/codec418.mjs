@@ -31,3 +31,8 @@ for(const name of forward459)coded418.add(name)
 // Study 463. Split only static interiors out of the all-height stern.
 export const stern463=['main','cabins','lower','hold'].map(k=>'stern-deck-'+k)
 for(const name of stern463)coded418.add(name)
+
+// Study 467. Independent files without shared fixture dependencies.
+export const upper467=['after-deck-main','after-deck-prom','amidships-deck-weather',
+ 'amidships-deck-upper','amidships-deck-lounge','bridge-deck-main','bridge-deck-weather']
+for(const name of upper467)coded418.add(name)

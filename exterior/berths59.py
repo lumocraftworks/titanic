@@ -2,7 +2,7 @@
 from math import cos,sin,tau
 from fittings import Parts
 from skin import zone
-from third104 import edge,fit as mount
+from third104 import edge,fit as mount,hardware
 from craft34 import cushion
 
 LENGTH=1.95
@@ -57,6 +57,10 @@ def wash(t):
 
 def fit(w,a,b,l,r,door=0):
     """door is zero for a side entry or the direction from a branch into a room."""
+    # 466. Limit adjustments to the forward F bank. Keep all other rooms on
+    # the standard layout, including the G Deck cabins under these rooms.
+    forward=w.k=='f' and not door and b<=22.08
+    court=forward and w.hand<0 and r==10.93
     def place(x,s,dx,ds):
         width,depth=(LENGTH,DEPTH) if dx else (DEPTH,LENGTH)
         assert l+.05<=x-width/2 and x+width/2<=r-.05
@@ -68,7 +72,9 @@ def fit(w,a,b,l,r,door=0):
         def floor(u,v):
             return level(X+u*dx+v*ds,s+u*ds-v*dx)-z
         t=Parts(w.batches,'ThirdBerth59',zone(s),(X,s,z),(dx,ds))
-        stack(t,floor,ds*door if door and ds else dx*w.hand if dx and not door else 1)
+        head=ds*door if door and ds else dx*w.hand if dx and not door else 1
+        if court and a==19.67 and dx==1:head=1  # #294, only the aft stack
+        stack(t,floor,head)
         if w.k in ('n','g'):edge(w.batches,(X,s,z),(dx,ds))
         # Avoid merging E hardware into G Deck's streamed object.
         if w.k=='E':edge(w.batches,(X,s,z),(dx,ds),'BerthEdge135')
@@ -76,17 +82,30 @@ def fit(w,a,b,l,r,door=0):
         w.nav.setdefault('thirdBerths59',[]).append([w.k,X,s,width,depth])
         w.nav['obstacles'].append([w.k,s-depth/2,s+depth/2,X-width/2,X+width/2])
 
-    if not door and r-l>=3 and b-a>=2.25:
+    if not door and r-l>=3 and (b-a>=2.25 or (court and b==19.67)):
         x,s=w.x(r-.15),(a+b)/2
+        transverse=forward and w.hand<0 and r==9.56
+        if transverse:
+            x,s=-6.93,a+.15  # #204. A full rail cannot fit beside the port.
+            w.nav['transverse466']=[w.k,x,s]
+        elif forward and w.hand>0 and r==9.64:
+            s=8.48 if a<9 else 11.20  # #206 and #222
+        if court:assert b-a>=2*(OFFSET+DEPTH/2)+.654
         level=w.deck(x,s,w.k)+w.z(s)-w.q.levels[w.k]
-        wash(Parts(w.batches,'ThirdWash59',zone(s),(x,s,level),(0,-w.hand)))
-        if w.k in ('E','f'):
+        axis=(-1,0) if transverse else (0,-w.hand)
+        wash(Parts(w.batches,'ThirdWash59',zone(s),(x,s,level),axis))
+        if transverse:
+            hardware(Parts(w.batches,'WashMount139',zone(s),(x,s,level),axis),s-a-.037)
+        elif w.k in ('E','f'):
             # Share the basin datum through Scotland Road and the forward grade.
             group='WashMount135' if w.k=='E' else 'WashMount139'
             mount(w.nav,w.batches,lambda u,v,k:level,w.k,x,s,group)
         w.nav.setdefault('thirdWash59',[]).append([w.k,x,s])
-        X=w.x(r-.30)
-        w.nav['obstacles'].append([w.k,s-.327,s+.327,X-.25,X+.25])
+        if transverse:
+            w.nav['obstacles'].append([w.k,s-.10,s+.40,x-.327,x+.327])
+        else:
+            X=w.x(r-.30)
+            w.nav['obstacles'].append([w.k,s-.327,s+.327,X-.25,X+.25])
     if door and r-l<2.7:
         # Opposite the door. A second stack would pinch off the threshold.
         place((l+r)/2,b-OFFSET if door>0 else a+OFFSET,door,0)
@@ -101,7 +120,9 @@ def fit(w,a,b,l,r,door=0):
         if a>0:place(x,a+OFFSET,-1,0)
         if b<6:place(x,b-OFFSET,1,0)
     elif r-l<3.0:
-        place(r-OFFSET,(a+b)/2,0,-w.hand)
+        station=(a+b)/2
+        if forward and 4<a<4.2:station=5.16 if w.hand>0 else 5.17  # #194/196
+        place(r-OFFSET,station,0,-w.hand)
     else:
         for j in (-1,1):
             place(r-LENGTH/2-.13,a+OFFSET if j<0 else b-OFFSET,j,0)

@@ -50,7 +50,7 @@ X229,1,E,proposed,E057 F045,Stokehold access H,inferred,Unconfirmed link
 X229,2,F,proposed,E057 F045,Stokehold access H,inferred,Unconfirmed link
 X230,1,F,proposed,F045 G033,Stokehold access H,inferred,Unconfirmed link
 X233,1,E,proposed,E058 F049,Stokehold access J,inferred,Unconfirmed link
-X286,1,F,proposed,F003 G004,Forward accommodation,inferred,Unconfirmed link
+X286,1,F,review,F003 G004,Forward accommodation,Local ladder unconfirmed · use starboard third-class stairs,Unconfirmed ladder · G004 isolated · study 464
 X290,1,E,proposed,E053 F012,Forward accommodation stair,inferred,Unconfirmed link
 X321,1,F,proposed,F044 E011,Forward dining local ladder,inferred,Unconfirmed link
 X322,1,F,proposed,F047 E011,After dining local ladder,inferred,Unconfirmed link
@@ -67,7 +67,7 @@ X856,1,E,door,E051 E020,Second-class turbine-side cabins,inferred,Check leaf and
 X865,1,E,door,E075 E078,Third-class after cabins · starboard,inferred,Check leaf and adjoining partitions
 X869,1,E,door,E082 E084,Third-class stern accommodation · port,inferred,Approach only
 X870,1,E,door,E083 E084,Third-class stern accommodation · starboard,inferred,Approach only
-X872,1,F,door,F005 F003,Forward third-class cabins · port,inferred,Check leaf and adjoining partitions
+X872,1,F,door,F005 F003,Forward third-class cabin · port,Inquiry · third class · forward rooms and doorway divisions inferred,Operable forward cabin door · study 464
 X875,1,F,door,F010 F008,Third-class open and closed berths · starboard,inferred,Check leaf and adjoining partitions
 X878,1,F,door,F039 F041,Dining forward service and fans · port,inferred,Approach only
 X879,1,F,door,F040 F041,Dining forward service and fans · starboard,inferred,Check leaf and adjoining partitions
@@ -147,8 +147,8 @@ X1091,1,E,open edge,E017 E056,Starboard passenger alley 55.9 ↔ Baths and secon
 X1093,1,E,review,E011 E053,Working passage · duplicate approach to X1529,superseded midpoint · no separate opening established,Hold for plan comparison
 X1094,1,E,open edge,E016 E053,"Starboard passenger alley 15.7 ↔ Forward service, linen and casing",inferred · circulation study,Check actual crossing away from midpoint
 X1107,1,E,review,E019 E063,Starboard passenger alley 123.84 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
-X1109,1,F,open edge,F003 F015,Longitudinal alley · port ↔ Hatches and third-class stair landing,inferred · circulation study,Check actual crossing away from midpoint
-X1110,1,F,open edge,F004 F015,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,inferred · circulation study,Approach only
+X1109,1,F,open edge,F003 F015,Cross passage to port,Comparative F · crossing ahead of No. 2 · width and position fitted,Tested cross passage · study 464
+X1110,1,F,open edge,F004 F015,Cross passage to starboard,Comparative F · crossing ahead of No. 2 · width and position fitted,Tested cross passage · study 464
 X1111,1,E,review,E011 E058,Working passage · duplicate approach to X1531,superseded midpoint · no separate opening established,Hold for plan comparison
 X1112,1,E,open edge,E017 E058,Starboard passenger alley 55.9 ↔ Third uptake and service,inferred · circulation study,Check actual crossing away from midpoint
 X1113,1,E,open edge,E017 E057,Starboard passenger alley 55.9 ↔ Dining stair landing,inferred · circulation study,Check actual crossing away from midpoint
@@ -171,8 +171,8 @@ X1137,1,E,open edge,E016 E054,Starboard passenger alley 15.7 ↔ Forward Grand S
 X1143,1,F,open edge,F041 F044,Uptake and dining access 73.3828 ↔ Uptake and dining access 79.26,inferred · circulation study,Check actual crossing away from midpoint
 X1144,1,F,open edge,F044 F047,Uptake and dining access 79.26 ↔ Uptake and dining access 94.5,inferred · circulation study,Check actual crossing away from midpoint
 X1159,1,E,review,E011 E060,Working passage 15.7 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
-X1161,1,F,open edge,F007 F015,Longitudinal alley · port ↔ Hatches and third-class stair landing,inferred · circulation study,Check actual crossing away from midpoint
-X1162,1,F,open edge,F008 F015,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,inferred · circulation study,Check actual crossing away from midpoint
+X1161,1,F,open edge,F007 F092,Port return aft approach,Comparative F · fitted approach · C division unresolved,Port casing return · study 464
+X1162,1,F,open edge,F008 F004,Starboard aisle at C,Comparative F · fitted approach · C division unresolved,C boundary unresolved · study 464
 X1175,1,E,review,E011 E055,Forward Grand · duplicate approach to X858,superseded midpoint · no separate opening established,Hold for plan comparison
 X1176,1,E,review,E017 E055,Forward Grand · duplicate approach to X859,superseded midpoint · no separate opening established,Hold for plan comparison
 X1187,1,E,open edge,E068 E072,"After cross passage, lift and class division ↔ Starboard stair approach",inferred · circulation study,Check actual crossing away from midpoint

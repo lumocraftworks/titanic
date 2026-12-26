@@ -11,7 +11,7 @@ X121,No. 1,Orlop,Orlop002,No. 1 cargo orlop,-15.5788,-11.9212,-2.1336,2.1336,est
 X122,No. 2,C,C011,Forward well and third-class promenade,0.1754,5.2046,-3.048,3.048,model mouth
 X122,No. 2,D,D006,Third-class enclosed promenade and ladder banks,0.1754,5.2046,-3.048,3.048,estimated vertical projection
 X122,No. 2,E,E120,No. 2 hatch clearance,0.1754,5.2046,-3.048,3.048,estimated vertical projection
-X122,No. 2,F,F015,Hatches and third-class stair landing,0.1754,5.2046,-3.048,3.048,estimated vertical projection
+X122,No. 2,F,F089,No. 2 hatch clearance,0.1754,5.2046,-3.048,3.048,estimated vertical projection
 X122,No. 2,G,G004,Third-class enclosed cabins,0.1754,5.2046,-3.048,-3,estimated vertical projection
 X122,No. 2,G,G005,No. 2 hatch trunk,0.1754,5.2046,-3,3,estimated vertical projection
 X122,No. 2,G,G006,Third-class accommodation · berth divisions uncertain,0.1754,5.2046,3,3.048,estimated vertical projection
@@ -20,7 +20,7 @@ X123,No. 3,C,C011,Forward well and third-class promenade,7.4712,11.1288,-3.048,3
 X123,No. 3,D,D006,Third-class enclosed promenade and ladder banks,7.4712,11.1288,-3.048,3.048,estimated vertical projection
 X123,No. 3,E,E008,Forward lavatory approach · port,9.08,11.1288,-3.048,0,estimated vertical projection
 X123,No. 3,E,E009,Forward lavatory approach · starboard,9.08,11.1288,0,3.048,estimated vertical projection
-X123,No. 3,F,F015,Hatches and third-class stair landing,7.4712,11.1288,-3.048,3.048,estimated vertical projection
+X123,No. 3,F,F090,No. 3 hatch clearance,7.4712,11.1288,-3.048,3.048,estimated vertical projection
 X123,No. 3,G,G007,First-class baggage · port,7.4712,11.1288,-3.048,-3,estimated vertical projection
 X123,No. 3,G,G008,Bunker hatch and mail trunk,7.4712,11.1288,-3,3,estimated vertical projection
 X123,No. 3,G,G009,First-class baggage · starboard,7.4712,11.1288,3,3.048,estimated vertical projection

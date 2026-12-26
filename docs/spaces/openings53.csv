@@ -490,8 +490,8 @@ X868,Estimated access reservation,E,201.335,-6.7,Third-class stern accommodation
 X869,Estimated access reservation,E,206.515,-3.72,Third-class stern accommodation · port,E082 E084,inferred,,,,No reflected match
 X870,Estimated access reservation,E,204.14,3.72,Third-class stern accommodation · starboard,E083 E084,inferred,,,,No reflected match
 X871,Moving assembly,E,203.04,-3.72,After third-class landing,E084 E081,model,1326,Panel55,,No reflected match
-X872,Estimated access reservation,F,-1.1416,-4.95,Forward third-class cabins · port,F005 F003,inferred,,,X873,Check both openings
-X873,Estimated access reservation,F,-1.1416,4.95,Forward third-class cabins · starboard,F006 F004,inferred,,,X872,Check both openings
+X872,Moving assembly,F,0.57,-5.05,Forward third-class cabin · port,F005 F003,Inquiry · third class · forward rooms and doorway divisions inferred,943,LowerLeaf,X873,Matching families
+X873,Moving assembly,F,0.4433,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,932,LowerLeaf,X872,Matching families
 X874,Estimated access reservation,F,14.405,-4.95,Third-class open and closed berths · port,F009 F007,inferred,,,,No reflected match
 X875,Estimated access reservation,F,14.405,5.29,Third-class open and closed berths · starboard,F010 F008,inferred,,,,No reflected match
 X876,Estimated access reservation,F,30.407799999999998,-4.95,Third-class permanent rooms · port,F013 F011,inferred,,,X877,Check both openings
@@ -1011,3 +1011,7 @@ X1803,Moving assembly,E,8.1475,-4.92,Port forward washbasins,E124 E008,Comparati
 X1804,Moving assembly,E,2.245,4.92,Forward washroom and WC bank,E007 E122,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,973,LowerLeaf,,No reflected match
 X1805,Moving assembly,E,6.2825,4.92,Starboard forward WC bank,E125 E009,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,974,LowerLeaf,X1802,Matching families
 X1806,Moving assembly,E,8.1475,4.92,Starboard forward washbasins,E126 E009,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,975,LowerLeaf,X1803,Matching families
+X1808,Moving assembly,F,2.95,-5.05,Forward third-class cabin · port,F005 F003,Inquiry · third class · forward rooms and doorway divisions inferred,944,LowerLeaf,X1810,Matching families
+X1809,Moving assembly,F,5.33,-5.05,Forward third-class cabin · port,F005 F003,Inquiry · third class · forward rooms and doorway divisions inferred,945,LowerLeaf,X1811,Matching families
+X1810,Moving assembly,F,2.89,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,933,LowerLeaf,X1808,Matching families
+X1811,Moving assembly,F,5.3367,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,934,LowerLeaf,X1809,Matching families

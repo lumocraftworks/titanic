@@ -40,7 +40,7 @@ try{
    for(const [,X,S,W,L] of bunks){
      const dx=wide?Math.sign(S-s):0,ds=wide?0:-hand
      assert.equal(wide?W:L,1.95)
-     const pillow=wide?dx*hand:1
+     const pillow=wide&&!(id===188&&dx===1)?dx*hand:1
      for(const tier of [.33,1.23]){
        const H=floor(X,-S,k)+tier,top=tier>1?.216:.159
        function vertical(label,u,v,from,to){
@@ -61,9 +61,10 @@ try{
    }
    for(const [,X,S] of wash){
      const H=floor(X,-S,k)
-     hit('WashMount139.deck',X+hand*.14,S,H+1.2,-hand,0,0,.027)
-     hit('WashMount139.buff',X-hand*.205,S,H+1.23,0,0,-1,.136)
-     hit('ThirdWash59.chalk',X-hand*.218,S+.203,H+.91,0,0,-1,.14)
+     const [dx,ds]=id===185?[0,1]:[-hand,0]
+     hit('WashMount139.deck',X-dx*.14,S-ds*.14,H+1.2,dx,ds,0,.027)
+     hit('WashMount139.buff',X+dx*.205,S+ds*.205,H+1.23,0,0,-1,.136)
+     hit('ThirdWash59.chalk',X+dx*.218+ds*.203,S+ds*.218+dx*.203,H+.91,0,0,-1,.14)
    }
    for(const speed of [1,3,6]){
      const lane=hand<0?-4.43:4.23,landing=hand>0?-1.41:s<10?9.55:14.32
@@ -93,7 +94,10 @@ try{
          go(X,S+Math.sign(s-S)*.65)
          go(X)
        }
-       go(wash[0][1]-hand*.72)
+       const [,X,S]=wash[0],target=id===185?X:X-hand*.72
+       go(target)
+       go(target,id===185?S+.72:S)
+       go(target)
      }else{
        for(const sign of [-1,1])go(entry,s+sign*.64)
      }

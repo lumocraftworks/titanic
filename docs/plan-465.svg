@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 810" role="img" aria-labelledby="title desc">
+<title id="title">F Deck · How much of each sidelight is visible?</title>
+<desc id="desc">Fifteen clear standing views and five seated views. Side cut of light 194 shows why a long passage to the glass limits the view.</desc>
+<rect width="920" height="810" fill="#faf8ef"/>
+<g font-family="Arial,sans-serif" fill="#17374a" font-size="16">
+<text x="34" y="39" font-weight="bold" font-size="24">F Deck  /  Looking through the cabin lining</text>
+<text x="34" y="72">Light 194 · port · station 6.15 m · schematic section</text>
+<path stroke="#455e69" stroke-width="10" d="M328 91v30m0 46v42M692 91v36m0 40v42"/>
+<path fill="#d3e6e4" d="M328 121l364 6v40H328Z"/>
+<path stroke="#128079" stroke-width="2" d="M70 102L692 162M328 121l364 6m-364 40h364"/>
+<circle cx="70" cy="102" r="6" fill="#128079"/>
+<path stroke="#4479a1" stroke-width="5" d="M692 127v40"/>
+<text x="53" y="145">Standing eye</text>
+<text x="240" y="191">Lining</text>
+<text x="715" y="151">Glass</text>
+<text x="390" y="110">3.035 m from lining to glass</text>
+<text x="395" y="191">Aim 76 mm below centre</text>
+<path d="M34 229H886" stroke="#b5c2c5"/>
+<text x="34" y="262" font-size="20" font-weight="bold">Clear sightlines out of 201 vertical samples per light</text>
+<g font-weight="bold" font-size="15">
+<text x="34" y="300">Light</text><text x="107" y="300">Side</text><text x="211" y="300">Station (m)</text>
+<text x="352" y="300" fill="#146a69">Standing</text><text x="640" y="300" fill="#994d16">Seated</text></g>
+<text x="34" y="329">164</text>
+<text x="107" y="329">Port</text>
+<text x="211" y="329">0.25</text>
+<rect x="352" y="317" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="317" width="57" height="11" fill="#146a69"/><text x="567" y="329">57</text>
+<rect x="640" y="317" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="317" width="0" height="11" fill="#b95918"/><text x="855" y="329">0</text>
+<text x="34" y="357">169</text>
+<text x="107" y="357">Starboard</text>
+<text x="211" y="357">0.25</text>
+<rect x="352" y="345" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="345" width="79" height="11" fill="#146a69"/><text x="567" y="357">79</text>
+<rect x="640" y="345" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="345" width="0" height="11" fill="#b95918"/><text x="855" y="357">0</text>
+<text x="34" y="385">174</text>
+<text x="107" y="385">Port</text>
+<text x="211" y="385">1.90</text>
+<rect x="352" y="373" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="373" width="49" height="11" fill="#146a69"/><text x="567" y="385">49</text>
+<rect x="640" y="373" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="373" width="0" height="11" fill="#b95918"/><text x="855" y="385">0</text>
+<text x="34" y="413">177</text>
+<text x="107" y="413">Starboard</text>
+<text x="211" y="413">1.95</text>
+<rect x="352" y="401" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="401" width="69" height="11" fill="#146a69"/><text x="567" y="413">69</text>
+<rect x="640" y="401" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="401" width="0" height="11" fill="#b95918"/><text x="855" y="413">0</text>
+<text x="34" y="441">190</text>
+<text x="107" y="441">Port</text>
+<text x="211" y="441">4.45</text>
+<rect x="352" y="429" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="429" width="32" height="11" fill="#146a69"/><text x="567" y="441">32</text>
+<rect x="640" y="429" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="429" width="0" height="11" fill="#b95918"/><text x="855" y="441">0</text>
+<text x="34" y="469">191</text>
+<text x="107" y="469">Starboard</text>
+<text x="211" y="469">4.45</text>
+<rect x="352" y="457" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="457" width="42" height="11" fill="#146a69"/><text x="567" y="469">42</text>
+<rect x="640" y="457" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="457" width="0" height="11" fill="#b95918"/><text x="855" y="469">0</text>
+<text x="34" y="497">194</text>
+<text x="107" y="497">Port</text>
+<text x="211" y="497">6.15</text>
+<rect x="352" y="485" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="485" width="24" height="11" fill="#146a69"/><text x="567" y="497">24</text>
+<rect x="640" y="485" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="485" width="0" height="11" fill="#b95918"/><text x="855" y="497">0</text>
+<text x="34" y="525">196</text>
+<text x="107" y="525">Starboard</text>
+<text x="211" y="525">6.15</text>
+<rect x="352" y="513" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="513" width="25" height="11" fill="#146a69"/><text x="567" y="525">25</text>
+<rect x="640" y="513" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="513" width="0" height="11" fill="#b95918"/><text x="855" y="525">0</text>
+<text x="34" y="553">204</text>
+<text x="107" y="553">Port</text>
+<text x="211" y="553">8.00</text>
+<rect x="352" y="541" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="541" width="124" height="11" fill="#146a69"/><text x="567" y="553">124</text>
+<rect x="640" y="541" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="541" width="80" height="11" fill="#b95918"/><text x="855" y="553">80</text>
+<text x="34" y="581">206</text>
+<text x="107" y="581">Starboard</text>
+<text x="211" y="581">8.00</text>
+<rect x="352" y="569" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="569" width="129" height="11" fill="#146a69"/><text x="567" y="581">129</text>
+<rect x="640" y="569" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="569" width="88" height="11" fill="#b95918"/><text x="855" y="581">88</text>
+<text x="34" y="609">222</text>
+<text x="107" y="609">Starboard</text>
+<text x="211" y="609">10.75</text>
+<rect x="352" y="597" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="597" width="110" height="11" fill="#146a69"/><text x="567" y="609">110</text>
+<rect x="640" y="597" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="597" width="69" height="11" fill="#b95918"/><text x="855" y="609">69</text>
+<text x="34" y="637">229</text>
+<text x="107" y="637">Starboard</text>
+<text x="211" y="637">11.65</text>
+<rect x="352" y="625" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="625" width="101" height="11" fill="#146a69"/><text x="567" y="637">101</text>
+<rect x="640" y="625" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="625" width="67" height="11" fill="#b95918"/><text x="855" y="637">67</text>
+<text x="34" y="665">239</text>
+<text x="107" y="665">Starboard</text>
+<text x="211" y="665">13.50</text>
+<rect x="352" y="653" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="653" width="86" height="11" fill="#146a69"/><text x="567" y="665">86</text>
+<rect x="640" y="653" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="653" width="59" height="11" fill="#b95918"/><text x="855" y="665">59</text>
+<text x="34" y="693">281</text>
+<text x="107" y="693">Port</text>
+<text x="211" y="693">19.85</text>
+<rect x="352" y="681" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="681" width="47" height="11" fill="#146a69"/><text x="567" y="693">47</text>
+<rect x="640" y="681" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="681" width="0" height="11" fill="#b95918"/><text x="855" y="693">0</text>
+<text x="34" y="721">294</text>
+<text x="107" y="721">Port</text>
+<text x="211" y="721">21.70</text>
+<rect x="352" y="709" width="201" height="11" fill="#e1e7e7"/><rect x="352" y="709" width="99" height="11" fill="#146a69"/><text x="567" y="721">99</text>
+<rect x="640" y="709" width="201" height="11" fill="#e1e7e7"/><rect x="640" y="709" width="0" height="11" fill="#b95918"/><text x="855" y="721">0</text>
+<text x="34" y="778">Each ray targets a point on one vertical line through the glass at 1 mm intervals.</text>
+<text x="34" y="799">A zero applies only to the tested position and line. Other viewing angles may differ.</text></g></svg>

@@ -12,12 +12,17 @@ const beds=nav.thirdBerths59
 assert.equal(rooms.length,55)
 assert.equal(beds.length,89)
 assert.equal(nav.thirdWash59.length,24)
+const transverse=([k,x,s])=>k===nav.transverse466[0]&&x===nav.transverse466[1]&&s===nav.transverse466[2]
+assert.equal(nav.thirdWash59.filter(transverse).length,1)
 for(const [k,a,b,l,r] of rooms){
  const inside=([K,x,s])=>K===k&&x>l&&x<r&&s>a&&s<b
  const stacks=beds.filter(inside)
  assert([1,2].includes(stacks.length))
  const fixtures=[...stacks]
- for(const [K,x,s] of nav.thirdWash59.filter(inside))fixtures.push([K,x-Math.sign(x)*.15,s,.50,.654])
+ for(const stand of nav.thirdWash59.filter(inside)){
+   const [K,x,s]=stand
+   fixtures.push(transverse(stand)?[K,x,s+.15,.654,.50]:[K,x-Math.sign(x)*.15,s,.50,.654])
+ }
  for(const [K,x,s,w,d] of fixtures){
    assert(x-w/2>l+.04&&x+w/2<r-.04&&s-d/2>a+.04&&s+d/2<b-.04)
    assert(!clear(x,-s,K))
@@ -41,7 +46,11 @@ for(const region of ['well','bridge','after','stern']){
    const list=wash?nav.thirdWash59:beds
    for(let i=0;i<v.count;i++){
      p.fromBufferAttribute(v,i).applyMatrix4(o.matrixWorld)
-     const j=list.findIndex(([k,x,s,w,d])=>p.y>floor(x,-s,k)&&p.y<floor(x,-s,k)+1.81&&Math.abs(p.x-x)<(wash?.42:w/2)&&Math.abs(p.z-s)<(wash?.23:d/2))
+     const j=list.findIndex(row=>{
+       const [k,x,s,w,d]=row,turn=wash&&transverse(row)
+       return p.y>floor(x,-s,k)&&p.y<floor(x,-s,k)+1.81&&
+         Math.abs(p.x-x)<(wash?(turn?.23:.42):w/2)&&Math.abs(p.z-s)<(wash?(turn?.42:.23):d/2)
+     })
      assert(j>=0)
      const [k,x,s]=list[j]
      const h=p.y-floor(x,-s,k)

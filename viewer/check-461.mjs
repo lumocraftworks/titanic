@@ -7,7 +7,7 @@ await verifyWatch({
  // The aft wall is 143 mm behind the last pair of centres.
  wallFactor:1.20,
  doorsAt:d=>d.s>=-4.21&&d.s<9.08&&/Seamen’s quarters|Crew washrooms|Forward lavatories/.test(d.label),
- seatedAims:[201,202,210,211],
+ seatedAims:{201:70,202:70,210:70,211:70},
  assignment(s,k,id){
    const [,,,,face,atlas,room]=marks461.find(row=>row[0]===id)
    return [atlas,'R36-'+room,face,true,s<0]

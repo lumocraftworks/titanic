@@ -149,8 +149,19 @@ class Wing:
                 assert count==2
                 if i==0:v=7.32
                 else:u=7.32
+            # 464. Clear the port rim at 1.90 without moving either doorway.
+            if self.k=='f' and self.hand<0 and a==-.62 and name=='Forward third-class cabin':
+                assert count==3
+                if i==0:v=1.71
+                if i==1:u=1.71
             if door_station is not None:
                 assert count==1 and u+.43<s<v-.43
+            # 466. Move the cabin divider off light 281. Keep the D alley
+            # return at 19.80 and both established entrance stations.
+            if self.k=='f' and self.hand<0 and name=='Third-class forward berths' and a==15.24:
+                assert count==3
+                if i==1:v=19.67
+                if i==2:u=19.67
             self.end(v,l,r)
             end=min(l+1.15,(l+r)/2)
             if name in berths63.NAMES and r-l<2.7:end=min(end,r-1.0)
@@ -406,7 +417,14 @@ def forward(ctx):
         a,b=-.78,6.56
         w.slab(a,b,3.52,4.95)
         w.area(-1.17,a+.1,3.7,4.86)
-        w.side(3.52,a,5.32 if k=='g' else b)
+        if k=='g':w.side(3.52,a,5.32)
+        else:
+            # 464. Cross ahead of No. 2, leaving the after casing return blind.
+            w.side(3.52,a,-.73)
+            w.side(3.52,.115,b)
+            w.slab(-.73,.115,-3.65,3.52)
+            for s in (-.73,.115):w.end(s,-3.65,3.52)
+            w.path([(4.23,-1.41),(4.23,-.30),(-4.43,-.30),(-4.43,9.55)])
         start=[(3.91,-1.41),(4.23,-1.41)]
         w.row(a,b,4.95,7.68,3,'Forward third-class cabin',start,4.23)
         if k=='g':
@@ -447,9 +465,9 @@ def forward(ctx):
     # Port third-class landing, forward and aft approaches.
     w=Wing(ctx,'f',-1,2.21)
     for a,b,s,start in [(-.62,9.08,9.55,[(4.43,9.55)]),(15.24,22.08,14.32,[(4.43,14.32)])]:
-        w.slab(a,b,3.65,5.05)
+        w.slab(-.73 if a<0 else a,b,3.65,5.05)
         if a<0:
-            w.side(3.65,a,5.42);w.side(3.65,7.13,b)
+            w.side(3.65,.115,5.42);w.side(3.65,7.13,b)
         else:
             # Study 333. Return beside the court to meet the D door.
             from slides287 import D_WALL
@@ -459,7 +477,8 @@ def forward(ctx):
             w.side(D_WALL,19.80,b)
         w.area(b if s>b else s,s if s>b else a,4.06,4.92)
         if s>b:
-            w.end(a,3.65,5.05)
+            w.end(-.73,3.65,5.05)
+            w.side(5.05,-.73,a)
             w.row(a,6.52,5.05,7.59,3,'Forward third-class cabin',start,4.43)
             w.row(6.60,b,5.05,9.56,1,'Third-class forward berths',start,4.43)
             w.side(5.05,6.52,6.60)

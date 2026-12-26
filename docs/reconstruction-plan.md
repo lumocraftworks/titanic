@@ -297,3 +297,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Fourteen E Deck sidelights](sprint461.md) clear the lining. Resolve the room outside the stairs before cutting more.
 * [Five sanitary rooms](sprint462.md) have working approaches. Confirm the five possible additional WC positions.
 * [Stern streaming](sprint463.md) uses four independent height groups. Continue measuring the remaining files before adopting shared dependencies.
+* [F Deck crossing](sprint464.md) connects the forward stair to the port alley. Reconcile G004 and verify the route across C bulkhead separately.
+* [F Deck lights](sprint465.md) now have fifteen clear views. Resolve the room outside the stair before opening its lining.
+* [Forward third-class furniture](sprint466.md) clears the new sightlines. Seek room-specific evidence for the arrangement of berths and basins.
+* [Upper deck compression](sprint467.md) preserves seven independent downloads. Measure the remaining groups with shared fixtures and the separate fine-detail files.

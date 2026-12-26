@@ -21,7 +21,7 @@ try{
    }
    await click('#views')
    await click('#reviewOpen')
-   assert.match(await p.innerText('#reviewCount'),/1153 records/)
+   assert.match(await p.innerText('#reviewCount'),/1157 records/)
    await p.selectOption('#reviewFlag','Located passed')
    await p.fill('#reviewSearch','C129')
    await click('#reviewList details:first-child summary')
@@ -44,11 +44,13 @@ try{
    }
    await p.fill('#reviewSearch','X061/2')
    assert.match(await p.innerText('#reviewList'),/landings/)
-   // Study 216 reaches the lift approach, while the port F alley
-   // still crosses away from the registered midpoint.
-   await p.fill('#reviewSearch','X1128/1')
-   assert.match(await p.innerText('#reviewCount'),/^0 records/)
-   await p.fill('#reviewSearch','X1109/1')
+   // The lift approach and both ends of the new F crossing are now
+   // sampled directly. The A Deck passage still has an offset.
+   for(const id of ['X1128','X1109','X1110']){
+     await p.fill('#reviewSearch',id+'/1')
+     assert.match(await p.innerText('#reviewCount'),/^0 records/)
+   }
+   await p.fill('#reviewSearch','X1108/1')
    assert.match(await p.innerText('#reviewList'),/Offset crossing in both directions/)
    await click('#reviewReset')
    await click('#reviewGroups button:first-child')

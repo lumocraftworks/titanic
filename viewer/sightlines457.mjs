@@ -10,7 +10,7 @@ import {doorSystem} from './doors.js'
 
 const csv=file=>readFileSync('docs/spaces/'+file+'.csv','utf8').trim().split('\n').slice(1).map(line=>line.split(','))
 const panes=csv('windows28'),ports=csv('ports237'),previous=csv('lining433')
-async function meshes(extra){
+async function meshes(extra,aftLimit){
  const objects=[]
  for(const pack of ['shell','bow','fine-bow',...extra]){
   const b=readFileSync('dist/form/'+pack+'.glb')
@@ -21,7 +21,7 @@ async function meshes(extra){
     const g=m.geometry
     g.computeBoundingBox()
     const {min,max}=g.boundingBox.clone().applyMatrix4(m.matrixWorld)
-    if(max.y< -14||min.y> -5||max.z< -26||min.z> (extra.length?9.25:-9)) return
+    if(max.y< -14||min.y> -5||max.z< -26||min.z>aftLimit) return
     glaze219(m)
     m.material.side=DoubleSide
     g.boundsTree=new MeshBVH(g,{indirect:true})
@@ -36,8 +36,8 @@ const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(doors.blocks)
 // Each row gives id, hand, station, diameter (mm), absolute eye x,
 // vertical aim (mm), optional eye station offset and aft aim (mm).
-export async function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,extra=[],wallFactor=1.24,seatedAims=[],doorsAt,level=band.toLowerCase()}){
- const cast=await meshes(extra)
+export async function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,extra=[],wallFactor=1.24,seatedAims={},doorsAt,level=band.toLowerCase()}){
+ const cast=await meshes(extra,Math.max(...marks.map(row=>row[2]))+.5)
  const nearby=doors.leaves.filter(d=>d.level===level&&(doorsAt?doorsAt(d):d.s< -9&&d.s> -12))
  assert.equal(nearby.length,expected[1]/marks.length)
  const table=['id,side,station_m,atlas,room,prior_state,diameter_mm,lining_x,glass_x,eye,eye_x,eye_station,aim_aft_mm,aim_up_mm']
@@ -78,9 +78,9 @@ export async function verifyWatch({study,band,forwardFace,expected,assignment,ma
   const eye=new Vector3(eyeX,floor(eyeX,-t,level)+(low?p.seated:p.standing),t)
   assert(clear(eyeX,-t,level),[id,'closed',eyeX,t])
   check(eye,point(k*X,aft/1000,up/1000).lerp(eye,-.04))
-  if(seatedAims.includes(id)){
+  if(id in seatedAims){
     const e=new Vector3(eyeX,floor(eyeX,-t,level)+p.seated,t)
-    check(e,point(k*X,0,.070).lerp(e,-.04))
+    check(e,point(k*X,0,seatedAims[id]/1000).lerp(e,-.04))
   }
   // With the leaf swung open, there must still be room to stand or sit.
   for(const door of nearby){
@@ -112,5 +112,5 @@ export async function verifyWatch({study,band,forwardFace,expected,assignment,ma
  const file='docs/spaces/sightlines'+study+'.csv',data=table.join('\n')+'\n'
  if(process.argv.includes('--write'+study))writeFileSync(file,data)
  assert.equal(readFileSync(file,'utf8'),data)
- console.log(marks.length,band,'lights,',rays-marks.length-seatedAims.length,'two-way rays,',edges,'rim and lining checks,',marks.length-seated,'standing and',seated+seatedAims.length,'seated views,',relieved,'old flags closed')
+ console.log(marks.length,band,'lights,',rays-marks.length-Object.keys(seatedAims).length,'two-way rays,',edges,'rim and lining checks,',marks.length-seated,'standing and',seated+Object.keys(seatedAims).length,'seated views,',relieved,'old flags closed')
 }

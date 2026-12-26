@@ -8,18 +8,18 @@ X121,4,E,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth model
 X121,5,F,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X121,6,G,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X121,7,Orlop,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,1,C,2.69,0,hatch,No. 2,C011 D006 E120 F015 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,2,D,2.69,0,hatch,No. 2,C011 D006 E120 F015 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,3,E,2.69,0,hatch,No. 2,C011 D006 E120 F015 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,4,F,2.69,0,hatch,No. 2,C011 D006 E120 F015 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,5,G,2.69,0,hatch,No. 2,C011 D006 E120 F015 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,6,Orlop,2.69,0,hatch,No. 2,C011 D006 E120 F015 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,1,C,9.3,0,hatch,No. 3,C011 D006 E008 E009 F015 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,2,D,9.3,0,hatch,No. 3,C011 D006 E008 E009 F015 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,3,E,9.3,0,hatch,No. 3,C011 D006 E008 E009 F015 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,4,F,9.3,0,hatch,No. 3,C011 D006 E008 E009 F015 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,5,G,9.3,0,hatch,No. 3,C011 D006 E008 E009 F015 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,6,Orlop,9.3,0,hatch,No. 3,C011 D006 E008 E009 F015 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X122,1,C,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X122,2,D,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X122,3,E,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X122,4,F,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X122,5,G,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X122,6,Orlop,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,1,C,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,2,D,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,3,E,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,4,F,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,5,G,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,6,Orlop,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,1,B,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,2,C,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,3,D,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
@@ -207,8 +207,7 @@ X280,2,Orlop,110.4444,-7,proposed,Wing bunker chute J,G035 Orlop018,inferred,,Co
 X281,1,G,110.4444,7,proposed,Wing bunker chute J,G037 Orlop018,inferred,,Confirm opening on plan
 X281,2,Orlop,110.4444,7,proposed,Wing bunker chute J,G037 Orlop018,inferred,,Confirm opening on plan
 X284,2,Orlop,149,11.09,proposed,Stores,G045 Orlop021,inferred,,Confirm opening on plan
-X286,1,F,0,-4,proposed,Forward accommodation,F003 G004,inferred,,Confirm opening on plan
-X286,2,G,0,-4,proposed,Forward accommodation,F003 G004,inferred,,Confirm opening on plan
+X286,2,G,0,-4,review,Forward accommodation,F003 G004,Local ladder unconfirmed · use starboard third-class stairs,,Confirm opening on plan
 X287,1,Orlop,164,0,proposed,Generator room,Orlop023 Hold019,inferred,,Confirm opening on plan
 X287,2,Hold,164,0,proposed,Generator room,Orlop023 Hold019,inferred,,Confirm opening on plan
 X288,1,Orlop,213,0,proposed,Tank inspection,Orlop027 Hold022,inferred,,Confirm opening on plan
@@ -291,7 +290,6 @@ X845,1,E,150.1954,-7.0754,door,Aft service compartment,E039 E015,inferred,Estima
 X853,1,E,123.17,8.98,door,Second-class engine-side cabins,E048 E018,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X856,1,E,147.47000000000003,8.98,door,Second-class turbine-side cabins,E051 E020,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X865,1,E,190.82,2.95,door,Third-class after cabins · starboard,E075 E078,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
-X872,1,F,-1.1416,-4.95,door,Forward third-class cabins · port,F005 F003,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X875,1,F,14.405,5.29,door,Third-class open and closed berths · starboard,F010 F008,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X879,1,F,76.32140000000001,3.38,door,Dining forward service and fans · starboard,F040 F041,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X884,1,F,168.0232,-4.25,door,Second-class forward rooms · port,F061 F059,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
@@ -399,7 +397,6 @@ X1093,1,E,34.71,-4.4846,review,Working passage · duplicate approach to X1529,E0
 X1094,1,E,34.71,6.18,review,Former service estimate · solid wall beside E-12,E016 E109,White Star 004 · use individual entrance X1779,,Solid wall at former service estimate · enter E-12 via X1779
 X1107,1,E,133.0454,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1108,1,A,134.1,0,open edge,After Grand Staircase ↔ After entrance return,A058 A061,inferred · circulation study,,Confirm shared edge on plan
-X1109,1,F,-1.1416,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F003 F015,inferred · circulation study,,Confirm shared edge on plan
 X1111,1,E,107.95,-4.4846,review,Working passage · duplicate approach to X1531,E011 E058,superseded midpoint · no separate opening established,,Duplicate approach · compare X1531 before assigning a passage
 X1112,1,E,107.95,6.18,open edge,Starboard passenger alley 55.9 ↔ Third uptake and service,E017 E058,inferred · circulation study,,Confirm shared edge on plan
 X1113,1,E,94.5,6.18,open edge,Starboard passenger alley 55.9 ↔ Dining stair landing,E017 E057,inferred · circulation study,,Confirm shared edge on plan
@@ -430,8 +427,7 @@ X1156,1,Boat,48,10.447,open edge,Officers’ walk and forward boats · starboard
 X1157,1,Boat,59.75,-10.447,review,Former crosswalk · continuous side deck,Boat035 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
 X1158,1,Boat,59.75,10.447,review,Former crosswalk · continuous side deck,Boat036 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
 X1159,1,E,119.93,-4.4846,review,Working passage 15.7 ↔ Reciprocating engine access,E011 E060,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1161,1,F,9.105,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F007 F015,inferred · circulation study,,Confirm shared edge on plan
-X1162,1,F,9.105,3.65,open edge,Longitudinal alley · starboard ↔ Hatches and third-class stair landing,F008 F015,inferred · circulation study,,Confirm shared edge on plan
+X1161,1,F,6.85,-3.65,open edge,Port return aft approach,F007 F092,Comparative F · fitted approach · C division unresolved,,Confirm shared edge on plan
 X1164,1,Boat,136.2,-10.815,open edge,Port walk · After stair skylight ↔ Port walk · Smoking room crown and fourth uptake,Boat068 Boat071,inferred · circulation study,,Confirm shared edge on plan
 X1165,1,Boat,136.2,10.815,open edge,Starboard walk · After stair skylight ↔ Starboard walk · Smoking room crown and fourth uptake,Boat070 Boat073,inferred · circulation study,,Confirm shared edge on plan
 X1168,1,C,180.54399999999998,-7.25,open edge,Stores hatch recess · port ↔ After stair approach,C062 C064,inferred · circulation study,,Confirm shared edge on plan
