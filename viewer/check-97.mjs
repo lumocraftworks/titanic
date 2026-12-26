@@ -1,3 +1,4 @@
+import {inRoom} from './returns427.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {clear,floor,nav,travelSpeed,useDoorCollision,walk} from './walk.js'
@@ -27,9 +28,10 @@ try{
    assert.equal(matches.length,1,id)
    const [door]=matches
    assert(!used.has(door),id)
+   const inside=inRoom(id,a,b,l,r)
    const paths=nav.lowerPaths.filter(p=>{
      const [u,v,z]=p.at(-1)
-     return z===k&&u>l&&u<r&&v>a&&v<b
+     return z===k&&inside(u,v)
    })
    // Some walks continue along an aisle after passing the leaf.
    function crossing(p,leaf){
@@ -97,7 +99,11 @@ try{
        const distance=Math.hypot(dx,ds)
        if(distance<.001)continue
        heading??=Math.atan2(dx,-ds)
-       const direction=bearing(dx,ds),prev=instructions.at(-1)
+       // 427. The three staggered cabins require a short diagonal between
+       // the open door and the berth. Do not merge this into a straight leg.
+       const diagonal=k==='E'&&/^E-[357]$/.test(use)&&Math.abs(dx)>.001&&Math.abs(ds)>.001
+       const direction=diagonal?'diagonally '+bearing(0,ds)+' and '+bearing(dx,0):bearing(dx,ds)
+       const prev=instructions.at(-1)
        if(prev?.direction===direction)prev.distance+=distance
        else instructions.push({direction,distance})
      }

@@ -1,4 +1,5 @@
 // Run after the GLB export. Study 413 checks light bores, headroom and entry routes.
+import archived from './branch420-baseline.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {BufferGeometry,Float32BufferAttribute,Group} from 'three'
@@ -9,11 +10,12 @@ import {doorSystem} from './doors.js'
 import {beyond,hinge,measure} from './fixture-audit.mjs'
 
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
-const rooms=nav.lowerRooms.slice(319,323)
+const rooms=[...nav.lowerRooms.slice(319,323),...nav.lowerRooms.slice(127,131)]
 const doors=rooms.map(r=>sys.leaves.find(d=>d.label===r[5]))
 const frames=nav.fit416
 assert.deepEqual(frames.map(([id,n,,,,,,up])=>id+'/'+n+(up?'+2':'')),
- ['E-1/1+2','E-2/1','E-2/3','E-3/1+2','E-3/3','E-4/1+2','E-4/3'])
+ ['E-1/1+2','E-2/1','E-2/3','E-3/1+2','E-3/3','E-4/1+2','E-4/3','E-5/1+2','E-5/3',
+  'E-6/1+2','E-6/3','E-7/1+2','E-7/3','E-8/1+2','E-8/3'])
 const near=(a,b,t=.001)=>assert(Math.abs(a-b)<t,[a,b,t])
 const beds=[],jambs=[]
 for(const key of ['bridge','fine-bridge','shell']){
@@ -28,8 +30,11 @@ for(const key of ['bridge','fine-bridge','shell']){
    const v=(geo.index?geo.toNonIndexed():geo).attributes.position.array
    if(name.includes('.Berth416.'))beds.push(...v)
    if(!name.includes('.FixedJamb.'))return
-   for(let i=0;i<v.length;i+=9)if(v[i]>7.5&&v[i]<11.7&&v[i+1]<-6.25&&v[i+1]>-10&&v[i+2]>17.6&&v[i+2]<18.9)
-     jambs.push(...v.subarray(i,i+9))
+   for(let i=0;i<v.length;i+=9){
+     const x=(v[i]+v[i+3]+v[i+6])/3,s=(v[i+2]+v[i+5]+v[i+8])/3
+     if(v[i+1]<-6.25&&v[i+1]>-10&&doors.some(d=>Math.abs(x-d.x)<.46&&Math.abs(s-d.s)<.22))
+       jambs.push(...v.subarray(i,i+9))
+   }
  })
 }
 function mesh(v){
@@ -42,7 +47,8 @@ function mesh(v){
 }
 const fixed=mesh(beds),margin=measure(fixed,mesh(jambs))
 assert(margin>.005,margin)
-for(const [,,x,s,w,h,,upper] of frames){
+assert.equal(jambs.length,48*8*9)
+for(const [id,no,x,s,w,h,,upper] of frames){
  const v=[]
  for(let i=0;i<beds.length;i+=3)if(Math.abs(beds[i]-x)<w/2+.001&&Math.abs(beds[i+2]-s)<h/2+.001)
     v.push(...beds.slice(i,i+3))
@@ -50,14 +56,14 @@ for(const [,,x,s,w,h,,upper] of frames){
  const pillow=[]
  for(let j=0;j<v.length;j+=3)if(Math.abs(v[j+1]-floor(x,-s,'E')-.655)<.003)pillow.push(v[j+2])
  assert(pillow.length>=8)
- near((Math.min(...pillow)+Math.max(...pillow))/2,s+(s<20?-1:1)*(h/2-.237))
+ near((Math.min(...pillow)+Math.max(...pillow))/2,s+(['E-3/1','E-4/3','E-5/3','E-6/1','E-7/1','E-8/3'].includes(id+'/'+no)?1:-1)*(h/2-.237))
  near(max.x-min.x,.741);near(max.z-min.z,1.974)
  near(max.y-floor(x,-s,'E'),upper?2.129:1.031,.005)
  assert(!clear(x,-s,'E'))
 }
 const bodyMargins=[]
 for(const [i,d] of doors.entries()){
- const [,x,y,,,level]=views[shortcuts.indexOf('EBED416'+'ABCD'[i])]
+ const [,x,y,,,level]=views[shortcuts.indexOf((i<4?'EBED416':'EBED428')+'ABCDEFGH'[i])]
  assert(level==='E'&&clear(x,y,level))
  const v=[]
  for(const {ranges,original} of group.userData.doors)for(const r of ranges)
@@ -72,8 +78,16 @@ for(const [i,d] of doors.entries()){
  for(let t=0;t<=180;t++)assert(beyond(fixed,leaf,hinge(d,t),.005),[d.label,t/2])
 }
 const aisle=(a,b)=>frames[b][2]-frames[a][2]-.741
-near(aisle(3,4),.494);near(aisle(5,6),.497)
+for(const j of [3,7,11])near(aisle(j,j+1),.494)
+near(aisle(5,6),.809);near(aisle(9,10),1.102);near(aisle(13,14),1.102)
 console.log({bodyMargins,bedTriangles:beds.length/9,jambTriangles:jambs.length/9,jambClearance:margin,sweeps:doors.length*181})
+// Reproduce the published study 420 drawing with its contemporary inputs.
+// The geometry and route checks above always exercise the current export.
+{
+const nav=archived
+const rooms=Object.values(nav.lowerRooms).slice(-4)
+const doors=doorSystem(nav.leaves,[],nav.obstacles).leaves.filter(d=>d.label.startsWith('E Deck · E-'))
+const frames=nav.fit416
 const ink='#16394d',paper='#fbf9f2',teal='#026760',green='#c9e8de',brown='#9d4f20',grey='#e7e5dc'
 const X=x=>51+(x-7.52)*95,Y=t=>145+(t-15.7656)*95
 const f=n=>n.toFixed(2)
@@ -148,6 +162,7 @@ const file='docs/plan-416.svg'
 if(process.argv.includes('--write'))writeFileSync(file,svg)
 else assert.equal(readFileSync(file,'utf8'),svg)
 
+}
 // The generic lower-room label can include an inference suffix. Keep the
 // identity and the estimated fit separately sourced in the evidence panel.
 import {evidence} from './evidence.js'

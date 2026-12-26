@@ -1,5 +1,7 @@
 # 416 · Seven bedsteads and three upper positions on E Deck
 
+**Historical layout.** [Study 428](sprint428.md) replaced this fit after the [twenty-light comparison](sprint424.md). The diagram preserves the earlier study. Viewer links lead to the rebuilt cabins.
+
 [Enter the starboard branch](https://rmstitanic.app/explore/?start=EBRANCH413). The forward pair of cabins have two positions each. The after pair have three each. The drawing records sleeping arrangements offered for sale. It does not identify who sailed in the rooms.
 
 ![Seven longitudinal frames, three folded uppers and the four door swings](plan-416.svg)

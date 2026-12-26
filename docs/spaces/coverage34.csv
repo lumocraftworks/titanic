@@ -363,8 +363,8 @@ E038,E,Aft service compartment,sampled,E,-9.991,148.895
 E039,E,Aft service compartment,sampled,E,-10.99,149.566
 E040,E,Medical staff and facilities,sampled,E,-7.231,152.56
 E041,E,Potato store,sampled,E,-10.28,159.433
-E042,E,Forward passenger reservation · R36-128,sampled,E,7.733,23.27
-E043,E,Alternate first and second-class cabins,sampled,E,7.76,26.432
+E042,E,E-5 to E-8 branch,sampled,E,7.705,28.1
+E043,E,Provisional direct rooms · R36-132 to R36-136,sampled,E,7.706,35.028
 E044,E,First-class cabins,sampled,E,7.733,51.91
 E045,E,First-class cabins,sampled,E,7.76,59.82
 E046,E,Second-class forward cabins,sampled,E,7.706,80.996
@@ -1104,10 +1104,14 @@ C374,C,Starboard WC 91,sampled,C,9.65,143.27
 E089,E,Starboard gangway compartment · use unknown,sampled,E,8.88,12.713
 C375,C,Starboard bath 85,sampled,C,11.55,132.35
 C376,C,Starboard WC 85,sampled,C,12.42,130.38
-E090,E,E-1 to E-4 branch,sampled,E,7.706,18.18
-E091,E,E-1,sampled,E,8.83,17.591
-E092,E,E-2,sampled,E,10.535,17.671
-E093,E,E-3,sampled,E,8.4,18.76
-E094,E,E-4,sampled,E,10.86,18.786
+E090,E,E-1 to E-4 branch,sampled,E,7.706,19.9
+E091,E,E-1,sampled,E,8.83,19.31
+E092,E,E-2,sampled,E,10.535,19.283
+E093,E,E-3,sampled,E,8.4,20.491
+E094,E,E-4,sampled,E,10.9,20.464
 C377,C,Starboard bath 81,sampled,C,10.25,123.19
 C378,C,Starboard WC 81,sampled,C,9.65,121.3
+E095,E,E-5,sampled,E,8.4,27.509
+E096,E,E-6,sampled,E,11.1,27.509
+E097,E,E-7,sampled,E,8.4,28.691
+E098,E,E-8,sampled,E,11.1,28.69

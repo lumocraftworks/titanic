@@ -4,11 +4,15 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Raycaster,Vector3} from 'three'
-import {clear,floor,nav,walk,travelSpeed} from './walk.js'
+import {clear,floor,nav,useDoorCollision} from './walk.js'
 
-// Inquiry totals for rooms opening onto E's starboard passage.
+import {doorSystem} from './doors.js'
+import {stepRoute} from './promenade.js'
+
+// Direct doors still modelled on this passage. The inquiry's eight alternate
+// rooms are an aggregate, not evidence for three particular numbered cabins.
 const rooms=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n').map(line=>line.split(','))
-for(const [name,count] of [['First class',4],['Alternate first or second class',8],['Second class',19]]){
+for(const [name,count] of [['First class',4],['Alternate first or second class',5],['Second class',19]]){
  const matches=rooms.filter(row=>row[2]==='E'&&row[3]===name&&Number(row[7])>0)
  assert.equal(matches.length,count)
  for(const row of matches){
@@ -21,22 +25,33 @@ const ids=[157,158,159]
 await inspectBank('E',ids,['after'])
 await inspectTiers(ids,'E',['after'])
 
-// The same inboard locker was already present in R36-128.
-const [k,x,s]=nav.fittings63.find(([level,,z,,,kind])=>level==='E'&&z<25&&kind==='locker')
+// Retire the old R36-128 pull at its original coordinates. Its replacement
+// E-5 has a transverse door, with a route around berth 1 to the side light.
+const [k,x,s]=['E',7.89,24.54]
+assert(!nav.fittings63.some(([level,u,t])=>level===k&&u>7.5&&t>21.62&&t<24.92))
 const bytes=readFileSync('dist/form/bridge.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
 scene.updateMatrixWorld(true)
-let pull
-scene.traverse(o=>{if(o.userData.name==='bridge.CabinLocker63.buff')pull=o})
-pull.material.side=DoubleSide
 const ray=new Raycaster(new Vector3(x+.6,floor(x,-s,k)+.91,s-.16),new Vector3(-1,0,0),0,.45)
-assert(Math.abs(ray.intersectObject(pull,false)[0].distance-.356)<.003)
-for(const speed of [1,3,6]){
- const p={x:8.65,y:-23.27,level:k}
- for(const target of [s-.16,23.27]){
-   const delta=target+p.y,t=Math.abs(delta)/travelSpeed(speed),n=Math.ceil(30*t)
-   for(let j=0;j<n;j++)walk(p,1,0,delta>0?Math.PI:0,t/n,speed)
-   assert(clear(p.x,p.y,k)&&Math.hypot(p.x-8.65,p.y+target)<.001)
+scene.traverse(o=>{
+ if(o.userData.name!=='bridge.CabinLocker63.buff')return
+ o.material.side=DoubleSide
+ assert.equal(ray.intersectObject(o,false).length,0)
+})
+const sys=doorSystem(nav.leaves,[],nav.obstacles)
+const d=sys.leaves.find(d=>d.label==='E Deck · E-5')
+assert(d&&Math.hypot(d.x-8.4,d.s-27.70)<.001)
+useDoorCollision(sys.blocks)
+try{
+ assert(!clear(7.52,-23.27,k)&&clear(6.85,-23.27,k))
+ assert(!clear(d.x,-d.s,k))
+ sys.set(d,true)
+ sys.advance(1)
+ const path=[[8.40,28.10],[8.40,27.16],[8.57,26.98],[8.57,24.45],[11.60,24.45]].map(([x,s])=>[x,s,k])
+ for(const speed of [1,3,6])for(const route of [[...path],[...path].reverse()]){
+   const p={x:route[0][0],y:-route[0][1],level:k}
+   for(let j=0;route.length&&j<400;j++)assert(!stepRoute(p,route,1/30,speed)?.blocked)
+   assert(!route.length&&clear(p.x,p.y,k),[speed,p.x,p.y])
  }
-}
-console.log('R36-128 locker face and three approach returns passed')
+}finally{useDoorCollision(null)}
+console.log('R36-128 old locker retired and six E-5 light traversals passed')

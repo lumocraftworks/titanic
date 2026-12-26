@@ -1599,8 +1599,16 @@ fit_bath('C376',1751,'C375',bath407.WC85)
 # Study 413. E-1 through E-4. Keep the old gangway estimate for review.
 assert len(links)==1751
 centre413,front413,back413,jog413=nav['eBranch413']
-fit282(42,(21.62,24.92,7.52,11.8),name='Forward passenger reservation · R36-128',deck='E')
-byid['E042']['grade']='Provisional fit · identity and arrangement unresolved'
+# 427. E042 was an unnumbered forward reservation. Preserve its ID at
+# the second branch and keep the five remaining direct rooms under E043.
+centre427,front427,back427=nav['eBranch428']
+fit282(42,(front427,back427,7.52,nav['lowerRooms'][128][4]),name='E-5 to E-8 branch',deck='E')
+byid['E042'].update(kind='R',grade='White Star 004 · width and axis inferred')
+fit282(43,(nav['lowerRooms'][131][1],nav['lowerRooms'][135][2],7.52,12.35),
+       name='Provisional direct rooms · R36-132 to R36-136',deck='E')
+byid['E043']['grade']='Inquiry · alternate allocation unresolved · five direct rooms fitted'
+assert links[847]['id']=='X848'
+links[847]['name']=byid['E043']['name']
 link413=links[1067]
 assert link413['id']=='X1068'
 link413.update(kind='review',name='Former gangway to forward cabin estimate',spaces=['E010','E092'],
@@ -1612,25 +1620,38 @@ byid['E090']['grade']='White Star 004 · width and axis inferred'
 links.append(dict(id='X1752',kind='open edge',name='E-1 to E-4 branch mouth',spaces=['E016','E090'],
                   points=[['E',centre413,7.52,'E']],width=round(back413-front413-.074,4),
                   grade='White Star 004 · estimated width'))
-for n413 in range(1,5):
-    k413,a413,b413,l413,r413,label413=nav['lowerRooms'][318+n413]
-    assert k413=='E' and label413==f'E Deck · E-{n413}'
-    add('E',a413,b413,l413,r413,'C',f'E-{n413}')
-    o413=spaces[-1]
-    key413=o413['id']
-    assert key413==f'E{90+n413:03}'
-    byid[key413]=o413
-    o413['grade']='White Star 004 · numbered cabin · boundaries and door swing inferred'
-    if n413>2:
-        div413=nav['lowerRooms'][321][4]
-        o413['strip']=[[u,l413 if n413==3 else x,x if n413==3 else r413,round(floor('E',u),4)]
-                      for u,x in [(a413,div413),*jog413,(b413,jog413[-1][1])]]
-    leaf413,=[d for d in nav['leaves'] if d['label']==label413]
-    links.append(dict(id=f'X{1752+n413}',kind='door',name=label413,spaces=['E090',key413],
-                      points=[['E',round(leaf413['s'],4),round(leaf413['x'],4),'E']],width=round(leaf413['w']+.035,4),
-                      grade='White Star 004 · comparative E · fit inferred'))
-links.append(dict(id='X1757',kind='door',name=nav['lowerRooms'][127][5],spaces=['E016','E042'],
-                  points=[['E',23.27,7.52,'E']],width=.86,grade='Model · R36-128 doorway inferred'))
+def cabin427(n):
+    # The lower-room record holds the main survey rectangle. The atlas
+    # also traces the diagonal and the short return to the sidelight.
+    k,a,b,l,r,label=nav['lowerRooms'][318+n if n<5 else 122+n]
+    assert k=='E' and label==f'E Deck · E-{n}'
+    add('E',a,b,l,r,'C',f'E-{n}')
+    room=spaces[-1]
+    key=room['id']
+    assert key==f'E{90+n:03}'
+    byid[key]=room
+    room['grade']='White Star 004 · numbered cabin · boundaries and door swing inferred'
+    if n>=3:
+        start,end,outer=nav['eReturns428'][(n-3)//2]
+        sign=1 if end>start else -1
+        first,last=(a,b) if sign>0 else (b,a)
+        steps=[(first,9.62),(start,9.62),(end,10.00)]
+        if n%2:
+            steps.extend([(round(end+sign*.0001,4),outer),(last,outer)])
+            room['returnBox']=[min(end,last),max(end,last),r,outer]
+        else:assert end==last
+        room['strip']=[[s,l if n%2 else x,x if n%2 else r,round(floor('E',s),4)]
+                       for s,x in sorted(steps)]
+    leaf,=[d for d in nav['leaves'] if d['label']==label]
+    num=(1752 if n<5 else 1758)+n
+    assert len(links)+1==num
+    links.append(dict(id=f'X{num}',kind='door',name=label,spaces=['E090' if n<5 else 'E042',key],
+                      points=[['E',round(leaf['s'],4),round(leaf['x'],4),'E']],width=round(leaf['w']+.035,4),
+                      grade='White Star 004 · doorway position and hand fitted'))
+for n413 in range(1,5):cabin427(n413)
+links.append(dict(id='X1757',kind='open edge',name='E-5 to E-8 branch mouth',spaces=['E016','E042'],
+                  points=[['E',centre427,7.52,'E']],width=round(back427-front427-.074,4),
+                  grade='White Star 004 · estimated width'))
 # Study 415. A second door between the two outer rooms, hinged inboard.
 k415,s415,x415,w415,label415,_=nav['link415']
 assert len(links)==1757 and byid['C248']['box'][1]==s415==byid['C249']['box'][0]
@@ -1677,6 +1698,7 @@ assert len(links)==1761 and byid['C243']['box'][1]==s423==byid['C244']['box'][0]
 links.append(dict(id='X1762',kind='door',name=label423,spaces=['C243','C244'],
                   points=[[k423,s423,x423,k423]],width=w423,
                   grade='14b · private interconnection · centre and width fitted'))
+for n427 in range(5,9):cabin427(n427)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

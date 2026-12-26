@@ -1,4 +1,5 @@
 // White Star L2021.003.002, photo 004. Run from the project root after export.
+import archived from './branch420-baseline.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -8,8 +9,8 @@ import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 
 const strokes=[[3286,3608,3641],[3290,3608,3641],[3295,3609,3641],
  [3399,3612,3644],[3404,3612,3644],[3412,3612,3645],[3417,3612,3645]]
-const scale=.02134356
-const station=x=>18.975-scale*(x-3588.75)
+const scale=.02434040392
+const station=x=>33.8725-scale*(x-3058.975)
 const spans=strokes.map(([,a,b])=>b-a)
 const centres=strokes.map(([,a,b])=>station((a+b)/2))
 const [axis,front,back]=nav.eBranch413
@@ -18,14 +19,14 @@ const width=atlas.links.find(g=>g.id==='X1752').width
 const close=(a,b)=>assert(Math.abs(a-b)<.001,[a,b])
 close(axis,(front+back)/2)
 close(width,pitch-.074)
-assert(axis>Math.min(...centres)&&axis<Math.max(...centres))
+assert(centres.every(s=>Math.abs(axis-s)<.25))
 assert(pitch>(Math.min(...spans)-2)*scale&&pitch<(Math.max(...spans)+2)*scale)
 const first=6.85,last=11.35,radius=.21
-const bedEnds=nav.fit416.filter(([id,,,s])=>['E-3','E-4'].includes(id)&&s>20)
+const bedEnds=archived.fit416.filter(([id,,,s])=>['E-3','E-4'].includes(id)&&s>20)
 assert.equal(bedEnds.length,2)
 for(const [,,,s,,h] of bedEnds){
  close(h,1.974)
- close(s-h/2-(back+.8+radius),.015)
+ close(s-h/2-(archived.eBranch413[2]+.8+radius),.015)
  close(s-h/2-(18.655+.8+radius),-.105)
 }
 
@@ -111,11 +112,11 @@ try{
      })
      assert(options.some(Boolean),[d.label,dir])
      approaches++
-     if(dir===-1&&d.s>axis){
+     if(dir===Math.sign(axis-d.s)){
        assert(options[0])
        for(const speed of [1,3,6]){
          const p={...a}
-         step(p,0,-.44,speed);step(p,0,.44,speed)
+         step(p,0,dir*.44,speed);step(p,0,-dir*.44,speed)
        }
      }
    }
@@ -124,6 +125,14 @@ try{
 }finally{useDoorCollision(null)}
 console.log({approaches,trips})
 
+// Reproduce the published study 420 drawing with its contemporary inputs.
+// The geometry and route checks above always exercise the current export.
+{
+const nav=archived
+const rooms=Object.values(nav.lowerRooms).slice(-4)
+const doors=doorSystem(nav.leaves,[],nav.obstacles).leaves.filter(d=>d.label.startsWith('E Deck · E-'))
+const [axis,front,back]=nav.eBranch413
+const width=.636,pitch=.710,margins=[.041,.023]
 const ink='#193549',sea='#01665e',clay='#9a4723',stone='#dcdad2'
 const X=x=>45+(x-7.52)*145,Y=z=>153+(z-17.5)*145
 const f=v=>v.toFixed(2)
@@ -202,3 +211,4 @@ svg+='</g></svg>\n'
 const path='docs/plan-420.svg'
 if(process.argv.includes('--write'))writeFileSync(path,svg)
 else assert.equal(svg,readFileSync(path,'utf8'))
+}

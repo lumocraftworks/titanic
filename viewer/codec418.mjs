@@ -5,7 +5,7 @@ export const coded418=new Set(['amidships-deck-service','bridge-deck-cabins','am
 // Study 426. Enumerate only measured bays. A future split needs a fresh
 // size comparison and the paired browser probe before it joins this list.
 export const lower426=[
- 'bridge-deck-lower','amidships-deck-lower','after-deck-lower','bridge-deck-fit-e2',
+ 'bridge-deck-lower','amidships-deck-lower','after-deck-lower',
  ...Array.from({length:7},(_,i)=>'amidships-deck-fit-e'+(8+i)),
  ...Array.from({length:7},(_,i)=>'after-deck-fit-e'+(14+i)),
  ...Array.from({length:6},(_,i)=>'amidships-deck-fit-fire'+(7+i))

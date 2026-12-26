@@ -88,7 +88,7 @@ export async function inventory(atlas){
    const flags=[]
    if(!access.length)flags.push('No mapped access')
    if(kind==='V')flags.push('Vertical space')
-   if(/estimate|inferred|uncertain/.test(grade))flags.push('Evidence review')
+   if(/estimate|inferred|uncertain/.test(grade)||id==='E043')flags.push('Evidence review')
    add(id,deck,name,'Atlas',grade,flags,box)
  }
  const existing=nav.thirdBerths59.map(([k,x,s,w,d])=>[k,x,s,w,d,'bunk'])
@@ -140,7 +140,8 @@ export async function inventory(atlas){
        break
      }
    }
-   const grade=deck==='A'?'14b · A Deck volume · furnishing pending':lower?'Fitted lower compartment':'B Deck fitted plan'
+   const grade=deck==='E'&&/^E-[1-8]$/.test(name)?'White Star 004 · numbered room · width and swing inferred':
+     /^R36-13[2-6]$/.test(id)?'Provisional direct room · allocation unresolved':deck==='A'?'14b · A Deck volume · furnishing pending':lower?'Fitted lower compartment':'B Deck fitted plan'
    const counts={}
    for(const row of fixtures)counts[row[5]]=(counts[row[5]]||0)+1
    if((nav.cooling64??[]).some(([K,A,B,L,R])=>K===k&&a===A&&b===B&&l===L&&r===R))counts['cooling installation']=1

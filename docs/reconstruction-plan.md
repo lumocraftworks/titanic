@@ -257,7 +257,11 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Cabin mirror sightlines](sprint422.md) account for full-height forward and amidships B partitions. Test further decks against their own wall and door schedules before extending the screen.
 
 * [Seven missing C Deck tubs](sprint423.md) fit the stepped sanitary partitions. C-75 and C-77 connect. Retain the distinction between drawn room divisions and working door swings.
-* [Twenty E Deck marks](sprint424.md) place the first branch one opening farther aft. Rebuild E-1 to E-8 together with the adjacent reservations, bed frames and light returns. Review the possible E-3 to E-5 opening before adding it.
+* [Twenty E Deck marks](sprint424.md) place the first branch one opening farther aft. The revised layout follows in studies 427–430. Keep the disputed E-3 to E-5 boundary closed.
 * [Pedestal dressing tables](sprint425.md) furnish B-9 and B-10. Depth and drawer arrangement remain estimates.
 * [Lower-deck downloads](sprint426.md) cover 24 additional files. Keep these independent. Measure larger subassemblies against the compressed baseline before introducing new dependencies.
+* [Forward E Deck routes](sprint427.md) replace one provisional reservation with a second open branch. The atlas traces all eight numbered cabins and three staggered extensions.
+* [Fifteen lower beds and seven folded uppers](sprint428.md) follow White Star 004. Check the next run of paired marks before assigning E-9 onward.
+* [Alternative cabin assignments](sprint429.md) remain open. Five provisional candidates survive and three of the eight assignments are unlocated.
+* [Eleven sightlines](sprint430.md) keep the shell fixed. The opening at 16.25 m still needs an independent identification.
 * [Six narrow B Deck wardrobes](sprint432.md) use the 24-inch case in Olympic lot 470 as a comparison. Placement and handing remain provisional.

@@ -1,4 +1,5 @@
 // Study 413. Run after Blender and atlas exports from the repository root.
+import archived from './branch420-baseline.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -20,7 +21,7 @@ const doors=rooms.map(r=>sys.leaves.find(l=>l.label===r[5]))
 assert.equal(link('X1068').kind,'review')
 assert.deepEqual(link('X1752').spaces,['E016','E090'])
 assert.deepEqual(link('X1757').spaces,['E016','E042'])
-assert.equal(room('E042').box[0],21.62)
+assert.equal(room('E042').box[0],27.70)
 for(const [i,[k,a,b,l,r,name]] of rooms.entries()){
  const id='E09'+(i+1)
  assert.equal(name,'E Deck · E-'+(i+1))
@@ -32,7 +33,7 @@ for(const [i,[k,a,b,l,r,name]] of rooms.entries()){
  near(door.z,floor(door.x,-door.s,k));near(door.w,gate.width-.035)
 }
 const ports=JSON.parse(readFileSync('exterior/openings.json')).starboard.ports
- .filter(([u,z])=>fore<u&&u<aft&&z>-8&&z< -6)
+ .filter(([u,z])=>fore<u&&u<d&&z>-8&&z< -6)
 assert.deepEqual(ports.map(p=>p[0]),[16.25,18.05,19.9])
 const group=new Group(),fixed=[]
 for(const area of ['shell','well','fine-well','bridge','fine-bridge']){
@@ -45,7 +46,7 @@ for(const area of ['shell','well','fine-well','bridge','fine-bridge']){
    if(/\.(Detail\.DoorTrim\.)?LowerLeaf\./.test(id)&&sys.bind(group,id,o.geometry,o.material))return
    o.geometry.computeBoundingBox()
    const b=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
-   if(b.min.y> -5||b.max.y< -10||b.min.z>22||b.max.z<14)return
+   if(b.min.y> -5||b.max.y< -10||b.min.z>24.5||b.max.z<14)return
    o.material.side=DoubleSide
    o.geometry.boundsTree=new MeshBVH(o.geometry)
    o.raycast=acceleratedRaycast
@@ -85,7 +86,7 @@ assert(sections>650,sections)
 const [[u,l],[v,r]]=jog
 for(const h of [.18,1.15,1.9]){
  for(let i=0;i<=12;i++){
-   const T=u+(v-u)*i/12,X=l+(r-l)*i/12
+   const T=u+(v-u-.045)*i/12,X=l+(r-l)*(T-u)/(v-u)
    near(hit(8.8,T,h,1,0,2).point.x,X-.037)
    near(hit(10.65,T,h,-1,0,2).point.x,X+.037)
    assert(!clear(X,-T,'E'))
@@ -93,8 +94,9 @@ for(const h of [.18,1.15,1.9]){
  }
  near(hit(10.76,14.32,h,0,1,2).point.z,15.6916)
  near(hit(10.76,16.85,h,0,-1,2).point.z,fore)
- near(hit(10.76,20.5,h,0,1,2).point.z,aft)
- walls+=3
+ near(hit(10.76,22.0,h,0,1,2).point.z,v-.037)
+ near(hit(10.76,23.60,h,0,1,1).point.z,aft-.037)
+ walls+=4
 }
 useDoorCollision(sys.blocks)
 try{
@@ -149,6 +151,15 @@ const project=x=>cs+slope*(x-cx)
 near(project(724),18.223)
 near(project(848),15.576)
 assert(Math.max(...columns.map((x,i)=>Math.abs(project(x)-stations[i])))<.163)
+// Reproduce the published study 420 drawing with its contemporary inputs.
+// The geometry and route checks above always exercise the current export.
+{
+const nav=archived
+const rooms=Object.values(nav.lowerRooms).slice(-4)
+const doors=doorSystem(nav.leaves,[],nav.obstacles).leaves.filter(d=>d.label.startsWith('E Deck · E-'))
+const [s,c,d,jog]=nav.eBranch413
+const [[u,l],[v,r]]=jog
+const aft=rooms[2][2]
 const ink='#16394d',paper='#fbf9f2',teal='#026760',green='#c9e8de',brown='#9d4f20',grey='#e7e5dc'
 const X=x=>51+(x-6.18)*80,Y=t=>145+(t-14.45)*80
 const f=n=>n.toFixed(2)
@@ -223,3 +234,4 @@ svg+='</g></svg>\n'
 const file='docs/plan-413.svg'
 if(process.argv.includes('--write'))writeFileSync(file,svg)
 else assert.equal(readFileSync(file,'utf8'),svg)
+}

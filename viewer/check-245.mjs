@@ -45,6 +45,11 @@ for(const [k,s,z,d,band,status] of marks){
    return Math.abs(hit.point.x)
  })
  assert(Math.abs(faces[0]-faces[1])<.001)
+ // Study 430. Two formerly continuous returns straddle the 24 m partition.
+ if([320,331].includes(i+1)){
+   const lining=i+1===320?12.020:12.313
+   assert(faces.every(x=>Math.abs(x-lining+.008)<.001))
+ }
  // In R36-144 extend the test to the walkable point beside the shifted stand.
  const inside=i+1===1063?12.1:faces[0]-.04
  if(i+1===1063)assert(clear(inside,-s,band))

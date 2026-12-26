@@ -1,14 +1,18 @@
-"""White Star 004. Fixed lower beds and folded no. 2 positions, E-1 to E-4."""
+"""White Star 004. Fixed lower beds and folded no. 2 positions, E-1 to E-8."""
 from berths332 import BED,SPAN
 from fittings import Parts
 from passage import height
 
 # Cabin, printed lower, inboard edge, forward edge, facing, folded upper.
 # E-1 shows position 2 but does not establish a folding mechanism.
-FRAMES=((1,1,7.585,15.790,1,True),
-        (2,1,9.330,15.790,1,False),(2,3,10.928,15.790,-1,False),
-        (3,1,7.585,19.560,1,True),(3,3,8.820,18.700,-1,False),
-        (4,1,9.680,18.700,1,True),(4,3,10.918,19.560,-1,False))
+FRAMES=((1,1,7.585,16.990,1,True),
+        (2,1,9.330,16.990,1,False),(2,3,10.928,16.990,-1,False),
+        (3,1,7.585,21.940,1,True),(3,3,8.820,20.350,-1,False),
+        (4,1,9.680,20.350,1,True),(4,3,11.230,21.180,-1,False),
+        (5,1,7.585,24.086,1,True),(5,3,8.820,25.676,-1,False),
+        (6,1,9.680,25.676,1,True),(6,3,11.523,24.846,-1,False),
+        (7,1,7.585,30.165,1,True),(7,3,8.820,28.550,-1,False),
+        (8,1,9.680,28.550,1,True),(8,3,11.523,29.380,-1,False))
 
 def furnish(q,nav,batches,deck):
     nav['fit416']=[]
@@ -28,7 +32,7 @@ def furnish(q,nav,batches,deck):
             part.sweep('chalk',[[(u+i*f,j*f,z+t) for i,j in edge]
                                 for t,f in ((0,.975),(.022,1),(h-.018,1),(h,.968))],True)
         # Match the 332 frame profile. Keep all four shoes on the E grade.
-        head=-k if room<3 or front<19 else k
+        head=k if (room,no) in ((3,1),(4,3),(5,3),(6,1),(7,1),(8,3)) else -k
         box('deck',0,0,.328,BED-.044,SPAN-.024,.101)
         pad(0,.429,BED-.068,SPAN-.041,.134)
         pad(head*(U-.237),.563,.334,.514,.092)

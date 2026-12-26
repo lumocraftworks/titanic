@@ -1,3 +1,4 @@
+import {inRoom} from './returns427.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {nav,views,shortcuts,clear} from './walk.js'
@@ -79,7 +80,7 @@ const local=new Set([...rows('returns97').map(r=>r[0]),...rows('branches93').map
 assert.equal(local.size,323)
 for(const [id,,k,,a,b,l,r] of rows('rooms36')){
  assert(local.delete(id))
- const inside=(x,s)=>x>+l&&x<+r&&s>+a&&s<+b
+ const inside=inRoom(id,+a,+b,+l,+r)
  const paths=nav.lowerPaths.filter(p=>{
    const [x,s,z]=p.at(-1)
    return z===k&&inside(x,s)

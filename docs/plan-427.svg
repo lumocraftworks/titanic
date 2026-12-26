@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 628" role="img" aria-labelledby="title description">
+<title id="title">Starboard E Deck, two branches off the passenger alley</title>
+<desc id="description">E-1 to E-4 use one branch, E-5 to E-8 another. Narrow extensions from E-3, E-5 and E-7 reach the shell. The dark line at 24 metres separates E-3 and E-5.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#1e3744;text-anchor:middle}.major{font-size:23px;font-weight:650}.room{font-weight:650;font-size:20px}.note{font-size:14px}.left{text-anchor:start}path{stroke:#1e3744;stroke-width:2.5;fill:none}.walk{stroke:#07745d;stroke-width:3;stroke-dasharray:6 4}.door{stroke:#faf7ec;stroke-width:5}.branch{font-size:15px;fill:#165c50;font-weight:600}</style>
+<rect width="1190" height="628" fill="#faf7ec"/>
+<text class="major left" x="30" y="38">E Deck · Starboard passenger alley</text>
+<text x="925" y="38">← Forward     ·     Stations in metres aft</text>
+<text x="63" y="87">15.766</text><path d="M30.0 94v14"/>
+<text x="282.2" y="87">19.900</text><path d="M282.2 94v14"/>
+<text x="532.3" y="87">24.000</text><path d="M532.3 94v14"/>
+<text x="782.4" y="87">28.100</text><path d="M782.4 94v14"/>
+<text x="1034.02" y="87">32.225</text><path d="M1034.02 94v14"/>
+<rect x="30" y="109" width="1130" height="81.74000000000001" fill="#d6ece3"/><path d="M30 109H1160"/>
+<polygon fill="#d6ece3" stroke="#1e3744" stroke-width="2" points="257.8,190.74 306.6,190.74 306.6,444.5 257.8,444.5"/>
+<path d="M259.02,190.74H305.38" style="stroke:#d6ece3;stroke-width:5"/><text class="branch" transform="translate(287.2 317.62) rotate(-90)">X1752 · E090</text>
+<polygon fill="#d6ece3" stroke="#1e3744" stroke-width="2" points="758.0,190.74 806.8,190.74 806.8,485.37 758.0,485.37"/>
+<path d="M759.22,190.74H805.58" style="stroke:#d6ece3;stroke-width:5"/><text class="branch" transform="translate(787.4 338.05) rotate(-90)">X1757 · E042</text>
+<polygon fill="#d8e4eb" stroke="#1e3744" stroke-width="2" points="30.0,190.74 105.93,190.74 181.87,190.74 257.8,190.74 257.8,297.49 181.87,297.49 105.93,297.49 30.0,297.49"/>
+<text class="room" x="143.9" y="239.11">E-1</text><text class="note" x="143.9" y="261.11">E091 · X1753</text><path class="door" d="M257.8,249.76V291.54"/>
+<polygon fill="#eae6db" stroke="#1e3744" stroke-width="2" points="30.0,297.49 105.93,297.49 181.87,297.49 257.8,297.49 257.8,444.5 181.87,444.5 105.93,444.5 30.0,444.5"/>
+<text class="room" x="143.9" y="366.0">E-2</text><text class="note" x="143.9" y="388.0">E092 · X1754</text><path class="door" d="M257.8,353.76V395.55"/>
+<polygon fill="#d8e4eb" stroke="#1e3744" stroke-width="2" points="306.6,190.74 433.48,190.74 488.38,190.74 488.38,190.74 532.3,190.74 532.3,467.5 488.38,467.5 488.38,342.02 433.48,318.84 306.6,318.84"/>
+<text class="room" x="404.81" y="249.79">E-3</text><text class="note" x="404.81" y="271.78999999999996">E093 · X1755</text><path class="door" d="M306.6,222.31V266.53"/>
+<polygon fill="#eae6db" stroke="#1e3744" stroke-width="2" points="306.6,318.84 433.48,318.84 488.38,342.02 488.38,467.5 433.48,467.5 306.6,467.5"/>
+<text class="room" x="397.49" y="388.17">E-4</text><text class="note" x="397.49" y="410.17">E094 · X1756</text><path class="door" d="M306.6,376.03V417.81"/>
+<polygon fill="#d8e4eb" stroke="#1e3744" stroke-width="2" points="532.3,190.74 576.21,190.74 576.22,190.74 631.12,190.74 758.0,190.74 758.0,318.84 631.12,318.84 576.22,342.02 576.21,485.37 532.3,485.37"/>
+<text class="room" x="659.79" y="249.79">E-5</text><text class="note" x="659.79" y="271.78999999999996">E095 · X1763</text><path class="door" d="M758.0,223.53V265.31"/>
+<polygon fill="#eae6db" stroke="#1e3744" stroke-width="2" points="576.22,342.02 631.12,318.84 758.0,318.84 758.0,485.37 631.12,485.37 576.22,485.37"/>
+<text class="room" x="667.11" y="397.1">E-6</text><text class="note" x="667.11" y="419.1">E096 · X1764</text><path class="door" d="M758.0,387.01V431.23"/>
+<polygon fill="#d8e4eb" stroke="#1e3744" stroke-width="2" points="806.8,190.74 933.68,190.74 988.58,190.74 988.58,190.74 1034.02,190.74 1034.02,485.37 988.58,485.37 988.58,342.02 933.68,318.84 806.8,318.84"/>
+<text class="room" x="905.77" y="249.79">E-7</text><text class="note" x="905.77" y="271.78999999999996">E097 · X1765</text><path class="door" d="M806.8,222.31V266.53"/>
+<polygon fill="#eae6db" stroke="#1e3744" stroke-width="2" points="806.8,318.84 933.68,318.84 988.58,342.02 988.58,485.37 933.68,485.37 806.8,485.37"/>
+<text class="room" x="897.69" y="397.1">E-8</text><text class="note" x="897.69" y="419.1">E098 · X1766</text><path class="door" d="M806.8,388.23V430.01"/>
+<path class="walk" d="M282.2,149.87V213.92"/>
+<path class="walk" d="M782.4,149.87V213.92"/>
+<path class="walk" d="M44.3,149.87H1136.2"/><text x="531" y="135" class="branch">E016 · Alley</text>
+<path d="M532.3,190.74V485.37" style="stroke-width:5"/><path d="M1034.02,190.74H1160 M1034.02,485.37H1160"/>
+<circle cx="59.55" cy="444.5" r="7" fill="#ab4b16"/><text class="note" x="59.55" y="473.5">16.25</text>
+<circle cx="169.35" cy="444.5" r="7" fill="#17698a"/><text class="note" x="169.35" y="473.5">18.05</text>
+<circle cx="282.2" cy="444.5" r="7" fill="#17698a"/><text class="note" x="282.2" y="473.5">19.90</text>
+<circle cx="392.0" cy="467.5" r="7" fill="#17698a"/><text class="note" x="392.0" y="496.5">21.70</text>
+<circle cx="504.85" cy="467.5" r="7" fill="#17698a"/><text class="note" x="504.85" y="496.5">23.55</text>
+<circle cx="559.75" cy="485.37" r="7" fill="#17698a"/><text class="note" x="559.75" y="514.37">24.45</text>
+<circle cx="672.6" cy="485.37" r="7" fill="#17698a"/><text class="note" x="672.6" y="514.37">26.30</text>
+<circle cx="782.4" cy="485.37" r="7" fill="#17698a"/><text class="note" x="782.4" y="514.37">28.10</text>
+<circle cx="895.25" cy="485.37" r="7" fill="#17698a"/><text class="note" x="895.25" y="514.37">29.95</text>
+<circle cx="1005.05" cy="485.37" r="7" fill="#17698a"/><text class="note" x="1005.05" y="514.37">31.75</text>
+<circle cx="1063.0" cy="485.37" r="7" fill="#17698a"/><text class="note" x="1063.0" y="514.37">32.70</text>
+<text x="1124" y="326">E043</text><text x="1124" y="348" class="note">provisional</text>
+<path d="M30 547h122m-122 -6v12m122 -12v12"/><text x="90" y="574" class="note">2 m</text>
+<text class="left" x="197" y="555">Blue dots mark shell openings. The orange dot by E-2 has no secure historical assignment.</text>
+<text class="left" x="197" y="588">The heavy partition between E-3 and E-5 has no connecting door in this reconstruction.</text>
+</svg>

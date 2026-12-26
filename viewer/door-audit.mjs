@@ -54,7 +54,7 @@ function edition({d}){
 rows.sort((a,b)=>edition(a)-edition(b))
 const table=[['assembly','family','label','starboard_m','station_m','elevation_m','link','spaces','status','basis']]
 const counts={}
-const branch413=new Set(['X1753','X1754','X1755','X1756'])
+const branch413=new Set(['X1753','X1754','X1755','X1756','X1763','X1764','X1765','X1766'])
 const baths=new Set(['X525','X526','X527','X528','X529','X530','X574','X575','X576','X577','X578','X579','X580','X581','X563','X564','X1759','X1760','X569','X570','X586','X587','X1745','X1746','X1750','X1751'])
 for(const {d,level,closed,gate} of rows){
  let status='Unresolved',basis='Exterior front, no confirmed destination'

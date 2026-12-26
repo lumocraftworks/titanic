@@ -363,8 +363,8 @@ E038,E,Aft service compartment,S,146.8,149.3908,-14,-9.8354,-8.6868,estimate,X84
 E039,E,Aft service compartment,S,149.3908,151,-14,-7.0754,-8.6868,estimate,X845
 E040,E,Medical staff and facilities,S,151,157,-14,-7.0754,-8.6868,estimate,X846
 E041,E,Potato store,S,157,161.95,-14,-7.0754,-8.6868,estimate,X847 X1255
-E042,E,Forward passenger reservation · R36-128,C,21.62,24.92,7.52,11.8,-8.6868,Provisional fit · identity and arrangement unresolved,X1757
-E043,E,Alternate first and second-class cabins,C,25,48,7.52,14,-8.6868,estimate,X848
+E042,E,E-5 to E-8 branch,R,27.7,28.5,7.52,12.35,-8.6868,White Star 004 · width and axis inferred,X1757 X1763 X1764 X1765 X1766
+E043,E,Provisional direct rooms · R36-132 to R36-136,C,32.225,47.92,7.52,12.35,-8.6868,Inquiry · alternate allocation unresolved · five direct rooms fitted,X848
 E044,E,First-class cabins,C,48,55.9,7.52,14,-8.6868,estimate,X849
 E045,E,First-class cabins,C,55.9,79,7.52,14,-8.6868,estimate,X850 X1008
 E046,E,Second-class forward cabins,C,79,119,7.52,14,-8.6868,estimate,X851 X1009
@@ -1104,10 +1104,14 @@ C374,C,Starboard WC 91,S,142.76,143.64,8.33,10.22,-2.7432,14b · WC doorway infe
 E089,E,Starboard gangway compartment · use unknown,S,10.24,12.9114,7.83,11.08,-8.6868,Comparative E · opening shown · position inferred · function unknown,X827
 C375,C,Starboard bath 85,S,131.89,132.72,10.22,13.57,-2.7432,14b · private bath · diagonal fitted,X1750 X1751
 C376,C,Starboard WC 85,S,129.95,130.75,11.85,13.57,-2.7432,14b · WC doorway inferred,X1751
-E090,E,E-1 to E-4 branch,R,17.825,18.535,7.52,11.68,-8.6868,White Star 004 · width and axis inferred,X1752 X1753 X1754 X1755 X1756
-E091,E,E-1,C,15.7656,17.825,7.52,9.27,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1753
-E092,E,E-2,C,15.7656,17.825,9.27,11.68,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1068 X1754
-E093,E,E-3,C,18.535,21.583,7.52,9.62,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1755
-E094,E,E-4,C,18.535,21.583,9.62,11.68,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1756
+E090,E,E-1 to E-4 branch,R,19.5,20.3,7.52,11.68,-8.6868,White Star 004 · width and axis inferred,X1752 X1753 X1754 X1755 X1756
+E091,E,E-1,C,15.7656,19.5,7.52,9.27,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1753
+E092,E,E-2,C,15.7656,19.5,9.27,11.68,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1068 X1754
+E093,E,E-3,C,20.3,24.0,7.52,9.62,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1755
+E094,E,E-4,C,20.3,23.28,9.62,12.057,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1756
 C377,C,Starboard bath 81,S,122.75,123.56,8.33,11.85,-2.7432,14b · private bath · diagonal fitted,X1759 X1760
 C378,C,Starboard WC 81,S,120.79,121.67,8.33,10.22,-2.7432,14b · WC doorway inferred,X1760
+E095,E,E-5,C,24.0,27.7,7.52,9.62,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1763
+E096,E,E-6,C,24.72,27.7,9.62,12.35,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1764
+E097,E,E-7,C,28.5,32.225,7.52,9.62,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1765
+E098,E,E-8,C,28.5,31.48,9.62,12.35,-8.6868,White Star 004 · numbered cabin · boundaries and door swing inferred,X1766

@@ -5,7 +5,7 @@ import {nav,floor,clear} from './walk.js'
 import marks from '../exterior/ports259.json' with {type:'json'}
 
 // Signed distance along the ship to the nearest transverse partition face.
-const returns=new Map([[296,-.043],[436,.073],[696,-.073],[1177,-.163],[1186,.063],[1399,-.163]])
+const returns=new Map([[296,-1.363],[436,.073],[696,-.073],[1177,-.163],[1186,.063],[1399,-.163]])
 let count=0,margin=Infinity
 for(const [hand,s,z,d,deck,tag,f,r,shift] of marks){
  const id=1+rows.findIndex(([b,,u,x,h,,,diameter,mesh])=>b===deck&&+u===s&&Math.sign(x)===hand&&+h===z&&+diameter===d&&mesh==='shell.Lights.glass')
@@ -22,7 +22,7 @@ for(const [hand,s,z,d,deck,tag,f,r,shift] of marks){
  }
  test(point(f-.025,0),point(skin+.16,0))
  for(const v of [-r,0,r]){
-   const wall=cast(point(f-.014,shift,v),point(f-.014,shift+Math.sign(nearest)*.35,v)).find(h=>name(h)==='shell.chalk')
+   const wall=cast(point(f-.014,shift,v),point(f-.014,shift+Math.sign(nearest)*Math.max(.35,Math.abs(nearest)+.02),v)).find(h=>name(h)==='shell.chalk')
    assert(wall&&Math.abs(wall.point.z-s-nearest)<.001,[id,'wall',v,wall?.point.z])
    margin=Math.min(margin,wall.distance-1.14*r)
  }
@@ -53,7 +53,7 @@ console.log(count,'E rays, 144 lip tests, four retained doors and washstands, mi
 // A visitor may have to look across a berth from farther inboard.
 // Keep the start inside the correct fitted room and the ray on its glass.
 for(const [id,room,x,s] of [
- [296,128,7.863,21.925],[436,132,10.913,36.198],[696,139,11.913,63.944],
+ [296,323,10.90,21.70],[436,132,10.913,36.198],[696,139,11.913,63.944],
  [1177,147,9.463,103.735],[1186,103,-12.063,103.664],[1399,153,9.463,126.855]
 ]){
  const [k,a,b,l,r]=nav.lowerRooms[room-1]

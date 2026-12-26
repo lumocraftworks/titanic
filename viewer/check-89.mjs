@@ -59,7 +59,10 @@ try{
    }
  }
 }finally{useDoorCollision(null)}
-assert.equal(seen.size,61)
+// Study 427. R36-129 through 131 now open onto the second branch.
+assert.equal(seen.size,58)
+assert.deepEqual(data.filter(row=>row.startsWith('X848/')).map(row=>row.split(',')[1]),
+ ['R36-132','R36-133','R36-134','R36-135','R36-136'])
 assert.deepEqual(new Set(data.slice(1).map(line=>line.split('/')[0])),cohort)
 const file='entrances89.csv',csv=data.filter((line,i)=>!i||pending.has(line.split('/')[0])).join('\n')+'\n'
 if(process.argv.includes('--write89'))writeFileSync('docs/spaces/'+file,csv)

@@ -25,7 +25,12 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
             assert not overlap([a,b,l,r],[float(hatch[k]) for k in ('fore_m','aft_m','port_m','starboard_m')]),(label,hatch)
     clearance=min(boundary(deck,a+(b-a)*j/12)-max(-l,r) for j in range(13))
     assert clearance>=0,(label,a,b,l,r,clearance)
-    rows.append([f'R36-{i:03}',deck,level,label.split(' · ')[-1],*[round(v,4) for v in (a,b,l,r,s,x,door['w'],clearance)],'inferred'])
+    basis='inferred'
+    if 128<=i<=131 or 320<=i<=323:
+        basis='White Star 004 · cabin number and branch · dimensions and hand inferred'
+    elif 132<=i<=136:
+        basis='Inquiry · allocation unresolved · direct room inferred'
+    rows.append([f'R36-{i:03}',deck,level,label.split(' · ')[-1],*[round(v,4) for v in (a,b,l,r,s,x,door['w'],clearance)],basis])
 with (out/'rooms36.csv').open('w',newline='') as f:
     writer=csv.writer(f,lineterminator='\n')
     writer.writerow(['id','deck','level','use','fore_m','aft_m','port_m','starboard_m','door_station_m','door_x_m','leaf_width_m','min_plan_hull_margin_m','basis'])

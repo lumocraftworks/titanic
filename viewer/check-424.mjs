@@ -2,7 +2,8 @@
 // --write updates only the study drawing and comparison ledger.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
-import {nav} from './walk.js'
+import {nav as current} from './walk.js'
+import nav from './branch420-baseline.json' with {type:'json'}
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 
 const near=(a,b,t=.0001)=>assert(Math.abs(a-b)<t,[a,b])
@@ -60,13 +61,14 @@ const plate=[20428,20123,19720,19327,18916].map(x=>13.36+(20680-x)*2.88/270)
 assert.deepEqual(plate.map(mm),[16048,19301,23600,27792,32176])
 assert.deepEqual(photos.map(mm),[17101,20107,24160,28347,32290])
 const room=id=>atlas.spaces.find(o=>o.id===id)
-const live=nav.lowerRooms.slice(127,132)
+const live=Object.values(nav.lowerRooms).slice(0,5)
 const [level,start,end,left,right]=live[0]
-assert.deepEqual(room('E042').box,[start,end,left,right])
-assert.deepEqual(room('E090').box.slice(0,2),[front,back])
+near(current.eBranch413[0],b);near(current.eBranch428[0],g)
+assert.deepEqual(room('E042').box.slice(0,2),current.eBranch428.slice(1))
+assert.deepEqual(room('E090').box.slice(0,2),current.eBranch413.slice(1,3))
 assert.equal(level,'E')
 assert.equal(start,21.62)
-assert.equal(room('E043').box[0],25)
+assert.equal(room('E043').box[0],nextSplit)
 const openings=nav.leaves.filter(o=>o.level==='E'&&o.family==='LowerLeaf'&&Math.abs(o.x-left)<.001&&o.s>=start&&o.s<live[4][1])
 assert.equal(openings.length,4)
 near(openings[0].s,23.27)

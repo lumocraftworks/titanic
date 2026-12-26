@@ -126,15 +126,15 @@ R36-124,E,E,Third-class after cabin,186.41,189.21,-10.6,-6.7,187.81,-6.7,0.825,0
 R36-125,E,E,Third-class after cabin,189.3,192.49,-8.62,-6.7,190.895,-6.7,0.825,1.668,inferred
 R36-126,E,E,Third-class after cabin,192.49,195.68,-8.62,-6.7,194.085,-6.7,0.825,0.9502,inferred
 R36-127,E,E,Third-class after cabin,195.68,198.87,-8.62,-6.7,197.275,-6.7,0.825,0.1642,inferred
-R36-128,E,E,Third-class permanent room,21.62,24.92,7.52,11.8,23.27,7.52,0.825,0.4789,inferred
-R36-129,E,E,Alternate first or second class,25.0,27.865,7.52,12.35,26.4325,7.52,0.825,0.2083,inferred
-R36-130,E,E,Alternate first or second class,27.865,30.73,7.52,12.35,29.2975,7.52,0.825,0.4107,inferred
-R36-131,E,E,Alternate first or second class,30.73,33.595,7.52,12.35,32.1625,7.52,0.825,0.5823,inferred
-R36-132,E,E,Alternate first or second class,33.595,36.46,7.52,12.35,35.0275,7.52,0.825,0.735,inferred
-R36-133,E,E,Alternate first or second class,36.46,39.325,7.52,12.35,37.8925,7.52,0.825,0.8712,inferred
-R36-134,E,E,Alternate first or second class,39.325,42.19,7.52,12.35,40.7575,7.52,0.825,0.993,inferred
-R36-135,E,E,Alternate first or second class,42.19,45.055,7.52,12.35,43.6225,7.52,0.825,1.1064,inferred
-R36-136,E,E,Alternate first or second class,45.055,47.92,7.52,12.35,46.4875,7.52,0.825,1.2065,inferred
+R36-128,E,E,E-5,24.0,27.7,7.52,9.62,27.7,8.4,0.65,2.8596,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-129,E,E,E-6,24.72,27.7,9.62,12.35,27.7,11.1,0.69,0.1867,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-130,E,E,E-7,28.5,32.225,7.52,9.62,28.5,8.4,0.69,3.1805,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-131,E,E,E-8,28.5,31.48,9.62,12.35,28.5,11.1,0.65,0.4505,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-132,E,E,Alternate first or second class,32.225,36.46,7.52,12.35,35.0275,7.52,0.825,0.6642,Inquiry · allocation unresolved · direct room inferred
+R36-133,E,E,Alternate first or second class,36.46,39.325,7.52,12.35,37.8925,7.52,0.825,0.8712,Inquiry · allocation unresolved · direct room inferred
+R36-134,E,E,Alternate first or second class,39.325,42.19,7.52,12.35,40.7575,7.52,0.825,0.993,Inquiry · allocation unresolved · direct room inferred
+R36-135,E,E,Alternate first or second class,42.19,45.055,7.52,12.35,43.6225,7.52,0.825,1.1064,Inquiry · allocation unresolved · direct room inferred
+R36-136,E,E,Alternate first or second class,45.055,47.92,7.52,12.35,46.4875,7.52,0.825,1.2065,Inquiry · allocation unresolved · direct room inferred
 R36-137,E,E,First class,48.0,55.82,7.52,13.22,51.91,7.52,0.825,0.423,inferred
 R36-138,E,E,First class,56.0,63.64,7.52,13.35,59.82,7.52,0.825,0.4538,inferred
 R36-139,E,E,First class,63.64,71.28,7.52,13.35,67.46,7.52,0.825,0.516,inferred
@@ -318,7 +318,7 @@ R36-316,G,g,Registered letters,12.47,15.24,7.56,9.64,15.24,8.95,0.825,0.6314,inf
 R36-317,D,V,Port after stair return,207.94,211.75,-5.78,-4.4,208.58,-4.4,0.825,1.6821,inferred
 R36-318,D,V,Starboard after stair return,207.94,211.75,4.4,5.78,208.58,4.4,0.825,1.6821,inferred
 R36-319,E,E,Starboard gangway compartment,10.24,12.9114,7.83,11.08,12.9114,8.88,0.825,0.0254,inferred
-R36-320,E,E,E-1,15.7656,17.825,7.52,9.27,17.825,8.83,0.65,2.4579,inferred
-R36-321,E,E,E-2,15.7656,17.825,9.27,11.68,17.825,10.535,0.65,0.0479,inferred
-R36-322,E,E,E-3,18.535,21.583,7.52,9.62,18.535,8.4,0.69,2.377,inferred
-R36-323,E,E,E-4,18.535,21.583,9.62,11.68,18.535,10.86,0.65,0.317,inferred
+R36-320,E,E,E-1,15.7656,19.5,7.52,9.27,19.5,8.83,0.65,2.4579,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-321,E,E,E-2,15.7656,19.5,9.27,11.68,19.5,10.535,0.65,0.0479,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-322,E,E,E-3,20.3,24.0,7.52,9.62,20.3,8.4,0.69,2.5408,White Star 004 · cabin number and branch · dimensions and hand inferred
+R36-323,E,E,E-4,20.3,23.28,9.62,12.057,20.3,10.9,0.65,0.1038,White Star 004 · cabin number and branch · dimensions and hand inferred

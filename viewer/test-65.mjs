@@ -21,7 +21,7 @@ try{
    }
    await click('#views')
    await click('#reviewOpen')
-   assert.match(await p.innerText('#reviewCount'),/1112 records/)
+   assert.match(await p.innerText('#reviewCount'),/1116 records/)
    await p.selectOption('#reviewFlag','Located passed')
    await p.fill('#reviewSearch','C129')
    await click('#reviewList details:first-child summary')

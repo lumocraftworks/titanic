@@ -6,9 +6,9 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const ids=Array.from({length:12},(_,i)=>129+i)
+const ids=Array.from({length:9},(_,i)=>132+i)
 await inspectBank('E',ids,['bridge','amidships'])
-await inspectBank('E',[85,86,87,128],['bridge'])
+await inspectBank('E',[85,86,87],['bridge'])
 const shell=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(shell.buffer.slice(shell.byteOffset,shell.byteOffset+shell.byteLength),'')
 scene.updateMatrixWorld(true)
@@ -27,9 +27,9 @@ let probes=0,trips=0
 useDoorCollision(door.blocks)
 try{
  for(const id of ids){
-   const [k,a,b,l,r]=nav.lowerRooms[id-1],s=(a+b)/2
+   const [k,a,b,l,r,name]=nav.lowerRooms[id-1],mid=(a+b)/2
    assert.equal(k,'E')
-   for(const [x,t,dx,ds] of [[r-.20,s,1,0],[r-1,a+.20,0,-1],[r-1,b-.20,0,1]]){
+   for(const [x,t,dx,ds] of [[r-.20,mid,1,0],[r-1,a+.20,0,-1],[r-1,b-.20,0,1]]){
      for(const [h,d] of [[.07,.016],[.134,.021],[2.296,.016],[2.327,.024],[2.365,.033]]){
        const y=floor(x+.16*dx,-t-.16*ds,k)+h
        const ray=new Raycaster(new Vector3(x,y,t),new Vector3(dx,0,ds),0,.20)
@@ -38,7 +38,11 @@ try{
        probes++
      }
    }
-   const d=door.leaves.find(d=>d.level===k&&Math.hypot(d.x-l,d.s-s)<.001)
+   // 132 keeps its door after the head wall moves forward.
+   const leaves=door.leaves.filter(d=>d.level===k&&d.label===name&&Math.abs(d.x-l)<.001&&d.s>a&&d.s<b)
+   assert.equal(leaves.length,1,id)
+   const [d]=leaves,s=d.s
+   assert(Math.abs(s-(id===132?35.0275:mid))<.001,id)
    for(const speed of [1,3,6]){
      const p={x:l-.67,y:-s,level:k}
      function go(x){

@@ -1,65 +1,86 @@
-"""Starboard E Deck branch at the first four cabins on White Star sheet 004."""
-# Study 420. White Star entrance strokes are 32–33 pixels apart.
-FRONT=17.825
-BACK=18.535
-CENTRE=round((FRONT+BACK)/2,3)
-FORE=15.7656
-AFT=21.583
-LEFT=7.52
-SIDE=11.68
-DIV=9.62
-FWD_DIV=9.27
-GAP=.685
-HEAD=2.38
-JOG=((20.72,DIV),(21.32,9.93))
+"""White Star 004. Two starboard E branches registered to the paired lights."""
+FORE,LEFT,HEAD=15.7656,7.52,2.38
+CENTRE,FRONT,BACK=19.90,19.50,20.30
+SECOND,SECOND_FRONT,SECOND_BACK=28.10,27.70,28.50
+MID,AFT=24.00,32.225
+SIDE,SHOULDER,OUTER=11.68,12.057,12.35
+DIV,FWD_DIV=9.62,9.27
+# End of straight divider, transverse return, outboard axis.
+RETURNS=((22.38,23.28,SHOULDER),(25.62,24.72,OUTER),(30.58,31.48,OUTER))
+
+def tandem(w,door,turn):
+    """The inboard cabin widens behind its neighbour to reach its own light."""
+    u,v,outer=turn
+    l,r=DIV,10.
+    w.side(DIV,*sorted((door,u)))
+    w.end(v,r-.037,outer)
+    if v<u:u,v,l,r=v,u,r,l
+    outline=[(l-.037,u),(r-.037,v),(r+.037,v),(l+.037,u)]
+    bottom=[(x,s,w.z(s)) for x,s in outline]
+    top=[(x,s,z+HEAD) for x,s,z in bottom]
+    w.navface('shell','chalk',bottom[::-1])
+    w.navface('shell','chalk',top)
+    for i in range(4):w.navface('shell','chalk',[bottom[i-1],bottom[i],top[i],top[i-1]])
+    for i in range(24):
+        x,y=sorted((l+i*(r-l)/24,l+(i+1)*(r-l)/24))
+        w.nav['obstacles'].append(['E',u+i*(v-u)/24,u+(i+1)*(v-u)/24,x-.037,y+.037])
+
+def branch(w,first,axis,front,back):
+    w.area(front+.037,back-.037,7.20,7.70)
+    for num in range(first,first+4):
+        inner=num%2==1
+        forward=num<first+2
+        split=FWD_DIV if num<3 else DIV
+        outer=SIDE if num<3 else RETURNS[(num-3)//2][2]
+        L,R=(LEFT,split) if inner else (split,outer)
+        a,b=((FORE,FRONT),(BACK,MID),(MID,SECOND_FRONT),(SECOND_BACK,AFT))[(num-1)//2]
+        if not inner and num>=4:
+            stop=RETURNS[(num-3)//2][1]
+            if forward:a=stop
+            else:b=stop
+        s,sign=(front,-1) if forward else (back,1)
+        x=(8.83,10.535,8.40,10.90,8.40,11.10,8.40,11.10)[num-1]
+        gap=.725 if num in (3,6,7) else .685
+        w.end(s,L,x-gap/2)
+        w.end(s,x+gap/2,R)
+        path=[(6.85,axis),(x,axis)]
+        light=(18.05,18.05,23.55,21.70,24.45,26.30,31.75,29.95)[num-1]
+        if inner and num>=3:
+            path.extend([(x,s+sign*.54),(8.57,s+sign*.72),(8.57,light),(11.60,light)])
+        else:path.append((x,light))
+        label=w.room(a,b,L,R,'E-'+str(num),path)
+        w.opening(s,x,False,sign,label,gap,reverse=num in (4,6,8),sill=.108 if num==2 else .16)
+
+def second(ctx):
+    # Retain the four R36-128…131 and matching LowerLeaf schedule slots.
+    from lower36 import Wing
+    w=Wing(ctx,'E',1,HEAD)
+    w.slab(MID,AFT,LEFT,OUTER)
+    w.side(OUTER,MID,AFT)
+    w.end(MID,LEFT,OUTER)
+    tandem(w,SECOND_FRONT,RETURNS[1])
+    tandem(w,SECOND_BACK,RETURNS[2])
+    branch(w,5,SECOND,SECOND_FRONT,SECOND_BACK)
+    w.nav['eBranch428']=[SECOND,SECOND_FRONT,SECOND_BACK]
+    w.nav['eReturns428']=RETURNS
 
 def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     from lower36 import Wing
     from gangway409 import reveals
-    from passage import height
+    from berths416 import furnish
     w=Wing((q,nav,box,batches,deck,face),'E',1,HEAD)
-    w.slab(FORE,AFT,LEFT,SIDE)
-    w.area(FRONT+.037,BACK-.037,7.20,7.70)
-    # Fill the short returns only. The gangway and R36-128 end walls stay.
+    w.slab(FORE,BACK,LEFT,SIDE)
+    w.slab(BACK,MID,LEFT,SHOULDER)
     w.wall(15.692,FORE,LEFT,7.83)
     w.wall(15.692,FORE,11.494,SIDE+.035)
-    nav['obstacles'].append(['E',FORE,AFT,SIDE,SIDE+.035])
+    nav['obstacles'].append(['E',FORE,BACK,SIDE,SIDE+.035])
+    w.side(SHOULDER,BACK,MID)
     w.side(FWD_DIV,FORE,FRONT)
-    # The E-3 division steps out around E-4. Follow the sloping face and
-    # bound its thickness locally rather than blocking the entire corner.
-    (u,l),(v,r)=JOG
-    w.side(DIV,BACK,u)
-    w.side(r,v,AFT)
-    outline=[(l-.037,u),(r-.037,v),(r+.037,v),(l+.037,u)]
-    bottom=[(x,s,height(q,s)) for x,s in outline]
-    top=[(x,s,z+HEAD) for x,s,z in bottom]
-    face('shell','chalk',bottom[::-1])
-    face('shell','chalk',top)
-    for i in range(4):face('shell','chalk',[bottom[i-1],bottom[i],top[i],top[i-1]])
-    for i in range(24):
-        nav['obstacles'].append(['E',u+i*(v-u)/24,u+(i+1)*(v-u)/24,
-                                 l+i*(r-l)/24-.037,l+(i+1)*(r-l)/24+.037])
-    nav['eBranch413']=[CENTRE,FRONT,BACK,JOG]
-    for num in (1,2,3,4):
-        split=FWD_DIV if num<=2 else DIV
-        L,R=(LEFT,split) if num%2 else (split,SIDE)
-        x=(8.83,10.535,8.40,10.86)[num-1]
-        a,b,s,sign=(FORE,FRONT,FRONT,-1) if num<=2 else (BACK,AFT,BACK,1)
-        # E-3 opens inboard toward the centreline of travel. Give the
-        # hinge barrel and lever 20 mm more clearance on that side.
-        gap=.725 if num==3 else GAP
-        w.end(s,L,x-gap/2)
-        w.end(s,x+gap/2,R)
-        path=[(6.85,CENTRE),(x,CENTRE)]
-        if num<=2:path.append((x,16.68))
-        else:
-            aisle=8.57 if num==3 else 10.67
-            path.extend([(x,19.05),(aisle,19.15),(aisle,20.43)])
-        label=w.room(a,b,L,R,'E-'+str(num),path)
-        w.opening(s,x,False,sign,label,gap,reverse=num==4,sill=.108 if num==2 else .16)
-    from berths416 import furnish
+    tandem(w,BACK,RETURNS[0])
+    nav['eBranch413']=[CENTRE,FRONT,BACK,[[RETURNS[0][0],DIV],[RETURNS[0][1],10.]]]
+    branch(w,1,CENTRE,FRONT,BACK)
     furnish(q,nav,batches,deck)
-    ports=[p for p in register['starboard']['ports'] if FORE<p[0]<AFT and -8<p[1]<-6]
+    ports=[p for p in register['starboard']['ports'] if FORE<p[0]<BACK and -8<p[1]<-6]
     assert [p[0] for p in ports]==[16.25,18.05,19.90],ports
-    cells=[(FORE,FRONT,0,HEAD),(FRONT,BACK,0,HEAD),(BACK,AFT,0,HEAD)]
-    reveals(ports,cells,SIDE,q,skin,sheer,deck,absolute,offsets={18.05:.05})
+    cells=[(FORE,17.1,0,HEAD),(17.1,FRONT,0,HEAD),(FRONT,BACK,0,HEAD)]
+    reveals(ports,cells,SIDE,q,skin,sheer,deck,absolute)

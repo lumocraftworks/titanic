@@ -8,9 +8,10 @@ const aft=args.includes('--aft'),compact=args.includes('--compact')
 const bridge=args.includes('--bridge')
 const mid=args.includes('--amidships')
 const saloon=args.includes('--saloon'),cabin=args.includes('--cabins')
+const branch=args.includes('--branch')
 const lower=args.includes('--lower'),fire=args.includes('--fire')
 const level=fire?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+url.searchParams.set('start',branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -52,7 +53,7 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   const route=lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=branch?[['d',30],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -74,6 +75,13 @@ try{
    })
    const frames=await stats.evaluate(el=>el.walkFrames)
    const state=JSON.parse(await stats.getAttribute('data-stream'))
+   if(branch){
+     // The new E-5 to E-8 branch replaces the last generic fit in bay 2.
+     assert(frames.some(f=>f.ready&&f.station>=28.1))
+     const requested=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname.split('/').pop().split('.glb')[0]))
+     assert(requested.includes('bridge-deck-lower')&&!requested.includes('bridge-deck-fit-e2'))
+     console.log('E branches',compact?'compact':'desktop',frames.length,'samples')
+   }
    if(lower||fire){
      const names=lower?['after-deck-lower',...[15,16,17,18,19].map(i=>'after-deck-fit-e'+i)]:
        ['amidships-deck-fit-fire8','amidships-deck-fit-fire9']

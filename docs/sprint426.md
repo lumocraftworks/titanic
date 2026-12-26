@@ -4,6 +4,8 @@
 
 ![Download sizes for three groups, followed by the cost of two additional sharing trials](plan-426.svg)
 
+[Study 430](sprint430.md) retired one forward fitting file when the numbered E Deck cabins replaced that provisional room. The figures below record the original 24-file comparison. The live register follows the current export.
+
 ## What is in the viewer
 
 These files use the [same position and index encoding as the dining saloon](sprint418.md). The [compression extension](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_meshopt_compression) preserves the order of the original triangles. The build checks every decoded buffer against the inspection file so a door can still move independently and a feedback note can still identify its face. Collision and visibility boundaries stay in place.

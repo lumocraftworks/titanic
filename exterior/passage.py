@@ -87,13 +87,19 @@ def passage(q,routes,area,solid,box,face):
         routes['obstacles'].append(['E',a,b,l,r])
     def lining(x,u,v,*,alley_only=False):
         if v<=u:return
+        if abs(x-7.52)<.001 and u<32.225<v:
+            lining(x,u,32.225,alley_only=True)
+            lining(x,32.225,v)
+            return
+        alley_only=alley_only or (abs(x-7.52)<.001 and v<=32.225)
         wall(u,v,x-.041,x+.041)
         for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
             block(mat,x-w,x if alley_only else x+w,u,v,h,H)
         for i in range(int((v-u)/3.65)):
             s=u+(i+.5)*3.65
-            box('shell','chalk',x,s,height(q,s),.174,.075,2.624)
-            box('shell','iron',x,s,height(q,s)+.912,.249,.081,.039)
+            for m,z,width,length,h in [('chalk',0,.174,.075,2.624),('iron',.912,.249,.081,.039)]:
+                size=width/2 if alley_only else width
+                box('shell',m,x-(width-size)/2,s,height(q,s)+z,size,length,h)
     routes['portals']=[]
     for bank,strips in enumerate(rows(q)):
         for i,(a,b,L,R) in enumerate(strips):
@@ -160,7 +166,8 @@ def passage(q,routes,area,solid,box,face):
                 area('E',fore,a,L,R)
                 block('deck',L,R,fore,a,-.12,.12)
                 lining(L,fore,a)
-                from branch413 import FRONT, BACK
+                from branch413 import FRONT, BACK, SECOND_FRONT, SECOND_BACK
+                block('chalk',R-.041,R+.041,SECOND_FRONT+.037,SECOND_BACK-.037,2.38,.244)
                 lining(R,fore,FRONT+.037,alley_only=True)
                 lining(R,BACK-.037,a,alley_only=True)
                 block('chalk',R-.041,R+.041,FRONT+.037,BACK-.037,2.38,.244)

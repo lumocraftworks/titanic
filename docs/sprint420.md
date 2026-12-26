@@ -1,6 +1,6 @@
 # 420 · A longer approach inside E-3 and E-4
 
-**Scale under review.** The 710 mm partition spacing below is a tested model fit. A wider comparison of twenty side marks on [the same plan](https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg) puts the first mark at 18.05 m and suggests 24.34 mm per pixel. With that scale, 32–33 pixels would span 779–803 mm. The straight approach test is valid for the current model. The branch location and distance between partitions need another check. See [study 424 and the twenty-light comparison](sprint424.md).
+**Historical layout.** [Study 428](sprint428.md) replaced this fit after the [twenty-light comparison](sprint424.md). The diagram preserves the earlier study. Viewer links lead to the rebuilt cabins.
 
 [Enter the E Deck branch](https://rmstitanic.app/explore/?start=EBRANCH413). There is now room to walk straight for 800 mm through either after doorway. To continue beside the beds, bear outboard in [E-3](https://rmstitanic.app/explore/?start=EBED416C) or inboard in [E-4](https://rmstitanic.app/explore/?start=EBED416D). The [seven lower frames and three upper positions](sprint416.md) stay in place.
 

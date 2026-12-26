@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="578" viewBox="0 0 1060 578" role="img" aria-labelledby="title desc">
+<title id="title">Where the old E Deck furniture would overlap the registered cabins</title>
+<desc id="desc">Forward is left. Dashed orange rectangles are the former two bunks, locker and basin. They cross five green bed footprints. The narrow outer ends of E-5 and E-7 lead to separate side lights. The 132 threshold remains aft of the newly extended room centre.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#163e4b} .title{font-size:25px;font-weight:bold}.small{font-size:14px}.room{font-weight:bold;text-anchor:middle}.dim{font-size:13px;text-anchor:middle}
+</style>
+<rect width="1060" height="578" fill="#faf8ef"/>
+<text x="36" y="43" class="title">429  /  The four fittings that crossed the new berths</text>
+<text x="36" y="78">← Forward    ·    E Deck, starboard    ·    metres aft of model datum</text>
+<g transform="translate(36 166) scale(60) translate(-20.3 -7.52)">
+<path fill="#fff" d="M20.3 7.52H36.46V12.35H24V12.057H20.3Z"/>
+<path fill="#e7f1ef" d="M24 7.52H27.7V9.62H25.62L24.72 10V12.35H24Z M28.5 7.52H32.225V12.35H31.48V10L30.58 9.62H28.5Z"/>
+<path fill="none" stroke="#315264" stroke-width=".074" d="M20.3 7.52H27.7V8.06M27.7 8.74V10.74M27.7 11.46V12.35M36.46 7.52H35.4575M34.5975 7.52H28.5V8.04M28.5 8.76V10.76M28.5 11.44V12.35M36.46 7.52V12.35H24V12.057H20.3V11.24M20.3 10.56V8.76M20.3 8.04V7.52M24 7.52V12.35M32.225 7.52V12.35M20.3 9.62H22.38L23.28 10V12.057M27.7 9.62H25.62L24.72 10V12.35M28.5 9.62H30.58L31.48 10V12.35"/>
+<g fill="#acd2c2" stroke="#317760" stroke-width=".025">
+<rect id="bed" x="0" y="0" width="1.974" height=".741" transform="translate(21.94 7.585)"/>
+<path id="other" d="M0 0H1.974V.741H0Z" transform="translate(20.35 8.82)"/>
+<path d="M20.35 9.68h1.974v.741H20.35ZM21.18 11.23h1.974v.741H21.18ZM24.086 7.585h1.974v.741h-1.974ZM25.676 8.82h1.974v.741h-1.974ZM25.676 9.68h1.974v.741h-1.974ZM24.846 11.523h1.974v.741h-1.974ZM30.165 7.585h1.974v.741h-1.974ZM28.55 8.82h1.974v.741h-1.974ZM28.55 9.68h1.974v.741h-1.974ZM29.38 11.523h1.974v.741h-1.974Z"/>
+</g>
+<g stroke="#ba4a23" stroke-width=".04" stroke-dasharray=".09 .05" fill="#e88048" fill-opacity=".32">
+<rect x="21.664" y="9.725" width=".64" height="1.95"/><rect x="24.236" y="9.725" width=".64" height="1.95"/>
+<rect x="22.94" y="11.24" width=".66" height=".50"/><rect x="24.26" y="7.645" width=".56" height=".49"/>
+</g>
+<path stroke="#028da5" stroke-width=".12" d="M24.30 12.35h.30M31.60 12.35h.30"/>
+<path stroke="#937b52" stroke-width=".035" d="M35.0275 7.52v-.52M35.0275 7.52l-.10-.15m.10 .15l.1-.15"/>
+</g>
+<g class="labels">
+<text class="dim" x="36" y="150">20.30</text><text class="dim" x="258" y="150">24.00</text><text class="dim" x="504" y="150">28.10</text><text class="dim" x="751" y="150">32.225</text><text class="dim" x="920" y="126">35.0275 · retained door</text>
+<text class="room" x="130" y="234">E-3</text><text class="room" x="84" y="368">E-4</text>
+<text class="room" x="384" y="234">E-5</text><text class="room" x="417" y="377">E-6</text>
+<text class="room" x="627" y="234">E-7</text><text class="room" x="610" y="377">E-8</text>
+<text class="room" x="878" y="289">R36-132</text><text x="878" y="319" class="dim">Provisional direct room</text>
+<text x="285" y="481" class="dim">24.45</text><text x="723" y="481" class="dim">31.75</text>
+</g>
+<rect x="36" y="515" width="28" height="16" fill="#acd2c2" stroke="#317760"/><text x="75" y="529">Lower frame</text>
+<rect x="244" y="515" width="28" height="16" fill="#f4cbaa" stroke="#ba4a23" stroke-dasharray="5 3"/><text x="284" y="529">Former fit</text>
+<path stroke="#028da5" stroke-width="6" d="M450 523h24"/><text x="485" y="529">Inner cabin light</text>
+<path stroke="#315264" stroke-width="2" d="M825 518v10m0-5h120m0-5v10"/><text x="966" y="529">2 m</text>
+<text x="36" y="560" class="small">White Star 004  ·  fitted room limits and berth envelopes  ·  detail of E-3 to E-8  ·  uppers and swings omitted</text>
+</svg>

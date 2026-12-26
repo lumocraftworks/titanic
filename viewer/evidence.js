@@ -23,11 +23,13 @@ export function evidence(place,d){
  const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|1[AB]|2[ABC]|3[A-F]|inner forward|inner after))$/.test(title)
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
- if(/^E Deck · E-[1-4]$/.test(title)){
+ if(/^E Deck · E-[1-8]$/.test(title)){
    const n=Number(title.at(-1))
    add('Use','White Star lists this numbered first-class cabin on the starboard branch.',sheetE)
-   add('Berths',['','Positions 1 and 2 share a footprint. A folding upper is inferred.','Positions 1 and 3 are separate lower beds. No upper is shown.','Two lower beds and an upper over the inboard bed.','Two lower beds and an upper against the divider.'][n],love)
+   add('Berths',n===1?'Positions 1 and 2 share a footprint. A folding upper is inferred.':n===2?'Positions 1 and 3 are separate lower beds. No upper is shown.':n%2?'Two lower beds and an upper over the inboard bed.':'Two lower beds and an upper against the divider.',sheetE)
    add('Layout','Frame dimensions, hinge details and partition positions are estimates.'+(n>2?' Turn slightly between the beds after entering.':''))
+   if(n===2)add('Light','The forward light at 16.25 m falls inside this room in the model. Its original use remains unknown.')
+   if(n>2&&n%2)add('Light','The room widens behind its neighbour to reach a side light. The shape of this return is fitted to the paired marks.',sheetE)
  }else if(/^C Deck · C-(81|83)$/.test(title)){
    add('Use','The cabin number and private connection appear on the C Deck plan.',['Court exhibit 14b · C Deck',exhibit[1]])
    add('Layout','The connecting door swings into C-83. Furniture positions and door width are fitted estimates.')
@@ -185,7 +187,7 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(d.study===413){
+   if(/^E Deck · E-[1-8]$/.test(d.label)){
      add('Opening','The passenger plan gives the branch entrances. Hinge side and dimensions are fitted.',sheetE)
    }else if(d.study===419){
      add('Opening','The plan shows a connecting door into C-79. Width and hardware are estimates.',['Court exhibit 14b · C Deck',exhibit[1]])

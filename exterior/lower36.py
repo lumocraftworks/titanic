@@ -137,6 +137,8 @@ class Wing:
             u=a+(b-a)*i/count
             v=a+(b-a)*(i+1)/count
             s=(u+v)/2 if door_station is None else door_station
+            if self.k=='E' and self.hand>0 and a==32.225:
+                u,v,s=remaining428(i)
             # Study 259. Adjust only the internal room divisions. Scotland
             # Road, the starboard passage, doors and path origins stay put.
             if self.k=='E' and self.hand>0 and name=='Second class':
@@ -268,6 +270,11 @@ def build(q,nav,box,batches,deck,face):
     from service52 import fit
     fit(ctx)
 
+def remaining428(i):
+    # Preserve the five entrances aft of the new tandem cabins.
+    start=33.595+i*2.865
+    return (32.225 if i==0 else start,start+2.865,start+1.4325)
+
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
     # Do not cut a door through a bend or into the cross-ship gangway.
@@ -290,8 +297,8 @@ def e_banks():
             continue
         yield -1,a,b,l,r,n,name
     for a,b,r,n,name in [
-        (21.62,24.92,11.8,1,'Third-class permanent room'),
-        (25,47.92,12.35,8,'Alternate first or second class'),
+        (24,32.225,12.35,0,'E-5 to E-8 branch'),
+        (32.225,47.92,12.35,5,'Alternate first or second class'),
         (48,55.82,13.22,1,'First class'),(56,78.92,13.35,3,'First class'),
         (79,118.92,13.5,10,'Second class'),(119,122.38,13.5,1,'Second class'),
         (122.63,139.36,13.5,4,'Second class'),(141.05,148.05,13.5,1,'Second class'),
@@ -305,12 +312,19 @@ def e_openings(x,start,end):
     if abs(x+7.0754)<.001 and start<158.12 and end>159.16:yield 158.12,159.16
     for hand,a,b,l,r,count,name in e_banks():
         if abs(x-hand*l)>.0001:continue
+        if name=='E-5 to E-8 branch':
+            from branch413 import SECOND_FRONT,SECOND_BACK
+            if start<SECOND_FRONT and SECOND_BACK<end:yield SECOND_FRONT+.037,SECOND_BACK-.037
         for i in range(count):
-            s=a+(i+.5)*(b-a)/count
+            s=remaining428(i)[2] if a==32.225 else a+(i+.5)*(b-a)/count
             if start<s-.43 and s+.43<end:yield s-.43,s+.43
 
 def working(ctx):
     for hand,a,b,l,r,count,name in e_banks():
+        if name=='E-5 to E-8 branch':
+            from branch413 import second
+            second(ctx)
+            continue
         w=Wing(ctx,'E',hand,2.39)
         if hand<0:
             lane=5.78 if l<8 else 8.54

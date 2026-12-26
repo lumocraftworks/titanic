@@ -93,7 +93,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       Math.abs(+row[sign<0?5:4]-line-sign*.08)<.0001&&+row[6]<r&&+row[7]>l)
     // R36-283 adjoins the end of Scotland Road. The 33 mm gap there
     // lets the same 40 mm origin measure the near face of its wall.
-    const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,24.92,25,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     // The starboard wall of the G stores alley is still port of centre.
     // The N centreline pair opens on its outboard faces.
     const entry=across===side&&sign===(side?(cold||level==='N'||i>=305&&i<=311?(x===l?-1:1):-hand):-dir)
@@ -109,7 +109,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       const depth=level==='E'&&i>=136&&i<=140 ? .102 : .15
       check(probe(['shell.deck'],u,v,-depth,0,0,1),depth-.085,'soffit')
       // Sample below the 18 mm start of the projecting skirting.
-      const foot=level==='E'&&i>=129&&i<=140 ? .012 : .1
+      const foot=level==='E'&&i>=132&&i<=140 ? .012 : .1
       check(probe(['shell.deck'],u,v,foot,0,0,-1),foot,'floor')
       check(probe(wall,u,v,2.1,0,0,1,level==='N'?.35:.3),head-2.1,'overhead')
       check(probe(wall,u,v,head+(engineer?.05:.09),0,0,-1),engineer?.01:.05,'cap')
