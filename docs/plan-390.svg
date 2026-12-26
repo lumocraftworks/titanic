@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 690" role="img" aria-labelledby="title desc">
+ <title id="title">Study 390 · The starboard saloon and stewards’ stair</title>
+ <desc id="desc">Plan looking down, bow to the right. A door swings into the stair landing. A route threads between a table and the starboard wall to a provisional entrance.</desc>
+ <style>
+ text{font:16px system-ui,sans-serif;fill:#17384a}.big{font-weight:700;font-size:23px}.label{font-weight:650}.small{font-size:14px}.wall{stroke:#17384a;stroke-width:5;fill:none}.path{stroke:#007c6b;stroke-width:5;stroke-linejoin:round;fill:none}.guess{stroke:#ad5727;stroke-width:3;stroke-dasharray:6 5;fill:none}.rust{fill:#994c23}
+ </style>
+ <rect width="1050" height="690" fill="#faf9f3"/>
+ <text x="38" y="35" class="big">390   /   C Deck above the working pantry</text>
+ <text x="805" y="35" class="label">Port ↑　 Bow →</text>
+ <path fill="#e2e9ec" d="M40 64H720V330H40Z"/>
+ <path fill="#fcf2de" d="M40 330H720V605H40Z"/>
+ <path class="wall" d="M40 330H638M694 330H720V605H228M172 605H40"/>
+ <path stroke="#8297a1" stroke-width="2" stroke-dasharray="8 5" d="M40 148H720"/>
+ <text x="60" y="138">Ship centreline</text>
+ <text x="60" y="211" class="label">Engine casing</text>
+ <text x="60" y="236">Aft boundary outside this view</text>
+ <text x="370" y="103" class="label">Pantry / landing</text>
+ <text x="370" y="127">C038</text>
+ <path class="wall" d="M633 64V232M698 64V232"/>
+ <path stroke="#496579" stroke-width="2" d="M633 64h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65m-65 14h65"/>
+ <path class="path" d="M200 646V525H265V568H468V463H666V88"/>
+ <path fill="#007c6b" d="M655 95L666 72L677 95Z"/>
+ <text x="450" y="202" class="label">Down to D026</text>
+ <text x="450" y="225">X089 · 914 mm</text>
+ <path stroke="#17384a" stroke-width="3" fill="none" d="M694 330V276M640 330A54 54 0 0 1 694 276"/>
+ <path stroke="#17384a" stroke-width="1.5" fill="none" d="M694 276L756 247H782"/>
+ <text x="787" y="237" class="label">X655 · pantry door</text>
+ <text x="787" y="260">Hinge at forward jamb</text>
+ <text x="787" y="283">Station 115.834 m</text>
+ <path stroke="#637885" stroke-dasharray="4 6" stroke-width="2" d="M567 332V604"/>
+ <text x="69" y="372" class="label">Maids’ and valets’ saloon</text>
+ <text x="69" y="398">C318</text><text x="600" y="398">C317</text>
+ <rect x="309" y="435" width="136" height="56" fill="#cfb98f"/><text x="353" y="470">Table</text>
+ <path d="M315 407h124M315 520h124" stroke="#cfb98f" stroke-width="21" stroke-dasharray="26 19"/>
+ <path stroke="#637885" stroke-width="1.5" fill="none" d="M567 350L748 350H782"/>
+ <text x="787" y="346" class="label">X1742 · open floor</text>
+ <text x="787" y="369">Survey line at 117.36 m</text>
+ <text x="787" y="392">Partition removed</text>
+ <path class="guess" d="M172 605H228M228 605V551M174 605A54 54 0 0 1 228 551"/>
+ <path stroke="#ad5727" stroke-width="3" d="M628 596l32 18m0-18l-32 18"/>
+ <text x="251" y="644">Starboard passage</text>
+ <text x="49" y="646" class="rust">X656 · fitted</text>
+ <text x="787" y="590" class="label rust">Former X655 sealed</text>
+ <path class="guess" d="M664 605H782"/>
+ <text x="787" y="619" class="rust">No matching arc on 14b</text>
+ <path stroke="#17384a" stroke-width="3" d="M790 103V115H920V103M855 108V115"/>
+ <text x="786" y="95">0</text><text x="850" y="95">1</text><text x="914" y="95">2 m</text>
+ <path class="path" d="M789 162H830"/><text x="843" y="168">Tested walk</text>
+ <text class="small" x="38" y="677">Model coordinates · selected furnishings shown · court exhibit 14b, shelter deck · 65 drawing units per metre</text>
+</svg>

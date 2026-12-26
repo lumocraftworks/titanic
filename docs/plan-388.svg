@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="title desc">
+<title id="title">B Deck bed wall and entrance clearance</title>
+<desc id="desc">Five tall moulded fields in B-18. A 790 mm wardrobe trial is too wide for B-18 and has just 25 mm to spare in B-21 before the jamb.</desc>
+<defs>
+ <style>text{font:17px system-ui,sans-serif;fill:#193947}.head{font-size:27px;font-weight:650}.sub{font-size:20px;font-weight:600}.small{font-size:15px}.alert{fill:#993d22}</style>
+ <g id="panel" stroke="#4f645d" fill="none">
+  <path d="M0 341V6.4L6.4 0H48.2L54.6 6.4V341Z" stroke-width="1.3"/>
+  <path d="M3 338V7.7L7.7 3H46.9L51.6 7.7V338Z"/>
+ </g>
+</defs>
+<rect width="1080" height="624" fill="#faf8f1"/>
+<text class="head" x="32" y="45">B Deck · reading the bed wall and testing the entrance</text>
+<path d="M494 73V586" stroke="#c1c8c3"/>
+<text class="sub" x="32" y="99">B-18 · elevation</text>
+<text class="small" x="32" y="126">2,406 mm clear · viewed from the room</text>
+<g transform="translate(52 150)">
+ <rect width="385" height="411" fill="#edede2" stroke="#879690"/>
+ <path d="M0 3H385M0 9H385M0 14H385M0 17H385M0 21H385M0 388H385M0 393H385" stroke="#506963" fill="none" stroke-width="2"/>
+ <g transform="translate(11 36)">
+  <use href="#panel"/>
+  <use href="#panel" x="77"/>
+  <use href="#panel" x="154"/>
+  <use href="#panel" x="231"/>
+  <use href="#panel" x="308"/>
+ </g>
+ <g stroke="#94613d" stroke-width="3" fill="#f0dbba" fill-opacity=".72">
+ <rect x="81" y="111" width="223" height="29"/>
+ <path d="M84 140V162M193 111V162M301 140V162"/>
+ </g>
+ <rect x="122" y="230" width="37" height="19" fill="#fbfaf4" stroke="#224c5a" stroke-width="2"/>
+ <path d="M125 240H157M132 230V249M148 230V249" stroke="#224c5a" stroke-width="2"/>
+</g>
+<text class="small" x="32" y="592">Estimated mouldings · bed omitted for clarity</text>
+<text class="sub" x="525" y="99">Wardrobe trial · looking down</text>
+<text x="525" y="131">One 790 × 510 mm press beside the entrance</text>
+<text x="525" y="180">B-18 · 625 mm free</text>
+<g transform="translate(621 204)">
+ <path d="M0 0H257" stroke="#183846" stroke-width="7"/>
+ <rect x="-53" y="4" width="253" height="163" fill="#d4ded3" stroke="#37554c"/>
+ <rect x="-53" y="4" width="53" height="163" fill="#cf8c71"/>
+ <rect x="200" y="71" width="82" height="106" fill="#e8ceac"/>
+ <text x="220" y="131">Sofa</text>
+ <text x="51" y="85">Press</text>
+ <text x="-71" y="-9" class="small">Door</text>
+ <path d="M-25 85H-80V174" fill="none" stroke="#993d22"/>
+</g>
+<text x="530" y="406" class="alert">165 mm intrusion into the doorway</text>
+<text x="525" y="455">B-21 · 815 mm free before the jamb</text>
+<g transform="translate(621 477)">
+ <path d="M0 0H271" stroke="#183846" stroke-width="7"/>
+ <rect x="8" y="4" width="253" height="53" fill="#d4ded3" stroke="#37554c"/>
+ <rect x="-12" y="-6" width="25" height="35" fill="#bb5636"/>
+ <text x="96" y="36">Press</text>
+ <text x="-74" y="21" class="small">Jamb</text>
+</g>
+<text x="525" y="563" class="alert">The 25 mm allowance falls inside the jamb.</text>
+<text x="525" y="592" class="small">Second diagram shows only the back of the cabinet.</text>
+</svg>

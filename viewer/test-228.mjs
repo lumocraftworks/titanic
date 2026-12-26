@@ -50,7 +50,7 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   const route=mid?[['a',76],['d',117],['a',89]]:bridge?[['s',33],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -90,7 +90,7 @@ try{
      assert(groups.size>=3&&frames.every(f=>(f.bays.length>0||bridge&&f.station>=64.5)&&f.bays.length<15),[...groups])
      assert(new Set(frames.map(f=>f.bays.join())).size>=2)
      if(bridge){
-       assert.equal([...groups].filter(n=>n.startsWith('bridge-deck-fit-b')).length,5)
+       assert.equal([...groups].filter(n=>n.startsWith('bridge-deck-fit-b')).length,9)
        assert(groups.has('amidships-deck-fit-b13'))
      }
      if(mid)assert(groups.size===12&&[...groups].every(n=>/^amidships-deck-fit-b[0-9]+$/.test(n)),[...groups])

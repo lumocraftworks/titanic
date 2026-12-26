@@ -702,7 +702,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 701,RoomLeaf,C-119,7.030,108.833,-4.695,X652,C023 C314,Complete,Clear centre line and fitted adjoining space
 702,RoomLeaf,C-121,7.030,110.073,-4.700,X653,C023 C315,Complete,Clear centre line and fitted adjoining space
 703,RoomLeaf,Starboard Marconi and postal staff,7.030,114.380,-4.702,X654,C023 C316,Complete,Clear centre line and fitted adjoining space
-704,RoomLeaf,Starboard maids and valets station,7.030,116.170,-4.698,X655,C023 C317,Complete,Clear centre line and fitted adjoining space
+704,RoomLeaf,Starboard maids and valets station,2.800,115.834,-4.683,X655,C038 C317,Complete,Clear centre line and fitted adjoining space
 705,RoomLeaf,Starboard maids and valets saloon,7.030,123.000,-4.682,X656,C023 C318,Complete,Clear centre line and fitted adjoining space
 706,RoomLeaf,C-123,7.030,136.820,-4.650,X657,C046 C319,Complete,Clear centre line and fitted adjoining space
 707,RoomLeaf,C-125,7.030,142.080,-4.626,X658,C046 C320,Complete,Clear centre line and fitted adjoining space

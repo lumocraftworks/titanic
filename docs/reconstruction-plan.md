@@ -198,3 +198,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [D Deck Section O](sprint384.md) retains eleven rooms and 50 places across two schedules. Find a numbered drawing to assign the seventh six-berth room before shifting the stern partition.
 * [Staggered escape](sprint385.md) separates the working alley testimony from the generating flat trial. Find a grating plan, casing exit and deck cuts before opening the route.
 * [B Deck fittings](sprint386.md) link new furniture to the room axes. Check the four omitted racks, washstand clearances and cabin-specific joinery against additional photographs.
+
+## Forward singles, Section O and the service stair, studies 387–390
+
+* [B-7 to B-10](sprint387.md) now have comparative washstands. Find a room-specific furniture plan before settling pipe routes, wardrobe position or the dressing table.
+* [B Deck panels](sprint388.md) follow the available bed walls. Check the three remaining wardrobe sites against working doors and approaches.
+* [Section O](sprint389.md) tests how much area the eleven rooms could occupy. Seek a measured boundary and numbered schedule before moving the partitions.
+* [Service stair](sprint390.md) connects the D landing to the starboard staff saloon on C. Resolve pantry and port-side boundaries separately.

@@ -296,7 +296,7 @@ X604,Moving assembly,C,104.52667,-7.03,C-130,C022 C278,model · 14b · inferred,
 X605,Moving assembly,C,108.83333,-7.03,C-132,C022 C279,model · 14b · inferred,644,RoomLeaf,X652,Matching families
 X606,Moving assembly,C,110.07333,-7.03,C-134,C022 C280,model · 14b · inferred,645,RoomLeaf,X653,Matching families
 X607,Moving assembly,C,114.38,-7.03,C-136,C022 C281,model · 14b · inferred,646,RoomLeaf,X654,Matching families
-X608,Moving assembly,C,116.17,-7.03,Port maids and valets station,C022 C282,model · 14b · inferred,647,RoomLeaf,X655,Matching families
+X608,Moving assembly,C,116.17,-7.03,Port maids and valets station,C022 C282,model · 14b · inferred,647,RoomLeaf,,No reflected match
 X609,Moving assembly,C,117.98,-7.03,C-138,C022 C283,model · 14b · inferred,648,RoomLeaf,,No reflected match
 X610,Moving assembly,C,124.5,-7.03,C-140,C022 C284,model · 14b · inferred,649,RoomLeaf,,No reflected match
 X611,Moving assembly,C,125.74,-7.03,Port barber shop,C022 C285,model · 14b · inferred,650,RoomLeaf,,No reflected match
@@ -343,7 +343,7 @@ X651,Moving assembly,C,104.52667,7.03,C-117,C023 C313,model · 14b · inferred,7
 X652,Moving assembly,C,108.83333,7.03,C-119,C023 C314,model · 14b · inferred,701,RoomLeaf,X605,Matching families
 X653,Moving assembly,C,110.07333,7.03,C-121,C023 C315,model · 14b · inferred,702,RoomLeaf,X606,Matching families
 X654,Moving assembly,C,114.38,7.03,Starboard Marconi and postal staff,C023 C316,model · 14b · inferred,703,RoomLeaf,X607,Matching families
-X655,Moving assembly,C,116.17,7.03,Starboard maids and valets station,C023 C317,model · 14b · inferred,704,RoomLeaf,X608,Matching families
+X655,Moving assembly,C,115.8344,2.8,Starboard maids and valets station,C038 C317,model · 14b · inferred,704,RoomLeaf,,No reflected match
 X656,Moving assembly,C,123,7.03,Starboard maids and valets saloon,C023 C318,model · 14b · inferred,705,RoomLeaf,,No reflected match
 X657,Moving assembly,C,136.82,7.03,C-123,C046 C319,model · 14b · inferred,706,RoomLeaf,X612,Matching families
 X658,Moving assembly,C,142.08,7.03,C-125,C046 C320,model · 14b · inferred,707,RoomLeaf,X613,Matching families

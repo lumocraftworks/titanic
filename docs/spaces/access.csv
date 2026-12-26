@@ -977,7 +977,7 @@ X651,threshold,C-117,model · 14b · inferred,0.86,C023 C313,1,C,104.5267,7.03,
 X652,threshold,C-119,model · 14b · inferred,0.86,C023 C314,1,C,108.8333,7.03,
 X653,threshold,C-121,model · 14b · inferred,0.86,C023 C315,1,C,110.0733,7.03,
 X654,threshold,Starboard Marconi and postal staff,model · 14b · inferred,0.86,C023 C316,1,C,114.38,7.03,
-X655,threshold,Starboard maids and valets station,model · 14b · inferred,0.86,C023 C317,1,C,116.17,7.03,
+X655,threshold,Starboard maids and valets station,model · 14b · inferred,0.86,C038 C317,1,C,115.8344,2.8,
 X656,threshold,Starboard maids and valets saloon,model · 14b · inferred,0.86,C023 C318,1,C,123,7.03,
 X657,threshold,C-123,model · 14b · inferred,0.86,C046 C319,1,C,136.82,7.03,
 X658,threshold,C-125,model · 14b · inferred,0.86,C046 C320,1,C,142.08,7.03,
@@ -2089,3 +2089,4 @@ X1738,door,Third-class inner pair · starboard forward,D comparison · offset an
 X1739,door,Third-class inner pair · starboard aft,D comparison · offset and hand fitted,0.7,D058 D210,1,D,215.75,2.48,V
 X1740,door,Third-class aft bath · port,Access trial · lateral opening and hinge side inferred,0.7,D058 D211,1,D,210.45,-2.3,V
 X1741,door,Third-class aft bath · starboard,Access trial · lateral opening and hinge side inferred,0.7,D058 D212,1,D,210.45,2.3,V
+X1742,open edge,Maids and valets saloon · forward end,14b · common saloon · furniture and clearances inferred,4.23,C317 C318,1,C,117.36,4.85,

@@ -44,7 +44,8 @@ for(const n of [7,8,9,10,11,12,14,15,18,19,20,21,24,25,26,27,30,31,32,33,36,37,3
    const L=Math.max(w,d)/2,D=Math.min(w,d)/2
    const family={Bed:'Rack386',Sofa:'Settee386',Basin:'Cabinet386'}[kind]
    if(!family)continue
-   const parts=pieces.get('bridge-deck-fit-b'+Math.floor(s/9)+'/'+family)
+   if(kind==='Basin'&&n<=10)continue // Separate study 387 assemblies
+   const parts=pieces.get('bridge-deck-fit-b'+Math.floor(s/5)+'/'+family)
    assert(parts?.length,family)
    if(kind==='Bed'){
      const [,,sx,ss]=items.find(row=>row[1]==='Sofa')

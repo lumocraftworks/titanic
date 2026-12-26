@@ -7,7 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {nav,floor} from './walk.js'
 
 const meshes=[]
-for(const file of ['bridge-deck-fit-b2','bridge-deck-fit-b3','bridge-deck-fit-b4','bridge-deck-fit-b5']){
+for(const file of Object.keys(JSON.parse(readFileSync('dist/form/decks.json')).bridge).filter(n=>/-fit-b[0-9]+$/.test(n))){
  const data=readFileSync('dist/form/'+file+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'')
  scene.updateMatrixWorld(true)

@@ -69,6 +69,10 @@ export function cDeckPaths(nav,q){
      add([6.55,at],[6.55,at-.06],[5.67,at-.06],[5.67,86.91],[3.78,86.91],[3.78,s],[x,s])
     }
     else add([x,q.passenger.crossings[1]],[x,s])
+   }else if(name==='Starboard maids and valets station'){
+    // Two table groups leave the outboard aisle open. X655 serves the
+    // stair landing, not the accommodation passage through the desk.
+    add([lane,123],[5.80,123],[5.80,122],[6.46,122],[6.46,118.87],[4.85,118.87],[4.85,s],[x,s],[1.92,s])
    }else if(Math.abs(v)===2.8)add([4.67,45.6],[4.08,45.6],[4.08,s],[x,s])
    else if(axis==='x'){
     if([7.03,8.33,8.85].includes(Math.abs(v)))add([lane,s],[x,s])

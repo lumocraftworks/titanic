@@ -76,8 +76,8 @@ def settee(part,L,D):
         p.box('deck',x,.012-D,.624,.048,.051,.258,True)
     p.box('deck',0,D-.034,.239,2*L-.083,.038,.052,True)
 
-def cabinet(part,L,D,back):
-    p=child(part,'Cabinet386')
+def cabinet(part,L,D,back,name):
+    p=child(part,'Cabinet387' if name in ('B-7','B-8','B-9','B-10') else 'Cabinet386')
     for j in (-1,1):
         for z in (.256,.656):
             p.box('buff',j*(L-.09),D-.028,z-.023,.042,.012,.046,True)

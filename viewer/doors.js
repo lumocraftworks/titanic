@@ -35,6 +35,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    // The two compact bath bays have less depth than a door sweep in
    // front of the tubs. Keep the existing hinges and open into the bedrooms.
    if(d.label==='Port private bath 120'||d.label==='Starboard private bath 113')d.turn=1
+   // Study 390. Exhibit 14b shows the forward hinge returning into the pantry.
+   if(d.label==='Starboard maids and valets station')d.turn=-1
    if(!families.has(d.family))families.set(d.family,[])
    families.get(d.family).push(d)
  }

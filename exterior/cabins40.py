@@ -150,6 +150,10 @@ def fit(nav,box,batches,deck,sheer,bays):
         item(8,'Sofa',5.51,22.245,1.91,.55,-1)
         item(10,'Bed',8.99,23.695,.77,1.97)
         item(10,'Sofa',7.64,22.245,1.82,.57,-1)
+        # Study 387. Turn the B-11 washstand onto the inboard lining.
+        # The inner pair needs the smaller sofa gap to clear the approach.
+        for n,inboard,sofaEnd,gap in [(8,4.36,22.520,.020),(10,6.67,22.530,.040)]:
+            item(n,'Basin',inboard+.042+.245,sofaEnd+gap+.330,.49,.66,hand)
         for n,x in [(12,6.1),(14,8.94)]:
             item(n,'Bed',x,28.43,.8,1.97)
             item(n,'Basin',x-.91,29.35,.66,.49,1)

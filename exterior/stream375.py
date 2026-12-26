@@ -8,7 +8,7 @@ import bpy
 # surfaces retain their original owners. Do not split at a material boundary.
 families={'CabinBunk63','BasinMirrorWash63','Trim130','Case130','CabinSettee63',
           'CabinLocker63','ThirdBerth59','BerthEdge135','ThirdWash59','WashMount135'}
-bedroom={'Bed382','Rack386','Settee386','Cabinet386'}
+bedroom={'Bed382','Rack386','Settee386','Cabinet386','Cabinet387'}
 bridge=bedroom|{'CabinBunk63','BasinMirrorWash63','Edge134','WashMount134','ThirdBerth59',
         'BerthEdge139','ThirdWash59','Baths.Cubicle seat','Baths.Curtain','Baths.Cairo screen'}
 bridge.update('Accommodation.'+kind+'.'+deck for deck in ('B','T')
@@ -41,7 +41,7 @@ def remember(key,origin,v,f,first,face):
         elif key[2] in firing:tier='fire'
     # Dense B Deck bays otherwise bring four nine-metre blocks into
     # view at once. Keep the same nine-metre reach in the viewer.
-    width=5 if key[0]=='amidships' and tier=='b' else 9
+    width=5 if tier=='b' else 9
     group='fit-'+tier+str(floor(origin.y/width))
     vertices,faces=packs[key[0]][group].setdefault(name,([],[]))
     offset=len(vertices)-first

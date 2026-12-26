@@ -1430,6 +1430,13 @@ for n,station,space in [(815,65.15,'D015'),(816,65.15,'D015'),(817,80.15,'D021')
     assert crossing['id']=='X'+str(n) and crossing['kind']=='door' and space in crossing['spaces']
     assert crossing['points']==[['D',station,-5 if n%2 else 5]]
     crossing.update(kind='open edge',grade='Study 377 · open room division at casing end · comparative plan')
+# 390. X655 now serves the C landing. Preserve both survey areas of
+# the continuous staff saloon, with an explicit internal crossing.
+assert links[654]['id']=='X655' and set(links[654]['spaces'])=={'C038','C317'}
+links.append(dict(id='X%03d'%(len(links)+1),kind='open edge',
+                  name='Maids and valets saloon · forward end',spaces=['C317','C318'],
+                  points=[['C',117.36,4.85]],width=4.23,
+                  grade='14b · common saloon · furniture and clearances inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

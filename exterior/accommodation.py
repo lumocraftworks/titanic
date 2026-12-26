@@ -180,7 +180,10 @@ def layout(p,casing):
                 side(k,partition111,b,3.05,7.03,124 if port else 'linen press',('o',partition111+.66 if port else b-.81))
         side(k,w+g,100.6,0,3.3,'shared washroom',('f',1.54))
         row(k,w+g,115,3.3,7.03,[126,128,130,132,134,136] if port else ['pantry','service',117,119,121,'Marconi and postal staff'],'o')
-        side(k,115,117.36,2.8,7.03,'maids and valets station',('o',116.17))
+        # Court 14b, shelter deck, col. 5838. The starboard end of the
+        # transverse stair opens into the forward part of the staff saloon.
+        side(k,115,117.36,2.8,7.03,'maids and valets station',
+             ('o',116.17) if port else ('i',115.8344))
         if port:
             row(k,117.36,129,2.8,7.03,[138,140,'barber shop'],'o')
         else:side(k,117.36,129,2.8,7.03,'maids and valets saloon',('o',123),'P')
@@ -252,6 +255,10 @@ def build(q,nav,floor,wall,box):
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])
             else:edge('x',x,a,b)
+    # Study 390. Keep both room IDs for existing viewpoints, but the
+    # staff saloon is continuous across their internal survey line.
+    assert edges['s',117.36].count((2.8,7.03))==2
+    edges['s',117.36]=[span for span in edges['s',117.36] if span!=(2.8,7.03)]
     # Close the shallow blind return behind the ends of the new
     # 34.50 branches where the lining steps outboard at station 34.25.
     for hand in (-1,1):edge('x',hand*12.65,34.25,35.00)
@@ -314,4 +321,9 @@ def build(q,nav,floor,wall,box):
         leaf=next(d for d in scheduled if d[4]==name)
         scheduled.remove(leaf)
         scheduled.insert(next(i for i,d in enumerate(scheduled) if d[4]==before),leaf)
+    # Move the leaf, preserving X655 and all following door references.
+    station=next(d for d in scheduled if d[4]=='Starboard maids and valets station')
+    scheduled.remove(station)
+    scheduled.insert(next(i for i,d in enumerate(scheduled)
+                          if d[4]=='Starboard maids and valets saloon'),station)
     assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

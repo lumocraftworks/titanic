@@ -494,7 +494,10 @@ def loose(nav,batches,deck,inventory,level):
         elif style in ('Bed','Sofa'):
             bed=style=='Bed'
             if level=='B' and name in SINGLES:
-                if bed:detail386.rack(part,name,inventory,D,nav['obstacles'])
+                if bed:
+                    from detail388 import trim
+                    detail386.rack(part,name,inventory,D,nav['obstacles'])
+                    trim(part,name,deck,nav)
                 else:detail386.settee(part,L,D)
             box('deck',0,0,.21,length-.06,depth-.06,.13)
             cushion(part,'chalk' if bed else 'deck',0,0,.34,length-.085,depth-.086,.155)
@@ -594,10 +597,10 @@ def loose(nav,batches,deck,inventory,level):
             for j in [-1,1]:
                 for k in [-1,1]:
                     foot=0
-                    if name in FITTED265 or name in ('C-7','C-8'):
+                    if name in FITTED265 or name in ('C-7','C-8') or (style=='Basin' and name in ('B-7','B-8','B-9','B-10')):
                         u,v=sign*j*(L-.06),sign*k*(D-.055)
                         dx,ds=(u,-v) if axis else (v,u)
-                        foot=deck(x+dx,s+ds,'C')-deck(x,s,'C')-.002
+                        foot=deck(x+dx,s+ds,level)-deck(x,s,level)-.002
                     turn(part,'deck',j*(L-.06),k*(D-.055),[(foot,.032),(.055,.036),(.107,.023),
                         (z-.132,.027),(z-.104,.041),(z-.074,.027),(z,.033)],7)
             seat(part,'chalk' if style=='Basin' else 'deck',0,0,z,length,depth,.049,.041,.008)
@@ -611,7 +614,7 @@ def loose(nav,batches,deck,inventory,level):
                     glass(part,L,D)
                 else:
                     washstand(part,L,D,back,compact=name in FITTED265 and D<.23)
-                if level=='B' and name in SINGLES:detail386.cabinet(part,L,D,back)
+                if level=='B' and name in SINGLES:detail386.cabinet(part,L,D,back,name)
                 nav.setdefault('washstands67',[]).append([name,x,s,back])
             elif style=='Seat':
                 if name in FITTED265:

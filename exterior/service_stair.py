@@ -27,7 +27,15 @@ def service(q,routes,area,solid,box):
         if level!='B':
             for station in (a,b):
                 solid(level,station-.04,station+.04,L,x,height)
-            solid(level,a,b,x-.04,x+.04,height)
+            if level=='C':
+                # C038. Carry the landing to the saloon door at x=2.8.
+                # The accommodation generator supplies the jambs and leaf.
+                area(level,a,b,x,2.8)
+                slab(a,b,x,2.8)
+                for station in (a,b):
+                    solid(level,station-.04,station+.04,x,2.8,height)
+                box('shell','chalk',(x+2.8)/2,(a+b)/2,z[level]+2.537,2.8-x,b-a,.05)
+            else:solid(level,a,b,x-.04,x+.04,height)
             if level=='w':
                 for start,end in [(a,s-w/2-.06),(s+w/2+.06,b)]:
                     solid(level,start,end,L-.04,L+.04,height)

@@ -15426,7 +15426,6 @@
     "X652",
     "X653",
     "X654",
-    "X655",
     "X656"
    ],
    "grade": "plan envelope",
@@ -15642,7 +15641,8 @@
    ],
    "access": [
     "X089",
-    "X090"
+    "X090",
+    "X655"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -54958,7 +54958,8 @@
     ]
    ],
    "access": [
-    "X655"
+    "X655",
+    "X1742"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -55033,7 +55034,8 @@
    "access": [
     "X184",
     "X185",
-    "X656"
+    "X656",
+    "X1742"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -78327,14 +78329,14 @@
    "points": [
     [
      "C",
-     116.17,
-     7.03
+     115.8344,
+     2.8
     ]
    ],
    "width": 0.86,
    "grade": "model · 14b · inferred",
    "spaces": [
-    "C023",
+    "C038",
     "C317"
    ]
   },
@@ -98992,6 +98994,24 @@
    "face": "s",
    "width": 0.7,
    "grade": "Access trial · lateral opening and hinge side inferred"
+  },
+  {
+   "id": "X1742",
+   "kind": "open edge",
+   "name": "Maids and valets saloon · forward end",
+   "spaces": [
+    "C317",
+    "C318"
+   ],
+   "points": [
+    [
+     "C",
+     117.36,
+     4.85
+    ]
+   ],
+   "width": 4.23,
+   "grade": "14b · common saloon · furniture and clearances inferred"
   }
  ]
 }
