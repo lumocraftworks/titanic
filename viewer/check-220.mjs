@@ -9,7 +9,7 @@ const rows=nav.mirrors220
 const count=family=>rows.filter(r=>r.family===family).length
 assert.equal(new Set(rows.map(r=>r.center.join())).size,rows.length)
 assert.equal(count('Washstand')+count('Racked washstand'),nav.washstands67.filter(r=>r[3]).length)
-assert.equal(count('Tank washstand'),[...nav.fit370,...nav.fit374].filter(r=>r[1]==='BasinMirror').length+nav.thirdWash59.length+nav.fittings63.filter(r=>r[5]==='wash').length)
+assert.equal(count('Tank washstand'),[...nav.fit370,...nav.fit374].filter(r=>r[1]==='BasinMirror').length+nav.wash496.length+nav.thirdWash59.length+nav.fittings63.filter(r=>r[5]==='wash').length)
 assert.equal(count('B Deck side stand'),2)
 assert.equal(count('E tandem washstand'),14)
 for(const study of [441,442,444,446]){

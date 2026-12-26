@@ -46,7 +46,8 @@ Object.assign(views,{
  480:'start=GHATCH480',481:'start=GSPUR481',482:'start=BUNK482',483:'start=CPORT',
  484:'start=GCAB484',485:'start=EPORT485',486:'start=LINEN486',487:'start=BGRAND',
  488:'start=CPORT488',489:'start=FSPUR489',490:'start=DGRIP490',491:'start=BOILER6',
- 492:'start=FINNER492',493:'start=FALLEY492',494:'start=PRESS494',495:'start=BOILER6'
+ 492:'start=FINNER492',493:'start=FALLEY492',494:'start=PRESS494',495:'start=BOILER6',
+ 496:'start=FD496',497:'start=FPORT497',498:'start=PRESS498',499:'start=BOILER5'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

@@ -256,30 +256,30 @@ R36-254,F,f,Linen and mending,47.35,55.88,-12.82,-6,51.615,-6.0,0.825,0.6923,inf
 R36-255,F,f,Clothes pressing room,59.76,62.695,-9.94,-7,59.76,-8.3,0.825,3.8698,inferred
 R36-256,F,f,Third-class stewards’ quarters,62.695,70.02,-13.1,-7,63.9,-7.0,0.825,0.7322,inferred
 R36-257,F,f,Cooks’ quarters,70.02,73.21,-13.1,-7,70.98,-7.0,0.825,0.7737,inferred
-R36-258,F,f,Third-class permanent room,22.1764,24.3596,-8.61,-5.75,24.3596,-7.18,0.825,3.3114,inferred
-R36-259,F,f,Third-class permanent room,22.1764,24.3596,-11.47,-8.61,24.3596,-10.04,0.825,0.4514,inferred
-R36-260,F,f,Third-class permanent room,25.4796,27.6628,-8.61,-5.75,25.4796,-7.18,0.825,3.6348,inferred
-R36-261,F,f,Third-class permanent room,25.4796,27.6628,-11.47,-8.61,25.4796,-10.04,0.825,0.7748,inferred
-R36-262,F,f,Third-class permanent room,27.6628,29.846,-8.61,-5.75,29.846,-7.18,0.825,3.82,inferred
-R36-263,F,f,Third-class permanent room,27.6628,29.846,-11.47,-8.61,29.846,-10.04,0.825,0.96,inferred
-R36-264,F,f,Third-class permanent room,30.966,33.1492,-8.61,-5.75,30.966,-7.18,0.825,4.061,inferred
-R36-265,F,f,Third-class permanent room,30.966,33.1492,-11.47,-8.61,30.966,-10.04,0.825,1.201,inferred
-R36-266,F,f,Third-class permanent room,33.1492,35.3324,-8.61,-5.75,35.3324,-7.18,0.825,4.204,inferred
-R36-267,F,f,Third-class permanent room,33.1492,35.3324,-11.47,-8.61,35.3324,-10.04,0.825,1.344,inferred
-R36-268,F,f,Third-class permanent room,36.4524,38.6356,-8.61,-5.75,36.4524,-7.18,0.825,4.3981,inferred
-R36-269,F,f,Third-class permanent room,36.4524,38.6356,-11.47,-8.61,36.4524,-10.04,0.825,1.5381,inferred
-R36-270,F,f,Third-class permanent room,22.1764,24.3596,5.75,8.61,24.3596,7.18,0.825,3.3114,inferred
-R36-271,F,f,Third-class permanent room,22.1764,24.3596,8.61,11.47,24.3596,10.04,0.825,0.4514,inferred
-R36-272,F,f,Third-class permanent room,25.4796,27.6628,5.75,8.61,25.4796,7.18,0.825,3.6348,inferred
-R36-273,F,f,Third-class permanent room,25.4796,27.6628,8.61,11.47,25.4796,10.04,0.825,0.7748,inferred
-R36-274,F,f,Third-class permanent room,27.6628,29.846,5.75,8.61,29.846,7.18,0.825,3.82,inferred
-R36-275,F,f,Third-class permanent room,27.6628,29.846,8.61,11.47,29.846,10.04,0.825,0.96,inferred
-R36-276,F,f,Third-class permanent room,30.966,33.1492,5.75,8.61,30.966,7.18,0.825,4.061,inferred
-R36-277,F,f,Third-class permanent room,30.966,33.1492,8.61,11.47,30.966,10.04,0.825,1.201,inferred
-R36-278,F,f,Third-class permanent room,33.1492,35.3324,5.75,8.61,35.3324,7.18,0.825,4.204,inferred
-R36-279,F,f,Third-class permanent room,33.1492,35.3324,8.61,11.47,35.3324,10.04,0.825,1.344,inferred
-R36-280,F,f,Third-class permanent room,36.4524,38.6356,5.75,8.61,36.4524,7.18,0.825,4.3981,inferred
-R36-281,F,f,Third-class permanent room,36.4524,38.6356,8.61,11.47,36.4524,10.04,0.825,1.5381,inferred
+R36-258,F,f,Forward compartment beside D,22.1764,23.0908,-8.17,-6.07,22.6336,-6.07,0.675,3.7514,Comparative F · unresolved compartment · boundary and entry inferred
+R36-259,F,f,Third-class permanent room,24.0052,25.834,-8.17,-6.07,24.0052,-7.12,0.675,3.9361,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-260,F,f,Third-class permanent room,25.834,27.6628,-8.17,-6.07,27.6628,-7.12,0.675,4.1066,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-261,F,f,Third-class permanent room,24.0052,27.6628,-11.47,-8.17,27.6628,-8.88,0.675,0.6361,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-262,F,f,Third-class permanent room,28.5772,30.406,-8.17,-6.07,28.5772,-7.12,0.675,4.3299,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-263,F,f,Third-class permanent room,28.5772,30.406,-12.34,-8.17,28.5772,-8.94,0.675,0.1599,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-264,F,f,Third-class permanent room,30.406,32.2348,-8.17,-6.07,32.2348,-7.12,0.675,4.4623,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-265,F,f,Third-class permanent room,30.406,32.2348,-12.34,-8.17,32.2348,-8.94,0.675,0.2923,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-266,F,f,Third-class permanent room,33.1492,34.978,-8.17,-6.07,33.1492,-7.12,0.675,4.644,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-267,F,f,Third-class permanent room,33.1492,34.978,-12.34,-8.17,33.1492,-8.94,0.675,0.474,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-268,F,f,Third-class permanent room,34.978,37.7212,-8.17,-6.07,37.7212,-7.12,0.675,4.7546,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-269,F,f,Hatched compartment beside E,34.978,37.7212,-12.34,-8.17,37.7212,-8.94,0.675,0.5846,Comparative F · unresolved compartment · boundary and entry inferred
+R36-270,F,f,Forward compartment beside D,22.1764,23.0908,6.07,8.17,23.0908,7.12,0.675,3.7514,Comparative F · unresolved compartment · boundary and entry inferred
+R36-271,F,f,Third-class permanent room,24.0052,25.834,6.07,8.17,24.0052,7.12,0.675,3.9361,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-272,F,f,Third-class permanent room,25.834,27.6628,6.07,8.17,27.6628,7.12,0.675,4.1066,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-273,F,f,Third-class permanent room,24.0052,27.6628,8.17,11.47,27.6628,8.88,0.675,0.6361,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-274,F,f,Third-class permanent room,28.5772,30.406,6.07,8.17,28.5772,7.12,0.675,4.3299,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-275,F,f,Third-class permanent room,28.5772,30.406,8.17,12.34,28.5772,8.94,0.675,0.1599,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-276,F,f,Third-class permanent room,30.406,32.2348,6.07,8.17,32.2348,7.12,0.675,4.4623,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-277,F,f,Third-class permanent room,30.406,32.2348,8.17,12.34,32.2348,8.94,0.675,0.2923,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-278,F,f,Third-class permanent room,33.1492,34.978,6.07,8.17,33.1492,7.12,0.675,4.644,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-279,F,f,Third-class permanent room,33.1492,34.978,8.17,12.34,33.1492,8.94,0.675,0.474,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-280,F,f,Third-class permanent room,34.978,37.7212,6.07,8.17,37.7212,7.12,0.675,4.7546,Comparative F · upper frame grid · room assignments and tiers inferred
+R36-281,F,f,Third-class permanent room,34.978,37.7212,8.17,12.34,37.7212,8.94,0.675,0.5846,Comparative F · upper frame grid · room assignments and tiers inferred
 R36-282,E,N,After compartment,209.32,212.66,-2.32,-0.72,210.97,-2.32,0.825,2.1219,inferred
 R36-283,E,N,Linen locker,203.82,206.32,-5.71,-4.82,205.07,-4.82,0.825,0.9354,inferred
 R36-284,E,N,Linen locker,206.32,208.27,-5.71,-4.82,207.57,-4.82,0.825,0.2941,inferred

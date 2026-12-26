@@ -1,4 +1,6 @@
 file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
 after-deck-hold,2019435,815052,1204383,15,-569,15,-569,
 amidships-deck-hold,1075236,384335,690901,6,-522,21,-63,after-deck-hold
-bridge-deck-hold,791940,288921,503019,2,-14,27,1332,after-deck-hold amidships-deck-hold
+bridge-deck-hold,406002,169966,236036,2,4,26,1103,after-deck-hold amidships-deck-hold
+bridge-deck-fit-fire5,206651,72818,133833,0,0,5,136,amidships-deck-hold bridge-deck-fit-fire3
+bridge-deck-fit-fire3,168212,65188,103024,0,0,2,-39,after-deck-hold amidships-deck-hold

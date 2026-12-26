@@ -1,8 +1,10 @@
 # F Deck · Which lights served the cross passages?
 
+**Historical layout.** [Study 497](sprint497.md) records the rebuilt rooms and the current views. The measurements below describe the earlier model.
+
 **The three pairs of passages probably reached the hull farther forward than they do today.** A trial based on the upper bulkhead positions puts their centres within 42 mm of six exterior light centres. It also leaves space around all 17 rims without angling any of the recesses. The assignment to particular rooms still depends on a comparison drawing and our interpretation of the divisions.
 
-[Visit the current middle passage](https://rmstitanic.app/explore/?start=FSPUR489) to see light 381. In the trial that passage would meet light 353 instead. The existing outer rooms and lights remain in the viewer. The [inboard rooms](sprint492.md) and the revised walking approaches are live.
+The earlier middle passage looked through light 381. In the trial that passage would meet light 353 instead. The existing outer rooms and lights remain in the viewer. The [inboard rooms](sprint492.md) and the revised walking approaches are live.
 
 ![Comparison of today's three pairs of F Deck passages with the proposed positions and all 17 lights](plan-493.svg)
 

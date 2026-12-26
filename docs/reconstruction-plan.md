@@ -332,3 +332,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Cross-passage registration](sprint493.md) tests a six-light alignment. Resolve the middle range, terminal return and hatched port space together before replacing the fitted outer divisions.
 * [Paired wardrobe motion](sprint494.md) checks fourteen rooms against their own entrances. Carry the same independent motion tests to adjoining cupboard and passage doors.
 * [Complete file tests](sprint495.md) reverse the earlier cabin estimate. Compare shared downloads against actual visits across regions before adding new browser dependencies.
+
+## Studies 496–499
+
+* [Forward F Deck](sprint496.md) replaces equal room divisions with three registered cross passages. Keep the two forward cells and the port terminal unassigned pending a Titanic room schedule.
+* [Seventeen side lights](sprint497.md) connect the new rooms to the existing shell. Check the seated obstruction at 363 against further evidence before moving the berth.
+* [C Deck cupboard swings](sprint498.md) resolve 22 furniture contacts. Continue the physical sweep through the remaining full-size cabin doors.
+* [Forward boiler rooms](sprint499.md) separate the firing equipment from the common hold download. Retain overlap at the ladders and price repeated parts across actual journeys.

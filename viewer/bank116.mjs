@@ -1,4 +1,4 @@
-import {marks489} from './marks489.mjs'
+import {marks497} from './marks497.mjs'
 import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
@@ -27,7 +27,7 @@ const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
  ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise]),
- ...marks489.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
+ ...marks497.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks485.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks477.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks473.map(([,k,s,d,,,room,shift])=>['G',k,s,d,room,0,shift])
@@ -102,7 +102,11 @@ export async function inspectBank(level,ids,regions,margin=.2){
     check(probe(['shell.deck'],X,S,probeHeight,0,0,-1),probeHeight,'floor')
     // The brine door lintel in R36-224 starts at 2.013 m. Test its
     // underside here and sample the overhead on both sides of it.
-    if(id==='R36-224'&&Math.abs(X-nav.brine196.gate[0])<.045&&Math.abs(S-nav.brine196.gate[1])<.43){
+    if(id==='R36-270'&&Math.abs(S-primary)<.045&&Math.abs(X-x)<.355){
+      // The one-pitch D return samples the transverse door lintel.
+      check(probe(wall,X,S,2,0,0,1),.013,'D lintel')
+      for(const ds of [-.10,.10])check(probe(wall,X,S+ds,2,0,0,1),head-2,'ceiling')
+    }else if(id==='R36-224'&&Math.abs(X-nav.brine196.gate[0])<.045&&Math.abs(S-nav.brine196.gate[1])<.43){
       check(probe(wall,X,S,2,0,0,1),.013,'lintel')
       for(const dx of [-.10,.10])check(probe(wall,X+dx,S,2,0,0,1),head-2,'ceiling')
     }else check(probe(wall,X,S,2,0,0,1,level==='N'?.45:.4),head-2,'ceiling')
@@ -143,7 +147,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       // the primary door of 223 or 236. The working bay has its own leaf.
       if([224,237].includes(i)&&!across&&sign<0&&nav.leaves.some(d=>
         d.via192&&Math.abs(d.s-line)<.001&&Math.abs(d.x-X)<=.43))continue
-      if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311||level==='g'&&w<.70?w/2+.018:.43)))continue
+      if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311||(level==='g'||level==='f'&&i>=258&&i<=281)&&w<.70?w/2+.018:.43)))continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){
           const d=-Math.sign(offset)
@@ -179,7 +183,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Study 478 jambs begin at 425.5 mm. Probe inside each post, clear
   // of the running gap, and use the lower header for the 1.97 m ray.
   const compact=i===248||i===249
-  const edge=compact?.429:level==='g'&&w<.7?w/2+.011:.422
+  const edge=compact?.429:(level==='g'||level==='f'&&i>=258&&i<=281)&&w<.7?w/2+.011:.422
   for(const sign of [-1,1])for(const offset of [-edge,-.30,0,.30,edge]){
     const dx=side?sign:0,ds=side?0:sign
     for(const h of [.008,.18,1.35,1.97,1.99,2.005]){

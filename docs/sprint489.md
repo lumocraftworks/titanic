@@ -1,6 +1,8 @@
 # F Deck lights in the forward third-class rooms
 
-[Look through light 381 at the end of the port passage](https://rmstitanic.app/explore/?start=FSPUR489). The starting view aims at the pane centre. Sit and aim about 55 mm higher to see through the same opening. All 17 new recesses have a verified standing view in the current model. The six at passage ends also pass at seated height.
+**Historical layout.** [Study 497](sprint497.md) records the rebuilt rooms and the current views. The measurements below describe the earlier model.
+
+The earlier port passage ended at light 381. Its starting view aimed at the pane centre. Sit and aim about 55 mm higher to see through the same opening. All 17 new recesses have a verified standing view in the current model. The six at passage ends also pass at seated height.
 
 **The passage positions still need work.** The comparison plan puts its three passage pairs farther forward than our trial. We kept the exterior glass fixed and tested the recesses against the rooms that visitors can walk through today. Whether a particular light served a room or passage in 1912 remains uncertain.
 

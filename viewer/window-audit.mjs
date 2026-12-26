@@ -22,7 +22,7 @@ function inspect(o){
  if(group==="shell.hull")skin=o
  if(group==="shell.Lights.glass")portsMesh=o
  if(!o.isMesh||!(/[.](glass|pane)$/.test(group)||['shell.LoadMark.chalk','shell.SideMark.iron'].includes(group)))return
- const nonWindow=/ThirdWash59|BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery(?!55)/.test(group)
+ const nonWindow=/PermanentWash496|ThirdWash59|BasinMirror|LongTable|KitchenSink|RestaurantService|RackHardware|Lamp|Dining25|Vanity|Detail.Housing|Signal|Gallery(?!55)/.test(group)
  const {index,attributes:{position:p}}=o.geometry
  const parent=new Map(),points=[]
  const find=i=>parent.get(i)===i?i:find(parent.get(i))

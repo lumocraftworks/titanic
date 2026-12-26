@@ -13,7 +13,9 @@ export const lower426=[
 for(const name of lower426)coded418.add(name)
 
 // Study 447. Keep each machinery region independently streamable.
-export const hold447=['bridge-deck-hold','amidships-deck-hold','after-deck-hold']
+// Study 499. Keep each end of the same boiler bank with its gauges.
+export const fires499=['bridge-deck-fit-fire3','bridge-deck-fit-fire5']
+export const hold447=['bridge-deck-hold','amidships-deck-hold','after-deck-hold',...fires499]
 for(const name of hold447)coded418.add(name)
 
 // Study 455. Only F cabin bays measured independently of machinery.

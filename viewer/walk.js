@@ -538,6 +538,11 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['FD496','F Deck · Port forward compartment',-5.65,22.6336,-Math.PI/2,-.2,'f'],
+ ['FNECK496','F Deck · Forward cross passage',7.12,23.548,0,-.2,'f'],
+ ['FPORT497','F Deck · Forward outer room light',-9.12,25.15,-1.629965543,-.067369067,'f'],
+ ['PRESS498','C-45 · Cupboard doors',3.95,28.012,-Math.PI/2,-.47,'C'],
+ ['DOOR498','C Deck · C-45 entrance',5.65,26.90,-Math.PI/2,-.3,'C'],
  ['FINNER492','F Deck · Inboard third-class cabin',-4.03,28.12,Math.PI,-.24,'f'],
  ['FALLEY492','F Deck · Inboard passage',-5.35,28.12,Math.PI/2,-.1,'f'],
  ['PRESS494','C Deck · Starboard wardrobe 57',9.36,72.71,Math.PI,-.45,'C'],
@@ -545,7 +550,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['SOFFIT','Boat Deck · Forward Grand ceiling',-4,49,Math.PI,.19,'T'],
  ['FASCIA','A Deck · Open promenade beam ends',11.94,99.5,1.12,.47,'A'],
  ['CPORT488','F Deck · Bulkhead C door',-3.7846,5.88,Math.PI,-.18,'f'],
- ['FSPUR489','F Deck · Port branch light',-7,30.555,-1.61959,-.01736,'f'],
+ ['FSPUR489','F Deck · Port branch light',-7.12,28.1,-1.5673162643,-.0287022495,'f'],
  ['DGRIP490','D Deck · D-42 door clearance',-6.125,29.285,Math.PI/2,-.6,'d'],
  ['GCAB484','G Deck · Cabin beside the stair',6.95,-.425,0,-.14,'g'],
  ['EPORT485','E Deck · Port after cabin light',-7.02,181.60,-Math.PI/2,.001974,'E'],
@@ -606,7 +611,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['FWD139','F Deck · Forward third-class berths',-7.88,18.66,-Math.PI/2,-.25,'f'],
  ['FEEDER140','Electrical gallery · Feeder protection',-.56,160.13,.24,-.39,'EP'],
  ['CROSS141','E Deck · After stair approach',-5.78,181.42,Math.PI/2,-.12,'E'],
- ['PERM134','F Deck · Forward permanent room',-7.18,23.94,0,-.25,'f'],
+ ['PERM134','F Deck · Forward permanent room',-6.53,24.85,-1.39,-.43,'f'],
  ['AFT135','E Deck · After third-class room',-9.08,166.575,-Math.PI/2,-.28,'E'],
  ['METERS136','Electrical gallery · Main instruments',.42,159.36,-2.87,-.025,'EP'],
  ['STAIR137','F Deck · Second-class branch',1.85,163.32,1.23,-.17,'l'],
@@ -864,7 +869,7 @@ export function zone(x,y,level='W'){
  if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-6.48&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=5.99)return 'G Deck · No. 2 hatch crossing · inferred'
  if(level==='g'&&((s>=-.78&&s<-.07&&x>5.99&&x<7.49)||(s>.115&&s<3.82&&ax>5.12&&ax<5.99)||(s>2.85&&s<3.82&&ax>=5.99&&ax<8.6)))return 'G Deck · No. 2 hatch branch · inferred'
- if(level==='f'&&ax>=5.75&&ax<=11.47&&[24.9196,30.406,35.8924].some(c=>Math.abs(s-c)<=.56))return 'F Deck · Third-class side passage · inferred'
+ if(level==='f'&&ax>=6.07&&ax<=(s<27.66?11.47:12.36)&&[23.548,28.12,32.692,38.1784].some(c=>Math.abs(s-c)<=.4572))return 'F Deck · Third-class side passage · inferred'
  if(level==='f'&&s>5.5&&s<7.41&&x> -4.95&&x< -3.1)return 'F Deck · Bulkhead C door · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'

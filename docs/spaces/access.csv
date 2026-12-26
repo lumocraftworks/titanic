@@ -1199,8 +1199,8 @@ X872,door,Forward third-class cabin · port,Inquiry · third class · forward ro
 X873,door,Forward third-class cabin · starboard,Inquiry · third class · forward rooms and doorway divisions inferred,0.86,F006 F004,1,F,0.4433,4.95,f
 X874,door,Third-class open and closed berths · port,inferred,,F009 F007,1,F,14.405,-4.95,
 X875,door,Third-class open and closed berths · starboard,inferred,,F010 F008,1,F,14.405,5.29,
-X876,open edge,Third-class permanent rooms · port,Comparative F · casing alley · dimensions inferred,1.12,F013 F011,1,F,30.406,-5.75,f
-X877,open edge,Third-class permanent rooms · starboard,Comparative F · casing alley · dimensions inferred,1.12,F014 F012,1,F,30.406,5.75,f
+X876,open edge,Third-class permanent rooms · port,Comparative F · casing alley · dimensions inferred,0.9144,F013 F011,1,F,28.12,-6.07,f
+X877,open edge,Third-class permanent rooms · starboard,Comparative F · casing alley · dimensions inferred,0.9144,F014 F012,1,F,28.12,6.07,f
 X878,door,Dining forward service and fans · port,inferred,,F039 F041,1,F,76.3214,-3.38,
 X879,door,Dining forward service and fans · starboard,inferred,,F040 F041,1,F,76.3214,3.38,
 X880,open edge,Third-class forward dining saloon · port,model · open saloon aisle · exact fit inferred,,F042 F044,1,F,91.905,-3.38,m

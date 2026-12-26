@@ -4,6 +4,8 @@
 
 ![Whole-file savings compared with estimates for seven groups](plan-495.svg)
 
+The diagram and figures below use the [original measurements](https://github.com/lumocraftworks/titanic/blob/2deeb35944f6431231ae6a02dd26d9dc27076a4e/docs/spaces/whole495.csv). [Study 499](sprint499.md) separates the forward firing floors. The downloadable register tracks the current files.
+
 ## A furnace door and a cabin behave differently
 
 [Visit boiler room 6](https://rmstitanic.app/explore/?start=BOILER6). Across seven files, ordinary records for repeated furnace components cost 12,979 bytes more than the original. Put the references in columns and encode successive differences instead, and the same experiment saves 11,154 bytes. Even then the bridge hold grows by 4,407 bytes. The six fire-room files alone save 15,561 bytes before any decoder cost.

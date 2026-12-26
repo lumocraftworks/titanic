@@ -93,9 +93,9 @@ def collars(q,skin,register,sheer):
             stern[deck,k,201.05 if stbd else 201]=(narrow,d,0)
     # 485. Match only ordinary circles. The low, double-crescent
     # symbol at -2.25 remains uncut, like the pair at 14.40.
-    # 489. Include the forward F rooms and their six passage ends.
+    # 497. All seventeen forward F room and passage liners now run square.
     room_lights={(atlas[0],k,t):(face,diameter/1000,offset)
-                 for study in (485,489)
+                 for study in (485,497)
                  for _,k,t,diameter,face,atlas,_,offset in
                  json.loads(Path(__file__).with_name(f'ports{study}.json').read_text())}
     assert len(room_lights)==37
@@ -168,7 +168,7 @@ def collars(q,skin,register,sheer):
         shift=row[8] if len(row)>8 else 0
         lift=rise469(row[4],hole[1],hole[4])
         if shift or lift:offsets[hole]=(shift,lift)
-    assert len(offsets)==20
+    assert len(offsets)==14
     return holes,offsets
 
 def make(q,skin,register,sheer,marks):

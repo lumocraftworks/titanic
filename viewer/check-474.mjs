@@ -21,9 +21,9 @@ const list=doors.map(d=>{
  return {id,d,v:[]}
 })
 assert.deepEqual(new Set(list.map(t=>t.id)),new Set([...census,...aft]))
-assert.equal(list.length,141)
+assert.equal(list.length,138)
 const parts=new Map()
-const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474|Forward(Berth|Edge)478|Hatch(Berth|Edge)482|Stair(Berth|Edge)484|Casing(Berth|Edge)492)\./
+const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474|Forward(Berth|Edge)478|Hatch(Berth|Edge)482|Stair(Berth|Edge)484|Casing(Berth|Edge)492|Permanent(Berth|Edge|Wash|Mount)496)\./
 const names=new Set()
 for(const region of ['shell','bow','well','bridge','amidships','after','stern']){
  for(const pack of region==='shell'?[region]:[region,'fine-'+region]){
@@ -63,7 +63,7 @@ for(const region of ['shell','bow','well','bridge','amidships','after','stern'])
    })
  }
 }
-for(const name of ['CabinBunk63','ThirdBerth59','CentralBerth474','CentralEdge474','ForwardBerth478','ForwardEdge478','HatchBerth482','HatchEdge482','StairBerth484','StairEdge484','CasingBerth492','CasingEdge492','BasinMirrorWash63','ThirdWash59','Berth370','Berth374','Edge131'])assert(names.has(name),name)
+for(const name of ['CabinBunk63','ThirdBerth59','CentralBerth474','CentralEdge474','ForwardBerth478','ForwardEdge478','HatchBerth482','HatchEdge482','StairBerth484','StairEdge484','CasingBerth492','CasingEdge492','PermanentBerth496','PermanentEdge496','PermanentWash496','PermanentMount496','BasinMirrorWash63','ThirdWash59','Berth370','Berth374','Edge131'])assert(names.has(name),name)
 
 function mesh(v){
  const g=new BufferGeometry()

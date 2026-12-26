@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" role="img" aria-labelledby="t d">
+<title id="t">Two forward firing floors and the overlap in their delivery</title>
+<desc id="d">Horizontal scale in metres aft. The nine metre allowance around each group overlaps from 36.41 to 44.06 metres. The first boiler room viewpoint needs one group, the second needs both.</desc>
+<rect width="900" height="490" fill="#f9f6ed"/>
+<g font-family="system-ui,sans-serif" fill="#173746" font-size="16">
+<text x="36" y="41" font-size="24" font-weight="bold">When does the boiler equipment load?</text>
+<text x="36" y="71">Metres aft of the forecastle break · shaded bands include the 9 m reach</text>
+<path d="M180 105V268M320 105V268M460 105V268M600 105V268M740 105V268" stroke="#b6c3be"/>
+<g text-anchor="middle"><text x="180" y="100">20</text><text x="320" y="100">30</text><text x="460" y="100">40</text><text x="600" y="100">50</text><text x="740" y="100">60</text></g>
+<text x="36" y="147">No. 6</text><text x="36" y="213">No. 5</text>
+<rect x="173" y="120" width="344" height="40" fill="#bbded8"/>
+<rect x="299" y="120" width="92" height="40" fill="#16726f"/>
+<rect x="410" y="186" width="344" height="40" fill="#f1d4ab"/>
+<rect x="536" y="186" width="92" height="40" fill="#a95718"/>
+<g fill="white" text-anchor="middle" font-weight="bold"><text x="345" y="146">27,888</text><text x="582" y="212">34,432</text></g>
+<path d="M291 111V246M494 111V246" stroke="#173746" stroke-dasharray="4 3" stroke-width="2"/>
+<text x="291" y="268" text-anchor="middle">Visit 6</text><text x="494" y="268" text-anchor="middle">Visit 5</text>
+<text x="36" y="302">Solid bars show the physical extent and triangle count of each group.</text>
+<path d="M36 320H862" stroke="#b6c3be"/>
+<text x="36" y="352" font-size="19" font-weight="bold">Required hold geometry · compressed bytes at each starting point</text>
+<g fill="#365568"><path d="M209 371h289v21H209zM209 407h289v21H209zM209 443h289v21H209z"/></g>
+<path d="M498 407h111v21H498zM498 443h111v21H498z" fill="#16726f"/>
+<path d="M609 443h124v21H609z" fill="#a95718"/>
+<text x="36" y="388">F Deck branch</text><text x="36" y="424">Visit 6</text><text x="36" y="460">Visit 5</text>
+<text x="509" y="388">169,966</text><text x="620" y="424">235,154</text><text x="744" y="460">307,972</text>
+</g></svg>

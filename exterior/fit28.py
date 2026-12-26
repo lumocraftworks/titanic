@@ -134,9 +134,9 @@ def study(nav):
             place('Seat',.46,.46)
             return
         if name=='Starboard doctor':
-            place('Desk',1.06,.53)
-            place('Press',.73,.45,True)
-            place('Seat',.46,.46)
+            # 498. Move both pieces 18 mm toward their respective linings.
+            fixed('Desk',5.692,156.005,1.06,.53,-1,1)
+            fixed('Press',6.723,156.105,.45,.73,-1,0)
             return
         if name.endswith('light locker'):
             fixed('Shelf',r-.21 if l>0 else l+.21,(a+b)/2,.22,.8,-1 if l>0 else 1,0)
@@ -339,13 +339,23 @@ def study(nav):
             fixed('Press',r-.355,a+1.38,.51,.79,-1,0)
             fixed('Seat',l+.345,b-.345,.49,.49,1,0)
             return
-        if name in ('C-52','C-54','C-56','C-58','C-60'):
-            # Mirror the corresponding starboard single across the centreline.
-            fixed('Bed',l+.52,b-1.085 if name in ('C-52','C-56','C-60') else a+1.085,.84,1.97,1,0)
-            fixed('Basin',r-.34,a+.465,.48,.73,-1,0)
-            fixed('Press',r-.355,b-.495,.51,.79,-1,0)
-            fixed('Desk',r-.33,(a+b)/2,.46,.89,-1,0)
-            fixed('Seat',r-.945,b-.345,.49,.49,1,1)
+        if name in ('C-45','C-47','C-49','C-51','C-53','C-52','C-54','C-56','C-58','C-60'):
+            # 498. Put the desk alongside the chair, away from the press swing.
+            hand=1 if l>0 else -1
+            aft=name in ('C-45','C-49','C-53','C-52','C-56','C-60')
+            fixed('Bed',hand*4.63,b-1.085 if aft else a+1.085,.84,1.97,-hand,0)
+            fixed('Basin',hand*3.14,a+.465,.48,.73,hand,0)
+            fixed('Press',hand*3.155,(a+b)/2,.51,.79,hand,0)
+            fixed('Desk',hand*3.13,b-.60,.46,.89,hand,0)
+            fixed('Seat',hand*3.745,b-.345,.49,.49,1,1)
+            return
+        if name=='C-50':
+            # 498. Shorter provisional desk clears the aft cupboard front.
+            fixed('Bed',-3.32,24.385,.84,1.97,-1,0)
+            fixed('Basin',-3.14,25.815,.48,.73,-1,0)
+            fixed('Press',-4.795,25.785,.51,.79,1,0)
+            fixed('Desk',-3.795,25.95,.78,.46,1,1)
+            fixed('Seat',-4.805,24.79,.49,.49,1,0)
             return
         if name=='Port bath and WC 38':
             # The court label specifies a tub and WC. The compact

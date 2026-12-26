@@ -44,7 +44,7 @@ const cab=[],path=[],B=n=>22.1764+n*.9144
 const lane=5.35
 let tiers=0,probes=0
 for(const j of [-1,1]){
- for(const s of [24.9196,30.406,35.8924])path.push([[j*4.43,23.10],[j*lane,23.10],[j*lane,s],[j*10.04,s]])
+ for(const s of [23.548,28.12,32.692,38.1784])path.push([[j*4.43,23.10],[j*lane,23.10],[j*lane,s],[j*10.04,s]])
  // The closed room has all four walls, including its alley face.
  const center=new Vector3(3.885*j,floor(3.885*j,-B(3),'f')+1.25,B(3))
  for(const d of [-1,1])for(const x of [false,true]){
@@ -129,6 +129,6 @@ for(const speed of [1,3,6])for(const hz of [20,30,60])for(const h of [1.15,1.65]
    count++
   }
 }
-assert.equal(count,288)
+assert.equal(count,324)
 console.log("492 ·",count,"returns,",probes,"alley clearances,",tiers,"tiers and two enclosed cells")
 }finally{useDoorCollision(null)}

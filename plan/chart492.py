@@ -15,11 +15,16 @@ def register(nav,byid,links,spaces,add,fit):
     for j in (-1,1):
         def rect(a,b,l,r):return (a,b,*sorted((j*l,j*r)))
         extra=rect(D,B(2),3.73,4.95) if j<0 else rect(B(16),E,2.82,4.95)
-        shape(11 if j<0 else 12,rect(D,E,4.95,5.75),extra,
+        shape(11 if j<0 else 12,rect(D,E,4.95,6.07),extra,
               rect(B(6),B(7),3.29,4.95),rect(B(11),B(12),3.29,4.95))
-        byid['F013' if j<0 else 'F014']['box'][2 if j>0 else 3]=j*5.75
+        # Study 496. Retain broad hull-side reservations including the
+        # unassigned D ends. The room schedule records the fitted cells.
+        outer=byid['F013' if j<0 else 'F014']
+        outer['box'][2 if j>0 else 3]=j*6.07
+        outer['box'][0]=D
+        outer['grade']='Comparative F · upper frame grid · room assignments inferred'
         links[1498 if j<0 else 1499].update(points=[['F',23.57,-3.73 if j<0 else 4.95,'f']],width=1.8288,grade=LANE)
-        links[875 if j<0 else 876].update(points=[['F',30.406,j*5.75,'f']],width=1.12,kind='open edge',grade=LANE)
+        links[875 if j<0 else 876].update(points=[['F',28.12,j*6.07,'f']],width=.9144,kind='open edge',grade=LANE)
     for n in (213,214,290):
         link=links[n-1]
         link["points"]=[list(p) for p in link["points"]]

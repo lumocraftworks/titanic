@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 805" role="img" aria-labelledby="title desc">
+<title id="title">Study 498 · C-45 chair and cupboard swings</title>
+<desc id="desc">Two plans looking down show the old cupboard fronts striking a chair and the new fronts opening opposite the bed. The desk now stands beside the chair.</desc>
+<defs>
+ <g id="room">
+  <path d="M305.5 24.7V0H0V450.32H305.5V136.5" fill="#fffdf8" stroke="#213d4f" stroke-width="7"/>
+  <path d="M305.5 27H197.9" fill="none" stroke="#516687" stroke-width="6"/>
+  <rect x="13" y="13" width="62.4" height="94.9" fill="#c2dedc"/>
+  <ellipse cx="44" cy="61" rx="17" ry="22" stroke="#45837f" fill="#faf9f3"/>
+  <rect x="183.3" y="181.22" width="109.2" height="256.1" fill="#e3dfd3"/>
+  <text x="238" y="314" text-anchor="middle">Bed</text>
+  <rect x="91" y="373.62" width="63.7" height="63.7" fill="#d6b28a"/>
+  <text x="123" y="411" text-anchor="middle">Chair</text>
+ </g>
+ <g id="press">
+  <rect x="13" y="-51.35" width="57.07" height="102.7" fill="#9dcac0"/>
+  <text transform="translate(47) rotate(-90)" text-anchor="middle">Press</text>
+  <path d="M70.07 -48.43h46.54M70.07 48.43h46.54" stroke="#086a65" stroke-width="6"/>
+  <path d="M70.07 -1.89A46.54 46.54 0 0 0 116.61 -48.43M70.07 1.89A46.54 46.54 0 0 1 116.61 48.43" stroke="#086a65" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+ </g>
+ <g id="desk">
+  <rect x="13" y="-57.85" width="59.8" height="115.7" fill="#b9c9d8"/>
+  <text transform="translate(48) rotate(-90)" text-anchor="middle">Desk</text>
+ </g>
+</defs>
+<rect width="1050" height="805" fill="#faf7ef"/>
+<g font-family="Arial,sans-serif" fill="#213d4f" font-size="17">
+ <text x="80" y="49" letter-spacing="3" font-size="15">498   /   C-45   •   STARBOARD   •   BOW UP</text>
+ <text x="80" y="97" font-family="Georgia,serif" font-size="37">Making space for both cupboard doors</text>
+ <g transform="translate(124 185)">
+  <text y="-34" font-weight="bold">Earlier fit</text>
+  <use href="#room"/><use href="#desk" y="225.16"/><use href="#press" y="385.97"/>
+  <circle cx="109" cy="434" r="13" fill="none" stroke="#ac4e2e" stroke-width="3"/>
+  <path d="M109 434L164 385.97" stroke="#ac4e2e" stroke-width="2" fill="none"/>
+  <text x="0" y="488" fill="#a3421e">The rear leaf cuts across the seat.</text>
+  <text x="0" y="513" fill="#a3421e">Both fronts strike the chair during travel.</text>
+ </g>
+ <g transform="translate(600 185)">
+  <text y="-34" font-weight="bold">Revised fit</text>
+  <use href="#room"/><use href="#desk" y="372.32"/><use href="#press" y="225.16"/>
+  <path d="M338 80.6H149.5V225.16" fill="none" stroke="#516687" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="149.5" cy="225.16" r="27.3" fill="#516687" fill-opacity=".18" stroke="#516687"/>
+  <circle cx="149.5" cy="225.16" r="4" fill="#516687"/>
+  <text x="0" y="488" fill="#086a65">The press moves 1.237 m forward.</text>
+  <text x="0" y="513" fill="#086a65">Circle shows the viewer at the handles.</text>
+ </g>
+ <path d="M80 731H969" stroke="#9baeb0"/>
+ <text x="80" y="771">Estimated positions · Solid lines show open doors. Dashed arcs trace their edges.</text>
+ <path d="M795 756v16m0-8h130m0-8v16" stroke="#213d4f" stroke-width="3"/><text x="939" y="770">1 m</text>
+</g>
+</svg>

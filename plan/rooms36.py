@@ -34,6 +34,9 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
         basis='White Star 004 · inboard '+('stewardess' if i==331 else 'cabin number')+' · geometry inferred'
     elif 137<=i<=140:
         basis='Inquiry · allocation unresolved · direct room inferred'
+    if 258<=i<=281:
+        basis=('Comparative F · unresolved compartment · boundary and entry inferred'
+               if i in (258,269,270) else 'Comparative F · upper frame grid · room assignments and tiers inferred')
     if i==209:basis=chart460.ROOM
     if 210<=i<=214:basis=chart462.ROOM
     if 339<=i<=346:basis=chart472.ROOM

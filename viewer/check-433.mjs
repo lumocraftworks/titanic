@@ -1,3 +1,4 @@
+import {marks497} from './marks497.mjs'
 import {marks489} from './marks489.mjs'
 import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
@@ -46,7 +47,7 @@ for(const [id,deck,side,S,,atlas,,,,method] of ports){
  // The post office return still interrupts the perpendicular grid at
  // 246. Preserve that observation and check the actual axis of all
  // inclined sleeves before treating any opening as resolved.
- const mouth=marks489.find(row=>row[0]===+id&&row[7])??marks485.find(row=>row[0]===+id&&row[7])??marks473.find(row=>row[0]===+id&&row[7])??marks477.find(row=>row[0]===+id&&row[7])
+ const mouth=marks497.find(row=>row[0]===+id&&row[7])??marks485.find(row=>row[0]===+id&&row[7])??marks473.find(row=>row[0]===+id&&row[7])??marks477.find(row=>row[0]===+id&&row[7])
  if(mouth){
    const [,,,,face,,,shift]=mouth
    let transverse=0

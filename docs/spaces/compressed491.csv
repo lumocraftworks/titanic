@@ -1,27 +1,27 @@
 family,baseline_br,local_trial_saved,combined_trial_saved
-Furnace92,113225,20076,23645
+Furnace92,119344,22060,26586
+Cabin,2077072,14669,59932
 ForwardLeaf,36568,14472,14472
 Shell / Fixed,67774,14320,14320
-Cabin,2076706,14067,59680
 Fixed,48230,12983,13742
 Dresser392,129049,12955,9620
 PassengerTable,23950,12733,14027
+LowerLeaf,142096,12373,14166
 Bed382,119044,12304,16639
 Accommodation.Bed.B,277395,12277,15257
-LowerLeaf,142154,12233,13771
 Dining25,72298,10220,10220
+Pressure96,179400,9895,12837
 MidLeaf,51486,8721,10309
-Pressure96,170442,8618,11392
 PlantMain,50720,8526,8526
 PassageTrim,34634,7228,6268
 ShelterLights,22666,6271,7342
 Cabin26Bed,53653,5718,7329
 Feed177,25030,5557,5557
-PressLeaf,27905,5354,4883
+PressLeaf,28029,5530,5058
 Grid172,25662,4990,4990
 Port244.E,88813,4786,5514
+Accommodation.Press.C,20961,4602,4278
 HallDuplex,45715,4596,4596
-Accommodation.Press.C,20916,4568,4260
 BoilerFeed64,40332,4549,4878
 Panel55,47002,4470,5597
 AshEjector,18274,4387,5406
@@ -40,15 +40,14 @@ Boiler,21520,3553,3882
 CrewLeaf,11084,3445,3445
 Ratlines,20296,3342,3342
 HoldFrame204,129742,3295,3295
+FixedJamb.LowerLeaf,31796,3288,4671
 SecondFit364,24461,3229,4977
 Drive84,16590,3180,3359
 AuxSet372,21872,3153,3153
-FixedJamb.LowerLeaf,31623,3085,4521
-Level96,67950,3023,7922
 Parlour.Bed,44855,2843,10932
 Sideboard258,42287,2842,1384
 QuarterLeaf,12966,2825,2825
-Port244.F,92176,2800,3294
+Port244.F,90627,2776,3259
 Second.Dado,16629,2763,2763
 Detail.Hatch2,10546,2744,2744
 BallastBilge,22846,2738,4612
@@ -65,15 +64,16 @@ RestaurantSideboard,6776,2513,2513
 FixedJamb.MidLeaf,11959,2446,2880
 Shell / Aerial,21237,2360,2360
 Detail.WinchBearings,6033,2355,2355
+Shell / LowerLeaf,9162,2349,2349
 CableEngine,23593,2317,2317
 CabinSettee63,62336,2277,6417
 ShaftRun,22582,2251,2251
 Wardrobe43,31633,2241,5092
 Rollers,25664,2223,2223
 Accommodation.Basin.B,283632,2222,14667
-Shell / LowerLeaf,9080,2189,2189
 Detail.Hatch1,3918,2146,2146
 Crank113,14119,2098,2098
+Level96,71991,2096,8612
 LadderGuard366,6882,2081,2081
 Circulator,22907,2078,2078
 Portable,5500,2064,2064
@@ -98,10 +98,10 @@ RestaurantService,23421,1741,1741
 Inboard368,9557,1724,1724
 Detail.DoorTrim.CrewLeaf,10984,1709,1709
 DualAir,8229,1637,1637
+Smokebox92,32088,1637,4465
 Detail.CoverStrip,25332,1616,1616
 Joinery248,10696,1605,1605
 Berth416,13673,1600,1600
-Smokebox92,30655,1581,3622
 BreakPalm,3849,1565,1565
 ForwardCloset163,40021,1561,1561
 MainStop80,9139,1549,1549
@@ -720,7 +720,6 @@ Detail.Stair.04,5914,106,106
 Exercise.Bars,714,106,106
 Detail.HatchRivets366,5377,105,105
 Hold4,3621,105,105
-Shell / iron,237882,105,105
 Detail.Stair.28,4988,104,104
 Parlour.Settee,1155,104,104
 Shell / EndLeaf,312,104,104
@@ -1165,7 +1164,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1229685,0,0
+Shell / chalk,1236938,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
@@ -1204,7 +1203,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,760396,0,0
+Shell / deck,760047,0,0
 Shell / DockLead75,556,0,0
 Shell / DoorLights,276,0,0
 Shell / EngineEnds,132,0,0
@@ -1446,6 +1445,7 @@ Detail.DoorTrim.SuiteLeaf,2803,-195,-195
 Detail.Stair.109,5828,-195,-195
 Detail.DoorTrim.OfficersDoor,4323,-197,-197
 Detail.Bay,96888,-198,-198
+PermanentMount496,15953,-198,3729
 Detail.ScreenAngle.6,3486,-199,-199
 Vestibule267,2016,-199,-199
 Detail.Stair.47,7429,-202,-202
@@ -1493,6 +1493,7 @@ Rivets.P.7,5800,-318,-318
 Shell / HawserReel,2768,-321,-321
 Edge131,7212,-322,-322
 Salon.Sash,14749,-324,-324
+Shell / iron,237430,-325,-325
 Detail.Stair.57,108910,-328,-328
 AuxFlat372,2808,-333,-333
 Detail.Stair.87,7608,-337,-337
@@ -1550,7 +1551,6 @@ Detail.DoorTrim.GrandSide,5431,-463,162
 Rivets.P.14,4864,-463,-463
 Rivets.P.22,4170,-465,-465
 Flutes,6815,-467,-299
-WashMount134,17935,-468,1239
 Rivets.S.13,4557,-469,-469
 Rivets.S.14,4864,-472,-472
 Rivets.S.17,4039,-476,-476
@@ -1619,7 +1619,6 @@ Detail.Face.4,25405,-679,-492
 WatchLocker179,8611,-683,-683
 Rivets.S.3,5567,-685,-685
 Detail.Stair.110,4450,-689,-689
-Order96,34520,-691,237
 Rivets.P.3,5574,-708,-708
 Detail.Stair.111,4415,-713,-713
 D360Berth,3185,-721,-721
@@ -1633,6 +1632,7 @@ Baths.Cairo screen,9377,-764,-764
 Detail.Stair.15,4131,-773,-773
 Detail.Stair.101,4968,-774,-774
 CaneBinding242,30984,-775,-775
+Order96,36889,-787,812
 Rivets.S.4,6159,-790,-790
 Detail.Stair.16,4021,-810,-810
 Rivets.P.9,7119,-810,-810
@@ -1713,6 +1713,7 @@ InnerLight,7451,-1624,-268
 HatchBerth482,33926,-1638,-1638
 Detail.Oars.Boat.03,7289,-1640,-1640
 Detail.Stair.53,23568,-1725,-1725
+PermanentWash496,19892,-1728,2554
 ForwardBerth478,24293,-1739,-1739
 Detail.Stair.62,23551,-1758,-1758
 Detail.Stair.61,23615,-1771,-1771
@@ -1735,7 +1736,7 @@ Detail.Face.2,19552,-2170,-2170
 Salon.PictureWindow,29253,-2183,-2183
 Detail.Face.3,18529,-2285,-2285
 Berth370,11148,-2320,-2320
-Detail.Port244.F,59135,-2381,-1821
+Detail.Port244.F,59136,-2374,-1796
 Detail.Stair.48,31888,-2386,-2386
 A.Beam,6479,-2414,-2466
 Detail.Face.1,18387,-2581,-2581
@@ -1755,6 +1756,7 @@ Accommodation.Seat.T,34972,-3680,-2628
 Allen123,28683,-3722,-3722
 Detail.Chairs.92,14068,-3870,-3870
 ScreenSill,14135,-3962,-3962
+PermanentEdge496,17803,-4428,-3583
 TandemLeaf331,32474,-4685,-4087
 Case130,30425,-4688,-450
 WatchRack,33549,-4864,-4864
@@ -1764,18 +1766,18 @@ PassengerPanels,17988,-5132,-5044
 Detail.Chairs.136,23570,-5216,-5216
 Detail.Chairs.148,25874,-5303,-5303
 StudChain,109701,-5609,-5609
-Edge134,15427,-5783,-4573
 Detail.Second373Berth,74994,-6061,-5449
 Detail.DoorTrim.MidLeaf,60952,-6205,-6751
 Seams,361211,-6706,-7466
 Detail.Cane,121131,-6970,-6970
+BasinMirrorWash63,145210,-7377,18739
 Knee,26797,-7702,-7631
 A.Wire.Upper,67958,-7849,-7849
 Spandrel,78423,-8197,-7858
 Basin248,30676,-8734,-8652
-BasinMirrorWash63,168515,-9175,20839
 ThirdBerth59,145607,-10337,-779
+PermanentBerth496,49790,-10538,-9690
 A.Wire.Lower,67827,-11998,-11998
 RoomLeaf,155037,-13360,-18135
-Detail.DoorTrim.LowerLeaf,172526,-27437,-26206
-CabinBunk63,322610,-65529,-55738
+Detail.DoorTrim.LowerLeaf,171871,-28021,-26234
+CabinBunk63,275326,-52297,-43670

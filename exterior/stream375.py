@@ -9,7 +9,7 @@ import bpy
 families={'CabinBunk63','BasinMirrorWash63','Trim130','Case130','CabinSettee63',
           'CabinLocker63','ThirdBerth59','BerthEdge135','ThirdWash59','WashMount135'}
 bedroom={'Bed382','Rack386','Settee386','Cabinet386','Cabinet387'}
-bridge=bedroom|{'CabinBunk63','BasinMirrorWash63','Edge134','WashMount134','ThirdBerth59',
+bridge=bedroom|{'PermanentBerth496','PermanentEdge496','PermanentWash496','PermanentMount496','CabinBunk63','BasinMirrorWash63','Edge134','WashMount134','ThirdBerth59',
         'BerthEdge139','ThirdWash59','Baths.Cubicle seat','Baths.Curtain','Baths.Cairo screen'}
 bridge.update('Accommodation.'+kind+'.'+deck for deck in ('B','T')
               for kind in ('Bed','Basin','Sofa','Bath','Desk','Seat'))
@@ -20,7 +20,7 @@ mid_b={'Parlour.Bed','GalleryFurniture','Wardrobe43'} | {
 mid_c={'Cabin26Bed'}
 mid_crew={'CabinBunk63','CabinSettee63','BasinMirrorWash63','CabinLocker63',
           'Waiters155','WaitersEdge155','Steward170','CrewEdge170','Cook170'}
-spatial={'after':families,'bridge':bridge,'amidships':mid_b|mid_c|mid_crew|firing}
+spatial={'after':families,'bridge':bridge|firing,'amidships':mid_b|mid_c|mid_crew|firing}
 packs=defaultdict(lambda:defaultdict(dict))
 
 def remember(key,origin,v,f,first,face):
@@ -29,7 +29,8 @@ def remember(key,origin,v,f,first,face):
     name='.'.join((key[0],key[2],key[1]))
     tier='e' if origin.z>-11 else 'f' if origin.z>-14 else 'g'
     if key[0]=='bridge':
-        if key[2] in bedroom:
+        if key[2] in firing:tier='fire'
+        elif key[2] in bedroom:
             tier='b'
         elif key[2].startswith('Accommodation.'):
             tier=key[2][-1].lower()

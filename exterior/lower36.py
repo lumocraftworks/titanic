@@ -696,9 +696,10 @@ def stores(ctx):
         from slides287 import D_WALL,D_CENTRE,port_d
         w.end(a,0,3.73 if hand>0 else D_WALL)
         if hand>0:w.path([(-4.43,23.1),(-4.43,23.57),(4.43,23.57),(4.43,23.1)])
-        w.branches(a,b,5.75,11.47,3,2,'Third-class permanent room',[(4.43,23.1),(LANE,23.1)],LANE)
+        from permanent496 import build as permanent_rooms
+        permanent_rooms(w)
         if hand>0:
-            w.end(a,3.73,5.75);w.end(b,3.73,5.75)
+            w.end(a,3.73,5.75)
             continue
         port_d(w,a)
         # Study 329. The printed F-to-E column is blank here. Keep

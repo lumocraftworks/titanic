@@ -32,7 +32,8 @@ for(const key of ['bridge','fine-bridge','shell']){
    if(!name.includes('.FixedJamb.'))return
    for(let i=0;i<v.length;i+=9){
      const x=(v[i]+v[i+3]+v[i+6])/3,s=(v[i+2]+v[i+5]+v[i+8])/3
-     if(v[i+1]<-6.25&&v[i+1]>-10&&doors.some(d=>Math.abs(x-d.x)<.46&&Math.abs(s-d.s)<.22))
+     // The heads of two F Deck frames also enter the old global elevation band.
+     if(doors.some(d=>Math.abs(v[i+1]-d.z-1)<1.25&&Math.abs(x-d.x)<.46&&Math.abs(s-d.s)<.22))
        jambs.push(...v.subarray(i,i+9))
    }
  })
