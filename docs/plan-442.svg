@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="734" viewBox="0 0 1120 734" role="img" aria-labelledby="title desc">
+<title id="title">Alley fittings and the washstand test</title>
+<desc id="desc">The first diagram shows E-1 and E-2 with three wardrobes and one washstand. The second compares the installed wardrobe and dressing table in E-9 with a proposed washstand. A detour around it still leaves the old seat occupied.</desc>
+<style>
+text{font:16px Arial,sans-serif;fill:#173348}.title{font-size:29px;font-weight:bold}.bold{font-weight:bold}.note{font-size:15px}.teal{fill:#03645a}.rust{fill:#9a4325}.wall{fill:none;stroke:#173348;stroke-width:3}.bed{fill:white;stroke:#536d77;stroke-width:1.5}.cab{fill:#bee4d7;stroke:#03645a;stroke-width:1.5}
+</style>
+<rect width="1120" height="734" fill="#faf9f2"/>
+<text x="50" y="48" class="title">E Deck    /    When a washstand occupies the view</text>
+<text x="50" y="84">Both plans look down with the bow to the right. The passage is at left and the alley runs along the top.</text>
+<text x="50" y="134" class="bold">E-1 and E-2    ·    Straight division</text>
+<text x="596" y="134" class="bold">E-9    ·    One of seven inner rooms</text>
+<g transform="translate(55 166)">
+<rect width="410.78" height="457.6" fill="#eae8de"/>
+<path d="M0 106V0H410.78V457.6H0V367 M0 296V178 M0 192.5H410.78" class="wall"/>
+<rect x="59" y="7.15" width="217.14" height="81.51" class="bed"/>
+<text x="138" y="53">1 + 2</text>
+<rect x="7.26" y="7.15" width="42.9" height="67.1" class="cab"/>
+<text x="21" y="47" class="bold teal">W</text>
+<rect x="348.63" y="91.3" width="53.35" height="89.32" class="cab"/>
+<text x="356" y="141" class="bold teal">W.B.</text>
+<text x="76" y="147" class="bold">E-1</text>
+<rect x="7.26" y="201.3" width="42.9" height="67.1" class="cab"/>
+<text x="21" y="241" class="bold teal">W</text>
+<rect x="59" y="199.1" width="217.14" height="81.51" class="bed"/>
+<text x="161" y="245">1</text>
+<text x="76" y="338" class="bold">E-2</text>
+<rect x="59" y="374.88" width="217.14" height="81.51" class="bed"/>
+<text x="161" y="421">3</text>
+<rect x="7.26" y="384.45" width="42.9" height="67.1" class="cab"/>
+<text x="21" y="424" class="bold teal">W</text>
+</g>
+<g transform="translate(598 166)">
+<path d="M0 0H409.75V352H327.8V272.8L228.8 231H0Z" fill="#eae8de"/>
+<path d="M0 61V0H409.75V352 M0 132.55V231H228.8L327.8 272.8V352" class="wall"/>
+<rect x="7.15" y="7.15" width="67.1" height="34.65" class="cab"/>
+<text x="32" y="30" class="teal bold">W</text>
+<rect x="87.45" y="7.15" width="78.1" height="42.9" class="cab"/>
+<text x="110" y="35" class="teal bold">D.T.</text>
+<rect x="183.15" y="7.15" width="217.14" height="81.51" class="bed"/>
+<text x="273" y="53">1 + 2</text>
+<rect x="5.5" y="143" width="217.14" height="81.51" class="bed"/>
+<text x="109" y="190">3</text>
+<rect x="347.6" y="100.1" width="53.35" height="89.32" fill="#f6dccc" stroke="#9a4325" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M-25 96.8H59.4L79.2 115.5H357.5V352" fill="none" stroke="#03645a" stroke-width="3"/>
+<path d="M301.4 115.5L312.4 213.4H357.5V345" fill="none" stroke="#9a4325" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="357.5" cy="115.5" r="6" fill="#9a4325"/>
+<text x="356" y="161" class="rust bold">W.B.</text>
+<text y="281" class="teal bold">Current path to the side light</text>
+<text y="313" class="rust bold">Trial detour and washstand</text>
+<text y="375" class="note">The new turn clears the cabinet, but the original</text>
+<text y="398" class="note">seated viewpoint falls inside its footprint.</text>
+<text y="432" class="note">The narrow return continues to the side light</text>
+<text y="454" class="note">beyond the lower edge of this drawing.</text>
+</g>
+<text x="50" y="669" class="bold teal">W = wardrobe   ·   D.T. = dressing table   ·   W.B. = wash basin</text>
+<text x="50" y="704" class="note">Study 442    ·    White Star sheet 004    ·    Selected fittings at the same scale    ·    The rust option remains unbuilt.</text>
+</svg>

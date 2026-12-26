@@ -1,3 +1,4 @@
+import archived from './branch439-baseline.json' with {type:'json'}
 // Compare the former R36-128 fit to the two branches, then probe the exported
 // zigzag rooms independently of the rectangular bank116 sampler.
 import assert from 'node:assert/strict'
@@ -11,9 +12,11 @@ const old=[
  [10.70,21.984,1.95,.64], [10.70,24.556,1.95,.64],
  [11.49,23.270,.50,.66], [7.89,24.540,.49,.56]
 ]
-const conflicts=old.map(([x,s,w,h])=>nav.fit416.filter(([,,X,S,W,H])=>
+const conflicts=frames=>old.map(([x,s,w,h])=>frames.filter(([,,X,S,W,H])=>
  Math.abs(x-X)<(w+W)/2&&Math.abs(s-S)<(h+H)/2).map(([r,n])=>r+'/'+n))
-assert.deepEqual(conflicts,[['E-4/1','E-4/3'],['E-6/3'],['E-4/3'],['E-5/1']])
+assert.deepEqual(conflicts(archived.fit416),[['E-4/1','E-4/3'],['E-6/3'],['E-4/3'],['E-5/1']])
+// E-4's relocated third berth now clears the retired washstand.
+assert.deepEqual(conflicts(nav.fit416),[['E-4/1','E-4/3'],['E-6/3'],[],['E-5/1']])
 const branch=(x,s)=>x>=7.52&&x<=12.35&&s>=15.7656&&s<=32.225
 assert(!nav.fittings63.some(([k,x,s])=>k==='E'&&branch(x,s)))
 const frames=nav.fit416.filter(([room])=>/^E-[5-8]$/.test(room))
@@ -68,12 +71,14 @@ for(const [s,dir] of [[24.72,-1],[31.48,1]]){
    for(const h of [.22,1.15,2.09])for(const v of [-1,1])ray(wall,x,t,h,0,0,v,Math.abs(t-s)-.037)
  }
 }
+const gates=[]
 for(let i=0;i<4;i++){
  const [id,,,room,...fields]=rows[128+i]
  const [a,b,l,r,s,x,w]=fields.map(Number)
  assert.equal(id,'R36-'+(128+i))
  assert.equal(room,'E-'+(5+i))
  assert.equal(s,i<2?27.7:28.5)
+ gates.push([s,x,w+.035])
  for(const dir of [-1,1])for(const offset of [-w/2-.015,-.25,0,.25,w/2+.015]){
    for(const h of [.008,.18,1.35,1.97,1.99,2.005]){
      const name=h<.015?'bridge.FixedJamb.LowerLeaf.iron':h>1.975||Math.abs(offset)>w/2?'bridge.FixedJamb.LowerLeaf.chalk':'shell.LowerLeaf.deck'
@@ -85,7 +90,7 @@ for(let i=0;i<4;i++){
 for(let i=0;i<28;i++)for(let j=0;j<48;j++){
  const x=7.52+(i+.5)*4.83/28,s=24+(j+.5)*8.225/48
  ray('shell.deck',x,s,.12,0,-1,0,.12,.012)
- if([27.70,28.50].some(t=>Math.abs(s-t)<.045)&&[8.4,11.1].some(u=>Math.abs(x-u)<.35)){
+ if(gates.some(([t,u,gap])=>Math.abs(s-t)<.045&&Math.abs(x-u)<gap/2)){
    ray(wall,x,s,2,0,1,0,.013,.012)
    for(const ds of [-.1,.1])ray(wall,x,s+ds,2,0,1,0,.38,.012)
  }else ray(wall,x,s,2,0,1,0,.38,.012)

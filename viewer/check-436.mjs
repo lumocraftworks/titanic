@@ -1,3 +1,4 @@
+import archived from './branch439-baseline.json' with {type:'json'}
 // Four interlocking cabin pairs at the next two starboard E branches.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -92,6 +93,7 @@ for(const [i,d] of doors.entries()){
      ray(n,x+offset,s-.19*dir,h+floor(x,-s,'E')-floor(x+offset,.19*dir-s,'E'),0,0,dir)
    }
  }
+ let local=Infinity
  const frames=nav.fit436.filter(r=>r[0]==='E-'+numbers[i])
  assert.deepEqual(frames.map(([r,no,x,s,w,h,k,up])=>[no,w,h,k,up]),[[1,.741,1.974,1,true],[3,.741,1.974,-1,false]])
  for(const [,no,X,S,W,H,k,up] of frames){
@@ -101,12 +103,15 @@ for(const [i,d] of doors.entries()){
      const a=d.turn*j*Math.PI/180,ux=d.ux*Math.cos(a),us=-d.ux*Math.sin(a)
      for(let m=0;m<=100;m++)for(const side of [-.025,.025]){
        const x=d.hx+m*d.w*ux/100+side*us,s=d.hs+m*d.w*us/100-side*ux
-       margin=Math.min(margin,Math.hypot(Math.max(0,Math.abs(x-X)-W/2),Math.max(0,Math.abs(s-S)-H/2)))
+       local=Math.min(local,Math.hypot(Math.max(0,Math.abs(x-X)-W/2),Math.max(0,Math.abs(s-S)-H/2)))
      }
    }
  }
+ // Study 440. E-19 keeps the original hinge beside the relocated frame.
+ // Its sampled panel must clear 52 mm. Check-440 measures the actual handle.
+ assert(local>(numbers[i]===19?.052:.075),[numbers[i],local])
+ margin=Math.min(margin,local)
 }
-assert(margin>.075,margin)
 const starts=[[[0,14.32,'E'],[6.85,14.32,'E']],[[6.85,28.10,'E']],[[6.85,51.95,'E']],
  [[6.9771,9.98,'U'],[6.9771,14.32,'E'],[6.85,14.32,'E']]]
 useDoorCollision(sys.blocks)
@@ -159,6 +164,11 @@ try{
 }finally{useDoorCollision(null)}
 console.log({probes,walks,approaches,margin})
 
+// Reproduce the pre-440 plan with its original bed and door positions.
+// All clearance and route probes above read the live export.
+{
+const nav=archived
+const doors=rooms.map(r=>archived.doors.find(d=>d.label===r[5]))
 const ink='#19384d',teal='#00645b',rust='#9c461d',mint='#c6e9dd'
 const start=32.225,end=48.70
 const X=t=>60+(t-start)*62,Y=x=>120+(x-6.18)*62
@@ -217,3 +227,4 @@ svg+='</g></svg>\n'
 const diagram='docs/plan-436.svg'
 if(process.argv.includes('--write'))writeFileSync(diagram,svg)
 else assert.equal(readFileSync(diagram,'utf8'),svg)
+}

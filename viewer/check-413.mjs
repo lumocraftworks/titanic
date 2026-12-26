@@ -55,8 +55,9 @@ for(const area of ['shell','well','fine-well','bridge','fine-bridge']){
 }
 group.updateMatrixWorld(true)
 const parts=fixed.filter(o=>!o.userData.name?.includes('.Berth416.')).concat(group.children)
-const ray=(p,d,n)=>new Raycaster(new Vector3(...p),new Vector3(...d),0,n).intersectObjects(parts,false)[0]
-const hit=(X,S,h,dx,ds,n)=>ray([X,floor(X,-S,'E')+h,S],[dx,0,ds],n)
+const structure=parts.filter(o=>!/[.]E44[12]/.test(o.userData.name))
+const ray=(p,d,n,targets=parts)=>new Raycaster(new Vector3(...p),new Vector3(...d),0,n).intersectObjects(targets,false)[0]
+const hit=(X,S,h,dx,ds,n,targets=structure)=>ray([X,floor(X,-S,'E')+h,S],[dx,0,ds],n,targets)
 let windows=0,sections=0,walls=0,walks=0
 for(const [t,h,D] of ports){
  const i=q.sheer.findIndex(([u])=>t<u)
@@ -71,11 +72,11 @@ for(const [t,h,D] of ports){
 }
 for(const [,a,b,l,r] of [...rooms,['E',c,d,L,R]]){
  for(let X=l+.18;X<r-.18;X+=.13)for(let T=a+.17;T<b-.16;T+=.13){
-   // Probe walls, floor and overhead independently of the 416 furniture.
+   // Probe walls, floor and overhead independently of the 416, 441 and 442 furniture.
    // Check 416 separately measures the assembled beds and walkable aisles.
-   if(!clear(X,-T,'E')&&!nav.fit416.some(([,,x,t,w,h])=>Math.abs(X-x)<w/2+.21&&Math.abs(T-t)<h/2+.21))continue
+   if(!clear(X,-T,'E')&&![...nav.fit416,...nav.fit441,...nav.fit442].some(([,,x,t,w,h])=>Math.abs(X-x)<w/2+.21&&Math.abs(T-t)<h/2+.21))continue
    const p=[X,floor(X,-T,'E')+.1,T]
-   const foot=ray(p,[0,-1,0],.2),head=ray(p,[0,1,0],2.65)
+   const foot=ray(p,[0,-1,0],.2,structure),head=ray(p,[0,1,0],2.65,structure)
    assert(foot&&head,[X,T])
    near(foot.distance,.10,.006)
    near(head.distance+foot.distance,2.38,.006)
@@ -120,7 +121,7 @@ try{
    near(door.ds,t===doors[0].s?-1:1)
    assert(!sys.set(door,false,{x,z:t}))
    for(const h of [.12,1,1.86])for(const off of [-.18,0,.18])
-     assert(!hit(x+off,s,h,0,door.ds,1.5))
+     assert(!hit(x+off,s,h,0,door.ds,1.5,parts))
    for(const path of branches)for(const speed of [1,3,6])for(const reverse of [false,true]){
      const approach=nav.lowerPaths.find(p=>p[0][0]===6.85&&p[0][1]===s&&p[1][0]===Math.round(x*1000)/1000&&
        (p[2][1]<s)===(t<s))

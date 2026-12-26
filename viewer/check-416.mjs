@@ -79,7 +79,7 @@ for(const [i,d] of doors.entries()){
 }
 const aisle=(a,b)=>frames[b][2]-frames[a][2]-.741
 for(const j of [3,7,11])near(aisle(j,j+1),.494)
-near(aisle(5,6),.809);near(aisle(9,10),1.102);near(aisle(13,14),1.102)
+near(aisle(5,6),.831);near(aisle(9,10),1.102);near(aisle(13,14),1.102)
 console.log({bodyMargins,bedTriangles:beds.length/9,jambTriangles:jambs.length/9,jambClearance:margin,sweeps:doors.length*181})
 // Reproduce the published study 420 drawing with its contemporary inputs.
 // The geometry and route checks above always exercise the current export.

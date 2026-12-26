@@ -2103,7 +2103,7 @@ X1752,open edge,E-1 to E-4 branch mouth,White Star 004 · estimated width,0.726,
 X1753,door,E Deck · E-1,White Star 004 · doorway position and hand fitted,0.685,E090 E091,1,E,19.5,8.83,E
 X1754,door,E Deck · E-2,White Star 004 · doorway position and hand fitted,0.685,E090 E092,1,E,19.5,10.535,E
 X1755,door,E Deck · E-3,White Star 004 · doorway position and hand fitted,0.725,E090 E093,1,E,20.3,8.4,E
-X1756,door,E Deck · E-4,White Star 004 · doorway position and hand fitted,0.685,E090 E094,1,E,20.3,10.9,E
+X1756,door,E Deck · E-4,White Star 004 · doorway position and hand fitted,0.685,E090 E094,1,E,20.3,10.813,E
 X1757,open edge,E-5 to E-8 branch mouth,White Star 004 · estimated width,0.726,E016 E042,1,E,28.1,7.52,E
 X1758,door,C-81 to C-83,14b · private interconnection · centre and width fitted,0.76,C248 C249,1,C,126.78,10.95,C
 X1759,threshold,Starboard bath 81,model · 14b · inferred,0.86,C248 C377,1,C,123.56,10.25,
@@ -2113,14 +2113,14 @@ X1762,door,C-75 to C-77,14b · private interconnection · centre and width fitte
 X1763,door,E Deck · E-5,White Star 004 · doorway position and hand fitted,0.685,E042 E095,1,E,27.7,8.4,E
 X1764,door,E Deck · E-6,White Star 004 · doorway position and hand fitted,0.725,E042 E096,1,E,27.7,11.1,E
 X1765,door,E Deck · E-7,White Star 004 · doorway position and hand fitted,0.725,E042 E097,1,E,28.5,8.4,E
-X1766,door,E Deck · E-8,White Star 004 · doorway position and hand fitted,0.685,E042 E098,1,E,28.5,11.1,E
+X1766,door,E Deck · E-8,White Star 004 · doorway position and hand fitted,0.685,E042 E098,1,E,28.5,11.035,E
 X1767,door,C-69 to C-71,14b · private interconnection · centre and width fitted,0.76,C235 C236,1,C,101.15,10.46,C
 X1768,door,C-71 to C-73,14b · private interconnection · centre and width fitted,0.76,C236 C237,1,C,104.8,10.32,C
 X1769,open edge,E-18 to E-21 branch mouth,White Star 004 · estimated width,0.726,E016 E099,1,E,44.55,7.52,E
 X1770,door,E Deck · E-9,White Star 004 · doorway position and hand fitted,0.685,E043 E100,1,E,35.95,8.4,E
 X1771,door,E Deck · E-10,White Star 004 · doorway position and hand fitted,0.725,E043 E101,1,E,35.95,11.1,E
 X1772,door,E Deck · E-16,White Star 004 · doorway position and hand fitted,0.725,E043 E102,1,E,36.75,8.4,E
-X1773,door,E Deck · E-17,White Star 004 · doorway position and hand fitted,0.685,E043 E103,1,E,36.75,11.1,E
+X1773,door,E Deck · E-17,White Star 004 · doorway position and hand fitted,0.685,E043 E103,1,E,36.75,11.035,E
 X1774,door,E Deck · E-18,White Star 004 · doorway position and hand fitted,0.685,E099 E104,1,E,44.15,8.4,E
 X1775,door,E Deck · E-19,White Star 004 · doorway position and hand fitted,0.725,E099 E105,1,E,44.15,11.1,E
 X1776,door,E Deck · E-20,White Star 004 · doorway position and hand fitted,0.725,E099 E106,1,E,44.95,8.4,E

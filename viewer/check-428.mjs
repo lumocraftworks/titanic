@@ -1,4 +1,5 @@
-// E-1 through E-8. Use the current export for both the walk and the drawing.
+import archived from './branch439-baseline.json' with {type:'json'}
+// E-1 through E-8. Test the current walk and preserve the 428 drawing.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -113,6 +114,12 @@ try{
 }finally{useDoorCollision(null)}
 console.log({walls,sections,approaches,walks})
 
+// Reproduce the pre-440 plan with its original bed and door positions.
+// All clearance and route probes above read the live export.
+{
+const nav=archived
+const doors=rooms.map(r=>archived.doors.find(d=>d.label===r[5]))
+const paths=archived.paths
 const ink='#19384d',teal='#00645b',rust='#9c461d',grey='#e5e4da',paper='#faf9f2',mint='#c6e9dd'
 let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="810" viewBox="0 0 1140 810" role="img" aria-labelledby="title desc">\n'+
  '<title id="title">Two branches and three tandem daylight passages</title>\n'+
@@ -186,3 +193,4 @@ svg+='</g></svg>\n'
 const file='docs/plan-428.svg'
 if(process.argv.includes('--write'))writeFileSync(file,svg)
 else assert.equal(readFileSync(file,'utf8'),svg)
+}

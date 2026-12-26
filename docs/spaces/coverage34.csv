@@ -1108,18 +1108,18 @@ E090,E,E-1 to E-4 branch,sampled,E,7.706,19.9
 E091,E,E-1,sampled,E,8.83,19.31
 E092,E,E-2,sampled,E,10.535,19.283
 E093,E,E-3,sampled,E,8.4,20.491
-E094,E,E-4,sampled,E,10.9,20.464
+E094,E,E-4,sampled,E,10.813,20.464
 C377,C,Starboard bath 81,sampled,C,10.25,123.19
 C378,C,Starboard WC 81,sampled,C,9.65,121.3
 E095,E,E-5,sampled,E,8.4,27.509
 E096,E,E-6,sampled,E,11.1,27.509
 E097,E,E-7,sampled,E,8.4,28.691
-E098,E,E-8,sampled,E,11.1,28.69
+E098,E,E-8,sampled,E,11.035,28.743
 E099,E,E-18 to E-21 branch,sampled,E,7.705,44.55
 E100,E,E-9,sampled,E,8.4,35.759
 E101,E,E-10,sampled,E,11.1,35.76
 E102,E,E-16,sampled,E,8.4,36.941
-E103,E,E-17,sampled,E,11.1,36.941
+E103,E,E-17,sampled,E,11.035,36.995
 E104,E,E-18,sampled,E,8.4,43.959
 E105,E,E-19,sampled,E,11.1,43.959
 E106,E,E-20,sampled,E,8.4,45.141

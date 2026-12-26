@@ -224,6 +224,12 @@ export function progress(rows,atlas,csv,add){
      flags.push('S438 · partition offsets and door hand inferred · alternate eligibility unknown')
      if(name==='E-12'||name==='E-17')flags.push('S438 · Cave list assignment · '+(name==='E-12'?'Harry Anderson':'P. D. Daly')+' · occupancy unconfirmed')
    }
+   if(outer438||forward427){
+     const n=Number(name.slice(2)),outer=[4,6,8,10,17,19,21].includes(n)
+     components.push(outer?'S441 · three wardrobes and '+([10,19].includes(n)?'dressing table':'washstand'):n===1?'S442 · wardrobe and washstand':n===2?'S442 · two wardrobes':'S442 · wardrobe and dressing table')
+     flags.push('S443 · widths, cabinet depth and joinery estimated')
+     if(!outer&&n!==1)flags.push('S442 · washstand position unresolved')
+   }
    if(crew438)flags.push('S437 · stewardess · bed and fittings unknown')
    if(branch438)flags.push('S438 · open branch · 726 mm clear in model')
    if(id==='E053')flags.push('S438 · stepped service reserve · stair proposal retained')
@@ -415,6 +421,7 @@ export function progress(rows,atlas,csv,add){
    // Link later field studies without promoting a partially surveyed room.
    const studies=[]
    if(forward427||branch427)studies.push('S427','S428','S429','S430')
+   if(outer438||forward427)studies.push(...(['E-4','E-8','E-17','E-19'].includes(name)?['S440']:[]),['E-4','E-6','E-8','E-10','E-17','E-19','E-21'].includes(name)?'S441':'S442','S443')
    if(study438)studies.push('S438',...(outer438||branch438?['S436']:inner438||crew438?['S437']:[]))
    if(id==='Hold021'){
      studies.push('S340')
@@ -544,6 +551,7 @@ export function progress(rows,atlas,csv,add){
      hatch370?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:bank||core363||id==='D104'?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf',...(bank?['https://www.rmg.co.uk/collections/objects/rmgc-object-20504','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:['https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])]:
      shelter362?['https://www.encyclopedia-titanica.org/the-electrical-equipment.html','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357','S360','S361'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    if((outer438||inner438)&&['E-12','E-17'].includes(name))citations.push('https://www.encyclopedia-titanica.org/cave-list.html')
+   if(forward427||outer438)citations.push('https://shiphistory.org/wp-content/uploads/2022/09/love_art_002.jpg')
    if(forward427||branch427||study438)citations.push('https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg',
      'https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
    if(id==='D037')citations.push('https://www.encyclopedia-titanica.org/the-electrical-equipment.html','https://www.ssrichardmontgomery.com/download/Starting-RMS-Titanic-Rev-21.pdf#page=15')

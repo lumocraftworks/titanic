@@ -39,7 +39,7 @@ def branch(w,first,axis,front,back):
             if forward:a=stop
             else:b=stop
         s,sign=(front,-1) if forward else (back,1)
-        x=(8.83,10.535,8.40,10.90,8.40,11.10,8.40,11.10)[num-1]
+        x=(8.83,10.535,8.40,10.813,8.40,11.10,8.40,11.035)[num-1]
         gap=.725 if num in (3,6,7) else .685
         w.end(s,L,x-gap/2)
         w.end(s,x+gap/2,R)
@@ -49,7 +49,7 @@ def branch(w,first,axis,front,back):
             path.extend([(x,s+sign*.54),(8.57,s+sign*.72),(8.57,light),(11.60,light)])
         else:path.append((x,light))
         label=w.room(a,b,L,R,'E-'+str(num),path)
-        w.opening(s,x,False,sign,label,gap,reverse=num in (4,6,8),sill=.108 if num==2 else .16)
+        w.opening(s,x,False,sign,label,gap,reverse=num in (4,6,8),sill=.108 if num in (2,4) else .16)
 
 def second(ctx):
     # Retain the four R36-128…131 and matching LowerLeaf schedule slots.
@@ -90,3 +90,7 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     ctx=(q,nav,box,batches,deck,face)
     append(ctx)
     inner437(ctx)
+    from detail441 import install as outer441
+    from detail442 import install as fit442
+    outer441(ctx)
+    fit442(ctx)

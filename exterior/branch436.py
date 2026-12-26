@@ -16,7 +16,7 @@ def room(w,i):
     stop=RETURNS[i//2][1]
     s,sign=(front,-1) if forward else (back,1)
     a,b=sorted((s,edge if inner else stop))
-    l,r,x=(LEFT,DIV,8.40) if inner else (DIV,OUTER,11.10)
+    l,r,x=(LEFT,DIV,8.40) if inner else (DIV,OUTER,11.035 if NUMBERS[i]==17 else 11.10)
     gap=.685 if inner==forward else .725
     w.end(s,l,x-gap/2)
     w.end(s,x+gap/2,r)
@@ -71,7 +71,8 @@ def append(ctx):
             three=(8.82,at(.05))
         else:
             one=(9.68,at(.05))
-            three=(11.523,at(.88))
+            # Study 440. In E-17 and E-19 the third wardrobe is at the far end.
+            three=(11.523,at(.22 if no in (17,19) else .88))
         frames.extend([(no,1,*one,1,True),(no,3,*three,-1,False)])
     q,nav,_,batches,deck,_=ctx
     furnish(q,nav,batches,deck,frames,436)

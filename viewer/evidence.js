@@ -23,6 +23,17 @@ export function evidence(place,d){
  const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|1[AB]|2[ABC]|3[A-F]|inner forward|inner after))$/.test(title)
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
+ const number443=Number(title.match(/^E Deck · E-(\d+)$/)?.[1])
+ if([1,2,3,4,5,6,7,8,9,10,16,17,18,19,20,21].includes(number443)){
+   const outer=[4,6,8,10,17,19,21].includes(number443)
+   const far=[4,8,17,19].includes(number443)
+   add('Plan key','W means wardrobe, W.B. wash basin and D.T. dressing table.',['White Star Line · index','https://shiphistory.org/wp-content/uploads/2022/09/love_art_002.jpg'])
+   if(outer){
+     add('Berth 3',far?'The wardrobe at the far end puts bed 3 nearer the door.':'The wardrobe by the entrance puts bed 3 farther inside.',sheetE)
+     add('Joinery','Three wardrobes and a '+([10,19].includes(number443)?'dressing table':'washstand')+'. Cabinet depths and front details are estimates.')
+   }else if(number443<3)add('Joinery',number443===1?'Wardrobe and washstand fitted. The dressing table location needs review.':'Two wardrobes fitted. The forward basin position remains unresolved.',sheetE)
+   else add('Joinery','The wardrobe and dressing table follow the alley wall. A full-depth washstand would block the route to the light. Its position remains open.',sheetE)
+ }
  if(/^E Deck · E-(9|1[0-24-9]|2[01])$/.test(title)){
    const n=Number(title.split('-').at(-1)),inner=[11,12,14,15].includes(n),extended=[9,16,18,20].includes(n)
    add('Use','White Star lists this cabin on the first-class plan. Its possible use for second class remains uncertain.',sheetE)

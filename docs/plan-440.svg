@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 727" role="img" aria-labelledby="title description">
+<title id="title">Which end of bed 3 gets the wardrobe?</title>
+<desc id="description">Seven views measured from their own cabin entrances. E-4, E-8, E-17 and E-19 have bed 3 next to the branch. E-6, E-10 and E-21 have their wardrobe near the branch. Only E-4, E-8 and E-17 needed their door moved.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#183849;text-anchor:middle}.title{font-size:25px;font-weight:650}.room{font-size:20px;font-weight:650}.fine{font-size:14px}.left{text-anchor:start}.green{fill:#036155;font-weight:600}.ink{stroke:#183849;fill:none;stroke-width:1.8}.arc{stroke:#9f470c;stroke-width:2;fill:none}.bed{fill:#fff;stroke:#066858;stroke-width:1.5}.w{fill:#ffdfb8;stroke:#9f470c;stroke-width:1.5}</style>
+<rect width="1130" height="727" fill="#faf9f2"/>
+<text class="title left" x="32" y="43">E Deck · The wardrobe beside berth 3</text>
+<text class="left" x="32" y="78">Each plan starts at the passage on the left. Starboard is below. The rust line follows the modelled door swing.</text>
+<g transform="translate(34 142)"><text class="room left" x="0" y="-17">E-4</text><text x="138" y="-17" class="fine">Door 87 mm inboard</text><path class="ink" d="M0 64.23 V0 H220.52 V180.34 H0 V112.33"/><path class="arc" d="M0 112.33h48.1"/><path class="arc" stroke-dasharray="4 3" d="M0 64.23 A48.1 48.1 0 0 1 48.1 112.33"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="16.28" y="120.77" width="146.08" height="54.83"/><text class="green" x="89.32" y="153.19">3</text>
+<rect class="w" x="170.94" y="131.72" width="41.44" height="39.96"/><text class="green" x="191.66" y="156.70">W</text>
+</g>
+<g transform="translate(308 142)"><text class="room left" x="0" y="-17">E-8</text><text x="138" y="-17" class="fine">Door 65 mm inboard</text><path class="ink" d="M0 80.66 V0 H220.52 V202.02 H0 V128.76"/><path class="arc" d="M0 128.76h48.1"/><path class="arc" stroke-dasharray="4 3" d="M0 80.66 A48.1 48.1 0 0 1 48.1 128.76"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="16.28" y="140.82" width="146.08" height="54.83"/><text class="green" x="89.32" y="173.24">3</text>
+<rect class="w" x="170.94" y="152.44" width="41.44" height="39.96"/><text class="green" x="191.66" y="177.42">W</text>
+</g>
+<g transform="translate(582 142)"><text class="room left" x="0" y="-17">E-17</text><text x="138" y="-17" class="fine">Door 65 mm inboard</text><path class="ink" d="M0 80.66 V0 H220.52 V202.02 H0 V128.76"/><path class="arc" d="M0 128.76h48.1"/><path class="arc" stroke-dasharray="4 3" d="M0 80.66 A48.1 48.1 0 0 1 48.1 128.76"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="16.28" y="140.82" width="146.08" height="54.83"/><text class="green" x="89.32" y="173.24">3</text>
+<rect class="w" x="170.94" y="152.44" width="41.44" height="39.96"/><text class="green" x="191.66" y="177.42">W</text>
+</g>
+<g transform="translate(856 142)"><text class="room left" x="0" y="-17">E-19</text><text x="138" y="-17" class="fine">Door unchanged</text><path class="ink" d="M0 83.99 V0 H220.52 V202.02 H0 V135.05"/><path class="arc" d="M0 135.05h51.06"/><path class="arc" stroke-dasharray="4 3" d="M0 83.99 A51.06 51.06 0 0 1 51.06 135.05"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="16.28" y="140.82" width="146.08" height="54.83"/><text class="green" x="89.32" y="173.24">3</text>
+<rect class="w" x="170.94" y="152.44" width="41.44" height="39.96"/><text class="green" x="191.66" y="177.42">W</text>
+</g>
+<g transform="translate(34 399)"><text class="room left" x="0" y="-17">E-6</text><text x="138" y="-17" class="fine">Door unchanged</text><path class="ink" d="M0 83.99 V0 H220.52 V202.02 H0 V135.05"/><path class="arc" d="M0 135.05h51.06"/><path class="arc" stroke-dasharray="4 3" d="M0 83.99 A51.06 51.06 0 0 1 51.06 135.05"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="65.12" y="140.82" width="146.08" height="54.83"/><text class="green" x="138.16" y="173.24">3</text>
+<rect class="w" x="8.14" y="152.44" width="41.44" height="39.96"/><text class="green" x="28.86" y="177.42">W</text>
+</g>
+<g transform="translate(308 399)"><text class="room left" x="0" y="-17">E-10</text><text x="138" y="-17" class="fine">Door unchanged</text><path class="ink" d="M0 83.99 V0 H220.52 V202.02 H0 V135.05"/><path class="arc" d="M0 135.05h51.06"/><path class="arc" stroke-dasharray="4 3" d="M0 83.99 A51.06 51.06 0 0 1 51.06 135.05"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="65.12" y="140.82" width="146.08" height="54.83"/><text class="green" x="138.16" y="173.24">3</text>
+<rect class="w" x="8.14" y="152.44" width="41.44" height="39.96"/><text class="green" x="28.86" y="177.42">W</text>
+</g>
+<g transform="translate(582 399)"><text class="room left" x="0" y="-17">E-21</text><text x="138" y="-17" class="fine">Door unchanged</text><path class="ink" d="M0 85.47 V0 H220.52 V202.02 H0 V133.57"/><path class="arc" d="M0 133.57h48.1"/><path class="arc" stroke-dasharray="4 3" d="M0 85.47 A48.1 48.1 0 0 1 48.1 133.57"/>
+<rect class="bed" x="3.70" y="4.44" width="146.08" height="54.83"/><text class="green" x="76.74" y="36.86">1 + 2</text>
+<rect class="bed" x="65.12" y="140.82" width="146.08" height="54.83"/><text class="green" x="138.16" y="173.24">3</text>
+<rect class="w" x="8.14" y="152.44" width="41.44" height="39.96"/><text class="green" x="28.86" y="177.42">W</text>
+</g>
+<path class="ink" d="M854 436h74m-74 -5v10m74 -10v10"/><text x="946" y="441" class="left">1 m</text>
+<text x="854" y="487" class="green left">1 + 2</text><text x="906" y="487" class="left">Paired berths</text>
+<text x="854" y="518" class="green left">3</text><text x="906" y="518" class="left">Lower bed</text>
+<text x="854" y="549" class="green left">W</text><text x="906" y="549" class="left">Wardrobe beside 3</text>
+<text x="34" y="655" class="left">Top row · Berth 3 starts 220 mm from the entrance wall. Lower row · It starts 880 mm from that wall.</text>
+<text x="34" y="690" class="left">White Star plan 004 · Model offsets in millimetres · Other fittings and the angled partition are omitted for clarity.</text>
+</svg>

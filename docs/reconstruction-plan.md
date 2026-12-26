@@ -273,3 +273,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Inboard cabins and stewardess space](sprint437.md) face the main alley. The four cabins show the single setting. The stewardess inventory remains open.
 * [Class assignments and access](sprint438.md) separate recorded passengers from interchangeable accommodation. Retire the obsolete service entrance beside E-12.
 * [Ten E Deck sightlines](sprint439.md) keep the hull stations fixed. Four nearby seated views end at the sill.
+* [Bed 3 and the outer wardrobe](sprint440.md) change ends in four rooms. The three adjusted entrance positions are estimates.
+* [Seven outer rooms](sprint441.md) retain three wardrobe positions each. Two have a dressing table where the others have a washstand.
+* [First pair and narrow returns](sprint442.md) keep the access to the lights clear. Recheck the seven paired basin marks with a narrower case.
+* [Twenty views through the ship’s side](sprint443.md) provide a measured baseline at both eye heights for the next furniture changes.
