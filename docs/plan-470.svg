@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 686" role="img" aria-labelledby="title desc">
+<title id="title">G Deck · Two berth fronts beside No. 2 hatch</title>
+<desc id="desc">A scaled plan of the three starboard trial rooms and labels showing the clearance between a moving door and the forward berth. The small shift forward is a reconstruction choice.</desc>
+<style>
+text{font:17px Arial,sans-serif;fill:#153344}
+.title{font-size:30px;font-weight:bold}
+.head{font-size:21px;font-weight:bold}
+.note{font-size:15px}
+.room{fill:white;stroke:#173c49;stroke-width:3}
+.bed{fill:#d0e2e8;stroke:#44667e;stroke-width:2}
+.moved{fill:#f3cf8c;stroke:#9b5925;stroke-width:2}
+.pillow{fill:white;stroke:#364d5b}
+.door{stroke:#087965;stroke-width:6;fill:none}
+.swing{stroke:#087965;stroke-width:1.7;stroke-dasharray:5 4;fill:none}
+</style>
+<defs>
+<g id="stack"><rect width="76.8" height="234" class="bed"/><rect x="10.2" y="11.4" width="56.4" height="45.6" class="pillow"/></g>
+<g id="shift"><rect width="76.8" height="234" class="moved"/><rect x="10.2" y="11.4" width="56.4" height="45.6" class="pillow"/></g>
+<g id="opening"><path d="M-2 0h103" stroke="white" stroke-width="6"/><path d="M0 0v-99" class="door"/><path d="M0 -99A99 99 0 0 1 99 0H0" class="swing"/></g>
+</defs>
+<rect width="1100" height="686" fill="#f5f5ef"/>
+<text x="42" y="49" class="title">470   /   G Deck cabins beside No. 2 hatch</text>
+<text x="42" y="84">Starboard trial plan   ·   forward to the left   ·   outboard above   ·   120 pixels per metre</text>
+<g transform="translate(94 147)">
+<rect width="880.8" height="327.6" class="room"/>
+<path d="M293.6 0V327.6M587.2 0V327.6" stroke="#173c49" stroke-width="3"/>
+<use href="#stack" x="207.2" y="9.96"/>
+<use href="#shift" x="300.2" y="9.96"/>
+<use href="#stack" x="500.8" y="9.96"/>
+<use href="#shift" x="593.8" y="9.96"/>
+<use href="#opening" x="97.3" y="327.6"/>
+<use href="#opening" x="390.9" y="327.6"/>
+<use href="#opening" x="684.5" y="327.6"/>
+<g text-anchor="middle">
+<text x="146.8" y="-17" class="head">R36-177</text>
+<text x="440.4" y="-17" class="head">R36-178</text>
+<text x="734" y="-17" class="head">R36-179</text>
+<text x="146.8" y="357">0.443 m</text>
+<text x="440.4" y="357">2.890 m</text>
+<text x="734" y="357">5.337 m</text>
+<text x="440.4" y="387" class="note">Door stations along the starboard aisle at x +4.95 m</text>
+</g>
+<g fill="#0d806d"><circle cx="390.9" cy="232" r="6"/><circle cx="684.5" cy="232" r="6"/></g>
+<path d="M390.9 232L418 200H481M684.5 232L714 200H813" fill="none" stroke="#0d806d"/>
+<text x="411" y="191" class="note">16.89 mm</text><text x="710" y="191" class="note">16.89 mm</text>
+<path d="M35 128v10h120v-10M95 128v10" fill="none" stroke="#16394a" stroke-width="2"/>
+<text x="35" y="158" class="note">0</text><text x="133" y="158" class="note">1 m</text>
+</g>
+<rect x="42" y="567" width="20" height="20" class="moved"/><text x="76" y="583">Moved 25 mm forward</text>
+<rect x="343" y="567" width="20" height="20" class="bed"/><text x="377" y="583">Unchanged stack</text>
+<path d="M635 577h32" class="door"/><text x="681" y="583">Door at 90°</text>
+<text x="42" y="623">Each stack has two tiers. The moved footprints leave 18 mm to the forward lining.</text>
+<text x="42" y="652" class="note">The labels give the shortest mesh distance at full opening. Individual fittings and door trim are omitted at this scale.</text>
+</svg>

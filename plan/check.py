@@ -43,9 +43,9 @@ unlinked=[{'A077'},bath]
 # These reservations have only review marks or their boundary is shut.
 assert all(rooms[key]['kind']=='V' for key in 'D011 D054 D086 D093 D094'.split())
 assert rooms['D104']['kind']=='S' and 'D104' in component('D008')
-# Study 464. G004 previously depended entirely on an unconfirmed ladder.
-assert rooms['G004']['access']==['X286'] and links['X286']['kind']=='review'
-unlinked.extend({key} for key in 'D059 E062 F052 G004'.split())
+# Study 468. Use the actual starboard landing and keep the local ladder unconfirmed.
+assert 'G004' in component('G078') and links['X286']['kind']=='review'
+unlinked.extend({key} for key in 'D059 E062 F052'.split())
 for group in unlinked:
     assert component(min(group))==group,(group,component(min(group))-group)
 outside=occupied-component('C017')

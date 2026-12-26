@@ -1,3 +1,4 @@
+import {marks469} from './marks469.mjs'
 import {marks465} from './marks465.mjs'
 import {marks461} from './marks461.mjs'
 import original244 from '../exterior/ports244.json' with {type:'json'}
@@ -20,11 +21,12 @@ import {floor,nav} from './walk.js'
 
 const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
- ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room])
-].map(([deck,k,s,diameter,room])=>{
+ ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
+ ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise])
+].map(([deck,k,s,diameter,room,rise=0])=>{
  const mark=original244.find(([hand,t,,D,band])=>hand===k&&t===s&&D===diameter/1000&&band===deck)
  assert(mark)
- return {mark,room}
+ return {mark,room,rise}
 })
 const liningPorts=[...de245,...fg246,...de250,...fg251,...fg255,...e259,...fg260,...e263,...fg264]
 export async function inspectBank(level,ids,regions,margin=.2){
@@ -151,14 +153,14 @@ export async function inspectBank(level,ids,regions,margin=.2){
             // Only a registered opening may interrupt a lining. Require its
             // pane and check the original face both above and below the bore.
             const z=floor(X+dx*offset,-S,level)+h
-            const atGap=([hand,s,y,D,,,,r=.383*D,shift=0])=>hand===Math.sign(X)&&Math.hypot(s+shift-S,y-z)<=r+.001
-            const extra=registered.find(({mark,room})=>i===room&&atGap(mark))
-            const port=extra?.mark??liningPorts.find(atGap)
+            const atGap=([hand,s,y,D,,,,r=.383*D,shift=0],rise=0)=>hand===Math.sign(X)&&Math.hypot(s+shift-S,y+rise-z)<=r+.001
+            const extra=registered.find(({mark,room,rise})=>i===room&&atGap(mark,rise))
+            const port=extra?.mark??liningPorts.find(mark=>atGap(mark))
             assert(port,[id,'unexpected gap',X,S,z])
             const [hand,,y,D,,,,,shift=0]=port
-            const ray=new Raycaster(new Vector3(X,z,S-shift),new Vector3(hand,0,0),0,extra?3.10:1.6)
+            const ray=new Raycaster(new Vector3(X,z-(extra?.rise??0),S-shift),new Vector3(hand,0,0),0,extra?3.10:1.6)
             assert(ray.intersectObject(parts.get('shell.Lights.glass'),false).length,[id,'missing glass',S])
-            for(const v of [-.46,.46])check(checkFace(h+y-z+v*D),Math.abs(offset)-half,'partition')
+            for(const v of [-.46,.46])check(checkFace(h+y+(extra?.rise??0)-z+v*D),Math.abs(offset)-half,'partition')
           }else check(distance,Math.abs(offset)-half,'partition')
         }
       }

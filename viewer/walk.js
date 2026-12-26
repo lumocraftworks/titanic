@@ -538,6 +538,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['GCROSS468','G Deck · No. 2 hatch crossing',4.23,-.33,-Math.PI/2,0,'g'],
+ ['GPORT469','G Deck · Port cabin light',-5.28,.27,-1.57623,-.05741,'g'],
+ ['GBUNK470','G Deck · Starboard bunk clearance',6.20,2.89,-.84,-.35,'g'],
  ['FCROSS464','F Deck · No. 2 hatch crossing',4.23,-.30,-Math.PI/2,0,'f'],
  ['FPORT465','F Deck · Port cabin light',-6.20,.25,-Math.PI/2,-.05394,'f'],
  ['FSTAND466','F Deck · Port washstand',-6.93,8.32,0,-.36,'f'],
@@ -837,6 +840,7 @@ export function zone(x,y,level='W'){
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(level==='g'&&s>=-.78&&s<=.115&&ax<=4.95)return 'G Deck · No. 2 hatch crossing · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'
  if(level==='E'&&s>=-5.58&&s< -4.20&&x>=-3.80&&x<3.29)return 'E Deck · Seamen’s approach · inferred'
@@ -1488,6 +1492,7 @@ export function guidance(pos){
    if(a>2.12)return 'Forward for watch quarters · inboard for spirals · aft at the outer end to climb to the messes'
  }
  if(label.startsWith('E Deck · Seamen’s quarters'))return 'Forward to the door · turn to starboard to reach the stairs'
+ if(label.startsWith('G Deck · No. 2 hatch crossing'))return 'Forward starboard to climb to F · turn aft for either cabin aisle'
  if(label.startsWith('F Deck · No. 2 hatch crossing'))return 'Forward starboard for the stairs · cross to port for the cabins'
  if(label.startsWith('E Deck · Seamen’s approach'))return 'Aft through the door for the seamen · starboard for the stairs'
  if(pos.level==='f'&&s>=-22.6292&&s< -9.12&&a<4.67){

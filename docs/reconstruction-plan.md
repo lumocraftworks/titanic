@@ -301,3 +301,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [F Deck lights](sprint465.md) now have fifteen clear views. Resolve the room outside the stair before opening its lining.
 * [Forward third-class furniture](sprint466.md) clears the new sightlines. Seek room-specific evidence for the arrangement of berths and basins.
 * [Upper deck compression](sprint467.md) preserves seven independent downloads. Measure the remaining groups with shared fixtures and the separate fine-detail files.
+* [G Deck third-class crossing](sprint468.md) connects both cabin aisles. Resolve the compartment total of 26 rooms and 106 places against the branching passage.
+* [Cabin and baggage lights](sprint469.md) now clear the lining. Keep the starboard stair openings under review.
+* [Starboard door clearance](sprint470.md) shows how to check full swings against berth fronts. Extend that test through third class.
+* [Regional downloads](sprint471.md) retain independent loading. Check face picking and restored memory before compressing packs containing shared fixtures.

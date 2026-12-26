@@ -417,7 +417,7 @@ def forward(ctx):
         a,b=-.78,6.56
         w.slab(a,b,3.52,4.95)
         w.area(-1.17,a+.1,3.7,4.86)
-        if k=='g':w.side(3.52,a,5.32)
+        if k=='g':w.side(3.52,.115,b)
         else:
             # 464. Cross ahead of No. 2, leaving the after casing return blind.
             w.side(3.52,a,-.73)
@@ -552,10 +552,12 @@ def fore_cross(ctx):
     w.slab(-.78,6.56,3.52,4.95)
     w.end(-.78,3.52,4.95)
     w.end(6.56,3.52,4.95)
-    w.side(3.52,-.78,5.32)
-    w.slab(5.32,6.56,-3.52,3.52)
-    w.end(5.32,-3.52,3.52);w.end(6.56,-3.52,3.52)
-    w.row(-.78,6.56,4.95,7.68,3,'Forward third-class cabin',[(4.22,5.93)],4.22)
+    # 468. The cabin branches meet ahead of No. 2. Close both runs aft.
+    w.side(3.52,.115,6.56)
+    w.slab(-.78,.115,-3.52,3.52)
+    for s in (-.78,.115):w.end(s,-3.52,3.52)
+    w.path([(-4.23,-1.41),(-4.23,-.33),(4.22,-.33),(4.22,5.93)])
+    w.row(-.78,6.56,4.95,7.68,3,'Forward third-class cabin',[(4.22,-.33)],4.22)
 
 def stores(ctx):
     # Keep controlled spaces off passenger routes. These walks begin

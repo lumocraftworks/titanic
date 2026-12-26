@@ -36,3 +36,15 @@ for(const name of stern463)coded418.add(name)
 export const upper467=['after-deck-main','after-deck-prom','amidships-deck-weather',
  'amidships-deck-upper','amidships-deck-lounge','bridge-deck-main','bridge-deck-weather']
 for(const name of upper467)coded418.add(name)
+
+// Study 471. Remaining independently packed deck files without shared fixtures.
+export const regional471=[
+ 'bridge-deck-upper','amidships-deck-main','amidships-deck-gym','amidships-deck-prom',
+ 'after-deck-weather','after-deck-service',
+ ...[4,5,6].map(i=>'bridge-deck-fit-bath'+i),
+ ...[3,4,5].map(i=>'bridge-deck-fit-t'+i),
+ ...[13,14,15].map(i=>'amidships-deck-fit-b'+i),
+ ...[10,11].map(i=>'amidships-deck-fit-c'+i),
+ ...[19,20].map(i=>'after-deck-fit-g'+i)
+]
+for(const name of regional471)coded418.add(name)

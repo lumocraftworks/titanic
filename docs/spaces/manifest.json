@@ -34220,180 +34220,80 @@
    "name": "Third-class enclosed cabins",
    "kind": "C",
    "box": [
-    -8.9132,
-    6.6316,
-    -14,
-    -3
+    -0.78,
+    6.56,
+    -7.68,
+    -4.95
    ],
    "strip": [
     [
      -8.9132,
-     -6.5024,
-     -3,
+     -6.48,
+     0,
      -13.0463
     ],
     [
-     -7.5,
-     -6.7588,
-     -3,
-     -13.1041
+     -0.78,
+     -6.48,
+     0,
+     -13.3793
     ],
     [
-     -6.0869,
-     -7.015,
-     -3,
-     -13.162
+     -0.7799,
+     -7.68,
+     -4.95,
+     -13.3793
     ],
     [
-     -4.6737,
-     -7.2735,
-     -3,
-     -13.2198
-    ],
-    [
-     -3.2605,
-     -7.5371,
-     -3,
-     -13.2777
-    ],
-    [
-     -1.8474,
-     -7.8044,
-     -3,
-     -13.3356
-    ],
-    [
-     -0.4342,
-     -8.0726,
-     -3,
-     -13.3934
-    ],
-    [
-     0.9789,
-     -8.3418,
-     -3,
-     -13.4427
-    ],
-    [
-     2.3921,
-     -8.6076,
-     -3,
-     -13.4881
-    ],
-    [
-     3.8053,
-     -8.8658,
-     -3,
-     -13.5335
-    ],
-    [
-     5.2184,
-     -9.1136,
-     -3,
-     -13.579
-    ],
-    [
-     6.6316,
-     -9.3492,
-     -3,
-     -13.6244
+     6.56,
+     -7.68,
+     -4.95,
+     -13.6221
     ]
    ],
    "access": [
-    "X286"
+    "X1819",
+    "X1820",
+    "X1821"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "group": "D038",
+   "returnBox": [
+    -8.9132,
+    -0.78,
+    -6.48,
+    0
+   ]
   },
   {
    "id": "G005",
    "deck": "G",
-   "name": "No. 2 hatch trunk",
-   "kind": "H",
+   "name": "No. 2 hatch clearance",
+   "kind": "V",
    "box": [
-    -8.9132,
-    6.6316,
-    -3,
-    3
+    0.115,
+    6.56,
+    -3.52,
+    3.52
    ],
    "strip": [
     [
-     -8.9132,
-     -3,
-     3,
-     -13.0463
+     0.115,
+     -3.52,
+     3.52,
+     -13.4149
     ],
     [
-     -7.5,
-     -3,
-     3,
-     -13.1041
-    ],
-    [
-     -6.0869,
-     -3,
-     3,
-     -13.162
-    ],
-    [
-     -4.6737,
-     -3,
-     3,
-     -13.2198
-    ],
-    [
-     -3.2605,
-     -3,
-     3,
-     -13.2777
-    ],
-    [
-     -1.8474,
-     -3,
-     3,
-     -13.3356
-    ],
-    [
-     -0.4342,
-     -3,
-     3,
-     -13.3934
-    ],
-    [
-     0.9789,
-     -3,
-     3,
-     -13.4427
-    ],
-    [
-     2.3921,
-     -3,
-     3,
-     -13.4881
-    ],
-    [
-     3.8053,
-     -3,
-     3,
-     -13.5335
-    ],
-    [
-     5.2184,
-     -3,
-     3,
-     -13.579
-    ],
-    [
-     6.6316,
-     -3,
-     3,
-     -13.6244
+     6.56,
+     -3.52,
+     3.52,
+     -13.6221
     ]
    ],
    "access": [
     "X122"
    ],
-   "grade": "plan envelope",
+   "grade": "Projected opening · casing and aft closure fitted",
    "group": "D038"
   },
   {
@@ -34402,90 +34302,68 @@
    "name": "Third-class accommodation · berth divisions uncertain",
    "kind": "C",
    "box": [
-    -8.9132,
-    6.6316,
-    3,
-    14
+    -0.78,
+    6.56,
+    4.95,
+    7.68
    ],
    "strip": [
     [
      -8.9132,
-     3,
-     6.5024,
+     0,
+     6.48,
      -13.0463
     ],
     [
-     -7.5,
-     3,
-     6.7588,
-     -13.1041
+     -6.46,
+     0,
+     6.48,
+     -13.1467
     ],
     [
-     -6.0869,
-     3,
-     7.015,
-     -13.162
+     -6.4599,
+     0,
+     3.29,
+     -13.1467
     ],
     [
-     -4.6737,
-     3,
-     7.2735,
-     -13.2198
+     -0.78,
+     0,
+     3.29,
+     -13.3793
     ],
     [
-     -3.2605,
-     3,
-     7.5371,
-     -13.2777
+     -0.7799,
+     4.95,
+     7.68,
+     -13.3793
     ],
     [
-     -1.8474,
-     3,
-     7.8044,
-     -13.3356
-    ],
-    [
-     -0.4342,
-     3,
-     8.0726,
-     -13.3934
-    ],
-    [
-     0.9789,
-     3,
-     8.3418,
-     -13.4427
-    ],
-    [
-     2.3921,
-     3,
-     8.6076,
-     -13.4881
-    ],
-    [
-     3.8053,
-     3,
-     8.8658,
-     -13.5335
-    ],
-    [
-     5.2184,
-     3,
-     9.1136,
-     -13.579
-    ],
-    [
-     6.6316,
-     3,
-     9.3492,
-     -13.6244
+     6.56,
+     4.95,
+     7.68,
+     -13.6221
     ]
    ],
    "access": [
-    "X013"
+    "X1816",
+    "X1817",
+    "X1818"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "group": "D038",
+   "returnBox": [
+    -8.9132,
+    -6.46,
+    0,
+    6.48
+   ],
+   "aftBox": [
+    -6.46,
+    -0.78,
+    0,
+    3.29
+   ]
   },
   {
    "id": "G007",
@@ -66630,6 +66508,206 @@
     "X1812"
    ],
    "grade": "Comparative F · fitted approach · C division unresolved"
+  },
+  {
+   "id": "G075",
+   "deck": "G",
+   "name": "Port third-class aisle",
+   "kind": "R",
+   "box": [
+    -0.78,
+    6.56,
+    -4.95,
+    -3.52
+   ],
+   "strip": [
+    [
+     -0.78,
+     -4.95,
+     -3.52,
+     -13.3793
+    ],
+    [
+     0.688,
+     -4.95,
+     -3.52,
+     -13.4333
+    ],
+    [
+     2.156,
+     -4.95,
+     -3.52,
+     -13.4805
+    ],
+    [
+     3.624,
+     -4.95,
+     -3.52,
+     -13.5277
+    ],
+    [
+     5.092,
+     -4.95,
+     -3.52,
+     -13.5749
+    ],
+    [
+     6.56,
+     -4.95,
+     -3.52,
+     -13.6221
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X286",
+    "X1815",
+    "X1819",
+    "X1820",
+    "X1821"
+   ],
+   "grade": "Comparative G · straight passage fitted · branches unresolved"
+  },
+  {
+   "id": "G076",
+   "deck": "G",
+   "name": "Starboard third-class aisle",
+   "kind": "R",
+   "box": [
+    -0.78,
+    6.56,
+    3.52,
+    4.95
+   ],
+   "strip": [
+    [
+     -0.78,
+     3.52,
+     4.95,
+     -13.3793
+    ],
+    [
+     0.688,
+     3.52,
+     4.95,
+     -13.4333
+    ],
+    [
+     2.156,
+     3.52,
+     4.95,
+     -13.4805
+    ],
+    [
+     3.624,
+     3.52,
+     4.95,
+     -13.5277
+    ],
+    [
+     5.092,
+     3.52,
+     4.95,
+     -13.5749
+    ],
+    [
+     6.56,
+     3.52,
+     4.95,
+     -13.6221
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1813",
+    "X1814",
+    "X1816",
+    "X1817",
+    "X1818"
+   ],
+   "grade": "Comparative G · straight passage fitted · branches unresolved"
+  },
+  {
+   "id": "G077",
+   "deck": "G",
+   "name": "Cross passage forward of No. 2 hatch",
+   "kind": "R",
+   "box": [
+    -0.78,
+    0.115,
+    -3.52,
+    3.52
+   ],
+   "strip": [
+    [
+     -0.78,
+     -3.52,
+     3.52,
+     -13.3793
+    ],
+    [
+     0.115,
+     -3.52,
+     3.52,
+     -13.4149
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1814",
+    "X1815"
+   ],
+   "grade": "Comparative G · passage forward of No. 2 · width and ends inferred"
+  },
+  {
+   "id": "G078",
+   "deck": "G",
+   "name": "Forward third-class stair landing",
+   "kind": "R",
+   "box": [
+    -6.46,
+    -0.78,
+    3.29,
+    7.0
+   ],
+   "strip": [
+    [
+     -6.46,
+     3.29,
+     6.9472,
+     -13.1467
+    ],
+    [
+     -5.04,
+     3.29,
+     7.0,
+     -13.2048
+    ],
+    [
+     -3.62,
+     3.29,
+     7.0,
+     -13.263
+    ],
+    [
+     -2.2,
+     3.29,
+     7.0,
+     -13.3211
+    ],
+    [
+     -0.78,
+     3.29,
+     7.0,
+     -13.3793
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X013",
+    "X1813"
+   ],
+   "grade": "Inquiry · single flight to F · landing fitted"
   }
  ],
  "links": [
@@ -66954,7 +67032,7 @@
    "width": 1.2192,
    "grade": "model",
    "spaces": [
-    "G006",
+    "G078",
     "F091"
    ]
   },
@@ -73465,7 +73543,7 @@
    "grade": "Local ladder unconfirmed · use starboard third-class stairs",
    "spaces": [
     "F003",
-    "G004"
+    "G075"
    ]
   },
   {
@@ -102377,6 +102455,177 @@
    ],
    "grade": "Comparative F · fitted approach · C division unresolved",
    "width": null
+  },
+  {
+   "id": "X1813",
+   "name": "Stair to starboard aisle",
+   "kind": "open edge",
+   "spaces": [
+    "G078",
+    "G076"
+   ],
+   "points": [
+    [
+     "G",
+     -0.78,
+     4.23,
+     "g"
+    ]
+   ],
+   "grade": "Comparative G · straight passage fitted · branches unresolved",
+   "width": null
+  },
+  {
+   "id": "X1814",
+   "name": "Cross passage to starboard",
+   "kind": "open edge",
+   "spaces": [
+    "G076",
+    "G077"
+   ],
+   "points": [
+    [
+     "G",
+     -0.33,
+     3.52,
+     "g"
+    ]
+   ],
+   "grade": "Comparative G · passage forward of No. 2 · width and ends inferred",
+   "width": 0.821
+  },
+  {
+   "id": "X1815",
+   "name": "Cross passage to port",
+   "kind": "open edge",
+   "spaces": [
+    "G075",
+    "G077"
+   ],
+   "points": [
+    [
+     "G",
+     -0.33,
+     -3.52,
+     "g"
+    ]
+   ],
+   "grade": "Comparative G · passage forward of No. 2 · width and ends inferred",
+   "width": 0.821
+  },
+  {
+   "id": "X1816",
+   "name": "Forward third-class cabin · starboard",
+   "kind": "door",
+   "spaces": [
+    "G006",
+    "G076"
+   ],
+   "points": [
+    [
+     "G",
+     0.4433,
+     4.95,
+     "g"
+    ]
+   ],
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1817",
+   "name": "Forward third-class cabin · starboard",
+   "kind": "door",
+   "spaces": [
+    "G006",
+    "G076"
+   ],
+   "points": [
+    [
+     "G",
+     2.89,
+     4.95,
+     "g"
+    ]
+   ],
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1818",
+   "name": "Forward third-class cabin · starboard",
+   "kind": "door",
+   "spaces": [
+    "G006",
+    "G076"
+   ],
+   "points": [
+    [
+     "G",
+     5.3367,
+     4.95,
+     "g"
+    ]
+   ],
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1819",
+   "name": "Forward third-class cabin · port",
+   "kind": "door",
+   "spaces": [
+    "G004",
+    "G075"
+   ],
+   "points": [
+    [
+     "G",
+     0.4433,
+     -4.95,
+     "g"
+    ]
+   ],
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1820",
+   "name": "Forward third-class cabin · port",
+   "kind": "door",
+   "spaces": [
+    "G004",
+    "G075"
+   ],
+   "points": [
+    [
+     "G",
+     2.89,
+     -4.95,
+     "g"
+    ]
+   ],
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "width": 0.86
+  },
+  {
+   "id": "X1821",
+   "name": "Forward third-class cabin · port",
+   "kind": "door",
+   "spaces": [
+    "G004",
+    "G075"
+   ],
+   "points": [
+    [
+     "G",
+     5.3367,
+     -4.95,
+     "g"
+    ]
+   ],
+   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "width": 0.86
   }
  ]
 }

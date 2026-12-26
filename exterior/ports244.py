@@ -5,6 +5,10 @@ from pathlib import Path
 from fittings import Parts
 from skin import zone
 
+def rise469(deck,s,face):
+    # A shallow upward splay at the inner mouth only, in metres.
+    return .010 if deck=='G' and face==7.643 and s in (3.60,6.15) else 0
+
 def collars(q,skin,register,sheer):
     marks=json.loads(Path(__file__).with_name('ports244.json').read_text())
     # The starboard hospital lining stands beyond the original 1 m survey
@@ -59,6 +63,11 @@ def collars(q,skin,register,sheer):
         (-1,10.893,((19.85,.25),(21.70,.25))),
     ):
         for station,diameter in marks_at_face: cabins[k,station]=(face,diameter)
+    # 469. No. 2 accommodation followed by first-class baggage.
+    lower_cabins={
+        -1:{.25,1.90,3.60,6.15,8.00,9.80},
+        1:{.25,1.95,3.60,6.15,10.75}
+    }
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -80,6 +89,10 @@ def collars(q,skin,register,sheer):
         if band=='F' and (hand,s) in cabins:
             face,expected=cabins.pop((hand,s))
             assert note=='clear' and d==expected
+        if band=='G' and s in lower_cabins[hand]:
+            lower_cabins[hand].remove(s)
+            assert note=='clear' and d==(.22 if hand<0 else .23)
+            face=7.643 if s<6.56 else 8.983
         for deck,schedule,forward in [('F',firemen,3.843),('G',lower_crew,3.353)]:
             if band==deck and s in schedule[hand]:
                 expected=schedule[hand].pop(s)
@@ -89,13 +102,18 @@ def collars(q,skin,register,sheer):
     assert not watches,watches
     assert not seamen,seamen
     assert not cabins,cabins
+    assert not any(lower_cabins.values()),lower_cabins
     assert not any(firemen.values()),firemen
     assert not any(lower_crew.values()),lower_crew
     assert sum(r[-1]==12.313 for r in prepared)==6
     assert sum(r[-1]==12.865 for r in prepared)==13
     holes=make(q,skin,register,sheer,prepared)
     assert len(holes)==530,len(holes)
-    return holes
+    # Supply the lining cutter with the rise separately from the loft.
+    raised={hole:rise469(row[4],hole[1],hole[4]) for hole,row in zip(holes,prepared)
+            if rise469(row[4],hole[1],hole[4])}
+    assert len(raised)==4
+    return holes,raised
 
 def make(q,skin,register,sheer,marks):
     holes=[]
@@ -118,6 +136,7 @@ def make(q,skin,register,sheer,marks):
         part=Parts(skin.batches,'Port244.'+deck,zone(s),(0,s,z),(0,-hand))
         # Inscribe the visible sleeve inside the coarse structural cut.
         # Its outer lip hides the corners without changing the loft budget.
+        lift=rise469(deck,s,face)
         n=24
         bore=r*cos(tau/16)
         def back(u,v):
@@ -126,22 +145,22 @@ def make(q,skin,register,sheer,marks):
         for i in range(n):
             u,v=cos(i*tau/n),sin(i*tau/n)
             x=skin.x(s-hand*bore*u,z+bore*v)
-            edge=(shift+bore*u,back(bore*u,bore*v),bore*v)
+            edge=(shift+bore*u,back(bore*u,bore*v),bore*v+lift)
             sleeve.extend([(bore*u,-x-.03,bore*v),edge])
-            lip.extend([edge,(shift+1.14*r*u,back(1.14*r*u,1.14*r*v),1.14*r*v)])
+            lip.extend([edge,(shift+1.14*r*u,back(1.14*r*u,1.14*r*v),1.14*r*v+lift)])
         strip=[(i,i+1,(i+3)%(2*n),(i+2)%(2*n)) for i in range(0,2*n,2)]
         part.add('iron',sleeve,strip,True)
         part.add('buff',lip,strip,True)
         # Seat the hinge ends and fasteners against the local lining,
         # even where the side slopes sharply near the ends of the ship.
         part.name='Detail.Port244.'+deck
-        tips=[(shift+u,back(u,r)+.006,r) for u in (-.39*r,.39*r)]
+        tips=[(shift+u,back(u,r)+.006,r+lift) for u in (-.39*r,.39*r)]
         part.rod('iron',*tips,min(.014,r*.125),True,8)
         for sign in [-1,1]:
             u=sign*r*1.04
             y=back(u,0)
-            part.box('buff',shift+u,y+.009,-.023,.021,.026,.046,True)
-            part.rod('iron',(shift+u,y+.02,0),(shift+u,y+.028,0),.007,True,6)
+            part.box('buff',shift+u,y+.009,lift-.023,.021,.026,.046,True)
+            part.rod('iron',(shift+u,y+.02,lift),(shift+u,y+.028,lift),.007,True,6)
     return holes
 
 

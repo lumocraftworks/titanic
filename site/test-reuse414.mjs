@@ -20,7 +20,7 @@ try{
   assert.equal(await page.locator('#coded tbody tr').count(),lines('codec418').length)
   for(const summary of await page.locator('section summary').all())await summary.click()
   const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-  assert.equal(await page.locator('#blocks tbody tr').count(),lines('blocks426').length+lines('blocks447').length+lines('blocks455').length+lines('blocks459').length+lines('blocks463').length+lines('blocks467').length)
+  assert.equal(await page.locator('#blocks tbody tr').count(),lines('blocks426').length+lines('blocks447').length+lines('blocks455').length+lines('blocks459').length+lines('blocks463').length+lines('blocks467').length+lines('blocks471').length)
   await page.locator('#blocks summary').first().click()
   await fits()
   await input.fill('furnace')

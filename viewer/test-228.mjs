@@ -15,9 +15,9 @@ const watches=args.includes('--watches')
 const third=args.includes('--third-watch')
 const fore=args.includes('--foredeck'),hands=args.includes('--hands')
 const stern=args.includes('--stern'),seamen=args.includes('--seamen')
-const crossing=args.includes('--crossing')
-const level=crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const gCross=args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
+const level=gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -92,8 +92,8 @@ try{
    const state=JSON.parse(await stats.getAttribute('data-stream'))
    if(crossing){
      assert(frames.some(f=>f.ready&&f.x<=-4.15)&&state.point.x>=4.10)
-     assert(frames.every(f=>Math.abs(f.station+.30)<.02))
-     console.log('No. 2 hatch crossing',compact?'compact':'desktop',frames.length,'samples')
+     assert(frames.every(f=>Math.abs(f.station+(gCross?.33:.30))<.02))
+     console.log(level,'No. 2 hatch crossing',compact?'compact':'desktop',frames.length,'samples')
    }
    if(stern){
      assert(frames.some(f=>f.ready&&f.station<=196)&&state.point.station>=202)

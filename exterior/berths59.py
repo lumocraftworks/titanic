@@ -117,7 +117,9 @@ def fit(w,a,b,l,r,door=0):
         # pair of stacks on each side of the hatch's mid-length, keeping
         # clear of the comparative cross division and each door swing.
         x=r-LENGTH/2-.083
-        if a>0:place(x,a+OFFSET,-1,0)
+        # 470. The fully open starboard leaves touch the fore stacks.
+        # Retain the head direction and clear the deeper moving trim.
+        if a>0:place(x,a+OFFSET-(.025 if w.hand>0 else 0),-1,0)
         if b<6:place(x,b-OFFSET,1,0)
     elif r-l<3.0:
         station=(a+b)/2

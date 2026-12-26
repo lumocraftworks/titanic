@@ -517,7 +517,7 @@ for(const sign of [-1,1])roundTrip([[sign*5.7029,14.32,'E'],[sign*4.43,14.32,'E'
 roundTrip([[3.91,-1.41,'E'],[4.23,-1.41,'E'],[4.23,6.29,'E'],[0,6.29,'E']])
 roundTrip([[-1.94,167.52,'i'],[.94,167.52,'i'],[.94,169.39,'i']])
 roundTrip([[3.91,-1.41,'g'],[4.23,-1.41,'g'],[4.23,5.93,'g']])
-roundTrip([[4.23,5.93,'g'],[-4.22,5.93,'g']])
+roundTrip([[4.23,-.33,'g'],[-4.22,-.33,'g'],[-4.22,5.93,'g']])
 roundTrip([[6,13.21,'f'],[6,18.65,'g']])
 roundTrip([[5.1829,-5.46,'g'],[3.91,-5.46,'g'],[3.91,-1.41,'g']])
 // Connect the starboard service approach to the existing after saloon walk.

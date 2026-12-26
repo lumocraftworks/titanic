@@ -30,11 +30,11 @@ try{
        assert(Math.abs(S-s)+L/2<7.34/6-.051)
        assert(hand*X-W/2>4.95+.051&&hand*X+W/2<7.68-.051)
      }
-     for(const speed of [1,3,6]){
-       const lane=hand>0?4.23:4.22,start=hand>0?-1.41:5.93
+     for(const hz of [20,30,60])for(const speed of [1,3,6]){
+       const lane=hand>0?4.23:4.22,start=hand>0?-1.41:-.33
        const p={level:k,x:hand*lane,y:-start}
        function go(u,S=s){
-         const X=hand*u,dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)
+         const X=hand*u,dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*hz)
          for(let i=0;i<steps;i++)walk(p,1,0,Math.atan2(dx,dy),time/steps,speed)
          assert(p.level===k&&Math.hypot(p.x-X,p.y+S)<.001&&clear(p.x,p.y,k),[s,X,S,p.x,-p.y])
        }
@@ -69,4 +69,4 @@ try{
    }
  }
 }finally{useDoorCollision(null)}
-console.log('Four comparative footprint checks, 24 head-to-foot walks and 18 passage returns passed')
+console.log('Four comparative footprint checks, 72 head-to-foot walks and 54 passage returns passed')

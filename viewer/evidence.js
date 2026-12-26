@@ -75,6 +75,13 @@ export function evidence(place,d){
  }else if(title==='D Deck · Starboard recess · use unknown'){
    add('Use','The plan shows an opening just forward of D-43. The space has no clear label. Its use is unknown.',sheetD)
    add('Layout','The comparison supports a separate compartment. Door width, trim and hinge side are estimates.',plans('D'))
+ }else if(title==='G Deck · No. 2 hatch crossing'){
+   add('Access','The inquiry places a single flight to G on the starboard side.',inquiry)
+   add('Route','The comparative plan places a crossing ahead of the hatch. Its width and the shape of the landing are estimates.',plans('G'))
+ }else if(title==='G Deck · Forward third-class cabin'){
+   add('Use','The inquiry gives 26 rooms for 106 people in this compartment. Six trial rooms account for 16 places.',inquiry)
+   add('Layout','The comparative sheet shows open accommodation. Cabin divisions, berth directions and door swings remain provisional.',plans('G'))
+   add('Furnishings','The joint brochure illustrates paired tiers. It does not locate these particular beds.', ['Olympic and Titanic · scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
  }else if(title==='F Deck · No. 2 hatch crossing'){
    add('Access','The inquiry describes the forward starboard stair down to F and a single stair on to G.',inquiry)
    add('Layout','The comparative drawing supports a crossing ahead of No. 2 hatch. Its width and offsets are estimated.',plans('F'))

@@ -1,0 +1,20 @@
+file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
+after-deck-weather,504036,249141,254895,26,-255,27,-175,after-deck-service
+after-deck-service,263668,59068,204600,3,-46,3,-46,
+amidships-deck-main,314297,128972,185325,0,0,2,-90,after-deck-service
+bridge-deck-upper,284366,140182,144184,9,-132,22,1015,after-deck-fit-g19 after-deck-service after-deck-weather amidships-deck-main amidships-deck-prom
+amidships-deck-prom,222374,95906,126468,0,0,4,62,after-deck-service after-deck-weather amidships-deck-main
+bridge-deck-fit-bath4,158700,39229,119471,0,0,0,0,
+bridge-deck-fit-bath5,102186,29978,72208,0,0,0,0,
+bridge-deck-fit-t4,131323,65698,65625,0,0,3,666,bridge-deck-fit-t3
+after-deck-fit-g20,85641,22404,63237,0,0,0,0,
+amidships-deck-fit-c11,93754,34135,59619,0,0,0,0,
+amidships-deck-fit-b13,80310,30652,49658,0,0,0,0,
+bridge-deck-fit-t3,102913,54642,48271,0,0,0,0,
+amidships-deck-fit-b15,77997,30622,47375,0,0,0,0,
+amidships-deck-fit-b14,73123,27567,45556,0,0,3,636,amidships-deck-fit-b13
+after-deck-fit-g19,56542,13901,42641,0,0,0,0,
+bridge-deck-fit-bath6,51902,10342,41560,0,0,0,0,
+amidships-deck-gym,102590,61158,41432,0,0,0,0,
+amidships-deck-fit-c10,57376,21558,35818,0,0,0,0,
+bridge-deck-fit-t5,35995,26379,9616,0,0,1,269,after-deck-weather

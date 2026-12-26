@@ -50,8 +50,10 @@ def subtract(vertices,faces,ports,normals=None,segments=12,*,upper=False,reach=.
                     for hole in buckets.get((hand,key),()))
         for side,s,z,r,face,*splay in candidates:
             slope=splay[0] if splay else 0
+            vertical=splay[1] if len(splay)>1 else 0
+            pad_z=abs(vertical)*reach
             padding=abs(slope)*reach
-            if side!=hand or s+r+padding<=lo or s-r-padding>=hi or z+r<=min(Z) or z-r>=max(Z):continue
+            if side!=hand or s+r+padding<=lo or s-r-padding>=hi or z+r+pad_z<=min(Z) or z-r-pad_z>=max(Z):continue
             if normals is None and not upper and not all(face-.003<=side*x<=face+reach for x in X):continue
             result=[]
             for part in pieces:
@@ -61,7 +63,7 @@ def subtract(vertices,faces,ports,normals=None,segments=12,*,upper=False,reach=.
                     u,v=cos(angle),sin(angle)
                     def distance(i):
                         x,Y,h=vertices[i]
-                        return (-Y-s-(slope*(side*x-face) if slope else 0))*u+(h-z)*v-r*cos(tau/(2*segments))
+                        return (-Y-s-(slope*(side*x-face) if slope else 0))*u+(h-z-(vertical*(side*x-face) if vertical else 0))*v-r*cos(tau/(2*segments))
                     keep,cut=[],[]
                     for i,b in enumerate(inside):
                         a=inside[i-1]
@@ -98,9 +100,16 @@ def cut(q,register,sheer,skin,verts,faces,normals):
         d.add('chalk',rows,[(i,i+1,(i+3)%24,(i+2)%24) for i in range(0,24,2)],True)
     faces=subtract(verts,faces,ports,normals)
     from ports244 import collars
-    direct=collars(q,skin,register,sheer)
-    lined=[port for port in direct if port[4] is not None]
+    direct,raised=collars(q,skin,register,sheer)
+    lined=[port for port in direct if port[4] is not None and port not in raised]
     f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=8)]
+    # 469. Follow the sleeve through both lining faces. Use a finer cut
+    # than the shell octagon for clearance around the inclined iron.
+    inclined=[]
+    for (k,s,z,r,face),lift in raised.items():
+        slope=-lift/(skin.x(s,z)+.030-face+.008)
+        inclined.append((k,s,z+lift+slope*.008,r,face,0,slope))
+    f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],inclined,segments=12)]
     import ports245,ports246,ports247,ports250,ports251,ports255,ports259,ports260,ports263,ports264
     for module in (ports245,ports246,ports247,ports250,ports251,ports255,ports259,ports260,ports263,ports264):
         direct.extend(module.cut(q,skin,register,sheer))

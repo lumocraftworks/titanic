@@ -36,18 +36,19 @@ const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(doors.blocks)
 // Each row gives id, hand, station, diameter (mm), absolute eye x,
 // vertical aim (mm), optional eye station offset and aft aim (mm).
-export async function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,extra=[],wallFactor=1.24,seatedAims={},doorsAt,level=band.toLowerCase()}){
+export async function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,includeRise=false,extra=[],wallFactor=1.24,seatedAims={},doorsAt,level=band.toLowerCase()}){
  const cast=await meshes(extra,Math.max(...marks.map(row=>row[2]))+.5)
  const nearby=doors.leaves.filter(d=>d.level===level&&(doorsAt?doorsAt(d):d.s< -9&&d.s> -12))
  assert.equal(nearby.length,expected[1]/marks.length)
  const table=['id,side,station_m,atlas,room,prior_state,diameter_mm,lining_x,glass_x,eye,eye_x,eye_station,aim_aft_mm,aim_up_mm']
+ if(includeRise)table[0]+=',rise_mm'
  if(scan)table[0]+=',clear_min_mm,clear_max_mm,standing_samples,seated_samples'
  let seated=0,open=0,rays=0,edges=0,relieved=0
  for(const [id,k,s,D,u,up,ds=0,aft=0] of marks){
   const [deck,side,station,X,Z,,,d,mesh]=panes[id-1]
   const [,,,,,atlas,,,,review]=ports.find(row=>+row[0]===id)
   const forward=s< -16.27
-  const [owner,room,face=forward?forwardFace:4.633,matched=forward,added=false]=assignment(s,k,id)
+  const [owner,room,face=forward?forwardFace:4.633,matched=forward,added=false,rise=0]=assignment(s,k,id)
   assert.deepEqual([deck,side,+station,+d,mesh,atlas,review],[band,k<0?'port':'starboard',s,D/1000,'shell.Lights.glass',owner,'Recessed through port'],id)
   const old=previous.find(row=>+row[0]===id)
   if(old){
@@ -63,13 +64,13 @@ export async function verifyWatch({study,band,forwardFace,expected,assignment,ma
   const r=.383*d
   for(let i=0;i<=36;i++){
     const c=Math.cos(i*Math.PI/18),v=Math.sin(i*Math.PI/18)
-    const at=(x,f=i===36?0:.73)=>point(x,r*f*c,r*f*v)
+    const at=(x,f=i===36?0:.73,lift=0)=>point(x,r*f*c,r*f*v+lift)
     const a=at(face-.04),b=at(k*X+.12)
     check(a,b);check(b,a)
     if(i===36)continue
-    const rim=cast(at(face-.04,1.07),at(face+.003,1.07))
+    const rim=cast(at(face-.04,1.07,rise),at(face+.003,1.07,rise))
     assert(rim.some(h=>name(h).endsWith('.Port244.'+band+'.buff')&&Math.abs(k*h.point.x-face+.008)<.001),[id,i,'rim'])
-    const wall=cast(at(face-.04,wallFactor),at(face+.105,wallFactor)).filter(h=>name(h)==='shell.chalk')
+    const wall=cast(at(face-.04,wallFactor,rise),at(face+.105,wallFactor,rise)).filter(h=>name(h)==='shell.chalk')
     for(const x of [face,face+.074])assert(wall.some(h=>Math.abs(k*h.point.x-x)<.001),[id,i,x,'wall'])
     edges++
   }
@@ -102,11 +103,11 @@ export async function verifyWatch({study,band,forwardFace,expected,assignment,ma
       }
       return values
     }
-    const high=samples(p.standing),low=samples(p.seated)
-    assert(high.includes(up)&&high.length>=5,id)
-    slice.push(high[0],high.at(-1),high.length,low.length)
+    const high=samples(p.standing),sitting=samples(p.seated),primary=low?sitting:high
+    assert(primary.includes(up)&&primary.length>=5,id)
+    slice.push(primary[0],primary.at(-1),high.length,sitting.length)
   }
-  table.push([id,side,s.toFixed(2),atlas,room,old?matched?'433 matched':'433 unmatched':added?'new lining':'beyond survey',D,k*face,X,low?'seated':'standing',eyeX,t.toFixed(2),aft,up,...slice].join(','))
+  table.push([id,side,s.toFixed(2),atlas,room,old?matched?'433 matched':'433 unmatched':added?'new lining':'beyond survey',D,k*face,X,low?'seated':'standing',eyeX,t.toFixed(2),aft,up,...(includeRise?[rise*1000]:[]),...slice].join(','))
  }
  assert.deepEqual([seated,open,rays,edges,relieved],expected)
  const file='docs/spaces/sightlines'+study+'.csv',data=table.join('\n')+'\n'

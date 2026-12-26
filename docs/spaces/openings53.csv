@@ -1015,3 +1015,9 @@ X1808,Moving assembly,F,2.95,-5.05,Forward third-class cabin · port,F005 F003,I
 X1809,Moving assembly,F,5.33,-5.05,Forward third-class cabin · port,F005 F003,Inquiry · third class · forward rooms and doorway divisions inferred,945,LowerLeaf,X1811,Matching families
 X1810,Moving assembly,F,2.89,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,933,LowerLeaf,X1808,Matching families
 X1811,Moving assembly,F,5.3367,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,934,LowerLeaf,X1809,Matching families
+X1816,Moving assembly,G,0.4433,4.95,Forward third-class cabin · starboard,G006 G076,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,937,LowerLeaf,X1819,Matching families
+X1817,Moving assembly,G,2.89,4.95,Forward third-class cabin · starboard,G006 G076,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,938,LowerLeaf,X1820,Matching families
+X1818,Moving assembly,G,5.3367,4.95,Forward third-class cabin · starboard,G006 G076,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,939,LowerLeaf,X1821,Matching families
+X1819,Moving assembly,G,0.4433,-4.95,Forward third-class cabin · port,G004 G075,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,976,LowerLeaf,X1816,Matching families
+X1820,Moving assembly,G,2.89,-4.95,Forward third-class cabin · port,G004 G075,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,977,LowerLeaf,X1817,Matching families
+X1821,Moving assembly,G,5.3367,-4.95,Forward third-class cabin · port,G004 G075,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,978,LowerLeaf,X1818,Matching families
