@@ -69,7 +69,7 @@ for(const [lo,hi,x] of [['U','L',-1.22],['E','U',1.22]]){
 // The next flight still descends on the port side. A cut centred on
 // the incoming ladder would accidentally close the F to E ascent.
 for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
- const x=-1.22+i*.08,t=-26+j*.08,z=floor(x,-t,'E')
+ const x=-1.22+i*.08,t=-27.12+j*.08,z=floor(x,-t,'E')
  assert.equal(ray(x,t,z+.04,[0,-1,0],.24).length,0)
  openings++
 }

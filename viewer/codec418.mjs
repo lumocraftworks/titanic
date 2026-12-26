@@ -11,3 +11,7 @@ export const lower426=[
  ...Array.from({length:6},(_,i)=>'amidships-deck-fit-fire'+(7+i))
 ]
 for(const name of lower426)coded418.add(name)
+
+// Study 447. Keep each machinery region independently streamable.
+export const hold447=['bridge-deck-hold','amidships-deck-hold','after-deck-hold']
+for(const name of hold447)coded418.add(name)

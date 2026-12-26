@@ -4,14 +4,17 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {coded418} from './codec418.mjs'
-import {verifyShell} from './pack-shell.mjs'
+import {coded418,hold447} from './codec418.mjs'
+import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
+const trial=process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
+const selected=hold?hold447:coded418
+const warm=hold?4:1,runs=hold?20:5
 const sources=new Map()
-for(const name of coded418){
+for(const name of selected){
  const path=name+'.glb'
  const raw=packNormals(readFileSync('dist/form/'+path))
- const packed=readFileSync('dist/pages/explore/'+path)
+ const packed=trial?await packShell(raw):readFileSync('dist/pages/explore/'+path)
  await verifyShell(raw,packed)
  sources.set('/'+name+'-0',raw)
  sources.set('/'+name+'-1',packed)
@@ -48,16 +51,17 @@ try{
   })
   await page.goto('https://study.invalid/')
   await page.addScriptTag({content:script})
-  for(const name of coded418){
+  for(const name of selected){
    const times=[[],[]]
    let before
-   for(let i=0;i<6;i++)for(const mode of i%2?[1,0]:[0,1]){
+   for(let i=0;i<warm+runs;i++)for(const mode of i%2?[1,0]:[0,1]){
     const {ms,...mesh}=await page.evaluate(p=>window.probe(p),'/'+name+'-'+mode)
     before??=mesh
     assert.deepEqual(mesh,before,name)
-    if(i)times[mode].push(ms)
+    if(i>=warm)times[mode].push(ms)
    }
-   const median=times.map(t=>t.sort((a,b)=>a-b)[2].toFixed(1))
+   const median=times.map(t=>t.sort((a,b)=>a-b)[Math.floor((runs-1)/2)].toFixed(1))
+   if(hold)console.log('P95 ms',width,name,...times.map(t=>t[Math.ceil(.95*runs)-1].toFixed(1)))
    console.log(width,name,before.nodes.length,before.bytes,...median)
   }
   await page.close()

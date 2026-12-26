@@ -18,3 +18,5 @@ def install(ctx):
         add(number,'Wardrobe',7.585,7.900,.065,.675)
         add(number,'Dressing table',7.585,7.975,.795,1.505)
     assert len(nav['fit442'])==18
+    from detail444 import install as basins
+    basins(ctx)

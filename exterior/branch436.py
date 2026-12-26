@@ -22,7 +22,8 @@ def room(w,i):
     w.end(s,x+gap/2,r)
     path=[(6.85,axis),(x,axis)]
     if inner:
-        path.extend([(x,s+sign*.54),(8.57,s+sign*.72),(8.57,LIGHTS[i]),(11.60,LIGHTS[i])])
+        from detail444 import turn
+        path.extend(turn(x,s,sign,LIGHTS[i]))
     else:path.append((x,LIGHTS[i]))
     label=w.room(a,b,l,r,'E-'+str(NUMBERS[i]),path)
     w.opening(s,x,False,sign,label,gap,reverse=not inner)

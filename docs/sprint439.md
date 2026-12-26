@@ -1,6 +1,8 @@
 # Looking over ten E Deck sills
 
-Stand at the end of [E-20](https://rmstitanic.app/explore/?start=ELIGHT439) and switch to the seated view. The light can appear completely dark. Only a narrow ray near the top clears the deep sill, too small to resolve at some screen sizes. At [E-10](https://rmstitanic.app/explore/?start=LINING150) the sill hides the view from the tested seat altogether. All ten lights have clear standing paths.
+> **Update.** [Study 444](sprint444.md) supersedes the seated positions in the four narrow returns. E-20’s former seat now lies inside a washstand. Its new seated view is blocked. The ledger follows the current model.
+
+In the original study, the seated view at the end of [E-20](https://rmstitanic.app/explore/?start=ELIGHT439) could appear completely dark. Only a narrow ray near the top cleared the deep sill, too small to resolve at some screen sizes. At [E-10](https://rmstitanic.app/explore/?start=LINING150) the sill hides the view from the tested seat altogether. All ten lights have clear standing paths.
 
 ![Ten stations showing which rooms reach the shell and where the seated eye meets the sill](plan-439.svg)
 
@@ -12,7 +14,7 @@ At 36.35 m the old partition came within 73 mm of the centre. The [new passage](
 
 ## What a visitor can see
 
-The [ten measurements](spaces/sightlines439.csv) record each aim above the centre in millimetres. The 1.65 m eye clears all ten sleeves. At 1.15 m both passage ends and the four narrow cabin returns have a clear ray. For [E-18](https://rmstitanic.app/explore/?start=ELINING433) back up about 0.9 m before sitting. E-20 is particularly sensitive. From 8.55 m off centre, aim 132 mm above the centre of the pane. A few millimetres higher and the iron rim can hide it.
+The [current ledger](spaces/sightlines439.csv) records each aim above centre in millimetres. The following positions refer to the earlier test. The 1.65 m eye clears all ten sleeves. At 1.15 m both passage ends and the four narrow cabin returns have a clear ray. For [E-18](https://rmstitanic.app/explore/?start=ELINING433) back up about 0.9 m before sitting. E-20 is particularly sensitive. From 8.55 m off centre, aim 132 mm above the centre of the pane. A few millimetres higher and the iron rim can hide it.
 
 In E-10, E-17, E-19 and E-21 the low ray strikes the lining. We also tried offsets up to 180 mm to either side of the sampled eye in 10 mm steps along the line to the glass, skipping occupied points. None of the upper targets from 80 to 145 mm in 1 mm steps cleared the opening. That result covers only those points and angles. It gives no reason to lower the sills or enlarge the glass.
 

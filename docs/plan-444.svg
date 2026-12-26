@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="727" viewBox="0 0 1140 727" role="img" aria-labelledby="title desc">
+<title id="title">The washstand and the turn in E-9</title>
+<desc id="desc">Plan of the new route past berth three and the washstand. The adjacent chart compares the seated vertical sightline before and after fitting seven basins. In E-20 the four previously clear samples are now blocked.</desc>
+<style>
+text{font:16px Arial,sans-serif;fill:#173348}.title{font-weight:bold;font-size:30px}.bold{font-weight:bold}.note{font-size:15px}.teal{fill:#00665a}.rust{fill:#9a4325}.bed{fill:white;stroke:#536d77;stroke-width:1.5}.cab{fill:#bee4d7;stroke:#03645a;stroke-width:1.5}
+</style>
+<rect width="1140" height="727" fill="#faf9f2"/>
+<text x="48" y="52" class="title">E Deck    /    Seven washstands beside the turns to daylight</text>
+<text x="48" y="89">Each washstand uses the compact E-4 width. The doors, berths, partitions and side lights stay in place.</text>
+<text x="48" y="142" class="bold">E-9    ·    Bow to the right, alley above</text>
+<g transform="translate(57 176)">
+<path d="M0 0H409.75V531.3H327.8V272.8L228.8 231H0Z" fill="#eae8de"/>
+<path d="M0 61V0H409.75V531.3H327.8V272.8L228.8 231H0V132.55" fill="none" stroke="#173348" stroke-width="3"/>
+<rect x="7.15" y="7.15" width="67.1" height="34.65" class="cab"/>
+<text x="32" y="30" class="teal bold">W</text>
+<rect x="87.45" y="7.15" width="78.1" height="42.9" class="cab"/>
+<text x="110" y="35" class="teal bold">D.T.</text>
+<rect x="183.15" y="7.15" width="217.14" height="81.51" class="bed"/>
+<text x="273" y="53">1 + 2</text>
+<rect x="5.5" y="143" width="217.14" height="81.51" class="bed"/>
+<text x="109" y="190">3</text>
+<rect x="347.6" y="95.7" width="53.35" height="82.28" class="cab"/>
+<text x="356" y="155" class="teal bold">W.B.</text>
+<path d="M-25 96.8H59.4L79.2 115.5H301.4L312.4 205.7H357.5V448.8" fill="none" stroke="#03645a" stroke-width="3"/>
+<path d="M301.4 115.5H357.5" fill="none" stroke="#9a4325" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="357.5" cy="115.5" r="5" fill="#9a4325"/>
+<circle cx="357.5" cy="205.7" r="5" fill="#03645a"/>
+<path d="M342 531.3H373" stroke="#03645a" stroke-width="8"/>
+<text x="0" y="281" class="bold teal">The route bends past berth 3.</text>
+<text x="0" y="314">The new seated eye is 9.39 m</text>
+<text x="0" y="337">from the centreline. The former</text>
+<text x="0" y="360" class="rust">eye at 8.57 m</text>
+<text x="105" y="360">falls inside the case.</text>
+<text x="0" y="402" class="note">W = wardrobe    ·    D.T. = dressing table</text>
+<text x="0" y="427" class="note">W.B. = wash basin</text>
+<text x="0" y="479" class="bold">Side light at station 32.70 m</text>
+<path d="M225 475L343 527" fill="none" stroke="#173348"/>
+</g>
+<text x="550" y="142" class="bold">Seated view    ·    Clear samples on the vertical centreline</text>
+<text x="550" y="176" class="note">Each step is 1 mm at the pane. Zero marks the centre.</text>
+<rect x="550" y="202" width="30" height="9" fill="#9ba9aa"/>
+<text x="590" y="213" class="note">Previous seat</text>
+<rect x="734" y="202" width="30" height="9" fill="#00665a"/>
+<text x="774" y="213" class="note">New seat</text>
+<path d="M620 253V609M710 253V609M800 253V609M890 253V609M980 253V609" stroke="#d3d8d5"/>
+<path d="M800 253V609" stroke="#788b96"/>
+<g text-anchor="middle" class="note">
+<text x="620" y="242">−100</text><text x="710" y="242">−50</text><text x="800" y="242">0</text><text x="890" y="242">+50</text><text x="980" y="242">+100</text><text x="1070" y="242">+150</text>
+</g>
+<text x="550" y="283" class="bold">E-3</text>
+<rect x="706.4" y="266" width="334.8" height="9" fill="#9ba9aa"/>
+<rect x="755.0" y="279" width="286.2" height="9" fill="#00665a"/>
+<text x="550" y="333" class="bold">E-5</text>
+<rect x="641.6" y="316" width="405.0" height="9" fill="#9ba9aa"/>
+<rect x="668.6" y="329" width="378.0" height="9" fill="#00665a"/>
+<text x="550" y="383" class="bold">E-7</text>
+<rect x="762.2" y="366" width="280.8" height="9" fill="#9ba9aa"/>
+<rect x="821.6" y="379" width="221.4" height="9" fill="#00665a"/>
+<text x="550" y="433" class="bold">E-9</text>
+<rect x="778.4" y="416" width="262.8" height="9" fill="#9ba9aa"/>
+<rect x="843.2" y="429" width="198.0" height="9" fill="#00665a"/>
+<text x="550" y="483" class="bold">E-16</text>
+<rect x="902.6" y="466" width="140.4" height="9" fill="#9ba9aa"/>
+<rect x="1003.4" y="479" width="39.6" height="9" fill="#00665a"/>
+<text x="550" y="533" class="bold">E-18</text>
+<rect x="920.6" y="516" width="124.2" height="9" fill="#9ba9aa"/>
+<rect x="1026.8" y="529" width="18.0" height="9" fill="#00665a"/>
+<text x="550" y="583" class="bold">E-20</text>
+<rect x="1035.8" y="566" width="7.2" height="9" fill="#9ba9aa"/>
+<text x="950" y="588" class="rust bold">Blocked</text>
+<text x="550" y="647">The sill hides the pane in E-20 from the new seated position.</text>
+<text x="550" y="674">The standing eye still reaches the centre in every room.</text>
+</svg>

@@ -322,8 +322,8 @@ D061,D,First-class dining saloon aft · port,plan envelope,8.686,10.95,X387 X909
 D062,D,First-class dining saloon aft · starboard,plan envelope,8.686,10.95,X388 X910,,,,dining group,INQ SB76 S25,112 ft combined length,34.1376 m combined,group total 532 comparative / 554 secondary,1912 chair groups and screen spacing,2026-12-15,2026-12-15
 D063,D,No. 3 uptake and fans,plan envelope,16.25,6.1,,,,,uptake boundary,SB76 S25,,6.10 m assumed breadth,,fan partitions and aft continuation,2026-12-15,
 D064,D,First-class pantry and serving room · starboard,estimate,7.564,5.35,X388 X912 X1058,,,,unreviewed,S18,,,,individual boundaries and access,,
-E001,E,Forepeak stores,plan envelope,13.3708,28,X207 X1536,,,X208,unreviewed,S18,,,,individual boundaries and access,,
-E002,E,Trimmers’ watch · forward,estimate,6.2792,28,,,,X1067,unreviewed,S18,,,,individual boundaries and access,,
+E001,E,Forepeak stores,Inquiry and 14b · upper A fitted · ladder positions inferred,9.7132,28,X207 X1536,,,X208,unreviewed,S18,,,,individual boundaries and access,,
+E002,E,Trimmers’ watch · forward,Inquiry and 14b · upper A fitted · internal division provisional,9.9368,28,,,,X1067,unreviewed,S18,,,,individual boundaries and access,,
 E003,E,Trimmers’ watch · port,estimate,7.4368,14,X237 X238,,,X121 X1067,unreviewed,S18,,,,individual boundaries and access,,
 E004,E,Trimmers’ watch · starboard,estimate,7.4368,14,X250 X251,,,X121,unreviewed,S18,,,,individual boundaries and access,,
 E005,E,Seamen’s quarters,estimate,13.9132,11,,,,X319 X824,unreviewed,S18,,,,individual boundaries and access,,

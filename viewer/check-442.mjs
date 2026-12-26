@@ -19,7 +19,7 @@ for(const key of ['bridge','fine-bridge','shell']){
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{
    const name=o.userData.name??''
-   if(!o.isMesh||!/(\.LowerLeaf\.|\.Berth(416|436)\.|\.E44[12]|^shell\.(deck|chalk|iron)$)/.test(name))return
+   if(!o.isMesh||!/(\.LowerLeaf\.|\.Berth(416|436)\.|\.E44[1246]|^shell\.(deck|chalk|iron)$)/.test(name))return
    const g=o.geometry.clone().applyMatrix4(o.matrixWorld)
    if(sys.bind(group,name,g,o.material))return
    const v=(g.index?g.toNonIndexed():g).attributes.position.array
@@ -91,9 +91,7 @@ try{
    assert(guide,id)
    sys.set(d,true);sys.advance(1)
    for(const speed of [1,3,6])for(const reverse of [false,true]){
-     function walk(points,trial){
-       useDoorCollision(trial?(x,s,k)=>sys.blocks(x,s,k)||
-         (k==='E'&&x>8.43-.21&&x<9.242+.21&&j*(at(b-a)-s)<.565+.21&&j*(at(b-a)-s)>.080-.21):sys.blocks)
+     function walk(points){
        const path=points.slice()
        if(reverse)path.reverse()
        const [x,s,level]=path.shift(),p={x,y:-s,level}
@@ -102,21 +100,21 @@ try{
        }
        return !path.length
      }
-     assert(walk(guide,false),[id,speed,reverse])
+     assert(walk(guide),[id,speed,reverse])
      walks++
      if(number<=2)continue
-     // In-memory comparison only. Same 812 by 485 mm washstand as E-1.
+     // 444 installs compact basins. Retain the original straight path as a negative control.
      const light=guide.at(-1)[1]
-     assert(!walk(guide,true),id)
+     const old=[...guide.slice(0,4),[8.57,light,'E'],guide.at(-1)]
+     assert(!walk(old),id)
      blocked++
-     const other=[...guide.slice(0,-2),[8.57,at(2.74),'E'],[9.46,at(2.84),'E'],[9.46,light,'E'],guide.at(-1)]
-     assert(walk(other,true),[id,speed,reverse])
+     assert(guide.at(-2)[0]>9.35)
      detours++
      assert(Math.abs(light-at(b-a))<.565&&Math.abs(light-at(b-a))>.080)
    }
-   useDoorCollision(sys.blocks)
    sys.set(d,false);sys.advance(1)
  }
 }finally{useDoorCollision(null)}
+assert.deepEqual([walks,blocked,detours],[54,42,42])
 console.log({gap,swing,walks,blocked,detours})
 assert(gap>.015&&swing>.040)

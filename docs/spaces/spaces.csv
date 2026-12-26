@@ -322,8 +322,8 @@ D061,D,First-class dining saloon aft · port,P,98.75,107.436,-14,-3.05,-5.9436,p
 D062,D,First-class dining saloon aft · starboard,P,98.75,107.436,3.05,14,-5.9436,plan envelope,X388 X910
 D063,D,No. 3 uptake and fans,V,98.75,115,-3.05,3.05,-5.9436,plan envelope,
 D064,D,First-class pantry and serving room · starboard,S,107.436,115,3.05,8.4,-5.9436,estimate,X388 X912 X1058
-E001,E,Forepeak stores,H,-36,-22.6292,-14,14,-8.6868,plan envelope,X207 X208 X1536
-E002,E,Trimmers’ watch · forward,C,-22.6292,-16.35,-14,14,-8.6868,estimate,X1067
+E001,E,Forepeak stores,H,-36,-26.2868,-14,14,-8.6868,Inquiry and 14b · upper A fitted · ladder positions inferred,X207 X208 X1536
+E002,E,Trimmers’ watch · forward,C,-26.2868,-16.35,-14,14,-8.6868,Inquiry and 14b · upper A fitted · internal division provisional,X1067
 E003,E,Trimmers’ watch · port,C,-16.35,-8.9132,-14,0,-8.6868,estimate,X121 X237 X238 X1067
 E004,E,Trimmers’ watch · starboard,C,-16.35,-8.9132,0,14,-8.6868,estimate,X121 X250 X251
 E005,E,Seamen’s quarters,C,-8.9132,5,-14,-3,-8.6868,estimate,X319 X824

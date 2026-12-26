@@ -45,8 +45,12 @@ def branch(w,first,axis,front,back):
         w.end(s,x+gap/2,R)
         path=[(6.85,axis),(x,axis)]
         light=(18.05,18.05,23.55,21.70,24.45,26.30,31.75,29.95)[num-1]
-        if inner and num>=3:
-            path.extend([(x,s+sign*.54),(8.57,s+sign*.72),(8.57,light),(11.60,light)])
+        if num==1:
+            # Step inside the moving leaf before turning past the table.
+            path.extend([(x,18.55),(8.565,18.43),(8.565,light)])
+        elif inner:
+            from detail444 import turn
+            path.extend(turn(x,s,sign,light))
         else:path.append((x,light))
         label=w.room(a,b,L,R,'E-'+str(num),path)
         w.opening(s,x,False,sign,label,gap,reverse=num in (4,6,8),sill=.108 if num in (2,4) else .16)

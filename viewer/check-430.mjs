@@ -30,12 +30,12 @@ const cast=(a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)
 const output=['light,station_m,model_envelope,interpretation,lining_x_m,standing_x_m,seated_x_m,seated_aim_above_center_m,seated_clear,standing_clear']
 let rays=0
 for(const [i,[id,s,room,x,which]] of [
- [254,16.25,'E092',10.535,'unassigned'],[257,18.05,'E092',10.535,'E-2'],
+ [254,16.25,'E092',10.915,'unassigned'],[257,18.05,'E092',10.535,'E-2'],
  [285,19.90,'E090',11.30,'first passage'],[296,21.70,'E094',10.90,'E-4'],
  [320,23.55,'E093',11.60,'E-3'],[331,24.45,'E095',11.60,'E-5'],
  [345,26.30,'E096',11.10,'E-6'],[350,28.10,'E042',11.50,'second passage'],
  [370,29.95,'E098',11.10,'E-8'],[390,31.75,'E097',11.60,'E-7'],
- [401,32.70,'E100',8.57,'E-9']
+ [401,32.70,'E100',9.39,'E-9']
 ].entries()){
  const [band,side,S,X,Z,,,diam,mesh]=rows[id-1]
  assert.deepEqual([band,side,+S,mesh],['E','starboard',s,'shell.Lights.glass'])
@@ -50,8 +50,8 @@ for(const [i,[id,s,room,x,which]] of [
  }
  // The seated eye must stand back from a deep sleeve. At three
  // outer berths it sees the upper part of the pane above the sill.
- const seated=[10.535,10.535,9.90,10.78,8.57,8.57,10.80,9.65,10.70,8.57,8.55][i]
- const aim=({401:.060,296:.090,345:.090,370:.120})[id]??0
+ const seated=[10.915,10.535,9.90,10.78,9.39,9.39,10.80,9.65,10.70,9.39,9.39][i]
+ const aim=({254:.070,390:.065,401:.070,296:.090,345:.090,370:.120})[id]??0
  for(const [h,u,dz] of [[p.seated,seated,aim],[p.standing,x,0]]){
    assert(clear(u,-s,'E'),id)
    const eye=new Vector3(u,floor(u,-s,'E')+h,s)

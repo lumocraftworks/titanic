@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">The step above the chain locker</title>
+<desc id="desc">Plan at left showing the E Deck landing, with the starboard ladder from D and the port ladder down to F. Section at right showing the forward offset of bulkhead A and why the old opening would cross the fitted wall.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.h{font-weight:650;font-size:22px}.big{font-weight:700;font-size:29px}.start{text-anchor:start}.note{font-size:14px}.green{fill:#076653;font-weight:600}.rust{fill:#984422;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.faint{stroke:#85969b;stroke-dasharray:5 5}.stair{stroke:#086e5a;stroke-width:3}.plate{stroke:#a34b25;stroke-width:6}.route{stroke:#086e5a;stroke-width:3;stroke-dasharray:6 4}
+</style>
+<rect width="1200" height="700" fill="#faf9f3"/>
+<text class="big start" x="37" y="51">Forward stores · The step in bulkhead A</text>
+<text class="start" x="38" y="87">Stations in metres from the forecastle break. Negative stations lie forward of the break.</text>
+<path d="M574 118V563" stroke="#c0c8c6"/>
+<text class="h start" x="38" y="145">E Deck landing</text>
+<text class="start" x="38" y="175">Bow above · Port left · 75 px/m</text>
+<!-- Station −28.27 at y260, x0 at x290. -->
+<rect x="150.5" y="260" width="279" height="148.74" fill="#d8efe4" stroke="#19384a" stroke-width="4"/>
+<rect x="163.25" y="311" width="70.5" height="70.5" fill="#fff" stroke="#096952" stroke-width="1.5"/>
+<path class="stair" d="M174 319V374M225 319V374M174 325H225M174 335H225M174 345H225M174 355H225M174 365H225"/>
+<path class="stair" d="M355 285V338M408 285V338M355 291H408M355 301H408M355 311H408M355 321H408M355 331H408"/>
+<path class="route" d="M374 311.75H274.25V346.25H236"/>
+<path class="stair" d="M247 340L236 346.25L247 352"/>
+<path d="M198 313V227H90M383 282V227H488"/>
+<text class="green" x="72" y="220">X1536</text><text class="note" x="72" y="249">Down to F</text>
+<text class="green" x="506" y="220">X207</text><text class="note" x="506" y="249">Up to D</text>
+<text x="87" y="352">−27.12</text><text x="487" y="317">−27.58</text>
+<text x="337" y="381">E001</text>
+<path class="plate" d="M50 408.74H530"/>
+<text class="rust" x="290" y="442">Upper A · −26.2868 m</text>
+<text x="290" y="478">E002 · Trimmers’ forward reserve</text>
+<path d="M53 521H128M53 516V526M128 516V526"/>
+<text x="158" y="526">1 m</text>
+<text class="note" x="365" y="526">Modelled panel width 6.40 m</text>
+<text class="h start" x="609" y="145">Longitudinal section</text>
+<text class="start" x="609" y="175">Bow to the left · 60 px/m</text>
+<!-- Station −29 at x652. E deck at y375. -->
+<rect x="814.79" y="375" width="219.46" height="155.45" fill="#e3e8e6"/>
+<path d="M646 210.41H1164M646 375H736.6M793 375H1164M646 530.45H1164"/>
+<path class="faint" d="M814.79 375V531M1034.25 225V375"/>
+<path class="plate" d="M814.79 210.41V375"/>
+<path class="plate" style="stroke-dasharray:7 5" d="M814.79 375H1034.25V546"/>
+<text x="619" y="216">D</text><text x="619" y="381">E</text><text x="619" y="536">F</text>
+<text class="rust" x="929" y="236">Frame 140 → 134</text>
+<path d="M820 260H1029M829 255L820 260L829 265M1020 255L1029 260L1020 265"/>
+<text class="rust" x="925" y="286">≈ 12 ft · 3.66 m</text>
+<text class="green" x="723" y="299">Store side</text>
+<text x="969" y="324">Crew side</text>
+<path class="stair" d="M765 370V530M755 376H775M755 393H775M755 411H775M755 428H775M755 445H775M755 462H775M755 479H775M755 496H775M755 513H775"/>
+<text class="green" x="699" y="456">X1536</text>
+<text x="925" y="446">Chain locker</text><text class="note" x="925" y="472">Profile reference</text>
+<text class="rust" x="1097" y="419">Lower A</text><text class="note" x="1097" y="442">−22.6292 m</text>
+<path class="faint" d="M835 375V349H952"/>
+<text class="note start" x="961" y="354">Old axis −26.00</text>
+<path d="M38 575H1163" style="stroke:#bec8c7"/>
+<text class="start" x="39" y="608">Solid rust shows the fitted E panel. Dashed rust traces the structural step and lower wall from the reference section.</text>
+<text class="start" x="39" y="640">The ladder positions, panel dimensions and extent of the landing are working estimates. The locker is shown for orientation.</text>
+<text class="note start" x="39" y="675">Study 445 · Court exhibit 14b · British inquiry, days 25, 30 and 33 · Harland and Wolff correspondence, 21 July 1910</text>
+</svg>

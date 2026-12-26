@@ -52,7 +52,7 @@ try{
  assert(!clear(d.x,-d.s,k))
  sys.set(d,true)
  sys.advance(1)
- const path=[[8.40,28.10],[8.40,27.16],[8.57,26.98],[8.57,24.45],[11.60,24.45]].map(([x,s])=>[x,s,k])
+ const path=[[8.40,28.10],[8.40,27.16],[8.57,26.98],[8.57,24.96],[9.39,24.86],[9.39,24.45],[11.60,24.45]].map(([x,s])=>[x,s,k])
  for(const speed of [1,3,6])for(const route of [[...path],[...path].reverse()]){
    const p={x:route[0][0],y:-route[0][1],level:k}
    for(let j=0;route.length&&j<400;j++)assert(!stepRoute(p,route,1/30,speed)?.blocked)

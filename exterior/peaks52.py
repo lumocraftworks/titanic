@@ -3,7 +3,7 @@ from math import ceil
 from lower36 import Wing
 
 # Axis, upper landing, stations from C down to G, levels, half breadth.
-ENDS={'L':(-1.22,-.21,[-27.58,-26,-24.42],'LEfg',1.86),
+ENDS={'L':(-1.22,-.21,[-27.58,-27.12,-24.42],'LEfg',1.86),
       'C':(.49,-.55,[216.6,215.04,213.48],'CNhi',1.09)}
 
 def panels(a,b,l,r,x,s):
@@ -15,6 +15,11 @@ def panels(a,b,l,r,x,s):
         yield u,v,x+.47,r
 
 def build(q,nav,box,batches,deck,face):
+    # Study 445. The collision bulkhead steps six 24-inch frames forward
+    # over the chain locker. Lower A retains the fitted inquiry station.
+    upper=round(-22.6292-12*.3048,4)
+    half=3.20
+    nav['peak445']=[upper,half]
     paths=nav['paths52']=[]
     lifts=nav['lifts52']=[]
     for key,(X,U,stations,levels,w) in ENDS.items():
@@ -43,11 +48,19 @@ def build(q,nav,box,batches,deck,face):
             wing=Wing((q,nav,box,batches,deck,face),k,1,2.25)
             t=stations[i+1] if i<2 else s+(1 if fore else -1)
             a,b=min(s,t)-.69,max(s,t)+.69
+            if split:
+                assert t+.47<upper-.037
+                b=upper
+                wing.head=q.levels['U']-q.levels['E']-.085
             wing.area(a,b,-w,w)
             for m,n,l,r in panels(a,b,-w,w,X,t if i<2 else b+1):
                 wing.piece(m,n,l,r,-.085,.085,'deck')
             for j in [-w,w]:wing.side(j,a,b)
-            for j in [a,b]:wing.end(j,-w,w)
+            wing.end(a,-w,w)
+            # The aft end of the E landing meets the fitted upper A panel.
+            # Leave the existing D deck division for separate registration.
+            breadth=half if split else w
+            wing.end(b,-breadth,breadth)
             lifts.append([name+' '+wing.d,k,hi,x,s,u])
             paths.append([[x,s,k],[U,s,k],[U,t,k]])
             ladder(q,nav,box,k,hi,x,s,u)

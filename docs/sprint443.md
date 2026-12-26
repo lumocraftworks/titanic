@@ -16,4 +16,4 @@ The chart measures one vertical slice at each eye position. Off-axis views, the 
 
 ## Recheck the exported rooms
 
-Run `node viewer/check-443.mjs` to compare against the saved baseline. The test includes regional meshes and their streamed sections. The separate mirror check matches all six washstand mirrors to their basin footprints. Inspect the [washstand in E-8](https://rmstitanic.app/explore/?start=EBASIN441) and the [alley-side furniture in E-9](https://rmstitanic.app/explore/?start=ECASE442) at both eye heights.
+The [washstand update](sprint444.md) moved some of the sample points. Run `node viewer/check-443.mjs` to verify the [revised observations](spaces/visibility444.csv) and compare every unchanged eye position with the original baseline. The test includes regional meshes and their streamed sections. The separate mirror check matches all six washstand mirrors to their basin footprints. Inspect the [washstand in E-8](https://rmstitanic.app/explore/?start=EBASIN441) and the [alley-side furniture in E-9](https://rmstitanic.app/explore/?start=ECASE442) at both eye heights.

@@ -121,9 +121,7 @@ X203,1,D,216.5,0,review,Peak ladder · no D landing established,D059 E086,Exhibi
 X204,2,F,216.5,0,proposed,Steering access,E086 F074,inferred,,Confirm opening on plan
 X205,1,F,216.5,0,proposed,Steering access,F074 G068,inferred,,Confirm opening on plan
 X205,2,G,216.5,0,proposed,Steering access,F074 G068,inferred,,Confirm opening on plan
-X208,2,F,-27,0,proposed,Forepeak access,E001 F001,inferred,,Confirm opening on plan
-X209,1,F,-27,0,proposed,Forepeak access,F001 G001,inferred,,Confirm opening on plan
-X209,2,G,-27,0,proposed,Forepeak access,F001 G001,inferred,,Confirm opening on plan
+X209,2,G,-27,0,review,Forepeak access · see X1537,F001 G001,superseded centreline proposal · use fitted ladder,,Superseded forepeak approach · use X1537
 X210,1,G,-27,0,proposed,Forepeak access,G001 Orlop001,inferred,,Confirm opening on plan
 X210,2,Orlop,-27,0,proposed,Forepeak access,G001 Orlop001,inferred,,Confirm opening on plan
 X211,1,Orlop,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm opening on plan

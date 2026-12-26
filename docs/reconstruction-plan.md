@@ -277,3 +277,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Seven outer rooms](sprint441.md) retain three wardrobe positions each. Two have a dressing table where the others have a washstand.
 * [First pair and narrow returns](sprint442.md) keep the access to the lights clear. Recheck the seven paired basin marks with a narrower case.
 * [Twenty views through the ship’s side](sprint443.md) provide a measured baseline at both eye heights for the next furniture changes.
+* [Seven paired washstand positions](sprint444.md) give the narrow returns a walkable turn. E-20 loses a very narrow seated view.
+* [Forepeak landing and collision bulkhead](sprint445.md) follow the forward step above the chain locker. Reconcile the watch rooms with the new boundary.
+* [First branch fittings](sprint446.md) add the E-1 dressing table and E-2 washstand. Seven other candidates still obstruct door swings.
+* [Machinery delivery](sprint447.md) saves 2,397,725 bytes across three independently loaded files. Compare the F Deck files next.

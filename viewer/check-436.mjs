@@ -71,7 +71,9 @@ for(const [i,[u,v,R]] of turns.entries()){
    }
    for(let x=10.2;x<R-.21;x+=.09)ray(wall,x,light,h,0,0,-sign,Math.abs(v-light)-.037)
  }
- for(let x=8.57;x<=11.61;x+=.05)assert(clear(x,-light,'E'))
+ // The 444 case now occupies the original turn at x=8.57.
+ assert(!clear(8.57,-light,'E'))
+ for(let x=9.39;x<=11.61;x+=.05)assert(clear(x,-light,'E'))
  // Two skirting courses and three cornice courses. Five sections per wall.
  for(const [h,d] of [[.07,.016],[.134,.021],[2.296,.016],[2.327,.024],[2.365,.033]]){
    for(let j=0;j<5;j++){

@@ -20,6 +20,7 @@ function publish(file,records){
 function task({id,kind,grade},opening){
  const duplicate={X1175:'X858',X1176:'X859',X1090:'X1530',X1093:'X1529',X1111:'X1531'}[id]
  if(duplicate)return 'Duplicate approach · compare '+duplicate+' before assigning a passage'
+ if(id==='X208'||id==='X209')return 'Superseded forepeak approach · use '+(id==='X208'?'X1536':'X1537')
  if(id==='X1094')return 'Solid wall at former service estimate · enter E-12 via X1779'
  if(['X792','X793'].includes(id))return 'Closed wall between paired doors · exclude from route suggestions'
  if(opening==='Moving assembly')return 'Test leaf travel from both sides'
@@ -228,7 +229,13 @@ export function progress(rows,atlas,csv,add){
      const n=Number(name.slice(2)),outer=[4,6,8,10,17,19,21].includes(n)
      components.push(outer?'S441 · three wardrobes and '+([10,19].includes(n)?'dressing table':'washstand'):n===1?'S442 · wardrobe and washstand':n===2?'S442 · two wardrobes':'S442 · wardrobe and dressing table')
      flags.push('S443 · widths, cabinet depth and joinery estimated')
-     if(!outer&&n!==1)flags.push('S442 · washstand position unresolved')
+     if(!outer)components.push(n<3?'S446 · '+(n===1?'dressing table':'washstand'):'S444 · washstand beside return')
+     if(n===20)flags.push('S444 · sill blocks seated view at revised approach')
+   }
+   const peak445=['E001','E002','F001'].includes(id)
+   if(peak445){
+     components.push('S445 · 12-foot step fitted at E · deck interpretation uncertain')
+     flags.push('S445 · Olympic correspondence and Titanic profile · landing fitted')
    }
    if(crew438)flags.push('S437 · stewardess · bed and fittings unknown')
    if(branch438)flags.push('S438 · open branch · 726 mm clear in model')
@@ -422,6 +429,9 @@ export function progress(rows,atlas,csv,add){
    const studies=[]
    if(forward427||branch427)studies.push('S427','S428','S429','S430')
    if(outer438||forward427)studies.push(...(['E-4','E-8','E-17','E-19'].includes(name)?['S440']:[]),['E-4','E-6','E-8','E-10','E-17','E-19','E-21'].includes(name)?'S441':'S442','S443')
+   if(peak445)studies.push('S445')
+   if((forward427||outer438)&&['E-1','E-2'].includes(name))studies.push('S446')
+   if((forward427||outer438)&&['E-3','E-5','E-7','E-9','E-16','E-18','E-20'].includes(name))studies.push('S444')
    if(study438)studies.push('S438',...(outer438||branch438?['S436']:inner438||crew438?['S437']:[]))
    if(id==='Hold021'){
      studies.push('S340')
@@ -514,7 +524,7 @@ export function progress(rows,atlas,csv,add){
    if(['F007','F011','F013','F020','F021','F030','F039'].includes(id))studies.push('S329')
    if(['C001','D001','E001'].includes(id))studies.push('S311')
    const evidence=[prior,...studies,review239?'S239':'',...['S150','S151','S152','S153','S154','S155','S156','S157','S158','S159','S160','S161','S162','S163','S164','S165','S166','S167','S168','S169','S170','S171','S172','S173','S174','S175','S176','S177','S178','S179','S180','S181','S182','S183','S184','S185','S186','S187','S188','S189','S190','S191','S192','S193','S194','S195','S196','S197','S198','S199','S200','S201','S202','S203','S204','S205','S206','S207','S208','S209','S210','S211','S212','S213','S214','S215','S216','S217','S218','S221','S222','S223','S224'].filter(tag=>[...flags,...components].some(n=>n.startsWith(tag))),local?'S97':'',walk93?'S93':'',local||walk93?'S101':'',study?'S67':'',...['S68','S71','S72','S75','S76','S78','S79','S80','S82','S83','S84','S86','S87','S88','S90','S91','S92','S94','S95','S96','S98','S99','S100','S102','S103','S104','S106','S107','S108','S109','S110','S111','S112','S113','S114','S115','S116','S117','S118','S119','S120','S121','S122','S123','S124','S125','S126','S127','S128','S129','S130','S131','S132','S134','S135','S136','S138','S139','S140','S142','S143','S144','S146','S147','S148'].filter(tag=>components.some(n=>n.startsWith(tag))),passage133?'S133':'',landing137?'S137':'',stairs141?'S141':'',entrance145||review145?'S145':'',entrance149?'S149':'',id==='R36-113'?'S147':'',['R36-141','R36-142'].includes(id)?'S146':''].filter(Boolean).join(' · ')
-   const scope=study438&&!allocation438?'White Star 004 · registered rooms and passages · fitted geometry':forward427||branch427?'White Star plan 004 · branch order and numbered cabins · fitted stations':
+   const scope=peak445?'British inquiry and exhibit 14b · step reconstructed · ladder axes inferred':study438&&!allocation438?'White Star 004 · registered rooms and passages · fitted geometry':forward427||branch427?'White Star plan 004 · branch order and numbered cabins · fitted stations':
      allocation438?'Inquiry · aggregate class count only':peak370?'Inquiry, court profile and comparative D plate · after accommodation and lower store':
      id==='D104'?'Love 006 · compartment entrance · use unknown':
      hatch370?'Projected cargo opening · no passenger entrance':bank?'Comparative D plate · local labels and fitted partitions · Olympic furnishing comparison':
@@ -528,7 +538,7 @@ export function progress(rows,atlas,csv,add){
      a?a[15]:'Confirm partitions, fixtures and individual access',study?.[10],
      tested?.unconfirmed.length?'Unconfirmed approach · '+tested.unconfirmed.join(', '):tested?'Confirm individual positions and working clearances':'',
      ice.includes(id)?'Confirm ice can type, quantity and piping':''].filter(Boolean).join(' · ')
-   const next=crew438?'Find a contemporary stewardess room inventory':
+   const next=peak445?'Check the ladder axes and crew partitions against the chain locker section':crew438?'Find a contemporary stewardess room inventory':
      study438&&!allocation438?'Verify fitted returns and doorway hands against a yard drawing':
      allocation438?'Locate the eight alternate rooms on a dated sailing allocation':
      forward427||branch427?'Verify station offsets, doorway hands and the narrow returns against a yard drawing':
@@ -551,6 +561,7 @@ export function progress(rows,atlas,csv,add){
      hatch370?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:bank||core363||id==='D104'?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf',...(bank?['https://www.rmg.co.uk/collections/objects/rmgc-object-20504','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:['https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])]:
      shelter362?['https://www.encyclopedia-titanica.org/the-electrical-equipment.html','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:steering354?[url,'https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf']:after349?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:access318?['https://titanicinquiry.org/lol/depositions/carlisle1.php']:studies.some(i=>['S289','S291','S292','S297','S298','S299','S320','S326','S328','S337','S345','S346','S353','S357','S360','S361'].includes(i))?[url,'https://shiphistory.org/first-class-deck-plan-steamship-titanic/']:c||study&&d==='B'||studies.includes('S282')?[url]:[]
    if((outer438||inner438)&&['E-12','E-17'].includes(name))citations.push('https://www.encyclopedia-titanica.org/cave-list.html')
+   if(peak445)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq33Arguments03.php','https://catalog.archives.gov/id/5722336','https://www.titanicinquiry.org/BOTInq/BOTInq30Arguments03.php','https://www.titanicinquiry.org/BOTInq/BOTInq25Archer04.php')
    if(forward427||outer438)citations.push('https://shiphistory.org/wp-content/uploads/2022/09/love_art_002.jpg')
    if(forward427||branch427||study438)citations.push('https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg',
      'https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')

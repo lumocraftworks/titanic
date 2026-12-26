@@ -94,3 +94,5 @@ def install(ctx):
         else:
             left,right=(10.616,11.364) if n==4 else (10.65,11.462)
             place(ctx,441,n,'Washstand',left,right,2.425,2.91,'door')
+    from detail446 import install as first_pair
+    first_pair(ctx)

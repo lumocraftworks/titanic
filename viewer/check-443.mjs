@@ -1,5 +1,5 @@
 // Measure the vertical slice visible along each sightline, in the assembled scene.
-import {readFileSync,readdirSync} from 'node:fs'
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {DoubleSide,Vector3,Raycaster} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
@@ -8,7 +8,8 @@ import {glaze219} from './glass219.js'
 import {assets} from './sections.js'
 import {clear,floor,p} from './walk.js'
 const csv=file=>readFileSync(file,'utf8').trim().split('\n').slice(1).map(line=>line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/))
-const path='docs/spaces/visibility443.csv'
+const path='docs/spaces/visibility444.csv'
+const previous=csv('docs/spaces/visibility443.csv')
 
 const panes=csv('docs/spaces/windows28.csv'),ports=csv('docs/spaces/ports237.csv')
 const shell=[],local=[]
@@ -53,9 +54,13 @@ for(const [id,S,atlas,label,a,b] of samples){
      if(hits.every(h=>h.object.material.transparent)&&hits.some(h=>name(h)===mesh))visible.push(mm)
    }
    if(eye==='standing')assert(visible.length,id)
+   const old=previous[table.length-1]
+   assert.deepEqual([id,atlas,label,eye],[old[0],old[2],old[3],old[4]])
+   if(+old[5]===x)assert.deepEqual([visible[0]??'',visible.at(-1)??'',visible.length].map(String),old.slice(-3),[id,eye])
    table.push([id,s.toFixed(2),atlas,label,eye,x,visible[0],visible.at(-1),visible.length].join(','))
  }
 }
 const result=table.join('\n')+'\n'
+if(process.argv.includes('--write444'))writeFileSync(path,result)
 assert.equal(readFileSync(path,'utf8'),result)
 console.log('443 · 12,040 pane samples at forty eye positions')

@@ -28,9 +28,10 @@
 <p id="summary" role="status"></p>
 <table><thead><tr><th>Model group</th><th>Local<br>kB</th><th>Across<br>kB</th><th>Files</th></tr></thead><tbody id="rows"></tbody></table>
 <button id="more">Show more</button>
-<p class="links"><a href="reuse414.csv">Download candidates</a><a href="savings414.csv">Download file comparison</a><a href="codec418.csv">Download compression results</a><a href="blocks426.csv">Download lower deck trial</a></p>
+<p class="links"><a href="reuse414.csv">Download candidates</a><a href="savings414.csv">Download file comparison</a><a href="codec418.csv">Download compression results</a><a href="blocks447.csv">Machinery trial</a><a href="blocks426.csv">Download lower deck trial</a></p>
 <script>
-const [all,files,codec,blocks]=/*register*/
+const [all,files,codec,lower,holds]=/*register*/
+const blocks=[...lower,...holds]
 const get=id=>document.getElementById(id)
 const add=(p,t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;p.append(e);return e}
 const kb=n=>(n/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})
@@ -38,7 +39,7 @@ const sum=i=>files.reduce((n,r)=>n+Number(r[i]),0)
 get('saved').textContent='Shared washstands, tubs, bed frames and wardrobes save '+kb(sum(3))+' kB across '+files.length+' complete files in the gzip comparison. Each walk loads a subset. The site also uses Brotli, so transfer sizes vary.'
 get('reduced').textContent='Encoding positions and indices saves '+kb(codec.reduce((n,r)=>n+Number(r[3]),0))+' kB across '+codec.length+' Brotli files. Groups marked pre-codec include these files. Their candidate estimates overlap with this saving.'
 const trialSum=i=>blocks.reduce((n,r)=>n+Number(r[i]),0)
-get('trial').textContent='Among '+blocks.length+' lower deck files, reusing identical data across files could save '+kb(trialSum(7))+' kB if every dependency were already in memory. These files still load independently.'
+get('trial').textContent='Among '+blocks.length+' lower deck files in two separate trials, reusing identical data across files could save '+kb(trialSum(7))+' kB if every dependency were already in memory. These files still load independently.'
 for(const row of blocks.toSorted((a,b)=>b[7]-a[7])){
  const r=add(get('blocks').querySelector('tbody'),'tr')
  const detail=add(add(r,'td'),'details')

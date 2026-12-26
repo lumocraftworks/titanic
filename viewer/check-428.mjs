@@ -45,7 +45,9 @@ for(const [i,[u,v,R]] of turns.entries()){
      walls++
    }
  }
- for(let x=8.57;x<=11.61;x+=.05){
+ // The 444 case now occupies the original turn at x=8.57.
+ assert(!clear(8.57,-light,'E'))
+ for(let x=9.39;x<=11.61;x+=.05){
    assert(clear(x,-light,'E'))
    near(hit(x,light,.10,0,-1,0,.20).distance,.10,.006)
    near(hit(x,light,.10,0,1,0,2.5).distance,2.28,.006)

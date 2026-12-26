@@ -230,8 +230,11 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,passenger['aftUptake'],a,-r,r,'V|No. 3 uptake and fans')
     one(d,end,a,r,w,'S|First-class pantry and serving room · starboard')
     d='E'
-    full(d,-36,W['A'],'H|Forepeak stores')
-    full(d,W['A'],-16.35,'C|Trimmers’ watch · forward')
+    # Study 445. The upper wall is forward of A at E. The change to
+    # the watch is a reservation only pending its internal subdivision.
+    upper=round(W['A']-12*FT,4)
+    full(d,-36,upper,'H|Forepeak stores')
+    full(d,upper,-16.35,'C|Trimmers’ watch · forward')
     pair(d,-16.35,W['B'],0,14,'C|Trimmers’ watch')
     band(d,W['B'],5,-14,(-3,'C|Seamen’s quarters'),(3,'R|Firemen’s stair and hatch trunk|p|s'),(14,'S|Crew washrooms and lavatories'))
     pair(d,5,12.96,0,14,'S|Third-class forward lavatories|a8')

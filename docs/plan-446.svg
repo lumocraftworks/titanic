@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 780" role="img" aria-labelledby="title desc">
+ <title id="title">E-1 and E-2 on the first starboard branch</title>
+ <desc id="desc">Looking down with the bow right. A dressing table faces the E-1 bed. The E-2 washstand leaves a space from which to see the unassigned light.</desc>
+ <style>
+ text{font:17px system-ui,sans-serif;fill:#15374c}
+ .title{font-size:27px;font-weight:700}.head{font-size:21px;font-weight:700}
+ .small{font-size:14px}.case{fill:#f4d8a7;stroke:#925222;stroke-width:2}
+ .old{fill:#dae4e9;stroke:#658496;stroke-width:1.5}
+ .wall{fill:none;stroke:#15374c;stroke-width:6}
+ .way{fill:none;stroke:#007967;stroke-width:4;stroke-linejoin:round}
+ </style>
+ <rect width="1070" height="780" fill="#fcfbf7"/>
+ <text x="34" y="44" class="title">E-1 and E-2  ·  The first starboard branch</text>
+ <text x="35" y="74">E Deck    /    Study 446</text><text x="511" y="74">Bow →</text>
+ <g class="old">
+  <rect x="153" y="109" width="286" height="108" rx="4"/>
+  <rect x="153" y="362" width="286" height="108" rx="4"/>
+  <rect x="153" y="594" width="286" height="108" rx="4"/>
+  <path d="M85 109h56v89H85z M85 365h56v89H85z M85 607h56v88H85z M535 220h70v118h-70z"/>
+ </g>
+ <path class="case" d="M268 286h103v57H268z M535 447h70v108h-70z"/>
+ <g fill="white" stroke="#658496" stroke-width="2"><ellipse cx="570" cy="279" rx="19" ry="27"/><ellipse cx="570" cy="501" rx="19" ry="27"/></g>
+ <path class="wall" d="M75 240V100H616V703H75V584 M75 337V490 M75 354H616"/>
+ <path stroke="#238ac0" stroke-width="8" d="M263 703h44 M524 703h44"/>
+ <path fill="none" stroke="#397da4" stroke-width="2.5" stroke-dasharray="5 5" d="M546 592V703"/>
+ <g stroke="#958164" stroke-width="2" fill="none">
+  <path d="M75 240h94 M75 490h94"/><path stroke-dasharray="4 4" d="M169 240A94 94 0 0 1 75 334 M169 490A94 94 0 0 1 75 584"/>
+ </g>
+ <path class="way" d="M17 290H213L230 252H474 M17 537H496V592H546"/>
+ <g fill="#007967"><circle cx="474" cy="252" r="6"/><circle cx="546" cy="592" r="6"/></g>
+ <text x="209" y="171" class="head">E-1  ·  1 and 2</text>
+ <text x="239" y="425" class="head">E-2  ·  1</text>
+ <text x="239" y="655" class="head">E-2  ·  3</text>
+ <text x="301" y="320">D.T.</text>
+ <text x="104" y="163">W</text><text x="104" y="416">W</text><text x="104" y="659">W</text>
+ <text x="260" y="733">257</text><text x="480" y="733">254  ·  open question</text>
+ <text x="665" y="123" class="head">E-1   /   Dressing table</text>
+ <text x="665" y="160">The table faces the bed across a</text>
+ <text x="665" y="185">479 mm aisle. Turn toward the bed</text>
+ <text x="665" y="210">after passing the open door.</text>
+ <text x="665" y="286" class="head">E-2   /   Washstand</text>
+ <text x="665" y="323">The basin sits against the forward</text>
+ <text x="665" y="348">wall. The route turns between the</text>
+ <text x="665" y="373">case and the end of berth 3.</text>
+ <text x="665" y="418">The seated eye looks 70 mm above</text>
+ <text x="665" y="443">the centre of light 254. Its original</text>
+ <text x="665" y="468">room assignment remains uncertain.</text>
+ <rect class="case" x="665" y="513" width="26" height="18"/>
+ <text x="708" y="529">New fitting</text>
+ <rect class="old" x="665" y="551" width="26" height="18"/>
+ <text x="708" y="567">Existing fitting</text>
+ <path class="way" d="M665 598h26"/><text x="708" y="604">Tested walking route</text>
+ <path stroke="#15374c" stroke-width="3" d="M665 674v12m0-6h145m0-6v12"/>
+ <text x="827" y="685">1 m</text>
+ <text x="665" y="729" class="small">White Star 004  ·  Model dimensions estimated</text>
+</svg>

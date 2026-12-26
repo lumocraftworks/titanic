@@ -1,5 +1,7 @@
 # E Deck wardrobes, dressing tables and a washstand
 
+> **Update.** [Study 444](sprint444.md) fits the seven deferred washstands with an earlier turn. [Study 446](sprint446.md) revisits the remaining E-1 and E-2 fittings. The trial below records the earlier arrangement.
+
 [Look at E-9 from the aisle](https://rmstitanic.app/explore/?start=ECASE442). Entering from the short passage, the first two fittings along the alley wall are a shallow wardrobe and a dressing table. The frame for berths 1 and 2 comes next. The same order appears in E-3, E-5, E-7, E-16, E-18 and E-20.
 
 ![E-1 and E-2 and a trial detour in E-9](plan-442.svg)

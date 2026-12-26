@@ -748,6 +748,16 @@ for label,k,h,x,s,u in nav['lifts52']:
                               points=[['D',s,0,'U']],grade='superseded direct descent · shared landing'))
         continue
     links.append(dict(kind='ladder',name=label,width=.68,points=[[d[k],s,x,k],[d[h],s,u,h]],grade='model · inferred peak access'))
+# Study 445. Keep old centreline guesses visible for review, with no
+# additional way through the store floors beside the working ladders.
+assert byid['E001']['box'][1]==byid['E002']['box'][0]==nav['peak445'][0]
+byid['E001']['grade']='Inquiry and 14b · upper A fitted · ladder positions inferred'
+byid['E002']['grade']='Inquiry and 14b · upper A fitted · internal division provisional'
+for number,working in ((208,1536),(209,1537)):
+    old=links[number-1]
+    assert old['name']=='Forepeak access' and links[working-1]['kind']=='ladder'
+    old.update(kind='review',name='Forepeak access · see X'+str(working),
+               grade='superseded centreline proposal · use fitted ladder')
 links.append(board)
 # Keep historic IDs on the after set of B hall openings.
 for num in (784,785,786,787,792,793,858,859):

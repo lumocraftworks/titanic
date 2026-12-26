@@ -408,7 +408,7 @@ E083,E,Third-class stern accommodation · starboard,sampled,N,3.9,205.1
 E084,E,After third-class landing,sampled,N,-3.534,203.04
 E085,E,After lavatories,sampled,N,-0.55,215.82
 E086,E,Afterpeak stores,sampled,N,0.49,216.6
-F001,F,Forepeak stores,sampled,f,-1.22,-26
+F001,F,Forepeak stores,sampled,f,-1.22,-27.12
 F002,F,Firemen’s third watch,sampled,f,0,-11.29
 F003,F,Longitudinal alley · port,sampled,f,-4.43,6.422
 F004,F,Longitudinal alley · starboard,sampled,f,4.785,-5.46
@@ -1105,7 +1105,7 @@ E089,E,Starboard gangway compartment · use unknown,sampled,E,8.88,12.713
 C375,C,Starboard bath 85,sampled,C,11.55,132.35
 C376,C,Starboard WC 85,sampled,C,12.42,130.38
 E090,E,E-1 to E-4 branch,sampled,E,7.706,19.9
-E091,E,E-1,sampled,E,8.83,19.31
+E091,E,E-1,sampled,E,8.83,19.306
 E092,E,E-2,sampled,E,10.535,19.283
 E093,E,E-3,sampled,E,8.4,20.491
 E094,E,E-4,sampled,E,10.813,20.464

@@ -1,5 +1,7 @@
 # Eleven views through the forward E Deck side
 
+> **Update.** [Study 444](sprint444.md) moves the seated positions beside the new washstands. [Study 446](sprint446.md) also moves the viewpoint at 16.25 m. The ledger follows the current model.
+
 [Look across E-5 to its light](https://rmstitanic.app/explore/?start=ELIGHT428). The room turns around the end of E-6. A solid partition at station 24.00 m separates the two close lights. The forward one opens into E-3. The one just aft opens into E-5.
 
 ![Forward starboard lights, three different lining widths and seated sightlines in E-5 and E-8](plan-430.svg)

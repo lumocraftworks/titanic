@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {brotliCompressSync,constants} from 'node:zlib'
-import {lower426} from './codec418.mjs'
+import {lower426,hold447} from './codec418.mjs'
 import {packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 const size=b=>brotliCompressSync(b,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
@@ -44,7 +44,11 @@ function trial(source,views,index,seen){
  assert(source.equals(out))
  return [refs.length,files[index].packed-size(patch),owners]
 }
-for(const name of [...lower426].sort()){
+// Keep dependency experiments independent so the original trial stays reproducible.
+for(const [id,group] of [[426,lower426],[447,hold447]]){
+rows.length=files.length=0
+earlier.clear()
+for(const name of [...group].sort()){
  const input=packNormals(readFileSync('dist/form/'+name+'.glb'))
  const data=await packShell(input),index=files.length
  const packed=size(data),before=size(input)
@@ -61,9 +65,10 @@ for(const name of [...lower426].sort()){
  const [both,combined,owners]=trial(data,views,index,earlier)
  rows.push([name,before,packed,before-packed,local,saved,both,combined,[...owners].sort().join(' ')])
 }
-const path='docs/spaces/blocks426.csv'
+const path='docs/spaces/blocks'+id+'.csv'
 const csv='file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies\n'+
  rows.sort((a,b)=>b[3]-a[3]||a[0].localeCompare(b[0])).map(r=>r.join(',')).join('\n')+'\n'
 if(process.argv.includes('--write426')||process.argv.includes('--write414'))writeFileSync(path,csv)
 else assert.equal(readFileSync(path,'utf8'),csv)
 console.log(rows.length,'files, totals',rows[0].slice(1,-1).map((_,j)=>rows.reduce((sum,r)=>sum+r[j+1],0)))
+}
