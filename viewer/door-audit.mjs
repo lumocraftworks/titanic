@@ -28,7 +28,7 @@ function edition({d}){
  if(d.label==="Starboard bath 91"||d.label==="Starboard WC 91")return 407
  if(d.label==="E Deck · Starboard gangway compartment")return 409
  if(d.study===349)return 349
- if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401,407,408,409,410,411,412,413,415,417,419,421,423].includes(d.study))return d.study
+ if([346,353,357,360,361,363,364,365,367,368,369,370,374,378,392,401,407,408,409,410,411,412,413,415,417,419,421,423,432].includes(d.study))return d.study
  if(d.study===331)return 331
  if(d.study===326)return 326
  if(d.study===316)return 316
@@ -58,7 +58,10 @@ const branch413=new Set(['X1753','X1754','X1755','X1756'])
 const baths=new Set(['X525','X526','X527','X528','X529','X530','X574','X575','X576','X577','X578','X579','X580','X581','X563','X564','X1759','X1760','X569','X570','X586','X587','X1745','X1746','X1750','X1751'])
 for(const {d,level,closed,gate} of rows){
  let status='Unresolved',basis='Exterior front, no confirmed destination'
- if([392,408,412,417,421].includes(d.study)){
+ if(d.study===432){
+   status='Partial'
+   basis='Storage only, Olympic lot 470 mirror wardrobe and width, placement inferred'
+ }else if([392,408,412,417,421].includes(d.study)){
    status='Partial'
    basis='Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred'
  }else if(d.kind==='press'||d.family==='ChartLocker'){

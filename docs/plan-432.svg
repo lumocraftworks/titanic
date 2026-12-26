@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500" font-family="system-ui,sans-serif" font-size="16" fill="#1b3948">
+<rect width="820" height="500" fill="#f6f2e9"/>
+<text x="30" y="36" font-size="22" font-weight="bold">B-18 · Mirror wardrobe</text>
+<text x="30" y="65">Olympic lot 470 · 24 inches</text>
+<g transform="translate(49 93)" stroke="#694832" stroke-width="2" fill="#d5ad84">
+<path d="M0 0H110V7H108V357H2V7H0Z"/>
+<rect x="8" y="15" width="94" height="222"/><rect x="18" y="28" width="74" height="195" fill="#a3c1c8"/>
+<path d="M8 243h94v32H8ZM8 276h94v32H8ZM8 309h94v32H8Z"/>
+<path d="M54 125H136M54 294H136"/></g>
+<text x="194" y="222">Mirror door</text><text x="194" y="392">Three drawers</text>
+<text x="378" y="65">Plan · proposed fit, looking down</text>
+<g transform="translate(390 98)" stroke="#1b3948" stroke-width="2">
+<path d="M-25 0H382"/><rect y="5" width="183" height="153" fill="#d5ad84"/>
+<path d="M12 150H170M12 150V308" fill="none" stroke="#a24e31" stroke-width="5"/>
+<path d="M170 150A158 158 0 0 1 12 308" fill="none" stroke="#a24e31" stroke-dasharray="5 4"/>
+<rect x="175" y="165" width="177" height="185" fill="#a3c1c8"/>
+</g>
+<text x="413" y="188">Wardrobe</text><text x="615" y="355">Settee</text>
+<text x="420" y="422">90° swing</text><text x="377" y="480">22 mm minimum clearance in the 3D model</text>
+</svg>

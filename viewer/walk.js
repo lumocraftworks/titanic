@@ -237,6 +237,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['EGATE405','E Deck · Forward starboard gangway',8.18,14.32,Math.PI/2,-.14,'E'],
  ['BGLASS422P','B-36 · Dressing glass',-5.55,45.48,Math.PI/2,-.25,'B'],
  ['BGLASS422S','B-37 · Dressing glass',5.55,45.48,-Math.PI/2,-.25,'B'],
+ ['BCASE432','B-18 · Mirror wardrobe',-5.86,31.80,Math.PI,-.45,'B'],
  ['BDESK425','B-9 · Pedestal dressing table',7.85,23.596,-Math.PI/2,-.43,'B'],
  ['BDESK425P','B-10 · Pedestal dressing table',-7.85,23.596,Math.PI/2,-.43,'B'],
  ['BPRESS417','B-9 · Mirrored wardrobe',8.221,23.31,Math.PI,-.22,'B'],

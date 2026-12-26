@@ -260,3 +260,4 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Twenty E Deck marks](sprint424.md) place the first branch one opening farther aft. Rebuild E-1 to E-8 together with the adjacent reservations, bed frames and light returns. Review the possible E-3 to E-5 opening before adding it.
 * [Pedestal dressing tables](sprint425.md) furnish B-9 and B-10. Depth and drawer arrangement remain estimates.
 * [Lower-deck downloads](sprint426.md) cover 24 additional files. Keep these independent. Measure larger subassemblies against the compressed baseline before introducing new dependencies.
+* [Six narrow B Deck wardrobes](sprint432.md) use the 24-inch case in Olympic lot 470 as a comparison. Placement and handing remain provisional.

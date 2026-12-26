@@ -8,36 +8,38 @@ def knob(p,u,v,z):
     p.rod('buff',(u,v,z),(u,v+.018,z),.007,True,7)
     p.rod('buff',(u,v+.015,z),(u,v+.024,z),.014,True,8)
 
-def wardrobe(p,label,reverse,study=392):
-    # 26 inches including the cornice. Keep the hinge on the outer face
+def wardrobe(p,label,reverse,study=392,inches=26):
+    trim=(26-inches)*.0254
+    # Narrow the case and rails symmetrically, retaining stile and drawer pull spacing.
+    # Keep the hinge on the outer face
     # and the stiles slightly behind it so the return clears at full swing.
     def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
-    box(0,-.242,.05,.624,.026,1.876)
+    box(0,-.242,.05,.624-trim,.026,1.876)
     for i in [-1,1]:
-        box(i*.306,-.003,.05,.028,.456,1.882)
-    box(0,-.006,-.012,.622,.454,.094)
-    box(0,-.006,.632,.626,.454,.038)
-    box(0,-.008,1.911,.643,.480,.048)
-    box(0,-.006,1.959,.6604,.492,.033)
-    p.rod('buff',(-.299,0,1.785),(.299,0,1.785),.013,True,8)
+        box(i*(.306-trim/2),-.003,.05,.028,.456,1.882)
+    box(0,-.006,-.012,.622-trim,.454,.094)
+    box(0,-.006,.632,.626-trim,.454,.038)
+    box(0,-.008,1.911,.643-trim,.480,.048)
+    box(0,-.006,1.959,.6604-trim,.492,.033)
+    p.rod('buff',(-(.299-trim/2),0,1.785),((.299-trim/2),0,1.785),.013,True,8)
     for k in range(3):
         z=.082+.183*k
-        box(0,-.007,z,.578,.444,.178)
-        box(0,.219,z+.016,.539,.014,.146)
+        box(0,-.007,z,.578-trim,.444,.178)
+        box(0,.219,z+.016,.539-trim,.014,.146)
         for i in [-1,1]:knob(p,i*.169,.225,z+.089)
     panel=Parts(p.batches,'GlassPress392',p.section,p.origin+p.left*.230,p.axis[:2])
     panel.origin.z+=.675
-    record(panel,.578,1.231,label+' wardrobe','wardrobe',reverse)
+    record(panel,.578-trim,1.231,label+' wardrobe','wardrobe',reverse)
     leaves[-1].update(level='B',study=study)
-    panel.box('deck',0,-.023,0,.578,.022,1.231,True)
+    panel.box('deck',0,-.023,0,.578-trim,.022,1.231,True)
     for i in [-1,1]:
-        panel.box('deck',i*.259,-.006,0,.060,.012,1.231,True)
+        panel.box('deck',i*(.259-trim/2),-.006,0,.060,.012,1.231,True)
     for z in [0,1.157]:
-        panel.box('deck',0,-.006,z,.458,.012,.074,True)
-    panel.box('iron',0,-.007,.074,.458,.010,1.083,True)
-    plate(panel,-.002,.074,.458,1.083,'Single wardrobe')
+        panel.box('deck',0,-.006,z,.458-trim,.012,.074,True)
+    panel.box('iron',0,-.007,.074,.458-trim,.010,1.083,True)
+    plate(panel,-.002,.074,.458-trim,1.083,'Single wardrobe')
     plates[-1]['hinge']=leaves[-1]['label']
-    knob(panel,-.255 if reverse else .255,0,.421)
+    knob(panel,-(.255-trim/2) if reverse else (.255-trim/2),0,.421)
 
 def table(p,deck):
     def box(u,v,z,l,d,h):p.box('deck',u,v,z,l,d,h,True)
@@ -116,7 +118,11 @@ def furnish(batches,nav,deck,name,inventory):
         # The return beside B-16/17 can take the table alone.
         table(item('Dresser',hand*8.108,26.52,.460,.8382,(0,-hand)),deck)
         return
-    assert abs(span-(.625 if narrow else .815))<.00001,name
+    compact=name in ('B-18','B-19','B-24','B-25','B-30','B-31')
+    if compact:
+        case=item('Wardrobe',hand*5.893,s+direction*.307,.6096,.510,(-direction,0))
+        wardrobe(case,name,hand==direction,study=432,inches=24)
+    assert abs(span-(.650 if compact else .625 if narrow else .815))<.00001,name
     # Study 406. Retain the 33-inch dresser alongside the basin.
     # The 26-inch wardrobe cannot fit the narrower entrance wall.
     if not narrow:

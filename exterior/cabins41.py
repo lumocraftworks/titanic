@@ -73,7 +73,8 @@ def extend(hand,nav,box,batches,deck,part,along,across,room,item,route,shell_pan
                 if not triple:
                     bay=46.7972 if n==38 else edge
                     item(n,'Bed',l+1.085 if n==38 else (l+r)/2,bay-direction*.53,1.97,.8)
-                    item(n,'Sofa',r-.41,t+direction*1.24,.59,1.95,-hand)
+                    if n in (18,24,30):item(n,'Sofa',r-.385,t+direction*1.56,.59,1.95,-hand)
+                    else:item(n,'Sofa',r-.41,t+direction*1.24,.59,1.95,-hand)
                     item(n,'Basin',l+.36,bay-direction*1.39,.52,.66,hand)
                 else:
                     # Twin lowers and a folded Pullman above the inboard bed, clear of the sash.

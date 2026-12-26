@@ -76,7 +76,14 @@ for(const n of [11,12,14,15,18,19,20,21,24,25,26,27,30,31,32,33,36,37]){
  // Across the entrance wall, the existing sofa projects into the depth
  // of a C-12 wardrobe. Measure only the width inboard of the sofa.
  const leaf=nav.leaves.find(d=>d.label===name)
- const [,,sx,ss,w,h]=fixture('Sofa')
+ let [,,sx,ss,w,h]=fixture('Sofa')
+ // Restore the pre-432 settee for the original C-12 comparison.
+ if(['B-18','B-19','B-24','B-25','B-30','B-31'].includes(name)){
+   assert.equal(round(Math.abs(sx)),6465)
+   assert.equal(round(Math.abs(ss-leaf.s)),1560)
+   sx-=Math.sign(sx)*.025
+   ss-=Math.sign(ss-leaf.s)*.320
+ }
  const [,,,,press,depth]=nav.fit28.find(([k,t])=>k==='C-12'&&t==='Press')
  assert(Math.abs(ss-leaf.s)-h/2-.042<depth)
  const gap=round(Math.abs(sx)-w/2-Math.abs(leaf.x)-(leaf.w+.035)/2)

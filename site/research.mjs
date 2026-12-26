@@ -29,7 +29,7 @@ Object.assign(views,{
  411:'start=CLINK411',412:'start=BPRESS412',413:'start=EBRANCH413',414:'start=C69',
  415:'start=CLINK415',416:'start=EBED416B',417:'start=BPRESS417',418:'start=SALOON418',
  419:'start=CLINK419',420:'start=EBRANCH413',421:'start=B07',422:'start=BGLASS422S',
- 423:'start=CLINK423',424:'start=EBRANCH413',425:'start=BDESK425',426:'start=LANE426'
+ 423:'start=CLINK423',424:'start=EBRANCH413',425:'start=BDESK425',426:'start=LANE426',432:'start=BCASE432'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
