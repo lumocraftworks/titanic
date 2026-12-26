@@ -98,7 +98,7 @@ export async function inventory(atlas){
    return k===level&&x===X&&s===S?[k,x,s+.15,.654,.50,'washstand']:
      [k,x-Math.sign(x)*.15,s,.50,.654,'washstand']
  })
- const furniture=[...existing,...nav.fit474.map(row=>[...row,'tiered berth']),...washstands,...forward416,...[...nav.fit437,...nav.fit441,...nav.fit442,...nav.fit444,...nav.fit446].map(([,kind,x,s,w,h])=>['E',x,s,w,h,kind]),...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...nav.wash450,...nav.wash454,...nav.wash458,...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
+ const furniture=[...existing,...[...nav.fit474,...nav.fit478].map(row=>[...row,'tiered berth']),...washstands,...forward416,...[...nav.fit437,...nav.fit441,...nav.fit442,...nav.fit444,...nav.fit446].map(([,kind,x,s,w,h])=>['E',x,s,w,h,kind]),...(nav.fittings63??[]),...(nav.engineers143??[]),...(nav.mess147??[]),...(nav.galley158??[]),...(nav.stores166??[]),...(nav.port170??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Pressing'?'worktable':'tiered berth']),...(nav.seamen171??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.linen167??[]),...(nav.post162??[]),...(nav.post174??[]),...(nav.watch179??[]),...(nav.casing180??[]),...(nav.services181??[]).map(([k,x,s,w,h,n])=>[k,x,s,w,h,n==='Rack'?'rack':'tiered berth']),...(nav.wash163??[]),...nav.wash450,...nav.wash454,...nav.wash458,...(nav.after159??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth']),...(nav.waiters155??[]).map(([k,x,s,w,h])=>[k,x,s,w,h,'tiered berth'])]
  for(const room of atlas.fitted){
    const {id,box:[a,b,l,r],name,deck,door:[ds,dx]}=room
    const lower=id.startsWith('R36-')
@@ -194,7 +194,7 @@ export async function inventory(atlas){
        break
      }
    }
-   const grade=/^R36-(339|34[0-6])$/.test(id)?'Titanic comparison · cabin fit estimated':
+   const grade=/^R36-(339|34[0-9]|35[0-2])$/.test(id)?'Titanic comparison · cabin fit estimated':
      id==='R36-209'?'Inquiry · 44 seamen · tier positions estimated':
      /^R36-21[0-4]$/.test(id)?'Comparative E · sanitary equipment estimated':
      ['R36-337','R36-338'].includes(id)?'Comparative G · wash place proposed':

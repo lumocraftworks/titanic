@@ -1,3 +1,4 @@
+import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
 // Retain the uncut observations from 481e0fe, then rescan every profile light.
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
@@ -41,9 +42,9 @@ for(const [id,deck,side,S,,atlas,,,,method] of ports){
  const [,,,X,Z,w,h]=panes[id-1],k=Math.sign(X),s=+S,x=+X,z=+Z
  const nearest=(u,v)=>cast(new Vector3(x-.01*k,z+v,s+u),new Vector3(x-2.25*k,z+v,s+u),shell).find(h=>name(h).startsWith('shell.'))
  // The post office return still interrupts the perpendicular grid at
- // 246. Preserve that observation and check the actual axis of both
- // inclined sleeves before treating either opening as resolved.
- const mouth=marks473.find(row=>row[0]===+id&&row[7])
+ // 246. Preserve that observation and check the actual axis of all
+ // inclined sleeves before treating any opening as resolved.
+ const mouth=marks473.find(row=>row[0]===+id&&row[7])??marks477.find(row=>row[0]===+id&&row[7])
  if(mouth){
    const [,,,,face,,,shift]=mouth
    let transverse=0
@@ -54,6 +55,16 @@ for(const [id,deck,side,S,,atlas,,,,method] of ports){
      if(fixed&&name(fixed)==='shell.chalk'&&Math.abs(k*fixed.point.x-face-.074)<.005)transverse++
    }
    if(+id===246)assert.equal(transverse,6)
+   continue
+ }
+ // 476. A second wall 1.798 m inside light 121 now closes the
+ // adjacent cabin. Verify that the landing still has the clear lumen.
+ if(+id===121){
+   assert.deepEqual([deck,atlas,method],['G','G078','Lining opened'])
+   for(const u of [-.15,0,.15])for(const v of [-.15,0,.15]){
+     const cabin=nearest(u*w,v*h)
+     assert(name(cabin)==='shell.chalk'&&Math.abs(cabin.point.x-5.957)<.001)
+   }
    continue
  }
  const hit=nearest(0,0)
@@ -90,8 +101,11 @@ const gForward=new Map([[165,215],[168,177],[175,216],[176,178],[184,216],
  [185,178],[195,179],[198,217],[205,232],[214,232],[221,245]])
 // 473. Keep both double-crescent marks in the original review set.
 const court=new Map([[235,247],[237,316],[246,180],[248,249],[268,251],[289,252],[290,180]])
-const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court])
-assert.equal(resolved.size,79)
+// Two F positions lie beyond the old 2.25 m reach (1929, 1932).
+const stern=new Map([[1911,1],[1912,5],[1913,47],[1914,43],[1922,2],[1923,6],[1924,48],
+ [1926,44],[1930,7],[1931,49],[1939,4],[1940,8],[1941,50],[1943,46]])
+const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
+assert.equal(resolved.size,93)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  if(['142','151','156'].includes(row[0])){
@@ -106,7 +120,7 @@ assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,144)
+assert.equal(now.length,130)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -115,13 +129,13 @@ for(const row of baseline){
  const room=fitted.get(+id)
  // Preserve the six old rectangles as the uncut survey found them.
  const former=resolved.get(+id)
- const matches=former===null?[]:former?['R36-'+former]:material==='shell.chalk'&&c==='9'&&+n===1?rooms.filter(r=>r[1]===deck&&+r[4]<=s&&+r[5]>=s&&Math.abs(+r[k>0?7:6]+.037*k-wall)<.005).map(r=>r[0]):[]
+ const matches=former===null?[]:former?['R36-'+String(former).padStart(3,'0')]:material==='shell.chalk'&&c==='9'&&+n===1?rooms.filter(r=>r[1]===deck&&+r[4]<=s&&+r[5]>=s&&Math.abs(+r[k>0?7:6]+.037*k-wall)<.005).map(r=>r[0]):[]
  if(matches.length&&!former)counts[deck]++
  output.push([...row,matches.join('|'),room?'opened':matches.length?'review lining':'inspect separately'].join(','))
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:31,F:41,G:19})
+assert.deepEqual(counts,{E:31,F:35,G:11})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']

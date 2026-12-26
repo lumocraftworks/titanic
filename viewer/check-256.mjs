@@ -1,3 +1,4 @@
+import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
 // A clear central ray misses slivers of lining just inside the angled sleeve.
 // Sample near its perimeter, excluding the retaining ring and moving hardware.
@@ -21,9 +22,9 @@ const lining=scene.children.find(o=>o.userData.name==='shell.chalk')
 lining.material.side=DoubleSide
 lining.geometry.boundsTree=new MeshBVH(lining.geometry)
 lining.raycast=acceleratedRaycast
-const court=marks473.filter(row=>row[7]).map(([id,k,s,d,face,,,shift])=>
- [k,s,+rows[id-1][4],d/1000,'G','court',face,.383*d/1000,shift])
-assert.equal(court.length,2)
+const court=[...marks473,...marks477].filter(row=>row[7]).map(([id,k,s,d,face,,,shift])=>
+ [k,s,+rows[id-1][4],d/1000,rows[id-1][0],'angled',face,.383*d/1000,shift])
+assert.equal(court.length,4)
 let total=0
 for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260,...e263,...fg264,...court]){
  const [row]=rows.filter(([b,,S,x,Z,,,,mesh])=>b===band&&+S===s&&Math.sign(x)===k&&+Z===z&&mesh==='shell.Lights.glass')

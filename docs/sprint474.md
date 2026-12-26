@@ -2,6 +2,8 @@
 
 [Stand between the two stacks in R36-339](https://rmstitanic.app/explore/?start=GBED474). Twelve new two-tier frames occupy the [eight central G Deck cabins](sprint472.md). All eight doors clear the new furniture. The wider check identified **two existing door collisions beside the racquets court**, in R36-248 and R36-249.
 
+> [Study 478](sprint478.md) subsequently revised both aft court leaves and repeated the clearance checks. The results below describe the earlier model.
+
 ![Eight central rooms with berth footprints, pillow ends, guards and swept door paths](plan-474.svg)
 
 ## Reading the berth marks

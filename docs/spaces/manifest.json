@@ -34217,7 +34217,7 @@
   {
    "id": "G004",
    "deck": "G",
-   "name": "Third-class cabins · port and forward reserve",
+   "name": "Third-class cabins · port and side reserve",
    "kind": "C",
    "box": [
     -0.78,
@@ -34227,34 +34227,10 @@
    ],
    "strip": [
     [
-     -8.9132,
-     -6.48,
-     6.48,
-     -13.0463
-    ],
-    [
-     -6.46,
-     -6.48,
-     6.48,
-     -13.1467
-    ],
-    [
-     -6.4599,
-     -6.48,
-     3.29,
-     -13.1467
-    ],
-    [
-     -6.08,
-     -6.48,
-     3.29,
-     -13.1623
-    ],
-    [
-     -6.0799,
+     -4.98,
      -6.48,
      -4.95,
-     -13.1623
+     -13.2073
     ],
     [
      -0.78,
@@ -34280,22 +34256,10 @@
     "X1820",
     "X1821"
    ],
-   "grade": "Inquiry · 26 rooms across B–C · side bays and remaining boundaries inferred",
+   "grade": "Inquiry · 26 rooms across B–C · port branches unresolved",
    "group": "D038",
    "returnBox": [
-    -8.9132,
-    -6.46,
-    -6.48,
-    6.48
-   ],
-   "aftBox": [
-    -6.46,
-    -6.08,
-    -6.48,
-    3.29
-   ],
-   "thirdBox": [
-    -6.08,
+    -4.98,
     -0.78,
     -6.48,
     -4.95
@@ -66664,40 +66628,34 @@
    "name": "Forward third-class stair landing",
    "kind": "R",
    "box": [
-    -6.46,
+    -6.08,
     -0.78,
     3.29,
-    7.0
+    7
    ],
    "strip": [
     [
      -6.46,
-     3.29,
-     6.9472,
+     5.92,
+     7,
      -13.1467
     ],
     [
-     -5.04,
-     3.29,
-     7.0,
-     -13.2048
+     -6.08,
+     5.92,
+     7,
+     -13.1623
     ],
     [
-     -3.62,
+     -6.0799,
      3.29,
-     7.0,
-     -13.263
-    ],
-    [
-     -2.2,
-     3.29,
-     7.0,
-     -13.3211
+     7,
+     -13.1623
     ],
     [
      -0.78,
      3.29,
-     7.0,
+     7,
      -13.3793
     ]
    ],
@@ -66705,9 +66663,16 @@
    "access": [
     "X013",
     "X1813",
-    "X1822"
+    "X1822",
+    "X1837"
    ],
-   "grade": "Inquiry · single flight to F · landing fitted"
+   "grade": "Inquiry · single flight to F · outer return fitted around sidelight",
+   "returnBox": [
+    -6.46,
+    -6.08,
+    5.92,
+    7
+   ]
   },
   {
    "id": "G079",
@@ -66717,19 +66682,19 @@
    "box": [
     -6.08,
     -4.98,
-    -4.95,
+    -6.48,
     3.29
    ],
    "strip": [
     [
      -6.08,
-     -4.95,
+     -6.48,
      3.29,
      -13.1623
     ],
     [
      -4.98,
-     -4.95,
+     -6.48,
      3.29,
      -13.2073
     ]
@@ -66741,9 +66706,14 @@
     "X1824",
     "X1825",
     "X1826",
-    "X1827"
+    "X1827",
+    "X1832",
+    "X1833",
+    "X1834",
+    "X1835",
+    "X1836"
    ],
-   "grade": "Titanic comparison · forward branch to single stair · limits fitted"
+   "grade": "Titanic comparison · port end doorway and passage inferred"
   },
   {
    "id": "G080",
@@ -67040,6 +67010,228 @@
     "X1831"
    ],
    "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G088",
+   "deck": "G",
+   "name": "Third-class cabin abaft B · bay 1",
+   "kind": "C",
+   "box": [
+    -8.84,
+    -6.08,
+    -6.48,
+    -4.17
+   ],
+   "strip": [
+    [
+     -8.84,
+     -6.48,
+     -4.17,
+     -13.0492
+    ],
+    [
+     -7.46,
+     -6.48,
+     -4.17,
+     -13.1058
+    ],
+    [
+     -6.08,
+     -6.48,
+     -4.17,
+     -13.1623
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1832"
+   ],
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
+  },
+  {
+   "id": "G089",
+   "deck": "G",
+   "name": "Third-class cabin abaft B · bay 2",
+   "kind": "C",
+   "box": [
+    -8.84,
+    -6.08,
+    -4.17,
+    -1.97
+   ],
+   "strip": [
+    [
+     -8.84,
+     -4.17,
+     -1.97,
+     -13.0492
+    ],
+    [
+     -7.46,
+     -4.17,
+     -1.97,
+     -13.1058
+    ],
+    [
+     -6.08,
+     -4.17,
+     -1.97,
+     -13.1623
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1833"
+   ],
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
+  },
+  {
+   "id": "G090",
+   "deck": "G",
+   "name": "Third-class cabin abaft B · bay 3",
+   "kind": "C",
+   "box": [
+    -8.84,
+    -6.08,
+    -1.97,
+    -0.44
+   ],
+   "strip": [
+    [
+     -8.84,
+     -1.97,
+     -0.44,
+     -13.0492
+    ],
+    [
+     -7.46,
+     -1.97,
+     -0.44,
+     -13.1058
+    ],
+    [
+     -6.08,
+     -1.97,
+     -0.44,
+     -13.1623
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1834"
+   ],
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
+  },
+  {
+   "id": "G091",
+   "deck": "G",
+   "name": "Third-class cabin abaft B · bay 4",
+   "kind": "C",
+   "box": [
+    -8.84,
+    -6.08,
+    -0.44,
+    1.09
+   ],
+   "strip": [
+    [
+     -8.84,
+     -0.44,
+     1.09,
+     -13.0492
+    ],
+    [
+     -7.46,
+     -0.44,
+     1.09,
+     -13.1058
+    ],
+    [
+     -6.08,
+     -0.44,
+     1.09,
+     -13.1623
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1835"
+   ],
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
+  },
+  {
+   "id": "G092",
+   "deck": "G",
+   "name": "Third-class cabin abaft B · bay 5",
+   "kind": "C",
+   "box": [
+    -8.84,
+    -6.08,
+    1.09,
+    3.29
+   ],
+   "strip": [
+    [
+     -8.84,
+     1.09,
+     3.29,
+     -13.0492
+    ],
+    [
+     -7.46,
+     1.09,
+     3.29,
+     -13.1058
+    ],
+    [
+     -6.08,
+     1.09,
+     3.29,
+     -13.1623
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1836"
+   ],
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
+  },
+  {
+   "id": "G093",
+   "deck": "G",
+   "name": "Third-class cabin abaft B · bay 6",
+   "kind": "C",
+   "box": [
+    -8.84,
+    -6.08,
+    3.29,
+    5.92
+   ],
+   "strip": [
+    [
+     -8.84,
+     3.29,
+     5.92,
+     -13.0492
+    ],
+    [
+     -7.46,
+     3.29,
+     5.92,
+     -13.1058
+    ],
+    [
+     -6.08,
+     3.29,
+     5.92,
+     -13.1623
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1837"
+   ],
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
   }
  ],
  "links": [
@@ -103148,6 +103340,120 @@
    ],
    "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
    "width": 0.71
+  },
+  {
+   "id": "X1832",
+   "name": "Third-class cabin abaft B · bay 1",
+   "kind": "door",
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred",
+   "spaces": [
+    "G088",
+    "G079"
+   ],
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     -6.08,
+     -5.325,
+     "g"
+    ]
+   ]
+  },
+  {
+   "id": "X1833",
+   "name": "Third-class cabin abaft B · bay 2",
+   "kind": "door",
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred",
+   "spaces": [
+    "G089",
+    "G079"
+   ],
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     -6.08,
+     -3.07,
+     "g"
+    ]
+   ]
+  },
+  {
+   "id": "X1834",
+   "name": "Third-class cabin abaft B · bay 3",
+   "kind": "door",
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred",
+   "spaces": [
+    "G090",
+    "G079"
+   ],
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     -6.08,
+     -0.865,
+     "g"
+    ]
+   ]
+  },
+  {
+   "id": "X1835",
+   "name": "Third-class cabin abaft B · bay 4",
+   "kind": "door",
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred",
+   "spaces": [
+    "G091",
+    "G079"
+   ],
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     -6.08,
+     -0.015,
+     "g"
+    ]
+   ]
+  },
+  {
+   "id": "X1836",
+   "name": "Third-class cabin abaft B · bay 5",
+   "kind": "door",
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred",
+   "spaces": [
+    "G092",
+    "G079"
+   ],
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     -6.08,
+     2.19,
+     "g"
+    ]
+   ]
+  },
+  {
+   "id": "X1837",
+   "name": "Third-class cabin abaft B · bay 6",
+   "kind": "door",
+   "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred",
+   "spaces": [
+    "G093",
+    "G078"
+   ],
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     -6.08,
+     4.605,
+     "g"
+    ]
+   ]
   }
  ]
 }

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 830" role="img" aria-labelledby="title desc">
+<title id="title">Six G Deck cabins immediately abaft bulkhead B</title>
+<desc id="desc">Bow right. The six cabins face the transverse passage and stair landing. The port and starboard end rooms have three paired stacks. The starboard landing keeps its outer corner and sidelight.</desc>
+<defs>
+ <rect id="stack" width="97.5" height="29.5" rx="3" fill="#bbceba" stroke="#536b55"/>
+ <g id="door" fill="none">
+  <path d="M0 -17.75V17.75" stroke="#e3f2ed" stroke-width="5"/>
+  <path d="M0 16.875H33.75" stroke="#00685f" stroke-width="2.5"/>
+  <path d="M0 -16.875A33.75 33.75 0 0 1 33.75 16.875" stroke="#00685f" stroke-dasharray="4 3"/>
+ </g>
+</defs>
+<rect width="1010" height="830" fill="#fbfaf6"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#173441">
+<text x="30" y="33" font-size="22" font-weight="bold">G Deck · Six bays abaft B</text>
+<text x="402" y="33">PORT</text><text x="973" y="33" text-anchor="end">BOW →</text>
+<g stroke="#284b5c" stroke-width="2.6">
+ <path d="M149 66H204V686H223V740H67V554.5H149V181H85V142H149Z" fill="#e3f2ed"/>
+ <path d="M204 66H342V686H204ZM204 181.5H342M204 291.5H342M204 368H342M204 444.5H342M204 554.5H342" fill="#f4f1e8"/>
+ <path d="M346 55V729" stroke-width="3.5"/>
+</g>
+<g>
+ <use href="#stack" x="208" y="68.6"/><use href="#stack" x="208" y="149.4"/>
+ <use href="#stack" transform="translate(339 75) rotate(90)"/>
+ <use href="#stack" x="224.25" y="184.1"/><use href="#stack" x="224.25" y="259.4"/>
+ <use href="#stack" x="224.25" y="294.1"/>
+ <use href="#stack" x="224.25" y="412.4"/>
+ <use href="#stack" x="224.25" y="447.1"/><use href="#stack" x="224.25" y="522.4"/>
+ <use href="#stack" x="208" y="557.1"/><use href="#stack" x="208" y="653.9"/>
+ <use href="#stack" transform="translate(339 571.5) rotate(90)"/>
+</g>
+<use href="#door" transform="translate(204 123.75)"/>
+<use href="#door" transform="translate(204 236.5)"/>
+<use href="#door" transform="translate(204 346.75) scale(1 -1)"/>
+<use href="#door" transform="translate(204 389.25)"/>
+<use href="#door" transform="translate(204 499.5)"/>
+<use href="#door" transform="translate(204 620.25)"/>
+<g text-anchor="middle" font-weight="bold">
+ <text x="272" y="130">347</text><text x="272" y="242">348</text>
+ <text x="272" y="352">349</text><text x="272" y="395">350</text>
+ <text x="272" y="505">351</text><text x="272" y="627">352</text>
+</g>
+<path d="M223 554.5V686" stroke="#a45b2d" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M67 619H134V680H67M78 619V680M91 619V680M104 619V680M117 619V680" fill="none" stroke="#284b5c" stroke-width="2"/>
+<text x="28" y="604">Stair to F</text>
+<text x="30" y="111">Port aisle</text>
+<text x="179" y="380" transform="rotate(-90 179 380)" text-anchor="middle" fill="#00685f">Cross passage</text>
+<circle cx="212.5" cy="740" r="5" fill="#00685f"/>
+<path d="M219 741L253 752H288" stroke="#00685f" fill="none"/>
+<text x="298" y="757">Light 121</text>
+<text x="380" y="408" transform="rotate(-90 380 408)" text-anchor="middle">Bulkhead B · model station −8.9132 m</text>
+<path d="M445 78V742" stroke="#bdc9cb"/>
+<g transform="translate(489,109)">
+ <text font-size="21" font-weight="bold">A provisional fit</text>
+ <text y="43">347–352 refer to R36 model rooms.</text>
+ <text y="69">The original cabin numbers are uncertain.</text>
+ <use href="#stack" x="0" y="105"/>
+ <text x="115" y="126">Two berths, one above the other</text>
+ <text y="195" font-weight="bold">Places from port to starboard</text>
+ <text y="238" font-size="27">6 · 4 · 2 · 2 · 4 · 6</text>
+ <text y="274">24 places across six rooms</text>
+ <path d="M0 334H74" stroke="#a45b2d" stroke-width="2" stroke-dasharray="5 5"/>
+ <text x="87" y="340">Former landing wall</text>
+ <text y="384">The inboard part moved 380 mm aft.</text>
+ <text y="410">The stair stayed in place and the landing</text>
+ <text y="436">still reaches the outboard light.</text>
+ <text y="499">The comparison and model disagree about</text>
+ <text y="525">the position of bulkhead B by about 1.5 m.</text>
+ <path d="M0 586V600M0 593H250M50 586V600M250 586V600" stroke="#173441" stroke-width="2"/>
+ <text y="625">0</text><text x="46" y="625">1</text><text x="237" y="625">5 m</text>
+</g>
+<text x="30" y="800">Study 476 · British inquiry and the Titanic panel reproduced by Paul Lee</text>
+<text x="972" y="800" text-anchor="end">STARBOARD</text>
+</g>
+</svg>

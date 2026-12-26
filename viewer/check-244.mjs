@@ -1,3 +1,4 @@
+import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
 import {marks469} from './marks469.mjs'
 import {readFileSync} from 'node:fs'
@@ -30,12 +31,12 @@ for(const f of ['shell',...regions,...regions.map(n=>'fine-'+n)]){
 // Repeat the survey volume on both faces of the newly cut panels. Include
 // nearby detail files so the hinge and ears cannot silently close the bore.
 const rows=csv('windows28')
-let ports=0,probes=0,bunk=0
+let ports=0,probes=0,bunk=0,forward=0
 for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
  // The hospital and forward E–G banks have deeper sleeves than the original survey.
- const court=marks473.find(row=>row[0]===+id)
+ const court=marks473.find(row=>row[0]===+id)??marks477.find(row=>row[0]===+id)
  const lining=court??marks461.find(row=>row[0]===+id)??marks465.find(row=>row[0]===+id)??marks469.find(row=>row[0]===+id)
  const depth=lining?Math.abs(x)-lining[4]+.04:
    band==='G'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.353:4.633)+.04:
@@ -44,7 +45,7 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
    band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:
    band==='E'&&k===1&&[38.15,40,40.9,42.75,44.55,46.4].includes(+s)?+x-12.273:1
  const test=(u,v,dir)=>{
-   // At the two splayed mouths keep the same 3×3 grid at the
+   // At the splayed mouths keep the same 3×3 grid at the
    // exterior and trace it in both directions along the sleeve.
    if(court?.[7]){
      const slope=court[7]/(Math.abs(x)+.038-court[4])
@@ -61,10 +62,19 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
    assert(names.includes('shell.Lights.glass'),[id,s,u,v,names])
    const opaque=hits.filter(r=>!r.object.material.transparent)
    if(opaque.length){
+     // Study 478. The endpost hides three aim points from the room,
+     // 38 mm inboard of the wall. Check the physical opening separately
+     // in 477 from a point between the post and the retaining rim.
+     if(+id===120){
+       assert(k===-1&&band==='G'&&u===.2)
+       assert(opaque.every(r=>r.object.userData.name==='bow.ForwardBerth478.iron'&&Math.abs(r.point.x+6.40519)<.001))
+       forward++
+     }else{
      // A bunk is inboard of the E lining, outside the physical throat.
      assert(+s===130.4&&k===1&&band==='E'&&u===-.2&&v===-.2,[id,s,u,v,names])
      assert(opaque.every(r=>r.object.userData.name==='after.CabinBunk63.deck'&&r.point.x<13.37))
      bunk++
+     }
    }
    probes++
  }
@@ -80,4 +90,5 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
 }
 assert.equal(ports,530)
 assert.equal(bunk,2)
-console.log(ports,'through ports and',probes,'two-way rays plus both retaining edges,',bunk,'room-side bunk occlusions')
+assert.equal(forward,6)
+console.log(ports,'through ports and',probes,'two-way rays plus both retaining edges,',bunk+forward,'room-side bunk occlusions')

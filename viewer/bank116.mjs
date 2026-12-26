@@ -1,3 +1,4 @@
+import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
 import {marks469} from './marks469.mjs'
 import {marks465} from './marks465.mjs'
@@ -24,6 +25,7 @@ const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
  ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise]),
+ ...marks477.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),
  ...marks473.map(([,k,s,d,,,room,shift])=>['G',k,s,d,room,0,shift])
 ].map(([deck,k,s,diameter,room,rise=0,shift=0])=>{
  const mark=original244.find(([hand,t,,D,band])=>hand===k&&t===s&&D===diameter/1000&&band===deck)
@@ -151,7 +153,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
                      !across&&sign<0&&((i===177&&X<7)||(i===172&&X<7.34)) ? .040 : .037
           const checkFace=height=>probe(wall,X+dx*offset,S+ds*offset,height,d*dx,d*ds,0)
           const distance=checkFace(h)
-          if(distance==null&&across&&Math.abs(X)>6){
+          if(distance==null&&across&&(Math.abs(X)>6||registered.some(entry=>entry.room===i))){
             // Only a registered opening may interrupt a lining. Require its
             // pane and check the original face both above and below the bore.
             const z=floor(X+dx*offset,-S,level)+h
@@ -170,10 +172,14 @@ export async function inspectBank(level,ids,regions,margin=.2){
   }
   for(const s of stations){
   const jamb=(s<15.24?'well':s<65?'bridge':s<128?'amidships':s<184?'after':'stern')+'.FixedJamb.LowerLeaf.'
-  for(const sign of [-1,1])for(const offset of [-.422,-.30,0,.30,.422]){
+  // Study 478 jambs begin at 425.5 mm. Probe inside each post, clear
+  // of the running gap, and use the lower header for the 1.97 m ray.
+  const compact=i===248||i===249
+  const edge=compact?.429:.422
+  for(const sign of [-1,1])for(const offset of [-edge,-.30,0,.30,edge]){
     const dx=side?sign:0,ds=side?0:sign
     for(const h of [.008,.18,1.35,1.97,1.99,2.005]){
-      const target=h<.015?jamb+'iron':h>1.975||Math.abs(offset)>w/2?jamb+'chalk':'shell.LowerLeaf.deck'
+      const target=h<.015?jamb+'iron':h>(compact?1.96:1.975)||Math.abs(offset)>w/2?jamb+'chalk':'shell.LowerLeaf.deck'
       const X=x+offset*Math.abs(ds)-.19*dx,S=s+offset*Math.abs(dx)-.19*ds
       const d=probe([target],X,S,h+floor(x,-s,k)-floor(X,-S,k),dx,ds,0,.38)
       assert(d!==undefined,[id,target,h,sign,offset])

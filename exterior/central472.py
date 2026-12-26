@@ -21,8 +21,8 @@ def install(ctx):
     for a,b in [(FRONT,FORE),(FORE,MIDDLE),(MIDDLE,AFT)]:
         for l,r in zip((-4.95,*CUTS),CUTS):
             w.slab(a,b,l,r)
-    w.side(-4.95,FRONT,AFT)
-    w.end(FRONT,-4.95,3.29)
+    # 476. The forward row now forms the opposite wall of the passage.
+    w.side(-4.95,FORE,AFT)
     w.end(MIDDLE,CUTS[0],CUTS[-1])
     for x in CUTS[:-1]:w.side(x,FORE,AFT)
     w.path([(4.23,-1.41),(4.23,-.33),(-4.56,-.33),(-4.56,-5.53),(3.91,-5.53),(3.91,-1.41)])

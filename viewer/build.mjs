@@ -10,7 +10,7 @@ import fs from 'node:fs'
 import {brotliCompressSync,constants} from 'node:zlib'
 import validator from 'gltf-validator'
 import {measureAsset,checkRegions} from './stream-budget.mjs'
-import {assets,sections} from './sections.js'
+import {assets} from './sections.js'
 const read=f=>fs.readFileSync(f,'utf8')
 const staticSite=process.argv.includes('--static')
 const decks=staticSite?JSON.parse(read('dist/form/decks.json')):{}
@@ -46,7 +46,7 @@ for(const name of files){
  measurements.set(name,measureAsset(name,data,report.info.totalTriangleCount,wire))
  const file=name+'.glb'
  fs.writeFileSync(targetDir+file,wire)
- if(name==='shell'||Object.hasOwn(sections,name)||pieces.includes(name)){
+ {
    if(packed)fs.writeFileSync('dist/form/'+file,data)
    // Spend extra build time once for the file fetched by every visitor.
    const compressed=brotli(wire,name==='shell'?11:7)

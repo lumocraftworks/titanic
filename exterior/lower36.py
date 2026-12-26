@@ -79,7 +79,11 @@ class Wing:
         z=self.deck(x,s,self.k)+self.z(s)-self.q.levels[self.k]
         hand=-self.hand if reverse else self.hand
         part=Parts(self.batches,'LowerLeaf',zone(s),(x,s,z),(0,1) if along else (hand,0))
-        door(part,w-.035,1.96,sill=sill)
+        if self.k=='g' and self.hand<0 and not along and sign>0 and label.endswith(' · Third-class room by court'):
+            from door478 import compact
+            compact(part,w-.035,1.96)
+        else:
+            door(part,w-.035,1.96,sill=sill)
         if self.k=='E' and label.endswith(' · Trimmers’ watch'):
             seat=Parts(self.batches,'WatchSeat179',zone(s),(x,s,z),(0,1))
             seat.box('iron',0,.075,-.026,w+.125,.18,.027,True)

@@ -56,3 +56,8 @@ export const shared475=[
  ...Array.from({length:9},(_,i)=>'amidships-deck-fit-b'+(16+i))
 ]
 for(const name of shared475)coded418.add(name)
+
+// Fine geometry retains Blender's full-precision source normals.
+// The two largest packs stay on the normal GLB parser pending a split.
+export const fine479=['fine-bow','fine-well','fine-stern','fine-amidships']
+for(const name of fine479)coded418.add(name)

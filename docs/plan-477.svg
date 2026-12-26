@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 655" role="img" aria-labelledby="title desc">
+<title id="title">Sixteen third-class cabin windows beside No. 6 hatch</title>
+<desc id="desc">Schematic comparison of the four rows. The two second F Deck openings have different exterior stations and meet the same inside station. The lower plan shows how to reach the light in G Deck cabin R36-008 by closing the door.</desc>
+<rect width="970" height="655" fill="#fbf9f0"/>
+<g font-family="Arial,sans-serif" font-size="17" fill="#15354a">
+<text x="38" y="43" font-weight="bold" font-size="25">No. 6 hatch  /  Sixteen standing views under the stern</text>
+<text x="38" y="76">Looking along each row toward the stern. Numbers identify the glass in the window register.</text>
+<g text-anchor="middle" fill="#5b6872">
+<text x="260" y="118">196.00 m</text><text x="451" y="118">197.65–197.70</text>
+<text x="643" y="118">199.35</text><text x="833" y="118">201.00–201.05</text>
+</g>
+<path stroke="#c4cbc5" d="M260 129V348M451 129V348M643 129V348M833 129V348"/>
+<path stroke="#69808b" d="M185 158H926M185 208H926M185 273H926M185 323H926"/>
+<text x="38" y="164">F · Port</text><text x="38" y="214">F · Starboard</text>
+<text x="38" y="279">G · Port</text><text x="38" y="329">G · Starboard</text>
+<g font-size="16" text-anchor="middle" font-weight="bold" fill="#faf9f0">
+<rect x="228" y="142" width="64" height="32" rx="12" fill="#116c65"/><text x="260" y="164">1911</text><rect x="416" y="142" width="64" height="32" rx="12" fill="#a04c25"/><text x="448" y="164">1922</text><rect x="611" y="142" width="64" height="32" rx="12" fill="#116c65"/><text x="643" y="164">1929</text><rect x="798" y="142" width="64" height="32" rx="12" fill="#116c65"/><text x="830" y="164">1939</text>
+<rect x="228" y="192" width="64" height="32" rx="12" fill="#116c65"/><text x="260" y="214">1914</text><rect x="422" y="192" width="64" height="32" rx="12" fill="#a04c25"/><text x="454" y="214">1926</text><rect x="611" y="192" width="64" height="32" rx="12" fill="#116c65"/><text x="643" y="214">1932</text><rect x="804" y="192" width="64" height="32" rx="12" fill="#116c65"/><text x="836" y="214">1943</text>
+<rect x="228" y="257" width="64" height="32" rx="12" fill="#116c65"/><text x="260" y="279">1912</text><rect x="416" y="257" width="64" height="32" rx="12" fill="#116c65"/><text x="448" y="279">1923</text><rect x="611" y="257" width="64" height="32" rx="12" fill="#116c65"/><text x="643" y="279">1930</text><rect x="798" y="257" width="64" height="32" rx="12" fill="#116c65"/><text x="830" y="279">1940</text>
+<rect x="228" y="307" width="64" height="32" rx="12" fill="#116c65"/><text x="260" y="329">1913</text><rect x="416" y="307" width="64" height="32" rx="12" fill="#116c65"/><text x="448" y="329">1924</text><rect x="611" y="307" width="64" height="32" rx="12" fill="#116c65"/><text x="643" y="329">1931</text><rect x="798" y="307" width="64" height="32" rx="12" fill="#116c65"/><text x="830" y="329">1941</text>
+</g>
+<text x="38" y="379" fill="#116c65">Green · Straight opening</text>
+<text x="308" y="379" fill="#a04c25">Rust · Inner centre at 197.760 m to clear the washstand rail</text>
+<path d="M38 406H932" stroke="#bcc8ca"/>
+<text x="38" y="444" font-size="21" font-weight="bold">Getting to light 1940</text>
+<text x="38" y="479">1. Enter from the alley.</text>
+<text x="38" y="513">2. Move 650 mm aft and close the door.</text>
+<text x="38" y="547">3. Walk forward and look out over the bunk.</text>
+<text x="38" y="598">R36-008 · Port side · Schematic plan</text>
+<text x="38" y="624">The dashed arc shows the door swing.</text>
+<path stroke="#16384c" stroke-width="5" fill="none" d="M635 444H540V577H621M749 577H912V444H667"/>
+<path d="M635 444H667" stroke="#11776e" stroke-width="8"/>
+<rect x="560" y="458" width="330" height="38" fill="#e3d4b8"/>
+<text x="695" y="482">Bunk</text>
+<path d="M621 577V504M621 577H749" stroke="#a04c25" stroke-width="3"/>
+<path d="M621 504Q748 504 749 577" fill="none" stroke="#a04c25" stroke-dasharray="6 4"/>
+<path d="M685 624V542H836M836 542H651V444" fill="none" stroke="#11776e" stroke-width="3"/>
+<g fill="#11776e"><circle cx="685" cy="612" r="13"/><circle cx="836" cy="542" r="13"/><circle cx="651" cy="542" r="13"/></g>
+<g fill="white" text-anchor="middle"><text x="685" y="618">1</text><text x="836" y="548">2</text><text x="651" y="548">3</text></g>
+<text x="801" y="621">Aft →</text>
+</g></svg>

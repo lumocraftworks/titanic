@@ -77,6 +77,20 @@ def collars(q,skin,register,sheer):
         (-1,18.95):(10.373,.22,0), (-1,20.80):(10.373,.22,-.060),
         (1,20.80):(10.123,.22,0)
     }
+    # 476. The new outer rooms have three existing profile marks.
+    # The fourth at -6.25 starboard already opens into the landing.
+    forward_rooms={(1,-8.55):5.883,(-1,-7.80):6.443,(-1,-6.25):6.443}
+    # 477. Pair only the ordinary circles. The low double-crescent
+    # marks at 196.85 and 196.90 are unresolved. Align both F mouths
+    # at 197.760 to clear the washstand rails without shifting glass.
+    stern={}
+    for k in (-1,1):
+        for deck,wide,narrow,d in [('F',6.833,5.903,.25),('G',5.953,5.003,.23)]:
+            stbd=deck=='F' and k>0
+            stern[deck,k,196]=(wide,d,0)
+            stern[deck,k,197.70 if stbd else 197.65]=(wide,d,(.060 if stbd else .110) if deck=='F' else 0)
+            stern[deck,k,199.35]=(narrow,d,0)
+            stern[deck,k,201.05 if stbd else 201]=(narrow,d,0)
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -107,12 +121,21 @@ def collars(q,skin,register,sheer):
                 expected=schedule[hand].pop(s)
                 assert note=='clear' and d==expected
                 face=forward if s< -16.27 else 4.633
-        if band=='G' and (hand,s) in court:
+        if band=='G' and (hand,s) in forward_rooms:
+            face=forward_rooms.pop((hand,s))
+            assert note=='clear' and d==.23
+        if (band,hand,s) in stern:
+            face,expected,aft=stern.pop((band,hand,s))
+            assert note=='clear' and d==expected
+            prepared.append(row+[face,.383*d,aft])
+        elif band=='G' and (hand,s) in court:
             face,expected,aft=court.pop((hand,s))
             assert note=='clear' and d==expected
             prepared.append(row+[face,.383*d,aft])
         else:
             prepared.append(row+[face])
+    assert not forward_rooms,forward_rooms
+    assert not stern,stern
     assert not court,court
     assert not watches,watches
     assert not seamen,seamen
@@ -130,7 +153,7 @@ def collars(q,skin,register,sheer):
         shift=row[8] if len(row)>8 else 0
         lift=rise469(row[4],hole[1],hole[4])
         if shift or lift:offsets[hole]=(shift,lift)
-    assert len(offsets)==6
+    assert len(offsets)==8
     return holes,offsets
 
 def make(q,skin,register,sheer,marks):

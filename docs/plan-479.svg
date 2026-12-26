@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 492" font-family="system-ui,sans-serif" fill="#152f40">
+<title>Six optional files before and after encoding</title>
+<rect width="860" height="492" fill="#f8f5eb"/>
+<text x="34" y="44" font-weight="bold" font-size="24">Fine details · Brotli transfer per file</text>
+<g font-size="16">
+<text x="34" y="81" fill="#176463">■ With Meshopt</text><text x="194" y="81" fill="#536676">■ Original</text><text x="802" y="81" text-anchor="end">Trial saving</text>
+<text x="34" y="121">fine-after · deferred</text>
+<rect x="260" y="106" width="389.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="106" width="164.4" height="20" fill="#176463"/>
+<text x="802" y="121" text-anchor="end">1,623,267</text>
+<text x="34" y="169">fine-amidships</text>
+<rect x="260" y="154" width="245.2" height="20" fill="#97a9b5"/>
+<rect x="260" y="154" width="85.4" height="20" fill="#176463"/>
+<text x="802" y="169" text-anchor="end">1,150,660</text>
+<text x="34" y="217">fine-bow</text>
+<rect x="260" y="202" width="64.0" height="20" fill="#97a9b5"/>
+<rect x="260" y="202" width="33.4" height="20" fill="#176463"/>
+<text x="802" y="217" text-anchor="end">219,844</text>
+<text x="34" y="265">fine-bridge · deferred</text>
+<rect x="260" y="250" width="402.2" height="20" fill="#97a9b5"/>
+<rect x="260" y="250" width="213.4" height="20" fill="#176463"/>
+<text x="802" y="265" text-anchor="end">1,358,944</text>
+<text x="34" y="313">fine-stern</text>
+<rect x="260" y="298" width="163.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="298" width="84.9" height="20" fill="#176463"/>
+<text x="802" y="313" text-anchor="end">567,840</text>
+<text x="34" y="361">fine-well</text>
+<rect x="260" y="346" width="58.7" height="20" fill="#97a9b5"/>
+<rect x="260" y="346" width="29.4" height="20" fill="#176463"/>
+<text x="802" y="361" text-anchor="end">210,994</text>
+<text x="34" y="464">Four delivered changes · 2,149,338 bytes saved at equal Brotli quality</text></g></svg>

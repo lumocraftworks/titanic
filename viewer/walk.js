@@ -538,6 +538,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['GCAB476','G Deck · Forward six cabins',-4.56,-5.53,-.94,-.06,'g'],
+ ['GPORT477','G Deck · Port stern cabin light',-3.86,201,-Math.PI/2,-.03238,'i'],
+ ['GCLEAR478','G Deck · Port court cabin door',-9.406,14.235,Math.PI,-.35,'g'],
  ['GCORE472','G Deck · Central cabin passage',3.91,-5.53,-Math.PI/2,0,'g'],
  ['GPOST473','G Deck · Sea post office light',7.35,15.70,1.46733,-.07689,'g'],
  ['GBED474','G Deck · Central cabin bunks',-3.07,-4.16,Math.PI,-.36,'g'],
@@ -843,7 +846,7 @@ export function zone(x,y,level='W'){
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
- if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-4.95&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
+ if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-6.48&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=4.95)return 'G Deck · No. 2 hatch crossing · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'

@@ -21,9 +21,9 @@ const list=doors.map(d=>{
  return {id,d,v:[]}
 })
 assert.deepEqual(new Set(list.map(t=>t.id)),new Set([...census,...aft]))
-assert.equal(list.length,122)
+assert.equal(list.length,128)
 const parts=new Map()
-const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474)\./
+const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474|Forward(Berth|Edge)478)\./
 const names=new Set()
 for(const region of ['shell','bow','well','bridge','amidships','after','stern']){
  for(const pack of region==='shell'?[region]:[region,'fine-'+region]){
@@ -63,7 +63,7 @@ for(const region of ['shell','bow','well','bridge','amidships','after','stern'])
    })
  }
 }
-for(const name of ['CabinBunk63','ThirdBerth59','CentralBerth474','CentralEdge474','BasinMirrorWash63','ThirdWash59','Berth370','Berth374','Edge131'])assert(names.has(name),name)
+for(const name of ['CabinBunk63','ThirdBerth59','CentralBerth474','CentralEdge474','ForwardBerth478','ForwardEdge478','BasinMirrorWash63','ThirdWash59','Berth370','Berth374','Edge131'])assert(names.has(name),name)
 
 function mesh(v){
  const g=new BufferGeometry()
@@ -81,7 +81,7 @@ for(const {d,id,v} of list){
  for(let i=0;i<p.length;i+=3){
    assert(Math.hypot(p[i]-d.hx,p[i+2]-d.hs)<1.30&&p[i+1]>d.z-.20&&p[i+1]<d.z+2.15,id)
  }
- if(!v.length){assert(!(id>=339&&id<=346));distant++;continue}
+ if(!v.length){assert(!(id>=339&&id<=352));distant++;continue}
  const panel=mesh(p),furniture=mesh(v)
  let first=null,gap=Infinity
  for(let j=0;j<=180;j++){
@@ -94,7 +94,7 @@ for(const {d,id,v} of list){
  }
  if(first!==null)held.push([id,first])
  else assert(gap>.01,[id,gap])
- if(id>=339&&id<=346){
+ if(id>=339&&id<=352){
    gaps.push(gap)
    // At 90° each complete moving triangle must stay on the hinge
    // side of the visitor's 420 mm straight path through the opening.
@@ -108,10 +108,9 @@ for(const {d,id,v} of list){
    body.push(margin)
  }
 }
-// The two aft court leaves are outstanding defects. Keep their first
-// contacts explicit so a regression or correction changes the report.
-assert.deepEqual(held,[[248,81.5],[249,81.5]])
-assert.equal(gaps.length,8)
+// Study 478 corrects the aft court leaves and adds the six bays abaft B.
+assert.deepEqual(held,[])
+assert.equal(gaps.length,14)
 assert(Math.min(...gaps)>.01)
 
 const near=(a,b,t=.0001)=>assert(Math.abs(a-b)<t,[a,b])

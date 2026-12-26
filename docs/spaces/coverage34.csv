@@ -485,7 +485,7 @@ F074,F,Afterpeak stores,sampled,h,0.49,215.04
 G001,G,Forepeak store and chain space,sampled,g,-1.22,-24.42
 G002,G,Leading firemen · port,sampled,g,-2.93,-17.178
 G003,G,Greasers · starboard,sampled,g,2.93,-17.159
-G004,G,Third-class cabins · port and forward reserve,sampled,g,-5.16,0.443
+G004,G,Third-class cabins · port and side reserve,sampled,g,-5.16,0.443
 G005,G,No. 2 hatch clearance,void,,,
 G006,G,Third-class accommodation · berth divisions uncertain,sampled,g,5.165,0.443
 G007,G,First-class baggage · port,sampled,g,-3.91,7.41
@@ -1169,3 +1169,9 @@ G084,G,Central third-class cabin · aft row 1,sampled,g,-3.07,-1.0
 G085,G,Central third-class cabin · aft row 2,sampled,g,-0.865,-0.946
 G086,G,Central third-class cabin · aft row 3,sampled,g,-0.015,-1.026
 G087,G,Central third-class cabin · aft row 4,sampled,g,2.19,-0.973
+G088,G,Third-class cabin abaft B · bay 1,sampled,g,-5.325,-6.307
+G089,G,Third-class cabin abaft B · bay 2,sampled,g,-3.07,-6.307
+G090,G,Third-class cabin abaft B · bay 3,sampled,g,-0.865,-6.254
+G091,G,Third-class cabin abaft B · bay 4,sampled,g,-0.015,-6.334
+G092,G,Third-class cabin abaft B · bay 5,sampled,g,2.19,-6.281
+G093,G,Third-class cabin abaft B · bay 6,sampled,g,4.605,-6.334

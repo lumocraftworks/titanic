@@ -118,7 +118,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    const url=name+'.glb'
    const options={signal,priority:name in fine?'low':'high'}
    if(retry.has(name))options.cache='reload'
-   if(compressed&&!(name in fine)){
+   if(compressed){
      try{
        const response=await fetch(url+'.br',options)
        if(response.ok&&response.body){

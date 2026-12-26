@@ -10,7 +10,7 @@ import {doorSystem} from './doors.js'
 
 const csv=file=>readFileSync('docs/spaces/'+file+'.csv','utf8').trim().split('\n').slice(1).map(line=>line.split(','))
 const panes=csv('windows28'),ports=csv('ports237'),previous=csv('lining433')
-export async function meshes(extra,aftLimit){
+export async function meshes(extra,aftLimit,inspect){
  const objects=[]
  for(const pack of ['shell','bow','fine-bow',...extra]){
   const b=readFileSync('dist/form/'+pack+'.glb')
@@ -29,6 +29,7 @@ export async function meshes(extra,aftLimit){
     objects.push(m)
   })
  }
+ inspect?.(objects)
  return (a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
 }
 export const name=hit=>hit.object.userData.name||hit.object.parent.userData.name

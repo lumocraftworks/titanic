@@ -204,15 +204,20 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
             deck(l,a,b,L,x-run/2);deck(l,a,b,x+run/2,R)
             barrier(l,c-1.22,x-run/2,a+.21,b-.21)
         else:
-            deck(l,lo,hi,L,R)
+            if l=='g' and u<0:
+                # 476. The last cabin steps into the landing inboard of
+                # the existing light. Leave the stair and its axis alone.
+                from forward476 import FRONT,RETURN
+                deck(l,FRONT,hi,L,R)
+                deck(l,lo,FRONT,RETURN,R)
+            else:deck(l,lo,hi,L,R)
             barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
         for x in [L,R]:
             if l=='g' and u<0 and x==L:
                 # 472. The cross passage opens onto the lower landing.
                 from central472 import FRONT,FORE
-                for start,end in [(lo,FRONT),(FORE,hi)]:
-                    panel(x,start,end,.08,z,h)
-                    barrier(l,x-.04,x+.04,start,end)
+                panel(x,FORE,hi,.08,z,h)
+                barrier(l,x-.04,x+.04,FORE,hi)
                 panel(x,FRONT,FORE,.08,z+2.03,h-2.03)
             elif l=='E' and u<0 and x==L:
                 # Leave a transverse entrance to the seamen’s passage.
@@ -240,7 +245,10 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
                 panel(x,204.56,205.64,.08,z+2.06,h-2.06)
             else:panel(x,lo,hi,.08,z,h)
         for s in [lo,hi]:
-            if (l in ('E','f','g') and u<0 and s==hi) or (u>0 and (l=='f' or l=='E' and s==lo)):
+            if l=='g' and u<0 and s==lo:
+                panel((RETURN+R)/2,s-.04,s+.04,R-RETURN,z,h)
+                barrier(l,RETURN,R,s-.04,s+.04)
+            elif (l in ('E','f','g') and u<0 and s==hi) or (u>0 and (l=='f' or l=='E' and s==lo)):
                 x=4.27 if u<0 else (4.43 if c>0 else -4.43)
                 for y,t in [(L,x-.54),(x+.54,R)]:panel((y+t)/2,s-.04,s+.04,t-y,z,h)
                 panel(x,s-.04,s+.04,1.08,z+2.05,h-2.05)

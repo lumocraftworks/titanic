@@ -54,7 +54,10 @@ for(const file of assets){
      for(let i=start;i<end;i+=3){
        if(d.roundLight!==undefined&&d.kind!=='front'&&Math.abs(original[i+1]-d.z-.75)<.0001){
          const depth=Math.abs((original[i]-d.x)*d.us-(original[i+2]-d.s)*d.ux)
-         const face=Math.abs(depth-.099)<.0001?1:Math.abs(depth-.032)<.0001?2:0
+         // Study 478 keeps both applied rails on a thinner core with the pivot at one face.
+         const compact=d.label==='G Deck · Third-class room by court'&&Math.abs(d.s-14.685)<.0001
+         const [front,back]=compact?[.010,.038]:[.099,.032]
+         const face=Math.abs(depth-front)<.0001?1:Math.abs(depth-back)<.0001?2:0
          rails.set(d,(rails.get(d)||0)|face)
        }
        if(paired.includes(d.family)||d.kind==='press'){

@@ -35,4 +35,4 @@ The [measured sightlines](spaces/sightlines473.csv) give eye positions and resul
 
 * `node viewer/check-473.mjs` checks 518 two-way rays, 252 rim and wall positions, 77 individual door openings and 4,221 vertical samples. Use `--write473` to regenerate the register.
 * `node viewer/check-244.mjs` and `node viewer/check-256.mjs` follow the axis of each angled opening and check the lining near its edges. Studies 131, 162 and 174 test the surrounding spaces.
-* `node viewer/check-433.mjs` compares the [original survey](spaces/lining433.csv) with the fitted openings. Seven observations closed since [study 469](sprint469.md), leaving **144 unresolved**. Of these, 31 on E, 41 on F and 19 on G coincide with room walls. A further 53 require individual assessment.
+* `node viewer/check-433.mjs` compares the [original survey](spaces/lining433.csv) with the fitted openings. Seven observations closed since [study 469](sprint469.md), leaving **144 unresolved**. Of these, 31 on E, 41 on F and 19 on G coincided with room walls. A further 53 required individual assessment. [Study 477](sprint477.md) follows the stern accommodation.

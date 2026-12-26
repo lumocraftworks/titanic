@@ -108,3 +108,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     wash_places_g(ctx)
     from central472 import install as central_g
     central_g(ctx)
+    from forward476 import install as forward_g
+    forward_g(ctx)

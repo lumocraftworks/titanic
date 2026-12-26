@@ -101,12 +101,12 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 104,G,port,-9.300,-11.399,G073,2.504,,,Recessed through port
 105,D,starboard,-9.300,-3.599,D005,2.677,,,Recessed through port
 106,C,starboard,-9.300,-0.309,C005,1.436,,,Upper plate opened
-107,G,starboard,-8.550,-11.440,,,,,Recessed through port
+107,G,starboard,-8.550,-11.440,G093,1.397,,,Recessed through port
 108,F,starboard,-8.550,-8.950,,,,,Recessed through port
 109,C,port,-7.800,-0.391,C004,1.255,,,Upper plate opened
 110,E,port,-7.800,-6.171,,,,,Recessed through port
 111,F,port,-7.800,-8.981,,,,,Recessed through port
-112,G,port,-7.800,-11.481,,,,,Recessed through port
+112,G,port,-7.800,-11.481,G088,0.978,,,Recessed through port
 113,E,starboard,-7.800,-6.171,,,,,Recessed through port
 114,C,port,-7.050,-0.421,C004,1.261,,,Upper plate opened
 115,D,port,-7.050,-3.721,D004,2.972,,,Recessed through port
@@ -114,8 +114,8 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 117,D,starboard,-7.000,-3.723,D005,2.978,,,Recessed through port
 118,C,starboard,-7.000,-0.423,C005,1.745,,,Upper plate opened
 119,F,port,-6.250,-9.054,,,,,Recessed through port
-120,G,port,-6.250,-11.534,,,,,Recessed through port
-121,G,starboard,-6.250,-11.534,G078,0.8,,,Lining opened
+120,G,port,-6.250,-11.534,G088,1.275,,,Recessed through port
+121,G,starboard,-6.250,-11.534,G078,0.755,,,Lining opened
 122,F,starboard,-6.250,-9.054,F091,1.06,,,Recessed through port
 123,C,port,-5.500,-0.495,C335,1.417,,,Upper plate opened
 124,E,port,-5.500,-6.275,E006,5.256,,,Recessed through port

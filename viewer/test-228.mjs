@@ -1,5 +1,6 @@
 // Cold-cache walks in the actual WebGL explorer. No screenshot or feedback upload.
 import assert from 'node:assert/strict'
+import {brotliDecompressSync} from 'node:zlib'
 import {chromium} from 'playwright'
 
 const args=process.argv.slice(2)
@@ -15,10 +16,12 @@ const watches=args.includes('--watches')
 const third=args.includes('--third-watch')
 const fore=args.includes('--foredeck'),hands=args.includes('--hands')
 const stern=args.includes('--stern'),seamen=args.includes('--seamen')
+const court=args.includes('--court')
 const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
-const level=gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
-const fault=args.includes('--fault')
+const level=court||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
+if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
  for(const [start,owner,threshold] of machinery?[
@@ -30,7 +33,34 @@ try{
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
    page.on('response',r=>{if(/\.glb(\.br)?$/.test(r.url())&&r.status()>=400&&r.status()!==503)errors.push([r.status(),r.url()])})
-   let injected=false
+   let injected=false,restored=false
+   if(fineFault){
+     // Exercise real .br responses even on Chromium versions without a
+     // native Brotli stream. Only this fault-injection profile gets a shim.
+     await page.exposeFunction('testDecodeBr',b64=>brotliDecompressSync(Buffer.from(b64,'base64')).toString('base64'))
+     await page.addInitScript(()=>{
+       const Native=DecompressionStream
+       try{new Native('brotli');return}catch{}
+       window.DecompressionStream=class {
+         constructor(format){
+           if(format!=='brotli')return new Native(format)
+           const chunks=[]
+           return new TransformStream({
+             transform(bytes){chunks.push(bytes)},
+             async flush(controller){
+               const bytes=new Uint8Array(await new Blob(chunks).arrayBuffer())
+               controller.enqueue(Uint8Array.fromBase64(await window.testDecodeBr(bytes.toBase64())))
+             }
+           })
+         }
+       }
+     })
+     await page.route('**/fine-stern.glb.br',r=>{
+       injected=true
+       return r.fulfill({status:503,body:'Simulated missing optional sidecar'})
+     })
+     page.on('response',r=>{if(r.url().endsWith('/fine-stern.glb')&&r.ok())restored=true})
+   }
    if(fault)await page.route(/\/bridge(-deck-main)?\.glb(\.br)?$/,r=>{
      if(injected)return r.continue()
      if(!r.request().url().endsWith('.br'))injected=true
@@ -39,7 +69,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
-   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing)&&compact)await page.keyboard.press('Space')
+   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court)&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -62,13 +92,13 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   if(third||hands||seamen){
-     const label=seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
+   if(third||hands||seamen||court){
+     const label=court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
      const button=page.locator('#doorAction')
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -90,6 +120,10 @@ try{
    })
    const frames=await stats.evaluate(el=>el.walkFrames)
    const state=JSON.parse(await stats.getAttribute('data-stream'))
+   if(court){
+     assert(frames.some(f=>f.ready&&f.station>=15.8)&&state.point.station<=14.30)
+     console.log('Port court door',compact?'compact':'desktop',frames.length,'samples')
+   }
    if(crossing){
      assert(frames.some(f=>f.ready&&f.x<=(core?-4.20:-4.15))&&state.point.x>=(core?3.78:4.10))
      assert(frames.every(f=>Math.abs(f.station+(core?5.53:gCross?.33:.30))<.02))
@@ -173,7 +207,10 @@ try{
    assert(peak('geometries')>0&&peak('textures')>0)
    assert.deepEqual(errors,[])
    if(fault)assert(injected&&state.failures.some(f=>f.name.startsWith('bridge')))
-   else assert.deepEqual(state.failures,[])
+   else if(fineFault){
+     assert(injected&&restored&&state.loaded.includes('fine-stern'),JSON.stringify({injected,restored,loaded:state.loaded}))
+     assert.deepEqual(state.failures.map(f=>[f.name,f.stage,f.status]),[['fine-stern','brotli',503]])
+   }else assert.deepEqual(state.failures,[])
    await page.click('#views')
    await page.click('#copyStream')
    await page.getByText('Report copied',{exact:true}).waitFor()

@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {coded418,hold447,cabins455,forward459,stern463,upper467,regional471,shared475} from './codec418.mjs'
+import {coded418,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479} from './codec418.mjs'
 import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 import {packFixtures} from './pack-fixtures.mjs'
@@ -17,12 +17,13 @@ const split=process.argv.includes('--stern463')
 const upper=process.argv.includes('--upper467')
 const regional=process.argv.includes('--regional471')
 const shared=process.argv.includes('--shared475')
-const selected=shared?shared475:regional?regional471:upper?upper467:split?stern463:stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
-const extended=hold||cabins||fore||split||upper||regional||shared,warm=extended?4:1,runs=extended?20:5
+const fine=process.argv.includes('--fine479')
+const selected=fine?fine479:shared?shared475:regional?regional471:upper?upper467:split?stern463:stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
+const extended=hold||cabins||fore||split||upper||regional||shared||fine,warm=extended?4:1,runs=extended?20:5
 const sources=new Map()
 for(const name of selected){
  const path=name+'.glb'
- const src=readFileSync('dist/form/'+path),normal=stern||forward459.includes(name)?src:packNormals(src)
+ const src=readFileSync('dist/form/'+path),normal=stern||forward459.includes(name)||fine479.includes(name)?src:packNormals(src)
  const raw=fixtures[name]?packFixtures(normal,fixtures[name]):normal
  const packed=trial?await packShell(raw):readFileSync('dist/pages/explore/'+path)
  await verifyShell(raw,packed)

@@ -309,3 +309,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Seven G lights](sprint473.md) include five that are clear only at an intermediate inspection height. Resolve the paired symbols before adapting the remaining openings.
 * [Third-class door sweeps](sprint474.md) identify two older contacts in R36-248 and R36-249. Verify hinge axes and clearance through the whole arc.
 * [Shared fittings and compression](sprint475.md) preserve feedback references. Measure the fine-detail downloads and their assembly cost separately.
+* [G Deck cabins abaft B](sprint476.md) bring the current trial to 20 rooms and 64 places. Revisit the hatch-side branches and the 1.5 m disagreement before assigning the remaining 42.
+* [Stern cabin lights](sprint477.md) have standing views. Preserve the ambiguous paired marks pending identification.
+* [Door and berth clearance](sprint478.md) covers 128 third-class doors. Check the revised pull and hinge details against period hardware.
+* [Fine-detail delivery](sprint479.md) keeps the large bridge and after packs on their existing parser. Test independent groups with smaller parse costs.

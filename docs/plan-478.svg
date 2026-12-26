@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 766" role="img" aria-labelledby="title desc">
+<title id="title">478 · G Deck forward berths and court return</title>
+<desc id="desc">Six rooms hold three, two, one, one, two and three paired stacks. Below, the open leaf in R36-249 clears the berth along the right wall and the viewing position toward the port side light.</desc>
+<style>text{fill:#17394a;font:17px Arial,sans-serif}.h{font-size:25px;font-weight:bold}.sm{font-size:15px}.wall{fill:none;stroke:#17394a;stroke-width:3}.bed{fill:#b8d8df;stroke:#2a627c;stroke-width:1.5}.pillow{fill:#fff;stroke:#2a627c}.guard{stroke:#a45216;stroke-width:3}.arc{stroke:#107663;stroke-width:1.7;fill:none;stroke-dasharray:4 3}.leaf{stroke:#107663;stroke-width:4}</style>
+<rect width="1080" height="766" fill="#f7f5ef"/>
+<text x="43" y="43" class="h">G Deck · Six rooms abaft bulkhead B</text>
+<text x="1038" y="42" text-anchor="end">Port left · Bow ↑</text>
+<text x="43" y="77">Each footprint represents two tiers. White marks the pillow end and ochre the raised guard.</text>
+<text x="135.4" y="117" text-anchor="middle">R36-347</text><path class="wall" d="M107.0 350.8 H43.0 V130 H227.8 V350.8 H163.8"/><path class="arc" d="M108.4 350.8 a54 54 0 0 1 54 -54"/><path class="leaf" d="M162.4 350.8 v-54"/>
+<g transform="translate(135.4,158.4) scale(1 1)"><rect class="bed" x="-78" y="-23.6" width="156" height="47.2"/><rect class="pillow" x="-71.6" y="-18" width="28.8" height="36"/><path class="guard" d="M-72 22 h61"/></g>
+<g transform="translate(70.76,266.4) scale(1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<g transform="translate(200.04,266.4) scale(-1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<text x="315.8" y="117" text-anchor="middle">R36-348</text><path class="wall" d="M287.40000000000003 350.8 H227.8 V130 H403.8 V350.8 H344.2"/><path class="arc" d="M288.8 350.8 a54 54 0 0 1 54 -54"/><path class="leaf" d="M342.8 350.8 v-54"/>
+<g transform="translate(255.56,240.4) scale(1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<g transform="translate(376.04,240.4) scale(-1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<text x="465.0" y="117" text-anchor="middle">R36-349</text><path class="wall" d="M463.8 350.8 H403.8 V130 H526.2 V350.8 H520.6"/><path class="arc" d="M519.2 350.8 a54 54 0 0 0 -54 -54"/><path class="leaf" d="M465.2 350.8 v-54"/>
+<g transform="translate(431.56,240.4) scale(1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<text x="587.4" y="117" text-anchor="middle">R36-350</text><path class="wall" d="M531.8000000000001 350.8 H526.2 V130 H648.6 V350.8 H588.6"/><path class="arc" d="M533.2 350.8 a54 54 0 0 1 54 -54"/><path class="leaf" d="M587.2 350.8 v-54"/>
+<g transform="translate(620.84,240.4) scale(-1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<text x="736.6" y="117" text-anchor="middle">R36-351</text><path class="wall" d="M708.2 350.8 H648.6 V130 H824.6 V350.8 H765.0"/><path class="arc" d="M709.6 350.8 a54 54 0 0 1 54 -54"/><path class="leaf" d="M763.6 350.8 v-54"/>
+<g transform="translate(676.36,240.4) scale(1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<g transform="translate(796.84,240.4) scale(-1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<text x="929.8" y="117" text-anchor="middle">R36-352</text><path class="wall" d="M901.4 350.8 H824.6 V130 H1035.0 V350.8 H958.1999999999999"/><path class="arc" d="M902.8 350.8 a54 54 0 0 1 54 -54"/><path class="leaf" d="M956.8 350.8 v-54"/>
+<g transform="translate(929.8,158.4) scale(-1 1)"><rect class="bed" x="-78" y="-23.6" width="156" height="47.2"/><rect class="pillow" x="-71.6" y="-18" width="28.8" height="36"/><path class="guard" d="M-72 22 h61"/></g>
+<g transform="translate(852.36,266.4) scale(1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<g transform="translate(1007.24,266.4) scale(-1 1)"><rect class="bed" x="-23.6" y="-78" width="47.2" height="156"/><rect class="pillow" x="-18" y="-71.6" width="36" height="28.8"/><path class="guard" d="M22 -72 v61"/></g>
+<path d="M43 386 h80 m-80 -6 v12 m80 -12 v12" class="wall"/>
+<text x="132" y="392">1 m</text><text x="1036" y="392" text-anchor="end">12 frames · 24 places · Inferred arrangement</text>
+<path d="M43 418 H1036" stroke="#abc2c7"/>
+<text class="h" x="43" y="459">Aft court door · R36-249</text>
+<text x="43" y="494">Port return · Enlarged plan, forward above</text>
+<text x="43" y="540">The grip swings away from the berth.</text>
+<text x="43" y="570">The green leaf is shown at 90°.</text>
+<text x="43" y="600">Its barrel stays on the pivot.</text>
+<text x="43" y="651">The circle marks a 210 mm visitor radius</text>
+<text x="43" y="678">at the 1.40 m light 248 inspection point.</text>
+<path class="wall" d="M43 723 h110 m-110 -6 v12 m110 -12 v12"/>
+<text x="164" y="729">0.5 m</text>
+<g transform="translate(650 485)">
+<path class="wall" d="M-113 245 V0 H-94.6 M94.6 0 H256 V245"/>
+<path class="arc" d="M-90.75 0 H90.75 M-90.75 0 A181.5 181.5 0 0 0 90.75 181.5"/>
+<rect x="111.76" y="19.25" width="129.8" height="225.75" class="bed"/>
+<path class="leaf" d="M90.75 0 V181.5 M90.75 166.5 H77"/>
+<circle cx="90.75" r="5" fill="#107663"/>
+<circle cx="29.92" cy="135.3" r="46.2" fill="#e0f1e6" stroke="#107663"/>
+<path class="arc" d="M30 135.3 H-113"/>
+<text x="176" y="123" text-anchor="middle">Berth</text>
+<text x="176" y="146" text-anchor="middle" class="sm">forward end</text>
+<text x="-92" y="120" class="sm">← 248</text>
+<text x="0" y="225" text-anchor="middle" class="sm">825 mm leaf</text>
+</g></svg>

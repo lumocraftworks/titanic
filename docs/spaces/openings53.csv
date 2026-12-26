@@ -11,20 +11,20 @@ X119,Floor transition,E,163.32,2.85,Passage transfer,E068,model,,,X115,Check bot
 X120,Floor transition,E,181.42,2.85,Passage transfer,E077 E072,model,,,X116 X866,Several candidates
 X242,Moving assembly,Boat,27.55,-6.95,Officers’ door,Boat010 Boat014,model · opening or closed leaf,69,OfficersDoor,X255,Matching families
 X243,Moving assembly,Boat,42.69145948239287,-6.95,Officers’ door,Boat010 Boat080,model · opening or closed leaf,70,OfficersDoor,,No reflected match
-X244,Moving assembly,A,27.41,-11.925,Forward screen,A002,model · opening or closed leaf,1343,Panel55,X257,Matching families
+X244,Moving assembly,A,27.41,-11.925,Forward screen,A002,model · opening or closed leaf,1349,Panel55,X257,Matching families
 X245,Moving assembly,A,65.8,-7.62,Port Grand vestibule,A006 A033,model · opening or closed leaf,71,A.Door,X258,Matching families
 X246,Moving assembly,B,18.12,-3.71,Forward entrance,B002 B005,model · opening or closed leaf,72,B.FrontDoor,X259,Matching families
 X247,Open landing in model,B,163.095,-3.05,Second-class landing,B043,model · opening or closed leaf,,,X260,Check both openings
 X248,Moving assembly,B,61.86,-8.06,Boarding lobby,B014 B016,model · opening or closed leaf,76 77,LobbyLeaf LobbyLeaf,X261,Matching families
-X249,Shared assembly with X803,C,182.85,-12.015,Well return,C052,model · opening or closed leaf,1342,Panel55,X804,Matching families
+X249,Shared assembly with X803,C,182.85,-12.015,Well return,C052,model · opening or closed leaf,1348,Panel55,X804,Matching families
 X255,Moving assembly,Boat,27.55,6.95,Officers’ door,Boat011 Boat017,model · opening or closed leaf,62,OfficersDoor,X242,Matching families
 X256,Moving assembly,Boat,41.79917267713195,6.95,Officers’ door,Boat011 Boat032,model · opening or closed leaf,63,OfficersDoor,,No reflected match
-X257,Moving assembly,A,27.41,11.925,Forward screen,A003,model · opening or closed leaf,1356,Panel55,X244,Matching families
+X257,Moving assembly,A,27.41,11.925,Forward screen,A003,model · opening or closed leaf,1362,Panel55,X244,Matching families
 X258,Moving assembly,A,65.8,7.6,Starboard Grand exit,A007 A033,model · opening or closed leaf,67,A.Door,X245,Matching families
 X259,Moving assembly,B,18.12,3.71,Forward entrance,B002 B005,model · opening or closed leaf,68,B.FrontDoor,X246,Matching families
 X260,Open landing in model,B,163.095,3.05,Second-class landing,B043,model · opening or closed leaf,,,X247,Check both openings
 X261,Moving assembly,B,61.86,8.06,Boarding lobby,B015 B016,model · opening or closed leaf,82 83,LobbyLeaf LobbyLeaf,X248,Matching families
-X262,Shared assembly with X804,C,182.85,12.015,Well return,C053,model · opening or closed leaf,1355,Panel55,X803,Matching families
+X262,Shared assembly with X804,C,182.85,12.015,Well return,C053,model · opening or closed leaf,1361,Panel55,X803,Matching families
 X263,Shared assembly with X148,Tunnel,22.1764,0,Firemen’s tunnel exit,Tunnel001 Hold004 Hold005,model · fit inferred,1064,PipeGate,,Centreline
 X338,Open alley in model,C,65.8,-7.68,Cabin alley,C017 C022,model · position inferred,,,X339,Check both openings
 X339,Open alley in model,C,65.8,7.68,Cabin alley,C023 C334,model · position inferred,,,X338,Check both openings
@@ -32,60 +32,60 @@ X340,Open alley in model,C,129,-7.68,Cabin alley,C022 C044,model · position inf
 X341,Open alley in model,C,129,7.68,Cabin alley,C023 C044,model · position inferred,,,X340,Check both openings
 X342,Open alley in model,C,136.2,-7.68,Cabin alley,C044 C045,model · position inferred,,,X343,Check both openings
 X343,Open alley in model,C,136.2,7.68,Cabin alley,C044 C046,model · position inferred,,,X342,Check both openings
-X344,Moving assembly,C,157.85,-7.68,Class division,C045 C054,model · position inferred,1301,Panel55,X345,Matching families
-X345,Moving assembly,C,157.85,7.68,Class division,C046 C055,model · position inferred,1302,Panel55,X344,Matching families
+X344,Moving assembly,C,157.85,-7.68,Class division,C045 C054,model · position inferred,1307,Panel55,X345,Matching families
+X345,Moving assembly,C,157.85,7.68,Class division,C046 C055,model · position inferred,1308,Panel55,X344,Matching families
 X346,Unconfirmed promenade connection,C,159.18,-8.85,Promenade return,C052 C054,model · position inferred,,,X347,Check both openings
 X347,Unconfirmed promenade connection,C,159.18,8.85,Promenade return,C053 C055,model · position inferred,,,X346,Check both openings
-X348,Moving assembly,C,53.39,9.38,Purser,C019 C334,model · position inferred,1303,Panel55,,No reflected match
-X349,Moving assembly,C,57.1,9.38,Enquiry,C021 C334,model · position inferred,1304,Panel55,X435,One side unlinked
+X348,Moving assembly,C,53.39,9.38,Purser,C019 C334,model · position inferred,1309,Panel55,,No reflected match
+X349,Moving assembly,C,57.1,9.38,Enquiry,C021 C334,model · position inferred,1310,Panel55,X435,One side unlinked
 X350,Entrance screen unresolved,D,56.95,-7.6,D entrance,D012 D013,model · position inferred,,,X353,Check both openings
 X351,Entrance screen unresolved,D,59.75,-9.4,Reception side,D012 D015,model · position inferred,,,X354,Check both openings
-X352,Moving assembly,D,73.2984,-5.0,Dining saloon,D016 D019,model · position inferred,1314 1315,Glazed55 Glazed55,X355,Matching families
+X352,Moving assembly,D,73.2984,-5.0,Dining saloon,D016 D019,model · position inferred,1320 1321,Glazed55 Glazed55,X355,Matching families
 X353,Entrance screen unresolved,D,56.95,7.6,D entrance,D013 D014,model · position inferred,,,X350,Check both openings
 X354,Entrance screen unresolved,D,59.75,9.4,Reception side,D014 D015,model · position inferred,,,X351,Check both openings
-X355,Moving assembly,D,73.2984,5.0,Dining saloon,D017 D020,model · position inferred,1316 1317,Glazed55 Glazed55,X352,Matching families
+X355,Moving assembly,D,73.2984,5.0,Dining saloon,D017 D020,model · position inferred,1322 1323,Glazed55 Glazed55,X352,Matching families
 X356,Open gallery in model,B,136.2,5.7,Restaurant reception,B032 B038,model · position inferred,,,,No reflected match
-X357,Moving assembly,B,143,5.7,Restaurant,B038 B039,model · position inferred,1289 1290,Glazed55 Glazed55,,No reflected match
-X358,Moving assembly,B,143,11,Café entrance,B038 B040,model · position inferred,1291 1292,Glazed55 Glazed55,,No reflected match
-X359,Moving assembly,B,149.0,8.82,Café crossover,B039 B040,model · position inferred,1293 1294,Screen55 Screen55,,No reflected match
+X357,Moving assembly,B,143,5.7,Restaurant,B038 B039,model · position inferred,1295 1296,Glazed55 Glazed55,,No reflected match
+X358,Moving assembly,B,143,11,Café entrance,B038 B040,model · position inferred,1297 1298,Glazed55 Glazed55,,No reflected match
+X359,Moving assembly,B,149.0,8.82,Café crossover,B039 B040,model · position inferred,1299 1300,Screen55 Screen55,,No reflected match
 X360,Open gallery in model,A,65.8,4.12,Forward Grand gallery,A033 A035,model · position inferred,,,,No reflected match
-X361,Moving assembly,A,82.35,3.15,Reading and writing room,A043 A044,model · position inferred,1305,Panel55,,No reflected match
+X361,Moving assembly,A,82.35,3.15,Reading and writing room,A043 A044,model · position inferred,1311,Panel55,,No reflected match
 X362,Reading recess arch,A,80.4,-6,Reading recess,A041 A043,model · position inferred,,,,No reflected match
-X363,Moving assembly,A,88.1,4.12,Lounge forward doors,A044 A045,model · position inferred,1318 1319,Glazed55 Glazed55,,No reflected match
-X364,Moving assembly,A,105.9,-4.07,Lounge after doors,A046 A049,model · position inferred,1320 1321,Glazed55 Glazed55,X365,Check different assemblies
-X365,Moving assembly,A,105.9,4.07,Lounge bar lobby,A047 A051,model · position inferred,1306,Panel55,X364,Check different assemblies
+X363,Moving assembly,A,88.1,4.12,Lounge forward doors,A044 A045,model · position inferred,1324 1325,Glazed55 Glazed55,,No reflected match
+X364,Moving assembly,A,105.9,-4.07,Lounge after doors,A046 A049,model · position inferred,1326 1327,Glazed55 Glazed55,X365,Check different assemblies
+X365,Moving assembly,A,105.9,4.07,Lounge bar lobby,A047 A051,model · position inferred,1312,Panel55,X364,Check different assemblies
 X366,Open gallery in model,A,129,-4.07,After Grand gallery,A055 A058,model · position inferred,,,,No reflected match
-X367,Moving assembly,A,136.2,-4.24,Smoking room port,A061 A062,model · position inferred,1283,Glazed55,X368,Matching families
-X368,Moving assembly,A,136.2,4.24,Smoking room starboard,A061 A063,model · position inferred,1284,Glazed55,X367,Matching families
+X367,Moving assembly,A,136.2,-4.24,Smoking room port,A061 A062,model · position inferred,1289,Glazed55,X368,Matching families
+X368,Moving assembly,A,136.2,4.24,Smoking room starboard,A061 A063,model · position inferred,1290,Glazed55,X367,Matching families
 X369,Revolving door held open for inspection,A,156.3,-5.6,Port revolving door,A066 A070,model · position inferred,,,,No reflected match
-X370,Moving assembly,A,155.65,-3.15,Bar to smoking room,A066 A068,model · position inferred,1295,Panel55,,No reflected match
-X371,Moving assembly,A,157.08,-3.15,Bar to port verandah,A068 A070,model · position inferred,1296,Panel55,,No reflected match
-X372,Moving assembly,A,157.08,0.78,Pantry to bar,A068 A069,model · position inferred,1297,Panel55,,No reflected match
-X373,Moving assembly,B,140.7,-4,Kitchen to pantry,B033 B037,model · position inferred,1298,Panel55,,No reflected match
-X374,Moving assembly,B,143,-7.45,Kitchen return,B033 B039,model · position inferred,1299,Panel55,,No reflected match
-X375,Moving assembly,B,143,-1.85,Waiters’ pantry,B037 B039,model · position inferred,1300,Panel55,,No reflected match
-X376,Moving assembly,B,164.6,-4.5,Smoking room forward port,B043 B044,model · position inferred,1285,Glazed55,X377,Matching families
-X377,Moving assembly,B,164.6,4.5,Smoking room forward starboard,B043 B044,model · position inferred,1286,Glazed55,X376,Matching families
-X378,Moving assembly,C,165.9,-3.65,Library forward port,C057 C058,model · position inferred,1287,Glazed55,X379,Matching families
-X379,Moving assembly,C,165.9,3.65,Library forward starboard,C057 C058,model · position inferred,1288,Glazed55,X378,Matching families
+X370,Moving assembly,A,155.65,-3.15,Bar to smoking room,A066 A068,model · position inferred,1301,Panel55,,No reflected match
+X371,Moving assembly,A,157.08,-3.15,Bar to port verandah,A068 A070,model · position inferred,1302,Panel55,,No reflected match
+X372,Moving assembly,A,157.08,0.78,Pantry to bar,A068 A069,model · position inferred,1303,Panel55,,No reflected match
+X373,Moving assembly,B,140.7,-4,Kitchen to pantry,B033 B037,model · position inferred,1304,Panel55,,No reflected match
+X374,Moving assembly,B,143,-7.45,Kitchen return,B033 B039,model · position inferred,1305,Panel55,,No reflected match
+X375,Moving assembly,B,143,-1.85,Waiters’ pantry,B037 B039,model · position inferred,1306,Panel55,,No reflected match
+X376,Moving assembly,B,164.6,-4.5,Smoking room forward port,B043 B044,model · position inferred,1291,Glazed55,X377,Matching families
+X377,Moving assembly,B,164.6,4.5,Smoking room forward starboard,B043 B044,model · position inferred,1292,Glazed55,X376,Matching families
+X378,Moving assembly,C,165.9,-3.65,Library forward port,C057 C058,model · position inferred,1293,Glazed55,X379,Matching families
+X379,Moving assembly,C,165.9,3.65,Library forward starboard,C057 C058,model · position inferred,1294,Glazed55,X378,Matching families
 X380,Library rear layout disputed,C,178.208,-3.65,Library aft port,C060 C064,model · position inferred,,,X381,Check both openings
 X381,Library rear layout disputed,C,178.208,3.65,Library aft starboard,C060 C064,model · position inferred,,,X380,Check both openings
-X382,Moving assembly,D,154.69,-1.8,Saloon service lobby,D041 D044,model · position inferred,1322 1323,Panel55 Panel55,,No reflected match
+X382,Moving assembly,D,154.69,-1.8,Saloon service lobby,D041 D044,model · position inferred,1328 1329,Panel55 Panel55,,No reflected match
 X383,Saloon lobby closure unverified,D,176.03,0,After saloon lobby,D048 D053,model · position inferred,,,,Centreline
 X384,Saloon lobby closure unverified,D,164.6,0,Forward saloon lobby,D047 D048,model · position inferred,,,,Centreline
-X385,Moving assembly,D,163.1,-3,Dining port,D045 D047,model · position inferred,1324 1325,Panel55 Panel55,X386,Matching families
-X386,Moving assembly,D,163.1,3,Dining starboard,D046 D047,model · position inferred,1326 1327,Panel55 Panel55,X385,Matching families
-X387,Moving assembly,D,107.436,-4.48,First-class pantry port,D023 D061,model · position inferred,1328 1329,Panel55 Panel55,X388,Matching families
-X388,Moving assembly,D,107.436,4.48,First-class pantry starboard,D062 D064,model · position inferred,1330 1331,Panel55 Panel55,X387,Matching families
+X385,Moving assembly,D,163.1,-3,Dining port,D045 D047,model · position inferred,1330 1331,Panel55 Panel55,X386,Matching families
+X386,Moving assembly,D,163.1,3,Dining starboard,D046 D047,model · position inferred,1332 1333,Panel55 Panel55,X385,Matching families
+X387,Moving assembly,D,107.436,-4.48,First-class pantry port,D023 D061,model · position inferred,1334 1335,Panel55 Panel55,X388,Matching families
+X388,Moving assembly,D,107.436,4.48,First-class pantry starboard,D062 D064,model · position inferred,1336 1337,Panel55 Panel55,X387,Matching families
 X389,Floor transition,D,151.6,-1.8,Pantry to service lobby,D041 D060,model · position inferred,,,,No reflected match
-X390,Moving assembly,D,116.8244,-2.4454000000000002,Stewards’ return to pantry,D025 D026,model · position inferred,1307,Panel55,,No reflected match
-X391,Moving assembly,D,132.55,8.4,Galley wash-up,D033 D034,model · position inferred,1308,Panel55,,No reflected match
-X392,Moving assembly,D,124.51,-5.9,Port galley door,D025 D029,model · position inferred,1309,Panel55,,No reflected match
-X393,Moving assembly,D,124.51,6.85,Starboard galley door,D027 D029,model · position inferred,1310,Panel55,,No reflected match
-X394,Moving assembly,D,138.23,-7.25,Galley to pantry passage,D033 D036,model · position inferred,1311,Panel55,,No reflected match
+X390,Moving assembly,D,116.8244,-2.4454000000000002,Stewards’ return to pantry,D025 D026,model · position inferred,1313,Panel55,,No reflected match
+X391,Moving assembly,D,132.55,8.4,Galley wash-up,D033 D034,model · position inferred,1314,Panel55,,No reflected match
+X392,Moving assembly,D,124.51,-5.9,Port galley door,D025 D029,model · position inferred,1315,Panel55,,No reflected match
+X393,Moving assembly,D,124.51,6.85,Starboard galley door,D027 D029,model · position inferred,1316,Panel55,,No reflected match
+X394,Moving assembly,D,138.23,-7.25,Galley to pantry passage,D033 D036,model · position inferred,1317,Panel55,,No reflected match
 X395,Spiral stair approach,D,138.23,-2.67,Restaurant spiral stair,D033 D037,model · position inferred,,,,No reflected match
-X396,Moving assembly,D,147,-7.25,Pantry return,D036 D040,model · position inferred,1312,Panel55,,No reflected match
-X397,Moving assembly,D,149.3,-4.88,Passage to second-class pantry,D040 D060,model · position inferred,1313,Panel55,,No reflected match
+X396,Moving assembly,D,147,-7.25,Pantry return,D036 D040,model · position inferred,1318,Panel55,,No reflected match
+X397,Moving assembly,D,149.3,-4.88,Passage to second-class pantry,D040 D060,model · position inferred,1319,Panel55,,No reflected match
 X398,Moving assembly,C,94.87,-8.33,C-74,C022 C076,model · court plan · fit inferred,718,RoomLeaf,X556,Matching families
 X399,Moving assembly,C,98.62,-8.33,C-76,C022 C077,model · court plan · fit inferred,719,RoomLeaf,X557,Matching families
 X400,Moving assembly,C,104.16,-8.33,C-78,C022 C078,model · court plan · fit inferred,720,RoomLeaf,X558,Matching families
@@ -410,44 +410,44 @@ X760,Moving assembly,Boat,47.23,-0.99,Marconi silent room,Boat030 Boat031,model 
 X761,Moving assembly,Boat,47.23,1.01,Wireless operators,Boat031 Boat033,model · 14b · fit inferred,460,QuarterLeaf,X760,Matching families
 X770,Open cab arch,Boat,22.915,-12.33,Wing cab · port,Boat002 Boat004,model,,,X771,Check both openings
 X771,Open cab arch,Boat,22.915,12.33,Wing cab · starboard,Boat003 Boat005,model,,,X770,Check both openings
-X772,Moving assembly,Boat,25.425,-3.04,Wheelhouse,Boat007 Boat008,model,1339,Panel55,X773,Matching families
-X773,Moving assembly,Boat,25.425,3.04,Wheelhouse,Boat007 Boat009,model,1352,Panel55,X772,Matching families
-X774,Moving assembly,Boat,28.32,2.19,Pilot room,Boat015 Boat007,model,1351,Panel55,X775,Matching families
-X775,Moving assembly,Boat,28.32,-2.19,Chart room,Boat016 Boat007,model,1338,Panel55,X774,Matching families
+X772,Moving assembly,Boat,25.425,-3.04,Wheelhouse,Boat007 Boat008,model,1345,Panel55,X773,Matching families
+X773,Moving assembly,Boat,25.425,3.04,Wheelhouse,Boat007 Boat009,model,1358,Panel55,X772,Matching families
+X774,Moving assembly,Boat,28.32,2.19,Pilot room,Boat015 Boat007,model,1357,Panel55,X775,Matching families
+X775,Moving assembly,Boat,28.32,-2.19,Chart room,Boat016 Boat007,model,1344,Panel55,X774,Matching families
 X776,Moving assembly,Boat,58.23,-7.714,Forward Grand Staircase head,Boat034 Boat035,model,757 758,GrandEntry GrandEntry,X777,Matching families
 X777,Moving assembly,Boat,58.23,7.714,Forward Grand Staircase head,Boat034 Boat036,model,759 760,GrandEntry GrandEntry,X776,Matching families
 X778,Moving assembly,Boat,66.8996,8.46,Gymnasium,Boat040 Boat041,model,64,GymEntry,,No reflected match
-X779,Moving assembly,Boat,109.75,-4.35,Deck chair store,Boat055 Boat054,model · 14b · threshold and swing inferred,1375,MessLeaf,,No reflected match
-X780,Moving assembly,Boat,162.595,-3.1,Second-class stair and lift head,Boat075 Boat074,model,1340 1341,Panel55 Panel55,X781,Matching families
-X781,Moving assembly,Boat,162.595,3.1,Second-class stair and lift head,Boat075 Boat076,model,1353 1354,Panel55 Panel55,X780,Matching families
-X784,Moving assembly,A,60.92,-8.6,Forward Grand Staircase and lifts,A033 A004,model · 14b opening · fit inferred,1270,GrandSide,X785,Matching families
-X785,Moving assembly,A,60.92,8.6,Forward Grand Staircase and lifts,A033 A005,model · 14b opening · fit inferred,1274,GrandSide,X784,Matching families
-X786,Moving assembly,A,132.0,-9.05,After Grand Staircase,A058 A018,model · 14b opening · fit inferred,1271,GrandSide,X787,Matching families
-X787,Moving assembly,A,132.0,9.05,After Grand Staircase,A058 A019,model · 14b opening · fit inferred,1275,GrandSide,X786,Matching families
-X788,Moving assembly,A,164.6,-5.6,Verandah café and palm court · port,A070 A073,model,1336 1337,Screen55 Screen55,X789,Matching families
-X789,Moving assembly,A,164.6,5.6,Verandah café and palm court · starboard,A071 A073,model,1349 1350,Screen55 Screen55,X788,Matching families
-X794,Moving assembly,B,64.6,-11.47,Boarding lobby · port,B014 B017,model,1279 1280,Gallery55 Gallery55,X795,Matching families
-X795,Moving assembly,B,64.6,11.47,Boarding lobby · starboard,B015 B018,model,1281 1282,Gallery55 Gallery55,X794,Matching families
-X798,Moving assembly,B,181.155,-3.05,Second-class after entrance,B047 B045,model,1345,Panel55,X799,Matching families
-X799,Moving assembly,B,181.155,3.05,Second-class after entrance,B047 B046,model,1358,Panel55,X798,Matching families
+X779,Moving assembly,Boat,109.75,-4.35,Deck chair store,Boat055 Boat054,model · 14b · threshold and swing inferred,1381,MessLeaf,,No reflected match
+X780,Moving assembly,Boat,162.595,-3.1,Second-class stair and lift head,Boat075 Boat074,model,1346 1347,Panel55 Panel55,X781,Matching families
+X781,Moving assembly,Boat,162.595,3.1,Second-class stair and lift head,Boat075 Boat076,model,1359 1360,Panel55 Panel55,X780,Matching families
+X784,Moving assembly,A,60.92,-8.6,Forward Grand Staircase and lifts,A033 A004,model · 14b opening · fit inferred,1276,GrandSide,X785,Matching families
+X785,Moving assembly,A,60.92,8.6,Forward Grand Staircase and lifts,A033 A005,model · 14b opening · fit inferred,1280,GrandSide,X784,Matching families
+X786,Moving assembly,A,132.0,-9.05,After Grand Staircase,A058 A018,model · 14b opening · fit inferred,1277,GrandSide,X787,Matching families
+X787,Moving assembly,A,132.0,9.05,After Grand Staircase,A058 A019,model · 14b opening · fit inferred,1281,GrandSide,X786,Matching families
+X788,Moving assembly,A,164.6,-5.6,Verandah café and palm court · port,A070 A073,model,1342 1343,Screen55 Screen55,X789,Matching families
+X789,Moving assembly,A,164.6,5.6,Verandah café and palm court · starboard,A071 A073,model,1355 1356,Screen55 Screen55,X788,Matching families
+X794,Moving assembly,B,64.6,-11.47,Boarding lobby · port,B014 B017,model,1285 1286,Gallery55 Gallery55,X795,Matching families
+X795,Moving assembly,B,64.6,11.47,Boarding lobby · starboard,B015 B018,model,1287 1288,Gallery55 Gallery55,X794,Matching families
+X798,Moving assembly,B,181.155,-3.05,Second-class after entrance,B047 B045,model,1351,Panel55,X799,Matching families
+X799,Moving assembly,B,181.155,3.05,Second-class after entrance,B047 B046,model,1364,Panel55,X798,Matching families
 X800,Moving assembly,C,0,-7.99,Lamp room,C006 C011,model,408,LampRoom,,No reflected match
-X801,Moving assembly,C,0,-6.46,Third-class port entrance,C007 C011,model,1344,Panel55,X802,Matching families
-X802,Moving assembly,C,0,6.46,Third-class starboard entrance,C009 C011,model,1357,Panel55,X801,Matching families
-X803,Moving assembly,C,182.88,-12.015,Second-class covered promenade · port,C052 C066,model,1342,Panel55,X804,Matching families
-X804,Moving assembly,C,182.88,12.015,Second-class covered promenade · starboard,C053 C067,model,1355,Panel55,X803,Matching families
-X805,Moving assembly,C,162.6,-8.85,Library forward stair and lift,C057 C052,model,1346,Panel55,X806,Matching families
-X806,Moving assembly,C,162.6,8.85,Library forward stair and lift,C057 C053,model,1359,Panel55,X805,Matching families
-X807,Moving assembly,C,164.76,-8.85,Library forward stair and lift,C057 C052,model,1347,Panel55,X808,Matching families
-X808,Moving assembly,C,164.76,8.85,Library forward stair and lift,C057 C053,model,1360,Panel55,X807,Matching families
-X809,Moving assembly,C,181.72,-7.25,After stair approach,C064 C062,model,1348,Panel55,X810,Matching families
-X810,Moving assembly,C,181.72,7.25,After stair approach,C064 C063,model,1361,Panel55,X809,Matching families
+X801,Moving assembly,C,0,-6.46,Third-class port entrance,C007 C011,model,1350,Panel55,X802,Matching families
+X802,Moving assembly,C,0,6.46,Third-class starboard entrance,C009 C011,model,1363,Panel55,X801,Matching families
+X803,Moving assembly,C,182.88,-12.015,Second-class covered promenade · port,C052 C066,model,1348,Panel55,X804,Matching families
+X804,Moving assembly,C,182.88,12.015,Second-class covered promenade · starboard,C053 C067,model,1361,Panel55,X803,Matching families
+X805,Moving assembly,C,162.6,-8.85,Library forward stair and lift,C057 C052,model,1352,Panel55,X806,Matching families
+X806,Moving assembly,C,162.6,8.85,Library forward stair and lift,C057 C053,model,1365,Panel55,X805,Matching families
+X807,Moving assembly,C,164.76,-8.85,Library forward stair and lift,C057 C052,model,1353,Panel55,X808,Matching families
+X808,Moving assembly,C,164.76,8.85,Library forward stair and lift,C057 C053,model,1366,Panel55,X807,Matching families
+X809,Moving assembly,C,181.72,-7.25,After stair approach,C064 C062,model,1354,Panel55,X810,Matching families
+X810,Moving assembly,C,181.72,7.25,After stair approach,C064 C063,model,1367,Panel55,X809,Matching families
 X811,Moving assembly,C,198.96,-3.54,Third-class after entrance,C070 C068,model,406,ThirdFront,X812,Matching families
 X812,Moving assembly,C,198.96,3.54,Third-class after entrance,C070 C068,model,407,ThirdFront,X811,Matching families
 X819,Moving assembly,D,152.72,8.16,Isolation ward,D080 D043,model · comparative service fit inferred,405,ServiceLeaf,,No reflected match
-X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D085 D201,Comparative D plate · cross passage entrance · axis and swing estimated,1525,TandemLeaf331,,No reflected match
-X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1526,TandemLeaf331,,No reflected match
+X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D085 D201,Comparative D plate · cross passage entrance · axis and swing estimated,1531,TandemLeaf331,,No reflected match
+X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1532,TandemLeaf331,,No reflected match
 X824,Moving assembly,E,-4.2,-2.93,Seamen’s quarters,E006 E005,Inquiry · 44 seamen · comparative E · partition and paired berths inferred,970,LowerLeaf,,No reflected match
-X827,Moving assembly,E,12.9114,8.88,E Deck · Starboard gangway compartment,E010 E089,Comparative E · starboard doorway · position and swing inferred,1549,LowerLeaf,,No reflected match
+X827,Moving assembly,E,12.9114,8.88,E Deck · Starboard gangway compartment,E010 E089,Comparative E · starboard doorway · position and swing inferred,1555,LowerLeaf,,No reflected match
 X828,Moving assembly,E,20.85,-7.0754,Petty officers,E022 E011,inferred,846,LowerLeaf,,No reflected match
 X829,Moving assembly,E,28.56,-7.0754,Deck crew and mess,E023 E011,model · representative service entrance inferred,848,LowerLeaf,,No reflected match
 X830,Moving assembly,E,38.56,-7.0754,Kitchen staff,E024 E011,model · representative service entrance inferred,850,LowerLeaf,,No reflected match
@@ -477,19 +477,19 @@ X854,Moving assembly,E,133.08625,8.98,Second-class engine-side cabins,E049 E019,
 X855,Moving assembly,E,144.55,8.98,Second-class turbine-side cabins,E050 E019,model · representative cabin entrance inferred,916,LowerLeaf,,No reflected match
 X856,Estimated access reservation,E,147.47000000000003,8.98,Second-class turbine-side cabins,E051 E020,inferred,,,,No reflected match
 X857,Moving assembly,E,155.04,7.52,Second-class turbine-side cabins,E052 E021,model · representative cabin entrance inferred,918,LowerLeaf,,No reflected match
-X858,Moving assembly,E,61.9,-4.4846,Forward Grand Staircase and lifts,E055 E011,model · comparative E plan · fit inferred,1278,GrandService,,No reflected match
+X858,Moving assembly,E,61.9,-4.4846,Forward Grand Staircase and lifts,E055 E011,model · comparative E plan · fit inferred,1284,GrandService,,No reflected match
 X860,Open landing in model,E,91.905,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
 X861,Open landing in model,E,97.095,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
-X862,Moving assembly,E,115.8344,-4.4846,Stewards’ stair foot,E059 E011,model,1335,Panel55,,No reflected match
+X862,Moving assembly,E,115.8344,-4.4846,Stewards’ stair foot,E059 E011,model,1341,Panel55,,No reflected match
 X863,Estimated access reservation,E,182.03,-6.7,Third-class after cabins · port,E069 E070,inferred,,,,No reflected match
 X864,Moving assembly,E,174.465,7.52,Third-class after cabins · starboard,E074 E073,model · representative cabin entrance inferred,923,LowerLeaf,,No reflected match
 X865,Estimated access reservation,E,190.82,2.95,Third-class after cabins · starboard,E075 E078,inferred,,,,No reflected match
-X866,Moving assembly,E,181.42,-2.95,After second-class stair lobby,E077 E071,model,1332,Panel55,X120 X867,Several candidates
-X867,Moving assembly,E,181.42,2.95,After second-class stair lobby,E077 E072,model,1333,Panel55,X116 X866,Several candidates
+X866,Moving assembly,E,181.42,-2.95,After second-class stair lobby,E077 E071,model,1338,Panel55,X120 X867,Several candidates
+X867,Moving assembly,E,181.42,2.95,After second-class stair lobby,E077 E072,model,1339,Panel55,X116 X866,Several candidates
 X868,Estimated access reservation,E,201.335,-6.7,Third-class stern accommodation · port,E079 E080,inferred,,,,No reflected match
 X869,Estimated access reservation,E,206.515,-3.72,Third-class stern accommodation · port,E082 E084,inferred,,,,No reflected match
 X870,Estimated access reservation,E,204.14,3.72,Third-class stern accommodation · starboard,E083 E084,inferred,,,,No reflected match
-X871,Moving assembly,E,203.04,-3.72,After third-class landing,E084 E081,model,1334,Panel55,,No reflected match
+X871,Moving assembly,E,203.04,-3.72,After third-class landing,E084 E081,model,1340,Panel55,,No reflected match
 X872,Moving assembly,F,0.57,-5.05,Forward third-class cabin · port,F005 F003,Inquiry · third class · forward rooms and doorway divisions inferred,943,LowerLeaf,X873,Matching families
 X873,Moving assembly,F,0.4433,4.95,Forward third-class cabin · starboard,F006 F004,Inquiry · third class · forward rooms and doorway divisions inferred,932,LowerLeaf,X872,Matching families
 X874,Estimated access reservation,F,14.405,-4.95,Third-class open and closed berths · port,F009 F007,inferred,,,,No reflected match
@@ -518,9 +518,9 @@ X900,Estimated access reservation,G,185.85399999999998,4.25,Forward third-class 
 X901,Estimated access reservation,G,202.7704,-4.25,After third-class rooms · port,G065 G063,inferred,,,X902,Check both openings
 X902,Estimated access reservation,G,202.7704,4.25,After third-class rooms · starboard,G066 G064,inferred,,,X901,Check both openings
 X903,Moving assembly,Boat,65.0762,8.46,Forward gym compartment,Boat078 Boat041,model,65,GymService,,No reflected match
-X1024,Moving assembly,Boat,111.25,5.89,Officers’ mess,Boat057 Boat061,model · 14b · threshold and swing inferred,1373,MessLeaf,,No reflected match
-X1032,Moving assembly,A,27.9,-3.05,Gentlemen’s lavatory,A026 A030,model · 14b · threshold and swing inferred,1382,HouseLeaf,,No reflected match
-X1033,Moving assembly,A,47.6666,0.0,Ladies’ lavatory,A032,model · 14b · threshold and swing inferred,1383,HouseLeaf,,Centreline
+X1024,Moving assembly,Boat,111.25,5.89,Officers’ mess,Boat057 Boat061,model · 14b · threshold and swing inferred,1379,MessLeaf,,No reflected match
+X1032,Moving assembly,A,27.9,-3.05,Gentlemen’s lavatory,A026 A030,model · 14b · threshold and swing inferred,1388,HouseLeaf,,No reflected match
+X1033,Moving assembly,A,47.6666,0.0,Ladies’ lavatory,A032,model · 14b · threshold and swing inferred,1389,HouseLeaf,,Centreline
 X1035,Estimated access reservation,A,75.4,4.1,Starboard gallery by uptake,A038 A044,inferred,,,,No reflected match
 X1040,Moving assembly,B,26.64,-3.06,Gentlemen’s lavatory · port,B010 B006,model · 14b forward cabins · fit inferred,1092,ForwardLeaf,X1317,Matching families
 X1049,Moving assembly,C,-11.42,-4.315,Seamen’s mess,C361 C003,model · 14b crew fit inferred,413,CrewLeaf,,No reflected match
@@ -535,8 +535,8 @@ X1060,Moving assembly,D,136.8,8.4,Vegetable preparation,D033 D030,model · compa
 X1061,Moving assembly,D,140.4,-9.94,Bakehouse and bakers’ shop,D079 D031,model · comparative service fit inferred,399,ServiceLeaf,,No reflected match
 X1062,Moving assembly,D,126.11,8.4,Larder,D029 D035,model · comparative service fit inferred,397,ServiceLeaf,X1059,Matching families
 X1063,Moving assembly,D,143,6.52,Dispensary and surgery,D080 D038,model · comparative service fit inferred,401,ServiceLeaf,,No reflected match
-X1064,Moving assembly,D,208.58,-4.4,D Deck · Port after stair return,D055 D057,model · comparative D plan · swing and width inferred,1462,LowerLeaf,X1065,Matching families
-X1065,Moving assembly,D,208.58,4.4,D Deck · Starboard after stair return,D056 D057,model · comparative D plan · swing and width inferred,1463,LowerLeaf,X1064,Matching families
+X1064,Moving assembly,D,208.58,-4.4,D Deck · Port after stair return,D055 D057,model · comparative D plan · swing and width inferred,1468,LowerLeaf,X1065,Matching families
+X1065,Moving assembly,D,208.58,4.4,D Deck · Starboard after stair return,D056 D057,model · comparative D plan · swing and width inferred,1469,LowerLeaf,X1064,Matching families
 X1067,Moving assembly,E,-21.65,0,Trimmers’ watch · forward,E002 E114,Inquiry · comparative E · watch boundaries and doors fitted,1060,LowerLeaf,,Centreline
 X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
 X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,inferred,,,,Centreline
@@ -548,19 +548,19 @@ X1083,Moving assembly,G,125.79,-12.86,Engineer store,G038,model · comparative G
 X1084,Moving assembly,G,148.45,-11.71,Dry stores,G042 G043,model · G plate · opening inferred,987,LowerLeaf,,No reflected match
 X1085,Estimated access reservation,Orlop,14.404,-4,Baggage hold,Orlop004 Orlop005,inferred,,,,No reflected match
 X1087,Estimated access reservation,E,21.42,-0.5823000000000003,Forward service return,E087 E053,inferred,,,,No reflected match
-X1106,Moving assembly,E,139.55,-7.2446,Engine inspection landing,E013 E063,model · comparative E plate · fit inferred,1243,LowerLeaf,,No reflected match
-X1151,Moving assembly,E,142.58,-7.2446,Cooks’ quarters,E013 E064,model · comparative E plate · fit inferred,1244,LowerLeaf,,No reflected match
-X1152,Moving assembly,E,143.16,7.64,Third-class cabin forward of turbine store,E019 E064,model · comparative E plate · fit inferred,1246,LowerLeaf,,No reflected match
-X1160,Moving assembly,E,118.72,6.18,Service pantry,E017 E060,model · comparative E plate · fit inferred,1242,LowerLeaf,,No reflected match
-X1177,Moving assembly,B,56.67,-8.06,Forward Grand · forward lobby pair,B011 B014,model · 14b opening · fit inferred,1272 1273,GrandLobby GrandLobby,X1178,Matching families
-X1178,Moving assembly,B,56.67,8.06,Forward Grand · forward lobby pair,B011 B015,model · 14b opening · fit inferred,1276 1277,GrandLobby GrandLobby,X1177,Matching families
-X1213,Moving assembly,E,147.98,-4.4846,Service store beside turbine casing,E014 E065,model · comparative E plate · fit inferred,1248,LowerLeaf,,No reflected match
+X1106,Moving assembly,E,139.55,-7.2446,Engine inspection landing,E013 E063,model · comparative E plate · fit inferred,1249,LowerLeaf,,No reflected match
+X1151,Moving assembly,E,142.58,-7.2446,Cooks’ quarters,E013 E064,model · comparative E plate · fit inferred,1250,LowerLeaf,,No reflected match
+X1152,Moving assembly,E,143.16,7.64,Third-class cabin forward of turbine store,E019 E064,model · comparative E plate · fit inferred,1252,LowerLeaf,,No reflected match
+X1160,Moving assembly,E,118.72,6.18,Service pantry,E017 E060,model · comparative E plate · fit inferred,1248,LowerLeaf,,No reflected match
+X1177,Moving assembly,B,56.67,-8.06,Forward Grand · forward lobby pair,B011 B014,model · 14b opening · fit inferred,1278 1279,GrandLobby GrandLobby,X1178,Matching families
+X1178,Moving assembly,B,56.67,8.06,Forward Grand · forward lobby pair,B011 B015,model · 14b opening · fit inferred,1282 1283,GrandLobby GrandLobby,X1177,Matching families
+X1213,Moving assembly,E,147.98,-4.4846,Service store beside turbine casing,E014 E065,model · comparative E plate · fit inferred,1254,LowerLeaf,,No reflected match
 X1222,Moving assembly,B,50.68,-3.71,Baize door · port,B006 B011,model · 14b forward cabins · fit inferred,1091,ForwardLeaf,X1223,Matching families
 X1223,Moving assembly,B,50.68,3.71,Baize door · starboard,B007 B011,model · 14b forward cabins · fit inferred,1121,ForwardLeaf,X1222,Matching families
 X1224,Moving assembly,B,129.0,-3.96,After baize door · port,B022 B032,model · B Deck exhibit 14b · fit inferred,1127,MidLeaf,X1225,Matching families
 X1225,Moving assembly,B,129.0,3.96,After baize door · starboard,B023 B032,model · B Deck exhibit 14b · fit inferred,1181,MidLeaf,X1224,Matching families
-X1227,Moving assembly,A,49.86,-3.75,A Deck baize door · port,A026 A033,model · 14b · threshold and swing inferred,1384,HouseLeaf,X1228,Matching families
-X1228,Moving assembly,A,49.86,3.75,A Deck baize door · starboard,A027 A033,model · 14b · threshold and swing inferred,1403,HouseLeaf,X1227,Matching families
+X1227,Moving assembly,A,49.86,-3.75,A Deck baize door · port,A026 A033,model · 14b · threshold and swing inferred,1390,HouseLeaf,X1228,Matching families
+X1228,Moving assembly,A,49.86,3.75,A Deck baize door · starboard,A027 A033,model · 14b · threshold and swing inferred,1409,HouseLeaf,X1227,Matching families
 X1239,Moving assembly,D,148.36,-9.94,Butcher shop,D079 D032,model · comparative service fit inferred,400,ServiceLeaf,,No reflected match
 X1240,Moving assembly,D,143.68,8.16,Ship’s hospital,D080 D039,model · comparative service fit inferred,403,ServiceLeaf,,No reflected match
 X1241,Moving assembly,C,95.51,-10.705,Bath passage 74,C076 C082,model · court plan · fit inferred,722,RoomLeaf,X583,Matching families
@@ -780,232 +780,232 @@ X1487,Moving assembly,D,123.55,-10.62,Salad pantry,D077 D075,model · comparativ
 X1488,Moving assembly,D,123.05,10.62,Glass pantry,D078 D076,model · comparative pantry fit inferred,395,PantryLeaf,,No reflected match
 X1493,Moving assembly,D,149.5,6.52,Hospital attendants,D080 D042,model · comparative service fit inferred,402,ServiceLeaf,,No reflected match
 X1494,Moving assembly,D,148.24,8.16,Hospital side ward,D080 D081,model · comparative service fit inferred,404,ServiceLeaf,,No reflected match
-X1501,Moving assembly,E,145.45,-7.2446,Crew wash and sanitary room,E013 E064,model · comparative E plate · fit inferred,1245,LowerLeaf,,No reflected match
-X1502,Moving assembly,E,145.8,7.64,Third-class cabin beside turbine store,E019 E064,model · comparative E plate · fit inferred,1247,LowerLeaf,,No reflected match
-X1503,Moving assembly,Hold,40.007198333740234,2.003999948501587,Bunker 5 port,Hold007,model · coal access inferred,1251,BunkerLeaf,,No reflected match
-X1504,Moving assembly,Hold,40.007198333740234,3.5840001106262207,Bunker 5 starboard,Hold007,model · coal access inferred,1252,BunkerLeaf,,No reflected match
-X1505,Moving assembly,Hold,57.38079833984375,2.003999948501587,Bunker 4 port,Hold009,model · coal access inferred,1253,BunkerLeaf,,No reflected match
-X1506,Moving assembly,Hold,57.38079833984375,3.5840001106262207,Bunker 4 starboard,Hold009,model · coal access inferred,1254,BunkerLeaf,,No reflected match
-X1507,Moving assembly,Hold,74.75440216064453,2.003999948501587,Bunker 3 port,Hold011,model · coal access inferred,1255,BunkerLeaf,,No reflected match
-X1508,Moving assembly,Hold,74.75440216064453,3.5840001106262207,Bunker 3 starboard,Hold011,model · coal access inferred,1256,BunkerLeaf,,No reflected match
-X1509,Moving assembly,Hold,92.12799835205078,2.003999948501587,Bunker 2 port,Hold013,model · coal access inferred,1257,BunkerLeaf,,No reflected match
-X1510,Moving assembly,Hold,92.12799835205078,3.5840001106262207,Bunker 2 starboard,Hold013,model · coal access inferred,1258,BunkerLeaf,,No reflected match
-X1511,Moving assembly,Hold,110.41600036621094,2.003999948501587,Bunker 1 port,Hold015,model · coal access inferred,1259,BunkerLeaf,,No reflected match
-X1512,Moving assembly,Hold,110.41600036621094,3.5840001106262207,Bunker 1 starboard,Hold015,model · coal access inferred,1260,BunkerLeaf,,No reflected match
-X1513,Moving assembly,Hold,23.54800033569336,-0.7599999904632568,Bunker 6 port,Hold005,model · coal access inferred,1261,BunkerLeaf,X1514,Matching families
-X1514,Moving assembly,Hold,23.54800033569336,0.7599999904632568,Bunker 6 starboard,Hold005,model · coal access inferred,1262,BunkerLeaf,X1513,Matching families
-X1528,Moving assembly,E,18.1,-4.4846,E Deck · Forward service return,E011 E087,model · service space inferred,1263,LowerLeaf,,No reflected match
-X1529,Moving assembly,E,32,-4.4846,E Deck · Linen by first casing,E011 E053,model · service space inferred,1264,LowerLeaf,,No reflected match
-X1530,Moving assembly,E,70.6,-4.4846,E Deck · Second casing service,E011 E056,model · service space inferred,1265,LowerLeaf,,No reflected match
-X1531,Moving assembly,E,104.6,-4.4846,E Deck · Third casing service,E011 E058,model · service space inferred,1266,LowerLeaf,,No reflected match
-X1532,Moving assembly,E,123.8,-4.4846,E Deck · Forward engine access,E012 E061,model · service space inferred,1267,LowerLeaf,,No reflected match
-X1533,Moving assembly,E,170,-4.86,E Deck · After linen room,E070 E071,model · service space inferred,1268,LowerLeaf,,No reflected match
-X1534,Moving assembly,E,201.56,-6.7,E Deck · Port stern accommodation,E079 E080,model · service space inferred,1269,LowerLeaf,,No reflected match
-X1542,Moving assembly,G,140.02,-12.47,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1369,LowerLeaf,,No reflected match
-X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G plate · internal door fit inferred,1370,LowerLeaf,,No reflected match
-X1544,Moving assembly,B,117.5954,-5.5,Narrow compartment · port,B024,model · 14b narrow division · use unknown · swing inferred,1371,MidLeaf,X1545,Matching families
-X1545,Moving assembly,B,117.5954,5.5,Narrow compartment · starboard,B025,model · 14b narrow division · use unknown · swing inferred,1372,MidLeaf,X1544,Matching families
-X1546,Moving assembly,Boat,110.85,4.38,Officers’ pantry,Boat057 Boat095,model · 14b · threshold and swing inferred,1374,MessLeaf,,No reflected match
-X1547,Moving assembly,B,48.1938,-4.36,Forward strip · port,B006 B008,model · 14b narrow division · use unknown · swing inferred,1376,ForwardLeaf,X1548,Matching families
-X1548,Moving assembly,B,48.1938,4.36,Forward strip · starboard,B007 B009,model · 14b narrow division · use unknown · swing inferred,1377,ForwardLeaf,X1547,Matching families
-X1559,Moving assembly,A,48.1938,-4.45,A Deck strip · port,A026 A028,model · 14b · threshold and swing inferred,1399,HouseLeaf,X1560,Matching families
-X1560,Moving assembly,A,48.1938,4.45,A Deck strip · starboard,A027 A029,model · 14b · threshold and swing inferred,1418,HouseLeaf,X1559,Matching families
-X1561,Moving assembly,A,23.13,3.05,A-1,A027 A030,model · 14b · threshold and swing inferred,1401,HouseLeaf,X1571,Matching families
-X1562,Moving assembly,A,29.4236,-5.12,A-10,A028,model · 14b · threshold and swing inferred,1387,HouseLeaf,X1594,Matching families
-X1563,Moving assembly,A,29.4236,7.69,A-11,A029,model · 14b · threshold and swing inferred,1407,HouseLeaf,X1564,Matching families
-X1564,Moving assembly,A,29.4236,-7.69,A-12,A028,model · 14b · threshold and swing inferred,1388,HouseLeaf,X1563,Matching families
-X1565,Moving assembly,A,35.8244,-5.12,A-14,A028,model · 14b · threshold and swing inferred,1389,HouseLeaf,X1566,Matching families
-X1566,Moving assembly,A,35.8244,5.12,A-15,A029,model · 14b · threshold and swing inferred,1408,HouseLeaf,X1565,Matching families
-X1567,Moving assembly,A,35.8244,-7.69,A-16,A028,model · 14b · threshold and swing inferred,1390,HouseLeaf,X1568,Matching families
-X1568,Moving assembly,A,35.8244,7.69,A-17,A029,model · 14b · threshold and swing inferred,1409,HouseLeaf,X1567,Matching families
-X1569,Moving assembly,A,36.7388,-5.12,A-18,A028,model · 14b · threshold and swing inferred,1391,HouseLeaf,X1570,Matching families
-X1570,Moving assembly,A,36.7388,5.12,A-19,A029,model · 14b · threshold and swing inferred,1410,HouseLeaf,X1569,Matching families
-X1571,Moving assembly,A,23.13,-3.05,A-2,A026 A030,model · 14b · threshold and swing inferred,1380,HouseLeaf,X1561,Matching families
-X1572,Moving assembly,A,36.7388,-7.69,A-20,A028,model · 14b · threshold and swing inferred,1392,HouseLeaf,X1573,Matching families
-X1573,Moving assembly,A,36.7388,7.69,A-21,A029,model · 14b · threshold and swing inferred,1411,HouseLeaf,X1572,Matching families
-X1574,Moving assembly,A,43.1396,-5.12,A-22,A028,model · 14b · threshold and swing inferred,1393,HouseLeaf,X1575,Matching families
-X1575,Moving assembly,A,43.1396,5.12,A-23,A029,model · 14b · threshold and swing inferred,1412,HouseLeaf,X1574,Matching families
-X1576,Moving assembly,A,43.1396,-7.69,A-24,A028,model · 14b · threshold and swing inferred,1394,HouseLeaf,X1577,Matching families
-X1577,Moving assembly,A,43.1396,7.69,A-25,A029,model · 14b · threshold and swing inferred,1413,HouseLeaf,X1576,Matching families
-X1578,Moving assembly,A,44.054,-5.12,A-26,A028,model · 14b · threshold and swing inferred,1395,HouseLeaf,X1579,Matching families
-X1579,Moving assembly,A,44.054,5.12,A-27,A029,model · 14b · threshold and swing inferred,1414,HouseLeaf,X1578,Matching families
-X1580,Moving assembly,A,44.054,-7.69,A-28,A028,model · 14b · threshold and swing inferred,1396,HouseLeaf,X1581,Matching families
-X1581,Moving assembly,A,44.054,7.69,A-29,A029,model · 14b · threshold and swing inferred,1415,HouseLeaf,X1580,Matching families
-X1582,Moving assembly,A,24.13,4.45,A-3,A027 A029,model · 14b · threshold and swing inferred,1402,HouseLeaf,X1589,Matching families
-X1583,Moving assembly,A,52.2836,-5.12,A-30,A028 A033,model · 14b · threshold and swing inferred,1397,HouseLeaf,X1584,Matching families
-X1584,Moving assembly,A,52.2836,5.12,A-31,A029 A033,model · 14b · threshold and swing inferred,1416,HouseLeaf,X1583,Matching families
-X1585,Moving assembly,A,52.2836,-7.69,A-32,A028,model · 14b · threshold and swing inferred,1398,HouseLeaf,X1586,Matching families
-X1586,Moving assembly,A,52.2836,7.69,A-33,A029,model · 14b · threshold and swing inferred,1417,HouseLeaf,X1585,Matching families
-X1587,Moving assembly,A,53.198,-6.32,A-34,A028,model · 14b · threshold and swing inferred,1400,HouseLeaf,X1588,Matching families
-X1588,Moving assembly,A,53.198,6.32,A-35,A029,model · 14b · threshold and swing inferred,1419,HouseLeaf,X1587,Matching families
-X1589,Moving assembly,A,24.13,-4.45,A-4,A026 A028,model · 14b · threshold and swing inferred,1381,HouseLeaf,X1582,Matching families
-X1590,Moving assembly,A,28.5092,5.12,A-5,A029,model · 14b · threshold and swing inferred,1404,HouseLeaf,X1591,Matching families
-X1591,Moving assembly,A,28.5092,-5.12,A-6,A028,model · 14b · threshold and swing inferred,1385,HouseLeaf,X1590,Matching families
-X1592,Moving assembly,A,28.5092,7.69,A-7,A029,model · 14b · threshold and swing inferred,1405,HouseLeaf,X1593,Matching families
-X1593,Moving assembly,A,28.5092,-7.69,A-8,A028,model · 14b · threshold and swing inferred,1386,HouseLeaf,X1592,Matching families
-X1594,Moving assembly,A,29.4236,5.12,A-9,A029,model · 14b · threshold and swing inferred,1406,HouseLeaf,X1562,Matching families
+X1501,Moving assembly,E,145.45,-7.2446,Crew wash and sanitary room,E013 E064,model · comparative E plate · fit inferred,1251,LowerLeaf,,No reflected match
+X1502,Moving assembly,E,145.8,7.64,Third-class cabin beside turbine store,E019 E064,model · comparative E plate · fit inferred,1253,LowerLeaf,,No reflected match
+X1503,Moving assembly,Hold,40.007198333740234,2.003999948501587,Bunker 5 port,Hold007,model · coal access inferred,1257,BunkerLeaf,,No reflected match
+X1504,Moving assembly,Hold,40.007198333740234,3.5840001106262207,Bunker 5 starboard,Hold007,model · coal access inferred,1258,BunkerLeaf,,No reflected match
+X1505,Moving assembly,Hold,57.38079833984375,2.003999948501587,Bunker 4 port,Hold009,model · coal access inferred,1259,BunkerLeaf,,No reflected match
+X1506,Moving assembly,Hold,57.38079833984375,3.5840001106262207,Bunker 4 starboard,Hold009,model · coal access inferred,1260,BunkerLeaf,,No reflected match
+X1507,Moving assembly,Hold,74.75440216064453,2.003999948501587,Bunker 3 port,Hold011,model · coal access inferred,1261,BunkerLeaf,,No reflected match
+X1508,Moving assembly,Hold,74.75440216064453,3.5840001106262207,Bunker 3 starboard,Hold011,model · coal access inferred,1262,BunkerLeaf,,No reflected match
+X1509,Moving assembly,Hold,92.12799835205078,2.003999948501587,Bunker 2 port,Hold013,model · coal access inferred,1263,BunkerLeaf,,No reflected match
+X1510,Moving assembly,Hold,92.12799835205078,3.5840001106262207,Bunker 2 starboard,Hold013,model · coal access inferred,1264,BunkerLeaf,,No reflected match
+X1511,Moving assembly,Hold,110.41600036621094,2.003999948501587,Bunker 1 port,Hold015,model · coal access inferred,1265,BunkerLeaf,,No reflected match
+X1512,Moving assembly,Hold,110.41600036621094,3.5840001106262207,Bunker 1 starboard,Hold015,model · coal access inferred,1266,BunkerLeaf,,No reflected match
+X1513,Moving assembly,Hold,23.54800033569336,-0.7599999904632568,Bunker 6 port,Hold005,model · coal access inferred,1267,BunkerLeaf,X1514,Matching families
+X1514,Moving assembly,Hold,23.54800033569336,0.7599999904632568,Bunker 6 starboard,Hold005,model · coal access inferred,1268,BunkerLeaf,X1513,Matching families
+X1528,Moving assembly,E,18.1,-4.4846,E Deck · Forward service return,E011 E087,model · service space inferred,1269,LowerLeaf,,No reflected match
+X1529,Moving assembly,E,32,-4.4846,E Deck · Linen by first casing,E011 E053,model · service space inferred,1270,LowerLeaf,,No reflected match
+X1530,Moving assembly,E,70.6,-4.4846,E Deck · Second casing service,E011 E056,model · service space inferred,1271,LowerLeaf,,No reflected match
+X1531,Moving assembly,E,104.6,-4.4846,E Deck · Third casing service,E011 E058,model · service space inferred,1272,LowerLeaf,,No reflected match
+X1532,Moving assembly,E,123.8,-4.4846,E Deck · Forward engine access,E012 E061,model · service space inferred,1273,LowerLeaf,,No reflected match
+X1533,Moving assembly,E,170,-4.86,E Deck · After linen room,E070 E071,model · service space inferred,1274,LowerLeaf,,No reflected match
+X1534,Moving assembly,E,201.56,-6.7,E Deck · Port stern accommodation,E079 E080,model · service space inferred,1275,LowerLeaf,,No reflected match
+X1542,Moving assembly,G,140.02,-12.47,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1375,LowerLeaf,,No reflected match
+X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G plate · internal door fit inferred,1376,LowerLeaf,,No reflected match
+X1544,Moving assembly,B,117.5954,-5.5,Narrow compartment · port,B024,model · 14b narrow division · use unknown · swing inferred,1377,MidLeaf,X1545,Matching families
+X1545,Moving assembly,B,117.5954,5.5,Narrow compartment · starboard,B025,model · 14b narrow division · use unknown · swing inferred,1378,MidLeaf,X1544,Matching families
+X1546,Moving assembly,Boat,110.85,4.38,Officers’ pantry,Boat057 Boat095,model · 14b · threshold and swing inferred,1380,MessLeaf,,No reflected match
+X1547,Moving assembly,B,48.1938,-4.36,Forward strip · port,B006 B008,model · 14b narrow division · use unknown · swing inferred,1382,ForwardLeaf,X1548,Matching families
+X1548,Moving assembly,B,48.1938,4.36,Forward strip · starboard,B007 B009,model · 14b narrow division · use unknown · swing inferred,1383,ForwardLeaf,X1547,Matching families
+X1559,Moving assembly,A,48.1938,-4.45,A Deck strip · port,A026 A028,model · 14b · threshold and swing inferred,1405,HouseLeaf,X1560,Matching families
+X1560,Moving assembly,A,48.1938,4.45,A Deck strip · starboard,A027 A029,model · 14b · threshold and swing inferred,1424,HouseLeaf,X1559,Matching families
+X1561,Moving assembly,A,23.13,3.05,A-1,A027 A030,model · 14b · threshold and swing inferred,1407,HouseLeaf,X1571,Matching families
+X1562,Moving assembly,A,29.4236,-5.12,A-10,A028,model · 14b · threshold and swing inferred,1393,HouseLeaf,X1594,Matching families
+X1563,Moving assembly,A,29.4236,7.69,A-11,A029,model · 14b · threshold and swing inferred,1413,HouseLeaf,X1564,Matching families
+X1564,Moving assembly,A,29.4236,-7.69,A-12,A028,model · 14b · threshold and swing inferred,1394,HouseLeaf,X1563,Matching families
+X1565,Moving assembly,A,35.8244,-5.12,A-14,A028,model · 14b · threshold and swing inferred,1395,HouseLeaf,X1566,Matching families
+X1566,Moving assembly,A,35.8244,5.12,A-15,A029,model · 14b · threshold and swing inferred,1414,HouseLeaf,X1565,Matching families
+X1567,Moving assembly,A,35.8244,-7.69,A-16,A028,model · 14b · threshold and swing inferred,1396,HouseLeaf,X1568,Matching families
+X1568,Moving assembly,A,35.8244,7.69,A-17,A029,model · 14b · threshold and swing inferred,1415,HouseLeaf,X1567,Matching families
+X1569,Moving assembly,A,36.7388,-5.12,A-18,A028,model · 14b · threshold and swing inferred,1397,HouseLeaf,X1570,Matching families
+X1570,Moving assembly,A,36.7388,5.12,A-19,A029,model · 14b · threshold and swing inferred,1416,HouseLeaf,X1569,Matching families
+X1571,Moving assembly,A,23.13,-3.05,A-2,A026 A030,model · 14b · threshold and swing inferred,1386,HouseLeaf,X1561,Matching families
+X1572,Moving assembly,A,36.7388,-7.69,A-20,A028,model · 14b · threshold and swing inferred,1398,HouseLeaf,X1573,Matching families
+X1573,Moving assembly,A,36.7388,7.69,A-21,A029,model · 14b · threshold and swing inferred,1417,HouseLeaf,X1572,Matching families
+X1574,Moving assembly,A,43.1396,-5.12,A-22,A028,model · 14b · threshold and swing inferred,1399,HouseLeaf,X1575,Matching families
+X1575,Moving assembly,A,43.1396,5.12,A-23,A029,model · 14b · threshold and swing inferred,1418,HouseLeaf,X1574,Matching families
+X1576,Moving assembly,A,43.1396,-7.69,A-24,A028,model · 14b · threshold and swing inferred,1400,HouseLeaf,X1577,Matching families
+X1577,Moving assembly,A,43.1396,7.69,A-25,A029,model · 14b · threshold and swing inferred,1419,HouseLeaf,X1576,Matching families
+X1578,Moving assembly,A,44.054,-5.12,A-26,A028,model · 14b · threshold and swing inferred,1401,HouseLeaf,X1579,Matching families
+X1579,Moving assembly,A,44.054,5.12,A-27,A029,model · 14b · threshold and swing inferred,1420,HouseLeaf,X1578,Matching families
+X1580,Moving assembly,A,44.054,-7.69,A-28,A028,model · 14b · threshold and swing inferred,1402,HouseLeaf,X1581,Matching families
+X1581,Moving assembly,A,44.054,7.69,A-29,A029,model · 14b · threshold and swing inferred,1421,HouseLeaf,X1580,Matching families
+X1582,Moving assembly,A,24.13,4.45,A-3,A027 A029,model · 14b · threshold and swing inferred,1408,HouseLeaf,X1589,Matching families
+X1583,Moving assembly,A,52.2836,-5.12,A-30,A028 A033,model · 14b · threshold and swing inferred,1403,HouseLeaf,X1584,Matching families
+X1584,Moving assembly,A,52.2836,5.12,A-31,A029 A033,model · 14b · threshold and swing inferred,1422,HouseLeaf,X1583,Matching families
+X1585,Moving assembly,A,52.2836,-7.69,A-32,A028,model · 14b · threshold and swing inferred,1404,HouseLeaf,X1586,Matching families
+X1586,Moving assembly,A,52.2836,7.69,A-33,A029,model · 14b · threshold and swing inferred,1423,HouseLeaf,X1585,Matching families
+X1587,Moving assembly,A,53.198,-6.32,A-34,A028,model · 14b · threshold and swing inferred,1406,HouseLeaf,X1588,Matching families
+X1588,Moving assembly,A,53.198,6.32,A-35,A029,model · 14b · threshold and swing inferred,1425,HouseLeaf,X1587,Matching families
+X1589,Moving assembly,A,24.13,-4.45,A-4,A026 A028,model · 14b · threshold and swing inferred,1387,HouseLeaf,X1582,Matching families
+X1590,Moving assembly,A,28.5092,5.12,A-5,A029,model · 14b · threshold and swing inferred,1410,HouseLeaf,X1591,Matching families
+X1591,Moving assembly,A,28.5092,-5.12,A-6,A028,model · 14b · threshold and swing inferred,1391,HouseLeaf,X1590,Matching families
+X1592,Moving assembly,A,28.5092,7.69,A-7,A029,model · 14b · threshold and swing inferred,1411,HouseLeaf,X1593,Matching families
+X1593,Moving assembly,A,28.5092,-7.69,A-8,A028,model · 14b · threshold and swing inferred,1392,HouseLeaf,X1592,Matching families
+X1594,Moving assembly,A,29.4236,5.12,A-9,A029,model · 14b · threshold and swing inferred,1412,HouseLeaf,X1562,Matching families
 X1599,Side passage closure unresolved,D,179.8,-4.25,Second-class side passage 1 · port,D087 D049,model · D plate · crossing mark · closure unresolved,,,X1600,Check both openings
 X1600,Side passage closure unresolved,D,179.8,4.25,Second-class side passage 1 · starboard,D088 D050,model · D plate · crossing mark · closure unresolved,,,X1599,Check both openings
-X1605,Moving assembly,D,191.98,-4.25,Second-class cabin · port M,D049 D095,Comparative D plate · working position and swing inferred,1507,TandemLeaf331,X1606,Matching families
-X1606,Moving assembly,D,191.98,4.25,Second-class cabin · starboard M,D050 D096,Comparative D plate · working position and swing inferred,1517,TandemLeaf331,X1605,Matching families
-X1607,Moving assembly,D,196.455,-5.55,Second-class bath · port 3D,D091 D097,Comparative D plate · working position and swing inferred,1508,TandemLeaf331,X1608,Matching families
-X1608,Moving assembly,D,196.455,5.55,Second-class bath · starboard 3D,D092 D098,Comparative D plate · working position and swing inferred,1518,TandemLeaf331,X1607,Matching families
-X1609,Moving assembly,D,25.88,-3.61,Forward bath 1,D099 D084,model · Love 006 · width and swing inferred,1421,BathLeaf316,,No reflected match
-X1610,Moving assembly,D,25.88,-2.47,Forward bath 2,D100 D084,model · Love 006 · width and swing inferred,1422,BathLeaf316,,No reflected match
-X1611,Moving assembly,D,25.88,-0.44,Forward bath 3,D101 D084,model · Love 006 · width and swing inferred,1423,BathLeaf316,,No reflected match
-X1612,Moving assembly,D,25.88,1.625,Forward bath 4,D102 D084,model · Love 006 · width and swing inferred,1424,BathLeaf316,,No reflected match
-X1613,Moving assembly,D,26.88,-1.09,Forward gentlemen’s lavatory,D103 D084,model · Love 006 · width and swing inferred,1425,BathLeaf316,,No reflected match
-X1620,Moving assembly,D,44.125,-7.92,D-30,D105 D126,Love 006 · fitted entry and hand,1437,TandemLeaf331,X1632,Matching families
-X1621,Moving assembly,D,44.125,-12.239999999999998,D-32,D105 D127,Love 006 · fitted entry and hand,1438,TandemLeaf331,X1633,Matching families
-X1622,Moving assembly,D,44.974999999999994,-7.92,D-34,D105 D106,Love 006 · fitted entry and hand,1439,TandemLeaf331,X1634,Matching families
-X1623,Moving assembly,D,44.974999999999994,-12.239999999999998,D-36,D105 D128,Love 006 · fitted entry and hand,1440,TandemLeaf331,X1635,Matching families
-X1624,Moving assembly,D,35.935,-7.92,D-22,D107 D129,Love 006 · fitted entry and hand,1441,TandemLeaf331,X1636,Matching families
-X1625,Moving assembly,D,35.935,-12.169999999999998,D-24,D107 D130,Love 006 · fitted entry and hand,1442,TandemLeaf331,X1637,Matching families
-X1626,Moving assembly,D,36.765,-7.92,D-26,D107 D108,Love 006 · fitted entry and hand,1443,TandemLeaf331,X1638,Matching families
-X1627,Moving assembly,D,36.765,-10.82,D-28,D107 D131,Love 006 · fitted entry and hand,1444,TandemLeaf331,X1639,Matching families
-X1628,Moving assembly,D,27.685000000000002,-7.92,D-14,D109 D132,Love 006 · fitted entry and hand,1445,TandemLeaf331,X1640,Matching families
-X1629,Moving assembly,D,27.685000000000002,-11.780000000000001,D-16,D109 D133,Love 006 · fitted entry and hand,1446,TandemLeaf331,X1641,Matching families
-X1630,Moving assembly,D,28.515,-7.92,D-18,D109 D110,Love 006 · fitted entry and hand,1447,TandemLeaf331,X1642,Matching families
-X1631,Moving assembly,D,28.515,-10.690000000000001,D-20,D109 D134,Love 006 · fitted entry and hand,1448,TandemLeaf331,X1643,Matching families
-X1632,Moving assembly,D,44.125,7.859999999999999,D-31,D111 D135,Love 006 · fitted entry and hand,1449,TandemLeaf331,X1620,Matching families
-X1633,Moving assembly,D,44.125,12.239999999999998,D-33,D111 D136,Love 006 · fitted entry and hand,1450,TandemLeaf331,X1621,Matching families
-X1634,Moving assembly,D,44.974999999999994,7.859999999999999,D-35,D111 D112,Love 006 · fitted entry and hand,1451,TandemLeaf331,X1622,Matching families
-X1635,Moving assembly,D,44.974999999999994,12.239999999999998,D-37,D111 D137,Love 006 · fitted entry and hand,1452,TandemLeaf331,X1623,Matching families
-X1636,Moving assembly,D,35.935,7.859999999999999,D-23,D113 D138,Love 006 · fitted entry and hand,1453,TandemLeaf331,X1624,Matching families
-X1637,Moving assembly,D,35.935,12.169999999999998,D-25,D113 D139,Love 006 · fitted entry and hand,1454,TandemLeaf331,X1625,Matching families
-X1638,Moving assembly,D,36.765,7.859999999999999,D-27,D113 D114,Love 006 · fitted entry and hand,1455,TandemLeaf331,X1626,Matching families
-X1639,Moving assembly,D,36.765,10.95,D-29,D113 D140,Love 006 · fitted entry and hand,1456,TandemLeaf331,X1627,Matching families
-X1640,Moving assembly,D,27.685000000000002,7.859999999999999,D-15,D115 D141,Love 006 · fitted entry and hand,1457,TandemLeaf331,X1628,Matching families
-X1641,Moving assembly,D,27.685000000000002,11.780000000000001,D-17,D115 D142,Love 006 · fitted entry and hand,1458,TandemLeaf331,X1629,Matching families
-X1642,Moving assembly,D,28.515,7.859999999999999,D-19,D115 D116,Love 006 · fitted entry and hand,1459,TandemLeaf331,X1630,Matching families
-X1643,Moving assembly,D,28.515,10.690000000000001,D-21,D115 D143,Love 006 · fitted entry and hand,1460,TandemLeaf331,X1631,Matching families
-X1644,Moving assembly,D,27.4,5.42,Starboard recess · use unknown,D104 D008,Love 006 · opening at alley · width and swing estimated,1529,BathLeaf363,,No reflected match
-X1645,Moving assembly,D,42.087,-5.51,D-50,D117 D007,model · Love 006 · width and hinge inferred,1428,InnerLeaf326,,No reflected match
-X1646,Moving assembly,D,38.875,-5.51,D-48,D118 D007,model · Love 006 · width and hinge inferred,1429,InnerLeaf326,,No reflected match
-X1647,Moving assembly,D,35.671,-5.51,D-46,D119 D007,model · Love 006 · width and hinge inferred,1430,InnerLeaf326,,No reflected match
-X1648,Moving assembly,D,32.408,-5.51,D-44,D120 D007,model · Love 006 · width and hinge inferred,1431,InnerLeaf326,,No reflected match
-X1649,Moving assembly,D,29.285,-5.51,D-42,D121 D007,model · Love 006 · width and hinge inferred,1432,InnerLeaf326,,No reflected match
-X1650,Moving assembly,D,40.697,5.42,D-49,D122 D008,model · Love 006 · width and hinge inferred,1433,InnerLeaf326,,No reflected match
-X1651,Moving assembly,D,37.464,5.42,D-47,D123 D008,model · Love 006 · width and hinge inferred,1434,InnerLeaf326,,No reflected match
-X1652,Moving assembly,D,34.322,5.42,D-45,D124 D008,model · Love 006 · width and hinge inferred,1435,InnerLeaf326,,No reflected match
-X1653,Moving assembly,D,31.197,5.42,D-43,D125 D008,model · Love 006 · width and hinge inferred,1436,InnerLeaf326,,No reflected match
-X1658,Moving assembly,A,115.45,6.25,Lounge deck pantry,A054 A015,14b · clear width and hand fitted,1426,Panel55,,No reflected match
-X1659,Moving assembly,A,127.35,6.25,Aft cloakroom,A057 A017,14b · clear width and hand fitted,1427,Panel55,,No reflected match
-X1667,Moving assembly,D,22.58,5.42,D-41,D008 D144,Love 006 · opening printed · swing and width fitted,1461,InnerLeaf326,,No reflected match
-X1673,Moving assembly,D,22.805,-5.51,D-40,D007 D145,Love 006 · door printed · swing and width fitted,1464,InnerLeaf326,,No reflected match
-X1674,Moving assembly,D,20.365,-7.82,D-10,D147 D009,Love 006 · printed entry · centre and swing fitted,1467,TandemLeaf331,X1676,Matching families
-X1675,Moving assembly,D,20.365,-10.729999999999999,D-12,D147 D151,Love 006 · printed entry · centre and swing fitted,1468,TandemLeaf331,X1677,Matching families
-X1676,Moving assembly,D,20.365,7.76,D-9,D149 D010,Love 006 · printed entry · centre and swing fitted,1469,TandemLeaf331,X1674,Matching families
-X1677,Moving assembly,D,20.365,10.729999999999999,D-11,D149 D152,Love 006 · printed entry · centre and swing fitted,1470,TandemLeaf331,X1675,Matching families
-X1678,Moving assembly,D,19.44,-10.68,D-8,D147 D155,Love 006 · printed entry · centre and swing fitted,1474,TandemLeaf331,X1685,Matching families
-X1679,Moving assembly,D,19.44,-7.47,D-6,D147 D154,Love 006 · printed entry · centre and swing fitted,1473,TandemLeaf331,X1684,Matching families
-X1680,Moving assembly,D,19.44,-4.36,D-4,D148 D065,Love 006 · printed entry · centre and swing fitted,1472,TandemLeaf331,X1683,Matching families
-X1681,Moving assembly,D,19.44,-1.22,D-2,D148 D153,Love 006 · printed entry · centre and swing fitted,1471,TandemLeaf331,X1682,Matching families
-X1682,Moving assembly,D,19.44,1.22,D-1,D148 D156,Love 006 · printed entry · centre and swing fitted,1475,TandemLeaf331,X1681,Matching families
-X1683,Moving assembly,D,19.44,4.36,D-3,D148 D157,Love 006 · printed entry · centre and swing fitted,1476,TandemLeaf331,X1680,Matching families
-X1684,Moving assembly,D,19.44,7.47,D-5,D149 D158,Love 006 · printed entry · centre and swing fitted,1477,TandemLeaf331,X1679,Matching families
-X1685,Moving assembly,D,19.44,10.68,D-7,D149 D159,Love 006 · printed entry · centre and swing fitted,1478,TandemLeaf331,X1678,Matching families
-X1686,Moving assembly,D,20.365,-1.9868,D-38,D148 D146,Love 006 · printed entry · width and swing fitted,1465,TandemLeaf331,,No reflected match
-X1687,Moving assembly,D,20.365,1.7474,D-39,D148 D150,Love 006 · printed entry · width and swing fitted,1466,TandemLeaf331,,No reflected match
-X1689,Moving assembly,D,45.78,-3.74,Port forward tub room,D161 D162,Love 006 · transverse fit and swing estimated,1479,BathLeaf363,X1694,Matching families
-X1690,Moving assembly,D,46.7,-3.74,Port after tub room,D161 D163,Love 006 · transverse fit and swing estimated,1480,BathLeaf363,X1695,Matching families
-X1691,Moving assembly,D,46.24,-3.04,Port entry to ladies’ lavatory,D161 D160,Love 006 · transverse fit and swing estimated,1481,BathLeaf363,X1696,Matching families
-X1692,Moving assembly,D,43.34,-5.51,Port recess · use unknown,D007 D164,Love 006 · transverse fit and swing estimated,1482,BathLeaf363,X1697,Matching families
-X1694,Moving assembly,D,45.78,3.74,Starboard forward tub room,D165 D166,Love 006 · transverse fit and swing estimated,1483,BathLeaf363,X1689,Matching families
-X1695,Moving assembly,D,46.7,3.74,Starboard after tub room,D165 D167,Love 006 · transverse fit and swing estimated,1484,BathLeaf363,X1690,Matching families
-X1696,Moving assembly,D,46.24,3.02,Starboard entry to ladies’ lavatory,D165 D160,Love 006 · transverse fit and swing estimated,1485,BathLeaf363,X1691,Matching families
-X1697,Moving assembly,D,43.21,5.42,Stewardess room,D008 D168,Love 006 · transverse fit and swing estimated,1486,BathLeaf363,X1692,Matching families
-X1698,Moving assembly,D,180.255,-5.15,Second-class cabin P1 · 2 berths,D087 D169,"Comparative D plate doorway · centre, width and swing fitted",1487,TandemLeaf331,X1705,Matching families
-X1699,Moving assembly,D,180.255,-7.855,Second-class cabin P2 · 4 berths,D087 D170,"Comparative D plate doorway · centre, width and swing fitted",1488,TandemLeaf331,X1706,Matching families
-X1700,Moving assembly,D,180.255,-10.48,Second-class cabin P3 · 4 berths,D087 D171,"Comparative D plate doorway · centre, width and swing fitted",1489,TandemLeaf331,X1707,Matching families
-X1701,Moving assembly,D,187.545,-5.15,Second-class cabin P5 · 2 berths,D089 D051,"Comparative D plate doorway · centre, width and swing fitted",1490,TandemLeaf331,X1708,Matching families
-X1702,Moving assembly,D,187.545,-7.855,Second-class cabin P6 · 4 berths,D089 D172,"Comparative D plate doorway · centre, width and swing fitted",1491,TandemLeaf331,X1709,Matching families
-X1703,Moving assembly,D,187.545,-10.48,Second-class cabin P7 · 4 berths,D089 D173,"Comparative D plate doorway · centre, width and swing fitted",1492,TandemLeaf331,X1710,Matching families
-X1704,Moving assembly,D,183.57,-4.25,Second-class cabin P4 · 2 berths,D049 D174,"Comparative D plate doorway · centre, width and swing fitted",1493,TandemLeaf331,X1711,Matching families
-X1705,Moving assembly,D,180.255,5.15,Second-class cabin S1 · 2 berths,D088 D175,"Comparative D plate doorway · centre, width and swing fitted",1494,TandemLeaf331,X1698,Matching families
-X1706,Moving assembly,D,180.255,7.855,Second-class cabin S2 · 4 berths,D088 D176,"Comparative D plate doorway · centre, width and swing fitted",1495,TandemLeaf331,X1699,Matching families
-X1707,Moving assembly,D,180.255,10.48,Second-class cabin S3 · 4 berths,D088 D177,"Comparative D plate doorway · centre, width and swing fitted",1496,TandemLeaf331,X1700,Matching families
-X1708,Moving assembly,D,187.595,5.15,Second-class cabin S5 · 2 berths,D090 D052,"Comparative D plate doorway · centre, width and swing fitted",1497,TandemLeaf331,X1701,Matching families
-X1709,Moving assembly,D,187.595,7.855,Second-class cabin S6 · 4 berths,D090 D178,"Comparative D plate doorway · centre, width and swing fitted",1498,TandemLeaf331,X1702,Matching families
-X1710,Moving assembly,D,187.595,10.48,Second-class cabin S7 · 4 berths,D090 D179,"Comparative D plate doorway · centre, width and swing fitted",1499,TandemLeaf331,X1703,Matching families
-X1711,Moving assembly,D,183.57,4.25,Second-class cabin S4 · 2 berths,D050 D180,"Comparative D plate doorway · centre, width and swing fitted",1500,TandemLeaf331,X1704,Matching families
-X1712,Moving assembly,D,188.455,-5.55,Second-class cabin · port 2A,D089 D181,Comparative D plate · working position and swing inferred,1501,TandemLeaf331,X1720,Matching families
-X1713,Moving assembly,D,188.455,-7.75,Second-class cabin · port 2B,D089 D182,Comparative D plate · working position and swing inferred,1502,TandemLeaf331,X1721,Matching families
-X1714,Moving assembly,D,188.455,-10.0,Second-class cabin · port 2C,D089 D183,Comparative D plate · working position and swing inferred,1503,TandemLeaf331,X1722,Matching families
-X1715,Moving assembly,D,195.545,-5.55,Second-class cabin · port 3A,D091 D184,Comparative D plate · working position and swing inferred,1504,TandemLeaf331,X1723,Matching families
-X1716,Moving assembly,D,195.545,-7.75,Second-class cabin · port 3B,D091 D185,Comparative D plate · working position and swing inferred,1505,TandemLeaf331,X1724,Matching families
-X1717,Moving assembly,D,195.545,-10.0,Second-class cabin · port 3C,D091 D186,Comparative D plate · working position and swing inferred,1506,TandemLeaf331,X1725,Matching families
-X1718,Moving assembly,D,196.455,-7.51,Second-class bath · port 3E,D091 D187,Comparative D plate · working position and swing inferred,1509,TandemLeaf331,X1726,Matching families
-X1719,Moving assembly,D,196.455,-9.37,Second-class cabin · port 3F,D091 D188,Comparative D plate · working position and swing inferred,1510,TandemLeaf331,X1727,Matching families
-X1720,Moving assembly,D,188.505,5.55,Second-class cabin · starboard 2A,D090 D189,Comparative D plate · working position and swing inferred,1511,TandemLeaf331,X1712,Matching families
-X1721,Moving assembly,D,188.505,7.75,Second-class cabin · starboard 2B,D090 D190,Comparative D plate · working position and swing inferred,1512,TandemLeaf331,X1713,Matching families
-X1722,Moving assembly,D,188.505,10.0,Second-class cabin · starboard 2C,D090 D191,Comparative D plate · working position and swing inferred,1513,TandemLeaf331,X1714,Matching families
-X1723,Moving assembly,D,195.545,5.55,Second-class cabin · starboard 3A,D092 D192,Comparative D plate · working position and swing inferred,1514,TandemLeaf331,X1715,Matching families
-X1724,Moving assembly,D,195.545,7.75,Second-class cabin · starboard 3B,D092 D193,Comparative D plate · working position and swing inferred,1515,TandemLeaf331,X1716,Matching families
-X1725,Moving assembly,D,195.545,10.0,Second-class cabin · starboard 3C,D092 D194,Comparative D plate · working position and swing inferred,1516,TandemLeaf331,X1717,Matching families
-X1726,Moving assembly,D,196.455,7.51,Second-class bath · starboard 3E,D092 D195,Comparative D plate · working position and swing inferred,1519,TandemLeaf331,X1718,Matching families
-X1727,Moving assembly,D,196.455,9.37,Second-class cabin · starboard 3F,D092 D196,Comparative D plate · working position and swing inferred,1520,TandemLeaf331,X1719,Matching families
-X1728,Moving assembly,D,179.345,-8.3,Second-class cabin · port 1A,D087 D197,Comparative D plate · branch-side axis and swing fitted,1521,TandemLeaf331,X1730,Matching families
-X1729,Moving assembly,D,179.345,-10.43,Second-class cabin · port 1B,D087 D198,Comparative D plate · branch-side axis and swing fitted,1522,TandemLeaf331,X1731,Matching families
-X1730,Moving assembly,D,179.345,8.3,Second-class cabin · starboard 1A,D088 D199,Comparative D plate · branch-side axis and swing fitted,1523,TandemLeaf331,X1728,Matching families
-X1731,Moving assembly,D,179.345,10.43,Second-class cabin · starboard 1B,D088 D200,Comparative D plate · branch-side axis and swing fitted,1524,TandemLeaf331,X1729,Matching families
-X1732,Moving assembly,D,193.83,-1.46,Second-class cabin · port inner after,D085 D203,Comparative D plate · cross passage entrance · axis and swing estimated,1527,TandemLeaf331,,No reflected match
-X1733,Moving assembly,D,193.83,2.235,Second-class cabin · starboard inner after,D085 D204,Comparative D plate · cross passage entrance · axis and swing estimated,1528,TandemLeaf331,,No reflected match
-X1734,Moving assembly,D,217.0,-2.29,Third-class stern cabin · port,D058 D205,D plate · swing and offset fitted,1530,TandemLeaf331,X1735,Matching families
-X1735,Moving assembly,D,217.0,2.29,Third-class stern cabin · starboard,D058 D206,D plate · swing and offset fitted,1531,TandemLeaf331,X1734,Matching families
-X1736,Moving assembly,D,212.1,-2.48,Third-class inner pair · port forward,D058 D207,D comparison · offset and hand fitted,1532,TandemLeaf331,X1738,Matching families
-X1737,Moving assembly,D,215.75,-2.48,Third-class inner pair · port aft,D058 D208,D comparison · offset and hand fitted,1533,TandemLeaf331,X1739,Matching families
-X1738,Moving assembly,D,212.1,2.48,Third-class inner pair · starboard forward,D058 D209,D comparison · offset and hand fitted,1534,TandemLeaf331,X1736,Matching families
-X1739,Moving assembly,D,215.75,2.48,Third-class inner pair · starboard aft,D058 D210,D comparison · offset and hand fitted,1535,TandemLeaf331,X1737,Matching families
-X1740,Moving assembly,D,210.45,-2.3,Third-class aft bath · port,D058 D211,Access trial · lateral opening and hinge side inferred,1536,TandemLeaf331,X1741,Matching families
-X1741,Moving assembly,D,210.45,2.3,Third-class aft bath · starboard,D058 D212,Access trial · lateral opening and hinge side inferred,1537,TandemLeaf331,X1740,Matching families
-X1744,Moving assembly,E,15.7,6.85,Forward starboard passage,E010 E016,Inquiry · E plan doorway · centre and swing inferred,1544,ThirdFront,,No reflected match
-X1745,Moving assembly,C,145.5,9.95,Starboard bath 91,C257 C373,model · 14b · inferred,1545,RoomLeaf,,No reflected match
-X1746,Moving assembly,C,143.64,9.65,Starboard WC 91,C373 C374,model · 14b · inferred,1546,RoomLeaf,,No reflected match
-X1747,Moving assembly,C,139.54,10.21,C-87 to C-89,C253 C254,14b · private interconnection · centre and width fitted,1550,RoomLeaf,,No reflected match
-X1749,Moving assembly,C,136.2,9.82,C-85 to C-87,C252 C253,14b · private interconnection · centre and width fitted,1553,RoomLeaf,,No reflected match
-X1750,Moving assembly,C,132.72,11.55,Starboard bath 85,C252 C375,model · 14b · inferred,1551,RoomLeaf,,No reflected match
-X1751,Moving assembly,C,130.75,12.42,Starboard WC 85,C375 C376,model · 14b · inferred,1552,RoomLeaf,,No reflected match
-X1753,Moving assembly,E,19.5,8.83,E Deck · E-1,E090 E091,White Star 004 · doorway position and hand fitted,1558,LowerLeaf,,No reflected match
-X1754,Moving assembly,E,19.5,10.535,E Deck · E-2,E090 E092,White Star 004 · doorway position and hand fitted,1559,LowerLeaf,,No reflected match
-X1755,Moving assembly,E,20.3,8.4,E Deck · E-3,E090 E093,White Star 004 · doorway position and hand fitted,1560,LowerLeaf,,No reflected match
-X1756,Moving assembly,E,20.3,10.813,E Deck · E-4,E090 E094,White Star 004 · doorway position and hand fitted,1561,LowerLeaf,,No reflected match
-X1758,Moving assembly,C,126.78,10.95,C-81 to C-83,C248 C249,14b · private interconnection · centre and width fitted,1562,RoomLeaf,,No reflected match
-X1759,Moving assembly,C,123.56,10.25,Starboard bath 81,C248 C377,model · 14b · inferred,1565,RoomLeaf,,No reflected match
-X1760,Moving assembly,C,121.67,9.65,Starboard WC 81,C377 C378,model · 14b · inferred,1566,RoomLeaf,,No reflected match
-X1761,Moving assembly,C,117.55,10.95,C-77 to C-79,C244 C245,14b · private interconnection · centre and width fitted,1567,RoomLeaf,,No reflected match
-X1762,Moving assembly,C,113.93,11.21,C-75 to C-77,C243 C244,14b · private interconnection · centre and width fitted,1570,RoomLeaf,,No reflected match
+X1605,Moving assembly,D,191.98,-4.25,Second-class cabin · port M,D049 D095,Comparative D plate · working position and swing inferred,1513,TandemLeaf331,X1606,Matching families
+X1606,Moving assembly,D,191.98,4.25,Second-class cabin · starboard M,D050 D096,Comparative D plate · working position and swing inferred,1523,TandemLeaf331,X1605,Matching families
+X1607,Moving assembly,D,196.455,-5.55,Second-class bath · port 3D,D091 D097,Comparative D plate · working position and swing inferred,1514,TandemLeaf331,X1608,Matching families
+X1608,Moving assembly,D,196.455,5.55,Second-class bath · starboard 3D,D092 D098,Comparative D plate · working position and swing inferred,1524,TandemLeaf331,X1607,Matching families
+X1609,Moving assembly,D,25.88,-3.61,Forward bath 1,D099 D084,model · Love 006 · width and swing inferred,1427,BathLeaf316,,No reflected match
+X1610,Moving assembly,D,25.88,-2.47,Forward bath 2,D100 D084,model · Love 006 · width and swing inferred,1428,BathLeaf316,,No reflected match
+X1611,Moving assembly,D,25.88,-0.44,Forward bath 3,D101 D084,model · Love 006 · width and swing inferred,1429,BathLeaf316,,No reflected match
+X1612,Moving assembly,D,25.88,1.625,Forward bath 4,D102 D084,model · Love 006 · width and swing inferred,1430,BathLeaf316,,No reflected match
+X1613,Moving assembly,D,26.88,-1.09,Forward gentlemen’s lavatory,D103 D084,model · Love 006 · width and swing inferred,1431,BathLeaf316,,No reflected match
+X1620,Moving assembly,D,44.125,-7.92,D-30,D105 D126,Love 006 · fitted entry and hand,1443,TandemLeaf331,X1632,Matching families
+X1621,Moving assembly,D,44.125,-12.239999999999998,D-32,D105 D127,Love 006 · fitted entry and hand,1444,TandemLeaf331,X1633,Matching families
+X1622,Moving assembly,D,44.974999999999994,-7.92,D-34,D105 D106,Love 006 · fitted entry and hand,1445,TandemLeaf331,X1634,Matching families
+X1623,Moving assembly,D,44.974999999999994,-12.239999999999998,D-36,D105 D128,Love 006 · fitted entry and hand,1446,TandemLeaf331,X1635,Matching families
+X1624,Moving assembly,D,35.935,-7.92,D-22,D107 D129,Love 006 · fitted entry and hand,1447,TandemLeaf331,X1636,Matching families
+X1625,Moving assembly,D,35.935,-12.169999999999998,D-24,D107 D130,Love 006 · fitted entry and hand,1448,TandemLeaf331,X1637,Matching families
+X1626,Moving assembly,D,36.765,-7.92,D-26,D107 D108,Love 006 · fitted entry and hand,1449,TandemLeaf331,X1638,Matching families
+X1627,Moving assembly,D,36.765,-10.82,D-28,D107 D131,Love 006 · fitted entry and hand,1450,TandemLeaf331,X1639,Matching families
+X1628,Moving assembly,D,27.685000000000002,-7.92,D-14,D109 D132,Love 006 · fitted entry and hand,1451,TandemLeaf331,X1640,Matching families
+X1629,Moving assembly,D,27.685000000000002,-11.780000000000001,D-16,D109 D133,Love 006 · fitted entry and hand,1452,TandemLeaf331,X1641,Matching families
+X1630,Moving assembly,D,28.515,-7.92,D-18,D109 D110,Love 006 · fitted entry and hand,1453,TandemLeaf331,X1642,Matching families
+X1631,Moving assembly,D,28.515,-10.690000000000001,D-20,D109 D134,Love 006 · fitted entry and hand,1454,TandemLeaf331,X1643,Matching families
+X1632,Moving assembly,D,44.125,7.859999999999999,D-31,D111 D135,Love 006 · fitted entry and hand,1455,TandemLeaf331,X1620,Matching families
+X1633,Moving assembly,D,44.125,12.239999999999998,D-33,D111 D136,Love 006 · fitted entry and hand,1456,TandemLeaf331,X1621,Matching families
+X1634,Moving assembly,D,44.974999999999994,7.859999999999999,D-35,D111 D112,Love 006 · fitted entry and hand,1457,TandemLeaf331,X1622,Matching families
+X1635,Moving assembly,D,44.974999999999994,12.239999999999998,D-37,D111 D137,Love 006 · fitted entry and hand,1458,TandemLeaf331,X1623,Matching families
+X1636,Moving assembly,D,35.935,7.859999999999999,D-23,D113 D138,Love 006 · fitted entry and hand,1459,TandemLeaf331,X1624,Matching families
+X1637,Moving assembly,D,35.935,12.169999999999998,D-25,D113 D139,Love 006 · fitted entry and hand,1460,TandemLeaf331,X1625,Matching families
+X1638,Moving assembly,D,36.765,7.859999999999999,D-27,D113 D114,Love 006 · fitted entry and hand,1461,TandemLeaf331,X1626,Matching families
+X1639,Moving assembly,D,36.765,10.95,D-29,D113 D140,Love 006 · fitted entry and hand,1462,TandemLeaf331,X1627,Matching families
+X1640,Moving assembly,D,27.685000000000002,7.859999999999999,D-15,D115 D141,Love 006 · fitted entry and hand,1463,TandemLeaf331,X1628,Matching families
+X1641,Moving assembly,D,27.685000000000002,11.780000000000001,D-17,D115 D142,Love 006 · fitted entry and hand,1464,TandemLeaf331,X1629,Matching families
+X1642,Moving assembly,D,28.515,7.859999999999999,D-19,D115 D116,Love 006 · fitted entry and hand,1465,TandemLeaf331,X1630,Matching families
+X1643,Moving assembly,D,28.515,10.690000000000001,D-21,D115 D143,Love 006 · fitted entry and hand,1466,TandemLeaf331,X1631,Matching families
+X1644,Moving assembly,D,27.4,5.42,Starboard recess · use unknown,D104 D008,Love 006 · opening at alley · width and swing estimated,1535,BathLeaf363,,No reflected match
+X1645,Moving assembly,D,42.087,-5.51,D-50,D117 D007,model · Love 006 · width and hinge inferred,1434,InnerLeaf326,,No reflected match
+X1646,Moving assembly,D,38.875,-5.51,D-48,D118 D007,model · Love 006 · width and hinge inferred,1435,InnerLeaf326,,No reflected match
+X1647,Moving assembly,D,35.671,-5.51,D-46,D119 D007,model · Love 006 · width and hinge inferred,1436,InnerLeaf326,,No reflected match
+X1648,Moving assembly,D,32.408,-5.51,D-44,D120 D007,model · Love 006 · width and hinge inferred,1437,InnerLeaf326,,No reflected match
+X1649,Moving assembly,D,29.285,-5.51,D-42,D121 D007,model · Love 006 · width and hinge inferred,1438,InnerLeaf326,,No reflected match
+X1650,Moving assembly,D,40.697,5.42,D-49,D122 D008,model · Love 006 · width and hinge inferred,1439,InnerLeaf326,,No reflected match
+X1651,Moving assembly,D,37.464,5.42,D-47,D123 D008,model · Love 006 · width and hinge inferred,1440,InnerLeaf326,,No reflected match
+X1652,Moving assembly,D,34.322,5.42,D-45,D124 D008,model · Love 006 · width and hinge inferred,1441,InnerLeaf326,,No reflected match
+X1653,Moving assembly,D,31.197,5.42,D-43,D125 D008,model · Love 006 · width and hinge inferred,1442,InnerLeaf326,,No reflected match
+X1658,Moving assembly,A,115.45,6.25,Lounge deck pantry,A054 A015,14b · clear width and hand fitted,1432,Panel55,,No reflected match
+X1659,Moving assembly,A,127.35,6.25,Aft cloakroom,A057 A017,14b · clear width and hand fitted,1433,Panel55,,No reflected match
+X1667,Moving assembly,D,22.58,5.42,D-41,D008 D144,Love 006 · opening printed · swing and width fitted,1467,InnerLeaf326,,No reflected match
+X1673,Moving assembly,D,22.805,-5.51,D-40,D007 D145,Love 006 · door printed · swing and width fitted,1470,InnerLeaf326,,No reflected match
+X1674,Moving assembly,D,20.365,-7.82,D-10,D147 D009,Love 006 · printed entry · centre and swing fitted,1473,TandemLeaf331,X1676,Matching families
+X1675,Moving assembly,D,20.365,-10.729999999999999,D-12,D147 D151,Love 006 · printed entry · centre and swing fitted,1474,TandemLeaf331,X1677,Matching families
+X1676,Moving assembly,D,20.365,7.76,D-9,D149 D010,Love 006 · printed entry · centre and swing fitted,1475,TandemLeaf331,X1674,Matching families
+X1677,Moving assembly,D,20.365,10.729999999999999,D-11,D149 D152,Love 006 · printed entry · centre and swing fitted,1476,TandemLeaf331,X1675,Matching families
+X1678,Moving assembly,D,19.44,-10.68,D-8,D147 D155,Love 006 · printed entry · centre and swing fitted,1480,TandemLeaf331,X1685,Matching families
+X1679,Moving assembly,D,19.44,-7.47,D-6,D147 D154,Love 006 · printed entry · centre and swing fitted,1479,TandemLeaf331,X1684,Matching families
+X1680,Moving assembly,D,19.44,-4.36,D-4,D148 D065,Love 006 · printed entry · centre and swing fitted,1478,TandemLeaf331,X1683,Matching families
+X1681,Moving assembly,D,19.44,-1.22,D-2,D148 D153,Love 006 · printed entry · centre and swing fitted,1477,TandemLeaf331,X1682,Matching families
+X1682,Moving assembly,D,19.44,1.22,D-1,D148 D156,Love 006 · printed entry · centre and swing fitted,1481,TandemLeaf331,X1681,Matching families
+X1683,Moving assembly,D,19.44,4.36,D-3,D148 D157,Love 006 · printed entry · centre and swing fitted,1482,TandemLeaf331,X1680,Matching families
+X1684,Moving assembly,D,19.44,7.47,D-5,D149 D158,Love 006 · printed entry · centre and swing fitted,1483,TandemLeaf331,X1679,Matching families
+X1685,Moving assembly,D,19.44,10.68,D-7,D149 D159,Love 006 · printed entry · centre and swing fitted,1484,TandemLeaf331,X1678,Matching families
+X1686,Moving assembly,D,20.365,-1.9868,D-38,D148 D146,Love 006 · printed entry · width and swing fitted,1471,TandemLeaf331,,No reflected match
+X1687,Moving assembly,D,20.365,1.7474,D-39,D148 D150,Love 006 · printed entry · width and swing fitted,1472,TandemLeaf331,,No reflected match
+X1689,Moving assembly,D,45.78,-3.74,Port forward tub room,D161 D162,Love 006 · transverse fit and swing estimated,1485,BathLeaf363,X1694,Matching families
+X1690,Moving assembly,D,46.7,-3.74,Port after tub room,D161 D163,Love 006 · transverse fit and swing estimated,1486,BathLeaf363,X1695,Matching families
+X1691,Moving assembly,D,46.24,-3.04,Port entry to ladies’ lavatory,D161 D160,Love 006 · transverse fit and swing estimated,1487,BathLeaf363,X1696,Matching families
+X1692,Moving assembly,D,43.34,-5.51,Port recess · use unknown,D007 D164,Love 006 · transverse fit and swing estimated,1488,BathLeaf363,X1697,Matching families
+X1694,Moving assembly,D,45.78,3.74,Starboard forward tub room,D165 D166,Love 006 · transverse fit and swing estimated,1489,BathLeaf363,X1689,Matching families
+X1695,Moving assembly,D,46.7,3.74,Starboard after tub room,D165 D167,Love 006 · transverse fit and swing estimated,1490,BathLeaf363,X1690,Matching families
+X1696,Moving assembly,D,46.24,3.02,Starboard entry to ladies’ lavatory,D165 D160,Love 006 · transverse fit and swing estimated,1491,BathLeaf363,X1691,Matching families
+X1697,Moving assembly,D,43.21,5.42,Stewardess room,D008 D168,Love 006 · transverse fit and swing estimated,1492,BathLeaf363,X1692,Matching families
+X1698,Moving assembly,D,180.255,-5.15,Second-class cabin P1 · 2 berths,D087 D169,"Comparative D plate doorway · centre, width and swing fitted",1493,TandemLeaf331,X1705,Matching families
+X1699,Moving assembly,D,180.255,-7.855,Second-class cabin P2 · 4 berths,D087 D170,"Comparative D plate doorway · centre, width and swing fitted",1494,TandemLeaf331,X1706,Matching families
+X1700,Moving assembly,D,180.255,-10.48,Second-class cabin P3 · 4 berths,D087 D171,"Comparative D plate doorway · centre, width and swing fitted",1495,TandemLeaf331,X1707,Matching families
+X1701,Moving assembly,D,187.545,-5.15,Second-class cabin P5 · 2 berths,D089 D051,"Comparative D plate doorway · centre, width and swing fitted",1496,TandemLeaf331,X1708,Matching families
+X1702,Moving assembly,D,187.545,-7.855,Second-class cabin P6 · 4 berths,D089 D172,"Comparative D plate doorway · centre, width and swing fitted",1497,TandemLeaf331,X1709,Matching families
+X1703,Moving assembly,D,187.545,-10.48,Second-class cabin P7 · 4 berths,D089 D173,"Comparative D plate doorway · centre, width and swing fitted",1498,TandemLeaf331,X1710,Matching families
+X1704,Moving assembly,D,183.57,-4.25,Second-class cabin P4 · 2 berths,D049 D174,"Comparative D plate doorway · centre, width and swing fitted",1499,TandemLeaf331,X1711,Matching families
+X1705,Moving assembly,D,180.255,5.15,Second-class cabin S1 · 2 berths,D088 D175,"Comparative D plate doorway · centre, width and swing fitted",1500,TandemLeaf331,X1698,Matching families
+X1706,Moving assembly,D,180.255,7.855,Second-class cabin S2 · 4 berths,D088 D176,"Comparative D plate doorway · centre, width and swing fitted",1501,TandemLeaf331,X1699,Matching families
+X1707,Moving assembly,D,180.255,10.48,Second-class cabin S3 · 4 berths,D088 D177,"Comparative D plate doorway · centre, width and swing fitted",1502,TandemLeaf331,X1700,Matching families
+X1708,Moving assembly,D,187.595,5.15,Second-class cabin S5 · 2 berths,D090 D052,"Comparative D plate doorway · centre, width and swing fitted",1503,TandemLeaf331,X1701,Matching families
+X1709,Moving assembly,D,187.595,7.855,Second-class cabin S6 · 4 berths,D090 D178,"Comparative D plate doorway · centre, width and swing fitted",1504,TandemLeaf331,X1702,Matching families
+X1710,Moving assembly,D,187.595,10.48,Second-class cabin S7 · 4 berths,D090 D179,"Comparative D plate doorway · centre, width and swing fitted",1505,TandemLeaf331,X1703,Matching families
+X1711,Moving assembly,D,183.57,4.25,Second-class cabin S4 · 2 berths,D050 D180,"Comparative D plate doorway · centre, width and swing fitted",1506,TandemLeaf331,X1704,Matching families
+X1712,Moving assembly,D,188.455,-5.55,Second-class cabin · port 2A,D089 D181,Comparative D plate · working position and swing inferred,1507,TandemLeaf331,X1720,Matching families
+X1713,Moving assembly,D,188.455,-7.75,Second-class cabin · port 2B,D089 D182,Comparative D plate · working position and swing inferred,1508,TandemLeaf331,X1721,Matching families
+X1714,Moving assembly,D,188.455,-10.0,Second-class cabin · port 2C,D089 D183,Comparative D plate · working position and swing inferred,1509,TandemLeaf331,X1722,Matching families
+X1715,Moving assembly,D,195.545,-5.55,Second-class cabin · port 3A,D091 D184,Comparative D plate · working position and swing inferred,1510,TandemLeaf331,X1723,Matching families
+X1716,Moving assembly,D,195.545,-7.75,Second-class cabin · port 3B,D091 D185,Comparative D plate · working position and swing inferred,1511,TandemLeaf331,X1724,Matching families
+X1717,Moving assembly,D,195.545,-10.0,Second-class cabin · port 3C,D091 D186,Comparative D plate · working position and swing inferred,1512,TandemLeaf331,X1725,Matching families
+X1718,Moving assembly,D,196.455,-7.51,Second-class bath · port 3E,D091 D187,Comparative D plate · working position and swing inferred,1515,TandemLeaf331,X1726,Matching families
+X1719,Moving assembly,D,196.455,-9.37,Second-class cabin · port 3F,D091 D188,Comparative D plate · working position and swing inferred,1516,TandemLeaf331,X1727,Matching families
+X1720,Moving assembly,D,188.505,5.55,Second-class cabin · starboard 2A,D090 D189,Comparative D plate · working position and swing inferred,1517,TandemLeaf331,X1712,Matching families
+X1721,Moving assembly,D,188.505,7.75,Second-class cabin · starboard 2B,D090 D190,Comparative D plate · working position and swing inferred,1518,TandemLeaf331,X1713,Matching families
+X1722,Moving assembly,D,188.505,10.0,Second-class cabin · starboard 2C,D090 D191,Comparative D plate · working position and swing inferred,1519,TandemLeaf331,X1714,Matching families
+X1723,Moving assembly,D,195.545,5.55,Second-class cabin · starboard 3A,D092 D192,Comparative D plate · working position and swing inferred,1520,TandemLeaf331,X1715,Matching families
+X1724,Moving assembly,D,195.545,7.75,Second-class cabin · starboard 3B,D092 D193,Comparative D plate · working position and swing inferred,1521,TandemLeaf331,X1716,Matching families
+X1725,Moving assembly,D,195.545,10.0,Second-class cabin · starboard 3C,D092 D194,Comparative D plate · working position and swing inferred,1522,TandemLeaf331,X1717,Matching families
+X1726,Moving assembly,D,196.455,7.51,Second-class bath · starboard 3E,D092 D195,Comparative D plate · working position and swing inferred,1525,TandemLeaf331,X1718,Matching families
+X1727,Moving assembly,D,196.455,9.37,Second-class cabin · starboard 3F,D092 D196,Comparative D plate · working position and swing inferred,1526,TandemLeaf331,X1719,Matching families
+X1728,Moving assembly,D,179.345,-8.3,Second-class cabin · port 1A,D087 D197,Comparative D plate · branch-side axis and swing fitted,1527,TandemLeaf331,X1730,Matching families
+X1729,Moving assembly,D,179.345,-10.43,Second-class cabin · port 1B,D087 D198,Comparative D plate · branch-side axis and swing fitted,1528,TandemLeaf331,X1731,Matching families
+X1730,Moving assembly,D,179.345,8.3,Second-class cabin · starboard 1A,D088 D199,Comparative D plate · branch-side axis and swing fitted,1529,TandemLeaf331,X1728,Matching families
+X1731,Moving assembly,D,179.345,10.43,Second-class cabin · starboard 1B,D088 D200,Comparative D plate · branch-side axis and swing fitted,1530,TandemLeaf331,X1729,Matching families
+X1732,Moving assembly,D,193.83,-1.46,Second-class cabin · port inner after,D085 D203,Comparative D plate · cross passage entrance · axis and swing estimated,1533,TandemLeaf331,,No reflected match
+X1733,Moving assembly,D,193.83,2.235,Second-class cabin · starboard inner after,D085 D204,Comparative D plate · cross passage entrance · axis and swing estimated,1534,TandemLeaf331,,No reflected match
+X1734,Moving assembly,D,217.0,-2.29,Third-class stern cabin · port,D058 D205,D plate · swing and offset fitted,1536,TandemLeaf331,X1735,Matching families
+X1735,Moving assembly,D,217.0,2.29,Third-class stern cabin · starboard,D058 D206,D plate · swing and offset fitted,1537,TandemLeaf331,X1734,Matching families
+X1736,Moving assembly,D,212.1,-2.48,Third-class inner pair · port forward,D058 D207,D comparison · offset and hand fitted,1538,TandemLeaf331,X1738,Matching families
+X1737,Moving assembly,D,215.75,-2.48,Third-class inner pair · port aft,D058 D208,D comparison · offset and hand fitted,1539,TandemLeaf331,X1739,Matching families
+X1738,Moving assembly,D,212.1,2.48,Third-class inner pair · starboard forward,D058 D209,D comparison · offset and hand fitted,1540,TandemLeaf331,X1736,Matching families
+X1739,Moving assembly,D,215.75,2.48,Third-class inner pair · starboard aft,D058 D210,D comparison · offset and hand fitted,1541,TandemLeaf331,X1737,Matching families
+X1740,Moving assembly,D,210.45,-2.3,Third-class aft bath · port,D058 D211,Access trial · lateral opening and hinge side inferred,1542,TandemLeaf331,X1741,Matching families
+X1741,Moving assembly,D,210.45,2.3,Third-class aft bath · starboard,D058 D212,Access trial · lateral opening and hinge side inferred,1543,TandemLeaf331,X1740,Matching families
+X1744,Moving assembly,E,15.7,6.85,Forward starboard passage,E010 E016,Inquiry · E plan doorway · centre and swing inferred,1550,ThirdFront,,No reflected match
+X1745,Moving assembly,C,145.5,9.95,Starboard bath 91,C257 C373,model · 14b · inferred,1551,RoomLeaf,,No reflected match
+X1746,Moving assembly,C,143.64,9.65,Starboard WC 91,C373 C374,model · 14b · inferred,1552,RoomLeaf,,No reflected match
+X1747,Moving assembly,C,139.54,10.21,C-87 to C-89,C253 C254,14b · private interconnection · centre and width fitted,1556,RoomLeaf,,No reflected match
+X1749,Moving assembly,C,136.2,9.82,C-85 to C-87,C252 C253,14b · private interconnection · centre and width fitted,1559,RoomLeaf,,No reflected match
+X1750,Moving assembly,C,132.72,11.55,Starboard bath 85,C252 C375,model · 14b · inferred,1557,RoomLeaf,,No reflected match
+X1751,Moving assembly,C,130.75,12.42,Starboard WC 85,C375 C376,model · 14b · inferred,1558,RoomLeaf,,No reflected match
+X1753,Moving assembly,E,19.5,8.83,E Deck · E-1,E090 E091,White Star 004 · doorway position and hand fitted,1564,LowerLeaf,,No reflected match
+X1754,Moving assembly,E,19.5,10.535,E Deck · E-2,E090 E092,White Star 004 · doorway position and hand fitted,1565,LowerLeaf,,No reflected match
+X1755,Moving assembly,E,20.3,8.4,E Deck · E-3,E090 E093,White Star 004 · doorway position and hand fitted,1566,LowerLeaf,,No reflected match
+X1756,Moving assembly,E,20.3,10.813,E Deck · E-4,E090 E094,White Star 004 · doorway position and hand fitted,1567,LowerLeaf,,No reflected match
+X1758,Moving assembly,C,126.78,10.95,C-81 to C-83,C248 C249,14b · private interconnection · centre and width fitted,1568,RoomLeaf,,No reflected match
+X1759,Moving assembly,C,123.56,10.25,Starboard bath 81,C248 C377,model · 14b · inferred,1571,RoomLeaf,,No reflected match
+X1760,Moving assembly,C,121.67,9.65,Starboard WC 81,C377 C378,model · 14b · inferred,1572,RoomLeaf,,No reflected match
+X1761,Moving assembly,C,117.55,10.95,C-77 to C-79,C244 C245,14b · private interconnection · centre and width fitted,1573,RoomLeaf,,No reflected match
+X1762,Moving assembly,C,113.93,11.21,C-75 to C-77,C243 C244,14b · private interconnection · centre and width fitted,1576,RoomLeaf,,No reflected match
 X1763,Moving assembly,E,27.7,8.4,E Deck · E-5,E042 E095,White Star 004 · doorway position and hand fitted,888,LowerLeaf,,No reflected match
 X1764,Moving assembly,E,27.7,11.1,E Deck · E-6,E042 E096,White Star 004 · doorway position and hand fitted,889,LowerLeaf,,No reflected match
 X1765,Moving assembly,E,28.5,8.4,E Deck · E-7,E042 E097,White Star 004 · doorway position and hand fitted,890,LowerLeaf,,No reflected match
 X1766,Moving assembly,E,28.5,11.035,E Deck · E-8,E042 E098,White Star 004 · doorway position and hand fitted,891,LowerLeaf,,No reflected match
-X1767,Moving assembly,C,101.15,10.46,C-69 to C-71,C235 C236,14b · private interconnection · centre and width fitted,1577,RoomLeaf,,No reflected match
-X1768,Moving assembly,C,104.8,10.32,C-71 to C-73,C236 C237,14b · private interconnection · centre and width fitted,1578,RoomLeaf,,No reflected match
+X1767,Moving assembly,C,101.15,10.46,C-69 to C-71,C235 C236,14b · private interconnection · centre and width fitted,1583,RoomLeaf,,No reflected match
+X1768,Moving assembly,C,104.8,10.32,C-71 to C-73,C236 C237,14b · private interconnection · centre and width fitted,1584,RoomLeaf,,No reflected match
 X1770,Moving assembly,E,35.95,8.4,E Deck · E-9,E043 E100,White Star 004 · doorway position and hand fitted,892,LowerLeaf,,No reflected match
 X1771,Moving assembly,E,35.95,11.1,E Deck · E-10,E043 E101,White Star 004 · doorway position and hand fitted,893,LowerLeaf,,No reflected match
 X1772,Moving assembly,E,36.75,8.4,E Deck · E-16,E043 E102,White Star 004 · doorway position and hand fitted,894,LowerLeaf,,No reflected match
 X1773,Moving assembly,E,36.75,11.035,E Deck · E-17,E043 E103,White Star 004 · doorway position and hand fitted,895,LowerLeaf,,No reflected match
 X1774,Moving assembly,E,44.15,8.4,E Deck · E-18,E099 E104,White Star 004 · doorway position and hand fitted,896,LowerLeaf,,No reflected match
-X1775,Moving assembly,E,44.15,11.1,E Deck · E-19,E099 E105,White Star 004 · doorway position and hand fitted,1581,LowerLeaf,,No reflected match
-X1776,Moving assembly,E,44.95,8.4,E Deck · E-20,E099 E106,White Star 004 · doorway position and hand fitted,1582,LowerLeaf,,No reflected match
-X1777,Moving assembly,E,44.95,11.1,E Deck · E-21,E099 E107,White Star 004 · doorway position and hand fitted,1583,LowerLeaf,,No reflected match
-X1778,Moving assembly,E,33.3,6.18,E Deck · E-11,E016 E108,White Star 004 · doorway position and hand fitted,1584,LowerLeaf,,No reflected match
-X1779,Moving assembly,E,36.4,6.18,E Deck · E-12,E016 E109,White Star 004 · doorway position and hand fitted,1585,LowerLeaf,,No reflected match
-X1780,Moving assembly,E,39.5,6.18,E Deck · E-14,E016 E110,White Star 004 · doorway position and hand fitted,1586,LowerLeaf,,No reflected match
-X1781,Moving assembly,E,42.6,6.18,E Deck · E-15,E016 E111,White Star 004 · doorway position and hand fitted,1587,LowerLeaf,,No reflected match
-X1782,Moving assembly,E,45.48,6.18,E Deck · Stewardess,E016 E112,White Star 004 · doorway position and hand fitted,1588,LowerLeaf,,No reflected match
+X1775,Moving assembly,E,44.15,11.1,E Deck · E-19,E099 E105,White Star 004 · doorway position and hand fitted,1587,LowerLeaf,,No reflected match
+X1776,Moving assembly,E,44.95,8.4,E Deck · E-20,E099 E106,White Star 004 · doorway position and hand fitted,1588,LowerLeaf,,No reflected match
+X1777,Moving assembly,E,44.95,11.1,E Deck · E-21,E099 E107,White Star 004 · doorway position and hand fitted,1589,LowerLeaf,,No reflected match
+X1778,Moving assembly,E,33.3,6.18,E Deck · E-11,E016 E108,White Star 004 · doorway position and hand fitted,1590,LowerLeaf,,No reflected match
+X1779,Moving assembly,E,36.4,6.18,E Deck · E-12,E016 E109,White Star 004 · doorway position and hand fitted,1591,LowerLeaf,,No reflected match
+X1780,Moving assembly,E,39.5,6.18,E Deck · E-14,E016 E110,White Star 004 · doorway position and hand fitted,1592,LowerLeaf,,No reflected match
+X1781,Moving assembly,E,42.6,6.18,E Deck · E-15,E016 E111,White Star 004 · doorway position and hand fitted,1593,LowerLeaf,,No reflected match
+X1782,Moving assembly,E,45.48,6.18,E Deck · Stewardess,E016 E112,White Star 004 · doorway position and hand fitted,1594,LowerLeaf,,No reflected match
 X1783,Moving assembly,E,-12.695,-3.69,Trimmers’ watch · port,E003 E115,Inquiry · comparative E · watch boundaries and doors fitted,1058,LowerLeaf,X1784,Matching families
 X1784,Moving assembly,E,-12.695,3.69,Trimmers’ watch · starboard,E004 E116,Inquiry · comparative E · watch boundaries and doors fitted,1059,LowerLeaf,X1783,Matching families
-X1788,Moving assembly,E,-11.14,-3.69,Port crew wash place,E117 E118,Comparative E · crew wash place inferred · fittings and door estimated,1589,LowerLeaf,X1789,Matching families
-X1789,Moving assembly,E,-11.14,3.69,Starboard crew wash place,E117 E119,Comparative E · crew wash place inferred · fittings and door estimated,1590,LowerLeaf,X1788,Matching families
+X1788,Moving assembly,E,-11.14,-3.69,Port crew wash place,E117 E118,Comparative E · crew wash place inferred · fittings and door estimated,1595,LowerLeaf,X1789,Matching families
+X1789,Moving assembly,E,-11.14,3.69,Starboard crew wash place,E117 E119,Comparative E · crew wash place inferred · fittings and door estimated,1596,LowerLeaf,X1788,Matching families
 X1790,Moving assembly,F,-11.73,-2.93,Firemen’s third watch,F002 F085,Inquiry · 53 firemen · comparative F · port return and threshold inferred,1061,LowerLeaf,X1791,Matching families
-X1791,Moving assembly,F,-11.73,2.93,Starboard crew annex,F086 F085,Comparative F · separate starboard room · allocation uncertain,1591,LowerLeaf,X1790,Matching families
-X1792,Moving assembly,F,-11.14,-3.42,Port firemen’s WC,F087 F085,Comparative F · firemen’s WC · count and dimensions inferred,1592,LowerLeaf,X1793,Matching families
-X1793,Moving assembly,F,-11.14,3.42,Starboard firemen’s WC,F088 F085,Comparative F · firemen’s WC · count and dimensions inferred,1593,LowerLeaf,X1792,Matching families
+X1791,Moving assembly,F,-11.73,2.93,Starboard crew annex,F086 F085,Comparative F · separate starboard room · allocation uncertain,1597,LowerLeaf,X1790,Matching families
+X1792,Moving assembly,F,-11.14,-3.42,Port firemen’s WC,F087 F085,Comparative F · firemen’s WC · count and dimensions inferred,1598,LowerLeaf,X1793,Matching families
+X1793,Moving assembly,F,-11.14,3.42,Starboard firemen’s WC,F088 F085,Comparative F · firemen’s WC · count and dimensions inferred,1599,LowerLeaf,X1792,Matching families
 X1794,Moving assembly,G,-11.73,-2.93,Leading firemen · port,G002 G072,Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated,1062,LowerLeaf,X1795,Matching families
 X1795,Moving assembly,G,-11.73,2.93,Greasers · starboard,G003 G072,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated,1063,LowerLeaf,X1794,Matching families
-X1796,Moving assembly,G,-10.49,-2.91,Port crew wash place,G073 G072,Comparative G · service bays · wash places and equipment inferred,1594,LowerLeaf,X1797,Matching families
-X1797,Moving assembly,G,-10.49,2.91,Starboard crew wash place,G074 G072,Comparative G · service bays · wash places and equipment inferred,1595,LowerLeaf,X1796,Matching families
+X1796,Moving assembly,G,-10.49,-2.91,Port crew wash place,G073 G072,Comparative G · service bays · wash places and equipment inferred,1600,LowerLeaf,X1797,Matching families
+X1797,Moving assembly,G,-10.49,2.91,Starboard crew wash place,G074 G072,Comparative G · service bays · wash places and equipment inferred,1601,LowerLeaf,X1796,Matching families
 X1802,Moving assembly,E,6.2825,-4.92,Port forward WC bank,E123 E008,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,971,LowerLeaf,X1805,Matching families
 X1803,Moving assembly,E,8.1475,-4.92,Port forward washbasins,E124 E008,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,972,LowerLeaf,X1806,Matching families
 X1804,Moving assembly,E,2.245,4.92,Forward washroom and WC bank,E007 E122,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,973,LowerLeaf,,No reflected match
@@ -1029,3 +1029,9 @@ X1828,Moving assembly,G,-0.78,-3.07,Central third-class cabin · aft row 1,G084 
 X1829,Moving assembly,G,-0.78,-0.865,Central third-class cabin · aft row 2,G085 G077,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,1239,LowerLeaf,,No reflected match
 X1830,Moving assembly,G,-0.78,-0.015,Central third-class cabin · aft row 3,G086 G077,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,1240,LowerLeaf,,Centreline
 X1831,Moving assembly,G,-0.78,2.19,Central third-class cabin · aft row 4,G087 G077,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,1241,LowerLeaf,,No reflected match
+X1832,Moving assembly,G,-6.08,-5.325,Third-class cabin abaft B · bay 1,G088 G079,Titanic comparison · six rooms abaft B · fitted positions and hinges inferred,1242,LowerLeaf,,No reflected match
+X1833,Moving assembly,G,-6.08,-3.07,Third-class cabin abaft B · bay 2,G089 G079,Titanic comparison · six rooms abaft B · fitted positions and hinges inferred,1243,LowerLeaf,,No reflected match
+X1834,Moving assembly,G,-6.08,-0.865,Third-class cabin abaft B · bay 3,G090 G079,Titanic comparison · six rooms abaft B · fitted positions and hinges inferred,1244,LowerLeaf,,No reflected match
+X1835,Moving assembly,G,-6.08,-0.015,Third-class cabin abaft B · bay 4,G091 G079,Titanic comparison · six rooms abaft B · fitted positions and hinges inferred,1245,LowerLeaf,,Centreline
+X1836,Moving assembly,G,-6.08,2.19,Third-class cabin abaft B · bay 5,G092 G079,Titanic comparison · six rooms abaft B · fitted positions and hinges inferred,1246,LowerLeaf,,No reflected match
+X1837,Moving assembly,G,-6.08,4.605,Third-class cabin abaft B · bay 6,G093 G078,Titanic comparison · six rooms abaft B · fitted positions and hinges inferred,1247,LowerLeaf,,No reflected match

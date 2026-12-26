@@ -30,7 +30,8 @@ for group in groups:
         a, b, l, r = room['box']
         # Study 449. The first three lights in each side watch are in
         # its forward return alongside the narrow central passage.
-        if room['id'] in ('E003','E004') and s < a:
+        # 476. The outboard return by the G stair retains light 121.
+        if room['id'] in ('E003','E004','G078') and s < a:
             a, b, l, r = room['returnBox']
         # 453, 457, 461. Forward crew quarters wrap around hatch casings.
         # E and G have a short step before the flank.

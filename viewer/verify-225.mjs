@@ -3,14 +3,14 @@ import {readFileSync} from 'node:fs'
 import {brotliDecompressSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {assets,fine} from './sections.js'
+import {assets} from './sections.js'
 const decks=JSON.parse(readFileSync('dist/form/decks.json'))
 const parts=assets.flatMap(n=>decks[n]?Object.keys(decks[n]):[n])
 const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
 const published=process.argv[2]==='--published'
 const base=published?null:process.argv[2]
 const local=n=>readFileSync((published?'dist/pages/explore/':'dist/form/')+n)
-const compressed=parts.filter(n=>!(n in fine))
+const compressed=parts
 if(base){
  const url=new URL(base)
  const page=await fetch(url,{cache:'no-store'})
