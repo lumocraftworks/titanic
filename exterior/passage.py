@@ -85,13 +85,27 @@ def passage(q,routes,area,solid,box,face):
         if b-a<.0001 or r-l<.0001:return
         block('chalk',l,r,a,b,0,2.624)
         routes['obstacles'].append(['E',a,b,l,r])
+    from inboard437 import LIMITS, ALLEY, GAP, ROOMS
     def lining(x,u,v,*,alley_only=False):
         if v<=u:return
-        if abs(x-7.52)<.001 and u<32.225<v:
-            lining(x,u,32.225,alley_only=True)
-            lining(x,32.225,v)
+        # E-11 through the stewardess room. The rail is on the alley side,
+        # opposite the outer bank. Do not run it through the berth heads.
+        if abs(x-ALLEY)<.001:
+            for end in (LIMITS[0],LIMITS[-1]):
+                if u<end<v:
+                    lining(x,u,end)
+                    lining(x,end,v)
+                    return
+            if LIMITS[0]<=u<v<=LIMITS[-1]:
+                wall(u,v,x-.041,x+.041)
+                block('iron',x,x+.076,u,v,0,.114)
+                block('deck',x,x+.109,u,v,.945,.055)
+                return
+        if abs(x-7.52)<.001 and u<48.70<v:
+            lining(x,u,48.70,alley_only=True)
+            lining(x,48.70,v)
             return
-        alley_only=alley_only or (abs(x-7.52)<.001 and v<=32.225)
+        alley_only=alley_only or (abs(x-7.52)<.001 and v<=48.70)
         wall(u,v,x-.041,x+.041)
         for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
             block(mat,x-w,x if alley_only else x+w,u,v,h,H)
@@ -140,6 +154,8 @@ def passage(q,routes,area,solid,box,face):
             for _,hand,_,_,_,r,s,_ in BAYS:
                 if abs(inside-hand*r)<.001 and a<s<b:
                     gaps[inside].append((s-WIDTH/2,s+WIDTH/2))
+            if abs(inside-ALLEY)<.001:
+                gaps[inside].extend((s-GAP/2,s+GAP/2) for _,_,_,s in ROOMS if a<s<b)
             from lower36 import e_openings
             outside=R if bank else L
             gaps[outside].extend(e_openings(outside,a,b))
@@ -167,6 +183,9 @@ def passage(q,routes,area,solid,box,face):
                 block('deck',L,R,fore,a,-.12,.12)
                 lining(L,fore,a)
                 from branch413 import FRONT, BACK, SECOND_FRONT, SECOND_BACK
+                from branch436 import AXES
+                for _,front,back in AXES:
+                    block('chalk',R-.041,R+.041,front+.037,back-.037,2.38,.244)
                 block('chalk',R-.041,R+.041,SECOND_FRONT+.037,SECOND_BACK-.037,2.38,.244)
                 lining(R,fore,FRONT+.037,alley_only=True)
                 lining(R,BACK-.037,a,alley_only=True)

@@ -23,7 +23,12 @@ export function evidence(place,d){
  const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|1[AB]|2[ABC]|3[A-F]|inner forward|inner after))$/.test(title)
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
- if(/^E Deck · E-[1-8]$/.test(title)){
+ if(/^E Deck · E-(9|1[0-24-9]|2[01])$/.test(title)){
+   const n=Number(title.split('-').at(-1)),inner=[11,12,14,15].includes(n),extended=[9,16,18,20].includes(n)
+   add('Use','White Star lists this cabin on the first-class plan. Its possible use for second class remains uncertain.',sheetE)
+   add('Berths',inner?'One lower bed and an optional upper. The fold and joinery are estimates.':'Two lower beds and an upper. Frame sizes and the folding mechanism are estimates.',sheetE)
+   add('Layout',inner?'The entrance faces the main alley. The washstand position follows the plan marks.':extended?'A narrow return reaches the side light behind the neighbouring cabin. The exact width is fitted.':'The door faces the transverse passage. The deep sill limits the seated view.',sheetE)
+ }else if(/^E Deck · E-[1-8]$/.test(title)){
    const n=Number(title.at(-1))
    add('Use','White Star lists this numbered first-class cabin on the starboard branch.',sheetE)
    add('Berths',n===1?'Positions 1 and 2 share a footprint. A folding upper is inferred.':n===2?'Positions 1 and 3 are separate lower beds. No upper is shown.':n%2?'Two lower beds and an upper over the inboard bed.':'Two lower beds and an upper against the divider.',sheetE)
@@ -193,7 +198,7 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(/^E Deck · E-[1-8]$/.test(d.label)){
+   if(/^E Deck · E-([1-9]|1[0-24-9]|2[01])$/.test(d.label)){
      add('Opening','The passenger plan gives the branch entrances. Hinge side and dimensions are fitted.',sheetE)
    }else if(d.study===431){
      add('Opening','The C Deck plan shows this private link opening aft. Width and hardware are estimated.',['Court exhibit 14b · C Deck',exhibit[1]])

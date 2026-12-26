@@ -21,7 +21,7 @@ assert.equal(frames.length,8)
 assert.equal(frames.filter(r=>r[7]).length,4)
 const rows=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n').map(r=>r.split(','))
 const next=rows[132].slice(4,10).map(Number)
-assert.deepEqual(next,[32.225,36.46,7.52,12.35,35.0275,7.52])
+assert.deepEqual(next,[32.225,35.95,7.52,9.62,35.95,8.4])
 const parts=new Map()
 for(const region of ['shell','bridge']){
  const b=readFileSync('dist/form/'+region+'.glb')

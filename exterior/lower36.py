@@ -137,8 +137,6 @@ class Wing:
             u=a+(b-a)*i/count
             v=a+(b-a)*(i+1)/count
             s=(u+v)/2 if door_station is None else door_station
-            if self.k=='E' and self.hand>0 and a==32.225:
-                u,v,s=remaining428(i)
             # Study 259. Adjust only the internal room divisions. Scotland
             # Road, the starboard passage, doors and path origins stay put.
             if self.k=='E' and self.hand>0 and name=='Second class':
@@ -167,7 +165,7 @@ class Wing:
                 if i==0:
                     # Bridge the interpolation difference near the bow datum.
                     self.piece(a,b,r-.037,r+.037,-.012,.024)
-            if self.k=='E' and name in ('Alternate first or second class','First class'):
+            if self.k=='E' and name=='First class':
                 self.lining150(u,v,l,r)
             if name in berths63.NAMES or (name=='Second class' and u>=86.98):
                 berths63.fit(self,u,v,l,r,name)
@@ -270,11 +268,6 @@ def build(q,nav,box,batches,deck,face):
     from service52 import fit
     fit(ctx)
 
-def remaining428(i):
-    # Preserve the five entrances aft of the new tandem cabins.
-    start=33.595+i*2.865
-    return (32.225 if i==0 else start,start+2.865,start+1.4325)
-
 def e_banks():
     # hand, start, end, inboard lining, outboard lining, count, provisional use.
     # Do not cut a door through a bend or into the cross-ship gangway.
@@ -298,8 +291,8 @@ def e_banks():
         yield -1,a,b,l,r,n,name
     for a,b,r,n,name in [
         (24,32.225,12.35,0,'E-5 to E-8 branch'),
-        (32.225,47.92,12.35,5,'Alternate first or second class'),
-        (48,55.82,13.22,1,'First class'),(56,78.92,13.35,3,'First class'),
+        (32.225,48.70,12.35,0,'E outer branches'),
+        (48.70,55.82,13.22,1,'First class'),(56,78.92,13.35,3,'First class'),
         (79,118.92,13.5,10,'Second class'),(119,122.38,13.5,1,'Second class'),
         (122.63,139.36,13.5,4,'Second class'),(141.05,148.05,13.5,1,'Second class'),
         (148.26,161.82,13.32,3,'Second class'),
@@ -315,8 +308,12 @@ def e_openings(x,start,end):
         if name=='E-5 to E-8 branch':
             from branch413 import SECOND_FRONT,SECOND_BACK
             if start<SECOND_FRONT and SECOND_BACK<end:yield SECOND_FRONT+.037,SECOND_BACK-.037
+        if name=='E outer branches':
+            from branch436 import AXES
+            for _,front,back in AXES:
+                if start<front and back<end:yield front+.037,back-.037
         for i in range(count):
-            s=remaining428(i)[2] if a==32.225 else a+(i+.5)*(b-a)/count
+            s=51.91 if a==48.70 and hand>0 else a+(i+.5)*(b-a)/count
             if start<s-.43 and s+.43<end:yield s-.43,s+.43
 
 def working(ctx):
@@ -324,6 +321,10 @@ def working(ctx):
         if name=='E-5 to E-8 branch':
             from branch413 import second
             second(ctx)
+            continue
+        if name=='E outer branches':
+            from branch436 import bank
+            bank(ctx)
             continue
         w=Wing(ctx,'E',hand,2.39)
         if hand<0:
@@ -334,7 +335,7 @@ def working(ctx):
             start=next(s for key,s,*_ in w.q.passage['doors'] if key=='e') if a<122.5 else 123.17 if a<146.8 else 147.47 if a<162 else 181.42
         # Study 263. Only the inboard passage wall turns at 146.8.
         # Close the paired ends outboard, keeping both e_openings fixed.
-        door_station=None
+        door_station=51.91 if a==48.70 and hand>0 else None
         if name=='Aft service compartment':
             door_station=(a+b)/2
             b=146.64

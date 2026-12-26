@@ -23219,7 +23219,13 @@
     "X1137",
     "X1744",
     "X1752",
-    "X1757"
+    "X1757",
+    "X1769",
+    "X1778",
+    "X1779",
+    "X1780",
+    "X1781",
+    "X1782"
    ],
    "grade": "Inquiry · comparative E passage · offsets inferred",
    "group": "D038"
@@ -24999,32 +25005,36 @@
   {
    "id": "E043",
    "deck": "E",
-   "name": "Provisional direct rooms · R36-132 to R36-136",
-   "kind": "C",
+   "name": "E-9/10 and E-16/17 branch",
+   "kind": "R",
    "box": [
-    32.225,
-    47.92,
+    35.95,
+    36.75,
     7.52,
     12.35
    ],
    "strip": [
     [
-     32.225,
+     35.95,
      7.52,
      12.35,
-     -9.3957
+     -9.5439
     ],
     [
-     47.92,
+     36.75,
      7.52,
      12.35,
-     -9.9614
+     -9.5758
     ]
    ],
    "access": [
-    "X848"
+    "X848",
+    "X1770",
+    "X1771",
+    "X1772",
+    "X1773"
    ],
-   "grade": "Inquiry · alternate allocation unresolved · five direct rooms fitted",
+   "grade": "White Star 004 · width and axis inferred",
    "group": "D038"
   },
   {
@@ -25033,59 +25043,29 @@
    "name": "First-class cabins",
    "kind": "C",
    "box": [
-    48,
+    48.7,
     55.9,
     7.52,
-    14
+    13.22
    ],
    "strip": [
     [
-     48.0,
+     48.7,
      7.52,
-     13.643,
-     -9.964
-    ],
-    [
-     49.3167,
-     7.52,
-     13.6754,
-     -9.9882
-    ],
-    [
-     50.6333,
-     7.52,
-     13.7032,
-     -10.0125
-    ],
-    [
-     51.95,
-     7.52,
-     13.7299,
-     -10.0367
-    ],
-    [
-     53.2667,
-     7.52,
-     13.7557,
-     -10.0609
-    ],
-    [
-     54.5833,
-     7.52,
-     13.7801,
-     -10.0851
+     13.22,
+     -9.9769
     ],
     [
      55.9,
      7.52,
-     13.8023,
+     13.22,
      -10.1094
     ]
    ],
    "access": [
     "X849"
    ],
-   "grade": "estimate",
+   "grade": "Inquiry · first-class assignment unconfirmed · entrance fitted",
    "group": "D038"
   },
   {
@@ -25744,7 +25724,7 @@
     22.1,
     48,
     -4.4846,
-    6.18
+    3.65
    ],
    "strip": [
     [
@@ -25766,6 +25746,30 @@
      -8.9927
     ],
     [
+     30.85,
+     -4.4846,
+     6.18,
+     -9.3409
+    ],
+    [
+     30.8501,
+     -4.4846,
+     3.65,
+     -9.3409
+    ],
+    [
+     46.1,
+     -4.4846,
+     3.65,
+     -9.9025
+    ],
+    [
+     46.1001,
+     -4.4846,
+     6.18,
+     -9.9025
+    ],
+    [
      48,
      -4.4846,
      6.18,
@@ -25778,17 +25782,28 @@
     "X290",
     "X1087",
     "X1093",
-    "X1094",
     "X1117",
     "X1529"
    ],
-   "grade": "Love 006 · comparative D and E · fit inferred",
+   "grade": "Love 006 and 004 · comparative D and E · fitted reserve",
    "group": "D038",
    "returnBox": [
     21.42,
     22.1,
     -4.4846,
     3.32
+   ],
+   "aftBox": [
+    22.1,
+    30.85,
+    3.65,
+    6.18
+   ],
+   "thirdBox": [
+    46.1,
+    48,
+    3.65,
+    6.18
    ]
   },
   {
@@ -65188,6 +65203,619 @@
     "X1766"
    ],
    "grade": "White Star 004 · numbered cabin · boundaries and door swing inferred"
+  },
+  {
+   "id": "E099",
+   "deck": "E",
+   "name": "E-18 to E-21 branch",
+   "kind": "R",
+   "box": [
+    44.15,
+    44.95,
+    7.52,
+    12.35
+   ],
+   "strip": [
+    [
+     44.15,
+     7.52,
+     12.35,
+     -9.8394
+    ],
+    [
+     44.95,
+     7.52,
+     12.35,
+     -9.8653
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1769",
+    "X1774",
+    "X1775",
+    "X1776",
+    "X1777"
+   ],
+   "grade": "White Star 004 · width and axis inferred"
+  },
+  {
+   "id": "E100",
+   "deck": "E",
+   "name": "E-9",
+   "kind": "C",
+   "box": [
+    32.225,
+    35.95,
+    7.52,
+    9.62
+   ],
+   "strip": [
+    [
+     32.225,
+     7.52,
+     12.35,
+     -9.3957
+    ],
+    [
+     32.9699,
+     7.52,
+     12.35,
+     -9.4253
+    ],
+    [
+     32.97,
+     7.52,
+     10,
+     -9.4253
+    ],
+    [
+     33.87,
+     7.52,
+     9.62,
+     -9.4612
+    ],
+    [
+     35.95,
+     7.52,
+     9.62,
+     -9.5439
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1770"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred",
+   "returnBox": [
+    32.225,
+    32.97,
+    9.62,
+    12.35
+   ]
+  },
+  {
+   "id": "E101",
+   "deck": "E",
+   "name": "E-10",
+   "kind": "C",
+   "box": [
+    32.97,
+    35.95,
+    9.62,
+    12.35
+   ],
+   "strip": [
+    [
+     32.97,
+     10,
+     12.35,
+     -9.4253
+    ],
+    [
+     33.87,
+     9.62,
+     12.35,
+     -9.4612
+    ],
+    [
+     35.95,
+     9.62,
+     12.35,
+     -9.5439
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1771"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E102",
+   "deck": "E",
+   "name": "E-16",
+   "kind": "C",
+   "box": [
+    36.75,
+    40.45,
+    7.52,
+    9.62
+   ],
+   "strip": [
+    [
+     36.75,
+     7.52,
+     9.62,
+     -9.5758
+    ],
+    [
+     38.83,
+     7.52,
+     9.62,
+     -9.6586
+    ],
+    [
+     39.73,
+     7.52,
+     10,
+     -9.6944
+    ],
+    [
+     39.7301,
+     7.52,
+     12.35,
+     -9.6944
+    ],
+    [
+     40.45,
+     7.52,
+     12.35,
+     -9.7197
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1772"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred",
+   "returnBox": [
+    39.73,
+    40.45,
+    9.62,
+    12.35
+   ]
+  },
+  {
+   "id": "E103",
+   "deck": "E",
+   "name": "E-17",
+   "kind": "C",
+   "box": [
+    36.75,
+    39.73,
+    9.62,
+    12.35
+   ],
+   "strip": [
+    [
+     36.75,
+     9.62,
+     12.35,
+     -9.5758
+    ],
+    [
+     38.83,
+     9.62,
+     12.35,
+     -9.6586
+    ],
+    [
+     39.73,
+     10,
+     12.35,
+     -9.6944
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1773"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E104",
+   "deck": "E",
+   "name": "E-18",
+   "kind": "C",
+   "box": [
+    40.45,
+    44.15,
+    7.52,
+    9.62
+   ],
+   "strip": [
+    [
+     40.45,
+     7.52,
+     12.35,
+     -9.7197
+    ],
+    [
+     41.1699,
+     7.52,
+     12.35,
+     -9.743
+    ],
+    [
+     41.17,
+     7.52,
+     10,
+     -9.743
+    ],
+    [
+     42.07,
+     7.52,
+     9.62,
+     -9.7721
+    ],
+    [
+     44.15,
+     7.52,
+     9.62,
+     -9.8394
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1774"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred",
+   "returnBox": [
+    40.45,
+    41.17,
+    9.62,
+    12.35
+   ]
+  },
+  {
+   "id": "E105",
+   "deck": "E",
+   "name": "E-19",
+   "kind": "C",
+   "box": [
+    41.17,
+    44.15,
+    9.62,
+    12.35
+   ],
+   "strip": [
+    [
+     41.17,
+     10,
+     12.35,
+     -9.743
+    ],
+    [
+     42.07,
+     9.62,
+     12.35,
+     -9.7721
+    ],
+    [
+     44.15,
+     9.62,
+     12.35,
+     -9.8394
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1775"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E106",
+   "deck": "E",
+   "name": "E-20",
+   "kind": "C",
+   "box": [
+    44.95,
+    48.7,
+    7.52,
+    9.62
+   ],
+   "strip": [
+    [
+     44.95,
+     7.52,
+     9.62,
+     -9.8653
+    ],
+    [
+     47.03,
+     7.52,
+     9.62,
+     -9.9326
+    ],
+    [
+     47.93,
+     7.52,
+     10,
+     -9.9617
+    ],
+    [
+     47.9301,
+     7.52,
+     12.35,
+     -9.9617
+    ],
+    [
+     48.7,
+     7.52,
+     12.35,
+     -9.9769
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1776"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred",
+   "returnBox": [
+    47.93,
+    48.7,
+    9.62,
+    12.35
+   ]
+  },
+  {
+   "id": "E107",
+   "deck": "E",
+   "name": "E-21",
+   "kind": "C",
+   "box": [
+    44.95,
+    47.93,
+    9.62,
+    12.35
+   ],
+   "strip": [
+    [
+     44.95,
+     9.62,
+     12.35,
+     -9.8653
+    ],
+    [
+     47.03,
+     9.62,
+     12.35,
+     -9.9326
+    ],
+    [
+     47.93,
+     10,
+     12.35,
+     -9.9617
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1777"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E108",
+   "deck": "E",
+   "name": "E-11",
+   "kind": "C",
+   "box": [
+    30.85,
+    33.95,
+    3.65,
+    6.18
+   ],
+   "strip": [
+    [
+     30.85,
+     3.65,
+     6.18,
+     -9.3409
+    ],
+    [
+     31.8833,
+     3.65,
+     6.18,
+     -9.3821
+    ],
+    [
+     32.9167,
+     3.65,
+     6.18,
+     -9.4232
+    ],
+    [
+     33.95,
+     3.65,
+     6.18,
+     -9.4643
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1778"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E109",
+   "deck": "E",
+   "name": "E-12",
+   "kind": "C",
+   "box": [
+    33.95,
+    37.05,
+    3.65,
+    6.18
+   ],
+   "strip": [
+    [
+     33.95,
+     3.65,
+     6.18,
+     -9.4643
+    ],
+    [
+     34.9833,
+     3.65,
+     6.18,
+     -9.5055
+    ],
+    [
+     36.0167,
+     3.65,
+     6.18,
+     -9.5466
+    ],
+    [
+     37.05,
+     3.65,
+     6.18,
+     -9.5877
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1094",
+    "X1779"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E110",
+   "deck": "E",
+   "name": "E-14",
+   "kind": "C",
+   "box": [
+    37.05,
+    40.15,
+    3.65,
+    6.18
+   ],
+   "strip": [
+    [
+     37.05,
+     3.65,
+     6.18,
+     -9.5877
+    ],
+    [
+     38.0833,
+     3.65,
+     6.18,
+     -9.6289
+    ],
+    [
+     39.1167,
+     3.65,
+     6.18,
+     -9.67
+    ],
+    [
+     40.15,
+     3.65,
+     6.18,
+     -9.71
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1780"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E111",
+   "deck": "E",
+   "name": "E-15",
+   "kind": "C",
+   "box": [
+    40.15,
+    43.25,
+    3.65,
+    6.18
+   ],
+   "strip": [
+    [
+     40.15,
+     3.65,
+     6.18,
+     -9.71
+    ],
+    [
+     41.1833,
+     3.65,
+     6.18,
+     -9.7434
+    ],
+    [
+     42.2167,
+     3.65,
+     6.18,
+     -9.7769
+    ],
+    [
+     43.25,
+     3.65,
+     6.18,
+     -9.8103
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1781"
+   ],
+   "grade": "White Star 004 · numbered cabin · geometry and swing inferred"
+  },
+  {
+   "id": "E112",
+   "deck": "E",
+   "name": "Stewardess",
+   "kind": "S",
+   "box": [
+    43.25,
+    46.1,
+    3.65,
+    6.18
+   ],
+   "strip": [
+    [
+     43.25,
+     3.65,
+     6.18,
+     -9.8103
+    ],
+    [
+     44.675,
+     3.65,
+     6.18,
+     -9.8564
+    ],
+    [
+     46.1,
+     3.65,
+     6.18,
+     -9.9025
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1782"
+   ],
+   "grade": "White Star 004 · stewardess · geometry and swing inferred"
   }
  ],
  "links": [
@@ -82578,21 +83206,21 @@
   },
   {
    "id": "X848",
-   "kind": "door",
-   "name": "Provisional direct rooms · R36-132 to R36-136",
+   "kind": "open edge",
+   "name": "E-9/10 and E-16/17 branch mouth",
    "points": [
     [
      "E",
-     37.8925,
+     36.35,
      7.52,
      "E"
     ]
    ],
-   "grade": "model · representative cabin entrance inferred",
-   "width": 0.86,
+   "grade": "White Star 004 · estimated width",
+   "width": 0.726,
    "spaces": [
-    "E043",
-    "E016"
+    "E016",
+    "E043"
    ],
    "face": "p"
   },
@@ -87218,8 +87846,8 @@
   },
   {
    "id": "X1094",
-   "kind": "open edge",
-   "name": "Starboard passenger alley 15.7 ↔ Forward service, linen and casing",
+   "kind": "review",
+   "name": "Former service estimate · solid wall beside E-12",
    "points": [
     [
      "E",
@@ -87227,11 +87855,11 @@
      6.18
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "White Star 004 · use individual entrance X1779",
    "width": null,
    "spaces": [
     "E016",
-    "E053"
+    "E109"
    ],
    "face": "p"
   },
@@ -100092,6 +100720,272 @@
    ],
    "width": 0.76,
    "grade": "14b · private interconnection · centre and width fitted"
+  },
+  {
+   "id": "X1769",
+   "kind": "open edge",
+   "name": "E-18 to E-21 branch mouth",
+   "spaces": [
+    "E016",
+    "E099"
+   ],
+   "points": [
+    [
+     "E",
+     44.55,
+     7.52,
+     "E"
+    ]
+   ],
+   "width": 0.726,
+   "grade": "White Star 004 · estimated width"
+  },
+  {
+   "id": "X1770",
+   "kind": "door",
+   "name": "E Deck · E-9",
+   "spaces": [
+    "E043",
+    "E100"
+   ],
+   "points": [
+    [
+     "E",
+     35.95,
+     8.4,
+     "E"
+    ]
+   ],
+   "width": 0.685,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1771",
+   "kind": "door",
+   "name": "E Deck · E-10",
+   "spaces": [
+    "E043",
+    "E101"
+   ],
+   "points": [
+    [
+     "E",
+     35.95,
+     11.1,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1772",
+   "kind": "door",
+   "name": "E Deck · E-16",
+   "spaces": [
+    "E043",
+    "E102"
+   ],
+   "points": [
+    [
+     "E",
+     36.75,
+     8.4,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1773",
+   "kind": "door",
+   "name": "E Deck · E-17",
+   "spaces": [
+    "E043",
+    "E103"
+   ],
+   "points": [
+    [
+     "E",
+     36.75,
+     11.1,
+     "E"
+    ]
+   ],
+   "width": 0.685,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1774",
+   "kind": "door",
+   "name": "E Deck · E-18",
+   "spaces": [
+    "E099",
+    "E104"
+   ],
+   "points": [
+    [
+     "E",
+     44.15,
+     8.4,
+     "E"
+    ]
+   ],
+   "width": 0.685,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1775",
+   "kind": "door",
+   "name": "E Deck · E-19",
+   "spaces": [
+    "E099",
+    "E105"
+   ],
+   "points": [
+    [
+     "E",
+     44.15,
+     11.1,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1776",
+   "kind": "door",
+   "name": "E Deck · E-20",
+   "spaces": [
+    "E099",
+    "E106"
+   ],
+   "points": [
+    [
+     "E",
+     44.95,
+     8.4,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1777",
+   "kind": "door",
+   "name": "E Deck · E-21",
+   "spaces": [
+    "E099",
+    "E107"
+   ],
+   "points": [
+    [
+     "E",
+     44.95,
+     11.1,
+     "E"
+    ]
+   ],
+   "width": 0.685,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1778",
+   "kind": "door",
+   "name": "E Deck · E-11",
+   "spaces": [
+    "E016",
+    "E108"
+   ],
+   "points": [
+    [
+     "E",
+     33.3,
+     6.18,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1779",
+   "kind": "door",
+   "name": "E Deck · E-12",
+   "spaces": [
+    "E016",
+    "E109"
+   ],
+   "points": [
+    [
+     "E",
+     36.4,
+     6.18,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1780",
+   "kind": "door",
+   "name": "E Deck · E-14",
+   "spaces": [
+    "E016",
+    "E110"
+   ],
+   "points": [
+    [
+     "E",
+     39.5,
+     6.18,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1781",
+   "kind": "door",
+   "name": "E Deck · E-15",
+   "spaces": [
+    "E016",
+    "E111"
+   ],
+   "points": [
+    [
+     "E",
+     42.6,
+     6.18,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
+  },
+  {
+   "id": "X1782",
+   "kind": "door",
+   "name": "E Deck · Stewardess",
+   "spaces": [
+    "E016",
+    "E112"
+   ],
+   "points": [
+    [
+     "E",
+     45.48,
+     6.18,
+     "E"
+    ]
+   ],
+   "width": 0.725,
+   "grade": "White Star 004 · doorway position and hand fitted"
   }
  ]
 }

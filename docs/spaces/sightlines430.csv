@@ -9,4 +9,4 @@ light,station_m,model_envelope,interpretation,lining_x_m,standing_x_m,seated_x_m
 350,28.10,E042,second passage,12.313,11.500,9.650,0.000,yes,yes
 370,29.95,E098,E-8,12.313,11.100,10.700,0.120,yes,yes
 390,31.75,E097,E-7,12.313,11.600,8.570,0.000,yes,yes
-401,32.70,E043,unconfirmed next room,12.313,11.600,8.550,0.000,yes,yes
+401,32.70,E100,E-9,12.313,8.570,8.550,0.060,yes,yes

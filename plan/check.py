@@ -25,7 +25,7 @@ for i,v in links.items():
             def inside(box):
                 a,b,l,t=box
                 return a-.001<=s<=b+.001 and l-.001<=x<=t+.001
-            return r['deck']==d and any(inside(r[k]) for k in ('box','returnBox','aftBox') if k in r)
+            return r['deck']==d and any(inside(r[k]) for k in ('box','returnBox','aftBox','thirdBox') if k in r)
         assert any(contains(rooms[j]) for j in v['spaces']),(i,d,s,x)
     if v['kind'] not in ['shell','bulkhead','closed boundary','review']:
         edges.append(occupied.intersection(v['spaces']))

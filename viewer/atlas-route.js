@@ -6,7 +6,7 @@ const located=Object.hasOwn(levels,here.deck)&&[here.x,here.s,here.yaw].every(Nu
 function containsPoint(room,x,s){
  const [a,b,l,r]=room.box
  if(s>a&&s<b&&x>l&&x<r)return true
- for(const box of [room.returnBox,room.aftBox]){
+ for(const box of [room.returnBox,room.aftBox,room.thirdBox]){
    if(!box)continue
    const [start,end,u,v]=box
    if(s>=start&&s<end&&x>u&&x<v)return true

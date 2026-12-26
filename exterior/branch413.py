@@ -84,3 +84,9 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     assert [p[0] for p in ports]==[16.25,18.05,19.90],ports
     cells=[(FORE,17.1,0,HEAD),(17.1,FRONT,0,HEAD),(FRONT,BACK,0,HEAD)]
     reveals(ports,cells,SIDE,q,skin,sheer,deck,absolute)
+    # Append the new rooms after R36-323 to preserve all earlier IDs.
+    from branch436 import append
+    from inboard437 import install as inner437
+    ctx=(q,nav,box,batches,deck,face)
+    append(ctx)
+    inner437(ctx)

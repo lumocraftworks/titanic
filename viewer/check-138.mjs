@@ -10,9 +10,9 @@ import {doorSystem} from './doors.js'
 import {stepRoute} from './promenade.js'
 
 // Direct doors still modelled on this passage. The inquiry's eight alternate
-// rooms are an aggregate, not evidence for three particular numbered cabins.
+// rooms are an aggregate. The eight outboard cabins now have their own tests in 436.
 const rooms=readFileSync('docs/spaces/rooms36.csv','utf8').trim().split('\n').map(line=>line.split(','))
-for(const [name,count] of [['First class',4],['Alternate first or second class',5],['Second class',19]]){
+for(const [name,count] of [['First class',4],['Alternate first or second class',0],['Second class',19]]){
  const matches=rooms.filter(row=>row[2]==='E'&&row[3]===name&&Number(row[7])>0)
  assert.equal(matches.length,count)
  for(const row of matches){
@@ -20,6 +20,11 @@ for(const [name,count] of [['First class',4],['Alternate first or second class',
    assert(x===l&&a<t&&t<b&&x<r,row[0])
    assert.equal(nav.leaves.filter(d=>d.level==='E'&&Math.hypot(d.x-x,d.s-t)<.001).length,1,row[0])
  }
+}
+for(const id of [132,133,134,135,136,324,325,326]){
+ const [a,b,l,r,t,x]=rooms[id].slice(4,10).map(Number)
+ assert((t===a||t===b)&&x>l&&x<r)
+ assert.equal(nav.leaves.filter(d=>d.level==='E'&&Math.hypot(d.x-x,d.s-t)<.001).length,1)
 }
 const ids=[157,158,159]
 await inspectBank('E',ids,['after'])

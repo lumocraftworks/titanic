@@ -14,16 +14,16 @@ FRAMES=((1,1,7.585,16.990,1,True),
         (7,1,7.585,30.165,1,True),(7,3,8.820,28.550,-1,False),
         (8,1,9.680,28.550,1,True),(8,3,11.523,29.380,-1,False))
 
-def furnish(q,nav,batches,deck):
-    nav['fit416']=[]
+def furnish(q,nav,batches,deck,frames=FRAMES,study=416):
+    rows=nav['fit'+str(study)]=[]
     def datum(x,s):return deck(x,s,'E')+height(q,s)-q.levels['E']
     U,V=BED/2,SPAN/2
-    for room,no,left,front,k,upper in FRAMES:
+    for room,no,left,front,k,upper in frames:
         x,s=left+V,front+U
-        nav['fit416'].append(['E-'+str(room),no,x,s,SPAN,BED,k,upper])
+        rows.append(['E-'+str(room),no,x,s,SPAN,BED,k,upper])
         nav['obstacles'].append(['E',front,front+BED,left,left+SPAN])
         z=datum(x,s)
-        part=Parts(batches,'Berth416','bridge',(x,s,z),(0,k))
+        part=Parts(batches,'Berth'+str(study),'bridge',(x,s,z),(0,k))
         def box(m,u,v,h,L,W,H):part.box(m,u,v,h,L,W,H,True)
         def pad(u,z,w,d,h):
             a,b=w/2,d/2
@@ -33,6 +33,9 @@ def furnish(q,nav,batches,deck):
                                 for t,f in ((0,.975),(.022,1),(h-.018,1),(h,.968))],True)
         # Match the 332 frame profile. Keep all four shoes on the E grade.
         head=k if (room,no) in ((3,1),(4,3),(5,3),(6,1),(7,1),(8,3)) else -k
+        if study==436:
+            # Pillow toward the nearer room end, reversing the stagger aft.
+            head=k if (room in (10,16,19,20))==(no==1) else -k
         box('deck',0,0,.328,BED-.044,SPAN-.024,.101)
         pad(0,.429,BED-.068,SPAN-.041,.134)
         pad(head*(U-.237),.563,.334,.514,.092)

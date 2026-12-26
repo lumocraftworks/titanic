@@ -10,13 +10,13 @@ const spaces=new Map(atlas.spaces.map(r=>[r.id,r]))
 const inside=([a,b,l,r],x,s)=>a<s&&s<b&&l<x&&x<r
 const rooms=read('rooms36.csv').trim().split('\n').slice(1).map(r=>r.split(','))
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const uses={844:['Aft service compartment return'],846:['Medical service'],848:['Alternate first or second class'],
+const uses={844:['Aft service compartment return'],846:['Medical service'],
  851:['Second class'],854:['Second class'],855:['Second class'],864:['Third-class after cabin'],
  892:['Vegetables'],893:['Ice and ice cream','Eggs']}
-// Keep the full 25-group inspection cohort after the representative
+// Keep the 24 direct-group inspection cohort after the representative
 // markers move. Publish alternatives only for unresolved markers.
 const cohort=new Set([829,830,831,832,833,834,835,836,837,838,840,842,844,846,847,
- 848,851,854,855,864,892,893,894,897,898].map(n=>'X'+n))
+ 851,854,855,864,892,893,894,897,898].map(n=>'X'+n))
 const data=['marker,room,level,door_x_m,station_m,approach_x_m,offset_m,use']
 const seen=new Set()
 useDoorCollision(doors.blocks)
@@ -59,10 +59,11 @@ try{
    }
  }
 }finally{useDoorCollision(null)}
-// Study 427. R36-129 through 131 now open onto the second branch.
-assert.equal(seen.size,58)
-assert.deepEqual(data.filter(row=>row.startsWith('X848/')).map(row=>row.split(',')[1]),
- ['R36-132','R36-133','R36-134','R36-135','R36-136'])
+// Study 438. Group 25 now has an open branch and four cabin doors.
+assert.equal(seen.size,53)
+assert.deepEqual(spaces.get('E043').access,['X848','X1770','X1771','X1772','X1773'])
+assert.equal(atlas.links[847].kind,'open edge')
+assert.equal(atlas.links[847].width,.726)
 assert.deepEqual(new Set(data.slice(1).map(line=>line.split('/')[0])),cohort)
 const file='entrances89.csv',csv=data.filter((line,i)=>!i||pending.has(line.split('/')[0])).join('\n')+'\n'
 if(process.argv.includes('--write89'))writeFileSync('docs/spaces/'+file,csv)

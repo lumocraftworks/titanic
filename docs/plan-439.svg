@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 377" role="img" aria-label="Starboard E Deck, ten lights from forward to aft, with seated sightline results">
+<rect width="930" height="377" fill="#faf6ed"/>
+<g font-family="sans-serif" fill="#173349">
+<text x="30" y="43" font-size="24" font-weight="bold">Starboard E Deck · forward to aft</text>
+<text x="30" y="76" font-size="16">Shell stations in metres along the ship. All ten standing sightlines clear.</text>
+<path d="M30 172H900" stroke="#18384d" stroke-width="6"/>
+<g transform="translate(65.00 172)" text-anchor="middle" font-size="15">
+  <text y="-32">32.70</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#116a66"/>
+  <path d="M0 18V36" stroke="#116a66"/><text y="56" fill="#116a66" font-weight="bold">E-9</text></g>
+<g transform="translate(156.80 172)" text-anchor="middle" font-size="15">
+  <text y="-58">34.50</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#9c4622"/>
+  <path d="M0 18V68" stroke="#9c4622"/><text y="88" fill="#9c4622" font-weight="bold">E-10</text></g>
+<g transform="translate(251.15 172)" text-anchor="middle" font-size="15">
+  <text y="-32">36.35</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#116a66"/>
+  <path d="M0 18V36" stroke="#116a66"/><text y="56" fill="#116a66" font-weight="bold">Passage 3</text></g>
+<g transform="translate(342.95 172)" text-anchor="middle" font-size="15">
+  <text y="-58">38.15</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#9c4622"/>
+  <path d="M0 18V68" stroke="#9c4622"/><text y="88" fill="#9c4622" font-weight="bold">E-17</text></g>
+<g transform="translate(437.30 172)" text-anchor="middle" font-size="15">
+  <text y="-32">40.00</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#116a66"/>
+  <path d="M0 18V36" stroke="#116a66"/><text y="56" fill="#116a66" font-weight="bold">E-16</text></g>
+<g transform="translate(483.20 172)" text-anchor="middle" font-size="15">
+  <text y="-58">40.90</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#116a66"/>
+  <path d="M0 18V68" stroke="#116a66"/><text y="88" fill="#116a66" font-weight="bold">E-18</text></g>
+<g transform="translate(577.55 172)" text-anchor="middle" font-size="15">
+  <text y="-32">42.75</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#9c4622"/>
+  <path d="M0 18V36" stroke="#9c4622"/><text y="56" fill="#9c4622" font-weight="bold">E-19</text></g>
+<g transform="translate(669.35 172)" text-anchor="middle" font-size="15">
+  <text y="-58">44.55</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#116a66"/>
+  <path d="M0 18V68" stroke="#116a66"/><text y="88" fill="#116a66" font-weight="bold">Passage 4</text></g>
+<g transform="translate(763.70 172)" text-anchor="middle" font-size="15">
+  <text y="-32">46.40</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#9c4622"/>
+  <path d="M0 18V36" stroke="#9c4622"/><text y="56" fill="#9c4622" font-weight="bold">E-21</text></g>
+<g transform="translate(858.05 172)" text-anchor="middle" font-size="15">
+  <text y="-58">48.25</text>
+  <circle r="14" stroke="#173349" fill="#fdfdfd" stroke-width="3"/><circle r="9" fill="#116a66"/>
+  <path d="M0 18V68" stroke="#116a66"/><text y="88" fill="#116a66" font-weight="bold">E-20</text></g>
+<circle cx="39" cy="308" r="8" fill="#116a66"/><text x="59" y="314">Clear from selected seat</text>
+<circle cx="347" cy="308" r="8" fill="#9c4622"/><text x="367" y="314">Sill blocks the seated view</text>
+<text x="30" y="352" font-size="15">E-20 reaches behind E-21 to the first light of the pair. The next bay begins at 48.70 m.</text></g></svg>

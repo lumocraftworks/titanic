@@ -99,9 +99,9 @@ try{
        const distance=Math.hypot(dx,ds)
        if(distance<.001)continue
        heading??=Math.atan2(dx,-ds)
-       // 427. The three staggered cabins require a short diagonal between
+       // 427. The staggered cabins require a short diagonal between
        // the open door and the berth. Do not merge this into a straight leg.
-       const diagonal=k==='E'&&/^E-[357]$/.test(use)&&Math.abs(dx)>.001&&Math.abs(ds)>.001
+       const diagonal=k==='E'&&/^E-([3579]|16|18|20)$/.test(use)&&Math.abs(dx)>.001&&Math.abs(ds)>.001
        const direction=diagonal?'diagonally '+bearing(0,ds)+' and '+bearing(dx,0):bearing(dx,ds)
        const prev=instructions.at(-1)
        if(prev?.direction===direction)prev.distance+=distance
@@ -120,7 +120,7 @@ try{
  }
 }finally{useDoorCollision(null)}
 console.log(used.size,'entrances and',used.size*3,'return walks')
-assert.equal(used.size,259)
+assert.equal(used.size,267)
 assert.equal(prior.size+used.size,read('rooms36').length)
 assert.equal(csv.slice(1).filter(r=>r.includes('open service door')).length,4)
 const data=csv.join('\n')+'\n'

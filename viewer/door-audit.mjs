@@ -21,7 +21,8 @@ for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kin
 sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
-function edition({d}){
+function edition({d,gate}){
+ if(Number(gate?.id.slice(1))>=1775&&Number(gate?.id.slice(1))<=1782)return 436
  if(['Starboard bath 81','Starboard WC 81'].includes(d.label))return 419
  if(['Starboard bath 85','Starboard WC 85'].includes(d.label))return 411
  if(d.family==='LowerLeaf'&&/^E Deck · E-[1-4]$/.test(d.label))return 413
@@ -56,7 +57,7 @@ function edition({d}){
 rows.sort((a,b)=>edition(a)-edition(b))
 const table=[['assembly','family','label','starboard_m','station_m','elevation_m','link','spaces','status','basis']]
 const counts={}
-const branch413=new Set(['X1753','X1754','X1755','X1756','X1763','X1764','X1765','X1766'])
+const branch413=new Set(['X1753','X1754','X1755','X1756','X1763','X1764','X1765','X1766',...Array.from({length:13},(_,i)=>'X'+(1770+i))])
 const baths=new Set(['X525','X526','X527','X528','X529','X530','X574','X575','X576','X577','X578','X579','X580','X581','X563','X564','X1759','X1760','X569','X570','X586','X587','X1745','X1746','X1750','X1751'])
 for(const {d,level,closed,gate} of rows){
  let status='Unresolved',basis='Exterior front, no confirmed destination'

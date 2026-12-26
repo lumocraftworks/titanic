@@ -888,11 +888,11 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 889,LowerLeaf,E Deck · E-6,11.100,27.700,-9.263,X1764,E042 E096,Partial,White Star plan · entrance position and swing fitted
 890,LowerLeaf,E Deck · E-7,8.400,28.500,-9.275,X1765,E042 E097,Partial,White Star plan · entrance position and swing fitted
 891,LowerLeaf,E Deck · E-8,11.100,28.500,-9.295,X1766,E042 E098,Partial,White Star plan · entrance position and swing fitted
-892,LowerLeaf,E Deck · Alternate first or second class,7.520,35.028,-9.529,,,Partial,"Walked in both directions, partition and fittings inferred"
-893,LowerLeaf,E Deck · Alternate first or second class,7.520,37.893,-9.643,X848,E043 E016,Partial,"Walked in both directions, partition and fittings inferred"
-894,LowerLeaf,E Deck · Alternate first or second class,7.520,40.757,-9.752,,,Partial,"Walked in both directions, partition and fittings inferred"
-895,LowerLeaf,E Deck · Alternate first or second class,7.520,43.623,-9.844,,,Partial,"Walked in both directions, partition and fittings inferred"
-896,LowerLeaf,E Deck · Alternate first or second class,7.520,46.487,-9.937,,,Partial,"Walked in both directions, partition and fittings inferred"
+892,LowerLeaf,E Deck · E-9,8.400,35.950,-9.571,X1770,E043 E100,Partial,White Star plan · entrance position and swing fitted
+893,LowerLeaf,E Deck · E-10,11.100,35.950,-9.592,X1771,E043 E101,Partial,White Star plan · entrance position and swing fitted
+894,LowerLeaf,E Deck · E-16,8.400,36.750,-9.603,X1772,E043 E102,Partial,White Star plan · entrance position and swing fitted
+895,LowerLeaf,E Deck · E-17,11.100,36.750,-9.624,X1773,E043 E103,Partial,White Star plan · entrance position and swing fitted
+896,LowerLeaf,E Deck · E-18,8.400,44.150,-9.867,X1774,E099 E104,Partial,White Star plan · entrance position and swing fitted
 897,LowerLeaf,E Deck · First class,7.520,51.910,-10.058,X849,E044 E016,Partial,"Walked in both directions, partition and fittings inferred"
 898,LowerLeaf,E Deck · First class,7.520,59.820,-10.203,,,Partial,"Walked in both directions, partition and fittings inferred"
 899,LowerLeaf,E Deck · First class,7.520,67.460,-10.325,X850,E045 E017,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1568,3 +1568,11 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1570,RoomLeaf,C-71 to C-73,10.320,104.800,-4.702,X1768,C236 C237,Partial,"14b private link, panel and width fitted"
 1571,GlassPress392,B-14 wardrobe,-7.185,29.245,-0.200,,,Partial,"Storage only, Olympic angle wardrobe comparison, depth and swing inferred"
 1572,GlassPress392,B-15 wardrobe,7.185,29.245,-0.200,,,Partial,"Storage only, Olympic angle wardrobe comparison, depth and swing inferred"
+1573,LowerLeaf,E Deck · E-19,11.100,44.150,-9.887,X1775,E099 E105,Partial,White Star plan · entrance position and swing fitted
+1574,LowerLeaf,E Deck · E-20,8.400,44.950,-9.893,X1776,E099 E106,Partial,White Star plan · entrance position and swing fitted
+1575,LowerLeaf,E Deck · E-21,11.100,44.950,-9.913,X1777,E099 E107,Partial,White Star plan · entrance position and swing fitted
+1576,LowerLeaf,E Deck · E-11,6.180,33.300,-9.453,X1778,E016 E108,Partial,White Star plan · entrance position and swing fitted
+1577,LowerLeaf,E Deck · E-12,6.180,36.400,-9.577,X1779,E016 E109,Partial,White Star plan · entrance position and swing fitted
+1578,LowerLeaf,E Deck · E-14,6.180,39.500,-9.700,X1780,E016 E110,Partial,White Star plan · entrance position and swing fitted
+1579,LowerLeaf,E Deck · E-15,6.180,42.600,-9.804,X1781,E016 E111,Partial,White Star plan · entrance position and swing fitted
+1580,LowerLeaf,E Deck · Stewardess,6.180,45.480,-9.897,X1782,E016 E112,Partial,White Star plan · entrance position and swing fitted

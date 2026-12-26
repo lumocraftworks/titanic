@@ -2,7 +2,7 @@
 
 [Stand at the middle light](https://rmstitanic.app/explore/?start=ELINING433). The pane at 40.90 m was transparent, but an unbroken wall stood between it and the visitor. The original [one-metre check](sprint244.md) ended 184 mm before it reached the wall. The same problem affected five neighbouring lights.
 
-For the seated view, face the same light and back up about 1.5 m from the starting point. Look just below the upper rim. Sitting down at the standing position puts the deep sill in the way.
+The later [E-18 cabin study](sprint439.md) supersedes the original room assignments and seated position below. Back up about 0.9 m from the current viewpoint and aim near the upper rim.
 
 ![Section through the standing and seated views at 40.90 m and remaining wall observations by deck](plan-433.svg)
 

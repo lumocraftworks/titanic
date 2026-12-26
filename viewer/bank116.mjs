@@ -93,7 +93,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       Math.abs(+row[sign<0?5:4]-line-sign*.08)<.0001&&+row[6]<r&&+row[7]>l)
     // R36-283 adjoins the end of Scotland Road. The 33 mm gap there
     // lets the same 40 mm origin measure the near face of its wall.
-    const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,47.92,48,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     // The starboard wall of the G stores alley is still port of centre.
     // The N centreline pair opens on its outboard faces.
     const entry=across===side&&sign===(side?(cold||level==='N'||i>=305&&i<=311?(x===l?-1:1):-hand):-dir)

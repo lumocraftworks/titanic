@@ -15,7 +15,8 @@ for(const key of ['shell','bridge','fine-bridge']){
  scene.traverse(o=>{
    if(!o.isMesh)return
    o.material.side=DoubleSide
-   computeBoundsTree.call(o.geometry)
+   // Shared GLB index accessors must retain their order across unrelated meshes.
+   computeBoundsTree.call(o.geometry,{indirect:true})
    o.raycast=acceleratedRaycast
    meshes.push(o)
  })

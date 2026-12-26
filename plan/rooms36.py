@@ -26,9 +26,11 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
     clearance=min(boundary(deck,a+(b-a)*j/12)-max(-l,r) for j in range(13))
     assert clearance>=0,(label,a,b,l,r,clearance)
     basis='inferred'
-    if 128<=i<=131 or 320<=i<=323:
+    if 128<=i<=136 or 320<=i<=326:
         basis='White Star 004 · cabin number and branch · dimensions and hand inferred'
-    elif 132<=i<=136:
+    elif 327<=i<=331:
+        basis='White Star 004 · inboard '+('stewardess' if i==331 else 'cabin number')+' · geometry inferred'
+    elif 137<=i<=140:
         basis='Inquiry · allocation unresolved · direct room inferred'
     rows.append([f'R36-{i:03}',deck,level,label.split(' · ')[-1],*[round(v,4) for v in (a,b,l,r,s,x,door['w'],clearance)],basis])
 with (out/'rooms36.csv').open('w',newline='') as f:

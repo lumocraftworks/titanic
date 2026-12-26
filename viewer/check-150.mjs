@@ -6,7 +6,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const ids=Array.from({length:9},(_,i)=>132+i)
+// Check 436 samples all five mouldings in the new tandem cabins.
+const ids=[137,138,139,140]
 await inspectBank('E',ids,['bridge','amidships'])
 await inspectBank('E',[85,86,87],['bridge'])
 const shell=readFileSync('dist/form/shell.glb')
@@ -38,11 +39,11 @@ try{
        probes++
      }
    }
-   // 132 keeps its door after the head wall moves forward.
+   // 137 retains the same doorway after its forward boundary moves aft.
    const leaves=door.leaves.filter(d=>d.level===k&&d.label===name&&Math.abs(d.x-l)<.001&&d.s>a&&d.s<b)
    assert.equal(leaves.length,1,id)
    const [d]=leaves,s=d.s
-   assert(Math.abs(s-(id===132?35.0275:mid))<.001,id)
+   assert(Math.abs(s-(id===137?51.91:mid))<.001,id)
    for(const speed of [1,3,6]){
      const p={x:l-.67,y:-s,level:k}
      function go(x){

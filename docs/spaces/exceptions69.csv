@@ -400,7 +400,7 @@ X1090,1,E,73.875,-4.4846,review,Working passage · duplicate approach to X1530,E
 X1091,1,E,73.875,6.18,open edge,Starboard passenger alley 55.9 ↔ Baths and second uptake,E017 E056,inferred · circulation study,,Confirm shared edge on plan
 X1092,1,B,217.78,0,open edge,Poop deck and warping machinery ↔ Stern capstans and rail,B048 B049,inferred · circulation study,,Confirm shared edge on plan
 X1093,1,E,34.71,-4.4846,review,Working passage · duplicate approach to X1529,E011 E053,superseded midpoint · no separate opening established,,Duplicate approach · compare X1529 before assigning a passage
-X1094,1,E,34.71,6.18,open edge,"Starboard passenger alley 15.7 ↔ Forward service, linen and casing",E016 E053,inferred · circulation study,,Confirm shared edge on plan
+X1094,1,E,34.71,6.18,review,Former service estimate · solid wall beside E-12,E016 E109,White Star 004 · use individual entrance X1779,,Solid wall at former service estimate · enter E-12 via X1779
 X1107,1,E,133.0454,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1108,1,A,134.1,0,open edge,After Grand Staircase ↔ After entrance return,A058 A061,inferred · circulation study,,Confirm shared edge on plan
 X1109,1,F,-1.1416,-3.65,open edge,Longitudinal alley · port ↔ Hatches and third-class stair landing,F003 F015,inferred · circulation study,,Confirm shared edge on plan

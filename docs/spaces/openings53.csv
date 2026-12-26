@@ -470,7 +470,6 @@ X844,Estimated access reservation,E,148.0954,-9.8354,Aft service compartment,E03
 X845,Estimated access reservation,E,150.1954,-7.0754,Aft service compartment,E039 E015,inferred,,,,No reflected match
 X846,Moving assembly,E,152.56,-7.0754,Medical staff and facilities,E040 E015,model · representative service entrance inferred,874,LowerLeaf,,No reflected match
 X847,Moving assembly,E,160.705,-7.0754,Potato store,E041 E015,model · representative service entrance inferred,876,LowerLeaf,,No reflected match
-X848,Moving assembly,E,37.8925,7.52,Provisional direct rooms · R36-132 to R36-136,E043 E016,model · representative cabin entrance inferred,893,LowerLeaf,,No reflected match
 X849,Moving assembly,E,51.91,7.52,First-class cabins,E044 E016,model · representative cabin entrance inferred,897,LowerLeaf,,No reflected match
 X850,Moving assembly,E,67.46,7.52,First-class cabins,E045 E017,model · representative cabin entrance inferred,899,LowerLeaf,,No reflected match
 X851,Moving assembly,E,100.956,7.52,Second-class forward cabins,E046 E017,model · representative cabin entrance inferred,906,LowerLeaf,,No reflected match
@@ -984,3 +983,16 @@ X1765,Moving assembly,E,28.5,8.4,E Deck · E-7,E042 E097,White Star 004 · doorw
 X1766,Moving assembly,E,28.5,11.1,E Deck · E-8,E042 E098,White Star 004 · doorway position and hand fitted,891,LowerLeaf,,No reflected match
 X1767,Moving assembly,C,101.15,10.46,C-69 to C-71,C235 C236,14b · private interconnection · centre and width fitted,1569,RoomLeaf,,No reflected match
 X1768,Moving assembly,C,104.8,10.32,C-71 to C-73,C236 C237,14b · private interconnection · centre and width fitted,1570,RoomLeaf,,No reflected match
+X1770,Moving assembly,E,35.95,8.4,E Deck · E-9,E043 E100,White Star 004 · doorway position and hand fitted,892,LowerLeaf,,No reflected match
+X1771,Moving assembly,E,35.95,11.1,E Deck · E-10,E043 E101,White Star 004 · doorway position and hand fitted,893,LowerLeaf,,No reflected match
+X1772,Moving assembly,E,36.75,8.4,E Deck · E-16,E043 E102,White Star 004 · doorway position and hand fitted,894,LowerLeaf,,No reflected match
+X1773,Moving assembly,E,36.75,11.1,E Deck · E-17,E043 E103,White Star 004 · doorway position and hand fitted,895,LowerLeaf,,No reflected match
+X1774,Moving assembly,E,44.15,8.4,E Deck · E-18,E099 E104,White Star 004 · doorway position and hand fitted,896,LowerLeaf,,No reflected match
+X1775,Moving assembly,E,44.15,11.1,E Deck · E-19,E099 E105,White Star 004 · doorway position and hand fitted,1573,LowerLeaf,,No reflected match
+X1776,Moving assembly,E,44.95,8.4,E Deck · E-20,E099 E106,White Star 004 · doorway position and hand fitted,1574,LowerLeaf,,No reflected match
+X1777,Moving assembly,E,44.95,11.1,E Deck · E-21,E099 E107,White Star 004 · doorway position and hand fitted,1575,LowerLeaf,,No reflected match
+X1778,Moving assembly,E,33.3,6.18,E Deck · E-11,E016 E108,White Star 004 · doorway position and hand fitted,1576,LowerLeaf,,No reflected match
+X1779,Moving assembly,E,36.4,6.18,E Deck · E-12,E016 E109,White Star 004 · doorway position and hand fitted,1577,LowerLeaf,,No reflected match
+X1780,Moving assembly,E,39.5,6.18,E Deck · E-14,E016 E110,White Star 004 · doorway position and hand fitted,1578,LowerLeaf,,No reflected match
+X1781,Moving assembly,E,42.6,6.18,E Deck · E-15,E016 E111,White Star 004 · doorway position and hand fitted,1579,LowerLeaf,,No reflected match
+X1782,Moving assembly,E,45.48,6.18,E Deck · Stewardess,E016 E112,White Star 004 · doorway position and hand fitted,1580,LowerLeaf,,No reflected match

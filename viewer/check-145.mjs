@@ -24,11 +24,39 @@ useDoorCollision(sys.blocks)
 let trials=0,blocked=0,rays=0
 const openings=readFileSync('docs/spaces/openings53.csv','utf8')
 const targets=[
-  [848,133,36.5],[849,137],[850,139],[851,146,99],[852,151],
+  [849,137],[850,139],[851,146,99],[852,151],
   [854,154,132.42],[855,156,143.9],[857,158],[864,163,173.89],
   [1529,null,34.71,1093],[1530,null,73.875,1090],[1531,null,107.95,1111]
 ]
 try{
+  // Study 438. Walk the two branch mouths with all leaves closed.
+  for(const [id,room,s] of [[848,'E043',36.35],[1769,'E099',44.55]]){
+    const gate=atlas.links[id-1]
+    assert.equal(gate.kind,'open edge')
+    assert.equal(gate.width,.726)
+    assert.deepEqual(gate.points,[['E',s,7.52,'E']])
+    assert.deepEqual(gate.spaces,['E016',room])
+    assert(markers.includes(['X'+id,1,'E',s,7.52,'yes','E',''].join(',')),id)
+    for(const speed of [1,3,6])for(const forward of [true,false]){
+      const pos={x:forward?6.85:8.67,y:-s,level:'E'},steps=[[forward?8.67:6.85,s,'E']]
+      for(let i=0;i<400&&steps.length;i++)assert(!stepRoute(pos,steps,1/60,speed).blocked,id)
+      assert(!steps.length,id)
+      trials++
+    }
+  }
+  for(const [retired,centres] of [[false,[36.14,36.35,36.50,36.56,44.34,44.55,44.76]],
+                                  [true,[35.0275,37.8925,40.7575,43.6225,46.4875]]]){
+    for(const t of centres){
+      if(retired)assert(!clear(7.52,-t,'E'))
+      for(const h of [.12,.95,1.62,1.91]){
+        const ray=new Raycaster(new Vector3(7.17,floor(7.52,-t,'E')+h,t),new Vector3(1,0,0),0,.7)
+        ray.firstHitOnly=true
+        assert.equal(ray.intersectObjects(walls,false).length>0,retired,[t,h])
+        if(retired)blocked++
+        rays++
+      }
+    }
+  }
   for(const [id,cabin,former,duplicate] of targets){
     const gate=atlas.links[id-1],[[deck,s,x,k]]=gate.points
     assert.equal(gate.kind,'door')
@@ -40,7 +68,7 @@ try{
     if(cabin){
       const [level,a,b,left]=nav.lowerRooms[cabin-1]
       // Study 259 keeps X851 at its original station as the room narrows.
-      const station=cabin===146?100.956:(a+b)/2
+      const station=cabin===137?51.91:cabin===146?100.956:(a+b)/2
       assert(level==='E'&&left===x&&Math.abs(station-s)<.0001&&a+.43<s&&s<b-.43)
     }else{
       const record=atlas.links[duplicate-1]

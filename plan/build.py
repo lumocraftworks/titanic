@@ -188,7 +188,7 @@ def locate(d,s,x):
     def inside(box):
         a,b,l,r=box
         return a-.001<=s<=b+.001 and l-.001<=x<=r+.001
-    return [o for o in spaces if o['deck']==d and any(k in o and inside(o[k]) for k in ('box','returnBox','aftBox'))]
+    return [o for o in spaces if o['deck']==d and any(k in o and inside(o[k]) for k in ('box','returnBox','aftBox','thirdBox'))]
 def gate(o,s,x,face,grade,kind='door',width=None,name=''):
     d=o['deck']
     dx,ds={'p':(-1,0),'s':(1,0),'f':(0,-1),'a':(0,1),'v':(0,0)}[face]
@@ -810,7 +810,7 @@ def representative_door(gate,room,port=False,stores=False):
     deck='G' if stores else 'E'
     assert level==('i' if stores else 'E') and entry['kind']=='door'
     assert entry['points'][0][0]==deck and entry['points'][0][2]==x
-    if stores or gate==851:
+    if stores or gate in (849,851):
         # Studies 157 and 259. Register the actual leaf for an offset entrance.
         leaf,=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and d['label']==label
                and d['level']==level and a<d['s']<b and abs(d['x']-x)<.001]
@@ -821,7 +821,7 @@ def representative_door(gate,room,port=False,stores=False):
     use='store' if stores else 'service' if port else 'cabin'
     entry.update(points=[[deck,centre,x,level]],width=.86,
                  grade=f'model · representative {use} entrance inferred')
-for gate145,cabin145 in [(848,133),(849,137),(850,139),(851,146),(852,151),
+for gate145,cabin145 in [(849,137),(850,139),(851,146),(852,151),
                          (854,154),(855,156),(857,158),(864,163)]:
     representative_door(gate145,cabin145)
 # Of each paired bank the forward door is closer to the retired midpoint.
@@ -889,7 +889,7 @@ def fit282(number,box,*returns,name=None,deck='Boat'):
     boxes=(box,*returns)
     room.update(box=list(box),grade='14b · outline fitted')
     if name:room['name']=name
-    for key,part282 in zip(('returnBox','aftBox'),returns):
+    for key,part282 in zip(('returnBox','aftBox','thirdBox'),returns):
         room[key]=list(part282)
     # Use the complete stepped outline in plan view. Keep the main box
     # for conservative route-sample counts and every return for picking.
@@ -1600,15 +1600,10 @@ fit_bath('C376',1751,'C375',bath407.WC85)
 assert len(links)==1751
 centre413,front413,back413,jog413=nav['eBranch413']
 # 427. E042 was an unnumbered forward reservation. Preserve its ID at
-# the second branch and keep the five remaining direct rooms under E043.
+# the second branch. E043 becomes the third branch in study 438 below.
 centre427,front427,back427=nav['eBranch428']
 fit282(42,(front427,back427,7.52,nav['lowerRooms'][128][4]),name='E-5 to E-8 branch',deck='E')
 byid['E042'].update(kind='R',grade='White Star 004 · width and axis inferred')
-fit282(43,(nav['lowerRooms'][131][1],nav['lowerRooms'][135][2],7.52,12.35),
-       name='Provisional direct rooms · R36-132 to R36-136',deck='E')
-byid['E043']['grade']='Inquiry · alternate allocation unresolved · five direct rooms fitted'
-assert links[847]['id']=='X848'
-links[847]['name']=byid['E043']['name']
 link413=links[1067]
 assert link413['id']=='X1068'
 link413.update(kind='review',name='Former gangway to forward cabin estimate',spaces=['E010','E092'],
@@ -1707,6 +1702,8 @@ for i431,(k,s,x,w,label,axis) in enumerate(nav['links431']):
     links.append(dict(id=f'X{1767+i431}',kind='door',name=label,spaces=[fore,after],
                       points=[[k,s,x,k]],width=w,
                       grade='14b · private interconnection · centre and width fitted'))
+import chart438
+chart438.register(nav,byid,links,spaces,add,fit282,floor)
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

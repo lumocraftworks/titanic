@@ -22,12 +22,12 @@ for(const pack of [...assets,...chunks]){
    const g=m.geometry
    g.computeBoundingBox()
    const {min,max}=g.boundingBox.clone().applyMatrix4(m.matrixWorld)
-   const inRoom=max.x>=7&&max.y>=-10&&min.y<=-6&&max.z>=36&&min.z<=48
+   const inRoom=max.x>=7&&max.y>=-10&&min.y<=-6&&max.z>=32&&min.z<=49
    const survey=pack==='shell'&&min.y<=-.8&&max.y>=-14&&(min.x<=-2||max.x>=2)
    if(!inRoom&&!survey)return
    glaze219(m)
    m.material.side=DoubleSide
-   g.boundsTree=new MeshBVH(g)
+   g.boundsTree=new MeshBVH(g,{indirect:true})
    m.raycast=acceleratedRaycast
    if(inRoom)local.push(m)
    if(survey&&!m.material.transparent)shell.push(m)
@@ -57,25 +57,64 @@ const counts={E:0,F:0,G:0}
 let rays=0
 for(const row of baseline){
  const [id,deck,side,S,atlas,,wall,material,n,c]=row,k=Math.sign(wall),s=+S
- const matches=material==='shell.chalk'&&c==='9'&&+n===1?rooms.filter(r=>r[1]===deck&&+r[4]<=s&&+r[5]>=s&&Math.abs(+r[k>0?7:6]+.037*k-wall)<.005).map(r=>r[0]):[]
- if(matches.length)counts[deck]++
  const room=fitted.get(+id)
+ // Preserve the six old rectangles as the uncut survey found them.
+ const matches=room?['R36-'+room]:material==='shell.chalk'&&c==='9'&&+n===1?rooms.filter(r=>r[1]===deck&&+r[4]<=s&&+r[5]>=s&&Math.abs(+r[k>0?7:6]+.037*k-wall)<.005).map(r=>r[0]):[]
+ if(matches.length)counts[deck]++
  output.push([...row,matches.join('|'),room?'opened':matches.length?'review lining':'inspect separately'].join(','))
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
+}
+assert.deepEqual(counts,{E:59,F:56,G:43})
+const result=output.join('\n')+'\n'
+assert.equal(readFileSync(path,'utf8'),result)
+const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']
+let seated=0
+// Study 439. Test actual room-side views, including the two passage ends.
+// The target for the low eye may lie above the pane centre, never outside it.
+for(const [id,s,atlas,label,x,aim,sx,sa] of [
+ [401,32.70,'E100','E-9',8.57,0,8.57,60],
+ [417,34.50,'E101','E-10',10.85,45,10.64,130],
+ [436,36.35,'E043','third passage',9.45,0,7.95,110],
+ [448,38.15,'E103','E-17',10.85,45,10.64,130],
+ [468,40,'E102','E-16',8.57,0,8.57,90],
+ [476,40.90,'E104','E-18',9.45,0,8.57,110],
+ [494,42.75,'E105','E-19',10.85,45,10.64,130],
+ [511,44.55,'E099','fourth passage',9.45,0,7.95,110],
+ [525,46.40,'E107','E-21',10.85,80,10.64,130],
+ [542,48.25,'E106','E-20',8.57,0,8.55,132]
+]){
  const [,,station,X,Z,,,d,mesh]=panes[id-1]
  assert.equal(+station,s)
+ assert.equal(ports.find(r=>+r[0]===id)[5],atlas,id)
  const point=(x,u=0,v=0)=>new Vector3(x,+Z+v,s+u)
  const check=(a,b)=>{
    const hits=cast(a,b)
    assert(hits.some(h=>name(h)===mesh)&&hits.every(h=>h.object.material.transparent),[id,a.toArray(),hits.map(name)])
    rays++
  }
- for(const [height,x,aim] of [[p.standing,9.45,0],[p.seated,7.95,.126]]){
-   assert(clear(x,-s,'E'),[id,x])
-   const eye=new Vector3(x,floor(x,-s,'E')+height,s)
-   check(eye,point(+X,0,aim).lerp(eye,-.08))
+ const eye=(u,h)=>new Vector3(u,floor(u,-s,'E')+h,s)
+ const a=eye(x,p.standing),b=eye(sx,p.seated)
+ const end=(e,h)=>point(+X,0,h/1000).lerp(e,-.08)
+ assert(clear(x,-s,'E')&&clear(sx,-s,'E'),[id,'walk',x,sx])
+ check(a,end(a,aim))
+ const blocked=cast(b,end(b,sa)).find(h=>!h.object.material.transparent)
+ if(blocked){
+   assert.equal(name(blocked),'shell.chalk',id)
+   let passed=[]
+   for(let i=0;i<=36;i++){
+     const u=sx+(i-18)*.01
+     if(!clear(u,-s,'E'))continue
+     const e=eye(u,p.seated)
+     for(let h=80;h<=145;h++){
+       const contacts=cast(e,end(e,h))
+       if(contacts.some(v=>name(v)===mesh)&&contacts.every(v=>v.object.material.transparent))passed.push([u,h])
+     }
+   }
+   assert.equal(passed.length,0,id)
  }
+ else {check(b,end(b,sa));seated++}
+ live.push([id,s.toFixed(2),atlas,label,x,aim,sx,sa,blocked?'blocked':'clear'].join(','))
  for(let j=0;j<24;j++){
    const angle=j*Math.PI/12,r=+d*.383
    const off=(x,f)=>point(x,f*r*Math.cos(angle),f*r*Math.sin(angle))
@@ -84,8 +123,7 @@ for(const row of baseline){
    assert(cast(off(12.273,1.07),off(12.315,1.07)).some(h=>name(h).endsWith('.Port244.E.buff')&&Math.abs(h.point.x-12.305)<.001),[id,j])
  }
 }
-assert.deepEqual(counts,{E:59,F:56,G:43})
-const result=output.join('\n')+'\n'
-if(process.argv.includes('--write'))writeFileSync(path,result)
-else assert.equal(readFileSync(path,'utf8'),result)
-console.log(now.length,'deep candidates remain, 152 with room planes.',rays,'clear rays and 144 retained lip samples across six E openings.')
+const file='docs/spaces/sightlines439.csv',data=live.join('\n')+'\n'
+if(process.argv.includes('--write439'))writeFileSync(file,data)
+assert.equal(readFileSync(file,'utf8'),data)
+console.log(now.length,'deep candidates remain, 152 with room planes.',rays,'clear rays, 240 lip probes and',seated,'seated views.')

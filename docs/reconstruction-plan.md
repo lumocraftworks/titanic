@@ -269,3 +269,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Six starboard lights](sprint433.md) now clear the E Deck lining. Review 217 deeper sightline candidates individually.
 * [B-14 and B-15](sprint434.md) use corner wardrobes with provisional placement based on Olympic comparisons.
 * [Wardrobe delivery](sprint435.md) saves 68,241 gzip bytes across four files while retaining separate hinges and mirror targets.
+* [Third and fourth E Deck passages](sprint436.md) give eight outer cabins individual entrances. Check W and D.T. marks before fitting the remaining joinery.
+* [Inboard cabins and stewardess space](sprint437.md) face the main alley. The four cabins show the single setting. The stewardess inventory remains open.
+* [Class assignments and access](sprint438.md) separate recorded passengers from interchangeable accommodation. Retire the obsolete service entrance beside E-12.
+* [Ten E Deck sightlines](sprint439.md) keep the hull stations fixed. Four nearby seated views end at the sill.

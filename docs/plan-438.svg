@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 762" role="img" aria-labelledby="title desc">
+<title id="title">Twelve cabins and the stewardess on E Deck</title>
+<desc id="desc">Looking down, forward left. Four inboard cabins and the stewardess open directly onto the alley. Two branches serve the other eight cabins. The Cave list records E-12 and E-17 assignments. Four inner tandem cabins have narrow returns to the hull.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#1e3744;text-anchor:middle}.title{font-size:24px;font-weight:650}.room{font-size:20px;font-weight:650}.note{font-size:14px}.left{text-anchor:start}.green{font-weight:650;fill:#14614e}path{stroke:#1e3744;stroke-width:2;fill:none}.door{stroke:#fffdf6;stroke-width:5}.walk{stroke:#07745d;stroke-width:3;stroke-dasharray:7 5}</style>
+<rect width="1200" height="762" fill="#faf7ec"/>
+<text class="title left" x="40" y="38">E Deck · Starboard passenger alley</text>
+<text x="943" y="38">← Forward · Model stations in metres aft</text>
+<rect x="40" y="96" width="1122" height="152" fill="#ebdfd0"/>
+<text x="91.0" y="79">30.850</text><path d="M91.0 85v11"/>
+<text x="173.5" y="79">32.225</text><path d="M173.5 85v11"/>
+<text x="421.0" y="79">36.350</text><path d="M421.0 85v11"/>
+<text x="667.0" y="79">40.450</text><path d="M667.0 85v11"/>
+<text x="913.0" y="79">44.550</text><path d="M913.0 85v11"/>
+<text x="1006.0" y="79">46.100</text><path d="M1006.0 85v11"/>
+<text x="1162.0" y="79">48.700</text><path d="M1162.0 85v11"/>
+<path d="M397.0 328.2 V618.0 H445.0 V328.2"/><path class="walk" d="M421.0 288.0 V603.0"/>
+<path d="M889.0 328.2 V618.0 H937.0 V328.2"/><path class="walk" d="M913.0 288.0 V603.0"/>
+<path style="fill:#f1f4f5" d="M173.5 328.2 L218.19 328.2 L218.2 328.2 L272.2 328.2 L397.0 328.2 L397.0 454.2 L272.2 454.2 L218.2 477.0 L218.19 618.0 L173.5 618.0Z"/>
+<text class="room" x="285.25" y="386.2">E-9</text><text class="note" x="285.25" y="408.2">E100</text>
+<path style="fill:#e4edf1" d="M218.2 477.0 L272.2 454.2 L397.0 454.2 L397.0 618.0 L272.2 618.0 L218.2 618.0Z"/>
+<text class="room" x="307.6" y="531.1">E-10</text><text class="note" x="307.6" y="553.1">E101</text>
+<path style="fill:#f1f4f5" d="M445.0 328.2 L569.8 328.2 L623.8 328.2 L623.81 328.2 L667.0 328.2 L667.0 618.0 L623.81 618.0 L623.8 477.0 L569.8 454.2 L445.0 454.2Z"/>
+<text class="room" x="556.0" y="386.2">E-16</text><text class="note" x="556.0" y="408.2">E102</text>
+<path style="fill:#d9f0e3" d="M445.0 454.2 L569.8 454.2 L623.8 477.0 L623.8 618.0 L569.8 618.0 L445.0 618.0Z"/>
+<text class="room" x="534.4" y="531.1">E-17</text><text class="note" x="534.4" y="553.1">E103</text>
+<text class="green" x="534.4" y="581.1">P. D. Daly</text>
+<path style="fill:#f1f4f5" d="M667.0 328.2 L710.19 328.2 L710.2 328.2 L764.2 328.2 L889.0 328.2 L889.0 454.2 L764.2 454.2 L710.2 477.0 L710.19 618.0 L667.0 618.0Z"/>
+<text class="room" x="778.0" y="386.2">E-18</text><text class="note" x="778.0" y="408.2">E104</text>
+<path style="fill:#e4edf1" d="M710.2 477.0 L764.2 454.2 L889.0 454.2 L889.0 618.0 L764.2 618.0 L710.2 618.0Z"/>
+<text class="room" x="799.6" y="531.1">E-19</text><text class="note" x="799.6" y="553.1">E105</text>
+<path style="fill:#f1f4f5" d="M937.0 328.2 L1061.8 328.2 L1115.8 328.2 L1115.81 328.2 L1162.0 328.2 L1162.0 618.0 L1115.81 618.0 L1115.8 477.0 L1061.8 454.2 L937.0 454.2Z"/>
+<text class="room" x="1049.5" y="386.2">E-20</text><text class="note" x="1049.5" y="408.2">E106</text>
+<path style="fill:#e4edf1" d="M937.0 454.2 L1061.8 454.2 L1115.8 477.0 L1115.8 618.0 L1061.8 618.0 L937.0 618.0Z"/>
+<text class="room" x="1026.4" y="531.1">E-21</text><text class="note" x="1026.4" y="553.1">E107</text>
+<path style="fill:#f1f4f5" d="M91.0 96.0 L153.0 96.0 L215.0 96.0 L277.0 96.0 L277.0 247.8 L215.0 247.8 L153.0 247.8 L91.0 247.8Z"/>
+<text class="room" x="184.0" y="166.9">E-11</text><text class="note" x="184.0" y="188.9">E108</text>
+<path style="fill:#d9f0e3" d="M277.0 96.0 L339.0 96.0 L401.0 96.0 L463.0 96.0 L463.0 247.8 L401.0 247.8 L339.0 247.8 L277.0 247.8Z"/>
+<text class="room" x="370.0" y="166.9">E-12</text><text class="note" x="370.0" y="188.9">E109</text>
+<text class="green" x="370.0" y="216.9">Harry Anderson</text>
+<path style="fill:#f1f4f5" d="M463.0 96.0 L525.0 96.0 L587.0 96.0 L649.0 96.0 L649.0 247.8 L587.0 247.8 L525.0 247.8 L463.0 247.8Z"/>
+<text class="room" x="556.0" y="166.9">E-14</text><text class="note" x="556.0" y="188.9">E110</text>
+<path style="fill:#f1f4f5" d="M649.0 96.0 L711.0 96.0 L773.0 96.0 L835.0 96.0 L835.0 247.8 L773.0 247.8 L711.0 247.8 L649.0 247.8Z"/>
+<text class="room" x="742.0" y="166.9">E-15</text><text class="note" x="742.0" y="188.9">E111</text>
+<path style="fill:#eadfce" d="M835.0 96.0 L920.5 96.0 L1006.0 96.0 L1006.0 247.8 L920.5 247.8 L835.0 247.8Z"/>
+<text class="room" x="920.5" y="166.9">Stewardess</text><text class="note" x="920.5" y="188.9">E112</text>
+<path class="door" d="M397.0 360.45 V401.55"/>
+<path class="door" d="M397.0 521.25 V564.75"/>
+<path class="door" d="M445.0 359.25 V402.75"/>
+<path class="door" d="M445.0 522.45 V563.55"/>
+<path class="door" d="M889.0 360.45 V401.55"/>
+<path class="door" d="M889.0 521.25 V564.75"/>
+<path class="door" d="M937.0 359.25 V402.75"/>
+<path class="door" d="M937.0 522.45 V563.55"/>
+<path class="door" d="M216.25 247.8 H259.75"/>
+<path class="door" d="M402.25 247.8 H445.75"/>
+<path class="door" d="M588.25 247.8 H631.75"/>
+<path class="door" d="M774.25 247.8 H817.75"/>
+<path class="door" d="M947.05 247.8 H990.55"/>
+<text class="green" x="421.0" y="277">X848</text>
+<text class="green" x="913.0" y="277">X1769</text>
+<text x="669" y="278">E016</text><path class="walk" d="M45 288H1156"/>
+<text class="note" x="1094" y="165">E053</text><text class="note" x="1094" y="185">Service return</text>
+<text class="green left" x="40" y="662">Green rooms · First-class passenger assignments recorded on the Cave list, 10 April 1912</text>
+<text class="left" x="40" y="696">White gaps show fitted entrances. The two dotted branches each serve four rooms. The stewardess has a separate entrance.</text>
+<text class="left" x="40" y="728">Love collection 004 · Fitted geometry, 60 px per metre · Eight rooms eligible for alternate use remain unidentified.</text>
+</svg>

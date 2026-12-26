@@ -364,7 +364,7 @@ E039,E,Aft service compartment,sampled,E,-10.99,149.566
 E040,E,Medical staff and facilities,sampled,E,-7.231,152.56
 E041,E,Potato store,sampled,E,-10.28,159.433
 E042,E,E-5 to E-8 branch,sampled,E,7.705,28.1
-E043,E,Provisional direct rooms · R36-132 to R36-136,sampled,E,7.706,35.028
+E043,E,E-9/10 and E-16/17 branch,sampled,E,7.705,36.35
 E044,E,First-class cabins,sampled,E,7.733,51.91
 E045,E,First-class cabins,sampled,E,7.76,59.82
 E046,E,Second-class forward cabins,sampled,E,7.706,80.996
@@ -1115,3 +1115,17 @@ E095,E,E-5,sampled,E,8.4,27.509
 E096,E,E-6,sampled,E,11.1,27.509
 E097,E,E-7,sampled,E,8.4,28.691
 E098,E,E-8,sampled,E,11.1,28.69
+E099,E,E-18 to E-21 branch,sampled,E,7.705,44.55
+E100,E,E-9,sampled,E,8.4,35.759
+E101,E,E-10,sampled,E,11.1,35.76
+E102,E,E-16,sampled,E,8.4,36.941
+E103,E,E-17,sampled,E,11.1,36.941
+E104,E,E-18,sampled,E,8.4,43.959
+E105,E,E-19,sampled,E,11.1,43.959
+E106,E,E-20,sampled,E,8.4,45.141
+E107,E,E-21,sampled,E,11.1,45.14
+E108,E,E-11,sampled,E,5.961,33.3
+E109,E,E-12,sampled,E,5.988,36.4
+E110,E,E-14,sampled,E,5.934,39.5
+E111,E,E-15,sampled,E,5.961,42.6
+E112,E,Stewardess,sampled,E,5.988,45.48

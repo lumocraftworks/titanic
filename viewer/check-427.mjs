@@ -16,9 +16,9 @@ assert.deepEqual(retired.map(r=>r[0]),[128,129,130,131].map(n=>'Room/R36-'+n+'/E
 assert(retired.every(([id,,grade,,check])=>grade==='Pass'&&check.startsWith('Study 150')&&
  !table('reviews69').some(r=>r[0]===id)))
 assert.equal(links.get('X1068').kind,'review')
-assert.equal(links.get('X848').points[0][1],37.8925)
-assert.deepEqual(byId.get('E043').box,[32.225,47.92,7.52,12.35])
-const keys=['E090','E042','E043']
+assert.equal(links.get('X848').points[0][1],36.35)
+assert.deepEqual(byId.get('E043').box,[35.95,36.75,7.52,12.35])
+const keys=['E090','E042','E043','E100','E101']
 for(const [branch,mouth,s,first] of [['E090','X1752',19.9,1],['E042','X1757',28.1,5]]){
  const hall=byId.get(branch),edge=links.get(mouth)
  assert.equal(hall.kind,'R')
@@ -78,6 +78,6 @@ for(let i=1577;i<=3222;i++){
 }
 const marks=table('registration424').slice(0,10).map(r=>+r[4])
 const owners=[16.25,...marks].map(s=>intervals(s).at(-1)[2])
-assert.deepEqual(owners,['E092','E092','E090','E094','E093','E095','E096','E042','E098','E097','E043'])
+assert.deepEqual(owners,['E092','E092','E090','E094','E093','E095','E096','E042','E098','E097','E100'])
 for(const x of [8.40,9.62,10.5,11.60])assert(!clear(x,-24,'E'))
 console.log(samples,'continuous atlas sections, 11 shell adjacencies, eight room endpoints and two open mouths')

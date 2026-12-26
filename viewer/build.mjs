@@ -59,8 +59,8 @@ if(staticSite)checkRegions(decks,measurements)
 const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 // Comments use the same stepped rooms as atlas-route.js. Keep a
 // separate rectangle for each return so the shared corner stays clear.
-const rooms=atlas.spaces.filter(r=>r.kind!=='V').flatMap(({id,deck,name,box,returnBox,aftBox})=>
- [box,returnBox,aftBox].filter(Boolean).map(bounds=>[id,deck,name,...bounds]))
+const rooms=atlas.spaces.filter(r=>r.kind!=='V').flatMap(({id,deck,name,box,returnBox,aftBox,thirdBox})=>
+ [box,returnBox,aftBox,thirdBox].filter(Boolean).map(bounds=>[id,deck,name,...bounds]))
 const nav=JSON.parse(read('dist/form/routes.json'))
 const moving=nav.leaves.filter(d=>d.family==='LowerLeaf'&&!d.secondary&&!d.label.endsWith('Service division')&&d.label!=='G Deck · Baggage service')
 atlas.fitted=nav.lowerRooms.map(([k,a,b,l,r,label],i)=>{

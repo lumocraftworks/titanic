@@ -21,7 +21,7 @@ for(const pack of ['shell','well','fine-well','bridge-deck-lower']){
    if(max.x<10||max.y< -9||min.y> -6||max.z<15||min.z>34)return
    glaze219(m)
    m.material.side=DoubleSide
-   g.boundsTree=new MeshBVH(g)
+   g.boundsTree=new MeshBVH(g,{indirect:true})
    m.raycast=acceleratedRaycast
    objects.push(m)
  })
@@ -35,7 +35,7 @@ for(const [i,[id,s,room,x,which]] of [
  [320,23.55,'E093',11.60,'E-3'],[331,24.45,'E095',11.60,'E-5'],
  [345,26.30,'E096',11.10,'E-6'],[350,28.10,'E042',11.50,'second passage'],
  [370,29.95,'E098',11.10,'E-8'],[390,31.75,'E097',11.60,'E-7'],
- [401,32.70,'E043',11.60,'unconfirmed next room']
+ [401,32.70,'E100',8.57,'E-9']
 ].entries()){
  const [band,side,S,X,Z,,,diam,mesh]=rows[id-1]
  assert.deepEqual([band,side,+S,mesh],['E','starboard',s,'shell.Lights.glass'])
@@ -51,7 +51,7 @@ for(const [i,[id,s,room,x,which]] of [
  // The seated eye must stand back from a deep sleeve. At three
  // outer berths it sees the upper part of the pane above the sill.
  const seated=[10.535,10.535,9.90,10.78,8.57,8.57,10.80,9.65,10.70,8.57,8.55][i]
- const aim=({296:.090,345:.090,370:.120})[id]??0
+ const aim=({401:.060,296:.090,345:.090,370:.120})[id]??0
  for(const [h,u,dz] of [[p.seated,seated,aim],[p.standing,x,0]]){
    assert(clear(u,-s,'E'),id)
    const eye=new Vector3(u,floor(u,-s,'E')+h,s)

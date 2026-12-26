@@ -40,13 +40,13 @@ for(const [k,s,z,d,band,status] of marks){
  const trace=(u,v,from,to)=>new Raycaster(new Vector3(k*from,z+v*r,s+u*r),new Vector3(k*Math.sign(to-from),0,0),0,Math.abs(to-from)).intersectObjects(objects,false)
  // Recover the sleeve depth independently from both sides of the retaining lip.
  const faces=[-1,1].map(side=>{
-   const hit=trace(1.08*side,0,outside,outside-1.5).find(({object:o})=>o.userData.name?.endsWith('.Port244.'+band+'.buff')&&!o.userData.name.includes('.Detail.'))
+   const hit=trace(1.08*side,0,outside,outside-(i+1===542?1.75:1.5)).find(({object:o})=>o.userData.name?.endsWith('.Port244.'+band+'.buff')&&!o.userData.name.includes('.Detail.'))
    assert(hit,[i+1,band,k,s,side])
    return Math.abs(hit.point.x)
  })
  assert(Math.abs(faces[0]-faces[1])<.001)
  // Study 430. Two formerly continuous returns straddle the 24 m partition.
- if([320,331].includes(i+1)){
+ if([320,331,542].includes(i+1)){
    const lining=i+1===320?12.020:12.313
    assert(faces.every(x=>Math.abs(x-lining+.008)<.001))
  }
