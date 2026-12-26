@@ -184,3 +184,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Second-class 3F entrances](sprint376.md) move inboard. Keep the 118-place alternative separate until the 3F capacity and starboard 3D use are documented.
 * [Emergency generators](sprint377.md) follow the transverse machinery section. Seek a ladder section through the turbine casing and a plan of the enclosure beside the steering escape. The four dining and reception divisions are clear passages.
 * [Third-class baths](sprint378.md) open into the sanitary passages. Reconcile hull width, the outboard rooms and the divided WC banks before furnishing the six-berth alternatives.
+
+## Bridge streaming, D Deck and B Deck fittings, studies 379–382
+
+* [Bridge streaming](sprint379.md) groups complete beds and other fittings by station. Recheck required geometry and reversals whenever the forward rooms change.
+* [Third-class capacity](sprint380.md) separates the D Deck aft comparison from second-class counts. Resolve the outer partition lines, washstands and seventh six-berth room before adopting the trial.
+* [Machinery and access](sprint381.md) records a beam conflict at the proposed turbine escape and adds auxiliary generator and exhaust details. D037 and D059 still need documented landings.
+* [Single beds](sprint382.md) use the B Deck photograph as a type reference for 24 rooms. Room-specific joinery and spindle counts remain open.

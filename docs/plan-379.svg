@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title">
+<title id="title">Required bridge triangles by release and longitudinal ranges of B Deck furniture</title>
+<rect width="1000" height="600" fill="#faf8f1"/>
+<g font-family="Arial,sans-serif" fill="#163846" font-size="20">
+<text x="52" y="54" font-size="31" font-weight="bold">Bridge region · peak required triangles</text>
+<text x="52" y="115">Previous</text><text x="52" y="166">Study 379</text>
+<path d="M190 90h668v34H190Z" fill="#9e6747"/><path d="M190 141h479v34H190Z" fill="#206760"/>
+<g fill="white" font-weight="bold"><text x="740" y="114">1,002,328</text><text x="569" y="165">718,500</text></g>
+<path d="M690 78V187" stroke="#163846" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="690" y="210" text-anchor="middle">750,000 target</text>
+<text x="52" y="264" font-size="26" font-weight="bold">B Deck · fitted spans in metres aft of the forecastle break</text>
+<path d="M190 313H890M190 313V515M330 313V515M470 313V515M610 313V515M750 313V515M890 313V515" stroke="#bac6c5" fill="none"/>
+<g text-anchor="middle"><text x="190" y="303">15</text><text x="330" y="303">25</text><text x="470" y="303">35</text><text x="610" y="303">45</text><text x="750" y="303">55</text><text x="890" y="303">65</text></g>
+<text x="52" y="341">Group b2</text><rect x="236.71" y="325" width="125.21" height="19" fill="#206760"/><text x="371.9" y="341">18.3–27.3</text>
+<text x="52" y="380">Group b3</text><rect x="358.54" y="364" width="133.18" height="19" fill="#206760"/><text x="501.7" y="380">27.0–36.6</text>
+<text x="52" y="419">Group b4</text><rect x="479.89" y="403" width="134.73" height="19" fill="#206760"/><text x="624.6" y="419">35.7–45.3</text>
+<text x="52" y="458">Group b5</text><rect x="605.01" y="442" width="99.82" height="19" fill="#206760"/><text x="714.8" y="458">44.6–51.8</text>
+<text x="52" y="497">Group b6</text><rect x="729.65" y="481" width="28.75" height="19" fill="#206760"/><text x="768.4" y="497">53.5–55.6</text>
+<text x="52" y="561">Each group loads within 9 m of either end when the viewer is also within its height range.</text></g></svg>

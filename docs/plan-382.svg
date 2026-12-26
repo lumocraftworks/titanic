@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540" role="img" aria-labelledby="title desc">
+<title id="title">B Deck single bed · model elevations</title>
+<desc id="desc">One bed end has six short spindles above an arched field. The other has ten longer spindles. In mirrored rooms the valance faces the sofa.</desc>
+<defs>
+ <style>text{font:16px system-ui,sans-serif;fill:#173344}.h{font-size:26px;font-weight:bold}.s{font-size:14px}.a{fill:#9a5425;font-weight:bold}.frame{fill:#a57449;stroke:#654424;stroke-width:1.5}</style>
+ <path id="post" d="M-7 0V-162H-9V-172H-6L-3-183L-8-193L-3-213H3L8-193L3-183L6-172H9V-162H7V0Z"/>
+ <path id="turn" d="M-3.6 0L-2 -5L-4 -21L-2 -34L-4 -40H4L2 -34L4 -21L2 -5L3.6 0Z"/>
+ <path id="arrow" d="M0 0H58L51-5M58 0L51 5" stroke="#25696b" fill="none" stroke-width="2"/>
+</defs>
+<rect width="940" height="540" fill="#faf7ee"/>
+<text x="40" y="48" class="h">B Deck  /  Single bedsteads</text>
+<text x="40" y="76">24 cabins with an occasional sofa berth  ·  Study 382  ·  Diagrammatic elevations</text>
+<path stroke="#b9b9ac" d="M40 94H900M40 365H900M40 480H900"/>
+<g class="frame" transform="translate(150 348)">
+ <use href="#post" x="-89"/><use href="#post" x="89"/>
+ <path d="M-89-75H89V-85H-89Z M-52-80V-118Q0-178 52-118V-80Z"/>
+ <path d="M-89-135Q-58-123-58-168H-51Q-50-114-89-127Z M89-135Q58-123 58-168H51Q50-114 89-127Z"/>
+ <use href="#turn" x="-39" y="-128"/><use href="#turn" x="-23" y="-128"/><use href="#turn" x="-8" y="-128"/>
+ <use href="#turn" x="8" y="-128"/><use href="#turn" x="23" y="-128"/><use href="#turn" x="39" y="-128"/>
+ <path d="M-65-164V-173Q0-197 65-173V-164Z"/>
+</g>
+<g class="frame" transform="translate(405 348)">
+ <use href="#post" transform="translate(-89 0) scale(1 .76)"/><use href="#post" transform="translate(89 0) scale(1 .76)"/>
+ <rect x="-89" y="-88" width="178" height="12"/>
+ <g transform="translate(0 -85) scale(1 1.17)">
+  <use href="#turn" x="-72"/><use href="#turn" x="-56"/><use href="#turn" x="-40"/><use href="#turn" x="-24"/><use href="#turn" x="-8"/>
+  <use href="#turn" x="8"/><use href="#turn" x="24"/><use href="#turn" x="40"/><use href="#turn" x="56"/><use href="#turn" x="72"/>
+ </g>
+ <path d="M-89-129V-137Q0-156 89-137V-129Z"/>
+</g>
+<text x="150" y="391" text-anchor="middle" class="a">Head · six turnings</text>
+<text x="405" y="391" text-anchor="middle" class="a">Foot · ten estimated</text>
+<text x="566" y="145" class="a">Aisle orientation from above</text>
+<g fill="#e3c69b" stroke="#895731"><rect x="567" y="181" width="50" height="143"/><rect x="840" y="181" width="50" height="143"/></g>
+<g fill="#729e9b"><rect x="699" y="194" width="24" height="117"/><rect x="734" y="194" width="24" height="117"/></g>
+<path d="M617 188V317M840 188V317" stroke="#25696b" stroke-width="6"/>
+<use href="#arrow" transform="translate(629 252)"/><use href="#arrow" transform="translate(828 252) rotate(180)"/>
+<text x="728" y="348" text-anchor="middle" class="s">The valance faces the sofa in each room.</text>
+<text x="40" y="441">The 1911 plate suggests open ends. Post spacing follows existing beds 760–800 mm wide.</text>
+<text x="40" y="512" class="s">Reference  ·  The Shipbuilder, midsummer 1911, p. 96, fig. 108  ·  Olympic-class comparison</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="822" viewBox="0 0 1100 822" font-family="Arial, sans-serif">
+<rect width="1100" height="822" fill="#faf8f2"/>
+<text x="32" y="43" font-size="27" fill="#163044">380    /    D Deck     •     Third-class accommodation at the stern</text>
+<text x="32" y="76" font-size="16" fill="#163044">Port side     ·     Bow to the right     ·     Metres from the centreline     ·     Each panel has its own scale</text>
+<text x="32" y="124" font-size="21" fill="#163044">01    /    Outer rooms</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,648 204,648"/>
+<text x="416" y="653" font-size="14" fill="#163044">0</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,589 204,589"/>
+<text x="416" y="594" font-size="14" fill="#163044">1</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,530 204,530"/>
+<text x="416" y="535" font-size="14" fill="#163044">2</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,471 204,471"/>
+<text x="416" y="476" font-size="14" fill="#163044">3</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,412 204,412"/>
+<text x="416" y="417" font-size="14" fill="#163044">4</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,353 204,353"/>
+<text x="416" y="358" font-size="14" fill="#163044">5</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,294 204,294"/>
+<text x="416" y="299" font-size="14" fill="#163044">6</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,235 204,235"/>
+<text x="416" y="240" font-size="14" fill="#163044">7</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="410,176 204,176"/>
+<text x="416" y="181" font-size="14" fill="#163044">8</text>
+<rect x="302" y="388" width="108" height="155" fill="#dee6e8" stroke="#163044" stroke-width="2" />
+<polyline fill="none" stroke="#1d6587" stroke-width="2.5" points="410,204 409,205 407,206 406,206 404,207 403,207 401,208 400,208 398,209 397,209 395,210 394,210 393,211 391,211 390,212 388,213 387,213 385,214 384,214 382,215 381,216 379,216 378,217 377,217 375,218 374,219 372,219 371,220 369,220 368,221 366,221 365,222 363,222 362,223 361,224 359,224 358,225 356,226 355,226 353,227 352,227 350,228 349,229 347,229 346,230 345,230 343,231 342,232 340,232 339,233 337,233 336,234 334,235 333,235 331,236 330,237 329,237 327,238 326,238 324,239 323,240 321,240 320,241 318,242 317,242 315,243 314,244 313,244 311,245 310,245 308,246 307,247 305,247 304,248 302,249"/>
+<polyline fill="none" stroke="#1d6587" stroke-width="2.5" stroke-dasharray="3 5" points="410,149 409,149 407,149 406,150 404,150 403,151 401,151 400,152 398,152 397,153 395,153 394,154 393,154 391,155 390,155 388,156 387,156 385,157 384,157 382,158 381,158 379,159 378,160 377,160 375,161 374,161 372,162 371,162 369,163 368,163 366,164 365,164 363,165 362,165 361,166 359,167 358,167 356,168 355,168 353,169 352,169 350,170 349,171 347,171 346,172 345,172 343,173 342,173 340,174 339,175 337,175 336,176 334,176 333,177 331,178 330,178 329,179 327,179 326,180 324,180 323,181 321,182 320,182 318,183 317,183 315,184 314,185 313,185 311,186 310,187 308,187 307,188 305,188 304,189 302,190"/>
+<rect x="195" y="388" width="107" height="155" fill="#dee6e8" stroke="#163044" stroke-width="2" />
+<polyline fill="none" stroke="#1d6587" stroke-width="2.5" points="302,249 301,249 299,250 298,251 296,251 295,252 293,253 292,253 291,254 289,255 288,255 286,256 285,257 283,257 282,258 280,259 279,259 277,260 276,261 274,261 273,262 271,263 270,264 268,264 267,265 265,266 264,266 263,267 261,268 260,268 258,269 257,270 255,271 254,271 252,272 251,273 249,273 248,274 246,275 245,276 243,276 242,277 240,278 239,278 237,279 236,280 234,281 233,281 232,282 230,283 229,283 227,284 226,285 224,286 223,286 221,287 220,288 218,289 217,290 215,290 214,291 212,292 211,292 209,293 208,294 206,295 205,295 204,296 202,297 201,298 199,298 198,299 196,300 195,301"/>
+<polyline fill="none" stroke="#1d6587" stroke-width="2.5" stroke-dasharray="3 5" points="302,190 301,190 299,191 298,191 296,192 295,193 293,193 292,194 291,195 289,195 288,196 286,197 285,197 283,198 282,199 280,199 279,200 277,201 276,201 274,202 273,202 271,203 270,204 268,205 267,205 265,206 264,207 263,207 261,208 260,209 258,209 257,210 255,211 254,211 252,212 251,213 249,213 248,214 246,215 245,216 243,216 242,217 240,218 239,219 237,219 236,220 234,221 233,221 232,222 230,223 229,223 227,224 226,225 224,226 223,226 221,227 220,228 218,229 217,229 215,230 214,231 212,232 211,232 209,233 208,234 206,234 205,235 204,236 202,237 201,238 199,238 198,239 196,240 195,241"/>
+<rect x="308" y="409" width="37" height="115" fill="#a3bcca" stroke="#163044" stroke-width="2" />
+<rect x="259" y="409" width="38" height="115" fill="#a3bcca" stroke="#163044" stroke-width="2" />
+<polyline fill="none" stroke="#ac641b" stroke-width="2.5" stroke-dasharray="6 5" points="383,558 383,329"/>
+<polyline fill="none" stroke="#ac641b" stroke-width="2.5" stroke-dasharray="6 5" points="276,558 276,329"/>
+<polyline fill="none" stroke="#ac641b" stroke-width="2.5" stroke-dasharray="6 5" points="164,558 164,329"/>
+<polyline fill="none" stroke="#ac641b" stroke-width="2.5" stroke-dasharray="6 5" points="383,558 164,558"/>
+<polyline fill="none" stroke="#ac641b" stroke-width="2.5" stroke-dasharray="6 5" points="383,463 164,463"/>
+<text x="32" y="185" font-size="16" fill="#1d6587">Lower frame</text>
+<text x="32" y="241" font-size="16" fill="#1d6587">Slab underside</text>
+<text x="32" y="388" font-size="16" fill="#163044">Built boundary</text>
+<text x="32" y="460" font-size="16" fill="#ac641b">Plate divider</text>
+<text x="32" y="535" font-size="16" fill="#163044">Inner pairs</text>
+<text x="32" y="612" font-size="16" fill="#163044">Passage</text>
+<text x="166" y="675" font-size="16" fill="#163044">216.27</text>
+<text x="369" y="675" font-size="16" fill="#163044">212.10</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="1018,648 605,648"/>
+<text x="1024" y="653" font-size="14" fill="#163044">0</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="1018,530 605,530"/>
+<text x="1024" y="535" font-size="14" fill="#163044">1</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="1018,412 605,412"/>
+<text x="1024" y="417" font-size="14" fill="#163044">2</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="1018,294 605,294"/>
+<text x="1024" y="299" font-size="14" fill="#163044">3</text>
+<polyline fill="none" stroke="#e2e3df" stroke-width="2.5" points="1018,176 605,176"/>
+<text x="1024" y="181" font-size="14" fill="#163044">4</text>
+<text x="527" y="124" font-size="21" fill="#163044">02    /    Stern cabin</text>
+<polyline fill="none" stroke="#1d6587" stroke-width="2.5" points="800,155 797,157 794,158 791,161 788,163 785,165 782,167 779,169 776,171 773,173 770,175 767,177 764,179 761,181 758,182 755,184 753,186 750,188 747,191 744,193 741,195 738,197 735,199 732,201 729,204 726,206 723,208 720,210 717,212 714,214 711,217 708,219 705,221 702,223 699,226 696,228 694,231 691,233 688,236 685,238 682,241 679,243 676,245 673,248 670,250 667,253 664,255"/>
+<polyline fill="none" stroke="#163044" stroke-width="2.5" points="1018,424 1018,521 664,521 664,292 747,292 747,228 1018,228 1018,332"/>
+<rect x="761" y="434" width="230" height="76" fill="#a3bcca" stroke="#163044" stroke-width="2" />
+<rect x="761" y="239" width="230" height="75" fill="#a3bcca" stroke="#163044" stroke-width="2" />
+<rect x="669" y="286" width="75" height="230" fill="#f8ddd7" stroke="#b33c34" stroke-width="2" stroke-dasharray="5 4" />
+<rect x="671" y="343" width="57" height="77" fill="#edd4a8" stroke="#ac641b" stroke-width="2" />
+<text x="531" y="219" font-size="16" fill="#1d6587">Slab edge</text>
+<text x="530" y="295" font-size="16" fill="#b33c34">Trial pair</text>
+<text x="530" y="384" font-size="16" fill="#ac641b">Washstand</text>
+<text x="806" y="385" font-size="16" fill="#163044">Aisle</text>
+<text x="816" y="594" font-size="16" fill="#163044">Ladder screen</text>
+<text x="640" y="675" font-size="16" fill="#163044">220.00</text>
+<text x="973" y="675" font-size="16" fill="#163044">217.00</text>
+<text x="32" y="722" font-size="17" fill="#163044">The projected divider cuts the existing beds.</text>
+<text x="32" y="751" font-size="16" fill="#1d6587">The hull widens above the deck. Floor space</text>
+<text x="32" y="775" font-size="16" fill="#1d6587">remains limited at the lower blue line.</text>
+<text x="527" y="722" font-size="17" fill="#163044">The trial needs another 90 mm at the outer wall.</text>
+<text x="527" y="751" font-size="16" fill="#b33c34">It also occupies the entire washstand footprint.</text>
+<text x="527" y="775" font-size="16" fill="#163044">The trial leaves the door and two existing pairs in place.</text>
+</svg>

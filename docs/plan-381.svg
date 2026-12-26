@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="658" viewBox="0 0 1060 658" role="img" aria-labelledby="title desc">
+<title id="title">D037 · turbine room to emergency generating flat</title>
+<desc id="desc">Looking down, bow up. All 406 samples hit the F cap. Discounting that plate leaves a possible ladder footprint immediately forward of the first beam. Further aft the dynamos have new outboard terminals. The ladder is a clearance test only.</desc>
+<defs>
+ <style>
+ text{font-family:Arial,sans-serif;fill:#1a3746;font-size:16px}
+ .title{font-size:27px;font-weight:700}.h{font-size:19px;font-weight:700}
+ .small{font-size:14px}.light{fill:#fff}.dim{fill:#546c76}
+ </style>
+ <pattern id="sample" width="16" height="16" patternUnits="userSpaceOnUse" x="12" y="0"><circle r="2.6" cx="8" cy="8" fill="#126b70"/></pattern>
+ <pattern id="block" width="16" height="16" patternUnits="userSpaceOnUse" x="12" y="0"><circle r="3.6" cx="8" cy="8" fill="#a34830"/></pattern>
+ <g id="left">
+  <rect x="112" y="374.8" width="80" height="187.2" fill="#96aeb1" stroke="#284756"/>
+  <rect x="112" y="383.6" width="80" height="48.8" rx="6" fill="#264757"/>
+  <rect x="106" y="394.6" width="11" height="27" fill="#b5722a"/>
+  <path d="M106 401H91.5M106 414.8H91.5" stroke="#284756" stroke-width="3"/>
+  <circle cx="91.5" cy="401" r="4" fill="#b5722a"/><circle cx="91.5" cy="414.8" r="4" fill="#b5722a"/>
+  <path d="M152 432v26" stroke="#284756" stroke-width="7"/>
+  <rect x="122" y="455" width="60" height="104" fill="#466774"/>
+  <circle cx="152" cy="482.8" r="14.7" fill="#d5ddd9"/><circle cx="152" cy="528.4" r="17.7" fill="#d5ddd9"/>
+ </g>
+</defs>
+<rect width="1060" height="658" fill="#faf8f0"/>
+<text x="52" y="42" class="title">381   /   D037 · Can a ladder fit between the steam branches?</text>
+<text x="52" y="73" class="dim">Plan looking down   ·   Bow up   ·   Port left   ·   Metres from model origin</text>
+<rect x="52" y="112" width="496" height="241" fill="#e1eae6"/>
+<path d="M52 112H548" stroke="#264757" stroke-width="5"/>
+<text x="55" y="102" class="small">L   141.048</text>
+<path d="M300 112V584" stroke="#93a7aa" stroke-dasharray="6 5"/>
+<g transform="translate(0 -8)">
+ <rect x="68" y="128" width="464" height="224" fill="url(#sample)"/>
+ <path id="obstructions" d="M68 128H132V240H148V272H164V304H180V336H420V304H436V272H452V240H468V128H532V352H68Z" fill="url(#block)"/>
+</g>
+<rect x="52" y="324.13" width="496" height="14.4" fill="#a34830" opacity=".22" stroke="#a34830"/>
+<rect x="272" y="260" width="56" height="64" fill="#f1d984" opacity=".85" stroke="#704608" stroke-width="2"/>
+<rect x="52" y="353" width="496" height="231" fill="#e6e0d2" stroke="#264757"/>
+<path d="M52 353H260M340 353H548" stroke="#264757" stroke-width="6"/>
+<use href="#left"/><use href="#left" transform="translate(600 0) scale(-1 1)"/>
+<path d="M300 353V584" stroke="#93a7aa" stroke-dasharray="6 5"/>
+<text x="300" y="403" text-anchor="middle" class="small">Dynamo ends</text>
+<text x="300" y="505" text-anchor="middle" class="small">Steam cylinders</text>
+<text x="300" y="568" text-anchor="middle" class="small">D Deck</text>
+<path d="M52 605v7h80v-7" stroke="#264757" stroke-width="2" fill="none"/>
+<text x="92" y="633" text-anchor="middle" class="small">1 m</text>
+<text x="548" y="614" text-anchor="end" class="small">Aft edge   146.95</text>
+<g transform="translate(596 0)">
+ <text y="128" class="h">406 columns hit the F cap</text>
+ <text y="157">After excluding only that 110 mm plate</text>
+ <circle cx="4" cy="187" r="4" fill="#126b70"/><text x="20" y="192">249 have no further mesh hits</text>
+ <circle cx="4" cy="217" r="4" fill="#a34830"/><text x="20" y="222">157 strike machinery or framing</text>
+ <rect y="267" width="15" height="15" fill="#f1d984" stroke="#704608"/>
+ <text x="25" y="280" class="h">Trial only · 700 × 800 mm</text>
+ <text y="308">142.90–143.70 m, centred on the keel</text>
+ <text y="336">First beam at 143.792 m</text>
+ <text y="364">Screen at 144.06 m, landing unknown</text>
+ <text y="417" class="h">Emergency electrical supply</text>
+ <text y="447">Two 30 kW sets, axes 3.70 m apart</text>
+ <text y="474">Outboard boxes and paired lead drops</text>
+ <text y="501">show one possible arrangement.</text>
+ <text y="547" class="dim">The screen gap and terminal positions</text>
+ <text y="572" class="dim">are fitted estimates. No through route</text>
+ <text y="597" class="dim">has been opened.</text>
+</g>
+</svg>

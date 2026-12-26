@@ -29,7 +29,7 @@ for(const [region,parts] of Object.entries(decks)){
 }
 const main='bridge-deck-main'
 assert(statSync(join(current,main+'.glb')).size<18*1024*1024)
-const upper=geometry(current,'bridge-deck-upper').map(r=>JSON.parse(r)[0])
+const upper=deckPieces(decks,'bridge',-1).flatMap(n=>geometry(current,n)).map(r=>JSON.parse(r)[0])
 assert(upper.some(n=>n.includes('Accommodation.Basin.B.')))
 assert(!geometry(current,main).some(n=>JSON.parse(n)[0].includes('Accommodation.Basin.B.')))
 function bytes(dir,manifest,h){

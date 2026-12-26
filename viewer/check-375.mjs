@@ -8,7 +8,8 @@ import {regionPeak} from './stream-budget.mjs'
 import {packNormals} from './pack-normals.mjs'
 const read=n=>readFileSync('dist/form/'+n)
 const decks=JSON.parse(read('decks.json'))
-const pieces=Object.keys(decks.after)
+export function verify(region){
+const pieces=Object.keys(decks[region])
 const packs=pieces.filter(n=>n.includes('-fit-'))
 const metrics=new Map()
 const model=n=>{
@@ -53,10 +54,10 @@ function collect({json:g,data,base},names,rows,box){
 const subset=new Map(),original=new Map()
 for(const n of pieces){
  const m=model(n)
- if(packs.includes(n))collect(m,null,subset,decks.after[n])
+ if(packs.includes(n))collect(m,null,subset,decks[region][n])
 }
 assert(packs.length>=3)
-collect(model('after'),new Set([...subset.keys()].map(k=>k.split(' / ')[0])),original)
+collect(model(region),new Set([...subset.keys()].map(k=>k.split(' / ')[0])),original)
 let checked=0
 for(const [key,list] of subset){
  const full=original.get(key)
@@ -66,12 +67,15 @@ for(const [key,list] of subset){
  assert(list.every((t,i)=>t===full[i]),key)
  checked+=list.length
 }
-const peak=regionPeak(decks,'after',metrics)
+const peak=regionPeak(decks,region,metrics)
 assert(peak[2]<750000,peak)
 for(const n of packs){
- const [lo,hi,a,b]=decks.after[n]
+ const [lo,hi,a,b]=decks[region][n]
  for(const s of [a-fittingReach,b+fittingReach])
-   for(const y of [lo-2,hi+2])assert(deckPieces(decks,'after',y,undefined,s).includes(n),n)
- for(const s of [a-fittingReach-.01,b+fittingReach+.01])assert(!deckPieces(decks,'after',lo,undefined,s).includes(n))
+   for(const y of [lo-2,hi+2])assert(deckPieces(decks,region,y,undefined,s).includes(n),n)
+ for(const s of [a-fittingReach-.01,b+fittingReach+.01])assert(!deckPieces(decks,region,lo,undefined,s).includes(n))
 }
-console.log(packs.length,'furniture packs,',checked,'matched triangles, peak',peak[2])
+console.log(region,packs.length,'furniture packs,',checked,'matched triangles, peak',peak[2])
+}
+verify('after')
+verify('bridge')

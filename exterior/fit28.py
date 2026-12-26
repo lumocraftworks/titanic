@@ -462,6 +462,7 @@ def loose(nav,batches,deck,inventory,level):
     from fittings import Parts
     from skin import zone
     from craft34 import cushion,bed_trim
+    from detail382 import SINGLES,bed_end
     from sanitary67 import washstand,bath
     from detail33 import seat,turn
     for name,style,x,s,w,h,sign,axis in inventory:
@@ -536,7 +537,8 @@ def loose(nav,batches,deck,inventory,level):
                 for j in [-1,1]:cushion(part,'chalk',j*L*.48,.03,.49,L-.092,depth-.19,.067)
             for j in [-1,1]:
                 H=.92 if j==1 and bed else .66
-                openwork=bed and name in FITTED265
+                single=bed and level=="B" and name in SINGLES
+                openwork=single or (bed and name in FITTED265)
                 if not openwork:box('deck',j*(L-.04),0,.36,.05,depth-.11,H-.395)
                 for k in [-1,1]:
                     u,v=j*(L-.04),k*(D-.04)
@@ -544,11 +546,12 @@ def loose(nav,batches,deck,inventory,level):
                     if openwork or name in ('C-1','C-2','C-3','C-4','C-5','C-6','C-7','C-8','C-111','C-118','C-113','C-120'):
                         assert bed
                         dx,ds=(u,-v) if axis else (v,u)
-                        foot=deck(x+sign*dx,s+sign*ds,'C')-deck(x,s,'C')-.002
+                        foot=deck(x+sign*dx,s+sign*ds,level)-deck(x,s,level)-.002
                     rod('deck',u,v,foot,H-foot,.032)
                     rod('buff',u,v,H,.041,.037)
                 if bed:
-                    if openwork and D<.42:
+                    if single:bed_end(part,name,inventory,L,D,H,j)
+                    elif openwork and D<.42:
                         # Scale end joinery to the two existing post centres.
                         expected=.35 if name in ('C-16','C-17') else .32 if name=='C-38' else .3665 if name in ('C-40','C-42') else .375
                         assert abs(D-expected)<.001

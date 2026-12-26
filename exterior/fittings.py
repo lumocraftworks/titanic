@@ -18,9 +18,9 @@ class Parts:
             a,b,c=self.origin+self.axis*x+self.left*y+V((0,0,z))
             v.append((a,-b,c))
         f.extend(tuple(base+i for i in poly) for poly in faces)
-        if near and self.section=='after':
-            from stream375 import families,remember
-            if self.name in families:
+        if near and self.section in ('after','bridge'):
+            from stream375 import spatial,remember
+            if self.name in spatial[self.section]:
                 remember(key,self.origin,v,f,base,first_face)
     def sweep(self,m,rows,near=False):
         n=len(rows[0])

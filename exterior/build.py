@@ -542,7 +542,7 @@ for region in ('bridge','amidships','after'):
     parts={key:[] for key in ('main','upper','cabins','lower','hold')}
     fittings=[]
     for ob in sections[region]:
-        if region=='after' and ob.name.partition('.')[2].partition('.')[0] in stream375.families:
+        if ob.name.partition('.')[2].rsplit('.',1)[0] in stream375.spatial.get(region,()):
             fittings.append(ob)
             continue
         heights=[(ob.matrix_world @ Vector(corner)).z for corner in ob.bound_box]
@@ -561,7 +561,8 @@ for region in ('bridge','amidships','after'):
             # D Deck dining and pantry fixtures do not extend to the turbine spaces.
             key='service'
             parts.setdefault(key,[])
-        if region=='after' and key=='main' and lo>=0:
+        if region in stream375.spatial and key=='main' and lo>=0 and not ob.name.startswith('bridge.Grand'):
+            # Retain the staircase canopy for views up the well from below.
             key='weather'
             parts.setdefault(key,[])
         parts[key].append(ob)

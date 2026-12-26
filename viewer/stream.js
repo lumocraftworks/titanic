@@ -271,18 +271,25 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    if(eye&&!overview&&Number.isFinite(height))eye=new T.Vector3(x,height,s)
    const stair=eye&&!overview&&stairAhead(stairs,floor,eye,level,lateral,velocity)
    const landings=stair?regions.flatMap(n=>pieces(n,stair.y,stair.z)):[]
-   requested=new Set([...required,...landings,...upcoming])
-   if(!overview)for(const region of regions){
-     for(const name of pieces(region,height,s,true))requested.add(name)
-   }
    const projected=stair||project227(eye,heading,lateral,compact,target)
    // Sweep from the present station to the predicted one, including
    // intermediate bays when a 6× walk spans more than one pack.
+   const approaching=[]
    if(projected&&!overview)for(const region of walking){
      const mid=(s+projected.z)/2
      for(const name of deckPieces(decks,region,projected.y,undefined,mid,fittingReach+Math.abs(projected.z-s)/2)){
-       if(name.includes('-fit-'))requested.add(name)
+       if(name.includes('-fit-')){
+         const [,,a,b]=decks[region][name]
+         approaching.push([name,Math.max(0,a-s,s-b)])
+       }
      }
+   }
+   // Reverse the order when heading forward. Fetch the nearest crossing
+   // before more distant bays, including during a section transition.
+   const bays=approaching.sort((a,b)=>a[1]-b[1]).map(([name])=>name)
+   requested=new Set([...required,...landings,...upcoming,...bays])
+   if(!overview)for(const region of regions){
+     for(const name of pieces(region,height,s,true))requested.add(name)
    }
    let urgent
    // Keep nearby cabins responsive while reserving priority for the next
@@ -357,7 +364,7 @@ export async function stream(scene,renderer,{doors,stairs=[],floor,lowerWire=tru
    for(const name of queue){
      if(live.has(name)||pending.has(name)||performance.now()<retry.get(name)||pending.size>=2)continue
      if(needStructure&&!required.includes(name))continue
-     if(prioritizeRoute&&!upcoming.includes(name)&&!required.includes(name)&&!landings.includes(name))continue
+     if(prioritizeRoute&&!upcoming.includes(name)&&!required.includes(name)&&!landings.includes(name)&&!bays.includes(name))continue
      // Leave one slot free for a newly predicted walking section when
      // only optional geometry remains in the queue.
      if(name in fine&&[...pending.keys()].some(n=>n in fine))continue

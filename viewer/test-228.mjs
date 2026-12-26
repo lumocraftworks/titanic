@@ -5,8 +5,9 @@ import {chromium} from 'playwright'
 const args=process.argv.slice(2)
 const url=new URL(args.find(a=>!a.startsWith('--'))||'http://127.0.0.1:4176/')
 const aft=args.includes('--aft'),compact=args.includes('--compact')
-const level=aft?'l':'E'
-url.searchParams.set('start',aft?'FROOMS':'GRANDE')
+const bridge=args.includes('--bridge')
+const level=bridge?'B':aft?'l':'E'
+url.searchParams.set('start',bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -25,6 +26,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
+   if(bridge&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -45,7 +47,7 @@ try{
    // GRANDE looks starboard. Strafe along Scotland Road through the
    // bridge/amidships boundary at 65 m, then return in the opposite direction.
    // The F Deck aisle traverses three furniture boundaries in both directions.
-   const route=aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=bridge?[['s',21],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end] of route){
      await page.keyboard.down(key)
      try{
@@ -72,11 +74,14 @@ try{
      assert.equal(f.ready,!f.blocked)
      if(f.ready)assert.equal(f.uncovered.length,0)
    }
-   if(aft){
+   if(aft||bridge){
      const groups=new Set(frames.flatMap(f=>f.bays))
-     assert(groups.size>=3&&frames.every(f=>f.bays.length>0&&f.bays.length<15),[...groups])
+     // Beyond the last fitting's 9 m reach the passage into amidships
+     // deliberately has no required bridge furniture.
+     assert(groups.size>=3&&frames.every(f=>(f.bays.length>0||bridge&&f.station>=64.5)&&f.bays.length<15),[...groups])
      assert(new Set(frames.map(f=>f.bays.join())).size>=2)
-     console.log('F Deck bay transitions',compact?'compact':'desktop',groups.size)
+     if(bridge)assert(groups.size>=5&&[...groups].every(n=>n.startsWith('bridge-deck-fit-b')))
+     console.log(level,'bay transitions',compact?'compact':'desktop',groups.size)
    }
    assert(peak('geometries')>0&&peak('textures')>0)
    assert.deepEqual(errors,[])

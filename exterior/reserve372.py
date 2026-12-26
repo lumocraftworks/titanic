@@ -83,3 +83,7 @@ def install(q,nav,box,batches,deck):
             for a,b,r in [(.86,.91,.018),(.91,.998,.044),(.998,1.01,.050)]:
                 p.rod('buff',(u,-side*.37,a),(u,-side*.37,b),r,True,8)
             p.box('iron',u,-side*.366,.83,.09,.056,.04,True)
+        from machinery381 import heads
+        heads(p,side,BORES)
+    from machinery381 import exhaust
+    exhaust(q,batches)

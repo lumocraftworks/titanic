@@ -8,15 +8,27 @@ import bpy
 # surfaces retain their original owners. Do not split at a material boundary.
 families={'CabinBunk63','BasinMirrorWash63','Trim130','Case130','CabinSettee63',
           'CabinLocker63','ThirdBerth59','BerthEdge135','ThirdWash59','WashMount135'}
-packs=defaultdict(dict)
+bridge={'Bed382','CabinBunk63','BasinMirrorWash63','Edge134','WashMount134','ThirdBerth59',
+        'BerthEdge139','ThirdWash59','Baths.Cubicle seat','Baths.Curtain','Baths.Cairo screen'}
+bridge.update('Accommodation.'+kind+'.'+deck for deck in ('B','T')
+              for kind in ('Bed','Basin','Sofa','Bath','Desk','Seat'))
+spatial={'after':families,'bridge':bridge}
+packs=defaultdict(lambda:defaultdict(dict))
 
 def remember(key,origin,v,f,first,face):
     # All components of a fitting share its local origin, even if they cross
     # a nominal cell boundary. Compute actual extents from the final meshes.
     name='.'.join((key[0],key[2],key[1]))
     tier='e' if origin.z>-11 else 'f' if origin.z>-14 else 'g'
+    if key[0]=='bridge':
+        if key[2]=='Bed382':
+            tier='b'
+        elif key[2].startswith('Accommodation.'):
+            tier=key[2][-1].lower()
+        elif key[2].startswith('Baths.'):
+            tier='bath'
     group='fit-'+tier+str(floor(origin.y/9))
-    vertices,faces=packs[group].setdefault(name,([],[]))
+    vertices,faces=packs[key[0]][group].setdefault(name,([],[]))
     offset=len(vertices)-first
     vertices.extend(v[first:])
     faces.extend(tuple(i+offset for i in row) for row in f[face:])
@@ -24,7 +36,7 @@ def remember(key,origin,v,f,first,face):
 def export_fittings(region,objects,export,decks):
     originals={o.name:o for o in objects}
     counts=defaultdict(int)
-    for tag,group in sorted(packs.items()):
+    for tag,group in sorted(packs[region].items()):
         name=region+'-deck-'+tag
         original={}
         points=[]
