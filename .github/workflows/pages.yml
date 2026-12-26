@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # Keep all commits for attribution without older Blender file contents.
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v6
         with:

@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # Keep all commits for attribution without older Blender file contents.
           fetch-depth: 0
+          sparse-checkout: tools
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
