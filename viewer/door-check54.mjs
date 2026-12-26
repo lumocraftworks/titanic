@@ -12,6 +12,15 @@ const issues=[],counts={},returns=[]
 let turn=0,walks=0
 for(const d of sys.leaves){
  const level=d.level||({room:'C',suite:'B',officer:'T',gym:'T',lamp:'L'})[d.kind]
+ if(d.kind==='wardrobe'){
+   // Check 392 tests operation and approach. Opening a wardrobe must
+   // never allow the visitor to walk through the cabinet.
+   assert(!clear(d.x,-d.s,level),d.label)
+   sys.set(d,true);sys.advance(1)
+   assert(!clear(d.x,-d.s,level),d.label)
+   sys.set(d,false);sys.advance(1)
+   continue
+ }
  if(['press','front','shell'].includes(d.kind))continue
  assert(level,d.family)
  const axis=(a,b=0)=>({x:d.x+a*d.us+b*d.ux,y:-d.s+a*d.ux-b*d.us,level})

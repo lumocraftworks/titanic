@@ -5,7 +5,7 @@ import {clear,nav,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
 const {levels,rooms}=JSON.parse(readFileSync(0,'utf8'))
 const doors=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
-for(const d of doors.leaves)if(d.kind!=='press')doors.set(d,true)
+for(const d of doors.leaves)if(d.kind!=='press'&&d.kind!=='wardrobe')doors.set(d,true)
 doors.advance(1)
 useDoorCollision(doors.blocks)
 const areas=nav.areas.filter(([k])=>!/^\d+$/.test(k))
