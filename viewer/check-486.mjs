@@ -10,7 +10,7 @@ import {doorSystem} from './doors.js'
 import {hinge,beyond,measure} from './fixture-audit.mjs'
 import {assets} from './sections.js'
 
-const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
+const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles),group=new Group()
 const list=sys.leaves.filter(d=>d.family==='RoomLeaf').map(d=>({d,v:[]}))
 assert.equal(list.length,282)
 const second=sys.leaves.filter(d=>/^(?:E Deck · Second class$|F Deck · Second-class room$|Second-class cabin )/.test(d.label))

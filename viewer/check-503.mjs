@@ -1,0 +1,193 @@
+// Offline price of restoring exact ranges inside a delivery file.
+// Measure complete files with templates from multiple firing floors.
+// Run after reuse414 --whole495. No trial buffer enters the viewer.
+import assert from 'node:assert/strict'
+import {brotliCompressSync,constants} from 'node:zlib'
+import {packShell,verifyShell} from './pack-shell.mjs'
+import {blocks,key,patches} from './blocks414.mjs'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {packNormals} from './pack-normals.mjs'
+const concat=Buffer.concat
+const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
+const groups=new Map(),seenFiles=new Map()
+const br=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
+for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('\n')){
+ const [family,file,,,original,,local]=line.split(',')
+ if(family!=='Furnace92')continue
+ const b=packNormals(readFileSync('dist/form/'+file+'.glb')),items=[]
+ const end=20+b.readUInt32LE(12)
+ const doc=JSON.parse(b.toString('utf8',20,end))
+ function read(id){
+  const a=doc.accessors[id],v=doc.bufferViews[a.bufferView]
+  assert(!a.byteOffset&&!a.sparse&&!v.buffer)
+  const T={5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType]
+  return new T(b.buffer,b.byteOffset+end+8+(v.byteOffset||0),v.byteLength/T.BYTES_PER_ELEMENT)
+ }
+ for(const mesh of doc.meshes){
+  const name=mesh.name.replace(/\.\d{3}$/,'')
+  if(!/^(bridge|amidships)\.Furnace92\.[^.]+$/.test(name))continue
+  for(const p of mesh.primitives){
+   assert(p.mode===undefined||p.mode===4)
+   const pos=read(p.attributes.POSITION),norm=read(p.attributes.NORMAL),idx=read(p.indices)
+   assert(pos instanceof Float32Array&&idx.length%3===0)
+   const stride=norm.length/(pos.length/3)
+   assert(stride===3||stride===4)
+   const mat=doc.materials[p.material].name
+   items.push({mat,pos,norm,idx,stride})
+  }
+ }
+
+ // Every range must belong exclusively to this primitive. Shared views
+ // cannot be erased behind the back of an unrelated mesh.
+ const owners=new Map()
+ for(const m of doc.meshes)for(const p of m.primitives)for(const i of [p.indices,...Object.values(p.attributes)]){
+   const v=doc.bufferViews[doc.accessors[i].bufferView],start=b.byteOffset+end+8+(v.byteOffset||0)
+   owners.set(start,(owners.get(start)??0)+1)
+ }
+ const used=new Set()
+ for(const item of items)for(const block of blocks(item)){
+   for(const a of [item.idx,item.norm,item.pos])used.add(a.byteOffset)
+   if(block.f.length<36||block.f.length>=60000)continue
+   const k=key(block)
+   if(!seenFiles.has(k))seenFiles.set(k,new Set())
+   seenFiles.get(k).add(file)
+ }
+ for(const start of used)assert.equal(owners.get(start),1,file)
+ assert.equal(used.size,items.length*3)
+ groups.set(file,{items,b,original:+original,local:+local})
+}
+assert.equal(groups.size,8)
+const samples=[]
+const rows=['minimum_files,templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br']
+for(const minimum of [2,3,4,5,6,7,8]){
+ const db=new Map(),parts=[]
+ let size=0
+ for(const {items} of groups.values())for(const item of items)for(const block of blocks(item)){
+  const k=key(block)
+  if(db.has(k)||(seenFiles.get(k)?.size??0)<minimum)continue
+  const {x,n,f}=block
+  db.set(k,{block,offsets:[size,size+x.byteLength,size+x.byteLength+n.byteLength]})
+  parts.push(bytes(x),bytes(n),bytes(f))
+  size+=x.byteLength+n.byteLength+f.byteLength
+ }
+ const dict=concat(parts)
+ const cost=dict.length?br(dict):0
+ let benefit=0
+ for(const [file,{items,b,original,local}] of groups){
+  assert.equal(br(await packShell(b)),original)
+  const results=[]
+  for(const mixed of [false,true]){
+   const buf=Buffer.from(b),parts=[],localBlocks=new Map()
+   const offset=a=>a.byteOffset-b.byteOffset
+   for(const item of items)for(const block of blocks(item)){
+    if(block.f.length<36||block.f.length>=60000)continue
+    const k=key(block)
+    let spec=db.get(k)
+    if(!spec&&mixed){
+     spec=localBlocks.get(k)
+     if(!spec){
+       // Flag bit 31 of the first offset to select this same GLB.
+       localBlocks.set(k,{block,offsets:[offset(block.x)+2**31,offset(block.n),offset(block.f)]})
+       continue
+     }
+    }
+    if(!spec)continue
+    const prior=spec.block
+    const patch=patches(block,prior)
+    if(!patch)continue
+    const {x,n,f}=block
+    const head=new Uint32Array([...spec.offsets,offset(x),offset(n),offset(f),x.length,n.byteLength,f.length,f.BYTES_PER_ELEMENT,block.base-prior.base])
+    parts.push(bytes(head),bytes(x.subarray(0,3)),patch)
+    for(const a of [x,n,f])buf.fill(0,offset(a),offset(a)+a.byteLength)
+   }
+   if(!parts.length){results.push(original);continue}
+   const packed=await packShell(buf)
+   await verifyShell(buf,packed)
+   // Version tag, count and a record of the original geometry ranges.
+   const count=parts.length/3,header=bytes(new Uint32Array([503,count]))
+
+   const columns=[]
+   for(let j=0;j<11;j++){
+     const data=new Uint32Array(count)
+     let prev=0
+     for(let i=0;i<count;i++){
+       const v=parts[3*i].readUInt32LE(j*4)
+       data[i]=v-prev
+       prev=v
+     }
+     columns.push(bytes(data))
+   }
+   const refs=concat([header,...columns,...parts.filter((_,i)=>i%3===1),...parts.filter((_,i)=>i%3===2)])
+   const after=br(concat([packed,refs]))
+   if(process.argv.includes('--browser503')&&minimum===2&&!mixed)
+     samples.push({file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
+   restore(buf,refs,dict)
+   assert(buf.equals(b))
+   results.push(after)
+  }
+  benefit+=local-Math.min(local,...results)
+  rows.push([minimum,db.size,size,cost,file,original,local,...results].join(','))
+ }
+ // A subset can save at most the sum of all positive differences.
+ console.log('minimum files / templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
+}
+const csv=rows.join('\n')+'\n',path='docs/spaces/furnace503.csv'
+if(process.argv.includes('--write503'))writeFileSync(path,csv)
+else assert.equal(readFileSync(path,'utf8'),csv)
+console.log(rows.length-1,'shared furnace trials, both decoders byte-exact')
+
+// Accept byte views in Node and Chromium. In each record the source is
+// either an intact local range or a range in the external dictionary.
+function restore(out,refs,templates){
+ const view=a=>new DataView(a.buffer,a.byteOffset,a.byteLength)
+ const dst=view(out),src=view(refs),table=view(templates)
+ if(src.getUint32(0,true)!==503)throw Error('Invalid reference version')
+ const total=src.getUint32(4,true),fields=new Uint32Array(11)
+ const tmp=new Float32Array(1),bits=new Uint32Array(tmp.buffer)
+ let patch=8+56*total
+ for(let i=0;i<total;i++){
+   for(let j=0;j<11;j++)fields[j]+=src.getUint32(8+4*(j*total+i),true)
+   const [flagged,pn,pf,x,n,f,count,size,k,w,d]=fields
+   const local=flagged>>>31,dict=local?dst:table,px=flagged&0x7fffffff
+   const anchor=8+44*total+12*i
+   const delta=[0,4,8].map(j=>src.getFloat32(anchor+j,true)-dict.getFloat32(px+j,true))
+   for(let j=0;j<count;j++,patch+=4){
+     tmp[0]=dict.getFloat32(px+4*j,true)+delta[j%3]
+     dst.setUint32(x+j*4,bits[0]^src.getUint32(patch,true),true)
+   }
+   out.set((local?out:templates).subarray(pn,pn+size),n)
+   if(w===2)for(let j=0;j<k;j++)dst.setUint16(f+2*j,dict.getUint16(pf+2*j,true)+d,true)
+   else if(w===4)for(let j=0;j<k;j++)dst.setUint32(f+4*j,dict.getUint32(pf+4*j,true)+d,true)
+   else throw Error('Unexpected index width')
+ }
+ if(patch!==refs.length)throw Error('Incorrect reconstruction length')
+}
+
+if(samples.length){
+ const {chromium}=await import('playwright')
+ const browser=await chromium.launch()
+ try{
+   for(const width of [1200,390]){
+     const page=await browser.newPage({viewport:{width,height:780},hasTouch:width===390,isMobile:width===390})
+     await page.addScriptTag({content:restore.toString()})
+     for(const sample of samples){
+       const result=await page.evaluate(data=>{
+         const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+         const raw=decode(data.buf),refs=decode(data.refs),dict=decode(data.dict),expected=decode(data.expected)
+         const out=new Uint8Array(raw.length),times=[]
+         for(let i=0;i<24;i++){
+           out.set(raw)
+           const start=performance.now()
+           globalThis.restore(out,refs,dict)
+           if(i>=4)times.push(performance.now()-start)
+         }
+         if(!out.every((n,i)=>n===expected[i]))throw Error(data.file)
+         times.sort((a,b)=>a-b)
+         return [refs.length,dict.length,times[9].toFixed(1),times[18].toFixed(1)]
+       },sample)
+       console.log(width,sample.file,...result)
+     }
+     await page.close()
+   }
+ }finally{await browser.close()}
+}

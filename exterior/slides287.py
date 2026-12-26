@@ -1,4 +1,4 @@
-"""F Deck dining and bath passages. Hand-worked lateral pattern, studies 287, 305, 327, 333 and 488."""
+"""F Deck dining and bath passages. Hand-worked lateral pattern, studies 287, 305, 327, 333, 488 and 500."""
 from fittings import Parts
 
 # Centre off the centreline, clear width, height. Published secondary
@@ -68,15 +68,15 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     from doors29 import record,leaves
     narrow=study==327
     low=study==488
-    covered=study in (327,333,488)
+    covered=study in (327,333,488,500)
     width,height=(OUTER_WIDTH,OUTER_HEIGHT) if narrow else (WIDTH,HEIGHT)
     travel=width+RUNOUT
     if low:height=C_HEIGHT
-    sign=1 if x>0 or low else -1
+    sign=1 if x>0 or low or study==500 else -1
     z=deck(x,c,level)
-    # The viewer subtracts travel along the local x-axis. At C only,
+    # The viewer subtracts travel along the local x-axis. At C and N,
     # park inboard to clear both port cabin banks. Use the forward face
-    # at C and F to clear the cross passage and cooling-room lining.
+    # at C, F and N to clear the cross passage and cooling-room lining.
     side=sign*face
     d=Parts(batches,'SaloonSlide',region,(x,c+face*OFFSET,z),(-sign,0))
     record(d,width,height,label,'public')
@@ -97,7 +97,7 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     f=Parts(batches,'SaloonGuide',region,(x,c,z),(-sign,0))
     if covered:
         f.box('iron',0,0,height+SILL,width,.15,.064)
-        depth=.032 if study in (333,488) else .014
+        depth=.032 if study in (333,488,500) else .014
         f.box('iron',-travel/2,side*OFFSET,-depth,outer+travel+.082,.12,SILL-COVER+depth)
         f.box('iron',-travel/2,side*OFFSET,SILL-COVER,outer+travel+.082,.12,COVER)
     else:f.box('iron',-travel/2,side*OFFSET,.004,outer+travel+.082,.12,.014)
@@ -109,14 +109,14 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
             bolt=.13+j*(.197 if narrow else .169 if low else .216)
             f.rod('buff',(u,-side*.074,bolt),(u,-side*.085,bolt),.013,True,6)
     U=-half-.048;V=side*.244
-    f.rod('iron',(U,V,.058),(U,V,2.14 if low else 2.19 if study==333 else 2.412),.017,True)
+    f.rod('iron',(U,V,.058),(U,V,2.14 if low else 2.19 if study==333 else 2.32 if study==500 else 2.412),.017,True)
     for h in [.115,height-.1162]:
         f.rod('buff',(U,V,h-.032),(U,V,h+.032),.049,True,12)
     f.rod('buff',(U,V,.245),(U,V,.292),.033,True,6)
-    for h in ([2.05] if low else [2.10] if study==333 else [2.10,2.31]):
+    for h in ([2.05] if low else [2.10] if study in (333,500) else [2.10,2.31]):
         f.box('iron',U-.115,side*.16,h,.04,.24,.043,True)
         f.box('iron',U-.055,V,h,.18,.055,.043,True)
-    a=half+(.061 if study in (333,488) else .094)
+    a=half+(.045 if study==500 else .061 if study in (333,488) else .094)
     f.rod('iron',(a,-side*.092,.68),(a,-side*.092,1.11),.013,True)
     for j in [-1,1]:
         f.pipe('iron',[(a,-side*.092,1.11),(a+j*.04,-side*.092,1.14),(a+j*.04,-side*.092,1.19)],.012,True)

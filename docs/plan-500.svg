@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 795" role="img" aria-labelledby="title desc">
+<title id="title">Port crossing at N on F Deck</title>
+<desc id="desc">Plan of the port second-class alley with the bow to the right. One door slides inboard along the forward face of the division. The starboard alley remains closed.</desc>
+<defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6z" fill="#006351"/></marker>
+  <marker id="travel" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6z" fill="#943f25"/></marker>
+</defs>
+<rect width="1100" height="795" fill="#faf7ef"/>
+<g font-family="system-ui,sans-serif" fill="#143445">
+<text x="66" y="49" font-size="17" font-weight="650" fill="#256459">STUDY 500   /   F DECK   /   SECOND CLASS</text>
+<text x="66" y="99" font-size="33" font-weight="750">One sliding door between the two stairs</text>
+<text x="1025" y="100" text-anchor="end" font-size="18" font-weight="650">BOW →</text>
+<g font-size="17">
+<text x="66" y="153">PORT SIDE</text>
+<text x="480" y="153" text-anchor="middle">N · 177.6244 m</text>
+<text x="1025" y="153" text-anchor="end">Centre at 3.7338 m to port</text>
+</g>
+<!-- Plan, 200 px/m. FWD positive horizontal. Port upper wall at 4.33 m. -->
+<path d="M66 192H1025V478H556V648H480V478H66Z" fill="#dbefe9"/>
+<path d="M66 192H1025M66 478H480M556 478H1025M556 478V648H480V478" fill="none" stroke="#183d52" stroke-width="14.8"/>
+<path d="M480 192V219.8M480 402.7V648" stroke="#183d52" stroke-width="14.8"/>
+<path d="M480 207.8V219.8M480 402.7V414.7" stroke="#193a49" stroke-width="30"/>
+<path d="M1001 311.24H95" stroke="#006351" stroke-width="4" stroke-dasharray="12 8" marker-end="url(#arrow)"/>
+<text x="96" y="264" font-size="18" font-weight="600">F064 · After alley</text>
+<text x="994" y="264" font-size="18" text-anchor="end" font-weight="600">F059 · Forward alley</text>
+<path d="M411 219.8h12m-6 0v182.9m-6 0h12" stroke="#143445" stroke-width="1.6" fill="none"/>
+<text x="393" y="354" text-anchor="end" font-size="17">0.9144 m clear</text>
+<path d="M503 212.6V409.9" fill="none" stroke="#a64628" stroke-dasharray="10 6" stroke-width="9"/>
+<path d="M503 421.9V619.2" stroke="#a64628" stroke-width="9"/>
+<path d="M541 284V493" stroke="#943f25" stroke-width="2.5" marker-end="url(#travel)"/>
+<circle cx="529" cy="412.3" r="7" fill="#173b52"/>
+<path d="M529 412.3L615 382H646" stroke="#143445" stroke-width="1.5" fill="none"/>
+<text x="658" y="387" font-size="16">Operating spindle</text>
+<text x="594" y="543" font-size="17">1.0464 m travel inboard</text>
+<text x="594" y="571" font-size="17">Plate parked on the forward face</text>
+<text x="594" y="599" font-size="17">Pocket shape and hand fitted</text>
+<g font-size="17">
+<path d="M69 548h49" stroke="#a64628" stroke-width="7" stroke-dasharray="10 6"/>
+<text x="136" y="554">Closed position</text>
+<path d="M69 591h49" stroke="#a64628" stroke-width="7"/>
+<text x="136" y="597">Open position</text>
+<text x="66" y="660">INBOARD</text>
+</g>
+<path d="M66 694H1025" stroke="#69848d"/>
+<text x="66" y="731" font-size="17">The inquiry records one opening here on F Deck. The port offset and dimensions are secondary.</text>
+<text x="66" y="760" font-size="17">The starboard alley remains closed. The orlop door serves a different level.</text>
+</g>
+</svg>

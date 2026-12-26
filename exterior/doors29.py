@@ -39,14 +39,19 @@ def accommodation(routes,batches,deck):
             leaves[-1]['turn']=1 if axis=='s' else (1 if x>0 else -1)*(-1 if 'bath' in label else 1)
             for j in [-1,1]:t.box('deck',j*(w/2-.03),0,.08,.055,.056,1.92,True)
         t.box('deck',0,0,.026,w,.04,2.014,True)
+        # 502. Keep the forward hinge indicated on exhibit 14b. Reduce
+        # applied relief equally on both faces to clear the C-80 footpost.
+        panel,depth,rail,back,slat,thickness=(
+            (.019,.016,.027,.028,.032,.010) if label=='C-80' else
+            (.022,.022,.034,.034,.041,.016))
         for face in (-1,1):
             for z,h in [(.14,.41),(.69,.42),(1.24,.67)]:
-                t.box('deck',0,face*.022,z,w-.16,.022,h,True)
+                t.box('deck',0,face*panel,z,w-.16,depth,h,True)
                 for j in [-1,1]:
-                    t.box('deck',j*(w/2-.08),face*.034,z,.026,.018,h,True)
-                for a in [z,z+h]:t.box('deck',0,face*.034,a,w-.14,.018,.024,True)
-            t.box('port',0,face*.034,.18,w-.23,.007,.33,True)
-            for j in range(8):t.box('deck',0,face*.041,.19+j*.04,w-.23,.016,.019,True)
+                    t.box('deck',j*(w/2-.08),face*rail,z,.026,.018,h,True)
+                for a in [z,z+h]:t.box('deck',0,face*rail,a,w-.14,.018,.024,True)
+            t.box('port',0,face*back,.18,w-.23,.007,.33,True)
+            for j in range(8):t.box('deck',0,face*slat,.19+j*.04,w-.23,thickness,.019,True)
             u=w/2-.068
             t.box('buff',u,face*.026,.872,.054,.02,.198,True)
             t.rod('buff',(u,0,.99),(u,face*.073,.99),.021,True)

@@ -84,8 +84,14 @@ def fit(w,a,b,l,r,door=0):
 
     if not door and r-l>=3 and (b-a>=2.25 or (court and b==19.67)):
         x,s=w.x(r-.15),(a+b)/2
-        transverse=forward and w.hand<0 and r==9.56
-        if transverse:
+        # 501. Four starboard E tanks would cover the profile lights
+        # at their former, repeated centre-of-wall position.
+        after=w.k=='E' and w.hand>0 and round(a,2) in (165.26,167.89,170.52,178.01)
+        transverse=after or (forward and w.hand<0 and r==9.56)
+        if after:
+            x,s=8.80,a+.15
+            w.nav.setdefault('transverse501',[]).append([w.k,x,s])
+        elif transverse:
             x,s=-6.93,a+.15  # #204. A full rail cannot fit beside the port.
             w.nav['transverse466']=[w.k,x,s]
         elif forward and w.hand>0 and r==9.64:
@@ -95,7 +101,7 @@ def fit(w,a,b,l,r,door=0):
         axis=(-1,0) if transverse else (0,-w.hand)
         wash(Parts(w.batches,'ThirdWash59',zone(s),(x,s,level),axis))
         if transverse:
-            hardware(Parts(w.batches,'WashMount139',zone(s),(x,s,level),axis),s-a-.037)
+            hardware(Parts(w.batches,'WashMount135' if after else 'WashMount139',zone(s),(x,s,level),axis),s-a-.037)
         elif w.k in ('E','f'):
             # Share the basin datum through Scotland Road and the forward grade.
             group='WashMount135' if w.k=='E' else 'WashMount139'

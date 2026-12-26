@@ -87,7 +87,7 @@ for(const [id,k,s,D,face,atlas,n,offset,high,low] of [retained,...marks485]){
    deck==='E'?'standing':'1.40 m inspection',...pointRow(high),primary.length,
    ...(low?pointRow(low):[k*high[0],high[1],high[2],null]),seated.length].join(','))
 }
-assert.deepEqual([probes,rims],[1554,756])
+assert.deepEqual([probes,rims],[1702,828])
 // The crescent at 151 stays under review. Its glass proxy must still
 // have two faces of solid lining behind it in the stepped cabin.
 const stop=cast(new Vector3(8.6,-12.098,-2.25),new Vector3(6.9,-12.098,-2.25))
@@ -97,7 +97,10 @@ for(const [id,k,station,D,face,,n,offset,high,low] of marks485.filter(row=>row[5
  const flange=.383*D/1000*1.14,centre=station+offset
  assert(Math.abs(face-k*row[k>0?7:6]+.037)<.001,id)
  assert(Math.min(centre-row[4],row[5]-centre)>.037+flange,id)
- if([1740,1755].includes(id))assert(Math.abs(centre-row[8])>.327+flange+.027,id)
+ if([1740,1755,1764,1776,1828].includes(id)){
+   const stand=nav.transverse501.find(([,x,t])=>t>+row[4]&&t<+row[5])
+   assert(stand&&stand[1]+.327<face-.04&&offset===0,id)
+ }
  if([1838,1853,1868,1899].includes(id))assert(Math.min(centre-row[4],row[5]-centre)>.037+flange+.027,id)
  const door=doors.leaves.find(d=>d.level==='E'&&Math.abs(d.x-row[9])<.001&&Math.abs(d.s-row[8])<.001)
  const {x,s,level}=door,hand=Math.sign(x),lane=hand<0?5.78:6.85
@@ -138,11 +141,11 @@ for(const [id,k,station,D,face,,n,offset,high,low] of marks485.filter(row=>row[5
   }
  }
 }
-assert.deepEqual([returns,targets,sweep],[234,936,37440])
+assert.deepEqual([returns,targets,sweep],[270,1080,43200])
 const file='docs/spaces/sightlines485.csv',result=data.join('\n')+'\n'
 if(process.argv.includes('--write485'))writeFileSync(file,result)
 assert.equal(readFileSync(file,'utf8'),result)
-console.log('18 E cabin lights, 3 inspection-only G lights including 131, 1554 rays, 756 rim checks, 234 round trips and 936 door targets.')
+console.log('20 E cabin lights, 3 inspection-only G lights including 131, 1702 rays, 828 rim checks, 270 round trips and 1080 door targets.')
 } finally {
  useDoorCollision(null)
 }

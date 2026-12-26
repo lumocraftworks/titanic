@@ -26,7 +26,7 @@ lining.geometry.boundsTree=new MeshBVH(lining.geometry)
 lining.raycast=acceleratedRaycast
 const court=[...marks473,...marks477,...marks485,...marks497].filter(row=>row[7]).map(([id,k,s,d,face,,,shift])=>
  [k,s,+rows[id-1][4],d/1000,rows[id-1][0],'angled',face,.383*d/1000,shift])
-assert.equal(court.length,10)
+assert.equal(court.length,8)
 let total=0
 for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260,...e263,...fg264,...court]){
  const [row]=rows.filter(([b,,S,x,Z,,,,mesh])=>b===band&&+S===s&&Math.sign(x)===k&&+Z===z&&mesh==='shell.Lights.glass')

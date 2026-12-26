@@ -9,7 +9,7 @@ import {doorSystem} from './doors.js'
 import {hinge,beyond,measure} from './fixture-audit.mjs'
 import {assets} from './sections.js'
 
-const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
+const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles),group=new Group()
 const singles=[45,47,49,51,53,52,54,56,58,60].map(i=>'C-'+i)
 const doctor='Starboard doctor'
 const list=sys.leaves.filter(d=>d.family==='PressLeaf').map(d=>{

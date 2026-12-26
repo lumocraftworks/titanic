@@ -62,6 +62,12 @@ try{
    }
    for(const [,X,S] of wash){
      const H=floor(X,-S,k)
+     if(nav.transverse501.some(([K,u,t])=>K===k&&u===X&&t===S)){
+       hit('WashMount135.deck',X,S-.14,H+1.2,0,1,0,.027)
+       hit('WashMount135.buff',X,S+.205,H+1.23,0,0,-1,.136)
+       hit('ThirdWash59.chalk',X+.203,S+.218,H+.91,0,0,-1,.14)
+       continue
+     }
      hit('WashMount135.deck',X+hand*.14,S,H+1.2,-hand,0,0,.027)
      hit('WashMount135.buff',X-hand*.205,S,H+1.23,0,0,-1,.136)
      hit('ThirdWash59.chalk',X-hand*.218,S+.203,H+.91,0,0,-1,.14)
@@ -93,7 +99,11 @@ try{
          go(X,S+Math.sign(s-S)*.65)
          go(X)
        }
-       go(wash[0][1]-hand*.72)
+       if(nav.transverse501.some(([K,u,t])=>K===k&&u===wash[0][1]&&t===wash[0][2])){
+         go(wash[0][1])
+         go(wash[0][1],wash[0][2]+.80)
+         go(wash[0][1])
+       }else go(wash[0][1]-hand*.72)
      }else{
        for(const sign of [-1,1])go(entry,s+sign*.64)
      }

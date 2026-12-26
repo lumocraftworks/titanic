@@ -32560,6 +32560,7 @@
     ]
    ],
    "access": [
+    "X175",
     "X884",
     "X1095"
    ],
@@ -32770,7 +32771,6 @@
    "access": [
     "X124",
     "X170",
-    "X175",
     "X293",
     "X884",
     "X1255"
@@ -33075,6 +33075,7 @@
     ]
    ],
    "access": [
+    "X175",
     "X886",
     "X1102"
    ],
@@ -33259,7 +33260,6 @@
     ]
    ],
    "access": [
-    "X175",
     "X886"
    ],
    "grade": "estimate",
@@ -72416,14 +72416,15 @@
     [
      "F",
      177.6244,
-     -5.78
+     -3.7338,
+     "l"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · single lateral door · port offset and size secondary · parking fitted",
    "spaces": [
-    "F061",
-    "F066"
+    "F059",
+    "F064"
    ]
   },
   {

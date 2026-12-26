@@ -251,8 +251,12 @@ def build(q,nav,box,batches,deck,face):
             w.area(station-.55,station+.55,2.48,3.14)
         w.slab(158.43,177.56,2.9,4.33)
         w.slab(177.70,193.94,2.9,4.33)
-        for u,v in [(165.9,177.56),(177.7,179.65),(187.15,193.94)]:w.side(2.9,u,v)
-        for s in [177.56,177.70,193.94]:w.end(s,2.9,4.33)
+        w.side(2.9,187.15,193.94)
+        w.end(193.94,2.9,4.33)
+        # Study 500 opens only the port alley at N, after older doors.
+        if hand>0:
+            w.side(2.9,165.9,177.56);w.side(2.9,177.7,179.65)
+            for s in [177.56,177.70]:w.end(s,2.9,4.33)
         fore=[(1.85,162.6),(1.85,163.32)]
         aft=[(1.85,181.72),(1.85,181.42)]
         w.side(4.33,175.78,177.56);w.side(4.33,177.70,178.01)

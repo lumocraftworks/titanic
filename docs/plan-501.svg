@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" role="img" aria-labelledby="title desc">
+<title id="title">E Deck · Four starboard washstands and five lights</title>
+<desc id="desc">Four separate plans show the former location beside the hull and the revised placement beside the doorway. The more compact room 164 has a 193 mm gap from basin footprint to frame. Cabin and light numbers are model references.</desc>
+<rect width="1100" height="850" fill="#faf9f3"/>
+<g font-family="system-ui, sans-serif" fill="#1f3949">
+<text x="46" y="48" font-size="29" font-weight="700">Four starboard rooms · E Deck aft</text>
+<text x="46" y="81" font-size="16">Separate plans at one scale · Forward is up · Door on left, ship’s side on right</text>
+<g font-size="15">
+<rect x="46" y="109" width="24" height="14" fill="#a8d8ce"/><text x="80" y="122">Proposed basin</text>
+<rect x="252" y="109" width="24" height="14" fill="none" stroke="#ab522e" stroke-dasharray="4 2" stroke-width="2"/><text x="286" y="122">Previous basin</text>
+<rect x="444" y="109" width="24" height="14" fill="#d6c2a1"/><text x="478" y="122">Berth stack</text>
+<circle cx="630" cy="116" r="6" fill="#086577"/><text x="645" y="122">Light and eye line</text>
+<path d="M865 116h80m-80 -7v14m80 -14v14" stroke="#1f3949" stroke-width="2"/><text x="958" y="122">1 metre</text></g>
+<g transform="translate(58 213)">
+<text y="-22" font-size="19" font-weight="650">R36-160</text><text x="120" y="-22" font-size="15">Stations 165.260–167.890 m</text>
+<rect width="372.80" height="210.40" fill="white" stroke="#314855" stroke-width="4"/>
+<path d="M0 72.19999999999982v66" stroke="#faf9f3" stroke-width="6"/><path d="M0 72.19999999999982h66" stroke="#314855" stroke-width="3"/>
+<path d="M0 138.19999999999982a66 66 0 0 0 66 -66" fill="none" stroke="#9cabb1" stroke-dasharray="3 3"/>
+<rect x="206.40" y="6.40" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="206.40" y="152.80" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="76.24" y="4" width="52.32" height="40" fill="#a8d8ce" stroke="#40887d"/><ellipse cx="102.4" cy="29.4" rx="17" ry="13" fill="#ecf6f5"/>
+<rect x="328.80" y="79.04" width="40" height="52.32" fill="none" stroke="#ab522e" stroke-width="2.4" stroke-dasharray="5 3"/>
+<path d="M25.6 67.20000000000027 H372.8" stroke="#086577" stroke-width="2"/><circle cx="25.6" cy="67.20000000000027" r="4" fill="#086577"/><circle cx="372.8" cy="67.20000000000027" r="6.5" fill="#086577"/><text x="386.8" y="73.2" font-size="16" font-weight="650" fill="#086577">1740</text>
+</g>
+<g transform="translate(578 213)">
+<text y="-22" font-size="19" font-weight="650">R36-161</text><text x="120" y="-22" font-size="15">Stations 167.890–170.520 m</text>
+<rect width="372.80" height="210.40" fill="white" stroke="#314855" stroke-width="4"/>
+<path d="M0 72.19999999999982v66" stroke="#faf9f3" stroke-width="6"/><path d="M0 72.19999999999982h66" stroke="#314855" stroke-width="3"/>
+<path d="M0 138.19999999999982a66 66 0 0 0 66 -66" fill="none" stroke="#9cabb1" stroke-dasharray="3 3"/>
+<rect x="206.40" y="6.40" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="206.40" y="152.80" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="76.24" y="4" width="52.32" height="40" fill="#a8d8ce" stroke="#40887d"/><ellipse cx="102.4" cy="29.4" rx="17" ry="13" fill="#ecf6f5"/>
+<rect x="328.80" y="79.04" width="40" height="52.32" fill="none" stroke="#ab522e" stroke-width="2.4" stroke-dasharray="5 3"/>
+<path d="M25.6 72.800000000002 H372.8" stroke="#086577" stroke-width="2"/><circle cx="25.6" cy="72.800000000002" r="4" fill="#086577"/><circle cx="372.8" cy="72.800000000002" r="6.5" fill="#086577"/><text x="386.8" y="78.8" font-size="16" font-weight="650" fill="#086577">1755</text>
+<path d="M25.6 148.8000000000011 H372.8" stroke="#086577" stroke-width="2"/><circle cx="25.6" cy="148.8000000000011" r="4" fill="#086577"/><circle cx="372.8" cy="148.8000000000011" r="6.5" fill="#086577"/><text x="386.8" y="154.8" font-size="16" font-weight="650" fill="#086577">1764</text>
+</g>
+<g transform="translate(58 518)">
+<text y="-22" font-size="19" font-weight="650">R36-162</text><text x="120" y="-22" font-size="15">Stations 170.520–173.150 m</text>
+<rect width="372.80" height="210.40" fill="white" stroke="#314855" stroke-width="4"/>
+<path d="M0 72.20000000000095v66" stroke="#faf9f3" stroke-width="6"/><path d="M0 72.20000000000095h66" stroke="#314855" stroke-width="3"/>
+<path d="M0 138.20000000000095a66 66 0 0 0 66 -66" fill="none" stroke="#9cabb1" stroke-dasharray="3 3"/>
+<rect x="206.40" y="6.40" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="206.40" y="152.80" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="76.24" y="4" width="52.32" height="40" fill="#a8d8ce" stroke="#40887d"/><ellipse cx="102.4" cy="29.4" rx="17" ry="13" fill="#ecf6f5"/>
+<rect x="328.80" y="79.04" width="40" height="52.32" fill="none" stroke="#ab522e" stroke-width="2.4" stroke-dasharray="5 3"/>
+<path d="M25.6 82.40000000000236 H372.8" stroke="#086577" stroke-width="2"/><circle cx="25.6" cy="82.40000000000236" r="4" fill="#086577"/><circle cx="372.8" cy="82.40000000000236" r="6.5" fill="#086577"/><text x="386.8" y="88.4" font-size="16" font-weight="650" fill="#086577">1776</text>
+</g>
+<g transform="translate(578 518)">
+<text y="-22" font-size="19" font-weight="650">R36-164</text><text x="120" y="-22" font-size="15">Stations 178.010–180.285 m</text>
+<rect width="310.40" height="182.00" fill="white" stroke="#314855" stroke-width="4"/>
+<path d="M0 58.00000000000023v66" stroke="#faf9f3" stroke-width="6"/><path d="M0 58.00000000000023h66" stroke="#314855" stroke-width="3"/>
+<path d="M0 124.00000000000023a66 66 0 0 0 66 -66" fill="none" stroke="#9cabb1" stroke-dasharray="3 3"/>
+<rect x="144.00" y="6.40" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="144.00" y="124.40" width="156.0" height="51.2" fill="#d6c2a1"/>
+<rect x="76.24" y="4" width="52.32" height="40" fill="#a8d8ce" stroke="#40887d"/><ellipse cx="102.4" cy="29.4" rx="17" ry="13" fill="#ecf6f5"/>
+<rect x="266.40" y="64.84" width="40" height="52.32" fill="none" stroke="#ab522e" stroke-width="2.4" stroke-dasharray="5 3"/>
+<path d="M25.6 71.20000000000118 H310.4" stroke="#086577" stroke-width="2"/><circle cx="25.6" cy="71.20000000000118" r="4" fill="#086577"/><circle cx="310.4" cy="71.20000000000118" r="6.5" fill="#086577"/><text x="324.4" y="77.2" font-size="16" font-weight="650" fill="#086577">1828</text>
+</g>
+<text x="46" y="787" font-size="16">Five exterior centres retained · Two recesses straightened · Two lining panels opened</text>
+<text x="46" y="818" font-size="15">Numbers refer to the model. The washstand positions are clearance estimates.</text></g></svg>

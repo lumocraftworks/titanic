@@ -339,3 +339,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Seventeen side lights](sprint497.md) connect the new rooms to the existing shell. Check the seated obstruction at 363 against further evidence before moving the berth.
 * [C Deck cupboard swings](sprint498.md) resolve 22 furniture contacts. Continue the physical sweep through the remaining full-size cabin doors.
 * [Forward boiler rooms](sprint499.md) separate the firing equipment from the common hold download. Retain overlap at the ladders and price repeated parts across actual journeys.
+
+## Studies 500–503
+
+* [Bulkhead N](sprint500.md) connects the second-class stair landings through the port F Deck alley. Keep the opposite side closed. Check the reported doors at M and J independently.
+* [Four starboard E Deck washstands](sprint501.md) now leave five straight sightlines. Continue with the F Deck working spaces, recording any uncertain room assignment separately.
+* [C-80](sprint502.md) keeps its documented hinge side and clears the bed foot. Continue testing moving furniture against its neighbours in the open position.
+* [Shared furnace parts](sprint503.md) do not recover the extra download against local repetition in any of the seven trials. Measure the local alternative in the browser before changing the viewer.

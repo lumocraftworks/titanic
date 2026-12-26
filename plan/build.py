@@ -1739,6 +1739,10 @@ import chart488
 chart488.register(nav,byid,links,spaces,add,fit282)
 import chart492
 chart492.register(nav,byid,links,spaces,add,fit282)
+# Study 500. Port second-class passage, separate from the orlop door.
+assert links[174]['id']=='X175' and links[174]['name']=='N bulkhead'
+links[174].update(spaces=['F059','F064'],points=[['F',177.6244,-3.7338,'l']],width=.9144,
+                  grade='Inquiry · single lateral door · port offset and size secondary · parking fitted')
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

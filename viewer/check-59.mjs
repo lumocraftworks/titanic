@@ -12,8 +12,8 @@ const beds=[...nav.thirdBerths59,...nav.fit482]
 assert.equal(rooms.length,57)
 assert.equal(beds.length,100)
 assert.equal(nav.thirdWash59.length,24)
-const transverse=([k,x,s])=>k===nav.transverse466[0]&&x===nav.transverse466[1]&&s===nav.transverse466[2]
-assert.equal(nav.thirdWash59.filter(transverse).length,1)
+const transverse=([k,x,s])=>[nav.transverse466,...nav.transverse501].some(([K,X,S])=>k===K&&x===X&&s===S)
+assert.equal(nav.thirdWash59.filter(transverse).length,5)
 for(const [k,a,b,l,r] of rooms){
  const inside=([K,x,s])=>K===k&&x>l&&x<r&&s>a&&s<b
  const stacks=beds.filter(inside)

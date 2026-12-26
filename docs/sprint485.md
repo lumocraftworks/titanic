@@ -1,5 +1,7 @@
 # E Deck cabin lights and the G Deck stair room
 
+**Update from [study 501](sprint501.md).** Four starboard washstands have moved. Lights 1740 and 1755 now run straight, and 1776 and 1828 have open linings. The register and tests reflect those changes. The text below records the earlier layout.
+
 [Look through light 1842 in the port cabin](https://rmstitanic.app/explore/?start=EPORT485). At standing height the centre of the pane is clear. Sit and aim near the top, about 120 mm above centre, for a much narrower view. The vertical scan found 269 clear samples standing and 43 seated.
 
 **All 18 E Deck lights in this study have a standing view. Eight also have a seated view.** The two newly lined openings beside the forward G Deck stair pass a different test. Light passes through both, but the aisle brings the viewer too close to line up at the tested standing and seated positions.

@@ -7,7 +7,7 @@ import {nav,clear,walk,travelSpeed,floor,views,shortcuts,useDoorCollision} from 
 import {doorSystem} from './doors.js'
 import {hinge,beyond,measure} from './fixture-audit.mjs'
 import {assets} from './sections.js'
-const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
+const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles),group=new Group()
 let lining
 const leaves=sys.leaves.filter(d=>d.family==='RoomLeaf'||d.family==='PressLeaf')
 for(const pack of assets){

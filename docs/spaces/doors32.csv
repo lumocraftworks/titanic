@@ -1611,3 +1611,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1613,LowerLeaf,F Deck · Third-class cabin beside casing,4.030,32.235,-12.035,X1848,F101 F012,Partial,"Comparative F inboard cell, entry locations and swing inferred"
 1614,LowerLeaf,F Deck · Third-class cabin beside casing,4.030,33.149,-12.084,X1849,F102 F012,Partial,"Comparative F inboard cell, entry locations and swing inferred"
 1615,LowerLeaf,F Deck · Third-class cabin beside casing,4.030,36.807,-12.281,X1850,F103 F012,Partial,"Comparative F inboard cell, entry locations and swing inferred"
+1616,SaloonSlide,N bulkhead,-3.734,177.509,-12.536,X175,F059 F064,Partial,"Inquiry F at N, port centre and size secondary, pocket and hand inferred"

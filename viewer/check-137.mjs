@@ -49,8 +49,11 @@ try{
     assert(clear(posN.x,posN.y,k))
     for(let i=0;i<60;i++)move(posN,0,-dir*.025)
     assert.equal(posN.level,k)
-    assert((atlas.bulkheads.N+posN.y)*dir>.2)
-    assert(Math.abs(posN.y+atlas.bulkheads.N)<.5)
+    // At the port F opening the closed plate sits 115 mm forward of N.
+    // Require the same body clearance from the actual stopping surface.
+    const stop=k==='l'&&hand<0?sys.leaves.find(d=>d.gate500==='X175').s:atlas.bulkheads.N
+    assert((stop+posN.y)*dir>.2,[id,stop,posN.y])
+    assert(Math.abs(posN.y+stop)<.5)
     for(const speed of [1,3,6])for(const points of [path,[...path].reverse()]){
       const [[u,v]]=points,steps=points.slice(1),pos={x:u,y:-v,level:k}
       for(let i=0;i<300&&steps.length;i++)assert(!stepRoute(pos,steps,1/60,speed).blocked,id)

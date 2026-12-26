@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 455" role="img" aria-labelledby="title desc">
+<title id="title">Can a shared furnace dictionary repay its download?</title>
+<desc id="desc">The nineteen-template version costs 3880 bytes and at best saves 1679 bytes against local copies. A single common template costs 303 bytes and can save only 162 bytes.</desc>
+<rect width="860" height="455" fill="#f8f5ec"/>
+<g font-family="system-ui,sans-serif" fill="#153746">
+<text x="30" y="44" font-size="24" font-weight="bold">Furnace parts across eight files</text>
+<text x="30" y="74" font-size="16">Extra bytes compared with storing repeated shapes in each file</text>
+<rect x="30" y="99" width="17" height="17" fill="#ad5627"/>
+<text x="57" y="113">Cold download</text>
+<rect x="262" y="99" width="17" height="17" fill="#156d69"/>
+<text x="289" y="113">Most that reuse could save</text>
+<path d="M200 140V398 M340 140V398 M480 140V398 M620 140V398 M760 140V398" stroke="#c0cbc5"/>
+<g text-anchor="middle" font-size="14"><text x="200" y="423">0</text><text x="340" y="423">1,000</text><text x="480" y="423">2,000</text><text x="620" y="423">3,000</text><text x="760" y="423">4,000 B</text></g>
+<g font-weight="bold">
+<text x="30" y="180">19 templates</text><text x="30" y="270">10 templates</text><text x="30" y="360">1 template</text>
+</g>
+<path d="M200 151h543.2v21H200zM200 241h367.92v21H200zM200 331h42.42v21H200z" fill="#ad5627"/>
+<path d="M200 179h235.06v21H200zM200 269h235.06v21H200zM200 359h22.68v21H200z" fill="#156d69"/>
+<text x="753" y="168">3,880</text><text x="445" y="196">1,679</text>
+<text x="578" y="258">2,628</text><text x="445" y="286">1,679</text>
+<text x="253" y="348">303</text><text x="233" y="376">162</text>
+</g></svg>

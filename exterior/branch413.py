@@ -118,3 +118,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     port_c(ctx)
     from casing492 import install as casing_f
     casing_f(ctx)
+    from n500 import install as port_n
+    port_n(ctx)

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 718" role="img" aria-labelledby="title description">
+<title id="title">C-80 entrance at the foot of the inboard bed</title>
+<desc id="description">A plan locates the forward hinge and the point where the fully open grille used to strike the bedpost. An enlarged section shows the old projection of 49 millimetres and the new projection of 37 millimetres.</desc>
+<rect width="1120" height="718" fill="#faf8ef"/>
+<g fill="#173d4e" font-family="Arial, sans-serif" font-size="18">
+ <text x="66" y="52" letter-spacing="3" font-size="15">502    /    C DECK     •     C-80     •     PORT</text>
+ <text x="66" y="107" font-family="Georgia,serif" font-size="40">A grille at the foot of the bed</text>
+ <line x1="66" y1="136" x2="1054" y2="136" stroke="#c5c4b6"/>
+ <text x="66" y="181" font-weight="bold">Plan · bow up</text>
+ <text x="589" y="181" font-weight="bold">Enlarged section · full opening</text>
+ <g transform="translate(68 216)">
+  <path d="M356.4 0V110.7M356.4 337.5V373" stroke="#173d4e" stroke-width="19"/>
+  <rect x="40" y="0" width="271" height="90" fill="#ded8c8"/>
+  <path d="M51.3 90.18H299.7" stroke="#a4916f" stroke-width="16"/>
+  <g fill="#816948"><circle cx="51.3" cy="90.18" r="12.4"/><circle cx="299.7" cy="90.18" r="12.4"/></g>
+  <text x="174" y="44" text-anchor="middle">Inboard bed</text>
+  <path d="M356.4 115.02H138.24" stroke="#3e6675" stroke-width="11"/>
+  <path d="M325.35 107.3H169.29" stroke="#087362" stroke-width="4.6"/>
+  <path d="M356.4 115.02V333.18A218.16 218.16 0 0 1 138.24 115.02" stroke="#507b8c" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+  <circle cx="356.4" cy="115.02" r="7" fill="#faf8ef" stroke="#173d4e" stroke-width="2"/>
+  <circle cx="299.7" cy="103.5" r="22" fill="none" stroke="#bd562b" stroke-width="3"/>
+  <path d="M322 103.5H465" stroke="#bd562b" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <path d="M357 123L334 172H277" stroke="#173d4e" stroke-width="1.5" fill="none"/>
+  <text x="271" y="178" text-anchor="end">Forward hinge</text>
+  <text x="243" y="241" text-anchor="middle">90°</text>
+  <text transform="translate(430 295) rotate(-90)">Port alley</text>
+  <path d="M0 355v16m0-8h135m0-8v16" stroke="#173d4e" stroke-width="3"/>
+  <text x="151" y="369">0.5 m</text>
+ </g>
+ <g transform="translate(590 224)">
+  <rect width="463" height="75" fill="#ded8c8"/>
+  <text x="230" y="42" text-anchor="middle">Bedpost at its nearest point</text>
+  <path d="M0 75H463" stroke="#816948" stroke-width="3"/>
+  <rect y="217.73" width="463" height="127" fill="#3e6675"/>
+  <rect x="32" y="72.73" width="137" height="145" fill="#d78c68" opacity=".6"/>
+  <rect x="32" y="72.73" width="137" height="145" fill="none" stroke="#af4826" stroke-dasharray="6 4" stroke-width="2"/>
+  <rect x="302" y="132.73" width="132" height="85" fill="#087362"/>
+  <path d="M292 75H450M292 132.73H450M353 75V132.73" stroke="#087362" stroke-width="2"/>
+  <rect x="308" y="91" width="90" height="25" fill="#faf8ef"/>
+  <text x="353" y="110" font-weight="bold" fill="#087362" text-anchor="middle">11.55 mm</text>
+  <text x="100" y="151" text-anchor="middle">Earlier</text>
+  <text x="369" y="180" fill="white" text-anchor="middle">Revised</text>
+  <g fill="white" text-anchor="middle">
+   <text x="100" y="254">49 mm</text><text x="369" y="254">37 mm</text>
+   <text x="231" y="302">Door centre plane</text>
+  </g>
+  <path d="M0 317.73H463" stroke="#faf8ef" stroke-width="2" stroke-dasharray="6 5"/>
+ </g>
+ <line x1="66" y1="618" x2="1054" y2="618" stroke="#c5c4b6"/>
+ <text x="66" y="655">The court plan shows the forward hinge. The grille and bedpost profiles are reconstructed.</text>
+ <text x="66" y="683">Section depths are measured from the door centre plane. The earlier slats crossed the post by about 0.45 mm.</text>
+</g>
+</svg>

@@ -356,7 +356,7 @@ X171,bulkhead,M bulkhead,count documented · passage centre inferred,,E015,1,E,1
 X172,bulkhead,M bulkhead,count documented · passage centre inferred,,E021,1,E,158.422,6.85,E
 X173,bulkhead,N bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold019 Hold021,1,Hold,177.6244,2.0955,ER
 X174,bulkhead,N bulkhead,count documented · position inferred,,Orlop023 Orlop025,1,Orlop,177.6244,0,
-X175,bulkhead,N bulkhead,count documented · position inferred,,F061 F066,1,F,177.6244,-5.78,
+X175,bulkhead,N bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F059 F064,1,F,177.6244,-3.7338,l
 X176,bulkhead,N bulkhead,count documented · passage centre inferred,,E070,1,E,177.6244,-5.78,E
 X177,bulkhead,N bulkhead,count documented · passage centre inferred,,E073,1,E,177.6244,6.85,E
 X178,bulkhead,O bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold021,1,Hold,194.0836,2.2987,ER

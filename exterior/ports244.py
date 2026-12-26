@@ -98,7 +98,7 @@ def collars(q,skin,register,sheer):
                  for study in (485,497)
                  for _,k,t,diameter,face,atlas,_,offset in
                  json.loads(Path(__file__).with_name(f'ports{study}.json').read_text())}
-    assert len(room_lights)==37
+    assert len(room_lights)==39
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -168,7 +168,7 @@ def collars(q,skin,register,sheer):
         shift=row[8] if len(row)>8 else 0
         lift=rise469(row[4],hole[1],hole[4])
         if shift or lift:offsets[hole]=(shift,lift)
-    assert len(offsets)==14
+    assert len(offsets)==12
     return holes,offsets
 
 def make(q,skin,register,sheer,marks):

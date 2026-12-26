@@ -466,14 +466,14 @@ F055,F,Assistant engineers,C,120.0172,141.0484,6,14,-11.2776,estimate,X282 X283
 F056,F,Second-class port cabins,C,141.0484,158.422,-14,-6,-11.2776,estimate,X197 X198 X323
 F057,F,Turbine casing,V,141.0484,158.422,-6,6,-11.2776,plan envelope,X170 X197 X198
 F058,F,Second-class starboard cabins,C,141.0484,158.422,6,14,-11.2776,estimate,X285
-F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X884 X1095
+F059,F,Longitudinal alley · port,R,158.422,177.6244,-4.25,-2.95,-11.2776,plan envelope,X175 X884 X1095
 F060,F,Longitudinal alley · starboard,R,158.422,177.6244,2.95,4.25,-11.2776,plan envelope,X885 X1096
-F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X124 X170 X175 X293 X884 X1255
+F061,F,Second-class forward rooms · port,C,158.422,177.6244,-14,-4.25,-11.2776,estimate,X124 X170 X293 X884 X1255
 F062,F,Second-class forward rooms · starboard,C,158.422,177.6244,4.25,14,-11.2776,estimate,X125 X885
 F063,F,Landing and sanitary spaces 158.4,R,158.422,177.6244,-2.95,2.95,-11.2776,plan envelope,X074 X075 X142 X1095 X1096
-F064,F,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-11.2776,plan envelope,X886 X1102
+F064,F,Longitudinal alley · port,R,177.6244,194.0836,-4.25,-2.95,-11.2776,plan envelope,X175 X886 X1102
 F065,F,Longitudinal alley · starboard,R,177.6244,194.0836,2.95,4.25,-11.2776,plan envelope,X887 X1103
-F066,F,Second-class after rooms · port,C,177.6244,194.0836,-14,-4.25,-11.2776,estimate,X175 X886
+F066,F,Second-class after rooms · port,C,177.6244,194.0836,-14,-4.25,-11.2776,estimate,X886
 F067,F,Second-class after rooms · starboard,C,177.6244,194.0836,4.25,14,-11.2776,estimate,X887
 F068,F,Landing and sanitary spaces 177.6,R,177.6244,194.0836,-2.95,2.95,-11.2776,plan envelope,X080 X081 X083 X126 X1102 X1103
 F069,F,Longitudinal alley · port,R,194.0836,211.4572,-4.25,-2.95,-11.2776,plan envelope,X888 X1098
