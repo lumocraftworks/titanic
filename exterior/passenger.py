@@ -67,10 +67,11 @@ def rooms(q,routes,area,solid,box):
              [(sign*c,w,'Cabin alley')])
     # 391 / 394. The barber and saloon walls at 129, including both
     # openings, are supplied by accommodation.build. Avoid a second skin.
-    for sign in [-1,1]:
-        wall('C',129,*sorted([sign*rear,sign*(c-w/2)]),[(sign*c,w,'Cabin alley')])
+    wall('C',129,-rear,-(c-w/2),[(-c,w,'Cabin alley')])
+    # 411. Keep the alley threshold, without a redundant jamb across C-83.
+    routes['passenger'].append(['C',129,c,w,'Cabin alley','s'])
     wall('C',129,-2.8,2.8)
-    wall('C',136.2,-rear,rear,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
+    wall('C',136.2,-rear,c+w/2,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
     wall('C',157.85,-rear,rear,[(sign*c,1.12,'Class division') for sign in [-1,1]])
     for sign in [-1,1]:
         l,r=sorted([sign*(c-w/2),sign*(c+w/2)])

@@ -160,7 +160,10 @@ def passage(q,routes,area,solid,box,face):
                 area('E',fore,a,L,R)
                 block('deck',L,R,fore,a,-.12,.12)
                 lining(L,fore,a)
-                lining(R,fore,a)
+                from branch413 import FRONT, BACK
+                lining(R,fore,FRONT+.037)
+                lining(R,BACK-.037,a)
+                block('chalk',R-.041,R+.041,FRONT+.037,BACK-.037,2.38,.244)
                 x=cfg['starboard'][0]
                 u,v=x-FORWARD_WIDTH/2,x+FORWARD_WIDTH/2
                 s=FORWARD_GATE

@@ -9,12 +9,13 @@ if(process.argv.includes('--doors')){
 }
 // Four-neighbour grid, with the same 21 cm clearance as walk.js.
 // Never step diagonally past a jamb. Check the real viewer at each visited point.
-const pitch=10,stride=320,index=(x,s)=>Math.round(s*pitch)*stride+Math.round(x*pitch)+160
-const cells=new Uint8Array(1600*stride)
+// A 10 cm grid disconnects the diagonal approach in the C-85 bath (411).
+const pitch=20,stride=32*pitch,index=(x,s)=>Math.round(s*pitch)*stride+Math.round(x*pitch)+stride/2
+const cells=new Uint8Array(160*pitch*stride)
 function paint([level,a,b,l,r],pad,v){
  if(level!=='C')return
- for(let i=Math.max(150,Math.ceil((a-pad)*pitch));i<=Math.min(1580,Math.floor((b+pad)*pitch));i++){
-  const j=i*stride+160
+ for(let i=Math.max(15*pitch,Math.ceil((a-pad)*pitch));i<=Math.min(158*pitch,Math.floor((b+pad)*pitch));i++){
+  const j=i*stride+stride/2
   cells.fill(v,j+Math.ceil((l-pad)*pitch),j+Math.floor((r+pad)*pitch)+1)
  }
 }
@@ -25,7 +26,7 @@ for(let j=0;j<queue.length;j++){
  const k=queue[j]
  for(const t of [k-1,k+1,k-stride,k+stride]){
   if(cells[t]!==1)continue
-  const x=(t%stride-160)/pitch,s=Math.floor(t/stride)/pitch
+  const x=(t%stride-stride/2)/pitch,s=Math.floor(t/stride)/pitch
   if(!clear(x,-s,'C')){cells[t]=0;continue}
   cells[t]=2
   queue.push(t)

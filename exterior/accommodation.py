@@ -106,7 +106,7 @@ def layout(p,casing):
     # Outer cabins in pairs or threes between the small round service lights.
     for k in [-1,1]:
         def outer(a,b,num,at=None):
-            side(k,a,b,8.85 if a>=129 and b<=136.2 else 8.33,13.57,num,('i',at or a+.68))
+            side(k,a,b,8.85 if k<0 and a>=129 and b<=136.2 else 8.33,13.57,num,('i',at or a+.68))
         def services(a,b,n,ward=True):
             t={82.50:83.4,95.51:97.04}.get(a,(a+b)/2)
             if ward:
@@ -140,10 +140,14 @@ def layout(p,casing):
             outer(a,b,(82 if even else 75)+2*i)
         services(120.79,123.56,86 if even else 79,False)
         outer(123.56,126.78,88 if even else 81)
-        outer(126.78,129,90 if even else 83)
-        # The after hall flanks have their own entries.
-        services(129,132.72,90 if even else 83,False)
-        outer(132.72,136.2,92 if even else 85)
+        if even:
+            outer(126.78,129,90)
+            services(129,132.72,90,False)
+            outer(132.72,136.2,92)
+        else:
+            outer(126.78,baths407.F,83,129.36)
+            baths407.pair(cell,door,(baths407.WC83,baths407.B83))
+            outer(baths407.H,136.2,85,133.63)
         # 404. Both starboard entries are aft in their own bays.
         outer(136.2,139.54,94 if even else 87,None if even else 138.90)
         outer(139.54,142.76,96 if even else 89,None if even else 142.14)
@@ -251,6 +255,7 @@ def layout(p,casing):
         side(1,80.15,82.12,i*pitch,(i+1)*pitch,'ladies WC '+str(i+1))
         door(82.12,(i+.5)*pitch,'s',rooms[-1][0],.65)
     baths407.pair(cell,door,(baths407.B91,baths407.WC91))
+    baths407.pair(cell,door,(baths407.B85,baths407.WC85))
     return rooms,doors
 
 def build(q,nav,floor,wall,box):
@@ -330,11 +335,12 @@ def build(q,nav,floor,wall,box):
         edge('x',k*8.33,59.75,129)
         edge('x',k*8.33,136.2,157.8)
         # Narrow strip beside the after hall bulkhead.
-        edge('x',k*8.85,129,136.2)
+        edge('x',k*8.85 if k<0 else 8.33,129,136.2)
     for s in q.passenger['crossings']+[q.passenger['afterCross']]:
         for k in (-1,1):edge('s',round(s+k*q.passenger['crossWidth']/2,5),-7.03,7.03)
     # Study 410. This is a second entrance in both rooms. It has
     # its own schedule so corridor labels and door IDs remain stable.
+    portals['s',136.2].append((9.82,.76,'C-85 to C-87'))
     portals['s',139.54].append((10.21,.76,'C-87 to C-89'))
     for _,s,x,width,label,axis in doors+nav['suiteDoors'][:4]:
         c,t=(x,s) if axis=='x' else (s,x)
@@ -359,6 +365,9 @@ def build(q,nav,floor,wall,box):
     link410,=[r for r in scheduled if r[4]=='C-87 to C-89']
     scheduled.remove(link410)
     nav['link410']=link410
+    link411,=[r for r in scheduled if r[4]=='C-85 to C-87']
+    scheduled.remove(link411)
+    nav['link411']=link411
     # Keep X431/432 between X430 and X433 after moving both doors forward.
     crossing=[next(r for r in scheduled if r[4]==name) for name in ('C-12','C-10','C-9','C-11')]
     for leaf in crossing:scheduled.remove(leaf)

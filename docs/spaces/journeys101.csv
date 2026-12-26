@@ -10,7 +10,7 @@ WALL101,BPORT,-4,59.1,B,-4,62.7,B,11,B,survey
 WALL101,BSTBD,-4,59.1,B,4,130.6,B,362,B,survey
 CPORT,C-41,-7.7,58.6,C,-0.6,20,C,120,C,survey
 CPORT,C-76,-7.7,58.6,C,-10.7,100.3,C,160,C,survey
-CPORT,CSTBD,-7.7,58.6,C,7.7,133.8,C,299,C,survey
+CPORT,CSTBD,-7.7,58.6,C,7.7,133.8,C,298,C,survey
 Scotland,Wash,-5.8,17,E,-5.8,145.4,E,706,E,survey
 Forward,Crew,-0.3,-11.3,E,-0.3,-11.3,g,10,E f g,survey
 Scotland,Crew,-5.8,17,E,-0.3,-11.3,g,190,E 14 U 1 L W L 110 U E f g,via forward well · historical permissions unverified
@@ -345,3 +345,7 @@ Boat,R36-316,8.9,58.4,T,8.9,14,g,403,T 35 A 33 B 32 W L 1 U 8 E 10 f 104 g,surve
 Boat,R36-317,8.9,58.4,T,-5.1,210.4,V,698,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 19 V,survey and local return
 Boat,R36-318,8.9,58.4,T,5.1,210.4,V,702,T 47 A 90 B 89 C 88 d j 78 p 77 k E N 22 V,survey and local return
 Boat,R36-319,8.9,58.4,T,10.6,11.3,E,285,T 35 A 33 B 32 W L 1 U 17 E,survey and local return
+Boat,R36-320,8.9,58.4,T,8.5,16.7,E,283,T 35 A 33 B 32 W L 1 U 17 E,survey and local return
+Boat,R36-321,8.9,58.4,T,10.4,16.7,E,284,T 35 A 33 B 32 W L 1 U 17 E,survey and local return
+Boat,R36-322,8.9,58.4,T,8.5,20.4,E,285,T 35 A 33 B 32 W L 1 U 17 E,survey and local return
+Boat,R36-323,8.9,58.4,T,10.4,20.4,E,288,T 35 A 33 B 32 W L 1 U 17 E,survey and local return

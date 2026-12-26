@@ -240,3 +240,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Mirrored wardrobes](sprint408.md) fit B-36 and B-37. Six shorter rooms still need a layout that respects their furniture and door clearances.
 * [E Deck gangway compartment](sprint409.md) opens to the starboard approach and has three light returns. Its purpose and the port division remain open.
 * [Private cabin connection](sprint410.md) restores the swing between C-87 and C-89. Work back toward C-85 with the berth layouts and plan marks together.
+
+* [C-83 and C-85](sprint411.md) regain paired private baths and a connection aft from C-85. Check the next forward boundary against the original arcs.
+* [Six B Deck singles](sprint412.md) now have three fitted arrangements. Seek room-specific joinery and mirror evidence.
+* [E-1 to E-4](sprint413.md) open off the starboard alley. Resolve the 1.912 m wall before placing berths.
+* [Shipwide reuse](sprint414.md) tracks every streamed geometry file. Refresh both registers after geometry changes. Test Dining25 first, then moving leaves and cross-region machinery with independent interaction and streaming checks.

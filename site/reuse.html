@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object reuse · RMS Titanic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b202b;color:#e4edf0;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}a,summary{color:#f3cd90}a{text-underline-offset:.25em}header,form,.links{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #40525b;padding-bottom:1rem}h1{font:normal clamp(2.2rem,6vw,4rem)/1.1 Georgia,serif;margin:2rem 0 1rem}p{max-width:73ch;color:#c2d3da}strong{color:white}section{border-left:3px solid #78c7bf;padding-left:1rem;margin:2rem 0}form{padding-top:1rem}input,select,button{font:inherit;padding:.6rem .8rem;color:#edf6fa;background:#132f3d;border:1px solid #6a8491;border-radius:5px;display:block;width:100%;margin-top:.3rem}label{flex:1 1 200px;min-width:0}button{width:auto;cursor:pointer}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #36515f;padding:.8rem .4rem}th{color:#a6c6ce;font-size:.88rem}td:first-child,th:first-child{text-align:left;width:43%;overflow-wrap:anywhere}summary{cursor:pointer}small{display:block;color:#b7cdd5}details div{font-size:.9rem;color:#b7cdd5;margin:.5rem 0}#more{margin:1.2rem auto}[hidden]{display:none}#summary{margin-bottom:0}#saved{font-size:1.1rem}#verified td:first-child{width:45%}@media(max-width:600px){body{font-size:15px}main{padding-top:1rem}th,td{padding:.65rem .18rem;font-size:.87rem}th{font-size:.75rem}summary{font-size:.9rem}.links{gap:.5rem}form{gap:.6rem}label{flex-basis:100%}#verified td:first-child{width:34%}}
+</style></head><body><main>
+<header><a href="./">RMS Titanic · Research</a><a href="./?s=414">Study 414</a></header>
+<h1>Object reuse</h1>
+<p>Search the ship’s geometry by model name or download file. Open a row to see where its parts occur. A matching piece can be as small as a drawer pull or the end of a bed.</p>
+<section><strong>Already in the viewer</strong><p id="saved"></p>
+<details><summary>Compare complete files</summary>
+<table id="verified"><thead><tr><th>File</th><th>Before</th><th>After</th><th>Saved</th></tr></thead><tbody></tbody></table></details></section>
+<h2>Candidate parts</h2>
+<p>Both columns show trial savings in decimal kB. “Local” reuses parts inside one file. “Across” also allows earlier files as sources. Each trial compresses separate groups of attributes with gzip. The two scenarios overlap. Negative values mean an increase. Actual download savings require testing complete files.</p>
+<form role="search">
+<label>Search<input id="q" type="search" placeholder="Try furnace, leaf or bridge"></label>
+<label>Review<select id="filter"><option value="">All groups</option></select></label>
+<label>Sort by<select id="order"><option value="8">Local savings</option><option value="9">Across files</option><option value="3">Triangle count</option><option value="0">Name</option></select></label>
+<button type="reset">Clear</button></form>
+<p id="summary" role="status"></p>
+<table><thead><tr><th>Model group</th><th>Local<br>kB</th><th>Across<br>kB</th><th>Files</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="more">Show more</button>
+<p class="links"><a href="reuse414.csv">Download candidates</a><a href="savings414.csv">Download file comparison</a></p>
+<script>
+const [all,files]=/*register*/
+const get=id=>document.getElementById(id)
+const add=(p,t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;p.append(e);return e}
+const kb=n=>(n/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})
+const sum=i=>files.reduce((n,r)=>n+Number(r[i]),0)
+get('saved').textContent='Shared washstands, tubs and bed frames save '+kb(sum(3))+' kB across '+files.length+' complete files in the gzip comparison. Each walk loads a subset. The site also uses Brotli, so transfer sizes vary.'
+for(const [name,...sizes] of files){
+ const r=add(document.querySelector('#verified tbody'),'tr')
+ add(r,'td',name)
+ for(const n of sizes)add(r,'td',kb(n))
+}
+for(const label of [...new Set(all.map(r=>r[1]))].sort())get('filter').add(new Option(label,label))
+let limit=50
+function render(){
+ const terms=get('q').value.toLowerCase().trim().split(/\s+/)
+ const filter=get('filter').value,i=Number(get('order').value)
+ const list=all.filter(r=>(!filter||r[1]===filter)&&terms.every(t=>(r[0]+' '+r[10]).toLowerCase().includes(t)))
+ list.sort((a,b)=>(i?b[i]-a[i]:0)||a[0].localeCompare(b[0]))
+ get('summary').textContent=list.length+' of '+all.length+' groups · '+Math.min(limit,list.length)+' shown'
+ const body=get('rows')
+ body.replaceChildren()
+ for(const r of list.slice(0,limit)){
+  const tr=add(body,'tr'),label=add(tr,'td'),details=add(label,'details')
+  add(details,'summary',r[0])
+  add(details,'div',r[2]+' meshes · '+r[3]+' stored triangles · '+r[4]+' blocks')
+  add(details,'div',r[5]+' local matches · '+r[6]+' referencing other files in the combined trial')
+  add(details,'div',r[10].split(' ').join(' · '))
+  add(label,'small',r[1])
+  for(const n of [8,9])add(tr,'td',kb(r[n]))
+  add(tr,'td',r[10].split(' ').length)
+ }
+ get('more').hidden=list.length<=limit
+}
+const form=document.querySelector('form')
+form.oninput=()=>{limit=50;render()}
+form.onreset=()=>setTimeout(()=>{limit=50;render()})
+form.onsubmit=e=>e.preventDefault()
+get('more').onclick=()=>{limit+=50;render()}
+render()
+</script></main></body></html>

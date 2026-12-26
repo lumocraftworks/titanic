@@ -37,6 +37,10 @@ with (folder/'cabins28.csv').open('w',newline='') as f:
         if n in (87,89):
             evidence='14b / starboard outer row S404 / connection S410'
             note='two places marked / berth arrangement and fittings inferred'
+        if n in (83,85):
+            evidence='14b / starboard bath pair S411'
+            note='two places marked / berth arrangement and fittings inferred'
+        if n in (85,87):evidence+=' / connection S411'
         if n in (89,91):
             evidence+=' / private bath S407'
         if n in (117,119,121):

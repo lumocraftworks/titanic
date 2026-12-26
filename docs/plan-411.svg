@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="732" viewBox="0 0 1184 732" role="img" aria-labelledby="title desc">
+<title id="title">C-83 and C-85 private baths and the door into C-87</title>
+<desc id="desc">Starboard plan looking down, bow left. A continuous passage wall runs along the upper edge. An oblique partition separates two bathrooms. C-83 has two large sidelights. The small sidelights serve the outer WC and bath off C-85. A second door from C-85 leads aft to C-87.</desc>
+<defs>
+ <style>
+ text{font:18px system-ui,sans-serif;fill:#173448}
+ .note{font-size:15px}
+ .name{font-size:26px;font-weight:600}
+ .wall,.leaf,.arc,.wc,.tub,.glass{fill:none;stroke-linecap:butt;stroke-linejoin:round}
+ .wall{stroke:#173448;stroke-width:7}
+ .leaf,.arc{stroke:#116b64;stroke-width:4}
+ .arc{stroke-width:1.7}
+ .wc{stroke:#a85720;stroke-width:3;stroke-dasharray:6 4}
+ .tub{stroke:#609097;stroke-width:2;fill:#f6fbfa}
+ .glass{stroke:#1e93b4;stroke-width:8}
+ </style>
+</defs>
+<rect width="1184" height="732" fill="#fcfaf4"/>
+<text x="80" y="43" class="name">C Deck · Starboard cabins beside the after Grand Staircase</text>
+<text x="80" y="80">← Forward</text><text x="590" y="80" text-anchor="middle">Passage beside the landing</text><text x="1100" y="80" text-anchor="end">Aft →</text>
+<g class="note" text-anchor="middle">
+ <text x="80" y="112">126.78</text><text x="333.6" y="112">129.95</text><text x="555.2" y="112">132.72</text><text x="833.6" y="112">136.20</text><text x="1100.8" y="112">139.54 m</text>
+</g>
+<path fill="#dceeea" d="M333.6 130H488.8V281.2L397.6 411.6H333.6Z"/>
+<path fill="#e0ebf5" d="M397.6 411.6L488.8 281.2H555.2V549.2H397.6Z"/>
+<path fill="#f1e3cc" d="M488.8 130H555.2V281.2H488.8ZM333.6 411.6H397.6V549.2H333.6Z"/>
+<path class="wall" d="M80 130H252M320.8 130H593.6M662.4 130H1015.2M1084 130H1100.8V549.2H80V130M333.6 130V237.2M333.6 306V549.2M555.2 130V353.2M555.2 422V549.2M833.6 130V218.8M833.6 279.6V549.2M333.6 411.6H397.6L488.8 281.2H555.2M397.6 411.6V430.8M397.6 483.6V549.2M488.8 130V209.2M488.8 262V281.2"/>
+<path class="leaf" d="M252 130V198.8M593.6 130V198.8M1015.2 130V198.8M333.6 237.2H402.4M555.2 422H486.4M833.6 279.6H894.4"/>
+<path class="arc" d="M320.8 130A68.8 68.8 0 0 1 252 198.8M662.4 130A68.8 68.8 0 0 1 593.6 198.8M1084 130A68.8 68.8 0 0 1 1015.2 198.8M333.6 306A68.8 68.8 0 0 0 402.4 237.2M555.2 353.2A68.8 68.8 0 0 0 486.4 422M833.6 218.8A60.8 60.8 0 0 1 894.4 279.6"/>
+<path class="wc" d="M488.8 209.2H436A52.8 52.8 0 0 0 488.8 262M397.6 430.8H450.4A52.8 52.8 0 0 1 397.6 483.6"/>
+<rect class="tub" x="349.2" y="138" width="124" height="58.4" rx="23"/>
+<rect class="tub" x="422.4" y="486" width="123.2" height="55.2" rx="23"/>
+<g text-anchor="middle">
+ <text class="name" x="204" y="328">C-83</text><text class="name" x="687" y="328">C-85</text><text class="name" x="967" y="328">C-87</text>
+ <text x="411" y="174">Bath 83</text><text x="484" y="520">Bath 85</text>
+ <text x="522" y="194">WC</text><text x="367" y="506">WC</text>
+ <text class="note" x="767" y="252">X1749 →</text>
+ <text class="note" x="154" y="579">127.70</text><text class="note" x="298" y="579">129.50</text><text class="note" x="370" y="579">130.40</text><text class="note" x="518" y="579">132.25</text>
+</g>
+<path class="glass" d="M136.3 549.2h34.6M280.3 549.2h34.6M361.8 549.2h15.6M509.8 549.2h15.6"/>
+<path class="leaf" d="M80 624h50"/><text x="144" y="630">Swing on 14b</text>
+<path class="wc" d="M330 624h50"/><text x="394" y="630">Proposed WC swing</text>
+<path class="glass" d="M664 624h44"/><text x="724" y="630">Four sidelights checked</text>
+<path class="wall" d="M80 676h160"/><text x="254" y="682">2 m</text>
+<text x="345" y="682" class="note">Model fit · Tub positions estimated · Links beyond the two end partitions omitted</text>
+</svg>

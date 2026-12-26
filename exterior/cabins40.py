@@ -133,8 +133,10 @@ def fit(nav,box,batches,deck,sheer,bays):
         room(8,21.86,24.76,4.36,6.67,'s',24.76,5.1,1,cross+[(5.1,25.33),(5.1,23.42)])
         room(10,21.86,24.76,6.67,9.53,'s',24.76,7.4,1,cross+[(7.4,25.33),(7.4,23.99)])
         for n,x in [(12,5.1),(14,7.4)]:
+            # Pass the open B-11/12 wardrobe before turning towards the bed.
+            turn=[(5.29,26.62),(5.29,27.24),(5.35,27.24)] if n==12 else [(x+.25,26.62)]
             room(n,25.9,END,4.36 if n==12 else 6.67,6.67 if n==12 else 9.53,
-                 's',25.9,x,-1,cross+[(x,25.33),(x,26.62),(x+.25,26.62),(x+.25,28.52)])
+                 's',25.9,x,-1,cross+[(x,25.33),(x,26.62),*turn,(x+.25,28.52)])
         room(16,26.08,END,9.53,13.4,'x',9.53,26.53,1,
              cross+[(8.96,25.33),(8.96,26.53),(11.41,26.53),(11.41,28.52)])
         # Comparative fittings. Keep a clear approach to every leaf.

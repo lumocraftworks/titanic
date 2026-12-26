@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title"><title id="title">Potential gzip savings in thousands of bytes for five mesh families</title>
+ <rect width="800" height="450" fill="#faf6ea"/><g font-family="sans-serif" fill="#183546" font-size="18"><text x="28" y="40" font-size="25">Repeated geometry · trial savings in kB</text>
+ <text x="28" y="75" fill="#12625f">Within each file</text><text x="286" y="75" fill="#87421c">Allow earlier files</text>
+<text x="28" y="125">RoomLeaf</text>
+<rect x="176" y="99" width="496.61" height="18" fill="#12625f"/><text x="682.61" y="115">937</text>
+<rect x="176" y="121" width="494.49" height="18" fill="#87421c"/><text x="680.49" y="137">933</text>
+<text x="28" y="185">Cabin</text>
+<rect x="176" y="159" width="484.95000000000005" height="18" fill="#12625f"/><text x="670.95" y="175">915</text>
+<rect x="176" y="181" width="526.2900000000001" height="18" fill="#87421c"/><text x="712.2900000000001" y="197">993</text>
+<text x="28" y="245">LowerLeaf</text>
+<rect x="176" y="219" width="246.98000000000002" height="18" fill="#12625f"/><text x="432.98" y="235">466</text>
+<rect x="176" y="241" width="248.04000000000002" height="18" fill="#87421c"/><text x="434.04" y="257">468</text>
+<text x="28" y="305">Dining25</text>
+<rect x="176" y="279" width="226.84" height="18" fill="#12625f"/><text x="412.84000000000003" y="295">428</text>
+<rect x="176" y="301" width="226.84" height="18" fill="#87421c"/><text x="412.84000000000003" y="317">428</text>
+<text x="28" y="365">Furnace92</text>
+<rect x="176" y="339" width="184.97" height="18" fill="#12625f"/><text x="370.97" y="355">349</text>
+<rect x="176" y="361" width="188.15" height="18" fill="#87421c"/><text x="374.15" y="377">355</text>
+<text x="28" y="425">Alternative estimates · excludes delivery overhead and new dependencies</text></g></svg>

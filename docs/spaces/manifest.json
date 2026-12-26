@@ -15430,7 +15430,6 @@
     "X563",
     "X564",
     "X565",
-    "X566",
     "X636",
     "X637",
     "X638",
@@ -15761,43 +15760,43 @@
     129,
     136.2,
     -8.85,
-    8.85
+    8.33
    ],
    "strip": [
     [
      129.0,
      -8.85,
-     8.85,
+     8.33,
      -4.6488
     ],
     [
      130.44,
      -8.85,
-     8.85,
+     8.33,
      -4.6455
     ],
     [
      131.88,
      -8.85,
-     8.85,
+     8.33,
      -4.6421
     ],
     [
      133.32,
      -8.85,
-     8.85,
+     8.33,
      -4.6388
     ],
     [
      134.76,
      -8.85,
-     8.85,
+     8.33,
      -4.6354
     ],
     [
      136.2,
      -8.85,
-     8.85,
+     8.33,
      -4.632
     ]
    ],
@@ -15812,13 +15811,12 @@
     "X547",
     "X548",
     "X549",
-    "X586",
-    "X587",
+    "X566",
     "X588",
     "X611",
     "X656"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · starboard lining and entries fitted",
    "group": "D038"
   },
   {
@@ -23221,7 +23219,9 @@
     "X849",
     "X1094",
     "X1137",
-    "X1744"
+    "X1744",
+    "X1752",
+    "X1757"
    ],
    "grade": "Inquiry · comparative E passage · offsets inferred",
    "group": "D038"
@@ -24966,68 +24966,32 @@
   {
    "id": "E042",
    "deck": "E",
-   "name": "Third-class permanent rooms",
+   "name": "Forward passenger reservation · R36-128",
    "kind": "C",
    "box": [
-    15.7,
-    25,
+    21.62,
+    24.92,
     7.52,
-    14
+    11.8
    ],
    "strip": [
     [
-     15.7,
+     21.62,
      7.52,
-     11.7213,
-     -8.7379
+     11.8,
+     -8.9736
     ],
     [
-     17.0286,
+     24.92,
      7.52,
-     11.8529,
-     -8.7908
-    ],
-    [
-     18.3571,
-     7.52,
-     11.9802,
-     -8.8437
-    ],
-    [
-     19.6857,
-     7.52,
-     12.1045,
-     -8.8966
-    ],
-    [
-     21.0143,
-     7.52,
-     12.2253,
-     -8.9494
-    ],
-    [
-     22.3429,
-     7.52,
-     12.3417,
-     -9.0023
-    ],
-    [
-     23.6714,
-     7.52,
-     12.453,
-     -9.0552
-    ],
-    [
-     25.0,
-     7.52,
-     12.5583,
-     -9.1081
+     11.8,
+     -9.1049
     ]
    ],
    "access": [
-    "X1068"
+    "X1757"
    ],
-   "grade": "estimate",
+   "grade": "Provisional fit · identity and arrangement unresolved",
    "group": "D038"
   },
   {
@@ -52096,7 +52060,7 @@
    "kind": "C",
    "box": [
     126.78,
-    129,
+    129.95,
     8.33,
     13.57
    ],
@@ -52114,16 +52078,17 @@
      -4.6514
     ],
     [
-     129.0,
+     129.95,
      8.33,
      13.57,
      -4.6488
     ]
    ],
    "access": [
-    "X566"
+    "X566",
+    "X587"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · starboard lining and entries fitted",
    "group": "D038"
   },
   {
@@ -52132,35 +52097,29 @@
    "name": "Starboard WC 83",
    "kind": "S",
    "box": [
-    129,
-    130.86,
-    8.85,
-    13.57
+    131.89,
+    132.72,
+    8.33,
+    10.22
    ],
    "strip": [
     [
-     129.0,
-     8.85,
-     13.57,
-     -4.6488
+     131.89,
+     8.33,
+     10.22,
+     -4.6421
     ],
     [
-     129.93,
-     8.85,
-     13.57,
-     -4.6466
-    ],
-    [
-     130.86,
-     8.85,
-     13.57,
-     -4.6445
+     132.72,
+     8.33,
+     10.22,
+     -4.6402
     ]
    ],
    "access": [
     "X586"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · WC doorway inferred",
    "group": "D038"
   },
   {
@@ -52169,35 +52128,36 @@
    "name": "Starboard bath 83",
    "kind": "S",
    "box": [
-    130.86,
-    132.72,
-    8.85,
-    13.57
+    129.95,
+    130.75,
+    8.33,
+    11.85
    ],
    "strip": [
     [
-     130.86,
-     8.85,
-     13.57,
-     -4.6445
+     129.95,
+     8.33,
+     11.85,
+     -4.6466
     ],
     [
-     131.79,
-     8.85,
-     13.57,
-     -4.6423
+     130.75,
+     8.33,
+     11.85,
+     -4.6447
     ],
     [
-     132.72,
-     8.85,
-     13.57,
-     -4.6402
+     131.89,
+     8.33,
+     10.22,
+     -4.6421
     ]
    ],
    "access": [
+    "X586",
     "X587"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · private bath · diagonal fitted",
    "group": "D038"
   },
   {
@@ -52208,39 +52168,41 @@
    "box": [
     132.72,
     136.2,
-    8.85,
+    8.33,
     13.57
    ],
    "strip": [
     [
      132.72,
-     8.85,
+     8.33,
      13.57,
      -4.6402
     ],
     [
      133.88,
-     8.85,
+     8.33,
      13.57,
      -4.6375
     ],
     [
      135.04,
-     8.85,
+     8.33,
      13.57,
      -4.6347
     ],
     [
      136.2,
-     8.85,
+     8.33,
      13.57,
      -4.632
     ]
    ],
    "access": [
-    "X588"
+    "X588",
+    "X1749",
+    "X1750"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · starboard lining and entries fitted",
    "group": "D038"
   },
   {
@@ -52282,7 +52244,8 @@
    ],
    "access": [
     "X567",
-    "X1747"
+    "X1747",
+    "X1749"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -64696,6 +64659,269 @@
     "X827"
    ],
    "grade": "Comparative E · opening shown · position inferred · function unknown"
+  },
+  {
+   "id": "C375",
+   "deck": "C",
+   "name": "Starboard bath 85",
+   "kind": "S",
+   "box": [
+    131.89,
+    132.72,
+    10.22,
+    13.57
+   ],
+   "strip": [
+    [
+     130.75,
+     11.85,
+     13.57,
+     -4.6447
+    ],
+    [
+     131.89,
+     10.22,
+     13.57,
+     -4.6421
+    ],
+    [
+     132.72,
+     10.22,
+     13.57,
+     -4.6402
+    ]
+   ],
+   "access": [
+    "X1750",
+    "X1751"
+   ],
+   "grade": "14b · private bath · diagonal fitted"
+  },
+  {
+   "id": "C376",
+   "deck": "C",
+   "name": "Starboard WC 85",
+   "kind": "S",
+   "box": [
+    129.95,
+    130.75,
+    11.85,
+    13.57
+   ],
+   "strip": [
+    [
+     129.95,
+     11.85,
+     13.57,
+     -4.6466
+    ],
+    [
+     130.75,
+     11.85,
+     13.57,
+     -4.6447
+    ]
+   ],
+   "access": [
+    "X1751"
+   ],
+   "grade": "14b · WC doorway inferred"
+  },
+  {
+   "id": "E090",
+   "deck": "E",
+   "name": "E-1 to E-4 branch",
+   "kind": "R",
+   "box": [
+    17.715,
+    18.585,
+    7.52,
+    11.56
+   ],
+   "strip": [
+    [
+     17.715,
+     7.52,
+     11.56,
+     -8.8181
+    ],
+    [
+     18.585,
+     7.52,
+     11.56,
+     -8.8527
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1752",
+    "X1753",
+    "X1754",
+    "X1755",
+    "X1756"
+   ],
+   "grade": "White Star 004 · width and axis inferred"
+  },
+  {
+   "id": "E091",
+   "deck": "E",
+   "name": "E-1",
+   "kind": "C",
+   "box": [
+    15.7656,
+    17.715,
+    7.52,
+    9.47
+   ],
+   "strip": [
+    [
+     15.7656,
+     7.52,
+     9.47,
+     -8.7405
+    ],
+    [
+     16.7403,
+     7.52,
+     9.47,
+     -8.7793
+    ],
+    [
+     17.715,
+     7.52,
+     9.47,
+     -8.8181
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1753"
+   ],
+   "grade": "White Star 004 · numbered cabin · boundaries and door swing inferred"
+  },
+  {
+   "id": "E092",
+   "deck": "E",
+   "name": "E-2",
+   "kind": "C",
+   "box": [
+    15.7656,
+    17.715,
+    9.47,
+    11.56
+   ],
+   "strip": [
+    [
+     15.7656,
+     9.47,
+     11.56,
+     -8.7405
+    ],
+    [
+     16.7403,
+     9.47,
+     11.56,
+     -8.7793
+    ],
+    [
+     17.715,
+     9.47,
+     11.56,
+     -8.8181
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1068",
+    "X1754"
+   ],
+   "grade": "White Star 004 · numbered cabin · boundaries and door swing inferred"
+  },
+  {
+   "id": "E093",
+   "deck": "E",
+   "name": "E-3",
+   "kind": "C",
+   "box": [
+    18.585,
+    21.583,
+    7.52,
+    9.47
+   ],
+   "strip": [
+    [
+     18.585,
+     7.52,
+     9.47,
+     -8.8527
+    ],
+    [
+     20.26,
+     7.52,
+     9.47,
+     -8.9194
+    ],
+    [
+     21.32,
+     7.52,
+     9.93,
+     -8.9616
+    ],
+    [
+     21.583,
+     7.52,
+     9.93,
+     -8.9721
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1755"
+   ],
+   "grade": "White Star 004 · numbered cabin · boundaries and door swing inferred"
+  },
+  {
+   "id": "E094",
+   "deck": "E",
+   "name": "E-4",
+   "kind": "C",
+   "box": [
+    18.585,
+    21.583,
+    9.47,
+    11.56
+   ],
+   "strip": [
+    [
+     18.585,
+     9.47,
+     11.56,
+     -8.8527
+    ],
+    [
+     20.26,
+     9.47,
+     11.56,
+     -8.9194
+    ],
+    [
+     21.32,
+     9.93,
+     11.56,
+     -8.9616
+    ],
+    [
+     21.583,
+     9.93,
+     11.56,
+     -8.9721
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1756"
+   ],
+   "grade": "White Star 004 · numbered cabin · boundaries and door swing inferred"
   }
  ],
  "links": [
@@ -76827,14 +77053,14 @@
    "points": [
     [
      "C",
-     127.46,
+     129.36,
      8.33
     ]
    ],
    "width": 0.86,
    "grade": "model · 14b · inferred",
    "spaces": [
-    "C023",
+    "C044",
     "C249"
    ]
   },
@@ -77187,14 +77413,14 @@
    "points": [
     [
      "C",
-     129.93,
-     8.85
+     131.89,
+     9.65
     ]
    ],
-   "width": 0.86,
+   "width": 0.66,
    "grade": "model · 14b · inferred",
    "spaces": [
-    "C044",
+    "C251",
     "C250"
    ]
   },
@@ -77205,14 +77431,14 @@
    "points": [
     [
      "C",
-     131.79,
-     8.85
+     129.95,
+     10.1
     ]
    ],
    "width": 0.86,
    "grade": "model · 14b · inferred",
    "spaces": [
-    "C044",
+    "C249",
     "C251"
    ]
   },
@@ -77223,8 +77449,8 @@
    "points": [
     [
      "C",
-     133.4,
-     8.85
+     133.63,
+     8.33
     ]
    ],
    "width": 0.86,
@@ -86227,8 +86453,8 @@
   },
   {
    "id": "X1068",
-   "kind": "door",
-   "name": "Third-class permanent rooms",
+   "kind": "review",
+   "name": "Former gangway to forward cabin estimate",
    "points": [
     [
      "E",
@@ -86236,11 +86462,11 @@
      10.76
     ]
    ],
-   "grade": "inferred",
+   "grade": "White Star 004 and comparative E · solid end wall",
    "width": null,
    "spaces": [
-    "E042",
-    "E010"
+    "E010",
+    "E092"
    ],
    "face": "f"
   },
@@ -99224,6 +99450,175 @@
    ],
    "width": null,
    "grade": "Model · existing washroom approach · boundary inferred"
+  },
+  {
+   "id": "X1749",
+   "kind": "door",
+   "name": "C-85 to C-87",
+   "spaces": [
+    "C252",
+    "C253"
+   ],
+   "points": [
+    [
+     "C",
+     136.2,
+     9.82,
+     "C"
+    ]
+   ],
+   "width": 0.76,
+   "grade": "14b · private interconnection · centre and width fitted"
+  },
+  {
+   "id": "X1750",
+   "name": "Starboard bath 85",
+   "kind": "threshold",
+   "grade": "model · 14b · inferred",
+   "points": [
+    [
+     "C",
+     132.72,
+     11.55
+    ]
+   ],
+   "width": 0.86,
+   "spaces": [
+    "C252",
+    "C375"
+   ]
+  },
+  {
+   "id": "X1751",
+   "name": "Starboard WC 85",
+   "kind": "threshold",
+   "grade": "model · 14b · inferred",
+   "points": [
+    [
+     "C",
+     130.75,
+     12.42
+    ]
+   ],
+   "width": 0.66,
+   "spaces": [
+    "C375",
+    "C376"
+   ]
+  },
+  {
+   "id": "X1752",
+   "kind": "open edge",
+   "name": "E-1 to E-4 branch mouth",
+   "spaces": [
+    "E016",
+    "E090"
+   ],
+   "points": [
+    [
+     "E",
+     18.15,
+     7.52,
+     "E"
+    ]
+   ],
+   "width": 0.796,
+   "grade": "White Star 004 · estimated width"
+  },
+  {
+   "id": "X1753",
+   "kind": "door",
+   "name": "E Deck · E-1",
+   "spaces": [
+    "E090",
+    "E091"
+   ],
+   "points": [
+    [
+     "E",
+     17.715,
+     8.51,
+     "E"
+    ]
+   ],
+   "width": 0.82,
+   "grade": "White Star 004 · comparative E · fit inferred"
+  },
+  {
+   "id": "X1754",
+   "kind": "door",
+   "name": "E Deck · E-2",
+   "spaces": [
+    "E090",
+    "E092"
+   ],
+   "points": [
+    [
+     "E",
+     17.715,
+     10.45,
+     "E"
+    ]
+   ],
+   "width": 0.82,
+   "grade": "White Star 004 · comparative E · fit inferred"
+  },
+  {
+   "id": "X1755",
+   "kind": "door",
+   "name": "E Deck · E-3",
+   "spaces": [
+    "E090",
+    "E093"
+   ],
+   "points": [
+    [
+     "E",
+     18.585,
+     8.51,
+     "E"
+    ]
+   ],
+   "width": 0.82,
+   "grade": "White Star 004 · comparative E · fit inferred"
+  },
+  {
+   "id": "X1756",
+   "kind": "door",
+   "name": "E Deck · E-4",
+   "spaces": [
+    "E090",
+    "E094"
+   ],
+   "points": [
+    [
+     "E",
+     18.585,
+     10.45,
+     "E"
+    ]
+   ],
+   "width": 0.82,
+   "grade": "White Star 004 · comparative E · fit inferred"
+  },
+  {
+   "id": "X1757",
+   "kind": "door",
+   "name": "E Deck · Third-class permanent room",
+   "spaces": [
+    "E016",
+    "E042"
+   ],
+   "points": [
+    [
+     "E",
+     23.27,
+     7.52,
+     "E"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "Model · R36-128 doorway inferred"
   }
  ]
 }

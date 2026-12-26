@@ -25,7 +25,8 @@ Object.assign(views,{
  395:'start=C20',396:'start=CSTARBOARDMARCONIANDPOSTALSTAFF',397:'start=E3',398:'start=CPORTBARBERSHOP',
  399:'start=B20',400:'start=C125',401:'start=ECROSS',402:'start=CSTARBOARDMARCONIANDPOSTALSTAFF',
  403:'start=C69',404:'start=C87',405:'start=EGATE405',406:'start=B36',
- 407:'start=CSTARBOARDBATH89',408:'start=B37',409:'start=EGANGWAY409',410:'start=CLINK410'
+ 407:'start=CSTARBOARDBATH89',408:'start=B37',409:'start=EGANGWAY409',410:'start=CLINK410',
+ 411:'start=CLINK411',412:'start=BPRESS412',413:'start=EBRANCH413',414:'start=C69'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
@@ -49,3 +50,12 @@ for(const {diagram} of studies)if(diagram)writeFileSync(folder+'/'+diagram,git('
 writeFileSync(folder+'/index.html',readFileSync('site/research.html','utf8')
  .replace('/*studies*/',()=>JSON.stringify(studies).replaceAll('<','\\u003c')))
 console.log('Indexed',studies.length,'public studies')
+
+// The register is loaded only on demand. Keep it out of the explorer.
+const register=['reuse414','savings414'].map(name=>{
+ const csv=git('show','HEAD:docs/spaces/'+name+'.csv')
+ writeFileSync(folder+'/'+name+'.csv',csv+'\n')
+ return csv.split('\n').slice(1).map(line=>line.split(','))
+})
+writeFileSync(folder+'/reuse.html',readFileSync('site/reuse.html','utf8')
+ .replace('/*register*/',()=>JSON.stringify(register).replaceAll('<','\\u003c')))

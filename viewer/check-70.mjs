@@ -19,7 +19,7 @@ for(const o of mesh){
 }
 const heads=mesh.filter(o=>o.userData.name==='shell.CabinHead70.deck')
 const leaves=nav.leaves.filter(d=>d.family==='RoomLeaf')
-assert.equal(leaves.length,272)
+assert.equal(leaves.length,275)
 for(const d of leaves){
  const ray=new Raycaster(new Vector3(d.x+.18*d.us,d.z+2.105,d.s-.18*d.ux),new Vector3(-d.us,0,d.ux),0,.3)
  const distance=ray.intersectObjects(heads,false)[0]?.distance

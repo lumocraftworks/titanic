@@ -50,7 +50,8 @@ for(const [name,rows] of Object.entries(records)){
      assert(!seen.has(key))
      seen.add(key)
      const copies=rows.filter(t=>t.variant===r.variant&&t.owner.endsWith('.chalk')).length
-     const basis=label in bathStrips407?'407':label==='Port barber shop'?'398':['C-87','C-89'].includes(label)?'404':
+     const basis=['C-83','C-85'].includes(label)||label in bathStrips407&&/ (83|85)$/.test(label)?'411':
+       label in bathStrips407?'407':label==='Port barber shop'?'398':['C-87','C-89'].includes(label)?'404':
        ['C-123','C-125','C-127','Starboard steward'].includes(label)?'400':'67'
      register.push(['C','"'+label.replaceAll('"','""')+'"',x.toFixed(3),s.toFixed(3),
        r.variant,name,copies,copies>1?'shared':'unique','sprint'+basis+'.md','fitted'].join(','))

@@ -260,8 +260,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 259,PressLeaf,C-79 wardrobe,8.869,119.364,-4.539,,,Complete,"Storage only, shelves behind paired panels"
 260,PressLeaf,C-81 wardrobe,13.031,125.049,-4.564,,,Complete,"Storage only, shelves behind paired panels"
 261,PressLeaf,C-81 wardrobe,13.031,124.661,-4.564,,,Complete,"Storage only, shelves behind paired panels"
-262,PressLeaf,C-83 wardrobe,10.756,128.461,-4.534,,,Complete,"Storage only, shelves behind paired panels"
-263,PressLeaf,C-83 wardrobe,11.144,128.461,-4.534,,,Complete,"Storage only, shelves behind paired panels"
+262,PressLeaf,C-83 wardrobe,13.031,128.744,-4.556,,,Complete,"Storage only, shelves behind paired panels"
+263,PressLeaf,C-83 wardrobe,13.031,128.356,-4.556,,,Complete,"Storage only, shelves behind paired panels"
 264,PressLeaf,C-85 wardrobe,13.031,134.209,-4.543,,,Complete,"Storage only, shelves behind paired panels"
 265,PressLeaf,C-85 wardrobe,13.031,133.821,-4.543,,,Complete,"Storage only, shelves behind paired panels"
 266,PressLeaf,C-87 wardrobe,13.031,137.889,-4.534,,,Complete,"Storage only, shelves behind paired panels"
@@ -604,7 +604,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 605,RoomLeaf,Starboard WC 79,8.330,121.482,-4.693,X563,C023 C246,Complete,Clear centre line and fitted adjoining space
 606,RoomLeaf,Starboard bath 79,8.330,122.868,-4.690,X564,C023 C247,Complete,Clear centre line and fitted adjoining space
 607,RoomLeaf,C-81,8.330,124.240,-4.687,X565,C023 C248,Complete,Clear centre line and fitted adjoining space
-608,RoomLeaf,C-83,8.330,127.460,-4.679,X566,C023 C249,Complete,Clear centre line and fitted adjoining space
+608,RoomLeaf,C-83,8.330,129.360,-4.675,X566,C044 C249,Complete,Clear centre line and fitted adjoining space
 609,RoomLeaf,C-87,8.330,138.900,-4.653,X567,C046 C253,Complete,Clear centre line and fitted adjoining space
 610,RoomLeaf,C-89,8.330,142.140,-4.634,X568,C046 C254,Complete,Clear centre line and fitted adjoining space
 611,RoomLeaf,Starboard WC 89,12.420,144.690,-4.647,X569,C256 C255,Partial,"14b paired baths, WC openings and hardware inferred"
@@ -624,9 +624,9 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 625,RoomLeaf,Starboard bath lobby 67,10.640,95.510,-4.668,X583,C229 C232,Complete,Clear centre line and fitted adjoining space
 626,RoomLeaf,Starboard wardrobe 67 aft,9.360,97.980,-4.668,X584,C231 C235,Complete,Clear centre line and fitted adjoining space
 627,RoomLeaf,Bath return 67,10.640,97.980,-4.678,X585,C232 C235,Complete,Clear centre line and fitted adjoining space
-628,RoomLeaf,Starboard WC 83,8.850,129.930,-4.677,X586,C044 C250,Complete,Clear centre line and fitted adjoining space
-629,RoomLeaf,Starboard bath 83,8.850,131.790,-4.673,X587,C044 C251,Complete,Clear centre line and fitted adjoining space
-630,RoomLeaf,C-85,8.850,133.400,-4.669,X588,C044 C252,Complete,Clear centre line and fitted adjoining space
+628,RoomLeaf,Starboard WC 83,9.650,131.890,-4.678,X586,C251 C250,Partial,"14b paired baths, WC openings and hardware inferred"
+629,RoomLeaf,Starboard bath 83,10.100,129.950,-4.686,X587,C249 C251,Partial,"14b paired baths, WC openings and hardware inferred"
+630,RoomLeaf,C-85,8.330,133.630,-4.665,X588,C044 C252,Complete,Clear centre line and fitted adjoining space
 631,RoomLeaf,C-104,-7.030,68.350,-4.389,X589,C022 C260,Complete,Clear centre line and fitted adjoining space
 632,RoomLeaf,C-106,-7.030,69.590,-4.402,X590,C022 C261,Complete,Clear centre line and fitted adjoining space
 633,RoomLeaf,C-108,-7.030,74.690,-4.457,X591,C022 C262,Complete,Clear centre line and fitted adjoining space
@@ -884,7 +884,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 885,LowerLeaf,E Deck · Third-class after cabin,-6.700,190.895,-9.797,,,Partial,"Walked in both directions, partition and fittings inferred"
 886,LowerLeaf,E Deck · Third-class after cabin,-6.700,194.085,-9.759,,,Partial,"Walked in both directions, partition and fittings inferred"
 887,LowerLeaf,E Deck · Third-class after cabin,-6.700,197.275,-9.720,,,Partial,"Walked in both directions, partition and fittings inferred"
-888,LowerLeaf,E Deck · Third-class permanent room,7.520,23.270,-9.061,,,Partial,"Walked in both directions, partition and fittings inferred"
+888,LowerLeaf,E Deck · Third-class permanent room,7.520,23.270,-9.061,X1757,E016 E042,Partial,"Walked in both directions, partition and fittings inferred"
 889,LowerLeaf,E Deck · Alternate first or second class,7.520,26.433,-9.187,,,Partial,"Walked in both directions, partition and fittings inferred"
 890,LowerLeaf,E Deck · Alternate first or second class,7.520,29.298,-9.301,,,Partial,"Walked in both directions, partition and fittings inferred"
 891,LowerLeaf,E Deck · Alternate first or second class,7.520,32.162,-9.415,,,Partial,"Walked in both directions, partition and fittings inferred"
@@ -1538,3 +1538,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1540,GlassPress392,B-37 wardrobe,6.313,45.040,-0.564,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
 1541,LowerLeaf,E Deck · Starboard gangway compartment,8.880,12.911,-8.675,X827,E010 E089,Partial,"Comparative E compartment, function unknown"
 1542,RoomLeaf,C-87 to C-89,10.210,139.540,-4.665,X1747,C253 C254,Partial,"14b private link, panel and width fitted"
+1543,RoomLeaf,Starboard bath 85,11.550,132.720,-4.692,X1750,C252 C375,Partial,"14b paired baths, WC openings and hardware inferred"
+1544,RoomLeaf,Starboard WC 85,12.420,130.750,-4.705,X1751,C375 C376,Partial,"14b paired baths, WC openings and hardware inferred"
+1545,RoomLeaf,C-85 to C-87,9.820,136.200,-4.669,X1749,C252 C253,Partial,"14b private link, panel and width fitted"
+1546,GlassPress392,B-12 wardrobe,-6.111,26.940,-0.133,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1547,GlassPress392,B-38 wardrobe,-8.417,42.967,-0.533,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1548,GlassPress392,B-11 wardrobe,6.111,26.940,-0.133,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1549,GlassPress392,B-39 wardrobe,8.417,42.967,-0.533,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1550,LowerLeaf,E Deck · E-1,8.510,17.715,-8.846,X1753,E090 E091,Partial,White Star plan · entrance position and swing fitted
+1551,LowerLeaf,E Deck · E-2,10.450,17.715,-8.860,X1754,E090 E092,Partial,White Star plan · entrance position and swing fitted
+1552,LowerLeaf,E Deck · E-3,8.510,18.585,-8.881,X1755,E090 E093,Partial,White Star plan · entrance position and swing fitted
+1553,LowerLeaf,E Deck · E-4,10.450,18.585,-8.895,X1756,E090 E094,Partial,White Star plan · entrance position and swing fitted

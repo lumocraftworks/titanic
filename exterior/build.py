@@ -450,6 +450,8 @@ returns349.install(q,routes,box,batches,deck_z)
 # Append after the last registered lower room to keep earlier R36 numbers.
 import gangway409
 gangway409.install(q,routes,box,batches,deck_z,face,skin,register,sheer,absolute)
+import branch413
+branch413.install(q,routes,box,batches,deck_z,face,skin,register,sheer,absolute)
 routes['leaves'].extend(doors29.leaves[first349:])
 import core363, prom366
 core363.outfit(q,routes,batches,deck_z)

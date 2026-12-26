@@ -235,7 +235,10 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FIREMEN','F Deck · Firemen’s inspection',0,-11.29,-.91,-.1,'f'],
  ['GREASERS','G Deck · Greasers’ inspection',0,-11.29,.91,-.1,'g'],
  ['EGATE405','E Deck · Forward starboard gangway',8.18,14.32,Math.PI/2,-.14,'E'],
+ ['BPRESS412','B-11 · Mirrored wardrobe',5.29,27.24,1.22,-.28,'B'],
+ ['EBRANCH413','E Deck · E-1 through E-4',6.85,18.15,Math.PI/2,-.09,'E'],
  ['EGANGWAY409','E Deck · Inside the starboard gangway compartment',8.88,11.32,Math.PI/2,-.15,'E'],
+ ['CLINK411','C-85 · Connecting door to C-87',9.82,135.32,Math.PI,-.35,'C'],
  ['CLINK410','C-87 · Connecting door to C-89',10.21,138.27,Math.PI,-.35,'C'],
  ['ECROSS','E Deck · Forward cross passage',0,14.32,Math.PI/2,-.09,'E'],
  ['STORES','E Deck · Stores stair',-10.28,158.64,Math.PI,-.59,'E'],
@@ -887,6 +890,11 @@ export function zone(x,y,level='W'){
  }
  if(level==='C'){
    // 407. Disambiguate the overlapping bounds using the actual diagonal.
+   const [,p,q411]=nav.bathStrips407['Starboard bath 83']
+   if(s>=p[0]&&s<=q411[0]&&x>=q411[2]&&x<=p[2]){
+     const edge=p[2]+(q411[2]-p[2])*(s-p[0])/(q411[0]-p[0])
+     return 'C Deck · Starboard bath '+(x<edge?'83':'85')
+   }
    const [,start,end]=nav.bathStrips407['Starboard bath 89']
    if(s>=start[0]&&s<=end[0]&&x>=start[1]&&x<=end[1]){
      const edge=start[1]+(end[1]-start[1])*(s-start[0])/(end[0]-start[0])
@@ -991,7 +999,7 @@ export function zone(x,y,level='W'){
  if(level==='e')return 'Forward Grand · E Deck'
  if(level==='T'&&s>=48&&s<65.8&&x> -7.65&&x<(s<62?7.65:3.3))return 'Forward Grand · Boat Deck'
  if('1234567'.includes(level))return 'Grand Staircase · half landing'
- if(((-y>48&&-y<({T:65.8,A:65.8,B:59.75,C:65.8,d:65.15,e:62.8})[level]&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:q.passenger.hallC[1]})[level])))
+ if(((-y>48&&-y<({T:65.8,A:65.8,B:59.75,C:65.8,d:65.15,e:62.8})[level]&&Math.abs(x)<({T:7.65,A:8.6,B:8.06,C:q.passenger.hallC[0],d:7.6,e:4.32})[level])||(-y>129&&-y<136.2&&Math.abs(x)<({A:9.05,B:7.35,C:x>0?8.33:q.passenger.hallC[1]})[level])))
    return (s<q.publicA.forward[0]?'Forward':'After')+' Grand · '+(level==='T'?'Boat':level.toUpperCase())+' Deck'
  if(level==='B'&&-y>q.privateB[0]&&-y<q.privateB[2])return -y<q.privateB[1]?'B Deck · boarding entrance':'B Deck · private promenade'
  if(level==='V'&&s>=209.32&&s<211.41){

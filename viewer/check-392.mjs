@@ -1,4 +1,4 @@
-// Compare the delivered six single-room pairs with both hinges in motion.
+// Compare the delivered eight single-room pairs with both hinges in motion.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Group,Scene,PerspectiveCamera,Vector3,Raycaster} from 'three'
@@ -10,11 +10,11 @@ import {mirrorPool} from './mirror220.js'
 import {stepRoute} from './promenade.js'
 
 const sys=doorSystem(nav.leaves,[],nav.obstacles)
-const list=sys.leaves.filter(d=>d.study===392)
-assert.equal(list.length,6)
-assert.equal(nav.fit392.length,22)
+const list=sys.leaves.filter(d=>d.study===392||(d.study===412&&d.ux))
+assert.equal(list.length,8)
+assert.equal(nav.fit392.length,32)
 const packs=Object.keys(fine).filter(k=>k.startsWith('room-bridge-392-'))
-assert.equal(packs.length,2)
+assert.equal(packs.length,3)
 const g=new Group(),plates=g.userData.plates220=new Set()
 const staticFit=new Map()
 let tris=0
@@ -40,8 +40,8 @@ for(const key of ['bridge',...packs]){
    }
  })
 }
-assert.equal(staticFit.size,22)
-assert.equal(g.userData.mirrorHinges.size,8)
+assert.equal(staticFit.size,32)
+assert.equal(g.userData.mirrorHinges.size,12)
 useDoorCollision(sys.blocks)
 const target=new PerspectiveCamera(68,1,.035,60)
 const ray=new Raycaster(),renderer={shadowMap:{needsUpdate:false},getRenderTarget(){},setRenderTarget(){},render(){}}

@@ -113,7 +113,7 @@ def halls(q,routes,area,solid,box,face):
                 from tandem331 import RETURN
                 area(level,RETURN,end,-width,width)
             else:
-                area(level,start,end,-width,width)
+                area(level,start,end,-width,8.33 if level=='C' and not fore else width)
             # Stair openings on A and T use decks.deck, B uses the hull grid.
             if level not in ('T','A','B'):
                 def slab(l,x,u,v):
@@ -123,6 +123,7 @@ def halls(q,routes,area,solid,box,face):
                         return
                     if fore and level=='C' and u>=59.75:
                         l,x=max(l,-7.03),min(x,7.03)
+                    if level=='C' and not fore:x=min(x,8.33)
                     if x<=l or v<=u:return
                     box('shell','deck',(l+x)/2,(u+v)/2,z-.12,x-l,v-u,.12)
                 if level=='e':

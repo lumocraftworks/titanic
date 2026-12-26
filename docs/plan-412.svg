@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 825" font-family="system-ui,sans-serif" font-size="18" fill="#153544">
+<title>Proposed B Deck furniture and tested walks in three starboard singles, forward at top</title>
+<defs>
+ <style>
+  .wall{fill:white;stroke:#304957;stroke-width:.084}
+  .fixed{fill:#eadcc8;stroke:#966f45;stroke-width:.017}
+  .table{fill:#e6a650;stroke:#854b14;stroke-width:.017}
+  .case{fill:#83c8bc;stroke:#155950;stroke-width:.017}
+  .arc{fill:#cff0e9;stroke:#155950;stroke-width:.013;stroke-dasharray:.05 .025}
+  .walk{fill:none;stroke:#295eae;stroke-width:.026;stroke-dasharray:.06 .028}
+  .leaf{fill:none;stroke:#155950;stroke-width:.028}
+ </style>
+</defs>
+<rect width="1000" height="825" fill="#faf7ed"/>
+<text x="48" y="48" font-size="29" font-weight="bold">Six single rooms  ·  Three furniture layouts</text>
+<text x="48" y="82">Starboard rooms shown   /   Forward ↑   /   Outboard →   /   Port rooms reverse the plans</text>
+<g font-weight="bold" font-size="21">
+ <text x="48" y="138">B-11   ·   paired with B-12</text>
+ <text x="355" y="138">B-15   ·   paired with B-14</text>
+ <text x="698" y="138">B-39   ·   paired with B-38</text>
+</g>
+<g transform="translate(48 178)">
+ <g transform="scale(92)">
+  <path class="wall" d="M.325 0H0V3.86H2.31V0H1.155"/>
+  <rect class="fixed" x=".115" y="1.135" width=".55" height="1.91" rx=".05"/>
+  <rect class="fixed" x=".5" y="3.205" width=".66" height=".49"/>
+  <rect class="fixed" x="1.34" y="1.545" width=".8" height="1.97" rx=".05"/>
+  <rect class="table" x="1.2759" y=".06" width=".8382" height=".46"/>
+  <rect class="case" x="1.726" y=".7098" width=".51" height=".6604"/>
+  <path class="arc" d="M1.751 1.329A.578 .578 0 0 1 1.173 .751H1.751Z"/>
+  <path class="leaf" d="M1.751 .751H1.173"/>
+  <path class="walk" d="M.74 -.21V.72H.93V1.34H.99V2.62"/>
+ </g>
+ <text transform="translate(41 222) rotate(-90)">Settee</text>
+ <text x="145" y="241">Bed</text>
+ <text x="53" y="324">Basin</text>
+ <text y="396">A 60 mm turn inboard</text>
+ <text y="421">clears the open door.</text>
+</g>
+<g transform="translate(355 178)">
+ <g transform="scale(92)">
+  <path class="wall" d="M.315 0H0V3.86H2.86V1.22H1.72V0H1.145"/>
+  <rect class="fixed" x=".115" y="1.135" width=".55" height="1.91" rx=".05"/>
+  <rect class="fixed" x="1.03" y="3.205" width=".66" height=".49"/>
+  <rect class="fixed" x="1.87" y="1.545" width=".8" height="1.97" rx=".05"/>
+  <rect class="table" x="1.208" y=".2009" width=".46" height=".8382"/>
+  <path class="walk" d="M.73 -.21V.72H.98V2.62"/>
+ </g>
+ <text x="187" y="42">B-17</text>
+ <text x="187" y="64">return</text>
+ <text transform="translate(41 222) rotate(-90)">Settee</text>
+ <text x="193" y="241">Bed</text>
+ <text x="100" y="324">Basin</text>
+ <text y="396">Only the dressing table</text>
+ <text y="421">fits on this return.</text>
+</g>
+<g transform="translate(698 178)">
+ <g transform="scale(92)">
+  <path class="wall" d="M.30 0H0V5.2366H3.15M3.15 4.3672H2.68V0H1.16"/>
+  <rect class="fixed" x="1.975" y=".265" width=".59" height="1.95" rx=".05"/>
+  <rect class="fixed" x=".1" y="2.6472" width=".52" height=".66"/>
+  <rect class="fixed" x=".1" y="3.4372" width="1.97" height=".8" rx=".05"/>
+  <rect class="table" x=".047" y="1.769" width=".46" height=".8382"/>
+  <rect class="case" x="1.2373" y=".052" width=".6604" height=".51"/>
+  <path class="arc" d="M1.2785 .537A.578 .578 0 0 0 1.8565 1.115V.537Z"/>
+  <path class="leaf" d="M1.8565 .537V1.115"/>
+  <path class="walk" d="M.73 -.21V1.16H1.17V2.78H2.37V4.8H3.10"/>
+ </g>
+ <text transform="translate(214 151) rotate(-90)">Settee</text>
+ <text transform="translate(38 300) rotate(-90)">Basin</text>
+ <text x="84" y="359">Bed</text>
+ <text x="10" y="447">To the window →</text>
+</g>
+<path d="M47 698H953" stroke="#acb6ae"/>
+<rect x="48" y="724" width="26" height="19" fill="#83c8bc"/>
+<text x="84" y="740">Wardrobe and swing</text>
+<rect x="315" y="724" width="26" height="19" fill="#e6a650"/>
+<text x="351" y="740">Dressing table</text>
+<path d="M538 734H582" stroke="#295eae" stroke-width="3" stroke-dasharray="6 3"/>
+<text x="592" y="740">Walk</text>
+<path d="M792 733H884M792 726V740M884 726V740" stroke="#153544" stroke-width="2"/>
+<text x="896" y="740">1 m</text>
+<text x="48" y="787">Model positions are estimates. The B-39 route continues beyond the cropped plan to the ship’s side.</text>
+</svg>

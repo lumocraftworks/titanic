@@ -375,6 +375,22 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            # 411. Protect the two cabin swings and the diagonal bath approaches.
+            if n in (83,85):
+                fixed('Bed',12.485,b-.52,1.97,.84,1,1)
+                fixed('Basin',13.23,a+.465,.48,.73,-1,0)
+                if n==83:
+                    fixed('Bed',8.85,127.865,.84,1.97,1,0)
+                    fixed('Press',13.215,128.55,.51,.79,-1,0)
+                    fixed('Desk',9.97,127.11,.89,.46,-1,1)
+                    fixed('Seat',11.42,128.13,.49,.49,-1,0)
+                else:
+                    fixed('Bed',10.91,135.115,.84,1.97,-1,0)
+                    fixed('Press',13.215,134.015,.51,.79,-1,0)
+                    fixed('Seat',13.225,134.765,.49,.49,-1,0)
+                    fixed('Desk',8.66,134.76,.46,.89,1,0)
+                    fixed('Sofa',10.135,133.15,1.68,.66,-1,1)
+                return
             # 404. Keep the approaches to the connecting and private
             # bath doors clear. The two presses stay between the lights.
             if n in (87,89):
@@ -532,7 +548,7 @@ def furnish(nav,batches,deck):
     nav['upper29']=[]
     loose(nav,batches,deck,nav['fit28'],'C')
     # Threshold plates and door stops. Leave the swing clear in inspection mode.
-    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410']]:
+    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411']]:
         d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
         d.box('buff',0,0,.003,width,.145,.009,True)
         for j in [-1,1]:

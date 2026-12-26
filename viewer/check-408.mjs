@@ -1,63 +1,14 @@
 // Inspect the delivered side-wall wardrobes with the original settees in place.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {BufferGeometry,Float32BufferAttribute,Group,Matrix4,Scene,PerspectiveCamera,Raycaster,Vector3} from 'three'
-import {MeshBVH} from 'three-mesh-bvh'
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {Matrix4,Scene,PerspectiveCamera,Raycaster,Vector3} from 'three'
 import {floor,p,nav,useDoorCollision,clear} from './walk.js'
-import {doorSystem} from './doors.js'
+import {fixtureAudit,measure,hinge} from './fixture-audit.mjs'
 import {mirrorPool} from './mirror220.js'
 import {stepRoute} from './promenade.js'
 
-const sys=doorSystem(nav.leaves,[],nav.obstacles)
-const group=new Group(),plates=group.userData.plates220=new Set()
+const {sys,group,moving,fixed}=await fixtureAudit('room-bridge-392-8')
 const cabinets=sys.leaves.filter(d=>d.study===408)
 assert.deepEqual(cabinets.map(d=>d.label).sort(),['B-36 wardrobe','B-37 wardrobe'])
-const fixtures=[]
-for(const key of ['bridge','fine-bridge','room-bridge-392-8']){
- const b=readFileSync('dist/form/'+key+'.glb')
- const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')
- scene.updateMatrixWorld(true)
- scene.traverse(o=>{
-   if(!o.isMesh)return
-   const name=o.userData.name
-   if(!/\.ForwardLeaf\.|\.GlassPress392\.|\.Wardrobe392\.|\.Settee386\.|\.Accommodation.Sofa.B\./.test(name))return
-   const geo=o.geometry.clone().applyMatrix4(o.matrixWorld)
-   plates.add(name)
-   if(sys.bind(group,name,geo,o.material))return
-   fixtures.push([name.includes('.Wardrobe392.')?'Wardrobe':'Sofa',(geo.index?geo.toNonIndexed():geo).attributes.position.array])
- })
-}
-function geometry(v,count){
- if(count)assert.equal(v.length,9*count)
- else assert(v.length>=9*304)
- const geo=new BufferGeometry()
- geo.setAttribute('position',new Float32BufferAttribute(v,3))
- geo.boundsTree=new MeshBVH(geo)
- return geo
-}
-function measure(a,b,transform=new Matrix4()){
- return a.boundsTree.closestPointToGeometry(b,transform).distance
-}
-function hinge(d,i){
- return new Matrix4().makeTranslation(d.hx,0,d.hs)
-   .multiply(new Matrix4().makeRotationY(d.turn*i*Math.PI/360))
-   .multiply(new Matrix4().makeTranslation(-d.hx,0,-d.hs))
-}
-function moving(d,count){
- const vertices=[]
- for(const {ranges,original} of group.userData.doors)for(const r of ranges)
-   if(r.leaf===d)vertices.push(...original.subarray(r.start,r.end))
- return geometry(vertices,count)
-}
-function fixed([,kind,x,s,w,h],count){
- const vertices=[]
- for(const [type,v] of fixtures)if(type===kind)for(let i=0;i<v.length;i+=9){
-   const u=(v[i]+v[i+3]+v[i+6])/3,t=(v[i+2]+v[i+5]+v[i+8])/3
-   if(Math.abs(u-x)<w/2+.045&&Math.abs(t-s)<h/2+.045)vertices.push(...v.subarray(i,i+9))
- }
- return geometry(vertices,count)
-}
 useDoorCollision(sys.blocks)
 const camera=new PerspectiveCamera(68,1,.035,60),ray=new Raycaster()
 const renderer={shadowMap:{needsUpdate:false},getRenderTarget(){},setRenderTarget(){},render(){}}

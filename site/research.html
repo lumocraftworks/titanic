@@ -25,7 +25,7 @@ mark{background:#f1d8a7;color:#112832}
 <label>Study<select><option value="">All studies</option><option value="0">Source register</option></select></label>
 <button type="reset">Clear</button>
 </form>
-<div class="summary"><strong role="status"></strong><a href="?s=0">Browse source register</a></div>
+<div class="summary"><strong role="status"></strong><a href="reuse.html">Object reuse</a><a href="?s=0">Browse source register</a></div>
 <p id="empty" hidden>No results. Try fewer words or clear the filters.</p>
 <ul></ul><a class="back" href="#top">Back to top ↑</a>
 </main>
@@ -98,6 +98,7 @@ function show(s,terms){
  const filepath='/docs/'+s.slug+'.md'
  add(refs,'a','Read study',repo+'/blob/'+s.revisions[0]+filepath)
  if(s.diagram)add(refs,'a',s.sprint===291?'Open cabin plan':s.sprint===294?'Trace the E Deck stair':s.sprint===292?'Compare stair flights':'Open diagram',s.diagram)
+ if(s.sprint===414)add(refs,'a','Search object reuse','reuse.html')
  if(s.view)add(refs,'a','View aboard ↗','../explore/?'+s.view)
  for(const n of s.links)if(numbers.has(n))add(refs,'a','Later study '+n,'?s='+n)
  const details=add(row,'details','')

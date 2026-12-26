@@ -888,7 +888,7 @@ X562,threshold,C-79,model · 14b · inferred,0.86,C023 C245,1,C,118.23,8.33,
 X563,threshold,Starboard WC 79,model · 14b · inferred,0.86,C023 C246,1,C,121.4825,8.33,
 X564,threshold,Starboard bath 79,model · 14b · inferred,0.86,C023 C247,1,C,122.8675,8.33,
 X565,threshold,C-81,model · 14b · inferred,0.86,C023 C248,1,C,124.24,8.33,
-X566,threshold,C-83,model · 14b · inferred,0.86,C023 C249,1,C,127.46,8.33,
+X566,threshold,C-83,model · 14b · inferred,0.86,C044 C249,1,C,129.36,8.33,
 X567,threshold,C-87,model · 14b · inferred,0.86,C046 C253,1,C,138.9,8.33,
 X568,threshold,C-89,model · 14b · inferred,0.86,C046 C254,1,C,142.14,8.33,
 X569,threshold,Starboard WC 89,model · 14b · inferred,0.66,C256 C255,1,C,144.69,12.42,
@@ -908,9 +908,9 @@ X582,threshold,Starboard wardrobe 67 fore,model · 14b · inferred,0.86,C229 C23
 X583,threshold,Starboard bath lobby 67,model · 14b · inferred,0.86,C229 C232,1,C,95.51,10.64,
 X584,threshold,Starboard wardrobe 67 aft,model · 14b · inferred,0.86,C231 C235,1,C,97.98,9.36,
 X585,threshold,Bath return 67,model · 14b · inferred,0.86,C232 C235,1,C,97.98,10.64,
-X586,threshold,Starboard WC 83,model · 14b · inferred,0.86,C044 C250,1,C,129.93,8.85,
-X587,threshold,Starboard bath 83,model · 14b · inferred,0.86,C044 C251,1,C,131.79,8.85,
-X588,threshold,C-85,model · 14b · inferred,0.86,C044 C252,1,C,133.4,8.85,
+X586,threshold,Starboard WC 83,model · 14b · inferred,0.66,C251 C250,1,C,131.89,9.65,
+X587,threshold,Starboard bath 83,model · 14b · inferred,0.86,C249 C251,1,C,129.95,10.1,
+X588,threshold,C-85,model · 14b · inferred,0.86,C044 C252,1,C,133.63,8.33,
 X589,threshold,C-104,model · 14b · inferred,0.86,C022 C260,1,C,68.35,-7.03,
 X590,threshold,C-106,model · 14b · inferred,0.86,C022 C261,1,C,69.59,-7.03,
 X591,threshold,C-108,model · 14b · inferred,0.86,C022 C262,1,C,74.69,-7.03,
@@ -1391,7 +1391,7 @@ X1064,door,D Deck · Port after stair return,model · comparative D plan · swin
 X1065,door,D Deck · Starboard after stair return,model · comparative D plan · swing and width inferred,0.86,D056 D057,1,D,208.58,4.4,V
 X1066,review,Stern centre enclosure · closure unresolved,Comparative D plate · no through door established,,D058 D059,1,D,216.02,0,
 X1067,door,Trimmers’ watch · forward,inferred,,E002 E003,1,E,-16.35,-2.97,
-X1068,door,Third-class permanent rooms,inferred,,E042 E010,1,E,15.7,10.76,
+X1068,review,Former gangway to forward cabin estimate,White Star 004 and comparative E · solid end wall,,E010 E092,1,E,15.7,10.76,
 X1069,review,Reciprocating engine access,casing overlap · no through route established,,E060 E061,1,E,122.5,0.8477,
 X1070,review,Reciprocating engine access,casing overlap · no through route established,,E062 E063,1,E,125.0908,1.5777,
 X1071,review,Turbine access and sanitary rooms,casing overlap · no through route established,,E064 E065,1,E,146.8,0.8477,
@@ -2096,3 +2096,12 @@ X1745,threshold,Starboard bath 91,model · 14b · inferred,0.86,C257 C373,1,C,14
 X1746,threshold,Starboard WC 91,model · 14b · inferred,0.66,C373 C374,1,C,143.64,9.65,
 X1747,door,C-87 to C-89,14b · private interconnection · centre and width fitted,0.76,C253 C254,1,C,139.54,10.21,C
 X1748,open edge,Aisle beside forward starboard stairs,Model · existing washroom approach · boundary inferred,,E009 E010,1,E,12.96,4.43,E
+X1749,door,C-85 to C-87,14b · private interconnection · centre and width fitted,0.76,C252 C253,1,C,136.2,9.82,C
+X1750,threshold,Starboard bath 85,model · 14b · inferred,0.86,C252 C375,1,C,132.72,11.55,
+X1751,threshold,Starboard WC 85,model · 14b · inferred,0.66,C375 C376,1,C,130.75,12.42,
+X1752,open edge,E-1 to E-4 branch mouth,White Star 004 · estimated width,0.796,E016 E090,1,E,18.15,7.52,E
+X1753,door,E Deck · E-1,White Star 004 · comparative E · fit inferred,0.82,E090 E091,1,E,17.715,8.51,E
+X1754,door,E Deck · E-2,White Star 004 · comparative E · fit inferred,0.82,E090 E092,1,E,17.715,10.45,E
+X1755,door,E Deck · E-3,White Star 004 · comparative E · fit inferred,0.82,E090 E093,1,E,18.585,8.51,E
+X1756,door,E Deck · E-4,White Star 004 · comparative E · fit inferred,0.82,E090 E094,1,E,18.585,10.45,E
+X1757,door,E Deck · Third-class permanent room,Model · R36-128 doorway inferred,0.86,E016 E042,1,E,23.27,7.52,E

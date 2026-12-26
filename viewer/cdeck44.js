@@ -67,7 +67,10 @@ export function cDeckPaths(nav,q){
     add([lane,at],[8.87,at],[8.87,bend],[9.68,bend],[9.68,turn],[10.64,turn],[10.64,s],[x,s])
    }else if(name in nav.bathStrips407){
     // Walk through the associated cabin and turn clear of the open WC leaf.
-    const line=name.endsWith('89')
+    const line=number===83?[[lane,entrance(83)],[10.10,entrance(83)],[10.10,130.43],[10.10,131.02],[9.65,131.02]]
+     : number===85?[[lane,entrance(85)],[8.81,entrance(85)],[8.81,133.82],[11.55,133.82],
+        [11.55,132.24],[11.55,131.635],[12.42,131.635]]
+     : name.endsWith('89')
      ? [[lane,entrance(89)],[9.50,entrance(89)],[9.50,141.66],[11.75,141.66],
         [11.75,143.24],[11.75,143.40],[12.42,143.40]]
      : [[lane,entrance(91)],[9.95,entrance(91)],[9.95,145.02],[9.95,144.37],[9.65,144.37]]

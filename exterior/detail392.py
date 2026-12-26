@@ -1,4 +1,4 @@
-"""Single-room furniture. Olympic sale lots 297/300 for widths, fig 108 for table."""
+"""Single-room furniture. Olympic lots 273 and 297/300 for widths, fig 108 for table."""
 from fittings import Parts
 from detail33 import seat,turn
 from doors29 import leaves,record
@@ -70,7 +70,9 @@ def table(p,deck):
 
 def furnish(batches,nav,deck,name,inventory):
     narrow=name in ('B-18','B-19','B-24','B-25','B-30','B-31','B-36','B-37')
-    if not narrow and name not in ('B-20','B-21','B-26','B-27','B-32','B-33'):return
+    forward=name in ('B-11','B-12','B-14','B-15')
+    window_return=name in ('B-38','B-39')
+    if not (narrow or forward or window_return) and name not in ('B-20','B-21','B-26','B-27','B-32','B-33'):return
     leaf,=[d for d in leaves if d['label']==name and d['family']=='ForwardLeaf']
     x,s=leaf['x'],leaf['s']
     hand=1 if x>0 else -1
@@ -79,17 +81,28 @@ def furnish(batches,nav,deck,name,inventory):
     direction=1 if ss>s else -1
     edge=abs(x)+(leaf['w']+.035)/2
     span=abs(sx)-sw/2-edge
-    assert abs(span-(.625 if narrow else .815))<.00001,name
     section='room-bridge-392-'+str(int(s//5))
     def item(kind,X,S,w,h,axis):
         nav.setdefault('fit392',[]).append([name,kind,X,S,w,h])
         nav['obstacles'].append(['B',S-h/2,S+h/2,X-w/2,X+w/2])
         return Parts(batches,kind+'392',section,(X,S,deck(X,S,'B')),axis)
+    # Study 412. The bed runs fore and aft here. Keep the mirror door
+    # forward-hinged and the table across the forward partition.
+    if name in ('B-11','B-12'):
+        case=item('Wardrobe',hand*6.341,26.94,.510,.6604,(0,-hand))
+        wardrobe(case,name,hand>0,study=412)
+        table(item('Dresser',hand*6.055,26.19,.8382,.460,(-1,0)),deck)
+        return
+    if name in ('B-14','B-15'):
+        # The return beside B-16/17 can take the table alone.
+        table(item('Dresser',hand*8.108,26.52,.460,.8382,(0,-hand)),deck)
+        return
+    assert abs(span-(.625 if narrow else .815))<.00001,name
     # Study 406. Retain the 33-inch dresser alongside the basin.
     # The 26-inch wardrobe cannot fit the narrower entrance wall.
     if not narrow:
         case=item('Wardrobe',hand*(edge+span/2),s+direction*.307,.6604,.510,(-direction,0))
-        wardrobe(case,name,case.axis.x==hand)
+        wardrobe(case,name,case.axis.x==hand,study=412 if window_return else 392)
     centre=bs-direction*(bh/2+.04+.8382/2)
     table(item('Dresser',hand*(4.637 if narrow else 7.127),centre,.460,.8382,(0,hand)),deck)
     # Study 408. These longer cabins have room aft of the settee.

@@ -89,9 +89,13 @@ grand261['strip'].sort()
 # 407. Retain the original two rectangles for the adjacency inference pass.
 # Fit the surveyed diagonal and extra rooms after existing IDs are allocated.
 import baths407 as bath407
-extra407=(bath407.B91,bath407.WC91)
+extra407=(bath407.B91,bath407.WC91,bath407.B85,bath407.WC85)
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     if label in extra407:continue
+    if label==bath407.WC83:a,b,l,r=129,130.86,8.85,13.57
+    if label==bath407.B83:a,b,l,r=130.86,132.72,8.85,13.57
+    if label=='C-83':b=129
+    if label=='C-85':l=8.85
     if label==bath407.WC89:a,b,l,r=142.76,144.13,8.33,13.57
     if label==bath407.B89:a,b,l,r=144.13,145.5,8.33,13.57
     add('C',a,b,l,r,k,label)
@@ -157,6 +161,8 @@ staff396['returnBox']=[a,b,l,r]
 staff396['strip'].extend([[t,l,r,round(floor('C',t),4)] for t in (a,b-.0001)])
 staff396['strip'].sort()
 links=connections(q,nav,layout)
+for n411,t411,x411 in [(566,127.46,8.33),(586,129.93,8.85),(587,131.79,8.85),(588,133.4,8.85)]:
+    links[n411-1].update(points=[['C',t411,x411]],width=.86)
 for i407,s407 in ((569,143.445),(570,144.815)):
     links[i407-1].update(points=[['C',s407,8.33]],width=.86)
 # Preserve the original seed for the inferred links so later IDs are stable.
@@ -1510,13 +1516,11 @@ for i405 in (981,1015):
                    grade='Inquiry · closed gangway · centre and fittings inferred')
 # Study 407. Non-overlapping primary rectangles for survey sampling.
 # The two strips extend to opposite sides of the same oblique wall.
-for key407,number407,owner407,label407 in (
-        ('C255',569,'C256',bath407.WC89),('C256',570,'C254',bath407.B89),
-        ('C373',1745,'C257',bath407.B91),('C374',1746,'C373',bath407.WC91)):
+def fit_bath(key407,number407,owner407,label407):
     rows407=nav['bathStrips407'][label407]
     first407,last407=rows407[0],rows407[-1]
-    if label407==bath407.B89:last407=rows407[1]
-    if label407==bath407.B91:first407=rows407[1]
+    if label407 in (bath407.B89,bath407.B83):last407=rows407[1]
+    if label407 in (bath407.B91,bath407.B85):first407=rows407[1]
     box407=[first407[0],last407[0],first407[1],last407[2]]
     if label407 in extra407:
         assert key407 not in byid and len(links)+1==number407
@@ -1532,6 +1536,10 @@ for key407,number407,owner407,label407 in (
                    grade='14b · WC doorway inferred' if 'WC' in label407 else '14b · private bath · diagonal fitted')
     gate407,=[d for d in nav['roomDoors'] if d[4]==label407]
     item407.update(points=[gate407[:3]],width=gate407[3],spaces=[owner407,key407])
+for key407,number407,owner407,label407 in (
+        ('C255',569,'C256',bath407.WC89),('C256',570,'C254',bath407.B89),
+        ('C373',1745,'C257',bath407.B91),('C374',1746,'C373',bath407.WC91)):
+    fit_bath(key407,number407,owner407,label407)
 # Study 410. Append after the baths, without changing earlier X numbers.
 k410,s410,x410,w410,label410,axis410=nav['link410']
 assert byid['C253']['box'][1]==s410==byid['C254']['box'][0]
@@ -1557,6 +1565,62 @@ assert len(links)==1747
 links.append(dict(id='X1748',kind='open edge',name='Aisle beside forward starboard stairs',
                   spaces=['E009','E010'],points=[['E',12.96,4.43,'E']],width=None,
                   grade='Model · existing washroom approach · boundary inferred'))
+# Study 411. Starboard lining continuous through the after landing.
+for key411,edge411,v411 in [('C044',3,8.33),('C249',1,bath407.F),('C252',2,8.33)]:
+    room411=byid[key411]
+    room411['box'][edge411]=v411
+    if edge411==1:
+        room411['strip'][-1][0]=v411
+    else:
+        for row411 in room411['strip']:row411[edge411-1]=v411
+    room411['grade']='14b · starboard lining and entries fitted'
+for num411,key411 in [(566,'C249'),(588,'C252')]:
+    gate411,=[d for d in nav['roomDoors'] if d[4]==byid[key411]['name']]
+    links[num411-1].update(points=[gate411[:3]],width=gate411[3],spaces=['C044',key411])
+k411,s411,x411,w411,label411,_=nav['link411']
+assert len(links)==1748
+links.append(dict(id='X1749',kind='door',name=label411,spaces=['C252','C253'],
+                  points=[[k411,s411,x411,k411]],width=w411,
+                  grade='14b · private interconnection · centre and width fitted'))
+fit_bath('C250',586,'C251',bath407.WC83)
+fit_bath('C251',587,'C249',bath407.B83)
+fit_bath('C375',1750,'C252',bath407.B85)
+fit_bath('C376',1751,'C375',bath407.WC85)
+# Study 413. E-1 through E-4. Keep the old gangway estimate for review.
+assert len(links)==1751
+centre413,front413,back413,jog413=nav['eBranch413']
+fit282(42,(21.62,24.92,7.52,11.8),name='Forward passenger reservation · R36-128',deck='E')
+byid['E042']['grade']='Provisional fit · identity and arrangement unresolved'
+link413=links[1067]
+assert link413['id']=='X1068'
+link413.update(kind='review',name='Former gangway to forward cabin estimate',spaces=['E010','E092'],
+               grade='White Star 004 and comparative E · solid end wall')
+add('E',front413,back413,7.52,11.56,'R','E-1 to E-4 branch')
+byid['E090']=spaces[-1]
+assert byid['E090']['id']=='E090'
+byid['E090']['grade']='White Star 004 · width and axis inferred'
+links.append(dict(id='X1752',kind='open edge',name='E-1 to E-4 branch mouth',spaces=['E016','E090'],
+                  points=[['E',centre413,7.52,'E']],width=round(back413-front413-.074,4),
+                  grade='White Star 004 · estimated width'))
+for n413 in range(1,5):
+    k413,a413,b413,l413,r413,label413=nav['lowerRooms'][318+n413]
+    assert k413=='E' and label413==f'E Deck · E-{n413}'
+    add('E',a413,b413,l413,r413,'C',f'E-{n413}')
+    o413=spaces[-1]
+    key413=o413['id']
+    assert key413==f'E{90+n413:03}'
+    byid[key413]=o413
+    o413['grade']='White Star 004 · numbered cabin · boundaries and door swing inferred'
+    if n413>2:
+        div413=nav['lowerRooms'][321][4]
+        o413['strip']=[[u,l413 if n413==3 else x,x if n413==3 else r413,round(floor('E',u),4)]
+                      for u,x in [(a413,div413),*jog413,(b413,jog413[-1][1])]]
+    leaf413,=[d for d in nav['leaves'] if d['label']==label413]
+    links.append(dict(id=f'X{1752+n413}',kind='door',name=label413,spaces=['E090',key413],
+                      points=[['E',round(leaf413['s'],4),round(leaf413['x'],4),'E']],width=.82,
+                      grade='White Star 004 · comparative E · fit inferred'))
+links.append(dict(id='X1757',kind='door',name=nav['lowerRooms'][127][5],spaces=['E016','E042'],
+                  points=[['E',23.27,7.52,'E']],width=.86,grade='Model · R36-128 doorway inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

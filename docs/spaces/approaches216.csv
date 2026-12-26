@@ -132,7 +132,7 @@ X1007,1,F,shell,F052,Coal · starboard,model · closed,Closed hull fitting
 X1008,1,E,shell,E045,Ash · starboard,model · closed,Closed hull fitting
 X1009,1,E,shell,E046,Ash · starboard,model · closed,Closed hull fitting
 X1015,1,E,shell,E010,Gangway · starboard,inferred,Confirm shell opening
-X1068,1,E,door,E042 E010,Third-class permanent rooms,inferred,Check leaf and adjoining partitions
+X1068,1,E,review,E010 E092,Former gangway to forward cabin estimate,White Star sheet 004 · continuous wall,Closed wall · study 413
 X1069,1,E,review,E060 E061,Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
 X1070,1,E,review,E062 E063,Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
 X1071,1,E,review,E064 E065,Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison

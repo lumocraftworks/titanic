@@ -24,6 +24,10 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     assert [p[0] for p in ports]==[10.70,10.75,12.55],ports
     split=11.64
     cells=[(FORE,split,0,1.10),(FORE,split,1.10,HEAD),(split,DOOR,0,HEAD)]
+    reveals(ports,cells,SIDE,q,skin,sheer,deck,absolute)
+
+def reveals(ports,cells,side,q,skin,sheer,deck,absolute):
+    from passage import height
     for (s,h,D),(a,b,lo,hi) in zip(ports,cells):
         z=sheer(s)+h
         r=1.14*.383*D
@@ -32,10 +36,10 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
             u,v=cos(i*tau/24),sin(i*tau/24)
             size=max(abs(u),abs(v))
             station=(a+b)/2+(b-a)/2*u/size
-            edge=(SIDE,station,deck(SIDE,station,'E')+(lo+hi+(hi-lo)*v/size)/2)
+            edge=(side,station,deck(side,station,'E')+height(q,station)-q.levels['E']+(lo+hi+(hi-lo)*v/size)/2)
             lip=(skin.x(s+r*u,z+r*v)-.036,s+r*u,z+r*v)
-            assert lip[0]>SIDE+.05
-            def rim(R,depth):return SIDE-depth,s+R*u,z+R*v
+            assert lip[0]>side+.05
+            def rim(R,depth):return side-depth,s+R*u,z+R*v
             rows.append([lip,rim(r+.020,0),rim(r+.028,.014),rim(r+.047,0),edge])
         for left,right in zip(rows[-1:]+rows[:-1],rows):
             for j,material in enumerate(('chalk','iron','iron','chalk')):
