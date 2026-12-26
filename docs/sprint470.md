@@ -1,5 +1,7 @@
 # 470 · Two G Deck doors against the berth fronts
 
+> [Studies 480](sprint480.md) and [482](sprint482.md) replace the earlier six-room trial beside No. 2. This page records the previous arrangement.
+
 [Inspect the starboard middle room](https://rmstitanic.app/explore/?start=GBUNK470). Open the door fully and look at the forward stack. The opposite side of the ship has similar cabins, but the trim on the two faces of each door projects by different amounts.
 
 ![The three starboard rooms, showing the two adjusted stacks and the open doors](plan-470.svg)

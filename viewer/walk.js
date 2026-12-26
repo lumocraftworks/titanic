@@ -469,7 +469,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['JAMB116','G Deck · Starboard threshold',4.55,180.74,Math.PI/2,-.04,'n'],
  ['CALL117','C-120 · Bedside fittings',-1.3,93.9,.94,-.25,'C'],
  ['SEAT118','Turbine room · After pump foundations',-3.86,156.40,-1.65,.31,'ER'],
- ['BUNK119','G Deck · Forward third-class berth',5.32,2.89,Math.PI/2,-.32,'g'],
+ ['BUNK119','G Deck · Forward third-class berth',4.145,1.75,Math.PI,-.22,'g'],
  ['BATH120','C-113 · Private bath',2.59,96.08,-2.21,-1.03,'C'],
  ['CALL121','C-46 · Bedside and port light',-12.1,58.4,-2.42,-.28,'C'],
  ['SHAFT122','Port shaft tunnel · Isolated inspection',-1.4,184.65,2.07,-.12,'ER'],
@@ -497,7 +497,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['DUAL168','Dual air pump · Beam drive',3.89,146.93,2.55,.75,'ER'],
  ['CENTRE169','E Deck · Centreline return',-1.38,210.1,2.32,-.14,'N'],
  ['COURT175','G Deck · Court side passage',-5.98,14.235,-Math.PI/2,-.13,'g'],
- ['HATCH176','G Deck · No. 2 hatch sleeping bay',5.32,2.89,Math.PI/2,-.32,'g'],
+ ['HATCH176','G Deck · No. 2 hatch sleeping bay',4.145,1.75,Math.PI,-.22,'g'],
  ['PAIR177','Main feed pumps · Paired controls',10.66,121.665,1.571,-.28,'ER'],
  ['DRIVE217','Port wing · Hall bearings',-11.89,134.81,1.02,-.48,'ER'],
  ['STERN216','E Deck · Aft approach',-4.27,206.52,-.14,-.15,'N'],
@@ -538,6 +538,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['GHATCH480','G Deck · No. 2 hatch branch',5.56,3.335,Math.PI/2,-.12,'g'],
+ ['GSPUR481','G Deck · Port spur light',-5.56,3.55,-1.5833,-.05951,'g'],
+ ['BUNK482','G Deck · Aft transverse berth',7.45,5,Math.PI,-.25,'g'],
  ['GCAB476','G Deck · Forward six cabins',-4.56,-5.53,-.94,-.06,'g'],
  ['GPORT477','G Deck · Port stern cabin light',-3.86,201,-Math.PI/2,-.03238,'i'],
  ['GCLEAR478','G Deck · Port court cabin door',-9.406,14.235,Math.PI,-.35,'g'],
@@ -545,8 +548,8 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['GPOST473','G Deck · Sea post office light',7.35,15.70,1.46733,-.07689,'g'],
  ['GBED474','G Deck · Central cabin bunks',-3.07,-4.16,Math.PI,-.36,'g'],
  ['GCROSS468','G Deck · No. 2 hatch crossing',4.23,-.33,-Math.PI/2,0,'g'],
- ['GPORT469','G Deck · Port cabin light',-5.28,.27,-1.57623,-.05741,'g'],
- ['GBUNK470','G Deck · Starboard bunk clearance',6.20,2.89,-.84,-.35,'g'],
+ ['GPORT469','G Deck · Port cabin light',-6.875,.25,-Math.PI/2,-.10395,'g'],
+ ['GBUNK470','G Deck · Starboard bunk clearance',7.10,1.46,0,-.25,'g'],
  ['FCROSS464','F Deck · No. 2 hatch crossing',4.23,-.30,-Math.PI/2,0,'f'],
  ['FPORT465','F Deck · Port cabin light',-6.20,.25,-Math.PI/2,-.05394,'f'],
  ['FSTAND466','F Deck · Port washstand',-6.93,8.32,0,-.36,'f'],
@@ -847,7 +850,8 @@ export function zone(x,y,level='W'){
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
  if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-6.48&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
- if(level==='g'&&s>=-.78&&s<=.115&&ax<=4.95)return 'G Deck · No. 2 hatch crossing · inferred'
+ if(level==='g'&&s>=-.78&&s<=.115&&ax<=5.99)return 'G Deck · No. 2 hatch crossing · inferred'
+ if(level==='g'&&((s>.115&&s<3.82&&ax>5.12&&ax<5.99)||(s>2.85&&s<3.82&&ax>=5.99&&ax<8.6)))return 'G Deck · No. 2 hatch branch · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'
  if(level==='E'&&s>=-5.58&&s< -4.20&&x>=-3.80&&x<3.29)return 'E Deck · Seamen’s approach · inferred'
@@ -1500,6 +1504,7 @@ export function guidance(pos){
  }
  if(label.startsWith('E Deck · Seamen’s quarters'))return 'Forward to the door · turn to starboard to reach the stairs'
  if(label.startsWith('G Deck · Central cabin passage'))return 'Starboard to the stairs · port then aft for No. 2 hatch'
+ if(label.startsWith('G Deck · No. 2 hatch branch'))return 'Follow the passage forward to the crossing and starboard stairs'
  if(label.startsWith('G Deck · No. 2 hatch crossing'))return 'Forward starboard to climb to F · turn aft for either cabin aisle'
  if(label.startsWith('F Deck · No. 2 hatch crossing'))return 'Forward starboard for the stairs · cross to port for the cabins'
  if(label.startsWith('E Deck · Seamen’s approach'))return 'Aft through the door for the seamen · starboard for the stairs'

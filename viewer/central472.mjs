@@ -21,7 +21,7 @@ for(const region of ['shell','bow','well']){
    if(/\.LowerLeaf\./.test(o.userData.name)&&sys.bind(moving,o.userData.name,o.geometry,o.material))return
    o.geometry.computeBoundingBox()
    const m=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)
-   if(m.min.x>7||m.max.x< -7||m.max.z< -9||m.min.z>1||m.min.y> -10||m.max.y< -14)return
+   if(m.min.x>9||m.max.x< -9||m.max.z< -9||m.min.z>7||m.min.y> -10||m.max.y< -14)return
    o.material.side=DoubleSide
    o.geometry.boundsTree=new MeshBVH(o.geometry)
    o.raycast=acceleratedRaycast
@@ -82,7 +82,9 @@ export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,ext
  const close=(a,b)=>assert(Math.abs(a-b)<.001,[a,b])
  const keys=atlas.spaces.filter(r=>r.deck==='G'&&!numbers.includes(r.id)).map(r=>r.id)
  for(const [j,key] of numbers.entries()){
-  const [level,a,b,l,r,label]=nav.lowerRooms[roomStart-1+j]
+  const row=Array.isArray(roomStart)?roomStart[j]:roomStart+j
+  const entry=Array.isArray(linkStart)?linkStart[j]:linkStart+j
+  const [level,a,b,l,r,label]=nav.lowerRooms[row-1]
   assert.equal(label,title)
   assert.deepEqual(room(key).box,[a,b,l,r])
   for(const id of keys){
@@ -91,17 +93,17 @@ export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,ext
       assert(Math.min(v,b)-Math.max(u,a)<.001||Math.min(R,r)-Math.max(L,l)<.001,[key,id])
   }
   keys.push(key)
-  const {kind,spaces,points:[[deck,s,x,k]]}=atlas.links[linkStart-1+j]
+  const {kind,spaces,points:[[deck,s,x,k]]}=atlas.links[entry-1]
   assert.equal(kind,'door')
   assert.equal(deck,'G')
   assert.equal(k,level)
-  const {via,station,stop,aisle}=access(j,a,b)
+  const {via,station,stop,aisle,path:approach}=access(j,a,b,x)
   assert.deepEqual(spaces,[key,aisle])
   close(s,station)
   const door=sys.leaves.find(t=>t.level===k&&Math.hypot(t.x-x,t.s-s)<.001)
   assert.equal(door.label,label)
   close(door.w,.675)
-  close(atlas.links[linkStart-1+j].width,.710)
+  close(atlas.links[entry-1].width,.710)
   assert(!clear(x,-s,k))
   for(const d of [-1,1])for(const eye of [1.15,1.65]){
     const origin={x,y:floor(x,-s-d*.43,k)+eye,z:s+d*.43}
@@ -109,7 +111,7 @@ export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,ext
   }
   assert(sys.set(door,true))
   sys.advance(1)
-  const path=[[3.91,via],[x,via],[x,(a+b)/2],[x,stop]]
+  const path=approach??[[3.91,via],[x,via],[x,(a+b)/2],[x,stop]]
   trip(path)
   assert(sys.set(door,false))
   sys.advance(1)
@@ -152,7 +154,11 @@ export function verifyCabins({title,numbers,roomStart,linkStart,access,lanes,ext
  for(const path of extra)trip(path)
  for(const off of [-.21,0,.21]){
    lanes(sight,off)
-   for(const [, [x,s],, [,stop]] of paths)sight(x+off,s,x+off,stop)
+   for(const path of paths){
+     const [x,s]=path.at(-3),[u,t]=path.at(-1)
+     assert(Math.abs(x-u)<.001)
+     sight(x+off,s,u+off,t)
+   }
  }
  for(const gate of gates)assert(sys.set(gate,false))
  sys.advance(1)

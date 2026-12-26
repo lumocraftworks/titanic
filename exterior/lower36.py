@@ -36,7 +36,10 @@ class Wing:
         # and floor vertices at each change in sheer across that junction.
         mail=self.k=='g' and self.hand>0 and 11.53<a<22.10 and b<=22.10
         watch=self.k in ('E','f','g') and (-26.33 if self.k=='E' else -22.68)<a and b<=-9.08
-        graded=watch or mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
+        # 480. At No. 2 the fore casing cheeks and lining cross the
+        # change in sheer at s=0. Use the same break in the adjoining deck.
+        hatch_g=self.k=='g' and self.head==2.21 and -.82<=a and b<6.60
+        graded=watch or hatch_g or mail or (self.k=='f' and self.head==2.29) or bank_e or forward_e or cold or (self.k=='m' and 109.69<a<119.91)
         if (court or permanent or forward or graded or (self.k=='l' and self.head==2.32)) and (mat=='chalk' or (graded and mat=='deck')):
             # The E and cold store banks below are split at the exact profile and sheer
             # breaks, so extra longitudinal cuts add only internal faces.
@@ -89,7 +92,7 @@ class Wing:
             seat.box('iron',0,.075,-.026,w+.125,.18,.027,True)
         if self.k=='g' and label.endswith(' · Forward third-class cabin'):
             # Study 119. Level sill over a steeply sheered deck.
-            seat=Parts(self.batches,'SillSeat119',zone(s),(x,s,z),(0,1))
+            seat=Parts(self.batches,'SillSeat119',zone(s),(x,s,z),(hand,0))
             seat.box('iron',0,.075,-.024,w+.125,.18,.025,True)
         leaves[-1].update(kind='public',level=self.k,label=label,turn=hand*sign*(1 if along else -1))
         a,b=(w/2,.045) if along else (.045,w/2)
@@ -419,21 +422,20 @@ def forward(ctx):
     for k in ('f','g'):
         w=Wing(ctx,k,1,2.21)
         a,b=-.78,6.56
+        if k=='g':
+            from branch480 import side
+            side(w)
+            continue
         w.slab(a,b,3.52,4.95)
         w.area(-1.17,a+.1,3.7,4.86)
-        if k=='g':w.side(3.52,.115,b)
-        else:
-            # 464. Cross ahead of No. 2, leaving the after casing return blind.
-            w.side(3.52,a,-.73)
-            w.side(3.52,.115,b)
-            w.slab(-.73,.115,-3.65,3.52)
-            for s in (-.73,.115):w.end(s,-3.65,3.52)
-            w.path([(4.23,-1.41),(4.23,-.30),(-4.43,-.30),(-4.43,9.55)])
+        # 464. Cross ahead of No. 2, leaving the after casing return blind.
+        w.side(3.52,a,-.73)
+        w.side(3.52,.115,b)
+        w.slab(-.73,.115,-3.65,3.52)
+        for s in (-.73,.115):w.end(s,-3.65,3.52)
+        w.path([(4.23,-1.41),(4.23,-.30),(-4.43,-.30),(-4.43,9.55)])
         start=[(3.91,-1.41),(4.23,-1.41)]
         w.row(a,b,4.95,7.68,3,'Forward third-class cabin',start,4.23)
-        if k=='g':
-            w.end(b,3.52,4.95)
-            continue
         w.slab(b,12.46,3.52,4.95)
         w.side(3.52,b,12.46)
         w.row(b+.08,12.46,4.95,9.64,2,'Third-class forward berths',start,4.23)
@@ -552,16 +554,8 @@ def fore_cross(ctx):
         wash_fit(w)
         w.side(4.92,5.27,5.35)
         if hand>0:w.area(-1.21,-.72,3.77,4.79)
-    w=Wing(ctx,'g',-1,2.21)
-    w.slab(-.78,6.56,3.52,4.95)
-    # 472. The port aisle continues forward to the central cabins.
-    w.end(6.56,3.52,4.95)
-    # 468. The cabin branches meet ahead of No. 2. Close both runs aft.
-    w.side(3.52,.115,6.56)
-    w.slab(-.78,.115,-3.52,3.52)
-    w.end(.115,-3.52,3.52)
-    w.path([(-4.23,-1.41),(-4.23,-.33),(4.22,-.33),(4.22,5.93)])
-    w.row(-.78,6.56,4.95,7.68,3,'Forward third-class cabin',[(4.22,-.33)],4.22)
+    from branch480 import side
+    side(Wing(ctx,'g',-1,2.21))
 
 def stores(ctx):
     # Keep controlled spaces off passenger routes. These walks begin

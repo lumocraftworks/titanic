@@ -1,5 +1,7 @@
 # Study 119 · Six forward G Deck cabin interiors
 
+> [Studies 480](sprint480.md) and [482](sprint482.md) replace the earlier six-room trial beside No. 2. This page records the previous arrangement.
+
 The [G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) informs the bank placement in [study 36](sprint36.md). The compartments and access centres in [rooms36](spaces/rooms36.csv) remain estimates. The starboard rooms R36-177 through 179 face the forward passage. R36-215 through 217 face its port counterpart. Both banks run from station −0.78 to 6.56 m, with the inboard partition 4.95 m off centre and the outboard one 7.68 m off centre.
 
 ## Berths and washing

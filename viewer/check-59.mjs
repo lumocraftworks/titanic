@@ -8,16 +8,16 @@ const rooms=nav.lowerRooms.filter(row=>/ · Third-class (after cabin|forward ber
 const [,startX,startY,,,level]=views[shortcuts.indexOf('BERTH59')]
 assert(clear(startX,startY,level))
 assert(nav.thirdWash59.some(([k,x,s])=>k===level&&x>startX&&Math.abs(startY+s)<.01))
-const beds=nav.thirdBerths59
-assert.equal(rooms.length,55)
-assert.equal(beds.length,89)
+const beds=[...nav.thirdBerths59,...nav.fit482]
+assert.equal(rooms.length,57)
+assert.equal(beds.length,100)
 assert.equal(nav.thirdWash59.length,24)
 const transverse=([k,x,s])=>k===nav.transverse466[0]&&x===nav.transverse466[1]&&s===nav.transverse466[2]
 assert.equal(nav.thirdWash59.filter(transverse).length,1)
 for(const [k,a,b,l,r] of rooms){
  const inside=([K,x,s])=>K===k&&x>l&&x<r&&s>a&&s<b
  const stacks=beds.filter(inside)
- assert([1,2].includes(stacks.length))
+ assert(k==='g'?[2,3].includes(stacks.length):[1,2].includes(stacks.length))
  const fixtures=[...stacks]
  for(const stand of nav.thirdWash59.filter(inside)){
    const [K,x,s]=stand
@@ -39,7 +39,7 @@ for(const region of ['well','bridge','after','stern']){
  const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
  scene.updateMatrixWorld(true)
  scene.traverse(o=>{
-   if(!o.isMesh||!/Third(Berth|Wash)59\.chalk/.test(o.userData.name))return
+   if(!o.isMesh||!/(Third(Berth|Wash)59|HatchBerth482)\.chalk/.test(o.userData.name))return
    const v=o.geometry.attributes.position
    const p=new Vector3()
    const wash=o.userData.name.includes('Wash')
@@ -60,5 +60,5 @@ for(const region of ['well','bridge','after','stern']){
    }
  })
 }
-assert.equal(found.size,202)
-console.log('55 rooms, 178 mattress tiers and 24 washstands checked in four regional exports')
+assert.equal(found.size,224)
+console.log('57 rooms, 200 mattress tiers and 24 washstands checked in four regional exports')

@@ -10,7 +10,7 @@ import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 
 const room=id=>atlas.spaces.find(r=>r.id===id)
 
-assert.deepEqual(room('G077').box,[-.78,.115,-3.52,3.52])
+assert.deepEqual(room('G077').box,[-.78,.115,-3.17,3.17])
 assert.equal(room('G005').kind,'V')
 const rows=readFileSync('docs/spaces/clearances.csv','utf8').trim().split('\n')
   .filter(l=>l.startsWith('X122,No. 2,G,'))
@@ -27,8 +27,9 @@ for(const [n,spaces] of [[1813,['G078','G076']],[1814,['G076','G077']],[1815,['G
  assert.equal(deck,'G')
  assert(clear(x,-s,k),n)
 }
-for(const n of [1816,1817,1818,1819,1820,1821]){
- assert.deepEqual(atlas.links[n-1].spaces,n<1819?['G006','G076']:['G004','G075'])
+for(const [i,id] of ['G006','G094','G095','G004','G097','G098'].entries()){
+ const n=1816+i
+ assert.deepEqual(atlas.links[n-1].spaces,[id,n<1819?'G076':'G075'])
  const {kind,points:[[deck,s,x,k]]}=atlas.links[n-1]
  assert.equal(kind,'door')
  assert.equal(deck,'G')
@@ -77,14 +78,15 @@ function sight(x,s,u,v){
 
 for(const off of [-.21,0,.21]){
  sight(4.23+off,-1.41,4.23+off,-.33)
- sight(4.23,-.33+off,-4.22,-.33+off)
- sight(-4.22+off,-.33,-4.22+off,5.93)
+ sight(4.23,-.33+off,-5.56,-.33+off)
+ sight(-5.56+off,-.33,-5.56+off,3.335)
+ sight(-5.56,3.335+off,-7.45,3.335+off)
 }
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(sys.blocks)
 let trips=0
 for (const s of [-.47,-.40,-.33,-.26,-.19]){
- const lane=[[4.23,-1.41],[4.23,s],[-4.22,s],[-4.22,5.93]]
+ const lane=[[4.23,-1.41],[4.23,s],[-5.56,s],[-5.56,3.335],[-7.45,3.335]]
  for(const speed of [1,3,6])for(const hz of [20,30,60]){
    const p={x:4.23,y:1.41,level:'g'}
    function move([X,S]){
@@ -102,10 +104,10 @@ console.log(trips,'G Deck stair round trips through the crossing and',rays,'body
 for(const s of [5.42,5.93,6.45]){
  for(let i=-30;i<=30;i++)assert(!clear(i/10,-s,'g'))
  for(const hand of [-1,1])for(const h of [.12,1.15,1.65,1.86]){
-   const x=4.22*hand
-   const ray=new Raycaster(new Vector3(x,floor(x,-s,'g')+h,s),new Vector3(-hand,0,0),0,1)
+   const x=2.92*hand
+   const ray=new Raycaster(new Vector3(x,floor(x,-s,'g')+h,s),new Vector3(hand,0,0),0,1)
    const hit=ray.intersectObjects(all,false)[0]
-   assert(hit&&Math.abs(Math.abs(hit.point.x)-3.52)<.06,[x,s,h])
+   assert(hit&&Math.abs(Math.abs(hit.point.x)-3.17)<.06,[x,s,h])
  }
 }
 
@@ -130,4 +132,4 @@ for(let j=0;j<=200;j++){
  prev=width
 }
 assert(Math.abs(area-253.35)<.10&&Math.abs(fore-121.46)<.10)
-console.log('Gross m² between B and C',area.toFixed(2),'forward of six cabins',fore.toFixed(2))
+console.log('Gross m² between B and C',area.toFixed(2),'forward of the side branches',fore.toFixed(2))

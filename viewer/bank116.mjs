@@ -139,7 +139,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
       // the primary door of 223 or 236. The working bay has its own leaf.
       if([224,237].includes(i)&&!across&&sign<0&&nav.leaves.some(d=>
         d.via192&&Math.abs(d.s-line)<.001&&Math.abs(d.x-X)<=.43))continue
-      if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311?w/2+.018:.43)))continue
+      if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311||level==='g'&&w<.70?w/2+.018:.43)))continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){
           const d=-Math.sign(offset)
@@ -150,7 +150,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
           // The N rooms share the landing's 80 mm forward wall.
           const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&line===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
-                     !across&&sign<0&&((i===177&&X<7)||(i===172&&X<7.34)) ? .040 : .037
+                     !across&&sign<0&&(i===172&&X<7.34) ? .040 : .037
           const checkFace=height=>probe(wall,X+dx*offset,S+ds*offset,height,d*dx,d*ds,0)
           const distance=checkFace(h)
           if(distance==null&&across&&(Math.abs(X)>6||registered.some(entry=>entry.room===i))){
@@ -175,7 +175,7 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // Study 478 jambs begin at 425.5 mm. Probe inside each post, clear
   // of the running gap, and use the lower header for the 1.97 m ray.
   const compact=i===248||i===249
-  const edge=compact?.429:.422
+  const edge=compact?.429:level==='g'&&w<.7?w/2+.011:.422
   for(const sign of [-1,1])for(const offset of [-edge,-.30,0,.30,edge]){
     const dx=side?sign:0,ds=side?0:sign
     for(const h of [.008,.18,1.35,1.97,1.99,2.005]){

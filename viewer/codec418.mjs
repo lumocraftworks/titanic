@@ -61,3 +61,14 @@ for(const name of shared475)coded418.add(name)
 // The two largest packs stay on the normal GLB parser pending a split.
 export const fine479=['fine-bow','fine-well','fine-stern','fine-amidships']
 for(const name of fine479)coded418.add(name)
+
+// Study 483. Optional rooms and caps keep full precision after fixture sharing.
+export const shared483=[
+ ...['after','amidships','bridge'].map(n=>'caps-'+n),
+ ...[8,9].map(n=>'room-after-'+n),
+ ...[4,5,6,7].map(n=>'room-amidships-'+n),
+ ...[0,1,2,3,4].map(n=>'room-bridge-'+n),
+ ...[2,3,4].map(n=>'room-bridge-388-'+n),
+ ...[4,5,6,8].map(n=>'room-bridge-392-'+n)
+]
+for(const name of shared483)coded418.add(name)

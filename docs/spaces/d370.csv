@@ -62,26 +62,26 @@ X237,1,spiral,Firemen’s spiral,-11.29,-1.28,D071 E117,,yes,model · fit inferr
 X250,1,spiral,Firemen’s spiral,-11.29,1.28,D071 E117,,yes,model · fit inferred
 X350,1,threshold,D entrance,56.95,-7.6,D012 D013,,yes,model · position inferred
 X351,1,threshold,Reception side,59.75,-9.4,D012 D015,,yes,model · position inferred
-X352,1,threshold,Dining saloon,73.2984,-5.0,D016 D019,1320 1321,yes,model · position inferred
+X352,1,threshold,Dining saloon,73.2984,-5.0,D016 D019,1322 1323,yes,model · position inferred
 X353,1,threshold,D entrance,56.95,7.6,D013 D014,,yes,model · position inferred
 X354,1,threshold,Reception side,59.75,9.4,D014 D015,,yes,model · position inferred
-X355,1,threshold,Dining saloon,73.2984,5.0,D017 D020,1322 1323,yes,model · position inferred
-X382,1,threshold,Saloon service lobby,154.69,-1.8,D041 D044,1328 1329,yes,model · position inferred
+X355,1,threshold,Dining saloon,73.2984,5.0,D017 D020,1324 1325,yes,model · position inferred
+X382,1,threshold,Saloon service lobby,154.69,-1.8,D041 D044,1330 1331,yes,model · position inferred
 X383,1,threshold,After saloon lobby,176.03,0,D048 D053,,yes,model · position inferred
 X384,1,threshold,Forward saloon lobby,164.6,0,D047 D048,,yes,model · position inferred
-X385,1,threshold,Dining port,163.1,-3,D045 D047,1330 1331,yes,model · position inferred
-X386,1,threshold,Dining starboard,163.1,3,D046 D047,1332 1333,yes,model · position inferred
-X387,1,threshold,First-class pantry port,107.436,-4.48,D023 D061,1334 1335,yes,model · position inferred
-X388,1,threshold,First-class pantry starboard,107.436,4.48,D062 D064,1336 1337,yes,model · position inferred
+X385,1,threshold,Dining port,163.1,-3,D045 D047,1332 1333,yes,model · position inferred
+X386,1,threshold,Dining starboard,163.1,3,D046 D047,1334 1335,yes,model · position inferred
+X387,1,threshold,First-class pantry port,107.436,-4.48,D023 D061,1336 1337,yes,model · position inferred
+X388,1,threshold,First-class pantry starboard,107.436,4.48,D062 D064,1338 1339,yes,model · position inferred
 X389,1,threshold,Pantry to service lobby,151.6,-1.8,D041 D060,,yes,model · position inferred
-X390,1,threshold,Stewards’ return to pantry,116.8244,-2.4454000000000002,D025 D026,1313,yes,model · position inferred
-X391,1,threshold,Galley wash-up,132.55,8.4,D033 D034,1314,yes,model · position inferred
-X392,1,threshold,Port galley door,124.51,-5.9,D025 D029,1315,yes,model · position inferred
-X393,1,threshold,Starboard galley door,124.51,6.85,D027 D029,1316,yes,model · position inferred
-X394,1,threshold,Galley to pantry passage,138.23,-7.25,D033 D036,1317,yes,model · position inferred
+X390,1,threshold,Stewards’ return to pantry,116.8244,-2.4454000000000002,D025 D026,1315,yes,model · position inferred
+X391,1,threshold,Galley wash-up,132.55,8.4,D033 D034,1316,yes,model · position inferred
+X392,1,threshold,Port galley door,124.51,-5.9,D025 D029,1317,yes,model · position inferred
+X393,1,threshold,Starboard galley door,124.51,6.85,D027 D029,1318,yes,model · position inferred
+X394,1,threshold,Galley to pantry passage,138.23,-7.25,D033 D036,1319,yes,model · position inferred
 X395,1,threshold,Restaurant spiral stair,138.23,-2.67,D033 D037,,yes,model · position inferred
-X396,1,threshold,Pantry return,147,-7.25,D036 D040,1318,yes,model · position inferred
-X397,1,threshold,Passage to second-class pantry,149.3,-4.88,D040 D060,1319,yes,model · position inferred
+X396,1,threshold,Pantry return,147,-7.25,D036 D040,1320,yes,model · position inferred
+X397,1,threshold,Passage to second-class pantry,149.3,-4.88,D040 D060,1321,yes,model · position inferred
 X688,1,spiral,Galley to restaurant pantry,137.81,-2.71,D033 B037,,yes,model · comparative route · landings inferred
 X699,1,open edge,Longitudinal alley to entrance · starboard,48.69,6.05,D008 D014,,yes,Love 006 · continuous passage · boundary fitted
 X700,1,open edge,Racquets stair head · open passage,26.38,5.42,D066 D008,,yes,Love 006 · landing division fitted
@@ -94,8 +94,8 @@ X818,1,open edge,First-class dining entrance · starboard,80.15,5.0,D020 D021,,y
 X819,1,door,Isolation ward,152.72,8.16,D080 D043,405,yes,model · comparative service fit inferred
 X820,1,review,Superseded cabin-bank mark · use X1701,187.495,-4.25,D051 D049,,no,Study 372 · passage entrance replaces former cabin estimate
 X821,1,review,Superseded cabin-bank mark · use X1708,187.495,4.25,D052 D050,,no,Study 372 · passage entrance replaces former cabin estimate
-X822,1,door,Second-class cabin · port inner forward,193.03,-1.46,D085 D201,1531,yes,Comparative D plate · cross passage entrance · axis and swing estimated
-X823,1,door,Second-class cabin · starboard inner forward,193.03,2.235,D085 D202,1532,yes,Comparative D plate · cross passage entrance · axis and swing estimated
+X822,1,door,Second-class cabin · port inner forward,193.03,-1.46,D085 D201,1533,yes,Comparative D plate · cross passage entrance · axis and swing estimated
+X823,1,door,Second-class cabin · starboard inner forward,193.03,2.235,D085 D202,1534,yes,Comparative D plate · cross passage entrance · axis and swing estimated
 X905,1,open edge,Dining aisle,157.8,-4.25,D044 D045,,yes,model
 X906,1,open edge,Dining aisle,157.8,4.25,D044 D046,,yes,model
 X907,1,open edge,Dining aisle,164.6,-4.25,D045 D048,,yes,model
@@ -119,8 +119,8 @@ X1060,1,door,Vegetable preparation,136.8,8.4,D033 D030,398,yes,model · comparat
 X1061,1,door,Bakehouse and bakers’ shop,140.4,-9.94,D079 D031,399,yes,model · comparative service fit inferred
 X1062,1,door,Larder,126.11,8.4,D029 D035,397,yes,model · comparative service fit inferred
 X1063,1,door,Dispensary and surgery,143,6.52,D080 D038,401,yes,model · comparative service fit inferred
-X1064,1,door,D Deck · Port after stair return,208.58,-4.4,D055 D057,1468,yes,model · comparative D plan · swing and width inferred
-X1065,1,door,D Deck · Starboard after stair return,208.58,4.4,D056 D057,1469,yes,model · comparative D plan · swing and width inferred
+X1064,1,door,D Deck · Port after stair return,208.58,-4.4,D055 D057,1470,yes,model · comparative D plan · swing and width inferred
+X1065,1,door,D Deck · Starboard after stair return,208.58,4.4,D056 D057,1471,yes,model · comparative D plan · swing and width inferred
 X1066,1,review,Stern centre enclosure · closure unresolved,216.02,0,D058 D059,,no,Comparative D plate · no through door established
 X1086,1,review,Former X1086 · inside forward bank,18.33,-5.51,D065,,no,Love 006 · old estimate conflicts with printed cabin bank · no through route
 X1132,1,open edge,Longitudinal alley · port ↔ After second-class staircase and landing,178.85,-2.9,D049 D053,,yes,model · D plate · fit inferred
@@ -163,131 +163,131 @@ X1601,1,open edge,Second-class side passage 2 · port,188.0,-4.25,D089 D049,,yes
 X1602,1,open edge,Second-class side passage 2 · starboard,188.05,4.25,D090 D050,,yes,model · D plate · alignment to shell light inferred
 X1603,1,open edge,Second-class side passage 3 · port,196.0,-4.25,D091 D049,,yes,model · D plate · alignment to shell light inferred
 X1604,1,open edge,Second-class side passage 3 · starboard,196.0,4.25,D092 D050,,yes,model · D plate · alignment to shell light inferred
-X1605,1,door,Second-class cabin · port M,191.98,-4.25,D049 D095,1513,yes,Comparative D plate · working position and swing inferred
-X1606,1,door,Second-class cabin · starboard M,191.98,4.25,D050 D096,1523,yes,Comparative D plate · working position and swing inferred
-X1607,1,door,Second-class bath · port 3D,196.455,-5.55,D091 D097,1514,yes,Comparative D plate · working position and swing inferred
-X1608,1,door,Second-class bath · starboard 3D,196.455,5.55,D092 D098,1524,yes,Comparative D plate · working position and swing inferred
-X1609,1,door,Forward bath 1,25.88,-3.61,D099 D084,1427,yes,model · Love 006 · width and swing inferred
-X1610,1,door,Forward bath 2,25.88,-2.47,D100 D084,1428,yes,model · Love 006 · width and swing inferred
-X1611,1,door,Forward bath 3,25.88,-0.44,D101 D084,1429,yes,model · Love 006 · width and swing inferred
-X1612,1,door,Forward bath 4,25.88,1.625,D102 D084,1430,yes,model · Love 006 · width and swing inferred
-X1613,1,door,Forward gentlemen’s lavatory,26.88,-1.09,D103 D084,1431,yes,model · Love 006 · width and swing inferred
+X1605,1,door,Second-class cabin · port M,191.98,-4.25,D049 D095,1515,yes,Comparative D plate · working position and swing inferred
+X1606,1,door,Second-class cabin · starboard M,191.98,4.25,D050 D096,1525,yes,Comparative D plate · working position and swing inferred
+X1607,1,door,Second-class bath · port 3D,196.455,-5.55,D091 D097,1516,yes,Comparative D plate · working position and swing inferred
+X1608,1,door,Second-class bath · starboard 3D,196.455,5.55,D092 D098,1526,yes,Comparative D plate · working position and swing inferred
+X1609,1,door,Forward bath 1,25.88,-3.61,D099 D084,1429,yes,model · Love 006 · width and swing inferred
+X1610,1,door,Forward bath 2,25.88,-2.47,D100 D084,1430,yes,model · Love 006 · width and swing inferred
+X1611,1,door,Forward bath 3,25.88,-0.44,D101 D084,1431,yes,model · Love 006 · width and swing inferred
+X1612,1,door,Forward bath 4,25.88,1.625,D102 D084,1432,yes,model · Love 006 · width and swing inferred
+X1613,1,door,Forward gentlemen’s lavatory,26.88,-1.09,D103 D084,1433,yes,model · Love 006 · width and swing inferred
 X1614,1,open edge,First-class side passage 1 · port,44.55,-6.74,D105 D007,,yes,model · Love 006 · width and treatment inferred
 X1615,1,open edge,First-class side passage 2 · port,36.35,-6.74,D107 D007,,yes,model · Love 006 · width and treatment inferred
 X1616,1,open edge,First-class side passage 3 · port,28.1,-6.74,D109 D007,,yes,model · Love 006 · width and treatment inferred
 X1617,1,open edge,First-class side passage 1 · starboard,44.55,6.68,D111 D008,,yes,model · Love 006 · width and treatment inferred
 X1618,1,open edge,First-class side passage 2 · starboard,36.35,6.68,D113 D008,,yes,model · Love 006 · width and treatment inferred
 X1619,1,open edge,First-class side passage 3 · starboard,28.1,6.68,D115 D008,,yes,model · Love 006 · width and treatment inferred
-X1620,1,door,D-30,44.125,-7.92,D105 D126,1443,yes,Love 006 · fitted entry and hand
-X1621,1,door,D-32,44.125,-12.239999999999998,D105 D127,1444,yes,Love 006 · fitted entry and hand
-X1622,1,door,D-34,44.974999999999994,-7.92,D105 D106,1445,yes,Love 006 · fitted entry and hand
-X1623,1,door,D-36,44.974999999999994,-12.239999999999998,D105 D128,1446,yes,Love 006 · fitted entry and hand
-X1624,1,door,D-22,35.935,-7.92,D107 D129,1447,yes,Love 006 · fitted entry and hand
-X1625,1,door,D-24,35.935,-12.169999999999998,D107 D130,1448,yes,Love 006 · fitted entry and hand
-X1626,1,door,D-26,36.765,-7.92,D107 D108,1449,yes,Love 006 · fitted entry and hand
-X1627,1,door,D-28,36.765,-10.82,D107 D131,1450,yes,Love 006 · fitted entry and hand
-X1628,1,door,D-14,27.685000000000002,-7.92,D109 D132,1451,yes,Love 006 · fitted entry and hand
-X1629,1,door,D-16,27.685000000000002,-11.780000000000001,D109 D133,1452,yes,Love 006 · fitted entry and hand
-X1630,1,door,D-18,28.515,-7.92,D109 D110,1453,yes,Love 006 · fitted entry and hand
-X1631,1,door,D-20,28.515,-10.690000000000001,D109 D134,1454,yes,Love 006 · fitted entry and hand
-X1632,1,door,D-31,44.125,7.859999999999999,D111 D135,1455,yes,Love 006 · fitted entry and hand
-X1633,1,door,D-33,44.125,12.239999999999998,D111 D136,1456,yes,Love 006 · fitted entry and hand
-X1634,1,door,D-35,44.974999999999994,7.859999999999999,D111 D112,1457,yes,Love 006 · fitted entry and hand
-X1635,1,door,D-37,44.974999999999994,12.239999999999998,D111 D137,1458,yes,Love 006 · fitted entry and hand
-X1636,1,door,D-23,35.935,7.859999999999999,D113 D138,1459,yes,Love 006 · fitted entry and hand
-X1637,1,door,D-25,35.935,12.169999999999998,D113 D139,1460,yes,Love 006 · fitted entry and hand
-X1638,1,door,D-27,36.765,7.859999999999999,D113 D114,1461,yes,Love 006 · fitted entry and hand
-X1639,1,door,D-29,36.765,10.95,D113 D140,1462,yes,Love 006 · fitted entry and hand
-X1640,1,door,D-15,27.685000000000002,7.859999999999999,D115 D141,1463,yes,Love 006 · fitted entry and hand
-X1641,1,door,D-17,27.685000000000002,11.780000000000001,D115 D142,1464,yes,Love 006 · fitted entry and hand
-X1642,1,door,D-19,28.515,7.859999999999999,D115 D116,1465,yes,Love 006 · fitted entry and hand
-X1643,1,door,D-21,28.515,10.690000000000001,D115 D143,1466,yes,Love 006 · fitted entry and hand
-X1644,1,door,Starboard recess · use unknown,27.4,5.42,D104 D008,1535,yes,Love 006 · opening at alley · width and swing estimated
-X1645,1,door,D-50,42.087,-5.51,D117 D007,1434,yes,model · Love 006 · width and hinge inferred
-X1646,1,door,D-48,38.875,-5.51,D118 D007,1435,yes,model · Love 006 · width and hinge inferred
-X1647,1,door,D-46,35.671,-5.51,D119 D007,1436,yes,model · Love 006 · width and hinge inferred
-X1648,1,door,D-44,32.408,-5.51,D120 D007,1437,yes,model · Love 006 · width and hinge inferred
-X1649,1,door,D-42,29.285,-5.51,D121 D007,1438,yes,model · Love 006 · width and hinge inferred
-X1650,1,door,D-49,40.697,5.42,D122 D008,1439,yes,model · Love 006 · width and hinge inferred
-X1651,1,door,D-47,37.464,5.42,D123 D008,1440,yes,model · Love 006 · width and hinge inferred
-X1652,1,door,D-45,34.322,5.42,D124 D008,1441,yes,model · Love 006 · width and hinge inferred
-X1653,1,door,D-43,31.197,5.42,D125 D008,1442,yes,model · Love 006 · width and hinge inferred
+X1620,1,door,D-30,44.125,-7.92,D105 D126,1445,yes,Love 006 · fitted entry and hand
+X1621,1,door,D-32,44.125,-12.239999999999998,D105 D127,1446,yes,Love 006 · fitted entry and hand
+X1622,1,door,D-34,44.974999999999994,-7.92,D105 D106,1447,yes,Love 006 · fitted entry and hand
+X1623,1,door,D-36,44.974999999999994,-12.239999999999998,D105 D128,1448,yes,Love 006 · fitted entry and hand
+X1624,1,door,D-22,35.935,-7.92,D107 D129,1449,yes,Love 006 · fitted entry and hand
+X1625,1,door,D-24,35.935,-12.169999999999998,D107 D130,1450,yes,Love 006 · fitted entry and hand
+X1626,1,door,D-26,36.765,-7.92,D107 D108,1451,yes,Love 006 · fitted entry and hand
+X1627,1,door,D-28,36.765,-10.82,D107 D131,1452,yes,Love 006 · fitted entry and hand
+X1628,1,door,D-14,27.685000000000002,-7.92,D109 D132,1453,yes,Love 006 · fitted entry and hand
+X1629,1,door,D-16,27.685000000000002,-11.780000000000001,D109 D133,1454,yes,Love 006 · fitted entry and hand
+X1630,1,door,D-18,28.515,-7.92,D109 D110,1455,yes,Love 006 · fitted entry and hand
+X1631,1,door,D-20,28.515,-10.690000000000001,D109 D134,1456,yes,Love 006 · fitted entry and hand
+X1632,1,door,D-31,44.125,7.859999999999999,D111 D135,1457,yes,Love 006 · fitted entry and hand
+X1633,1,door,D-33,44.125,12.239999999999998,D111 D136,1458,yes,Love 006 · fitted entry and hand
+X1634,1,door,D-35,44.974999999999994,7.859999999999999,D111 D112,1459,yes,Love 006 · fitted entry and hand
+X1635,1,door,D-37,44.974999999999994,12.239999999999998,D111 D137,1460,yes,Love 006 · fitted entry and hand
+X1636,1,door,D-23,35.935,7.859999999999999,D113 D138,1461,yes,Love 006 · fitted entry and hand
+X1637,1,door,D-25,35.935,12.169999999999998,D113 D139,1462,yes,Love 006 · fitted entry and hand
+X1638,1,door,D-27,36.765,7.859999999999999,D113 D114,1463,yes,Love 006 · fitted entry and hand
+X1639,1,door,D-29,36.765,10.95,D113 D140,1464,yes,Love 006 · fitted entry and hand
+X1640,1,door,D-15,27.685000000000002,7.859999999999999,D115 D141,1465,yes,Love 006 · fitted entry and hand
+X1641,1,door,D-17,27.685000000000002,11.780000000000001,D115 D142,1466,yes,Love 006 · fitted entry and hand
+X1642,1,door,D-19,28.515,7.859999999999999,D115 D116,1467,yes,Love 006 · fitted entry and hand
+X1643,1,door,D-21,28.515,10.690000000000001,D115 D143,1468,yes,Love 006 · fitted entry and hand
+X1644,1,door,Starboard recess · use unknown,27.4,5.42,D104 D008,1537,yes,Love 006 · opening at alley · width and swing estimated
+X1645,1,door,D-50,42.087,-5.51,D117 D007,1436,yes,model · Love 006 · width and hinge inferred
+X1646,1,door,D-48,38.875,-5.51,D118 D007,1437,yes,model · Love 006 · width and hinge inferred
+X1647,1,door,D-46,35.671,-5.51,D119 D007,1438,yes,model · Love 006 · width and hinge inferred
+X1648,1,door,D-44,32.408,-5.51,D120 D007,1439,yes,model · Love 006 · width and hinge inferred
+X1649,1,door,D-42,29.285,-5.51,D121 D007,1440,yes,model · Love 006 · width and hinge inferred
+X1650,1,door,D-49,40.697,5.42,D122 D008,1441,yes,model · Love 006 · width and hinge inferred
+X1651,1,door,D-47,37.464,5.42,D123 D008,1442,yes,model · Love 006 · width and hinge inferred
+X1652,1,door,D-45,34.322,5.42,D124 D008,1443,yes,model · Love 006 · width and hinge inferred
+X1653,1,door,D-43,31.197,5.42,D125 D008,1444,yes,model · Love 006 · width and hinge inferred
 X1654,1,review,Forward uptake · service access unresolved,41.78,0,D011,,no,No D Deck approach established · maintenance review only
 X1664,1,open edge,Forward crossway · alley junction,19.9,6.68,D008 D149,,yes,Love 006 · continuous crossway · boundary fitted
 X1665,1,open edge,Arched opening to lift landing · port,50.7,-5.51,D012 D013,,yes,"Love 006 · arch printed · span, height and profile fitted"
 X1666,1,open edge,Arched opening to lift landing · starboard,50.7,5.42,D014 D013,,yes,"Love 006 · arch printed · span, height and profile fitted"
-X1667,1,door,D-41,22.58,5.42,D008 D144,1467,yes,Love 006 · opening printed · swing and width fitted
+X1667,1,door,D-41,22.58,5.42,D008 D144,1469,yes,Love 006 · opening printed · swing and width fitted
 X1668,1,open edge,D Deck · Port after stair return · aft,209.32,-5.1,D055 D058,,yes,comparative D plan · open passage · width inferred
 X1669,1,open edge,D Deck · Starboard after stair return · aft,209.32,5.1,D056 D058,,yes,comparative D plan · open passage · width inferred
 X1670,1,open edge,Forward crossway · alley junction,19.85,-6.74,D147 D007,,yes,Love 006 · continuous crossway · boundary fitted
 X1671,1,open edge,Forward crossway · alley junction,19.9025,-5.51,D007 D148,,yes,Love 006 · continuous crossway · boundary fitted
 X1672,1,open edge,Forward crossway · alley junction,19.9025,5.42,D148 D008,,yes,Love 006 · continuous crossway · boundary fitted
-X1673,1,door,D-40,22.805,-5.51,D007 D145,1470,yes,Love 006 · door printed · swing and width fitted
-X1674,1,door,D-10,20.365,-7.82,D147 D009,1473,yes,Love 006 · printed entry · centre and swing fitted
-X1675,1,door,D-12,20.365,-10.729999999999999,D147 D151,1474,yes,Love 006 · printed entry · centre and swing fitted
-X1676,1,door,D-9,20.365,7.76,D149 D010,1475,yes,Love 006 · printed entry · centre and swing fitted
-X1677,1,door,D-11,20.365,10.729999999999999,D149 D152,1476,yes,Love 006 · printed entry · centre and swing fitted
-X1678,1,door,D-8,19.44,-10.68,D147 D155,1480,yes,Love 006 · printed entry · centre and swing fitted
-X1679,1,door,D-6,19.44,-7.47,D147 D154,1479,yes,Love 006 · printed entry · centre and swing fitted
-X1680,1,door,D-4,19.44,-4.36,D148 D065,1478,yes,Love 006 · printed entry · centre and swing fitted
-X1681,1,door,D-2,19.44,-1.22,D148 D153,1477,yes,Love 006 · printed entry · centre and swing fitted
-X1682,1,door,D-1,19.44,1.22,D148 D156,1481,yes,Love 006 · printed entry · centre and swing fitted
-X1683,1,door,D-3,19.44,4.36,D148 D157,1482,yes,Love 006 · printed entry · centre and swing fitted
-X1684,1,door,D-5,19.44,7.47,D149 D158,1483,yes,Love 006 · printed entry · centre and swing fitted
-X1685,1,door,D-7,19.44,10.68,D149 D159,1484,yes,Love 006 · printed entry · centre and swing fitted
-X1686,1,door,D-38,20.365,-1.9868,D148 D146,1471,yes,Love 006 · printed entry · width and swing fitted
-X1687,1,door,D-39,20.365,1.7474,D148 D150,1472,yes,Love 006 · printed entry · width and swing fitted
+X1673,1,door,D-40,22.805,-5.51,D007 D145,1472,yes,Love 006 · door printed · swing and width fitted
+X1674,1,door,D-10,20.365,-7.82,D147 D009,1475,yes,Love 006 · printed entry · centre and swing fitted
+X1675,1,door,D-12,20.365,-10.729999999999999,D147 D151,1476,yes,Love 006 · printed entry · centre and swing fitted
+X1676,1,door,D-9,20.365,7.76,D149 D010,1477,yes,Love 006 · printed entry · centre and swing fitted
+X1677,1,door,D-11,20.365,10.729999999999999,D149 D152,1478,yes,Love 006 · printed entry · centre and swing fitted
+X1678,1,door,D-8,19.44,-10.68,D147 D155,1482,yes,Love 006 · printed entry · centre and swing fitted
+X1679,1,door,D-6,19.44,-7.47,D147 D154,1481,yes,Love 006 · printed entry · centre and swing fitted
+X1680,1,door,D-4,19.44,-4.36,D148 D065,1480,yes,Love 006 · printed entry · centre and swing fitted
+X1681,1,door,D-2,19.44,-1.22,D148 D153,1479,yes,Love 006 · printed entry · centre and swing fitted
+X1682,1,door,D-1,19.44,1.22,D148 D156,1483,yes,Love 006 · printed entry · centre and swing fitted
+X1683,1,door,D-3,19.44,4.36,D148 D157,1484,yes,Love 006 · printed entry · centre and swing fitted
+X1684,1,door,D-5,19.44,7.47,D149 D158,1485,yes,Love 006 · printed entry · centre and swing fitted
+X1685,1,door,D-7,19.44,10.68,D149 D159,1486,yes,Love 006 · printed entry · centre and swing fitted
+X1686,1,door,D-38,20.365,-1.9868,D148 D146,1473,yes,Love 006 · printed entry · width and swing fitted
+X1687,1,door,D-39,20.365,1.7474,D148 D150,1474,yes,Love 006 · printed entry · width and swing fitted
 X1688,1,open edge,Port bath passage,46.24,-5.51,D007 D161,,yes,Love 006 · passage width fitted
-X1689,1,door,Port forward tub room,45.78,-3.74,D161 D162,1485,yes,Love 006 · transverse fit and swing estimated
-X1690,1,door,Port after tub room,46.7,-3.74,D161 D163,1486,yes,Love 006 · transverse fit and swing estimated
-X1691,1,door,Port entry to ladies’ lavatory,46.24,-3.04,D161 D160,1487,yes,Love 006 · transverse fit and swing estimated
-X1692,1,door,Port recess · use unknown,43.34,-5.51,D007 D164,1488,yes,Love 006 · transverse fit and swing estimated
+X1689,1,door,Port forward tub room,45.78,-3.74,D161 D162,1487,yes,Love 006 · transverse fit and swing estimated
+X1690,1,door,Port after tub room,46.7,-3.74,D161 D163,1488,yes,Love 006 · transverse fit and swing estimated
+X1691,1,door,Port entry to ladies’ lavatory,46.24,-3.04,D161 D160,1489,yes,Love 006 · transverse fit and swing estimated
+X1692,1,door,Port recess · use unknown,43.34,-5.51,D007 D164,1490,yes,Love 006 · transverse fit and swing estimated
 X1693,1,open edge,Starboard bath passage,46.24,5.42,D008 D165,,yes,Love 006 · passage width fitted
-X1694,1,door,Starboard forward tub room,45.78,3.74,D165 D166,1489,yes,Love 006 · transverse fit and swing estimated
-X1695,1,door,Starboard after tub room,46.7,3.74,D165 D167,1490,yes,Love 006 · transverse fit and swing estimated
-X1696,1,door,Starboard entry to ladies’ lavatory,46.24,3.02,D165 D160,1491,yes,Love 006 · transverse fit and swing estimated
-X1697,1,door,Stewardess room,43.21,5.42,D008 D168,1492,yes,Love 006 · transverse fit and swing estimated
-X1698,1,door,Second-class cabin P1 · 2 berths,180.255,-5.15,D087 D169,1493,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1699,1,door,Second-class cabin P2 · 4 berths,180.255,-7.855,D087 D170,1494,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1700,1,door,Second-class cabin P3 · 4 berths,180.255,-10.48,D087 D171,1495,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1701,1,door,Second-class cabin P5 · 2 berths,187.545,-5.15,D089 D051,1496,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1702,1,door,Second-class cabin P6 · 4 berths,187.545,-7.855,D089 D172,1497,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1703,1,door,Second-class cabin P7 · 4 berths,187.545,-10.48,D089 D173,1498,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1704,1,door,Second-class cabin P4 · 2 berths,183.57,-4.25,D049 D174,1499,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1705,1,door,Second-class cabin S1 · 2 berths,180.255,5.15,D088 D175,1500,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1706,1,door,Second-class cabin S2 · 4 berths,180.255,7.855,D088 D176,1501,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1707,1,door,Second-class cabin S3 · 4 berths,180.255,10.48,D088 D177,1502,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1708,1,door,Second-class cabin S5 · 2 berths,187.595,5.15,D090 D052,1503,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1709,1,door,Second-class cabin S6 · 4 berths,187.595,7.855,D090 D178,1504,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1710,1,door,Second-class cabin S7 · 4 berths,187.595,10.48,D090 D179,1505,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1711,1,door,Second-class cabin S4 · 2 berths,183.57,4.25,D050 D180,1506,yes,"Comparative D plate doorway · centre, width and swing fitted"
-X1712,1,door,Second-class cabin · port 2A,188.455,-5.55,D089 D181,1507,yes,Comparative D plate · working position and swing inferred
-X1713,1,door,Second-class cabin · port 2B,188.455,-7.75,D089 D182,1508,yes,Comparative D plate · working position and swing inferred
-X1714,1,door,Second-class cabin · port 2C,188.455,-10.0,D089 D183,1509,yes,Comparative D plate · working position and swing inferred
-X1715,1,door,Second-class cabin · port 3A,195.545,-5.55,D091 D184,1510,yes,Comparative D plate · working position and swing inferred
-X1716,1,door,Second-class cabin · port 3B,195.545,-7.75,D091 D185,1511,yes,Comparative D plate · working position and swing inferred
-X1717,1,door,Second-class cabin · port 3C,195.545,-10.0,D091 D186,1512,yes,Comparative D plate · working position and swing inferred
-X1718,1,door,Second-class bath · port 3E,196.455,-7.51,D091 D187,1515,yes,Comparative D plate · working position and swing inferred
-X1719,1,door,Second-class cabin · port 3F,196.455,-9.37,D091 D188,1516,yes,Comparative D plate · working position and swing inferred
-X1720,1,door,Second-class cabin · starboard 2A,188.505,5.55,D090 D189,1517,yes,Comparative D plate · working position and swing inferred
-X1721,1,door,Second-class cabin · starboard 2B,188.505,7.75,D090 D190,1518,yes,Comparative D plate · working position and swing inferred
-X1722,1,door,Second-class cabin · starboard 2C,188.505,10.0,D090 D191,1519,yes,Comparative D plate · working position and swing inferred
-X1723,1,door,Second-class cabin · starboard 3A,195.545,5.55,D092 D192,1520,yes,Comparative D plate · working position and swing inferred
-X1724,1,door,Second-class cabin · starboard 3B,195.545,7.75,D092 D193,1521,yes,Comparative D plate · working position and swing inferred
-X1725,1,door,Second-class cabin · starboard 3C,195.545,10.0,D092 D194,1522,yes,Comparative D plate · working position and swing inferred
-X1726,1,door,Second-class bath · starboard 3E,196.455,7.51,D092 D195,1525,yes,Comparative D plate · working position and swing inferred
-X1727,1,door,Second-class cabin · starboard 3F,196.455,9.37,D092 D196,1526,yes,Comparative D plate · working position and swing inferred
-X1728,1,door,Second-class cabin · port 1A,179.345,-8.3,D087 D197,1527,yes,Comparative D plate · branch-side axis and swing fitted
-X1729,1,door,Second-class cabin · port 1B,179.345,-10.43,D087 D198,1528,yes,Comparative D plate · branch-side axis and swing fitted
-X1730,1,door,Second-class cabin · starboard 1A,179.345,8.3,D088 D199,1529,yes,Comparative D plate · branch-side axis and swing fitted
-X1731,1,door,Second-class cabin · starboard 1B,179.345,10.43,D088 D200,1530,yes,Comparative D plate · branch-side axis and swing fitted
-X1732,1,door,Second-class cabin · port inner after,193.83,-1.46,D085 D203,1533,yes,Comparative D plate · cross passage entrance · axis and swing estimated
-X1733,1,door,Second-class cabin · starboard inner after,193.83,2.235,D085 D204,1534,yes,Comparative D plate · cross passage entrance · axis and swing estimated
-X1734,1,door,Third-class stern cabin · port,217.0,-2.29,D058 D205,1536,yes,D plate · swing and offset fitted
-X1735,1,door,Third-class stern cabin · starboard,217.0,2.29,D058 D206,1537,yes,D plate · swing and offset fitted
-X1736,1,door,Third-class inner pair · port forward,212.1,-2.48,D058 D207,1538,yes,D comparison · offset and hand fitted
-X1737,1,door,Third-class inner pair · port aft,215.75,-2.48,D058 D208,1539,yes,D comparison · offset and hand fitted
-X1738,1,door,Third-class inner pair · starboard forward,212.1,2.48,D058 D209,1540,yes,D comparison · offset and hand fitted
-X1739,1,door,Third-class inner pair · starboard aft,215.75,2.48,D058 D210,1541,yes,D comparison · offset and hand fitted
-X1740,1,door,Third-class aft bath · port,210.45,-2.3,D058 D211,1542,yes,Access trial · lateral opening and hinge side inferred
-X1741,1,door,Third-class aft bath · starboard,210.45,2.3,D058 D212,1543,yes,Access trial · lateral opening and hinge side inferred
+X1694,1,door,Starboard forward tub room,45.78,3.74,D165 D166,1491,yes,Love 006 · transverse fit and swing estimated
+X1695,1,door,Starboard after tub room,46.7,3.74,D165 D167,1492,yes,Love 006 · transverse fit and swing estimated
+X1696,1,door,Starboard entry to ladies’ lavatory,46.24,3.02,D165 D160,1493,yes,Love 006 · transverse fit and swing estimated
+X1697,1,door,Stewardess room,43.21,5.42,D008 D168,1494,yes,Love 006 · transverse fit and swing estimated
+X1698,1,door,Second-class cabin P1 · 2 berths,180.255,-5.15,D087 D169,1495,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1699,1,door,Second-class cabin P2 · 4 berths,180.255,-7.855,D087 D170,1496,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1700,1,door,Second-class cabin P3 · 4 berths,180.255,-10.48,D087 D171,1497,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1701,1,door,Second-class cabin P5 · 2 berths,187.545,-5.15,D089 D051,1498,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1702,1,door,Second-class cabin P6 · 4 berths,187.545,-7.855,D089 D172,1499,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1703,1,door,Second-class cabin P7 · 4 berths,187.545,-10.48,D089 D173,1500,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1704,1,door,Second-class cabin P4 · 2 berths,183.57,-4.25,D049 D174,1501,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1705,1,door,Second-class cabin S1 · 2 berths,180.255,5.15,D088 D175,1502,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1706,1,door,Second-class cabin S2 · 4 berths,180.255,7.855,D088 D176,1503,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1707,1,door,Second-class cabin S3 · 4 berths,180.255,10.48,D088 D177,1504,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1708,1,door,Second-class cabin S5 · 2 berths,187.595,5.15,D090 D052,1505,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1709,1,door,Second-class cabin S6 · 4 berths,187.595,7.855,D090 D178,1506,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1710,1,door,Second-class cabin S7 · 4 berths,187.595,10.48,D090 D179,1507,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1711,1,door,Second-class cabin S4 · 2 berths,183.57,4.25,D050 D180,1508,yes,"Comparative D plate doorway · centre, width and swing fitted"
+X1712,1,door,Second-class cabin · port 2A,188.455,-5.55,D089 D181,1509,yes,Comparative D plate · working position and swing inferred
+X1713,1,door,Second-class cabin · port 2B,188.455,-7.75,D089 D182,1510,yes,Comparative D plate · working position and swing inferred
+X1714,1,door,Second-class cabin · port 2C,188.455,-10.0,D089 D183,1511,yes,Comparative D plate · working position and swing inferred
+X1715,1,door,Second-class cabin · port 3A,195.545,-5.55,D091 D184,1512,yes,Comparative D plate · working position and swing inferred
+X1716,1,door,Second-class cabin · port 3B,195.545,-7.75,D091 D185,1513,yes,Comparative D plate · working position and swing inferred
+X1717,1,door,Second-class cabin · port 3C,195.545,-10.0,D091 D186,1514,yes,Comparative D plate · working position and swing inferred
+X1718,1,door,Second-class bath · port 3E,196.455,-7.51,D091 D187,1517,yes,Comparative D plate · working position and swing inferred
+X1719,1,door,Second-class cabin · port 3F,196.455,-9.37,D091 D188,1518,yes,Comparative D plate · working position and swing inferred
+X1720,1,door,Second-class cabin · starboard 2A,188.505,5.55,D090 D189,1519,yes,Comparative D plate · working position and swing inferred
+X1721,1,door,Second-class cabin · starboard 2B,188.505,7.75,D090 D190,1520,yes,Comparative D plate · working position and swing inferred
+X1722,1,door,Second-class cabin · starboard 2C,188.505,10.0,D090 D191,1521,yes,Comparative D plate · working position and swing inferred
+X1723,1,door,Second-class cabin · starboard 3A,195.545,5.55,D092 D192,1522,yes,Comparative D plate · working position and swing inferred
+X1724,1,door,Second-class cabin · starboard 3B,195.545,7.75,D092 D193,1523,yes,Comparative D plate · working position and swing inferred
+X1725,1,door,Second-class cabin · starboard 3C,195.545,10.0,D092 D194,1524,yes,Comparative D plate · working position and swing inferred
+X1726,1,door,Second-class bath · starboard 3E,196.455,7.51,D092 D195,1527,yes,Comparative D plate · working position and swing inferred
+X1727,1,door,Second-class cabin · starboard 3F,196.455,9.37,D092 D196,1528,yes,Comparative D plate · working position and swing inferred
+X1728,1,door,Second-class cabin · port 1A,179.345,-8.3,D087 D197,1529,yes,Comparative D plate · branch-side axis and swing fitted
+X1729,1,door,Second-class cabin · port 1B,179.345,-10.43,D087 D198,1530,yes,Comparative D plate · branch-side axis and swing fitted
+X1730,1,door,Second-class cabin · starboard 1A,179.345,8.3,D088 D199,1531,yes,Comparative D plate · branch-side axis and swing fitted
+X1731,1,door,Second-class cabin · starboard 1B,179.345,10.43,D088 D200,1532,yes,Comparative D plate · branch-side axis and swing fitted
+X1732,1,door,Second-class cabin · port inner after,193.83,-1.46,D085 D203,1535,yes,Comparative D plate · cross passage entrance · axis and swing estimated
+X1733,1,door,Second-class cabin · starboard inner after,193.83,2.235,D085 D204,1536,yes,Comparative D plate · cross passage entrance · axis and swing estimated
+X1734,1,door,Third-class stern cabin · port,217.0,-2.29,D058 D205,1538,yes,D plate · swing and offset fitted
+X1735,1,door,Third-class stern cabin · starboard,217.0,2.29,D058 D206,1539,yes,D plate · swing and offset fitted
+X1736,1,door,Third-class inner pair · port forward,212.1,-2.48,D058 D207,1540,yes,D comparison · offset and hand fitted
+X1737,1,door,Third-class inner pair · port aft,215.75,-2.48,D058 D208,1541,yes,D comparison · offset and hand fitted
+X1738,1,door,Third-class inner pair · starboard forward,212.1,2.48,D058 D209,1542,yes,D comparison · offset and hand fitted
+X1739,1,door,Third-class inner pair · starboard aft,215.75,2.48,D058 D210,1543,yes,D comparison · offset and hand fitted
+X1740,1,door,Third-class aft bath · port,210.45,-2.3,D058 D211,1544,yes,Access trial · lateral opening and hinge side inferred
+X1741,1,door,Third-class aft bath · starboard,210.45,2.3,D058 D212,1545,yes,Access trial · lateral opening and hinge side inferred

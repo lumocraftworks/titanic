@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 716" role="img" aria-labelledby="title desc">
+<title id="title">G Deck · Eight sidelights beside No. 2 hatch</title>
+<desc id="desc">Both sides face forward at top. Three cabin views and two passage views reach the glass. Transverse berths occupy the aligned floor at three further lights. The centre of the deck is omitted.</desc>
+<rect width="1000" height="716" fill="#fcfaf5"/>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#183345">
+<text x="500" y="38" font-size="24" font-weight="bold">G Deck · Sidelights beside No. 2 hatch</text>
+<text x="500" y="67" font-size="16">Forward ↑     ·     Outer rooms only     ·     70 pixels per metre at native size</text>
+<text x="245" y="102" font-size="17">PORT</text><text x="755" y="102" font-size="17">STARBOARD</text>
+<text x="500" y="102" font-size="14">STATION (m)</text>
+<text x="500" y="152.5" font-size="15">0.25</text>
+<text x="500" y="268.0" font-size="15">1.90 / 1.95</text>
+<text x="500" y="387.0" font-size="15">3.60</text>
+<text x="500" y="565.5" font-size="15">6.15</text>
+<rect x="325.7" y="138.1" width="60.9" height="259.3" fill="#e0f0eb"/>
+<rect x="145.6" y="329.5" width="180.1" height="67.9" fill="#e0f0eb"/>
+<polyline points="276.0,329.5 325.7,329.5 325.7,125.1 184.1,125.1 184.1,329.5 220.0,329.5" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="184.1,329.5 145.6,329.5 145.6,589.2 304.0,589.2 304.0,397.4 251.5,397.4" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="195.5,397.4 145.6,397.4" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="386.6,138.1 386.6,397.4" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="210.0,125.1 210.0,589.2" stroke="#7a8392" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<rect x="280.8" y="135.2" width="41.3" height="136.6" fill="#d4c6b3"/>
+<rect x="186.8" y="135.2" width="41.3" height="136.6" fill="#d4c6b3"/>
+<rect x="259.1" y="402.3" width="41.3" height="136.5" fill="#d4c6b3"/>
+<rect x="146.6" y="402.3" width="41.3" height="136.5" fill="#d4c6b3"/>
+<rect x="155.2" y="543.7" width="136.5" height="41.3" fill="#d4c6b3"/>
+<polyline points="263.8,147.5 117.6,147.5" stroke="#007368" stroke-width="2.7" fill="none" />
+<circle cx="263.8" cy="147.5" r="4.4" fill="#007368"/>
+<circle cx="117.6" cy="147.5" r="5.5" fill="#007368"/><text x="92.6" y="152.5" fill="#007368" font-size="15" font-weight="bold">165</text>
+<polyline points="263.8,263.0 97.1,263.0" stroke="#007368" stroke-width="2.7" fill="none" />
+<circle cx="263.8" cy="263.0" r="4.4" fill="#007368"/>
+<circle cx="97.1" cy="263.0" r="5.5" fill="#007368"/><text x="72.1" y="268.0" fill="#007368" font-size="15" font-weight="bold">175</text>
+<polyline points="355.8,378.5 76.6,382.0" stroke="#007368" stroke-width="2.7" fill="none" />
+<circle cx="355.8" cy="378.5" r="4.4" fill="#007368"/>
+<circle cx="76.6" cy="382.0" r="5.5" fill="#007368"/><text x="51.599999999999994" y="387.0" fill="#007368" font-size="15" font-weight="bold">184</text>
+<polyline points="145.6,560.5 48.2,560.5" stroke="#ad4e1c" stroke-width="2.7" fill="none" />
+<circle cx="48.2" cy="560.5" r="5.5" fill="#ad4e1c"/><text x="23.200000000000003" y="565.5" fill="#ad4e1c" font-size="15" font-weight="bold">198</text>
+<rect x="613.4" y="138.1" width="60.9" height="259.3" fill="#e0f0eb"/>
+<rect x="674.3" y="329.5" width="180.1" height="67.9" fill="#e0f0eb"/>
+<polyline points="724.0,329.5 674.3,329.5 674.3,125.1 815.9,125.1 815.9,329.5 780.0,329.5" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="815.9,329.5 854.4,329.5 854.4,589.2 696.0,589.2 696.0,397.4 748.5,397.4" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="804.5,397.4 854.4,397.4" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="613.4,138.1 613.4,397.4" stroke="#183345" stroke-width="3" fill="none" />
+<polyline points="790.0,125.1 790.0,589.2" stroke="#7a8392" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<rect x="677.9" y="176.6" width="41.3" height="136.4" fill="#d4c6b3"/>
+<rect x="773.6" y="176.6" width="41.3" height="136.4" fill="#d4c6b3"/>
+<rect x="699.6" y="402.3" width="41.3" height="136.5" fill="#d4c6b3"/>
+<rect x="812.1" y="402.3" width="41.3" height="136.5" fill="#d4c6b3"/>
+<rect x="708.2" y="543.7" width="136.6" height="41.3" fill="#d4c6b3"/>
+<rect x="678.1" y="129.3" width="136.5" height="41.3" fill="#d4c6b3"/>
+<polyline points="815.9,147.5 882.4,147.5" stroke="#ad4e1c" stroke-width="2.7" fill="none" />
+<circle cx="882.4" cy="147.5" r="5.5" fill="#ad4e1c"/><text x="907.4" y="152.5" fill="#ad4e1c" font-size="15" font-weight="bold">168</text>
+<polyline points="736.2,266.5 903.6,266.5" stroke="#007368" stroke-width="2.7" fill="none" />
+<circle cx="736.2" cy="266.5" r="4.4" fill="#007368"/>
+<circle cx="903.6" cy="266.5" r="5.5" fill="#007368"/><text x="928.6" y="271.5" fill="#007368" font-size="15" font-weight="bold">176</text>
+<polyline points="644.2,378.5 923.4,382.0" stroke="#007368" stroke-width="2.7" fill="none" />
+<circle cx="644.2" cy="378.5" r="4.4" fill="#007368"/>
+<circle cx="923.4" cy="382.0" r="5.5" fill="#007368"/><text x="948.4" y="387.0" fill="#007368" font-size="15" font-weight="bold">185</text>
+<polyline points="854.4,560.5 951.8,560.5" stroke="#ad4e1c" stroke-width="2.7" fill="none" />
+<circle cx="951.8" cy="560.5" r="5.5" fill="#ad4e1c"/><text x="976.8" y="565.5" fill="#ad4e1c" font-size="15" font-weight="bold">195</text>
+<g font-size="16">
+ <text x="500" y="634"><tspan fill="#007368">● Clear eye to glass</tspan>　　 <tspan fill="#ad4e1c">● Through opening behind berth</tspan></text>
+ <text x="500" y="668">Tan rectangles show berth stacks. Green shading marks the two passage branches.</text>
+ <text x="500" y="692">Dashed lines show the former straight lining. Fittings and inboard rooms omitted.</text>
+ </g></g></svg>

@@ -313,3 +313,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Stern cabin lights](sprint477.md) have standing views. Preserve the ambiguous paired marks pending identification.
 * [Door and berth clearance](sprint478.md) covers 128 third-class doors. Check the revised pull and hinge details against period hardware.
 * [Fine-detail delivery](sprint479.md) keeps the large bridge and after packs on their existing parser. Test independent groups with smaller parse costs.
+* [No. 2 hatch branches](sprint480.md) bring the trial to 22 rooms for 86 people. Investigate the remaining four rooms without forcing a count to match the inquiry.
+* [Hatch-side openings](sprint481.md) retain eight shell axes. Resolve berth placement before changing the three restricted views.
+* [Nineteen paired stacks](sprint482.md) include a provisional orientation on starboard. Check competing readings of the forward outer room.
+* [Optional room downloads](sprint483.md) retain shared fixture identities. Next test splitting the two largest remaining fine-detail groups by deck height.

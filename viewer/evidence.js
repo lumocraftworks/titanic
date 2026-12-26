@@ -82,16 +82,18 @@ export function evidence(place,d){
  }else if(title==='G Deck · Third-class room by court'){
    add('Use','The inquiry records seven third-class rooms for 34 people in the compartment containing the court.',inquiry)
    add('Hardware','Two narrow rooms use a compact hinge and pull arrangement to clear the berths. Its exact profile is estimated.',plans('G'))
- }else if(title==='G Deck · No. 2 hatch crossing'){
+ }else if(title==='G Deck · No. 2 hatch crossing'||title==='G Deck · No. 2 hatch branch'){
    add('Access','The inquiry places a single flight to G on the starboard side.',inquiry)
    add('Route','The comparative plan places a crossing ahead of the hatch. Its width and the shape of the landing are estimates.',plans('G'))
+   add('Cabins','The Titanic panel suggests paired branches leading to outer rooms. The door positions are estimates.', ['Lee · G Deck comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
+   add('Openings','The side lights follow the shell drawings. The fitted inner lining is estimated.', ['Read · shell drawings','https://titanic-cad-plans.website/titanic-plans/'])
  }else if(title==='G Deck · Sea post office'){
    add('Use','The inquiry places the post office in the compartment with baggage and the racquets court.',inquiry)
    add('Layout','The forward light angles aft inside the lining to clear the corner. The offset is estimated.',plans('G'))
  }else if(/^G Deck · (Central third-class cabin|Central cabin passage|Forward third-class cabin|Third-class cabin abaft B)$/.test(title)){
-   add('Use','The inquiry gives 26 rooms for 106 people in this compartment. Twenty trial rooms account for 64 places. The remaining six would need 42 places, so the room assignments need further checking.',inquiry)
+   add('Use','The inquiry gives 26 rooms for 106 people in this compartment. The trial fits 86 places in 22 rooms. Four rooms and 20 places remain unresolved.',inquiry)
    add('Layout','The comparative G sheet shows open accommodation. Cabin divisions, berth directions and door swings remain provisional.',plans('G'))
-   add('Divisions','The Titanic panel suggests two central rows of four rooms and a forward row of six. Individual capacities are provisional.', ['Lee · G Deck comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
+   add('Divisions','The Titanic panel suggests two central rows of four rooms and a forward row of six. Eight more rooms flank the hatch. Individual capacities are provisional.', ['Lee · G Deck comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
    add('Furnishings','The joint brochure illustrates paired tiers. It does not locate these particular beds.', ['Olympic and Titanic · scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
  }else if(title==='F Deck · No. 2 hatch crossing'){
    add('Access','The inquiry describes the forward starboard stair down to F and a single stair on to G.',inquiry)

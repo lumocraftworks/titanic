@@ -34217,13 +34217,13 @@
   {
    "id": "G004",
    "deck": "G",
-   "name": "Third-class cabins · port and side reserve",
+   "name": "Third-class cabin · port outer forward and reserve",
    "kind": "C",
    "box": [
-    -0.78,
-    6.56,
-    -7.68,
-    -4.95
+    -0.07,
+    2.85,
+    -8.05,
+    -5.99
    ],
    "strip": [
     [
@@ -34240,29 +34240,45 @@
     ],
     [
      -0.7799,
-     -7.68,
-     -4.95,
+     -8.05,
+     -5.99,
      -13.3793
     ],
     [
-     6.56,
-     -7.68,
-     -4.95,
-     -13.6221
+     -0.07,
+     -8.05,
+     -5.99,
+     -13.4083
+    ],
+    [
+     -0.0699,
+     -8.05,
+     -5.99,
+     -13.4083
+    ],
+    [
+     2.85,
+     -8.05,
+     -5.99,
+     -13.5028
     ]
    ],
    "access": [
-    "X1819",
-    "X1820",
-    "X1821"
+    "X1819"
    ],
-   "grade": "Inquiry · 26 rooms across B–C · port branches unresolved",
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
    "group": "D038",
    "returnBox": [
     -4.98,
     -0.78,
     -6.48,
     -4.95
+   ],
+   "aftBox": [
+    -0.78,
+    -0.07,
+    -8.05,
+    -5.99
    ]
   },
   {
@@ -34273,20 +34289,20 @@
    "box": [
     0.115,
     6.56,
-    -3.52,
-    3.52
+    -3.17,
+    3.17
    ],
    "strip": [
     [
      0.115,
-     -3.52,
-     3.52,
+     -3.17,
+     3.17,
      -13.4149
     ],
     [
      6.56,
-     -3.52,
-     3.52,
+     -3.17,
+     3.17,
      -13.6221
     ]
    ],
@@ -34299,34 +34315,32 @@
   {
    "id": "G006",
    "deck": "G",
-   "name": "Third-class accommodation · berth divisions uncertain",
+   "name": "Third-class cabin · starboard outer forward",
    "kind": "C",
    "box": [
-    -0.78,
-    6.56,
-    4.95,
-    7.68
+    -0.07,
+    2.85,
+    5.99,
+    8.05
    ],
    "strip": [
     [
-     -0.78,
-     4.95,
-     7.68,
-     -13.3793
+     -0.07,
+     5.99,
+     8.05,
+     -13.4083
     ],
     [
-     6.56,
-     4.95,
-     7.68,
-     -13.6221
+     2.85,
+     5.99,
+     8.05,
+     -13.5028
     ]
    ],
    "access": [
-    "X1816",
-    "X1817",
-    "X1818"
+    "X1816"
    ],
-   "grade": "Inquiry · 26 rooms across B–C · side bays and remaining boundaries inferred",
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
    "group": "D038"
   },
   {
@@ -66480,9 +66494,9 @@
    "kind": "R",
    "box": [
     -0.78,
-    6.56,
-    -4.95,
-    -3.52
+    0.115,
+    -5.99,
+    -3.17
    ],
    "strip": [
     [
@@ -66499,15 +66513,39 @@
     ],
     [
      -0.7799,
-     -4.95,
-     -3.52,
+     -5.99,
+     -3.17,
      -13.3793
     ],
     [
-     6.56,
-     -4.95,
-     -3.52,
-     -13.6221
+     0.115,
+     -5.99,
+     -3.17,
+     -13.4149
+    ],
+    [
+     0.1151,
+     -5.99,
+     -5.12,
+     -13.4149
+    ],
+    [
+     2.85,
+     -5.99,
+     -5.12,
+     -13.5028
+    ],
+    [
+     2.8501,
+     -8.6,
+     -5.12,
+     -13.5028
+    ],
+    [
+     3.82,
+     -8.6,
+     -5.12,
+     -13.534
     ]
    ],
    "doors": [],
@@ -66517,14 +66555,27 @@
     "X1819",
     "X1820",
     "X1821",
-    "X1823"
+    "X1823",
+    "X1839"
    ],
-   "grade": "Titanic comparison · forward branch to single stair · limits fitted",
+   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted",
    "returnBox": [
     -4.98,
     -0.78,
     -4.95,
     -4.17
+   ],
+   "aftBox": [
+    0.115,
+    3.82,
+    -5.99,
+    -5.12
+   ],
+   "thirdBox": [
+    2.85,
+    3.82,
+    -8.6,
+    -5.99
    ]
   },
   {
@@ -66534,46 +66585,46 @@
    "kind": "R",
    "box": [
     -0.78,
-    6.56,
-    3.52,
-    4.95
+    0.115,
+    3.17,
+    5.99
    ],
    "strip": [
     [
      -0.78,
-     3.52,
-     4.95,
+     3.17,
+     5.99,
      -13.3793
     ],
     [
-     0.688,
-     3.52,
-     4.95,
-     -13.4333
+     0.115,
+     3.17,
+     5.99,
+     -13.4149
     ],
     [
-     2.156,
-     3.52,
-     4.95,
-     -13.4805
+     0.1151,
+     5.12,
+     5.99,
+     -13.4149
     ],
     [
-     3.624,
-     3.52,
-     4.95,
-     -13.5277
+     2.85,
+     5.12,
+     5.99,
+     -13.5028
     ],
     [
-     5.092,
-     3.52,
-     4.95,
-     -13.5749
+     2.8501,
+     5.12,
+     8.6,
+     -13.5028
     ],
     [
-     6.56,
-     3.52,
-     4.95,
-     -13.6221
+     3.82,
+     5.12,
+     8.6,
+     -13.534
     ]
    ],
    "doors": [],
@@ -66582,9 +66633,22 @@
     "X1814",
     "X1816",
     "X1817",
-    "X1818"
+    "X1818",
+    "X1838"
    ],
-   "grade": "Comparative G · straight passage fitted · branches unresolved"
+   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted",
+   "returnBox": [
+    0.115,
+    3.82,
+    5.12,
+    5.99
+   ],
+   "aftBox": [
+    2.85,
+    3.82,
+    5.99,
+    8.6
+   ]
   },
   {
    "id": "G077",
@@ -66594,20 +66658,20 @@
    "box": [
     -0.78,
     0.115,
-    -3.52,
-    3.52
+    -3.17,
+    3.17
    ],
    "strip": [
     [
      -0.78,
-     -3.52,
-     3.52,
+     -3.17,
+     3.17,
      -13.3793
     ],
     [
      0.115,
-     -3.52,
-     3.52,
+     -3.17,
+     3.17,
      -13.4149
     ]
    ],
@@ -66620,7 +66684,7 @@
     "X1830",
     "X1831"
    ],
-   "grade": "Comparative G · passage forward of No. 2 · width and ends inferred"
+   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted"
   },
   {
    "id": "G078",
@@ -67232,6 +67296,240 @@
     "X1837"
    ],
    "grade": "Titanic comparison · six rooms abaft B · fitted positions and hinges inferred"
+  },
+  {
+   "id": "G094",
+   "deck": "G",
+   "name": "Third-class cabin · starboard inner forward",
+   "kind": "C",
+   "box": [
+    0.115,
+    3.82,
+    3.17,
+    5.12
+   ],
+   "strip": [
+    [
+     0.115,
+     3.17,
+     5.12,
+     -13.4149
+    ],
+    [
+     1.35,
+     3.17,
+     5.12,
+     -13.4546
+    ],
+    [
+     2.585,
+     3.17,
+     5.12,
+     -13.4943
+    ],
+    [
+     3.82,
+     3.17,
+     5.12,
+     -13.534
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1817"
+   ],
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
+  },
+  {
+   "id": "G095",
+   "deck": "G",
+   "name": "Third-class cabin · starboard outer aft",
+   "kind": "C",
+   "box": [
+    3.82,
+    6.56,
+    6.3,
+    8.6
+   ],
+   "strip": [
+    [
+     3.82,
+     6.3,
+     8.6,
+     -13.534
+    ],
+    [
+     5.19,
+     6.3,
+     8.6,
+     -13.5781
+    ],
+    [
+     6.56,
+     6.3,
+     8.6,
+     -13.6221
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1818"
+   ],
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
+  },
+  {
+   "id": "G096",
+   "deck": "G",
+   "name": "Third-class cabin · starboard inner aft",
+   "kind": "C",
+   "box": [
+    3.82,
+    6.56,
+    3.17,
+    6.3
+   ],
+   "strip": [
+    [
+     3.82,
+     3.17,
+     6.3,
+     -13.534
+    ],
+    [
+     5.19,
+     3.17,
+     6.3,
+     -13.5781
+    ],
+    [
+     6.56,
+     3.17,
+     6.3,
+     -13.6221
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1838"
+   ],
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
+  },
+  {
+   "id": "G097",
+   "deck": "G",
+   "name": "Third-class cabin · port inner forward",
+   "kind": "C",
+   "box": [
+    0.115,
+    3.82,
+    -5.12,
+    -3.17
+   ],
+   "strip": [
+    [
+     0.115,
+     -5.12,
+     -3.17,
+     -13.4149
+    ],
+    [
+     1.35,
+     -5.12,
+     -3.17,
+     -13.4546
+    ],
+    [
+     2.585,
+     -5.12,
+     -3.17,
+     -13.4943
+    ],
+    [
+     3.82,
+     -5.12,
+     -3.17,
+     -13.534
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1820"
+   ],
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
+  },
+  {
+   "id": "G098",
+   "deck": "G",
+   "name": "Third-class cabin · port outer aft",
+   "kind": "C",
+   "box": [
+    3.82,
+    6.56,
+    -8.6,
+    -6.3
+   ],
+   "strip": [
+    [
+     3.82,
+     -8.6,
+     -6.3,
+     -13.534
+    ],
+    [
+     5.19,
+     -8.6,
+     -6.3,
+     -13.5781
+    ],
+    [
+     6.56,
+     -8.6,
+     -6.3,
+     -13.6221
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1821"
+   ],
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
+  },
+  {
+   "id": "G099",
+   "deck": "G",
+   "name": "Third-class cabin · port inner aft",
+   "kind": "C",
+   "box": [
+    3.82,
+    6.56,
+    -6.3,
+    -3.17
+   ],
+   "strip": [
+    [
+     3.82,
+     -6.3,
+     -3.17,
+     -13.534
+    ],
+    [
+     5.19,
+     -6.3,
+     -3.17,
+     -13.5781
+    ],
+    [
+     6.56,
+     -6.3,
+     -3.17,
+     -13.6221
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1839"
+   ],
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted"
   }
  ],
  "links": [
@@ -102996,7 +103294,7 @@
      "g"
     ]
    ],
-   "grade": "Comparative G · straight passage fitted · branches unresolved",
+   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted",
    "width": null
   },
   {
@@ -103011,11 +103309,11 @@
     [
      "G",
      -0.33,
-     3.52,
+     3.17,
      "g"
     ]
    ],
-   "grade": "Comparative G · passage forward of No. 2 · width and ends inferred",
+   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted",
    "width": 0.821
   },
   {
@@ -103030,16 +103328,16 @@
     [
      "G",
      -0.33,
-     -3.52,
+     -3.17,
      "g"
     ]
    ],
-   "grade": "Comparative G · passage forward of No. 2 · width and ends inferred",
+   "grade": "Titanic comparison · longitudinal aisle and transverse spur · outline fitted",
    "width": 0.821
   },
   {
    "id": "X1816",
-   "name": "Forward third-class cabin · starboard",
+   "name": "Third-class cabin · starboard outer forward",
    "kind": "door",
    "spaces": [
     "G006",
@@ -103048,55 +103346,55 @@
    "points": [
     [
      "G",
-     0.4433,
-     4.95,
+     2.85,
+     7.1,
      "g"
     ]
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "width": 0.86
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "width": 0.71
   },
   {
    "id": "X1817",
-   "name": "Forward third-class cabin · starboard",
+   "name": "Third-class cabin · starboard inner forward",
    "kind": "door",
    "spaces": [
-    "G006",
+    "G094",
     "G076"
    ],
    "points": [
     [
      "G",
-     2.89,
-     4.95,
+     0.115,
+     4.145,
      "g"
     ]
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "width": 0.86
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "width": 0.71
   },
   {
    "id": "X1818",
-   "name": "Forward third-class cabin · starboard",
+   "name": "Third-class cabin · starboard outer aft",
    "kind": "door",
    "spaces": [
-    "G006",
+    "G095",
     "G076"
    ],
    "points": [
     [
      "G",
-     5.3367,
-     4.95,
+     3.82,
+     7.45,
      "g"
     ]
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "width": 0.86
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "width": 0.71
   },
   {
    "id": "X1819",
-   "name": "Forward third-class cabin · port",
+   "name": "Third-class cabin · port outer forward",
    "kind": "door",
    "spaces": [
     "G004",
@@ -103105,51 +103403,51 @@
    "points": [
     [
      "G",
-     0.4433,
-     -4.95,
+     2.85,
+     -7.1,
      "g"
     ]
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "width": 0.86
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "width": 0.71
   },
   {
    "id": "X1820",
-   "name": "Forward third-class cabin · port",
+   "name": "Third-class cabin · port inner forward",
    "kind": "door",
    "spaces": [
-    "G004",
+    "G097",
     "G075"
    ],
    "points": [
     [
      "G",
-     2.89,
-     -4.95,
+     0.115,
+     -4.145,
      "g"
     ]
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "width": 0.86
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "width": 0.71
   },
   {
    "id": "X1821",
-   "name": "Forward third-class cabin · port",
+   "name": "Third-class cabin · port outer aft",
    "kind": "door",
    "spaces": [
-    "G004",
+    "G098",
     "G075"
    ],
    "points": [
     [
      "G",
-     5.3367,
-     -4.95,
+     3.82,
+     -7.45,
      "g"
     ]
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "width": 0.86
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "width": 0.71
   },
   {
    "id": "X1822",
@@ -103453,6 +103751,44 @@
      4.605,
      "g"
     ]
+   ]
+  },
+  {
+   "id": "X1838",
+   "kind": "door",
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     3.82,
+     5.56,
+     "g"
+    ]
+   ],
+   "name": "Third-class cabin · starboard inner aft",
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "spaces": [
+    "G096",
+    "G076"
+   ]
+  },
+  {
+   "id": "X1839",
+   "kind": "door",
+   "width": 0.71,
+   "points": [
+    [
+     "G",
+     3.82,
+     -5.56,
+     "g"
+    ]
+   ],
+   "name": "Third-class cabin · port inner aft",
+   "grade": "Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",
+   "spaces": [
+    "G099",
+    "G075"
    ]
   }
  ]

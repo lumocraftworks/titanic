@@ -1,0 +1,9 @@
+id,side,station_m,atlas,room,diameter_mm,original_face_x,face_x,glass_x,rise_mm,view,eye_x,eye_station,standing_aim_mm,seated_aim_mm,standing_samples,seated_samples,blocked_room_grid_points
+165,port,0.25,G004,R36-215,220,-7.643,-8.013,-8.963,0,aisle,-6.875,0.25,-45,,70,0,
+168,starboard,0.25,G006,R36-177,230,7.643,8.013,8.963,0,transverse berth,,,,,,,1547
+175,port,1.90,G004,R36-215,220,-7.643,-8.013,-9.256,0,aisle,-6.875,1.9,-67,,22,0,
+176,starboard,1.95,G006,R36-177,230,7.643,8.013,9.265,0,aisle,6.875,1.95,-66,,31,0,
+184,port,3.60,G075,,220,-7.643,-8.563,-9.549,10,aisle,-5.56,3.55,-25,45,121,67,
+185,starboard,3.60,G076,,230,7.643,8.563,9.549,10,aisle,5.56,3.55,-25,45,129,76,
+195,starboard,6.15,G095,R36-179,230,7.643,8.563,9.954,10,transverse berth,,,,,,,2474
+198,port,6.15,G098,R36-217,220,-7.643,-8.563,-9.954,10,transverse berth,,,,,,,2474

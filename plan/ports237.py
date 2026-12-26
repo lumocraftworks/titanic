@@ -28,6 +28,9 @@ for group in groups:
     candidates = []
     for room in spaces:
         a, b, l, r = room['box']
+        # 481. The spurs extend to the hull between the outer rooms.
+        if room['id'] in ('G075','G076') and 2.85 < s < 3.82:
+            a, b, l, r = room['thirdBox' if room['id']=='G075' else 'aftBox']
         # Study 449. The first three lights in each side watch are in
         # its forward return alongside the narrow central passage.
         # 476. The outboard return by the G stair retains light 121.

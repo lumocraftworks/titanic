@@ -1,0 +1,22 @@
+file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
+room-bridge-1,1368760,496219,872541,0,0,10,1081,room-after-8 room-amidships-5
+room-bridge-2,1086104,394418,691686,0,0,6,-6,room-after-8 room-bridge-1
+room-amidships-5,851237,365935,485302,3,-74,10,8573,room-after-8 room-amidships-4
+room-bridge-3,834101,382940,451161,0,0,15,1282,room-after-8 room-amidships-5 room-bridge-0 room-bridge-2
+room-amidships-7,729952,299730,430222,0,0,8,11857,room-after-8 room-amidships-4 room-amidships-5 room-amidships-6
+room-amidships-4,578424,241535,336889,0,0,5,62,room-after-8
+caps-amidships,590064,290835,299229,0,0,0,0,
+room-after-8,519801,245031,274770,0,0,0,0,
+room-amidships-6,498381,230793,267588,2,11,9,432,room-after-8 room-amidships-4
+room-after-9,433989,209818,224171,1,-129,7,3124,room-after-8
+caps-after,355034,179382,175652,0,0,0,0,
+caps-bridge,314803,142021,172782,0,0,1,-115,caps-amidships
+room-bridge-0,186778,84607,102171,3,-126,5,-16,room-after-8
+room-bridge-392-8,101838,53224,48614,8,-153,22,1621,room-bridge-392-4 room-bridge-392-6
+room-bridge-392-6,99412,52507,46905,17,-149,24,601,room-bridge-392-4
+room-bridge-392-5,67669,43657,24012,0,0,3,675,room-bridge-392-4
+room-bridge-388-3,72968,52092,20876,0,0,0,0,
+room-bridge-392-4,31590,21879,9711,4,-81,4,-81,
+room-bridge-388-2,24007,17515,6492,0,0,0,0,
+room-bridge-4,14423,9614,4809,0,0,0,0,
+room-bridge-388-4,12588,10347,2241,0,0,0,0,

@@ -6,6 +6,8 @@ import {brotliCompressSync,constants,gzipSync} from 'node:zlib'
 import validator from 'gltf-validator'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Vector3} from 'three'
+import {packShell} from './pack-shell.mjs'
+import {coded418} from './codec418.mjs'
 import {packFixtures} from './pack-fixtures.mjs'
 import {expandFixtures} from './expand-fixtures.js'
 
@@ -28,7 +30,7 @@ for(const [name,rows] of Object.entries(records)){
  if(!name.startsWith('room-'))continue // Required B Deck packs are checked by 399.
  const source=read(name+'.glb')
  const wire=packFixtures(source,rows)
- if(process.argv.includes('--published'))assert(wire.equals(readFileSync('dist/pages/explore/'+name+'.glb')),name)
+ if(process.argv.includes('--published'))assert((coded418.has(name)?await packShell(wire):wire).equals(readFileSync('dist/pages/explore/'+name+'.glb')),name)
  const result=await validator.validateBytes(wire)
  assert(!result.issues.numErrors&&!result.issues.numWarnings,JSON.stringify(result.issues.messages.slice(0,3)))
  const original=await scene(source),decoded=await scene(wire)

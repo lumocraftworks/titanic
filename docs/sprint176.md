@@ -1,5 +1,7 @@
 # Study 176 · G Deck cabins beside No. 2 hatch
 
+> [Studies 480](sprint480.md) and [482](sprint482.md) replace the earlier six-room trial beside No. 2. This page records the previous arrangement.
+
 [Paul Lee’s comparison](https://paullee.com/titanic/g_deck_comp.jpg), published with [this discussion](https://paullee.com/titanic/switch.php), puts Olympic’s open berths beside an arrangement labelled Titanic with individual partitions, doors and two-tier berth marks. This is a small composite. Its Titanic panel gives a more useful layout comparison here than the [earlier comparative G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf). It does not certify the final hull offsets or cabin numbering. The [Encyclopedia Titanica plan key](https://www.encyclopedia-titanica.org/deck-plan-key.html) identifies G Deck third-class bunks as two-tiered and places single men forward.
 
 ## Register the hatch

@@ -37,7 +37,7 @@ const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(doors.blocks)
 // Each row gives id, hand, station, diameter (mm), absolute eye x,
 // vertical aim (mm), optional eye station offset and aft aim (mm).
-export async function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,includeRise=false,extra=[],wallFactor=1.24,seatedAims={},doorsAt,level=band.toLowerCase()}){
+export async function verifyWatch({study,archive=false,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,includeRise=false,extra=[],wallFactor=1.24,seatedAims={},doorsAt,level=band.toLowerCase()}){
  const cast=await meshes(extra,Math.max(...marks.map(row=>row[2]))+.5)
  const nearby=doors.leaves.filter(d=>d.level===level&&(doorsAt?doorsAt(d):d.s< -9&&d.s> -12))
  assert.equal(nearby.length,expected[1]/marks.length)
@@ -112,7 +112,12 @@ export async function verifyWatch({study,band,forwardFace,expected,assignment,ma
  }
  assert.deepEqual([seated,open,rays,edges,relieved],expected)
  const file='docs/spaces/sightlines'+study+'.csv',data=table.join('\n')+'\n'
- if(process.argv.includes('--write'+study))writeFileSync(file,data)
- assert.equal(readFileSync(file,'utf8'),data)
+ if(archive){
+   const rows=readFileSync(file,'utf8').trimEnd().split('\n')
+   assert.deepEqual(rows.filter((r,i)=>!i||marks.some(m=>m[0]===parseInt(r))),table)
+ }else{
+   if(process.argv.includes('--write'+study))writeFileSync(file,data)
+   assert.equal(readFileSync(file,'utf8'),data)
+ }
  console.log(marks.length,band,'lights,',rays-marks.length-Object.keys(seatedAims).length,'two-way rays,',edges,'rim and lining checks,',marks.length-seated,'standing and',seated+Object.keys(seatedAims).length,'seated views,',relieved,'old flags closed')
 }

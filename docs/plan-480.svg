@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+  <title id="title">Eight fitted cabins around No. 2 hatch, G Deck</title>
+  <desc id="desc">Bow at top. From the starboard stair, cross in front of the hatch to port. Two narrow alleys turn outboard to the outer cabins. Eight fitted door swings and nineteen paired bunks are shown.</desc>
+  <defs>
+    <pattern id="void" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="13" height="13" fill="#dbe4e2"/><path d="M0 0V13" stroke="#c6d4d1" stroke-width="3"/>
+    </pattern>
+    <g id="wing">
+      <path fill="#e1f1ef" d="M0 -.78H5.99V2.85H8.6V3.82H5.12V.115H0Z"/>
+      <path fill="#f9ebd4" d="M3.17 .115H5.12V3.82H3.17Z M5.99 -.07H8.05V2.85H5.99Z M3.17 3.82H8.6V6.56H3.17Z"/>
+      <g fill="none" stroke="#213c4a" stroke-width=".055" stroke-linecap="square">
+        <path d="M0 .115H3.79 M4.5 .115H5.12V3.82 M3.17 .115V6.56H8.6V2.85H7.455 M5.99 -.78V2.85H6.745 M5.99 -.07H8.05V2.85 M3.17 3.82H5.205 M5.915 3.82H7.095 M7.805 3.82H8.6 M6.30 3.82V6.56"/>
+      </g>
+      <g fill="none" stroke="#b65a25" stroke-width=".035">
+        <path d="M3.8075 .115v.675a.675 .675 0 0 0 .675 -.675 M6.7625 2.85v-.675a.675 .675 0 0 1 .675 .675 M7.1125 3.82v.675a.675 .675 0 0 0 .675 -.675 M5.8975 3.82v.675a.675 .675 0 0 1 -.675 -.675"/>
+      </g>
+      <path fill="none" stroke="#117d79" stroke-width=".052" stroke-dasharray=".12 .08" d="M0 -.33H5.56V3.335H7.75"/>
+      <path fill="#9d8159" d="M3.222 1.775h.59v1.95h-.59Z M4.478 1.775h.59v1.95h-.59Z M3.245 3.872h1.95v.59h-1.95Z M3.245 5.918h1.95v.59h-1.95Z M6.352 3.89h.59v1.95h-.59Z M7.958 3.89h.59v1.95h-.59Z M6.475 5.91h1.95v.59h-1.95Z"/>
+    </g>
+  </defs>
+  <rect width="1120" height="700" fill="#faf9f5"/>
+  <g font-family="Arial,sans-serif" fill="#213c4a">
+    <text x="60" y="45" font-size="29" font-weight="bold">G Deck  /  The two branches beside No. 2 hatch</text>
+    <text x="1060" y="45" text-anchor="end" font-size="16">STUDY 480</text>
+    <text x="60" y="87" font-size="16">PORT</text>
+    <text x="560" y="87" text-anchor="middle" font-size="16">↑ FORWARD</text>
+    <text x="1060" y="87" text-anchor="end" font-size="16">STARBOARD</text>
+    <rect x="389.31" y="169.82" width="341.38" height="281.64" fill="url(#void)" stroke="#899f9f"/>
+    <g transform="translate(560 160) scale(56)">
+      <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+      <path fill="#9d8159" d="M6.042 .665h.59v1.95h-.59Z M7.408 .665h.59v1.95h-.59Z M6.045 -.01h1.95v.59h-1.95Z M-6.042 .075h-.59v1.95h.59Z M-7.408 .075h-.59v1.95h.59Z"/>
+      <path d="M4.23 -1.36V-.33 M-4.56 -1.36V-.33" fill="none" stroke="#117d79" stroke-dasharray=".12 .08" stroke-width=".052"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="305" y="74" font-size="16">To forward cabins</text><text x="797" y="74" font-size="16">To stair to F</text>
+      <text x="560" y="132" font-size="14">821 mm clear</text>
+      <text x="560" y="296" font-weight="bold" font-size="26">No. 2 hatch</text>
+      <text x="560" y="327" font-size="17">6.096 × 5.0292 m</text>
+      <text x="560" y="354" font-size="15">Projected opening</text>
+      <text x="560" y="499" font-size="16">Aft crossing closed</text>
+      <g font-size="18" font-weight="bold">
+        <text x="167" y="229">4</text><text x="328" y="300">4</text><text x="143" y="457">6</text><text x="295" y="457">4</text>
+        <text x="953" y="229">6</text><text x="792" y="300">4</text><text x="977" y="457">6</text><text x="825" y="457">4</text>
+      </g>
+      <text x="225" y="561" font-size="19">18 places fitted</text>
+      <text x="895" y="561" font-size="19">20 places fitted</text>
+    </g>
+    <path d="M420 545v10h280v-10 M476 550v5 M532 550v5 M588 550v5 M644 550v5" fill="none" stroke="#213c4a" stroke-width="2"/>
+    <text x="420" y="578" font-size="15">0</text><text x="700" y="578" text-anchor="end" font-size="15">5 m</text>
+    <rect x="65" y="606" width="38" height="13" fill="#9d8159"/>
+    <text x="115" y="619" font-size="17">Two-tier berth</text>
+    <path d="M290 622v-18a18 18 0 0 1 18 18" fill="none" stroke="#b65a25" stroke-width="2"/>
+    <text x="322" y="619" font-size="17">Door swing</text>
+    <path d="M484 613h52" stroke="#117d79" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="550" y="619" font-size="17">Walking route</text>
+    <text x="750" y="619" font-size="17">Numbers give fitted places</text>
+    <text x="65" y="666" font-size="16">Reconstruction from the Titanic comparison. Wall lines, widths, hinges and individual berth counts remain estimates.</text>
+  </g>
+</svg>

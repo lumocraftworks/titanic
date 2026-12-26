@@ -5,71 +5,49 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Raycaster,Vector3} from 'three'
 import {nav,clear,walk,travelSpeed,floor,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
-await inspectBank('g',[177,178,179,215,216,217],['well'])
 
+// Study 480 replaces the old straight bank with transverse entrances.
+// Only B's forward outer corner uses the smaller reserve at the
+// projected trim envelope 85 mm below the cabin floor. See study 482.
+await inspectBank('g',[177,215],['well'],.185)
+await inspectBank('g',[178,179,216,217,353,354],['well'])
 const bytes=readFileSync('dist/form/well.glb')
 const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
 scene.updateMatrixWorld(true)
-const parts=new Map()
-scene.traverse(o=>{
- if(!o.isMesh)return
- o.material.side=DoubleSide
- parts.set(o.userData.name,o)
-})
+const seat=scene.children.find(o=>o.userData.name==='well.SillSeat119.iron')
+seat.material.side=DoubleSide
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const leaves=doors.leaves.filter(t=>t.label==='G Deck · Forward third-class cabin')
-assert.equal(leaves.length,6)
+assert.equal(leaves.length,8)
 useDoorCollision(doors.blocks)
+let returns=0
 try{
  for(const door of leaves){
-   const {x,s,level:k,z}=door,hand=Math.sign(x)
-   const stacks=nav.thirdBerths59.filter(([K,X,S])=>K===k&&X*hand>0&&Math.abs(S-s)<1.22)
-   assert.equal(stacks.length,s>1.66&&s<4.12?2:1)
-   const hit=(name,u,t,h,dir,expected,tol=.012)=>{
-     const ray=new Raycaster(new Vector3(u,h,t),new Vector3(0,dir,0),0,.35)
-     const d=ray.intersectObject(parts.get('well.'+name),false)[0]?.distance
-     assert(Math.abs(d-expected)<tol,[name,u,t,h,d,expected])
-   }
-   for(const offset of [-.42,0,.42]){
-     hit('SillSeat119.iron',x+.075,s+offset,z-.1,1,.076,.001)
-     assert(z-.024<floor(x+.075,-s-offset,k))
-   }
-   for(const [,X,S,W,L] of stacks){
-     const facing=Math.sign(s-S)
-     assert(W===1.95&&L===.64)
-     for(const top of [.5,1.4]){
-       const H=floor(X,-S,k)+top
-       hit('ThirdBerth59.chalk',X,S,H+.15,-1,.15)
-       hit('ThirdBerth59.chalk',X+hand*.69,S,H+.15,-1,.058)
-       hit('BerthEdge104.deck',X,S+facing*.296,H+.2,-1,top<1?.197:.14)
-     }
-     assert(!clear(X,-S,k))
+   const {x,s,level:k,z,ux}=door,sign=s<1?1:s<3?-1:1
+   assert.equal(Math.abs(ux),1)
+   for(const u of [-.34,0,.34]){
+     const X=x+u,S=s-ux*.075
+     const ray=new Raycaster(new Vector3(X,z-.10,S),new Vector3(0,1,0),0,.35)
+     const d=ray.intersectObject(seat,false)[0]?.distance
+     assert(Math.abs(d-.076)<.001&&z-.024<floor(X,-S,k),[x,s,u,d])
    }
    for(const speed of [1,3,6]){
-     const p={x:hand*4.23,y:-s,level:k}
-     function go(to){
-       const delta=to-p.x,time=Math.abs(delta)/travelSpeed(speed),steps=Math.ceil(time*30)
-       for(let i=0;i<steps;i++)walk(p,1,0,Math.sign(delta)*Math.PI/2,time/steps,speed)
-       assert(p.level===k&&Math.hypot(p.x-to,p.y+s)<.001&&clear(p.x,p.y,k),[x,s,to,p.x,-p.y])
+     const p={x,y:s<1?.33:-3.335,level:k}
+     const start=-p.y
+     for(const target of [s+sign*1.1,start]){
+       const facing=Math.sign(target+p.y)
+       const aim=doors.target({x,y:floor(x,p.y,k)+1.52,z:-p.y},{x:0,z:facing},k)
+       assert.equal(aim,door)
+       assert(!clear(x,-s,k))
+       doors.set(door,true);doors.advance(1)
+       const dt=Math.abs(target+p.y)/travelSpeed(speed),n=Math.ceil(dt*30)
+       for(let j=0;j<n;j++)walk(p,1,0,facing===1?Math.PI:0,dt/n,speed)
+       assert(p.level===k&&Math.hypot(p.x-x,p.y+target)<.001&&clear(p.x,p.y,k),[x,s,target,p.x,-p.y])
+       assert(doors.set(door,false));doors.advance(1)
      }
-     function swing(open){
-       if(open){
-         assert(!clear(x,-s,k))
-         const aim=doors.target({x:p.x,y:floor(p.x,p.y,k)+1.52,z:s},{x:Math.sign(x-p.x),z:0},k)
-         assert.equal(aim,door)
-       }
-       doors.set(door,open)
-       doors.advance(1)
-     }
-     swing(true)
-     go(hand*6.1)
-     swing(false)
-     go(hand*7.31)
-     go(hand*6.10)
-     swing(true)
-     go(hand*4.23)
-     swing(false)
+     returns++
    }
  }
 }finally{useDoorCollision(null)}
-console.log('Six forward G cabin sills, sixteen tiers, pillow ends and eighteen berth returns passed')
+assert.equal(returns,24)
+console.log('Eight forward G cabin sills, 24 seat probes and 24 doorway returns passed')

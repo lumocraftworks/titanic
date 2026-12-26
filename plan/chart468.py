@@ -38,8 +38,10 @@ def register(nav,byid,links,spaces,add,fit):
     for index in (177,178,179,215,216,217):
         level,a,b,l,r,label=nav['lowerRooms'][index-1]
         assert level=='g' and label=='G Deck · Forward third-class cabin'
-        x=l if l>0 else r
-        door,=[d for d in nav['leaves'] if d['label']==label and a<d['s']<b and abs(d['x']-x)<.001]
+        # 480. The first three doors per side now open from transverse passages.
+        s=b if index in (177,215) else a
+        door,=[d for d in nav['leaves'] if d['label']==label and l<d['x']<r and abs(d['s']-s)<.001]
+        x=round(door['x'],4)
         keys=['G004','G075'] if x<0 else ['G006','G076']
         record('Forward third-class cabin · '+('port' if x<0 else 'starboard'),'door',
                keys,round(door['s'],4),x,BANK,round(door['w']+.035,4))

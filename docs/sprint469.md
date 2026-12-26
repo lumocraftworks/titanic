@@ -1,6 +1,8 @@
 # Eleven G Deck sidelights beside No. 2 hatch and the baggage rooms
 
-[Look through the port cabin light at station 0.25 m](https://rmstitanic.app/explore/?start=GPORT469). From this spot a standing visitor can see through light 165 by looking just below the middle of the glass. At seated height, aim about 71 mm above the centre. Farther aft on the same side, the bags block the standing view through lights 205 and 214. Sit at the positions in the [sightline register](spaces/sightlines469.csv) to see through them.
+**Earlier layout.** [Study 481](sprint481.md) replaces the six-room trial below. The new port cabin start works standing. Use the [port spur](https://rmstitanic.app/explore/?start=GSPUR481) for a seated view. The three baggage-room checks still apply.
+
+[Look through the port cabin light at station 0.25 m](https://rmstitanic.app/explore/?start=GPORT469). From this spot a standing visitor can see through light 165 by looking just below the middle of the glass. The former seated view 71 mm above centre was possible in this trial only. Farther aft on the same side, the bags block the standing view through lights 205 and 214. Sit at the positions in the [sightline register](spaces/sightlines469.csv) to see through them.
 
 ![Diagram of eight cabin sidelights, three baggage lights and a section through the inclined opening at light 198](plan-469.svg)
 

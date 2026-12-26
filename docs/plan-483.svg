@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 817" font-family="system-ui,sans-serif" fill="#152f40">
+<title>Optional rooms and caps ranked by bytes saved</title>
+<rect width="900" height="817" fill="#f8f5eb"/>
+<text x="34" y="44" font-weight="bold" font-size="25">Cabin downloads · 21 independent files</text>
+<g font-size="16">
+<text x="34" y="81" fill="#176463">■ Encoded</text><text x="194" y="81" fill="#536676">■ Previous</text><text x="855" y="81" text-anchor="end">Bytes saved</text>
+<text x="34" y="121">room-bridge-1</text>
+<rect x="241" y="107" width="480.3" height="17" fill="#97a9b5"/>
+<rect x="241" y="107" width="174.1" height="17" fill="#176463"/>
+<text x="855" y="121" text-anchor="end">872,541</text>
+<text x="34" y="151">room-bridge-2</text>
+<rect x="241" y="137" width="381.1" height="17" fill="#97a9b5"/>
+<rect x="241" y="137" width="138.4" height="17" fill="#176463"/>
+<text x="855" y="151" text-anchor="end">691,686</text>
+<text x="34" y="181">room-amidships-5</text>
+<rect x="241" y="167" width="298.7" height="17" fill="#97a9b5"/>
+<rect x="241" y="167" width="128.4" height="17" fill="#176463"/>
+<text x="855" y="181" text-anchor="end">485,302</text>
+<text x="34" y="211">room-bridge-3</text>
+<rect x="241" y="197" width="292.7" height="17" fill="#97a9b5"/>
+<rect x="241" y="197" width="134.4" height="17" fill="#176463"/>
+<text x="855" y="211" text-anchor="end">451,161</text>
+<text x="34" y="241">room-amidships-7</text>
+<rect x="241" y="227" width="256.1" height="17" fill="#97a9b5"/>
+<rect x="241" y="227" width="105.2" height="17" fill="#176463"/>
+<text x="855" y="241" text-anchor="end">430,222</text>
+<text x="34" y="271">room-amidships-4</text>
+<rect x="241" y="257" width="203.0" height="17" fill="#97a9b5"/>
+<rect x="241" y="257" width="84.7" height="17" fill="#176463"/>
+<text x="855" y="271" text-anchor="end">336,889</text>
+<text x="34" y="301">caps-amidships</text>
+<rect x="241" y="287" width="207.0" height="17" fill="#97a9b5"/>
+<rect x="241" y="287" width="102.0" height="17" fill="#176463"/>
+<text x="855" y="301" text-anchor="end">299,229</text>
+<text x="34" y="331">room-after-8</text>
+<rect x="241" y="317" width="182.4" height="17" fill="#97a9b5"/>
+<rect x="241" y="317" width="86.0" height="17" fill="#176463"/>
+<text x="855" y="331" text-anchor="end">274,770</text>
+<text x="34" y="361">room-amidships-6</text>
+<rect x="241" y="347" width="174.9" height="17" fill="#97a9b5"/>
+<rect x="241" y="347" width="81.0" height="17" fill="#176463"/>
+<text x="855" y="361" text-anchor="end">267,588</text>
+<text x="34" y="391">room-after-9</text>
+<rect x="241" y="377" width="152.3" height="17" fill="#97a9b5"/>
+<rect x="241" y="377" width="73.6" height="17" fill="#176463"/>
+<text x="855" y="391" text-anchor="end">224,171</text>
+<text x="34" y="421">caps-after</text>
+<rect x="241" y="407" width="124.6" height="17" fill="#97a9b5"/>
+<rect x="241" y="407" width="62.9" height="17" fill="#176463"/>
+<text x="855" y="421" text-anchor="end">175,652</text>
+<text x="34" y="451">caps-bridge</text>
+<rect x="241" y="437" width="110.5" height="17" fill="#97a9b5"/>
+<rect x="241" y="437" width="49.8" height="17" fill="#176463"/>
+<text x="855" y="451" text-anchor="end">172,782</text>
+<text x="34" y="481">room-bridge-0</text>
+<rect x="241" y="467" width="65.5" height="17" fill="#97a9b5"/>
+<rect x="241" y="467" width="29.7" height="17" fill="#176463"/>
+<text x="855" y="481" text-anchor="end">102,171</text>
+<text x="34" y="511">room-bridge-392-8</text>
+<rect x="241" y="497" width="35.7" height="17" fill="#97a9b5"/>
+<rect x="241" y="497" width="18.7" height="17" fill="#176463"/>
+<text x="855" y="511" text-anchor="end">48,614</text>
+<text x="34" y="541">room-bridge-392-6</text>
+<rect x="241" y="527" width="34.9" height="17" fill="#97a9b5"/>
+<rect x="241" y="527" width="18.4" height="17" fill="#176463"/>
+<text x="855" y="541" text-anchor="end">46,905</text>
+<text x="34" y="571">room-bridge-392-5</text>
+<rect x="241" y="557" width="23.7" height="17" fill="#97a9b5"/>
+<rect x="241" y="557" width="15.3" height="17" fill="#176463"/>
+<text x="855" y="571" text-anchor="end">24,012</text>
+<text x="34" y="601">room-bridge-388-3</text>
+<rect x="241" y="587" width="25.6" height="17" fill="#97a9b5"/>
+<rect x="241" y="587" width="18.3" height="17" fill="#176463"/>
+<text x="855" y="601" text-anchor="end">20,876</text>
+<text x="34" y="631">room-bridge-392-4</text>
+<rect x="241" y="617" width="11.1" height="17" fill="#97a9b5"/>
+<rect x="241" y="617" width="7.7" height="17" fill="#176463"/>
+<text x="855" y="631" text-anchor="end">9,711</text>
+<text x="34" y="661">room-bridge-388-2</text>
+<rect x="241" y="647" width="8.4" height="17" fill="#97a9b5"/>
+<rect x="241" y="647" width="6.1" height="17" fill="#176463"/>
+<text x="855" y="661" text-anchor="end">6,492</text>
+<text x="34" y="691">room-bridge-4</text>
+<rect x="241" y="677" width="5.1" height="17" fill="#97a9b5"/>
+<rect x="241" y="677" width="3.4" height="17" fill="#176463"/>
+<text x="855" y="691" text-anchor="end">4,809</text>
+<text x="34" y="721">room-bridge-388-4</text>
+<rect x="241" y="707" width="4.4" height="17" fill="#97a9b5"/>
+<rect x="241" y="707" width="3.6" height="17" fill="#176463"/>
+<text x="855" y="721" text-anchor="end">2,241</text>
+<text x="34" y="759">8,771,923 → 3,824,099 bytes · Brotli quality 7 on both sides</text><text x="34" y="788">Totals cover every file. A walk downloads only nearby groups.</text></g></svg>

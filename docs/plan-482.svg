@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" role="img" aria-labelledby="t d">
+<title id="t">No. 2 hatch · G Deck cabin trial</title>
+<desc id="d">Each of eight rooms beside the hatch contains two or three paired berth frames. Port has 18 places and starboard 20. Longitudinal corridors open to transverse spurs.</desc>
+<style>text{font:17px Arial,sans-serif;fill:#1b3646}.title{font-weight:bold;font-size:27px}.label{font-weight:bold}.wall{fill:none;stroke:#1b3646;stroke-width:3}.bed{fill:#c1dce1;stroke:#326278;stroke-width:1.6}.pad{fill:white;stroke:#326278}.guard{stroke:#a34a08;stroke-width:3}.leaf{stroke:#107565;stroke-width:3}.swing{fill:none;stroke:#107565;stroke-dasharray:4 3;stroke-width:1.5}</style>
+<rect width="1120" height="680" fill="#f7f5ef"/>
+<text x="44" y="46" class="title">G Deck · Berths beside No. 2</text>
+<text x="1076" y="46" text-anchor="end">Bow ↑ · Trial arrangement</text>
+<text x="44" y="85">Port · 18 places</text><text x="1076" y="85" text-anchor="end">Starboard · 20 places</text>
+<rect x="377.12" y="175.52" width="365.76" height="301.75" fill="#e1e8e8" stroke="#637c87" stroke-dasharray="6 4"/>
+<g text-anchor="middle">
+<text x="560" y="302" class="title">No. 2 hatch</text><text x="560" y="334">Opening projected on G Deck</text>
+<text x="560" y="371">6.096 × 5.029 m</text>
+<text x="560" y="135">Forward crossing</text>
+<text x="560" y="528">Aft inboard · D</text><text x="560" y="554">Aft outboard · C</text>
+<text x="560" y="217">Forward inboard · A</text><text x="560" y="243">Forward outboard · B</text>
+</g>
+<text x="135.8" y="371" text-anchor="middle">Spur</text>
+<path class="wall" d="M290.00 171.9 H252.8 V394.2 H369.8 V171.9 H332.60"/><path class="leaf" d="M331.55 171.9 v40.5"/><path class="swing" d="M291.05 171.9 a40.5 40.5 0 0 0 40.5 40.5"/>
+<g transform="matrix(0 1 -1 0 348.98 330.0)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(0 1 1 0 273.62 330.0)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="311.3" y="315.0" text-anchor="middle">A</text>
+<path class="wall" d="M112.70 336.0 H77.0 V160.8 H200.6 V336.0 H155.30"/><path class="leaf" d="M154.25 336.0 v-40.5"/><path class="swing" d="M113.75 336.0 a40.5 40.5 0 0 1 40.5 -40.5"/>
+<g transform="matrix(0 1 -1 0 179.78 228.0)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(0 1 1 0 99.2 228.0)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="134.0" y="261.0" text-anchor="middle">B</text>
+<path class="wall" d="M91.70 394.2 H44.0 V558.6 H182.0 V394.2 H134.30"/><path class="leaf" d="M133.25 394.2 v40.5"/><path class="swing" d="M92.75 394.2 a40.5 40.5 0 0 0 40.5 40.5"/>
+<g transform="matrix(0 1 -1 0 161.18 456.9)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(0 1 1 0 64.82 456.9)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(1 0 0 -1 113.0 537.3)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="113.0" y="470.4" text-anchor="middle">C</text>
+<path class="wall" d="M205.10 394.2 H182.0 V558.6 H369.8 V394.2 H247.70"/><path class="leaf" d="M206.15 394.2 v40.5"/><path class="swing" d="M246.65 394.2 a40.5 40.5 0 0 1 -40.5 40.5"/>
+<g transform="matrix(1 0 0 1 306.8 415.02)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(1 0 0 -1 306.8 537.78)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="296.0" y="482.4" text-anchor="middle">D</text>
+<text x="984.2" y="371" text-anchor="middle">Spur</text>
+<path class="wall" d="M787.40 171.9 H750.2 V394.2 H867.2 V171.9 H830.00"/><path class="leaf" d="M788.45 171.9 v40.5"/><path class="swing" d="M828.95 171.9 a40.5 40.5 0 0 1 -40.5 40.5"/>
+<g transform="matrix(0 1 1 0 771.02 330.0)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(0 1 -1 0 846.38 330.0)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="808.7" y="315.0" text-anchor="middle">A</text>
+<path class="wall" d="M964.70 336.0 H919.4 V160.8 H1043.0 V336.0 H1007.30"/><path class="leaf" d="M965.75 336.0 v-40.5"/><path class="swing" d="M1006.25 336.0 a40.5 40.5 0 0 0 -40.5 -40.5"/>
+<g transform="matrix(0 -1 1 0 940.22 263.4)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(0 -1 -1 0 1022.18 263.4)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(-1 0 0 1 981.2 182.1)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="986.0" y="261.0" text-anchor="middle">B</text>
+<path class="wall" d="M985.70 394.2 H938.0 V558.6 H1076.0 V394.2 H1028.30"/><path class="leaf" d="M986.75 394.2 v40.5"/><path class="swing" d="M1027.25 394.2 a40.5 40.5 0 0 1 -40.5 40.5"/>
+<g transform="matrix(0 1 1 0 958.82 456.9)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(0 1 -1 0 1055.18 456.9)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(-1 0 0 -1 1007.0 537.3)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="1007.0" y="470.4" text-anchor="middle">C</text>
+<path class="wall" d="M872.30 394.2 H750.2 V558.6 H938.0 V394.2 H914.90"/><path class="leaf" d="M913.85 394.2 v40.5"/><path class="swing" d="M873.35 394.2 a40.5 40.5 0 0 0 40.5 40.5"/>
+<g transform="matrix(-1 0 0 1 813.2 415.02)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<g transform="matrix(-1 0 0 -1 813.2 537.78)"><rect x="-58.5" y="-17.7" width="117" height="35.4" class="bed"/><rect x="32.1" y="-13.5" width="21.6" height="27" class="pad"/><path class="guard" d="M8.4 16.8 H54"/></g>
+<text class="label" x="824.0" y="482.4" text-anchor="middle">D</text>
+<path class="wall" d="M370 172 H750 M44 615 h120 m-120 -5 v10 m120 -10 v10"/>
+<text x="177" y="620">2 m</text>
+<text x="1076" y="620" text-anchor="end">Each blue footprint holds two tiers · White pillow · Ochre guard · Green door</text>
+<text x="44" y="654">Model coordinates in metres. The exact room divisions and bedding positions remain uncertain.</text>
+</svg>

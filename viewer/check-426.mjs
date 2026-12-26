@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {brotliCompressSync,constants} from 'node:zlib'
-import {lower426,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479} from './codec418.mjs'
+import {lower426,hold447,cabins455,forward459,stern463,upper467,regional471,shared475,fine479,shared483} from './codec418.mjs'
 import {packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 import {packFixtures} from './pack-fixtures.mjs'
@@ -47,11 +47,11 @@ function trial(source,views,index,seen){
  return [refs.length,files[index].packed-size(patch),owners]
 }
 // Keep dependency experiments independent so the original trial stays reproducible.
-for(const [id,group] of [[426,lower426],[447,hold447],[455,cabins455],[459,forward459],[463,stern463],[467,upper467],[471,regional471],[475,shared475],[479,fine479]]){
+for(const [id,group] of [[426,lower426],[447,hold447],[455,cabins455],[459,forward459],[463,stern463],[467,upper467],[471,regional471],[475,shared475],[479,fine479],[483,shared483]]){
 rows.length=files.length=0
 earlier.clear()
 for(const name of [...group].sort()){
- const src=readFileSync('dist/form/'+name+'.glb'),normal=forward459.includes(name)||fine479.includes(name)?src:packNormals(src)
+ const src=readFileSync('dist/form/'+name+'.glb'),normal=forward459.includes(name)||fine479.includes(name)||shared483.includes(name)?src:packNormals(src)
  const input=fixtures[name]?packFixtures(normal,fixtures[name]):normal
  const data=await packShell(input),index=files.length
  const packed=size(data),before=size(input)

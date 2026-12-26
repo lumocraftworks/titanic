@@ -7,7 +7,7 @@ from skin import zone
 
 def rise469(deck,s,face):
     # A shallow upward splay at the inner mouth only, in metres.
-    return .010 if deck=='G' and face==7.643 and s in (3.60,6.15) else 0
+    return .010 if deck=='G' and face==8.563 and s in (3.60,6.15) else 0
 
 def collars(q,skin,register,sheer):
     marks=json.loads(Path(__file__).with_name('ports244.json').read_text())
@@ -115,7 +115,9 @@ def collars(q,skin,register,sheer):
         if band=='G' and s in lower_cabins[hand]:
             lower_cabins[hand].remove(s)
             assert note=='clear' and d==(.22 if hand<0 else .23)
-            face=7.643 if s<6.56 else 8.983
+            # 481. Outboard No. 2 rooms, then the transverse spur
+            # and after pair, followed by the existing baggage rooms.
+            face=8.013 if s<2.85 else 8.563 if s<6.56 else 8.983
         for deck,schedule,forward in [('F',firemen,3.843),('G',lower_crew,3.353)]:
             if band==deck and s in schedule[hand]:
                 expected=schedule[hand].pop(s)

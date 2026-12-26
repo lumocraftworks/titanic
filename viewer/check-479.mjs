@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {brotliCompressSync,constants,gzipSync} from 'node:zlib'
-import {fine479} from './codec418.mjs'
+import {fine479,shared483} from './codec418.mjs'
 import {fine} from './sections.js'
 import {clear,zone,views,shortcuts} from './walk.js'
 import {packFixtures} from './pack-fixtures.mjs'
@@ -18,12 +18,12 @@ assert.deepEqual([...blocks.keys()].sort(),[...fine479].sort())
 for(const name of Object.keys(fine).sort()){
  const src=read(name+'.glb')
  const base=fixtures[name]?packFixtures(src,fixtures[name]):src
- const test=name.startsWith('fine-')?await packShell(base):null
- if(test)await verifyShell(base,test)
- const first=br(base),second=test?br(test):null
+ const test=await packShell(base)
+ await verifyShell(base,test)
+ const first=br(base),second=br(test)
  if(blocks.has(name))assert.deepEqual(blocks.get(name),[first,second])
- const coded=fine479.includes(name)
- rows.push([name,base.length,gzipSync(base).length,first,test?gzipSync(test).length:'',second,coded?second:first,coded?'Meshopt':'GLB'].join(','))
+ const coded=fine479.includes(name)||shared483.includes(name)
+ rows.push([name,base.length,gzipSync(base).length,first,gzipSync(test).length,second,coded?second:first,coded?'Meshopt':'GLB'].join(','))
 }
 const file='docs/spaces/fine479.csv',csv=rows.join('\n')+'\n'
 if(process.argv.includes('--write479'))writeFileSync(file,csv)
