@@ -58,7 +58,9 @@ useDoorCollision(sys.blocks)
 try{
  for(const [num,S,x,u,t,dx,ds,margin] of rows){
   const [level,a,b,l,r]=nav.lowerRooms[num-1]
-  const h=Math.sign(x),lane=h>0?4.23:-4.43,landing=h>0?-1.41:num>=187?14.32:9.55
+  // Study 488 tests the gated connection between the two transverse lanes.
+  const h=Math.sign(x),lane=h>0?4.23:-4.43
+  const landing=h>0?(S<6.6316?-1.41:7.02):S<6.6316?-.30:num>=187?14.32:9.55
   const door=sys.leaves.find(d=>d.level===level&&Math.abs(d.x-x)+Math.abs(d.s-S)<1e-4)
   const insideRoom=([k,X,T])=>k===level&&l<X&&X<r&&a<T&&T<b
   const beds=nav.thirdBerths59.filter(insideRoom),narrow=num===174||num===184

@@ -17,6 +17,7 @@ import {mirrorPool} from './mirror220.js'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
 import {clear,useDoorCollision,q,escapeAt} from './walk.js'
+import {eye488} from './headroom488.js'
 import {stepLift225,p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom,houseRoom} from './walk.js'
 const $=id=>document.getElementById(id)
 async function init(){
@@ -623,7 +624,11 @@ async function init(){
    elevation=point.y
    focus=point.z
  },()=>jump(9),point=>locationLink(study,[yaw,pitch,range,focus,elevation,targetX],point,!sea.visible))
- const streamReport=()=>streamReport228(manager,renderer,compact,speeds[pace],pos)
+ const streamReport=()=>{
+   const report=streamReport228(manager,renderer,compact,speeds[pace],pos)
+   if(!overview&&!climb&&!lifts.active&&pos.level==='f')report.point.eye=camera.position.y-floor(pos.x,pos.y,pos.level)
+   return report
+ }
  bindReport228(streamReport)
  if(__LOCAL_NOTES__)comments(()=>{
    keys.clear();touch.reset();drag=null
@@ -768,7 +773,14 @@ async function init(){
        camera.position.set(mix(from.x,to.x,u),eye+mix(floor(from.x,from.y,from.level),floor(to.x,to.y,to.level),v),-mix(from.y,to.y,u))
      }
      if(t===1){if(climb.crew||climb.section){keys.clear();touch.reset()}Object.assign(pos,to);climb=null}
-   }else camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+eye+stepLift225(pos),-pos.y)
+   }else{
+     const height=eye488(pos,eye+stepLift225(pos))
+     camera.position.set(pos.x,floor(pos.x,pos.y,pos.level)+height,-pos.y)
+     if(standing&&height<eye){
+       const text='Ducking · '+height.toFixed(2)+' m'
+       if($('pose').textContent!==text)$('pose').textContent=text
+     }else if($('pose').textContent.startsWith('Ducking'))pose(standing)
+   }
    camera.rotation.set(pitch,-yaw,0,'YXZ')
    lifts.camera(camera,eye)
    }

@@ -100,6 +100,12 @@ export function evidence(place,d){
    add('Layout','The comparative G sheet shows open accommodation. Cabin divisions, berth directions and door swings remain provisional.',plans('G'))
    add('Divisions','The Titanic panel suggests two central rows of four rooms and a forward row of six. Eight more rooms flank the hatch and one sits beside the stair. Individual capacities are provisional.', ['Lee · G Deck comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
    add('Furnishings','The joint brochure illustrates paired tiers. It does not locate these particular beds.', ['Olympic and Titanic · scan 22','https://tile.loc.gov/storage-services/service/gdc/gdcwdl/wd/l_/11/25/7/wdl_11257/wdl_11257.pdf#page=22'])
+ }else if(title==='F Deck · Third-class side passage'){
+   add('Location','The comparable plan puts these passages farther forward. The present door and bed positions are provisional.',plans('F'))
+   add('Openings','The shell drawings locate the lights. The inner openings are fitted to the present partitions.', ['Read · shell drawings','https://titanic-cad-plans.website/titanic-plans/'])
+ }else if(title==='F Deck · Bulkhead C door'){
+   add('Access','The inquiry gives one F Deck opening at bulkhead C. Its operation is represented by a horizontal sliding door.', ['Inquiry · watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])
+   add('Position','The port alley follows the comparative plan. The exact frame and recess are estimates.',plans('F'))
  }else if(title==='F Deck · No. 2 hatch crossing'){
    add('Access','The inquiry describes the forward starboard stair down to F and a single stair on to G.',inquiry)
    add('Layout','The comparative drawing supports a crossing ahead of No. 2 hatch. Its width and offsets are estimated.',plans('F'))

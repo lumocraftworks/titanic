@@ -410,13 +410,13 @@ E085,E,After lavatories,S,209.32,216,-14,14,-8.6868,estimate,X1074 X1539
 E086,E,Afterpeak stores,H,216,221,-14,14,-8.6868,plan envelope,X203 X204 X1538
 F001,F,Forepeak stores,H,-36,-22.6292,-14,14,-11.2776,plan envelope,X208 X209 X1536 X1537
 F002,F,Firemen’s third watch,C,-22.6292,-16.27,-3.88,3.88,-11.2776,Inquiry · 53 firemen · comparative F · port return and threshold inferred,X1790
-F003,F,Longitudinal alley · port,R,-0.73,6.63,-5.05,-3.65,-11.2776,Comparative F · fitted approach · C division unresolved,X286 X319 X872 X1109 X1808 X1809 X1812
-F004,F,Longitudinal alley · starboard,R,-0.78,6.63,3.52,4.95,-11.2776,Comparative F · fitted approach · C division unresolved,X873 X1110 X1162 X1807 X1810 X1811
+F003,F,Longitudinal alley · port,R,-0.73,6.6316,-5.05,-3.65,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X147 X286 X319 X872 X1109 X1808 X1809 X1812
+F004,F,Longitudinal alley · starboard,R,-0.78,6.6316,3.52,4.95,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X873 X1110 X1807 X1810 X1811
 F005,F,Forward third-class cabins · port,C,-0.62,6.52,-7.59,-5.05,-11.2776,Inquiry · third class · forward rooms and doorway divisions inferred,X872 X1808 X1809
 F006,F,Forward third-class cabins · starboard,C,-0.78,6.56,4.95,7.68,-11.2776,Inquiry · third class · forward rooms and doorway divisions inferred,X873 X1810 X1811
-F007,F,Longitudinal alley · port,R,6.63,22.1764,-4.95,-3.65,-11.2776,D slide · alley return fitted,X149 X874 X1161
-F008,F,Longitudinal alley · starboard,R,6.63,15.4,3.65,5.29,-11.2776,plan envelope,X875 X1162
-F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X147 X874 X954 X955 X956 X1254
+F007,F,Longitudinal alley · port,R,6.6316,22.1764,-4.95,-3.65,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X147 X149 X874 X1161
+F008,F,Longitudinal alley · starboard,R,7.41,15.4,3.65,5.29,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X875 X1162
+F009,F,Third-class open and closed berths · port,C,6.63,22.18,-14,-4.95,-11.2776,estimate,X016 X017 X874 X954 X955 X956 X1254
 F010,F,Third-class open and closed berths · starboard,C,6.63,22.18,5.29,14,-11.2776,estimate,X181 X875 X988 X989 X990
 F011,F,Longitudinal alley · port,R,22.1764,38.6356,-4.95,-3.65,-11.2776,plan envelope,X149 X213 X214 X876 X1499
 F012,F,Longitudinal alley · starboard,R,22.18,38.6356,3.65,4.95,-11.2776,plan envelope,X290 X877 X1500
@@ -1153,9 +1153,9 @@ E124,E,Port forward washbasins,S,7.32,9.08,-9.94,-4.92,-8.6868,Comparative E · 
 E125,E,Starboard forward WC bank,S,5.35,7.32,4.92,9.94,-8.6868,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,X1805
 E126,E,Starboard forward washbasins,S,7.32,9.08,4.92,9.94,-8.6868,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,X1806
 F089,F,No. 2 hatch clearance,V,0.115,5.42,-3.65,3.52,-11.2776,Projected opening · casing inferred,X122
-F090,F,No. 3 hatch clearance,V,7.13,11.58,-3.65,3.52,-11.2776,Projected opening · casing inferred,X123
+F090,F,No. 3 hatch clearance,V,7.41,11.58,-3.165,3.52,-11.2776,Projected opening · casing and port return fitted,X123
 F091,F,Forward third-class stair landing,R,-6.46,-0.78,3.29,7.31,-11.2776,Inquiry · double stair to E and single to G · landing fitted,X011 X012 X013 X1807
-F092,F,Port return between hatch casings,R,5.42,7.13,-3.65,-1.48,-11.2776,Comparative F · fitted approach · C division unresolved,X1161 X1812
+F092,F,Port recess ahead of C bulkhead,R,5.42,6.6316,-3.165,-1.48,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X1812
 G075,G,Port third-class aisle,R,-0.78,0.115,-5.99,-3.17,-13.4112,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,X286 X1815 X1819 X1820 X1821 X1823 X1839
 G076,G,Starboard third-class aisle,R,-0.78,0.115,3.17,5.99,-13.4112,Titanic comparison · passage extended to stair-side door · dimensions fitted,X1813 X1814 X1816 X1817 X1818 X1838 X1840
 G077,G,Cross passage forward of No. 2 hatch,R,-0.78,0.115,-3.17,3.17,-13.4112,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,X1814 X1815 X1828 X1829 X1830 X1831
@@ -1182,3 +1182,4 @@ G097,G,Third-class cabin · port inner forward,C,0.115,3.82,-5.12,-3.17,-13.4112
 G098,G,Third-class cabin · port outer aft,C,3.82,6.56,-8.6,-6.3,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1821
 G099,G,Third-class cabin · port inner aft,C,3.82,6.56,-6.3,-3.17,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1839
 G100,G,Third-class cabin beside stair,C,-2.88,-0.78,5.91,7.49,-13.4112,Titanic comparison · berth pair beside stair · outline and hand fitted,X1840
+F093,F,Cross passage ahead of No. 3 hatch,R,6.6316,7.41,-3.165,3.52,-11.2776,Comparative F · alley and turn fitted to projected hatch limits,X1161 X1162

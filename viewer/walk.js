@@ -538,6 +538,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['CPORT488','F Deck · Bulkhead C door',-3.7846,5.88,Math.PI,-.18,'f'],
+ ['FSPUR489','F Deck · Port branch light',-7,30.555,-1.61959,-.01736,'f'],
+ ['DGRIP490','D Deck · D-42 door clearance',-6.125,29.285,Math.PI/2,-.6,'d'],
  ['GCAB484','G Deck · Cabin beside the stair',6.95,-.425,0,-.14,'g'],
  ['EPORT485','E Deck · Port after cabin light',-7.02,181.60,-Math.PI/2,.001974,'E'],
  ['LINEN486','C Deck · Starboard linen press',7.63,96.55,-Math.PI/2,-.25,'C'],
@@ -855,6 +858,8 @@ export function zone(x,y,level='W'){
  if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-6.48&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=5.99)return 'G Deck · No. 2 hatch crossing · inferred'
  if(level==='g'&&((s>=-.78&&s<-.07&&x>5.99&&x<7.49)||(s>.115&&s<3.82&&ax>5.12&&ax<5.99)||(s>2.85&&s<3.82&&ax>=5.99&&ax<8.6)))return 'G Deck · No. 2 hatch branch · inferred'
+ if(level==='f'&&ax>=5.75&&ax<=11.47&&[24.9196,30.406,35.8924].some(c=>Math.abs(s-c)<=.56))return 'F Deck · Third-class side passage · inferred'
+ if(level==='f'&&s>5.5&&s<7.41&&x> -4.95&&x< -3.1)return 'F Deck · Bulkhead C door · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'
  if(level==='E'&&s>=-5.58&&s< -4.20&&x>=-3.80&&x<3.29)return 'E Deck · Seamen’s approach · inferred'
@@ -1509,6 +1514,8 @@ export function guidance(pos){
  if(label.startsWith('G Deck · Central cabin passage'))return 'Starboard to the stairs · port then aft for No. 2 hatch'
  if(label.startsWith('G Deck · No. 2 hatch branch'))return 'Follow the passage forward to the crossing and starboard stairs'
  if(label.startsWith('G Deck · No. 2 hatch crossing'))return 'Forward starboard to climb to F · turn aft for either cabin aisle'
+ if(label.startsWith('F Deck · Third-class side passage'))return 'Return inboard to the main alley'
+ if(label.startsWith('F Deck · Bulkhead C door'))return 'Open the sliding door · the view lowers automatically under the lintel'
  if(label.startsWith('F Deck · No. 2 hatch crossing'))return 'Forward starboard for the stairs · cross to port for the cabins'
  if(label.startsWith('E Deck · Seamen’s approach'))return 'Aft through the door for the seamen · starboard for the stairs'
  if(pos.level==='f'&&s>=-22.6292&&s< -9.12&&a<4.67){

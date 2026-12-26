@@ -417,6 +417,7 @@ def service(ctx):
             w.row(113.29,b,5.24,13.32,2,'Third-class stewards',start,4.32)
 
 def forward(ctx):
+    from c488 import C,CASE,CROSS,GATE
     # The two forward flats flank the No. 2 trunk. Do not route a passenger
     # through its vertical reservation or through the racquets enclosure.
     for k in ('f','g'):
@@ -433,11 +434,16 @@ def forward(ctx):
         w.side(3.52,.115,b)
         w.slab(-.73,.115,-3.65,3.52)
         for s in (-.73,.115):w.end(s,-3.65,3.52)
-        w.path([(4.23,-1.41),(4.23,-.30),(-4.43,-.30),(-4.43,9.55)])
+        w.path([(4.23,-1.41),(4.23,-.30),(-4.43,-.30),(-4.43,5.88),
+                (GATE,5.88),(GATE,CROSS),(-4.43,CROSS),(-4.43,9.55)])
         start=[(3.91,-1.41),(4.23,-1.41)]
         w.row(a,b,4.95,7.68,3,'Forward third-class cabin',start,4.23)
         w.slab(b,12.46,3.52,4.95)
-        w.side(3.52,b,12.46)
+        w.side(3.52,b,C)
+        w.side(3.52,CASE,12.46)
+        # Behind C the mail stair and both rooms have a separate route
+        # from the port landing, even when the slide is shut.
+        start=[(-4.43,9.55),(-4.43,CROSS),(4.23,CROSS)]
         w.row(b+.08,12.46,4.95,9.64,2,'Third-class forward berths',start,4.23)
         w.side(4.95,b,b+.08)
         w.slab(12.46,14.02,3.52,9.64)
@@ -473,7 +479,12 @@ def forward(ctx):
     for a,b,s,start in [(-.62,9.08,9.55,[(4.43,9.55)]),(15.24,22.08,14.32,[(4.43,14.32)])]:
         w.slab(-.73 if a<0 else a,b,3.65,5.05)
         if a<0:
-            w.side(3.65,.115,5.42);w.side(3.65,7.13,b)
+            from slides287 import D_WALL
+            w.side(3.65,.115,5.42)
+            w.side(D_WALL,CASE,8.55)
+            w.slab(CASE,8.55,D_WALL,3.65)
+            w.end(8.55,D_WALL,3.65)
+            w.side(3.65,8.55,b)
         else:
             # Study 333. Return beside the court to meet the D door.
             from slides287 import D_WALL
@@ -485,7 +496,7 @@ def forward(ctx):
         if s>b:
             w.end(-.73,3.65,5.05)
             w.side(5.05,-.73,a)
-            w.row(a,6.52,5.05,7.59,3,'Forward third-class cabin',start,4.43)
+            w.row(a,6.52,5.05,7.59,3,'Forward third-class cabin',[(4.43,-.30)],4.43)
             w.row(6.60,b,5.05,9.56,1,'Third-class forward berths',start,4.43)
             w.side(5.05,6.52,6.60)
         else:

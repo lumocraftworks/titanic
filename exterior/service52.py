@@ -67,8 +67,8 @@ def fit(ctx):
             d.box('deck',0,0,h,width,depth,.047,True)
             d.box('deck',0,-.149,h+.047,width,.021,.071,True)
     # The former E return is inside the seamen’s quarters (study 460).
-    for k,x,u,v,t,lane in [('f',3.65,5.42,7.13,6.29,4.43),
-                          ('g',3.19,6.76,7.435,7.09,3.91)]:
+    # The F return is part of the C sliding door assembly in study 488.
+    for k,x,u,v,t,lane in [('g',3.19,6.76,7.435,7.09,3.91)]:
         w=Wing(ctx,k,-1,2.18)
         w.slab(u,v,1.48,x)
         w.end(u,1.48,x);w.end(v,1.48,x);w.side(1.48,u,v)

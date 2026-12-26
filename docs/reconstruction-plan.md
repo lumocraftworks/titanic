@@ -321,3 +321,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [After E Deck lights](sprint485.md) open 18 cabin sightlines and check three smaller G Deck openings at inspection height. Keep 151 closed until the paired marks are identified.
 * [C Deck furniture clearance](sprint486.md) checks 282 room doors and 121 second-class doors. Extend the hardware tests to D Deck wardrobes.
 * [Bridge and after loading](sprint487.md) preserves face order and bounds in smaller groups. Compare the remaining geometry reuse opportunities against cold fetch costs.
+* [F Deck bulkhead C](sprint488.md) has one working port slide. Check the remaining low doorways against the inquiry and test the full route at both eye heights.
+* [Forward F Deck lights](sprint489.md) reveal a discrepancy between the fitted side passages and the comparative plate. Register both sides alongside the berth counts before moving partitions.
+* [D-42 grip clearance](sprint490.md) checks full door hardware against furniture. Extend the paired sweeps to cabinet doors in connected suites.
+* [Compressed family rankings](sprint491.md) put furnace fittings first among local candidates. Trial complete files and restored face references before changing delivery.

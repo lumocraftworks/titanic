@@ -3,6 +3,7 @@ import {Ray,Vector3} from 'three'
 import {readFileSync} from 'node:fs'
 import {doorSystem} from './doors.js'
 import {Group} from 'three'
+import {eye488} from './headroom488.js'
 import {nav,floor} from './walk.js'
 import {assets} from './sections.js'
 // Vertical rays can only hit triangles overlapping their horizontal metre cell.
@@ -62,12 +63,15 @@ export function check(pos,height){
  seen.add(key)
  const h=height??floor(x,y,level)
  envelope(x,-y,h,level)
- ray.origin.set(x,h+1.82,-y)
+ // Retain the floor-step tolerances. At the low F opening cast
+ // from the lowered crown, with the same 170 mm above the eyes.
+ const drop=1.65-eye488(pos,1.65)
+ ray.origin.set(x,h+1.82-drop,-y)
  let hit
  const cell=grid.get(Math.floor(x)*1024+Math.floor(-y))??[]
  for(let i=0;i<cell.length;i+=4){
    if(!ray.intersectTriangle(cell[i],cell[i+1],cell[i+2],false,point))continue
-   const distance=ray.origin.y-point.y
+   const distance=ray.origin.y-point.y+drop
    if(distance<=2.13&&(!hit||distance<hit.distance))hit={distance,name:cell[i+3]}
  }
  if(!hit||hit.distance<1.55){

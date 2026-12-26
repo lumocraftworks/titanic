@@ -67,7 +67,7 @@ try{
      hit('ThirdWash59.chalk',X+dx*.218+ds*.203,S+ds*.218+dx*.203,H+.91,0,0,-1,.14)
    }
    for(const speed of [1,3,6]){
-     const lane=hand<0?-4.43:4.23,landing=hand>0?-1.41:s<10?9.55:14.32
+     const lane=hand<0?-4.43:4.23,landing=hand>0?(s<6.6316?-1.41:7.02):s<6.6316?-.30:s<10?9.55:14.32
      const p={x:lane,y:-landing,level:k}
      function go(X,S=s){
        const dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)

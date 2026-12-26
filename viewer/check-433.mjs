@@ -1,3 +1,4 @@
+import {marks489} from './marks489.mjs'
 import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
@@ -45,7 +46,7 @@ for(const [id,deck,side,S,,atlas,,,,method] of ports){
  // The post office return still interrupts the perpendicular grid at
  // 246. Preserve that observation and check the actual axis of all
  // inclined sleeves before treating any opening as resolved.
- const mouth=marks485.find(row=>row[0]===+id&&row[7])??marks473.find(row=>row[0]===+id&&row[7])??marks477.find(row=>row[0]===+id&&row[7])
+ const mouth=marks489.find(row=>row[0]===+id&&row[7])??marks485.find(row=>row[0]===+id&&row[7])??marks473.find(row=>row[0]===+id&&row[7])??marks477.find(row=>row[0]===+id&&row[7])
  if(mouth){
    const [,,,,face,,,shift]=mouth
    let transverse=0
@@ -112,8 +113,10 @@ const stern=new Map([[1911,1],[1912,5],[1913,47],[1914,43],[1922,2],[1923,6],[19
 // 485. Both ordinary G marks were unmatched in the original survey.
 // Three E locations were outside that survey's 2.25 m reach.
 const afterE=marks485.filter(([id])=>![1827,1889,1899].includes(id)).map(([id,,,,,atlas,room])=>[id,atlas[0]==='G'?null:room])
-const resolved=new Map([...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
-assert.equal(resolved.size,110)
+// 489. Six end walls had no assigned room in 433.
+const spurs=marks489.map(([id,,,,,,room])=>[id,room])
+const resolved=new Map([...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
+assert.equal(resolved.size,127)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  if(row[0]==='151'){
@@ -128,7 +131,7 @@ assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,113)
+assert.equal(now.length,96)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -143,7 +146,7 @@ for(const row of baseline){
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:16,F:35,G:11})
+assert.deepEqual(counts,{E:16,F:24,G:11})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']

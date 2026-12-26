@@ -1600,3 +1600,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1602,LowerLeaf,F Deck · Starboard firemen’s WC,3.420,-11.140,-10.369,X1793,F088 F085,Partial,"Walked in both directions, partition and fittings inferred"
 1603,LowerLeaf,G Deck · Port crew wash place,-2.910,-10.490,-12.833,X1796,G073 G072,Partial,"Walked in both directions, partition and fittings inferred"
 1604,LowerLeaf,G Deck · Starboard crew wash place,2.910,-10.490,-12.833,X1797,G074 G072,Partial,"Walked in both directions, partition and fittings inferred"
+1605,SaloonSlide,C bulkhead,-3.785,6.517,-11.039,X147,F003 F007,Partial,"C bulkhead lateral operation documented, port centre and size secondary, slide hand fitted"

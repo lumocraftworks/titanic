@@ -114,3 +114,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     inner_aft_g(ctx)
     from stair484 import install as stair_g
     stair_g(ctx)
+    from c488 import install as port_c
+    port_c(ctx)

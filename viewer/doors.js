@@ -208,7 +208,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401)||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147')||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

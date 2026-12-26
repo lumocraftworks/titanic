@@ -328,7 +328,7 @@ X145,lift,Second class · no A stop,inferred,,C057 B043,1,C,161.5,0,
 X145,lift,Second class · no A stop,inferred,,C057 B043,2,B,161.5,0,
 X146,lift,Second class · no A stop,inferred,,B043 Boat075,1,B,161.5,0,
 X146,lift,Second class · no A stop,inferred,,B043 Boat075,2,Boat,161.5,0,
-X147,bulkhead,C bulkhead,count documented · position inferred,,F009,1,F,6.6316,-5.78,
+X147,bulkhead,C bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F003 F007,1,F,6.6316,-3.7846,f
 X148,bulkhead,D bulkhead,model · documented pair · fit inferred,0.96,Hold004 Hold005,1,Hold,22.1764,0,Pipe
 X149,bulkhead,D bulkhead,model · horizontal slide documented · port offset comparative · travel inferred,0.9144,F007 F011,1,F,22.1764,-3.7846,f
 X150,bulkhead,E bulkhead,model · published offset · raised opening inferred,1.2192,Hold007 Hold008,1,Hold,41.3788,2.794,ER
@@ -1484,8 +1484,8 @@ X1157,review,Former crosswalk · continuous side deck,14b · no opening to the e
 X1158,review,Former crosswalk · continuous side deck,14b · no opening to the enclosed return here,,Boat036 Boat037,1,Boat,59.75,10.447,
 X1159,review,Working passage 15.7 ↔ Reciprocating engine access,casing overlap · no through route established,,E011 E060,1,E,119.93,-4.4846,
 X1160,door,Service pantry,model · comparative E plate · fit inferred,0.885,E017 E060,1,E,118.72,6.18,E
-X1161,open edge,Port return aft approach,Comparative F · fitted approach · C division unresolved,,F007 F092,1,F,6.85,-3.65,f
-X1162,open edge,Starboard aisle at C,Comparative F · fitted approach · C division unresolved,,F008 F004,1,F,6.63,4.23,f
+X1161,open edge,Port turn aft of C,Comparative F · alley and turn fitted to projected hatch limits,,F007 F093,1,F,7.02,-3.165,f
+X1162,open edge,Starboard turn aft of C,Comparative F · alley and turn fitted to projected hatch limits,,F008 F093,1,F,7.02,3.52,f
 X1163,open edge,Working passage end ↔ After landing approach,model · passage approach inferred,,E080 E081,1,E,203.04,-4.86,E
 X1164,open edge,Port walk · After stair skylight ↔ Port walk · Smoking room crown and fourth uptake,inferred · circulation study,,Boat068 Boat071,1,Boat,136.2,-10.815,
 X1165,open edge,Starboard walk · After stair skylight ↔ Starboard walk · Smoking room crown and fourth uptake,inferred · circulation study,,Boat070 Boat073,1,Boat,136.2,10.815,
@@ -2159,7 +2159,7 @@ X1808,door,Forward third-class cabin · port,Inquiry · third class · forward r
 X1809,door,Forward third-class cabin · port,Inquiry · third class · forward rooms and doorway divisions inferred,0.86,F005 F003,1,F,5.33,-5.05,f
 X1810,door,Forward third-class cabin · starboard,Inquiry · third class · forward rooms and doorway divisions inferred,0.86,F006 F004,1,F,2.89,4.95,f
 X1811,door,Forward third-class cabin · starboard,Inquiry · third class · forward rooms and doorway divisions inferred,0.86,F006 F004,1,F,5.3367,4.95,f
-X1812,open edge,Port return forward approach,Comparative F · fitted approach · C division unresolved,,F003 F092,1,F,6.29,-3.65,f
+X1812,open edge,Port recess ahead of C,Comparative F · alley and turn fitted to projected hatch limits,,F003 F092,1,F,5.88,-3.165,f
 X1813,open edge,Stair to starboard aisle,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,,G078 G076,1,G,-0.78,4.23,g
 X1814,open edge,Cross passage to starboard,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,0.821,G076 G077,1,G,-0.33,3.17,g
 X1815,open edge,Cross passage to port,Titanic comparison · longitudinal aisle and transverse spur · outline fitted,0.821,G075 G077,1,G,-0.33,-3.17,g

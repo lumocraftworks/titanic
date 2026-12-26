@@ -16,11 +16,12 @@ const watches=args.includes('--watches')
 const third=args.includes('--third-watch')
 const fore=args.includes('--foredeck'),hands=args.includes('--hands')
 const stern=args.includes('--stern'),seamen=args.includes('--seamen')
+const gate=args.includes('--gate488'),grip=args.includes('--grip490'),sideLight=args.includes('--light489')
 const linen=args.includes('--linen'),stairCabin=args.includes('--stair-cabin')
 const court=args.includes('--court'),spur=args.includes('--spur')
 const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
-const level=linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const level=grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
 if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -70,7 +71,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
-   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court||spur||linen||stairCabin)&&compact)await page.keyboard.press('Space')
+   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court||spur||linen||stairCabin||gate||grip||sideLight)&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -79,7 +80,7 @@ try{
      const frames=[]
      function sample(){
        const s=JSON.parse(el.dataset.stream)
-       frames.push({bays:s.required.filter(n=>n.includes('-fit-')),x:s.point.x,station:s.point.station,level:s.point.level,ready:s.ready,
+       frames.push({bays:s.required.filter(n=>n.includes('-fit-')),x:s.point.x,station:s.point.station,eye:s.point.eye,level:s.point.level,ready:s.ready,
          blocked:!document.getElementById('notice').hidden,missing:s.missing,
          uncovered:s.required.filter(n=>!s.loaded.includes(n)),pending:s.pending.length,
          geometries:s.geometryCount,textures:s.textureCount,lost:s.contextLost,wait:s.waitMs})
@@ -93,13 +94,13 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   if(third||hands||seamen||court||linen||stairCabin){
-     const label=linen?'Starboard linen press':stairCabin?'G Deck · Third-class cabin beside stair':court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
+   if(third||hands||seamen||court||linen||stairCabin||gate||grip){
+     const label=gate?'C bulkhead':grip?'D-42':linen?'Starboard linen press':stairCabin?'G Deck · Third-class cabin beside stair':court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
      const button=page.locator('#doorAction')
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=linen?[['w',6.42],['s',7.52]]:stairCabin?[['w',-2.24],['s',-.51]]:spur?[['w',8.05],['s',5.75]]:court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=gate?[['w',7.55],['s',5.95]]:grip?[['w',-4.48],['s',-5.99]]:sideLight?[['w',-10.53],['s',-7.35]]:linen?[['w',6.42],['s',7.52]]:stairCabin?[['w',-2.24],['s',-.51]]:spur?[['w',8.05],['s',5.75]]:court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -107,7 +108,7 @@ try{
        await page.waitForFunction(([sign,s,axis])=>{
          const frame=document.getElementById('stats').walkFrames.at(-1)
          return frame.ready&&sign*(frame[axis]-s)>=0
-       },[(['w','d'].includes(key)?1:-1)*(watches||third||hands||stern||crossing||linen||stairCabin?-1:1),end,crossing||spur||linen?'x':'station'])
+       },[(['w','d'].includes(key)?1:-1)*(watches||third||hands||stern||crossing||linen||stairCabin||sideLight?-1:1),end,crossing||spur||linen||grip||sideLight?'x':'station'])
      }finally{await page.keyboard.up(key)}
      if(door){
        const button=page.locator('#doorAction')
@@ -121,6 +122,18 @@ try{
    })
    const frames=await stats.evaluate(el=>el.walkFrames)
    const state=JSON.parse(await stats.getAttribute('data-stream'))
+   if(gate){
+     const low=frames.filter(f=>f.ready&&Math.abs(f.station-6.6316)<.4)
+     assert(low.length&&low.every(f=>f.eye<=1.51),JSON.stringify(low))
+     assert(frames.some(f=>f.ready&&f.station>=7.55&&f.eye>1.60))
+     assert(state.point.station<=5.95&&state.point.eye>1.60)
+     console.log('C bulkhead',compact?'compact':'desktop',frames.length,'samples, lowest eye',Math.min(...low.map(f=>f.eye)))
+   }
+   if(grip||sideLight){
+     const sign=grip?1:-1
+     assert(frames.some(f=>f.ready&&sign*(f.x-route[0][1])>=0)&&sign*(state.point.x-route[1][1])<=0)
+     console.log(grip?'D-42':'F branch',compact?'compact':'desktop',frames.length,'samples')
+   }
    if(linen||stairCabin){
      const axis=linen?'x':'station'
      assert(frames.some(f=>f.ready&&f[axis]<=route[0][1])&&state.point[axis]>=route[1][1])

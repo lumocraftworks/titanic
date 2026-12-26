@@ -82,8 +82,10 @@ def outfit(q,nav,batches,deck):
             j.box('chalk',sign*(WIDTH/2+.03),0,0,.044,.124,2.04,True)
             for z in [.119,.71,1.91]:t.box('deck',0,sign*.024,z,WIDTH-.08,.008,.056,True)
             for u in [-.307,.307]:t.box('deck',u,sign*.024,.174,.044,.008,1.74,True)
-            t.rod('buff',(.265,.023*sign,.99),(.265,.082*sign,.99),.021,True,8)
-            t.rod('buff',(.265,.082*sign,.99),(.172,.082*sign,.99),.015,True,8)
+            # Study 490. Seat each spindle in the core and keep both
+            # grips clear of the after cupboard at full opening.
+            t.rod('buff',(.265,.019*sign,.99),(.265,.070*sign,.99),.021,True,8)
+            t.rod('buff',(.265,.070*sign,.99),(.172,.070*sign,.99),.015,True,8)
         for ident,kind,x,s,w,d in nav['fit'+str(study)]:
             if ident!=name:continue
             # Local +Y is outboard. The bed and the couch have their

@@ -82,7 +82,6 @@ X145,1,C,161.5,0,lift,Second class · no A stop,C057 B043,inferred,,Check lift s
 X145,2,B,161.5,0,lift,Second class · no A stop,C057 B043,inferred,,Check lift stop and fixed gate
 X146,1,B,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lift stop and fixed gate
 X146,2,Boat,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lift stop and fixed gate
-X147,1,F,6.6316,-5.78,bulkhead,C bulkhead,F009,count documented · position inferred,,Check watertight door schedule
 X151,1,F,38.6356,-5.03,closed boundary,E bulkhead · solid division,F013 F021,closed · no opening in printed inquiry · former marker only,,Closed division confirmed · exclude from route suggestions
 X156,1,F,73.3828,-5.78,closed boundary,G bulkhead · solid division,F030 F039,closed · no opening in printed inquiry · former marker only,,Closed division confirmed · exclude from route suggestions
 X170,1,F,158.422,-5.78,bulkhead,M bulkhead,F057 F061,count documented · position inferred,,Check watertight door schedule
@@ -426,7 +425,6 @@ X1156,1,Boat,48,10.447,open edge,Officers’ walk and forward boats · starboard
 X1157,1,Boat,59.75,-10.447,review,Former crosswalk · continuous side deck,Boat035 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
 X1158,1,Boat,59.75,10.447,review,Former crosswalk · continuous side deck,Boat036 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
 X1159,1,E,119.93,-4.4846,review,Working passage 15.7 ↔ Reciprocating engine access,E011 E060,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1161,1,F,6.85,-3.65,open edge,Port return aft approach,F007 F092,Comparative F · fitted approach · C division unresolved,,Confirm shared edge on plan
 X1164,1,Boat,136.2,-10.815,open edge,Port walk · After stair skylight ↔ Port walk · Smoking room crown and fourth uptake,Boat068 Boat071,inferred · circulation study,,Confirm shared edge on plan
 X1165,1,Boat,136.2,10.815,open edge,Starboard walk · After stair skylight ↔ Starboard walk · Smoking room crown and fourth uptake,Boat070 Boat073,inferred · circulation study,,Confirm shared edge on plan
 X1168,1,C,180.54399999999998,-7.25,open edge,Stores hatch recess · port ↔ After stair approach,C062 C064,inferred · circulation study,,Confirm shared edge on plan

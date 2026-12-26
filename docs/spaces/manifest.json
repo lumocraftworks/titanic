@@ -28449,7 +28449,7 @@
    "kind": "R",
    "box": [
     -0.73,
-    6.63,
+    6.6316,
     -5.05,
     -3.65
    ],
@@ -28461,13 +28461,26 @@
      -11.2477
     ],
     [
-     6.63,
+     5.42,
      -5.05,
      -3.65,
+     -11.4519
+    ],
+    [
+     5.4201,
+     -5.05,
+     -3.165,
+     -11.4519
+    ],
+    [
+     6.6316,
+     -5.05,
+     -3.165,
      -11.4908
     ]
    ],
    "access": [
+    "X147",
     "X286",
     "X319",
     "X872",
@@ -28476,8 +28489,14 @@
     "X1809",
     "X1812"
    ],
-   "grade": "Comparative F · fitted approach · C division unresolved",
-   "group": "D038"
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
+   "group": "D038",
+   "returnBox": [
+    5.42,
+    6.6316,
+    -3.65,
+    -3.165
+   ]
   },
   {
    "id": "F004",
@@ -28486,7 +28505,7 @@
    "kind": "R",
    "box": [
     -0.78,
-    6.63,
+    6.6316,
     3.52,
     4.95
    ],
@@ -28498,7 +28517,7 @@
      -11.2457
     ],
     [
-     6.63,
+     6.6316,
      3.52,
      4.95,
      -11.4908
@@ -28507,12 +28526,11 @@
    "access": [
     "X873",
     "X1110",
-    "X1162",
     "X1807",
     "X1810",
     "X1811"
    ],
-   "grade": "Comparative F · fitted approach · C division unresolved",
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
    "group": "D038"
   },
   {
@@ -28659,95 +28677,66 @@
    "name": "Longitudinal alley · port",
    "kind": "R",
    "box": [
-    6.63,
+    6.6316,
     22.1764,
     -4.95,
     -3.65
    ],
    "strip": [
     [
-     6.63,
+     6.6316,
      -4.95,
-     -3.65,
+     -3.165,
      -11.4908
     ],
     [
-     8.0436,
+     8.55,
      -4.95,
-     -3.65,
-     -11.5362
+     -3.165,
+     -11.5525
     ],
     [
-     9.4573,
+     8.5501,
      -4.95,
      -3.65,
-     -11.5817
+     -11.5525
     ],
     [
-     10.8709,
+     19.8,
      -4.95,
      -3.65,
-     -11.6271
+     -11.8855
     ],
     [
-     12.2845,
+     19.8001,
      -4.95,
-     -3.65,
-     -11.6726
-    ],
-    [
-     13.6982,
-     -4.95,
-     -3.65,
-     -11.718
-    ],
-    [
-     15.1118,
-     -4.95,
-     -3.65,
-     -11.7635
-    ],
-    [
-     16.5255,
-     -4.95,
-     -3.65,
-     -11.8008
-    ],
-    [
-     17.9391,
-     -4.95,
-     -3.65,
-     -11.8374
-    ],
-    [
-     19.3527,
-     -4.95,
-     -3.65,
-     -11.8739
-    ],
-    [
-     20.7664,
-     -4.95,
-     -3.65,
-     -11.9104
+     -3.165,
+     -11.8855
     ],
     [
      22.1764,
      -4.95,
-     -3.65,
+     -3.165,
      -11.9469
     ]
    ],
    "access": [
+    "X147",
     "X149",
     "X874",
     "X1161"
    ],
-   "grade": "D slide · alley return fitted",
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
    "group": "D038",
    "returnBox": [
     19.8,
     22.1764,
+    -3.65,
+    -3.165
+   ],
+   "aftBox": [
+    6.6316,
+    8.55,
     -3.65,
     -3.165
    ]
@@ -28758,47 +28747,41 @@
    "name": "Longitudinal alley · starboard",
    "kind": "R",
    "box": [
-    6.63,
+    7.41,
     15.4,
     3.65,
     5.29
    ],
    "strip": [
     [
-     6.63,
-     3.65,
-     5.29,
+     6.6316,
+     3.52,
+     4.95,
      -11.4908
     ],
     [
-     8.0917,
-     3.65,
-     5.29,
-     -11.5378
+     7.41,
+     3.52,
+     4.95,
+     -11.5158
     ],
     [
-     9.5533,
-     3.65,
+     7.4101,
+     3.52,
      5.29,
-     -11.5848
+     -11.5159
     ],
     [
-     11.015,
-     3.65,
+     12.46,
+     3.52,
      5.29,
-     -11.6318
+     -11.6782
     ],
     [
-     12.4767,
+     12.4601,
      3.65,
      5.29,
-     -11.6788
-    ],
-    [
-     13.9383,
-     3.65,
-     5.29,
-     -11.7257
+     -11.6782
     ],
     [
      15.4,
@@ -28811,8 +28794,20 @@
     "X875",
     "X1162"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
+   "group": "D038",
+   "returnBox": [
+    6.6316,
+    7.41,
+    3.52,
+    4.95
+   ],
+   "aftBox": [
+    7.41,
+    12.46,
+    3.52,
+    3.65
+   ]
   },
   {
    "id": "F009",
@@ -28902,7 +28897,6 @@
    "access": [
     "X016",
     "X017",
-    "X147",
     "X874",
     "X954",
     "X955",
@@ -66360,29 +66354,29 @@
    "name": "No. 3 hatch clearance",
    "kind": "V",
    "box": [
-    7.13,
+    7.41,
     11.58,
-    -3.65,
+    -3.165,
     3.52
    ],
    "strip": [
     [
-     7.13,
-     -3.65,
+     7.41,
+     -3.165,
      3.52,
-     -11.5068
+     -11.5158
     ],
     [
-     8.6133,
-     -3.65,
+     8.55,
+     -3.165,
      3.52,
-     -11.5545
+     -11.5525
     ],
     [
-     10.0967,
+     8.5501,
      -3.65,
      3.52,
-     -11.6022
+     -11.5525
     ],
     [
      11.58,
@@ -66395,7 +66389,13 @@
    "access": [
     "X123"
    ],
-   "grade": "Projected opening · casing inferred"
+   "grade": "Projected opening · casing and port return fitted",
+   "returnBox": [
+    8.55,
+    11.58,
+    -3.65,
+    -3.165
+   ]
   },
   {
    "id": "F091",
@@ -66452,40 +66452,33 @@
   {
    "id": "F092",
    "deck": "F",
-   "name": "Port return between hatch casings",
+   "name": "Port recess ahead of C bulkhead",
    "kind": "R",
    "box": [
     5.42,
-    7.13,
-    -3.65,
+    6.6316,
+    -3.165,
     -1.48
    ],
    "strip": [
     [
      5.42,
-     -3.65,
+     -3.165,
      -1.48,
      -11.4519
     ],
     [
-     6.275,
-     -3.65,
+     6.6316,
+     -3.165,
      -1.48,
-     -11.4794
-    ],
-    [
-     7.13,
-     -3.65,
-     -1.48,
-     -11.5068
+     -11.4908
     ]
    ],
    "doors": [],
    "access": [
-    "X1161",
     "X1812"
    ],
-   "grade": "Comparative F · fitted approach · C division unresolved"
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits"
   },
   {
    "id": "G075",
@@ -67616,6 +67609,38 @@
     5.91,
     7.11
    ]
+  },
+  {
+   "id": "F093",
+   "deck": "F",
+   "name": "Cross passage ahead of No. 3 hatch",
+   "kind": "R",
+   "box": [
+    6.6316,
+    7.41,
+    -3.165,
+    3.52
+   ],
+   "strip": [
+    [
+     6.6316,
+     -3.165,
+     3.52,
+     -11.4908
+    ],
+    [
+     7.41,
+     -3.165,
+     3.52,
+     -11.5158
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1161",
+    "X1162"
+   ],
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits"
   }
  ],
  "links": [
@@ -71439,13 +71464,15 @@
     [
      "F",
      6.6316,
-     -5.78
+     -3.7846,
+     "f"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · single lateral door · port offset and size secondary · parking fitted",
    "spaces": [
-    "F009"
+    "F003",
+    "F007"
    ]
   },
   {
@@ -90934,40 +90961,40 @@
   {
    "id": "X1161",
    "kind": "open edge",
-   "name": "Port return aft approach",
+   "name": "Port turn aft of C",
    "points": [
     [
      "F",
-     6.85,
-     -3.65,
+     7.02,
+     -3.165,
      "f"
     ]
    ],
-   "grade": "Comparative F · fitted approach · C division unresolved",
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
    "width": null,
    "spaces": [
     "F007",
-    "F092"
+    "F093"
    ],
    "face": "s"
   },
   {
    "id": "X1162",
    "kind": "open edge",
-   "name": "Starboard aisle at C",
+   "name": "Starboard turn aft of C",
    "points": [
     [
      "F",
-     6.63,
-     4.23,
+     7.02,
+     3.52,
      "f"
     ]
    ],
-   "grade": "Comparative F · fitted approach · C division unresolved",
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
    "width": null,
    "spaces": [
     "F008",
-    "F004"
+    "F093"
    ],
    "face": "p"
   },
@@ -103348,7 +103375,7 @@
   {
    "id": "X1812",
    "kind": "open edge",
-   "name": "Port return forward approach",
+   "name": "Port recess ahead of C",
    "spaces": [
     "F003",
     "F092"
@@ -103356,12 +103383,12 @@
    "points": [
     [
      "F",
-     6.29,
-     -3.65,
+     5.88,
+     -3.165,
      "f"
     ]
    ],
-   "grade": "Comparative F · fitted approach · C division unresolved",
+   "grade": "Comparative F · alley and turn fitted to projected hatch limits",
    "width": null
   },
   {

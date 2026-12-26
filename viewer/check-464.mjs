@@ -79,13 +79,14 @@ function sight(x,s,u,v){
 for(const off of [-.21,0,.21]){
  sight(4.23+off,-1.41,4.23+off,-.30)
  sight(4.23,-.30+off,-4.43,-.30+off)
- sight(-4.43+off,-.30,-4.43+off,9.55)
+ // Study 488 checks the low slide and both walks from this turn.
+ sight(-4.43+off,-.30,-4.43+off,5.88)
 }
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(sys.blocks)
 let trips=0
 for (const s of [-.41,-.35,-.30,-.25,-.20]){
- const lane=[[4.23,-1.41],[4.23,s],[-4.43,s],[-4.43,9.55]]
+ const lane=[[4.23,-1.41],[4.23,s],[-4.43,s],[-4.43,5.88]]
  for(const speed of [1,3,6])for(const hz of [20,30,60]){
    const p={x:4.23,y:1.41,level:'f'}
    function move([X,S]){
@@ -97,4 +98,4 @@ for (const s of [-.41,-.35,-.30,-.25,-.20]){
    trips++
  }
 }
-console.log(trips,'F Deck stair round trips through the crossing and',rays,'body rays checked')
+console.log(trips,'F Deck forward stair round trips through the crossing and',rays,'body rays checked')

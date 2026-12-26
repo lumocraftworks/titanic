@@ -1,3 +1,4 @@
+import {marks489} from './marks489.mjs'
 import {marks485} from './marks485.mjs'
 import {marks477} from './marks477.mjs'
 import {marks473} from './marks473.mjs'
@@ -23,9 +24,9 @@ const lining=scene.children.find(o=>o.userData.name==='shell.chalk')
 lining.material.side=DoubleSide
 lining.geometry.boundsTree=new MeshBVH(lining.geometry)
 lining.raycast=acceleratedRaycast
-const court=[...marks473,...marks477,...marks485].filter(row=>row[7]).map(([id,k,s,d,face,,,shift])=>
+const court=[...marks473,...marks477,...marks485,...marks489].filter(row=>row[7]).map(([id,k,s,d,face,,,shift])=>
  [k,s,+rows[id-1][4],d/1000,rows[id-1][0],'angled',face,.383*d/1000,shift])
-assert.equal(court.length,10)
+assert.equal(court.length,16)
 let total=0
 for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260,...e263,...fg264,...court]){
  const [row]=rows.filter(([b,,S,x,Z,,,,mesh])=>b===band&&+S===s&&Math.sign(x)===k&&+Z===z&&mesh==='shell.Lights.glass')

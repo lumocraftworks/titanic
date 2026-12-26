@@ -16,7 +16,18 @@ try{
   await page.goto(url)
   const input=page.locator('#q')
   assert.equal(await page.locator('#verified tbody tr').count(),shipped.length)
-  assert((await page.locator('#summary').innerText()).startsWith(catalog.length+' of '))
+  const ranked=lines('compressed491').map(s=>s.split(','))
+  assert.equal(ranked.length,catalog.length)
+  assert((await page.locator('#summary').innerText()).startsWith('Meshopt + Brotli · '+catalog.length+' of '))
+  const top=()=>page.locator('#rows summary').first().innerText()
+  const best=i=>ranked.toSorted((a,b)=>b[i]-a[i]||a[0].localeCompare(b[0]))[0][0]
+  assert.equal(await top(),best(2))
+  await page.selectOption('#order','9')
+  assert.equal(await top(),best(3))
+  await page.selectOption('#method','raw')
+  assert.equal(await top(),catalog.map(s=>s.split(',')).toSorted((a,b)=>b[9]-a[9]||a[0].localeCompare(b[0]))[0][0])
+  await page.selectOption('#method','encoded')
+  await page.selectOption('#order','8')
   assert.equal(await page.locator('#coded tbody tr').count(),lines('codec418').length)
   for(const summary of await page.locator('section summary').all())await summary.click()
   const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -33,15 +44,13 @@ try{
   await page.locator('button[type=reset]').click()
   await page.locator('#more').click()
   assert.equal(await page.locator('#rows tr').count(),100)
-  // Encoding optional rooms can move every shared family into the
-  // pre-codec group. Exercise each populated policy and its full count.
   const shared=catalog.filter(r=>r.startsWith('Reuse395.'))
-  assert(shared.length>0)
-  for(const policy of new Set(shared.map(r=>r.split(',')[1]))){
-    assert(['Already shared','Already shared · pre-codec'].includes(policy))
-    await page.locator('#filter').selectOption(policy)
-    await page.locator('#order').selectOption('3')
-    assert.equal(await page.locator('#rows tr').count(),shared.filter(r=>r.split(',')[1]===policy).length)
+  assert(shared.length>0&&shared.every(r=>r.split(',')[1].startsWith('Already shared')))
+  await page.locator('#filter').selectOption('Already shared')
+  await page.locator('#order').selectOption('3')
+  for(const method of ['raw','encoded']){
+    await page.selectOption('#method',method)
+    assert.equal(await page.locator('#rows tr').count(),shared.length)
   }
   assert.deepEqual(errors,[])
   console.log(width,catalog.length,'groups,',shipped.length,'measured files passed')

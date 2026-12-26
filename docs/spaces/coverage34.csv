@@ -415,7 +415,7 @@ F004,F,Longitudinal alley · starboard,sampled,f,4.23,-0.564
 F005,F,Forward third-class cabins · port,sampled,f,-5.261,0.57
 F006,F,Forward third-class cabins · starboard,sampled,f,5.165,0.443
 F007,F,Longitudinal alley · port,sampled,f,-4.748,14.32
-F008,F,Longitudinal alley · starboard,sampled,f,4.23,6.883
+F008,F,Longitudinal alley · starboard,sampled,f,4.23,7.666
 F009,F,Third-class open and closed berths · port,sampled,f,-5.703,14.32
 F010,F,Third-class open and closed berths · starboard,sampled,f,6,13.942
 F011,F,Longitudinal alley · port,sampled,f,-4.43,23.1
@@ -1155,7 +1155,7 @@ E126,E,Starboard forward washbasins,sampled,E,5.075,8.148
 F089,F,No. 2 hatch clearance,void,,,
 F090,F,No. 3 hatch clearance,void,,,
 F091,F,Forward third-class stair landing,sampled,f,5.183,-4.682
-F092,F,Port return between hatch casings,sampled,f,-3.494,6.29
+F092,F,Port recess ahead of C bulkhead,sampled,f,-2.959,5.88
 G075,G,Port third-class aisle,sampled,g,-3.322,-0.33
 G076,G,Starboard third-class aisle,sampled,g,4.23,-0.546
 G077,G,Cross passage forward of No. 2 hatch,sampled,g,2.935,-0.33
@@ -1182,3 +1182,4 @@ G097,G,Third-class cabin · port inner forward,sampled,g,-4.145,0.34
 G098,G,Third-class cabin · port outer aft,sampled,g,-7.45,4.033
 G099,G,Third-class cabin · port inner aft,sampled,g,-5.56,4.007
 G100,G,Third-class cabin beside stair,sampled,g,6.95,-1.018
+F093,F,Cross passage ahead of No. 3 hatch,sampled,f,-3.002,7.02

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 538" font-family="system-ui,sans-serif" fill="#152f40">
+<title>Measured family trials after Meshopt and Brotli</title>
+<rect width="940" height="538" fill="#f8f5eb"/>
+<text x="32" y="44" font-weight="bold" font-size="25">Would sharing these parts reduce the download?</text>
+<g font-size="16">
+<text x="32" y="84" fill="#176463">■ Local</text><text x="145" y="84" fill="#995c09">■ Across files</text>
+<text x="389" y="84" text-anchor="end">Larger files ←</text><text x="475" y="84">→ Smaller files</text>
+<text x="822" y="84" text-anchor="end">Local</text><text x="914" y="84" text-anchor="end">Across</text>
+<path d="M431 99 V446" stroke="#67828a"/>
+<text x="32" y="132">Furnace92</text>
+<rect x="431.00" y="112" width="74.36" height="13" fill="#176463"/>
+<text x="822" y="132" text-anchor="end" fill="#176463">20,076</text>
+<rect x="431.00" y="128" width="87.57" height="13" fill="#995c09"/>
+<text x="914" y="132" text-anchor="end" fill="#995c09">23,645</text>
+<text x="32" y="188">ForwardLeaf</text>
+<rect x="431.00" y="168" width="53.60" height="13" fill="#176463"/>
+<text x="822" y="188" text-anchor="end" fill="#176463">14,472</text>
+<rect x="431.00" y="184" width="53.60" height="13" fill="#995c09"/>
+<text x="914" y="188" text-anchor="end" fill="#995c09">14,472</text>
+<text x="32" y="244">Cabin</text>
+<rect x="431.00" y="224" width="52.10" height="13" fill="#176463"/>
+<text x="822" y="244" text-anchor="end" fill="#176463">14,067</text>
+<rect x="431.00" y="240" width="221.04" height="13" fill="#995c09"/>
+<text x="914" y="244" text-anchor="end" fill="#995c09">59,680</text>
+<text x="32" y="300">PassengerTable</text>
+<rect x="431.00" y="280" width="47.16" height="13" fill="#176463"/>
+<text x="822" y="300" text-anchor="end" fill="#176463">12,733</text>
+<rect x="431.00" y="296" width="51.95" height="13" fill="#995c09"/>
+<text x="914" y="300" text-anchor="end" fill="#995c09">14,027</text>
+<text x="32" y="356">RoomLeaf</text>
+<rect x="381.77" y="336" width="49.23" height="13" fill="#176463"/>
+<text x="822" y="356" text-anchor="end" fill="#176463">-13,292</text>
+<rect x="366.50" y="352" width="64.50" height="13" fill="#995c09"/>
+<text x="914" y="356" text-anchor="end" fill="#995c09">-17,416</text>
+<text x="32" y="412">CabinBunk63</text>
+<rect x="188.30" y="392" width="242.70" height="13" fill="#176463"/>
+<text x="822" y="412" text-anchor="end" fill="#176463">-65,529</text>
+<rect x="224.56" y="408" width="206.44" height="13" fill="#995c09"/>
+<text x="914" y="412" text-anchor="end" fill="#995c09">-55,738</text>
+<text x="32" y="482">Trial savings in bytes. Each scenario uses the same baseline.</text><text x="32" y="510">Across-file results assume all referenced parts are already loaded.</text></g></svg>

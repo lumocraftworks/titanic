@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 755" role="img" aria-labelledby="title desc">
+  <title id="title">One horizontal slide on F Deck at bulkhead C</title>
+  <desc id="desc">Bow above. The port door slides towards the centre. Both side passages communicate immediately behind the division. The starboard crossing is closed. A lower detail shows the 1.6764 metre clear height.</desc>
+  <rect width="1120" height="755" fill="#faf9f5"/>
+  <g fill="#1c3847" font-family="Arial,sans-serif">
+    <text x="55" y="49" font-size="29" font-weight="bold">F Deck  /  Bulkhead C</text>
+    <text x="1064" y="49" text-anchor="end" font-size="16">STUDY 488</text>
+    <text x="78" y="97" font-size="16">PORT</text>
+    <text x="560" y="97" text-anchor="middle" font-size="16">↑ FORWARD</text>
+    <text x="1035" y="97" text-anchor="end" font-size="16">STARBOARD</text>
+    <path d="M80 119H213V225H419V340H894V119H1030V521H894V414H259V521H80Z" fill="#e0efec"/>
+    <path d="M213 119H894V340H419V225H213Z M259 414H894V521H259Z" fill="#e7e5df"/>
+    <g stroke="#1c3847" stroke-width="6" fill="none">
+      <path d="M80 119V521 M1030 119V521 M213 119V225H419V340 M894 119V340 M259 521V414H894V521"/>
+      <path d="M80 340H157 M244 340H1030" stroke-width="8"/>
+    </g>
+    <path d="M154 329H247" stroke="#bd6237" stroke-width="5" stroke-dasharray="6 3"/>
+    <path d="M253 329H347" stroke="#bd6237" stroke-width="6"/>
+    <path d="M192 296h117m-11-7 11 7-11 7" stroke="#bd6237" stroke-width="3" fill="none"/>
+    <path d="M139 121V269H200V377H962V517 M200 377H139V517" stroke="#087770" fill="none" stroke-width="3" stroke-dasharray="9 6"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="556" y="176">No. 2 hatch casing</text>
+      <text x="318" y="252">Recess F092</text>
+      <text x="559" y="397">F093  ·  704 mm clear</text>
+      <text x="559" y="474">No. 3 hatch casing</text>
+      <text x="731" y="305">Solid division</text>
+      <path d="M731 312V335" stroke="#1c3847"/>
+      <text x="139" y="545">To port landing</text>
+      <text x="963" y="545">To mail stair</text>
+    </g>
+    <path d="M487 524v9h190v-9 M582 525v8" fill="none" stroke="#1c3847" stroke-width="2"/>
+    <text x="487" y="554" font-size="15">0</text><text x="677" y="554" font-size="15" text-anchor="end">2 m</text>
+    <path d="M55 576H1065" stroke="#a8b6b6"/>
+    <g font-size="16">
+      <text x="80" y="607" font-size="18" font-weight="bold">Door elevation  /  separate scale</text>
+      <path d="M96 727V622H153V727" stroke="#1c3847" stroke-width="6" fill="none"/>
+      <path d="M85 728H165" stroke="#bd6237" stroke-width="4"/>
+      <path d="M108 639H142" stroke="#087770" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="183" y="648">1.6764 m clear height</text>
+      <text x="183" y="679">1.410 m eye height at the door</text>
+      <text x="183" y="710">0.9144 m clear width</text>
+      <path d="M565 614h62" stroke="#bd6237" stroke-width="5" stroke-dasharray="6 3"/>
+      <path d="M565 648h62" stroke="#bd6237" stroke-width="6"/>
+      <path d="M565 682h62" stroke="#087770" stroke-width="3" stroke-dasharray="9 6"/>
+      <text x="651" y="620">Closed position</text>
+      <text x="651" y="654">Open position after 1.0464 m travel</text>
+      <text x="651" y="688">Walking route</text>
+      <text x="565" y="729">Parking hand and passage limits are estimated.</text>
+    </g>
+  </g>
+</svg>

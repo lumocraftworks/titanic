@@ -17,3 +17,5 @@ Station increases aft. Keep a full mattress just over 1.90 m long within a 1.954
 Retain X1056 for review at the former estimated service entrance. Its position falls within the D-46 front. The actual modelled opening is farther aft. Check each bedroom with the other eight doors closed. Verify both directions to the bed, basin and dressing table, then check each physical door sweep and the mirror surfaces.
 
 With the exported rooms fitted, 162 approaches and returns passed. The 1,521 structural floor and overhead pairs gave a minimum clearance of 2.76 m. All 33,948 furniture vertices passed the nine sweep checks. The wardrobe handles project up to 45 mm beyond the case, included in the swing test.
+
+[Study 490](sprint490.md) subsequently found that the D-42 lever touched the wardrobe at 90°. It revised the shared hardware and added a full moving-mesh check.

@@ -2,6 +2,7 @@
 // as the hosted build. Never transform viewer assets during this survey.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {MeshoptEncoder} from 'meshoptimizer'
 import {coded418} from './codec418.mjs'
 import {packShell} from './pack-shell.mjs'
 import {brotliCompressSync,constants,gzipSync} from 'node:zlib'
@@ -9,6 +10,7 @@ import {assets} from './sections.js'
 import {packFixtures} from './pack-fixtures.mjs'
 import {packNormals} from './pack-normals.mjs'
 
+await MeshoptEncoder.ready
 const source='dist/form/'
 const json=name=>JSON.parse(readFileSync(source+name+'.json'))
 const decks=json('decks'),fixtures=json('fixtures395')
@@ -116,55 +118,82 @@ function patches(a,b){
  return bytes(out)
 }
 
+// Study 491. Measure at primitive boundaries after position and index
+// encoding. Keep the normal bytes and face numbers. Charge the full
+// translation record and the exact floating-point patch to each match.
+function measured491(ranges,channels,refs=[]){
+ const parts=[]
+ for(const [first,end,stride] of ranges){
+   for(const [i,channel] of channels.entries()){
+     const data=concat(channel.slice(first,end).filter(Boolean))
+     const step=i===0?12:stride
+     if(i===1||data.length<1024)parts.push(data)
+     else parts.push(MeshoptEncoder.encodeGltfBuffer(data,data.length/step,step,i===0?'ATTRIBUTES':'INDICES'))
+   }
+ }
+ return br(concat([...parts,...refs]))
+}
+
 const rows=[]
 for(const [family,meshes] of families){
  const shelf=new Map(),groups=Map.groupBy(meshes,m=>m.file)
  const row={family,files:[...groups.keys()],meshes:meshes.length,triangles:0,blocks:0,within:0,across:0,
-  baseline:0,local:0,combined:0,policy:family.startsWith('Reuse395.')?'Already shared':/Leaf|Press|Door|Lift|Chair|Mirror|Glass|Slide|Lid/.test(family)?'Check movement':'Review'}
+  baseline:0,local:0,combined:0,encoded:0,local491:0,combined491:0,policy:family.startsWith('Reuse395.')?'Already shared':/Leaf|Press|Door|Lift|Chair|Mirror|Glass|Slide|Lid/.test(family)?'Check movement':'Review'}
  let serial=0
  for(const [file,items] of groups){
   const local=new Map()
   const raw=[[],[],[]],experiments=[[],[]]
-  for(const mesh of items)for(const block of blocks(mesh)){
-   const {x,n,f}=block
-   row.triangles+=f.length/3
-   row.blocks++
-   const data=[bytes(x),bytes(n),bytes(f)]
-   for(let j=0;j<3;j++)raw[j].push(data[j])
-   const id=f.length>=36&&f.length<60000&&!family.startsWith('Reuse395.')?key(block):null
-   for(const [mode,dict] of [local,shelf].entries()){
-    const prior=id&&dict.get(id)
-    const patch=prior&&patches(block,prior)
-    const list=experiments[mode]
-    if(patch){
-     if(mode===0)row.within++
-     if(mode===1&&prior.file!==file)row.across++
-     const head=Buffer.alloc(32)
-     head.writeUInt32LE(prior.serial)
-     head.writeUInt32LE(serial,4)
-     head.writeUInt32LE(block.base,8)
-     head.writeUInt32LE(x.length/3,12)
-     head.writeUInt32LE(f.length,16)
-     bytes(x).copy(head,20,0,12)
-     list.push([head,patch])
-    }else{
-     if(id)dict.set(id,{...block,file,serial})
-     list.push(null)
+  const ranges=[]
+  assert(file==='shell'||coded418.has(file),file)
+  for(const mesh of items){
+   const first=raw[0].length
+   for(const block of blocks(mesh)){
+    const {x,n,f}=block
+    row.triangles+=f.length/3
+    row.blocks++
+    const data=[bytes(x),bytes(n),bytes(f)]
+    for(let j=0;j<3;j++)raw[j].push(data[j])
+    const id=f.length>=36&&f.length<60000&&!family.startsWith('Reuse395.')?key(block):null
+    for(const [mode,dict] of [local,shelf].entries()){
+     const prior=id&&dict.get(id)
+     const patch=prior&&patches(block,prior)
+     const list=experiments[mode]
+     if(patch){
+      if(mode===0)row.within++
+      if(mode===1&&prior.file!==file)row.across++
+      const head=Buffer.alloc(32)
+      head.writeUInt32LE(prior.serial)
+      head.writeUInt32LE(serial,4)
+      head.writeUInt32LE(block.base,8)
+      head.writeUInt32LE(x.length/3,12)
+      head.writeUInt32LE(f.length,16)
+      bytes(x).copy(head,20,0,12)
+      list.push([head,patch])
+     }else{
+      if(id)dict.set(id,{...block,file,serial})
+      list.push(null)
+     }
     }
+    serial++
    }
-   serial++
+   ranges.push([first,raw[0].length,mesh.idx.BYTES_PER_ELEMENT])
   }
-  const base=size(concat(raw.flat()))
+  const base=size(concat(raw.flat())),encoded=measured491(ranges,raw)
   function measure(list){
-   if(!list.some(Boolean))return base
+   if(!list.some(Boolean))return [0,0]
    const refs=[]
-   const kept=raw.map(channel=>channel.filter((v,i)=>!list[i]))
+   const kept=raw.map(channel=>channel.map((v,i)=>list[i]?null:v))
    for(const item of list)if(item)refs.push(...item)
-   return size(concat([...kept.flat(),...refs]))
+   return [base-size(concat([...kept.flat().filter(Boolean),...refs])),encoded-measured491(ranges,kept,refs)]
   }
   row.baseline+=base
-  row.local+=base-measure(experiments[0])
-  row.combined+=base-measure(experiments[1])
+  row.encoded+=encoded
+  const [localRaw,localPacked]=measure(experiments[0])
+  const [combinedRaw,combinedPacked]=measure(experiments[1])
+  row.local+=localRaw
+  row.combined+=combinedRaw
+  row.local491+=localPacked
+  row.combined491+=combinedPacked
  }
  if(row.policy==='Review'&&!row.within&&!row.across)row.policy='No match'
  if(row.files.includes('shell'))row.policy='Shell codec review'
@@ -179,6 +208,9 @@ const csv=['family,policy,meshes,triangles,blocks,within_file_matches,other_file
 assert.equal(coded.length,coded418.size+1)
 register('codec418',coded.join('\n')+'\n')
 register('reuse414',csv)
+const ranked=rows.toSorted((a,b)=>b.local491-a.local491||a.family.localeCompare(b.family,'en'))
+register('compressed491',['family,baseline_br,local_trial_saved,combined_trial_saved',
+ ...ranked.map(r=>[r.family,r.encoded,r.local491,r.combined491].join(','))].join('\n')+'\n')
 register('savings414',savings.join('\n')+'\n')
 console.log(files.length,'files',families.size,'families',triangles,'triangles',rows.filter(r=>r.local>0).length,'positive local trials')
 
