@@ -68,6 +68,15 @@ def collars(q,skin,register,sheer):
         -1:{.25,1.90,3.60,6.15,8.00,9.80},
         1:{.25,1.95,3.60,6.15,10.75}
     }
+    # 473. Keep the low double-crescent symbols at 14.40 under review.
+    # Signed mouth offsets in metres, positive aft. The post room
+    # return and the port washstand would overlap concentric rims.
+    court={
+        (-1,13.45):(9.883,.22,0), (1,13.50):(9.603,.22,0),
+        (1,15.30):(10.123,.23,.100), (-1,15.30):(9.883,.22,0),
+        (-1,18.95):(10.373,.22,0), (-1,20.80):(10.373,.22,-.060),
+        (1,20.80):(10.123,.22,0)
+    }
     prepared=[]
     for row in marks:
         hand,s,z,d,band,note=row
@@ -98,22 +107,31 @@ def collars(q,skin,register,sheer):
                 expected=schedule[hand].pop(s)
                 assert note=='clear' and d==expected
                 face=forward if s< -16.27 else 4.633
-        prepared.append(row+[face])
+        if band=='G' and (hand,s) in court:
+            face,expected,aft=court.pop((hand,s))
+            assert note=='clear' and d==expected
+            prepared.append(row+[face,.383*d,aft])
+        else:
+            prepared.append(row+[face])
+    assert not court,court
     assert not watches,watches
     assert not seamen,seamen
     assert not cabins,cabins
     assert not any(lower_cabins.values()),lower_cabins
     assert not any(firemen.values()),firemen
     assert not any(lower_crew.values()),lower_crew
-    assert sum(r[-1]==12.313 for r in prepared)==6
-    assert sum(r[-1]==12.865 for r in prepared)==13
+    assert sum(r[6]==12.313 for r in prepared)==6
+    assert sum(r[6]==12.865 for r in prepared)==13
     holes=make(q,skin,register,sheer,prepared)
     assert len(holes)==530,len(holes)
-    # Supply the lining cutter with the rise separately from the loft.
-    raised={hole:rise469(row[4],hole[1],hole[4]) for hole,row in zip(holes,prepared)
-            if rise469(row[4],hole[1],hole[4])}
-    assert len(raised)==4
-    return holes,raised
+    # Apply offsets only to the lining. The loft keeps its original cut.
+    offsets={}
+    for hole,row in zip(holes,prepared):
+        shift=row[8] if len(row)>8 else 0
+        lift=rise469(row[4],hole[1],hole[4])
+        if shift or lift:offsets[hole]=(shift,lift)
+    assert len(offsets)==6
+    return holes,offsets
 
 def make(q,skin,register,sheer,marks):
     holes=[]

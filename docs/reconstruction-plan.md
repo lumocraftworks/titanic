@@ -305,3 +305,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Cabin and baggage lights](sprint469.md) now clear the lining. Keep the starboard stair openings under review.
 * [Starboard door clearance](sprint470.md) shows how to check full swings against berth fronts. Extend that test through third class.
 * [Regional downloads](sprint471.md) retain independent loading. Check face picking and restored memory before compressing packs containing shared fixtures.
+* [Eight central G cabins](sprint472.md) add a second transverse passage. Reconstruct the rest of the 26-room compartment from the paired plans.
+* [Seven G lights](sprint473.md) include five that are clear only at an intermediate inspection height. Resolve the paired symbols before adapting the remaining openings.
+* [Third-class door sweeps](sprint474.md) identify two older contacts in R36-248 and R36-249. Verify hinge axes and clearance through the whole arc.
+* [Shared fittings and compression](sprint475.md) preserve feedback references. Measure the fine-detail downloads and their assembly cost separately.

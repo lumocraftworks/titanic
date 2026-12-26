@@ -7,8 +7,9 @@ from third104 import fit
 def mount(w,t):
     fit(w.nav,w.batches,w.deck,w.k,t.origin.x,t.origin.y,'WashMount131')
 
-def berth(w,d,dx,ds,head,L,D,floor):
-    t=Parts(w.batches,'Edge134' if w.k=='f' else 'Edge131',zone(d.origin.y),d.origin,(dx,ds))
+def berth(w,d,dx,ds,head,L,D,floor,edge=None):
+    group=edge or ('Edge134' if w.k=='f' else 'Edge131')
+    t=Parts(w.batches,group,zone(d.origin.y),d.origin,(dx,ds))
     # Work from each local floor. The transverse frames follow deck camber.
     for i in (-1,1):
         for j in (-1,1):

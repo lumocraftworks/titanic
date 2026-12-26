@@ -1,0 +1,20 @@
+file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
+after-deck-upper,907494,357476,550018,14,-55,14,-55,
+bridge-deck-fit-b7,340466,123916,216550,0,0,3,82,after-deck-upper
+bridge-deck-fit-b5,206621,97738,108883,0,0,8,270,after-deck-upper amidships-deck-fit-b19 bridge-deck-fit-b4
+bridge-deck-fit-b6,203605,96137,107468,0,0,10,6176,after-deck-upper bridge-deck-fit-b3 bridge-deck-fit-b4
+bridge-deck-fit-b4,187304,97993,89311,0,0,7,-101,after-deck-upper amidships-deck-fit-b16 bridge-deck-fit-b10
+bridge-deck-fit-b9,181214,94710,86504,0,0,11,9421,after-deck-upper amidships-deck-fit-b16 bridge-deck-fit-b4 bridge-deck-fit-b7
+amidships-deck-fit-b17,169011,91250,77761,2,-23,9,338,after-deck-upper amidships-deck-fit-b16
+bridge-deck-fit-b10,106573,42766,63807,0,0,3,115,after-deck-upper
+amidships-deck-fit-b20,126510,70668,55842,1,6,13,6975,after-deck-upper amidships-deck-fit-b16 amidships-deck-fit-b17 amidships-deck-fit-b19
+amidships-deck-fit-b18,132034,78242,53792,2,-77,10,362,after-deck-upper amidships-deck-fit-b16
+amidships-deck-fit-b23,117757,68926,48831,1,-63,22,16439,after-deck-upper amidships-deck-fit-b16 amidships-deck-fit-b17 amidships-deck-fit-b19 amidships-deck-fit-b20 amidships-deck-fit-b22
+amidships-deck-fit-b16,121584,74783,46801,2,-61,8,263,after-deck-upper
+amidships-deck-fit-b21,95303,51269,44034,1,15,11,3869,after-deck-upper amidships-deck-fit-b18
+amidships-deck-fit-b19,106366,65463,40903,0,0,13,3413,after-deck-upper amidships-deck-fit-b16 amidships-deck-fit-b17
+amidships-deck-fit-b22,102038,61735,40303,2,-32,15,10378,after-deck-upper amidships-deck-fit-b16 amidships-deck-fit-b17 amidships-deck-fit-b18 amidships-deck-fit-b20
+bridge-deck-fit-b8,76573,37098,39475,0,0,11,6043,after-deck-upper bridge-deck-fit-b10 bridge-deck-fit-b7
+bridge-deck-fit-b3,80047,51739,28308,2,-53,7,449,after-deck-upper bridge-deck-fit-b10
+amidships-deck-fit-b24,45194,26107,19087,1,-95,6,3960,after-deck-upper amidships-deck-fit-b16 amidships-deck-fit-b21
+bridge-deck-fit-b11,33864,19540,14324,0,0,4,246,after-deck-upper amidships-deck-fit-b19

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 665" role="img" aria-labelledby="title desc">
+<title id="title">G Deck near the court and post office</title>
+<desc id="desc">Seven ordinary circular marks, with sea post office lights 246 and 290 visible at both viewer heights. Two larger marks drawn with crescents are unresolved. The inner rims of 246 and 289 move along the lining to clear a wall and washstand respectively.</desc>
+<rect width="960" height="665" fill="#fbf9f0"/>
+<g fill="#15354a" font-family="Arial,sans-serif" font-size="17">
+<text x="34" y="40" font-weight="bold" font-size="25">G Deck  /  Comparing the marks on each side</text>
+<text x="34" y="74">Both elevations read from forward to aft. Marks enlarged for clarity.</text>
+<path d="M145 93H906M145 183H906M145 292H906" stroke="#bec9cb"/>
+<text x="34" y="131" font-weight="bold">Port</text><text x="34" y="232" font-weight="bold">Starboard</text>
+<g text-anchor="middle" font-size="16">
+<text x="178" y="118">235</text><text x="349" y="118">248</text>
+<text x="687" y="118">268</text><text x="858" y="118">289</text>
+<text x="183" y="218">237</text>
+<text x="349" y="218">246</text><text x="858" y="218">290</text>
+<text x="302" y="168">241</text><text x="302" y="268">243</text>
+<text x="178" y="313">13.45 m</text><text x="266" y="313">14.40</text><text x="349" y="313">15.30</text>
+<text x="687" y="313">18.95</text><text x="858" y="313">20.80</text></g>
+<g stroke="#38668a" fill="none" stroke-width="3">
+<circle cx="178" cy="133" r="8"/><circle cx="349" cy="133" r="8"/>
+<circle cx="687" cy="133" r="8"/><circle cx="858" cy="133" r="8"/>
+<circle cx="183" cy="233" r="8"/><circle cx="50" cy="352" r="8"/></g>
+<g fill="#137161"><circle cx="349" cy="233" r="9"/><circle cx="858" cy="233" r="9"/><circle cx="335" cy="352" r="9"/></g>
+<g fill="none" stroke="#9a4b24" stroke-width="2">
+<g id="symbol"><circle cx="266" cy="158" r="19"/>
+<path d="M254 144Q268 158 254 172Q241 158 254 144 M278 144Q264 158 278 172Q291 158 278 144"/></g>
+<use href="#symbol" y="100"/><use href="#symbol" x="365" y="194"/></g>
+<text x="70" y="358">1.40 m inspection only</text>
+<text x="355" y="358">Both viewer heights</text>
+<text x="661" y="358">Unresolved symbol</text>
+<path d="M32 388H928" stroke="#bec9cb"/>
+<text x="34" y="421" font-weight="bold" font-size="21">Where the inner rim moves</text>
+<text x="34" y="451">Plan details with the room above and the exterior below. Offsets exaggerated.</text>
+<g fill="#e4edea" stroke="#587a7e">
+<path d="M194 589l50-75h30l-50 75Z"/><path d="M711 589l-30-75h30l30 75Z"/></g>
+<path d="M63 514H244M274 514H434M63 589H194M224 589H434M536 514H681M711 514H906M536 589H711M741 589H906" stroke="#15354a" stroke-width="5"/>
+<path d="M209 509v80m517-80v80" stroke="#a84d25" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M196 468v46" stroke="#15354a" stroke-width="8"/>
+<rect x="759" y="467" width="133" height="43" rx="3" fill="#e1d2b3"/>
+<text x="768" y="495">Washstand</text><text x="66" y="494">Return wall</text>
+<text x="233" y="495">100 mm aft →</text><text x="571" y="495">← 60 mm forward</text>
+<text x="97" y="631">246 · Sea post office</text><text x="584" y="631">289 · Cabin R36-252</text>
+</g></svg>

@@ -106,3 +106,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     firemen_wc(ctx)
     from detail458 import install as wash_places_g
     wash_places_g(ctx)
+    from central472 import install as central_g
+    central_g(ctx)

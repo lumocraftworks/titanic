@@ -1,3 +1,4 @@
+import {marks473} from './marks473.mjs'
 import {marks469} from './marks469.mjs'
 import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -34,7 +35,8 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
  // The hospital and forward E–G banks have deeper sleeves than the original survey.
- const lining=marks461.find(row=>row[0]===+id)??marks465.find(row=>row[0]===+id)??marks469.find(row=>row[0]===+id)
+ const court=marks473.find(row=>row[0]===+id)
+ const lining=court??marks461.find(row=>row[0]===+id)??marks465.find(row=>row[0]===+id)??marks469.find(row=>row[0]===+id)
  const depth=lining?Math.abs(x)-lining[4]+.04:
    band==='G'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.353:4.633)+.04:
    band==='F'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.843:4.633)+.04:
@@ -42,6 +44,14 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
    band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:
    band==='E'&&k===1&&[38.15,40,40.9,42.75,44.55,46.4].includes(+s)?+x-12.273:1
  const test=(u,v,dir)=>{
+   // At the two splayed mouths keep the same 3×3 grid at the
+   // exterior and trace it in both directions along the sleeve.
+   if(court?.[7]){
+     const slope=court[7]/(Math.abs(x)+.038-court[4])
+     const at=t=>new Vector3(+x+t*k,+z+v*h,+s+u*w+(.030-t)*slope)
+     const a=at(dir>0?-depth:.1),b=at(dir>0?.1:-depth)
+     return new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
+   }
    const origin=new Vector3(+x+(dir>0?-depth:.1)*k,+z+v*h,+s+u*w)
    return new Raycaster(origin,new Vector3(dir*k,0,0),0,depth+.1).intersectObjects(objects,false)
  }

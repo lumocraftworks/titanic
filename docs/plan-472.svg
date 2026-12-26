@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 870" role="img" aria-labelledby="title desc">
+<title id="title">Central third-class cabins on G Deck</title>
+<desc id="desc">Two rows of four cabins between transverse passages. Doors open onto the two passages, which connect by the port aisle and the existing starboard landing. The wider end cabins each contain two paired berth stacks.</desc>
+<defs>
+ <g id="bunks" fill="#bacbbb" stroke="#45615c" stroke-width="1">
+  <rect width="117" height="35.4" rx="3"/><rect x="121" width="117" height="35.4" rx="3"/>
+ </g>
+ <g id="door" stroke="#00685f" fill="none">
+  <path d="M0 -21.3V21.3" stroke="#e1f3ed" stroke-width="5"/>
+  <path d="M0 -20.25H40.5" stroke-width="3"/>
+  <path d="M0 20.25A40.5 40.5 0 0 0 40.5 -20.25" stroke-width="1.25" stroke-dasharray="3 3"/>
+ </g>
+ <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#00685f"/></marker>
+</defs>
+<rect width="1030" height="870" fill="#fbfaf6"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#203641">
+<text x="28" y="36" font-weight="bold" font-size="22">G Deck · Eight rooms ahead of No. 2</text>
+<text x="476" y="36">PORT</text>
+<text x="992" y="36" text-anchor="end">BOW →</text>
+<path d="M138 78H510V572H533V795H192V672H138Z" fill="#e1f3ed"/>
+<path d="M138 78H510V572M138 672H192V795H533V572H444M192 572V599M192 664V672" fill="none" stroke="#254756" stroke-width="3"/>
+<rect x="192" y="125" width="252" height="447" fill="#f4f1e8" stroke="#254756" stroke-width="3"/>
+<path d="M318 125V572M192 257H444M192 349H444M192 440H444" fill="none" stroke="#254756" stroke-width="3"/>
+<g transform="translate(199 0)">
+ <use href="#bunks" y="129"/><use href="#bunks" y="218"/>
+ <use href="#bunks" y="261"/><use href="#bunks" y="401"/>
+ <use href="#bunks" y="444"/><use href="#bunks" y="533"/>
+</g>
+<g text-anchor="middle">
+ <text x="255" y="197">343</text><text x="381" y="197">339</text>
+ <text x="255" y="329">344</text><text x="381" y="329">340</text>
+ <text x="255" y="380">345</text><text x="381" y="380">341</text>
+ <text x="255" y="512">346</text><text x="381" y="512">342</text>
+</g>
+<use href="#door" transform="translate(192 191) scale(1 -1)"/>
+<use href="#door" transform="translate(192 323)"/>
+<use href="#door" transform="translate(192 374) scale(1 -1)"/>
+<use href="#door" transform="translate(192 506) scale(1 -1)"/>
+<use href="#door" transform="translate(444 191) scale(-1 1)"/>
+<use href="#door" transform="translate(444 323) scale(-1 1)"/>
+<use href="#door" transform="translate(444 374) scale(-1 -1)"/>
+<use href="#door" transform="translate(444 506) scale(-1 1)"/>
+<path d="M477 610V101H165V629H230V610H455" fill="none" stroke="#00685f" stroke-width="3.5" marker-end="url(#arrow)"/>
+<circle cx="477" cy="610" r="6" fill="#00685f"/>
+<path d="M276 650H425V722H276Z M290 650V722M303 650V722M316 650V722M329 650V722M342 650V722M355 650V722M368 650V722M381 650V722M394 650V722M407 650V722" fill="none" stroke="#41645e" stroke-width="2"/>
+<text x="350" y="758" text-anchor="middle">Single stair to F</text>
+<text x="93" y="344" text-anchor="middle" transform="rotate(-90 93 344)">Toward No. 2 hatch</text>
+<path d="M585 78V795" stroke="#bcc7c7"/>
+<g transform="translate(625,116)">
+ <text font-size="20" font-weight="bold">Fitted plan</text>
+ <text y="40">339–346 refer to R36 model rooms.</text>
+ <text y="65">Historical cabin numbers are unclear.</text>
+ <rect y="101" width="50" height="21" rx="3" fill="#bacbbb" stroke="#45615c"/>
+ <text x="66" y="118">Two berths, one above the other</text>
+ <path d="M0 157H46" stroke="#00685f" stroke-width="3.5" marker-end="url(#arrow)"/>
+ <text x="66" y="163">Tested route from landing</text>
+ <text y="232" font-size="20" font-weight="bold">Reading the drawing</text>
+ <text y="276">Both rows follow the same pattern</text>
+ <text y="302">from port to starboard.</text>
+ <text y="354" font-size="26">4  ·  2  ·  2  ·  4</text>
+ <text y="390">24 places across the eight rooms</text>
+ <text y="466">The fitted rooms extend farther</text>
+ <text y="493">to port to accommodate working</text>
+ <text y="520">doors beside the berths.</text>
+ <path d="M0 588V602M0 595H300M60 588V602M300 588V602" stroke="#203641" stroke-width="2"/>
+ <text y="628">0</text><text x="56" y="628">1</text><text x="286" y="628">5 m</text>
+</g>
+<text x="28" y="838">Study 472 · British inquiry and the Titanic panel reproduced by Paul Lee</text>
+<text x="992" y="838" text-anchor="end">STARBOARD</text>
+</g>
+</svg>

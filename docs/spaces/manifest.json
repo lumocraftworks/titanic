@@ -34217,7 +34217,7 @@
   {
    "id": "G004",
    "deck": "G",
-   "name": "Third-class enclosed cabins",
+   "name": "Third-class cabins · port and forward reserve",
    "kind": "C",
    "box": [
     -0.78,
@@ -34229,13 +34229,37 @@
     [
      -8.9132,
      -6.48,
-     0,
+     6.48,
      -13.0463
+    ],
+    [
+     -6.46,
+     -6.48,
+     6.48,
+     -13.1467
+    ],
+    [
+     -6.4599,
+     -6.48,
+     3.29,
+     -13.1467
+    ],
+    [
+     -6.08,
+     -6.48,
+     3.29,
+     -13.1623
+    ],
+    [
+     -6.0799,
+     -6.48,
+     -4.95,
+     -13.1623
     ],
     [
      -0.78,
      -6.48,
-     0,
+     -4.95,
      -13.3793
     ],
     [
@@ -34256,13 +34280,25 @@
     "X1820",
     "X1821"
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
+   "grade": "Inquiry · 26 rooms across B–C · side bays and remaining boundaries inferred",
    "group": "D038",
    "returnBox": [
     -8.9132,
+    -6.46,
+    -6.48,
+    6.48
+   ],
+   "aftBox": [
+    -6.46,
+    -6.08,
+    -6.48,
+    3.29
+   ],
+   "thirdBox": [
+    -6.08,
     -0.78,
     -6.48,
-    0
+    -4.95
    ]
   },
   {
@@ -34309,31 +34345,7 @@
    ],
    "strip": [
     [
-     -8.9132,
-     0,
-     6.48,
-     -13.0463
-    ],
-    [
-     -6.46,
-     0,
-     6.48,
-     -13.1467
-    ],
-    [
-     -6.4599,
-     0,
-     3.29,
-     -13.1467
-    ],
-    [
      -0.78,
-     0,
-     3.29,
-     -13.3793
-    ],
-    [
-     -0.7799,
      4.95,
      7.68,
      -13.3793
@@ -34350,20 +34362,8 @@
     "X1817",
     "X1818"
    ],
-   "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
-   "group": "D038",
-   "returnBox": [
-    -8.9132,
-    -6.46,
-    0,
-    6.48
-   ],
-   "aftBox": [
-    -6.46,
-    -0.78,
-    0,
-    3.29
-   ]
+   "grade": "Inquiry · 26 rooms across B–C · side bays and remaining boundaries inferred",
+   "group": "D038"
   },
   {
    "id": "G007",
@@ -66522,34 +66522,22 @@
    ],
    "strip": [
     [
+     -4.98,
+     -4.95,
+     -4.17,
+     -13.2073
+    ],
+    [
      -0.78,
      -4.95,
-     -3.52,
+     -4.17,
      -13.3793
     ],
     [
-     0.688,
+     -0.7799,
      -4.95,
      -3.52,
-     -13.4333
-    ],
-    [
-     2.156,
-     -4.95,
-     -3.52,
-     -13.4805
-    ],
-    [
-     3.624,
-     -4.95,
-     -3.52,
-     -13.5277
-    ],
-    [
-     5.092,
-     -4.95,
-     -3.52,
-     -13.5749
+     -13.3793
     ],
     [
      6.56,
@@ -66564,9 +66552,16 @@
     "X1815",
     "X1819",
     "X1820",
-    "X1821"
+    "X1821",
+    "X1823"
    ],
-   "grade": "Comparative G · straight passage fitted · branches unresolved"
+   "grade": "Titanic comparison · forward branch to single stair · limits fitted",
+   "returnBox": [
+    -4.98,
+    -0.78,
+    -4.95,
+    -4.17
+   ]
   },
   {
    "id": "G076",
@@ -66655,7 +66650,11 @@
    "doors": [],
    "access": [
     "X1814",
-    "X1815"
+    "X1815",
+    "X1828",
+    "X1829",
+    "X1830",
+    "X1831"
    ],
    "grade": "Comparative G · passage forward of No. 2 · width and ends inferred"
   },
@@ -66705,9 +66704,342 @@
    "doors": [],
    "access": [
     "X013",
-    "X1813"
+    "X1813",
+    "X1822"
    ],
    "grade": "Inquiry · single flight to F · landing fitted"
+  },
+  {
+   "id": "G079",
+   "deck": "G",
+   "name": "Forward third-class cross passage",
+   "kind": "R",
+   "box": [
+    -6.08,
+    -4.98,
+    -4.95,
+    3.29
+   ],
+   "strip": [
+    [
+     -6.08,
+     -4.95,
+     3.29,
+     -13.1623
+    ],
+    [
+     -4.98,
+     -4.95,
+     3.29,
+     -13.2073
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1822",
+    "X1823",
+    "X1824",
+    "X1825",
+    "X1826",
+    "X1827"
+   ],
+   "grade": "Titanic comparison · forward branch to single stair · limits fitted"
+  },
+  {
+   "id": "G080",
+   "deck": "G",
+   "name": "Central third-class cabin · forward row 1",
+   "kind": "C",
+   "box": [
+    -4.98,
+    -2.88,
+    -4.17,
+    -1.97
+   ],
+   "strip": [
+    [
+     -4.98,
+     -4.17,
+     -1.97,
+     -13.2073
+    ],
+    [
+     -3.93,
+     -4.17,
+     -1.97,
+     -13.2503
+    ],
+    [
+     -2.88,
+     -4.17,
+     -1.97,
+     -13.2933
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1824"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G081",
+   "deck": "G",
+   "name": "Central third-class cabin · forward row 2",
+   "kind": "C",
+   "box": [
+    -4.98,
+    -2.88,
+    -1.97,
+    -0.44
+   ],
+   "strip": [
+    [
+     -4.98,
+     -1.97,
+     -0.44,
+     -13.2073
+    ],
+    [
+     -3.93,
+     -1.97,
+     -0.44,
+     -13.2503
+    ],
+    [
+     -2.88,
+     -1.97,
+     -0.44,
+     -13.2933
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1825"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G082",
+   "deck": "G",
+   "name": "Central third-class cabin · forward row 3",
+   "kind": "C",
+   "box": [
+    -4.98,
+    -2.88,
+    -0.44,
+    1.09
+   ],
+   "strip": [
+    [
+     -4.98,
+     -0.44,
+     1.09,
+     -13.2073
+    ],
+    [
+     -3.93,
+     -0.44,
+     1.09,
+     -13.2503
+    ],
+    [
+     -2.88,
+     -0.44,
+     1.09,
+     -13.2933
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1826"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G083",
+   "deck": "G",
+   "name": "Central third-class cabin · forward row 4",
+   "kind": "C",
+   "box": [
+    -4.98,
+    -2.88,
+    1.09,
+    3.29
+   ],
+   "strip": [
+    [
+     -4.98,
+     1.09,
+     3.29,
+     -13.2073
+    ],
+    [
+     -3.93,
+     1.09,
+     3.29,
+     -13.2503
+    ],
+    [
+     -2.88,
+     1.09,
+     3.29,
+     -13.2933
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1827"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G084",
+   "deck": "G",
+   "name": "Central third-class cabin · aft row 1",
+   "kind": "C",
+   "box": [
+    -2.88,
+    -0.78,
+    -4.17,
+    -1.97
+   ],
+   "strip": [
+    [
+     -2.88,
+     -4.17,
+     -1.97,
+     -13.2933
+    ],
+    [
+     -1.83,
+     -4.17,
+     -1.97,
+     -13.3363
+    ],
+    [
+     -0.78,
+     -4.17,
+     -1.97,
+     -13.3793
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1828"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G085",
+   "deck": "G",
+   "name": "Central third-class cabin · aft row 2",
+   "kind": "C",
+   "box": [
+    -2.88,
+    -0.78,
+    -1.97,
+    -0.44
+   ],
+   "strip": [
+    [
+     -2.88,
+     -1.97,
+     -0.44,
+     -13.2933
+    ],
+    [
+     -1.83,
+     -1.97,
+     -0.44,
+     -13.3363
+    ],
+    [
+     -0.78,
+     -1.97,
+     -0.44,
+     -13.3793
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1829"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G086",
+   "deck": "G",
+   "name": "Central third-class cabin · aft row 3",
+   "kind": "C",
+   "box": [
+    -2.88,
+    -0.78,
+    -0.44,
+    1.09
+   ],
+   "strip": [
+    [
+     -2.88,
+     -0.44,
+     1.09,
+     -13.2933
+    ],
+    [
+     -1.83,
+     -0.44,
+     1.09,
+     -13.3363
+    ],
+    [
+     -0.78,
+     -0.44,
+     1.09,
+     -13.3793
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1830"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
+  },
+  {
+   "id": "G087",
+   "deck": "G",
+   "name": "Central third-class cabin · aft row 4",
+   "kind": "C",
+   "box": [
+    -2.88,
+    -0.78,
+    1.09,
+    3.29
+   ],
+   "strip": [
+    [
+     -2.88,
+     1.09,
+     3.29,
+     -13.2933
+    ],
+    [
+     -1.83,
+     1.09,
+     3.29,
+     -13.3363
+    ],
+    [
+     -0.78,
+     1.09,
+     3.29,
+     -13.3793
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1831"
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred"
   }
  ],
  "links": [
@@ -102626,6 +102958,196 @@
    ],
    "grade": "Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred",
    "width": 0.86
+  },
+  {
+   "id": "X1822",
+   "name": "Stair foot to forward passage",
+   "kind": "open edge",
+   "spaces": [
+    "G078",
+    "G079"
+   ],
+   "points": [
+    [
+     "G",
+     -5.53,
+     3.29,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · forward branch to single stair · limits fitted",
+   "width": 1.1
+  },
+  {
+   "id": "X1823",
+   "name": "Port aisle to forward passage",
+   "kind": "open edge",
+   "spaces": [
+    "G075",
+    "G079"
+   ],
+   "points": [
+    [
+     "G",
+     -4.98,
+     -4.56,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · forward branch to single stair · limits fitted",
+   "width": 0.706
+  },
+  {
+   "id": "X1824",
+   "name": "Central third-class cabin · forward row 1",
+   "kind": "door",
+   "spaces": [
+    "G080",
+    "G079"
+   ],
+   "points": [
+    [
+     "G",
+     -4.98,
+     -3.07,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1825",
+   "name": "Central third-class cabin · forward row 2",
+   "kind": "door",
+   "spaces": [
+    "G081",
+    "G079"
+   ],
+   "points": [
+    [
+     "G",
+     -4.98,
+     -0.865,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1826",
+   "name": "Central third-class cabin · forward row 3",
+   "kind": "door",
+   "spaces": [
+    "G082",
+    "G079"
+   ],
+   "points": [
+    [
+     "G",
+     -4.98,
+     -0.015,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1827",
+   "name": "Central third-class cabin · forward row 4",
+   "kind": "door",
+   "spaces": [
+    "G083",
+    "G079"
+   ],
+   "points": [
+    [
+     "G",
+     -4.98,
+     2.19,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1828",
+   "name": "Central third-class cabin · aft row 1",
+   "kind": "door",
+   "spaces": [
+    "G084",
+    "G077"
+   ],
+   "points": [
+    [
+     "G",
+     -0.78,
+     -3.07,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1829",
+   "name": "Central third-class cabin · aft row 2",
+   "kind": "door",
+   "spaces": [
+    "G085",
+    "G077"
+   ],
+   "points": [
+    [
+     "G",
+     -0.78,
+     -0.865,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1830",
+   "name": "Central third-class cabin · aft row 3",
+   "kind": "door",
+   "spaces": [
+    "G086",
+    "G077"
+   ],
+   "points": [
+    [
+     "G",
+     -0.78,
+     -0.015,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
+  },
+  {
+   "id": "X1831",
+   "name": "Central third-class cabin · aft row 4",
+   "kind": "door",
+   "spaces": [
+    "G087",
+    "G077"
+   ],
+   "points": [
+    [
+     "G",
+     -0.78,
+     2.19,
+     "g"
+    ]
+   ],
+   "grade": "Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred",
+   "width": 0.71
   }
  ]
 }

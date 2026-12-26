@@ -538,6 +538,9 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['GCORE472','G Deck · Central cabin passage',3.91,-5.53,-Math.PI/2,0,'g'],
+ ['GPOST473','G Deck · Sea post office light',7.35,15.70,1.46733,-.07689,'g'],
+ ['GBED474','G Deck · Central cabin bunks',-3.07,-4.16,Math.PI,-.36,'g'],
  ['GCROSS468','G Deck · No. 2 hatch crossing',4.23,-.33,-Math.PI/2,0,'g'],
  ['GPORT469','G Deck · Port cabin light',-5.28,.27,-1.57623,-.05741,'g'],
  ['GBUNK470','G Deck · Starboard bunk clearance',6.20,2.89,-.84,-.35,'g'],
@@ -840,6 +843,7 @@ export function zone(x,y,level='W'){
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-4.95&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=4.95)return 'G Deck · No. 2 hatch crossing · inferred'
  if(level==='f'&&s>=-.73&&s<=.115&&x>=-5.05&&x<=4.95)return 'F Deck · No. 2 hatch crossing · inferred'
  if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'
@@ -1492,6 +1496,7 @@ export function guidance(pos){
    if(a>2.12)return 'Forward for watch quarters · inboard for spirals · aft at the outer end to climb to the messes'
  }
  if(label.startsWith('E Deck · Seamen’s quarters'))return 'Forward to the door · turn to starboard to reach the stairs'
+ if(label.startsWith('G Deck · Central cabin passage'))return 'Starboard to the stairs · port then aft for No. 2 hatch'
  if(label.startsWith('G Deck · No. 2 hatch crossing'))return 'Forward starboard to climb to F · turn aft for either cabin aisle'
  if(label.startsWith('F Deck · No. 2 hatch crossing'))return 'Forward starboard for the stairs · cross to port for the cabins'
  if(label.startsWith('E Deck · Seamen’s approach'))return 'Aft through the door for the seamen · starboard for the stairs'

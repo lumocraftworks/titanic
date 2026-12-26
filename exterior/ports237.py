@@ -100,15 +100,16 @@ def cut(q,register,sheer,skin,verts,faces,normals):
         d.add('chalk',rows,[(i,i+1,(i+3)%24,(i+2)%24) for i in range(0,24,2)],True)
     faces=subtract(verts,faces,ports,normals)
     from ports244 import collars
-    direct,raised=collars(q,skin,register,sheer)
-    lined=[port for port in direct if port[4] is not None and port not in raised]
+    direct,offsets=collars(q,skin,register,sheer)
+    lined=[port for port in direct if port[4] is not None and port not in offsets]
     f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],lined,segments=8)]
-    # 469. Follow the sleeve through both lining faces. Use a finer cut
+    # 469 and 473. Follow the sleeve through both lining faces. Use a finer cut
     # than the shell octagon for clearance around the inclined iron.
     inclined=[]
-    for (k,s,z,r,face),lift in raised.items():
-        slope=-lift/(skin.x(s,z)+.030-face+.008)
-        inclined.append((k,s,z+lift+slope*.008,r,face,0,slope))
+    for (k,s,z,r,face),(shift,lift) in offsets.items():
+        length=skin.x(s,z)+.030-face+.008
+        ds,dz=-shift/length,-lift/length
+        inclined.append((k,s+shift+ds*.008,z+lift+dz*.008,r,face,ds,dz))
     f[:]=[p for p,_ in subtract(v,[(p,False) for p in f],inclined,segments=12)]
     import ports245,ports246,ports247,ports250,ports251,ports255,ports259,ports260,ports263,ports264
     for module in (ports245,ports246,ports247,ports250,ports251,ports255,ports259,ports260,ports263,ports264):

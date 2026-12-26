@@ -123,7 +123,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 126,C,starboard,-5.500,-0.495,C010,1.917,,,Upper plate opened
 127,D,port,-4.750,-3.826,D006,0.788,,129,Screened through port
 128,F,port,-4.750,-9.116,,,,,Recessed through port
-130,G,port,-4.750,-11.606,,,,,Recessed through port
+130,G,port,-4.750,-11.606,G080,3.861,,,Recessed through port
 131,G,starboard,-4.750,-11.606,G078,1.031,,,Lining opened
 134,D,starboard,-4.750,-3.826,D006,0.788,,132,Screened through port
 133,F,starboard,-4.750,-9.116,F091,1.359,,,Recessed through port
@@ -133,19 +133,19 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 138,D,port,-3.100,-3.903,D006,1.6,,147,Screened through port
 139,E,port,-3.100,-6.373,E005,1.11,,,Recessed through port
 140,F,port,-3.100,-9.183,,,,,Recessed through port
-141,G,port,-3.100,-11.673,,,,,Recessed through port
+141,G,port,-3.100,-11.673,G080,4.17,,,Recessed through port
 142,G,starboard,-3.100,-11.673,G078,1.34,,,Recessed through port
 143,F,starboard,-3.100,-9.183,F091,1.68,,,Recessed through port
 144,E,starboard,-3.100,-6.373,E121,2.2,,,Recessed through port
 145,D,starboard,-3.100,-3.903,D006,1.601,,148,Screened through port
 146,C,starboard,-3.100,-0.613,C010,2.165,,,Upper plate opened
 149,F,port,-2.250,-9.518,,,,,Recessed through port
-150,G,port,-2.250,-12.108,,,,,Recessed through port
+150,G,port,-2.250,-12.108,G084,4.184,,,Recessed through port
 151,G,starboard,-2.250,-12.098,G078,1.358,,,Recessed through port
 152,F,starboard,-2.250,-9.518,F091,1.796,,,Recessed through port
 153,E,port,-1.450,-6.451,E005,1.401,,,Recessed through port
 154,F,port,-1.450,-9.251,,,,,Recessed through port
-155,G,port,-1.450,-11.741,,,,,Recessed through port
+155,G,port,-1.450,-11.741,G084,4.479,,,Recessed through port
 156,G,starboard,-1.400,-11.743,G078,1.658,,,Recessed through port
 157,E,starboard,-1.400,-6.453,E121,2.5,,,Recessed through port
 160,D,port,-0.600,-4.025,D006,1.38,,158,Screened through port

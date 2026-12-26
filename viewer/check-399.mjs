@@ -1,3 +1,5 @@
+import {coded418} from './codec418.mjs'
+import {packShell} from './pack-shell.mjs'
 // Study 399. Exercise packed-normal B fittings before and after viewer
 // batching. Add --published to check deployed GLBs and Brotli sidecars.
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -158,8 +160,9 @@ for(const [file,items] of Object.entries(grouped)){
  assert(wire.length<data.length&&b1.length<b0.length,file)
  if(process.argv.includes('--published')){
    const path='dist/pages/explore/'+file+'.glb'
-   assert(readFileSync(path).equals(wire),file)
-   assert(brotliDecompressSync(readFileSync(path+'.br')).equals(wire),file+' Brotli')
+   const delivery=coded418.has(file)?await packShell(wire):wire
+   assert(readFileSync(path).equals(delivery),file)
+   assert(brotliDecompressSync(readFileSync(path+'.br')).equals(delivery),file+' Brotli')
  }
  const row={file,basins:items.filter(r=>r.kind==='Basin').length,tubs:items.filter(r=>r.kind==='Bath').length,
    data:data.length,wire:wire.length,br0:b0.length,br1:b1.length,gzipSaved:gzipSync(data).length-gzipSync(wire).length}

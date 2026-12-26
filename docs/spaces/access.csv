@@ -2169,3 +2169,13 @@ X1818,door,Forward third-class cabin · starboard,Inquiry · 26 rooms for 106 ·
 X1819,door,Forward third-class cabin · port,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,0.86,G004 G075,1,G,0.4433,-4.95,g
 X1820,door,Forward third-class cabin · port,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,0.86,G004 G075,1,G,2.89,-4.95,g
 X1821,door,Forward third-class cabin · port,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,0.86,G004 G075,1,G,5.3367,-4.95,g
+X1822,open edge,Stair foot to forward passage,Titanic comparison · forward branch to single stair · limits fitted,1.1,G078 G079,1,G,-5.53,3.29,g
+X1823,open edge,Port aisle to forward passage,Titanic comparison · forward branch to single stair · limits fitted,0.706,G075 G079,1,G,-4.98,-4.56,g
+X1824,door,Central third-class cabin · forward row 1,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G080 G079,1,G,-4.98,-3.07,g
+X1825,door,Central third-class cabin · forward row 2,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G081 G079,1,G,-4.98,-0.865,g
+X1826,door,Central third-class cabin · forward row 3,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G082 G079,1,G,-4.98,-0.015,g
+X1827,door,Central third-class cabin · forward row 4,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G083 G079,1,G,-4.98,2.19,g
+X1828,door,Central third-class cabin · aft row 1,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G084 G077,1,G,-0.78,-3.07,g
+X1829,door,Central third-class cabin · aft row 2,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G085 G077,1,G,-0.78,-0.865,g
+X1830,door,Central third-class cabin · aft row 3,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G086 G077,1,G,-0.78,-0.015,g
+X1831,door,Central third-class cabin · aft row 4,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,0.71,G087 G077,1,G,-0.78,2.19,g

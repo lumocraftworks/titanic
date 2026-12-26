@@ -1,3 +1,4 @@
+import {marks473} from './marks473.mjs'
 // Retain the uncut observations from 481e0fe, then rescan every profile light.
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -39,6 +40,22 @@ const now=[]
 for(const [id,deck,side,S,,atlas,,,,method] of ports){
  const [,,,X,Z,w,h]=panes[id-1],k=Math.sign(X),s=+S,x=+X,z=+Z
  const nearest=(u,v)=>cast(new Vector3(x-.01*k,z+v,s+u),new Vector3(x-2.25*k,z+v,s+u),shell).find(h=>name(h).startsWith('shell.'))
+ // The post office return still interrupts the perpendicular grid at
+ // 246. Preserve that observation and check the actual axis of both
+ // inclined sleeves before treating either opening as resolved.
+ const mouth=marks473.find(row=>row[0]===+id&&row[7])
+ if(mouth){
+   const [,,,,face,,,shift]=mouth
+   let transverse=0
+   for(const u of [-.15,0,.15])for(const v of [-.15,0,.15]){
+     const at=t=>new Vector3(k*t,z+v*h,s+u*w+shift*(k*x+.030-t)/(k*x+.038-face))
+     assert(!cast(at(k*x-.01),at(face-.04),shell).some(h=>name(h).startsWith('shell.')),[id,u,v])
+     const fixed=nearest(u*w,v*h)
+     if(fixed&&name(fixed)==='shell.chalk'&&Math.abs(k*fixed.point.x-face-.074)<.005)transverse++
+   }
+   if(+id===246)assert.equal(transverse,6)
+   continue
+ }
  const hit=nearest(0,0)
  if(!hit||hit.distance<.98)continue
  const wall=hit.point.x
@@ -71,8 +88,10 @@ const cabins=new Map([[164,182],[169,172],[177,173],[204,185],[206,175],
 // 469. The eight No. 2 cabin lights and three baggage openings.
 const gForward=new Map([[165,215],[168,177],[175,216],[176,178],[184,216],
  [185,178],[195,179],[198,217],[205,232],[214,232],[221,245]])
-const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward])
-assert.equal(resolved.size,72)
+// 473. Keep both double-crescent marks in the original review set.
+const court=new Map([[235,247],[237,316],[246,180],[248,249],[268,251],[289,252],[290,180]])
+const resolved=new Map([...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court])
+assert.equal(resolved.size,79)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  if(['142','151','156'].includes(row[0])){
@@ -87,7 +106,7 @@ assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,151)
+assert.equal(now.length,144)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -102,7 +121,7 @@ for(const row of baseline){
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:31,F:41,G:26})
+assert.deepEqual(counts,{E:31,F:41,G:19})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']

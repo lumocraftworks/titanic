@@ -1,3 +1,4 @@
+import {marks473} from './marks473.mjs'
 import {marks469} from './marks469.mjs'
 import {marks465} from './marks465.mjs'
 import {marks461} from './marks461.mjs'
@@ -22,11 +23,12 @@ import {floor,nav} from './walk.js'
 const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
  ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
- ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise])
-].map(([deck,k,s,diameter,room,rise=0])=>{
+ ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise]),
+ ...marks473.map(([,k,s,d,,,room,shift])=>['G',k,s,d,room,0,shift])
+].map(([deck,k,s,diameter,room,rise=0,shift=0])=>{
  const mark=original244.find(([hand,t,,D,band])=>hand===k&&t===s&&D===diameter/1000&&band===deck)
  assert(mark)
- return {mark,room,rise}
+ return {mark:shift?[...mark,0,.383*mark[3],shift]:mark,room,rise}
 })
 const liningPorts=[...de245,...fg246,...de250,...fg251,...fg255,...e259,...fg260,...e263,...fg264]
 export async function inspectBank(level,ids,regions,margin=.2){

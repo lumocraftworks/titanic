@@ -10,7 +10,7 @@ import {doorSystem} from './doors.js'
 
 const csv=file=>readFileSync('docs/spaces/'+file+'.csv','utf8').trim().split('\n').slice(1).map(line=>line.split(','))
 const panes=csv('windows28'),ports=csv('ports237'),previous=csv('lining433')
-async function meshes(extra,aftLimit){
+export async function meshes(extra,aftLimit){
  const objects=[]
  for(const pack of ['shell','bow','fine-bow',...extra]){
   const b=readFileSync('dist/form/'+pack+'.glb')
@@ -31,7 +31,7 @@ async function meshes(extra,aftLimit){
  }
  return (a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
 }
-const name=hit=>hit.object.userData.name||hit.object.parent.userData.name
+export const name=hit=>hit.object.userData.name||hit.object.parent.userData.name
 const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(doors.blocks)
 // Each row gives id, hand, station, diameter (mm), absolute eye x,

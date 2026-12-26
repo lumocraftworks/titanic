@@ -550,12 +550,12 @@ def fore_cross(ctx):
         if hand>0:w.area(-1.21,-.72,3.77,4.79)
     w=Wing(ctx,'g',-1,2.21)
     w.slab(-.78,6.56,3.52,4.95)
-    w.end(-.78,3.52,4.95)
+    # 472. The port aisle continues forward to the central cabins.
     w.end(6.56,3.52,4.95)
     # 468. The cabin branches meet ahead of No. 2. Close both runs aft.
     w.side(3.52,.115,6.56)
     w.slab(-.78,.115,-3.52,3.52)
-    for s in (-.78,.115):w.end(s,-3.52,3.52)
+    w.end(.115,-3.52,3.52)
     w.path([(-4.23,-1.41),(-4.23,-.33),(4.22,-.33),(4.22,5.93)])
     w.row(-.78,6.56,4.95,7.68,3,'Forward third-class cabin',[(4.22,-.33)],4.22)
 

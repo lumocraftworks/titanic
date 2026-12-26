@@ -1,3 +1,5 @@
+import {coded418} from './codec418.mjs'
+import {packShell} from './pack-shell.mjs'
 // Compare against the existing sanitary-fitting delivery, including camera
 // gates and triangle IDs. 395/399 also compare every face to inspection.
 import assert from 'node:assert/strict'
@@ -34,7 +36,7 @@ for(const [name,rows] of Object.entries(records)){
  const data=deck==='C'?src:packNormals(src)
  const prev=packFixtures(data,rows.filter(r=>!frame(r)))
  const wire=packFixtures(data,rows)
- if(process.argv.includes('--published'))assert(readFileSync('dist/pages/explore/'+name+'.glb').equals(wire),name)
+ if(process.argv.includes('--published'))assert(readFileSync('dist/pages/explore/'+name+'.glb').equals(coded418.has(name)?await packShell(wire):wire),name)
  assert(wire.length<prev.length,name)
  stat.packs++
  stat.raw+=prev.length

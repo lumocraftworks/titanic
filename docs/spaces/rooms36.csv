@@ -337,3 +337,11 @@ R36-335,F,f,Port firemen’s WC,-11.73,-9.12,-4.67,-3.42,-11.14,-3.42,0.765,1.93
 R36-336,F,f,Starboard firemen’s WC,-11.73,-9.12,3.42,4.67,-11.14,3.42,0.765,1.9301,Comparative F · firemen’s WC · count and dimensions inferred
 R36-337,G,g,Port crew wash place,-10.49,-9.12,-4.67,-2.2,-10.49,-2.91,0.825,1.5428,Comparative G · service bays · wash places and equipment inferred
 R36-338,G,g,Starboard crew wash place,-10.49,-9.12,2.2,4.67,-10.49,2.91,0.825,1.5428,Comparative G · service bays · wash places and equipment inferred
+R36-339,G,g,Central third-class cabin,-4.98,-2.88,-4.17,-1.97,-4.98,-3.07,0.675,3.0471,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-340,G,g,Central third-class cabin,-4.98,-2.88,-1.97,-0.44,-4.98,-0.865,0.675,5.2471,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-341,G,g,Central third-class cabin,-4.98,-2.88,-0.44,1.09,-4.98,-0.015,0.675,6.1271,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-342,G,g,Central third-class cabin,-4.98,-2.88,1.09,3.29,-4.98,2.19,0.675,3.9271,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-343,G,g,Central third-class cabin,-2.88,-0.78,-4.17,-1.97,-0.78,-3.07,0.675,3.4389,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-344,G,g,Central third-class cabin,-2.88,-0.78,-1.97,-0.44,-0.78,-0.865,0.675,5.6389,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-345,G,g,Central third-class cabin,-2.88,-0.78,-0.44,1.09,-0.78,-0.015,0.675,6.5189,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred
+R36-346,G,g,Central third-class cabin,-2.88,-0.78,1.09,3.29,-0.78,2.19,0.675,4.3189,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred

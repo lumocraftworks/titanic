@@ -1,6 +1,7 @@
 // Browser parse and feedback check. Run after npm run build -- --static.
 // Keep network time separate. Compare the same GLB before and after reuse.
 import {build} from 'esbuild'
+import {packNormals} from './pack-normals.mjs'
 import {chromium} from 'playwright'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -12,8 +13,10 @@ const {outputFiles}=await build({bundle:true,write:false,stdin:{resolveDir:proce
  import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
  import {Vector3,Raycaster,DoubleSide} from 'three'
  import {expandFixtures} from './viewer/expand-fixtures.js'
- const loader=new GLTFLoader()
+ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
  window.trial=async(buf,row)=>{
+   await MeshoptDecoder.ready
    const start=performance.now()
    const {scene}=await loader.parseAsync(buf,'')
    const parsed=performance.now()
@@ -46,7 +49,8 @@ try{
  const page=await browser.newPage({viewport:{width,height:800},hasTouch:width===390})
  const sizes={}
  for(const [id,root] of [['original','dist/form'],['shared','dist/pages/explore']]){
-   const body=readFileSync(root+'/'+pack+'.glb')
+   let body=readFileSync(root+'/'+pack+'.glb')
+   if(id==='original'&&pack.includes('-deck-'))body=packNormals(body)
    sizes[id]=body.length
    await page.route('http://localhost/'+id,route=>route.fulfill({body,headers:{'access-control-allow-origin':'*'}}))
  }

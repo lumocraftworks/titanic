@@ -15,9 +15,9 @@ const watches=args.includes('--watches')
 const third=args.includes('--third-watch')
 const fore=args.includes('--foredeck'),hands=args.includes('--hands')
 const stern=args.includes('--stern'),seamen=args.includes('--seamen')
-const gCross=args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
+const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
 const level=gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+url.searchParams.set('start',core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
@@ -68,7 +68,7 @@ try{
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -91,9 +91,9 @@ try{
    const frames=await stats.evaluate(el=>el.walkFrames)
    const state=JSON.parse(await stats.getAttribute('data-stream'))
    if(crossing){
-     assert(frames.some(f=>f.ready&&f.x<=-4.15)&&state.point.x>=4.10)
-     assert(frames.every(f=>Math.abs(f.station+(gCross?.33:.30))<.02))
-     console.log(level,'No. 2 hatch crossing',compact?'compact':'desktop',frames.length,'samples')
+     assert(frames.some(f=>f.ready&&f.x<=(core?-4.20:-4.15))&&state.point.x>=(core?3.78:4.10))
+     assert(frames.every(f=>Math.abs(f.station+(core?5.53:gCross?.33:.30))<.02))
+     console.log(level,core?'Central passage':'No. 2 hatch crossing',compact?'compact':'desktop',frames.length,'samples')
    }
    if(stern){
      assert(frames.some(f=>f.ready&&f.station<=196)&&state.point.station>=202)

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 795" font-family="system-ui,sans-serif" fill="#152f40">
+<title>Nineteen independent deck files before and after encoding</title>
+<rect width="860" height="795" fill="#f8f5eb"/>
+<text x="34" y="44" font-weight="bold" font-size="24">Shared fittings · Brotli transfer per file</text>
+<g font-size="16">
+<text x="34" y="81" fill="#176463">■ Delivered</text><text x="194" y="81" fill="#536676">■ Original</text><text x="802" y="81" text-anchor="end">Saved bytes</text>
+<text x="34" y="121">after-deck-upper</text>
+<rect x="260" y="106" width="391.2" height="20" fill="#97a9b5"/>
+<rect x="260" y="106" width="154.1" height="20" fill="#176463"/>
+<text x="802" y="121" text-anchor="end">550,018</text>
+<text x="34" y="155">bridge-deck-fit-b7</text>
+<rect x="260" y="140" width="146.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="140" width="53.4" height="20" fill="#176463"/>
+<text x="802" y="155" text-anchor="end">216,550</text>
+<text x="34" y="189">bridge-deck-fit-b5</text>
+<rect x="260" y="174" width="89.1" height="20" fill="#97a9b5"/>
+<rect x="260" y="174" width="42.1" height="20" fill="#176463"/>
+<text x="802" y="189" text-anchor="end">108,883</text>
+<text x="34" y="223">bridge-deck-fit-b6</text>
+<rect x="260" y="208" width="87.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="208" width="41.4" height="20" fill="#176463"/>
+<text x="802" y="223" text-anchor="end">107,468</text>
+<text x="34" y="257">bridge-deck-fit-b4</text>
+<rect x="260" y="242" width="80.7" height="20" fill="#97a9b5"/>
+<rect x="260" y="242" width="42.2" height="20" fill="#176463"/>
+<text x="802" y="257" text-anchor="end">89,311</text>
+<text x="34" y="291">bridge-deck-fit-b9</text>
+<rect x="260" y="276" width="78.1" height="20" fill="#97a9b5"/>
+<rect x="260" y="276" width="40.8" height="20" fill="#176463"/>
+<text x="802" y="291" text-anchor="end">86,504</text>
+<text x="34" y="325">amidships-deck-fit-b17</text>
+<rect x="260" y="310" width="72.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="310" width="39.3" height="20" fill="#176463"/>
+<text x="802" y="325" text-anchor="end">77,761</text>
+<text x="34" y="359">bridge-deck-fit-b10</text>
+<rect x="260" y="344" width="45.9" height="20" fill="#97a9b5"/>
+<rect x="260" y="344" width="18.4" height="20" fill="#176463"/>
+<text x="802" y="359" text-anchor="end">63,807</text>
+<text x="34" y="393">amidships-deck-fit-b20</text>
+<rect x="260" y="378" width="54.5" height="20" fill="#97a9b5"/>
+<rect x="260" y="378" width="30.5" height="20" fill="#176463"/>
+<text x="802" y="393" text-anchor="end">55,842</text>
+<text x="34" y="427">amidships-deck-fit-b18</text>
+<rect x="260" y="412" width="56.9" height="20" fill="#97a9b5"/>
+<rect x="260" y="412" width="33.7" height="20" fill="#176463"/>
+<text x="802" y="427" text-anchor="end">53,792</text>
+<text x="34" y="461">amidships-deck-fit-b23</text>
+<rect x="260" y="446" width="50.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="446" width="29.7" height="20" fill="#176463"/>
+<text x="802" y="461" text-anchor="end">48,831</text>
+<text x="34" y="495">amidships-deck-fit-b16</text>
+<rect x="260" y="480" width="52.4" height="20" fill="#97a9b5"/>
+<rect x="260" y="480" width="32.2" height="20" fill="#176463"/>
+<text x="802" y="495" text-anchor="end">46,801</text>
+<text x="34" y="529">amidships-deck-fit-b21</text>
+<rect x="260" y="514" width="41.1" height="20" fill="#97a9b5"/>
+<rect x="260" y="514" width="22.1" height="20" fill="#176463"/>
+<text x="802" y="529" text-anchor="end">44,034</text>
+<text x="34" y="563">amidships-deck-fit-b19</text>
+<rect x="260" y="548" width="45.8" height="20" fill="#97a9b5"/>
+<rect x="260" y="548" width="28.2" height="20" fill="#176463"/>
+<text x="802" y="563" text-anchor="end">40,903</text>
+<text x="34" y="597">amidships-deck-fit-b22</text>
+<rect x="260" y="582" width="44.0" height="20" fill="#97a9b5"/>
+<rect x="260" y="582" width="26.6" height="20" fill="#176463"/>
+<text x="802" y="597" text-anchor="end">40,303</text>
+<text x="34" y="631">bridge-deck-fit-b8</text>
+<rect x="260" y="616" width="33.0" height="20" fill="#97a9b5"/>
+<rect x="260" y="616" width="16.0" height="20" fill="#176463"/>
+<text x="802" y="631" text-anchor="end">39,475</text>
+<text x="34" y="665">bridge-deck-fit-b3</text>
+<rect x="260" y="650" width="34.5" height="20" fill="#97a9b5"/>
+<rect x="260" y="650" width="22.3" height="20" fill="#176463"/>
+<text x="802" y="665" text-anchor="end">28,308</text>
+<text x="34" y="699">amidships-deck-fit-b24</text>
+<rect x="260" y="684" width="19.5" height="20" fill="#97a9b5"/>
+<rect x="260" y="684" width="11.3" height="20" fill="#176463"/>
+<text x="802" y="699" text-anchor="end">19,087</text>
+<text x="34" y="733">bridge-deck-fit-b11</text>
+<rect x="260" y="718" width="14.6" height="20" fill="#97a9b5"/>
+<rect x="260" y="718" width="8.4" height="20" fill="#176463"/>
+<text x="802" y="733" text-anchor="end">14,324</text>
+<text x="34" y="768">Combined saving · 1,732,002 bytes across all nineteen files</text></g></svg>

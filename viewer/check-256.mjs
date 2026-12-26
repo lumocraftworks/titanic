@@ -1,3 +1,4 @@
+import {marks473} from './marks473.mjs'
 // A clear central ray misses slivers of lining just inside the angled sleeve.
 // Sample near its perimeter, excluding the retaining ring and moving hardware.
 import {readFileSync} from 'node:fs'
@@ -20,8 +21,11 @@ const lining=scene.children.find(o=>o.userData.name==='shell.chalk')
 lining.material.side=DoubleSide
 lining.geometry.boundsTree=new MeshBVH(lining.geometry)
 lining.raycast=acceleratedRaycast
+const court=marks473.filter(row=>row[7]).map(([id,k,s,d,face,,,shift])=>
+ [k,s,+rows[id-1][4],d/1000,'G','court',face,.383*d/1000,shift])
+assert.equal(court.length,2)
 let total=0
-for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260,...e263,...fg264]){
+for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260,...e263,...fg264,...court]){
  const [row]=rows.filter(([b,,S,x,Z,,,,mesh])=>b===band&&+S===s&&Math.sign(x)===k&&+Z===z&&mesh==='shell.Lights.glass')
  const skin=Math.abs(+row[3])
  for(let i=0;i<192;i++){
@@ -35,5 +39,5 @@ for(const [k,s,z,,band,,face,r,shift] of [...de,...fg,...later,...e259,...fg260,
    }
  }
 }
-assert.equal(total,16320+960*(e259.length+fg260.length+e263.length+fg264.length))
+assert.equal(total,16320+960*(e259.length+fg260.length+e263.length+fg264.length+court.length))
 console.log(total,'angled perimeter samples clear of the lining')

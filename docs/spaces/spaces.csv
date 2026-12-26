@@ -485,9 +485,9 @@ F074,F,Afterpeak stores,H,211.4572,219,-14,14,-11.2776,plan envelope,X204 X205 X
 G001,G,Forepeak store and chain space,H,-35,-22.6292,-14,14,-13.4112,plan envelope,X209 X210 X1537
 G002,G,Leading firemen · port,C,-22.6292,-16.94,-3.39,-0.6,-13.4112,Inquiry G · Q4928 · port by opposition · comparative G · partition and fit estimated,X1794
 G003,G,Greasers · starboard,C,-22.6292,-16.94,-0.6,3.39,-13.4112,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated,X1795
-G004,G,Third-class enclosed cabins,C,-0.78,6.56,-7.68,-4.95,-13.4112,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,X1819 X1820 X1821
+G004,G,Third-class cabins · port and forward reserve,C,-0.78,6.56,-7.68,-4.95,-13.4112,Inquiry · 26 rooms across B–C · side bays and remaining boundaries inferred,X1819 X1820 X1821
 G005,G,No. 2 hatch clearance,V,0.115,6.56,-3.52,3.52,-13.4112,Projected opening · casing and aft closure fitted,X122
-G006,G,Third-class accommodation · berth divisions uncertain,C,-0.78,6.56,4.95,7.68,-13.4112,Inquiry · 26 rooms for 106 · forward reserve and six fitted bays inferred,X1816 X1817 X1818
+G006,G,Third-class accommodation · berth divisions uncertain,C,-0.78,6.56,4.95,7.68,-13.4112,Inquiry · 26 rooms across B–C · side bays and remaining boundaries inferred,X1816 X1817 X1818
 G007,G,First-class baggage · port,H,6.6316,11.58,-14,-3,-13.4112,plan envelope,X1079
 G008,G,Bunker hatch and mail trunk,H,6.6316,11.58,-3,3,-13.4112,plan envelope,X123 X292
 G009,G,First-class baggage · starboard,H,6.6316,11.58,3,14,-13.4112,plan envelope,X890
@@ -1156,7 +1156,16 @@ F089,F,No. 2 hatch clearance,V,0.115,5.42,-3.65,3.52,-11.2776,Projected opening 
 F090,F,No. 3 hatch clearance,V,7.13,11.58,-3.65,3.52,-11.2776,Projected opening · casing inferred,X123
 F091,F,Forward third-class stair landing,R,-6.46,-0.78,3.29,7.31,-11.2776,Inquiry · double stair to E and single to G · landing fitted,X011 X012 X013 X1807
 F092,F,Port return between hatch casings,R,5.42,7.13,-3.65,-1.48,-11.2776,Comparative F · fitted approach · C division unresolved,X1161 X1812
-G075,G,Port third-class aisle,R,-0.78,6.56,-4.95,-3.52,-13.4112,Comparative G · straight passage fitted · branches unresolved,X286 X1815 X1819 X1820 X1821
+G075,G,Port third-class aisle,R,-0.78,6.56,-4.95,-3.52,-13.4112,Titanic comparison · forward branch to single stair · limits fitted,X286 X1815 X1819 X1820 X1821 X1823
 G076,G,Starboard third-class aisle,R,-0.78,6.56,3.52,4.95,-13.4112,Comparative G · straight passage fitted · branches unresolved,X1813 X1814 X1816 X1817 X1818
-G077,G,Cross passage forward of No. 2 hatch,R,-0.78,0.115,-3.52,3.52,-13.4112,Comparative G · passage forward of No. 2 · width and ends inferred,X1814 X1815
-G078,G,Forward third-class stair landing,R,-6.46,-0.78,3.29,7.0,-13.4112,Inquiry · single flight to F · landing fitted,X013 X1813
+G077,G,Cross passage forward of No. 2 hatch,R,-0.78,0.115,-3.52,3.52,-13.4112,Comparative G · passage forward of No. 2 · width and ends inferred,X1814 X1815 X1828 X1829 X1830 X1831
+G078,G,Forward third-class stair landing,R,-6.46,-0.78,3.29,7.0,-13.4112,Inquiry · single flight to F · landing fitted,X013 X1813 X1822
+G079,G,Forward third-class cross passage,R,-6.08,-4.98,-4.95,3.29,-13.4112,Titanic comparison · forward branch to single stair · limits fitted,X1822 X1823 X1824 X1825 X1826 X1827
+G080,G,Central third-class cabin · forward row 1,C,-4.98,-2.88,-4.17,-1.97,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1824
+G081,G,Central third-class cabin · forward row 2,C,-4.98,-2.88,-1.97,-0.44,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1825
+G082,G,Central third-class cabin · forward row 3,C,-4.98,-2.88,-0.44,1.09,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1826
+G083,G,Central third-class cabin · forward row 4,C,-4.98,-2.88,1.09,3.29,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1827
+G084,G,Central third-class cabin · aft row 1,C,-2.88,-0.78,-4.17,-1.97,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1828
+G085,G,Central third-class cabin · aft row 2,C,-2.88,-0.78,-1.97,-0.44,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1829
+G086,G,Central third-class cabin · aft row 3,C,-2.88,-0.78,-0.44,1.09,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1830
+G087,G,Central third-class cabin · aft row 4,C,-2.88,-0.78,1.09,3.29,-13.4112,Titanic comparison · central eight · compartment grouping read · dimensions and hinges inferred,X1831

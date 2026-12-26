@@ -48,3 +48,11 @@ export const regional471=[
  ...[19,20].map(i=>'after-deck-fit-g'+i)
 ]
 for(const name of regional471)coded418.add(name)
+
+// Study 475. Fixture assembly precedes encoding on these nineteen files.
+export const shared475=[
+ 'after-deck-upper',
+ ...Array.from({length:9},(_,i)=>'bridge-deck-fit-b'+(3+i)),
+ ...Array.from({length:9},(_,i)=>'amidships-deck-fit-b'+(16+i))
+]
+for(const name of shared475)coded418.add(name)
