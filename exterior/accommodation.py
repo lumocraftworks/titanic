@@ -1,6 +1,6 @@
 """Shelter Deck. Local readings of exhibit 14b. See docs/sprint28.md."""
 from collections import defaultdict
-import baths407
+import baths407, baths423
 
 def layout(p,casing):
     rooms=[]
@@ -114,7 +114,7 @@ def layout(p,casing):
                     side(k,u,v,8.33,10.1,'wardrobe '+str(n)+' '+label,(f,9.56 if n==80 else 9.36))
                 side(k,a,b,10.1,11.18,'bath lobby '+str(n),('f',10.64),'R')
                 door(b,k*10.64,'s','Bath return '+str(n))
-                inner=11.18
+                return baths423.pair(cell,door,n)
             else:inner=8.85 if 129<=a<136.2 else 8.33
             for u,v,label in [(a,t,'WC'),(t,b,'bath')]:
                 side(k,u,v,inner,13.57,label+' '+str(n),('i',(u+v)/2))
@@ -269,6 +269,10 @@ def build(q,nav,floor,wall,box):
     nav['branchReturns']={}
     edges=defaultdict(list)
     portals=defaultdict(list)
+    nav['bathSteps423']=baths423.LOBBIES
+    for u,v,L,R in baths423.LOBBIES.values():
+        floor('C',u,v,L,R)
+        box('shell','chalk',(L+R)/2,(u+v)/2,q.levels['C']+2.537,R-L,v-u,.05)
     def edge(axis,c,a,b):edges[axis,c].append((a,b))
     for name,a,b,l,r,kind in rooms:
         if name in baths407.STRIPS:
@@ -304,9 +308,13 @@ def build(q,nav,floor,wall,box):
             edge('s',b,l if l<0 else v,u if l<0 else r)
         else:edge('s',b,l,r)
         for x in (l,r):
+            if name in baths423.LOBBIES and abs(x)==11.18:continue
             if abs(x)>=12.65:
                 nav['obstacles'].append(['C',a,b,x-.05,x+.05])
             else:edge('x',x,a,b)
+    # Register after the rooms so existing door and feedback IDs retain their order.
+    for u,v,L,R in baths423.LOBBIES.values():
+        for end in (u,v):edge('s',end,L,R)
     # Study 390. Keep both room IDs for existing viewpoints, but the
     # staff saloon is continuous across their internal survey line.
     assert edges['s',117.36].count((2.8,7.03))==2
@@ -342,6 +350,7 @@ def build(q,nav,floor,wall,box):
         for k in (-1,1):edge('s',round(s+k*q.passenger['crossWidth']/2,5),-7.03,7.03)
     # Study 410. This is a second entrance in both rooms. It has
     # its own schedule so corridor labels and door IDs remain stable.
+    portals['s',113.93].append((11.21,.76,'C-75 to C-77'))
     portals['s',117.55].append((10.95,.76,'C-77 to C-79'))
     portals['s',126.78].append((10.95,.76,'C-81 to C-83'))
     portals['s',136.2].append((9.82,.76,'C-85 to C-87'))
@@ -375,6 +384,9 @@ def build(q,nav,floor,wall,box):
     link415,=[r for r in scheduled if r[4]=='C-81 to C-83']
     scheduled.remove(link415)
     nav['link415']=link415
+    link423,=[r for r in scheduled if r[4]=='C-75 to C-77']
+    scheduled.remove(link423)
+    nav['link423']=link423
     link419,=[r for r in scheduled if r[4]=='C-77 to C-79']
     scheduled.remove(link419)
     nav['link419']=link419
@@ -413,4 +425,5 @@ def build(q,nav,floor,wall,box):
     scheduled.remove(postal)
     scheduled.insert(scheduled.index(station),postal)
     baths407.schedule(scheduled)
+    baths423.schedule(scheduled)
     assert len(nav['roomDoors'])==len(doors),(len(nav['roomDoors']),len(doors))

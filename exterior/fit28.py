@@ -12,7 +12,7 @@ def places(n):
     return 3
 
 def study(nav):
-    import baths407
+    import baths407, baths423
     nav['cabinStarts']=[]
     nav['fit28']=[]
     nav['serviceStarts']=[]
@@ -72,6 +72,9 @@ def study(nav):
         def fixed(style,x,s,w,h,sign,axis,*,aft=None):
             nav['fit28'].append([name,style,x,s,w,h,sign,axis])
             nav['obstacles'].append(['C',s-h/2,s+(h/2 if aft is None else aft),x-w/2,x+w/2])
+        if name in baths423.FITS:
+            fixed(*baths423.FITS[name])
+            return
         if name in baths407.FITS:
             fixed(*baths407.FITS[name])
             return
@@ -375,6 +378,15 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            if n==75:
+                # 423. Keep the second berth inboard and clear the aft connection.
+                fixed('Bed',12.485,110.79,1.97,.84,-1,1)
+                fixed('Bed',9.415,113.41,1.97,.84,1,1)
+                fixed('Basin',13.23,113.465,.48,.73,-1,0)
+                fixed('Seat',13.225,112.795,.49,.49,-1,0)
+                fixed('Press',13.215,112.10,.51,.79,-1,0)
+                fixed('Desk',8.66,112.1,.46,.89,1,0)
+                return
             # 419. Both alley gates are aft. Leave the connecting door
             # and C-79 bath clear without shortening any bed.
             if n in (77,79):
@@ -577,7 +589,7 @@ def furnish(nav,batches,deck):
     nav['upper29']=[]
     loose(nav,batches,deck,nav['fit28'],'C')
     # Threshold plates and door stops. Leave the swing clear in inspection mode.
-    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415'],nav['link419']]:
+    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415'],nav['link419'],nav['link423']]:
         d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
         d.box('buff',0,0,.003,width,.145,.009,True)
         for j in [-1,1]:

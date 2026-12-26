@@ -255,3 +255,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [E-3 and E-4 approaches](sprint420.md) clear the straight return test with the revised branch. The step around each bed remains.
 * [B-7 and B-8](sprint421.md) have mirrored wardrobes. The open door occupies part of the aisle. Dressing tables remain unresolved.
 * [Cabin mirror sightlines](sprint422.md) account for full-height forward and amidships B partitions. Test further decks against their own wall and door schedules before extending the screen.
+
+* [Seven missing C Deck tubs](sprint423.md) fit the stepped sanitary partitions. C-75 and C-77 connect. Retain the distinction between drawn room divisions and working door swings.
+* [Twenty E Deck marks](sprint424.md) place the first branch one opening farther aft. Rebuild E-1 to E-8 together with the adjacent reservations, bed frames and light returns. Review the possible E-3 to E-5 opening before adding it.
+* [Pedestal dressing tables](sprint425.md) furnish B-9 and B-10. Depth and drawer arrangement remain estimates.
+* [Lower-deck downloads](sprint426.md) cover 24 additional files. Keep these independent. Measure larger subassemblies against the compressed baseline before introducing new dependencies.

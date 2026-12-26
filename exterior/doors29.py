@@ -12,7 +12,7 @@ def record(d,w,h,label='',kind='front',reverse=False):
 
 def accommodation(routes,batches,deck):
     from skin import zone
-    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']+[routes['link410'],routes['link411'],routes['link415'],routes['link419']]:
+    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']+[routes['link410'],routes['link411'],routes['link415'],routes['link419'],routes['link423']]:
         if any(t in label.lower() for t in ['cross passage','branch','alley','wash passage','single cabin passage']):continue
         w=width-.032
         # Keep the turn between each cabin entrance and wardrobe clear.
@@ -22,6 +22,7 @@ def accommodation(routes,batches,deck):
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')
         # 415. This leaf hinges inboard, still opening aft into the next room.
+        if label=='C-75 to C-77':leaves[-1].update(study=423,level='C',turn=-1)
         if label=='C-77 to C-79':leaves[-1].update(study=419,level='C',turn=-1)
         if label=='C-81 to C-83':leaves[-1].update(study=415,level='C',turn=-1)
         if label=='C-85 to C-87':leaves[-1].update(study=411,level='C')

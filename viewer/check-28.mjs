@@ -5,7 +5,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {nav,clear,shortcuts,views,walk} from './walk.js'
 const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
-const doors=atlas.links.filter(o=>o.grade==='model · 14b · inferred')
+const doors=atlas.links.filter(o=>['model · 14b · inferred','14b · inferred lobby threshold'].includes(o.grade))
 assert.equal(doors.length,nav.roomDoors.length)
 const failures=[]
 for(const [level,s,x,width,label,axis] of nav.roomDoors){

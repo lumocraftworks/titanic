@@ -60,7 +60,7 @@ export function cDeckPaths(nav,q){
     const at=entrance(number+(name.endsWith('aft')?2:0))
     const bend=[57,61,64,68].includes(number)?at+(name.endsWith('aft')?-.77:.18):at
     add([lane,at],[9.15,at],[9.15,bend],[x,bend],[x,s])
-   }else if(Math.abs(v)===11.18){
+   }else if([11.18,11.92].includes(Math.abs(v))){
     const at=entrance(number)
     const bend=[61,68].includes(number)?at+.18:at
     const turn=hand>0&&number!==61?at-.74:bend

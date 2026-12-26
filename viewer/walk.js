@@ -237,6 +237,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['EGATE405','E Deck · Forward starboard gangway',8.18,14.32,Math.PI/2,-.14,'E'],
  ['BGLASS422P','B-36 · Dressing glass',-5.55,45.48,Math.PI/2,-.25,'B'],
  ['BGLASS422S','B-37 · Dressing glass',5.55,45.48,-Math.PI/2,-.25,'B'],
+ ['BDESK425','B-9 · Pedestal dressing table',7.85,23.596,-Math.PI/2,-.43,'B'],
+ ['BDESK425P','B-10 · Pedestal dressing table',-7.85,23.596,Math.PI/2,-.43,'B'],
  ['BPRESS417','B-9 · Mirrored wardrobe',8.221,23.31,Math.PI,-.22,'B'],
  ['BPRESS412','B-11 · Mirrored wardrobe',5.29,27.24,1.22,-.28,'B'],
  ['EBRANCH413','E Deck · E-1 through E-4',6.85,nav.eBranch413[0],Math.PI/2,-.09,'E'],
@@ -245,6 +247,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['EBED416C','E-3 · Pullman berth',8.57,19.23,-2.74,-.45,'E'],
  ['EBED416D','E-4 · Outer berth',10.67,20.98,-.16,-.45,'E'],
  ['EGANGWAY409','E Deck · Inside the starboard gangway compartment',8.88,11.32,Math.PI/2,-.15,'E'],
+ ['CLINK423','C-75 · Connecting door to C-77',11.21,113.05,Math.PI,-.35,'C'],
  ['CLINK419','C-77 · Connecting door to C-79',10.95,116.67,Math.PI,-.35,'C'],
  ['CLINK415','C-81 · Connecting door to C-83',10.95,125.90,Math.PI,-.35,'C'],
  ['CLINK411','C-85 · Connecting door to C-87',9.82,135.32,Math.PI,-.35,'C'],
@@ -334,7 +337,7 @@ export function serviceCode(name){
 }
 for(const [name,x,s,yaw] of nav.serviceStarts){
  // Look along the bed or towards the table group in the larger saloon.
- const bath=name in nav.bathStrips407&&nav.fit28.find(([id,type])=>name===id&&type==='Bath')
+ const bath=(name in nav.bathStrips407||name.replace(' bath ',' bath lobby ') in nav.bathSteps423)&&nav.fit28.find(([id,type])=>name===id&&type==='Bath')
  const angle=bath?[Math.atan2(bath[2]-x,s-bath[3]),-.68]:
    name==='Starboard Marconi and postal staff'?[yaw,-.47]:name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
    name.endsWith('valets saloon')?[yaw,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
@@ -558,6 +561,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['GAUGE96','Boiler room 5 · Gauges and signals',0,42.58,Math.PI,.27,'ER'],
  ['CABIN90','C-41 · Wardrobe approach',-.88,19.95,3.04,-.46,'C'],
  ['BITTS91','C Deck · Forepeak bitts',0,-30.45,.56,-.54,'L'],
+ ['LANE426','E Deck · port passage toward the after cabins',-5.78,148.1,Math.PI,-.12,'E'],
  ['FIRE92','Boiler room 5 · Furnace fronts',0,42.15,Math.PI,-.09,'ER'],
  ['CABIN86','C-34 · Lower berth aisle',-7.915,49.46,-.78,-.35,'C'],
  ['DRIVE87','C Deck · Windlass controls',0,-22.8,1.27,-.05,'L'],
@@ -761,7 +765,7 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
  j:'Second class · D Deck',k:'Second class · E Deck',l:'Second class · F Deck',n:'Second class · G Deck',
  o:'C–D landing',p:'D–E landing',q:'E–F landing',r:'F–G landing',E:'E Deck · forward landing',N:'E Deck · after landing',L:'Third class · under forecastle',U:'D Deck · forward landing',V:'D Deck · after landing',M:'Library stair · turn',F:'Officers’ roof',I:'Aft entrance · turn',R:'Lounge roof',S:'Smoking room roof',Q:'Compass platform',D:'Docking bridge',A:'A Deck promenade',B:'B Deck',T:'Boat Deck',C:'Aft well',P:'Poop deck',
  H:'Second class · turn',J:'Second class · no A exit',K:'Second class · turn'}
-const branchEnds=Object.entries(nav.branchReturns||{})
+const branchEnds=Object.entries({...nav.branchReturns,...nav.bathSteps423})
 branchEnds.push(['first-class cabin alley',nav.postalEntry396],
                 ['Starboard maids and valets station',nav.staffReturn396])
 export function zone(x,y,level='W'){

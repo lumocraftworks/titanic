@@ -731,22 +731,22 @@ C176,C,C-64,sampled,C,-10.65,64.819
 C177,C,Port wardrobe 64 fore,sampled,C,-9.36,73.349
 C178,C,Port wardrobe 64 aft,sampled,C,-9.36,75.28
 C179,C,Port bath lobby 64,sampled,C,-10.64,73.349
-C180,C,Port WC 64,sampled,C,-11.55,73.805
-C181,C,Port bath 64,sampled,C,-11.55,75.035
+C180,C,Port WC 64,sampled,C,-12.29,73.63
+C181,C,Port bath 64,sampled,C,-11.55,74.94
 C182,C,C-66,sampled,C,-8.7,78.62
 C183,C,C-68,sampled,C,-8.7,79.98
 C184,C,Port wardrobe 68 fore,sampled,C,-9.36,82.659
 C185,C,Port wardrobe 68 aft,sampled,C,-9.36,84.68
-C186,C,Port bath lobby 68,sampled,C,-11.021,82.95
-C187,C,Port WC 68,sampled,C,-11.55,82.95
-C188,C,Port bath 68,sampled,C,-11.55,84.225
+C186,C,Port bath lobby 68,sampled,C,-11.021,84.295
+C187,C,Port WC 68,sampled,C,-12.29,82.94
+C188,C,Port bath 68,sampled,C,-11.55,84.295
 C189,C,C-70,sampled,C,-8.7,87.77
 C190,C,C-72,sampled,C,-8.7,89.13
 C191,C,Port wardrobe 80 fore,sampled,C,-9.56,108.199
 C192,C,Port wardrobe 80 aft,sampled,C,-9.56,109.9
-C193,C,Port bath lobby 80,sampled,C,-11.021,108.597
-C194,C,Port WC 80,sampled,C,-11.55,108.597
-C195,C,Port bath 80,sampled,C,-11.55,109.713
+C193,C,Port bath lobby 80,sampled,C,-11.021,109.555
+C194,C,Port WC 80,sampled,C,-12.29,108.48
+C195,C,Port bath 80,sampled,C,-11.55,109.555
 C196,C,C-82,sampled,C,-8.7,110.95
 C197,C,C-84,sampled,C,-8.7,114.61
 C198,C,C-86,sampled,C,-8.7,118.23
@@ -769,31 +769,31 @@ C214,C,C-57,sampled,C,10.65,64.819
 C215,C,Starboard wardrobe 57 fore,sampled,C,9.36,73.349
 C216,C,Starboard wardrobe 57 aft,sampled,C,9.36,75.28
 C217,C,Starboard bath lobby 57,sampled,C,10.64,73.349
-C218,C,Starboard WC 57,sampled,C,11.339,73.805
-C219,C,Starboard bath 57,sampled,C,11.339,75.035
+C218,C,Starboard WC 57,sampled,C,12.079,73.63
+C219,C,Starboard bath 57,sampled,C,11.339,74.94
 C220,C,C-59,sampled,C,9.36,75.809
 C221,C,C-61,sampled,C,9.36,82.13
 C222,C,Starboard wardrobe 61 fore,sampled,C,9.36,82.659
 C223,C,Starboard wardrobe 61 aft,sampled,C,9.36,84.68
 C224,C,Starboard bath lobby 61,sampled,C,10.64,82.659
-C225,C,Starboard WC 61,sampled,C,11.339,82.95
-C226,C,Starboard bath 61,sampled,C,11.339,84.225
+C225,C,Starboard WC 61,sampled,C,12.079,82.94
+C226,C,Starboard bath 61,sampled,C,11.339,84.295
 C227,C,C-63,sampled,C,9.36,85.209
 C228,C,C-65,sampled,C,8.489,89.13
 C229,C,C-67,sampled,C,8.489,94.87
 C230,C,Starboard wardrobe 67 fore,sampled,C,9.36,95.669
 C231,C,Starboard wardrobe 67 aft,sampled,C,9.36,97.61
-C232,C,Starboard bath lobby 67,sampled,C,10.81,96.275
-C233,C,Starboard WC 67,sampled,C,11.339,96.275
-C234,C,Starboard bath 67,sampled,C,11.339,97.51
+C232,C,Starboard bath lobby 67,sampled,C,10.81,96.225
+C233,C,Starboard WC 67,sampled,C,12.079,97.38
+C234,C,Starboard bath 67,sampled,C,11.339,96.225
 C235,C,C-69,sampled,C,8.489,98.66
 C236,C,C-71,sampled,C,8.489,104.16
 C237,C,C-73,sampled,C,9.36,107.67
 C238,C,Starboard wardrobe 73 fore,sampled,C,9.36,108.199
 C239,C,Starboard wardrobe 73 aft,sampled,C,9.36,109.9
 C240,C,Starboard bath lobby 73,sampled,C,10.64,108.199
-C241,C,Starboard WC 73,sampled,C,11.339,108.597
-C242,C,Starboard bath 73,sampled,C,11.339,109.713
+C241,C,Starboard WC 73,sampled,C,12.079,108.48
+C242,C,Starboard bath 73,sampled,C,11.339,109.555
 C243,C,C-75,sampled,C,9.36,110.429
 C244,C,C-77,sampled,C,8.489,116.89
 C245,C,C-79,sampled,C,8.489,120.16

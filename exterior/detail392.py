@@ -58,13 +58,17 @@ def table(p,deck):
     for i in [-1,1]:
         turn(p,'deck',i*.27,-.168,[(.826,.032),(.913,.034),(.957,.022),
              (1.59,.018),(1.65,.029),(1.68,.018),(1.72,.033),(1.748,.01)],8)
-    p.rod('buff',(-.27,-.168,1.374),(.27,-.168,1.374),.013,True)
+    looking_glass(p)
+
+def looking_glass(p,rise=0):
+    center=1.374+rise
+    p.rod('buff',(-.27,-.168,center),(.27,-.168,center),.013,True)
     def frame(a,b,v):
-        return [(x,v,1.374+y) for x,y in [(-a+.045,-b),(a-.045,-b),(a,-b+.045),
+        return [(x,v,center+y) for x,y in [(-a+.045,-b),(a-.045,-b),(a,-b+.045),
             (a,b-.045),(a-.045,b),(-a+.045,b),(-a,b-.045),(-a,-b+.045)]]
     p.sweep('deck',[frame(.235,.453,v) for v in [-.194,-.141]],True)
     p.sweep('iron',[frame(.203,.417,v) for v in [-.141,-.132]],True)
-    plate(p,-.132,.957,.406,.834,'Single dresser',corner=.045)
+    plate(p,-.132,.957+rise,.406,.834,'Single dresser',corner=.045)
     path=frame(.215,.430,-.138)
     p.pipe('deck',path+path[:1],.01,True,7)
 
@@ -97,6 +101,9 @@ def furnish(batches,nav,deck,name,inventory):
     if name in ('B-9','B-10'):
         case=item('Wardrobe',hand*8.221,s-.307,.6604,.510,(1,0))
         wardrobe(case,name,hand>0,study=417)
+        # Study 425. Olympic lot 287 describes the smaller pedestal type.
+        from detail425 import pedestal
+        pedestal(item('Dresser',hand*6.942,23.596,.440,.6604,(0,hand)),deck,looking_glass)
         return
     # Study 412. The bed runs fore and aft here. Keep the mirror door
     # forward-hinged and the table across the forward partition.

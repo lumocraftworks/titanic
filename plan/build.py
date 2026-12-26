@@ -88,10 +88,11 @@ grand261['strip'].extend([[s,x,right,round(floor('C',s),4)] for s,x in
 grand261['strip'].sort()
 # 407. Retain the original two rectangles for the adjacency inference pass.
 # Fit the surveyed diagonal and extra rooms after existing IDs are allocated.
-import baths407 as bath407
+import baths407 as bath407, baths423
 extra407=(bath407.B91,bath407.WC91,bath407.B85,bath407.WC85,bath407.B81,bath407.WC81)
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     if label in extra407:continue
+    if label in baths423.SEED:a,b,l,r=baths423.SEED[label]
     if label==bath407.WC79:a,b,l,r=120.79,122.175,8.33,13.57
     if label==bath407.B79:a,b,l,r=122.175,123.56,8.33,13.57
     if label==bath407.WC83:a,b,l,r=129,130.86,8.85,13.57
@@ -163,6 +164,11 @@ staff396['returnBox']=[a,b,l,r]
 staff396['strip'].extend([[t,l,r,round(floor('C',t),4)] for t in (a,b-.0001)])
 staff396['strip'].sort()
 links=connections(q,nav,layout)
+# 423. Reproduce the initial C adjacency pass before applying the stepped fronts.
+for gate423 in links:
+    if gate423['name'] in baths423.SEED:
+        a,b,l,r=baths423.SEED[gate423['name']]
+        gate423.update(points=[['C',(a+b)/2,11.18 if l>0 else -11.18]],width=.86)
 for n419,t419 in [(561,114.61),(562,118.23),(563,121.4825),(564,122.8675)]:
     links[n419-1].update(points=[['C',t419,8.33]],width=.86)
 for n411,t411,x411 in [(566,127.46,8.33),(586,129.93,8.85),(587,131.79,8.85),(588,133.4,8.85)]:
@@ -1643,6 +1649,33 @@ k419,s419,x419,w419,label419,_=nav['link419']
 assert len(links)==1760 and byid['C244']['box'][1]==s419==byid['C245']['box'][0]
 links.append(dict(id='X1761',kind='door',name=label419,spaces=['C244','C245'],
                   points=[[k419,s419,x419,k419]],width=w419,
+                  grade='14b · private interconnection · centre and width fitted'))
+# Study 423. The WC is narrower, the lobby follows its inboard step.
+for n423,c423,xid423 in [(64,179,525),(68,186,527),(80,193,529),(57,217,574),
+                         (61,224,576),(67,232,578),(73,240,580)]:
+    wc423,bath423,lobby423=baths423.PAIRS[n423]
+    a,t,b,_=baths423.BANKS[n423]
+    hall423=byid['C'+str(c423)]
+    assert hall423['name']==lobby423
+    hall423.update(returnBox=nav['bathSteps423'][lobby423],strip=[])
+    for s in (a,round(t-.0001,4),t,b):
+        l,r=sorted([(1 if n423%2 else -1)*v for v in
+                    (10.10,11.92 if (s<t)!=(n423==67) else 11.18)])
+        hall423['strip'].append([s,l,r,round(floor('C',s),4)])
+    for off423,label423 in enumerate((wc423,bath423)):
+        room423=byid['C'+str(c423+1+off423)]
+        item423=links[xid423+off423-1]
+        assert room423['name']==item423['name']==label423
+        u,v,l,r=baths423.ROOMS[label423]
+        room423.update(box=[u,v,l,r],strip=[[s,l,r,round(floor('C',s),4)] for s in (u,v)],
+                       grade='14b · bath and WC arrangement · divider and gates fitted')
+        gate423,=[d for d in nav['roomDoors'] if d[4]==label423]
+        item423.update(points=[gate423[:3]],width=gate423[3],spaces=[hall423['id'],room423['id']],
+                       grade='14b · inferred lobby threshold')
+k423,s423,x423,w423,label423,_=nav['link423']
+assert len(links)==1761 and byid['C243']['box'][1]==s423==byid['C244']['box'][0]
+links.append(dict(id='X1762',kind='door',name=label423,spaces=['C243','C244'],
+                  points=[[k423,s423,x423,k423]],width=w423,
                   grade='14b · private interconnection · centre and width fitted'))
 for o in spaces:o['access']=[]
 for link in links:index(link)

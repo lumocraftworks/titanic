@@ -1,0 +1,25 @@
+file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
+bridge-deck-lower,648345,289366,358979,4,-102,22,535,after-deck-fit-e14 after-deck-fit-e15 after-deck-fit-e17 after-deck-fit-e19 after-deck-fit-e20 after-deck-lower amidships-deck-fit-e9 amidships-deck-fit-fire10 amidships-deck-lower
+amidships-deck-lower,506265,153908,352357,2,-99,10,683,after-deck-fit-e20 after-deck-lower amidships-deck-fit-e9 amidships-deck-fit-fire10
+after-deck-lower,453519,143063,310456,3,-68,9,568,after-deck-fit-e14 after-deck-fit-e18 after-deck-fit-e20
+amidships-deck-fit-fire7,208263,75305,132958,0,0,1,-20,amidships-deck-fit-fire10
+after-deck-fit-e18,121998,32448,89550,1,1,1,1,
+after-deck-fit-e19,124804,35623,89181,1,-13,3,237,after-deck-fit-e14 after-deck-fit-e15
+amidships-deck-fit-e8,79428,17154,62274,1,-34,2,-37,after-deck-lower
+amidships-deck-fit-fire10,105317,47556,57761,0,0,0,0,
+amidships-deck-fit-fire8,105420,47715,57705,0,0,17,2096,amidships-deck-fit-fire10
+amidships-deck-fit-fire9,106213,48806,57407,0,0,20,3030,amidships-deck-fit-fire10 amidships-deck-fit-fire11
+amidships-deck-fit-fire11,105681,48320,57361,0,0,4,441,amidships-deck-fit-fire10
+amidships-deck-fit-fire12,105765,48668,57097,0,0,19,2695,amidships-deck-fit-fire10
+amidships-deck-fit-e9,78064,31177,46887,1,-26,4,821,after-deck-fit-e14
+after-deck-fit-e20,66760,28368,38392,1,-7,5,374,after-deck-fit-e14 after-deck-fit-e15 after-deck-fit-e18
+amidships-deck-fit-e11,59556,26968,32588,0,0,8,503,after-deck-fit-e14 after-deck-fit-e15
+amidships-deck-fit-e10,55977,25452,30525,0,0,10,1124,after-deck-fit-e14 after-deck-fit-e15
+amidships-deck-fit-e12,53038,25528,27510,0,0,8,672,after-deck-fit-e14 after-deck-fit-e15 after-deck-fit-e17 amidships-deck-fit-e10
+after-deck-fit-e15,59975,32898,27077,0,0,4,92,after-deck-fit-e14
+after-deck-fit-e17,53736,27683,26053,0,0,15,1110,after-deck-fit-e14 after-deck-fit-e15
+amidships-deck-fit-e13,46406,24241,22165,0,0,15,1954,after-deck-fit-e14 after-deck-fit-e17 amidships-deck-fit-e10 amidships-deck-fit-e12
+after-deck-fit-e16,51843,30061,21782,0,0,14,1598,after-deck-fit-e14 after-deck-fit-e15
+after-deck-fit-e14,42891,25534,17357,0,0,0,0,
+amidships-deck-fit-e14,25719,15996,9723,0,0,2,99,after-deck-fit-e15 after-deck-lower
+bridge-deck-fit-e2,17410,12000,5410,0,0,8,1191,after-deck-fit-e14 after-deck-fit-e15 after-deck-lower amidships-deck-fit-e9

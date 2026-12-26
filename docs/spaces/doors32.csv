@@ -563,12 +563,12 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 564,RoomLeaf,Port wardrobe 64 aft,-9.360,75.650,-4.482,X522,C178 C182,Complete,Clear centre line and fitted adjoining space
 565,RoomLeaf,Starboard wardrobe 57 aft,9.360,75.650,-4.482,X523,C216 C220,Complete,Clear centre line and fitted adjoining space
 566,RoomLeaf,Bath return 57,10.640,75.650,-4.492,X524,C217 C220,Complete,Clear centre line and fitted adjoining space
-567,RoomLeaf,Port WC 64,-11.180,73.805,-4.477,X525,C179 C180,Complete,Clear centre line and fitted adjoining space
-568,RoomLeaf,Port bath 64,-11.180,75.035,-4.490,X526,C179 C181,Complete,Clear centre line and fitted adjoining space
-569,RoomLeaf,Port WC 68,-11.180,82.950,-4.576,X527,C186 C187,Complete,Clear centre line and fitted adjoining space
-570,RoomLeaf,Port bath 68,-11.180,84.225,-4.589,X528,C186 C188,Complete,Clear centre line and fitted adjoining space
-571,RoomLeaf,Port WC 80,-11.180,108.598,-4.724,X529,C193 C194,Complete,Clear centre line and fitted adjoining space
-572,RoomLeaf,Port bath 80,-11.180,109.713,-4.728,X530,C193 C195,Complete,Clear centre line and fitted adjoining space
+567,RoomLeaf,Port WC 64,-11.920,73.630,-4.481,X525,C179 C180,Partial,"14b paired baths, WC openings and hardware inferred"
+568,RoomLeaf,Port bath 64,-11.180,74.940,-4.489,X526,C179 C181,Partial,"14b paired baths, WC openings and hardware inferred"
+569,RoomLeaf,Port WC 68,-11.920,82.940,-4.582,X527,C186 C187,Partial,"14b paired baths, WC openings and hardware inferred"
+570,RoomLeaf,Port bath 68,-11.180,84.295,-4.590,X528,C186 C188,Partial,"14b paired baths, WC openings and hardware inferred"
+571,RoomLeaf,Port WC 80,-11.920,108.480,-4.730,X529,C193 C194,Partial,"14b paired baths, WC openings and hardware inferred"
+572,RoomLeaf,Port bath 80,-11.180,109.555,-4.727,X530,C193 C195,Partial,"14b paired baths, WC openings and hardware inferred"
 573,RoomLeaf,Port bath lobby 68,-10.640,82.500,-4.566,X531,C183 C186,Complete,Clear centre line and fitted adjoining space
 574,RoomLeaf,Port wardrobe 68 fore,-9.360,82.500,-4.556,X532,C183 C184,Complete,Clear centre line and fitted adjoining space
 575,RoomLeaf,Starboard wardrobe 61 fore,9.360,82.500,-4.556,X533,C221 C222,Complete,Clear centre line and fitted adjoining space
@@ -612,14 +612,14 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 613,RoomLeaf,C-91,8.330,146.180,-4.603,X571,C046 C257,Complete,Clear centre line and fitted adjoining space
 614,RoomLeaf,C-93,8.330,149.370,-4.578,X572,C046 C258,Complete,Clear centre line and fitted adjoining space
 615,RoomLeaf,Starboard surgery,8.330,152.600,-4.553,X573,C046 C259,Complete,Clear centre line and fitted adjoining space
-616,RoomLeaf,Starboard WC 57,11.180,73.805,-4.477,X574,C217 C218,Complete,Clear centre line and fitted adjoining space
-617,RoomLeaf,Starboard bath 57,11.180,75.035,-4.490,X575,C217 C219,Complete,Clear centre line and fitted adjoining space
-618,RoomLeaf,Starboard WC 61,11.180,82.950,-4.576,X576,C224 C225,Complete,Clear centre line and fitted adjoining space
-619,RoomLeaf,Starboard bath 61,11.180,84.225,-4.589,X577,C224 C226,Complete,Clear centre line and fitted adjoining space
-620,RoomLeaf,Starboard WC 67,11.180,96.275,-4.676,X578,C232 C233,Complete,Clear centre line and fitted adjoining space
-621,RoomLeaf,Starboard bath 67,11.180,97.510,-4.681,X579,C232 C234,Complete,Clear centre line and fitted adjoining space
-622,RoomLeaf,Starboard WC 73,11.180,108.598,-4.724,X580,C240 C241,Complete,Clear centre line and fitted adjoining space
-623,RoomLeaf,Starboard bath 73,11.180,109.713,-4.728,X581,C240 C242,Complete,Clear centre line and fitted adjoining space
+616,RoomLeaf,Starboard WC 57,11.920,73.630,-4.481,X574,C217 C218,Partial,"14b paired baths, WC openings and hardware inferred"
+617,RoomLeaf,Starboard bath 57,11.180,74.940,-4.489,X575,C217 C219,Partial,"14b paired baths, WC openings and hardware inferred"
+618,RoomLeaf,Starboard WC 61,11.920,82.940,-4.582,X576,C224 C225,Partial,"14b paired baths, WC openings and hardware inferred"
+619,RoomLeaf,Starboard bath 61,11.180,84.295,-4.590,X577,C224 C226,Partial,"14b paired baths, WC openings and hardware inferred"
+620,RoomLeaf,Starboard WC 67,11.920,97.380,-4.687,X578,C232 C233,Partial,"14b paired baths, WC openings and hardware inferred"
+621,RoomLeaf,Starboard bath 67,11.180,96.225,-4.676,X579,C232 C234,Partial,"14b paired baths, WC openings and hardware inferred"
+622,RoomLeaf,Starboard WC 73,11.920,108.480,-4.730,X580,C240 C241,Partial,"14b paired baths, WC openings and hardware inferred"
+623,RoomLeaf,Starboard bath 73,11.180,109.555,-4.727,X581,C240 C242,Partial,"14b paired baths, WC openings and hardware inferred"
 624,RoomLeaf,Starboard wardrobe 67 fore,9.360,95.510,-4.658,X582,C229 C230,Complete,Clear centre line and fitted adjoining space
 625,RoomLeaf,Starboard bath lobby 67,10.640,95.510,-4.668,X583,C229 C232,Complete,Clear centre line and fitted adjoining space
 626,RoomLeaf,Starboard wardrobe 67 aft,9.360,97.980,-4.668,X584,C231 C235,Complete,Clear centre line and fitted adjoining space
@@ -1557,3 +1557,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1559,RoomLeaf,C-77 to C-79,10.950,117.550,-4.722,X1761,C244 C245,Partial,"14b private link, panel and width fitted"
 1560,GlassPress392,B-8 wardrobe,-4.897,23.580,-0.039,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
 1561,GlassPress392,B-7 wardrobe,4.897,23.580,-0.039,,,Partial,"Storage only, mirror door and width from Olympic sale lots 297/300, placement inferred"
+1562,RoomLeaf,C-75 to C-77,11.210,113.930,-4.733,X1762,C243 C244,Partial,"14b private link, panel and width fitted"

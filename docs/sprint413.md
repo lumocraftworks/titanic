@@ -1,6 +1,6 @@
 # 413 · E-1 through E-4 on the starboard alley
 
-**Alignment under review.** The four marks used below are part of a longer run. Across twenty marks in [White Star 004](https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg), four close pairs line up when the first mark is placed at station 18.05 m. Starting at 16.25 m misses those pairs. This suggests that the first branch belongs roughly one porthole farther aft. The current geometry retains the earlier fit pending a coordinated check of the neighbouring rooms.
+**Alignment under review.** The four marks used below are part of a longer run. Across twenty marks in [White Star 004](https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg), four close pairs line up when the first mark is placed at station 18.05 m. Starting at 16.25 m misses those pairs. This suggests that the first branch belongs roughly one porthole farther aft. The current geometry retains the earlier fit pending a coordinated check of the neighbouring rooms. See [study 424 and the twenty-light comparison](sprint424.md).
 
 [Stand at the branch entrance](https://rmstitanic.app/explore/?start=EBRANCH413) and look toward the middle porthole. The near doors lead to E-1 on the left and E-3 on the right. Farther along, E-2 and E-4 have their own side lights. All four doors open into the cabins.
 

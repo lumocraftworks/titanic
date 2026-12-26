@@ -1,4 +1,4 @@
-import {route410,route411,route415,route419} from './route410.js'
+import {route410,route411,route415,route419,route423} from './route410.js'
 import {covers318} from './routes318.js'
 import {serviceTurns} from './escape52.js'
 import {routes282} from './routes282.js'
@@ -540,6 +540,7 @@ roundTrip(route410)
 roundTrip(route411)
 roundTrip(route415)
 roundTrip(route419)
+roundTrip(route423)
 for(const path of nav.forwardWalks)roundTrip(path)
 for(const [,branch] of nav.house289.walks){
  const x=branch[0][0]

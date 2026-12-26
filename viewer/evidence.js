@@ -36,6 +36,7 @@ export function evidence(place,d){
    add('Layout','The two smaller sidelights serve the C-79 bath and WC. The WC door positions and sanitary fittings are estimates.')
  }else if(/^B Deck · B-(7|8|9|10)$/.test(title)){
    add('Use','The cabin appears on the passenger plan.',exhibit)
+   if(/B-(9|10)$/.test(title))add('Dressing table','Olympic lot 287 supplies the width and drawer count. The depth, placement and details are fitted.',['Olympic auction · lot 287','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=13'])
    add('Layout','The mirrored wardrobe uses a 26-inch Olympic comparison. Its position is estimated.',['Olympic auction · page 13','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=13'])
  }else if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
    add('Use','The inquiry puts the covered third-class promenade immediately ahead of the first-class cabins.',inquiry)

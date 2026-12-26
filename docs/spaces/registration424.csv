@@ -1,0 +1,21 @@
+mark,love004_x_px,spacing,old_start_series_m,revised_series_m,fitted_m,residual_mm,held_out_m,live_outboard_bay_420,proposed_use,status
+1,3713,single,16.25,18.05,17.953,-97,18.060,E090,E-2,inferred assignment
+2,3630.5,single,18.05,19.90,19.961,61,20.059,R36-323,E-1 to E-4 branch,inferred assignment
+3,3557.5,single,19.90,21.70,21.738,38,21.828,R36-128,E-4,inferred assignment
+4,3475.5,first,21.70,23.55,23.734,184,23.815,R36-128,E-3 tandem,inferred assignment
+5,3443,second,23.55,24.45,24.525,75,24.603,R36-128,E-5 tandem,inferred assignment
+6,3381,single,24.45,26.30,26.034,-266,25.993,R36-129,E-6,inferred assignment
+7,3292.5,single,26.30,28.10,28.188,88,28.151,R36-130,E-5 to E-8 branch,inferred assignment
+8,3229.5,single,28.10,29.95,29.722,-228,29.687,R36-130,E-8,inferred assignment
+9,3142,first,29.95,31.75,31.852,102,31.821,R36-131,E-7 tandem,inferred assignment
+10,3110,second,31.75,32.70,32.631,-69,32.601,R36-131,E-9 tandem,inferred assignment
+11,3018,single,32.70,34.50,34.870,370,34.868,R36-132,control only,registration only
+12,2958,single,34.50,36.35,36.330,-20,36.328,R36-132,control only,registration only
+13,2896,single,36.35,38.15,37.839,-311,37.836,outside study,control only,registration only
+14,2809,first,38.15,40.00,39.957,-43,39.952,outside study,control only,registration only
+15,2770,second,40.00,40.90,40.906,6,40.901,outside study,control only,registration only
+16,2690.5,single,40.90,42.75,42.841,91,42.875,outside study,control only,registration only
+17,2622,single,42.75,44.55,44.509,-41,44.545,outside study,control only,registration only
+18,2539,single,44.55,46.40,46.529,129,46.570,outside study,control only,registration only
+19,2473.5,first,46.40,48.25,48.123,-127,48.167,outside study,control only,registration only
+20,2429,second,48.25,49.15,49.206,56,49.253,outside study,control only,registration only

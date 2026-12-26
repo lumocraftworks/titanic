@@ -731,22 +731,22 @@ C176,C,C-64,C,64.66,73.19,-13.57,-8.33,-2.7432,14b · arrangement inferred,X495 
 C177,C,Port wardrobe 64 fore,S,73.19,74.42,-10.1,-8.33,-2.7432,14b · arrangement inferred,X518
 C178,C,Port wardrobe 64 aft,S,74.42,75.65,-10.1,-8.33,-2.7432,14b · arrangement inferred,X522
 C179,C,Port bath lobby 64,R,73.19,75.65,-11.18,-10.1,-2.7432,14b · arrangement inferred,X517 X521 X525 X526
-C180,C,Port WC 64,S,73.19,74.42,-13.57,-11.18,-2.7432,14b · arrangement inferred,X525
-C181,C,Port bath 64,S,74.42,75.65,-13.57,-11.18,-2.7432,14b · arrangement inferred,X526
+C180,C,Port WC 64,S,73.19,74.23,-13.57,-11.92,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X525
+C181,C,Port bath 64,S,74.23,75.65,-13.57,-11.18,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X526
 C182,C,C-66,C,75.65,79.3,-13.57,-8.33,-2.7432,14b · arrangement inferred,X499 X521 X522
 C183,C,C-68,C,79.3,82.5,-13.57,-8.33,-2.7432,14b · arrangement inferred,X500 X531 X532
 C184,C,Port wardrobe 68 fore,S,82.5,83.4,-10.1,-8.33,-2.7432,14b · arrangement inferred,X532
 C185,C,Port wardrobe 68 aft,S,83.4,85.05,-10.1,-8.33,-2.7432,14b · arrangement inferred,X536
 C186,C,Port bath lobby 68,R,82.5,85.05,-11.18,-10.1,-2.7432,14b · arrangement inferred,X527 X528 X531 X535
-C187,C,Port WC 68,S,82.5,83.4,-13.57,-11.18,-2.7432,14b · arrangement inferred,X527
-C188,C,Port bath 68,S,83.4,85.05,-13.57,-11.18,-2.7432,14b · arrangement inferred,X528
+C187,C,Port WC 68,S,82.5,83.54,-13.57,-11.92,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X527
+C188,C,Port bath 68,S,83.54,85.05,-13.57,-11.18,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X528
 C189,C,C-70,C,85.05,88.45,-13.57,-8.33,-2.7432,14b · arrangement inferred,X501 X535 X536
 C190,C,C-72,C,88.45,92.06,-13.57,-8.33,-2.7432,14b · arrangement inferred,X502
 C191,C,Port wardrobe 80 fore,S,108.04,109.155,-10.1,-8.33,-2.7432,14b · arrangement inferred,X540
 C192,C,Port wardrobe 80 aft,S,109.155,110.27,-10.1,-8.33,-2.7432,14b · arrangement inferred,X544
 C193,C,Port bath lobby 80,R,108.04,110.27,-11.18,-10.1,-2.7432,14b · arrangement inferred,X529 X530 X539 X543
-C194,C,Port WC 80,S,108.04,109.155,-13.57,-11.18,-2.7432,14b · arrangement inferred,X529
-C195,C,Port bath 80,S,109.155,110.27,-13.57,-11.18,-2.7432,14b · arrangement inferred,X530
+C194,C,Port WC 80,S,108.04,109.08,-13.57,-11.92,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X529
+C195,C,Port bath 80,S,109.08,110.27,-13.57,-11.18,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X530
 C196,C,C-82,C,110.27,113.93,-13.57,-8.33,-2.7432,14b · arrangement inferred,X503 X543 X544
 C197,C,C-84,C,113.93,117.55,-13.57,-8.33,-2.7432,14b · arrangement inferred,X504
 C198,C,C-86,C,117.55,120.79,-13.57,-8.33,-2.7432,14b · arrangement inferred,X505
@@ -769,33 +769,33 @@ C214,C,C-57,C,64.66,73.19,8.33,13.57,-2.7432,14b · arrangement inferred,X496 X5
 C215,C,Starboard wardrobe 57 fore,S,73.19,74.42,8.33,10.1,-2.7432,14b · arrangement inferred,X519
 C216,C,Starboard wardrobe 57 aft,S,74.42,75.65,8.33,10.1,-2.7432,14b · arrangement inferred,X523
 C217,C,Starboard bath lobby 57,R,73.19,75.65,10.1,11.18,-2.7432,14b · arrangement inferred,X520 X524 X574 X575
-C218,C,Starboard WC 57,S,73.19,74.42,11.18,13.57,-2.7432,14b · arrangement inferred,X574
-C219,C,Starboard bath 57,S,74.42,75.65,11.18,13.57,-2.7432,14b · arrangement inferred,X575
+C218,C,Starboard WC 57,S,73.19,74.23,11.92,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X574
+C219,C,Starboard bath 57,S,74.23,75.65,11.18,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X575
 C220,C,C-59,C,75.65,79.3,8.33,13.57,-2.7432,14b · arrangement inferred,X523 X524 X552
 C221,C,C-61,C,79.3,82.5,8.33,13.57,-2.7432,14b · arrangement inferred,X533 X534 X553
 C222,C,Starboard wardrobe 61 fore,S,82.5,83.4,8.33,10.1,-2.7432,14b · arrangement inferred,X533
 C223,C,Starboard wardrobe 61 aft,S,83.4,85.05,8.33,10.1,-2.7432,14b · arrangement inferred,X537
 C224,C,Starboard bath lobby 61,R,82.5,85.05,10.1,11.18,-2.7432,14b · arrangement inferred,X534 X538 X576 X577
-C225,C,Starboard WC 61,S,82.5,83.4,11.18,13.57,-2.7432,14b · arrangement inferred,X576
-C226,C,Starboard bath 61,S,83.4,85.05,11.18,13.57,-2.7432,14b · arrangement inferred,X577
+C225,C,Starboard WC 61,S,82.5,83.54,11.92,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X576
+C226,C,Starboard bath 61,S,83.54,85.05,11.18,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X577
 C227,C,C-63,C,85.05,88.45,8.33,13.57,-2.7432,14b · arrangement inferred,X537 X538 X554
 C228,C,C-65,C,88.45,92.06,8.33,13.57,-2.7432,14b · arrangement inferred,X555
 C229,C,C-67,C,92.06,95.51,8.33,13.57,-2.7432,14b · arrangement inferred,X556 X582 X583
 C230,C,Starboard wardrobe 67 fore,S,95.51,97.04,8.33,10.1,-2.7432,14b · arrangement inferred,X582
 C231,C,Starboard wardrobe 67 aft,S,97.04,97.98,8.33,10.1,-2.7432,14b · arrangement inferred,X584
 C232,C,Starboard bath lobby 67,R,95.51,97.98,10.1,11.18,-2.7432,14b · arrangement inferred,X578 X579 X583 X585
-C233,C,Starboard WC 67,S,95.51,97.04,11.18,13.57,-2.7432,14b · arrangement inferred,X578
-C234,C,Starboard bath 67,S,97.04,97.98,11.18,13.57,-2.7432,14b · arrangement inferred,X579
+C233,C,Starboard WC 67,S,96.94,97.98,11.92,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X578
+C234,C,Starboard bath 67,S,95.51,96.94,11.18,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X579
 C235,C,C-69,C,97.98,101.15,8.33,13.57,-2.7432,14b · arrangement inferred,X557 X584 X585
 C236,C,C-71,C,101.15,104.8,8.33,13.57,-2.7432,14b · arrangement inferred,X558
 C237,C,C-73,C,104.8,108.04,8.33,13.57,-2.7432,14b · arrangement inferred,X541 X542 X559
 C238,C,Starboard wardrobe 73 fore,S,108.04,109.155,8.33,10.1,-2.7432,14b · arrangement inferred,X541
 C239,C,Starboard wardrobe 73 aft,S,109.155,110.27,8.33,10.1,-2.7432,14b · arrangement inferred,X545
 C240,C,Starboard bath lobby 73,R,108.04,110.27,10.1,11.18,-2.7432,14b · arrangement inferred,X542 X546 X580 X581
-C241,C,Starboard WC 73,S,108.04,109.155,11.18,13.57,-2.7432,14b · arrangement inferred,X580
-C242,C,Starboard bath 73,S,109.155,110.27,11.18,13.57,-2.7432,14b · arrangement inferred,X581
-C243,C,C-75,C,110.27,113.93,8.33,13.57,-2.7432,14b · arrangement inferred,X545 X546 X560
-C244,C,C-77,C,113.93,117.55,8.33,13.57,-2.7432,14b · arrangement inferred,X561 X1761
+C241,C,Starboard WC 73,S,108.04,109.08,11.92,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X580
+C242,C,Starboard bath 73,S,109.08,110.27,11.18,13.57,-2.7432,14b · bath and WC arrangement · divider and gates fitted,X581
+C243,C,C-75,C,110.27,113.93,8.33,13.57,-2.7432,14b · arrangement inferred,X545 X546 X560 X1762
+C244,C,C-77,C,113.93,117.55,8.33,13.57,-2.7432,14b · arrangement inferred,X561 X1761 X1762
 C245,C,C-79,C,117.55,120.79,8.33,13.57,-2.7432,14b · arrangement inferred,X562 X564 X1761
 C246,C,Starboard WC 79,S,122.75,123.56,11.85,13.57,-2.7432,14b · WC doorway inferred,X563
 C247,C,Starboard bath 79,S,120.79,121.67,10.22,13.57,-2.7432,14b · private bath · diagonal fitted,X563 X564

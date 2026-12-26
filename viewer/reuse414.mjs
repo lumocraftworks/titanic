@@ -181,3 +181,5 @@ register('codec418',coded.join('\n')+'\n')
 register('reuse414',csv)
 register('savings414',savings.join('\n')+'\n')
 console.log(files.length,'files',families.size,'families',triangles,'triangles',rows.filter(r=>r.local>0).length,'positive local trials')
+
+await import('./check-426.mjs')

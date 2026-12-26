@@ -41,6 +41,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    // can shut the door without standing inside the sweep.
    if(d.label==='Starboard WC 79'||d.label==='Starboard WC 89'||d.label==='Starboard WC 83')d.turn=1
    if(d.label==='Starboard WC 81'||d.label==='Starboard WC 91'||d.label==='Starboard WC 85')d.turn=-1
+   // 423. Swing into the stepped recess, leaving the 1.08 m passage free.
+   if(/^(?:Port WC (?:64|68|80)|Starboard WC (?:57|61|67|73))$/.test(d.label))d.turn=-Math.sign(d.x)
    // Study 396. X654 swings into the recess, clear of the alley.
    if(d.label==='Starboard Marconi and postal staff')d.turn=1
    if(!families.has(d.family))families.set(d.family,[])

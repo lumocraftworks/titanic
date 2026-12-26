@@ -49386,15 +49386,21 @@
    "strip": [
     [
      73.19,
-     -11.18,
+     -11.92,
      -10.1,
      -4.4217
     ],
     [
-     74.42,
+     74.2299,
+     -11.92,
+     -10.1,
+     -4.4329
+    ],
+    [
+     74.23,
      -11.18,
      -10.1,
-     -4.4349
+     -4.4329
     ],
     [
      75.65,
@@ -49410,7 +49416,13 @@
     "X526"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    73.19,
+    74.23,
+    -11.92,
+    -11.18
+   ]
   },
   {
    "id": "C180",
@@ -49419,28 +49431,28 @@
    "kind": "S",
    "box": [
     73.19,
-    74.42,
+    74.23,
     -13.57,
-    -11.18
+    -11.92
    ],
    "strip": [
     [
      73.19,
      -13.57,
-     -11.18,
+     -11.92,
      -4.4217
     ],
     [
-     74.42,
+     74.23,
      -13.57,
-     -11.18,
-     -4.4349
+     -11.92,
+     -4.4329
     ]
    ],
    "access": [
     "X525"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -49449,17 +49461,17 @@
    "name": "Port bath 64",
    "kind": "S",
    "box": [
-    74.42,
+    74.23,
     75.65,
     -13.57,
     -11.18
    ],
    "strip": [
     [
-     74.42,
+     74.23,
      -13.57,
      -11.18,
-     -4.4349
+     -4.4329
     ],
     [
      75.65,
@@ -49471,7 +49483,7 @@
    "access": [
     "X526"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -49646,15 +49658,21 @@
    "strip": [
     [
      82.5,
-     -11.18,
+     -11.92,
      -10.1,
      -4.5222
     ],
     [
-     83.775,
+     83.5399,
+     -11.92,
+     -10.1,
+     -4.5334
+    ],
+    [
+     83.54,
      -11.18,
      -10.1,
-     -4.536
+     -4.5334
     ],
     [
      85.05,
@@ -49670,7 +49688,13 @@
     "X535"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    82.5,
+    83.54,
+    -11.92,
+    -11.18
+   ]
   },
   {
    "id": "C187",
@@ -49679,28 +49703,28 @@
    "kind": "S",
    "box": [
     82.5,
-    83.4,
+    83.54,
     -13.57,
-    -11.18
+    -11.92
    ],
    "strip": [
     [
      82.5,
      -13.57,
-     -11.18,
+     -11.92,
      -4.5222
     ],
     [
-     83.4,
+     83.54,
      -13.57,
-     -11.18,
-     -4.5319
+     -11.92,
+     -4.5334
     ]
    ],
    "access": [
     "X527"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -49709,23 +49733,17 @@
    "name": "Port bath 68",
    "kind": "S",
    "box": [
-    83.4,
+    83.54,
     85.05,
     -13.57,
     -11.18
    ],
    "strip": [
     [
-     83.4,
+     83.54,
      -13.57,
      -11.18,
-     -4.5319
-    ],
-    [
-     84.225,
-     -13.57,
-     -11.18,
-     -4.5408
+     -4.5334
     ],
     [
      85.05,
@@ -49737,7 +49755,7 @@
    "access": [
     "X528"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -49904,15 +49922,21 @@
    "strip": [
     [
      108.04,
-     -11.18,
+     -11.92,
      -10.1,
      -4.6731
     ],
     [
-     109.155,
+     109.0799,
+     -11.92,
+     -10.1,
+     -4.6771
+    ],
+    [
+     109.08,
      -11.18,
      -10.1,
-     -4.6774
+     -4.6771
     ],
     [
      110.27,
@@ -49928,7 +49952,13 @@
     "X543"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    108.04,
+    109.08,
+    -11.92,
+    -11.18
+   ]
   },
   {
    "id": "C194",
@@ -49937,28 +49967,28 @@
    "kind": "S",
    "box": [
     108.04,
-    109.155,
+    109.08,
     -13.57,
-    -11.18
+    -11.92
    ],
    "strip": [
     [
      108.04,
      -13.57,
-     -11.18,
+     -11.92,
      -4.6731
     ],
     [
-     109.155,
+     109.08,
      -13.57,
-     -11.18,
-     -4.6774
+     -11.92,
+     -4.6771
     ]
    ],
    "access": [
     "X529"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -49967,17 +49997,17 @@
    "name": "Port bath 80",
    "kind": "S",
    "box": [
-    109.155,
+    109.08,
     110.27,
     -13.57,
     -11.18
    ],
    "strip": [
     [
-     109.155,
+     109.08,
      -13.57,
      -11.18,
-     -4.6774
+     -4.6771
     ],
     [
      110.27,
@@ -49989,7 +50019,7 @@
    "access": [
     "X530"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -50856,14 +50886,20 @@
     [
      73.19,
      10.1,
-     11.18,
+     11.92,
      -4.4217
     ],
     [
-     74.42,
+     74.2299,
+     10.1,
+     11.92,
+     -4.4329
+    ],
+    [
+     74.23,
      10.1,
      11.18,
-     -4.4349
+     -4.4329
     ],
     [
      75.65,
@@ -50879,7 +50915,13 @@
     "X575"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    73.19,
+    74.23,
+    11.18,
+    11.92
+   ]
   },
   {
    "id": "C218",
@@ -50888,28 +50930,28 @@
    "kind": "S",
    "box": [
     73.19,
-    74.42,
-    11.18,
+    74.23,
+    11.92,
     13.57
    ],
    "strip": [
     [
      73.19,
-     11.18,
+     11.92,
      13.57,
      -4.4217
     ],
     [
-     74.42,
-     11.18,
+     74.23,
+     11.92,
      13.57,
-     -4.4349
+     -4.4329
     ]
    ],
    "access": [
     "X574"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -50918,17 +50960,17 @@
    "name": "Starboard bath 57",
    "kind": "S",
    "box": [
-    74.42,
+    74.23,
     75.65,
     11.18,
     13.57
    ],
    "strip": [
     [
-     74.42,
+     74.23,
      11.18,
      13.57,
-     -4.4349
+     -4.4329
     ],
     [
      75.65,
@@ -50940,7 +50982,7 @@
    "access": [
     "X575"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -51116,14 +51158,20 @@
     [
      82.5,
      10.1,
-     11.18,
+     11.92,
      -4.5222
     ],
     [
-     83.775,
+     83.5399,
+     10.1,
+     11.92,
+     -4.5334
+    ],
+    [
+     83.54,
      10.1,
      11.18,
-     -4.536
+     -4.5334
     ],
     [
      85.05,
@@ -51139,7 +51187,13 @@
     "X577"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    82.5,
+    83.54,
+    11.18,
+    11.92
+   ]
   },
   {
    "id": "C225",
@@ -51148,28 +51202,28 @@
    "kind": "S",
    "box": [
     82.5,
-    83.4,
-    11.18,
+    83.54,
+    11.92,
     13.57
    ],
    "strip": [
     [
      82.5,
-     11.18,
+     11.92,
      13.57,
      -4.5222
     ],
     [
-     83.4,
-     11.18,
+     83.54,
+     11.92,
      13.57,
-     -4.5319
+     -4.5334
     ]
    ],
    "access": [
     "X576"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -51178,23 +51232,17 @@
    "name": "Starboard bath 61",
    "kind": "S",
    "box": [
-    83.4,
+    83.54,
     85.05,
     11.18,
     13.57
    ],
    "strip": [
     [
-     83.4,
+     83.54,
      11.18,
      13.57,
-     -4.5319
-    ],
-    [
-     84.225,
-     11.18,
-     13.57,
-     -4.5408
+     -4.5334
     ],
     [
      85.05,
@@ -51206,7 +51254,7 @@
    "access": [
     "X577"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -51429,15 +51477,21 @@
      -4.6245
     ],
     [
-     96.745,
+     96.9399,
      10.1,
      11.18,
-     -4.6293
+     -4.6301
+    ],
+    [
+     96.94,
+     10.1,
+     11.92,
+     -4.6301
     ],
     [
      97.98,
      10.1,
-     11.18,
+     11.92,
      -4.6341
     ]
    ],
@@ -51448,7 +51502,13 @@
     "X585"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    96.94,
+    97.98,
+    11.18,
+    11.92
+   ]
   },
   {
    "id": "C233",
@@ -51456,8 +51516,39 @@
    "name": "Starboard WC 67",
    "kind": "S",
    "box": [
+    96.94,
+    97.98,
+    11.92,
+    13.57
+   ],
+   "strip": [
+    [
+     96.94,
+     11.92,
+     13.57,
+     -4.6301
+    ],
+    [
+     97.98,
+     11.92,
+     13.57,
+     -4.6341
+    ]
+   ],
+   "access": [
+    "X578"
+   ],
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
+   "group": "D038"
+  },
+  {
+   "id": "C234",
+   "deck": "C",
+   "name": "Starboard bath 67",
+   "kind": "S",
+   "box": [
     95.51,
-    97.04,
+    96.94,
     11.18,
     13.57
    ],
@@ -51469,53 +51560,16 @@
      -4.6245
     ],
     [
-     96.275,
+     96.94,
      11.18,
      13.57,
-     -4.6275
-    ],
-    [
-     97.04,
-     11.18,
-     13.57,
-     -4.6305
-    ]
-   ],
-   "access": [
-    "X578"
-   ],
-   "grade": "14b · arrangement inferred",
-   "group": "D038"
-  },
-  {
-   "id": "C234",
-   "deck": "C",
-   "name": "Starboard bath 67",
-   "kind": "S",
-   "box": [
-    97.04,
-    97.98,
-    11.18,
-    13.57
-   ],
-   "strip": [
-    [
-     97.04,
-     11.18,
-     13.57,
-     -4.6305
-    ],
-    [
-     97.98,
-     11.18,
-     13.57,
-     -4.6341
+     -4.6301
     ]
    ],
    "access": [
     "X579"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -51728,14 +51782,20 @@
     [
      108.04,
      10.1,
-     11.18,
+     11.92,
      -4.6731
     ],
     [
-     109.155,
+     109.0799,
+     10.1,
+     11.92,
+     -4.6771
+    ],
+    [
+     109.08,
      10.1,
      11.18,
-     -4.6774
+     -4.6771
     ],
     [
      110.27,
@@ -51751,7 +51811,13 @@
     "X581"
    ],
    "grade": "14b · arrangement inferred",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    108.04,
+    109.08,
+    11.18,
+    11.92
+   ]
   },
   {
    "id": "C241",
@@ -51760,28 +51826,28 @@
    "kind": "S",
    "box": [
     108.04,
-    109.155,
-    11.18,
+    109.08,
+    11.92,
     13.57
    ],
    "strip": [
     [
      108.04,
-     11.18,
+     11.92,
      13.57,
      -4.6731
     ],
     [
-     109.155,
-     11.18,
+     109.08,
+     11.92,
      13.57,
-     -4.6774
+     -4.6771
     ]
    ],
    "access": [
     "X580"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -51790,17 +51856,17 @@
    "name": "Starboard bath 73",
    "kind": "S",
    "box": [
-    109.155,
+    109.08,
     110.27,
     11.18,
     13.57
    ],
    "strip": [
     [
-     109.155,
+     109.08,
      11.18,
      13.57,
-     -4.6774
+     -4.6771
     ],
     [
      110.27,
@@ -51812,7 +51878,7 @@
    "access": [
     "X581"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "14b · bath and WC arrangement · divider and gates fitted",
    "group": "D038"
   },
   {
@@ -51855,7 +51921,8 @@
    "access": [
     "X545",
     "X546",
-    "X560"
+    "X560",
+    "X1762"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -51899,7 +51966,8 @@
    ],
    "access": [
     "X561",
-    "X1761"
+    "X1761",
+    "X1762"
    ],
    "grade": "14b · arrangement inferred",
    "group": "D038"
@@ -76393,12 +76461,12 @@
    "points": [
     [
      "C",
-     73.805,
-     -11.18
+     73.63,
+     -11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C179",
     "C180"
@@ -76411,12 +76479,12 @@
    "points": [
     [
      "C",
-     75.035,
+     74.94,
      -11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C179",
     "C181"
@@ -76429,12 +76497,12 @@
    "points": [
     [
      "C",
-     82.95,
-     -11.18
+     82.94,
+     -11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C186",
     "C187"
@@ -76447,12 +76515,12 @@
    "points": [
     [
      "C",
-     84.225,
+     84.295,
      -11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C186",
     "C188"
@@ -76465,12 +76533,12 @@
    "points": [
     [
      "C",
-     108.5975,
-     -11.18
+     108.48,
+     -11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C193",
     "C194"
@@ -76483,12 +76551,12 @@
    "points": [
     [
      "C",
-     109.7125,
+     109.555,
      -11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C193",
     "C195"
@@ -77275,12 +77343,12 @@
    "points": [
     [
      "C",
-     73.805,
-     11.18
+     73.63,
+     11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C217",
     "C218"
@@ -77293,12 +77361,12 @@
    "points": [
     [
      "C",
-     75.035,
+     74.94,
      11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C217",
     "C219"
@@ -77311,12 +77379,12 @@
    "points": [
     [
      "C",
-     82.95,
-     11.18
+     82.94,
+     11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C224",
     "C225"
@@ -77329,12 +77397,12 @@
    "points": [
     [
      "C",
-     84.225,
+     84.295,
      11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C224",
     "C226"
@@ -77347,12 +77415,12 @@
    "points": [
     [
      "C",
-     96.275,
-     11.18
+     97.38,
+     11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C232",
     "C233"
@@ -77365,12 +77433,12 @@
    "points": [
     [
      "C",
-     97.51,
+     96.225,
      11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C232",
     "C234"
@@ -77383,12 +77451,12 @@
    "points": [
     [
      "C",
-     108.5975,
-     11.18
+     108.48,
+     11.92
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C240",
     "C241"
@@ -77401,12 +77469,12 @@
    "points": [
     [
      "C",
-     109.7125,
+     109.555,
      11.18
     ]
    ],
-   "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "width": 0.66,
+   "grade": "14b · inferred lobby threshold",
    "spaces": [
     "C240",
     "C242"
@@ -99766,6 +99834,25 @@
      "C",
      117.55,
      10.95,
+     "C"
+    ]
+   ],
+   "width": 0.76,
+   "grade": "14b · private interconnection · centre and width fitted"
+  },
+  {
+   "id": "X1762",
+   "kind": "door",
+   "name": "C-75 to C-77",
+   "spaces": [
+    "C243",
+    "C244"
+   ],
+   "points": [
+    [
+     "C",
+     113.93,
+     11.21,
      "C"
     ]
    ],

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 790" font-family="system-ui,sans-serif" font-size="18" fill="#173742">
+<title>B-9 on the starboard side, with an estimated eleven-drawer pedestal table between the washstand and cabin door</title>
+<defs>
+ <g id="pedestal">
+  <rect x="-.081" width=".162" height=".065"/>
+  <rect x="-.075" y=".065" width=".150" height=".647"/>
+  <rect x="-.079" y=".065" width=".158" height=".016"/>
+  <g fill="#f5d29c">
+   <rect x="-.0675" y=".092" width=".135" height=".133"/>
+   <rect x="-.0675" y=".231" width=".135" height=".125"/>
+   <rect x="-.0675" y=".362" width=".135" height=".117"/>
+   <rect x="-.0675" y=".485" width=".135" height=".109"/>
+   <rect x="-.0675" y=".600" width=".135" height=".102"/>
+  </g>
+  <g fill="#724226">
+   <circle cy=".1585" r=".014"/><circle cy=".2935" r=".014"/>
+   <circle cy=".4205" r=".014"/><circle cy=".5395" r=".014"/><circle cy=".651" r=".014"/>
+  </g>
+ </g>
+</defs>
+<rect width="1000" height="790" fill="#faf7ed"/>
+<text x="48" y="53" font-size="28" font-weight="bold">B-9 and B-10   ·   A narrow dressing table</text>
+<text x="48" y="91">The 26-inch width comes from Olympic’s 1935 sale. The drawer positions are estimates.</text>
+<text x="48" y="146" font-size="21" font-weight="bold">B-9   /   Starboard   /   Forward ↑</text>
+<text x="571" y="146" font-size="21" font-weight="bold">Proposed front elevation</text>
+<g transform="translate(54 180)">
+ <g transform="scale(157)">
+  <path d="M.315 2.9H0V0H2.86V2.9H1.145" fill="#fff" stroke="#304957" stroke-width=".084"/>
+  <g stroke-width=".014" fill="#eadcc8" stroke="#936c44">
+   <rect x=".06" y=".10" width="1.82" height=".57" rx=".04"/>
+   <rect x=".042" y=".71" width=".49" height=".66"/>
+   <circle cx=".311" cy="1.04" r=".176" fill="#faf7ed"/>
+   <rect x="1.935" y=".85" width=".77" height="1.97" rx=".04"/>
+   <rect x="2.03" y="2.35" width=".58" height=".38" rx=".045" fill="#faf7ed"/>
+   <rect x="1.2208" y="2.338" width=".6604" height=".51"/>
+  </g>
+  <g fill="#e7f0f5" stroke="#345e7a" stroke-width=".013">
+   <path d="M.3325 2.9V2.105A.795 .795 0 0 1 1.1275 2.9Z" stroke-dasharray=".04 .03"/>
+   <path d="M.3325 2.9V2.105" stroke-width=".032"/>
+   <path d="M1.262 2.363A.578 .578 0 0 1 1.84 1.785V2.363Z" stroke-dasharray=".04 .03"/>
+   <path d="M1.84 1.785V2.363" stroke-width=".024"/>
+  </g>
+  <rect x=".052" y="1.4058" width=".44" height=".6604" fill="#e6a650" stroke="#854b14" stroke-width=".014"/>
+  <path d="M.73 3.12V2.13" stroke="#245994" stroke-width=".022"/>
+  <path d="M.73 2.13V1.736H1.18" stroke="#245994" stroke-dasharray=".05 .03" stroke-width=".022" fill="none"/>
+  <circle cx="1.18" cy="1.736" r=".043" fill="#245994"/>
+ </g>
+ <text x="122" y="66">Settee</text>
+ <text x="25" y="168" font-size="15">Basin</text>
+ <text transform="translate(49 302) rotate(-90)" font-weight="bold" font-size="17">Dresser</text>
+ <text x="342" y="277">Bed</text>
+ <text x="206" y="413" font-size="15">Wardrobe</text>
+ <text x="16" y="514">Entrance</text>
+ <path d="M278 502H435M278 495V509M435 495V509" stroke="#173742" stroke-width="2"/>
+ <text x="341" y="527">1 m</text>
+</g>
+<g transform="translate(721 632) scale(235 -235)" fill="#dd9f58" stroke="#734421" stroke-width=".005">
+ <path d="M-.40 0H.40" stroke="#304957"/>
+ <rect x="-.164" y=".592" width=".328" height=".120"/>
+ <rect x="-.1605" y=".600" width=".321" height=".102" fill="#f5d29c"/>
+ <circle cy=".651" r=".014" fill="#724226"/>
+ <use href="#pedestal" x="-.239"/><use href="#pedestal" x=".239"/>
+ <rect x="-.3302" y=".712" width=".6604" height=".038" rx=".007"/>
+ <rect x="-.3155" y=".750" width=".631" height=".032"/>
+ <path d="M-.27 .78V1.81M.27 .78V1.81" stroke-width=".034"/>
+ <path d="M-.27 1.447H.27" stroke-width=".023"/>
+ <path d="M-.19 .994H.19L.235 1.039V1.855L.19 1.90H-.19L-.235 1.855V1.039Z"/>
+ <path d="M-.158 1.03H.158L.203 1.075V1.819L.158 1.864H-.158L-.203 1.819V1.075Z" fill="#dcebee"/>
+ <circle cx="-.27" cy="1.447" r=".028"/><circle cx=".27" cy="1.447" r=".028"/>
+ <path d="M-.3302 -.115H.3302M-.3302 -.14V-.09M.3302 -.14V-.09" stroke="#304957"/>
+</g>
+<g stroke="#516774" stroke-width="1.4" fill="none">
+ <path d="M794 292H831"/><path d="M804 456H831"/><path d="M784 540H831"/>
+</g>
+<g font-size="16">
+ <text x="841" y="297">Mirror pivot</text>
+ <text x="841" y="451">Top height</text><text x="841" y="473">750 mm</text>
+ <text x="841" y="536">Five drawers</text><text x="841" y="558">each side</text>
+ <text x="677" y="686">660.4 mm</text>
+</g>
+<text x="48" y="750">B-10 reverses the plan. The blue dot marks a viewing position. The dashed arcs show the door swings.</text>
+</svg>
