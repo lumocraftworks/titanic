@@ -538,6 +538,10 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LINING178','E Deck · After cabin lining',-7.64,196.33,-2.73,-.22,'E'],
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
+ ['ESEAMEN460','E Deck · Seamen’s entrance',-2.93,-5.19,Math.PI,-.10,'E'],
+ ['ESEALIGHT461','E Deck · Seamen’s side light',-5.90,.25,-Math.PI/2,.01982,'E'],
+ ['WCPORT462','E Deck · Port WC bank',-6.69,6.88,0,-.62,'E'],
+ ['WCSTBD462','E Deck · Starboard WC bank',5.43,3.77,Math.PI,-.62,'E'],
  ['GWATCH456','G Deck · Leading firemen’s entrance',-2.93,-10.78,0,-.07,'g'],
  ['GWATCH457','G Deck · Greasers’ side light',2.36,-20.70,Math.PI/2,-.058,'g'],
  ['FWATCH452','F Deck · Firemen’s entrance',-2.93,-10.78,0,-.07,'f'],
@@ -829,6 +833,8 @@ export function zone(x,y,level='W'){
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
  if(bay)return bay[5]+' · inferred'
+ if(level==='E'&&s>=-.78&&s<5.27&&x>=-8.68&&x<(s<.115?0:-3.42))return 'E Deck · Seamen’s quarters · inferred'
+ if(level==='E'&&s>=-5.58&&s< -4.20&&x>=-3.80&&x<3.29)return 'E Deck · Seamen’s approach · inferred'
  if(level==='g'&&s>=-22.6292&&s< -16.27&&ax<=3.39){
    const port=x<(s< -16.94?-.60:-2.15)
    return 'G Deck · '+(port?'Leading firemen':'Greasers')+' · inferred'
@@ -1476,6 +1482,8 @@ export function guidance(pos){
    if(a>5.94)return 'Forward through the watch quarters · turn inboard for the stairs'
    if(a>2.12)return 'Forward for watch quarters · inboard for spirals · aft at the outer end to climb to the messes'
  }
+ if(label.startsWith('E Deck · Seamen’s quarters'))return 'Forward to the door · turn to starboard to reach the stairs'
+ if(label.startsWith('E Deck · Seamen’s approach'))return 'Aft through the door for the seamen · starboard for the stairs'
  if(pos.level==='f'&&s>=-22.6292&&s< -9.12&&a<4.67){
    if(s< -16.27)return 'Follow the aisle aft · keep to port to pass the hatch'
    if(s< -11.73)return pos.x<0?'Forward for the third watch · aft to the spiral landing':'Return aft to the landing · cross to port for the third watch'

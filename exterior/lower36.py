@@ -31,7 +31,7 @@ class Wing:
         forward=self.k=='f' and self.head==2.21 and b<=22.12
         bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
-        forward_e=self.k=='E' and self.head==2.38 and -.83<a<9.1
+        forward_e=self.k=='E' and self.head==2.38 and -5.64<a<9.1
         # The extended office shares the stair cheek. Match the lining
         # and floor vertices at each change in sheer across that junction.
         mail=self.k=='g' and self.hand>0 and 11.53<a<22.10 and b<=22.10
@@ -144,6 +144,11 @@ class Wing:
                 u=fitted.get(round(u,4),u)
                 v=fitted.get(round(v,4),v)
                 assert u+.43<s<v-.43
+            # 462. Keep both door centres but clear the 7.05/7.10 m side lights.
+            if self.k=='E' and name=='Forward lavatories' and a==5.35:
+                assert count==2
+                if i==0:v=7.32
+                else:u=7.32
             if door_station is not None:
                 assert count==1 and u+.43<s<v-.43
             self.end(v,l,r)
@@ -508,23 +513,22 @@ def fore_cross(ctx):
         span=w.q.passage['gangway'][1]/2+.05
         w.nav['obstacles'].append(['E',14.32-span,14.32+span,*w.bounds(11.26,11.42)])
         w.side(7.83,15.24,b+.074)
-        w.slab(-.78,9.08,3.42,4.92)
+        w.slab(5.27 if hand<0 else -.78,9.08,3.42,4.92)
         w.side(3.42,.115 if hand<0 else -.78,5.38);w.side(3.42,7.21,9.08)
         w.slab(5.38,7.21,0,3.42)
         w.end(5.38,0,3.42);w.end(7.21,0,3.42)
         w.area(8.97,9.52,4.11,4.85)
         start=[(4.43,9.55)]
         w.path(start+[(4.43,6.29),(0,6.29)])
-        w.row(-.78,5.27,4.92,8.68,1,'Seamen’s quarters' if hand<0 else 'Crew washrooms',start,4.43)
         if hand<0:
             from seamen171 import fit as seamen_fit
             seamen_fit(w)
+        else:w.row(-.78,5.27,4.92,8.68,1,'Crew washrooms',start,4.43)
         w.row(5.35,9.08,4.92,9.94,2,'Forward lavatories',start,4.43)
         from wash163 import fit as wash_fit
         wash_fit(w)
         w.side(4.92,5.27,5.35)
-        if hand<0:w.end(-.78,3.42,4.92)
-        else:w.area(-1.21,-.72,3.77,4.79)
+        if hand>0:w.area(-1.21,-.72,3.77,4.79)
     w=Wing(ctx,'g',-1,2.21)
     w.slab(-.78,6.56,3.52,4.95)
     w.end(-.78,3.52,4.95)

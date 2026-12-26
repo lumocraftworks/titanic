@@ -15,14 +15,14 @@ X007,flight,Aft third,model,1.2192,D057 C070,1,D,206.75,0.6371,V
 X007,flight,Aft third,model,1.2192,D057 C070,2,C,203.78,0.6371,C
 X008,flight,Aft third,model,1.2192,D057 C070,1,D,206.75,1.9113,V
 X008,flight,Aft third,model,1.2192,D057 C070,2,C,203.78,1.9113,C
-X009,flight,Third class to E,model,1.2192,E007 D006,1,E,-4.67,5.1829,E
-X009,flight,Third class to E,model,1.2192,E007 D006,2,D,-2.18,5.1829,U
-X010,flight,Third class to E,model,1.2192,E007 D006,1,E,-4.67,6.4571,E
-X010,flight,Third class to E,model,1.2192,E007 D006,2,D,-2.18,6.4571,U
-X011,flight,Third class,model,1.2192,F006 E007,1,F,-4.67,5.1829,f
-X011,flight,Third class,model,1.2192,F006 E007,2,E,-2.18,5.1829,E
-X012,flight,Third class,model,1.2192,F006 E007,1,F,-4.67,6.4571,f
-X012,flight,Third class,model,1.2192,F006 E007,2,E,-2.18,6.4571,E
+X009,flight,Third class to E,model,1.2192,E121 D006,1,E,-4.67,5.1829,E
+X009,flight,Third class to E,model,1.2192,E121 D006,2,D,-2.18,5.1829,U
+X010,flight,Third class to E,model,1.2192,E121 D006,1,E,-4.67,6.4571,E
+X010,flight,Third class to E,model,1.2192,E121 D006,2,D,-2.18,6.4571,U
+X011,flight,Third class,model,1.2192,F006 E121,1,F,-4.67,5.1829,f
+X011,flight,Third class,model,1.2192,F006 E121,2,E,-2.18,5.1829,E
+X012,flight,Third class,model,1.2192,F006 E121,1,F,-4.67,6.4571,f
+X012,flight,Third class,model,1.2192,F006 E121,2,E,-2.18,6.4571,E
 X013,flight,Third class,model,1.2192,G006 F006,1,G,-4.67,5.1829,g
 X013,flight,Third class,model,1.2192,G006 F006,2,F,-2.18,5.1829,f
 X014,flight,Third class to E,model,1.2192,E010 D006,1,E,13.36,-6.9771,E
@@ -252,12 +252,12 @@ X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E11
 X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G071 Orlop002,5,F,-13.75,0,
 X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G071 Orlop002,6,G,-13.75,0,
 X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G071 Orlop002,7,Orlop,-13.75,0,
-X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,1,C,2.69,0,
-X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,2,D,2.69,0,
-X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,3,E,2.69,0,
-X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,4,F,2.69,0,
-X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,5,G,2.69,0,
-X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E006 F015 G005 Orlop003,6,Orlop,2.69,0,
+X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E120 F015 G005 Orlop003,1,C,2.69,0,
+X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E120 F015 G005 Orlop003,2,D,2.69,0,
+X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E120 F015 G005 Orlop003,3,E,2.69,0,
+X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E120 F015 G005 Orlop003,4,F,2.69,0,
+X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E120 F015 G005 Orlop003,5,G,2.69,0,
+X122,hatch,No. 2,mouth modeled · lower reach inferred,6.096,C011 D006 E120 F015 G005 Orlop003,6,Orlop,2.69,0,
 X123,hatch,No. 3,mouth modeled · lower reach inferred,6.096,C011 D006 E008 E009 F015 G008 Orlop005,1,C,9.3,0,
 X123,hatch,No. 3,mouth modeled · lower reach inferred,6.096,C011 D006 E008 E009 F015 G008 Orlop005,2,D,9.3,0,
 X123,hatch,No. 3,mouth modeled · lower reach inferred,6.096,C011 D006 E008 E009 F015 G008 Orlop005,3,E,9.3,0,
@@ -622,8 +622,8 @@ X317,escape,Port shaft tunnel to working passage,route described · landings inf
 X317,escape,Port shaft tunnel to working passage,route described · landings inferred,,Hold020 E070,2,E,184,-5.78,
 X318,escape,Starboard shaft tunnel to working passage,route described · landings inferred,,Hold021 E070,1,Hold,184,3,
 X318,escape,Starboard shaft tunnel to working passage,route described · landings inferred,,Hold021 E070,2,E,184,-5.78,
-X319,proposed,Forward cabins local ladder,inferred,,F003 E005,1,F,2,-4.3,
-X319,proposed,Forward cabins local ladder,inferred,,F003 E005,2,E,2,-5.78,
+X319,review,Forward cabins local ladder,No ladder confirmed in seamen’s room · use third-class stairs,,F003 E005,1,F,2,-4.3,
+X319,review,Forward cabins local ladder,No ladder confirmed in seamen’s room · use third-class stairs,,F003 E005,2,E,2,-5.78,
 X320,flight,Galley staff,model · comparative plans · alignment and fit inferred,0.86,F030 E011,1,F,70.36,-5.58,f
 X320,flight,Galley staff,model · comparative plans · alignment and fit inferred,0.86,F030 E011,2,E,72.92,-5.58,E
 X321,review,Forward dining local ladder,F point inside casing · use X086 or X087 then X114,,F044 E011,1,F,87,-3,
@@ -1147,9 +1147,9 @@ X820,review,Superseded cabin-bank mark · use X1701,Study 372 · passage entranc
 X821,review,Superseded cabin-bank mark · use X1708,Study 372 · passage entrance replaces former cabin estimate,,D052 D050,1,D,187.495,4.25,
 X822,door,Second-class cabin · port inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D201,1,D,193.03,-1.46,j
 X823,door,Second-class cabin · starboard inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D202,1,D,193.03,2.235,j
-X824,door,Firemen’s stair and hatch trunk,inferred,,E006 E005,1,E,-1.9566,-3,
-X825,door,Firemen’s stair and hatch trunk,inferred,,E006 E007,1,E,-1.9566,3,
-X826,door,Third-class forward lavatories · port,inferred,,E008 E010,1,E,12.96,-8.0,
+X824,door,Seamen’s quarters,Inquiry · 44 seamen · comparative E · partition and paired berths inferred,0.86,E006 E005,1,E,-4.2,-2.93,E
+X825,open edge,Crew passage at forward stairs,Comparative E · forward entrance · route to stairs inferred,1.306,E006 E121,1,E,-4.89,3.29,E
+X826,review,Port opening beside gangway · unconfirmed,Model · solid partition · use the inboard aisle,,E008 E010,1,E,12.96,-8.0,
 X827,door,E Deck · Starboard gangway compartment,Comparative E · starboard doorway · position and swing inferred,0.86,E010 E089,1,E,12.9114,8.88,E
 X828,door,Petty officers,inferred,,E022 E011,1,E,20.85,-7.0754,
 X829,door,Deck crew and mess,model · representative service entrance inferred,0.86,E023 E011,1,E,28.56,-7.0754,E
@@ -2145,3 +2145,12 @@ X1794,door,Leading firemen · port,Inquiry G · Q4928 · port by opposition · c
 X1795,door,Greasers · starboard,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated,0.86,G003 G072,1,G,-11.73,2.93,g
 X1796,door,Port crew wash place,Comparative G · service bays · wash places and equipment inferred,0.86,G073 G072,1,G,-10.49,-2.91,g
 X1797,door,Starboard crew wash place,Comparative G · service bays · wash places and equipment inferred,0.86,G074 G072,1,G,-10.49,2.91,g
+X1798,open edge,Third-class landing to hatch aisle,Model · existing stair opening,1.08,E121 E122,1,E,-0.78,4.27,E
+X1799,open edge,Aisle beside forward port stairs,Model · existing forward aisle · boundary fitted,,E008 E010,1,E,12.96,-4.43,E
+X1800,open edge,Crossing between Nos. 2 and 3,Model · existing forward aisle · boundary fitted,,E008 E009,1,E,6.29,0,E
+X1801,open edge,Starboard aisle to forward stairs,Model · existing forward aisle · boundary fitted,,E009 E122,1,E,5.38,4.43,E
+X1802,door,Port forward WC bank,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,0.86,E123 E008,1,E,6.2825,-4.92,E
+X1803,door,Port forward washbasins,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,0.86,E124 E008,1,E,8.1475,-4.92,E
+X1804,door,Forward washroom and WC bank,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,0.86,E007 E122,1,E,2.245,4.92,E
+X1805,door,Starboard forward WC bank,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,0.86,E125 E009,1,E,6.2825,4.92,E
+X1806,door,Starboard forward washbasins,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,0.86,E126 E009,1,E,8.1475,4.92,E

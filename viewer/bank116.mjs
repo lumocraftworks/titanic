@@ -1,3 +1,5 @@
+import {marks461} from './marks461.mjs'
+import original244 from '../exterior/ports244.json' with {type:'json'}
 import e259 from '../exterior/ports259.json' with {type:'json'}
 import fg260 from '../exterior/ports260.json' with {type:'json'}
 import e263 from '../exterior/ports263.json' with {type:'json'}
@@ -15,6 +17,11 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {floor,nav} from './walk.js'
 
+const fitted461=marks461.map(([,k,s,,,,room])=>{
+ const mark=original244.find(([hand,t,,D,band])=>hand===k&&t===s&&D===.30&&band==='E')
+ assert(mark)
+ return {mark,room}
+})
 const liningPorts=[...de245,...fg246,...de250,...fg251,...fg255,...e259,...fg260,...e263,...fg264]
 export async function inspectBank(level,ids,regions,margin=.2){
  const parts=new Map()
@@ -93,7 +100,9 @@ export async function inspectBank(level,ids,regions,margin=.2){
       Math.abs(+row[sign<0?5:4]-line-sign*.08)<.0001&&+row[6]<r&&+row[7]>l)
     // R36-283 adjoins the end of Scotland Road. The 33 mm gap there
     // lets the same 40 mm origin measure the near face of its wall.
-    const double=!across&&((i===283&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
+    // The stepped aft return of 209 ends at 5.27 m. Its main box
+    // alone no longer identifies the paired bulkhead ahead of 210.
+    const double=!across&&(((i===283||i===210)&&sign<0)||engineer||pair||(level==='E'&&[122.39,159.59].includes(line))||[188.06,55.82,56,78.92,79,140.08,122.38,139.36,119,118.92,6.52,6.6,6.56,6.64,22.08,189.21,189.3,22.1764,187.98,16.81,16.89,198.32,198.40,183.47,183.55,188.82,188.90].includes(line))
     // The starboard wall of the G stores alley is still port of centre.
     // The N centreline pair opens on its outboard faces.
     const entry=across===side&&sign===(side?(cold||level==='N'||i>=305&&i<=311?(x===l?-1:1):-hand):-dir)
@@ -138,10 +147,12 @@ export async function inspectBank(level,ids,regions,margin=.2){
             // Only a registered opening may interrupt a lining. Require its
             // pane and check the original face both above and below the bore.
             const z=floor(X+dx*offset,-S,level)+h
-            const port=liningPorts.find(([hand,s,y,D,,,,r=.383*D,shift=0])=>hand===Math.sign(X)&&Math.hypot(s+shift-S,y-z)<=r+.001)
+            const atGap=([hand,s,y,D,,,,r=.383*D,shift=0])=>hand===Math.sign(X)&&Math.hypot(s+shift-S,y-z)<=r+.001
+            const extra=fitted461.find(({mark,room})=>i===room&&atGap(mark))
+            const port=extra?.mark??liningPorts.find(atGap)
             assert(port,[id,'unexpected gap',X,S,z])
             const [hand,,y,D,,,,,shift=0]=port
-            const ray=new Raycaster(new Vector3(X,z,S-shift),new Vector3(hand,0,0),0,1.6)
+            const ray=new Raycaster(new Vector3(X,z,S-shift),new Vector3(hand,0,0),0,extra?2.15:1.6)
             assert(ray.intersectObject(parts.get('shell.Lights.glass'),false).length,[id,'missing glass',S])
             for(const v of [-.46,.46])check(checkFace(h+y-z+v*D),Math.abs(offset)-half,'partition')
           }else check(distance,Math.abs(offset)-half,'partition')

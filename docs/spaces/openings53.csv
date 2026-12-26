@@ -446,9 +446,7 @@ X812,Moving assembly,C,198.96,3.54,Third-class after entrance,C070 C068,model,40
 X819,Moving assembly,D,152.72,8.16,Isolation ward,D080 D043,model · comparative service fit inferred,405,ServiceLeaf,,No reflected match
 X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D085 D201,Comparative D plate · cross passage entrance · axis and swing estimated,1517,TandemLeaf331,,No reflected match
 X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1518,TandemLeaf331,,No reflected match
-X824,Estimated access reservation,E,-1.9566,-3,Firemen’s stair and hatch trunk,E006 E005,inferred,,,X825,Check both openings
-X825,Estimated access reservation,E,-1.9566,3,Firemen’s stair and hatch trunk,E006 E007,inferred,,,X824,Check both openings
-X826,Estimated access reservation,E,12.96,-8.0,Third-class forward lavatories · port,E008 E010,inferred,,,,No reflected match
+X824,Moving assembly,E,-4.2,-2.93,Seamen’s quarters,E006 E005,Inquiry · 44 seamen · comparative E · partition and paired berths inferred,970,LowerLeaf,,No reflected match
 X827,Moving assembly,E,12.9114,8.88,E Deck · Starboard gangway compartment,E010 E089,Comparative E · starboard doorway · position and swing inferred,1541,LowerLeaf,,No reflected match
 X828,Moving assembly,E,20.85,-7.0754,Petty officers,E022 E011,inferred,846,LowerLeaf,,No reflected match
 X829,Moving assembly,E,28.56,-7.0754,Deck crew and mess,E023 E011,model · representative service entrance inferred,848,LowerLeaf,,No reflected match
@@ -1008,3 +1006,8 @@ X1794,Moving assembly,G,-11.73,-2.93,Leading firemen · port,G002 G072,Inquiry G
 X1795,Moving assembly,G,-11.73,2.93,Greasers · starboard,G003 G072,Inquiry G · Q4928 · starboard stated · comparative G · partition and fit estimated,1063,LowerLeaf,X1794,Matching families
 X1796,Moving assembly,G,-10.49,-2.91,Port crew wash place,G073 G072,Comparative G · service bays · wash places and equipment inferred,1586,LowerLeaf,X1797,Matching families
 X1797,Moving assembly,G,-10.49,2.91,Starboard crew wash place,G074 G072,Comparative G · service bays · wash places and equipment inferred,1587,LowerLeaf,X1796,Matching families
+X1802,Moving assembly,E,6.2825,-4.92,Port forward WC bank,E123 E008,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,971,LowerLeaf,X1805,Matching families
+X1803,Moving assembly,E,8.1475,-4.92,Port forward washbasins,E124 E008,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,972,LowerLeaf,X1806,Matching families
+X1804,Moving assembly,E,2.245,4.92,Forward washroom and WC bank,E007 E122,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,973,LowerLeaf,,No reflected match
+X1805,Moving assembly,E,6.2825,4.92,Starboard forward WC bank,E125 E009,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,974,LowerLeaf,X1802,Matching families
+X1806,Moving assembly,E,8.1475,4.92,Starboard forward washbasins,E126 E009,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted,975,LowerLeaf,X1803,Matching families

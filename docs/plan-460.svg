@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 715" role="img" aria-labelledby="title desc">
+<title id="title">E Deck · Room for 44 seamen</title>
+<desc id="desc">The crew room follows the port wall of No. 2 hatch and extends to the centreline ahead of the hatch. The route comes from the starboard stairs through a new opening in the inboard wall, then turns aft through the seamen’s door. Six original berth stacks and sixteen additional trial stacks are distinguished by colour.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a}.title{font-size:28px;font-weight:700}.sub{font-size:21px;font-weight:650}.mid{text-anchor:middle}.green{fill:#075e52;font-weight:650}.small{font-size:14px}
+</style>
+<rect width="1250" height="715" fill="#faf9f3"/>
+<text class="title" x="38" y="46">E Deck · The seamen’s entrance beside No. 2 hatch</text>
+<text x="38" y="79">Bow above · Port left · 36 px/m · Room boundaries and bunks fitted</text>
+<g transform="translate(400 335) scale(36)">
+ <path fill="#f2e6d0" d="M-8.40-4.20H0V.115H-3.42V5.27H-8.68V-.78H-8.40Z"/>
+ <path fill="#dcece6" d="M-3.8-5.58H3.29V-6.46H7.31V-.78H4.92V7.21H-4.92V5.27H-3.42V5.38H3.42V-.78H3.29V-4.20H-3.8Z"/>
+ <rect x="-3.42" y=".115" width="6.84" height="5.265" fill="#dde3e3"/>
+ <rect x="-3.048" y=".1754" width="6.096" height="5.0292" stroke="#819099" stroke-width=".035" stroke-dasharray=".16 .1" fill="none"/>
+ <g fill="none" stroke="#19384a" stroke-width=".074">
+  <path d="M-3.36-4.20H-8.40V-.78H-8.68V5.27H-3.42V5.38H3.42V-.78M-2.50-4.20H3.29M0-4.2V.115H-3.42V5.27"/>
+  <path d="M-3.8-4.2V-5.58H3.29V-6.46H7.31V-.78H4.81M3.29-4.20V-.78H3.73M4.92-.78V1.815M4.92 2.675V5.27"/>
+ </g>
+ <path stroke="#486577" stroke-width=".055" fill="none" d="M4.57-4.67H7.07V-2.18H4.57ZM5.82-4.67V-2.18M4.57-4.39H7.07M4.57-4.11H7.07M4.57-3.83H7.07M4.57-3.55H7.07M4.57-3.27H7.07M4.57-2.99H7.07M4.57-2.71H7.07M4.57-2.43H7.07"/>
+ <g stroke-width="1.95">
+  <path id="six" stroke="#466984" d="M-7.59-.675V-.035M-7.59.615V1.255M-7.59 1.28V1.92M-7.59 2.57V3.21M-7.59 3.235V3.875M-7.59 4.525V5.165"/>
+  <path stroke="#ab6f3b" d="M-4.46-.675V-.035M-4.46.615V1.255M-4.46 1.28V1.92M-4.46 2.57V3.21M-4.46 3.235V3.875M-4.46 4.525V5.165M-1.25-.97V-.33"/>
+  <path id="three" stroke="#ab6f3b" d="M-7.30-4.13V-3.49M-7.30-2.88V-2.24M-7.30-2.22V-1.58"/>
+  <use href="#three" x="2.84"/><use href="#three" x="6.05"/>
+ </g>
+ <path stroke="#00745d" stroke-dasharray=".19 .10" stroke-width=".11" fill="none" d="M4.2 6.29V-5.19H-2.93V-3.185H-5.90V2.245H-8.28"/>
+ <circle cx="-8.28" cy="2.245" r=".13" fill="#00745d"/>
+</g>
+<g class="mid">
+ <text x="355" y="128" class="green">Forward approach</text>
+ <text x="400" y="426">No. 2 hatch</text>
+ <text x="400" y="450">E120</text>
+ <text x="592" y="137">Stairs</text>
+ <text x="365" y="603">Crossing toward the forward lavatories</text>
+</g>
+<path stroke="#19384a" stroke-width="2" d="M87 652H231M87 644V660M159 644V660M231 644V660"/>
+<text x="82" y="684">0</text><text x="154" y="684">2</text><text x="226" y="684">4 m</text>
+<path d="M702 100V672" stroke="#c1cecc"/>
+<g transform="translate(742 0)">
+ <text class="sub" y="139">22 trial stacks · 44 places</text>
+ <rect y="168" width="32" height="13" fill="#466984"/>
+ <text x="48" y="180">Six original stacks from study 171</text>
+ <rect y="202" width="32" height="13" fill="#ab6f3b"/>
+ <text x="48" y="214">Sixteen additional stacks</text>
+ <text y="260">The inquiry establishes the room’s capacity.</text>
+ <text y="284">The two-tier pattern and pillow direction are</text>
+ <text y="308">estimates. Individual bunks remain unassigned.</text>
+ <text class="sub green" y="375">From the starboard stairs</text>
+ <text y="410">Follow the dashed line forward and turn to port</text>
+ <text y="434">through the stair lining. The entrance faces</text>
+ <text y="458">forward, close to the inboard edge of the row</text>
+ <text y="482">of bunks alongside the hatch.</text>
+ <text class="sub" y="547">What remains open</text>
+ <text y="582">The passage connecting the door to the stairs</text>
+ <text y="606">is provisional. The small spaces ahead of the</text>
+ <text y="630">hatch need separate investigation.</text>
+</g>
+</svg>

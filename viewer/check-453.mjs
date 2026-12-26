@@ -1,5 +1,5 @@
 import {verifyWatch} from './sightlines457.mjs'
-verifyWatch({
+await verifyWatch({
  study:453,band:'F',forwardFace:3.843,expected:[2,68,1275,612,11],
  lowEyes:[75,76],
  assignment(s,k){

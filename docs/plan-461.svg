@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1020 744">
+<title id="title">E Deck · A transverse divider crosses light 202</title>
+<desc id="desc">Plan detail of the former divider clipping the starboard opening beside light 202. A 105 millimetre shift aft clears both pairs. The profile stations of fourteen lights are shown below with standing and seated sightline results.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#18364b;text-anchor:middle}.b{font-weight:650}.s{font-size:14px}</style>
+<rect width="1020" height="744" fill="#fbfaf5"/>
+<text x="510" y="40" class="b" style="font-size:26px">E Deck · Clearing the divider at light 202</text>
+<text x="510" y="70">Plan detail at the inner wall  ·  Bow to the left  ·  Station increases aft</text>
+<rect x="95" y="115" width="830" height="225" rx="4" fill="#e5eee9"/>
+<rect x="95" y="282" width="830" height="58" fill="#385a6c"/>
+<rect x="297" y="278" width="166" height="66" fill="#fbfaf5"/>
+<path d="M297 339 V282 H275 M463 339 V282 H485" stroke="#127064" stroke-width="6" fill="none"/>
+<rect x="441" y="115" width="58" height="167" stroke="#b45428" stroke-dasharray="6 3" stroke-width="2" fill="#f5dac4" fill-opacity=".75"/>
+<rect x="523" y="115" width="58" height="167" fill="#385a6c"/>
+<path d="M380 220v124" stroke="#127064" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M470 147h82m-82 -7v14m82 -14v14" stroke="#102e47" stroke-width="2"/>
+<text x="512" y="104" class="b">105 mm aft</text>
+<text x="260" y="155" class="b">Previous divider · 7.215 m</text>
+<text x="260" y="180">78 mm from the light axis</text>
+<path d="M362 159l85 40" stroke="#a94e2a" stroke-width="1.5"/>
+<text x="753" y="155" class="b">Fitted divider · 7.320 m</text>
+<text x="753" y="180">183 mm from the light axis</text>
+<path d="M653 159l-78 40" stroke="#385a6c" stroke-width="1.5"/>
+<text x="240" y="249">Starboard WC bank</text>
+<text x="735" y="249">Washbasins</text>
+<text x="380" y="367" class="b">202 · 7.100 m</text>
+<text x="510" y="405">The earlier wall crossed the inner opening. The new partition clears the rim and keeps both door centres.</text>
+<path d="M80 430H940" stroke="#b4c4c2"/>
+<text x="510" y="464" class="b" style="font-size:20px">Fourteen lights along the fitted rooms</text>
+<text x="86" y="532" class="b">Port</text>
+<text x="86" y="610" class="b">Starboard</text>
+<path d="M154 527H935 M154 605H935" stroke="#7c929b" stroke-width="2"/>
+
+<circle cx="168.9" cy="527" r="7" fill="#127064"/><text x="168.9" y="508" class="s">136</text>
+<circle cx="219.1" cy="527" r="7" fill="#127064"/><text x="219.1" y="508" class="s">139</text>
+<circle cx="316.4" cy="527" r="7" fill="#127064"/><text x="316.4" y="508" class="s">153</text>
+<circle cx="416.8" cy="527" r="7" fill="#127064"/><text x="416.8" y="508" class="s">166</text>
+<circle cx="416.8" cy="605" r="7" fill="#127064"/><text x="416.8" y="586" class="s">167</text>
+<circle cx="517.0" cy="605" r="7" fill="#127064"/><text x="517.0" y="586" class="s">178</text>
+<circle cx="564.2" cy="527" r="7" fill="#127064"/><text x="564.2" y="508" class="s">180</text>
+<circle cx="614.4" cy="605" r="7" fill="#127064"/><text x="614.4" y="586" class="s">186</text>
+<circle cx="664.5" cy="527" r="7" fill="#127064"/><text x="664.5" y="508" class="s">189</text>
+<circle cx="664.5" cy="605" r="7" fill="#127064"/><text x="664.5" y="586" class="s">192</text>
+<circle cx="818.0" cy="527" r="7" fill="#127064"/><text x="818.0" y="508" class="s">201</text>
+<circle cx="818.0" cy="527" r="12" fill="none" stroke="#b45428" stroke-width="3"/>
+<circle cx="820.9" cy="605" r="7" fill="#127064"/><text x="820.9" y="586" class="s">202</text>
+<circle cx="820.9" cy="605" r="12" fill="none" stroke="#b45428" stroke-width="3"/>
+<circle cx="927.1" cy="527" r="7" fill="#127064"/><text x="927.1" y="508" class="s">210</text>
+<circle cx="927.1" cy="527" r="12" fill="none" stroke="#b45428" stroke-width="3"/>
+<circle cx="927.1" cy="605" r="7" fill="#127064"/><text x="927.1" y="586" class="s">211</text>
+<circle cx="927.1" cy="605" r="12" fill="none" stroke="#b45428" stroke-width="3"/>
+<circle cx="211" cy="657" r="7" fill="#127064"/><text x="296" y="663">Standing view</text>
+<circle cx="506" cy="657" r="12" fill="none" stroke="#b45428" stroke-width="3"/><circle cx="506" cy="657" r="7" fill="#127064"/>
+<text x="676" y="663">Standing and seated views</text>
+<text x="510" y="711">Numbers are profile IDs. The divider position is a model fit. Sleeve trim and fixtures are simplified.</text></svg>

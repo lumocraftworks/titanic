@@ -106,6 +106,10 @@ export async function inventory(atlas){
      const wing=atlas.spaces.find(o=>o.id===(x<0?'E003':'E004'))
      boxes.push(wing.returnBox,wing.aftBox,wing.thirdBox)
    }
+   if(id==='R36-209'){
+     const space=atlas.spaces.find(o=>o.id==='E005')
+     boxes.push(space.returnBox,space.aftBox)
+   }
    if(id==='R36-295')boxes.push(atlas.spaces.find(o=>o.id==='F002').box)
    if(['R36-335','R36-336'].includes(id))boxes.push(atlas.spaces.find(o=>o.id===(x<0?'F087':'F088')).returnBox)
    const watch456=['R36-296','R36-297'].includes(id)
@@ -114,6 +118,11 @@ export async function inventory(atlas){
      boxes.push(space.box,space.returnBox)
    }
    const contains=(X,S,w=0,d=0,t=0)=>boxes.some(([A,B,L,R])=>X-w/2>=L-t&&X+w/2<=R+t&&S-d/2>=A-t&&S+d/2<=B+t)
+   // A rectangular stack may cross two open box seams. Check the full
+   // width on every longitudinal slice, including the No. 2 hatch return.
+   const fits460=(X,S,w,d)=>S-d/2>=a-.02&&S+d/2<=5.29&&
+     boxes.every(([A,B,L,R])=>S+d/2<=A+.02||S-d/2>=B-.02||
+       (X-w/2>=L-.02&&X+w/2<=R+.02))
    const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&contains(X,S)):
      [...nav.midFit,...nav.forwardFit,...nav.fit392].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
        .map(([,type,X,S,w,d])=>[k,X,S,w,d,type])
@@ -133,6 +142,11 @@ export async function inventory(atlas){
      probes[2][0]=hand*4.05
      probes.push([hand*3.39,-17.60,hand,0],[-.60,-19.20,-hand,0],
        [-1.38,-16.94,0,-hand],[hand*2.90,boxes[1][0],0,-1])
+   }
+   if(id==='R36-209'){
+     if(!miss([-5.90,b,0,1,true])||!miss([-5.90,.115,0,1,true]))flags.push('Wall review')
+     probes[3]=[-5.90,5.27,0,1]
+     probes.push([-1.6,.115,0,1],[-8.68,2,-1,0],[-3.42,2,1,0])
    }
    if(id==='R36-295'){
      if(!miss([-2.93,a,0,-1,true]))flags.push('Wall review')
@@ -169,13 +183,15 @@ export async function inventory(atlas){
    if(hit(x,h+1.45,s,0,1,0,2.45)==null)flags.push('Ceiling review')
    if(hit(x,h+.16,s,0,-1,0,.34)==null)flags.push('Floor review')
    for(const [i,[,X,S,w,d]] of fixtures.entries()){
-     if(!contains(X,S,w,d,.02)||
+     if(!(id==='R36-209'?fits460(X,S,w,d):contains(X,S,w,d,.02))||
         fixtures.slice(i+1).some(([,U,V,W,D])=>Math.abs(U-X)<(w+W)/2-.02&&Math.abs(V-S)<(d+D)/2-.02)){
        flags.push('Footprint review')
        break
      }
    }
-   const grade=['R36-337','R36-338'].includes(id)?'Comparative G · wash place proposed':
+   const grade=id==='R36-209'?'Inquiry · 44 seamen · tier positions estimated':
+     /^R36-21[0-4]$/.test(id)?'Comparative E · sanitary equipment estimated':
+     ['R36-337','R36-338'].includes(id)?'Comparative G · wash place proposed':
      id==='R36-295'?'Inquiry · third watch · fitted positions':
      id==='R36-334'?'Comparative F · crew annex · assignment unresolved':
      ['R36-335','R36-336'].includes(id)?'Comparative F · WC count and fit inferred':

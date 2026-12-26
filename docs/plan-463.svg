@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" font-family="system-ui,sans-serif" fill="#152f40">
+<title>Whole stern download in Brotli bytes</title>
+<rect width="840" height="330" fill="#f8f5eb"/>
+<text x="36" y="45" font-size="24" font-weight="bold">Stern · all heights combined</text>
+<g font-size="16"><text x="36" y="86">Original · 3,322,202</text><text x="36" y="156">Split and normal-packed · 3,111,680</text><text x="36" y="226">With Meshopt · 1,287,777</text>
+<path fill="#73838c" d="M36 94h760v24H36zM36 164h711.85v24H36z"/>
+<path fill="#164563" d="M36 234h185.36v24H36z"/><path fill="#278482" d="M221.36 234h50.97v24h-50.97z"/><path fill="#bf7b32" d="M272.33 234h29.36v24h-29.36z"/><path fill="#843e47" d="M301.69 234h28.90v24h-28.90z"/>
+<text y="300"><tspan x="36" fill="#164563">■ Main</tspan><tspan x="168" fill="#278482">■ Cabins</tspan><tspan x="308" fill="#985619">■ Lower</tspan><tspan x="442" fill="#843e47">■ Hold</tspan></text></g></svg>

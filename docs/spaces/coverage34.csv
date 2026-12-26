@@ -326,11 +326,11 @@ E001,E,Forepeak stores,sampled,E,1.22,-27.58
 E002,E,Trimmers’ watch · forward,sampled,E,-0.0,-21.829
 E003,E,Trimmers’ watch · port,sampled,E,-3.862,-12.695
 E004,E,Trimmers’ watch · starboard,sampled,E,3.862,-12.695
-E005,E,Seamen’s quarters,sampled,E,-4.43,4.806
-E006,E,Firemen’s stair and hatch trunk,sampled,E,-2.745,-0.32
-E007,E,Crew washrooms and lavatories,sampled,E,5.183,-5.46
-E008,E,Third-class forward lavatories · port,sampled,E,-5.703,10.439
-E009,E,Third-class forward lavatories · starboard,sampled,E,4.43,10.978
+E005,E,Seamen’s quarters,sampled,E,-2.93,-4.015
+E006,E,Forward approach to seamen’s quarters,sampled,E,3.097,-5.19
+E007,E,Forward washroom and WC bank,sampled,E,5.102,2.245
+E008,E,Forward lavatory approach · port,sampled,E,-5.703,10.439
+E009,E,Forward lavatory approach · starboard,sampled,E,4.43,10.978
 E010,E,Forward cross passage and gangways,sampled,E,-5.703,13.432
 E011,E,Working passage 15.7,sampled,E,-5.78,115.834
 E012,E,Working passage 122.5,sampled,E,-5.78,122.667
@@ -1145,3 +1145,10 @@ G071,G,No. 1 hatch clearance,void,,,
 G072,G,Firemen’s spiral landing,sampled,g,0,-11.29
 G073,G,Port crew wash place,sampled,g,-2.91,-10.32
 G074,G,Starboard crew wash place,sampled,g,2.91,-10.32
+E120,E,No. 2 hatch clearance,void,,,
+E121,E,Third-class stair landing,sampled,E,5.183,-5.46
+E122,E,Aisle beside No. 2 hatch,sampled,E,4.23,-0.548
+E123,E,Port forward WC bank,sampled,E,-5.129,6.283
+E124,E,Port forward washbasins,sampled,E,-5.075,8.148
+E125,E,Starboard forward WC bank,sampled,E,5.129,6.283
+E126,E,Starboard forward washbasins,sampled,E,5.075,8.148

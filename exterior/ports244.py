@@ -21,6 +21,17 @@ def collars(q,skin,register,sheer):
             (5.753,(-14.55 if k<0 else -14.50,-12.35,-10.85 if k<0 else -10.80,-9.30))
         ):
             for station in stations:watches[k,station]=face
+    # 461. Leave the third-class stairs and possible outboard cabins
+    # alone. Only join marks opposite a fitted E Deck room lining.
+    seamen={}
+    for k,face,stations in (
+        (-1,8.363,(-3.95,-3.10,-1.45)),
+        (-1,8.643,(.25,2.75,4.45)),
+        (1,8.643,(.25,1.95,3.60,4.45)),
+        (-1,9.903,(7.05,8.90)),
+        (1,9.903,(7.10,8.90)),
+    ):
+        for station in stations:seamen[k,station]=face
     # 453. The hatch flanks have unequal runs and two larger low lights.
     # Keep each recorded diameter and height on its own side.
     firemen={
@@ -52,6 +63,9 @@ def collars(q,skin,register,sheer):
         if band=='E' and (hand,s) in watches:
             assert note=='clear' and d==.25
             face=watches.pop((hand,s))
+        if band=='E' and (hand,s) in seamen:
+            assert note=='clear' and d==.30
+            face=seamen.pop((hand,s))
         for deck,schedule,forward in [('F',firemen,3.843),('G',lower_crew,3.353)]:
             if band==deck and s in schedule[hand]:
                 expected=schedule[hand].pop(s)
@@ -59,6 +73,7 @@ def collars(q,skin,register,sheer):
                 face=forward if s< -16.27 else 4.633
         prepared.append(row+[face])
     assert not watches,watches
+    assert not seamen,seamen
     assert not any(firemen.values()),firemen
     assert not any(lower_crew.values()),lower_crew
     assert sum(r[-1]==12.313 for r in prepared)==6

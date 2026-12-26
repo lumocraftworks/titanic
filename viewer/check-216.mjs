@@ -29,8 +29,15 @@ const estimated=new Set(read('openings53').filter(l=>l.includes(',Estimated acce
 const fitted=audit.filter(l=>l.endsWith('Operable compartment door · study 409'))
 assert.deepEqual(fitted.map(row=>row.split(',')[0]),['X827'])
 assert(read('openings53').some(l=>l.startsWith('X827,Moving assembly,')&&l.includes(',E010 E089,')))
-const proposed=audit.filter(l=>l.split(',')[3]==='door'&&!fitted.includes(l))
-assert.equal(proposed.length,22)
+const seamen=audit.find(l=>l.startsWith('X824,'))
+assert(seamen.endsWith('Operable seamen’s door · study 460'))
+assert(read('openings53').some(l=>l.startsWith('X824,Moving assembly,')&&l.includes(',E006 E005,')))
+for(const prefix of ['X825,open edge,','X826,review,']){
+ assert(read('access').some(l=>l.startsWith(prefix)))
+ assert(audit.some(l=>l.startsWith(prefix.replace(',',',1,E,'))))
+}
+const proposed=audit.filter(l=>l.split(',')[3]==='door'&&!fitted.includes(l)&&l!==seamen)
+assert.equal(proposed.length,19)
 assert(audit.some(l=>l.startsWith("X1068,1,E,review,")&&l.endsWith("Closed wall · study 413")))
 assert(read("access").some(l=>l.startsWith("X1068,review,")))
 const strip=audit.find(l=>l.startsWith('X1075,'))

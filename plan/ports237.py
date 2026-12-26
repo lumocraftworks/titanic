@@ -32,9 +32,9 @@ for group in groups:
         # its forward return alongside the narrow central passage.
         if room['id'] in ('E003','E004') and s < a:
             a, b, l, r = room['returnBox']
-        # 453, 457. The F port arm and both G watches continue aft
-        # beside the first hatch. G has a short step before the flank.
-        if room['id'] in ('F002','G002','G003') and s > b:
+        # 453, 457, 461. Forward crew quarters wrap around hatch casings.
+        # E and G have a short step before the flank.
+        if room['id'] in ('E005','F002','G002','G003') and s > b:
             a, b, l, r = room['returnBox']
             if s > b and 'aftBox' in room:
                 a, b, l, r = room['aftBox']

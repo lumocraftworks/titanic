@@ -30,6 +30,8 @@ Every one of the fourteen panes had an unbroken wall behind it. Each now has a p
 
 ## Keeping the count reproducible
 
-The [original survey](spaces/lining433.csv) recorded six hits at the old room walls and six alongside the hatch and landing. The last two, 98 and 104, fell beyond its 2.25 m limit. Those two additional fixes do not reduce the old count. After [453](sprint453.md) and the twelve closures here, **183 observations remain**. Of these, 42 on E, 50 on F and 37 on G match room walls. The other 54 need individual inspection.
+The [original survey](spaces/lining433.csv) recorded six hits at the old room walls and six alongside the hatch and landing. The last two, 98 and 104, fell beyond its 2.25 m limit. Those two additional fixes do not reduce the old count. After [453](sprint453.md) and the twelve closures here, 183 observations remained at this stage. Of these, 42 on E, 50 on F and 37 on G match room walls. The other 54 need individual inspection.
+
+[Study 461](sprint461.md) subsequently cleared eleven E Deck observations, leaving 172.
 
 Run `node viewer/check-457.mjs` after export. It verifies 1,036 two-way rays, 504 rim and wall samples, fourteen standing aims, 56 checks with individual doors open, and 5,628 vertical sightline samples. Use `--write457` to refresh the register. [The shared F and G test](../viewer/sightlines457.mjs) loads the shell and both bow packs. Run `node viewer/check-453.mjs` for F, `node viewer/check-244.mjs` for the 530 through ports and `node viewer/check-433.mjs` for the original observations.

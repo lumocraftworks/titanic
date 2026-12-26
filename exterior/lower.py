@@ -207,7 +207,15 @@ def lower_bank(q,routes,box,deck,panel,barrier,level,c,n,u,v,stop,run):
             deck(l,lo,hi,L,R)
             barrier(l,c-1.22,c+1.22,min(u,v)+.21,max(u,v)-.21)
         for x in [L,R]:
-            if l=='E' and u>0 and abs(x)<4:
+            if l=='E' and u<0 and x==L:
+                # Leave a transverse entrance to the seamen’s passage.
+                from seamen171 import APPROACH
+                a,b=APPROACH
+                for start,end in [(lo,a),(b,hi)]:
+                    panel(x,start,end,.08,z,h)
+                    barrier(l,x-.04,x+.04,start,end)
+                panel(x,a,b,.08,z+2.10,h-2.10)
+            elif l=='E' and u>0 and abs(x)<4:
                 panel(x,lo,13.80,.08,z,h)
                 panel(x,14.99,hi,.08,z,h)
                 panel(x,13.8,14.99,.08,z+2.09,h-2.09)

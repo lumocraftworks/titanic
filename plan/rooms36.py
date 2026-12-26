@@ -4,7 +4,7 @@ from itertools import combinations
 from build import boundary,nav,out
 from access import LEVELS
 from chart448 import WATCH,WASH
-import chart452,chart456
+import chart452,chart456,chart460,chart462
 
 rooms=nav['lowerRooms']
 doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d.get('secondary') and not d['label'].endswith('Service division') and d['label']!='G Deck · Baggage service']
@@ -34,6 +34,8 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
         basis='White Star 004 · inboard '+('stewardess' if i==331 else 'cabin number')+' · geometry inferred'
     elif 137<=i<=140:
         basis='Inquiry · allocation unresolved · direct room inferred'
+    if i==209:basis=chart460.ROOM
+    if 210<=i<=214:basis=chart462.ROOM
     if 292<=i<=294:basis=WATCH
     if i in (296,297):basis=chart456.watch(i==296)
     if i in (337,338):basis=chart456.WASH

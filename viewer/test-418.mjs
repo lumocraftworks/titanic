@@ -4,15 +4,16 @@ import {chromium} from 'playwright'
 import {build} from 'esbuild'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {coded418,hold447,cabins455,forward459} from './codec418.mjs'
+import {coded418,hold447,cabins455,forward459,stern463} from './codec418.mjs'
 import {verifyShell,packShell} from './pack-shell.mjs'
 import {packNormals} from './pack-normals.mjs'
 const stern=process.argv.includes('--stern-trial')
 const trial=stern||process.argv.includes('--trial447'),hold=trial||process.argv.includes('--hold')
 const cabins=process.argv.includes('--cabins455')
 const fore=process.argv.includes('--forward459')
-const selected=stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
-const extended=hold||cabins||fore,warm=extended?4:1,runs=extended?20:5
+const split=process.argv.includes('--stern463')
+const selected=split?stern463:stern?['stern']:fore?forward459:cabins?cabins455:hold?hold447:coded418
+const extended=hold||cabins||fore||split,warm=extended?4:1,runs=extended?20:5
 const sources=new Map()
 for(const name of selected){
  const path=name+'.glb'

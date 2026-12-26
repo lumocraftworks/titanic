@@ -1,4 +1,4 @@
-// Test the whole stepped F and G watch banks from the actual lining to the sea.
+// Test the whole stepped forward crew spaces from the actual lining to the sea.
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {DoubleSide,Vector3,Raycaster} from 'three'
@@ -10,48 +10,50 @@ import {doorSystem} from './doors.js'
 
 const csv=file=>readFileSync('docs/spaces/'+file+'.csv','utf8').trim().split('\n').slice(1).map(line=>line.split(','))
 const panes=csv('windows28'),ports=csv('ports237'),previous=csv('lining433')
-const objects=[]
-for(const pack of ['shell','bow','fine-bow']){
- const b=readFileSync('dist/form/'+pack+'.glb')
- const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')
- scene.updateMatrixWorld(true)
- scene.traverse(m=>{
-   if(!m.isMesh)return
-   const g=m.geometry
-   g.computeBoundingBox()
-   const {min,max}=g.boundingBox.clone().applyMatrix4(m.matrixWorld)
-   if(max.y< -14||min.y> -5||max.z< -26||min.z> -9) return
-   glaze219(m)
-   m.material.side=DoubleSide
-   g.boundsTree=new MeshBVH(g,{indirect:true})
-   m.raycast=acceleratedRaycast
-   objects.push(m)
- })
+async function meshes(extra){
+ const objects=[]
+ for(const pack of ['shell','bow','fine-bow',...extra]){
+  const b=readFileSync('dist/form/'+pack+'.glb')
+  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'')
+  scene.updateMatrixWorld(true)
+  scene.traverse(m=>{
+    if(!m.isMesh)return
+    const g=m.geometry
+    g.computeBoundingBox()
+    const {min,max}=g.boundingBox.clone().applyMatrix4(m.matrixWorld)
+    if(max.y< -14||min.y> -5||max.z< -26||min.z> (extra.length?9.25:-9)) return
+    glaze219(m)
+    m.material.side=DoubleSide
+    g.boundsTree=new MeshBVH(g,{indirect:true})
+    m.raycast=acceleratedRaycast
+    objects.push(m)
+  })
+ }
+ return (a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
 }
-const cast=(a,b)=>new Raycaster(a,b.clone().sub(a).normalize(),0,a.distanceTo(b)).intersectObjects(objects,false)
 const name=hit=>hit.object.userData.name||hit.object.parent.userData.name
 const doors=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 useDoorCollision(doors.blocks)
 // Each row gives id, hand, station, diameter (mm), absolute eye x,
 // vertical aim (mm), optional eye station offset and aft aim (mm).
-export function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false}){
- const level=band.toLowerCase()
- const nearby=doors.leaves.filter(d=>d.level===level&&d.s< -9&&d.s> -12)
- assert.equal(nearby.length,4)
+export async function verifyWatch({study,band,forwardFace,expected,assignment,marks,lowEyes=[],scan=false,extra=[],wallFactor=1.24,seatedAims=[],doorsAt,level=band.toLowerCase()}){
+ const cast=await meshes(extra)
+ const nearby=doors.leaves.filter(d=>d.level===level&&(doorsAt?doorsAt(d):d.s< -9&&d.s> -12))
+ assert.equal(nearby.length,expected[1]/marks.length)
  const table=['id,side,station_m,atlas,room,prior_state,diameter_mm,lining_x,glass_x,eye,eye_x,eye_station,aim_aft_mm,aim_up_mm']
  if(scan)table[0]+=',clear_min_mm,clear_max_mm,standing_samples,seated_samples'
  let seated=0,open=0,rays=0,edges=0,relieved=0
  for(const [id,k,s,D,u,up,ds=0,aft=0] of marks){
   const [deck,side,station,X,Z,,,d,mesh]=panes[id-1]
   const [,,,,,atlas,,,,review]=ports.find(row=>+row[0]===id)
-  const forward=s< -16.27,face=forward?forwardFace:4.633
-  const [owner,room]=assignment(s,k)
+  const forward=s< -16.27
+  const [owner,room,face=forward?forwardFace:4.633,matched=forward,added=false]=assignment(s,k,id)
   assert.deepEqual([deck,side,+station,+d,mesh,atlas,review],[band,k<0?'port':'starboard',s,D/1000,'shell.Lights.glass',owner,'Recessed through port'],id)
   const old=previous.find(row=>+row[0]===id)
   if(old){
-    assert.deepEqual([old[6],old[11]],[(k*(face+.074)).toFixed(3),forward?room:''],id)
+    assert.deepEqual([old[6],old[11]],[(k*(face+.074)).toFixed(3),matched?room:''],id)
     relieved++
-  }else assert(k*X-(face+.074)>2.25,id)
+  }else if(!added)assert(k*X-(face+.074)>2.25,id)
   const point=(x,t=0,v=0)=>new Vector3(x*k,+Z+v,s+t)
   const check=(a,b)=>{
     const hits=cast(a,b)
@@ -67,7 +69,7 @@ export function verifyWatch({study,band,forwardFace,expected,assignment,marks,lo
     if(i===36)continue
     const rim=cast(at(face-.04,1.07),at(face+.003,1.07))
     assert(rim.some(h=>name(h).endsWith('.Port244.'+band+'.buff')&&Math.abs(k*h.point.x-face+.008)<.001),[id,i,'rim'])
-    const wall=cast(at(face-.04,1.24),at(face+.105,1.24)).filter(h=>name(h)==='shell.chalk')
+    const wall=cast(at(face-.04,wallFactor),at(face+.105,wallFactor)).filter(h=>name(h)==='shell.chalk')
     for(const x of [face,face+.074])assert(wall.some(h=>Math.abs(k*h.point.x-x)<.001),[id,i,x,'wall'])
     edges++
   }
@@ -76,6 +78,10 @@ export function verifyWatch({study,band,forwardFace,expected,assignment,marks,lo
   const eye=new Vector3(eyeX,floor(eyeX,-t,level)+(low?p.seated:p.standing),t)
   assert(clear(eyeX,-t,level),[id,'closed',eyeX,t])
   check(eye,point(k*X,aft/1000,up/1000).lerp(eye,-.04))
+  if(seatedAims.includes(id)){
+    const e=new Vector3(eyeX,floor(eyeX,-t,level)+p.seated,t)
+    check(e,point(k*X,0,.070).lerp(e,-.04))
+  }
   // With the leaf swung open, there must still be room to stand or sit.
   for(const door of nearby){
     assert(doors.set(door,true));doors.advance(1)
@@ -100,11 +106,11 @@ export function verifyWatch({study,band,forwardFace,expected,assignment,marks,lo
     assert(high.includes(up)&&high.length>=5,id)
     slice.push(high[0],high.at(-1),high.length,low.length)
   }
-  table.push([id,side,s.toFixed(2),atlas,room,old?forward?'433 matched':'433 unmatched':'beyond survey',D,k*face,X,low?'seated':'standing',eyeX,t.toFixed(2),aft,up,...slice].join(','))
+  table.push([id,side,s.toFixed(2),atlas,room,old?matched?'433 matched':'433 unmatched':added?'new lining':'beyond survey',D,k*face,X,low?'seated':'standing',eyeX,t.toFixed(2),aft,up,...slice].join(','))
  }
  assert.deepEqual([seated,open,rays,edges,relieved],expected)
  const file='docs/spaces/sightlines'+study+'.csv',data=table.join('\n')+'\n'
  if(process.argv.includes('--write'+study))writeFileSync(file,data)
  assert.equal(readFileSync(file,'utf8'),data)
- console.log(marks.length,band,'lights,',rays-marks.length,'two-way rays,',edges,'rim and lining checks,',marks.length-seated,'standing and',seated,'seated views,',relieved,'old flags closed')
+ console.log(marks.length,band,'lights,',rays-marks.length-seatedAims.length,'two-way rays,',edges,'rim and lining checks,',marks.length-seated,'standing and',seated+seatedAims.length,'seated views,',relieved,'old flags closed')
 }

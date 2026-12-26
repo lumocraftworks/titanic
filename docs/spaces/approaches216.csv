@@ -56,9 +56,9 @@ X321,1,F,proposed,F044 E011,Forward dining local ladder,inferred,Unconfirmed lin
 X322,1,F,proposed,F047 E011,After dining local ladder,inferred,Unconfirmed link
 X724,1,F,inspection,F025 F075,Basin steps · inspection only,model · fit inferred,Inspection point only
 X725,1,F,inspection,F025 F028,Basin steps · inspection only,model · fit inferred,Inspection point only
-X824,1,E,door,E006 E005,Firemen’s stair and hatch trunk,inferred,Check leaf and adjoining partitions
-X825,1,E,door,E006 E007,Firemen’s stair and hatch trunk,inferred,Check leaf and adjoining partitions
-X826,1,E,door,E008 E010,Third-class forward lavatories · port,inferred,Check leaf and adjoining partitions
+X824,1,E,door,E006 E005,Seamen’s quarters,Comparative E · position and swing inferred,Operable seamen’s door · study 460
+X825,1,E,open edge,E006 E121,Crew passage at forward stairs,Comparative E · position inferred,Open stair approach · study 460
+X826,1,E,review,E008 E010,Port opening beside gangway,Model · solid partition,Closed wall · study 462
 X827,1,E,door,E010 E089,Starboard gangway compartment,Comparative E · position and swing inferred,Operable compartment door · study 409
 X844,1,E,door,E038 E014,Aft service compartment,inferred,Check leaf and adjoining partitions
 X845,1,E,door,E039 E015,Aft service compartment,inferred,Check leaf and adjoining partitions

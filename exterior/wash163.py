@@ -55,20 +55,21 @@ def fit(w):
         t,_=unit('Basin',x,s,.70,.55,dx,ds)
         basin_fittings(t)
 
-    def bank(wall,direction,first):
+    def bank(wall,direction,first,count,pitch):
         # Screens mark a partial row. No unverified stall leaves or through routes.
-        for j in range(4):
-            t,_=unit('Screen',first+(j-.5)*.88,wall+direction*.525,.048,.974,-direction,0)
+        for j in range(count+1):
+            t,_=unit('Screen',first+j*pitch,wall+direction*.525,.048,.974,-direction,0)
             t.box('deck',0,0,.11,.032,.974,1.69,True)
             t.box('deck',0,0,1.8,.048,.974,.034,True)
             t.box('deck',0,.46,.034,.048,.054,1.77,True)
             t.rod('iron',(0,.46,-.024),(0,.46,.164),.021,True)
-        for j in range(3):
-            t,h=unit('Closet',first+j*.88,wall+direction*.43,.48,.78,-direction,0)
+        for j in range(count):
+            t,h=unit('Closet',first+(j+.5)*pitch,wall+direction*.43,.48,.78,-direction,0)
             closet_fittings(t,h)
 
-    bank(5.35,1,6.94)
+    # 462. First screen, fitted positions, pitch. Preserve the door aisle.
+    bank(5.35,1,6.340,5,.700)
     for x in (6.65,7.74,8.83):basin(x,9.08-.312,1,0)
     if w.hand>0:
-        bank(5.27,-1,5.95)
+        bank(5.27,-1,5.045,4,.770)
         for s in (1.02,2.21,3.40):basin(8.68-.312,s,0,-1)

@@ -17,7 +17,7 @@ scene.traverse(o=>{
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const leaves=doors.leaves.filter(d=>d.level==='E'&&['E Deck · Crew washrooms','E Deck · Forward lavatories'].includes(d.label))
 assert.equal(leaves.length,5)
-for(const [kind,count] of [['Basin',9],['Screen',12],['Closet',9]])
+for(const [kind,count] of [['Basin',9],['Screen',17],['Closet',14]])
  assert.equal(nav.wash163.filter(r=>r[5]===kind).length,count)
 for(const [k,X,S,W,L,kind] of nav.wash163){
  const H=floor(X,-S,k)
@@ -50,7 +50,7 @@ useDoorCollision(doors.blocks)
 try{
  for(const door of leaves){
    const {x,s,level:k}=door,hand=Math.sign(x)
-   const fittings=nav.wash163.filter(([,X,S])=>X*hand>0&&(s<5?S<5.27:s<7?S>5.35&&S<7.215:S>7.215))
+   const fittings=nav.wash163.filter(([,X,S])=>X*hand>0&&(s<5?S<5.27:s<7?S>5.35&&S<7.32:S>7.32))
    for(const [,X,S,W,L] of fittings)
      assert(Math.hypot(Math.max(0,Math.abs(door.hx-X)-W/2),Math.max(0,Math.abs(door.hs-S)-L/2))>door.w+.035)
    for(const speed of [1,3,6]){
@@ -93,7 +93,8 @@ try{
    }
  }
 }finally{useDoorCollision(null)}
-console.log('Nine basins, nine closets, 12 screens, 54 approaches and 15 passage returns passed')
+console.log('Nine basins, 14 closets, 17 screens, 69 approaches and 15 passage returns passed')
 
 import {inspectBank} from './bank116.mjs'
-await inspectBank('E',[209,210,211,212,213,214],['well'])
+// Study 460 checks the stepped seamen’s room separately.
+await inspectBank('E',[210,211,212,213,214],['well'])

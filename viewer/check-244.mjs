@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {DoubleSide,Vector3,Raycaster} from 'three'
+import {marks461} from './marks461.mjs'
 import {glaze219} from './glass219.js'
 import assert from 'node:assert/strict'
 const csv=f=>readFileSync('docs/spaces/'+f+'.csv','utf8').trim().split('\n').slice(1).map(x=>x.split(','))
@@ -31,7 +32,9 @@ for(const [id,band,,s,,,,,,status] of csv('ports237')){
  if(status!=='Recessed through port')continue
  const [,,,x,z,w,h,d]=rows[id-1],k=Math.sign(x)
  // The hospital and forward E–G banks have deeper sleeves than the original survey.
- const depth=band==='G'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.353:4.633)+.04:
+ const lining=marks461.find(row=>row[0]===+id)
+ const depth=lining?Math.abs(x)-lining[4]+.04:
+   band==='G'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.353:4.633)+.04:
    band==='F'&&+s>=-20.7&&+s<=-9.3?Math.abs(x)-(+s< -16.27?3.843:4.633)+.04:
    band==='E'&&+s>=-24.70&&+s<=-9.30?Math.abs(x)-(+s< -21.65?3.163:+s< -16.27?4.073:5.753)+.04:
    band==='D'&&k===1&&+s>=138.65&&+s<=154.20?+x-12.80:

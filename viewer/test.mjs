@@ -129,16 +129,16 @@ try{
  }
  if(process.argv[2]){
    const hosted=await page.locator('html').evaluate(el=>el.hasAttribute('data-static'))
-   assert(files.includes('shell.glb')&&files.includes('stern.glb'))
+   assert(files.includes('shell.glb')&&files.includes(hosted?'stern-deck-main.glb':'stern.glb'))
    if(hosted){
-     for(const region of ['bridge','amidships','after']){
+     for(const region of ['bridge','amidships','after','stern']){
        assert(files.includes(region+'-deck-main.glb'))
        assert(!files.includes(region+'.glb'))
      }
      assert(files.some(name=>name.endsWith('-deck-lower.glb')))
    }else assert(files.includes('amidships.glb'))
    assert(files.filter(f=>f==='bow.glb').length>=2)
-   assert(!files.slice(0,2).includes('stern.glb'))
+   assert(!files.slice(0,2).some(n=>n.startsWith('stern-deck-')||n==='stern.glb'))
    assert(files.includes('fine-bow.glb'))
    await page.keyboard.press('q')
    await page.locator('#zone').filter({hasText:'Wheelhouse'}).waitFor({timeout:14000})

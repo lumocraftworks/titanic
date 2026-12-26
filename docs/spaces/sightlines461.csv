@@ -1,0 +1,15 @@
+id,side,station_m,atlas,room,prior_state,diameter_mm,lining_x,glass_x,eye,eye_x,eye_station,aim_aft_mm,aim_up_mm,clear_min_mm,clear_max_mm,standing_samples,seated_samples
+136,port,-3.95,E005,R36-209,new lining,300,-8.363,-9.349,standing,-5.9,-3.90,0,0,-100,100,201,0
+139,port,-3.10,E005,R36-209,new lining,300,-8.363,-9.510,standing,-5.9,-3.10,0,0,-100,100,201,0
+153,port,-1.45,E005,R36-209,new lining,300,-8.363,-9.801,standing,-5.9,-1.45,0,0,-100,100,201,0
+166,port,0.25,E005,R36-209,433 matched,300,-8.643,-10.093,standing,-5.9,0.25,0,0,-100,100,201,0
+167,starboard,0.25,E007,R36-212,433 matched,300,8.643,10.093,standing,5.9,0.25,0,0,-100,100,201,0
+178,starboard,1.95,E007,R36-212,433 matched,300,8.643,10.361,standing,6.2,1.95,0,0,-100,100,201,0
+180,port,2.75,E005,R36-209,433 matched,300,-8.643,-10.483,standing,-5.9,2.75,0,0,-100,100,201,0
+186,starboard,3.60,E007,R36-212,433 matched,300,8.643,10.608,standing,5.9,3.60,0,0,-100,100,201,0
+189,port,4.45,E005,R36-209,433 matched,300,-8.643,-10.734,standing,-5.9,4.45,0,0,-100,100,201,0
+192,starboard,4.45,E007,R36-212,433 matched,300,8.643,10.734,standing,8.4,4.45,0,50,-100,100,201,0
+201,port,7.05,E123,R36-210,433 matched,300,-9.903,-11.077,standing,-5.9,7.05,0,0,-100,100,201,80
+202,starboard,7.10,E125,R36-213,433 matched,300,9.903,11.083,standing,5.9,7.03,0,0,-100,100,201,78
+210,port,8.90,E124,R36-211,433 matched,300,-9.903,-11.301,standing,-5.9,8.80,0,0,-100,100,201,60
+211,starboard,8.90,E126,R36-214,433 matched,300,9.903,11.301,standing,5.9,8.80,0,0,-100,100,201,60

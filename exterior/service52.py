@@ -66,14 +66,13 @@ def fit(ctx):
         for h in [.18,.69,1.19,1.83]:
             d.box('deck',0,0,h,width,depth,.047,True)
             d.box('deck',0,-.149,h+.047,width,.021,.071,True)
-    # Landing returns terminate at the edges of hatches 2 and 3.
-    for k,x,u,v,t,lane in [('E',3.42,-.75,.115,-.32,4.43),
-                          ('f',3.65,5.42,7.13,6.29,4.43),
+    # The former E return is inside the seamen’s quarters (study 460).
+    for k,x,u,v,t,lane in [('f',3.65,5.42,7.13,6.29,4.43),
                           ('g',3.19,6.76,7.435,7.09,3.91)]:
         w=Wing(ctx,k,-1,2.18)
         w.slab(u,v,1.48,x)
         w.end(u,1.48,x);w.end(v,1.48,x);w.side(1.48,u,v)
-        w.path([(lane,7.41 if k=='g' else 6.29 if k=='E' else 9.55),(lane,t),(1.97,t)])
+        w.path([(lane,7.41 if k=='g' else 9.55),(lane,t),(1.97,t)])
     # Fan service gangways at the forward end of the F saloon.
     from ranges80 import air
     air(ctx)

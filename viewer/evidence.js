@@ -207,6 +207,14 @@ export function evidence(place,d){
  }else if(/^E Deck · (Firemen’s spiral landing|Forward trimmers’ passage|(Port|Starboard) hatch passage)$/.test(title)){
    add('Access','Hendrickson describes the stairs and the hatch beside the crew quarters.',['Charles Hendrickson · questions 4859–4869 and 4912–4918','https://www.titanicinquiry.org/BOTInq/BOTInq05Hendrickson01.php'])
    add('Route','The port turn follows the comparative E plan. The width and door positions are estimated.',plans('E'))
+ }else if(title==='E Deck · Seamen’s quarters'){
+   add('Use','The inquiry puts 44 seamen on the port side of E Deck.',inquiry)
+   add('Fit','Twenty-two paired stacks fit the reported capacity. Tier count, orientation and clearances are estimates.',plans('E'))
+ }else if(title==='E Deck · Seamen’s approach'){
+   add('Access','The comparative plan guides the forward entrance. The passage to the starboard stair is fitted.',plans('E'))
+ }else if(/^E Deck · (Crew washrooms|Forward lavatories)$/.test(title)){
+   add('Use','The inquiry records sanitary accommodation for crew and third class. The precise user groups for each bank remain uncertain.',inquiry)
+   add('Fit','Across the five rooms the model shows 14 closets and nine basins. The partitions and fixture counts are estimates.',plans('E'))
  }else if(/^E Deck · Trimmers’/.test(title)){
    add('Use','The inquiry records three separate compartments for 24 trimmers each.',inquiry)
    add('Layout','The port turn and forward entrance follow the comparative plan. Only 24 of 72 places are fitted across the three rooms.',plans('E'))

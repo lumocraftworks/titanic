@@ -545,10 +545,26 @@ bpy.context.view_layer.update()
 # Batches spanning multiple levels stay in the always-visible structure.
 import stream375
 decks={}
-for region in ('bridge','amidships','after'):
+# Keep visible hull, deck equipment, movable leaves and their frames in
+# stern main at all eye heights. Only complete interior families can move.
+stern463={
+    'cabins':{'Third.Settle','Third.Wall bench','Third.Form','Third.Table','Third.Piano stool',
+              'Berth370','Berth374','BerthEdge374','BasinMirror370','BasinMirror374',
+              'Second365Pair','SecondFit364','Inboard368','Second365Basin','Second365Bath','Bath378'},
+    'lower':{'CabinBunk63','ThirdBerth59','Edge129','BerthEdge135','BasinMirrorWash63',
+             'AftBerth159','AftEdge159','ThirdWash59','WashMount129','WashMount135',
+             'Case130','Trim130','SternBerth181','SternEdge181','BerthEdge104','Edge124','WashMount104'},
+    'hold':{'HoldFrame204','Brine165','Cold208','Seal161','Hold5','Hold6','TunnelFrame'}
+}
+for region in ('bridge','amidships','after','stern'):
     parts={key:[] for key in ('main','upper','cabins','lower','hold')}
     fittings=[]
     for ob in sections[region]:
+        if region=='stern':
+            family=ob.name.partition('.')[2].rsplit('.',1)[0]
+            key=next((k for k,names in stern463.items() if family in names),'main')
+            parts[key].append(ob)
+            continue
         if ob.name.partition('.')[2].rsplit('.',1)[0] in stream375.spatial.get(region,()):
             fittings.append(ob)
             continue

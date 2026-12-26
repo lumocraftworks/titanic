@@ -207,12 +207,12 @@ R36-205,G,n,Third-class cabin,186.745,188.82,4.23,6.38,186.745,5.305,0.825,2.644
 R36-206,G,n,Third-class cabin,186.745,188.82,6.38,8.53,186.745,7.455,0.825,0.4946,inferred
 R36-207,G,n,Third-class cabin,188.9,191.405,4.23,7.37,190.1525,4.23,0.825,0.986,inferred
 R36-208,G,n,Third-class cabin,191.405,193.91,4.23,7.37,192.6575,4.23,0.825,0.2891,inferred
-R36-209,E,E,Seamen’s quarters,-0.78,5.27,-8.68,-4.92,2.245,-4.92,0.825,0.7473,inferred
-R36-210,E,E,Forward lavatories,5.35,7.215,-9.94,-4.92,6.2825,-4.92,0.825,0.5087,inferred
-R36-211,E,E,Forward lavatories,7.215,9.08,-9.94,-4.92,8.1475,-4.92,0.825,0.7714,inferred
-R36-212,E,E,Crew washrooms,-0.78,5.27,4.92,8.68,2.245,4.92,0.825,0.7473,inferred
-R36-213,E,E,Forward lavatories,5.35,7.215,4.92,9.94,6.2825,4.92,0.825,0.5087,inferred
-R36-214,E,E,Forward lavatories,7.215,9.08,4.92,9.94,8.1475,4.92,0.825,0.7714,inferred
+R36-209,E,E,Seamen’s quarters,-4.2,-0.78,-8.4,0,-4.2,-2.93,0.825,0.3836,Inquiry · 44 seamen · comparative E · partition and paired berths inferred
+R36-210,E,E,Forward lavatories,5.35,7.32,-9.94,-4.92,6.2825,-4.92,0.825,0.5087,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted
+R36-211,E,E,Forward lavatories,7.32,9.08,-9.94,-4.92,8.1475,-4.92,0.825,0.7857,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted
+R36-212,E,E,Crew washrooms,-0.78,5.27,4.92,8.68,2.245,4.92,0.825,0.7473,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted
+R36-213,E,E,Forward lavatories,5.35,7.32,4.92,9.94,6.2825,4.92,0.825,0.5087,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted
+R36-214,E,E,Forward lavatories,7.32,9.08,4.92,9.94,8.1475,4.92,0.825,0.7857,Comparative E · lavatory group · occupants and fixture count inferred · doors fitted
 R36-215,G,g,Forward third-class cabin,-0.78,1.6667,-7.68,-4.95,0.4433,-4.95,0.825,0.327,inferred
 R36-216,G,g,Forward third-class cabin,1.6667,4.1133,-7.68,-4.95,2.89,-4.95,0.825,0.7919,inferred
 R36-217,G,g,Forward third-class cabin,4.1133,6.56,-7.68,-4.95,5.3367,-4.95,0.825,1.2408,inferred

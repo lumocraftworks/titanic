@@ -21974,279 +21974,172 @@
    "name": "Seamen’s quarters",
    "kind": "C",
    "box": [
-    -8.9132,
-    5,
-    -14,
-    -3
+    -4.2,
+    -0.78,
+    -8.4,
+    0
    ],
    "strip": [
     [
-     -8.9132,
-     -7.8024,
-     -3,
-     -7.8647
+     -4.2,
+     -8.4,
+     0,
+     -8.0576
     ],
     [
-     -7.5219,
-     -8.1086,
-     -3,
-     -7.9216
+     -0.78,
+     -8.4,
+     0,
+     -8.1977
     ],
     [
-     -6.1306,
-     -8.4011,
-     -3,
-     -7.9786
+     -0.7799,
+     -8.68,
+     0,
+     -8.1977
     ],
     [
-     -4.7392,
-     -8.6787,
-     -3,
-     -8.0356
+     0.115,
+     -8.68,
+     0,
+     -8.2333
     ],
     [
-     -3.3479,
-     -8.9476,
-     -3,
-     -8.0925
+     0.1151,
+     -8.68,
+     -3.42,
+     -8.2333
     ],
     [
-     -1.9566,
-     -9.2105,
-     -3,
-     -8.1495
-    ],
-    [
-     -0.5653,
-     -9.4662,
-     -3,
-     -8.2065
-    ],
-    [
-     0.826,
-     -9.7147,
-     -3,
-     -8.2562
-    ],
-    [
-     2.2174,
-     -9.954,
-     -3,
-     -8.3009
-    ],
-    [
-     3.6087,
-     -10.1819,
-     -3,
-     -8.3456
-    ],
-    [
-     5.0,
-     -10.3969,
-     -3,
-     -8.3904
+     5.27,
+     -8.68,
+     -3.42,
+     -8.399
     ]
    ],
    "access": [
     "X319",
     "X824"
    ],
-   "grade": "estimate",
-   "group": "D038"
+   "grade": "Inquiry · 44 seamen · comparative E · partition and paired berths inferred",
+   "group": "D038",
+   "returnBox": [
+    -0.78,
+    0.115,
+    -8.68,
+    0
+   ],
+   "aftBox": [
+    0.115,
+    5.27,
+    -8.68,
+    -3.42
+   ]
   },
   {
    "id": "E006",
    "deck": "E",
-   "name": "Firemen’s stair and hatch trunk",
+   "name": "Forward approach to seamen’s quarters",
    "kind": "R",
    "box": [
-    -8.9132,
-    5,
-    -3,
-    3
+    -5.58,
+    -4.2,
+    -3.8,
+    3.29
    ],
    "strip": [
     [
-     -8.9132,
-     -3,
-     3,
-     -7.8647
+     -5.58,
+     -3.8,
+     3.29,
+     -8.0011
     ],
     [
-     -7.5219,
-     -3,
-     3,
-     -7.9216
-    ],
-    [
-     -6.1306,
-     -3,
-     3,
-     -7.9786
-    ],
-    [
-     -4.7392,
-     -3,
-     3,
-     -8.0356
-    ],
-    [
-     -3.3479,
-     -3,
-     3,
-     -8.0925
-    ],
-    [
-     -1.9566,
-     -3,
-     3,
-     -8.1495
-    ],
-    [
-     -0.5653,
-     -3,
-     3,
-     -8.2065
-    ],
-    [
-     0.826,
-     -3,
-     3,
-     -8.2562
-    ],
-    [
-     2.2174,
-     -3,
-     3,
-     -8.3009
-    ],
-    [
-     3.6087,
-     -3,
-     3,
-     -8.3456
-    ],
-    [
-     5.0,
-     -3,
-     3,
-     -8.3904
+     -4.2,
+     -3.8,
+     3.29,
+     -8.0576
     ]
    ],
    "access": [
-    "X122",
     "X824",
     "X825"
    ],
-   "grade": "plan envelope",
+   "grade": "Comparative E · forward entrance · route to stairs inferred",
    "group": "D038"
   },
   {
    "id": "E007",
    "deck": "E",
-   "name": "Crew washrooms and lavatories",
+   "name": "Forward washroom and WC bank",
    "kind": "S",
    "box": [
-    -8.9132,
-    5,
-    3,
-    14
+    -0.78,
+    5.27,
+    4.92,
+    8.68
    ],
    "strip": [
     [
-     -8.9132,
-     3,
-     7.8024,
-     -7.8647
+     -0.78,
+     4.92,
+     8.68,
+     -8.1977
     ],
     [
-     -7.5219,
-     3,
-     8.1086,
-     -7.9216
-    ],
-    [
-     -6.1306,
-     3,
-     8.4011,
-     -7.9786
-    ],
-    [
-     -4.7392,
-     3,
-     8.6787,
-     -8.0356
-    ],
-    [
-     -3.3479,
-     3,
-     8.9476,
-     -8.0925
-    ],
-    [
-     -1.9566,
-     3,
-     9.2105,
-     -8.1495
-    ],
-    [
-     -0.5653,
-     3,
-     9.4662,
-     -8.2065
-    ],
-    [
-     0.826,
-     3,
-     9.7147,
-     -8.2562
-    ],
-    [
-     2.2174,
-     3,
-     9.954,
-     -8.3009
-    ],
-    [
-     3.6087,
-     3,
-     10.1819,
-     -8.3456
-    ],
-    [
-     5.0,
-     3,
-     10.3969,
-     -8.3904
+     5.27,
+     4.92,
+     8.68,
+     -8.399
     ]
    ],
    "access": [
-    "X009",
-    "X010",
-    "X011",
-    "X012",
-    "X825"
+    "X1804"
    ],
-   "grade": "estimate",
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted",
    "group": "D038"
   },
   {
    "id": "E008",
    "deck": "E",
-   "name": "Third-class forward lavatories · port",
+   "name": "Forward lavatory approach · port",
    "kind": "S",
    "box": [
-    5,
+    9.08,
     11.1288,
     -14,
     0
    ],
    "strip": [
     [
-     5,
+     5.27,
+     -4.92,
+     -3.42,
+     -8.399
+    ],
+    [
+     5.38,
+     -4.92,
+     -3.42,
+     -8.4026
+    ],
+    [
+     5.3801,
+     -4.92,
+     0,
+     -8.4026
+    ],
+    [
+     9.08,
+     -4.92,
+     0,
+     -8.5215
+    ],
+    [
+     9.0801,
      -14,
      0,
-     -8.3904
+     -8.5215
     ],
     [
      11.1288,
@@ -22271,34 +22164,62 @@
     "X016",
     "X017",
     "X123",
-    "X826"
+    "X826",
+    "X1799",
+    "X1800",
+    "X1802",
+    "X1803"
    ],
-   "grade": "Inquiry · lavatory limits around bunker hatch inferred",
+   "grade": "Model · existing forward aisle · boundary fitted",
    "group": "D038",
    "returnBox": [
     11.1288,
     12.96,
     -14,
     -3.81
+   ],
+   "aftBox": [
+    5.27,
+    9.08,
+    -4.92,
+    -3.42
+   ],
+   "thirdBox": [
+    5.38,
+    9.08,
+    -3.42,
+    0
    ]
   },
   {
    "id": "E009",
    "deck": "E",
-   "name": "Third-class forward lavatories · starboard",
+   "name": "Forward lavatory approach · starboard",
    "kind": "S",
    "box": [
-    5,
+    9.08,
     11.1288,
     0,
     7.83
    ],
    "strip": [
     [
-     5,
+     5.38,
+     0,
+     4.92,
+     -8.4026
+    ],
+    [
+     9.08,
+     0,
+     4.92,
+     -8.5215
+    ],
+    [
+     9.0801,
      0,
      14,
-     -8.3904
+     -8.5215
     ],
     [
      10.24,
@@ -22333,12 +22254,16 @@
    ],
    "access": [
     "X123",
-    "X1748"
+    "X1748",
+    "X1800",
+    "X1801",
+    "X1805",
+    "X1806"
    ],
-   "grade": "Inquiry · E sheet · stair and lavatory boundaries inferred",
+   "grade": "Model · existing forward aisle · boundary fitted",
    "group": "D038",
    "returnBox": [
-    5,
+    9.08,
     10.24,
     7.83,
     14
@@ -22348,6 +22273,12 @@
     12.96,
     3.81,
     7.83
+   ],
+   "thirdBox": [
+    5.38,
+    9.08,
+    0,
+    4.92
    ]
   },
   {
@@ -22399,7 +22330,8 @@
     "X1068",
     "X1194",
     "X1744",
-    "X1748"
+    "X1748",
+    "X1799"
    ],
    "grade": "Inquiry · central and side widths · stair returns inferred",
    "group": "D038",
@@ -66450,6 +66382,314 @@
     "X1797"
    ],
    "grade": "Comparative G · service bays · wash places and equipment inferred"
+  },
+  {
+   "id": "E120",
+   "deck": "E",
+   "name": "No. 2 hatch clearance",
+   "kind": "V",
+   "box": [
+    0.115,
+    5.38,
+    -3.42,
+    3.42
+   ],
+   "strip": [
+    [
+     0.115,
+     -3.42,
+     3.42,
+     -8.2333
+    ],
+    [
+     1.4312,
+     -3.42,
+     3.42,
+     -8.2756
+    ],
+    [
+     2.7475,
+     -3.42,
+     3.42,
+     -8.3179
+    ],
+    [
+     4.0637,
+     -3.42,
+     3.42,
+     -8.3603
+    ],
+    [
+     5.38,
+     -3.42,
+     3.42,
+     -8.4026
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X122"
+   ],
+   "grade": "Vertical projection · casing fitted"
+  },
+  {
+   "id": "E121",
+   "deck": "E",
+   "name": "Third-class stair landing",
+   "kind": "R",
+   "box": [
+    -6.46,
+    -0.78,
+    3.29,
+    7.31
+   ],
+   "strip": [
+    [
+     -6.46,
+     3.29,
+     7.31,
+     -7.9651
+    ],
+    [
+     -5.04,
+     3.29,
+     7.31,
+     -8.0232
+    ],
+    [
+     -3.62,
+     3.29,
+     7.31,
+     -8.0814
+    ],
+    [
+     -2.2,
+     3.29,
+     7.31,
+     -8.1395
+    ],
+    [
+     -0.78,
+     3.29,
+     7.31,
+     -8.1977
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X009",
+    "X010",
+    "X011",
+    "X012",
+    "X825",
+    "X1798"
+   ],
+   "grade": "Model · stair landing fitted"
+  },
+  {
+   "id": "E122",
+   "deck": "E",
+   "name": "Aisle beside No. 2 hatch",
+   "kind": "R",
+   "box": [
+    -0.78,
+    5.38,
+    3.42,
+    4.92
+   ],
+   "strip": [
+    [
+     -0.78,
+     3.42,
+     4.92,
+     -8.1977
+    ],
+    [
+     0.452,
+     3.42,
+     4.92,
+     -8.2441
+    ],
+    [
+     1.684,
+     3.42,
+     4.92,
+     -8.2837
+    ],
+    [
+     2.916,
+     3.42,
+     4.92,
+     -8.3234
+    ],
+    [
+     4.148,
+     3.42,
+     4.92,
+     -8.363
+    ],
+    [
+     5.38,
+     3.42,
+     4.92,
+     -8.4026
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1798",
+    "X1801",
+    "X1804"
+   ],
+   "grade": "Model · passage fitted"
+  },
+  {
+   "id": "E123",
+   "deck": "E",
+   "name": "Port forward WC bank",
+   "kind": "S",
+   "box": [
+    5.35,
+    7.32,
+    -9.94,
+    -4.92
+   ],
+   "strip": [
+    [
+     5.35,
+     -9.94,
+     -4.92,
+     -8.4016
+    ],
+    [
+     6.335,
+     -9.94,
+     -4.92,
+     -8.4333
+    ],
+    [
+     7.32,
+     -9.94,
+     -4.92,
+     -8.465
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1802"
+   ],
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted"
+  },
+  {
+   "id": "E124",
+   "deck": "E",
+   "name": "Port forward washbasins",
+   "kind": "S",
+   "box": [
+    7.32,
+    9.08,
+    -9.94,
+    -4.92
+   ],
+   "strip": [
+    [
+     7.32,
+     -9.94,
+     -4.92,
+     -8.465
+    ],
+    [
+     8.2,
+     -9.94,
+     -4.92,
+     -8.4932
+    ],
+    [
+     9.08,
+     -9.94,
+     -4.92,
+     -8.5215
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1803"
+   ],
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted"
+  },
+  {
+   "id": "E125",
+   "deck": "E",
+   "name": "Starboard forward WC bank",
+   "kind": "S",
+   "box": [
+    5.35,
+    7.32,
+    4.92,
+    9.94
+   ],
+   "strip": [
+    [
+     5.35,
+     4.92,
+     9.94,
+     -8.4016
+    ],
+    [
+     6.335,
+     4.92,
+     9.94,
+     -8.4333
+    ],
+    [
+     7.32,
+     4.92,
+     9.94,
+     -8.465
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1805"
+   ],
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted"
+  },
+  {
+   "id": "E126",
+   "deck": "E",
+   "name": "Starboard forward washbasins",
+   "kind": "S",
+   "box": [
+    7.32,
+    9.08,
+    4.92,
+    9.94
+   ],
+   "strip": [
+    [
+     7.32,
+     4.92,
+     9.94,
+     -8.465
+    ],
+    [
+     8.2,
+     4.92,
+     9.94,
+     -8.4932
+    ],
+    [
+     9.08,
+     4.92,
+     9.94,
+     -8.5215
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X1806"
+   ],
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted"
   }
  ],
  "links": [
@@ -66674,7 +66914,7 @@
    "width": 1.2192,
    "grade": "model",
    "spaces": [
-    "E007",
+    "E121",
     "D006"
    ]
   },
@@ -66699,7 +66939,7 @@
    "width": 1.2192,
    "grade": "model",
    "spaces": [
-    "E007",
+    "E121",
     "D006"
    ]
   },
@@ -66725,7 +66965,7 @@
    "grade": "model",
    "spaces": [
     "F006",
-    "E007"
+    "E121"
    ]
   },
   {
@@ -66750,7 +66990,7 @@
    "grade": "model",
    "spaces": [
     "F006",
-    "E007"
+    "E121"
    ]
   },
   {
@@ -69569,7 +69809,7 @@
    "spaces": [
     "C011",
     "D006",
-    "E006",
+    "E120",
     "F015",
     "G005",
     "Orlop003"
@@ -74030,7 +74270,7 @@
   },
   {
    "id": "X319",
-   "kind": "proposed",
+   "kind": "review",
    "name": "Forward cabins local ladder",
    "points": [
     [
@@ -74045,7 +74285,7 @@
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "No ladder confirmed in seamen’s room · use third-class stairs",
    "spaces": [
     "F003",
     "E005"
@@ -83368,16 +83608,17 @@
   {
    "id": "X824",
    "kind": "door",
-   "name": "Firemen’s stair and hatch trunk",
+   "name": "Seamen’s quarters",
    "points": [
     [
      "E",
-     -1.9566,
-     -3
+     -4.2,
+     -2.93,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Inquiry · 44 seamen · comparative E · partition and paired berths inferred",
+   "width": 0.86,
    "spaces": [
     "E006",
     "E005"
@@ -83386,27 +83627,28 @@
   },
   {
    "id": "X825",
-   "kind": "door",
-   "name": "Firemen’s stair and hatch trunk",
+   "kind": "open edge",
+   "name": "Crew passage at forward stairs",
    "points": [
     [
      "E",
-     -1.9566,
-     3
+     -4.89,
+     3.29,
+     "E"
     ]
    ],
-   "grade": "inferred",
-   "width": null,
+   "grade": "Comparative E · forward entrance · route to stairs inferred",
+   "width": 1.306,
    "spaces": [
     "E006",
-    "E007"
+    "E121"
    ],
    "face": "s"
   },
   {
    "id": "X826",
-   "kind": "door",
-   "name": "Third-class forward lavatories · port",
+   "kind": "review",
+   "name": "Port opening beside gangway · unconfirmed",
    "points": [
     [
      "E",
@@ -83414,7 +83656,7 @@
      -8.0
     ]
    ],
-   "grade": "inferred",
+   "grade": "Model · solid partition · use the inboard aisle",
    "width": null,
    "spaces": [
     "E008",
@@ -101904,6 +102146,177 @@
    ],
    "width": 0.86,
    "grade": "Comparative G · service bays · wash places and equipment inferred"
+  },
+  {
+   "id": "X1798",
+   "kind": "open edge",
+   "name": "Third-class landing to hatch aisle",
+   "grade": "Model · existing stair opening",
+   "width": 1.08,
+   "spaces": [
+    "E121",
+    "E122"
+   ],
+   "points": [
+    [
+     "E",
+     -0.78,
+     4.27,
+     "E"
+    ]
+   ]
+  },
+  {
+   "id": "X1799",
+   "kind": "open edge",
+   "name": "Aisle beside forward port stairs",
+   "spaces": [
+    "E008",
+    "E010"
+   ],
+   "points": [
+    [
+     "E",
+     12.96,
+     -4.43,
+     "E"
+    ]
+   ],
+   "width": null,
+   "grade": "Model · existing forward aisle · boundary fitted"
+  },
+  {
+   "id": "X1800",
+   "kind": "open edge",
+   "name": "Crossing between Nos. 2 and 3",
+   "spaces": [
+    "E008",
+    "E009"
+   ],
+   "points": [
+    [
+     "E",
+     6.29,
+     0,
+     "E"
+    ]
+   ],
+   "width": null,
+   "grade": "Model · existing forward aisle · boundary fitted"
+  },
+  {
+   "id": "X1801",
+   "kind": "open edge",
+   "name": "Starboard aisle to forward stairs",
+   "spaces": [
+    "E009",
+    "E122"
+   ],
+   "points": [
+    [
+     "E",
+     5.38,
+     4.43,
+     "E"
+    ]
+   ],
+   "width": null,
+   "grade": "Model · existing forward aisle · boundary fitted"
+  },
+  {
+   "id": "X1802",
+   "kind": "door",
+   "name": "Port forward WC bank",
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted",
+   "width": 0.86,
+   "spaces": [
+    "E123",
+    "E008"
+   ],
+   "points": [
+    [
+     "E",
+     6.2825,
+     -4.92,
+     "E"
+    ]
+   ]
+  },
+  {
+   "id": "X1803",
+   "kind": "door",
+   "name": "Port forward washbasins",
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted",
+   "width": 0.86,
+   "spaces": [
+    "E124",
+    "E008"
+   ],
+   "points": [
+    [
+     "E",
+     8.1475,
+     -4.92,
+     "E"
+    ]
+   ]
+  },
+  {
+   "id": "X1804",
+   "kind": "door",
+   "name": "Forward washroom and WC bank",
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted",
+   "width": 0.86,
+   "spaces": [
+    "E007",
+    "E122"
+   ],
+   "points": [
+    [
+     "E",
+     2.245,
+     4.92,
+     "E"
+    ]
+   ]
+  },
+  {
+   "id": "X1805",
+   "kind": "door",
+   "name": "Starboard forward WC bank",
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted",
+   "width": 0.86,
+   "spaces": [
+    "E125",
+    "E009"
+   ],
+   "points": [
+    [
+     "E",
+     6.2825,
+     4.92,
+     "E"
+    ]
+   ]
+  },
+  {
+   "id": "X1806",
+   "kind": "door",
+   "name": "Starboard forward washbasins",
+   "grade": "Comparative E · lavatory group · occupants and fixture count inferred · doors fitted",
+   "width": 0.86,
+   "spaces": [
+    "E126",
+    "E009"
+   ],
+   "points": [
+    [
+     "E",
+     8.1475,
+     4.92,
+     "E"
+    ]
+   ]
   }
  ]
 }

@@ -1,5 +1,5 @@
 import {verifyWatch} from './sightlines457.mjs'
-verifyWatch({
+await verifyWatch({
  study:457,scan:true,band:'G',forwardFace:3.353,expected:[0,56,1050,504,12],
  assignment(s,k){
    if(s> -10.49)return k<0?['G073','R36-337']:['G074','R36-338']

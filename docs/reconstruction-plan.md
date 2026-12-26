@@ -293,3 +293,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [G Deck sightlines](sprint457.md) clear fourteen standing views. The narrow opening by the hinge needs special care if the adjacent fittings change.
 * [Wash places by the G Deck stairs](sprint458.md) use an Olympic comparison. Verify the use on Titanic and the equipment separately.
 * [Bow and well downloads](sprint459.md) remain independent. Test splitting the stern before adding the same compression there.
+* [Seamen’s quarters](sprint460.md) fit the inquiry complement in trial pairs. Check against original berth plans.
+* [Fourteen E Deck sidelights](sprint461.md) clear the lining. Resolve the room outside the stairs before cutting more.
+* [Five sanitary rooms](sprint462.md) have working approaches. Confirm the five possible additional WC positions.
+* [Stern streaming](sprint463.md) uses four independent height groups. Continue measuring the remaining files before adopting shared dependencies.
