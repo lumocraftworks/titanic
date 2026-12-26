@@ -33,9 +33,16 @@ try{
   await page.locator('button[type=reset]').click()
   await page.locator('#more').click()
   assert.equal(await page.locator('#rows tr').count(),100)
-  await page.locator('#filter').selectOption('Already shared')
-  await page.locator('#order').selectOption('3')
-  assert.equal(await page.locator('#rows tr').count(),catalog.filter(r=>r.includes(',Already shared,')).length)
+  // Encoding optional rooms can move every shared family into the
+  // pre-codec group. Exercise each populated policy and its full count.
+  const shared=catalog.filter(r=>r.startsWith('Reuse395.'))
+  assert(shared.length>0)
+  for(const policy of new Set(shared.map(r=>r.split(',')[1]))){
+    assert(['Already shared','Already shared · pre-codec'].includes(policy))
+    await page.locator('#filter').selectOption(policy)
+    await page.locator('#order').selectOption('3')
+    assert.equal(await page.locator('#rows tr').count(),shared.filter(r=>r.split(',')[1]===policy).length)
+  }
   assert.deepEqual(errors,[])
   console.log(width,catalog.length,'groups,',shipped.length,'measured files passed')
   await page.close()
