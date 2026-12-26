@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 576" role="img" aria-labelledby="title">
+<title id="title">B-37 reflected sightlines and the closed forward door</title>
+<rect width="840" height="576" fill="#faf6ea"/>
+<g font-family="sans-serif" font-size="17" fill="#173849">
+<text x="24" y="38" font-size="25">B-37 · starboard single</text>
+<text x="24" y="68">Forward ↑</text>
+<g transform="translate(40 112) scale(78)">
+<rect width="2.49" height="5.2366" fill="#fcfbf8" stroke="#173849" stroke-width=".075"/>
+<path d="M.73 1.16 L.145 3.0575 M.73 1.16 L.265 3.8466 M.73 1.16 L1.955 2.61" stroke="#247872" stroke-width=".024" fill="none"/>
+<path d="M.73 1.16 L.54 0 L.39 -.9" fill="none" stroke="#9f452c" stroke-dasharray=".07 .06" stroke-width=".032"/>
+<path d="M.3 0H1.16" stroke="#faf6ea" stroke-width=".10"/>
+<path d="M.318 0H1.142" stroke="#9f452c" stroke-width=".07"/>
+<path d="M.145 2.8545v.406 M.265 3.6186v.456 M1.955 2.381v.458" stroke="#10645e" stroke-width=".072"/>
+<circle cx=".73" cy="1.16" r=".077" fill="#173849"/>
+</g>
+<g stroke="#7a8988" fill="none">
+<path d="M130 112H330 M104 202H330 M200 315H330 M58 356L129 393H330 M68 421L124 466H330"/>
+</g>
+<text x="345" y="108" fill="#9f452c">Closed entrance · station 42.43 m</text>
+<text x="345" y="134">The dresser across the passage is screened.</text>
+<text x="345" y="199">Eye position · station 43.59 m</text>
+<text x="345" y="225">The sweep tests 36 headings at each height.</text>
+<text x="345" y="320">Wardrobe · moving glass</text>
+<text x="345" y="398">Dressing table · fixed glass</text>
+<text x="345" y="471">Washstand · fixed glass</text>
+<text x="24" y="555">Model coordinates in metres · selected fittings only · mirror widths shown in plan</text>
+</g></svg>

@@ -137,8 +137,9 @@ def layout(p,casing):
             outer(104.8,108.04,73,107.4)
         services(108.04,110.27,80 if even else 73)
         for i,(a,b) in enumerate(zip([110.27,113.93,117.55],[113.93,117.55,120.79])):
-            outer(a,b,(82 if even else 75)+2*i)
-        services(120.79,123.56,86 if even else 79,False)
+            outer(a,b,(82 if even else 75)+2*i,None if even else (None,116.89,120.16)[i])
+        if even:services(120.79,123.56,86,False)
+        else:baths407.pair(cell,door,(baths407.WC79,baths407.B79))
         outer(123.56,126.78,88 if even else 81)
         if even:
             outer(126.78,129,90)
@@ -256,6 +257,7 @@ def layout(p,casing):
         door(82.12,(i+.5)*pitch,'s',rooms[-1][0],.65)
     baths407.pair(cell,door,(baths407.B91,baths407.WC91))
     baths407.pair(cell,door,(baths407.B85,baths407.WC85))
+    baths407.pair(cell,door,(baths407.B81,baths407.WC81))
     return rooms,doors
 
 def build(q,nav,floor,wall,box):
@@ -340,6 +342,7 @@ def build(q,nav,floor,wall,box):
         for k in (-1,1):edge('s',round(s+k*q.passenger['crossWidth']/2,5),-7.03,7.03)
     # Study 410. This is a second entrance in both rooms. It has
     # its own schedule so corridor labels and door IDs remain stable.
+    portals['s',117.55].append((10.95,.76,'C-77 to C-79'))
     portals['s',126.78].append((10.95,.76,'C-81 to C-83'))
     portals['s',136.2].append((9.82,.76,'C-85 to C-87'))
     portals['s',139.54].append((10.21,.76,'C-87 to C-89'))
@@ -372,6 +375,9 @@ def build(q,nav,floor,wall,box):
     link415,=[r for r in scheduled if r[4]=='C-81 to C-83']
     scheduled.remove(link415)
     nav['link415']=link415
+    link419,=[r for r in scheduled if r[4]=='C-77 to C-79']
+    scheduled.remove(link419)
+    nav['link419']=link419
     # Keep X431/432 between X430 and X433 after moving both doors forward.
     crossing=[next(r for r in scheduled if r[4]==name) for name in ('C-12','C-10','C-9','C-11')]
     for leaf in crossing:scheduled.remove(leaf)

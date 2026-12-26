@@ -31,7 +31,10 @@ export function evidence(place,d){
  }else if(/^C Deck · C-(81|83)$/.test(title)){
    add('Use','The cabin number and private connection appear on the C Deck plan.',['Court exhibit 14b · C Deck',exhibit[1]])
    add('Layout','The connecting door swings into C-83. Furniture positions and door width are fitted estimates.')
- }else if(/^B Deck · B-(9|10)$/.test(title)){
+ }else if(/^C Deck · (C-7[79]|Starboard (WC|bath) (79|81))$/.test(title)){
+   add('Use','Exhibit 14b shows C-77 and C-79 connected and private bathrooms for C-79 and C-81.',['Court exhibit 14b · C Deck',exhibit[1]])
+   add('Layout','The two smaller sidelights serve the C-79 bath and WC. The WC door positions and sanitary fittings are estimates.')
+ }else if(/^B Deck · B-(7|8|9|10)$/.test(title)){
    add('Use','The cabin appears on the passenger plan.',exhibit)
    add('Layout','The mirrored wardrobe uses a 26-inch Olympic comparison. Its position is estimated.',['Olympic auction · page 13','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=13'])
  }else if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
@@ -183,6 +186,8 @@ export function evidence(place,d){
    add('Door',d.label+' · '+where)
    if(d.study===413){
      add('Opening','The passenger plan gives the branch entrances. Hinge side and dimensions are fitted.',sheetE)
+   }else if(d.study===419){
+     add('Opening','The plan shows a connecting door into C-79. Width and hardware are estimates.',['Court exhibit 14b · C Deck',exhibit[1]])
    }else if(d.study===415){
      add('Opening','The arc opens into C-83 on the inboard hinge. Width and trim are estimates.',['Court exhibit 14b · C Deck',exhibit[1]])
    }else if(d.study===363||d.study===369){

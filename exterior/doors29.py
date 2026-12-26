@@ -12,16 +12,17 @@ def record(d,w,h,label='',kind='front',reverse=False):
 
 def accommodation(routes,batches,deck):
     from skin import zone
-    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']+[routes['link410'],routes['link411'],routes['link415']]:
+    for level,s,x,width,label,axis in routes['roomDoors']+routes['suiteDoors']+routes['bDoors']+[routes['link410'],routes['link411'],routes['link415'],routes['link419']]:
         if any(t in label.lower() for t in ['cross passage','branch','alley','wash passage','single cabin passage']):continue
         w=width-.032
         # Keep the turn between each cabin entrance and wardrobe clear.
         # Study 111. C-124 hinges aft, C-122 on its inboard jamb.
         hand=-1 if label in ('C-59','C-63','C-66','C-69','C-70','C-75','C-81','Starboard service','C-121','C-124','C-125','C-126','C-130','C-134','C-140') else 1
-        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-85 to C-87','Starboard bath 85','C-87 to C-89','C-2','C-3','C-6','C-8','C-10','C-18','C-41','C-109','C-113','C-118','C-122','Port barber shop') else 1,0))
+        t=Parts(batches,'RoomLeaf' if level=='C' else 'ParlourLeaf',zone(s),(x,s,deck(x,s,level)),(0,hand) if axis=='x' else (-1 if label in ('C-85 to C-87','Starboard bath 79','Starboard bath 85','C-87 to C-89','C-2','C-3','C-6','C-8','C-10','C-18','C-41','C-109','C-113','C-118','C-122','Port barber shop') else 1,0))
         # Keep a single moving assembly in the regional file, including both handles.
         record(t,w,2.04,label,'room' if level=='C' else 'suite')
         # 415. This leaf hinges inboard, still opening aft into the next room.
+        if label=='C-77 to C-79':leaves[-1].update(study=419,level='C',turn=-1)
         if label=='C-81 to C-83':leaves[-1].update(study=415,level='C',turn=-1)
         if label=='C-85 to C-87':leaves[-1].update(study=411,level='C')
         if label=='C-87 to C-89':leaves[-1].update(study=410,level='C')

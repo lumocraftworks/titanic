@@ -375,6 +375,24 @@ def study(nav):
             return
         if k=='C':
             n=int(name[2:])
+            # 419. Both alley gates are aft. Leave the connecting door
+            # and C-79 bath clear without shortening any bed.
+            if n in (77,79):
+                fixed('Bed',12.485,b-.52 if n==77 else a+.52,1.97,.84,1 if n==77 else -1,1)
+                fixed('Bed',8.85,a+1.085,.84,1.97,1,0)
+                if n==77:
+                    fixed('Basin',13.23,114.395,.48,.73,-1,0)
+                    fixed('Press',13.215,115.74,.51,.79,-1,0)
+                    fixed('Desk',9.95,117.22,.89,.46,1,1)
+                    fixed('Sofa',10.03,114.36,1.30,.66,-1,1)
+                    fixed('Seat',11.94,115.5,.49,.49,-1,0)
+                else:
+                    fixed('Basin',9.99,117.89,.73,.48,-1,1)
+                    fixed('Press',13.215,119.35,.51,.79,-1,0)
+                    fixed('Desk',12.84,120.46,.89,.46,1,1)
+                    fixed('Sofa',10.50,120.36,1.44,.66,1,1)
+                    fixed('Seat',11.66,118.89,.49,.49,-1,0)
+                return
             # 415. Keep both beds and the gap between them. Clear the
             # private door, the reversed alley leaf and the forward bath bay.
             if n==81:
@@ -559,7 +577,7 @@ def furnish(nav,batches,deck):
     nav['upper29']=[]
     loose(nav,batches,deck,nav['fit28'],'C')
     # Threshold plates and door stops. Leave the swing clear in inspection mode.
-    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415']]:
+    for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415'],nav['link419']]:
         d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
         d.box('buff',0,0,.003,width,.145,.009,True)
         for j in [-1,1]:

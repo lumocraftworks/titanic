@@ -235,14 +235,17 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FIREMEN','F Deck · Firemen’s inspection',0,-11.29,-.91,-.1,'f'],
  ['GREASERS','G Deck · Greasers’ inspection',0,-11.29,.91,-.1,'g'],
  ['EGATE405','E Deck · Forward starboard gangway',8.18,14.32,Math.PI/2,-.14,'E'],
+ ['BGLASS422P','B-36 · Dressing glass',-5.55,45.48,Math.PI/2,-.25,'B'],
+ ['BGLASS422S','B-37 · Dressing glass',5.55,45.48,-Math.PI/2,-.25,'B'],
  ['BPRESS417','B-9 · Mirrored wardrobe',8.221,23.31,Math.PI,-.22,'B'],
  ['BPRESS412','B-11 · Mirrored wardrobe',5.29,27.24,1.22,-.28,'B'],
- ['EBRANCH413','E Deck · E-1 through E-4',6.85,18.24,Math.PI/2,-.09,'E'],
+ ['EBRANCH413','E Deck · E-1 through E-4',6.85,nav.eBranch413[0],Math.PI/2,-.09,'E'],
  ['EBED416A','E-1 · Inboard berth',8.83,17.32,-.75,-.49,'E'],
  ['EBED416B','E-2 · Opposite bedsteads',10.535,17.35,0,-.52,'E'],
  ['EBED416C','E-3 · Pullman berth',8.57,19.23,-2.74,-.45,'E'],
  ['EBED416D','E-4 · Outer berth',10.67,20.98,-.16,-.45,'E'],
  ['EGANGWAY409','E Deck · Inside the starboard gangway compartment',8.88,11.32,Math.PI/2,-.15,'E'],
+ ['CLINK419','C-77 · Connecting door to C-79',10.95,116.67,Math.PI,-.35,'C'],
  ['CLINK415','C-81 · Connecting door to C-83',10.95,125.90,Math.PI,-.35,'C'],
  ['CLINK411','C-85 · Connecting door to C-87',9.82,135.32,Math.PI,-.35,'C'],
  ['CLINK410','C-87 · Connecting door to C-89',10.21,138.27,Math.PI,-.35,'C'],
@@ -901,10 +904,12 @@ export function zone(x,y,level='W'){
      const edge=p[2]+(q411[2]-p[2])*(s-p[0])/(q411[0]-p[0])
      return 'C Deck · Starboard bath '+(x<edge?'83':'85')
    }
-   const [,start,end]=nav.bathStrips407['Starboard bath 89']
-   if(s>=start[0]&&s<=end[0]&&x>=start[1]&&x<=end[1]){
-     const edge=start[1]+(end[1]-start[1])*(s-start[0])/(end[0]-start[0])
-     return 'C Deck · Starboard bath '+(x<edge?'91':'89')
+   for(const number of [79,89]){
+     const [,start,end]=nav.bathStrips407['Starboard bath '+number]
+     if(s>=start[0]&&s<=end[0]&&x>=start[1]&&x<=end[1]){
+       const edge=start[1]+(end[1]-start[1])*(s-start[0])/(end[0]-start[0])
+       return 'C Deck · Starboard bath '+(x<edge?number+2:number)
+     }
    }
    for(const [name,[a,b,l,r]] of branchEnds)
      if(s>=a&&s<=b&&x>=l&&x<=r)return 'C Deck · '+name

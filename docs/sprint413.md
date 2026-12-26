@@ -1,5 +1,7 @@
 # 413 · E-1 through E-4 on the starboard alley
 
+**Alignment under review.** The four marks used below are part of a longer run. Across twenty marks in [White Star 004](https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg), four close pairs line up when the first mark is placed at station 18.05 m. Starting at 16.25 m misses those pairs. This suggests that the first branch belongs roughly one porthole farther aft. The current geometry retains the earlier fit pending a coordinated check of the neighbouring rooms.
+
 [Stand at the branch entrance](https://rmstitanic.app/explore/?start=EBRANCH413) and look toward the middle porthole. The near doors lead to E-1 on the left and E-3 on the right. Farther along, E-2 and E-4 have their own side lights. All four doors open into the cabins.
 
 ![Four cabins with a single approach from the alley and a sloping partition between E-3 and E-4](plan-413.svg)
@@ -14,7 +16,7 @@ The atlas retains X1068 at its old position behind the gangway as a review point
 
 ## Fitting the branch between two existing walls
 
-[Study 416](sprint416.md) supersedes the initial fit below. The diagram and route checks now use the furnished layout.
+[Study 416](sprint416.md) supersedes the initial fit below. The diagram and route checks now use the [study 420 entrance](sprint420.md).
 
 The four side marks near columns 815, 730, 653 and 557 in the larger Love crop correspond provisionally to model stations 16.25, 18.05, 19.90 and 21.70 m. A straight-line fit gives station = 18.975 − 0.02134356 × (column − 688.75). The largest residual is 162 mm. Column 724 gives a branch centre of 18.22 m. The comparative drawing’s stair ends at columns 1480 and 1750 project its branch at column 923 to 19.30 m. Even the 180 ft bow annotation would put the forward wall at 16.76 m if read against our 38.10 m origin, nearly a metre aft of the [gangway wall](sprint405.md).
 

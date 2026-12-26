@@ -216,7 +216,7 @@ note(460,'a recess. Its treatment remains uncertain.')
 note(532,'Branch centre',23,ink,true)
 note(573,'18.22 m    White Star photo fit')
 note(601,'19.30 m    Comparative stair fit')
-note(629,'18.24 m    Study 416 fit',17,teal,true)
+note(629,s.toFixed(2)+' m    Study 420 fit',17,teal,true)
 note(694,'Door widths and swings are estimates.',16,brown)
 note(721,'The hull openings have stayed in place.',16,brown)
 svg+='</g></svg>\n'

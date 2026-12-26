@@ -119,7 +119,7 @@ for(const {x,s:t,hx,w,turn} of doors){
 for(const t of [16.25,18.05,19.9])line([[R,t-.14],[R,t+.14]],'#389ec6',6)
 caption(8.8,16.55,'E-1');caption(10.5,16.55,'E-2')
 caption(8.56,21.06,'E-3');caption(10.35,21.06,'E-4')
-caption(9.6,s,'From alley   →    756 mm clear',teal)
+caption(9.6,s,'From alley   →    '+Math.round((d-c-.074)*1000)+' mm clear',teal)
 function note(y,label,lines){
  txt(510,y,label,20,teal,'start',true)
  lines.forEach((t,i)=>txt(510,y+32+i*25,t,16,ink,'start'))
@@ -132,7 +132,7 @@ note(160,'Reading the White Star plan',[
  'in E-1 is an inference. Blue marks show side lights.'])
 note(370,'Testing the fit',[
  'Each lower frame measures 1,974 × 741 mm.',
- 'The branch moves 90 mm aft to retain full length.',
+ 'Study 420 moves the after partition forward.',
  'The after beds are staggered by 860 mm, leaving',
  '494 mm between frames in E-3 and 497 mm in E-4.',
  'E-4 opens on its outboard hinge.'])

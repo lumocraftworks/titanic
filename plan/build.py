@@ -89,9 +89,11 @@ grand261['strip'].sort()
 # 407. Retain the original two rectangles for the adjacency inference pass.
 # Fit the surveyed diagonal and extra rooms after existing IDs are allocated.
 import baths407 as bath407
-extra407=(bath407.B91,bath407.WC91,bath407.B85,bath407.WC85)
+extra407=(bath407.B91,bath407.WC91,bath407.B85,bath407.WC85,bath407.B81,bath407.WC81)
 for i,(label,a,b,l,r,k) in enumerate(nav['accommodation'],86):
     if label in extra407:continue
+    if label==bath407.WC79:a,b,l,r=120.79,122.175,8.33,13.57
+    if label==bath407.B79:a,b,l,r=122.175,123.56,8.33,13.57
     if label==bath407.WC83:a,b,l,r=129,130.86,8.85,13.57
     if label==bath407.B83:a,b,l,r=130.86,132.72,8.85,13.57
     if label=='C-83':b=129
@@ -161,6 +163,8 @@ staff396['returnBox']=[a,b,l,r]
 staff396['strip'].extend([[t,l,r,round(floor('C',t),4)] for t in (a,b-.0001)])
 staff396['strip'].sort()
 links=connections(q,nav,layout)
+for n419,t419 in [(561,114.61),(562,118.23),(563,121.4825),(564,122.8675)]:
+    links[n419-1].update(points=[['C',t419,8.33]],width=.86)
 for n411,t411,x411 in [(566,127.46,8.33),(586,129.93,8.85),(587,131.79,8.85),(588,133.4,8.85)]:
     links[n411-1].update(points=[['C',t411,x411]],width=.86)
 for i407,s407 in ((569,143.445),(570,144.815)):
@@ -1519,8 +1523,8 @@ for i405 in (981,1015):
 def fit_bath(key407,number407,owner407,label407):
     rows407=nav['bathStrips407'][label407]
     first407,last407=rows407[0],rows407[-1]
-    if label407 in (bath407.B89,bath407.B83):last407=rows407[1]
-    if label407 in (bath407.B91,bath407.B85):first407=rows407[1]
+    if label407 in (bath407.B89,bath407.B83,bath407.B79):last407=rows407[1]
+    if label407 in (bath407.B91,bath407.B85,bath407.B81):first407=rows407[1]
     box407=[first407[0],last407[0],first407[1],last407[2]]
     if label407 in extra407:
         assert key407 not in byid and len(links)+1==number407
@@ -1626,6 +1630,19 @@ k415,s415,x415,w415,label415,_=nav['link415']
 assert len(links)==1757 and byid['C248']['box'][1]==s415==byid['C249']['box'][0]
 links.append(dict(id='X1758',kind='door',name=label415,spaces=['C248','C249'],
                   points=[[k415,s415,x415,k415]],width=w415,
+                  grade='14b · private interconnection · centre and width fitted'))
+# Study 419. Move the alley doors aft and connect each bath from its cabin.
+for num419,key419 in [(561,'C244'),(562,'C245')]:
+    gate419,=[d for d in nav['roomDoors'] if d[4]==byid[key419]['name']]
+    links[num419-1].update(points=[gate419[:3]],width=gate419[3],spaces=['C023',key419])
+fit_bath('C246',563,'C247',bath407.WC79)
+fit_bath('C247',564,'C245',bath407.B79)
+fit_bath('C377',1759,'C248',bath407.B81)
+fit_bath('C378',1760,'C377',bath407.WC81)
+k419,s419,x419,w419,label419,_=nav['link419']
+assert len(links)==1760 and byid['C244']['box'][1]==s419==byid['C245']['box'][0]
+links.append(dict(id='X1761',kind='door',name=label419,spaces=['C244','C245'],
+                  points=[[k419,s419,x419,k419]],width=w419,
                   grade='14b · private interconnection · centre and width fitted'))
 for o in spaces:o['access']=[]
 for link in links:index(link)

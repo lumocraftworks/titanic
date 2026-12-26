@@ -192,10 +192,10 @@ X500,Moving assembly,C,79.98,-8.33,C-68,C022 C183,model · 14b · inferred,542,R
 X501,Moving assembly,C,87.77,-8.33,C-70,C022 C189,model · 14b · inferred,543,RoomLeaf,X554,Matching families
 X502,Moving assembly,C,89.13,-8.33,C-72,C022 C190,model · 14b · inferred,544,RoomLeaf,X555,Matching families
 X503,Moving assembly,C,110.95,-8.33,C-82,C022 C196,model · 14b · inferred,545,RoomLeaf,X560,Matching families
-X504,Moving assembly,C,114.61,-8.33,C-84,C022 C197,model · 14b · inferred,546,RoomLeaf,X561,Matching families
-X505,Moving assembly,C,118.23,-8.33,C-86,C022 C198,model · 14b · inferred,547,RoomLeaf,X562,Matching families
-X506,Moving assembly,C,121.4825,-8.33,Port WC 86,C022 C199,model · 14b · inferred,548,RoomLeaf,X563,Matching families
-X507,Moving assembly,C,122.8675,-8.33,Port bath 86,C022 C200,model · 14b · inferred,549,RoomLeaf,X564,Matching families
+X504,Moving assembly,C,114.61,-8.33,C-84,C022 C197,model · 14b · inferred,546,RoomLeaf,,No reflected match
+X505,Moving assembly,C,118.23,-8.33,C-86,C022 C198,model · 14b · inferred,547,RoomLeaf,,No reflected match
+X506,Moving assembly,C,121.4825,-8.33,Port WC 86,C022 C199,model · 14b · inferred,548,RoomLeaf,,No reflected match
+X507,Moving assembly,C,122.8675,-8.33,Port bath 86,C022 C200,model · 14b · inferred,549,RoomLeaf,,No reflected match
 X508,Moving assembly,C,124.24,-8.33,C-88,C022 C201,model · 14b · inferred,550,RoomLeaf,X565,Matching families
 X509,Moving assembly,C,127.46,-8.33,C-90,C022 C202,model · 14b · inferred,551,RoomLeaf,,No reflected match
 X510,Moving assembly,C,136.88,-8.33,C-94,C045 C206,model · 14b · inferred,552,RoomLeaf,,No reflected match
@@ -249,10 +249,10 @@ X557,Moving assembly,C,98.66,8.33,C-69,C023 C235,model · 14b · inferred,599,Ro
 X558,Moving assembly,C,104.16,8.33,C-71,C023 C236,model · 14b · inferred,600,RoomLeaf,X400,Matching families
 X559,Moving assembly,C,107.4,8.33,C-73,C023 C237,model · 14b · inferred,601,RoomLeaf,X401,Matching families
 X560,Moving assembly,C,110.95,8.33,C-75,C023 C243,model · 14b · inferred,602,RoomLeaf,X503,Matching families
-X561,Moving assembly,C,114.61,8.33,C-77,C023 C244,model · 14b · inferred,603,RoomLeaf,X504,Matching families
-X562,Moving assembly,C,118.23,8.33,C-79,C023 C245,model · 14b · inferred,604,RoomLeaf,X505,Matching families
-X563,Moving assembly,C,121.4825,8.33,Starboard WC 79,C023 C246,model · 14b · inferred,605,RoomLeaf,X506,Matching families
-X564,Moving assembly,C,122.8675,8.33,Starboard bath 79,C023 C247,model · 14b · inferred,606,RoomLeaf,X507,Matching families
+X561,Moving assembly,C,116.89,8.33,C-77,C023 C244,model · 14b · inferred,603,RoomLeaf,,No reflected match
+X562,Moving assembly,C,120.16,8.33,C-79,C023 C245,model · 14b · inferred,604,RoomLeaf,,No reflected match
+X563,Moving assembly,C,122.75,12.42,Starboard WC 79,C247 C246,model · 14b · inferred,605,RoomLeaf,,No reflected match
+X564,Moving assembly,C,120.79,11.8,Starboard bath 79,C245 C247,model · 14b · inferred,606,RoomLeaf,,No reflected match
 X565,Moving assembly,C,124.24,8.33,C-81,C023 C248,model · 14b · inferred,607,RoomLeaf,X508,Matching families
 X566,Moving assembly,C,129.36,8.33,C-83,C044 C249,model · 14b · inferred,608,RoomLeaf,,No reflected match
 X567,Moving assembly,C,138.9,8.33,C-87,C046 C253,model · 14b · inferred,609,RoomLeaf,,No reflected match
@@ -971,7 +971,10 @@ X1750,Moving assembly,C,132.72,11.55,Starboard bath 85,C252 C375,model · 14b ·
 X1751,Moving assembly,C,130.75,12.42,Starboard WC 85,C375 C376,model · 14b · inferred,1544,RoomLeaf,,No reflected match
 X1753,Moving assembly,E,17.825,8.83,E Deck · E-1,E090 E091,White Star 004 · comparative E · fit inferred,1550,LowerLeaf,,No reflected match
 X1754,Moving assembly,E,17.825,10.535,E Deck · E-2,E090 E092,White Star 004 · comparative E · fit inferred,1551,LowerLeaf,,No reflected match
-X1755,Moving assembly,E,18.655,8.4,E Deck · E-3,E090 E093,White Star 004 · comparative E · fit inferred,1552,LowerLeaf,,No reflected match
-X1756,Moving assembly,E,18.655,10.86,E Deck · E-4,E090 E094,White Star 004 · comparative E · fit inferred,1553,LowerLeaf,,No reflected match
+X1755,Moving assembly,E,18.535,8.4,E Deck · E-3,E090 E093,White Star 004 · comparative E · fit inferred,1552,LowerLeaf,,No reflected match
+X1756,Moving assembly,E,18.535,10.86,E Deck · E-4,E090 E094,White Star 004 · comparative E · fit inferred,1553,LowerLeaf,,No reflected match
 X1757,Moving assembly,E,23.27,7.52,E Deck · Third-class permanent room,E016 E042,Model · R36-128 doorway inferred,888,LowerLeaf,,No reflected match
 X1758,Moving assembly,C,126.78,10.95,C-81 to C-83,C248 C249,14b · private interconnection · centre and width fitted,1554,RoomLeaf,,No reflected match
+X1759,Moving assembly,C,123.56,10.25,Starboard bath 81,C248 C377,model · 14b · inferred,1557,RoomLeaf,,No reflected match
+X1760,Moving assembly,C,121.67,9.65,Starboard WC 81,C377 C378,model · 14b · inferred,1558,RoomLeaf,,No reflected match
+X1761,Moving assembly,C,117.55,10.95,C-77 to C-79,C244 C245,14b · private interconnection · centre and width fitted,1559,RoomLeaf,,No reflected match

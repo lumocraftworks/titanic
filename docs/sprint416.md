@@ -25,9 +25,11 @@ The [first trial](sprint413.md) left only 1,912.4 mm forward of the branch, 61.6
 - The lining moves outboard to 11.68 m. Passage trim stops short of the inboard beds. The forward divider sits at 9.27 m. The after divider starts at 9.62 m and reaches 9.93 m between stations 20.72 and 21.32 m. Staggering the beds by 860 mm keeps the door arcs free. The narrowest gaps between the after frames measure 494 and 497 mm.
 - E-1, E-2 and E-4 use 650 mm leaves in 685 mm openings. E-2 has a shortened sill and E-4 hinges outboard. With the same width in E-3, the open hinge barrel intruded 6 mm into a centred 420 mm walking path. A 690 mm leaf in a 725 mm opening moves the hinge 20 mm away. The door hands and dimensions are inferred.
 
-## The two tight turns
+## The two tight turns in the first furnished layout
 
-Both after cabins remain in the [tight return register](spaces/turns230.csv). The [door test](../viewer/door-check54.mjs) checks whether, after crossing 360 mm into a room, a visitor can continue another 440 mm straight ahead or move 300 mm sideways and return. Neither test fits between the open leaves and staggered beds here. Each route needs a smaller turn toward the aisle.
+[Study 420](sprint420.md) revises the after partition. The diagram above now follows that change. The measurements and two flagged returns below document the earlier fit.
+
+Both after cabins appeared in the [tight return register](spaces/turns230.csv) at the end of this trial. The [door test](../viewer/door-check54.mjs) checks whether, after crossing 360 mm into a room, a visitor can continue another 440 mm straight ahead or move 300 mm sideways and return. Neither test fits between the open leaves and staggered beds here. Each route needs a smaller turn toward the aisle.
 
 | Cabin | At the opening | At station 19.05 m | At 19.15 m | Beside the beds at 20.43 m |
 | --- | ---: | ---: | ---: | ---: |

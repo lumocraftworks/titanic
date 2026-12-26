@@ -1,3 +1,4 @@
+import {projected422,hidden422,masked422} from './sight422.js'
 import * as T from 'three'
 
 const up=new T.Vector3(0,1,0)
@@ -49,10 +50,17 @@ function shape(p){
  return geo
 }
 
-export function mirrorPool(scene,rows,manager,renderer){
+export function mirrorPool(scene,rows,manager,renderer,nav,doors){
  const surfaces=rows.map(row=>{
    const p=surface220(row)
    if(row.hinge)p.rest=row
+   if(nav?.mirrorWalls422&&(/^(Single dresser|Single wardrobe|B Deck side stand)$/.test(p.family)||p.owner.includes('.Basin.B.'))){
+     const {x,z}=p.center
+     // Includes the full reach of a swinging wardrobe and the 4 m view radius.
+     p.panels=(doors?.leaves??[]).filter(d=>['ForwardLeaf','MidLeaf'].includes(d.family)&&
+       !d.roundLight&&Math.abs(d.x-x)<6&&Math.abs(d.s-z)<6)
+     p.walls=nav.mirrorWalls422.filter(([a,b,l,r])=>a<z+5&&b>z-5&&l<x+5&&r>x-5)
+   }
    return p
  })
  // Study 398. A single off-axis view covers both coplanar barber
@@ -120,7 +128,9 @@ export function mirrorPool(scene,rows,manager,renderer){
          if(group.userData.plates220?.has(p.owner)){resident=true;break}
        }
        if(!resident)continue
-       p.area=p.width*p.height*depth/(distance*Math.sqrt(distance))
+       if(p.walls&&(hidden422(camera.position,p)||masked422(camera.position,p)))continue
+       p.area=projected422(p,matrix)
+       if(!(p.area>0))continue
        list.push(p)
      }
      list.sort((a,b)=>b.area-a.area)
@@ -149,6 +159,7 @@ export function mirrorPool(scene,rows,manager,renderer){
        if(slot.p!==p){
          face.geometry.dispose()
          face.geometry=shape(p)
+         face.name='Mirror · '+p.family
          slot.p=p
        }
        face.position.copy(p.center).addScaledVector(p.normal,.0006)

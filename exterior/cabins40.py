@@ -31,6 +31,10 @@ def fit(nav,box,batches,deck,sheer,bays):
         def part(a,b,l,r,h=0,top=2.57):
             if min(b-a,r-l)<.0001:return
             if not h:nav['obstacles'].append(['B',a,b,*bounds(l,r)])
+            # Tag only full-height partitions. Door gaps and sill panels
+            # must never hide a glass on the other side of an opening.
+            if not h and top==2.57:
+                nav.setdefault('mirrorWalls422',[]).append([a,b,*bounds(l,r)])
             # Seat partitions into the adjacent slab, leaving the opening intact.
             base=-.002 if not h else h
             cap=top+.002 if top==2.57 else top
@@ -130,7 +134,9 @@ def fit(nav,box,batches,deck,sheer,bays):
         spur=[(3.71,16.35),(3.71,21.34)]
         room(4,18.12,20.82,4.36,6.67,'s',20.82,5.12,1,spur+[(5.12,21.34),(5.12,19.56)])
         room(6,18.12,21.86,6.67,9.53,'x',6.67,21.34,1,spur+[(8.14,21.34),(8.14,20.2)])
-        room(8,21.86,24.76,4.36,6.67,'s',24.76,5.1,1,cross+[(5.1,25.33),(5.1,23.42)])
+        # Turn around the inboard wardrobe and stop clear of its mirror door.
+        room(8,21.86,24.76,4.36,6.67,'s',24.76,5.1,1,
+             cross+[(5.1,25.33),(5.1,24.20),(5.39,24.20),(5.39,24.04)])
         room(10,21.86,24.76,6.67,9.53,'s',24.76,7.4,1,cross+[(7.4,25.33),(7.4,23.99)])
         for n,x in [(12,5.1),(14,7.4)]:
             # Pass the open B-11/12 wardrobe before turning towards the bed.

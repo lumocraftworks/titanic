@@ -42,7 +42,7 @@ export async function checkBaths(gates,u,v,j,k,inner,outer,lights,oldGates){
   }
   const leaf=system.leaves.find(o=>o.label===label&&o.kind==='room')
   assert.equal(leaf.turn,turn)
-  assert.equal(leaf.ux,label==='Starboard bath 85'?-1:1)
+  assert.equal(leaf.ux,['Starboard bath 79','Starboard bath 85'].includes(label)?-1:1)
   if(label.includes('WC')){
    // Step across the threshold, turn toward the free wall and return.
    const pos={x,y:-s-turn*.36,level:'C'}
@@ -103,4 +103,22 @@ export async function checkBaths(gates,u,v,j,k,inner,outer,lights,oldGates){
   scan(8.03,s,1,0,.25)
  }
  console.log('54 diagonal rays and six old passage opening rays passed')
+}
+
+export function checkHardware(gates,system,group){
+ // A narrower gate left the handle inside the 420 mm walking envelope.
+ // Check the actual open joinery, including hardware, against each path axis.
+ for(const [name] of gates){
+  const leaf=system.leaves.find(d=>d.label===name)
+  system.set(leaf,true)
+  system.advance(1)
+  system.sync(group)
+  let clearance=Infinity
+  for(const {ranges,p} of group.userData.doors)for(const r of ranges){
+   if(r.leaf!==leaf)continue
+   for(let i=r.start;i<r.end;i+=3)clearance=Math.min(clearance,(leaf.x-p[i])*leaf.ux)
+  }
+  assert(Number.isFinite(clearance)&&clearance>.21,name+' clearance '+clearance)
+  console.log(name,'open panel and hardware clear the centre by',clearance)
+ }
 }

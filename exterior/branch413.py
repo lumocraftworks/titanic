@@ -1,7 +1,8 @@
 """Starboard E Deck branch at the first four cabins on White Star sheet 004."""
-CENTRE=18.24
+# Study 420. White Star entrance strokes are 32–33 pixels apart.
 FRONT=17.825
-BACK=18.655
+BACK=18.535
+CENTRE=round((FRONT+BACK)/2,3)
 FORE=15.7656
 AFT=21.583
 LEFT=7.52

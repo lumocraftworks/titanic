@@ -250,3 +250,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [E-1 through E-4](sprint416.md) adds the seven lower frames and three upper positions. Seek better evidence for E-1 and the construction of the folded berths.
 * [B-9 and B-10](sprint417.md) adds two mirrored wardrobes. The shorter B-7 and B-8 need another layout. The cabin index now counts close-up wardrobes and dressing tables separately from desks.
 * [Saloon and cabin downloads](sprint418.md) measures four complete files with lossless mesh compression. Compare any future template sharing against the encoded files, including its decode and memory costs. Lower decks and furnace rooms remain candidates.
+
+* [C-79 and C-81](sprint419.md) have private bathrooms. The smaller sidelights now serve C-79’s bath and WC in that order. Check the next forward pair and seek calibrated opening dimensions.
+* [E-3 and E-4 approaches](sprint420.md) clear the straight return test with the revised branch. The step around each bed remains.
+* [B-7 and B-8](sprint421.md) have mirrored wardrobes. The open door occupies part of the aisle. Dressing tables remain unresolved.
+* [Cabin mirror sightlines](sprint422.md) account for full-height forward and amidships B partitions. Test further decks against their own wall and door schedules before extending the screen.

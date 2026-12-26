@@ -37,12 +37,12 @@ export async function fixtureAudit(...packs){
   scene.traverse(o=>{
     if(!o.isMesh)return
     const name=o.userData.name
-    if(!/\.ForwardLeaf\.|\.GlassPress392\.|\.Wardrobe392\.|\.Dresser392\.|\.Settee386\.|\.Accommodation\.(Sofa|Bed)\.B\.|\.Bed382\.|\.Rack386\./.test(name))return
+    if(!/\.ForwardLeaf\.|\.GlassPress392\.|\.Wardrobe392\.|\.Dresser392\.|\.Settee386\.|\.Accommodation\.(Sofa|Bed|Basin)\.B\.|\.Cabinet387\.|\.Bed382\.|\.Rack386\./.test(name))return
     const geo=o.geometry.clone().applyMatrix4(o.matrixWorld)
     plates.add(name)
     if(sys.bind(group,name,geo,o.material))return
     const kind=name.includes('.Wardrobe392.')?'Wardrobe':name.includes('.Dresser392.')?'Dresser':
-      name.includes('FixedJamb.')?'Jamb':/Bed|Rack386/.test(name)?'Bed':'Sofa'
+      name.includes('FixedJamb.')?'Jamb':/Basin|Cabinet387/.test(name)?'Basin':/Bed|Rack386/.test(name)?'Bed':'Sofa'
     fixtures.push([kind,(geo.index?geo.toNonIndexed():geo).attributes.position.array])
   })
  }

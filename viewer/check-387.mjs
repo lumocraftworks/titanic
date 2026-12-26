@@ -51,7 +51,9 @@ for(const n of [7,8,9,10]){
      margin=Math.min(margin,Math.max(dx,ds)-.21)
    }
  }
- close(margin,n<=8?.010:.550)
+ // Study 421 stops the B-7/8 approach aft of the moving mirror door.
+ // For that pair the inboard passage at |x| 3.71 now sets the minimum.
+ close(margin,n<=8?.482:.550)
  const z=floor(x,-s,'B')
  assert(nav.mirrors220.some(row=>row.family==='Washstand'&&new Vector3(...row.center).distanceTo(new Vector3(x+sign*(.165-w/2),z+1.499,s))<.002))
  for(const eye of [1.15,1.65])assert(deckPieces(decks,'bridge',z+eye,undefined,s).includes(key))

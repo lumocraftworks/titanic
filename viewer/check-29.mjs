@@ -8,8 +8,8 @@ import {assets} from './sections.js'
 const system=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles)
 const {leaves,advance,blocks,set,bind,sync}=system
 const rooms=leaves.filter(d=>d.kind==='room')
-assert.equal(rooms.length,276)
-assert.equal(leaves.length,764+leaves.filter(d=>d.gate55||d.gate325||d.study===316||d.study===326||d.study===331||d.study===346||d.study===353||d.study===357||d.study===360||d.study===361||[363,364,365,367,368,369,370,374,378,392,401,408,410,411,412,415,417].includes(d.study)).length+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+leaves.filter(d=>d.secondary).length+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
+assert.equal(rooms.length,279)
+assert.equal(leaves.length,766+leaves.filter(d=>d.gate55||d.gate325||d.study===316||d.study===326||d.study===331||d.study===346||d.study===353||d.study===357||d.study===360||d.study===361||[363,364,365,367,368,369,370,374,378,392,401,408,410,411,412,415,417,419,421].includes(d.study)).length+nav.midRooms.length+nav.forwardCabins.length+nav.lowerRooms.length+5+leaves.filter(d=>d.secondary).length+nav.leisureDoors.filter(d=>d[4]).length+nav.quarterDoors.filter(([,,,,id,outer])=>id&&!outer).length)
 useDoorCollision(blocks)
 // Some B and C doorways share a footprint. Only a B leaf may stop a B walk.
 const withoutC=doorSystem(nav.leaves.filter(d=>d.kind!=='room'),[],nav.obstacles)

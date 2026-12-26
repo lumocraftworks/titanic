@@ -1,4 +1,4 @@
-"""Exhibit 14b, Paired bathrooms off C-83/85 and C-89/91. Bath gates drawn, WC gates inferred."""
+"""Exhibit 14b, Paired bathrooms off C-79/81, C-83/85 and C-89/91. Bath gates drawn, WC gates inferred."""
 from math import hypot
 
 A,U,V,T=142.76,143.64,144.69,145.50
@@ -33,6 +33,21 @@ FITS.update({B83:('Bath',8.795,130.92,.73,1.55,1,0),
              WC83:('WC',8.81,132.305,.76,.57,1,0),
              WC85:('WC',13.09,130.35,.76,.57,-1,0)})
 
+# 419. The outboard bath, then WC, face the two small sidelights.
+A79,U79,V79,T79=120.79,121.67,122.75,123.56
+WC79,B79,B81,WC81=('Starboard '+s for s in ('WC 79','bath 79','bath 81','WC 81'))
+STRIPS.update({
+    WC79:((V79,K,R),(T79,K,R)),
+    B79:((A79,J,R),(U79,J,R),(V79,K,R)),
+    B81:((U79,L,J),(V79,L,K),(T79,L,K)),
+    WC81:((A79,L,J),(U79,L,J)),
+})
+GATES.update({WC79:(V79,12.42,.66),B79:(A79,11.80,.86),B81:(T79,10.25,.86),WC81:(U79,9.65,.66)})
+FITS.update({B79:('Bath',13.125,121.665,.69,1.54,-1,0),
+             B81:('Bath',8.795,122.625,.73,1.55,1,0),
+             WC79:('WC',13.09,123.155,.76,.57,-1,0),
+             WC81:('WC',8.81,121.23,.76,.57,1,0)})
+
 def pair(cell,door,names):
     for name in names:
         strip=STRIPS[name]
@@ -44,6 +59,7 @@ def walls(q,nav,floor,box,edge):
     nav['bathStrips407']=STRIPS
     block(q,nav,floor,box,edge,A,U,V,T,J,K)
     block(q,nav,floor,box,edge,F,P,Q,H,K,J)
+    block(q,nav,floor,box,edge,A79,U79,V79,T79,J,K)
 
 def block(q,nav,floor,box,edge,A,U,V,T,J,K):
     floor('C',A,T,L,R)
@@ -64,6 +80,7 @@ def block(q,nav,floor,box,edge,A,U,V,T,J,K):
 def diagonal(q,face):
     skew(q,face,U,V,J,K)
     skew(q,face,P,Q,K,J)
+    skew(q,face,U79,V79,J,K)
 
 def skew(q,face,U,V,J,K):
     # Use the normal hull coordinate transform including sheer and camber.
@@ -88,3 +105,8 @@ def schedule(rows):
     i=next(i for i,row in enumerate(rows) if row[4]=='C-104')
     rows[i:i]=moved[:3]
     rows.extend(moved[3:])
+    fore=[next(row for row in rows if row[4]==name) for name in (WC79,B79,B81,WC81)]
+    for row in fore:rows.remove(row)
+    i=next(i for i,row in enumerate(rows) if row[4]=='C-81')
+    rows[i:i]=fore[:2]
+    rows.extend(fore[2:])

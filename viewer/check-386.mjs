@@ -87,15 +87,16 @@ assert.equal(racks,20)
 assert.equal(basins,20)
 console.log('Study 386',triangles,'triangles,',probes,'probes,',racks,'supported racks and',basins,'mirrors')
 
-// A first sizing trial for the four unscheduled basins. Keep the existing
-// approach and use its axis-aligned 210 mm pad, as in walk.js usable().
+// Reconstruct the study 386 endpoint before the study 421 turn. The live
+// route against the current washstands is measured in check-387.
 for(const n of [7,8,9,10]){
  const name='B-'+n
  const [,,,l,r]=nav.forwardCabins.find(([label])=>label===name)
  const [,,x,s,,depth]=nav.forwardFit.find(([label,t])=>label===name&&t==='Sofa')
  const [,,bx,,bw]=nav.forwardFit.find(([label,t])=>label===name&&t==='Bed')
  const [,,,,length,standDepth]=nav.forwardFit.find(([label,t])=>label==='B-11'&&t==='Basin')
- const [end]=nav.forwardWalks.map(w=>w.at(-1)).filter(([px,ps])=>l<px&&px<r&&ps>22&&ps<24.76)
+ const entrance=nav.leaves.find(d=>d.label===name)
+ const end=[entrance.x,n<=8?23.42:23.99]
  const outer=Math.min(Math.abs(l),Math.abs(r))+.042+standDepth
  const across=Math.abs(end[0])-outer-.21
  const along=end[1]-.21-(s+depth/2+.04+length)

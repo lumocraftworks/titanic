@@ -795,10 +795,10 @@ C240,C,Starboard bath lobby 73,sampled,C,10.64,108.199
 C241,C,Starboard WC 73,sampled,C,11.339,108.597
 C242,C,Starboard bath 73,sampled,C,11.339,109.713
 C243,C,C-75,sampled,C,9.36,110.429
-C244,C,C-77,sampled,C,8.489,114.61
-C245,C,C-79,sampled,C,8.489,118.23
-C246,C,Starboard WC 79,sampled,C,8.489,121.483
-C247,C,Starboard bath 79,sampled,C,8.489,122.868
+C244,C,C-77,sampled,C,8.489,116.89
+C245,C,C-79,sampled,C,8.489,120.16
+C246,C,Starboard WC 79,sampled,C,12.42,122.909
+C247,C,Starboard bath 79,sampled,C,11.8,120.949
 C248,C,C-81,sampled,C,8.489,124.24
 C249,C,C-83,sampled,C,8.489,129.36
 C250,C,Starboard WC 83,sampled,C,9.65,132.049
@@ -1104,8 +1104,10 @@ C374,C,Starboard WC 91,sampled,C,9.65,143.27
 E089,E,Starboard gangway compartment · use unknown,sampled,E,8.88,12.713
 C375,C,Starboard bath 85,sampled,C,11.55,132.35
 C376,C,Starboard WC 85,sampled,C,12.42,130.38
-E090,E,E-1 to E-4 branch,sampled,E,7.706,18.24
-E091,E,E-1,sampled,E,8.83,17.648
-E092,E,E-2,sampled,E,10.535,17.621
-E093,E,E-3,sampled,E,8.4,18.815
-E094,E,E-4,sampled,E,10.86,18.841
+E090,E,E-1 to E-4 branch,sampled,E,7.706,18.18
+E091,E,E-1,sampled,E,8.83,17.591
+E092,E,E-2,sampled,E,10.535,17.671
+E093,E,E-3,sampled,E,8.4,18.76
+E094,E,E-4,sampled,E,10.86,18.786
+C377,C,Starboard bath 81,sampled,C,10.25,123.19
+C378,C,Starboard WC 81,sampled,C,9.65,121.3

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 790" width="1240" height="790" role="img" aria-labelledby="title desc">
+<title id="title">Starboard C Deck, the two bedrooms and private baths beside C-77</title>
+<desc id="desc">Bow left. A door connects C-77 to C-79. C-79 has an outboard bath with a small sidelight and a WC with another. C-81 has an inboard bath and WC. There are no passage entrances to the bathrooms.</desc>
+<style>
+ text{font:18px system-ui,sans-serif;fill:#183546}
+ .title{font-size:26px;font-weight:650}
+ .note{font-size:15px}
+ .wall,.leaf,.arc,.trial,.glass{fill:none}
+ .wall{stroke:#183546;stroke-width:.065;stroke-linejoin:round}
+ .leaf,.arc{stroke:#12665d;stroke-width:.04}
+ .arc{stroke-width:.015}
+ .trial{stroke:#a14c1f;stroke-width:.028;stroke-dasharray:.055 .035}
+ .glass{stroke:#1388ae;stroke-width:.087}
+ .tub{stroke:#578084;stroke-width:.015;fill:#fffdf5}
+</style>
+<rect width="1240" height="790" fill="#fbfaf6"/>
+<text x="60" y="46" class="title">C Deck · Two private baths behind a continuous passage wall</text>
+<text x="60" y="85">← Forward</text><text x="618" y="85" text-anchor="middle">Starboard passage</text><text x="1178" y="85" text-anchor="end">Aft →</text>
+<g text-anchor="middle">
+ <text x="60" y="117" class="note">113.93</text><text x="375" y="117" class="note">117.55</text>
+ <text x="657" y="117" class="note">120.79</text><text x="898" y="117" class="note">123.56</text>
+ <text x="1178" y="117" class="note">126.78 m</text>
+</g>
+<g transform="translate(60 138) scale(87)">
+ <path fill="#e8f1f6" d="M6.86 1.89H7.74L8.82 3.52V5.24H6.86Z"/>
+ <path fill="#dcefe6" d="M7.74 0H9.63V3.52H8.82L7.74 1.89Z"/>
+ <path fill="#f2e4cc" d="M6.86 0H7.74V1.89H6.86ZM8.82 3.52H9.63V5.24H8.82Z"/>
+ <path class="wall" d="M0 0H2.53M3.39 0H5.8M6.66 0H9.88M10.74 0H12.85V5.24H0V0M3.62 0V2.24M3.62 3V5.24M6.86 0V3.04M6.86 3.9V5.24M9.63 0V1.49M9.63 2.35V5.24M6.86 1.89H7.74L8.82 3.52H9.63M7.74 0V.99M7.74 1.65V1.89M8.82 3.52V3.76M8.82 4.42V5.24"/>
+ <path class="leaf" d="M2.53 0V.86M5.8 0V.86M10.74 0V.86M3.62 2.24H4.38M6.86 3.9H7.72M9.63 1.49H8.77"/>
+ <path class="arc" d="M3.39 0A.86 .86 0 0 1 2.53 .86M6.66 0A.86 .86 0 0 1 5.8 .86M9.88 0A.86 .86 0 0 0 10.74 .86M3.62 3A.76 .76 0 0 0 4.38 2.24M6.86 3.04A.86 .86 0 0 1 7.72 3.9M9.63 2.35A.86 .86 0 0 1 8.77 1.49"/>
+ <path class="trial" d="M7.74 .99H8.4A.66 .66 0 0 1 7.74 1.65M8.82 3.76H8.16A.66 .66 0 0 0 8.82 4.42"/>
+ <rect class="tub" x="7.86" y=".1" width="1.55" height=".73" rx=".27"/>
+ <rect class="tub" x="6.965" y="4.45" width="1.54" height=".69" rx=".27"/>
+ <path class="glass" d="M4.4041 5.24h.4318M6.2041 5.24h.4318M7.2725 5.24h.195M9.0725 5.24h.195M9.8541 5.24h.4318M11.7041 5.24h.4318"/>
+</g>
+<g text-anchor="middle">
+ <text x="217" y="363" class="title">C-77</text><text x="515" y="363" class="title">C-79</text><text x="1038" y="363" class="title">C-81</text>
+ <text x="389" y="398" class="note">X1761</text><text x="695" y="218">WC</text><text x="862" y="554">WC</text>
+ <text x="811" y="184">Bath 81</text><text x="733" y="561">Bath 79</text>
+ <text x="462" y="622" class="note">118.55</text><text x="619" y="622" class="note">120.35</text>
+ <text x="701" y="622" class="note">121.30</text><text x="858" y="622" class="note">123.10</text>
+ <text x="936" y="622" class="note">124.00</text><text x="1097" y="622" class="note">125.85</text>
+</g>
+<path d="M60 679h56" stroke="#12665d" stroke-width="4"/><text x="129" y="686">Door drawn on 14b</text>
+<path d="M370 679h56" stroke="#a14c1f" stroke-width="3" stroke-dasharray="5 4"/><text x="439" y="686">Inferred WC door</text>
+<path d="M686 679h52" stroke="#1388ae" stroke-width="7"/><text x="752" y="686">Six openings checked</text>
+<path d="M1032 669v20m0-10h87m0-10v20" stroke="#183546" stroke-width="3"/><text x="1135" y="686">1 m</text>
+<text x="60" y="743" class="note">Fitted geometry · Stations along the ship in metres · Tub positions inferred · Openings beyond the end partitions omitted</text>
+</svg>

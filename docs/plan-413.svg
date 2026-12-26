@@ -6,11 +6,11 @@
 <text x="40.00" y="88.00" text-anchor="start" font-size="17" font-weight="400" fill="#026760">Bow above    /    Starboard to the right    /    Stations in metres aft of the forecastle break</text>
 <rect x="158.20" y="250.25" width="332.80" height="465.39" fill="#e7e5dc" stroke="none"/>
 <rect x="51.00" y="245.00" width="107.20" height="470.64" fill="#c9e8de" stroke="none"/>
-<rect x="158.20" y="415.00" width="332.80" height="66.40" fill="#c9e8de" stroke="none"/>
+<rect x="158.20" y="415.00" width="332.80" height="56.80" fill="#c9e8de" stroke="none"/>
 <polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="51.00,715.64 51.00,245.00 158.20,245.00 158.20,415.00"/>
-<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="158.20,481.40 158.20,715.64 491.00,715.64 491.00,250.25 158.20,250.25"/>
+<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="158.20,471.80 158.20,715.64 491.00,715.64 491.00,250.25 158.20,250.25"/>
 <polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="298.20,250.25 298.20,415.00"/>
-<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="326.20,481.40 326.20,646.60 351.00,694.60 351.00,715.64"/>
+<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="326.20,471.80 326.20,646.60 351.00,694.60 351.00,715.64"/>
 <polyline stroke="#9d4f20" stroke-width="4" stroke-dasharray="none" fill="none" points="68.60,245.00 140.60,245.00"/>
 <text x="104.60" y="217.20" text-anchor="middle" font-size="16" font-weight="700" fill="#9d4f20">X1744</text>
 <text x="323.80" y="197.20" text-anchor="middle" font-size="16" font-weight="700" fill="#16394d">Forward cross passage</text>
@@ -22,13 +22,13 @@
 <polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="373.40,415.00 373.40,363.00"/>
 <polyline stroke="#9d4f20" stroke-width="1.2" stroke-dasharray="4 3" fill="none" points="425.40,415.00 425.12,409.56 424.26,404.19 422.85,398.93 420.90,393.85 418.43,389.00 415.47,384.44 412.04,380.21 408.19,376.36 403.96,372.93 399.40,369.97 394.55,367.50 389.47,365.55 384.21,364.14 378.84,363.28 373.40,363.00"/>
 <polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="426.80,415.00 491.00,415.00"/>
-<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="158.20,481.40 199.60,481.40"/>
-<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="201.00,481.40 201.00,536.60"/>
-<polyline stroke="#9d4f20" stroke-width="1.2" stroke-dasharray="4 3" fill="none" points="256.20,481.40 255.90,487.17 254.99,492.88 253.50,498.46 251.43,503.85 248.80,509.00 245.66,513.85 242.02,518.34 237.94,522.42 233.45,526.06 228.60,529.20 223.45,531.83 218.06,533.90 212.48,535.39 206.77,536.30 201.00,536.60"/>
-<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="257.60,481.40 398.00,481.40"/>
-<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="451.40,481.40 451.40,533.40"/>
-<polyline stroke="#9d4f20" stroke-width="1.2" stroke-dasharray="4 3" fill="none" points="399.40,481.40 399.68,486.84 400.54,492.21 401.95,497.47 403.90,502.55 406.37,507.40 409.33,511.96 412.76,516.19 416.61,520.04 420.84,523.47 425.40,526.43 430.25,528.90 435.33,530.85 440.59,532.26 445.96,533.12 451.40,533.40"/>
-<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="452.80,481.40 491.00,481.40"/>
+<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="158.20,471.80 199.60,471.80"/>
+<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="201.00,471.80 201.00,527.00"/>
+<polyline stroke="#9d4f20" stroke-width="1.2" stroke-dasharray="4 3" fill="none" points="256.20,471.80 255.90,477.57 254.99,483.28 253.50,488.86 251.43,494.25 248.80,499.40 245.66,504.25 242.02,508.74 237.94,512.82 233.45,516.46 228.60,519.60 223.45,522.23 218.06,524.30 212.48,525.79 206.77,526.70 201.00,527.00"/>
+<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="257.60,471.80 398.00,471.80"/>
+<polyline stroke="#9d4f20" stroke-width="3" stroke-dasharray="none" fill="none" points="451.40,471.80 451.40,523.80"/>
+<polyline stroke="#9d4f20" stroke-width="1.2" stroke-dasharray="4 3" fill="none" points="399.40,471.80 399.68,477.24 400.54,482.61 401.95,487.87 403.90,492.95 406.37,497.80 409.33,502.36 412.76,506.59 416.61,510.44 420.84,513.87 425.40,516.83 430.25,519.30 435.33,521.25 440.59,522.66 445.96,523.52 451.40,523.80"/>
+<polyline stroke="#16394d" stroke-width="2" stroke-dasharray="none" fill="none" points="452.80,471.80 491.00,471.80"/>
 <text x="228.60" y="294.00" text-anchor="middle" font-size="22" font-weight="700" fill="#16394d">E-1</text>
 <text x="228.60" y="325.20" text-anchor="middle" font-size="14" font-weight="700" fill="#9d4f20">X1753</text>
 <text x="392.60" y="294.00" text-anchor="middle" font-size="22" font-weight="700" fill="#16394d">E-2</text>
@@ -37,8 +37,8 @@
 <text x="241.40" y="636.40" text-anchor="middle" font-size="14" font-weight="700" fill="#9d4f20">X1755</text>
 <text x="410.20" y="605.20" text-anchor="middle" font-size="22" font-weight="700" fill="#16394d">E-4</text>
 <text x="410.20" y="636.40" text-anchor="middle" font-size="14" font-weight="700" fill="#9d4f20">X1756</text>
-<polyline stroke="#026760" stroke-width="3" stroke-dasharray="none" fill="none" points="104.60,285.00 104.60,448.20 432.60,448.20"/>
-<polyline stroke="#026760" stroke-width="3" stroke-dasharray="none" fill="none" points="419.80,441.00 432.60,448.20 419.80,455.40"/>
+<polyline stroke="#026760" stroke-width="3" stroke-dasharray="none" fill="none" points="104.60,285.00 104.60,443.40 432.60,443.40"/>
+<polyline stroke="#026760" stroke-width="3" stroke-dasharray="none" fill="none" points="419.80,436.20 432.60,443.40 419.80,450.60"/>
 <text x="104.60" y="480.40" text-anchor="middle" font-size="14" font-weight="700" fill="#026760">X1752</text>
 <polyline stroke="#1683b8" stroke-width="7" stroke-dasharray="none" fill="none" points="491.00,277.00 491.00,301.00"/>
 <text x="504.00" y="294.00" text-anchor="start" font-size="14" font-weight="400" fill="#16394d">16.25</text>
@@ -60,7 +60,7 @@
 <text x="605.00" y="532.00" text-anchor="start" font-size="23" font-weight="700" fill="#16394d">Branch centre</text>
 <text x="605.00" y="573.00" text-anchor="start" font-size="17" font-weight="400" fill="#16394d">18.22 m    White Star photo fit</text>
 <text x="605.00" y="601.00" text-anchor="start" font-size="17" font-weight="400" fill="#16394d">19.30 m    Comparative stair fit</text>
-<text x="605.00" y="629.00" text-anchor="start" font-size="17" font-weight="700" fill="#026760">18.24 m    Study 416 fit</text>
+<text x="605.00" y="629.00" text-anchor="start" font-size="17" font-weight="700" fill="#026760">18.18 m    Study 420 fit</text>
 <text x="605.00" y="694.00" text-anchor="start" font-size="16" font-weight="400" fill="#9d4f20">Door widths and swings are estimates.</text>
 <text x="605.00" y="721.00" text-anchor="start" font-size="16" font-weight="400" fill="#9d4f20">The hull openings have stayed in place.</text>
 </g></svg>

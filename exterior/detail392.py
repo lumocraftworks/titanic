@@ -70,7 +70,7 @@ def table(p,deck):
 
 def furnish(batches,nav,deck,name,inventory):
     narrow=name in ('B-18','B-19','B-24','B-25','B-30','B-31','B-36','B-37')
-    forward=name in ('B-9','B-10','B-11','B-12','B-14','B-15')
+    forward=name in ('B-7','B-8','B-9','B-10','B-11','B-12','B-14','B-15')
     window_return=name in ('B-38','B-39')
     if not (narrow or forward or window_return) and name not in ('B-20','B-21','B-26','B-27','B-32','B-33'):return
     leaf,=[d for d in leaves if d['label']==name and d['family']=='ForwardLeaf']
@@ -86,6 +86,12 @@ def furnish(batches,nav,deck,name,inventory):
         nav.setdefault('fit392',[]).append([name,kind,X,S,w,h])
         nav['obstacles'].append(['B',S-h/2,S+h/2,X-w/2,X+w/2])
         return Parts(batches,kind+'392',section,(X,S,deck(X,S,'B')),axis)
+    # Study 421. The short entrance bay leaves room for a wardrobe
+    # only along the inboard wall. Hinge it beside the washstand.
+    if name in ('B-7','B-8'):
+        case=item('Wardrobe',hand*4.667,23.58,.510,.6604,(0,hand))
+        wardrobe(case,name,hand<0,study=421)
+        return
     # Study 417. Move 11 mm outboard of the 790 mm bay midpoint
     # to balance the projecting jamb against the bed-end fittings.
     if name in ('B-9','B-10'):

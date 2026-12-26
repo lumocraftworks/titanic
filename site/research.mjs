@@ -27,7 +27,8 @@ Object.assign(views,{
  403:'start=C69',404:'start=C87',405:'start=EGATE405',406:'start=B36',
  407:'start=CSTARBOARDBATH89',408:'start=B37',409:'start=EGANGWAY409',410:'start=CLINK410',
  411:'start=CLINK411',412:'start=BPRESS412',413:'start=EBRANCH413',414:'start=C69',
- 415:'start=CLINK415',416:'start=EBED416B',417:'start=BPRESS417',418:'start=SALOON418'
+ 415:'start=CLINK415',416:'start=EBED416B',417:'start=BPRESS417',418:'start=SALOON418',
+ 419:'start=CLINK419',420:'start=EBRANCH413',421:'start=B07',422:'start=BGLASS422S'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

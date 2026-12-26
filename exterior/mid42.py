@@ -61,6 +61,10 @@ def build(q,nav,box,batches,deck):
         def block(a,b,l,r,z=0):
             if min(b-a,r-l)<.00001:return
             if not z:nav['obstacles'].append(['B',a,b,*edges(l,r)])
+            # Tag only full-height partitions. Door gaps and sill panels
+            # must never hide a glass on the other side of an opening.
+            if not z:
+                nav.setdefault('mirrorWalls422',[]).append([a,b,*edges(l,r)])
             box('shell','chalk',side*(l+r)/2,(a+b)/2,z,r-l,b-a,2.54-z)
         def wall(axis,t,lo,hi,*holes):
             def piece(a,b,z=0):

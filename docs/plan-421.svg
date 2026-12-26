@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 759" font-family="system-ui,sans-serif" font-size="18" fill="#173742">
+<title>B-7 on the starboard side. The wardrobe opens out from the inboard partition between the entrance and washstand.</title>
+<rect width="940" height="759" fill="#faf7ed"/>
+<text x="46" y="50" font-weight="bold" font-size="28">B-7   ·   A wardrobe on the inboard wall</text>
+<text x="46" y="88">Forward ↑    /    Starboard →    /    B-8 reverses the arrangement</text>
+<g transform="translate(53 138)">
+ <g transform="scale(173)">
+  <path d="M.325 2.9H0V0H2.31V2.9H1.155" fill="#fff" stroke="#304957" stroke-width=".084"/>
+  <g fill="#eadcc8" stroke="#936c44" stroke-width=".013">
+   <rect x=".195" y=".11" width="1.91" height=".55" rx=".04"/>
+   <rect x=".042" y=".68" width=".49" height=".66"/>
+   <circle cx=".311" cy="1.01" r=".176" fill="#faf7ed"/>
+   <rect x="1.37" y=".785" width=".76" height="1.97" rx=".04"/>
+   <rect x="1.465" y="2.285" width=".57" height=".38" rx=".045" fill="#faf7ed"/>
+  </g>
+  <rect x=".052" y="1.3898" width=".51" height=".6604" fill="#91cfbf" stroke="#155950" stroke-width=".014"/>
+  <path d="M.537 2.009A.578 .578 0 0 0 1.115 1.431H.537Z" fill="#def2ec" stroke="#155950" stroke-width=".012" stroke-dasharray=".04 .024"/>
+  <path d="M.537 2.009V1.431H1.115" fill="none" stroke="#155950" stroke-width=".024"/>
+  <circle cx=".537" cy="1.431" r=".032" fill="#155950"/>
+  <path d="M.3425 2.9V2.105A.795 .795 0 0 1 1.1375 2.9Z" stroke="#647988" stroke-width=".012" stroke-dasharray=".04 .03" fill="#edf3f6"/>
+  <path d="M.3425 2.9V2.105" stroke="#647988" stroke-width=".03"/>
+  <path d="M.74 3.05V2.34H1.03V2.18" stroke="#245994" stroke-width=".022" fill="none"/>
+  <path d="M1.03 2.18V1.12" stroke="#245994" stroke-dasharray=".04 .03" stroke-width=".018" fill="none"/>
+  <g stroke="#b65a26" stroke-width=".012">
+   <path d="M1.115 1.33H1.37M1.115 1.295V1.365M1.37 1.295V1.365"/>
+  </g>
+  <g fill="#245994">
+   <circle cx="1.03" cy="2.18" r=".065"/>
+   <circle cx="1.03" cy="1.12" r=".065"/>
+  </g>
+ </g>
+ <g font-weight="bold" fill="#fff" font-size="15" text-anchor="middle">
+  <text x="178.2" y="382">1</text><text x="178.2" y="199">2</text>
+ </g>
+ <text x="171" y="73">Settee</text>
+ <text x="31" y="180" font-size="14">Basin</text>
+ <text x="285" y="295">Bed</text>
+ <text transform="translate(58 338) rotate(-90)" font-size="16">Wardrobe</text>
+ <text x="26" y="557">Entrance</text>
+ <path d="M213 546H386M213 539V553M386 539V553" stroke="#173742" stroke-width="2"/>
+ <text x="281" y="576">1 m</text>
+</g>
+<g transform="translate(501 164)">
+ <text font-weight="bold" font-size="22" fill="#155950">The short entrance wall</text>
+ <text y="39">Only 215 mm separates the doorway</text>
+ <text y="66">and bed. The 660 mm case fits beside</text>
+ <text y="93">the washstand, with 50 mm to spare.</text>
+ <text y="160" font-weight="bold" font-size="22" fill="#155950">Space across the aisle</text>
+ <text y="199">Closed case to bed   ·   808 mm</text>
+ <text y="229" fill="#a3481d">Open door to bed   ·   255 mm</text>
+ <text y="271">The green arc shows the mirror door.</text>
+ <text y="298">The grey arc shows the cabin door.</text>
+ <text y="365" font-weight="bold" font-size="22" fill="#245994">Two places to use the mirror</text>
+ <text y="402">1   Turn inboard from the entrance.</text>
+ <text y="435">2   Turn back from the washstand.</text>
+ <text y="483">Close the mirror door before following</text>
+ <text y="510">the dashed line past the wardrobe.</text>
+</g>
+<text x="501" y="720" font-size="16">Estimated layout. Dimensions rounded to 1 mm.</text>
+</svg>

@@ -129,7 +129,7 @@ async function init(){
  figures()
  $('figures').onclick=()=>{people.visible=!people.visible;figures()}
  const pos={},keys=new Set()
- const mirrors=mirrorPool(scene,nav.mirrors220,manager,renderer)
+ const mirrors=mirrorPool(scene,nav.mirrors220,manager,renderer,nav,doors)
  const renderSection=sectionViewer()
  let climb=null
  let yaw,pitch,eye,standing,drag,locked=false,overview=false,range=208,shadowAt=-999
