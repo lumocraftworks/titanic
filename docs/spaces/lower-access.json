@@ -15,7 +15,7 @@
     "survey": "No walking area",
     "pending": true,
     "next": "Check hatch trunk and ladder stops before placing a tween deck",
-    "visit": null
+    "visit": "GRATE528P"
   },
   {
     "id": "Orlop003",
@@ -68,8 +68,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Verify access gratings separately from coal chutes and through passages",
-    "visit": null
+    "next": "Locate coal chutes and upper trimming access separately from the lower inspection pockets",
+    "visit": "COAL",
+    "study": 535,
+    "kind": "Coal storage",
+    "observation": "The model has two lower inspection pockets for bunker 6. No walk at Orlop height is confirmed."
   },
   {
     "id": "Orlop009",
@@ -77,8 +80,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate working flats and escape landings without flooring the entire casing",
-    "visit": "LADDER6P"
+    "next": "Trace the air trunk and any intermediate gratings independently of the through ladder",
+    "visit": "LADDER6P",
+    "study": 531,
+    "kind": "Ladder transit",
+    "observation": "Both ladders pass the Orlop height in boiler room 6. No intermediate landing has been identified."
   },
   {
     "id": "Orlop010",
@@ -86,8 +92,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Verify access gratings separately from coal chutes and through passages",
-    "visit": null
+    "next": "Locate coal chutes and upper trimming access separately from the lower inspection pockets",
+    "visit": null,
+    "study": 535,
+    "kind": "Coal storage",
+    "observation": "The model has two lower inspection pockets for bunker 5. No walk at Orlop height is confirmed."
   },
   {
     "id": "Orlop011",
@@ -95,8 +104,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate working flats and escape landings without flooring the entire casing",
-    "visit": "LADDER5P"
+    "next": "Trace the air trunk and any intermediate gratings independently of the through ladder",
+    "visit": "LADDER5P",
+    "study": 531,
+    "kind": "Ladder transit",
+    "observation": "Both ladders pass the Orlop height in boiler room 5. No intermediate landing has been identified."
   },
   {
     "id": "Orlop012",
@@ -104,8 +116,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Verify access gratings separately from coal chutes and through passages",
-    "visit": null
+    "next": "Locate coal chutes and upper trimming access separately from the lower inspection pockets",
+    "visit": null,
+    "study": 535,
+    "kind": "Coal storage",
+    "observation": "The model has two lower inspection pockets for bunker 4. No walk at Orlop height is confirmed."
   },
   {
     "id": "Orlop013",
@@ -113,8 +128,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate working flats and escape landings without flooring the entire casing",
-    "visit": "LADDER4P"
+    "next": "Trace the air trunk and any intermediate gratings independently of the through ladder",
+    "visit": "LADDER4P",
+    "study": 531,
+    "kind": "Ladder transit",
+    "observation": "Both ladders pass the Orlop height in boiler room 4. No intermediate landing has been identified."
   },
   {
     "id": "Orlop014",
@@ -122,8 +140,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Verify access gratings separately from coal chutes and through passages",
-    "visit": null
+    "next": "Locate coal chutes and upper trimming access separately from the lower inspection pockets",
+    "visit": null,
+    "study": 535,
+    "kind": "Coal storage",
+    "observation": "The model has two lower inspection pockets for bunker 3. No walk at Orlop height is confirmed."
   },
   {
     "id": "Orlop015",
@@ -131,8 +152,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate working flats and escape landings without flooring the entire casing",
-    "visit": "LADDER3P"
+    "next": "Trace the air trunk and any intermediate gratings independently of the through ladder",
+    "visit": "LADDER3P",
+    "study": 531,
+    "kind": "Ladder transit",
+    "observation": "Both ladders pass the Orlop height in boiler room 3. No intermediate landing has been identified."
   },
   {
     "id": "Orlop016",
@@ -140,8 +164,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Verify access gratings separately from coal chutes and through passages",
-    "visit": null
+    "next": "Locate coal chutes and upper trimming access separately from the lower inspection pockets",
+    "visit": null,
+    "study": 535,
+    "kind": "Coal storage",
+    "observation": "The model has two lower inspection pockets for bunker 2. No walk at Orlop height is confirmed."
   },
   {
     "id": "Orlop017",
@@ -149,8 +176,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate working flats and escape landings without flooring the entire casing",
-    "visit": "LADDER2P"
+    "next": "Trace the air trunk and any intermediate gratings independently of the through ladder",
+    "visit": "LADDER2P",
+    "study": 531,
+    "kind": "Ladder transit",
+    "observation": "Both ladders pass the Orlop height in boiler room 2. No intermediate landing has been identified."
   },
   {
     "id": "Orlop018",
@@ -158,8 +188,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Verify access gratings separately from coal chutes and through passages",
-    "visit": null
+    "next": "Locate coal chutes and upper trimming access separately from the lower inspection pockets",
+    "visit": null,
+    "study": 535,
+    "kind": "Coal storage",
+    "observation": "The model has two lower inspection pockets for bunker 1. No walk at Orlop height is confirmed."
   },
   {
     "id": "Orlop019",
@@ -167,8 +200,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate working flats and escape landings without flooring the entire casing",
-    "visit": "LADDER1P"
+    "next": "Trace the air trunk and any intermediate gratings independently of the through ladder",
+    "visit": "LADDER1P",
+    "study": 531,
+    "kind": "Ladder transit",
+    "observation": "Both ladders pass the Orlop height in boiler room 1. No intermediate landing has been identified."
   },
   {
     "id": "Orlop020",
@@ -176,8 +212,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Check local galleries and escape landings against machinery sections",
-    "visit": "ENGINEEXIT"
+    "next": "Confirm the wing platforms above the controls gallery against a measured section",
+    "visit": "ENGINEEXIT",
+    "study": 532,
+    "kind": "Engine gallery",
+    "observation": "The lower controls gallery is reachable. The upper wing platform still needs a measured section."
   },
   {
     "id": "Orlop021",
@@ -185,8 +224,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Check local galleries and escape landings against machinery sections",
-    "visit": null
+    "next": "Locate the turbine escape to the working passage and resolve the obstructed cutaway",
+    "visit": "TURBINEEXIT",
+    "study": 532,
+    "kind": "Turbine escape",
+    "observation": "The escape is documented. The cutaway intersects the frame and stops short of the E Deck passage."
   },
   {
     "id": "Orlop022",

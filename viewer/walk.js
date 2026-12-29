@@ -1145,6 +1145,7 @@ export function zone(x,y,level='W'){
    if(s>=smoke&&s<q.court[0]&&ax<q.smokeBase)return 'A Deck · smoking room'
  }
  if(level==='L'){
+   if(s>=-15.50&&s<=-12&&ax>1.95&&ax<2.85)return 'C Deck · No. 1 hatch grating · '+(x<0?'port':'starboard')
    if(s>= -26.8&&Math.abs(s-q.hawser62[0])<2.6&&ax<1.55)return 'C Deck · Centre hawser reel'
    if(s< -18.55)return s< -26.8?'C Deck · Forepeak stores':'C Deck · Windlass engines'
    const room=nav.crew45.find(([id,,,a,b,l,r])=>![2,7,9].includes(id)&&s>=a&&s<=b&&x>=l&&x<=r)
@@ -1851,6 +1852,7 @@ export function guidance(pos){
  if(pos.level==='L'&&s< -26.8)return 'Aft through the starboard door · keep clear of the hatch cover'
  if(pos.level==='L'&&s< -15.65)return 'Forward between the engines · starboard for the stores · aft around No. 1 to the well'
  if(pos.level==='L'&&Math.abs(s+7.27)<.8&&a>4.315&&a<8.4)return 'Face forward at the inboard stair for D Deck · crew passage aft to the well'
+ if(pos.level==='L'&&label.startsWith('C Deck · No. 1 hatch grating'))return 'Look down to the covered hatch on G Deck · follow the side passage aft'
  if(pos.level==='L'&&label.startsWith('C Deck · '))return 'Crew passage aft to the forward well · keep clear of No. 1 hatch'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
  if(pos.level==='M')return 'Cross forward of the lift · port up to B, starboard down to C'
@@ -1988,3 +1990,7 @@ views.push(['Orlop · Baggage to mail room',-1.68,-17.32,Math.PI/2,-.20,'Baggage
 shortcuts.push('MAIL530')
 views.push(['Orlop · Mail bags and parcels beside the baggage door',1.68,-17.32,-Math.PI/2,-.20,'Mail'])
 shortcuts.push('PARCEL530')
+for(const hand of [-1,1]){
+ views.push(['C Deck · No. 1 hatch grating · '+(hand<0?'port':'starboard'),hand*2.41,13.75,-hand*(Math.PI/2+.06),-1.24,'L'])
+ shortcuts.push(hand<0?'GRATE528P':'GRATE528S')
+}

@@ -12,7 +12,10 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+1)
+  for(const visit of ['ENGINEEXIT','CONTROLS72']){
+    assert.equal(await page.locator('li').filter({hasText:'Orlop020'}).locator('a[href="../explore/?start='+visit+'"]').count(),1)
+  }
   for(const [code,text] of [['FOREPEAKORLOP','Descend to the tank top'],['BAG529','Take the baggage stair'],['PARCEL530','Open the mail room door']]){
     assert.equal(await page.locator('li a[href="../explore/?start='+code+'"]').textContent(),text)
   }
@@ -21,6 +24,18 @@ try{
    await page.getByRole('button',{name:new RegExp('^'+label)}).click()
    assert.equal(await page.locator('li:visible').count(),rows.filter(r=>!n||(n===1?r.survey==='Separate route sample':r.deck===label)).length)
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  }
+  for(const [label,match] of [['Connected',r=>!r.pending&&r.survey==='Main route group'],['Under review',r=>r.pending]]){
+    await page.getByRole('button',{name:new RegExp('^'+label)}).click()
+    assert.equal(await page.locator('li:visible').count(),rows.filter(match).length)
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  }
+  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2]]){
+    await page.getByRole('button',{name:new RegExp('^'+label)}).click()
+    assert.equal(await page.locator('li:visible').count(),n)
+    assert.equal(await page.locator('li:visible a[href="./?s='+study+'"]').count(),n)
+    assert.equal(rows.filter(r=>r.study===study&&r.pending).length,n)
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
   assert.deepEqual(errors,[])
   console.log(width,'lower deck reviews and links passed')

@@ -101,7 +101,7 @@ def build(q,nav,batches,deck,box):
                 leaf(u,s,names[i],side*hand*hinge,(0,hinge))
                 links.append([old,c,i,s,u,.9])
                 walks.append([[hand*LANE,s,'L'],[u+side*hand*1.04,s,'L']])
-            if side<0:wall(u,HATCH,0,holes)
+            if side<0:wall(u,-11.85,0,holes)  # grating528 keeps the passage sides clear
             else:wall(u,END,-6.46,holes)
     # The windlass room bulkhead is in ends46.
     cross(HATCH,-9.16,-OUTER)
@@ -130,7 +130,7 @@ def build(q,nav,batches,deck,box):
     wall(9.55,-13.55,0)
     wall(9.16,HATCH,-13.55)
     for x in (-8.33,8.33):wall(x,END,HATCH)
-    for s in [HATCH,-11.85,-9.42,-6.48,-2.62]:cross(s,-INNER,INNER)
+    for s in [-11.85,-9.42,-6.48,-2.62]:cross(s,-INNER,INNER)
     cross(-4.84,-INNER,0)
     wall(0,-6.48,0)
     links.extend([[1088,4,335,-6.46,-8.14,2.725],[0,5,10,-6.46,8.17,2.225]])

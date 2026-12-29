@@ -25,9 +25,24 @@ visits['Orlop004'] = 'BAG529'
 visits['Orlop005'] = 'PARCEL530'
 visits['Orlop022'] = 'PROVISION516'
 visits['Hold020'] = 'SHAFT122'
+visits['Orlop002'] = 'GRATE528P'
+visits['Orlop008'] = 'COAL'
 visits['Orlop020'] = 'ENGINEEXIT'
+visits['Orlop021'] = 'TURBINEEXIT'
 for n in range(1, 7):
     visits[f'Orlop{21-2*n:03}'] = f'LADDER{n}P'
+
+# A ladder, a pocket below and a horizontal walk are different claims.
+# Never count a pass through an elevation as a new Orlop floor.
+checks={}
+for n in range(1,7):
+    checks[f'Orlop{21-2*n:03}']=(531,'Ladder transit',
+        f'Both ladders pass the Orlop height in boiler room {n}. No intermediate landing has been identified.')
+    checks[f'Orlop{20-2*n:03}']=(535,'Coal storage',
+        f'The model has two lower inspection pockets for bunker {n}. No walk at Orlop height is confirmed.')
+checks['Orlop020']=(532,'Engine gallery','The lower controls gallery is reachable. The upper wing platform still needs a measured section.')
+checks['Orlop021']=(532,'Turbine escape','The escape is documented. The cutaway intersects the frame and stops short of the E Deck passage.')
+assert len(checks)==14
 
 data = []
 for key in original:
@@ -36,6 +51,9 @@ for key in original:
     assert (key in queue) == (row['Accessible'] == 'Open' or row['route'] == 'Separate route sample')
     data.append(dict(id=key, name=row['name'], deck=row['deck'], survey=row['route'],
                      pending=key in queue, next=row['next_check'], visit=visits.get(key)))
+    if key in checks:
+        study,kind,observation=checks[key]
+        data[-1].update(study=study,kind=kind,observation=observation)
 body = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
 target = base / 'lower-access.json'
 if '--write' in sys.argv:

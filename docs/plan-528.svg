@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 746" role="img" aria-labelledby="title desc">
+<title id="title">No. 1 hatch under the forecastle</title>
+<desc id="desc">A plan of C Deck shows the three crew passages around a grating. A section shows a sight line from the port passage through the grating to the closed G Deck cover. D, E and F stop at the shaft lining.</desc>
+<defs>
+ <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006960"/></marker>
+ <pattern id="bars" patternUnits="userSpaceOnUse" width="7.3152" height="10.668" x="192.272" y="251.984">
+  <path d="M0 0H7.3152M0 0V10.668" stroke="#425c66" stroke-width="2.4"/>
+ </pattern>
+ <pattern id="section" patternUnits="userSpaceOnUse" width="6.7564" height="7"><path d="M0 0V7" stroke="#193845" stroke-width="2"/></pattern>
+ <style>text{font:16px system-ui,sans-serif;fill:#193845}.h{font-size:18px;font-weight:700}.note{font-size:14px}.teal{fill:#006960;font-weight:650}.route{fill:none;stroke:#006960;stroke-width:3;marker-end:url(#end)}.edge{stroke:#193845;stroke-width:3;fill:none}</style>
+</defs>
+<rect width="1150" height="746" fill="#faf8ef"/>
+<text x="42" y="49" style="font-weight:700;font-size:27px">528   /   Looking down No. 1 hatch</text>
+<text x="42" y="78">Forecastle   ·   C Deck crew passages   ·   Fitted geometry in metres</text>
+<path d="M42 98H1108M623 115V670M42 687H1108" stroke="#78909a"/>
+<text x="42" y="133" class="h">C DECK PLAN   ·   FORWARD TO THE RIGHT</text>
+<path d="M65 154H590V606H65Z" fill="#e3edea"/>
+<path d="M65 241H188V519H65" fill="#e1dbcf" stroke="#193845" stroke-width="2.5"/>
+<text x="125" y="362" text-anchor="middle" class="note">Carpenter’s</text>
+<text x="125" y="382" text-anchor="middle" class="note">shop</text>
+<path class="edge" d="M65 154H590V606H65"/>
+<path d="M248 178H484Q505 178 505 199V562Q505 582 484 582H248" class="route"/>
+<text x="87" y="184" class="teal">Port</text>
+<text x="87" y="588" class="teal">Starboard</text>
+<text x="540" y="380" transform="rotate(-90 540 380)" text-anchor="middle" class="teal">Forward cross passage</text>
+<rect x="192.272" y="251.984" width="219.456" height="256.032" fill="#d6e0e2"/>
+<rect x="192.272" y="251.984" width="219.456" height="256.032" fill="url(#bars)" stroke="#193845" stroke-width="5"/>
+<path d="M192 316H412M192 380H412M192 444H412" stroke="#193845" stroke-width="2"/>
+<g fill="#006960">
+ <circle cx="302" cy="235.4" r="6"/><circle cx="302" cy="524.6" r="6"/>
+</g>
+<path d="M302 235V275M302 525V485" class="route"/>
+<text x="302" y="215" class="teal" text-anchor="middle">GRATE528P</text>
+<text x="302" y="556" class="teal" text-anchor="middle">GRATE528S</text>
+<text x="431" y="311" class="note">Grate</text>
+<path d="M465 318L396 350" stroke="#193845"/>
+<text x="90" y="639">Opening   ·   3.66 m fore and aft × 4.27 m across</text>
+<text x="90" y="663" class="note">The three passages remain clear. The grating is off limits.</text>
+<text x="650" y="133" class="h">TRANSVERSE SECTION   ·   PORT AT LEFT</text>
+<rect x="752" y="221" width="162" height="400" fill="#dce8ed"/>
+<path d="M665 221H752V621H914V221H1001M665 325H752M914 325H1001M665 429H752M914 429H1001M665 528H752M914 528H1001M665 621H752M914 621H1001" fill="none" stroke="#25404d" stroke-width="4"/>
+<rect x="752" y="212" width="162" height="7" fill="url(#section)" stroke="#193845"/>
+<path d="M750 221V212M916 221V212" stroke="#193845" stroke-width="4"/>
+<path d="M741 158L896 611" stroke="#006960" stroke-dasharray="7 5" fill="none" stroke-width="2.8"/>
+<circle cx="741" cy="158" r="5.5" fill="#006960"/>
+<text x="762" y="164" class="teal">Standing eye</text>
+<text x="763" y="186" class="note">1.65 m above C</text>
+<rect x="752" y="611" width="162" height="10" fill="#ac7043" stroke="#193845" stroke-width="1.5"/>
+<path d="M756 608V611M910 608V611" stroke="#193845" stroke-width="4"/>
+<text x="1020" y="226" class="h">C</text><text x="1020" y="330" class="h">D</text>
+<text x="1020" y="434" class="h">E</text><text x="1020" y="533" class="h">F</text>
+<text x="1020" y="626" class="h">G</text>
+<text x="938" y="264" class="note">Raised grating</text>
+<path d="M935 257L910 218" stroke="#536e79"/>
+<text x="663" y="375" class="note">Closed</text>
+<text x="663" y="393" class="note">lining</text>
+<path d="M710 386L752 386" stroke="#536e79"/>
+<text x="937" y="570" class="note">Battened</text>
+<text x="937" y="588" class="note">cover</text>
+<path d="M934 589L909 613" stroke="#536e79"/>
+<text x="650" y="662" class="note">The sight line passes the intervening decks. The cover stays shut.</text>
+<text x="42" y="718" class="note">British inquiry   ·   George Symons, questions 11365–11410   ·   Court exhibit 14b   ·   Rim, bars and fastening details are fitted.</text>
+</svg>

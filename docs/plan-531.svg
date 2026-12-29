@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-labelledby="title desc">
+<title id="title">Boiler rooms · Passing the Orlop on a ladder</title>
+<desc id="desc">The model crosses the Orlop plane between rungs seventeen and eighteen. A possible second ladder at the aft end of No. 2 awaits location evidence.</desc>
+<style>
+text{font:17px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.head{font-weight:650;font-size:22px}.big{font-weight:700;font-size:29px}.left{text-anchor:start}.small{font-size:15px}.green{fill:#076653;font-weight:650}.rust{fill:#984422;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.guide{stroke:#76858a;stroke-dasharray:5 5}.route{stroke:#076653;stroke-width:4}.wall{stroke:#984422;stroke-width:4}.heavy{stroke-width:5}
+</style>
+<rect width="1200" height="710" fill="#faf9f3"/>
+<text class="big left" x="38" y="51">Boiler rooms · Passing the Orlop on a ladder</text>
+<text class="left" x="38" y="87">Study 531 · Model heights in metres. The two views use different scales.</text>
+<path class="guide" d="M561 119V665"/>
+<text class="head left" x="38" y="145">A climb in the model</text>
+<text class="left" x="38" y="175">Ladder shown face on · 65 units per metre</text>
+<rect x="60" y="231.55" width="175" height="9" fill="#19384a"/>
+<path class="guide" d="M39 256.25H525"/>
+<path class="heavy" d="M264 604V205M306 604V205"/>
+<path d="M264 584.40H306"/>
+<path d="M264 564.79H306"/>
+<path d="M264 545.19H306"/>
+<path d="M264 525.59H306"/>
+<path d="M264 505.99H306"/>
+<path d="M264 486.38H306"/>
+<path d="M264 466.78H306"/>
+<path d="M264 447.18H306"/>
+<path d="M264 427.58H306"/>
+<path d="M264 407.97H306"/>
+<path d="M264 388.37H306"/>
+<path d="M264 368.77H306"/>
+<path d="M264 349.17H306"/>
+<path d="M264 329.56H306"/>
+<path d="M264 309.96H306"/>
+<path d="M264 290.36H306"/>
+<path d="M264 270.76H306"/>
+<path d="M264 251.15H306"/>
+<path d="M264 231.55H306"/>
+<path class="route" d="M285 592V220H170M182 212L170 220L182 228"/>
+<text class="green" x="140" y="211">Grating · −15.62</text>
+<text x="422" y="249">Orlop · −16.00</text>
+<text class="small" x="418" y="282">Between rungs 17–18</text>
+<text class="small" x="418" y="305">380 mm below the top</text>
+<path d="M109 232V604M101 604H117"/>
+<text transform="translate(92 421) rotate(-90)">5.73 m to the grating</text>
+<text x="417" y="408" class="head">12 ladders</text>
+<text x="417" y="440">Two per room</text>
+<text x="417" y="470">19 rungs each</text>
+<path class="heavy" d="M54 604H509"/>
+<text x="281" y="639">Firing floor · −21.35</text>
+<text class="head left" x="603" y="145">A second flight in No. 2?</text>
+<text class="left" x="603" y="175">Plate VI · Longitudinal section · Bow to the right</text>
+<text class="small left" x="603" y="203">Station estimates · Vertical features schematic</text>
+<!-- Station 109.0444 at x=795. 24 units per metre. -->
+<rect x="703" y="285" width="153" height="109" fill="#eedcc2"/>
+<rect x="795" y="394" width="61" height="69" fill="#cedde3"/>
+<path d="M795 276V463M603 463H1160"/>
+<text x="795" y="266">J</text>
+<text x="777" y="338">Coal</text>
+<text class="small" x="825" y="423">Pump</text>
+<text class="small" x="825" y="443">room</text>
+<rect x="924" y="341" width="147" height="116" rx="6" fill="#d7e7e7" stroke="#19384a" stroke-width="2"/>
+<text class="small" x="998" y="388">No. 2 boiler</text>
+<text class="small" x="998" y="414">20 ft long</text>
+<text class="small" x="639" y="397">No. 1</text>
+<path class="route" d="M704 463V297M1143 463V297"/>
+<path class="wall" stroke-dasharray="8 4" d="M872 463V297"/>
+<text class="rust head" x="872" y="283">?</text>
+<text class="small" x="704" y="490">113.3 m</text>
+<text class="small rust" x="872" y="490">105.8 m</text>
+<text class="small" x="1133" y="490">95.6 m</text>
+<path class="route" d="M606 540H645"/>
+<text class="left" x="661" y="546">Forward firing aisles with fitted ladders</text>
+<path class="wall" stroke-dasharray="8 4" d="M606 577H645"/>
+<text class="left" x="661" y="583">Possible aft ladder by the pump room</text>
+<text class="left" x="603" y="632">Both trial positions meet a solid ceiling in the model.</text>
+<text class="left" x="603" y="660">The side and upper landing remain unknown.</text>
+</svg>

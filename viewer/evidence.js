@@ -24,6 +24,15 @@ export function evidence(place,d){
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
  const plateV=['The Shipbuilder · joint plan, Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up']
+ if(title.startsWith('C Deck · No. 1 hatch grating')){
+   add('No. 1 hatch','Symons looked down through a grating from C Deck. The view to the covered hatch below is reconstructed. The grille spacing is estimated.',['Symons · Q11365–11410','https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php'])
+ }
+ if(/^Boiler room [1-6] · firing floor|^G Deck · inferred bunker landing/.test(title)){
+   add('Ladder transit','These ladders pass through the Orlop height. The model has no confirmed intermediate landing there.',['Wilding · Q19982–87','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php'])
+ }
+ if(/^(Engine gallery · inspection platform|Turbine room · condensers)/.test(title)){
+   add('Escape routes','The inquiry describes different routes up from the two engine rooms. The exact path from the turbine room remains unresolved.',['Wilding · Q19921–22','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }
  if(/^Orlop · Forepeak store|^Forepeak G stores/.test(title)){
    add('Tank top','Hemming reached a dry storeroom on top of the tank. The intermediate scuttle and ladder positions are fitted. The tank remains sealed.',['Hemming · US inquiry','https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php'])
  }

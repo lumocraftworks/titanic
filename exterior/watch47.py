@@ -46,7 +46,8 @@ def build(q,nav,batches,deck,box):
         for j in range(5):d.rod('iron',(-.945,-.33,.23+j*.26),(-.945,.33,.23+j*.26),.018,True)
     solid(0,FORE,2*BANDS[-1][1],.07)
     solid(0,(FORE-15.65)/2,.09,-15.65-FORE)
-    solid(0,(BACK-15.65)/2,4.64,BACK+15.65)
+    from grating528 import install
+    install(q,nav,box)
     for side,hand in enumerate((-1,1)):
         name=('Port','Starboard')[side]
         def span(l,r):return sorted((l*hand,r*hand))
@@ -64,7 +65,10 @@ def build(q,nav,batches,deck,box):
         for i,(b,w) in enumerate(BANDS):
             a=BANDS[i+1][0] if i+1<len(BANDS) else FORE
             nav['areas'].append(['U',a,b,*span(0,w)])
-            box('shell','deck',hand*w/2,(a+b)/2,z-.085,w,b-a,.085)
+            # Keep the entire collision reservation. The continuous hatch
+            # lining ends at ±2.32 and supplies the inner edge of the D slab.
+            for f,t,l in [(a,min(b,-15.65),0),(max(a,-15.65),b,2.32)]:
+                if f<t:box('shell','deck',hand*(w+l)/2,(f+t)/2,z-.085,w-l,t-f,.085)
             solid(hand*w,(a+b)/2,.06,b-a)
             if i:wall(w,BANDS[i-1][1],b)
         # Paired transverse bays and four longitudinal racks under the outboard frames.

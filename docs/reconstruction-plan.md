@@ -375,3 +375,8 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Port baggage stair](sprint529.md) descends to the baggage hold. Resolve the common floor height against the reported mail room datum and the No. 3 cargo roof.
 * [Baggage and mail](sprint530.md) connect through a centreline door on the joint plan. Seek a Titanic-specific drawing of the hatch and specie room access.
 * [Dressing tables](sprint533.md) have two reusable shapes. The measured saving depends on how many room files a visitor loads.
+* [No. 1 hatch](sprint528.md) gives a view from C Deck to the G cover. Trace access for cargo work separately from the crew passage.
+* [Boiler-room ladders](sprint531.md) pass the Orlop height. Look for intermediate grating details before adding stops.
+* [Engine-room galleries](sprint532.md) include a reachable controls platform. Resolve the turbine route through the frame and E Deck boundary before allowing a through walk.
+* [Coal storage](sprint535.md) needs the forward halves of paired bunkers and a verified layout of service doors and chutes.
+* [Door and furniture trials](sprint537.md) extend the whole-file comparison to 19 families. Compare room door templates across regions, including runtime and identity checks.

@@ -479,6 +479,7 @@ A.Wire.Upper,Review · pre-codec,2,27888,420,15,0,310087,5817,5817,after-deck-pr
 Detail.SteamBranch,Review · pre-codec,3,2352,54,32,0,24599,5781,5781,fine-bow
 Detail.Sockets.176,Review · pre-codec,2,960,48,46,0,6935,5755,5755,fine-after-high
 Detail.DoorTrim.WatchLeaf,Check movement · pre-codec,2,1408,80,55,0,10996,5754,5754,fine-bow
+Shell / iron,Shell codec review,1,43410,21023,95,0,420448,5744,5744,shell
 Accommodation.Seat.T,Review · pre-codec,3,9672,130,28,26,89501,4452,5730,bridge-deck-fit-t3 bridge-deck-fit-t4 bridge-deck-fit-t5
 D326Settee,Review · pre-codec,1,3708,81,31,0,31447,5671,5671,bridge-deck-cabins
 EngineerLocker143,Review · pre-codec,4,1800,110,54,32,14578,4469,5624,after-deck-hold amidships-deck-hold
@@ -493,7 +494,6 @@ Detail.Stair.91,Review · pre-codec,3,1892,119,57,0,17974,5436,5436,fine-amidshi
 Settee,Review · pre-codec,1,1312,56,36,0,10849,5405,5405,amidships-deck-service
 Rack252,Review · pre-codec,4,2864,180,58,43,23359,3952,5386,room-bridge-2 room-bridge-3
 WarpEngine,Review · pre-codec,2,5168,116,38,0,43992,5372,5372,stern-deck-main
-Shell / iron,Shell codec review,1,42630,20633,95,0,413137,5339,5339,shell
 Detail.Stair.22,Review · pre-codec,3,1792,112,54,0,18797,5298,5298,fine-stern
 WatchLeaf,Check movement · pre-codec,2,1216,72,54,0,9855,5279,5279,bow
 LinenBin167,Review · pre-codec,2,1544,110,82,0,11010,5271,5271,bridge-deck-lower
@@ -1664,7 +1664,7 @@ Shell / Canvas.Boat.16,Shell codec review,1,982,1,0,0,11653,0,0,shell
 Shell / Capstan,Shell codec review,1,2288,4,0,0,21644,0,0,shell
 Shell / Cargo,Shell codec review,2,16,8,0,0,331,0,0,shell
 Shell / CentreAnchor,Shell codec review,2,296,6,0,0,3914,0,0,shell
-Shell / chalk,Shell codec review,1,207324,2045,0,0,1936576,0,0,shell
+Shell / chalk,Shell codec review,1,207332,2045,0,0,1936453,0,0,shell
 Shell / ChartLocker,Shell codec review,1,24,2,0,0,260,0,0,shell
 Shell / Coal,Shell codec review,2,164,82,0,0,2454,0,0,shell
 Shell / CounterLight,Shell codec review,2,300,10,0,0,3199,0,0,shell
@@ -1703,7 +1703,7 @@ Shell / Davit.11.1,Shell codec review,2,196,11,0,0,2217,0,0,shell
 Shell / Davit.12.-1,Shell codec review,2,196,11,0,0,2223,0,0,shell
 Shell / Davit.12.1,Shell codec review,2,196,11,0,0,2231,0,0,shell
 Shell / Davit.15.-1,Shell codec review,2,196,11,0,0,2208,0,0,shell
-Shell / deck,Shell codec review,1,133488,66769,0,0,1258376,0,0,shell
+Shell / deck,Shell codec review,1,133544,66797,0,0,1259077,0,0,shell
 Shell / DockLead75,Shell codec review,1,60,1,0,0,662,0,0,shell
 Shell / DoorLights,Shell codec review,1,16,8,0,0,337,0,0,shell
 Shell / EngineEnds,Shell codec review,1,8,4,0,0,133,0,0,shell
@@ -1755,7 +1755,7 @@ Shell / ParkVent,Shell codec review,1,4,2,0,0,90,0,0,shell
 Shell / Peak340,Shell codec review,1,342,172,0,0,4021,0,0,shell
 Shell / PeakCover,Shell codec review,1,12,1,0,0,167,0,0,shell
 Shell / PoolFlat,Shell codec review,2,252,21,0,0,1619,0,0,shell
-Shell / port,Shell codec review,1,12,6,0,0,208,0,0,shell
+Shell / port,Shell codec review,1,24,12,0,0,349,0,0,shell
 Shell / Port.Sirocco,Shell codec review,3,588,9,0,0,4620,0,0,shell
 Shell / Reading,Shell codec review,1,4,2,0,0,98,0,0,shell
 Shell / Reading.Sirocco,Shell codec review,2,568,10,0,0,4667,0,0,shell

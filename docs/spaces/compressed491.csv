@@ -577,6 +577,7 @@ Detail.Quadrant.Davit.09.-1,3140,219,219
 Parlour.Washstand,2640,218,218
 Shell / Funnel.3,24174,218,218
 Shell / Grand.Guard.forwardB,14998,218,218
+Shell / iron,242906,218,218
 Basket121,8079,217,217
 Escape51,5046,217,217
 D324WC,23878,216,216
@@ -1177,7 +1178,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1247908,0,0
+Shell / chalk,1247390,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
@@ -1216,7 +1217,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,760596,0,0
+Shell / deck,761355,0,0
 Shell / DockLead75,556,0,0
 Shell / DoorLights,276,0,0
 Shell / EngineEnds,132,0,0
@@ -1268,7 +1269,7 @@ Shell / ParkVent,86,0,0
 Shell / Peak340,2400,0,0
 Shell / PeakCover,149,0,0
 Shell / PoolFlat,964,0,0
-Shell / port,201,0,0
+Shell / port,321,0,0
 Shell / Port.Sirocco,3216,0,0
 Shell / Reading,107,0,0
 Shell / Reading.Sirocco,3279,0,0
@@ -1449,7 +1450,6 @@ Grand.Centre.C,11827,-159,-159
 Detail.DoorTrim.B.FrontDoor,2675,-166,-166
 Racquets.Rail,12840,-167,-167
 Reading,681,-167,-167
-Shell / iron,238964,-173,-173
 TankIntake,4812,-174,-174
 ReturnPost278,1889,-178,-178
 Beam168,21407,-183,-183
