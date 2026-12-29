@@ -23,9 +23,9 @@
 <table id="blocks"><thead><tr><th>File</th><th>Local</th><th>Across</th></tr></thead><tbody></tbody></table></details></section>
 <section><strong>Testing whole files</strong>
 <p>How much would one group save after recompressing each complete file? Compare ordinary records with the same data arranged in columns. Negative numbers mean larger downloads. These trials are independent and have no effect on the live explorer.</p>
-<details id="whole"><summary>Compare 19 groups in kB</summary>
+<details id="whole"><summary>Compare groups in kB</summary>
 <table><thead><tr><th>Group or file</th><th>Records</th><th>Columns</th></tr></thead><tbody></tbody></table>
-<p><a href="./?s=495">How the test works</a> · <a href="./?s=537">Door and furniture trials</a> · <a href="whole495.csv">Download exact byte counts</a> · <a href="./?s=503">Shared furnace trials</a> · <a href="furnace503.csv">Furnace data</a> · <a href="./?s=515">Dining table trials</a> · <a href="tables515.csv">Table data</a> · <a href="./?s=525">Fixed deck rails</a> · <a href="fixed525.csv">Rail data</a></p></details></section>
+<p><a href="./?s=495">How the test works</a> · <a href="./?s=537">Door and furniture trials</a> · <a href="whole495.csv">Download exact byte counts</a> · <a href="./?s=503">Shared furnace trials</a> · <a href="furnace503.csv">Furnace data</a> · <a href="./?s=515">Dining table trials</a> · <a href="tables515.csv">Table data</a> · <a href="./?s=525">Fixed deck rails</a> · <a href="fixed525.csv">Rail data</a> · <a href="./?s=587">Machinery trials</a> · <a href="plant587.csv">Machinery data</a></p></details></section>
 <h2>Candidate parts</h2>
 <p>Both columns show trial savings in decimal kB. “Local” reuses parts inside one file. “Across” also allows earlier files as sources. The default trial uses Meshopt and Brotli for each group. Select gzip to compare the earlier estimates before encoding. The two scenarios overlap. Negative values mean an increase. Actual download savings require testing complete files.</p>
 <form role="search">
@@ -70,7 +70,9 @@ for(const [id,rows] of [['verified',files],['coded',codec]])for(const [name,...s
 }
 // Each family is an independent recompression experiment. Savings cannot be summed.
 const best=name=>whole.filter(r=>r[0]===name).reduce((sum,r)=>sum+Math.max(0,Number(r[7])),0)
-for(const name of [...new Set(whole.map(r=>r[0]))].sort((a,b)=>best(b)-best(a)||a.localeCompare(b))){
+const families=[...new Set(whole.map(r=>r[0]))]
+get('whole').querySelector('summary').textContent=`Compare ${families.length} groups in kB`
+for(const name of families.sort((a,b)=>best(b)-best(a)||a.localeCompare(b))){
  const data=whole.filter(r=>r[0]===name)
  const tr=add(get('whole').querySelector('tbody'),'tr')
  const d=add(add(tr,'td'),'details')
