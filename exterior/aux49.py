@@ -11,7 +11,10 @@ def build(q,nav,batches):
     centre=q.plant['turbine']
     inventory=nav['aux49']=[]
     def item(name,x,s,w,length,**dims):
-        nav['obstacles'].append(['ER',s-length/2,s+length/2,x-w/2,x+w/2])
+        # Feed handwheels project beyond the nominal bed before the
+        # two new pump approaches. Keep the 820 mm bed in the inventory.
+        half=.45 if name=='MainFeed' else w/2
+        nav['obstacles'].append(['ER',s-length/2,s+length/2,x-half,x+half])
         rise=1.36 if name in ('Circulator','DualAir') or (name=='Bilge' and s>M-1) else 0
         if name=="ControlTank":rise=.36
         inventory.append([name,x,s,w,length,dims,rise])
@@ -121,9 +124,14 @@ def build(q,nav,batches):
             for j in [-1,1]:
                 d.pipe('iron',[(hand*.32,j*.57,.64),(hand*.86,j*.57,.64),
                                (hand*1.86,j*.57,1.52)],.095,True,12)
-        # Bilge and ballast allocations within the two engine compartments.
-        direct('BallastBilge',hand*2.02,139.17,12,18,14)
-        direct('Bilge',hand*2.02,140.19,10,16,12)
+    # Four paired symbols in the wings of Plate VIII. Use one example
+    # of each reported duty per side. The assignment and bores are trials.
+    from auxiliary590 import duplex
+    for x,s,name,bore,stroke,steam in [
+            (-9.22,124.82,'BallastBilge',12,18,14),(-8.62,128.85,'Bilge',10,16,12),
+            (9.22,130.21,'BallastBilge',12,18,14),(9.22,134.00,'Bilge',10,16,12)]:
+        d=item(name,x,s,.98,1.34,bore=bore,stroke=stroke,steam=steam)
+        duplex(d,-1 if x<0 else 1,bore,stroke,steam)
     direct('Bilge',-5.28,157.63,10,16,12)
 
     # The large boiler rooms each have a pair of See's ash ejectors in
@@ -131,11 +139,11 @@ def build(q,nav,batches):
     for number,a,b,mid,length,xs in nav['boilerBanks']:
         if number==1:continue
         c=b
-        # Plate V at F. Stokeholds 7 and 8 face the same division.
-        x,s,pipe=5.86,c+.48,-.39
-        if number==4:x,s,pipe=7.60,a-.075,.39
-        if number==5:x,s=7.60,c+.075
+        from bunker574 import ASH
+        pipe=.39 if number==4 else -.39
         for hand in (-1,1):
+            x,inset=ASH[number][hand>0]
+            s=a-inset if number==4 else c+inset
             d=item('AshEjector',hand*x,s,.94,1.02)
             d.box('iron',0,0,0,.84,.84,.12,True)
             drum(d,0,0,.12,.49,.225)

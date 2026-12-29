@@ -61,3 +61,5 @@ pair walks are included in `node viewer/check-routes.mjs`.
 ## Integrated inspection
 
 [Feed controls](views/review101/101-FEED100.jpg) · [Condenser connections](views/review101/101-CHEST100.jpg)
+
+[Study 595](sprint595.md) includes the projecting feed handwheels in collision checks. The eight feed approaches stop at 11.43 m off centre and test that the former 11.45 m position is blocked. The four hotwell approaches still reach 11.45 m.

@@ -1,5 +1,7 @@
 # Study 148 · Independent twin air pump
 
+[Study 590](sprint590.md) revises the starboard equipment and [study 595](sprint595.md) moves four pump beds, tracing the walk behind the ladder to L.
+
 [The Shipbuilder, June 1911, Propelling Machinery, Air Pumps](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) distinguishes the auxiliary condenser pump from the four main [Weir dual sets](sprint109.md). It gives two 17 in pump bores driven by a single 10 in steam cylinder with 15 in stroke. At 25.4 mm per inch those dimensions are 431.8 mm, 254 mm and 381 mm respectively. Figure 64 illustrates the main type. The auxiliary frame is a separate reconstruction.
 
 ## Correcting the moving assembly

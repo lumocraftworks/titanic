@@ -5,7 +5,7 @@ from fittings import Parts
 # Positive u measures to port. The G landing is at the outboard end.
 S,TOE,HEAD,WIDTH=9.64,4.72,6.69,.84
 F,A,L=9.16,10.12,4.63
-FORE,AFT,INNER,OUTER=7.20,21.88,3.34,8.40
+FORE,AFT,INNER,OUTER=6.72,21.88,3.34,8.40
 
 
 def panels(a,b,l,r):
@@ -47,11 +47,22 @@ def install(q,nav,batches,deck):
     for a,b,l,r in panels(FORE,AFT,INNER,OUTER):
         assert min(g(u,s) for u in (l,r) for s in (a,b))>ceiling+.035+.085
         plate('chalk',a,b,l,r,ceiling,.035)
-    wall(FORE,FORE+.06,INNER,OUTER)
+    # 589. On Plate V baggage wraps around the forward port corner of
+    # the bunker hatch up to C. Keep the specie room and hatch shut.
+    from mailreturn530 import A as return_fore, H as return_height
+    front,back,offset,side=cargo[6:10]
+    assert offset==0 and FORE<front<back<return_fore and side<INNER
+    for a,b,l in [(FORE,front,0),(front,return_fore,side)]:
+        nav['areas'].append(['Baggage',a,b,-INNER,-l])
+        plate('deck',a,b,l,INNER,-.07,.07)
+        plate('chalk',a,b,l,INNER,ceiling,.035)
+    wall(FORE,FORE+.06,0,OUTER)
     wall(AFT-.06,AFT,INNER,OUTER)
-    from mailreturn530 import A as return_fore
     wall(FORE+.06,AFT-.06,OUTER-.06,OUTER)
-    wall(FORE+.06,return_fore,INNER,INNER+.06)
+    wall(FORE+.06,front-.06,0,.06)
+    wall(front-.06,front,0,side+.06)
+    wall(front,return_fore,side,side+.06)
+    plate('chalk',return_fore-.04,return_fore,side,INNER,return_height,ceiling-return_height)
     # Lower casing closes the inaccessible wedge beneath the treads.
     wall(F,F+.045,TOE,HEAD)
     wall(A-.045,A,TOE,HEAD)
@@ -100,3 +111,7 @@ def install(q,nav,batches,deck):
     nav['stairs'].append(['Baggage handling','Baggage','g',S,-TOE,-HEAD,WIDTH,'x'])
     nav['lowerPaths'].append([[-5.68,8.555,'g'],[-7.06,8.555,'g'],[-7.06,S,'g'],
                               [-4.02,S,'Baggage'],[-4.02,17.32,'Baggage'],[-7,17.32,'Baggage']])
+    nav['baggage589']=[[x,s,'Baggage'] for x,s in [
+        (-4.02,S),(-4.02,8.52),(-.72,8.52),(-.72,7.12),
+        (-7.55,7.12),(-7.55,17.32),(-7,17.32)]]
+    nav['lowerPaths'].append(nav['baggage589'])

@@ -6,7 +6,7 @@ FEED=(120.85,122.48,124.30,125.93)
 HOT=(127.22,128.87)
 # Preserve paired control fit and port/starboard spacing, within scan resolution.
 PAIRS=(FEED[:2],FEED[2:],HOT)
-ENDS={-1:140.61,1:134.25}
+ENDS={-1:140.61,1:140.61}
 TOP=7.29
 # Plate V, Orlop. Wing machinery reserve on port, K to L.
 FORE573=130.13
@@ -58,15 +58,18 @@ def install(q,nav,batches):
             fill(d,13.23,13.25,s-.139,s+.139,0,support)
             fill(d,8.10 if s>start else 9.46,13.40,s-.019,s+.019,-.32,.205)
             for u in ([8.39] if s>start else [])+[10.23,12.70]:
-                # Study 584 seats the two port posts on the same webs.
-                if j<0 and k in (3,8) and u==8.39:continue
+                # Studies 584 and 590 seat the outer posts on the same webs.
+                if k in (3,8) and u==8.39:continue
                 for h in (lo,-.358):fill(d,u-.13,u+.13,s-.13,s+.13,h,.038)
                 d.rod('port',(j*u,-s,lo+.038),(j*u,-s,-.358),.079,True,12)
         # Stop the trial walk before the unplated return and the frames.
         def region(u,v,a,b):
             nav['areas'].append(['ER',a,b,*sorted((j*u,j*v))])
-        region(9.4,13.21,K+.17,start)
-        region(8.01,13.21,start,end-.05)
+        # The edge at K starts 170 mm aft of the bulkhead centre.
+        # Outboard, the web toes reach x 13.23. Leave shoulder clearance.
+        nav['obstacles'].append(['ER',K+.07,K+.17,*sorted((j*3.07,j*13.42))])
+        region(9.4,13.015,K+.17,start)
+        region(8.01,13.015,start,end-.05)
         nav['obstacles'].append(['ER',end-.05,end+.01,*sorted((j*8,j*13.42))])
         # No transfer through K. Approach abaft the forward filters.
         lane=11.32*j
@@ -78,14 +81,42 @@ def install(q,nav,batches):
         for h in (.51,1.025):
             d.rod('buff',(j*8.10,-end,h),(j*10.185,-end,h),.025,True)
         fill(d,8,10.185,end-.026,end+.026,0,.102)
-    port_supports(q,nav,batches)
+        supports(q,nav,batches,j)
+    # The two cross aisles between K and L stop at the wing lining.
+    nav['plantWalks'].append([[9.005,122.65,'ER'],[9.005,129.12,'ER'],
+                              [10.005,129.12,'ER'],[10.005,132.08,'ER'],
+                              [10.005,134.12,'ER'],[10.48,134.12,'ER'],
+                              [10.48,137.72,'ER'],[10.48,140.10,'ER'],
+                              [12.62,140.10,'ER'],[12.62,137.72,'ER'],
+                              [12.62,134.12,'ER'],[10.48,134.12,'ER']])
+    nav['plantWalks'].append([[8.39,137.72,'ER'],[10.48,137.72,'ER'],[12.62,137.72,'ER']])
+    nav['plantWalks'].append([[9.005,129.12,'ER'],[11.32,129.12,'ER'],[11.32,128.87,'ER']])
+
+    # The old bilge placeholders straddled the existing ladder approach.
+    # Pass aft of the ladder to the approach on the forward side of L.
+    nav['plantWalks'].append([[-.99,139.55,'ER'],[-2.02,139.55,'ER'],
+                              [-2.02,140.42,'ER'],[1.2192,140.42,'ER'],
+                              [2.02,140.42,'ER'],[2.02,139.17,'ER'],[.45,139.17,'ER']])
+
+    # Plate VIII. Four aft pump symbols, with a separate provisional duty.
+    # Keep them distinct from the bilge and ballast allocations in Study 49.
+    from auxiliary590 import install
+    install(q,nav,batches)
+
+    # Stay outboard of the pillar shoes. Turn behind the after Hall bed
+    # before its end rail. Both ends meet the surveyed ER plating.
+    nav['plantWalks'].append([[-8.99,122.65,'ER'],[-10.12,122.65,'ER'],
+                              [-10.12,126.62,'ER'],[-9.44,126.62,'ER'],
+                              [-9.44,129.78,'ER'],[-8.99,129.78,'ER'],
+                              [-8.99,140.29,'ER'],[-11.89,140.29,'ER'],[-11.89,140.06,'ER']])
+    nav['plantWalks'].append([[-8.99,129.78,'ER'],[-11.32,129.78,'ER']])
 
 
-def port_supports(q,nav,batches):
-    # Study 584. The three rings on the port pillar line of Plate VIII
+def supports(q,nav,batches,hand):
+    # Studies 584 and 590. The three rings on each pillar line of Plate VIII
     # are about five frame spaces apart. The section and joints are fitted.
     d=Parts(batches,'Wing201','after',(0,0,q.levels['ER']))
-    x=-8.46
+    x=hand*8.46
     K=q.plant['limits'][0]
     centres=[K+n*.3048 for n in (18,33,48)]
     low=q.keel+q.plant['tank']-q.levels['ER']
@@ -106,8 +137,3 @@ def port_supports(q,nav,batches):
                       (0,.06,.25),(.06,.20,.194),(.20,top-.47,.155),
                       (top-.47,top-.33,.194),(top-.33,top-.27,.25)]:
             d.rod('port',(x,-s,a),(x,-s,b),r,True,16)
-    # Stay outboard of the pillar shoes. Turn behind the after Hall bed
-    # before its end rail. Both ends meet the surveyed ER plating.
-    nav['plantWalks'].append([[-8.99,122.65,'ER'],[-8.99,129.78,'ER'],
-                              [-8.99,140.29,'ER'],[-11.89,140.29,'ER'],[-11.89,140.06,'ER']])
-    nav['plantWalks'].append([[-8.99,129.78,'ER'],[-11.32,129.78,'ER']])

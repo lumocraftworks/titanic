@@ -39,6 +39,8 @@ def install(q,nav,batches):
         for s,offset in zip([K,L,M],OFFSETS[-3:]):
             for k in range(1,8):
                 if abs(hand*k*1.31-offset)<.72:continue
+                # The K and L webs project 90 mm from the bulkhead faces.
+                if s in (K,L) and k<=2:block(hand*k*1.31,s,.12,.32)
                 plate(t,hand*k*1.31,s-.22 if s==M else s-.16,s if s==M else s+.16,floor,.12,9.29 if s==M else 11.65)
     for a,b,pitch in [(K,L,6*.3048),(L,M,9*.3048)]:
         plate(t,0,a,b,floor-.12,20.8,.12)
@@ -116,6 +118,8 @@ def install(q,nav,batches):
         block(X,(first+last)/2,5.72,last-first)
         start=first if hand<0 else 122.94
         line=ENDS[hand]
+        # Allow for the wheel ahead of the first engine foot.
+        block(X,first-.12,3.05,.24)
         block(hand*5.28,(start+line)/2,5.44,line-start)
         block(hand*6.11,(line+L)/2,7.1,L-line)
 

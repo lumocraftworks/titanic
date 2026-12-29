@@ -12,7 +12,8 @@ export const covers318=q.cargo37.flatMap(([n,k,a,b,,h,u,v,x,r,lane])=>
    const start=s>=(a+b)/2?-1:1
    const view=s+start*(n===4?1.8:2.1)
    const yaw=Math.atan2(hand*x-side,view-s)
-   const pitch=Math.atan2((n===6?3.90:h)-1.4,Math.hypot(hand*x-side,view-s))
+   const height=n===3?q.levels.Mail+q.cover594[0]-q.cover594[1]-q.levels[k]:n===6?3.90:h
+   const pitch=Math.atan2(height-1.4,Math.hypot(hand*x-side,view-s))
    return {key,n,view:[`Cargo · No. ${key} · closed cover below hatch`,side,-view,yaw,pitch,k],
      path:[[side,(a+b)/2,k],[side,s,k],[target,s,k]]}
  }))

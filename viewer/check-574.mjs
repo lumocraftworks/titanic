@@ -39,9 +39,9 @@ for(const [n,c,b] of nav.forward574){
  const [,lane,gate]=nav.plantGates[6-n]
  assert(Math.abs(gate-b-2.7432)<1e-5)
  for(const x of [-9,-7.5,-5.86,-4,-1,0,1.76,3.75,4,5.86,7.5,9]){
-   let setback=-.035
-   if(n===5&&Math.abs(x)===7.5)setback=.68
-   if(![4,5].includes(n)&&Math.abs(x)===5.86)setback=1.07
+   const offsets={6:[7.78,.24,7.13,.19],5:[7.6,.075,7.6,.075],3:[7.07,.27,7.70,.19],2:[5.29,.42,7.89,.32]}
+   const [u,v]=n===4?[0,0]:offsets[n].slice(x>0?2:0)
+   const setback=n!==4&&Math.abs(x)>u-1&&Math.abs(x)<u+1.29?v+.605:-.035
    screen(x,c-.36,c+setback)
    // The longer No. 5 room also exposes an interior aisle here.
    assert.equal(clear(x,-(c+1.5),'ER'),(n===2&&x===1.76)||(n===5&&x===0),[n,x])
@@ -49,8 +49,9 @@ for(const [n,c,b] of nav.forward574){
  }
  const ash=nav.aux49.filter(([k,,s])=>k==='AshEjector'&&s>a&&s<b)
  assert.equal(ash.length,n===4?0:2)
- for(const [,,station] of ash){
-    assert(Math.abs(station-c-(n===5 ? .075 : .48))<1e-5)
+ for(const [,x,station] of ash){
+    const inset={6:[.24,.19],5:[.075,.075],3:[.27,.19],2:[.42,.32]}
+    assert(Math.abs(station-c-inset[n][Number(x>0)])<1e-5)
  }
  for(const x of [-1.38,1.38]){
     for(const s of [c,b,gate])

@@ -1,5 +1,7 @@
 # Study 584 · Around the two port refrigerating machines
 
+[Study 590](sprint590.md) revises the starboard equipment and [study 595](sprint595.md) moves four pump beds, tracing the walk behind the ladder to L.
+
 [Stand on the inner walk](https://rmstitanic.app/explore/?start=HALL584). Face aft with the Hall machines to port and the round pillars to starboard. Stay between them until the end rail stops you. Turn to port, cross behind the second machine, and follow the outer aisle forward past the [bearing](https://rmstitanic.app/explore/?start=DRIVE217) and [maker’s plate](https://rmstitanic.app/explore/?start=PLATE224).
 
 From the [starting platform](https://rmstitanic.app/explore/?start=CONTROLS72), take the forward flight down. Continue forward to the end of the main engine, cross to port and turn aft just beyond the row of pillars. The circuit stays at machinery floor level. The [brine pumps](https://rmstitanic.app/explore/?start=PUMP573) and [evaporators](https://rmstitanic.app/explore/?start=EVAP573) above still need separate inspection starts.

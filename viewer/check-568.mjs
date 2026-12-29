@@ -1,6 +1,6 @@
 // The baggage flight is real geometry. The hatch sweeps below are only trials.
 import assert from 'node:assert/strict'
-import {walk,travelSpeed,clear,nav} from './walk.js'
+import {walk,travelSpeed,clear,nav,q} from './walk.js'
 import graph from '../docs/spaces/paths37.json' with {type:'json'}
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
 import {readFileSync}from 'node:fs'
@@ -28,22 +28,25 @@ assert.equal(link(292).kind,'proposed door')
 assert.deepEqual(link(292).points,[['Orlop',9.40,1.78]])
 assert(!clear(1.78,-9.40,'Mail')&&!clear(1.78,-9.40,'Baggage'))
 for(const [name,l,r,a,b] of [
- ['specie',.01,w-.001,6.71,9.4],['hatch',-w,w-.001,9.4,13.0576],
- ['port',-3.339,-w,9.4,13.0576],['aft',-3.339,w-.001,13.058,13.419],
- ['C return',-3.339,0,7.2,9.3]
+ ['specie',.01,w-.001,6.71,9.4],['hatch',-w+.001,w-.001,9.401,13.0576],
+ ['aft',-w+.001,w-.001,13.058,13.419]
 ]){
- const box=new Box3(new Vector3(l,z-.07,a),new Vector3(r,z+2.235,b))
+ const lower=name==='hatch'?q.cover594[0]+.001:-.07
+ const box=new Box3(new Vector3(l,z+lower,a),new Vector3(r,z+2.235,b))
  for(const o of tests)assert(!o.geometry.boundsTree.intersectsBox(box,o.matrixWorld.clone().invert()),[name,o.userData.name])
 }
 for(const h of [.50,1.16,1.84]){
- assert(near(ray(-4.02,z+h,11.16,1,0,0,1)[0].point.x,-3.40))
+ assert(near(ray(-4.02,z+h,11.16,1,0,0,1)[0].point.x,-3.108))
  assert(near(ray(4.88,z+h,12.64,-1,0,0,2)[0].point.x,3.108))
 }
 const below=(x,s)=>ray(x,z-.01,s,0,-1,0,1.85)
 assert(near(below(1.78,9.30)[0].point.y,-16.39))
 assert(!below(1.78,9.30).some(r=>near(r.point.y,-16.432)))
-assert(near(below(.3,11.18)[0].point.y,-16.39))
-assert(below(.3,11.18).some(r=>near(r.point.y,-16.432)))
+const top=z+q.cover594[0]
+const closure=ray(.3,top+.01,11.18,0,-1,0,.65)
+assert(near(closure[0].point.y,top))
+assert(near(closure[1].point.y,top-q.cover594[1]))
+assert(!closure.some(r=>near(r.point.y,-16.39)||near(r.point.y,-16.432)))
 for(let j=0;j<303;j++){
  const s=6.72+j*.0503
  assert(below(.217,s).some(r=>r.object.userData.name==='shell.iron'&&near(r.point.y,-18.0796)))

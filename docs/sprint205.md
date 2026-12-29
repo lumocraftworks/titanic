@@ -15,3 +15,5 @@ Use TANK205 to look aft from the port wing. Walk either side of the tank and ins
 Run `node viewer/check-205.mjs` for the two centre estimates, both shell faces and returns in both directions at three speeds. Repeat studies 100, 185, 189 and 201 for the individual pump controls, beam contacts, hatch clearances and platform. The working-face test now approaches the rim from the pump aisle because the old path crosses the new tank clearance.
 
 ![Port control tank and pumps](views/review205/205-TANK205.jpg)
+
+[Study 595](sprint595.md) places a bilge pump beside the port tank. The return walk now uses the centre of the 630 mm gap at 9.425 m off centre. The starboard circuit retains its earlier line.

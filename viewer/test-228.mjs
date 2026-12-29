@@ -47,7 +47,10 @@ const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
 if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
- for(const [start,owner,threshold] of engine?[['TUR','after',143.2],['DYNAMO','after',161.21]]:machinery?[
+ if(args.includes('--coal593')){
+   const {bunker593}=await import('./browser-593.mjs')
+   await bunker593(browser,url,args)
+ }else for(const [start,owner,threshold] of engine?[['TUR','after',143.2],['DYNAMO','after',161.21]]:machinery?[
    ['BOILER6','bridge',29.1],['BOILER5','bridge',43.5],...forwardFire?[]:[['BOILER3','amidships',78.4],['TUR','after',143.2]]
  ]:[[null]])for(const speed of args.includes('--quick')?[6]:[6,1]){
    if(start)url.searchParams.set('start',start)

@@ -1,5 +1,7 @@
 # Study 568 · The baggage stair and the door into the specie room
 
+[Study 589](sprint589.md) restores the baggage turn up to the specie room. [Study 594](sprint594.md) tests clearance over the raised cover.
+
 [Study 577](sprint577.md) extended the mail room. [Study 585](sprint585.md) restored the missing span above the tunnel and moved the lower cover behind the tank at C. The original unsupported point below is now covered. The boarding and door thresholds remain unverified.
 
 [Walk down to the port baggage hold](https://rmstitanic.app/explore/?start=BAG529). At the bottom you can turn aft and use the [centreline door into the mail room](https://rmstitanic.app/explore/?start=PARCEL530). The route survey now follows both edges of the baggage stair onto the existing landings. The proposed way forward through No. 3 hatch to the specie room remains closed.

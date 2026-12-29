@@ -1,5 +1,7 @@
 # Study 193 · Foundations at K and the auxiliary condenser
 
+[Study 590](sprint590.md) revises the starboard equipment and [study 595](sprint595.md) moves four pump beds, tracing the walk behind the ladder to L.
+
 [The Shipbuilder, June 1911, Condensers](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) places the auxiliary condenser on the starboard side of the reciprocating engine room. The reported 3,600 square feet refers to the cooling surface. The account describes a similar design to the main condensers, with a pear-shaped body and a long inlet. The [main condenser section, figure 51](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/51-SectionThroughTurbineRoom.jpg) and [reciprocating engine room section, figure 53](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/53-SectionThroughReciprocatingEngineRoom.jpg) inform the comparison.
 
 ## What the two exports showed

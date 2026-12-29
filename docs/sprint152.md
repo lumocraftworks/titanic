@@ -1,5 +1,7 @@
 # Study 152 · Auxiliary circulating pump
 
+[Study 590](sprint590.md) revises the starboard equipment and [study 595](sprint595.md) moves four pump beds, tracing the walk behind the ladder to L.
+
 [The Shipbuilder, June 1911, Circulating Pumps, Plate VIII and fig. 63](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) places a separate circulating pump near the auxiliary condenser. Its inlet bore is 12 inches. The steam engine is described with cylinders of 8 inches diameter and 9 inches stroke. The wording is plural but does not give their number. Figure 63 illustrates a main set. Two cylinders here are a comparison with the [main circulating engines](sprint113.md), distinct from the single-cylinder drive of the [auxiliary air pump](sprint148.md).
 
 ## Working fit

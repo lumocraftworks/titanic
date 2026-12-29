@@ -29,7 +29,7 @@ def inlet(d,r):
     d.add('iron',points,faces,True)
 
 def drive(base,spec):
-    d=Parts(base.batches,'AuxDrive152',base.section,base.origin)
+    d=Parts(base.batches,'AuxDrive152',base.section,base.origin,(base.axis.x,base.axis.y))
     def axle(a,b,r,m='iron',x=0,h=.6,n=20):
         d.rod(m,(x,a,h),(x,b,h),r,True,n)
     base.box('port',0,0,0,.83,1.23,.11,True)
@@ -43,8 +43,8 @@ def drive(base,spec):
     for x in [-.222,.222]:
         d.box('iron',x,.192,.11,.105,.142,.27,True)
     inlet(d,spec['inlet']*.0254/2)
-    base.pipe('iron',[(0,.192,.88),(0,.192,1.36),(.05,.192,1.46),
-                      (.15,.192,1.5),(.81,.192,1.5)],.13,True,20)
+    base.pipe('iron',[(0,.192,.88),(0,.192,1.36),(-.05,.192,1.46),
+                      (-.15,.192,1.5),(-.75,.192,1.5)],.13,True,20)
     d.rod('port',(0,.192,1.008),(0,.192,1.064),.149,True,24)
     # Three fixed bearings. Interrupt the shaft at both pairs of webs.
     for y in [.061,-.265,-.574]:

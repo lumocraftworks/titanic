@@ -2018,6 +2018,13 @@ pump586['grade']='Plate V and Barrett · stepped room below coal · steam valve 
 links.append(dict(id='X1869',name=gate586['label'],kind='door',width=gate586['w'],
                   spaces=['Hold008','Hold026'],points=[['Hold',gate586['s'],gate586['x'],'ER']],
                   grade='Plate V · passage swing at F · width and hinge fitted'))
+# Cavell identifies the after starboard bunker. Keep the upper volume
+# separate from the firing plate, and leave the possible higher access open to review.
+gate593,=[d for d in nav['leaves'] if d.get('gate593')=='X1870']
+assert len(links)==1869
+links.append(dict(id='X1870',name=gate593['label'],kind='door',width=gate593['w'],
+                  spaces=['Hold010','Hold009'],points=[['Hold',70.7328,gate593['x'],'ER']],
+                  grade='Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

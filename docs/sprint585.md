@@ -1,5 +1,7 @@
 # The fresh-water tank beneath the specie room
 
+[Study 594](sprint594.md) replaces the provisional low lid with a raised closure at the same station. The tank, passage and cargo approaches remain as described here.
+
 [Look up at the closed cover of No. 3](https://rmstitanic.app/explore/?start=COVER3). Follow the passage wall forward to the new end of the cargo space. The fresh-water tank beyond that wall extends over the firemen’s passage and down on both sides. [Enter from the reserve door at D](https://rmstitanic.app/explore/?start=COAL521) to see how the route under the tank stays separate.
 
 ![The former lower hatch crossed the fresh-water tank. The corrected position ends ahead of the baggage and mail return. The section shows water above the sealed passage.](plan-585.svg)

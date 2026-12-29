@@ -21,7 +21,8 @@ scene.traverse(o=>{
     v.z-=s
     v.y-=q.levels.ER+z
     assert(Math.abs(v.x)<w/2&&Math.abs(v.z)<length/2&&v.y>.099&&v.y<1.94)
-    points.push(v)
+    // Recover local cylinder coordinates from the fore-and-aft bed.
+    points.push(new Vector3(v.z,v.y,-v.x))
   }
   parts.set(name.split('.').at(-1),points)
 })

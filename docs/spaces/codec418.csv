@@ -16,9 +16,9 @@ after-deck-fit-f19,211563,55369,156194
 after-deck-fit-f20,76854,25800,51054
 after-deck-fit-g19,56542,13901,42641
 after-deck-fit-g20,85641,22404,63237
-after-deck-hold,1481998,654962,827036
+after-deck-hold,1498692,660693,837999
 after-deck-lower,201158,99461,101697
-after-deck-main,1247063,418559,828504
+after-deck-main,1258499,420180,838319
 after-deck-prom,983562,428760,554802
 after-deck-service,263668,59068,204600
 after-deck-upper,907494,357476,550018
@@ -54,7 +54,7 @@ amidships-deck-fit-fire7,207457,74383,133074
 amidships-deck-fit-fire8,105677,48157,57520
 amidships-deck-fit-fire9,105926,48369,57557
 amidships-deck-gym,102590,61158,41432
-amidships-deck-hold,1114803,395799,719004
+amidships-deck-hold,1131940,404821,727119
 amidships-deck-lounge,619523,250516,369007
 amidships-deck-lower,523446,159533,363913
 amidships-deck-main,314297,128972,185325
@@ -85,7 +85,7 @@ bridge-deck-fit-fire5,206883,72861,134022
 bridge-deck-fit-t3,102913,54642,48271
 bridge-deck-fit-t4,131323,65698,65625
 bridge-deck-fit-t5,35995,26379,9616
-bridge-deck-hold,470830,195925,274905
+bridge-deck-hold,471035,196397,274638
 bridge-deck-lower,890330,360040,530290
 bridge-deck-main,911285,553949,357336
 bridge-deck-upper,284086,140412,143674
@@ -123,4 +123,4 @@ stern-deck-cabins,759056,222822,536234
 stern-deck-hold,284450,136340,148110
 stern-deck-lower,514727,132524,382203
 stern-deck-main,1588306,813752,774554
-well,1230686,536802,693884
+well,1231043,536690,694353

@@ -467,7 +467,7 @@ for(const [n,x,s,t] of nav.ladders51){
 // Tie the auxiliary viewpoints to a tested aisle, including the turn
 // across No. 5's after stokehold.
 for(const [key,from] of [
- ['AUXCOND',[[.45,121],[.45,122.65],[8.36,122.65]]],
+ ['AUXCOND',[[.45,121],[.45,122.65],[9.005,122.65],[9.005,129.12],[10.005,129.12],[10.005,132.54]]],
  ['HEATERS',[[.45,121],[.45,125.1]]],
  ['EVAP',[[4.08,157.5],[3.12,157.5]]],
  ['COOLERS',[[-4.08,157.5],[-3.18,157.5]]],

@@ -45,7 +45,7 @@ for(const hand of [-1,1]){
  }
 }
 for(const [name,x,s] of nav.aux50.filter(([n])=>n.startsWith('Aux'))){
- const [w,l,material]=name==='AuxCondenser'?[3.05,2.16,'iron']:name==='AuxAir'?[1.13,1.08,'port']:[.83,1.23,'port']
+ const [w,l,material]=name==='AuxCondenser'?[1.70,3.05,'iron']:name==='AuxAir'?[1.08,1.13,'port']:[.83,1.23,'port']
  for(const i of [-1,0,1])for(const j of [-1,0,1]){
    const X=x+i*(w/2-.004),S=s+j*(l/2-.004)
    levels(floor,X,S,0)
@@ -53,8 +53,8 @@ for(const [name,x,s] of nav.aux50.filter(([n])=>n.startsWith('Aux'))){
  }
  if(name!=='AuxCondenser')continue
  for(let i=-2;i<=2;i++)for(const j of [-1,1]){
-   levels('after.Neck193.iron',x+i*.68,s+j*.348,3.195,3.243,3.704,3.752)
-   levels('after.Neck193.buff',x+i*.68,s+j*.348,3.783)
+   levels('after.Neck193.iron',x+j*.348,s+i*.68,3.195,3.243,3.704,3.752)
+   levels('after.Neck193.buff',x+j*.348,s+i*.68,3.783)
  }
 }
 let samples=0
@@ -70,7 +70,7 @@ const p={x:8.36,y:-132.54,level:'ER'}
 for(const dir of [1,-1])for(let i=0;i<20;i++)move(p,dir*.009,0)
 assert(Math.abs(p.x-8.36)<.001)
 const eye=new Vector3(p.x,q.levels.ER+1.65,-p.y)
-const direction=new Vector3(10.36,q.levels.ER+3.47,131.98).sub(eye).normalize()
-const hit=new Raycaster(eye,direction,0,4).intersectObjects([...parts.values()],false)[0]
+const direction=new Vector3(11.96,q.levels.ER+3.47,131.85).sub(eye).normalize()
+const hit=new Raycaster(eye,direction,0,4.5).intersectObjects([...parts.values()],false)[0]
 assert(hit?.object.userData.name.includes('Neck193.'),hit?.object.userData.name)
 console.log(samples,'walkable platform samples, 24 posts, 96 fasteners, 16 saddle contacts, three auxiliary beds and condenser inlet')

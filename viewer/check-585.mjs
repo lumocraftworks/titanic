@@ -7,7 +7,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {clear,floor,nav,q,walk,travelSpeed,shortcuts,views} from './walk.js'
 
 const [n,k,a,b,w,H,u,v,,r]=nav.cargo37[2]
-const z=q.levels[k],base=z+H,cover=base-.042,axis=(u+v)/2
+const z=q.levels[k],base=z+H,top=q.levels.Mail+q.cover594[0],cover=top-q.cover594[1],axis=(u+v)/2
 const tunnel=q.levels.Pipe+q.crew37.height,crown=tunnel+.07
 const C=6.6316,D=22.1764,old=q.hatchStations[2]
 const near=(x,y,t=.00003)=>assert(Math.abs(x-y)<t,[x,y])
@@ -18,7 +18,7 @@ near(r,10*.3048)
 near(old,9.30)
 near(a-(old-6*.3048),.9892)
 near(u-a,.9396)
-near(cover-crown,1.6476)
+near(cover-crown,2.131)
 // Plate V tank top and Orlop plus court exhibit 14b. Allow six
 // pixels per registration, with the court profile as a cross-check.
 for(const [fore,aft,tank,start,stop] of [[747,155,677,638,505],[625,30,null,519,384],[778,153,705,661,517]]){
@@ -51,16 +51,17 @@ for(const region of ['shell','bow','well','fine-bow','fine-well','bridge','fine-
 const cast=(group,x,s,h,dx,ds,dh,limit)=>new Raycaster(new Vector3(x,h,s),new Vector3(dx,dh,ds),0,limit).intersectObjects(group,false)
 let stacks=0,through=0,side=0,edges=0,joints=0,minimum=Infinity
 function stack(x,s){
- const hits=cast(plate,x,s,base+.01,0,0,-1,.10)
- const lid=s>u&&s<v&&Math.abs(x)<r
+ const hits=cast(plate,x,s,top+.01,0,0,-1,top-base+.1)
+ const edge=Math.min(s-u,v-s,r-Math.abs(x))
+ const lid=edge>q.cover594[2]
  assert.equal(hits.length,lid?2:1,[x,s,hits.length])
- near(hits[0].point.y,base)
+ near(hits[0].point.y,lid?top:base+.01*Math.max(0,edge)/q.cover594[2])
  if(lid){
    near(hits[1].point.y,cover)
    assert(hits[0].face.normal.y>.99)
  }
- assert(hits.at(-1).face.normal.y<-.99)
- assert.equal(hits.at(-1).object.userData.name,'shell.Hold3.'+(lid?'deck':'chalk'))
+ assert(hits.at(-1).face.normal.y<(edge>0&&!lid?-.50:-.99))
+ assert.equal(hits.at(-1).object.userData.name,'shell.Hold3.'+(edge>0?'deck':'chalk'))
  stacks++
 }
 for(let i=0;i<307;i++){

@@ -13,7 +13,8 @@ def build(q,nav,batches):
         if name in ('Quiggin','EvaporatorFeed','OilCooler','CoolerPump'):z=1.36
         regs.append([name,x,s,w,length,z,spec])
         if z<2.1:nav['obstacles'].append(['ER',s-length/2,s+length/2,x-w/2,x+w/2])
-        return Parts(batches,name,zone(s),(x,s,q.levels['ER']+z))
+        axis={'AuxCondenser':(0,1),'AuxAir':(0,1),'AuxCirculator':(-1,0)}.get(name,(1,0))
+        return Parts(batches,name,zone(s),(x,s,q.levels['ER']+z),axis)
     def cover(d,x,y,h,r,side=1):
         # Inspection flange in a vertical plane.
         for u,v,R,m in [(0,.075,r,'iron'),(.075,.13,r*.84,'port')]:
@@ -34,22 +35,24 @@ def build(q,nav,batches):
         d.rod('buff',(x,y,.6),(x,y,.8+stroke),.045,True,12)
         cylinder(d,x,y,.79+stroke,.154,.17+stroke)
     # Starboard wing abaft the hotwell pumps, beside the auxiliary condenser.
-    d=unit('AuxCondenser',11.72,131.98,3.08,2.26,surface_ft2=3600)
-    d.box('iron',0,0,0,3.05,2.16,.16,True)
+    d=unit('AuxCondenser',12.30,131.85,1.74,3.08,surface_ft2=3600)
+    d.box('iron',0,0,0,3.05,1.70,.16,True)
     profile=[(.24,.23),(.65,.52),(1.5,.89),(2.16,1.02),(2.82,.86),(3.2,.43),(3.25,.08)]
+    # Plate VIII shows a narrower envelope aft of the hotwell pumps.
+    profile=[(h,r*.78) for h,r in profile]
     contour=profile+[(h,-r) for h,r in reversed(profile)]
     d.sweep('port',[[(x,y,h) for h,y in contour] for x in [-1.36,1.36]],True)
     for x in [-1.36,-.68,0,.68,1.36]:
         d.pipe('iron',[(x,y,h) for h,y in contour+contour[:1]],.047,True)
     for x in [-1.04,1.04]:
-        d.box('iron',x,0,.16,.14,1.54,1.16,True)
+        d.box('iron',x,0,.16,.14,1.20,1.16,True)
     for h in [1.33,2.49]:cover(d,-1.36,0,h,.48,-1)
     from condense193 import inlet
     inlet(d)
-    d=unit('AuxAir',9.47,132.78,1.19,1.12,bore=17,stroke=15,steam=10)
+    d=unit('AuxAir',10.86,130.66,1.12,1.19,bore=17,stroke=15,steam=10)
     from air148 import twin
     twin(d,regs[-1][-1])
-    d=unit('AuxCirculator',9.745,131.31,.86,1.27,inlet=12,steam=8,stroke=9)
+    d=unit('AuxCirculator',10.91,132.81,.86,1.27,inlet=12,steam=8,stroke=9)
     from circulator152 import drive as circulating_drive
     circulating_drive(d,regs[-1][-1])
     # The two heating stages are high enough to clear the existing K route.

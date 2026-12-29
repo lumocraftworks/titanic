@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="650" viewBox="0 0 1020 650" role="img" aria-labelledby="t d">
+<title id="t">No. 4 stokehold, starboard after bunker</title>
+<desc id="d">The outer firing aisle faces an inferred low slide in the coal bank forward of G. A short level inspection space ends at coal. The tank top is shown lower. No ladder to the Orlop has been established.</desc>
+<defs>
+<pattern id="coal" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="24" height="18" fill="#35414b"/><path d="M0 3L10 7 17 0M10 7L6 18M24 12L10 7" stroke="#556371" fill="none"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#007464"/></marker>
+<style>text{font:17px sans-serif;fill:#192e3a}.head{font:bold 23px sans-serif}.title{font:bold 30px sans-serif}.fine{font-size:15px}.w{fill:white}.fit{fill:#954309}.walk{stroke:#007464;stroke-width:4;fill:none;marker-end:url(#arrow)}.ref{stroke:#192e3a;stroke-width:2;fill:none}.est{stroke:#bd621e;stroke-width:3;stroke-dasharray:6 4;fill:none}</style>
+</defs>
+<rect width="1020" height="650" fill="#faf8f1"/>
+<text x="36" y="47" class="title">No. 4  ·  A coal slide forward of G</text>
+<text x="36" y="80">Cavell identified the bunker. Position and dimensions of the slide are fitted.</text>
+<text x="36" y="129" class="head">Plan  ·  starboard side</text>
+<text x="500" y="129" class="head">Section  ·  looking to starboard</text>
+<text x="36" y="161">Forward at left</text><text x="500" y="161">Upper ladder position unknown</text>
+<rect x="40" y="188" width="192" height="346" fill="#e3e8e8"/>
+<rect x="40" y="244" width="104" height="105" rx="15" fill="#b9c6cd"/><rect x="40" y="387" width="104" height="105" rx="15" fill="#b9c6cd"/>
+<text x="51" y="292">Boiler</text><text x="51" y="437">Outer</text><text x="51" y="458">boiler</text>
+<rect x="232" y="188" width="115" height="346" fill="url(#coal)"/><rect x="232" y="188" width="115" height="58" fill="#d9a678"/>
+<text x="246" y="210" class="fine">Pump or</text><text x="246" y="230" class="fine">store?</text>
+<path d="M347 180V541" stroke="#192e3a" stroke-width="6"/>
+<text x="364" y="205" class="head">G</text><text x="244" y="305" class="w">After</text><text x="244" y="326" class="w">bunker</text>
+<path d="M232 421H300V479H232Z" fill="#f8ecd6"/>
+<path d="M232 432V468" class="est"/>
+<path d="M190 211V450H280" class="walk"/>
+<text x="47" y="212" class="fine">Inner passage</text>
+<path d="M237 465L367 497" class="est"/>
+<text x="360" y="520" class="fit">Slide</text>
+<text x="36" y="569" class="fine">10.82 m starboard  ·  station 70.7328 m</text>
+<path d="M495 466H675" class="ref"/><path d="M675 466H823" class="est"/>
+<path d="M676 541H925" class="ref"/><path d="M675 324V191H925V541H823V466V324Z" fill="url(#coal)"/>
+<path d="M925 185V548" stroke="#192e3a" stroke-width="6"/>
+<text x="940" y="206" class="head">G</text><text x="689" y="243" class="fine">After starboard</text><text x="689" y="266" class="fine">inspection</text>
+<rect x="675" y="191" width="148" height="133" fill="#e3e8e8"/><path d="M675 324V191" class="ref"/><path d="M669 466V324" class="est"/><path d="M663 318V176" stroke="#bd621e" stroke-width="7"/>
+<text x="498" y="222" class="fit">Slide raised</text><text x="498" y="246" class="fit">1.59 m lift</text>
+<text x="498" y="296">1.524 m head</text><path d="M594 301L662 324" class="ref"/>
+<circle cx="708" cy="346" r="11" fill="#007464"/>
+<path d="M702 358L675 382 689 416 673 463M675 382L730 389" stroke="#007464" stroke-width="8" fill="none"/>
+<path d="M519 442H649M709 442H793" class="walk"/>
+<text x="498" y="491">Firing plate</text><text x="669" y="491" class="fine fit">Visitor footing</text>
+<text x="505" y="563" class="fine">Tank top about 0.80 m below firing plate</text>
+<path d="M36 592H984" stroke="#b8c2bf"/>
+<text x="36" y="622" class="fine">Schematic  ·  Green marks the walk. Orange marks fitted or uncertain features. Return through the same opening.</text>
+</svg>

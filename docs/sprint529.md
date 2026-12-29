@@ -1,5 +1,7 @@
 # Study 529 · Port baggage stair below G Deck
 
+[Study 589](sprint589.md) extends the port baggage room ahead of No. 3 hatch. The stair and both landings remain in place.
+
 [Start at the head of the baggage stair](https://rmstitanic.app/explore/?start=BAG529). Walk toward starboard to descend. At the foot, turn aft to reach the [door to the mail room](sprint530.md). To return to G Deck, climb toward port, turn forward at the rack and go inboard through the baggage room door.
 
 ![G Deck plan comparing the court return and the stair symbol on Plate V, with a section through the fitted baggage stair above No. 3 cargo](plan-529.svg)

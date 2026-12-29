@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="810" viewBox="0 0 1260 810" role="img" aria-labelledby="title description" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#15394d">
+<title id="title">The starboard operating flat between K and L</title>
+<desc id="description">A plan and enlarged detail show the fore-and-aft auxiliary condenser with an air pump forward, circulating pump aft, and four paired pumps behind them. The proposed flat extends 6.36 metres past the former stop, with two returns toward the engine controls. The plan does not identify the duty of each pump.</desc>
+<rect width="1260" height="810" fill="#fcf9f3"/>
+<defs>
+ <g id="set">
+  <rect x="-34" y="-25" width="68" height="50" rx="3" fill="#edd7ad" stroke="#865728" stroke-width="2"/>
+  <g fill="#9c6838"><circle cx="-15" cy="-9" r="11"/><circle cx="15" cy="-9" r="11"/>
+  <rect x="-32" y="7" width="64" height="16"/></g>
+ </g>
+ <g id="post"><circle r="13" fill="#fff6eb" stroke="#8d4828" stroke-width="2"/><circle r="8" fill="#8d4828"/></g>
+ <g id="feed"><circle r="21" fill="#d7e2e5" stroke="#325369" stroke-width="2"/><circle r="11" fill="#839fac"/></g>
+</defs>
+<text x="48" y="45" font-size="31" font-weight="bold">590   The starboard machinery floor</text>
+<text x="48" y="79">Fitted plan · stations in metres · operating level 3.07 m above keel</text>
+<text x="1194" y="59" font-weight="bold" text-anchor="end">AFT →</text>
+<g transform="translate(0,58)">
+<rect x="85" y="126" width="1094" height="286" fill="#edf0ec"/>
+<rect x="826" y="126" width="331" height="286" fill="#d1e5e1"/>
+<path d="M85 126V412H1179V126M1157 126V412" fill="none" stroke="#234a5d" stroke-width="3"/>
+<g text-anchor="middle">
+ <text x="85" y="112">K · 120.02</text><text x="345" y="112">125</text>
+ <text x="605" y="112">130</text><text x="826" y="112" fill="#994522">Old stop · 134.25</text>
+ <text x="1179" y="112">L · 141.05</text>
+</g>
+<path d="M826 126V412" stroke="#a5512a" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M85 126H1157" stroke="#375568" stroke-width="2" stroke-dasharray="4 8"/>
+<g fill="#d7e2e5" stroke="#325369" stroke-width="2">
+ <rect x="100" y="148" width="97" height="95" rx="10"/>
+ <path d="M100 195H197"/>
+ <rect x="471" y="217" width="65" height="64"/>
+ <rect x="608" y="213" width="62" height="58"/>
+ <rect x="718" y="229" width="66" height="45"/>
+ <rect x="621" y="280" width="160" height="114" rx="20"/>
+</g>
+<text x="148" y="181" text-anchor="middle">Filters</text>
+<text x="503" y="256" text-anchor="middle">Tank</text>
+<text x="640" y="248" text-anchor="middle">Air</text>
+<text x="751" y="258" text-anchor="middle">Circ.</text>
+<path d="M632 309H771M632 366H771M640 274V305M760 274V305" stroke="#35596b" stroke-width="5"/>
+<text x="701" y="345" text-anchor="middle" font-size="19">Condenser</text>
+<use href="#post" x="371" y="150"/><use href="#post" x="609" y="150"/><use href="#post" x="847" y="150"/>
+<use href="#feed" x="129" y="339"/><use href="#feed" x="214" y="339"/><use href="#feed" x="309" y="339"/><use href="#feed" x="393" y="339"/>
+<use href="#feed" x="460" y="339"/><use href="#feed" x="546" y="339"/>
+<text x="349" y="386" text-anchor="middle">Main feed and hotwell pumps</text>
+<use href="#set" x="937" y="188"/><use href="#set" x="1077" y="188"/>
+<g transform="translate(0,314) scale(1,-1)"><use href="#set" x="937"/><use href="#set" x="1077"/></g>
+<g fill="none" stroke="#006c67" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M223 127V186H819V255H1130V366H819V255M1006 146V366M570 186V299H223V186"/>
+</g>
+<circle cx="862" cy="255" r="10" fill="#006c67" stroke="#fff" stroke-width="3"/>
+<text x="378" y="245" text-anchor="middle">From the gallery</text>
+<path d="M289 237H223V213" fill="none" stroke="#35596b" stroke-width="2"/>
+<text x="1008" y="400" text-anchor="middle">6.36 m of added flat</text>
+<text x="85" y="448" font-weight="bold">STARBOARD ↓</text>
+<text x="339" y="448" fill="#006c67">Green · tested walks</text>
+<text x="811" y="448" fill="#865728">Four paired symbols · duty uncertain</text>
+</g>
+<path d="M48 542H1212" stroke="#aabdc2"/>
+<text x="66" y="589" font-weight="bold" font-size="25">Reading the pumps</text>
+<text x="66" y="630">The plan pairs each set of heads with a</text>
+<text x="66" y="658">long rectangle facing the central aisle.</text>
+<text x="66" y="703">The sanitary supply interpretation follows</text>
+<text x="66" y="731">Andrews. Plate VIII gives no duty labels.</text>
+<g transform="translate(675 630) scale(2)"><use href="#set"/></g>
+<g transform="translate(675 742) scale(2,-2)"><use href="#set"/></g>
+<path d="M708 610H817M739 658H817M749 686H817" fill="none" stroke="#35596b" stroke-width="2"/>
+<text x="835" y="617">Two cylinders per set</text>
+<text x="835" y="665">Inferred valve chest</text>
+<text x="835" y="695">1.44 m aisle between bed limits</text>
+<text x="835" y="760" font-size="17">The lower detail is schematic.</text>
+</svg>

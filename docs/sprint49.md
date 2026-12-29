@@ -1,5 +1,7 @@
 # Sprint 49 · Engineering and lower passages
 
+[Study 590](sprint590.md) revises the starboard equipment and [study 595](sprint595.md) moves four pump beds, tracing the walk behind the ladder to L.
+
 ## Workshop and oil stores
 
 Start at **SHOPSTAIR** on F, walk forward down to G, turn outboard and then forward to the workshop door. **OILSTAIR** follows the port route. Walk aft up either stair, then use the [existing E connections](sprint37.md). Bulkhead L remains closed at G.

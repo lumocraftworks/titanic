@@ -80,7 +80,8 @@ for(const key of ['DRIVE217','HALL584']){
 }
 const inner=nav.plantWalks.find(t=>t[0][0]===-8.99&&t[0][1]===122.65)
 const cross=nav.plantWalks.find(t=>t[0][0]===-8.99&&t[0][1]===129.78)
-assert.deepEqual(inner,[[-8.99,122.65,'ER'],[-8.99,129.78,'ER'],[-8.99,140.29,'ER'],[-11.89,140.29,'ER'],[-11.89,140.06,'ER']])
+assert.deepEqual(inner,[[-8.99,122.65,'ER'],[-10.12,122.65,'ER'],[-10.12,126.62,'ER'],
+ [-9.44,126.62,'ER'],[-9.44,129.78,'ER'],[-8.99,129.78,'ER'],[-8.99,140.29,'ER'],[-11.89,140.29,'ER'],[-11.89,140.06,'ER']])
 assert.deepEqual(cross,[[-8.99,129.78,'ER'],[-11.32,129.78,'ER']])
 // .42 m visitor. Check .04 m either side of the centre and the actual
 // navigation limit beyond each narrow stretch.

@@ -43,10 +43,14 @@ near(front,9.40)
 near(back-front,12*.3048)
 near((back+front)/2-q.hatchStations[2],1.9288)
 let count=0
-for(const [l,n,s,m] of [[0,61,6.70,52],[-3,121,9.40,72]]){
+for(const [l,n,s,m] of [[.001,61,6.70,52],[-3,121,9.401,72]]){
  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
    const X=l+i*.05,S=s+j*.05
-   for(const [name,y] of ray(X,S))assert(y< -16.37||y> -14.20,[X,S,name,y])
+   for(const [name,y] of ray(X,S)){
+     const lid=S>front&&S<back&&Math.abs(X)<r&&y<=q.levels.Mail+q.cover594[0]+.00001&&
+       ['shell.Hold3.deck','well.Hold3.iron'].includes(name)
+     assert(lid||y< -16.37||y> -14.20,[X,S,name,y])
+   }
    count++
  }
 }

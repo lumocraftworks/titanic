@@ -89,7 +89,7 @@ def build(ctx):
             elif no==3:
                 if hand==1:
                     from tank585 import fit
-                    fit(t,stations,sections,heights,breadth,q.crew37,
+                    fit(t,stations,sections,heights,breadth,q,
                         frame204.DIVISIONS[2],a,b,u,v,r,inner)
             elif offset or hand==1:
                 x=offset*hand

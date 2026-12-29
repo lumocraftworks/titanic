@@ -431,3 +431,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * The [fresh water tank](sprint585.md) and the lower hatch now have separate footprints. Verify the tank height and the approaching threshold before opening the specie room.
 * Enter the [No. 5 pump room](sprint586.md) beside F. Keep No. 4 under review. The [ash ejectors](sprint588.md) belong on opposing faces here, where the casing and pipes still require a transverse section.
 * Use [whole-file machinery trials](sprint587.md) to compare the mounted equipment and account for the existing door and rail alternatives in the same files.
+
+## Studies 589–595
+
+* From G, follow the [port baggage stair to the forward turn](sprint589.md). Compare the [raised hatch cover](sprint594.md) from below. The specie room still lacks a confirmed approach.
+* On the engine floor, trace the [starboard pump circuit](sprint590.md) and [return behind the ladder to L](sprint595.md). Keep the walk around the engines separate from the search for the refrigeration entrances above.
+* Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
+* Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.

@@ -22,8 +22,8 @@ Feed177,25030,5557,5557
 PressLeaf,28029,5530,5058
 Duplex578,29850,5250,6123
 Grid172,25662,4990,4990
-AshEjector,20107,4725,5555
 Accommodation.Press.C,20961,4602,4278
+AshEjector,21622,4565,5529
 Panel55,47002,4470,5597
 BoilerFeed64,40245,4462,4752
 Seamen171,41928,4293,6589
@@ -40,12 +40,12 @@ Shell / Portable,12284,3758,3758
 Field132,29366,3708,3708
 Salon.Column,8716,3684,3138
 CrewLeaf,11084,3445,3445
+Wing201,10989,3393,3393
 Ratlines,20296,3342,3342
 SteamRange76,12926,3234,3713
 SecondFit364,24461,3229,4977
 Drive84,16627,3189,3369
 AuxSet372,21872,3153,3153
-BallastBilge,22583,3082,5403
 Port244.F,89866,2911,3394
 Parlour.Bed,44855,2843,10932
 Sideboard258,42287,2842,1384
@@ -56,12 +56,10 @@ Detail.DoorTrim.ForwardLeaf,40474,2677,2677
 Accommodation.Bed.T,45010,2641,3615
 Shell / EngineLight,6904,2630,2630
 Returns.A,16104,2621,2621
-Bilge,11809,2541,2541
 Port244.C,23855,2528,2528
 Shell / CabinHead70,7378,2521,2521
 Exercise.Cycle,22303,2515,2515
 RestaurantSideboard,6776,2513,2513
-Wing201,9294,2450,2450
 FixedJamb.MidLeaf,11959,2446,2880
 Shell / LowerLeaf,9656,2444,2444
 SaloonGuide,32921,2424,4008
@@ -143,14 +141,15 @@ AfterPullman,11737,1189,1189
 TunnelFrame,3096,1180,1302
 Drop80,2131,1174,1174
 Branch185,14898,1173,1270
+BallastBilge,21860,1172,2732
 Detail.Sockets.-26,1822,1167,1167
 Salon.RackHardware,25064,1161,1161
 Expansion,6034,1160,1307
 Detail.Sockets.184,1793,1158,1158
+PlantPlatforms,8286,1156,1156
 Detail.Carling,18767,1152,1462
 Detail.SteamBranch,13716,1152,1152
 Gallery55,4930,1151,1151
-PlantPlatforms,8271,1143,1143
 CrewLadder,2367,1140,1140
 Bearing122,9042,1128,1805
 Detail.Sockets.172,1837,1125,1125
@@ -168,6 +167,7 @@ ForwardBasin163,21619,1021,1021
 HatchEdge482,11351,1006,1006
 AnchorCrane,4983,1000,1000
 FixedJamb.ServiceLeaf,2325,995,1257
+Twin148,9829,969,969
 CrewBasin450,7750,968,968
 Detail.Sockets.170,1634,960,960
 Detail.BreakKnee,8285,945,945
@@ -211,7 +211,9 @@ Second.Settee,1399,792,792
 HatchBands366,3130,791,791
 Grand.Guard.afterB,17844,779,779
 Shell / Napier,4880,774,774
+Bilge,11853,772,772
 Detail.Sockets.-28,1366,767,767
+PlantFrames,4085,762,762
 Detail.Craft.Grand.Panels.5,36704,755,755
 Galley.Preparation,1281,751,751
 Detail.Guard366,13889,749,749
@@ -230,9 +232,9 @@ D361Washstand,8334,724,724
 Detail.ScreenAngle.7,3002,724,724
 Detail.Lift.e,50977,722,722
 CrewEdge170,10050,718,1581
-PlantFrames,4082,716,716
 Detail.Brake.1,16057,713,713
 WashMount131,4165,708,708
+Neck193,2419,706,706
 Cabin26Vanity,4136,704,704
 Second.ServiceDresser,2054,700,700
 D324Basinstand,2332,699,699
@@ -254,6 +256,7 @@ Detail.LightRims,5794,653,653
 Returns.V,2677,650,650
 Rise565,5226,648,648
 Accommodation.Sofa.T,7992,638,638
+Auxiliary590,8190,637,637
 WaitersEdge155,7951,637,1576
 BoardingDoor,5745,635,987
 Shell / CoalPocket,2033,633,633
@@ -269,7 +272,6 @@ Grating,1001,604,604
 Brine165,37384,600,600
 Fidley.2,1609,599,599
 Shell / ForwardLeaf,2449,599,599
-Twin148,9942,598,598
 Ammeter136,8097,597,597
 Pair177,23335,596,596
 Detail.Lift.d,50974,590,590
@@ -286,6 +288,7 @@ D357Washstand,3504,571,571
 Detail.Fire236,12099,570,570
 Detail.Lift.B,52160,568,568
 LeisureLeaf,6119,567,839
+AuxDrive152,18846,566,566
 D326Settee,9483,566,566
 Detail.Stair.117,6610,564,564
 FixedJamb.OfficersDoor,1292,564,564
@@ -473,7 +476,6 @@ Second.SaloonPost,1569,298,298
 CourtLamp,4485,297,297
 Detail.Motor.Galley.Delivery,1690,297,297
 Shell / Rollers,22573,297,297
-Neck193,2522,296,296
 Shell / WarpRack,593,295,295
 Detail.Stair.98,4109,293,293
 Detail.Tackle.Davit.06.1,5687,293,293
@@ -558,7 +560,6 @@ Cradle.16,794,230,230
 Detail.Tackle.Davit.07.1,5711,229,229
 Lathe144,6053,229,229
 Shell / Cradle.B,629,228,228
-Shell / BunkerEnd574,1277,226,226
 Shell / Cowl,19375,226,226
 Cradle.13,798,225,225
 Cradle.15,790,224,224
@@ -605,7 +606,6 @@ Wireless,403,199,199
 Cabin26Table,1266,197,197
 Basket191,9052,195,195
 Shell / Windlass,518,195,195
-AuxDrive152,18657,194,194
 Shell / Fidley.1,389,193,193
 GymAft,3381,192,192
 Shell / Recess,2445,190,190
@@ -705,7 +705,6 @@ Detail.DockWheel,6590,127,127
 Cargo.6.P,11372,126,126
 Docking,5996,126,126
 D346Washstand,4648,124,124
-AuxCondenser,6775,123,123
 Detail.Tackle.Davit.10.1,5924,123,123
 E441Dressing,1097,123,123
 Parlour.WC,1922,123,123
@@ -716,7 +715,6 @@ Detail.Controls.Cargo.3.P,26394,120,120
 Detail.Trellis,1165,120,120
 Shell / MailGuard518,2170,119,119
 Detail.Whistle.1,4538,118,118
-Shell / BaggageHold529,1548,116,116
 ServiceBox,1796,115,115
 Detail.Controls.Cargo.4.S,31898,114,114
 Detail.Stair.81,4472,114,114
@@ -815,6 +813,7 @@ Detail.Sockets.-38,2493,62,62
 GymService,1918,62,62
 ParkBench,3600,62,62
 Boat.12,4490,61,61
+Shell / CoalGuide593,406,60,60
 BelayingRail,1735,59,59
 Boat.11,4504,59,59
 Shell / Cargo.6.P,10460,59,59
@@ -851,6 +850,7 @@ Detail.Quadrant.Davit.02.1,2901,44,44
 D326Washstand,12185,43,43
 FixedJamb.GymService,340,42,42
 Grand.Centre.d,10310,42,42
+Shell / BunkerEnd574,1371,42,42
 Shell / Cargo.5.S,10592,42,42
 Detail.Gunwale.Boat.01,8922,41,41
 E441Washstand,7075,41,41
@@ -916,6 +916,7 @@ Shell / Boat.12,7763,16,16
 Detail.Stair.06,5647,14,14
 Shell / Boat.10,7828,14,14
 Hold2,3151,13,13
+Hold3,2754,13,13
 Shell / Boat.09,7825,12,12
 Baths.Waiting,6559,11,11
 ForwardScreen163,2201,11,11
@@ -934,7 +935,6 @@ Detail.Quadrant.Davit.15.-1,3165,6,6
 Detail.Quadrant.Davit.14.-1,3201,4,4
 LobbyLeaf,3998,4,4
 D353Berth,6074,3,3
-Hold3,2739,3,3
 Hold5,3019,3,3
 Baths.Changing,8328,2,2
 Baths.Shampoo slab,8956,2,2
@@ -943,8 +943,8 @@ Dynamo,13059,1,1
 Accommodation.Bath.B,76370,0,1321
 Accommodation.WC.T,2239,0,0
 Ash,1164,0,0
-AuxAir,991,0,0
-AuxCirculator,1995,0,0
+AuxAir,985,0,0
+AuxCirculator,2015,0,0
 BasinMirror,529,0,0
 Baths.Column,5956,0,0
 Baths.Coping,5639,0,0
@@ -1185,6 +1185,7 @@ Shell / CentreAnchor,3474,0,0
 Shell / chalk,1267049,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
+Shell / CoalSlide593,146,0,0
 Shell / CounterLight,2185,0,0
 Shell / CounterRim,33874,0,0
 Shell / Cradle.03,956,0,0
@@ -1247,7 +1248,7 @@ Shell / Hatch4,730,0,0
 Shell / Hatch5,551,0,0
 Shell / Hatch6,557,0,0
 Shell / Hold2,6460,0,0
-Shell / Hold3,5509,0,0
+Shell / Hold3,5645,0,0
 Shell / Hold4,6246,0,0
 Shell / Hold5,5226,0,0
 Shell / Hold6,6648,0,0
@@ -1375,6 +1376,7 @@ D360Washstand,5433,-31,-31
 Butts,132187,-32,-73
 Detail.Craft.Detail.Stair.59,11714,-33,-33
 Detail.Sockets.-6,1393,-34,-34
+Shell / BaggageHold529,1397,-36,-36
 ThirdSide,3884,-36,-36
 Baths.Couch,14977,-38,-38
 Detail.Controls.Cargo.4.P,31646,-38,-38
@@ -1428,6 +1430,7 @@ Detail.Motor.Galley.Suction,1955,-90,-90
 WatchWash,11393,-90,-90
 Detail.Craft.Detail.Stair.67,11466,-91,-91
 GangwayFrame,498,-93,-93
+CoalSlide593,1281,-96,-96
 Grand.Panels.2,1167,-96,-96
 Detail.Gunwale.Boat.07,9083,-100,-100
 Shell / CabinLining,11594,-100,-100
@@ -1506,6 +1509,7 @@ Telemotor79,12496,-285,-285
 Detail.DoorTrim.A.Door,2900,-286,-286
 Steinway,15324,-286,-286
 Detail.Stair.26,5536,-287,-287
+AuxCondenser,8564,-289,-289
 Detail.Stair.85,5392,-289,-289
 D326Berth,20382,-294,-294
 Cabin26Seat,3576,-296,-296
@@ -1586,6 +1590,7 @@ Detail.Stair.116,5154,-477,-477
 Detail.Stair.63,71924,-477,-477
 Rivets.S.11,4758,-477,-477
 Salon.HearthReturn,17708,-480,-480
+CoalGuide593,3178,-481,-481
 Detail.Chairs.96,6552,-484,-484
 Detail.StayPins.4,29837,-486,-486
 Rivets.S.16,3715,-487,-487

@@ -30,6 +30,16 @@ export function evidence(place,d){
  if(/^Boiler room [1-6] · firing floor|^G Deck · inferred bunker landing/.test(title)){
    add('Ladder transit','These ladders pass through the Orlop height. The model has no confirmed intermediate landing there.',['Wilding · Q19982–87','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php'])
  }
+ if(title==='Port wing · Inner auxiliary pumps'||title==='Starboard wing · Auxiliary condenser'){
+   add('Four beds','Plate VIII shows two paired symbols beside the port feed group and two beside the starboard condenser.',['The Shipbuilder · Plate VIII','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n326/mode/1up'])
+   add('Location','The machinery account places bilge and ballast pumps in the wings.',['The Shipbuilder · Machinery','https://www.encyclopedia-titanica.org/the-propelling-machinery.html'])
+   add('Allocation','The inquiry identifies two ballast and two bilge pumps in this room. Bed assignments, cylinder sizes and access widths are estimates.',['Machinery report','https://titanicinquiry.org/BOTInq/BOTReport/botRepMach.php'])
+ }
+ if(/^Starboard wing · (Aft auxiliary pumps|Auxiliary condenser)$/.test(title)){
+   add('Plan','The air pump is forward of the circulating pump. Four more paired symbols lie aft of both drives. The aisles and boundaries are fitted.',['The Shipbuilder · Plate VIII','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n326/mode/1up'])
+   add('Duty','Andrews identifies the four sets aft of the condenser as sanitary pumps. That interpretation and the cylinder dimensions remain provisional.',['Andrews · October 2005, post 20','https://www.encyclopedia-titanica.org/community/threads/titanics-firefighting-equipment.17932/page-2'])
+   add('Location','The machinery account places the pumps in the wings. The workshop was above the floor.',['The Shipbuilder · Machinery','https://www.encyclopedia-titanica.org/the-propelling-machinery.html'])
+ }
  if(title==='Port wing · Refrigerating engines'){
    add('Orientation','Both machines show their divided wheels at the forward end on the joint plan. The positions and side clearances are fitted.',['The Shipbuilder · Plate VIII','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n326/mode/1up'])
    add('Supports','The hull description specifies widely spaced round pillars. The fitted shoes and girder reflect an interpretation of the plan symbols.',['The Shipbuilder · Hulls','https://www.encyclopedia-titanica.org/building-of-the-hulls.html'])

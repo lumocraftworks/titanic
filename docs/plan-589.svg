@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="738" viewBox="0 0 1100 738" font-family="system-ui,sans-serif" font-size="16" fill="#183244">
+<title>The port baggage turn ahead of No. 3 bunker hatch</title>
+<desc>The baggage stair leads into the port room. A turn forward wraps around the hatch as far as the centreline. The closed wall ahead of the hatch separates the baggage from the specie room. The aft door to the mail room remains outside this view.</desc>
+<rect width="1100" height="738" fill="#faf7ef"/>
+<text x="52" y="45" font-size="26" font-weight="700">First- and second-class baggage · forward return</text>
+<text x="52" y="76">Orlop · stations increase aft to the right · transverse scale compressed · dimensions in metres</text>
+<rect x="148" y="118" width="777" height="294" fill="#e6ded0"/>
+<path d="M148 118H204V295H925V305H459V412H148Z" fill="#9dd6c9"/>
+<path d="M148 412H459V519H148Z" fill="#e7ccaa"/>
+<path d="M459 305H883V519H459Z" fill="#ced9dd"/>
+<path d="M148 519H925V580H148Z" fill="#e6ded0"/>
+<path d="M148 580V118H925M148 412H459M148 519H925M459 305V519M459 305H925M883 305V519" fill="none" stroke="#29485d" stroke-width="3"/>
+<path d="M204 118V295H925" stroke="#9d592e" fill="none" stroke-dasharray="6 5" stroke-width="2"/>
+<path d="M431 178H542V247H431Z" fill="#fff" stroke="#29485d" stroke-width="2"/>
+<path d="M431 191H542M431 205H542M431 219H542M431 233H542" fill="none" stroke="#697f89"/>
+<path d="M487 172V271H357V387H194V148H925M487 271H925" fill="none" stroke="#036155" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#036155"><circle cx="487" cy="271" r="7"/><path d="M487 236l-10-16h20Zm-83 35l16-10v20Zm-47 86l-10-16h20Zm-163-57l-10 16h20Zm740-152l-16-10v20Zm0 123l-16-10v20Z"/></g>
+<text x="134" y="127" text-anchor="end">Port</text>
+<text x="134" y="417" text-anchor="end">Centreline</text>
+<text x="134" y="552" text-anchor="end">Starboard</text>
+<text x="561" y="200" font-weight="600">Down from G Deck</text>
+<text x="561" y="226">Stair position fitted</text>
+<text x="942" y="153">Aft</text>
+<text x="942" y="266">To mail</text>
+<text x="942" y="288">door</text>
+<text x="280" y="330" text-anchor="middle" font-weight="600">Baggage</text>
+<text x="280" y="352" text-anchor="middle">turn</text>
+<text x="298" y="456" text-anchor="middle" font-size="19" font-weight="600">Specie room</text>
+<text x="298" y="483" text-anchor="middle">No entry established</text>
+<text x="673" y="386" text-anchor="middle" font-weight="600" font-size="21">No. 3 hatch</text>
+<text x="673" y="417" text-anchor="middle">Closed · no transit</text>
+<path d="M459 459V489" stroke="#a14923" stroke-width="5"/>
+<text x="479" y="479" fill="#843c20">X292 · proposed swing</text>
+<text x="600" y="553" text-anchor="middle">Mail room · continuous lining on the hatch side</text>
+<path d="M148 601H925M148 594V609M459 594V609M883 594V609" stroke="#486273" fill="none"/>
+<text x="148" y="630" text-anchor="middle">6.72 · lining at C</text>
+<text x="459" y="630" text-anchor="middle">9.40 · hatch front</text>
+<text x="883" y="630" text-anchor="middle">13.058 · hatch aft</text>
+<rect x="67" y="657" width="30" height="18" fill="#9dd6c9"/><text x="110" y="672">Restored area</text>
+<path d="M342 666H392" stroke="#9d592e" stroke-width="2" stroke-dasharray="6 5"/><text x="410" y="672">Former wall</text>
+<path d="M645 666H695" stroke="#036155" stroke-width="5"/><text x="715" y="672">Tested walking route</text>
+<text x="67" y="710">After Plate V · the loop continues aft of this view around the outboard side of the fitted stair.</text>
+</svg>

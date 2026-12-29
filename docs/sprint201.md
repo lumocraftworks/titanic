@@ -1,5 +1,7 @@
 # Study 201 · Return the pumps to the engine room wings
 
+[Study 590](sprint590.md) revises the starboard equipment and [study 595](sprint595.md) moves four pump beds, tracing the walk behind the ladder to L.
+
 ## Fixing the conflict with the central aisle
 
 The [1911 machinery description](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) assigns the main feed pumps, hotwell pumps and auxiliary condenser to the wings. The [study 185](sprint185.md) trial put the pumps at ±1.84 m to make the working faces inspectable. The [general plan of the engine rooms, Plate VIII](https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/Plate8-PlanOfEngineRooms.jpg) resolves two corresponding rows close to the shell. It shows four main feed cylinders followed by two hotwell cylinders on each side. On starboard it shows the auxiliary air and circulating pumps inboard of the auxiliary condenser, aft of that row. This is a joint Olympic and Titanic drawing from 1911. It does not establish Titanic’s individual connections or her final arrangement in 1912.

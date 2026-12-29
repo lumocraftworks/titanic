@@ -109,7 +109,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  rooms.Cargo=[...(rooms.Cargo||[]),...leaves.filter(d=>d.gate521)]
  function blocks(x,s,level){return !!blockingLeaf(x,s,level)}
  function blockingLeaf(x,s,level){
-   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=1.94)&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&distance(d,x,s,d.dx,d.ds,d.shift)<.232)
+   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=(d.gate593?d.lift:1.94))&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&distance(d,x,s,d.dx,d.ds,d.shift)<.232)
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.
@@ -220,7 +220,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate553&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530)||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate553&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530&&!d.gate593)||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

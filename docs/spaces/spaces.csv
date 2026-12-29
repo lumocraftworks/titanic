@@ -558,8 +558,8 @@ Hold005,Hold,Transverse bunker 6,H,22.1764,24.9196,-14,14,-22.5,Plate V · coal 
 Hold006,Hold,Boiler room 6 and stokehold,M,24.9196,35.9856,-14,14,-22.5,plan envelope,X180 X216 X295 X296 X297 X1515 X1516 X1866
 Hold007,Hold,Transverse bunker 5,H,38.6356,41.3788,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X150 X267 X300 X1503 X1504
 Hold008,Hold,Boiler room 5 and stokehold,M,41.3788,52.5592,-14,14,-22.5,plan envelope,X150 X220 X298 X299 X300 X1517 X1518 X1869
-Hold009,Hold,Transverse bunker 4,H,56.0092,58.7524,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X152 X270 X303 X1505 X1506
-Hold010,Hold,Boiler room 4 and stokehold,M,58.7524,70.7328,-14,14,-22.5,plan envelope,X152 X224 X301 X302 X303 X1519 X1520
+Hold009,Hold,Transverse bunker 4,H,56.0092,58.7524,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X152 X270 X303 X1505 X1506 X1870
+Hold010,Hold,Boiler room 4 and stokehold,M,58.7524,70.7328,-14,14,-22.5,plan envelope,X152 X224 X301 X302 X303 X1519 X1520 X1870
 Hold011,Hold,Transverse bunker 3,H,73.3828,76.126,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X155 X273 X306 X1507 X1508
 Hold012,Hold,Boiler room 3 and stokehold,M,76.126,88.1064,-14,14,-22.5,plan envelope,X155 X228 X304 X305 X306 X1521 X1522 X1868
 Hold013,Hold,Transverse bunker 2,H,90.7564,93.4996,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X157 X276 X309 X1509 X1510

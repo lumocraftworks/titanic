@@ -3,7 +3,7 @@ from fittings import Parts
 
 def inlet(base):
     # Compare the long neck on the main units. Stop at the local flange.
-    d=Parts(base.batches,'Neck193',base.section,base.origin)
+    d=Parts(base.batches,'Neck193',base.section,base.origin,(base.axis.x,base.axis.y))
     def rectangle(z,u,v):
         return [(u*i,v*j,z) for i,j in [(1,1),(-1,1),(-1,-1),(1,-1)]]
     d.sweep('port',[rectangle(z,u,v) for z,u,v in [
@@ -18,12 +18,12 @@ def inlet(base):
     # Strengthen the two saddles beneath the pear-shaped shell.
     for k in [-1,1]:
         x=k*1.04
-        d.box('iron',x,0,.16,.237,1.776,.034,True)
+        d.box('iron',x,0,.16,.237,1.385,.034,True)
         for j in [-1,1]:
-            d.girder('port',(x,j*.799,.217),(x,j*.617,1.06),.089,.07,True)
+            d.girder('port',(x,j*.623,.217),(x,j*.481,1.06),.089,.07,True)
             for i in [-1,1]:
                 u=x+i*.086
-                d.rod('buff',(u,j*.849,.194),(u,j*.849,.23),.019,True,6)
+                d.rod('buff',(u,j*.662,.194),(u,j*.662,.23),.019,True,6)
 
 def flat(q,batches):
     # K is in the amidships streaming zone. Use the same datum as the

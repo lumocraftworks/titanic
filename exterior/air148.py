@@ -3,7 +3,7 @@ from math import cos, sin, tau
 from fittings import Parts
 
 def twin(base,spec):
-    t=Parts(base.batches,'Twin148',base.section,base.origin)
+    t=Parts(base.batches,'Twin148',base.section,base.origin,(base.axis.x,base.axis.y))
     inch=.0254
     stroke=spec['stroke']*inch
     pump=spec['bore']*inch/2+.025
@@ -54,4 +54,4 @@ def twin(base,spec):
     turn('iron',0,cross+.045,upper-.061,.036,n=16)
     gland(0,upper,-1)
     barrel(0,upper,top,steam)
-    base.pipe('buff',[(0,0,top),(0,0,2.16),(.98,0,2.16)],.047,True,12)
+    base.pipe('buff',[(0,0,top),(0,0,2.16),(0,.70,2.16)],.047,True,12)

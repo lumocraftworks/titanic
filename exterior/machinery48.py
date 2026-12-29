@@ -143,6 +143,9 @@ def build(q,nav,batches):
         # Trace a cross-aisle on the firing floor in each room.
         line=b-1.12 if not i else a+1.06
         paths.append([[-7.9,line,'ER'],[lane,line,'ER'],[7.9,line,'ER']])
+        if i in (3,4):
+            # Join both rear hopper faces at H and J to the protected lane.
+            paths.append([[-7.9,b-1.17,'ER'],[lane,b-1.17,'ER'],[7.9,b-1.17,'ER']])
     from stoke76 import supplies
     supplies(q,nav,batches)
     from ranges80 import services

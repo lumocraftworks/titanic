@@ -1,10 +1,14 @@
 """C fresh-water envelope and No. 3 bunker hatch underside, study 585."""
 
-def fit(t,stations,sections,heights,breadth,crew,C,a,b,u,v,r,w):
+def fit(t,stations,sections,heights,breadth,q,C,a,b,u,v,r,w):
+    crew=q.crew37
     assert C<a<u<v<b and crew['half']==w
     H=heights[-1]
     crown=crew['height']+.070
-    underside=H-.042
+    rise,stock,inset=q.cover594
+    top=q.levels['Mail']-q.levels['Cargo']+rise
+    underside=top-stock
+    assert 0<inset<.015 and underside>H+.18
     def panel(p,m='chalk',reverse=False):
         t.add(m,[(x,-s,h) for x,s,h in p],
               [(3,2,1,0) if reverse else (0,1,2,3)])
@@ -29,15 +33,19 @@ def fit(t,stations,sections,heights,breadth,crew,C,a,b,u,v,r,w):
     for S in (C,a,b):
         panel([(-w,S,crown),(w,S,crown),(w,S,H),(-w,S,H)],reverse=S==b)
 
-    # Retain the existing closed lower cover in the persistent shell.
-    # Its upper surface is still below the mail plate. No walking surface
-    # or raised platform at the proposed specie-room door is implied.
-    for z in (underside,H):
-        panel([(-r,u,z),(r,u,z),(r,v,z),(-r,v,z)],'deck',z==H)
-    for s in (u,v):
-        panel([(-r,s,underside),(r,s,underside),(r,s,H),(-r,s,H)],'deck',s==u)
-    for x in (-r,r):
-        panel([(x,u,underside),(x,v,underside),(x,v,H),(x,u,H)],'deck',x>0)
+    # 594. One closed raised cover at the Orlop line in exhibit 14b.
+    # The narrow return inside the opening keeps the rim clear of the
+    # existing baggage and mail linings. No platform or steps to a door.
+    U,V,R=u+inset,v-inset,r-inset
+    for z in (underside,top):
+        panel([(-R,U,z),(R,U,z),(R,V,z),(-R,V,z)],'deck',z==top)
+    for s,S in ((u,U),(v,V)):
+        panel([(-R,S,top),(R,S,top),(R,S,H+.01),(-R,S,H+.01)],'deck',s==u)
+        panel([(-R,S,H+.01),(R,S,H+.01),(r,s,H),(-r,s,H)],'deck',s==u)
+    for x,X in ((-r,-R),(r,R)):
+        panel([(X,U,top),(X,V,top),(X,V,H+.01),(X,U,H+.01)],'deck',x>0)
+        panel([(X,U,H+.01),(X,V,H+.01),(x,v,H),(x,u,H)],'deck',x>0)
+    u,v,r=U,V,R
     # Seat the provisional ironwork against the lower face of the cover.
     for hand in (-1,1):
         t.box('iron',hand*(r-.0405),-(u+v)/2,underside-.18,.081,v-u,.18,True)

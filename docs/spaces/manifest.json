@@ -39455,7 +39455,8 @@
     "X270",
     "X303",
     "X1505",
-    "X1506"
+    "X1506",
+    "X1870"
    ],
    "grade": "Plate V · coal both ends of room · face positions fitted",
    "group": "D038",
@@ -39552,7 +39553,8 @@
     "X302",
     "X303",
     "X1519",
-    "X1520"
+    "X1520",
+    "X1870"
    ],
    "grade": "plan envelope",
    "group": "D038",
@@ -105009,6 +105011,25 @@
     ]
    ],
    "grade": "Plate V · passage swing at F · width and hinge fitted"
+  },
+  {
+   "id": "X1870",
+   "name": "Hold · No. 4 after starboard bunker",
+   "kind": "door",
+   "width": 0.8382,
+   "spaces": [
+    "Hold010",
+    "Hold009"
+   ],
+   "points": [
+    [
+     "Hold",
+     70.7328,
+     10.819999694824219,
+     "ER"
+    ]
+   ],
+   "grade": "Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted"
   }
  ]
 }

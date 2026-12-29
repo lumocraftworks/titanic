@@ -17,8 +17,8 @@ scene.traverse(o=>{
   const points=[]
   for(let i=0;i<pos.count;i++){
     const v=new Vector3().fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
-    v.x-=x
-    v.z=s-v.z
+    v.x=x-v.x
+    v.z-=s
     v.y-=q.levels.ER+z
     assert(Math.abs(v.x)<w/2&&Math.abs(v.z)<length/2&&v.y>.105&&v.y<1.565,JSON.stringify(v))
     points.push(v)

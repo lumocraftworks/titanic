@@ -39,7 +39,8 @@ for(const j of [-1,1]){
  // Both ways round each trial seat, including turns at the close side.
  for(const factor of [1,3,6]){
    const p={x:j*11.32,y:-126.98,level:'ER'}
-   const loop=[[11.32,126.98],[11.32,129.17],[9.18,129.17],[9.18,126.98],[11.32,126.98]]
+   const inner=j<0?9.425:9.18 // Bisect the 630 mm gap beside the relocated port bilge pump (595).
+   const loop=[[11.32,126.98],[11.32,129.17],[inner,129.17],[inner,126.98],[11.32,126.98]]
    for(const [u,v] of [...loop.slice(1),...loop.reverse().slice(1)]){
      const n=Math.ceil(Math.hypot(j*u-p.x,v+p.y)/(.021*factor)),dx=(j*u-p.x)/n,dy=(-v-p.y)/n
      for(let i=0;i<n;i++)move(p,dx,dy)

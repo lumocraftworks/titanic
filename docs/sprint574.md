@@ -1,5 +1,7 @@
 # Coal on both sides of the division
 
+[Study 593](sprint593.md) adds an operable slide and a short inspection walk into No. 4’s after starboard bunker. The ladder location remains unknown.
+
 ![Firing floor through E](plan-574.svg)
 
 Stand at [the No. 5 ash ejector](https://rmstitanic.app/explore/?start=ASH) and look across the after firing floor. A step in the bunker wall fits around the ash machinery. Follow the protected passage to starboard of the centreline. The lighter side doors still lead to inspection recesses on the far side of the dividing wall. The next rising gate closes the passage at its after end.

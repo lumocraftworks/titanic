@@ -624,9 +624,14 @@ async function init(){
    elevation=point.y
    focus=point.z
  },()=>jump(9),point=>locationLink(study,[yaw,pitch,range,focus,elevation,targetX],point,!sea.visible))
+ const coal593=doors.leaves.find(d=>d.gate593)
  const streamReport=()=>{
    const report=streamReport228(manager,renderer,compact,speeds[pace],pos)
    if(!overview&&!climb&&!lifts.active&&(pos.level==='f'||pos.level==='AftStore'))report.point.eye=camera.position.y-floor(pos.x,pos.y,pos.level)
+   if(!overview&&!climb&&!lifts.active&&coal593&&pos.level==='ER'&&Math.abs(pos.x-coal593.x)<1&&Math.abs(pos.y+coal593.s)<2.5){
+     report.point.eye=camera.position.y-floor(pos.x,pos.y,pos.level)
+     report.point.slide593=coal593.raise||0
+   }
    return report
  }
  bindReport228(streamReport)

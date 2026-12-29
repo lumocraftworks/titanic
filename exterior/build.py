@@ -490,6 +490,8 @@ import fan569
 fan569.append((q,routes,box,batches,deck_z,face))
 import pump578
 pump578.append(q,routes,batches)
+import coal593
+coal593.append(q,routes,batches)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308

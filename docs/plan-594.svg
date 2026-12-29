@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="757" viewBox="0 0 1100 757" fill="#183244" font-family="system-ui,sans-serif" font-size="16">
+<title>Measuring the raised Orlop cover in No. 3</title>
+<desc>Court section 14b shows the No. 3 hatch line higher than the adjacent Orlop lines. The fitted cover is 406 millimetres above both inspection floors. Projected toward either room the top would leave less than 1.8 metres at the existing ceilings. Both walls stay closed.</desc>
+<rect width="1100" height="757" fill="#faf7ef"/>
+<text x="54" y="43" font-size="27" font-weight="700">No. 3 hatch · reading the raised line</text>
+<text x="54" y="78">Court exhibit 14b · bow right · selected Orlop rows enlarged vertically</text>
+<g text-anchor="middle">
+<text x="192" y="124" font-weight="600">Aft of the opening</text>
+<text x="536" y="124" font-weight="600">Across the hatch</text>
+<text x="895" y="124" font-weight="600">Forward of the opening</text>
+</g>
+<path d="M74 230L350 223L350 161H731L731 207L1000 199" fill="none" stroke="#254b5b" stroke-width="4"/>
+<path d="M350 223L731 207" fill="none" stroke="#985023" stroke-dasharray="6 5" stroke-width="2"/>
+<path d="M427 163V218M420 163H434M420 218H434" stroke="#985023" stroke-width="2"/>
+<text x="444" y="193" fill="#8c441f">≈17 pixels above trend</text>
+<g fill="#286959"><circle cx="192" cy="227" r="6"/><circle cx="536" cy="161" r="6"/><circle cx="895" cy="202" r="6"/></g>
+<g text-anchor="middle"><text x="192" y="262">Row 423</text><text x="536" y="262">Row 403</text><text x="895" y="262">Row 417</text></g>
+<path d="M54 290H1046" stroke="#c2b9aa"/>
+<text x="54" y="328" font-weight="700" font-size="21">Transverse fit · looking forward</text>
+<text x="54" y="358">Vertical scale 100 pixels per metre · overhead in the trunk remains uncertain</text>
+<rect x="68" y="393" width="246" height="220" fill="#e5ded2"/>
+<rect x="780" y="393" width="252" height="220" fill="#e5ded2"/>
+<rect x="315" y="393" width="464" height="180" fill="#e7eef0"/>
+<g stroke="#274658" fill="none" stroke-width="5">
+<path d="M68 393H314V613H68M1032 393H780V613H1032"/>
+</g>
+<path d="M68 622H316V575H778V622H1032" stroke="#495e69" stroke-width="3" fill="none"/>
+<path d="M317 575H777" stroke="#14715f" stroke-width="6"/>
+<path d="M322 622H772M785 572H991" stroke="#a24a24" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M879 396V572M872 396H886M872 572H886M269 572V613M261 572H277M261 613H277M269 572H312" stroke="#93461d" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="190" y="449" font-weight="600">Port baggage</text>
+<text x="190" y="475">2.20 m ceiling</text>
+<text x="547" y="446" font-size="20" font-weight="600">Hatch trunk</text>
+<text x="547" y="474">No route over the covered opening</text>
+<text x="547" y="550" fill="#096855" font-weight="600">Replacement cover · top −15.894 m</text>
+<text x="547" y="652" fill="#914421">Former top −16.390 m · removed</text>
+</g>
+<text x="129" y="597" fill="#8c441f">406 mm rise</text>
+<text x="897" y="432" font-weight="600">Mail room</text>
+<text x="897" y="486" fill="#8c441f">1.794 m</text>
+<text x="897" y="512" fill="#8c441f">projected</text>
+<text x="894" y="601">−16.300 m</text>
+<text x="54" y="697">The dashed line at right projects the top to the mail side. No threshold or steps have been added.</text>
+<text x="54" y="726">The rise follows a drawing. Steel thickness, board dimensions and historic stowage remain uncertain.</text>
+</svg>
