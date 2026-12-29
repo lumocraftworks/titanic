@@ -26,7 +26,9 @@ def fit(t,nav,k,stations,sections,H,u,v,r):
     fore,aft,edge=u+.045,v-.045,r-.0405
     assert width(end)>3.86 and H-.254>SOFFIT+WALL
     cuts=sorted({start,fore,aft,rise,end,*(s for s in stations if start<s<end)})
-    nav['obstacles'].extend([[k,a,start,-15,15],[k,end,b,-15,15]])
+    import refrigerator520
+    refrigerator520.split_stop(nav,a,start)
+    nav['obstacles'].append([k,end,b,-15,15])
     # A shallow matched joint at each board edge. Continuous surface,
     # including the back of each groove, so no light leaks at the seams.
     profile=[(0,0)]
@@ -49,8 +51,7 @@ def fit(t,nav,k,stations,sections,H,u,v,r):
         # Aft shoulders return onto the narrower existing pipe backing.
         sheet([[(sign*(width(end)+e if corner else 3.86),-end-e,h) for h,e in profile]
                for corner in ([False,True] if sign==1 else [True,False])])
-    sheet([[(sign*(width(start)+e),-start+e,h) for h,e in profile] for sign in (1,-1)])
-    d.box('deck',0,-a-.02-SKIN/2,0,2*(width(start)+WALL),SKIN,HIGH,True)
+    refrigerator520.insulated_end(d,sheet,profile,a,start,width(start),SKIN,WALL,HIGH)
 
     for A,B in zip(cuts,cuts[1:]):
         h=HIGH if A>=rise else SOFFIT

@@ -1,5 +1,6 @@
 """Compact tested walks for the atlas. Only join matching level and decimetre cells."""
 from pathlib import Path
+from access import hold521
 from collections import defaultdict
 import json
 from access import LEVELS,LIMITS
@@ -7,10 +8,10 @@ from access import LEVELS,LIMITS
 root=Path(__file__).resolve().parents[1]
 graph=defaultdict(set)
 levels={**LEVELS,'C':'C','EP':'Hold','ER':'Hold'}
-def deck(k,s):
+def deck(k,s,x):
     if isinstance(k,int):return ''
     if k=='EP' and s/10>158:return 'Orlop'
-    if k=='Pipe' and s/10>LIMITS['D']:return 'Hold'
+    if k=='Pipe' and hold521(x/10,s/10):return 'Hold'
     return 'B' if k=='W' and s<0 else levels[k]
 for line in json.loads((root/'output/paths34.json').read_text()):
     prev=None
@@ -38,7 +39,7 @@ for p in list(graph):
     graph[b].add(a)
     del graph[p]
 ids={key:i for i,key in enumerate(graph)}
-rows=[[x,s,k,deck(k,s),*sorted(ids[v] for v in neighbours)] for (x,s,k),neighbours in graph.items()]
+rows=[[x,s,k,deck(k,s,x),*sorted(ids[v] for v in neighbours)] for (x,s,k),neighbours in graph.items()]
 assert all(i in rows[j][4:] for i,row in enumerate(rows) for j in row[4:])
 (root/'docs/spaces/paths37.json').write_text(json.dumps(rows,separators=(',',':'))+'\n')
 print(len(rows),'walking nodes')

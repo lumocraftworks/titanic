@@ -184,7 +184,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['STEERING','C Deck · Steering engines',4.8,219.74,-1.05,-.26,'C'],
  ['WARP','C Deck · After capstan gear',-3.1,226.66,-.42,-.28,'C'],
  ...nav.boilerBanks.map(([n,a])=>['BOILER'+n,'Boiler room '+n+' · firing floor',0,a+(n===6?3:1.06),2.82,.08,'ER']),
- ['COAL','Transverse bunker doors · No. 6',0,q.crew37.end+q.crew37.bunker/2,1.57,-.24,'Pipe'],
+ ['COAL','Transverse bunker doors · No. 6',.72,q.crew37.end+q.crew37.bunker/2,1.57,-.24,'Pipe'],
  ...nav.ladders51.map(([n,x,s,t])=>['LADDER'+n+(x<0?'P':'S'),'No. '+n+' · '+(x<0?'port':'starboard')+' bunker ladder (inferred)',x,s,t>s?0:Math.PI,.61,'ER']),
  ['AUXCOND','Auxiliary condenser and pumps',8.36,132.54,1.27,-.12,'ER'],
  ['EVAP','Distilling plant · evaporators',3.12,157.65,1.43,.34,'ER'],
@@ -754,10 +754,16 @@ for(const {key,view} of covers318){
  views.push(view)
  shortcuts.push('COVER'+key)
 }
-// Study 321. The camera faces the closed lining from inside No. 5.
+// Study 321. Keep the old camera looking forward from No. 5.
 // The orlop door is documented, its transverse station is a trial.
 views.push(['No. 5 · Bulkhead N · refrigerator door study',-1.2192,-179.90,0,-.29,'AftStore'])
 shortcuts.push('COLD321')
+views.push(['Orlop · Low door to No. 5',-1.2192,-176.605,Math.PI,-.22,'AftStore'])
+shortcuts.push('NSTORE520')
+for(const [j,key,side] of [[-1,'PORT521','port'],[1,'COAL521','starboard']]){
+ views.push(['No. 3 reserve coal · '+side,j*1.74,-23.548,0,-.27,'Pipe'])
+ shortcuts.push(key)
+}
 views.push(['No. 6 · Cargo end before the peak tank',-.72,-207.8,Math.PI,-.16,'AftStore'])
 shortcuts.push('CARGO338')
 for(const [i,[,s,x,,label]] of nav.pantry325.entries()){
@@ -920,6 +926,7 @@ export function zone(x,y,level='W'){
    if(s>=-11.73)return 'E Deck · Firemen’s spiral landing · inferred'
  }
  if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'
+ if(level==='AftStore'&&s>=177.49&&s<178.21)return 'Orlop · N bulkhead'
  if(level==='AftStore'&&s<q.cargo37[3][3]){
    if(ax<4)return 'Orlop · Provision passage'
    if(x<0)return 'Orlop · Port provisions'
@@ -932,6 +939,7 @@ export function zone(x,y,level='W'){
  if(peak)return peak[0]+' · inferred store'
  if(level==='Bunker'&&s>39&&s<53&&x>12)return 'G Deck · Pool inspection flat (inferred)'
  if(level==='Bunker')return 'G Deck · inferred bunker landing'
+ if(level==='Pipe'&&s>=21.82&&s<=22.49&&ax>1.25)return 'No. 3 · Reserve bunker doorway'
  if(level==='Pipe')return s>24.92?'No. 6 · Forward stokehold landing':s>22.1764?'Bunker passage · Double doors':'Tank top · Firemen’s passage'
  if(level==='U'&&s< -6.46){
    const side=x<0?'Port':'Starboard'
@@ -1339,6 +1347,12 @@ export function clear(x,y,level='W'){
 function step(pos,x,s){
  const level=pos.level??'W'
  let next=level
+ // Only the two D-end apertures lead into No. 3. Never change levels
+ // beside the tunnel wall or from No. 2 through the C bulkhead.
+ if(Math.abs(Math.abs(x)-1.74)<=.28&&s>=21.65&&s<22.32){
+   if(level==='Cargo'&&s>=21.82)next='Pipe'
+   if(level==='Pipe'&&s<21.82)next='Cargo'
+ }
  if(level==='Pipe'&&s>nav.plantSeam)next='ER'
  if(level==='ER'&&s<=nav.plantSeam)next='Pipe'
  // Let a forward step slide along the narrowing outboard edge. Side
@@ -1540,6 +1554,8 @@ export function guidance(pos){
  if(pos.level==='N'&&s<203.65)
    return 'Port door to Scotland Road · face aft on an inner flight for F Deck'
  if(pos.level==='i'&&pos.x< -9.72&&s>=158.71&&s<159.52)return 'Face aft to descend to provisions · adjacent stair climbs to F'
+ if(pos.level==='AftStore'&&s>=176.4&&s<180.4&&Math.abs(pos.x+1.2192)<.6)
+   return s<177.74?'Open the low door aft for No. 5 · automatic duck':'Open the low door forward for provisions · automatic duck'
  if(pos.level==='AftStore'&&s<q.cargo37[3][3]){
    if(a<4)return 'Pass forward of the casing · port to the G Deck stair · starboard to cold stores'
    if(pos.x>0)return s>174.52?'Port through the vestibule door for the G Deck stair · no exit through hatch':'Aft through the store door and turn to port for the G Deck stair · no exit through hatch'
@@ -1549,8 +1565,10 @@ export function guidance(pos){
  }
  if(pos.level==='AftStore'&&s>207)
    return 'No. 6 cargo end · closed before the peak tank · leave via Viewpoints'
- if(pos.level==='AftStore'&&s>178.2&&s<180.4&&Math.abs(pos.x+1.2192)<.6)
-   return 'Refrigerator door study · route closed · leave via Viewpoints'
+ if(pos.level==='AftStore'&&s>=178&&s<194)
+   return 'Forward to the low port door at N · no exit through hatch'
+ if(pos.level==='Cargo'&&s>6.71)return 'Aft through the reserve door to No. 6 · no exit through hatch'
+ if(pos.level==='Pipe'&&s>=21.82&&s<24.92&&Math.abs(pos.x)>1.25&&Math.abs(pos.x)<2.22)return 'Forward into No. 3 · return amidships for the firemen’s passage'
  if(['Cargo','ForeLower','AftStore'].includes(pos.level))return 'Inspection only · no exit through hatch · leave via Viewpoints'
  if(storeStep(pos))return 'Peak stores · E to use ladder · inferred'
  if(pos.level==='E'&&ladder(pos))return 'Walk toward the opening to descend'

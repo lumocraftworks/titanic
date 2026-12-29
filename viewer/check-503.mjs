@@ -9,13 +9,20 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {packNormals} from './pack-normals.mjs'
 const concat=Buffer.concat
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
-const tables=process.argv.includes('--tables515')
+const tables=process.argv.includes('--tables515'),fixed=process.argv.includes('--fixed525')
+assert(!(tables&&fixed))
+const masks=tables||fixed
+const familyName=fixed?'Fixed':tables?'PassengerTable':'Furnace92'
+const region=fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
+const pattern=new RegExp('^('+region+')[.]'+familyName+'[.][^.]+$')
 const groups=new Map(),seenFiles=new Map()
 const br=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
 for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('\n')){
  const [family,file,,,original,,local]=line.split(',')
- if(family!==(tables?'PassengerTable':'Furnace92'))continue
- const b=packNormals(readFileSync('dist/form/'+file+'.glb')),items=[]
+ if(family!==familyName)continue
+ const source=readFileSync('dist/form/'+file+'.glb')
+ // Follow reuse414. The bow is delivered with full precision normals.
+ const b=file==='bow'?source:packNormals(source),items=[]
  const end=20+b.readUInt32LE(12)
  const doc=JSON.parse(b.toString('utf8',20,end))
  function read(id){
@@ -26,7 +33,7 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  }
  for(const mesh of doc.meshes){
   const name=mesh.name.replace(/\.\d{3}$/,'')
-  if(!(tables?/^(bridge|amidships|after)\.PassengerTable\.[^.]+$/:/^(bridge|amidships)\.Furnace92\.[^.]+$/).test(name))continue
+  if(!pattern.test(name))continue
   for(const p of mesh.primitives){
    assert(p.mode===undefined||p.mode===4)
    const pos=read(p.attributes.POSITION),norm=read(p.attributes.NORMAL),idx=read(p.indices)
@@ -57,19 +64,19 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  assert.equal(used.size,items.length*3)
  groups.set(file,{items,b,original:+original,local:+local})
 }
-assert.equal(groups.size,tables?3:8)
-const samples=[]
-const rows=[(tables?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br']
+assert.equal(groups.size,fixed?5:tables?3:8)
+const samples=[],localBest=new Map()
+const rows=[(masks?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br'+(fixed?',embedded_shared_br,embedded_mixed_br':'')]
 // Stable bit order follows first occurrence in the registered files.
 const keys=[...seenFiles].filter(([,files])=>files.size>=2).map(([k])=>k)
-if(tables)assert.equal(keys.length,7)
-for(const minimum of tables?Array.from({length:128},(_,i)=>i):[2,3,4,5,6,7,8]){
+if(masks)assert.equal(keys.length,fixed?1:7)
+for(const minimum of masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]){
  const db=new Map(),parts=[]
  let size=0
  for(const {items} of groups.values())for(const item of items)for(const block of blocks(item)){
   const k=key(block)
   if(db.has(k))continue
-  if(tables){
+  if(masks){
     const bit=keys.indexOf(k)
     if(bit<0||!(minimum&(1<<bit)))continue
   }else if((seenFiles.get(k)?.size??0)<minimum)continue
@@ -83,7 +90,7 @@ for(const minimum of tables?Array.from({length:128},(_,i)=>i):[2,3,4,5,6,7,8]){
  let benefit=0
  for(const [file,{items,b,original,local}] of groups){
   assert.equal(br(await packShell(b)),original)
-  const results=[]
+  const results=[],embedded=[]
   for(const mixed of [false,true]){
    const buf=Buffer.from(b),parts=[],localBlocks=new Map()
    const offset=a=>a.byteOffset-b.byteOffset
@@ -108,7 +115,7 @@ for(const minimum of tables?Array.from({length:128},(_,i)=>i):[2,3,4,5,6,7,8]){
     parts.push(bytes(head),bytes(x.subarray(0,3)),patch)
     for(const a of [x,n,f])buf.fill(0,offset(a),offset(a)+a.byteLength)
    }
-   if(!parts.length){results.push(original);continue}
+   if(!parts.length){results.push(original);embedded.push(original);continue}
    const packed=await packShell(buf)
    await verifyShell(buf,packed)
    // Version tag, count and a record of the original geometry ranges.
@@ -127,22 +134,25 @@ for(const minimum of tables?Array.from({length:128},(_,i)=>i):[2,3,4,5,6,7,8]){
    }
    const refs=concat([header,...columns,...parts.filter((_,i)=>i%3===1),...parts.filter((_,i)=>i%3===2)])
    const after=br(concat([packed,refs]))
-   if(tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
-     samples.push({file:tables?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
+   if(fixed)embedded.push(br(concat([packed,refs,dict])))
+   if(fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
+     samples.push({file:fixed?file+' mask '+minimum+(mixed?' mixed':' shared'):masks?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
    restore(buf,refs,dict)
    assert(buf.equals(b))
    results.push(after)
   }
-  benefit+=local-Math.min(local,...results)
-  rows.push([minimum,db.size,size,cost,file,original,local,...results].join(','))
+  if(fixed&&!minimum)localBest.set(file,Math.min(local,...results))
+  const control=fixed?localBest.get(file):local
+  benefit+=control-Math.min(control,...results)
+  rows.push([minimum,db.size,size,cost,file,original,local,...results,...(fixed?embedded:[])].join(','))
  }
  // A subset can save at most the sum of all positive differences.
- console.log(tables?'mask': 'minimum files','/ templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
+ console.log(masks?'mask': 'minimum files','/ templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
 }
-const csv=rows.join('\n')+'\n',path=tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
-if(process.argv.includes(tables?'--write515':'--write503'))writeFileSync(path,csv)
+const csv=rows.join('\n')+'\n',path=fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
+if(process.argv.includes(fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
 else assert.equal(readFileSync(path,'utf8'),csv)
-console.log(rows.length-1,tables?'table file trials, both decoders byte-exact':'shared furnace trials, both decoders byte-exact')
+console.log(rows.length-1,familyName,'file trials, both decoders byte-exact')
 
 // Accept byte views in Node and Chromium. In each record the source is
 // either an intact local range or a range in the external dictionary.

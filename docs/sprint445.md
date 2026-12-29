@@ -29,7 +29,7 @@ The [project datum](../plan/access.py) puts the forward waterline at −36.65 m 
 | X206 | C to D | −27.58 m | Port |
 | X207 | D to E | −27.58 m | Starboard |
 | X1536 | E to F | −27.12 m | Port |
-| X1537 | F to G | −24.42 m | Port |
+| X1537 | F to G | −26.85 m | Starboard of centre, updated in [study 523](sprint523.md) |
 
 X208 and X209 retain the earlier centreline guesses for review. They point to the working ladders. The [D landing](sprint311.md) and the lower A station on F and G are unchanged. E002 now reserves the space above the locker for crew accommodation. The [trimmer interiors](sprint179.md) still use the earlier trial fit. No opening through A or new transfer below G has been added.
 

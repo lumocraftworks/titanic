@@ -789,8 +789,8 @@ X1509,Moving assembly,Hold,92.12799835205078,2.003999948501587,Bunker 2 port,Hol
 X1510,Moving assembly,Hold,92.12799835205078,3.5840001106262207,Bunker 2 starboard,Hold013,model · coal access inferred,1267,BunkerLeaf,,No reflected match
 X1511,Moving assembly,Hold,110.41600036621094,2.003999948501587,Bunker 1 port,Hold015,model · coal access inferred,1268,BunkerLeaf,,No reflected match
 X1512,Moving assembly,Hold,110.41600036621094,3.5840001106262207,Bunker 1 starboard,Hold015,model · coal access inferred,1269,BunkerLeaf,,No reflected match
-X1513,Moving assembly,Hold,23.54800033569336,-0.7599999904632568,Bunker 6 port,Hold005,model · coal access inferred,1270,BunkerLeaf,X1514,Matching families
-X1514,Moving assembly,Hold,23.54800033569336,0.7599999904632568,Bunker 6 starboard,Hold005,model · coal access inferred,1271,BunkerLeaf,X1513,Matching families
+X1513,Moving assembly,Hold,23.54800033569336,-2.4800000190734863,Bunker 6 port,Hold005,model · coal access inferred,1270,BunkerLeaf,X1514,Matching families
+X1514,Moving assembly,Hold,23.54800033569336,2.4800000190734863,Bunker 6 starboard,Hold005,model · coal access inferred,1271,BunkerLeaf,X1513,Matching families
 X1528,Moving assembly,E,18.1,-4.4846,E Deck · Forward service return,E011 E087,model · service space inferred,1272,LowerLeaf,,No reflected match
 X1529,Moving assembly,E,32,-4.4846,E Deck · Linen by first casing,E011 E053,model · service space inferred,1273,LowerLeaf,,No reflected match
 X1530,Moving assembly,E,70.6,-4.4846,E Deck · Second casing service,E011 E056,model · service space inferred,1274,LowerLeaf,,No reflected match
@@ -1049,3 +1049,5 @@ X1853,Moving assembly,F,110.92,5.24,Third-class galley · forward,F051 F052,Comp
 X1854,Moving assembly,F,114.02,5.24,Third-class galley · aft,F051 F052,Comparative F · galley side doors · swings inferred,1371,LowerLeaf,,No reflected match
 X1856,Moving assembly,Orlop,176.85000610351562,4.0,Orlop · Starboard provision vestibule,Orlop022 Orlop024,1911 Plate V · store crossing · fit and swings inferred,1622,LowerLeaf,,No reflected match
 X1857,Moving assembly,Orlop,174.52000427246094,5.460000038146973,Orlop · Refrigerated store,Orlop024,1911 Plate V · store crossing · fit and swings inferred,1623,LowerLeaf,,No reflected match
+X1858,Moving assembly,Hold,22.17639923095703,-1.7400000095367432,No. 3 reserve coal · port,Hold004 Hold005,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,1625,Reserve521,X1859,Matching families
+X1859,Moving assembly,Hold,22.17639923095703,1.7400000095367432,No. 3 reserve coal · starboard,Hold004 Hold005,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,1626,Reserve521,X1858,Matching families

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+<title id="title">Forepeak stores forward of the chain locker</title>
+<desc id="desc">Left, F Deck plan looking forward. The route crosses from the port ladder and turns aft to approach the new opening. Right, a longitudinal section looking to port. The old ladder passed through the chain locker. Both new landings are on its forward side. The forepeak tank starts below the Orlop.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.head{font-weight:650;font-size:22px}.big{font-weight:700;font-size:29px}.left{text-anchor:start}.small{font-size:14px}.green{fill:#076653;font-weight:600}.rust{fill:#984422;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.guide{stroke:#85969b;stroke-dasharray:5 5}.ladder{stroke:#086e5a;stroke-width:3}.wall{stroke:#984422;stroke-width:5}.former{stroke:#984422;stroke-width:3;stroke-dasharray:6 5}
+</style>
+<rect width="1200" height="730" fill="#faf9f3"/>
+<text class="big left" x="38" y="51">Forepeak · A clear descent beside the chain locker</text>
+<text class="left" x="38" y="85">Stations in metres from the forecastle break. Negative stations lie forward of it.</text>
+<path class="guide" d="M573 115V651"/>
+<text class="head left" x="38" y="142">F Deck landing</text>
+<text class="left" x="38" y="172">Bow above · Port left · 110 px/m</text>
+<!-- x=288+110*offset, y=253+110*(station+28.22) -->
+<rect x="83.4" y="253" width="409.2" height="212.65" fill="#d8efe4" stroke="#19384a" stroke-width="4"/>
+<rect x="83.4" y="466" width="409.2" height="70" fill="#f0dcc5"/>
+<path class="guide" d="M288 253V466"/>
+<rect x="271.5" y="352" width="103.4" height="103.4" fill="white" stroke="#076653" stroke-width="2"/>
+<path class="ladder" d="M114 335V415M134 335V415M114 339H134M114 355H134M114 371H134M114 387H134M114 403H134M352 364V444M369 364V444M352 370H369M352 386H369M352 402H369M352 418H369M352 434H369"/>
+<path class="ladder" d="M154 374H212V404H323M312 397L323 404L312 411"/>
+<g fill="#076653"><circle cx="154" cy="374" r="5"/><circle cx="212" cy="404" r="5"/><circle cx="323" cy="404" r="5"/></g>
+<path d="M122 331V236M331 351V236"/>
+<text class="green" x="123" y="224">X1536 from E</text>
+<text class="green" x="331" y="224">X1537 to G</text>
+<text x="207" y="348">−27.12</text><text x="428" y="410">−26.85</text>
+<path class="wall" d="M83 465.65H493"/>
+<text class="rust" x="288" y="495">Locker face · −26.2868</text>
+<text class="small" x="288" y="520">The chain locker extends aft.</text>
+<text class="left" x="38" y="582">The F opening is 0.94 m square. Its aft edge clears</text>
+<text class="left" x="38" y="606">the wall by 56 mm. The green line shows how the</text>
+<text class="left" x="38" y="630">two ladder approaches meet in the viewer.</text>
+<text class="head left" x="610" y="142">Longitudinal section</text>
+<text class="left" x="610" y="172">Bow right · 77 px/m along ship · Heights schematic</text>
+<!-- x=692+77*(-22.6292-station). -->
+<rect x="692" y="249" width="281.64" height="267" fill="#f0dcc5"/>
+<rect x="973.64" y="249" width="148.86" height="180" fill="#d8efe4"/>
+<rect x="692" y="516" width="430.5" height="88" fill="#dae7ed"/>
+<path d="M692 249H1122M974 338H981M1053 338H1122M974 429H1122M692 516H1122"/>
+<path class="wall" d="M692 604V249H973.64V221M973.64 249V516"/>
+<text class="rust" x="692" y="213">Lower A</text>
+<text class="rust" x="974" y="213">Upper A</text>
+<text x="1146" y="254">E</text><text x="1146" y="343">F</text><text x="1146" y="434">G</text>
+<text x="1149" y="521">Orlop</text>
+<text class="green" x="1048" y="280">Store</text>
+<path class="ladder" d="M1007 338V429M1027 338V429M1007 347H1027M1007 356H1027M1007 365H1027M1007 374H1027M1007 383H1027M1007 392H1027M1007 401H1027M1007 410H1027M1007 419H1027"/>
+<text class="green small" x="1070" y="390">New</text>
+<text class="rust" x="831" y="283">Chain locker</text>
+<text class="rust small" x="831" y="314">Former ladder · −24.42</text>
+<path class="former" d="M820 338V429M840 338V429"/>
+<path class="wall" d="M804 360L856 410M856 360L804 410"/>
+<text class="small" x="1048" y="466">X210</text>
+<text class="small" x="1048" y="487">Unresolved</text>
+<text x="907" y="549">Forepeak trimming tank</text>
+<text class="small" x="907" y="576">Lower001 and Hold001 mark the same volume.</text>
+<text x="907" y="634">No opening through the watertight flat at Orlop.</text>
+<path class="guide" d="M38 666H1162"/>
+<text class="left small" x="38" y="698">Evidence · Court exhibit 14b, Shipbuilder plate V and Hemming’s testimony. The ladder positions and operating details are fitted.</text>
+</svg>

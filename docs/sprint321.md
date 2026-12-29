@@ -1,8 +1,10 @@
 # Study 321 · Registering both No. 4 stores hatches at N
 
+**Subsequent finding.** [Study 520](sprint520.md) revisits the closed lining described below after the transverse passage opened. COLD321 now faces a working low door. The hatch comparison remains independent.
+
 ![No. 4 hatch and trunk outlines relative to bulkhead N](plan-321.svg)
 
-**Test a pair of trunks centred 1.50 m forward of N, at 8.65 m either side.** This clears the two E Deck longitudinal aisles in a plan overlay. It still intersects seven fitted rooms and parts of the second-class public rooms. The reconstruction keeps the existing geometry pending a coordinated refit. For an independent access check, **COLD321** faces the closed refrigerator lining from inside No. 5.
+**Test a pair of trunks centred 1.50 m forward of N, at 8.65 m either side.** This clears the two E Deck longitudinal aisles in a plan overlay. It still intersects seven fitted rooms and parts of the second-class public rooms. The reconstruction keeps the existing geometry pending a coordinated refit. For an independent access check, **COLD321** faces the refrigerator door from inside No. 5.
 
 ## Where to measure
 
@@ -29,8 +31,8 @@ The trial uses the court exhibit for the transverse centre. The inner edge at 7.
 
 ## Keep refrigerator access independent
 
-The [lateral door table](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html) lists N on the orlop at 4 ft to port, 5 ft 3 in high by 3 ft wide. The table distinguishes estimates by typography. Use these dimensions as a **trial** until checked against a yard plan. At x −1.2192 m the entire projected opening is inside the current ±4 m generator casing reserve on the forward side. No. 5 has an aisle on the other side. The lining begins at 178.2104 m, 586 mm aft of N. Trace the generator casing shoulder and insulation return before placing X174 or cutting a doorway. This access is distinct from both the overhead hatch and the [after tunnel escape](sprint315.md).
+The [lateral door table](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html) lists N on the orlop at 4 ft to port, 5 ft 3 in high by 3 ft wide. The table distinguishes estimates by typography. Use these dimensions as a **trial** until checked against a yard plan. At x −1.2192 m the entire projected opening was inside the former ±4 m generator casing reserve on the forward side. No. 5 has an aisle on the other side. The lining begins at 178.2104 m, 586 mm aft of N. [Study 519](sprint519.md) traced the shoulder and established a forward approach to X174. This access is distinct from both the overhead hatch and the [after tunnel escape](sprint315.md).
 
-Run `node viewer/check-321.mjs` from the repository root. It prints the outline registration in millimetres and compares each trial against room and aisle envelopes. Six return walks from the two aisles at three speeds reach COLD321. All 135 rays through the proposed door area meet the closed lining. The position is a viewpoint only.
+Run `node viewer/check-321.mjs` from the repository root. It prints the outline registration in millimetres and compares each trial against room and aisle envelopes. Six return walks from the two aisles at three speeds reach COLD321. The original 135 rays met the closed lining. The revised test checks that the cut clears those 135 sight lines, retains both skins beside and above the opening and blocks passage when the door is closed.
 
 **Source check.** The mirror linked in study 11 returned HTTP 404 on 18 December 2026. Studies 318 and 321 use the [author’s index](https://titanic-cad-plans.website/research-articles/) and its 15-page PDF, checked by direct download (HTTP 200). Page 8 gives the No. 4 dimensions.

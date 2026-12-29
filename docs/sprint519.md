@@ -1,5 +1,7 @@
 # Study 519 · Across the Orlop provision stores
 
+**Subsequent finding.** [Study 520](sprint520.md) adds a separate low door to No. 5 from this passage. Both vestibule doors remain independent.
+
 [Start at the refrigerated store](https://rmstitanic.app/explore/?start=COLD519). Open the door, walk aft into the vestibule and turn to port. Open the second door. Bear forward around the central enclosure, then turn aft again to reach the port aisle. Follow the aisle forward to the [stair to G Deck](https://rmstitanic.app/explore/?start=RETURN516). In the other direction, [face the vestibule from the passage](https://rmstitanic.app/explore/?start=CROSS519).
 
 ![Fitted return around both generator heads and two reserved areas, showing door positions against the 1911 comparison](plan-519.svg)
@@ -8,7 +10,7 @@
 
 [Plate V of The Shipbuilder, June 1911](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up) shows the air space above the dynamos ending forward of bulkhead N. The stewards’ stores and empties leave space aft for a transverse passage. The bulk store opens onto this area to port. Two swing symbols lead through a short vestibule to the starboard refrigerated space. The dashed hatch outline gives no evidence of a walkable opening through the deck.
 
-The plate covers Olympic and Titanic before Titanic entered service. The [refrigeration account](https://www.ggarchives.com/OT/Titanic/25-ImageLibrary/TheShipbuilder-05-Refrigeration.html) reproduces the same drawing. The [inquiry compartment schedule](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) gives the 63 ft between M and N. Its refrigerator door **through** N remains a [separate unresolved study](sprint321.md). This walk stays forward of N throughout.
+The plate covers Olympic and Titanic before Titanic entered service. The [refrigeration account](https://www.ggarchives.com/OT/Titanic/25-ImageLibrary/TheShipbuilder-05-Refrigeration.html) reproduces the same drawing. The [inquiry compartment schedule](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) gives the 63 ft between M and N. The [refrigerator door through N](sprint520.md) is a separate crossing. This walk stays forward of N throughout.
 
 ## From scan to model
 
@@ -26,4 +28,4 @@ The generator heads rise 144 mm above the model floor and extend aft to station 
 
 ## Checks
 
-Run `node viewer/check-519.mjs` after regenerating the model and route graph. The exported passage passed 54 manual and 54 guided walks in both directions, with the guided walks starting at closed doors. At 2,788 samples the smallest measured overhead clearance above the walking surface was 1.965 m. The regenerated graph links Orlop024 to X1855 via Orlop022. The test also checks the leaf geometry and targeting at both eye heights. The forward approach to X174 is accessible. All 135 rays in the [No. 5 test](sprint321.md) still meet the closed lining on its aft side. The doors are independent. All seven [cargo covers](sprint318.md) stay closed.
+Run `node viewer/check-519.mjs` after regenerating the model and route graph. The exported passage passed 54 manual and 54 guided walks in both directions, with the guided walks starting at closed doors. At 2,788 samples the smallest measured overhead clearance above the walking surface was 1.965 m. The regenerated graph links Orlop024 to X1855 via Orlop022. The test also checks the leaf geometry and targeting at both eye heights. The forward approach to X174 is accessible. Before study 520 all 135 rays in the [No. 5 test](sprint321.md) met the closed lining on its aft side. The test now checks both skins around the opening. The doors are independent. All seven [cargo covers](sprint318.md) stay closed.

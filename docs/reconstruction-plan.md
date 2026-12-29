@@ -362,8 +362,12 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Provisions below G Deck](sprint516.md) have a port descent beside the ice plant. See study 519 for the return around the casing.
 * [Machinery ladders](sprint517.md) cross seven upper spaces. Continue checking working platforms independently of through travel. Follow the original 34 reviews in the [lower-deck register](https://rmstitanic.app/research/lower.html).
 * [Mail handling](sprint518.md) now connects to G by X182. Keep the specie room and transfer into No. 3 separate until their openings are identified.
-* [Starboard cold stores](sprint519.md) return through X1857 and X1856 around the dynamo to the port stair. Check the refrigerator door through N independently.
+* [Starboard cold stores](sprint519.md) return through X1857 and X1856 around the dynamo to the port stair. See study 520 for the separate refrigerator door through N.
 * [L bulkhead](sprint512.md) now has two operating lateral doors on E. Resolve the conflicting third opening before adding it.
 * [Five E Deck lights](sprint513.md) clear the starboard lining at standing height. Retain the partition conflict at 1907 and the seated viewing limits.
 * [Forward boarding pairs](sprint514.md) have independent stops and hinge axes. Check the fittings against close photographs.
 * [Dining table reuse](sprint515.md) favours separate files. Test local reconstruction alongside other parts before changing delivery.
+* [No. 5 refrigerator access](sprint520.md) uses the low slide at N. Check its clearance and drive against a dimensioned yard section.
+* [No. 3 reserve coal](sprint521.md) connects both aisles to the protected box. Retain the watertight tunnel and closed cargo covers. Confirm the side pocket doors independently.
+* [The forepeak ladder](sprint523.md) stays forward of the chain locker. Trace the lower store approach to the roof of the trimming tank. Keep the two tank reservations separate from walkable rooms.
+* [Fixed rail bases](sprint525.md) offer a small compressed saving. Compare decoder and transfer costs before changing any public downloads.

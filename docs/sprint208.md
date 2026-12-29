@@ -1,5 +1,7 @@
 # Study 208 · Inside the refrigerated cargo chamber
 
+**Subsequent finding.** [Study 520](sprint520.md) cuts a low door through both forward skins. The shoulders and head retain the insulation.
+
 ## What the evidence places
 
 The [British inquiry compartment table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) locates refrigerated cargo between N and O, from Orlop to G Deck. The next interval aft, O to P, held ordinary cargo. [The Shipbuilder, June 1911](https://www.encyclopedia-titanica.org/refrigerating-installation.html) describes a large insulated cargo compartment beside the provision stores. Only Orlop025 receives this lining. The [No. 6 frames](sprint204.md) stay exposed.
@@ -15,7 +17,7 @@ The [British inquiry compartment table](https://www.titanicinquiry.org/BOTInq/BO
 
 ## Access and inspection
 
-The visitor centre now stops at least 250 mm inside the narrowest side lining of each longitudinal bay. The forward and after stops follow the new faces. The loop at x ±1.80 m and its two crosswalks remain local. X174 lacks a reliable position. X126 and X336 supply no verified pedestrian transfer. No path crosses either bulkhead or the hatch.
+The visitor centre now stops at least 250 mm inside the narrowest side lining of each longitudinal bay. The forward and after stops follow the new faces. The loop at x ±1.80 m and its two crosswalks originally remained local. X174 now connects the forward crosswalk to the provision passage. X126 and X336 supply no verified pedestrian transfer. No path crosses O or the hatch.
 
 Inspect from AftStore, x −1.80 m, station 185.60 m, yaw 2.67 and pitch 0.14. Run `node viewer/check-208.mjs` on the rebuilt shell and stern to compare the two skins to the floor edge, sample both channel flanges near the floor, check the hatch recess, panel shoulders and overhead step, and test the new walking limits. Repeat checks 165 and 204 for cooling circuits, route separation and full-speed return walks.
 

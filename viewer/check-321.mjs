@@ -79,18 +79,26 @@ assert(plan.hits.length===7, "Revisit No. 4 after accommodation refits")
 console.log(plan.hits.map(r=>[r[0],r[1],r[2],r[5]]))
 
 // The trial door is an independent question from the cargo trunk.
-// Stay inside the refrigerated hold. The present lining is continuous.
-import {views,shortcuts,guidance,clear,move} from './walk.js'
+// Test X174 closed first. Study 520 cuts only its low passage in both skins.
+import {views,shortcuts,guidance,clear,move,useDoorCollision} from './walk.js'
+import {doorSystem} from './doors.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {DoubleSide,Vector3,Raycaster} from 'three'
 const [,camera,sight,,,level]=views[shortcuts.indexOf('COLD321')]
 eq(camera,-4*ft)
 assert(clear(camera,sight,level))
-assert.match(guidance({x:camera,y:sight,level}),/route closed/)
-// Study 519 reaches the forward face, leaving N itself closed.
-assert(clear(camera,-177.12,level))
-assert(!clear(camera,-N,level))
-assert(clear(camera,-178.54,level))
+assert.match(guidance({x:camera,y:sight,level}),/low door forward/)
+const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
+const slide=sys.leaves.find(d=>d.gate520==='X174')
+useDoorCollision(sys.blocks)
+try{
+ assert(clear(camera,-177.12,level)&&clear(camera,-178.54,level))
+ assert(!slide.open&&!clear(camera,-N,level)&&!clear(camera,-slide.s,level))
+ sys.set(slide,true)
+ sys.advance(1)
+ assert(clear(camera,-N,level)&&clear(camera,-slide.s,level))
+ assert(!clear(camera-.55,-N,level)&&!clear(camera+.55,-N,level))
+}finally{useDoorCollision(null)}
 const data=readFileSync('dist/form/stern.glb')
 const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 scene.updateMatrixWorld(true)
@@ -103,10 +111,15 @@ scene.traverse(o=>{
 })
 let rays=0,walks=0
 for(let i=-4;i<=4;i++)for(let h=1;h<=15;h++){
- const u=camera+i*1.5*ft/4
+ const u=camera+i*.10
  const ray=new Raycaster(new Vector3(u,q.levels[level]+.1*h,-sight),new Vector3(0,0,-1),0,2)
  const hit=ray.intersectObjects(lining,false)[0]
- assert(hit&&Math.abs(hit.point.z-178.2104)<.004)
+ assert(!hit,'Uncut insulation at '+[u,h])
+ for(const [x,y] of [[camera-.51,.1*h],[camera+.51,.1*h],[u,1.7]]){
+   const side=new Raycaster(new Vector3(x,q.levels[level]+y,-sight),new Vector3(0,0,-1),0,2)
+   const faces=side.intersectObjects(lining,false).map(r=>r.point.z)
+   assert(faces.some(s=>Math.abs(s-178.2104)<.004)&&faces.some(s=>Math.abs(s-178.02)<.001),[x,y,faces])
+ }
  rays++
 }
 for(const speed of [1,3,6])for(const direction of [-1,1]){
@@ -118,4 +131,4 @@ for(const speed of [1,3,6])for(const direction of [-1,1]){
  }
  walks++
 }
-console.log(walks,'returns to the inspection aisles and',rays,'closed lining rays')
+console.log(walks,'returns to the inspection aisles and',rays,'clear lining rays with retained head and cheeks')

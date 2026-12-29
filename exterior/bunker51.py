@@ -30,7 +30,7 @@ def pockets(q,nav,batches,a,b,lane,offset,number):
         t.box('chalk',0,0,2.03,.08,.98,h-2.03)
         length=3.58
         if number==6:
-            nav['areas'].append([level,a+.31,b-.31,*sorted([lane,lane+sign*4.1])])
+            nav['areas'].append([level,a+.31,b-.31,*sorted([lane,lane+sign*(offset+3.34)])])
             for H in [-.09,h]:t.box('port',sign*length/2,0,H,length,b-a,.09)
             for u in [a,b]:t.box('chalk',sign*length/2,s-u,0,length,.08,h)
         # Limit the visitor to a cleared recess, leaving coal beyond it.

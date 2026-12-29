@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 665" role="img" aria-labelledby="title desc">
+<title id="title">Opening at N between provision stores and refrigerated cargo</title>
+<desc id="desc">Left plan shows a lateral door sliding inboard between the bulkhead and a cut in the insulated lining. The right section shows the camera lowering to clear a 1.6002 metre high opening on one level deck.</desc>
+<defs>
+  <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#00776e"/></marker>
+  <pattern id="fill" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-1 7L7-1M1 9L9 1" stroke="#b8aaa0" stroke-width="2"/></pattern>
+</defs>
+<rect width="1080" height="665" fill="#faf7ef"/>
+<g font-family="system-ui,sans-serif" fill="#193845" font-size="16">
+ <text x="42" y="46" font-size="25" font-weight="650">520   /   The refrigerator door through N</text>
+ <text x="42" y="76">Orlop   ·   Fitted location and motion of the low slide</text>
+ <path d="M42 95H1038M540 110V535M42 546H1038" stroke="#a1aba8"/>
+ <g font-weight="650">
+  <text x="42" y="132">PLAN   ·   FORWARD ↑</text>
+  <text x="568" y="132">SECTION   ·   AFT →</text>
+ </g>
+ <text x="42" y="165">From provision passage</text>
+ <text x="512" y="165" text-anchor="end">Inboard →</text>
+ <!-- 180 px/m, x=211 at the opening centre, N at y=250 -->
+ <path d="M42 243.7H128.7M293.3 243.7H512" stroke="#193845" stroke-width="12.6"/>
+ <text x="48" y="228">N</text>
+ <path d="M128.7 235V263M293.3 235V263" stroke="#465962" stroke-width="5"/>
+ <rect x="122.2" y="266.7" width="177.6" height="8" fill="none" stroke="#98511d" stroke-width="2" stroke-dasharray="5 4"/>
+ <rect x="310.6" y="266.7" width="177.6" height="8" fill="#98511d"/>
+ <path d="M233 294H393" stroke="#00776e" stroke-width="3" marker-end="url(#tip)"/>
+ <g fill="url(#fill)" stroke="#725a49" stroke-width="3">
+  <rect x="42" y="321.2" width="86.7" height="34.3"/>
+  <rect x="293.3" y="321.2" width="218.7" height="34.3"/>
+ </g>
+ <path d="M211 187V444" stroke="#00776e" stroke-width="3" marker-end="url(#tip)"/>
+ <text x="404" y="209" text-anchor="middle">Parked plate</text>
+ <path d="M404 217V262" stroke="#98511d" stroke-width="1.5"/>
+ <text x="95" y="297" text-anchor="middle">Closed</text>
+ <path d="M121 290L145 274" stroke="#98511d" stroke-width="1.5"/>
+ <text x="403" y="382" text-anchor="middle">Insulated lining</text>
+ <text x="403" y="405" text-anchor="middle">190.4 mm fitted</text>
+ <text x="42" y="475">Into No. 5</text>
+ <text x="42" y="515" font-weight="600">914.4 mm clear   ·   1,046.4 mm travel</text>
+ <!-- 136 px/m, baseline y=460, bulkhead at x=754 -->
+ <path d="M568 460H1038" stroke="#193845" stroke-width="6"/>
+ <path d="M744.5 160H754V240H744.5Z" fill="#193845"/>
+ <rect x="805" y="160" width="28.7" height="80" fill="url(#fill)" stroke="#725a49" stroke-width="2"/>
+ <path d="M734 235H767M797 235H834" stroke="#193845" stroke-width="9"/>
+ <rect x="761.5" y="457" width="16.3" height="3" fill="#98511d"/>
+ <path d="M568 235.6H645C680 235.6 691 279 728 279H846C878 279 896 235.6 931 235.6H1038" stroke="#00776e" stroke-width="4" fill="none"/>
+ <path d="M568 303.6H1038" stroke="#00776e" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="568" y="218">Standing 1.65 m</text>
+ <text x="792" y="269" text-anchor="middle">1.33 m</text>
+ <text x="568" y="333">Seated 1.15 m</text>
+ <path d="M775 401L770 451" stroke="#98511d" stroke-width="1.5"/>
+ <text x="775" y="390" text-anchor="middle">Covered sill</text>
+ <text x="568" y="515" font-weight="600">1,600.2 mm clear   ·   18 mm sill</text>
+ <text x="42" y="582">The inquiry identifies one refrigerator door at N on the Orlop. Its size and port offset follow a secondary table.</text>
+ <text x="42" y="613">The brown dashed outline shows the closed plate. The solid plate shows the estimated inboard parking position.</text>
+</g>
+</svg>

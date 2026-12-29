@@ -256,6 +256,17 @@ export function progress(rows,atlas,csv,add){
    if(outer493)components.push(['R36-258','R36-270','R36-269'].includes(id)?'S496 · purpose unresolved, kept clear':'S496–497 · registered walls and lights, berth fit estimated')
    if(press494)components.push('S494 · entrance and cupboard swept together')
    const mail518=['G014','Orlop007'].includes(id)
+   const refrigerator520=['Orlop022','Orlop025'].includes(id)
+   const coal521=['Hold004','Hold005'].includes(id)
+   const peak523=['F001','G001','Orlop001','Lower001','Hold001'].includes(id)
+   const peakReview523={
+     Orlop001:'Identify the store scuttle on G and its lower landing forward of the chain locker',
+     Lower001:'Locate the tank inspection cover without adding a floor inside the tank',
+     Hold001:'Identify the trimming tank inspection arrangement independently of cargo access'
+   }[id]
+   if(refrigerator520)components.push('S520 · refrigerator slide through N · placement and hand fitted')
+   if(coal521)components.push('S521 · reserve coal doors beside the passage · swing and width fitted')
+   if(peak523)components.push(peakReview523?'S523 · chain locker above the trimming tank · inspection access unconfirmed':'S523 · fitted ladder in the store forward of the chain locker')
    const stores519=['Orlop022','Orlop024'].includes(id)
    const gate512=['E013','E019'].includes(id)
    const lights513=['E075','E083'].includes(id)||/^R36-2(88|89|90|91)$/.test(id)
@@ -397,20 +408,22 @@ export function progress(rows,atlas,csv,add){
    // Retire a queued action when a later survey supersedes its diagnosis.
    // P4 and S4 supersede the old fan-room and alley questions here.
    const bank353=d==='D'&&['D009','D010','D065'].includes(id)
-   const audit239=a&&!bank353&&access239.get(id)
+   const audit239=a&&!peakReview523&&!bank353&&access239.get(id)
    const review239=audit239&&(route===audit239[1]||(['Roof','Platform'].includes(d)&&route==='Main route group'))?audit239:null
    if(review239)flags.push('S239 · '+review239[2])
    const access318={
      Lower002:'Distinguish lower orlop access from X331 which targets the hold below',
      Hold003:'Find the crew aperture beside No. 2 and identify which side of the pipe tunnel it served',
-     Hold004:'Trace the descent from the mail level without entering the pipe tunnel',
+     Hold004:'Check reserve door swings and separate transverse bunker entrances against builder’s plans',
      Orlop022:'Check the side-by-side fit of the provision stairs against a Titanic-specific plan',
      Orlop024:'Check the starboard No. 4 trunk at N and resolve cold store access X201',
-     Orlop025:'Locate the insulated access cover and keep the shaft tunnel roof sealed',
+     Orlop025:'Verify the slide offset and opening height at N against a yard drawing',
      Orlop026:'Trace the access down from G independently of the after tunnel escape'
    }[id]
    if(id==='Orlop022')flags.push('S516 · use X1855 stair to G · hatch cover remains closed')
    else if(id==='Orlop024')flags.push('S519 · return via X1857 and X1856 to port stair X1855 · closed hatch cover')
+   else if(id==='Orlop025')flags.push('S520 · return through X174 to the port stair · cargo cover closed')
+   else if(id==='Hold004')flags.push('S521 · return through the reserve doors · cargo cover closed')
    else if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
    const shelter362=id==='D006'
    if(shelter362)components.push('Aft return and two glazed side lights · ownership inferred')
@@ -470,7 +483,7 @@ export function progress(rows,atlas,csv,add){
    if([232,245].includes(lowerNumber))components.push('S162 · first-class baggage · fitted racks inferred')
    if(lowerNumber>=210&&lowerNumber<=214)components.push('S163 · forward sanitary trial superseded by S462')
    if(id==='Hold017')components.push('S164 · heater valve chest · scale inferred')
-   if(id==='Orlop025')components.push('S165 · brine circuits inferred · X174 unresolved')
+   if(id==='Orlop025')components.push('S165 · brine circuits inferred')
    if([223,224,225,226,236,237,238,239].includes(lowerNumber))components.push('S166 · K to M store and shop fixtures · paired oil tank groups · transverse offsets inferred')
    if([253,254].includes(lowerNumber))components.push('S167 · linen workroom trial · partition, frames and bins inferred')
    if(lowerNumber===255)components.push('S170 · clothes pressing room · worktable inferred')
@@ -512,7 +525,7 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold017')components.push('S201 · feed and hotwell wings · plate VIII · service flats inferred')
    if(['B024','B025','BSTRIPP','BSTRIPS'].includes(id))components.push('S202 · narrow divisions · use unknown')
    if(['C132','C090'].includes(id))components.push('S203 · C-7 and C-8 · three-berth trial')
-   if(['Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026','Lower002'].includes(id))components.push(stores519?'S204 · hold frames and lining':'S204 · hold frames and lining · inspection only')
+   if(['Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026','Lower002'].includes(id))components.push(stores519||refrigerator520||coal521?'S204 · hold frames and lining':'S204 · hold frames and lining · inspection only')
    if(id==='Hold017')components.push('S205 · control tanks by the hotwell pumps · working levels unknown')
    if(['B93','B94','B95','B96'].includes(id))components.push('S206 · door hands and alley steps · offsets fitted')
    if(['C134','C092'].includes(id))components.push('S207 · fore passage entrance · berth arrangement comparative')
@@ -556,6 +569,9 @@ export function progress(rows,atlas,csv,add){
    if(press498)studies.push('S498')
    if(press494)studies.push('S494')
    if(mail518)studies.push('S518')
+   if(refrigerator520)studies.push('S520')
+   if(coal521)studies.push('S521')
+   if(peak523)studies.push('S523')
    if(stores519)studies.push('S519')
    if(gate512)studies.push('S512')
    if(lights513)studies.push('S513')
@@ -719,7 +735,7 @@ export function progress(rows,atlas,csv,add){
      ['B027','B029','B067','B068','B069'].includes(id)?'Check casing and duct limits in section. No passage established':
      ['A030','A032'].includes(id)?'Resolve bath partitions, service entries and fixtures':
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
-     id==='Orlop007'?'Confirm the hand of the mail stair and the boundary beside the specie room':access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
+     peakReview523?peakReview523:id==='Orlop007'?'Confirm the hand of the mail stair and the boundary beside the specie room':access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
    const citations=peak370?['https://catalog.archives.gov/id/5722336','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:
      hatch370?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:bank||core363||id==='D104'?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf',...(bank?['https://www.rmg.co.uk/collections/objects/rmgc-object-20504','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:['https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])]:
@@ -731,7 +747,10 @@ export function progress(rows,atlas,csv,add){
    if(lobby514)citations.push('https://catalog.archives.gov/id/5722336')
    if(lights513)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf','https://titanic-cad-plans.website/titanic-plans/')
    if(mail518)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php')
-   if(provision516||mail518||stores519)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
+   if(refrigerator520)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php')
+   if(coal521)citations.push('https://titanicinquiry.org/lol/depositions/wilding04.php')
+   if(peak523)citations.push('https://catalog.archives.gov/id/5722336')
+   if(provision516||mail518||stores519||coal521||refrigerator520||peak523)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
    if(gate508||gate504||linen505)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf')
    if(linen505)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
    if(id==='Boat016')citations.push('https://catalog.archives.gov/id/5722336')

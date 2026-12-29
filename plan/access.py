@@ -3,6 +3,10 @@ from itertools import accumulate
 
 # 1912 Wreck Commissioner's report, Watertight compartments. Positions are
 # a fit from the forward waterline, not measured coordinates on the drawing.
+def hold521(x,s):
+    # Pipe includes the two short approaches beside the end of the tunnel.
+    return s>LIMITS['D'] or (s>=21.8 and 1.20<=abs(x)<=2.28)
+
 FT=.3048
 START=-36.65
 LENGTHS=[46,45,51,51,54,57,57,57,60,36,69,57,63,54,57,36]

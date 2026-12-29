@@ -1802,6 +1802,31 @@ for leaf,rooms519 in zip(gates519,[['Orlop022','Orlop024'],['Orlop024']]):
     links.append(dict(id=f'X{len(links)+1}',kind='door',name=leaf['label'],spaces=rooms519,
                       points=[['Orlop',leaf['s'],leaf['x'],'AftStore']],width=leaf['w'],
                       grade='1911 Plate V · store crossing · fit and swings inferred'))
+# The starboard vestibule is outside the dynamo. Mark the fitted return
+# on the map without widening every port store or changing its lookup box.
+port520=byid['Orlop022']
+dynamo520=byid['Orlop023']
+n520=LIMITS['N']
+end520=176.22
+dynamo520['strip']=[r for r in dynamo520['strip'] if r[0]<end520]+[[end520,-4,4,-16]]
+dynamo520['box'][1]=end520
+port520['strip']=[r for r in port520['strip'] if r[0]<end520]+[
+    [s,-round(boundary('Orlop',s),4),right,-16]
+    for s,right in ((end520,-4),(end520+.001,4),(n520,4))]
+port520['grade']='Plate V · passage aft of dynamo · fitted outline'
+dynamo520['grade']='Plate V · generator casing · aft limit fitted'
+door520=links[173]
+assert door520['id']=='X174' and door520['name']=='N bulkhead'
+door520.update(spaces=['Orlop022','Orlop025'],points=[['Orlop',n520,-1.2192,'AftStore']],
+               width=.9144,grade='Inquiry · N refrigerator door · secondary dimensions · hand and pocket fitted')
+# Preserve both D closures and the independent side pockets. The ordinary
+# reserve doors from No. 3 open to the protected box described by Wilding.
+for leaf in sorted((o for o in nav['leaves'] if o.get('gate521')),key=lambda o:o['x']):
+    assert leaf['gate521']==f'X{len(links)+1}'
+    links.append(dict(id=leaf['gate521'],name=leaf['label'],kind='door',width=leaf['w'],
+                      spaces=['Hold004','Hold005'],points=[['Hold',leaf['s'],leaf['x'],'Pipe']],
+                      grade='Wilding Exhibit 4-a · reserve coal doors · size and swings fitted'))
+assert len(links)==1859
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

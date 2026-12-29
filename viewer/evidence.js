@@ -23,7 +23,17 @@ export function evidence(place,d){
  const second=/^D Deck · Second-class (cabin [PS][1-7] · [24] berths|(cabin|bath) · (port|starboard) (M|1[AB]|2[ABC]|3[A-F]|inner forward|inner after))$/.test(title)
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
- if(/^Forepeak [DEF] stores$|^[EF] Deck · (Forepeak|Trimmers’ watch · forward)/.test(title)){
+ const plateV=['The Shipbuilder · joint plan, Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up']
+ if(/^(Orlop · (N bulkhead|Provision passage)|Cargo inspection · No. 5)/.test(title)){
+   add('Refrigerator access','The inquiry records a door through N to the refrigerator spaces. Its exact height, lateral position and mechanism remain estimates.',['British inquiry · Watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])
+   add('Passage','The fitted return follows the provision spaces on the joint Olympic and Titanic drawing.',plateV)
+ }
+ if(/^(Bunker passage · Double doors|No. 3 · Reserve bunker doorway|Cargo inspection · No. 3)/.test(title)){
+   add('Reserve coal','Wilding describes two ordinary doors leading from the reserve bunker to a watertight box beside the firemen’s passage.',['Wilding · Exhibit 4-a','https://titanicinquiry.org/lol/depositions/wilding04.php'])
+   add('Comparison','Door widths, swings and offsets are fitted to the shared plan.',plateV)
+ }
+ if(/^Forepeak [DEFG] stores$|^[EFG] Deck · (Forepeak|Trimmers’ watch · forward)/.test(title)){
+   if(/^Forepeak [FG] stores$/.test(title))add('Chain locker','The joint plan places the store forward of the locker. The ladder is fitted to the store marks.',plateV)
    add('Bulkhead','A 1910 letter about Olympic describes a step of about 12 feet. Titanic’s profile supports fitting the step at E Deck.',['Inquiry · shipyard correspondence','https://www.titanicinquiry.org/BOTInq/BOTInq30Arguments03.php'])
    add('Comparison','Archer compared the bulkhead plans. The forepeak ladder position remains a working estimate.',['Archer · Q24436','https://www.titanicinquiry.org/BOTInq/BOTInq25Archer04.php'])
    add('Deck','The final arguments describe the step between D and E.',['Inquiry · Day 33','https://www.titanicinquiry.org/BOTInq/BOTInq33Arguments03.php'])

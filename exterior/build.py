@@ -468,6 +468,10 @@ after374.install(q,routes,box,batches,deck_z)
 prom366.build(q,batches,deck_z)
 import cross519
 cross519.doors(q,routes,batches)
+import refrigerator520
+refrigerator520.install(q,routes,batches)
+import reserve521
+reserve521.doors(q,routes,batches)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308

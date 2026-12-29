@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" role="img" aria-labelledby="t d">
+<title id="t">Fixed railing feet across three downloads</title>
+<desc id="d">The same shape costs 242 bytes on its own, leaving 885 bytes saved. Independent files save 614 bytes.</desc>
+<rect width="800" height="322" rx="14" fill="#fbf6e9"/>
+<g font-family="system-ui,sans-serif" font-size="18" fill="#14364b">
+<text x="28" y="40" font-size="24" font-weight="600">Fixed railing feet · compressed bytes saved</text>
+<text x="28" y="95">Before cost</text><text x="28" y="160">One download</text><text x="28" y="225">Three copies</text>
+<path d="M180 68h342.5v40H180z" fill="#285d6b"/>
+<path d="M522.5 68h130v40h-130z" fill="#396d57"/>
+<path d="M652.5 68h91v40h-91z" fill="#81503a"/>
+<path d="M180 133h442.5v40H180z M180 198h307v40H180z" fill="#244960"/>
+<path d="M622.5 133h121v40h-121z" fill="#e9c6a1"/>
+<g fill="white"><text x="194" y="94">Aft 685</text><text x="530" y="94">Midship 260</text><text x="667" y="94">182</text><text x="194" y="159">885 saved</text><text x="194" y="224">614 saved</text></g>
+<text x="635" y="159">242 cost</text>
+<text x="28" y="274">The bridge contributes 182 bytes before cost.</text>
+<text x="28" y="299">The bow and stern retain their local data.</text>
+</g></svg>

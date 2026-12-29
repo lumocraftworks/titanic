@@ -67,12 +67,12 @@ def port_d(w,c):
 def lateral(batches,deck,c,x,level,region,label,study,gate,face=1,opening_width=None):
     from doors29 import record,leaves
     narrow=study==327
-    low=study==488
-    covered=study in (327,333,488,500,504,508,512)
+    low=study in (488,520)
+    covered=study in (327,333,488,500,504,508,512,520)
     width,height=(OUTER_WIDTH,OUTER_HEIGHT) if narrow else (WIDTH,HEIGHT)
     if opening_width is not None:width=opening_width
     travel=width+RUNOUT
-    if low:height=C_HEIGHT
+    if low:height=63*.0254 if study==520 else C_HEIGHT
     sign=1 if x>0 or low or study==500 else -1
     if study==512:sign=-sign
     z=deck(x,c,level)
@@ -102,7 +102,7 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1,opening_width=
     f=Parts(batches,'SaloonGuide',region,(x,c,z),(-sign,0))
     if covered:
         f.box('iron',0,0,height+SILL,width,.15,.064)
-        depth=.032 if study in (333,488,500,504,508,512) else .014
+        depth=.032 if study in (333,488,500,504,508,512,520) else .014
         f.box('iron',-travel/2,side*OFFSET,-depth,outer+travel+.082,.12,SILL-COVER+depth)
         f.box('iron',-travel/2,side*OFFSET,SILL-COVER,outer+travel+.082,.12,COVER)
     else:f.box('iron',-travel/2,side*OFFSET,.004,outer+travel+.082,.12,.014)
@@ -121,7 +121,7 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1,opening_width=
     for h in ([2.05] if low else [2.10] if study in (333,500,504,508,512) else [2.10,2.31]):
         f.box('iron',U-.115,side*.16,h,.04,.24,.043,True)
         f.box('iron',U-.055,V,h,.18,.055,.043,True)
-    a=half+(.045 if study in (500,504,512) else .061 if study in (333,488) else .094)
+    a=half+(.045 if study in (500,504,512,520) else .061 if study in (333,488) else .094)
     f.rod('iron',(a,-side*.092,.68),(a,-side*.092,1.11),.013,True)
     for j in [-1,1]:
         f.pipe('iron',[(a,-side*.092,1.11),(a+j*.04,-side*.092,1.14),(a+j*.04,-side*.092,1.19)],.012,True)

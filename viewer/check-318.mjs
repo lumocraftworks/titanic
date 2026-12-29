@@ -49,7 +49,7 @@ for(const [i,{key,n,path,view}] of covers318.entries()){
  const exits=new Set(group.flatMap(row=>row.slice(4).map(j=>graph[j][2])).filter(level=>level!==k))
  const stair=nav.stairs.findIndex(([name])=>name==='Provisions orlop')
  assert(stair>=0)
- assert.deepEqual([...exits],key==='4P'?[stair]:[],key)
+ assert.deepEqual([...exits],n===3?['Pipe']:key==='4P'?[stair]:[],key)
  for(const h of [1.15,1.65]){
    const hit=ray([x,z+h,-y],[Math.sin(yaw),Math.tan(pitch),-Math.cos(yaw)],8)
    assert(hit&&Math.abs(hit.point.x-sign*off)<=r+.05&&hit.point.z>=u-.05&&hit.point.z<=v+.05,

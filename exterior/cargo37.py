@@ -1,7 +1,7 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 Stations and elevations use fixed ship coordinates rather than promenade sheer.
 """
-import frame204, cold208, provision516, cross519
+import reserve521, frame204, cold208, provision516, cross519, refrigerator520
 from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
@@ -38,7 +38,9 @@ def build(ctx):
                 minwidth=min(breadth(U,0),breadth(V,0))
                 assert minwidth>lane+margin,(no,U,minwidth)
                 L=inner+.30 if inner else -.005
-                nav['areas'].append([k,U,V,*sorted([hand*L,hand*(minwidth-margin)])])
+                end=min(V,reserve521.SEAM) if no==3 else V
+                assert end>U
+                nav['areas'].append([k,U,end,*sorted([hand*L,hand*(minwidth-margin)])])
                 wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
                 # Horizontal hatch cover study, distinguished by an inset and rim.
                 if no==4 and hand<0:
@@ -54,7 +56,12 @@ def build(ctx):
                     wall([pt(inner,U,h),pt(inner,V,h),pt(inner,V,H),pt(inner,U,H)])
             for S in [a,b]:
                 for h,j in zip(heights,heights[1:]):
-                    wall([pt(inner,S,h),side(S,h),side(S,j),pt(inner,S,j)])
+                    if no==3 and S==b:
+                        reserve521.end(wall,pt,side,S,h,j,inner)
+                    elif no==5 and hand<0 and S==a:
+                        refrigerator520.fore_closure(wall,side,S,h,j)
+                    else:
+                        wall([pt(inner,S,h),side(S,h),side(S,j),pt(inner,S,j)])
             for S in frames:
                 opening=(offset,r) if u-.08<S<v+.08 else None
                 if no==4 and hand<0:
@@ -77,12 +84,17 @@ def build(ctx):
             provision516.build(ctx,H,lane,(a+b)/2)
             cross519.build(ctx,H,lane,(a+b)/2)
         if no==5:
-            # Study 165. A local inspection loop, no crossing at N or O.
+            # Study 165. Preserve the inspection loop. No crossing at O.
             nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])
             nav['obstacles'].append([k,b-.238,b,-3.88,3.88])
             cold_bank(batches,b,z,H)
             cold208.fit(t,nav,k,stations,sections,H,u,v,r)
-        for edge in [a,b]:nav['obstacles'].append([k,edge-.02,edge+.02,-15,15])
+        for edge in [a,b]:
+            if no==3 and edge==b:continue  # reserve521.box_front splits this stop
+            if (no==4 and edge==b) or (no==5 and edge==a):
+                refrigerator520.split_stop(nav,edge-.02,edge+.02)
+            else:
+                nav['obstacles'].append([k,edge-.02,edge+.02,-15,15])
         if no==6:
             # 338. Close the Orlop flat to P independently of the
             # shortened cargo lining. No floor navigation in this strip.

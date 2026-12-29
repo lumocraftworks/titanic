@@ -35,7 +35,7 @@ for(const n of assets){
  scene.updateMatrixWorld(true)
  const group=new Group()
  scene.traverse(o=>{
-   if(o.isMesh&&(!/[.](SaloonSlide|Gallery55|Screen55|Glazed55|Panel55|RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdFront|ThirdSide|AfterAccess|PipeGate|BunkerLeaf|PlantGate|TandemLeaf331|InnerLeaf326|BathLeaf316|BathLeaf363|HouseLeaf|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|PantryLeaf|ServiceLeaf|MidLeaf|B\.FrontDoor|MessLeaf|LowerLeaf|A\.Door|GrandSide|GrandLobby|GrandService|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
+   if(o.isMesh&&(!/[.](SaloonSlide|Gallery55|Screen55|Glazed55|Panel55|RoomLeaf|ParlourLeaf|SuiteLeaf|LobbyLeaf|GymEntry|GymService|OfficersDoor|LampRoom|LeisureLeaf|ThirdRear|ThirdFront|ThirdSide|AfterAccess|PipeGate|Reserve521|BunkerLeaf|PlantGate|TandemLeaf331|InnerLeaf326|BathLeaf316|BathLeaf363|HouseLeaf|ForwardLeaf|CrewLeaf|EndLeaf|WatchLeaf|PantryLeaf|ServiceLeaf|MidLeaf|B\.FrontDoor|MessLeaf|LowerLeaf|A\.Door|GrandSide|GrandLobby|GrandService|GrandEntry|QuarterLeaf)[.]/.test(o.userData.name)||!doors.bind(group,o.userData.name,o.geometry,o.material)))index(o)
  })
  doors.sync(group)
  for(const o of group.children)index(o)
@@ -47,7 +47,9 @@ const seen=new Set(),faults=new Map()
 export function envelope(x,s,h,level){
  for(let k=0;k<8;k++){
    const X=x+.21*Math.cos(k*Math.PI/4),S=s+.21*Math.sin(k*Math.PI/4)
-   ray.origin.set(X,h+1.65,S)
+   // The low Orlop door lowers the torso as well as the camera.
+   const shoulder=level==='AftStore'?eye488({x,y:-s,level},1.65):1.65
+   ray.origin.set(X,h+shoulder,S)
    const cell=grid.get(Math.floor(X)*1024+Math.floor(S))??[]
    for(let i=0;i<cell.length;i+=4){
      if(!ray.intersectTriangle(cell[i],cell[i+1],cell[i+2],false,point)||point.y<h+.65)continue

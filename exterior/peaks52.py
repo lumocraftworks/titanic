@@ -4,7 +4,7 @@ from lower36 import Wing
 
 # Axis, upper landing, stations from C down to G, levels, half breadth.
 UPPER_A=(round(-22.6292-12*.3048,4),3.20)
-ENDS={'L':(-1.22,-.21,[-27.58,-27.12,-24.42],'LEfg',1.86),
+ENDS={'L':(-1.22,-.21,[-27.58,-27.12,-26.85],'LEfg',1.86),
       'C':(.49,-.55,[216.6,215.04,213.48],'CNhi',1.09)}
 
 def panels(a,b,l,r,x,s):
@@ -30,6 +30,9 @@ def build(q,nav,box,batches,deck,face):
                      [[u,215.78,key],[u,stations[0],key]])
         for i,s in enumerate(stations):
             x,u=X,U
+            # 523. Keep the F and G landings ahead of the chain locker.
+            # The F opening is centred approximately over the G store mark.
+            if fore and i==2:x,u=.32,-.69
             hi,k=levels[i:i+2]
             split=fore and i==0
             if split:
@@ -48,12 +51,18 @@ def build(q,nav,box,batches,deck,face):
             wing=Wing((q,nav,box,batches,deck,face),k,1,2.25)
             t=stations[i+1] if i<2 else s+(1 if fore else -1)
             a,b=min(s,t)-.69,max(s,t)+.69
+            if fore and i>=1:
+                # Seal the landing walls against the 85 mm deck above.
+                wing.head=q.levels[hi]-q.levels[k]-.085
+                a,b=-28.22,upper
+                if i==2:t=-27.82
             if split:
                 assert t+.47<upper-.037
                 b=upper
                 wing.head=q.levels['U']-q.levels['E']-.085
             wing.area(a,b,-w,w)
-            for m,n,l,r in panels(a,b,-w,w,X,t if i<2 else b+1):
+            opening=.32 if fore and i==1 else X
+            for m,n,l,r in panels(a,b,-w,w,opening,t if i<2 else b+1):
                 wing.piece(m,n,l,r,-.085,.085,'deck')
             for j in [-w,w]:wing.side(j,a,b)
             wing.end(a,-w,w)
@@ -62,7 +71,8 @@ def build(q,nav,box,batches,deck,face):
             breadth=half if split else w
             wing.end(b,-breadth,breadth)
             lifts.append([name+' '+wing.d,k,hi,x,s,u])
-            paths.append([[x,s,k],[U,s,k],[U,t,k]])
+            lead=-.69 if fore and i>=1 else U
+            paths.append([[x,s,k],[lead,s,k],[lead,t,k]])
             ladder(q,nav,box,k,hi,x,s,u)
     # Preserve the order of all prior shortcuts and ladder records.
     lifts.append(['Forepeak D','U','L',ENDS['L'][0],ENDS['L'][2][0],ENDS['L'][1]])

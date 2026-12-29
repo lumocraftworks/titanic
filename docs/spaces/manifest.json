@@ -39375,7 +39375,9 @@
     "X129",
     "X148",
     "X263",
-    "X333"
+    "X333",
+    "X1858",
+    "X1859"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -39418,7 +39420,9 @@
     "X264",
     "X297",
     "X1513",
-    "X1514"
+    "X1514",
+    "X1858",
+    "X1859"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -40862,7 +40866,7 @@
   {
    "id": "Orlop001",
    "deck": "Orlop",
-   "name": "Forepeak stores",
+   "name": "Forepeak store and chain locker",
    "kind": "H",
    "box": [
     -31,
@@ -42509,20 +42513,33 @@
      -16
     ],
     [
+     176.22,
+     -11.4372,
+     -4,
+     -16
+    ],
+    [
+     176.221,
+     -11.437,
+     4,
+     -16
+    ],
+    [
      177.6244,
      -11.1712,
-     -4,
+     4,
      -16
     ]
    ],
    "access": [
     "X124",
+    "X174",
     "X327",
     "X334",
     "X1855",
     "X1856"
    ],
-   "grade": "plan envelope",
+   "grade": "Plate V · passage aft of dynamo · fitted outline",
    "group": "D038"
   },
   {
@@ -42532,7 +42549,7 @@
    "kind": "V",
    "box": [
     158.422,
-    177.6244,
+    176.22,
     -4,
     4
    ],
@@ -42616,19 +42633,18 @@
      -16
     ],
     [
-     177.6244,
+     176.22,
      -4,
      4,
      -16
     ]
    ],
    "access": [
-    "X174",
     "X287",
     "X294",
     "X1541"
    ],
-   "grade": "plan envelope"
+   "grade": "Plate V · generator casing · aft limit fitted"
   },
   {
    "id": "Orlop024",
@@ -42975,8 +42991,8 @@
   {
    "id": "Lower001",
    "deck": "Lower",
-   "name": "Forepeak stores",
-   "kind": "H",
+   "name": "Forepeak trimming tank · upper volume",
+   "kind": "M",
    "box": [
     -31,
     -22.6292,
@@ -72321,13 +72337,14 @@
     [
      "Orlop",
      177.6244,
-     0
+     -1.2192,
+     "AftStore"
     ]
    ],
-   "width": null,
-   "grade": "count documented · position inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · N refrigerator door · secondary dimensions · hand and pocket fitted",
    "spaces": [
-    "Orlop023",
+    "Orlop022",
     "Orlop025"
    ]
   },
@@ -97880,7 +97897,7 @@
     [
      "Hold",
      23.54800033569336,
-     -0.7599999904632568,
+     -2.4800000190734863,
      "Pipe"
     ]
    ],
@@ -97898,7 +97915,7 @@
     [
      "Hold",
      23.54800033569336,
-     0.7599999904632568,
+     2.4800000190734863,
      "Pipe"
     ]
    ],
@@ -98416,14 +98433,14 @@
    "points": [
     [
      "G",
-     -24.42,
-     -1.22,
+     -26.85,
+     0.32,
      "g"
     ],
     [
      "F",
-     -24.42,
-     -0.21,
+     -26.85,
+     -0.69,
      "f"
     ]
    ],
@@ -104609,6 +104626,44 @@
    ],
    "width": 0.92,
    "grade": "1911 Plate V · store crossing · fit and swings inferred"
+  },
+  {
+   "id": "X1858",
+   "name": "No. 3 reserve coal · port",
+   "kind": "door",
+   "width": 0.94,
+   "spaces": [
+    "Hold004",
+    "Hold005"
+   ],
+   "points": [
+    [
+     "Hold",
+     22.17639923095703,
+     -1.7400000095367432,
+     "Pipe"
+    ]
+   ],
+   "grade": "Wilding Exhibit 4-a · reserve coal doors · size and swings fitted"
+  },
+  {
+   "id": "X1859",
+   "name": "No. 3 reserve coal · starboard",
+   "kind": "door",
+   "width": 0.94,
+   "spaces": [
+    "Hold004",
+    "Hold005"
+   ],
+   "points": [
+    [
+     "Hold",
+     22.17639923095703,
+     1.7400000095367432,
+     "Pipe"
+    ]
+   ],
+   "grade": "Wilding Exhibit 4-a · reserve coal doors · size and swings fitted"
   }
  ]
 }

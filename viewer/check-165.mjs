@@ -35,13 +35,25 @@ assert(Math.abs(depth(0,.12)-.081)<.001)
 for(let i=-18;i<=18;i++){
  assert(clear(i/10,-b+.54,k))
  assert(!clear(i/10,-b+.35,k))
- assert(!clear(i/10,-b,k)&&!clear(i/10,-a,k))
+ assert(!clear(i/10,-b,k))
+ // Only the insulated return of the low refrigerator door crosses this face.
+ const inGate=Math.abs(i/10+1.2192)<.4572-.21
+ assert.equal(clear(i/10,-a,k),inGate)
 }
 const index=graph.findIndex(([x,s,t])=>t===k&&s===1935&&x===-18)
 assert(index>=0)
 const component=new Set([index])
-for(const i of component)for(const j of graph[i].slice(4))component.add(j)
+const exits=new Set()
+for(const i of component)for(const j of graph[i].slice(4)){
+ const [x,s,t]=graph[j]
+ if(t===k&&s>a*10&&s<b*10)component.add(j)
+ else exits.add(j)
+}
+assert(exits.size&&[...exits].every(j=>{
+ const [x,s,t]=graph[j]
+ return t===k&&s<=a*10&&s>=1770&&Math.abs(x+12)<=1
+}))
 const loop=[...component].map(i=>graph[i])
 assert(loop.every(([,s,t])=>s>a*10&&s<b*10&&t===k))
 for(const end of [1785,1935])assert(loop.some(([x,s])=>s===end&&Math.abs(x)<10),end)
-console.log('No. 5 insulated panel, twelve alternating runs, ten bends and 48 clamps checked. Inspection loop remains separate.')
+console.log('No. 5 insulated panel, twelve alternating runs, ten bends and 48 clamps checked. Inspection loop connects only through N.')

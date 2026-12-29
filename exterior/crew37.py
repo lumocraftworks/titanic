@@ -126,7 +126,11 @@ def stokehold(ctx):
     piece(0,(a+b)/2,-.08,2*w,b-a,.08,'deck')
     piece(0,(a+b)/2,H,2*w,b-a-.30,.07)
     from bunker51 import pockets
-    pockets(q,nav,batches,a,b,0,w,6)
+    # Plate V distinguishes the box beside the D lift from the narrower
+    # firemen's tunnel. The transverse coal pockets remain an inferred fit.
+    import reserve521
+    reserve521.box_front(q,nav,batches,a,b,w,H)
+    pockets(q,nav,batches,a,b,0,reserve521.BOX,6)
     # The firing floor continues at the same datum in machinery48.
     piece(0,b+.97,-.08,5,1.94,.08,'deck')
     piece(0,b+1.045,H,5,1.79,.07)

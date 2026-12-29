@@ -1,11 +1,11 @@
 [
   {
     "id": "Orlop001",
-    "name": "Forepeak stores",
+    "name": "Forepeak store and chain locker",
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Establish where storage ends and the trimming tank begins in section",
+    "next": "Identify the store scuttle on G and its lower landing forward of the chain locker",
     "visit": null
   },
   {
@@ -210,10 +210,10 @@
     "id": "Orlop025",
     "name": "Refrigerated cargo hold",
     "deck": "Orlop",
-    "survey": "Separate route sample",
-    "pending": true,
-    "next": "Locate the insulated access cover and keep the shaft tunnel roof sealed",
-    "visit": "COVER5"
+    "survey": "Main route group",
+    "pending": false,
+    "next": "Verify the slide offset and opening height at N against a yard drawing",
+    "visit": "NSTORE520"
   },
   {
     "id": "Orlop026",
@@ -239,7 +239,7 @@
     "deck": "Hold",
     "survey": "No walking area",
     "pending": true,
-    "next": "Check the tank boundary and inspection cover without adding a walking floor",
+    "next": "Identify the trimming tank inspection arrangement independently of cargo access",
     "visit": null
   },
   {
@@ -264,10 +264,10 @@
     "id": "Hold004",
     "name": "No. 3 cargo or coal hold",
     "deck": "Hold",
-    "survey": "Separate route sample",
-    "pending": true,
-    "next": "Trace the descent from the mail level without entering the pipe tunnel",
-    "visit": "COVER3"
+    "survey": "Main route group",
+    "pending": false,
+    "next": "Check reserve door swings and separate transverse bunker entrances against builder’s plans",
+    "visit": "COAL521"
   },
   {
     "id": "Hold020",
@@ -289,11 +289,11 @@
   },
   {
     "id": "Lower001",
-    "name": "Forepeak stores",
+    "name": "Forepeak trimming tank · upper volume",
     "deck": "Lower",
     "survey": "No walking area",
     "pending": true,
-    "next": "Establish where storage ends and the trimming tank begins in section",
+    "next": "Locate the tank inspection cover without adding a floor inside the tank",
     "visit": null
   },
   {

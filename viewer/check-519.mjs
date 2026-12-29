@@ -28,7 +28,7 @@ for(const stem of ['shell','after','fine-after']){
    fixed.push(o)
  })
 }
-for(const [a,b,w] of [[174.07,177.52,2.87],[176.15,177.52,3.999]]){
+for(const [a,b,w] of [[174.07,177.489,2.87],[176.15,177.489,3.999]]){
  const body=new Box3(new Vector3(-w,z-.06,a),new Vector3(w,z+1.85,b))
  for(const o of fixed){
    const name=o.userData.name||o.parent?.userData.name||''
@@ -61,6 +61,10 @@ try{
    assert(!through()&&clear(d.x,-d.s,k))
    assert(!sys.set(d,false,{x:d.x,y:z+1.15,z:d.s}))
  }
+ // N is still shut during the provision walks. The reachable forward
+ // approach must not imply a permanently open division.
+ const gate=sys.leaves.find(d=>d.gate520==='X174')
+ assert(gate&&!gate.open&&clear(gate.x,-177.12,k)&&!clear(gate.x,-gate.s,k))
  for(const [x,s] of [[-3.33,175.9],[3.33,175.9],[0,173.8],[.9,176.1],[-2.4,177.2],[0,177.6244],[-1.2192,177.6244]]){
    assert(!clear(x,-s,k),[x,s])
  }
@@ -113,5 +117,6 @@ const visited=new Set([start])
 for(const id of visited)for(const j of graph[id].slice(4))if(graph[j][2]===k)visited.add(j)
 const stair=nav.stairs.findIndex(([name])=>name==='Provisions orlop')
 assert(stair>=0&&[...visited].some(i=>graph[i].slice(4).some(j=>graph[j][2]===stair)))
-assert([...visited].every(i=>graph[i][1]<1776))
+assert([...visited].some(i=>graph[i][1]===1785))
+assert([...visited].every(i=>graph[i][1]<1940))
 console.log('Orlop provision passage',{walks,guided,count,minimum})

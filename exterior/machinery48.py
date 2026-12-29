@@ -153,7 +153,8 @@ def build(q,nav,batches):
     for hand in (-1,1):
         block(M,185,*sorted([hand*4.93,hand*6.3]))
         panel(END-.07,END,*sorted([hand*6.82,hand*8.8]),0,2.72)
-    panel(END-.07,END,-8.8,8.8,2.72,2.98)
+    from refrigerator520 import upper_panel
+    upper_panel(q,panel,END)
     previous=6.82
     # Keep the port and starboard tunnel faces inside the wing bossings.
     # Their forward closures start at 181 and the inboard toes taper

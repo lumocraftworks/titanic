@@ -626,7 +626,7 @@ async function init(){
  },()=>jump(9),point=>locationLink(study,[yaw,pitch,range,focus,elevation,targetX],point,!sea.visible))
  const streamReport=()=>{
    const report=streamReport228(manager,renderer,compact,speeds[pace],pos)
-   if(!overview&&!climb&&!lifts.active&&pos.level==='f')report.point.eye=camera.position.y-floor(pos.x,pos.y,pos.level)
+   if(!overview&&!climb&&!lifts.active&&(pos.level==='f'||pos.level==='AftStore'))report.point.eye=camera.position.y-floor(pos.x,pos.y,pos.level)
    return report
  }
  bindReport228(streamReport)

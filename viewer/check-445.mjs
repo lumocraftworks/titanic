@@ -27,7 +27,7 @@ for(const [id,actual] of [[208,1536],[209,1537]]){
  assert.equal(atlas.links[actual-1].kind,'ladder')
 }
 assert.deepEqual(atlas.links[1535].points,[['F',station,-1.22,'f'],['E',station,-.21,'E']])
-assert.deepEqual(atlas.links[1536].points,[['G',-24.42,-1.22,'g'],['F',-24.42,-.21,'f']])
+assert.deepEqual(atlas.links[1536].points,[['G',-26.85,.32,'g'],['F',-26.85,-.69,'f']])
 assert.deepEqual(views[shortcuts.indexOf('FOREPEAKF')].slice(1,3),[-.21,-station])
 assert.deepEqual(ladder({x:-.21,y:-station,level:'E'}),{x:-1.22,y:-station,level:'f'})
 assert(!nav.areas.some(([k,a,b,l,r])=>k==='E'&&a<station&&b>=-26&&l<-.21&&r>-.21))

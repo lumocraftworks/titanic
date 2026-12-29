@@ -482,7 +482,7 @@ F071,F,Third-class stern rooms · port,sampled,h,-4.423,195.26
 F072,F,Third-class stern rooms · starboard,sampled,h,4.423,195.26
 F073,F,Landing and sanitary spaces 194.1,sampled,h,-0.637,206.841
 F074,F,Afterpeak stores,sampled,h,0.49,215.04
-G001,G,Forepeak store and chain space,sampled,g,-1.22,-24.42
+G001,G,Forepeak store and chain space,sampled,g,0.32,-26.85
 G002,G,Leading firemen · port,sampled,g,-2.93,-17.178
 G003,G,Greasers · starboard,sampled,g,2.93,-17.159
 G004,G,Third-class cabin · port outer forward and reserve,sampled,g,-7.1,2.606
@@ -572,7 +572,7 @@ Hold019,Hold,Electrical generating room,sampled,ER,2.91,164.15
 Hold020,Hold,Shaft tunnel · port,sampled,ER,-4.5,178.3
 Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.871
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,
-Orlop001,Orlop,Forepeak stores,unconfirmed,,,
+Orlop001,Orlop,Forepeak store and chain locker,unconfirmed,,,
 Orlop002,Orlop,No. 1 cargo orlop,unconfirmed,,,
 Orlop003,Orlop,No. 2 cargo tween deck,unconfirmed,,,
 Orlop004,Orlop,Baggage hold,unconfirmed,,,
@@ -599,7 +599,7 @@ Orlop024,Orlop,Cold stores and refrigerating machinery,sampled,AftStore,5.46,159
 Orlop025,Orlop,Refrigerated cargo hold,sampled,AftStore,-1.8,178.54
 Orlop026,Orlop,Aft cargo hold,sampled,AftStore,-0.72,194.71
 Orlop027,Orlop,Afterpeak trimming tank,unconfirmed,,,
-Lower001,Lower,Forepeak stores,unconfirmed,,,
+Lower001,Lower,Forepeak trimming tank · upper volume,unconfirmed,,,
 Lower002,Lower,No. 1 cargo lower,sampled,ForeLower,-1.1,-21.77
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,sampled,Pipe,0,-11.29
 Platform001,Platform,Standard compass platform,sampled,Q,0,91.567

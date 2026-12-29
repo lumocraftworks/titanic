@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d','j'].includes(level)?'D':level==='L'?'C':level
- const gate=d.gate519?atlas.links.find(o=>o.name===d.label):d.gate512?atlas.links.find(o=>o.id===d.gate512):d.gate508?atlas.links.find(o=>o.id===d.gate508):d.gate504?atlas.links.find(o=>o.id===d.gate504):d.gate500?atlas.links.find(o=>o.id===d.gate500):d.gate488?atlas.links.find(o=>o.id===d.gate488):d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ const gate=d.gate521?atlas.links.find(o=>o.id===d.gate521):d.gate520?atlas.links.find(o=>o.id===d.gate520):d.gate519?atlas.links.find(o=>o.name===d.label):d.gate512?atlas.links.find(o=>o.id===d.gate512):d.gate508?atlas.links.find(o=>o.id===d.gate508):d.gate504?atlas.links.find(o=>o.id===d.gate504):d.gate500?atlas.links.find(o=>o.id===d.gate500):d.gate488?atlas.links.find(o=>o.id===d.gate488):d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -22,6 +22,8 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d,gate}){
+ if(d.gate521)return 521
+ if(d.gate520)return 520
  if(d.gate519)return 519
  if(d.study===512)return 512
  if(d.study===508)return 508
@@ -114,6 +116,15 @@ for(const {d,level,closed,gate} of rows){
    const pass=closed&&gate.spaces.length>=1&&[-.31,0,.31].every(t=>clear(x+t*d.us,-s+t*d.ux,d.across&&x*t*d.us>0?d.across:level==='L'&&t*d.ux<0?'W':level))
    status=pass?'Partial':'Incorrect'
    basis='Study 55 · '+(d.slide?'sliding screen':'hinged opening')+' · fit estimated'
+ }else if(d.gate521){
+   const pass=closed&&gate?.spaces.includes('Hold004')&&gate.spaces.includes('Hold005')&&
+       clear(d.x,-d.s,level)&&clear(d.x,-d.s+.55,'Cargo')&&clear(d.x,-d.s-.55,level)
+   status=pass?'Partial':'Incorrect'
+   basis='Plate V and Wilding, Exhibit 4-a · ordinary reserve doors, dimensions and swing fitted'
+ }else if(d.gate520){
+   const pass=closed&&gate?.spaces.includes('Orlop025')&&[-.31,0,.31].every(t=>clear(d.x,-d.s+t,level))
+   status=pass?'Partial':'Incorrect'
+   basis='Inquiry · refrigerator door at N, size and offset secondary, travel fitted'
  }else if(d.gate519){
    const pass=closed&&gate?.spaces.includes('Orlop024')&&[-.31,0,.31].every(t=>clear(d.x+t*d.us,-d.s+t*d.ux,level))
    status=pass?'Partial':'Incorrect'

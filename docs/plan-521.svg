@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 750" role="img" aria-labelledby="title desc">
+<title id="title">Reserve coal at bulkhead D</title>
+<desc id="desc">Two hinged doors lead forward from a protected box to the reserve coal in No. 3 hold, one on each side of a separate firemen’s passage. Two vertical slides protect the centre. The transverse bunker pockets have less secure evidence.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#00766d"/></marker></defs>
+<rect width="100%" height="100%" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" fill="#193845">
+<text x="40.00" y="46.00" font-size="27" text-anchor="start" font-weight="670" fill="#193845">521   /   Reserve coal beside the firemen’s passage</text>
+<text x="40.00" y="78.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Tank top   ·   Forward to the left   ·   Port above   ·   Fitted plan in metres</text>
+<path d="M40.00 98.00L1070.00 98.00" stroke="#7a8d94" stroke-width="1" />
+<text x="340.00" y="130.00" font-size="16" text-anchor="middle" font-weight="630" fill="#193845">Bulkhead D</text>
+<text x="545.74" y="130.00" font-size="16" text-anchor="middle" font-weight="630" fill="#193845">Aft closure</text>
+<text x="340.00" y="153.00" font-size="15" text-anchor="middle" font-weight="400" fill="#193845">22.176 m</text>
+<text x="545.74" y="153.00" font-size="15" text-anchor="middle" font-weight="400" fill="#193845">24.920 m</text>
+<path d="M340.00 163.00L340.00 640.00" stroke="#7a8d94" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M545.74 163.00L545.74 640.00" stroke="#7a8d94" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="340.00" y="202.00" width="205.74" height="372.00" fill="#e3f0eb" />
+<rect x="43.00" y="331.00" width="297.00" height="114.00" fill="#e1e8ec" />
+<rect x="545.74" y="202.00" width="160.00" height="372.00" fill="#efeadc" />
+<rect x="43.00" y="175.00" width="297.00" height="156.00" fill="#ece2cc" />
+<path d="M43.00 331.00L340.00 331.00" stroke="#193845" stroke-width="5" />
+<path d="M340.00 331.00L340.00 292.50" stroke="#193845" stroke-width="5" />
+<path d="M340.00 222.50L340.00 174.00" stroke="#193845" stroke-width="5" />
+<path d="M545.74 352.00L545.74 174.00" stroke="#193845" stroke-width="5" />
+<path d="M340.00 352.00L340.00 331.00" stroke="#193845" stroke-width="5" />
+<path d="M545.74 352.00L545.74 331.00" stroke="#193845" stroke-width="5" />
+<path d="M340.00 202.00L407.87 202.00" stroke="#193845" stroke-width="4" />
+<path d="M477.87 202.00L545.74 202.00" stroke="#193845" stroke-width="4" />
+<path d="M407.87 202.00L477.87 202.00" stroke="#ae4b2b" stroke-width="5" stroke-dasharray="5 4"/>
+<path d="M340.00 222.50L410.00 222.50" stroke="#193845" stroke-width="5" />
+<path d="M340 292.5 A70 70 0 0 0 410 222.5" fill="none" stroke="#7a8d94" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M442.87 388.00L442.87 257.50" stroke="#00766d" stroke-width="3" />
+<path d="M442.87 257.50L86.00 257.50" stroke="#00766d" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="70.00" y="236.50" font-size="17" text-anchor="start" font-weight="600" fill="#193845">No. 3   ·   port</text>
+<text x="70.00" y="291.50" font-size="15" text-anchor="start" font-weight="600" fill="#00766d">X1858</text>
+<rect x="43.00" y="445.00" width="297.00" height="156.00" fill="#ece2cc" />
+<path d="M43.00 445.00L340.00 445.00" stroke="#193845" stroke-width="5" />
+<path d="M340.00 445.00L340.00 483.50" stroke="#193845" stroke-width="5" />
+<path d="M340.00 553.50L340.00 602.00" stroke="#193845" stroke-width="5" />
+<path d="M545.74 424.00L545.74 602.00" stroke="#193845" stroke-width="5" />
+<path d="M340.00 424.00L340.00 445.00" stroke="#193845" stroke-width="5" />
+<path d="M545.74 424.00L545.74 445.00" stroke="#193845" stroke-width="5" />
+<path d="M340.00 574.00L407.87 574.00" stroke="#193845" stroke-width="4" />
+<path d="M477.87 574.00L545.74 574.00" stroke="#193845" stroke-width="4" />
+<path d="M407.87 574.00L477.87 574.00" stroke="#ae4b2b" stroke-width="5" stroke-dasharray="5 4"/>
+<path d="M340.00 553.50L410.00 553.50" stroke="#193845" stroke-width="5" />
+<path d="M340 483.5 A70 70 0 0 1 410 553.5" fill="none" stroke="#7a8d94" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M442.87 388.00L442.87 518.50" stroke="#00766d" stroke-width="3" />
+<path d="M442.87 518.50L86.00 518.50" stroke="#00766d" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="70.00" y="497.50" font-size="17" text-anchor="start" font-weight="600" fill="#193845">No. 3   ·   starboard</text>
+<text x="70.00" y="552.50" font-size="15" text-anchor="start" font-weight="600" fill="#00766d">X1859</text>
+<rect x="334.00" y="352.00" width="12.00" height="72.00" fill="#41648b" />
+<rect x="539.74" y="352.00" width="12.00" height="72.00" fill="#41648b" />
+<path d="M656.00 388.00L442.87 388.00" stroke="#00766d" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="61.00" y="382.00" font-size="17" text-anchor="start" font-weight="600" fill="#193845">Firemen’s passage</text>
+<text x="61.00" y="407.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">and pipe tunnel</text>
+<text x="627.00" y="366.00" font-size="17" text-anchor="middle" font-weight="600" fill="#193845">No. 6</text>
+<text x="627.00" y="421.00" font-size="16" text-anchor="middle" font-weight="400" fill="#193845">stokehold</text>
+<text x="323.00" y="394.00" font-size="14" text-anchor="end" font-weight="600" fill="#41648b">X148</text>
+<text x="529.74" y="375.00" font-size="14" text-anchor="end" font-weight="600" fill="#41648b">X180</text>
+<text x="442.87" y="624.00" font-size="16" text-anchor="middle" font-weight="400" fill="#193845">Transverse bunker</text>
+<path d="M46.00 644.00L121.00 644.00" stroke="#193845" stroke-width="3" />
+<text x="131.00" y="650.00" font-size="15" text-anchor="start" font-weight="400" fill="#193845">1 m</text>
+<path d="M738.00 121.00L738.00 658.00" stroke="#7a8d94" stroke-width="1" />
+<path d="M757.00 164.00L790.00 164.00" stroke="#00766d" stroke-width="4" />
+<text x="801.00" y="170.00" font-size="17" text-anchor="start" font-weight="650" fill="#00766d">Route from No. 6</text>
+<text x="758.00" y="199.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Open the aft slide. Turn to either</text>
+<text x="758.00" y="222.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">side inside the box, then forward</text>
+<text x="758.00" y="245.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">through a hinged coal door.</text>
+<path d="M757.00 292.00L790.00 292.00" stroke="#41648b" stroke-width="4" />
+<text x="801.00" y="298.00" font-size="17" text-anchor="start" font-weight="650" fill="#41648b">Two centreline slides</text>
+<text x="758.00" y="327.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The forward slide protects the</text>
+<text x="758.00" y="350.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">tunnel. It can stay closed during</text>
+<text x="758.00" y="373.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">reserve coal access.</text>
+<path d="M757.00 420.00L790.00 420.00" stroke="#193845" stroke-width="4" />
+<text x="801.00" y="426.00" font-size="17" text-anchor="start" font-weight="650" fill="#193845">Hinged doors</text>
+<text x="758.00" y="455.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The plate suggests a pair of</text>
+<text x="758.00" y="478.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">swings into the box. Width and</text>
+<text x="758.00" y="501.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">exact positions remain estimates.</text>
+<path d="M757.00 548.00L790.00 548.00" stroke="#ae4b2b" stroke-width="4" stroke-dasharray="5 3"/>
+<text x="801.00" y="554.00" font-size="17" text-anchor="start" font-weight="650" fill="#ae4b2b">Side pockets</text>
+<text x="758.00" y="583.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The two side doors to the transverse</text>
+<text x="758.00" y="606.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">bunker are less certain. Their</text>
+<text x="758.00" y="629.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">positions follow the widened box.</text>
+<path d="M40.00 680.00L1070.00 680.00" stroke="#7a8d94" stroke-width="1" />
+<text x="40.00" y="716.00" font-size="17" text-anchor="start" font-weight="400" fill="#193845">The mail floor above and the cargo hatch remain closed. There is no side opening along the tunnel.</text>
+</g>
+</svg>

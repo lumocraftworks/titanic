@@ -84,7 +84,6 @@ X146,1,B,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lif
 X146,2,Boat,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check lift stop and fixed gate
 X151,1,F,38.6356,-5.03,closed boundary,E bulkhead · solid division,F013 F021,closed · no opening in printed inquiry · former marker only,,Closed division confirmed · exclude from route suggestions
 X156,1,F,73.3828,-5.78,closed boundary,G bulkhead · solid division,F030 F039,closed · no opening in printed inquiry · former marker only,,Closed division confirmed · exclude from route suggestions
-X174,1,Orlop,177.6244,0,bulkhead,N bulkhead,Orlop023 Orlop025,count documented · position inferred,,Check watertight door schedule
 X183,1,E,128,5,proposed,Emergency engine access,E063 D029,inferred,,Confirm opening on plan
 X183,2,D,128,5,proposed,Emergency engine access,E063 D029,inferred,,Confirm opening on plan
 X184,1,D,128,5,proposed,Emergency engine access,D029 C318,inferred,,Confirm opening on plan
@@ -117,8 +116,8 @@ X203,1,D,216.5,0,review,Peak ladder · no D landing established,D059 E086,Exhibi
 X204,2,F,216.5,0,proposed,Steering access,E086 F074,inferred,,Confirm opening on plan
 X205,1,F,216.5,0,proposed,Steering access,F074 G068,inferred,,Confirm opening on plan
 X205,2,G,216.5,0,proposed,Steering access,F074 G068,inferred,,Confirm opening on plan
-X209,2,G,-27,0,review,Forepeak access · see X1537,F001 G001,superseded centreline proposal · use fitted ladder,,Superseded forepeak approach · use X1537
-X210,1,G,-27,0,proposed,Forepeak access,G001 Orlop001,inferred,,Confirm opening on plan
+X208,2,F,-27,0,review,Forepeak access · see X1536,E001 F001,superseded centreline proposal · use fitted ladder,,Superseded forepeak approach · use X1536
+X209,1,F,-27,0,review,Forepeak access · see X1537,F001 G001,superseded centreline proposal · use fitted ladder,,Superseded forepeak approach · use X1537
 X210,2,Orlop,-27,0,proposed,Forepeak access,G001 Orlop001,inferred,,Confirm opening on plan
 X211,1,Orlop,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm opening on plan
 X211,2,Lower,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm opening on plan

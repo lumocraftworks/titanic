@@ -1,5 +1,7 @@
 # Study 318 · Inspecting seven closed cargo covers
 
+**Subsequent findings.** The [reserve coal doors](sprint521.md) connect No. 3 to the stokehold via the watertight box. The later [low door through N](sprint520.md) provides a route from No. 5 to the provision passage and the port stair.
+
 Search **COVER** in Viewpoints and select a number. Look up at the underside, walk outboard beneath the rim and return to the aisle. All seven are inspection areas. At No. 4, use the [port stair](sprint516.md) from either side via the [provision passage](sprint519.md). The covers remain shut and there is no crew exit through them.
 
 ## What the evidence establishes

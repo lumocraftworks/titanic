@@ -1,6 +1,6 @@
 family,file,copies,side_bytes,baseline_br,records_br,columns_br,columns_saved
 PassengerTable,after-deck-cabins,116,118824,240727,234233,233175,7552
-Fixed,after-deck-main,221,151392,386507,386193,384121,2386
+Fixed,after-deck-main,221,151392,401566,401652,399574,1992
 Furnace92,amidships-deck-fit-fire10,273,135248,47556,47209,44901,2655
 Furnace92,amidships-deck-fit-fire11,284,146952,48320,46731,44281,4039
 Furnace92,amidships-deck-fit-fire12,266,122760,48668,49190,46998,1670
@@ -30,5 +30,5 @@ Dresser392,room-bridge-392-4,27,10016,21879,22611,22193,-314
 Dresser392,room-bridge-392-5,38,24240,42042,41729,41440,602
 Dresser392,room-bridge-392-6,58,24568,52507,52589,52015,492
 Dresser392,room-bridge-392-8,65,28560,53224,53704,53137,87
-Shell / Fixed,shell,229,163480,3555281,3551808,3549880,5401
+Shell / Fixed,shell,229,163480,3559821,3555170,3553980,5841
 Fixed,stern-deck-main,77,37584,807823,806701,806012,1811

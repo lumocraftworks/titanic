@@ -33,7 +33,7 @@ def build(ctx,H,lane,midpoint):
         (174.07,174.14,-2.8,2.8),
         (174.07,176.22,-2.87,-2.8),(174.07,176.22,2.8,2.87),
         (176.15,176.22,-4,-2.87),(176.15,176.22,2.87,4),
-        (177.49,177.52,-4,4),
+        # The aft closure and opening at N are fitted by refrigerator520.
         # Two outlines on the drawing. Reserve them without inferring access.
         (176.99,177.49,-2.86,-2.05),(175.48,176.99,-.16,1.74),
         # Finish the transverse wall at the machinery lining, not the hull.

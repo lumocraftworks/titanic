@@ -363,7 +363,10 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
         one(d,a,b,-2.95,2.95,'R|'+name+' landing and hatch access')
     full(d,W['P'],218,'H|Afterpeak stores')
     for d in ['Hold','Orlop','Lower']:
-        full(d,-31,W['A'],('M|Forepeak trimming tank' if d=='Hold' else 'H|Forepeak stores'))
+        # 523. Lower and Hold identify two elevations in the same peak tank.
+        full(d,-31,W['A'],{'Hold':'M|Forepeak trimming tank',
+             'Lower':'M|Forepeak trimming tank · upper volume',
+             'Orlop':'H|Forepeak store and chain locker'}[d])
         full(d,W['A'],W['B'],'H|No. 1 cargo '+d.lower())
         if d=='Lower':continue
         if d=='Hold':

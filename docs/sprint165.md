@@ -1,5 +1,7 @@
 # Study 165 · Refrigerated cargo from N to O
 
+**Subsequent finding.** The [later door at N](sprint520.md) connects this loop to the provision passage. O remains closed.
+
 ## Which compartment was cold?
 
 The [British inquiry compartment tables](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) assign refrigerated cargo to the Orlop–G interval between N and O, over the shaft tunnel. They list ordinary cargo beyond O. The N–O room is Orlop025, under No. 5 hatch in the working model. The No. 6 compartment remains unmodified.
@@ -14,7 +16,7 @@ The panel occupies the existing inspection flat ending at station 194.00 m. O is
 
 ## Route limits and review
 
-BRINE165 looks directly at the panel. From HOLD5 follow either longitudinal aisle aft, cross before the panel and return on the other side. This closes the local inspection loop. X174 at N still lacks a reliable horizontal position. X126 represents a cargo hatch, and X336 a proposed ladder. None supplies a verified pedestrian transfer. Keep this room separate from the shaft tunnel, the adjoining flats and the passenger decks.
+BRINE165 looks directly at the panel. From HOLD5 follow either longitudinal aisle aft, cross before the panel and return on the other side. This closes the local inspection loop. At the time of study 165, X174 at N had no usable approach. The later crossing uses a provisional position. X126 represents a cargo hatch and X336 a proposed ladder. Neither supplies a verified pedestrian transfer. The shaft tunnel remains separate.
 
 After exporting the stern and regenerating the walking graph, run `node viewer/check-165.mjs` to inspect the twelve runs, ten bends, 48 clamps, panel clearance and route separation. Use `node viewer/check-36.mjs` to traverse the lower routes at all three speeds.
 
