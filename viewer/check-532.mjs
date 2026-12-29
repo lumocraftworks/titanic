@@ -38,7 +38,7 @@ assert(root>=0)
 const joined=new Set([root])
 for(const i of joined)for(const j of graph[i].slice(4))joined.add(j)
 const samples=[]
-for(const [id,totals] of [['Orlop020',[311,68,12]],['Orlop021',[127,0,0]]]){
+for(const [id,totals] of [['Orlop020',[324,68,12]],['Orlop021',[141,0,0]]]){
  const {box:[a,b,l,r]}=spaces.find(o=>o.id===id)
  const counts=[0,0,0]
  for(const i of joined){
@@ -56,9 +56,25 @@ for(const [id,totals] of [['Orlop020',[311,68,12]],['Orlop021',[127,0,0]]]){
  }
  assert.deepEqual(counts,totals,id)
  const record=load('lower-access').find(o=>o.id===id)
- assert(record.pending&&record.survey==='No walking area')
+ assert(record.pending)
+ if(id==='Orlop020'){
+   assert.equal(record.survey,'Separate route sample')
+   assert.equal(record.visit,'PUMP573')
+   assert.equal(record.study,573)
+   // EP is a shared height. Both refrigeration walks remain disconnected
+   // from these main-route gallery samples and from one another.
+   for(const key of ['PUMP573','EVAP573']){
+     const [,x,y,,,level]=views[shortcuts.indexOf(key)]
+     assert(level==='EP'&&clear(x,y,level)&&a< -y&&-y<b&&l<x&&x<r)
+     const i=graph.findIndex(([X,S,k,d])=>k===level&&d==='Orlop'&&Math.hypot(x-X/10,y+S/10)<.10)
+     assert(i>=0&&!joined.has(i),key)
+   }
+ }else{
+   assert.equal(record.survey,'No walking area')
+   assert.equal(record.study,532)
+ }
 }
-assert.equal(samples.length,517)
+assert.equal(samples.length,544)
 function surface(x,s,key,z){
  const hits=ray(x,s,-21.7,0,1,14)
  assert(hits.some(r=>name(r)===key&&Math.abs(r.point.y-z)<.002),JSON.stringify({x,s,key,z}))
@@ -69,12 +85,12 @@ for(const key of ['CYL','CONTROLS72']){
  surface(x,-y,'after.PlantPlatforms.port',-17.74)
 }
 const x=-11.93,s=137.58
-surface(x,s,'after.Wing201.chalk',-17.0342)
-for(const z of [-16.9292,-15.6392,-15.5812])surface(x,s,'after.HallRecess.chalk',z)
+surface(x,s,'after.Wing201.chalk',q.levels.EP)
+for(const z of [q.levels.EP+.105,q.levels.EP+1.395,q.levels.EP+1.453])surface(x,s,'after.HallRecess.chalk',z)
 surface(x,s,'shell.deck',-15.437)
-surface(x,134.83,'after.BrineRack.port',-17.0342)
-surface(x,134.83,'after.BrinePump.iron',-15.5842)
-surface(-11.09,136,'after.HallRecess.chalk',-16.9292)
+surface(x,131.47,'after.BrineRack.port',q.levels.EP)
+surface(x,131.47,'after.BrinePump.iron',q.levels.EP+1.45)
+surface(-11.09,136,'after.HallRecess.chalk',q.levels.EP+.105)
 surface(-6,136,'after.PlantMain.port',-21.0942)
 surface(-6,151,'after.PlantTurbine.port',-19.292)
 surface(-6,151,'after.Eduction100.port',-15.374)

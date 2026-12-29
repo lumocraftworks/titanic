@@ -49,7 +49,7 @@ for(const side of [-1,1]){
    assert.equal(nav.aux49.filter(([n,x])=>n===label&&Math.sign(x)===side).length,2)
 }
 for(const [n,a,b] of nav.boilerBanks)
- assert.equal(nav.aux49.filter(([name,,s])=>name==='AshEjector'&&a<s&&s<b).length,n===1?0:2)
+ assert.equal(nav.aux49.filter(([name,,s])=>name==='AshEjector'&&a<s&&s>b&&s<b+1.07).length,n===1?0:2)
 for(const key of ['CIRCULATOR','AIRPUMP','FEEDPUMP','ASH']){
  const [,x,y,,,k]=views[shortcuts.indexOf(key)]
  assert(clear(x,y,k),key)

@@ -48,7 +48,7 @@ const items=rows.map(r=>{
  links.className='aboard'
  add(links,'a','Review in explorer').href='../explore/?review='+r.id
  if(r.visit){
-   const actions={HOLD1:'Inspect the lower cargo deck',HOLD2:'Stand beside the passage',PEAK561:'Inspect G Deck above the tank',GRATE528P:'Look down from C Deck',COAL:'Inspect the lower pocket',ENGINEEXIT:'Try the engine-room ladder',TURBINEEXIT:'Inspect the turbine escape study',FOREPEAKORLOP:'Descend to the tank top',BAG529:'Take the baggage stair',PARCEL530:'Open the mail room door'}
+   const actions={PUMP573:'Inspect the pump room',HOLD1:'Inspect the lower cargo deck',HOLD2:'Stand beside the passage',PEAK561:'Inspect G Deck above the tank',GRATE528P:'Look down from C Deck',COAL:'Inspect the lower pocket',ENGINEEXIT:'Try the engine-room ladder',TURBINEEXIT:'Inspect the turbine escape study',FOREPEAKORLOP:'Descend to the tank top',BAG529:'Take the baggage stair',PARCEL530:'Open the mail room door'}
    const text=actions[r.visit]??(r.visit==='COAL521'?'Enter No. 3':r.visit==='NSTORE520'?'Open the refrigerator door':r.visit.startsWith('COVER')?'Inspect closed cover':['PROVISION516','MAIL518'].includes(r.visit)?'Descend from G Deck':r.visit==='CROSS519'?'Cross to starboard':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder')
    add(links,'a',text).href='../explore/?start='+r.visit
  }
@@ -56,6 +56,7 @@ const items=rows.map(r=>{
  if(r.id==='Orlop026')add(links,'a','See the hatch from G Deck').href='../explore/?start=HATCH559'
  if(r.id==='Hold003')add(links,'a','Inspect the weather grating').href='../explore/?start=GRATE546'
  if(r.id==='Hold020'){
+   add(links,'a','Study 575 · Check both proposed exits').href='./?s=575'
    add(links,'a','Study 571 · Closed casing at No. 5').href='./?s=571'
    add(links,'a','Inspect the closed casing').href='../explore/?start=CASING571'
    add(links,'a','Study 557 · Inspect the casing returns').href='./?s=557'
@@ -67,13 +68,18 @@ const items=rows.map(r=>{
  if(r.id==='Orlop021')add(links,'a','Try the fitted turbine ladder').href='../explore/?start=TURBINE565'
  if(r.id==='Orlop021')add(links,'a','Study 565 · Climb to E').href='./?s=565'
  if(r.id==='Orlop021')add(links,'a','Study 539 · Casing above the turbine').href='./?s=539'
+ if(r.study===535)add(links,'a','Study 574 · Forward bunker faces').href='./?s=574'
+ if(r.id==='Orlop020'){
+   add(links,'a','Inspect the evaporator room').href='../explore/?start=EVAP573'
+   add(links,'a','Try the engine-room ladder').href='../explore/?start=ENGINEEXIT'
+ }
  if(r.id==='Orlop020')add(links,'a','Inspect the controls gallery').href='../explore/?start=CONTROLS72'
  if(['Orlop005','Orlop007'].includes(r.id))
    add(links,'a','Mail hold testimony · Q15374–76').href='https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php'
  return li
 })
 const nav=document.querySelector('nav')
-for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Engine spaces',r=>r.study===532],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.study===556],['Aft cargo',r=>r.study===559],['Afterpeak tank',r=>r.study===561],['Forepeak tank',r=>r.study===562],['No. 1 hold',r=>r.study===563],['No. 2 hold',r=>r.study===564],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
+for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Turbine',r=>r.study===532],['Refrigeration',r=>r.study===573],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.study===556],['Aft cargo',r=>r.study===559],['Afterpeak tank',r=>r.study===561],['Forepeak tank',r=>r.study===562],['No. 1 hold',r=>r.study===563],['No. 2 hold',r=>r.study===564],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
  const b=add(nav,'button',label+' · '+count(test))
  b.onclick=()=>{
    for(const button of nav.children)button.setAttribute('aria-pressed',String(button===b))

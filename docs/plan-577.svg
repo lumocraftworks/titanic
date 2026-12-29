@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="562" viewBox="0 0 1100 562" font-family="system-ui,sans-serif" fill="#152d3d" font-size="16">
+<title>Mail route forward from the G stair along the closed hatch wall</title>
+<desc>The stair runs toward the bow. At its foot the route continues along the starboard wall of the hatch and the specie room to C and returns outboard. Earlier walls across the room have been removed.</desc>
+<rect width="1100" height="562" fill="#faf7ef"/>
+<text x="64" y="43" font-weight="bold" font-size="26">No. 3 mail room · starboard half of Orlop</text>
+<text x="64" y="74">Bow left · starboard down · station metres aft of forecastle break · schematic transverse scale</text>
+<path d="M70 109H964V407H357V393H70Z" fill="#e5e0d6"/>
+<path d="M465 109H964V407H357V240H465Z" fill="#dee6e8"/>
+<path d="M70 206H465V240H357V393H70Z" fill="#a4d5c7"/>
+<path stroke="#486273" fill="none" stroke-width="3" d="M70 109H964V407H357V393H70ZM70 206H465V240M612 240H756"/>
+<path stroke="#486273" fill="none" stroke-width="2" stroke-dasharray="5 4" d="M222 109V206M448 109V206"/>
+<path d="M357 240H465M357 240V393" stroke="#a35031" stroke-dasharray="6 6" stroke-width="4" fill="none"/>
+<rect x="612" y="252" width="144" height="34" fill="#f4f7fb" stroke="#486273" stroke-width="2"/>
+<path d="M624 252v34m12-34v34m12-34v34m12-34v34m12-34v34m12-34v34m12-34v34m12-34v34m12-34v34m12-34v34m12-34v34" stroke="#486273"/>
+<path d="M611 270H419V225H114V362H554V270M192 217l-13 8 13 8M277 354l13 8-13 8M546 324l8-13 8 13" stroke="#006359" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<g text-anchor="middle">
+<text x="146" y="148">Specie room</text><text x="146" y="173">reservation</text>
+<text x="334" y="148">No. 3 hatch</text><text x="334" y="173">plan position</text>
+<text x="710" y="162">Mail bags and parcels</text>
+<text x="233" y="301" font-weight="bold">Forward return</text><text x="233" y="328">27.80 m² gross</text>
+<text x="687" y="316">Stair down from G</text><text x="769" y="371">Mail handling</text>
+<text x="70" y="435">6.72</text><text x="357" y="435">11.58</text><text x="465" y="435">13.42</text><text x="612" y="435">15.90</text><text x="756" y="435">18.34</text><text x="964" y="435">21.88</text>
+</g>
+<text x="47" y="185" font-weight="bold">C</text>
+<text x="65" y="486" fill="#006359" font-weight="bold">Green · walk from the stair</text>
+<text x="433" y="486" fill="#a35031" font-weight="bold">Rust · former partitions</text>
+<text x="65" y="525">Plate V, C–D registration. The inboard wall stays shut. The lower cover has a different fitted station.</text>
+</svg>

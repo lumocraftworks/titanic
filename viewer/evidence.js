@@ -30,6 +30,11 @@ export function evidence(place,d){
  if(/^Boiler room [1-6] · firing floor|^G Deck · inferred bunker landing/.test(title)){
    add('Ladder transit','These ladders pass through the Orlop height. The model has no confirmed intermediate landing there.',['Wilding · Q19982–87','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php'])
  }
+ if(title==='Orlop · Brine pump inspection'||title==='Orlop · Evaporator room inspection'){
+   add('Rooms','The joint plan puts the brine pump room forward of the carbon dioxide evaporator room on the port side of the Orlop.',plateV)
+   add('Equipment','The machinery account places three pumps and four evaporators at this level, with return tanks above. Pipe routes and dimensions are estimated.',['The Shipbuilder · Refrigeration','https://www.encyclopedia-titanica.org/refrigerating-installation.html'])
+   add('Inspection','The working height is fitted to the wing section. No entrance or ladder has been located. Use Viewpoints to leave.',['The Shipbuilder · Figure 53','https://www.ggarchives.com/CVimages/OT/Titanic/TheShipbuilder/1911-Midsummer/53-SectionThroughReciprocatingEngineRoom.jpg'])
+ }
  if(/^(Engine gallery · inspection platform|Turbine room · condensers)/.test(title)){
    add('Escape routes','The inquiry describes different routes up from the two engine rooms. The exact path from the turbine room remains unresolved.',['Wilding · Q19921–22','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
  }

@@ -17,7 +17,7 @@ for(const region of ['bridge','amidships']){
    }
  })
 }
-assert.equal(nav.crossings80.length,22)
+assert.equal(nav.crossings80.length,32)
 for(const [s,x] of nav.crossings80){
  for(const hand of [-1,1]){
   assert(meshes.some(([name,u,v,h])=>name.includes('80.buff')&&Math.abs(u-x)<.4&&Math.abs(v-s-hand*.161)<.003&&Math.abs(h-4.32)<.4),'sleeve '+[s,x,hand])
@@ -32,7 +32,7 @@ for(const hand of [-1,1]){
  assert(!clear(hand*4.23,-76.38,'m'))
 }
 for(const part of ['FanPlate80','Drop80','MainStop80','StopCross80'])assert(meshes.some(([name])=>name.includes(part)),part)
-console.log('22 paired sleeve faces, 12 air drops, two fan service approaches and engine stop group passed')
+console.log(nav.crossings80.length,'paired sleeve faces, 12 air drops, two fan service approaches and engine stop group passed')
 
 for(const x of [-4.23,4.23]){
  assert.equal(zone(x,-77.66,'m'),'F Deck · Fan service gangway')

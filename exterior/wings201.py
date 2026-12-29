@@ -8,6 +8,11 @@ HOT=(127.22,128.87)
 PAIRS=(FEED[:2],FEED[2:],HOT)
 ENDS={-1:140.61,1:134.25}
 TOP=7.29
+# Plate V, Orlop. Wing machinery reserve on port, K to L.
+FORE573=130.13
+DIV573=132.75
+INNER573=8.94
+CAP573=8.84
 
 def install(q,nav,batches):
     K=q.plant['limits'][0]
@@ -23,14 +28,34 @@ def install(q,nav,batches):
         fill(t,9.46,13.42,K+.17,start,-.115,.115)
         fill(t,8,13.42,start,end,-.115,.115)
         fill(d,10.4,13.42,K,end,lo-.12,.12)
-        fill(d,10.185,13.42,K,end,TOP+q.keel-z,.10,'chalk')
+        fill(d,10.185,13.42,K,FORE573 if j<0 else end,TOP+q.keel-z,.10,'chalk')
+        if j<0:
+            # Local plate and independent overhead. No hatch to G, no
+            # inferred access to the machinery below or through L.
+            floor=q.levels['EP']-z
+            cap=CAP573+q.keel-z
+            fill(d,INNER573,13.42,FORE573,end,floor-.10,.10,'chalk')
+            fill(d,INNER573,13.42,FORE573,end,cap-.05,.05,'chalk')
+            fill(d,INNER573,INNER573+.06,FORE573,end,floor,cap-.05-floor,'chalk')
+            fill(d,13.42,13.50,FORE573,end,TOP+q.keel-z,cap+z-TOP-q.keel,'chalk')
+            fill(d,INNER573+.06,13.42,FORE573,FORE573+.06,floor,cap-.05-floor,'chalk')
+            fill(d,10.185,13.50,end,end+.08,TOP+q.keel-z,cap+z-TOP-q.keel,'chalk')
+            fill(d,INNER573,10.185,end,end+.08,floor,cap-floor,'chalk')
+            # Only the cold-room inspection areas. No new through path.
+            nav['areas'] += [['EP',130.43,132.47,-13.17,-9.25],
+                             ['EP',133.03,140.36,-13.17,-9.25]]
+            nav['obstacles'] += [['EP',130.99,132.75,-13.07,-10.79],
+                                 ['EP',132.75,135.475,-12.52,-11.34],
+                                 ['EP',135.475,139.685,-13.12,-10.74]]
+
         fill(d,13.42,13.50,K,end,lo,TOP-q.plant['tank'],'chalk')
         fill(d,10.185,13.50,end,end+.08,lo,TOP-q.plant['tank'],'chalk')
         # Carry the outer plating on web frames and tank top stools.
         for k in range(1,1+int((end-K)/1.829)):
             s=K+k*1.8288
-            fill(d,13.25,13.42,s-.065,s+.065,0,TOP+q.keel-z)
-            fill(d,13.23,13.25,s-.139,s+.139,0,TOP+q.keel-z)
+            support=floor-.10 if j<0 and s>FORE573 else TOP+q.keel-z
+            fill(d,13.25,13.42,s-.065,s+.065,0,support)
+            fill(d,13.23,13.25,s-.139,s+.139,0,support)
             fill(d,8.10 if s>start else 9.46,13.40,s-.019,s+.019,-.32,.205)
             for u in ([8.39] if s>start else [])+[10.23,12.70]:
                 for h in (lo,-.358):fill(d,u-.13,u+.13,s-.13,s+.13,h,.038)

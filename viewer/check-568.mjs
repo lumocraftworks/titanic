@@ -28,9 +28,8 @@ assert.equal(link(292).kind,'proposed door')
 assert.deepEqual(link(292).points,[['Orlop',9.30,1.78]])
 assert(!clear(1.78,-9.30,'Mail')&&!clear(1.78,-9.30,'Baggage'))
 for(const [name,l,r,a,b] of [
- ['specie',.01,w-.001,6.71,9.4],['hatch',-w,w,9.4,13.0576],
- ['port',-3.339,-w,9.4,13.0576],['mail',w,4.019,9.4,13.0576],
- ['mail extension',4.021,7,7.3,11.579],['aft',-3.339,4.019,13.058,13.419],
+ ['specie',.01,w-.001,6.71,9.4],['hatch',-w,w-.001,9.4,13.0576],
+ ['port',-3.339,-w,9.4,13.0576],['aft',-3.339,w-.001,13.058,13.419],
  ['C return',-3.339,0,7.2,9.3]
 ]){
  const box=new Box3(new Vector3(l,z-.07,a),new Vector3(r,z+2.235,b))
@@ -38,7 +37,7 @@ for(const [name,l,r,a,b] of [
 }
 for(const h of [.50,1.16,1.84]){
  assert(near(ray(-4.02,z+h,11.16,1,0,0,1)[0].point.x,-3.40))
- assert(near(ray(4.88,z+h,12.64,-1,0,0,1)[0].point.x,4.08))
+ assert(near(ray(4.88,z+h,12.64,-1,0,0,2)[0].point.x,3.108))
 }
 const below=(x,s)=>ray(x,z-.01,s,0,-1,0,1.85)
 assert(near(below(1.78,9.30)[0].point.y,-16.39))

@@ -1,6 +1,6 @@
 """Compact tested walks for the atlas. Only join matching level and decimetre cells."""
 from pathlib import Path
-from access import hold521
+from access import hold521,orlop573
 from collections import defaultdict
 import json
 from access import LEVELS,LIMITS
@@ -10,7 +10,7 @@ graph=defaultdict(set)
 levels={**LEVELS,'C':'C','EP':'Hold','ER':'Hold'}
 def deck(k,s,x):
     if isinstance(k,int):return ''
-    if k=='EP' and s/10>158:return 'Orlop'
+    if k=='EP' and orlop573(x/10,s/10):return 'Orlop'
     if k=='Pipe' and hold521(x/10,s/10):return 'Hold'
     return 'B' if k=='W' and s<0 else levels[k]
 for line in json.loads((root/'output/paths34.json').read_text()):

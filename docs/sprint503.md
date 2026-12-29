@@ -1,5 +1,7 @@
 # Study 503 · Should the firing floors share one set of parts?
 
+**After the [bunker correction](sprint574.md)** the refreshed register still favours local reuse. With six files required the dictionary costs 2,645 bytes against at most 1,157 bytes saved. At seven or eight files the best shortfall is 172 bytes. The table and diagram below record the original export.
+
 [Visit boiler room 6](https://rmstitanic.app/explore/?start=BOILER6). Its furnace doors repeat across several boiler rooms. We tried storing the common pieces once for all eight files that carry them. **Every shared set cost more to download than it could save against the best file-local alternative.** The explorer keeps its current delivery format.
 
 ![Cold cost of each dictionary compared with maximum recoverable savings across eight files](plan-503.svg)

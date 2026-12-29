@@ -471,7 +471,7 @@ for(const [key,from] of [
  ['HEATERS',[[.45,121],[.45,125.1]]],
  ['EVAP',[[4.08,157.5],[3.12,157.5]]],
  ['COOLERS',[[-4.08,157.5],[-3.18,157.5]]],
- ['ASH',[[nav.plantGates[0][1],42.4388],[nav.plantGates[0][1],54.13]]],
+ ['ASH',[[nav.plantGates[0][1],42.4388],[nav.plantGates[0][1],52.19]]],
  ['CIRCULATOR',[[4.08,142.6]]],['AIRPUMP',[[4.08,142.6],[4.08,149.3]]],
  ['FEEDPUMP',[[.45,121],[.45,122.65],[10.84,122.65]]]
 ]){
@@ -625,6 +625,10 @@ for(const path of routes332(nav))roundTrip(path)
 // Follow X863 into R36-122. The realigned E passage no longer clips the
 // port accommodation polygon, so only a return inside counts for E069.
 roundTrip([[-3.70,181.42,'E'],[-3.70,182.21,'E'],[-7.02,182.21,'E']])
+// Two independent inspection walks. Neither crosses the division or
+// descends to the reciprocating engine floor.
+roundTrip([[-9.61,131.48,'EP'],[-9.61,130.60,'EP'],[-12.86,130.60,'EP']])
+roundTrip([[-9.65,134.27,'EP'],[-9.65,140.11,'EP'],[-12.78,140.11,'EP']])
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

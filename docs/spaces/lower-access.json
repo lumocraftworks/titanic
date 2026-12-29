@@ -219,13 +219,13 @@
     "id": "Orlop020",
     "name": "Reciprocating engine room upper space",
     "deck": "Orlop",
-    "survey": "No walking area",
+    "survey": "Separate route sample",
     "pending": true,
-    "next": "Confirm the wing platforms above the controls gallery against a measured section",
-    "visit": "ENGINEEXIT",
-    "study": 532,
-    "kind": "Engine gallery",
-    "observation": "The lower controls gallery is reachable. The upper wing platform still needs a measured section."
+    "next": "Locate separate entrances for the brine pumps and evaporator room, then test access from the lower gallery",
+    "visit": "PUMP573",
+    "study": 573,
+    "kind": "Port refrigeration wing",
+    "observation": "The Orlop pump and evaporator rooms have separate inspection walks. Their entrances and the climb from the engine floor remain unlocated."
   },
   {
     "id": "Orlop021",

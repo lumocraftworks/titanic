@@ -193,7 +193,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['CIRCULATOR','Turbine room · circulating pump and drive',4.06,143.14,2.27,.32,'ER'],
  ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,.53,'ER'],
  ['FEEDPUMP','Reciprocating room · main feed pumps',10.84,120.49,2.28,-.21,'ER'],
- ['ASH','No. 5 · ash ejector',-4.3,54.13,-2.42,-.22,'ER'],
+ ['ASH','No. 5 · ash ejector',-4.3,52.19,-2.42,-.22,'ER'],
  ...nav.services52.map(([label,x,t],i)=>[['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79'][i],label+' · inferred',x,t,0,-.25,'E']),
  ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
  ['TANK','Pool tank inspection · inferred',12.77,49,0,-.15,'Bunker'],
@@ -673,6 +673,8 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['RECEIVER75','C Deck · Steering receivers',2.45,215.78,Math.PI,.02,'C'],
  ['VENT76','Boiler room 4 · Ventilation outlet',3.48,60.68,.72,-.15,'ER'],
  ['FIRE76','Boiler room 4 · Firing floor',4.83,59.8124,Math.PI,.24,'ER'],
+ ['PUMP573','Orlop · Brine pumps',-9.61,131.48,-Math.PI/2,-.43,'EP'],
+ ['EVAP573','Orlop · Evaporator inspection',-9.65,134.27,-2.62,-.34,'EP'],
  ['CONTROLS72','Engine gallery · Starting controls',-.9,130.48,-1.95,-.24,'EP'],
  ['BASIN67','B-1 · Washstand',1.27,21.04,1.77,-.32,'B'],
  ['ICE68','G Deck · Ice machinery',-5.96,160.67,-Math.PI/2,-.38,'i'],
@@ -887,10 +889,14 @@ const names={f:'F Deck · forward',g:'G Deck · forward',h:'F Deck · aft',i:'G 
 const branchEnds=Object.entries({...nav.branchReturns,...nav.bathSteps423})
 branchEnds.push(['first-class cabin alley',nav.postalEntry396],
                 ['Starboard maids and valets station',nav.staffReturn396])
+// EP is a height shared by separate platforms. Match plan/access.py.
+const wing573=(x,s)=>x< -8.94&&x> -13.42&&s>130.13&&s<140.61
+export const platformDeck=(x,s)=>s>158||wing573(x,s)?'Orlop':'Hold'
 export function zone(x,y,level='W'){
  if(level==='Peak')return 'Orlop · Forepeak store above the tank'
  if(level==='Baggage')return 'Orlop · Baggage hold · partial fit'
  if(level==='g'&&x< -6.68&&x> -7.45&&-y>9.16&&-y<10.12)return 'G Deck · Baggage hold landing'
+ if(level==='Mail'&&-y<13.42)return 'Orlop · Mail room beside No. 3 hatch'
  if(level==='Mail'&&x<4.02)return 'Orlop · Mail bags and parcels · shared space'
  if(level==='Mail')return 'Orlop · Mail hold · partial fit'
  if(level==='g'&&x>4.38&&x<5.34&&-y>=18.34&&-y<=19.40)return 'G Deck · Mail hold landing'
@@ -1025,6 +1031,7 @@ export function zone(x,y,level='W'){
      s<split?'Forward shampoo room':'Aft shampoo room'
    return 'F Deck · '+label
  }
+ if(level==='ER'&&s>106.4294&&s<108.9744&&x>-.47&&x<2.004)return 'No. 2 auxiliary pump room · fitted'
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
    return bank?'Boiler room '+bank[0]+' · firing floor':'Transverse bunker passage'
@@ -1039,6 +1046,7 @@ export function zone(x,y,level='W'){
  if(level==='ER'&&s>nav.plantGates[8][2])return s>nav.plantGates[9][2]?'After shaft tunnel · escape cutaway':'Shaft tunnel · N to O'
  if(level==='ER'&&s>q.plant.limits[2])return 'Electrical generating room'
  if(level==='ER')return s<q.plant.limits[1]?'Reciprocating engine room':'Turbine room · condensers'
+ if(level==='EP'&&wing573(x,s))return s<132.75?'Orlop · Brine pump inspection':'Orlop · Evaporator room inspection'
  if(level==='EP')return s>158?'Electrical switchboard gallery':'Engine gallery · inspection platform'
  if(level==='d'&&s>=124.51){
    const room=nav.service48.find(([,,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
@@ -1563,9 +1571,11 @@ export function ladder(pos){
  return {x:Math.sign(pos.x)*x,y:-(s+dir*(top?-.66:.6)),level:top?low:high}
 }
 export function guidance(pos){
+ if(pos.level==='ER'&&pos.y< -106.4294&&pos.y> -108.9744&&pos.x>-.47&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump · return to the starboard passage':'No. 2 pump room to port · step aside for the outward swing'
  if(pos.level==='Peak')return 'Forepeak store · return by ladder to G · sealed tank below'
  if(pos.level==='g'&&pos.y>26.28)return 'G Deck · pass forward of the hatch · port for Orlop, starboard for F'
  if(pos.level==='Baggage')return 'Forward to the baggage stair · centreline door to the mail room'
+ if(pos.level==='Mail'&&-pos.y<13.42)return 'Aft to the post office stair · hatch and specie room closed'
  if(pos.level==='Mail'&&pos.x<4.02)return 'Port door to baggage · forward then starboard to the postal stair'
  if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Baggage hold landing')return 'Face starboard for the Orlop · forward for the G Deck door'
  if(pos.level==='Mail')return 'Return up the inclined ladder to the post office · cargo cover closed'
@@ -1750,6 +1760,7 @@ export function guidance(pos){
    if(s>nav.plantGates[8][2])return 'Follow the starboard side of the centre shaft · return forward via N'
    return 'Forward through M to turbine room · aft through N to shaft tunnel'
  }
+ if(pos.level==='EP'&&wing573(pos.x,-pos.y))return 'Inspection only · access unknown · leave via Viewpoints'
  if(pos.level==='EP')return -pos.y>158?'Descend the starboard stair aft to the generating sets':'Forward down the port stair to the engines'
  if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){
    if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'
@@ -2037,3 +2048,6 @@ views.push(['E Deck · Fan store from the working alley',-4.1,-150.06,Math.PI/2,
 shortcuts.push('FAN569')
 views.push(['No. 5 · Closed casing by the brine coils',-1.32,-191.67,3.63,-.15,'AftStore'])
 shortcuts.push('CASING571')
+
+views.push(['No. 2 pump room · side door at J',3.15,-107.98,-Math.PI/2,-.18,'ER'])
+shortcuts.push('PUMP578')

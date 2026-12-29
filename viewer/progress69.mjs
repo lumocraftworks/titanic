@@ -275,6 +275,9 @@ export function progress(rows,atlas,csv,add){
    const shaft540=['Hold020','Hold019','E070'].includes(id)
    const cargo541=['Lower002','Hold003'].includes(id)
    if(refit543)flags.push('S543 · N passage fitted · partitions inferred')
+   if(id==='Hold020')flags.push('S575 · neither E Deck exit verified')
+   if(['Hold023','R36-372'].includes(id))flags.push('S578 · pump under bunker · swing and fittings estimated')
+   if(id==='Orlop007')flags.push('S577 · forward mail route beside the sealed No. 3 hatch')
    if(shaft540)flags.push('S540 · escape documented · no clear shaft to the port passage')
    if(cargo541)flags.push('S541 · loading access distinct from passage at sea')
    const turbine565=['Orlop021','Hold018','E064','E065','R36-304'].includes(id)
@@ -284,12 +287,12 @@ export function progress(rows,atlas,csv,add){
    const upperStudy=orlopNo>=8&&orlopNo<=19?(orlopNo%2?531:535):[20,21].includes(orlopNo)?532:0
    const upperReview=upperStudy===531?'Trace the air trunk and any intermediate gratings independently of the through ladder':
      upperStudy===535?'Locate coal chutes and upper trimming access separately from the lower inspection pockets':
-     id==='Orlop020'?'Confirm the wing platforms above the controls gallery against a measured section':
+     id==='Orlop020'?'Locate separate entrances for the brine pumps and evaporator room, then test access from the lower gallery':
      id==='Orlop021'?'Locate the exit to the working passage independently of the fitted store route and check for intermediate landings':null
    if(grate528)flags.push('S528 · C grating over covered G hatch · no crew access established')
    if(upperStudy===531)flags.push('S531 · paired ladder transit · no separate Orlop landing verified')
    if(upperStudy===535)flags.push('S535 · coal storage above lower inspection pockets · no upper landing verified')
-   if(upperStudy===532)flags.push(id==='Orlop020'?'S532 · gallery reached below · upper platform unresolved':'S532 · original cutaway obstructed · no Orlop stop established')
+   if(upperStudy===532)flags.push(id==='Orlop020'?'S532 · gallery reached below · S573 · two wing rooms for inspection only':'S532 · original cutaway obstructed · no Orlop stop established')
    const return530=['Orlop004','Orlop005','Orlop007'].includes(id)
    if(store526)components.push('S526 · dry store above the tank · fitted scuttle and ladder')
    if(baggage529)components.push('S529 · port baggage stair · position and slope fitted')
@@ -634,6 +637,11 @@ export function progress(rows,atlas,csv,add){
    if(['E015','E067','R36-371'].includes(id))studies.push('S569')
    if(['Orlop026','Hold021'].includes(id))studies.push('S570')
    if(['Orlop025','Hold020','G062','F068'].includes(id))studies.push('S571')
+   if(['Orlop005','Orlop007'].includes(id))studies.push('S577')
+   if(['Hold014','Hold023','R36-372'].includes(id))studies.push('S578')
+   if(['Orlop020','Hold017'].includes(id))studies.push('S573')
+   if(['Orlop008','Orlop010','Orlop012','Orlop014','Orlop016','Orlop018','Hold005','Hold007','Hold009','Hold011','Hold013','Hold015'].includes(id))studies.push('S574')
+   if(['Orlop025','Hold020','G062','F068'].includes(id))studies.push('S575')
    if(id==='Orlop026')studies.push('S559')
    if(['Orlop027','Hold022'].includes(id))studies.push('S561')
    if(['Orlop001','Lower001','Hold001'].includes(id))studies.push('S562')
@@ -844,6 +852,8 @@ export function progress(rows,atlas,csv,add){
    if(id==='Orlop026')citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
    if(id==='E074'||name==='After starboard cabin bay')citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up')
    if(cover546)citations.push('https://rms-titanic.fr/otb/armement/otb_ecoutilles.pdf#page=6')
+   if(['Orlop020','Hold017'].includes(id))citations.push('https://www.encyclopedia-titanica.org/refrigerating-installation.html')
+   if(['Hold014','Hold023','R36-372'].includes(id))citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n322/mode/1up','https://www.encyclopedia-titanica.org/the-propelling-machinery.html')
    if(shaft540)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php')
    if(cargo541)citations.push('https://upload.wikimedia.org/wikipedia/commons/4/49/UKSRO_1904.pdf#page=179')
    if(grate528)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php')

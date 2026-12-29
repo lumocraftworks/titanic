@@ -16,7 +16,7 @@ import {passengerLifts} from './lift218.js'
 import {mirrorPool} from './mirror220.js'
 import {stream} from './stream.js'
 import {doorSystem} from './doors.js'
-import {clear,useDoorCollision,q,escapeAt} from './walk.js'
+import {clear,useDoorCollision,q,escapeAt,platformDeck} from './walk.js'
 import {eye488} from './headroom488.js'
 import {stepLift225,p,nav,views,floor,zone,walk,clamp,ladder,ladderTrip,travelSpeed,guidance,shortcuts,forwardCode,forwardRoom,houseRoom} from './walk.js'
 const $=id=>document.getElementById(id)
@@ -603,7 +603,7 @@ async function init(){
    $('walks').querySelector('[data-trip=crew]').hidden=local&&pos.level!=='A'
    $('departure').textContent=local?'Guided walks from here':'Guided walks · start on A Deck, starboard'
    const {level,x,y}=pos
-   const deck=level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
+   const deck=level==='EP'?platformDeck(x,-y):level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
    // Keep the inspection pose in the URL fragment, local to the atlas tab.
    const pose=new URLSearchParams({deck,level,x:x.toFixed(3),s:(-y).toFixed(3),yaw:yaw.toFixed(4)})
    const onFloor=!overview&&!climb&&typeof level==='string'
@@ -638,7 +638,7 @@ async function init(){
    scene.traverseVisible(o=>{if(o.isMesh&&o!==sky&&o!==sea)meshes.push(o)})
    const hit=ray.intersectObjects(meshes,false)[0]
    const {x,y,level}=pos
-   const deck=overview||typeof level==='number'?null:level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
+   const deck=overview||typeof level==='number'?null:level==='EP'?platformDeck(x,-y):level==='Pipe'&&-y>q.crew37.end?'Hold':level==='W'?(y>0?'B':'C'):decks[level]||level
    const area=([,,,a,b,l,r])=>(b-a)*(r-l)
    const room=__ROOMS__.filter(([,d,,a,b,l,r])=>deck===d&&a<=-y&&-y<=b&&l<=x&&x<=r).sort((a,b)=>area(a)-area(b))[0]
    const aRoom=!overview&&level==='A'&&houseRoom(x,-y)

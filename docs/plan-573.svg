@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="660" viewBox="0 0 1140 660" role="img" aria-labelledby="title desc">
+<title id="title">Port refrigeration wing between K and L</title>
+<desc id="desc">A separate brine pump room is ahead of the insulated evaporators. An approach to the pump room below remains blocked at its forward wall. No ladder or doorway is established.</desc>
+<rect width="1140" height="660" fill="#fffdf6"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#183848">
+<text x="40" y="48" font-size="31">Port refrigeration wing   /   Two rooms above the engines</text>
+<text x="40" y="91">Orlop   ·   Aft ←   ·   Port above   ·   Metres from forecastle break</text>
+<path d="M60 157H900V515H60Z" fill="#e6eeeb" stroke="#183848" stroke-width="4"/>
+<path d="M690 157V515" stroke="#183848" stroke-width="5"/>
+<rect x="134" y="182" width="337" height="190" fill="#b8d4d6" stroke="#183848" stroke-width="2"/>
+<rect x="756" y="191" width="73" height="169" fill="#b8d4d6" stroke="#183848" stroke-width="2"/>
+<path d="M471 235H755M471 320H755" stroke="#a54c26" stroke-width="5"/>
+<path d="M568 455H100V205M791 462H862V201" fill="none" stroke="#0f736c" stroke-width="6"/>
+<circle cx="568" cy="455" r="9" fill="#0f736c"/><circle cx="791" cy="462" r="9" fill="#0f736c"/>
+<text x="52" y="140">140.61</text><text x="661" y="140">132.75</text><text x="879" y="140">130.13</text>
+<text x="167" y="262">Insulated evaporators</text><text x="167" y="293">Existing equipment case</text>
+<text x="508" y="281" fill="#a54c26">Brine headers</text>
+<text x="143" y="422">Evaporator room</text><text x="714" y="418">Pump room</text>
+<text x="925" y="196">13.42 m port</text>
+<text x="925" y="515">8.94 m port</text>
+<path d="M910 453l22 22m0-22l-22 22" stroke="#a54c26" stroke-width="4"/>
+<text x="934" y="418">Trial from ER</text><text x="942" y="454" fill="#a54c26">Wall closed</text>
+<text x="40" y="572" fill="#0f736c">Green   ·   Independent inspections at −17.74 m   ·   2.106 m clear to fitted cap</text>
+<text x="40" y="614" font-size="17">Study 573   ·   Relative room positions from Plate V. Cabinet, header and approach positions remain provisional.</text>
+</g></svg>

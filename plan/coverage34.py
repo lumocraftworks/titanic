@@ -1,7 +1,7 @@
 """Index the route survey by atlas rectangle. A sample proves neither access from outside nor completeness."""
 from collections import Counter,defaultdict
 from pathlib import Path
-from access import hold521
+from access import hold521,orlop573
 import csv,json
 from access import LEVELS
 root=Path(__file__).resolve().parents[1]
@@ -18,7 +18,7 @@ for line in routes:
     for x,s,level in line:
         if not isinstance(level,str) or level.isdigit():continue
         deck={'ER':'Hold','EP':'Hold'}.get(level,LEVELS.get(level,level))
-        if level=='EP' and s>158:deck='Orlop'
+        if level=='EP' and orlop573(x,s):deck='Orlop'
         if level=='W' and s<0:deck='B'
         if level=='Pipe' and hold521(x,s):deck='Hold'
         for o in grid[deck,int(s)]:

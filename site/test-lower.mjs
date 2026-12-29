@@ -15,7 +15,7 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+8)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+10)
   assert.equal(await page.locator('li').filter({hasText:'Hold003'}).locator('a[href="../explore/?start=GRATE546"]').count(),1)
   for(const [study,start,n] of [[559,'HATCH559',1],[561,'PEAK561',2],[562,'FOREPEAKORLOP',2]]){
     const group=page.locator('li').filter({has:page.locator('a[href="./?s='+study+'"]')})
@@ -32,7 +32,7 @@ try{
   for(const visit of ['SHAFT122','EN544','EO551','BRINE165','CASING571']){
     assert.equal(await shaft.locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
-  for(const visit of ['ENGINEEXIT','CONTROLS72']){
+  for(const visit of ['PUMP573','EVAP573','ENGINEEXIT','CONTROLS72']){
     assert.equal(await page.locator('li').filter({hasText:'Orlop020'}).locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
   for(const [code,text] of [['FOREPEAKORLOP','Descend to the tank top'],['BAG529','Take the baggage stair'],['PARCEL530','Open the mail room door']]){
@@ -50,7 +50,7 @@ try{
     assert.equal(await page.locator('li:visible').count(),rows.filter(match).length)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
-  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2],['No. 1 hold',563,2],['No. 2 hold',564,1]]){
+  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Turbine',532,1],['Refrigeration',573,1],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2],['No. 1 hold',563,2],['No. 2 hold',564,1]]){
     await page.getByRole('button',{name:new RegExp('^'+label)}).click()
     assert.equal(await page.locator('li:visible').count(),n)
     assert.equal(await page.locator('li:visible a[href="./?s='+study+'"]').count(),n)

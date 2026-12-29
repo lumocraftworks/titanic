@@ -33,7 +33,7 @@ def install(q,nav,batches):
     plate(t,0,step-.09,step,11.21,12,2.46,'chalk')
     from machinery48 import build as machinery,OFFSETS
     machinery(q,nav,batches)
-    from wings201 import ENDS,TOP,install as wing_install
+    from wings201 import ENDS,TOP,FORE573,CAP573,install as wing_install
     wing_install(q,nav,batches)
     for hand in (-1,1):
         for s,offset in zip([K,L,M],OFFSETS[-3:]):
@@ -67,15 +67,22 @@ def install(q,nav,batches):
                 # Plate VIII shows auxiliaries outboard of the main engines.
                 line=0 if turbine else ENDS[hand]
                 if start<line:
-                    plate(t,hand*10.25,start,min(stop,line),TOP,.13,height+floor-TOP,'chalk')
+                    hi=min(stop,line)
+                    low=min(hi,FORE573) if hand<0 else hi
+                    if start<low:
+                        plate(t,hand*10.25,start,low,TOP,.13,height+floor-TOP,'chalk')
+                    if hi>low and height+floor>CAP573+.001:
+                        plate(t,hand*10.25,max(start,low),hi,CAP573,.13,height+floor-CAP573,'chalk')
                 if stop>line:
                     plate(t,hand*10.25,max(start,line),stop,floor,.13,height,'chalk')
             for i in range(1,int((b-a)/pitch)+1):
                 u=a+i*pitch
                 if not turbine and u<ENDS[hand]:
                     cap=8.84 if fore-.16<u<aft+.16 else floor+frame
-                    plate(t,hand*9.94,u-.082,u+.082,TOP,.63,cap-TOP)
-                    plate(t,hand*9.63,u-.16,u+.16,TOP,.095,cap-TOP)
+                    sill=CAP573 if hand<0 and u>FORE573 else TOP
+                    if cap>sill+.001:
+                        plate(t,hand*9.94,u-.082,u+.082,sill,.63,cap-sill)
+                        plate(t,hand*9.63,u-.16,u+.16,sill,.095,cap-sill)
                     if cap>13:plate(t,hand*width*.24,u-.09,u+.09,13.28,width*.48,.28)
                     continue
                 if not turbine and fore-.16<u<aft+.16:

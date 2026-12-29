@@ -11,7 +11,7 @@ export function destinations(views,codes,overview){
    for(const [i,b] of [...group.children].entries()){
      const name=g?b.textContent:views[i][0]
      const level=g?null:views[i][5]
-     const deck=decks[level]||level
+     const deck=!g&&['PUMP573','EVAP573'].includes(codes[i])?'Orlop':decks[level]||level
      const label=g?'Exterior':!level?'Overview':deck+(deck.length===1||deck==='Boat'?' Deck':'')
      const key=g?'':codes[i]
      const terms=normalize([name,name.replace(/([a-z])([A-Z0-9])/g,'$1 $2'),label,key,aliases[name]||''].join(' '))

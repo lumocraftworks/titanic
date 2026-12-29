@@ -554,16 +554,16 @@ Hold001,Hold,Forepeak trimming tank,M,-28.4806,-22.6292,-0.4429,0.4429,-22.5,Pla
 Hold002,Hold,No. 1 cargo hold,H,-22.6292,-8.9132,-14,14,-22.5,plan envelope,X189 X331
 Hold003,Hold,No. 2 cargo hold,H,-8.9132,6.6316,-14,14,-22.5,plan envelope,X128 X332
 Hold004,Hold,No. 3 cargo or coal hold,H,6.6316,22.1764,-14,14,-22.5,plan envelope,X129 X148 X263 X333 X1858 X1859
-Hold005,Hold,Transverse bunker 6,H,22.1764,24.9196,-14,14,-22.5,plan envelope,X148 X180 X263 X264 X297 X1513 X1514 X1858 X1859
-Hold006,Hold,Boiler room 6 and stokehold,M,24.9196,38.6356,-14,14,-22.5,plan envelope,X180 X216 X295 X296 X297 X1515 X1516
-Hold007,Hold,Transverse bunker 5,H,38.6356,41.3788,-14,14,-22.5,plan envelope,X150 X267 X300 X1503 X1504
-Hold008,Hold,Boiler room 5 and stokehold,M,41.3788,56.0092,-14,14,-22.5,plan envelope,X150 X220 X298 X299 X300 X1517 X1518
-Hold009,Hold,Transverse bunker 4,H,56.0092,58.7524,-14,14,-22.5,plan envelope,X152 X270 X303 X1505 X1506
-Hold010,Hold,Boiler room 4 and stokehold,M,58.7524,73.3828,-14,14,-22.5,plan envelope,X152 X224 X301 X302 X303 X1519 X1520
-Hold011,Hold,Transverse bunker 3,H,73.3828,76.126,-14,14,-22.5,plan envelope,X155 X273 X306 X1507 X1508
-Hold012,Hold,Boiler room 3 and stokehold,M,76.126,90.7564,-14,14,-22.5,plan envelope,X155 X228 X304 X305 X306 X1521 X1522
-Hold013,Hold,Transverse bunker 2,H,90.7564,93.4996,-14,14,-22.5,plan envelope,X157 X276 X309 X1509 X1510
-Hold014,Hold,Boiler room 2 and stokehold,M,93.4996,109.0444,-14,14,-22.5,plan envelope,X157 X232 X307 X308 X309 X1523 X1524
+Hold005,Hold,Transverse bunker 6,H,22.1764,24.9196,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X148 X180 X263 X264 X297 X1513 X1514 X1858 X1859
+Hold006,Hold,Boiler room 6 and stokehold,M,24.9196,35.9856,-14,14,-22.5,plan envelope,X180 X216 X295 X296 X297 X1515 X1516
+Hold007,Hold,Transverse bunker 5,H,38.6356,41.3788,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X150 X267 X300 X1503 X1504
+Hold008,Hold,Boiler room 5 and stokehold,M,41.3788,53.3592,-14,14,-22.5,plan envelope,X150 X220 X298 X299 X300 X1517 X1518
+Hold009,Hold,Transverse bunker 4,H,56.0092,58.7524,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X152 X270 X303 X1505 X1506
+Hold010,Hold,Boiler room 4 and stokehold,M,58.7524,70.7328,-14,14,-22.5,plan envelope,X152 X224 X301 X302 X303 X1519 X1520
+Hold011,Hold,Transverse bunker 3,H,73.3828,76.126,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X155 X273 X306 X1507 X1508
+Hold012,Hold,Boiler room 3 and stokehold,M,76.126,88.1064,-14,14,-22.5,plan envelope,X155 X228 X304 X305 X306 X1521 X1522
+Hold013,Hold,Transverse bunker 2,H,90.7564,93.4996,-14,14,-22.5,Plate V · coal both ends of room · face positions fitted,X157 X276 X309 X1509 X1510
+Hold014,Hold,Boiler room 2 and stokehold,M,93.4996,106.3944,-14,14,-22.5,plan envelope,X157 X232 X307 X308 X309 X1523 X1524 X1865
 Hold015,Hold,Transverse bunker 1,H,109.0444,111.7876,-14,14,-22.5,plan envelope,X160 X279 X312 X1511 X1512
 Hold016,Hold,Boiler room 1 and stokehold,M,111.7876,120.0172,-14,14,-22.5,plan envelope,X160 X163 X236 X310 X311 X312 X1525 X1526
 Hold017,Hold,Reciprocating engine room,M,120.0172,141.0484,-14,14,-22.5,plan envelope,X163 X166 X196 X313 X1249 X1527
@@ -579,16 +579,16 @@ Orlop004,Orlop,Baggage hold,H,6.6316,22.1764,-14,0,-16,Plate V · fitted functio
 Orlop005,Orlop,Mail bags and parcels,H,9.3,22.1764,0,4.02,-16,Plate V · fitted functional envelope,X123 X129 X292 X1085 X1861
 Orlop006,Orlop,Specie room,H,6.6316,9.3,0,3.048,-16,Plate V · side aligned with No. 3 · access unresolved,X292
 Orlop007,Orlop,Mail sorting and handling,H,6.6316,22.1764,4.02,14,-16,Plate V · forward return beside specie inferred,X182 X1861
-Orlop008,Orlop,Transverse bunker 6,H,22.1764,24.9196,-14,14,-16,plan envelope,X264 X265 X266
-Orlop009,Orlop,Boiler room 6 and stokehold upper space,M,24.9196,38.6356,-14,14,-16,plan envelope,X215 X216
-Orlop010,Orlop,Transverse bunker 5,H,38.6356,41.3788,-14,14,-16,plan envelope,X267 X268 X269
-Orlop011,Orlop,Boiler room 5 and stokehold upper space,M,41.3788,56.0092,-14,14,-16,plan envelope,X219 X220 X328 X329
-Orlop012,Orlop,Transverse bunker 4,H,56.0092,58.7524,-14,14,-16,plan envelope,X270 X271 X272
-Orlop013,Orlop,Boiler room 4 and stokehold upper space,M,58.7524,73.3828,-14,14,-16,plan envelope,X223 X224
-Orlop014,Orlop,Transverse bunker 3,H,73.3828,76.126,-14,14,-16,plan envelope,X273 X274 X275
-Orlop015,Orlop,Boiler room 3 and stokehold upper space,M,76.126,90.7564,-14,14,-16,plan envelope,X227 X228
-Orlop016,Orlop,Transverse bunker 2,H,90.7564,93.4996,-14,14,-16,plan envelope,X276 X277 X278
-Orlop017,Orlop,Boiler room 2 and stokehold upper space,M,93.4996,109.0444,-14,14,-16,plan envelope,X231 X232
+Orlop008,Orlop,Transverse bunker 6,H,22.1764,24.9196,-14,14,-16,Plate V · coal both ends of room · face positions fitted,X264 X265 X266
+Orlop009,Orlop,Boiler room 6 and stokehold upper space,M,24.9196,35.9856,-14,14,-16,plan envelope,X215 X216
+Orlop010,Orlop,Transverse bunker 5,H,38.6356,41.3788,-14,14,-16,Plate V · coal both ends of room · face positions fitted,X267 X268 X269 X329
+Orlop011,Orlop,Boiler room 5 and stokehold upper space,M,41.3788,53.3592,-14,14,-16,plan envelope,X219 X220 X328
+Orlop012,Orlop,Transverse bunker 4,H,56.0092,58.7524,-14,14,-16,Plate V · coal both ends of room · face positions fitted,X270 X271 X272
+Orlop013,Orlop,Boiler room 4 and stokehold upper space,M,58.7524,70.7328,-14,14,-16,plan envelope,X223 X224
+Orlop014,Orlop,Transverse bunker 3,H,73.3828,76.126,-14,14,-16,Plate V · coal both ends of room · face positions fitted,X273 X274 X275
+Orlop015,Orlop,Boiler room 3 and stokehold upper space,M,76.126,88.1064,-14,14,-16,plan envelope,X227 X228
+Orlop016,Orlop,Transverse bunker 2,H,90.7564,93.4996,-14,14,-16,Plate V · coal both ends of room · face positions fitted,X276 X277 X278
+Orlop017,Orlop,Boiler room 2 and stokehold upper space,M,93.4996,106.3944,-14,14,-16,plan envelope,X231 X232
 Orlop018,Orlop,Transverse bunker 1,H,109.0444,111.7876,-14,14,-16,plan envelope,X279 X280 X281
 Orlop019,Orlop,Boiler room 1 and stokehold upper space,M,111.7876,120.0172,-14,14,-16,plan envelope,X235 X236
 Orlop020,Orlop,Reciprocating engine room upper space,M,120.0172,141.0484,-14,14,-16,plan envelope,X195 X196
@@ -1196,3 +1196,4 @@ F103,F,Third-class cabin beside casing · starboard 5,C,34.978,36.8068,2.82,4.95
 F104,F,Unassigned cell beside fans · port,V,24.0052,25.834,-4.95,-2.82,-11.2776,Comparative F · no legible swing · access unresolved,
 F105,F,Unassigned cell beside fans · starboard,V,24.0052,25.834,2.82,4.95,-11.2776,Comparative F · no legible swing · access unresolved,
 F106,F,Locker passage ahead of M,P,156.46,157.82,-6,6,-11.2776,Comparative F · passage and lockers · projection fitted,X170 X1851 X1852
+Hold023,Hold,No. 2 auxiliary pump room,M,106.3944,109.0444,-0.505,2.044,-22.5,Plate V and VI · duplex pump room under coal · fitted boundaries,X1865

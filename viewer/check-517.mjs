@@ -54,5 +54,11 @@ for(const {id,visit} of reviews){
  if(id==='Orlop021'){
    assert.equal(sampled.get(id),1)
    assert.equal(visit,'TURBINEEXIT')
- }else if(sampled.has(id))assert(visit?.startsWith('LADDER')||visit==='ENGINEEXIT',id)
+ }else if(id==='Orlop020'){
+   // The ladder passes through the envelope. The two side rooms are
+   // still isolated, so the review opens on the pump-room walk.
+   assert.equal(sampled.get(id),1)
+   assert.equal(visit,'PUMP573')
+   assert(shortcuts.includes('ENGINEEXIT'))
+ }else if(sampled.has(id))assert(visit?.startsWith('LADDER'),id)
 }

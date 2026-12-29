@@ -46,8 +46,9 @@ for(let i=0;i<6;i++){
  const {box:[a,b],strip,access}=spaces.find(o=>o.id===id)
  const datum=strip[0][3]
  assert.equal(datum,-16)
- assert.deepEqual(access,[0,1,2].map(j=>'X'+(264+3*i+j)))
- for(const name of access){
+ const main=[0,1,2].map(j=>'X'+(264+3*i+j))
+ assert.deepEqual(access,i===1?[...main,'X329']:main)
+ for(const name of main){
    const l=links.find(l=>l.id===name)
    const [,s,x]=l.points.find(p=>p[0]==='Orlop')
    assert.equal(l.kind,'proposed')

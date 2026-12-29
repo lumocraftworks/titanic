@@ -12,12 +12,14 @@ In [British inquiry question 19986](https://www.titanicinquiry.org/BOTInq/BOTInq
 
 ## Where the viewer takes you
 
+[Study 574](sprint574.md) moved both ladders in No. 6 forward by 2.65 m. Their former feet at station 37.5156 m would have been inside the after coal store. The table gives the revised stations. The proposed coal pocket access X329 is now recorded against Orlop010.
+
 Each pair starts 7.04 m either side of the centreline. Read port first in each row. Stations increase aft from the forecastle break. All dimensions here describe the model. The ladder rises 5.73 m from −21.35 m to −15.62 m, crossing the atlas plane at −16 m. A horizontal transfer of 1.07 m puts the visitor on a plate 1.72 m wide and 1.84 m long. The atlas assigns it to a G bunker even though it lies about 2.21 m below the nominal G reference of −13.4112 m.
 
 | Reservation | Room | Physical links | Foot s | Landing s | Hold to G IDs | Unresolved proposals |
 |---|---:|---|---:|---:|---|---|
-| Orlop009 | 6 | X1515/16 | 37.5156 | 36.4456 | Hold006 to G016/018 | X215/216 |
-| Orlop011 | 5 | X1517/18 | 42.4388 | 43.5088 | Hold008 to G019/022 | X219/220, X328/329 |
+| Orlop009 | 6 | X1515/16 | 34.8656 | 33.7956 | Hold006 to G016/018 | X215/216 |
+| Orlop011 | 5 | X1517/18 | 42.4388 | 43.5088 | Hold008 to G019/022 | X219/220, X328 |
 | Orlop013 | 4 | X1519/20 | 59.8124 | 60.8824 | Hold010 to G026/028 | X223/224 |
 | Orlop015 | 3 | X1521/22 | 77.1860 | 78.2560 | Hold012 to G029/031 | X227/228 |
 | Orlop017 | 2 | X1523/24 | 94.5596 | 95.6296 | Hold014 to G032/034 | X231/232 |
@@ -29,7 +31,7 @@ Continue 0.87 m along the grating away from the opening to reach a [study 52 cut
 
 On [plate VI](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n322/mode/1up) crop 5,200 × 3,960 at (280, 1440) on the 10,710 × 5,600 scan. Resize to 1,360 pixels wide with bow right. No. 2’s boiler spans approximately columns 778–1038. Its [20 ft length and 15 ft 9 in diameter](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n235/mode/1up) imply about 42.65 pixels per metre horizontally and a consistent 205 pixels vertically. Taking column 548 as J at station 109.0444 m gives a trial station of 109.0444 + (548 − column) / 42.65.
 
-Rung marks near columns 366, 685 and 1123 suggest a ladder forward of No. 1 and flights at **both ends of No. 2** near stations 105.8 and 95.6 m. Only the forward pair is modeled in No. 2. Piping overlaps the rung marks by the pump room. The joint Olympic and Titanic section leaves the ship, side, ash-ejector clearance and exact landing uncertain. At a trial station of 105.89 m and the current ±7.04 m offsets, both feet are clear but a solid ceiling interrupts each ascent at −15.72 m. Resolve the paired bunker boundaries and ladder head before cutting there.
+Rung marks near columns 366, 685 and 1123 suggest a ladder forward of No. 1 and flights at **both ends of No. 2** near stations 105.8 and 95.6 m. Only the forward pair is modeled in No. 2. Piping overlaps the rung marks by the pump room. The joint Olympic and Titanic section leaves the ship, side, ash-ejector clearance and exact landing uncertain. At a trial station of 105.89 m and the current ±7.04 m offsets, both feet are clear but a solid ceiling interrupts each ascent at −15.72 m. The [reconstructed pump room](sprint578.md) sits beneath the coal by J. Neither its door nor the new bunker face establishes a landing above the trial position.
 
 ## Repeating the checks
 

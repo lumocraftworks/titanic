@@ -12,17 +12,17 @@
 
 ## The missing halves of the paired bunkers
 
-On [plate V](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up) crop 4,140 × 1,820 from (4090, 3780) on the 10,940 × 5,600 scan. Resize to 1,390 pixels wide, bow right and port up. D carries coal on the aft side. E, F, G, H and J have coal on **both** sides. The six model reservations extend only aft of each boundary. They omit the five forward halves serving the after ends of boiler rooms 6 through 2.
+On [plate V](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up) crop 4,140 × 1,820 from (4090, 3780) on the 10,940 × 5,600 scan. Resize to 1,390 pixels wide, bow right and port up. D carries coal on the aft side. E, F, G, H and J have coal on **both** sides. The original six reservations in the diagram extended only aft of each boundary. [Study 574](sprint574.md) adds the five forward halves serving the after ends of boiler rooms 6 through 2. The after bunker of No. 5 now contains the proposed coal pocket access X329, at station 54 m and 9 m to starboard.
 
 On the tank-top plan the divisions lie near columns 1322, 1108, 885, 665, 442 and 210 respectively. D to J gives 1,112 pixels over 86.868 m, about 12.8 pixels per metre. At J the port bunker ends near columns 160 and 244 suggest roughly 3.9 m aft and 2.7 m forward. At E columns 1074 and 1141 give about 2.7 m aft and 2.6 m forward. Three pixels represent 0.23 m and the edges step locally. The [inquiry schedule](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) gives about nine feet for a protected passage. Applying that to an entire bunker would miss the paired structure.
 
-At J a swing mark on the passage adjoins the ash ejector. Its opposite side has no equally clear swing. The Orlop drawing labels steam pipe passages at the five pairs. [Plate VI](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n322/mode/1up) shows a pump room beneath coal on the No. 2 side of J. Neither source locates a pedestrian stop inside the upper coal mass. Recheck the pump room, ash ejector, [steam mains](sprint80.md), coal feeds and watertight closures together before moving any wall.
+At J a swing mark on the passage adjoins the ash ejector. Its opposite side has no equally clear swing. The Orlop drawing labels steam pipe passages at the five pairs. [Plate VI](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n322/mode/1up) shows a pump room beneath coal on the No. 2 side of J. Neither source locates a pedestrian stop inside the upper coal mass. See the [revised steam crossings](sprint574.md) and the [pump room service door](sprint578.md) at J. The door serves the machinery beneath the coal.
 
 ## Comparing the reservations with the export
 
-Stations in metres increase aft from the forecastle break. The three proposals per row are a service opening at +2 m and two chutes at ±7 m, all 1.40 m aft of the boundary. Pipe and ER are the model’s lower walking levels at −21.35 m. The doors listed here are fitted inspection features.
+Stations in metres increase aft from the forecastle break. The three original proposals per row are a service opening at +2 m and two chutes at ±7 m, all 1.40 m aft of the boundary. Pipe and ER are the model’s lower walking levels at −21.35 m. The doors listed here are fitted inspection features.
 
-| ID | Ref | Station interval m | Proposed service, chutes | Actual lower pocket doors | Lower level |
+| ID | Ref | Original interval m | Proposed service, chutes | Actual lower pocket doors | Lower level |
 |---|---|---|---|---|---|
 | Orlop008 | D / 6 | 22.1764–24.9196 | X264,265,266 | X1513/14 | Pipe |
 | Orlop010 | E / 5 | 38.6356–41.3788 | X267,268,269 | X1503/04 | ER |

@@ -18,8 +18,8 @@ for A,B in combinations(rooms,2):
 with (out/'clearances.csv').open() as f:hatches=list(csv.DictReader(f))
 rows=[]
 for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
-    deck=LEVELS[level]
-    assert deck==label[0] and level==door['level'] and label==door['label']
+    deck='Hold' if level=='ER' else LEVELS[level]
+    assert deck==label.split(' · ')[0].split()[0] and level==door['level'] and label==door['label']
     s,x=door['s'],door['x']
     assert a-.001<=s<=b+.001 and l-.001<=x<=r+.001 and min(abs(a-s),abs(b-s),abs(l-x),abs(r-x))<.001
     for hatch in hatches:
@@ -47,6 +47,7 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
     if 160<=i<=165 or 366<=i<=370:
         key,_,size=next(q for q in nav['bays558'] if q[1]==i)
         basis=f'Plate IV · {key} · {size} printed places · class unresolved · geometry and furnishings inferred'
+    if i==372:basis='Plate V and VI · auxiliary pump room beneath coal · access fitted'
     if i==371:basis='Plate IV · fan store · independent alley swing · fitted recess and limits · no onward access'
     if 292<=i<=294:basis=WATCH
     if i in (296,297):basis=chart456.watch(i==296)

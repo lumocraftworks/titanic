@@ -10,7 +10,7 @@ import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 
 const meshes=[]
-const bounds=new Box3(new Vector3(-8,-22,36),new Vector3(8,-13,115))
+const bounds=new Box3(new Vector3(-8,-22,31),new Vector3(8,-13,115))
 for(const part of assets){
  const bytes=readFileSync('dist/form/'+part+'.glb')
  const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
@@ -46,6 +46,14 @@ for(const [n,x,s,t] of nav.ladders51){
  assert.equal(link.kind,'ladder')
  assert.deepEqual(link.points,[['Hold',s,x,'ER'],['G',t,x,'Bunker']])
  assert(!link.spaces.includes(row.id))
+ // Each endpoint must remain on its own side of the coal division,
+ // including the shifted No. 6 ladder and the No. 5 pool return.
+ for(const [j,[deck,station,u]] of link.points.entries()){
+   const room=spaces.find(o=>o.id===link.spaces[j])
+   const [a,b,l,r]=room.box
+   assert(room.deck===deck&&a<station&&station<b&&l<u&&u<r,[link.id,room.id])
+ }
+ if(n===6){near(s,34.8656);near(t,33.7956)}
  assert(row.access.every(id=>links.find(l=>l.id===id).kind==='proposed'))
  covered.add(link.id)
  assert.deepEqual(views[shortcuts.indexOf('LADDER'+n+(x<0?'P':'S'))].slice(1,3),[x,-s])

@@ -29,7 +29,7 @@ function surface(name,x,s,h,dy,expected,tol=.001){
  assert(Math.abs(at-expected)<tol,[name,x,s,h,at,expected])
  rays++
 }
-const [K,L]=q.plant.limits,z=q.levels.ER,top=q.keel+7.39
+const [K,L]=q.plant.limits,z=q.levels.ER,top=q.levels.EP
 const sets=nav.hall51
 assert.equal(sets.length,2)
 for(const [i,[x,s,count,w]] of sets.entries()){
@@ -60,8 +60,8 @@ for(const s of [136.52,138.64])for(const x of [-12.46,-11.4]){
  assert(G-top>1.58)
 }
 for(const x of [-11.28,-11.93,-12.58]){
- surface('after.BrineRack.port',x,134.83,top+.28,-1,top+.11)
- surface('after.BrinePump.port',x,134.83,top+.05,1,top+.11)
+ surface('after.BrineRack.port',x,131.47,top+.28,-1,top+.11)
+ surface('after.BrinePump.port',x,131.47,top+.05,1,top+.11)
 }
 for(const s of [136.85,138.19]){
  const x=-13.055,h=floor(x,-s,'i')

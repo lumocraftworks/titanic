@@ -43,7 +43,11 @@ def remember(key,origin,v,f,first,face):
     # Dense B Deck bays otherwise bring four nine-metre blocks into
     # view at once. Keep the same nine-metre reach in the viewer.
     width=5 if tier=='b' else 9
-    group='fit-'+tier+str(floor(origin.y/width))
+    # Keep the faces of Nos. 5 and 4 together in their original packs.
+    # The loader uses measured extents rather than these file labels.
+    cell=floor(origin.y/width)
+    if tier=='fire' and cell in (4,6):cell+=1
+    group='fit-'+tier+str(cell)
     vertices,faces=packs[key[0]][group].setdefault(name,([],[]))
     offset=len(vertices)-first
     vertices.extend(v[first:])

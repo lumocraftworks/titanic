@@ -306,3 +306,4 @@ R36-368,E,3.74,181.42,6.18,170.02,6.18,170.55,15.34,177.7394,0,forward 2.73 m �
 R36-369,E,3.74,181.42,8.47,170.02,8.47,170.55,17.8,177.7394,0,forward 2.73 m → face forward and open N bulkhead door → forward 8.67 m → starboard 4.73 m → face aft and open room door → aft 1.67 m
 R36-370,E,3.74,181.42,7.855,181.825,7.855,181.35,6.105,,3.1416,aft 0.41 m → starboard 4.12 m → face forward and open room door → forward 1.58 m
 R36-371,E,-5.78,147.98,-3.75,150.06,-2.8,150.06,5.84,,3.1416,aft 2.08 m → starboard 2.03 m → face starboard and open room door → starboard 1.73 m
+R36-372,ER,3.15,107.98,2.954,107.98,2.004,107.98,3.48,,-1.5708,port 0.20 m → face port and open room door → port 1.55 m → forward 0.69 m → port 1.04 m

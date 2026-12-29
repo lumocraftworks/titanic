@@ -18,7 +18,10 @@ async function shell(){
  const pane=scene.children.find(o=>o.userData.name==='shell.B.Window.pane')
  const aPanes=scene.children.filter(o=>['shell.Cabin.pane','shell.A.Front.pane'].includes(o.userData.name))
  const meshes=scene.children.filter(o=>['shell.chalk','shell.deck'].includes(o.userData.name))
- for(const mesh of [...meshes,pane,...aPanes]){
+ // Machinery partitions and floors are exported as independent shell
+ // batches. Keep them out of passenger-room enclosure tests.
+ const plant=scene.children.filter(o=>/^shell\.(MachineryRoom|BunkerEnd574|PumpRoom\d+)\.(chalk|port)$/.test(o.userData.name))
+ for(const mesh of [...meshes,...plant,pane,...aPanes]){
    mesh.material.side=DoubleSide
    mesh.geometry.boundsTree=new MeshBVH(mesh.geometry)
    mesh.raycast=acceleratedRaycast
@@ -26,7 +29,8 @@ async function shell(){
  return (x,h,s,dx,dy,ds,limit,sideLight=false)=>{
    const ray=new Raycaster(new Vector3(x,h,s),new Vector3(dx,dy,ds),0,limit)
    ray.firstHitOnly=true
-   const d=ray.intersectObjects(meshes)[0]?.distance
+   const d=ray.intersectObjects(sideLight==='ER'?plant:meshes)[0]?.distance
+   if(sideLight==='ER')return d
    if(d!=null||!sideLight)return d
    if(sideLight==='A')return ray.intersectObjects(aPanes,false)[0]?.distance
    const glass=ray.intersectObject(pane,false)[0]
@@ -130,13 +134,21 @@ export async function inventory(atlas){
    const fixtures=deck==='A'?[]:lower?furniture.filter(([K,X,S])=>K===k&&contains(X,S)):
      [...nav.midFit,...nav.forwardFit,...nav.fit392].filter(([label,,X,S])=>label===name&&X>=l&&X<=r&&S>=a&&S<=b)
        .map(([,type,X,S,w,d])=>[k,X,S,w,d,type])
+   if(k==='ER'&&/auxiliary pump room/i.test(name)){
+     // The drive bed and pipes share one collision envelope.
+     const bed=nav.obstacles.find(([level,A,B,L,R])=>level==='ER'&&A>a&&B<b&&L>l&&R<r&&B-A>.7&&R-L>1)
+     if(bed){
+       const [,A,B,L,R]=bed
+       fixtures.push([k,(L+R)/2,(A+B)/2,R-L,B-A,'duplex pump'])
+     }
+   }
    if(!fixtures.length&&/room|berth|cabin|quarters|[AB]-\d/i.test(name))flags.push('Furniture unverified')
    if(!clear(dx,-ds,k))flags.push('Threshold review')
    // Cardinal rays through points away from the registered door. Open
    // connections and non-shell finishes can also explain an absent hit.
    const bank=!lower&&room.outline?.length===8&&nav.midRooms.some(([n])=>n===name)
    const miss=([X,S,u,v,force=false])=>(force||Math.hypot(X-dx,S-ds)>.6)&&
-     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38,deck==='A'?'A':bank&&Math.abs(X)>13&&u!==0)==null
+     hit(X-.18*u,h+1.2,S-.18*v,u,0,v,.38,k==='ER'?'ER':deck==='A'?'A':bank&&Math.abs(X)>13&&u!==0)==null
    const probes=[[l,s,-1,0],[r,s,1,0],[x,a,0,-1],[x,b,0,1]]
    // The port aisle opens into the watch. Test the shoulder and the
    // actual room perimeter instead of treating the box seam as a wall.
@@ -184,8 +196,8 @@ export async function inventory(atlas){
                  [hand*8.85,(ds+divider)/2,-hand,0,true])
    }
    if(probes.some(miss))flags.push('Wall review')
-   if(hit(x,h+1.45,s,0,1,0,2.45)==null)flags.push('Ceiling review')
-   if(hit(x,h+.16,s,0,-1,0,.34)==null)flags.push('Floor review')
+   if(hit(x,h+1.45,s,0,1,0,2.45,k==='ER'?'ER':false)==null)flags.push('Ceiling review')
+   if(hit(x,h+.16,s,0,-1,0,.34,k==='ER'?'ER':false)==null)flags.push('Floor review')
    for(const [i,[,X,S,w,d]] of fixtures.entries()){
      if(!(id==='R36-209'?fits460(X,S,w,d):contains(X,S,w,d,.02))||
         fixtures.slice(i+1).some(([,U,V,W,D])=>Math.abs(U-X)<(w+W)/2-.02&&Math.abs(V-S)<(d+D)/2-.02)){
@@ -193,7 +205,7 @@ export async function inventory(atlas){
        break
      }
    }
-   const grade=/^R36-(339|34[0-9]|35[0-2])$/.test(id)?'Titanic comparison · cabin fit estimated':
+   const grade=k==='ER'?'Machinery plan · room and drive fitted':/^R36-(339|34[0-9]|35[0-2])$/.test(id)?'Titanic comparison · cabin fit estimated':
      id==='R36-209'?'Inquiry · 44 seamen · tier positions estimated':
      /^R36-21[0-4]$/.test(id)?'Comparative E · sanitary equipment estimated':
      ['R36-337','R36-338'].includes(id)?'Comparative G · wash place proposed':

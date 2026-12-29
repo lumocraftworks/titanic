@@ -130,7 +130,8 @@ def build(q,nav,batches):
     # the 1911 description. The inquiry distinguishes their driving pumps.
     for number,a,b,mid,length,xs in nav['boilerBanks']:
         if number==1:continue
-        s=b-(2.17 if number==6 else .72)
+        c=b
+        s=c+.48
         for hand in (-1,1):
             d=item('AshEjector',hand*5.86,s,.94,1.02)
             d.box('iron',0,0,0,.84,.84,.12,True)
@@ -142,4 +143,4 @@ def build(q,nav,batches):
             for z in [1.27,2.5]:
                 d.rod('buff',(0,-.39,z),(0,-.39,z+.067),.15,True,16)
         if number in [2,4,6]:
-            direct('BallastBilge',-3.66,s,12,18,14)
+            direct('BallastBilge',-3.66,c-.47,12,18,14)

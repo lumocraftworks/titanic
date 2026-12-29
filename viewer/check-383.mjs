@@ -8,6 +8,18 @@ import {doorSystem} from './doors.js'
 const decks=JSON.parse(readFileSync('dist/form/decks.json'))
 const prefix='amidships-deck-'
 const select=(h,s)=>deckPieces(decks,'amidships',h,undefined,s)
+// Machinery door batches keep their labels across the vertical split.
+const lower=prefix+'lower'
+const pumpGLB=readFileSync('dist/form/'+lower+'.glb')
+const members=JSON.parse(pumpGLB.toString('utf8',20,20+pumpGLB.readUInt32LE(12))).nodes.map(n=>n.name)
+for(const name of ['LowerLeaf.deck','LowerLeaf.iron','FixedJamb.LowerLeaf.chalk','FixedJamb.LowerLeaf.iron']){
+ assert(members.includes('amidships.'+name),name)
+}
+for(const eye of [1.15,1.65]){
+ assert(select(floor(3.15,-107.98,'ER')+eye,107.98).includes(lower))
+ assert(select(floor(0,-107.98,'E')+eye,107.98).includes(lower))
+ assert(!select(floor(0,-107.98,'B')+eye,107.98).includes(lower))
+}
 let faces=0
 for(const [name,[lo,hi,a,b]] of Object.entries(decks.amidships)){
  if(a==null)continue

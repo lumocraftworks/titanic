@@ -51,11 +51,25 @@ def build(ctx):
         assert min(g(x,s) for x in (l,r) for s in (a,b))>ceiling+.035+.085
         plate('chalk',a,b,l,r,ceiling,.035)
     # Local boundaries. Do not infer a connection to the specie room.
-    wall(FORE,FORE+.06,INNER,OUTER,ceiling)
+    # 577. The mail room extends past the hatch up to C. Its forward
+    # inboard boundary runs straight along the specie room and No. 3.
+    from mailreturn530 import A as return_fore, H as return_height
+    c,side,wing=6.72,3.048,8.40
+    for a,b,l,r in [(c,FORE,side,wing),(FORE,return_fore,side,INNER)]:
+        nav['areas'].append(['Mail',a,b,l,r])
+        plate('deck',a,b,l,r,-.07,.07)
+        plate('chalk',a,b,l,r,ceiling,.035)
+    wall(c,c+.06,side,wing,ceiling)
+    wall(c+.06,return_fore,side,side+.06,ceiling)
+    wall(c+.06,FORE,wing-.06,wing,ceiling)
+    wall(FORE,FORE+.06,wing-.06,OUTER,ceiling)
+    # Downstand against the lower ceiling of the centreline return.
+    plate('chalk',return_fore-.04,return_fore,side,INNER,return_height,ceiling-return_height)
+    nav['mail577']=[[X,14.92,'Mail'],[X,12.64,'Mail'],[3.61,12.64,'Mail'],
+                    [3.61,7.46,'Mail'],[7.5,7.46,'Mail'],[7.5,14.92,'Mail']]
+    nav['lowerPaths'].append(nav['mail577'])
     wall(AFT-.06,AFT,INNER,OUTER,ceiling)
-    from mailreturn530 import A as return_fore
     wall(FORE+.06,AFT-.06,OUTER-.06,OUTER,ceiling)
-    wall(FORE+.06,return_fore,INNER,INNER+.06,ceiling)
     # Narrow voids on the flanks of the enclosed flight are inaccessible.
     # Chamfered lower supports stay above the cargo roof.
     wall(A,B,L,4.445,ceiling)
@@ -63,7 +77,6 @@ def build(ctx):
     wall(B,B+.06,L,R,ceiling)
     # Preserve the narrow boxed flank beside the mail flight. The new
     # opening into the sorting aisle begins on either side of this bay.
-    from mailreturn530 import H as return_height
     plate('chalk',A,B,INNER,INNER+.04,0,return_height)
     plate('chalk',A,B,INNER+.04,L,0,ceiling)
     nav['obstacles'].append(['Mail',A,B,INNER,L])

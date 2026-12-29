@@ -21,6 +21,7 @@ def build(q,nav,batches):
     start=q.crew37['end']+q.crew37['bunker']
     assert z==q.levels['Pipe'] and list(q.plant['limits'])==[s for _,s in GATES[-3:]]
     from bunker51 import pockets,ladders
+    from bunker574 import DEPTH,forward
     nav['ladders51']=[]
     nav['boilerBanks']=[]
     nav['plantGates']=[]
@@ -55,7 +56,7 @@ def build(q,nav,batches):
         nav['areas'].append(['ER',a,b,-walk,walk])
         panel(a,b,-half,half,-.12,.12,'port')
         # Split each overhead at the ladder openings.
-        holes=[(GATES[0][1]-9*FT-1.12),*[u+1.06 for _,u in GATES[:5]]] if H==5.63 else []
+        holes=[(GATES[0][1]-9*FT-DEPTH-1.12),*[u+1.06 for _,u in GATES[:5]]] if H==5.63 else []
         cuts=sorted({a,b}|{s+v for s in holes for v in [-.62,.62] if a<s+v<b})
         if a<O<b:
             from flat570 import pocket
@@ -100,10 +101,14 @@ def build(q,nav,batches):
         a=GATES[i-1][1] if i else start
         b=s-9*FT if i<5 else s
         if i<5:
+            station=start+1.94+int(b-DEPTH-start-1.94)
+            forward(nav,part,b,lane,breadth(station)-.045,6-i)
             cross(b,lane,1.5,13.46,5.63)
             pockets(q,nav,batches,b,s,lane,.79,5-i)
         length=(20 if i<5 else 11.75)*FT
-        mid=(a+b)/2
+        # Refit the double-ended boilers between their firing aisles.
+        if i<5:b-=DEPTH
+        mid={0:31.01,2:65.17}.get(i,(a+b)/2)
         centres=[-7.78,-2.78,2.78,7.78] if not i else [-10.82,-lane*2,0,lane*2,10.82]
         if i==1:centres=[-10.36,-5.49,0,5.49,10.36]
         nav['boilerBanks'].append([6-i,a,b,mid,length,centres])

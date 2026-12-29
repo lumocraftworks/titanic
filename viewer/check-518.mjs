@@ -66,12 +66,12 @@ function plane(x,s,asset,h,tolerance=.003){
 plane(X,B+.05,'shell.deck',floor(X,-B-.05,'g'))
 // 530 removes part of the inboard wall. The lining behind the flight
 // stays closed, with open communication forward and aft of the casing.
-for(const [s,blocked] of [[12.9,true],[14.92,false],[17.32,true],[19.1,false]]){
+for(const [s,blocked] of [[12.9,false],[14.92,false],[17.32,true],[19.1,false]]){
  const at=new Vector3(3.84,LO+1.25,s)
  const hits=new Raycaster(at,new Vector3(1,0,0),0,.50).intersectObjects(objects,false)
  assert.equal(hits.length>0,blocked,'mail casing at '+s)
  assert.equal(clear(4.03,-s,'Mail'),!blocked)
- if(!blocked)plane(3.94,s,'shell.MailReturn530.deck',LO)
+ if(!blocked)plane(3.94,s,s<13.42?'shell.MailHold518.deck':'shell.MailReturn530.deck',LO)
 }
 for(const [x,s] of [[X,14.92],[7.5,14.92],[7.5,20.75]]){
  plane(x,s,'shell.MailHold518.deck',LO)

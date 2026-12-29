@@ -641,8 +641,8 @@ X327,proposed,Provisions handling,inferred,,G052 Orlop022,1,G,169,-6,
 X327,proposed,Provisions handling,inferred,,G052 Orlop022,2,Orlop,169,-6,
 X328,proposed,Stores manhole,inferred,,G022 Orlop011,1,G,51,6,
 X328,proposed,Stores manhole,inferred,,G022 Orlop011,2,Orlop,51,6,
-X329,proposed,Coal pocket access,inferred,,G024 Orlop011,1,G,54,9,
-X329,proposed,Coal pocket access,inferred,,G024 Orlop011,2,Orlop,54,9,
+X329,proposed,Coal pocket access,Plate V · coal storage here · access remains speculative,,G024 Orlop010,1,G,54,9,
+X329,proposed,Coal pocket access,Plate V · coal storage here · access remains speculative,,G024 Orlop010,2,Orlop,54,9,
 X330,hatch,Tank inspection access,inferred,,F027 G025,1,F,48,12.65,
 X330,hatch,Tank inspection access,inferred,,F027 G025,2,G,48,12.65,
 X331,proposed,No. 1 hold ladder,inferred,,B001 Hold002,1,B,-13.75,1.8136,
@@ -1842,10 +1842,10 @@ X1511,door,Bunker 1 port,model · coal access inferred,0.94,Hold015,1,Hold,110.4
 X1512,door,Bunker 1 starboard,model · coal access inferred,0.94,Hold015,1,Hold,110.416,3.584,ER
 X1513,door,Bunker 6 port,model · coal access inferred,0.94,Hold005,1,Hold,23.548,-2.48,Pipe
 X1514,door,Bunker 6 starboard,model · coal access inferred,0.94,Hold005,1,Hold,23.548,2.48,Pipe
-X1515,ladder,No. 6 port inspection landing,model · partial escape · landing inferred,0.64,Hold006 G016,1,Hold,37.5156,-7.04,ER
-X1515,ladder,No. 6 port inspection landing,model · partial escape · landing inferred,0.64,Hold006 G016,2,G,36.4456,-7.04,Bunker
-X1516,ladder,No. 6 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold006 G018,1,Hold,37.5156,7.04,ER
-X1516,ladder,No. 6 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold006 G018,2,G,36.4456,7.04,Bunker
+X1515,ladder,No. 6 port inspection landing,model · partial escape · landing inferred,0.64,Hold006 G016,1,Hold,34.8656,-7.04,ER
+X1515,ladder,No. 6 port inspection landing,model · partial escape · landing inferred,0.64,Hold006 G016,2,G,33.7956,-7.04,Bunker
+X1516,ladder,No. 6 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold006 G018,1,Hold,34.8656,7.04,ER
+X1516,ladder,No. 6 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold006 G018,2,G,33.7956,7.04,Bunker
 X1517,ladder,No. 5 port inspection landing,model · partial escape · landing inferred,0.64,Hold008 G019,1,Hold,42.4388,-7.04,ER
 X1517,ladder,No. 5 port inspection landing,model · partial escape · landing inferred,0.64,Hold008 G019,2,G,43.5088,-7.04,Bunker
 X1518,ladder,No. 5 starboard inspection landing,model · partial escape · landing inferred,0.64,Hold008 G022,1,Hold,42.4388,7.04,ER
@@ -2214,3 +2214,4 @@ X1862,door,E Deck · Turbine casing to electrical store,Plate IV · casing to el
 X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,1,Hold,143.23,-1.08,ER
 X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,2,E,143.23,-2.13,E
 X1864,door,E Deck · Fan store,"Plate IV · fan store to working alley · recess, size and hand fitted",0.765,E015 E067,1,E,150.06,-2.8,E
+X1865,door,Hold · No. 2 auxiliary pump room,Plate V · passage swing at J · width and hinge fitted,0.765,Hold014 Hold023,1,Hold,107.98,2.004,ER

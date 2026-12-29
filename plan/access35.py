@@ -1,7 +1,7 @@
 """Classify plan gaps and measure route proximity for every registered access point."""
 from collections import Counter,defaultdict
 import csv,json,math,subprocess
-from access import hold521
+from access import hold521,orlop573
 from coverage34 import atlas,routes,hits,root,out,LEVELS
 levels={**LEVELS,'C':'C','ER':'Hold','EP':'Hold'}
 # Join traces only near the same named floor. Never join at intervening
@@ -30,7 +30,7 @@ for i,line in enumerate(routes):
             continue
         d='B' if k=='W' and s<0 else levels[k]
         if k=='Pipe' and hold521(x,s):d='Hold'
-        if k=='EP' and s>158:d='Orlop'
+        if k=='EP' and orlop573(x,s):d='Orlop'
         cell=k,round(x*10),round(s*10)
         other=cells.setdefault(cell,i)
         if other!=i:parent[find(i)]=find(other)

@@ -1,16 +1,16 @@
 family,baseline_br,local_trial_saved,combined_trial_saved
-Furnace92,119344,22060,26586
+Furnace92,118828,21968,25495
 Cabin,2077072,14669,59932
 ForwardLeaf,36568,14472,14472
 Shell / Fixed,67774,14320,14320
-LowerLeaf,146764,13251,14935
+LowerLeaf,147660,13486,15360
 Fixed,48230,12983,13742
 Dresser392,129049,12955,9620
 PassengerTable,23950,12733,14027
 Bed382,119044,12304,16639
 Accommodation.Bed.B,277395,12277,15257
 Dining25,72298,10220,10220
-Pressure96,179400,9895,12837
+Pressure96,180341,8770,12293
 MidLeaf,51486,8721,10309
 PlantMain,50720,8526,8526
 PassageTrim,34634,7228,6268
@@ -23,10 +23,11 @@ PressLeaf,28029,5530,5058
 Grid172,25662,4990,4990
 Accommodation.Press.C,20961,4602,4278
 HallDuplex,45715,4596,4596
-BoilerFeed64,40332,4549,4878
 Panel55,47002,4470,5597
-AshEjector,18274,4387,5406
+BoilerFeed64,40245,4462,4752
+AshEjector,18373,4376,5348
 Seamen171,41928,4293,6589
+Boiler,21458,4277,4691
 Dresser195,71739,4269,5912
 PlantTurbine,38301,4134,4134
 Accommodation.Sofa.B,45749,4105,5412
@@ -36,20 +37,19 @@ Salon.Settee,60656,3762,3762
 Shell / Portable,12284,3758,3758
 Field132,29366,3708,3708
 Salon.Column,8716,3684,3138
-SteamRange76,13004,3611,4031
-Boiler,21520,3553,3882
 CrewLeaf,11084,3445,3445
-FixedJamb.LowerLeaf,33092,3429,4882
 Ratlines,20296,3342,3342
+FixedJamb.LowerLeaf,33272,3315,4992
+SteamRange76,12920,3234,3710
 SecondFit364,24461,3229,4977
-Drive84,16590,3180,3359
+Drive84,16627,3189,3369
 AuxSet372,21872,3153,3153
+BallastBilge,22583,3082,5403
 Port244.F,89866,2911,3394
 Parlour.Bed,44855,2843,10932
 Sideboard258,42287,2842,1384
 QuarterLeaf,12966,2825,2825
 Second.Dado,16629,2763,2763
-BallastBilge,22846,2738,4612
 Weir185,25590,2714,3144
 Detail.DoorTrim.ForwardLeaf,40474,2677,2677
 Accommodation.Bed.T,45010,2641,3615
@@ -62,25 +62,24 @@ Exercise.Cycle,22303,2515,2515
 RestaurantSideboard,6776,2513,2513
 FixedJamb.MidLeaf,11959,2446,2880
 SaloonGuide,32921,2424,4008
-Shell / LowerLeaf,9544,2387,2387
+Shell / LowerLeaf,9582,2397,2397
 Shell / Aerial,21237,2360,2360
 Detail.WinchBearings,6033,2355,2355
 CableEngine,23593,2317,2317
 Detail.Hatch2,9611,2288,2288
 CabinSettee63,62336,2277,6417
+Smokebox92,32047,2274,5321
 ShaftRun,22582,2251,2251
 Wardrobe43,31633,2241,5092
 Rollers,25664,2223,2223
 Accommodation.Basin.B,283632,2222,14667
 Detail.Hatch1,3918,2146,2146
 Crank113,14119,2098,2098
-Level96,71991,2096,8612
 LadderGuard366,6882,2081,2081
 Circulator,22907,2078,2078
 Portable,5500,2064,2064
 Change68,15211,2031,2031
 Second.CardTable,8662,2021,2021
-Wing201,6336,1949,1949
 FixedJamb.ForwardLeaf,7104,1918,1918
 Shell / HouseJamb,6273,1916,1916
 Gallery,11827,1913,2801
@@ -88,7 +87,9 @@ Detail.Wicker,17428,1912,1912
 Second.WritingTable,7686,1907,1907
 Seats,7783,1905,1905
 30 ft boat framing,25124,1829,11090
+Wing201,7016,1827,1827
 Detail.Hatch3,8670,1817,1817
+Level96,72009,1817,8234
 SteeringEngine,15858,1813,1813
 Protection140,33281,1800,1800
 Port244.D,76185,1771,1977
@@ -98,7 +99,6 @@ RestaurantService,23421,1741,1741
 Inboard368,9557,1724,1724
 Detail.DoorTrim.CrewLeaf,10984,1709,1709
 DualAir,8229,1637,1637
-Smokebox92,32088,1637,4465
 Detail.CoverStrip,25332,1616,1616
 Joinery248,10696,1605,1605
 Berth416,13673,1600,1600
@@ -118,8 +118,8 @@ Cabinet386,9717,1468,3008
 StayFeet,59856,1440,1440
 Seat189,7035,1429,1429
 D324Tub,13529,1414,1414
-Trunk80,2812,1414,1781
 Capstan,3585,1413,1413
+Trunk80,2810,1411,1777
 Feeder64,8679,1409,1409
 DiningLights,16429,1406,1406
 CourtEntry,5833,1395,1395
@@ -153,6 +153,7 @@ Gallery55,4930,1151,1151
 CrewLadder,2367,1140,1140
 Bearing122,9042,1128,1805
 Detail.Sockets.172,1837,1125,1125
+Duplex578,8043,1109,1109
 Thrust87,3948,1101,1101
 KitchenDresser,2241,1099,1099
 Shell / SteamWinch,5018,1076,1076
@@ -176,7 +177,7 @@ Napier,1962,927,927
 SteeringTrain,29059,926,926
 GateGuide,1781,913,1184
 Shell / GrandEntrance,4032,907,907
-Shell / FiringLadder,3853,902,902
+Shell / FiringLadder,3853,906,906
 Accommodation.WC.B,6857,897,2106
 Voltmeter136,9336,896,896
 SternCapstan,3483,891,891
@@ -229,6 +230,7 @@ D361Washstand,8334,724,724
 Detail.ScreenAngle.7,3002,724,724
 Detail.Lift.e,50977,722,722
 CrewEdge170,10050,718,1581
+PlantFrames,4082,716,716
 Detail.Brake.1,16057,713,713
 WashMount131,4165,708,708
 Shell / CoalPocket,2025,706,706
@@ -237,7 +239,6 @@ Second.ServiceDresser,2054,700,700
 D324Basinstand,2332,699,699
 Entrance.A,4473,696,758
 FixedJamb.CrewLeaf,3025,695,695
-PlantFrames,4019,693,693
 TrunkRibs,1176,692,692
 D363Basin,4807,689,689
 Detail.Brake.2,16063,688,688
@@ -426,7 +427,6 @@ Exercise.Shelves,664,341,341
 Entrance,771,340,340
 EmergencyStop76,2395,339,339
 Shell / Docking,11545,339,339
-BrinePump,2720,337,337
 Galley.ShopBench,8839,337,890
 Detail.Quadrant.Davit.01.1,2967,335,335
 Heater183,9165,335,335
@@ -443,6 +443,7 @@ ShelterStringer,4254,323,323
 Detail.Quadrant.Davit.07.1,3097,322,322
 Parlour.TeaTable,1795,322,322
 Salon.Overmantel,8138,320,522
+BrinePump,2661,319,319
 Detail.Quadrant.Davit.07.-1,3044,319,319
 Detail.Tackle.Davit.03.1,5558,318,318
 FixedJamb.GrandSide,1688,318,814
@@ -610,6 +611,7 @@ GymAft,3381,192,192
 Shell / Recess,2445,190,190
 Shell / B.FrontDoor.pane,523,189,189
 Detail.EaveShoe,13900,188,188
+BrineHeader64,2242,187,187
 Detail.Instruments,3233,187,187
 Detail.Stair.29,4770,187,187
 Exercise.Horse,4899,187,187
@@ -642,7 +644,6 @@ Detail.Sockets.-9,1476,169,169
 Exercise.Camel,4858,169,169
 Detail.Quadrant.Davit.02.-1,2861,168,168
 Shell / Grand.Guard.afterB,15466,168,168
-Sleeve80,22175,168,531
 AftEdge159,3394,167,167
 CafeTrellis,19299,165,165
 Detail.Stair.58,24698,165,165
@@ -720,7 +721,6 @@ ServiceBox,1796,115,115
 Detail.Controls.Cargo.4.S,31898,114,114
 Detail.Stair.81,4472,114,114
 Detail.Tackle.Davit.04.-1,5642,113,113
-BrineHeader64,2153,112,112
 Detail.Gunwale.Boat.02,8716,112,112
 Cargo.4.P,10554,111,111
 RoofLadder,621,109,109
@@ -846,7 +846,6 @@ FixedJamb.LampRoom,350,46,46
 Detail.Tackle.Davit.02.-1,5656,45,45
 FixedJamb.GrandService,332,45,45
 Shell / Hold1,7582,45,45
-Shell / MailHold518,1668,45,45
 Shell / Rise565,223,45,45
 Detail.Quadrant.Davit.02.1,2901,44,44
 D326Washstand,12185,43,43
@@ -864,7 +863,6 @@ Boat.01,11833,39,39
 FixedJamb.ParkDoor,430,39,39
 Shell / Grand.Centre.d,2884,39,39
 Detail.Quadrant.Davit.15.1,3186,38,38
-BrineRack,1990,37,37
 GymEntry,1929,37,37
 Detail.Stair.19,6193,36,36
 InnerLeaf326,3445,36,36
@@ -989,6 +987,7 @@ Cargo.5.S,11746,0,0
 chalk,56037,0,0
 Coal,5902,0,0
 Cold208,11396,0,0
+Cold573,912,0,0
 Cradle.C,823,0,0
 Cradle.D,818,0,0
 D346Dressingtable,1332,0,0
@@ -1262,6 +1261,7 @@ Shell / LoadScale,1992,0,0
 Shell / LobbyLeaf,7099,0,0
 Shell / LobbyLeaf.pane,687,0,0
 Shell / Lounge,222,0,0
+Shell / MailHold518,1431,0,0
 Shell / MainWheel,9325,0,0
 Shell / Mushroom.0,2310,0,0
 Shell / Mushroom.1,2315,0,0
@@ -1276,6 +1276,7 @@ Shell / PeakRoof562,7548,0,0
 Shell / PoolFlat,964,0,0
 Shell / port,321,0,0
 Shell / Port.Sirocco,3216,0,0
+Shell / PumpRoom578,641,0,0
 Shell / Reading,107,0,0
 Shell / Reading.Sirocco,3279,0,0
 Shell / Registry,3563,0,0
@@ -1317,6 +1318,7 @@ TeaTable242,17325,0,0
 Third.Table,8511,0,0
 WarpRack,12594,0,0
 WashSeat458,238,0,0
+BrineRack,1792,-1,-1
 Detail.Steering71,1358,-1,-1
 Detail.Stair.100,4880,-3,-3
 Detail.Stair.69,4701,-3,-3
@@ -1350,6 +1352,7 @@ Detail.Tackle.Davit.01.1,5771,-16,-16
 Lounge,1164,-16,-16
 Detail.Stair.114,4700,-17,-17
 Detail.Stair.72,4948,-17,-17
+AirOutlet76,6870,-18,235
 CasingBasin180,7946,-21,-21
 Detail.Port244.G,29083,-22,614
 Detail.Quadrant.Davit.16.-1,3178,-22,-22
@@ -1369,7 +1372,6 @@ E444Washstand,7759,-30,-30
 A.Door,2563,-31,-31
 D360Washstand,5433,-31,-31
 Butts,132187,-32,-73
-AirOutlet76,6852,-33,210
 Detail.Craft.Detail.Stair.59,11714,-33,-33
 Detail.Sockets.-6,1393,-34,-34
 ThirdSide,3884,-36,-36
@@ -1452,10 +1454,10 @@ FoldedMid,1333,-137,-137
 Detail.SashHardware.6,4744,-139,-139
 BathLeaf363,4777,-145,-145
 Grand.Panels.7,1233,-147,-147
-HallRecess,4694,-153,-153
 Detail.Stair.05,5656,-157,-157
 GalleryStair64,1990,-159,-159
 Grand.Centre.C,11827,-159,-159
+HallRecess,4670,-162,-162
 Detail.DoorTrim.B.FrontDoor,2675,-166,-166
 Racquets.Rail,12840,-167,-167
 Reading,681,-167,-167
@@ -1479,6 +1481,7 @@ DiningFrame,3831,-205,-205
 Rack181,6448,-206,219
 PaintRack200,1033,-212,-212
 Second.DiningLight,2317,-214,-214
+Shell / BunkerEnd574,1094,-216,-216
 Shell / StoreFlight516,2024,-221,-221
 Detail.Stair.84,5692,-225,-225
 PantryPipes,6750,-233,-233
@@ -1540,6 +1543,7 @@ Detail.Stair.20,5707,-376,-376
 Third.Frame,1240,-377,-377
 Second367Wardrobe,1545,-388,-388
 StairLight,679,-390,-390
+Order96,37113,-392,631
 Detail.Hatch5,4921,-395,-395
 Rivets.S.15,3899,-395,-395
 Gland109,4021,-396,-396
@@ -1647,16 +1651,15 @@ Detail.Stair.110,4450,-689,-689
 Rivets.P.3,5574,-708,-708
 Detail.Stair.111,4415,-713,-713
 D360Berth,3185,-721,-721
+FiringLadder,5547,-723,-331
 Detail.Gunwale.Boat.04,8807,-729,-729
 Rivets.P.8,8787,-729,-729
-FiringLadder,5511,-730,-367
 Rivets.S.9,7052,-732,-732
 Detail.Gunwale.Boat.03,8776,-752,-752
 Baths.Cairo screen,9377,-764,-764
 Detail.Stair.15,4131,-773,-773
 Detail.Stair.101,4968,-774,-774
 CaneBinding242,30984,-775,-775
-Order96,36889,-787,812
 Rivets.S.4,6159,-790,-790
 Detail.Stair.16,4021,-810,-810
 Rivets.P.9,7119,-810,-810
@@ -1687,7 +1690,7 @@ Steward170,23440,-1052,-480
 Detail.Stair.17,4379,-1065,-1065
 Detail.Oars.Boat.12,7760,-1072,-1072
 Second.PictureWindow,6530,-1072,-1072
-Shell / MachineryRoom,6599,-1075,-1075
+Shell / MachineryRoom,6625,-1088,-1088
 Coupling109,2551,-1102,-1102
 CabinLocker63,14063,-1111,2929
 Detail.Stair.12,4150,-1131,-1131
@@ -1769,6 +1772,7 @@ Rack386,52120,-2753,284
 Detail.Planter,37122,-2831,-2831
 Detail.Chairs.98,14365,-3052,-3052
 Cooling64,22526,-3065,-3065
+Sleeve80,23990,-3088,-2816
 Third.Wall bench,35277,-3172,-3172
 Salon.Card240,26218,-3224,-3224
 Detail.Chairs.103,14495,-3362,-3362
@@ -1801,5 +1805,5 @@ ThirdBerth59,170774,-9446,3363
 PermanentBerth496,49790,-10538,-9690
 A.Wire.Lower,67827,-11998,-11998
 RoomLeaf,155187,-13289,-18096
-Detail.DoorTrim.LowerLeaf,179790,-27412,-25514
+Detail.DoorTrim.LowerLeaf,180746,-27424,-25311
 CabinBunk63,275326,-52297,-43670

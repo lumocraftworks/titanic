@@ -31,7 +31,7 @@ visits['Orlop022'] = 'PROVISION516'
 visits['Hold020'] = 'SHAFT122'
 visits['Orlop002'] = 'GRATE528P'
 visits['Orlop008'] = 'COAL'
-visits['Orlop020'] = 'ENGINEEXIT'
+visits['Orlop020'] = 'PUMP573'
 visits['Orlop021'] = 'TURBINEEXIT'
 for n in range(1, 7):
     visits[f'Orlop{21-2*n:03}'] = f'LADDER{n}P'
@@ -44,7 +44,7 @@ for n in range(1,7):
         f'Both ladders pass the Orlop height in boiler room {n}. No intermediate landing has been identified.')
     checks[f'Orlop{20-2*n:03}']=(535,'Coal storage',
         f'The model has two lower inspection pockets for bunker {n}. No walk at Orlop height is confirmed.')
-checks['Orlop020']=(532,'Engine gallery','The lower controls gallery is reachable. The upper wing platform still needs a measured section.')
+checks['Orlop020']=(573,'Port refrigeration wing','The Orlop pump and evaporator rooms have separate inspection walks. Their entrances and the climb from the engine floor remain unlocated.')
 checks['Orlop021']=(532,'Turbine escape','The climb to E is documented. The ladder is fitted and the exit from the electrical store remains conjectural.')
 checks['Hold020']=(540,'Port shaft escape','The port tunnel is isolated. Near N the passage lining blocks the trial route. At O the revised brine bank clears the trial casing. The intervening decks still have no proved opening.')
 checks['Lower002']=(541,'Cargo access','The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established.')

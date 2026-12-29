@@ -37,8 +37,8 @@ for(const [n,,,mid,length,xs] of nav.boilerBanks){
    const x=xs[Math.floor(xs.length/2)]
    for(const offset of [-.127,0,.127])assert(end.some(([part,X,V,H])=>part.includes('Order96.chalk')&&near(V,s-sign*.232)&&near(Math.hypot(X-x-offset,H-3.406),.047)))
    receivers++
-   // Cross the working face in both directions at a metre off the plate.
-   const pos={x:x-sign*1.992,y:sign-s,level:'ER'}
+   // Cross the working face in both directions at one metre, or 750 mm in the shortened No. 6 aisles.
+   const pos={x:x-sign*1.992,y:sign*(n===6?.75:1)-s,level:'ER'}
    for(const dir of [1,-1]){
      for(let j=0;j<100;j++)move(pos,dir*sign*.03935,0)
      assert(near(pos.x,x+sign*(dir===1?1.943:-1.992)),[n,s,pos.x])

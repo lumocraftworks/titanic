@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 415" role="img" aria-labelledby="t d">
+<title id="t">Cabin doors, trim and tables</title>
+<desc id="d">Encoding all three families in the aft cabin file saves 9006 bytes. A two-shape dictionary can save a further 291 bytes if used across three downloads.</desc>
+<rect width="920" height="415" fill="#f7f4ec"/>
+<g font-family="sans-serif" fill="#1b3945" font-size="19">
+<text x="32" y="42" font-size="25" font-weight="bold">Aft cabins · bytes saved against the 240,727-byte file</text>
+<text x="32" y="96">Tables only</text>
+<text x="32" y="145">Doors, trim and tables</text>
+<path fill="#607f8b" d="M270 72h453v31H270z"/>
+<path fill="#126458" d="M270 121h540v31H270z"/>
+<text x="734" y="95">7,552</text><text x="821" y="144">9,006</text>
+<path d="M32 185H888" stroke="#93a3a8"/>
+<text x="32" y="225" font-size="25" font-weight="bold">If three downloads use the same two table shapes</text>
+<path fill="#126458" d="M32 248h259v42H32z"/><path fill="#355b6f" d="M291 248h398v42H291z"/><path fill="#885635" d="M689 248h64v42H689z"/>
+<g fill="white"><text x="46" y="276">Aft cabins 518</text><text x="308" y="276">Lower bridge 796</text><text x="704" y="276">128</text></g>
+<path d="M721 244v-6h56v18" fill="none" stroke="#885635"/>
+<text x="763" y="279">Dining</text>
+<path d="M32 301v14h575.5v-14M610 301v14h143v-14" stroke="#1b3945" fill="none"/>
+<text x="32" y="343">Shared download costs 1,151 bytes</text>
+<text x="616" y="343">291 bytes left</text>
+<text x="32" y="390" font-size="17">Offline Brotli trials · excludes decoder and request overhead · study 576</text>
+</g></svg>

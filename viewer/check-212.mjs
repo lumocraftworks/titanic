@@ -29,7 +29,7 @@ function ray(group,x,s,h,X,S,Y,length){
 function near(value,expected,msg){
  assert(Math.abs(value-expected)<.001,[msg,value,expected])
 }
-const base=q.keel+7.39
+const base=q.levels.EP
 for(const side of [-1,1]){
  const X=-11.93+side*.53
  // A pipe in each cutout. Probe the lining just outside its circumference.

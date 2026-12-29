@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 436" width="1020" height="436" font-family="system-ui,sans-serif" font-size="16" fill="#102c40">
+<title>Two transverse coal stores at E with separate ownership and a common protected lane</title>
+<rect width="1020" height="436" fill="#faf6ec"/>
+<text x="32" y="40" font-size="26" font-weight="bold">No. 6 and No. 5 at E · firing level</text>
+<text x="32" y="69">Bow left · port above · metres aft of forecastle break · schematic, transverse scale compressed</text>
+<path fill="#e3dbc9" d="M66 104H979V348H66z"/>
+<path fill="#8ecac6" d="M370 104H540V246H370V178H443V133H370zM370 281H540V348H370V336H443V296H370z"/>
+<path fill="#eeb577" d="M540 104H716V246H540zM540 281H716V348H540z"/>
+<path stroke="#254756" stroke-width="4" fill="none" d="M370 104V133H443V178H370V246H716M370 348V336H443V296H370V281H716M540 104V246M540 281V348M716 104V348"/>
+<path stroke="#247576" stroke-width="6" d="M200 263H830l-14 -9M830 263l-14 9"/>
+<path stroke="#b65844" stroke-dasharray="7 4" stroke-width="5" d="M298 108V344"/>
+<g fill="#b65844"><circle cx="298" cy="150" r="9"/><circle cx="298" cy="312" r="9"/></g>
+<g fill="#254756"><circle cx="401" cy="153" r="12"/><circle cx="401" cy="317" r="12"/></g>
+<g text-anchor="middle" font-weight="bold">
+<text x="163" y="208">No. 6 firing floor</text>
+<text x="457" y="210">No. 6 coal</text><text x="630" y="210">No. 5 coal</text><text x="845" y="208">No. 5 firing floor</text>
+<text x="298" y="375" fill="#b65844">34.8656</text><text x="405" y="375">35.9856</text><text x="540" y="375">E · 38.6356</text><text x="716" y="375">41.3788</text></g>
+<text x="41" y="411" fill="#b65844">Red · No. 6 ladder aisle</text><text x="298" y="411">Dark discs · ash ejectors</text><text x="560" y="411" fill="#247576">Arrow · protected lane to gate, shown open</text>
+</svg>

@@ -2,6 +2,7 @@
 import csv
 from collections import defaultdict
 from math import hypot, floor
+from access import orlop573
 
 def report(atlas,routes,levels,out,near):
     with (out/'markers35.csv').open() as f:
@@ -33,7 +34,7 @@ def report(atlas,routes,levels,out,near):
             u,v,h=line[i+1]
             if h!=k or hypot(u-x,v-s)>.12:continue
             d='B' if k=='W' and s<0 else levels[k]
-            if k=='EP' and s>158:d='Orlop'
+            if k=='EP' and orlop573(x,s):d='Orlop'
             if k=='Pipe' and s>atlas['bulkheads']['D']:d='Hold'
             for across,start,end,jump,target in [(True,x,u,s,v),(False,s,v,x,u)]:
                 if start==end:continue

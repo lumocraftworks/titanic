@@ -488,6 +488,8 @@ import turbine565
 turbine565.append((q,routes,box,batches,deck_z,face))
 import fan569
 fan569.append((q,routes,box,batches,deck_z,face))
+import pump578
+pump578.append(q,routes,batches)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308
@@ -610,6 +612,12 @@ for region in ('bridge','amidships','after','stern'):
             if bottom<=lo and hi<=top:
                 key=label
                 break
+        # The first Hold pump door extends the entire amidships moving
+        # batch down to ER. Keep its frame and leaf together in the lower
+        # file, whose actual bounds now also cover the firing floor.
+        if region=='amidships' and ob.name.startswith(('amidships.LowerLeaf.','amidships.FixedJamb.LowerLeaf.')):
+            assert hi<=-6,ob.name
+            key='lower'
         if region=='after' and ob.name.partition('.')[2].rsplit('.',1)[0] in engine507:
             assert key=='hold' and hi<=-15.5,ob.name
             key='engine'

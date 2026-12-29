@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 875" role="img" aria-labelledby="t desc">
+<title id="t">Auxiliary pump room in No. 2 boiler room</title>
+<desc id="desc">The service door opens outward into the protected passage on the starboard side of the pump room. The intended route skirts the door. A section shows coal directly above the pump.</desc>
+<defs>
+<pattern id="coal" width="22" height="22" patternUnits="userSpaceOnUse">
+<rect width="22" height="22" fill="#dfe1dd"/><path d="M0 22L22 0" stroke="#b3bfbe"/>
+</pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#00736b"/></marker>
+<style>
+text{font:18px system-ui,sans-serif;fill:#1b384b}.small{font-size:15px}.h{font-size:31px;font-weight:700}.b{font-weight:700}.teal{fill:#00736b}.rust{fill:#a6452b}.wall{stroke:#203d4e;stroke-width:10;fill:none}.route{fill:none;stroke:#00736b;stroke-width:5;stroke-linejoin:round}.thin{stroke:#486978;stroke-width:1.5;fill:none}
+</style>
+</defs>
+<rect width="1200" height="875" fill="#fbf8f0"/>
+<text x="46" y="55" class="h">The service door beside the protected passage</text>
+<text x="46" y="90">578   /   No. 2 boiler room, after firing floor   ·   Port above, bow to the right</text>
+<text x="48" y="147" class="b">Plan   ·   Fitted positions</text>
+<text x="511" y="147" text-anchor="end">Forward →</text>
+<rect x="52" y="174" width="447" height="599" fill="url(#coal)"/>
+<rect x="123" y="195" width="376" height="357" fill="#fff"/>
+<rect x="52" y="552" width="538" height="219" fill="#e2f0ea"/>
+<path class="wall" d="M123 173V552M123 771V793M123 195H499V552H329M220 552H52M52 771H499"/>
+<text x="96" y="382" transform="rotate(-90 96 382)" text-anchor="middle" class="b">Bulkhead J</text>
+<text x="535" y="378" transform="rotate(-90 535 378)" text-anchor="middle">Firing floor</text>
+<path d="M123 267H581" stroke="#859ea7" stroke-dasharray="7 5" stroke-width="1.5"/>
+<text x="471" y="253" class="small" text-anchor="end">Ship centreline</text>
+<rect x="148" y="221" width="105" height="184" rx="3" fill="#cad8de" stroke="#385460" stroke-width="3"/>
+<g fill="#fff" stroke="#385460" stroke-width="7"><circle cx="200" cy="268" r="33"/><circle cx="200" cy="357" r="33"/></g>
+<text x="302" y="299" class="b">Duplex pump</text>
+<path class="thin" d="M293 295H250"/>
+<text x="399" y="503" class="b" text-anchor="middle">Hold023</text>
+<text x="399" y="531" class="small" text-anchor="middle">Station 107.98 m</text>
+<path d="M220 552A109 109 0 0 0 329 661" fill="none" stroke="#a6452b" stroke-dasharray="6 5" stroke-width="2.5"/>
+<path d="M329 552V661" stroke="#a6452b" stroke-width="9"/>
+<text x="350" y="589" class="b rust">X1865</text>
+<text x="350" y="614" class="small">Opens outward</text>
+<path d="M564 664H435V714H274V664H78" class="route" marker-end="url(#arrow)"/>
+<path d="M274 714V466H372V335" class="route" marker-end="url(#arrow)"/>
+<circle cx="274" cy="714" r="10" fill="#fff" stroke="#00736b" stroke-width="4"/>
+<text x="253" y="721" class="b teal" text-anchor="end">PUMP578</text>
+<text x="566" y="751" text-anchor="end">Protected passage   ·   Hold014</text>
+<path d="M84 806V817H226V806" class="thin"/>
+<text x="154" y="842" class="small" text-anchor="middle">1 metre</text>
+<path d="M630 130V808" stroke="#c5cece"/>
+<text x="682" y="147" class="b">Section   ·   Under the coal</text>
+<rect x="721" y="198" width="343" height="218" fill="url(#coal)"/>
+<text x="893" y="291" class="b" text-anchor="middle">Orlop016</text>
+<text x="893" y="321" text-anchor="middle">Coal above the cover</text>
+<path d="M721 198V724H1064V198M721 416H1064" class="wall"/>
+<rect x="747" y="699" width="106" height="17" fill="#294454"/>
+<g fill="#7895a1" stroke="#294454" stroke-width="4">
+<rect x="770" y="636" width="51" height="61"/><rect x="763" y="489" width="65" height="69"/>
+<path d="M773 558V636M817 558V636M795 558V636" stroke-width="6"/>
+<path d="M810 653H845V465H795V486" stroke-width="9" fill="none"/>
+</g>
+<path d="M948 430H979M964 430V709M948 709H979" class="thin"/>
+<text x="943" y="562" class="b" text-anchor="end">2.28 m</text>
+<text x="943" y="588" class="small" text-anchor="end">Clear height</text>
+<text x="890" y="759" text-anchor="middle">Firing floor   ·   −21.35 m</text>
+<text x="681" y="817" class="small">Plates V and VI, The Shipbuilder, June 1911.</text>
+<text x="681" y="843" class="small">Door size, pump geometry and clearances are estimates.</text>
+</svg>

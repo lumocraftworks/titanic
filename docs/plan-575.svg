@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 840" role="img" aria-labelledby="t d">
+<title id="t">Port tunnel escape at O · two unconfirmed landings</title>
+<desc id="d">A measured E Deck plan shows only a 20 millimetre overlap of the fitted casing and floor. A vertical trial passes through solid decks. The side outlet on the inboard passage wall is unproved.</desc>
+<style>
+text{font:18px system-ui,sans-serif;fill:#163347}.h{font-size:30px;font-weight:700}.s{font-size:15px}.b{font-weight:700}.rust{fill:#a13e25}.teal{fill:#00655e}.cut{stroke:#b04b29;stroke-width:3;fill:none;stroke-dasharray:8 5}.wall{stroke:#163347;stroke-width:6}.dim{stroke:#547380;stroke-width:1.4;fill:none}
+</style>
+<rect width="1180" height="840" fill="#faf8f1"/>
+<text x="42" y="48" class="h">Where could the tunnel ladder reach E Deck?</text>
+<text x="42" y="82">575   /   Port side, forward of bulkhead O   ·   Fitted geometry and clearance tests</text>
+<path d="M602 112V759" stroke="#bdc9c8"/>
+<text x="42" y="125" class="b">E Deck   ·   Port up, forward →</text>
+<text x="165" y="168" text-anchor="middle">O</text>
+<text x="551" y="168" text-anchor="end" class="s">Station 194.0836 m at O</text>
+<rect x="48" y="188" width="507" height="400" fill="#e1eeeb"/>
+<path class="wall" d="M48 188H555M48 588H555M165 178V218M165 531V744"/>
+<rect x="128" y="218" width="17" height="305" fill="#365969"/>
+<text transform="translate(105 477) rotate(-90)" class="b">X179 · E slide at O</text>
+<path d="M178 371H555" stroke="#347e76" stroke-width="2" stroke-dasharray="9 5"/>
+<text x="548" y="347" text-anchor="end" class="teal">Working passage</text>
+<path d="M291 371V508" stroke="#347e76" stroke-width="3"/>
+<circle cx="291" cy="508" r="8" fill="#00655e"/>
+<text x="312" y="481" class="s">First body clearance</text><text x="312" y="505" class="b teal">2.88 m to port</text>
+<path d="M291 515V665" class="cut"/>
+<path d="M221 578V561H361V578" class="dim"/>
+<text x="379" y="564" class="s rust">560 mm trial</text>
+<rect x="193" y="583" width="175" height="175" class="cut"/>
+<rect x="193" y="583" width="175" height="5" fill="#b04b29"/>
+<circle cx="291" cy="665" r="7" fill="#a13e25"/>
+<text x="281" y="704" text-anchor="middle" class="b rust">700 mm</text>
+<text x="281" y="731" text-anchor="middle" class="s">closed casing</text>
+<path d="M368 584L403 618H536" class="dim"/>
+<text x="385" y="644" class="s">20 mm of floor</text><text x="385" y="665" class="s">inside square</text>
+<path d="M404 739V750H529V739" class="dim"/><text x="466" y="726" text-anchor="middle" class="s">0.50 m</text>
+<text x="635" y="125" class="b">Section   ·   Looking forward</text>
+<text x="635" y="153" class="s">Station 193.58 m   /   Width enlarged for clarity</text>
+<rect x="789" y="241" width="91" height="478" fill="#f3e0d3"/>
+<path class="cut" d="M789 241V719M880 241V719"/>
+<path d="M635 241H792V180M649 234H788" class="wall" fill="none"/>
+<path d="M684 204H834V718" class="cut"/>
+<text x="910" y="212" class="b rust">Unproved side exit</text><text x="910" y="239">E   −9.75 m</text>
+<path d="M665 252H680M673 252V709M665 709H680" class="dim"/>
+<text transform="translate(659 546) rotate(-90)">11.601 m rise</text>
+<path class="wall" d="M720 252H900M720 348H900M720 353H900M720 448H900M720 492H900M720 519H900M720 609H900M720 719H900"/>
+<text x="919" y="290" class="s">F overhead and floor</text>
+<text x="919" y="391" class="s">G overhead and floor</text>
+<text x="919" y="489" class="s">Hold overhead</text>
+<text x="919" y="521" class="s">Cold lining</text>
+<text x="919" y="595" class="s">Cargo floor above</text>
+<text x="919" y="618" class="b">Watertight roof</text>
+<text x="919" y="695" class="s">Port tunnel</text>
+<text x="919" y="724">ER   −21.35 m</text>
+<path d="M42 790H1138" stroke="#bdc9c8"/>
+<text x="42" y="817" class="s">Solid lines show retained boundaries. Rust dashes show trials only. Sources and pixel readings in study 575.</text>
+</svg>

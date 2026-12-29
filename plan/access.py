@@ -3,6 +3,11 @@ from itertools import accumulate
 
 # 1912 Wreck Commissioner's report, Watertight compartments. Positions are
 # a fit from the forward waterline, not measured coordinates on the drawing.
+def orlop573(x,s):
+    # EP serves the controls gallery, the separate port refrigeration
+    # spaces and the electrical switchboard. Match viewer/walk.js.
+    return s>158 or (-13.42<x< -8.94 and 130.13<s<140.61)
+
 def hold521(x,s):
     # Pipe includes the two short approaches beside the end of the tunnel.
     return s>LIMITS['D'] or (s>=21.8 and 1.20<=abs(x)<=2.28)

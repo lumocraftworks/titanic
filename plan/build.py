@@ -1853,6 +1853,29 @@ for id530,a,b,l,r in [('Orlop004',6.6316,22.1764,-14,0),('Orlop005',9.30,22.1764
         w=boundary('Orlop',s)
         outline.append([round(s,4),max(l,-round(w,4)),min(r,round(w,4)),-16])
     byid[id530].update(box=[a,b,l,r],strip=outline,grade='Plate V · fitted functional envelope')
+# 574. The coal serving a room is on its own side of the division.
+# Retain existing IDs for the two stores flanking each double-ended bank.
+# The lane is a protected passage, not an orlop platform. Local ash
+# ejector recesses are model detail inside these broad envelopes.
+for n574,c574,b574 in nav['forward574']:
+    for d574,first574 in [('Hold',5),('Orlop',8)]:
+        index574=first574+2*(6-n574)
+        coal574=byid[d574+str(index574).zfill(3)]
+        room574=byid[d574+str(index574+1).zfill(3)]
+        assert abs(room574['box'][1]-b574)<.001
+        span574=min(round(boundary(d574,t),4) for t in [c574,b574])
+        coal574.update(returnBox=[c574,b574,-span574,2.044],aftBox=[c574,b574,3.544,span574],
+                       grade='Plate V · coal both ends of room · face positions fitted')
+        room574['box'][1]=c574
+        room574['strip']=[r for r in room574['strip'] if r[0]<c574-.001]
+        edge574=round(boundary(d574,c574),4)
+        room574['strip'].append([round(c574,4),-edge574,edge574,floor(d574,c574)])
+        room574['returnBox']=[c574,b574,2.044,3.544]
+# X329 retains its unproved station. It now falls in the after bunker
+# serving No. 5 rather than the upper stokehold.
+assert links[328]['id']=='X329' and links[328]['kind']=='proposed'
+links[328]['spaces']=['G024','Orlop010']
+links[328]['grade']='Plate V · coal storage here · access remains speculative'
 # 556. The starboard specie-room boundary follows the side of No. 3.
 # Keep the s=9.30 registration at X123 pending the origin reconciliation.
 # Preserve the shell-clipped outer edge of the sorting area at all stations.
@@ -1911,6 +1934,20 @@ byid['E067']['grade']='Plate IV · fan store fitted · remaining sanitary limits
 links.append(dict(id='X1864',name=label569,kind='door',width=gate569['w'],spaces=['E015','E067'],
                   points=[['E',round(gate569['s'],4),l569,'E']],
                   grade='Plate IV · fan store to working alley · recess, size and hand fitted'))
+# 578. The pump is under coal, outside the protected passage, forward of J.
+gate578,=[d for d in nav['leaves'] if d.get('gate578')=='X1865']
+front578,aft578,left578,right578=byid['Hold013']['returnBox']
+assert abs(right578-2.044)<.001 and len(links)==1864
+byid['Hold013']['returnBox'][3]=-.505
+add('Hold',front578,aft578,-.505,right578,'M','No. 2 auxiliary pump room')
+pump578=spaces[-1]
+pump578.pop('doors')
+assert pump578['id']=='Hold023'
+byid['Hold023']=pump578
+pump578['grade']='Plate V and VI · duplex pump room under coal · fitted boundaries'
+links.append(dict(id='X1865',name=gate578['label'],kind='door',width=gate578['w'],
+                  spaces=['Hold014','Hold023'],points=[['Hold',gate578['s'],gate578['x'],'ER']],
+                  grade='Plate V · passage swing at J · width and hinge fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

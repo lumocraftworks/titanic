@@ -64,8 +64,13 @@ def engine(d):
 
 def upper(q,batches):
     # Four units and three interchangeable pump bodies in the orlop recess.
-    # The roof of the engine flat is at 7.29 m above keel, 100 mm thick.
-    base=q.keel+7.39
+    from wings201 import CAP573,DIV573,INNER573
+    base=q.levels['EP']
+    P=131.47
+    # The intervening room wall carries two closed pipe penetrations.
+    t=Parts(batches,'Cold573','after',(-11.93,DIV573,base))
+    for x,l,r in [(-.53,-1.49,0),(.53,0,11.93-INNER573-.06)]:
+        pierced(t,'chalk',x,1.24,(l,r),(0,CAP573+q.keel-base-.05),(-.025,.025),.047,True)
     # One continuous insulated recess. The two short forward connections
     # pass through the panel, not through a solid face.
     d=Parts(batches,'HallRecess','after',(-11.93,137.58,base))
@@ -84,13 +89,13 @@ def upper(q,batches):
                 d.rod('iron',(u,y-.035,.685),(u,y+.035,.685),.459,True,24)
                 d.box('iron',u,y,.105,.56,.07,.224,True)
             d.pipe('buff',[(u,-.79,.685),(u,-.94,.685),(u,-.94,1.16),(u,-.86,1.24),(u,.96,1.24)],.042,True)
-    b=Parts(batches,'BrineHeader64','after',(-11.93,134.83,base))
+    b=Parts(batches,'BrineHeader64','after',(-11.93,P,base))
     for u in [-.53,.53]:
-        b.rod('iron',(u,-.73,1.24),(u,-.419,1.24),.047,True,12)
+        b.rod('iron',(u,P-135.56,1.24),(u,-.419,1.24),.047,True,12)
         b.rod('port',(u,-.635,1.24),(u,-.60,1.24),.079,True,12)
         b.rod('buff',(u,-.57,1.24),(u,-.54,1.24),.072,True,12)
         # Pick up the second pair at the next station.
-        b.rod('iron',(u,-2.85,1.24),(u,-2.63,1.24),.042,True,12)
+        b.rod('iron',(u,P-137.68,1.24),(u,P-137.46,1.24),.042,True,12)
     for u in [-1.04,1.04]:
         b.rod('iron',(u,.34,.49),(u,.34,1.29),.054,True)
         b.rod('port',(u,.34,1.29),(u,.34,1.34),.092,True,16)
@@ -101,7 +106,7 @@ def upper(q,batches):
         for u in [-1.04,-.65,0,.65,1.04]:
             rack.rod('port',(u-.03,j*.34,h),(u+.03,j*.34,h),.095,True,12)
     for i in range(3):
-        d=Parts(batches,'BrinePump','after',(-11.28-i*.65,134.83,base+.11))
+        d=Parts(batches,'BrinePump','after',(-11.28-i*.65,P,base+.11))
         d.box('port',0,0,0,.64,.86,.15,True)
         for h,r,H in [(.15,.22,.45),(.6,.055,.32),(.92,.171,.42)]:
             d.rod('iron',(0,0,h),(0,0,h+H),r,True,16)

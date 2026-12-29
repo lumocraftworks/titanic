@@ -409,3 +409,11 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [No. 5 refrigerated store](sprint571.md) has a closed casing beside the brine coils. Test its projection at E and look for a separate port tunnel escape.
 * [Fan store](sprint569.md) opens onto the E Deck working passage. Resolve the passage offset and electrical store exit independently of this door.
 * [Cabin doors and passage trim](sprint572.md) can share more geometry within each region. Include passenger tables before choosing an encoding for the aft cabin file.
+
+## Studies 573–578
+
+* [Port refrigeration rooms](sprint573.md) have separate inspection walks. Find the working entrances and check the platform against a yard section before linking them to the engine floor.
+* [Coal bunkers](sprint574.md) now extend over the forward side of the divisions. Follow the [No. 2 pump room](sprint578.md) approach at J. Check each remaining pump room against its own door and equipment evidence.
+* [Port tunnel](sprint575.md) still needs a documented exit. The overhead passage and side-wall tests do not establish a landing.
+* [Mail hold](sprint577.md) now continues forward from the stair alongside No. 3. Keep the specie room separate pending a platform detail.
+* [Doors, passage trim and tables](sprint576.md) can share geometry within one aft file. Check the joint cost of the rails and moving leaves before introducing any shared download.
