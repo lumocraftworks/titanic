@@ -25,6 +25,8 @@ The [study 318 projections](sprint318.md) put X331 and X332 320 mm inside the st
 | No. 1 | Lower002 | 120 of 120 | 33 | 87 | 65 |
 | No. 2 | Hold003 | 142 of 184 | 122 | 122 | 122 |
 
+**Later export.** [Study 546](sprint546.md) cleared the C slab beneath the side gratings on No. 2. The 366 approaches to the two long sides still encounter D plating. The observations below describe the earlier export.
+
 The **551 endpoint pairs** represent 242 distinct vertical lines. A ray along every line met the modeled lower cover and a separate ceiling face. Removing a single lid would still leave a barrier. The following are observations of this export, with heights in model metres.
 
 * At No. 1, the forecastle brackets and deflector limit approaches close to the coaming. At the proposed starboard line the cover underside lies near −16.18 m, the ceiling at −16.14 m, the G closure near −12.70 m and the forecastle slab above. This inspection starts on Lower002. X331 targets Hold002, a deeper space that still needs a landing.

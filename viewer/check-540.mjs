@@ -44,9 +44,9 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
  }
  for(const h of [.18,.90,1.26,1.8]){
    const first=ray(x,s,ep(x,s)+h,-1,0,0,3.7)[0]
-   assert(nam(first)==='shell.chalk'&&same(first.point.x,aft?-4.819:-2.859))
+   assert(nam(first)==='shell.chalk'&&same(first.point.x,aft?-2.519:-2.859))
  }
- const alley=aft?-5.78:-3.70
+ const alley=aft?-3.36:-3.70
  assert(clear(alley,-s,'E'))
  depth(ray(alley,s,ep(alley,s)+.2,0,0,-1,.4),'shell.deck',ep(alley,s))
  // Check the entire rise into standing space, without suppressing cold equipment.
@@ -64,7 +64,7 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
     if(Math.abs(i)<=11&&Math.abs(j)<=11)inner.add(nam(h))
    }
  }
- assert.deepEqual([base,near],aft?[1008,0]:[1189,933])
+ assert.deepEqual([base,near],aft?[1008,574]:[1189,933])
  if(aft)assert(inner.has('stern.Brine165.iron'))
  else{
    assert(inner.has('shell.deck')&&inner.has('shell.Cross519.chalk'))
@@ -104,7 +104,7 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
      if(!clash)free++
    }
    const small=width===.44
-   assert.deepEqual([n,e],aft?(small?[252,0]:[147,0]):(small?[252,12]:[168,40]))
+   assert.deepEqual([n,e],aft?(small?[252,48]:[147,63]):(small?[252,12]:[168,40]))
    if(aft)assert.equal(free,small?84:0)
    console.log(id,width,'trials and E edge contacts',n,e)
  }

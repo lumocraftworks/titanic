@@ -12,13 +12,16 @@ const concat=Buffer.concat
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const tables=process.argv.includes('--tables515'),fixed=process.argv.includes('--fixed525')
 const dresser=process.argv.includes('--dresser533')
+const middle=process.argv.includes('--mid547'),lower=process.argv.includes('--lower547')
+const doors=middle||lower
 const rooms=process.argv.includes('--room538')
-assert([tables,fixed,dresser,rooms].filter(Boolean).length<=1)
-const embed=fixed||dresser||rooms
-const fixtures=dresser&&JSON.parse(readFileSync('dist/form/fixtures395.json'))
+assert([tables,fixed,dresser,rooms,middle,lower].filter(Boolean).length<=1)
+const embed=doors||fixed||dresser||rooms
+const pieces=doors&&new Set(Object.values(JSON.parse(readFileSync('dist/form/decks.json'))).flatMap(Object.keys))
+const fixtures=(doors||dresser)&&JSON.parse(readFileSync('dist/form/fixtures395.json'))
 const masks=tables||embed
-const familyName=rooms?'RoomLeaf':dresser?'Dresser392':fixed?'Fixed':tables?'PassengerTable':'Furnace92'
-const region=rooms?'bridge|amidships|after':dresser?'room-bridge-392-[0-9]':fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
+const familyName=lower?'LowerLeaf':middle?'MidLeaf':rooms?'RoomLeaf':dresser?'Dresser392':fixed?'Fixed':tables?'PassengerTable':'Furnace92'
+const region=lower?'bridge|after|amidships|bow|stern|well':middle||rooms?'bridge|amidships|after':dresser?'room-bridge-392-[0-9]':fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
 const pattern=new RegExp('^('+region+')[.]'+familyName+'[.][^.]+$')
 const groups=new Map(),seenFiles=new Map()
 const br=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
@@ -28,7 +31,8 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  const source=readFileSync('dist/form/'+file+'.glb')
  // Follow reuse414. The bow is delivered with full precision normals.
  // Dresser detail travels in a room file after fixture selection.
- const b=dresser?deliveryFixtures(file,source,fixtures[file]):file==='bow'?source:packNormals(source),items=[]
+ const base=doors&&pieces.has(file)?packNormals(source):source
+ const b=doors?(fixtures[file]?deliveryFixtures(file,base,fixtures[file]):base):dresser?deliveryFixtures(file,source,fixtures[file]):file==='bow'?source:packNormals(source),items=[]
  const end=20+b.readUInt32LE(12)
  const doc=JSON.parse(b.toString('utf8',20,end))
  function read(id){
@@ -58,6 +62,13 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
    const v=doc.bufferViews[doc.accessors[i].bufferView],start=b.byteOffset+end+8+(v.byteOffset||0)
    owners.set(start,(owners.get(start)??0)+1)
  }
+ if(doors){
+   // Do not use a range shared by another primitive even as a template.
+   for(let i=items.length-1;i>=0;i--){
+     const {pos,idx,norm}=items[i]
+     if([pos,idx,norm].some(a=>owners.get(a.byteOffset)!==1))items.splice(i,1)
+   }
+ }
  const used=new Set()
  for(const item of items)for(const block of blocks(item)){
    for(const a of [item.idx,item.norm,item.pos])used.add(a.byteOffset)
@@ -70,12 +81,12 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  assert.equal(used.size,items.length*3)
  groups.set(file,{items,b,original:+original,local:+local})
 }
-assert.equal(groups.size,rooms?3:dresser?4:fixed?5:tables?3:8)
+assert.equal(groups.size,lower?6:middle||rooms?3:dresser?4:fixed?5:tables?3:8)
 const samples=[],localBest=new Map()
 const rows=[(masks?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br'+(embed?',embedded_shared_br,embedded_mixed_br':'')]
 // Stable bit order follows first occurrence in the registered files.
 const keys=[...seenFiles].filter(([,files])=>files.size>=2).map(([k])=>k)
-if(masks)assert.equal(keys.length,rooms?47:dresser?26:fixed?1:7)
+if(masks&&!doors)assert.equal(keys.length,rooms?47:dresser?26:fixed?1:7)
 function dresserMasks(){
  // Price all singletons and pairs, then each possible addition to pair 192.
  const sizes=[0,2**keys.length-1]
@@ -94,7 +105,16 @@ function roomMasks(){
  const singles=keys.map((_,i)=>2**i),winner=2**34
  return [0,...singles,2**keys.length-1,common,...singles.filter(n=>n!==winner).map(n=>n+winner)]
 }
-const trials=rooms?roomMasks():dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
+// Decimal strings preserve masks beyond the safe integer range. Include
+// the local control, every singleton and each file-frequency threshold.
+function movingMasks(){
+ const sizes=new Set([0n])
+ for(let i=0;i<keys.length;i++)sizes.add(1n<<BigInt(i))
+ for(let n=2;n<=groups.size;n++)
+   sizes.add(keys.reduce((m,k,i)=>seenFiles.get(k).size>=n?m|(1n<<BigInt(i)):m,0n))
+ return [...sizes]
+}
+const trials=doors?movingMasks():rooms?roomMasks():dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
 for(const minimum of trials){
  const db=new Map(),parts=[]
  let size=0
@@ -103,7 +123,7 @@ for(const minimum of trials){
   if(db.has(k))continue
   if(masks){
     const bit=keys.indexOf(k)
-    if(bit<0||Math.floor(minimum/2**bit)%2===0)continue
+    if(bit<0||(doors?!(minimum&(1n<<BigInt(bit))):Math.floor(minimum/2**bit)%2===0))continue
   }else if((seenFiles.get(k)?.size??0)<minimum)continue
   const {x,n,f}=block
   db.set(k,{block,offsets:[size,size+x.byteLength,size+x.byteLength+n.byteLength]})
@@ -160,7 +180,7 @@ for(const minimum of trials){
    const refs=concat([header,...columns,...parts.filter((_,i)=>i%3===1),...parts.filter((_,i)=>i%3===2)])
    const after=br(concat([packed,refs]))
    if(embed)embedded.push(br(concat([packed,refs,dict])))
-   if(rooms?process.argv.includes('--browser538')&&[8,256,2**34].includes(minimum)&&mixed:dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
+   if(doors?process.argv.includes('--browser547')&&mixed&&(middle?minimum===0n:[1n<<45n,1n<<48n].includes(minimum)):rooms?process.argv.includes('--browser538')&&[8,256,2**34].includes(minimum)&&mixed:dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
      samples.push({file:embed?file+' mask '+minimum+(mixed?' mixed':' shared'):masks?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
    restore(buf,refs,dict)
    assert(buf.equals(b))
@@ -174,8 +194,8 @@ for(const minimum of trials){
  // A subset can save at most the sum of all positive differences.
  console.log(masks?'mask': 'minimum files','/ templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
 }
-const csv=rows.join('\n')+'\n',path=rooms?'docs/spaces/room538.csv':dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
-if(process.argv.includes(rooms?'--write538':dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
+const csv=rows.join('\n')+'\n',path=doors?'docs/spaces/'+(middle?'mid547':'lower547')+'.csv':rooms?'docs/spaces/room538.csv':dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
+if(process.argv.includes(doors?'--write547':rooms?'--write538':dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
 else assert.equal(readFileSync(path,'utf8'),csv)
 console.log(rows.length-1,familyName,'file trials, both decoders byte-exact')
 

@@ -2,7 +2,7 @@
 from lower36 import Wing
 from fittings import Parts
 from skin import zone
-from passage import N_IN,N_LANE,N_TURN
+from passage import N_IN,N_LANE,O_TURN,O_LANE,O_JOIN
 
 # Room, side, limits, inner and outer distances, door station, approach.
 BAYS=[
@@ -29,7 +29,8 @@ def fit(ctx):
         start=181.42 if s>165 else 123.8 if s>122 else 14.32
         path=[(5.78,start),(5.78,s),(x,s)]
         if name=='Forward engine access':path.extend([(x,123.3),(x,124.47)])
-        if name=='After linen room':path=[(5.78,start),(5.78,N_TURN),(N_LANE,N_TURN),(N_LANE,s),(2.33,s)]
+        if name=='After linen room':path=[(N_LANE,start),(N_LANE,s),(2.33,s)]
+        if out:path=[(N_LANE,start),(N_LANE,O_TURN),(O_LANE,O_TURN),(O_LANE,O_JOIN),(5.78,O_JOIN),(5.78,s),(x,s)]
         label=w.room(a,b,lo,hi,name,path)
         w.opening(s,r,True,1 if out else -1,label,doorway(out))
         nav['services52'].append([label,-path[-1][0],path[-1][1],-r,s])

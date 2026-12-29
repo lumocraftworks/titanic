@@ -1868,23 +1868,46 @@ links.append(dict(id='X1861',kind='open edge',name='Mail room return',spaces=['O
                   points=[['Orlop',14.92,4.02,'Mail']],width=None,
                   grade='Plate V · shared room · fitted survey crossing'))
 assert len(links)==1861
-# 543. Preserve pre-refit proposals and IDs. The first port turn is
-# provisional until the aft cabin bank and O passage are registered.
-# Retain the sampled shell contour while stepping the inner edge.
+# 545. Preserve the cabin contour and step into the lane beside No. 5.
+# E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']
-stations543={row[0] for row in cabin543['strip']} | {177.92,177.9201}
-cabin543.update(returnBox=[165.1,177.92,-6.70,-4.50],
-    strip=[[s,round(-boundary('E',s),4),-4.50 if s<=177.92 else -6.70,
+stations543={row[0] for row in cabin543['strip']} | {189.21,189.2101,198.87,198.8701}
+cabin543.update(returnBox=[165.1,189.21,-6.70,-4.50],
+    aftBox=[189.21,198.87,-6.70,-4.16],
+    strip=[[s,round(-boundary('E',s),4),-4.50 if s<=189.21 else -4.16 if s<=198.87 else -6.70,
             round(floor('E',s),4)] for s in sorted(stations543)])
-fit282(70,(165.1,178.93,-4.50,-2.90),(177.92,178.93,-6.70,-4.50),
-       (178.93,198.96,-6.70,-4.86),deck='E')
-fit282(71,(178.93,198.96,-4.86,-2.95),deck='E')
-fit282(76,(165.1,179,-2.90,2.95),(178.93,179,-2.95,-2.90),deck='E')
-for ident543 in ('E069','E070','E071','E076'):
-    byid[ident543]['grade']='Plate IV · N passage fitted · adjoining divisions and aft return inferred'
+fit282(70,(165.1,189.21,-4.50,-2.90),(189.21,191.50,-4.16,-2.90),
+       (191.50,195.85,-4.16,-2.56),(195.85,198.87,-4.16,-2.90),deck='E')
+fit282(71,(180.76,182.08,-2.90,-2.58),name='Port stair threshold',deck='E')
+fit282(76,(165.1,179,-2.90,2.95),deck='E')
+fit282(77,(179,184,-2.58,2.95),(179,180.76,-2.90,-2.58),
+       (182.08,184,-2.90,-2.58),deck='E')
+fit282(78,(184,191.50,-2.90,2.95),(191.50,195.85,-2.56,2.95),
+       (195.85,198.96,-2.90,2.95),deck='E')
+fit282(80,(198.87,203.71,-6.70,-4.86),(198.87,199.91,-4.86,-2.90),deck='E')
+fit282(81,(199.91,203.71,-4.86,-3.72),deck='E')
+fit282(84,(198.96,209.32,-2.90,3.72),(199.91,209.32,-3.72,-2.90),deck='E')
+for ident543 in ('E069','E070','E071','E076','E077','E078','E080','E081','E084'):
+    byid[ident543]['grade']='Plate IV · N and O passage fitted · adjoining divisions and aft return inferred'
+links[1204].update(points=[['E',198.87,-3.36,'E']],grade='model · return aft of No. 6 inferred')
+assert links[178]['id']=='X179'
+links[178].update(points=[['E',LIMITS['O'],-3.36,'E']],
+                  grade='Inquiry count · Plate IV and Payne comparison · centre inferred')
+for n in (317,318):
+    assert links[n-1]['id']==f'X{n}'
+    links[n-1]['points'][1][2]=-3.70
+assert links[862]['id']=='X863'
+links[862].update(points=[['E',182.21,-4.50]],grade='model · R36-122 position inferred')
+assert links[115]['id']=='X116'
+links[115].update(spaces=['E070','E071'])
+links[865].update(spaces=['E070','E071'],points=[['E',181.42,-2.90]])
+links[1088].update(points=[['E',181.42,-2.58,'k']],spaces=['E071','E077'],
+                   name='Port stair threshold ↔ After second-class stair lobby',grade='model · stair threshold inferred')
+links[1232].update(name='Working passage end ↔ After landing approach',spaces=['E080','E081'],
+                   points=[['E',199.91,-4.29]],grade='inferred · end of port return')
 assert links[175]['id']=='X176' and links[175]['spaces']==['E070']
-links[175].update(points=[['E',LIMITS['N'],-3.70,'E']],
-                  grade='Inquiry count · Plate IV passage · centre inferred')
+links[175].update(points=[['E',LIMITS['N'],-3.70,'E']],width=1.3716,
+                  grade='Inquiry count · Plate IV passage · Payne width · centre and gear inferred')
 assert links[314]['id']=='X315' and links[314]['kind']=='escape'
 links[314]['points'][1][2]=-3.70  # unbuilt, no landing asserted
 assert links[1072]['id']=='X1073'

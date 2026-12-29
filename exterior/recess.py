@@ -8,10 +8,10 @@ def recesses(q,batches,deck):
     bpy.context.view_layer.objects.active=slab
     for mod in list(slab.modifiers):
         bpy.ops.object.modifier_apply(modifier=mod.name)
-    def cut(path):
+    def cut(path,low=-1,high=3):
         n=len(path)
         mesh=bpy.data.meshes.new('Recess cutter')
-        mesh.from_pydata([(x,y,h) for h in [-1,3] for x,y in path],[],
+        mesh.from_pydata([(x,y,h) for h in [low,high] for x,y in path],[],
                          [tuple(reversed(range(n))),tuple(range(n,2*n))]+
                          [(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)])
         mesh.update()
@@ -50,3 +50,13 @@ def recesses(q,batches,deck):
             wall(ring(*a),ring(*b))
         d.add('port',ring(.232,-.83),[tuple(range(24))])
         # The continuous cable is laid from the windlass in anchor.py.
+
+    # Study 546. Only the C slab inside the No. 2 coaming is removed.
+    # Keep D closed below, with no change to weather-deck collision.
+    from hatch546 import rim,TRIM
+    slab=bpy.data.objects['C.Well']
+    bpy.context.view_layer.objects.active=slab
+    for mod in list(slab.modifiers):
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    s=q.hatchStations[1]
+    cut([(x,y-s) for x,y in rim(10*.3048,8.25*.3048,TRIM)],-5,-1)

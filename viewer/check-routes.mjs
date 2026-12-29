@@ -58,7 +58,7 @@ roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,
 roundTrip([[6.85,q.passage.liftApproach,'E'],[0,q.passage.liftApproach,'e'],[0,52.69,'e']])
 roundTrip([[-5.78,eCross,'E'],[0,eCross,'e'],[6.85,eCross,'E'],[6.85,123.17,'E'],
  [8.31,123.17,'E'],[8.31,147.47,'E'],[6.85,147.47,'E'],[6.85,181.42,'E'],
- [0,181.42,'k'],[-5.78,181.42,'E']])
+ [0,181.42,'k'],[-3.70,181.42,'E']])
 roundTrip([[-12.41,163.32,'E'],[0,163.32,'k'],[12.41,163.32,'E']])
 roundTrip([[-5.78,eCross,'E'],[0,eCross,'e'],[0,forwardTurn,'1'],[3.87,forwardTurn,'d']])
 for(const side of [-1,1]){
@@ -68,7 +68,7 @@ for(const side of [-1,1]){
    [-1.85,158.7,'M'],[-1.85,162.6,'B'],[1.85,162.6,'B'],[1.85,158.7,'H'],
    [-1.85,158.7,'H'],[-1.85,162.6,'J'],[1.85,162.6,'J'],[1.85,158.7,'K'],
    [-1.85,158.7,'K'],[-1.85,162.6,'T']])
- roundTrip([[side<0?-5.78:6.85,181.42,'E'],[-1.85,181.42,'k'],[-1.85,185.43,'p'],
+ roundTrip([[side<0?-3.70:6.85,181.42,'E'],[-1.85,181.42,'k'],[-1.85,185.43,'p'],
    [1.85,185.43,'p'],[1.85,181.72,'j']])
  const [c,run,width]=q.passage.dining
  const gate=nav.leaves.find(d=>d.study===287&&Math.sign(d.x)===side)
@@ -619,6 +619,9 @@ for(const path of [...routes331(nav),...routes360(nav),...routes361(nav)])roundT
 roundTrip([[-10.18,15.3,'U'],[-10.18,16.02,'U'],[10.18,16.02,'U'],[10.18,15.3,'U']])
 for(const path of routes332(nav))roundTrip(path)
 
+// Follow X863 into R36-122. The realigned E passage no longer clips the
+// port accommodation polygon, so only a return inside counts for E069.
+roundTrip([[-3.70,181.42,'E'],[-3.70,182.21,'E'],[-7.02,182.21,'E']])
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

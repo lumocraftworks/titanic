@@ -877,13 +877,13 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 878,LowerLeaf,E Deck · Third-class after cabin,-4.500,169.205,-10.046,,,Partial,"Walked in both directions, partition and fittings inferred"
 879,LowerLeaf,E Deck · Third-class after cabin,-4.500,171.835,-10.018,,,Partial,"Walked in both directions, partition and fittings inferred"
 880,LowerLeaf,E Deck · Third-class after cabin,-4.500,174.465,-9.986,,,Partial,"Walked in both directions, partition and fittings inferred"
-881,LowerLeaf,E Deck · Third-class after cabin,-6.700,179.410,-9.936,,,Partial,"Walked in both directions, partition and fittings inferred"
-882,LowerLeaf,E Deck · Third-class after cabin,-6.700,182.210,-9.902,,,Partial,"Walked in both directions, partition and fittings inferred"
-883,LowerLeaf,E Deck · Third-class after cabin,-6.700,185.010,-9.868,,,Partial,"Walked in both directions, partition and fittings inferred"
-884,LowerLeaf,E Deck · Third-class after cabin,-6.700,187.810,-9.834,,,Partial,"Walked in both directions, partition and fittings inferred"
-885,LowerLeaf,E Deck · Third-class after cabin,-6.700,190.895,-9.797,,,Partial,"Walked in both directions, partition and fittings inferred"
-886,LowerLeaf,E Deck · Third-class after cabin,-6.700,194.085,-9.759,,,Partial,"Walked in both directions, partition and fittings inferred"
-887,LowerLeaf,E Deck · Third-class after cabin,-6.700,197.275,-9.720,,,Partial,"Walked in both directions, partition and fittings inferred"
+881,LowerLeaf,E Deck · Third-class after cabin,-4.500,179.410,-9.926,,,Partial,"Walked in both directions, partition and fittings inferred"
+882,LowerLeaf,E Deck · Third-class after cabin,-4.500,182.210,-9.892,X863,E069 E070,Partial,"Walked in both directions, partition and fittings inferred"
+883,LowerLeaf,E Deck · Third-class after cabin,-4.500,185.010,-9.859,,,Partial,"Walked in both directions, partition and fittings inferred"
+884,LowerLeaf,E Deck · Third-class after cabin,-4.500,187.810,-9.825,,,Partial,"Walked in both directions, partition and fittings inferred"
+885,LowerLeaf,E Deck · Third-class after cabin,-4.160,190.895,-9.787,,,Partial,"Walked in both directions, partition and fittings inferred"
+886,LowerLeaf,E Deck · Third-class after cabin,-4.160,193.160,-9.759,,,Partial,"Walked in both directions, partition and fittings inferred"
+887,LowerLeaf,E Deck · Third-class after cabin,-4.160,197.275,-9.710,,,Partial,"Walked in both directions, partition and fittings inferred"
 888,LowerLeaf,E Deck · E-5,8.400,27.700,-9.243,X1763,E042 E095,Partial,White Star plan · entrance position and swing fitted
 889,LowerLeaf,E Deck · E-6,11.100,27.700,-9.263,X1764,E042 E096,Partial,White Star plan · entrance position and swing fitted
 890,LowerLeaf,E Deck · E-7,8.400,28.500,-9.275,X1765,E042 E097,Partial,White Star plan · entrance position and swing fitted
@@ -1336,7 +1336,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1338,Panel55,First-class pantry port,-4.163,107.436,-7.878,X387,D023 D061,Partial,Study 55 · hinged opening · fit estimated
 1339,Panel55,First-class pantry starboard,4.163,107.436,-7.878,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
 1340,Panel55,First-class pantry starboard,4.797,107.436,-7.880,X388,D062 D064,Partial,Study 55 · hinged opening · fit estimated
-1341,Panel55,After stair lobby,-2.900,181.420,-9.897,X866,E077 E071,Partial,Study 55 · hinged opening · fit estimated
+1341,Panel55,After stair lobby,-2.900,181.420,-9.897,X866,E070 E071,Partial,Study 55 · hinged opening · fit estimated
 1342,Panel55,After stair lobby,2.900,181.420,-9.897,X867,E077 E072,Partial,Study 55 · hinged opening · fit estimated
 1343,Panel55,After stair lobby,-3.720,203.040,-9.619,X871,E084 E081,Partial,Study 55 · hinged opening · fit estimated
 1344,Panel55,Stewards’ stair,-4.485,115.834,-10.631,X862,E059 E011,Partial,Study 55 · hinged opening · fit estimated
@@ -1623,3 +1623,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1625,Reserve521,No. 3 reserve coal · port,-1.740,22.176,-21.350,X1858,Hold004 Hold005,Partial,"Plate V and Wilding, Exhibit 4-a · ordinary reserve doors, dimensions and swing fitted"
 1626,Reserve521,No. 3 reserve coal · starboard,1.740,22.176,-21.350,X1859,Hold004 Hold005,Partial,"Plate V and Wilding, Exhibit 4-a · ordinary reserve doors, dimensions and swing fitted"
 1627,MailLeaf530,No. 3 baggage to mail room,0.000,17.320,-16.300,X1085,Orlop004 Orlop005,Partial,"Plate V · baggage and mail centreline door, dimensions and hardware fitted"
+1628,SaloonSlide,N bulkhead,-3.700,177.739,-9.945,X176,E070,Partial,"Inquiry and Plate IV · port working passage at N, Payne width, centre and gear fitted"

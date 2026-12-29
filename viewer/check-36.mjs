@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {nav,clear,walk,useDoorCollision,travelSpeed} from './walk.js'
 import {doorSystem} from './doors.js'
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
-const panels=doors.leaves.filter(d=>['LowerLeaf','PipeGate'].includes(d.family)||d.gate333==='X149'||d.gate488==='X147'||d.gate500==='X175'||d.gate504==='X170'||d.gate508||d.gate512||d.gate520||d.gate521||d.gate530)
+const panels=doors.leaves.filter(d=>['LowerLeaf','PipeGate'].includes(d.family)||d.gate333==='X149'||d.gate488==='X147'||d.gate500==='X175'||d.gate504==='X170'||d.gate508||d.gate512||d.gate544||d.gate520||d.gate521||d.gate530)
 assert.equal(panels.filter(d=>d.label.endsWith('Service division')).length,2)
 assert.equal(panels.filter(d=>d.gate333==='X149'&&d.slide>d.w).length,1)
 assert.equal(nav.leaves.filter(d=>d.secondary&&d.family==='LowerLeaf').length,4)
@@ -11,7 +11,8 @@ assert.equal(panels.filter(d=>d.gate519&&d.level==='AftStore').length,2)
 assert.equal(panels.filter(d=>d.gate520==='X174').length,1)
 assert.deepEqual(panels.filter(d=>d.gate521).map(d=>d.gate521),['X1858','X1859'])
 assert.equal(panels.filter(d=>d.gate530==='X1085').length,1)
-assert.equal(panels.length,nav.lowerRooms.length+23)
+assert.equal(panels.filter(d=>d.gate544==='X176').length,1)
+assert.equal(panels.length,nav.lowerRooms.length+24)
 assert.equal(nav.lowerRooms.filter(r=>r[5]==='F Deck · Second-class room').length,64)
 for(const [label,count] of [['First class',4],['Alternate first or second class',0],['Second class',19]])
  assert.equal(nav.lowerRooms.filter(r=>r[5]==='E Deck · '+label).length,count)

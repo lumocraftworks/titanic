@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 964" role="img" aria-labelledby="title desc">
+<title id="title">E Deck between the second-class stair and the after entrance</title>
+<desc id="desc">A green route passes the seven port cabin doors then turns toward the old stern landing. Between No. 5 and No. 6 hatches the inboard lining steps closer to the ship's centreline. The trial shaft still meets the brine coils below E.</desc>
+<defs>
+ <marker id="arrow" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#00766d"/></marker>
+ <g id="door"><path d="M-16 0H16" stroke="#faf8ef" stroke-width="5"/><path d="M-16 0H16" stroke="#96642d" stroke-width="3"/></g>
+ <g id="tier" fill="#b7cecf" stroke="#496670" stroke-width="1.2"><rect width="74" height="24" rx="2"/><path d="M59 3V21"/></g>
+ <g id="bay"><use href="#tier" x="0" y="0"/><use href="#tier" x="0" y="76"/><rect x="63" y="36" width="12" height="27" rx="3" fill="#faf8ef" stroke="#496670"/></g>
+ <g id="cross" stroke="#a34425" stroke-width="3.5"><path d="M-7 -7L7 7M-7 7L7 -7"/></g>
+</defs>
+<rect width="1200" height="964" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193845">
+ <text x="46" y="47" font-size="28" font-weight="700">545   /   Along the port working passage to the after entrance</text>
+ <text x="46" y="81">← Forward   ·   Port above   ·   Stations in metres aft   ·   38 px/m   ·   Room divisions and furniture are provisional</text>
+ <path d="M46 105H1153" stroke="#809995"/>
+ <g stroke="#55737a" stroke-width="1.8">
+  <path d="M72 399H574V412H941V315H1125V385H981V460H826V473H661V460H72" fill="#d0e7df"/>
+  <path d="M148 399V167H574V399ZM255 167V399M361 167V399M468 167V399" fill="#ede1cc"/>
+  <path d="M577 412V242H941V412ZM699 242V412M820 242V412" fill="#ede1cc"/>
+  <path d="M288 460H496V570H186V460H247" fill="#e4e9e4"/>
+  <path d="M501 570V466H640V570M829 570V466H944V570" fill="#e5e0d8" stroke-dasharray="6 5"/>
+  <path d="M1074 385H1125V570H1074Z" fill="#e4e9e4"/>
+  <path d="M72 570H1125" stroke-dasharray="8 5 2 5"/>
+  <path d="M134 151V570M759 151V570" stroke="#a34425" stroke-dasharray="6 6"/>
+ </g>
+ <g stroke="#a2aaa0" stroke-width="2" stroke-dasharray="6 5"><path d="M134 430H164V350H941"/></g>
+ <g fill="#a34425" font-weight="700"><text x="80" y="139">N 177.62</text><text x="705" y="139">O 194.08</text></g>
+ <g stroke="#00766d" stroke-width="4.5" fill="none" marker-end="url(#arrow)">
+  <path d="M75 430H245"/><path d="M278 529V430H539V442H795"/>
+  <path d="M796 442H961V350H1099V529"/>
+ </g>
+ <path d="M134 404V455" stroke="#96642d" stroke-width="5"/>
+ <path d="M255 460H301" stroke="#e4e9e4" stroke-width="5"/>
+ <path d="M255 460V506" stroke="#96642d" stroke-width="3"/><path d="M255 506A46 46 0 0 0 301 460" stroke="#96642d" stroke-dasharray="3 4" fill="none"/><use href="#door" x="1099" y="385"/>
+ <use href="#door" x="202" y="399"/><use href="#door" x="308" y="399"/><use href="#door" x="414" y="399"/><use href="#door" x="521" y="399"/>
+ <use href="#door" x="638" y="412"/><use href="#door" x="724" y="412"/><use href="#door" x="880" y="412"/>
+ <use href="#bay" transform="translate(152 248) rotate(-90)"/><use href="#bay" transform="translate(258 248) rotate(-90)"/><use href="#bay" transform="translate(365 248) rotate(-90)"/><use href="#bay" transform="translate(471 248) rotate(-90)"/>
+ <use href="#tier" x="602" y="246"/><use href="#tier" x="722" y="246"/><use href="#tier" x="843" y="246"/>
+ <g text-anchor="middle" font-weight="700">
+   <text x="202" y="300">121</text><text x="308" y="300">122</text><text x="414" y="300">123</text><text x="521" y="300">124</text>
+   <text x="638" y="309">125</text><text x="733" y="309">126</text><text x="880" y="309">127</text>
+ </g>
+ <g font-size="16">
+   <text x="150" y="382">Former passage centre</text>
+   <text x="798" y="176">126 door moved forward to 193.16</text>
+   <path d="M790 182H711V383L724 403" fill="none" stroke="#96642d" stroke-width="1.5"/>
+   <text x="951" y="259">Temporary return</text><text x="951" y="281">at 199.39</text>
+   <path d="M966 288V335" stroke="#55737a"/>
+   <text x="288" y="504">Second-class stair</text><text x="288" y="528">X866   ·   181.42</text>
+   <text x="519" y="519">No. 5 hatch</text><text x="841" y="519">No. 6 hatch</text>
+   <text x="956" y="488">After entry</text><text x="956" y="512">X871</text><text x="956" y="536">203.04</text>
+   <text x="71" y="595">Centreline</text>
+   <text x="660" y="596">Trial shaft axis</text>
+   <path d="M743 580V483" stroke="#a34425" stroke-dasharray="3 4"/>
+ </g>
+ <circle cx="743" cy="481" r="6" fill="#a34425"/>
+ <path d="M46 623H1153" stroke="#809995"/>
+ <text x="46" y="659" font-size="20" font-weight="700">At O   /   vertical section looking forward, schematic</text>
+ <g stroke="#55737a" stroke-width="1.8">
+   <path d="M67 696V749H309V696" fill="#d0e7df"/>
+   <path d="M47 749H485M47 816H485M47 878H485V884H47" fill="#abbfc2"/>
+   <path d="M284 749V914H398V749Z" stroke="#a34425" stroke-dasharray="7 4" fill="#f6e4d9"/>
+   <path d="M116 826H448M116 835H448M116 844H448M116 853H448M116 862H448M116 871H448" stroke="#39788d" stroke-width="3"/>
+ </g>
+ <use href="#cross" x="341" y="844"/><use href="#cross" x="341" y="881"/>
+ <text x="88" y="730" font-weight="700">E working passage</text>
+ <text x="62" y="800">Refrigerated cargo</text>
+ <text x="60" y="914">Port tunnel walk</text>
+ <text x="553" y="711" font-size="19" font-weight="700">What can a walker reach?</text>
+ <text x="553" y="749">The inboard wall now lies 169 mm from the trial axis.</text>
+ <text x="553" y="784">No head or door has been placed in that wall.</text>
+ <text x="553" y="819">Every full-width trial cuts the fitted brine bank below.</text>
+ <text x="553" y="854">A sealed trunk would have to preserve the tunnel roof.</text>
+ <text x="553" y="906" fill="#a34425" font-weight="700">The lower port walk remains isolated.</text>
+</g>
+</svg>

@@ -442,7 +442,7 @@ X1229,1,E,124.4654,-4.4846,review,Working passage 122.5 ↔ Reciprocating engine
 X1230,1,E,148.7654,-4.4846,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,E014 E066,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1231,1,E,124.4654,7.640000000000001,review,Starboard passenger alley 123.84 ↔ Reciprocating engine access,E019 E062,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1232,1,E,148.7654,6.18,review,Starboard passenger alley 148.14 ↔ Turbine access and sanitary rooms,E021 E066,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1233,1,E,198.96,-4.29,open edge,Port stair approach ↔ After landing approach,E071 E081,inferred · circulation study,,Confirm shared edge on plan
+X1233,1,E,199.91,-4.29,open edge,Working passage end ↔ After landing approach,E080 E081,inferred · end of port return,,Confirm shared edge on plan
 X1234,1,C,22.75,0,open edge,Port wash passage ↔ Starboard wash passage,C119 C156,inferred · circulation study,,Confirm shared edge on plan
 X1235,1,D,209.32,0,proposed door,After landing centre · unconfirmed,D057 D058,review · solid partition in model · use side doors,,Confirm opening on plan
 X1236,1,Boat,24,0,proposed door,Bridge ↔ Wheelhouse,Boat006 Boat007,inferred · circulation study,,Confirm opening on plan

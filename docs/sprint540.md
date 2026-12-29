@@ -2,6 +2,8 @@
 
 [Look at the brine coils](https://rmstitanic.app/explore/?start=BRINE165) across the end of the refrigerated hold. The probable escape from the space below would pass through the port end of this bank. The coil position is provisional. The watertight boundary beneath it is documented.
 
+**Update after [study 545](sprint545.md).** The refitted passage at O comes within 169 mm of the projected axis. Of 1,681 rays, 574 now meet geometry within 300 mm of E. The shifted trials reach usable E at the edges in 63 of 147 large cases and 48 of 252 narrow ones. No centre reaches E and all 147 larger trials still hit the brine bank. The checks now exercise this revised model. The diagram and original results below preserve the earlier comparison.
+
 ![Two escape positions from the 1911 plan and court profile with the collision checks at N and O](plan-540.svg)
 
 ## Which escape did the crew use?
@@ -31,7 +33,7 @@ On [National Archives 5722336](https://catalog.archives.gov/id/5722336), [exhibi
 
 The working alley on [Plate IV](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up) runs just outboard of both marks. Compare the [E registration](sprint542.md) and [revised passage at N](sprint543.md). The proximity supports testing a side exit. A floor hatch is another possibility. The trial positions below are independent of the [atlas markers](spaces/access.csv) and the [shaft cutaway](https://rmstitanic.app/explore/?start=SHAFTEXIT).
 
-## Full-height trials after the E passage adjustment
+## Original full-height trials after the adjustment at N
 
 Run `node viewer/check-540.mjs`. Each 800 mm square uses 1,681 rays spaced 20 mm apart from just above the −21.35 m engine floor to 1.82 m above local E. All meet obstacles. All have floor beneath. Neither square includes a walkable E point.
 
@@ -47,6 +49,6 @@ Shift the centres by up to 400 mm across and 240 mm along the ship at 40 mm inte
 
 ## What would justify a connection?
 
-The [1911 refrigeration account](https://www.encyclopedia-titanica.org/refrigerating-installation.html) supports interlaced circuits but does not fix this bank to the aft face. Seek a piping layout, fit the O passage and adjacent rooms, then test a sealed casing with both circuits and their returns intact. Preserve the cargo route through N. The port trunk and apparent starboard door also leave a question about reaching the operating gear. [The Shipbuilder, page 56](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n247/mode/1up), right column, gives a 20½ in turbine shaft increasing to 22½ in at the tail. Those bare diameters cannot settle the clearance at bearings, couplings or a crossing. Scott does not locate such a crossing.
+The [1911 refrigeration account](https://www.encyclopedia-titanica.org/refrigerating-installation.html) supports interlaced circuits but does not fix this bank to the aft face. With the O passage refitted, seek a piping layout and test a sealed casing with both circuits and their returns intact. Preserve the cargo route through N. The port trunk and apparent starboard door also leave a question about reaching the operating gear. [The Shipbuilder, page 56](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n247/mode/1up), right column, gives a 20½ in turbine shaft increasing to 22½ in at the tail. Those bare diameters cannot settle the clearance at bearings, couplings or a crossing. Scott does not locate such a crossing.
 
 Keep the electrical escape X315 separate. Retain X317 as a provisional route, X318 as an unconfirmed alternative and X325 as a proposal. No new walking link or second escape follows from the paired marks.

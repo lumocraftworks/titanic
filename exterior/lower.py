@@ -101,7 +101,18 @@ def lower(q,routes,box):
     for i in [1,2]:
         u=q.hatchStations[i]
         half=(16.5 if i==1 else 12)*.3048/2
-        bulk('U',0,u-half,u+half,20*.3048)
+        if i==1:
+            # Study 546. Keep the same complete obstacle and lower slab.
+            # The enclosed casing has a hollow centre under the grating.
+            w=10*.3048
+            depth=.033
+            for sign in (-1,1):
+                panel(sign*(w-depth/2),u-half,u+half,depth,Z['U'],Z['C']-Z['U']-.02)
+                t=u+sign*(half-depth/2)
+                panel(0,t-depth/2,t+depth/2,2*(w-depth),Z['U'],Z['C']-Z['U']-.02)
+            barrier('U',-w,w,u-half,u+half)
+        else:
+            bulk('U',0,u-half,u+half,20*.3048)
     # Transverse deck beams and longitudinal side stringers below the well.
     for i in range(9):
         u=.47+i*1.8288

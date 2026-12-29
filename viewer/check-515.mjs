@@ -25,5 +25,5 @@ for(let mask=0;mask<128;mask++){
  if(mask)ranked.push([cost-recoverable,mask,cost,recoverable])
 }
 ranked.sort((a,b)=>a[0]-b[0])
-assert.deepEqual(ranked[0],[104,24,1151,1047])
+assert.deepEqual(ranked[0],[10,24,1151,1141])
 console.log('515 ·',ranked.length,'table dictionaries. Best cold deficit in bytes',ranked[0][0])

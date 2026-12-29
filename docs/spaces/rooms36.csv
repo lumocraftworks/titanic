@@ -119,13 +119,13 @@ R36-117,E,E,Third-class after cabin,165.26,167.89,-12.18,-4.5,166.575,-4.5,0.825
 R36-118,E,E,Third-class after cabin,167.89,170.52,-12.18,-4.5,169.205,-4.5,0.825,1.0983,inferred
 R36-119,E,E,Third-class after cabin,170.52,173.15,-12.18,-4.5,171.835,-4.5,0.825,0.8868,inferred
 R36-120,E,E,Third-class after cabin,173.15,175.78,-12.18,-4.5,174.465,-4.5,0.825,0.6404,inferred
-R36-121,E,E,Third-class after cabin,178.01,180.81,-10.6,-6.7,179.41,-6.7,0.825,1.6639,inferred
-R36-122,E,E,Third-class after cabin,180.81,183.61,-10.6,-6.7,182.21,-6.7,0.825,1.2681,inferred
-R36-123,E,E,Third-class after cabin,183.61,186.41,-10.6,-6.7,185.01,-6.7,0.825,0.8205,inferred
-R36-124,E,E,Third-class after cabin,186.41,189.21,-10.6,-6.7,187.81,-6.7,0.825,0.3345,inferred
-R36-125,E,E,Third-class after cabin,189.3,192.49,-8.62,-6.7,190.895,-6.7,0.825,1.668,inferred
-R36-126,E,E,Third-class after cabin,192.49,195.68,-8.62,-6.7,194.085,-6.7,0.825,0.9502,inferred
-R36-127,E,E,Third-class after cabin,195.68,198.87,-8.62,-6.7,197.275,-6.7,0.825,0.1642,inferred
+R36-121,E,E,Third-class after cabin,178.01,180.81,-10.6,-4.5,179.41,-4.5,0.825,1.6639,inferred
+R36-122,E,E,Third-class after cabin,180.81,183.61,-10.6,-4.5,182.21,-4.5,0.825,1.2681,inferred
+R36-123,E,E,Third-class after cabin,183.61,186.41,-10.6,-4.5,185.01,-4.5,0.825,0.8205,inferred
+R36-124,E,E,Third-class after cabin,186.41,189.21,-10.6,-4.5,187.81,-4.5,0.825,0.3345,inferred
+R36-125,E,E,Third-class after cabin,189.3,192.49,-8.62,-4.16,190.895,-4.16,0.825,1.668,inferred
+R36-126,E,E,Third-class after cabin,192.49,195.68,-8.62,-4.16,193.16,-4.16,0.825,0.9502,inferred
+R36-127,E,E,Third-class after cabin,195.68,198.87,-8.62,-4.16,197.275,-4.16,0.825,0.1642,inferred
 R36-128,E,E,E-5,24.0,27.7,7.52,9.62,27.7,8.4,0.65,2.8596,White Star 004 · cabin number and branch · dimensions and hand inferred
 R36-129,E,E,E-6,24.72,27.7,9.62,12.35,27.7,11.1,0.69,0.1867,White Star 004 · cabin number and branch · dimensions and hand inferred
 R36-130,E,E,E-7,28.5,32.225,7.52,9.62,28.5,8.4,0.69,3.1805,White Star 004 · cabin number and branch · dimensions and hand inferred

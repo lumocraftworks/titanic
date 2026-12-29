@@ -15,7 +15,7 @@ export function sections(nav){
  add('GRATING','Reciprocating engine gratings',.45,138.83,'ER',-8.9,135,'T')
  add('TURBINEEXIT','Turbine room gratings',-4.08,153,'ER',-8.9,153,'T')
  add('DYNAMOEXIT','Electrical generating room',1.25,160.12,'ER',-5.78,160.12,'E')
- add('SHAFTEXIT','Shaft tunnel',2.2987,186.5,'ER',-5.78,186.5,'E')
+ add('SHAFTEXIT','Shaft tunnel',2.2987,186.5,'ER',-3.70,186.5,'E')
  // Wilding 19925 distinguishes the after tunnel from the E escape.
  // These are inspection points, not a surveyed trunk or hatch.
  add('TAILEXIT','After tunnel',1.18,199.6,'ER',1.8,215.4,'C')
@@ -71,12 +71,13 @@ export function serviceTurns(s){
  }
  return turns
 }
-// Temporary aft turn reconnects the measured N lane to the original O run.
-export const port543=[[-5.78,163.32,'E'],[-3.70,163.32,'E'],[-3.70,178.42,'E'],[-5.78,178.42,'E']]
+// Temporary return aft of No. 6 reconnects the O lane to the after stair.
+export const port543=[[-5.78,163.32,'E'],[-3.70,163.32,'E'],[-3.70,188.28,'E'],[-3.36,188.28,'E'],[-3.36,199.39,'E'],[-5.78,199.39,'E']]
 export function workingPassage(landing){
  const s=-landing.y
  const path=[[landing.x,s,'E'],...serviceTurns(s)]
- if(s>178.42)path.push(...[...port543].reverse())
+ if(s>199.39)path.push(...[...port543].reverse())
+ else if(s>188.28)path.push(...port543.slice(0,4).reverse())
  else if(s>163.32)path.push(port543[1],port543[0])
  if(s>148.1)path.push([-5.78,148.1,'E'],[-8.54,148.1,'E'],[-8.54,123.8,'E'],[-5.78,123.8,'E'])
  path.push([-5.78,119.1,'E'])

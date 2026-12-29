@@ -52,8 +52,10 @@ const items=rows.map(r=>{
    const text=actions[r.visit]??(r.visit==='COAL521'?'Enter No. 3':r.visit==='NSTORE520'?'Open the refrigerator door':r.visit.startsWith('COVER')?'Inspect closed cover':['PROVISION516','MAIL518'].includes(r.visit)?'Descend from G Deck':r.visit==='CROSS519'?'Cross to starboard':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder')
    add(links,'a',text).href='../explore/?start='+r.visit
  }
+ if(r.id==='Hold003')add(links,'a','Inspect the weather grating').href='../explore/?start=GRATE546'
  if(r.id==='Hold020'){
-   add(links,'a','Inspect the E passage').href='../explore/?start=EN543'
+   add(links,'a','Open the door at N').href='../explore/?start=EN544'
+   add(links,'a','Inspect the passage at O').href='../explore/?start=EO545'
    add(links,'a','Inspect the brine coils').href='../explore/?start=BRINE165'
  }
  if(r.id==='Orlop021')add(links,'a','Study 539 · Casing above the turbine').href='./?s=539'

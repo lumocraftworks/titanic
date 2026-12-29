@@ -5,7 +5,7 @@ from berths59 import fit as fit_third
 from fittings import Parts
 from joinery import door
 from skin import zone
-from passage import height,N_OUT,N_LANE,N_TURN
+from passage import height,N_OUT,N_LANE,O_OUT,O_LANE,O_TURN
 
 class Wing:
     """One side of a passage. Paths start on a previously tested landing."""
@@ -29,7 +29,7 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and (l>=5.70 or 22.17<=a<38.68)
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        bank_e=self.k=='E' and ((self.hand<0 and 165.2<=a and b<=175.82 and self.head==2.39) or (self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
+        bank_e=self.k=='E' and ((self.hand<0 and 165.2<=a and b<=198.91 and self.head==2.39) or (self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
         forward_e=self.k=='E' and self.head==2.38 and -5.64<a<9.1
         # The extended office shares the stair cheek. Match the lining
@@ -148,6 +148,7 @@ class Wing:
             u=a+(b-a)*i/count
             v=a+(b-a)*(i+1)/count
             s=(u+v)/2 if door_station is None else door_station
+            if self.k=='E' and self.hand<0 and a==189.30 and i==1:s=193.16
             # Study 259. Adjust only the internal room divisions. Scotland
             # Road, the starboard passage, doors and path origins stay put.
             if self.k=='E' and self.hand>0 and name=='Second class':
@@ -187,7 +188,8 @@ class Wing:
                 self.side(l,begin,s-.43);self.side(l,s+.43,v)
             self.opening(s,l,True,1,label)
             if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
-                fit_third(self,u,v,l,r)
+                # Preserve the existing stacks until the individual bays are registered.
+                fit_third(self,u,v,6.70 if self.k=='E' and self.hand<0 and a==189.30 else l,r)
             if self.k in ('f','g') and name=='Forward third-class cabin':
                 fit_third(self,u,v,l,r)
                 if i==0:
@@ -319,7 +321,8 @@ def e_banks():
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,189.21,10.6,4,'Third-class after cabin'),
         (189.3,198.87,8.62,3,'Third-class after cabin')]:
         l=7.0754 if a<122.5 or 146.8<a<165 else 9.8354 if a<146.8 else 6.7
-        if a==165.26:l=N_OUT
+        if a in (165.26,178.01):l=N_OUT
+        if a==189.30:l=O_OUT
         # The outer lining remains outboard across the entire turn.
         if a==146.88:
             yield -1,a,150.91,9.8354,r,1,name
@@ -350,6 +353,7 @@ def e_openings(x,start,end):
                 if start<front and back<end:yield front+.037,back-.037
         for i in range(count):
             s=51.91 if a==48.70 and hand>0 else a+(i+.5)*(b-a)/count
+            if hand<0 and a==189.30 and i==1:s=193.16
             if start<s-.43 and s+.43<end:yield s-.43,s+.43
 
 def working(ctx):
@@ -379,9 +383,12 @@ def working(ctx):
             door_station=(a+b)/2
             a=146.72
         origin=[(lane,start)]
-        if hand<0 and a==165.26:
-            origin.extend([(lane,N_TURN),(N_LANE,N_TURN)])
+        if hand<0 and a>=165.26:
+            origin=[(N_LANE,start)]
             lane=N_LANE
+            if a==189.30:
+                origin.extend([(N_LANE,O_TURN),(O_LANE,O_TURN)])
+                lane=O_LANE
         w.row(a,b,l,r,count,name,origin,lane,True,door_station=door_station)
         if name=='First saloon waiters':
             from waiters155 import fit

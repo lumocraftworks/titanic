@@ -1,5 +1,7 @@
 # Walking past bulkhead N on E Deck
 
+**Route update.** [Open the sliding door at N](sprint544.md), then continue straight to the second-class stair. [Study 545](sprint545.md) supersedes the temporary turn shown here. The original route and measurements follow.
+
 [Stand in the port passage facing aft](https://rmstitanic.app/explore/?start=EN543). Walk ahead about 2.4 m to cross the line of N. Turn to port just beyond it, then aft again toward the second-class stair. **The turn at 178.42 m is temporary.** It connects the corrected passage to the remaining after cabins while we check the route to O.
 
 ![Port passage through N, the earlier centreline, four retained cabins, the narrower linen room and the temporary turn to the remaining after bank](plan-543.svg)

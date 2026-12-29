@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 755" role="img" aria-labelledby="title desc">
+<title id="title">No. 2 cargo hatch · Ventilation and access</title>
+<desc id="desc">The plan shows two banks of eight centre boards between side gratings. The transverse section shows an open view from above the grating to the closed model floor on D. The passage to the cargo hold remains unresolved.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.head{font-weight:650;font-size:21px}.big{font-weight:700;font-size:30px}.left{text-anchor:start}.small{font-size:14px}.teal{fill:#066356;font-weight:650}.rust{fill:#993d1d;font-weight:650}
+path{fill:none;stroke:#19384a;stroke-width:1.7}.thin{stroke-width:1.1}.guide{stroke:#526e79;stroke-dasharray:7 5}
+</style>
+<defs>
+<pattern id="slots" x="0" y="0" width="8.04" height="8.272" patternUnits="userSpaceOnUse">
+ <rect width="8.04" height="8.272" fill="#a6d4c9"/><rect x="1.83" y="1.96" width="4.38" height="4.35" fill="#066356"/>
+</pattern>
+<g id="board">
+ <rect width="48.24" height="198.528" fill="#ead8b9" stroke="#644f35" stroke-width="1.3"/>
+ <circle cx="6.8" cy="6.8" r="3" fill="none" stroke="#644f35"/>
+ <circle cx="41.44" cy="191.728" r="3" fill="none" stroke="#644f35"/>
+</g>
+<g id="bank">
+ <use href="#board"/><use href="#board" x="48.24"/><use href="#board" x="96.48"/><use href="#board" x="144.72"/>
+ <use href="#board" x="192.96"/><use href="#board" x="241.20"/><use href="#board" x="289.44"/><use href="#board" x="337.68"/>
+</g>
+</defs>
+<rect width="1240" height="755" fill="#faf9f3"/>
+<text class="big left" x="38" y="52">No. 2 hatch · Ventilation above a closed deck</text>
+<text class="left" x="38" y="86">Study 546 · Forward well on C Deck · Dimensions in metres · Port to the left in both drawings</text>
+<path class="guide" d="M632 113V668"/>
+<text class="head" x="314" y="139">Cover in plan · Bow up</text>
+<path d="M70 188V170M558 188V170M70 179H252M376 179H558"/>
+<text x="314" y="184">6.096 across</text>
+<!-- At 80 units per metre, the sleeve is 2.64 units thick. -->
+<g transform="translate(72.64,206.64)">
+ <rect width="482.4" height="397.056" rx="21.744" fill="url(#slots)" stroke="#19384a" stroke-width="4.5"/>
+ <use href="#bank" x="48.24"/><use href="#bank" x="48.24" y="198.528"/>
+ <path class="guide" d="M0 99.264H482.4M0 198.528H482.4M0 297.792H482.4"/>
+ <rect x="129" y="148" width="224" height="33" rx="5" fill="#faf9f3"/>
+ <text x="241" y="170">Eight solid boards</text>
+ <rect x="129" y="216" width="224" height="33" rx="5" fill="#faf9f3"/>
+ <text x="241" y="238">Eight solid boards</text>
+ <rect x="54.4" y="401" width="373.6" height="8" fill="#644f35"/>
+</g>
+<path d="M574 204H592M574 606H592M583 204V327M583 484V606"/>
+<text transform="translate(588,405) rotate(-90)">5.029 along</text>
+<circle cx="38.64" cy="434.8" r="6" fill="#066356"/>
+<path d="M39 435H67M57 428L67 435L57 442" style="stroke:#066356;stroke-width:3"/>
+<text transform="translate(44,347) rotate(-90)" class="small teal">GRATE546</text>
+<text x="314" y="641">Aft reinforcing angle</text>
+<text x="314" y="669" class="teal">Two outer gratings · 282 clear centres each</text>
+<text class="head" x="930" y="139">Transverse section · Looking forward</text>
+<text x="930" y="173">Three transverse beams sit under the boards.</text>
+<text x="930" y="196" class="small">The cut shown here passes between beams.</text>
+<g transform="translate(687,330)">
+ <path d="M0 -61L244 -68L488 -61" style="stroke:#a6d4c9;stroke-width:5"/>
+ <path d="M51 -62L244 -68L437 -62" style="stroke:#a17339;stroke-width:7"/>
+ <path d="M0 -61V219M488 -61V219" style="stroke-width:5"/>
+ <path d="M-35 0H0M488 0H523" style="stroke-width:9"/>
+ <path d="M-35 219H523" style="stroke:#993d1d;stroke-width:9"/>
+ <path d="M24 -84V209M18 198L24 209L30 198M464 -84V209M458 198L464 209L470 198" style="stroke:#066356;stroke-width:3"/>
+ <text x="244" y="-91">Estimated 85 mm rise at centre</text>
+ <text x="244" y="-19">Coaming · Nominal 0.762 m high</text>
+ <text x="244" y="41">C Deck cut inside the existing rim</text>
+ <text x="244" y="97" class="teal">Clear vertical sightlines</text>
+ <text x="244" y="124">A hollow casing replaces the solid block.</text>
+ <text x="244" y="193" class="rust">D Deck · Model limit</text>
+</g>
+<text x="930" y="591">The lower hatch position is still uncertain.</text>
+<text x="930" y="620">The drawing does not establish a ladder,</text>
+<text x="930" y="645">a door or a watertight cover at this height.</text>
+<path class="thin" d="M38 692H1202"/>
+<text class="left small" x="38" y="722">Cover arrangement after Bob Read, figures 8–9. Dashed lines locate the three modeled beams. The section omits deck curvature and small fittings.</text>
+</svg>

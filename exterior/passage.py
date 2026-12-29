@@ -9,10 +9,12 @@ FORWARD_GATE = 15.70
 FORWARD_WIDTH = .90
 FORWARD_HEIGHT = 2.04
 
-# 543. Plate IV. Keep a temporary return clear of the first aft door.
+# 543 and 545. Retain a temporary return aft of No. 6 hatch.
 N_OUT, N_IN = 4.50, 2.90
 N_LANE = (N_OUT+N_IN)/2
-N_END, N_JOIN, N_TURN = 177.92, 178.93, 178.42
+O_OUT, O_IN = 4.16, 2.56
+O_LANE = (O_OUT+O_IN)/2
+O_TURN, O_JOIN, O_END = 188.28, 199.39, 199.91
 N_START = 165.10
 PARK = .22
 
@@ -62,9 +64,12 @@ def rows(q):
     yield [(q.lower['afterPair'][2],a,x-w,x+w),(a,a+2*w,y-w,x+w),
            (a+2*w,b,y-w,y+w),(b,b+2*w,y-w,x+w),(b+2*w,gang_end,x-w,x+w),
            (gang_end,N_START,x-w,-N_IN),
-           (N_START,N_END,-N_OUT,-N_IN),
-           (N_END,N_JOIN,x-.92,-N_IN),
-           (N_JOIN,cfg['end'],x-.92,x+.92)]
+           (N_START,189.21,-N_OUT,-N_IN),
+           (189.21,191.50,-O_OUT,-N_IN),
+           (191.50,195.85,-O_OUT,-O_IN),
+           (195.85,198.87,-O_OUT,-N_IN),
+           (198.87,O_END,x-.92,-N_IN),
+           (O_END,cfg['end'],x-.92,x+.92)]
     yield [(21.52,a,u-r,u+r),(a,a+2*r,u-r,v+r),(a+2*r,b,v-r,v+r),
            (b,b+2*r,u-r,v+r),(b+2*r,182.68,u-r,u+r)]
 
@@ -92,17 +97,24 @@ def passage(q,routes,area,solid,box,face):
         start,end=48,q.secondClass['saloon'][1]
         for u,v,H in [(a,min(b,start),.12),(max(a,start),min(b,end),.074),(max(a,end),b,.12)]:
             if v<=u:continue
-            if r==-N_IN and u>=end and v<=N_JOIN:
+            if r in (-N_IN,-O_IN) and u>=end and v<=O_END:
                 # The D alley and rooms already own the upper face inboard
                 # of the old lane. Restore its floor under the displaced bays.
                 old=q.passage['centre']
                 block('deck',old-.92,old+.92,u,v,2.6232,.12)
+                # The retired E cross branch also supplied D between the
+                # port alley and stair. Leave both hatch apertures clear.
+                if u<180.76 and v>182.08:
+                    block('deck',old+.92,-N_IN,180.76,182.08,2.6232,.12)
+                if v>198.96:
+                    block('deck',old+.92,-4.40,max(u,198.96),v,2.6232,.074)
             else:block('deck',l,r,u,v,2.6232,H)
     def wall(a,b,l,r):
         if b-a<.0001 or r-l<.0001:return
         block('chalk',l,r,a,b,0,2.624)
         routes['obstacles'].append(['E',a,b,l,r])
     from inboard437 import LIMITS, ALLEY, GAP, ROOMS
+    from n544 import N,SLOT
     def lining(x,u,v,*,alley_only=False):
         if v<=u:return
         # E-11 through the stewardess room. The rail is on the alley side,
@@ -123,6 +135,20 @@ def passage(q,routes,area,solid,box,face):
             lining(x,48.70,v)
             return
         alley_only=alley_only or (abs(x-7.52)<.001 and v<=48.70)
+        # 544. Interrupted rail on both sides, plate slot only inboard.
+        # The solid passage limit prevents walking inside the pocket.
+        if (abs(x+N_IN)<.001 or abs(x+N_OUT)<.001) and u<N-.18 and v>N+.33:
+            first,last=N-.18,N+.33
+            lining(x,u,first)
+            lining(x,last,v)
+            if abs(x+N_IN)<.001:
+                front,back=SLOT
+                wall(first,front,x-.041,x+.041)
+                wall(back,last,x-.041,x+.041)
+                block('chalk',x-.041,x+.041,front,back,2.19,.434)
+                routes['obstacles'].append(['E',front,back,x-.041,x+.041])
+            else:wall(first,last,x-.041,x+.041)
+            return
         # 512. Leave the inboard pocket shut to walkers. Cut the rail and lining,
         # keeping the surrounding supports on their original pitch.
         pocket=(abs(x+7.2446)<.001 or abs(x-7.64)<.001) and u<140.884 and v>141.147
@@ -161,7 +187,8 @@ def passage(q,routes,area,solid,box,face):
                 routes['portals'].append([level,x,u,v])
                 area(level,u+.22,v-.22,x-.32,x+.32)
                 box('shell','chalk',x,(u+v)/2,height(q,u)+2.125,.224,v-u,.51)
-                for s in [u,v]:
+                shift=.023 if level=='k' and x<0 and v-u<2 else 0
+                for s in (u-shift,v+shift):
                     box('shell','deck',x,s,height(q,u),.224,.079,2.14)
                 if level=='k' and v-u>2:
                     outside=R if bank else L
@@ -201,6 +228,11 @@ def passage(q,routes,area,solid,box,face):
                 for j in [2,3]:
                     if not bank and b==N_START and j==3:continue # continuation of open gangway
                     l,r=sorted([strips[i-1][j],strips[i][j]])
+                    # R36-127 already supplies the full return up to its head
+                    # and the collision barrier. Complete only the band above.
+                    if not bank and a==198.87 and j==2:
+                        block('chalk',l,r,a-.037,a+.037,2.39,.234)
+                        continue
                     wall(a-.04,a+.04,l,r)
             elif bank:
                 # Continue the starboard alley to the forward stair landing.
@@ -300,11 +332,13 @@ def thresholds(q,batches,deck):
         # Face mouldings, protective corners and a low threshold strip.
         d.box('iron',0,0,.003,.27,v-u,.019,True)
         for hand in [-1,1]:
-            Y=hand*((v-u)/2-.024)
+            # Seat the jamb mouldings outside the open X866 swing.
+            rebate=.023 if level=='k' and x<0 and v-u<2 else -.024
+            Y=hand*((v-u)/2+rebate)
             for X in [-.124,.124]:
                 d.box('chalk',X,Y,.022,.034,.079,2.12,True)
                 d.box('iron',X,Y,.024,.043,.083,.186,True)
-                d.box('deck',X,0,2.104,.044,v-u+.13,.067,True)
+                if hand==1:d.box('deck',X,0,2.104,.044,v-u+.13,.067,True)
         if level!='k' or v-u<2:continue
         w=min(1.09,v-u-.13)
         for Y in ([(v-u)/2-.085,.085-(v-u)/2] if v-u>2 else [(v-u)/2-.085]):

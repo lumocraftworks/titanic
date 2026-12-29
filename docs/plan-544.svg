@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<title id="title">Port working passage at bulkhead N on E Deck</title>
+<desc id="desc">Looking down with the bow above. The port sliding door opens to the right into an enclosed pocket on the aft face. The proposed centre is 186 millimetres inboard of the secondary estimate. The missing starboard approach remains under review.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#007469" d="M0 0 10 5 0 10Z"/></marker>
+</defs>
+<rect width="1120" height="700" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#163c4c">
+ <text x="48" y="46" letter-spacing="3" font-size="15">544    /    E DECK    •    PORT WORKING PASSAGE</text>
+ <text x="48" y="99" font-family="Georgia,serif" font-size="38">Where the door at N goes when it opens</text>
+ <path d="M48 128H1072" stroke="#bdc3bc"/>
+ <g fill="#e1eee8">
+  <rect x="118" y="173" width="384" height="361"/>
+  <rect x="502" y="317.12" width="379.2" height="85.68"/>
+ </g>
+ <g stroke="#163c4c" stroke-width="1.5" fill="#a4b5b3">
+  <rect x="108.16" y="173" width="19.68" height="361"/>
+  <rect x="492.16" y="173" width="19.68" height="161.88"/>
+  <rect x="492.16" y="397.28" width="19.68" height="136.72"/>
+  <path d="M511.84 317.12H881.2V402.8H511.84V397.28H869.2V334.88H511.84Z"/>
+  <path d="M127.84 317.12H145.41V334.88H127.84ZM474.59 317.12H492.16V334.88H474.59Z"/>
+ </g>
+ <path d="M310 174V534" stroke="#007469" stroke-width="2" stroke-dasharray="8 6"/>
+ <path d="M265.31 173V326" stroke="#a34825" stroke-width="2" stroke-dasharray="3 5"/>
+ <path d="M145.41 231V253M145.41 242H474.59M474.59 231V253" stroke="#163c4c" fill="none"/>
+ <rect x="229" y="219" width="162" height="39" fill="#e1eee8"/>
+ <text x="310" y="248" text-anchor="middle">1.3716 m clear</text>
+ <path d="M136.77 353.6H483.23" stroke="#a34825" stroke-width="10.56"/>
+ <rect x="497.63" y="348.32" width="346.46" height="10.56" stroke="#007469" stroke-width="2" fill="#b0ded3" stroke-dasharray="7 4"/>
+ <path d="M310 368V381H670.86" stroke="#007469" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+ <path d="M60 326H107M881 326H1074" stroke="#607786" stroke-dasharray="6 4"/>
+ <text x="59" y="311" font-weight="600">N</text>
+ <text x="900" y="310">177.6244 m aft</text>
+ <g font-weight="600">
+  <text x="148" y="202">Bow ↑</text>
+  <text x="148" y="518">Aft ↓</text>
+  <text x="530" y="445" fill="#007469">1.5036 m travel toward centreline</text>
+  <text x="680" y="288" text-anchor="middle">Enclosed pocket</text>
+ </g>
+ <path d="M680 296V345M221 356V395" fill="none" stroke="#607786"/>
+ <text x="221" y="417" text-anchor="middle" fill="#a34825">Closed plate</text>
+ <path d="M530 181H577" stroke="#007469" stroke-width="2" stroke-dasharray="8 6"/>
+ <text x="593" y="187">Model centre, 3.70 m to port</text>
+ <path d="M530 216H577" stroke="#a34825" stroke-width="2" stroke-dasharray="3 5"/>
+ <text x="593" y="222">Payne’s estimate, 3.8862 m to port</text>
+ <path d="M782 515H1022M782 507V523M902 507V523M1022 507V523" stroke="#163c4c" stroke-width="2"/>
+ <text x="782" y="500" text-anchor="middle">0</text><text x="902" y="500" text-anchor="middle">0.5</text><text x="1022" y="500" text-anchor="middle">1 m</text>
+ <path d="M48 568H1072" stroke="#bdc3bc"/>
+ <text x="48" y="606" font-weight="600">X176   /   Plan detail at 240 units per metre</text>
+ <text x="48" y="636">The inquiry records two E Deck doors here. Plate IV locates the passage. The gear and parking side are fitted.</text>
+ <text x="48" y="663">The starboard opening, X177, awaits a correction to the opposite alley.</text>
+</g>
+</svg>

@@ -41,6 +41,10 @@ def install_hatches(q,p,routes,batches,deck,box):
                             points.append((u*(a-FT)+(FT+extra)*cos(t),
                                            v*(b-FT)+(FT+extra)*sin(t),z))
                 return points
+            if i==2:
+                from hatch546 import cover
+                cover(d,f,a,b,H)
+                continue
             d.sweep('iron',[rim(-.09,0),rim(H-.006,0)])
             d.sweep('port',[rim(H-.055,.035),rim(H,.035)],True)
             if i==1:

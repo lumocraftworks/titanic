@@ -31,7 +31,7 @@ useDoorCollision(doors.blocks)
 try{
  for(const id of ids){
    const [,,k,,...vals]=rows.find(t=>t.startsWith('R36-'+id+',')).split(',')
-   const [a,b,l,r,s,x]=vals.map(Number),hand=Math.sign(x),wide=r-l>3
+   const [a,b,l,r,s,x]=vals.map(Number),hand=Math.sign(x),wide=r-l>3&&![125,126,127].includes(id)
    const door=doors.leaves.find(t=>t.level===k&&Math.hypot(t.x-x,t.s-s)<.001)
    assert.equal(door.label,'E Deck · Third-class after cabin')
    const inside=([K,X,S])=>K===k&&X>l&&X<r&&S>a&&S<b
@@ -73,7 +73,7 @@ try{
      hit('ThirdWash59.chalk',X-hand*.218,S+.203,H+.91,0,0,-1,.14)
    }
    for(const speed of [1,3,6]){
-     const lane=hand<0?(s<176?-3.70:-5.78):6.85
+     const lane=hand<0?(s<189.21?-3.70:-3.36):6.85
      const p={x:lane,y:-s,level:k}
      function go(X,S=s){
        const dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)
@@ -105,7 +105,7 @@ try{
          go(wash[0][1])
        }else go(wash[0][1]-hand*.72)
      }else{
-       for(const sign of [-1,1])go(entry,s+sign*.64)
+       for(const sign of [-1,1])go(entry,(a+b)/2+sign*.64)
      }
      go(entry)
      swing(true)

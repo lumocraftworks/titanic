@@ -4,7 +4,7 @@ X112,Floor transition,E,115.8344,-4.5346,Passage transfer,E011 E059,model,,,,No 
 X113,Floor transition,E,91.905,-4.5346,Passage transfer,E011 E057,model,,,,No reflected match
 X114,Floor transition,E,97.095,-4.5346,Passage transfer,E011 E057,model,,,,No reflected match
 X115,Floor transition,E,163.32,-2.9499999999999997,Passage transfer,E068,model,,,X119,Check both openings
-X116,Floor transition,E,181.42,-2.9499999999999997,Passage transfer,E071 E077,model,,,X120 X867,Several candidates
+X116,Floor transition,E,181.42,-2.9499999999999997,Passage transfer,E070 E071,model,,,X120 X867,Several candidates
 X117,Floor transition,E,203.04,-3.77,Passage transfer,E081 E084,model,,,,No reflected match
 X118,Floor transition,E,61.9,4.2700000000000005,Passage transfer,E055,model,,,X111,Check both openings
 X119,Floor transition,E,163.32,2.85,Passage transfer,E068,model,,,X115,Check both openings
@@ -481,10 +481,10 @@ X858,Moving assembly,E,61.9,-4.4846,Forward Grand Staircase and lifts,E055 E011,
 X860,Open landing in model,E,91.905,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
 X861,Open landing in model,E,97.095,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
 X862,Moving assembly,E,115.8344,-4.4846,Stewards’ stair foot,E059 E011,model,1344,Panel55,,No reflected match
-X863,Estimated access reservation,E,182.03,-6.7,Third-class after cabins · port,E069 E070,inferred,,,,No reflected match
+X863,Moving assembly,E,182.21,-4.5,Third-class after cabins · port,E069 E070,model · R36-122 position inferred,882,LowerLeaf,,No reflected match
 X864,Moving assembly,E,174.465,7.52,Third-class after cabins · starboard,E074 E073,model · representative cabin entrance inferred,923,LowerLeaf,,No reflected match
 X865,Estimated access reservation,E,190.82,2.95,Third-class after cabins · starboard,E075 E078,inferred,,,,No reflected match
-X866,Moving assembly,E,181.42,-2.95,After second-class stair lobby,E077 E071,model,1341,Panel55,X120 X867,Several candidates
+X866,Moving assembly,E,181.42,-2.9,After second-class stair lobby,E070 E071,model,1341,Panel55,X120 X867,Several candidates
 X867,Moving assembly,E,181.42,2.95,After second-class stair lobby,E077 E072,model,1342,Panel55,X116 X866,Several candidates
 X868,Estimated access reservation,E,201.335,-6.7,Third-class stern accommodation · port,E079 E080,inferred,,,,No reflected match
 X869,Estimated access reservation,E,206.515,-3.72,Third-class stern accommodation · port,E082 E084,inferred,,,,No reflected match

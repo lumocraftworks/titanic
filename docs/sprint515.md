@@ -2,6 +2,8 @@
 
 [Face the Café Parisien](https://rmstitanic.app/explore/?start=CAFE55). The tables in and around the café, restaurant and reception rooms share small pieces of geometry. A visitor approaching one room should be able to download it independently.
 
+**Study 547 update.** Repricing all 128 selections after the E Deck frame changes still favours selection 24 among nonempty sets. The new bridge file brings the possible saving to 1,141 bytes against the same 1,151-byte download. Keeping local copies still costs 10 bytes less. The chart below records the original comparison.
+
 ![Bar comparison showing 1,047 bytes recoverable versus 1,151 bytes for the common file](plan-515.svg)
 
 ## Which pieces should travel together?

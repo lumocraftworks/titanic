@@ -11,7 +11,7 @@ const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const markers=readFileSync('docs/spaces/markers35.csv','utf8')
 const expected=[
  [164,'K',-5.78],[165,'K',6.85],[167,'L',-8.54],[168,'L',8.31],
- [171,'M',-5.78],[172,'M',6.85],[176,'N',-3.70],[177,'N',6.85],[179,'O',-5.78]
+ [171,'M',-5.78],[172,'M',6.85],[176,'N',-3.70],[177,'N',6.85],[179,'O',-3.36]
 ]
 const shell=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(shell.buffer.slice(shell.byteOffset,shell.byteOffset+shell.byteLength),'')
@@ -31,9 +31,9 @@ try{
     const s=atlas.bulkheads[name]
     const link=atlas.links.find(row=>row.id==='X'+id)
     assert.equal(link.kind,'bulkhead')
-    if(name==='L'){
-      assert.equal(link.width,id===167?1.3716:.9144)
-      const d=sys.leaves.find(o=>o.gate512===link.id)
+    if(name==='L'||id===176){
+      assert.equal(link.width,id===167||id===176?1.3716:.9144)
+      const d=sys.leaves.find(o=>(o.gate512||o.gate544)===link.id)
       assert(d&&!clear(x,-s,'E')&&sys.set(d,true))
       sys.advance(1)
     }else assert.equal(link.width,null)
@@ -48,7 +48,8 @@ try{
     assert(markers.includes('X'+id+',1,E,'+s+','+x+',yes,E,'))
     const former=Math.sign(x)*5.78
     if(x!==former){
-      assert(!clear(former,-s,'E'))
+      if(id===179)assert(nav.lowerRooms.some(([k,a,b,l,r])=>k==='E'&&s>a&&s<b&&former>l&&former<r))
+      else assert(!clear(former,-s,'E'))
       blocked++
     }
     for(const speed of [1,3,6])for(const k of [-1,1]){
@@ -65,5 +66,5 @@ try{
     }
   }
 }finally{useDoorCollision(null)}
-assert.equal(blocked,6)
+assert.equal(blocked,7)
 console.log(blocked,'retired centres,',trials,'E passage walks and',rays,'shell rays passed')

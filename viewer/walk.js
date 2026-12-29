@@ -632,7 +632,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['PAIR139','F Deck · Two-berth forward trial',-5.64,2.17,-2.02,-.40,'f'],
  ['FWD139','F Deck · Forward third-class berths',-7.88,18.66,-Math.PI/2,-.25,'f'],
  ['FEEDER140','Electrical gallery · Feeder protection',-.56,160.13,.24,-.39,'EP'],
- ['CROSS141','E Deck · After stair approach',-5.78,181.42,Math.PI/2,-.12,'E'],
+ ['CROSS141','E Deck · After stair approach',-3.70,181.42,Math.PI/2,-.12,'E'],
  ['PERM134','F Deck · Forward permanent room',-6.53,24.85,-1.39,-.43,'f'],
  ['AFT135','E Deck · After third-class room',-9.08,166.575,-Math.PI/2,-.28,'E'],
  ['METERS136','Electrical gallery · Main instruments',.42,159.36,-2.87,-.025,'EP'],
@@ -1829,9 +1829,11 @@ export function guidance(pos){
    if(Math.abs(s-163.32)<1.37)return 'Cross passage · second class inboard · gangway closed outboard'
    if(pos.x>0)return 'Starboard alley · forward Grand and both second-class stairs'
    if(Math.abs(s-94.5)<5)return 'Inboard to third-class dining stairs'
-   // The provisional turn beyond N can look like a dead end from either approach.
-   if(s>173&&s<178.93&&pos.x>=-4.50&&pos.x<=-2.90)return 'For the second-class stair, go aft to the end and turn to port'
-   if(s>=177.92&&s<181.42&&pos.x>=-6.70&&pos.x< -4.50)return 'Aft for the stair · turn inboard at the bend to go forward'
+   if(s>173&&s<180.76&&pos.x>=-4.50&&pos.x<=-2.90)return 'Continue aft to the second-class stair on the inboard side'
+   if(Math.abs(s-181.42)<=.66&&pos.x>=-4.50&&pos.x<=-2.90)return 'Turn inboard here for the second-class stair'
+   // The temporary turn beyond No. 6 leads to the existing third-class entrance.
+   if(s>195.85&&s<199.91&&pos.x>=-4.16&&pos.x<=-2.90)return 'For the third-class entrance, go aft to the end and turn to port'
+   if(s>=198.87&&s<202.52&&pos.x>=-6.70&&pos.x< -4.16)return 'Aft for the entrance · turn inboard at the bend to go forward'
    if(s>187)return 'Aft to third-class entrance · forward to second-class stairs'
    return 'Working passage · forward Grand, dining and second-class doors inboard'
  }
@@ -1999,3 +2001,9 @@ for(const hand of [-1,1]){
 }
 views.push(['E Deck · Port working passage at bulkhead N',-3.70,-175.2,Math.PI,-.12,'E'])
 shortcuts.push('EN543')
+views.push(['E Deck · Port sliding door at bulkhead N',-3.70,-175.89,Math.PI,-.12,'E'])
+shortcuts.push('EN544')
+views.push(['C Deck · No. 2 hatch ventilation grating',-3.44,-3.06,Math.PI/2,-.89,'W'])
+shortcuts.push('GRATE546')
+views.push(['E Deck · Port working passage at bulkhead O',-3.36,-192.25,Math.PI,-.12,'E'])
+shortcuts.push('EO545')

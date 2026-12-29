@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="362" viewBox="0 0 880 362" role="img" aria-labelledby="title desc">
+<title id="title">Additional savings on moving doors in bytes</title>
+<desc id="desc">Upper doors show no improvement. The lower doors save 407 bytes with a shared download, or 461 by embedding a shape in the bow file.</desc>
+<rect width="880" height="362" fill="#faf7ee"/>
+<g font-family="system-ui,sans-serif" fill="#173549">
+<text x="34" y="43" font-size="25" font-weight="650">Moving doors across nine regional files</text>
+<text x="34" y="74" font-size="17">Bytes saved compared with the best local option for each file</text>
+<path d="M272 117V293 M376 117V293 M480 117V293 M584 117V293 M688 117V293 M792 117V293" stroke="#a9b8bd"/>
+<g text-anchor="middle" font-size="16">
+<text y="108" x="272">0</text><text y="108" x="376">100</text><text y="108" x="480">200</text><text y="108" x="584">300</text><text y="108" x="688">400</text><text y="108" x="792">500</text></g>
+<g font-size="18">
+<text x="34" y="149">Upper · either method</text>
+<circle cx="272" cy="143" r="5" fill="#173549"/><text x="286" y="149">0</text>
+<text x="34" y="208">Lower · shared</text>
+<rect x="272" y="186" width="423.28" height="31" fill="#27647c"/><text x="706" y="208">407</text>
+<text x="34" y="266">Lower · embedded</text>
+<rect x="272" y="244" width="479.44" height="31" fill="#a45530"/><text x="763" y="266">461</text>
+</g>
+<text x="34" y="330" font-size="16">Study 547   /   438 file trials   /   Shared transfer cost counted once   /   Offline comparison</text>
+</g></svg>

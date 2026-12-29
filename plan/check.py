@@ -76,7 +76,10 @@ with (root/'clearances.csv').open() as f:
 nav=json.loads((root.parents[1]/'dist/form/routes.json').read_text())
 nav["passenger"]+=nav["publicA"]+nav["barService"]+nav["restaurantService"]+nav["secondRooms"]+nav["serviceD"]
 for kind,source in [('threshold','passenger'),('door','cabinLeaves')]:
-    rows=[l for l in links.values() if l['kind']==kind and l['grade'].startswith('model') and 'position inferred' in l['grade']]
+    # cabinLeaves contains only C Deck leaves. E Deck room entrances also
+    # use the position qualifier and are audited in the lower room checks.
+    rows=[l for l in links.values() if l['kind']==kind and l['grade'].startswith('model')
+          and 'position inferred' in l['grade'] and (kind!='door' or l['points'][0][0]=='C')]
     assert len(rows)==len(nav[source])
     for l,row in zip(rows,nav[source]):
         d,s,x=([('D' if row[0]=='j' else row[0].upper()),*row[1:3]] if kind=='threshold' else ['C',*row[:2]])
