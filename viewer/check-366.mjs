@@ -17,7 +17,7 @@ for(const code of ['HATCH366','RAILS366']){
 }
 for(const k of [-1,1]){
  for(const s of [2.69,9.3])for(const h of [.09,.173,2.52])
-   hit('HatchBands366',[k*3.35,s,h],[k*3.02,s,h])
+   hit((s===2.69?'DHatch607':'DHatch610')+(h<.3?'.iron':'.chalk'),[k*3.35,s,h],[k*3.02,s,h])
  for(const i of [1,4,7]){
    const s=.47+1.8288*i,x=k*8.66
    hit('Guard366',[x,s,1.75],[x,s,2.29])

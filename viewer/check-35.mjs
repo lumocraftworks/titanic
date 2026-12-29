@@ -30,7 +30,7 @@ for(const hand of [-1,1]){
  system.advance(1)
  assert(!clear(hand*7.65,-58.23,'T'))
 }
-const after=system.leaves.filter(d=>d.family==='AfterAccess')
+const after=system.leaves.filter(d=>d.family==='AfterAccess'&&!d.gate608)
 assert.equal(after.length,2)
 for(const d of after){
  assert(!clear(d.x,-d.s,'V'))

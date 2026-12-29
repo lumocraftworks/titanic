@@ -199,7 +199,7 @@ for(const [end,spec] of Object.entries(q.wellStairs)){
 for(const side of [-1,1]){
  const [partition,,centre]=q.lower.aftRooms
  for(const x of [side*centre,side*3.45])roundTrip([[side*1.9113,207.66,'N'],[side*1.9113,202.6,'V'],
-   [x,202.6,'V'],[x,partition-1.46,'V']])
+   [x,202.6,'V'],[x,partition-(Math.abs(x)===centre?1.20:1.46),'V']])
  for(const path of suitePaths(side))roundTrip(path)
  const X=side*q.privateB[5]
  roundTrip([[X,57.7,'B'],[X,78.98,'B'],[side*11.66,78.98,'B'],[side*11.66,65.44,'B']])
@@ -629,6 +629,9 @@ roundTrip([[-3.70,181.42,'E'],[-3.70,182.21,'E'],[-7.02,182.21,'E']])
 // descends to the reciprocating engine floor.
 roundTrip([[-9.61,131.48,'EP'],[-9.61,130.60,'EP'],[-12.86,130.60,'EP']])
 roundTrip([[-9.65,134.27,'EP'],[-9.65,140.11,'EP'],[-12.78,140.11,'EP']])
+// 608. Cross the medical partition, returning through the other hall door.
+const axis608=q.lower.aftRooms[2],join608=nav.leaves.find(d=>d.gate608==='X1872').s
+roundTrip([[-axis608,202.60,'V'],[-axis608,join608,'V'],[axis608,join608,'V'],[axis608,202.60,'V']])
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

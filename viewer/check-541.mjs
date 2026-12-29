@@ -80,12 +80,13 @@ for(const [n,k,a,b,,,f,r,,w] of nav.cargo37.slice(0,2)){
        // Report additional intercepts separately. A later casing refit
        // can remove a slab without making the lower cover walkable.
        if(hits.some(h=>h.object.userData.name===(n===1?'B.Forecastle':'C.Well')))weather++
-       const level=n===1?'g':'U',material=n===1?'shell.iron':'shell.deck'
-       if(hits.some(h=>h.object.userData.name===material&&Math.abs(h.point.y-floor(x,-s,level))<.18))mid++
+       const level=n===1?'g':'U',material=n===1?'shell.iron':'shell.DHatch607.deck'
+       if(hits.some(h=>h.object.userData.name===material&&Math.abs(h.point.y-floor(x,-s,level)-(n===1?0:.3048))<(n===1?.18:.003)))mid++
      }
    }
  }
  assert.deepEqual([total,feet,...counts],n===1?[120,120,33,26,65]:[184,142,122,122,122])
+ if(n===2)assert.equal(mid,366)
  console.log({hatch:n,total,feet,counts,axes:axes.size,weather,mid})
 }
 assert.equal(trials,490)

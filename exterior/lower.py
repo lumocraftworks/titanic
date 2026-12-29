@@ -2,6 +2,7 @@
 
 from fittings import Parts
 from joinery import door
+import hatch607
 
 def lower(q,routes,box):
     Z=q.levels
@@ -48,6 +49,9 @@ def lower(q,routes,box):
             if u==s:barrier(high,left,right,v-.028,v+.028)
             for x in [left,right]:
                 barrier(high,x-.045,x+.045,a,b)
+        if level=='U':
+            for i in hatch607.FIT:
+                holes.append(hatch607.footprint(q,i))
         for (a,w),(b,W) in zip(edges,edges[1:]):
             if a==b:
                 for sign in [-1,1]:bulk(level,sign*(w+W)/2,a-.04,a+.04,W-w)
@@ -73,14 +77,13 @@ def lower(q,routes,box):
     # side returns separate from the second-class accommodation forward.
     t,w,x,gap=cfg['aftRooms']
     height=Z['C']-Z['V']-.02
-    for edge in (-w,0,w):
-        bulk('V',edge,rear,t,.074)
+    from medical608 import partition
+    partition(bulk,panel,rear,t,w,height,Z['V'])
     for sign in (-1,1):
         for a,b in [(0,x-gap/2),(x+gap/2,w)]:
             bulk('V',sign*(a+b)/2,t-.04,t+.04,b-a)
         panel(sign*x,t-.04,t+.04,gap,Z['V']+2.12,height-2.12)
-        for edge in (.08,w-.08):
-            panel(sign*edge,rear+.05,t-.04,.055,Z['V'],.116,'deck')
+        panel(sign*(w-.08),rear+.05,t-.04,.055,Z['V'],.116,'deck')
         for u in [rear+.63,t-.65]:
             panel(sign*w/2,u-.042,u+.042,w-.08,Z['V']+height-.135,.135)
     # Port pair stops on D. Enclose its underside and keep the crew trunk separate.
@@ -98,21 +101,10 @@ def lower(q,routes,box):
     x=fore['banks'][1][0]
     for l,r in [(-8.65,-x-room),(-x+room,x-room),(x+room,8.65)]:
         deck('L',start,0,l,r)
-    for i in [1,2]:
-        u=q.hatchStations[i]
-        half=(16.5 if i==1 else 12)*.3048/2
-        if i==1:
-            # Study 546. Keep the same complete obstacle and lower slab.
-            # The enclosed casing has a hollow centre under the grating.
-            w=10*.3048
-            depth=.033
-            for sign in (-1,1):
-                panel(sign*(w-depth/2),u-half,u+half,depth,Z['U'],Z['C']-Z['U']-.02)
-                t=u+sign*(half-depth/2)
-                panel(0,t-depth/2,t+depth/2,2*(w-depth),Z['U'],Z['C']-Z['U']-.02)
-            barrier('U',-w,w,u-half,u+half)
-        else:
-            bulk('U',0,u-half,u+half,20*.3048)
+    for i in hatch607.FIT:
+        # Preserve the excluded cargo footprint even when low and covered.
+        u,v,l,r=hatch607.footprint(q,i)
+        barrier('U',l,r,u,v)
     # Transverse deck beams and longitudinal side stringers below the well.
     for i in range(9):
         u=.47+i*1.8288
@@ -126,16 +118,8 @@ def finish(q,batches,deck):
     from skin import zone
     from passage import finish as passage_trim
     passage_trim(q,batches,deck)
-    # Coaming posts, cargo trunk protectors and frame angles.
-    for i in [1,2]:
-        a=q.hatchStations[i]
-        b=(16.5 if i==1 else 12)*.3048/2
-        for side in [-1,1]:
-            for t in [-1,1]:
-                x=side*3.048
-                d=Parts(batches,'HoldCorner','well',(x,a+t*b,deck(x,a+t*b,'U')))
-                d.box('iron',side*.014,-t*.11,0,.044,.25,2.57,True)
-                d.box('iron',-side*.11,-t*.014,0,.25,.044,2.57,True)
+    for i in hatch607.FIT:
+        hatch607.install(q,batches,deck,i)
     for side in [-1,1]:
         for u in [1.37,3.2,5.03,6.86,8.69,10.52,12.35,14.18]:
             x=side*(9.87 if u<6 else 11.15)
@@ -145,8 +129,9 @@ def finish(q,batches,deck):
         from doors29 import leaves
         s,w,offset,gap=q.lower['aftRooms']
         x=side*offset
-        door(Parts(batches,'AfterAccess','stern',(x,s,deck(x,s,'V')),(-side,0)),gap-.06,2.04)
-        leaves[-1].update(kind='public',label='After compartment',level='V',turn=-side)
+        from medical608 import WAIT,SURGERY
+        door(Parts(batches,'AfterAccess','stern',(x,s,deck(x,s,'V')),(side,0)),gap-.06,2.04)
+        leaves[-1].update(kind='public',label=WAIT if side<0 else SURGERY,level='V',turn=-side)
     # Hinge outboard so the open leaf clears the cross passage and both
     # foot approaches. The inclined E landing follows the passage profile.
     from passage import FORWARD_GATE,FORWARD_WIDTH,FORWARD_HEIGHT,height

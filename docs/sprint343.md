@@ -1,5 +1,7 @@
 # Study 343 · Can the tunnel watch cross under the shaft?
 
+[Study 609](sprint609.md) replaces the former 686 mm centre shaft with the published line and tail diameters. The earlier measurements below are retained for comparison. The port and starboard walks remain separate.
+
 The centre shaft leaves enough room for a standing person **at the tank top** between several bearing beds. Every trial that fits would interrupt the raised inspection walk. Neither the [court exhibit](https://catalog.archives.gov/id/5722336) nor the [tank top drawing](https://titanicverein.ch/wp-content/uploads/2012/12/planhdeck.pdf) fixes the position of a crossing. Keep the port walk separate. This study adds no modeled steps, openings or connections.
 
 ![Two hypothetical stair arrangements and the unresolved return from the tunnel to the steering engines](plan-343.svg)

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="650" viewBox="0 0 980 650" role="img" aria-labelledby="title desc">
+<title id="title">No. 2 hatch in the D Deck promenade</title>
+<desc id="desc">Fitted closed cover with four rounded corners in plan. The transverse section shows the disputed former casing, an open view across the boards, and no descent.</desc>
+<defs>
+<style>text{font-family:system-ui,sans-serif;font-size:15px;fill:#173449}.label{font-size:13px;letter-spacing:1px;font-weight:700;fill:#156d72}.strong{font-weight:700;font-size:17px}.small{font-size:13px}.fit{stroke:#966331;stroke-width:1.4;fill:none}.guide{stroke:#246e78;stroke-width:1.8;fill:none}.old{stroke:#a35843;stroke-width:1.6;stroke-dasharray:7 6;fill:none}</style>
+<clipPath id="boards"><rect x="95.124" y="157" width="301.752" height="365.76" rx="33.528"/></clipPath>
+</defs>
+<rect width="980" height="650" fill="#fbfaf6"/>
+<text x="32" y="34" class="label">RMS TITANIC   /   D DECK   /   STUDY 607</text>
+<text x="32" y="69" style="font-size:26px;font-weight:700">No. 2 hatch in the third-class promenade</text>
+<path d="M32 86H948M466 104V555M32 569H948" stroke="#bed2cd"/>
+<text x="34" y="118" class="label">PLAN   ·   PORT ABOVE</text>
+<text x="340" y="118" class="label">BOW →</text>
+<path d="M70 136H420M70 542H420" class="guide"/>
+<rect x="95.124" y="157" width="301.752" height="365.76" fill="#f4e0b7" stroke="#966331" stroke-width="4" rx="33.528"/>
+<g clip-path="url(#boards)">
+<path class="fit" d="M95.124 187.48h301.752"/>
+<path class="fit" d="M95.124 217.96h301.752"/>
+<path class="fit" d="M95.124 248.44h301.752"/>
+<path class="fit" d="M95.124 278.92h301.752"/>
+<path class="fit" d="M95.124 309.4h301.752"/>
+<path class="fit" d="M95.124 339.88h301.752"/>
+<path class="fit" d="M95.124 370.36h301.752"/>
+<path class="fit" d="M95.124 400.84000000000003h301.752"/>
+<path class="fit" d="M95.124 431.32h301.752"/>
+<path class="fit" d="M95.124 461.8h301.752"/>
+<path class="fit" d="M95.124 492.28h301.752"/>
+<path class="fit" d="M170.562 157v365.76" stroke-dasharray="4 3"/>
+<path class="fit" d="M246.0 157v365.76" stroke-dasharray="4 3"/>
+<path class="fit" d="M321.438 157v365.76" stroke-dasharray="4 3"/>
+<circle cx="107.55082849417127" cy="172.24" r="1.9" fill="#966331"/><circle cx="239.0" cy="172.24" r="1.9" fill="#966331"/><circle cx="253.0" cy="172.24" r="1.9" fill="#966331"/><circle cx="384.44917150582876" cy="172.24" r="1.9" fill="#966331"/><circle cx="102.124" cy="202.72" r="1.9" fill="#966331"/><circle cx="239.0" cy="202.72" r="1.9" fill="#966331"/><circle cx="253.0" cy="202.72" r="1.9" fill="#966331"/><circle cx="389.876" cy="202.72" r="1.9" fill="#966331"/><circle cx="102.124" cy="233.2" r="1.9" fill="#966331"/><circle cx="239.0" cy="233.2" r="1.9" fill="#966331"/><circle cx="253.0" cy="233.2" r="1.9" fill="#966331"/><circle cx="389.876" cy="233.2" r="1.9" fill="#966331"/><circle cx="102.124" cy="263.68" r="1.9" fill="#966331"/><circle cx="239.0" cy="263.68" r="1.9" fill="#966331"/><circle cx="253.0" cy="263.68" r="1.9" fill="#966331"/><circle cx="389.876" cy="263.68" r="1.9" fill="#966331"/><circle cx="102.124" cy="294.15999999999997" r="1.9" fill="#966331"/><circle cx="239.0" cy="294.15999999999997" r="1.9" fill="#966331"/><circle cx="253.0" cy="294.15999999999997" r="1.9" fill="#966331"/><circle cx="389.876" cy="294.15999999999997" r="1.9" fill="#966331"/><circle cx="102.124" cy="324.64" r="1.9" fill="#966331"/><circle cx="239.0" cy="324.64" r="1.9" fill="#966331"/><circle cx="253.0" cy="324.64" r="1.9" fill="#966331"/><circle cx="389.876" cy="324.64" r="1.9" fill="#966331"/><circle cx="102.124" cy="355.12" r="1.9" fill="#966331"/><circle cx="239.0" cy="355.12" r="1.9" fill="#966331"/><circle cx="253.0" cy="355.12" r="1.9" fill="#966331"/><circle cx="389.876" cy="355.12" r="1.9" fill="#966331"/><circle cx="102.124" cy="385.6" r="1.9" fill="#966331"/><circle cx="239.0" cy="385.6" r="1.9" fill="#966331"/><circle cx="253.0" cy="385.6" r="1.9" fill="#966331"/><circle cx="389.876" cy="385.6" r="1.9" fill="#966331"/><circle cx="102.124" cy="416.08" r="1.9" fill="#966331"/><circle cx="239.0" cy="416.08" r="1.9" fill="#966331"/><circle cx="253.0" cy="416.08" r="1.9" fill="#966331"/><circle cx="389.876" cy="416.08" r="1.9" fill="#966331"/><circle cx="102.124" cy="446.56" r="1.9" fill="#966331"/><circle cx="239.0" cy="446.56" r="1.9" fill="#966331"/><circle cx="253.0" cy="446.56" r="1.9" fill="#966331"/><circle cx="389.876" cy="446.56" r="1.9" fill="#966331"/><circle cx="102.124" cy="477.04" r="1.9" fill="#966331"/><circle cx="239.0" cy="477.04" r="1.9" fill="#966331"/><circle cx="253.0" cy="477.04" r="1.9" fill="#966331"/><circle cx="389.876" cy="477.04" r="1.9" fill="#966331"/><circle cx="107.55082849417127" cy="507.52" r="1.9" fill="#966331"/><circle cx="239.0" cy="507.52" r="1.9" fill="#966331"/><circle cx="253.0" cy="507.52" r="1.9" fill="#966331"/><circle cx="384.44917150582876" cy="507.52" r="1.9" fill="#966331"/></g>
+<rect x="159" y="309" width="174" height="62" rx="5" fill="#fbfaf6"/>
+<text x="246" y="335" text-anchor="middle" class="strong">5.029 × 6.096 m</text>
+<text x="246" y="357" text-anchor="middle">Centre +2.69 m</text>
+<path class="fit" d="M105.124 166L84 150H42"/>
+<text x="34" y="186" class="small">R 0.559</text>
+<text x="34" y="204" class="small">metres</text>
+<text x="491" y="118" class="label">TRANSVERSE SECTION   ·   LOOKING AFT</text>
+<text x="492" y="154" class="strong">C</text>
+<text x="716" y="155" text-anchor="middle">Gratings flank the solid boards</text>
+<path d="M490 196H520v15h-30zM914 196h30v15h-30z" fill="#193b54"/>
+<path class="guide" d="M520 196h394" stroke-dasharray="3 3"/>
+<path class="old" d="M520 210V354.188M914 210V354.188"/>
+<text x="717" y="242" text-anchor="middle" style="fill:#a35843">Earlier full-height walls</text>
+<path class="guide" d="M490 267h454M490 299h454"/>
+<rect x="580" y="253" width="274" height="61" rx="5" fill="#fbfaf6"/>
+<text x="717" y="272" text-anchor="middle">Standing eye  ·  1.65 m</text>
+<text x="717" y="304" text-anchor="middle">Seated eye  ·  1.15 m</text>
+<path class="fit" d="M520 374V354.188h394V374" stroke-width="4"/>
+<rect x="520" y="354.188" width="394" height="4" fill="#966331"/>
+<path d="M490 374h30v7h-30zM914 374h30v7h-30z" fill="#193b54"/>
+<text x="492" y="406" class="strong">D</text>
+<text x="717" y="405" text-anchor="middle" class="strong">Fitted rise 305 mm  ·  closed cover</text>
+<text x="491" y="451" class="label">COURT EXHIBIT 14b   /   PROFILE</text>
+<text x="491" y="479">Rows 212 and 225 at columns 500 and 530.</text>
+<text x="491" y="504">At 24.71 mm per pixel this gives 0.32 m.</text>
+<text x="491" y="529">Allow about ±0.10 m for line weight and sheer.</text>
+<text x="34" y="598" class="strong">The two side walks stay open. The motor-car space below has a separate inspection.</text>
+<text x="34" y="625" class="small">1911 Plate IV and comparative D sheet  ·  The corner radius, board arrangement and fittings are estimates. Sheer omitted.</text>
+</svg>

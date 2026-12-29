@@ -1,5 +1,7 @@
 # Study 340 · Walk under No. 6 to inspect the after peak
 
+[Study 609](sprint609.md) replaces the former 686 mm centre shaft with the published line and tail diameters. The earlier measurements below are retained for comparison. The port and starboard walks remain separate.
+
 From **TAIL**, face aft and walk beside the centre shaft. **PEAK340** opens on the rising footway. The rail stops the visitor just under the strip behind the cargo lining, about 1.27 m forward of bulkhead P. Return forward to **TAILEXIT** for the steering gear cutaway. There is still no continuous route to C Deck.
 
 ![Side view showing the fitted inspection walk in relation to the shaft and cargo floor](plan-340.svg)

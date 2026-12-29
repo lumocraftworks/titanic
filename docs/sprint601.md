@@ -1,5 +1,7 @@
 # Walking the motor-car space in No. 2
 
+[Study 607](sprint607.md) follows up the D reading below. The new closed boards stand 305 mm above local D. Neither lower inspection gains a route.
+
 [Stand on the Orlop between bulkheads B and C](https://rmstitanic.app/explore/?start=MOTOR601). Walk aft from the forward end, cross the flat hatch boards and look up. The next set of boards sits on a raised rim. Walk around the outside under the frames, then return along the other side. Use **Viewpoints** to leave.
 
 The inspection adds one separate walk in Orlop003. It does **not** connect to the main route. [Stand in Hold003](https://rmstitanic.app/explore/?start=HOLD2) to see the underside of this same deck. The crew passage below remains enclosed.

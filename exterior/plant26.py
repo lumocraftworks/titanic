@@ -245,7 +245,8 @@ def install(q,nav,batches):
     rear=z+(q.screws['centre'][2]-z)*(M-s)/(end-s)
     nav['plant']['shaftLines'].append([0,s,z,0,M,rear])
     shafts(q,nav,batches)
-    t.rod('iron',(0,-s,z),(0,-M,rear),.343,True,24)
+    from tunnel609 import CENTRE
+    t.rod('iron',(0,-s,z),(0,-M,rear),CENTRE,True,32)
     plate(plating,0,L,M,bottom-.11,9.48,.11)
     block(0,(s-5.64+M-1.46)/2,7.12,M-s+5.64-1.46)
     block(0,M-.73,5.24,1.46)

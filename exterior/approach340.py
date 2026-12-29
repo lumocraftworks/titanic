@@ -38,7 +38,8 @@ def approach(nav,batches,z):
 def peak(q,nav,batches,hull):
     # The lower part includes the shaft. P has no door in the inquiry table.
     # Take the slope directly from the centre run used in study 51.
-    ((x,a,h),(X,b,H),radius),=[r for r in nav['runs51'] if r[0][0]==0]
+    radius=nav['centre609']['tubeRadius']
+    ((x,a,h),(X,b,H),_),=[r for r in nav['runs51'] if r[0][0]==0]
     def axis(t):
         return (0,-t,h+(H-h)*(t+a)/(a-b))
     tunnel_seal(batches,axis,PEAK,radius,q.keel)

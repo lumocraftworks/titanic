@@ -134,8 +134,9 @@ for label,a,b,l,r,k in nav['parlours']:
     o['grade']='Exhibit 14 B · fit inferred'
 partition,span,offset,gap=q['lower']['aftRooms']
 for sign,side in [(-1,'port'),(1,'starboard')]:
-    add('D',198.96,partition,*sorted([0,sign*span]),'S','After compartment · '+side+' · use unknown')
-    spaces[-1]['grade']='comparative D plan · use uncertain'
+    use608='Third-class waiting room' if sign<0 else 'Third-class surgery'
+    add('D',198.96,partition,*sorted([0,sign*span]),'S',use608)
+    spaces[-1]['grade']='1911 Plate IV · Titanic medical comparison · extent and furniture fitted'
     add('D',198.96,partition,*sorted([sign*span,sign*4.4]),'R','After stair side return · '+side)
     spaces[-1]['grade']='comparative D plan · extent inferred'
 for u,v in combinations(spaces,2):
@@ -2030,6 +2031,17 @@ assert len(links)==1870
 links.append(dict(id='X1871',kind='open edge',name='Oil tank return to the engineering passage',
                   spaces=['G038','G039'],points=[['G',135.31,-11.26,'i']],width=None,
                   grade='Plate V · shared passage · turn and oil group footprints fitted'))
+# 608. Retain the two published hall thresholds and add the centre door.
+for i608,space608 in [(1250,'D067'),(1252,'D069')]:
+    entry608=links[i608-1]
+    assert entry608['id']=='X'+str(i608) and space608 in entry608['spaces']
+    entry608.update(name=byid[space608]['name']+' from the stair hall',
+        grade='1911 Plate IV and Titanic medical comparison · hall door · position fitted')
+leaf608,=[d for d in nav['leaves'] if d.get('gate608')=='X1872']
+assert len(links)==1871
+links.append(dict(id='X1872',kind='door',name=leaf608['label'],spaces=['D067','D069'],
+    points=[['D',round(leaf608['s'],3),0,'V']],width=leaf608['w'],face='s',
+    grade='1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

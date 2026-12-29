@@ -65,6 +65,7 @@ function edition({d,gate}){
  if(d.brine196)return 196
  if(d.registered174)return 174
  if(d.service170)return 171
+ if(d.gate608)return 608
  if(d.gate593)return 593
  if(d.gate586)return 586
  if(d.gate583)return 583
@@ -282,7 +283,7 @@ for(const {d,level,closed,gate} of rows){
        fit?'Fitted room with clear threshold, layout inferred':'Check room fit'
    }else if(d.family==='AfterAccess'){
      status='Partial'
-     basis='Open passage, compartment purpose and fittings unknown'
+     basis='Plate IV waiting room and surgery, Titanic diagram supports door, width and furniture fitted'
    }else if(fitted){
      status='Complete'
      basis='Clear centre line and fitted adjoining space'

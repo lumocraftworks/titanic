@@ -925,9 +925,9 @@ B060,B,starboard suite bath,sampled,B,6.151,73.54
 B061,B,starboard dressing passage,sampled,B,7.05,72.197
 B062,B,B-53 wardrobe,sampled,B,7.91,72.77
 B063,B,B-55 wardrobe,sampled,B,7.91,74.37
-D067,D,After compartment · port · use unknown,sampled,V,-1.98,201.069
+D067,D,Third-class waiting room,sampled,V,-1.35,201.01
 D068,D,After stair side return · port,sampled,V,-3.45,201.015
-D069,D,After compartment · starboard · use unknown,sampled,V,1.98,201.069
+D069,D,Third-class surgery,sampled,V,1.35,201.01
 D070,D,After stair side return · starboard,sampled,V,3.45,201.015
 C360,C,No. 1 hatch trunk,void,,,
 C361,C,Port crew passage,sampled,L,-3.59,-0.253

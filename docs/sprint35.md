@@ -22,6 +22,8 @@ Run `node viewer/check-35.mjs` after rebuilding. Both reported surface pairs pas
 
 ## After third-class entrance and lower landings
 
+**Later evidence.** [Study 608](sprint608.md) identifies the two D compartments as the third-class waiting room and surgery, moves their hall doors and fits the connecting door. The earlier dimensions and uncertainty below describe the original fit.
+
 The [comparative D Deck plate](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf) shows two compartments just abaft No. 6 hatch with doors facing the third-class entrance. Inspect the 6500 px wide rendering from x 320, y 160 to x 1420, y 710. The bow is to the right. Use the hatch after edge at station 198.96 and the 18 ft breadth in [study 11](sprint11.md) to register the pair. The plate is schematic. [British inquiry, decks and accommodation](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php) supports third-class accommodation aft but does not settle either compartment label.
 
 Replace the two former leaves backed by the wall of the hatch with doors on the hall partition. The adjustable lower.aftRooms controls in controls.json give station 201.24, outer bound 2.74, door centres ±1.98 and opening width 0.90 m. These values and the swings into the rooms are inferred. D067 and D069 are bare compartments with framing, D068 and D070 are side returns. Preserve the hatch barrier. The doors remain partial in the audit until the uses and fittings can be substantiated. Enter at AFTERD. ENTRY35 faces the forward Boat Deck pair.

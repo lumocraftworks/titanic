@@ -5,7 +5,7 @@ import {brotliCompressSync,constants} from 'node:zlib'
 import {packShell,verifyShell} from './pack-shell.mjs'
 import {blocks,key,patches} from './blocks414.mjs'
 export const targets=new Set(['Furnace92','ForwardLeaf','Shell / Fixed','Cabin','Fixed','Dresser392','PassengerTable',
- 'RoomLeaf','LowerLeaf','Dining25','Detail.DoorTrim.LowerLeaf','CabinBunk63','WatchRack','WatchBerth179','Second.LongTable','PassageTrim','ThirdBerth59','MidLeaf','Trim130','AshEjector','Duplex578','PlantGate','BunkerLeaf','PlantMain','PlantTurbine','PlantFrames','PlantPlatforms','Accommodation.Basin.B','Accommodation.Bed.B','BasinMirrorWash63','Bed382','Parlour.Bed','Cabin26Bed','ThirdWash59'])
+ 'RoomLeaf','LowerLeaf','Dining25','Detail.DoorTrim.LowerLeaf','CabinBunk63','WatchRack','WatchBerth179','Second.LongTable','PassageTrim','ThirdBerth59','MidLeaf','Trim130','AshEjector','Duplex578','PlantGate','BunkerLeaf','PlantMain','PlantTurbine','PlantFrames','PlantPlatforms','Accommodation.Basin.B','Accommodation.Bed.B','BasinMirrorWash63','Bed382','Parlour.Bed','Cabin26Bed','ThirdWash59','Pressure96','Level96','Smokebox92','Order96'])
 export const rows=['family,file,copies,side_bytes,baseline_br,records_br,columns_br,columns_saved']
 const concat=Buffer.concat
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)

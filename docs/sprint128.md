@@ -1,5 +1,7 @@
 # Study 128 · Wing line shaft diameters and pump seats
 
+[Study 609](sprint609.md) replaces the former 686 mm centre shaft with the published line and tail diameters. The earlier measurements below are retained for comparison. The port and starboard walks remain separate.
+
 [The Shipbuilder, June 1911, Shafting and Propellers](https://www.encyclopedia-titanica.org/the-propelling-machinery.html) gives different diameters for the reciprocating engines’ crank and thrust shafts (27 in), line shafts (26¼ in) and tail shafts (28½ in). This is a joint Olympic and Titanic specification. The web transcription is clear for the wing line shafts. Its turbine fractions remain ambiguous, so this study leaves the centre shaft alone.
 
 ## Working extent

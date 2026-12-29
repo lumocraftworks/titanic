@@ -29,8 +29,8 @@ for(const side of [-1,1])for(const end of [-1,1]){
  for(let i=0;i<6;i++)for(let j=0;j<24;j++){
    const x=side*P*(4+(i+.5)/6),s=S+end*L*(j+.5)/24
    const hit=sight(x,s,z(x)+.16)
-   if(hit?.object.userData.name==='shell.deck'){
-      assert(Math.abs(hit.point.y-floor(x,-s,'U'))<.018)
+   if(hit?.object.userData.name?.includes('.DHatch607.')){
+      assert(Math.abs(hit.point.y-floor(x,-s,'U')-.3048)<.009)
       vents++
    }else{
       assert(i+j>=27,[x,s,hit?.object.userData.name,hit?.point.y])
@@ -93,12 +93,13 @@ for(const side of [-1,1]){
    }
  }
 }
-// The D enclosure retains the same outer collision box. Test each inside face.
+// The low D rim retains the same outer collision box. Sight across the closed lid.
 for(const [x,s,size] of [[1,0,A],[-1,0,A],[0,1,B],[0,-1,B]]){
- for(const height of [.15,1.15,1.65,2.32]){
+ for(const height of [.035,1.15,1.65,2.32]){
    const h=floor(0,-S,'U')+height
-   const hit=sight(0,S,h,x*(size+.10),S+s*(size+.10),h)
-   assert(hit?.object.userData.name==='shell.chalk'&&Math.abs(hit.distance-size+.033)<.003)
+   const hit=sight(0,S,h,x*(size+.10),S+s*(size+.10),floor(0,-S-s*(size+.10),'U')+height)
+   if(height<.3)assert(hit?.object.userData.name==='shell.DHatch607.iron'&&Math.abs(Math.hypot(hit.point.x,hit.point.z-S)-size+.022)<.003)
+   else assert(!hit)
  }
 }
 
@@ -155,14 +156,15 @@ for(const [x,s,size] of [[1,0,A],[-1,0,A],[0,1,B],[0,-1,B]]){
    const hits=ray.intersectObjects(objects,false)
    const gap=size-.033-hits[0]?.distance
    assert(hits[0]?.object.userData.name==='shell.Hatch2.iron'&&gap>.002&&gap<.0031)
-   assert(hits.some(t=>['shell.chalk','C.Well'].includes(t.object.userData.name)&&Math.abs(t.distance-size+.033)<.001))
+   assert(hits.some(t=>(t.object.userData.name==='C.Well'&&Math.abs(t.distance-size+.033)<.001)
+     ||(t.object.userData.name==='shell.DHatch607.chalk'&&Math.abs(t.distance-size)<.001)))
  }
 }
-// Stand at the saved start. Its central ray goes through to the D slab.
+// Stand at the saved start. Its central ray goes through to the closed D cover.
 const [,vx,vy,yaw,pitch,deck]=views[shortcuts.indexOf('GRATE546')]
 assert(deck==='W'&&clear(vx,vy,deck))
 const eye=floor(vx,vy,deck)+1.65
 const target=sight(vx,-vy,eye,vx+6*Math.cos(pitch)*Math.sin(yaw),
                    -vy-6*Math.cos(pitch)*Math.cos(yaw),eye+6*Math.sin(pitch))
-assert(target?.object.userData.name==='shell.deck')
-assert(Math.abs(target.point.y-floor(target.point.x,-target.point.z,'U'))<.018)
+assert(target?.object.userData.name==='shell.DHatch607.deck')
+assert(Math.abs(target.point.y-floor(target.point.x,-target.point.z,'U')-.3048)<.003)

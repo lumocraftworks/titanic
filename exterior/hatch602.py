@@ -14,6 +14,8 @@ def upper(t,deck,z,u,v,r):
     def ebase(s):return deck(2.90,s,'N')-z
     def fhead(s):return base(s)+2.32
     fit(e,ebase,fhead,u,v,r,2.90,2.42,3.72-.037,.041,strap=False,head_panel=True)
+    from trunk608 import install
+    install(t,deck,z,u,v,r,ebase)
 
 def fit(d,base,lower,u,v,r,edge,head,starboard,port_half,*,strap,head_panel):
     def point(x,s,h):return (x,-s,lower(s) if h is None else base(s)+h)
@@ -33,9 +35,8 @@ def fit(d,base,lower,u,v,r,edge,head,starboard,port_half,*,strap,head_panel):
             y=side if h is not None else (SIDE if x>0 else -SIDE)
             panel('iron',[(x,u,h),(x,v,h),(y,v,h),(y,u,h)],flip=(x<0)==(h==RIM))
     if head_panel:
-        # The port passage runs to the underside of the D slab. The
-        # lower head on starboard is a modeling limit, not a D cover.
-        panel('chalk',[(-edge,u,head),(edge,u,head),(edge,v,head),(-edge,v,head)])
+        # The port passage rises to D. The enclosed D trunk now owns
+        # the overhead returns. Keep E's closed cover below unchanged.
         panel('chalk',[(-edge,u,head),(-edge,v,head),(-edge,v,2.6232),(-edge,u,2.6232)])
     mid=(u+v)/2
     bottom=RIM-.05

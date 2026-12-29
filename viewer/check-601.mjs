@@ -97,7 +97,10 @@ for(let j=0;j<29;j++)for(let i=0;i<27;i++){
    assert(!clear(x,-s,level))
    closures++
  }
- assert(hits.some(o=>id(o)==='shell.deck'&&Math.abs(o.point.y-floor(x,-s,'U'))<.16))
+ const D=floor(x,-s,'U')
+ assert(hits.some(o=>id(o).startsWith('shell.DHatch607.')&&
+   (Math.abs(o.point.y-D-.3048)<.008||Math.abs(o.point.y-D)<.003)))
+ assert(!hits.some(o=>id(o)==='shell.deck'&&Math.abs(o.point.y-D)<.16))
 }
 // Check the narrow E and F bearing strips separately from the opening.
 for(const [level,l,w,stop] of [['f',-3.65,3.52,5.42],['E',-3.42,3.42,5.38]]){

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 764" width="960" height="764" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#143549">
+<title>Study 609. The turbine shaft viewed from the port and starboard tunnel walks</title>
+<desc>The shaft passes through sealed packing at N and O. At each end one starboard door permits access. Separate inspection routes approach the last coupling before O. A cross section compares the new line diameter with the earlier envelope. A profile locates the estimate for the start of the tail and outer sleeve.</desc>
+<rect width="960" height="764" fill="#fcfaf1"/>
+<text x="36" y="46" font-size="28" font-weight="bold">609   The turbine shaft between N and O</text>
+<text x="36" y="77">Plan   ·   forward to the left   ·   port above   ·   stations in metres aft of the forecastle break</text>
+<rect x="94" y="115" width="772" height="254" fill="#eeeadb"/>
+<path d="M94 115V320 M94 359V369 M866 115V330 M866 369V376" stroke="#163b50" stroke-width="9"/>
+<path d="M94 320V359M866 330V369" stroke="#bb792c" stroke-width="9"/>
+<rect x="63" y="229.8" width="834" height="24.4" fill="#5c7381"/>
+<g stroke="#193b4e" stroke-width="2" fill="#becbd0">
+<rect x="81" y="218" width="26" height="48"/>
+<rect x="853" y="218" width="26" height="48"/>
+<rect x="194" y="220" width="21" height="44"/>
+<rect x="449" y="220" width="21" height="44"/>
+<rect x="739" y="220" width="21" height="44"/>
+</g>
+<path d="M238 225V259M244 225V259M493 225V259M499 225V259M783 225V259M789 225V259" stroke="#d0a35b" stroke-width="4"/>
+<path d="M125 176 H839 V198 H705 V176" fill="none" stroke="#137b70" stroke-width="5"/>
+<path d="M65 340H252V350H899M705 350V286H839V350" fill="none" stroke="#32659c" stroke-width="5"/>
+<circle cx="839" cy="198" r="7" fill="#137b70"/>
+<path d="M836 195L799 225" stroke="#137b70" stroke-width="2" stroke-dasharray="4 3"/>
+<g font-weight="bold">
+<text x="81" y="107">N</text><text x="856" y="107">O</text>
+<text x="135" y="155" fill="#137b70">Hold020   ·   separate port inspection</text>
+<text x="136" y="310" fill="#32659c">Hold021   ·   through both working doors</text>
+<text x="759" y="155" fill="#137b70">LINE609</text>
+</g>
+<text x="136" y="206">Bearing</text><path d="M191 207L202 219" stroke="#143549"/>
+<text x="467" y="206">Split joint</text><path d="M501 209L497 224" stroke="#143549"/>
+<text x="238" y="279">Ø 520.7 mm</text>
+<text x="719" y="320">191.60 m</text>
+<path d="M748 307L750 295 M750 277L750 264" stroke="#143549"/>
+<text x="63" y="395">177.6244</text><text x="836" y="395">194.0836</text>
+<text x="236" y="395">Centre run only   ·   shaded area shows the vicinity of the shaft</text>
+<path d="M36 420H924" stroke="#baa986"/>
+<text x="36" y="456" font-size="21" font-weight="bold">Line section</text>
+<circle cx="159" cy="574" r="89" stroke="#b94f3d" stroke-dasharray="7 4" stroke-width="2" fill="none"/>
+<circle cx="159" cy="574" r="67.6" fill="#5c7381"/>
+<circle cx="159" cy="574" r="33" fill="#fcfaf1"/>
+<path d="M159 574L257 574 M209 529L257 504 M234 623L257 642" stroke="#143549" stroke-width="1.5" fill="none"/>
+<text x="267" y="506">20½ in line</text>
+<text x="267" y="578">10 in bore*</text>
+<text x="267" y="647" fill="#b94f3d">686 mm before</text>
+<text x="36" y="693">* Printed dimension, omitted inside the model.</text>
+<text x="470" y="456" font-size="21" font-weight="bold">Last coupling before P</text>
+<text x="470" y="485">Transition stations estimated</text>
+<path d="M470 554H921" stroke="#5c7381" stroke-width="35"/>
+<path d="M576 554H774" stroke="#405a67" stroke-width="39"/>
+<path d="M774 554H921" stroke="#213e50" stroke-width="46"/>
+<path d="M576 528V580" stroke="#b48b49" stroke-width="9"/>
+<path d="M796 505V530 M796 578V598" stroke="#143549" stroke-width="7"/>
+<text x="811" y="520">P</text>
+<text x="619" y="561" fill="white">22½ in tail</text>
+<text x="535" y="607">208.975</text><text x="720" y="607">211.197</text>
+<text x="470" y="646">The sleeve covers the tail at P.</text>
+<text x="470" y="673">The 343 mm outer radius remains a fit.</text>
+<path d="M36 710H924" stroke="#baa986"/>
+<text x="36" y="740" font-size="15">The Shipbuilder, 1911, p. 56   ·   British inquiry, compartment table   ·   profile diameters exaggerated</text>
+</svg>

@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 606–610
+
+* Check the [port tunnel coupling and shaft seals](sprint609.md) from both eye heights. Preserve the separate port inspection until a watertight route is identified.
+* Walk past [No. 2](sprint607.md) and the [bunker hatch](sprint610.md) on D. Resolve the common 1.78 m shift between plan and section before repositioning the shafts, winches and nearby stairs.
+* Visit the [third-class surgery and waiting room](sprint608.md) from the after hall and through the connecting door. Their identities are better supported than the fitted furniture. Keep the cargo trunk closed to passengers.
+* Compare [the repeated boiler fittings](sprint606.md) across firing aisles. Keep the original delivery while testing how many files a visitor must load to benefit.
+
 ## Studies 601–605
 
 * [Inspect the motor-car space at No. 2](sprint601.md). The supported walk is separate from the crew stair and the cargo floor below it. Look for a contemporary access detail before linking the levels.

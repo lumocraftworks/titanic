@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="748" viewBox="0 0 980 748" role="img" aria-labelledby="title desc">
+<title id="title">Two cargo hatches on the D Deck promenade</title>
+<desc id="desc">The two raised covers leave a cross passage. Below, the centres from a plan and section of court exhibit 14b show nearly identical spacing but different origins.</desc>
+<style>text{font-family:system-ui,sans-serif;font-size:15px;fill:#173449}.label{font-size:13px;letter-spacing:1px;font-weight:700;fill:#156d72}.strong{font-weight:700;font-size:17px}.small{font-size:13px}.fit{stroke:#966331;stroke-width:1.4;fill:none}.guide{stroke:#246e78;stroke-width:1.8;fill:none}</style>
+<rect width="980" height="748" fill="#fbfaf6"/>
+<text x="32" y="34" class="label">RMS TITANIC   /   D DECK   /   STUDY 610</text>
+<text x="32" y="69" style="font-size:26px;font-weight:700">The bunker hatch and the offset between drawings</text>
+<path d="M32 86H948M32 451H948M32 680H948" stroke="#bed2cd"/>
+<text x="34" y="116" class="label">D DECK   ·   PORT ABOVE</text>
+<text x="480" y="116" class="label">BOW →</text>
+<text x="622" y="116" class="label">RAISED COVERS   /   SECTION</text>
+<path d="M60 142H546M60 419H546" class="guide"/>
+<rect x="331.816" y="158" width="201.168" height="243.84" rx="22.351999999999997" fill="#f4e0b7" stroke="#966331" stroke-width="3"/>
+<clipPath id="boards2"><rect x="331.816" y="158" width="201.168" height="243.84" rx="22.351999999999997"/></clipPath>
+<g clip-path="url(#boards2)"><path class="fit" d="M331.816 178.32h201.168"/><path class="fit" d="M331.816 198.64h201.168"/><path class="fit" d="M331.816 218.96h201.168"/><path class="fit" d="M331.816 239.28h201.168"/><path class="fit" d="M331.816 259.6h201.168"/><path class="fit" d="M331.816 279.92h201.168"/><path class="fit" d="M331.816 300.24h201.168"/><path class="fit" d="M331.816 320.56h201.168"/><path class="fit" d="M331.816 340.88h201.168"/><path class="fit" d="M331.816 361.2h201.168"/><path class="fit" d="M331.816 381.52h201.168"/><path class="fit" d="M432.4 158v244" style="stroke-width:3"/></g>
+<rect x="374.4" y="249" width="116" height="61" fill="#fbfaf6" rx="4"/>
+<text x="432.4" y="275" text-anchor="middle" class="strong">No. 2</text>
+<text x="432.4" y="297" text-anchor="middle">+2.69 m</text><rect x="94.848" y="158" width="146.304" height="243.84" rx="20.32" fill="#f4e0b7" stroke="#966331" stroke-width="3"/>
+<clipPath id="boards3"><rect x="94.848" y="158" width="146.304" height="243.84" rx="20.32"/></clipPath>
+<g clip-path="url(#boards3)"><path class="fit" d="M94.848 178.32h146.304"/><path class="fit" d="M94.848 198.64h146.304"/><path class="fit" d="M94.848 218.96h146.304"/><path class="fit" d="M94.848 239.28h146.304"/><path class="fit" d="M94.848 259.6h146.304"/><path class="fit" d="M94.848 279.92h146.304"/><path class="fit" d="M94.848 300.24h146.304"/><path class="fit" d="M94.848 320.56h146.304"/><path class="fit" d="M94.848 340.88h146.304"/><path class="fit" d="M94.848 361.2h146.304"/><path class="fit" d="M94.848 381.52h146.304"/><path class="fit" d="M143.61599999999999 158v244" style="stroke-width:3"/><path class="fit" d="M192.38400000000001 158v244" style="stroke-width:3"/></g>
+<rect x="110.0" y="249" width="116" height="61" fill="#fbfaf6" rx="4"/>
+<text x="168.0" y="275" text-anchor="middle" class="strong">No. 3</text>
+<text x="168.0" y="297" text-anchor="middle">+9.30 m</text><path d="M286 155V406M280 161l6-8 6 8M280 398l6 8 6-8" class="guide"/>
+<text transform="translate(292,362) rotate(-90)" text-anchor="start" class="strong" style="stroke:#fbfaf6;stroke-width:7;paint-order:stroke">2.267 m crossway</text>
+<path d="M614 268h40v-61h96v61h58v-30h132v30h16" fill="none" stroke="#966331" stroke-width="4"/>
+<text x="702" y="185" text-anchor="middle" class="strong">610 mm</text>
+<text x="875" y="216" text-anchor="middle" class="strong">305 mm</text>
+<text x="702" y="289" text-anchor="middle">No. 3</text>
+<text x="875" y="289" text-anchor="middle">No. 2</text>
+<text x="622" y="340">Both rims are fitted. The court profile</text>
+<text x="622" y="363">shows a greater step at No. 3.</text>
+<text x="622" y="397">Rise uncertainty about ±100 mm.</text>
+<text x="622" y="420">Vertical scale exaggerated.</text>
+<text x="34" y="483" class="label">CENTRES IN METRES   /   STATIONS INCREASE AFT →</text>
+<text x="832" y="483" class="label">SPACING</text>
+<text x="34" y="529" class="strong">Model on D</text>
+<path d="M339.5 524H670.0" stroke="#966331" stroke-width="3"/>
+<circle cx="339.5" cy="524" r="5" fill="#966331"/><circle cx="670.0" cy="524" r="5" fill="#966331"/>
+<text x="329.5" y="529" text-anchor="end">2.69</text>
+<text x="680.0" y="529">9.30</text>
+<text x="832" y="529" class="strong">6.61 m</text><text x="34" y="584" class="strong">Court C plan</text>
+<path d="M320.065 579H681.125" stroke="#246e78" stroke-width="3"/>
+<circle cx="320.065" cy="579" r="5" fill="#246e78"/><circle cx="681.125" cy="579" r="5" fill="#246e78"/>
+<text x="310.065" y="584" text-anchor="end">2.30</text>
+<text x="691.125" y="584">9.52</text>
+<text x="832" y="584" class="strong">7.22 m</text><text x="34" y="639" class="strong">Court profile</text>
+<path d="M409.305 634H770.125" stroke="#246e78" stroke-width="3"/>
+<circle cx="409.305" cy="634" r="5" fill="#246e78"/><circle cx="770.125" cy="634" r="5" fill="#246e78"/>
+<text x="399.305" y="639" text-anchor="end">4.09</text>
+<text x="780.125" y="639">11.30</text>
+<text x="832" y="639" class="strong">7.22 m</text><path d="M320 579L409 634M681 579L770 634" stroke="#246e78" stroke-dasharray="4 4" fill="none"/>
+<text x="34" y="708" class="strong">The profile shifts both centres about 1.78 m aft. Check the shared origin before moving either hatch.</text>
+<text x="34" y="731" class="small">1911 Plate IV and court exhibit 14b, sheet 2. The model retains the weather positions. No walking route descends through the lids.</text>
+</svg>

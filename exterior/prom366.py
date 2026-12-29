@@ -9,37 +9,7 @@ def build(q,batches,deck):
     # Parts +v points forward. Sample the actual deck under each shoe.
     def pt(x,s,h):return (x,-s,deck(x,s,'U')+h)
     def level(x,s):return deck(x,s,'U')
-    frame=Parts(batches,'HatchBands366','well',(0,0,0))
-    detail=Parts(batches,'Detail.HatchRivets366','well',(0,0,0))
-    # Reuse the existing four corner angles. The band ends meet the
-    # flanges. Leave the cargo trunks separate from the circulation model.
-    for i,feet in [(1,16.5),(2,12)]:
-        centre=q.hatchStations[i]
-        half=feet*.3048/2
-        for k in (-1,1):
-            x=k*(TRUNK+.016)
-            a,b=centre-half+.24,centre+half-.24
-            for h,w,H in [(.084,.03,.16),(.173,.058,.018),(2.52,.05,.115)]:
-                frame.girder('chalk',pt(x,a,h),pt(x,b,h),w,H,True)
-            # Angle stiffeners on the two exposed long sides.
-            for t in [centre-half/3,centre+half/3]:
-                for X,W,S,D in [(x,.03,t,.105),(x+k*.04,.06,t-.043,.019)]:
-                    frame.box('chalk',X,-S,level(X,S)+.182,W,D,2.28,True)
-                for j in range(8):
-                    u=t+.022
-                    detail.rod('iron',pt(x+k*.012,u,.30+j*.29),
-                               pt(x+k*.027,u,.30+j*.29),.014,True,6)
-            for hand in (-1,1):
-                t=centre+hand*(half-.12)
-                for j in range(9):
-                    detail.rod('iron',pt(x+k*.008,t,.135+j*.28),
-                               pt(x+k*.022,t,.135+j*.28),.015,True,6)
-            # Across each short side follow the crown in four chords.
-            for j in range(4):
-                ab=[-TRUNK+.24+(TRUNK-.24)*m/2 for m in (j,j+1)]
-                for h,w,H in [(.084,.03,.16),(.173,.054,.018),(2.52,.05,.115)]:
-                    t=centre+k*(half+.016)
-                    frame.girder('chalk',*(pt(v,t,h) for v in ab),w,H,True)
+    # Studies 607 and 610 replace both cargo trunks with closed, low coamings.
     # Fit the missing top flange and knee to each beam at its own
     # station. Bridge the clear spans across the centre only outside hatches.
     steel=Parts(batches,'BeamKnees366','well',(0,0,0))

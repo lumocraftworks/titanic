@@ -56785,7 +56785,7 @@
   {
    "id": "D067",
    "deck": "D",
-   "name": "After compartment · port · use unknown",
+   "name": "Third-class waiting room",
    "kind": "S",
    "box": [
     198.96,
@@ -56814,9 +56814,10 @@
     ]
    ],
    "access": [
-    "X1250"
+    "X1250",
+    "X1872"
    ],
-   "grade": "comparative D plan · use uncertain",
+   "grade": "1911 Plate IV · Titanic medical comparison · extent and furniture fitted",
    "group": "D038"
   },
   {
@@ -56859,7 +56860,7 @@
   {
    "id": "D069",
    "deck": "D",
-   "name": "After compartment · starboard · use unknown",
+   "name": "Third-class surgery",
    "kind": "S",
    "box": [
     198.96,
@@ -56888,9 +56889,10 @@
     ]
    ],
    "access": [
-    "X1252"
+    "X1252",
+    "X1872"
    ],
-   "grade": "comparative D plan · use uncertain",
+   "grade": "1911 Plate IV · Titanic medical comparison · extent and furniture fitted",
    "group": "D038"
   },
   {
@@ -93176,15 +93178,15 @@
   {
    "id": "X1250",
    "kind": "threshold",
-   "name": "After stair threshold",
+   "name": "Third-class waiting room from the stair hall",
    "points": [
     [
      "D",
      201.24,
-     -1.98
+     -1.35
     ]
    ],
-   "grade": "model · D plan · extent inferred",
+   "grade": "1911 Plate IV and Titanic medical comparison · hall door · position fitted",
    "width": 0.9,
    "spaces": [
     "D057",
@@ -93214,15 +93216,15 @@
   {
    "id": "X1252",
    "kind": "threshold",
-   "name": "After stair threshold",
+   "name": "Third-class surgery from the stair hall",
    "points": [
     [
      "D",
      201.24,
-     1.98
+     1.35
     ]
    ],
-   "grade": "model · D plan · extent inferred",
+   "grade": "1911 Plate IV and Titanic medical comparison · hall door · position fitted",
    "width": 0.9,
    "spaces": [
     "D057",
@@ -105053,6 +105055,26 @@
    ],
    "width": null,
    "grade": "Plate V · shared passage · turn and oil group footprints fitted"
+  },
+  {
+   "id": "X1872",
+   "kind": "door",
+   "name": "Waiting room to surgery",
+   "spaces": [
+    "D067",
+    "D069"
+   ],
+   "points": [
+    [
+     "D",
+     200.52,
+     0,
+     "V"
+    ]
+   ],
+   "width": 0.78,
+   "face": "s",
+   "grade": "1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted"
   }
  ]
 }

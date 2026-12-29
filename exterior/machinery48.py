@@ -74,10 +74,10 @@ def build(q,nav,batches):
         w=(4 if i<5 else 2.75)*FT
         nav['plantGates'].append([letter,x,s,w])
         if i>=8:
-            span=6.82 if i==8 else 2.98
-            # Keep the rising plate inside the partition between cargo flats.
-            for l,r in [(-span,x-w/2),(x+w/2,span)]:
-                panel(s-.065,s+.065,l,r,0,2.72)
+            # Keep both sides closed. Draw the steel in tunnel609
+            # once the three shaft axes and their packing are available.
+            from tunnel609 import walls
+            for l,r in walls(letter,x,w):block(s-.065,s+.065,l,r)
             # At O keep the straps fully clear of the header on the rise.
             gap=.070 if i==9 else .064
             panel(s-gap-.012,s-gap,x-w/2,x+w/2,2.09,.63)
@@ -174,6 +174,10 @@ def build(q,nav,batches):
     # inspect the sealed N penetration. No connection through N.
     paths.append([[-3,178.3,'ER'],[-1.4,178.3,'ER'],[-1.4,184,'ER']])
     paths.append([[Olane,184,'ER'],[3,184,'ER']])
+    # Paired inspections at the last N–O bearing. The centre stays closed.
+    for lane,near in [(-1.4,-.94),(Olane,.94)]:
+        paths.append([[lane,193.5,'ER'],[near,193.5,'ER'],
+                      [near,190.65,'ER'],[lane,190.65,'ER']])
     block(M,201,-.52,.52)
     for hand in (-1,1):
         block(M,185,*sorted([hand*4.93,hand*6.3]))

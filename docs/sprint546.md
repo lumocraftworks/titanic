@@ -1,5 +1,7 @@
 # No. 2 hatch · The gratings ran along the sides
 
+[Study 607](sprint607.md) replaces the D slab and full-height enclosure below this grating. The standing view now reaches a raised cover on D.
+
 At **GRATE546** on C Deck, look down through the port grating. From standing height the centre of the view reaches the floor on D. Sit down and the raised steel rim obscures much of that view. The middle of the hatch carries two rows of solid boards. Walk around the sides to see the reinforcing angle on the aft face.
 
 ![Plan of the two outside gratings and sixteen boards, with a section through the modeled casing to D](plan-546.svg)

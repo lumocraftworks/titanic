@@ -15,7 +15,7 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+11)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+12)
   assert.equal(await page.locator('li').filter({hasText:'Hold003'}).locator('a[href="../explore/?start=GRATE546"]').count(),1)
   for(const [study,start,n] of [[559,'HATCH559',1],[561,'PEAK561',2],[562,'FOREPEAKORLOP',2]]){
     const group=page.locator('li').filter({has:page.locator('a[href="./?s='+study+'"]')})
@@ -26,10 +26,13 @@ try{
     assert.equal(await turbine.locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
   assert.equal(await turbine.locator('a[href="./?s=565"]').count(),1)
+  for(const [id,n] of [['Hold003',607],['Orlop026',608],['Hold020',609],['Orlop006',610]]){
+    assert.equal(await page.locator('li').filter({hasText:id}).locator('a[href="./?s='+n+'"]').count(),1)
+  }
   const shaft=page.locator('li').filter({hasText:'Hold020'})
   assert.equal(await shaft.locator('a[href="./?s=557"]').count(),1)
   assert.equal(await shaft.locator('a[href="./?s=552"]').count(),1)
-  for(const visit of ['SHAFT122','EN544','EO551','BRINE165','CASING571']){
+  for(const visit of ['SHAFT122','EN544','EO551','BRINE165','CASING571','LINE609']){
     assert.equal(await shaft.locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
   for(const visit of ['PUMP573','EVAP573','ENGINEEXIT','CONTROLS72']){

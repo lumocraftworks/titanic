@@ -1,5 +1,7 @@
 # D Deck forward third-class promenade
 
+[Study 607](sprint607.md) replaces the full-height sides of No. 2 with a rounded rim and closed cover. [Study 610](sprint610.md) does the same for the bunker hatch. The side walks and ladder guards remain.
+
 From [No. 2 hatch](https://rmstitanic.app/explore/?start=HATCH366), follow the port side of the cargo trunk aft. The crossway between Nos. 2 and 3 gives access to the opposite side. At the [starboard ladder](https://rmstitanic.app/explore/?start=RAILS366), approach from forward to descend to E. A continuous guard closes the back of each opening.
 
 ![Promenade, cargo trunks and double ladderways](plan-366.svg)

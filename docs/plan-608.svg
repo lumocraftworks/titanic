@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 692" role="img" aria-labelledby="title desc" font-family="Arial,sans-serif" fill="#172f43">
+<title id="title">Third-class medical rooms on D Deck, abaft the No. 6 cargo trunk</title>
+<desc id="desc">Port waiting room and starboard surgery open onto the aft stair hall. X1872 connects the two. The cargo trunk runs vertically from the E cover to the C weather hatch. It does not open into the rooms.</desc>
+<defs>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="9" height="9" fill="#e0e7ea"/><path d="M0 0V9" stroke="#c2cfd5" stroke-width="2"/></pattern>
+ <marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#0b756e"/></marker>
+</defs>
+<rect width="1100" height="692" fill="#faf8ee"/>
+<text x="30" y="43" font-family="Georgia,serif" font-size="30">The two rooms between No. 6 and the after staircase</text>
+<g font-size="16">
+<text x="30" y="84" font-weight="bold">D DECK   /   PLAN</text><text x="286" y="84">Port above</text><text x="533" y="84">Bow →</text>
+<rect x="32" y="119" width="153" height="422" fill="#e1e8d9"/>
+<rect x="185" y="119" width="176" height="211" fill="#e0f0ee"/>
+<rect x="185" y="330" width="176" height="211" fill="#f2e7d2"/>
+<rect x="361" y="119" width="234" height="422" fill="url(#hatch)"/>
+<g fill="none" stroke="#173042" stroke-width="5">
+ <path d="M185 191V119H595V541H185V469M185 261V399M361 119V541M185 330H208M272 330H361"/>
+</g>
+<g stroke="#56766f" stroke-width="1.6" fill="#b8d1c5">
+ <rect x="193" y="126" width="129" height="40"/><rect x="317" y="168" width="37" height="154"/>
+ <path d="M193 136H322M193 146H322M193 156H322M326 168V322M336 168V322M345 168V322"/>
+</g>
+<g fill="#e0bd7b" stroke="#99673d" stroke-width="1.6">
+ <rect x="313" y="337" width="41" height="115" rx="5"/><rect x="286" y="456" width="69" height="77"/>
+ <rect x="194" y="485" width="43" height="42" stroke-dasharray="5 3"/><circle cx="216" cy="506" r="14" fill="#fff9e3"/>
+</g>
+<g fill="none" stroke="#a85630" stroke-width="3">
+ <path d="M185 259L132 222M185 401L132 438M210 330L248 377"/>
+ <path d="M185 194A65 65 0 0 0 132 222M185 466A65 65 0 0 1 132 438M270 330A60 60 0 0 1 248 377" stroke-width="1.5" stroke-dasharray="4 3"/>
+</g>
+<g text-anchor="middle" font-size="15">
+ <text x="258" y="189" font-weight="bold">D067</text><text x="258" y="207">Waiting room</text>
+ <text x="249" y="407" font-weight="bold">D069</text><text x="249" y="425">Surgery</text>
+ <text x="108" y="321">Third-class</text><text x="108" y="342">stair hall</text>
+ <text x="478" y="298" font-size="21" font-weight="bold">No. 6</text><text x="478" y="324">Enclosed trunk</text>
+ <text x="478" y="350">5.49 × 3.05 m</text><text x="478" y="377">No D landing</text>
+ <text x="333" y="395" transform="rotate(-90 333 395)">Couch</text><text x="320" y="497">CB</text>
+ <text x="216" y="511">?</text><text x="84" y="211">X1250</text><text x="84" y="466">X1252</text>
+ <text x="248" y="301">X1872</text>
+</g>
+<path d="M81 241H222V313H267V448H81" fill="none" stroke="#0b756e" stroke-width="3.5" stroke-dasharray="7 5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M185 559V570M361 559V570M595 559V570M185 565H361" stroke="#173042" stroke-width="1.5"/>
+<text x="204" y="588">2.28 m fitted</text><path d="M32 572V583H109V572" stroke="#173042" fill="none" stroke-width="3"/><text x="53" y="604">1 m</text>
+<path d="M632 72V599" stroke="#cad2cf"/>
+<text x="662" y="84" font-weight="bold">SECTION   /   LOOKING TO PORT</text>
+<rect x="751" y="152" width="170" height="231" fill="url(#hatch)"/>
+<g fill="none" stroke="#163448" stroke-width="5">
+ <path d="M665 155H1057M751 155V299M921 155V299M665 299H751M921 299H1057"/>
+ <path d="M738 155V126H934V155"/>
+ <path d="M665 400H751V384H921V400H1057"/>
+</g>
+<rect x="754" y="383" width="164" height="11" fill="#c0864d"/>
+<path d="M835 347V184" stroke="#0b756e" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="665" y="142">C</text><text x="944" y="142">Weather lid</text>
+<text x="665" y="287">D</text><text x="940" y="287">Cabins</text>
+<text x="665" y="387">E</text><text x="939" y="387">Passage</text>
+<text x="837" y="424" text-anchor="middle">Removable cover · estimated state</text>
+<text x="662" y="464" font-weight="bold">Reading the drawings</text>
+<text x="662" y="490">Plate IV identifies both rooms and three doors.</text>
+<text x="662" y="515">A later Titanic drawing suggests benches, couch</text>
+<text x="662" y="537">and a cupboard. The basin is conjectural.</text>
+<text x="662" y="573">No working ladder axis is confirmed below.</text>
+<path d="M30 621H1070" stroke="#ccd2ca"/>
+<text x="30" y="651" font-size="15">Study 608   /   Model geometry in plan · section schematic · dashed path through the doors · no passenger route into cargo</text>
+</g></svg>

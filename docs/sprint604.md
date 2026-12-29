@@ -24,6 +24,6 @@ Run the check with `--browser604` for assembly timings. At widths of 390 and 1,2
 
 ## What changed when No. 2 hold grew?
 
-The [motor-car space](sprint601.md) changed the bow file. In the [rail and lower-door trials](sprint582.md), the cheapest embedded bow now takes 1,207,832 compressed bytes, down 170 bytes from the best earlier option on this export. Across eight files the rail alone saves 465 bytes after the dictionary. Pairing it with a door template (selection 9007199254740993) saves 489 bytes after a 369-byte dictionary. The extra 24 bytes would hardly justify another dependency. Both layouts restored the bow pair within 0.3 ms at the 95th percentile using 194,208 bytes of reference records and 1,488 bytes of templates.
+The [motor-car space](sprint601.md) changed the bow file. In the [rail and lower-door trials](sprint582.md), the cheapest embedded bow now takes 1,207,832 compressed bytes, down 170 bytes from the best earlier option on this export. Across eight files the rail alone saves 337 bytes after the dictionary on the [revised ship](sprint608.md). Pairing it with a door template (selection 9007199254740993) saves 361 bytes after a 369-byte dictionary. The extra 24 bytes would hardly justify another dependency. Both layouts restored the bow pair within 0.3 ms at the 95th percentile using 194,208 bytes of reference records and 1,488 bytes of templates.
 
 These are comparisons of alternatives. The published ship keeps the existing format. [Download the rail measurements](rail582.csv) to compare each visitor’s route separately.

@@ -1573,9 +1573,9 @@ X1247,threshold,Private bath,model · court plan · fit inferred,0.75,C082 C083,
 X1248,threshold,Private WC,model · court plan · fit inferred,0.72,C082 C084,1,C,97.51,-11.18,
 X1249,flight,Engine gallery,1911 Plate VII · inclined flight projected · transverse fit and detail inferred,1.0,Hold017,1,Hold,126.3,-1.365,ER
 X1249,flight,Engine gallery,1911 Plate VII · inclined flight projected · transverse fit and detail inferred,1.0,Hold017,2,Hold,128.8,-1.365,EP
-X1250,threshold,After stair threshold,model · D plan · extent inferred,0.9,D057 D067,1,D,201.24,-1.98,
+X1250,threshold,Third-class waiting room from the stair hall,1911 Plate IV and Titanic medical comparison · hall door · position fitted,0.9,D057 D067,1,D,201.24,-1.35,
 X1251,open edge,After stair open edge,model · D plan · extent inferred,1.6600000000000001,D057 D068,1,D,201.24,-3.57,
-X1252,threshold,After stair threshold,model · D plan · extent inferred,0.9,D057 D069,1,D,201.24,1.98,
+X1252,threshold,Third-class surgery from the stair hall,1911 Plate IV and Titanic medical comparison · hall door · position fitted,0.9,D057 D069,1,D,201.24,1.35,
 X1253,open edge,After stair open edge,model · D plan · extent inferred,1.6600000000000001,D057 D070,1,D,201.24,3.57,
 X1254,flight,Court return,model · comparative stair · fit inferred,1.2192,G011 F009,1,G,13.36,-5.7029,g
 X1254,flight,Court return,model · comparative stair · fit inferred,1.2192,G011 F009,2,F,10.48,-5.7029,f
@@ -2222,3 +2222,4 @@ X1868,door,Hold · No. 3 auxiliary pump room,Plate V · passage swing at H · wi
 X1869,door,Hold · No. 5 auxiliary pump room,Plate V · passage swing at F · width and hinge fitted,0.765,Hold008 Hold026,1,Hold,55.22,2.004,ER
 X1870,door,Hold · No. 4 after starboard bunker,Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted,0.8382,Hold010 Hold009,1,Hold,70.7328,10.82,ER
 X1871,open edge,Oil tank return to the engineering passage,Plate V · shared passage · turn and oil group footprints fitted,,G038 G039,1,G,135.31,-11.26,i
+X1872,door,Waiting room to surgery,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted,0.78,D067 D069,1,D,200.52,0,V

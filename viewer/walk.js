@@ -314,7 +314,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['FTURBINE','F Deck · Turbine-side cabins',-6.78,157.45,0,-.14,'l'],
  ['FSTERN','F Deck · Third-class stern alley',-3.08,203,0,-.16,'h'],
  ['GSTERN','G Deck · Third-class stern alley',3.08,203,0,-.16,'i'],
- ['AFTERD','D Deck · After compartment doors',1.98,202.92,0,-.21,'V'],
+ ['AFTERD','D Deck · Third-class waiting room and surgery doors',1.35,202.92,0,-.21,'V'],
  ['SMOKE55','A Deck · Smoking room entrance',-4.24,134.65,Math.PI,-.18,'A'],
  ['DINE55','B Deck · À la carte restaurant doors',5.7,141.45,Math.PI,-.18,'B'],
  ['CAFE55','B Deck · Café Parisien sliding doors',7.28,149,Math.PI/2,-.18,'B'],
@@ -627,6 +627,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['HEATER164','Direct-contact heater · Valve chest',.79,125.55,-.18,.92,'ER'],
  ['BRINE165','Orlop · Refrigerated cargo',-1.6,191.45,2.56,-.13,'AftStore'],
  ['SEAL161','Shaft tunnel · Port side of N',-1.4,179.2,.68,-.30,'ER'],
+ ['LINE609','Port shaft tunnel · Centre line and coupling',-.94,193.5,.70,-.30,'ER'],
  ['STORES157','G Deck · Facing store doors',-3.95,171.80,2.88,-.16,'i'],
  ['FRUIT153','G Deck · Fruit store entrance',-3.95,172.30,-2.48,-.20,'i'],
  ['AIR148','Auxiliary air pump · Twin barrels',8.54,132.23,2.02,-.44,'ER'],
@@ -746,7 +747,7 @@ for(const [code,label,x,s,yaw] of [...nav.starts364,...nav.starts365,...nav.star
 }
 views.push(['D Deck · Port bath passage',-3.74,-46.24,-1.41,-.28,'d'],
            ['D Deck · Ladies’ lavatory',0,-47.41,1.19,-.32,'d'],
-           ['D Deck · No. 2 hatch and framing',-4.55,-.38,2.68,-.06,'U'],
+           ['D Deck · No. 2 hatch and framing',-4.55,-.38,2.38,-.40,'U'],
            ['D Deck · Third-class ladder guards',8.5,-9.45,-2.5,-.29,'U'])
 shortcuts.push('DBATH363','LADIES363','HATCH366','RAILS366')
 for(const [code,label,x,s,yaw,pitch] of [...nav.starts369,...nav.starts370,...nav.starts374,...nav.starts378]){
@@ -898,6 +899,10 @@ branchEnds.push(['first-class cabin alley',nav.postalEntry396],
 const wing573=(x,s)=>x< -8.94&&x> -13.42&&s>130.13&&s<140.61
 export const platformDeck=(x,s)=>s>158||wing573(x,s)?'Orlop':'Hold'
 export function zone(x,y,level='W'){
+ if(level==='U'&&Math.abs(x)<4.85){
+   if(Math.abs(-y-q.hatchStations[1])<=16.5*.1524)return 'D Deck · No. 2 hatch and framing'
+   if(Math.abs(-y-q.hatchStations[2])<=12*.1524)return 'D Deck · No. 3 bunker hatch'
+ }
  if(level==='Motor')return 'Orlop · No. 2 cargo or motor cars'
  if(level==='Peak')return 'Orlop · Forepeak store above the tank'
  if(level==='Baggage'&&-y<q.cargo37[2][6])return 'Orlop · Forward baggage beside the specie room'
@@ -1216,7 +1221,7 @@ export function zone(x,y,level='W'){
    if(room)return 'D Deck · '+room[0]
  }
  if(level==='V'&&s>q.wellStairs.aft.stations[3])return 'D Deck · After sanitary passage · inferred'
- if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?'D Deck · After compartment · use unknown':'D Deck · After stair side return'
+ if(level==='V'&&s<q.lower.aftRooms[0])return ax<q.lower.aftRooms[1]?(x<0?'D Deck · Third-class waiting room':'D Deck · Third-class surgery'):'D Deck · After stair side return'
  if(level==='U'&&s>=14.72&&Math.abs(x)>9)return 'D Deck · covered promenade · '+(x<0?'port':'starboard')+' aft light'
  if(level==='U'&&y<2.18)return 'D Deck · covered promenade'
  if(level==='C'&&s>q.thirdPublic[1]+.04)return s>q.steering.axis?'C Deck · After capstan gear':'C Deck · Steering engines'
@@ -1924,7 +1929,11 @@ export function guidance(pos){
  if(pos.level==='B'&&s>q.privateB[0]&&s<q.privateB[2])return 'Inspection walk · private promenade aft, boarding entrance forward'
  if(pos.level==='U'&&s>=14.72)return 'Forward around the stair rails · both sides lead down to E'
  if(pos.level==='U')return 'D promenade · up forward on either side · down aft or forward starboard'
- if(pos.level==='V'&&s<q.lower.aftRooms[0])return 'Return aft to the stair hall · no through route past No. 6 hatch'
+ if(pos.level==='V'&&s>=q.lower.aftRooms[0]&&s<203.30&&a<2.74)return 'Waiting room forward to port · surgery forward to starboard · stairs aft'
+ if(pos.level==='V'&&s<q.lower.aftRooms[0]){
+   if(a<q.lower.aftRooms[1])return (pos.x<0?'Surgery to starboard':'Waiting room to port')+' · aft to the stair hall'
+   return 'Return aft to the stair hall · no through route past No. 6 hatch'
+ }
  if(pos.level==='V'&&s>=217)return 'Forward through the door · turn inboard beside the ladder casing and continue to the after stair'
  if(pos.level==='V'&&s>212.1)return 'Return forward beside the centre enclosure · the peak ladder is separate'
  if(pos.level==='V'&&s>209.32&&s<211.40&&a<2.3)return 'Outboard to the sanitary passage · forward via the side return to the stairs'
@@ -2132,3 +2141,11 @@ views.push(['F Deck · No. 6 cargo hatch from starboard',3.08,-197.14,-Math.PI/2
 shortcuts.push('HATCH602')
 views.push(['E Deck · No. 6 hatch from the working passage',-3.36,-196.75,Math.PI/2,-.40,'E'])
 shortcuts.push('HATCH605')
+views.push(['D Deck · Third-class waiting room by No. 6',-1.35,-200.04,-.55,-.81,'V'])
+shortcuts.push('WAIT608')
+views.push(['D Deck · Third-class surgery by No. 6',1.29,-199.94,-.30,-.79,'V'])
+shortcuts.push('SURGERY608')
+views.push(['No. 6 cargo trunk through D from E',-3.36,-197.14,Math.PI/2,.82,'E'])
+shortcuts.push('HATCH608')
+views.push(['D Deck · No. 3 bunker hatch',4.45,-7.8,-2.13,-.40,'U'])
+shortcuts.push('BUNKER610')

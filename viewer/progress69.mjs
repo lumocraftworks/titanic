@@ -145,6 +145,9 @@ export function progress(rows,atlas,csv,add){
    if(study)schedule.delete(study[0])
    const approach=c&&approaches.get(id)
    const components=[...(equipment.get(id)||[])]
+   const medical608=id==='D067'||id==='D069'
+   if(medical608)components.push(id==='D067'?'S608 · adjoining slatted benches fitted · connecting door tested':'S608 · couch and cabinet fitted · basin uncertain · connecting door tested')
+   if(id==='Hold020')components.push('S609 · centre shaft diameters from the published specification · penetration seals fitted')
    if(id==='C077')components.push('S102 · coffered ceiling, wall panels and bracket · Olympic comparison')
    if(id==='C079')components.push('S107 · ceiling roundels and scalloped window heads · figure 103 comparison')
    if(['R36-197','R36-207'].includes(id))components.push('S108 · paired hardware and berth returns · room assignment inferred')
@@ -519,7 +522,7 @@ export function progress(rows,atlas,csv,add){
    const boundary337=['D007','D008','D011','D012','D013','D014'].includes(id)||d==='D'&&/^D-3[4-7]$/.test(name)
    if(boundary337)flags.push('S337 · D-34 to D-37 and bath reserve end at 48.69 m · entrance arches fitted')
    const observations=[local?'S97 · '+local[8]+' m from local start · return tested at 1×, 3× and 6×':'',walk93?'S93 · '+walk93[8]+' m from second-class stair · return tested at 1×, 3× and 6×':'',...(c?[c[9],c[11]]:[]),...components,...(fixtures||[]).map(([k,n])=>n+' × '+k),...flags].filter(Boolean).join(' · ')
-   const status=[candidate?'Pass':'Partial',!a||c||cabin357||bank||core363||id==='D104'||peak370||hatch370||forward427||branch427||outer438||inner438||crew438||branch438?'Partial':'Open',
+   const status=[candidate?'Pass':'Partial',!a||c||medical608||cabin357||bank||core363||id==='D104'||peak370||hatch370||forward427||branch427||outer438||inner438||crew438||branch438?'Partial':'Open',
      route==='Void'?'N/A':(!a||a[17]||['Main route group','Separate route sample','Flight sampled','Standing point only'].includes(route))?'Partial':'Open',
      route==='Void'?'N/A':c?.[9]||fixtures?.length||components.length?'Partial':'Open',
      (components.length||lining150)?'Partial':'Open','Open']
@@ -662,7 +665,10 @@ export function progress(rows,atlas,csv,add){
    if(id==='Orlop020')studies.push('S598')
    if(id==='G038')studies.push('S600')
    if(['G038','G039'].includes(id))studies.push('S603')
-   if(id==='Orlop026')studies.push('S602','S605')
+   if(id==='Orlop026')studies.push('S602','S605','S608')
+   if(['Hold019','Hold020','Hold021'].includes(id))studies.push('S609')
+   if(['D006','Orlop003','Hold003'].includes(id))studies.push('S607')
+   if(['D006','G008','Orlop006','Hold004'].includes(id))studies.push('S610')
    if(id==='Orlop026')studies.push('S559')
    if(['Orlop027','Hold022'].includes(id))studies.push('S561')
    if(['Orlop001','Lower001','Hold001'].includes(id))studies.push('S562')

@@ -130,9 +130,9 @@ X1235,1,proposed door,After landing centre · unconfirmed,209.32,0.0,D057 D058,,
 X1237,1,open edge,Medical lobby return,153.14,3.88,D041 D083,,yes,model · comparative service fit inferred
 X1239,1,door,Butcher shop,148.36,-9.94,D079 D032,400,yes,model · comparative service fit inferred
 X1240,1,door,Ship’s hospital,143.68,8.16,D080 D039,403,yes,model · comparative service fit inferred
-X1250,1,threshold,After stair threshold,201.24,-1.98,D057 D067,422,yes,model · D plan · extent inferred
+X1250,1,threshold,Third-class waiting room from the stair hall,201.24,-1.35,D057 D067,422,yes,1911 Plate IV and Titanic medical comparison · hall door · position fitted
 X1251,1,open edge,After stair open edge,201.24,-3.5700000000000003,D057 D068,,yes,model · D plan · extent inferred
-X1252,1,threshold,After stair threshold,201.24,1.98,D057 D069,423,yes,model · D plan · extent inferred
+X1252,1,threshold,Third-class surgery from the stair hall,201.24,1.35,D057 D069,423,yes,1911 Plate IV and Titanic medical comparison · hall door · position fitted
 X1253,1,open edge,After stair open edge,201.24,3.5700000000000003,D057 D070,,yes,model · D plan · extent inferred
 X1478,1,flight,Crew mess stair,-10.57,-5.1,D071 C004,,yes,model · comparative crew stair inferred
 X1479,1,flight,Crew mess stair,-10.57,5.1,D071 C005,,yes,model · comparative crew stair inferred
@@ -291,3 +291,4 @@ X1738,1,door,Third-class inner pair · starboard forward,212.1,2.48,D058 D209,15
 X1739,1,door,Third-class inner pair · starboard aft,215.75,2.48,D058 D210,1544,yes,D comparison · offset and hand fitted
 X1740,1,door,Third-class aft bath · port,210.45,-2.3,D058 D211,1545,yes,Access trial · lateral opening and hinge side inferred
 X1741,1,door,Third-class aft bath · starboard,210.45,2.3,D058 D212,1546,yes,Access trial · lateral opening and hinge side inferred
+X1872,1,door,Waiting room to surgery,200.52,0,D067 D069,1643,yes,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted

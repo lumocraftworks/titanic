@@ -72,6 +72,7 @@ def tunnel_seal(batches,point,t,radius,keel):
             d.rod('iron',at(.110,x,z),at(.142,x,z),.026,True,6)
 
 def shafts(q,nav,batches):
+    import tunnel609
     M=q.plant['limits'][2]
     base=q.levels['ER']-q.keel
     nav['runs51']=[]
@@ -83,7 +84,7 @@ def shafts(q,nav,batches):
         def point(t):
             f=(t-M)/(s-M)
             return (X+(target-X)*f,-t,H+(rise-H)*f)
-        radius=LINE_RADIUS if wing else .343
+        radius=LINE_RADIUS if wing else tunnel609.CENTRE
         nav['runs51'].append([point(M),point(end),radius])
         for letter,_,t,_ in nav['plantGates'][-2:]:
             if letter=='N' or not wing:
@@ -95,13 +96,15 @@ def shafts(q,nav,batches):
             joint=180+.775
             d.rod('iron',point(M),point(joint),radius,True,32)
             d.rod('iron',point(joint),point(end),.305,True,24)
-        else:d.rod('iron',point(M),point(end),radius,True,24)
+        else:tunnel609.centre_run(d,point,M,end,nav)
         for t in [160,166.7,173.9,180,185.4,191.6,197.3,202.7,208.2,214.5]:
             if t>end or wing and t>185.5:continue
             u,y,z=point(t)
-            d.rod('port',point(t-.21),point(t+.21),.426 if wing else radius+.121,True,24)
+            d.rod('port',point(t-.21),point(t+.21),.426 if wing else .464,True,24)
             if t<201:
-                d.box('port',u,y,base,.88,.54,z-base-.26,True)
+                # Keep the stool corners below the raking centre line.
+                top=z-(.26 if wing else .30)
+                d.box('port',u,y,base,.88,.54,top-base,True)
                 for j in [-1,1]:
                     d.box('iron',u+j*.38,y,z-.05,.19,.47,.1,True)
                     for k in [-1,1]:
@@ -133,6 +136,10 @@ def shafts(q,nav,batches):
                         return (xx+.402*cos(a0),yy,zz+.402*sin(a0))
                     for lo,hi in [(.682,.712),(.838,.868)]:
                         d.rod('buff',stud(lo),stud(hi),.025,True,6)
+            elif not wing and 178<t<194:
+                tunnel609.coupling(d,point,t)
             else:
-                r=.305 if wing else radius
+                # Keep the fitted housings and the buried envelope beyond P.
+                r=.305 if wing else (tunnel609.SLEEVE if t>210 else radius)
                 d.rod('port',point(t+.71),point(t+.84),r+.095,True,24)
+    tunnel609.partitions(q,nav,batches)

@@ -1,5 +1,7 @@
 # Study 161 · The port shaft tunnel and the centreline at N
 
+[Study 609](sprint609.md) replaces the former 686 mm centre shaft with the published line and tail diameters. The earlier measurements below are retained for comparison. The port and starboard walks remain separate.
+
 ## Why the separate walk remains separate
 
 Hold020 is the port inspection area. The [inquiry compartment table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) counts one machinery opening each at N and O. The [door study](https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html) places both to starboard. Those positions account for the through walk in Hold021. They leave no evidence for a second door on the port side. They cannot establish how a person reached the opposite side of the shaft.

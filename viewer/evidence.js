@@ -147,11 +147,19 @@ export function evidence(place,d){
    add('Use','The cabin appears on the passenger plan.',exhibit)
    if(/B-(9|10)$/.test(title))add('Dressing table','Olympic lot 287 supplies the width and drawer count. The depth, placement and details are fitted.',['Olympic auction · lot 287','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=13'])
    add('Layout','The mirrored wardrobe uses a 26-inch Olympic comparison. Its position is estimated.',['Olympic auction · page 13','https://www.encyclopedia-titanica.org/titanic-store/1935-olympic-auction.pdf#page=13'])
- }else if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|Third-class ladder guards)$/.test(title)){
+ }else if(title.startsWith('D Deck · covered promenade')||/^D Deck · (No\. 2 hatch and framing|No\. 3 bunker hatch|Third-class ladder guards)$/.test(title)){
    add('Use','The inquiry puts the covered third-class promenade immediately ahead of the first-class cabins.',inquiry)
    add('Boundary','The D Deck comparison shows a continuous wall here. Its station and the two aft light assignments are estimates.',plans('D'))
    add('Cabins','The eight cabins open on the far side of the partition.',love)
-   add('Framing','The drawing locates the hatch trunks. Beam spacing, stiffeners, rivet patterns and ladder guards are estimates.',plans('D'))
+   add('Framing','The drawing locates both hatches. The spacing of beams, fastenings and ladder guards is estimated.',plans('D'))
+   if(title.endsWith('bunker hatch')){
+     add('Hatch','The rounded corners suggest a free rim. The beams and closed boards are fitted.',['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
+     add('Height','The profile shows a higher step here than at No. 2. The fitted rise of 610 mm is approximate.',['Court exhibit 14b · profile',exhibit[1]])
+     add('Alignment','The lower cover projects 1.93 m aft of this centre. No passenger descent is established.',inquiry)
+   }else{
+     add('Hatch','The four rounded corners suggest a low rim around No. 2. The height is inferred from the profile. The boards show a closed condition.',['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
+     add('Height','The court section shows a step on D. The fitted rise above deck is 305 mm.',['Court exhibit 14b · profile',exhibit[1]])
+   }
  }else if(title==='D Deck · Starboard recess · use unknown'){
    add('Use','The plan shows an opening just forward of D-43. The space has no clear label. Its use is unknown.',sheetD)
    add('Layout','The comparison supports a separate compartment. Door width, trim and hinge side are estimates.',plans('D'))
@@ -227,17 +235,24 @@ export function evidence(place,d){
    add('Use','The inquiry puts the steering machinery behind the two third-class rooms.',inquiry)
    add('Layout','Both C plans show a central projection. Its function, height and the bench sizes are uncertain.', ['Exhibit 14b · Shelter deck',exhibit[1]])
    add('Access','The exhibit shows the emergency door to port. The comparative plan shows it to starboard, as fitted here. The shaft tunnel landing remains unknown.',plans('C'))
+ }else if(/^D Deck · Third-class (waiting room|surgery)$/.test(title)){
+   add('Use','Third-class passengers had a separate dispensary aft on D. The surgery served as a consulting room.', ['Titanic medical study','https://pmc.ncbi.nlm.nih.gov/articles/PMC13290243/'])
+   add('Layout','A later Titanic reconstruction suggests a corner bench, couch and cupboard. Dimensions are fitted and the basin is conjectural.', ['The Bonds of Service · page 13','https://www.aquietsea.org/pdfs/THE%20BONDS%20OF%20SERVICE.pdf#page=13'])
+   add('Access','Each room opens to the stair hall. An inner door connects the rooms. No door through the cargo trunk appears here.', ['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
  }else if(/^D Deck · (after landing|After sanitary passage|(Port|Starboard) after stair return)$/.test(title)){
    add('Use','The inquiry places third-class accommodation and lavatories aft and gives a landing at each deck.',inquiry)
    add('Layout','The D plan suggests side doors and two baths behind the landing. Passage widths, door swings and the centre enclosures are estimated.', plans('D'))
    add('Access','The two doors reach the rear cross passage. The centre of the landing remains closed. No connection to the steering escape is established.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }else if(/^(Port shaft tunnel · |Shaft tunnel · N to O)/.test(title)){
+   add('Shaft','The joint specification gives the turbine line a 20½ inch diameter. The coupling sizes and bearing positions are estimated.', ['The Shipbuilder · page 56','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n247/mode/1up'])
+   add('Access','One machinery door at each end is listed. The port inspection stays separate. No passage across the shaft has been located.',compartments)
  }else if(/^After shaft tunnel · /.test(title)){
    add('Use','The after tunnel runs under the cargo hold. The inquiry lists no door through P to the peak tank.',compartments)
    add('Layout','The starboard side, rising footway, rails and shaft cover are fitted estimates. The profile shows the tunnel but gives no walkway details.', ['Exhibit 14b · Profile',exhibit[1]])
    add('Access','Wilding placed an escape to the steering gear house here. The cutaway shows its destination. The ladder and its landing remain unlocated.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
  }else if(title==='E Deck · No. 6 hatch passage'){
    add('Use','The hatch stands between two passages, with cabins and a pantry at its ends.', ['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
-   add('Layout','The removable E cover is an estimate for passenger service. Its height, the beam and the starboard recess remain uncertain.', ['Hatchway study · J. Roches','https://www.encyclopedia-titanica.org/community/threads/open-or-enclosed-hatchways.31675/'])
+   add('Layout','D encloses the hatch above the fitted E cover. The beam, recess and height remain estimates.', ['Hatchway study · J. Roches','https://www.encyclopedia-titanica.org/community/threads/open-or-enclosed-hatchways.31675/'])
    add('Access','Continue aft beside the hatch. No descent through the cargo opening is established.', ['Exhibit 14b · Profile',exhibit[1]])
  }else if(/^[FG] Deck · No. 6 hatch passage$/.test(title)){
    add('Use','Passenger passages flank the No. 6 cargo hatch. The passenger stair is farther aft.', ['The Shipbuilder · Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up'])

@@ -568,8 +568,8 @@ X1245,Moving assembly,C,101.15,-10.705,Communicating C-78,C077 C078,model · cou
 X1246,Moving assembly,C,104.8,-10.705,Communicating C-80,C078 C079,model · court plan · fit inferred,727,RoomLeaf,,No reflected match
 X1247,Moving assembly,C,96.275,-11.18,Private bath,C082 C083,model · court plan · fit inferred,728,RoomLeaf,X579,Matching families
 X1248,Moving assembly,C,97.51,-11.18,Private WC,C082 C084,model · court plan · fit inferred,729,RoomLeaf,,No reflected match
-X1250,Moving assembly,D,201.24,-1.98,After stair threshold,D057 D067,model · D plan · extent inferred,422,AfterAccess,X1252,Matching families
-X1252,Moving assembly,D,201.24,1.98,After stair threshold,D057 D069,model · D plan · extent inferred,423,AfterAccess,X1250,Matching families
+X1250,Moving assembly,D,201.24,-1.35,Third-class waiting room from the stair hall,D057 D067,1911 Plate IV and Titanic medical comparison · hall door · position fitted,422,AfterAccess,X1252,Matching families
+X1252,Moving assembly,D,201.24,1.35,Third-class surgery from the stair hall,D057 D069,1911 Plate IV and Titanic medical comparison · hall door · position fitted,423,AfterAccess,X1250,Matching families
 X1256,Moving assembly,G,126.59,-11.26,Oil and paint stores,G038 G039,model · G plate · opening inferred,985,LowerLeaf,,No reflected match
 X1257,Moving assembly,G,158.422,-11.09,Port provisions return at M,G043 G046,model · G plate · opening inferred,986,LowerLeaf,X1261,Matching families
 X1258,Moving assembly,G,154.801,-11.71,Flour store,G042 G043,model · G plate · opening inferred,988,LowerLeaf,,No reflected match
@@ -1058,3 +1058,4 @@ X1866,Moving assembly,Hold,36.84000015258789,2.003999948501587,Hold · No. 6 aux
 X1868,Moving assembly,Hold,89.87000274658203,2.003999948501587,Hold · No. 3 auxiliary pump room,Hold012 Hold025,Plate V · passage swing at H · width and hinge fitted,1640,LowerLeaf,,No reflected match
 X1869,Moving assembly,Hold,55.220001220703125,2.003999948501587,Hold · No. 5 auxiliary pump room,Hold008 Hold026,Plate V · passage swing at F · width and hinge fitted,1641,LowerLeaf,,No reflected match
 X1870,Moving assembly,Hold,70.7328,10.819999694824219,Hold · No. 4 after starboard bunker,Hold010 Hold009,Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted,1642,CoalSlide593,,No reflected match
+X1872,Moving assembly,D,200.52,0,Waiting room to surgery,D067 D069,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted,1643,AfterAccess,,Centreline
