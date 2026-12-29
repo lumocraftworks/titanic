@@ -1887,6 +1887,16 @@ links.append(dict(id='X1861',kind='open edge',name='Mail room return',spaces=['O
                   points=[['Orlop',14.92,4.02,'Mail']],width=None,
                   grade='Plate V · shared room · fitted survey crossing'))
 assert len(links)==1861
+assert links[1212]['id']=='X1213'
+links[1212]['grade']='Model only · store to alley conjectural · no clear swing on Plate IV'
+gate565,=[d for d in nav['leaves'] if d.get('gate565')=='X1862']
+links.append(dict(id='X1862',kind='door',name=gate565['label'],spaces=['E064','E065'],
+                  points=[['E',146.84,-2.13,'E']],width=gate565['w'],
+                  grade='Plate IV · casing to electrical store · station and breadth fitted'))
+foot,head,s=nav['escape565']
+links.append(dict(id='X1863',kind='ladder',name='Turbine inspection landing',spaces=['Hold018','E064'],
+                  points=[['Hold',s,foot,'ER'],['E',s,head,'E']],width=.68,
+                  grade='Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

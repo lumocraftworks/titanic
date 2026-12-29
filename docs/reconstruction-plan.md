@@ -394,3 +394,11 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Eleven E Deck rooms](sprint558.md) replace six provisional bays on the starboard side. Verify the 36 places against a cabin list before assigning passenger class or numbering.
 * [No. 6 hatch](sprint559.md) has a raised cover on G. Find the cargo access ladder independently of the route to the steering gear.
 * The [afterpeak](sprint561.md) and [forepeak](sprint562.md) each occupy two survey heights. The four survey marks remain available for review. Look for inspection fittings at the tank tops. Do not count a route through the tanks.
+
+## Studies 563–568
+
+* [No. 1 hold](sprint563.md) has two covered openings below G and a tank top. The proposed ladder misses the tank top. Check the stair, shell and [crew passage height](sprint567.md) together.
+* [No. 2 hold](sprint564.md) has a continuous plate over the crew passage. Find the cargo ladder and check the tunnel height before adding a crossing.
+* [Turbine climb](sprint565.md) reaches the E Deck landing. Test the location of the working alley against the fan store. The model exit from the electrical store remains conjectural.
+* [Forward door parts](sprint566.md) recur across three delivery files. A separate download would cost more than it saves in the tested combinations.
+* [Baggage stair](sprint568.md) now has survey walks across each landing. Verify the No. 3 platform, hatch and door swings before opening the specie room.

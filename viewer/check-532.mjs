@@ -38,7 +38,7 @@ assert(root>=0)
 const joined=new Set([root])
 for(const i of joined)for(const j of graph[i].slice(4))joined.add(j)
 const samples=[]
-for(const [id,totals] of [['Orlop020',[311,68,12]],['Orlop021',[123,0,0]]]){
+for(const [id,totals] of [['Orlop020',[311,68,12]],['Orlop021',[127,0,0]]]){
  const {box:[a,b,l,r]}=spaces.find(o=>o.id===id)
  const counts=[0,0,0]
  for(const i of joined){
@@ -58,7 +58,7 @@ for(const [id,totals] of [['Orlop020',[311,68,12]],['Orlop021',[123,0,0]]]){
  const record=load('lower-access').find(o=>o.id===id)
  assert(record.pending&&record.survey==='No walking area')
 }
-assert.equal(samples.length,513)
+assert.equal(samples.length,517)
 function surface(x,s,key,z){
  const hits=ray(x,s,-21.7,0,1,14)
  assert(hits.some(r=>name(r)===key&&Math.abs(r.point.y-z)<.002),JSON.stringify({x,s,key,z}))

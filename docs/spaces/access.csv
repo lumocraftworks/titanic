@@ -1535,7 +1535,7 @@ X1209,review,Starboard passenger alley 122.5 ↔ Reciprocating engine access,cas
 X1210,review,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,,E020 E064,1,E,146.8,6.91,
 X1211,open edge,Court aft landing ↔ Mail and racquets passage,inferred · circulation study,,G012 G013,1,G,21.4502,3.048,
 X1212,review,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E012 E061,1,E,123.17,-4.4846,
-X1213,door,Service store beside turbine casing,model · comparative E plate · fit inferred,0.885,E014 E065,1,E,147.98,-4.4846,E
+X1213,door,Service store beside turbine casing,Model only · store to alley conjectural · no clear swing on Plate IV,0.885,E014 E065,1,E,147.98,-4.4846,E
 X1214,review,Starboard passenger alley 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E018 E061,1,E,123.17,6.18,
 X1215,review,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,,E020 E065,1,E,147.47,6.18,
 X1216,open edge,Starboard passenger alley 55.9 ↔ Starboard passenger alley 122.5,inferred · circulation study,,E017 E018,1,E,122.5,6.85,
@@ -2210,3 +2210,6 @@ X1859,door,No. 3 reserve coal · starboard,Wilding Exhibit 4-a · reserve coal d
 X1860,flight,Baggage handling,British report · port baggage stair · course and position fitted,0.84,G007 Orlop004,1,G,9.64,-6.69,g
 X1860,flight,Baggage handling,British report · port baggage stair · course and position fitted,0.84,G007 Orlop004,2,Orlop,9.64,-4.72,Baggage
 X1861,open edge,Mail room return,Plate V · shared room · fitted survey crossing,,Orlop005 Orlop007,1,Orlop,14.92,4.02,Mail
+X1862,door,E Deck · Turbine casing to electrical store,Plate IV · casing to electrical store · station and breadth fitted,0.885,E064 E065,1,E,146.84,-2.13,E
+X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,1,Hold,143.23,-1.08,ER
+X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,2,E,143.23,-2.13,E

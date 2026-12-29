@@ -1,5 +1,7 @@
 # Can the upper and lower doors share more parts?
 
+**Update from [study 566](sprint566.md).** Repeating the measurement after the cargo refit found no extra saving on these nine files. The figures below describe the earlier [measured files](https://github.com/lumocraftworks/titanic/blob/2d0296d/docs/spaces/lower547.csv). The linked CSVs in the table follow the current build.
+
 The [C Deck door trial](sprint538.md) found a small saving from repeated shapes. We tried the same approach on two more kinds of moving door. The best extra saving across all nine files was **461 bytes**. It came from a single shape in the bow. The viewer keeps its existing doors.
 
 ![Bytes saved after choosing the better local encoding for each region, with the shared download charged once](plan-547.svg)

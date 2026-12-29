@@ -43,7 +43,7 @@ for(const d of links.filter(l=>l.kind==='ladder'&&l.points[0][0]==='Hold')){
  console.log(row.id,d.id,k,h,x,s,z,up.at(1)[1])
  sampled.set(row.id,(sampled.get(row.id)||0)+1)
 }
-assert.deepEqual([...sampled.values()],[2,2,2,2,2,2,1])
+assert.deepEqual([...sampled.values()],[2,2,2,2,2,2,1,1])
 assert.equal(nav.areas.filter(([k,a,b])=>k==='EP'&&a<158.422&&b>141.0484).length,0)
 results()
 console.log({poses,crossings,transit:sampled.size,unresolved:rows.filter(r=>!sampled.has(r.id)).map(r=>r.id)})
@@ -51,5 +51,8 @@ const reviews=read('lower-access')
 assert.equal(new Set(reviews.map(r=>r.id)).size,34)
 for(const {id,visit} of reviews){
  if(visit)assert(shortcuts.includes(visit),visit)
- if(sampled.has(id))assert(visit?.startsWith('LADDER')||visit==='ENGINEEXIT',id)
+ if(id==='Orlop021'){
+   assert.equal(sampled.get(id),1)
+   assert.equal(visit,'TURBINEEXIT')
+ }else if(sampled.has(id))assert(visit?.startsWith('LADDER')||visit==='ENGINEEXIT',id)
 }

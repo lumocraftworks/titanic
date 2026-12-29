@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {Vector3,DoubleSide,Raycaster} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {nav,q,walk,travelSpeed,clear} from './walk.js'
+import {nav,q,floor,walk,travelSpeed,clear} from './walk.js'
 
 const parts=new Map(),hull=[]
 for(const region of ['shell','bow','well','after','stern']){
@@ -34,7 +34,7 @@ assert.equal(nav.frames204.length,6)
 for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
  const [id,heights,frames]=nav.frames204[no-1]
  assert.equal(id,no)
- const z=q.levels[k]
+ const base=s=>no===1?floor(q.cargo563[2],-s,'Peak')-H-q.cargo563[0]:q.levels[k]
  const shell='shell.Hold'+no+'.chalk'
  const deck='shell.Hold'+no+'.deck'
  const bars=['bow','bow','well','after','stern','stern'][no-1]+'.HoldFrame204.iron'
@@ -46,6 +46,7 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
  const stations=[a,...frames,u,v,b].sort((i,j)=>i-j)
  for(const h of [-1,1]){
    function side(s,t){
+     const z=base(s)
      const origin=inner+.04
      const d=ray(shell,h*origin,s,z+t,h,0,0,15)
      assert(d,[no,h,s,t])
@@ -56,7 +57,7 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
    for(const [end,sign] of [[a,1],[b,-1]])for(let j=1;j<heights.length;j++){
      for(const ratio of [.025,.25,.5,.75,.975]){
        const t=heights[j-1]+ratio*(heights[j]-heights[j-1])
-       const X=side(end+sign*.0005,t)-.005
+       const z=base(end),X=side(end+sign*.0005,t)-.005
        for(const d of [-1,1]){
          eq(ray(shell,h*X,end-d*.006,z+t,0,d,0,.013),.006,[no,end,h,t,d])
          joins++
@@ -64,20 +65,22 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
      }
    }
    for(let j=1;j<stations.length;j++){
-     const s=(stations[j]+stations[j-1])/2
+     const s=(stations[j]+stations[j-1])/2,z=base(s)
      for(const t of [.01,...heights.slice(1,-1),H-.01]){
        const x=side(s,t),limit=ray('hull',0,s,z+t,h,0,0,16)
        assert(limit>x+.05,[no,h,s,t,limit,x])
        minimum=Math.min(minimum,limit-x)
      }
-     eq(ray(deck,h*lane,s,z+.115,0,0,-1),.115,[no,s,'floor'])
-     if(no===6&&s>u&&s<v){
+     // At No. 1 the eye eases over the cover. Probe the physical surface.
+     const plate=no===1?z+(s>u&&s<v&&lane<r?q.cargo563[1]:0):floor(h*lane,-s,k)
+     eq(ray(deck,h*lane,s,plate+.115,0,0,-1),.115,[no,s,'floor'])
+     if((no===1||no===2||no===6)&&s>u&&s<v){
        assert.equal(ray(shell,h*lane,s,z+H-.12,0,0,1),undefined)
        eq(ray(shell,h*(r+.05),s,z+H-.12,0,0,1),.12,[no,s,'roof beside opening'])
      }else eq(ray(shell,h*lane,s,z+H-.12,0,0,1),.12,[no,s,'roof'])
    }
    for(const S of frames){
-     const opening=u-.08<S&&S<v+.08
+     const z=base(S+.030),opening=u-.08<S&&S<v+.08
      // Check the 10-inch beam soffit and the trimmed bay at each hatch.
      const sample=opening?offset+r+.28:inner+.33
      eq(ray(bars,h*sample,S+.03,z+H-.34,0,0,1),.086,[no,S,h,'channel'])

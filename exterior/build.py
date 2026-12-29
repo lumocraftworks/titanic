@@ -484,6 +484,8 @@ import n544
 n544.install((q,routes,box,batches,deck_z,face))
 import bays558
 bays558.append((q,routes,box,batches,deck_z,face))
+import turbine565
+turbine565.append((q,routes,box,batches,deck_z,face))
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308
@@ -543,6 +545,8 @@ from roof562 import roof as roof562
 roof562(batches,m,deck_z)
 from seal562 import seal as seal562
 seal562(batches,m,deck_z)
+from hold563 import bottom as bottom563
+bottom563(q,batches,m)
 for (section,key,*part),(v,f) in batches.items():
     name='.'.join([section,*part,key])
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()

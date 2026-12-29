@@ -277,18 +277,19 @@ export function progress(rows,atlas,csv,add){
    if(refit543)flags.push('S543 · N passage fitted · partitions inferred')
    if(shaft540)flags.push('S540 · escape documented · no clear shaft to the port passage')
    if(cargo541)flags.push('S541 · loading access distinct from passage at sea')
-   if(id==='Orlop021')flags.push('S539 · casing and accommodation obstruct ascent')
+   const turbine565=['Orlop021','Hold018','E064','E065','R36-304'].includes(id)
+   if(turbine565)flags.push('S565 · climb fitted through casing · exit via electrical store conjectural')
    const grate528=['C360','Orlop002','Lower002','Hold002'].includes(id)
    const orlopNo=id.startsWith('Orlop')?Number(id.slice(5)):0
    const upperStudy=orlopNo>=8&&orlopNo<=19?(orlopNo%2?531:535):[20,21].includes(orlopNo)?532:0
    const upperReview=upperStudy===531?'Trace the air trunk and any intermediate gratings independently of the through ladder':
      upperStudy===535?'Locate coal chutes and upper trimming access separately from the lower inspection pockets':
      id==='Orlop020'?'Confirm the wing platforms above the controls gallery against a measured section':
-     id==='Orlop021'?'Locate the turbine escape to the working passage and resolve the obstructed cutaway':null
+     id==='Orlop021'?'Locate the exit to the working passage independently of the fitted store route and check for intermediate landings':null
    if(grate528)flags.push('S528 · C grating over covered G hatch · no crew access established')
    if(upperStudy===531)flags.push('S531 · paired ladder transit · no separate Orlop landing verified')
    if(upperStudy===535)flags.push('S535 · coal storage above lower inspection pockets · no upper landing verified')
-   if(upperStudy===532)flags.push(id==='Orlop020'?'S532 · gallery reached below · upper platform unresolved':'S532 · documented escape · model path obstructed')
+   if(upperStudy===532)flags.push(id==='Orlop020'?'S532 · gallery reached below · upper platform unresolved':'S532 · original cutaway obstructed · no Orlop stop established')
    const return530=['Orlop004','Orlop005','Orlop007'].includes(id)
    if(store526)components.push('S526 · dry store above the tank · fitted scuttle and ladder')
    if(baggage529)components.push('S529 · port baggage stair · position and slope fitted')
@@ -625,6 +626,11 @@ export function progress(rows,atlas,csv,add){
    if(['E072','E073','E074'].includes(id)||name==='After starboard cabin bay')studies.push('S550')
    if(['E074','E073'].includes(id)||name==='After starboard cabin bay')studies.push('S558')
    if(['F068','G062','Hold020'].includes(id))studies.push('S557')
+   if(['Orlop002','Lower002','Hold002'].includes(id))studies.push('S563')
+   if(['Orlop003','Hold003'].includes(id))studies.push('S564')
+   if(turbine565)studies.push('S565')
+   if(['Orlop004','Orlop006','G007'].includes(id))studies.push('S568')
+   if(['Hold002','Lower002','Orlop002'].includes(id))studies.push('S567')
    if(id==='Orlop026')studies.push('S559')
    if(['Orlop027','Hold022'].includes(id))studies.push('S561')
    if(['Orlop001','Lower001','Hold001'].includes(id))studies.push('S562')
@@ -799,7 +805,11 @@ export function progress(rows,atlas,csv,add){
      ['B027','B029','B067','B068','B069'].includes(id)?'Check casing and duct limits in section. No passage established':
      ['A030','A032'].includes(id)?'Resolve bath partitions, service entries and fixtures':
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
-     upperReview?upperReview:transfer530?transfer530:peakReview523?peakReview523:id==='Orlop007'?'Confirm the hand of the mail stair and the boundary beside the specie room':access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
+     upperReview?upperReview:turbine565?'Verify the electrical store exit and its connection to the port passage':
+     id==='Hold002'?'Check the proposed ladder against the narrow tank top. The projected line leaves the hull.':
+     id==='Orlop002'?'Locate an opening to the hold independently of the crew spirals':
+     id==='Orlop003'?'Verify the height of the cargo plate above the crew passage and locate the ladder':
+     transfer530?transfer530:peakReview523?peakReview523:id==='Orlop007'?'Confirm the hand of the mail stair and the boundary beside the specie room':access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
    const citations=peak370?['https://catalog.archives.gov/id/5722336','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:
      hatch370?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:bank||core363||id==='D104'?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf',...(bank?['https://www.rmg.co.uk/collections/objects/rmgc-object-20504','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:['https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])]:
@@ -823,6 +833,9 @@ export function progress(rows,atlas,csv,add){
    if(refit545)citations.push('https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html')
    if(['Lower001','Hold001'].includes(id))citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php')
    if(['Orlop027','Hold022'].includes(id))citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq19Wilding05.php')
+   if(['Orlop002','Hold002','Orlop003'].includes(id))citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
+   if(['Orlop003','Hold003'].includes(id))citations.push('https://titanicinquiry.org/lol/depositions/wilding04.php')
+   if(turbine565)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq06Scott02.php','https://www.titanicinquiry.org/BOTInq/BOTInq05Ranger01.php')
    if(id==='Orlop026')citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
    if(id==='E074'||name==='After starboard cabin bay')citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up')
    if(cover546)citations.push('https://rms-titanic.fr/otb/armement/otb_ecoutilles.pdf#page=6')

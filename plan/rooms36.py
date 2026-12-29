@@ -7,7 +7,7 @@ from chart448 import WATCH,WASH
 import chart452,chart456,chart460,chart462,chart472,chart476,chart480,chart484,chart492
 
 rooms=nav['lowerRooms']
-doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d.get('secondary') and not d.get('gate519') and not d['label'].endswith('Service division') and d['label']!='G Deck · Baggage service']
+doors=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and not d.get('secondary') and not d.get('gate519') and not d.get('gate565') and not d['label'].endswith('Service division') and d['label']!='G Deck · Baggage service']
 assert len(doors)==len(rooms)
 def overlap(A,B):
     a,b,l,r=A

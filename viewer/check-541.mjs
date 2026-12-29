@@ -76,7 +76,7 @@ for(const [n,k,a,b,,,f,r,,w] of nav.cargo37.slice(0,2)){
        trials++
        const hits=ray(x,s,floor(x,-s,k)+.09,24)
        assert(hits.some(h=>h.object.userData.name.includes('Hold'+n+'.deck')),[n,x,s])
-       assert(hits.some(h=>h.object.userData.name.includes('Hold'+n+'.chalk')),[n,x,s])
+       assert.equal(hits.some(h=>h.object.userData.name.includes('Hold'+n+'.chalk')),false,[n,x,s])
        // Report additional intercepts separately. A later casing refit
        // can remove a slab without making the lower cover walkable.
        if(hits.some(h=>h.object.userData.name===(n===1?'B.Forecastle':'C.Well')))weather++

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 785" role="img" aria-labelledby="title desc">
+<title id="title">Orlop and protected passage under No. 2 hatch</title>
+<desc id="desc">On the left the earlier plan puts the hatch against bulkhead C, 1.36 metres aft of the fitted centre. At right a transverse section shows the continuous Orlop and a solid flush lid above a watertight pipe tunnel. The two lower walks are separate.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.heading{font-weight:650;font-size:21px}.big{font-weight:700;font-size:29px}.left{text-anchor:start}.small{font-size:14px}.green{fill:#076653;font-weight:600}.rust{fill:#984422;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:1.8}.guide{stroke:#85969b;stroke-dasharray:5 5}.plate{fill:#d8e7e9;stroke-width:2.5}.sample{stroke:#984422;stroke-dasharray:7 4;stroke-width:3}.edge{stroke:#984422;stroke-width:5}
+</style>
+<rect width="1240" height="785" fill="#faf9f3"/>
+<text class="big left" x="38" y="51">No. 2 cargo · Above the firemen’s passage</text>
+<text class="left" x="38" y="85">Study 564 · Two views of a fitted closed hatch. Positions and heights in metres. The original ladder position remains unknown.</text>
+<path class="guide" d="M616 116V737"/>
+<text class="heading left" x="38" y="133">Plan · Centre of the Orlop</text>
+<text class="left" x="38" y="168">Forward left · 32 units per metre</text>
+<text class="heading left" x="650" y="133">Section · Looking forward</text>
+<text class="left" x="650" y="168">Centre of hatch · 64 units per metre</text>
+<path d="M65 222V505M562.43 222V505"/>
+<text x="65" y="208">B</text><text x="562" y="208">C</text>
+<rect x="65" y="339.68" width="497.43" height="48.64" fill="#d8e7e9"/>
+<path class="guide" d="M65 364H562"/>
+<rect x="355.84" y="266.46" width="160.94" height="195.07" stroke="#076653" stroke-width="3" fill="#c3e3d6" fill-opacity=".72"/>
+<path class="sample" d="M397.45 267.07H562.43V460.93H397.45Z"/>
+<path d="M436.31 230V364M479.94 230V364M436.31 241H479.94"/>
+<circle cx="436.31" cy="364" r="5" fill="#076653"/><circle cx="479.94" cy="364" r="5" fill="#984422"/>
+<text class="rust" x="458" y="219">1.36 m</text>
+<text x="206" y="282">Cargo or motor cars</text>
+<text class="small" x="206" y="359">Protected passage</text>
+<text class="small" x="206" y="379">below the deck</text>
+<text x="65" y="531">−8.91</text><text x="562" y="531">6.63</text>
+<text class="green left" x="38" y="594">Solid outline · Model centre 2.69 m</text>
+<text class="rust left" x="38" y="627">Dashed outline · Plate V centre about 4.05 m</text>
+<text class="left" x="38" y="683">The earlier drawing places the after edge against C.</text>
+<text class="left" x="38" y="711">The model keeps the weather hatch projection for now.</text>
+<path class="guide" d="M650 260H1205M650 580H1205"/>
+<rect class="plate" x="650" y="257" width="554" height="5.76" fill="#d8e7e9" stroke="#19384a"/>
+<rect x="731.93" y="257" width="390.14" height="8.45" fill="#076653"/>
+<path d="M732 265V277H737V265M1117 265V277H1122V265"/>
+<text class="green" x="927" y="231">Flush closure · top −16.30</text>
+<path class="plate" d="M876.76 580.2V375.38H878.36V370.9H975.64V375.38H977.24V580.2Z"/>
+<path d="M650 580.2H1204"/>
+<path d="M924 266V369M918 273L924 266L930 273M918 362L924 369L930 362"/>
+<text x="846" y="316">1.648 m</text>
+<text class="small" x="846" y="337">before supports</text>
+<text class="rust" x="1052" y="316">No walk above</text><text class="rust" x="1052" y="338">the passage</text>
+<text x="927" y="448">Crew</text><text x="927" y="470">passage</text>
+<text class="small" x="927" y="508">3.20 m</text><text class="small" x="927" y="528">clear</text>
+<text class="green" x="760" y="486">Port hold</text><text class="green" x="1094" y="486">Starboard hold</text>
+<circle cx="822.68" cy="566" r="6" fill="#076653"/><circle cx="1031.32" cy="566" r="6" fill="#076653"/>
+<text x="760" y="514">HOLD2</text><text x="1094" y="514">COVER2</text>
+<text class="small" x="927" y="608">Walks projected at ±1.63 m · Floor −21.35</text>
+<text class="left" x="650" y="683">The low gap is a model limit. The historical profile</text>
+<text class="left" x="650" y="711">suggests greater depth below the Orlop.</text>
+</svg>

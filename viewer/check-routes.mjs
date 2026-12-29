@@ -224,6 +224,10 @@ for(const offset of (nav.divided.includes(idx)?[-1,-.8,.8,1]:[0,-.12,.12])){
  const path=cross?[[u-d,x,lo],[v+d,x,hi]]:[[x,foot-d,lo],[x,v+d,hi]]
  trace(path,lo);trace(path.reverse(),hi)
 }
+// 568. Follow each offset run to the existing main route at both landings.
+for(const [k,x,approach] of [['Baggage',-4.4,-4.02],['g',-7.01,-7.06]]){
+ for(const s of [9.52,9.76])roundTrip([[approach,9.64,k],[x,9.64,k],[x,s,k]])
+}
 roundTrip([[-4.65,22.45,'T'],[-4.65,25.425,'T'],[-1.24,25.425,'T'],[-1.24,26.65,'T'],
            [1.24,26.65,'T'],[1.24,25.425,'T'],[4.65,25.425,'T'],[4.65,22.45,'T']])
 for(const sign of [-1,1]){
@@ -438,8 +442,7 @@ for(const [name,k,h,x,s,u] of nav.lifts52){
  }
  if(traces.length)traces.push([[x,s,k],[u,s,h]])
 }
-{
- const [x,u,s]=nav.escape51
+for(const [x,u,s] of [nav.escape51,nav.escape565]){
  const foot={x,y:-s,level:'ER'},head={x:u,y:-s,level:'E'}
  assert.deepEqual(ladder(foot),head)
  assert.deepEqual(ladder(head),foot)

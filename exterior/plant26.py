@@ -49,7 +49,9 @@ def install(q,nav,batches):
         frame=8.98 if turbine else 11.73
         _,u0,u1,_=q.shop49
         fore,aft=u0-1.26,u1+1.26
-        if turbine:plate(t,0,a,min(b,step),13.55,width,.11,'chalk')
+        if turbine:
+            import turbine565
+            turbine565.lid(t,plate,a,min(b,step))
         else:
             for start,stop,hull in [(a,fore,width),(fore,aft,18.16),(aft,138.58,width),(140.84,b,width)]:
                 plate(t,0,start,stop,13.55,hull,.11,'chalk')

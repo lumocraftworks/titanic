@@ -57,12 +57,13 @@ for(let i=-4;i<=4;i++)for(let j=-13;j<=13;j++)
  assert.equal(up(i*.1125,S+j*.1,z+.03,z+1.98).length,0)
 const link=n=>atlas.links.find(l=>l.id==='X'+n)
 const L=q.plant.limits[1]
+const aperture565=(x,s)=>x> -1.46&&x< -.38&&s>142.76&&s<143.64
 let grid=0
 for(let i=-14;i<=14;i++)for(let j=0;j<14;j++){
  const t=141.25+j*.2
  assert(t>L&&t<nav.aux372.flat[0])
  const r=up(i*.2,t,-11,z)
- assert(r.some(([id,h])=>id==='after.PlantFrames.chalk'&&Math.abs(h-q.keel-13.55)<.001))
+ assert.equal(r.some(([id,h])=>id==='after.PlantFrames.chalk'&&Math.abs(h-q.keel-13.55)<.001),!aperture565(i*.2,t))
  grid++
 }
 // The two engine proposals share D. At the galley and engine proposals the

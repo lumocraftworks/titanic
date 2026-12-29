@@ -25,7 +25,9 @@ The [study 318 projections](sprint318.md) put X331 and X332 320 mm inside the st
 | No. 1 | Lower002 | 120 of 120 | 33 | 87 | 65 |
 | No. 2 | Hold003 | 142 of 184 | 122 | 122 | 122 |
 
-**Later export.** [Study 546](sprint546.md) cleared the C slab beneath the side gratings on No. 2. The 366 approaches to the two long sides still encounter D plating. The observations below describe the earlier export.
+**Later exports.** [Study 546](sprint546.md) cleared the C slab beneath the side gratings on No. 2. The 366 approaches to the two long sides still encounter D plating. [Study 563](sprint563.md) graded both cargo plates under No. 1 and fitted a narrow tank top. [Study 564](sprint564.md) rebuilt the Orlop around the passage under No. 2. The extra ceiling sheets are gone under both openings. All 551 endpoint pairs still meet closed boards. At No. 1 the X331 line also runs into the hull before reaching the tank top. [Study 567](sprint567.md) explains why the stair foot beside the opening needs its own review.
+
+The observations below describe the earlier export.
 
 The **551 endpoint pairs** represent 242 distinct vertical lines. A ray along every line met the modeled lower cover and a separate ceiling face. Removing a single lid would still leave a barrier. The following are observations of this export, with heights in model metres.
 

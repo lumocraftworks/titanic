@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1310" role="img" aria-labelledby="title desc">
+<title id="title">The turbine ladder, electrical store and disputed exit to the working alley</title>
+<desc id="desc">The 1911 drawing shows a casing door into the electrical store. A separate small door serves the fan store. The model keeps the older hypothetical exit to a displaced passage. A fitted ascent from the turbine engine floor to E crosses the Orlop without stopping.</desc>
+<defs>
+ <pattern id="unknown" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" fill="none" stroke="#c58d6a" stroke-width="1.8"/></pattern>
+ <pattern id="grate" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M3 0V7" stroke="#9ab8b9" stroke-width="2"/></pattern>
+ <pattern id="steps" x="0" y="0" width="45" height="18.31" patternUnits="userSpaceOnUse"><path d="M0 1H45" stroke="#116d71" stroke-width="3"/></pattern>
+ <marker id="end" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#0c726d"/></marker>
+ <style>
+ text{font-family:system-ui,sans-serif;font-size:17px;fill:#193845}
+ .h{font-size:22px;font-weight:700}.b{font-weight:700}.sm{font-size:15px}.fit{fill:#096862}.risk{fill:#963d21}
+ .wall{fill:none;stroke:#193845;stroke-width:3}.line{fill:none;stroke:#799092;stroke-width:1.5}
+ .call{fill:none;stroke:#9d4228;stroke-width:2}.trial{fill:none;stroke:#0c726d;stroke-width:4}
+ .alt{fill:none;stroke:#a44929;stroke-width:4;stroke-dasharray:8 6}
+ </style>
+</defs>
+<rect width="1260" height="1310" fill="#faf8ef"/>
+<text x="48" y="52" style="font-size:31px;font-weight:700">565   /   How did the turbine crew reach the working alley?</text>
+<text x="48" y="88">Scott describes the journey. The drawing shows one door into a store. The last step into the alley remains uncertain.</text>
+<path d="M48 111H1212M730 132V1190" class="line"/>
+<text x="48" y="149" class="h">1   /   E Deck on the 1911 drawing</text>
+<text x="88" y="184">Port ↑</text><text x="576" y="184">Bow →</text>
+<!-- Station x = 88 + (150.6 − s) × 60. The historical centreline is y 468. -->
+<rect x="88" y="192" width="573" height="102" fill="#dceae4"/>
+<path d="M88 192H661V294H88" class="wall"/>
+<text x="375" y="238" text-anchor="middle" class="b">Working alley</text>
+<text x="375" y="264" text-anchor="middle" class="sm">Alongside the casing</text>
+<path d="M88 384H176V294M176 384V468M341 294V313M341 367V468M599 294V468" class="wall"/>
+<path d="M112 294H156M341 313V367" stroke="#faf8ef" stroke-width="6"/>
+<path d="M112 294V250M156 294Q156 250 112 250M341 313H287M341 367Q287 367 287 313" class="wall"/>
+<text x="132" y="330" text-anchor="middle" class="sm">Fan</text><text x="132" y="350" text-anchor="middle" class="sm">store</text>
+<text x="258" y="392" text-anchor="middle">Electrical</text><text x="258" y="414" text-anchor="middle">store</text>
+<text x="474" y="392" text-anchor="middle">Turbine casing</text>
+<circle cx="341" cy="340" r="6" fill="#143950"/>
+<path d="M347 340H383" class="wall"/><text x="392" y="346" class="b">Casing door</text>
+<path d="M176 294H339" class="call"/><text x="188" y="286" class="sm risk">No clear swing</text>
+<path d="M88 468H661" class="line" stroke-dasharray="10 5 2 5"/>
+<text x="584" y="456" class="sm" text-anchor="end">Centreline</text>
+<text x="48" y="510" class="h">2   /   E Deck in the model</text>
+<text x="88" y="553">Port ↑</text><text x="576" y="553">Bow →</text>
+<!-- Fitted centreline y 1180. -->
+<path d="M88 755H161V590H661V745H316V911H88Z" fill="#dceae4"/>
+<path d="M88 755H161V590H661M661 745H316V911H273M217 911H88" class="wall"/>
+<text x="404" y="640" text-anchor="middle" class="b">Working alley in current fit</text>
+<text x="404" y="664" text-anchor="middle">Outboard of the crew rooms</text>
+<text x="404" y="688" text-anchor="middle" class="sm">8.54 m to port at the wash bay</text>
+<path d="M316 745H650V981H316Z" fill="#ede8d8"/>
+<path d="M316 745V981H650V745M473 745V981" class="wall"/>
+<text x="395" y="838" text-anchor="middle">Crew</text><text x="395" y="860" text-anchor="middle">wash bay</text>
+<text x="562" y="838" text-anchor="middle">Cooks’</text><text x="562" y="860" text-anchor="middle">quarters</text>
+<rect x="358" y="967" width="40" height="28" fill="url(#unknown)"/>
+<path d="M368 971L388 991M388 971L368 991" class="call"/>
+<path d="M396 981L422 939H647" class="call"/>
+<text x="487" y="929" class="sm risk">Wash bay sealed</text>
+<path d="M163 911V1180M314 911V1025M314 1080V1180" class="wall"/>
+<rect x="281" y="1110" width="26" height="70" fill="#c1cdca" stroke="#476262"/>
+<path d="M314 1079H261M314 1025Q261 1025 261 1079" class="wall"/>
+<text x="237" y="1124" text-anchor="middle" class="sm">Electrical</text><text x="237" y="1144" text-anchor="middle" class="sm">store</text>
+<path d="M317 1007H558V1092H317Z" fill="url(#grate)"/>
+<path d="M318 1009H558V1092M506 1092H318" class="wall"/>
+<rect x="506" y="1092" width="53" height="65" fill="#e2efec" stroke="#0c726d" stroke-width="2"/>
+<path d="M510 1140H555M510 1146H555M510 1152H555" class="trial"/>
+<path d="M530 1115V1052H245" class="trial" marker-end="url(#end)"/>
+<path d="M245 1052V835" class="alt"/>
+<circle cx="245" cy="911" r="7" fill="#a44929"/>
+<text x="238" y="947" text-anchor="end" class="risk b">X1213</text>
+<text x="235" y="967" text-anchor="end" class="sm risk">Assumed</text>
+<text x="337" y="1081" class="fit b">X1862</text><text x="344" y="1122" class="sm">Casing door</text><text x="344" y="1143" class="sm">0.45 m aft of plan</text>
+<text x="572" y="1112" class="fit b">X1863</text><text x="572" y="1134" class="sm">Ladder</text>
+<path d="M88 1180H661" class="line" stroke-dasharray="10 5 2 5"/>
+<text x="661" y="1171" text-anchor="end" class="sm">Centreline</text>
+<!-- Section -->
+<text x="767" y="149" class="h">3   /   Fitted ladder at 143.23 m</text>
+<text x="767" y="184">Transverse section   ·   Port to the left</text>
+<text x="767" y="229" class="b">Which route can you walk?</text>
+<text x="767" y="259">The ladder connects the engine floor to E.</text>
+<text x="767" y="287">The older Boat Deck cutaway remains a</text>
+<text x="767" y="315">separate preview farther aft.</text>
+<path d="M767 351H1211" class="line"/>
+<text x="767" y="411" class="b">E Deck</text><text x="767" y="438">−10.365 m</text>
+<text x="1041" y="385" class="sm">Guarded walk</text>
+<path d="M1210 412V1141" class="line" stroke-dasharray="10 5 2 5"/>
+<rect x="1037" y="466" width="85" height="6" fill="#193845"/>
+<path d="M1039 466V405H1122" class="wall"/>
+<path d="M1039 435H1122" class="line"/>
+<path d="M976 493H1122M1187 493H1210" stroke="#536e73" stroke-width="7"/>
+<text x="767" y="502" class="sm">Opening in model plate</text>
+<rect x="1162" y="466" width="19" height="659" fill="url(#steps)"/>
+<path d="M1171 1125V405L1122 405" class="wall"/>
+<path d="M1145 1124V466H1082" class="trial" marker-end="url(#end)"/>
+<path d="M1053 466H1019M1053 1125H1019M1036 466V1125" class="line"/>
+<text x="767" y="636" class="b">10.985 m rise</text>
+<text x="767" y="667">36 fitted rungs</text>
+<text x="767" y="694" class="sm">Number of flights uncertain</text>
+<path d="M767 804H1210" class="line" stroke-dasharray="5 6"/>
+<text x="767" y="790" class="b">Orlop reference level</text>
+<text x="767" y="837" class="risk">No landing established</text>
+<text x="767" y="866" class="sm">Orlop021 remains under review.</text>
+<text x="767" y="1074" class="b">Engine-room floor</text><text x="767" y="1101">−21.350 m</text>
+<path d="M767 1125H1210" stroke="#193845" stroke-width="6"/>
+<text x="1210" y="1171" class="sm" text-anchor="end">Centreline</text>
+<path d="M48 1210H1212" class="line"/>
+<path d="M88 1255V1245H208V1255M148 1245V1255" class="wall"/>
+<text x="88" y="1279" class="sm">0</text><text x="201" y="1279" class="sm">2 m</text>
+<path d="M285 1255H338" class="trial"/><text x="349" y="1261">Fitted climb and walk</text>
+<path d="M602 1255H655" class="alt"/><text x="666" y="1261">Conjectural link</text>
+<text x="1210" y="1261" class="sm" text-anchor="end">Selected outlines   ·   Plate IV and model</text>
+</svg>

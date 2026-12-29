@@ -14,8 +14,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Check hatch trunk and ladder stops before placing a tween deck",
-    "visit": "GRATE528P"
+    "next": "Locate an opening to the hold independently of the crew spirals",
+    "visit": "GRATE528P",
+    "study": 563,
+    "kind": "No. 1 hold",
+    "observation": "The covered opening has no confirmed landing from either spiral."
   },
   {
     "id": "Orlop003",
@@ -23,8 +26,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Check hatch trunk and ladder stops before placing a tween deck",
-    "visit": null
+    "next": "Verify the height of the cargo plate above the crew passage and locate the ladder",
+    "visit": "HOLD2",
+    "study": 564,
+    "kind": "No. 2 hold",
+    "observation": "The cargo plate continues above the protected passage. Neither a ladder nor the vertical clearance has been established."
   },
   {
     "id": "Orlop004",
@@ -227,11 +233,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate the turbine escape to the working passage and resolve the obstructed cutaway",
+    "next": "Locate the exit to the working passage independently of the fitted store route and check for intermediate landings",
     "visit": "TURBINEEXIT",
     "study": 532,
     "kind": "Turbine escape",
-    "observation": "The escape is documented. The cutaway intersects the frame and stops short of the E Deck passage."
+    "observation": "The climb to E is documented. The ladder is fitted and the exit from the electrical store remains conjectural."
   },
   {
     "id": "Orlop022",
@@ -302,8 +308,11 @@
     "deck": "Hold",
     "survey": "No walking area",
     "pending": true,
-    "next": "Check hatch trunk and ladder stops before placing a tween deck",
-    "visit": null
+    "next": "Check the proposed ladder against the narrow tank top. The projected line leaves the hull.",
+    "visit": "HOLD1",
+    "study": 563,
+    "kind": "No. 1 hold",
+    "observation": "The projected ladder passes outside the hull before it reaches the tank top. Find an independent access detail."
   },
   {
     "id": "Hold003",

@@ -3,7 +3,7 @@
 <desc id="desc">Upper doors show no improvement. The lower doors save 407 bytes with a shared download, or 461 by embedding a shape in the bow file.</desc>
 <rect width="880" height="362" fill="#faf7ee"/>
 <g font-family="system-ui,sans-serif" fill="#173549">
-<text x="34" y="43" font-size="25" font-weight="650">Moving doors across nine regional files</text>
+<text x="34" y="43" font-size="25" font-weight="650">Moving doors · original nine-file comparison</text>
 <text x="34" y="74" font-size="17">Bytes saved compared with the best local option for each file</text>
 <path d="M272 117V293 M376 117V293 M480 117V293 M584 117V293 M688 117V293 M792 117V293" stroke="#a9b8bd"/>
 <g text-anchor="middle" font-size="16">

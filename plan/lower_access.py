@@ -45,7 +45,7 @@ for n in range(1,7):
     checks[f'Orlop{20-2*n:03}']=(535,'Coal storage',
         f'The model has two lower inspection pockets for bunker {n}. No walk at Orlop height is confirmed.')
 checks['Orlop020']=(532,'Engine gallery','The lower controls gallery is reachable. The upper wing platform still needs a measured section.')
-checks['Orlop021']=(532,'Turbine escape','The escape is documented. The cutaway intersects the frame and stops short of the E Deck passage.')
+checks['Orlop021']=(532,'Turbine escape','The climb to E is documented. The ladder is fitted and the exit from the electrical store remains conjectural.')
 checks['Hold020']=(540,'Port shaft escape','The port tunnel is isolated. Near N the passage lining blocks the trial route. At O the revised brine bank clears the trial casing. The intervening decks still have no proved opening.')
 checks['Lower002']=(541,'Cargo access','The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established.')
 checks['Hold003']=(541,'Cargo access','The No. 2 cover blocks the descent. The loading rules do not locate an independent crew door at sea.')
@@ -55,7 +55,12 @@ for key in ['Orlop027','Hold022']:
     checks[key]=(561,'Afterpeak tank','These elevations belong to one tank beneath the watertight G deck. Inspection access is unlocated.')
 for key in ['Lower001','Hold001']:
     checks[key]=(562,'Forepeak tank','Both slices lie below the dry Orlop store. No second deck is shown inside the tank. The inspection cover remains unlocated.')
-assert len(checks)==23
+checks['Orlop002']=(563,'No. 1 hold','The covered opening has no confirmed landing from either spiral.')
+checks['Hold002']=(563,'No. 1 hold','The projected ladder passes outside the hull before it reaches the tank top. Find an independent access detail.')
+checks['Orlop003']=(564,'No. 2 hold','The cargo plate continues above the protected passage. Neither a ladder nor the vertical clearance has been established.')
+visits['Hold002']='HOLD1'
+visits['Orlop003']='HOLD2'
+assert len(checks)==26
 
 data = []
 for key in original:

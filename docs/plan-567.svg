@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="670" viewBox="0 0 1140 670" role="img" aria-labelledby="title desc">
+<title id="title">Firemen’s passage and spiral foot</title>
+<desc id="desc">A trial floor 711 millimetres above the tank top instead of the present 1474 millimetres leaves the forward stair wall outside the ship. The current wall has only 67 millimetres of clearance.</desc>
+<rect width="1140" height="670" fill="#fffdf6"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#183848" font-size="18">
+<text x="40" y="49" font-size="30">Firemen’s passage   /   Can we lower the floor?</text>
+<text x="40" y="86">Left   ·   Heights above tank top</text>
+<text x="567" y="86">Right   ·   From centreline to starboard at station −11.73 m</text>
+<path d="M528 112V594" stroke="#bdc7c5" stroke-width="2"/>
+<path d="M51 544H487" stroke="#183848" stroke-width="5"/>
+<path d="M72 412V123H244V412Z" stroke="#106e68" fill="#e4ede9" stroke-width="3"/>
+<path d="M294 480V256H466V480Z" stroke="#9e4824" fill="#f8e6d9" stroke-width="3" stroke-dasharray="9 5"/>
+<g text-anchor="middle">
+<text x="158" y="153">Ceiling</text><text x="158" y="181">+4.674 m</text>
+<text x="158" y="355">Floor</text><text x="158" y="385">+1.474 m</text>
+<text x="158" y="445" fill="#106e68">Current fit</text>
+<text x="380" y="284">Ceiling</text><text x="380" y="312">+3.200 m</text>
+<text x="380" y="418">Floor</text><text x="380" y="449">+0.711 m</text>
+<text x="380" y="515" fill="#9e4824">28 in trial</text>
+<text x="265" y="580">Tank top   ·   −22.824 m</text>
+</g>
+<path d="M593 170V544H795L883 416L999 279L1067 170" fill="#e4ede9"/>
+<path d="M593 170V544" stroke="#7c8d91" stroke-width="2" stroke-dasharray="10 6"/>
+<path d="M593 544H795L883 416L999 279L1067 170" stroke="#183848" stroke-width="4" fill="none"/>
+<path d="M593 279H986V183" stroke="#106e68" stroke-width="5" fill="none"/>
+<path d="M593 416H986V279" stroke="#9e4824" stroke-width="4" stroke-dasharray="9 5" fill="none"/>
+<path d="M883 416L986 294V416Z" fill="#b6512b" opacity=".25"/>
+<path d="M986 165V150H999V165M986 150H912" stroke="#106e68" stroke-width="2" fill="none"/>
+<text x="604" y="156" fill="#106e68">67 mm inside at today’s floor</text>
+<text x="609" y="258">Spiral wall   ·   2.185 m out</text>
+<text x="609" y="397" fill="#9e4824">Trial floor   ·   763 mm lower</text>
+<path d="M883 427V466H986V427" stroke="#9e4824" stroke-width="2" fill="none"/>
+<text x="867" y="498" fill="#9e4824">574 mm outside</text>
+<text x="609" y="580">Fitted shell   ·   straight lines between samples</text>
+<text x="40" y="640" font-size="17">Independent scales. The trial tests an interpretation of the court section. The casing position remains unresolved.</text>
+</g></svg>

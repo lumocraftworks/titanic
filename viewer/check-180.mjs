@@ -63,6 +63,7 @@ for(const [i,[name,hand,a,b,l,r,s]] of nav.casing50.entries()){
      const X=hand*(across?(side==='low'?l:r):l+.10+(r-l-.20)*j/38)
      const S=across?a+.065+(b-a-.13)*j/38:side==='fore'?a:b
      if(side==='high'&&Math.abs(S-s)<.46)continue
+       if(id===304&&side==='fore'&&Math.abs(X+2.13)<.46)continue
      const half=side==='high'?.041:.037
      for(const sign of [-1,1]){
        const dx=across?sign:0,ds=across?0:sign
@@ -198,7 +199,7 @@ function circle(name,x,s,y,r,n){
 }
 for(const [zone,group,x,s,L,n] of [
  ['amidships','Pantry180',4.35,117.82,3.40,3],
- ['after','Shelf180',-1.4623,147.16,5.7846,5]
+ ['after','Shelf180',.135,147.16,2.59,5]
 ]){
  const key=zone+'.'+group
  for(let i=0;i<=n;i++){

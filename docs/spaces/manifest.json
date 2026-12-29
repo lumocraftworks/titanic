@@ -26517,7 +26517,9 @@
     "X1189",
     "X1210",
     "X1501",
-    "X1502"
+    "X1502",
+    "X1862",
+    "X1863"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -26552,7 +26554,8 @@
     "X1125",
     "X1126",
     "X1213",
-    "X1215"
+    "X1215",
+    "X1862"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -40136,7 +40139,8 @@
     "X166",
     "X169",
     "X200",
-    "X314"
+    "X314",
+    "X1863"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -92226,7 +92230,7 @@
     ]
    ],
    "width": 0.885,
-   "grade": "model · comparative E plate · fit inferred",
+   "grade": "Model only · store to alley conjectural · no clear swing on Plate IV",
    "id": "X1213"
   },
   {
@@ -104593,6 +104597,50 @@
    ],
    "width": null,
    "grade": "Plate V · shared room · fitted survey crossing"
+  },
+  {
+   "id": "X1862",
+   "kind": "door",
+   "name": "E Deck · Turbine casing to electrical store",
+   "spaces": [
+    "E064",
+    "E065"
+   ],
+   "points": [
+    [
+     "E",
+     146.84,
+     -2.13,
+     "E"
+    ]
+   ],
+   "width": 0.885,
+   "grade": "Plate IV · casing to electrical store · station and breadth fitted"
+  },
+  {
+   "id": "X1863",
+   "kind": "ladder",
+   "name": "Turbine inspection landing",
+   "spaces": [
+    "Hold018",
+    "E064"
+   ],
+   "points": [
+    [
+     "Hold",
+     143.23,
+     -1.08,
+     "ER"
+    ],
+    [
+     "E",
+     143.23,
+     -2.13,
+     "E"
+    ]
+   ],
+   "width": 0.68,
+   "grade": "Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved"
   }
  ]
 }

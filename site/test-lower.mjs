@@ -3,6 +3,9 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 const rows=JSON.parse(readFileSync('docs/spaces/lower-access.json'))
+for(const row of rows.filter(r=>r.pending)){
+ assert(Number.isInteger(row.study)&&row.observation?.length,row.id)
+}
 const browser=await chromium.launch()
 try{
  for(const width of [375,1200]){
@@ -12,12 +15,17 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+6)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+7)
   assert.equal(await page.locator('li').filter({hasText:'Hold003'}).locator('a[href="../explore/?start=GRATE546"]').count(),1)
   for(const [study,start,n] of [[559,'HATCH559',1],[561,'PEAK561',2],[562,'FOREPEAKORLOP',2]]){
     const group=page.locator('li').filter({has:page.locator('a[href="./?s='+study+'"]')})
     assert.equal(await group.locator('a[href="../explore/?start='+start+'"]').count(),n)
   }
+  const turbine=page.locator('li').filter({hasText:'Orlop021'})
+  for(const visit of ['TURBINEEXIT','TURBINE565']){
+    assert.equal(await turbine.locator('a[href="../explore/?start='+visit+'"]').count(),1)
+  }
+  assert.equal(await turbine.locator('a[href="./?s=565"]').count(),1)
   const shaft=page.locator('li').filter({hasText:'Hold020'})
   assert.equal(await shaft.locator('a[href="./?s=557"]').count(),1)
   assert.equal(await shaft.locator('a[href="./?s=552"]').count(),1)
@@ -42,7 +50,7 @@ try{
     assert.equal(await page.locator('li:visible').count(),rows.filter(match).length)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
-  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2]]){
+  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2],['No. 1 hold',563,2],['No. 2 hold',564,1]]){
     await page.getByRole('button',{name:new RegExp('^'+label)}).click()
     assert.equal(await page.locator('li:visible').count(),n)
     assert.equal(await page.locator('li:visible a[href="./?s='+study+'"]').count(),n)

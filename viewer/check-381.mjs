@@ -28,9 +28,10 @@ function up(x,s,a,b){
 const cap=q.keel+13.55
 const bottom=q.levels.ER
 const link=n=>atlas.links.find(l=>l.id==='X'+n)
+const aperture565=(x,s)=>x> -1.46&&x< -.38&&s>142.76&&s<143.64
 function column(x,s){
  const r=up(x,s,bottom+.08,z+1.98)
- for(const y of [cap,cap+.11])assert(r.some(([id,h])=>id==='after.PlantFrames.chalk'&&Math.abs(h-y)<.001))
+ for(const y of [cap,cap+.11])assert.equal(r.some(([id,h])=>id==='after.PlantFrames.chalk'&&Math.abs(h-y)<.001),!aperture565(x,s))
  return r.filter(([id,h])=>!(id==='after.PlantFrames.chalk'&&Math.min(Math.abs(h-cap),Math.abs(h-cap-.11))<.001))
 }
 let change=0,beam=0,blocked=0
@@ -39,7 +40,8 @@ for(let i=-14;i<=14;i++)for(let j=0;j<14;j++){
  const r=column(x,s)
  if(r.some(([id])=>id.startsWith('after.Change68.')))change++
  if(r.some(([id])=>id==='after.PlantFrames.port'))beam++
- if(r.length)blocked++
+ // Preserve the old lower machinery test separately from the E landing.
+ if(r.some(([id,h])=>!id.includes('.Rise565.')&&h<cap))blocked++
 }
 assert.deepEqual({change,beam,blocked},{change:142,beam:29,blocked:157})
 // Test a 700 by 800 mm vertical envelope, then the first transverse beam aft of L.
@@ -108,4 +110,4 @@ for(const sign of [-1,1])for(const y of [-1.67,1.67]){
    assert(up(sign*3.49,s+edge*.27,h+.03,h+.18).some(([n])=>n==='after.Eduction381.iron'))
  }
 }
-console.log(checks,'machinery checks, 406 capped columns, 255 trial columns, 15 beam contacts, 98 shaft sections and 6 service marks')
+console.log(checks,'machinery checks, 406 casing columns, 255 trial columns, 15 beam contacts, 98 shaft sections and 6 service marks')

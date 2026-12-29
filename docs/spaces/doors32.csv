@@ -1252,7 +1252,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1254,LowerLeaf,E Deck · Crew wash and sanitary room,-7.245,145.450,-10.348,X1501,E013 E064,Partial,"Walked in both directions, partition and fittings inferred"
 1255,LowerLeaf,E Deck · Third-class cabin forward of turbine store,7.640,143.160,-10.387,X1152,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
 1256,LowerLeaf,E Deck · Third-class cabin beside turbine store,7.640,145.800,-10.344,X1502,E019 E064,Partial,"Walked in both directions, partition and fittings inferred"
-1257,LowerLeaf,E Deck · Service store beside turbine casing,-4.485,147.980,-10.294,X1213,E014 E065,Partial,"Walked in both directions, partition and fittings inferred"
+1257,LowerLeaf,E Deck · Service store beside turbine casing,-4.485,147.980,-10.294,X1213,E014 E065,Partial,"Existing fit only, no clear door to working alley on Plate IV"
 1258,PlantGate,Bulkhead N,2.095,177.624,-21.350,X173,Hold019 Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
 1259,PlantGate,Bulkhead O,2.299,194.084,-21.350,X178,Hold021,Partial,"Inspection clearance raised, transverse offset from survey"
 1260,BunkerLeaf,Bunker 5 port,2.004,40.007,-21.350,X1503,Hold007,Partial,"Hinged bunker access, inspection recess and location inferred"
@@ -1631,3 +1631,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1633,LowerLeaf,E Deck · After starboard cabin bay,6.180,170.550,-10.040,,,Partial,"Walked in both directions, partition and fittings inferred"
 1634,LowerLeaf,E Deck · After starboard cabin bay,8.470,170.550,-10.053,,,Partial,"Walked in both directions, partition and fittings inferred"
 1635,LowerLeaf,E Deck · After starboard cabin bay,7.855,181.350,-9.919,,,Partial,"Walked in both directions, partition and fittings inferred"
+1636,LowerLeaf,E Deck · Turbine casing to electrical store,-2.130,146.840,-10.307,X1862,E064 E065,Partial,"Plate IV casing door, station and width fitted"

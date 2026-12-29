@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 390" role="img" aria-labelledby="title desc">
+<title id="title">B Deck door trials on one bridge download</title>
+<desc id="desc">Savings in bytes relative to the current file. Reusing only forward parts saves 286 bytes more than grouping both families.</desc>
+<rect width="940" height="390" fill="#f6f3eb"/>
+<g fill="#143448" font-family="system-ui,sans-serif">
+<text x="40" y="54" font-size="27" font-weight="600">Bridge region · upper deck file</text>
+<text x="40" y="91" font-size="19">Potential savings against the delivered 140,412 bytes</text>
+<path d="M280 125v177h540" fill="none" stroke="#61767c"/>
+<path d="M280 158h491.49" stroke="#20746c" stroke-width="34"/>
+<path d="M280 220h478.62" stroke="#4a6f8a" stroke-width="34"/>
+<g font-size="19">
+<text x="40" y="165">Forward parts alone</text>
+<text x="40" y="227">Both door families</text>
+<text x="40" y="289">Current file</text>
+<text x="792" y="165">10,922 B</text>
+<text x="792" y="227">10,636 B</text>
+<text x="294" y="289">0 B</text>
+<text x="40" y="352">Study 566 · One file charged once. Decoder cost excluded.</text>
+</g></g></svg>

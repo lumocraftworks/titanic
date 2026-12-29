@@ -1,7 +1,7 @@
 """E Deck access beside K and L. See docs/sprint50.md for plate registration."""
 from fittings import Parts
 from skin import zone
-import fittings180
+import fittings180,turbine565
 
 # Name, side, fore, aft, inner limit, outer lining, station, existing marker.
 BAYS=[
@@ -37,7 +37,8 @@ def fit(ctx):
         if not landing:w.side(l,a,b)
         # Only the forward room builds each shared partition.
         if not any(t[1]==hand and t[3:6]==(a,l,r) for t in BAYS):
-            w.end(a,l,r)
+            if ref==1213:turbine565.entrance(w)
+            else:w.end(a,l,r)
         w.end(b,l,r)
         lane=(6.85 if hand>0 else 5.78) if r<7 else (8.31 if hand>0 else 8.54)
         start=117 if r<7 and hand>0 else 148.1 if r<7 else 139.52 if hand<0 else 140.08
@@ -96,6 +97,11 @@ def fit(ctx):
         elif 'wash' in name:
             for t in [a+.51,b-.51]:
                 fittings180.basin(fixture('CasingBasin180',l+.48,t,.71,.8))
+        elif ref==1213:
+            turbine565.landing(w)
+            # Refit the conjectural open shelving clear of the casing swing.
+            d=fixture('Shelf180',-.135,a+.32,2.59,.45)
+            fittings180.rack(w,d,2.59,False)
         else:
-            d=fixture('Pantry180' if ref==1160 else 'Shelf180',(l+r)/2,a+.32,r-l-.26,.45)
+            d=fixture('Pantry180',(l+r)/2,a+.32,r-l-.26,.45)
             fittings180.rack(w,d,r-l-.26,ref==1160)

@@ -31,7 +31,7 @@ const graph=JSON.parse(readFileSync('docs/spaces/paths37.json'))
 let walks=0,tests=0,eyes=0,min=Infinity
 for(const [i,{key,n,path,view}] of covers318.entries()){
  const [,x,y,yaw,pitch,k]=view
- const [,,a,b,inner,H,u,v,off,r]=q.cargo37[n-1],z=q.levels[k]
+ const [,,a,b,inner,H,u,v,off,r]=q.cargo37[n-1],origin=floor(x,y,k)
  const sign=Math.sign(x),[U,V]=path.at(-1)
  const mouth=atlas.links.find(m=>m.id==='X'+(121+i))
  const trial=atlas.links.find(m=>m.id==='X'+(331+i))
@@ -51,14 +51,14 @@ for(const [i,{key,n,path,view}] of covers318.entries()){
  assert(stair>=0)
  assert.deepEqual([...exits],n===3?['Pipe']:key==='4P'?[stair]:[],key)
  for(const h of [1.15,1.65]){
-   const hit=ray([x,z+h,-y],[Math.sin(yaw),Math.tan(pitch),-Math.cos(yaw)],8)
+   const hit=ray([x,origin+h,-y],[Math.sin(yaw),Math.tan(pitch),-Math.cos(yaw)],8)
    assert(hit&&Math.abs(hit.point.x-sign*off)<=r+.05&&hit.point.z>=u-.05&&hit.point.z<=v+.05,
      [key,h,hit?.object.userData.name,hit?.point.x,hit?.point.z])
    eyes++
  }
  for(let j=-3;j<=3;j++)for(let p=-3;p<=3;p++){
-   const A=U+j*.08,B=V+p*.08
-   const limit=n===6?floor(2.80,-B,'i')+.254-z:H
+   const A=U+j*.08,B=V+p*.08,z=floor(A,-B,k)
+   const limit=n===6?floor(2.80,-B,'i')+.254-z:n===1?H+q.cargo563[0]:H
    const up=ray([A,z+.08,B],[0,1,0],limit)
    const down=ray([A,z+.08,B],[0,-1,0],.14)
    assert(up&&down&&Math.abs(down.point.y-z)<.002&&up.point.y-z>1.85&&up.point.y<z+limit-.04,[key,A,B,z,up?.point.y,down?.point.y,up?.object.userData.name])

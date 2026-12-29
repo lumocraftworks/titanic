@@ -551,7 +551,7 @@ X1152,Moving assembly,E,143.16,7.64,Third-class cabin forward of turbine store,E
 X1160,Moving assembly,E,118.72,6.18,Service pantry,E017 E060,model · comparative E plate · fit inferred,1251,LowerLeaf,,No reflected match
 X1177,Moving assembly,B,56.67,-8.06,Forward Grand · forward lobby pair,B011 B014,model · 14b opening · fit inferred,1281 1282,GrandLobby GrandLobby,X1178,Matching families
 X1178,Moving assembly,B,56.67,8.06,Forward Grand · forward lobby pair,B011 B015,model · 14b opening · fit inferred,1285 1286,GrandLobby GrandLobby,X1177,Matching families
-X1213,Moving assembly,E,147.98,-4.4846,Service store beside turbine casing,E014 E065,model · comparative E plate · fit inferred,1257,LowerLeaf,,No reflected match
+X1213,Moving assembly,E,147.98,-4.4846,Service store beside turbine casing,E014 E065,Model only · store to alley conjectural · no clear swing on Plate IV,1257,LowerLeaf,,No reflected match
 X1222,Moving assembly,B,50.68,-3.71,Baize door · port,B006 B011,model · 14b forward cabins · fit inferred,1091,ForwardLeaf,X1223,Matching families
 X1223,Moving assembly,B,50.68,3.71,Baize door · starboard,B007 B011,model · 14b forward cabins · fit inferred,1121,ForwardLeaf,X1222,Matching families
 X1224,Moving assembly,B,129.0,-3.96,After baize door · port,B022 B032,model · B Deck exhibit 14b · fit inferred,1127,MidLeaf,X1225,Matching families
@@ -1051,3 +1051,4 @@ X1856,Moving assembly,Orlop,176.85000610351562,4.0,Orlop · Starboard provision 
 X1857,Moving assembly,Orlop,174.52000427246094,5.460000038146973,Orlop · Refrigerated store,Orlop024,1911 Plate V · store crossing · fit and swings inferred,1623,LowerLeaf,,No reflected match
 X1858,Moving assembly,Hold,22.17639923095703,-1.7400000095367432,No. 3 reserve coal · port,Hold004 Hold005,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,1625,Reserve521,X1859,Matching families
 X1859,Moving assembly,Hold,22.17639923095703,1.7400000095367432,No. 3 reserve coal · starboard,Hold004 Hold005,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,1626,Reserve521,X1858,Matching families
+X1862,Moving assembly,E,146.84,-2.13,E Deck · Turbine casing to electrical store,E064 E065,Plate IV · casing to electrical store · station and breadth fitted,1636,LowerLeaf,,No reflected match

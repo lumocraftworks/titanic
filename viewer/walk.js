@@ -854,7 +854,14 @@ export function floor(x,y,level='W'){
    return lo==='ER'?h:base+h
  }
  if(level==='ER'&&s>footStart)return q.levels.ER+footRise*footFraction(s)
- if(level==='ER'||level==='EP'||['Baggage','Mail','Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
+ if(level==='ForeLower'){
+   const [,rim,axis]=q.cargo563,[,,,,,,u,v,,r]=q.cargo37[0]
+   // Ease the eye up over the final footfall before the square coaming.
+   // At the edge the viewer is already at board height in either direction.
+   const lift=rim*clamp(1+Math.min(s-u,v-s,r-Math.abs(x))/.21,0,1)
+   return q.levels.ForeLower+sheer(s)-q.camber*(2*axis/q.beam)**2+lift
+ }
+ if(level==='ER'||level==='EP'||['Baggage','Mail','Pipe','AftStore','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='U'&&s>nav.shelter362[0]&&s<=nav.shelter362[1])
@@ -946,6 +953,7 @@ export function zone(x,y,level='W'){
  }
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='A'&&x< -6.54&&x> -8.6&&s>63.69&&s<65.8)return 'A Deck · Port Grand vestibule'
+ if(level==='E'&&s>142.33&&s<146.84&&x< -1.46&&x> -2.9)return 'E Deck · Turbine inspection landing · fitted'
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'
  const peak=nav.lifts52.find(([,k,,u,t])=>level===k&&Math.abs(s-t)<2.4&&Math.abs(x)<2)
  if(peak)return peak[0]+' · inferred store'
@@ -1441,7 +1449,7 @@ export function ladderTrip(pos,to){
  const store=storeStep(pos)
  if(store||pos.level==='ER'||to.level==='ER'){
    const up=store?floor(to.x,to.y,to.level)>floor(pos.x,pos.y,pos.level):pos.level==='ER',low=up?pos:to,high=up?to:pos
-   const [foot,,station]=nav.escape51
+   const [foot,,station]=Math.abs(high.y+nav.escape565[2])<.3?nav.escape565:nav.escape51
    const [x,s]=store?nav.lifts52.find(([,k,h])=>k===low.level&&h===high.level).slice(3,5):high.level==='E'?[foot,station]:nav.ladders51
      .find(([,u,,v])=>Math.abs(u-high.x)<.5&&Math.abs(v+high.y)<.5).slice(1,3)
    const base=floor(x,-s,low.level),top=floor(high.x,high.y,high.level)
@@ -1506,7 +1514,7 @@ export function walk(pos,forward,right,yaw,seconds,multiplier){
    if(store&&dx*(store.x-pos.x)>0&&Math.abs(dx)>Math.abs(dy)&&step>0&&
       floor(pos.x,pos.y,pos.level)>floor(store.x,store.y,store.level))return store
    // Only a deliberate approach into the opening starts a descent.
-   if(pos.level==='E'&&dx>Math.abs(dy)&&step>0&&pos.x>nav.escape51[1]+.045){
+   if(pos.level==='E'&&dx>Math.abs(dy)&&step>0&&pos.x>(Math.abs(pos.y+nav.escape565[2])<.3?nav.escape565:nav.escape51)[1]+.045){
      const to=ladder(pos)
      // A store ladder foot can also be on E. Only the engine
      // escape head should start a descent in this direction.
@@ -1529,8 +1537,8 @@ function storeStep(pos){
 export function ladder(pos){
  const store=storeStep(pos)
  if(store)return store
- const [foot,head,station]=nav.escape51
- if(Math.abs(pos.y+station)<.28){
+ for(const [foot,head,station] of [nav.escape51,nav.escape565]){
+   if(Math.abs(pos.y+station)>=.28)continue
    if(pos.level==='E'&&Math.abs(pos.x-head)<.32)return {x:foot,y:-station,level:'ER'}
    if(pos.level==='ER'&&Math.abs(pos.x-foot)<.15)return {x:head,y:-station,level:'E'}
  }
@@ -1562,6 +1570,8 @@ export function guidance(pos){
  if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Mail hold landing')return 'Forward down to the Orlop · turn outboard for the F Deck stair'
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(label.includes('Service store beside turbine casing'))return 'Forward to turbine casing · port door to working alley is conjectural'
+ if(label.includes('Turbine inspection landing'))return 'Forward and starboard to descend · aft to electrical store · fitted route'
  if(label==='A Deck · lounge deck pantry')return 'Starboard to the promenade · inboard to the stewards’ stair'
  if(label==='A Deck · aft cloakroom')return 'Return to the starboard promenade · no passage through the tank room'
  if(pos.level==='A'&&pos.x< -3.3&&pos.x> -8.65&&s>65.9&&s<75.4)
@@ -2015,3 +2025,7 @@ views.push(['G Deck · No. 6 hatch cover from port',-3.08,-197.436,Math.PI/2,-.4
 shortcuts.push('HATCH559')
 views.push(['G Deck · Landing above the afterpeak',-.51,-212.22,2.56,-.97,'i'])
 shortcuts.push('PEAK561')
+views.push(['Turbine room · Fitted ladder to E Deck',nav.escape565[0],-nav.escape565[2],Math.PI/2,.53,'ER'])
+shortcuts.push('TURBINE565')
+views.push(['E Deck · Turbine casing door',-2.13,-145.8,Math.PI,-.14,'E'])
+shortcuts.push('TURBINEDOOR565')

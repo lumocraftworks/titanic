@@ -69,6 +69,13 @@ for(const m of all)for(const o of [...seal,...(m.userData.name?.startsWith('bow.
  const pose=new Matrix4().copy(m.matrixWorld).invert().multiply(o.matrixWorld)
  if(!m.geometry.boundsTree.intersectsGeometry(o.geometry,pose))continue
  const wall=seal.includes(o),key=wall?'wall':'roof'
+ // No. 1 tank top terminates flush against the hold face of A.
+ if(m.userData.name==='shell.TankTop563.deck'){
+   assert(wall)
+   assert(Math.abs(new Box3().setFromObject(m).min.z-aft)<.00001)
+   assert(Math.abs(new Box3().setFromObject(o).max.z-aft)<.00001)
+   continue
+ }
  assert.equal(m.userData.name,wall?'bow.Seams.red':'bow.Butts.red')
  const line=new Line3()
  m.geometry.boundsTree.bvhcast(o.geometry.boundsTree,pose,{

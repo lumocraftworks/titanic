@@ -1,5 +1,5 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
-Stations and elevations use fixed ship coordinates rather than promenade sheer.
+At No. 1 the fitted decks and ribs follow the rising forward sheer.
 """
 import reserve521, frame204, cold208, provision516, cross519, refrigerator520
 from math import pi,sin,cos
@@ -15,8 +15,9 @@ def build(ctx):
     for no,k,a,b,inner,H,u,v,offset,r,lane in q.cargo37:
         z=q.levels[k]
         def breadth(s,h):
-            return Curve([(t,f(s) if start<s<end else 0) for t,start,end,f in ROWS])(z+h-q.keel)-.28
-        t=Parts(batches,'Hold'+str(no),zone((a+b)/2),(0,0,z))
+            base=deck(q.cargo563[2],s,k) if no==1 else z
+            return Curve([(t,f(s) if start<s<end else 0) for t,start,end,f in ROWS])(base+h-q.keel)-.28
+        t=Parts({} if no==1 else batches,'Hold'+str(no),zone((a+b)/2),(0,0,z))
         def wall(points,m='chalk'):
             t.add(m,[(x,-s,h) for x,s,h in points],[(0,1,2,3)])
         def beam(A,B,w,h,m='iron'):
@@ -41,9 +42,13 @@ def build(ctx):
                 end=min(V,reserve521.SEAM) if no==3 else V
                 assert end>U
                 nav['areas'].append([k,U,end,*sorted([hand*L,hand*(minwidth-margin)])])
-                wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
+                if no!=1:wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
                 # Horizontal hatch cover study, distinguished by an inset and rim.
-                if no==6 and u<=U and V<=v:
+                if no==1:
+                    pass  # paired decks and raised covers in hold563.finish
+                elif no==2:
+                    pass  # the full-width return crosses the crew passage below
+                elif no==6 and u<=U and V<=v:
                     wall([pt(r,U,H),side(U,H),side(V,H),pt(r,V,H)])
                 elif no==4 and hand<0:
                     provision516.roof(q,wall,pt,U,V,inner,sections[U][-1],sections[V][-1],H)
@@ -53,7 +58,7 @@ def build(ctx):
                     wall([side(U,h),side(V,h),side(V,j),side(U,j)])
                 if no==4:
                     cross519.inner_wall(wall,pt,hand,U,V,inner,H)
-                elif inner:
+                elif inner and no!=2:
                     h=q.crew37['height'] if k=='Cargo' else 0
                     wall([pt(inner,U,h),pt(inner,V,h),pt(inner,V,H),pt(inner,U,H)])
             for S in [a,b]:
@@ -69,11 +74,19 @@ def build(ctx):
                 if no==4 and hand<0:
                     head,foot,axis,half=provision516.edges(q)
                     if head<S<foot:opening=(axis,half)
-                frame204.frame(t,hand,S,heights,sections[S],inner,opening)
+                frame204.frame(t,hand,S,heights,sections[S],0. if no==2 else inner,opening)
             for U,V in zip(stations,stations[1:]):
                 h=H*.47
                 beam(side(U,h),side(V,h),.095,.127)
-            if offset or hand==1:
+            if no==1:
+                if hand==1:
+                    from hold563 import finish
+                    finish(ctx,t,stations,sections,H,u,v,r)
+            elif no==2:
+                if hand==1:
+                    from orlop564 import return_plate
+                    return_plate(t,stations,sections,a,b,H,u,v,r,inner,q.crew37)
+            elif offset or hand==1:
                 x=offset*hand
                 if no==6:
                     from hatch559 import cover

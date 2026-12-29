@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 835" role="img" aria-labelledby="title desc">
+<title id="title">The No. 3 hatch trial and the baggage flight survey</title>
+<desc id="desc">Left, a fitted hatch with two double doors and one single swing, separate from the existing displaced cover. Right, two landing turns join the offset test tracks on the baggage stair. Only the stair connects in the viewer.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}.heading{font-size:22px;font-weight:650}.title{font-size:30px;font-weight:700}
+.left{text-anchor:start}.small{font-size:14px}.rust{fill:#984422;font-weight:600}.green{fill:#076653;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.guide{stroke:#839699;stroke-dasharray:5 5}.gap{stroke:#984422;stroke-dasharray:8 5;stroke-width:3}.turn{stroke:#076653;stroke-width:5}.wall{stroke-width:4}.trial{stroke:#984422;stroke-width:4}
+</style>
+<rect width="1240" height="835" fill="#faf9f3"/>
+<text class="title left" x="39" y="52">No. 3 · Five door leaves and two landing turns</text>
+<text class="left" x="39" y="86">Study 568 · The hatch arrangement is a trial. The baggage stair and its landings are walkable.</text>
+<path class="guide" d="M651 115V796"/>
+<text class="heading left" x="39" y="137">Orlop · Plate V fit</text>
+<text class="left" x="39" y="168">Bow right · Port above · 74 units per metre</text>
+<rect x="131.5" y="199.45" width="270.6" height="451.1" fill="#dce8e9"/>
+<rect x="402.1" y="425" width="204.9" height="225.55" fill="#f7dfc1"/>
+<path class="gap" d="M274.2 206H544.9V644H274.2Z"/>
+<path class="wall" d="M607 192V679M131.5 199.45H209M335 199.45H402.1V524.9M402.1 588.54V650.55H335M209 650.55H131.5V199.45M402.1 425H607M402.1 650.55H607"/>
+<path class="guide" d="M80 425H402.1M209 199.45H335M209 650.55H335M402.1 524.9V588.54"/>
+<path class="guide" d="M209 262A62.6 62.6 0 0 0 271.6 199.45M335 262A62.6 62.6 0 0 1 272.4 199.45M209 588A62.6 62.6 0 0 1 271.6 650.55M335 588A62.6 62.6 0 0 0 272.4 650.55M338.5 588.54A63.64 63.64 0 0 1 402.1 524.9"/>
+<path class="trial" d="M209 199.45V262M335 199.45V262M209 650.55V588M335 650.55V588M402.1 588.54H338.5"/>
+<circle cx="336.75" cy="588.25" r="14" fill="none" stroke="#984422" stroke-width="2"/>
+<path d="M345 578L369 490H312"/>
+<text class="rust small" x="336" y="481">Tightest turn</text>
+<text x="203" y="345">No. 3</text><text x="203" y="369">hatch</text>
+<text class="small" x="476" y="479">Specie</text><text class="small" x="476" y="500">room</text>
+<text class="rust small" x="470" y="580">X292</text>
+<text x="608" y="185">C</text><text x="272" y="294">Port pair</text><text x="272" y="554">Starboard pair</text>
+<text x="482" y="317">Baggage</text>
+<text x="268" y="682">Mail side</text>
+<path class="gap" d="M39 731H94"/>
+<text class="left" x="111" y="737">Current cover · sides inset slightly for clarity</text>
+<path class="trial" d="M39 770H94"/>
+<text class="left" x="111" y="776">Trial leaves at 90° · no platform confirmed</text>
+<text class="heading left" x="691" y="137">Baggage stair · Survey tracks</text>
+<text class="left" x="691" y="168">Diagram of the walks · Spacing exaggerated</text>
+<text x="803" y="223">G Deck</text><text x="1093" y="223">Orlop</text>
+<rect x="844" y="242" width="202" height="182" fill="#dce8e9"/>
+<path class="guide" d="M844 242V424M1046 242V424"/>
+<path d="M792 265H1097M748 333H1141M792 401H1097"/>
+<path class="turn" d="M792 265V401M748 333H792M1097 265V401M1097 333H1141"/>
+<g fill="#076653">
+<circle cx="792" cy="265" r="6"/><circle cx="792" cy="333" r="6"/><circle cx="792" cy="401" r="6"/>
+<circle cx="1097" cy="265" r="6"/><circle cx="1097" cy="333" r="6"/><circle cx="1097" cy="401" r="6"/>
+</g>
+<text x="712" y="271">9.52</text><text x="712" y="339">9.64</text><text x="712" y="407">9.76</text>
+<text class="green left" x="691" y="464">The survey now follows the short turns at both ends.</text>
+<text class="left" x="691" y="496">The stair, opening and handrails are unchanged.</text>
+<path class="guide" d="M691 533H1196"/>
+<text class="heading left" x="691" y="577">The forward starboard corner</text>
+<text class="left" x="691" y="613">In 8,281 tested positions, the two leaves intersect</text>
+<text class="left" x="691" y="640">101 times using the hinge marks as read.</text>
+<text class="left" x="691" y="683">Moving the forward hinge of the pair aft by 178 mm</text>
+<text class="left" x="691" y="710">and narrowing the leaves gives a minimum projected</text>
+<text class="left" x="691" y="737">gap of 25 mm. The fitting remains provisional.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="670" viewBox="0 0 1140 670" role="img" aria-labelledby="title desc">
+<title id="title">No. 1 cargo levels and the starboard ladder projection</title>
+<desc id="desc">The Orlop and Lower Orlop have separate raised covers. Below them the projected ladder at 1.814 metres starboard strikes the hull before reaching the narrower inner bottom.</desc>
+<rect width="1140" height="670" fill="#fffdf6"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#183848" font-size="18">
+<text x="39" y="49" font-size="30">No. 1 hold   /   Where a straight descent would leave the hull</text>
+<text x="40" y="88">Across the ship at station −13.75 m   ·   Starboard to right</text>
+<path d="M55 135L100 241L139 347L196 472L275 574L297 617H337L359 574L438 472L495 347L534 241L579 135" fill="#e4ede9" stroke="#183848" stroke-width="4"/>
+<path d="M55 135H225V124H409V135H579" fill="none" stroke="#183848" stroke-width="7"/>
+<path d="M100 241H225V230H409V241H534M139 347H225V336H409V347H495" stroke="#0f736c" stroke-width="6" fill="none"/>
+<path d="M275 574H359" stroke="#0f736c" stroke-width="6"/>
+<path d="M317 105V617" stroke="#78878b" stroke-dasharray="10 6"/>
+<path d="M395 340V521" stroke="#a54c26" stroke-width="4" stroke-dasharray="7 6"/>
+<path d="M384 510l22 22m0-22l-22 22" stroke="#a54c26" stroke-width="4"/>
+<path d="M406 521H605V455H639" stroke="#a54c26" stroke-width="2" fill="none"/>
+<path d="M579 135H638M534 241H638M495 347H638M361 574H638" stroke="#879292" stroke-width="2"/>
+<text x="654" y="140" font-size="22">G   ·   Existing closure</text>
+<text x="654" y="238" font-size="22" fill="#0f736c">Orlop   ·   −15.135 m</text>
+<text x="654" y="266">Raised boards over the cargo inspection</text>
+<text x="654" y="343" font-size="22" fill="#0f736c">Lower Orlop   ·   −17.573 m</text>
+<text x="654" y="372">Walkable cover   ·   254 mm rise</text>
+<text x="654" y="445" font-size="22" fill="#a54c26">X331 meets shell at −21.603 m</text>
+<text x="654" y="475">1.814 m from centreline</text>
+<text x="654" y="565" font-size="22" fill="#0f736c">Tank top   ·   −22.824 m</text>
+<text x="654" y="594">0.966 m from centreline to shell</text>
+<g text-anchor="middle">
+<text x="254" y="190">Orlop002</text>
+<text x="254" y="294">Lower002</text>
+<text x="254" y="427">Hold002</text>
+</g>
+<text x="40" y="651" font-size="16">Diagrammatic hull between samples. Elevations refer to deck lines in model metres. No ladder is fitted.</text>
+</g></svg>

@@ -59,7 +59,9 @@ Object.assign(views,{
  544:'start=EN544',545:'start=EO545',546:'start=GRATE546',547:'start=CPORT',
  548:'start=EO545',549:'start=BRINE165',550:'start=ENS550',551:'start=EO551',552:'start=SHAFT122',553:'start=ENS550',554:'start=BAG529',
  555:'start=P4',556:'start=PARCEL530',557:'start=EO551',558:'start=EPORT501',559:'start=HATCH559',
- 560:'start=P4',561:'start=PEAK561',562:'start=FOREPEAKORLOP'
+ 560:'start=P4',561:'start=PEAK561',562:'start=FOREPEAKORLOP',
+ 563:'start=COVER1',564:'start=HOLD2',565:'start=TURBINE565',566:'start=BANGLE434',
+ 567:'start=HOLD1',568:'start=BAG529'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
@@ -93,7 +95,7 @@ const register=['reuse414','savings414','codec418','blocks426','blocks447','bloc
 writeFileSync(folder+'/reuse.html',readFileSync('site/reuse.html','utf8')
  .replace('/*register*/',()=>JSON.stringify(register).replaceAll('<','\\u003c')))
 
-for(const name of ['tables515','sightlines513','fixed525','dresser533','room538','mid547','lower547','dining555','combined560']){
+for(const name of ['tables515','sightlines513','fixed525','dresser533','room538','mid547','lower547','dining555','combined560','forward566']){
  writeFileSync(folder+'/'+name+'.csv',git('show','HEAD:docs/spaces/'+name+'.csv')+'\n')
 }
 const lower=git('show','HEAD:docs/spaces/lower-access.json')
