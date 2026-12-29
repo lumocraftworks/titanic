@@ -12,7 +12,7 @@ class Wing:
     def __init__(self,ctx,level,hand,head):
         self.q,self.nav,self.box,self.batches,self.deck,self.navface=ctx
         self.k,self.hand,self.head=level,hand,head
-        self.d={'U':'D','Bath':'F','h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
+        self.d={'U':'D','Bath':'F','Peak':'Orlop','h':'F','i':'G','l':'F','n':'G','f':'F','g':'G','m':'F','E':'E','N':'E'}[level]
     def x(self,u):return self.hand*u
     def bounds(self,l,r):return sorted((self.x(l),self.x(r)))
     def z(self,s):
@@ -133,6 +133,10 @@ class Wing:
             self.nav['obstacles'].append([self.k,last,stop,*self.bounds(r-.037,r+.037)])
             self.piece(last,stop,r-.037,r+.037,0,self.head)
             self.piece(last,stop,r-.051,r-.032,.015,.093,'iron')
+        elif self.k=='g' and self.hand<0 and name=='First-class baggage':
+            from baggage529 import entry
+            entry(self,a,b,l,r)
+            self.side(r,a,b)
         else:
             self.slab(a,b,l,r)
             self.side(r,a,b)

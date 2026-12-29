@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">G Deck to the forepeak store</title>
+<desc id="desc">At left a plan shows the route from the F ladder around the forward edge of the scuttle and back to the port approach. At right the section shows a nine-rung descent to the watertight Orlop above the closed trimming tank. Both diagrams show the fitted reconstruction.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.head{font-weight:650;font-size:22px}.big{font-weight:700;font-size:29px}.left{text-anchor:start}.small{font-size:14px}.green{fill:#076653;font-weight:600}.rust{fill:#984422;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.guide{stroke:#85969b;stroke-dasharray:5 5}.route{stroke:#076653;stroke-width:4}.wall{stroke:#984422;stroke-width:5}.iron{stroke:#19384a;stroke-width:4}
+</style>
+<rect width="1200" height="700" fill="#faf9f3"/>
+<text class="big left" x="38" y="51">Forepeak · The store above the trimming tank</text>
+<text class="left" x="38" y="85">Study 526 · Fitted ladder positions and inspection limits. Both drawings use metres at 120 units per metre.</text>
+<path class="guide" d="M594 116V644"/>
+<text class="head left" x="38" y="140">G Deck approach</text>
+<text class="left" x="38" y="170">Bow up · Port left · Station from forecastle break</text>
+<!-- x = 300 + 120*offset, y = 228 + 120*(station + 28.22) -->
+<rect x="76.8" y="228" width="446.4" height="232" fill="#d8efe4" stroke="#19384a" stroke-width="4"/>
+<rect x="76.8" y="460" width="446.4" height="67" fill="#f0dcc5"/>
+<path class="guide" d="M300 228V460"/>
+<rect x="186" y="336" width="112.8" height="112.8" fill="#fff" stroke="#076653" stroke-width="2"/>
+<path class="iron" d="M360 349V436M383 349V436M360 352H383M360 372H383M360 392H383M360 412H383M360 432H383M273 349V436M292 349V436M273 352H292M273 372H292M273 392H292M273 412H292M273 432H292"/>
+<path class="route" d="M338 392V284H132V392M217 277L204 284L217 291M124 375L132 388L140 375"/>
+<g fill="#076653"><circle cx="338" cy="392" r="6"/><circle cx="132" cy="392" r="6"/></g>
+<text class="green" x="236" y="267">−27.75</text>
+<text x="453" y="382">From F</text><text class="small" x="453" y="404">X1537</text>
+<text class="green" x="229" y="373">X210</text><text class="small" x="229" y="398">0.94 m</text><text class="small" x="229" y="419">square</text>
+<text class="small" x="132" y="422">−26.85</text>
+<path class="wall" d="M77 460H523"/>
+<text class="rust" x="300" y="488">Forward face of chain locker · −26.2868</text>
+<text class="small" x="300" y="511">The locker remains closed to visitors.</text>
+<text class="left" x="38" y="579">Walk forward 0.90 m, cross 1.72 m to port and turn aft.</text>
+<text class="left" x="38" y="606">Face starboard at the green dot on the left to descend.</text>
+<text class="left" x="38" y="633">The aft rim clears the locker partition by 56 mm.</text>
+<text class="head left" x="634" y="140">Section through X210</text>
+<text class="left" x="634" y="170">Looking forward · Station −26.85 · Crown omitted</text>
+<!-- x = 900 + 120*offset, y = 238 on G. -->
+<rect x="734.4" y="238" width="331.2" height="292.61" fill="#d8efe4"/>
+<rect x="734.4" y="540.81" width="331.2" height="64" fill="#dae7ef"/>
+<path d="M734.4 248.2V530.61M1065.6 248.2V530.61"/>
+<path fill="#19384a" style="fill:#19384a" d="M677 238H786V248.2H677ZM898.8 238H1123V248.2H898.8ZM734.4 530.61H1065.6V540.81H734.4Z"/>
+<text class="green" x="732" y="216">G Deck</text>
+<circle cx="732" cy="238" r="6" fill="#076653"/>
+<path class="route" d="M732 230H842.4V516M834 502L842.4 516L851 502"/>
+<path class="iron" d="M885.6 238V531M875 238H891M875 270.5H891M875 303H891M875 335.5H891M875 368H891M875 400.6H891M875 433.1H891M875 465.6H891M875 498.1H891"/>
+<text class="green" x="975" y="371">Dry store</text><text class="small" x="975" y="395">Orlop001</text>
+<text x="977" y="511">Watertight flat</text>
+<path d="M1109 238V530.61M1100 530.61H1118"/>
+<text transform="translate(1137 384) rotate(-90)">2.4384 m · fitted drop</text>
+<text x="900" y="579">Trimming tank · sealed</text>
+<text class="left" x="634" y="633">The dashed level on the historical section lies in the tank.</text>
+</svg>

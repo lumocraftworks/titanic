@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 744" role="img" aria-labelledby="title desc">
+<title id="title">No. 3 hold, baggage to mail</title>
+<desc id="desc">Bow right, port above. A stair descends in the port baggage room. The route passes through a centreline door into the mail room and turns forward of the starboard stair. A detail shows the leaf opening into mail from its forward hinge.</desc>
+<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006960"/></marker>
+ <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#c9c3b6" stroke-width="1.3"/></pattern>
+ <style>text{font-family:system-ui,sans-serif;fill:#193845;font-size:16px}.head{font-size:18px;font-weight:700}.note{font-size:14px}.accent{fill:#006960;font-weight:650}.outline{fill:none;stroke:#193845;stroke-width:3}.path{fill:none;stroke:#006960;stroke-width:3;marker-end:url(#arrow)}</style>
+</defs>
+<rect width="1120" height="744" fill="#faf8ef"/>
+<text x="42" y="49" style="font-size:27px;font-weight:700">530   /   The door between baggage and mail</text>
+<text x="42" y="80">No. 3 hold   ·   Orlop   ·   Bow to the right   ·   Stations in metres from the forecastle break</text>
+<path d="M42 101H1078M577 120V674M42 693H1078" stroke="#87999f"/>
+<text x="42" y="132" class="head">FITTED PLAN   ·   PORT ABOVE</text>
+<g transform="translate(0 23)">
+ <path fill="#dce7ee" d="M79 148H519V300H333V400H79Z"/>
+ <path fill="#d8ece4" d="M79 400H333V521H388V664H79Z"/>
+ <path class="outline" d="M202 400H333V300H519V148H79V664H388V521H333V400M79 400H202"/>
+ <path stroke="#dce7ee" stroke-width="5" d="M201 400H230"/>
+ <path stroke="#7a8d94" stroke-dasharray="5 5" d="M70 147V665M536 147V665"/>
+ <text x="69" y="174" text-anchor="end" class="note">D</text>
+ <text x="541" y="174" class="note">C</text>
+ <text x="100" y="190" class="head">Baggage</text>
+ <text x="100" y="214">Orlop004</text>
+ <path d="M431 199H461V258H431Z M431 209H461M431 219H461M431 229H461M431 239H461M431 249H461" fill="#fffdf6" stroke="#395569" stroke-width="1.7"/>
+ <text x="446" y="182" text-anchor="middle" class="note">From G</text>
+ <path class="path" d="M446 189V279H216V366"/>
+ <circle cx="216" cy="350" r="5" fill="#006960"/>
+ <text x="233" y="354" class="note accent">MAIL530</text>
+ <path d="M201 400A29 29 0 0 0 230 429" stroke="#ad6a36" stroke-dasharray="3 3" fill="none"/>
+ <path d="M230 400V429" stroke="#ad6a36" stroke-width="4"/>
+ <path class="path" d="M216 377V472H288V546"/>
+ <text x="94" y="390" class="note">Centreline</text>
+ <text x="104" y="431" class="accent">X1085</text>
+ <path d="M348 307H453V488H348Z" stroke="#8c8171" fill="url(#hatch)" stroke-dasharray="4 3"/>
+ <path d="M453 400H536V488H453Z" stroke="#8c8171" fill="url(#hatch)"/>
+ <text x="406" y="400" text-anchor="middle" class="note">Bunker</text>
+ <text x="406" y="420" text-anchor="middle" class="note">hatch</text>
+ <text x="494" y="449" text-anchor="middle" class="note">Specie</text>
+ <text x="409" y="539" class="note">1911 limits</text>
+ <text x="409" y="559" class="note">approximate</text>
+ <text x="100" y="463" class="note">Orlop005</text>
+ <path d="M79 521H185M258 521H333" stroke="#608780" stroke-dasharray="4 4"/>
+ <path d="M185 521H258V560H185Z M196 536V556M207 536V556M218 536V556M229 536V556M240 536V556M251 536V556M185 533H258" fill="#fffdf6" stroke="#395569" stroke-width="1.7"/>
+ <path class="path" d="M288 547H168"/>
+ <text x="233" y="583" class="note" text-anchor="middle">Up to G</text>
+ <text x="101" y="612" class="head">Mail room</text>
+ <text x="101" y="636">Orlop007</text>
+ <path d="M415 638V647M415 642H505M505 638V647" stroke="#193845" stroke-width="2"/>
+ <text x="460" y="629" text-anchor="middle" class="note">3 m</text>
+</g>
+<g transform="translate(32 0)">
+ <text x="585" y="132" class="head">X1085   ·   FORWARD HINGE</text>
+ <text x="585" y="163">Station 17.32 m   ·   Opens to starboard</text>
+ <path fill="#dce7ee" d="M590 188H1038V274H590Z"/>
+ <path fill="#d8ece4" d="M590 274H1038V472H590Z"/>
+ <path d="M590 274H730 M900 274H1038" stroke="#193845" stroke-width="12"/>
+ <path d="M730 274H900" stroke="#ad6a36" stroke-width="5" stroke-dasharray="6 4"/>
+ <path d="M735 274A160 160 0 0 0 891 439" fill="none" stroke="#ad6a36" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M891 278V439" stroke="#ad6a36" stroke-width="8"/>
+ <circle cx="895.6" cy="278" r="6" fill="#193845"/>
+ <path d="M876 393V418H906V393" fill="none" stroke="#193845" stroke-width="4"/>
+ <path class="path" d="M815 212V366"/>
+ <text x="606" y="221">Baggage</text><text x="606" y="450">Mail</text>
+ <text x="913" y="305" class="note">Pivot</text>
+ <text x="916" y="412" class="note">Handles</text>
+ <text x="585" y="512" class="head">WHAT THE PLAN SUPPORTS</text>
+ <text x="585" y="541">Plate V shows a swing between the two rooms.</text>
+ <text x="585" y="566">The dotted line in the mail room marks a survey</text>
+ <text x="585" y="589">boundary. There is no second door there.</text>
+ <text x="585" y="625" class="head">MODEL DIMENSIONS</text>
+ <text x="585" y="652">0.92 m between stops   ·   1.945 m beneath the head</text>
+</g>
+<text x="42" y="723" class="note">The Shipbuilder, June 1911, Plate V   ·   Joint Olympic and Titanic arrangement   ·   Stair courses, linings and door fittings are provisional.</text>
+</svg>

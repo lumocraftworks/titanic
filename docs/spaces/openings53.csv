@@ -543,7 +543,7 @@ X1081,Moving assembly,G,20.0,6.59,Sea post office,G015 G014,model · office entr
 X1082,Estimated access reservation,G,39.8578,7.97,No. 5 forward coal pocket,G023 G022,inferred,,,,No reflected match
 X1083,Moving assembly,G,125.79,-12.86,Engineer store,G038,model · comparative G store division · fit inferred,984,LowerLeaf,X1259,Matching families
 X1084,Moving assembly,G,148.45,-11.71,Dry stores,G042 G043,model · G plate · opening inferred,987,LowerLeaf,,No reflected match
-X1085,Estimated access reservation,Orlop,14.404,-4,Baggage hold,Orlop004 Orlop005,inferred,,,,No reflected match
+X1085,Moving assembly,Orlop,17.31999969482422,0.0,No. 3 baggage to mail room,Orlop004 Orlop005,Plate V · centreline swing · size and fittings inferred,1627,MailLeaf530,,Centreline
 X1087,Estimated access reservation,E,21.42,-0.5823000000000003,Forward service return,E087 E053,inferred,,,,No reflected match
 X1106,Moving assembly,E,139.55,-7.2446,Engine inspection landing,E013 E063,model · comparative E plate · fit inferred,1252,LowerLeaf,,No reflected match
 X1151,Moving assembly,E,142.58,-7.2446,Cooks’ quarters,E013 E064,model · comparative E plate · fit inferred,1253,LowerLeaf,,No reflected match

@@ -352,6 +352,7 @@ CrewBasin458,7816,446,446
 Detail.Stair.99,4225,445,445
 Galley.PlateBench,4955,445,445
 Shell / CrewLadder,3087,444,444
+Shell / BaggageFlight529,2838,440,440
 StairBerth484,7042,439,439
 SternBerth181,4734,439,439
 Detail.Stair.97,4183,437,437
@@ -443,6 +444,7 @@ Salon.Overmantel,8138,320,522
 Detail.Quadrant.Davit.07.-1,3044,319,319
 Detail.Tackle.Davit.03.1,5558,318,318
 FixedJamb.GrandSide,1688,318,814
+MailLeaf530,2242,318,318
 Detail.Tackle.Davit.11.-1,5733,317,317
 Cargo.3.P,11983,316,316
 Wheel144,4945,316,316
@@ -587,6 +589,7 @@ FixedJamb.ThirdFront,1098,213,213
 CafeReveal,757,209,209
 Detail.Stair.41,6952,208,208
 Detail.PipeClip.10,2536,206,206
+Shell / MailReturn530,1822,205,205
 FanExhaust,6912,204,204
 Salon.Bar,591,204,204
 GrandSide,5067,203,636
@@ -694,7 +697,6 @@ Detail.Tackle.Davit.15.1,5847,134,134
 Detail.Tackle.Davit.16.1,5823,134,134
 Shell / Baths.Electric bath,2136,134,134
 Shell / WatchLeaf,425,134,134
-Shell / iron,238637,133,133
 Shell / FanShaft,403,132,132
 Stewards.Cover,7071,130,130
 Detail.Whistle.2,4526,128,128
@@ -714,6 +716,7 @@ Detail.Controls.Cargo.3.P,26394,120,120
 Detail.Trellis,1165,120,120
 Shell / MailGuard518,2170,119,119
 Detail.Whistle.1,4538,118,118
+Shell / BaggageHold529,1548,116,116
 ServiceBox,1796,115,115
 Detail.Controls.Cargo.4.S,31898,114,114
 Detail.Stair.81,4472,114,114
@@ -761,7 +764,6 @@ Shell / Davit.13.-1,2165,89,89
 FixedJamb.ThirdRear,718,88,88
 Shell / Davit.15.1,2157,88,88
 Shell / Cargo.6.S,10497,86,86
-Shell / MailHold518,1489,86,86
 Shell / Davit.14.-1,2159,85,85
 Detail.DoorTrim.LeisureLeaf,7057,84,194
 Detail.Stair.71,4680,82,82
@@ -793,6 +795,7 @@ Shell / Gymnasium,2335,70,70
 Boat.03,4583,69,69
 Boat.06,4582,69,69
 Boat.14,4507,69,69
+Shell / BaggageGuard529,2523,69,69
 Boat.08,4601,68,68
 Boat.09,4548,68,68
 Detail.Stair.45,5063,68,68
@@ -841,6 +844,7 @@ Detail.Stair.59,24503,46,46
 FixedJamb.LampRoom,350,46,46
 Detail.Tackle.Davit.02.-1,5656,45,45
 FixedJamb.GrandService,332,45,45
+Shell / MailHold518,1668,45,45
 Detail.Quadrant.Davit.02.1,2901,44,44
 D326Washstand,12185,43,43
 FixedJamb.GymService,340,42,42
@@ -1173,7 +1177,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1246796,0,0
+Shell / chalk,1247908,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
@@ -1212,7 +1216,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,759334,0,0
+Shell / deck,760596,0,0
 Shell / DockLead75,556,0,0
 Shell / DoorLights,276,0,0
 Shell / EngineEnds,132,0,0
@@ -1445,6 +1449,7 @@ Grand.Centre.C,11827,-159,-159
 Detail.DoorTrim.B.FrontDoor,2675,-166,-166
 Racquets.Rail,12840,-167,-167
 Reading,681,-167,-167
+Shell / iron,238964,-173,-173
 TankIntake,4812,-174,-174
 ReturnPost278,1889,-178,-178
 Beam168,21407,-183,-183

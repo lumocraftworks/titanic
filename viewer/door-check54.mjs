@@ -26,7 +26,9 @@ for(const d of sys.leaves){
  const axis=(a,b=0)=>({x:d.x+a*d.us+b*d.ux,y:-d.s+a*d.ux-b*d.us,level})
  const side=dir=>{
    const p=axis(dir*.36)
-   if(d.gate521){
+   if(d.gate530){
+     if(p.x>0)p.level=d.across
+   }else if(d.gate521){
      // No. 3 opens across a transverse threshold beside the pipe tunnel.
      if(-p.y<21.82)p.level=d.across
    }else if(d.across&&Math.abs(p.x)>Math.abs(d.x))p.level=d.across
@@ -85,7 +87,7 @@ for(const d of sys.leaves){
 }
 useDoorCollision(null)
 assert.deepEqual(issues,[])
-assert.deepEqual(counts,{closed:1226,target:2452,released:1226,cross:2452})
+assert.deepEqual(counts,{closed:1227,target:2454,released:1227,cross:2454})
 console.log('Walkable door checks',counts)
 results()
 

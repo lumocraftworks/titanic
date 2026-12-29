@@ -23,13 +23,14 @@ for(const id of ['Lower001','Hold001']){
  assert.match(space(id).name,/trimming tank/)
 }
 assert.match(space('Orlop001').name,/chain locker/)
-for(const id of [210,211,212])assert.equal(link(id).kind,'proposed')
+assert.equal(link(210).kind,'ladder')
+for(const id of [211,212])assert.equal(link(id).kind,'proposed')
 for(const k of ['f','g']){
  assert(nav.areas.some(([l,a,b])=>l===k&&a===-28.22&&b===wall))
  assert(!clear(-1.22,24.42,k))
  assert(!nav.areas.some(([l,a,b])=>l===k&&a<atlas.bulkheads.A-.04&&b>wall))
 }
-// The store stops on G. Traverse the actual graph at the new opening.
+// Study 526 extends this route to the Orlop store, never below the tank roof.
 const node=graph.findIndex(([a,b,k])=>k==='g'&&Math.hypot(a/10-x,b/10-station)<.1)
 assert(node>=0)
 const visited=new Set([node])
@@ -37,7 +38,7 @@ for(const i of visited)for(const j of graph[i].slice(4))visited.add(j)
 assert([...visited].some(i=>graph[i][2]==='U'&&graph[i][0]===0&&graph[i][1]===-113))
 for(const [a,b,k,...rest] of graph)if(k==='g'&&b/10<atlas.bulkheads.A){
  assert(b/10<=wall+.05)
- for(const j of rest.slice(1))assert(['g','f'].includes(graph[j][2]))
+ for(const j of rest.slice(1))assert(['g','f','Peak'].includes(graph[j][2]))
 }
 
 const hull=[],all=[]

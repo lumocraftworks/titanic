@@ -24,6 +24,15 @@ export function evidence(place,d){
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
  const plateV=['The Shipbuilder · joint plan, Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up']
+ if(/^Orlop · Forepeak store|^Forepeak G stores/.test(title)){
+   add('Tank top','Hemming reached a dry storeroom on top of the tank. The intermediate scuttle and ladder positions are fitted. The tank remains sealed.',['Hemming · US inquiry','https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php'])
+ }
+ if(/^(G Deck · Baggage hold landing|Orlop · Baggage hold)/.test(title)){
+   add('Port stair','The inquiry describes a port stair from G Deck to the baggage hold. Its alignment, slope and lower floor height are estimates.',['British inquiry · Progress of flooding','https://titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php'])
+ }
+ if(/^(Orlop · (Baggage hold|Mail bags|Mail hold)|No[.]? 3 baggage to mail room)/.test(title)){
+   add('Mail room','The joint drawing shows a centreline door swinging into the mail room. The fit and hardware are estimates. No partition separates the mail functions.',plateV)
+ }
  if(/^(Orlop · (N bulkhead|Provision passage)|Cargo inspection · No. 5)/.test(title)){
    add('Refrigerator access','The inquiry records a door through N to the refrigerator spaces. Its exact height, lateral position and mechanism remain estimates.',['British inquiry · Watertight doors','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php'])
    add('Passage','The fitted return follows the provision spaces on the joint Olympic and Titanic drawing.',plateV)

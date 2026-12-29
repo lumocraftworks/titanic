@@ -371,3 +371,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [No. 3 reserve coal](sprint521.md) connects both aisles to the protected box. Retain the watertight tunnel and closed cargo covers. Confirm the side pocket doors independently.
 * [The forepeak ladder](sprint523.md) stays forward of the chain locker. Trace the lower store approach to the roof of the trimming tank. Keep the two tank reservations separate from walkable rooms.
 * [Fixed rail bases](sprint525.md) offer a small compressed saving. Compare decoder and transfer costs before changing any public downloads.
+* [Forepeak store](sprint526.md) reaches the top of the sealed trimming tank. Verify the G scuttle against yard plans.
+* [Port baggage stair](sprint529.md) descends to the baggage hold. Resolve the common floor height against the reported mail room datum and the No. 3 cargo roof.
+* [Baggage and mail](sprint530.md) connect through a centreline door on the joint plan. Seek a Titanic-specific drawing of the hatch and specie room access.
+* [Dressing tables](sprint533.md) have two reusable shapes. The measured saving depends on how many room files a visitor loads.

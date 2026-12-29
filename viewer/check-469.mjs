@@ -10,10 +10,10 @@ const eyes={
  175:[5.40,-31,.07,-20],176:[5.40,-29],
  184:[5.40,-39],185:[5.40,-36],
  195:[5.25,-68],198:[5.25,-69],
- 205:[6.1,42],214:[6.1,45],221:[6.1,-54]
+ 205:[6.1,42],214:[6.76,62,.01],221:[6.1,-54]
 }
 // Preserve the straight-bank trial as a dated comparison. Run the
-// unchanged baggage rooms live. Study 481 covers the eight replaced cuts.
+// baggage rooms live, with eye 214 on the new port landing. Study 481 covers the eight replaced cuts.
 const archive=readFileSync('docs/spaces/sightlines469.csv','utf8').trim().split('\n').slice(1)
 assert.equal(archive.length,11)
 for(const [i,[id,k,s,d,,,,rise]] of marks469.slice(0,8).entries()){

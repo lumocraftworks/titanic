@@ -197,7 +197,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ...nav.services52.map(([label,x,t],i)=>[['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79'][i],label+' · inferred',x,t,0,-.25,'E']),
  ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
  ['TANK','Pool tank inspection · inferred',12.77,49,0,-.15,'Bunker'],
- ...nav.lifts52.map(([name,k,h,x,s,u])=>[name.replace(' ','').toUpperCase(),name+' · inferred ladder',u,s,x>u?Math.PI/2:-Math.PI/2,-.73,h]),
+ ...nav.lifts52.filter(([,k])=>k!=='Peak').map(([name,k,h,x,s,u])=>[name.replace(' ','').toUpperCase(),name+' · inferred ladder',u,s,x>u?Math.PI/2:-Math.PI/2,-.73,h]),
  ...escapes.map(({id,label,base})=>[id,'Escape · '+label+' · cutaway',base.x,-base.y,0,-.18,base.level]),
  ['ENGINEEXIT','Engine room · E Deck ladder (inferred)',nav.escape51[0],nav.escape51[2],Math.PI/2,-.31,'ER'],
  ['HALL','Port refrigeration engines',-11.89,130.15,2.55,-.25,'ER'],
@@ -215,6 +215,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
  ['HOLD3','No. 3 · Reserve bunker inspection',1.63,20.91,0,.13,'Cargo'],
+ ['BAG529','G Deck · Port baggage stair down to Orlop',-7.06,9.64,Math.PI/2,-.82,'g'],
  ['MAIL518','G Deck · Post office down to mail hold',4.88,18.97,0,-.66,'g'],
  ['PROVISION516','G Deck · Port stair to Orlop provisions',-10.28,159.1,Math.PI,-.98,'i'],
  ['RETURN516','Orlop · Port stair up to G Deck',-10.28,162.35,0,.46,'AftStore'],
@@ -770,6 +771,12 @@ for(const [i,[,s,x,,label]] of nav.pantry325.entries()){
  views.push(['A Deck · '+label,x+1.8,-s,-Math.PI/2,-.12,'A'])
  shortcuts.push(i?'CLOAK325':'PANTRY325')
 }
+// Append the Orlop jump without renumbering the existing store starts.
+{
+ const [,,,x,s,u]=nav.lifts52.find(([,k])=>k==='Peak')
+ views.push(['Forepeak · inferred ladder to the Orlop store',u,-s,Math.sign(x-u)*Math.PI/2,-.73,'g'])
+ shortcuts.push('FOREPEAKORLOP')
+}
 export const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const {stair_offset:o,stair_width:w,stair_run:r,stations}=p
 const profile=[[-p.well_length,p.well_half_width],...stations]
@@ -836,6 +843,7 @@ export function floor(x,y,level='W'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
    const fraction=clamp(flight(level,x,s),0,1)
    // The lower landing is fixed. Apply sheer and camber only at the G end.
+   if(lo==='Baggage')return q.levels[lo]+fraction*(floor(end,-nav.stairs[level][3],hi)-q.levels[lo])
    if((lo==='AftStore'&&hi==='i')||(lo==='Mail'&&hi==='g'))return q.levels[lo]+fraction*(floor(nav.stairs[level][3],-end,hi)-q.levels[lo])
    const name=nav.stairs[level][0]
    const staff=lo==='f'&&hi==='E'&&u>=q.forwardGrade[1]
@@ -846,7 +854,7 @@ export function floor(x,y,level='W'){
    return lo==='ER'?h:base+h
  }
  if(level==='ER'&&s>footStart)return q.levels.ER+footRise*footFraction(s)
- if(level==='ER'||level==='EP'||['Mail','Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
+ if(level==='ER'||level==='EP'||['Baggage','Mail','Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='U'&&s>nav.shelter362[0]&&s<=nav.shelter362[1])
@@ -873,6 +881,10 @@ const branchEnds=Object.entries({...nav.branchReturns,...nav.bathSteps423})
 branchEnds.push(['first-class cabin alley',nav.postalEntry396],
                 ['Starboard maids and valets station',nav.staffReturn396])
 export function zone(x,y,level='W'){
+ if(level==='Peak')return 'Orlop · Forepeak store above the tank'
+ if(level==='Baggage')return 'Orlop · Baggage hold · partial fit'
+ if(level==='g'&&x< -6.68&&x> -7.45&&-y>9.16&&-y<10.12)return 'G Deck · Baggage hold landing'
+ if(level==='Mail'&&x<4.02)return 'Orlop · Mail bags and parcels · shared space'
  if(level==='Mail')return 'Orlop · Mail hold · partial fit'
  if(level==='g'&&x>4.38&&x<5.34&&-y>=18.34&&-y<=19.40)return 'G Deck · Mail hold landing'
  const s=-y,ax=Math.abs(x)
@@ -1331,7 +1343,7 @@ export function clear(x,y,level='W'){
      const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
      if(Math.abs(x)<pad+radius)return false
    }
-   const rail=nav.stairs[level][0]==='Mail handling'?.06:nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
+   const rail=['Baggage handling','Mail handling'].includes(nav.stairs[level][0])?.06:nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
    return Math.abs((cross?s:x)-X)<=span(level,t)-pad-rail&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
@@ -1347,6 +1359,11 @@ export function clear(x,y,level='W'){
 function step(pos,x,s){
  const level=pos.level??'W'
  let next=level
+ // The 1911 plan shows a centreline door aft of the bunker hatch.
+ if(Math.abs(s-17.32)<.46-pad){
+   if(level==='Baggage'&&pos.x<=0&&x>0)next='Mail'
+   if(level==='Mail'&&pos.x>=0&&x<0)next='Baggage'
+ }
  // Only the two D-end apertures lead into No. 3. Never change levels
  // beside the tunnel wall or from No. 2 through the C bulkhead.
  if(Math.abs(Math.abs(x)-1.74)<=.28&&s>=21.65&&s<22.32){
@@ -1535,6 +1552,11 @@ export function ladder(pos){
  return {x:Math.sign(pos.x)*x,y:-(s+dir*(top?-.66:.6)),level:top?low:high}
 }
 export function guidance(pos){
+ if(pos.level==='Peak')return 'Forepeak store · return by ladder to G · sealed tank below'
+ if(pos.level==='g'&&pos.y>26.28)return 'G Deck · pass forward of the hatch · port for Orlop, starboard for F'
+ if(pos.level==='Baggage')return 'Forward to the baggage stair · centreline door to the mail room'
+ if(pos.level==='Mail'&&pos.x<4.02)return 'Port door to baggage · forward then starboard to the postal stair'
+ if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Baggage hold landing')return 'Face starboard for the Orlop · forward for the G Deck door'
  if(pos.level==='Mail')return 'Return up the inclined ladder to the post office · cargo cover closed'
  if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Mail hold landing')return 'Forward down to the Orlop · turn outboard for the F Deck stair'
  const s=-pos.y,a=Math.abs(pos.x)
@@ -1962,3 +1984,7 @@ for(const [name,,,,,,,x] of nav.rooms357){
 }
 views.push(['E Deck · Port working passage by the aft third-class cabins',-5.78,-172.75,-.55,-.14,'E'])
 shortcuts.push('LANE393')
+views.push(['Orlop · Baggage to mail room',-1.68,-17.32,Math.PI/2,-.20,'Baggage'])
+shortcuts.push('MAIL530')
+views.push(['Orlop · Mail bags and parcels beside the baggage door',1.68,-17.32,-Math.PI/2,-.20,'Mail'])
+shortcuts.push('PARCEL530')

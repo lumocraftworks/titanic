@@ -733,6 +733,13 @@ links.append(dict(kind='ladder',name='Port engine inspection landing',width=.68,
 for label,x,t,u,s in nav['services52']:
     links.append(dict(kind='door',name=label,width=.885,points=[['E',s,u,'E']],grade='model · service space inferred'))
 for label,k,h,x,s,u in nav['lifts52']:
+    if label=='Forepeak Orlop':
+        old=links[209]
+        assert old['id']=='X210' and (k,h)==('Peak','g')
+        old.update(kind='ladder',name=label,width=.68,spaces=['Orlop001','G001'],
+                   points=[['Orlop',s,x,k],['G',s,u,h]],
+                   grade='Hemming · dry store over tank · scuttle and landing fitted')
+        continue
     d=dict(zip('LEfgCNhiU','CEFGCEFGD'))
     # The D landing replaces the former direct C to E descent. Keep
     # X1535 as a review reference so existing links never change IDs.
@@ -1827,6 +1834,40 @@ for leaf in sorted((o for o in nav['leaves'] if o.get('gate521')),key=lambda o:o
                       spaces=['Hold004','Hold005'],points=[['Hold',leaf['s'],leaf['x'],'Pipe']],
                       grade='Wilding Exhibit 4-a · reserve coal doors · size and swings fitted'))
 assert len(links)==1859
+# Preserve the separate uncertain X292 approach to the specie room.
+flight529,=[row for row in nav['stairs'] if row[0]=='Baggage handling']
+_,lo529,hi529,s529,toe529,head529,w529,axis529=flight529
+assert axis529=='x' and (lo529,hi529)==('Baggage','g')
+links.append(dict(id='X1860',kind='flight',name='Baggage handling',spaces=['G007','Orlop004'],
+                  points=[['G',s529,head529,hi529],['Orlop',s529,toe529,lo529]],width=w529,
+                  grade='British report · port baggage stair · course and position fitted'))
+# The overlapping mail functions have no drawn partition. Keep the two
+# IDs for research. The 4.02 m split marks the fitted inspection edge.
+for id530,a,b,l,r in [('Orlop004',6.6316,22.1764,-14,0),('Orlop005',9.30,22.1764,0,4.02),
+                       ('Orlop006',6.6316,9.30,0,4.02),('Orlop007',6.6316,22.1764,4.02,14)]:
+    # Fit the drawn 9.40 m return to the present X123 and X129 hatch axis.
+    count530=math.ceil((b-a)/1.5)
+    outline=[]
+    for i in range(count530+1):
+        s=a+i*(b-a)/count530
+        w=boundary('Orlop',s)
+        outline.append([round(s,4),max(l,-round(w,4)),min(r,round(w,4)),-16])
+    byid[id530].update(box=[a,b,l,r],strip=outline,grade='Plate V · fitted functional envelope')
+# X292 remains a proposal. Register the question over the reserved specie
+# room instead of placing its lower end in the newly traced mail room.
+specie530=links[291]
+assert specie530['id']=='X292' and specie530['kind']=='proposed'
+specie530.update(points=[['G',8,2],['Orlop',8,2]],name='Specie room access',
+                 grade='Unlocated · marker at centre of reservation · no route established')
+door530=links[1084]
+assert door530['id']=='X1085'
+leaf530,=[o for o in nav['leaves'] if o.get('gate530')=='X1085']
+door530.update(name=leaf530['label'],width=leaf530['w'],points=[['Orlop',leaf530['s'],leaf530['x'],'Baggage']],
+               grade='Plate V · centreline swing · size and fittings inferred')
+links.append(dict(id='X1861',kind='open edge',name='Mail room return',spaces=['Orlop005','Orlop007'],
+                  points=[['Orlop',14.92,4.02,'Mail']],width=None,
+                  grade='Plate V · shared room · fitted survey crossing'))
+assert len(links)==1861
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

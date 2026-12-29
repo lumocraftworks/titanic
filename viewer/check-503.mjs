@@ -1,5 +1,6 @@
+import {deliveryFixtures} from './pack-fixtures.mjs'
 // Offline price of restoring exact ranges inside a delivery file.
-// Measure complete files with furnace or passenger table templates.
+// Measure complete files using reusable templates.
 // Run after reuse414 --whole495. No trial buffer enters the viewer.
 import assert from 'node:assert/strict'
 import {brotliCompressSync,constants} from 'node:zlib'
@@ -10,10 +11,13 @@ import {packNormals} from './pack-normals.mjs'
 const concat=Buffer.concat
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const tables=process.argv.includes('--tables515'),fixed=process.argv.includes('--fixed525')
-assert(!(tables&&fixed))
-const masks=tables||fixed
-const familyName=fixed?'Fixed':tables?'PassengerTable':'Furnace92'
-const region=fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
+const dresser=process.argv.includes('--dresser533')
+assert([tables,fixed,dresser].filter(Boolean).length<=1)
+const embed=fixed||dresser
+const fixtures=dresser&&JSON.parse(readFileSync('dist/form/fixtures395.json'))
+const masks=tables||embed
+const familyName=dresser?'Dresser392':fixed?'Fixed':tables?'PassengerTable':'Furnace92'
+const region=dresser?'room-bridge-392-[0-9]':fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
 const pattern=new RegExp('^('+region+')[.]'+familyName+'[.][^.]+$')
 const groups=new Map(),seenFiles=new Map()
 const br=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
@@ -22,7 +26,8 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  if(family!==familyName)continue
  const source=readFileSync('dist/form/'+file+'.glb')
  // Follow reuse414. The bow is delivered with full precision normals.
- const b=file==='bow'?source:packNormals(source),items=[]
+ // Dresser detail travels in a room file after fixture selection.
+ const b=dresser?deliveryFixtures(file,source,fixtures[file]):file==='bow'?source:packNormals(source),items=[]
  const end=20+b.readUInt32LE(12)
  const doc=JSON.parse(b.toString('utf8',20,end))
  function read(id){
@@ -64,13 +69,24 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  assert.equal(used.size,items.length*3)
  groups.set(file,{items,b,original:+original,local:+local})
 }
-assert.equal(groups.size,fixed?5:tables?3:8)
+assert.equal(groups.size,dresser?4:fixed?5:tables?3:8)
 const samples=[],localBest=new Map()
-const rows=[(masks?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br'+(fixed?',embedded_shared_br,embedded_mixed_br':'')]
+const rows=[(masks?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br'+(embed?',embedded_shared_br,embedded_mixed_br':'')]
 // Stable bit order follows first occurrence in the registered files.
 const keys=[...seenFiles].filter(([,files])=>files.size>=2).map(([k])=>k)
-if(masks)assert.equal(keys.length,fixed?1:7)
-for(const minimum of masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]){
+if(masks)assert.equal(keys.length,dresser?26:fixed?1:7)
+function dresserMasks(){
+ // Price all singletons and pairs, then each possible addition to pair 192.
+ const sizes=[0,2**keys.length-1]
+ for(let a=0;a<keys.length;a++){
+   sizes.push(1<<a)
+   for(let b=0;b<a;b++)sizes.push((1<<a)|(1<<b))
+   if(a!==6&&a!==7)sizes.push(192|(1<<a))
+ }
+ return sizes
+}
+const trials=dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
+for(const minimum of trials){
  const db=new Map(),parts=[]
  let size=0
  for(const {items} of groups.values())for(const item of items)for(const block of blocks(item)){
@@ -134,23 +150,23 @@ for(const minimum of masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5
    }
    const refs=concat([header,...columns,...parts.filter((_,i)=>i%3===1),...parts.filter((_,i)=>i%3===2)])
    const after=br(concat([packed,refs]))
-   if(fixed)embedded.push(br(concat([packed,refs,dict])))
-   if(fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
-     samples.push({file:fixed?file+' mask '+minimum+(mixed?' mixed':' shared'):masks?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
+   if(embed)embedded.push(br(concat([packed,refs,dict])))
+   if(dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
+     samples.push({file:embed?file+' mask '+minimum+(mixed?' mixed':' shared'):masks?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
    restore(buf,refs,dict)
    assert(buf.equals(b))
    results.push(after)
   }
-  if(fixed&&!minimum)localBest.set(file,Math.min(local,...results))
-  const control=fixed?localBest.get(file):local
+  if(embed&&!minimum)localBest.set(file,Math.min(local,...results))
+  const control=embed?localBest.get(file):local
   benefit+=control-Math.min(control,...results)
-  rows.push([minimum,db.size,size,cost,file,original,local,...results,...(fixed?embedded:[])].join(','))
+  rows.push([minimum,db.size,size,cost,file,original,local,...results,...(embed?embedded:[])].join(','))
  }
  // A subset can save at most the sum of all positive differences.
  console.log(masks?'mask': 'minimum files','/ templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
 }
-const csv=rows.join('\n')+'\n',path=fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
-if(process.argv.includes(fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
+const csv=rows.join('\n')+'\n',path=dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
+if(process.argv.includes(dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
 else assert.equal(readFileSync(path,'utf8'),csv)
 console.log(rows.length-1,familyName,'file trials, both decoders byte-exact')
 

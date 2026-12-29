@@ -62,13 +62,17 @@ for ob in base+bow+well:
 batches={}
 from dining_profile import height as dining_height
 def face(section,mat,points):
+    # The Orlop store above the forepeak tank follows the full local
+    # sheer of G. The gradual fade below the hull decks is for machinery.
+    peak526=section=='peak526'
+    if peak526:section='shell'
     if section=='galley':
         section='shell'
         points=[(x,s,z+dining_height(cfg,s)-q.levels['d']) for x,s,z in points]
     v,f=batches.setdefault((section,mat),([],[]))
     f.append(tuple(range(len(v),len(v)+len(points))))
     # Carry full sheer and crown through the D landings and their slab undersides.
-    v.extend((x,-s,z+(sheer(s)-camber(x))*max(0,min(1,(z+17)/3.3))) for x,s,z in points)
+    v.extend((x,-s,z+(sheer(s)-camber(x))*(1 if peak526 else max(0,min(1,(z+17)/3.3)))) for x,s,z in points)
 from panels341 import panels
 def box(sec,m,x,s,z,w,l,h):
     for X,S,W,L,sides in panels(sec,m,x,s,w,l):
@@ -472,6 +476,10 @@ import refrigerator520
 refrigerator520.install(q,routes,batches)
 import reserve521
 reserve521.doors(q,routes,batches)
+import baggage529
+baggage529.install(q,routes,batches,deck_z)
+import mailreturn530
+mailreturn530.build(q,routes,batches)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308

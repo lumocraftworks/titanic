@@ -7,6 +7,10 @@ UPPER_A=(round(-22.6292-12*.3048,4),3.20)
 ENDS={'L':(-1.22,-.21,[-27.58,-27.12,-26.85],'LEfg',1.86),
       'C':(.49,-.55,[216.6,215.04,213.48],'CNhi',1.09)}
 
+# Study 526. X210, the store above the forepeak tank. Keep the forward
+# locker face and the watertight Orlop solid. Scuttle fit is inferred.
+PEAK526=(-.48,-1.40,-26.85,1.38,-27.75) # axis, approach, station, room half breadth, turn
+
 def panels(a,b,l,r,x,s):
     for u,v in [(a,min(b,s-.47)),(max(a,s+.47),b)]:
         if v>u:yield u,v,l,r
@@ -19,6 +23,7 @@ def build(q,nav,box,batches,deck,face):
     # Study 445. The collision bulkhead steps six 24-inch frames forward
     # over the chain locker. Lower A retains the fitted inquiry station.
     upper,half=UPPER_A
+    axis,port,scuttle,span,turn=PEAK526
     nav['peak445']=[upper,half]
     paths=nav['paths52']=[]
     lifts=nav['lifts52']=[]
@@ -55,14 +60,16 @@ def build(q,nav,box,batches,deck,face):
                 # Seal the landing walls against the 85 mm deck above.
                 wing.head=q.levels[hi]-q.levels[k]-.085
                 a,b=-28.22,upper
-                if i==2:t=-27.82
             if split:
                 assert t+.47<upper-.037
                 b=upper
                 wing.head=q.levels['U']-q.levels['E']-.085
             wing.area(a,b,-w,w)
             opening=.32 if fore and i==1 else X
-            for m,n,l,r in panels(a,b,-w,w,opening,t if i<2 else b+1):
+            centre=t if i<2 else b+1
+            if fore and i==2:
+                opening,centre=axis,scuttle
+            for m,n,l,r in panels(a,b,-w,w,opening,centre):
                 wing.piece(m,n,l,r,-.085,.085,'deck')
             for j in [-w,w]:wing.side(j,a,b)
             wing.end(a,-w,w)
@@ -72,10 +79,31 @@ def build(q,nav,box,batches,deck,face):
             wing.end(b,-breadth,breadth)
             lifts.append([name+' '+wing.d,k,hi,x,s,u])
             lead=-.69 if fore and i>=1 else U
-            paths.append([[x,s,k],[lead,s,k],[lead,t,k]])
+            if fore and i==2:
+                # Walk forward around the new scuttle. Crossing its rim
+                # directly from the F ladder would leave the visitor unsupported.
+                paths.append([[x,s,k],[x,turn,k],[port,turn,k],[port,scuttle,k]])
+            else:
+                paths.append([[x,s,k],[lead,s,k],[lead,t,k]])
             ladder(q,nav,box,k,hi,x,s,u)
     # Preserve the order of all prior shortcuts and ladder records.
     lifts.append(['Forepeak D','U','L',ENDS['L'][0],ENDS['L'][2][0],ENDS['L'][1]])
+
+    # The first seven records keep their indices. A short dry inspection
+    # landing ends at the Orlop flat and has no opening into the peak tank.
+    k='Peak'
+    a,b=-28.22,upper
+    def storebox(section,*args):
+        assert section=='shell'
+        box('peak526',*args)
+    store=Wing((q,nav,storebox,batches,deck,face),k,1,q.levels['g']-q.levels[k]-.085)
+    store.area(a,b,-span,span)
+    store.piece(a,b,-span,span,-.085,.085,'deck')
+    for edge in (-span,span):store.side(edge,a,b)
+    for edge in (a,b):store.end(edge,-span,span)
+    lifts.append(['Forepeak Orlop',k,'g',axis,scuttle,port])
+    paths.append([[axis,scuttle,k],[axis,turn,k],[.82,turn,k],[.82,scuttle,k]])
+    ladder(q,nav,storebox,k,'g',axis,scuttle,port)
 
 def ladder(q,nav,box,k,hi,x,s,u):
     nav['obstacles'].append([hi,s-.47,s+.47,x-.47,x+.47])

@@ -53,13 +53,19 @@ def build(ctx):
     # Local boundaries. Do not infer a connection to the specie room.
     wall(FORE,FORE+.06,INNER,OUTER,ceiling)
     wall(AFT-.06,AFT,INNER,OUTER,ceiling)
-    for l in [INNER,OUTER-.06]:
-        wall(FORE+.06,AFT-.06,l,l+.06,ceiling)
+    from mailreturn530 import A as return_fore
+    wall(FORE+.06,AFT-.06,OUTER-.06,OUTER,ceiling)
+    wall(FORE+.06,return_fore,INNER,INNER+.06,ceiling)
     # Narrow voids on the flanks of the enclosed flight are inaccessible.
     # Chamfered lower supports stay above the cargo roof.
     wall(A,B,L,4.445,ceiling)
     wall(A,B,5.315,R,ceiling)
     wall(B,B+.06,L,R,ceiling)
+    # Preserve the narrow boxed flank beside the mail flight. The new
+    # opening into the sorting aisle begins on either side of this bay.
+    from mailreturn530 import H as return_height
+    plate('chalk',A,B,INNER,INNER+.04,0,return_height)
+    plate('chalk',A,B,INNER+.04,L,0,ceiling)
     nav['obstacles'].append(['Mail',A,B,INNER,L])
     # Keep a continuous edge around the gap between the level lining
     # and the sloped G Deck. The aperture is open all the way to the top.

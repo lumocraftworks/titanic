@@ -105,6 +105,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  const rooms={E:leaves.filter(d=>d.across==='E'),e:leaves.filter(d=>d.family==='GrandService'),L:[...lamp],W:[...lamp,...leaves.filter(wellDoor)],T:leaves.filter(d=>(d.kind==='gym'||d.kind==='officer')),C:leaves.filter(d=>d.kind==='room'),B:leaves.filter(d=>d.kind==='suite'||d.kind==='wardrobe')}
  for(const d of leaves)if(['leisure','public'].includes(d.kind))(rooms[d.level]??=[]).push(d)
  // The D-end leaves can be approached from both sides of the seam.
+ rooms.Mail=[...(rooms.Mail||[]),...leaves.filter(d=>d.gate530)]
  rooms.Cargo=[...(rooms.Cargo||[]),...leaves.filter(d=>d.gate521)]
  function blocks(x,s,level){return !!blockingLeaf(x,s,level)}
  function blockingLeaf(x,s,level){
@@ -213,7 +214,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate519&&!d.gate520&&!d.gate521)||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530)||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

@@ -1622,3 +1622,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1624,SaloonSlide,Orlop · N bulkhead,-1.219,177.739,-18.450,X174,Orlop022 Orlop025,Partial,"Inquiry · refrigerator door at N, size and offset secondary, travel fitted"
 1625,Reserve521,No. 3 reserve coal · port,-1.740,22.176,-21.350,X1858,Hold004 Hold005,Partial,"Plate V and Wilding, Exhibit 4-a · ordinary reserve doors, dimensions and swing fitted"
 1626,Reserve521,No. 3 reserve coal · starboard,1.740,22.176,-21.350,X1859,Hold004 Hold005,Partial,"Plate V and Wilding, Exhibit 4-a · ordinary reserve doors, dimensions and swing fitted"
+1627,MailLeaf530,No. 3 baggage to mail room,0.000,17.320,-16.300,X1085,Orlop004 Orlop005,Partial,"Plate V · baggage and mail centreline door, dimensions and hardware fitted"

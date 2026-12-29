@@ -420,8 +420,8 @@ X208,review,Forepeak access · see X1536,superseded centreline proposal · use f
 X208,review,Forepeak access · see X1536,superseded centreline proposal · use fitted ladder,,E001 F001,2,F,-27,0,
 X209,review,Forepeak access · see X1537,superseded centreline proposal · use fitted ladder,,F001 G001,1,F,-27,0,
 X209,review,Forepeak access · see X1537,superseded centreline proposal · use fitted ladder,,F001 G001,2,G,-27,0,
-X210,proposed,Forepeak access,inferred,,G001 Orlop001,1,G,-27,0,
-X210,proposed,Forepeak access,inferred,,G001 Orlop001,2,Orlop,-27,0,
+X210,ladder,Forepeak Orlop,Hemming · dry store over tank · scuttle and landing fitted,0.68,Orlop001 G001,1,Orlop,-26.85,-0.48,Peak
+X210,ladder,Forepeak Orlop,Hemming · dry store over tank · scuttle and landing fitted,0.68,Orlop001 G001,2,G,-26.85,-1.4,g
 X211,proposed,Forepeak access,inferred,,Orlop001 Lower001,1,Orlop,-27,0,
 X211,proposed,Forepeak access,inferred,,Orlop001 Lower001,2,Lower,-27,0,
 X212,proposed,Forepeak access,inferred,,Lower001 Hold001,1,Lower,-27,0,
@@ -568,8 +568,8 @@ X290,proposed,Forward accommodation stair,Inferred · F marker moved to alley ·
 X290,proposed,Forward accommodation stair,Inferred · F marker moved to alley · flight unlocated,,E053 F012,2,F,30,5.35,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,1,C,-27,0,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,2,B,-27,0,
-X292,proposed,Baggage service,inferred,,G008 Orlop006,1,G,11,2,
-X292,proposed,Baggage service,inferred,,G008 Orlop006,2,Orlop,11,2,
+X292,proposed,Specie room access,Unlocated · marker at centre of reservation · no route established,,G008 Orlop006,1,G,8,2,
+X292,proposed,Specie room access,Unlocated · marker at centre of reservation · no route established,,G008 Orlop006,2,Orlop,8,2,
 X293,flight,Stores service stair,model · comparative stair · fit inferred,1.12,G046 F061,1,G,159.51,-9.04,i
 X293,flight,Stores service stair,model · comparative stair · fit inferred,1.12,G046 F061,2,F,161.81,-9.04,l
 X294,proposed,Dynamo access,inferred,,G051 Orlop023,1,G,166,0,
@@ -1408,7 +1408,7 @@ X1081,door,Sea post office,model · office entrance inferred,,G015 G014,1,G,20.0
 X1082,door,No. 5 forward coal pocket,inferred,,G023 G022,1,G,39.8578,7.97,
 X1083,door,Engineer store,model · comparative G store division · fit inferred,0.825,G038,1,G,125.79,-12.86,i
 X1084,door,Dry stores,model · G plate · opening inferred,0.825,G042 G043,1,G,148.45,-11.71,i
-X1085,door,Baggage hold,inferred,,Orlop004 Orlop005,1,Orlop,14.404,-4,
+X1085,door,No. 3 baggage to mail room,Plate V · centreline swing · size and fittings inferred,0.94,Orlop004 Orlop005,1,Orlop,17.32,0.0,Baggage
 X1086,review,Former X1086 · inside forward bank,Love 006 · old estimate conflicts with printed cabin bank · no through route,,D065,1,D,18.33,-5.51,d
 X1087,door,Forward service return,inferred,,E087 E053,1,E,21.42,-0.5823,
 X1088,open edge,Crew galley return,model · 14b crew fit inferred,2.725,C004 C335,1,C,-6.46,-8.14,L
@@ -2208,3 +2208,6 @@ X1856,door,Orlop · Starboard provision vestibule,1911 Plate V · store crossing
 X1857,door,Orlop · Refrigerated store,1911 Plate V · store crossing · fit and swings inferred,0.92,Orlop024,1,Orlop,174.52,5.46,AftStore
 X1858,door,No. 3 reserve coal · port,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,0.94,Hold004 Hold005,1,Hold,22.1764,-1.74,Pipe
 X1859,door,No. 3 reserve coal · starboard,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,0.94,Hold004 Hold005,1,Hold,22.1764,1.74,Pipe
+X1860,flight,Baggage handling,British report · port baggage stair · course and position fitted,0.84,G007 Orlop004,1,G,9.64,-6.69,g
+X1860,flight,Baggage handling,British report · port baggage stair · course and position fitted,0.84,G007 Orlop004,2,Orlop,9.64,-4.72,Baggage
+X1861,open edge,Mail room return,Plate V · shared room · fitted survey crossing,,Orlop005 Orlop007,1,Orlop,14.92,4.02,Mail

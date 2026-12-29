@@ -488,7 +488,7 @@ G003,G,Greasers · starboard,sampled,g,2.93,-17.159
 G004,G,Third-class cabin · port outer forward and reserve,sampled,g,-7.1,2.606
 G005,G,No. 2 hatch clearance,void,,,
 G006,G,Third-class cabin · starboard outer forward,sampled,g,7.1,2.687
-G007,G,First-class baggage · port,sampled,g,-3.91,7.41
+G007,G,First-class baggage · port,sampled,g,-6.768,9.64
 G008,G,Bunker hatch and mail trunk,sampled,g,-2.832,7.09
 G009,G,First-class baggage · starboard,sampled,g,3.91,7.41
 G010,G,Squash racquets court,sampled,Racquet,-2.48,20.534
@@ -572,11 +572,11 @@ Hold019,Hold,Electrical generating room,sampled,ER,2.91,164.15
 Hold020,Hold,Shaft tunnel · port,sampled,ER,-4.5,178.3
 Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.871
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,
-Orlop001,Orlop,Forepeak store and chain locker,unconfirmed,,,
+Orlop001,Orlop,Forepeak store and chain locker,sampled,Peak,-0.48,-26.85
 Orlop002,Orlop,No. 1 cargo orlop,unconfirmed,,,
 Orlop003,Orlop,No. 2 cargo tween deck,unconfirmed,,,
-Orlop004,Orlop,Baggage hold,unconfirmed,,,
-Orlop005,Orlop,Mail bags and parcels,unconfirmed,,,
+Orlop004,Orlop,Baggage hold,sampled,Baggage,-4.4,9.64
+Orlop005,Orlop,Mail bags and parcels,sampled,Mail,0.188,17.32
 Orlop006,Orlop,Specie room,unconfirmed,,,
 Orlop007,Orlop,Mail sorting and handling,sampled,Mail,4.88,15.58
 Orlop008,Orlop,Transverse bunker 6,unconfirmed,,,

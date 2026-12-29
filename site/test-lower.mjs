@@ -13,6 +13,9 @@ try{
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
   assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length)
+  for(const [code,text] of [['FOREPEAKORLOP','Descend to the tank top'],['BAG529','Take the baggage stair'],['PARCEL530','Open the mail room door']]){
+    assert.equal(await page.locator('li a[href="../explore/?start='+code+'"]').textContent(),text)
+  }
   for(const row of rows)assert.equal(await page.locator('a[href="../explore/?review='+row.id+'"]').count(),1)
   for(const [n,label] of ['All','Isolated walks','Orlop','Hold','Lower'].entries()){
    await page.getByRole('button',{name:new RegExp('^'+label)}).click()

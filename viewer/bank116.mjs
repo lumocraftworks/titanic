@@ -105,7 +105,9 @@ export async function inspectBank(level,ids,regions,margin=.2){
   // After bank interiors are already sampled in check-108.
   if(level!=='n')for(let i=0;i<14;i++)for(let j=0;j<12;j++){
     const X=l+trim+(r-l-2*trim)*(i+.5)/14,S=a+trim+(b-a-2*trim)*(j+.5)/12
-    check(probe(['shell.deck'],X,S,probeHeight,0,0,-1),probeHeight,'floor')
+    const bottom=probe(['shell.deck'],X,S,probeHeight,0,0,-1)
+    if(id==='R36-232'&&X> -6.69&&X< -4.63&&S>9.16&&S<10.12)assert.equal(bottom,undefined,'port baggage stair aperture')
+    else check(bottom,probeHeight,'floor')
     // The brine door lintel in R36-224 starts at 2.013 m. Test its
     // underside here and sample the overhead on both sides of it.
     if(id==='R36-270'&&Math.abs(S-primary)<.045&&Math.abs(X-x)<.355){
