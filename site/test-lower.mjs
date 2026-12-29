@@ -12,7 +12,11 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+1)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+3)
+  const shaft=page.locator('li').filter({hasText:'Hold020'})
+  for(const visit of ['SHAFT122','EN543','BRINE165']){
+    assert.equal(await shaft.locator('a[href="../explore/?start='+visit+'"]').count(),1)
+  }
   for(const visit of ['ENGINEEXIT','CONTROLS72']){
     assert.equal(await page.locator('li').filter({hasText:'Orlop020'}).locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
