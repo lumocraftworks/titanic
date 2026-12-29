@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764" fill="#183244" font-family="system-ui,sans-serif" font-size="16">
+<title>The fresh-water tank and No. 3 lower cargo hatch</title>
+<desc>The old projected weather opening crosses the tank aft of bulkhead C by just under a metre. The revised lower cover starts beyond both the tank and the specie room. In section the tank continues over the sealed firemen's passage and the reserve coal space lies aft. The single door from the hatch remains a proposal.</desc>
+<rect width="1120" height="764" fill="#faf7ef"/>
+<text x="56" y="46" font-size="27" font-weight="700">No. 3 · why the lower cover moved aft</text>
+<text x="56" y="77">Bow left · metres aft of forecastle break · only the longitudinal scale is shared</text>
+<text x="116" y="116" font-weight="600">C</text>
+<text x="107" y="140">6.632</text>
+<text x="334" y="116" text-anchor="middle" font-weight="600">Tank ends</text>
+<text x="334" y="140" text-anchor="middle">8.460</text>
+<text x="445" y="116" text-anchor="middle" font-weight="600">Hatch</text>
+<text x="445" y="140" text-anchor="middle">9.400</text>
+<text x="663" y="116" text-anchor="middle" font-weight="600">Lower centre</text>
+<text x="663" y="140" text-anchor="middle">11.229</text>
+<text x="881" y="116" text-anchor="middle" font-weight="600">Aft edge</text>
+<text x="881" y="140" text-anchor="middle">13.058</text>
+<rect x="116" y="162" width="819" height="222" fill="#eee6d3"/>
+<rect x="116" y="162" width="218" height="222" fill="#b8dbe6"/>
+<rect x="216" y="194" width="118" height="158" fill="#e9b494"/>
+<rect x="445" y="194" width="436" height="158" fill="#b8dfd4" stroke="#175a54" stroke-width="3"/>
+<g stroke="#486273" stroke-dasharray="4 5" fill="none">
+<path d="M334 149V386M445 149V194M881 149V194M663 149V350"/>
+</g>
+<rect x="216" y="194" width="435" height="158" stroke="#a54925" stroke-dasharray="8 5" stroke-width="2.5" fill="none"/>
+<path d="M116 151V384M116 274H445M116 352H445" stroke="#183244" stroke-width="2.5" fill="none"/>
+<path d="M445 308V332" stroke="#faf7ef" stroke-width="5"/>
+<g stroke="#183244" stroke-width="2" fill="none" stroke-dasharray="4 3">
+<path d="M445 332L496 317M445 308Q483 308 496 317"/>
+</g>
+<text x="96" y="181" text-anchor="end">Port</text>
+<text x="96" y="376" text-anchor="end">Stbd</text>
+<text x="96" y="281" text-anchor="end">CL</text>
+<text x="243" y="184">Baggage above</text>
+<text x="275" y="226" text-anchor="middle" fill="#713c25" font-weight="700">0.989 m</text>
+<text x="275" y="248" text-anchor="middle" fill="#713c25">overlap</text>
+<text x="277" y="319" text-anchor="middle" font-weight="600">Specie room above</text>
+<text x="769" y="258" text-anchor="middle" font-size="18" font-weight="600">Lower cover</text>
+<text x="769" y="284" text-anchor="middle">closed</text>
+<text x="510" y="326">X292 proposal</text>
+<text x="388" y="377">Mail room above · starboard side</text>
+<path d="M116 411H165" stroke="#a54925" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="177" y="416" fill="#8d401e">Former projection from C Deck · 7.471–11.129 m</text>
+<rect x="700" y="400" width="34" height="16" fill="#b8dbe6"/>
+<text x="746" y="415">Tank below Orlop</text>
+<text x="56" y="468" font-size="21" font-weight="700">Longitudinal section on the centreline</text>
+<rect x="116" y="506" width="819" height="66" fill="#eee6d3"/>
+<rect x="116" y="506" width="218" height="66" fill="#b8dbe6"/>
+<rect x="116" y="572" width="819" height="116" fill="#dee6e8"/>
+<path d="M116 506H935M116 572H935M116 688H935M116 506V572M334 506V572" stroke="#294456" stroke-width="3" fill="none"/>
+<rect x="445" y="502" width="436" height="9" fill="#175a54"/>
+<text x="225" y="544" text-anchor="middle" font-weight="600">Fresh water</text>
+<text x="631" y="544" text-anchor="middle">Reserve coal or cargo above the crown</text>
+<text x="524" y="624" text-anchor="middle" font-size="20" font-weight="600">Firemen’s passage and pipe tunnel</text>
+<text x="524" y="651" text-anchor="middle">Continuous beneath the tank and the hold</text>
+<text x="955" y="510">−16.390 m</text>
+<text x="955" y="578">−18.080 m</text>
+<text x="955" y="694">−21.350 m</text>
+<text x="56" y="737">Plate V and court exhibit 14b · fitted levels · tank extends down on both sides of the passage</text>
+</svg>

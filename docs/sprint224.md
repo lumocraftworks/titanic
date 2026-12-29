@@ -17,3 +17,5 @@ Retain the circular covers and fit a stepped lip and six studs on each. On each 
 Open PLATE224 on the port wing. Look inboard at x −12.24 m and station 132.84 m. Move aft along the existing lane at x −11.89 m and repeat at station 137.78 m. Run `node viewer/check-224.mjs` against the exported machinery. Check both eye heights, raised text and border, each cover and cap and the six return walks at 1×, 3× and 6×. Repeat checks 209 and 217 to confirm the machinery footprint and throws remain clear.
 
 ![Hall maker’s plate from the port wing](views/review224/224-PLATE224.jpg)
+
+[Study 584](sprint584.md) revises the orientation of the Hall sets and traces the aisle along both sides of the machinery.

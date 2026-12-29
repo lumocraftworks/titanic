@@ -38,8 +38,10 @@ for(const [start,stop,u,v,fore,aft] of [[625,30,519,384,9.40,12.93],[814,217,710
 near(112*(D-C)/595,2.93)
 near((1118-908)*(D-C)/626,5.215)
 near(C-(1118-908)*(D-C)/626,1.417)
-near(9.30-front,1.8288)
-near((back+front)/2,9.30)
+near(q.hatchStations[2],9.30)
+near(front,9.40)
+near(back-front,12*.3048)
+near((back+front)/2-q.hatchStations[2],1.9288)
 let count=0
 for(const [l,n,s,m] of [[0,61,6.70,52],[-3,121,9.40,72]]){
  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
@@ -50,7 +52,7 @@ for(const [l,n,s,m] of [[0,61,6.70,52],[-3,121,9.40,72]]){
 }
 assert.equal(a.links[291].kind,'proposed door')
 assert.deepEqual(a.links[291].spaces,['Orlop005','Orlop006'])
-assert.deepEqual(a.links[291].points,[['Orlop',9.3,1.78]])
+assert.deepEqual(a.links[291].points,[['Orlop',front,1.78]])
 const scale=(D-C)/595
 near((293.5-242)*scale,1.35)
 near((326.5-242)*scale,2.21)
@@ -59,8 +61,8 @@ near((310-242)*scale,a.links[291].points[0][2])
 assert(a.links[291].spaces.includes('Orlop006'))
 console.log('556 · No. 3 and specie room floor band probes',count)
 const room=n=>a.spaces.find(o=>o.id==='Orlop00'+n)
-assert.deepEqual(room(6).box,[C,9.3,0,r])
+assert.deepEqual(room(6).box,[C,front,0,r])
 assert(room(6).strip.every(row=>row[2]===r))
-assert.deepEqual(room(7).returnBox,[C,9.3,r,4.02])
-for(const [s,l] of room(7).strip)assert.equal(l,s<=9.3?r:4.02)
-assert.equal(room(5).box[0],9.3)
+assert.deepEqual(room(7).returnBox,[C,front,r,4.02])
+for(const [s,l] of room(7).strip)assert.equal(l,s<=front?r:4.02)
+assert.equal(room(5).box[0],front)

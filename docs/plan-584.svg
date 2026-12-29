@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1024" viewBox="0 0 1280 1024" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#15394d" role="img" aria-labelledby="title description">
+<title id="title">Port engine-room walk and forward Hall drives</title>
+<desc id="description">The port flight leads forward to a turn across the head of the engine. A narrow service walk loops around the two Hall sets. Three fitted pillars stand inside the loop’s lower edge. A separate diagram shows no direct connection between platforms.</desc>
+<rect width="1280" height="1024" fill="#fcf9f3"/>
+<defs>
+ <g id="set">
+  <rect width="222" height="106" rx="5" fill="#e7d4ad" stroke="#78542c" stroke-width="2"/>
+  <path d="M44 0V106" stroke="#91501f" stroke-width="6"/>
+  <path d="M6 49H82M6 57H82" stroke="#76421f" stroke-width="5"/>
+  <path d="M48 24H112M48 82H112" stroke="#986b32" stroke-width="4"/>
+  <path d="M101 8H143V40H101ZM101 66H143V98H101Z" fill="#c59861"/>
+  <path d="M144 24H215M144 82H215" stroke="#986b32" stroke-width="13"/>
+ </g>
+ <g id="pillar"><circle r="12.5" fill="#fff6eb" stroke="#8d4828" stroke-width="2"/><circle r="7.75" fill="#8d4828"/></g>
+</defs>
+<text x="48" y="44" font-size="30" font-weight="bold">584   Port engine room</text>
+<text x="48" y="76">Fitted plan · machinery floor · metres aft from the model origin</text>
+<text x="1152" y="53" text-anchor="end" font-weight="bold">AFT →</text>
+<rect x="101" y="134" width="1051" height="657" fill="#edf0ec"/>
+<g fill="none" stroke="#234a5d" stroke-width="3">
+ <path d="M101 791V134H1152V791"/>
+ <path d="M351 134V791M601 134V791M851 134V791M1101 134V791" stroke-dasharray="5 6" opacity=".18" stroke-width="1"/>
+</g>
+<g text-anchor="middle">
+ <text x="101" y="121">K · 120.02</text><text x="351" y="121">125</text>
+ <text x="601" y="121">130</text><text x="851" y="121">135</text>
+ <text x="1152" y="121">L · 141.05</text>
+</g>
+<text x="125" y="318" font-weight="bold">PORT ↑</text>
+<text x="139" y="180">Orlop rooms above the two machines</text>
+<path d="M606 184V157H1130V184" fill="none" stroke="#416d92" stroke-width="3"/>
+<text x="671" y="182" fill="#315b81" text-anchor="middle">Pumps</text>
+<text x="906" y="182" fill="#315b81">Evaporators</text>
+<rect x="737" y="157" width="2" height="28" fill="#416d92"/>
+<use href="#set" x="631" y="234.5"/>
+<use href="#set" x="878" y="234.5"/>
+<path d="M674 230V194H609M921 230V194H856" fill="none" stroke="#8d4828" stroke-width="2"/>
+<g fill="#8d4828" text-anchor="end" font-size="16"><text x="603" y="198">131.49 m</text><text x="851" y="198">136.43 m</text></g>
+<path d="M1130 208V405" stroke="#394c5d" stroke-width="5"/>
+<text transform="translate(1183 393) rotate(-90)" fill="#415869">Aft guard</text>
+<path d="M541 736.75H232.5V355.5H1114.5V210.5H589V355.5" fill="none" stroke="#006763" stroke-width="7" stroke-linejoin="round"/>
+<path d="M416 728L396 737L416 746ZM223 554L232.5 533L242 554ZM454 346L474 355.5L454 365ZM1114.5 244L1105 265H1124ZM824 201L804 210.5L824 220Z" fill="#006763"/>
+<g fill="#006763" font-weight="bold">
+ <text x="273" y="331">Inner walk</text>
+ <text x="289" y="244">Outer walk</text>
+</g>
+<circle cx="617.5" cy="355.5" r="9" fill="#fff" stroke="#006763" stroke-width="5"/>
+<path d="M617.5 346V275H531" fill="none" stroke="#006763" stroke-width="2"/>
+<text x="522" y="282" text-anchor="end" font-weight="bold">HALL584</text>
+<use href="#pillar" x="375.2" y="382"/>
+<use href="#pillar" x="603.8" y="382"/>
+<use href="#pillar" x="832.4" y="382"/>
+<rect x="257.5" y="406" width="734.5" height="285" rx="6" fill="#d5e3e7" stroke="#648190" stroke-width="2"/>
+<path d="M375 399V436M604 399V436M832 399V436" stroke="#8d4828" stroke-width="2"/>
+<g text-anchor="middle" fill="#733d21">
+ <text x="375" y="460">125.50</text><text x="604" y="460">130.08</text><text x="832" y="460">134.65</text>
+ <text x="604" y="493">Three fitted pillars · 8.46 m to port</text>
+</g>
+<text x="305" y="553" font-weight="bold" font-size="23">Main reciprocating engine</text>
+<text x="305" y="594">The split wheels lie at the forward end of both Hall sets.</text>
+<text x="305" y="626">Wheel axes at stations 131.49 and 136.43 m.</text>
+<text x="305" y="658">The turn at 140.29 m leaves 60 mm on each side of a 420 mm body.</text>
+<g fill="#15394d">
+ <text x="598" y="744" font-weight="bold">Down from the control gallery</text>
+ <text x="125" y="777">Forward crossing · 122.65 m</text>
+</g>
+<g stroke="#006763" stroke-width="4"><path d="M415 718V755M435 718V755M455 718V755M475 718V755M495 718V755M515 718V755M535 718V755"/></g>
+<g stroke="#15394d" stroke-width="3"><path d="M1001 752V766H1101V752"/></g>
+<text x="1051" y="744" text-anchor="middle">2 m</text>
+<rect x="48" y="818" width="1184" height="172" rx="10" fill="#e2ebf0"/>
+<text x="81" y="859" font-weight="bold" font-size="24">Why the walk stays on the machinery floor</text>
+<text x="81" y="898">At gallery height, 381 cross-sections meet the gallery rail and a closed wing wall.</text>
+<text x="81" y="931">All lack a supporting plate at 8.15 m to port. The main engine also interrupts 236 of them.</text>
+<text x="81" y="964">The survey cannot locate a stair or doorway to the Orlop rooms above.</text>
+</svg>

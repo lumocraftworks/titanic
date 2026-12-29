@@ -46,7 +46,7 @@ def build(ctx):
                 # Horizontal hatch cover study, distinguished by an inset and rim.
                 if no==1:
                     pass  # paired decks and raised covers in hold563.finish
-                elif no==2:
+                elif no in (2,3):
                     pass  # the full-width return crosses the crew passage below
                 elif no==6 and u<=U and V<=v:
                     wall([pt(r,U,H),side(U,H),side(V,H),pt(r,V,H)])
@@ -58,7 +58,7 @@ def build(ctx):
                     wall([side(U,h),side(V,h),side(V,j),side(U,j)])
                 if no==4:
                     cross519.inner_wall(wall,pt,hand,U,V,inner,H)
-                elif inner and no!=2:
+                elif inner and no not in (2,3):
                     h=q.crew37['height'] if k=='Cargo' else 0
                     wall([pt(inner,U,h),pt(inner,V,h),pt(inner,V,H),pt(inner,U,H)])
             for S in [a,b]:
@@ -74,7 +74,7 @@ def build(ctx):
                 if no==4 and hand<0:
                     head,foot,axis,half=provision516.edges(q)
                     if head<S<foot:opening=(axis,half)
-                frame204.frame(t,hand,S,heights,sections[S],0. if no==2 else inner,opening)
+                frame204.frame(t,hand,S,heights,sections[S],0. if no in (2,3) else inner,opening)
             for U,V in zip(stations,stations[1:]):
                 h=H*.47
                 beam(side(U,h),side(V,h),.095,.127)
@@ -86,6 +86,11 @@ def build(ctx):
                 if hand==1:
                     from orlop564 import return_plate
                     return_plate(t,stations,sections,a,b,H,u,v,r,inner,q.crew37)
+            elif no==3:
+                if hand==1:
+                    from tank585 import fit
+                    fit(t,stations,sections,heights,breadth,q.crew37,
+                        frame204.DIVISIONS[2],a,b,u,v,r,inner)
             elif offset or hand==1:
                 x=offset*hand
                 if no==6:

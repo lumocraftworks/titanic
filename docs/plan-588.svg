@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 942" role="img" aria-labelledby="title desc">
+<title id="title">Ash ejectors serving stokeholds 7 and 8</title>
+<desc id="desc">A plan of the bank at F with four hopper circles, two in No. 4 to the left and two in No. 5 to the right. The No. 4 ladder and both inspection points remain clear. The two firing aisles flank the bunkers.</desc>
+<defs>
+<pattern id="coal" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#e5e7df"/><path d="M0 18L18 0" stroke="#bac6c7"/></pattern>
+<g id="hopper"><circle r="15" fill="#aa4726" stroke="#873414" stroke-width="2"/><circle r="10" fill="#fae4cc"/></g>
+<g id="ladder" stroke="#163748" stroke-width="2" fill="none"><path d="M-10 -12H10V12H-10ZM-10 -4H10M-10 4H10"/></g>
+<style>text{font:18px system-ui,sans-serif;fill:#163748}.h{font-size:31px;font-weight:700}.b{font-weight:700}.s{font-size:16px}.rust{fill:#973e21}.sea{fill:#00685c}.wall{stroke:#163748;stroke-width:5;fill:none}.axis{stroke:#476476;stroke-width:1.5;stroke-dasharray:8 6}.walk{fill:none;stroke:#00685c;stroke-width:4}.dim{stroke:#294859;stroke-width:1.5;fill:none}</style>
+</defs>
+<rect width="1200" height="942" fill="#fbf8f0"/>
+<text x="48" y="55" class="h">Four hoppers at F</text>
+<text x="48" y="92">588   /   Firing floor   ·   Port above   ·   Bow to the right →</text>
+<text x="62" y="150" class="b">No. 4   /   7</text><text x="328" y="150" class="b" text-anchor="middle">F</text><text x="510" y="150" class="b">No. 5   /   8</text>
+<rect x="52" y="176" width="565" height="658" fill="white"/>
+<path d="M235 176H445V202H420V284H445V728H420V810H445V834H235V810H260V728H235V284H260V202H235Z" fill="url(#coal)" stroke="#163748" stroke-width="4"/>
+<path class="wall" d="M328 176V834"/>
+<path d="M328 479H360V487H445V575H328Z" fill="#fff" stroke="#163748" stroke-width="3"/>
+<rect x="235" y="575" width="210" height="51" fill="#e2f3ec"/>
+<path d="M235 575H341M370 575H445M235 626H445" class="wall"/>
+<path class="axis" d="M52 506H617"/>
+<text x="66" y="493" class="s">Centreline</text><text x="341" y="542" class="s">Pump</text>
+<path class="walk" d="M199 236V780M485 236V780M199 601H485"/>
+<path class="walk" d="M282 601V702M282 601V524"/>
+<g fill="#00685c"><circle cx="282" cy="524" r="6"/><circle cx="282" cy="702" r="6"/><circle cx="199" cy="239" r="7"/><circle cx="485" cy="292" r="7"/></g>
+<path class="dim" d="M199 239L237 248M485 292L443 248"/>
+<use href="#hopper" x="237" y="248"/><use href="#hopper" x="443" y="248"/><use href="#hopper" x="237" y="764"/><use href="#hopper" x="443" y="764"/>
+<use href="#ladder" x="213" y="267"/><use href="#ladder" x="213" y="745"/>
+<text x="184" y="242" text-anchor="end" class="sea b">ASH588</text>
+<text x="501" y="296" class="sea b">ASH</text>
+<text x="66" y="608" class="s sea">Passage</text>
+<text x="66" y="751" class="s">Ladder</text><path class="dim" d="M136 745H192"/>
+<path d="M52 866H222M52 857V875M222 857V875" stroke="#163748" stroke-width="3"/>
+<text x="240" y="872" class="s">5 metres</text>
+<g transform="translate(666 0)">
+<text y="189" class="b rust">A.E.   /   Ash ejectors</text>
+<text y="225">Each pair serves its own boiler room.</text>
+<text y="252">The hoppers stand 7.60 m off centre.</text>
+<text y="279">The No. 4 pair moves forward from G.</text>
+<text y="349" class="b">Aft of F   /   No. 4</text>
+<text y="384">Station 58.6774 m. The current bunker</text>
+<text y="411">interval leaves the hoppers about 0.37 m</text>
+<text y="438">forward of the Plate V reading.</text>
+<text y="510" class="b">Forward of F   /   No. 5</text>
+<text y="545">Station 52.6342 m. The pump in the</text>
+<text y="572">small room beside the passage works</text>
+<text y="599">the ejectors on the firing floor.</text>
+<text y="669" class="b sea">Tested routes</text>
+<text y="704">The transverse walks pass both ladders.</text>
+<text y="731">The bunker doors remain in place.</text>
+<text y="758">The starboard pocket stops against</text>
+<text y="785">the new return behind the hopper.</text>
+</g>
+<path d="M48 891H1152" class="dim"/>
+<text x="48" y="922" class="s">The Shipbuilder, 1911, Plate V and Ash Hoists and Ejectors   ·   British inquiry, watertight compartments   ·   Halpern, Titanic’s Prime Mover</text>
+</svg>

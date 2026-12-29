@@ -25,8 +25,8 @@ const link=n=>atlas.links.find(l=>l.id==='X'+n)
 for(const n of [123,129])assert.equal(link(n).kind,'hatch')
 assert.equal(link(333).kind,'proposed')
 assert.equal(link(292).kind,'proposed door')
-assert.deepEqual(link(292).points,[['Orlop',9.30,1.78]])
-assert(!clear(1.78,-9.30,'Mail')&&!clear(1.78,-9.30,'Baggage'))
+assert.deepEqual(link(292).points,[['Orlop',9.40,1.78]])
+assert(!clear(1.78,-9.40,'Mail')&&!clear(1.78,-9.40,'Baggage'))
 for(const [name,l,r,a,b] of [
  ['specie',.01,w-.001,6.71,9.4],['hatch',-w,w-.001,9.4,13.0576],
  ['port',-3.339,-w,9.4,13.0576],['aft',-3.339,w-.001,13.058,13.419],
@@ -41,8 +41,9 @@ for(const h of [.50,1.16,1.84]){
 }
 const below=(x,s)=>ray(x,z-.01,s,0,-1,0,1.85)
 assert(near(below(1.78,9.30)[0].point.y,-16.39))
-assert(below(1.78,9.30).some(r=>near(r.point.y,-16.432)))
-assert(near(below(.3,11.18)[0].point.y,-18.0796))
+assert(!below(1.78,9.30).some(r=>near(r.point.y,-16.432)))
+assert(near(below(.3,11.18)[0].point.y,-16.39))
+assert(below(.3,11.18).some(r=>near(r.point.y,-16.432)))
 for(let j=0;j<303;j++){
  const s=6.72+j*.0503
  assert(below(.217,s).some(r=>r.object.userData.name==='shell.iron'&&near(r.point.y,-18.0796)))
@@ -112,7 +113,7 @@ for(const k of ['Baggage','Mail','Cargo',stairs]){
 console.log('568 · landing walks and connected samples',{walks,counts})
 for(const [k,[total,connected]] of Object.entries(counts))assert(total>0&&total===connected,[k,total,connected])
 assert(counts.Baggage[0]>=46&&counts[stairs][0]>=27)
-assert(counts.Mail[0]>=52&&counts.Cargo[0]>=116)
+assert(counts.Mail[0]>=52&&counts.Cargo[0]>=102)
 for(const [k,x] of [['Baggage',-44],['g',-70]])for(const s of [95,98]){
  const i=graph.findIndex(([u,v,l])=>u===x&&v===s&&l===k)
  assert(main.has(i),[k,x,s])

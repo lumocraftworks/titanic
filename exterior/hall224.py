@@ -47,7 +47,10 @@ def plate(d):
     word('ENGLAND',.281,.060,.061)
 
 def fittings(d):
-    plate(d)
+    # Keep the inferred plate on the outer service face and its lettering
+    # readable after the machinery is turned to match Plate VIII.
+    from fittings import Parts
+    plate(Parts(d.batches,d.name,d.section,d.origin))
     for hand in [-1,1]:
         # Retain both inspection covers and seat the added lips on their faces.
         for v in [-1.58,1.58]:

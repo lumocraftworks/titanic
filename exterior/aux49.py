@@ -131,16 +131,19 @@ def build(q,nav,batches):
     for number,a,b,mid,length,xs in nav['boilerBanks']:
         if number==1:continue
         c=b
-        s=c+.48
+        # Plate V at F. Stokeholds 7 and 8 face the same division.
+        x,s,pipe=5.86,c+.48,-.39
+        if number==4:x,s,pipe=7.60,a-.075,.39
+        if number==5:x,s=7.60,c+.075
         for hand in (-1,1):
-            d=item('AshEjector',hand*5.86,s,.94,1.02)
+            d=item('AshEjector',hand*x,s,.94,1.02)
             d.box('iron',0,0,0,.84,.84,.12,True)
             drum(d,0,0,.12,.49,.225)
             d.sweep('port',[[(r*cos(j*tau/16),r*sin(j*tau/16),h) for j in range(16)]
                             for h,r in [(.55,.17),(.93,.42),(1.02,.42),(1.02,.37),(.57,.125)]],True)
-            d.pipe('iron',[(0,0,.34),(0,-.39,.34),(0,-.39,2.63),
-                           (0,-.39,3.28),(hand*1.15,-.39,4.32)],.102,True,12)
+            d.pipe('iron',[(0,0,.34),(0,pipe,.34),(0,pipe,2.63),
+                           (0,pipe,3.28),(hand*1.15,pipe,4.32)],.102,True,12)
             for z in [1.27,2.5]:
-                d.rod('buff',(0,-.39,z),(0,-.39,z+.067),.15,True,16)
+                d.rod('buff',(0,pipe,z),(0,pipe,z+.067),.15,True,16)
         if number in [2,4,6]:
             direct('BallastBilge',-3.66,c-.47,12,18,14)

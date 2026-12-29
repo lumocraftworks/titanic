@@ -424,3 +424,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Follow [both gallery stairs](sprint581.md) between the engine floor and the control platform. Resolve the refrigeration compartment entrances separately.
 * Inspect the [No. 1 cover](sprint580.md) above the grating. Its four lights do not establish a cargo access route.
 * Compare the [joint rail and door measurements](sprint582.md) against independent downloads before changing delivery.
+
+## Studies 584–588
+
+* Follow the [port compressor circuit](sprint584.md) on the engine floor. Compare the starboard operating platform separately. The gallery still lacks a confirmed passage to the refrigeration rooms.
+* The [fresh water tank](sprint585.md) and the lower hatch now have separate footprints. Verify the tank height and the approaching threshold before opening the specie room.
+* Enter the [No. 5 pump room](sprint586.md) beside F. Keep No. 4 under review. The [ash ejectors](sprint588.md) belong on opposing faces here, where the casing and pipes still require a transverse section.
+* Use [whole-file machinery trials](sprint587.md) to compare the mounted equipment and account for the existing door and rail alternatives in the same files.

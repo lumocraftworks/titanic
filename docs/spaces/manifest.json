@@ -39114,8 +39114,22 @@
     "X1858",
     "X1859"
    ],
-   "grade": "plan envelope",
-   "group": "D038"
+   "grade": "Plate V · C tank, passage and reserve coal · limits fitted",
+   "group": "D038",
+   "tank585": {
+    "name": "Fresh water tank aft of C",
+    "walkable": false,
+    "stations": [
+     6.6316,
+     8.4604
+    ],
+    "levels": [
+     -21.35,
+     -16.39
+    ],
+    "passageHalfWidth": 0.76,
+    "passageCrown": -18.0796
+   }
   },
   {
    "id": "Hold005",
@@ -39307,16 +39321,16 @@
    "grade": "Plate V · coal both ends of room · face positions fitted",
    "group": "D038",
    "returnBox": [
-    53.3592,
+    52.5592,
     56.0092,
-    -12.9268,
-    2.044
+    -12.8604,
+    -0.785
    ],
    "aftBox": [
-    53.3592,
+    52.5592,
     56.0092,
     3.544,
-    12.9268
+    12.8604
    ]
   },
   {
@@ -39326,7 +39340,7 @@
    "kind": "M",
    "box": [
     41.3788,
-    53.3592,
+    52.5592,
     -14,
     14
    ],
@@ -39380,15 +39394,9 @@
      -22.5
     ],
     [
-     53.0831,
-     -12.904,
-     12.904,
-     -22.5
-    ],
-    [
-     53.3592,
-     -12.9268,
-     12.9268,
+     52.5592,
+     -12.8604,
+     12.8604,
      -22.5
     ]
    ],
@@ -39399,12 +39407,13 @@
     "X299",
     "X300",
     "X1517",
-    "X1518"
+    "X1518",
+    "X1869"
    ],
    "grade": "plan envelope",
    "group": "D038",
    "returnBox": [
-    53.3592,
+    52.5592,
     56.0092,
     2.044,
     3.544
@@ -41005,62 +41014,62 @@
    "name": "Mail bags and parcels",
    "kind": "H",
    "box": [
-    9.3,
+    9.4,
     22.1764,
     0,
     4.02
    ],
    "strip": [
     [
-     9.3,
+     9.4,
      0,
      4.02,
      -16
     ],
     [
-     10.7307,
+     10.8196,
      0,
      4.02,
      -16
     ],
     [
-     12.1614,
+     12.2392,
      0,
      4.02,
      -16
     ],
     [
-     13.5921,
+     13.6588,
      0,
      4.02,
      -16
     ],
     [
-     15.0228,
+     15.0784,
      0,
      4.02,
      -16
     ],
     [
-     16.4536,
+     16.498,
      0,
      4.02,
      -16
     ],
     [
-     17.8843,
+     17.9176,
      0,
      4.02,
      -16
     ],
     [
-     19.315,
+     19.3372,
      0,
      4.02,
      -16
     ],
     [
-     20.7457,
+     20.7568,
      0,
      4.02,
      -16
@@ -41089,7 +41098,7 @@
    "kind": "H",
    "box": [
     6.6316,
-    9.3,
+    9.4,
     0,
     3.048
    ],
@@ -41101,13 +41110,13 @@
      -16
     ],
     [
-     7.9658,
+     8.0158,
      0,
      3.048,
      -16
     ],
     [
-     9.3,
+     9.4,
      0,
      3.048,
      -16
@@ -41144,15 +41153,15 @@
      -16
     ],
     [
-     9.3,
+     9.4,
      3.048,
-     9.1105,
+     9.1291,
      -16
     ],
     [
-     9.3001,
+     9.4001,
      4.02,
-     9.1105,
+     9.1291,
      -16
     ],
     [
@@ -41224,7 +41233,7 @@
    "group": "D038",
    "returnBox": [
     6.6316,
-    9.3,
+    9.4,
     3.048,
     4.02
    ]
@@ -41406,16 +41415,16 @@
    "grade": "Plate V · coal both ends of room · face positions fitted",
    "group": "D038",
    "returnBox": [
-    53.3592,
+    52.5592,
     56.0092,
-    -13.5905,
+    -13.5635,
     2.044
    ],
    "aftBox": [
-    53.3592,
+    52.5592,
     56.0092,
     3.544,
-    13.5905
+    13.5635
    ]
   },
   {
@@ -41425,7 +41434,7 @@
    "kind": "M",
    "box": [
     41.3788,
-    53.3592,
+    52.5592,
     -14,
     14
    ],
@@ -41479,15 +41488,9 @@
      -16
     ],
     [
-     53.0831,
-     -13.5813,
-     13.5813,
-     -16
-    ],
-    [
-     53.3592,
-     -13.5905,
-     13.5905,
+     52.5592,
+     -13.5635,
+     13.5635,
      -16
     ]
    ],
@@ -41499,7 +41502,7 @@
    "grade": "plan envelope",
    "group": "D038",
    "returnBox": [
-    53.3592,
+    52.5592,
     56.0092,
     2.044,
     3.544
@@ -68099,6 +68102,48 @@
     "X1868"
    ],
    "grade": "Plate V · No. 3 pump room below coal · second machine position unresolved"
+  },
+  {
+   "id": "Hold026",
+   "deck": "Hold",
+   "name": "No. 5 auxiliary pump room",
+   "kind": "M",
+   "box": [
+    52.5592,
+    56.0092,
+    -0.785,
+    2.044
+   ],
+   "strip": [
+    [
+     52.5592,
+     -0.785,
+     2.044,
+     -22.5
+    ],
+    [
+     53.7092,
+     -0.785,
+     2.044,
+     -22.5
+    ],
+    [
+     54.8592,
+     -0.785,
+     2.044,
+     -22.5
+    ],
+    [
+     56.0092,
+     -0.785,
+     2.044,
+     -22.5
+    ]
+   ],
+   "access": [
+    "X1869"
+   ],
+   "grade": "Plate V and Barrett · stepped room below coal · steam valve location within room fitted"
   }
  ],
  "links": [
@@ -71256,12 +71301,12 @@
     ],
     [
      "Orlop",
-     9.3,
+     11.2288,
      0
     ]
    ],
    "width": 6.096,
-   "grade": "mouth modeled · lower reach inferred",
+   "grade": "Weather mouth · intermediate stations inferred · Orlop fitted separately",
    "length": 3.6576000000000004,
    "spaces": [
     "C011",
@@ -71507,17 +71552,17 @@
    "points": [
     [
      "Orlop",
-     9.3,
+     11.2288,
      0
     ],
     [
      "Hold",
-     9.3,
+     11.2288,
      0
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Plate V · lower cover fitted · no transfer",
    "spaces": [
     "Orlop005",
     "Hold004"
@@ -75071,7 +75116,7 @@
    "points": [
     [
      "Orlop",
-     9.3,
+     9.4,
      1.78
     ]
    ],
@@ -76021,12 +76066,12 @@
     ],
     [
      "Hold",
-     9.3,
+     11.2288,
      2.728
     ]
    ],
    "width": null,
-   "grade": "inferred",
+   "grade": "Proposed · separate projections · no ladder documented",
    "spaces": [
     "C011",
     "Hold004"
@@ -104945,6 +104990,25 @@
     ]
    ],
    "grade": "Plate V · passage swing at H · width and hinge fitted"
+  },
+  {
+   "id": "X1869",
+   "name": "Hold · No. 5 auxiliary pump room",
+   "kind": "door",
+   "width": 0.765,
+   "spaces": [
+    "Hold008",
+    "Hold026"
+   ],
+   "points": [
+    [
+     "Hold",
+     55.220001220703125,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "Plate V · passage swing at F · width and hinge fitted"
   }
  ]
 }

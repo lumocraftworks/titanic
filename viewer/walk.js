@@ -193,7 +193,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['CIRCULATOR','Turbine room · circulating pump and drive',4.06,143.14,2.27,.32,'ER'],
  ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,.53,'ER'],
  ['FEEDPUMP','Reciprocating room · main feed pumps',10.84,120.49,2.28,-.21,'ER'],
- ['ASH','No. 5 · ash ejector',-4.3,52.19,-2.42,-.22,'ER'],
+ ['ASH','No. 5 · ash ejector',-6.30,51.39,-2.335,-.36,'ER'],
  ...nav.services52.map(([label,x,t],i)=>[['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79'][i],label+' · inferred',x,t,0,-.25,'E']),
  ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
  ['TANK','Pool tank inspection · inferred',12.77,49,0,-.15,'Bunker'],
@@ -506,7 +506,8 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['COURT175','G Deck · Court side passage',-5.98,14.235,-Math.PI/2,-.13,'g'],
  ['HATCH176','G Deck · No. 2 hatch sleeping bay',4.145,1.75,Math.PI,-.22,'g'],
  ['PAIR177','Main feed pumps · Paired controls',10.66,121.665,1.571,-.28,'ER'],
- ['DRIVE217','Port wing · Hall bearings',-11.89,134.81,1.02,-.48,'ER'],
+ ['DRIVE217','Port wing · Hall bearings',-11.89,132.11,1.02,-.48,'ER'],
+ ['HALL584','Port wing · Inner machinery walk',-8.99,130.35,-2.34,-.24,'ER'],
  ['STERN216','E Deck · Aft approach',-4.27,206.52,-.14,-.15,'N'],
  ['BASIN214','C Deck · C-9 washstand',8.07,20.72,3.57,-.24,'C'],
  ['HINGE210','B Deck · B-97 upper berth supports',9.93,134.94,2.10,-.11,'B'],
@@ -1031,6 +1032,7 @@ export function zone(x,y,level='W'){
      s<split?'Forward shampoo room':'Aft shampoo room'
    return 'F Deck · '+label
  }
+ if(level==='ER'&&s>52.5942&&s<55.9392&&x>(s<55.02?-.51:-.75)&&x<2.004)return 'No. 5 auxiliary pump room · fitted'
  if(level==='ER'&&s>88.1414&&s<90.6864&&x>-.55&&x<2.004)return 'No. 3 auxiliary pump room · fitted'
  if(level==='ER'&&s>36.0206&&s<38.5656&&x>.32&&x<2.004)return 'No. 6 auxiliary pump room · fitted'
  if(level==='ER'&&s>106.4294&&s<108.9744&&x>-.47&&x<2.004)return 'No. 2 auxiliary pump room · fitted'
@@ -1580,6 +1582,7 @@ export function ladder(pos){
  return {x:Math.sign(pos.x)*x,y:-(s+dir*(top?-.66:.6)),level:top?low:high}
 }
 export function guidance(pos){
+ if(pos.level==='ER'&&pos.y< -52.5942&&pos.y> -55.9392&&pos.x>(pos.y> -55.02?-.51:-.75)&&pos.x<3.55)return pos.x<2.004?'Steam valve aft · ballast position under review':'No. 5 pump room to port · step aside for the outward swing'
  if(pos.level==='ER'&&pos.y< -88.1414&&pos.y> -90.6864&&pos.x>-.55&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump aft · forward ballast position under review':'No. 3 pump room to port · step aside for the outward swing'
  if(pos.level==='ER'&&pos.y< -36.0206&&pos.y> -38.5656&&pos.x>.32&&pos.x<3.55)return pos.x<2.004?'No. 6 auxiliary pump · coal overhead · return to starboard':'No. 6 pump room to port · keep right as the door opens'
  if(pos.level==='ER'&&pos.y< -106.4294&&pos.y> -108.9744&&pos.x>-.47&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump · return to the starboard passage':'No. 2 pump room to port · step aside for the outward swing'
@@ -1757,7 +1760,11 @@ export function guidance(pos){
  if(pos.level==='ER'){
    const [K,L,M]=q.plant.limits
    if(s<K)return 'Side doors in the transverse passages lead to bunkers · ladders beside the firing floors'
-   if(pos.x< -8&&s>130.10&&s<140.61)return 'Forward beside the compressor beds · pass outboard of the hotwell tanks'
+   if(pos.x< -8&&s>130.10&&s<140.61){
+     if(s>140.23)return 'Cross behind the after machine here · both aisles lead forward'
+     if(pos.x> -9.3)return 'Keep between the beds and pillars · turn to port at the aft rail'
+     return 'Walk forward to the pumps · the narrow turn behind the after machine leads inboard'
+   }
    if(s<(pos.x<0?130.10:134.25)&&a>8){
      if(s>123.10)return 'Walk forward along the pumps · turn inboard before the forward bulkhead'
      if(s<122.4)return 'Walk aft to the cross passage · turn inboard toward the engines'
@@ -2075,3 +2082,7 @@ views.push(['No. 1 · Four bullseyes above the cargo grating',1.60,11.58,0,-.476
 shortcuts.push('BULL580')
 views.push(['Engine room · after gallery stair',1.365,-130.85,Math.PI,.49,'ER'])
 shortcuts.push('EST581')
+views.push(['No. 5 pump room · side door at F',3.15,-55.22,-Math.PI/2,-.18,'ER'])
+shortcuts.push('PUMP586')
+views.push(['No. 4 · forward ash ejector',-7.84,-59.8124,.208,-.54,'ER'])
+shortcuts.push('ASH588')

@@ -22,9 +22,8 @@ X123,No. 3,F,F090,No. 3 hatch clearance,7.4712,11.1288,-3.048,3.048,estimated ve
 X123,No. 3,G,G007,First-class baggage · port,7.4712,11.1288,-3.048,-3,estimated vertical projection
 X123,No. 3,G,G008,Bunker hatch and mail trunk,7.4712,11.1288,-3,3,estimated vertical projection
 X123,No. 3,G,G009,First-class baggage · starboard,7.4712,11.1288,3,3.048,estimated vertical projection
-X123,No. 3,Orlop,Orlop004,Baggage hold,7.4712,11.1288,-3.048,0,estimated vertical projection
-X123,No. 3,Orlop,Orlop005,Mail bags and parcels,9.3,11.1288,0,3.048,estimated vertical projection
-X123,No. 3,Orlop,Orlop006,Specie room,7.4712,9.3,0,3.048,estimated vertical projection
+X123,No. 3,Orlop,Orlop004,Baggage hold,9.4,13.0576,-3.048,0,estimated vertical projection
+X123,No. 3,Orlop,Orlop005,Mail bags and parcels,9.4,13.0576,0,3.048,estimated vertical projection
 X124,No. 4,B,B045,Stores hatches and well approach · port,175.9,177.8812,-8.8632,-6.12,model mouth
 X124,No. 4,C,C052,Second-class covered promenade · port,175.9,177.8812,-8.8632,-8.85,estimated vertical projection
 X124,No. 4,C,C059,Stores hatch port,175.9,177.8812,-8.85,-6.12,estimated vertical projection

@@ -12,8 +12,9 @@ def services(q,nav,batches):
         for first,second in zip(banks,banks[1:]):
             n,_,b=first[:3]
             a=second[1]
-            from bunker574 import DEPTH
-            b+=DEPTH
+            from bunker574 import depth
+            span_forward=depth(n)
+            b+=span_forward
             assert abs(a-b-2.7432)<.001
             d=Parts(batches,'Sleeve80',zone(b),(x,b,z))
             r=.135+.025*(6-n)
@@ -24,8 +25,8 @@ def services(q,nav,batches):
             d.sweep('iron',[[(R*cos(tau*i/20),-s,4.32+R*sin(tau*i/20)) for i in range(20)]
                              for s,R in [(1.21,r),(1.61,r+.025)]],True)
             d.rod('iron',(0,-1.61,4.32),(0,-span-.11,4.32),r+.025,True,20)
-            d.rod('iron',(0,.11,4.32),(0,DEPTH+.11,4.32),r,True,20)
-            for station,R in [(b-DEPTH,r),(b,r),(a,r+.025)]:
+            d.rod('iron',(0,.11,4.32),(0,span_forward+.11,4.32),r,True,20)
+            for station,R in [(b-span_forward,r),(b,r),(a,r+.025)]:
                 nav['crossings80'].append([station,x,R])
                 collar(d,b-station,R)
         K=banks[-1][2]

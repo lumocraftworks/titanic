@@ -40,9 +40,9 @@ for(const [x,s] of nav.hall51){
      hit(sign*1.2,y,.488,normal,.144,'iron')
      hit(sign*1.2,y+.12,.375,normal,.133,'buff')
    }
-   for(const v of [1.01,1.74]){
+   for(const v of [-1.01,-1.74]){
      hit(sign*.56,v,1.65,[0,-1,0],.125,'buff')
-     hit(sign*.56,v+.08,1.65,[0,-1,0],.206,'iron')
+     hit(sign*.56,v-.08,1.65,[0,-1,0],.206,'iron')
      for(const side of [-1,1])hit(sign*.56+side*.108,v,1.65,[0,-1,0],.176,'buff')
    }
  }

@@ -1,5 +1,7 @@
 # Following the mail room forward to C
 
+[Study 585](sprint585.md) fits the tank below this approach and the lower cover beyond it. The closed starboard lining and the entire mail route remain in place.
+
 [Descend from the G Deck post office](https://rmstitanic.app/explore/?start=MAIL518). At the bottom, keep walking forward. The room continues past the side of No. 3 hatch to the wall at bulkhead C. Return aft on the outboard side or use the [existing baggage door](https://rmstitanic.app/explore/?start=PARCEL530) behind the hatch.
 
 ![Forward mail room with the lower stair landing, covered hatch and specie room](plan-577.svg)

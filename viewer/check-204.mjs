@@ -74,7 +74,7 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
      // At No. 1 the eye eases over the cover. Probe the physical surface.
      const plate=no===1?z+(s>u&&s<v&&lane<r?q.cargo563[1]:0):floor(h*lane,-s,k)
      eq(ray(deck,h*lane,s,plate+.115,0,0,-1),.115,[no,s,'floor'])
-     if((no===1||no===2||no===6)&&s>u&&s<v){
+     if((no===1||no===2||no===3||no===6)&&s>u&&s<v){
        assert.equal(ray(shell,h*lane,s,z+H-.12,0,0,1),undefined)
        eq(ray(shell,h*(r+.05),s,z+H-.12,0,0,1),.12,[no,s,'roof beside opening'])
      }else eq(ray(shell,h*lane,s,z+H-.12,0,0,1),.12,[no,s,'roof'])

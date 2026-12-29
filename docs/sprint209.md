@@ -23,3 +23,5 @@ On the opposite side of the turbine room, the [study 197](sprint197.md) suction 
 ![G Deck brine return tanks](views/review209/209-RETURN209.jpg)
 
 ![Distilling plant from the revised aisle position](views/review209/209-QUIGGIN172.jpg)
+
+[Study 584](sprint584.md) revises the orientation of the Hall sets and traces the aisle along both sides of the machinery.

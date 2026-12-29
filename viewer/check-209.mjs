@@ -42,12 +42,12 @@ for(const [i,[x,s,count,w]] of sets.entries()){
    surface('after.HallDuplex.port',x+u,s+v,z-.02,1,z)
  }
  for(const j of [-1,1]){
-   const X=x+j*.105,S=s+1.35
+   const X=x+j*.105,S=s-1.35
    surface('after.HallDuplex.iron',X,S,z+2.12,-1,z+1.95)
    surface('after.HallDuplex.iron',X,S,z+.18,1,z+.43)
    surface('after.HallDuplex.port',X,S,z+.19,-1,z+.12)
-   surface('after.HallDuplex.port',x+j*.56,s-.25,z+1.71,-1,z+1.19+.342*Math.cos(Math.PI/20))
-   surface('after.HallDuplex.port',x+j*.56,s-1.24,z+1.69,-1,z+1.19+.202*Math.cos(Math.PI/20))
+   surface('after.HallDuplex.port',x+j*.56,s+.25,z+1.71,-1,z+1.19+.342*Math.cos(Math.PI/20))
+   surface('after.HallDuplex.port',x+j*.56,s+1.24,z+1.69,-1,z+1.19+.202*Math.cos(Math.PI/20))
  }
 }
 for(const s of [136.52,138.64])for(const x of [-12.46,-11.4]){

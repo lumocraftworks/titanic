@@ -1841,11 +1841,30 @@ assert axis529=='x' and (lo529,hi529)==('Baggage','g')
 links.append(dict(id='X1860',kind='flight',name='Baggage handling',spaces=['G007','Orlop004'],
                   points=[['G',s529,head529,hi529],['Orlop',s529,toe529,lo529]],width=w529,
                   grade='British report · port baggage stair · course and position fitted'))
+# 585. The tank occupies the head of the cargo envelope on both
+# sides of the sealed crew passage. Preserve the X123 weather datum
+# and the unregistered intermediate projections for separate research.
+cargo585=byid['Hold004']
+_,_,end585,_,w585,h585,front585,back585,*_=q['cargo37'][2]
+axis585=round((front585+back585)/2,4)
+assert LIMITS['C']<end585<front585<back585<13.42
+cargo585['tank585']=dict(name='Fresh water tank aft of C',walkable=False,
+                         stations=[LIMITS['C'],end585],levels=[q['levels']['Cargo'],round(q['levels']['Cargo']+h585,4)],
+                         passageHalfWidth=w585,passageCrown=round(q['levels']['Pipe']+q['crew37']['height']+.07,4))
+cargo585['grade']='Plate V · C tank, passage and reserve coal · limits fitted'
+for id585 in (123,129,333):
+    marker=links[id585-1]
+    assert marker['id']==f'X{id585}'
+    for p585 in marker['points']:
+        if p585[0] in ('Orlop','Hold'):p585[1]=axis585
+    marker['grade']={123:'Weather mouth · intermediate stations inferred · Orlop fitted separately',
+                     129:'Plate V · lower cover fitted · no transfer',
+                     333:'Proposed · separate projections · no ladder documented'}[id585]
 # The overlapping mail functions have no drawn partition. Keep the two
 # IDs for research. The 4.02 m split marks the fitted inspection edge.
-for id530,a,b,l,r in [('Orlop004',6.6316,22.1764,-14,0),('Orlop005',9.30,22.1764,0,4.02),
-                       ('Orlop006',6.6316,9.30,0,4.02),('Orlop007',6.6316,22.1764,4.02,14)]:
-    # Fit the drawn 9.40 m return to the present X123 and X129 hatch axis.
+for id530,a,b,l,r in [('Orlop004',6.6316,22.1764,-14,0),('Orlop005',front585,22.1764,0,4.02),
+                       ('Orlop006',6.6316,front585,0,4.02),('Orlop007',6.6316,22.1764,4.02,14)]:
+    # Fit the specie boundary to the lower hatch front.
     count530=math.ceil((b-a)/1.5)
     outline=[]
     for i in range(count530+1):
@@ -1877,7 +1896,7 @@ assert links[328]['id']=='X329' and links[328]['kind']=='proposed'
 links[328]['spaces']=['G024','Orlop010']
 links[328]['grade']='Plate V · coal storage here · access remains speculative'
 # 556. The starboard specie-room boundary follows the side of No. 3.
-# Keep the s=9.30 registration at X123 pending the origin reconciliation.
+# Keep the C mouth independent of the lower hatch fit.
 # Preserve the shell-clipped outer edge of the sorting area at all stations.
 specie556=byid['Orlop006']
 mail556=byid['Orlop007']
@@ -1886,11 +1905,11 @@ assert half556==3.048
 specie556['box'][3]=half556
 for p in specie556['strip']:p[2]=half556
 specie556['grade']='Plate V · side aligned with No. 3 · access unresolved'
-mail556['returnBox']=[6.6316,9.30,half556,4.02]
-edge556=round(boundary('Orlop',9.30),4)
+mail556['returnBox']=[6.6316,front585,half556,4.02]
+edge556=round(boundary('Orlop',front585),4)
 for p in mail556['strip']:
-    if p[0]<9.30:p[1]=half556
-mail556['strip'].extend([[9.3,half556,edge556,-16],[9.3001,4.02,edge556,-16]])
+    if p[0]<front585:p[1]=half556
+mail556['strip'].extend([[front585,half556,edge556,-16],[round(front585+.0001,4),4.02,edge556,-16]])
 mail556['strip'].sort()
 mail556['grade']='Plate V · forward return beside specie inferred'
 # Plate V. The short swing beside the H in HATCH is on the transverse
@@ -1899,7 +1918,7 @@ mail556['grade']='Plate V · forward return beside specie inferred'
 specie530=links[291]
 assert specie530['id']=='X292' and specie530['kind']=='proposed'
 specie530.update(kind='proposed door',spaces=['Orlop005','Orlop006'],
-                 points=[['Orlop',9.30,1.78]],width=.86,name='No. 3 hatch to specie room',
+                 points=[['Orlop',front585,1.78]],width=.86,name='No. 3 hatch to specie room',
                  grade='Plate V · single swing on forward hatch wall · width and station fitted · no platform proved')
 door530=links[1084]
 assert door530['id']=='X1085'
@@ -1985,6 +2004,20 @@ pump583['grade']='Plate V · No. 3 pump room below coal · second machine positi
 links.append(dict(id='X1868',name=gate583['label'],kind='door',width=gate583['w'],
                   spaces=['Hold012','Hold025'],points=[['Hold',gate583['s'],gate583['x'],'ER']],
                   grade='Plate V · passage swing at H · width and hinge fitted'))
+# 586. No. 5 at F. Atlas rectangles use the widest outline of the stepped bay.
+gate586,=[d for d in nav['leaves'] if d.get('gate586')=='X1869']
+front586,aft586,left586,right586=byid['Hold007']['returnBox']
+assert abs(right586-2.044)<.001 and len(links)==1868
+byid['Hold007']['returnBox'][3]=-.785
+add('Hold',front586,aft586,-.785,right586,'M','No. 5 auxiliary pump room')
+pump586=spaces[-1]
+pump586.pop('doors')
+assert pump586['id']=='Hold026'
+byid['Hold026']=pump586
+pump586['grade']='Plate V and Barrett · stepped room below coal · steam valve location within room fitted'
+links.append(dict(id='X1869',name=gate586['label'],kind='door',width=gate586['w'],
+                  spaces=['Hold008','Hold026'],points=[['Hold',gate586['s'],gate586['x'],'ER']],
+                  grade='Plate V · passage swing at F · width and hinge fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

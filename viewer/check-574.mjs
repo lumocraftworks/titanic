@@ -34,20 +34,23 @@ assert.equal(nav.forward574.length,5)
 for(const [n,c,b] of nav.forward574){
  const [num,a,end,mid,length]=nav.boilerBanks[6-n]
  assert.equal(n,num)
- assert(Math.abs(c-end)<1e-5&&Math.abs(b-c-2.65)<1e-5)
+ assert(Math.abs(c-end)<1e-5&&Math.abs(b-c-(n===5?3.45:2.65))<1e-5)
  assert(mid-length/2>a+1.8&&mid+length/2<c-1.8)
  const [,lane,gate]=nav.plantGates[6-n]
  assert(Math.abs(gate-b-2.7432)<1e-5)
  for(const x of [-9,-7.5,-5.86,-4,-1,0,1.76,3.75,4,5.86,7.5,9]){
-   screen(x,c-.36,c+(Math.abs(x)===5.86?1.07:-.035))
-   // 578. Only the service threshold is now clear at this station.
-   assert.equal(clear(x,-(c+1.5),'ER'),n===2&&x===1.76,[n,x])
+   let setback=-.035
+   if(n===5&&Math.abs(x)===7.5)setback=.68
+   if(![4,5].includes(n)&&Math.abs(x)===5.86)setback=1.07
+   screen(x,c-.36,c+setback)
+   // The longer No. 5 room also exposes an interior aisle here.
+   assert.equal(clear(x,-(c+1.5),'ER'),(n===2&&x===1.76)||(n===5&&x===0),[n,x])
    screens++
  }
  const ash=nav.aux49.filter(([k,,s])=>k==='AshEjector'&&s>a&&s<b)
- assert.equal(ash.length,2)
+ assert.equal(ash.length,n===4?0:2)
  for(const [,,station] of ash){
-    assert(Math.abs(station-c-.48)<1e-5)
+    assert(Math.abs(station-c-(n===5 ? .075 : .48))<1e-5)
  }
  for(const x of [-1.38,1.38]){
     for(const s of [c,b,gate])
@@ -87,7 +90,7 @@ if(!process.argv.includes('--geometry574')){
      assert.deepEqual(room.returnBox,[c,b,2.044,3.544])
      assert.deepEqual(coal.returnBox.slice(0,2),[c,b])
      assert.deepEqual(coal.aftBox.slice(0,3),[c,b,3.544])
-     const pump={2:'Hold023',3:'Hold025',6:'Hold024'}[n]
+     const pump={2:'Hold023',3:'Hold025',5:'Hold026',6:'Hold024'}[n]
      assert.equal(coal.returnBox[3],deck==='Hold'&&pump?byId.get(pump).box[2]:2.044)
      assert(Math.abs(row(i+2).box[0]-b)<1e-5)
    }

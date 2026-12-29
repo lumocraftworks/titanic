@@ -1,5 +1,5 @@
 file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
-bridge-deck-lower,889858,359377,530481,5,50,27,209,after-deck-fit-e14 after-deck-fit-e16 after-deck-fit-e17 after-deck-fit-e20 after-deck-lower amidships-deck-fit-e9 amidships-deck-fit-fire10 amidships-deck-lower
+bridge-deck-lower,890330,360040,530290,5,-12,27,334,after-deck-fit-e14 after-deck-fit-e16 after-deck-fit-e17 after-deck-fit-e20 after-deck-lower amidships-deck-fit-e9 amidships-deck-fit-fire10 amidships-deck-lower
 amidships-deck-lower,523446,159533,363913,2,-156,10,658,after-deck-lower amidships-deck-fit-e9 amidships-deck-fit-fire10
 amidships-deck-fit-fire7,207457,74383,133074,0,0,1,-31,amidships-deck-fit-fire10
 after-deck-fit-e19,182627,56754,125873,1,-15,1,-15,

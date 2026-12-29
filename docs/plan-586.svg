@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 876" role="img" aria-labelledby="title desc">
+<title id="title">No. 5 pump room on the firing floor, forward of bulkhead F</title>
+<desc id="desc">The port edge steps inward. A steam valve fronts the duplex pump aft. A dashed rectangle forward marks empty space for a trial ballast set. The visitor approaches from the starboard edge of the passage and crosses beneath the coal.</desc>
+<defs>
+<pattern id="coal" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#e5e7df"/><path d="M0 18L18 0" stroke="#bac6c7"/></pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#00685c"/></marker>
+<style>text{font:18px system-ui,sans-serif;fill:#163748}.h{font-size:31px;font-weight:700}.b{font-weight:700}.s{font-size:16px}.rust{fill:#973e21}.sea{fill:#00685c}.wall{stroke:#163748;stroke-width:10;fill:none}.axis{stroke:#476476;stroke-width:1.5;stroke-dasharray:8 6}.walk{fill:none;stroke:#00685c;stroke-width:5;marker-end:url(#tip)}.dim{stroke:#294859;stroke-width:1.5;fill:none}.trial{fill:#f4e6d6;stroke:#973e21;stroke-width:2;stroke-dasharray:8 5}</style>
+</defs>
+<rect width="1200" height="876" fill="#fbf8f0"/>
+<text x="46" y="56" class="h">A longer bank at F</text>
+<text x="46" y="93">586   /   No. 5 boiler room   ·   Hold026   ·   Port above, bow to the right</text>
+<text x="140" y="146" class="b" text-anchor="middle">F</text>
+<text x="346" y="146" text-anchor="middle">3.45 m</text>
+<text x="554" y="146" text-anchor="middle">Firing face</text>
+<path d="M140 172V156H554V172" class="dim"/>
+<rect x="63" y="174" width="491" height="352" fill="url(#coal)"/>
+<path d="M140 526V192H259V221H554V526Z" fill="white"/>
+<rect x="63" y="526" width="491" height="185" fill="#e3f0ec"/>
+<path d="M140 174V526M140 192H259V221H554M554 174V526H283M187 526H63M63 711H554" class="wall"/>
+<path d="M63 286H630" class="axis"/>
+<text x="630" y="276" class="s" text-anchor="end">Centreline</text>
+<rect x="163" y="232" width="88" height="154" fill="#d8e0e3" stroke="#163748" stroke-width="2"/>
+<g fill="#678093" stroke="#163748" stroke-width="3"><circle cx="207" cy="272" r="29"/><circle cx="207" cy="346" r="29"/></g>
+<g fill="#f2dfcd" stroke="#973e21" stroke-width="3"><path d="M254 295V323"/><circle cx="254" cy="309" r="6"/></g>
+<text x="162" y="417" class="b">Duplex</text>
+<rect x="420" y="254" width="98" height="108" class="trial"/>
+<text x="469" y="308" text-anchor="middle" class="rust">Trial</text>
+<text x="469" y="334" text-anchor="middle" class="s rust">empty</text>
+<text x="159" y="499" class="s">X1869</text>
+<path d="M187 526A96 96 0 0 0 283 622" fill="none" stroke="#973e21" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M283 526V618" stroke="#973e21" stroke-width="7"/>
+<path d="M235 664V456H327V324H275" class="walk"/>
+<circle cx="235" cy="664" r="7" fill="#00685c"/>
+<text x="309" y="585" class="b sea">Protected passage</text>
+<text x="309" y="612" class="sea">1.50 m clear</text>
+<text x="252" y="671" class="b sea">Start at PUMP586</text>
+<path d="M143 765H263M143 756V774M263 756V774" stroke="#163748" stroke-width="3"/>
+<text x="203" y="795" class="s" text-anchor="middle">1 metre</text>
+<text x="554" y="769" text-anchor="end">Forward →</text>
+<g transform="translate(692 0)">
+<text y="156" class="b">Evidence from Titanic</text>
+<text y="189">Barrett describes carrying Shepherd into</text>
+<text y="216">the room and identifies a steam valve.</text>
+<text y="243">The position on the pump is a fitted detail.</text>
+<text y="308" class="b">Plate V   /   Olympic class</text>
+<text y="340">The port wall steps 0.24 m at station 55.02.</text>
+<text y="367">The service leaf opens into the passage</text>
+<text y="394">about 0.79 m forward of bulkhead F.</text>
+<text y="456" class="b rust">Keep the second position open</text>
+<text y="488">The trial uses 0.90 × 0.82 m. The model</text>
+<text y="515">still carries five combined ballast and</text>
+<text y="542">bilge sets pending a joint review.</text>
+<text y="604" class="b">Adjacent bunker at G   /   unresolved</text>
+<text y="636">Plate V shows a port opening. Halpern</text>
+<text y="663">places the No. 4 pump to starboard and</text>
+<text y="690">a store to port. Neither entrance is fitted.</text>
+</g>
+<path d="M46 814H1154" class="dim"/>
+<text x="46" y="848" class="s">The Shipbuilder, 1911, Plates V–VI   ·   British inquiry, questions 2033–34 and 2111   ·   Halpern, Titanic’s Prime Mover</text>
+</svg>

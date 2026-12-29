@@ -19,3 +19,5 @@ From the port aisle at x −11.89 m and station 134.81 m, face inboard and forwa
 The same account specifies surface condensers, circulating, air and feed pumps for the individual machines. Their installed positions and connections still require a detailed Hall arrangement drawing. The [orlop recess and brine branches](sprint212.md) also need source evidence for vertical penetrations, deck access and runs to individual stores. Leave the overall installation open for review.
 
 ![Journal and flywheel from the port aisle](views/review217/217-DRIVE217.jpg)
+
+[Study 584](sprint584.md) revises the orientation of the Hall sets and traces the aisle along both sides of the machinery.

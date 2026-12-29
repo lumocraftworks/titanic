@@ -553,7 +553,7 @@ G068,G,Afterpeak stores,sampled,i,0.49,213.48
 Hold001,Hold,Forepeak trimming tank,unconfirmed,,,
 Hold002,Hold,No. 1 cargo hold,unconfirmed,,,
 Hold003,Hold,No. 2 cargo hold,sampled,Cargo,-1.63,-8.3
-Hold004,Hold,No. 3 cargo or coal hold,sampled,Cargo,-1.63,7.25
+Hold004,Hold,No. 3 cargo or coal hold,sampled,Cargo,-1.63,9.0
 Hold005,Hold,Transverse bunker 6,sampled,Pipe,0,23.548
 Hold006,Hold,Boiler room 6 and stokehold,sampled,ER,-7.9,34.866
 Hold007,Hold,Transverse bunker 5,sampled,ER,2.794,40.007
@@ -1199,3 +1199,4 @@ F106,F,Locker passage ahead of M,sampled,l,-3.696,157.658
 Hold023,Hold,No. 2 auxiliary pump room,sampled,ER,1.858,107.98
 Hold024,Hold,No. 6 auxiliary pump room,sampled,ER,1.864,36.84
 Hold025,Hold,No. 3 auxiliary pump room,sampled,ER,1.872,89.87
+Hold026,Hold,No. 5 auxiliary pump room,sampled,ER,1.872,55.22

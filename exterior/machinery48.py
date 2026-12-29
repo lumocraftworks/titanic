@@ -21,7 +21,7 @@ def build(q,nav,batches):
     start=q.crew37['end']+q.crew37['bunker']
     assert z==q.levels['Pipe'] and list(q.plant['limits'])==[s for _,s in GATES[-3:]]
     from bunker51 import pockets,ladders
-    from bunker574 import DEPTH,forward
+    from bunker574 import DEPTH,depth,forward
     nav['ladders51']=[]
     nav['boilerBanks']=[]
     nav['plantGates']=[]
@@ -81,6 +81,18 @@ def build(q,nav,batches):
             # At O keep the straps fully clear of the header on the rise.
             gap=.070 if i==9 else .064
             panel(s-gap-.012,s-gap,x-w/2,x+w/2,2.09,.63)
+        elif letter=='F':
+            # Opposite the firing face in No. 5, retain the through
+            # passage, rolling guides and original header at the gate.
+            from bunker574 import cheeks
+            span=breadth(s)-.04
+            for sign in (-1,1):
+                def wall(a,e,l,r):
+                    panel(s-e,s-a,*sorted([sign*l,sign*r]),0,5.63)
+                wall(-.07,.07,sign*x+w/2,6.53)
+                cheeks(wall,.07)
+                wall(-.07,.07,8.96,span)
+            panel(s-.07,s+.07,x-w/2,x+w/2,2.09,3.54)
         else:cross(s,x,w,13.5 if i<6 else 10.5,5.63 if i<6 else 10.52 if i==6 else 5.7)
         d=part('PlantGate',x,s)
         record(d,w-.025,2.04,'Bulkhead '+letter,'public')
@@ -101,14 +113,14 @@ def build(q,nav,batches):
         a=GATES[i-1][1] if i else start
         b=s-9*FT if i<5 else s
         if i<5:
-            station=start+1.94+int(b-DEPTH-start-1.94)
+            station=start+1.94+int(b-depth(6-i)-start-1.94)
             forward(nav,part,b,lane,breadth(station)-.045,6-i)
             cross(b,lane,1.5,13.46,5.63)
             pockets(q,nav,batches,b,s,lane,.79,5-i)
         length=(20 if i<5 else 11.75)*FT
         # Refit the double-ended boilers between their firing aisles.
-        if i<5:b-=DEPTH
-        mid={0:31.01,2:65.17}.get(i,(a+b)/2)
+        if i<5:b-=depth(6-i)
+        mid={0:31.01,1:47.369,2:65.17}.get(i,(a+b)/2)
         centres=[-7.78,-2.78,2.78,7.78] if not i else [-10.82,-lane*2,0,lane*2,10.82]
         if i==1:centres=[-10.36,-5.49,0,5.49,10.36]
         nav['boilerBanks'].append([6-i,a,b,mid,length,centres])

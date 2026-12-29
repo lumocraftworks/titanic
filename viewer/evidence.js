@@ -30,6 +30,11 @@ export function evidence(place,d){
  if(/^Boiler room [1-6] · firing floor|^G Deck · inferred bunker landing/.test(title)){
    add('Ladder transit','These ladders pass through the Orlop height. The model has no confirmed intermediate landing there.',['Wilding · Q19982–87','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php'])
  }
+ if(title==='Port wing · Refrigerating engines'){
+   add('Orientation','Both machines show their divided wheels at the forward end on the joint plan. The positions and side clearances are fitted.',['The Shipbuilder · Plate VIII','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n326/mode/1up'])
+   add('Supports','The hull description specifies widely spaced round pillars. The fitted shoes and girder reflect an interpretation of the plan symbols.',['The Shipbuilder · Hulls','https://www.encyclopedia-titanica.org/building-of-the-hulls.html'])
+   add('Access','The rooms above have separate inspection views. Their entrances remain unresolved.',plateV)
+ }
  if(title==='Orlop · Brine pump inspection'||title==='Orlop · Evaporator room inspection'){
    add('Rooms','The joint plan puts the brine pump room forward of the carbon dioxide evaporator room on the port side of the Orlop.',plateV)
    add('Equipment','The machinery account places three pumps and four evaporators at this level, with return tanks above. Pipe routes and dimensions are estimated.',['The Shipbuilder · Refrigeration','https://www.encyclopedia-titanica.org/refrigerating-installation.html'])

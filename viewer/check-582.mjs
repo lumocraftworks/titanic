@@ -49,5 +49,5 @@ const best=[...shared].sort((a,b)=>b[1]-a[1])[0]
 console.log('582',rows.length,files,gain,best)
 assert.equal(rows.length,904)
 assert.equal(gain,9)
-assert.deepEqual(best,[274877906945n,530])
-assert.equal(shared.get(1n),451)
+assert.deepEqual(best,[274877906945n,441])
+assert.equal(shared.get(1n),432)

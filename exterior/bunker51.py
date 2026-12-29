@@ -34,9 +34,14 @@ def pockets(q,nav,batches,a,b,lane,offset,number):
             for H in [-.09,h]:t.box('port',sign*length/2,0,H,length,b-a,.09)
             for u in [a,b]:t.box('chalk',sign*length/2,s-u,0,length,.08,h)
         # Limit the visitor to a cleared recess, leaving coal beyond it.
-        stop(a,b,length-.62,length)
-        t.box('iron',sign*(length-.05),0,0,.1,b-a,h)
-        for j in range(6):
+        # At F the hopper return meets the back of the starboard
+        # inspection pocket. Stop the coal and screen at that return.
+        from bunker574 import RECESS
+        trim=number==4 and sign>0
+        end=b-RECESS if trim else b
+        stop(a,end,length-.62,length)
+        t.box('iron',sign*(length-.05),s-(a+end)/2,0,.1,end-a,h)
+        for j in range(2 if trim else 0,6):
             v=(j-2.5)*.42
             t.box('port',sign*3.23,v,0,.57,.41,.48+.12*(j%3),True)
             t.girder('iron',(sign*2.97,v,.47),(sign*3.45,v,.89+.22*(j%3)),.39,.38,True)

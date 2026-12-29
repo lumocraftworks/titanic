@@ -58,6 +58,8 @@ def install(q,nav,batches):
             fill(d,13.23,13.25,s-.139,s+.139,0,support)
             fill(d,8.10 if s>start else 9.46,13.40,s-.019,s+.019,-.32,.205)
             for u in ([8.39] if s>start else [])+[10.23,12.70]:
+                # Study 584 seats the two port posts on the same webs.
+                if j<0 and k in (3,8) and u==8.39:continue
                 for h in (lo,-.358):fill(d,u-.13,u+.13,s-.13,s+.13,h,.038)
                 d.rod('port',(j*u,-s,lo+.038),(j*u,-s,-.358),.079,True,12)
         # Stop the trial walk before the unplated return and the frames.
@@ -76,3 +78,36 @@ def install(q,nav,batches):
         for h in (.51,1.025):
             d.rod('buff',(j*8.10,-end,h),(j*10.185,-end,h),.025,True)
         fill(d,8,10.185,end-.026,end+.026,0,.102)
+    port_supports(q,nav,batches)
+
+
+def port_supports(q,nav,batches):
+    # Study 584. The three rings on the port pillar line of Plate VIII
+    # are about five frame spaces apart. The section and joints are fitted.
+    d=Parts(batches,'Wing201','after',(0,0,q.levels['ER']))
+    x=-8.46
+    K=q.plant['limits'][0]
+    centres=[K+n*.3048 for n in (18,33,48)]
+    low=q.keel+q.plant['tank']-q.levels['ER']
+    top=q.keel+13.28-q.levels['ER']
+    mid=-centres[1]
+    span=centres[-1]-centres[0]+.60
+    # Carry the longitudinal girder up to the existing transverse frames.
+    for h in [top-.27,top-.024]:
+        d.box('port',x,mid,h,.408,span,.024,True)
+    d.box('port',x,mid,top-.246,.024,span,.222,True)
+    for s in centres:
+        nav['obstacles'].append(['ER',s-.25,s+.25,x-.25,x+.25])
+        # The end posts bear under the existing 6 ft web frames. The
+        # middle one needs a short transverse seat under the raised flat.
+        if s==centres[1]:
+            d.box('port',x,-s,-.32,.44,.040,.205,True)
+        for a,b,r in [(low,low+.038,.25),(low+.038,-.358,.155),(-.358,-.32,.22),
+                      (0,.06,.25),(.06,.20,.194),(.20,top-.47,.155),
+                      (top-.47,top-.33,.194),(top-.33,top-.27,.25)]:
+            d.rod('port',(x,-s,a),(x,-s,b),r,True,16)
+    # Stay outboard of the pillar shoes. Turn behind the after Hall bed
+    # before its end rail. Both ends meet the surveyed ER plating.
+    nav['plantWalks'].append([[-8.99,122.65,'ER'],[-8.99,129.78,'ER'],
+                              [-8.99,140.29,'ER'],[-11.89,140.29,'ER'],[-11.89,140.06,'ER']])
+    nav['plantWalks'].append([[-8.99,129.78,'ER'],[-11.32,129.78,'ER']])

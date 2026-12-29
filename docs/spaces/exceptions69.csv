@@ -14,12 +14,12 @@ X122,3,E,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · l
 X122,4,F,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,5,G,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,6,Orlop,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,1,C,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,2,D,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,3,E,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,4,F,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,5,G,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X123,6,Orlop,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X123,1,C,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
+X123,2,D,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
+X123,3,E,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
+X123,4,F,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
+X123,5,G,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
+X123,6,Orlop,11.2288,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
 X124,1,B,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,2,C,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,3,D,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
@@ -46,8 +46,8 @@ X127,5,G,197.436,0,hatch,No. 6,C068 D086 E078 F073 G067 Orlop026,mouth modeled �
 X127,6,Orlop,197.436,0,hatch,No. 6,C068 D086 E078 F073 G067 Orlop026,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X128,1,Orlop,2.69,0,hatch,No. 2 lower reach,Orlop003 Hold003,inferred,,Trace hatch trunk and protected edges
 X128,2,Hold,2.69,0,hatch,No. 2 lower reach,Orlop003 Hold003,inferred,,Trace hatch trunk and protected edges
-X129,1,Orlop,9.3,0,hatch,No. 3 lower reach,Orlop005 Hold004,inferred,,Trace hatch trunk and protected edges
-X129,2,Hold,9.3,0,hatch,No. 3 lower reach,Orlop005 Hold004,inferred,,Trace hatch trunk and protected edges
+X129,1,Orlop,11.2288,0,hatch,No. 3 lower reach,Orlop005 Hold004,Plate V · lower cover fitted · no transfer,,Trace hatch trunk and protected edges
+X129,2,Hold,11.2288,0,hatch,No. 3 lower reach,Orlop005 Hold004,Plate V · lower cover fitted · no transfer,,Trace hatch trunk and protected edges
 X130,1,E,53.4,-1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
 X130,2,D,53.4,-1.84,lift,First class,E054 D013,inferred,,Check lift stop and fixed gate
 X131,1,D,53.4,-1.84,lift,First class,D013 C017,inferred,,Check lift stop and fixed gate
@@ -208,7 +208,7 @@ X289,2,Orlop,213,0,review,Afterpeak tank · inspection cover unlocated,G068 Orlo
 X290,1,E,30,4.3,proposed,Forward accommodation stair,E053 F012,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
 X291,1,C,-27,0,proposed,Forepeak stores hatch,C001 B001,inferred,,Confirm opening on plan
 X291,2,B,-27,0,proposed,Forepeak stores hatch,C001 B001,inferred,,Confirm opening on plan
-X292,1,Orlop,9.3,1.78,proposed door,No. 3 hatch to specie room,Orlop005 Orlop006,Plate V · single swing on forward hatch wall · width and station fitted · no platform proved,,Confirm opening on plan
+X292,1,Orlop,9.4,1.78,proposed door,No. 3 hatch to specie room,Orlop005 Orlop006,Plate V · single swing on forward hatch wall · width and station fitted · no platform proved,,Confirm opening on plan
 X294,1,G,166,0,proposed,Dynamo access,G051 Orlop023,inferred,,Confirm opening on plan
 X294,2,Orlop,166,0,proposed,Dynamo access,G051 Orlop023,inferred,,Confirm opening on plan
 X295,1,Hold,27.1764,-4,escape,Boiler room 6 via fidley,Hold006 Boat025,route described · landings inferred,,Compare escape endpoints with casing section
@@ -261,7 +261,7 @@ X329,2,Orlop,54,9,proposed,Coal pocket access,G024 Orlop010,Plate V · coal stor
 X331,1,B,-13.75,1.8135999999999999,proposed,No. 1 hold ladder,B001 Hold002,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
 X331,2,Hold,-13.75,1.8135999999999999,proposed,No. 1 hold ladder,B001 Hold002,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
 X332,1,C,2.69,2.728,proposed,No. 2 hold ladder,C011 Hold003,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
-X333,1,C,9.3,2.728,proposed,No. 3 hold ladder,C011 Hold004,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
+X333,1,C,9.3,2.728,proposed,No. 3 hold ladder,C011 Hold004,Proposed · separate projections · no ladder documented,,Proposed hold access only · locate a deck aperture and stanchion or ladder
 X334,1,B,176.8906,-8.5432,proposed,No. 4 hold ladder,B045 Orlop022,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
 X335,1,B,176.8906,8.5432,proposed,No. 4 hold ladder,B046 Orlop024,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder
 X336,1,C,189.1188,2.4232000000000005,proposed,No. 5 hold ladder,C068 Orlop025,inferred,,Proposed hold access only · locate a deck aperture and stanchion or ladder

@@ -1,5 +1,7 @@
 # Study 521 · Two doors into No. 3 reserve coal
 
+[Study 585](sprint585.md) identifies the fresh-water tank at C on the court section and tank-top plan. Both lanes now end at that tank. The two ordinary reserve doors and both slides retain the fit described below.
+
 [Face the starboard coal door](https://rmstitanic.app/explore/?start=COAL521) or [try the port door](https://rmstitanic.app/explore/?start=PORT521). Open the door and walk forward into No. 3 hold. Return through the same opening. From inside the protected box, the middle door forward leads to the firemen’s passage. The one aft leads to [No. 6 stokehold](https://rmstitanic.app/explore/?start=STOKE).
 
 ![Fitted tank top plan showing two forward hinged doors on either side of the firemen’s passage, two central sliding closures and the less certain side pockets](plan-521.svg)

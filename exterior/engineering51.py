@@ -12,7 +12,8 @@ def refrigeration(q,nav,batches):
     from hall209 import engine,upper
     for station in (132.84,137.78):
         x=-10.35
-        d=Parts(batches,'HallDuplex',zone(station),(x,station,level))
+        # Both split wheels face forward on Plate VIII. Rotate the whole set.
+        d=Parts(batches,'HallDuplex',zone(station),(x,station,level),(-1,0))
         nav['hall51'].append([x,station,2,2.16])
         nav['obstacles'].append(['ER',station-2.24,station+2.24,x-1.08,x+1.08])
         engine(d)
