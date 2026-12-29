@@ -215,6 +215,8 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
  ['HOLD3','No. 3 · Reserve bunker inspection',1.63,20.91,0,.13,'Cargo'],
+ ['PROVISION516','G Deck · Port stair to Orlop provisions',-10.28,159.1,Math.PI,-.98,'i'],
+ ['RETURN516','Orlop · Port stair up to G Deck',-10.28,162.35,0,.46,'AftStore'],
  ['HOLD4P','No. 4 · Port provisions',-5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD4S','No. 4 · Refrigerating stores',5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD5','No. 5 · Refrigerated cargo',1.8,178.92,Math.PI,-.08,'AftStore'],
@@ -820,6 +822,8 @@ export function floor(x,y,level='W'){
  if(typeof level==='number'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
    const fraction=clamp(flight(level,x,s),0,1)
+   // The lower landing is fixed. Apply sheer and camber only at the G end.
+   if(lo==='AftStore'&&hi==='i')return q.levels[lo]+fraction*(floor(nav.stairs[level][3],-end,hi)-q.levels[lo])
    const name=nav.stairs[level][0]
    const staff=lo==='f'&&hi==='E'&&u>=q.forwardGrade[1]
    const top=staff||name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
@@ -907,6 +911,7 @@ export function zone(x,y,level='W'){
    if(s>=-11.73)return 'E Deck · Firemen’s spiral landing · inferred'
  }
  if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'
+ if(level==='AftStore'&&x<0&&s<q.cargo37[3][3])return 'Orlop · Port provisions'
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='A'&&x< -6.54&&x> -8.6&&s>63.69&&s<65.8)return 'A Deck · Port Grand vestibule'
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'
@@ -1305,7 +1310,7 @@ export function clear(x,y,level='W'){
      const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
      if(Math.abs(x)<pad+radius)return false
    }
-   const rail=nav.stairs[level][0].startsWith('Baths') ? .045 : 0
+   const rail=nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
    return Math.abs((cross?s:x)-X)<=span(level,t)-pad-rail&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
@@ -1519,6 +1524,12 @@ export function guidance(pos){
    return Math.abs(s-205.10)<.35?'Turn inboard to the stair landing':(s>205.1?'Forward':'Aft')+' to the inboard opening beside the lockers'
  if(pos.level==='N'&&s<203.65)
    return 'Port door to Scotland Road · face aft on an inner flight for F Deck'
+ if(pos.level==='i'&&pos.x< -9.72&&s>=158.71&&s<159.52)return 'Face aft to descend to provisions · adjacent stair climbs to F'
+ if(pos.level==='AftStore'&&pos.x<0&&s<q.cargo37[3][3]){
+   if(s>162.7)return 'Forward to the port stair · no exit through hatch'
+   if(pos.x> -9.72)return 'Turn outboard at the foot of the stair · no exit through hatch'
+   return 'Face forward to climb to G Deck · turn inboard for stores'
+ }
  if(pos.level==='AftStore'&&s>207)
    return 'No. 6 cargo end · closed before the peak tank · leave via Viewpoints'
  if(pos.level==='AftStore'&&s>178.2&&s<180.4&&Math.abs(pos.x+1.2192)<.6)

@@ -50,7 +50,8 @@ def turbine(ctx,hand):
     if hand<0:
         w.slab(158.71,159.51,mid,11.71)
         w.end(158.71,mid,10.51)
-        w.end(159.51,mid,11.71)
+        from provision516 import landing
+        landing(w)
         w.side(11.71,158.71,159.51)
         start=[(3.95,159.1),(lane,159.1)]
         # Dry stock bays share the flour room's casing-side approach.

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Raycaster,Vector3,DoubleSide} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
-import {q,shortcuts,views,clear,guidance,escapeAt,ladder} from './walk.js'
+import {nav,q,shortcuts,views,clear,guidance,escapeAt,ladder} from './walk.js'
 import {stepRoute} from './promenade.js'
 import {covers318} from './routes318.js'
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
@@ -44,8 +44,12 @@ for(const [i,{key,n,path,view}] of covers318.entries()){
  assert.deepEqual(views[shortcuts.indexOf('COVER'+key)],view)
  assert(clear(x,y,k)&&!escapeAt({x:U,y:-V,level:k})&&!ladder({x:U,y:-V,level:k}))
  assert.match(guidance({x:U,y:-V,level:k}),/no exit through hatch/)
- const group=graph.filter(([x,s,l])=>k===l&&s/10>a&&s/10<b)
- assert(group.length&&group.every(row=>row.slice(4).every(j=>graph[j][2]===k)))
+ const group=graph.filter(([x,s,l])=>k===l&&s/10>a&&s/10<b&&(n!==4||x*sign>0))
+ assert(group.length)
+ const exits=new Set(group.flatMap(row=>row.slice(4).map(j=>graph[j][2])).filter(level=>level!==k))
+ const stair=nav.stairs.findIndex(([name])=>name==='Provisions orlop')
+ assert(stair>=0)
+ assert.deepEqual([...exits],key==='4P'?[stair]:[],key)
  for(const h of [1.15,1.65]){
    const hit=ray([x,z+h,-y],[Math.sin(yaw),Math.tan(pitch),-Math.cos(yaw)],8)
    assert(hit&&Math.abs(hit.point.x-sign*off)<=r+.05&&hit.point.z>=u-.05&&hit.point.z<=v+.05,

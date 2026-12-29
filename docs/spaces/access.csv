@@ -2202,3 +2202,5 @@ X1851,open edge,Locker passage to Second-class port cabins,Comparative F · pass
 X1852,open edge,Locker passage to Second-class starboard cabins,Comparative F · passage and lockers · projection fitted,0.85,F106 F058,1,F,157.39,6,l
 X1853,door,Third-class galley · forward,Comparative F · galley side doors · swings inferred,0.86,F051 F052,1,F,110.92,5.24,m
 X1854,door,Third-class galley · aft,Comparative F · galley side doors · swings inferred,0.86,F051 F052,1,F,114.02,5.24,m
+X1855,flight,Provisions orlop,model · 1911 Plate V · descent offset and slope inferred,1.12,Orlop022 G046,1,Orlop,161.81,-10.28,AftStore
+X1855,flight,Provisions orlop,model · 1911 Plate V · descent offset and slope inferred,1.12,Orlop022 G046,2,G,159.51,-10.28,i

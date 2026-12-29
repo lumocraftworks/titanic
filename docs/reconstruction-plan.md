@@ -358,3 +358,6 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Scotland Road](sprint509.md) has eleven clear port lights across five working compartments. Recheck the partitions and sightlines as furniture arrives.
 * [Boarding lobby](sprint510.md) has two outward-swinging aft pairs. Audit the forward pairs separately against the entrance plan.
 * [Fixture deliveries](sprint511.md) rank sharing by final compressed bytes. Recheck each exception after changes to the fittings or the encoder.
+
+* [Provisions below G Deck](sprint516.md) have a port descent beside the ice plant. Register the casing and transverse passage at N before extending this route to the starboard stores.
+* [Machinery ladders](sprint517.md) cross seven upper spaces. Continue checking working platforms independently of through travel. Follow the original 34 reviews in the [lower-deck register](https://rmstitanic.app/research/lower.html).

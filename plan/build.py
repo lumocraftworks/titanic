@@ -1774,6 +1774,12 @@ for hand,number,saloon,approach,room in [(-1,161,45,49,48),(1,162,46,51,52)]:
 for code,s,which in [('X1853',110.92,'forward'),('X1854',114.02,'aft')]:
     links.append(dict(id=code,kind='door',name='Third-class galley · '+which,spaces=['F051','F052'],
                       points=[['F',s,5.24,'m']],width=.86,grade='Comparative F · galley side doors · swings inferred'))
+# Keep the historic handling and hatch proposals distinct from the fitted flight.
+flight516,=[row for row in nav['stairs'] if row[0]=='Provisions orlop']
+_,low516,high516,x516,a516,b516,w516=flight516
+links.append(dict(id='X1855',kind='flight',name='Provisions orlop',spaces=['Orlop022','G046'],
+                  points=[['Orlop',a516,x516,low516],['G',b516,x516,high516]],width=w516,
+                  grade='model · 1911 Plate V · descent offset and slope inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

@@ -527,7 +527,7 @@ G042,G,Flour and dry stores,H,141.0484,158.422,-14,-11.71,-13.4112,plan envelope
 G043,G,Flour store approach,R,141.0484,158.422,-11.71,-10.51,-13.4112,plan envelope,X198 X199 X1084 X1257 X1258
 G044,G,Turbine opening,V,141.0484,158.422,-10.51,10.51,-13.4112,plan envelope,
 G045,G,Stewards’ and electrical stores,H,141.0484,158.422,10.51,14,-13.4112,plan envelope,X284 X1261 X1262 X1263
-G046,G,Ice machinery and ice,H,158.422,163,-14,-4.81,-13.4112,plan envelope,X293 X891 X1257
+G046,G,Ice machinery and ice,H,158.422,163,-14,-4.81,-13.4112,plan envelope,X293 X891 X1257 X1855
 G047,G,Stores alley 158.4,R,158.422,163,-4.81,-3.09,-13.4112,plan envelope,X891 X892 X1206
 G048,G,Vegetables and poultry,H,158.422,163,-3.09,14,-13.4112,plan envelope,X892 X1261
 G049,G,Ice and eggs,H,163,168,-14,-4.81,-13.4112,plan envelope,X893
@@ -593,7 +593,7 @@ Orlop018,Orlop,Transverse bunker 1,H,109.0444,111.7876,-14,14,-16,plan envelope,
 Orlop019,Orlop,Boiler room 1 and stokehold upper space,M,111.7876,120.0172,-14,14,-16,plan envelope,X235 X236
 Orlop020,Orlop,Reciprocating engine room upper space,M,120.0172,141.0484,-14,14,-16,plan envelope,X195 X196
 Orlop021,Orlop,Turbine room and condensers upper space,M,141.0484,158.422,-14,14,-16,plan envelope,X199 X200 X284
-Orlop022,Orlop,Provisions,H,158.422,177.6244,-14,-4,-16,plan envelope,X124 X327 X334
+Orlop022,Orlop,Provisions,H,158.422,177.6244,-14,-4,-16,plan envelope,X124 X327 X334 X1855
 Orlop023,Orlop,Dynamo casing,V,158.422,177.6244,-4,4,-16,plan envelope,X174 X287 X294 X1541
 Orlop024,Orlop,Cold stores and refrigerating machinery,H,158.422,177.6244,4,14,-16,plan envelope,X125 X201 X335
 Orlop025,Orlop,Refrigerated cargo hold,H,177.6244,194.0836,-14,14,-16,plan envelope,X126 X174 X336

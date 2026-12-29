@@ -11,6 +11,7 @@ const mid=args.includes('--amidships')
 const saloon=args.includes('--saloon'),cabin=args.includes('--cabins')
 const branch=args.includes('--branch')
 const lower=args.includes('--lower'),fire=args.includes('--fire')
+const provision=args.includes('--provision516')
 const board=args.includes('--board510'),portJ=args.includes('--port508'),gateJ=portJ||args.includes('--gate508')
 const gateM=args.includes('--gate504'),turnM=args.includes('--turn504'),engine=args.includes('--engine507')
 const gateN=args.includes('--gate500'),windowE=args.includes('--light501'),grille=args.includes('--grille502')
@@ -25,8 +26,8 @@ const linen=args.includes('--linen'),stairCabin=args.includes('--stair-cabin')
 const court=args.includes('--court'),spur=args.includes('--spur')
 const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
 const inner=args.includes('--inner492'),press=args.includes('--press494')
-const level=board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const level=provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',provision?'PROVISION516':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
 if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -76,7 +77,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
-   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court||spur||linen||stairCabin||inner||press||gate||grip||sideLight||forwardFire||portCell||c45||gateN||windowE||grille||gateM||turnM||engine||gateJ||board)&&compact)await page.keyboard.press('Space')
+   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court||spur||linen||stairCabin||inner||press||gate||grip||sideLight||forwardFire||portCell||c45||gateN||windowE||grille||gateM||turnM||engine||gateJ||board||provision)&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -105,7 +106,7 @@ try{
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=board?[['w',-7.12],['s',-9.00]]:gateJ?[['w',110.03],['s',109.15]]:gateM?[['w',157.49],['s',159.08]]:turnM?[['w',5.86],['s',-3.45]]:gateN?[['w',178.51],['s',176.72]]:windowE?[['w',10.25],['s',8.45]]:grille?[['w',-9.30],['s',-7.94]]:portCell?[['w',-7.03],['s',-5.68]]:c45?[['w',4.05],['s',5.54]]:inner?[['w',29.23],['s',28.21]]:press?[['w',73.57],['s',72.85]]:gate?[['w',7.55],['s',5.95]]:grip?[['w',-4.48],['s',-5.99]]:sideLight?[['w',-10.53],['s',-7.35]]:linen?[['w',6.42],['s',7.52]]:stairCabin?[['w',-2.24],['s',-.51]]:spur?[['w',8.05],['s',5.75]]:court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=provision?[['w',162.25],['s',159.23]]:board?[['w',-7.12],['s',-9.00]]:gateJ?[['w',110.03],['s',109.15]]:gateM?[['w',157.49],['s',159.08]]:turnM?[['w',5.86],['s',-3.45]]:gateN?[['w',178.51],['s',176.72]]:windowE?[['w',10.25],['s',8.45]]:grille?[['w',-9.30],['s',-7.94]]:portCell?[['w',-7.03],['s',-5.68]]:c45?[['w',4.05],['s',5.54]]:inner?[['w',29.23],['s',28.21]]:press?[['w',73.57],['s',72.85]]:gate?[['w',7.55],['s',5.95]]:grip?[['w',-4.48],['s',-5.99]]:sideLight?[['w',-10.53],['s',-7.35]]:linen?[['w',6.42],['s',7.52]]:stairCabin?[['w',-2.24],['s',-.51]]:spur?[['w',8.05],['s',5.75]]:court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -141,6 +142,13 @@ try{
      if(gateM)assert(frames.some(f=>f.ready&&f.station<=route[0][1])&&state.point.station>=route[1][1])
      if(turnM)assert(frames.some(f=>f.ready&&f.x>=route[0][1])&&state.point.x<=route[1][1])
      console.log(gateM?'M door':turnM?'M passage':'N door',compact?'compact':'desktop','no engine request')
+   }
+   if(provision){
+     assert(frames.some(f=>f.ready&&f.level==='AftStore'&&f.station>=162.25))
+     assert(frames.some(f=>f.ready&&typeof f.level==='number'&&f.station>159.51&&f.station<161.81))
+     assert(state.point.level==='i'&&state.point.station<=159.23)
+     assert.deepEqual(state.failures,[])
+     console.log('Port provisions stair',compact?'compact':'desktop',frames.length,'samples')
    }
    if(inner||press||gateN||gateJ){
      assert(frames.some(f=>f.ready&&f.station>=route[0][1])&&state.point.station<=route[1][1])
@@ -236,7 +244,8 @@ try{
      peakPending:peak('pending'),longestWaitMs:peak('wait'),processedBytes:state.processedBytes,
      totalWaitMs:state.totalWaitMs,evictions:state.unloaded,failures:state.failures}))
    for(const f of frames){
-     assert(!f.lost&&f.level===level&&f.pending<=2,JSON.stringify(f))
+     const onStair=provision&&(f.level==='AftStore'||(typeof f.level==='number'&&f.station>=159.51&&f.station<=161.81))
+     assert(!f.lost&&(f.level===level||onStair)&&f.pending<=2,JSON.stringify(f))
      assert.deepEqual(f.missing,f.uncovered)
      assert.equal(f.ready,!f.blocked)
      if(f.ready)assert.equal(f.uncovered.length,0)

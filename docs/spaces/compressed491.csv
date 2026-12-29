@@ -39,10 +39,10 @@ SteamRange76,13004,3611,4031
 Boiler,21520,3553,3882
 CrewLeaf,11084,3445,3445
 Ratlines,20296,3342,3342
-HoldFrame204,129742,3295,3295
 FixedJamb.LowerLeaf,31796,3288,4671
 SecondFit364,24461,3229,4977
 Drive84,16590,3180,3359
+HoldFrame204,129805,3167,3167
 AuxSet372,21872,3153,3153
 Port244.F,89866,2911,3394
 Parlour.Bed,44855,2843,10932
@@ -648,6 +648,7 @@ Shell / GrandSide,437,162,162
 Baths.Locker,1091,161,161
 Detail.Sockets.9,1467,161,161
 Detail.Tackle.Davit.11.1,5804,160,160
+StoreFlight516,1638,160,160
 Shell / Grand.Guard.forwardd,14673,159,159
 Basket203,7523,156,156
 Basket207,8663,156,156
@@ -1165,7 +1166,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1244414,0,0
+Shell / chalk,1243910,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
@@ -1231,7 +1232,7 @@ Shell / Hatch6,557,0,0
 Shell / Hold1,4492,0,0
 Shell / Hold2,4674,0,0
 Shell / Hold3,4675,0,0
-Shell / Hold4,4894,0,0
+Shell / Hold4,5485,0,0
 Shell / Hold5,4681,0,0
 Shell / Hold6,6217,0,0
 Shell / hull,19375,0,0
@@ -1454,6 +1455,7 @@ CentralEdge474,5805,-205,-205
 DiningFrame,3831,-205,-205
 PaintRack200,1033,-212,-212
 Second.DiningLight,2317,-214,-214
+Shell / StoreFlight516,2024,-221,-221
 Rack181,6440,-222,203
 Detail.Stair.84,5692,-225,-225
 PantryPipes,6750,-233,-233

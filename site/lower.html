@@ -36,14 +36,14 @@ document.querySelector('#count').textContent=count(r=>r.pending)+' of '+rows.len
 const list=document.querySelector('ul')
 const items=rows.map(r=>{
  const li=add(list,'li','')
- add(li,'span',r.id+' · '+(r.pending?isolated(r)?'Isolated walk':'Access unresolved':'Reviewed')).className='topic'
+ add(li,'span',r.id+' · '+(r.pending?isolated(r)?'Isolated walk':'Access unresolved':r.survey==='Main route group'?'Connected to main route':'Reviewed')).className='topic'
  add(li,'h2',r.name)
  add(li,'p',r.next)
  const links=add(li,'div','')
  links.className='aboard'
  add(links,'a','Review in explorer').href='../explore/?review='+r.id
  if(r.visit){
-   const text=r.visit.startsWith('COVER')?'Inspect closed cover':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder'
+   const text=r.visit.startsWith('COVER')?'Inspect closed cover':r.visit==='PROVISION516'?'Descend from G Deck':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder'
    add(links,'a',text).href='../explore/?start='+r.visit
  }
  if(['Orlop005','Orlop007'].includes(r.id))

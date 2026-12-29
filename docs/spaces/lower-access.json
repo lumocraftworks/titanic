@@ -192,10 +192,10 @@
     "id": "Orlop022",
     "name": "Provisions",
     "deck": "Orlop",
-    "survey": "Separate route sample",
-    "pending": true,
-    "next": "Check the port No. 4 trunk at N and separate the provisions route from cargo handling",
-    "visit": "COVER4P"
+    "survey": "Main route group",
+    "pending": false,
+    "next": "Check the side-by-side fit of the provision stairs against a Titanic-specific plan",
+    "visit": "PROVISION516"
   },
   {
     "id": "Orlop024",

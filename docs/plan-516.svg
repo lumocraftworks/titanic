@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 668" role="img" aria-labelledby="title desc">
+<title id="title">Port provisions stair between G and Orlop</title>
+<desc id="desc">The two stair symbols in Plate V fall over the existing G to F lane. The fitted descent shifts 1.59 metres outboard and 0.89 metres forward from the Orlop mark. A side view shows sixteen steps and the return to the aisle.</desc>
+<defs>
+  <marker id="tip" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#00776e"/></marker>
+  <pattern id="treads" x="137.632" y="0" width="9.2" height="74" patternUnits="userSpaceOnUse"><path d="M0 0V74" stroke="#739098" stroke-width="2"/></pattern>
+</defs>
+<rect width="1060" height="668" fill="#faf7ef"/>
+<g fill="#193845" font-family="system-ui,sans-serif" font-size="16">
+<text x="42" y="46" font-size="25" font-weight="650">516   /   The port stair below the ice rooms</text>
+<text x="42" y="76">Two readings from the 1911 plans and the flight fitted into the model</text>
+<path d="M42 97H1018M534 116V596M42 608H1018" stroke="#a1aba8"/>
+<g font-size="17" font-weight="650">
+  <text x="42" y="128">PLAN   ·   PORT ↑</text>
+  <text x="496" y="128" text-anchor="end">AFT →</text>
+  <text x="566" y="128">SECTION   ·   LOOKING INBOARD</text>
+  <text x="1018" y="128" text-anchor="end">AFT →</text>
+</g>
+<path d="M68 151V550" stroke="#193845" stroke-width="4"/>
+<text transform="translate(53 340)rotate(-90)" text-anchor="middle">Bulkhead M</text>
+<g stroke="#193845" stroke-width="2">
+  <rect x="137.63" y="180.64" width="147.2" height="71.68" fill="#d8efea"/>
+  <rect x="137.63" y="260" width="147.2" height="71.68" fill="#e0e6e5"/>
+  <path d="M137.63 180.64h147.2v71.68h-147.2zM137.63 260h147.2v71.68h-147.2z" fill="url(#treads)" stroke="none"/>
+</g>
+<path d="M83 170V345" stroke="#a1aba8" stroke-width="1.5"/>
+<text x="116" y="168">G landing</text>
+<text x="340" y="206" fill="#00776e" font-weight="650">Down to Orlop</text>
+<text x="340" y="232">10.28 m to port</text>
+<text x="361" y="286" font-weight="650">Up to F</text>
+<text x="361" y="310">9.04 m to port</text>
+<rect x="175.14" y="291.43" width="171.74" height="47.27" fill="none" stroke="#875893" stroke-width="3" stroke-dasharray="4 4"/>
+<rect x="192.77" y="283.32" width="151.28" height="70.18" fill="none" stroke="#ac4923" stroke-width="3" stroke-dasharray="10 5"/>
+<path d="M211.23 216.48V318.41H268.41" stroke="#ac4923" stroke-width="2" fill="none"/>
+<circle cx="268.41" cy="318.41" r="5" fill="#ac4923"/>
+<circle cx="211.23" cy="216.48" r="5" fill="#00776e"/>
+<path d="M111.4 216.48H319.4V525H465" stroke="#00776e" stroke-width="4" fill="none" marker-end="url(#tip)"/>
+<circle cx="111.4" cy="216.48" r="7" fill="#00776e"/>
+<path d="M90 388h43" fill="none" stroke="#875893" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="145" y="394">G symbol</text>
+<path d="M90 419h43" fill="none" stroke="#ac4923" stroke-width="3" stroke-dasharray="10 5"/>
+<text x="145" y="425">Orlop symbol</text>
+<text x="337" y="431" fill="#00776e">Turn inboard</text>
+<text x="337" y="454">at 162.35 m</text>
+<text x="337" y="511">Port store aisle</text>
+<path d="M92 546v-9m0 5h128m0 4v-9m-64 0v9" stroke="#193845" stroke-width="2"/>
+<text x="92" y="568">0</text><text x="220" y="568" text-anchor="end">2 m</text>
+<g transform="translate(710 202)">
+<path d="M-139 0H0V8H-139M202.4 287.53H308V296H202.4" fill="#d6dfdf" stroke="#193845" stroke-width="2"/>
+<path d="M-139 57H0M202.4 57H308" stroke="#193845" stroke-width="3"/>
+<path d="M0 57V8M202.4 57V-25" stroke="#193845" stroke-width="2"/>
+<path d="M0 0h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97h12.65v17.97" stroke="#193845" stroke-width="3" fill="none"/>
+<path d="M-91 -15H0L202.4 272.53H286" fill="none" stroke="#00776e" stroke-width="4" marker-end="url(#tip)"/>
+<path d="M65.2 49V65M145.7 49V65" stroke="#ac4923" stroke-width="4"/>
+<path d="M65.2 57H145.7" stroke="#ac4923" stroke-width="1.6" stroke-dasharray="3 4"/>
+<text x="-135" y="-29" font-weight="650">G Deck</text>
+<text x="-67" y="30" font-size="14">−15.183 m</text>
+<text x="65" y="38" fill="#ac4923">2 beams cut back</text>
+<path d="M-73 0V287.53m-8 0H181M-81 0h17" fill="none" stroke="#82979b" stroke-width="1.6"/>
+<text transform="translate(-85 150)rotate(-90)" text-anchor="middle">3.267 m rise</text>
+<text x="4" y="216">16 steps</text>
+<text x="4" y="241">2.30 m run</text>
+<text x="205" y="245" font-weight="650">Orlop</text>
+<text x="308" y="321" text-anchor="end">−18.450 m</text>
+</g>
+<text x="566" y="560" font-weight="650">Model centre relative to the Orlop symbol</text>
+<text x="566" y="585">1.59 m outboard and 0.89 m forward</text>
+<text x="42" y="640">The Shipbuilder, June 1911 · Plate V · The stair hand, width and landing arrangement remain estimates.</text>
+</g></svg>

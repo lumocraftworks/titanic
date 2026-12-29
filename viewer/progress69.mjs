@@ -255,6 +255,8 @@ export function progress(rows,atlas,csv,add){
    if(press498)components.push('S498 · cupboard swing checked against furniture')
    if(outer493)components.push(['R36-258','R36-270','R36-269'].includes(id)?'S496 · purpose unresolved, kept clear':'S496–497 · registered walls and lights, berth fit estimated')
    if(press494)components.push('S494 · entrance and cupboard swept together')
+   const provision516=['G046','Orlop022'].includes(id)
+   if(provision516)components.push('S516 · port provisions stair · Plate V · position and slope fitted')
    const gate508=['F045','F046','F048','F049','F051','F052'].includes(id)
    const light509=['E022','E023'].includes(id)||/^R36-08[5-9]$/.test(id)
    if(gate508)components.push('S508 · paired service approaches at J · fitted centres')
@@ -392,12 +394,13 @@ export function progress(rows,atlas,csv,add){
      Lower002:'Distinguish lower orlop access from X331 which targets the hold below',
      Hold003:'Find the crew aperture beside No. 2 and identify which side of the pipe tunnel it served',
      Hold004:'Trace the descent from the mail level without entering the pipe tunnel',
-     Orlop022:'Check the port No. 4 trunk at N and separate the provisions route from cargo handling',
+     Orlop022:'Check the side-by-side fit of the provision stairs against a Titanic-specific plan',
      Orlop024:'Check the starboard No. 4 trunk at N and resolve cold store access X201',
      Orlop025:'Locate the insulated access cover and keep the shaft tunnel roof sealed',
      Orlop026:'Trace the access down from G independently of the after tunnel escape'
    }[id]
-   if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
+   if(id==='Orlop022')flags.push('S516 · use X1855 stair to G · hatch cover remains closed')
+   else if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
    const shelter362=id==='D006'
    if(shelter362)components.push('Aft return and two glazed side lights · ownership inferred')
    const core363=/^D16[0-8]$/.test(id)||id==='D011'
@@ -498,7 +501,7 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold017')components.push('S201 · feed and hotwell wings · plate VIII · service flats inferred')
    if(['B024','B025','BSTRIPP','BSTRIPS'].includes(id))components.push('S202 · narrow divisions · use unknown')
    if(['C132','C090'].includes(id))components.push('S203 · C-7 and C-8 · three-berth trial')
-   if(['Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026','Lower002'].includes(id))components.push('S204 · hold frames and lining · inspection only')
+   if(['Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026','Lower002'].includes(id))components.push(id==='Orlop022'?'S204 · hold frames and lining':'S204 · hold frames and lining · inspection only')
    if(id==='Hold017')components.push('S205 · control tanks by the hotwell pumps · working levels unknown')
    if(['B93','B94','B95','B96'].includes(id))components.push('S206 · door hands and alley steps · offsets fitted')
    if(['C134','C092'].includes(id))components.push('S207 · fore passage entrance · berth arrangement comparative')
@@ -541,6 +544,7 @@ export function progress(rows,atlas,csv,add){
    if(outer493)studies.push('S493','S496','S497')
    if(press498)studies.push('S498')
    if(press494)studies.push('S494')
+   if(provision516)studies.push('S516')
    if(gate508)studies.push('S508')
    if(light509)studies.push('S509')
    if(id==='B016')studies.push('S510')
@@ -708,6 +712,7 @@ export function progress(rows,atlas,csv,add){
    if(watch452||annex452||landing452||wash454)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf')
    if(id==='B016')citations.push('https://catalog.archives.gov/id/5722336')
    if(light509)citations.push('https://titanic-cad-plans.website/wp-content/uploads/2025/01/Titanic2-website.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
+   if(provision516)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
    if(gate508||gate504||linen505)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf')
    if(linen505)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
    if(id==='Boat016')citations.push('https://catalog.archives.gov/id/5722336')

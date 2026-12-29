@@ -37554,7 +37554,8 @@
    "access": [
     "X293",
     "X891",
-    "X1257"
+    "X1257",
+    "X1855"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42518,7 +42519,8 @@
    "access": [
     "X124",
     "X327",
-    "X334"
+    "X334",
+    "X1855"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -104542,6 +104544,31 @@
    ],
    "width": 0.86,
    "grade": "Comparative F · galley side doors · swings inferred"
+  },
+  {
+   "id": "X1855",
+   "kind": "flight",
+   "name": "Provisions orlop",
+   "spaces": [
+    "Orlop022",
+    "G046"
+   ],
+   "points": [
+    [
+     "Orlop",
+     161.81,
+     -10.28,
+     "AftStore"
+    ],
+    [
+     "G",
+     159.51,
+     -10.28,
+     "i"
+    ]
+   ],
+   "width": 1.12,
+   "grade": "model · 1911 Plate V · descent offset and slope inferred"
   }
  ]
 }

@@ -1,7 +1,7 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 Stations and elevations use fixed ship coordinates rather than promenade sheer.
 """
-import frame204, cold208
+import frame204, cold208, provision516
 from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
@@ -41,7 +41,10 @@ def build(ctx):
                 nav['areas'].append([k,U,V,*sorted([hand*L,hand*(minwidth-margin)])])
                 wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
                 # Horizontal hatch cover study, distinguished by an inset and rim.
-                wall([pt(inner,U,H),side(U,H),side(V,H),pt(inner,V,H)])
+                if no==4 and hand<0:
+                    provision516.roof(q,wall,pt,U,V,inner,sections[U][-1],sections[V][-1],H)
+                else:
+                    wall([pt(inner,U,H),side(U,H),side(V,H),pt(inner,V,H)])
                 for h,j in zip(heights,heights[1:]):
                     wall([side(U,h),side(V,h),side(V,j),side(U,j)])
                 if inner:
@@ -52,6 +55,9 @@ def build(ctx):
                     wall([pt(inner,S,h),side(S,h),side(S,j),pt(inner,S,j)])
             for S in frames:
                 opening=(offset,r) if u-.08<S<v+.08 else None
+                if no==4 and hand<0:
+                    head,foot,axis,half=provision516.edges(q)
+                    if head<S<foot:opening=(axis,half)
                 frame204.frame(t,hand,S,heights,sections[S],inner,opening)
             for U,V in zip(stations,stations[1:]):
                 h=H*.47
@@ -65,6 +71,7 @@ def build(ctx):
                 for j in range(1,7):t.box('iron',x,-u-(v-u)*j/7,H-.064,2*r,.029,.025,True)
             nav['lowerPaths'].append([[hand*lane,S,k] for S in [a+.54,(a+b)/2,b-.54]])
         if not inner:nav['lowerPaths'].append([[-lane,a+.54,k],[lane,a+.54,k]])
+        if no==4:provision516.build(ctx,H,lane,(a+b)/2)
         if no==5:
             # Study 165. A local inspection loop, no crossing at N or O.
             nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])

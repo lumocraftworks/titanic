@@ -107,7 +107,7 @@ BerthEdge135,Review · pre-codec,12,18600,558,196,38,134250,30848,31961,after-de
 HallDuplex,Review · pre-codec,3,19584,870,163,0,154601,31912,31912,after-deck-engine
 Drive84,Review · pre-codec,6,8936,262,151,54,66980,31635,31812,amidships-deck-hold bridge-deck-hold
 Edge129,Review · pre-codec,3,7200,216,145,0,50087,31071,31071,stern-deck-lower
-HoldFrame204,Review · pre-codec,4,34952,1302,436,0,315211,30366,30366,after-deck-hold bow stern-deck-hold well
+HoldFrame204,Review · pre-codec,4,35024,1308,436,0,315701,30291,30291,after-deck-hold bow stern-deck-hold well
 FixedJamb.MidLeaf,Check movement · pre-codec,6,5280,440,401,188,41394,29781,30167,after-deck-cabins after-deck-upper amidships-deck-cabins amidships-deck-upper bridge-deck-cabins bridge-deck-upper
 Waiters155,Review · pre-codec,8,15456,448,196,88,118125,27292,30147,amidships-deck-fit-e8 amidships-deck-fit-e9
 Detail.WelinBed,Review · pre-codec,4,9440,360,214,20,70434,29896,30059,fine-after-high fine-bridge-high
@@ -960,6 +960,7 @@ Vestibule267,Review · pre-codec,3,456,26,15,0,3516,1311,1311,amidships-deck-wea
 Detail.Stair.49,Review · pre-codec,3,3696,41,10,0,46902,1310,1310,fine-bridge-low
 Rivets.S.13,Review · pre-codec,1,4068,226,18,0,27629,1305,1305,fine-amidships
 CasingMount180,Review · pre-codec,3,760,42,19,0,6425,1304,1304,after-deck-lower
+StoreFlight516,Review · pre-codec,2,360,22,17,0,2848,1304,1304,after-deck-hold
 Rivets.P.10,Review · pre-codec,2,5004,278,45,0,27867,1299,1299,fine-amidships
 Detail.Craft.Detail.Stair.65,Review · pre-codec,2,1264,30,6,0,17081,1298,1298,fine-after-low
 Detail.Quadrant.Davit.02.-1,Review · pre-codec,3,448,24,12,0,3987,1295,1295,fine-bridge-high
@@ -990,6 +991,7 @@ Rivets.P.9,Review · pre-codec,2,5400,300,50,0,29878,1185,1185,fine-amidships
 Cargo.6.P,Review · pre-codec,3,2232,96,5,0,25066,1174,1174,stern-deck-main
 Shell / Docking,Shell codec review,3,1492,23,4,0,18667,1171,1171,shell
 Detail.Cane,Review · pre-codec,1,22592,432,3,0,371683,1166,1166,fine-after-high
+Shell / StoreFlight516,Shell codec review,3,564,43,32,0,3476,1160,1160,shell
 Lamp199,Review · pre-codec,2,1920,24,4,0,20201,1159,1159,room-bridge-1
 Shell / Cargo.6.P,Shell codec review,3,1420,21,3,0,17274,1159,1159,shell
 Detail.PipeClip.13,Review · pre-codec,1,720,36,8,0,7549,1154,1154,fine-amidships
@@ -1651,7 +1653,7 @@ Shell / Canvas.Boat.16,Shell codec review,1,982,1,0,0,11653,0,0,shell
 Shell / Capstan,Shell codec review,1,2288,4,0,0,21644,0,0,shell
 Shell / Cargo,Shell codec review,2,16,8,0,0,331,0,0,shell
 Shell / CentreAnchor,Shell codec review,2,296,6,0,0,3914,0,0,shell
-Shell / chalk,Shell codec review,1,206940,2045,0,0,1933368,0,0,shell
+Shell / chalk,Shell codec review,1,206952,2045,0,0,1933312,0,0,shell
 Shell / ChartLocker,Shell codec review,1,24,2,0,0,260,0,0,shell
 Shell / Coal,Shell codec review,2,164,82,0,0,2454,0,0,shell
 Shell / CounterLight,Shell codec review,2,300,10,0,0,3199,0,0,shell
@@ -1717,7 +1719,7 @@ Shell / Hatch6,Shell codec review,1,60,1,0,0,654,0,0,shell
 Shell / Hold1,Shell codec review,2,600,300,0,0,7084,0,0,shell
 Shell / Hold2,Shell codec review,2,732,366,0,0,8679,0,0,shell
 Shell / Hold3,Shell codec review,2,732,366,0,0,8704,0,0,shell
-Shell / Hold4,Shell codec review,2,876,438,0,0,10439,0,0,shell
+Shell / Hold4,Shell codec review,2,886,443,0,0,10557,0,0,shell
 Shell / Hold5,Shell codec review,2,688,344,0,0,8223,0,0,shell
 Shell / Hold6,Shell codec review,2,852,426,0,0,10230,0,0,shell
 Shell / hull,Shell codec review,1,2216,1108,0,0,28469,0,0,shell
