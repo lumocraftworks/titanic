@@ -47,8 +47,10 @@ for(const [j,[,x,s]] of items.filter(r=>r[5]==='Oil tank group').entries()){
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 useDoorCollision(doors.blocks)
 try{
- const route=nav.lowerPaths.find(p=>p[0][2]==='i'&&p.at(-1)[0]===-11.59&&p.at(-1)[1]>140&&p.at(-1)[1]<141)
- assert(route)
+ const bay=nav.lowerPaths.find(p=>p[0][2]==='i'&&p.at(-1)[0]===-12.45&&p.at(-1)[1]===135.31)
+ const turn=nav.lowerPaths.find(p=>p[0][0]===-12.45&&p[0][1]===135.31)
+ assert(bay&&turn)
+ const route=[...bay,turn[1]]
  const door=doors.leaves.find(d=>d.level==='i'&&Math.abs(d.x+11.26)<.001&&Math.abs(d.s-route[1][1])<.001)
  assert(door)
  for(const speed of [1,3,6]){

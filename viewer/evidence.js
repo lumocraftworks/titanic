@@ -27,6 +27,10 @@ export function evidence(place,d){
  if(title.startsWith('C Deck · No. 1 hatch grating')){
    add('No. 1 hatch','Symons looked down through a grating from C Deck. The view to the covered hatch below is reconstructed. The grille spacing is estimated.',['Symons · Q11365–11410','https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php'])
  }
+ if(title==='Orlop · No. 2 cargo or motor cars'){
+   add('Use','The joint plan reserves the space for cargo or motor cars. A particular vehicle or cargo is unconfirmed.',plateV)
+   add('Hatches','The court profile shows a flush Orlop and raised edges above. Closed boards and frame details are fitted. No permanent ladder is located.',['Court exhibit 14b · profile',exhibit[1]])
+ }
  const firing=/^Boiler room [1-6] · firing floor$/.test(title)
  const grating=title.match(/^Boiler room ([1-6]) · (port|starboard) grating below G Deck$/)
  const cavell=['Cavell · Q4194–4210, 4228–31','https://www.titanicinquiry.org/BOTInq/BOTInq05Cavell01.php']
@@ -70,7 +74,7 @@ export function evidence(place,d){
  }
  if(title.startsWith('G Deck · Brine return tank room')){
    add('Duty','The return tanks were on G Deck above the evaporators. Their number and dimensions are estimated.',['The Shipbuilder · Refrigeration','https://www.encyclopedia-titanica.org/refrigerating-installation.html'])
-   add('Position','The joint plan shows a larger room by the shell. The model leaves room for a separate passage beside the engine casing.',plateV)
+   add('Position','The joint plan shows a larger room by the shell. The model follows the clipped corner and one passage along the casing. The casing width is estimated.',plateV)
    add('Door','A mark near the after end suggests an entrance. The hinge and exact opening are fitted.',plans('G'))
  }
  if(/^Orlop · Forepeak store|^Forepeak G stores/.test(title)){
@@ -231,10 +235,18 @@ export function evidence(place,d){
    add('Use','The after tunnel runs under the cargo hold. The inquiry lists no door through P to the peak tank.',compartments)
    add('Layout','The starboard side, rising footway, rails and shaft cover are fitted estimates. The profile shows the tunnel but gives no walkway details.', ['Exhibit 14b · Profile',exhibit[1]])
    add('Access','Wilding placed an escape to the steering gear house here. The cutaway shows its destination. The ladder and its landing remain unlocated.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }else if(title==='E Deck · No. 6 hatch passage'){
+   add('Use','The hatch stands between two passages, with cabins and a pantry at its ends.', ['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
+   add('Layout','The removable E cover is an estimate for passenger service. Its height, the beam and the starboard recess remain uncertain.', ['Hatchway study · J. Roches','https://www.encyclopedia-titanica.org/community/threads/open-or-enclosed-hatchways.31675/'])
+   add('Access','Continue aft beside the hatch. No descent through the cargo opening is established.', ['Exhibit 14b · Profile',exhibit[1]])
+ }else if(/^[FG] Deck · No. 6 hatch passage$/.test(title)){
+   add('Use','Passenger passages flank the No. 6 cargo hatch. The passenger stair is farther aft.', ['The Shipbuilder · Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up'])
+   add('Layout','The fore and aft walls follow the plans. The removable cover, beam and fastening details show one possible arrangement at sea.', ['Hatchway study · J. Roches','https://www.encyclopedia-titanica.org/community/threads/open-or-enclosed-hatchways.31675/'])
+   add('Access','Walk along either passage. No working ladder to the hold has been located here.', ['Exhibit 14b · Profile',exhibit[1]])
  }else if(title==='Cargo inspection · No. 6'){
    add('Use','The longitudinal profile places cargo over the after shaft tunnel.', ['Exhibit 14b · Profile',exhibit[1]])
    add('Layout','The aft lining stops an estimated 1.35 m before the peak tank. Its width and framing are inferred. The flat over the tunnel remains closed.', ['British inquiry · Structure','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepStructure.php'])
-   add('Access','Wilding described an escape to the steering gear house. The location and shape of the climb are uncertain. Use the After tunnel cutaway to inspect the destination.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+   add('Access','No verified descent to the cargo room. Wilding’s escape to the steering gear house serves the separate tunnel below the watertight flat.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
  }else if(/^A Deck · (lounge deck pantry|aft cloakroom)$/i.test(title)){
    add('Use','The A Deck plan labels this room and shows its door to the starboard promenade.',exhibitA)
    add('Layout','The dimensions are fitted. The adjoining tank room remains closed pending evidence for an entrance.')

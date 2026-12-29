@@ -11,7 +11,7 @@ try{
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
    const url=new URL(base)
-   const [x,s,k,yaw]=gate?[-11.59,140.02,'i',-Math.PI/2]:[-12.98,134.27,'EP',Math.PI/2]
+   const [x,s,k,yaw]=gate?[-10.89,140.02,'i',-Math.PI/2]:[-12.98,134.27,'EP',Math.PI/2]
    url.searchParams.set('walk',JSON.stringify([x,-s,k,yaw,-.16,true]))
    await page.goto(url.href)
    page.setDefaultTimeout(90000)
@@ -38,7 +38,7 @@ try{
        await page.waitForFunction(([gate,key])=>{
          const report=JSON.parse(document.querySelector('#stats').dataset.stream)
          const {x}=report.point
-         return report.ready&&(gate?(key==='w'?x< -12.65:x> -11.67):(key==='w'?x> -10.7:x< -12.79))
+         return report.ready&&(gate?(key==='w'?x< -12.65:x> -10.98):(key==='w'?x> -10.7:x< -12.79))
        },[gate,key],{timeout:30000})
      }finally{await page.keyboard.up(key)}
      const state=await data()

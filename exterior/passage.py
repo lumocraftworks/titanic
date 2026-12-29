@@ -127,6 +127,14 @@ def passage(q,routes,area,solid,box,face):
     from inboard437 import LIMITS, ALLEY, GAP, ROOMS
     from n544 import N,SLOT,O,O_SLOT
     def lining(x,u,v,*,alley_only=False):
+        # No. 6 on E. Stop the port wall and its rails at each end
+        # of the coaming, retaining the full obstacle on the low edge.
+        first,last=q.cargo37[5][6:8]
+        if x==-N_IN and v>first and u<last:
+            if u<first:lining(x,u,first)
+            routes['obstacles'].append(['E',max(first,u),min(last,v),x-.041,x+.041])
+            if v>last:lining(x,last,v)
+            return
         if v<=u:return
         # E-11 through the stewardess room. The rail is on the alley side,
         # opposite the outer bank. Do not run it through the berth heads.

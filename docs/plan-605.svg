@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 524" font-family="Arial,sans-serif" fill="#163749">
+<title>Plan of E Deck at No. 6 with passenger spaces in the drawing and the fitted return on starboard</title>
+<rect width="1000" height="524" fill="#faf8ef"/>
+<text x="26" y="40" font-weight="bold" font-size="25">E Deck · where the working passage meets No. 6</text>
+<g font-size="16">
+<text x="26" y="83">1911 PLATE IV    /   bow →</text>
+<text x="506" y="83">MODEL    /   port above · bow →</text>
+<rect x="28" y="110" width="410" height="288" fill="#c1e7de"/>
+<rect x="28" y="166" width="410" height="176" fill="#e0e0d7"/>
+<path d="M28 254H438M155 166V342M310 166V342" stroke="#163749" stroke-width="3" fill="none"/>
+<rect x="157" y="166" width="151" height="176" fill="#fedda0"/>
+<g text-anchor="middle">
+<text x="92" y="215">Pantry</text><text x="92" y="301">4</text>
+<text x="374" y="215">4</text><text x="374" y="301">4</text>
+<text x="234" y="260">No. 6</text><text x="233" y="145">Port passage</text>
+<text x="233" y="377">Starboard passage</text>
+</g>
+<path fill="#c1e7de" d="M508 110H962V162H508ZM508 368H962V414H508Z"/>
+<rect x="646" y="162" width="156" height="170" fill="#fedda0"/>
+<rect x="646" y="332" width="156" height="36" fill="#65c3b3"/>
+<path d="M646 162V368M802 162V368M508 162H646M802 162H962M508 368H646M802 368H962" stroke="#163749" stroke-width="4" fill="none"/>
+<path d="M646 368H802" stroke="#173f51" stroke-dasharray="6 5" stroke-width="2" fill="none"/>
+<path d="M733 110V128M697 414V396M829 414V396" stroke="#a14733" stroke-width="7"/>
+<text x="675" y="236">5.49 m wide</text><text x="670" y="262">3.05 m long</text>
+<text x="660" y="355">0.82 m return</text>
+<text x="511" y="144">1.26 m</text><text x="510" y="397">1.10 m</text>
+<text x="28" y="454">Schematic · figures on the plan indicate berths · grey rooms still need a separate fit</text>
+<text x="28" y="483">Dark walls at each end · yellow estimated closure · red existing door axes · dashed former wall</text>
+</g></svg>

@@ -119,8 +119,10 @@ def engineers(ctx,hand):
     w.side(outer,u,b)
     w.end(b,inner,outer)
     w.side(inner,u,t-.43)
-    w.side(inner,t+.43,b)
-    oil_path=[(12.45,t),(12.45,135.31),(11.59,135.31),(11.59,b-.49)]
+    # Plate V shows no second alley alongside the brine room.
+    # Stop the fitted divider at the after end of the last oil group.
+    w.side(inner,t+.43,135.0 if hand<0 else b)
+    oil_path=[(12.45,t),(12.45,135.31)]
     shop_path=[(12.13,t),(12.13,b-.49)]
     label=w.room(u,b,inner,outer,bay,
                  start+[(lane,t)]+(oil_path if hand<0 else shop_path))
@@ -131,7 +133,9 @@ def engineers(ctx,hand):
         # The three paired symbols face the passage from the casing side.
         # Leave a dogleg behind them to reach the brine room end of the bay.
         from brine196 import fit as brine_room
-        brine_room(w,b,outer,oil_path[-2])
+        turn=(lane,oil_path[-1][1])
+        w.path([oil_path[-1],turn])
+        brine_room(w,b,outer,turn)
         from paint200 import fit as paint_room
         paint_room(w,outer)
         from oil166 import tanks

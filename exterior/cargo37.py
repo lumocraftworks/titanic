@@ -91,6 +91,8 @@ def build(ctx):
                 if hand==1:
                     from orlop564 import return_plate
                     return_plate(t,stations,sections,a,b,H,u,v,r,inner,q.crew37)
+                    import motor601
+                    motor601.build(ctx,stations,sections,breadth)
             elif no==3:
                 if hand==1:
                     from tank585 import fit

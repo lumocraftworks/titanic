@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+<title id="title">No. 2 tween deck and the closed hatch above it</title>
+<desc id="desc">The inspection starts clear of two possible stair positions. A diagram compares the fitted hatch with the projection against bulkhead C. A cross section shows three raised covers over the flat motor-car deck. The passage below separates the port and starboard sides of the hold.</desc>
+<rect width="1200" height="850" fill="#fffdf6"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#183848" font-size="18">
+<text x="43" y="52" font-size="32">No. 2   /   Cargo or motor cars</text>
+<text x="43" y="86">Orlop003   ·   Separate inspection   ·   No connection to the crew passage</text>
+<path d="M635 104V815" stroke="#bdc6c3" stroke-width="2"/>
+<text x="45" y="128" font-size="21">Orlop plan   ·   Port above   ·   Forward →</text>
+<g stroke="#183848" stroke-width="2" fill="none">
+<path d="M82 150V685M579 230V603" stroke-dasharray="5 5"/>
+<path d="M85 149L290 194L415 222L577 252V580L415 610L290 638L85 683Z" fill="#e5eeeb"/>
+<rect x="128" y="318" width="161" height="196" fill="#fdfbf4"/>
+<path d="M128 342H289M128 367H289M128 391H289M128 441H289M128 465H289M128 490H289" stroke="#b1c0bc" stroke-width="1"/>
+<rect x="82" y="318" width="165" height="196" stroke="#ab542a" stroke-dasharray="8 5" stroke-width="3"/>
+<rect x="526" y="333" width="53" height="166" fill="#fae6cd" stroke="#ab542a" stroke-dasharray="7 4"/>
+<circle cx="552" cy="364" r="16" stroke="#ab542a"/>
+<circle cx="552" cy="468" r="16" stroke="#ab542a"/>
+<path d="M104 285H505V547H104ZM104 416H505M208 285V547" stroke="#00756b" stroke-width="4"/>
+<circle cx="505" cy="416" r="9" fill="#00756b" stroke="#fffdf6" stroke-width="3"/>
+<path d="M128 318L115 254H140M289 318L315 254H341M552 333V217H527" stroke="#8f9e9c"/>
+<path d="M82 685V715H579V604M82 700V724M579 700V724"/>
+</g>
+<text x="63" y="176" font-weight="bold">C</text>
+<text x="590" y="259" font-weight="bold">B</text>
+<text x="144" y="260" fill="#ab542a">Plan position</text>
+<text x="346" y="260">Fitted opening</text>
+<text x="520" y="222" fill="#ab542a" text-anchor="end">Stair outline on Plate V</text>
+<text x="182" y="379" text-anchor="middle">Flush</text>
+<text x="182" y="401" text-anchor="middle">cover</text>
+<text x="486" y="386" fill="#00756b" text-anchor="end">Start at −6.60 m</text>
+<text x="445" y="455" fill="#00756b" text-anchor="end">Walk across the boards</text>
+<text x="119" y="588" fill="#00756b">Return along either side</text>
+<text x="331" y="742" text-anchor="middle">51 ft   /   15.5448 m   ·   32 drawing units per metre</text>
+<text x="45" y="786" fill="#ab542a">Both drawings place the hatch against C.</text>
+<text x="45" y="810">The current hatch ends 1.43 m short of the bulkhead.</text>
+<text x="670" y="128" font-size="21">Across the hatch   ·   Fitted section</text>
+<text x="670" y="158">Port to left   ·   Heights shown approximately</text>
+<g stroke="#183848" stroke-width="4" fill="none">
+<path d="M737 217H1153"/>
+<path d="M737 302H850V294H1040V302H1153M737 382H850V370H1040V382H1153M737 458H850V449H1040V458H1153"/>
+<path d="M737 486V464M1153 486V464M737 486L764 551L815 707H1075L1126 551L1153 486"/>
+<path d="M764 551H1126"/>
+<path d="M850 294H1040M850 370H1040M850 449H1040" stroke="#a35227" stroke-width="7"/>
+<path d="M850 551H1040" stroke="#00756b" stroke-width="7"/>
+<path d="M921 707V606H969V707" fill="#d2dedc"/>
+<path d="M850 219V547M1040 219V547" stroke="#8d9b9a" stroke-width="1.5" stroke-dasharray="6 5"/>
+</g>
+<g font-size="19" font-weight="bold">
+<text x="687" y="222">D</text><text x="687" y="307">E</text><text x="687" y="387">F</text><text x="687" y="463">G</text><text x="673" y="556">Orlop</text><text x="673" y="665">Hold</text>
+</g>
+<g text-anchor="middle">
+<text x="945" y="207">Existing slab</text>
+<text x="945" y="279" fill="#a35227">254 mm rise</text>
+<text x="945" y="355" fill="#a35227">381 mm rise</text>
+<text x="945" y="434" fill="#a35227">305 mm rise</text>
+<text x="945" y="509" fill="#00756b" font-weight="bold">Inspection space</text>
+<text x="945" y="535">Flush at −16.30 m</text>
+<text x="863" y="655">Cargo</text><text x="1027" y="655">Cargo</text>
+<path d="M945 669V733" stroke="#183848" stroke-width="1.5"/>
+<text x="945" y="756">Enclosed firemen’s passage</text>
+<text x="945" y="797">Rises are estimates from court exhibit 14b.</text>
+</g>
+</g>
+</svg>

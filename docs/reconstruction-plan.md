@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 601–605
+
+* [Inspect the motor-car space at No. 2](sprint601.md). The supported walk is separate from the crew stair and the cargo floor below it. Look for a contemporary access detail before linking the levels.
+* Follow the after passages past No. 6 on [F](sprint602.md) and [E](sprint605.md). Check the covers against the long section and keep the loading opening distinct from an escape route.
+* [Take the shorter path beside the oil stores](sprint603.md). The new turn replaces a detour to the brine-room door. It does not resolve the descent to the evaporator room.
+* [Compare the lifeboat framing](sprint604.md) in both upper detail files. Keep the frame references local while a separate request costs more for a visitor seeing only the after group.
+
 ## Studies 596–600
 
 * Inspect both [Lower Orlop returns at B](sprint596.md). The floor reaches the bulkhead beside the firemen’s stairs. A crew landing at this level still needs evidence.

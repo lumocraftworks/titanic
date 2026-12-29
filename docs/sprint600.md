@@ -1,5 +1,7 @@
 # Study 600 · Past both brine tanks on G Deck
 
+[Study 603](sprint603.md) replaces the two passages described below with one common passage. X1542 moves another 660 mm inboard. The oil bay now opens into the passage beyond its last tank group.
+
 [Approach the door](https://rmstitanic.app/explore/?start=BRINE196) from the oil stores. Step through, turn forward and pass the two open tanks on their inboard side. At the forward end turn outboard toward the shell. [Look aft from the turn](https://rmstitanic.app/explore/?start=FORE600) to compare the standing and seated views.
 
 The earlier lining left only **88 mm** between its face and the reserved tank envelope. You could visit the after end but could not get beside the forward tank. Moving the lining and door **550 mm inboard** leaves 638 mm along the straight part of the room. The two tanks remain on their original eight feet. A narrower aisle outside still leads back to the [oil and paint stores](sprint200.md).

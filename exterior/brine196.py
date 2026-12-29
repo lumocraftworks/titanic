@@ -5,12 +5,10 @@ from joinery import door
 from skin import zone
 
 def fit(w,b,outer,approach):
-    # Compress the transverse offsets to the working bay. Keep the diagonal
-    # return at the forward corner, ending before the inboard passage.
+    # Plate V has a single passage between casing and return room.
+    # Follow the passage line from the oil groups at the clipped end.
     a,c=135.61,136.34
-    # Study 600. Use the extra width available after the changes to
-    # the oil passage. Keep a clear strip on each side of the lining.
-    inner,knee=11.92,12.04
+    inner,knee=11.26,11.99
     s=140.02
     half=.43
     w.end(a,knee,outer)
@@ -24,6 +22,10 @@ def fit(w,b,outer,approach):
     for side in (-1,1):
         post=s+side*.4375
         w.nav['obstacles'].append([w.k,post-.033,post+.033,*w.bounds(inner-.008,inner+.122)])
+    # Carry the same toe clearance round the open end of the
+    # divider and along the casing side of the shared passage.
+    w.nav['obstacles'].append([w.k,127.02,135.,*w.bounds(inner-.051,inner+.051)])
+    w.nav['obstacles'].append([w.k,w.q.shop49[1],b,*w.bounds(10.459,10.561)])
     low,high=w.z(a),w.z(a)+w.head
     def ring(z):
         return [(w.x(x),t,z) for x,t in [(knee-.037,a),(knee+.037,a),

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 492" font-family="Arial,sans-serif" fill="#19394c">
+<title>No. 6 cargo hatch on F Deck above the G passages</title>
+<rect width="960" height="492" fill="#faf8ef"/>
+<text x="30" y="39" font-size="24" font-weight="bold">No. 6 · F Deck and the cargo opening</text>
+<g font-size="16">
+<text x="30" y="80">PLAN   /   port above · bow →</text><text x="488" y="80">SECTION   /   across the ship</text>
+<path d="M30 106H430V145H30ZM30 365H430V404H30Z" fill="#cde5e1"/>
+<path d="M30 145H170V365H30ZM290 145H430V365H290Z" fill="#e4e1d4"/>
+<rect x="170" y="145" width="120" height="220" fill="#ffdfaa"/>
+<path d="M170 145V365M290 145V365" stroke="#19394c" stroke-width="5"/>
+<path d="M230 145V365" stroke="#99603b" stroke-width="4" stroke-dasharray="7 5"/>
+<g text-anchor="middle"><text x="230" y="131">Port passage</text><text x="230" y="391">Starboard passage</text><text x="100" y="250">Cabins</text><text x="360" y="250">Cabins</text><text x="230" y="269" transform="rotate(-90 230 269)" fill="#19394c" stroke="#ffdfaa" stroke-width="5" paint-order="stroke">5.49 × 3.05 m</text></g>
+<path d="M490 178H568V167H840V178H926M490 299H568V286H840V299H926" fill="none" stroke="#173e55" stroke-width="5"/>
+<path d="M568 173H840M568 292H840" stroke="#a56a3d" stroke-width="6"/>
+<path d="M570 182H839M570 299H839" stroke="#a56a3d" stroke-width="8"/>
+<path d="M568 299V404H840V299" fill="none" stroke="#173e55" stroke-width="4"/>
+<text x="498" y="161">F</text><text x="498" y="281">G</text>
+<text x="578" y="142">8 in coaming · removable boards</text>
+<text x="618" y="215">Transverse beam</text>
+<text x="579" y="267">10 in coaming · separate fit</text>
+<text x="657" y="346">Orlop026</text><text x="614" y="373">Descent unlocated</text>
+<text x="30" y="453">1911 Plate V · end walls in blue · fitted covers and beams in brown · schematic section</text>
+</g></svg>

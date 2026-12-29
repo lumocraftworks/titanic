@@ -36391,7 +36391,8 @@
     "X1083",
     "X1256",
     "X1542",
-    "X1543"
+    "X1543",
+    "X1871"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -36508,7 +36509,9 @@
    "access": [
     "X194",
     "X195",
-    "X1256"
+    "X1256",
+    "X1542",
+    "X1871"
    ],
    "grade": "estimate",
    "group": "D038"
@@ -98695,13 +98698,14 @@
    "kind": "door",
    "name": "Brine return tank room",
    "spaces": [
-    "G038"
+    "G038",
+    "G039"
    ],
    "points": [
     [
      "G",
      140.02,
-     -11.92,
+     -11.26,
      "i"
     ]
    ],
@@ -105030,6 +105034,25 @@
     ]
    ],
    "grade": "Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted"
+  },
+  {
+   "id": "X1871",
+   "kind": "open edge",
+   "name": "Oil tank return to the engineering passage",
+   "spaces": [
+    "G038",
+    "G039"
+   ],
+   "points": [
+    [
+     "G",
+     135.31,
+     -11.26,
+     "i"
+    ]
+   ],
+   "width": null,
+   "grade": "Plate V · shared passage · turn and oil group footprints fitted"
   }
  ]
 }

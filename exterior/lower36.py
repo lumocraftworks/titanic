@@ -242,10 +242,8 @@ def build(q,nav,box,batches,deck,face):
                 aft_inner=3.50
                 w.slab(198.40,b,2.80,aft_inner)
             else:w.slab(a,b,2.80,3.73)
-            if level=='i':
-                from hatch559 import alley
-                alley(w,a,b)
-            else:w.side(2.80,a,b)
+            from hatch559 import alley
+            alley(w,a,b)
             w.end(a,2.80,3.73)
             start=[(3.08,207.7),(3.08,203)]
             w.path(start+[(3.08,a+.46)])
@@ -804,8 +802,19 @@ def stern_e(ctx):
         if hand<0:
             w.end(203.82,3.72,4.82)
             continue
-        w.slab(194.29,203.82,3.72,4.82)
-        w.side(3.72,194.29,202.38)
+        # Split the old chord at the sheer control so its seam with
+        # the new return is flush at the after end of the hatch.
+        w.slab(194.29,199,3.72,4.82)
+        w.slab(199,203.82,3.72,4.82)
+        # E port already reaches 2.90 m. Meet the opposite coaming
+        # with a local starboard return. End panelling is in hatch602.
+        u,v=w.q.cargo37[5][6:8]
+        w.side(3.72,194.29,u)
+        w.side(3.72,v,202.38)
+        w.slab(u,v,2.90,3.72)
+        w.nav['obstacles'].append(['N',u,v,2.859,2.941])
+        for s in (u,v):
+            w.nav['obstacles'].append(['N',s-.037,s+.037,2.90,3.72])
         w.end(194.29,3.72,4.82)
         w.row(194.29,198.94,4.82,8.37,2,'After third-class room',[(3.08,205.1),(4.27,205.1)],4.27)
         w.row(199.02,203.74,4.82,7.07,2,'After third-class room',[(3.08,205.1),(4.27,205.1)],4.27)

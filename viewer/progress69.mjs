@@ -271,6 +271,7 @@ export function progress(rows,atlas,csv,add){
    if(id==='Orlop006')flags.push('S556 · single swing at No. 3 · landing unresolved')
    if(id==='E070')flags.push('S551 · port slide at O · secondary dimensions and fitted gear')
    if(id==='Hold020')flags.push('S549 · brine bank adjusted · shaft escape remains isolated')
+   if(id==='Orlop003')flags.push('S601 · cargo or motor cars · sealed tween deck · isolated inspection')
    if(cover546)flags.push('S546 · No. 2 weather cover · ventilated sides · lower access unresolved')
    const shaft540=['Hold020','Hold019','E070'].includes(id)
    const cargo541=['Lower002','Hold003'].includes(id)
@@ -630,7 +631,8 @@ export function progress(rows,atlas,csv,add){
    if(['E074','E073'].includes(id)||name==='After starboard cabin bay')studies.push('S558')
    if(['F068','G062','Hold020'].includes(id))studies.push('S557')
    if(['Orlop002','Lower002','Hold002'].includes(id))studies.push('S563')
-   if(['Orlop003','Hold003'].includes(id))studies.push('S564')
+   if(['Orlop003','Hold003'].includes(id))studies.push('S564','S601')
+   if(['G005','F089','E120'].includes(id))studies.push('S601')
    if(turbine565)studies.push('S565')
    if(['Orlop004','Orlop006','G007'].includes(id))studies.push('S568')
    if(['Hold002','Lower002','Orlop002'].includes(id))studies.push('S567')
@@ -659,6 +661,8 @@ export function progress(rows,atlas,csv,add){
    if(['Hold009','Hold010','Orlop012','Orlop013','G028'].includes(id))studies.push('S597')
    if(id==='Orlop020')studies.push('S598')
    if(id==='G038')studies.push('S600')
+   if(['G038','G039'].includes(id))studies.push('S603')
+   if(id==='Orlop026')studies.push('S602','S605')
    if(id==='Orlop026')studies.push('S559')
    if(['Orlop027','Hold022'].includes(id))studies.push('S561')
    if(['Orlop001','Lower001','Hold001'].includes(id))studies.push('S562')
@@ -836,7 +840,7 @@ export function progress(rows,atlas,csv,add){
      upperReview?upperReview:turbine565?'Verify the electrical store exit and its connection to the port passage':
      id==='Hold002'?'Check the proposed ladder against the narrow tank top. The projected line leaves the hull.':
      id==='Orlop002'?'Locate an opening to the hold independently of the crew spirals':
-     id==='Orlop003'?'Verify the height of the cargo plate above the crew passage and locate the ladder':
+     id==='Orlop003'?'Confirm the ladder position, hatch alignment and height of the plate above the crew passage':
      transfer530?transfer530:peakReview523?peakReview523:id==='Orlop007'?'Confirm the hand of the mail stair and the boundary beside the specie room':access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
    const citations=peak370?['https://catalog.archives.gov/id/5722336','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:
@@ -862,6 +866,7 @@ export function progress(rows,atlas,csv,add){
    if(['Lower001','Hold001'].includes(id))citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php')
    if(['Orlop027','Hold022'].includes(id))citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq19Wilding05.php')
    if(['Orlop002','Hold002','Orlop003'].includes(id))citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
+   if(['Orlop003','Hold003','G005','F089','E120'].includes(id))citations.push('https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_%28page_2%29.jpg')
    if(['Orlop003','Hold003'].includes(id))citations.push('https://titanicinquiry.org/lol/depositions/wilding04.php')
    if(turbine565)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq06Scott02.php','https://www.titanicinquiry.org/BOTInq/BOTInq05Ranger01.php')
    if(['E015','E067','R36-371'].includes(id))citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up','https://www.titanicinquiry.org/BOTInq/BOTInq05Ranger01.php')

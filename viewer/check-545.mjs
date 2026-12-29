@@ -44,6 +44,14 @@ scene.traverse(m=>{
  m.raycast=acceleratedRaycast
  walls.push(m)
 })
+const rim=[]
+scene.traverse(m=>{
+ if(m.isMesh&&m.userData.name==='shell.Hatch605.iron'){
+   m.material.side=DoubleSide
+   rim.push(m)
+ }
+})
+assert(rim.length)
 const slab=walls.filter(m=>m.userData.name==='shell.deck')
 const ray=(group,x,s,z,u,v,length)=>new Raycaster(new Vector3(x,z,s),new Vector3(u,v,0),0,length).intersectObjects(group,false)
 let floorChecks=0,gateChecks=0
@@ -71,8 +79,13 @@ for(const t of [O-.23,O,O+.38])for(const offset of [.07,.96,1.24,1.945]){
 for(const [a,b] of [[187.29,190.9476],[195.912,198.96]]){
  for(let i=0;i<50;i++){
    const s=a+(b-a)*(i+.5)/50
-   const x=-3.36,z=floor(x,-s,'E')+1.25
-   const h=ray(walls,x,s,z,1,0,.75)[0]
+   const x=-3.36,z=floor(x,-s,'E')+(a>195?.12:1.25)
+   const h=ray(a>195?rim:walls,x,s,z,1,0,.75)[0]
+   if(a>195){
+     assert(Math.abs(h.point.x+2.90)<.001)
+     assert(!clear(-2.90,-s,'E'))
+     assert(!ray(walls,x,s,z+1.13,1,0,.75).length)
+   }
    assert(h&&h.point.x< -2.7432,[x,s,h?.point.x])
  }
 }

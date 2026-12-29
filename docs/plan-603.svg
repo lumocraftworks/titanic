@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="Helvetica Neue, Arial, sans-serif" fill="#19394a" font-size="16">
+<title>Study 603. Port return tank room, casing and oil bay.</title>
+<desc>On G Deck the two former passages become a single passage. X1871 is a turn into the oil bay. On F Deck the casing door marks do not coincide with the fitted stair.</desc>
+<rect width="960" height="700" fill="#fcf8ef"/>
+<text x="38" y="47" font-size="27" font-weight="bold">603   One passage beside the return tanks</text>
+<text x="38" y="77">G Deck   ·   port side above   ·   bow to the right   ·   fitted geometry in metres</text>
+<g stroke="#19394a" stroke-width="3" fill="#f1e7cf">
+<path d="M64 115H898V316H64Z"/>
+<path d="M64 115H385V223L339 269H64Z" fill="#d2ece5"/>
+<path d="M448 115H749V172H448Z" fill="#efe1bf"/>
+<path d="M64 269H79 M134 269H339L385 223V115 M385 115H64V269" fill="none"/>
+<path d="M424 269H898" fill="none"/>
+<path d="M79 269H134" stroke="#d2ece5" stroke-width="5"/>
+<path d="M80 269V217 M134 269A54 54 0 0 0 80 215" fill="none" stroke="#087663" stroke-width="2"/>
+<g fill="#8fb8af">
+<rect x="181" y="127" width="82" height="58"/><rect x="265" y="127" width="82" height="58"/>
+</g>
+<g fill="#d8b878">
+<rect x="426" y="215" width="82" height="51"/><rect x="591" y="215" width="82" height="51"/><rect x="723" y="215" width="82" height="51"/>
+</g>
+</g>
+<path d="M64 228H339L385 220 M64 269H424" stroke="#af473e" stroke-dasharray="7 5" stroke-width="2" fill="none"/>
+<path d="M778 316V293H106V163H154 M404 293V194H869" stroke="#087663" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M157 163L143 155V171Z M870 194L856 186V202Z" fill="#087663"/>
+<g text-anchor="middle">
+<text x="222" y="162">Tank</text><text x="306" y="162">Tank</text>
+<text x="597" y="150">Paint store</text>
+<text x="466" y="246">Oil</text><text x="632" y="246">Oil</text><text x="764" y="246">Oil</text>
+<text x="238" y="211">1.298 m inside</text>
+<text x="550" y="311" font-size="14">Single passage along the casing</text>
+</g>
+<g stroke="#19394a" fill="none" stroke-width="1.5"><path d="M120 274L158 348M407 272L407 348M778 316V348"/></g>
+<g font-weight="bold" text-anchor="middle"><text x="158" y="369">X1542 · door</text><text x="407" y="369">X1871 · open turn</text><text x="778" y="369">From X194</text></g>
+<path d="M62 408H120" stroke="#af473e" stroke-dasharray="7 5" stroke-width="3"/><text x="132" y="413">Former lining and divider</text>
+<path d="M505 408H563" stroke="#087663" stroke-width="5"/><text x="575" y="413">Walk to the tanks or oil bay</text>
+<path d="M38 440H922" stroke="#b8b4a7"/>
+<text x="38" y="478" font-weight="bold" font-size="21">F Deck casing marks   ·   independent K–L scale</text>
+<text x="38" y="506">Door swings face the side passages. Their destinations remain uncertain.</text>
+<rect x="394" y="542" width="103" height="74" fill="#f1deb4"/>
+<path d="M65 550H896M65 606H896" stroke="#19394a" stroke-width="2"/>
+<g fill="#af473e"><circle cx="229" cy="550" r="6"/><circle cx="243" cy="606" r="6"/><circle cx="765" cy="606" r="6"/></g>
+<g text-anchor="middle"><text x="229" y="539">136.91 port</text><text x="243" y="632">136.54 starboard</text><text x="764" y="632">123.35 starboard</text>
+<text x="445" y="581">130–132.6</text><text x="445" y="539">Fitted flights</text></g>
+<text x="63" y="584" font-weight="bold">L</text><text x="886" y="584" font-weight="bold">K</text>
+<text x="38" y="674" font-size="15">Plate V, The Shipbuilder (1911)   ·   comparative F and G plans   ·   upper panel simplified</text>
+</svg>

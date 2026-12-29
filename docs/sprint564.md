@@ -1,5 +1,7 @@
 # Study 564 · The cargo deck over the firemen’s passage
 
+[Study 601](sprint601.md) fits the enclosure above this floor and adds a separate [tween deck inspection](https://rmstitanic.app/explore/?start=MOTOR601). Both lower bays and the crew passage remain separate.
+
 [Stand on the port side of No. 2 hold](https://rmstitanic.app/explore/?start=HOLD2). Look up toward the ship’s centre. The view now crosses above the roof of the firemen’s passage. The lower route is still sealed off from the cargo. [Look up from starboard](https://rmstitanic.app/explore/?start=COVER2) to see the underside of the closed Orlop hatch.
 
 ![No. 2 hatch on the Orlop plan compared with the model position, and a transverse section above the protected crew passage](plan-564.svg)

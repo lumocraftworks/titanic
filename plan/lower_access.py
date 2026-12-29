@@ -57,9 +57,9 @@ for key in ['Lower001','Hold001']:
     checks[key]=(562,'Forepeak tank','Both slices lie below the dry Orlop store. No second deck is shown inside the tank. The inspection cover remains unlocated.')
 checks['Orlop002']=(563,'No. 1 hold','The covered opening has no confirmed landing from either spiral.')
 checks['Hold002']=(563,'No. 1 hold','The projected ladder passes outside the hull before it reaches the tank top. Find an independent access detail.')
-checks['Orlop003']=(564,'No. 2 hold','The cargo plate continues above the protected passage. Neither a ladder nor the vertical clearance has been established.')
+checks['Orlop003']=(601,'No. 2 tween deck','The deck is walkable in isolation. No ladder to G or either side of the protected passage is verified.')
 visits['Hold002']='HOLD1'
-visits['Orlop003']='HOLD2'
+visits['Orlop003']='MOTOR601'
 assert len(checks)==26
 
 data = []

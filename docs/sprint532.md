@@ -20,7 +20,7 @@ On the joint Olympic and Titanic [Figure 53](https://www.ggarchives.com/CVimages
 
 The [study 209 wing cover](sprint209.md) sits 7.39 m above the model keel, about 1.03 m higher than that platform estimate. Check the section plane, the identity of the support plate and the G Deck height together before moving machinery. At 11.93 m to port and station 137.58 m, the [recess](sprint212.md) has only 1.29 m between its inner floor and lid before allowing for evaporators. The top of the lid clears the G Deck underside by 144 mm. A pump rack occupies the same wing farther forward at station 134.83 m.
 
-X195 crosses the recess at 11.09 m port. Its lower point and X196 pass through the engine at 6 m port, station 136 m. Leave these proposals open for research. Seek a port-wing section showing the pump service aisle, access panel or door and connecting steps.
+At 11.09 m port, [study 603](sprint603.md) brings X195 onto the G Deck turn. The floor remains continuous underfoot and the viewer has no ladder there. Its lower point and X196 pass through the engine at 6 m port, station 136 m. Leave these proposals open for research. Seek a port-wing section showing the pump service aisle, access panel or door and connecting steps.
 
 ## L to M · Turbine and condensers
 

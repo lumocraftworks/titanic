@@ -92,8 +92,10 @@ surface(-11.09,136,'after.HallRecess.chalk',q.levels.EP+.105)
 surface(-6,136,'after.PlantMain.port',-21.0942)
 surface(-6,151,'after.PlantTurbine.port',-19.292)
 surface(-6,151,'after.Eduction100.port',-15.374)
-assert(!clear(-11.09,-136,'i'))
-for(const [u,v] of [[-11.09,151],[11.09,149]]){
+// 603. The turn brings X195 onto G Deck. The flat below remains
+// sealed and the equipment still blocks the other end.
+assert(!ladder({x:-11.09,y:-136,level:'i'}))
+for(const [u,v] of [[-11.09,136],[-11.09,151],[11.09,149]]){
  assert(clear(u,-v,'i')&&!clear(u,-v,'ER')&&!clear(u,-v,'EP'))
  surface(u,v,'shell.deck',floor(u,-v,'i'))
 }

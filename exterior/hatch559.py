@@ -34,8 +34,9 @@ def cover(t,deck,z,H,u,v,r):
         panel('iron',[(x,u,None),(x,v,None),(x,v,RIM),(x,u,RIM)],flip=x<0)
         panel('iron',[(side,u,0),(side,v,0),(side,v,RIM),(side,u,RIM)],flip=x>0)
         panel('iron',[(x,u,RIM),(x,v,RIM),(side,v,RIM),(side,u,RIM)],flip=x<0)
-    # The G ceiling is a model boundary. Do not imply an open shaft to C.
-    panel('chalk',[(-SIDE,u,2.19),(SIDE,u,2.19),(SIDE,v,2.19),(-SIDE,v,2.19)])
+    # The next cover and its beam are visible from the G alleys.
+    from hatch602 import upper
+    upper(t,deck,z,u,v,r)
     box('deck',-r,r,u,v,RIM-.055,RIM)
     mid=(u+v)/2
     box('iron',-r,r,mid-.049,mid+.049,RIM-.205,RIM-.055,True)

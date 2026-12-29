@@ -48,7 +48,7 @@ for(let i=-27;i<=27;i++)for(let j=-15;j<=15;j++){
  near(cover[0].point.y,g+.199)
  near(cover.at(-1).point.y,g+.254)
  near(stack[0].point.y,Math.abs(j)===15?z+H-.18:g+(j===0?.049:.199))
- near(stack.at(-1).point.y,g+2.19)
+ assert(stack.at(-1).point.y<g+.27) // no artificial lid below the F beam
  assert(!clear(x,-t,'i')&&clear(x,-t,k))
  points++
 }

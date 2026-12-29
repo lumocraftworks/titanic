@@ -134,7 +134,7 @@ try{
    const connection=nav.lowerPaths.find(p=>p[0][2]==='l'&&p.at(-1)[2]==='i'&&p[0][0]*hand===11.09)
    assert(connection)
    const lane=hand<0?10.89:11.09,side=hand<0?11.26:11.71
-   const entries=nav.lowerPaths.filter(p=>p[0][2]==='i'&&p[0][0]*hand===lane&&p.at(-1)[0]*hand>side)
+   const entries=nav.lowerPaths.filter(p=>p[0][2]==='i'&&p[0][0]*hand===lane&&p[0][1]===121.05&&p.at(-1)[0]*hand>side)
    assert.equal(entries.length,2)
    assert(!clear(hand*11.09,-141.0484,'i')&&!clear(hand*9.78,-136,'i'))
    for(const path of entries){

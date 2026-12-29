@@ -24,13 +24,13 @@
     "id": "Orlop003",
     "name": "No. 2 cargo tween deck",
     "deck": "Orlop",
-    "survey": "No walking area",
+    "survey": "Separate route sample",
     "pending": true,
-    "next": "Verify the height of the cargo plate above the crew passage and locate the ladder",
-    "visit": "HOLD2",
-    "study": 564,
-    "kind": "No. 2 hold",
-    "observation": "The cargo plate continues above the protected passage. Neither a ladder nor the vertical clearance has been established."
+    "next": "Confirm the ladder position, hatch alignment and height of the plate above the crew passage",
+    "visit": "MOTOR601",
+    "study": 601,
+    "kind": "No. 2 tween deck",
+    "observation": "The deck is walkable in isolation. No ladder to G or either side of the protected passage is verified."
   },
   {
     "id": "Orlop004",

@@ -1,5 +1,5 @@
-// G Deck. Keep the two service aisles, the inspection around the
-// existing tanks and the evaporator room directly below them separate.
+// G Deck. Check the common approach, both tank ends and the separation
+// from the evaporator room below. See studies 600 and 603.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,Group,Vector3,DoubleSide,Raycaster} from 'three'
@@ -19,10 +19,10 @@ near(-l,port(68),.06)
 near(station(352),a,.31)
 near(station(327),c,.31)
 near(12.47-port(182),1.82,.04)
-near(-r-port(182),1.27,.04)
+near(-r-port(182),.61,.04)
 near(r,x)
-near(r,-11.92)
-near(tip,-12.04)
+near(r,-11.26)
+near(tip,-11.99)
 near(s,140.02)
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const gate=doors.leaves.find(d=>d.brine196)
@@ -41,14 +41,14 @@ assert(route&&threshold)
 assert.deepEqual(route[0],threshold.at(-1))
 for(const [u,t] of [...threshold,...route])assert(found(u,t),[u,t])
 for(const [X,S,k,d] of graph){
- if(k!=='i'||S<1352||S>1403||X> -113)continue
+ if(k!=='i'||S<1352||S>1403||X> -106)continue
  assert(d==='G'&&clear(X/10,-S/10,k),[X,S])
 }
 const [,u,y,yaw,pitch,level]=views[shortcuts.indexOf('FORE600')]
 near(-y,135.92)
 near(u,-13.10)
 assert(level==='i'&&clear(u,y,level)&&zone(u,y,level).startsWith(label))
-const volume=new Box3(new Vector3(-13.8,-15.8,134.48),new Vector3(-11.2,-12.8,140.94))
+const volume=new Box3(new Vector3(-13.8,-15.8,134.48),new Vector3(-10.4,-12.8,140.94))
 const fixed=[],panels=[],groups=[]
 doors.set(gate,true)
 doors.advance(1)
@@ -92,8 +92,8 @@ for(const h of [1.65,1.15]){
 // narrowest side. Check the whole new aisle, including the dogleg.
 const [A,B,Lt,Rt]=nav.brine196.tankReserve
 near(12.595-12.47-.037,.088)
-near(r-.037-Rt,.638)
-near(-r-11.26-.074,.586)
+near(r-.037-Rt,1.298)
+near(-r-10.51-.074,.676)
 assert(A>135.92+.21&&B<139.21-.21)
 const visits=[[-12.45,135.31,'i'],...threshold,...route.slice(1)]
 let probes=0,feet=0
@@ -114,14 +114,14 @@ for(let i=1;i<visits.length;i++){
  }
 }
 // Sample both settled positions of the operating leaf, including
-// handles and trim on each face. The narrow path close to the hinge
+// handles and trim on each face. The path close to the hinge
 // must remain usable while the open handle keeps visitors clear.
 const grid=[]
 function review(){
  let poses=0
  useDoorCollision(doors.blocks)
  try{
-   for(let i=0;i<93;i++)for(let j=0;j<218;j++){
+   for(let i=0;i<119;i++)for(let j=0;j<218;j++){
      const X=-13.60+i*.025,S=135.10+j*.025
      if(!clear(X,-S,'i'))continue
      assert.deepEqual(hits(box(X,S,floor(X,-S,'i'))),[],[X,S])
@@ -132,9 +132,9 @@ function review(){
  }finally{useDoorCollision(null)}
 }
 review()
-assert(doors.blocks(-12.64,140.165,'i'))
-assert(!doors.blocks(-12.64,140.02,'i'))
-assert(!doors.set(gate,false,{x:-11.63,y:gate.z+1.65,z:140.02}))
+assert(doors.blocks(-11.98,140.165,'i'))
+assert(!doors.blocks(-11.98,140.02,'i'))
+assert(!doors.set(gate,false,{x:-10.97,y:gate.z+1.65,z:140.02}))
 // Exercise actual operation in both directions. The door closes behind
 // the visitor, who must still be able to reach the forward tank face.
 doors.set(gate,false)
@@ -142,8 +142,8 @@ doors.advance(1)
 for(const group of groups)doors.sync(group)
 for(const panel of panels)panel.geometry.boundsTree.refit()
 review()
-assert(doors.blocks(-11.63,140.02,'i'))
-assert(!doors.blocks(-11.59,140.02,'i'))
+assert(doors.blocks(-10.97,140.02,'i'))
+assert(!doors.blocks(-10.89,140.02,'i'))
 useDoorCollision(doors.blocks)
 let returns=0,steps=0
 try{

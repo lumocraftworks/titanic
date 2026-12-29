@@ -1888,7 +1888,7 @@ X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,1,G,213.48
 X1540,ladder,Afterpeak G,model · inferred peak access,0.68,G068 F074,2,F,213.48,-0.55,h
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,1,Hold,163.83,2.91,ER
 X1541,flight,Switchboard gallery,model · electrical account · gallery stair inferred,1.04,Hold019 Orlop023,2,Orlop,161.05,2.91,EP
-X1542,door,Brine return tank room,model · comparative G plate · internal door fit inferred,0.825,G038,1,G,140.02,-11.92,i
+X1542,door,Brine return tank room,model · comparative G plate · internal door fit inferred,0.825,G038 G039,1,G,140.02,-11.26,i
 X1543,door,Paint store,model · comparative G plate · internal door fit inferred,0.675,G038,1,G,129.84,-13.25,i
 X1544,door,Narrow compartment · port,model · 14b narrow division · use unknown · swing inferred,0.7,B024,1,B,117.5954,-5.5,B
 X1545,door,Narrow compartment · starboard,model · 14b narrow division · use unknown · swing inferred,0.7,B025,1,B,117.5954,5.5,B
@@ -2221,3 +2221,4 @@ X1867,flight,Engine gallery aft,1911 Plate VII · inclined flight projected · t
 X1868,door,Hold · No. 3 auxiliary pump room,Plate V · passage swing at H · width and hinge fitted,0.765,Hold012 Hold025,1,Hold,89.87,2.004,ER
 X1869,door,Hold · No. 5 auxiliary pump room,Plate V · passage swing at F · width and hinge fitted,0.765,Hold008 Hold026,1,Hold,55.22,2.004,ER
 X1870,door,Hold · No. 4 after starboard bunker,Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted,0.8382,Hold010 Hold009,1,Hold,70.7328,10.82,ER
+X1871,open edge,Oil tank return to the engineering passage,Plate V · shared passage · turn and oil group footprints fitted,,G038 G039,1,G,135.31,-11.26,i

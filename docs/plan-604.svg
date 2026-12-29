@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 455" role="img" aria-labelledby="t d">
+<title id="t">Two regional copies serve fourteen boats</title>
+<desc id="d">Six forward and eight after boats share a single frame source. Moving three matching ranges into a shared request saves 12,752 bytes only when both files are needed.</desc>
+<rect width="846" height="455" fill="#faf5e9"/>
+<g font-family="system-ui, sans-serif" fill="#19394c">
+<text x="36" y="45" font-size="26" font-weight="600">Fourteen placements, two regional copies</text>
+<text x="36" y="78" font-size="17">Bridge group · boats 3–8</text><text x="470" y="78" font-size="17">After group · boats 9–16</text>
+<defs>
+<g id="boat" fill="#d1e2d8" stroke="#16615a" stroke-width="2">
+<path d="M0 13Q8 -3 32 1Q56 -3 64 13Q56 29 32 25Q8 29 0 13Z"/>
+<path d="M14 4V22M26 1V25M38 1V25M50 4V22"/>
+</g>
+<g id="pair"><use href="#boat"/><use href="#boat" y="36"/></g>
+</defs>
+<use href="#pair" x="36" y="101"/><use href="#pair" x="120" y="101"/><use href="#pair" x="204" y="101"/>
+<use href="#pair" x="470" y="101"/><use href="#pair" x="554" y="101"/><use href="#pair" x="638" y="101"/><use href="#pair" x="722" y="101"/>
+<path d="M152 177V193H630V177M391 193V218" fill="none" stroke="#16615a" stroke-width="2"/>
+<text x="391" y="245" text-anchor="middle" font-size="20" font-weight="600">Matching frame data · 12,562 compressed bytes</text>
+<path d="M36 268H810M36 387H810" stroke="#758b90"/>
+<g font-size="18">
+<text x="36" y="299">Bridge only</text><text x="810" y="299" text-anchor="end">228 bytes saved</text>
+<text x="36" y="335">After only</text><text x="810" y="335" text-anchor="end" fill="#903c1b">38 bytes added</text>
+<text x="36" y="371">Both regions</text><text x="810" y="371" text-anchor="end" fill="#155954" font-weight="600">12,752 bytes saved</text>
+<text x="36" y="423" font-size="16">Grouped by download. Symbols show counts only. Request overhead is excluded.</text>
+</g></g></svg>

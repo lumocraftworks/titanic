@@ -859,9 +859,9 @@ for old,current in [(1090,1530),(1093,1529),(1111,1531)]:
     assert set(candidate['spaces'])=={r['id'] for r in locate(*links[current-1]['points'][0][:3])}
     candidate.update(kind='review',name=f'Working passage · duplicate approach to X{current}',
                      grade='superseded midpoint · no separate opening established')
-# Internal to the existing G038 reserve, with no machinery-side crossing.
+# Study 603. The brine room now shares its wall with the G039 passage.
 x,s=nav['brine196']['gate']
-links.append(dict(kind='door',name='Brine return tank room',spaces=['G038'],
+links.append(dict(kind='door',name='Brine return tank room',spaces=['G038','G039'],
                   points=[['G',s,x,'i']],face='s',width=.825,
                   grade='model · comparative G plate · internal door fit inferred'))
 x,s=nav['paint200']['gate']
@@ -2025,6 +2025,11 @@ assert len(links)==1869
 links.append(dict(id='X1870',name=gate593['label'],kind='door',width=gate593['w'],
                   spaces=['Hold010','Hold009'],points=[['Hold',70.7328,gate593['x'],'ER']],
                   grade='Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted'))
+# 603. Shared turning space at the after end of the oil bank.
+assert len(links)==1870
+links.append(dict(id='X1871',kind='open edge',name='Oil tank return to the engineering passage',
+                  spaces=['G038','G039'],points=[['G',135.31,-11.26,'i']],width=None,
+                  grade='Plate V · shared passage · turn and oil group footprints fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

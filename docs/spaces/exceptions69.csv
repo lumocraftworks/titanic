@@ -13,7 +13,6 @@ X122,2,D,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · l
 X122,3,E,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,4,F,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,5,G,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X122,6,Orlop,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X123,1,C,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
 X123,2,D,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
 X123,3,E,9.3,0,hatch,No. 3,C011 D006 E008 E009 F090 G008 Orlop005,Weather mouth · intermediate stations inferred · Orlop fitted separately,,Trace hatch trunk and protected edges
@@ -44,7 +43,6 @@ X127,3,E,197.436,0,hatch,No. 6,C068 D086 E078 F073 G067 Orlop026,mouth modeled �
 X127,4,F,197.436,0,hatch,No. 6,C068 D086 E078 F073 G067 Orlop026,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X127,5,G,197.436,0,hatch,No. 6,C068 D086 E078 F073 G067 Orlop026,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X127,6,Orlop,197.436,0,hatch,No. 6,C068 D086 E078 F073 G067 Orlop026,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X128,1,Orlop,2.69,0,hatch,No. 2 lower reach,Orlop003 Hold003,inferred,,Trace hatch trunk and protected edges
 X128,2,Hold,2.69,0,hatch,No. 2 lower reach,Orlop003 Hold003,inferred,,Trace hatch trunk and protected edges
 X129,1,Orlop,11.2288,0,hatch,No. 3 lower reach,Orlop005 Hold004,Plate V · lower cover fitted · no transfer,,Trace hatch trunk and protected edges
 X129,2,Hold,11.2288,0,hatch,No. 3 lower reach,Orlop005 Hold004,Plate V · lower cover fitted · no transfer,,Trace hatch trunk and protected edges

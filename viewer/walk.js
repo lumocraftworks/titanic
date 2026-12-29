@@ -529,7 +529,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['WING201','Engine room · Port feed pumps',-10.30,123.60,-.97,-.17,'ER'],
  ['BAY194','B Deck · B-58 windows',-11.30,81.10,-Math.PI/2,-.11,'B'],
  ['DESK195','C Deck · C-111 dressing table',1.53,90.18,0,-.32,'C'],
- ['BRINE196','G Deck · Brine room door',-11.59,138.24,-2.96,-.22,'i'],
+ ['BRINE196','G Deck · Brine room door',-10.89,138.24,-2.94,-.22,'i'],
  ['FORE600','G Deck · Across the brine tank ends',-13.10,135.92,2.90,-.56,'i'],
  ['BILGE197','Engine room · Bilge suction branch',4.06,143.00,2.33,.195,'ER'],
  ['BAY190','B Deck · B-22 side windows',-11.30,31.30,-Math.PI/2,-.09,'B'],
@@ -868,7 +868,7 @@ export function floor(x,y,level='W'){
    const lift=rim*clamp(1+Math.min(s-u,v-s,r-Math.abs(x))/.21,0,1)
    return q.levels.ForeLower+sheer(s)-q.camber*(2*axis/q.beam)**2+lift
  }
- if(level==='ER'||level==='EP'||['Baggage','Mail','Pipe','AftStore','Cargo','Bunker'].includes(level))return q.levels[level]
+ if(level==='ER'||level==='EP'||['Motor','Baggage','Mail','Pipe','AftStore','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='U'&&s>nav.shelter362[0]&&s<=nav.shelter362[1])
@@ -898,6 +898,7 @@ branchEnds.push(['first-class cabin alley',nav.postalEntry396],
 const wing573=(x,s)=>x< -8.94&&x> -13.42&&s>130.13&&s<140.61
 export const platformDeck=(x,s)=>s>158||wing573(x,s)?'Orlop':'Hold'
 export function zone(x,y,level='W'){
+ if(level==='Motor')return 'Orlop · No. 2 cargo or motor cars'
  if(level==='Peak')return 'Orlop · Forepeak store above the tank'
  if(level==='Baggage'&&-y<q.cargo37[2][6])return 'Orlop · Forward baggage beside the specie room'
  if(level==='Baggage')return 'Orlop · Baggage hold · partial fit'
@@ -912,6 +913,8 @@ export function zone(x,y,level='W'){
    if(room)return 'A Deck · '+room[0].replace(/^A Deck strip/,'Narrow compartment')+' · provisional layout'
    if(s<49.86||ax>4.45)return 'A Deck · forward cabin passage'
  }
+ if((level==='h'||level==='i')&&s>195.912&&s<198.96&&ax>2.80&&ax<3.50)return (level==='h'?'F':'G')+' Deck · No. 6 hatch passage'
+ if(s>195.912&&s<198.96&&((level==='E'&&x< -2.90&&x> -4.16)||(level==='N'&&x>2.90&&x<4.82)))return 'E Deck · No. 6 hatch passage'
  if(level==='i'&&nav.paint200){
    const {box:[a,b,l,r],label}=nav.paint200
    if(s>a&&s<b&&x>l&&x<r)return label+' · comparative enclosure, fittings inferred'
@@ -1599,6 +1602,7 @@ export function guidance(pos){
  if(pos.level==='ER'&&pos.y< -88.1414&&pos.y> -90.6864&&pos.x>-.55&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump aft · forward ballast position under review':'No. 3 pump room to port · step aside for the outward swing'
  if(pos.level==='ER'&&pos.y< -36.0206&&pos.y> -38.5656&&pos.x>.32&&pos.x<3.55)return pos.x<2.004?'No. 6 auxiliary pump · coal overhead · return to starboard':'No. 6 pump room to port · keep right as the door opens'
  if(pos.level==='ER'&&pos.y< -106.4294&&pos.y> -108.9744&&pos.x>-.47&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump · return to the starboard passage':'No. 2 pump room to port · step aside for the outward swing'
+ if(pos.level==='Motor')return 'Inspection only · no verified ladder · leave via Viewpoints'
  if(pos.level==='Peak')return 'Forepeak store · return by ladder to G · sealed tank below'
  if(pos.level==='g'&&pos.y>26.28)return 'G Deck · pass forward of the hatch · port for Orlop, starboard for F'
  if(pos.level==='Baggage'&&-pos.y<q.cargo37[2][6])return 'Stair to G Deck on the port side · hatch and specie room closed'
@@ -1701,11 +1705,12 @@ export function guidance(pos){
  if(pos.level==='E'&&pos.x< -8&&Math.abs(s-139.52)<.51)return 'Through the port opening · face forward to descend to the engineers’ quarters'
  if(pos.level==='E'&&pos.x>8&&Math.abs(s-140.08)<.6)return 'Face starboard to descend · at the foot turn forward'
  if(pos.level==='i'&&s<141){
-   if(label.includes('Brine return tank room')&&s<136.2&&pos.x< -12.43)return 'Turn inboard across the tank ends · follow the narrow aisle aft'
-   if(label.includes('Brine return tank room'))return 'Go aft · turn inboard through the door to the oil tanks'
+   if(label.includes('Brine return tank room')&&s<136.2&&pos.x< -12.43)return 'Turn inboard across the tank ends · follow the aisle aft'
+   if(label.includes('Brine return tank room'))return 'Go aft · turn inboard through the door for the F stair'
    if(label.includes('Paint store'))return 'Use the forward door · turn inboard to return to the oil tanks'
    if(label.includes('Engineer store'))return pos.x<0?'Use the aft door into the oil bay':'Use the aft door into the workshop'
-   if(label.includes('Oil and paint stores')&&s>135)return 'Forward beside the brine room · pass outboard of the oil tanks'
+   if(pos.x< -10.51&&a<=11.26&&s>=129.3)return s>135.6?'Brine room door aft · forward to the stair at 129 m':'Follow the casing aft for the brine room · turn outboard past the oil tanks'
+   if(label.includes('Oil and paint stores')&&s>135)return 'Turn inboard for the brine room and the F stair'
    if(label.includes('Oil and paint stores')&&s>127&&s<129.84)return 'Paint store aft by the shell · engineer store forward · inboard door to the stair passage'
    return a>(pos.x<0?11.26:11.71)?'Return inboard through the forward door':'At the inboard opening near 129 m turn aft to climb to F'
  }
@@ -2121,3 +2126,9 @@ views.push(['No. 4 · aft starboard bunker slide',10.82,-69.5628,Math.PI,-.23,'E
 shortcuts.push('COAL593')
 views.push(['No. 4 · stokehold order receiver',.05268,-69.5628,0,1.042,'ER'])
 shortcuts.push('ORDER597')
+views.push(['Orlop · No. 2 cargo or motor cars',0,6.6,Math.PI,.09,'Motor'])
+shortcuts.push('MOTOR601')
+views.push(['F Deck · No. 6 cargo hatch from starboard',3.08,-197.14,-Math.PI/2,-.43,'h'])
+shortcuts.push('HATCH602')
+views.push(['E Deck · No. 6 hatch from the working passage',-3.36,-196.75,Math.PI/2,-.40,'E'])
+shortcuts.push('HATCH605')

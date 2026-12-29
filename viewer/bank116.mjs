@@ -159,6 +159,16 @@ export async function inspectBank(level,ids,regions,margin=.2){
       // the primary door of 223 or 236. The working bay has its own leaf.
       if([224,237].includes(i)&&!across&&sign<0&&nav.leaves.some(d=>
         d.via192&&Math.abs(d.s-line)<.001&&Math.abs(d.x-X)<=.43))continue
+      // 603. Follow the clipped brine wall. Between its forward
+      // end and the oil group the two inspection paths now meet.
+      if(i===224&&entry&&S>135&&S<nav.brine196.corner[1]){
+        const {box:[a,,,r],corner:[tip,c]}=nav.brine196
+        for(const h of [.004,1.48,head-.004])for(const dir of [-1,1]){
+          if(S<a)assert.equal(probe(wall,X-.08*dir,S,h,dir,0,0),undefined)
+          else check(probe(wall,tip+(r-tip)*(S-a)/(c-a)-.08*dir,S,h,dir,0,0),.043,'partition')
+        }
+        continue
+      }
       if(entry&&stations.some(s=>Math.abs(along-(across?s:x))<=(i>=305&&i<=311||(level==='g'||level==='f'&&i>=258&&i<=281)&&w<.70?w/2+.018:.43)))continue
       for(const h of [.004,1.48,head-.004]){
         for(const offset of [-.08,double ? .04 : .08]){
