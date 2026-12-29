@@ -36,7 +36,7 @@ import {quarterPaths} from './quarters32.js'
 import {cabinPaths,gymPaths} from './cabins31.js'
 import {suitePaths} from './suites30.js'
 import {check,results,envelope} from './check-mesh.mjs'
-import {clear,move,nav,ladder,floor,views,p,q,shortcuts,walk} from './walk.js'
+import {clear,move,nav,ladder,floor,views,p,q,shortcuts,walk,wellAxis} from './walk.js'
 import assert from 'node:assert/strict'
 for(const [name,x,y,,,level] of views)if(name!=='Whole ship')assert(clear(x,y,level),name)
 const traces=[],spiralSamples=[]
@@ -252,7 +252,7 @@ for(const side of [-1,1]){
  }
  assert(!clear(side*11.9,-168,'A'))
  roundTrip(ladderHead(side))
- const path=[...foredeck(side),[side*p.stair_offset,6.3,'W'],[-4.05,6.3,'W'],[-4.05,9,'W'],[-4.05,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,199.55,'P'],[side*2,199.55,'P'],[side*2,203,'P'],[side*1.25,203,'P'],[side*1.25,215,'P'],[side*1.05,215,'P'],[side*1.05,229,'P']]
+ const path=[...foredeck(side),[side*p.stair_offset,6.3,'W'],[wellAxis,6.3,'W'],[wellAxis,9,'W'],[wellAxis,16.35,'B'],[x,16.35,'B'],[x,24.55,'A'],[x,28.3,'T'],[side*8.9,28.3,'T'],[side*8.9,70,'T'],[side*11.1,70,'T'],[side*11.1,112,'T'],[side*8.9,112,'T'],[side*8.9,162.6,'T'],[-1.85,162.6,'T'],[-1.85,158.7,'K'],[1.85,158.7,'K'],[1.85,162.6,'J'],[-1.85,162.6,'J'],[-1.85,158.7,'H'],[1.85,158.7,'H'],[1.85,162.6,'B'],[side*10.8,162.6,'B'],[side*10.8,191,'C'],[side*6.85,191,'C'],[side*6.85,199.55,'P'],[side*2,199.55,'P'],[side*2,203,'P'],[side*1.25,203,'P'],[side*1.25,215,'P'],[side*1.05,215,'P'],[side*1.05,229,'P']]
  roundTrip(path)
  roundTrip([[side*11.9,109.7,'A'],[side*11.9,165.08,'A'],[side*8.57,165.08,'A'],[side*8.57,170.22,'A'],[side*9.35,170.22,'A']])
  const promenade=[[x,24.55,'A'],[side*11.9,24.55,'A'],[side*11.9,109.7,'A'],[side*6.12,109.7,'A'],[side*6.12,106.45,'T']]
@@ -431,7 +431,11 @@ for(const sign of [-1,1]){
  roundTrip([[.45,121,'ER'],[.45,139.6,'ER'],[nav.plantGates[6][1],139.6,'ER'],[nav.plantGates[6][1],142.6,'ER'],
    [sign*4.08,142.6,'ER'],[sign*4.08,157.5,'ER']])
 }
-for(const path of nav.plantWalks.concat(nav.paths52))roundTrip(path)
+// Preserve the numbered replays. The store paths are generated before the
+// original forepeak circuit but must be surveyed after the existing walks.
+const store628=nav.paths52.filter(path=>path[0][2]==='Peak'&&path[0][0]!==-.48)
+assert.equal(store628.length,2)
+for(const path of nav.plantWalks.concat(nav.paths52.filter(path=>!store628.includes(path))))roundTrip(path)
 for(const [name,k,h,x,s,u] of nav.lifts52){
  const foot={x,y:-s,level:k},head={x:u,y:-s,level:h}
  assert.deepEqual(ladder(foot),head)
@@ -649,6 +653,10 @@ roundTrip([[9.015,150.84,'d'],[9.015,155.53,'C'],[9.015,159.18,'C'],[11.95,159.1
 roundTrip([[-7.68,156.18,'C'],[-7.68,159.18,'C'],[-11.95,159.18,'C']])
 roundTrip([[-3.59,-.40,'L'],[3.59,-.40,'L']])
 for(const path of nav.tween622.paths)roundTrip(path)
+// 630. Connect both ends of the recessed crossing to the port stair.
+for(const h of [-1,1])roundTrip([[h*3.59,-.40,'L'],[h*3.59,6.30,'W'],[wellAxis,6.30,'W']])
+for(const path of nav.frame626.paths)roundTrip(path)
+for(const path of store628)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

@@ -24,7 +24,7 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     solid('B',154.6,157.8,-8.82,8.82,2.7432)
     # Smoking room walls and shared doors are laid out in passenger.rooms.
     entrance(q,routes,area,solid,box,face,width)
-    box('shell','chalk',0,15.24,-2.86,2*(width(15.24)-.016),.085,2.86)
+    # The perforated C bulkhead is shared by well and cabins in front627.
     from wellstairs import entrances
     entrances(q,routes,box,width)
     for name,lo,hi,x,start,end,w in q.flights:
@@ -90,8 +90,12 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     from bridge import bridge
     bridge(box,face,deck,routes,Z['T'],q.wingCab)
     # Front coamings and transverse fascia beneath the bridge.
-    for u,z,w in [(19,Z['A'],26.65),(15.24,0,26.2)]:
-        for a,b in ([(-w/2,-4.68),(-3.42,w/2)] if z==0 else [(-w/2,w/2)]):
+    # 630. Use the same port axis for the stair, B fascia and both landings.
+    _,_,_,axis630,foot630,head630,span630=next(row for row in routes['stairs'] if row[0]=='Well to B')
+    half630=span630/2+.12
+    for u,z,w in [(19,Z['A'],26.65),(head630,0,26.2)]:
+        for a,b in ([(-w/2,axis630-half630),(axis630+half630,w/2)] if z==0 else [(-w/2,w/2)]):
+            if z==0:routes['obstacles'].append(['B',u-.07,u+.07,a,b])
             box('shell','chalk',(a+b)/2,u,z-.18,b-a,.14,1.22)
     centre=q.stewards[3]
     front,rear,turn=limits(q)
@@ -257,9 +261,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
     routes['stairs'].append(['Mail stair','g','f',6,16.96,14.02,1.12])
     lane=next(row for row in routes['stairs'] if row[1:3]==['f','E'] and -6<row[3]<0)
     routes['stairs'].append(['Court return','g','f',*lane[3:]])
-    a,b,low,high,width=q.provisions37
-    routes['stairs'].extend([['Provisions upper','l','E',-high,b,a,width],
-                             ['Provisions lower','i','l',-low,a,b,width]])
+    a,b,low,high,provision_width=q.provisions37
+    routes['stairs'].extend([['Provisions upper','l','E',-high,b,a,provision_width],
+                             ['Provisions lower','i','l',-low,a,b,provision_width]])
     routes['stairs'].extend(q.engineering37)
     from crew45 import stairs
     stairs(routes)
@@ -325,4 +329,9 @@ def generate(q,box,face,rings,rail,sec,width,fore):
                 for a,z in [(u,Z[lo]+h),(v,Z[hi]+h)]:
                     face('shell','iron',[point(C,a,H) for C,H in [(c,z),(d,z),(d,z+height),(c,z+height)]])
                 for edge in [c,d]:face('shell','iron',line(edge,h)+line(edge,h+height)[::-1])
+    # A solid wall behind the stair. Keep the pane recesses out of the walk.
+    routes['obstacles'].append(['W',head630-.05,head630+.05,-width(head630),width(head630)])
+    for post in [axis630-span630/2,axis630+span630/2]:
+        routes['obstacles'].append(['W',foot630-.055,head630+.055,post-.055,post+.055])
+        routes['obstacles'].append(['B',head630-.055,head630+.055,post-.055,post+.055])
     return routes

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 728" role="img" aria-labelledby="title desc">
+<title id="title">628 · Orlop forepeak store</title>
+<desc id="desc">The walk expands beyond the former box towards the frame bars at the bow. A port pipe rises from the solid tank roof to the forecastle. The 1911 plate shows a shorter taper than the hull loft.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#163249;font-size:16px}.title{font-size:25px;font-weight:bold}.cap{font-size:14px;font-weight:bold;letter-spacing:1px}.teal{fill:#086c61}.dim{font-size:14px}.warn{fill:#994122}</style>
+<rect width="1110" height="728" fill="#faf8f1"/>
+<text class="title" x="34" y="38">628   ·   Orlop store above the forepeak tank</text>
+<text class="cap" x="34" y="72">AFT</text><text x="493" y="72" class="cap">PORT</text><text x="970" y="72" class="cap">BOW →</text>
+<path d="M30 83L130 95V485L30 497Z" fill="#dfdace"/>
+<path d="M130 95Q588 185 957 290Q588 395 130 485Z" fill="#e5efef" stroke="#15364c" stroke-width="2"/>
+<path d="M130 95V485" stroke="#15364c" stroke-width="6"/>
+<text transform="translate(85,413) rotate(-90)" class="cap">CHAIN LOCKER  ·  CLOSED</text>
+<path d="M130 290H1001" stroke="#81979b" stroke-dasharray="10 6"/>
+<rect x="130" y="180" width="155" height="220" fill="#d4d3c2" fill-opacity=".5" stroke="#776849" stroke-dasharray="5 4"/>
+<rect x="137.5" y="214" width="75" height="75" fill="#c9a86a" stroke="#765a2d" stroke-width="2"/>
+<path d="M198 216V287M204 216V287" stroke="#765a2d" stroke-width="3"/>
+<text x="152" y="255" class="cap">X210</text>
+<path d="M184.77 105.68h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M184.77 474.32h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M233.54 116.40h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M233.54 463.60h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M282.30 127.60h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M282.30 452.40h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M331.07 138.80h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M331.07 441.20h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M379.84 150.00h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M379.84 430.00h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M428.61 161.20h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M428.61 418.80h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M477.38 172.80h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M477.38 407.20h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M526.14 184.40h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M526.14 395.60h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M574.91 195.92h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M574.91 384.08h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M623.68 207.52h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M623.68 372.48h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M672.45 219.20h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M672.45 360.80h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M721.22 230.80h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M721.22 349.20h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M769.98 242.48h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M769.98 337.52h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M818.75 254.80h-6v19h-6" stroke="#476273" stroke-width="3" fill="none"/><path d="M818.75 325.20h-6v-19h-6" stroke="#476273" stroke-width="3" fill="none"/>
+<path d="M130 127L830 290L130 453" fill="none" stroke="#a64225" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M175 252H247V356H471V290H751M175 172H247V408H175" stroke="#087967" stroke-width="4" fill="none"/>
+<circle cx="447" cy="195" r="11" fill="#b16024" stroke="#fff" stroke-width="3"/>
+<path d="M447 183V119H612" fill="none" stroke="#ae5521"/>
+<text x="458" y="108" class="warn">Estimated tank vent</text>
+<text x="483" y="278" class="teal">Forward walk</text>
+<path d="M285 399L364 460H555" stroke="#776849" fill="none"/>
+<text x="369" y="449" class="dim">Former inspection box</text>
+<path d="M830 290V391H1030" fill="none" stroke="#a64225"/>
+<text x="840" y="380" class="warn">Plate V ≈ −35.04 m</text>
+<path d="M957 290V227H1062" fill="none" stroke="#15364c"/>
+<text x="810" y="214">Model stem  −36.62 m</text>
+<text x="715" y="445" class="dim">Dashed red   ·   approximate plan outline</text>
+<text x="715" y="468" class="dim">Solid blue   ·   fitted shell at floor level</text>
+<path d="M34 509H1076" stroke="#9eacaa"/>
+<text class="cap" x="34" y="540">END FRAME  ·  SECTION ENLARGED</text>
+<path d="M41 563H335" stroke="#223a50" stroke-width="5"/>
+<path d="M103 571H183V646" stroke="#1a716a" stroke-width="9" fill="none"/>
+<path d="M195 597V668H272" stroke="#9b5b24" stroke-width="9" fill="none"/>
+<text x="49" y="597" class="teal">Frame</text><text x="215" y="634" class="warn">Reverse bar</text>
+<text x="34" y="706" class="dim">Estimated Z section  ·  242 mm reach</text>
+<text x="386" y="540" class="cap">PLAN SCALE</text>
+<path d="M387 572H547M387 563V581M467 563V581M547 563V581" stroke="#183b50" stroke-width="3"/>
+<text x="382" y="602">0</text><text x="461" y="602">1</text><text x="541" y="602">2 m</text>
+<text x="386" y="637">141F–154F</text>
+<text x="386" y="661">24 in pitch</text>
+<text x="386" y="687" class="dim">Bar ends schematic</text>
+<text x="647" y="540" class="cap">PORT RISER  ·  SCHEMATIC</text>
+<path d="M649 593H1063M649 651H1063M649 690H1063" stroke="#17354d" stroke-width="4"/>
+<path d="M698 689V560M687 559H709" stroke="#a65a23" stroke-width="10"/>
+<path d="M686 600L710 616M686 612L710 628" stroke="#faf8f1" stroke-width="4"/>
+<text x="728" y="579">C  ·  outlet beneath forecastle</text>
+<text x="728" y="638">G  ·  ladder opening elsewhere</text>
+<text x="728" y="679">Orlop  ·  closed tank roof</text>
+<text x="728" y="714" class="dim">No tank access established</text>
+</svg>

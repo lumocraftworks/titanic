@@ -138,3 +138,5 @@ def build(ctx,stations,sections,breadth):
         [(-4.1,2.69),(0,2.69),(4.1,2.69)])]
     nav['motor601']=dict(paths=paths,covers=COVERS)
     nav['lowerPaths'].extend(paths)
+    from frame626 import fit
+    fit(ctx,bounds,sections)

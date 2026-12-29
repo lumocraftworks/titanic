@@ -2171,7 +2171,7 @@ for id562,title in [(211,'Forepeak tank · inspection cover unlocated'),
     mark=links[id562-1]
     assert mark['id']==f'X{id562}' and mark['kind']=='proposed'
     mark.update(kind='review',name=title,grade='Wilding Q19984 and Q20032 · old reference only · no through route')
-for id562 in ('Hold001','Lower001'):
+for id562 in ('Hold001','Lower001','Orlop001'):
     tank=byid[id562]
     tank['grade']='Plate V and Wilding · trimming tank slice · no dry deck'
     # Where 120 mm inset reaches the centreline, do not continue the
@@ -2179,6 +2179,11 @@ for id562 in ('Hold001','Lower001'):
     # outline inside the exported hull at these two survey heights.
     k=tank['deck']
     front,back=tank['box'][:2]
+    if id562=='Orlop001':
+        # 628. Extend the strip towards the stem at the atlas datum.
+        # Keep the closed chain locker within the existing record.
+        tank['grade']='Plate V and Hemming · dry store to locker · locker entry unlocated'
+        front=-36.65
     lo,hi=front,back
     if breadth(k,front)<.17:
         for _ in range(32):

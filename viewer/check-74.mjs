@@ -11,7 +11,7 @@ const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const data=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 scene.updateMatrixWorld(true)
-const mesh=scene.children.filter(o=>['shell.chalk','shell.deck','shell.CabinHead70.deck','shell.CabinLining.chalk'].includes(o.userData.name))
+const mesh=scene.children.filter(o=>o.userData.name?.startsWith('shell.CabinFront627.')||['shell.chalk','shell.deck','shell.CabinHead70.deck','shell.CabinLining.chalk'].includes(o.userData.name))
 const shell=scene.children.filter(o=>o.isMesh)
 for(const o of shell){
  o.material.side=DoubleSide
@@ -105,7 +105,13 @@ for(const row of rooms){
        }
        const station=dir<0?a:b
        const gap=Math.min(...openings.filter(o=>o.s===station).map(o=>Math.abs(X-o.x)-o.half))
-       if(gap>.11||h>2.04)near(X,station-dir*.18,h,0,dir,0,.13,.06)
+       if(station===15.24&&dir<0){
+         // C-7 and C-8 meet the round outer lights of study 627.
+         const radius=Math.hypot(Math.abs(X)-35*.3048,h-1.8288)
+         if(radius<.145)near(X,station+.18,h,0,-1,0,.18,.001)
+         else if(radius<.19)near(X,station+.18,h,0,-1,0,.15,.036)
+         else near(X,station+.18,h,0,-1,0,.13,.013)
+       }else if(gap>.11||h>2.04)near(X,station-dir*.18,h,0,dir,0,.13,.06)
        else if(gap<-.11)near(X,station-dir*.18,h,0,dir,0,null)
      }
    }

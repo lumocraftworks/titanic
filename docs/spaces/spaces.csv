@@ -572,7 +572,7 @@ Hold019,Hold,Electrical generating room,M,158.422,177.6244,-14,14,-22.5,plan env
 Hold020,Hold,Shaft tunnel · port,M,177.6244,211.4572,-14,0,-22.5,plan envelope,X317 X325
 Hold021,Hold,Shaft tunnel · starboard,M,177.6244,211.4572,0,14,-22.5,plan envelope,X173 X178 X318 X325
 Hold022,Hold,Afterpeak trimming tank,M,211.4572,215,-14,14,-22.5,plan envelope,X288
-Orlop001,Orlop,Forepeak store and chain locker,H,-31,-22.6292,-14,14,-16,plan envelope,X210 X211
+Orlop001,Orlop,Forepeak store and chain locker,H,-35.674,-22.6292,-2.8354,2.8354,-16,Plate V and Hemming · dry store to locker · locker entry unlocated,X210 X211
 Orlop002,Orlop,No. 1 cargo orlop,H,-22.6292,-8.9132,-14,14,-16,plan envelope,X121 X188 X240 X241 X253 X254
 Orlop003,Orlop,No. 2 cargo tween deck,H,-8.9132,6.6316,-14,14,-16,plan envelope,X122 X128
 Orlop004,Orlop,Baggage hold,H,6.6316,22.1764,-14,0,-16,Plate V · fitted functional envelope,X1085 X1860

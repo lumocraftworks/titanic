@@ -46,6 +46,12 @@ export function evidence(place,d){
    add('Use','The joint plan shows the cargo deck below G and a second Orlop below it. The frame pitch and linings are fitted.',plateV)
    add('Hatch','Wilding described the hold decks as permeable. A closed cover still stops the walk. No ladder position or door to the crew stairs has been verified.',['Wilding · Q20381–97','https://www.titanicinquiry.org/BOTInq/BOTInq19Wilding03.php'])
  }
+ if(['Orlop · No. 2 cargo or motor cars','Orlop · No. 2 frame at 101 forward','Cargo inspection · No. 2','No. 2 · Port side below the Orlop'].includes(title)){
+   add('Spacing','The profile shows nineteen frame spaces between B and C. Their pitch changes towards the bow. The fit holds C fixed.',['Court exhibit 14b · keel ruler',exhibit[1]])
+   add('Side plates','Two short strokes per side appear on both plans. The plate shape, edge detail and connection to the side framing are estimates.',plateV)
+   add('Access','The firemen’s tunnel divides the lower walk. No landing from it into No. 2 has been established.',['Wilding · exhibit 4-a','https://titanicinquiry.org/lol/depositions/wilding04.php'])
+ }
+
  if(title==='Orlop · No. 2 cargo or motor cars'){
    add('Use','The joint plan reserves the space for cargo or motor cars. A particular vehicle or cargo is unconfirmed.',plateV)
    add('Hatches','The court profile shows a flush Orlop and raised edges above. Closed boards and frame details are fitted. No permanent ladder is located.',['Court exhibit 14b · profile',exhibit[1]])
@@ -101,7 +107,13 @@ export function evidence(place,d){
    add('Position','The joint plan shows a larger room by the shell. The model follows the clipped corner and one passage along the casing. The casing width is estimated.',plateV)
    add('Door','A mark near the after end suggests an entrance. The hinge and exact opening are fitted.',plans('G'))
  }
+ if(/^(Orlop · Forepeak store|C Deck · Forepeak stores)/.test(title)){
+   add('Overflow','Haines located the exhaust right forward. The pipe leads down to the tank, whose roof remains closed to visitors.',['Haines · US inquiry','https://www.titanicinquiry.org/USInq/AmInq07Haines01.php'])
+   add('Air pipe','Hemming heard the tank vent under the forecastle. The port position, straight lead and open end are estimates.',['Hemming · Questions 17723–30','https://www.titanicinquiry.org/BOTInq/BOTInq15Hemming01.php'])
+ }
  if(/^Orlop · Forepeak store|^Forepeak G stores/.test(title)){
+   add('Framing','At the ends the builders used a frame and reverse bar. The angles follow the fitted shell. Their proportions are estimated.',['The Shipbuilder · Hull construction','https://www.encyclopedia-titanica.org/building-of-the-hulls.html'])
+   add('Store','The Orlop plan places the dry store forward of the chain locker. The locker access has not been located.',plateV)
    add('Tank top','Hemming reached a dry storeroom on top of the tank. The intermediate scuttle and ladder positions are fitted. The tank remains sealed.',['Hemming · US inquiry','https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php'])
  }
  if(/^(G Deck · Baggage hold landing|Orlop · Baggage hold)/.test(title)){

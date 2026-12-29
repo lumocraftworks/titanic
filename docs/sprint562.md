@@ -1,5 +1,7 @@
 # Study 562 · Where the forepeak ladder ends
 
+[Study 628](sprint628.md) opens the dry store forward of the landing, fits the frame and reverse bars and locates a provisional lead for the tank overflow. The sealed tank and G scuttle are unchanged.
+
 [Descend from G into the store](https://rmstitanic.app/explore/?start=FOREPEAKORLOP). At the bottom of the ladder you are standing on the watertight roof of the forepeak trimming tank. The atlas previously suggested two more descents here. The evidence places both lower survey heights inside one tank. The dry walk ends on the Orlop.
 
 ![The Orlop roof in plan and a transverse section at collision bulkhead A. Two dashed lines locate samples within the same tank.](plan-562.svg)

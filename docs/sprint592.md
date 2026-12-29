@@ -12,7 +12,7 @@ The [joint comparison](cabin592.csv) measures 240 selections in each of 38 deliv
 
 ## When does sharing pay?
 
-The best shared selection contains 17 templates. It takes 3,653 bytes to download and 17,068 bytes unpacked. Fifteen files would use it. It saves a further 3,565 bytes if all fifteen load. Even the four largest benefits together fall short of the download price. The five largest would clear that price by only 252 bytes. Another itinerary may never recover the cost.
+The best shared selection contains 17 templates. It takes 3,653 bytes to download and 17,068 bytes unpacked. Fifteen files would use it. It saves a further 3,489 bytes if all fifteen load. Even the four largest benefits together fall short of the download price. The five largest would clear that price by only 252 bytes. Another itinerary may never recover the cost.
 
 Keep the current delivery. Preserve fixture variants, mirror registration, door motion, feedback identities, collision and regional loading. These offline tests require byte-for-byte restoration. They do not establish that two cabins carried identical furniture in 1912. For historical context see [the washstand comparison](sprint395.md).
 

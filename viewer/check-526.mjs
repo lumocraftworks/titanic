@@ -42,22 +42,23 @@ const near=(a,b)=>assert(Math.abs(a-b)<.003,[a,b])
 const deck=all.filter(o=>o.userData.name==='shell.deck')
 const base=floor(X,-S,'Peak'),roof=floor(X,-S,'g')
 near(roof-base,2.4384)
-// The aft wall is only 56 mm from the opening. Test that the wall cap
-// meets the underside of G all the way along both ends and sides.
-const chalk=all.filter(o=>o.userData.name==='shell.chalk')
+// 628 removes the front and sides of the temporary inspection box.
+// The locker still sits 56 mm behind the opening. Test both faces.
+const chalk=all.filter(o=>o.userData.name==='shell.Store628.chalk')
 let joints=0,maxGap=0
 function seam(x,s){
  const z=floor(x,-s,'g')-.085
- const cap=cast(x,s,z+.018,0,0,-1,.04,chalk)
- const under=cast(x,s,z-.018,0,0,1,.04,deck)
- assert(cap&&under,[x,s])
- near(cap.point.y,under.point.y)
- maxGap=Math.max(maxGap,Math.abs(cap.point.y-under.point.y))
+ const under=cast(x,s,z-.018,0,0,1,.04,all.filter(o=>o.userData.name==='shell.Store628.deck'||deck.includes(o)))
+ assert(under,[x,s])
+ const dir=Math.sign(B-s)
+ const cap=cast(x,s-.02*dir,under.point.y-.002,0,dir,0,.04,chalk)
+ assert(cap,[x,s])
+ near(cap.point.z,s)
+ maxGap=Math.max(maxGap,Math.abs(cap.point.z-s))
  joints++
 }
 for(const side of [-1,1])for(let i=0;i<=50;i++){
- seam(side*(W-.018),A+.08+(B-A-.16)*i/50)
- seam((W-.08)*(2*i/50-1),side<0?A+.018:B-.018)
+ seam((W-.08)*(2*i/50-1),B+side*.037)
 }
 for(let i=-65;i<=65;i++)for(let j=0;j<=90;j++){
  const x=i*.02,s=A+.06+(B-A-.12)*j/90,z=floor(x,-s,'Peak')
@@ -146,7 +147,7 @@ for(const i of seen)for(const j of graph[i].slice(4))seen.add(j)
 assert([...seen].some(i=>graph[i][2]==='U'&&graph[i][0]===0&&graph[i][1]===-113))
 const transfers=new Set()
 for(const [x,s,k,d,...edges] of graph)if(k==='Peak'){
- assert(d==='Orlop'&&s/10<B&&s/10>A&&Math.abs(x/10)<W)
+ assert(d==='Orlop'&&s/10<B&&s/10>nav.store628[0][0]&&Math.abs(x/10)<1.86)
  for(const n of edges)if(graph[n][2]!=='Peak'){
    const [u,v,h]=graph[n]
    assert(h==='g'&&Math.hypot(u/10-U,v/10-S)<.1&&Math.hypot(x/10-X,s/10-S)<.1)

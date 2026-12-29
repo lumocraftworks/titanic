@@ -11,7 +11,7 @@ const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const data=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 scene.updateMatrixWorld(true)
-const mesh=scene.children.filter(o=>['shell.chalk','shell.deck','shell.CabinHead70.deck'].includes(o.userData.name))
+const mesh=scene.children.filter(o=>o.userData.name?.startsWith('shell.CabinFront627.')||['shell.chalk','shell.deck','shell.CabinHead70.deck'].includes(o.userData.name))
 for(const o of mesh){
  o.material.side=DoubleSide
  o.geometry.boundsTree=new MeshBVH(o.geometry)
@@ -63,8 +63,16 @@ for(const [i,id] of ids.entries()){
  for(let j=0;j<30;j++){
    const X=l+(r-l)*(j+.5)/30,S=a+(b-a)*(j+.5)/30
    for(const h of [.12,.5,1,1.5,1.95,2.1,2.41]){
-     for(const gap of [hit(l+.18,S,h,-1,0,0,.4),hit(r-.18,S,h,1,0,0,.4),hit(X,a+.18,h,0,-1,0,.4)])
+     for(const gap of [hit(l+.18,S,h,-1,0,0,.4),hit(r-.18,S,h,1,0,0,.4)])
        assertNear(gap,.13,.012)
+     const front=hit(X,a+.18,h,0,-1,0,.4)
+     const dx=Math.min(...[7,14,28,35].map(ft=>Math.abs(Math.abs(X)-ft*.3048)))
+     const round=Math.abs(X)>9.6
+     const margin=Math.max(dx-(round?.1524:.2159),Math.hypot(dx,h-1.8288)-(round?.1524:.2794))
+     // Study 627. The sightline meets glass, rim or solid lining.
+     if(margin<-.008)assertNear(front,.18,.001)
+     else if(margin<.075)assertNear(front,.15,.036)
+     else assertNear(front,.13,.012)
      const rear=hit(X,b-.18,h,0,1,0,.4)
      if(Math.abs(X-x)>.54||h>2.04)assertNear(rear,.13,.06)
      else if(Math.abs(X-x)<.32)assert.equal(rear,undefined)

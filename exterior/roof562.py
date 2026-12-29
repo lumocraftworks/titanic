@@ -3,18 +3,20 @@ from frame204 import DIVISIONS
 from peaks52 import PEAK526, UPPER_A
 
 def roof(batches, hull, deck):
+    return fill(batches,hull,deck,'Peak','PeakRoof562',PEAK526[3],DIVISIONS[0])
+
+def fill(batches,hull,deck,level,name,span,A):
     # Follow the triangulated shell, not an idealised set of half breadths.
     # Preserve the 526 landing and the flat plane between its two sides.
     # Outside that width use a second plane through the nominal crown at
     # 3.3 m. The keel-side tank below is one volume, not a second deck.
     a,b=-28.22,UPPER_A[0]
-    span=PEAK526[3]
-    A=DIVISIONS[0]
+    rims=[]
     step=.085
-    slope=(deck(3.3,A,'Peak')-deck(span,A,'Peak'))/(3.3-span)
+    slope=(deck(3.3,A,level)-deck(span,A,level))/(3.3-span)
     def point(hand,s,w,d):
-        return (hand*w,-s,deck(span,s,'Peak')+slope*max(0,w-span)-d)
-    vertices,faces=batches.setdefault(('shell','deck','PeakRoof562'),([],[]))
+        return (hand*w,-s,deck(span,s,level)+slope*max(0,w-span)-d)
+    vertices,faces=batches.setdefault(('shell','deck',name),([],[]))
     def put(pts,reverse=False):
         pts=list(dict.fromkeys(pts))
         if len(pts)<3:return
@@ -28,7 +30,7 @@ def roof(batches, hull, deck):
     for t in hull.loop_triangles:
         tri=[raw[i] for i in t.vertices]
         if all(-y>A for x,y,z in tri):continue
-        if min(p[2] for p in tri)>-14 or max(p[2] for p in tri)<-15.5:continue
+        if min(p[2] for p in tri)>-11 or max(p[2] for p in tri)<-15.5:continue
         triangles.append(tri)
     def trace(hand,d):
         knots={}
@@ -39,8 +41,8 @@ def roof(batches, hull, deck):
                 seg=[]
                 for i,(x,y,z) in enumerate(tri):
                     X,Y,Z=tri[i-1]
-                    u=z-deck(span,-y,'Peak')-k*(hand*x-span)+d
-                    v=Z-deck(span,-Y,'Peak')-k*(hand*X-span)+d
+                    u=z-deck(span,-y,level)-k*(hand*x-span)+d
+                    v=Z-deck(span,-Y,level)-k*(hand*X-span)+d
                     if (u<0)==(v<0):continue
                     f=u/(u-v)
                     seg.append((-y-(Y-y)*f,hand*(x+(X-x)*f)))
@@ -66,6 +68,7 @@ def roof(batches, hull, deck):
         back=[]
         for d in [0.,step]:
             line=trace(hand,d)
+            if not d:rims.append(line)
             flip=(hand<0)!=(d>0)
             def p(s,w):return point(hand,s,w,d)
             for (s,w),(t,W) in zip(line,line[1:]):
@@ -74,7 +77,8 @@ def roof(batches, hull, deck):
                 if max(w,W)>span:
                     put([p(s,span),p(t,span),p(t,max(W,span)),p(s,max(w,span))],flip)
             back.append([p(A,w) for w in [0,span,line[-1][1]]])
-        # Return only across the thickness at A. The outer edge ends on
+        # Return only across the thickness at the aft edge. The outer edge ends on
         # the hull triangles directly, without a second coplanar skin.
         top,bottom=back
         for i in [0,1]:put([top[i],bottom[i],bottom[i+1],top[i+1]],hand<0)
+    return rims

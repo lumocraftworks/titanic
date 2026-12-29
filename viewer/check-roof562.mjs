@@ -29,7 +29,7 @@ const A=-22.6292,upper=-26.2868,span=1.38
 const top=(x,s)=>floor(span,-s,'Peak')+(floor(3.3,-s,'Peak')-floor(span,-s,'Peak'))*Math.max(0,Math.abs(x)-span)/(3.3-span)
 const near=(a,b,t=.00002)=>assert(Math.abs(a-b)<t,[a,b])
 const prev=(x,s)=>s> -28.22&&s<upper&&Math.abs(x)<span
-assert.deepEqual(nav.areas.filter(r=>r[0]==='Peak'),[['Peak',-28.22,upper,-span,span]])
+assert.deepEqual(nav.areas.filter(r=>r[0]==='Peak'),[['Peak',nav.store628[0][0],upper,-2.5,2.5]])
 let corners=0,layers=0,through=0,legacy=0
 let limit=-36
 for(let i=0;i<5;i++)limit=cast(hull,0,-35,top(0,limit),0,-1,0,2)[0].point.z
@@ -59,7 +59,7 @@ for(const d of [0,.085]){
      near(hits[0].point.y,z)
      assert.equal(roof.includes(hits[0].object),!prev(u,s))
      if(prev(u,s))legacy++
-     else assert(!clear(u,-s,'Peak'))
+     else if(s>=upper-.037||s<nav.store628[0][0]||Math.abs(u)>x-.42)assert(!clear(u,-s,'Peak'))
      layers++
    }
  }

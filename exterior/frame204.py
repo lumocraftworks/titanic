@@ -7,6 +7,9 @@ from fittings import Parts
 DIVISIONS=[-22.6292,-8.9132,6.6316,158.422,177.6244,194.0836]
 
 def limits(no,a,b):
+    if no==2:
+        from frame626 import grid
+        return grid(DIVISIONS[2],a,b)
     pitch=[24,36,36,36,36,27][no-1]*.0254
     start=DIVISIONS[no-1]
     return [round(start+j*pitch,4) for j in range(40) if a+.26<start+j*pitch<b-.26]

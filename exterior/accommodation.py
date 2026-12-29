@@ -381,7 +381,12 @@ def build(q,nav,floor,wall,box):
             merged[i:i+1]=[(a,fore),(aft,b)]
         for a,b in merged:
             cuts=sorted(d for d in portals[axis,c] if a<d[0]<b)
-            wall('C',c,a,b,cuts,axis=='x','roomDoors')
+            if axis=='s' and c==15.24:
+                # One wall, eight lights, no passage between well and cabins.
+                assert (a,b)==(-12.65,12.65) and not cuts
+                nav['obstacles'].append(['C',c-.05,c+.05,a,b])
+            else:
+                wall('C',c,a,b,cuts,axis=='x','roomDoors')
     nav['roomDoors']=[r for r in nav['roomDoors'] if r not in nav['suiteDoors']]
     # Keep the existing link and leaf order after switching C-122 to a transverse wall.
     scheduled=nav['roomDoors']

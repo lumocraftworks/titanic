@@ -46,16 +46,16 @@ Boat037,Boat,Forward Grand · after return,sampled,T,-4.2,62.249
 Boat038,Boat,Port first-class deck,sampled,T,-4.55,74.03
 Boat039,Boat,No. 2 funnel casing and fans,void,,,
 Boat040,Boat,Gymnasium,sampled,T,8.3,66.9
-Boat041,Boat,Gymnasium walk,sampled,T,8.9,62.173
+Boat041,Boat,Gymnasium walk,sampled,T,8.9,62.227
 Boat042,Boat,Port walk · Reading room crown,sampled,T,-11.1,80.581
 Boat043,Boat,Reading room crown,void,,,
 Boat044,Boat,Starboard walk · Reading room crown,sampled,T,6.65,86.88
 Boat045,Boat,Port walk · Lounge crown forward,sampled,T,-11.1,88.355
 Boat046,Boat,Lounge crown forward,void,,,
-Boat047,Boat,Starboard walk · Lounge crown forward,sampled,T,11.1,88.355
+Boat047,Boat,Starboard walk · Lounge crown forward,sampled,T,11.1,88.301
 Boat048,Boat,Port walk · Lounge bays and compass station,sampled,T,-11.1,91.054
 Boat049,Boat,Lounge bays and compass station,void,,,
-Boat050,Boat,Starboard walk · Lounge bays and compass station,sampled,T,11.1,91.054
+Boat050,Boat,Starboard walk · Lounge bays and compass station,sampled,T,11.1,91.108
 Boat051,Boat,Port walk · Lounge crown aft,sampled,T,-9.87,104.8
 Boat052,Boat,Lounge crown aft,void,,,
 Boat053,Boat,Starboard walk · Lounge crown aft,sampled,T,9.87,104.8
@@ -160,7 +160,7 @@ A074,A,Aft promenade 170.4,sampled,A,-0.0,170.573
 A075,A,Aft promenade 172.7,sampled,A,-0.0,172.946
 A076,A,Aft promenade 176.3,sampled,A,0,176.554
 B001,B,Forecastle and anchor handling,sampled,W,-5.25,-0.223
-B002,B,Forward assembly space,sampled,B,-4.05,15.426
+B002,B,Forward assembly space,sampled,B,-3.658,15.426
 B003,B,Officers’ ladder approach · port,sampled,B,-10.18,21.4
 B004,B,Officers’ ladder approach · starboard,sampled,B,10.18,21.4
 B005,B,Forward first-class rooms,sampled,B,-3.71,18.287

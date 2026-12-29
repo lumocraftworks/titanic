@@ -63,8 +63,8 @@ X031,flight,Aft entrance upper,model,1.68,C065 B047,1,C,184.7,1.85,I
 X031,flight,Aft entrance upper,model,1.68,C065 B047,2,B,183.18,1.85,B
 X032,flight,Docking bridge,model,0.86,B049 Roof007,1,B,220.9,4.35,P
 X032,flight,Docking bridge,model,0.86,B049 Roof007,2,Roof,218.88,4.35,D
-X033,flight,Well to B,model,1.02,C011 B002,1,C,13.61,-4.05,W
-X033,flight,Well to B,model,1.02,C011 B002,2,B,15.24,-4.05,B
+X033,flight,Well to B,model · port stair 14b · offset Read 7 · stations and width estimated,1.02,C011 B002,1,C,13.61,-3.6576,W
+X033,flight,Well to B,model · port stair 14b · offset Read 7 · stations and width estimated,1.02,C011 B002,2,B,15.24,-3.6576,B
 X034,flight,Officers · lower,model,0.98,B004 A003,1,B,21.72,10.18,B
 X034,flight,Officers · lower,model,0.98,B004 A003,2,A,24.0,10.18,A
 X035,flight,Officers · lower,model,0.98,B003 A002,1,B,21.72,-10.18,B

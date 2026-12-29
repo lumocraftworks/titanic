@@ -1,5 +1,7 @@
 # Walking the motor-car space in No. 2
 
+[Study 626](sprint626.md) revises the No. 2 frame grid, fits two pairs of side webs on each level and checks six approaches to the hatch. The earlier counts below describe the previous fit.
+
 [Study 607](sprint607.md) follows up the D reading below. The new closed boards stand 305 mm above local D. Neither lower inspection gains a route.
 
 [Stand on the Orlop between bulkheads B and C](https://rmstitanic.app/explore/?start=MOTOR601). Walk aft from the forward end, cross the flat hatch boards and look up. The next set of boards sits on a raised rim. Walk around the outside under the frames, then return along the other side. Use **Viewpoints** to leave.

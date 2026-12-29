@@ -7,6 +7,7 @@ import {sections,sectionAt} from './escape52.js'
 export {p,q,nav}
 export const escapes=sections(nav)
 export const escapeAt=pos=>sectionAt(escapes,pos)
+export const wellAxis=nav.stairs.find(([name])=>name==='Well to B')[3]
 const aft=Math.PI
 const eCross=q.passage.doors.find(([k])=>k==='e')[1]
 const [cabA,cabB,cabC,cabD,cabE,cabF]=q.passenger.cabinBounds
@@ -14,7 +15,7 @@ export const views=[
  ['Bow · looking aft',...p.bow_xy,aft+.035,-.135,'W'],
  ['Stem · open ocean',-.65,30.85,0,-.16,'W'],
  ['Starboard stairs',p.stair_offset,3,aft,-.52,'W'],
- ['Forward well · to B',-4.05,-9.1,aft,.16,'W'],
+ ['Forward well · to B',wellAxis,-9.1,aft,.16,'W'],
  ['Port stairs',-p.stair_offset,-6,0,.28,'W'],
  ['Boat Deck · facing aft',8.9,-34,aft,-.10,'T'],
  ['A Deck · promenade',11.6,-36,aft,-.08,'A'],
@@ -1356,6 +1357,7 @@ function usable(x,s,level){
      || rounds.some(([X,Y,R])=>Math.hypot(x-X,-s-Y)<R+.26))return false
  }else{
    if(!areasAt(level).some(row=>inside(x,s,row,.0001)))return false
+   if(level==='Peak'&&Math.abs(x)>interp(nav.store628,Math.min(s,nav.store628.at(-1)[0])))return false
    if(level==='ER'&&s>footStart&&x>footEdge(s))return false
    // The mainmast stays lean into the walk above their sockets (spars.py).
    if(level==='T'&&s>=167&&s<168.4&&Math.abs(x)>9.35-.42*(s-167))return false
@@ -1410,7 +1412,11 @@ export function clear(x,y,level='W'){
      const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
      if(Math.abs(x)<pad+radius)return false
    }
-   const rail=['Baggage handling','Mail handling','Hospital'].includes(nav.stairs[level][0])?.06:nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
+   const name=nav.stairs[level][0]
+   // Include the well stair's 55 mm post shoes in both detail states.
+   const rail=name==='Well to B' ? .055
+     : ['Baggage handling','Mail handling','Hospital'].includes(name) ? .06
+     : name==='Provisions orlop' ? .10 : name.startsWith('Baths') ? .045 : 0
    return Math.abs((cross?s:x)-X)<=span(level,t)-pad-rail&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
@@ -1441,6 +1447,11 @@ function step(pos,x,s){
  }
  if(level==='Pipe'&&s>nav.plantSeam)next='ER'
  if(level==='ER'&&s<=nav.plantSeam)next='Pipe'
+ // Follow the flaring sides in the dry forepeak store.
+ if(level==='Peak'&&s< -pos.y&&x===pos.x&&s>=nav.store628[0][0]){
+   const limit=interp(nav.store628,s)
+   x=clamp(x,-limit,limit)
+ }
  // Let a forward step slide along the narrowing outboard edge. Side
  // steps still test the full width and the centre shaft still blocks.
  if(level==='ER'&&s>footStart&&s>-pos.y&&x===pos.x&&x<=footEdge(-pos.y)+.0001)
@@ -2205,3 +2216,13 @@ views.push(['C Deck · Covered promenade windows',11.95,-162.69,Math.PI/2,0,'C']
 shortcuts.push('LIGHT623')
 views.push(['Shaft tunnel · O forward controls',1.5087,-192.88,Math.PI,-.26,'ER'])
 shortcuts.push('GEAR624')
+views.push(['Orlop · No. 2 frame at 101 forward',6.04,-.9,2.39,-.14,'Motor'])
+shortcuts.push('WEB626')
+views.push(['No. 2 · Port side below the Orlop',-3.29,-.9,-1.89,.53,'Cargo'])
+shortcuts.push('BILGE626')
+views.push(['C Deck · Forward cabin windows from the well',3.6576,-12.35,-2.656316,.027326,'W'])
+shortcuts.push('WELL627')
+views.push(['Orlop · Forepeak store and air pipe',0,28.55,-.609,-.31,'Peak'])
+shortcuts.push('PEAK628')
+views.push(['C Deck · Forepeak stores and tank exhaust',0,30.8,-2.006,-.52,'L'])
+shortcuts.push('VENT628')

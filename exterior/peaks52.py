@@ -90,17 +90,16 @@ def build(q,nav,box,batches,deck,face):
     lifts.append(['Forepeak D','U','L',ENDS['L'][0],ENDS['L'][2][0],ENDS['L'][1]])
 
     # The first seven records keep their indices. A short dry inspection
-    # landing ends at the Orlop flat and has no opening into the peak tank.
+    # landing on the Orlop flat now opens forward into the store.
     k='Peak'
     a,b=-28.22,upper
     def storebox(section,*args):
         assert section=='shell'
         box('peak526',*args)
     store=Wing((q,nav,storebox,batches,deck,face),k,1,q.levels['g']-q.levels[k]-.085)
-    store.area(a,b,-span,span)
+    from store628 import survey
+    survey(nav)
     store.piece(a,b,-span,span,-.085,.085,'deck')
-    for edge in (-span,span):store.side(edge,a,b)
-    for edge in (a,b):store.end(edge,-span,span)
     lifts.append(['Forepeak Orlop',k,'g',axis,scuttle,port])
     paths.append([[axis,scuttle,k],[axis,turn,k],[.82,turn,k],[.82,scuttle,k]])
     ladder(q,nav,storebox,k,'g',axis,scuttle,port)
@@ -110,7 +109,9 @@ def ladder(q,nav,box,k,hi,x,s,u):
     z=q.levels[k]
     rise=q.levels[hi]-z
     back=x+(.36 if x>u else -.36)
-    nav['obstacles'].append([k,s-.41,s+.41,back-.03,back+.03])
+    # 628. Bound the 90 mm rungs as well as the narrower stringers.
+    reach=.046 if k=='Peak' else .03
+    nav['obstacles'].append([k,s-.41,s+.41,back-reach,back+reach])
     for j in [-.365,.365]:
         box('shell','iron',back,s+j,z,.055,.052,rise+.89)
         box('shell','iron',x,s+j,z+rise+.83,.74,.046,.046)

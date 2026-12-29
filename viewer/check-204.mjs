@@ -41,8 +41,15 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
  const step=[24,36,36,36,36,27][no-1]*.0254
  const anchor=[-22.6292,-8.9132,6.6316,158.422,177.6244,194.0836][no-1]
  assert(frames[0]>a&&frames.at(-1)<b)
- eq((frames[0]-anchor)/step,Math.round((frames[0]-anchor)/step),no)
- for(let i=1;i<frames.length;i++)eq(frames[i]-frames[i-1],step,no)
+ if(no===2){
+   // Study 626. Count from C at 95F. The trial changes spacing at 107F.
+   assert.equal(frames.length,18)
+   eq(6.6316-frames.at(-1),33*.0254,no)
+   for(let i=1;i<frames.length;i++)eq(frames[i]-frames[i-1],(i<=6?30:33)*.0254,no)
+ }else{
+   eq((frames[0]-anchor)/step,Math.round((frames[0]-anchor)/step),no)
+   for(let i=1;i<frames.length;i++)eq(frames[i]-frames[i-1],step,no)
+ }
  const stations=[a,...frames,u,v,b].sort((i,j)=>i-j)
  for(const h of [-1,1]){
    function side(s,t){

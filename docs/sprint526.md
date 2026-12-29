@@ -1,5 +1,7 @@
 # The dry store above the forepeak tank
 
+[Study 628](sprint628.md) opens the dry store forward of the landing, fits the frame and reverse bars and locates a provisional lead for the tank overflow. The sealed tank and G scuttle are unchanged.
+
 [Start on G Deck](https://rmstitanic.app/explore/?start=FOREPEAKORLOP) and walk toward the opening. At the foot of the ladder, turn toward the bow and walk 0.90 m, then turn to starboard to see the landing. The floor beneath you forms the watertight roof of the trimming tank. The route ends here. The [inquiry’s account of flooding](https://titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php) independently identifies the Orlop tank top as the lowest destination reached from the deck scuttle forward of the collision bulkhead.
 
 Coming from [F Deck](https://rmstitanic.app/explore/?start=FOREPEAKG), go around the forward edge of the opening on G. Walk 0.90 m toward the bow, cross 1.72 m to port, then walk 0.90 m aft. Face starboard to descend. This extends the route that [study 523](sprint523.md) stopped on G.

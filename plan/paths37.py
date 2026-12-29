@@ -30,8 +30,12 @@ landing=json.loads((root/'exterior/controls.json').read_text())['crew37']['landi
 # uninterrupted centre aisle otherwise loses this point during compression.
 boiler6=(0,279,'ER')
 assert boiler6 in graph
+# The longer or shorter approach to the well stair changes which collinear
+# samples survive compression. Keep the surveyed Boat Deck journey origin.
+boat_origin=(89,584,'T')
+assert boat_origin in graph
 for p in list(graph):
-    if p==boiler6:continue
+    if p in (boiler6,boat_origin):continue
     if p==(0,round(landing*10),'U'):continue
     if len(graph[p])!=2:continue
     a,b=graph[p]

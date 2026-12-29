@@ -572,7 +572,7 @@ Hold019,Hold,Electrical generating room,plan envelope,19.2024,28,X169 X173 X1541
 Hold020,Hold,Shaft tunnel · port,plan envelope,33.8328,14,,,,X317 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold021,Hold,Shaft tunnel · starboard,plan envelope,33.8328,14,X173 X178,,,X318 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold022,Hold,Afterpeak trimming tank,plan envelope,3.5428,28,,,,X288,unreviewed,S18,,,,individual boundaries and access,,
-Orlop001,Orlop,Forepeak store and chain locker,plan envelope,8.3708,28,,,,X210 X211,unreviewed,S18,,,,individual boundaries and access,,
+Orlop001,Orlop,Forepeak store and chain locker,Plate V and Hemming · dry store to locker · locker entry unlocated,13.0448,5.6708,,,,X210 X211,unreviewed,S18,,,,individual boundaries and access,,
 Orlop002,Orlop,No. 1 cargo orlop,plan envelope,13.716,28,X240 X241 X253 X254,,,X121 X188,unreviewed,S18,,,,individual boundaries and access,,
 Orlop003,Orlop,No. 2 cargo tween deck,plan envelope,15.5448,28,,,,X122 X128,unreviewed,S18,,,,individual boundaries and access,,
 Orlop004,Orlop,Baggage hold,Plate V · fitted functional envelope,15.5448,14,,,,X1085 X1860,unreviewed,S18,,,,individual boundaries and access,,

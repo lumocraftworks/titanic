@@ -1,6 +1,6 @@
 # Exterior study 02 · stairs and deck geometry
 
-See [study 04](raised-decks.md) for updated stair positions, after entrance, camber and roofs. The [hull study](form.md) supersedes the shell and water plane below. This record preserves the study 02 route evidence.
+See [study 04](raised-decks.md) for updated stair positions, after entrance, camber and roofs. The [hull study](form.md) supersedes the shell and water plane below. This record preserves the study 02 route evidence. [Study 630](sprint630.md) revises the port stair axis from −4.05 to −3.6576 m.
 
 [Blender scene](../exterior/Routes.blend) · [Shared controls](../exterior/controls.json) · [Deck generator](../exterior/decks.py) · [Walkthrough](walkthrough.md)
 

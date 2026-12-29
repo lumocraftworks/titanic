@@ -43,7 +43,9 @@ def connections(q,nav,layout):
                  'White Star plan · two-stage stair and landing fit inferred')
             continue
         def end(l,u):return point(l,c,u) if axis else point(l,u,c)
-        link('flight',name,end(low,a),end(high,b),w,'model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model')
+        grade='model · landings inferred' if name.startswith(('Racquets','Baths')) else 'model'
+        if name=='Well to B':grade='model · port stair 14b · offset Read 7 · stations and width estimated'
+        link('flight',name,end(low,a),end(high,b),w,grade)
     for sign in [-1,1]:
         x=sign*layout['stair_offset']
         link('flight','Forecastle',point('W',layout['stair_run'],x),['B',0,x,'W'],layout['stair_width'])

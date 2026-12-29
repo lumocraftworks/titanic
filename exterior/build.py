@@ -292,6 +292,8 @@ routes['cabinLights']=lights
 import fit28
 fit28.furnish(routes,batches,deck_z)
 lights27.fit(q,batches,lights,deck_z,curve)
+from front627 import front627
+front627(q,batches,deck_z,width,box)
 import reception25
 reception25.fit(q,routes,batches,deck_z)
 passenger.lining(q,routes,box,batches,deck_z)
@@ -514,7 +516,6 @@ fixtures395.write(out)
 # Append to preserve all existing numeric stair IDs.
 routes['stairs'].append(['Engine gallery aft','ER','EP',*q.plant['stairAft']])
 routes['stairs'].append(surgery613.FLIGHT)
-(out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
         'yellow':(.86,.5,.055),'red':(.31,.08,.05)}
@@ -555,7 +556,11 @@ scene.collection.objects.link(hull);base.append(hull)
 from approach340 import peak
 peak(q,routes,batches,m)
 from roof562 import roof as roof562
-roof562(batches,m,deck_z)
+rims628=roof562(batches,m,deck_z)
+from store628 import build as store628
+store628(q,routes,batches,m,deck_z,rims628)
+# The dry store limits depend on the triangulated hull.
+(out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 from seal562 import seal as seal562
 seal562(batches,m,deck_z)
 from hold563 import bottom as bottom563

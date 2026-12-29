@@ -2068,3 +2068,11 @@ C,port,164.060,,,0.780,0.860,,port.C.CoveredLights,open frame,,sprint623,covered
 C,starboard,164.060,,,0.780,0.860,,starboard.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
 C,port,165.430,,,0.780,0.860,,port.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
 C,starboard,165.430,,,0.780,0.860,,starboard.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,starboard,15.240,2.134,-1.406,0.432,0.559,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,port,15.240,-2.134,-1.406,0.432,0.559,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,starboard,15.240,4.267,-1.411,0.432,0.559,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,port,15.240,-4.267,-1.411,0.432,0.559,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,starboard,15.240,8.534,-1.433,0.432,0.559,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,port,15.240,-8.534,-1.433,0.432,0.559,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,starboard,15.240,10.668,-1.449,0.305,0.305,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front
+C,port,15.240,-10.668,-1.449,0.305,0.305,,shell.CabinFront627.pane,through,8,sprint627,forward well · C Deck cabin front

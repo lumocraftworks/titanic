@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 626–630
+
+* Walk [both sides of No. 2 hold](sprint626.md). The frame grid constrains the position of the side plates. Keep the cargo levels separate until a landing can be identified.
+* Inspect [the dry forepeak store](sprint628.md) and follow the air pipe to the weather deck. The tank top remains a boundary.
+* View the [eight forward cabin lights](sprint627.md) from the well. Climb the [port stair](sprint630.md) between C-2 and C-4. The second ladder shown on a later drawing still needs independent evidence.
+* Compare [washstand backs and permanent berths](sprint629.md) after compression and check how many cabin files must load to offset a shared download.
+
 ## Studies 621–625
 
 * Inspect [No. 1 hold from the Orlop](sprint622.md). The new walk reaches both sides of the hatch. Keep this sample separate until a ladder and its landing can be identified.

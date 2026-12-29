@@ -1,5 +1,7 @@
 # Study 204 · Closing the cargo linings and fitting channel frames
 
+[Study 626](sprint626.md) revises the No. 2 frame grid, fits two pairs of side webs on each level and checks six approaches to the hatch. The earlier counts below describe the previous fit.
+
 ## Enclosure audit
 
 In the [study 37 cargo spaces](sprint37.md) each side changed direction at 47% of its height. Each end face ran straight from deck to overhead. At that intermediate elevation the two surfaces often missed each other. Measure breadth on the [existing hull control curves](form.md) with the 280 mm lining allowance. Subtract the chord formed by 53% of the floor breadth and 47% of the overhead breadth. Positive values indicate uncovered side edges. Negative values indicate projecting end panels.

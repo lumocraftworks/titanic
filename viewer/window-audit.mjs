@@ -156,6 +156,18 @@ for(const r of forwardA){
  }
  r.status='through'
 }
+// 627. The forward C bulkhead is shared by the well and all eight cabins.
+const front627=rows.filter(r=>r.group==='shell.CabinFront627.pane')
+assert.equal(front627.length,8)
+for(const r of front627){
+ r.probes=0
+ for(const u of [-.23,.23])for(const v of [-.22,.22])for(const side of [-1,1]){
+  const ray=new Raycaster(new Vector3(r.x+u*r.w,r.z+v*r.h,r.s-.10*side),new Vector3(0,0,side),0,.20)
+  assert(!ray.intersectObject(wall).length,[r.x,r.s,u,v])
+  r.probes++
+ }
+ r.status='through'
+}
 const sides=rows.filter(r=>r.group==='shell.B.Window.pane')
 assert.equal(sides.filter(r=>r.s<55.70).length,32)
 assert.equal(sides.filter(r=>r.s>79.84&&r.s<136.2).length,55)
@@ -277,7 +289,7 @@ for(const r of smoke){
 const tally=Object.fromEntries(Object.entries(Object.groupBy(rows,r=>r.status)).map(([g,a])=>[g,a.length]))
 console.log(tally)
 assert.equal(rows.filter(r=>r.group.includes('ThirdWash59')&&r.status==='other glass').length,nav.thirdWash59.length)
-assert.equal(tally.through,170+46)
+assert.equal(tally.through,170+46+8)
 assert.equal(tally.surface,1037)
 assert.equal(tally['profile mark'],3)
 assert.equal(tally['counter recess'],8)
@@ -392,6 +404,8 @@ for(const [i,s] of q.coveredLights.slice(0,4).entries()){
  relocate(2062+2*i,'port.C.CoveredLights',s,null)
  relocate(2063+2*i,'starboard.C.CoveredLights',s,null)
 }
+for(const [i,feet] of [7,14,28,35].entries())for(const k of [-1,1])
+ relocate(2070+2*i+Number(k<0),'shell.CabinFront627.pane',15.24,k*feet*.3048)
 const moved=new Set(slots.values())
 const ordered=rows.filter(r=>r.status!=='other glass'&&!moved.has(r)).sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)
 for(const [id,r] of [...slots].sort(([a],[b])=>a-b))ordered.splice(id-1,0,r)
@@ -407,6 +421,7 @@ for(const r of ordered){
  const ref=group.endsWith('.C.CoveredLights')&&s<166?[null,'sprint623','covered promenade ahead of shell doors']:
    group==='former.Lounge'?[null,'sprint325','unsupported starboard copy of port gallery']:
    group==='former.Cabin'?[null,'sprint289','former sash at expansion cover']:
+   front627.includes(r)?[null,'sprint627','forward well · C Deck cabin front']:
    forwardA.includes(r)?[null,'sprint289','A Deck forward house · local fit']:
    group==='former.InnerLight'?[null,near(s,49.1)?'sprint284':near(s,118.5)?'sprint280':'sprint276','superseded lining']:
    status==='retired'&&s>70&&s<75.4?[null,'sprint295','open promenade beside casing']:
