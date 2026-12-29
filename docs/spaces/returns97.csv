@@ -94,10 +94,10 @@ R36-156,E,8.31,123.17,8.31,144.55,8.98,144.55,23.2,140.995,3.1416,aft 16.87 m �
 R36-157,E,6.85,147.47,6.85,150.52,7.52,150.52,4.87,,3.1416,aft 3.05 m → face starboard and open room door → starboard 1.82 m
 R36-158,E,6.85,147.47,6.85,155.04,7.52,155.04,9.39,,3.1416,aft 7.57 m → face starboard and open room door → starboard 1.82 m
 R36-159,E,6.85,147.47,6.85,159.56,7.52,159.56,13.91,,3.1416,aft 12.09 m → face starboard and open room door → starboard 1.82 m
-R36-160,E,3.74,181.42,3.74,166.575,4.41,166.575,16.665,,0,forward 14.84 m → face starboard and open room door → starboard 1.82 m
-R36-161,E,3.74,181.42,3.74,169.205,4.41,169.205,14.035,,0,forward 12.22 m → face starboard and open room door → starboard 1.82 m
-R36-162,E,3.74,181.42,3.74,171.835,4.41,171.835,11.405,,0,forward 9.59 m → face starboard and open room door → starboard 1.82 m
-R36-163,E,3.74,181.42,3.74,174.465,4.41,174.465,8.775,,0,forward 6.95 m → face starboard and open room door → starboard 1.82 m
+R36-160,E,3.74,181.42,3.74,166.575,4.41,166.575,16.665,177.7394,0,forward 2.73 m → face forward and open N bulkhead door → forward 12.11 m → face starboard and open room door → starboard 1.82 m
+R36-161,E,3.74,181.42,3.74,169.205,4.41,169.205,14.035,177.7394,0,forward 2.73 m → face forward and open N bulkhead door → forward 9.48 m → face starboard and open room door → starboard 1.82 m
+R36-162,E,3.74,181.42,3.74,171.835,4.41,171.835,11.405,177.7394,0,forward 2.73 m → face forward and open N bulkhead door → forward 6.85 m → face starboard and open room door → starboard 1.82 m
+R36-163,E,3.74,181.42,3.74,174.465,4.41,174.465,8.775,177.7394,0,forward 2.73 m → face forward and open N bulkhead door → forward 4.22 m → face starboard and open room door → starboard 1.82 m
 R36-164,E,3.74,181.42,3.74,179.1475,4.41,179.1475,4.0925,,0,forward 2.27 m → face starboard and open room door → starboard 1.82 m
 R36-165,E,3.74,181.42,3.74,181.4225,4.41,181.4225,1.8225,,3.1416,aft 0.00 m → face starboard and open room door → starboard 1.82 m
 R36-166,m,-6.91,109.12,-4.32,111.475,-5.24,111.475,7.015,109.625,3.1416,face aft and open J bulkhead door → aft 0.99 m → starboard 2.59 m → aft 1.36 m → face port and open room door → port 2.07 m

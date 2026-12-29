@@ -13,10 +13,11 @@ const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const tables=process.argv.includes('--tables515'),fixed=process.argv.includes('--fixed525')
 const dresser=process.argv.includes('--dresser533')
 const middle=process.argv.includes('--mid547'),lower=process.argv.includes('--lower547')
+const combined=process.argv.includes('--combined560')
 const dining=process.argv.includes('--dining555')
-const doors=middle||lower||dining
+const doors=middle||lower||dining||combined
 const rooms=process.argv.includes('--room538')
-assert([tables,fixed,dresser,rooms,middle,lower,dining].filter(Boolean).length<=1)
+assert([tables,fixed,dresser,rooms,middle,lower,dining,combined].filter(Boolean).length<=1)
 const embed=doors||fixed||dresser||rooms
 const pieces=doors&&new Set(Object.values(JSON.parse(readFileSync('dist/form/decks.json'))).flatMap(Object.keys))
 const fixtures=(doors||dresser)&&JSON.parse(readFileSync('dist/form/fixtures395.json'))
@@ -26,9 +27,25 @@ const region=lower?'bridge|after|amidships|bow|stern|well':middle||rooms?'bridge
 const pattern=new RegExp('^('+region+')[.]'+familyName+'[.][^.]+$')
 const groups=new Map(),seenFiles=new Map()
 const br=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
+// Group families before reading. Dining25 and PassengerTable travel together
+// amidships. Read each file once, and keep all offsets in that same buffer.
+const bids=new Map()
 for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('\n')){
  const [family,file,,,original,,local]=line.split(',')
+ if(combined){
+   if(!['PassengerTable','Dining25','Second.LongTable'].includes(family))continue
+   const bid=bids.get(file)??{families:[],original,local}
+   assert.equal(bid.original,original)
+   bid.families.push(family)
+   bid.local=Math.min(+bid.local,+local)
+   bids.set(file,bid)
+   continue
+ }
  if(dining?!['Dining25','Second.LongTable'].includes(family):family!==familyName)continue
+ bids.set(file,{families:[family],original,local})
+}
+for(const [file,{families,original,local}] of bids){
+ const [family]=families
  const source=readFileSync('dist/form/'+file+'.glb')
  // Follow reuse414. The bow is delivered with full precision normals.
  // Dresser detail travels in a room file after fixture selection.
@@ -44,7 +61,7 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  }
  for(const mesh of doc.meshes){
   const name=mesh.name.replace(/\.\d{3}$/,'')
-  if(dining?!name.startsWith((family==='Dining25'?'amidships.':'after.')+family+'.'):!pattern.test(name))continue
+  if(combined?!families.some(k=>name.startsWith(file.split('-')[0]+'.'+k+'.')):dining?!name.startsWith((family==='Dining25'?'amidships.':'after.')+family+'.'):!pattern.test(name))continue
   for(const p of mesh.primitives){
    assert(p.mode===undefined||p.mode===4)
    const pos=read(p.attributes.POSITION),norm=read(p.attributes.NORMAL),idx=read(p.indices)
@@ -82,7 +99,7 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  assert.equal(used.size,items.length*3)
  groups.set(file,{items,b,original:+original,local:+local})
 }
-assert.equal(groups.size,dining?2:lower?6:middle||rooms?3:dresser?4:fixed?5:tables?3:8)
+assert.equal(groups.size,combined?4:dining?2:lower?6:middle||rooms?3:dresser?4:fixed?5:tables?3:8)
 const samples=[],localBest=new Map()
 const rows=[(masks?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br'+(embed?',embedded_shared_br,embedded_mixed_br':'')]
 // Stable bit order follows first occurrence in the registered files.
@@ -115,7 +132,8 @@ function movingMasks(){
    sizes.add(keys.reduce((m,k,i)=>seenFiles.get(k).size>=n?m|(1n<<BigInt(i)):m,0n))
  return [...sizes]
 }
-const trials=doors?movingMasks():rooms?roomMasks():dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
+if(combined)assert.equal(keys.length,7)
+const trials=combined?Array.from({length:2**keys.length},(_,i)=>BigInt(i)):doors?movingMasks():rooms?roomMasks():dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
 for(const minimum of trials){
  const db=new Map(),parts=[]
  let size=0
@@ -181,7 +199,7 @@ for(const minimum of trials){
    const refs=concat([header,...columns,...parts.filter((_,i)=>i%3===1),...parts.filter((_,i)=>i%3===2)])
    const after=br(concat([packed,refs]))
    if(embed)embedded.push(br(concat([packed,refs,dict])))
-   if(dining?process.argv.includes("--browser555")&&mixed&&minimum===0n:doors?process.argv.includes('--browser547')&&mixed&&(middle?minimum===0n:[1n<<45n,1n<<48n].includes(minimum)):rooms?process.argv.includes('--browser538')&&[8,256,2**34].includes(minimum)&&mixed:dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
+   if(combined?process.argv.includes('--browser560')&&mixed&&(minimum===0n||minimum===24n):dining?process.argv.includes("--browser555")&&mixed&&minimum===0n:doors?process.argv.includes('--browser547')&&mixed&&(middle?minimum===0n:[1n<<45n,1n<<48n].includes(minimum)):rooms?process.argv.includes('--browser538')&&[8,256,2**34].includes(minimum)&&mixed:dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
      samples.push({file:embed?file+' mask '+minimum+(mixed?' mixed':' shared'):masks?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
    restore(buf,refs,dict)
    assert(buf.equals(b))
@@ -195,10 +213,10 @@ for(const minimum of trials){
  // A subset can save at most the sum of all positive differences.
  console.log(masks?'mask': 'minimum files','/ templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
 }
-const csv=rows.join('\n')+'\n',path=dining?'docs/spaces/dining555.csv':doors?'docs/spaces/'+(middle?'mid547':'lower547')+'.csv':rooms?'docs/spaces/room538.csv':dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
-if(process.argv.includes(dining?'--write555':doors?'--write547':rooms?'--write538':dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
+const csv=rows.join('\n')+'\n',path=combined?'docs/spaces/combined560.csv':dining?'docs/spaces/dining555.csv':doors?'docs/spaces/'+(middle?'mid547':'lower547')+'.csv':rooms?'docs/spaces/room538.csv':dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
+if(process.argv.includes(combined?'--write560':dining?'--write555':doors?'--write547':rooms?'--write538':dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
 else assert.equal(readFileSync(path,'utf8'),csv)
-console.log(rows.length-1,dining?'Dining25 + Second.LongTable':familyName,'file trials, both decoders byte-exact')
+console.log(rows.length-1,combined?'Joint tables':dining?'Dining25 + Second.LongTable':familyName,'file trials, both decoders byte-exact')
 
 // Accept byte views in Node and Chromium. In each record the source is
 // either an intact local range or a range in the external dictionary.

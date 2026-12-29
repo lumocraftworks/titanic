@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 450">
+<title>Four files with three families of tables. Incremental savings after the previous local trials.</title>
+<rect width="950" height="450" fill="#faf8ef"/>
+<g font-family="sans-serif" fill="#143344">
+<text x="42" y="53" font-size="28" font-weight="bold">Three table families · four downloads</text>
+<text x="42" y="96" font-size="19">Additional bytes saved by grouping both families in the amidships file</text>
+<path fill="#14736f" d="M42 115h762v37H42z"/>
+<text x="821" y="142" font-weight="bold" font-size="22">5,082</text>
+<text x="42" y="207" font-size="19">Additional savings from a shared file, if all three regions load</text>
+<rect x="42" y="230" width="119.4" height="35" fill="#355775"/>
+<rect x="161.4" y="230" width="51.75" height="35" fill="#577a91"/>
+<rect x="213.15" y="230" width="19.2" height="35" fill="#91b7be"/>
+<rect x="42" y="277" width="172.65" height="35" fill="#ab562f"/>
+<text x="263" y="254" font-size="18">796 bridge + 345 aft + 128 amidships = 1,269 bytes</text>
+<text x="263" y="301" font-size="18">Shared file costs 1,151 bytes</text>
+<path d="M214.65 325h17.7v20h-17.7z" fill="#14736f"/>
+<text x="263" y="344" font-size="20" font-weight="bold">Net saving 118 bytes</text>
+<text x="42" y="408" font-size="18">Any two regions cost more with the shared file. The viewer keeps independent assets.</text>
+</g></svg>

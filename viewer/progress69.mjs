@@ -266,6 +266,9 @@ export function progress(rows,atlas,csv,add){
    const cover546=['C011','Hold003','Orlop003'].includes(id)
    if(refit545)flags.push('S545 · port passage fitted through O · return aft of No. 6 estimated')
    if(id==='E070')flags.push('S544 · port slide at N · door count documented · centre and gear fitted')
+   if(['Hold020','F068','G062','E070'].includes(id))flags.push('S552 · possible enclosed shaft near O · route unproved')
+   if(id==='E073')flags.push('S553 · starboard slide at N · count documented · gear fitted')
+   if(id==='Orlop006')flags.push('S556 · single swing at No. 3 · landing unresolved')
    if(id==='E070')flags.push('S551 · port slide at O · secondary dimensions and fitted gear')
    if(id==='Hold020')flags.push('S549 · brine bank adjusted · shaft escape remains isolated')
    if(cover546)flags.push('S546 · No. 2 weather cover · ventilated sides · lower access unresolved')
@@ -445,6 +448,7 @@ export function progress(rows,atlas,csv,add){
    if(review239)flags.push('S239 · '+review239[2])
    const transfer530={
      Orlop004:'Verify port stair orientation and baggage floor height above No. 3',
+     Orlop006:'Verify the No. 3 hatch landing, grating and single door on a Titanic Orlop drawing',
      Orlop005:'Check the centreline swing and the hatch outline beside the specie room'
    }[id]
    if(transfer530)flags.push('S530 · cross X1085 between the port baggage and starboard mail stairs')
@@ -613,6 +617,9 @@ export function progress(rows,atlas,csv,add){
    if(refit543)studies.push('S542','S543')
    if(id==='E070')studies.push('S544')
    if(refit545)studies.push('S545')
+   if(['Hold020','F068','G062','E070'].includes(id))studies.push('S552')
+   if(id==='E073')studies.push('S553')
+   if(['Orlop005','Orlop006','Orlop007'].includes(id))studies.push('S556')
    if(id==='E070')studies.push('S551')
    if(id==='Hold020')studies.push('S549')
    if(['E072','E073','E074'].includes(id)||name==='After starboard cabin bay')studies.push('S550')
@@ -805,6 +812,9 @@ export function progress(rows,atlas,csv,add){
    if(store526)citations.push('https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php')
    if(baggage529)citations.push('https://titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php')
    if(refit543)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up')
+   if(['F068','G062','Orlop006'].includes(id))citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
+   if(id==='Orlop006')citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
+   if(id==='E073')citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php','https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html')
    if(refit545)citations.push('https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html')
    if(cover546)citations.push('https://rms-titanic.fr/otb/armement/otb_ecoutilles.pdf#page=6')
    if(shaft540)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php')

@@ -54,6 +54,7 @@ const items=rows.map(r=>{
  }
  if(r.id==='Hold003')add(links,'a','Inspect the weather grating').href='../explore/?start=GRATE546'
  if(r.id==='Hold020'){
+   add(links,'a','Study 552 · Test the shaft alignment').href='./?s=552'
    add(links,'a','Open the door at N').href='../explore/?start=EN544'
    add(links,'a','Open the port door at O').href='../explore/?start=EO551'
    add(links,'a','Inspect the brine coils').href='../explore/?start=BRINE165'
@@ -65,7 +66,7 @@ const items=rows.map(r=>{
  return li
 })
 const nav=document.querySelector('nav')
-for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Engine spaces',r=>r.study===532],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
+for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Engine spaces',r=>r.study===532],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.study===556],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
  const b=add(nav,'button',label+' · '+count(test))
  b.onclick=()=>{
    for(const button of nav.children)button.setAttribute('aria-pressed',String(button===b))

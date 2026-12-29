@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="670" viewBox="0 0 1140 670" role="img" aria-labelledby="title desc">
+<title id="title">Where the forward shell falls inside the prints</title>
+<desc id="desc">Two sections at equal scale show deck heights and widths. At both stations the difference is largest low down, near G, and disappears by C.</desc>
+<rect width="1140" height="670" fill="#fffdf6"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#173849">
+<text x="41" y="48" font-size="29" text-anchor="start">Forward shoulder   /   Deck edges compared with two printed sources</text>
+<circle cx="53" cy="85" r="5" fill="#173849"/>
+<text x="71" y="91" font-size="18" text-anchor="start">Exported shell at each level</text>
+<path d="M354 78 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M354 92 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<text x="379" y="91" font-size="18" text-anchor="start">1911 plates, local scale</text>
+<path d="M665 77 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="683" y="91" font-size="18" text-anchor="start">Halpern’s body diagram, D through G</text>
+<text x="44" y="146" font-size="22" text-anchor="start">Section 18   ·   37.882 m aft of origin</text>
+<path d="M99 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="99" y="582" font-size="16" text-anchor="middle">12</text>
+<path d="M204.0 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="204.0" y="582" font-size="16" text-anchor="middle">12.5</text>
+<path d="M309 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="309" y="582" font-size="16" text-anchor="middle">13</text>
+<path d="M414.0 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="414.0" y="582" font-size="16" text-anchor="middle">13.5</text>
+<path d="M519 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="519" y="582" font-size="16" text-anchor="middle">14</text>
+<text x="59" y="210.0" font-size="19" text-anchor="middle">C</text>
+<path d="M99 204.0 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<circle cx="494.2" cy="204.0" r="5" fill="#173849"/>
+<path d="M461.8 197.0 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M461.8 211.0 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<text x="59" y="307.7" font-size="19" text-anchor="middle">D</text>
+<path d="M99 301.7 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M494.2 204.0 l-94.1 97.7" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="400.1" cy="301.7" r="5" fill="#173849"/>
+<path d="M432.0 294.7 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M432.0 308.7 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M483.5 293.7 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="59" y="395.5" font-size="19" text-anchor="middle">E</text>
+<path d="M99 389.5 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M400.1 301.7 l-6.5 87.8" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="393.6" cy="389.5" r="5" fill="#173849"/>
+<path d="M392.9 382.5 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M392.9 396.5 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M492.8 381.5 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="59" y="482.2" font-size="19" text-anchor="middle">F</text>
+<path d="M99 476.2 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M393.6 389.5 l-37.4 86.7" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="356.2" cy="476.2" r="5" fill="#173849"/>
+<path d="M379.3 469.2 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M379.3 483.2 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M483.5 468.2 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="59" y="546.2" font-size="19" text-anchor="middle">G</text>
+<path d="M99 540.2 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M356.2 476.2 l-38.4 64.0" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="317.8" cy="540.2" r="5" fill="#173849"/>
+<path d="M399.0 533.2 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M399.0 547.2 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M468.2 532.2 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="597" y="146" font-size="22" text-anchor="start">Section 19   ·   27.087 m aft of origin</text>
+<path d="M652 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="652" y="582" font-size="16" text-anchor="middle">12</text>
+<path d="M757.0 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="757.0" y="582" font-size="16" text-anchor="middle">12.5</text>
+<path d="M862 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="862" y="582" font-size="16" text-anchor="middle">13</text>
+<path d="M967.0 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="967.0" y="582" font-size="16" text-anchor="middle">13.5</text>
+<path d="M1072 183 l0 375" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<text x="1072" y="582" font-size="16" text-anchor="middle">14</text>
+<text x="612" y="201.0" font-size="19" text-anchor="middle">C</text>
+<path d="M652 195.0 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<circle cx="987.2" cy="195.0" r="5" fill="#173849"/>
+<path d="M951.2 188.0 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M951.2 202.0 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<text x="612" y="293.8" font-size="19" text-anchor="middle">D</text>
+<path d="M652 287.8 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M987.2 195.0 l-132.8 92.8" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="854.4" cy="287.8" r="5" fill="#173849"/>
+<path d="M912.1 280.8 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M912.1 294.8 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M965.7 279.8 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="612" y="381.6" font-size="19" text-anchor="middle">E</text>
+<path d="M652 375.6 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M854.4 287.8 l-28.5 87.8" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="825.9" cy="375.6" r="5" fill="#173849"/>
+<path d="M878.3 368.6 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M878.3 382.6 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M945.8 367.6 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="612" y="463.5" font-size="19" text-anchor="middle">F</text>
+<path d="M652 457.5 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M825.9 375.6 l-51.3 81.9" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="774.6" cy="457.5" r="5" fill="#173849"/>
+<path d="M827.7 450.5 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M827.7 464.5 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M905.9 449.5 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="612" y="537.0" font-size="19" text-anchor="middle">G</text>
+<path d="M652 531.0 l435 0" fill="none" stroke="#dfdfd5" stroke-width="1"/>
+<path d="M774.6 457.5 l-75.8 73.5" fill="none" stroke="#173849" stroke-width="2"/>
+<circle cx="698.8" cy="531.0" r="5" fill="#173849"/>
+<path d="M805.4 524.0 l14 14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M805.4 538.0 l14 -14" fill="none" stroke="#037a71" stroke-width="3"/>
+<path d="M863.1 523.0 l8 8 -8 8 -8 -8 Z" fill="#b14825"/>
+<text x="570" y="619" font-size="18" text-anchor="middle">Distance from centreline in metres   ·   Horizontal distances exaggerated 6.6 times</text>
+<text x="570" y="648" font-size="16" text-anchor="middle">Lines join samples for comparison. The G level passes through bunker and boiler spaces.</text>
+</g>
+</svg>

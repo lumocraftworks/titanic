@@ -489,7 +489,7 @@ G004,G,Third-class cabin · port outer forward and reserve,C,-0.07,2.85,-8.05,-5
 G005,G,No. 2 hatch clearance,V,0.115,6.56,-3.17,3.17,-13.4112,Projected opening · casing and aft closure fitted,X122
 G006,G,Third-class cabin · starboard outer forward,C,-0.07,2.85,5.99,8.05,-13.4112,"Titanic comparison · No. 2 branch cabin · dimensions, beds and door fitted",X1816
 G007,G,First-class baggage · port,H,6.6316,11.58,-14,-3,-13.4112,plan envelope,X1079 X1860
-G008,G,Bunker hatch and mail trunk,H,6.6316,11.58,-3,3,-13.4112,plan envelope,X123 X292
+G008,G,Bunker hatch and mail trunk,H,6.6316,11.58,-3,3,-13.4112,plan envelope,X123
 G009,G,First-class baggage · starboard,H,6.6316,11.58,3,14,-13.4112,plan envelope,X890
 G010,G,Squash racquets court,P,11.58,20.724,-3.048,3.048,-13.4112,plan envelope,X732
 G011,G,Third-class rooms by court,C,11.58,22.1764,-14,-3.048,-13.4112,estimate,X1079 X1238 X1254
@@ -576,9 +576,9 @@ Orlop001,Orlop,Forepeak store and chain locker,H,-31,-22.6292,-14,14,-16,plan en
 Orlop002,Orlop,No. 1 cargo orlop,H,-22.6292,-8.9132,-14,14,-16,plan envelope,X121 X188 X240 X241 X253 X254
 Orlop003,Orlop,No. 2 cargo tween deck,H,-8.9132,6.6316,-14,14,-16,plan envelope,X122 X128
 Orlop004,Orlop,Baggage hold,H,6.6316,22.1764,-14,0,-16,Plate V · fitted functional envelope,X1085 X1860
-Orlop005,Orlop,Mail bags and parcels,H,9.3,22.1764,0,4.02,-16,Plate V · fitted functional envelope,X123 X129 X1085 X1861
-Orlop006,Orlop,Specie room,H,6.6316,9.3,0,4.02,-16,Plate V · fitted functional envelope,X292
-Orlop007,Orlop,Mail sorting and handling,H,6.6316,22.1764,4.02,14,-16,Plate V · fitted functional envelope,X182 X1861
+Orlop005,Orlop,Mail bags and parcels,H,9.3,22.1764,0,4.02,-16,Plate V · fitted functional envelope,X123 X129 X292 X1085 X1861
+Orlop006,Orlop,Specie room,H,6.6316,9.3,0,3.048,-16,Plate V · side aligned with No. 3 · access unresolved,X292
+Orlop007,Orlop,Mail sorting and handling,H,6.6316,22.1764,4.02,14,-16,Plate V · forward return beside specie inferred,X182 X1861
 Orlop008,Orlop,Transverse bunker 6,H,22.1764,24.9196,-14,14,-16,plan envelope,X264 X265 X266
 Orlop009,Orlop,Boiler room 6 and stokehold upper space,M,24.9196,38.6356,-14,14,-16,plan envelope,X215 X216
 Orlop010,Orlop,Transverse bunker 5,H,38.6356,41.3788,-14,14,-16,plan envelope,X267 X268 X269

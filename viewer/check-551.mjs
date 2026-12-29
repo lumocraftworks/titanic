@@ -38,7 +38,7 @@ assert.deepEqual(sys.leaves.filter(o=>o.gate551).map(o=>o.gate551),['X179'])
 const atO=links.filter(o=>o.kind==='bulkhead'&&o.name==='O bulkhead')
 assert.deepEqual(atO.map(o=>o.id),['X178','X179'])
 assert.equal(atO[0].points[0][0],'Hold')
-assert(registered.every(r=>r[6]!=='X177'))
+assert(registered.some(r=>r[6]==='X177'))
 let guided=0,stops=0,targets=0,probes=0,poses=0,minimum=Infinity
 function stroke(d){
  const xyz=[]

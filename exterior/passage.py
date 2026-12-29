@@ -146,13 +146,15 @@ def passage(q,routes,area,solid,box,face):
             lining(x,48.70,v)
             return
         alley_only=alley_only or (abs(x-7.52)<.001 and v<=48.70)
-        # 544. Interrupted rail on both sides, plate slot only inboard.
+        # 544 and 553. Interrupted rail on both sides, plate slot only inboard.
         # The solid passage limit prevents walking inside the pocket.
-        if (abs(x+N_IN)<.001 or abs(x+N_OUT)<.001) and u<N-.18 and v>N+.33:
+        portN=abs(x+N_IN)<.001 or abs(x+N_OUT)<.001
+        starN=abs(x-ST_IN)<.001 or abs(x-ST_OUT)<.001
+        if (portN or starN) and u<N-.18 and v>N+.33:
             first,last=N-.18,N+.33
             lining(x,u,first)
             lining(x,last,v)
-            if abs(x+N_IN)<.001:
+            if abs(x+N_IN)<.001 or abs(x-ST_IN)<.001:
                 front,back=SLOT
                 wall(first,front,x-.041,x+.041)
                 wall(back,last,x-.041,x+.041)

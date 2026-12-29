@@ -358,7 +358,7 @@ X173,bulkhead,N bulkhead,model · published offset · raised opening inferred,0.
 X174,bulkhead,N bulkhead,Inquiry · N refrigerator door · secondary dimensions · hand and pocket fitted,0.9144,Orlop022 Orlop025,1,Orlop,177.6244,-1.2192,AftStore
 X175,bulkhead,N bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F059 F064,1,F,177.6244,-3.7338,l
 X176,bulkhead,N bulkhead,Inquiry count · Plate IV passage · Payne width · centre and gear inferred,1.3716,E070,1,E,177.6244,-3.7,E
-X177,bulkhead,N bulkhead,Inquiry count · Payne comparison · centre inferred,,E073,1,E,177.6244,3.74,E
+X177,bulkhead,N bulkhead,Inquiry count · Plate IV · Payne width and offset · pocket inferred,0.9144,E073,1,E,177.6244,3.7338,E
 X178,bulkhead,O bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold021,1,Hold,194.0836,2.2987,ER
 X179,bulkhead,O bulkhead,Inquiry count · Payne offset and size · centre and gear fitted,1.2192,E070,1,E,194.0836,-3.429,E
 X180,bulkhead,D second tunnel closure,model · documented pair · fit inferred,0.96,Hold005 Hold006,1,Hold,24.9196,0,Pipe
@@ -568,8 +568,7 @@ X290,proposed,Forward accommodation stair,Inferred · F marker moved to alley ·
 X290,proposed,Forward accommodation stair,Inferred · F marker moved to alley · flight unlocated,,E053 F012,2,F,30,5.35,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,1,C,-27,0,
 X291,proposed,Forepeak stores hatch,inferred,,C001 B001,2,B,-27,0,
-X292,proposed,Specie room access,Unlocated · marker at centre of reservation · no route established,,G008 Orlop006,1,G,8,2,
-X292,proposed,Specie room access,Unlocated · marker at centre of reservation · no route established,,G008 Orlop006,2,Orlop,8,2,
+X292,proposed door,No. 3 hatch to specie room,Plate V · single swing on forward hatch wall · width and station fitted · no platform proved,0.86,Orlop005 Orlop006,1,Orlop,9.3,1.78,
 X293,flight,Stores service stair,model · comparative stair · fit inferred,1.12,G046 F061,1,G,159.51,-9.04,i
 X293,flight,Stores service stair,model · comparative stair · fit inferred,1.12,G046 F061,2,F,161.81,-9.04,l
 X294,proposed,Dynamo access,inferred,,G051 Orlop023,1,G,166,0,

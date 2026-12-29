@@ -1,4 +1,4 @@
-// X176, port E at N. Preserve the unbuilt starboard record and the three lower gates.
+// X176, port E at N. Preserve the independent starboard slide and the three lower gates.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,BufferGeometry,DoubleSide,Float32BufferAttribute,Group,Matrix4,Raycaster,Vector3} from 'three'
@@ -37,8 +37,8 @@ const [d]=sys.leaves.filter(o=>o.gate544)
 assert.deepEqual(sys.leaves.filter(o=>o.gate544).map(o=>o.gate544),['X176'])
 const atN=links.filter(o=>o.kind==='bulkhead'&&o.name==='N bulkhead')
 assert.deepEqual(atN.map(o=>o.id),['X173','X174','X175','X176','X177'])
-assert.equal(atN[4].width,null)
-assert(registered.every(r=>r[6]!=='X177'))
+assert.equal(atN[4].width,.9144)
+assert(registered.some(r=>r[6]==='X177'))
 let guided=0,stops=0,targets=0,probes=0,poses=0,minimum=Infinity
 function stroke(d){
  const xyz=[]
@@ -148,6 +148,7 @@ try{
      assert(near(-p.y,end,.001)&&near(p.x,x))
    }
    trips(d)
+   assert.equal(sys.leaves.find(o=>o.gate553).progress,0)
    assert(sys.set(d,false))
    sys.advance(1)
 }finally{useDoorCollision(null)}

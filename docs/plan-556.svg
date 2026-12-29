@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680">
+<title>Specie room on the Orlop. Measured reading of Plate V, with the proposed single door highlighted.</title>
+<rect width="1000" height="680" fill="#faf8ef"/>
+<g font-family="sans-serif" fill="#143344">
+<text x="40" y="50" font-size="29" font-weight="bold">Orlop · No. 3 hatch and the specie room</text>
+<text x="40" y="87" font-size="18">1911 drawing · bow to the right →</text>
+<g transform="translate(0 16)">
+<rect x="77" y="130" width="270" height="462" fill="#dae8ec"/>
+<path d="M347 362h212v230H347z" fill="#f8dfbc"/>
+<g stroke="#19384b" stroke-width="4" fill="none">
+<path d="M77 130h104m136 0h30v335m0 66v61h-30m-136 0H77zM559 98v528M347 592h288"/>
+<path d="M181 130l59 35m77-35-59 35M181 592l59-35m77 35-59-35"/>
+<path stroke-width="2" d="M249 130a68 68 0 0 1-10 36m10-36a68 68 0 0 0 10 36m-10 426a68 68 0 0 0-10-36m10 36a68 68 0 0 1 10-36"/>
+<path d="M47 362H598" stroke-dasharray="10 5" stroke-width="2"/>
+<path d="M347 531l-35-56" stroke="#b3421d" stroke-width="6"/>
+<path d="M347 465a66 66 0 0 0-35 10" stroke="#b3421d" stroke-width="3"/>
+<path d="M347 500H594l36-68h48" stroke="#b3421d" stroke-width="2"/>
+</g>
+<g font-size="19">
+<text x="106" y="265" font-weight="bold">No. 3 hatch</text>
+<text x="106" y="295">Cover unresolved</text>
+<text x="368" y="194">Baggage · port</text>
+<text x="368" y="351">Centreline</text>
+<text x="368" y="410" font-weight="bold">Specie room</text>
+<text x="368" y="440">Starboard</text>
+<text x="572" y="146">C</text>
+<text x="170" y="626">Mail room</text>
+<text x="675" y="168" font-weight="bold">Paired leaves</text>
+<text x="675" y="202">Swings on both long</text>
+<text x="675" y="230">sides of the hatch</text>
+<text x="675" y="344" font-weight="bold" fill="#a43c18">Single swing · X292</text>
+<text x="675" y="377">Near the last H in</text>
+<text x="675" y="405">the printed label</text>
+<text x="675" y="475">About 0.86 m across</text>
+<text x="675" y="505">Centre about 1.78 m</text>
+<text x="675" y="535">to starboard</text>
+<text x="675" y="605" font-weight="bold">Access unconfirmed</text>
+</g></g></g></svg>

@@ -45,7 +45,8 @@ checks['Orlop021']=(532,'Turbine escape','The escape is documented. The cutaway 
 checks['Hold020']=(540,'Port shaft escape','The port tunnel is isolated. Near N the passage lining blocks the trial route. At O the revised brine bank clears the trial casing. The intervening decks still have no proved opening.')
 checks['Lower002']=(541,'Cargo access','The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established.')
 checks['Hold003']=(541,'Cargo access','The No. 2 cover blocks the descent. The loading rules do not locate an independent crew door at sea.')
-assert len(checks)==17
+checks['Orlop006']=(556,'Specie room','A single swing on Plate V points into No. 3 hatch from the specie room. The hatch platform and its approach remain unverified.')
+assert len(checks)==18
 
 data = []
 for key in original:

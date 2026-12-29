@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<title id="title">Starboard passenger alley and door at bulkhead N on E Deck</title>
+<desc id="desc">The closed plate spans a 914.4 millimetre opening. The open plate parks to the left, toward the centreline. The pocket is on the aft face of the bulkhead. Bow is up.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#007469" d="M0 0 10 5 0 10Z"/></marker>
+</defs>
+<rect width="1120" height="700" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#163c4c">
+ <text x="48" y="46" letter-spacing="3" font-size="15">553    /    E DECK    •    STARBOARD PASSENGER ALLEY</text>
+ <text x="48" y="99" font-family="Georgia,serif" font-size="38">A narrower opening on the starboard side of N</text>
+ <path d="M48 128H1072" stroke="#bdc3bc"/>
+ <g fill="#e1eee8">
+  <rect x="417" y="173" width="402" height="361"/>
+  <rect x="120" y="318.9" width="297" height="107.1"/>
+ </g>
+ <g stroke="#163c4c" stroke-width="1.5" fill="#a4b5b3">
+  <rect x="806.7" y="173" width="24.6" height="361"/>
+  <rect x="404.7" y="173" width="24.6" height="168.1"/>
+  <rect x="404.7" y="419.1" width="24.6" height="114.9"/>
+  <path d="M404.7 318.9H120V426H404.7V419.1H135V341.1H404.7Z"/>
+  <path d="M429.3 318.9H460.98V341.1H429.3ZM771.3 318.9H806.7V341.1H771.3Z"/>
+  <path d="M460.98 307.5h18v45h-18ZM753.3 307.5h18v45h-18Z" fill="#637782"/>
+ </g>
+ <path d="M616.14 174V534" stroke="#007469" stroke-width="2" stroke-dasharray="8 6"/>
+ <path d="M478.98 231V253M478.98 242H753.3M753.3 231V253" stroke="#163c4c" fill="none"/>
+ <rect x="539" y="219" width="154" height="39" fill="#e1eee8"/>
+ <text x="616.14" y="248" text-anchor="middle">914.4 mm clear</text>
+ <path d="M468.18 364.5H764.1" stroke="#a34825" stroke-width="13.2"/>
+ <rect x="154.26" y="357.9" width="295.92" height="13.2" stroke="#007469" stroke-width="2" fill="#b0ded3" stroke-dasharray="7 4"/>
+ <path d="M616.14 378V397H302.22" stroke="#007469" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+ <path d="M48 330H119M832 330H1074" stroke="#607786" stroke-dasharray="6 4"/>
+ <text x="59" y="314" font-weight="600">N</text>
+ <text x="852" y="312">177.6244 m aft</text>
+ <g font-weight="600">
+  <text x="457" y="202">Bow ↑</text>
+  <text x="457" y="518">Aft ↓</text>
+  <text x="258" y="284" text-anchor="middle">Fitted pocket</text>
+  <text x="123" y="464" fill="#007469">1.0464 m travel inboard</text>
+ </g>
+ <path d="M258 293V354M692 370V415" fill="none" stroke="#607786"/>
+ <text x="692" y="437" text-anchor="middle" fill="#a34825">Closed plate</text>
+ <path d="M120 197H270M120 190V204M270 190V204" stroke="#163c4c" fill="none"/>
+ <text x="195" y="222" text-anchor="middle">0.5 m</text>
+ <path d="M48 566H1072" stroke="#bdc3bc"/>
+ <text x="48" y="604" font-weight="600">Door centre 3.7338 m to starboard</text>
+ <text x="48" y="637">The 3.74 m passage axis runs 6.2 mm farther outboard. The model keeps the two offsets distinct.</text>
+ <text x="48" y="666" font-size="15">Inquiry door count   •   Plate IV passage   •   Payne dimensions   •   Pocket and hardware fitted</text>
+</g>
+</svg>

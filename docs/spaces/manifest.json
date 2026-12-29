@@ -33944,8 +33944,7 @@
     ]
    ],
    "access": [
-    "X123",
-    "X292"
+    "X123"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -40928,6 +40927,7 @@
    "access": [
     "X123",
     "X129",
+    "X292",
     "X1085",
     "X1861"
    ],
@@ -40943,32 +40943,32 @@
     6.6316,
     9.3,
     0,
-    4.02
+    3.048
    ],
    "strip": [
     [
      6.6316,
      0,
-     4.02,
+     3.048,
      -16
     ],
     [
      7.9658,
      0,
-     4.02,
+     3.048,
      -16
     ],
     [
      9.3,
      0,
-     4.02,
+     3.048,
      -16
     ]
    ],
    "access": [
     "X292"
    ],
-   "grade": "Plate V · fitted functional envelope",
+   "grade": "Plate V · side aligned with No. 3 · access unresolved",
    "group": "D038"
   },
   {
@@ -40985,14 +40985,26 @@
    "strip": [
     [
      6.6316,
-     4.02,
+     3.048,
      8.6051,
      -16
     ],
     [
      8.0448,
-     4.02,
+     3.048,
      8.8746,
+     -16
+    ],
+    [
+     9.3,
+     3.048,
+     9.1105,
+     -16
+    ],
+    [
+     9.3001,
+     4.02,
+     9.1105,
      -16
     ],
     [
@@ -41060,8 +41072,14 @@
     "X182",
     "X1861"
    ],
-   "grade": "Plate V · fitted functional envelope",
-   "group": "D038"
+   "grade": "Plate V · forward return beside specie inferred",
+   "group": "D038",
+   "returnBox": [
+    6.6316,
+    9.3,
+    3.048,
+    4.02
+   ]
   },
   {
    "id": "Orlop008",
@@ -71983,12 +72001,12 @@
     [
      "E",
      177.6244,
-     3.74,
+     3.7338,
      "E"
     ]
    ],
-   "width": null,
-   "grade": "Inquiry count · Payne comparison · centre inferred",
+   "width": 0.9144,
+   "grade": "Inquiry count · Plate IV · Payne width and offset · pocket inferred",
    "spaces": [
     "E073"
    ]
@@ -74564,24 +74582,19 @@
   },
   {
    "id": "X292",
-   "kind": "proposed",
-   "name": "Specie room access",
+   "kind": "proposed door",
+   "name": "No. 3 hatch to specie room",
    "points": [
     [
-     "G",
-     8,
-     2
-    ],
-    [
      "Orlop",
-     8,
-     2
+     9.3,
+     1.78
     ]
    ],
-   "width": null,
-   "grade": "Unlocated · marker at centre of reservation · no route established",
+   "width": 0.86,
+   "grade": "Plate V · single swing on forward hatch wall · width and station fitted · no platform proved",
    "spaces": [
-    "G008",
+    "Orlop005",
     "Orlop006"
    ]
   },

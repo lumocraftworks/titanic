@@ -383,7 +383,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Port working passage](sprint543.md) now crosses N farther inboard. [Two plan readings](sprint542.md) point to another shift near No. 5 hatch. The [port slide at N](sprint544.md) now opens onto the [passage through O](sprint545.md). Resolve the starboard lane, shell breadth at O and the door pocket at O before moving more doors.
 * [Port shaft escape](sprint540.md) still lacks a clear path to E. Resolve the brine bank and landing independently of the [turbine ascent](sprint539.md), where the upper spiral serves a different journey.
 * [Cargo handling](sprint541.md) required safe access while loading. [No. 2 hatch](sprint546.md) now has side gratings and central boards. Identify a personnel opening and landing before connecting the enclosed holds at sea.
+* [The shaft escape](sprint552.md) fits between several obstacles in a clearance trial. Resolve the F and G deck returns, the tunnel roof closure and the E lining before connecting the walks.
+* [The specie room](sprint556.md) now has a probable door marker at the forward wall of No. 3 hatch. Confirm the hatch platform and register its centre with the adjacent bulkheads before adding a working leaf.
+* [Forward sections](sprint554.md) favour a fuller shoulder. Check adjoining drafts and stations together before changing the hull.
 * [Refrigerated hold](sprint549.md) now clears a trial escape casing. [Port door at O](sprint551.md) gives a working E Deck crossing, but the shaft below still lacks a proved exit. [Hull sections](sprint548.md) argue against widening E Deck to match the printed edge.
-* [Starboard approach to N](sprint550.md) restores the transverse connection. Reconcile the individual cabins and fit the second N door independently.
-* [Dining saloons](sprint555.md) repeat fittings locally. Test their compatibility with passenger tables before adopting a common format.
+* [Starboard approach to N](sprint550.md) restores the transverse connection. The [second N door](sprint553.md) now operates. Reconcile the individual cabin partitions and berth counts.
+* [Dining saloons](sprint555.md) repeat fittings locally. [Combining three table families](sprint560.md) saves more within a region than between regions. Keep the measurement offline.
 * [Moving door trials](sprint547.md) check whether small repeated parts save bytes when each opening still needs its own working leaf. Continue pricing fittings within the complete files as delivered.

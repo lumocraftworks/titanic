@@ -1853,12 +1853,31 @@ for id530,a,b,l,r in [('Orlop004',6.6316,22.1764,-14,0),('Orlop005',9.30,22.1764
         w=boundary('Orlop',s)
         outline.append([round(s,4),max(l,-round(w,4)),min(r,round(w,4)),-16])
     byid[id530].update(box=[a,b,l,r],strip=outline,grade='Plate V · fitted functional envelope')
-# X292 remains a proposal. Register the question over the reserved specie
-# room instead of placing its lower end in the newly traced mail room.
+# 556. The starboard specie-room boundary follows the side of No. 3.
+# Keep the s=9.30 registration at X123 pending the origin reconciliation.
+# Preserve the shell-clipped outer edge of the sorting area at all stations.
+specie556=byid['Orlop006']
+mail556=byid['Orlop007']
+half556=links[122]['width']/2
+assert half556==3.048
+specie556['box'][3]=half556
+for p in specie556['strip']:p[2]=half556
+specie556['grade']='Plate V · side aligned with No. 3 · access unresolved'
+mail556['returnBox']=[6.6316,9.30,half556,4.02]
+edge556=round(boundary('Orlop',9.30),4)
+for p in mail556['strip']:
+    if p[0]<9.30:p[1]=half556
+mail556['strip'].extend([[9.3,half556,edge556,-16],[9.3001,4.02,edge556,-16]])
+mail556['strip'].sort()
+mail556['grade']='Plate V · forward return beside specie inferred'
+# Plate V. The short swing beside the H in HATCH is on the transverse
+# wall of the trunk. Use its centre instead of implying a stair from G.
+# Orlop005 is the adjoining survey envelope, not proof of a landing.
 specie530=links[291]
 assert specie530['id']=='X292' and specie530['kind']=='proposed'
-specie530.update(points=[['G',8,2],['Orlop',8,2]],name='Specie room access',
-                 grade='Unlocated · marker at centre of reservation · no route established')
+specie530.update(kind='proposed door',spaces=['Orlop005','Orlop006'],
+                 points=[['Orlop',9.30,1.78]],width=.86,name='No. 3 hatch to specie room',
+                 grade='Plate V · single swing on forward hatch wall · width and station fitted · no platform proved')
 door530=links[1084]
 assert door530['id']=='X1085'
 leaf530,=[o for o in nav['leaves'] if o.get('gate530')=='X1085']
@@ -1934,7 +1953,9 @@ for row550 in cabin550['strip']:row550[1]=4.41
 for id550 in ('E072','E073','E074'):
     byid[id550]['grade']='Plate IV · starboard alley fitted · cabin divisions and class unresolved'
 links[124]['spaces']=['E074' if r=='E073' else r for r in links[124]['spaces']]
-links[176].update(points=[['E',LIMITS['N'],3.74,'E']],grade='Inquiry count · Payne comparison · centre inferred')
+assert links[176]['id']=='X177' and links[176]['spaces']==['E073']
+links[176].update(points=[['E',LIMITS['N'],3.7338,'E']],width=.9144,
+                  grade='Inquiry count · Plate IV · Payne width and offset · pocket inferred')
 links[863].update(points=[['E',174.465,4.41,'E']],name='After starboard cabin bays',grade='model · R36-163 position inferred')
 representative_door(864,163)
 links[119].update(spaces=['E072','E073'])

@@ -1,4 +1,4 @@
-// Starboard alignment at N. Verify the approach before fitting X177.
+// Starboard alignment at N. Keep the fitted approach openable through X177.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,DoubleSide,Raycaster,Vector3} from 'three'
@@ -11,8 +11,8 @@ import {assets} from './sections.js'
 const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const {N}=atlas.bulkheads
 assert.deepEqual(views[shortcuts.indexOf('ENS550')].slice(1),[3.74,-175.89,Math.PI,-.12,'E'])
-assert.deepEqual(atlas.links[176].points,[['E',N,3.74,'E']])
-assert.equal(atlas.links[176].width,null)
+assert.deepEqual(atlas.links[176].points,[['E',N,3.7338,'E']])
+assert.equal(atlas.links[176].width,.9144)
 assert(atlas.links[124].spaces.includes('E074')&&!atlas.links[124].spaces.includes('E073'))
 assert.deepEqual(atlas.links[866].points,[['E',181.42,2.90]])
 assert(!clear(6.85,-N,'E'))
@@ -31,6 +31,9 @@ const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 let count=0
 function walkPath(path,gate){
  for(const speed of [1,3,6])for(const back of [false,true]){
+   const slide=sys.leaves.find(o=>o.gate553)
+   assert(slide&&sys.set(slide,false))
+   sys.advance(1)
    const [[x,s,level],...steps]=back?[...path].reverse():path
    const p={x,y:-s,level}
    if(gate){
@@ -59,6 +62,8 @@ function walkPath(path,gate){
      }
      assert.equal(gate.progress,0)
    }
+   const through=path.some(q=>q[1]<N)&&path.some(q=>q[1]>N)
+   assert.equal(slide.progress,through?1:0)
    count++
  }
 }

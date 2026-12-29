@@ -1,5 +1,7 @@
 # Study 530 · Between baggage and mail at No. 3 hold
 
+**Later finding.** [Study 556](sprint556.md) identifies a likely single swing from the specie room into the forward end of the hatch, separate from the working centreline door.
+
 [Face the centreline door from the port baggage room](https://rmstitanic.app/explore/?start=MAIL530). Open it and walk across into the mail room. Turn left and walk forward to get around the stair casing, then right to the foot of the [flight to the sea post office](sprint518.md). The other way up is the [port baggage stair](sprint529.md).
 
 ![Plan of the walk between the port and starboard stairs and detail of the forward hinge opening into mail](plan-530.svg)

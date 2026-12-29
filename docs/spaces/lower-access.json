@@ -50,8 +50,11 @@
     "deck": "Orlop",
     "survey": "No walking area",
     "pending": true,
-    "next": "Locate protected transfer openings and distinguish them from personnel routes",
-    "visit": null
+    "next": "Verify the No. 3 hatch landing, grating and single door on a Titanic Orlop drawing",
+    "visit": null,
+    "study": 556,
+    "kind": "Specie room",
+    "observation": "A single swing on Plate V points into No. 3 hatch from the specie room. The hatch platform and its approach remain unverified."
   },
   {
     "id": "Orlop007",

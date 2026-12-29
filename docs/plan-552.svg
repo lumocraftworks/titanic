@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 974" role="img" aria-labelledby="title desc">
+<title id="title">The port shaft escape and its two closed approaches</title>
+<desc id="desc">Two comparative plan readings show the mark at a lavatory and a four-berth room. A proposed ladder passes through intact deck and roof layers. The two existing walks remain separate.</desc>
+<defs>
+ <pattern id="rungs" width="34" height="15.467" patternUnits="userSpaceOnUse"><path d="M0 2H34" stroke="#96642d" stroke-width="2"/></pattern>
+ <marker id="arrow" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#00766d"/></marker>
+</defs>
+<rect width="1200" height="974" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193845">
+ <text x="45" y="47" font-size="28" font-weight="700">552   /   Above the port shaft tunnel</text>
+ <text x="45" y="80">The same corner on two decks   ·   Both approaches tested   ·   No through climb in the model</text>
+ <path d="M45 102H1155M602 125V905" stroke="#809995"/>
+ <text x="45" y="143" font-size="21" font-weight="700">F and G plan readings</text>
+ <text x="45" y="174">Forward right   ·   Port above   ·   110 px/m</text>
+ <text x="45" y="219" font-weight="700">F   /   beside the lavatory</text>
+ <text x="45" y="496" font-weight="700">G   /   corner of a four-berth room</text>
+ <g stroke="#55737a" stroke-width="2" fill="none">
+  <path d="M170 249V445M170 253H482V335H170M170 335V429H567"/>
+  <path d="M171 526V711M171 528H466V699H171M288 584H466"/>
+  <path d="M128 232V448M128 514V718" stroke-dasharray="5 4"/>
+ </g>
+ <rect x="170" y="253" width="114" height="82" fill="#f0d9b8" stroke="#96642d" stroke-width="2"/>
+ <rect x="171" y="528" width="117" height="87" fill="#f0d9b8" stroke="#96642d" stroke-width="2"/>
+ <g stroke="#a34425" stroke-width="3"><path d="M217 294H237M227 284V304M219 572H239M229 562V582"/></g>
+ <text x="52" y="292">O</text><text x="52" y="570">O</text>
+ <text x="308" y="289">2.35 m port</text><text x="308" y="316">193.56 m</text>
+ <text x="213" y="383">Ladies’ lavatory</text>
+ <text x="305" y="561">2.54 m port</text><text x="305" y="608">193.55 m</text>
+ <text x="220" y="663">Room marked 4</text>
+ <path d="M170 232H482M170 514H465" stroke="#809995" stroke-dasharray="6 7"/>
+ <text x="50" y="758" font-weight="700">Reading uncertainty   ·   about 0.10–0.17 m</text>
+ <text x="50" y="795">The amber outlines follow the measured marks.</text>
+ <text x="50" y="822">Nearby partitions are schematic. No connecting</text>
+ <text x="50" y="849">door into either room can be identified here.</text>
+ <text x="50" y="889">Sources   ·   Comparative F and G plans, Plate V</text>
+
+ <text x="638" y="143" font-size="21" font-weight="700">Vertical test at station 193.58 m</text>
+ <text x="638" y="174">Looking forward   ·   52 px/m vertically</text>
+ <g stroke="#55737a" stroke-width="3" fill="none">
+  <path d="M645 242H819M645 377H793M645 503H793M645 845H1139"/>
+  <path d="M819 242V190M793 377V315M793 503V441"/>
+ </g>
+ <rect x="820" y="242" width="36" height="603" fill="#f0d9b8" fill-opacity=".65" stroke="#96642d" stroke-dasharray="6 4"/>
+ <rect x="826" y="242" width="25" height="603" fill="url(#rungs)" stroke="#96642d"/>
+ <path d="M645 558H1139M645 694H1139M645 701H1139M819 242V191" stroke="#a34425" stroke-width="5"/>
+ <path d="M645 572H1139" stroke="#809995" stroke-width="7"/>
+ <g stroke="#00766d" stroke-width="4" fill="none" marker-end="url(#arrow)">
+  <path d="M647 224H804"/><path d="M1130 827H858"/>
+ </g>
+ <text x="645" y="272" font-weight="700">E   ·   −9.749</text>
+ <text x="645" y="407">F   ·   −12.342</text>
+ <text x="645" y="532">G   ·   −14.780</text>
+ <text x="881" y="224" fill="#a34425">Lining intact</text>
+ <text x="881" y="344" font-weight="700">Unbuilt floor returns</text>
+ <text x="881" y="374">F068 and G062</text>
+ <text x="881" y="456">Trial ladder</text><text x="881" y="483">39 rises of 297 mm</text>
+ <text x="881" y="544" fill="#a34425">Hold overhead   −15.830</text>
+ <text x="881" y="602">Insulated soffit</text>
+ <text x="881" y="676" fill="#a34425">Hold floor   −18.450</text>
+ <text x="881" y="733" fill="#a34425">Watertight roof   −18.630</text>
+ <text x="651" y="873">Tunnel   ·   −21.350</text>
+ <text x="881" y="873" fill="#00766d">Port inspection walk</text>
+ <path d="M45 920H1155" stroke="#809995"/>
+ <text x="45" y="950">Elevations in metres   ·   Green arrows show separate approaches   ·   Red indicates solid boundaries</text>
+</g></svg>
