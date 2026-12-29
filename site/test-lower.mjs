@@ -1,0 +1,26 @@
+import {chromium} from 'playwright'
+import {readFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const rows=JSON.parse(readFileSync('docs/spaces/lower-access.json'))
+const browser=await chromium.launch()
+try{
+ for(const width of [375,1200]){
+  const page=await browser.newPage({viewport:{width,height:810},hasTouch:width===375})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
+  assert.deepEqual(errors,[])
+  assert.equal(await page.locator('li').count(),34)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length)
+  for(const row of rows)assert.equal(await page.locator('a[href="../explore/?review='+row.id+'"]').count(),1)
+  for(const [n,label] of ['All','Isolated walks','Orlop','Hold','Lower'].entries()){
+   await page.getByRole('button',{name:new RegExp('^'+label)}).click()
+   assert.equal(await page.locator('li:visible').count(),rows.filter(r=>!n||(n===1?r.survey==='Separate route sample':r.deck===label)).length)
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  }
+  assert.deepEqual(errors,[])
+  console.log(width,'lower deck reviews and links passed')
+  await page.close()
+ }
+}finally{await browser.close()}

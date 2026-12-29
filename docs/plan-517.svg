@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="title desc">
+<title id="title">Thirteen ladders cross the Orlop reference level</title>
+<desc id="desc">Each boiler room has two modelled ladders that cross Orlop. The reciprocating engine room has one. No Orlop landing has been verified in these seven volumes. The turbine upper space remains unresolved.</desc>
+<rect width="920" height="440" fill="#0b202b"/>
+<defs><g id="pair" fill="#f4c77a"><circle cy="-21" r="7"/><circle cy="21" r="7"/></g></defs>
+<g font-family="system-ui,sans-serif" fill="#eff4ef">
+<text x="40" y="49" font-size="27" font-weight="600">Where the ladders cross Orlop</text>
+<text x="40" y="81" font-size="17">Plan at −16 m in the model · forward to the left · port above</text>
+<g transform="translate(40,128)">
+<rect width="840" height="100" fill="#1c4050"/>
+<path d="M0 0h840v100H0Z M0 50H840" stroke="#88a9b7" fill="none"/>
+<path d="M0 0v100M101 0v100M208 0v100M315 0v100M422 0v100M535 0v100" stroke="#576566" stroke-width="16"/>
+<path d="M603 0v100M733 0v100" stroke="#88a9b7"/>
+<g font-size="15" text-anchor="middle">
+<text x="50" y="-10">Boiler 6</text><text x="155" y="-10">5</text><text x="262" y="-10">4</text><text x="369" y="-10">3</text><text x="478" y="-10">2</text><text x="569" y="-10">1</text><text x="668" y="-10">Engines</text><text x="787" y="-10">Turbine</text>
+</g>
+<g transform="translate(0,50)"><use href="#pair" x="91"/><use href="#pair" x="125"/><use href="#pair" x="232"/><use href="#pair" x="339"/><use href="#pair" x="446"/><use href="#pair" x="559"/><circle cx="723" cy="-3" r="7" fill="#f4c77a"/></g>
+</g>
+<circle cx="48" cy="264" r="7" fill="#f4c77a"/><text x="65" y="270" font-size="16">Ladder crossing · fitted position</text>
+<rect x="440" y="255" width="15" height="18" fill="#576566"/><text x="465" y="270" font-size="16">Transverse bunker · access unresolved</text>
+<text x="40" y="321" font-size="20" font-weight="600">Where can you step off?</text>
+<text x="40" y="353" font-size="17">Twelve climbs end on G bunker gratings. The engine ladder continues to E Deck.</text>
+<text x="40" y="381" font-size="17">None has an established stop at Orlop. The turbine room still needs a route study.</text>
+<text x="40" y="416" fill="#aec6cf" font-size="14">Study 517 · Schematic of model routes across bulkheads D to M</text>
+</g></svg>

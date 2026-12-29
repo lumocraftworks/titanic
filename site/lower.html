@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Access below G Deck · RMS Titanic</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.news h1{font-size:clamp(2.1rem,5vw,4rem)}
+.news li:not([hidden]){grid-template-columns:1fr;gap:.5rem}
+.news h2{border:0;padding:0;margin:0;font-size:1.25rem}
+.news li p,main>p{color:#c1d4de;max-width:72ch}
+nav{display:flex;gap:.65rem;flex-wrap:wrap;padding:1rem 0}
+.news button{padding:.6rem .9rem}
+button[aria-pressed=true]{background:#f1d8a7;color:#0a171f}
+#count{font-size:1.2rem;color:#f1d8a7}
+</style>
+<body class="news" id="top">
+<header class="mast"><a href="../">RMS Titanic</a><a href="./">Research archive</a></header>
+<main>
+<p class="year">Route survey · Orlop, Hold and Lower</p>
+<h1>Access below G Deck</h1>
+<p id="count"></p>
+<p>Follow the 34 spaces flagged after sprint 511. An isolated walk lets you inspect a space, but you still need Viewpoints to leave. A ladder can pass through a machinery space without providing a landing there.</p>
+<p><a href="./?s=517">Read the ladder study</a> · <a href="lower-access.json" download>Download the register</a></p>
+<nav aria-label="Filter access reviews"></nav>
+<strong role="status"></strong>
+<ul></ul>
+<a class="back" href="#top">Back to top ↑</a>
+</main>
+<script>
+const rows=/*lower*/
+const add=(p,t,s)=>{const e=document.createElement(t);e.textContent=s;p.append(e);return e}
+const isolated=r=>r.survey==='Separate route sample'
+const count=f=>rows.filter(f).length
+document.querySelector('#count').textContent=count(r=>r.pending)+' of '+rows.length+' still under review · '+count(isolated)+' isolated walks'
+const list=document.querySelector('ul')
+const items=rows.map(r=>{
+ const li=add(list,'li','')
+ add(li,'span',r.id+' · '+(r.pending?isolated(r)?'Isolated walk':'Access unresolved':'Reviewed')).className='topic'
+ add(li,'h2',r.name)
+ add(li,'p',r.next)
+ const links=add(li,'div','')
+ links.className='aboard'
+ add(links,'a','Review in explorer').href='../explore/?review='+r.id
+ if(r.visit){
+   const text=r.visit.startsWith('COVER')?'Inspect closed cover':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder'
+   add(links,'a',text).href='../explore/?start='+r.visit
+ }
+ if(['Orlop005','Orlop007'].includes(r.id))
+   add(links,'a','Mail hold testimony · Q15374–76').href='https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php'
+ return li
+})
+const nav=document.querySelector('nav')
+for(const [label,test] of [['All',()=>true],['Isolated walks',isolated],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
+ const b=add(nav,'button',label+' · '+count(test))
+ b.onclick=()=>{
+   for(const button of nav.children)button.setAttribute('aria-pressed',String(button===b))
+   items.forEach((li,i)=>li.hidden=!test(rows[i]))
+   document.querySelector('[role=status]').textContent=count(test)+' spaces shown'
+ }
+}
+nav.firstChild.click()
+</script>
+</body></html>

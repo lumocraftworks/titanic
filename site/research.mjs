@@ -50,7 +50,7 @@ Object.assign(views,{
  496:'start=FD496',497:'start=FPORT497',498:'start=PRESS498',499:'start=BOILER5',
  500:'start=NPORT500',501:'start=EPORT501',502:'start=GRILLE502',503:'start=BOILER6',
  504:'start=FM504',505:'start=FLINEN505',506:'start=LOCKER506',507:'start=FEEDER140',
- 508:'start=FGALLEY',509:'start=EPORT509',510:'start=BOARD510',511:'start=BPRESS511'
+ 508:'start=FGALLEY',509:'start=EPORT509',510:'start=BOARD510',511:'start=BPRESS511',517:'start=LADDER6P'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){
@@ -83,3 +83,8 @@ const register=['reuse414','savings414','codec418','blocks426','blocks447','bloc
 })
 writeFileSync(folder+'/reuse.html',readFileSync('site/reuse.html','utf8')
  .replace('/*register*/',()=>JSON.stringify(register).replaceAll('<','\\u003c')))
+
+const lower=git('show','HEAD:docs/spaces/lower-access.json')
+writeFileSync(folder+'/lower-access.json',lower+'\n')
+writeFileSync(folder+'/lower.html',readFileSync('site/lower.html','utf8')
+ .replace('/*lower*/',()=>lower.replaceAll('<','\\u003c')))

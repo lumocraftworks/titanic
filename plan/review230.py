@@ -41,3 +41,6 @@ for deck in order:
 publish('decks230', counts)
 publish('queue230', work)
 print(len(work)-1,'priority reviews,',sum(markers.values()),'unmatched access points')
+
+# Retain a fixed cohort alongside the changing shipwide queue.
+import lower_access
