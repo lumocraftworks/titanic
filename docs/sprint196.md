@@ -1,5 +1,7 @@
 # Study 196 · Port brine return room on G Deck
 
+[Study 600](sprint600.md) moves the G Deck lining and its door 550 mm inboard to make room alongside both tanks. Their mountings stay in place.
+
 ## Comparing the plan and the machinery account
 
 The [British inquiry compartment table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) places engineers’ stores beside the reciprocating machinery. The [comparative G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) resolves a brine return tank room against the port shell just forward of L. Its forward inboard corner is clipped. A door mark faces the oil tank space at the after end. This is an internal opening within G038. It does not cross L or open into the engine room.

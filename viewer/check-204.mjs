@@ -47,14 +47,14 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
  for(const h of [-1,1]){
    function side(s,t){
      const z=base(s)
-     const origin=inner+.04
+     const origin=no===1&&s>b?nav.return596.inner+.04:inner+.04
      const d=ray(shell,h*origin,s,z+t,h,0,0,15)
      assert(d,[no,h,s,t])
      return origin+d
    }
    // Probe both sides of each end closure, within 5 mm of its
    // intersection with the adjacent lining, including between rings.
-   for(const [end,sign] of [[a,1],[b,-1]])for(let j=1;j<heights.length;j++){
+   for(const [end,sign] of [[a,1],[no===1?nav.return596.end:b,-1]])for(let j=1;j<heights.length;j++){
      for(const ratio of [.025,.25,.5,.75,.975]){
        const t=heights[j-1]+ratio*(heights[j]-heights[j-1])
        const z=base(end),X=side(end+sign*.0005,t)-.005

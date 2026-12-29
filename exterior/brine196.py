@@ -4,16 +4,26 @@ from fittings import Parts
 from joinery import door
 from skin import zone
 
-def fit(w,b,outer):
+def fit(w,b,outer,approach):
     # Compress the transverse offsets to the working bay. Keep the diagonal
     # return at the forward corner, ending before the inboard passage.
     a,c=135.61,136.34
-    inner,knee=12.47,12.75
+    # Study 600. Use the extra width available after the changes to
+    # the oil passage. Keep a clear strip on each side of the lining.
+    inner,knee=11.92,12.04
     s=140.02
     half=.43
     w.end(a,knee,outer)
     w.side(inner,c,s-half)
     w.side(inner,s+half,b)
+    # The toe of the long lining projects 14 mm beyond the wall.
+    # The two fixed jambs stand proud of its ends. Include both
+    # without losing the working strip on either side of the door.
+    w.nav['obstacles'].append([w.k,approach[1]-.21,b,*w.bounds(outer-.051,outer+.051)])
+    w.nav['obstacles'].append([w.k,c,s-half,*w.bounds(inner-.051,inner+.051)])
+    for side in (-1,1):
+        post=s+side*.4375
+        w.nav['obstacles'].append([w.k,post-.033,post+.033,*w.bounds(inner-.008,inner+.122)])
     low,high=w.z(a),w.z(a)+w.head
     def ring(z):
         return [(w.x(x),t,z) for x,t in [(knee-.037,a),(knee+.037,a),
@@ -36,6 +46,9 @@ def fit(w,b,outer):
     w.piece(s-half,s+half,inner-.045,inner+.045,2.013,w.head-2.013)
     w.nav['brine196']=dict(label=label,box=[a,b,-outer,x],corner=[-knee,c],
         tankReserve=[136.20,138.84,-13.515,-12.595],gate=[x,s])
+    # From the return viewpoint, pass both tanks and turn along the
+    # fore end before the chamfer. Keep the aft opening unobstructed.
+    w.path([(12.94,139.21),(12.33,139.21),(12.33,135.92),(13.10,135.92)])
     from hall209 import tanks
     tanks(w)
-    w.path([(12.13,135.31),(12.13,s),(12.94,s),(12.94,139.21)])
+    w.path([approach,(approach[0],s),(12.94,s),(12.94,139.21)])

@@ -9,7 +9,8 @@ for(const [n,f,,,b] of whole)if(names.includes(n))files.set(f,{base:+b,prior:+b,
 assert.equal(files.size,38)
 for(const [n,f,,,b,r,c] of whole){
  const p=files.get(f)
- if(!p)continue
+ // Keep the earlier benchmark independent of the subsequent trial in 599.
+ if(!p||['Bed382','Parlour.Bed','Cabin26Bed','ThirdWash59'].includes(n))continue
  assert.equal(p.base,+b)
  const k=names.includes(n)?'isolated':'prior'
  p[k]=Math.min(p[k],+r,+c)

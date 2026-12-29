@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" role="img" aria-labelledby="title desc">
+<title id="title">No. 4 boiler room and the two faces of its order receiver</title>
+<desc id="desc">The firing aisle runs between the five double-ended boilers and the after coal bunker. A sightline from the starboard slide reaches four rectangular windows on the central receiver. The ladder near F leads to a grating below G Deck. No ladder has been established inside the after coal.</desc>
+<defs>
+<style>
+text{font:18px system-ui,sans-serif;fill:#1d3440}
+.t{font-size:32px;font-weight:700}.h{font-size:23px;font-weight:700}
+.cap{font-size:15px;font-weight:650;letter-spacing:1.6px}
+.sm{font-size:16px}.white{fill:#fff}.teal{fill:#006653}.gold{fill:#9c4e19}
+.lead{stroke:#425f6a;stroke-width:1.5;fill:none}.walk{stroke:#00785e;stroke-width:4;fill:none}
+.guide{stroke:#708993;stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+</style>
+<pattern id="coal" width="19" height="16" patternUnits="userSpaceOnUse">
+ <rect width="19" height="16" fill="#304959"/>
+ <path d="M0 5L9 9 19 0M9 9L8 16M16 4L19 10" stroke="#3e5969" fill="none"/>
+</pattern>
+<g id="boiler">
+ <rect x="-48" y="277" width="96" height="122" rx="9" fill="#cedde1" stroke="#718f9e" stroke-width="1.6"/>
+ <rect x="-42" y="284" width="84" height="108" rx="6" fill="none" stroke="#8ea7b2"/>
+ <path d="M-48 301H48M-48 374H48" stroke="#8ea7b2" stroke-width="2"/>
+ <path d="M-30 275H-18M-6 275H6M18 275H30M-30 401H-18M-6 401H6M18 401H30" stroke="#587887" stroke-width="5"/>
+</g>
+<g id="pane">
+ <rect width="55" height="43" rx="4" fill="#5e737b" stroke="#233943" stroke-width="1.5"/>
+ <rect x="6" y="8" width="43" height="27" fill="#f6f3e8" stroke="#152e3a" stroke-width="2"/>
+ <g fill="#d5bd8d">
+  <circle cx="12" cy="4" r="2.3"/><circle cx="43" cy="4" r="2.3"/>
+  <circle cx="12" cy="39" r="2.3"/><circle cx="43" cy="39" r="2.3"/>
+ </g>
+</g>
+<g id="bank"><use href="#pane"/><use href="#pane" y="50"/><use href="#pane" y="100"/><use href="#pane" y="150"/></g>
+<marker id="turn" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#00785e"/></marker>
+</defs>
+<rect width="1240" height="900" fill="#fbfaf4"/>
+<text x="38" y="49" class="t">No. 4  ·  The order above the firing floor</text>
+<text x="38" y="83">A trimmer at the starboard coal slide can see the centre boiler’s receiver across the after aisle.</text>
+<path d="M38 101H1202M38 605H1202M665 120V585" stroke="#c5d0ce" stroke-width="1.5"/>
+<text x="38" y="135" class="cap">FIRING FLOOR   /   BOW UP</text>
+<text x="451" y="135" class="cap">STARBOARD</text>
+<rect x="63" y="155" width="542" height="347" fill="#eee9db"/>
+<rect x="63" y="155" width="311" height="55" fill="url(#coal)"/><rect x="405" y="155" width="200" height="55" fill="url(#coal)"/>
+<rect x="63" y="450" width="311" height="52" fill="url(#coal)"/><rect x="405" y="450" width="200" height="52" fill="url(#coal)"/>
+<path d="M62 155H606M62 502H606" stroke="#1e353f" stroke-width="5"/>
+<text x="38" y="161" class="h">F</text><text x="37" y="510" class="h">G</text>
+<text x="81" y="189" class="white">Forward coal</text>
+<text x="81" y="484" class="white">After coal</text>
+<text x="420" y="181" class="sm white">Proposals near F</text>
+<text x="420" y="201" class="sm white">X270–272</text>
+<use href="#boiler" x="118"/><use href="#boiler" x="222"/><use href="#boiler" x="334"/><use href="#boiler" x="446"/><use href="#boiler" x="550"/>
+<text x="81" y="344" class="sm">Boiler</text>
+<text x="258" y="260" class="sm">Forward aisle</text>
+<text x="81" y="432" class="sm">After aisle</text>
+<rect x="536" y="450" width="27" height="31" fill="#eed5af"/>
+<path d="M542 450H558" stroke="#b85924" stroke-width="5"/>
+<path d="M550 426H335M390 426V231H475" class="walk" marker-end="url(#turn)"/>
+<circle cx="475" cy="231" r="8" fill="#00785e"/>
+<circle cx="550" cy="426" r="6" fill="#00785e"/>
+<path d="M550 426L334 403" stroke="#bd5920" stroke-dasharray="7 4" stroke-width="3"/>
+<circle cx="334" cy="403" r="6" fill="#bd5920"/>
+<text x="493" y="237" class="sm teal">Ladder</text>
+<text x="493" y="257" class="sm teal">X1520</text>
+<path d="M326 403H278V535H175M561 462H620V535H581" class="lead"/>
+<text x="69" y="542">Receiver</text><text x="391" y="542">Coal slide  ·  X1870</text>
+<path d="M64 573H108" class="walk"/><text x="120" y="579" class="sm">Tested floor walk</text>
+<path d="M313 573H362" stroke="#bd5920" stroke-dasharray="7 4" stroke-width="3"/><text x="373" y="579" class="sm">Line of sight from the slide</text>
+<text x="701" y="135" class="cap">RECEIVER   /   FIGURE 69</text>
+<g transform="translate(750 169)">
+ <rect x="-6" y="0" width="132" height="211" rx="6" fill="#2b4452"/>
+ <path d="M60 0V211" stroke="#738992" stroke-width="3"/>
+ <use href="#bank" x="0" y="9"/><use href="#bank" x="65" y="9"/>
+ <rect x="-12" y="224" width="20" height="18" rx="4" fill="#223944"/>
+ <rect x="4" y="212" width="112" height="42" rx="3" fill="#5e737b" stroke="#223944"/>
+ <rect x="24" y="223" width="72" height="19" fill="#304959"/>
+ <path d="M49 255H71V270H67V283H53V270H49Z" fill="#304959"/>
+ <g fill="#d5bd8d"><circle cx="12" cy="218" r="3"/><circle cx="108" cy="218" r="3"/><circle cx="12" cy="247" r="3"/><circle cx="108" cy="247" r="3"/></g>
+</g>
+<path d="M886 199H927M886 249H927M886 299H927M886 349H927" class="lead"/>
+<text x="946" y="206" class="h">Stop</text><text x="946" y="256" class="h">Slow</text>
+<text x="946" y="306" class="h">Half</text><text x="946" y="356" class="h">Full</text>
+<path d="M718 169V452M709 169H727M709 452H727" class="lead"/>
+<text transform="translate(706 391) rotate(-90)" class="sm">456 mm fitted height</text>
+<path d="M874 399H926M826 444H926" class="lead"/>
+<text x="935" y="406">Lower casing</text><text x="935" y="451">Cable entry</text>
+<path d="M744 484H876V492L810 525 744 492Z" fill="#304959"/>
+<path d="M755 504L799 526M821 526L865 504" stroke="#b48448" stroke-width="6"/>
+<text x="903" y="492">Plan of angled faces</text>
+<text x="903" y="518" class="sm">26.6° to either side, fitted</text>
+<text x="701" y="553" class="sm">Both banks display the same command.</text>
+<text x="701" y="578" class="sm">The order labels are annotations. The model is unlit.</text>
+<text x="38" y="642" class="cap">HEIGHT CHECK   /   NO. 4</text>
+<text x="38" y="680" class="sm">Local G at X1520</text><text x="38" y="709" class="sm">Grating</text>
+<text x="38" y="735" class="sm">Orlop</text><text x="38" y="815" class="sm">Firing floor</text>
+<path d="M193 675H531M193 729H531" class="guide"/>
+<path d="M193 704H405V809H532M193 809H500" fill="none" stroke="#00785e" stroke-width="4"/>
+<path d="M426 704V809M405 739H426M405 754H426M405 769H426M405 784H426M405 799H426" class="walk"/>
+<text x="208" y="670" class="sm">−14.93 m</text><text x="208" y="699" class="sm">−15.62 m</text><text x="208" y="724" class="sm">−16.00 m</text><text x="208" y="804" class="sm">−21.35 m</text>
+<text x="610" y="677" class="h">The upper opening remains unlocated.</text>
+<text x="610" y="711">The grating is 0.69 m below the local G Deck reference.</text>
+<text x="610" y="741">It stands outside the coal. The ladder passes the Orlop</text>
+<text x="610" y="771">height without a stop. The link to the port working</text>
+<text x="610" y="801">passage on E Deck is a separate cutaway.</text>
+<path d="M38 844H1202" stroke="#c5d0ce"/>
+<text x="38" y="874" class="sm">Schematic  ·  The Shipbuilder, June 1911, Plate V and figure 69  ·  George Cavell, British inquiry, questions 4194–4210 and 4228–31</text>
+</svg>

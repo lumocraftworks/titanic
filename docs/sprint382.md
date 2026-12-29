@@ -1,5 +1,7 @@
 # Study 382 · B Deck single bedsteads
 
+[Study 599](sprint599.md) measures which bedstead parts can share a download while retaining the differences between these rooms.
+
 ![Bed end elevations and aisle orientation](plan-382.svg)
 
 ## Which rooms

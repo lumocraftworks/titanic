@@ -438,3 +438,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * On the engine floor, trace the [starboard pump circuit](sprint590.md) and [return behind the ladder to L](sprint595.md). Keep the walk around the engines separate from the search for the refrigeration entrances above.
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
+
+## Studies 596–600
+
+* Inspect both [Lower Orlop returns at B](sprint596.md). The floor reaches the bulkhead beside the firemen’s stairs. A crew landing at this level still needs evidence.
+* Compare the [two-faced order receivers](sprint597.md) against figure 69 and Cavell’s account. The signal he saw identifies the firing floor. It does not locate the upper end of his bunker ladder.
+* [Cross under the brine lines](sprint598.md) on the Orlop and [walk beside both return tanks](sprint600.md) on G. Check each level independently while looking for a documented entry to the machinery flat.
+* Check [bedstead and basin reuse](sprint599.md) against the best earlier result for each file. The shared template has a small benefit only on particular combinations of downloads.

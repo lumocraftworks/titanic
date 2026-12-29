@@ -27,8 +27,23 @@ export function evidence(place,d){
  if(title.startsWith('C Deck · No. 1 hatch grating')){
    add('No. 1 hatch','Symons looked down through a grating from C Deck. The view to the covered hatch below is reconstructed. The grille spacing is estimated.',['Symons · Q11365–11410','https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php'])
  }
- if(/^Boiler room [1-6] · firing floor|^G Deck · inferred bunker landing/.test(title)){
-   add('Ladder transit','These ladders pass through the Orlop height. The model has no confirmed intermediate landing there.',['Wilding · Q19982–87','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php'])
+ const firing=/^Boiler room [1-6] · firing floor$/.test(title)
+ const grating=title.match(/^Boiler room ([1-6]) · (port|starboard) grating below G Deck$/)
+ const cavell=['Cavell · Q4194–4210, 4228–31','https://www.titanicinquiry.org/BOTInq/BOTInq05Cavell01.php']
+ if(grating){
+   // Measured against each wing strip at the ladder head. See check 597.
+   const offset=[null,'0.27','0.33','0.48','0.69','1.01','1.24'][grating[1]]
+   add('Access','The inspection grating is '+offset+' m below the local G Deck reference. The height and landing are estimates. The upper escape is a cutaway.',plateV)
+ }
+ if(firing||grating){
+   add('Ladder transit','The ladders pass through the Orlop height. There is no confirmed intermediate landing there.',['Wilding · Q19982–87','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php'])
+ }
+ if(firing){
+   add('Engine orders','Figure 69 shows two angled banks of four windows. The mounting, size and one receiver per firing aisle are estimates.',['Shipbuilder · Figure 69','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n257/mode/1up'])
+ }
+ if(title.startsWith('Boiler room 4 ·')||title==='No. 4 aft starboard bunker · fitted inspection'){
+   add('Bunker access','Cavell climbed out of the after starboard bunker and descended to the firing floor, where he saw the stop signal. The bunker door and ladder he used remain unlocated.',cavell)
+   add('Escape','Cavell later crossed the boilers to reach the port working passage on E Deck. The upper flights are shown in cutaway only.',cavell)
  }
  if(title==='Port wing · Inner auxiliary pumps'||title==='Starboard wing · Auxiliary condenser'){
    add('Four beds','Plate VIII shows two paired symbols beside the port feed group and two beside the starboard condenser.',['The Shipbuilder · Plate VIII','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n326/mode/1up'])
@@ -52,6 +67,11 @@ export function evidence(place,d){
  }
  if(/^(Engine gallery · inspection platform|Turbine room · condensers)/.test(title)){
    add('Escape routes','The inquiry describes different routes up from the two engine rooms. The exact path from the turbine room remains unresolved.',['Wilding · Q19921–22','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
+ }
+ if(title.startsWith('G Deck · Brine return tank room')){
+   add('Duty','The return tanks were on G Deck above the evaporators. Their number and dimensions are estimated.',['The Shipbuilder · Refrigeration','https://www.encyclopedia-titanica.org/refrigerating-installation.html'])
+   add('Position','The joint plan shows a larger room by the shell. The model leaves room for a separate passage beside the engine casing.',plateV)
+   add('Door','A mark near the after end suggests an entrance. The hinge and exact opening are fitted.',plans('G'))
  }
  if(/^Orlop · Forepeak store|^Forepeak G stores/.test(title)){
    add('Tank top','Hemming reached a dry storeroom on top of the tank. The intermediate scuttle and ladder positions are fitted. The tank remains sealed.',['Hemming · US inquiry','https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php'])
@@ -342,7 +362,9 @@ export function evidence(place,d){
  if(d){
    const where=(d.x<0?'Port':d.x>0?'Starboard':'Centreline')+' · station '+d.s.toFixed(2)+' m'
    add('Door',d.label+' · '+where)
-   if(/^E Deck · E-([1-9]|1[0-24-9]|2[01])$/.test(d.label)){
+   if(d.gate593==='X1870'){
+     add('Opening','Coal was drawn at firing level. This working slide and the level inspection space behind it are fitted. The position of Cavell’s ladder remains unknown.',['Shipbuilder · Coal bunkers','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n238/mode/1up'])
+   }else if(/^E Deck · E-([1-9]|1[0-24-9]|2[01])$/.test(d.label)){
      add('Opening','The passenger plan gives the branch entrances. Hinge side and dimensions are fitted.',sheetE)
    }else if(d.study===431){
      add('Opening','The C Deck plan shows this private link opening aft. Width and hardware are estimated.',['Court exhibit 14b · C Deck',exhibit[1]])

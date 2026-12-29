@@ -35,7 +35,14 @@ for(const [n,,,mid,length,xs] of nav.boilerBanks){
      }
    }
    const x=xs[Math.floor(xs.length/2)]
-   for(const offset of [-.127,0,.127])assert(end.some(([part,X,V,H])=>part.includes('Order96.chalk')&&near(V,s-sign*.232)&&near(Math.hypot(X-x-offset,H-3.406),.047)))
+   // Both bevelled faces carry the four orders illustrated in figure 69.
+   const panes=end.filter(([part])=>part.includes('Order96.chalk'))
+   const top=sign===1?3.477:3.611
+   for(const side of [-1,1])for(let i=0;i<4;i++)for(const u of [-.035,.035])for(const dz of [-.020,.020]){
+     const x1=x+side*.052683+u*.894427
+     const v1=s-sign*(.200367-side*u*.447214)
+     assert(panes.some(([,X,V,H])=>near(V,v1)&&near(X,x1)&&near(H,top-.080*i+dz)),[n,sign,i,side,u,dz])
+   }
    receivers++
    // Cross the working face in both directions at one metre, or 750 mm in the shortened No. 6 aisles.
    const pos={x:x-sign*1.992,y:sign*(n===6?.75:1)-s,level:'ER'}

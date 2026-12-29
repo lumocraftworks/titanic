@@ -1,5 +1,7 @@
 # Study 573 · Two rooms above the port refrigerating engines
 
+[Study 598](sprint598.md) revises the pipe runs between the existing sleeves and pump rack. The crossing is within the evaporator room. Access from the engine floor remains unresolved.
+
 [Start beside the brine pumps](https://rmstitanic.app/explore/?start=PUMP573). Turn forward and walk around the end of the rack. Then use [the evaporator room viewpoint](https://rmstitanic.app/explore/?start=EVAP573). Follow the pipes aft and turn to port behind the insulated case. The two rooms share a wall. The drawing gives us their names and positions but leaves their entrances unresolved. Use **Viewpoints** to move between them.
 
 ![Plan of the two refrigeration spaces above the engine room with separate inspection walks, a closed partition and the tested approach from below](plan-573.svg)

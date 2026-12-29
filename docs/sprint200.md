@@ -1,5 +1,7 @@
 # Study 200 · G Deck paint store and port inspection lanes
 
+[Study 600](sprint600.md) moves the G Deck lining and its door 550 mm inboard to make room alongside both tanks. Their mountings stay in place.
+
 ## Reading the door
 
 The [British inquiry compartment table](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepWC.php) places engineers’ stores alongside the reciprocating machinery. The [comparative G plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) labels the paint store against the port shell, opposite the oil groups, forward of the brine return room. Use the [study 196 crop](sprint196.md) at 20,000 pixels wide, bow right, origin (6280, 115), width 1020 and height 500. Read station from local column c as 120.0172 + (1640 − c) × 21.0312 / 1585 metres.

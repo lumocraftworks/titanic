@@ -798,7 +798,7 @@ X1531,Moving assembly,E,104.6,-4.4846,E Deck · Third casing service,E011 E058,m
 X1532,Moving assembly,E,123.8,-4.4846,E Deck · Forward engine access,E012 E061,model · service space inferred,1276,LowerLeaf,,No reflected match
 X1533,Moving assembly,E,170,-2.9,E Deck · After linen room,E070 E076,model · service space inferred,1277,LowerLeaf,,No reflected match
 X1534,Moving assembly,E,201.56,-6.7,E Deck · Port stern accommodation,E079 E080,model · service space inferred,1278,LowerLeaf,,No reflected match
-X1542,Moving assembly,G,140.02,-12.47,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1378,LowerLeaf,,No reflected match
+X1542,Moving assembly,G,140.02,-11.92,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1378,LowerLeaf,,No reflected match
 X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G plate · internal door fit inferred,1379,LowerLeaf,,No reflected match
 X1544,Moving assembly,B,117.5954,-5.5,Narrow compartment · port,B024,model · 14b narrow division · use unknown · swing inferred,1380,MidLeaf,X1545,Matching families
 X1545,Moving assembly,B,117.5954,5.5,Narrow compartment · starboard,B025,model · 14b narrow division · use unknown · swing inferred,1381,MidLeaf,X1544,Matching families

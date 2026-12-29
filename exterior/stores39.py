@@ -120,7 +120,7 @@ def engineers(ctx,hand):
     w.end(b,inner,outer)
     w.side(inner,u,t-.43)
     w.side(inner,t+.43,b)
-    oil_path=[(12.45,t),(12.45,135.31),(12.13,135.31),(12.13,b-.49)]
+    oil_path=[(12.45,t),(12.45,135.31),(11.59,135.31),(11.59,b-.49)]
     shop_path=[(12.13,t),(12.13,b-.49)]
     label=w.room(u,b,inner,outer,bay,
                  start+[(lane,t)]+(oil_path if hand<0 else shop_path))
@@ -131,7 +131,7 @@ def engineers(ctx,hand):
         # The three paired symbols face the passage from the casing side.
         # Leave a dogleg behind them to reach the brine room end of the bay.
         from brine196 import fit as brine_room
-        brine_room(w,b,outer)
+        brine_room(w,b,outer,oil_path[-2])
         from paint200 import fit as paint_room
         paint_room(w,outer)
         from oil166 import tanks

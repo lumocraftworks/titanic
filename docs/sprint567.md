@@ -1,5 +1,7 @@
 # Study 567 · How high was the firemen’s passage?
 
+[Study 596](sprint596.md) adds the side bays above the landing and checks both deck widths against Plate V. It preserves the spiral foot and its unresolved position.
+
 [Stand in the passage](https://rmstitanic.app/explore/?start=PIPE). Turn forward to see the foot of the two spirals. The [new inner bottom under No. 1](sprint563.md) leaves 1.389 m below this landing slab. Did the crew really walk so high above the tank top?
 
 **A raised floor is plausible, but the model probably puts it too high.** The passage stays at its existing height for now. Lowering the stairs alone would push both sides through the hull. The gap beneath them remains closed and provides no evidence of another accessible level.

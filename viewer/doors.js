@@ -68,7 +68,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  let revision=0
  function set(d,open,eye){
    const group=partners(d)
-   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite'||o.kind==='gym'||o.kind==='officer'||o.kind==='lamp'||['leisure','public'].includes(o.kind))&&distance(o,eye.x,eye.z,o.ux,o.us)<.26))return false
+   if(!open&&eye&&group.some(o=>(o.kind==='room'||o.kind==='suite'||o.kind==='gym'||o.kind==='officer'||o.kind==='lamp'||['leisure','public'].includes(o.kind))&&inClosedDoor(o,eye)))return false
    for(const leaf of group){
      leaf.open=open
      moving.add(leaf)
@@ -79,7 +79,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    if(!moving.size)return false
    revision++
    for(const d of moving){
-     if(!d.open&&(['leisure','public'].includes(d.kind)||d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&distance(d,eye.x,eye.z,d.ux,d.us)<.26)set(d,true)
+     if(!d.open&&(['leisure','public'].includes(d.kind)||d.kind==='lamp'||d.kind==='room'||d.kind==='suite'||(d.kind==='gym'||d.kind==='officer'))&&eye&&eye.y>d.z&&eye.y<d.z+d.h&&inClosedDoor(d,eye))set(d,true)
      const t=d.progress=Math.max(0,Math.min(1,d.progress+(d.open?1:-1)*dt*3))
      const eased=t*t*(3-2*t)
      d.raise=(d.lift||0)*eased
@@ -108,8 +108,20 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  rooms.Mail=[...(rooms.Mail||[]),...leaves.filter(d=>d.gate530)]
  rooms.Cargo=[...(rooms.Cargo||[]),...leaves.filter(d=>d.gate521)]
  function blocks(x,s,level){return !!blockingLeaf(x,s,level)}
+ // Study 600. At the open tank door the handle projects into the
+ // narrow passage. Include the moving fittings on both faces. Project
+ // the same 420 mm shoulder square used for the fixed tank boundaries.
+ function atBrineLeaf(d,x,s,dx=d.dx,ds=d.ds){
+   const a=x-d.hx,b=s-d.hs
+   const along=a*dx+b*ds,across=a*ds-b*dx
+   const margin=.21*(Math.abs(dx)+Math.abs(ds))
+   return along>=-.018-margin&&along<=d.w+.004+margin&&across>=-.105-margin&&across<=.123+margin
+ }
+ function inClosedDoor(d,eye){
+   return d.brine196?atBrineLeaf(d,eye.x,eye.z,d.ux,d.us):distance(d,eye.x,eye.z,d.ux,d.us)<.26
+ }
  function blockingLeaf(x,s,level){
-   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=(d.gate593?d.lift:1.94))&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&distance(d,x,s,d.dx,d.ds,d.shift)<.232)
+   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=(d.gate593?d.lift:1.94))&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&(d.brine196?atBrineLeaf(d,x,s):distance(d,x,s,d.dx,d.ds,d.shift)<.232))
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.

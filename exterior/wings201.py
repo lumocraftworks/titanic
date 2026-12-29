@@ -45,8 +45,9 @@ def install(q,nav,batches):
             nav['areas'] += [['EP',130.43,132.47,-13.17,-9.25],
                              ['EP',133.03,140.36,-13.17,-9.25]]
             nav['obstacles'] += [['EP',130.99,132.75,-13.07,-10.79],
-                                 ['EP',132.75,135.475,-12.52,-11.34],
                                  ['EP',135.475,139.685,-13.12,-10.74]]
+            from brine598 import limits
+            limits(nav)
 
         fill(d,13.42,13.50,K,end,lo,TOP-q.plant['tank'],'chalk')
         fill(d,10.185,13.50,end,end+.08,lo,TOP-q.plant['tank'],'chalk')

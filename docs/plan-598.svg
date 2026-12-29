@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 936" width="1060" height="936" role="img" aria-labelledby="title desc">
+<title id="title">Orlop refrigeration rooms and the proposed pipe crossing</title>
+<desc id="desc">Forward right, port up. In plan, two runs rise across the newly accessible outer strip in the evaporator room. The crossing is separate from the pumps, shown on the left. A section below compares the former straight line with the estimated overhead pipe bends. No opening to the deck below.</desc>
+<style>
+text {font-family:system-ui,sans-serif;fill:#173546;font-size:17px}
+.head{font-size:27px;font-weight:650}.key{font-size:15px;font-weight:600;letter-spacing:1px}.small{font-size:15px}.bold{font-weight:600}
+.wall{fill:none;stroke:#173546;stroke-width:5}.pipe{stroke:#a34e23;stroke-width:8;fill:none}.walk{stroke:#097869;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}.fine{fill:none;stroke:#607989;stroke-width:1.5}
+</style>
+<rect width="1060" height="936" fill="#faf9f3"/>
+<text x="62" y="46" class="head">Orlop · Port refrigeration rooms</text>
+<text x="988" y="44" text-anchor="end" class="key">598  /  ESTIMATED FIT</text>
+<text x="987" text-anchor="end" y="92" class="key">FORWARD →</text>
+<text x="525" y="92" text-anchor="middle" class="key">PORT LINING</text>
+<path d="M65 92h88m-88 -6v12m88 -12v12" stroke="#173546" stroke-width="2"/>
+<text x="109" y="80" text-anchor="middle" class="small">1 m</text>
+<path transform="translate(1052 0) scale(-1 1)" fill="#e6ecf0" d="M65 120H296V509H65Z"/>
+<path transform="translate(1052 0) scale(-1 1)" fill="#e7f3eb" d="M296 120H987V509H296Z"/>
+<rect transform="translate(1052 0) scale(-1 1)" x="320" y="141" width="197" height="39" rx="3" fill="#ebc478"/>
+<rect transform="translate(1052 0) scale(-1 1)" x="143" y="158" width="80" height="186" fill="#95a8b3" stroke="#173546" stroke-width="2"/>
+<path transform="translate(1052 0) scale(-1 1)" d="M213 204H550 M213 298H550" class="pipe"/>
+<path transform="translate(1052 0) scale(-1 1)" d="M322 204H508M322 298H508" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path transform="translate(1052 0) scale(-1 1)" d="M322 195v18m186 -18v18m-186 76v18m186 -18v18" stroke="#a34e23" stroke-width="6"/>
+<g fill="#f8f8f5" stroke="#173546" stroke-width="2.5"><circle transform="translate(1052 0) scale(-1 1)" cx="183" cy="194" r="20"/><circle transform="translate(1052 0) scale(-1 1)" cx="183" cy="251" r="20"/><circle transform="translate(1052 0) scale(-1 1)" cx="183" cy="308" r="20"/></g>
+<rect transform="translate(1052 0) scale(-1 1)" x="535" y="146" width="371" height="210" stroke="#536b77" stroke-width="3" fill="#d4e0e4"/>
+<text x="332" y="245" class="bold" text-anchor="middle">Insulated case</text>
+<text x="332" y="272" text-anchor="middle">Four evaporator units</text>
+<path transform="translate(1052 0) scale(-1 1)" class="wall" d="M65 120H987V509H65Z M296 120V509"/>
+<path transform="translate(1052 0) scale(-1 1)" class="walk" d="M106 169V455H184 M429 452V159M338 159H501M338 251H501M429 452H943V176"/>
+<g fill="#097869" stroke="white" stroke-width="2"><circle transform="translate(1052 0) scale(-1 1)" cx="429" cy="159" r="8"/><circle transform="translate(1052 0) scale(-1 1)" cx="429" cy="452" r="8"/><circle transform="translate(1052 0) scale(-1 1)" cx="184" cy="455" r="8"/></g>
+<text x="869" y="390" text-anchor="middle" class="bold">Brine pumps</text>
+<text x="868" y="483" text-anchor="middle" class="small">PUMP573</text>
+<text x="623" y="483" text-anchor="middle" class="small">EVAP573</text>
+<text x="332" y="410" text-anchor="middle" class="bold">Evaporator room</text>
+<text x="756" y="539" text-anchor="middle" class="small">Partition · 132.75 m</text>
+<text x="517" y="539" text-anchor="middle" class="small">Case · 135.475 m</text>
+<text x="988" y="539" text-anchor="end" class="key">INBOARD</text>
+<path d="M80 589H413M80 846H413M80 589V846M413 589V846" class="wall"/>
+<path d="M65 695H428" fill="none" stroke="#ab6543" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M65 695H99Q117 695 117 677V624Q117 607 134 607H357Q374 607 374 624V677Q374 695 391 695H429" fill="none" stroke="#a34e23" stroke-width="11"/>
+<path d="M186 589V607M304 589V607" stroke="#173546" stroke-width="7"/>
+<circle cx="186" cy="607" r="7.3" fill="#173546"/><circle cx="304" cy="607" r="7.3" fill="#173546"/>
+<path d="M245 607v-12m-4 0h8" class="fine"/>
+<path class="fine" d="M188 615h34m-34 231h34m-13 0V615m-5 7 5-7 5 7m-10 217 5 7 5-7"/>
+<text x="232" y="737" class="bold">1.90 m</text>
+<text x="232" y="760" class="small">under collars</text>
+<text x="246" y="877" text-anchor="middle" class="small">Section · Looking to starboard</text>
+<text x="494" y="601" class="head">A crossing inside one room</text>
+<rect x="494" y="637" width="40" height="17" fill="#ebc478"/>
+<text x="554" y="652">Previously isolated strip · CROSS598</text>
+<path d="M494 691h40" class="walk"/><text x="554" y="697">Tested walks at floor level</text>
+<path d="M494 736h40" class="pipe"/><text x="554" y="742">Estimated overhead offsets</text>
+<path d="M494 781h40" stroke="#ab6543" stroke-width="3" stroke-dasharray="6 6"/><text x="554" y="787">Previous straight run · 1.24 m above floor</text>
+<text x="494" y="844" class="bold">Entrances to both rooms remain unresolved.</text>
+<text x="494" y="873">The floor, ceiling and dividing wall stay closed.</text>
+<text x="62" y="913" class="small">Room positions after The Shipbuilder, June 1911, Plate V. Stations increase aft. Section drawn at a larger scale.</text>
+</svg>

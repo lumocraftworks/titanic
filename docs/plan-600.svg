@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 907" width="1060" height="907" role="img" aria-labelledby="title desc">
+<title id="title">G Deck brine room, port side</title>
+<desc id="desc">The door and lining move 550 mm toward the centreline. The visitor can walk past both tanks to the forward end. A transverse comparison below shows how much farther inboard the historical plan extends.</desc>
+<style>
+text{font-family:system-ui,sans-serif;fill:#193549;font-size:17px}
+.head{font-size:26px;font-weight:650}.key{font-size:15px;font-weight:600;letter-spacing:1px}.small{font-size:15px}.bold{font-weight:600}
+.wall{stroke:#193549;stroke-width:6;fill:none}.fine{stroke:#355064;stroke-width:1.5;fill:none}
+.walk{stroke:#007566;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.old{stroke:#a9552d;stroke-width:3;stroke-dasharray:7 5;fill:none}
+</style>
+<rect width="1060" height="907" fill="#faf9f3"/>
+<text x="64" y="42" class="head">G Deck · Port brine return tanks</text>
+<text x="989" y="41" class="key" text-anchor="end">600 / FITTED PLAN</text>
+<text x="987" y="83" class="key" text-anchor="end">FORWARD →</text>
+<path d="M120 80H254M120 74v12M254 74v12" class="fine"/>
+<text x="187" y="71" class="small" text-anchor="middle">1 m</text>
+<text x="525" y="82" class="key" text-anchor="middle">PORT LINING</text>
+<rect x="120" y="105" width="856" height="327" fill="#edf1f0"/>
+<path fill="#e4f2eb" d="M120 105H802V327L704 344H120Z"/>
+<rect x="120" y="432" width="856" height="100" fill="#dfe8ef"/>
+<path class="wall" d="M73 105V532M120 532V105H976M120 432H976M120 532H976M120 344H153M268 344H704L802 327V105"/>
+<text x="58" y="331" class="key" transform="rotate(-90 58 331)">BULKHEAD L</text>
+<path class="old" d="M120 270H704L802 232V105"/>
+<path class="fine" d="M156 233A111 111 0 0 1 267 344" stroke-dasharray="4 4"/>
+<path class="wall" d="M156 344V233"/>
+<circle cx="156" cy="344" r="6" fill="#193549"/>
+<text x="137" y="202" class="bold">X1542</text>
+<path class="fine" d="M163 209l-7 24"/>
+<g fill="#c9dfe9" stroke="#355064" stroke-width="3">
+<rect x="373" y="135" width="166" height="112"/><rect x="552" y="135" width="166" height="112"/>
+<rect x="881" y="150" width="95" height="94"/><rect x="883" y="316" width="93" height="108"/>
+</g>
+<g stroke="#355064" stroke-width="4" fill="#faf9f3">
+<circle cx="487" cy="168" r="9"/><circle cx="487" cy="215" r="9"/><circle cx="666" cy="168" r="9"/><circle cx="666" cy="215" r="9"/>
+</g>
+<text x="416" y="196" text-anchor="middle">Aft</text><text x="607" y="196" text-anchor="middle">Fwd</text>
+<text x="929" y="202" text-anchor="middle" class="small">Paint</text>
+<text x="929" y="375" text-anchor="middle" class="small">Oil</text>
+<path class="walk" d="M841 273V388H211V207H319V289H760V185"/>
+<g fill="#007566" stroke="#fff" stroke-width="2">
+<circle cx="319" cy="207" r="8"/><circle cx="760" cy="185" r="8"/><circle cx="449" cy="388" r="8"/>
+</g>
+<text x="311" y="178" class="small" text-anchor="middle">RETURN209</text>
+<text x="747" y="125" class="small" text-anchor="middle">FORE600</text>
+<path class="fine" d="M760 133V176"/>
+<text x="450" y="418" class="small" text-anchor="middle">BRINE196</text>
+<text x="553" y="325" class="bold" text-anchor="middle">638 mm beside the tanks</text>
+<text x="674" y="376" text-anchor="middle">586 mm outside</text>
+<text x="548" y="491" class="bold" text-anchor="middle">G039 · Separate passage beside the engine casing</text>
+<path class="walk" d="M122 565H165"/><text x="178" y="571">Tested crossing</text>
+<path class="old" d="M398 565H441"/><text x="454" y="571">Former lining</text>
+<path class="wall" d="M700 565H743"/><text x="756" y="571">Current boundaries</text>
+<path d="M65 600H994" stroke="#c4ccca"/>
+<text x="65" y="644" class="head">How far inboard does the room reach?</text>
+<text x="65" y="681" class="key">OUTBOARD LINING</text>
+<text x="982" y="681" class="key" text-anchor="end">TOWARD CENTRELINE →</text>
+<rect x="65" y="700" width="186" height="29" fill="#d8aa8f"/>
+<rect x="65" y="744" width="269" height="29" fill="#348574"/>
+<rect x="65" y="788" width="414" height="29" fill="#546f84"/>
+<rect x="479" y="788" width="39" height="29" fill="#a3b3be"/>
+<text x="269" y="721">Previous model · 1.23 m</text>
+<text x="352" y="765">Revised model · 1.78 m</text>
+<text x="536" y="809">Plate V · 2.74–3.00 m to the double line</text>
+<text x="65" y="855">Widths are between wall centres in the model. The tank count, opening, swing and clipped corner are estimated.</text>
+<text x="65" y="881" class="small">G strip of The Shipbuilder, June 1911, Plate V, compared with the G Deck sheet in studies 188 and 196.</text>
+</svg>

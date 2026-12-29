@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">No. 1 hold between bulkheads A and B on the Lower Orlop</title>
+<desc id="desc">Two narrow fitted cargo bays run aft past the sealed stair casing to bulkhead B. The 1911 plan puts the stair symbols aft of B, so the central part of the floor remains unresolved. The existing covered hatch stays closed.</desc>
+<rect width="1200" height="720" fill="#fffdf6"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#183848" font-size="18">
+<text x="38" y="48" font-size="31">No. 1 hold   /   Returning the side decks to bulkhead B</text>
+<text x="39" y="84">Lower Orlop   ·   Model fit in metres   ·   Port above   ·   Bow to the right →</text>
+<g stroke="#183848" fill="none">
+<path d="M160 142V115H736V142"/>
+<path d="M160 139V565M736 220V480" stroke-width="3"/>
+<path d="M160 160L285 179L723 248V452L285 521L160 540Z" fill="#e7eceb" stroke-width="2"/>
+<path d="M160 160L285 179V256H160ZM160 540L285 521V444H160Z" fill="#a0dfd2"/>
+<path d="M173 162V256M198 166V256M224 170V256M250 174V256M275 178V256M173 538V444M198 534V444M224 530V444M250 526V444M275 522V444" stroke="#539e92" stroke-width="2"/>
+<path d="M285 179V521" stroke="#a74c22" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="160" y="256" width="125" height="188" fill="#f7d8b5" stroke-width="2"/>
+<rect x="286.34" y="260.4" width="153.62" height="179.2" fill="#fffdf6" stroke-width="2"/>
+<path d="M160 350H736" stroke-dasharray="10 8" opacity=".5"/>
+<path d="M308 304V221H183M308 396V479H183" stroke="#056862" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#056862" stroke="#fffdf6" stroke-width="2">
+<circle cx="183" cy="221" r="7"/><circle cx="183" cy="479" r="7"/><circle cx="308" cy="304" r="7"/><circle cx="308" cy="396" r="7"/>
+</g>
+<path d="M160 553V576H285V528" stroke="#056862" stroke-width="2"/>
+<path d="M285 179V146H337" stroke="#a74c22" stroke-width="2"/>
+<path d="M160 645H370M160 634V652M202 639V652M244 639V652M286 639V652M328 639V652M370 634V652" stroke-width="3"/>
+</g>
+<g text-anchor="middle">
+<text x="448" y="110">45 ft   /   13.716 m</text>
+<text x="93" y="159" font-weight="bold">B</text><text x="93" y="182">−8.9132</text>
+<text x="694" y="178" font-weight="bold">A</text><text x="694" y="201">−22.6292</text>
+<text x="222" y="309" font-weight="bold">Crew stairs</text>
+<text x="222" y="334">enclosed</text>
+<text x="222" y="384">No landing</text><text x="222" y="407">fitted here</text>
+<text x="364" y="340" font-weight="bold">No. 1</text><text x="364" y="375">Closed cover</text>
+<text x="572" y="325">Forward inspection bay</text>
+<text x="222" y="601" fill="#056862" font-weight="bold">2.9868 m</text>
+<text x="160" y="677">0</text><text x="370" y="677">5 m</text>
+</g>
+<text x="345" y="152" fill="#a74c22">Old stop   −11.90</text>
+<text x="474" y="414" fill="#056862">Starboard turn</text>
+<text x="446" y="655">42 drawing units per metre</text>
+<path d="M770 108V671" stroke="#a7b9b8"/>
+<g font-size="18">
+<text x="797" y="135" fill="#056862" font-size="23">Two new inspection bays</text>
+<text x="797" y="175">Each route turns off the cover</text>
+<text x="797" y="201">before the casing and follows the</text>
+<text x="797" y="227">ship’s side aft. Both stop at B.</text>
+<text x="797" y="271">Five added frame stations per side</text>
+<text x="797" y="297">follow the trial 24 in pitch.</text>
+<text x="797" y="341">Same extension on the Orlop above.</text>
+<text x="797" y="367">Only the lower surface is walkable.</text>
+<text x="797" y="432" fill="#a74c22" font-size="23">The centre is unresolved</text>
+<text x="797" y="472">Plate V puts the spiral symbols</text>
+<text x="797" y="498">aft of B. The existing stair casing</text>
+<text x="797" y="524">sits forward of B. Its position and</text>
+<text x="797" y="550">the transverse fit need a section.</text>
+<text x="797" y="601">The fitted bays keep the casing</text>
+<text x="797" y="627">closed and preserve the passage</text>
+<text x="797" y="653">to the stokeholds.</text>
+</g>
+</g>
+</svg>

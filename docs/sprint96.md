@@ -30,10 +30,11 @@ connecting pipe and cock. The tube is opposite, between two fittings
 at heights 2.627 and 3.289 m. Side rods protect the tube and a short drain
 sits below. All lie within the existing 240 mm working-face allowance.
 
-Fit one order receiver high on a central boiler per aisle, choosing the
-starboard inner boiler in the four-boiler bank. Counts per shell,
-handedness, dial scale, offsets, mountings, pipe runs and three circular
-windows are fitted. The pointer, unmarked level and unlit windows do
+The original fit placed one order receiver high on a central boiler per aisle, choosing the
+starboard inner boiler in the four-boiler bank. [Study 597](sprint597.md)
+replaces the three circular windows with the two banks of rectangular
+windows in figure 69. Counts per shell, handedness, dial scale,
+offsets, mountings and pipe runs are fitted. The pointer, unmarked level and unlit windows do
 not reconstruct pressure, water level or orders at a particular time.
 A yard mounting drawing or installation photograph could change the fit.
 
@@ -42,8 +43,8 @@ A yard mounting drawing or installation photograph could change the fit.
 At firing-floor station 42.58 m, x 0, face aft and look slightly up.
 For the pressure dial move to station 44.49 m, x −1.992 m. Cross to
 x 1.943 m for the level tube. Run `node viewer/check-96.mjs` after
-export. It checks each dial rim and index, both tube ends, all three
+export. It checks each dial rim and index, both tube ends, both banks of four
 windows per aisle and a return walk one metre from each central firing
 face. Check 92 covers the furnace doors below.
 
-[Pressure dial, water gauge and signal](views/review97/97-GAUGE96.jpg) above the No. 5 firing face.
+[Earlier pressure dial, water gauge and superseded signal](views/review97/97-GAUGE96.jpg) above the No. 5 firing face.

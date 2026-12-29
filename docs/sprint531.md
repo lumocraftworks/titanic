@@ -14,7 +14,7 @@ In [British inquiry question 19986](https://www.titanicinquiry.org/BOTInq/BOTInq
 
 [Study 574](sprint574.md) moved both ladders in No. 6 forward by 2.65 m. Their former feet at station 37.5156 m would have been inside the after coal store. The table gives the revised stations. The proposed coal pocket access X329 is now recorded against Orlop010.
 
-Each pair starts 7.04 m either side of the centreline. Read port first in each row. Stations increase aft from the forecastle break. All dimensions here describe the model. The ladder rises 5.73 m from −21.35 m to −15.62 m, crossing the atlas plane at −16 m. A horizontal transfer of 1.07 m puts the visitor on a plate 1.72 m wide and 1.84 m long. The atlas assigns it to a G bunker even though it lies about 2.21 m below the nominal G reference of −13.4112 m.
+Each pair starts 7.04 m either side of the centreline. Read port first in each row. Stations increase aft from the forecastle break. All dimensions here describe the model. The ladder rises 5.73 m from −21.35 m to −15.62 m, crossing the atlas plane at −16 m. A horizontal transfer of 1.07 m puts the visitor on a plate 1.72 m wide and 1.84 m long. The atlas assigns it to a G bunker. Its height is about 2.21 m below the unadjusted G datum of −13.4112 m. After allowing for sheer, [study 597](sprint597.md) finds it only 0.27 to 1.24 m below the local G reference, depending on the boiler room.
 
 | Reservation | Room | Physical links | Foot s | Landing s | Hold to G IDs | Unresolved proposals |
 |---|---:|---|---:|---:|---|---|

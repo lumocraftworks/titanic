@@ -1,5 +1,6 @@
 """No. 1 cargo deck levels and closed openings. See study 563."""
 from bisect import bisect_right
+import return596
 
 def finish(ctx,t,stations,sections,H,u,v,r):
     q,_,_,batches,deck,_=ctx
@@ -21,7 +22,8 @@ def finish(ctx,t,stations,sections,H,u,v,r):
                 panel([(L,U,h-step),(R,V,h-step),(R,V,h),(L,U,h)],'iron',hand>0)
     for s in [stations[0],stations[-1]]:
         for i,h in [(0,0),(-1,H+step)]:
-            w=sections[s][i]
+            # The side plates continue to B on either side of the casing.
+            w=return596.INNER if s==stations[-1] else sections[s][i]
             panel([(-w,s,h-step),(w,s,h-step),(w,s,h),(-w,s,h)],'iron',s==stations[0])
     for h in [0,H+step]:
         for x in [-r,r]:

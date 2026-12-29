@@ -1,7 +1,7 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 At No. 1 the fitted decks and ribs follow the rising forward sheer.
 """
-import reserve521, frame204, cold208, provision516, cross519, refrigerator520
+import reserve521, frame204, return596, cold208, provision516, cross519, refrigerator520
 from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
@@ -63,7 +63,11 @@ def build(ctx):
                     wall([pt(inner,U,h),pt(inner,V,h),pt(inner,V,H),pt(inner,U,H)])
             for S in [a,b]:
                 for h,j in zip(heights,heights[1:]):
-                    if no==3 and S==b:
+                    if no==1 and S==b:
+                        X=return596.INNER
+                        stop_panel=[pt(0,S,h),pt(X,S,h),pt(X,S,j),pt(0,S,j)]
+                        wall(stop_panel[::-1] if hand>0 else stop_panel)
+                    elif no==3 and S==b:
                         reserve521.end(wall,pt,side,S,h,j,inner)
                     elif no==5 and hand<0 and S==a:
                         refrigerator520.fore_closure(wall,side,S,h,j)
@@ -81,6 +85,7 @@ def build(ctx):
             if no==1:
                 if hand==1:
                     from hold563 import finish
+                    return596.extend(ctx,t,heights,sections,breadth,wall,beam,margin)
                     finish(ctx,t,stations,sections,H,u,v,r)
             elif no==2:
                 if hand==1:
@@ -116,6 +121,7 @@ def build(ctx):
             cold_bank(batches,b,z,H)
             cold208.fit(t,nav,k,stations,sections,H,u,v,r)
         for edge in [a,b]:
+            if no==1 and edge==b:continue  # The two returns stop at B.
             if no==3 and edge==b:continue  # reserve521.box_front splits this stop
             if (no==4 and edge==b) or (no==5 and edge==a):
                 refrigerator520.split_stop(nav,edge-.02,edge+.02)

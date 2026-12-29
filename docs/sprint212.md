@@ -1,5 +1,7 @@
 # Study 212 · Insulated evaporator recess and open brine fittings
 
+[Study 598](sprint598.md) revises the pipe runs between the existing sleeves and pump rack. The crossing is within the evaporator room. Access from the engine floor remains unresolved.
+
 ## Evidence and limits
 
 [The Shipbuilder, June 1911](https://www.encyclopedia-titanica.org/refrigerating-installation.html) describes four evaporator units within an insulated Orlop recess. Three pumps share that level, with return tanks on the lower deck above. The account identifies an open return system, separate flow and return on each circuit and external galvanizing. The [illustrated account and Plate V](https://www.ggarchives.com/OT/Titanic/25-ImageLibrary/TheShipbuilder-05-Refrigeration.html) and [comparative G plan](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) provide the context for the [study 209 registration](sprint209.md). They do not establish the number, hand or pitch of tank connections.

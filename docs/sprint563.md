@@ -1,5 +1,7 @@
 # Three cargo levels under No. 1 hatch
 
+[Study 596](sprint596.md) continues both decks to bulkhead B on either side of the enclosed stairs. The central stop and both covers remain.
+
 [Start in the Lower Orlop](https://rmstitanic.app/explore/?start=HOLD1) and walk aft. Step onto the closed hatch boards, then look up at the separate Orlop cover. [COVER1](https://rmstitanic.app/explore/?start=COVER1) starts near its forward edge. The [firemen’s spirals](sprint37.md) pass beside the cargo spaces. Neither provides a verified landing here.
 
 **The projected ladder misses the tank top.** At the original starboard marker, the hull turns inward about 1.22 m above the fitted bottom of the hold. No descent is counted. The historic ladder position and the exact shape of the lower bow are still open questions.

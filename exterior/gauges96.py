@@ -1,5 +1,6 @@
 """Firing-floor pressure and level fittings. Seated dimensions in study 96."""
 from math import sin,cos,tau
+from mathutils import Vector
 
 
 def instruments(face,receiver):
@@ -39,16 +40,54 @@ def instruments(face,receiver):
     d.rod('port',(u,.146,2.47),(u+.094,.146,2.47),.014,True)
 
     if not receiver:return
-    # One unlit order receiver per firing aisle, distinct from firing timers.
+    # Shipbuilder, June 1911, fig. 69 (right). Preserve the 3.653 m
+    # upper limit below the feed header. Opening angles and scale fitted.
     d=face('Order96')
-    h=3.406
-    d.box('iron',0,.107,h-.145,.144,.142,.29,True)
-    for m,r,a,b in [('port',.238,.132,.195),('buff',.247,.195,.216),('iron',.227,.216,.22)]:
-        d.rod(m,(0,a,h),(0,b,h),r,True,28)
-    for i in [-1,0,1]:
-        d.rod('port',(.127*i,.219,h),(.127*i,.228,h),.059,True,16)
-        d.rod('chalk',(.127*i,.228,h),(.127*i,.232,h),.047,True,16)
-    for i in range(8):
-        X=.201*sin(i*tau/8)
-        H=h+.201*cos(i*tau/8)
-        d.rod('buff',(X,.22,H),(X,.231,H),.009,True,6)
+    # Below the central steam branch on forward firing faces. Keep
+    # every lower gland above the lift-out smokebox cover.
+    drop=.134 if d.axis.x>0 else 0
+    d.origin+=Vector((0,0,-drop))
+    # Seat the two rear edges against the inclined smokebox shoulder.
+    shoe=[]
+    for z in [3.342,3.566]:
+        y=.158-(z-drop-3.1)*.091/.56-.0005
+        shoe.append([(-.074,y,z),(.074,y,z),(.074,.161,z),(-.074,.161,z)])
+    d.sweep('iron',shoe,True)
+    shell=[(-.100,.161),(.100,.161),(.100,.170),(0,.220),(-.100,.170)]
+    d.sweep('port',[[(x,y,z) for x,y in shell] for z in (3.318,3.653)],True)
+    # Rectangular order glasses recessed in two angled banks. One
+    # command appears on both sides. No order assumed for this visit.
+    for hand in (-1,1):
+        def panel(u,v,z):
+            return (hand*.050+.894427*u+hand*.447214*v,.195-hand*.447214*u+.894427*v,z)
+        for i in range(4):
+            h=3.611-.080*i
+            def corners(a,b,v):
+                return [panel(u,v,h+t) for u,t in [(-a,b),(a,b),(a,-b),(-a,-b)]]
+            p=corners(.046,.034,0)+corners(.046,.034,.009)+corners(.035,.020,.009)+corners(.035,.020,.006)
+            # Open-backed bezel. Leave the actual face below the lip.
+            rings=[]
+            for j in (0,4,8):
+                for k in range(4):
+                    u=j+k
+                    v=j+(k+1)%4
+                    rings.append((u,v,v+4,u+4))
+            d.add('iron',p,rings,True)
+            d.add('chalk',p[12:],[(0,1,2,3)],True)
+            for u in [-.029,.029]:
+                for t in [-.027,.027]:
+                    # Rounded heads merge into the rim without hidden backs.
+                    cap=[panel(u+.0034*cos(k*tau/6),.009,h+t-.0034*sin(k*tau/6)) for k in range(6)]
+                    d.add('buff',cap+[panel(u,.012,h+t)],[(k,(k+1)%6,6) for k in range(6)],True)
+        for h in (3.398,3.555):
+            d.rod('iron',(hand*.102,.161,h),(hand*.102,.174,h),.014,True,6)
+            d.rod('buff',(hand*.102,.174,h),(hand*.102,.179,h),.005,True,5)
+    d.box('iron',0,.159,3.315,.17,.042,.003,True)
+    d.box('iron',0,.160,3.245,.178,.045,.070,True)
+    d.box('port',0,.205,3.265,.114,.004,.033,True)
+    for x in [-.078,0,.078]:
+        for h in (3.254,3.306):
+            d.rod('buff',(x,.205,h),(x,.210,h),.005,True,5)
+    d.rod('port',(-.089,.187,3.280),(-.126,.187,3.280),.016,True,6)
+    d.rod('iron',(0,.182,3.245),(0,.182,3.221),.021,True,6)
+    d.rod('port',(0,.182,3.221),(0,.182,3.197),.015,True,8)

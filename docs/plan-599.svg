@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" role="img" aria-labelledby="title desc">
+<title id="title">When the extra bed template pays for itself</title>
+<desc id="desc">Four files in descending order of additional savings yield a total of 200 bytes. The first two together fall five bytes short of the 153 byte dictionary.</desc>
+<rect width="820" height="412" fill="#f9f5ec"/>
+<g fill="#193748" font-family="system-ui, sans-serif">
+<text x="35" y="45" font-size="26" font-weight="600">One template across B and C Decks</text>
+<text x="35" y="76" font-size="16">Cumulative benefit in bytes, largest savings first</text>
+<g fill="#24756a">
+<rect x="242" y="121" width="255.2" height="25"/>
+<rect x="242" y="173" width="325.6" height="25"/>
+<rect x="242" y="225" width="391.6" height="25"/>
+<rect x="242" y="277" width="440" height="25"/>
+</g>
+<path d="M578.6 109V312" stroke="#ba602b" stroke-width="3" stroke-dasharray="5 4"/>
+<g font-size="16">
+<text x="591" y="110" fill="#92461d">153 bytes to fetch</text>
+<text x="35" y="140">C10 file</text><text x="507" y="140">116</text>
+<text x="35" y="192">Add B14</text><text x="558" y="192" text-anchor="end" fill="white">148</text>
+<text x="35" y="244">Add B13</text><text x="645" y="244">178</text>
+<text x="35" y="296">Add C11</text><text x="693" y="296">200</text>
+<text x="35" y="350" font-weight="600">Net saving with all four files is 47 bytes, before request overhead.</text>
+<text x="35" y="380">Labels identify amidships delivery files, not cabin numbers or a walking route.</text>
+</g></g></svg>

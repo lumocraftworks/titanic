@@ -90,8 +90,9 @@ def upper(q,batches):
                 d.box('iron',u,y,.105,.56,.07,.224,True)
             d.pipe('buff',[(u,-.79,.685),(u,-.94,.685),(u,-.94,1.16),(u,-.86,1.24),(u,.96,1.24)],.042,True)
     b=Parts(batches,'BrineHeader64','after',(-11.93,P,base))
+    from brine598 import header
     for u in [-.53,.53]:
-        b.rod('iron',(u,P-135.56,1.24),(u,-.419,1.24),.047,True,12)
+        header(b,u,P,CAP573+q.keel-base-.05)
         b.rod('port',(u,-.635,1.24),(u,-.60,1.24),.079,True,12)
         b.rod('buff',(u,-.57,1.24),(u,-.54,1.24),.072,True,12)
         # Pick up the second pair at the next station.

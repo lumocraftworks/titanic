@@ -53,7 +53,8 @@ def recess(nav,part,c,b,left,right):
             d.rod('iron',(u,.115,z),(u,.13,z),.014,True,6)
     d.box('port',0,-1.755,0,1.82,.11,5.63)
     bank(0)
-    nav['plantWalks'].append([[2.794,69.5628,'ER'],[X,69.5628,'ER'],[X,71.81,'ER']])
+    # Continue to the order receiver above the centre boiler.
+    nav['plantWalks'].append([[.05268,69.5628,'ER'],[2.794,69.5628,'ER'],[X,69.5628,'ER'],[X,71.81,'ER']])
 
 def append(q,nav,batches):
     d=Parts(batches,'CoalSlide593',zone(S),(X,S,q.levels['ER']))
