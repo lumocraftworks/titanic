@@ -26,7 +26,7 @@ try{
     assert.equal(await turbine.locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
   assert.equal(await turbine.locator('a[href="./?s=565"]').count(),1)
-  for(const [id,n] of [['Hold003',607],['Orlop026',608],['Hold020',609],['Orlop006',610]]){
+  for(const [id,n] of [['Hold003',607],['Orlop026',608],['Hold020',609],['Orlop006',556],['Orlop006',610]]){
     assert.equal(await page.locator('li').filter({hasText:id}).locator('a[href="./?s='+n+'"]').count(),1)
   }
   const shaft=page.locator('li').filter({hasText:'Hold020'})
@@ -53,7 +53,7 @@ try{
     assert.equal(await page.locator('li:visible').count(),rows.filter(match).length)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
-  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Turbine',532,1],['Refrigeration',573,1],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2],['No. 1 hold',563,2],['No. 2 hold',601,1]]){
+  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Turbine',532,1],['Refrigeration',573,1],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',612,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2],['No. 1 hold',563,2],['No. 2 hold',601,1]]){
     await page.getByRole('button',{name:new RegExp('^'+label)}).click()
     assert.equal(await page.locator('li:visible').count(),n)
     assert.equal(await page.locator('li:visible a[href="./?s='+study+'"]').count(),n)

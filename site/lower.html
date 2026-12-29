@@ -99,7 +99,7 @@ const items=rows.map(r=>{
  return li
 })
 const nav=document.querySelector('nav')
-for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Turbine',r=>r.study===532],['Refrigeration',r=>r.study===573],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.study===556],['Aft cargo',r=>r.study===559],['Afterpeak tank',r=>r.study===561],['Forepeak tank',r=>r.study===562],['No. 1 hold',r=>r.study===563],['No. 2 hold',r=>r.study===601],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
+for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Turbine',r=>r.study===532],['Refrigeration',r=>r.study===573],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.id==='Orlop006'],['Aft cargo',r=>r.study===559],['Afterpeak tank',r=>r.study===561],['Forepeak tank',r=>r.study===562],['No. 1 hold',r=>r.study===563],['No. 2 hold',r=>r.study===601],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
  const b=add(nav,'button',label+' · '+count(test))
  b.onclick=()=>{
    for(const button of nav.children)button.setAttribute('aria-pressed',String(button===b))
