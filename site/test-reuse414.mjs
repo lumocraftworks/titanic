@@ -4,6 +4,10 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 const url=process.argv[2]||pathToFileURL('dist/pages/research/reuse.html').href
 const lines=name=>readFileSync('docs/spaces/'+name+'.csv','utf8').trim().split('\n').slice(1)
+const bunks=readFileSync('docs/spaces/bunk635.csv')
+const published=new URL('bunk635.csv',url)
+const data=published.protocol==='file:'?readFileSync(published):Buffer.from(await (await fetch(published,{signal:AbortSignal.timeout(30000)})).arrayBuffer())
+assert(data.equals(bunks),'Published bunk measurements differ from the register')
 const catalog=lines('reuse414')
 const shipped=lines('savings414')
 const browser=await chromium.launch()

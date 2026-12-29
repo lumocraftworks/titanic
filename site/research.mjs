@@ -109,7 +109,10 @@ writeFileSync(folder+'/reuse.html',readFileSync('site/reuse.html','utf8')
  .replace('/*register*/',()=>JSON.stringify(register).replaceAll('<','\\u003c')))
 
 for(const name of ['tables515','sightlines513','fixed525','dresser533','room538','mid547','lower547','dining555','combined560','forward566','trim572','aft576','rail582','plant587','cabin592','berth599','framing604','firing606','seat614','press619','rim625','case629','bunk635']){
- writeFileSync(folder+'/'+name+'.csv',git('show','HEAD:docs/spaces/'+name+'.csv')+'\n')
+ // The 18,018-row bunk trial exceeds the default child-process buffer.
+ // Preserve the committed bytes and keep the download out of the index.
+ const data=execFileSync('git',['show','HEAD:docs/spaces/'+name+'.csv'],{maxBuffer:32*1024*1024})
+ writeFileSync(folder+'/'+name+'.csv',data)
 }
 const lower=git('show','HEAD:docs/spaces/lower-access.json')
 writeFileSync(folder+'/lower-access.json',lower+'\n')
