@@ -158,12 +158,12 @@ R36-156,E,E,Second class,141.05,148.05,8.98,13.5,144.55,8.98,0.825,0.3896,inferr
 R36-157,E,E,Second class,148.26,152.78,7.52,13.32,150.52,7.52,0.825,0.533,inferred
 R36-158,E,E,Second class,152.78,157.3,7.52,13.32,155.04,7.52,0.825,0.4798,inferred
 R36-159,E,E,Second class,157.3,161.82,7.52,13.32,159.56,7.52,0.825,0.3663,inferred
-R36-160,E,E,Third-class after cabin,165.26,167.89,7.52,12.18,166.575,7.52,0.825,1.2631,inferred
-R36-161,E,E,Third-class after cabin,167.89,170.52,7.52,12.18,169.205,7.52,0.825,1.0983,inferred
-R36-162,E,E,Third-class after cabin,170.52,173.15,7.52,12.18,171.835,7.52,0.825,0.8868,inferred
-R36-163,E,E,Third-class after cabin,173.15,175.78,7.52,12.18,174.465,7.52,0.825,0.6404,inferred
-R36-164,E,E,Third-class after cabin,178.01,180.285,7.52,11.4,179.1475,7.52,0.825,0.9312,inferred
-R36-165,E,E,Third-class after cabin,180.285,182.56,7.52,11.4,181.4225,7.52,0.825,0.6234,inferred
+R36-160,E,E,After starboard cabin bay,165.26,167.89,4.41,12.18,166.575,4.41,0.825,1.2631,inferred
+R36-161,E,E,After starboard cabin bay,167.89,170.52,4.41,12.18,169.205,4.41,0.825,1.0983,inferred
+R36-162,E,E,After starboard cabin bay,170.52,173.15,4.41,12.18,171.835,4.41,0.825,0.8868,inferred
+R36-163,E,E,After starboard cabin bay,173.15,175.78,4.41,12.18,174.465,4.41,0.825,0.6404,inferred
+R36-164,E,E,After starboard cabin bay,178.01,180.285,4.41,11.4,179.1475,4.41,0.825,0.9312,inferred
+R36-165,E,E,After starboard cabin bay,180.285,182.56,4.41,11.4,181.4225,4.41,0.825,0.6234,inferred
 R36-166,F,m,Pantry service bay,109.74,113.21,-13.32,-5.24,111.475,-5.24,0.825,0.58,inferred
 R36-167,F,m,Third-class stewards,113.29,116.575,-13.32,-5.24,114.9325,-5.24,0.825,0.58,inferred
 R36-168,F,m,Third-class stewards,116.575,119.86,-13.32,-5.24,118.2175,-5.24,0.825,0.58,inferred

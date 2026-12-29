@@ -342,7 +342,7 @@ E017,E,Starboard passenger alley 55.9,sampled,E,6.392,61.9
 E018,E,Starboard passenger alley 122.5,sampled,E,6.85,122.657
 E019,E,Starboard passenger alley 123.84,sampled,E,8.31,124.088
 E020,E,Starboard passenger alley 146.8,sampled,E,8.31,146.984
-E021,E,Starboard passenger alley 148.14,sampled,E,6.85,148.307
+E021,E,Starboard passenger alley 148.14,sampled,E,6.85,148.306
 E022,E,Petty officers,sampled,E,-7.231,17.5
 E023,E,Deck crew and mess,sampled,E,-7.285,28.56
 E024,E,Kitchen staff,sampled,E,-7.231,38.56
@@ -393,12 +393,12 @@ E068,E,"After cross passage, lift and class division",sampled,E,-5.78,162.106
 E069,E,Third-class after cabins · port,sampled,E,-6.885,182.21
 E070,E,Working passage aft,sampled,E,-3.7,165.29
 E071,E,Port stair threshold,sampled,k,-2.735,181.42
-E072,E,Starboard stair approach,sampled,E,5.96,181.42
-E073,E,Starboard passenger alley aft,sampled,E,6.85,165.255
-E074,E,Third-class after cabins · starboard,sampled,E,7.76,166.575
+E072,E,Starboard stair threshold,sampled,k,2.744,181.42
+E073,E,Starboard passenger alley aft,sampled,E,3.74,165.343
+E074,E,After starboard cabin bays and No. 4 hatch,sampled,E,4.65,166.575
 E075,E,Third-class after cabins · starboard,sampled,N,4.27,198.767
 E076,E,"Linen, sanitary rooms and hatch trunk",sampled,E,-2.706,170.0
-E077,E,After second-class stair lobby,sampled,k,2.724,181.42
+E077,E,After second-class stair lobby,sampled,k,2.341,181.42
 E078,E,"Hatch trunks, ladders and stores",sampled,p,-1.85,184.73
 E079,E,Third-class stern accommodation · port,sampled,E,-6.884,201.56
 E080,E,Working passage end,sampled,E,-5.054,199.39

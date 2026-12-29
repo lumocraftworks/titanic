@@ -839,7 +839,7 @@ def representative_door(gate,room,port=False,stores=False):
     entry.update(points=[[deck,centre,x,level]],width=.86,
                  grade=f'model · representative {use} entrance inferred')
 for gate145,cabin145 in [(849,137),(850,139),(851,146),(852,151),
-                         (854,154),(855,156),(857,158),(864,163)]:
+                         (854,154),(855,156),(857,158)]:
     representative_door(gate145,cabin145)
 # Of each paired bank the forward door is closer to the retired midpoint.
 for gate149 in range(829,839):
@@ -1891,8 +1891,8 @@ for ident543 in ('E069','E070','E071','E076','E077','E078','E080','E081','E084')
     byid[ident543]['grade']='Plate IV · N and O passage fitted · adjoining divisions and aft return inferred'
 links[1204].update(points=[['E',198.87,-3.36,'E']],grade='model · return aft of No. 6 inferred')
 assert links[178]['id']=='X179'
-links[178].update(points=[['E',LIMITS['O'],-3.36,'E']],
-                  grade='Inquiry count · Plate IV and Payne comparison · centre inferred')
+links[178].update(points=[['E',LIMITS['O'],-3.429,'E']],width=1.2192,
+                  grade='Inquiry count · Payne offset and size · centre and gear fitted')
 for n in (317,318):
     assert links[n-1]['id']==f'X{n}'
     links[n-1]['points'][1][2]=-3.70
@@ -1920,6 +1920,30 @@ assert links[1203]['id']=='X1204'
 links[1203].update(points=[['E',165.10,-3.70,'E']],grade='model · cross passage return inferred')
 assert links[1532]['id']=='X1533'
 links[1532].update(points=[['E',170,-2.90,'E']],spaces=['E070','E076'])
+# 550. Keep the starboard bay and door IDs pending individual partition work.
+fit282(72,(180.76,182.08,2.58,2.90),name='Starboard stair threshold',deck='E')
+fit282(73,(165.1,182.68,3.07,4.41),(180.76,182.08,2.90,3.07),deck='E')
+fit282(76,(165.1,179,-2.90,3.07),deck='E')
+fit282(77,(180.76,182.08,-2.58,2.58),(179,180.76,-2.90,3.07),
+       (182.08,182.68,-2.90,3.07),(182.68,184,-2.90,2.95),deck='E')
+byid['E076']['grade']=byid['E077']['grade']=byid['E070']['grade']
+cabin550=byid['E074']
+cabin550['name']='After starboard cabin bays and No. 4 hatch'
+cabin550['box'][2]=4.41
+for row550 in cabin550['strip']:row550[1]=4.41
+for id550 in ('E072','E073','E074'):
+    byid[id550]['grade']='Plate IV · starboard alley fitted · cabin divisions and class unresolved'
+links[124]['spaces']=['E074' if r=='E073' else r for r in links[124]['spaces']]
+links[176].update(points=[['E',LIMITS['N'],3.74,'E']],grade='Inquiry count · Payne comparison · centre inferred')
+links[863].update(points=[['E',174.465,4.41,'E']],name='After starboard cabin bays',grade='model · R36-163 position inferred')
+representative_door(864,163)
+links[119].update(spaces=['E072','E073'])
+links[866].update(points=[['E',181.42,2.90]],spaces=['E072','E073'])
+links[1096].update(points=[['E',181.42,2.58,'k']],spaces=['E072','E077'],
+                   name='Starboard stair threshold ↔ After second-class stair lobby',grade='model · stair threshold inferred')
+links[1186].update(kind='review',name='Former starboard approach · duplicate of X1221',
+                   grade='superseded · cross passage meets starboard alley here',spaces=['E068','E073'])
+links[1220].update(points=[['E',165.1,3.74,'E']],grade='model · starboard return inferred')
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

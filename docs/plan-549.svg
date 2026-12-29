@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 925" role="img" aria-labelledby="title desc">
+<title id="title">No. 5 refrigerated cargo, aft end of Orlop</title>
+<desc id="desc">The proposed shaft and lining occupy the port end. The revised panel runs to starboard. A trial walking path moves inboard before crossing the hold. Below, the beam and end wall constrain a proposed 700 mm steel casing.</desc>
+<defs>
+ <marker id="arrow" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#00766d"/></marker>
+</defs>
+<rect width="1180" height="925" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193845">
+ <text x="50" y="45" font-size="28" font-weight="700">549   /   A clear bay beside the refrigerated cargo</text>
+ <text x="50" y="78">Orlop plan   ·   Aft above, port left   ·   Stations in metres from the forecastle break   ·   104 px/m</text>
+ <g transform="translate(0 34)">
+ <path d="M88 100H1091M590 90V480" stroke="#55737a" stroke-dasharray="6 4" stroke-width="2"/>
+ <path d="M88 108H435M1065 108H1091" stroke="#55737a" stroke-width="5"/>
+ <path d="M88 91H1091" stroke="#193845" stroke-width="3"/>
+ <text x="88" y="79">O   194.0836</text><text x="705" y="79">Revised backing   6.051 m</text>
+ <rect x="435.5" y="100" width="629.3" height="24.75" fill="#bad4da" stroke="#365c68"/>
+ <path d="M450 114H1053M450 121H1053" stroke="#063c53" stroke-width="3"/>
+ <rect x="301.9" y="100" width="112.4" height="95.7" fill="#f0d9b8" stroke="#96642d" stroke-width="2" stroke-dasharray="5 3"/>
+ <rect x="321.7" y="103.1" width="72.8" height="72.8" fill="#faf8ef" stroke="#96642d" stroke-width="2"/>
+ <path d="M74 179H1105" stroke="#55737a" stroke-width="1.7" stroke-dasharray="7 5"/>
+ <path d="M403 470V282H453V156H777V467" fill="none" stroke="#00766d" stroke-width="5" marker-end="url(#arrow)"/>
+ <path d="M403 282V156H453" fill="none" stroke="#a34425" stroke-width="2.5" stroke-dasharray="6 4"/>
+ <text x="76" y="138">Proposed steel trunk</text>
+ <path d="M255 133H353M215 227H290L309 189" fill="none" stroke="#96642d" stroke-width="1.5"/>
+ <text x="76" y="233">Trial insulation</text>
+ <text x="792" y="161" fill="#00766d">193.46   ·   cross the hold</text>
+ <text x="792" y="203">Last beam aft edge   193.2402</text>
+ <text x="76" y="314" fill="#a34425">Current route through trial lining</text>
+ <path d="M335 298L403 247" fill="none" stroke="#a34425"/>
+ <text x="466" y="277" fill="#00766d">192.25</text><text x="466" y="301" fill="#00766d">Trial turn</text>
+ <text x="633" y="368" fill="#00766d">1.80 m stbd</text>
+ <text x="284" y="368" fill="#00766d">1.80 m port</text>
+ <text x="610" y="455">Centreline</text>
+ <text x="810" y="376">Clear beyond the shoulder</text><text x="810" y="404" font-size="23" font-weight="700">92 mm minimum</text>
+ <path d="M76 417H180" stroke="#193845" stroke-width="5"/><text x="76" y="445">1 metre</text>
+ <path d="M303 417H877V473H303Z" stroke="#55737a" stroke-dasharray="5 5" fill="none"/>
+ <text x="83" y="473">No. 5 hatch estimate</text>
+ </g>
+ <path d="M50 540H1130" stroke="#809995"/>
+ <text x="50" y="581" font-size="22" font-weight="700">Beam to end wall   /   longitudinal detail at 2.23 m port</text>
+ <text x="50" y="614">Forward left   ·   880 px/m along ship   ·   No opening has been cut</text>
+ <rect x="184" y="660" width="67" height="109" fill="#b7cecf" stroke="#496670"/>
+ <rect x="277" y="660" width="616" height="109" fill="#f0d9b8" stroke="#96642d" stroke-dasharray="6 4" stroke-width="2"/>
+ <rect x="919" y="660" width="72" height="109" fill="#b7cecf" stroke="#496670"/>
+ <g text-anchor="middle">
+  <text x="217" y="721">Beam</text><text x="585" y="705" font-size="23" font-weight="700">700 mm trial</text><text x="585" y="735">193.27 – 193.97</text>
+  <text x="955" y="721">Wall</text><text x="263" y="651">29.8 mm</text><text x="906" y="651">30 mm</text>
+  <text x="228" y="797">193.2402</text><text x="948" y="797">194.00</text>
+ </g>
+ <path d="M206 806V822H910V806" fill="none" stroke="#a34425" stroke-width="2.5"/>
+ <text x="206" y="849" fill="#a34425">800 mm trial at 193.59 overlaps the last beam</text>
+ <text x="50" y="895">Source controls   ·   1911 Plate V and inquiry exhibit 14b   ·   Tube arrangement and casing dimensions remain estimates</text>
+</g></svg>

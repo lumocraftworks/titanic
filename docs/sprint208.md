@@ -1,5 +1,7 @@
 # Study 208 · Inside the refrigerated cargo chamber
 
+**Later work.** [Study 549](sprint549.md) adjusts both aft returns to a narrower cooling panel. The forward door, hatch recess and raised overhead remain as before.
+
 **Subsequent finding.** [Study 520](sprint520.md) cuts a low door through both forward skins. The shoulders and head retain the insulation.
 
 ## What the evidence places

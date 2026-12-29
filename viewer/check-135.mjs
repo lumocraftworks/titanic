@@ -33,7 +33,7 @@ try{
    const [,,k,,...vals]=rows.find(t=>t.startsWith('R36-'+id+',')).split(',')
    const [a,b,l,r,s,x]=vals.map(Number),hand=Math.sign(x),wide=r-l>3&&![125,126,127].includes(id)
    const door=doors.leaves.find(t=>t.level===k&&Math.hypot(t.x-x,t.s-s)<.001)
-   assert.equal(door.label,'E Deck · Third-class after cabin')
+   assert.equal(door.label,hand<0?'E Deck · Third-class after cabin':'E Deck · After starboard cabin bay')
    const inside=([K,X,S])=>K===k&&X>l&&X<r&&S>a&&S<b
    const bunks=nav.thirdBerths59.filter(inside),wash=nav.thirdWash59.filter(inside)
    assert.equal(bunks.length,wide?2:1)
@@ -73,7 +73,7 @@ try{
      hit('ThirdWash59.chalk',X-hand*.218,S+.203,H+.91,0,0,-1,.14)
    }
    for(const speed of [1,3,6]){
-     const lane=hand<0?(s<189.21?-3.70:-3.36):6.85
+     const lane=hand<0?(s<189.21?-3.70:-3.36):3.74
      const p={x:lane,y:-s,level:k}
      function go(X,S=s){
        const dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),steps=Math.ceil(time*30)

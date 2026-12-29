@@ -72,10 +72,10 @@ def fit(q,nav,batches,deck):
     for inner,x,a,b in branches(q):
         if inner not in ('w','k','N') or b-a>2:continue
         code={'w':862,'k':866+int(x>0),'N':871}[inner]
-        # The shortened port approach at N leaves no room for the leaf
-        # in the working passage. Swing into the stair lobby (fitted).
+        # The two narrow approaches at N leave no room for the leaves
+        # in the alleys. Swing into the stair lobby (fitted).
         opening(code,(inner,(a+b)/2,x,b-a,'Stewards’ stair' if inner=='w' else 'After stair lobby','x'),
-                toward=1 if x>0 or code==866 else -1,h=2.04)
+                toward=-1 if code==867 else 1 if x>0 or code==866 else -1,h=2.04)
         leaves[-1]['across']='E'
     for j,side in enumerate((-1,1)):
         _,end,x,w=q.court

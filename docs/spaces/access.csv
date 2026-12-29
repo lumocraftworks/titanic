@@ -243,8 +243,8 @@ X118,threshold,Passage transfer,model,1.2199999999999989,E055,1,E,61.9,4.27,e
 X118,threshold,Passage transfer,model,1.2199999999999989,E055,2,E,61.9,4.37,e
 X119,threshold,Passage transfer,model,2.7432000000000016,E068,1,E,163.32,2.85,k
 X119,threshold,Passage transfer,model,2.7432000000000016,E068,2,E,163.32,2.95,k
-X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,1,E,181.42,2.85,k
-X120,threshold,Passage transfer,model,1.3199999999999932,E077 E072,2,E,181.42,2.95,k
+X120,threshold,Passage transfer,model,1.3199999999999932,E072 E073,1,E,181.42,2.85,k
+X120,threshold,Passage transfer,model,1.3199999999999932,E072 E073,2,E,181.42,2.95,k
 X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G071 Orlop002,1,B,-13.75,0,
 X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G071 Orlop002,2,C,-13.75,0,
 X121,hatch,No. 1,mouth modeled · lower reach inferred,4.2672,B001 C360 D072 E113 F084 G071 Orlop002,3,D,-13.75,0,
@@ -271,13 +271,13 @@ X124,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B045 C
 X124,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B045 C059 D093 E069 F061 G055 Orlop022,5,F,176.8906,-7.4916,
 X124,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B045 C059 D093 E069 F061 G055 Orlop022,6,G,176.8906,-7.4916,
 X124,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B045 C059 D093 E069 F061 G055 Orlop022,7,Orlop,176.8906,-7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,1,B,176.8906,7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,2,C,176.8906,7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,3,D,176.8906,7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,4,E,176.8906,7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,5,F,176.8906,7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,6,G,176.8906,7.4916,
-X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E073 F062 G057 Orlop024,7,Orlop,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,1,B,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,2,C,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,3,D,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,4,E,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,5,F,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,6,G,176.8906,7.4916,
+X125,hatch,No. 4,mouth modeled · lower reach inferred,2.7432000000000003,B046 C061 D094 E074 F062 G057 Orlop024,7,Orlop,176.8906,7.4916,
 X126,hatch,No. 5,mouth modeled · lower reach inferred,5.486400000000001,C068 D054 E078 F068 G062 Orlop025,1,C,189.1188,0,
 X126,hatch,No. 5,mouth modeled · lower reach inferred,5.486400000000001,C068 D054 E078 F068 G062 Orlop025,2,D,189.1188,0,
 X126,hatch,No. 5,mouth modeled · lower reach inferred,5.486400000000001,C068 D054 E078 F068 G062 Orlop025,3,E,189.1188,0,
@@ -358,9 +358,9 @@ X173,bulkhead,N bulkhead,model · published offset · raised opening inferred,0.
 X174,bulkhead,N bulkhead,Inquiry · N refrigerator door · secondary dimensions · hand and pocket fitted,0.9144,Orlop022 Orlop025,1,Orlop,177.6244,-1.2192,AftStore
 X175,bulkhead,N bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F059 F064,1,F,177.6244,-3.7338,l
 X176,bulkhead,N bulkhead,Inquiry count · Plate IV passage · Payne width · centre and gear inferred,1.3716,E070,1,E,177.6244,-3.7,E
-X177,bulkhead,N bulkhead,count documented · passage centre inferred,,E073,1,E,177.6244,6.85,E
+X177,bulkhead,N bulkhead,Inquiry count · Payne comparison · centre inferred,,E073,1,E,177.6244,3.74,E
 X178,bulkhead,O bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold021,1,Hold,194.0836,2.2987,ER
-X179,bulkhead,O bulkhead,Inquiry count · Plate IV and Payne comparison · centre inferred,,E070,1,E,194.0836,-3.36,E
+X179,bulkhead,O bulkhead,Inquiry count · Payne offset and size · centre and gear fitted,1.2192,E070,1,E,194.0836,-3.429,E
 X180,bulkhead,D second tunnel closure,model · documented pair · fit inferred,0.96,Hold005 Hold006,1,Hold,24.9196,0,Pipe
 X181,flight,Mail stair,model · comparative plate · fit inferred,1.12,F010 G014,1,F,14.02,6,f
 X181,flight,Mail stair,model · comparative plate · fit inferred,1.12,F010 G014,2,G,16.96,6,g
@@ -1187,10 +1187,10 @@ X860,door,Dining stair landing,model,,E057 E011,1,E,91.905,-4.4846,
 X861,door,Dining stair landing,model,,E057 E011,1,E,97.095,-4.4846,
 X862,door,Stewards’ stair foot,model,,E059 E011,1,E,115.8344,-4.4846,
 X863,door,Third-class after cabins · port,model · R36-122 position inferred,,E069 E070,1,E,182.21,-4.5,
-X864,door,Third-class after cabins · starboard,model · representative cabin entrance inferred,0.86,E074 E073,1,E,174.465,7.52,E
+X864,door,After starboard cabin bays,model · representative cabin entrance inferred,0.86,E074 E073,1,E,174.465,4.41,E
 X865,door,Third-class after cabins · starboard,inferred,,E075 E078,1,E,190.82,2.95,
 X866,door,After second-class stair lobby,model,,E070 E071,1,E,181.42,-2.9,
-X867,door,After second-class stair lobby,model,,E077 E072,1,E,181.42,2.95,
+X867,door,After second-class stair lobby,model,,E072 E073,1,E,181.42,2.9,
 X868,door,Third-class stern accommodation · port,inferred,,E079 E080,1,E,201.335,-6.7,
 X869,door,Third-class stern accommodation · port,inferred,,E082 E084,1,E,206.515,-3.72,
 X870,door,Third-class stern accommodation · starboard,inferred,,E083 E084,1,E,204.14,3.72,
@@ -1420,7 +1420,7 @@ X1093,review,Working passage · duplicate approach to X1529,superseded midpoint 
 X1094,review,Former service estimate · solid wall beside E-12,White Star 004 · use individual entrance X1779,,E016 E109,1,E,34.71,6.18,
 X1095,open edge,Longitudinal alley · port ↔ Landing and sanitary spaces 158.4,model · landing approach inferred,,F059 F063,1,F,163.32,-2.95,l
 X1096,open edge,Longitudinal alley · starboard ↔ Landing and sanitary spaces 158.4,model · landing approach inferred,,F060 F063,1,F,163.32,2.95,l
-X1097,open edge,Starboard stair approach ↔ Starboard passenger alley aft,model · passage approach inferred,,E072 E073,1,E,181.42,6.18,E
+X1097,open edge,Starboard stair threshold ↔ After second-class stair lobby,model · stair threshold inferred,,E072 E077,1,E,181.42,2.58,k
 X1098,open edge,Longitudinal alley · port ↔ Landing and sanitary spaces 194.1,inferred · circulation study,,F069 F073,1,F,202.7704,-2.95,
 X1099,open edge,Longitudinal alley · starboard ↔ Landing and sanitary spaces 194.1,inferred · circulation study,,F070 F073,1,F,202.7704,2.95,
 X1100,open edge,Longitudinal alley · port ↔ After landing and hatch access,inferred · circulation study,,G063 G067,1,G,202.7704,-2.95,
@@ -1510,7 +1510,7 @@ X1183,open edge,Second-class promenade · port ↔ Stores hatches and well appro
 X1184,open edge,Second-class promenade · starboard ↔ Stores hatches and well approach · starboard,inferred · circulation study,,B042 B046,1,B,175.6928,11.3145,
 X1185,open edge,Port walk · Lounge crown forward ↔ Port walk · Lounge bays and compass station,inferred · circulation study,,Boat045 Boat048,1,Boat,90.9,-11.49,
 X1186,open edge,Starboard walk · Lounge crown forward ↔ Starboard walk · Lounge bays and compass station,inferred · circulation study,,Boat047 Boat050,1,Boat,90.9,11.49,
-X1187,open edge,"After cross passage, lift and class division ↔ Starboard stair approach",inferred · circulation study,,E068 E072,1,E,165.1,4.565,
+X1187,review,Former starboard approach · duplicate of X1221,superseded · cross passage meets starboard alley here,,E068 E073,1,E,165.1,4.565,
 X1188,review,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E012 E063,1,E,125.0908,-5.8646,
 X1189,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,,E014 E064,1,E,146.8,-5.8646,
 X1190,open edge,Class division lobby · port ↔ Second-class lift and turn,inferred · circulation study,,C054 C056,1,C,159.1775,-3.06,
@@ -1544,7 +1544,7 @@ X1217,open edge,Starboard passenger alley 122.5 ↔ Starboard passenger alley 12
 X1218,open edge,Starboard passenger alley 123.84 ↔ Starboard passenger alley 146.8,inferred · circulation study,,E019 E020,1,E,146.8,8.31,
 X1219,open edge,Starboard passenger alley 146.8 ↔ Starboard passenger alley 148.14,inferred · circulation study,,E020 E021,1,E,148.14,6.85,
 X1220,open edge,"Starboard passenger alley 148.14 ↔ After cross passage, lift and class division",inferred · circulation study,,E021 E068,1,E,161.95,6.85,
-X1221,open edge,"After cross passage, lift and class division ↔ Starboard passenger alley aft",inferred · circulation study,,E068 E073,1,E,165.1,6.85,
+X1221,open edge,"After cross passage, lift and class division ↔ Starboard passenger alley aft",model · starboard return inferred,,E068 E073,1,E,165.1,3.74,E
 X1222,door,Baize door · port,model · 14b forward cabins · fit inferred,1.005,B006 B011,1,B,50.68,-3.71,B
 X1223,door,Baize door · starboard,model · 14b forward cabins · fit inferred,1.005,B007 B011,1,B,50.68,3.71,B
 X1224,door,After baize door · port,model · B Deck exhibit 14b · fit inferred,1.1039999999999999,B022 B032,1,B,129.0,-3.96,B

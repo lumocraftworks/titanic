@@ -203,7 +203,8 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold019')components.push('S132 · ten main poles per dynamo · interpole count inferred')
    const passage133=['E011','E017','E013','E019','E015','E021','E070','E073'].includes(id)
    if(passage133)flags.push('S133 · bulkhead count documented · transverse position inferred')
-   if(type==='Room'&&name==='Third-class after cabin'){
+   if(type==='Room'&&name==='After starboard cabin bay')flags.push('S550 · placeholder boundaries, class and berth allocations unresolved')
+   if(type==='Room'&&['Third-class after cabin','After starboard cabin bay'].includes(name)){
      components.push('S135 · '+(['R36-125','R36-126','R36-127'].includes(id)?'heads aft inferred · basin unknown':'heads outboard inferred · washstand comparative'))
      if(id==='R36-127')flags.push('153 mm outer margin · framing unresolved')
    }
@@ -265,6 +266,8 @@ export function progress(rows,atlas,csv,add){
    const cover546=['C011','Hold003','Orlop003'].includes(id)
    if(refit545)flags.push('S545 · port passage fitted through O · return aft of No. 6 estimated')
    if(id==='E070')flags.push('S544 · port slide at N · door count documented · centre and gear fitted')
+   if(id==='E070')flags.push('S551 · port slide at O · secondary dimensions and fitted gear')
+   if(id==='Hold020')flags.push('S549 · brine bank adjusted · shaft escape remains isolated')
    if(cover546)flags.push('S546 · No. 2 weather cover · ventilated sides · lower access unresolved')
    const shaft540=['Hold020','Hold019','E070'].includes(id)
    const cargo541=['Lower002','Hold003'].includes(id)
@@ -610,6 +613,9 @@ export function progress(rows,atlas,csv,add){
    if(refit543)studies.push('S542','S543')
    if(id==='E070')studies.push('S544')
    if(refit545)studies.push('S545')
+   if(id==='E070')studies.push('S551')
+   if(id==='Hold020')studies.push('S549')
+   if(['E072','E073','E074'].includes(id)||name==='After starboard cabin bay')studies.push('S550')
    if(cover546)studies.push('S546')
    if(shaft540)studies.push('S540')
    if(cargo541)studies.push('S541')

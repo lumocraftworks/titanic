@@ -10,7 +10,8 @@ import {doorSystem} from './doors.js'
 import {hinge,beyond,measure} from './fixture-audit.mjs'
 
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
-const cabin=/third-class.*(cabin|berth|room|pair)/i
+// Retain the six provisional bays in the mechanical checks.
+const cabin=/third-class.*(cabin|berth|room|pair)|After starboard cabin bay/i
 const census=nav.lowerRooms.flatMap(([k,,,,,label],i)=>cabin.test(label)?[i+1]:[])
 const aft=new Set([...nav.rooms370,...nav.rooms374].map(([label])=>label))
 const doors=sys.leaves.filter(d=>cabin.test(d.label)&&['LowerLeaf','TandemLeaf331'].includes(d.family))

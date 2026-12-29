@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 775" role="img" aria-labelledby="title desc">
+<title id="title">The hull at bulkhead O on E Deck</title>
+<desc id="desc">At station 194.084 m the port shell is 10.04 m from the centreline at the edge of E Deck. Two readings of a modern section diagram suggest 10.30 or 10.42 m. The printed deck plan reaches 11.37 m. It would put E slightly outside the present D Deck edge above it.</desc>
+
+<rect width="1220" height="775" fill="#faf9f3"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#19384a" text-anchor="start" font-weight="700" x="38" y="48">How wide was E Deck at bulkhead O?</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" x="38" y="83">Study 548 · Station 194.084 m aft of the forecastle break · All distances in metres · No change to the hull</text>
+<path fill="none" stroke="#ced3cd" stroke-width="1.2" stroke-dasharray="4 5" d="M521 114V670"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#19384a" text-anchor="start" font-weight="650" x="38" y="133">Port side of the exported model</text>
+<!-- A transverse slice of the exported shell. Scale 40 units per metre on both axes. -->
+<path fill="none" stroke="#ced3cd" stroke-width="1.2" stroke-dasharray="4 5" d="M110 210H430M110 290H430M110 370H430M110 450H430M110 530H430M190 170V610M270 170V610M350 170V610M430 170V610"/>
+<path fill="none" stroke="#19384a" stroke-width="1.7" d="M110 170V610H430"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" x="98" y="215">18</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" x="98" y="295">16</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" x="98" y="375">14</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" x="98" y="455">12</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" x="98" y="535">10</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" x="98" y="615">8</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" transform="translate(47 390) rotate(-90)">Height above keel</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="110" y="634">6</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="190" y="634">8</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="270" y="634">10</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="350" y="634">12</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="430" y="634">14</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="270" y="664">Distance from centreline</text>
+<path fill="none" stroke="#21799c" stroke-width="1.7" stroke-dasharray="9 5" d="M110 508.36H430"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="253" y="499">Load waterline</text>
+<path fill="none" stroke="#19384a" stroke-width="1.7" d="M110 235H323M110 344H272M110 447.6H227M110 545H177"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="124" y="228">D</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="124" y="336">E</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="124" y="439">F</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="124" y="537">G</text>
+<path fill="none" stroke="#19384a" stroke-width="4" d="M142 610L148 600L152 590L157 580L161 570L167 560L173 550L180 540L186 530L192 520L198 510L203 500L208 490L212 480L217 470L221 460L226 450L230 440L234 430L239 420L243 410L247 400L252 390L256 380L260 370L265 360L269 350L274 340L278 330L283 320L288 310L293 300L298 290L303 280L307 270L312 260L316 250L321 240L325 230L330 220L334 210L339 200L343 190L348 180L353 170"/>
+<circle cx="323" cy="235" r="5" fill="#19384a"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="336" y="241">11.33</text>
+<path fill="none" stroke="#984422" stroke-width="2" d="M272 344H325M325 337V351"/>
+<circle cx="272" cy="344" r="6" fill="#19384a"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="end" font-weight="650" x="260" y="336">10.04</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#984422" text-anchor="start" font-weight="650" x="335" y="340">11.37</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="335" y="361">Plan edge</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="335" y="381">at E height</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="21" fill="#19384a" text-anchor="start" font-weight="650" x="559" y="133">Four readings of the same half-width</text>
+<!-- Axis 9.75 to 11.75 m, 260 units per metre. -->
+<path fill="none" stroke="#ced3cd" stroke-width="1.2" stroke-dasharray="4 5" d="M681 184V544M811 184V544M941 184V544M1071 184V544"/>
+<path fill="none" stroke="#19384a" stroke-width="1.7" d="M616 544H1136M681 538V550M811 538V550M941 538V550M1071 538V550"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="681" y="571">10.0</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="811" y="571">10.5</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="941" y="571">11.0</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="middle" x="1071" y="571">11.5</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="560" y="188">Export at the edge of E Deck</text>
+<circle cx="691.4" cy="217" r="7" fill="#19384a"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="710" y="223">10.04</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="560" y="270">Body diagram · Calibrated from the blue waterline</text>
+<path fill="none" stroke="#076653" stroke-width="5" stroke-linecap="round" d="M676.8 298H839.6"/><circle fill="#076653" stroke="#faf9f3" stroke-width="2" cx="757.8" cy="298" r="8"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#076653" text-anchor="start" font-weight="650" x="875" y="304">10.30</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="945" y="304">9.98 to 10.61</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="560" y="358">Body diagram · Read at the 48 ft grid line</text>
+<path fill="none" stroke="#076653" stroke-width="5" stroke-linecap="round" d="M708.8 386H870.5"/><circle fill="#076653" stroke="#faf9f3" stroke-width="2" cx="789.2" cy="386" r="8"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#076653" text-anchor="start" font-weight="650" x="887" y="392">10.42</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="957" y="392">10.11 to 10.73</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" font-weight="650" x="560" y="449">1911 deck arrangement · Outer printed stroke</text>
+<path fill="none" stroke="#984422" stroke-width="2" d="M1037.7 468V490M1026.7 479H1048.7"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#984422" text-anchor="end" font-weight="650" x="1016" y="485">11.37</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" x="560" y="612">The bars test reading and alignment errors in one diagram.</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" x="560" y="640">Only the first interval includes the current hull. Neither reaches</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="16" fill="#19384a" text-anchor="start" x="560" y="665">the outer line on the deck plan.</text>
+<path fill="none" stroke="#ced3cd" stroke-width="1.2" stroke-dasharray="4 5" d="M38 693H1182"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="38" y="723">Measurements from Halpern, Appendix B, and The Shipbuilder, Plate IV. The deck plan does not identify the height of its perimeter line.</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" font-size="14" fill="#19384a" text-anchor="start" x="38" y="748">The profile uses a section of the exported model. The bars represent sensitivity to ±10 pixels on each of four readings and a ±0.5 m shift in station.</text>
+</svg>

@@ -54,7 +54,7 @@ for(const {id,top} of escapes){
  for(const speed of [1,3,6]){
    // Start each tour with L and N shut. As in main.js the guide must wait for
    // the slide, without opening the door in the opposite passage.
-   const gates=sys.leaves.filter(d=>d.gate512||d.gate544)
+   const gates=sys.leaves.filter(d=>d.gate512||d.gate544||d.gate551)
    for(const d of gates)sys.set(d,false)
    sys.advance(1)
    const path=workingPassage(top),pos={...top}
@@ -65,7 +65,7 @@ for(const {id,top} of escapes){
      assert(!result.blocked,JSON.stringify({id,pos,speed,next:path[0]}))
    }
    assert.equal(path.length,0,id)
-   assert.deepEqual(gates.filter(d=>d.progress===1).map(d=>d.gate512||d.gate544),-top.y>177.7394?['X167','X176']:-top.y>148.1?['X167']:[],id)
+   assert.deepEqual(gates.filter(d=>d.progress===1).map(d=>d.gate512||d.gate544||d.gate551),-top.y>194.1986?['X167','X176','X179']:-top.y>177.7394?['X167','X176']:-top.y>148.1?['X167']:[],id)
    assert.equal(escapeAt(pos)?.row.id,'ESCAPESTAIR')
  }
 }

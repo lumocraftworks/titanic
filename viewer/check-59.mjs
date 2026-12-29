@@ -4,7 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Vector3} from 'three'
 import {nav,clear,floor,views,shortcuts} from './walk.js'
 
-const rooms=nav.lowerRooms.filter(row=>/ · Third-class (after cabin|forward berths|cabin)$/.test(row[5])||['f','g'].includes(row[0])&&row[5].endsWith(' · Forward third-class cabin'))
+const rooms=nav.lowerRooms.filter(row=>row[5]==='E Deck · After starboard cabin bay'||/ · Third-class (after cabin|forward berths|cabin)$/.test(row[5])||['f','g'].includes(row[0])&&row[5].endsWith(' · Forward third-class cabin'))
 const [,startX,startY,,,level]=views[shortcuts.indexOf('BERTH59')]
 assert(clear(startX,startY,level))
 assert(nav.thirdWash59.some(([k,x,s])=>k===level&&x>startX&&Math.abs(startY+s)<.01))

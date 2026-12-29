@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520">
+<title>Port E Deck door X179 at O. Fitted plan, aft upwards.</title>
+<rect width="940" height="520" fill="#faf7ef"/>
+<g font-family="sans-serif" fill="#193749">
+<text x="44" y="51" font-size="29" font-weight="bold">E Deck · one opening at O</text>
+<text x="44" y="83" font-size="18">Looking aft ↑    ·    centreline to the left    ·    port to the right</text>
+<g transform="translate(10,0)" stroke="#193749" stroke-width="2">
+<!-- 200 px per metre. x origin at 0.8 m to port. -->
+<path d="M352 119v110m0 52v154M672 119v316" stroke-width="16"/>
+<path d="M74 222H352M74 222v65h278M352 274h52m244 0h24" fill="none" stroke-width="12"/>
+<path d="M512 119v316" stroke-dasharray="6 7"/>
+<path d="M526 284v151" stroke="#ad582a" stroke-dasharray="4 5"/>
+<rect x="397" y="246" width="258" height="12" fill="#ad582a" stroke="none"/>
+<rect x="127" y="246" width="258" height="12" fill="#14736f" stroke="none"/>
+<path d="M528 206H253l12 -9m-12 9 12 9" fill="none" stroke="#14736f" stroke-width="3"/>
+<path d="M404 328h244m-244 -8v16m244 -16v16" stroke="#ad582a"/>
+<rect x="216" y="303" width="140" height="140" fill="#eae3d3" stroke-dasharray="6 4"/>
+</g>
+<g font-size="17">
+<text x="88" y="164" fill="#14736f">Open · 1.351 m travel</text>
+<text x="718" y="259" fill="#ad582a">Closed plate</text>
+<text x="718" y="284">Bulkhead O</text>
+<text x="718" y="310">194.084 m</text>
+<text x="420" y="365">1.219 m</text>
+<text x="239" y="360">Trial shaft</text>
+<text x="239" y="385">below E</text>
+<text x="239" y="410">No cut</text>
+<text x="44" y="485">Passage axis 3.360 m to port</text>
+<text x="425" y="485" fill="#ad582a">Door centre 3.429 m to port · fitted</text>
+</g></g></svg>

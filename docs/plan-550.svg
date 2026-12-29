@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1220" role="img" aria-labelledby="title desc">
+<title id="title">The starboard alley at bulkhead N and the cabins still to reconcile</title>
+<desc id="desc">Forward is left. The first diagram shows the new alley and six temporary bays. Below it a reading of Shipbuilder Plate IV shows two groups of four rooms forward of the hatch and three rooms abaft it. Each number in the lower plan is a berth count.</desc>
+<rect width="1080" height="1220" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#163c4c">
+ <text x="48" y="46" letter-spacing="3" font-size="15">550   /   E DECK   •   STARBOARD   •   FORWARD TO LEFT</text>
+ <text x="48" y="96" font-family="Georgia,serif" font-size="37">A passage and two different cabin layouts</text>
+ <path d="M48 119H1032" stroke="#bdc3bc"/>
+ <text x="48" y="160" font-size="21" font-weight="600">Model   /   Six provisional bays, 24 places</text>
+ <text x="1032" y="158" text-anchor="end">42 units per metre</text>
+ <!-- Origin x=100 at s163, y=214 at x+3.00 -->
+ <g fill="#d7eae5">
+  <path d="M48 214H171V217H927V273H171V600H56V404H48Z"/>
+  <rect x="846" y="185" width="55" height="54"/>
+ </g>
+ <g fill="#e6e2d6" stroke="#657884" stroke-width="2">
+  <path d="M195 273H637V600H195ZM305 273V600M416 273V600M526 273V600"/>
+  <path d="M730 273H922V567H730ZM826 273V567"/>
+ </g>
+ <path d="M48 376H171V245H874V183" fill="none" stroke="#007469" stroke-width="4" stroke-linejoin="round"/>
+ <text x="426" y="251" text-anchor="middle" fill="#faf8ef" stroke="#d7eae5" stroke-width="8">3.74 m to starboard</text>
+ <text x="426" y="251" text-anchor="middle" fill="#00665c">3.74 m to starboard</text>
+ <path d="M845 210V160" stroke="#163c4c" stroke-width="3" transform="translate(0 17) scale(1 .92)"/>
+ <path d="M895 210A50 50 0 0 0 845 160" fill="none" stroke="#657884" stroke-dasharray="4 4" transform="translate(0 17) scale(1 .92)"/>
+ <text x="834" y="200" text-anchor="end">X867</text>
+ <text x="967" y="223" text-anchor="middle">Stair</text>
+ <text x="111" y="475" text-anchor="middle" transform="rotate(-90 111 475)">Cross passage</text>
+ <g text-anchor="middle" font-weight="600">
+  <text x="250" y="332">160</text><text x="361" y="332">161</text>
+  <text x="471" y="332">162</text><text x="582" y="332">163</text>
+  <text x="778" y="332">164</text><text x="874" y="332">165</text>
+ </g>
+ <rect x="642" y="345" width="83" height="115" fill="#f0d9c2" stroke="#a34825"/>
+ <text x="684" y="409" text-anchor="middle">No. 4</text>
+ <path d="M195 376H922" stroke="#a34825" stroke-width="2" stroke-dasharray="8 6"/>
+ <text x="416" y="408" text-anchor="middle" fill="#994523">Former alley at 6.85 m</text>
+ <path d="M714 202V604" stroke="#8c532b" stroke-dasharray="4 4"/>
+ <text x="714" y="193" text-anchor="middle" fill="#8c532b">N</text>
+ <g fill="#007469">
+  <circle cx="250" cy="273" r="5"/><circle cx="361" cy="273" r="5"/>
+  <circle cx="471" cy="273" r="5"/><circle cx="582" cy="273" r="5"/>
+  <circle cx="778" cy="273" r="5"/><circle cx="874" cy="273" r="5"/>
+ </g>
+ <text x="48" y="638">Dots mark the six fitted entrances. The numbers above are model IDs in the R36 series.</text>
+ <path d="M48 659H1032" stroke="#bdc3bc"/>
+ <text x="48" y="698" font-size="21" font-weight="600">Plate IV   /   Eleven rooms, 36 places</text>
+ <!-- IV crop from local (1260,551), scale 42×16.4592/639, centre row 28. -->
+ <g transform="translate(1151.3 562) scale(-1.08184 1.08184)" stroke="#426173" stroke-width="1.9" fill="#e6e2d6" stroke-linejoin="round">
+  <path d="M862 145H225V506H259V198H498V266H523V198H680V529H712V198H862Z" fill="#d7eae5" stroke="none"/>
+  <path d="M862 198H712V316H862ZM795 198V316"/>
+  <path d="M862 316H712V531L862 537ZM712 402H818V445L846 498V536"/>
+  <path d="M680 198H523V316H680ZM610 198V316"/>
+  <path d="M680 316H523V521L680 531ZM680 402H577V442L560 493V524"/>
+  <path d="M498 198H409V509L523 521V266H498Z" fill="#f0d9c2"/>
+  <path d="M409 316H523V399H409Z" fill="#edc59d"/>
+  <path d="M409 201H259V500L409 509ZM409 287H259M259 386H357V425L382 467V506"/>
+ </g>
+ <g font-size="23" font-weight="600" text-anchor="middle">
+  <text x="255" y="851">2</text><text x="335" y="851">2</text>
+  <text x="300" y="958">4</text><text x="319" y="1076">4</text>
+  <text x="454" y="851">2</text><text x="541" y="851">2</text>
+  <text x="502" y="958">4</text><text x="470" y="1076">4</text>
+  <text x="789" y="836">4</text><text x="789" y="934">4</text><text x="819" y="1055">4</text>
+ </g>
+ <g font-size="16" text-anchor="middle">
+  <text x="651" y="954">No. 4</text>
+  <text x="651" y="1061">Stores</text><text x="651" y="1083">entrance</text>
+  <text x="393" y="775" fill="#00665c">Starboard alley</text>
+ </g>
+ <path d="M714 738V1123" stroke="#8c532b" stroke-dasharray="4 4"/>
+ <text x="714" y="730" text-anchor="middle" fill="#8c532b">N</text>
+ <text x="48" y="1160">Each number below the alley gives places in a room. Gaps show transverse passages.</text>
+ <text x="48" y="1189">This comparison omits door swings. The printed places do not establish each cabin’s class.</text>
+</g>
+</svg>

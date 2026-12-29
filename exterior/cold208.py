@@ -1,5 +1,6 @@
 """No. 5 inner lining. A trial section from Walker, not yard scantlings."""
 from bisect import bisect_right
+from math import pi,sin
 from fittings import Parts
 
 INSET=.60       # from the foot of the section, including the frame
@@ -9,6 +10,16 @@ PACK=6*.0254
 WALL=PACK+2*SKIN
 SOFFIT=2.155
 HIGH=2.35
+
+# 549. Leave the port end free for testing a sealed shaft casing.
+# Keep study 165's tube length per circuit including all 12-chord returns.
+CENTRE=1.54
+RUNS=8
+PITCH=1.925/(2*RUNS-1)
+TURN=24*sin(pi/24)
+REACH=(12*3.32+TURN*(5*.175-(RUNS-1)*PITCH))/(2*RUNS)
+HALF=REACH+.54
+LEFT,RIGHT=CENTRE-HALF,CENTRE+HALF
 
 def fit(t,nav,k,stations,sections,H,u,v,r):
     a,b=stations[0],stations[-1]
@@ -24,7 +35,7 @@ def fit(t,nav,k,stations,sections,H,u,v,r):
     end=b-.081
     rise=b-.46
     fore,aft,edge=u+.045,v-.045,r-.0405
-    assert width(end)>3.86 and H-.254>SOFFIT+WALL
+    assert width(end)>max(-LEFT,RIGHT) and H-.254>SOFFIT+WALL
     cuts=sorted({start,fore,aft,rise,end,*(s for s in stations if start<s<end)})
     import refrigerator520
     refrigerator520.split_stop(nav,a,start)
@@ -49,7 +60,7 @@ def fit(t,nav,k,stations,sections,H,u,v,r):
                 for h,e in profile] for s in run])
         sheet([[(sign*(width(s)+WALL),-s,h) for h in (0,HIGH)] for s in cuts])
         # Aft shoulders return onto the narrower existing pipe backing.
-        sheet([[(sign*(width(end)+e if corner else 3.86),-end-e,h) for h,e in profile]
+        sheet([[(sign*(width(end)+e if corner else HALF+sign*CENTRE),-end-e,h) for h,e in profile]
                for corner in ([False,True] if sign==1 else [True,False])])
     refrigerator520.insulated_end(d,sheet,profile,a,start,width(start),SKIN,WALL,HIGH)
 

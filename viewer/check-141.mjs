@@ -24,7 +24,7 @@ useDoorCollision(sys.blocks)
 let trials=0,blocked=0,rays=0
 const routes=[
   [1089,866,182.03,-2.90,-3.70,-1.85,'k'],
-  [1097,867,173.89,6.18,6.85,1.85,'k'],
+  [1097,867,173.89,3.07,3.74,1.85,'k'],
   [1163,871,201.335,-4.86,-5.78,-3.08,'N'],
   [1175,858,57.825,-4.4846,-5.78,-3.68,'e'],
   [1176,859,57.825,6.18,6.85,3.68,'e']
@@ -36,7 +36,7 @@ try{
     assert(!clear(x,-old,'E'))
     if(id<1175){
       assert.equal(approach.kind,'open edge')
-      const edge=id===1089?-2.58:x,side=id===1089?'k':'E'
+      const edge=id===1089?-2.58:id===1097?2.58:x,side=id===1089||id===1097?'k':'E'
       assert.deepEqual(approach.points,[['E',s,edge,side]])
       assert.equal(approach.spaces.filter(r=>opening.spaces.includes(r)).length,1)
       assert(markers.includes(['X'+id,1,'E',s,edge,'yes',side,''].join(',')))

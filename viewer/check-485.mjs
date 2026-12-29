@@ -103,7 +103,7 @@ for(const [id,k,station,D,face,,n,offset,high,low] of marks485.filter(row=>row[5
  }
  if([1838,1853,1868,1899].includes(id))assert(Math.min(centre-row[4],row[5]-centre)>.037+flange+.027,id)
  const door=doors.leaves.find(d=>d.level==='E'&&Math.abs(d.x-row[9])<.001&&Math.abs(d.s-row[8])<.001)
- const {x,s,level}=door,hand=Math.sign(x),lane=hand<0?5.78:6.85
+ const {x,s,level}=door,hand=Math.sign(x),lane=hand<0?5.78:n>=160&&n<=165?3.74:6.85
  for(const mode of [high,low].filter(Boolean)){
   const [u,t]=mode
   assert(t>+row[4]&&t<+row[5]&&k*u>+row[6]&&k*u<+row[7],id)

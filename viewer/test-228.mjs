@@ -17,8 +17,9 @@ const grateP=args.includes('--grate528p'),grateS=args.includes('--grate528s')
 const controls532=args.includes('--controls532'),pocket535=args.includes('--pocket535')
 const en543=args.includes('--en543')||args.includes('--en544')
 const vent546=args.includes('--vent546')
+const ens550=args.includes('--ens550')
 const eo545=args.includes('--eo545')
-const machineryRoute=eo545||vent546||en543||grateP||grateS||controls532||pocket535
+const machineryRoute=ens550||eo545||vent546||en543||grateP||grateS||controls532||pocket535
 const parcel530=args.includes('--parcel530')
 const bag529=args.includes('--bag529'),mail530=parcel530||args.includes('--mail530')
 const low520=args.includes('--low520')
@@ -40,8 +41,8 @@ const linen=args.includes('--linen'),stairCabin=args.includes('--stair-cabin')
 const court=args.includes('--court'),spur=args.includes('--spur')
 const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
 const inner=args.includes('--inner492'),press=args.includes('--press494')
-const level=eo545?'E':vent546?'W':en543?'E':grateP||grateS?'L':controls532?'EP':pocket535?'Pipe':parcel530?'Mail':bag529?'g':mail530?'Baggage':reserve521?'Pipe':low520||store519?'AftStore':gateL?'E':mail518?'g':provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',eo545?'EO545':vent546?'GRATE546':en543?'EN544':grateP?'GRATE528P':grateS?'GRATE528S':controls532?'CONTROLS72':pocket535?'COAL':parcel530?'PARCEL530':bag529?'BAG529':mail530?'MAIL530':port521?'PORT521':reserve521?'COAL521':low520?'NSTORE520':cold519?'COLD519':cross519?'CROSS519':portL?'EPORT512':gateL?'ESTBD512':mail518?'MAIL518':provision?'PROVISION516':boardFore?'BOARD514':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const level=ens550||eo545?'E':vent546?'W':en543?'E':grateP||grateS?'L':controls532?'EP':pocket535?'Pipe':parcel530?'Mail':bag529?'g':mail530?'Baggage':reserve521?'Pipe':low520||store519?'AftStore':gateL?'E':mail518?'g':provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',ens550?'ENS550':eo545?'EO551':vent546?'GRATE546':en543?'EN544':grateP?'GRATE528P':grateS?'GRATE528S':controls532?'CONTROLS72':pocket535?'COAL':parcel530?'PARCEL530':bag529?'BAG529':mail530?'MAIL530':port521?'PORT521':reserve521?'COAL521':low520?'NSTORE520':cold519?'COLD519':cross519?'CROSS519':portL?'EPORT512':gateL?'ESTBD512':mail518?'MAIL518':provision?'PROVISION516':boardFore?'BOARD514':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
 if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -114,13 +115,13 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   if(en543||pocket535||mail530||reserve521||low520||store519||third||hands||seamen||court||linen||stairCabin||inner||press||gate||grip||portCell||c45||gateN||grille||gateM||gateL||gateJ||board){
-     const label=en543?'N bulkhead':pocket535?'Bunker 6 starboard':mail530?'No 3 baggage to mail room':reserve521?'No 3 reserve coal · '+(port521?'port':'starboard'):low520?'Orlop · N bulkhead':cold519?'Orlop · Refrigerated store':cross519?'Orlop · Starboard provision vestibule':boardFore?'Forward Grand · boarding lobby':board?'Boarding lobby':gateL?'L bulkhead':gateJ?'J bulkhead':gateM?'M bulkhead':gateN?'N bulkhead':grille?'C-80':portCell?'F Deck · Forward compartment beside D':c45?'C-45':inner?'F Deck · Third-class cabin beside casing':press?'Starboard wardrobe 57 fore':gate?'C bulkhead':grip?'D-42':linen?'Starboard linen press':stairCabin?'G Deck · Third-class cabin beside stair':court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
+   if(eo545||en543||pocket535||mail530||reserve521||low520||store519||third||hands||seamen||court||linen||stairCabin||inner||press||gate||grip||portCell||c45||gateN||grille||gateM||gateL||gateJ||board){
+     const label=eo545?'O bulkhead':en543?'N bulkhead':pocket535?'Bunker 6 starboard':mail530?'No 3 baggage to mail room':reserve521?'No 3 reserve coal · '+(port521?'port':'starboard'):low520?'Orlop · N bulkhead':cold519?'Orlop · Refrigerated store':cross519?'Orlop · Starboard provision vestibule':boardFore?'Forward Grand · boarding lobby':board?'Boarding lobby':gateL?'L bulkhead':gateJ?'J bulkhead':gateM?'M bulkhead':gateN?'N bulkhead':grille?'C-80':portCell?'F Deck · Forward compartment beside D':c45?'C-45':inner?'F Deck · Third-class cabin beside casing':press?'Starboard wardrobe 57 fore':gate?'C bulkhead':grip?'D-42':linen?'Starboard linen press':stairCabin?'G Deck · Third-class cabin beside stair':court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
      const button=page.locator('#doorAction')
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=eo545?[['w',196.45],['s',191.94]]:vent546?[['d',4.96],['a',1.25]]:en543?[['w',177.84],['s',174.96]]:grateP?[['d',-12.60],['a',-14.85]]:
+   const route=ens550?[['w',179.2],['s',174.96]]:eo545?[['w',196.45],['s',191.94]]:vent546?[['d',4.96],['a',1.25]]:en543?[['w',177.84],['s',174.96]]:grateP?[['d',-12.60],['a',-14.85]]:
      grateS?[['a',-12.60],['d',-14.85]]:
      controls532?[['w',-1.62],['s',-.56]]:
      pocket535?[['w',4.42],['s',.70]]:
@@ -161,10 +162,15 @@ try{
      if(turnM)assert(frames.some(f=>f.ready&&f.x>=route[0][1])&&state.point.x<=route[1][1])
      console.log(gateM?'M door':turnM?'M passage':'N door',compact?'compact':'desktop','no engine request')
    }
+   if(ens550){
+     assert(frames.some(f=>f.ready&&f.station>=179.2))
+     assert(state.point.station<=174.96)
+     assert(frames.filter(f=>f.ready).every(f=>Math.abs(f.x-3.74)<.025))
+   }
    if(eo545){
      assert(frames.some(f=>f.ready&&f.station>=196.45))
      assert(state.point.station<=191.94)
-     assert(frames.filter(f=>f.ready).every(f=>Math.abs(f.x+3.36)<.025))
+     assert(frames.filter(f=>f.ready).every(f=>Math.abs(f.x+3.429)<.025))
    }
    if(vent546){
      assert(frames.some(f=>f.ready&&f.station>=4.96))

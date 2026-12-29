@@ -26,12 +26,12 @@ X124,3,D,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mou
 X124,4,E,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,5,F,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X124,6,G,176.8906,-7.4916,hatch,No. 4,B045 C059 D093 E069 F061 G055 Orlop022,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,1,B,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,2,C,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,3,D,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,4,E,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,5,F,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X125,6,G,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E073 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X125,1,B,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E074 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X125,2,C,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E074 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X125,3,D,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E074 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X125,4,E,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E074 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X125,5,F,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E074 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
+X125,6,G,176.8906,7.4916,hatch,No. 4,B046 C061 D094 E074 F062 G057 Orlop024,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X126,1,C,189.1188,0,hatch,No. 5,C068 D054 E078 F068 G062 Orlop025,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X126,2,D,189.1188,0,hatch,No. 5,C068 D054 E078 F068 G062 Orlop025,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X126,3,E,189.1188,0,hatch,No. 5,C068 D054 E078 F068 G062 Orlop025,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
@@ -426,7 +426,7 @@ X1173,1,C,182.88,-11.075,open edge,Second-class covered promenade · port ↔ Af
 X1174,1,C,182.88,11.075,open edge,Second-class covered promenade · starboard ↔ Aft well side walk · starboard,C053 C067,inferred · circulation study,,Confirm shared edge on plan
 X1175,1,E,57.825,-4.4846,review,Forward Grand · duplicate approach to X858,E011 E055,superseded midpoint · no separate opening established,,Duplicate approach · compare X858 before assigning a passage
 X1176,1,E,57.825,6.18,review,Forward Grand · duplicate approach to X859,E017 E055,superseded midpoint · no separate opening established,,Duplicate approach · compare X859 before assigning a passage
-X1187,1,E,165.1,4.5649999999999995,open edge,"After cross passage, lift and class division ↔ Starboard stair approach",E068 E072,inferred · circulation study,,Confirm shared edge on plan
+X1187,1,E,165.1,4.5649999999999995,review,Former starboard approach · duplicate of X1221,E068 E073,superseded · cross passage meets starboard alley here,,Confirm opening on plan
 X1188,1,E,125.0908,-5.864599999999999,review,Working passage 122.5 ↔ Reciprocating engine access,E012 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1189,1,E,146.8,-5.864599999999999,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,E014 E064,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1190,1,C,159.1775,-3.06,open edge,Class division lobby · port ↔ Second-class lift and turn,C054 C056,inferred · circulation study,,Confirm shared edge on plan

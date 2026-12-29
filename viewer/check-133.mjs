@@ -11,7 +11,7 @@ const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const markers=readFileSync('docs/spaces/markers35.csv','utf8')
 const expected=[
  [164,'K',-5.78],[165,'K',6.85],[167,'L',-8.54],[168,'L',8.31],
- [171,'M',-5.78],[172,'M',6.85],[176,'N',-3.70],[177,'N',6.85],[179,'O',-3.36]
+ [171,'M',-5.78],[172,'M',6.85],[176,'N',-3.70],[177,'N',3.74],[179,'O',-3.429]
 ]
 const shell=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(shell.buffer.slice(shell.byteOffset,shell.byteOffset+shell.byteLength),'')
@@ -31,20 +31,20 @@ try{
     const s=atlas.bulkheads[name]
     const link=atlas.links.find(row=>row.id==='X'+id)
     assert.equal(link.kind,'bulkhead')
-    if(name==='L'||id===176){
-      assert.equal(link.width,id===167||id===176?1.3716:.9144)
-      const d=sys.leaves.find(o=>(o.gate512||o.gate544)===link.id)
+    if(name==='L'||id===176||id===179){
+      assert.equal(link.width,id===167||id===176?1.3716:id===179?1.2192:.9144)
+      const d=sys.leaves.find(o=>(o.gate512||o.gate544||o.gate551)===link.id)
       assert(d&&!clear(x,-s,'E')&&sys.set(d,true))
       sys.advance(1)
     }else assert.equal(link.width,null)
-    assert.match(link.grade,/inferred/)
+    assert.match(link.grade,id===179?/Payne offset and size · centre and gear fitted/:/inferred/)
     assert.deepEqual(link.points,[['E',s,x,'E']])
     assert.equal(link.spaces.length,1)
     const room=atlas.spaces.find(r=>r.id===link.spaces[0])
     assert.equal(room.kind,'R')
     assert.match(room.name,x<0?/^Working passage/:/^Starboard passenger alley/)
     const box=id===179?room.aftBox:room.box
-    assert(s>box[0]&&s<box[1]&&Math.abs((box[2]+box[3])/2-x)<.001)
+    assert(s>box[0]&&s<box[1]&&Math.abs((box[2]+box[3])/2-x-(id===179?.069:0))<.001)
     assert(markers.includes('X'+id+',1,E,'+s+','+x+',yes,E,'))
     const former=Math.sign(x)*5.78
     if(x!==former){

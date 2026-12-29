@@ -2007,3 +2007,7 @@ views.push(['C Deck · No. 2 hatch ventilation grating',-3.44,-3.06,Math.PI/2,-.
 shortcuts.push('GRATE546')
 views.push(['E Deck · Port working passage at bulkhead O',-3.36,-192.25,Math.PI,-.12,'E'])
 shortcuts.push('EO545')
+views.push(['E Deck · Port sliding door at bulkhead O',-3.429,-192.35,Math.PI,-.12,'E'])
+shortcuts.push('EO551')
+views.push(['E Deck · Starboard approach to bulkhead N',3.74,-175.89,Math.PI,-.12,'E'])
+shortcuts.push('ENS550')

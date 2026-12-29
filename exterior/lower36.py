@@ -5,7 +5,7 @@ from berths59 import fit as fit_third
 from fittings import Parts
 from joinery import door
 from skin import zone
-from passage import height,N_OUT,N_LANE,O_OUT,O_LANE,O_TURN
+from passage import height,N_OUT,N_LANE,ST_LANE,ST_OUT,O_OUT,O_LANE,O_TURN
 
 class Wing:
     """One side of a passage. Paths start on a previously tested landing."""
@@ -29,7 +29,7 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and (l>=5.70 or 22.17<=a<38.68)
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        bank_e=self.k=='E' and ((self.hand<0 and 165.2<=a and b<=198.91 and self.head==2.39) or (self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
+        bank_e=self.k=='E' and ((165.2<=a and b<=198.91 and self.head==2.39) or (self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
         forward_e=self.k=='E' and self.head==2.38 and -5.64<a<9.1
         # The extended office shares the stair cheek. Match the lining
@@ -187,7 +187,7 @@ class Wing:
                 begin=110.49 if self.k=="m" and name=="Pantry service bay" else u
                 self.side(l,begin,s-.43);self.side(l,s+.43,v)
             self.opening(s,l,True,1,label)
-            if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin'):
+            if name in ('Third-class forward berths','Third-class after cabin','Third-class cabin','After starboard cabin bay'):
                 # Preserve the existing stacks until the individual bays are registered.
                 fit_third(self,u,v,6.70 if self.k=='E' and self.hand<0 and a==189.30 else l,r)
             if self.k in ('f','g') and name=='Forward third-class cabin':
@@ -336,7 +336,7 @@ def e_banks():
         (122.63,139.36,13.5,4,'Second class'),(141.05,148.05,13.5,1,'Second class'),
         (148.26,161.82,13.32,3,'Second class'),
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,182.56,11.4,2,'Third-class after cabin')]:
-        yield 1,a,b,(8.98 if 122.5<a<146.8 else 7.52),r,n,name
+        yield 1,a,b,(ST_OUT if a>=165.26 else 8.98 if 122.5<a<146.8 else 7.52),r,n,name
 
 def e_openings(x,start,end):
     if abs(x+9.8354)<.001 and start<139 and end>140:yield 139.02,139.98
@@ -383,6 +383,10 @@ def working(ctx):
             door_station=(a+b)/2
             a=146.72
         origin=[(lane,start)]
+        if hand>0 and a>=165.26:
+            origin=[(ST_LANE,start)]
+            lane=ST_LANE
+            name='After starboard cabin bay'
         if hand<0 and a>=165.26:
             origin=[(N_LANE,start)]
             lane=N_LANE

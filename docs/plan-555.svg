@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 405">
+<title>Whole regional downloads. Delivered and minimum trial sizes in bytes.</title>
+<rect width="920" height="405" fill="#faf7ef"/>
+<g font-family="sans-serif" fill="#18384a">
+<text x="42" y="54" font-weight="bold" font-size="28">Dining fittings · whole file comparison</text>
+<g font-size="19">
+<rect x="42" y="84" width="18" height="18" fill="#32556a"/><text x="74" y="100">Delivered</text>
+<rect x="231" y="84" width="18" height="18" fill="#14736f"/><text x="263" y="100">Best local trial · bytes after compression</text>
+<text x="42" y="171">Amidships</text><text x="42" y="278">Aft</text>
+<path fill="#32556a" d="M172 133h574v31H172zM172 240h266v31H172z"/>
+<path fill="#14736f" d="M172 170h512v31H172zM172 277h247v31H172z"/>
+<text x="761" y="155">127,569</text><text x="699" y="192">113,810</text>
+<text x="453" y="262">59,068</text><text x="434" y="299">54,925</text>
+<text x="42" y="366">No eligible shared template between the two families.</text>
+</g></g></svg>

@@ -200,7 +200,13 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
        if(r>2.25)continue
        const along=a*dir.x+b*dir.z,lateral=Math.abs(a*dir.z-b*dir.x)
        if(r>.26&&(along<=0||lateral>d.w*.48+along*.23))continue
-       const score=r+2*lateral
+       // Looking through a watertight opening, prefer its controls over
+       // a nearer cabin handle beside the line of sight. Retain distance
+       // ranking for oblique views and for doors behind the viewer.
+       const across=dir.z*d.ux-dir.x*d.us
+       const aim=d.family==='SaloonSlide'&&along>0&&Math.abs(across)>.85&&
+         Math.abs((d.x-eye.x)*dir.z-(d.s-eye.z)*dir.x)<d.w*.45*Math.abs(across)
+       const score=aim?r*.7:r+2*lateral
        if(score>=best||(['leisure','public'].includes(d.kind)||level==='C'||d.kind==='suite'||d.kind==='wardrobe'||(d.kind==='gym'||d.kind==='officer'))&&behindWall(level,eye,a,b))continue
        best=score
        result=d
@@ -214,7 +220,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530)||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530)||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

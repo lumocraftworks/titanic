@@ -24,17 +24,20 @@ function depth(x,h,limit=1){
  assert(hit,[x,h])
  return 1-hit.distance
 }
-for(let c=0;c<2;c++)for(let row=0;row<6;row++){
- const z=.245+.175*c+.35*row,d=.137+.065*c
- for(const x of [-3,0,3])assert(Math.abs(depth(x,z)-d-.022)<.002,[x,z])
+// The fit uses the same total tube chord length as the six-run version.
+const X=1.54,T=2.48543158327,P=1.925/15
+assert(Math.abs(16*T+7*24*Math.sin(Math.PI/24)*P+.72-43.3010500366)<1e-8)
+for(let c=0;c<2;c++)for(let row=0;row<8;row++){
+ const z=.245+P*(c+2*row),d=.137+.065*c
+ for(const x of [-2.2,0,2.2])assert(Math.abs(depth(X+x,z)-d-.022)<.002,[x,z])
  // The first bend of the rear circuit is behind the nearer supply stub.
- if(row<5)assert(Math.abs(depth((-1)**(row+c)*3.495,z+.175,d+.03)-d-.022)<.003,[c,row])
- for(const x of [-2.72,-.92,.92,2.72])assert(Math.abs(depth(x,z)-d-.031)<.002,[c,row,x])
+ if(row<7)assert(Math.abs(depth(X+(-1)**(row+c)*(T+P),z+P,d+.03)-d-.022)<.003,[c,row])
+ for(const x of [-2.72,-.92,.92,2.72])assert(Math.abs(depth(X+x*T/3.32,z)-d-.031)<.002,[c,row,x])
 }
 assert(Math.abs(depth(0,.12)-.081)<.001)
 for(let i=-18;i<=18;i++){
  assert(clear(i/10,-b+.54,k))
- assert(!clear(i/10,-b+.35,k))
+ assert.equal(clear(i/10,-b+.35,k),i<=-18)
  assert(!clear(i/10,-b,k))
  // Only the insulated return of the low refrigerator door crosses this face.
  const inGate=Math.abs(i/10+1.2192)<.4572-.21
@@ -56,4 +59,4 @@ assert(exits.size&&[...exits].every(j=>{
 const loop=[...component].map(i=>graph[i])
 assert(loop.every(([,s,t])=>s>a*10&&s<b*10&&t===k))
 for(const end of [1785,1935])assert(loop.some(([x,s])=>s===end&&Math.abs(x)<10),end)
-console.log('No. 5 insulated panel, twelve alternating runs, ten bends and 48 clamps checked. Inspection loop connects only through N.')
+console.log('No. 5 insulated panel, sixteen alternating runs, fourteen bends and 64 clamps checked. Inspection loop connects only through N.')

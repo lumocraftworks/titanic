@@ -21,7 +21,7 @@ try{
 for(const [n,a,ids] of rooms){
  const [k,A,b,l,r]=nav.lowerRooms[n-1],s=(a+b)/2
  assert.equal(k,'E')
- near(a,A);near(l,7.52);near(r,n===164?11.40:12.18)
+ near(a,A);near(l,4.41);near(r,n===164?11.40:12.18)
  const inside=([level,x,t])=>level===k&&x>l&&x<r&&t>a&&t<b
  const beds=nav.thirdBerths59.filter(inside)
  assert.equal(beds.length,2)
@@ -44,7 +44,7 @@ for(const [n,a,ids] of rooms){
  const door=doors.leaves.find(d=>d.level===k&&Math.abs(d.x-l)+Math.abs(d.s-s)<.001)
  assert(door&&door.us===1&&door.turn===1)
  // Conservative plan checks. The full hardware sweep is in check-474.
- near(u-.327-door.hx-door.w,.128)
+ near(u-.327-door.hx-door.w,3.238)
  for(const [,x,t,w,d] of beds){
    near(w,1.95);near(d,.64)
    near(x-w/2-u-.327,n===164?.193:.973)
@@ -75,7 +75,7 @@ for(const [n,a,ids] of rooms){
      const eye=new Vector3(x,floor(x,-q,k)+height,q)
      sees(eye,new Vector3(+X,+Z+rise/1000,t).lerp(eye,-.04))
      for(const hz of [20,30,60])for(const speed of [1,3,6]){
-       const p={level:k,x:6.85,y:-s}
+       const p={level:k,x:3.74,y:-s}
        function go(X,S=s){
          const dx=X-p.x,dy=-S-p.y,time=Math.hypot(dx,dy)/travelSpeed(speed),count=Math.ceil(time*hz)
          for(let i=0;i<count;i++)walk(p,1,0,Math.atan2(dx,dy),time/count,speed)
@@ -92,11 +92,11 @@ for(const [n,a,ids] of rooms){
          }
          assert.equal(door.progress,+open)
        }
-       swing(true);go(8.50);swing(false)
+       swing(true);go(5.39);swing(false)
        go(x);go(x,q);go(x)
        go(u);go(u,v+.80);go(u)
        for(const [,X,S] of beds){go(X);go(X,S+Math.sign(s-S)*.65);go(X)}
-       go(8.50);swing(true);go(6.85);swing(false)
+       go(5.39);swing(true);go(3.74);swing(false)
        returns++
      }
    }

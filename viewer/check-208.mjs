@@ -53,8 +53,8 @@ for(const sign of [-1,1]){
    assert(steelEdge>outer,[sign,s,steelEdge,outer])
  }
  // The new facing returns onto the existing, thinner brine backing at O.
- eq(ray(cold,sign*4.1,b-1,1,0,1,0),.919,'aft wing')
- eq(ray(bank,sign*3.71,b-1,1,0,1,0),.919,'backing')
+ eq(ray(cold,sign*4.68,b-1,1,0,1,0),.919,'aft wing')
+ eq(ray(bank,1.54+sign*2.87,b-1,1,0,1,0),.919,'backing')
  eq(ray(cold,sign*lane,a+1,1,0,-1,0),.7896,'forward')
  for(const s of [a+.54,b-.54])assert(clear(sign*lane,-s,k))
  assert(!clear(sign*lane,-a-.38,k))

@@ -86,7 +86,7 @@ def build(ctx):
         if no==5:
             # Study 165. Preserve the inspection loop. No crossing at O.
             nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])
-            nav['obstacles'].append([k,b-.238,b,-3.88,3.88])
+            nav['obstacles'].append([k,b-.238,b,cold208.LEFT-.02,cold208.RIGHT+.02])
             cold_bank(batches,b,z,H)
             cold208.fit(t,nav,k,stations,sections,H,u,v,r)
         for edge in [a,b]:
@@ -107,28 +107,30 @@ def build(ctx):
 def cold_bank(batches,s,z,H):
     # The Shipbuilder describes interlaced brine circuits. The face of O,
     # tube bore, spacing and hangers are study dimensions, not yard offsets.
-    d=Parts(batches,'Brine165',zone(s),(0,s,z))
-    d.box('chalk',0,.041,0,7.72,.08,H-.21,True)
-    for x in (-3.81,-2.72,-.92,.92,2.72,3.81):
+    from cold208 import CENTRE,REACH,HALF,RUNS,PITCH
+    mounts=tuple(u*REACH/3.32 for u in (-2.72,-.92,.92,2.72))
+    d=Parts(batches,'Brine165',zone(s),(CENTRE,s,z))
+    d.box('chalk',0,.041,0,2*HALF,.08,H-.21,True)
+    for x in (.05-HALF,*mounts,HALF-.05):
         d.box('deck',x,.095,.09,.078,.028,2.22,True)
     for circuit in range(2):
         depth=.137+circuit*.065
-        start=.245+circuit*.175
+        start=.245+circuit*PITCH
         direction=1 if circuit==0 else -1
-        points=[(-direction*3.68,depth,start)]
-        for row in range(6):
-            h=start+row*.35
-            x=direction*3.32
+        points=[(-direction*(REACH+.36),depth,start)]
+        for row in range(RUNS):
+            h=start+row*2*PITCH
+            x=direction*REACH
             points.append((x,depth,h))
-            for u in (-2.72,-.92,.92,2.72):
+            for u in mounts:
                 d.box('port',u,(.109+depth)/2,h,.042,depth-.109,.043,True)
                 d.rod('iron',(u-.033,depth,h),(u+.033,depth,h),.031,True,12)
-            if row<5:
+            if row<RUNS-1:
                 for i in range(1,13):
                     a=pi*i/12
-                    points.append((x+direction*.175*sin(a),depth,h+.175*(1-cos(a))))
+                    points.append((x+direction*PITCH*sin(a),depth,h+PITCH*(1-cos(a))))
                 direction=-direction
-        points.append((direction*3.68,depth,h))
+        points.append((direction*(REACH+.36),depth,h))
         d.pipe('iron',points,.022,True,12)
         # Terminate both stubs visibly short of the battens. No hidden
         # penetration into No. 6 cargo or unlocated header is assumed.

@@ -12,7 +12,7 @@ import {assets} from './sections.js'
 const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const {O}=atlas.bulkheads
 const link=i=>atlas.links.find(l=>l.id==='X'+i)
-assert.deepEqual(link(179).points,[['E',O,-3.36,'E']])
+assert.deepEqual(link(179).points,[['E',O,-3.429,'E']])
 assert.equal(link(866).kind,'door')
 assert.deepEqual(link(866).points,[['E',181.42,-2.9]])
 for(const id of [317,318]){
@@ -58,13 +58,13 @@ for(let i=0;i<39;i++)for(let j=0;j<26;j++){
  }
  floorChecks++
 }
-// Payne's secondary nominal opening. Check walls and rails without inventing hardware.
-for(const t of [O-.1,O,O+.1])for(const offset of [.07,.96,1.24,1.945]){
+// Payne's secondary nominal opening. Check the fixed aperture and corners beyond the rail interruption.
+for(const t of [O-.23,O,O+.38])for(const offset of [.07,.96,1.24,1.945]){
  const x=-3.429,z=floor(x,-t,'E')+offset
  for(const side of [-1,1]){
    const hit=ray(walls,x,t,z,side,0,1)[0]
-   assert(hit&&hit.distance>.6096)
-   if(offset===.96)assert(Math.abs(hit.distance-(side<0?.622:.760))<.002)
+   assert(hit&&(t===O?Math.abs(hit.distance-.6096)<.0001:hit.distance>.6096))
+   if(offset===.96&&t!==O)assert(Math.abs(hit.distance-(side<0?.622:.760))<.002)
    gateChecks++
  }
 }
@@ -76,7 +76,7 @@ for(const [a,b] of [[187.29,190.9476],[195.912,198.96]]){
    assert(h&&h.point.x< -2.7432,[x,s,h?.point.x])
  }
 }
-console.log('Former E branch under D, planned O gate and hatch guards',{floorChecks,gateChecks,hatchChecks:100})
+console.log('Former E branch under D, fitted O gate and hatch guards',{floorChecks,gateChecks,hatchChecks:100})
 
 // Test a visitor starting behind either closed landing door, including the
 // change of direction aft of No. 6. Check the prompts during the actual walk.
@@ -84,8 +84,8 @@ const route=[[-1.85,181.42,'k'],[-3.70,181.42,'E'],...port543.slice(2),[-5.78,20
 let journeys=0
 for(const reverse of [false,true])for(const speed of [1,3,6])for(const hz of [20,30,60]){
  const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
- const gates=sys.leaves.filter(d=>['X866','X871'].includes(d.gate55))
- assert.equal(gates.length,2)
+ const gates=sys.leaves.filter(d=>['X866','X871'].includes(d.gate55)||d.gate551)
+ assert.equal(gates.length,3)
  assert(gates.every(d=>d.progress===0))
  useDoorCollision(sys.blocks)
  try{
@@ -105,7 +105,7 @@ for(const reverse of [false,true])for(const speed of [1,3,6])for(const hz of [20
    journeys++
  }finally{useDoorCollision(null)}
 }
-console.log(journeys,'guided trips between E stair landings through X866 and X871')
+console.log(journeys,'guided trips between E stair landings through X866, X179 and X871')
 
 // The retired branch once took the open X866 panel. Follow the new
 // inboard hand and include both grips while checking the fixed lobby.

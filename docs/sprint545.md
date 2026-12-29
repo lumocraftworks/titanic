@@ -1,5 +1,7 @@
 # Study 545 · The port working passage between the after stairs
 
+**Later work.** The [later brine layout](sprint549.md) clears the repeated trials below. The [E slide at O](sprint551.md) now works. Its gate, the trial shaft trunk and the door below the refrigerated hold are three different features.
+
 [Start beside the second-class stair](https://rmstitanic.app/explore/?start=CROSS141). The inboard door opens directly to the stair. To reach the third-class entrance, face aft and follow the passage past No. 5 and No. 6 hatches. At the far end turn to port, then aft again. Open the door on the inboard side. [Start at the other end](https://rmstitanic.app/explore/?start=E2) to trace the return.
 
 ![E Deck port passage plan at N and O, the opening between the hatches and an enlarged section through the proposed shaft escape](plan-545.svg)

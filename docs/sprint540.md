@@ -1,5 +1,7 @@
 # Study 540 · A ladder out of the shaft tunnel
 
+**Later work.** [Study 549](sprint549.md) moved the provisional brine coils clear of all 399 shifted trials at O. With the [E door at O](sprint551.md), 587 rays now meet structure within 300 mm of E. No tested centre reaches the passage. The measurements below record the earlier fits.
+
 [Look at the brine coils](https://rmstitanic.app/explore/?start=BRINE165) across the end of the refrigerated hold. The probable escape from the space below would pass through the port end of this bank. The coil position is provisional. The watertight boundary beneath it is documented.
 
 **Update after [study 545](sprint545.md).** The refitted passage at O comes within 169 mm of the projected axis. Of 1,681 rays, 574 now meet geometry within 300 mm of E. The shifted trials reach usable E at the edges in 63 of 147 large cases and 48 of 252 narrow ones. No centre reaches E and all 147 larger trials still hit the brine bank. The checks now exercise this revised model. The diagram and original results below preserve the earlier comparison.

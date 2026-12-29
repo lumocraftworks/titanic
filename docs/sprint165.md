@@ -1,5 +1,7 @@
 # Study 165 · Refrigerated cargo from N to O
 
+**Later work.** [Study 549](sprint549.md) refits the coil panel to starboard to test a possible shaft escape. The twelve runs and the illustration below record the earlier layout.
+
 **Subsequent finding.** The [later door at N](sprint520.md) connects this loop to the provision passage. O remains closed.
 
 ## Which compartment was cold?

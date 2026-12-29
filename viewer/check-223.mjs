@@ -5,6 +5,10 @@ import {routes223} from './routes223.js'
 const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const leaf=doors.leaves.find(o=>o.gate55==='X871')
 assert(leaf&&Math.abs(leaf.x+3.72)<.001&&Math.abs(leaf.s-203.04)<.001)
+// Isolate X871 here. Check 551 exercises the new port slide at O.
+const gate=doors.leaves.find(o=>o.gate551==='X179')
+assert(doors.set(gate,true))
+doors.advance(1)
 let count=0
 useDoorCollision(doors.blocks)
 try{

@@ -81,6 +81,9 @@ export function evidence(place,d){
    if(n>2&&n%2)add('Light','The room widens behind its neighbour to reach a side light. The shape of this return is fitted to the paired marks.',sheetE)
  }else if(/^C Deck · (C-(38|40|42)|Starboard linen press)$/.test(title)){
    add('Layout','Exhibit 14b locates these spaces. Furniture offsets and door clearances are fitted to the model.', ['Court exhibit 14b · C Deck',exhibit[1]])
+ }else if(title==='E Deck · After starboard cabin bay'){
+   add('Use','Plate IV shows cabins near the second-class entrance. The identification of each room is unresolved.',inquiry)
+   add('Layout','The six temporary bays preserve the previous furniture. The plan groups two and four places differently.',['Read · Shipbuilder Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
  }else if(title==='E Deck · Third-class after cabin'){
    add('Use','The inquiry records third-class rooms aft. Their individual limits remain provisional.',inquiry)
    add('Openings','The shell drawings locate the side lights. Lining depths and offsets around furniture are estimates.', ['Read · shell drawings','https://titanic-cad-plans.website/titanic-plans/'])

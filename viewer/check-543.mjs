@@ -10,7 +10,7 @@ import {doorSystem} from './doors.js'
 import {port543,workingPassage} from './escape52.js'
 import {stepRoute} from './promenade.js'
 
-const {links,bulkheads:{N}}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
+const {links,bulkheads:{N,O}}=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 assert.match(guidance({level:'E',x:-3.70,y:-175.20}),/Continue aft/)
 assert.match(guidance({level:'E',x:-3.70,y:-181.42}),/Turn inboard here/)
 assert.match(guidance({level:'E',x:-3.36,y:-197.5}),/turn to port/)
@@ -90,7 +90,7 @@ for(const [x,s,X,S] of [...port543,[-5.78,203.04]].slice(1).map(([X,S],i)=>[...p
    const u=x+(X-x)*j/n+(x===X?d:0),v=s+(S-s)*j/n+(s===S?d:0)
    const h=floor(u,-v,'E')
    const under=hit(u,v,h+.06,-1,.12),over=hit(u,v,h+.08,1,1.74)
-   assert(under&&Math.abs(under.point.y-h)<(Math.abs(v-N-.115)<.061?.03:.015),[u,v,h,under?.point.y])
+   assert(under&&Math.abs(under.point.y-h)<(Math.min(Math.abs(v-N-.115),Math.abs(v-O-.115))<.061?.03:.015),[u,v,h,under?.point.y])
    assert(!over,[u,v,over?.object.name,over?.point.y])
    probes++
  }

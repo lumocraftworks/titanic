@@ -168,7 +168,10 @@ export async function inspectBank(level,ids,regions,margin=.2){
           // The mail stair foot closes 50 mm forward of its station on the sorting side.
           const crewEnd=!across&&((i===212&&sign<0&&X<7.34)||([211,214].includes(i)&&sign>0&&Math.abs(X)<7.85))
           // The N rooms share the landing's 80 mm forward wall.
-          const half=level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&S===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
+          // At O the fixed cheek between the X179 jamb and the port lining
+          // projects to x = −4.0986 m. Cabin-side probes still see the lining.
+          const cheek=i===126&&entry&&across&&offset>0&&Math.abs(S-194.0836)<.037
+          const half=cheek?.0614:level==='N'&&!across&&line===209.32 ? .040 : crewEnd ? .040 : i===181&&!across&&sign>0&&X<6.59&&offset<0 ? .050 : k==='m'&&!across&&S===109.74 ? .048 : i===218&&across&&sign<0&&offset>0 ? .060 : level==='E'&&entry&&(i<209||i>=305&&i<=311) ? .041 : level==='f'&&!across&&line===38.6356&&X>0 ? .045 :
                      !across&&X>-7.85&&((i===185&&sign>0)||(i===186&&sign<0)) ? .040 :
                      !across&&sign<0&&(i===172&&X<7.34) ? .040 : .037
           const checkFace=height=>probe(wall,X+dx*offset,S+ds*offset,height,d*dx,d*ds,0)

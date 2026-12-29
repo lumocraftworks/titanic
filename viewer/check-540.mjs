@@ -64,8 +64,8 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
     if(Math.abs(i)<=11&&Math.abs(j)<=11)inner.add(nam(h))
    }
  }
- assert.deepEqual([base,near],aft?[1008,574]:[1189,933])
- if(aft)assert(inner.has('stern.Brine165.iron'))
+ assert.deepEqual([base,near],aft?[1008,587]:[1189,933])
+ if(aft)assert(![...outer].some(n=>n.includes('.Brine165.')) && inner.has('stern.Cold208.chalk'))
  else{
    assert(inner.has('shell.deck')&&inner.has('shell.Cross519.chalk'))
    assert(outer.has('shell.Refrigerator520.chalk')&&outer.has('shell.SaloonGuide.iron'))
@@ -105,7 +105,7 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
    }
    const small=width===.44
    assert.deepEqual([n,e],aft?(small?[252,48]:[147,63]):(small?[252,12]:[168,40]))
-   if(aft)assert.equal(free,small?84:0)
+   if(aft)assert.equal(free,n)
    console.log(id,width,'trials and E edge contacts',n,e)
  }
 }
