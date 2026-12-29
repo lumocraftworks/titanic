@@ -137,7 +137,7 @@ X1069,1,E,review,E060 E061,Reciprocating engine access,casing overlap · no thro
 X1070,1,E,review,E062 E063,Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
 X1071,1,E,review,E064 E065,Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
 X1072,1,E,review,E066 E067,Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
-X1073,1,E,door,E076 E071,"Linen, sanitary rooms and hatch trunk",inferred,Check leaf and adjoining partitions
+X1073,1,E,door,E076 E070,"Linen, sanitary rooms and hatch trunk",inferred · separate sanitary opening unconfirmed,Check for separate sanitary entrance · study 543
 X1074,1,E,door,E085 E084,After lavatories,inferred,Check leaf and adjoining partitions
 X1075,1,F,review,F023 F024,Bath service strip,no opening through cubicle wall · service extent unknown,Closed pending evidence · study 305
 X1078,1,F,review,F052 F046,Galley · closed face beside X1077,no direct galley opening shown · check pantry division,Hold for plan comparison
@@ -179,7 +179,7 @@ X1187,1,E,open edge,E068 E072,"After cross passage, lift and class division ↔ 
 X1188,1,E,review,E012 E063,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
 X1189,1,E,review,E014 E064,Working passage 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
 X1198,1,E,open edge,E017 E059,Starboard passenger alley 55.9 ↔ Stewards’ stair foot,inferred · circulation study,Check actual crossing away from midpoint
-X1199,1,E,open edge,E068 E071,"After cross passage, lift and class division ↔ Port stair approach",inferred · circulation study,Check actual crossing away from midpoint
+X1199,1,E,review,E068 E070,Former stair approach · duplicate of X1204,superseded · cross passage meets working passage here,Use X1204 · study 543
 X1209,1,E,review,E018 E062,Starboard passenger alley 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison
 X1210,1,E,review,E020 E064,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,Hold for plan comparison
 X1212,1,E,review,E012 E061,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,Hold for plan comparison

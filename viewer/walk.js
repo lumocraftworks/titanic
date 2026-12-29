@@ -1829,6 +1829,9 @@ export function guidance(pos){
    if(Math.abs(s-163.32)<1.37)return 'Cross passage · second class inboard · gangway closed outboard'
    if(pos.x>0)return 'Starboard alley · forward Grand and both second-class stairs'
    if(Math.abs(s-94.5)<5)return 'Inboard to third-class dining stairs'
+   // The provisional turn beyond N can look like a dead end from either approach.
+   if(s>173&&s<178.93&&pos.x>=-4.50&&pos.x<=-2.90)return 'For the second-class stair, go aft to the end and turn to port'
+   if(s>=177.92&&s<181.42&&pos.x>=-6.70&&pos.x< -4.50)return 'Aft for the stair · turn inboard at the bend to go forward'
    if(s>187)return 'Aft to third-class entrance · forward to second-class stairs'
    return 'Working passage · forward Grand, dining and second-class doors inboard'
  }
@@ -1984,7 +1987,7 @@ for(const [name,,,,,,,x] of nav.rooms357){
  views.push(['D Deck · '+name+' beside the centreline',1.21*k,-21.44,Math.atan2(.68*k,-1.46),-.28,'d'])
  shortcuts.push(name.replace('-',''))
 }
-views.push(['E Deck · Port working passage by the aft third-class cabins',-5.78,-172.75,-.55,-.14,'E'])
+views.push(['E Deck · Port working passage by the aft third-class cabins',-3.70,-172.75,-.55,-.14,'E'])
 shortcuts.push('LANE393')
 views.push(['Orlop · Baggage to mail room',-1.68,-17.32,Math.PI/2,-.20,'Baggage'])
 shortcuts.push('MAIL530')
@@ -1994,3 +1997,5 @@ for(const hand of [-1,1]){
  views.push(['C Deck · No. 1 hatch grating · '+(hand<0?'port':'starboard'),hand*2.41,13.75,-hand*(Math.PI/2+.06),-1.24,'L'])
  shortcuts.push(hand<0?'GRATE528P':'GRATE528S')
 }
+views.push(['E Deck · Port working passage at bulkhead N',-3.70,-175.2,Math.PI,-.12,'E'])
+shortcuts.push('EN543')

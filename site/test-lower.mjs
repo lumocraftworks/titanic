@@ -30,7 +30,7 @@ try{
     assert.equal(await page.locator('li:visible').count(),rows.filter(match).length)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
-  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2]]){
+  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2],['Shaft escape',540,1],['Cargo access',541,2]]){
     await page.getByRole('button',{name:new RegExp('^'+label)}).click()
     assert.equal(await page.locator('li:visible').count(),n)
     assert.equal(await page.locator('li:visible a[href="./?s='+study+'"]').count(),n)

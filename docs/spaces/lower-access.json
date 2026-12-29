@@ -300,7 +300,10 @@
     "survey": "Separate route sample",
     "pending": true,
     "next": "Find the crew aperture beside No. 2 and identify which side of the pipe tunnel it served",
-    "visit": "COVER2"
+    "visit": "COVER2",
+    "study": 541,
+    "kind": "Cargo access",
+    "observation": "The No. 2 cover blocks the descent. The loading rules do not locate an independent crew door at sea."
   },
   {
     "id": "Hold004",
@@ -318,7 +321,10 @@
     "survey": "Separate route sample",
     "pending": true,
     "next": "Locate the X317 escape landing independently of the blocked X325 proposal",
-    "visit": "SHAFT122"
+    "visit": "SHAFT122",
+    "study": 540,
+    "kind": "Port shaft escape",
+    "observation": "The port tunnel is isolated. Near N the passage lining blocks the trial route. Near O the brine coils intervene."
   },
   {
     "id": "Hold022",
@@ -345,6 +351,9 @@
     "survey": "Separate route sample",
     "pending": true,
     "next": "Distinguish lower orlop access from X331 which targets the hold below",
-    "visit": "COVER1"
+    "visit": "COVER1",
+    "study": 541,
+    "kind": "Cargo access",
+    "observation": "The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established."
   }
 ]

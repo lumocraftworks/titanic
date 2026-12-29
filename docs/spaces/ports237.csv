@@ -844,7 +844,7 @@ light,band,side,station_m,z_m,nearest_envelopes,plan_gap_m,other_candidates_with
 1820,G,port,177.950,-13.604,G060,0.579,,,Recessed through port
 1821,F,starboard,177.950,-11.114,F067,0.521,,,Recessed through port
 1822,D,port,177.950,-5.744,D198,0.576,,,Recessed through port
-1823,E,port,177.950,-8.304,E069,0.404,,,Recessed through port
+1823,E,port,177.950,-8.304,E069,0.403,,,Recessed through port
 1824,G,starboard,177.950,-13.604,G061,0.579,,,Recessed through port
 1825,D,starboard,177.950,-5.744,D200,0.576,,,Recessed through port
 1826,G,port,178.850,-13.593,G060,0.594,,,Recessed through port

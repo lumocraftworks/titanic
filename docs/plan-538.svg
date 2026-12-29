@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" role="img" aria-labelledby="title">
+<title id="title">C Deck room files measured in compressed bytes</title>
+<rect width="840" height="368" rx="12" fill="#f7f3eb"/>
+<g font-family="system-ui,sans-serif" fill="#193947" font-size="19">
+<text x="32" y="48" font-weight="bold" font-size="26">Three C Deck room files</text>
+<text x="32" y="86">Total compressed bytes across all three regions</text>
+<text x="32" y="144">Current files</text><rect x="296" y="123" width="392" height="26" fill="#6a8289"/><text x="704" y="144">979,918</text>
+<text x="32" y="201">Local references</text><rect x="296" y="180" width="386.24" height="26" fill="#427873"/><text x="704" y="201">965,594</text>
+<text x="32" y="258">With embedded shapes</text><rect x="296" y="237" width="384.47" height="26" fill="#1e5b54"/><text x="704" y="258">961,169</text>
+<text x="32" y="321" font-weight="bold">The bridge region supplies 4,155 of the last 4,425 bytes saved.</text>
+</g></svg>

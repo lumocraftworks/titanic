@@ -12,12 +12,13 @@ const concat=Buffer.concat
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength)
 const tables=process.argv.includes('--tables515'),fixed=process.argv.includes('--fixed525')
 const dresser=process.argv.includes('--dresser533')
-assert([tables,fixed,dresser].filter(Boolean).length<=1)
-const embed=fixed||dresser
+const rooms=process.argv.includes('--room538')
+assert([tables,fixed,dresser,rooms].filter(Boolean).length<=1)
+const embed=fixed||dresser||rooms
 const fixtures=dresser&&JSON.parse(readFileSync('dist/form/fixtures395.json'))
 const masks=tables||embed
-const familyName=dresser?'Dresser392':fixed?'Fixed':tables?'PassengerTable':'Furnace92'
-const region=dresser?'room-bridge-392-[0-9]':fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
+const familyName=rooms?'RoomLeaf':dresser?'Dresser392':fixed?'Fixed':tables?'PassengerTable':'Furnace92'
+const region=rooms?'bridge|amidships|after':dresser?'room-bridge-392-[0-9]':fixed?'bridge|amidships|after|stern|bow':tables?'bridge|amidships|after':'bridge|amidships'
 const pattern=new RegExp('^('+region+')[.]'+familyName+'[.][^.]+$')
 const groups=new Map(),seenFiles=new Map()
 const br=data=>brotliCompressSync(data,{params:{[constants.BROTLI_PARAM_QUALITY]:7}}).length
@@ -69,12 +70,12 @@ for(const line of readFileSync('docs/spaces/whole495.csv','utf8').trim().split('
  assert.equal(used.size,items.length*3)
  groups.set(file,{items,b,original:+original,local:+local})
 }
-assert.equal(groups.size,dresser?4:fixed?5:tables?3:8)
+assert.equal(groups.size,rooms?3:dresser?4:fixed?5:tables?3:8)
 const samples=[],localBest=new Map()
 const rows=[(masks?'mask':'minimum_files')+',templates,raw_dictionary,encoded_dictionary,file,original_br,local_br,shared_br,mixed_br'+(embed?',embedded_shared_br,embedded_mixed_br':'')]
 // Stable bit order follows first occurrence in the registered files.
 const keys=[...seenFiles].filter(([,files])=>files.size>=2).map(([k])=>k)
-if(masks)assert.equal(keys.length,dresser?26:fixed?1:7)
+if(masks)assert.equal(keys.length,rooms?47:dresser?26:fixed?1:7)
 function dresserMasks(){
  // Price all singletons and pairs, then each possible addition to pair 192.
  const sizes=[0,2**keys.length-1]
@@ -85,7 +86,15 @@ function dresserMasks(){
  }
  return sizes
 }
-const trials=dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
+// A 47-bit mask cannot use JavaScript's 32-bit bitwise operators.
+// Try each single shape, all of them, the common core and each partner
+// for the most effective single in the baseline survey.
+function roomMasks(){
+ const common=keys.reduce((v,k,i)=>v+(seenFiles.get(k).size===3?2**i:0),0)
+ const singles=keys.map((_,i)=>2**i),winner=2**34
+ return [0,...singles,2**keys.length-1,common,...singles.filter(n=>n!==winner).map(n=>n+winner)]
+}
+const trials=rooms?roomMasks():dresser?dresserMasks():masks?Array.from({length:2**keys.length},(_,i)=>i):[2,3,4,5,6,7,8]
 for(const minimum of trials){
  const db=new Map(),parts=[]
  let size=0
@@ -94,7 +103,7 @@ for(const minimum of trials){
   if(db.has(k))continue
   if(masks){
     const bit=keys.indexOf(k)
-    if(bit<0||!(minimum&(1<<bit)))continue
+    if(bit<0||Math.floor(minimum/2**bit)%2===0)continue
   }else if((seenFiles.get(k)?.size??0)<minimum)continue
   const {x,n,f}=block
   db.set(k,{block,offsets:[size,size+x.byteLength,size+x.byteLength+n.byteLength]})
@@ -151,7 +160,7 @@ for(const minimum of trials){
    const refs=concat([header,...columns,...parts.filter((_,i)=>i%3===1),...parts.filter((_,i)=>i%3===2)])
    const after=br(concat([packed,refs]))
    if(embed)embedded.push(br(concat([packed,refs,dict])))
-   if(dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
+   if(rooms?process.argv.includes('--browser538')&&[8,256,2**34].includes(minimum)&&mixed:dresser?minimum===192&&process.argv.includes('--browser533'):fixed?process.argv.includes('--browser525'):tables?process.argv.includes('--browser515')&&[0,24].includes(minimum)&&mixed:process.argv.includes('--browser503')&&minimum===2&&!mixed)
      samples.push({file:embed?file+' mask '+minimum+(mixed?' mixed':' shared'):masks?file+' mask '+minimum:file,buf:buf.toString('base64'),refs:refs.toString('base64'),dict:dict.toString('base64'),expected:b.toString('base64')})
    restore(buf,refs,dict)
    assert(buf.equals(b))
@@ -165,8 +174,8 @@ for(const minimum of trials){
  // A subset can save at most the sum of all positive differences.
  console.log(masks?'mask': 'minimum files','/ templates / cost / maximum savings / deficit',minimum,db.size,cost,benefit,cost-benefit)
 }
-const csv=rows.join('\n')+'\n',path=dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
-if(process.argv.includes(dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
+const csv=rows.join('\n')+'\n',path=rooms?'docs/spaces/room538.csv':dresser?'docs/spaces/dresser533.csv':fixed?'docs/spaces/fixed525.csv':tables?'docs/spaces/tables515.csv':'docs/spaces/furnace503.csv'
+if(process.argv.includes(rooms?'--write538':dresser?'--write533':fixed?'--write525':tables?'--write515':'--write503'))writeFileSync(path,csv)
 else assert.equal(readFileSync(path,'utf8'),csv)
 console.log(rows.length-1,familyName,'file trials, both decoders byte-exact')
 

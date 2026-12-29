@@ -66,7 +66,11 @@ function trial(name,station,offset,length,width){
  return {hits,alleys,conflict}
 }
 const now=trial('Current',front+3.25*ft,x,6.5*ft,9*ft)
-assert(now.conflict[0]<0&&now.alleys.length===2)
+// Study 543 moved only the port working passage clear of the projected
+// hatch. The starboard projection still clips its full-length alley.
+assert(now.conflict[0]<0&&now.alleys.length===1&&now.alleys[0][3]>0)
+const portN=nav.areas.find(([k,u,v,l,r])=>k==='E'&&u<front&&v>N&&l<0&&r<0)
+assert(portN&&portN[3]>-x+4.5*ft)
 for(const [name,l,w] of [['Read',6.5,9],['Exchanged',9,6.5]]){
  const result=trial(name,N-med,out,l*ft,w*ft)
  assert(result.conflict[1]>0&&result.conflict[2]>0&&result.hits.length)

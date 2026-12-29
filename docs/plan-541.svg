@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-labelledby="title desc">
+<title id="title">Forward cargo access · Testing the hatch edges</title>
+<desc id="desc">Plan sections through the two current lower inspections show the No. 1 lower orlop and the two separate sides of No. 2. The section at right identifies multiple modeled barriers below the weather deck. No ladder is established.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}
+.head{font-weight:650;font-size:21px}.big{font-weight:700;font-size:29px}.left{text-anchor:start}.small{font-size:14px}.green{fill:#076653;font-weight:650}.rust{fill:#984422;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.guide{stroke:#758992;stroke-dasharray:5 5}.check{stroke:#076653;stroke-width:4}.stop{stroke:#984422;stroke-width:6}
+</style>
+<rect width="1200" height="710" fill="#faf9f3"/>
+<text class="big left" x="38" y="51">Forward holds · Clear endpoints, closed covers</text>
+<text class="left" x="38" y="87">Study 541 · Each green run marks trial positions below a hatch. The dots are the two earlier ladder proposals.</text>
+<path class="guide" d="M672 117V661"/>
+<text class="head left" x="38" y="145">Lower inspections in plan</text>
+<text class="left" x="38" y="177">Bow up · Port left · 50 drawing units per metre</text>
+<text class="head" x="169" y="230">No. 1</text>
+<text class="head" x="471" y="230">No. 2</text>
+<!-- No. 1 is 4.2672 by 3.6576 m, centre (169,391). -->
+<rect x="62.32" y="299.56" width="213.36" height="182.88" fill="#d8efe4" stroke="#19384a" stroke-width="2"/>
+<path class="check" d="M78.32 326V456M259.68 326V456M89 315.56H249M89 466.44H249"/>
+<circle cx="259.68" cy="391" r="7" fill="#984422"/>
+<text x="165" y="382">Lower Orlop</text>
+<text x="165" y="408">One walk</text>
+<text x="169" y="517" class="rust">X331 points deeper</text>
+<!-- No. 2 is 6.096 by 5.0292 m, centre (471,391). -->
+<rect x="318.6" y="265.27" width="304.8" height="251.46" fill="#d8efe4" stroke="#19384a" stroke-width="2"/>
+<rect x="433" y="265.27" width="76" height="251.46" fill="#d6dfe6" stroke="#19384a" stroke-width="2"/>
+<path class="check" d="M334.6 291V491M607.4 291V491M346 281.27H366M576 281.27H596M346 500.73H416M526 500.73H596"/>
+<circle cx="607.4" cy="391" r="7" fill="#984422"/>
+<text transform="translate(477 391) rotate(-90)">Firemen’s passage</text>
+<text x="383" y="382">Port</text><text x="383" y="408" class="small">HOLD2</text>
+<text x="557" y="382">Starboard</text><text x="557" y="408" class="small">COVER2</text>
+<text x="471" y="549" class="rust">X332 · side unconfirmed</text>
+<text class="left" x="38" y="607">At least one approach worked at both ends of each green run.</text>
+<text class="left" x="38" y="635">The two walks beneath No. 2 remain separate.</text>
+<text class="head left" x="710" y="145">What interrupts the descent?</text>
+<text class="left" x="710" y="177">Starboard trial lines · Schematic heights</text>
+<text class="head" x="811" y="230">No. 1</text><text class="head" x="1054" y="230">No. 2</text>
+<path class="guide" d="M811 250V568M1054 250V568"/>
+<path class="stop" d="M725 265H897M968 265H1140M725 459H897M968 459H1140"/>
+<text x="811" y="294">Forecastle slab</text><text x="1054" y="294">C well slab</text>
+<path d="M725 365H897M968 365H1140M725 553H897M968 553H1140"/>
+<text x="811" y="391">G cover</text><text x="1054" y="391">D slab</text>
+<text x="811" y="488">Lower cover</text><text x="1054" y="488">Lower cover</text>
+<text x="811" y="578">Lower002</text><text x="1054" y="578">Hold003</text>
+<text class="left" x="710" y="623">Every trial met a barrier. The model gives no</text>
+<text class="left" x="710" y="649">continuous climb on either side.</text>
+</svg>

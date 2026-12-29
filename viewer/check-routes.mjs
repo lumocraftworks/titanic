@@ -1,6 +1,6 @@
 import {route410,route411,route415,route419,route423,route431A,route431B,route431} from './route410.js'
 import {covers318} from './routes318.js'
-import {serviceTurns} from './escape52.js'
+import {serviceTurns,port543} from './escape52.js'
 import {routes282} from './routes282.js'
 import {routes239} from './routes239.js'
 import {routes223} from './routes223.js'
@@ -52,7 +52,7 @@ for(const destination of 'dCBA'){
 roundTrip([...servicePath,[8.9,serviceStation,'T']])
 const portService=[[-5.78,14.32,'E'],...serviceTurns(14.32),[-5.78,123.8,'E']]
 const portRun=[...portService,[-8.54,123.8,'E'],[-8.54,148.1,'E'],
- [-5.78,148.1,'E'],[-5.78,203.04,'E'],[-3.08,203.04,'N']]
+ [-5.78,148.1,'E'],...port543,[-5.78,203.04,'E'],[-3.08,203.04,'N']]
 roundTrip([[-5.7029,6.22,'U'],[-5.7029,14.32,'E'],...portRun,
  [-3.08,207.7,'N'],[-1.9113,207.7,'N'],[-1.9113,202.6,'V']])
 roundTrip([[6.85,q.passage.liftApproach,'E'],[0,q.passage.liftApproach,'e'],[0,52.69,'e']])

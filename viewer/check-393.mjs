@@ -14,14 +14,20 @@ const {M,N}=atlas.bulkheads, scale=(3347-2420)/(N-M)
 const aft=x=>M+(3347-x)/scale, port=y=>(803-y)/scale
 const [fore,first,centre,last,aftEnd]=[2938,2799,2776,2753,2609].map(aft)
 const [front,axis,stop,back]=[576,530,490,445].map(port)
-const bank=nav.lowerRooms.filter(([k,a,b,l,r])=>k==='E'&&r===-6.7&&a>=165&&b<=176)
+const bank=nav.lowerRooms.filter(([k,a,b,l,r])=>k==='E'&&r===-4.5&&a>=165&&b<=176)
 assert.equal(bank.length,4)
 const [[,start],[,a,cut],[,,b],[,,end]]=bank
 near(start,165.26);near(a,167.89);near(cut,170.52);near(b,173.15);near(end,175.78)
 const projected=bank.map(([,u,v])=>round(overlap(u,v,fore,aftEnd)))
 assert.deepEqual(projected,[.996,2.63,2.63,.559])
-const [,, ,left,right]=nav.areas.find(([k,u,v,l,r])=>k==='E'&&u<fore&&v>aftEnd&&l<-5.78&&r>-5.78)
-const inner=-right,outer=-left,lane=(inner+outer)/2
+const [,, ,left,right]=nav.areas.find(([k,u,v,l,r])=>k==='E'&&u<fore&&v>aftEnd&&l<-3.7&&r>-3.7)
+const liveLane=-(left+right)/2
+near(liveLane,3.70)
+near(overlap(-right,-left,front,back),0)
+assert(front+right>1.6)
+// Retain the pre-543 paper comparisons and reproducible historical
+// diagram at their study 393 positions. Test live walks separately.
+const inner=4.86,outer=6.70,lane=5.78
 near(lane,5.78)
 near(overlap(inner,outer,front,back),1.84)
 // Vary centreline and side independently. The clearest result is still
@@ -37,7 +43,7 @@ const doorSet=doorSystem(nav.leaves,[],nav.obstacles)
 const leaves=doorSet.leaves.filter(d=>d.level==='E'&&d.x <0&&d.s>start&&d.s<end)
 assert.equal(leaves.length,5)
 const linen=leaves.find(d=>d.label.endsWith('After linen room'))
-near(linen.x,-inner);near(linen.s,170)
+near(linen.x,right);near(linen.s,170)
 const current=[]
 for(const [,u,v,l,r] of bank){
  const inside=([k,x,s])=>k==='E'&&x>l&&x<r&&s>u&&s<v
@@ -53,7 +59,7 @@ let returns=0
 useDoorCollision(doorSet.blocks)
 try{
  for(const speed of [1,3,6])for(const d of leaves){
-   const p={x:-lane,y:-d.s,level:'E'}
+   const p={x:-liveLane,y:-d.s,level:'E'}
    const move=(x,s)=>{
      const dx=x-p.x,dy=-s-p.y,t=Math.hypot(dx,dy)/travelSpeed(speed),n=Math.ceil(t*30)
      for(let i=0;i<n;i++)walk(p,1,0,Math.atan2(dx,dy),t/n,speed)
@@ -63,9 +69,9 @@ try{
    assert(!clear(d.x,-d.s,'E'))
    doorSet.set(d,true);doorSet.advance(1)
    move(d.x+(d===linen ? .9 : -1.4),d.s)
-   move(-lane,d.s)
+   move(-liveLane,d.s)
    doorSet.set(d,false);doorSet.advance(1)
-   move(-lane,start);move(-lane,end)
+   move(-liveLane,start);move(-liveLane,end)
    returns++
  }
 }finally{useDoorCollision(null)}

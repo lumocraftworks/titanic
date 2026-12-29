@@ -2,6 +2,8 @@
 
 **Subsequent finding.** [Study 520](sprint520.md) revisits the closed lining described below after the transverse passage opened. COLD321 now faces a working low door. The hatch comparison remains independent.
 
+[Study 543](sprint543.md) moved the E Deck port passage clear of the projected No. 4 hatch. The starboard aisle still overlaps the projection. The comparison below records the earlier fit.
+
 ![No. 4 hatch and trunk outlines relative to bulkhead N](plan-321.svg)
 
 **Test a pair of trunks centred 1.50 m forward of N, at 8.65 m either side.** This clears the two E Deck longitudinal aisles in a plan overlay. It still intersects seven fitted rooms and parts of the second-class public rooms. The reconstruction keeps the existing geometry pending a coordinated refit. For an independent access check, **COLD321** faces the refrigerator door from inside No. 5.

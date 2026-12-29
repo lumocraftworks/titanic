@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc">
+<title id="title">Port working passage on E Deck at N and O</title>
+<desc id="desc">Each bar spans the passage from the inboard wall to the outboard wall. The two drawings agree that the passage steps inboard between N and O. The new N position is between the two readings. O remains too far outboard.</desc>
+<rect width="1000" height="640" fill="#fcfbf7"/>
+<g font-family="Arial,sans-serif" fill="#143e48">
+<text x="42" y="47" font-size="29" font-weight="700">How far from the centreline was the passage?</text>
+<text x="42" y="81" font-size="17">E Deck   /   Each bar spans the walls. The number is the centre in metres to port.</text>
+<path stroke="#9daeb0" fill="none" d="M220 128 H948 M220 128 V550"/>
+<path stroke="#d5dfde" stroke-dasharray="5 4" d="M324 128V550 M428 128V550 M532 128V550 M636 128V550 M740 128V550 M844 128V550 M948 128V550"/>
+<g font-size="15" text-anchor="middle">
+<text x="220" y="119">0</text><text x="324" y="119">1</text><text x="428" y="119">2</text><text x="532" y="119">3</text><text x="636" y="119">4</text><text x="740" y="119">5</text><text x="844" y="119">6</text><text x="948" y="119">7 m</text>
+</g>
+<g font-size="20" font-weight="700"><text x="42" y="160">N   /   177.62 m aft</text><text x="42" y="387">O   /   194.08 m aft</text></g>
+<g font-size="17"><text x="42" y="195">1911 Plate IV</text><text x="42" y="235">Comparative E</text><text x="42" y="275">Refitted passage</text><text x="42" y="315">Previous passage</text>
+<text x="42" y="422">1911 Plate IV</text><text x="42" y="462">Comparative E</text><text x="42" y="502">Retained passage</text></g>
+<g fill="#c8e4ec" stroke="#406f81">
+<rect x="517.3" y="174" width="158.1" height="30"/><rect x="531.4" y="214" width="165.3" height="30"/>
+<rect x="474.5" y="401" width="142.0" height="30"/><rect x="489.0" y="441" width="144.0" height="30"/>
+</g>
+<rect x="521.6" y="254" width="166.4" height="30" fill="#14756c"/>
+<g fill="#ffe2bb" stroke="#a85731"><rect x="725.4" y="294" width="191.4" height="30"/><rect x="725.4" y="481" width="191.4" height="30"/></g>
+<g font-size="16" font-weight="700" text-anchor="middle"><text x="596.4" y="195">3.62</text><text x="614" y="235">3.79</text><text x="604.8" y="275" fill="white">3.70</text><text x="821.1" y="315">5.78</text>
+<text x="545.5" y="422">3.13</text><text x="561" y="462">3.28</text><text x="821.1" y="502">5.78</text></g>
+<path d="M42 348 H948" stroke="#a8b9b8"/>
+<text x="42" y="581" font-size="18" font-weight="700">The walls shift beside No. 5 hatch between stations 186.85 and 187.80 m.</text>
+<text x="42" y="611" font-size="16">O awaits a check of the stern sections and the approach to the third-class landing.</text>
+</g></svg>

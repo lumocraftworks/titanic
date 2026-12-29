@@ -536,7 +536,7 @@ X1063,Moving assembly,D,143,6.52,Dispensary and surgery,D080 D038,model · compa
 X1064,Moving assembly,D,208.58,-4.4,D Deck · Port after stair return,D055 D057,model · comparative D plan · swing and width inferred,1471,LowerLeaf,X1065,Matching families
 X1065,Moving assembly,D,208.58,4.4,D Deck · Starboard after stair return,D056 D057,model · comparative D plan · swing and width inferred,1472,LowerLeaf,X1064,Matching families
 X1067,Moving assembly,E,-21.65,0,Trimmers’ watch · forward,E002 E114,Inquiry · comparative E · watch boundaries and doors fitted,1060,LowerLeaf,,Centreline
-X1073,Estimated access reservation,E,172.05,-2.95,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,,,,No reflected match
+X1073,Estimated access reservation,E,172.05,-2.9,"Linen, sanitary rooms and hatch trunk",E076 E070,inferred · separate sanitary opening unconfirmed,,,,No reflected match
 X1074,Estimated access reservation,E,209.32,0.0,After lavatories,E085 E084,inferred,,,,Centreline
 X1076,Moving assembly,F,63.9,-7,Stewards’ accommodation,F029 F030,model · forward door · comparative plan,1019,LowerLeaf,,No reflected match
 X1081,Moving assembly,G,20.0,6.59,Sea post office,G015 G014,model · office entrance inferred,941,LowerLeaf,,No reflected match
@@ -796,7 +796,7 @@ X1529,Moving assembly,E,32,-4.4846,E Deck · Linen by first casing,E011 E053,mod
 X1530,Moving assembly,E,70.6,-4.4846,E Deck · Second casing service,E011 E056,model · service space inferred,1274,LowerLeaf,,No reflected match
 X1531,Moving assembly,E,104.6,-4.4846,E Deck · Third casing service,E011 E058,model · service space inferred,1275,LowerLeaf,,No reflected match
 X1532,Moving assembly,E,123.8,-4.4846,E Deck · Forward engine access,E012 E061,model · service space inferred,1276,LowerLeaf,,No reflected match
-X1533,Moving assembly,E,170,-4.86,E Deck · After linen room,E070 E071,model · service space inferred,1277,LowerLeaf,,No reflected match
+X1533,Moving assembly,E,170,-2.9,E Deck · After linen room,E070 E076,model · service space inferred,1277,LowerLeaf,,No reflected match
 X1534,Moving assembly,E,201.56,-6.7,E Deck · Port stern accommodation,E079 E080,model · service space inferred,1278,LowerLeaf,,No reflected match
 X1542,Moving assembly,G,140.02,-12.47,Brine return tank room,G038,model · comparative G plate · internal door fit inferred,1378,LowerLeaf,,No reflected match
 X1543,Moving assembly,G,129.84,-13.25,Paint store,G038,model · comparative G plate · internal door fit inferred,1379,LowerLeaf,,No reflected match

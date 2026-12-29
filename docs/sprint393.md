@@ -1,5 +1,7 @@
 # Aft E Deck · The two six-berth rooms in Hart’s section
 
+**Update from [study 543](sprint543.md).** The passage now runs farther inboard. The printed rooms clear its centreline, but their boundaries still extend into both neighbouring cabins. The diagram and measurements below show the earlier layout.
+
 Start in [the first port cabin](https://rmstitanic.app/explore/?start=AFT135), leave through the door behind you and turn aft along Scotland Road. The next two cabin doors face the passage. [Look forward from the other end](https://rmstitanic.app/explore/?start=LANE393) to see the spacing. The comparative drawing shows two doors facing **each other** across a short recess. The difference reaches across the passage to the linen room.
 
 **Retain the four provisional cabins for now.** A firsthand account supports two rooms for six people in this part of E Deck. The drawing suggests a possible pair. Transferring those walls directly would block Scotland Road. The alternatives below preserve the passage by changing other parts of the plan.

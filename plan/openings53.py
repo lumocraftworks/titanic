@@ -76,7 +76,7 @@ def disposition(gate):
         return 'Moving assembly'
     if gate['name'] == 'Passage transfer':
         return 'Floor transition'
-    if gate['grade'] == 'inferred':
+    if gate['grade'] in ('inferred', 'inferred · separate sanitary opening unconfirmed'):
         return 'Estimated access reservation'
     if gate['grade'] in ('model · 14b · inferred', 'model · B suite fit inferred'):
         return 'Open circulation in model'

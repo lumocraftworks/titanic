@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 953" role="img" aria-labelledby="title desc">
+<title id="title">Turbine escape on E Deck, comparison with the fitted rooms</title>
+<desc id="desc">The plan puts crew rooms outboard of the passage. In the model the crew rooms intervene between the casing and the passage. The kitchen spiral terminates above E on the profile. A lower climb meets the casing plate.</desc>
+<defs>
+ <g id="cross" stroke="#a64028" stroke-width="4"><path d="M-8 -8L8 8M-8 8L8 -8"/></g>
+ <pattern id="rack" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#a64028" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="953" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193845">
+ <text x="46" y="49" font-size="28" font-weight="700">539   /   Which way out of the turbine casing?</text>
+ <text x="46" y="84">Port side of E Deck   ·   Bow right →   ·   Stations in metres aft   ·   Selected outlines only   ·   Both plans at 53 px/m</text>
+ <path d="M46 107H1150" stroke="#809995"/>
+ <text x="46" y="145" font-size="21" font-weight="700">1911 Plate IV   /   comparative outlines</text>
+ <text x="644" y="145" font-size="21" font-weight="700">Model   /   fitted crew rooms</text>
+ <g stroke="#55737a" stroke-width="1.8">
+   <path d="M46 434H547V532H46" fill="#d0e7df"/>
+   <path d="M46 289H107V434H46M107 311H287V434H107ZM287 311H405V434H287ZM405 292H499V380H465V434H405Z" fill="#ede1cc"/>
+   <path d="M405 382H465M405 407H465" fill="none"/>
+   <path d="M46 532H118V596H46" fill="#e4e9e4"/>
+   <path d="M118 684V532H264V684" fill="#e4e9e4"/>
+   <path d="M264 684V532H492V684" fill="#eee3ce"/>
+   <path d="M264 553V586H257V553H264Z" stroke="none" fill="#e4e9e4"/>
+   <path d="M264 586L238 566Q248 551 264 553M69 532L85 511Q96 521 96 532" fill="none"/>
+   <path d="M547 183V684" stroke-width="3"/>
+   <path d="M644 326H764V197H1145V300H842V446H644" fill="#d0e7df"/>
+   <path d="M644 684V446H838V684" fill="#e4e9e4"/>
+   <path d="M842 300H1135V508H842ZM978 300V508" fill="#ede1cc"/>
+   <path d="M842 684V508H1135V684" fill="#eee3ce"/>
+   <path d="M838 463H827V651H838Z" fill="url(#rack)" stroke="#a64028"/>
+   <path d="M1145 183V684" stroke-width="3"/>
+   <path d="M46 684H547M644 684H1145" stroke-dasharray="9 4 2 4"/>
+ </g>
+ <g font-weight="700" fill="#075a54">
+   <text x="68" y="470">Working passage</text>
+   <text x="784" y="242">Working passage</text>
+   <text x="784" y="267" font-weight="400">8.54 m to port at this bay</text>
+ </g>
+ <text x="108" y="209" fill="#a64028" font-weight="700">Possible opening near 145.8 m</text>
+ <text x="108" y="233">Only on the comparative E sheet.</text>
+ <path d="M99 215H65V267H297V511" fill="none" stroke="#a64028" stroke-dasharray="5 4" stroke-width="2"/>
+ <path d="M278 532L297 511L315 532" fill="none" stroke="#a64028" stroke-width="2.5" stroke-dasharray="5 3"/>
+ <g text-anchor="middle">
+   <text x="197" y="377">Waiters</text><text x="354" y="375">Crew</text><text x="452" y="340">Cooks</text>
+   <text x="82" y="559">Fan</text><text x="82" y="580">store</text>
+   <text x="188" y="611">Electrical</text><text x="188" y="634">store</text>
+   <text x="375" y="598" font-weight="700">Turbine casing</text>
+   <text x="375" y="623">Swing to store only</text>
+   <text x="738" y="560">Fitted store</text><text x="738" y="585">R36-304</text>
+   <text x="908" y="392">Wash bay</text><text x="908" y="416">R36-301</text>
+   <text x="1054" y="392">Cooks</text><text x="1054" y="416">R36-300</text>
+   <text x="743" y="395">X1213</text>
+   <text x="952" y="630" font-weight="700">Turbine casing</text>
+ </g>
+ <path d="M754 446H801M879 300H910" stroke="#00766d" stroke-width="6"/>
+ <path d="M895 302V577H838" fill="none" stroke="#a64028" stroke-width="2" stroke-dasharray="6 6"/>
+ <use href="#cross" x="895" y="508"/><use href="#cross" x="837" y="577"/>
+ <path d="M1054 665H1096V684H1054Z" fill="#92cbbb" stroke="#075a54" stroke-dasharray="3 2"/>
+ <text x="1028" y="654" font-size="15">Trial 142.55</text>
+ <g font-size="15">
+   <text x="46" y="707">Centreline</text><text x="264" y="707" text-anchor="middle">146.39</text><text x="547" y="707" text-anchor="end">L   141.05</text>
+   <text x="644" y="707">Centreline</text><text x="838" y="707" text-anchor="middle">146.84</text><text x="1145" y="707" text-anchor="end">L   141.05</text>
+ </g>
+ <path d="M46 733H1150" stroke="#809995"/>
+ <text x="46" y="768" font-size="20" font-weight="700">Court profile   /   schematic</text>
+ <path d="M46 797H248M46 862H248M46 913H248" stroke="#55737a" stroke-width="2"/>
+ <path d="M138 798L94 814L138 830L94 846L138 862" stroke="#075a54" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+ <text x="259" y="803">Boat</text><text x="259" y="868">D   ·   kitchen level</text><text x="259" y="919">E   ·   working passage</text>
+ <text x="562" y="773" font-size="20" font-weight="700">The spiral can explain the upper marks.</text>
+ <text x="562" y="808">It ends one level above the working passage in profile.</text>
+ <text x="562" y="842">The lower ladder position and exit are still uncertain.</text>
+ <text x="562" y="876">At 142.55 m the trial rises to a solid plate below E.</text>
+ <text x="562" y="910" fill="#a64028">Both side transfers meet walls. Shelves also block the store.</text>
+</g>
+</svg>

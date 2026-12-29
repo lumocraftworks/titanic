@@ -5,7 +5,7 @@ from berths59 import fit as fit_third
 from fittings import Parts
 from joinery import door
 from skin import zone
-from passage import height
+from passage import height,N_OUT,N_LANE,N_TURN
 
 class Wing:
     """One side of a passage. Paths start on a previously tested landing."""
@@ -29,7 +29,7 @@ class Wing:
         court=self.k=='g' and self.hand<0 and 11.66<=a+.04 and b<=22.10 and l>=4.49
         permanent=self.k=='f' and self.head==2.19 and (l>=5.70 or 22.17<=a<38.68)
         forward=self.k=='f' and self.head==2.21 and b<=22.12
-        bank_e=self.k=='E' and ((self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
+        bank_e=self.k=='E' and ((self.hand<0 and 165.2<=a and b<=175.82 and self.head==2.39) or (self.hand>0 and 24.9<a<162 and l>=7.46) or (self.hand<0 and 26<a<162 and l>=7.03))
         cold=self.k=='i' and self.head==2.19 and 159.46<a<175.81
         forward_e=self.k=='E' and self.head==2.38 and -5.64<a<9.1
         # The extended office shares the stair cheek. Match the lining
@@ -319,6 +319,7 @@ def e_banks():
         (165.26,175.78,12.18,4,'Third-class after cabin'),(178.01,189.21,10.6,4,'Third-class after cabin'),
         (189.3,198.87,8.62,3,'Third-class after cabin')]:
         l=7.0754 if a<122.5 or 146.8<a<165 else 9.8354 if a<146.8 else 6.7
+        if a==165.26:l=N_OUT
         # The outer lining remains outboard across the entire turn.
         if a==146.88:
             yield -1,a,150.91,9.8354,r,1,name
@@ -377,7 +378,11 @@ def working(ctx):
         elif name=='Aft service compartment return':
             door_station=(a+b)/2
             a=146.72
-        w.row(a,b,l,r,count,name,[(lane,start)],lane,True,door_station=door_station)
+        origin=[(lane,start)]
+        if hand<0 and a==165.26:
+            origin.extend([(lane,N_TURN),(N_LANE,N_TURN)])
+            lane=N_LANE
+        w.row(a,b,l,r,count,name,origin,lane,True,door_station=door_station)
         if name=='First saloon waiters':
             from waiters155 import fit
             fit(w,a,b,l,r,count)

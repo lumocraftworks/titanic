@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 931" role="img" aria-labelledby="title desc">
+<title id="title">Trial escape trunks at bulkheads N and O</title>
+<desc id="desc">At N the trial meets the inboard lining of the new E passage. At O the passage is 2.47 metres outboard and the trial cuts through the brine bank. The lower approaches belong to separate compartments.</desc>
+<defs>
+ <g id="hit" stroke="#a34425" stroke-width="4"><path d="M-7 -7L7 7M7 -7L-7 7"/></g>
+ <pattern id="obstacle" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#a34425" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="931" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193845">
+ <text x="46" y="49" font-size="28" font-weight="700">540   /   Two projected escapes to the working passage</text>
+ <text x="46" y="83">Looking forward   ·   Port left   ·   Heights at half horizontal scale   ·   Trial width 800 mm   ·   Selected obstructions</text>
+ <path d="M46 110H1150M598 126V758" stroke="#809995"/>
+ <g font-size="21" font-weight="700">
+  <text x="46" y="154">N   /   Electrical machinery</text>
+  <text x="626" y="154">O   /   Shaft tunnel</text>
+ </g>
+ <text x="46" y="184">Station 177.17 m   ·   Trial 2.55 m to port</text>
+ <text x="626" y="184">Station 193.65 m   ·   Trial 2.35 m to port</text>
+ <g stroke="#577178" stroke-width="1.8">
+   <path d="M45 260H560M625 260H1140" stroke-dasharray="5 6"/>
+   <path d="M254 204V260H363V204M684 204V260H810V204" fill="#d0e7df" stroke="#075a54" stroke-width="4"/>
+   <path d="M360 450V260H414V648H360ZM953 655V260H1007V655H953Z" stroke="#a34425" stroke-dasharray="7 5" fill="#f6e4d9"/>
+   <path d="M560 204V650M1140 204V658" stroke-dasharray="8 5 2 5"/>
+   <path d="M48 648H560M628 655H1140" stroke-width="4"/>
+   <path d="M47 451H560V455H47ZM627 559H1140V562H627Z" fill="#577178"/>
+   <path d="M47 462H560M47 551H560M627 467H1140M627 556H1140" stroke-width="3"/>
+   <path d="M627 476H1140" stroke="#5084a0" stroke-width="5"/>
+   <path d="M47 348H360M397 348H560" stroke-width="3"/>
+   <rect x="360" y="462" width="54" height="89" fill="url(#obstacle)" stroke="#a34425"/>
+   <path d="M961 479H999V552H961Z" fill="url(#obstacle)" stroke="#a34425"/>
+ </g>
+ <g fill="#075a54" font-weight="700" text-anchor="middle">
+   <text x="308" y="237">E refit</text><text x="747" y="237">E today</text>
+ </g>
+ <g fill="#a34425">
+   <text x="48" y="231">Port passage</text><text x="48" y="252">3.70 m off centre</text>
+   <text x="46" y="307">309 mm to inner lining</text>
+   <text x="630" y="307">2.469 m to inner lining</text>
+   <path d="M257 301H363V273M810 277H980M810 268V286M980 268V286" stroke="#a34425" stroke-width="2" fill="none"/>
+ </g>
+ <use href="#hit" x="363" y="260"/><use href="#hit" x="980" y="260"/>
+ <g>
+  <text x="48" y="381">F partitions and door guides</text>
+  <text x="48" y="436">Machinery casing   −15.55 m</text>
+  <text x="48" y="495">Transverse passage</text><text x="48" y="518">and solid reserve</text>
+  <text x="48" y="607">Electrical walk</text><text x="48" y="631">Rise to E   11.402 m</text>
+  <text x="627" y="359">Plate IV places the passage</text><text x="627" y="383">closer to the proposed head.</text>
+  <text x="627" y="450">Overhead   −15.83 m</text>
+  <text x="627" y="505">Insulation and brine coils</text><text x="627" y="529">at the aft edge of the trial</text>
+  <text x="627" y="588">Watertight roof   −18.63 m</text>
+  <text x="627" y="636">Port walk   ·   Rise to E   11.601 m</text>
+ </g>
+ <use href="#hit" x="387" y="451"/><use href="#hit" x="980" y="561"/>
+ <g font-size="15" fill="#426174">
+   <text x="560" y="679" text-anchor="end">Centreline</text><text x="1140" y="686" text-anchor="end">Centreline</text>
+ </g>
+ <g font-weight="700">
+   <text x="46" y="717">40 of 168 shifted trials touch walkable E points.</text>
+   <text x="626" y="717">All 147 shifted trials hit the brine bank.</text>
+ </g>
+ <text x="46" y="744">No trial centre lands in the passage.</text>
+ <text x="626" y="744">None touches a walkable E point.</text>
+ <path d="M46 771H1150" stroke="#809995"/>
+ <text x="46" y="813" font-size="20" font-weight="700">Read the section as a clearance test.</text>
+ <text x="46" y="850">Each dashed strip projects a repeated port square on the 1911 plans. The court profile gives its possible height.</text>
+ <text x="46" y="883">The outlines do not establish a clear shaft width, ladder hand or exit door. Crosses mark model conflicts.</text>
+</g>
+</svg>

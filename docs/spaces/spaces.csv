@@ -390,14 +390,14 @@ E065,E,Turbine access and sanitary rooms,R,146.8,148.14,-4.4846,6.18,-8.6868,pla
 E066,E,Turbine access and sanitary rooms,R,148.14,149.3908,-4.4846,6.18,-8.6868,plan envelope,X1072 X1126 X1127 X1230 X1232
 E067,E,Turbine access and sanitary rooms,R,149.3908,161.95,-4.4846,6.18,-8.6868,plan envelope,X072 X073 X075 X142 X143 X1072 X1114 X1115 X1127 X1128
 E068,E,"After cross passage, lift and class division",R,161.95,165.1,-14,14,-8.6868,plan envelope,X115 X119 X952 X986 X1128 X1187 X1197 X1199 X1204 X1220 X1221
-E069,E,Third-class after cabins · port,C,165.1,198.96,-14,-6.7,-8.6868,estimate,X124 X863 X953
-E070,E,Working passage aft,R,165.1,198.96,-6.7,-4.86,-8.6868,plan envelope,X176 X179 X315 X317 X318 X863 X1089 X1204 X1205 X1533
-E071,E,Port stair approach,R,165.1,198.96,-4.86,-2.95,-8.6868,plan envelope,X116 X866 X1073 X1089 X1199 X1233 X1533
+E069,E,Third-class after cabins · port,C,165.1,198.96,-14,-6.7,-8.6868,Plate IV · N passage fitted · adjoining divisions and aft return inferred,X124 X863 X953
+E070,E,Working passage aft,R,165.1,178.93,-4.5,-2.9,-8.6868,Plate IV · N passage fitted · adjoining divisions and aft return inferred,X176 X179 X315 X317 X318 X863 X1073 X1089 X1199 X1204 X1205 X1533
+E071,E,Port stair approach,R,178.93,198.96,-4.86,-2.95,-8.6868,Plate IV · N passage fitted · adjoining divisions and aft return inferred,X116 X866 X1089 X1233
 E072,E,Starboard stair approach,R,165.1,182.68,2.95,6.18,-8.6868,plan envelope,X120 X867 X1097 X1187
 E073,E,Starboard passenger alley aft,R,165.1,182.68,6.18,7.52,-8.6868,plan envelope,X125 X177 X864 X1097 X1221
 E074,E,Third-class after cabins · starboard,C,165.1,182.68,7.52,14,-8.6868,estimate,X864 X987
 E075,E,Third-class after cabins · starboard,C,182.68,198.96,2.95,14,-8.6868,estimate,X865
-E076,E,"Linen, sanitary rooms and hatch trunk",S,165.1,179,-2.95,2.95,-8.6868,estimate,X1073
+E076,E,"Linen, sanitary rooms and hatch trunk",S,165.1,179,-2.9,2.95,-8.6868,Plate IV · N passage fitted · adjoining divisions and aft return inferred,X1073 X1533
 E077,E,After second-class stair lobby,R,179,184,-2.95,2.95,-8.6868,plan envelope,X078 X081 X116 X120 X866 X867
 E078,E,"Hatch trunks, ladders and stores",H,184,198.96,-2.95,2.95,-8.6868,plan envelope,X078 X079 X126 X127 X865
 E079,E,Third-class stern accommodation · port,C,198.96,203.71,-14,-6.7,-8.6868,estimate,X868 X1534

@@ -379,4 +379,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Boiler-room ladders](sprint531.md) pass the Orlop height. Look for intermediate grating details before adding stops.
 * [Engine-room galleries](sprint532.md) include a reachable controls platform. Resolve the turbine route through the frame and E Deck boundary before allowing a through walk.
 * [Coal storage](sprint535.md) needs the forward halves of paired bunkers and a verified layout of service doors and chutes.
-* [Door and furniture trials](sprint537.md) extend the whole-file comparison to 19 families. Compare room door templates across regions, including runtime and identity checks.
+* [Door and furniture trials](sprint537.md) extend the whole-file comparison to 19 families. [Room doors](sprint538.md) saved more with independent dictionaries. Test the remaining moving families and their shared geometry ranges before proposing delivery changes.
+* [Port working passage](sprint543.md) now crosses N farther inboard. [Two plan readings](sprint542.md) point to another shift near No. 5 hatch. Check the shell breadth at O, adjoining rooms and both door centres before continuing aft.
+* [Port shaft escape](sprint540.md) still lacks a clear path to E. Resolve the brine bank and landing independently of the [turbine ascent](sprint539.md), where the upper spiral serves a different journey.
+* [Cargo handling](sprint541.md) required safe access while loading. Locate the gratings, covers and crew doors independently before opening a through route at sea.

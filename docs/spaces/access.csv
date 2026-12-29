@@ -357,7 +357,7 @@ X172,bulkhead,M bulkhead,count documented · passage centre inferred,,E021,1,E,1
 X173,bulkhead,N bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold019 Hold021,1,Hold,177.6244,2.0955,ER
 X174,bulkhead,N bulkhead,Inquiry · N refrigerator door · secondary dimensions · hand and pocket fitted,0.9144,Orlop022 Orlop025,1,Orlop,177.6244,-1.2192,AftStore
 X175,bulkhead,N bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F059 F064,1,F,177.6244,-3.7338,l
-X176,bulkhead,N bulkhead,count documented · passage centre inferred,,E070,1,E,177.6244,-5.78,E
+X176,bulkhead,N bulkhead,Inquiry count · Plate IV passage · centre inferred,,E070,1,E,177.6244,-3.7,E
 X177,bulkhead,N bulkhead,count documented · passage centre inferred,,E073,1,E,177.6244,6.85,E
 X178,bulkhead,O bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold021,1,Hold,194.0836,2.2987,ER
 X179,bulkhead,O bulkhead,count documented · passage centre inferred,,E070,1,E,194.0836,-5.78,E
@@ -615,7 +615,7 @@ X313,escape,Reciprocating engine gratings,route described · landings inferred,,
 X314,escape,Turbine gratings,route described · landings inferred,,Hold018 Boat071,1,Hold,151,-4,
 X314,escape,Turbine gratings,route described · landings inferred,,Hold018 Boat071,2,Boat,146.8,-8.95,
 X315,escape,Electric engines to working passage,route described · landings inferred,,Hold019 E070,1,Hold,166,0,
-X315,escape,Electric engines to working passage,route described · landings inferred,,Hold019 E070,2,E,166,-5.78,
+X315,escape,Electric engines to working passage,route described · landings inferred,,Hold019 E070,2,E,166,-3.7,
 X316,escape,Forward pipe tunnel to working passage,route described · landings inferred,,Tunnel001 E011,1,Tunnel,19,0,
 X316,escape,Forward pipe tunnel to working passage,route described · landings inferred,,Tunnel001 E011,2,E,19,-5.78,
 X317,escape,Port shaft tunnel to working passage,route described · landings inferred,,Hold020 E070,1,Hold,184,-3,
@@ -1396,7 +1396,7 @@ X1069,review,Reciprocating engine access,casing overlap · no through route esta
 X1070,review,Reciprocating engine access,casing overlap · no through route established,,E062 E063,1,E,125.0908,1.5777,
 X1071,review,Turbine access and sanitary rooms,casing overlap · no through route established,,E064 E065,1,E,146.8,0.8477,
 X1072,review,Turbine access and sanitary rooms,casing overlap · no through route established,,E066 E067,1,E,149.3908,0.8477,
-X1073,door,"Linen, sanitary rooms and hatch trunk",inferred,,E076 E071,1,E,172.05,-2.95,
+X1073,door,"Linen, sanitary rooms and hatch trunk",inferred · separate sanitary opening unconfirmed,,E076 E070,1,E,172.05,-2.9,
 X1074,door,After lavatories,inferred,,E085 E084,1,E,209.32,0.0,
 X1075,review,Bath service strip,no opening through cubicle wall · service extent unknown,,F023 F024,1,F,45.1728,5.48,
 X1076,door,Stewards’ accommodation,model · forward door · comparative plan,,F029 F030,1,F,63.9,-7,f
@@ -1522,12 +1522,12 @@ X1195,open edge,Working passage 15.7 ↔ Working passage 122.5,inferred · circu
 X1196,open edge,Working passage 146.8 ↔ Working passage 149.39,inferred · circulation study,,E014 E015,1,E,149.3908,-5.78,
 X1197,open edge,"Working passage 149.39 ↔ After cross passage, lift and class division",inferred · circulation study,,E015 E068,1,E,161.95,-5.78,
 X1198,open edge,Starboard passenger alley 55.9 ↔ Stewards’ stair foot,inferred · circulation study,,E017 E059,1,E,116.13,6.18,
-X1199,open edge,"After cross passage, lift and class division ↔ Port stair approach",inferred · circulation study,,E068 E071,1,E,165.1,-3.905,
+X1199,review,Former stair approach · duplicate of X1204,superseded · cross passage meets working passage here,,E068 E070,1,E,165.1,-3.905,
 X1200,open edge,Starboard forward gallery ↔ Starboard gallery by uptake,inferred · circulation study,,A035 A038,1,A,70,4.1,
 X1201,open edge,Starboard gallery by uptake ↔ Starboard lounge passage,inferred · circulation study,,A038 A044,1,A,75.4,4.1,
 X1202,open edge,Port lounge vestibule ↔ Port through gallery,inferred · circulation study,,A049 A052,1,A,110,-4.075,
 X1203,open edge,Port through gallery ↔ Port after gallery,inferred · circulation study,,A052 A055,1,A,120,-4.075,
-X1204,open edge,"After cross passage, lift and class division ↔ Working passage aft",inferred · circulation study,,E068 E070,1,E,165.1,-5.78,
+X1204,open edge,"After cross passage, lift and class division ↔ Working passage aft",model · cross passage return inferred,,E068 E070,1,E,165.1,-3.7,E
 X1205,open edge,Working passage aft ↔ Working passage end,inferred · circulation study,,E070 E080,1,E,198.96,-5.78,
 X1206,open edge,Stores alley 158.4 ↔ Stores alley 163,inferred · circulation study,,G047 G050,1,G,163,-3.95,
 X1207,open edge,Stores alley 163 ↔ Stores alley 168,inferred · circulation study,,G050 G053,1,G,168,-3.95,
@@ -1874,7 +1874,7 @@ X1529,door,E Deck · Linen by first casing,model · service space inferred,0.885
 X1530,door,E Deck · Second casing service,model · service space inferred,0.885,E011 E056,1,E,70.6,-4.4846,E
 X1531,door,E Deck · Third casing service,model · service space inferred,0.885,E011 E058,1,E,104.6,-4.4846,E
 X1532,door,E Deck · Forward engine access,model · service space inferred,0.885,E012 E061,1,E,123.8,-4.4846,E
-X1533,door,E Deck · After linen room,model · service space inferred,0.885,E070 E071,1,E,170,-4.86,E
+X1533,door,E Deck · After linen room,model · service space inferred,0.885,E070 E076,1,E,170,-2.9,E
 X1534,door,E Deck · Port stern accommodation,model · service space inferred,0.885,E079 E080,1,E,201.56,-6.7,E
 X1535,review,Forepeak descent · see X206 and X207,superseded direct descent · shared landing,,D001,1,D,-27.58,0,U
 X1536,ladder,Forepeak F,model · inferred peak access,0.68,F001 E001,1,F,-27.12,-1.22,f

@@ -42,7 +42,10 @@ for n in range(1,7):
         f'The model has two lower inspection pockets for bunker {n}. No walk at Orlop height is confirmed.')
 checks['Orlop020']=(532,'Engine gallery','The lower controls gallery is reachable. The upper wing platform still needs a measured section.')
 checks['Orlop021']=(532,'Turbine escape','The escape is documented. The cutaway intersects the frame and stops short of the E Deck passage.')
-assert len(checks)==14
+checks['Hold020']=(540,'Port shaft escape','The port tunnel is isolated. Near N the passage lining blocks the trial route. Near O the brine coils intervene.')
+checks['Lower002']=(541,'Cargo access','The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established.')
+checks['Hold003']=(541,'Cargo access','The No. 2 cover blocks the descent. The loading rules do not locate an independent crew door at sea.')
+assert len(checks)==17
 
 data = []
 for key in original:

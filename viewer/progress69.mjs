@@ -18,7 +18,7 @@ function publish(file,records){
  if(process.argv.includes('--register'))fs.writeFileSync('docs/spaces/'+file+'.csv',data)
 }
 function task({id,kind,grade},opening){
- const duplicate={X1175:'X858',X1176:'X859',X1090:'X1530',X1093:'X1529',X1111:'X1531'}[id]
+ const duplicate={X1199:'X1204',X1175:'X858',X1176:'X859',X1090:'X1530',X1093:'X1529',X1111:'X1531'}[id]
  if(duplicate)return 'Duplicate approach · compare '+duplicate+' before assigning a passage'
  if(id==='X208'||id==='X209')return 'Superseded forepeak approach · use '+(id==='X208'?'X1536':'X1537')
  if(id==='X1094')return 'Solid wall at former service estimate · enter E-12 via X1779'
@@ -260,6 +260,13 @@ export function progress(rows,atlas,csv,add){
    const coal521=['Hold004','Hold005'].includes(id)
    const store526=['G001','Orlop001'].includes(id)
    const baggage529=['G007','Orlop004'].includes(id)
+   const refit543=['E068','E069','E070','E071','E076','R36-117','R36-118','R36-119','R36-120','R36-310'].includes(id)
+   const shaft540=['Hold020','Hold019','E070'].includes(id)
+   const cargo541=['Lower002','Hold003'].includes(id)
+   if(refit543)flags.push('S543 · N passage fitted · temporary return aft · partitions inferred')
+   if(shaft540)flags.push('S540 · escape documented · no clear shaft to the port passage')
+   if(cargo541)flags.push('S541 · loading access distinct from passage at sea')
+   if(id==='Orlop021')flags.push('S539 · casing and accommodation obstruct ascent')
    const grate528=['C360','Orlop002','Lower002','Hold002'].includes(id)
    const orlopNo=id.startsWith('Orlop')?Number(id.slice(5)):0
    const upperStudy=orlopNo>=8&&orlopNo<=19?(orlopNo%2?531:535):[20,21].includes(orlopNo)?532:0
@@ -595,6 +602,10 @@ export function progress(rows,atlas,csv,add){
    if(coal521)studies.push('S521')
    if(store526)studies.push('S526')
    if(baggage529)studies.push('S529')
+   if(refit543)studies.push('S542','S543')
+   if(shaft540)studies.push('S540')
+   if(cargo541)studies.push('S541')
+   if(id==='Orlop021')studies.push('S539')
    if(grate528)studies.push('S528')
    if(upperStudy)studies.push('S'+upperStudy)
    if(return530)studies.push('S530')
@@ -779,6 +790,9 @@ export function progress(rows,atlas,csv,add){
    if(peak523)citations.push('https://catalog.archives.gov/id/5722336')
    if(store526)citations.push('https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php')
    if(baggage529)citations.push('https://titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php')
+   if(refit543)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up')
+   if(shaft540)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php')
+   if(cargo541)citations.push('https://upload.wikimedia.org/wikipedia/commons/4/49/UKSRO_1904.pdf#page=179')
    if(grate528)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php')
    if(upperStudy)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding02.php')
    if(upperStudy===531||upperStudy===532)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php')

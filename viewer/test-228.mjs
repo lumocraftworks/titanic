@@ -15,7 +15,8 @@ const port521=args.includes('--port521')
 const reserve521=port521||args.includes('--reserve521')
 const grateP=args.includes('--grate528p'),grateS=args.includes('--grate528s')
 const controls532=args.includes('--controls532'),pocket535=args.includes('--pocket535')
-const machineryRoute=grateP||grateS||controls532||pocket535
+const en543=args.includes('--en543')
+const machineryRoute=en543||grateP||grateS||controls532||pocket535
 const parcel530=args.includes('--parcel530')
 const bag529=args.includes('--bag529'),mail530=parcel530||args.includes('--mail530')
 const low520=args.includes('--low520')
@@ -37,8 +38,8 @@ const linen=args.includes('--linen'),stairCabin=args.includes('--stair-cabin')
 const court=args.includes('--court'),spur=args.includes('--spur')
 const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
 const inner=args.includes('--inner492'),press=args.includes('--press494')
-const level=grateP||grateS?'L':controls532?'EP':pocket535?'Pipe':parcel530?'Mail':bag529?'g':mail530?'Baggage':reserve521?'Pipe':low520||store519?'AftStore':gateL?'E':mail518?'g':provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',grateP?'GRATE528P':grateS?'GRATE528S':controls532?'CONTROLS72':pocket535?'COAL':parcel530?'PARCEL530':bag529?'BAG529':mail530?'MAIL530':port521?'PORT521':reserve521?'COAL521':low520?'NSTORE520':cold519?'COLD519':cross519?'CROSS519':portL?'EPORT512':gateL?'ESTBD512':mail518?'MAIL518':provision?'PROVISION516':boardFore?'BOARD514':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const level=en543?'E':grateP||grateS?'L':controls532?'EP':pocket535?'Pipe':parcel530?'Mail':bag529?'g':mail530?'Baggage':reserve521?'Pipe':low520||store519?'AftStore':gateL?'E':mail518?'g':provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',en543?'EN543':grateP?'GRATE528P':grateS?'GRATE528S':controls532?'CONTROLS72':pocket535?'COAL':parcel530?'PARCEL530':bag529?'BAG529':mail530?'MAIL530':port521?'PORT521':reserve521?'COAL521':low520?'NSTORE520':cold519?'COLD519':cross519?'CROSS519':portL?'EPORT512':gateL?'ESTBD512':mail518?'MAIL518':provision?'PROVISION516':boardFore?'BOARD514':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
 if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -117,7 +118,7 @@ try{
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=grateP?[['d',-12.60],['a',-14.85]]:
+   const route=en543?[['w',177.84],['s',174.96]]:grateP?[['d',-12.60],['a',-14.85]]:
      grateS?[['a',-12.60],['d',-14.85]]:
      controls532?[['w',-1.62],['s',-.56]]:
      pocket535?[['w',4.42],['s',.70]]:
@@ -157,6 +158,12 @@ try{
      if(gateM)assert(frames.some(f=>f.ready&&f.station<=route[0][1])&&state.point.station>=route[1][1])
      if(turnM)assert(frames.some(f=>f.ready&&f.x>=route[0][1])&&state.point.x<=route[1][1])
      console.log(gateM?'M door':turnM?'M passage':'N door',compact?'compact':'desktop','no engine request')
+   }
+   if(en543){
+     assert(frames.some(f=>f.ready&&f.station>=177.84))
+     assert(state.point.station<=174.96)
+     assert(frames.filter(f=>f.ready).every(f=>Math.abs(f.x+3.70)<.025))
+     console.log('E port through N and back',compact?'compact':'desktop')
    }
    if(grateP||grateS){
      assert(frames.some(f=>f.ready&&f.station>=-12.60))

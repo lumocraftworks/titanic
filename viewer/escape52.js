@@ -71,9 +71,13 @@ export function serviceTurns(s){
  }
  return turns
 }
+// Temporary aft turn reconnects the measured N lane to the original O run.
+export const port543=[[-5.78,163.32,'E'],[-3.70,163.32,'E'],[-3.70,178.42,'E'],[-5.78,178.42,'E']]
 export function workingPassage(landing){
  const s=-landing.y
  const path=[[landing.x,s,'E'],...serviceTurns(s)]
+ if(s>178.42)path.push(...[...port543].reverse())
+ else if(s>163.32)path.push(port543[1],port543[0])
  if(s>148.1)path.push([-5.78,148.1,'E'],[-8.54,148.1,'E'],[-8.54,123.8,'E'],[-5.78,123.8,'E'])
  path.push([-5.78,119.1,'E'])
  return path

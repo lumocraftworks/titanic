@@ -3,7 +3,7 @@ Furnace92,119344,22060,26586
 Cabin,2077072,14669,59932
 ForwardLeaf,36568,14472,14472
 Shell / Fixed,67774,14320,14320
-LowerLeaf,143584,13514,15134
+LowerLeaf,143840,13647,15123
 Fixed,48230,12983,13742
 Dresser392,129049,12955,9620
 PassengerTable,23950,12733,14027
@@ -39,8 +39,8 @@ SteamRange76,13004,3611,4031
 Boiler,21520,3553,3882
 CrewLeaf,11084,3445,3445
 Ratlines,20296,3342,3342
+FixedJamb.LowerLeaf,32190,3272,4676
 SecondFit364,24461,3229,4977
-FixedJamb.LowerLeaf,32109,3207,4611
 Drive84,16590,3180,3359
 HoldFrame204,129805,3167,3167
 AuxSet372,21872,3153,3153
@@ -63,9 +63,9 @@ Exercise.Cycle,22303,2515,2515
 RestaurantSideboard,6776,2513,2513
 FixedJamb.MidLeaf,11959,2446,2880
 Shell / Aerial,21237,2360,2360
+Shell / LowerLeaf,9261,2359,2359
 Detail.WinchBearings,6033,2355,2355
 SaloonGuide,27398,2355,3282
-Shell / LowerLeaf,9244,2346,2346
 CableEngine,23593,2317,2317
 CabinSettee63,62336,2277,6417
 ShaftRun,22582,2251,2251
@@ -87,8 +87,8 @@ Gallery,11827,1913,2801
 Detail.Wicker,17428,1912,1912
 Second.WritingTable,7686,1907,1907
 Seats,7783,1905,1905
+PassageFrame,8321,1839,2052
 30 ft boat framing,25124,1829,11090
-PassageFrame,7633,1824,2033
 Detail.Hatch3,8670,1817,1817
 SteeringEngine,15858,1813,1813
 Protection140,33281,1800,1800
@@ -345,6 +345,7 @@ BeamKnees366,3778,459,459
 LinenDrying167,4469,456,456
 Shell / Stores,840,451,451
 Detail.Lift.C,51023,449,449
+Shell / iron,243615,448,448
 FixedJamb.PantryLeaf,1443,447,447
 Integrator136,2945,447,447
 SillSeat119,962,447,527
@@ -577,7 +578,6 @@ Detail.Quadrant.Davit.09.-1,3140,219,219
 Parlour.Washstand,2640,218,218
 Shell / Funnel.3,24174,218,218
 Shell / Grand.Guard.forwardB,14998,218,218
-Shell / iron,242906,218,218
 Basket121,8079,217,217
 Escape51,5046,217,217
 D324WC,23878,216,216
@@ -1178,7 +1178,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1247390,0,0
+Shell / chalk,1251530,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
@@ -1217,7 +1217,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,761355,0,0
+Shell / deck,763592,0,0
 Shell / DockLead75,556,0,0
 Shell / DoorLights,276,0,0
 Shell / EngineEnds,132,0,0
@@ -1467,10 +1467,10 @@ Vestibule267,2016,-199,-199
 Detail.Stair.47,7429,-202,-202
 CentralEdge474,5805,-205,-205
 DiningFrame,3831,-205,-205
+Rack181,6448,-206,219
 PaintRack200,1033,-212,-212
 Second.DiningLight,2317,-214,-214
 Shell / StoreFlight516,2024,-221,-221
-Rack181,6440,-222,203
 Detail.Stair.84,5692,-225,-225
 PantryPipes,6750,-233,-233
 GangwayInside,6065,-235,-235
@@ -1618,6 +1618,7 @@ Verandah,4383,-612,-612
 Detail.Stair.55,24721,-619,-619
 IceBath68,14445,-626,-626
 Returns.B,7928,-626,-626
+PassageServices,21176,-631,-631
 WashMount104,4745,-635,-635
 Rivets.P.19,5747,-639,-639
 Rivets.P.10,6971,-648,-648
@@ -1655,7 +1656,6 @@ Detail.Stair.23,5196,-818,-818
 Sash,5855,-818,-372
 D361Drawers,1726,-820,-820
 ThirdWash59,50853,-832,5665
-PassageServices,20843,-837,-837
 Detail.Oars.Boat.05,7222,-838,-838
 Detail.Oars.Boat.06,7313,-838,-838
 FixedJamb.QuarterLeaf,2696,-844,-844
@@ -1764,7 +1764,7 @@ Cooling64,22526,-3065,-3065
 Third.Wall bench,35277,-3172,-3172
 Salon.Card240,26218,-3224,-3224
 Detail.Chairs.103,14495,-3362,-3362
-PassageBeams,6226,-3464,-2871
+PassageBeams,6409,-3417,-2835
 SaloonLights,49625,-3568,-3246
 Accommodation.Seat.T,34972,-3680,-2628
 Allen123,28683,-3722,-3722
@@ -1793,5 +1793,5 @@ ThirdBerth59,145607,-10337,-779
 PermanentBerth496,49790,-10538,-9690
 A.Wire.Lower,67827,-11998,-11998
 RoomLeaf,155187,-13289,-18096
-Detail.DoorTrim.LowerLeaf,174306,-27753,-25932
+Detail.DoorTrim.LowerLeaf,174348,-28071,-26250
 CabinBunk63,275326,-52297,-43670

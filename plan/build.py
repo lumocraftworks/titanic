@@ -1868,6 +1868,35 @@ links.append(dict(id='X1861',kind='open edge',name='Mail room return',spaces=['O
                   points=[['Orlop',14.92,4.02,'Mail']],width=None,
                   grade='Plate V · shared room · fitted survey crossing'))
 assert len(links)==1861
+# 543. Preserve pre-refit proposals and IDs. The first port turn is
+# provisional until the aft cabin bank and O passage are registered.
+# Retain the sampled shell contour while stepping the inner edge.
+cabin543=byid['E069']
+stations543={row[0] for row in cabin543['strip']} | {177.92,177.9201}
+cabin543.update(returnBox=[165.1,177.92,-6.70,-4.50],
+    strip=[[s,round(-boundary('E',s),4),-4.50 if s<=177.92 else -6.70,
+            round(floor('E',s),4)] for s in sorted(stations543)])
+fit282(70,(165.1,178.93,-4.50,-2.90),(177.92,178.93,-6.70,-4.50),
+       (178.93,198.96,-6.70,-4.86),deck='E')
+fit282(71,(178.93,198.96,-4.86,-2.95),deck='E')
+fit282(76,(165.1,179,-2.90,2.95),(178.93,179,-2.95,-2.90),deck='E')
+for ident543 in ('E069','E070','E071','E076'):
+    byid[ident543]['grade']='Plate IV · N passage fitted · adjoining divisions and aft return inferred'
+assert links[175]['id']=='X176' and links[175]['spaces']==['E070']
+links[175].update(points=[['E',LIMITS['N'],-3.70,'E']],
+                  grade='Inquiry count · Plate IV passage · centre inferred')
+assert links[314]['id']=='X315' and links[314]['kind']=='escape'
+links[314]['points'][1][2]=-3.70  # unbuilt, no landing asserted
+assert links[1072]['id']=='X1073'
+links[1072].update(points=[['E',172.05,-2.90]],spaces=['E076','E070'],
+                   grade='inferred · separate sanitary opening unconfirmed')
+assert links[1198]['id']=='X1199'
+links[1198].update(kind='review',name='Former stair approach · duplicate of X1204',
+                   grade='superseded · cross passage meets working passage here',spaces=['E068','E070'])
+assert links[1203]['id']=='X1204'
+links[1203].update(points=[['E',165.10,-3.70,'E']],grade='model · cross passage return inferred')
+assert links[1532]['id']=='X1533'
+links[1532].update(points=[['E',170,-2.90,'E']],spaces=['E070','E076'])
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

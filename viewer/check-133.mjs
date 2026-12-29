@@ -11,7 +11,7 @@ const atlas=JSON.parse(readFileSync('docs/spaces/manifest.json'))
 const markers=readFileSync('docs/spaces/markers35.csv','utf8')
 const expected=[
  [164,'K',-5.78],[165,'K',6.85],[167,'L',-8.54],[168,'L',8.31],
- [171,'M',-5.78],[172,'M',6.85],[176,'N',-5.78],[177,'N',6.85],[179,'O',-5.78]
+ [171,'M',-5.78],[172,'M',6.85],[176,'N',-3.70],[177,'N',6.85],[179,'O',-5.78]
 ]
 const shell=readFileSync('dist/form/shell.glb')
 const {scene}=await new GLTFLoader().parseAsync(shell.buffer.slice(shell.byteOffset,shell.byteOffset+shell.byteLength),'')
@@ -43,7 +43,8 @@ try{
     const room=atlas.spaces.find(r=>r.id===link.spaces[0])
     assert.equal(room.kind,'R')
     assert.match(room.name,x<0?/^Working passage/:/^Starboard passenger alley/)
-    assert(Math.abs((room.box[2]+room.box[3])/2-x)<.001)
+    const box=id===179?room.aftBox:room.box
+    assert(s>box[0]&&s<box[1]&&Math.abs((box[2]+box[3])/2-x)<.001)
     assert(markers.includes('X'+id+',1,E,'+s+','+x+',yes,E,'))
     const former=Math.sign(x)*5.78
     if(x!==former){
@@ -64,5 +65,5 @@ try{
     }
   }
 }finally{useDoorCollision(null)}
-assert.equal(blocked,5)
+assert.equal(blocked,6)
 console.log(blocked,'retired centres,',trials,'E passage walks and',rays,'shell rays passed')

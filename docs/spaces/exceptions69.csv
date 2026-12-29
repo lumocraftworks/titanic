@@ -374,7 +374,7 @@ X1069,1,E,122.5,0.8476999999999997,review,Reciprocating engine access,E060 E061,
 X1070,1,E,125.0908,1.5777,review,Reciprocating engine access,E062 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1071,1,E,146.8,0.8476999999999997,review,Turbine access and sanitary rooms,E064 E065,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1072,1,E,149.3908,0.8476999999999997,review,Turbine access and sanitary rooms,E066 E067,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1073,1,E,172.05,-2.95,door,"Linen, sanitary rooms and hatch trunk",E076 E071,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
+X1073,1,E,172.05,-2.9,door,"Linen, sanitary rooms and hatch trunk",E076 E070,inferred · separate sanitary opening unconfirmed,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1074,1,E,209.32,0,door,After lavatories,E085 E084,inferred,Estimated access reservation,Locate threshold on plan before adding a leaf
 X1075,1,F,45.172799999999995,5.48,review,Bath service strip,F023 F024,no opening through cubicle wall · service extent unknown,,Confirm opening on plan
 X1077,1,F,109.74,4.32,review,Former saloon opening · use X162,F051 F046,508 · fitted return closed at J,,Confirm opening on plan
@@ -432,7 +432,6 @@ X1189,1,E,146.8,-5.864599999999999,review,Working passage 146.8 ↔ Turbine acce
 X1190,1,C,159.1775,-3.06,open edge,Class division lobby · port ↔ Second-class lift and turn,C054 C056,inferred · circulation study,,Confirm shared edge on plan
 X1191,1,C,159.1775,3.06,open edge,Class division lobby · starboard ↔ Second-class lift and turn,C055 C056,inferred · circulation study,,Confirm shared edge on plan
 X1198,1,E,116.13,6.18,open edge,Starboard passenger alley 55.9 ↔ Stewards’ stair foot,E017 E059,inferred · circulation study,,Confirm shared edge on plan
-X1199,1,E,165.1,-3.9050000000000002,open edge,"After cross passage, lift and class division ↔ Port stair approach",E068 E071,inferred · circulation study,,Confirm shared edge on plan
 X1209,1,E,123.84,6.91,review,Starboard passenger alley 122.5 ↔ Reciprocating engine access,E018 E062,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1210,1,E,146.8,6.91,review,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,E020 E064,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1211,1,G,21.450200000000002,3.048,open edge,Court aft landing ↔ Mail and racquets passage,G012 G013,inferred · circulation study,,Confirm shared edge on plan

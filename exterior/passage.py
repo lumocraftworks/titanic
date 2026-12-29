@@ -9,6 +9,13 @@ FORWARD_GATE = 15.70
 FORWARD_WIDTH = .90
 FORWARD_HEIGHT = 2.04
 
+# 543. Plate IV. Keep a temporary return clear of the first aft door.
+N_OUT, N_IN = 4.50, 2.90
+N_LANE = (N_OUT+N_IN)/2
+N_END, N_JOIN, N_TURN = 177.92, 178.93, 178.42
+N_START = 165.10
+PARK = .22
+
 def height(q,s):
     rows=q.passage['profile']
     for (a,h),(b,k) in zip(rows,rows[1:]):
@@ -51,9 +58,13 @@ def rows(q):
     w=cfg['width']/2
     u,r,v=cfg['starboard']
     r/=2
+    gang_end=next(s+w/2 for k,s,_,w in cfg['doors'] if k=='k' and w>2)
     yield [(q.lower['afterPair'][2],a,x-w,x+w),(a,a+2*w,y-w,x+w),
-           (a+2*w,b,y-w,y+w),(b,b+2*w,y-w,x+w),(b+2*w,165.1,x-w,x+w),
-           (165.1,cfg['end'],x-.92,x+.92)]
+           (a+2*w,b,y-w,y+w),(b,b+2*w,y-w,x+w),(b+2*w,gang_end,x-w,x+w),
+           (gang_end,N_START,x-w,-N_IN),
+           (N_START,N_END,-N_OUT,-N_IN),
+           (N_END,N_JOIN,x-.92,-N_IN),
+           (N_JOIN,cfg['end'],x-.92,x+.92)]
     yield [(21.52,a,u-r,u+r),(a,a+2*r,u-r,v+r),(a+2*r,b,v-r,v+r),
            (b,b+2*r,u-r,v+r),(b+2*r,182.68,u-r,u+r)]
 
@@ -80,7 +91,13 @@ def passage(q,routes,area,solid,box,face):
         # passage ceiling below it to avoid coplanar surfaces at the sheer.
         start,end=48,q.secondClass['saloon'][1]
         for u,v,H in [(a,min(b,start),.12),(max(a,start),min(b,end),.074),(max(a,end),b,.12)]:
-            if v>u:block('deck',l,r,u,v,2.6232,H)
+            if v<=u:continue
+            if r==-N_IN and u>=end and v<=N_JOIN:
+                # The D alley and rooms already own the upper face inboard
+                # of the old lane. Restore its floor under the displaced bays.
+                old=q.passage['centre']
+                block('deck',old-.92,old+.92,u,v,2.6232,.12)
+            else:block('deck',l,r,u,v,2.6232,H)
     def wall(a,b,l,r):
         if b-a<.0001 or r-l<.0001:return
         block('chalk',l,r,a,b,0,2.624)
@@ -128,7 +145,7 @@ def passage(q,routes,area,solid,box,face):
             corridor(a,b,L,R)
             gaps={L:[],R:[]}
             for level,x,u,v in branches(q):
-                if (x>0)!=bool(bank) or not a<u<v<b:continue
+                if (x>0)!=bool(bank) or not a<u<v<=b:continue
                 inside=L if bank else R
                 gaps[inside].append((u,v))
                 # The dining opening shares the passage wall plane.
@@ -139,7 +156,8 @@ def passage(q,routes,area,solid,box,face):
                         area('E',u,v,l,r)
                         block('deck',l,r,u,v,-.12,.12)
                     else:corridor(u,v,l,r)
-                    for s in [u,v]:wall(s-.04,s+.04,l,r)
+                    # The aft jamb returns along N's inboard lining.
+                    for s in ([u] if v==b else [u,v]):wall(s-.04,s+.04,l,r)
                 routes['portals'].append([level,x,u,v])
                 area(level,u+.22,v-.22,x-.32,x+.32)
                 box('shell','chalk',x,(u+v)/2,height(q,u)+2.125,.224,v-u,.51)
@@ -181,6 +199,7 @@ def passage(q,routes,area,solid,box,face):
                 lining(X,start,b)
             if i:
                 for j in [2,3]:
+                    if not bank and b==N_START and j==3:continue # continuation of open gangway
                     l,r=sorted([strips[i-1][j],strips[i][j]])
                     wall(a-.04,a+.04,l,r)
             elif bank:
@@ -212,7 +231,10 @@ def passage(q,routes,area,solid,box,face):
         side=1 if x>0 else -1
         width=min(1.09,(v-u)-.13)
         for s in ([u+.085,v-.085] if v-u>2 else [u+.085]):
-            routes['obstacles'].append(['E',s-.043,s+.043,*sorted((x,x+side*width))])
+            if x<0 and s>u+.1:
+                # Park the after port leaf against the new lining. Include pull.
+                routes['obstacles'].append(['E',s-.025,s+width,x-PARK-.15,x])
+            else:routes['obstacles'].append(['E',s-.043,s+.043,*sorted((x,x+side*width))])
 
 
 def dining(q,routes,area,solid,box):
@@ -287,6 +309,12 @@ def thresholds(q,batches,deck):
         w=min(1.09,v-u-.13)
         for Y in ([(v-u)/2-.085,.085-(v-u)/2] if v-u>2 else [(v-u)/2-.085]):
             direction=-1 if Y>0 else 1
+            if x<0 and Y<0:
+                # Parts maps local -X aft and +Y to port in this orientation.
+                S=s-Y
+                d=Parts(batches,'PassageFrame',zone(S),(x-PARK,S,deck(x-PARK,S,level)),(0,-1))
+                Y=0
+                for h in (.21,1.03,1.764):d.box('iron',0,-PARK/2,h,.044,PARK,.074,True)
             d.box('deck',side*w/2,Y,.034,w,.057,2.045,True)
             for h in [.121,.86,1.96]:d.box('deck',side*w/2,Y,h,w,.097,.076,True)
             for X in [side*.073,side*(w-.073)]:d.box('deck',X,Y,.03,.09,.097,2.04,True)
